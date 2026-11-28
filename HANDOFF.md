@@ -12,7 +12,7 @@
 (英日)、公開中のデモで R との比較 326/326・ページのエラーなし。Issue #572 は閉じた。
 **このあとの main:** この HANDOFF の更新は作業ブランチ `dev/emmeans-1.23` にコミットした (main には push していない。
 Actions の節約: 次の版の squash にまとめて入る)。
-**手元に残っているブランチ:** `dev/formula-1.22` (= archive/formula-1.22、消してよいかユーザーに聞く)。
+**手元のブランチ:** `dev/formula-1.22` はユーザーの了承で消した (中身は archive/formula-1.22)。1.23.0 の Issue と R の実験は新しいセッションで (ユーザーの指示)。
 
 **1.23.0 (推定周辺平均と対比、ROADMAP の 12) の準備で済んだこと (ユーザーの決定、2026-11-29):**
 - 範囲 (ROADMAP 英日の 12 に書いた): emmeans の関数を全部 (emmeans・contrast・pairs・emtrends・joint_tests・応答の
