@@ -99,3 +99,17 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
   });
   return { x, offset, n, warnings: d.warnings };
 }
+
+const STATES = new WeakMap<object, FormulaState>();
+
+/** Keeps the state of a fit's calls with the fit (for the fits whose predictions rebuild their own design) */
+export function setFormulaState<T extends object>(fit: T, state: FormulaState): T {
+  if (Object.keys(state).length > 0) STATES.set(fit, state);
+  return fit;
+}
+
+/** The design option that makes a prediction reuse the state of the fit's calls (none for a fit without calls) */
+export function predictionState(fit: object): { formulaState?: FormulaState } {
+  const s = STATES.get(fit) ?? INFO.get(fit)?.state;
+  return s === undefined || Object.keys(s).length === 0 ? {} : { formulaState: s };
+}

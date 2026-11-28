@@ -9,7 +9,8 @@ import { pchisq } from "../distributions/chisq.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { optim } from "../optim/optim.js";
 import { reported } from "../internal/warnings.js";
-import { parseFormula, type FormulaNode } from "./formula.js";
+import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
+import { predictionState, setFormulaState } from "./formulaPredict.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -722,7 +723,7 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
     if (variable?.kind === "factor") factorLevels[d.terms.variables[i]!] = variable.levels;
   }
   const model: PolrModel = {
-    formula, rhs: parsed.rhs, predictorVariables: d.terms.variables.slice(1), factorLevels,
+    formula, rhs: expandDot(parsed.rhs, dotColumns(parsed, Object.keys(data))), predictorVariables: d.terms.variables.slice(1), factorLevels,
     contrasts: options.contrasts ?? {},
     ...(extracted.column === undefined ? {} : { offsetColumn: extracted.column }),
     externalOffset: options.offset !== undefined,
@@ -736,7 +737,7 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   };
   // Keep the covariance on the public result without exposing optimisation coordinates.
   COVARIANCE.set(result, cov);
-  return reported("polr", result);
+  return setFormulaState(reported("polr", result), d.formulaState);
 }
 
 const COVARIANCE = new WeakMap<PolrResult, number[][]>();
@@ -801,7 +802,7 @@ export function polrPredict(fit: PolrResult, options: PolrPredictOptions = {}): 
       contrasts: model.contrasts,
     };
     if (model.offsetColumn !== undefined) designOptions.extraVariables = [model.offsetColumn];
-    const d = design({ response: undefined, rhs: model.rhs }, data, designOptions);
+    const d = design({ response: undefined, rhs: model.rhs }, data, { ...designOptions, ...predictionState(fit) });
     const first = d.terms.intercept ? 1 : 0;
     const names = d.colNames.slice(first);
     // The fit may have dropped aliased columns, so take the fitted columns by name.

@@ -9,7 +9,8 @@ import { pchisq } from "../distributions/chisq.js";
 import { runif } from "../random/continuous.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { ldexp } from "../internal/summary.js";
-import { parseFormula, type FormulaNode } from "./formula.js";
+import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
+import { predictionState, setFormulaState } from "./formulaPredict.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -385,16 +386,16 @@ export function multinom(formula: string, data: DataFrame, options: MultinomOpti
     const variable = d.frame.variables[i];
     if (variable?.kind === "factor") factorLevels[d.terms.variables[i]!] = variable.levels;
   }
-  return reported("multinom", {
+  return setFormulaState(reported("multinom", {
     levels, columnNames: d.colNames.slice(), coefficients, se, vcov, hessian,
     parameterNames: levels.slice(1).flatMap((lv) => d.colNames.map((c) => `${lv}:${c}`)),
     value, deviance: 2 * value, logLik: -value, edf, aic: 2 * value + 2 * edf,
     fittedValues: probabilities(xs, scaledCoef), n: y.length, decay, converged, iter,
-    model: { formula, rhs: parsed.rhs, predictorVariables: d.terms.variables.slice(1), factorLevels,
+    model: { formula, rhs: expandDot(parsed.rhs, dotColumns(parsed, Object.keys(data))), predictorVariables: d.terms.variables.slice(1), factorLevels,
       contrasts: (options.contrasts ?? {}) as Record<string, DesignContrast>, x, y, weights, rows: d.frame.rows,
       internal: { centre, exps, kept, intercept, scaledCoef } },
     warnings,
-  });
+  }), d.formulaState);
 }
 
 /**
@@ -561,7 +562,7 @@ export function multinomPredict(fit: MultinomResult, options: MultinomPredictOpt
         if (!levels.includes(value)) throw new RangeError(`factor ${name} has new level ${value}`);
       }
     }
-    const d = design({ response: undefined, rhs: model.rhs }, data, { levels: model.factorLevels, contrasts: model.contrasts });
+    const d = design({ response: undefined, rhs: model.rhs }, data, { levels: model.factorLevels, contrasts: model.contrasts, ...predictionState(fit) });
     const columns = fit.columnNames.map((name) => d.colNames.indexOf(name));
     if (columns.some((j) => j < 0)) throw new RangeError("newdata does not produce the fitted model matrix columns");
     const { centre, exps, kept, intercept, scaledCoef } = model.internal;

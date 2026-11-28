@@ -6,6 +6,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { dbeta1, pbeta1, qbeta1 } from "../distributions/beta.js";
 import { digamma, trigamma, psigamma } from "../special/psigamma.js";
 import { parseFormula, type FormulaNode } from "./formula.js";
+import { predictionState, setFormulaState } from "./formulaPredict.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -397,13 +398,16 @@ export function betareg(formula: string, data: DataFrame, options: BetaregOption
   let z: number[][], zNames: string[];
   const factorLevels: Record<string, readonly string[]> = {};
   d.terms.variables.forEach((v, i) => { const fv = d.frame.variables[i]; if (i > 0 && fv?.kind === "factor") factorLevels[v] = fv.levels; });
+  let zState = {};
   if (parsedZ === undefined) { z = y.map(() => [1]); zNames = ["(Intercept)"]; }
   else {
     const sub: DataFrame = {};
-    for (const v of zVars) { const col = data[v]; if (col !== undefined) sub[v] = rows.map((r) => (col as ArrayLike<unknown>)[r] as never); }
+    // (every column: the precision formula's calls read the columns they use)
+    for (const v of Object.keys(data)) { const col = data[v]; if (col !== undefined && col.length === (Object.values(data)[0]?.length ?? 0)) sub[v] = rows.map((r) => (col as ArrayLike<unknown>)[r] as never); }
+    void zVars;
     const dz = design(parsedZ, sub, { contrasts });
     if (dz.frame.rows.length !== rows.length) throw new RangeError("the precision model drops rows that the mean model keeps");
-    z = dz.x; zNames = dz.colNames;
+    z = dz.x; zNames = dz.colNames; zState = dz.formulaState;
     dz.terms.variables.forEach((v, i) => { const fv = dz.frame.variables[i]; if (fv?.kind === "factor") factorLevels[v] = fv.levels; });
   }
   const weights = d.frame.weights ?? y.map(() => 1);
@@ -507,7 +511,7 @@ export function betareg(formula: string, data: DataFrame, options: BetaregOption
   };
   if (bias !== undefined) result.bias = bias;
   standardErrors.set(result, ses);
-  return result;
+  return setFormulaState(result, { ...d.formulaState, ...zState });
 }
 
 /**
@@ -654,7 +658,7 @@ export function betaregPredict(fit: BetaregResult, options: BetaregPredictOption
     if (nRows === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     const build = (rhs: FormulaNode | undefined, names: string[], constant: boolean): number[][] => {
       if (constant || rhs === undefined) return Array.from({ length: nRows }, () => [1]);
-      const dd = design({ response: undefined, rhs }, data, { levels: m.factorLevels as Record<string, string[]>, contrasts: m.contrasts });
+      const dd = design({ response: undefined, rhs }, data, { levels: m.factorLevels as Record<string, string[]>, contrasts: m.contrasts, ...predictionState(fit) });
       if (dd.frame.rows.length !== nRows) throw new RangeError("newdata has missing values");
       const cols = names.map((nm) => dd.colNames.indexOf(nm));
       if (cols.some((j) => j < 0)) throw new RangeError("newdata does not produce the fitted model matrix columns");
