@@ -2219,9 +2219,12 @@ The calls of a formula (see [Model formulas](formulas.md)); the behaviour, check
   fitted data wherever they appear: also inside another call (`I(scale(x)^2)`, `log(poly(x, 2))`), where R recomputes
   the inner call from the new data, so that R's prediction for a row depends on the other rows of the new data.
 - **The bases do not depend on the units.** For x × 1e300, x × 1e-300 and 1e15 + x, `poly`, `scale`, `ns` and `bs` give
-  the coefficients and predictions of x. R fails there: poly stops ("NA/NaN/Inf in foreign function call", "0 (non-NA)
-  cases"), scale's coefficient is NA, ns's coefficients change, bs predicts NaN beyond the boundary knots, and at 1e15
-  + x poly's predictions are off by 4e-2 and scale's intercept by 1e-2.
+  the coefficients and predictions of x, in every entry point (lm, glm, multinom, polr, rlm, rq, geeglm, betareg, tobit,
+  lmer, glmer, coxph, survreg). R fails there: poly stops ("NA/NaN/Inf in foreign function call", "0 (non-NA) cases"),
+  scale's coefficient is NA, ns's coefficients change, bs predicts NaN beyond the boundary knots; at x × 1e300 most
+  of R's model functions stop, at x × 1e-300 all but rq; and at 1e15 + x R's knots and centres are rounded to the
+  spacing of 1e15 (poly's predictions off by 4e-2, scale's intercept by 1e-2). rStats.js computes the knots and the
+  centre as differences from the smallest x.
 - **New data without a variable of the formula** is an error (`object 'x' not found`). R finds the fitted variable in
   the formula's environment and predicts at the fitted rows, with a warning.
 - **`bs()` with a knot beyond the boundary knots:** R's fitted values, but the coefficients of another basis of the

@@ -26,6 +26,12 @@ CHANGELOG の日付 2026-11-29、README・ROADMAP 英日、demo/app.js の VERSI
   頑健にし、どの尺度でも同じ答え (R の誤りは模倣しない)。1 列の基底は名前に番号を付けない (R と同じ)。Surv の不正な
   status は R と同じく警告つきで NA。R との違いは `oracle/formula-behaviour.md` の「Departures from R」と
   `docs/differences-from-r.md` (英日) の「Model formulas (1.22.0)」。
+- **端のケースの二巡目 (実験 6、ユーザーの指示「進めろ」、2026-11-29):** 12 の入口 (glm・multinom・polr・rlm・rq・
+  geeglm・betareg・tobit・lmer・glmer・coxph・survreg) × 尺度 1e±300 と 1e15、I() の溢れ・桁落ち・log1p/expm1・比較の
+  境目・`%%`、遠い外挿、重み 1e±300、生存時間の時間と共変量の尺度、因子の近い水準、応答の欠測。1e15 で ns・bs の節点と
+  scale の中心が丸まっていたのを、x の最小値からの差で計算するよう直した。`%%` に R の警告を足した。時間 1e-300 で
+  coxph と survfit が時点をまとめるのは R と同じ既存の決定 (timefix の絶対の許容、文書にある) のまま。fixture
+  `oracle/formula122edge2.R`、テスト `test/formula122edge2.test.ts` (22)。全体 694 ファイル通過。
 - 文書: `docs/formulas.md` (式の言語と R→rStats.js の対応表)、`docs/guide/01-comparing-groups.md` (手引き第 1 章、
   ToothGrowth と mtcars)、どちらも英日、例はテストが実行。API の日本語訳 (docs/ja/api) は全部済み (未訳 0)。
   README・api-reference・llms.txt・ROADMAP・CHANGELOG・開発者向け手引きを更新。

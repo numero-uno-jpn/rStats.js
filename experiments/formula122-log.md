@@ -159,3 +159,35 @@ Kennedy and Gentle's Statistical Computing (the three-term recurrence). Every ca
    1, 2, 3: not the 1/2 coding (a 3), so 0/1 with the 2s and 3s missing and R's warning "Invalid status value,
    converted to NA" (the first implementation stopped with an error: changed to R's); all 1: all events (0/1
    coding); a stratum or group of one row, clusters: as R.
+
+## Experiment 6: the axes experiment 5 left out (2026-11-29)
+
+`formula122-edge2.R` → `formula122-edge2.json` (first run refused by the checker: the strings "multinom", "polr",
+"tobit", "coxph", "glmer", "lmer" named functions as the keys of my list of fits; renamed `k_mnom`, ..., no other
+change; the fixture `oracle/formula122edge2.R` → `test/fixtures/formula122edge2.json`).
+
+1. **Every entry point at the scales of x** (glm, multinom, polr, rlm, rq, geeglm, betareg, tobit, lmer, glmer, coxph,
+   survreg, each with poly, ns, bs or scale of x): at x × 1e300 R fails in glm, polr, rlm, betareg, lmer, coxph
+   ("NA/NaN/Inf in foreign function call", "non-conformable arguments"), drops the scale term in tobit and glmer
+   (NA), and gives other coefficients in multinom, geeglm and survreg; at x × 1e-300 it fails in all but rq. rStats.js:
+   the coefficients and predictions of scale 1 to 1e-14 in every entry point (the bases were made scale-free in
+   experiment 5).
+2. **1e15 + x** (x with two decimals): a first comparison with scale 1 differed by 1e-3, and so did R. Most of it is
+   the data: 1e15 + x rounds x to the spacing of 1e15 (0.125). Compared with the rounded x at scale 1, glm, rlm,
+   betareg, lmer and coxph agreed (to 7e-16) but multinom, rq, geeglm, tobit, glmer and survreg still differed (to 1e-2):
+   the knots of ns and bs (type-7 quantiles) and scale's centre were computed as numbers near 1e15, rounded to 0.125.
+   Fixed: the knots and the centre are computed and kept as differences from the smallest x (exact for nearby values),
+   with the origin in the state; now every entry point equals the rounded data at scale 1 (to 1e-15).
+3. **Arithmetic in I():** x² and exp(x) overflowing: R's "NA/NaN/Inf in 'x'" (as implemented); I(x − 1e15) of
+   1e15 + x exact; log1p and expm1 of 1e-20 exact; 0.1 + 0.2 > 0.3 is TRUE (as R, the floating-point comparison); a
+   power that is NaN everywhere: "0 (non-NA) cases". `%%` of 1e300 values: R warns "probable complete loss of
+   accuracy in modulus" (once per value): added (once), when |x / y| exceeds 1 / epsilon.
+4. **Predictions far outside the data** (fitted at scale 1, x = ±1e300, 1e150, 1e-300): as R, poly Inf, ns and scale
+   finite (linear), bs NaN (its cubic piece overflows: Inf − Inf), log of a negative NaN with the warning.
+5. **Weights of 1e300 and 1e-300** with poly in lm and ns in glm: R's coefficients and predictions.
+6. **Survival:** times × 1e300 as R in coxph, survreg (the intercept shifts by log 1e300) and survfit; times × 1e-300:
+   R's coxph and survfit merge the times (timefix's absolute tolerance, already documented for 1.4.0), and rStats.js
+   does the same (unchanged). Covariates × 1e300 in coxph and survreg: R fails, rStats.js gives the scale-1 answer.
+   survfit groups 1e15 and 1e15 + 1 are one level "g=1e+15", as R. A missing time: the calls learn from every row.
+7. **factor()** of 0.1 + 0.2 and 0.3, -0 and 0, 1e15 and 1e15 + 1: one level each ("0.3", "0", "1e+15"), as R.
+8. **A missing response** with calls in glm, multinom, rq and lmer: R's coefficients (the calls learn from every row).

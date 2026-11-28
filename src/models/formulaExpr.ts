@@ -230,8 +230,10 @@ export interface PolyCoefs {
 /** What a data-dependent call learned from the data it was fitted on (the state of safe prediction). */
 export type CallState =
   | { kind: "poly"; raw: boolean; degree: number[]; coefs?: PolyCoefs[] }
-  | { kind: "scale"; center: number | null; scale: number | null }
-  | { kind: "ns" | "bs"; knots: number[]; boundary: [number, number]; degree: number; intercept: boolean }
+  /** (`origin` + `offset` is the centre: the deviations from a value of the data, exact for 1e15 + x; log 6) */
+  | { kind: "scale"; center: number | null; scale: number | null; origin?: number; offset?: number }
+  /** (`origin`: the knots computed and kept as differences from the smallest x, `relKnots`, `relBoundary`; log 6) */
+  | { kind: "ns" | "bs"; knots: number[]; boundary: [number, number]; degree: number; intercept: boolean; origin?: number; relKnots?: number[]; relBoundary?: [number, number] }
   | { kind: "factor"; levels: string[]; given: boolean };
 
 /** The states of the calls of a formula, by the call's label. A plain object, kept in the fits. */
@@ -361,6 +363,8 @@ function arith(op: string, a: Value, b: Value, ctx: EvalContext): Value {
         throw invalid(`unsupported operator ${op}`);
       };
   const out = ra.map((x, i) => f(x, rb[i]!));
+  // (R's warning when x is so much larger than y that the remainder has no digits left: log 6)
+  if (op === "%%" && ra.some((x, i) => Math.abs(x / rb[i]!) * Number.EPSILON > 1)) warnOnce(ctx, "probable complete loss of accuracy in modulus");
   if (op === "^" && out.some((v, i) => Number.isNaN(v) && !Number.isNaN(ra[i]!) && !Number.isNaN(rb[i]!))) warnOnce(ctx, "NaNs produced");
   return { k: "num", v: out };
 }
@@ -573,8 +577,13 @@ function evalScale(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCont
   const prior = ctx.state[label];
   let center: number | null;
   let scale: number | null;
-  if (prior?.kind === "scale" && ctx.predicting) ({ center, scale } = prior);
-  else {
+  let origin = 0;
+  let offset = 0;
+  if (prior?.kind === "scale" && ctx.predicting) {
+    ({ center, scale } = prior);
+    origin = prior.origin ?? 0;
+    offset = prior.offset ?? center ?? 0;
+  } else {
     const ok = x.filter((t) => !Number.isNaN(t));
     const c = constant(named.center, ctx);
     const s = constant(named.scale, ctx);
@@ -588,13 +597,22 @@ function evalScale(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCont
     const so = opt(s);
     // (the mean and the root mean square computed without overflow or underflow: x of 1e±300, where R's scale()
     // gives Inf or 0; and accurately for x = 1e15 + small differences, where R's centre is off: log 5)
-    center = co === true ? accurateMean(ok) : co === false ? null : co;
-    const centred = ok.map((t) => t - (center ?? 0));
+    // (the deviations from the smallest value: exact differences for 1e15 + x, so that the centre does not round to
+    // the spacing of 1e15; log 6)
+    if (co === true) {
+      origin = ok.reduce((m, t) => Math.min(m, t), Infinity);
+      offset = accurateMean(ok.map((t) => t - origin));
+      center = origin + offset;
+    } else {
+      center = co === false ? null : co;
+      offset = center ?? 0;
+    }
+    const centred = ok.map((t) => t - origin - offset);
     const top = centred.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
     scale = so === true ? (top === 0 ? 0 : top * Math.sqrt(centred.reduce((a, b) => a + (b / top) ** 2, 0) / (ok.length - 1))) : so === false ? null : so;
-    ctx.state[label] = { kind: "scale", center, scale };
+    ctx.state[label] = { kind: "scale", center, scale, origin, offset };
   }
-  return { k: "num", v: x.map((t) => (t - (center ?? 0)) / (scale ?? 1)) };
+  return { k: "num", v: x.map((t) => (t - origin - offset) / (scale ?? 1)) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -814,17 +832,20 @@ function nullSpaceQ(c1: readonly number[], c2: readonly number[]): number[][] {
 }
 
 /** The ns() or bs() basis of x with the given knots (NaN rows stay NaN) */
-export function splineBasis(kind: "ns" | "bs", xGiven: readonly number[], s: { knots: number[]; boundary: [number, number]; degree: number; intercept: boolean }): { cols: number[][]; outside: boolean } {
+export function splineBasis(kind: "ns" | "bs", xGiven: readonly number[], s: { knots: number[]; boundary: [number, number]; degree: number; intercept: boolean; origin?: number; relKnots?: number[]; relBoundary?: [number, number] }): { cols: number[][]; outside: boolean } {
   const ord = kind === "ns" ? 4 : s.degree + 1;
   // the bases on u = (x − lo) / (hi − lo), the boundary knots at 0 and 1: B-splines do not change under that map, and
   // the extrapolation beyond the boundary stays in range for x of 1e±300 (log 5)
   // (a knot given beyond a boundary knot: the same fitted values as R, other coefficients; log 5)
-  const [lo0, hi0] = s.boundary;
+  // (with an origin, the knots are differences from it: x − origin is exact for 1e15 + x; log 6)
+  const origin = s.origin ?? 0;
+  const [lo0, hi0] = s.relBoundary ?? s.boundary;
+  const knots0 = s.relKnots ?? s.knots;
   const width = hi0 - lo0 || 1;
-  const map = (v: number): number => (v - lo0) / width;
+  const map = (v: number): number => (v - origin - lo0) / width;
   const lo = 0;
-  const hi = map(hi0);
-  const t = [...new Array<number>(ord).fill(lo), ...s.knots.map(map), ...new Array<number>(ord).fill(hi)];
+  const hi = (hi0 - lo0) / width;
+  const t = [...new Array<number>(ord).fill(lo), ...knots0.map((k) => (k - lo0) / width), ...new Array<number>(ord).fill(hi)];
   const x = xGiven.map(map);
   const drop = (r: number[]): number[] => (s.intercept ? r : r.slice(1));
   let outside = false;
@@ -855,7 +876,7 @@ function evalSpline(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCon
   if (named.x === undefined) throw new RangeError(`argument "x" is missing in ${kind}()`);
   const x = asNumbers(evalExpr(named.x, ctx), `${kind}()`);
   const prior = ctx.state[label];
-  let s: { knots: number[]; boundary: [number, number]; degree: number; intercept: boolean };
+  let s: { knots: number[]; boundary: [number, number]; degree: number; intercept: boolean; origin?: number; relKnots?: number[]; relBoundary?: [number, number] };
   if ((prior?.kind === "ns" || prior?.kind === "bs") && ctx.predicting) s = prior;
   else {
     const degree = kind === "ns" ? 3 : (numberArg(named.degree, ctx, "bs()'s degree")?.[0] ?? 3);
@@ -865,7 +886,12 @@ function evalSpline(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCon
     if (ok.length === 0) throw new RangeError(`${kind}(): no non-missing values of x`);
     const bk = numberArg(named["Boundary.knots"], ctx, "Boundary.knots");
     const boundary: [number, number] = bk === undefined ? [ok[0]!, ok[ok.length - 1]!] : [Math.min(...bk), Math.max(...bk)];
+    // the knots as differences from the smallest x (exact for 1e15 + x: the quantiles are not rounded to the spacing
+    // of 1e15; log 6)
+    const origin = ok[0]!;
+    const relBoundary: [number, number] = [boundary[0] - origin, boundary[1] - origin];
     let knots = numberArg(named.knots, ctx, "knots");
+    let relKnots: number[];
     const df = numberArg(named.df, ctx, "df")?.[0];
     if (knots === undefined) {
       let nk = 0;
@@ -879,10 +905,14 @@ function evalSpline(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCon
         nk = Math.trunc(nk);
       }
       // the quantiles of the values inside the boundary knots
-      const inside = ok.filter((t) => t >= boundary[0] && t <= boundary[1]);
-      knots = Array.from({ length: nk }, (_, i) => quantile7(inside, (i + 1) / (nk + 1)));
-    } else knots = knots.slice().sort((a, b) => a - b);
-    s = { knots, boundary, degree, intercept };
+      const inside = ok.filter((t) => t >= boundary[0] && t <= boundary[1]).map((t) => t - origin);
+      relKnots = Array.from({ length: nk }, (_, i) => quantile7(inside, (i + 1) / (nk + 1)));
+      knots = relKnots.map((k) => origin + k);
+    } else {
+      knots = knots.slice().sort((a, b) => a - b);
+      relKnots = knots.map((k) => k - origin);
+    }
+    s = { knots, boundary, degree, intercept, origin, relKnots, relBoundary };
     ctx.state[label] = { kind, ...s };
   }
   const { cols, outside } = splineBasis(kind, x, s);

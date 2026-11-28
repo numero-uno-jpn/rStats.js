@@ -2032,7 +2032,7 @@ R は図を描画しますが、rStats.js は R のプロットが描画する�
 [oracle/formula-behaviour.md](../../oracle/formula-behaviour.md) にあります。
 
 - **入れ子の呼び出しも予測で safe です。** `poly`・`scale`・`ns`・`bs`・`factor` は、どこに現れても当てはめたデータから学んだ値を使い回します。別の呼び出しの中 (`I(scale(x)^2)`・`log(poly(x, 2))`) でも同じです。R は内側の呼び出しを新しいデータから計算し直すので、ある行の予測が新しいデータのほかの行に左右されます。
-- **基底は単位によりません。** x × 1e300、x × 1e-300、1e15 + x でも、`poly`・`scale`・`ns`・`bs` は x のときの係数と予測を返します。R はそこで失敗します: poly は止まり ("NA/NaN/Inf in foreign function call"、"0 (non-NA) cases")、scale の係数は NA、ns の係数は変わり、bs は境界の節点の外で NaN を予測します。1e15 + x では poly の予測が 4e-2、scale の切片が 1e-2 ずれます。
+- **基底は単位によりません。** x × 1e300、x × 1e-300、1e15 + x でも、`poly`・`scale`・`ns`・`bs` は x のときの係数と予測を返します。すべての入口 (lm・glm・multinom・polr・rlm・rq・geeglm・betareg・tobit・lmer・glmer・coxph・survreg) で同じです。R はそこで失敗します: poly は止まり ("NA/NaN/Inf in foreign function call"、"0 (non-NA) cases")、scale の係数は NA、ns の係数は変わり、bs は境界の節点の外で NaN を予測します。x × 1e300 では R のモデルの関数の多くが止まり、x × 1e-300 では rq 以外のすべてが止まります。1e15 + x では R の節点と中心が 1e15 の刻みに丸まります (poly の予測が 4e-2、scale の切片が 1e-2 ずれます)。rStats.js は節点と中心を x の最小値からの差で計算します。
 - **式の変数がない新しいデータ** はエラーです (`object 'x' not found`)。R は当てはめた変数を式の環境から見つけ、当てはめた行で予測して警告を出します。
 - **境界の節点の外に節点を与えた `bs()`:** 当てはめ値は R と同じですが、係数は同じ空間の別の基底のものです。
 - **対応しないもの:** `survreg` の `cluster()` (その頑健な分散)、層・クラスター・計数過程のデータのある Cox の fit への `survfit`、オフセットのない fit (lmer・rlm・rq・multinom・betareg・tobit・manova: エラーで知らせます) の `offset()`、`aggregate()` の中の呼び出し、バッククォートの名前、[モデル式](formulas.md) にない関数。

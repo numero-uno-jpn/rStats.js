@@ -116,8 +116,9 @@ from the new data, which gives different predictions (log 1.6: with scale, exact
 
 1. **Nested calls are safe** (choice 2): `I(scale(x)^2)`, `log(poly(x, 2))` and the like reuse the fitted parameters
    in predictions; R recomputes them from the new data (log 1.6).
-2. **Scales and a common value** (log 5.1): poly, scale, ns and bs give the same coefficients and predictions for
-   x × 1e±300 and 1e15 + x as for x; R fails (errors, NA, NaN) or loses digits there.
+2. **Scales and a common value** (log 5.1, 6.1-6.2): poly, scale, ns and bs give the same coefficients and predictions
+   for x × 1e±300 and 1e15 + x as for x, in every entry point; R fails (errors, NA, NaN) or loses digits there. The
+   knots and scale's centre are differences from the smallest x (kept with it in the state).
 3. **New data without a variable of the formula** is an error ("object 'x' not found"); R takes the variable of the
    fit from the formula's environment (log 5.6).
 4. **A knot beyond the boundary knots** in bs(): the fitted values are R's, the coefficients are of another basis of
