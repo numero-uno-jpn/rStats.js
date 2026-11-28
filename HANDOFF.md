@@ -5,6 +5,16 @@
 
 ## セッション 44 で最初にやること (1.21.0 公開後、2026-11-28 に書いた)
 
+**その後 (セッション 43 の続き、2026-11-28):** Issue #571 を閉じ、作業ブランチを全部消し、HANDOFF を push した (下の 1〜3 は済み)。
+**デモの「描画」タブを充実させた (ユーザーの決定、main `3292dbce`、push 済み):** Observable Plot 0.6.19 (d3 7.9.0) と
+Plotly.js 4.3.0 を jsDelivr から遅延読み込みして本物のライブラリで描く。16 の図 (`demo/plotFigures.js`)、R の例のデータ
+(`demo/plot-data.json` を `oracle/demoplots.R` で生成)、自分の CSV、R との照合の表示、層の行の表と JSON・CSV のダウンロード、
+図ごとのコード、英日。npm の新しい版は不要 (1.21.0 の関数だけ)。検査: `test/demoPlots.test.ts` (全部の図の値が R と一致、
+コードの構文)、`test/browser/demo.mjs` (CDN の 3 つは node_modules で返す。devDependencies に d3・@observablehq/plot・
+plotly.js-dist-min)。公開中のページで 16 図 × データ × 2 ライブラリ = 52 が描け、R の照合 26/26。手引きの生存曲線の例も、
+群ごとの帯と点の打ち切りの印に直した (1 つの areaY で全群を描くと余分な帯が出る、tickY は x を順序尺度にする)。
+手元の作業ブランチ `dev/demo-plots` は消すか聞く。
+
 **公開済み (2026-11-28):** npm 1.21.0 (latest、stage id `b72d0bcb-...` をユーザーが承認。最初の承認は npm の自動の審査待ちで
 409、数分後に通った)。main `87037658` (= タグ v1.21.0 の元): 作業ブランチを squash した `c849e9bc` と、CI の Node 22 の直し
 `87037658` (density の出力の格子を最大値に対する差で比較。Node 22 の Math.pow の最終桁で帯域幅が 1 ulp ずれ、0 の近くの格子点
