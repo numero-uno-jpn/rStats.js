@@ -25,6 +25,7 @@ import type { Sample } from "../htest/types.js";
 import { parseFormula } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type ModelMatrixOptions } from "./modelMatrix.js";
+import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, isDataFrame, predictionMatrix } from "./formulaPredict.js";
 import { NON_ESTIMABLE_WARNING, nonEstimableRows } from "./estimable.js";
 import { checkDot, checkedDot } from "../linalg/dot.js";
 import { reported } from "../internal/warnings.js";
@@ -166,7 +167,10 @@ export interface LmFormulaResult extends LmResult {
 export function lmFormulaFit(formula: string, d: Design, aov: boolean): LmFormulaResult {
   const y = d.y;
   if (y === undefined) throw new TypeError("the formula has no response");
-  const core = fitLm(d.x, y, d.frame.weights, d.terms.intercept, true);
+  // offset() terms: the fit of y - offset, the offset added back to the fitted values (R's lm; summary's statistics
+  // are those of y - offset, as R's summary.lm subtracts the offset from the fitted values)
+  const off = d.offset;
+  const core = fitLm(d.x, off === undefined ? y : y.map((v, i) => v - off[i]!), d.frame.weights, d.terms.intercept, true);
   const r = core.result;
   const warnings = [...d.warnings];
   if (!aov) {
@@ -179,6 +183,7 @@ export function lmFormulaFit(formula: string, d: Design, aov: boolean): LmFormul
     const resvar = (core.rssScaled ?? core.rss) / r.dfResidual;
     if (Number.isFinite(resvar) && resvar < 1e-30 * (m * m + v)) warnings.push("essentially perfect fit: summary may be unreliable");
   }
+  if (off !== undefined) r.fittedValues = r.fittedValues.map((f, i) => f + off[i]!);
   const out: LmFormulaResult = {
     ...r,
     formula,
@@ -243,9 +248,11 @@ export function lm(x: MatrixInput | Sample, y: Sample, options?: LmOptions): LmR
 export function lm(x: string | MatrixInput | Sample, y: DataFrame | Sample, options: LmOptions | LmFormulaOptions = {}): LmResult | LmFormulaResult {
   checkOptions(options, LM_KEYS, "lm"); // generated: option-keys.mjs
   if (typeof x === "string") {
-    const d = design(parseFormula(x), y as DataFrame, { ...(options as LmFormulaOptions), dropUnusedLevels: true });
+    const parsed = parseFormula(x);
+    const d = design(parsed, y as DataFrame, { ...(options as LmFormulaOptions), dropUnusedLevels: true });
     const fit = setFitOptions(lmFormulaFit(x, d, false), options);
-    return reported("lm", setInputRowCount(fit, dataRowCount(y as DataFrame, d.terms.variables)));
+    const out = reported("lm", setInputRowCount(fit, dataRowCount(y as DataFrame, d.terms.variables)));
+    return attachFormulaInfo(out, formulaModelInfo(parsed, d, y as DataFrame, (options as LmFormulaOptions).contrasts));
   }
   return lmMatrix(x, y as Sample, options as LmOptions);
 }
@@ -643,7 +650,10 @@ export interface PredictOptions {
  * Predictions of a linear model at new values of the predictors, with standard errors and optionally intervals, for
  * an `lm` fit (`se.fit = TRUE`). Equivalent to R's `predict()`. Aliased columns are left out, as R does.
  *
- * @param newdata New predictor values, with the columns of `x` (no column of ones).
+ * @param newdata New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data
+ *   frame with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,
+ *   `factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offset()` terms are added;
+ *   rows with a missing value give NaN.
  *
  * @example
  * ```ts
@@ -656,7 +666,7 @@ export interface PredictOptions {
  */
 export function predict(
   fit: LmResult,
-  newdata: MatrixInput | Sample,
+  newdata: MatrixInput | Sample | DataFrame,
   options: PredictOptions = {},
 ): {
   /** Predicted values, one per row of `newdata`. */
@@ -673,11 +683,20 @@ export function predict(
   warnings?: string[];
 } {
   checkOptions(options, PREDICT_KEYS, "predict"); // generated: option-keys.mjs
-  const rows: number[][] =
-    newdata.length > 0 && typeof newdata[0] !== "number"
-      ? (newdata as MatrixInput).map((r) => Array.from(r))
-      : Array.from(newdata as Sample, (v) => [v]);
-  const X = rows.map((r) => (fit.intercept ? [1, ...r] : r));
+  let X: number[][];
+  let offset: number[] | undefined;
+  let frameWarnings: string[] = [];
+  if (isDataFrame(newdata)) {
+    const info = formulaInfoOf(fit);
+    if (info === undefined) throw new TypeError("newdata as a data frame needs a fit from a formula");
+    ({ x: X, offset, warnings: frameWarnings } = predictionMatrix(info, newdata));
+  } else {
+    const rows: number[][] =
+      newdata.length > 0 && typeof newdata[0] !== "number"
+        ? (newdata as MatrixInput).map((r) => Array.from(r))
+        : Array.from(newdata as Sample, (v) => [v]);
+    X = rows.map((r) => (fit.intercept ? [1, ...r] : r));
+  }
   if (X.some((r) => r.length !== fit.coefficients.length)) throw new RangeError("newdata must have one column per predictor of the fit");
   const rank = fit.rank;
   const piv = fit.qr.pivot.slice(0, rank);
@@ -685,11 +704,12 @@ export function predict(
   // R from the weights divided by 2^qw (#199): z is 2^(qw/2) times that of the weights given
   const qrHalf = -(QR_WEIGHT_EXPONENT.get(fit.qr) ?? 0) / 2;
   const used = fit.coefficients.flatMap((c, j) => (Number.isNaN(c) ? [] : [j]));
-  const values = X.map((r) => {
+  const values = X.map((r, i) => {
     const s = r.reduce((s, v, j) => (Number.isNaN(fit.coefficients[j]!) ? s : s + v * fit.coefficients[j]!), 0);
     // products of finite values may overflow while x'b is in range (2 * 1e308 - 2 * 1e308), or underflow while the
     // sum is tiny (#395): the exact inner product
-    return checkDot(s, 0) ? checkedDot(used.map((j) => r[j]!), used.map((j) => fit.coefficients[j]!), s) : s;
+    const xb = checkDot(s, 0) ? checkedDot(used.map((j) => r[j]!), used.map((j) => fit.coefficients[j]!), s) : s;
+    return offset === undefined ? xb : xb + offset[i]!;
   });
   // se: || R^-T x_piv || sigma, by forward substitution with R^T
   const forward = (x: readonly number[]): number[] => {
@@ -721,8 +741,11 @@ export function predict(
   const interval = options.interval ?? "none";
   if (interval !== "none" && interval !== "confidence" && interval !== "prediction") throw new RangeError(`invalid 'interval': ${String(interval)}`);
   // R's predict.lm (rankdeficient = "warnif"): the rows that are not estimable from a rank-deficient fit
-  const nonEstimable = nonEstimableRows(fit.qr, fit.rank, X);
-  const extra = nonEstimable.length > 0 ? { nonEstimable, warnings: [NON_ESTIMABLE_WARNING] } : {};
+  // (rows with a missing value of a data frame are not checked: their prediction is NaN)
+  const finiteRows = X.flatMap((r, i) => (r.every((v) => !Number.isNaN(v)) ? [i] : []));
+  const nonEstimable = finiteRows.length === X.length ? nonEstimableRows(fit.qr, fit.rank, X) : nonEstimableRows(fit.qr, fit.rank, finiteRows.map((i) => X[i]!)).map((k) => finiteRows[k]!);
+  const allWarnings = [...frameWarnings, ...(nonEstimable.length > 0 ? [NON_ESTIMABLE_WARNING] : [])];
+  const extra = { ...(nonEstimable.length > 0 ? { nonEstimable } : {}), ...(allWarnings.length > 0 ? { warnings: allWarnings } : {}) };
   if (interval === "none") return reported("predict", { fit: values, seFit, ...extra }, fit);
   const level = options.level ?? 0.95;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be between 0 and 1");

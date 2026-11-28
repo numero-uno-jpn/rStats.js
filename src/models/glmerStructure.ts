@@ -133,6 +133,7 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
   if (twoColumns && family.family !== "binomial") throw new TypeError("can't handle matrix-valued responses: consider using refit()");
   const numeric = (v: FrameVariable, name: string, message: string): number[] => {
     if (v.kind === "numeric") return v.values;
+    if (v.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
     // a logical column (levels FALSE and TRUE) is 0/1; a factor is accepted by binomial only (not in cbind)
     if (isLogicalColumn(frameData, name) && options.levels?.[name] === undefined) return v.codes.map((c) => (v.levels[c] === "TRUE" ? 1 : 0));
     throw new TypeError(message);

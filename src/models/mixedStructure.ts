@@ -149,6 +149,7 @@ function groupingFactorsOf(group: FormulaNode): string[][] {
  */
 function asFactor(v: FrameVariable): { levels: string[]; codes: number[] } {
   if (v.kind === "factor") return presentLevels(v);
+  if (v.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
   const distinct = [...new Set(v.values)].sort((a, b) => a - b);
   const levels: string[] = [];
   const index = new Map<string, number>();

@@ -6,7 +6,8 @@
 // columns, as chosen by the codes of src/models/formula.ts. Without an intercept the first factor found is coded by
 // indicators.
 
-import { parseFormula, termsOf, type FormulaNode, type ParsedFormula, type Terms } from "./formula.js";
+import { formulaCalls, parseFormula, termsOf, type FormulaNode, type ParsedFormula, type Terms } from "./formula.js";
+import { evalExpr, valueLength, type Expr, type FormulaState } from "./formulaExpr.js";
 import { modelFrame, type DataFrame, type FrameVariable, type ModelFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
 import { reported } from "../internal/warnings.js";
@@ -168,6 +169,10 @@ export interface Design {
    * contrasts are this design's.
    */
   rowsOf: (variables: readonly (FrameVariable | undefined)[], nRows: number) => number[][];
+  /** What the calls of the formula learned from the data (poly, scale, ns, bs, factor): reused for predictions */
+  formulaState: FormulaState;
+  /** The sum of the `offset()` variables (rows kept), if the formula has any */
+  offset?: number[];
 }
 
 /** Options of {@link design} */
@@ -190,6 +195,65 @@ export interface DesignOptions extends Omit<ModelMatrixOptions, "contrasts"> {
   contrastVariables?: readonly string[];
   /** Accept a response of any type, without `y` unless it is numeric (modelMatrix, as R's model.matrix) */
   anyResponse?: boolean;
+  /** Variables of several columns given directly (as modelFrame's `matrices`) */
+  matrices?: Record<string, { cols: readonly (readonly number[])[]; names: readonly string[] }>;
+  /**
+   * The state of a fit's calls: the data are new data for a prediction, the calls reuse what they learned in the fit
+   * (safe prediction), factor() levels not seen in the fit are an error, and infinite values are allowed
+   */
+  formulaState?: FormulaState;
+}
+
+/** A data frame with the values of the calls of a formula added as columns (and matrices), as R's model.frame */
+export interface EvaluatedCalls {
+  data: DataFrame;
+  matrices: Record<string, { cols: number[][]; names: string[] }>;
+  levels: Record<string, string[]>;
+  state: FormulaState;
+  warnings: string[];
+  /** The labels of the calls evaluated */
+  labels: string[];
+}
+
+/**
+ * Evaluates the calls (by label) on the data: each becomes a column (numbers, logicals, strings, or a factor with
+ * its levels) or a matrix (poly, ns, bs), over all the rows of the data (R evaluates them before dropping the rows
+ * with missing values). With `state`, the calls reuse it (prediction); otherwise they record what they learn.
+ */
+export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame, state?: FormulaState): EvaluatedCalls {
+  const out: DataFrame = { ...data };
+  const matrices: Record<string, { cols: number[][]; names: string[] }> = {};
+  const levels: Record<string, string[]> = {};
+  const warnings: string[] = [];
+  const learned: FormulaState = state === undefined ? {} : { ...state };
+  const n = Object.values(data)[0]?.length ?? 0;
+  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: learned, predicting: state !== undefined, warnings };
+  for (const [label, expr] of calls) {
+    const v = evalExpr(expr, ctx);
+    const len = valueLength(v);
+    if (len !== n && !(len === 1 && n > 0)) throw new RangeError(`variable lengths differ (found for '${label}')`);
+    const fill = <T,>(a: T[]): T[] => (len === n ? a : new Array<T>(n).fill(a[0]!));
+    switch (v.k) {
+      case "num":
+        out[label] = fill(v.v);
+        break;
+      case "lgl":
+        out[label] = fill(v.v);
+        break;
+      case "str":
+        out[label] = fill(v.v);
+        break;
+      case "fac":
+        out[label] = fill(v.codes.map((c) => (c < 0 ? null : v.levels[c]!)));
+        levels[label] = v.levels;
+        break;
+      case "mat":
+        if (v.cols.length === 1 && v.names.length === 1 && v.names[0] === "") out[label] = fill(v.cols[0]!);
+        else matrices[label] = { cols: v.cols.map(fill), names: v.names };
+        break;
+    }
+  }
+  return { data: out, matrices, levels, state: learned, warnings, labels: [...calls.keys()] };
 }
 
 /**
@@ -202,11 +266,30 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
   const terms = termsOf(parsed, Object.keys(data), rhs);
   if (options.intercept !== undefined) terms.intercept = options.intercept;
   const frameNames = [...terms.variables, ...(options.extraVariables ?? []).filter((v) => !terms.variables.includes(v))];
+  // the calls of the formula (log(x), poly(x, 2), offset(...), a response log(y), ...), evaluated on the data
+  const calls = formulaCalls(parsed, rhs);
+  for (const name of [...calls.keys()]) if (!frameNames.includes(name)) calls.delete(name);
+  const evaluated = calls.size === 0 ? undefined : evaluateCalls(calls, data, options.formulaState);
+  const frameData = evaluated?.data ?? data;
   const frameOptions: Parameters<typeof modelFrame>[2] = {};
-  if (options.levels !== undefined) frameOptions.levels = options.levels;
+  const levelsGiven = evaluated === undefined || Object.keys(evaluated.levels).length === 0 ? options.levels : { ...evaluated.levels, ...options.levels };
+  if (levelsGiven !== undefined) frameOptions.levels = levelsGiven;
   if (options.weights !== undefined) frameOptions.weights = options.weights;
   if (options.dropUnusedLevels !== undefined) frameOptions.dropUnusedLevels = options.dropUnusedLevels;
-  const frame = modelFrame(data, frameNames, frameOptions);
+  const matrices = evaluated === undefined ? options.matrices : { ...options.matrices, ...evaluated.matrices };
+  if (matrices !== undefined) frameOptions.matrices = matrices;
+  const frame = modelFrame(frameData, frameNames, frameOptions);
+  // an infinite value made by a call (log(0)) is an error in a fit (R: "NA/NaN/Inf in 'x'"); NaN rows were dropped
+  if (evaluated !== undefined && options.formulaState === undefined) {
+    for (const label of evaluated.labels) {
+      const fv = frame.variables[frameNames.indexOf(label)];
+      const vals = fv?.kind === "numeric" ? fv.values : fv?.kind === "matrix" ? fv.columns.flat() : [];
+      if (vals.some((v) => !Number.isFinite(v))) {
+        const role = parsed.response === label ? "y" : "x";
+        throw new RangeError(`NA/NaN/Inf in '${role}': the variable '${label}' has infinite values`);
+      }
+    }
+  }
   const vars = frame.variables;
   const nr = frame.rows.length;
   // the terms that get columns, and the code of each variable in them
@@ -254,6 +337,7 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
       const values = vs[v]!;
       const name = terms.variables[v]!;
       if (fv.kind === "numeric") return [{ name, values: (values as { values: number[] }).values }];
+      if (fv.kind === "matrix") return fv.colNames.map((cn, j) => ({ name: name + cn, values: (values as { columns: number[][] }).columns[j]! }));
       // own properties only: a factor named toString has the default contrast unless one is given
       const given = options.contrasts !== undefined && Object.hasOwn(options.contrasts, name) ? options.contrasts[name] : undefined;
       const contrast = code === 2 ? "indicators" : (options.allContrasts ?? given ?? "contr.treatment");
@@ -289,7 +373,17 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
   // (the warnings of terms() come first, those of model.matrix() after: the absent contrasts, then the response's term)
   const fromTerms = terms.warnings.filter((w) => !w.startsWith("problem with term"));
   const warnings = [...fromTerms, ...contrastWarnings, ...terms.warnings.filter((w) => !fromTerms.includes(w))];
-  const out: Design = { terms, frame, x, colNames, assign, warnings, rowsOf };
+  if (evaluated !== undefined) for (const w of evaluated.warnings) if (!warnings.includes(w)) warnings.push(w);
+  const out: Design = { terms, frame, x, colNames, assign, warnings, rowsOf, formulaState: evaluated?.state ?? options.formulaState ?? {} };
+  if (terms.offsets.length > 0) {
+    const off = new Array<number>(nr).fill(0);
+    for (const v of terms.offsets) {
+      const fv = vars[v]!;
+      if (fv.kind !== "numeric") throw new TypeError(`the offset '${terms.variables[v]}' must be numeric`);
+      fv.values.forEach((t, i) => (off[i]! += t));
+    }
+    out.offset = off;
+  }
   if (terms.response >= 0) {
     const r = vars[terms.response]!;
     if (r.kind === "numeric") out.y = r.values;

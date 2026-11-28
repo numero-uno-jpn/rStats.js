@@ -220,6 +220,7 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
   };
   /** The values of a column as the frame variable `fv` of the fit (a factor's codes in the fit's levels; -1 missing) */
   const variableOf = (name: string, fv: FrameVariable): FrameVariable => {
+    if (fv.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
     const col = fetch(name);
     if (fv.kind === "numeric") {
       const values = Array.from(col as ArrayLike<number | string | boolean | null>, (x) => {

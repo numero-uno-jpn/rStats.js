@@ -289,6 +289,7 @@ export function fullDummyMatrix(desc: FixedEffectsDescription): { x: number[][];
   const partsOf = (name: string): { name: string; values: number[] }[] => {
     const fv = frameOf.get(name)!;
     if (fv.kind === "numeric") return [{ name, values: fv.values }];
+    if (fv.kind === "matrix") return fv.colNames.map((cn, j) => ({ name: name + cn, values: fv.columns[j]! }));
     return fv.levels.map((level, l) => ({ name: name + level, values: fv.codes.map((c) => (c === l ? 1 : 0)) }));
   };
   for (const t of desc.terms) {
@@ -315,8 +316,10 @@ export function fullDummyMatrix(desc: FixedEffectsDescription): { x: number[][];
 export function treatmentModelMatrix(desc: FixedEffectsDescription): { x: number[][]; colNames: string[]; assign: number[] } {
   const data: DataFrame = {};
   const levels: Record<string, readonly string[]> = {};
+  const matrices: Record<string, { cols: number[][]; names: string[] }> = {};
   for (const { name, frame } of desc.variables) {
     if (frame.kind === "numeric") data[name] = frame.values;
+    else if (frame.kind === "matrix") matrices[name] = { cols: frame.columns, names: frame.colNames };
     else {
       data[name] = frame.codes.map((c) => frame.levels[c]!);
       levels[name] = frame.levels;
@@ -327,7 +330,7 @@ export function treatmentModelMatrix(desc: FixedEffectsDescription): { x: number
   // the variables listed in the order of the formula (for the names of the columns), the terms expanded
   const parsed = { response: undefined, rhs: sum(desc.variables.map((v) => variable(v.name))) ?? ONE };
   const termNodes = desc.terms.map((t) => t.variables.map(variable).reduce((l, r) => ({ type: "binary", op: ":", left: l, right: r })));
-  const d = design(parsed, data, { levels, intercept: desc.intercept }, sum(termNodes) ?? ONE);
+  const d = design(parsed, data, { levels, intercept: desc.intercept, matrices }, sum(termNodes) ?? ONE);
   let keep = d.colNames.map((_, j) => j);
   if (keep.length > 0) {
     const decomposition = qr(d.x);

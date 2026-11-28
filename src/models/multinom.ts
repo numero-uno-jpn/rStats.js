@@ -264,6 +264,7 @@ export function multinom(formula: string, data: DataFrame, options: MultinomOpti
   // a numeric response becomes a factor of its sorted distinct values, as R's as.factor
   let levels: string[], codes: number[];
   if (response.kind === "factor") { levels = response.levels.slice(); codes = response.codes.slice(); }
+  else if (response.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
   else {
     const distinct = [...new Set(response.values)].sort((a, b) => a - b);
     levels = distinct.map(String);

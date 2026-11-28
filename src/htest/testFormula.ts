@@ -23,6 +23,7 @@ interface GroupFactor {
  */
 function groupFactor(v: FrameVariable): GroupFactor {
   if (v.kind === "factor") return presentLevels(v);
+  if (v.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
   const sorted = [...new Set(v.values)].sort((a, b) => a - b);
   const levels = [...new Set(sorted.map(formatR))];
   const position = new Map(levels.map((l, i) => [l, i]));

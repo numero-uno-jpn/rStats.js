@@ -18,10 +18,15 @@
 // choice G1 in oracle/glmer-behaviour.md; R evaluates any expression there).
 
 import { formatR } from "../htest/core/simulate.js";
+import { checkFunctions, deparseExpr, exprVariables, NAME as EXPR_NAME, parseExpr, type Expr } from "./formulaExpr.js";
 
 /** A node of a parsed formula. */
 export type FormulaNode =
-  | { type: "var"; name: string }
+  /**
+   * A variable: a column, or a call such as `log(x)` (`expr`, the name being its label as R deparses it); `special`
+   * marks `offset()`, `strata()` and `cluster()`
+   */
+  | { type: "var"; name: string; expr?: Expr; special?: "offset" | "strata" | "cluster" }
   | { type: "dot" }
   | { type: "num"; value: number; text: string }
   | { type: "binary"; op: "+" | "-" | "*" | "/" | ":" | "%in%" | "^"; left: FormulaNode; right: FormulaNode }
@@ -39,10 +44,13 @@ export interface ParsedFormula {
   responseColumns?: [string, string];
   /** The right-hand side. */
   rhs: FormulaNode;
+  /** A response that is a call or arithmetic (`log(y)`, `y / 10`, `Surv(time, status)`); `response` is its label. */
+  responseExpr?: Expr;
 }
 
 type Token =
   | { kind: "name"; text: string }
+  | { kind: "call"; text: string; expr: Expr }
   | { kind: "num"; text: string }
   | { kind: "op"; text: string }
   | { kind: "end" };
@@ -55,9 +63,44 @@ const invalid = (why: string): Error => new SyntaxError(`invalid formula: ${why}
  * symbols, combining marks, `.` and `_`. The classes are Unicode properties: R on Windows takes the same letters and
  * digits, but no combining marks and nothing outside the BMP (R on Linux takes both, from glibc's tables).
  */
-const NAME = /^(?:[\p{L}\p{Nl}.]|(?![0-9])\p{Nd})[\p{L}\p{Nl}\p{Nd}\p{M}._]*/u;
+const NAME = EXPR_NAME;
 
-function tokenize(s: string, allowBars: boolean, allowComma = false): Token[] {
+/** The end (exclusive) of the parenthesised text starting at s[open] === "(", skipping strings */
+function matchParen(s: string, open: number): number {
+  let depth = 0;
+  for (let i = open; i < s.length; i++) {
+    const c = s[i]!;
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < s.length && s[j] !== c) j += s[j] === "\\" ? 2 : 1;
+      i = j;
+      continue;
+    }
+    if (c === "(") depth++;
+    else if (c === ")" && --depth === 0) return i + 1;
+  }
+  throw invalid("missing ')'");
+}
+
+/** The index of the top-level `~` of a formula (outside parentheses and strings), or -1 */
+function tildeIndex(s: string): number {
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]!;
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < s.length && s[j] !== c) j += s[j] === "\\" ? 2 : 1;
+      i = j;
+      continue;
+    }
+    if (c === "(") depth++;
+    else if (c === ")") depth--;
+    else if (c === "~" && depth === 0) return i;
+  }
+  return -1;
+}
+
+function tokenize(s: string, allowBars: boolean, allowComma = false, allowError = false): Token[] {
   const out: Token[] = [];
   let i = 0;
   while (i < s.length) {
@@ -74,6 +117,18 @@ function tokenize(s: string, allowBars: boolean, allowComma = false): Token[] {
     }
     const name = NAME.exec(s.slice(i));
     if (name !== null) {
+      const after = /^\s*/.exec(s.slice(i + name[0].length))![0].length + i + name[0].length;
+      // a call (log(x), I(x^2), poly(x, 2), ...), except Error() of aov, read whole as an expression
+      if (s[after] === "(" && !(allowError && name[0] === "Error")) {
+        if (name[0] === "Error") throw invalid("Error() terms are only allowed in aov");
+        const end = matchParen(s, after);
+        const text = s.slice(i, end);
+        const expr = parseExpr(text);
+        checkFunctions(expr);
+        out.push({ kind: "call", text, expr });
+        i = end;
+        continue;
+      }
       out.push({ kind: "name", text: name[0] });
       i += name[0].length;
       continue;
@@ -114,7 +169,10 @@ const UNARY = 5;
  */
 export function parseFormula(formula: string, allowError = false, allowBars = false, allowCbind = false): ParsedFormula {
   if (typeof formula !== "string") throw new TypeError("the formula must be a string");
-  const toks = tokenize(formula, allowBars, allowCbind);
+  const tilde = tildeIndex(formula);
+  if (tilde < 0) throw invalid("the response must be a variable name followed by '~'");
+  const lhsText = formula.slice(0, tilde).trim();
+  const toks = tokenize(formula.slice(tilde), allowBars, false, allowError);
   let pos = 0;
   const peek = (): Token => toks[pos]!;
   const next = (): Token => toks[pos++]!;
@@ -122,6 +180,12 @@ export function parseFormula(formula: string, allowError = false, allowBars = fa
 
   function primary(): FormulaNode {
     const t = next();
+    if (t.kind === "call") {
+      const e = t.expr as Extract<Expr, { t: "call" }>;
+      if (e.fn === "Surv") throw invalid("Surv() belongs on the left-hand side");
+      const special = e.fn === "offset" || e.fn === "strata" || e.fn === "cluster" ? e.fn : undefined;
+      return special === undefined ? { type: "var", name: deparseExpr(e), expr: e } : { type: "var", name: deparseExpr(e), expr: e, special };
+    }
     if (t.kind === "name") {
       if (isOp(peek(), "(")) {
         if (t.text !== "Error" || !allowError) throw invalid(`function calls are not supported (${t.text})`);
@@ -163,27 +227,33 @@ export function parseFormula(formula: string, allowError = false, allowBars = fa
 
   let response: string | undefined;
   let responseColumns: [string, string] | undefined;
-  const t0 = toks[0]!;
-  if (allowCbind && t0.kind === "name" && t0.text === "cbind" && isOp(toks[1]!, "(")) {
-    // cbind(a, b) ~: two column names (a comma is a token only here; anywhere else it is unexpected)
-    const a = toks[2]!;
-    const b = toks[4]!;
-    const isName = (t: Token): boolean => t.kind === "name" && t.text !== "." && !/^\.[0-9]/.test(t.text);
-    if (!(isName(a) && isOp(toks[3]!, ",") && isName(b) && isOp(toks[5]!, ")") && isOp(toks[6]!, "~"))) {
-      throw invalid("the response cbind() must have two column names: cbind(successes, failures)");
-    }
-    responseColumns = [(a as { text: string }).text, (b as { text: string }).text];
+  let responseExpr: Expr | undefined;
+  const cb = /^cbind\s*\(\s*([^,()\s]+)\s*,\s*([^,()\s]+)\s*\)$/.exec(lhsText);
+  const isName = (t: string): boolean => NAME.exec(t)?.[0] === t && t !== "." && !/^\.[0-9]/.test(t);
+  if (allowCbind && /^cbind\s*\(/.test(lhsText)) {
+    // cbind(a, b) ~: two column names
+    if (cb === null || !isName(cb[1]!) || !isName(cb[2]!)) throw invalid("the response cbind() must have two column names: cbind(successes, failures)");
+    responseColumns = [cb[1]!, cb[2]!];
     response = responseColumns[0];
-    pos = 6;
-  } else if (!isOp(peek(), "~")) {
-    const t = next();
-    if (t.kind !== "name" || t.text === "." || !isOp(peek(), "~")) throw invalid("the response must be a variable name followed by '~'");
-    response = t.text;
+  } else if (lhsText !== "") {
+    if (isName(lhsText)) response = lhsText;
+    else {
+      const e = parseExpr(lhsText);
+      checkFunctions(e);
+      if (e.t === "name") response = e.v;
+      else if (e.t === "num" || e.t === "str" || e.t === "bool") throw invalid("the response must be a variable name followed by '~'");
+      else {
+        responseExpr = e;
+        response = deparseExpr(e);
+      }
+    }
   }
   next(); // ~
   const rhs = expr(0);
   if (peek().kind !== "end") throw invalid("unexpected input after the formula");
-  return responseColumns === undefined ? { response, rhs } : { response, responseColumns, rhs };
+  const out: ParsedFormula = responseColumns === undefined ? { response, rhs } : { response, responseColumns, rhs };
+  if (responseExpr !== undefined) out.responseExpr = responseExpr;
+  return out;
 }
 
 /** The `Error()` terms of a right-hand side (summands, possibly in parentheses) and the right-hand side without them. */
@@ -325,6 +395,8 @@ export interface Terms {
   responseTerm: number;
   /** Warnings of the expansion. */
   warnings: string[];
+  /** The variables that are offsets (`offset(...)`), as indices into `variables` (R's offset attribute). */
+  offsets: number[];
 }
 
 /** The variable names of a node, in order of first appearance (`.` expands to `dot`) */
@@ -394,7 +466,8 @@ export function expandRhs(
   const L = (n: FormulaNode, negated: boolean): number[][] => {
     switch (n.type) {
       case "var":
-        return [[index(n.name)]];
+        // offset() is a variable of the model frame, not a term
+        return n.special === "offset" ? [] : [[index(n.name)]];
       case "dot":
         return dot.map((v) => [index(v)]);
       case "num":
@@ -474,6 +547,38 @@ export function expandRhs(
 }
 
 /**
+ * The columns `.` stands for: those of the data that are not variables of the response (both of cbind(a, b); all
+ * those of a response that is a call or arithmetic: log(y) ~ . leaves y out). Variables used elsewhere on the
+ * right-hand side stay (R: y ~ . + log(x) keeps x, and a variable only in offset() is in the dot).
+ */
+export function dotColumns(parsed: ParsedFormula, columns: readonly string[]): string[] {
+  const { response, responseColumns } = parsed;
+  const lhsVars = parsed.responseExpr === undefined ? [] : exprVariables(parsed.responseExpr);
+  return columns.filter((c) => c !== response && !(responseColumns?.includes(c) ?? false) && !lhsVars.includes(c));
+}
+
+/** The right-hand side with `.` replaced by the sum of the columns it stands for (what a fit keeps for predictions) */
+export function expandDot(n: FormulaNode, dot: readonly string[]): FormulaNode {
+  switch (n.type) {
+    case "dot": {
+      const vars = dot.map((name): FormulaNode => ({ type: "var", name }));
+      if (vars.length === 0) return { type: "num", value: 0, text: "0" };
+      return { type: "paren", arg: vars.reduce((l, r) => ({ type: "binary", op: "+", left: l, right: r })) };
+    }
+    case "binary":
+      return { ...n, left: expandDot(n.left, dot), right: expandDot(n.right, dot) };
+    case "unary":
+    case "paren":
+    case "Error":
+      return { ...n, arg: expandDot(n.arg, dot) };
+    case "bar":
+      return { ...n, lhs: expandDot(n.lhs, dot), group: expandDot(n.group, dot) };
+    default:
+      return n;
+  }
+}
+
+/**
  * The terms of a formula: expansion, sorting by degree, labels, and R's factor codes.
  *
  * @param columns The columns of the data (for `.`).
@@ -482,7 +587,7 @@ export function expandRhs(
 export function termsOf(parsed: ParsedFormula, columns: readonly string[], rhs: FormulaNode | undefined = parsed.rhs): Terms {
   const { response, responseColumns } = parsed;
   // (`.` stands for the columns that are not in the response, both of cbind(a, b))
-  const dot = columns.filter((c) => c !== response && !(responseColumns?.includes(c) ?? false));
+  const dot = dotColumns(parsed, columns);
   // the response first; the second column of cbind(a, b) next, so that the model frame drops its missing rows too
   const variables: string[] = response === undefined ? [] : [response];
   if (responseColumns !== undefined && responseColumns[1] !== response) variables.push(responseColumns[1]);
@@ -515,5 +620,66 @@ export function termsOf(parsed: ParsedFormula, columns: readonly string[], rhs: 
     factors,
     responseTerm,
     warnings,
+    offsets: offsetVariables(parsed.rhs).map(index).filter((i) => i >= 0),
   };
+}
+
+/** The labels of the `offset()` variables of a right-hand side, in order */
+export function offsetVariables(rhs: FormulaNode | undefined): string[] {
+  const out: string[] = [];
+  const walk = (n: FormulaNode | undefined): void => {
+    if (n === undefined) return;
+    switch (n.type) {
+      case "var":
+        if (n.special === "offset" && !out.includes(n.name)) out.push(n.name);
+        return;
+      case "binary":
+        walk(n.left);
+        walk(n.right);
+        return;
+      case "unary":
+      case "paren":
+      case "Error":
+        walk(n.arg);
+        return;
+      case "bar":
+        walk(n.lhs);
+        walk(n.group);
+        return;
+      default:
+    }
+  };
+  walk(rhs);
+  return out;
+}
+
+/** The calls of a formula (the response's and those of the right-hand sides given), by label */
+export function formulaCalls(parsed: ParsedFormula, ...rhss: (FormulaNode | undefined)[]): Map<string, Expr> {
+  const out = new Map<string, Expr>();
+  if (parsed.responseExpr !== undefined && parsed.response !== undefined) out.set(parsed.response, parsed.responseExpr);
+  const walk = (n: FormulaNode | undefined): void => {
+    if (n === undefined) return;
+    switch (n.type) {
+      case "var":
+        if (n.expr !== undefined && !out.has(n.name)) out.set(n.name, n.expr);
+        return;
+      case "binary":
+        walk(n.left);
+        walk(n.right);
+        return;
+      case "unary":
+      case "paren":
+      case "Error":
+        walk(n.arg);
+        return;
+      case "bar":
+        walk(n.lhs);
+        walk(n.group);
+        return;
+      default:
+    }
+  };
+  walk(parsed.rhs);
+  for (const r of rhss) walk(r);
+  return out;
 }
