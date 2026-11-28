@@ -430,6 +430,7 @@ function survregFormula(formula: string, data: DataFrame, options: SurvregFormul
   // the strata as their numbers (R's order), named afterwards
   if (f.strata !== undefined) o.strata = f.strata.codes;
   const fit = survregArrays(f.time, f.status, f.x, o);
+  if (f.warnings.length > 0) fit.warnings = [...f.warnings, ...fit.warnings.filter((w) => !f.warnings.includes(w))];
   const names = [...(f.intercept ? ["(Intercept)"] : []), ...f.colNames];
   const p = fit.coefNames.length;
   fit.coefNames = names;

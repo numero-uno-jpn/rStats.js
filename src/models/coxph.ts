@@ -873,6 +873,7 @@ function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOpt
   if (f.strata !== undefined) o.strata = f.strata.codes;
   if (f.cluster !== undefined) o.cluster = f.cluster;
   const fit = fitCoxph(f.time, f.status, f.x, o).result;
+  if (f.warnings.length > 0) fit.warnings = [...f.warnings, ...fit.warnings.filter((w) => !f.warnings.includes(w))];
   const out: CoxphFormulaResult = Object.assign(fit, {
     formula,
     coefNames: f.colNames,

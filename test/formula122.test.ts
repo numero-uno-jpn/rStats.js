@@ -272,3 +272,100 @@ describe("Surv() formulas", () => {
     expect(z.rowNames).toEqual(r.coxzph_terms_false.value.rows);
   });
 });
+
+describe("edge cases (test/fixtures/formula122edge.json from oracle/formula122edge.R; log 5)", () => {
+  const ed = (JSON.parse(readFileSync(new URL("./fixtures/formula122edge.json", import.meta.url), "utf8")) as Record<string, any>).edge;
+  const x = [4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25];
+  const y = [2, 4, 16, 10, 18, 17, 24, 34, 26, 20, 32, 40, 42, 36, 48, 66, 54, 70, 85];
+  const nd = [2, 13, 30];
+  const same = (fit: { coefNames: string[]; coefficients: number[]; fittedValues: number[] }, r: any, pred?: number[]): void => {
+    expect(fit.coefNames).toEqual(names(r.value.names));
+    expect(maxRel(fit.coefficients, r.value.coef)).toBeLessThan(1e-9);
+    expect(maxRel(fit.fittedValues, r.value.fitted)).toBeLessThan(1e-11);
+    if (pred !== undefined) expect(maxRel(pred, r.value.pred)).toBeLessThan(1e-11);
+  };
+  it("the bases do not depend on the scale of x (1e±300, R fails or loses accuracy) or on a common value 1e15", () => {
+    for (const f of ["y ~ poly(x, 2)", "y ~ ns(x, df = 3)", "y ~ bs(x, df = 4)", "y ~ scale(x)"]) {
+      const base = lm(f, { x, y });
+      const pBase = predict(base, { x: nd }).fit;
+      for (const s of [1e300, 1e-300]) {
+        const fit = lm(f, { x: x.map((v) => v * s), y });
+        expect(maxRel(fit.coefficients, base.coefficients), `${f} at ${s}`).toBeLessThan(1e-12);
+        expect(maxRel(predict(fit, { x: nd.map((v) => v * s) }).fit, pBase), `${f} at ${s}`).toBeLessThan(1e-12);
+      }
+      const c = lm(f, { x: x.map((v) => 1e15 + v), y });
+      expect(maxRel(c.fittedValues, base.fittedValues), `${f} at 1e15`).toBeLessThan(1e-12);
+      expect(maxRel(predict(c, { x: nd.map((v) => 1e15 + v) }).fit, pBase), `${f} at 1e15`).toBeLessThan(1e-12);
+    }
+    // where R is right, the same values
+    same(lm("y ~ poly(x, 2, raw = TRUE)", { x: x.map((v) => v * 1e-300), y }), ed["scale_1e-300_raw"]);
+    expect(() => lm("y ~ poly(x, 2, raw = TRUE)", { x: x.map((v) => v * 1e300), y })).toThrow(/NA\/NaN\/Inf in 'x'/);
+  });
+  it("ties, few unique values, small and constant samples, df too small, collinear bases", () => {
+    const dt = { x: [1, 1, 1, 2, 2, 3, 3, 3], y: [1, 2, 1.5, 3, 3.2, 5, 4.8, 5.1] };
+    same(lm("y ~ poly(x, 2)", dt), ed.ties_poly2);
+    expect(() => lm("y ~ poly(x, 3)", dt)).toThrow(ed.ties_poly3.error);
+    same(lm("y ~ bs(x, df = 5)", dt), ed.ties_bs);
+    same(lm("y ~ ns(x, df = 3)", dt), ed.ties_ns);
+    const nsSmall = lm("y ~ ns(x, df = 0)", { x, y });
+    same(nsSmall, ed.ns_df_small);
+    expect(nsSmall.warnings).toContain(ed.ns_df_small.warnings);
+    same(lm("y ~ bs(x, df = 2)", { x, y }), ed.bs_df_small);
+    same(lm("y ~ poly(x, 1)", { x: [1, 2], y: [3, 5] }), ed.n2_poly1);
+    expect(() => lm("y ~ scale(x)", { x: [3], y: [1] })).toThrow(ed.n1_scale.error);
+    expect(() => lm("y ~ scale(x)", { x: [2, 2, 2, 2, 2], y: [1, 2, 3, 4, 5] })).toThrow(ed.const_scale.error);
+    expect(() => lm("y ~ poly(x, 1)", { x: [2, 2, 2, 2, 2], y: [1, 2, 3, 4, 5] })).toThrow(ed.const_poly.error);
+    same(lm("y ~ poly(x, 2) + x + I(x^2)", { x, y }), ed.collinear);
+    // a knot beyond the boundary knots: R's fitted values (the coefficients are of another basis of the same space)
+    expect(maxRel(lm("y ~ bs(x, knots = c(10, 40))", { x, y }).fittedValues, ed.bs_knot_outside.value.fitted)).toBeLessThan(1e-11);
+  });
+  it("missing values: the calls learn from every row with x (also those dropped for the response), as R", () => {
+    const xm: (number | null)[] = x.slice();
+    xm[2] = null;
+    same(lm("y ~ scale(x)", { x: xm, y }), ed.na_x_scale, predict(lm("y ~ scale(x)", { x: xm, y }), { x: nd }).fit);
+    same(lm("y ~ ns(x, df = 3)", { x: xm, y }), ed.na_x_ns, predict(lm("y ~ ns(x, df = 3)", { x: xm, y }), { x: nd }).fit);
+    const ym: (number | null)[] = y.slice();
+    ym[0] = null;
+    ym[18] = null;
+    for (const [f, k] of [["y ~ poly(x, 2)", "na_y_poly"], ["y ~ scale(x)", "na_y_scale"], ["y ~ ns(x, df = 3)", "na_y_ns"]] as const) {
+      const fit = lm(f, { x, y: ym });
+      same(fit, ed[k], predict(fit, { x: nd }).fit);
+    }
+    const w = x.map((_, i) => [1, 2, 3][i % 3]!);
+    const fw = lm("y ~ poly(x, 2)", { x, y }, { weights: w });
+    same(fw, ed.weights_poly, predict(fw, { x: nd }).fit);
+  });
+  it("new data with a missing column is an error (R takes the fit's variable from the environment)", () => {
+    const fit = lm("y ~ poly(x, 2) + log(x)", { x, y });
+    expect(() => predict(fit, { z: [1] })).toThrow("object 'x' not found");
+    expect(maxRel(predict(fit, { x: [5, null] }).fit, ed.new_na.value)).toBeLessThan(1e-11);
+  });
+  it("the dot with nothing left, offsets of log(0) and of a missing value", () => {
+    same(lm("y ~ .", { y }), ed.dot_nothing);
+    same(lm("log(y) ~ . - x", { x, y }), ed.dot_all_used);
+    expect(() => glm("cnt ~ x + offset(log(t))", { cnt: [1, 3, 2, 5, 4], t: [0, 1, 2, 3, 4], x: [1, 2, 3, 4, 5] }, { family: "poisson" })).toThrow(/NA\/NaN\/Inf/);
+    const f = glm("cnt ~ x + offset(log(t))", { cnt: [1, 3, 2, 5, 4], t: [null, 1, 2, 3, 4], x: [1, 2, 3, 4, 5] }, { family: "poisson" });
+    expect(maxRel(f.coefficients, ed.offset_na.value.coef)).toBeLessThan(1e-9);
+  });
+  it("Surv: all censored, one event, a stratum of one row, clusters, status codes", () => {
+    const sd = { time: [5, 3, 8, 1, 9, 4, 7, 2], status: [1, 1, 0, 1, 0, 1, 0, 1], x: [1.2, 0.3, -0.5, 2, 0.7, 0.1, 1.1, -0.2], g: ["a", "a", "a", "a", "b", "b", "b", "c"], id: [1, 1, 2, 2, 3, 3, 4, 5] };
+    const cx = (f: string, d: DataFrame, k: string, tol = 1e-9): void => {
+      const fit = coxph(f, d);
+      const e = ed[k].value;
+      expect(maxRel(fit.coefficients, e.coef), k).toBeLessThan(tol);
+      expect([fit.n, fit.nevent]).toEqual([e.n, e.nevent]);
+      for (const w of [ed[k].warnings].flat()) expect(fit.warnings).toContain(w);
+    };
+    cx("Surv(time, s) ~ x", { ...sd, s: [0, 0, 0, 0, 0, 0, 0, 0] }, "surv_all_censored");
+    cx("Surv(time, s) ~ x", { ...sd, s: [1, 0, 0, 0, 0, 0, 0, 0] }, "surv_one_event", 1e-6);
+    cx("Surv(time, status) ~ x + strata(g)", sd, "surv_stratum_one");
+    cx("Surv(time, status) ~ x + cluster(id)", sd, "surv_cluster");
+    cx("Surv(time, s) ~ x", { ...sd, s: [1, 2, 3, 1, 2, 3, 1, 2] }, "surv_status3", 1e-6);
+    cx("Surv(time, s) ~ x", { ...sd, s: [1, 1, 1, 1, 1, 1, 1, 1] }, "surv_status_all1");
+    cx("Surv(time, status + 1) ~ x", sd, "surv_status_12");
+    expect(survfit("Surv(time, s) ~ 1", { ...sd, s: [0, 0, 0, 0, 0, 0, 0, 0] }).surv).toEqual(ed.survfit_all_censored.value.surv);
+    expect(maxRel(survfit("Surv(time, status) ~ g", sd).surv, ed.survfit_one_group_row.value.surv)).toBeLessThan(1e-12);
+    const sr = survreg("Surv(time, status) ~ x + strata(g)", sd);
+    expect(maxRel(sr.scale, ed.survreg_stratum_one.value.scale)).toBeLessThan(1e-7);
+  });
+});

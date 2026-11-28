@@ -112,6 +112,36 @@ from the new data, which gives different predictions (log 1.6: with scale, exact
    transformed terms (lm, glm, multinom, polr, rlm, rq, geeglm, betareg, tobit, lda, mixed models, coxph, survreg);
    factor levels unseen in the fit are an error as R.
 
+# Departures from R (R's errors are not imitated; the user, 2026-11-27)
+
+1. **Nested calls are safe** (choice 2): `I(scale(x)^2)`, `log(poly(x, 2))` and the like reuse the fitted parameters
+   in predictions; R recomputes them from the new data (log 1.6).
+2. **Scales and a common value** (log 5.1): poly, scale, ns and bs give the same coefficients and predictions for
+   x × 1e±300 and 1e15 + x as for x; R fails (errors, NA, NaN) or loses digits there.
+3. **New data without a variable of the formula** is an error ("object 'x' not found"); R takes the variable of the
+   fit from the formula's environment (log 5.6).
+4. **A knot beyond the boundary knots** in bs(): the fitted values are R's, the coefficients are of another basis of
+   the same space (log 5.4).
+5. **survreg with cluster()** is an error (the robust variance of survreg is not implemented); **survfit on a Cox fit
+   with strata or counting-process data** is an error (survfitCoxph supports neither). **aggregate()** takes plain
+   columns only (it is not a model). **offset()** is an error in the fits that do not take an offset (lmer, rlm, rq,
+   multinom, betareg, tobit, manova); lm, glm, glmer and survreg take it (geeglm and polr read `offset(column)` as
+   before).
+
+# Implementation (2026-11-29)
+
+- `src/models/formulaExpr.ts`: the expression language of calls (parser, R's deparse, evaluator), poly, scale, ns, bs,
+  factor and their state (by the call's label).
+- `src/models/formula.ts`: a call is one token (its label the variable's name), a response may be a call or
+  arithmetic, `offset()` is a variable but not a term, `.` leaves out every variable of the response.
+- `src/models/modelMatrix.ts` (`design`, `evaluateCalls`): the calls evaluated on all rows of the data, variables of
+  several columns (`matrix` frame variables), the offset, the infinite values of calls as R's error, the state for
+  predictions (`formulaState`: a prediction reuses it).
+- `src/models/formulaPredict.ts`: the model matrix of new data for a fit (lm, glm, coxph, survreg), and the state kept
+  with the fits that rebuild their own designs (multinom, polr, betareg, rq, geeglm; lmer and glmer recompute it
+  from their snapshot).
+- `src/models/survivalFormula.ts`: Surv(), strata(), cluster(), the names of strata and of survfit's groups.
+
 # Edge-case plan (from the start; every published function on every axis)
 
 Scales 1e±300 and a common value 1e15 in x for poly (orthogonality), scale, ns, bs; ties and few unique values (poly

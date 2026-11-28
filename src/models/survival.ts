@@ -436,6 +436,7 @@ function survfitFormula(formula: string, data: DataFrame, options: SurvfitFormul
   if (frame.start !== undefined) o.start = frame.start;
   if (groups !== undefined) o.group = groups.codes;
   const fit = survfitArrays(frame.time, frame.status, o);
+  if (frame.warnings.length > 0) fit.warnings = [...frame.warnings, ...fit.warnings.filter((w) => !frame.warnings.includes(w))];
   if (groups === undefined) return fit;
   // the groups were numbered in R's order: their names as R's
   const rename = (l: string): string => {

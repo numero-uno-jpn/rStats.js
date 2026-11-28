@@ -215,9 +215,21 @@ export type Value =
   | { k: "fac"; levels: string[]; codes: number[] }
   | { k: "mat"; cols: number[][]; names: string[] };
 
+/**
+ * poly()'s coefficients: R's alpha and norm2, here of the recurrence on (x − center) / scale (the orthonormal basis
+ * does not change under that map; it keeps the recurrence in range for x of 1e±300 and accurate for x = 1e15 + small
+ * differences, where R overflows or loses digits: oracle/formula-behaviour.md, log 5)
+ */
+export interface PolyCoefs {
+  alpha: number[];
+  norm2: number[];
+  center: number;
+  scale: number;
+}
+
 /** What a data-dependent call learned from the data it was fitted on (the state of safe prediction). */
 export type CallState =
-  | { kind: "poly"; raw: boolean; degree: number[]; coefs?: { alpha: number[]; norm2: number[] }[] }
+  | { kind: "poly"; raw: boolean; degree: number[]; coefs?: PolyCoefs[] }
   | { kind: "scale"; center: number | null; scale: number | null }
   | { kind: "ns" | "bs"; knots: number[]; boundary: [number, number]; degree: number; intercept: boolean }
   | { kind: "factor"; levels: string[]; given: boolean };
@@ -574,9 +586,12 @@ function evalScale(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCont
     };
     const co = opt(c);
     const so = opt(s);
-    center = co === true ? ok.reduce((a, b) => a + b, 0) / ok.length : co === false ? null : co;
+    // (the mean and the root mean square computed without overflow or underflow: x of 1e±300, where R's scale()
+    // gives Inf or 0; and accurately for x = 1e15 + small differences, where R's centre is off: log 5)
+    center = co === true ? accurateMean(ok) : co === false ? null : co;
     const centred = ok.map((t) => t - (center ?? 0));
-    scale = so === true ? Math.sqrt(centred.reduce((a, b) => a + b * b, 0) / (ok.length - 1)) : so === false ? null : so;
+    const top = centred.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+    scale = so === true ? (top === 0 ? 0 : top * Math.sqrt(centred.reduce((a, b) => a + (b / top) ** 2, 0) / (ok.length - 1))) : so === false ? null : so;
     ctx.state[label] = { kind: "scale", center, scale };
   }
   return { k: "num", v: x.map((t) => (t - (center ?? 0)) / (scale ?? 1)) };
@@ -585,27 +600,46 @@ function evalScale(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCont
 // ---------------------------------------------------------------------------------------------------------------
 // poly()
 
-/** The orthogonal polynomial basis of x (degree columns) by the three-term recurrence, with the coefficients */
-export function polyOrthogonal(x: readonly number[], degree: number, coefs?: { alpha: number[]; norm2: number[] }): { cols: number[][]; coefs: { alpha: number[]; norm2: number[] } } {
+/** The mean of x, accurate (a second pass on the deviations) and without overflow (the terms divided by n first) */
+function accurateMean(x: readonly number[]): number {
+  const n = x.length;
+  let m = 0;
+  for (const v of x) m += v / n;
+  let c = 0;
+  for (const v of x) c += (v - m) / n;
+  return m + c;
+}
+
+/**
+ * The orthogonal polynomial basis of x (degree columns) by the three-term recurrence on u = (x − center) / scale,
+ * with the coefficients (given: a prediction with the fit's)
+ */
+export function polyOrthogonal(x: readonly number[], degree: number, coefs?: PolyCoefs): { cols: number[][]; coefs: PolyCoefs } {
   let alpha: number[];
   let norm2: number[];
+  let center: number;
+  let scale: number;
   if (coefs === undefined) {
+    center = accurateMean(x);
+    scale = x.reduce((m, v) => Math.max(m, Math.abs(v - center)), 0) || 1;
+    const u = x.map((v) => (v - center) / scale);
     alpha = [];
-    norm2 = [1, x.length];
-    let prev = x.map(() => 1);
+    norm2 = [1, u.length];
+    let prev = u.map(() => 1);
     let cur: number[] | undefined;
     for (let d = 0; d < degree; d++) {
       const p = cur ?? prev;
       const s2 = p.reduce((a, v) => a + v * v, 0);
-      alpha.push(x.reduce((a, v, i) => a + v * p[i]! * p[i]!, 0) / s2);
-      const nxt = x.map((v, i) => (v - alpha[d]!) * p[i]! - (cur === undefined ? 0 : (norm2[d + 1]! / norm2[d]!) * prev[i]!));
+      alpha.push(u.reduce((a, v, i) => a + v * p[i]! * p[i]!, 0) / s2);
+      const nxt = u.map((v, i) => (v - alpha[d]!) * p[i]! - (cur === undefined ? 0 : (norm2[d + 1]! / norm2[d]!) * prev[i]!));
       norm2.push(nxt.reduce((a, v) => a + v * v, 0));
       if (cur !== undefined) prev = cur;
       cur = nxt;
     }
-  } else ({ alpha, norm2 } = coefs);
+  } else ({ alpha, norm2, center, scale } = coefs);
   const cols: number[][] = Array.from({ length: degree }, () => new Array<number>(x.length));
-  x.forEach((u, i) => {
+  x.forEach((xv, i) => {
+    const u = (xv - center) / scale;
     let pm = 1;
     let p = u - alpha[0]!;
     cols[0]![i] = p / Math.sqrt(norm2[2]!);
@@ -616,7 +650,7 @@ export function polyOrthogonal(x: readonly number[], degree: number, coefs?: { a
       cols[d]![i] = p / Math.sqrt(norm2[d + 2]!);
     }
   });
-  return { cols, coefs: { alpha, norm2 } };
+  return { cols, coefs: { alpha, norm2, center, scale } };
 }
 
 function evalPoly(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalContext): Value {
@@ -639,14 +673,14 @@ function evalPoly(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalConte
   const predicting = prior?.kind === "poly" && ctx.predicting;
   if (!predicting && xs.some((x) => x.some((t) => Number.isNaN(t)))) throw new RangeError("missing values are not allowed in 'poly'");
   const bases: number[][][] = [];
-  const coefs: { alpha: number[]; norm2: number[] }[] = [];
+  const coefs: PolyCoefs[] = [];
   xs.forEach((x, k) => {
     if (raw) {
       bases.push(Array.from({ length: D }, (_, d) => x.map((t) => t ** (d + 1))));
       return;
     }
     if (!predicting && new Set(x).size <= D) throw new RangeError("'degree' must be less than number of unique points");
-    const r = polyOrthogonal(x, D, predicting ? (prior as { coefs: { alpha: number[]; norm2: number[] }[] }).coefs![k] : undefined);
+    const r = polyOrthogonal(x, D, predicting ? (prior as { coefs: PolyCoefs[] }).coefs![k] : undefined);
     bases.push(r.cols);
     coefs.push(r.coefs);
   });
@@ -780,10 +814,18 @@ function nullSpaceQ(c1: readonly number[], c2: readonly number[]): number[][] {
 }
 
 /** The ns() or bs() basis of x with the given knots (NaN rows stay NaN) */
-export function splineBasis(kind: "ns" | "bs", x: readonly number[], s: { knots: number[]; boundary: [number, number]; degree: number; intercept: boolean }): { cols: number[][]; outside: boolean } {
+export function splineBasis(kind: "ns" | "bs", xGiven: readonly number[], s: { knots: number[]; boundary: [number, number]; degree: number; intercept: boolean }): { cols: number[][]; outside: boolean } {
   const ord = kind === "ns" ? 4 : s.degree + 1;
-  const [lo, hi] = s.boundary;
-  const t = [...new Array<number>(ord).fill(lo), ...s.knots, ...new Array<number>(ord).fill(hi)];
+  // the bases on u = (x − lo) / (hi − lo), the boundary knots at 0 and 1: B-splines do not change under that map, and
+  // the extrapolation beyond the boundary stays in range for x of 1e±300 (log 5)
+  // (a knot given beyond a boundary knot: the same fitted values as R, other coefficients; log 5)
+  const [lo0, hi0] = s.boundary;
+  const width = hi0 - lo0 || 1;
+  const map = (v: number): number => (v - lo0) / width;
+  const lo = 0;
+  const hi = map(hi0);
+  const t = [...new Array<number>(ord).fill(lo), ...s.knots.map(map), ...new Array<number>(ord).fill(hi)];
+  const x = xGiven.map(map);
   const drop = (r: number[]): number[] => (s.intercept ? r : r.slice(1));
   let outside = false;
   let rows: number[][];

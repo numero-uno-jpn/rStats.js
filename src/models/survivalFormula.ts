@@ -81,7 +81,7 @@ function strataValue(e: Call, data: DataFrame, n: number): { levels: string[]; c
 }
 
 /** The (time, status, start) of a Surv() call on the data, status 0/1 (NaN missing) */
-function survValues(e: Call, data: DataFrame, n: number): { time: number[]; status: number[]; start?: number[] } {
+function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []): { time: number[]; status: number[]; start?: number[] } {
   const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[] };
   const named: Record<string, Expr> = {};
   const positional: Expr[] = [];
@@ -124,8 +124,9 @@ function survValues(e: Call, data: DataFrame, n: number): { time: number[]; stat
     // 1/2 coding (2 the event) when every value is 1 or 2 and some is 2
     if (ok.length > 0 && ok.every((v) => v === 1 || v === 2) && ok.includes(2)) status = ev.v.map((v) => (Number.isNaN(v) ? NaN : v - 1));
     else {
-      if (ok.some((v) => v !== 0 && v !== 1)) throw new RangeError("Surv(): invalid status value, must be 0/1, 1/2 or logical");
-      status = ev.v.slice();
+      // other values are missing, with R's warning (log 5)
+      if (ok.some((v) => v !== 0 && v !== 1)) warnings.push("Invalid status value, converted to NA");
+      status = ev.v.map((v) => (v === 0 || v === 1 ? v : NaN));
     }
   } else throw new TypeError("Surv(): the event must be numeric or logical");
   if (named.time2 !== undefined) return { start: time, time: num(named.time2, "stop time"), status };
@@ -207,6 +208,8 @@ export interface SurvFrame {
   strataCall?: Call;
   weights?: number[];
   design: Design;
+  /** Warnings of reading the formula (R's "Invalid status value, converted to NA", the calls' warnings) */
+  warnings: string[];
   /** The right-hand side of the model matrix (dot expanded), for predictions */
   rhs: FormulaNode;
   data: DataFrame;
@@ -226,7 +229,9 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   const { rest, strata, cluster } = splitSpecials(rhs);
   if (cluster.length > 1) throw new SyntaxError("invalid formula: only one cluster() term is allowed");
   if (cluster.length > 0 && options.allowCluster === false) throw new SyntaxError("invalid formula: cluster() is not allowed here");
-  const sv = survValues(lhs, data, n);
+  const survWarnings: string[] = [];
+  const sv = survValues(lhs, data, n, survWarnings);
+
   const extra: DataFrame = { [SYN.time]: sv.time, [SYN.status]: sv.status };
   if (sv.start !== undefined) extra[SYN.start] = sv.start;
   let strataValue_: { levels: string[]; codes: number[] } | undefined;
@@ -287,6 +292,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     termLabels: d.terms.termLabels,
     rows: d.frame.rows,
     design: d,
+    warnings: [...survWarnings, ...d.warnings.filter((w) => !survWarnings.includes(w))],
     rhs: modelRhs,
     data,
   };

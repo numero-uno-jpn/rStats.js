@@ -121,3 +121,41 @@ Kennedy and Gentle's Statistical Computing (the three-term recurrence). Every ca
 3. **poly** = p_0 = 1, p_1 = x − α_1, p_{d+1} = (x − α_{d+1}) p_d − (norm2_{d+1} / norm2_d) p_{d−1}, with
    α_{d+1} = Σ x p_d² / Σ p_d², norm2 = (1, n, Σ p_1², ...), columns p_d / √norm2_{d+1}; the same recurrence with the
    fitted α and norm2 on new x gives predict(poly). Basis ≤ 4e-16, α and norm2 relative ≤ 1e-15, predictions exact.
+
+## Experiment 5: edge cases (2026-11-29)
+
+`formula122-edge.R` → `formula122-edge.json` (passed the checker on the first run; the same cases are the fixture
+`oracle/formula122edge.R` → `test/fixtures/formula122edge.json`). Compared with the implementation of
+`src/models/formulaExpr.ts` (log 4's candidates):
+
+1. **Scales.** R fails for x × 1e300 (poly: "NA/NaN/Inf in foreign function call"; scale: the coefficient NA; ns: other
+   coefficients than at scale 1; bs: NaN predictions beyond the boundary) and for x × 1e-300 (poly: "0 (non-NA)
+   cases", scale: "NA/NaN/Inf in 'x'", ns: the foreign-call error). The bases are invariant under x → a + b x (the
+   orthonormal polynomials, the B-splines on mapped knots), so the first implementation's failures there were fixed
+   by computing poly's recurrence on (x − mean) / max|x − mean| (coefs keep the centre and the scale) and the splines
+   on (x − lo) / (hi − lo), and scale()'s root mean square with the values divided by their largest first: every
+   basis at 1e±300 and at 1e15 + x now gives the coefficients and predictions of scale 1 (to 1e-12). R also loses
+   digits at the common value 1e15: poly's predictions off by 4e-2, scale's intercept by 1e-2. Not imitated (the
+   user's rule, 2026-11-27); in "Departures from R".
+2. **Missing values.** R evaluates the calls on all the rows before dropping those with a missing value: with y
+   missing in rows 1 and 19, poly's alpha and norm2 and ns's knots are those of all 19 x (the model frame's attribute
+   shows them). The implementation does the same (evaluateCalls on the whole data). scale and ns leave out a missing
+   x; poly errors.
+3. **Names.** A one-column basis has no column suffix in the coefficient names (`poly(x, 1)`, `ns(x, df = 0)`), though
+   the basis has the column name "1" (log 1.1): fixed in the implementation (it had "poly(x, 1)1").
+4. **df too small:** ns(x, df = 0) warns "'df' was too small; have used 1", bs(x, df = 2) "... have used 3": as
+   implemented. A knot beyond the boundary knots (bs(x, knots = c(10, 40)) with x in [4, 25]): R's fitted values are
+   those of the knot vector as given (boundary knots repeated, interior knots between, not sorted) to 2e-15; R's
+   coefficients are of another basis of that space (a first try that sorted the whole knot vector gave other fitted
+   values: rejected). Recorded as a difference of the coefficients only.
+5. **Small samples:** poly(x, 1) with n = 2 works; scale with n = 1 and constant x give "0 (non-NA) cases" (scale 0 or
+   NaN makes every row NaN); poly of a constant: the unique-points error. Collinear bases: NA coefficients.
+6. **New data:** a missing column: R silently takes the fit's variable from the formula's environment (a warning
+   "'newdata' had 1 row but variables found have 19 rows" and 19 predictions); rStats.js has no environment: the error
+   "object 'x' not found". A missing value predicts NA.
+7. **The dot** with no column left gives the intercept only; `log(y) ~ . - x` too. **offset(log(0))**: R "NA/NaN/Inf in
+   'y'"; an offset NA drops the row.
+8. **Surv:** all censored: coefficient NA, loglik 0; one event: "Ran out of iterations and did not converge"; status
+   1, 2, 3: not the 1/2 coding (a 3), so 0/1 with the 2s and 3s missing and R's warning "Invalid status value,
+   converted to NA" (the first implementation stopped with an error: changed to R's); all 1: all events (0/1
+   coding); a stratum or group of one row, clusters: as R.

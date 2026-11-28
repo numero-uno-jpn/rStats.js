@@ -248,7 +248,8 @@ export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame,
         levels[label] = v.levels;
         break;
       case "mat":
-        if (v.cols.length === 1 && v.names.length === 1 && v.names[0] === "") out[label] = fill(v.cols[0]!);
+        // (one column: named by the label alone, as R's model.matrix names poly(x, 1) and ns(x, df = 1))
+        if (v.cols.length === 1) out[label] = fill(v.cols[0]!);
         else matrices[label] = { cols: v.cols.map(fill), names: v.names };
         break;
     }
