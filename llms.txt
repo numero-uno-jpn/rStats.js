@@ -56,8 +56,9 @@ For use from a CDN without a bundler, see the README section "Using it in the br
 - Models: `lm` and `aov` take an R formula string and a data frame given as an object of columns:
   `lm("y ~ A * B + x", { y, A, B, x })`, `aov("y ~ W + Error(id/W)", data)`; string columns are
   factors (levels sorted by code point unless `levels: { A: [...] }`), `contrasts: { A: "contr.sum" }`
-  sets the coding. Formula functions such as `log(x)` or `I(x^2)` are not supported: compute the
-  column first. Tables (`anova(fit)`, `Anova(fit, { type: 3 })` for car's `Anova`, `aovSummary(fit)`)
+  sets the coding. From 1.22.0 formulas take R's calls: `log(x)`, `sqrt(x)`, `I(x^2)`, `poly(x, 2)`,
+  `ns(x, df = 3)`, `bs(x)`, `scale(x)`, `factor(g)`, `offset(log(t))`, `log(y) ~ .`; `predict(fit, newdata)` (a data
+  frame) reuses the fitted bases (safe prediction); coefficient names are R's (`poly(x, 2)1`). Tables (`anova(fit)`, `Anova(fit, { type: 3 })` for car's `Anova`, `aovSummary(fit)`)
   are `{ colNames, rowNames, table }` with R's names. afex's `aov_ez(id, dv, data, between, within)`
   is `aovEz(data, { id, dv, between, within })`. `lm(x, y)` also takes a matrix, and `glm(x, y, {
   family })` takes a matrix (array of rows) or a vector of predictors (no formula); the intercept
@@ -155,8 +156,11 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `pwr.anova.test(k = 3, f = 0.25, power = 0.8)` → `pwrAnovaTest({ k: 3, f: 0.25, power: 0.8 })`
   (`sig.level` → `sigLevel`). effectsize's `cohens_d(x, y)` → `cohensD(x, y)` (`{ name, value, ciLow, ciHigh }`),
   `eta_squared(model)` → `etaSquared(anova(fit))` or `etaSquared(Anova(fit, { type: 3 }))`.
-- Cox regression takes the covariates as a matrix (array of rows): `coxph(Surv(time, status) ~ x1 + x2, ties =
-  "breslow", weights = w)` → `coxph(time, status, x, { ties: "breslow", weights: w })`, with `strata` as labels.
+- Cox regression takes a formula (1.22.0): `coxph(Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id),
+  data = d, ties = "breslow")` → `coxph("Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id)", d, { ties:
+  "breslow" })`; likewise `survfit("Surv(time, status) ~ g", d)`, `survreg("Surv(time, status) ~ x + strata(s)", d)`,
+  `survfit(coxFit, { newdata })`, `coxZph(coxFit)`. Or the covariates as a matrix (array of rows):
+  `coxph(time, status, x, { ties: "breslow", weights: w })`, with `strata` as labels.
   psych's `omega(m, nfactors = 3)` → `omega(x, { nfactors: 3 })` (`omega(null, { covmat: R })` for a correlation
   matrix).
 - Robust standard errors of `lm` and `glm` fits: sandwich's `vcovHC(fit, type = "HC0")` → `vcovHC(fit, { type:
@@ -229,6 +233,8 @@ glmSummary(fit).pValue;  // ≈ [5.357e-8, 3.579e-9]
 - [R functions](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/r-functions.md): the R function each rStats.js function corresponds to
 - [Guide for JavaScript developers](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide-for-js-developers.md): data frames, missing values, factors, formulas and a worked analysis
 - [Migrating from jStat](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/migrating-from-jstat.md): the replacement for every jStat function
+- [Model formulas](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/formulas.md): R's calls in a formula (log, poly, ns, bs, scale, factor, offset, Surv, strata, cluster), safe prediction, R code and its rStats.js form
+- [Analysis guide 1: comparing groups](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/01-comparing-groups.md): t-test, ANOVA and covariate adjustment with R and rStats.js side by side
 - [Plotting the results](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js
 
 ## Optional

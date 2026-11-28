@@ -1145,9 +1145,9 @@
     "ja": "⟦code1⟧"
   },
   "predict#@param newdata": {
-    "hash": "674d0fc39400",
-    "en": "New predictor values, with the columns of `x` (no column of ones).",
-    "ja": "新しい説明変数の値です。`x` と同じ列を持ちます (1 の列は含みません)。"
+    "hash": "f4cd15c96d2b",
+    "en": "New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\n  frame with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n  `factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offset()` terms are added;\n  rows with a missing value give NaN.",
+    "ja": "新しい説明変数の値です。`x` と同じ列を持ちます (1 の列は含みません)。式で当てはめた fit のときは、式の\n  変数の列を持つデータフレームで、その呼び出し (`log(x)`、`poly(x, 2)`、`scale(x)`、`ns(x)`、\n  `factor(g)` など) は当てはめで学んだ値を使い回し (R の safe prediction)、`offset()` の項は足します。\n  欠測値のある行は NaN になります。"
   },
   "predict#summary": {
     "hash": "81001f86b293",

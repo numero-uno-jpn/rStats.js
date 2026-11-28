@@ -7,6 +7,37 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.22.0 - 2026-11-29
+
+### Added
+
+- **Model formulas take R's common calls** in every formula entry point (`lm`, `glm`, `aov`, `lmer`, `glmer`,
+  `multinom`, `polr`, `rlm`, `rq`, `geeglm`, `tobit`, `betareg`, `manova`, `lda`, the formula tests such as `tTest`
+  and `kruskalTest`, ...): `log()`, `log2()`, `log10()`, `log1p()`, `exp()`, `expm1()`, `sqrt()`, `abs()`, `I()` with
+  arithmetic, comparisons and logical operators, `poly()` (orthogonal and raw, one or several variables), `scale()`,
+  the splines `ns()` and `bs()`, `factor()` (with `levels`), `offset()` (lm, glm, glmer, survreg), transformed
+  responses (`log(y) ~ x`, `y / 10 ~ x`) and the dot without the response's variables. Coefficient names are R's
+  (`poly(x, 2)1`, `log(x + 1)`, `factor(cyl)6`). See [docs/formulas.md](docs/formulas.md).
+- **Predictions on new data reuse what the calls learned** from the fitted data (R's safe prediction): `predict` for
+  lm and `glmPredict` take a data frame for a fit from a formula, and so do the predictions of multinom, polr,
+  betareg, rq, geeglm, lmer, glmer and survreg; a factor level not seen in the fit is R's error.
+- **Formula interfaces for survival:** `coxph("Surv(time, status) ~ x + strata(g) + cluster(id)", data)` (also
+  `Surv(start, stop, status)`), `survfit("Surv(time, status) ~ g", data)` with R's stratum names, `survreg` with one
+  scale per stratum, `survfit(coxFit, { newdata })` and `survfitCoxph(coxFit, { newdata })`, and `coxZph` with one test
+  per term named by the term.
+- Documents: [Model formulas](docs/formulas.md) (the formula language and a table of R code and its rStats.js form)
+  and the first chapter of the analysis guide, [Comparing groups](docs/guide/01-comparing-groups.md), from the t-test
+  to the analysis of variance and the adjustment for a covariate, in English and Japanese, their examples run by the
+  tests against R.
+
+### Changed
+
+- A formula with an unknown function is still an error, now `invalid formula: the function foo() is not supported in
+  a formula`; `Error()` outside aov is `invalid formula: Error() terms are only allowed in aov`.
+- `lda` takes a response that is a call (`factor(g) ~ ...`).
+- The functions that read formulas carry the formula language: about 7 KB more after gzip (`tTest` 38.2 KB,
+  `glm` with `glmSummary` 48.3 KB, `lmer` 26.8 KB; everything in `dist/rstats.js` 398 KB).
+
 ## 1.21.0 - 2026-11-28
 
 ### Added

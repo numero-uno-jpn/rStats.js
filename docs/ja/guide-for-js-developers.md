@@ -77,7 +77,9 @@ R は分析を formula で書きます。ここでは文字列で渡します。
 | `"y ~ week + Error(subject/week)"` | 反復測定 | `aov` |
 | `"~ age + score"` | 2 つの変数 (応答なし) | `corTest` |
 
-変数はデータフレームの列の名前です。`log(x)` のような計算した項は書けないので、先に列を作ってください。
+変数はデータフレームの列の名前です。1.22.0 からは、R と同じく式の中で項を計算することもできます:
+`"log(score) ~ arm + poly(age, 2)"`、`"y ~ factor(dose)"`、`"y ~ ."`、`"Surv(time, status) ~ arm + strata(site)"`
+(`aggregate` 以外。[モデル式](formulas.md) を見てください)。
 
 ## 5. 一連の流れ
 

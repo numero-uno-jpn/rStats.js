@@ -254,6 +254,56 @@
     "en": "Tolerance of the check for infinite coefficients. Default sqrt(`eps`).",
     "ja": "係数が無限大かどうかを判定する際の許容誤差。既定は sqrt(`eps`)。"
   },
+  "CoxphFormulaOptions#summary": {
+    "hash": "d4cc31cee1f2",
+    "en": "Options of {@link coxph} with a formula: those of the matrix form without the arrays the formula gives (`start`,\n`strata`, `cluster`, `id`), weights as an array parallel to the rows of `data` or a column name, and the coding of\nfactors.",
+    "ja": "式を取る {@link coxph} のオプションです: 行列の形のオプションから、式が与える配列 (`start`、\n`strata`、`cluster`、`id`) を除き、重みを `data` の行と並ぶ配列か列の名前にし、因子の\nコーディングを加えたものです。"
+  },
+  "CoxphFormulaOptions.contrasts#summary": {
+    "hash": "3a1c6cb68aae",
+    "en": "A contrast per factor (default `\"contr.treatment\"`).",
+    "ja": "因子ごとの対比です (既定は `\"contr.treatment\"`)。"
+  },
+  "CoxphFormulaOptions.weights#summary": {
+    "hash": "3536ec3f2514",
+    "en": "Case weights: an array parallel to the rows of `data`, or the name of a column.",
+    "ja": "ケースの重みです: `data` の行と並ぶ配列、または列の名前。"
+  },
+  "CoxphFormulaResult#summary": {
+    "hash": "3978efae8c65",
+    "en": "Result of {@link coxph} with a formula: that of the matrix form with the names of the formula.",
+    "ja": "式を取る {@link coxph} の結果です: 行列の形の結果に式の名前を加えたものです。"
+  },
+  "CoxphFormulaResult.assign#summary": {
+    "hash": "79aff0d3efb4",
+    "en": "The term of each coefficient (1-based).",
+    "ja": "各係数の項です (1 から数えます)。"
+  },
+  "CoxphFormulaResult.coefNames#summary": {
+    "hash": "c5b8bb8188a5",
+    "en": "The coefficients' names, such as `\"age\"`, `\"factor(ph.ecog)1\"`, `\"poly(age, 2)1\"`.",
+    "ja": "係数の名前です。例: `\"age\"`、`\"factor(ph.ecog)1\"`、`\"poly(age, 2)1\"`。"
+  },
+  "CoxphFormulaResult.formula#summary": {
+    "hash": "b0def051d655",
+    "en": "The formula.",
+    "ja": "式です。"
+  },
+  "CoxphFormulaResult.rows#summary": {
+    "hash": "a4601f570295",
+    "en": "0-based rows of the data used.",
+    "ja": "使ったデータの行です (0 から数えます)。"
+  },
+  "CoxphFormulaResult.strataNames#summary": {
+    "hash": "71b8cb9c8566",
+    "en": "The names of the strata (`\"sex=1\"`, `\"sex=1, ph.ecog=0\"`), with strata() terms.",
+    "ja": "層の名前です (`\"sex=1\"`、`\"sex=1, ph.ecog=0\"`)。strata() の項があるときだけあります。"
+  },
+  "CoxphFormulaResult.termLabels#summary": {
+    "hash": "4c63abf8a04b",
+    "en": "The terms' labels (strata() terms included, as R; cluster() left out).",
+    "ja": "項のラベルです (R と同じく strata() の項を含み、cluster() は除きます)。"
+  },
   "CoxphOptions#summary": {
     "hash": "43507f45c638",
     "en": "Options for {@link coxph}.",
@@ -1004,6 +1054,31 @@
     "en": "Upper pointwise limits per curve and time.",
     "ja": "各点の信頼区間の上限です。曲線と時点ごとです。"
   },
+  "SurvfitCoxphFitOptions#summary": {
+    "hash": "03c3f748c52b",
+    "en": "Options of {@link survfitCoxph} on a fit from a formula.",
+    "ja": "式で当てはめた fit に対する {@link survfitCoxph} のオプションです。"
+  },
+  "SurvfitCoxphFitOptions.confInt#summary": {
+    "hash": "2abc35e638fe",
+    "en": "Confidence level of the curves. Default 0.95.",
+    "ja": "曲線の信頼水準です。既定は 0.95。"
+  },
+  "SurvfitCoxphFitOptions.confType#summary": {
+    "hash": "0109b4953d7a",
+    "en": "Transformation of the pointwise confidence intervals: `\"log\"` (default), `\"log-log\"`, `\"plain\"` or `\"none\"`.",
+    "ja": "各点の信頼区間の変換です: `\"log\"` (既定)、`\"log-log\"`、`\"plain\"`、`\"none\"`。"
+  },
+  "SurvfitCoxphFitOptions.newdata#summary": {
+    "hash": "345cb6146968",
+    "en": "Covariate profiles: a data frame with the formula's variables, one curve per row. Default: one curve at the means.",
+    "ja": "共変量のプロファイルです: 式の変数を持つデータフレームで、行ごとに 1 本の曲線。既定: 平均での 1 本の曲線。"
+  },
+  "SurvfitCoxphFitOptions.times#summary": {
+    "hash": "3223b29b0140",
+    "en": "Times at which to read the curves.",
+    "ja": "曲線を読む時点です。"
+  },
   "SurvfitCoxphOptions#summary": {
     "hash": "27403e24c5e2",
     "en": "Options for {@link survfitCoxph}: those of {@link coxph} for the fit (right-censored data without strata), and of the\ncurves.",
@@ -1113,6 +1188,21 @@
     "hash": "012406759507",
     "en": "R's warnings, each once.",
     "ja": "R の警告です。それぞれ 1 回ずつです。"
+  },
+  "SurvfitFormulaOptions#summary": {
+    "hash": "6a568131ac32",
+    "en": "Options of {@link survfit} with a formula.",
+    "ja": "式を取る {@link survfit} のオプションです。"
+  },
+  "SurvfitFormulaOptions.id#summary": {
+    "hash": "5fdc7f0e053b",
+    "en": "Subject identifiers (counting-process data): an array parallel to the rows of `data`, or the name of a column.",
+    "ja": "対象者の識別子です (計数過程のデータ): `data` の行と並ぶ配列、または列の名前。"
+  },
+  "SurvfitFormulaOptions.weights#summary": {
+    "hash": "3536ec3f2514",
+    "en": "Case weights: an array parallel to the rows of `data`, or the name of a column.",
+    "ja": "ケースの重みです: `data` の行と並ぶ配列、または列の名前。"
   },
   "SurvfitOptions#summary": {
     "hash": "4df02fb61d3c",
@@ -1329,6 +1419,21 @@
     "en": "Built-in parametric distributions supported by {@link survreg}.",
     "ja": "{@link survreg} がサポートする組み込みのパラメトリック分布です。"
   },
+  "SurvregFormulaOptions#summary": {
+    "hash": "383ffb5155ea",
+    "en": "Options of {@link survreg} with a formula: those of the matrix form without the arrays the formula gives, weights\nas an array parallel to the rows of `data` or a column name, and the coding of factors.",
+    "ja": "式を取る {@link survreg} のオプションです: 行列の形のオプションから、式が与える配列を除き、重みを\n`data` の行と並ぶ配列か列の名前にし、因子のコーディングを加えたものです。"
+  },
+  "SurvregFormulaOptions.contrasts#summary": {
+    "hash": "3a1c6cb68aae",
+    "en": "A contrast per factor (default `\"contr.treatment\"`).",
+    "ja": "因子ごとの対比です (既定は `\"contr.treatment\"`)。"
+  },
+  "SurvregFormulaOptions.weights#summary": {
+    "hash": "3536ec3f2514",
+    "en": "Case weights: an array parallel to the rows of `data`, or the name of a column.",
+    "ja": "ケースの重みです: `data` の行と並ぶ配列、または列の名前。"
+  },
   "SurvregOptions#summary": {
     "hash": "857b7161f9e3",
     "en": "Options for {@link survreg}.",
@@ -1348,6 +1453,11 @@
     "hash": "d7082a052308",
     "en": "Prediction options for {@link survregPredict}.",
     "ja": "{@link survregPredict} の予測オプションです。"
+  },
+  "SurvregPredictOptions.newdata#summary": {
+    "hash": "25dcebd16793",
+    "en": "For a fit from a formula: new data with the formula's variables (instead of newX and newStrata).",
+    "ja": "式で当てはめた fit のとき: 式の変数を持つ新しいデータです (newX と newStrata の代わり)。"
   },
   "SurvregPredictionResult#summary": {
     "hash": "95469183ba09",
@@ -2029,40 +2139,60 @@
     "en": "Tests the proportional-hazards assumption using the score test of Grambsch and Therneau (1994).\nEquivalent to R's `survival::cox.zph()`. The fit retains its processed rows privately, so no refit is performed; robust and clustered\nvariances of the fit are not used.",
     "ja": "Grambsch と Therneau (1994) のスコア検定を使って、比例ハザード性の仮定を検定します。\nR の `survival::cox.zph()` と同等です。当てはめ結果には処理済みの行が内部に保持されるため、再度の当てはめは行いません。当てはめのロバスト分散とクラスター化分散は使用しません。"
   },
-  "coxph#@example": {
+  "coxph(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
-  "coxph#@param options": {
+  "coxph(0)#@param options": {
     "hash": "795aa9a4dd66",
     "en": "See {@link CoxphOptions}.",
     "ja": "{@link CoxphOptions} を参照してください。"
   },
-  "coxph#@param status": {
+  "coxph(0)#@param status": {
     "hash": "9edbbb7a7aff",
     "en": "1 for an event, 0 for a censored time (other counting-process values are dropped with a warning).",
     "ja": "イベントなら 1、打ち切りなら 0 です (計数過程データでこれ以外の値を指定した行は、警告を伴って除外します)。"
   },
-  "coxph#@param time": {
+  "coxph(0)#@param time": {
     "hash": "3ccfb26c22c0",
     "en": "Follow-up/stop times; with `start`, these are the stop times.",
     "ja": "追跡時間または終了時刻です。`start` を指定した場合は終了時刻になります。"
   },
-  "coxph#@param x": {
+  "coxph(0)#@param x": {
     "hash": "13061a0d73ca",
     "en": "The covariate matrix, one row per observation (at least one column).",
     "ja": "共変量の行列。観測値ごとに 1 行 (列は少なくとも 1 つ)。"
   },
-  "coxph#@throws": {
+  "coxph(0)#@throws": {
     "hash": "31b734263b02",
     "en": "TypeError if `robust` or `control.timefix` is not a boolean. RangeError for invalid arguments, among them\nan infinite weight, an interval with `start >= stop`, and a robust variance with fewer than two clusters.",
     "ja": "`robust` または `control.timefix` が真偽値でない場合は TypeError です。不正な引数 (無限大の重み、`start >= stop` の区間、2 つ未満のクラスターによるロバスト分散など) に対しては RangeError です。"
   },
-  "coxph#summary": {
+  "coxph(0)#summary": {
     "hash": "7969ca96f7ba",
     "en": "Cox proportional hazards regression. Equivalent to R's `survival::coxph()`. As\n`coxph(Surv(time, status) ~ x ...)` for right-censored data and `coxph(Surv(start, stop, status) ~ x ...)` for\ncounting-process data (with the option `start`), with the values of `summary(fit)`.\nWith `robust` (by default when `cluster` is given, a counting-process `id` has repeated event rows, or a case\nweight is not an integer) the variance is the robust (Lin-Wei sandwich) one, summed over the clusters (each\nobservation its own cluster without `cluster` or `id`), as R:\n`var` is the robust variance and `naiveVar` the model-based one; `se` (and `stdError`) stay the model-based standard\nerrors (R's `se(coef)`), while `z`, `p`, the intervals `lower`/`upper`, `wald` and `waldtest` use the robust ones\n(`robustSe`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore\nthe clustering.\n\nRows with a missing time, status, covariate, weight, stratum, cluster or id are dropped. With `start`, the time is\nthe stop time and the risk set is `start < t <= stop`; start and stop times are merged together unless\n`control.timefix` is false. Counting-process means are unweighted; right-censored means are weighted. With `id`,\n`nId` reports distinct subjects; `rsq` still uses the number of rows. R's warnings are returned in `warnings`.",
     "ja": "Cox 比例ハザード回帰です。R の `survival::coxph()` と同等です。右側打ち切りデータの `coxph(Surv(time, status) ~ x ...)` と、計数過程データの `coxph(Surv(start, stop, status) ~ x ...)` (`start` オプションを使用) に対応し、`summary(fit)` の値を返します。\n`robust` を指定した場合 (既定では、`cluster` を指定した場合、計数過程データで `id` が同じイベント行が複数ある場合、またはケース重みが整数でない場合)、分散はクラスターごとに合計したロバスト (Lin-Wei のサンドイッチ) 分散になります (R と同じく、`cluster` も `id` もない場合は各観測値を独立したクラスターとして扱います)。\n`var` はロバスト分散、`naiveVar` はモデルに基づく分散です。`se` (および `stdError`) はモデルに基づく標準誤差のままです (R の `se(coef)`)。一方、`z`、`p`、信頼区間 `lower`/`upper`、`wald`、`waldtest` にはロバストな値 (`robustSe`) を使います。`robscore` は `init` におけるロバストスコア検定です。尤度比検定、スコア検定、R^2 はクラスター化を無視します。\n\n時刻、status、共変量、重み、層、クラスター、または id が欠測している行は除外します。`start` を指定した場合、time は終了時刻であり、時刻 t のリスク集合は `start < t <= stop` です。`control.timefix` が false でない限り、開始時刻と終了時刻を統合します。計数過程データの平均は重み付けせず、右側打ち切りデータの平均は重み付けします。`id` を指定した場合、`nId` は異なる被験者の数を返します。`rsq` は引き続き行数を使います。R の警告は `warnings` で返します。"
+  },
+  "coxph(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxph(1)#@param data": {
+    "hash": "804617eb5ffd",
+    "en": "The data frame: an object of columns.",
+    "ja": "データフレームです: 列のオブジェクト。"
+  },
+  "coxph(1)#@param formula": {
+    "hash": "ba4161935245",
+    "en": "A formula such as `\"Surv(time, status) ~ age + factor(ph.ecog) + strata(sex)\"`.",
+    "ja": "式です。例: `\"Surv(time, status) ~ age + factor(ph.ecog) + strata(sex)\"`。"
+  },
+  "coxph(1)#summary": {
+    "hash": "c1d31c34efc3",
+    "en": "Fit a Cox proportional hazards model from a formula. The call followed is `coxph(Surv(time, status) ~ ..., data)`:\nthe response `Surv(time, status)` (status 0/1, 1/2 or logical, or an expression such as `status == 2`) or\n`Surv(start, stop, status)`; on the right, any terms of a model formula (calls such as `log(x)`, `poly(x, 2)`,\n`ns(x, df = 3)`, factors, interactions, `.`), `strata(g)` (one or more variables, crossed; no coefficient) and\n`cluster(id)` (the robust variance, as the option `cluster`). Factors are coded as with an intercept, which the Cox\nmodel then leaves out. Rows with a missing value are dropped (`rows` lists those used).",
+    "ja": "式から Cox 比例ハザードモデルを当てはめます。従う呼び出しは `coxph(Surv(time, status) ~ ..., data)` です:\n応答は `Surv(time, status)` (status は 0/1、1/2、真偽値、または `status == 2` のような式) か\n`Surv(start, stop, status)`。右辺には、モデル式のどの項 (`log(x)`、`poly(x, 2)` のような呼び出し、\n`ns(x, df = 3)`、因子、交互作用、`.`) も、`strata(g)` (1 つ以上の変数を交差。係数にならない) も、\n`cluster(id)` (頑健な分散。オプション `cluster` と同じ) も書けます。因子は切片があるものとしてコーディングし、Cox\nモデルがその切片を除きます。欠測値のある行は除きます (`rows` が使った行を示します)。"
   },
   "crr#@example": {
     "hash": "f2167be5edf2",
@@ -2254,45 +2384,85 @@
     "en": "Test of the difference between survival curves: the G-rho family of Harrington and Fleming, the log-rank test for\n`rho = 0`. Equivalent to R's `survival::survdiff()`. As `survdiff(Surv(time, status) ~ group, rho = rho)`.\n\nRows with a missing time, status or group are dropped.",
     "ja": "生存曲線の差の検定: Harrington と Fleming の G-rho 族。`rho = 0` のときは\nログランク検定。R の `survival::survdiff()` と同等です。`survdiff(Surv(time, status) ~ group, rho = rho)` と同じ意味です。\n\ntime、status、group のいずれかが欠測している行は除外されます。"
   },
-  "survfit#@example": {
+  "survfit(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
-  "survfit#@param options": {
+  "survfit(0)#@param options": {
     "hash": "24771a30a7f0",
     "en": "See {@link SurvfitOptions}.",
     "ja": "{@link SurvfitOptions} を参照してください。"
   },
-  "survfit#@param status": {
+  "survfit(0)#@param status": {
     "hash": "6cf57efd1a01",
     "en": "1 for an event, 0 for a censored time.",
     "ja": "イベントなら 1、打ち切りなら 0。"
   },
-  "survfit#@param time": {
+  "survfit(0)#@param time": {
     "hash": "3dd925b91994",
     "en": "Follow-up times, or stop times when `options.start` is supplied.",
     "ja": "追跡時間です。`options.start` を指定した場合は終了時刻です。"
   },
-  "survfit#@returns": {
+  "survfit(0)#@returns": {
     "hash": "e539f75655a8",
     "en": "Time-row estimates, pointwise limits, per-stratum medians and restricted-mean summaries.",
     "ja": "時刻ごとの推定値と信頼限界、層ごとの中央値、制限平均の要約を返します。"
   },
-  "survfit#summary": {
+  "survfit(0)#summary": {
     "hash": "bc8e105d61ab",
     "en": "Kaplan-Meier or exponential cumulative-hazard estimate with pointwise confidence intervals, medians and restricted means.\nEquivalent to R's `survival::survfit()`. Supports right-censored and counting-process data, Nelson-Aalen and Fleming-Harrington cumulative hazards,\ninteger case weights, infinitesimal-jackknife standard errors and all six confidence transformations.\n\nRows with a missing time, status, group, id or weight are dropped. With `start`, the risk set at t is\n`start < t <= time`; without `id`, each split row ending without an event is a censoring. With `id`, a row\nfollowed by another row for the same subject at the same boundary is not a censoring.",
     "ja": "Kaplan-Meier 推定値または累積ハザードの指数変換による推定値で、各時点の信頼区間、中央値、制限平均を返します。\nR の `survival::survfit()` と同等です。右側打ち切りデータと計数過程データ、Nelson-Aalen および Fleming-Harrington の累積ハザード、整数のケース重み、無限小ジャックナイフによる標準誤差、6 種類すべての信頼区間変換に対応します。\n\n時刻、status、群、id、または重みが欠測している行は除外します。`start` を指定した場合、時刻 t のリスク集合は `start < t <= time` です。`id` がない場合、イベントを伴わずに終了する各分割行は打ち切りとして扱います。`id` がある場合、同じ被験者の次の行が同じ境界で続くとき、その行は打ち切りとして扱いません。"
   },
-  "survfitCoxph#@example": {
+  "survfit(1)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
-  "survfitCoxph#summary": {
+  "survfit(1)#@param data": {
+    "hash": "804617eb5ffd",
+    "en": "The data frame: an object of columns.",
+    "ja": "データフレームです: 列のオブジェクト。"
+  },
+  "survfit(1)#@param formula": {
+    "hash": "65d0247251aa",
+    "en": "A formula such as `\"Surv(time, status) ~ sex\"`.",
+    "ja": "式です。例: `\"Surv(time, status) ~ sex\"`。"
+  },
+  "survfit(1)#@param options": {
+    "hash": "18cc0953a1c9",
+    "en": "The options of the matrix form other than `group` and `start`; weights as an array parallel to the\n  rows of `data` or a column name.",
+    "ja": "行列の形のオプションのうち `group` と `start` 以外です。重みは `data` の行と並ぶ\n  配列か列の名前です。"
+  },
+  "survfit(1)#summary": {
+    "hash": "74335c6323d8",
+    "en": "Kaplan-Meier curves from a formula. The call followed is `survfit(Surv(time, status) ~ g, data)`: one curve per\ncombination of the right-hand side's variables present (columns or calls such as `factor(g)`, `strata(g)`), named\nas R (`\"sex=1\"`, `\"sex=1, ph.ecog=0\"`, `\"factor(sex)=1\"`, `\"strata(sex)=sex=1\"`), in the order of the first\nvariable, then the next; `~ 1` gives one curve. The response is `Surv(time, status)` or `Surv(start, stop, status)`.",
+    "ja": "式から Kaplan-Meier 曲線を求めます。従う呼び出しは `survfit(Surv(time, status) ~ g, data)` です: 右辺の変数\n(列、または `factor(g)`、`strata(g)` のような呼び出し) の現れる組み合わせごとに 1 本の曲線で、名前は\nR と同じ (`\"sex=1\"`、`\"sex=1, ph.ecog=0\"`、`\"factor(sex)=1\"`、`\"strata(sex)=sex=1\"`)、並びは最初の\n変数、次の変数の順です。`~ 1` は 1 本の曲線です。応答は `Surv(time, status)` か `Surv(start, stop, status)` です。"
+  },
+  "survfit(2)#summary": {
+    "hash": "f6904bef6dd5",
+    "en": "Predicted survival curves of a Cox model fitted from a formula: the same as {@link survfitCoxph} on the fit (R's\n`survfit(coxph(...), newdata)`).",
+    "ja": "式で当てはめた Cox モデルの予測生存曲線です: その fit に対する {@link survfitCoxph} と同じです (R の\n`survfit(coxph(...), newdata)`)。"
+  },
+  "survfitCoxph(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "survfitCoxph(0)#summary": {
     "hash": "660cb9bfe971",
     "en": "Predicted survival curves of a Cox model for covariate profiles (adjusted survival curves). Equivalent to R's\n`survival::survfit.coxph()`. The call followed is\n`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)`.\n\nThe baseline cumulative hazard is Breslow's (with `ties: \"breslow\"`) or its Efron form for tied events (the default\n`\"efron\"`), with case weights; the curve of a profile z is exp(−exp((z − means) b) Λ0(t)). The standard error is\nthat of the cumulative hazard (Tsiatis), with the fit's variance of the coefficients (the robust one when the fit\nuses it, as R; with non-integer weights coxph uses it by default). Strata and counting-process data are not supported.",
     "ja": "Cox モデルの共変量の値の組ごとの予測生存曲線 (調整生存曲線) です。R の `survival::survfit.coxph()` と同等です。`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)` の呼び方に従います。\n\n基準の累積ハザードは、Breslow のもの (`ties: \"breslow\"` のとき) か、同時点のイベントに対するその Efron 形 (既定の `\"efron\"`) で、ケース重みを使います。値の組 z の曲線は exp(−exp((z − means) b) Λ0(t)) です。標準誤差は累積ハザードのもの (Tsiatis) で、係数の分散には当てはめのものを使います (R と同じく、当てはめが頑健な分散を使うときはそれを使います。整数でない重みでは coxph は既定でそれを使います)。層と計数過程のデータには対応していません。"
+  },
+  "survfitCoxph(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "survfitCoxph(1)#summary": {
+    "hash": "079483ba037c",
+    "en": "Predicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data\nframe with the formula's variables (its calls reuse what they learned in the fit); without it, one curve at the\nmeans. The fit's own options (ties, weights) are used. Strata, clusters and counting-process data are not supported.",
+    "ja": "式で当てはめた Cox モデルの予測生存曲線です (R の `survfit(fit, newdata)`): `newdata` は式の変数を持つ\nデータフレームです (その呼び出しは当てはめで学んだ値を使い回します)。ないときは平均での 1 本の\n曲線です。fit 自身のオプション (ties、weights) を使います。層、クラスター、計数過程のデータには対応しません。"
   },
   "survivalROC#@param marker": {
     "hash": "5ba5cf7d4632",
@@ -2319,40 +2489,50 @@
     "en": "Time-dependent ROC curve at a prediction time by Heagerty, Lumley and Pepe's Kaplan-Meier estimator: S(c, t) =\nKM_{marker > c}(t) P(marker > c), TP(c) = (P(marker > c) − S(c, t)) / (1 − S(t)), FP(c) = S(c, t) / S(t) (neither\nis forced to be monotone or below 1, as R), and the AUC by the trapezoid over the thresholds in order.\n\nDifferences from R: only the Kaplan-Meier estimator (`method = \"KM\"`); R's default, the nearest-neighbour estimator,\nis not offered.\n\nEquivalent to `survivalROC::survivalROC()` in R.",
     "ja": "Heagerty、Lumley、Pepe の Kaplan-Meier 推定量による、予測時点での時間依存 ROC 曲線です。S(c, t) = KM_{marker > c}(t) P(marker > c)、TP(c) = (P(marker > c) − S(c, t)) / (1 − S(t))、FP(c) = S(c, t) / S(t) です (どちらも単調や 1 以下に強制しません。R と同じ)。AUC は、閾値の順に並べた点に対する台形則で求めます。\n\nR との違い: Kaplan-Meier 推定量 (`method = \"KM\"`) のみ対応します。R の既定である最近傍推定量は提供しません。\n\nR の `survivalROC::survivalROC()` と同等です。"
   },
-  "survreg#@example": {
+  "survreg(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
-  "survreg#@param event": {
+  "survreg(0)#@param event": {
     "hash": "c08dc8dd62fc",
     "en": "Event/status indicator; for interval data use 0=right, 1=exact, 2=left, 3=interval.",
     "ja": "イベント/status 指標です。区間データでは、0=右側打ち切り、1=正確な時刻、2=左側打ち切り、3=区間打ち切りを指定します。"
   },
-  "survreg#@param options": {
+  "survreg(0)#@param options": {
     "hash": "db15d9a79da6",
     "en": "Distribution, censoring, weights, strata, scale, starting values and iteration controls.",
     "ja": "分布、打ち切り形式、重み、層、尺度、初期値、反復計算の制御を指定します。"
   },
-  "survreg#@param time": {
+  "survreg(0)#@param time": {
     "hash": "2209b973ade3",
     "en": "Observed time or lower interval endpoint.",
     "ja": "観測時刻、または区間データの下限です。"
   },
-  "survreg#@param x": {
+  "survreg(0)#@param x": {
     "hash": "1ee74ece266a",
     "en": "Predictor matrix (one row per observation); the intercept is added by default.",
     "ja": "観測値ごとに 1 行を持つ説明変数行列です。既定では切片を追加します。"
   },
-  "survreg#@returns": {
+  "survreg(0)#@returns": {
     "hash": "b697b5a6a4a7",
     "en": "The fitted coefficients, covariance, likelihoods, score, summary table and data needed for predictions/residuals.",
     "ja": "推定された係数、共分散行列、尤度、スコア、要約表、および予測・残差計算に必要なデータを返します。"
   },
-  "survreg#summary": {
+  "survreg(0)#summary": {
     "hash": "dcbbc73f5791",
     "en": "Fit a parametric survival regression model. Equivalent to R's `survival::survreg()`.\n\nSupports right, left and interval censoring, separate log-scales by stratum, case weights, offsets and the\nextreme-value, logistic, Gaussian and t families (including their log-time forms).",
     "ja": "パラメトリック生存時間回帰モデルを当てはめます。R の `survival::survreg()` と同等です。\n\n右側・左側・区間打ち切り、層ごとに異なる対数尺度、ケース重み、オフセット、極値・ロジスティック・正規・t 分布に対応します (対数時間を使う各分布も含みます)。"
+  },
+  "survreg(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "survreg(1)#summary": {
+    "hash": "b20227384c0b",
+    "en": "Fit a parametric survival regression from a formula. The call followed is `survreg(Surv(time, status) ~ ..., data)`:\nthe response `Surv(time, status)` (status 0/1, 1/2 or logical, or an expression); on the right, any terms of a\nmodel formula (calls, factors, interactions, `.`) and `strata(g)` (one scale per stratum, named as R: `\"sex=1\"`).\nRows with a missing value are dropped (`rows` lists those used).",
+    "ja": "式からパラメトリック生存回帰を当てはめます。従う呼び出しは `survreg(Surv(time, status) ~ ..., data)` です:\n応答は `Surv(time, status)` (status は 0/1、1/2、真偽値、または式)。右辺にはモデル式のどの項\n(呼び出し、因子、交互作用、`.`) も、`strata(g)` (層ごとの尺度。名前は R と同じ: `\"sex=1\"`) も書けます。\n欠測値のある行は除きます (`rows` が使った行を示します)。"
   },
   "survregPredict#@example": {
     "hash": "f2167be5edf2",

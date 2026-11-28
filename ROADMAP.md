@@ -101,7 +101,7 @@ widely used in Japanese medical and psychological research) and ReactiveStat wit
 All ten items are done (the last in 1.21.0). The next ones, in this order (decided 2026-11-29), start with what makes
 the later ones easier to build:
 
-11. **Formula extension** (1.22.0; scope decided 2026-11-29): in every formula entry point (`lm`, `glm`, `aov`, `lmer`,
+11. **Formula extension**: done for 1.22.0 (see [docs/formulas.md](docs/formulas.md); scope decided 2026-11-29). In every formula entry point (`lm`, `glm`, `aov`, `lmer`,
     `glmer`, `multinom`, `polr`, `rlm`, `rq`, `geeglm`, `tobit`, `betareg`, `manova`, `lda`, ...) the transformations
     `log()`, `log2()`, `log10()`, `log1p()`, `exp()`, `sqrt()`, `abs()` and `I()` arithmetic, transformed responses,
     `poly()` (orthogonal and raw), `scale()`, the splines `ns()` and `bs()`, `offset()`, `factor()` and `y ~ .`, with

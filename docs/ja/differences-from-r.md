@@ -751,8 +751,9 @@ rStats.js の `dpois` と `dbinom` は 1e-7 のしきい値を使うため、整
   因子も同じです。`aovEz` の被験者内因子は、afex と同じくデータに現れた順です。
 - **formula** は文字列で、変数名、`.`、`+`、`-`、`*`、`/`、`:`、`%in%`、`^`、括弧、`0` と `1`、
   `aov` では 1 つの `Error()`、`lmer` では変量効果の項 `(lhs | g)` と `(lhs || g)` に対応します (lme4 2.0 の
-  共分散の構造 `diag()`・`cs()`・`ar1()` には対応しません)。関数呼び出し (`log(x)`、`I(x^2)`、`poly(x, 2)`、
-  `offset()`)、バッククォートの名前、変換した応答には対応しません。先に列を計算してください。
+  共分散の構造 `diag()`・`cs()`・`ar1()` には対応しません)。1.22.0 から
+  [モデル式](formulas.md) の呼び出し (`log(x)`、`I(x^2)`、`poly(x, 2)`、`ns()`、`bs()`、`scale()`、`factor()`、
+  `offset()`、変換した応答) に対応します。バッククォートの名前とほかの関数には対応しません。
   対比は `contr.treatment` (既定)、`contr.sum`、`contr.helmert` です (`lmer` では `contr.poly` も)。解析できない formula は、
   R の構文エラーの代わりに "invalid formula: ..." を投げます。
   変数名は、Unicode の文字、文字の数字 (Ⅰ など)、`.`、ASCII 以外の数字のどれかで始まり (`.` と ASCII の数字は数の
@@ -1283,7 +1284,7 @@ rStats.js の `dpois` と `dbinom` は 1e-7 のしきい値を使うため、整
   (θ = 1) を logLik −Inf で返します。`nAGQ > 1` では推定値は R と同じで警告も返し、`logLik` は −Inf です
   (真の対数尤度。R はその定数を落とします)。
 - **`glmer` の応答:** `cbind(successes, failures)` は左辺だけで、列名 2 つに限り使えます (`cbind(s, n - s)` のような
-  式や、ほかの関数呼び出しはエラーのままです)。二項族の文字列の応答は因子として扱い (R のエラーは `response must be
+  式はエラーのままです)。二項族の文字列の応答は因子として扱い (R のエラーは `response must be
   numeric or factor`)、最初の水準を失敗とします (`levels` で順序を指定できます)。`weights` と `offset` は配列か列名です。
 - **`glmerAnova`** は glm の当てはめも glmer・lmer の当てはめと比べます (R も比べますが、`nAGQ > 1` の glmer と
   glm の当てはめはエラーにします。ここでは真の対数尤度なので比べられます)。Chisq の検定は、族・リンク・オフセットが
@@ -1809,7 +1810,7 @@ rStats.js の `dpois` と `dbinom` は 1e-7 のしきい値を使うため、整
 - lm の規準は RSS の対数から計算するので、応答が 1e±300 でも元のデータと同じ経路になります (R は 1e300 では RSS が溢れて動かず、1e-300 では "AIC is -infinity" で止まります)。応答に大きな共通の値 (1e15) があるとき、rStats.js の規準は丸めたデータの値です (R はそこで 0.4 ずれます)。
 - 重み 0 の行のある gaussian の glm: R の AIC は (その行の log 0 のため) Inf で、R の `step` は動きません。rStats.js の glm はその行を尤度から外すので、探索はその行を除いたデータと同じになります。
 - R と同じにしている点: 動くかどうかは `drop1` と `add1` の表で決めます。Gamma と inverse.gaussian の glm では、表の AIC は作り直したモデルの AIC ではなく近似 (今の AIC + 逸脱度の差 ÷ 今の分散) です。使う行が変わる動きは "number of rows in use has changed: remove missing values?" で止まります。候補に欠損値があると `add1` は全候補のそろった行で表を計算します (警告 "using the m/n rows from a combined fit")。重み 0 の行があると経路の規準は edf にその行を数えます。lm は RSS < 1e-10 Σ w y² のとき "attempting model selection on an essentially perfect fit is nonsense" と警告します。
-- このために `glm` に式の入口を足しました (`glm(formula, data, options)`)。式の文法は `lm`・`glmer` と同じです (関数呼び出しは使えず、binomial の応答は 2 つの列名の `cbind(successes, failures)`、weights と offset は配列か列名)。binomial の応答の文字列は factor として読みます (最初の水準が失敗)。R の `glm` は文字列の応答を受け付けません。
+- このために `glm` に式の入口を足しました (`glm(formula, data, options)`)。式の文法は `lm`・`glmer` と同じです ([モデル式](formulas.md) の呼び出しが使え、binomial の応答は 2 つの列名の `cbind(successes, failures)`、weights と offset は配列か列名)。binomial の応答の文字列は factor として読みます (最初の水準が失敗)。R の `glm` は文字列の応答を受け付けません。
 
 ## 媒介分析と調整分析 (1.16.0)
 
@@ -2024,3 +2025,15 @@ R は図を描画しますが、rStats.js は R のプロットが描画する�
 ### meta の REML tau2 (1.20.0 からの変更)
 
 - metafor は tau2 の変化が絶対値 1e-5 未満になると Fisher scoring を停止しますが、これは REML 尤度の最大値に達する前です (3 研究の場合は 0.0463221 で停止し、最大値は 0.0463207)。データの尺度を変えると相対的な結果も異なります。1.21.0 からは `metagen` と、それを基にする関数 (`metabin`、`metacont`、...、`trimfill`、`metainf`、`metacum`、`metaSubgroup`) は最大値まで反復します。R の `control = list(threshold = 1e-14)` と一致し (R の `trimfill` は control なしで再当てはめします)、どの尺度でも同じ結果になります。`rma` は metafor の既定を維持します。
+
+## モデル式 (1.22.0)
+
+式の中の呼び出しです ([モデル式](formulas.md) を参照)。R 4.6.2 と照合した動きは
+[oracle/formula-behaviour.md](../../oracle/formula-behaviour.md) にあります。
+
+- **入れ子の呼び出しも予測で safe です。** `poly`・`scale`・`ns`・`bs`・`factor` は、どこに現れても当てはめたデータから学んだ値を使い回します。別の呼び出しの中 (`I(scale(x)^2)`・`log(poly(x, 2))`) でも同じです。R は内側の呼び出しを新しいデータから計算し直すので、ある行の予測が新しいデータのほかの行に左右されます。
+- **基底は単位によりません。** x × 1e300、x × 1e-300、1e15 + x でも、`poly`・`scale`・`ns`・`bs` は x のときの係数と予測を返します。R はそこで失敗します: poly は止まり ("NA/NaN/Inf in foreign function call"、"0 (non-NA) cases")、scale の係数は NA、ns の係数は変わり、bs は境界の節点の外で NaN を予測します。1e15 + x では poly の予測が 4e-2、scale の切片が 1e-2 ずれます。
+- **式の変数がない新しいデータ** はエラーです (`object 'x' not found`)。R は当てはめた変数を式の環境から見つけ、当てはめた行で予測して警告を出します。
+- **境界の節点の外に節点を与えた `bs()`:** 当てはめ値は R と同じですが、係数は同じ空間の別の基底のものです。
+- **対応しないもの:** `survreg` の `cluster()` (その頑健な分散)、層・クラスター・計数過程のデータのある Cox の fit への `survfit`、オフセットのない fit (lmer・rlm・rq・multinom・betareg・tobit・manova: エラーで知らせます) の `offset()`、`aggregate()` の中の呼び出し、バッククォートの名前、[モデル式](formulas.md) にない関数。
+- R と同じもの: 当てはめで呼び出しが無限大を作るとエラー (rStats.js のメッセージは変数を示します: `NA/NaN/Inf in 'x': the variable 'log(x)' has infinite values`)、NaN はその行を除いて警告 `NaNs produced`。`Surv()` の status の 0/1 (または 1/2) 以外の値は欠測にして、R と同じ警告 `Invalid status value, converted to NA` を出します。

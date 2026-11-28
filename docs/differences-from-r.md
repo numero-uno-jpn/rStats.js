@@ -783,9 +783,9 @@ rStats.js's `dpois` and `dbinom` use a threshold of 1e-7, which may differ from 
   order of first appearance in the data.
 - **Formulas** are strings and support variable names, `.`, `+`, `-`, `*`, `/`, `:`, `%in%`, `^`,
   parentheses, `0` and `1`, one `Error()` term in `aov`, and random-effects terms `(lhs | g)` and `(lhs || g)` in
-  `lmer` (not the covariance structures `diag()`, `cs()`, `ar1()` of lme4 2.0). Function calls (`log(x)`, `I(x^2)`,
-  `poly(x, 2)`, `offset()`), backquoted names and transformed responses are not supported: compute
-  the column first. Contrasts are `contr.treatment` (default), `contr.sum` and `contr.helmert` (and `contr.poly` in
+  `lmer` (not the covariance structures `diag()`, `cs()`, `ar1()` of lme4 2.0). From 1.22.0 the calls of
+  [Model formulas](formulas.md) (`log(x)`, `I(x^2)`, `poly(x, 2)`, `ns()`, `bs()`, `scale()`, `factor()`, `offset()`,
+  transformed responses) are supported; backquoted names and other functions are not. Contrasts are `contr.treatment` (default), `contr.sum` and `contr.helmert` (and `contr.poly` in
   `lmer`). A
   formula that cannot be parsed throws "invalid formula: ..." instead of R's parse error.
   A variable name starts with a Unicode letter, a letter number (such as Ⅰ), `.` or a digit that is not ASCII
@@ -1383,7 +1383,7 @@ The reference decisions are recorded in [rq](../oracle/rq-behaviour.md), [geeglm
   values (θ = 1) with logLik −Inf. With `nAGQ > 1` the estimates are R's, with its warning, and `logLik` is −Inf
   (the true log-likelihood; R leaves out that constant).
 - **The response of `glmer`:** `cbind(successes, failures)` is accepted on the left-hand side only, with two column
-  names (not with expressions such as `cbind(s, n - s)`; any other function call stays an error); a string
+  names (not with expressions such as `cbind(s, n - s)`); a string
   response is a factor for the binomial family (R: `response must be numeric or factor`), the first level being a
   failure (`levels` sets the order). `weights` and `offset` are arrays or column names.
 - **`glmerAnova`** also compares glm fits with glmer and lmer fits (R compares them as well, and refuses a glm fit
@@ -1956,7 +1956,7 @@ The references are R's `stats` functions. The implementation decisions are recor
 - The lm criterion is computed from log RSS, so a response of 1e±300 gives the same path as the unscaled data (R makes no move at 1e300, as RSS overflows, and stops with "AIC is -infinity" at 1e-300). With a large common value in the response (1e15) rStats.js's criterion is that of the rounded data (R's is off by 0.4 there).
 - A gaussian glm with weight-0 rows: R's AIC is Inf (their log 0), so R's `step` makes no move; rStats.js's glm leaves those rows out of the likelihood, so the search is that of the data without them.
 - As in R (kept on purpose): the moves are decided on the tables of `drop1` and `add1`; for Gamma and inverse.gaussian glms their AIC is an approximation (the current AIC plus the change of deviance over the current dispersion), not the refitted model's AIC; a move that changes the rows used stops with "number of rows in use has changed: remove missing values?"; `add1` with missing values in a candidate computes its table on the rows complete in all candidates (warning "using the m/n rows from a combined fit"); with weight-0 rows the path's criterion counts them in edf; lm warns "attempting model selection on an essentially perfect fit is nonsense" when RSS < 1e-10 Σ w y².
-- `glm` has a formula interface for this (`glm(formula, data, options)`): the formula language of `lm` and `glmer` (no function calls; the binomial response as `cbind(successes, failures)` with two column names; weights and offset as arrays or column names). Strings in a binomial response are a factor (the first level failure); R's `glm` refuses a character response.
+- `glm` has a formula interface for this (`glm(formula, data, options)`): the formula language of `lm` and `glmer` (the calls of [Model formulas](formulas.md); the binomial response as `cbind(successes, failures)` with two column names; weights and offset as arrays or column names). Strings in a binomial response are a factor (the first level failure); R's `glm` refuses a character response.
 
 ## Mediation and moderation (1.16.0)
 
@@ -2209,3 +2209,27 @@ statistics behind them (`/descriptive`, `/tests`).
   scales of the data. From 1.21.0 `metagen` and the functions built on it (`metabin`, `metacont`, ..., `trimfill`,
   `metainf`, `metacum`, `metaSubgroup`) iterate to the maximum: they equal R's with `control = list(threshold = 1e-14)`
   (R's `trimfill` refits without the control) and are the same at any scale. `rma` keeps metafor's default.
+
+## Model formulas (1.22.0)
+
+The calls of a formula (see [Model formulas](formulas.md)); the behaviour, checked against R 4.6.2, is in
+[oracle/formula-behaviour.md](../oracle/formula-behaviour.md).
+
+- **Nested calls are safe in predictions.** `poly`, `scale`, `ns`, `bs` and `factor` reuse what they learned from the
+  fitted data wherever they appear: also inside another call (`I(scale(x)^2)`, `log(poly(x, 2))`), where R recomputes
+  the inner call from the new data, so that R's prediction for a row depends on the other rows of the new data.
+- **The bases do not depend on the units.** For x × 1e300, x × 1e-300 and 1e15 + x, `poly`, `scale`, `ns` and `bs` give
+  the coefficients and predictions of x. R fails there: poly stops ("NA/NaN/Inf in foreign function call", "0 (non-NA)
+  cases"), scale's coefficient is NA, ns's coefficients change, bs predicts NaN beyond the boundary knots, and at 1e15
+  + x poly's predictions are off by 4e-2 and scale's intercept by 1e-2.
+- **New data without a variable of the formula** is an error (`object 'x' not found`). R finds the fitted variable in
+  the formula's environment and predicts at the fitted rows, with a warning.
+- **`bs()` with a knot beyond the boundary knots:** R's fitted values, but the coefficients of another basis of the
+  same space.
+- **Not supported:** `cluster()` in `survreg` (its robust variance), `survfit` on a Cox fit with strata, clusters or
+  counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an
+  error says so), calls in `aggregate()`, backquoted names, functions other than those listed in
+  [Model formulas](formulas.md).
+- As R: an infinite value made by a call is an error in a fit (rStats.js's message names the variable: `NA/NaN/Inf in
+  'x': the variable 'log(x)' has infinite values`), a NaN drops the row with the warning `NaNs produced`; `Surv()`'s
+  status values other than 0/1 (or 1/2) are missing, with R's warning `Invalid status value, converted to NA`.
