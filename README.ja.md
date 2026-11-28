@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.22.0。** R の stats パッケージの数値計算の中心
+状態: **1.23.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -229,6 +229,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 試験デザインの標本サイズと検出力 | `epiSsequb`・`epiSsequc`・`epiSsninfb`・`epiSsninfc`・`epiSssupb`・`epiSssupc` (epiR: 比率と平均の同等性・非劣性・優越性)、`powerPaired2x2` (対応のある 2 × 2 表の正確な McNemar 検定の検出力)、`ssizeCT`・`powerCT`・`ssizeEpi`・`powerEpi`・`numDEpi` (生存時間の標本サイズと検出力)、`ph2simon` (Simon の 2 段階デザイン) |
 | メタアナリシス | `escalc` (効果量と標本分散)、`rma` (等効果・ランダム効果のメタアナリシスとメタ回帰)、`confintRma`・`predictRma`・`regtest` (metafor)。`metagen`・`metabin`・`metacont`・`metainc`・`metacor`・`metamean`・`metarate`・`metaprop`・`metapropGlmm`・`metaSubgroup`・`metabias`・`metareg`・`metainf`・`metacum`・`baujat`・`trimfill`・`heterogeneityIntervals`・`genqInterval`・`pWeightedChisq` (meta)。ネットワークメタアナリシス: `netmeta`・`netrank`・`netsplit`・`netleague`・`decompDesign`・`netmeasures`・`netconnection`・`pairwise`・`netcomb`・`discomb`・`netposet` (netmeta) |
 | モデル式 | formula を取るすべての関数で、R の呼び出し `log()`、`sqrt()`、`exp()`、`I()`、`poly()`、`ns()`、`bs()`、`scale()`、`factor()`、`offset()`、変換した応答、`.` を使える。新しいデータでの予測は当てはめた基底を使い回す (safe prediction)。`coxph`・`survfit`・`survreg` は `Surv(time, status) ~ x + strata(g) + cluster(id)` ([モデル式](docs/ja/formulas.md)) |
+| 推定周辺平均 | `emmeans`、`refGrid`、`contrast`、`pairs`、`emtrends`、`jointTests`、`regrid`、`emmSummary`、`emmConfint`、`emmTest` (emmeans、`/emmeans` から: 重み・`at`・`by` つきの周辺平均、tukey・scheffe・sidak・bonferroni・dunnettx・mvt と p.adjust の調整つきの対比、glm と変換した応答の応答の尺度、同時検定、傾き、manova の多変量応答)。lm・aov・glm・lmer (Kenward-Roger・Satterthwaite・漸近の df: `kenwardRoger`)・glmer に対応。`pmvt`、`pmvnorm`、`qmvt`、`qmvnorm` (mvtnorm) |
 | 線形モデル | `lm` (formula とデータフレーム、または行列で渡す。`summary` の値も返す), `modelMatrix` (`model.matrix`), `confint`, `predict`, `lmHatvalues`, `lmRstandard`, `lmRstudent`, `lmCooksDistance`。`glm` (formula とデータフレーム、または行列で渡す。R の `stats` のすべての族とリンク) と `glmSummary` (`summary.glm`)、`svyglm` (逆確率重みに対する `survey::svyglm`: デザインに基づく標準誤差)、`glmResiduals` (4 種類)、`glmHatvalues`、`glmRstandard`、`glmCooksDistance`、`glmPredict` (標準誤差つき)、`glmConfint` (プロファイル尤度、厳密な限界)、`glmAnova` (`anova.glm`)。`vcovHC`、`vcovCL` (sandwich: HC0〜HC5、一元と多元のクラスター)、`coeftest`、`coefci` (lmtest)。`step`、`stepAIC` (lm と glm の AIC・BIC による段階的な変数選択)、`drop1`、`add1`、`extractAIC` |
 | 回帰 | `tobit`・`tobitSummary` (AER: `survreg` の上の Tobit 回帰、下限・上限、survreg のどの分布でも)、`betareg`・`betaregSummary`・`betaregConfint`・`betaregPredict`・`betaregResiduals` (betareg: 精度が定数か回帰のベータ回帰、平均のリンク 6 つ、最尤・バイアス補正・バイアス減少)、`loglin`・`loglm`・`loglmResiduals`・`loglmAnova` (反復比例当てはめによる対数線形モデル)、`multinom`・`multinomSummary`・`multinomConfint`・`multinomPredict`・`multinomAnova`・`multinomVcov` (nnet: 重みと decay つきの多項ロジスティック回帰)、`polr`・`polrSummary`・`polrVcov`・`polrPredict`・`polrConfint`・`polrAnova` (MASS: logistic・probit・cloglog・loglog・cauchit のリンクによる順序ロジスティック回帰)、`rlm`・`rlmSummary`・`rlmVcov`・`psiHuber`・`psiHampel`・`psiBisquare` (MASS: M 推定と MM 推定によるロバスト回帰)、`nls`・`nlsSummary`・`nlsVcov`・`nlsPredict`・`nlsConfint`・`nlsAnova` (非線形最小二乗法: 既定・`plinear`・`port` のアルゴリズムと 10 個の自己開始モデル)、`rq`・`rqSummary`・`rqPredict`・`rqPredictInterval`・`rqAnova` (分位点回帰)、`geeglm`・`geeSummary`・`geeVcov`・`geePredict`・`geeAnova`・`geeQIC` (一般化推定方程式)、`glmnet`・`glmnetCoef`・`glmnetPredict`・`cvGlmnet` (Gaussian・binomial・Poisson・multinomial の正則化回帰)、`btm`・`btAbilities`・`countsToBinomial` (BradleyTerry2: 一対比較、対象の共変量と変量効果の PQL も)、`qvcalc`・`worstErrors` (準分散)。`@numero-uno-jpn/rstats/regression` から import します |
 | 多変量解析 | `manova`・`manovaSummary` (逐次 MANOVA: Pillai・Wilks・Hotelling-Lawley・Roy)、`lda`・`ldaPredict` (線形判別分析)、`cancor` (正準相関)、`dist`・`asDist`・`hclust`・`cutree`・`kmeans` (クラスタ分析)、`cmdscale` (古典的多次元尺度法)、`ca`・`caSummary`・`caCoord` (対応分析)、`mjca` (多重対応分析)、`sammon`・`isoMDS` (非計量多次元尺度法)。`@numero-uno-jpn/rstats/multivariate` から import します |
@@ -299,13 +300,14 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `pnorm` | 1.6 KB |
 | `setSeed`, `rnorm` | 2.0 KB |
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 26.1 / 27.9 / 38.2 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 26.2 / 27.9 / 38.4 KB |
 | `qbeta` / `pt` と `qt` | 43.9 / 40.4 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 48.3 / 65.3 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 48.5 / 65.5 KB |
 | `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 26.8 / 77.3 KB |
 | `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 54.7 / 73.8 KB |
 | `polr` / `rlm` / `nls` (`/regression` から) | 32.6 / 21.9 / 8.0 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 398.0 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 401.2 KB |
+| `/emmeans` のすべて | 105.7 KB |
 
 (`npm run size` で測れます。)
 
@@ -313,16 +315,16 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 `@numero-uno-jpn/rstats/distributions`、`/tests` (検定、`lm`・`confint`・`predict`、`glm` とその関数)、`/linalg`、
 `/descriptive`、`/numerics`、`/special` (この 6 つでメインの入口を作ります)、`/mixed` (`lmer`・`glmer` とその関数)、
 `/regression` (`polr`・`rlm`・`nls`・`rq`・`geeglm`・`glmnet`・`multinom`・`tobit`・`betareg` などとその関数)、
-`/multivariate`、`/timeseries`、`/causal`、`/plot` です。後の 6 つの分野は、この方法でしか import できません
+`/multivariate`、`/timeseries`、`/causal`、`/plot`、`/emmeans` です。後の 7 つの分野は、この方法でしか import できません
 (メインの入口には含めていません)。
 
 バンドラを使わない場合は、1 ファイルにまとめたビルド `dist/rstats.js` (メインの入口のすべての関数、つまり `/mixed`・`/regression`・`/multivariate`・
-`/timeseries`・`/causal`・`/plot` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 398 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
+`/timeseries`・`/causal`・`/plot`・`/emmeans` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 401 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
 そのまま配信します。
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.22.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.23.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

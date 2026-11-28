@@ -104,7 +104,7 @@ rStats.js に既にあるものと照らし合わせて決めました (2026-11-
     (R の safe prediction)。`coxph`・`survfit`・`survreg`・`coxZph` に式の入口 (`Surv(time, status) ~ ...`、`strata()`・
     `cluster()`) を足し、R のスクリプトをそのまま移せるようにする。R のコードの書き方と rStats.js の書き方の対応表と、
     分析の手引きの第 1 章 (群の比較: t 検定から分散分析、共変量の調整まで) を書く。
-12. **推定周辺平均と対比** [emmeans] (1.23.0、範囲は 2026-11-29 に決定): `emmeans` (周辺平均と標準誤差・自由度・区間、
+12. **推定周辺平均と対比** [emmeans]: 1.23.0 で済み (新しい入口 `/emmeans`、範囲は 2026-11-29 に決定、[分析の手引き 2](docs/ja/guide/02-models-and-means.md) を参照): `emmeans` (周辺平均と標準誤差・自由度・区間、
     単純効果の `by`、`at`、重み)、`contrast` (pairwise・revpairwise・trt.vs.ctrl・consec・poly・eff・del.eff・係数の指定)、
     `pairs`、`emtrends`、`joint_tests`、glm の応答の尺度 (`type = "response"`、`regrid`)、オフセット、`cov.reduce`、
     `nuisance`、多変量応答、`summary` の細部 (`infer`)。対象は lm・aov・glm・lmer・glmer。lmer の Kenward-Roger の自由度と

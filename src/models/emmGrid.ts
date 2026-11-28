@@ -22,10 +22,18 @@ import type { ManovaFit } from "../multivariate/manova.js";
 import { compareCodePoints, modelFrame, type DataFrame } from "./modelFrame.js";
 import { columnScale, dot, rowBasis } from "./emmLinalg.js";
 
-/** The degrees-of-freedom methods for lmer fits (emmeans' `lmer.df`) */
+/**
+ * The degrees-of-freedom methods for lmer fits (emmeans' `lmer.df`)
+ *
+ * @category Estimated marginal means
+ */
 export type LmerDfMethod = "kenward-roger" | "satterthwaite" | "asymptotic";
 
-/** A transformation of the linear predictor: its name (as emmeans labels it) and its inverse with the derivative */
+/**
+ * A transformation of the linear predictor: its name (as emmeans labels it) and its inverse with the derivative
+ *
+ * @category Estimated marginal means
+ */
 export interface EmmTransform {
   /** The name in the messages ("logit", "log", "sqrt", "log(mu + 1)", ...) */
   name: string;
@@ -37,6 +45,14 @@ export interface EmmTransform {
   decreasing?: boolean;
   /** The scale of contrasts on the response scale: "ratio" for log scales, "odds.ratio" for the logit */
   ratio?: "ratio" | "odds.ratio";
+  /** @internal log μ in a stable form (regrid to the log scale: μ of 1e−348 underflows, its log is −800) */
+  logInv?: (eta: number) => number;
+  /** @internal d log μ / dη */
+  dLogInv?: (eta: number) => number;
+  /** @internal logit μ in a stable form (regrid to the logit scale) */
+  logitInv?: (eta: number) => number;
+  /** @internal its derivative */
+  dLogitInv?: (eta: number) => number;
 }
 
 /** What emmeans needs from a fitted model */
@@ -53,10 +69,12 @@ export interface EmmModel {
   cov: number[][];
   covExp: number[];
   sd: number;
-  /** The null basis of the model matrix (estimability of a linear function; empty when of full rank) */
-  nullBasis: number[][];
+  /** The null basis of the model matrix in scaled columns (estimability of a linear function; empty when of full rank) */
+  nullBasis: { basis: number[][]; scales: number[] };
   /** The data at the rows the fit used */
   data: DataFrame;
+  /** The prior weights of those rows (lm's weights, glm's prior weights), which the frequencies of the grid sum (log 7.12) */
+  rowWeights?: number[];
   /** The fixed part of the right-hand side */
   rhs: FormulaNode;
   /** The model-matrix rows and the offsets of new data */
@@ -82,6 +100,9 @@ export interface EmmModel {
 }
 
 const MODEL = new WeakMap<object, EmmModel>();
+
+/** The null basis of a full-rank model */
+export const NO_NULL: { basis: number[][]; scales: number[] } = { basis: [], scales: [] };
 
 /** The model of a fit (cached with the fit) */
 export function emmModelOf(fn: string, fit: object): EmmModel {
@@ -116,16 +137,17 @@ function dataAtRows(data: DataFrame, rows: readonly number[]): DataFrame {
 }
 
 /**
- * The null basis of a model matrix of full column count p with aliased columns (those with NaN coefficients): for
- * each aliased column j the vector with 1 at j and −b at the kept columns, b the least-squares coefficients of column j
- * on the kept ones (a linear function l is estimable when l · n = 0 for every such n).
+ * The null basis of a model matrix of full column count p with aliased columns (those with NaN coefficients), in the
+ * space of the columns divided by powers of two near their largest values (where the estimability of a linear function
+ * does not depend on the columns' units): for each aliased column j the vector with 1 at j and −b at the kept columns, b
+ * the least-squares coefficients of column j on the kept ones. A linear function l is estimable when (l / scale) · n = 0
+ * for every such n (log 7.8: x + 1e15 aliased with the intercept makes its slope non-estimable).
  */
-function nullBasisOf(x: readonly (readonly number[])[], aliased: readonly boolean[]): number[][] {
+function nullBasisOf(x: readonly (readonly number[])[], aliased: readonly boolean[]): { basis: number[][]; scales: number[] } {
   const p = aliased.length;
   const kept = aliased.flatMap((a, j) => (a ? [] : [j]));
   const out: number[][] = [];
   const scales = Array.from({ length: p }, (_, j) => columnScale(x.map((r) => r[j]!)));
-  // (X_k' X_k) on scaled columns
   const xs = x.map((r) => r.map((v, j) => v / scales[j]!));
   const XtX = kept.map((a) => kept.map((b) => xs.reduce((s, r) => s + r[a]! * r[b]!, 0)));
   const inv = symInv(XtX);
@@ -134,14 +156,14 @@ function nullBasisOf(x: readonly (readonly number[])[], aliased: readonly boolea
     const rhs = kept.map((k) => xs.reduce((s, r) => s + r[k]! * r[j]!, 0));
     const b = inv.map((row) => dot(row, rhs));
     const v = new Array<number>(p).fill(0);
-    v[j] = 1 / scales[j]!;
+    v[j] = 1;
     kept.forEach((k, i) => {
-      v[k] = -b[i]! / scales[k]!;
+      v[k] = -b[i]!;
     });
     const norm = Math.hypot(...v);
     out.push(v.map((t) => t / norm));
   });
-  return out;
+  return { basis: out, scales };
 }
 
 function symInv(a: number[][]): number[][] {
@@ -244,8 +266,19 @@ function responseTransformOf(e: Expr | undefined): EmmTransform | undefined {
 function linkTransform(name: string, linkinv: (eta: number) => number, muEta: (eta: number) => number): EmmTransform | undefined {
   if (name === "identity") return undefined;
   const t: EmmTransform = { name, linkinv, muEta };
-  if (name === "log") t.ratio = "ratio";
-  if (name === "logit") t.ratio = "odds.ratio";
+  if (name === "log") {
+    t.ratio = "ratio";
+    t.logInv = (e) => e;
+    t.dLogInv = () => 1;
+  }
+  if (name === "logit") {
+    t.ratio = "odds.ratio";
+    // log μ = −log(1 + e^−η), d log μ / dη = 1 − μ = plogis(−η)
+    t.logInv = (e) => (e > 0 ? -Math.log1p(Math.exp(-e)) : e - Math.log1p(Math.exp(e)));
+    t.dLogInv = (e) => (e > 0 ? Math.exp(-e) / (1 + Math.exp(-e)) : 1 / (1 + Math.exp(e)));
+    t.logitInv = (e) => e;
+    t.dLogitInv = () => 1;
+  }
   if (name === "inverse" || name === "1/mu^2") t.decreasing = true;
   return t;
 }
@@ -289,7 +322,7 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
     cov,
     covExp: new Array<number>(k * p).fill(0),
     sd: 1,
-    nullBasis: [],
+    nullBasis: NO_NULL,
     data,
     rhs: info.rhs,
     rowsOf: (nd) => predictionMatrix(info, nd),
@@ -319,8 +352,9 @@ function lmModel(fn: string, fit: LmFormulaResult, info: FormulaModelInfo): EmmM
     cov,
     covExp,
     sd: fit.sigma,
-    nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.x, aliased) : [],
+    nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.x, aliased) : NO_NULL,
     data,
+    ...(fit.weights === undefined ? {} : { rowWeights: fit.weights }),
     rhs: info.rhs,
     rowsOf: (nd) => predictionMatrix(info, nd),
     staticOffset: 0,
@@ -371,8 +405,9 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
     cov,
     covExp: new Array<number>(p).fill(0),
     sd,
-    nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.model.x, aliased) : [],
+    nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.model.x, aliased) : NO_NULL,
     data,
+    ...(fit.priorWeights.length === (Object.values(data)[0]?.length ?? -1) ? { rowWeights: fit.priorWeights } : {}),
     rhs: info.rhs,
     rowsOf: (nd) => predictionMatrix(info, nd),
     staticOffset,
@@ -446,7 +481,7 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
     cov,
     covExp: zeroExp,
     sd,
-    nullBasis: [],
+    nullBasis: NO_NULL,
     data,
     rhs,
     rowsOf: (nd) => mixedFixedRows(fit, generalised, nd),
@@ -464,15 +499,28 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
 // ---------------------------------------------------------------------------------------------------------------
 // The reference grid
 
-/** A value of a grid variable: a factor level (string) or a covariate value (number) */
+/**
+ * A value of a grid variable: a factor level (string) or a covariate value (number)
+ *
+ * @category Estimated marginal means
+ */
 export type GridValue = string | number;
 
-/** A reference grid or a result of emmeans, contrast, emtrends or regrid (R's emmGrid). */
+/**
+ * A reference grid or a result of emmeans, contrast, emtrends or regrid (R's emmGrid).
+ *
+ * @category Estimated marginal means
+ */
 export interface EmmGrid {
   /** Marks the object as a grid. */
   emmGrid: true;
   /** The variables of the grid, in order (the first varies fastest), with their levels. */
-  variables: { name: string; levels: GridValue[] }[];
+  variables: {
+    /** The variable's name. */
+    name: string;
+    /** Its levels (factor levels, or the covariate's values). */
+    levels: GridValue[];
+  }[];
   /** The value of each variable on each row. */
   grid: Record<string, GridValue[]>;
   /** The frequencies of each row in the data (R's `.wgt.`). */
@@ -511,15 +559,18 @@ export interface EmmGrid {
   model: EmmModel;
   /** @internal The coefficients and their covariance (sd² 2^(−e_a − e_b) cov_ab), after regrid too */
   bhat: number[];
+  /** @internal */
   cov: number[][];
+  /** @internal */
   covExp: number[];
+  /** @internal */
   sd: number;
   /** @internal After regrid: the df of each row of the new coefficients, else undefined */
   rowDf?: number[];
   /** @internal The predict.type ("response") given to ref_grid or emmeans */
   type?: "link" | "response";
-  /** @internal The rows' sets of estimable functions (null basis) */
-  nullBasis: number[][];
+  /** @internal The null basis of the model matrix (scaled columns), for the estimability of the rows */
+  nullBasis: { basis: number[][]; scales: number[] };
   /** @internal Whether the grid is a regridded one (no model-matrix structure) */
   regridded: boolean;
   /** R's messages at the construction (the note on interactions). */
@@ -532,10 +583,18 @@ export interface EmmGrid {
   factorVars?: string[];
 }
 
-/** How a covariate is reduced: a function name, a function, or the values */
+/**
+ * How a covariate is reduced: a function name, a function, or the values
+ *
+ * @category Estimated marginal means
+ */
 export type CovReduce = "mean" | "median" | "range" | ((x: number[]) => number | number[]);
 
-/** Options of {@link refGrid}. */
+/**
+ * Options of {@link refGrid}.
+ *
+ * @category Estimated marginal means
+ */
 export interface RefGridOptions {
   /** Values of variables: factor levels or covariate values (R's `at`). */
   at?: Record<string, readonly GridValue[]>;
@@ -564,7 +623,11 @@ export interface RefGridOptions {
   multName?: string;
 }
 
-/** The transformations of {@link regrid} */
+/**
+ * The transformations of {@link regrid}
+ *
+ * @category Estimated marginal means
+ */
 export type RegridTransform = "response" | "log" | "logit" | "probit" | "cloglog" | "sqrt" | "identity";
 
 /** The variables of a right-hand side's terms (the data variables inside calls), in order of appearance */
@@ -642,7 +705,7 @@ const isNumericColumn = (col: DataFrame[string]): boolean => {
  * The reference grid of a fitted model: every combination of the levels of its factors with its covariates reduced
  * (by default to their means; a covariate with at most two distinct values is kept as a factor), as R's
  * `ref_grid(fit)`. The rows are ordered with the first variable varying fastest; `weights` are the frequencies of the
- * rows' factor combinations in the data. Summaries give R's `prediction` (see {@link emmSummary}).
+ * rows' factor combinations in the data. Summaries give R's `prediction` (see {@link emmSummary}). Equivalent to `emmeans::ref_grid()` in R.
  *
  * @param fit An lm, aov, glm, lmer or glmer fit from a formula (the object returned, not a copy).
  * @param options `at`, `covReduce`, `covKeep`, `nuisance`, `wtNuis`, `offset`, `lmerDf`, `df`, `type`, `regrid`.
@@ -737,7 +800,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
       const val = data[gvars[j]!.name]![i];
       return typeof val === "boolean" ? (val ? "TRUE" : "FALSE") : String(val);
     }).join("\u0000");
-    freq.set(key, (freq.get(key) ?? 0) + 1);
+    freq.set(key, (freq.get(key) ?? 0) + (model.rowWeights?.[i] ?? 1));
   }
   const weights = codes.map((c) => freq.get(counted.map((j) => String(gvars[j]!.levels[c[j]!])).join("\u0000")) ?? 0);
   // the model matrix of the rows

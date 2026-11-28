@@ -3,7 +3,8 @@
 # log(mu + 1) scale, rank-deficient fits (an empty cell: non-estimable means) with each weighting and in joint_tests,
 # a one-level factor, separation in glm, responses and covariates scaled by 1e±300 and with a common part 1e15, a
 # singular lmer fit with Kenward-Roger, regrid of an lmer grid (the df of contrasts), cross.adjust, missing values,
-# emtrends of a two-valued variable, ref as a label, mvt one-sided.
+# lm weights with zeros, one row per group, a perfect fit, emtrends of a two-valued variable, ref as a label, mvt
+# one-sided.
 # Output: JSON on stdout, 17 significant digits. Run on x86_64 R (rstats-oracle-amd64:4.6.2).
 library(jsonlite)
 library(lme4)
@@ -53,7 +54,7 @@ dr <- d[!(d$G == "g3" & d$H == "h2"), ]
 fr <- lm(y ~ G * H, data = dr)
 out$rd_coef <- as.list(coef(fr))
 for (w in c("equal", "proportional", "cells", "flat")) out[[paste0("rd_", w)]] <- run(sm(emmeans(fr, ~ G, weights = w)))
-out$rd_cells <- run(sm(emmeans(fr, ~ G * H)))
+out$rd_GH <- run(sm(emmeans(fr, ~ G * H)))
 out$rd_pairs <- run(sm(pairs(emmeans(fr, ~ G * H))))
 out$rd_jt <- run(as.data.frame(joint_tests(fr)))
 out$rd_H <- run(sm(emmeans(fr, ~ H | G)))
@@ -103,7 +104,18 @@ dn$y[c(2, 9)] <- NA
 dn$x[5] <- NA
 out$na <- run(sm(emmeans(lm(y ~ G + x, data = dn), ~ G)))
 out$na_rg <- run(list(grid = ref_grid(lm(y ~ G + x, data = dn))@grid))
-# 12. emtrends of a two-valued variable
+# 12. lm weights (with zeros): the frequencies of the grid; one row per group; a perfect fit
+wt <- c(1, 2, 0, 1, 3, 1, 2, 1, 1, 0, 2, 1, 1, 1, 2, 3, 1, 1)
+fw <- lm(y ~ G + x, data = d, weights = wt)
+out$wt_rg <- run(list(grid = ref_grid(fw)@grid))
+out$wt_prop <- run(sm(emmeans(fw, ~ G, weights = "proportional")))
+out$wt_pairs <- run(sm(pairs(emmeans(fw, ~ G))))
+d3 <- data.frame(G = factor(c("g1", "g2", "g3", "g1", "g2", "g3")), x = c(1, 2, 3, 4, 5, 7), y = c(2.1, 3.9, 6.2, 8.1, 9.8, 14.3))
+out$n_small <- run(sm(pairs(emmeans(lm(y ~ G + x, data = d3), ~ G))))
+dp <- data.frame(G = G, x = x, y = 2 + 3 * x + c(g1 = 0, g2 = 1, g3 = -1)[as.character(G)])
+out$perfect <- run(sm(pairs(emmeans(lm(y ~ G + x, data = dp), ~ G))))
+
+# 13. emtrends of a two-valued variable
 out$trend_k <- run(sm(emtrends(lm(y ~ G * k, data = d), ~ G, var = "k")))
 
 cat(toJSON(out, auto_unbox = TRUE, digits = I(17), null = "null", na = "string", pretty = TRUE))

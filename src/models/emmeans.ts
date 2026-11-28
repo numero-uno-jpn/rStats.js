@@ -10,17 +10,25 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQuantile } from "../distributions/mvt.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
-import { buildGrid, isEmmGrid, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { NO_NULL, buildGrid, isEmmGrid, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 
 // ---------------------------------------------------------------------------------------------------------------
 // emmeans
 
-/** The weights of the averaging (R's `weights`) */
+/**
+ * The weights of the averaging (R's `weights`)
+ *
+ * @category Estimated marginal means
+ */
 export type EmmWeights = "equal" | "proportional" | "outer" | "cells" | "flat" | readonly number[];
 
-/** Options of {@link emmeans}: those of {@link refGrid} (when given a fit) and the averaging. */
+/**
+ * Options of {@link emmeans}: those of {@link refGrid} (when given a fit) and the averaging.
+ *
+ * @category Estimated marginal means
+ */
 export interface EmmeansOptions extends RefGridOptions {
   /** The `by` variables (conditioning, simple effects). */
   by?: string | readonly string[];
@@ -73,7 +81,7 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
  *
  * Weights: "equal" (default), "proportional" (the frequencies of the combinations averaged over), "outer" (the
  * product of each factor's marginal frequencies), "cells" (the cell frequencies of each mean), "flat" (the cells with
- * data equally) or a vector, one weight per combination averaged over.
+ * data equally) or a vector, one weight per combination averaged over. Equivalent to `emmeans::emmeans()` in R.
  *
  * @param object A fitted model (lm, aov, glm, lmer, glmer from a formula) or a grid ({@link refGrid}, an earlier result).
  * @param specs The variables of the means.
@@ -200,7 +208,11 @@ export function emmeans(object: object, specs: string | readonly string[], optio
 // ---------------------------------------------------------------------------------------------------------------
 // contrast
 
-/** The contrast methods of {@link contrast} (R's `.emmc` families) */
+/**
+ * The contrast methods of {@link contrast} (R's `.emmc` families)
+ *
+ * @category Estimated marginal means
+ */
 export type ContrastMethod =
   | "pairwise"
   | "revpairwise"
@@ -215,7 +227,11 @@ export type ContrastMethod =
   | "mean_chg"
   | "identity";
 
-/** Options of {@link contrast}. */
+/**
+ * Options of {@link contrast}.
+ *
+ * @category Estimated marginal means
+ */
 export interface ContrastOptions {
   /** The `by` variables (default: those of the grid). */
   by?: string | readonly string[] | null;
@@ -386,7 +402,11 @@ function byGroups(g: EmmGrid, by: readonly string[]): { key: Record<string, Grid
 
 /** The label of a mean: its primary variables' values joined by spaces */
 function rowLabel(g: EmmGrid, primary: readonly string[], r: number): string {
-  return primary.map((p) => String(g.grid[p]![r])).join(" ");
+  // (a numeric level gets its variable's name, as R: "dose0.5 - dose1", "cyl4 - cyl6"; guide 2)
+  return primary.map((p) => {
+    const v = g.grid[p]![r]!;
+    return typeof v === "number" ? `${p}${v}` : String(v);
+  }).join(" ");
 }
 
 /**
@@ -399,7 +419,7 @@ function rowLabel(g: EmmGrid, primary: readonly string[], r: number): string {
  * `simple` contrasts one variable within the levels of the others.
  *
  * The default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec
- * and mean_chg, fdr for eff and del.eff, none otherwise.
+ * and mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.
  *
  * @param grid A grid from {@link emmeans} (or any grid).
  * @param method The method, or coefficients by name (one per mean of a `by` group).
@@ -526,7 +546,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
 
 /**
  * Pairwise comparisons of estimated marginal means: {@link contrast} with "pairwise" ("revpairwise" with `reverse`),
- * as R's `pairs(emm)`. Default adjustment tukey.
+ * as R's `pairs(emm)`. Default adjustment tukey. Equivalent to `emmeans::pairs.emmGrid()` in R.
  *
  * @example
  * ```ts
@@ -544,7 +564,11 @@ export function pairs(grid: EmmGrid, options: Omit<ContrastOptions, "interaction
 // ---------------------------------------------------------------------------------------------------------------
 // summaries
 
-/** Options of {@link emmSummary}, {@link emmConfint} and {@link emmTest}. */
+/**
+ * Options of {@link emmSummary}, {@link emmConfint} and {@link emmTest}.
+ *
+ * @category Estimated marginal means
+ */
 export interface EmmSummaryOptions {
   /** [intervals, tests] (one value for both). Defaults: intervals for means, tests for contrasts. */
   infer?: boolean | readonly [boolean, boolean];
@@ -566,7 +590,11 @@ export interface EmmSummaryOptions {
   crossAdjust?: string;
 }
 
-/** A summary table: the columns by R's names and R's annotations. */
+/**
+ * A summary table: the columns by R's names and R's annotations.
+ *
+ * @category Estimated marginal means
+ */
 export interface EmmSummary {
   /** The column names in order. */
   columns: string[];
@@ -633,11 +661,16 @@ function scaledCovariance(g: Pick<EmmGrid, "cov" | "covExp" | "sd">, rows: reado
 /** The estimate, SE and df of each row (NaN for non-estimable rows) */
 export function rowInference(g: EmmGrid, dfFixed?: number): { est: number[]; se: number[]; df: number[]; nonEst: boolean[] } {
   const n = g.linfct.length;
-  const nonEst = g.linfct.map((l) => l.some((v) => Number.isNaN(v)) || g.nullBasis.some((nb) => {
-    const s = dot(l, nb);
-    const scale = Math.max(...l.map(Math.abs), 1e-300);
-    return Math.abs(s) > 1e-8 * scale;
-  }));
+  const { basis, scales } = g.nullBasis;
+  const nonEst = g.linfct.map((l) => {
+    if (l.some((v) => Number.isNaN(v))) return true;
+    if (basis.length === 0) return false;
+    // (in the scaled columns: l / scale)
+    const ls = l.map((v, j) => v / scales[j]!);
+    const size = Math.max(...ls.map(Math.abs));
+    if (!(size > 0)) return false;
+    return basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
+  });
   const est = g.linfct.map((l, i) => (nonEst[i] ? NaN : dot(l, g.bhat) + (Number.isNaN(g.offset[i]!) ? 0 : g.offset[i]!)));
   const se = g.linfct.map((l, i) => {
     if (nonEst[i]) return NaN;
@@ -696,7 +729,7 @@ const MVT_TINY = 1e-4;
  * The summary of a grid: one row per row of the grid with the estimate (back-transformed with `type: "response"`),
  * its standard error, df, confidence interval and/or test, as R's `summary(emm, infer, level, adjust, type, null,
  * side)` (columns named as R's). Adjustments apply within each `by` group. Intervals are computed on the
- * linear-predictor scale and back-transformed; tests stay on that scale.
+ * linear-predictor scale and back-transformed; tests stay on that scale. Equivalent to `emmeans::summary.emmGrid()` in R.
  *
  * @param grid A grid from {@link refGrid}, {@link emmeans}, {@link contrast}, {@link emtrends} or {@link regrid}.
  * @param options See {@link EmmSummaryOptions}.
@@ -919,13 +952,21 @@ function adjustMessage(what: string, method: string, g: EmmGrid, m: number, rank
   return `${what}: ${method} method for ${m} ${noun}`;
 }
 
-/** The intervals of a grid: {@link emmSummary} with `infer: [true, false]`, as R's `confint(emm)`. @category Estimated marginal means */
+/**
+ * The intervals of a grid: {@link emmSummary} with `infer: [true, false]`, as R's `confint(emm)`. Equivalent to `emmeans::confint.emmGrid()` in R.
+ *
+ * @category Estimated marginal means
+ */
 export function emmConfint(grid: EmmGrid, options: Omit<EmmSummaryOptions, "infer"> = {}): EmmSummary {
   checkOptions(options, EMM_CONFINT_KEYS, "emmConfint"); // generated: option-keys.mjs
   return emmSummary(grid, { ...options, infer: [true, false] });
 }
 
-/** Options of {@link emmTest}. */
+/**
+ * Options of {@link emmTest}.
+ *
+ * @category Estimated marginal means
+ */
 export interface EmmTestOptions extends Omit<EmmSummaryOptions, "infer"> {
   /** The joint (F or chi-square) test of all rows of each `by` group instead of row-wise tests. */
   joint?: boolean;
@@ -935,7 +976,7 @@ export interface EmmTestOptions extends Omit<EmmSummaryOptions, "infer"> {
  * Tests of a grid's rows (as {@link emmSummary} with `infer: [false, true]`), or with `joint: true` the joint Wald
  * test of each `by` group (linearly dependent rows reduced), as R's `test(emm, joint = TRUE)`: F with df2 (the
  * residual df; for lmer the smallest df of an orthonormal basis of the rows, as emmeans), or chi-square when the df
- * are infinite.
+ * are infinite. Equivalent to `emmeans::test.emmGrid()` in R.
  *
  * @category Estimated marginal means
  */
@@ -1017,7 +1058,11 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
 // ---------------------------------------------------------------------------------------------------------------
 // joint_tests
 
-/** Options of {@link jointTests}. */
+/**
+ * Options of {@link jointTests}.
+ *
+ * @category Estimated marginal means
+ */
 export interface JointTestsOptions extends RefGridOptions {
   /** `by` variables: separate tables for each of their combinations. */
   by?: string | readonly string[];
@@ -1026,7 +1071,7 @@ export interface JointTestsOptions extends RefGridOptions {
 /**
  * Joint tests of the terms of a model: for each term, the joint test of its (interaction) contrasts among the
  * estimated marginal means of the reference grid (covariates at their mean ± 1, so that their terms are tested),
- * as R's `joint_tests(fit)`. With only factors and equal weights these are type III tests.
+ * as R's `joint_tests(fit)`. With only factors and equal weights these are type III tests. Equivalent to `emmeans::joint_tests()` in R.
  *
  * @param fit A fitted model (lm, aov, glm, lmer, glmer from a formula) or a grid.
  * @param options `by` and the options of {@link refGrid}.
@@ -1091,7 +1136,11 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
 // ---------------------------------------------------------------------------------------------------------------
 // regrid
 
-/** Options of {@link regrid}. */
+/**
+ * Options of {@link regrid}.
+ *
+ * @category Estimated marginal means
+ */
 export interface RegridOptions {
   /** The new scale: "response" (default), "log", "logit", "probit", "cloglog", "sqrt" or "identity". */
   transform?: RegridTransform;
@@ -1115,7 +1164,7 @@ const dnormStd = (x: number): number => Math.exp(-0.5 * x * x) / Math.sqrt(2 * M
  * A grid re-expressed on a new scale, as R's `regrid(emm, transform)`: the estimates are back-transformed (the link
  * and the response transformation) and become the new linear scale, their covariance by the delta method, so that
  * later means and contrasts are of the back-transformed values (differences of probabilities, for instance).
- * `transform: "log"` puts them on the log scale (then ratios with `type: "response"`), "logit" on the logit scale.
+ * `transform: "log"` puts them on the log scale (then ratios with `type: "response"`), "logit" on the logit scale. Equivalent to `emmeans::regrid()` in R.
  *
  * @category Estimated marginal means
  */
@@ -1133,8 +1182,15 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
   if (transform !== "response" && transform !== "identity") {
     const s = NEW_SCALES[transform];
     if (s === undefined) throw new RangeError(`regrid: unknown transform '${String(transform)}'`);
-    bhat = mu.map((m) => s.link(m));
-    D = D.map((d, i) => d * s.dlink(mu[i]!));
+    // (the stable forms of the grid's link where it has them: log of a probability of 1e−348, log 1 − 4e−18)
+    const direct = transform === "log" && t?.logInv !== undefined ? [t.logInv, t.dLogInv!] : transform === "logit" && t?.logitInv !== undefined ? [t.logitInv, t.dLogitInv!] : undefined;
+    if (direct !== undefined) {
+      bhat = est.map((e) => direct[0]!(e));
+      D = est.map((e) => direct[1]!(e));
+    } else {
+      bhat = mu.map((m) => s.link(m));
+      D = D.map((d, i) => d * s.dlink(mu[i]!));
+    }
     tran = { name: s.name, linkinv: s.linkinv, muEta: s.muEta, ...(s.ratio === undefined ? {} : { ratio: s.ratio }) };
   }
   const { cov, covExp } = scaledCovariance(grid, grid.linfct.map((l, i) => (nonEst[i] ? l.map(() => 0) : l)), D);
@@ -1146,10 +1202,11 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
     cov,
     covExp,
     sd: 1,
-    nullBasis: [],
+    nullBasis: NO_NULL,
     regridded: true,
     rowDf: df,
-    estName: grid.estType === "prediction" ? grid.invLabel : grid.estName,
+    // (the back-transformed label where there was a transformation: prob; else the name stays, log 7.10)
+    estName: grid.estType === "prediction" && t !== undefined ? grid.invLabel : grid.estName,
   };
   delete (out as Partial<EmmGrid>).tran;
   delete (out as Partial<EmmGrid>).stillOn;
@@ -1162,7 +1219,11 @@ export type { EmmGrid, LmerDfMethod };
 // ---------------------------------------------------------------------------------------------------------------
 // emtrends
 
-/** Options of {@link emtrends}. */
+/**
+ * Options of {@link emtrends}.
+ *
+ * @category Estimated marginal means
+ */
 export interface EmtrendsOptions extends EmmeansOptions {
   /** The numeric variable of the trends, or a monotone function of one such as "log(x)" (the chain rule). */
   var: string;
@@ -1212,7 +1273,7 @@ function exprSlope(e: Expr, name: string, x: number, h: number): number {
 /**
  * Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable,
  * by difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's
- * `emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes.
+ * `emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes. Equivalent to `emmeans::emtrends()` in R.
  *
  * @param fit A fitted model (lm, aov, glm, lmer, glmer from a formula).
  * @param specs The variables over which the trends are given (as in {@link emmeans}).
@@ -1259,6 +1320,11 @@ export function emtrends(fit: object, specs: string | readonly string[], options
   const ts = maxDegree === 1 ? [0, 1] : Array.from({ length: maxDegree + 1 }, (_, j) => j - maxDegree / 2);
   const gridAt = (t: number): EmmGrid => gridOf(fn, fit, rest, { covAt: { [name]: levels0.map((x) => x + t * hUse) } });
   const grids = ts.map((t) => gridAt(t));
+  // (the shifted grids give their variable values; the frequencies and the factors are those of the base grid)
+  for (const g of grids) {
+    g.factorVars = g0.factorVars ?? [];
+    g.weights = g0.weights;
+  }
   const n = grids[0]!.linfct.length;
   const p = grids[0]!.linfct[0]?.length ?? 0;
   const tran = grids[0]!.tran;
@@ -1317,7 +1383,7 @@ export function emtrends(fit: object, specs: string | readonly string[], options
       cov,
       covExp,
       sd: 1,
-      nullBasis: [],
+      nullBasis: NO_NULL,
       regridded: true,
       rowDf: df,
       estName,

@@ -537,6 +537,72 @@
       "summary": [
         {
           "G": "g1",
+          "emmean": 5.5666666666666647,
+          "SE": 0.92399344634520475,
+          "df": 10,
+          "lower.CL": 3.5078809698842193,
+          "upper.CL": 7.62545236344911
+        },
+        {
+          "G": "g2",
+          "emmean": 4.8999999999999986,
+          "SE": 1.0121841071004163,
+          "df": 10,
+          "lower.CL": 2.6447132656065251,
+          "upper.CL": 7.1552867343934725
+        },
+        {
+          "G": "g3",
+          "emmean": 5.0749999999999984,
+          "SE": 1.1316562346107291,
+          "df": 10,
+          "lower.CL": 2.5535127765713392,
+          "upper.CL": 7.5964872234286576
+        }
+      ],
+      "mesg": ["Results are averaged over the levels of: H", "Confidence level used: 0.95"]
+    },
+    "warnings": [],
+    "messages": "NOTE: Results may be misleading due to involvement in interactions\n"
+  },
+  "rd_flat": {
+    "value": {
+      "summary": [
+        {
+          "G": "g1",
+          "emmean": 5.5666666666666647,
+          "SE": 0.92399344634520475,
+          "df": 10,
+          "lower.CL": 3.5078809698842193,
+          "upper.CL": 7.62545236344911
+        },
+        {
+          "G": "g2",
+          "emmean": 4.8083333333333318,
+          "SE": 1.0330560783960916,
+          "df": 10,
+          "lower.CL": 2.5065409487784223,
+          "upper.CL": 7.1101257178882413
+        },
+        {
+          "G": "g3",
+          "emmean": 5.0749999999999984,
+          "SE": 1.1316562346107291,
+          "df": 10,
+          "lower.CL": 2.5535127765713392,
+          "upper.CL": 7.5964872234286576
+        }
+      ],
+      "mesg": ["Results are averaged over the levels of: H", "Confidence level used: 0.95"]
+    },
+    "warnings": [],
+    "messages": "NOTE: Results may be misleading due to involvement in interactions\n"
+  },
+  "rd_GH": {
+    "value": {
+      "summary": [
+        {
+          "G": "g1",
           "H": "h1",
           "emmean": 5.0333333333333306,
           "SE": 1.3067240633652448,
@@ -594,39 +660,6 @@
     },
     "warnings": [],
     "messages": []
-  },
-  "rd_flat": {
-    "value": {
-      "summary": [
-        {
-          "G": "g1",
-          "emmean": 5.5666666666666647,
-          "SE": 0.92399344634520475,
-          "df": 10,
-          "lower.CL": 3.5078809698842193,
-          "upper.CL": 7.62545236344911
-        },
-        {
-          "G": "g2",
-          "emmean": 4.8083333333333318,
-          "SE": 1.0330560783960916,
-          "df": 10,
-          "lower.CL": 2.5065409487784223,
-          "upper.CL": 7.1101257178882413
-        },
-        {
-          "G": "g3",
-          "emmean": 5.0749999999999984,
-          "SE": 1.1316562346107291,
-          "df": 10,
-          "lower.CL": 2.5535127765713392,
-          "upper.CL": 7.5964872234286576
-        }
-      ],
-      "mesg": ["Results are averaged over the levels of: H", "Confidence level used: 0.95"]
-    },
-    "warnings": [],
-    "messages": "NOTE: Results may be misleading due to involvement in interactions\n"
   },
   "rd_pairs": {
     "value": {
@@ -1516,6 +1549,161 @@
       ]
     },
     "warnings": [],
+    "messages": []
+  },
+  "wt_rg": {
+    "value": {
+      "grid": [
+        {
+          "G": "g1",
+          "x": 3.6277777777777778,
+          ".wgt.": 8
+        },
+        {
+          "G": "g2",
+          "x": 3.6277777777777778,
+          ".wgt.": 6
+        },
+        {
+          "G": "g3",
+          "x": 3.6277777777777778,
+          ".wgt.": 10
+        }
+      ]
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "wt_prop": {
+    "value": {
+      "summary": [
+        {
+          "G": "g1",
+          "emmean": 5.2380739093543545,
+          "SE": 0.22889106937916276,
+          "df": 12,
+          "lower.CL": 4.7393631107947831,
+          "upper.CL": 5.7367847079139258
+        },
+        {
+          "G": "g2",
+          "emmean": 5.3989623615444557,
+          "SE": 0.26342839149628561,
+          "df": 12,
+          "lower.CL": 4.8250012024537474,
+          "upper.CL": 5.9729235206351641
+        },
+        {
+          "G": "g3",
+          "emmean": 6.3553259822370842,
+          "SE": 0.20327098084734599,
+          "df": 12,
+          "lower.CL": 5.9124365612678451,
+          "upper.CL": 6.7982154032063233
+        }
+      ],
+      "mesg": "Confidence level used: 0.95"
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "wt_pairs": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "g1 - g2",
+          "estimate": -0.16088845219010167,
+          "SE": 0.35148599340679915,
+          "df": 12,
+          "t.ratio": -0.45773787635370805,
+          "p.value": 0.8919355253983422
+        },
+        {
+          "contrast": "g1 - g3",
+          "estimate": -1.1172520728827295,
+          "SE": 0.30481032688300419,
+          "df": 12,
+          "t.ratio": -3.6654009865996637,
+          "p.value": 0.0084001705900667023
+        },
+        {
+          "contrast": "g2 - g3",
+          "estimate": -0.95636362069262781,
+          "SE": 0.33384434350926523,
+          "df": 12,
+          "t.ratio": -2.8646991907654882,
+          "p.value": 0.035293589489078903
+        }
+      ],
+      "mesg": "P value adjustment: tukey method for comparing a family of 3 estimates"
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "n_small": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "g1 - g2",
+          "estimate": 0.25294117647058878,
+          "SE": 0.072223700928285242,
+          "df": 2,
+          "t.ratio": 3.5021907382141428,
+          "p.value": 0.12954378896743712
+        },
+        {
+          "contrast": "g1 - g3",
+          "estimate": -0.14264705882352849,
+          "SE": 0.082083329674060013,
+          "df": 2,
+          "t.ratio": -1.7378322661855643,
+          "p.value": 0.37631096007772702
+        },
+        {
+          "contrast": "g2 - g3",
+          "estimate": -0.39558823529411724,
+          "SE": 0.074689379835472233,
+          "df": 2,
+          "t.ratio": -5.2964455745318757,
+          "p.value": 0.06112164840576273
+        }
+      ],
+      "mesg": "P value adjustment: tukey method for comparing a family of 3 estimates"
+    },
+    "warnings": [],
+    "messages": []
+  },
+  "perfect": {
+    "value": {
+      "summary": [
+        {
+          "contrast": "g1 - g2",
+          "estimate": -0.99999999999999878,
+          "SE": 1.8223630224760117e-15,
+          "df": 14,
+          "t.ratio": -548738087673287.44,
+          "p.value": 3.0864200084579352e-14
+        },
+        {
+          "contrast": "g1 - g3",
+          "estimate": 1.0000000000000016,
+          "SE": 1.6681637200398641e-15,
+          "df": 14,
+          "t.ratio": 599461544443674,
+          "p.value": 3.0864200084579352e-14
+        },
+        {
+          "contrast": "g2 - g3",
+          "estimate": 2.0000000000000004,
+          "SE": 1.7572956006240826e-15,
+          "df": 14,
+          "t.ratio": 1138112449203039.2,
+          "p.value": 3.0864200084579352e-14
+        }
+      ],
+      "mesg": "P value adjustment: tukey method for comparing a family of 3 estimates"
+    },
+    "warnings": "essentially perfect fit: summary may be unreliable",
     "messages": []
   },
   "trend_k": {

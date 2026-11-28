@@ -15,7 +15,7 @@ import { createNumericsTab } from "./numerics.js";
 import { createCompareTab } from "./examples.js";
 
 /** The release whose build is loaded from jsDelivr. */
-const VERSION = "v1.22.0";
+const VERSION = "v1.23.0";
 // jsDelivr's npm route: its GitHub route (cdn.jsdelivr.net/gh/...) does not serve release tags from v0.12.0 on, since
 // the repository with its test fixtures exceeds its size limit of 50 MB
 const CDN_DIST = `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@${VERSION.slice(1)}/dist/`;
@@ -37,6 +37,8 @@ const timeseriesUrl = `${distUrl}timeseries.js`;
 const causalUrl = `${distUrl}causal.js`;
 /** The plot-data area (survPlotData, forestPlotData, from 1.21.0): a separate file, since it is not in dist/rstats.js */
 const plotUrl = `${distUrl}plot.js`;
+/** The estimated-marginal-means area (emmeans, contrast, from 1.23.0): a separate file, since it is not in dist/rstats.js */
+const emmeansUrl = `${distUrl}emmeans.js`;
 /**
  * The random numbers of the per-area bundles (their shared chunks): the areas above have a generator of their own,
  * apart from dist/rstats.js's, so setSeed seeds both (mediate in causal.js draws from the area generator, from 1.16.0)
@@ -228,9 +230,10 @@ async function start() {
   let timeseries;
   let causal;
   let plot;
+  let emm;
   let areaRandom;
   try {
-    [lib, mixed, regression, multivariate, timeseries, causal, plot, areaRandom] = await Promise.all([
+    [lib, mixed, regression, multivariate, timeseries, causal, plot, emm, areaRandom] = await Promise.all([
       import(libUrl), import(mixedUrl), import(regressionUrl), import(multivariateUrl),
       // a release before 1.11.0 has no timeseries.js: the demo then runs without it
       import(timeseriesUrl).catch(() => ({})),
@@ -238,6 +241,8 @@ async function start() {
       import(causalUrl).catch(() => ({})),
       // and a release before 1.21.0 no plot.js
       import(plotUrl).catch(() => ({})),
+      // and a release before 1.23.0 no emmeans.js
+      import(emmeansUrl).catch(() => ({})),
       import(areaRandomUrl).catch(() => ({})),
     ]);
   } catch (err) {
@@ -250,10 +255,11 @@ async function start() {
   const timeseriesNames = new Set(Object.keys(timeseries));
   const causalNames = new Set(Object.keys(causal));
   const plotNames = new Set(Object.keys(plot));
+  const emmNames = new Set(Object.keys(emm));
   const [examplesFile, rResults] = await Promise.all([fetchJSON("examples.json"), fetchJSON("r-results.json")]);
   const ctx = {
     lib: {
-      ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...causal, ...plot,
+      ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...causal, ...plot, ...emm,
       ...(typeof areaRandom.setSeed === "function" ? { setSeed: (seed) => { areaRandom.setSeed(seed); return lib.setSeed(seed); } } : {}),
     },
     examples: Array.isArray(examplesFile?.examples) ? examplesFile.examples : null,
@@ -267,8 +273,9 @@ async function start() {
       const fromTimeseries = unique.filter((n) => timeseriesNames.has(n));
       const fromCausal = unique.filter((n) => causalNames.has(n));
       const fromPlot = unique.filter((n) => plotNames.has(n));
+      const fromEmm = unique.filter((n) => emmNames.has(n));
       const fromMain = unique.filter((n) => !mixedNames.has(n) && !regressionNames.has(n) && !multivariateNames.has(n) &&
-        !timeseriesNames.has(n) && !causalNames.has(n) && !plotNames.has(n));
+        !timeseriesNames.has(n) && !causalNames.has(n) && !plotNames.has(n) && !emmNames.has(n));
       return [
         ...(fromMain.length ? [`const { ${fromMain.join(", ")} } = await import("${libUrl}");`] : []),
         ...(fromMixed.length ? [`const { ${fromMixed.join(", ")} } = await import("${mixedUrl}");`] : []),
@@ -277,6 +284,7 @@ async function start() {
         ...(fromTimeseries.length ? [`const { ${fromTimeseries.join(", ")} } = await import("${timeseriesUrl}");`] : []),
         ...(fromCausal.length ? [`const { ${fromCausal.join(", ")} } = await import("${causalUrl}");`] : []),
         ...(fromPlot.length ? [`const { ${fromPlot.join(", ")} } = await import("${plotUrl}");`] : []),
+        ...(fromEmm.length ? [`const { ${fromEmm.join(", ")} } = await import("${emmeansUrl}");`] : []),
       ].join("\n");
     },
   };

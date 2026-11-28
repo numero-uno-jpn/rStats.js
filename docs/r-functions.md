@@ -22,6 +22,22 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `moderatedMediation` | Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect, direct and total effects at a low and a high value of a moderator W that enters both models. |
 | (not in R) | `sobelTest` | The Sobel test of the indirect effect a b, as ReactiveStat computes it. |
 
+## Estimated marginal means and contrasts (`rStats.js/emmeans`)
+
+| R | rStats.js | Description |
+| --- | --- | --- |
+| `emmeans::confint.emmGrid()` | `emmConfint` | The intervals of a grid. |
+| `emmeans::contrast()` | `contrast` | Contrasts of estimated marginal means, as R's `contrast(emm, method)`: "pairwise", "revpairwise", "trt.vs.ctrl", "consec", "poly", "eff", "del.eff", "mean_chg", "identity", or named coefficient vectors. |
+| `emmeans::emmeans()` | `emmeans` | Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs`, as R's `emmeans(fit, specs, by = by, weights = weights)`. |
+| `emmeans::emtrends()` | `emtrends` | Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable, by difference quotients of the reference-grid predictions, averaged as `emmeans`, as R's `emtrends(fit, specs, var)`. |
+| `emmeans::joint_tests()` | `jointTests` | Joint tests of the terms of a model: for each term, the joint test of its contrasts among the estimated marginal means of the reference grid, as R's `joint_tests(fit)`. |
+| `emmeans::pairs.emmGrid()` | `pairs` | Pairwise comparisons of estimated marginal means. |
+| `emmeans::ref_grid()` | `refGrid` | The reference grid of a fitted model: every combination of the levels of its factors with its covariates reduced, as R's `ref_grid(fit)`. |
+| `emmeans::regrid()` | `regrid` | A grid re-expressed on a new scale, as R's `regrid(emm, transform)`: the estimates are back-transformed and become the new linear scale, their covariance by the delta method, so that later means and contrasts are of the back-transformed values. |
+| `emmeans::summary.emmGrid()` | `emmSummary` | The summary of a grid: one row per row of the grid with the estimate, its standard error, df, confidence interval and/or test, as R's `summary(emm, infer, level, adjust, type, null, side)`. |
+| `emmeans::test.emmGrid()` | `emmTest` | Tests of a grid's rows, or with `joint: true` the joint Wald test of each `by` group, as R's `test(emm, joint = TRUE)`. |
+| `pbkrtest::vcovAdj()`, `pbkrtest::get_Lb_ddf()` | `kenwardRoger` | The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects, the covariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which emmeans uses for lmer fits by default. |
+
 ## Multivariate analysis (`rStats.js/multivariate`)
 
 | R | rStats.js | Description |
@@ -48,6 +64,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 
 | R | rStats.js | Description |
 | --- | --- | --- |
+| `emmeans::emmip()` | `emmipData` | Plot data for an interaction plot of estimated marginal means, as R's `emmip(fit, trace ~ x \| by, plotit = FALSE)`: one row per combination with `yvar`, `SE`, `df`, the variables' values, `tvar` and `xvar`, and with `CIs: true` the limits `LCL` and `UCL`. |
+| `emmeans::plot.emmGrid()` | `emmPlotData` | Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one row per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac`. |
 | (not in R) | `acfPlotData` | Plot data for an autocorrelation plot from `acf`: the bars and the band +- qnorm((1 + ci) / 2) / sqrt(n.used) of R's `plot.acf`. |
 | (not in R) | `biplotData` | Plot data for a biplot of principal components, as R's `biplot.prcomp`: the observations' scores and the variables' loadings, with lambda the components' singular values sdev * sqrt(n). |
 | (not in R) | `boxplotData` | Plot data for box plots of one or more groups, from `boxplotStats` (as R's `boxplot()`): a sample, or an object of named samples. |
@@ -285,6 +303,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `plnorm()` | `plnorm` | Distribution function of the log-normal distribution. |
 | `plogis()` | `plogis` | Distribution function of the logistic distribution. |
 | `mvtnorm::pmvnorm()` | `pbvnorm` | Probability that a standard bivariate normal pair (X, Y) with correlation `rho` lies in the rectangle `lower ≤ (X, Y) ≤ upper`. |
+| `mvtnorm::pmvnorm()` | `pmvnorm` | The multivariate normal probability of a rectangle, P(lower ≤ X ≤ upper) for X ~ N(0, Σ), as mvtnorm's `pmvnorm(lower, upper, corr = corr)` or `sigma = sigma`. |
+| `mvtnorm::pmvt()` | `pmvt` | The multivariate t probability of a rectangle, P(lower ≤ T ≤ upper) for T with `df` degrees of freedom and correlation `corr`, as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)`. |
 | `pnbinom()` | `pnbinom` | Distribution function of the negative binomial distribution. |
 | `pnorm()` | `pnorm` | Distribution function of the normal distribution. |
 | `extraDistr::ppareto()` | `ppareto` | Distribution function of the Pareto distribution. |
@@ -310,6 +330,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `extraDistr::qlaplace()` | `qlaplace` | Quantile function of the Laplace distribution. |
 | `qlnorm()` | `qlnorm` | Quantile function of the log-normal distribution. |
 | `qlogis()` | `qlogis` | Quantile function of the logistic distribution. |
+| `mvtnorm::qmvnorm()` | `qmvnorm` | The equicoordinate quantile of the multivariate normal, as mvtnorm's `qmvnorm(p, tail, corr)`. |
+| `mvtnorm::qmvt()` | `qmvt` | The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p, as mvtnorm's `qmvt(p, tail, df, corr)`. |
 | `qnbinom()` | `qnbinom` | Quantile function of the negative binomial distribution. |
 | `qnorm()` | `qnorm` | Quantile function of the normal distribution. |
 | `extraDistr::qpareto()` | `qpareto` | Quantile function of the Pareto distribution. |

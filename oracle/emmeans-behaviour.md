@@ -66,16 +66,21 @@ quasi families. Labels: prob (binomial), rate (poisson), response.
 
 **lmer (log 4-5).** Kenward-Roger by default: SEs from the adjusted covariance, the df of each row from Kenward and
 Roger's moment matching (= get_Lb_ddf); Satterthwaite: lmerTest's df and the unadjusted covariance; asymptotic: Inf.
-An ML fit: the variance parameters' P, Q, W and Φ_A from the REML refit, but Φ of the ML fit in the df (log 6 of the
-implementation: this reproduces get_Lb_ddf for ML fits to 1e-8). Joint tests: F with the covariance of the method and
+An ML fit: the variance parameters' P, Q, W and Φ_A from the REML refit, but Φ of the ML fit in the df (log,
+implementation 1: this reproduces get_Lb_ddf for ML fits to 1e-8). Joint tests: F with the covariance of the method and
 df2 = the smallest df of the rows of an orthonormal basis of the hypothesis (Gram-Schmidt in the rows' order), which
 depends on the basis (log 5).
 
 **joint_tests (log 0.6, 4.4).** Covariates at mean ± 1; per term (in the model's order) the joint test of its
 consecutive (interaction) contrasts; F with df1 the rank and df2, chi-square columns when df2 is infinite.
 
-**emtrends (log 0.7).** The forward difference quotient (f(x + h) − f(x))/h of the grid predictions, h = 0.001 ×
-the range; `var = "g(x)"` by the chain rule; `max.degree`: a factor degree with divided differences.
+**emtrends (log 0.7, 6.1).** The forward difference quotient (f(x + h) − f(x))/h of the grid predictions, h = 0.001 ×
+the range; `var = "g(x)"` by the chain rule; `max.degree` d > 1: a factor `degree` ("linear", "quadratic", ...) with
+the Newton divided differences f[t_0..t_m] at x0 + (j − d/2) h. A variable kept as a factor (two values) stays one.
+
+**The edges (log 7).** One-sided intervals and "P values are right-tailed"; a family of one row is not adjusted;
+empty cells give NA means, excluded from the family (tukey's k) and from joint tests (note "e"); lm's weights are the
+frequencies of the grid; regrid of an lmer grid keeps each row's df (a contrast the smallest of its rows').
 
 # Choices (decided by me as recommended, 2026-11-29, the user's instruction: "推奨で決めて記録"; to be confirmed)
 
@@ -94,7 +99,11 @@ Each marked **[to confirm]** for the user's review.
    below 1e-5 for the probabilities); R's is Monte Carlo (absolute error about 1e-3, changing with the seed). Below
    1e-4 the adjusted p value is m × the unadjusted one (Bonferroni's bound, which the exceedance probability
    approaches when the estimates are not almost perfectly correlated; 1 − P has no digits there in either program).
-5. **[to confirm] dunnettx.** (After experiment 6.)
+5. **[to confirm] dunnettx is exact.** R's dunnettx is "our own ad hoc approximation" (its formula not documented)
+   to Dunnett's distribution with correlations 1/2; it differs from the exact values by up to about 4 % (log 6.6).
+   rStats.js computes the exact distribution (a double integral, relative error about 1e-15) for the p values and
+   the critical values, so its dunnettx values are not R's. (The alternative, finding R's approximation by probes,
+   would reproduce an approximation of a quantity rStats.js can compute exactly.)
 6. **[to confirm] KR for ML fits** as pbkrtest (above), not a full REML analysis.
 7. **[to confirm] Joint df of lmer fits** as emmeans (the smallest df of the orthonormal basis), not KRmodcomp's
    ddf; lmerContest keeps lmerTest's joint df.
@@ -104,17 +113,29 @@ Each marked **[to confirm]** for the user's review.
    counterfactuals, `nesting`, `fac.reduce`, `weights = "show.levels"`, a formula or external function in
    `cov.reduce`, two-sided specs (`pairwise ~ A`: use contrast), `contr` in emmeans, `exclude`/`include` of the
    contrast methods, `transform` names beyond those listed, the `(confounded)` rows of joint_tests.
-10. **[to confirm] Non-estimable rows** (rank-deficient lm and glm): NaN with a column `note` = "nonEst".
+10. **[to confirm] Non-estimable rows** (rank-deficient lm and glm): NaN, no note column (R's data frame, log 7.5);
+    `emmTest(joint: true)` of a group with a non-estimable row: NaN with note "nonEst" (R throws an error).
 11. **[to confirm] emtrends** uses R's forward difference quotient (the documented definition), not the exact
     derivative, so that the values are R's.
-12. **[to confirm] regrid's df**: each new row keeps its df; a contrast of regridded rows takes the smallest df of the
-    rows it involves.
+12. **regrid's df** (R's, log 7.10): each new row keeps its df; a contrast of regridded rows takes the smallest df of
+    the rows it involves.
+13. **[to confirm] mvt has no size limit** (as R): 29 consecutive contrasts take about 13 s; tukey, sidak and dunnettx
+    stay fast.
 
 # Departures from R (R's errors are not imitated; the user, 2026-11-27)
 
-- tukey p values below about 1e-8: rStats.js's ptukey computes the upper tail directly; R's ptukey loses relative
+- **Scales** (log 7.8): with the response, a covariate or the weights scaled by 1e±300, R's SEs become Inf, NaN or 0
+  (and its tukey family "2.56155 estimates"); rStats.js keeps the covariance with column exponents and gives the same
+  t, p, df and F and proportionally scaled estimates, SEs and limits for every scale (also where R is right but
+  inaccurate: x × 1e−300, SE 0.2728 in R, 0.1125 the true value).
+- **Non-estimable slopes** (log 7.8): x + 1e15 is aliased with the intercept in lm; R's emtrends reports 0 with SE
+  0, rStats.js NaN (not estimable; the estimability checked in scaled columns).
+- **Clamped back-transformations** (log 7.7): R's binomial linkinv floors probabilities and odds ratios at 2.2e-16;
+  rStats.js does not (an odds ratio of exp(−41) is 1.4e-18).
+- **tukey p values below about 1e-8**: rStats.js's ptukey computes the upper tail directly; R's loses relative
   accuracy there (log 2.3: 3.1151e-9 in R, 2.8909e-9 in rStats.js for t = −17.8, df 12, k 4).
-- mvt (Choice 4).
+- **mvt** (Choice 4) and **dunnettx** (Choice 5).
+- The step of emtrends below the spacing of floating-point numbers at x is raised to it (R's quotient is 0).
 
 # Implementation (2026-11-29)
 
@@ -128,7 +149,9 @@ Each marked **[to confirm]** for the user's review.
 - `src/distributions/mvt.ts`: pmvt, pmvnorm, qmvt, qmvnorm (Genz's separation of variables with his ordering,
   singular matrices by the rows attached to their last free variable, the χ factor of the t from a table).
 - `src/models/mixedPredict.ts`: `mixedFixedRows` (the fixed-effects rows of new data for lmer and glmer).
-- `src/models/formulaPredict.ts`: the formula information keeps the data and the rows.
+- `src/models/formulaPredict.ts`: the formula information keeps the data and the rows; manova fits keep it too
+  (multivariate responses as R's mlm).
+- `src/plot/emmeans.ts`: emmipData and emmPlotData.
 
 # Edge-case plan (from the start; every published function on every axis)
 

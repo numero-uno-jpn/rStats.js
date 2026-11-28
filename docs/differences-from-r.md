@@ -2236,3 +2236,37 @@ The calls of a formula (see [Model formulas](formulas.md)); the behaviour, check
 - As R: an infinite value made by a call is an error in a fit (rStats.js's message names the variable: `NA/NaN/Inf in
   'x': the variable 'log(x)' has infinite values`), a NaN drops the row with the warning `NaNs produced`; `Surv()`'s
   status values other than 0/1 (or 1/2) are missing, with R's warning `Invalid status value, converted to NA`.
+
+## Estimated marginal means (1.23.0)
+
+The functions of `/emmeans` (see the [analysis guide 2](guide/02-models-and-means.md)); the behaviour, checked against
+emmeans 2.0.4, pbkrtest and lmerTest on R 4.6.2, is in [oracle/emmeans-behaviour.md](../oracle/emmeans-behaviour.md).
+
+- **dunnettx is exact.** R's `adjust = "dunnettx"` is its own approximation to Dunnett's distribution with correlations
+  1/2; rStats.js computes that distribution exactly (a double integral), so its p values and intervals differ from R's
+  by up to about 4 % (for 5 equal groups: 0.0060985 against R's 0.0062717).
+- **mvt is deterministic.** R's `adjust = "mvt"` uses mvtnorm's Monte Carlo integration (absolute error about 1e-3,
+  changing with the seed); rStats.js uses a randomised lattice rule with fixed shifts (error below 1e-5), the same
+  every time. Below 1e-4 its adjusted p value is m times the unadjusted one (Bonferroni's bound, close to the exact
+  value there unless the estimates are almost perfectly correlated). `pmvt`, `pmvnorm`, `qmvt` and `qmvnorm` are
+  deterministic in the same way.
+- **Extreme scales.** With the response, a covariate or the weights scaled by 1e±300, R's standard errors become Inf,
+  NaN or 0 (and its Tukey family size a fraction); rStats.js keeps the covariance with the columns' powers of two apart
+  and gives the same t, p, df and F, and estimates, SEs and limits scaled by the same factor, for every scale.
+- **Non-estimable slopes are NaN.** A covariate with a large common part (x + 1e15) is aliased with the intercept by
+  lm's rank tolerance; R's `emtrends` then reports a slope of 0 with SE 0, rStats.js NaN. Estimability is checked with
+  the columns scaled, so that it does not depend on their units. The step of emtrends is raised to the spacing of
+  floating-point numbers at x where R's `delta.var` is below it.
+- **No clamping of back-transformed values.** R's binomial inverse link floors probabilities and odds ratios at
+  2.2e-16; rStats.js does not (an odds ratio of exp(−41) is 1.4e-18). regrid to the log scale from a logit model uses
+  log μ = −log(1 + e^−η), exact where μ underflows.
+- **Tukey p values below about 1e-8** come from rStats.js's ptukey, which computes the upper tail directly; R's ptukey
+  loses relative accuracy there (3.1151e-9 in R, 2.8909e-9 in rStats.js for t = −17.8, df 12, 4 means).
+- **Unrounded tables.** R's `joint_tests` rounds df2 and F in its data frame; `jointTests` gives the full values.
+- **Not offered:** equivalence tests (`delta`), `bias.adjust`, counterfactuals, nesting, `fac.reduce`,
+  `weights = "show.levels"`, a formula or function name in `cov.reduce` (functions are accepted), two-sided specs
+  (`pairwise ~ A`: use `contrast`), `exclude`/`include` of the contrast methods, `mult.levs`, the `(confounded)` rows of
+  joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`. Multivariate responses are manova fits
+  (rStats.js has no matrix response in lm).
+- `emmTest(..., { joint: true })` of a group with a non-estimable row gives NaN with the note "nonEst" (R stops with an
+  error).

@@ -173,3 +173,96 @@ each (get_Lb_ddf, lmerTest's contest1D).
 5. **df2 = the smallest df of the rows of est.fcns**: KR: min(32.0655, 32.1920) = 32.07, reversed min(32.2222,
    32.0943) = 32.09; slope model 23.4549, reversed 23.8931; Satterthwaite the same with lmerTest's dfs (32.0163,
    32.0453, 23.3939, 23.8433); the term t (one row) its own df. Every case of joint_tests matches (A, t, A:t).
+
+## Experiment 6: emtrends, joint tests, covKeep, multivariate responses, emmip, dunnettx and mvt (2026-11-29)
+
+`emmeans123-misc.R` → `emmeans123-misc.json`. The first run (exact Dunnett values by mvtnorm with abseps 1e-12,
+maxpts 2e6) did not finish in 25 minutes under x86_64 emulation, the second (1e-7, 5e5) not in 18; the third used
+1e-5 and 1e5 and computed the exact values outside R (below). A progress line written with `cat(file = stderr())` was
+refused by the checker (`file`); `message()` instead. That run's JSON began with a line that
+`weights = "show.levels"` prints on stdout; the case was removed (show.levels is not offered) and the script run
+again (the values of all other cases identical).
+
+1. **emtrends**: the forward difference quotient with h = 0.001 × range (my candidate from predict, exact);
+   `deltaVar`; `var = "log(x)"` = the trend in x divided by d log(x)/dx (chain rule, by the same quotient); glm on the
+   link scale (equal slopes for an additive model); `regrid = "response"`: the quotient of the response-scale
+   predictions; `~ 1`: a column `1` with the level "overall". **max.degree = 2**: a factor `degree` with the levels
+   "linear", "quadratic" (first in the grid); designed probe in rStats.js: the values are the Newton divided
+   differences f[t_0..t_m] at the points x0 − h, x0, x0 + h (t_j = j − d/2), not the Taylor coefficients (linear =
+   (f(x0) − f(x0 − h))/h to 1e-12, the central difference and the forward one are 2e-4 away).
+2. **joint_tests**: covariates at mean ± 1; `by`: the rows ordered by term, then by group; the multivariate
+   response adds its factor `rep.meas` and the interaction of each term with it (G, x, rep.meas, G:rep.meas,
+   x:rep.meas). test(joint) shows a column note "d" when linearly dependent rows were reduced. R rounds F.ratio.
+3. **cov.keep**: k (two values) is a factor of the grid, averaged over ("Results are averaged over the levels of:
+   k"); `cov.keep = 0`: k at its mean. Numeric weights apply per combination averaged over.
+4. **Multivariate responses** (`lm(cbind(y, y2) ~ G + x)`, mlm): the factor `rep.meas` (levels the responses) last
+   in the grid; `mult.names` renames it; the means and pairs per response; SEs from Σ ⊗ (X'X)⁻¹. (`mult.levs` and
+   the nesting detection that `cov.keep = "x"` triggered are not offered.)
+5. **emmip** (`plotit = FALSE`): columns of the trace and x variables and the by variables, `yvar`, `SE`, `df`,
+   `LCL`/`UCL` with `CIs = TRUE`, `tvar` ("1" without a trace), `xvar` (a number for a numeric x); rows: the trace
+   fastest, then the by variables, then x. plot(emm, plotit = FALSE): `the.emmean`, the limits, `pri.fac`;
+   `comparisons = TRUE` adds `lcmpl`, `rcmpl` (comparison arrows: not offered).
+6. **dunnettx and mvt** for trt.vs.ctrl of 5 equal groups (correlations exactly 1/2): R's dunnettx p values
+   0.0062717, 0.56705, 1.4679e-6, 0.36944 against the exact Dunnett values (computed in rStats.js by a double
+   integral, checked against a brute-force midpoint rule and Dunnett's tables: q(0.95; 4, 20) = 2.651) 0.0060985,
+   0.57679, 1.4514e-6, 0.36574: an approximation within about 4 %; with groups of 2 to 6 in families of 2 to 6 at
+   large p it is 0.6 % to 4 % low. R's mvt (seeds 1, 2, 3): 0.00587, 0.00619, 0.00605 for the first (Monte Carlo,
+   about 2e-4 apart), the exact 0.0060985.
+
+## Experiment 7: the edges (2026-11-29)
+
+`emmeans123-edge.R` → `emmeans123-edge.json` (passed the checker; the first run assigned `rd_cells` twice, the
+second renamed one to `rd_GH` and added lm weights, small groups and a perfect fit).
+
+1. quasibinomial and inverse.gaussian: df Inf (so only gaussian and Gamma get the residual df).
+2. **One-sided** (`side = ">"`): intervals (lower, Inf) with the one-sided critical value, p = P(T > t), the message
+   "P values are right-tailed" (last); `side = "<"` with bonferroni: (−Inf, upper), "left-tailed"; mvt one-sided:
+   P(max T > t).
+3. A family of one row: no adjustment message for tukey or the default.
+4. Labels: two primary factors "g1 h1 - g2 h1" (family of 6 means); poly with 7 levels: "degree 5", "degree 6";
+   `ref = "g2"` by label; contrasts of log(y + 1) stay on that scale with the note.
+5. **An empty cell** (g3:h2 removed from `y ~ G * H`): the means involving it are NA (equal, proportional, cells:
+   g3 averaged over H), flat gives g3 = its one cell; pairs of `~ G * H`: the NA row stays, tukey's family is the 5
+   estimable means; the data frame has no note column; joint_tests tests only the estimable contrasts (G df1 1, G:H
+   df1 1, note "e") and adds a row "(confounded)" (not offered).
+6. A factor of one level: lm's error "contrasts can be applied only to factors with 2 or more levels".
+7. Separation: probabilities 1.2e-9 and 1 − 1e-9; R's limits and an odds ratio clamped at 2.2e-16 (binomial's
+   linkinv floor); rStats.js does not clamp.
+8. **Scales**: y × 1e300: R's SEs Inf or NaN and "a family of 2.56155 estimates"; y × 1e-300: SEs 0, t ±Inf; x ×
+   1e300: "Negative variance estimate obtained!", SE NaN; x × 1e-300: SEs 0.2728 (rStats.js 0.1125 for every scale,
+   R's base value; R wrong here too); emtrends at x × 1e300: SE 0; at x × 1e-300: Inf/NaN. x + 1e15: lm makes x
+   aliased with the intercept (rank tolerance), the means are the group means; emtrends gives 0 with SE 0 (the slope
+   is not estimable: NaN in rStats.js). y + 1e15: "essentially perfect fit" and estimates 0.2976 against the base
+   0.1367 (y itself is rounded to multiples of 0.125 there; rStats.js 0.1534).
+9. A small lmer fit (θ = 2.35): KR and Satterthwaite means.
+10. **regrid of an lmer grid** ("Degrees-of-freedom method: inherited from kenward-roger when re-gridding"): each
+    row keeps its KR df (3.058, 4.776, 4.028 = the means' df) and a contrast takes the smallest of its rows (g1 − g2:
+    3.058, g2 − g3: 4.028); the estimate column keeps the name `emmean` (no transformation).
+11. cross.adjust = "bonferroni" after tukey: "Cross-group P-value adjustment: bonferroni method for 2 tests".
+12. Missing values: the complete cases (x's mean over them). **lm weights**: `.wgt.` is the sum of the weights of
+    a cell's rows (8, 6, 10), not the count; proportional weights use them. emtrends of a two-valued k: k stays a
+    factor of the grid, the trend at k = 0 and 1 averaged.
+
+## Implementation findings (2026-11-29)
+
+1. **Kenward-Roger** (src/models/kenwardRoger.ts) from the papers equals pbkrtest's vcovAdj, W and get_Lb_ddf to
+   1e-8 with this lmer's θ and to 1e-9 at lme4's θ and σ. For an **ML fit**, vcovAdj equals that of the REML refit
+   (experiment 5); candidate for get_Lb_ddf: P and W of the REML refit with the ML fit's Φ: equal to 1e-8 (the REML Φ
+   gave 25 % lower dfs).
+2. **The joint df** (log 5.5): reproduced for every case with the rows' Gram-Schmidt basis in their order.
+3. **mvt**: Genz's separation of variables first missed singular correlations (pairwise contrasts): an indicator of
+   the determined rows made the lattice converge slowly (error 1e-4 at the maximum points); the rows attached to the
+   last free variable as limits of it gave 1e-6. Then a bug of mine: the quadratic form l C m' skipped the terms
+   where l (not m) was zero, so the correlations were wrong (p 0.00407 against Tukey's 0.00389); fixed, the
+   pairwise mvt p values are within R's Monte Carlo error. 1 − P has no digits below about 1e-5; m × the unadjusted
+   p value there. qgamma for the χ factor cost 40 times a normal probability: a table with Hermite interpolation.
+4. **dunnettx**: computed exactly (Choice 5) by the double integral over the common factor and log s, with
+   1 − g^k = (1 − g)(1 + … + g^(k−1)) from upper tails; the first version lost accuracy at small df (2e-7 at df 3: the
+   range of log s too wide), fixed by choosing the lower end from a first rough value (now 1e-15 against a 16 times
+   finer rule, 24 ms per p value).
+5. **Scales** (log 7.8): the covariance kept as cov × 2^(−e_a − e_b) with column exponents and every product of rows
+   formed scaled, so that y, x and weights of 1e±300 give the same t, p, df and F and proportionally scaled
+   estimates, SEs and limits. The estimability check in scaled columns (x + 1e15's slope non-estimable). regrid to
+   the log scale from a logit uses log μ = −log(1 + e^−η) (η = −800: −800, not log of an underflowed μ).
+6. emtrends divides by the step actually taken, (x0 + h) − x0, and raises h to twice the spacing of floating-point
+   numbers at x0 where it is below it.

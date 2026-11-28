@@ -11,7 +11,7 @@ const DOCS = "https://numero-uno-jpn.github.io/rStats.js";
 
 /** Per area: the subpaths its functions come from and a document to read next */
 export const AREAS = {
-  models: { entries: ["@numero-uno-jpn/rstats", "@numero-uno-jpn/rstats/mixed", "@numero-uno-jpn/rstats/regression"], doc: "docs/r-functions.html" },
+  models: { entries: ["@numero-uno-jpn/rstats", "@numero-uno-jpn/rstats/mixed", "@numero-uno-jpn/rstats/regression", "@numero-uno-jpn/rstats/emmeans"], doc: "docs/r-functions.html" },
   survival: { entries: ["@numero-uno-jpn/rstats"], doc: "docs/r-functions.html" },
   meta: { entries: ["@numero-uno-jpn/rstats"], doc: "docs/r-functions.html" },
   multivariate: { entries: ["@numero-uno-jpn/rstats/multivariate"], doc: "docs/r-functions.html" },

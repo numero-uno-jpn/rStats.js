@@ -156,6 +156,14 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `pwr.anova.test(k = 3, f = 0.25, power = 0.8)` → `pwrAnovaTest({ k: 3, f: 0.25, power: 0.8 })`
   (`sig.level` → `sigLevel`). effectsize's `cohens_d(x, y)` → `cohensD(x, y)` (`{ name, value, ciLow, ciHigh }`),
   `eta_squared(model)` → `etaSquared(anova(fit))` or `etaSquared(Anova(fit, { type: 3 }))`.
+- Estimated marginal means (1.23.0) are in `@numero-uno-jpn/rstats/emmeans`: `emmeans(fit, ~ A | B)` →
+  `emmeans(fit, "~ A | B")`, `pairs(emm)` → `pairs(emm)`, `contrast(emm, "trt.vs.ctrl", ref = 2)` →
+  `contrast(emm, "trt.vs.ctrl", { ref: 2 })`; `summary(x, adjust = "bonferroni", type = "response")` →
+  `emmSummary(x, { adjust: "bonferroni", type: "response" })` (`confint` → `emmConfint`, `test(x, joint = TRUE)` →
+  `emmTest(x, { joint: true })`), which returns `{ columns, data, messages }` with R's column names (`emmean`, `SE`,
+  `df`, `lower.CL`, `p.value`, `prob`, `odds.ratio`, ...); `joint_tests` → `jointTests`, `emtrends(fit, ~ A, var = "x")`
+  → `emtrends(fit, "A", { var: "x" })`, `lmer.df = "satterthwaite"` → `lmerDf: "satterthwaite"` (Kenward-Roger by
+  default), `cov.reduce` → `covReduce`, `cov.keep` → `covKeep`.
 - Cox regression takes a formula (1.22.0): `coxph(Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id),
   data = d, ties = "breslow")` → `coxph("Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id)", d, { ties:
   "breslow" })`; likewise `survfit("Surv(time, status) ~ g", d)`, `survreg("Surv(time, status) ~ x + strata(s)", d)`,
@@ -235,6 +243,7 @@ glmSummary(fit).pValue;  // ≈ [5.357e-8, 3.579e-9]
 - [Migrating from jStat](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/migrating-from-jstat.md): the replacement for every jStat function
 - [Model formulas](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/formulas.md): R's calls in a formula (log, poly, ns, bs, scale, factor, offset, Surv, strata, cluster), safe prediction, R code and its rStats.js form
 - [Analysis guide 1: comparing groups](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/01-comparing-groups.md): t-test, ANOVA and covariate adjustment with R and rStats.js side by side
+- [Analysis guide 2: models and estimated marginal means](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/02-models-and-means.md): emmeans, contrasts and their adjustments, rates and odds ratios, Kenward-Roger for mixed models
 - [Plotting the results](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js
 
 ## Optional
