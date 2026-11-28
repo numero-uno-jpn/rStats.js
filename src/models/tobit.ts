@@ -5,7 +5,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { parseFormula } from "./formula.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
-import { survreg, survregScaledState, type SurvregDistribution, type SurvregResult, type SurvregControl } from "./survreg.js";
+import { survreg, survregScaledState, type SurvregDistribution, type SurvregResult, type SurvregControl, type SurvregOptions } from "./survreg.js";
 import { ldexpWide } from "../internal/summary.js";
 
 /** The inner survreg fit's scaled covariance and coefficients, for the Wald test of tobitSummary */
@@ -113,7 +113,7 @@ export function tobit(formula: string, data: DataFrame, options: TobitOptions = 
     else if (v >= right) { lo.push(right); hi.push(Infinity); nRight++; }
     else { lo.push(v); hi.push(v); }
   }
-  const sOptions: Parameters<typeof survreg>[3] = { type: "interval2", time2: hi, dist: options.dist ?? "gaussian", intercept };
+  const sOptions: SurvregOptions = { type: "interval2", time2: hi, dist: options.dist ?? "gaussian", intercept };
   if (options.df !== undefined) sOptions.df = options.df;
   if (options.parms !== undefined) sOptions.parms = options.parms;
   if (d.frame.weights !== undefined) sOptions.weights = d.frame.weights;
