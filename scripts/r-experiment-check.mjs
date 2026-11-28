@@ -22,7 +22,8 @@ const ALLOWED_PACKAGES = new Set([
   "MASS", "quantreg", "SparseM", "MatrixModels", "geepack", "glmnet", "PMCMRplus", "outliers", "ca", "Matching", "cobalt",
   "tableone", "WeightIt", "CBPS", "survey", "sandwich", "nnet", "mediation", "interactions", "jtools", "lmtest",
   "AER", "betareg", "Formula", "qcc", "BradleyTerry2", "qvcalc", "timeROC", "survivalROC", "forecast", "tseries",
-  "meta", "netmeta", "urca", "jsonlite", "splines", "stats", "utils", "base", "grDevices", "graphics",
+  "meta", "netmeta", "urca", "jsonlite", "splines", "emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm",
+  "multcomp", "stats", "utils", "base", "grDevices", "graphics",
 ]);
 
 /** Functions of the reference packages: they may only be called. */
@@ -630,6 +631,38 @@ const REFERENCE_FUNCTIONS = [
   "predict.npolySpline", "predict.pbSpline", "predict.pnSpline", "predict.polySpline", "predict.ppolySpline",
   "Surv", "survreg", "survreg.fit", "cox.zph", "coxph.fit", "agreg.fit", "survdiff", "survConcordance", "pspline",
   "frailty", "survSplit", "untangle.specials",
+  // Estimated marginal means (1.23.0): the exported functions of emmeans, estimability, pbkrtest, lmerTest, mvtnorm
+  // and multcomp (their data sets left out, and the common words test, inverse and emm), and the S3 methods of
+  // emmGrid, emm_list and glht
+  "add_grouping", "add_submodels", "as.emm_list", "as.emmGrid", "as.glht", "as.mcmc.emm_list", "as.mcmc.emmGrid",
+  "as.mcmc.list.emm_list", "as.mcmc.list.emmGrid", "auto.noise", "comb_facs", "consec.emmc", "contrast",
+  "del.eff.emmc", "dunnett.emmc", "eff_size", "eff.emmc", "emm_basis", "emm_defaults", "emm_example", "emm_options",
+  "emmeans", "emmip", "emmip_ggplot", "emmip_lattice", "emmobj", "emtrends", "force_regular", "get_emm_option",
+  "get.lsm.option", "helmert.emmc", "hpd.summary", "identity.emmc", "joint_tests", "linfct", "lsm", "lsm.options",
+  "lsmeans", "lsmip", "lsmobj", "lstrends", "make.meanint", "make.symmint", "make.tran", "mean_chg.emmc", "meanint",
+  "mvcontrast", "mvregrid", "nrmlz.emmc", "opoly.emmc", "pairwise.emmc", "permute_levels", "poly.emmc", "pwpm",
+  "pwpp", "qdrg", "recover_data", "ref_grid", "regrid", "revpairwise.emmc", "split_fac", "symmint",
+  "trt.vs.ctrl.emmc", "trt.vs.ctrl1.emmc", "trt.vs.ctrlk.emmc", "tukey.emmc", "ubds", "with_emm_options",
+  "wtcon.emmc", "all.estble", "epredict", "estble.subspace", "eupdate", "is.estble", "legacy.nonest.basis",
+  "nonest.basis", "nonest.basis.svd", "anovax", "anovax_list", "compare_column_space", "ddf_Lb", "get_Lb_ddf",
+  "get_nested_model_info", "get_SigmaG", "getKR", "getLRT", "getSAT", "kr_modcomp", "KRmodcomp", "Lb_ddf",
+  "make_model_matrix", "make_restriction_matrix", "model2restriction_matrix", "pb_modcomp", "PBmodcomp", "PBrefdist",
+  "restriction_matrix2model", "sat_modcomp", "SATmodcomp", "vcovAdj", "vcovAdj.lmerMod", "x2_modcomp", "X2modcomp",
+  "as_lmerModLmerTest", "calcSatterth", "contest", "contest1D", "contestMD", "difflsmeans", "get_model",
+  "lmerModLmerTest", "ls_means", "lsmeansLT", "merModLmerTest", "rand", "ranova", "show_tests", "as.chol",
+  "as.invchol", "as.ltMatrices", "as.syMatrices", "chol2cor", "chol2cov", "chol2invchol", "chol2pc", "chol2pre",
+  "cond_mvnorm", "condDist", "cov2chol", "cov2invchol", "Crossprod", "Dchol", "deperma", "destandardize",
+  "diagonals", "dmvnorm", "dmvt", "GenzBretz", "invchol", "invchol2chol", "invchol2cor", "invchol2cov", "invchol2pc",
+  "invchol2pre", "invcholD", "is.chol", "is.invchol", "is.ltMatrices", "is.syMatrices", "ldmvnorm", "ldpmvnorm",
+  "lLgrad", "logdet", "Lower_tri", "lpmvnorm", "lpRR", "ltMatrices", "marg_mvnorm", "margDist", "Miwa", "Mult",
+  "mvnorm", "pmvnorm", "pmvt", "qmvnorm", "qmvt", "rmvnorm", "rmvt", "sldmvnorm", "sldpmvnorm", "slpmvnorm", "slpRR",
+  "syMatrices", "Tcrossprod", "TVPACK", "vectrick", "adjusted", "adjusted_calpha", "cftest", "Chisqtest", "cld",
+  "cml", "contrMat", "Ftest", "glht", "mcp", "mlf", "mmm", "modelparm", "mtept", "parm", "univariate",
+  "univariate_calpha", "summary.emmGrid", "print.emmGrid", "confint.emmGrid", "pairs.emmGrid", "contrast.emmGrid",
+  "plot.emmGrid", "test.emmGrid", "update.emmGrid", "vcov.emmGrid", "predict.emmGrid", "as.data.frame.emmGrid",
+  "str.emmGrid", "print.summary_emm", "emm_basis.lm", "emm_basis.merMod", "emm_basis.glm", "recover_data.lm",
+  "recover_data.merMod", "summary.emm_list", "print.emm_list", "confint.emm_list", "pairs.emm_list",
+  "contrast.emm_list", "summary.glht", "confint.glht", "print.glht", "vcov.glht",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */
