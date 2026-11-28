@@ -164,6 +164,28 @@ function rType(x: unknown): string {
   return typeof x === "string" ? "character" : typeof x === "boolean" ? "logical" : typeof x;
 }
 
+/** A hook that receives the fixed-effects rows and the offset of a prediction (mixedFixedRows) */
+let capture: ((x: number[][], offset: number[]) => void) | undefined;
+
+/**
+ * The rows of the fixed-effects model matrix of an lmer or glmer fit for new data, with their offset, built as the
+ * predictions build them (the fit's terms, contrasts, levels, dropped columns and the state of its calls). Internal:
+ * the reference grids of emmeans (src/models/emmGrid.ts).
+ */
+export function mixedFixedRows(fit: LmerResult | GlmerResult, generalised: boolean, newdata: DataFrame): { x: number[][]; offset: number[] } {
+  let out: { x: number[][]; offset: number[] } | undefined;
+  capture = (x, offset) => {
+    out = { x, offset };
+  };
+  try {
+    if (generalised) glmerPredict(fit as GlmerResult, { newdata, reForm: false });
+    else lmerPredict(fit as LmerResult, { newdata, reForm: false });
+  } finally {
+    capture = undefined;
+  }
+  return out!;
+}
+
 /** The common prediction of lmer and glmer fits (see the header) */
 function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPrediction {
   const s = m.structure;
@@ -295,6 +317,8 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
       offset = offset.map((o, i) => o + col[i]!);
     }
   }
+
+  capture?.(x, offset);
 
   // the random part: for each selected term, the rows of its left-hand side and the level of each row; the grouping
   // columns first, then the covariates

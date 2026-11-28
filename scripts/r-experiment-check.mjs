@@ -26,6 +26,9 @@ const ALLOWED_PACKAGES = new Set([
   "multcomp", "stats", "utils", "base", "grDevices", "graphics",
 ]);
 
+/** emmeans' contrast methods named by a string that are also functions of other reference packages */
+const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly"]);
+
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [
   "cuminc", "timepoints", "crr", "predict.crr", "summary.crr", "print.crr", "print.summary.crr", "print.cuminc",
@@ -758,6 +761,9 @@ function check(file) {
       // An allowed package's name (library("epiR"), packageVersion("exact2x2")): reaching a function from a string
       // needs get, match.fun or eval, which are not allowed
       if (ALLOWED_PACKAGES.has(t)) continue;
+      // emmeans' contrast methods are given by name (contrast(emm, "pairwise"), interaction = "poly"); the same
+      // words are functions of meta and stats, but the string alone reaches no code (that needs get or match.fun)
+      if (EMMEANS_METHOD_NAMES.has(t)) continue;
       if (REFERENCE_FUNCTIONS.includes(t) || FORBIDDEN_NAMES.includes(t) || t.includes("::")) {
         problems.push(`${at}: the string "${t}" names a function; call functions directly`);
       }

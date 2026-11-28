@@ -16,3 +16,4 @@ export {
   type ForecastPlotDataOptions,
 } from "../plot/models.js";
 export { dendrogramData, biplotData, type DendrogramDataOptions, type BiplotDataOptions } from "../plot/multivariate.js";
+export { emmipData, emmPlotData, type EmmipDataOptions, type EmmPlotDataOptions } from "../plot/emmeans.js";
