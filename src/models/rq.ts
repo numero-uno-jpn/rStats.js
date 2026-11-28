@@ -5,6 +5,7 @@
 import { reported } from "../internal/warnings.js";
 import { qr, qrCoef } from "../linalg/qr.js";
 import { parseFormula } from "./formula.js";
+import { predictionState, setFormulaState } from "./formulaPredict.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
@@ -607,6 +608,7 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.levels === undefined ? {} : { levels: options.levels }),
   });
+  if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by rq");
   if (d.y === undefined) throw new TypeError("the formula must have a numeric response");
   const weights = d.frame.weights ?? new Array<number>(d.y.length).fill(1);
   if (weights.some((v) => !Number.isFinite(v) || v < 0)) throw new RangeError("weights must be non-negative and finite");
@@ -629,10 +631,10 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
   const fittedValues = tauValues.length === 1 ? fits[0]!.fitted : fits.map((fit) => fit.fitted);
   const residuals = tauValues.length === 1 ? fits[0]!.residuals : fits.map((fit) => fit.residuals);
   const rho = tauValues.length === 1 ? fits[0]!.rho : fits.map((fit) => fit.rho);
-  return reported("rq", {
+  return setFormulaState(reported("rq", {
     coefficients, fittedValues, residuals, rho, converged: fits.every((fit) => fit.converged),
     iterations: fits.reduce((m, fit) => Math.max(m, fit.iterations), 0), warnings, model,
-  });
+  }), d.formulaState);
 }
 
 /**
@@ -643,7 +645,7 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
 export function rqPredict(fit: RqResult, newdata: DataFrame): number[] | number[][] {
   const rhs = fit.model.formula.slice(fit.model.formula.indexOf("~") + 1);
   const parsed = parseFormula("~ " + rhs);
-  const d = design(parsed, newdata, { anyResponse: true, dropUnusedLevels: true });
+  const d = design(parsed, newdata, { anyResponse: true, dropUnusedLevels: true, ...predictionState(fit) });
   const matrix = d.x;
   const coefs = fit.model.tau.map((_, k) => fit.model.columnNames.map((name) => {
     const v = fit.coefficients[name]!;
@@ -1037,7 +1039,7 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
   const model = fit.model;
   if (model.tau.length !== 1) throw new RangeError("confidence intervals currently require a single tau");
   const rhs = model.formula.slice(model.formula.indexOf("~") + 1);
-  const matrix = design(parseFormula("~ " + rhs), newdata, { anyResponse: true, dropUnusedLevels: true }).x;
+  const matrix = design(parseFormula("~ " + rhs), newdata, { anyResponse: true, dropUnusedLevels: true, ...predictionState(fit) }).x;
   const tau = model.tau[0]!;
   let lower: number[];
   let upper: number[];

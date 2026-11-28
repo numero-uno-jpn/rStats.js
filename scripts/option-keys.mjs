@@ -354,6 +354,9 @@ const CONDITIONS = {
   wilcoxTest: { 1: formulaOrOptions },
   onewayTest: { 1: formulaOrOptions },
   roc: { 1: formulaOrOptions },
+  // survfit(fit, options) and survfitCoxph(fit, options) on a Cox fit from a formula; survfit(formula, data, options)
+  survfit: { 1: (p) => `typeof ${p[0]} === "object" && !Array.isArray(${p[0]}) && isOptionsObject(${p[1]})` },
+  survfitCoxph: { 1: (p) => `typeof ${p[0]} === "object" && !Array.isArray(${p[0]}) && isOptionsObject(${p[1]})` },
   // geeAnova(fit, reduced) compares two fits; geeAnova(fit, options) is the sequential table
   geeAnova: { 1: (p) => `!isGeeResult(${p[1]})` },
 };

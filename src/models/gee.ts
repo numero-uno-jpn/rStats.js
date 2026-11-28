@@ -7,6 +7,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { reported, Warnings, withWarnings, unreported } from "../internal/warnings.js";
 import { glm } from "./glm.js";
 import { makeFamily, type GlmFamilyName, type GlmFamilySpec, type GlmLink, type Family } from "./glmFamily.js";
+import { predictionState, setFormulaState } from "./formulaPredict.js";
 import { design } from "./modelMatrix.js";
 import { parseFormula } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -709,7 +710,7 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
         link: options.link, corstr, scaleFix: options["scale.fix"] ?? false, scaleValue: options["scale.value"] ?? 1, epsilon, maxit,
         zcor, data },
     };
-    return reported("geeglm", result);
+    return setFormulaState(reported("geeglm", result), d.formulaState);
   });
 }
 
@@ -755,6 +756,7 @@ export function geePredict(fit: GeeResult, options: GeePredictOptions = {}): num
   const predictionLength = Object.values(newdata)[0]?.length ?? 0;
   if (!(fit.model.responseVariable in predictionData)) predictionData[fit.model.responseVariable] = new Array<number>(predictionLength).fill(0);
   const d = design(parseFormula(fit.model.meanFormula), predictionData as DataFrame, {
+    ...predictionState(fit),
     extraVariables: [...fit.model.offsetTerms.map((t) => t.variable), ...(fit.model.offsetOptionColumn === undefined ? [] : [fit.model.offsetOptionColumn])],
   });
   const family = makeFamily(fit.model.family, fit.model.link);

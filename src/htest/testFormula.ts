@@ -7,8 +7,10 @@
 // level. The formula is parsed with src/models/formula.ts; `Pair(a, b)` on the left and `|` on the right, which that
 // parser does not know, are split off the text first.
 
-import { parseFormula, termsOf, type Terms } from "../models/formula.js";
-import { modelFrame, presentLevels, type DataFrame, type FrameVariable } from "../models/modelFrame.js";
+import { formulaCalls, parseFormula, termsOf, type Terms } from "../models/formula.js";
+import { modelFrame, presentLevels, type DataFrame, type FrameVariable, type ModelFrameOptions } from "../models/modelFrame.js";
+import { evaluateCalls } from "../models/modelMatrix.js";
+import { warn } from "../internal/warnings.js";
 import { formatR } from "./core/simulate.js";
 
 /** A grouping variable as a factor: its levels and the 0-based level of each row. */
@@ -23,6 +25,7 @@ interface GroupFactor {
  */
 function groupFactor(v: FrameVariable): GroupFactor {
   if (v.kind === "factor") return presentLevels(v);
+  if (v.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
   const sorted = [...new Set(v.values)].sort((a, b) => a - b);
   const levels = [...new Set(sorted.map(formatR))];
   const position = new Map(levels.map((l, i) => [l, i]));
@@ -36,10 +39,16 @@ function numericValues(v: FrameVariable, name: string): number[] {
 }
 
 /** The terms of a formula without `Pair()` or `|`, and the names of the variables of its right-hand side */
-function plainTerms(formula: string, data: DataFrame): { terms: Terms; rhsVariables: string[] } {
+function plainTerms(formula: string, data: DataFrame): { terms: Terms; rhsVariables: string[]; data: DataFrame; frame: ModelFrameOptions } {
   const parsed = parseFormula(formula);
   const terms = termsOf(parsed, Object.keys(data));
-  return { terms, rhsVariables: terms.variables.slice(terms.response === 0 ? 1 : 0) };
+  // the calls of the formula (log(y) ~ g, y ~ factor(k)), evaluated on the data as columns
+  const calls = formulaCalls(parsed);
+  if (calls.size === 0) return { terms, rhsVariables: terms.variables.slice(terms.response === 0 ? 1 : 0), data, frame: {} };
+  const ev = evaluateCalls(calls, data);
+  if (Object.keys(ev.matrices).length > 0) throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
+  for (const w of ev.warnings) warn(w);
+  return { terms, rhsVariables: terms.variables.slice(terms.response === 0 ? 1 : 0), data: ev.data, frame: { levels: ev.levels } };
 }
 
 /** The text on each side of the formula's `~` (the left side empty for a one-sided formula) */
@@ -76,14 +85,14 @@ export function twoSampleData(formula: string, data: DataFrame, oneSample: boole
     const frame = modelFrame(data, [pair[1]!, pair[2]!]);
     return { kind: "paired", x: numericValues(frame.variables[0]!, pair[1]!), y: numericValues(frame.variables[1]!, pair[2]!) };
   }
-  const { terms, rhsVariables } = plainTerms(formula, data);
+  const { terms, rhsVariables, data: fd, frame: fo } = plainTerms(formula, data);
   if (terms.response < 0) throw new TypeError(MISSING_OR_INCORRECT);
   const response = terms.variables[0]!;
   if (oneSample && interceptOnly(terms, rhsVariables)) {
-    return { kind: "one", x: numericValues(modelFrame(data, [response]).variables[0]!, response) };
+    return { kind: "one", x: numericValues(modelFrame(fd, [response], fo).variables[0]!, response) };
   }
   if (rhsVariables.length !== 1 || terms.terms.length !== 1) throw new TypeError(MISSING_OR_INCORRECT);
-  const frame = modelFrame(data, [response, rhsVariables[0]!], { dropUnusedLevels: true });
+  const frame = modelFrame(fd, [response, rhsVariables[0]!], { ...fo, dropUnusedLevels: true });
   const values = numericValues(frame.variables[0]!, response);
   const group = groupFactor(frame.variables[1]!);
   if (group.levels.length !== 2) throw new Error("grouping factor must have exactly 2 levels");
@@ -104,11 +113,11 @@ export function twoGroupData(formula: string, data: DataFrame): { x: number[]; y
 
 /** The response and group of a formula `y ~ g` with one variable on the right (kruskal.test, fligner.test, bartlett.test) */
 export function kSampleData(formula: string, data: DataFrame): { values: number[]; group: GroupFactor } {
-  const { terms, rhsVariables } = plainTerms(formula, data);
+  const { terms, rhsVariables, data: fd, frame: fo } = plainTerms(formula, data);
   if (terms.response < 0) throw new TypeError(MISSING_OR_INCORRECT);
   if (rhsVariables.length !== 1) throw new TypeError("'formula' should be of the form response ~ group");
   const response = terms.variables[0]!;
-  const frame = modelFrame(data, [response, rhsVariables[0]!], { dropUnusedLevels: true });
+  const frame = modelFrame(fd, [response, rhsVariables[0]!], { ...fo, dropUnusedLevels: true });
   return { values: numericValues(frame.variables[0]!, response), group: groupFactor(frame.variables[1]!) };
 }
 
@@ -124,10 +133,10 @@ export function samplesByLevel(values: readonly number[], group: GroupFactor): n
  * the combinations present in the data, numbered with the first factor varying fastest (R's interaction()).
  */
 export function onewayData(formula: string, data: DataFrame): { values: number[]; groups: number[] } {
-  const { terms, rhsVariables } = plainTerms(formula, data);
+  const { terms, rhsVariables, data: fd, frame: fo } = plainTerms(formula, data);
   if (terms.response < 0 || rhsVariables.length === 0) throw new TypeError(MISSING_OR_INCORRECT);
   const response = terms.variables[0]!;
-  const frame = modelFrame(data, [response, ...rhsVariables], { dropUnusedLevels: true });
+  const frame = modelFrame(fd, [response, ...rhsVariables], { ...fo, dropUnusedLevels: true });
   const factors = frame.variables.slice(1).map(groupFactor);
   const groups = frame.rows.map((_, i) => {
     let code = 0;
@@ -179,9 +188,9 @@ export function blockData(formula: string, data: DataFrame): number[][] {
 
 /** The two variables of cor.test's one-sided formula `~ x + z` */
 export function correlationData(formula: string, data: DataFrame): { x: number[]; y: number[] } {
-  const { terms, rhsVariables } = plainTerms(formula, data);
+  const { terms, rhsVariables, data: fd, frame: fo } = plainTerms(formula, data);
   if (terms.response >= 0) throw new TypeError("'formula' missing or invalid");
   if (rhsVariables.length !== 2) throw new TypeError("invalid formula");
-  const frame = modelFrame(data, rhsVariables);
+  const frame = modelFrame(fd, rhsVariables, fo);
   return { x: numericValues(frame.variables[0]!, rhsVariables[0]!), y: numericValues(frame.variables[1]!, rhsVariables[1]!) };
 }

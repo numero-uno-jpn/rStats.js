@@ -132,7 +132,7 @@ describe("glmerDeviance: evaluations and the forms of the response", () => {
   it("cbind() only on the left-hand side with two column names, binomial only; other function calls stay errors", () => {
     expect(() => glmerStructure("cbind(s, f + 1) ~ x + (1 | g)", data, { family: "binomial" })).toThrow(SyntaxError);
     expect(() => glmerStructure("cbind(s) ~ x + (1 | g)", data, { family: "binomial" })).toThrow(SyntaxError);
-    expect(() => glmerStructure("s ~ log(x) + (1 | g)", data, { family: "poisson" })).toThrow(/function calls are not supported \(log\)/);
+    expect(() => glmerStructure("s ~ foo(x) + (1 | g)", data, { family: "poisson" })).toThrow(/the function foo\(\) is not supported/);
     expect(() => glmerStructure("s ~ cbind(x, x) + (1 | g)", data, { family: "poisson" })).toThrow(SyntaxError);
     expect(() => glmerStructure("cbind(s, f) ~ x + (1 | g)", data, { family: "poisson" })).toThrow(
       new TypeError("can't handle matrix-valued responses: consider using refit()"),

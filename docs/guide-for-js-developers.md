@@ -78,8 +78,9 @@ R describes an analysis with a formula, a string here:
 | `"y ~ week + Error(subject/week)"` | repeated measures | `aov` |
 | `"~ age + score"` | two variables, no response | `corTest` |
 
-The variables are column names of the data frame; computed terms such as `log(x)` are not supported: add the
-column first.
+The variables are column names of the data frame. From 1.22.0 a formula may also compute its terms as R's does:
+`"log(score) ~ arm + poly(age, 2)"`, `"y ~ factor(dose)"`, `"y ~ ."`, `"Surv(time, status) ~ arm + strata(site)"`
+(all but `aggregate`; see [Model formulas](formulas.md)).
 
 ## 5. The whole workflow
 

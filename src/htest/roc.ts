@@ -367,6 +367,7 @@ function formulaData(formula: string, data: DataFrame): { response: RocResponseV
   const frame = modelFrame(data, terms.variables);
   const [rv, pv] = frame.variables as [(typeof frame.variables)[0], (typeof frame.variables)[0]];
   if (pv.kind !== "numeric") throw new TypeError("Predictor must be numeric.");
+  if (rv.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
   const response = rv.kind === "numeric" ? rv.values : rv.codes.map((c) => rv.levels[c]!);
   return { response, predictor: pv.values };
 }

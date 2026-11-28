@@ -121,7 +121,7 @@ describe("formula interface", () => {
     expect(t.rowNames).toEqual(["g", "Residuals"]);
   });
   it("rejects unsupported formulas", () => {
-    for (const f of ["y ~ log(z)", "y ~ `g`", "y ~ g +", "y ~ 2"]) expect(() => lm(f, data)).toThrow(/^invalid formula/);
+    for (const f of ["y ~ foo(z)", "y ~ `g`", "y ~ g +", "y ~ 2"]) expect(() => lm(f, data)).toThrow(/^invalid formula/);
   });
   it("gives plain results", () => {
     const fit = lm("y ~ g * z", data, { weights: "z" });

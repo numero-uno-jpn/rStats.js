@@ -22,7 +22,9 @@ export type DataFrame = Record<string, readonly (number | string | boolean | nul
 /** A variable of a model frame: numeric values, or a factor (level index per row). */
 export type FrameVariable =
   | { kind: "numeric"; values: number[] }
-  | { kind: "factor"; levels: string[]; codes: number[] };
+  | { kind: "factor"; levels: string[]; codes: number[] }
+  /** A variable of several columns (poly(), ns(), bs()): one array of values per column, rows kept */
+  | { kind: "matrix"; colNames: string[]; columns: number[][] };
 
 /** Result of {@link modelFrame}. */
 export interface ModelFrame {
@@ -42,6 +44,8 @@ export interface ModelFrameOptions {
   weights?: Sample | string;
   /** Drop the levels of the columns with `levels` given that have no row left (not those of boolean columns). */
   dropUnusedLevels?: boolean;
+  /** Variables of several columns (the calls poly(), ns(), bs() of a formula), by name; a row is missing when any column is NaN */
+  matrices?: Record<string, { cols: readonly (readonly number[])[]; names: readonly string[] }>;
 }
 
 /** Comparison of strings by code point (not by UTF-16 code unit) */
@@ -128,7 +132,10 @@ export function presentLevels(v: { levels: readonly string[]; codes: readonly nu
  */
 export function modelFrame(data: DataFrame, names: readonly string[], options: ModelFrameOptions = {}): ModelFrame {
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
+  const matrices = options.matrices ?? {};
+  const isMatrix = (v: string): boolean => Object.hasOwn(matrices, v);
   const cols: Raw[] = names.map((v) => {
+    if (isMatrix(v)) return Float64Array.from(matrices[v]!.cols[0] ?? []);
     const c = Object.prototype.hasOwnProperty.call(data, v) ? data[v] : undefined;
     if (c === undefined) throw new RangeError(`object '${v}' not found`);
     if (!Array.isArray(c) && !(c instanceof Float64Array)) throw new TypeError(`column '${v}' must be an array`);
@@ -147,7 +154,14 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
   if (w !== undefined && w.length !== n) throw new RangeError("variable lengths differ (found for '(weights)')");
   // own properties only: a column named toString has no given levels unless they are given
   const { levels } = options;
-  const conv = names.map((v, i) => convert(v, cols[i]!, levels !== undefined && Object.hasOwn(levels, v) ? levels[v] : undefined));
+  const conv = names.map((v, i) => {
+    if (isMatrix(v)) {
+      const m = matrices[v]!;
+      const missing = Array.from({ length: n }, (_, r) => m.cols.some((c) => Number.isNaN(c[r]!)));
+      return { v: { kind: "matrix", colNames: [...m.names], columns: m.cols.map((c) => Array.from(c)) } as FrameVariable, missing };
+    }
+    return convert(v, cols[i]!, levels !== undefined && Object.hasOwn(levels, v) ? levels[v] : undefined);
+  });
   let weights: number[] | undefined;
   if (w !== undefined) {
     weights = Array.from(w as ArrayLike<unknown>, (x) => {
@@ -163,6 +177,7 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
   }
   const variables = conv.map(({ v, source }): FrameVariable => {
     if (v.kind === "numeric") return { kind: "numeric", values: rows.map((i) => v.values[i]!) };
+    if (v.kind === "matrix") return { kind: "matrix", colNames: v.colNames, columns: v.columns.map((c) => rows.map((i) => c[i]!)) };
     const codes = rows.map((i) => v.codes[i]!);
     // a string column's levels are the values of the rows kept; given levels are dropped only on request; a boolean
     // column keeps FALSE and TRUE

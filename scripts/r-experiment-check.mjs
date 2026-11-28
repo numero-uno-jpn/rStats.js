@@ -22,7 +22,7 @@ const ALLOWED_PACKAGES = new Set([
   "MASS", "quantreg", "SparseM", "MatrixModels", "geepack", "glmnet", "PMCMRplus", "outliers", "ca", "Matching", "cobalt",
   "tableone", "WeightIt", "CBPS", "survey", "sandwich", "nnet", "mediation", "interactions", "jtools", "lmtest",
   "AER", "betareg", "Formula", "qcc", "BradleyTerry2", "qvcalc", "timeROC", "survivalROC", "forecast", "tseries",
-  "meta", "netmeta", "urca", "jsonlite", "stats", "utils", "base", "grDevices", "graphics",
+  "meta", "netmeta", "urca", "jsonlite", "splines", "stats", "utils", "base", "grDevices", "graphics",
 ]);
 
 /** Functions of the reference packages: they may only be called. */
@@ -616,6 +616,20 @@ const REFERENCE_FUNCTIONS = [
   "influence", "influence.lm", "lm.influence", "influence.measures", "plot.lm", "plot.survfit", "lines.survfit",
   "points.survfit", "plot.ecdf", "plot.stepfun", "plot.hclust", "plot.dendrogram", "biplot", "biplot.prcomp",
   "biplot.default", "plot.roc", "plot.cuminc",
+  // Formula extension (1.22.0): the formula functions of stats and splines (GPL) and survival's formula specials.
+  // The common words scale, offset, strata, cluster, terms and tt stay off the list (earlier experiments use them as
+  // variable names); they may still only be called, which a person checks when reviewing the scripts. Some earlier
+  // experiments use ns, bs and poly as variable names and no longer pass; only new scripts are checked
+  "poly", "polym", "predict.poly", "makepredictcall", "makepredictcall.default", "makepredictcall.poly",
+  "scale.default", "model.matrix", "model.matrix.default", "model.matrix.lm", "model.frame", "model.frame.default",
+  "model.frame.lm", "model.offset", "model.response", "model.weights", "terms.formula", "delete.response",
+  "reformulate", "update.formula", "drop.terms",
+  "ns", "bs", "predict.ns", "predict.bs", "makepredictcall.ns", "makepredictcall.bs", "splineDesign", "spline.des",
+  "splineKnots", "splineOrder", "interpSpline", "periodicSpline", "backSpline", "polySpline", "xyVector", "asVector",
+  "bSpline", "npolySpline", "pbSpline", "pnSpline", "ppolySpline", "predict.bSpline", "predict.nbSpline",
+  "predict.npolySpline", "predict.pbSpline", "predict.pnSpline", "predict.polySpline", "predict.ppolySpline",
+  "Surv", "survreg", "survreg.fit", "cox.zph", "coxph.fit", "agreg.fit", "survdiff", "survConcordance", "pspline",
+  "frailty", "survSplit", "untangle.specials",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */

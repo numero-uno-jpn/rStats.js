@@ -133,6 +133,7 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
   if (twoColumns && family.family !== "binomial") throw new TypeError("can't handle matrix-valued responses: consider using refit()");
   const numeric = (v: FrameVariable, name: string, message: string): number[] => {
     if (v.kind === "numeric") return v.values;
+    if (v.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
     // a logical column (levels FALSE and TRUE) is 0/1; a factor is accepted by binomial only (not in cbind)
     if (isLogicalColumn(frameData, name) && options.levels?.[name] === undefined) return v.codes.map((c) => (v.levels[c] === "TRUE" ? 1 : 0));
     throw new TypeError(message);
@@ -155,6 +156,8 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
   if (flat.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
 
   const offset = offsetAll === undefined ? new Array<number>(n).fill(0) : rows.map((i) => offsetAll[i]!);
+  // offset() terms of the formula add to the offset argument (R)
+  if (s.formulaOffset !== undefined) s.formulaOffset.forEach((o, i) => (offset[i]! += o));
   // (an infinite offset or weight: not described for lme4; errors here, as glm's)
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("the offset must be finite");
   const prior = weightsAll === undefined ? new Array<number>(n).fill(1) : rows.map((i) => weightsAll[i]!);

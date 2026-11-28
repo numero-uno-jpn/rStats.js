@@ -17,6 +17,10 @@ The functions are grouped by subject in the menu.
   for an R function (`t.test` → `tTest`), with a one-line description of each.
 - [Guide for JavaScript developers](https://numero-uno-jpn.github.io/rStats.js/docs/guide-for-js-developers.html):
   data frames, missing values, factors, formulas and a worked analysis, for readers new to R's way of writing one.
+- [Model formulas](https://numero-uno-jpn.github.io/rStats.js/docs/formulas.html): R's calls in a formula (`log()`,
+  `poly()`, `ns()`, `scale()`, `factor()`, `offset()`, `Surv()`, ...), safe prediction, and R code with its rStats.js form.
+- [Analysis guide 1: comparing groups](https://numero-uno-jpn.github.io/rStats.js/docs/guide/01-comparing-groups.html):
+  from the t-test to the analysis of variance and the adjustment for a covariate, R and rStats.js side by side.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
@@ -50,7 +54,7 @@ penalized regression (`glmnet`). For example, `rq("y ~ x", data, { tau: 0.5 })` 
 `glmnet(x, y, { family: "gaussian", alpha: 1 })` fits a lasso path. Use `rqSummary` / `rqPredictInterval`,
 `geeSummary` / `geeVcov` / `geeQIC`, and `glmnetCoef` / `glmnetPredict` / `cvGlmnet` for their methods.
 
-Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.21.0/dist/rstats.js` is one ES module with
+Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.22.0/dist/rstats.js` is one ES module with
 every function except mixed models, regression, multivariate analysis, time series, causal inference and plot data,
 which are in `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/causal.js` and
 `dist/plot.js`. Keep a version in the URL (an exact one, or a
