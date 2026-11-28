@@ -98,7 +98,27 @@ widely used in Japanese medical and psychological research) and ReactiveStat wit
    network plots, Q-Q plots, densities, box plots, plot.lm's diagnostics, forecasts, dendrograms and biplots as rows for
    any plotting library; `density`, `qqnorm`, `qqline`, `boxplotStats`, `lowess` and lm's influence measures)
 
-All ten items are done (the last in 1.21.0); the next ones have not been decided yet.
+All ten items are done (the last in 1.21.0). The next ones, in this order (decided 2026-11-29), start with what makes
+the later ones easier to build:
+
+11. **Formula extension** (1.22.0): `log()`, `I()`, `poly()`, `ns()` / `bs()`, `offset()` and transformed responses in
+    every formula entry point (`lm`, `glm`, `aov`, `lmer`, `glmer`, `coxph`, `multinom`, `polr`, ...), so that R scripts
+    can be ported as written; with a table of R code patterns and their rStats.js form.
+12. **Estimated marginal means and contrasts** [emmeans] (1.23.0): `emmeans`, `contrast`, `pairs` and the simple effects
+    of interactions for lm, glm, aov and lmer fits; the plot data of estimated marginal means and interaction plots.
+13. **Ordinal models** [ordinal `clm`, `clmm`] (1.24.0): cumulative link models and their mixed version, for repeated
+    rating-scale data.
+14. **Survival, continued** [coxme, survival's `frailty` and `tt`] (1.25.0): Cox models with random effects, time-varying
+    covariates and stratified models; the plot data of survminer-style survival tables and cumulative events.
+15. **Meta-analysis, the rest** [metafor] (1.26.0): `rma.mh`, `rma.peto`, `rma.glmm` and the multilevel `rma.mv`; the level
+    of meta's heterogeneity intervals checked against R.
+16. **Tests, the rest** (1.27.0): PMCMRplus's Conover, Nemenyi and Williams tests, Kendall's W, Scheffé's method, the rest
+    of pROC (partial AUC intervals and others); the plot data of Bland-Altman plots and control charts.
+
+Alongside each version, an **analysis guide** (English and Japanese): one chapter per version on a common analysis in
+medical and psychological research (group comparisons, models and estimated marginal means, survival,
+meta-analysis, ...), with R and rStats.js side by side and its examples run by the tests. Multiple imputation,
+structural equation models and item response theory stay out of scope (below).
 
 Mixed models continued (the former item 1) were done for 1.6.0: `confintLmer`, `confintGlmer`, `simulateLmer` and
 `simulateGlmer` after lme4's `confint` (profile likelihood and Wald) and `simulate`. Left out, as decided in the
