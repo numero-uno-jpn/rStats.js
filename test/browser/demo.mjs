@@ -325,18 +325,52 @@ async function testTests(page) {
   await settle(page);
   await noErrors(page, "pAdjust n", tid("panel-tests"));
   // the other tests and models, chosen from a list
-  await page.click(tid("tests-nav-more"));
-  const more = await page.$$eval(`${tid("more-test")} option`, (os) => os.map((o) => o.value));
-  check("23 other tests and models", more.length === 23, String(more.length));
-  for (const m of more) {
-    await page.selectOption(tid("more-test"), m);
-    await settle(page);
-    await noErrors(page, m, tid("panel-tests"));
-    const printed = (await page.textContent(tid("more-print"))) ?? "";
-    const tables = await page.$$(`${tid("panel-tests")} [data-testid^="more-"] tbody tr`);
-    check(`${m}: result`, printed.includes("data:") || tables.length > 0, printed.slice(0, 60));
-    check(`${m}: code`, ((await page.textContent(`${tid("more-code-js")} code`)) ?? "").includes(`${m}(`));
+  // the other tests, one section per kind (from 2026-11-28; aov, TukeyHSD and lm are on the Models tab)
+  const kinds = { counts: 5, spread: 5, ksample: 4, blocks: 3, pairwise: 3 };
+  let total = 0;
+  for (const [kind, n] of Object.entries(kinds)) {
+    await page.click(tid(`tests-nav-${kind}`));
+    total += await runMore(page, kind, "panel-tests", n);
   }
+  check("20 other tests in five sections", total === 20, String(total));
+}
+
+/** Runs every test of a more-<kind> section; returns how many it has */
+async function runMore(page, kind, panel, expected) {
+  const key = `more-${kind}`;
+  const more = await page.$$eval(`${tid(`${key}-test`)} option`, (os) => os.map((o) => o.value));
+  check(`${kind}: ${expected} tests`, more.length === expected, more.join());
+  for (const m of more) {
+    await page.selectOption(tid(`${key}-test`), m);
+    await settle(page);
+    await noErrors(page, m, tid(panel));
+    const printed = (await page.textContent(tid(`${key}-print`))) ?? "";
+    const tables = await page.$$(`${tid(panel)} [data-testid^="more-"] tbody tr`);
+    check(`${m}: result`, printed.includes("data:") || tables.length > 0, printed.slice(0, 60));
+    check(`${m}: code`, ((await page.textContent(`${tid(`${key}-code-js`)} code`)) ?? "").includes(`${m}(`));
+  }
+  return more.length;
+}
+
+/** The area tabs: their intro, their example cards, and on Models the aov / TukeyHSD / lm section */
+async function testAreas(page) {
+  const all = JSON.parse(readFileSync(examplesPath, "utf8")).examples;
+  for (const area of ["models", "survival", "meta", "multivariate", "timeseries", "causal"]) {
+    await page.click(tid(`tab-${area}`));
+    await settle(page);
+    await noErrors(page, area, tid(`panel-${area}`));
+    check(`${area}: intro`, (await page.$$(tid(`area-${area}`))).length === 1);
+    const cards = await page.$$(`${tid(`panel-${area}`)} [data-testid="example-card"]`);
+    const expected = all.filter((e) => e.tab === area).length;
+    check(`${area}: ${expected} example cards`, cards.length === expected && expected > 0, String(cards.length));
+  }
+  await page.click(tid("tab-models"));
+  await settle(page);
+  await runMore(page, "models", "panel-models", 3);
+  const plotCards = await page.$$(`${tid("panel-plots")} [data-testid="example-card"]`);
+  check("plots: example cards", plotCards.length === all.filter((e) => e.tab === "plots").length);
+  const testCards = await page.$$(`${tid("panel-tests")} [data-testid="example-card"]`);
+  check("tests: example cards only of tests", testCards.length === all.filter((e) => e.tab === "tests").length, String(testCards.length));
 }
 
 async function testDescriptive(page) {
@@ -561,7 +595,7 @@ async function testLanguage(page) {
 async function testNoHorizontalScroll(browser) {
   const { context, page, errors } = await openDemo(browser, { contextOptions: { viewport: { width: 360, height: 780 } } });
   await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
-  for (const tab of ["distributions", "descriptive", "special", "random", "tests", "linalg", "numerics", "plots", "compare"]) {
+  for (const tab of ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "causal", "linalg", "numerics", "plots", "compare"]) {
     await page.click(tid(`tab-${tab}`));
     await settle(page);
     const w = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -581,7 +615,7 @@ async function screenshots(browser) {
   for (const { name, contextOptions } of configs) {
     const { context, page } = await openDemo(browser, { contextOptions });
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
-    for (const tab of ["distributions", "descriptive", "special", "random", "tests", "linalg", "numerics", "plots", "compare"]) {
+    for (const tab of ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "causal", "linalg", "numerics", "plots", "compare"]) {
       await page.click(tid(`tab-${tab}`));
       await settle(page);
       await page.screenshot({ path: join(shotsDir, `${name}-${tab}.png`), fullPage: true });
@@ -613,6 +647,7 @@ try {
       ["random numbers", testRandom],
       ["descriptive statistics", testDescriptive],
       ["hypothesis tests", testTests],
+      ["area tabs", testAreas],
       ["linear algebra", testLinalg],
       ["numerical methods", testNumerics],
       ["plots", testPlots],

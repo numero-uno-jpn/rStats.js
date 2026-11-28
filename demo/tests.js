@@ -147,7 +147,8 @@ function testSection(ctx, id, titleText, build) {
   const form = h(
     "form",
     { class: "card form-card", on: { submit: (e) => e.preventDefault() } },
-    h("h2", { class: "card-title mono", text: titleText }),
+    // a title given as { i18n: key } follows the language
+    h("h2", titleText?.i18n ? { class: "card-title", i18n: titleText.i18n } : { class: "card-title mono", text: titleText }),
     h("p", { class: "hint", i18n: `tests.${id}.intro` }),
     ...spec.fields,
     err.el,
@@ -566,17 +567,32 @@ const MORE = [
 const same2 = (js, r) => ({ js, r });
 const labelsOf = (g) => g.flatMap((s, i) => s.map(() => i + 1));
 
-function moreSection(ctx) {
-  const tests = MORE.filter((m) => ctx.lib[m.id]);
-  return testSection(ctx, "more", t("tests.more"), (run, now) => {
-    const which = select(tests.map((m) => ({ value: m.id, text: m.id })), { testid: "more-test", onChange: () => change() });
-    const x = textInput({ value: DEP_X, testid: "more-x", inputmode: "decimal", onInput: run });
-    const y = textInput({ value: DEP_Y, testid: "more-y", inputmode: "decimal", onInput: run });
-    const groups = textArea({ value: GROUPS, rows: 4, testid: "more-groups", onInput: run });
-    const matrix = textArea({ value: "794 86\n150 570", rows: 3, testid: "more-matrix", onInput: run });
-    const blocks = textArea({ value: BLOCKS, rows: 6, testid: "more-blocks", onInput: run });
-    const strata = textArea({ value: STRATA, rows: 8, testid: "more-strata", onInput: run });
-    const countInputs = [0, 1, 2].map((i) => textInput({ value: "", testid: `more-count-${i}`, inputmode: "decimal", onInput: run }));
+/**
+ * The kinds of the tests that have no section of their own, each a section of the tab (from 2026-11-28; before, one
+ * "other tests and models" section). aov, TukeyHSD and lm are in the Models tab (demo/areas.js)
+ */
+export const MORE_KINDS = {
+  counts: ["binomTest", "poissonTest", "propTest", "mcnemarTest", "zTest"],
+  spread: ["varTest", "moodTest", "ansariTest", "ksTest", "shapiroTest"],
+  ksample: ["kruskalTest", "bartlettTest", "flignerTest", "onewayTest"],
+  blocks: ["friedmanTest", "quadeTest", "mantelhaenTest"],
+  pairwise: ["pairwiseTTest", "pairwiseWilcoxTest", "pairwisePropTest"],
+  models: ["aov", "TukeyHSD", "lm"],
+};
+
+/** A section running one of the given tests, chosen from a list (testids more-<kind>-...) */
+export function moreSection(ctx, kind, title) {
+  const tests = MORE_KINDS[kind].map((id) => MORE.find((m) => m.id === id)).filter((m) => m && ctx.lib[m.id]);
+  const key = `more-${kind}`;
+  return testSection(ctx, key, title, (run, now) => {
+    const which = select(tests.map((m) => ({ value: m.id, text: m.id })), { testid: `${key}-test`, onChange: () => change() });
+    const x = textInput({ value: DEP_X, testid: `${key}-x`, inputmode: "decimal", onInput: run });
+    const y = textInput({ value: DEP_Y, testid: `${key}-y`, inputmode: "decimal", onInput: run });
+    const groups = textArea({ value: GROUPS, rows: 4, testid: `${key}-groups`, onInput: run });
+    const matrix = textArea({ value: "794 86\n150 570", rows: 3, testid: `${key}-matrix`, onInput: run });
+    const blocks = textArea({ value: BLOCKS, rows: 6, testid: `${key}-blocks`, onInput: run });
+    const strata = textArea({ value: STRATA, rows: 8, testid: `${key}-strata`, onInput: run });
+    const countInputs = [0, 1, 2].map((i) => textInput({ value: "", testid: `${key}-count-${i}`, inputmode: "decimal", onInput: run }));
     const xField = field(null, x, { labelText: "x" });
     const yField = field(null, y, { labelText: "y" });
     const fields = {
@@ -648,7 +664,11 @@ export function createTestsTab(ctx) {
     wilcox: wilcoxSection(ctx),
     cor: corSection(ctx),
     padjust: padjustSection(ctx),
-    more: moreSection(ctx),
+    counts: moreSection(ctx, "counts", { i18n: "tests.kind.counts" }),
+    spread: moreSection(ctx, "spread", { i18n: "tests.kind.spread" }),
+    ksample: moreSection(ctx, "ksample", { i18n: "tests.kind.ksample" }),
+    blocks: moreSection(ctx, "blocks", { i18n: "tests.kind.blocks" }),
+    pairwise: moreSection(ctx, "pairwise", { i18n: "tests.kind.pairwise" }),
   };
   const nav = segmented(
     [
@@ -658,7 +678,9 @@ export function createTestsTab(ctx) {
       { value: "wilcox", text: "wilcoxTest" },
       { value: "cor", text: "cor / corTest" },
       { value: "padjust", text: "pAdjust" },
-      ...(ctx.lib.binomTest ? [{ value: "more", i18n: "tests.more" }] : []),
+      ...(ctx.lib.binomTest
+        ? ["counts", "spread", "ksample", "blocks", "pairwise"].map((k) => ({ value: k, i18n: `tests.kind.${k}` }))
+        : []),
     ],
     { labelKey: "tests.sections", testid: "tests-nav", onChange: show },
   );

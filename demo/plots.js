@@ -6,6 +6,7 @@
 import { getLang, t } from "./i18n.js";
 import { plot as svgPlot } from "./plot.js";
 import { codeBlock, errorBox, h, setChildren } from "./util.js";
+import { exampleSection } from "./examples.js";
 import { FIGURES, SECTIONS, exampleInput, labelIn, runChecks } from "./plotFigures.js";
 import { loadObservablePlot, loadPlotly } from "./plotLibs.js";
 
@@ -246,7 +247,8 @@ export function createPlotsTab(ctx) {
       h("div", { class: "card plot-nav-card" }, nav),
       h("div", { class: "card result-card" }, titleEl, fnsEl, controls, err.el, libStatus, figureEl, extraEl, checksEl,
         h("h4", { class: "sub-heading", i18n: "plots.rows" }), rowsEl,
-        h("h4", { class: "sub-heading", i18n: "plots.code" }), codeObs.el, codePly.el)));
+        h("h4", { class: "sub-heading", i18n: "plots.code" }), codeObs.el, codePly.el)),
+    exampleSection(ctx, "plots"));
 
   // the libraries are loaded when the tab is first shown
   const start = () => {

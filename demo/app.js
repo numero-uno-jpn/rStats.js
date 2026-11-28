@@ -9,6 +9,7 @@ import { createRandomTab } from "./random.js";
 import { createTestsTab } from "./tests.js";
 import { createLinalgTab } from "./linalg.js";
 import { createPlotsTab } from "./plots.js";
+import { createAreaTab } from "./areas.js";
 import { createDescriptiveTab } from "./descriptive.js";
 import { createNumericsTab } from "./numerics.js";
 import { createCompareTab } from "./examples.js";
@@ -42,9 +43,10 @@ const plotUrl = `${distUrl}plot.js`;
  */
 const areaRandomUrl = `${distUrl}distributions.js`;
 
-const ALL_TABS = ["distributions", "descriptive", "special", "random", "tests", "linalg", "numerics", "plots", "compare"];
+const ALL_TABS = ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "causal", "linalg", "numerics", "plots", "compare"];
 /** Tabs that need functions newer than some builds: shown only when the loaded build has them */
-const NEEDS = { descriptive: "quantile", numerics: "integrate", plots: "survPlotData" };
+/** (the area tabs need their area files, which builds before 1.7.0 to 1.21.0 lack) */
+const NEEDS = { descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", causal: "match" };
 let TAB_IDS = ALL_TABS;
 
 const statusEl = document.getElementById("status");
@@ -155,6 +157,12 @@ function buildTabs(ctx) {
     tests: createTestsTab,
     linalg: createLinalgTab,
     plots: createPlotsTab,
+    models: (c) => createAreaTab(c, "models"),
+    survival: (c) => createAreaTab(c, "survival"),
+    meta: (c) => createAreaTab(c, "meta"),
+    multivariate: (c) => createAreaTab(c, "multivariate"),
+    timeseries: (c) => createAreaTab(c, "timeseries"),
+    causal: (c) => createAreaTab(c, "causal"),
     compare: createCompareTab,
   };
   const tabs = {};

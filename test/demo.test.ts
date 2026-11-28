@@ -16,7 +16,7 @@ import * as lib from "../src/index.js";
 
 interface Example {
   id: string;
-  tab: "distributions" | "descriptive" | "special" | "random" | "tests" | "linalg" | "numerics";
+  tab: "distributions" | "descriptive" | "special" | "random" | "tests" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "causal" | "linalg" | "numerics" | "plots";
   title: { en: string; ja: string };
   js: string;
   r: string;

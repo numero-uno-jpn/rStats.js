@@ -1104,3 +1104,17 @@ tr.status-fail th {
     position: static;
   }
 }
+
+/* ---------- tabs on two rows on wide screens (15 tabs from 2026-11-28); one scrolling row on narrow ones ---------- */
+@media (min-width: 901px) {
+  .tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+.area-intro {
+  margin-bottom: 16px;
+}
+.area-intro code {
+  font: 13px var(--mono);
+}
