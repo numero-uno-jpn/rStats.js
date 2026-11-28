@@ -156,6 +156,8 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
   if (flat.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
 
   const offset = offsetAll === undefined ? new Array<number>(n).fill(0) : rows.map((i) => offsetAll[i]!);
+  // offset() terms of the formula add to the offset argument (R)
+  if (s.formulaOffset !== undefined) s.formulaOffset.forEach((o, i) => (offset[i]! += o));
   // (an infinite offset or weight: not described for lme4; errors here, as glm's)
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("the offset must be finite");
   const prior = weightsAll === undefined ? new Array<number>(n).fill(1) : rows.map((i) => weightsAll[i]!);

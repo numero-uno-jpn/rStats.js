@@ -137,7 +137,7 @@ export {
   type ExtractAicOptions,
 } from "../models/step.js";
 export { svyglm, type SvyglmOptions, type SvyglmResult } from "../models/svyglm.js";
-export { survfitCoxph, type SurvfitCoxphOptions, type SurvfitCoxphResult, type SurvfitCoxphAt } from "../models/survfitCoxph.js";
+export { survfitCoxph, type SurvfitCoxphOptions, type SurvfitCoxphFitOptions, type SurvfitCoxphResult, type SurvfitCoxphAt } from "../models/survfitCoxph.js";
 export {
   vcovHC,
   vcovCL,
@@ -261,6 +261,7 @@ export {
   type SurvdiffOptions,
   type SurvdiffResult,
   type SurvfitOptions,
+  type SurvfitFormulaOptions,
   type SurvfitResult,
   type SurvfitConfType,
 } from "../models/survival.js";
@@ -268,6 +269,8 @@ export { rmst2, type Rmst2Options, type Rmst2Result, type RmstEstimate, type Rms
 export {
   coxph,
   type CoxphOptions,
+  type CoxphFormulaOptions,
+  type CoxphFormulaResult,
   type CoxphControl,
   type CoxphResult,
   type CoxphTest,
@@ -413,7 +416,7 @@ export {
   type CrrResult,
 } from "../models/competingRisks.js";
 
-export { survreg, survregPredict, survregResiduals, type SurvregDistribution, type SurvregType, type SurvregControl, type SurvregOptions, type SurvregResult, type SurvregPredictOptions, type SurvregPredictionResult, type SurvregResidualsOptions } from "../models/survreg.js";
+export { survreg, survregPredict, survregResiduals, type SurvregDistribution, type SurvregType, type SurvregControl, type SurvregOptions, type SurvregFormulaOptions, type SurvregResult, type SurvregPredictOptions, type SurvregPredictionResult, type SurvregResidualsOptions } from "../models/survreg.js";
 
 export {
   epiSsequb,

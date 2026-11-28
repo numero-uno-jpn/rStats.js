@@ -101,6 +101,7 @@ export function tobit(formula: string, data: DataFrame, options: TobitOptions = 
   if (options.weights !== undefined) designOptions.weights = options.weights;
   if (options.contrasts !== undefined) designOptions.contrasts = options.contrasts;
   const d = design(parsed, data, designOptions);
+  if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by tobit");
   const y = d.y;
   if (y === undefined) throw new TypeError("the response must be numeric");
   const intercept = d.terms.intercept;

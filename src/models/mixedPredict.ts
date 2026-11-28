@@ -18,7 +18,7 @@ import { potf2 } from "../linalg/chol.js";
 import { checkDot, checkedDot } from "../linalg/dot.js";
 import { levelText } from "../internal/levels.js";
 import { Warnings, reported } from "../internal/warnings.js";
-import { deparseFormula, formulaCalls, parseFormula, splitBarTerms, type FormulaNode, type ParsedFormula } from "./formula.js";
+import { deparseFormula, formulaCalls, offsetVariables, parseFormula, splitBarTerms, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { workingWeight, type GlmerFamily } from "./glmerFamily.js";
 import { checkLmerOptions, lmerInternals, logicalOption, type LmerResult } from "./lmer.js";
@@ -288,6 +288,13 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
       return v;
     });
   } else if (newoffset !== undefined) offset = newoffset;
+  // offset() terms of the formula, evaluated on newdata (the fit's offset above already has them)
+  if (newdata !== undefined) {
+    for (const label of offsetVariables(fixed.parsed.rhs)) {
+      const col = Array.from(fetch(label) as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+      offset = offset.map((o, i) => o + col[i]!);
+    }
+  }
 
   // the random part: for each selected term, the rows of its left-hand side and the level of each row; the grouping
   // columns first, then the covariates

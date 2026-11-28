@@ -241,6 +241,7 @@ export function manova(formula: string, data: DataFrame, options: ManovaOptions 
   const parsed = parseFormula(`~ ${rhs}`);
   const prepared = responseColumns(data, names);
   const d = design(parsed, prepared.data, { extraVariables: prepared.internal, dropUnusedLevels: true });
+  if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by manova");
   const raw = prepared.internal.map((name) => dataColumn(prepared.data, name));
   const y = d.frame.rows.map((row) => raw.map((col) => col[row]!));
   if (y.some((r) => r.some((v) => !Number.isFinite(v)))) throw new RangeError("NA/NaN/Inf in foreign function call (arg 1)");

@@ -157,8 +157,8 @@ export function parseExpr(src: string): Expr {
 const deparseString = (s: string): string =>
   `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n").replace(/\t/g, "\\t")}"`;
 
-/** Binary operators R deparses without spaces */
-const TIGHT = new Set(["/", "^"]);
+/** Binary operators R deparses without spaces (log 2.1; the special operators %% and %/% too, oracle/formula122.R) */
+const TIGHT = new Set(["/", "^", "%%", "%/%"]);
 
 /** An expression as R deparses it (the label of a call in a formula). */
 export function deparseExpr(e: Expr): string {

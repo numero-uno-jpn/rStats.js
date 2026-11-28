@@ -260,6 +260,7 @@ export function multinom(formula: string, data: DataFrame, options: MultinomOpti
   if (options.levels !== undefined) designOptions.levels = options.levels;
   if (options.contrasts !== undefined) designOptions.contrasts = options.contrasts;
   const d = design(parsed, data, designOptions);
+  if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by multinom");
   const response = d.frame.variables[0];
   if (response === undefined) throw new TypeError("the formula must have a response");
   // a numeric response becomes a factor of its sorted distinct values, as R's as.factor

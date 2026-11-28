@@ -388,6 +388,7 @@ export function betareg(formula: string, data: DataFrame, options: BetaregOption
   const dOpts: Parameters<typeof design>[2] = { contrasts, extraVariables: zVars };
   if (options.weights !== undefined) dOpts.weights = options.weights;
   const d = design(parsed, data, dOpts);
+  if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by betareg");
   const y = d.y;
   if (y === undefined) throw new TypeError("the response must be numeric");
   if (y.some((v) => !(v >= 0 && v <= 1))) throw new RangeError("invalid dependent variable, all observations must be in [0, 1]");

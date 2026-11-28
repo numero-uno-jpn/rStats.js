@@ -71,6 +71,8 @@ export interface CovarianceFactorEntry {
 export interface MixedModelStructure {
   /** 0-based indices of the rows of the data kept (rows with a missing value in a variable of the formula dropped). */
   rows: number[];
+  /** The sum of the formula's offset() terms (rows kept), if it has any. */
+  formulaOffset?: number[];
   /** The response (rows kept). */
   y: number[];
   /** Names of the columns of X (aliased columns dropped). */
@@ -466,6 +468,7 @@ export function mixedModelStructure(
   }
 
   const out: MixedModelStructure = {
+    ...(fixedDesign.offset === undefined ? {} : { formulaOffset: fixedDesign.offset }),
     rows: frame.rows,
     y: fixedDesign.y ?? new Array<number>(n).fill(0),
     xColNames,

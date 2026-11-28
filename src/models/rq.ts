@@ -608,6 +608,7 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.levels === undefined ? {} : { levels: options.levels }),
   });
+  if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by rq");
   if (d.y === undefined) throw new TypeError("the formula must have a numeric response");
   const weights = d.frame.weights ?? new Array<number>(d.y.length).fill(1);
   if (weights.some((v) => !Number.isFinite(v) || v < 0)) throw new RangeError("weights must be non-negative and finite");

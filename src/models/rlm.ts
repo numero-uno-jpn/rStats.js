@@ -751,6 +751,7 @@ export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}):
  const designOptions: Parameters<typeof design>[2] = {};
  if (options.weights !== undefined) designOptions.weights = options.weights;
  const d = design(parsed, data, designOptions);
+ if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by rlm");
  if (d.y === undefined) throw new TypeError("response must be numeric");
  const x = d.x;
  const y = d.y;
