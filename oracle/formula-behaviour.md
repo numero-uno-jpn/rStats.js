@@ -60,8 +60,11 @@ constant column has scale 0 (NaN values, no warning); `center`/`scale` may be FA
 **ns() and bs() (log 1.3-1.4).** Interior knots at the equally spaced type-7 quantiles of x, their number df − 1 −
 intercept (ns) or df − degree − intercept (bs); boundary knots at the range unless given. ns is linear beyond the
 boundary knots; bs extrapolates its pieces and warns "some 'x' values beyond boundary knots may cause
-ill-conditioned bases". The basis values themselves are compared in the next experiment (de Boor's recurrence for
-the B-splines; for ns, the natural-spline constraint of zero second derivative at the boundary knots).
+ill-conditioned bases". The bases (log 4, all within 1e-15): bs = the B-splines of order degree + 1 on the knots with each boundary
+knot repeated degree + 1 times (first column dropped without intercept), continued beyond the boundary by the
+boundary piece; ns = the cubic B-splines times columns 3.. of the Householder QR (LINPACK's signs) of the k × 2
+matrix of second derivatives at the boundary knots, linear beyond them; poly = the three-term recurrence with alpha
+and norm2, the same recurrence on new x for prediction.
 
 **Safe prediction (log 1.5-1.6).** `poly`, `scale`, `ns` and `bs` written as a term (or inside an interaction) reuse
 the fitted parameters on new data. Nested inside another call (`I(scale(x)^2)`, `log(poly(...))`), R recomputes them
@@ -80,7 +83,7 @@ from the new data, which gives different predictions (log 1.6: with scale, exact
 - cox.zph: one row per term (a factor one row with its df, `poly(age, 2)` one row with df 2, `terms = FALSE` one
   per coefficient), then GLOBAL; no row for strata.
 
-# Choices (for the user)
+# Choices (decided by the user, 2026-11-29: all as recommended)
 
 1. **The language accepted inside a formula.** Proposed: the calls listed in the scope (and `Surv`, `strata`,
    `cluster`), with arguments that are column names, numbers, strings, `TRUE`/`FALSE`, `c(...)` of those, and the
@@ -91,7 +94,7 @@ from the new data, which gives different predictions (log 1.6: with scale, exact
    arbitrary code). Alternative: a smaller set (no comparisons and logical operators).
 2. **Nested calls in predictions** (`I(scale(x)^2)`, `log(scale(x))`, `exp(poly(x, 2))` ...). R recomputes the
    inner call from the new data (log 1.6), which makes the prediction depend on the other rows of the new data.
-   Proposed: **safe everywhere** — every `poly`, `scale`, `ns`, `bs` keeps its fitted parameters wherever it
+   Decided: **safe everywhere** — every `poly`, `scale`, `ns`, `bs` keeps its fitted parameters wherever it
    appears; listed in "Departures from R" with the example. Alternative: as R.
 3. **Term labels and coefficient names.** Proposed: R's deparse form (normalised spacing, R's printing of numbers),
    so that names match R's output and R scripts that index coefficients by name port as written. Alternative: the

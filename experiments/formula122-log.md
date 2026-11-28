@@ -102,3 +102,22 @@ inst (226 rows, 163 events), a character column grp (a, b, c in turn).
 7. **cox.zph:** rows are the terms and "GLOBAL" (columns chisq, df, p; transform "km" by default): factor(ph.ecog)
    one row with df 3 (terms = FALSE: one row per coefficient), poly(age, 2) one row "poly(age, 2)" with df 2,
    strata() no row. No warnings anywhere in this experiment.
+
+## Experiment 4: the values of the bs, ns and poly bases against candidate formulas (2026-11-29)
+
+`formula122-splines-check.mjs` (node; reads `formula122-bases.json`, no new R run). Candidates written from de Boor's
+A Practical Guide to Splines (the B-spline recurrence and its derivatives), the help pages of bs, ns and poly, and
+Kennedy and Gentle's Statistical Computing (the three-term recurrence). Every candidate matched on the first try:
+
+1. **bs** = the B-splines of order degree + 1 on the knots (each boundary knot repeated degree + 1 times, the interior
+   knots between; the last interval closed on the right), the first column dropped without intercept. Beyond the
+   boundary: the Taylor expansion of order degree from the nearest boundary knot (= the boundary polynomial piece
+   continued). Max abs difference ≤ 9e-16 on df 3, 5, given knots, degree 2, intercept, ties and new x (2 and 30).
+2. **ns** = the cubic B-splines (first column dropped without intercept) times columns 3.. of Q, where Q is the
+   Householder QR (LINPACK's sign convention: the reflector's leading element made the sign of the pivot) of the
+   k × 2 matrix of the basis's second derivatives at the two boundary knots. Beyond the boundary: linear from the
+   value and the first derivative at the boundary knot. Max abs difference ≤ 3e-16 on df 1, 3, given knots,
+   intercept, given boundary knots and new x.
+3. **poly** = p_0 = 1, p_1 = x − α_1, p_{d+1} = (x − α_{d+1}) p_d − (norm2_{d+1} / norm2_d) p_{d−1}, with
+   α_{d+1} = Σ x p_d² / Σ p_d², norm2 = (1, n, Σ p_1², ...), columns p_d / √norm2_{d+1}; the same recurrence with the
+   fitted α and norm2 on new x gives predict(poly). Basis ≤ 4e-16, α and norm2 relative ≤ 1e-15, predictions exact.
