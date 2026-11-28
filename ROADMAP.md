@@ -101,9 +101,14 @@ widely used in Japanese medical and psychological research) and ReactiveStat wit
 All ten items are done (the last in 1.21.0). The next ones, in this order (decided 2026-11-29), start with what makes
 the later ones easier to build:
 
-11. **Formula extension** (1.22.0): `log()`, `I()`, `poly()`, `ns()` / `bs()`, `offset()` and transformed responses in
-    every formula entry point (`lm`, `glm`, `aov`, `lmer`, `glmer`, `coxph`, `multinom`, `polr`, ...), so that R scripts
-    can be ported as written; with a table of R code patterns and their rStats.js form.
+11. **Formula extension** (1.22.0; scope decided 2026-11-29): in every formula entry point (`lm`, `glm`, `aov`, `lmer`,
+    `glmer`, `multinom`, `polr`, `rlm`, `rq`, `geeglm`, `tobit`, `betareg`, `manova`, `lda`, ...) the transformations
+    `log()`, `log2()`, `log10()`, `log1p()`, `exp()`, `sqrt()`, `abs()` and `I()` arithmetic, transformed responses,
+    `poly()` (orthogonal and raw), `scale()`, the splines `ns()` and `bs()`, `offset()`, `factor()` and `y ~ .`, with
+    predictions on new data that reuse the fitted bases (R's safe prediction); formula interfaces for `coxph`, `survfit`,
+    `survreg` and `coxZph` (`Surv(time, status) ~ ...` with `strata()` and `cluster()`), so that R scripts can be ported
+    as written; a table of R code patterns and their rStats.js form, and the first chapter of the analysis guide
+    (comparing groups, from the t-test to analysis of variance and adjustment for covariates).
 12. **Estimated marginal means and contrasts** [emmeans] (1.23.0): `emmeans`, `contrast`, `pairs` and the simple effects
     of interactions for lm, glm, aov and lmer fits; the plot data of estimated marginal means and interaction plots.
 13. **Ordinal models** [ordinal `clm`, `clmm`] (1.24.0): cumulative link models and their mixed version, for repeated
