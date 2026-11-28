@@ -1,0 +1,104 @@
+# 1.22.0 (formula extension): the record of the trial and error
+
+The clean-room evidence for how R's behaviour was found: every attempt in order, the failed ones too, with what each
+showed. Nobody read the source of R or of the GPL packages; each finding comes from the documentation (the help pages)
+and from the output of exported functions compared with candidate formulas written for these experiments (from the
+help pages and the papers they cite). All runs: R 4.6.2 x86_64 (`rstats-oracle-amd64:4.6.2`, splines 4.6.2,
+survival 3.8.12), scripts checked with `scripts/r-experiment-check.mjs`, which now allows the package splines and
+lists the formula functions of stats and splines and survival's `Surv`, `survreg`, `cox.zph` and specials as
+reference functions (they may only be called; the common words `scale`, `offset`, `strata`, `cluster` and `terms`
+stay off the list because earlier experiments use them as variable names). Issue #572 has the summaries.
+
+## Experiment 1: the bases of poly, scale, ns and bs, and safe prediction (2026-11-29)
+
+`formula122-bases.R` → `formula122-bases.json`. First run refused by the checker: the string `"poly"` in
+`paste0("poly", k)` (a list name) looked like a function named by a string; renamed to `"orth"`, no other change.
+Data: 19 points (x from 4 to 25), new x = 2, 4, 10.5, 25, 30 (two outside the range).
+
+1. **poly** keeps `coefs = list(alpha, norm2)` (alpha of length degree, norm2 of length degree + 2 starting 1, n) and
+   `degree`; column names "1", "2", ...; raw = TRUE keeps only `degree`. Two variables (`poly(x, z, degree = 2)`)
+   give the columns "1.0", "2.0", "0.1", "1.1", "0.2" (degrees of x and z), with `coefs` a list per variable.
+   Errors: "'degree' must be less than number of unique points"; "missing values are not allowed in 'poly'".
+2. **scale** keeps `scaled:center` and `scaled:scale` (only the one asked for with center or scale = FALSE; the
+   given values when numbers are passed); a constant column gets scale 0 (values NaN), no warning.
+3. **ns** with df = 3 (no intercept): interior knots at the 1/3 and 2/3 quantiles (12, 18), Boundary.knots = range,
+   degree 3; df = 1: no interior knot; intercept = TRUE with df = 3: one knot at the median (15). **bs** with
+   df = 3: no interior knot; df = 5: knots at 1/3 and 2/3; degree 2 with df = 4: two knots; intercept = TRUE with
+   df = 4: no knot. So the number of interior knots is df − degree − intercept for bs and df − 1 − intercept for
+   ns, placed at the equally spaced quantiles. With ties (1, 1, 1, 2, 2, 3, 9, 10), df = 5: knots 1.3333 and
+   2.6667 = the type-7 quantiles at 1/3 and 2/3.
+4. **predict on the basis** (`predict(ns(x), xnew)`): ns extrapolates beyond the boundary knots (values at x = 2 and
+   30 not zero); bs warns "some 'x' values beyond boundary knots may cause ill-conditioned bases" and extrapolates
+   the polynomial pieces.
+5. **Safe prediction in lm and glm** (`predict(fit, newdata)`): for `poly(x, 2)` the predictions equal those of
+   `poly(x, 2, raw = TRUE)` (the same column space, to 5e-14) and differ from refitting the basis on the new data
+   alone (`poly2_manual`), so the fitted coefs are reused. `scale(x)`: predictions equal
+   b0 + b1 (x − 15.105) / 6.118 with the fitted centre and scale (exact), not those of the new data. ns and bs: the
+   fitted knots reused (bs warns for the new x outside the range). Coefficient names: "poly(x, 2)1",
+   "poly(x, 2, raw = TRUE)1", "scale(x)", "ns(x, df = 3)1", "bs(x, knots = c(10, 15))1", "I(x^2)",
+   "I((x - 10) * (x > 10))", "log(x)" (the call as written, R's deparse spacing).
+6. **Not safe inside I():** `y ~ scale(x) + I(scale(x)^2)`: the term scale(x) uses the fitted centre and scale, but
+   I(scale(x)^2) recomputes them from the new data: R's predictions equal b0 + b1 z + b2 w² with z from the fit and
+   w = (x − mean(xnew)) / sd(xnew) (exact), while the safe answer (z for both) equals the poly(x, 2) predictions.
+   So only a call that is itself a variable of the formula is remembered, not one nested in I(). A choice for
+   the user: follow R, or make it safe (and document the difference).
+
+## Experiment 2: transformations, I(), transformed responses, factor(), "." and offset() (2026-11-29)
+
+`formula122-terms.R` → `formula122-terms.json` (passed the checker on the first run). 12 rows; new data of 2 rows.
+
+1. **Term labels** are the call as R deparses it: spaces around `+`, `-` (binary), `*`, `>` and `=` of named
+   arguments, after commas, none around `/` and `^`, none inside parentheses: `log(x+1)` → "log(x + 1)",
+   `sqrt( z )` → "sqrt(z)", `exp(z/4)` → "exp(z/4)", `I(x*z)` → "I(x * z)", `I(x/2 + 1)`, `I(-x)`,
+   `log(x, base = 2)`; numbers as R prints them (`1e3` → "1000", `0.50` → "0.5"); strings in double quotes
+   (`factor(g, levels = c("c", "a", "b"))a`). A logical I() gets the level suffix: "I(x > 6)TRUE". Nested calls keep
+   their label ("log(sqrt(x))", "I(log(x)^2)").
+2. `x^2` without I() is the formula operator (the term x). Interactions with calls: "log(x):gb", "log(x):z".
+3. **Responses:** `log(y)`, `I(y / 10)` (label "I(y/10)"), `y / 10` (label "y/10", the arithmetic is evaluated on
+   the left-hand side) and `sqrt(cnt)` in glm; the model frame's first column is named by the label.
+4. **Values a transformation cannot take:** `log(0)` in a predictor gives −Inf and the fit stops with
+   "NA/NaN/Inf in 'x'"; `log(−1)` and `sqrt(−1)` warn "NaNs produced" and the row is dropped as missing (n = 11).
+   In predict on new data, log(0) gives −Inf and log(−1) NaN (with the warning), no error.
+5. **factor():** numeric levels sorted as numbers ("factor(cyl)6", "factor(cyl)8"); a character column gives the same
+   fit with or without factor() (labels "factor(g)b" or "gb"); `levels =` sets the reference level; a level not
+   seen in the fit: "factor factor(cyl) has new level 5".
+6. **The dot** = every column of the data not used on the left-hand side: `log(y) ~ .` drops y, `I(y + x) ~ .` drops
+   both y and x. `. - z`, `. + log(x)` (the call goes after the dot's terms), `.^2` and `. * g` expand as if the
+   columns were written out (main effects, then the two-way terms in R's order). A variable used only inside
+   offset() is **not** dropped from the dot (`cnt ~ . + offset(log(t))` with columns cnt, x, t gives terms x and t).
+7. **offset():** in the formula (`offset(log(t))`) and as the argument (`offset = log(t)`) give the same fit, and
+   predict on new data evaluates both on the new data (same predictions); the argument and an offset() term add
+   (`offset(log(t))` with `offset = z` equals `offset(log(t)) + offset(z)`); offset() is not a coefficient; in lm,
+   `offset(2 * z)` is subtracted before fitting and added back in fitted and predicted values; `cnt ~ offset(log(t))`
+   fits only the intercept. predict type "response" applies the inverse link after adding the offset.
+
+## Experiment 3: Surv() formulas in coxph, survfit, survreg and cox.zph (2026-11-29)
+
+`formula122-surv.R` → `formula122-surv.json`. First run refused by the checker: my data frame `lu` matched the
+reference function lu (Matrix); renamed `lng`, no other change. Data: survival's lung without missing ph.ecog and
+inst (226 rows, 163 events), a character column grp (a, b, c in turn).
+
+1. **Status codings:** `Surv(time, status)` with status 1/2, `Surv(time, status - 1)` (0/1) and
+   `Surv(time, status == 2)` (logical) give the same fit (n 226, 163 events); named arguments `time =`, `event =`.
+2. **coxph with strata():** no coefficient for the strata; term labels keep "strata(sex)"; `strata(sex, ph.ecog)`
+   crosses the two; `age * strata(sex)` gives the coefficient "age:strata(sex)sex=2" (the stratum's level is
+   "sex=2"). **cluster():** dropped from the term labels; the coefficients equal the fit without it, `var` is the
+   robust (sandwich) variance and `naive.var` the model-based one; `cluster(inst)` in the formula equals the argument
+   `cluster = inst` (same var); with strata() too, naive.var is kept.
+3. factor() and character columns ("factor(ph.ecog)1", "grpb"), `log(age)` and `poly(age, 2)` ("poly(age, 2)1"),
+   `Surv(time, status) ~ .` (the dot without time and status), ties = "breslow": as in lm. Counting-process data
+   `Surv(tstart, time, status)` from survSplit at day 200 (369 rows): the same coefficients as the unsplit data
+   (to 6e-15).
+4. predict on new data: `type = "lp"` centres by the fitted means (as the array interface); with strata, a new row's
+   sex picks its stratum.
+5. **survfit:** `~ 1` one curve; `~ sex` strata named "sex=1", "sex=2"; `~ grp` "grp=a", ...; `~ sex + ph.ecog`
+   the combinations that occur, named "sex=1, ph.ecog=0" (7 of 8: no sex=2, ph.ecog=3), in the order of the first
+   variable, then the second; `~ strata(sex)` names "strata(sex)=sex=1"; `~ factor(sex)` names "factor(sex)=1".
+   survfit on a Cox fit with newdata: one curve per row (184 times × 2); with strata: one curve per stratum
+   ("sex=1", "sex=2").
+6. **survreg:** `strata(sex)` gives one scale per stratum, named "sex=1", "sex=2" (0.810, 0.662), and may be used
+   together with the term sex; `cluster(inst)` gives var (robust) and naive.var, including the log-scale row.
+   predict on new data (type "quantile", p = 0.5) with strata: each row's stratum's scale.
+7. **cox.zph:** rows are the terms and "GLOBAL" (columns chisq, df, p; transform "km" by default): factor(ph.ecog)
+   one row with df 3 (terms = FALSE: one row per coefficient), poly(age, 2) one row "poly(age, 2)" with df 2,
+   strata() no row. No warnings anywhere in this experiment.
