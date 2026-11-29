@@ -176,6 +176,18 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `clmm("rating ~ temp + (1 | judge)", wine, { nAGQ: 10 })` from `/mixed` (`VarCorr`/`ranef`/`condVar` → the fit's
   `varCorr`/`ranef`); emmeans' `emmeans(fit, ~ rating | temp, mode = "prob")` → `emmeans(fit, "rating", { by:
   "temp", mode: "prob" })` (also for polr fits).
+- Survival, continued (1.26.0): coxme's `coxme(Surv(time, status) ~ rx + (1 | litter), data = rats, vfixed = 0.5)` →
+  `coxme("Surv(time, status) ~ rx + (1 | litter)", rats, { vfixed: [0.5] })` from `/mixed` (`fixef` → `coefficients`,
+  `ranef`/`VarCorr`/`vcov` → the fit's `ranef`/`varCorr`/`vcov`, `anova(fit0, fit)` → `coxmeAnova(fit0, fit)`,
+  `predict(fit, type = "risk")` → `coxmePredict(fit, "risk")`; a correlated term's vfixed as R's c(v1, r21, v2);
+  `sparse = c(1000, .02)` → `sparse: false`); `coxph(Surv(time, status) ~ rx + frailty(litter, dist = "gauss"))` →
+  the same formula in `coxph` (the frailty's values in `fit.frailty`); `coxph(... ~ x + tt(x), tt = function(x, t,
+  ...) x * log(t))` → `coxph("... ~ x + tt(x)", d, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i])) })`;
+  `survSplit(Surv(time, status) ~ ., d, cut = c(60, 120), episode = "tg")` → `survSplit("Surv(time, status) ~ .", d,
+  { cut: [60, 120], episode: "tg" })`; `tmerge(t1, lab, id = id, v = tdc(day, v))` → `tmerge(t1, lab, { id: "id",
+  ops: { v: { type: "tdc", time: "day", value: "v" } } })` (`attr(x, "tcount")` → `tmergeCounts(x)`); survminer's
+  risk table and ggforest → `survTableData(km, { times })`, `coxphForestData(fit)` from `/plot`; emmeans works on
+  coxph and coxme fits.
 - Cox regression takes a formula (1.22.0): `coxph(Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id),
   data = d, ties = "breslow")` → `coxph("Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id)", d, { ties:
   "breslow" })`; likewise `survfit("Surv(time, status) ~ g", d)`, `survreg("Surv(time, status) ~ x + strata(s)", d)`,

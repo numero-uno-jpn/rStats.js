@@ -207,7 +207,8 @@ const TMERGE = new WeakMap<object, TmergeState>();
 
 /**
  * The counts of the match types of each operation of the calls that made a {@link tmerge} result (R's
- * `attr(x, "tcount")`): early, late, gap, within, boundary, leading, trailing, tied, missid.
+ * `attr(x, "tcount")`, kept here apart from the data frame): early, late, gap, within, boundary, leading, trailing,
+ * tied, missid. Not an R function.
  *
  * @example
  * ```ts

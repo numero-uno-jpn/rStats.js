@@ -70,6 +70,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `biplotData` | Plot data for a biplot of principal components, as R's `biplot.prcomp`: the observations' scores and the variables' loadings, with lambda the components' singular values sdev * sqrt(n). |
 | (not in R) | `boxplotData` | Plot data for box plots of one or more groups, from `boxplotStats` (as R's `boxplot()`): a sample, or an object of named samples. |
 | (not in R) | `coefPlotData` | Plot data for a coefficient plot of a linear model: each coefficient with its confidence interval. |
+| (not in R) | `coxphForestData` | Plot data for a forest plot of the hazard ratios of a Cox model from a formula, as survminer's `ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for its reference level, with the number of rows of each level. |
 | (not in R) | `cumincPlotData` | Plot data for cumulative incidence curves of competing risks from `cuminc`: one step function per group and cause, with the pointwise standard error. |
 | (not in R) | `dendrogramData` | Plot data for the dendrogram of a hierarchical clustering: the leaves at x = 1, ..., n in the clustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`. |
 | (not in R) | `densityPlotData` | Plot data for a kernel density curve from `density`, with a rug of the data. |
@@ -85,6 +86,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `qqPlotData` | Plot data for a normal Q-Q plot: the points of `qqnorm` and the line of `qqline` through the quartiles, drawn across the range of the theoretical quantiles. |
 | (not in R) | `rocPlotData` | Plot data for an ROC curve from `roc`: the curve with false positive rate and sensitivity, ordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index. |
 | (not in R) | `survPlotData` | Plot data for Kaplan-Meier survival curves from `survfit` or `survfitCoxph`: the steps with their confidence band, the censoring marks and a risk table. |
+| (not in R) | `survTableData` | The tables under a survival plot (survminer's risk table, cumulative events and cumulative censored, read off the fit as R's `summary(fit, times, extend = TRUE)`): per stratum and time, the number at risk at the time, the events and censored in the interval since the time before and their running totals, the share of the stratum's start at risk, and the survival, its limits and the cumulative hazard at the time. |
 
 ## Regression models (`rStats.js/regression`)
 
@@ -579,12 +581,14 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `survival::survfit()` | `survfit` | Kaplan-Meier or exponential cumulative-hazard estimate with pointwise confidence intervals, medians and restricted means. |
 | `survivalROC::survivalROC()` | `survivalROC` | Time-dependent ROC curve at a prediction time by Heagerty, Lumley and Pepe's Kaplan-Meier estimator. |
 | `survival::survreg()` | `survreg` | Fit a parametric survival regression model. |
+| `survival::survSplit()` | `survSplit` | Split each row of survival data at the given times. |
 | `survey::svyglm()` | `svyglm` | A generalised linear model for weighted data with design-based standard errors. |
 | `TOSTER::t_TOST()` | `tTOST` | Two one-sided t tests of equivalence, or minimal-effect tests, for one sample, two samples or paired samples, with the standardised mean difference and its interval. |
 | `t.test()` | `tTest` | Student's t-test. |
 | `PMCMRplus::tamhaneT2Test()` | `tamhaneT2Test` | Tamhane's T2 or T2' all-pairs test of means. |
 | `cmprsk::timepoints()` | `timepoints` | Evaluate cumulative-incidence curves at requested times. |
 | `timeROC::timeROC()` | `timeROC` | Time-dependent ROC curves and AUC for censored event times, with a single event or competing risks: the cumulative/dynamic definition (cases T < t with the cause, controls T > t, and for competing risks definition (ii) also the subjects with another event before t), inverse probability of censoring weights from the Kaplan-Meier of the censoring, a Cox model or Aalen's additive model with the marker and `otherMarkers`; ties in the marker count 1/2. |
+| `survival::tmerge()` | `tmerge` | Build (tstart, tstop] data with time-dependent covariates and events. |
 | `equivalence::tost()` | `tost` | Two one-sided t tests of equivalence of two means. |
 | `meta::trimfill()` | `trimfill` | Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated, the side opposite to the asymmetry; the k0 mirrored studies 2 theta - TE added, then the meta-analysis of the augmented data. |
 | `TOSTER::tsum_TOST()` | `tsumTOST` | `tTOST` from summary statistics: means, standard deviations, sample sizes and, for paired samples, the correlation of the pairs. |
@@ -602,6 +606,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `pWeightedChisq` | P(sum_j lambda_j chi2_1 <= q) for lambda_j >= 0. |
 | (not in R) | `setWarningHandler` | Sets the function that receives R's warnings, and returns the one it replaces. |
 | (not in R) | `timeROCAucDiff` | The values behind R's `plotAUCcurveDiff`: the difference of two time-dependent AUCs over the times with the pointwise confidence interval from the difference of the iid representations. |
+| (not in R) | `tmergeCounts` | The counts of the match types of each operation of the calls that made a `tmerge` result (R's `attr(x, "tcount")`, kept here apart from the data frame): early, late, gap, within, boundary, leading, trailing, tied, missid. |
 
 ## Linear algebra (`rStats.js/linalg`)
 
@@ -746,14 +751,17 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | R | rStats.js | Description |
 | --- | --- | --- |
 | `ordinal::anova.clmm()` | `clmmAnova` | Likelihood-ratio tests of nested cumulative link models, sorted by the number of parameters. |
+| `coxme::anova.coxme()` | `coxmeAnova` | Analysis of deviance of coxme fits. |
 | `lme4::anova()` | `glmerAnova` | The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by `glmer`, or, given an array of fits, the likelihood-ratio comparison of the models. |
 | `lmerTest::anova()` | `lmerAnova` | The ANOVA table of a linear mixed model fitted by `lmer`, with Satterthwaite's denominator degrees of freedom (lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's `anova()` of several fits). |
 | `ordinal::clmm()` | `clmm` | Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs \| group)`, by the Laplace approximation or Gauss-Hermite quadrature. |
 | `lme4::confint.merMod()` | `confintGlmer` | Confidence intervals for a generalized linear mixed-model fit. |
 | `lme4::confint.merMod()` | `confintLmer` | Confidence intervals for a linear mixed-model fit. |
 | `lmerTest::contest()` | `lmerContest` | Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom. |
+| `coxme::coxme()` | `coxme` | Fit a Cox model with Gaussian random effects. |
 | `lme4::glmer()` | `glmer` | Fit a generalized linear mixed model by the Laplace approximation, by adaptive Gauss-Hermite quadrature or with the fixed effects from the penalised IRLS. |
 | `lme4::lmer()` | `lmer` | Fit a linear mixed model by REML or maximum likelihood. |
+| `coxme::predict.coxme()` | `coxmePredict` | Predictions of a coxme fit: the linear predictors Xβ + Zb of the rows used or their exponentials. |
 | `lme4::predict()` | `glmerPredict` | Predictions of a generalized linear mixed model fitted by `glmer`, at the rows of the fit or at new data, with all, some or none of the random-effects terms, on the link or the response scale, optionally with their standard errors. |
 | `lme4::predict()` | `lmerPredict` | Predictions of a linear mixed model fitted by `lmer`, at the rows of the fit or at new data, with all, some or none of the random-effects terms, optionally with their standard errors. |
 | `lme4::simulate.merMod()` | `simulateGlmer` | Simulations from a generalized linear mixed-model fit. |

@@ -2345,3 +2345,48 @@ and [experiments/ordinal125-log.md](../experiments/ordinal125-log.md).
 - **emmeans**: the modes latent, linear.predictor, cum.prob, exc.prob, prob, mean.class and scale agree with R to
   1e−11 for clm (R's fit tolerance for scale models, clmm and polr). With nominal effects, the latent mean uses the
   grid average of the nominal design (R's values on the wine data; R does not document the rule).
+
+## Survival, continued (1.26.0)
+
+`coxme` and its methods in `/mixed`, frailty terms, tt terms and strata interactions in `coxph`'s formula,
+`survSplit`, `tmerge` and `tmergeCounts` in `/tests`, `survTableData` and `coxphForestData` in `/plot`, and emmeans on
+coxph and coxme fits (see the [analysis guide 4](guide/04-survival.md)); the behaviour, checked against coxme 2.2.22,
+survival and emmeans on R 4.6.2, is in [oracle/survival126-behaviour.md](../oracle/survival126-behaviour.md) and
+[experiments/survival126-log.md](../experiments/survival126-log.md).
+
+- **coxme's variances are found to the optimum.** R's optim (BFGS, reltol 1e−5) stops before the maximum of the
+  integrated partial likelihood (the variances move in the fourth digit, 3e−4 relative for eortc); rStats.js maximises
+  it to about 1e−8. At given variances (`vfixed`) the IPL, the penalized likelihood, the coefficients, ranef, vcov and
+  the df agree with R to its inner tolerance (R's Newton stops at a relative change of 1e−8 of the PPL: 1e−13 to 1e−7).
+- **A variance at the boundary is 0**: the IPL is computed in u = Λ⁻¹b, defined at a variance of 0 (the model without
+  the term), where R's search stops at a small positive value (4e−4 on a data set whose maximum is at 0); a correlated
+  block can reach a correlation of ±1.
+- **coxme's sparse approximation is R's by default** (`sparse: [50, 0.02]`): in the first random term with at least 50
+  levels, the information's elements between two intercepts of levels with at most 2 % of the rows are taken as 0, so
+  that the IPL and the estimates are R's approximate ones (rats' 100 litters: the variance 1.3174 against 1.3530 exact);
+  `sparse: false` gives the exact Laplace approximation. One difference remains: the penalized df of a correlated
+  first term (intercept and slope) with sparse levels (R 60.0852, rStats.js 60.2998, the trace formula that R's dense
+  fit agrees with); the IPL, vcov and coefficients agree.
+- **anova of one coxme fit with several fixed terms** refits the models with the terms added in turn (R fails with
+  "need an object with call component"). predict has no new data, as R.
+- **coxme errors**: no events ("there are no events"), a grouping with one level (its variance is not identified), and
+  a penalized information that is numerically singular (case weights so large, 1e200, that the penalty is lost to
+  rounding) are errors; a monotone likelihood (complete separation) gives the warning that a coefficient may be
+  infinite. Not implemented: `varlist`/coxmeMlist (kinship matrices), refine.n, the t frailty.
+- **Frailty terms**: R's `theta` of the df and aic methods is the next proposal of its outer loop, its fit's values
+  belonging to the last θ of its history; rStats.js reports the θ of its fit, solved exactly (df = 10 gives df 10, R
+  10.016). The fit's `coefficients` are the fixed ones, the frailty values are in `frailty` (R puts them in `coef`
+  for non-sparse fits). R's null loglik of a non-sparse gaussian frailty subtracts (q/2) log(2πθ), which then enters
+  its likelihood-ratio test; rStats.js's null loglik is the PL at 0. A frailty term with tt() terms or the robust
+  variance is an error.
+- **tt** is computed as R does (the data split at every event time, the covariate transformed at each split's stop)
+  and agrees to 1e−15; the linear predictors are in the order of the rows, then the event times (R's own order
+  differs). A tt function returning NaN or ±Infinity is an error.
+- **survSplit**: a row with a missing time keeps its row with episode NaN (R gives 2); no cut points give the data
+  with the start variable (R fails with "number of columns of matrices must match"). **tmerge**'s counts are
+  `tmergeCounts(result)` (R's attribute tcount).
+- **emmeans on Cox fits** uses the variance in units (covariates of 1e±300 give the same means and standard errors;
+  the variance itself is outside the doubles there). A factor whose levels read as numbers is labelled with its name
+  in contrasts (`ecog0 - ecog1`), as R, for every model.
+- **Standard errors** of coxme and frailty fits come from the scaled variance (covariates of 1e±300: exact standard
+  errors; `vcov` itself underflows or overflows there, as coxph's).

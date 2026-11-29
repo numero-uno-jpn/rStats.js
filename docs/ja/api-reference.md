@@ -12,6 +12,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [分析の手引き 1: 群の比較](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/01-comparing-groups.html): t 検定から分散分析、共変量による調整までを、R と rStats.js を並べて示します。
 - [分析の手引き 2: モデルと推定周辺平均](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html): 調整した平均、対比とその調整、ロジスティックモデルの応答の尺度、混合モデルを示します。
 - [分析の手引き 3: 順序のある応答](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/03-ordinal-responses.html): 比例オッズモデル、その仮定、カテゴリの確率、審査員の変量効果を示します。
+- [分析の手引き 4: 生存時間解析の続き](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/04-survival.html): リスク表、ハザード比、時間で変わる効果、クラスタのある生存データ (frailty、coxme)、tmerge を示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
 - [R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) と [精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html)。
@@ -366,6 +367,31 @@ mm.varCorr; mm.ranef; clmmSummary(mm); clmmPredict(mm, { newdata });
 同じ当てはめになります。emmeans は clm・clmm・polr の当てはめを `mode` (`"latent"`・`"linear.predictor"`・`"cum.prob"`・
 `"exc.prob"`・`"prob"`・`"mean.class"`・`"scale"`) と `rescale` で受け付け、`/plot` の `ordinalProbData` は確率の曲線を
 返します。[分析の手引き 3](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/03-ordinal-responses.html) を見てください。
+
+## 生存時間解析の続き
+
+変量効果つきの Cox モデル (R の coxme の `coxme`) は `/mixed` にあります。frailty 項と tt 項は `coxph` の式で、
+`survSplit`・`tmerge` は `/tests` にあります:
+
+```ts
+import { coxph, survfit, survSplit, tmerge, tmergeCounts } from "@numero-uno-jpn/rstats/tests";
+import { coxme, coxmeAnova, coxmePredict } from "@numero-uno-jpn/rstats/mixed";
+import { survTableData, coxphForestData } from "@numero-uno-jpn/rstats/plot";
+
+const fit = coxme("Surv(time, status) ~ rx + (1 | litter)", rats);   // IPL を分散について最大化
+fit.varCorr; fit.ranef; fit.vcov; fit.integrated;                    // VarCorr、ranef、vcov、表示の検定
+coxme("Surv(y, uncens) ~ trt + (1 | center/trt)", eortc);            // 入れ子。(1 + x | g) は相関のある傾き
+coxmeAnova(coxph("Surv(time, status) ~ rx", rats), fit);             // 尤度比 (anova(coxph, coxme) と同じ)
+coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // gamma frailty (em): theta、df、I-likelihood
+coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
+survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
+survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // リスク表
+```
+
+coxme の分散は最適解まで求め (R の optim はその手前で止まる)、境界の分散は 0 です。50 水準以上のグループには R の疎な
+近似が既定です (`sparse: false` で厳密)。emmeans は coxph と coxme の当てはめを受け付けます (対数ハザード比、
+`type: "response"` でハザード比)。[分析の手引き 4](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/04-survival.html)
+を見てください。
 
 ## 推定周辺平均
 

@@ -1056,8 +1056,8 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
 const FITS = new WeakMap<object, { lhs: string; fixedTerms: string[]; strataTerms: string[]; bars: string[]; data: DataFrame; options: CoxmeOptions }>();
 
 /**
- * Predictions of a coxme fit (R's `predict(fit, type)`): the linear predictors Xβ + Zb of the rows used (`"lp"`, not
- * centred, as R's) or their exponentials (`"risk"`). R does not support new data, nor does this.
+ * Predictions of a coxme fit: the linear predictors Xβ + Zb of the rows used (`"lp"`, not centred, as R's) or their
+ * exponentials (`"risk"`). R does not support new data, nor does this. Equivalent to R's `coxme::predict.coxme()`.
  *
  * @param fit A {@link coxme} fit.
  * @param type `"lp"` (default) or `"risk"`.
@@ -1119,7 +1119,7 @@ interface CoxphLike {
 const isCoxme = (f: unknown): f is CoxmeResult => typeof f === "object" && f !== null && "varCorr" in f && "ranef" in f;
 
 /**
- * Analysis of deviance of coxme fits (R's `anova`). One fit: a sequential table, the null log partial likelihood
+ * Analysis of deviance of coxme fits. Equivalent to R's `coxme::anova.coxme()`. One fit: a sequential table, the null log partial likelihood
  * (no covariates, no random effects) and then the integrated likelihood as each fixed term is added in turn (each
  * model refitted with the random terms; R refits through the fit's call, which fails for more than one term, log
  * 3.7), Df the number of the term's coefficients. Several fits (coxme or {@link coxph} formula fits, from the

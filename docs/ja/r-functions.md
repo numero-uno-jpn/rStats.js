@@ -70,6 +70,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `biplotData` | 主成分のバイプロットの描画用データ |
 | (R にない) | `boxplotData` | 箱ひげ図の描画用データ |
 | (R にない) | `coefPlotData` | 係数と信頼区間の図の描画用データ |
+| (R にない) | `coxphForestData` | Cox モデルのハザード比のフォレストの図 (survminer の ggforest) の描画用のデータ: 係数ごとのハザード比・限界・p 値と因子の基準水準の行 |
 | (R にない) | `cumincPlotData` | 競合リスクの累積発生曲線の描画用データ |
 | (R にない) | `dendrogramData` | 樹形図の描画用データ |
 | (R にない) | `densityPlotData` | カーネル密度曲線の描画用データ |
@@ -85,6 +86,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `qqPlotData` | 正規 Q-Q プロットとその直線の描画用データ |
 | (R にない) | `rocPlotData` | ROC 曲線の描画用データ |
 | (R にない) | `survPlotData` | 生存曲線の描画用データ (段差・打ち切り印・信頼帯・リスク表) |
+| (R にない) | `survTableData` | 生存曲線の下の表 (survminer のリスク表・累積事象・累積打ち切り): 層と時刻ごとの at risk、区間と累計の事象数・打ち切り数 |
 
 ## Regression models (`rStats.js/regression`)
 
@@ -579,12 +581,14 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `survival::survfit()` | `survfit` | 生存関数の Kaplan-Meier 推定、または累積ハザードの指数による推定 (各点での信頼区間、中央値、制限平均つき) |
 | `survivalROC::survivalROC()` | `survivalROC` | Heagerty・Lumley・Pepe の Kaplan-Meier 推定量による予測時点の時間依存 ROC 曲線と AUC |
 | `survival::survreg()` | `survreg` | パラメトリック生存時間回帰モデルを当てはめる |
+| `survival::survSplit()` | `survSplit` | 生存データの各行を与えた時刻で分割する: (start, stop] の区間を内側の切断点で分け、事象は最後の区間に |
 | `survey::svyglm()` | `svyglm` | 重み付きデータの一般化線形モデル (デザインに基づくサンドイッチ標準誤差) |
 | `TOSTER::t_TOST()` | `tTOST` | 1 標本・2 標本・対応のある標本の平均についての同等性検定 (TOST) と最小効果検定、標準化平均差とその区間つき |
 | `t.test()` | `tTest` | Student の t 検定 |
 | `PMCMRplus::tamhaneT2Test()` | `tamhaneT2Test` | 等分散を仮定しない、平均の Tamhane の T2 (と T2') の全対比較検定 |
 | `cmprsk::timepoints()` | `timepoints` | 累積発生関数の曲線を指定した時点で求める |
 | `timeROC::timeROC()` | `timeROC` | 打ち切りのある事象時間の時間依存 ROC 曲線と AUC (累積/動的の定義、競合リスクの定義 (i)・(ii)、打ち切りの逆確率の重みは KM・Cox・Aalen、iid 表現と標準誤差) |
+| `survival::tmerge()` | `tmerge` | 時間依存の共変量と事象を持つ (tstart, tstop] のデータを作る: tdc・cumtdc・event・cumevent |
 | `equivalence::tost()` | `tost` | 2 つの平均の同等性についての 2 つの片側 t 検定 (TOST) |
 | `meta::trimfill()` | `trimfill` | Duval-Tweedie の trim-and-fill 法 |
 | `TOSTER::tsum_TOST()` | `tsumTOST` | 要約統計量 (平均・標準偏差・標本の大きさ) からの `tTOST` |
@@ -602,6 +606,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `pWeightedChisq` | 重み付きカイ二乗分布の累積確率 |
 | (R にない) | `setWarningHandler` | R の警告を受け取る関数の設定 (前の関数を返す) |
 | (R にない) | `timeROCAucDiff` | 2 つの時間依存 AUC の差と点ごとの信頼区間 (R の plotAUCcurveDiff の値) |
+| (R にない) | `tmergeCounts` | tmerge の結果を作った操作ごとの一致の種類の計数 (R の属性 tcount) |
 
 ## 線形代数 (`rStats.js/linalg`)
 
@@ -746,14 +751,17 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | R | rStats.js | 説明 |
 | --- | --- | --- |
 | `ordinal::anova.clmm()` | `clmmAnova` | 入れ子の累積リンク (混合) モデルの、母数の数の順の尤度比検定 |
+| `coxme::anova.coxme()` | `coxmeAnova` | coxme の当てはめの逸脱度分析: 1 つの当てはめでは固定項を順に足す表、複数では coxph・coxme の当てはめどうしの尤度比検定 |
 | `lme4::anova()` | `glmerAnova` | glmer の当てはめの固定効果の項の分散分析表 (逐次 Wald 統計量)、または glmer, lmer, glm の当てはめの尤度比検定による比較 |
 | `lmerTest::anova()` | `lmerAnova` | lmer の当てはめの Type III, II, I の分散分析表 (Satterthwaite の自由度による F 検定)、または複数の当てはめの尤度比検定による比較 |
 | `ordinal::clmm()` | `clmm` | 累積リンク混合モデルの当てはめ: 変量効果 `(lhs \| group)` つきの累積リンクモデルを、ラプラス近似または Gauss-Hermite 求積で |
 | `lme4::confint.merMod()` | `confintGlmer` | glmer の当てはめの信頼区間 (プロファイル尤度または Wald) |
 | `lme4::confint.merMod()` | `confintLmer` | lmer の当てはめの信頼区間 (プロファイル尤度または Wald) |
 | `lmerTest::contest()` | `lmerContest` | lmer の当てはめの固定効果の対比 L β = rhs の検定 (Satterthwaite の自由度による F 検定または t 検定) |
+| `coxme::coxme()` | `coxme` | 変量効果つきの Cox モデルの当てはめ: 変量切片・相関のある変量傾き・入れ子と交差の項・縮小の項、積分部分尤度のラプラス近似を分散について最大化 (R の疎な近似が既定) |
 | `lme4::glmer()` | `glmer` | Laplace 近似 (nAGQ = 1)、適応的 Gauss-Hermite 求積 (nAGQ = 2〜100) または罰則付き IRLS の固定効果 (nAGQ = 0) による一般化線形混合モデルの当てはめ |
 | `lme4::lmer()` | `lmer` | REML または最尤法による線形混合モデルの当てはめ |
+| `coxme::predict.coxme()` | `coxmePredict` | coxme の当てはめの予測: 使った行の線形予測子 Xβ + Zb (lp、中心化しない) またはその指数 (risk) |
 | `lme4::predict()` | `glmerPredict` | glmer の当てはめの予測 (当てはめの行または新しいデータ、選んだ変量効果の項、リンクまたは応答の尺度、標準誤差つきも可) |
 | `lme4::predict()` | `lmerPredict` | lmer の当てはめの予測 (当てはめの行または新しいデータ、選んだ変量効果の項、標準誤差つきも可) |
 | `lme4::simulate.merMod()` | `simulateGlmer` | glmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |

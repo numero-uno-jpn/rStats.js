@@ -284,6 +284,16 @@
     "en": "The lower and upper confidence limits (NaN where there are none).",
     "ja": "信頼区間の下限と上限です (存在しない場合は NaN)。"
   },
+  "SurvTableDataOptions#summary": {
+    "hash": "7270a4ee7f8c",
+    "en": "Options for {@link survTableData}.",
+    "ja": "{@link survTableData} のオプションです。"
+  },
+  "SurvTableDataOptions.times#summary": {
+    "hash": "96968d048f6f",
+    "en": "The times of the table. Default: R's `pretty()` of 0 and the last time.",
+    "ja": "表の時刻です。既定: 0 と最後の時刻に対する R の `pretty()` です。"
+  },
   "acfPlotData#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -328,6 +338,16 @@
     "hash": "7e7d785bc3e3",
     "en": "Plot data for a coefficient plot of a linear model: each coefficient with its confidence interval ({@link confint}).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `coefficients`: `term`, `estimate`, `lower`, `upper`, `y` (from the top: the number of coefficients down to 1).",
     "ja": "線形モデルの係数プロットのデータです: 各係数とその信頼区間 ({@link confint}) を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `coefficients`: `term`、`estimate`、`lower`、`upper`、`y` (上から係数の数を数え、1 まで)。"
+  },
+  "coxphForestData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxphForestData#summary": {
+    "hash": "6986c4887838",
+    "en": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph}), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.",
+    "ja": "式 ({@link coxph}) で当てはめた Cox モデルのハザード比のフォレストプロットのためのプロットデータです。survminer の `ggforest` と同じです。係数ごとに 1 行で、そのハザード比、信頼限界、p 値があります。因子の場合は、その参照水準の行もあります (ハザード比 1、限界なし)。また、水準ごとの行数 (使った行のうち) もあります。R の関数ではありません。ggforest はこれらの値を描画しますが、返しはしません。\n\nレイヤー `rows`: `term`、`level` (数値の共変量では `\"\"`)、`coef` (係数の名前。参照では `\"\"`)、`n`、`estimate` (ハザード比)、`lower`、`upper`、`pValue`、`reference`。"
   },
   "cumincPlotData#@example": {
     "hash": "f2167be5edf2",
@@ -543,5 +563,15 @@
     "hash": "be70ec441e69",
     "en": "Plot data for Kaplan-Meier (or other) survival curves from {@link survfit} or {@link survfitCoxph}: the steps with\ntheir confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if\nthat is negative) with S = 1, as R's `plot.survfit`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);\n`riskTable` (`x`, `group`, `nRisk`).",
     "ja": "{@link survfit} または {@link survfitCoxph} から Kaplan-Meier (または他の) 生存曲線を描くためのデータです: 信頼帯付きの階段、打ち切りの印、リスク表を返します。各層は時刻 0 (または最初の時刻が負の場合はその時刻) に S = 1 から始まります。R の `plot.survfit` と同様です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `steps` (`x`、`y`、`ymin`、`ymax`、`group`)、`censor` (`x`、`y`、`group`、`n`: 打ち切り数)、`riskTable` (`x`、`group`、`nRisk`)。"
+  },
+  "survTableData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "survTableData#summary": {
+    "hash": "594305ea57fd",
+    "en": "The tables under a survival plot (survminer's risk table, cumulative events and cumulative censored, read off the\nfit as R's `summary(fit, times, extend = TRUE)`): per stratum and time, the number at risk at the time, the events\nand censored in the interval since the time before (`nEvent`, `nCensor`, as summary.survfit's) and their running\ntotals (`cumEvent`, `cumCensor`, survminer's cumulative tables), the share of the stratum's start at risk, and the\nsurvival, its limits and the cumulative hazard at the time.\nNot an R function. survminer draws these tables without returning them.\n\nLayer `rows`: `x` (time), `group`, `nRisk`, `pctRisk` (percent of the stratum's number at the start), `nEvent`,\n`nCensor`, `cumEvent`, `cumCensor`, `surv`, `lower`, `upper`, `cumhaz`.",
+    "ja": "生存曲線の下に並べる表です (survminer のリスク表、累積イベント数、累積打ち切り数)。R の `summary(fit, times, extend = TRUE)` のように、当てはめから読み取ります。層と時刻ごとに、その時刻のリスク集合の人数、前の時刻からの区間のイベント数と打ち切り数 (`nEvent`、`nCensor`。summary.survfit と同じもの)、その累積和 (`cumEvent`、`cumCensor`。survminer の累積表)、層の開始時点でリスクにある人数に対する割合、そしてその時刻の生存率、その限界、累積ハザードです。R の関数ではありません。survminer はこれらの表を描画しますが、返しはしません。\n\nレイヤー `rows`: `x` (時刻)、`group`、`nRisk`、`pctRisk` (層の開始時の人数に対するパーセント)、`nEvent`、`nCensor`、`cumEvent`、`cumCensor`、`surv`、`lower`、`upper`、`cumhaz`。"
   }
 }

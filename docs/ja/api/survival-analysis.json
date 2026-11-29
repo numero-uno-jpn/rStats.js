@@ -264,6 +264,11 @@
     "en": "A contrast per factor (default `\"contr.treatment\"`).",
     "ja": "因子ごとの対比です (既定は `\"contr.treatment\"`)。"
   },
+  "CoxphFormulaOptions.tt#summary": {
+    "hash": "f64da3c26e8c",
+    "en": "The time-transform functions of the formula's tt() terms (R's `tt`): one function, or one per tt() term in their\norder. Each is called once with the covariate's values and the event times at which they are taken (equal-length\narrays, one entry per row at risk at each event time) and returns the transformed values, as R's\n`tt(x, t, ...)` (e.g. `(x, t) => x.map((v, i) => v * Math.log(t[i] + 20))`). The fit is that of the data split at\nevery event time (R's computation; its `n` and `nevent` are those of the original rows, its linear predictors one\nper split row, as R's).",
+    "ja": "式の tt() 項の時間変換関数です (R の `tt`)。1 つの関数、または tt() 項ごとに 1 つの関数を、項の順に指定します。各関数は、共変量の値と、その値を取るイベント時刻 (同じ長さの配列で、各イベント時刻でリスクにある行ごとに 1 つ) を引数に 1 回ずつ呼ばれ、R の `tt(x, t, ...)` と同じく変換後の値を返します (例: `(x, t) => x.map((v, i) => v * Math.log(t[i] + 20))`)。当てはめは、データをすべてのイベント時刻で分割したものに対して行います (R の計算と同じです。その `n` と `nevent` は元の行のもので、線形予測子は分割後の行ごとに 1 つ、R と同じです)。"
+  },
   "CoxphFormulaOptions.weights#summary": {
     "hash": "3536ec3f2514",
     "en": "Case weights: an array parallel to the rows of `data`, or the name of a column.",
@@ -279,6 +284,11 @@
     "en": "The term of each coefficient (1-based).",
     "ja": "各係数の項です (1 から数えます)。"
   },
+  "CoxphFormulaResult.coefDf#summary": {
+    "hash": "ef7c1deae907",
+    "en": "With a frailty term: the degrees of freedom of each fixed coefficient (R's `df`, var2 / var).",
+    "ja": "フレイルティ項があるとき: 各固定係数の自由度です (R の `df`、var2 / var で使われるもの)。"
+  },
   "CoxphFormulaResult.coefNames#summary": {
     "hash": "c5b8bb8188a5",
     "en": "The coefficients' names, such as `\"age\"`, `\"factor(ph.ecog)1\"`, `\"poly(age, 2)1\"`.",
@@ -288,6 +298,11 @@
     "hash": "b0def051d655",
     "en": "The formula.",
     "ja": "式です。"
+  },
+  "CoxphFormulaResult.frailty#summary": {
+    "hash": "36fd8df2df5a",
+    "en": "The frailty term, with a frailty() term in the formula (1.26.0). The fit's other values are then those of the\nfixed coefficients of the penalized fit: `var` the fixed block of the inverse penalized information (R's `var`),\n`var2` the sandwich H⁻¹ I H⁻¹ (R's `var2`, whose roots are the printout's `se2`), `coefDf` the coefficients'\ndegrees of freedom; `loglik` the null and the final (unpenalized) partial likelihood; `logtest` the likelihood\nratio on the total degrees of freedom; the score test, the robust variance and the R² are not computed (NaN).",
+    "ja": "式に frailty() 項があるとき (1.26.0) のフレイルティ項です。当てはめの他の値は、罰則付きの当てはめの固定係数のものになります: `var` は罰則付き情報行列の逆行列の固定部分のブロックです (R の `var`)、`var2` はサンドイッチ H⁻¹ I H⁻¹ です (R の `var2`。その根が出力の `se2` です)、`coefDf` は係数の自由度です。`loglik` は帰無と最終 (罰則なし) の部分尤度、`logtest` は総自由度での尤度比です。スコア検定、ロバスト分散、R² は計算せず、NaN になります。"
   },
   "CoxphFormulaResult.rows#summary": {
     "hash": "a4601f570295",
@@ -303,6 +318,66 @@
     "hash": "4c63abf8a04b",
     "en": "The terms' labels (strata() terms included, as R; cluster() left out).",
     "ja": "項のラベルです (R と同じく strata() の項を含み、cluster() は除きます)。"
+  },
+  "CoxphFormulaResult.var2#summary": {
+    "hash": "e19a6e70eb3b",
+    "en": "With a frailty term: H⁻¹ I H⁻¹ of the fixed coefficients (R's `var2`).",
+    "ja": "フレイルティ項があるとき: 固定係数の H⁻¹ I H⁻¹ です (R の `var2`)。"
+  },
+  "CoxphFrailty#summary": {
+    "hash": "4577de0c89f1",
+    "en": "The frailty part of a coxph fit.",
+    "ja": "coxph の当てはめのフレイルティ部分です。"
+  },
+  "CoxphFrailty.chisq#summary": {
+    "hash": "d8d0c7763534",
+    "en": "The term's Wald test: chi-squared, degrees of freedom (`df`), upper tail (R's printout).",
+    "ja": "項の Wald 検定です: カイ二乗、自由度 (`df`)、上側の裾です (R の出力と同じ)。"
+  },
+  "CoxphFrailty.df#summary": {
+    "hash": "d5ecddcbecd6",
+    "en": "The term's degrees of freedom.",
+    "ja": "項の自由度です。"
+  },
+  "CoxphFrailty.frail#summary": {
+    "hash": "4ed700b8d590",
+    "en": "The random coefficients (log frailties), one per level (R's `frail`).",
+    "ja": "変量係数 (対数フレイルティ) で、水準ごとに 1 つです (R の `frail`)。"
+  },
+  "CoxphFrailty.iLoglik#summary": {
+    "hash": "c5ce6c81ab49",
+    "en": "The gamma frailty's marginal log likelihood (R's \"I-likelihood\"); NaN for the gaussian frailty.",
+    "ja": "ガンマフレイルティの周辺対数尤度です (R の \"I-likelihood\")。ガウスフレイルティでは NaN です。"
+  },
+  "CoxphFrailty.iter#summary": {
+    "hash": "88d6c2153165",
+    "en": "Outer iterations (the values of θ tried) and the inner Newton-Raphson iterations in all (R's `iter`).",
+    "ja": "外側の反復回数 (試した θ の値) と、内側の Newton-Raphson 法の反復の合計です (R の `iter`)。"
+  },
+  "CoxphFrailty.levels#summary": {
+    "hash": "9d112750b6a9",
+    "en": "The levels of the grouping.",
+    "ja": "グループ化の水準です。"
+  },
+  "CoxphFrailty.penalty#summary": {
+    "hash": "6120c95ca05a",
+    "en": "The penalty at the solution (R's `penalty[2]`: b'b/(2θ) + (q/2) log(2πθ) gaussian, Σ (e^b − b − 1)/θ gamma).",
+    "ja": "解における罰則です (R の `penalty[2]`。ガウスでは b'b/(2θ) + (q/2) log(2πθ)、ガンマでは Σ (e^b − b − 1)/θ)。"
+  },
+  "CoxphFrailty.sparse#summary": {
+    "hash": "d38c782e3d3d",
+    "en": "Whether the sparse computation was used.",
+    "ja": "疎な計算を使ったかどうかです。"
+  },
+  "CoxphFrailty.term#summary": {
+    "hash": "85f4f2bbe517",
+    "en": "The term's label, such as `\"frailty(litter)\"`.",
+    "ja": "項のラベルです (例: `\"frailty(litter)\"`)。"
+  },
+  "CoxphFrailty.theta#summary": {
+    "hash": "a986ed70d677",
+    "en": "The variance of the random effect.",
+    "ja": "変量効果の分散です。"
   },
   "CoxphOptions#summary": {
     "hash": "43507f45c638",
@@ -943,6 +1018,46 @@
     "hash": "76484e76a389",
     "en": "The censoring weights.",
     "ja": "打ち切りの重みです。"
+  },
+  "SurvSplitOptions#summary": {
+    "hash": "c59e61cea6e3",
+    "en": "Options of {@link survSplit}.",
+    "ja": "{@link survSplit} のオプションです。"
+  },
+  "SurvSplitOptions.cut#summary": {
+    "hash": "35f325ee503d",
+    "en": "The times to cut at (finite numbers).",
+    "ja": "分割する時刻です (有限の数)。"
+  },
+  "SurvSplitOptions.end#summary": {
+    "hash": "cb04648ab749",
+    "en": "The name of the stop variable when the response's time is not a plain variable. Default `\"tstop\"`.",
+    "ja": "応答の時刻が単純な変数でないときの、終了変数の名前です。既定は `\"tstop\"` です。"
+  },
+  "SurvSplitOptions.episode#summary": {
+    "hash": "7e1361a569c0",
+    "en": "The name of a new episode variable: 1 before the first cut point, 2 between the first and the second, ...",
+    "ja": "新しいエピソード変数の名前です: 1 は最初の区切り点より前、2 は最初と 2 番目の区切り点の間、... です。"
+  },
+  "SurvSplitOptions.event#summary": {
+    "hash": "3ff56d11def9",
+    "en": "The name of the event variable when the response's event is not a plain variable. Default `\"event\"`.",
+    "ja": "応答のイベントが単純な変数でないときの、イベント変数の名前です。既定は `\"event\"` です。"
+  },
+  "SurvSplitOptions.id#summary": {
+    "hash": "304d65975754",
+    "en": "The name of an id variable: kept if the data have it, else created (1, 2, ... by row).",
+    "ja": "ID 列の名前です。データにあればそのまま残し、なければ作成します (行の順に 1、2、...)。"
+  },
+  "SurvSplitOptions.start#summary": {
+    "hash": "07146ef355d5",
+    "en": "The name of the start variable for `Surv(time, status)` data (created). Default `\"tstart\"`.",
+    "ja": "`Surv(time, status)` のデータの開始変数の名前です (作成されます)。既定は `\"tstart\"` です。"
+  },
+  "SurvSplitOptions.zero#summary": {
+    "hash": "934d0224e3af",
+    "en": "The start of the first interval of `Surv(time, status)` data. Default 0.",
+    "ja": "`Surv(time, status)` のデータの最初の区間の開始時刻です。既定は 0 です。"
   },
   "SurvdiffOptions#summary": {
     "hash": "c7e02f5eeeb1",
@@ -2104,10 +2219,80 @@
     "en": "The weights of a {@link timeROC} fit, subjects in the order of the sorted times.",
     "ja": "{@link timeROC} の当てはめの重みです。対象者は整列した時間の順に並びます。"
   },
+  "TimeTransform#summary": {
+    "hash": "00a618f2caf9",
+    "en": "A time-transform function of {@link CoxphFormulaOptions}: the transformed covariate at the given times.",
+    "ja": "{@link CoxphFormulaOptions} の時間変換関数です: 与えられた時刻での変換後の共変量を返します。"
+  },
   "TimepointsResult#summary": {
     "hash": "7fb95860db1f",
     "en": "Result of {@link timepoints}.",
     "ja": "{@link timepoints} の結果です。"
+  },
+  "TmergeOperation#summary": {
+    "hash": "1ccebbf5f21a",
+    "en": "An operation of {@link tmerge}: a time-dependent covariate (`\"tdc\"`: the value from its time on; without `value`\nan indicator 0 before and 1 from the first time), a cumulative count or sum (`\"cumtdc\"`), an event (`\"event\"`:\n`value` or 1 on the interval ending at its time) or a cumulative event count (`\"cumevent\"`).",
+    "ja": "{@link tmerge} の操作です: 時間依存の共変量 (`\"tdc\"`: その時刻からの値。`value` がなければ、最初の時刻より前は 0、そこから 1 の指示変数)、累積の度数または和 (`\"cumtdc\"`)、イベント (`\"event\"`: `value` または、その時刻で終わる区間の 1)、または累積イベント数 (`\"cumevent\"`) です。"
+  },
+  "TmergeOperation.init#summary": {
+    "hash": "3d8518158b10",
+    "en": "tdc's value before the first time (R's `init`; default the option `tdcstart`, else NaN).",
+    "ja": "tdc の最初の時刻より前の値です (R の `init`。既定はオプション `tdcstart`、なければ NaN です)。"
+  },
+  "TmergeOperation.time#summary": {
+    "hash": "f468cd0e8b26",
+    "en": "The column of `data2` with the times.",
+    "ja": "時刻を入れた `data2` の列です。"
+  },
+  "TmergeOperation.value#summary": {
+    "hash": "56f5db07707d",
+    "en": "The column of `data2` with the values (optional).",
+    "ja": "値を入れた `data2` の列です (省略可)。"
+  },
+  "TmergeOptions#summary": {
+    "hash": "991aa396732c",
+    "en": "Options of {@link tmerge}.",
+    "ja": "{@link tmerge} のオプションです。"
+  },
+  "TmergeOptions.delay#summary": {
+    "hash": "53c9eb4df6c2",
+    "en": "A tdc's change is delayed by this much (not one at or before the subject's start). Default 0.",
+    "ja": "tdc の変化をこの分だけ遅らせます (被験者の開始時刻以前の変化は遅らせません)。既定は 0 です。"
+  },
+  "TmergeOptions.id#summary": {
+    "hash": "8cc7ede1f519",
+    "en": "The subject identifier: a column name, in both data sets.",
+    "ja": "被験者の ID です: 両方のデータセットにある列の名前です。"
+  },
+  "TmergeOptions.idname#summary": {
+    "hash": "17bdbb8dca5b",
+    "en": "First call: the names of the created id, start and stop columns (R's options idname, tstartname, tstopname).",
+    "ja": "最初の呼び出し時: 作成される ID 列、開始列、終了列の名前です (R のオプション idname、tstartname、tstopname)。"
+  },
+  "TmergeOptions.naRm#summary": {
+    "hash": "3dff10d62848",
+    "en": "Whether a missing tdc value is dropped (the last value carried forward). Default true.",
+    "ja": "tdc の欠測値を除くかどうかです (直前の値を持ち越します)。既定は true です。"
+  },
+  "TmergeOptions.ops#summary": {
+    "hash": "0338e51bc28f",
+    "en": "The operations, by the name of the new variable.",
+    "ja": "操作です。新しい変数の名前で指定します。"
+  },
+  "TmergeOptions.tdcstart#summary": {
+    "hash": "fc1f756b82b7",
+    "en": "tdc's value before the first time (default NaN).",
+    "ja": "tdc の最初の時刻より前の値です (既定は NaN です)。"
+  },
+  "TmergeOptions.tstart#summary": {
+    "hash": "247c3626abfa",
+    "en": "First call: the column of `data1` with each subject's start (default 0).",
+    "ja": "最初の呼び出し時: 被験者ごとの開始時刻を入れた `data1` の列です (既定は 0)。"
+  },
+  "TmergeOptions.tstop#summary": {
+    "hash": "c28c7dd493ad",
+    "en": "First call: the column of `data1` with each subject's stop (default the subject's last event time).",
+    "ja": "最初の呼び出し時: 被験者ごとの終了時刻を入れた `data1` の列です (既定は被験者の最後のイベント時刻)。"
   },
   "clogit#@example": {
     "hash": "f2167be5edf2",
@@ -2353,6 +2538,31 @@
     "hash": "9700dc2c07ad",
     "en": "Time-dependent sensitivity, specificity and predictive values of the rule \"marker > cutpoint\", with the weights of\n{@link timeROC}: PPV = TP F / (TP F + FP S) and NPV = (1 − FP) S / ((1 − FP) S + (1 − TP) F) (F the cumulative\nincidence, S its complement); with competing risks PPV and NPV_2 with definition (ii) and NPV_1 = (1 − FP_1) S_1 /\n((1 − FP_2) S_2 + (1 − TP) F). With `iid` (marginal weights), the iid representations and standard errors of Se,\nSp (both definitions), PPV and the NPVs.\n\nDifferences from R: as {@link timeROC}; Sp2's denominator is the weighted mass of the definition (ii) controls (R's\n1 − F, the same unless events fall at t).\n\nEquivalent to `timeROC::SeSpPPVNPV()` in R.",
     "ja": "規則「マーカー > cutpoint」の時間依存の感度、特異度、的中率を、{@link timeROC} の重みで求めます。PPV = TP F / (TP F + FP S)、NPV = (1 − FP) S / ((1 − FP) S + (1 − TP) F) です (F は累積発生率、S はその補数)。競合リスクがある場合、PPV と NPV_2 は定義 (ii) によるもので、NPV_1 = (1 − FP_1) S_1 / ((1 − FP_2) S_2 + (1 − TP) F) です。`iid` を指定すると (周辺の重みのみ)、Se、Sp (両方の定義)、PPV、NPV の iid 表現と標準誤差を返します。\n\nR との違い: {@link timeROC} と同じです。また Sp2 の分母は定義 (ii) の対照の重み付きの質量です (R は 1 − F。t に事象がなければ同じです)。\n\nR の `timeROC::SeSpPPVNPV()` と同等です。"
+  },
+  "survSplit#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "survSplit#@param data": {
+    "hash": "804617eb5ffd",
+    "en": "The data frame: an object of columns.",
+    "ja": "データフレームです (列のオブジェクト)。"
+  },
+  "survSplit#@param formula": {
+    "hash": "988224402d4e",
+    "en": "Such as `\"Surv(time, status) ~ .\"`.",
+    "ja": "`\"Surv(time, status) ~ .\"` のような式です。"
+  },
+  "survSplit#@param options": {
+    "hash": "140d64284b2b",
+    "en": "See {@link SurvSplitOptions}.",
+    "ja": "{@link SurvSplitOptions} を参照してください。"
+  },
+  "survSplit#summary": {
+    "hash": "f6d58b228126",
+    "en": "Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval\n(start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),\nthe other variables are copied. The formula's left side is `Surv(time, status)` (the start variable `start` is\ncreated, starting at `zero`) or `Surv(start, stop, status)`; its right side names the variables kept (`.` for all).\nRows with a missing time or status are copied unchanged (their episode is NaN: R gives an unrelated number).\nThe columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event\nvariables when not among them, then the episode. No cut points: the data with the start variable (R fails).",
+    "ja": "生存データの各行を、与えられた時刻で分割します。R の `survival::survSplit()` と同等です。各区間 (start, stop] は、その内側 (両端を除く) にある区切り点で切られます。イベントは最後の断片に残し (他の断片では 0)、他の変数はコピーされます。式の左辺は `Surv(time, status)` (開始変数 `start` を作成し、`zero` から始めます) または `Surv(start, stop, status)` で、右辺は残す変数の名前です (すべてなら `.`)。時刻またはステータスが欠測の行は、変更せずにコピーされます (そのエピソードは NaN です。R は無関係な数値を返します)。列は、右辺の変数 (`.` ならデータのすべて)、作成された場合は ID、まだ含まれていない場合は開始、終了、イベントの変数、そして最後にエピソードの順です。区切り点がない場合は、開始変数を加えたデータを返します (R はエラーになります)。"
   },
   "survdiff#@example": {
     "hash": "f2167be5edf2",
@@ -2703,5 +2913,40 @@
     "hash": "8272312693ca",
     "en": "Evaluate cumulative-incidence curves at requested times. Equivalent to `cmprsk::timepoints()` in R.\nAt a requested time the last corner at or before it is used; values before zero or after a\ngroup's final follow-up are NaN.",
     "ja": "指定した時刻における累積発生率曲線の値を求めます。R の `cmprsk::timepoints()` と同等です。\n指定時刻では、その時刻以前の最後の折れ点の値を使います。0 より前、または群の最終追跡時刻より後の値は NaN です。"
+  },
+  "tmerge#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "tmerge#@param data1": {
+    "hash": "bbd0449092a7",
+    "en": "The base data (first call), or the result of an earlier call.",
+    "ja": "基のデータ (最初の呼び出し)、または以前の呼び出しの結果です。"
+  },
+  "tmerge#@param data2": {
+    "hash": "74cc9baf12ef",
+    "en": "The data with the times and values of the operations.",
+    "ja": "操作の時刻と値を入れたデータです。"
+  },
+  "tmerge#@param options": {
+    "hash": "614b602e2737",
+    "en": "See {@link TmergeOptions}.",
+    "ja": "{@link TmergeOptions} を参照してください。"
+  },
+  "tmerge#summary": {
+    "hash": "1f888c0148e3",
+    "en": "Build (tstart, tstop] data with time-dependent covariates and events. Equivalent to R's `survival::tmerge()`. The\nfirst call makes one interval per subject of `data1` (its `tstart`, default 0, to its `tstop`, default the\nsubject's last event time); later calls on a result add variables from `data2`: a time strictly inside an interval\nsplits it; a tdc applies from its time on (one at or before a subject's start from the start; at a subject's last\nstop it changes nothing); events mark the interval ending at their time (those beyond a subject's range are\ndropped). Tied times: the last value for tdc and event, the sum for cumtdc and cumevent. The counts of the match\ntypes are in {@link tmergeCounts}.",
+    "ja": "時間依存の共変量とイベントを持つ (tstart, tstop] のデータを作ります。R の `survival::tmerge()` と同等です。最初の呼び出しは、`data1` の被験者ごとに 1 つの区間を作ります (開始は `tstart` (既定は 0)、終了は `tstop` (既定は被験者の最後のイベント時刻))。結果に対する後の呼び出しは、`data2` から変数を加えます。時刻が区間の内側 (両端を除く) にあれば、その区間を分割します。tdc は、その時刻から適用されます (被験者の開始時刻以前のものは開始時点から適用されます。被験者の最後の終了時刻にあるものは何も変えません)。イベントは、その時刻で終わる区間に印を付けます (被験者の範囲の外にあるものは除外されます)。同じ時刻の場合、tdc とイベントは最後の値、cumtdc と cumevent は和を使います。マッチの種類ごとの度数は {@link tmergeCounts} にあります。"
+  },
+  "tmergeCounts#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "tmergeCounts#summary": {
+    "hash": "66839b92789f",
+    "en": "The counts of the match types of each operation of the calls that made a {@link tmerge} result (R's\n`attr(x, \"tcount\")`, kept here apart from the data frame): early, late, gap, within, boundary, leading, trailing,\ntied, missid. Not an R function.",
+    "ja": "{@link tmerge} の結果を作った呼び出しの、各操作のマッチの種類ごとの度数です (R の `attr(x, \"tcount\")` に当たります。ここではデータフレームとは別に保持します): early、late、gap、within、boundary、leading、trailing、tied、missid。R の関数ではありません。"
   }
 }
