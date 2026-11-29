@@ -1,0 +1,441 @@
+// The numerical core of the cumulative link models (1.25.0): the five links, the structured thresholds, the
+// probability of a category and its derivatives, the negative log-likelihood of clm with its exact gradient and
+// Hessian, and the regularised Newton-Raphson iteration with step halving. Shared by clm and clmm.
+//
+// Written for rStats.js (no ported code) from R. H. B. Christensen, "Cumulative Link Models for Ordinal Regression
+// with the R Package ordinal" (the vignette clm_article: the model, the Jacobians of the threshold structures, the
+// algorithm of its appendix A), McCullagh (1980), Agresti (2010), and experiments/ordinal125-log.md.
+
+import { pnorm, qnorm } from "../distributions/normal.js";
+import { qlogis } from "../distributions/logistic.js";
+import { qcauchy } from "../distributions/cauchy.js";
+import { chol, chol2inv } from "../linalg/chol.js";
+import { eigen } from "../linalg/eigen.js";
+
+/**
+ * The link of a cumulative link model: the inverse of the cumulative distribution of the latent variable (logistic,
+ * normal, Gumbel min, Gumbel max, Cauchy)
+ *
+ * @category Regression
+ */
+export type ClmLink = "logit" | "probit" | "cloglog" | "loglog" | "cauchit";
+
+/**
+ * The structure of the thresholds of a cumulative link model
+ *
+ * @category Regression
+ */
+export type ClmThreshold = "flexible" | "symmetric" | "symmetric2" | "equidistant";
+
+export const CLM_LINKS: readonly ClmLink[] = ["logit", "probit", "cloglog", "loglog", "cauchit"];
+export const CLM_THRESHOLDS: readonly ClmThreshold[] = ["flexible", "symmetric", "symmetric2", "equidistant"];
+
+const LN2 = Math.LN2;
+const HALF_LOG_2PI = 0.5 * Math.log(2 * Math.PI);
+
+const softplus = (x: number): number => (x > 0 ? x + Math.log1p(Math.exp(-x)) : Math.log1p(Math.exp(x)));
+
+/** log(1 − e^x) for x ≤ 0 */
+export function log1mexp(x: number): number {
+  if (x > 0) return NaN;
+  if (x === 0) return -Infinity;
+  return x < -LN2 ? Math.log1p(-Math.exp(x)) : Math.log(-Math.expm1(x));
+}
+
+/** log F(t) (or log(1 − F(t)) with upper), stable in both tails */
+export function linkLogCdf(t: number, link: ClmLink, upper = false): number {
+  if (Number.isNaN(t)) return NaN;
+  if (t === Infinity) return upper ? -Infinity : 0;
+  if (t === -Infinity) return upper ? 0 : -Infinity;
+  switch (link) {
+    case "logit":
+      return upper ? -softplus(t) : -softplus(-t);
+    case "probit":
+      return pnorm(t, { lowerTail: !upper, logP: true }) as number;
+    case "cauchit": {
+      // F(t) = 1/2 + atan(t)/π; the smaller tail is atan(1/|t|)/π
+      const s = upper ? -t : t;
+      if (s === 0) return -LN2;
+      if (s > 0) return Math.log1p(-Math.atan(1 / s) / Math.PI);
+      return Math.log(Math.atan(-1 / s)) - Math.log(Math.PI);
+    }
+    case "cloglog":
+      // F(t) = 1 − exp(−e^t)
+      return upper ? -Math.exp(t) : log1mexp(-Math.exp(t));
+    case "loglog":
+      // F(t) = exp(−e^−t)
+      return upper ? log1mexp(-Math.exp(-t)) : -Math.exp(-t);
+  }
+}
+
+/** F(t) */
+export function linkCdf(t: number, link: ClmLink, upper = false): number {
+  return Math.exp(linkLogCdf(t, link, upper));
+}
+
+/** log f(t), the density of the latent distribution */
+export function linkLogDensity(t: number, link: ClmLink): number {
+  if (!Number.isFinite(t)) return Number.isNaN(t) ? NaN : -Infinity;
+  switch (link) {
+    case "logit":
+      return -softplus(-t) - softplus(t);
+    case "probit":
+      return -0.5 * t * t - HALF_LOG_2PI;
+    case "cauchit": {
+      const a = Math.abs(t);
+      // (1 + t² overflows from |t| = 1.3e154: log(t²(1 + 1/t²)))
+      return -Math.log(Math.PI) - (a > 1e150 ? 2 * Math.log(a) : Math.log1p(t * t));
+    }
+    case "cloglog":
+      return t - Math.exp(t);
+    case "loglog":
+      return -t - Math.exp(-t);
+  }
+}
+
+/** f'(t)/f(t) */
+export function linkDlogDensity(t: number, link: ClmLink): number {
+  switch (link) {
+    case "logit":
+      return -Math.tanh(t / 2);
+    case "probit":
+      return -t;
+    case "cauchit": {
+      const a = Math.abs(t);
+      return a > 1e150 ? -2 / t : (-2 * t) / (1 + t * t);
+    }
+    case "cloglog":
+      return 1 - Math.exp(t);
+    case "loglog":
+      return Math.exp(-t) - 1;
+  }
+}
+
+/** F⁻¹(p) */
+export function linkQuantile(p: number, link: ClmLink): number {
+  switch (link) {
+    case "logit":
+      return qlogis(p) as number;
+    case "probit":
+      return qnorm(p) as number;
+    case "cauchit":
+      return qcauchy(p) as number;
+    case "cloglog":
+      return Math.log(-Math.log1p(-p));
+    case "loglog":
+      return -Math.log(-Math.log(p));
+  }
+}
+
+/** log(F(u) − F(l)) for l < u, from the tail where it is accurate; −Infinity when l ≥ u */
+export function logCategoryProbability(u: number, l: number, link: ClmLink): number {
+  if (!(u > l)) return -Infinity;
+  if (u === Infinity) return linkLogCdf(l, link, true);
+  if (l === -Infinity) return linkLogCdf(u, link);
+  const lFl = linkLogCdf(l, link);
+  if (lFl > -LN2) {
+    // both above the median: the upper tails S(l) − S(u)
+    const sL = linkLogCdf(l, link, true), sU = linkLogCdf(u, link, true);
+    return sL + log1mexp(sU - sL);
+  }
+  const lFu = linkLogCdf(u, link);
+  return lFu + log1mexp(lFl - lFu);
+}
+
+/**
+ * The terms of the derivatives of log P, P = F(η_u) − F(η_l): r = f(η)/P and g = f'(η)/P at both ends (0 at an
+ * infinite end), so that ∂ log P/∂η_u = r_u, ∂/∂η_l = −r_l, ∂²/∂η_u² = g_u − r_u², ∂²/∂η_l² = −g_l − r_l²,
+ * ∂²/∂η_u∂η_l = r_u r_l. Undefined when P is 0 (η_u ≤ η_l).
+ */
+export interface CategoryTerms {
+  logP: number;
+  ru: number;
+  rl: number;
+  gu: number;
+  gl: number;
+}
+
+export function categoryTerms(u: number, l: number, link: ClmLink): CategoryTerms | undefined {
+  const logP = logCategoryProbability(u, l, link);
+  if (!(logP > -Infinity) || Number.isNaN(logP)) return undefined;
+  let ru = 0, gu = 0, rl = 0, gl = 0;
+  if (u < Infinity) {
+    ru = Math.exp(linkLogDensity(u, link) - logP);
+    gu = ru * linkDlogDensity(u, link);
+  }
+  if (l > -Infinity) {
+    rl = Math.exp(linkLogDensity(l, link) - logP);
+    gl = rl * linkDlogDensity(l, link);
+  }
+  return { logP, ru, rl, gu, gl };
+}
+
+/** The probabilities of the categories at a vector of thresholds (rows of Θ), from the log scale */
+export function categoryProbabilities(thresholds: readonly number[], location: number, sigma: number, link: ClmLink): number[] {
+  const m = thresholds.length;
+  const out = new Array<number>(m + 1);
+  for (let j = 0; j <= m; j++) {
+    const u = j === m ? Infinity : (thresholds[j]! - location) / sigma;
+    const l = j === 0 ? -Infinity : (thresholds[j - 1]! - location) / sigma;
+    const lp = logCategoryProbability(u, l, link);
+    // (thresholds out of order give a negative "probability", as R's predict does)
+    out[j] = u > l ? Math.exp(lp) : u === l ? 0 : -Math.exp(logCategoryProbability(l, u, link));
+  }
+  return out;
+}
+
+/**
+ * The Jacobian of a threshold structure for m thresholds (rows thresholds, columns parameters: ordinal's tJac) and the
+ * names of the parameters (experiments/ordinal125-log.md, 1.2 and 2.5)
+ */
+export function thresholdStructure(m: number, threshold: ClmThreshold, flexibleNames: readonly string[]): { tJac: number[][]; names: string[] } {
+  const zeros = (a: number): number[][] => Array.from({ length: m }, () => new Array<number>(a).fill(0));
+  if (threshold === "flexible") {
+    const tJac = zeros(m);
+    for (let j = 0; j < m; j++) tJac[j]![j] = 1;
+    return { tJac, names: flexibleNames.slice() };
+  }
+  if (m < 2) {
+    const what = threshold === "equidistant" ? "equidistant" : "symmetric";
+    throw new RangeError(`${what} thresholds are only meaningful for responses with 3 or more levels`);
+  }
+  if (threshold === "equidistant") {
+    const tJac = zeros(2);
+    for (let j = 0; j < m; j++) { tJac[j]![0] = 1; tJac[j]![1] = j; }
+    return { tJac, names: ["threshold.1", "spacing"] };
+  }
+  if (threshold === "symmetric") {
+    if (m % 2 === 1) {
+      // θ_mid = c, θ_mid±k = c ± s_k
+      const h = (m - 1) / 2, mid = h;
+      const tJac = zeros(1 + h);
+      for (let j = 0; j < m; j++) tJac[j]![0] = 1;
+      for (let k = 1; k <= h; k++) { tJac[mid - k]![k] = -1; tJac[mid + k]![k] = 1; }
+      return { tJac, names: ["central", ...Array.from({ length: h }, (_, k) => `spacing.${k + 1}`)] };
+    }
+    // θ_{m/2} = c1, θ_{m/2+1} = c2, θ_{m/2−k} = c1 − s_k, θ_{m/2+1+k} = c2 + s_k (1-based)
+    const h = m / 2 - 1, lo = m / 2 - 1, hi = m / 2;
+    const tJac = zeros(2 + h);
+    for (let j = 0; j <= lo; j++) tJac[j]![0] = 1;
+    for (let j = hi; j < m; j++) tJac[j]![1] = 1;
+    for (let k = 1; k <= h; k++) { tJac[lo - k]![1 + k] = -1; tJac[hi + k]![1 + k] = 1; }
+    return { tJac, names: ["central.1", "central.2", ...Array.from({ length: h }, (_, k) => `spacing.${k + 1}`)] };
+  }
+  // symmetric2: the thresholds symmetric around 0
+  if (m % 2 === 1) {
+    const h = (m - 1) / 2, mid = h;
+    const tJac = zeros(h);
+    for (let k = 1; k <= h; k++) { tJac[mid - k]![k - 1] = -1; tJac[mid + k]![k - 1] = 1; }
+    return { tJac, names: Array.from({ length: h }, (_, k) => `spacing.${k + 1}`) };
+  }
+  const h = m / 2, lo = m / 2 - 1, hi = m / 2;
+  const tJac = zeros(h);
+  for (let k = 1; k <= h; k++) { tJac[lo + 1 - k]![k - 1] = -1; tJac[hi - 1 + k]![k - 1] = 1; }
+  return { tJac, names: Array.from({ length: h }, (_, k) => `spacing.${k + 1}`) };
+}
+
+/**
+ * A vector v with tJac v = 1 (a common shift of every threshold), if the structure has one (all but symmetric2):
+ * the shift of the location that centring a covariate needs
+ */
+export function commonShift(tJac: readonly (readonly number[])[]): number[] | undefined {
+  const a = tJac[0]?.length ?? 0;
+  // the structures' first column is 1 for every threshold (flexible: the identity, so v = 1)
+  if (a === tJac.length && tJac.every((row, j) => row.every((v, k) => v === (j === k ? 1 : 0)))) return new Array<number>(a).fill(1);
+  if (tJac.every((row) => row[0] === 1)) return Array.from({ length: a }, (_, k) => (k === 0 ? 1 : 0));
+  // symmetric with an even number: central.1 and central.2 both 1
+  if (a >= 2 && tJac.every((row) => row[0]! + row[1]! === 1)) return Array.from({ length: a }, (_, k) => (k < 2 ? 1 : 0));
+  return undefined;
+}
+
+/** The data of a cumulative link model in the coordinates of the fit (columns scaled, weights normalised) */
+export interface ClmProblem {
+  link: ClmLink;
+  /** The category (0-based) of each row */
+  y: readonly number[];
+  /** Number of categories */
+  J: number;
+  /** The threshold structure (J − 1 rows) */
+  tJac: readonly (readonly number[])[];
+  /** The nominal model matrix (its intercept first; one column [1] without nominal effects) */
+  N: readonly (readonly number[])[];
+  /** The location model matrix, without an intercept */
+  X: readonly (readonly number[])[];
+  /** The scale model matrix, without an intercept */
+  S: readonly (readonly number[])[];
+  offset: readonly number[];
+  scaleOffset: readonly number[];
+  weights: readonly number[];
+}
+
+export interface ClmEvaluation {
+  /** The negative log-likelihood (Infinity where a probability is 0) */
+  value: number;
+  gradient: number[];
+  hessian: number[][];
+}
+
+/** The number of parameters: alpha (one set per nominal column), beta, zeta */
+export const clmSizes = (p: ClmProblem): { nA: number; a: number; nN: number; pX: number; pS: number; total: number } => {
+  const a = p.tJac[0]?.length ?? 0, nN = p.N[0]?.length ?? 1, pX = p.X[0]?.length ?? 0, pS = p.S[0]?.length ?? 0;
+  return { nA: a * nN, a, nN, pX, pS, total: a * nN + pX + pS };
+};
+
+/**
+ * The negative log-likelihood −Σ w log P_i of a cumulative link model and (with derivatives) its exact gradient and
+ * Hessian in the parameters (alpha, beta, zeta): η = (θ_i − x_iβ − o_i) / exp(z_iζ + o_si), θ_ij = Σ_c N_ic (Jα_c)_j
+ */
+export function clmEvaluate(p: ClmProblem, psi: readonly number[], derivatives = true): ClmEvaluation {
+  const { nA, a, nN, pX, pS, total } = clmSizes(p);
+  const m = p.J - 1;
+  const g = derivatives ? new Array<number>(total).fill(0) : [];
+  const H = derivatives ? Array.from({ length: total }, () => new Array<number>(total).fill(0)) : [];
+  let value = 0;
+  const dU = new Array<number>(total), dL = new Array<number>(total);
+  for (let i = 0; i < p.y.length; i++) {
+    const w = p.weights[i]!;
+    if (w === 0) continue;
+    const k = p.y[i]!;
+    const Ni = p.N[i]!, Xi = p.X[i]!, Si = p.S[i]!;
+    let lin = p.offset[i]!;
+    for (let r = 0; r < pX; r++) lin += Xi[r]! * psi[nA + r]!;
+    let ls = p.scaleOffset[i]!;
+    for (let t = 0; t < pS; t++) ls += Si[t]! * psi[nA + pX + t]!;
+    const sigma = Math.exp(ls);
+    const theta = (j: number): number => {
+      let s = 0;
+      const row = p.tJac[j]!;
+      for (let c = 0; c < nN; c++) {
+        const nc = Ni[c]!;
+        if (nc === 0) continue;
+        for (let q = 0; q < a; q++) s += nc * row[q]! * psi[c * a + q]!;
+      }
+      return s;
+    };
+    const u = k === m ? Infinity : (theta(k) - lin) / sigma;
+    const l = k === 0 ? -Infinity : (theta(k - 1) - lin) / sigma;
+    const ct = categoryTerms(u, l, p.link);
+    if (ct === undefined) return { value: Infinity, gradient: g, hessian: H };
+    value -= w * ct.logP;
+    if (!derivatives) continue;
+    // dη/dψ at both ends (0 at an infinite end)
+    const fill = (d: number[], j: number, eta: number, present: boolean): void => {
+      if (!present) { d.fill(0); return; }
+      const row = p.tJac[j]!;
+      for (let c = 0; c < nN; c++) for (let q = 0; q < a; q++) d[c * a + q] = (Ni[c]! * row[q]!) / sigma;
+      for (let r = 0; r < pX; r++) d[nA + r] = -Xi[r]! / sigma;
+      for (let t = 0; t < pS; t++) d[nA + pX + t] = -eta * Si[t]!;
+    };
+    fill(dU, k, u, k < m);
+    fill(dL, k - 1, l, k > 0);
+    const Auu = ct.gu - ct.ru * ct.ru, All = -ct.gl - ct.rl * ct.rl, Aul = ct.ru * ct.rl;
+    for (let s = 0; s < total; s++) {
+      g[s] = g[s]! - w * (ct.ru * dU[s]! - ct.rl * dL[s]!);
+      const us = dU[s]!, ls2 = dL[s]!;
+      const Hs = H[s]!;
+      for (let t = 0; t <= s; t++) {
+        const ut = dU[t]!, lt = dL[t]!;
+        Hs[t] = Hs[t]! - w * (Auu * us * ut + All * ls2 * lt + Aul * (us * lt + ls2 * ut));
+      }
+    }
+    if (pS > 0) {
+      // the second derivatives of η: [linear, ζ_t] = −(∂η/∂linear) z_t, [ζ_s, ζ_t] = η z_s z_t
+      const add = (d: number[], eta: number, coef: number): void => {
+        if (coef === 0) return;
+        for (let t = 0; t < pS; t++) {
+          const zt = Si[t]!;
+          const it = nA + pX + t;
+          for (let s = 0; s < nA + pX; s++) H[it]![s] = H[it]![s]! - w * coef * (-d[s]! * zt);
+          for (let v = 0; v <= t; v++) H[it]![nA + pX + v] = H[it]![nA + pX + v]! - w * coef * eta * zt * Si[v]!;
+        }
+      };
+      if (k < m) add(dU, u, ct.ru);
+      if (k > 0) add(dL, l, -ct.rl);
+    }
+  }
+  if (derivatives) for (let s = 0; s < total; s++) for (let t = 0; t < s; t++) H[t]![s] = H[s]![t]!;
+  return { value, gradient: g, hessian: H };
+}
+
+const maxAbs = (v: readonly number[]): number => v.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
+
+/** Solve H x = b by Cholesky, or undefined when H is not positive definite */
+export function cholSolve(H: readonly (readonly number[])[], b: readonly number[]): number[] | undefined {
+  try {
+    const inv = chol2inv(chol(H as number[][]));
+    return inv.map((row) => row.reduce((s, v, j) => s + v * b[j]!, 0));
+  } catch {
+    return undefined;
+  }
+}
+
+/** The extreme eigenvalues of a symmetric matrix */
+export function eigenRange(H: readonly (readonly number[])[]): { min: number; max: number } {
+  if (H.length === 0) return { min: NaN, max: NaN };
+  if (H.some((row) => row.some((v) => !Number.isFinite(v)))) return { min: NaN, max: NaN };
+  const values = eigen(H as number[][], { symmetric: true, onlyValues: true }).values;
+  return { min: Math.min(...values), max: Math.max(...values) };
+}
+
+export interface NewtonResult {
+  psi: number[];
+  evaluation: ClmEvaluation;
+  /** Newton iterations and step halvings */
+  niter: [number, number];
+  /** 0 converged; 1 iteration limit; 2 no step decreased the objective */
+  status: number;
+}
+
+/**
+ * Newton-Raphson with step halving and the regularisation H + (1 + |min eigenvalue|) I when H is not positive definite
+ * (ordinal's algorithm, vignette appendix A), iterated to the optimum: until the Newton step is below 1e−10 relative to
+ * the parameters (two in a row), not ordinal's stopping at |g| < 1e−6. Parameters in `fixed` stay at their values.
+ */
+export function newtonFit(
+  evaluate: (psi: readonly number[]) => ClmEvaluation,
+  start: readonly number[],
+  options: { maxIter?: number; fixed?: readonly boolean[] } = {},
+): NewtonResult {
+  const maxIter = options.maxIter ?? 200;
+  const free = start.map((_, j) => !(options.fixed?.[j] ?? false));
+  const idx = free.flatMap((f, j) => (f ? [j] : []));
+  let psi = start.slice();
+  let ev = evaluate(psi);
+  if (!Number.isFinite(ev.value)) throw new RangeError("the likelihood is 0 at the starting values");
+  let halvings = 0, small = 0, iter = 0, status = 1;
+  for (; iter < maxIter; iter++) {
+    const gr = idx.map((j) => ev.gradient[j]!);
+    if (idx.length === 0 || gr.every((v) => v === 0)) { status = 0; break; }
+    const Hr = idx.map((i) => idx.map((j) => ev.hessian[i]![j]!));
+    let h = cholSolve(Hr, gr);
+    let regularised = false;
+    if (h === undefined || h.some((v) => !Number.isFinite(v))) {
+      const { min } = eigenRange(Hr);
+      const shift = (Number.isFinite(min) ? Math.abs(min) : 0) + 1;
+      h = cholSolve(Hr.map((row, i) => row.map((v, j) => (i === j ? v + shift : v))), gr);
+      regularised = true;
+      if (h === undefined) { status = 2; break; }
+    }
+    let step = 1, accepted = false;
+    let cand = psi, cev = ev;
+    for (let b = 0; b < 60; b++, step /= 2) {
+      cand = psi.slice();
+      idx.forEach((j, k) => { cand[j] = psi[j]! - step * h![k]!; });
+      cev = evaluate(cand);
+      const allowance = 64 * Number.EPSILON * Math.max(1, Math.abs(ev.value));
+      if (cev.value <= ev.value || (cev.value <= ev.value + allowance && maxAbs(idx.map((j) => cev.gradient[j]!)) < maxAbs(gr))) {
+        accepted = true;
+        break;
+      }
+      halvings++;
+    }
+    if (!accepted) { status = 2; break; }
+    const rel = maxAbs(idx.map((j, k) => (step * h![k]!) / Math.max(1, Math.abs(psi[j]!))));
+    psi = cand;
+    ev = cev;
+    if (!regularised && step === 1 && rel < 1e-10) {
+      if (++small >= 2) { status = 0; iter++; break; }
+    } else small = 0;
+  }
+  return { psi, evaluation: ev, niter: [iter, halvings], status };
+}

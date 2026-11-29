@@ -23,7 +23,7 @@ const ALLOWED_PACKAGES = new Set([
   "tableone", "WeightIt", "CBPS", "survey", "sandwich", "nnet", "mediation", "interactions", "jtools", "lmtest",
   "AER", "betareg", "Formula", "qcc", "BradleyTerry2", "qvcalc", "timeROC", "survivalROC", "forecast", "tseries",
   "meta", "netmeta", "urca", "jsonlite", "splines", "emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm",
-  "multcomp", "stats", "utils", "base", "grDevices", "graphics",
+  "multcomp", "ordinal", "ucminf", "numDeriv", "stats", "utils", "base", "grDevices", "graphics",
 ]);
 
 /** emmeans' contrast methods named by a string that are also functions of other reference packages */
@@ -666,6 +666,14 @@ const REFERENCE_FUNCTIONS = [
   "str.emmGrid", "print.summary_emm", "emm_basis.lm", "emm_basis.merMod", "emm_basis.glm", "recover_data.lm",
   "recover_data.merMod", "summary.emm_list", "print.emm_list", "confint.emm_list", "pairs.emm_list",
   "contrast.emm_list", "summary.glht", "confint.glht", "print.glht", "vcov.glht",
+  // Ordinal models (1.25.0): the exported functions of ordinal (its data sets wine, soup and income left out, and
+  // ranef and VarCorr, which lme4 has) and the S3 methods of clm and clmm, ucminf's optimiser and numDeriv's derivatives
+  "clm", "clm.control", "clm.fit", "clm2", "clm2.control", "clmm", "clmm.control", "clmm2", "clmm2.control",
+  "condVar", "convergence", "dgumbel", "dlgamma", "drop.coef", "gcauchy", "ggumbel", "glgamma", "glogis", "gnorm",
+  "nominal_test", "pgumbel", "plgamma", "qgumbel", "rgumbel", "scale_test", "slice", "anova.clm", "coef.clm",
+  "confint.clm", "convergence.clm", "logLik.clm", "model.frame.clm", "model.matrix.clm", "nobs.clm", "predict.clm",
+  "print.clm", "profile.clm", "summary.clm", "vcov.clm", "anova.clmm", "condVar.clmm", "logLik.clmm",
+  "model.matrix.clmm", "summary.clmm", "vcov.clmm", "ranef.clmm", "VarCorr.clmm", "ucminf", "genD", "jacobian", "grad", "hessian",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */
