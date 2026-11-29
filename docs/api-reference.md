@@ -23,6 +23,8 @@ The functions are grouped by subject in the menu.
   from the t-test to the analysis of variance and the adjustment for a covariate, R and rStats.js side by side.
 - [Analysis guide 2: models and estimated marginal means](https://numero-uno-jpn.github.io/rStats.js/docs/guide/02-models-and-means.html):
   adjusted means, contrasts and their adjustments, the response scale of logistic models and mixed models.
+- [Analysis guide 3: ordinal responses](https://numero-uno-jpn.github.io/rStats.js/docs/guide/03-ordinal-responses.html):
+  the proportional odds model, its assumption, the probabilities of the categories and random effects of judges.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
@@ -388,6 +390,34 @@ netsplit(n); netleague(n, { digits: 2 });                // direct and indirect 
 `metagen` and its relatives follow meta's defaults (REML, the Q-profile interval for tau2, H and I2 with Higgins and
 Thompson's intervals); the estimates are exact at any scale of TE and seTE. `netmeta` is the frequentist graph-theoretical
 model of Rücker (2012) with multi-arm studies; disconnected networks are refused (see `netconnection`).
+
+## Ordinal models
+
+Cumulative link models, R's ordinal `clm`, are in `/regression` and the mixed version `clmm` in `/mixed`. The links
+logit, probit, cloglog, loglog and cauchit, the threshold structures flexible, symmetric, symmetric2 and equidistant,
+nominal effects (partial proportional odds) and scale effects:
+
+```ts
+import { clm, clmSummary, clmConfint, clmAnova, clmNominalTest, clmScaleTest, clmPredict } from "@numero-uno-jpn/rstats/regression";
+import { clmm, clmmSummary, clmmPredict } from "@numero-uno-jpn/rstats/mixed";
+
+const levels = { rating: ["1", "2", "3", "4", "5"] };
+const fit = clm("rating ~ temp + contact", wine, { levels });     // the proportional odds model
+clmSummary(fit);                                                  // thresholds and coefficients, z and p
+clmConfint(fit);                                                  // profile likelihood (exact roots)
+clmNominalTest(fit); clmScaleTest(fit);                           // LR tests of the proportional odds assumption
+clm("rating ~ temp", wine, { levels, nominal: "~ contact", scale: "~ temp", link: "probit", threshold: "equidistant" });
+clmAnova(fit, { type: "III" });                                   // Wald tables; clmAnova(fit0, fit) for LR tests
+clmPredict(fit, { newdata, type: "prob", seFit: true, interval: true });
+const mm = clmm("rating ~ temp + contact + (1 | judge)", wine, { levels, nAGQ: 10 });
+mm.varCorr; mm.ranef; clmmSummary(mm); clmmPredict(mm, { newdata });
+```
+
+The fits are iterated to the optimum (R stops earlier), the outer thresholds are ±∞ (R: ±1e5), and the fits are the
+same for covariates of 1e±300 and large common values. emmeans takes clm, clmm and polr fits with `mode` (`"latent"`,
+`"linear.predictor"`, `"cum.prob"`, `"exc.prob"`, `"prob"`, `"mean.class"`, `"scale"`) and `rescale`, and
+`ordinalProbData` in `/plot` gives the probability curves. See the
+[analysis guide 3](https://numero-uno-jpn.github.io/rStats.js/docs/guide/03-ordinal-responses.html).
 
 ## Estimated marginal means
 

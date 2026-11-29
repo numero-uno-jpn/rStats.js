@@ -1,0 +1,15 @@
+# 1.25.0 experiment 6: clmm's weights at given parameters (experiment 5 called clmm through `...`, which fails with
+# weights): all 2, all 0.5, alternating 1 and 2, against the doubled data (log 6)
+suppressPackageStartupMessages({ library(ordinal); library(jsonlite) })
+out <- list()
+ctl <- clmm.control(iter.max = 0, eval.max = 1, gradTol = 1e-12, maxIter = 500)
+p0 <- c(-1.6, 1.5, 4.2, 6.1, 3, 1.8, log(1.1))
+res <- function(f) list(logLik = as.numeric(logLik(f)), ranef = unname(as.matrix(ranef(f)$judge)), nobs = nobs(f))
+d <- wine; d$w2 <- 2; d$w05 <- 0.5; d$wa <- rep(c(1, 2), 36)
+out$w2 <- res(clmm(rating ~ temp + contact + (1 | judge), data = d, weights = w2, start = p0, Hess = FALSE, control = ctl))
+out$w05 <- res(clmm(rating ~ temp + contact + (1 | judge), data = d, weights = w05, start = p0, Hess = FALSE, control = ctl))
+out$wa <- res(clmm(rating ~ temp + contact + (1 | judge), data = d, weights = wa, start = p0, Hess = FALSE, control = ctl))
+out$wa5 <- res(clmm(rating ~ temp + contact + (1 | judge), data = d, weights = wa, start = p0, nAGQ = 5, Hess = FALSE, control = ctl))
+out$doubled <- res(clmm(rating ~ temp + contact + (1 | judge), data = rbind(wine, wine), start = p0, Hess = FALSE, control = ctl))
+out$waFit <- { f <- clmm(rating ~ temp + contact + (1 | judge), data = d, weights = wa); list(logLik = as.numeric(logLik(f)), coef = unname(coef(f)), sd = f$stDev) }
+cat(toJSON(out, digits = NA, auto_unbox = TRUE, null = "null", na = "string"))

@@ -1,4 +1,159 @@
 {
+  "ClmmOptions#summary": {
+    "hash": "9f47d8272278",
+    "en": "Options for {@link clmm}.",
+    "ja": "{@link clmm} のオプションです。"
+  },
+  "ClmmOptions.link#summary": {
+    "hash": "4a0641528323",
+    "en": "The link. Default `\"logit\"`.",
+    "ja": "リンクです。既定は `\"logit\"` です。"
+  },
+  "ClmmOptions.nAGQ#summary": {
+    "hash": "6efa7058c480",
+    "en": "1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1: non-adaptive with |K| points (one scalar random-effects term only).",
+    "ja": "1 (既定) の場合は Laplace 近似です。K > 1 の場合は、K 個の点による適応的 Gauss-Hermite 求積です。K < −1 の場合は、|K| 個の点による非適応的な求積です (変量効果の項が 1 つのスカラーの場合のみ)。"
+  },
+  "ClmmOptions.start#summary": {
+    "hash": "27d2a1634d1f",
+    "en": "Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries).",
+    "ja": "初期値 c(alpha, beta, tau) です。tau は R と同じです (変量効果の項が 1 つのスカラーの場合は標準偏差の対数、それ以外の場合はコレスキー因子の要素です)。"
+  },
+  "ClmmOptions.threshold#summary": {
+    "hash": "b599b0f46ae4",
+    "en": "The structure of the thresholds. Default `\"flexible\"`.",
+    "ja": "閾値の構造です。既定は `\"flexible\"` です。"
+  },
+  "ClmmOptions.weights#summary": {
+    "hash": "1597e48bdbe6",
+    "en": "Non-negative case weights, or the name of a data column.",
+    "ja": "非負の観測値の重み、またはデータ列の名前です。"
+  },
+  "ClmmPredictOptions#summary": {
+    "hash": "8bf0e1ffc15d",
+    "en": "Options for {@link clmmPredict}.",
+    "ja": "{@link clmmPredict} のオプションです。"
+  },
+  "ClmmPredictOptions.conditional#summary": {
+    "hash": "188aea59b185",
+    "en": "Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0).",
+    "ja": "変量効果の条件付きモードを含めます (当てはめに含まれない水準は 0 になります)。既定は false で、その場合は母集団の予測 (変量効果は 0) になります。"
+  },
+  "ClmmPredictOptions.newdata#summary": {
+    "hash": "eadd8c49dcaf",
+    "en": "New data; omitted for the fitted rows.",
+    "ja": "新しいデータです。省略した場合は当てはめた行に対して予測します。"
+  },
+  "ClmmPredictOptions.type#summary": {
+    "hash": "927ee88dffa3",
+    "en": "`\"prob\"` (default), `\"class\"`, `\"cum.prob\"` or `\"linear.predictor\"`.",
+    "ja": "`\"prob\"` (既定)、`\"class\"`、`\"cum.prob\"`、または `\"linear.predictor\"` です。"
+  },
+  "ClmmPredictResult#summary": {
+    "hash": "52bf1c324338",
+    "en": "Predictions of a cumulative link mixed model: one row per row of the data, one column per category (for `class`,\nthe most likely categories).",
+    "ja": "累積リンク混合モデルの予測です。データの行ごとに 1 行、カテゴリごとに 1 列があります (`class` の場合は、\n最も確からしいカテゴリです)。"
+  },
+  "ClmmPredictResult.values#summary": {
+    "hash": "a12bee1ea025",
+    "en": "prob: P(Y = j); cum.prob: P(Y ≤ j); linear.predictor: θ_j − η (Infinity for the last category); class: one column.",
+    "ja": "prob: P(Y = j); cum.prob: P(Y ≤ j); linear.predictor: θ_j − η (最後のカテゴリは Infinity); class: 1 列です。"
+  },
+  "ClmmRanef#summary": {
+    "hash": "9b000acf0f19",
+    "en": "The conditional modes of the random effects of one grouping factor (R's `ranef()` entry) and their conditional\nvariances (R's `condVar()`).",
+    "ja": "1 つの群化因子の変量効果の条件付きモード (R の `ranef()` の要素) と、その条件付き分散 (R の `condVar()`) です。"
+  },
+  "ClmmRanef.condVar#summary": {
+    "hash": "d521152ad20a",
+    "en": "The conditional variances, as `values`.",
+    "ja": "条件付き分散です。形式は `values` と同じです。"
+  },
+  "ClmmRanef.values#summary": {
+    "hash": "0be7f7ea878f",
+    "en": "One row per level.",
+    "ja": "水準ごとに 1 行です。"
+  },
+  "ClmmResult#summary": {
+    "hash": "6ecbeca80d68",
+    "en": "A fitted cumulative link mixed model: R's `clmm` object.",
+    "ja": "当てはめた累積リンク混合モデルです。R の `clmm` オブジェクトに対応します。"
+  },
+  "ClmmResult.coefficients#summary": {
+    "hash": "465d17da0a02",
+    "en": "c(alpha, beta) (R's `coef()` without tau).",
+    "ja": "c(alpha, beta) です (R の `coef()` から tau を除いたもの)。"
+  },
+  "ClmmResult.convergence#summary": {
+    "hash": "fc730b151ee5",
+    "en": "0: converged; 1: the Hessian is singular or not positive definite (a variance at 0 or not identified).",
+    "ja": "0 は収束、1 は Hessian が特異であるか正定値でないことを表します (分散が 0 にある、または識別されていない場合)。"
+  },
+  "ClmmResult.edf#summary": {
+    "hash": "28f64edb4771",
+    "en": "Number of parameters: alpha, beta and the variance parameters.",
+    "ja": "パラメータの数です: alpha、beta、および分散パラメータです。"
+  },
+  "ClmmResult.fittedValues#summary": {
+    "hash": "2e721092d8e3",
+    "en": "The fitted probabilities of the observed categories, the random effects at their conditional modes.",
+    "ja": "観測されたカテゴリの当てはめ確率です。変量効果は条件付きモードにします。"
+  },
+  "ClmmResult.gradient#summary": {
+    "hash": "fbc5568345dc",
+    "en": "The gradient of the log-likelihood at the estimates (numerical, R's parameters).",
+    "ja": "推定値における対数尤度の勾配です (数値微分による、R のパラメータに対するもの)。"
+  },
+  "ClmmResult.stDev#summary": {
+    "hash": "6720e6115822",
+    "en": "The standard deviations of the random effects, by term.",
+    "ja": "変量効果の標準偏差です (項ごと)。"
+  },
+  "ClmmResult.tau#summary": {
+    "hash": "b963366fa854",
+    "en": "The variance parameters as R optimises them (`ST` in R's vcov): log standard deviation for one scalar term, else the entries of the Cholesky factors (diagonals, then the entries below).",
+    "ja": "R が最適化する分散パラメータです (R の vcov の `ST`)。変量効果の項が 1 つのスカラーの場合は標準偏差の対数、それ以外の場合はコレスキー因子の要素です (対角要素が先で、その後に下側の要素が続きます)。"
+  },
+  "ClmmSummaryResult#summary": {
+    "hash": "6e9c00355066",
+    "en": "Table of the coefficients of a cumulative link mixed model.",
+    "ja": "累積リンク混合モデルの係数の表です。"
+  },
+  "ClmmVarCorr#summary": {
+    "hash": "118d4a42cdd0",
+    "en": "The variance and correlation of one random-effects term (R's `VarCorr()` entry).",
+    "ja": "1 つの変量効果の項の分散と相関です (R の `VarCorr()` の要素)。"
+  },
+  "ClmmVarCorr.correlation#summary": {
+    "hash": "2dd51e1af4b5",
+    "en": "The correlation matrix.",
+    "ja": "相関行列です。"
+  },
+  "ClmmVarCorr.covariance#summary": {
+    "hash": "61bae0072b89",
+    "en": "The covariance matrix.",
+    "ja": "共分散行列です。"
+  },
+  "ClmmVarCorr.group#summary": {
+    "hash": "5ba073b852b0",
+    "en": "The grouping factor.",
+    "ja": "群化因子です。"
+  },
+  "ClmmVarCorr.names#summary": {
+    "hash": "6be27c72c30f",
+    "en": "The columns of the term (`\"(Intercept)\"`, `\"tempwarm\"`, ...).",
+    "ja": "項の列です (`\"(Intercept)\"`、`\"tempwarm\"` など)。"
+  },
+  "ClmmVarCorr.stdDev#summary": {
+    "hash": "42db8f2e05c9",
+    "en": "The standard deviations.",
+    "ja": "標準偏差です。"
+  },
+  "ClmmVcovResult#summary": {
+    "hash": "2a15cd99924d",
+    "en": "Covariance of the estimates of a cumulative link mixed model, the variance parameters (`ST1`, ...) in R's\nparameterisation included (those at the bound 0 left out).",
+    "ja": "累積リンク混合モデルの推定値の共分散です。R のパラメータ化における分散パラメータ (`ST1` など) を含みます (境界 0 にあるものは除きます)。"
+  },
   "GlmerAnovaOptions#summary": {
     "hash": "42ac8150b657",
     "en": "Options of {@link glmerAnova} for one fit: there is none (R's `anova()` of one fit has none); any key is a\nRangeError. For several fits the options are {@link LmerCompareOptions}.",
@@ -1578,6 +1733,121 @@
     "hash": "3475cd7cb1bc",
     "en": "Returns an iterable of values in the array",
     "ja": "配列の値を反復可能なオブジェクトで返します。"
+  },
+  "clmm#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmm#@param data": {
+    "hash": "804617eb5ffd",
+    "en": "The data frame: an object of columns.",
+    "ja": "データフレームです (列のオブジェクト)。"
+  },
+  "clmm#@param formula": {
+    "hash": "26433899cdfc",
+    "en": "A formula such as `\"rating ~ temp + contact + (1 | judge)\"`.",
+    "ja": "`\"rating ~ temp + contact + (1 | judge)\"` のような式です。"
+  },
+  "clmm#@param options": {
+    "hash": "a35f86600400",
+    "en": "The link, threshold structure, weights, quadrature, start, contrasts and levels.",
+    "ja": "リンク、閾値の構造、重み、求積、初期値、対比、水準です。"
+  },
+  "clmm#@returns": {
+    "hash": "29732bf3447c",
+    "en": "The fit (R's `clmm` object).",
+    "ja": "当てはめの結果です (R の `clmm` オブジェクト)。"
+  },
+  "clmm#summary": {
+    "hash": "3fae88393774",
+    "en": "Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and\nslopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature\n(one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1, R's rule). Equivalent to R's `ordinal::clmm()`.\n\nThe conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B\nand Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a\nRichardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard\nerrors move in the second digit with its tolerance).",
+    "ja": "累積リンク混合モデルを当てはめます: 変量効果 `(lhs | group)` (切片と傾きで、複数の項を交差させたり入れ子にしたりできます) を持つ累積リンクモデルです。Laplace 近似 (nAGQ = 1) または求積 (変量効果の項が 1 つのスカラーの場合のみ。nAGQ > 1 では適応的、nAGQ < −1 では非適応的で R の規則) で推定します。R の `ordinal::clmm()` と同等です。\n\n条件付きモードは |gradient| < 1e−13 となるまで求めます (R の内部の許容誤差は 1e−4)。パラメータは L-BFGS-B と、数値的なヘッセ行列に基づく Newton 法のステップで求めます (R では nlminb を使い、相対誤差 1e−5 付近で停止します)。共分散は、最適値における Richardson 外挿による数値的なヘッセ行列から得ます (R は停止点で、より粗いヘッセ行列から求めます。その標準誤差は許容誤差に応じて 2 桁目が動きます)。"
+  },
+  "clmmAnova#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmmAnova#@param fits": {
+    "hash": "8a6055581a77",
+    "en": "Two or more fits of {@link clmm} or clm.",
+    "ja": "{@link clmm} または clm の 2 つ以上の当てはめです。"
+  },
+  "clmmAnova#@returns": {
+    "hash": "88f5d547acdd",
+    "en": "The table: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq).",
+    "ja": "表です: no.par、AIC、logLik、LR.stat、df、Pr(>Chisq)。"
+  },
+  "clmmAnova#summary": {
+    "hash": "625d1398726c",
+    "en": "Likelihood-ratio tests of nested cumulative link (mixed) models, sorted by the number of parameters. Equivalent to\nR's `ordinal::anova.clmm()`.",
+    "ja": "入れ子になった累積リンク (混合) モデルの尤度比検定です。パラメータ数の順に並べます。R の `ordinal::anova.clmm()` と同等です。"
+  },
+  "clmmPredict#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmmPredict#@param fit": {
+    "hash": "f2680c659448",
+    "en": "A fit returned by {@link clmm}.",
+    "ja": "{@link clmm} が返した当てはめです。"
+  },
+  "clmmPredict#@param options": {
+    "hash": "bea9bcc3c68b",
+    "en": "New data, the type and whether to include the random effects.",
+    "ja": "新しいデータ、type、および変量効果を含めるかどうかです。"
+  },
+  "clmmPredict#@returns": {
+    "hash": "18b7fda3e374",
+    "en": "The predictions.",
+    "ja": "予測値です。"
+  },
+  "clmmPredict#summary": {
+    "hash": "95463ea13f93",
+    "en": "Predict from a cumulative link mixed model: the probabilities at the random effects 0 (the population, as emmeans\nuses) or at their conditional modes. Not an R function. R's ordinal has no predict method for clmm fits.",
+    "ja": "累積リンク混合モデルからの予測です: 変量効果を 0 とした確率 (母集団。emmeans が用いるもの)、または変量効果の条件付きモードにおける確率を返します。R の関数ではありません。R の ordinal には clmm の当てはめに対する predict のメソッドがありません。"
+  },
+  "clmmSummary#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmmSummary#@param fit": {
+    "hash": "f2680c659448",
+    "en": "A fit returned by {@link clmm}.",
+    "ja": "{@link clmm} が返した当てはめです。"
+  },
+  "clmmSummary#@returns": {
+    "hash": "a2b3c4e4c3f7",
+    "en": "The coefficient table and VarCorr.",
+    "ja": "係数の表と VarCorr です。"
+  },
+  "clmmSummary#summary": {
+    "hash": "1fc51eb639e3",
+    "en": "Summary of a cumulative link mixed model: the thresholds and location coefficients with standard errors, Wald z and\np-values, and the variance components. Equivalent to R's `ordinal::summary.clmm()`.",
+    "ja": "累積リンク混合モデルの要約です: 閾値と位置の係数を、標準誤差、Wald の z 値、p 値とともに示し、分散成分も示します。R の `ordinal::summary.clmm()` と同等です。"
+  },
+  "clmmVcov#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmmVcov#@param fit": {
+    "hash": "f2680c659448",
+    "en": "A fit returned by {@link clmm}.",
+    "ja": "{@link clmm} が返した当てはめです。"
+  },
+  "clmmVcov#@returns": {
+    "hash": "61bae0072b89",
+    "en": "The covariance matrix.",
+    "ja": "共分散行列です。"
+  },
+  "clmmVcov#summary": {
+    "hash": "c5439da87de6",
+    "en": "Covariance of the estimates (the inverse of the numerical Hessian of −logLik). Equivalent to R's `ordinal::vcov.clmm()`.",
+    "ja": "推定値の共分散です (−logLik の数値的なヘッセ行列の逆行列)。R の `ordinal::vcov.clmm()` と同等です。"
   },
   "confintGlmer#summary": {
     "hash": "3a77fd4a162c",

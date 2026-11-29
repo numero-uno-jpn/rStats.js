@@ -11,6 +11,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [モデル式](https://numero-uno-jpn.github.io/rStats.js/docs/ja/formulas.html): 式の中の R の呼び出し (`log()`、`poly()`、`ns()`、`scale()`、`factor()`、`offset()`、`Surv()` など)、safe prediction、R のコードと rStats.js の形の対応を説明します。
 - [分析の手引き 1: 群の比較](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/01-comparing-groups.html): t 検定から分散分析、共変量による調整までを、R と rStats.js を並べて示します。
 - [分析の手引き 2: モデルと推定周辺平均](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html): 調整した平均、対比とその調整、ロジスティックモデルの応答の尺度、混合モデルを示します。
+- [分析の手引き 3: 順序のある応答](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/03-ordinal-responses.html): 比例オッズモデル、その仮定、カテゴリの確率、審査員の変量効果を示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
 - [R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) と [精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html)。
@@ -338,6 +339,33 @@ netsplit(n); netleague(n, { digits: 2 });                // 直接と間接の�
 `metagen` とその仲間は meta の既定に従います (REML、tau2 の Q-profile 区間、Higgins と Thompson の区間付きの H と
 I2)。推定値は TE と seTE の尺度によらず正確です。`netmeta` は多群の研究を含む Rücker (2012) の頻度論のグラフ理論の
 模型です。連結でない網は受け付けません (`netconnection` を参照)。
+
+## 順序のあるモデル
+
+累積リンクモデル (R の ordinal の `clm`) は `/regression` に、その混合モデル版 `clmm` は `/mixed` にあります。リンクは
+logit・probit・cloglog・loglog・cauchit、閾値の構造は flexible・symmetric・symmetric2・equidistant、名義効果 (部分比例
+オッズ) と尺度効果も使えます:
+
+```ts
+import { clm, clmSummary, clmConfint, clmAnova, clmNominalTest, clmScaleTest, clmPredict } from "@numero-uno-jpn/rstats/regression";
+import { clmm, clmmSummary, clmmPredict } from "@numero-uno-jpn/rstats/mixed";
+
+const levels = { rating: ["1", "2", "3", "4", "5"] };
+const fit = clm("rating ~ temp + contact", wine, { levels });     // 比例オッズモデル
+clmSummary(fit);                                                  // 閾値と係数、z と p
+clmConfint(fit);                                                  // プロファイル尤度 (厳密な根)
+clmNominalTest(fit); clmScaleTest(fit);                           // 比例オッズの仮定の尤度比検定
+clm("rating ~ temp", wine, { levels, nominal: "~ contact", scale: "~ temp", link: "probit", threshold: "equidistant" });
+clmAnova(fit, { type: "III" });                                   // Wald の表。尤度比検定は clmAnova(fit0, fit)
+clmPredict(fit, { newdata, type: "prob", seFit: true, interval: true });
+const mm = clmm("rating ~ temp + contact + (1 | judge)", wine, { levels, nAGQ: 10 });
+mm.varCorr; mm.ranef; clmmSummary(mm); clmmPredict(mm, { newdata });
+```
+
+当てはめは最適解まで反復し (R はその手前で止まります)、外側の閾値は ±∞ (R は ±1e5)、1e±300 の共変量や大きな共通の値でも
+同じ当てはめになります。emmeans は clm・clmm・polr の当てはめを `mode` (`"latent"`・`"linear.predictor"`・`"cum.prob"`・
+`"exc.prob"`・`"prob"`・`"mean.class"`・`"scale"`) と `rescale` で受け付け、`/plot` の `ordinalProbData` は確率の曲線を
+返します。[分析の手引き 3](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/03-ordinal-responses.html) を見てください。
 
 ## 推定周辺平均
 

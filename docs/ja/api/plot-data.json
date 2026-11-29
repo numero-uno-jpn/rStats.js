@@ -169,6 +169,41 @@
     "en": "The comparisons netgraph needs from a {@link netmeta} fit.",
     "ja": "{@link netmeta} の当てはめ結果から netgraph が必要とする比較データです。"
   },
+  "OrdinalProbDataOptions#summary": {
+    "hash": "314f795dbe60",
+    "en": "Options for {@link ordinalProbData}.",
+    "ja": "{@link ordinalProbData} のオプションです。"
+  },
+  "OrdinalProbDataOptions.at#summary": {
+    "hash": "3d6460383bc7",
+    "en": "Values of the other variables (one each); omitted: the mean of a covariate, the first level of a factor.",
+    "ja": "他の変数の値です (変数ごとに 1 つ)。省略した場合は、共変量なら平均、因子なら最初の水準です。"
+  },
+  "OrdinalProbDataOptions.from#summary": {
+    "hash": "db4c2bc6a337",
+    "en": "The range of the covariate. Default: the data's range.",
+    "ja": "共変量の範囲です。既定はデータの範囲です。"
+  },
+  "OrdinalProbDataOptions.level#summary": {
+    "hash": "8566b572ffd3",
+    "en": "clm fits: the confidence level of the bands (on the logit scale of each probability). Default 0.95.",
+    "ja": "clm の当てはめの場合: 帯の信頼水準です (各確率のロジット尺度上)。既定は 0.95 です。"
+  },
+  "OrdinalProbDataOptions.n#summary": {
+    "hash": "6f22b6582a42",
+    "en": "Number of points along a covariate. Default 101.",
+    "ja": "共変量に沿った点の数です。既定は 101 です。"
+  },
+  "OrdinalProbDataOptions.type#summary": {
+    "hash": "84cf4e9936ef",
+    "en": "`\"prob\"` (default): P(Y = j); `\"cum.prob\"`: P(Y ≤ j).",
+    "ja": "`\"prob\"` (既定): P(Y = j)、`\"cum.prob\"`: P(Y ≤ j)。"
+  },
+  "OrdinalProbRow#summary": {
+    "hash": "74e4e9494027",
+    "en": "One row of the curves: the value of the variable, the category and its probability (with a band for clm).",
+    "ja": "曲線の 1 行です: 変数の値、カテゴリ、およびその確率です (clm の場合は帯を含みます)。"
+  },
   "PlotData#summary": {
     "hash": "6bf2b3bbf2ea",
     "en": "The data of a figure: named layers of rows (each layer one kind of mark: a line, points, a band) and\n{@link PlotMeta}. The plot-data functions return this shape with their own row types.",
@@ -438,6 +473,36 @@
     "hash": "74129ccb740a",
     "en": "Plot data for the network graph of a network meta-analysis from {@link netmeta}: the treatments on a circle (in\nthe fit's order, starting at the top and going clockwise, netgraph's default circle layout) and one edge per pair of\ntreatments compared directly, with the number of studies that compare them (netgraph's default line width).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `nodes` (`label`, `x`, `y`); `edges` (`from`, `to`, `x1`, `y1`, `x2`, `y2`, `studies`).",
     "ja": "{@link netmeta} によるネットワークメタ分析のネットワークグラフのデータです: 治療を円周上に配置し (当てはめ結果の順で、上から時計回り。netgraph の既定の円形レイアウト)、直接比較された治療のペアごとに 1 本の辺を作り、比較した研究数を含めます (netgraph の既定の線幅に対応します)。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `nodes` (`label`、`x`、`y`)、`edges` (`from`、`to`、`x1`、`y1`、`x2`、`y2`、`studies`)。"
+  },
+  "ordinalProbData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ordinalProbData#@param fit": {
+    "hash": "598ad6c8b877",
+    "en": "A fit of clm, clmm or polr.",
+    "ja": "clm、clmm、polr のいずれかの当てはめです。"
+  },
+  "ordinalProbData#@param options": {
+    "hash": "086d566dcca3",
+    "en": "The other variables' values, the points, the range, the type and the level.",
+    "ja": "他の変数の値、点の数、範囲、type、および信頼水準です。"
+  },
+  "ordinalProbData#@param variable": {
+    "hash": "632c7786384b",
+    "en": "The variable along which to draw.",
+    "ja": "描画の軸にする変数です。"
+  },
+  "ordinalProbData#@returns": {
+    "hash": "7d68e83f8929",
+    "en": "The plot data.",
+    "ja": "プロットのデータです。"
+  },
+  "ordinalProbData#summary": {
+    "hash": "b8c5fe55352d",
+    "en": "Plot data for the probabilities of an ordinal model's categories along one variable: a covariate (curves, `n`\npoints) or a factor (one row per level and category), the other variables held at `at` (default the mean of a\ncovariate, the first level of a factor). clm fits get confidence bands (the intervals of {@link clmPredict}); clmm\nfits the population probabilities (random effects 0) and polr fits the probabilities, without bands (NaN).\nNot an R function.\n\nLayers: `curves` (`x`, `category`, `prob`, `lower`, `upper`). `meta.xLabel` is the variable; `meta.yLabel` is\n\"Probability\" or \"Cumulative probability\".",
+    "ja": "順序のあるモデルの各カテゴリの確率を、1 つの変数に沿ってプロットするためのデータです: 共変量の場合は曲線 (`n` 個の点)、因子の場合は水準とカテゴリの組ごとに 1 行です。その他の変数は `at` の値に固定します (既定では、共変量は平均、因子は最初の水準です)。clm の当てはめには信頼帯が付きます ({@link clmPredict} の区間)。clmm の当てはめでは母集団の確率 (変量効果は 0) を、polr の当てはめでは帯なし (NaN) の確率を返します。\nR の関数ではありません。\n\n層: `curves` (`x`、`category`、`prob`、`lower`、`upper`)。`meta.xLabel` は変数で、`meta.yLabel` は \"Probability\" または \"Cumulative probability\" です。"
   },
   "predictionBandData#@example": {
     "hash": "f2167be5edf2",

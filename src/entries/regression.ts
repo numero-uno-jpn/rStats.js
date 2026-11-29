@@ -64,6 +64,34 @@ export {
   type PolrVcovResult,
 } from "../models/polr.js";
 
+// Cumulative link models (rStats.js/regression)
+
+export {
+  clm,
+  clmSummary,
+  clmVcov,
+  clmPredict,
+  clmAnova,
+  clmConfint,
+  clmNominalTest,
+  clmScaleTest,
+  type ClmLink,
+  type ClmThreshold,
+  type ClmOptions,
+  type ClmResult,
+  type ClmSummaryResult,
+  type ClmVcovResult,
+  type ClmPredictOptions,
+  type ClmPredictResult,
+  type ClmAnovaOptions,
+  type ClmAnovaResult,
+  type ClmConfintOptions,
+  type ClmConfintResult,
+  type ClmTestOptions,
+  type ClmTestResult,
+  type OrdinalLikelihoodFit,
+} from "../models/clm.js";
+
 // Nonlinear regression (rStats.js/regression)
 
 export {

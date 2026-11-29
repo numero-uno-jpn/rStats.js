@@ -41,3 +41,10 @@ export { setWarningHandler, type WarningHandler } from "../internal/warnings.js"
 export { simulateLmer, simulateGlmer, type MixedSimulateOptions, type MixedSimulations } from "../models/mixedSimulate.js";
 
 export { confintLmer, confintGlmer, type MixedConfintOptions, type MixedConfintResult } from "../models/mixedConfint.js";
+
+// Cumulative link mixed models (1.25.0)
+export {
+  clmm, clmmSummary, clmmVcov, clmmPredict, clmmAnova,
+  type ClmmOptions, type ClmmResult, type ClmmVarCorr, type ClmmRanef, type ClmmSummaryResult, type ClmmVcovResult,
+  type ClmmPredictOptions, type ClmmPredictResult,
+} from "../models/clmm.js";

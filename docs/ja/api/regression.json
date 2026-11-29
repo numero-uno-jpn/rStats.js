@@ -619,6 +619,331 @@
     "en": "R's warnings.",
     "ja": "R の警告です。"
   },
+  "ClmAnovaOptions#summary": {
+    "hash": "7601c82ff248",
+    "en": "Options for {@link clmAnova} with one fit.",
+    "ja": "1 つの当てはめに対する {@link clmAnova} のオプションです。"
+  },
+  "ClmAnovaOptions.type#summary": {
+    "hash": "f53fff7ba9ec",
+    "en": "The type of the Wald tests of the location terms: `\"I\"`, `\"II\"` or `\"III\"` (default), or 1, 2, 3.",
+    "ja": "位置の項の Wald 検定の型です: `\"I\"`、`\"II\"`、または `\"III\"` (既定)、あるいは 1、2、3 です。"
+  },
+  "ClmAnovaResult#summary": {
+    "hash": "076a559ca162",
+    "en": "An analysis-of-deviance table: Wald χ² tests of the location terms (one fit) or likelihood-ratio tests (several).",
+    "ja": "逸脱度分析の表です: 当てはめが 1 つの場合は位置の項の Wald χ² 検定、複数の場合は尤度比検定です。"
+  },
+  "ClmAnovaResult.columns#summary": {
+    "hash": "1edf67f7bc41",
+    "en": "One fit: Df, Chisq, Pr(>Chisq); several: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq).",
+    "ja": "当てはめが 1 つの場合: Df、Chisq、Pr(>Chisq)。複数の場合: no.par、AIC、logLik、LR.stat、df、Pr(>Chisq)。"
+  },
+  "ClmAnovaResult.values#summary": {
+    "hash": "771f3d8e049c",
+    "en": "The table (NaN where R prints NA).",
+    "ja": "表です (R が NA と表示する箇所は NaN です)。"
+  },
+  "ClmConfintOptions#summary": {
+    "hash": "26b2e8a35e67",
+    "en": "Options for {@link clmConfint}.",
+    "ja": "{@link clmConfint} のオプションです。"
+  },
+  "ClmConfintOptions.level#summary": {
+    "hash": "f18f020efba3",
+    "en": "Confidence level. Default 0.95.",
+    "ja": "信頼水準です。既定は 0.95 です。"
+  },
+  "ClmConfintOptions.method#summary": {
+    "hash": "98e29f9d65ca",
+    "en": "`\"profile\"` (default: the location and scale coefficients) or `\"wald\"` (all).",
+    "ja": "`\"profile\"` (既定: 位置と尺度の係数) または `\"wald\"` (すべての係数) です。"
+  },
+  "ClmConfintOptions.parm#summary": {
+    "hash": "eee7bc898085",
+    "en": "Coefficient names or 1-based positions among those of the method; omitted for all.",
+    "ja": "係数の名前、またはその方法の係数のうちの 1 始まりの位置です。省略するとすべての係数になります。"
+  },
+  "ClmConfintResult#summary": {
+    "hash": "1df1acc40363",
+    "en": "Confidence intervals of a cumulative link model.",
+    "ja": "累積リンクモデルの信頼区間です。"
+  },
+  "ClmLink#summary": {
+    "hash": "e82c7c9deaa8",
+    "en": "The link of a cumulative link model: the inverse of the cumulative distribution of the latent variable (logistic,\nnormal, Gumbel min, Gumbel max, Cauchy)",
+    "ja": "累積リンクモデルのリンクです: 潜在変数の累積分布の逆関数です (logistic、\nnormal、Gumbel min、Gumbel max、Cauchy)"
+  },
+  "ClmOptions#summary": {
+    "hash": "f7a9a6a1609d",
+    "en": "Options for {@link clm}.",
+    "ja": "{@link clm} のオプションです。"
+  },
+  "ClmOptions.contrasts#summary": {
+    "hash": "c22345cef4cf",
+    "en": "Contrasts for factors (all three formulas).",
+    "ja": "因子に対する対比です (3 つの式のすべて)。"
+  },
+  "ClmOptions.levels#summary": {
+    "hash": "c494d55f399c",
+    "en": "Explicit level orders (the response's too: the order of its categories).",
+    "ja": "明示的な水準の順序です (応答変数のものも含みます。その場合はカテゴリの順序です)。"
+  },
+  "ClmOptions.link#summary": {
+    "hash": "9907568a0c79",
+    "en": "The link. Default `\"logit\"` (the proportional odds model).",
+    "ja": "リンクです。既定は `\"logit\"` (比例オッズモデル) です。"
+  },
+  "ClmOptions.maxIter#summary": {
+    "hash": "1bbf8233f4a3",
+    "en": "Maximum Newton iterations. Default 200.",
+    "ja": "Newton 法の反復の最大回数です。既定は 200 です。"
+  },
+  "ClmOptions.nominal#summary": {
+    "hash": "6d93ca855f94",
+    "en": "The nominal effects, a one-sided formula such as `\"~ contact\"`: thresholds that depend on these variables (partial proportional odds).",
+    "ja": "名義効果です。`\"~ contact\"` のような片側の式です: これらの変数に依存する閾値になります (部分比例オッズ)。"
+  },
+  "ClmOptions.scale#summary": {
+    "hash": "fac9539347a9",
+    "en": "The scale model, a one-sided formula such as `\"~ temp\"` (an `offset()` allowed): σ_i = exp(z_iᵀζ).",
+    "ja": "尺度モデルです。`\"~ temp\"` のような片側の式です (`offset()` を使えます): σ_i = exp(z_iᵀζ)。"
+  },
+  "ClmOptions.start#summary": {
+    "hash": "1c1aee270af5",
+    "en": "Starting values c(alpha, beta, zeta), the aliased coefficients left out (R's order).",
+    "ja": "初期値 c(alpha, beta, zeta) です。縮退した係数は除きます (R の順序)。"
+  },
+  "ClmOptions.threshold#summary": {
+    "hash": "b599b0f46ae4",
+    "en": "The structure of the thresholds. Default `\"flexible\"`.",
+    "ja": "閾値の構造です。既定は `\"flexible\"` です。"
+  },
+  "ClmOptions.weights#summary": {
+    "hash": "1597e48bdbe6",
+    "en": "Non-negative case weights, or the name of a data column.",
+    "ja": "非負の観測値の重み、またはデータ列の名前です。"
+  },
+  "ClmPredictOptions#summary": {
+    "hash": "01e0f5d4b0c7",
+    "en": "Options for {@link clmPredict}.",
+    "ja": "{@link clmPredict} のオプションです。"
+  },
+  "ClmPredictOptions.interval#summary": {
+    "hash": "d57639ee2e2a",
+    "en": "Confidence intervals. Default false.",
+    "ja": "信頼区間です。既定は false です。"
+  },
+  "ClmPredictOptions.level#summary": {
+    "hash": "f18f020efba3",
+    "en": "Confidence level. Default 0.95.",
+    "ja": "信頼水準です。既定は 0.95 です。"
+  },
+  "ClmPredictOptions.newdata#summary": {
+    "hash": "3591e3635a4e",
+    "en": "New data; omitted for the fitted rows. With the response in it, the predictions are for its categories.",
+    "ja": "新しいデータです。省略した場合は当てはめた行に対して予測します。応答変数が含まれている場合、予測はそのカテゴリに対するものになります。"
+  },
+  "ClmPredictOptions.seFit#summary": {
+    "hash": "5987f67ec68a",
+    "en": "Standard errors (delta method). Default false.",
+    "ja": "標準誤差 (デルタ法) です。既定は false です。"
+  },
+  "ClmPredictOptions.type#summary": {
+    "hash": "927ee88dffa3",
+    "en": "`\"prob\"` (default), `\"class\"`, `\"cum.prob\"` or `\"linear.predictor\"`.",
+    "ja": "`\"prob\"` (既定)、`\"class\"`、`\"cum.prob\"`、または `\"linear.predictor\"` です。"
+  },
+  "ClmPredictResult#summary": {
+    "hash": "8934296612bf",
+    "en": "Predictions of a cumulative link model: R's list. Vectors for the fitted rows and for new data with the response,\nmatrices (rows × categories) for new data without it.",
+    "ja": "累積リンクモデルの予測です: R のリストです。当てはめた行と、応答変数を含む新しいデータではベクトル、\n応答変数を含まない新しいデータでは行列 (行 × カテゴリ) です。"
+  },
+  "ClmPredictResult.cprob1#summary": {
+    "hash": "31d45c8df97d",
+    "en": "`cum.prob`: P(Y ≤ j) and P(Y ≤ j − 1).",
+    "ja": "`cum.prob`: P(Y ≤ j) と P(Y ≤ j − 1) です。"
+  },
+  "ClmPredictResult.eta1#summary": {
+    "hash": "33217520ee39",
+    "en": "`linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories).",
+    "ja": "`linear.predictor`: η_j と η_{j−1} です (外側のカテゴリでは ±Infinity になります)。"
+  },
+  "ClmPredictResult.fit#summary": {
+    "hash": "cc2982a24548",
+    "en": "`prob`: the probabilities; `class`: the most likely categories.",
+    "ja": "`prob`: 確率です。`class`: 最も確からしいカテゴリです。"
+  },
+  "ClmResult#summary": {
+    "hash": "1c2c3394b434",
+    "en": "A fitted cumulative link model: R's `clm` object.",
+    "ja": "当てはめた累積リンクモデルです: R の `clm` オブジェクトです。"
+  },
+  "ClmResult.Theta#summary": {
+    "hash": "8c7f66a6f9b4",
+    "en": "The thresholds for each combination of the levels of the factors of `nominal` (numeric variables at 0): R's `Theta`.",
+    "ja": "`nominal` の因子の水準の組み合わせごとの閾値です (数値の変数は 0 とします)。R の `Theta` です。"
+  },
+  "ClmResult.aliased#summary": {
+    "hash": "65da836b8243",
+    "en": "Which coefficients are aliased (not estimable from the model matrices).",
+    "ja": "どの係数が縮退しているか (モデル行列から推定できないもの) です。"
+  },
+  "ClmResult.alpha#summary": {
+    "hash": "e500b8afa410",
+    "en": "The threshold parameters (with nominal effects: one set per column of the nominal model matrix).",
+    "ja": "閾値のパラメータです (名義効果がある場合は、名義のモデル行列の列ごとに 1 組あります)。"
+  },
+  "ClmResult.alphaMat#summary": {
+    "hash": "469619dc28e8",
+    "en": "With nominal effects, the threshold parameters by row of the nominal model matrix (R's `alpha.mat`).",
+    "ja": "名義効果がある場合の、名義のモデル行列の行ごとの閾値のパラメータです (R の `alpha.mat`)。"
+  },
+  "ClmResult.beta#summary": {
+    "hash": "a9640db10476",
+    "en": "The location coefficients (aliased ones NaN).",
+    "ja": "位置の係数です (縮退したものは NaN)。"
+  },
+  "ClmResult.coefNames#summary": {
+    "hash": "7f801004dbf2",
+    "en": "Their names (R's `names(coef(fit))`).",
+    "ja": "係数の名前です (R の `names(coef(fit))`)。"
+  },
+  "ClmResult.coefficients#summary": {
+    "hash": "d227241f35c1",
+    "en": "The coefficients c(alpha, beta, zeta) as R's `coef()` (aliased ones NaN); names may repeat between beta and zeta.",
+    "ja": "係数 c(alpha, beta, zeta) です。R の `coef()` と同じです (縮退したものは NaN)。beta と zeta の間で名前が重複することがあります。"
+  },
+  "ClmResult.condH#summary": {
+    "hash": "43dc46615a17",
+    "en": "The condition number of the Hessian (largest over smallest eigenvalue, in R's parameters).",
+    "ja": "ヘッセ行列の条件数です (R のパラメータにおける、最大の固有値を最小の固有値で割ったもの)。"
+  },
+  "ClmResult.convergence#summary": {
+    "hash": "0be9173bcc0e",
+    "en": "R's convergence code (0 success; 1 the Hessian singular; −1, −2, −3 failures) and its message.",
+    "ja": "R の収束コードです (0 は成功、1 はヘッセ行列が特異、−1、−2、−3 は失敗) とそのメッセージです。"
+  },
+  "ClmResult.edf#summary": {
+    "hash": "7659f8bf3b6c",
+    "en": "The number of estimated parameters.",
+    "ja": "推定されたパラメータの数です。"
+  },
+  "ClmResult.fittedValues#summary": {
+    "hash": "3e695c15be89",
+    "en": "The fitted probabilities of the observed categories.",
+    "ja": "観測されたカテゴリの当てはめ確率です。"
+  },
+  "ClmResult.formula#summary": {
+    "hash": "b0def051d655",
+    "en": "The formula.",
+    "ja": "式です。"
+  },
+  "ClmResult.gradient#summary": {
+    "hash": "1a1a3ee6b206",
+    "en": "The gradient of the log-likelihood at the estimates (R's order, aliased left out).",
+    "ja": "推定値における対数尤度の勾配です (R の順序。縮退したものは除きます)。"
+  },
+  "ClmResult.logLik#summary": {
+    "hash": "ab092b5da805",
+    "en": "The maximised log-likelihood.",
+    "ja": "最大化された対数尤度です。"
+  },
+  "ClmResult.maxGradient#summary": {
+    "hash": "506669eb2643",
+    "en": "max |gradient|.",
+    "ja": "max |gradient| です。"
+  },
+  "ClmResult.n#summary": {
+    "hash": "ee7021f4d087",
+    "en": "The number of rows used (R's `n`).",
+    "ja": "使われた行の数です (R の `n`)。"
+  },
+  "ClmResult.niter#summary": {
+    "hash": "15310de0925c",
+    "en": "Newton iterations and step halvings.",
+    "ja": "Newton 法の反復回数と、ステップの半減回数です。"
+  },
+  "ClmResult.nobs#summary": {
+    "hash": "756a694c448c",
+    "en": "The sum of the weights (R's `nobs`).",
+    "ja": "重みの和です (R の `nobs`)。"
+  },
+  "ClmResult.nominal#summary": {
+    "hash": "3e8965057247",
+    "en": "The nominal formula, if any.",
+    "ja": "名義の式です (ある場合)。"
+  },
+  "ClmResult.rows#summary": {
+    "hash": "f4fd3a9529c1",
+    "en": "0-based indices of the rows of `data` used.",
+    "ja": "使われた `data` の行の 0 始まりの添字です。"
+  },
+  "ClmResult.scale#summary": {
+    "hash": "d7d23613d6c3",
+    "en": "The scale formula, if any.",
+    "ja": "尺度の式です (ある場合)。"
+  },
+  "ClmResult.tJac#summary": {
+    "hash": "460421e2ead0",
+    "en": "The Jacobian of the threshold structure (R's `tJac`): rows the thresholds, columns the threshold parameters.",
+    "ja": "閾値の構造のヤコビ行列です (R の `tJac`): 行は閾値、列は閾値のパラメータです。"
+  },
+  "ClmResult.yLevels#summary": {
+    "hash": "4b177b91ad39",
+    "en": "The categories used (levels with positive weight), in order (R's `y.levels`).",
+    "ja": "使われたカテゴリです (正の重みを持つ水準)。順に並びます (R の `y.levels`)。"
+  },
+  "ClmResult.zeta#summary": {
+    "hash": "c282acb0f7e0",
+    "en": "The scale coefficients (aliased ones NaN).",
+    "ja": "尺度の係数です (縮退したものは NaN)。"
+  },
+  "ClmSummaryResult#summary": {
+    "hash": "e46f3838c67e",
+    "en": "Table of the coefficients of a cumulative link model.",
+    "ja": "累積リンクモデルの係数の表です。"
+  },
+  "ClmSummaryResult.convergence#summary": {
+    "hash": "1b4883b088c9",
+    "en": "R's convergence code and message.",
+    "ja": "R の収束コードとメッセージです。"
+  },
+  "ClmSummaryResult.parts#summary": {
+    "hash": "01b399083b4a",
+    "en": "The number of thresholds (the first rows), the location and the scale rows.",
+    "ja": "閾値の数 (最初の行)、位置の行、尺度の行です。"
+  },
+  "ClmSummaryResult.rows#summary": {
+    "hash": "fde12463f37f",
+    "en": "Coefficient names (R's order: alpha, beta, zeta; aliased rows included, NaN).",
+    "ja": "係数の名前です (R の順序: alpha、beta、zeta。縮退した行を含み、NaN です)。"
+  },
+  "ClmTestOptions#summary": {
+    "hash": "bec34d3de889",
+    "en": "Options for {@link clmNominalTest} and {@link clmScaleTest}.",
+    "ja": "{@link clmNominalTest} と {@link clmScaleTest} のオプションです。"
+  },
+  "ClmTestOptions.scope#summary": {
+    "hash": "99dfcad427eb",
+    "en": "The terms to test (labels of the location formula's terms); omitted for all.",
+    "ja": "検定する項です (位置の式の項のラベル)。省略するとすべての項になります。"
+  },
+  "ClmTestResult#summary": {
+    "hash": "77cb16140825",
+    "en": "Likelihood-ratio tests of terms added to the nominal or scale part of a cumulative link model.",
+    "ja": "累積リンクモデルの名義部分または尺度部分に加えた項の尤度比検定です。"
+  },
+  "ClmThreshold#summary": {
+    "hash": "aa4e175b286f",
+    "en": "The structure of the thresholds of a cumulative link model",
+    "ja": "累積リンクモデルの閾値の構造です"
+  },
+  "ClmVcovResult#summary": {
+    "hash": "601e487c6ab2",
+    "en": "Covariance matrix of the estimated coefficients of a cumulative link model (aliased ones left out).",
+    "ja": "累積リンクモデルの推定係数の共分散行列です (縮退したものは除きます)。"
+  },
   "CountsToBinomialResult#summary": {
     "hash": "5415c262ba3b",
     "en": "Result of {@link countsToBinomial}.",
@@ -2459,6 +2784,11 @@
     "en": "Warnings produced while computing the summary.",
     "ja": "要約の計算中に発生した警告です。"
   },
+  "OrdinalLikelihoodFit#summary": {
+    "hash": "b58ec316707e",
+    "en": "A clm or clmm fit's likelihood summary, for the likelihood-ratio table",
+    "ja": "尤度比の表のための、clm または clmm の当てはめの尤度の要約です"
+  },
   "PolrAnovaResult#summary": {
     "hash": "ace099e9fd64",
     "en": "Result table from sequential likelihood-ratio comparisons of nested ordinal-regression fits.",
@@ -3858,6 +4188,201 @@
     "hash": "0f72d540dd73",
     "en": "A Bradley-Terry model for paired comparisons: the probability that player1 beats player2 is\n`link^-1(lambda_1 - lambda_2)`. With `\"~ ..\"` each player has an ability (the reference's is 0) and the model is the\nbinomial glm without intercept on the +1 / -1 design of the two players; contest-level variables add their\ndifference. With player covariates and random player effects (`\"~ x[..] + (1 | ..)\"`) the abilities are\n`x_j' beta + e_j`, `e ~ N(0, sigma^2)`, fitted by PQL to the fixed point where sigma maximizes the REML likelihood of\nthe working linear mixed model (BTm stops at its tolerance, about 1e-7 from it); sigma at the boundary 0 gives the\nglm. A player with a missing covariate gets an ability of its own (as BTm).\n\nEquivalent to `BradleyTerry2::BTm()` in R.",
     "ja": "一対比較のための Bradley-Terry モデルです: player1 が player2 に勝つ確率は `link^-1(lambda_1 - lambda_2)` です。`\"~ ..\"` では各対象が能力 (基準の能力は 0) を持ち、モデルは 2 つの対象の +1 / -1 のデザインに対する切片なしの二項 glm です。対戦レベルの変数はその差を加えます。対象の共変量と対象の変量効果 (`\"~ x[..] + (1 | ..)\"`) では、能力は `x_j' beta + e_j`、`e ~ N(0, sigma^2)` で、作業用の線形混合モデルの REML 尤度を sigma が最大にする固定点まで PQL で当てはめます (BTm は許容誤差で止まり、固定点から 1e-7 程度離れます)。sigma が境界 0 のときは glm になります。共変量が欠測の対象には、BTm と同じく固有の能力を与えます。\n\nR の `BradleyTerry2::BTm()` と同等です。"
+  },
+  "clm#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clm#@param data": {
+    "hash": "804617eb5ffd",
+    "en": "The data frame: an object of columns.",
+    "ja": "データフレームです (列のオブジェクト)。"
+  },
+  "clm#@param formula": {
+    "hash": "59f33137a672",
+    "en": "A formula such as `\"rating ~ temp + contact\"`; the response a factor (its levels in order).",
+    "ja": "`\"rating ~ temp + contact\"` のような式です。応答変数は因子です (水準は順序どおりです)。"
+  },
+  "clm#@param options": {
+    "hash": "d7f5ca32eeb4",
+    "en": "The scale and nominal formulas, link, threshold structure, weights, start, contrasts and levels.",
+    "ja": "尺度と名義の式、リンク、閾値の構造、重み、初期値、対比、水準です。"
+  },
+  "clm#@returns": {
+    "hash": "a22373bde123",
+    "en": "The fit (R's `clm` object).",
+    "ja": "当てはめの結果です (R の `clm` オブジェクト)。"
+  },
+  "clm#summary": {
+    "hash": "332988341e2e",
+    "en": "Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,\nloglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.\nEquivalent to R's `ordinal::clm()`.\n\nThe estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),\non model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common\nshift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit.",
+    "ja": "累積リンクモデルを当てはめます: 比例オッズモデルとその拡張です。リンクは logit、probit、cloglog、\nloglog、cauchit を使えます。閾値は構造化でき、名義効果 (部分比例オッズ) と尺度効果を持てます。R の `ordinal::clm()` と同等です。\n\n推定値は最適値まで反復して求めます (Newton ステップが相対 1e−10 未満になるまで。R は |gradient| < 1e−6 で停止します)。モデル行列は 2 のべき乗で尺度化します (閾値の構造が共通のシフトを持つ場合は、位置の列も中心化します)。そのため、1e±300 の共変量、1e±200 の重み、大きな共通の値があっても、当てはめは変わりません。"
+  },
+  "clmAnova#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmAnova#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": "{@link clm} が返した当てはめです。"
+  },
+  "clmAnova#@param rest": {
+    "hash": "119c7d135d54",
+    "en": "More fits (likelihood-ratio tests), or the options of the one-fit table.",
+    "ja": "尤度比検定のための追加の当てはめ、または 1 つの当てはめの表のオプションです。"
+  },
+  "clmAnova#@returns": {
+    "hash": "3ec7f3d4a161",
+    "en": "The table.",
+    "ja": "表です。"
+  },
+  "clmAnova#summary": {
+    "hash": "45532edf1ac3",
+    "en": "Analysis of deviance for cumulative link models: with one fit, the Type I, II or III table of Wald χ² tests of the\nlocation terms (SAS definitions, as lmerTest); with several fits (clm or clmm), likelihood-ratio tests sorted by the\nnumber of parameters. Equivalent to R's `ordinal::anova.clm()`.",
+    "ja": "累積リンクモデルの逸脱度分析です: 当てはめが 1 つの場合は、位置の項の Wald χ² 検定の Type I、II、または III の表です (SAS の定義。lmerTest と同じ)。当てはめが複数 (clm または clmm) の場合は、パラメータ数の順に並べた尤度比検定です。R の `ordinal::anova.clm()` と同等です。"
+  },
+  "clmConfint#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmConfint#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": "{@link clm} が返した当てはめです。"
+  },
+  "clmConfint#@param options": {
+    "hash": "2726e7391d2a",
+    "en": "The method, level and coefficients.",
+    "ja": "方法、水準、係数です。"
+  },
+  "clmConfint#@returns": {
+    "hash": "ba1e84a0947d",
+    "en": "The limits, one row per coefficient (scale coefficients named `sca.<name>` in the profile intervals, as R).",
+    "ja": "下限と上限です。係数ごとに 1 行あります (プロファイル区間では、尺度の係数は R と同じく `sca.<name>` という名前になります)。"
+  },
+  "clmConfint#summary": {
+    "hash": "7db9c5cd5cdd",
+    "en": "Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the\nlikelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.\nR interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.",
+    "ja": "累積リンクモデルの信頼区間です: プロファイル尤度 (位置と尺度の係数について、尤度比統計量の符号付き平方根の正確な限界) または Wald です。R の `ordinal::confint.clm()` と同等です。\nR は約 8 点のプロファイルのステップを通るスプラインを補間し (約 1e−5 ずれます)、`parm` を無視します。"
+  },
+  "clmNominalTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmNominalTest#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": "{@link clm} が返した当てはめです。"
+  },
+  "clmNominalTest#@param options": {
+    "hash": "4ec67f044080",
+    "en": "The terms to test.",
+    "ja": "検定する項です。"
+  },
+  "clmNominalTest#@returns": {
+    "hash": "89f514cbd127",
+    "en": "The table: Df, logLik, AIC, LRT, Pr(>Chi) (NaN on the `<none>` row and for a refit that fails).",
+    "ja": "表です: Df、logLik、AIC、LRT、Pr(>Chi) (`<none>` の行と、再当てはめに失敗した場合は NaN です)。"
+  },
+  "clmNominalTest#summary": {
+    "hash": "0dcc7c60204e",
+    "en": "Likelihood-ratio tests of the proportional odds assumption: each term of the location formula moved to the nominal\npart (and each term of the scale part copied to it), one at a time. Equivalent to R's `ordinal::nominal_test()`.",
+    "ja": "比例オッズの仮定の尤度比検定です: 位置の式の各項を、一度に 1 項ずつ名義部分に移します (尺度部分の各項もそれに複製します)。R の `ordinal::nominal_test()` と同等です。"
+  },
+  "clmPredict#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmPredict#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": "{@link clm} が返した当てはめです。"
+  },
+  "clmPredict#@param options": {
+    "hash": "d9739b02c1a7",
+    "en": "New data, the type, standard errors, intervals and level.",
+    "ja": "新しいデータ、type、標準誤差、区間、水準です。"
+  },
+  "clmPredict#@returns": {
+    "hash": "e30a87d6f7f6",
+    "en": "R's list of predictions.",
+    "ja": "R の予測のリストです。"
+  },
+  "clmPredict#summary": {
+    "hash": "afe2c88cdb0a",
+    "en": "Predict from a cumulative link model: category probabilities, classes, cumulative probabilities or linear\npredictors, with standard errors (delta method) and confidence intervals. Equivalent to R's `ordinal::predict.clm()`.\n\nDifferences from R (docs/differences-from-r.md): with the response in `newdata` the predictions are for its\ncategories as documented (R 4.6.2 with ordinal 2026.7.26 fails with \"non-conformable arguments\"); the outer\nlinear predictors are ±Infinity (R: ±1e5 − xβ); the intervals of `cum.prob` are formed on the logit scale as those\nof `prob` (R's are symmetric on the probability scale and can leave [0, 1]).",
+    "ja": "累積リンクモデルからの予測です: カテゴリの確率、クラス、累積確率、または線形予測子を、標準誤差 (デルタ法) と信頼区間とともに返します。R の `ordinal::predict.clm()` と同等です。\n\nR との違い (docs/differences-from-r.md): `newdata` に応答変数がある場合、予測は文書どおりそのカテゴリに対するものになります (R 4.6.2 と ordinal 2026.7.26 では \"non-conformable arguments\" で失敗します)。外側の線形予測子は ±Infinity です (R では ±1e5 − xβ です)。`cum.prob` の区間は、`prob` と同じく logit 尺度で作ります (R のものは確率尺度上で対称であり、[0, 1] の外に出ることがあります)。"
+  },
+  "clmScaleTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmScaleTest#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": "{@link clm} が返した当てはめです。"
+  },
+  "clmScaleTest#@param options": {
+    "hash": "4ec67f044080",
+    "en": "The terms to test.",
+    "ja": "検定する項です。"
+  },
+  "clmScaleTest#@returns": {
+    "hash": "aab24173f777",
+    "en": "The table: Df, logLik, AIC, LRT, Pr(>Chi).",
+    "ja": "表です: Df、logLik、AIC、LRT、Pr(>Chi)。"
+  },
+  "clmScaleTest#summary": {
+    "hash": "ca22b32d6fa9",
+    "en": "Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time.\nEquivalent to R's `ordinal::scale_test()`.",
+    "ja": "尺度効果の尤度比検定です: 位置の式の各項を、一度に 1 項ずつ尺度部分に加えます。\nR の `ordinal::scale_test()` と同等です。"
+  },
+  "clmSummary#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmSummary#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": "{@link clm} が返した当てはめです。"
+  },
+  "clmSummary#@returns": {
+    "hash": "6218406ae259",
+    "en": "The coefficient table.",
+    "ja": "係数の表です。"
+  },
+  "clmSummary#summary": {
+    "hash": "d6935b93e1ab",
+    "en": "Summary of a cumulative link model: estimates, standard errors (observed information), Wald z statistics and\np-values (R's `coef(summary(fit))`). Equivalent to R's `ordinal::summary.clm()`.",
+    "ja": "累積リンクモデルの要約です: 推定値、標準誤差 (観測情報に基づく)、Wald の z 統計量と p 値 (R の `coef(summary(fit))`) です。R の `ordinal::summary.clm()` と同等です。"
+  },
+  "clmVcov#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "clmVcov#@param fit": {
+    "hash": "145a74bd3d7d",
+    "en": "A fit returned by {@link clm}.",
+    "ja": "{@link clm} が返した当てはめです。"
+  },
+  "clmVcov#@returns": {
+    "hash": "6d2762351501",
+    "en": "The covariance matrix, aliased coefficients left out (entries beyond the double range overflow to ±Infinity).",
+    "ja": "共分散行列です。縮退した係数は除きます (倍精度の範囲を超える要素は ±Infinity にオーバーフローします)。"
+  },
+  "clmVcov#summary": {
+    "hash": "e9e552bb4c51",
+    "en": "Covariance of the estimated coefficients (the inverse of the observed information). Equivalent to R's `ordinal::vcov.clm()`.",
+    "ja": "推定係数の共分散です (観測情報の逆行列)。R の `ordinal::vcov.clm()` と同等です。"
   },
   "countsToBinomial#summary": {
     "hash": "e75618ba03d1",

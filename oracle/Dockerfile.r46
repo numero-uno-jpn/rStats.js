@@ -190,3 +190,10 @@ RUN install2.r --error --skipinstalled emmeans estimability pbkrtest lmerTest \
     && Rscript -e 'pk <- c("emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm", "lme4"); \
                    for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
                    cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Ordinal models (1.25.0), in a layer of its own: ordinal (clm, clmm, clm2, clmm2) with ucminf and numDeriv (its
+# optimisers and derivatives); MASS (polr) and emmeans came before.
+RUN install2.r --error --skipinstalled ordinal ucminf numDeriv \
+    && Rscript -e 'pk <- c("ordinal", "ucminf", "numDeriv", "emmeans", "MASS"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
