@@ -262,3 +262,9 @@ nothing when every group has a single test.
    aliased columns are left out of the inverse, their coefficients set to 0 and the estimability checked with the null
    basis of each response's block, as for lm (the first response's route means equal the univariate lm's).
 5. regrid, glmer and lmer with nesting: checked (regrid's route rates are the means of their drugs' rates).
+6. **Demo examples.** A first version of the nesting example excluded "Mollycoddle" from the pairs of the drug
+   means without by; there the labels are "Mollycoddle oral", and R silently ignored the unknown label (rStats.js
+   threw an error: Choice 20). The example now uses "Mollycoddle oral". Its tukey p values differ from R's by up to
+   3e-4 relative (9.33957e-6 against R's 9.33676e-6 for k 3, df 9: the independent integration of 4.1 gives
+   9.339572507598e-6, rStats.js's), and R's Šidák p near 3.5e-8 differs in the 9th digit (R's 1 − (1 − p)^m loses
+   digits; rStats.js uses expm1 and log1p): the examples' tolerances are 5e-4 and 1e-7.
