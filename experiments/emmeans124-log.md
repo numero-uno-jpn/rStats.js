@@ -275,3 +275,11 @@ Reviewing Choice 15 with the user: rStats.js first used the correlation of the s
 estimates, 1b.2); since it is not certain that R's choice is an error (an approximation either way), the user decided
 to follow R (the correlation of the estimates) and to report the point to emmeans' developer later, deciding again
 with the answer. The test of 1b.2 now checks R's value (0.0027574, 0.99829).
+
+## 8: speed of Kenward-Roger with nesting (2026-11-29)
+
+lmer `y ~ route + drug + (1 | S)` (20 drugs nested in 4 routes, 30 subjects crossed, simulated): the first summary
+(which computes KR's adjusted covariance, then reused) takes 21, 54, 190 and 728 ms for n = 200, 600, 1200 and 2400
+(about n², KR's n × n matrices as in 1.23.0, the nesting adds nothing); the pairs within the routes (40 rows) 10-15 ms
+and the joint tests 4-8 ms afterwards. A first design made the subjects identical to the drugs (both functions of
+i mod 20): lmer did not converge, as expected for a random effect confounded with a fixed one; not a defect.
