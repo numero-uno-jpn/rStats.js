@@ -35,6 +35,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - Outer weights of two or more averaged factors with lm weights of 1e±200 gave NaN (the product of the margins left
   the range); the frequencies are now scaled by powers of two (also for nuisance factors' proportional weights).
 - Summaries whose degrees of freedom are all NaN use the asymptotic column names (`asymp.LCL`, `asymp.UCL`), as R.
+- Estimated marginal means of a manova fit with a rank-deficient design (aliased columns, as with nested factors) were
+  all NaN; the aliased columns are now handled as for lm.
 
 ## 1.23.0 - 2026-11-29
 

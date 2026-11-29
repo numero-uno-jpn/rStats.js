@@ -306,13 +306,30 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
   const k = fit.responseNames.length;
   const scales = Array.from({ length: p }, (_, j) => columnScale(X.map((r) => r[j]!)));
   const Xs = X.map((r) => r.map((v, j) => v / scales[j]!));
-  const XtX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => Xs.reduce((s, r) => s + r[a]! * r[b]!, 0)));
-  const inv = symInv(XtX).map((r, a) => r.map((v, b) => v / (scales[a]! * scales[b]!)));
+  // aliased columns (NaN coefficients of a rank-deficient design, as with nested factors): left out of the inverse,
+  // their coefficients 0 and the estimability checked with the null basis, as for lm
+  const aliased = Array.from({ length: p }, (_, a) => Number.isNaN(fit.coefficients[a]![0]!));
+  const keep = aliased.map((al, a) => (al ? -1 : a)).filter((a) => a >= 0);
+  const XtX = keep.map((a) => keep.map((b) => Xs.reduce((s, r) => s + r[a]! * r[b]!, 0)));
+  const invK = symInv(XtX);
+  const inv: number[][] = Array.from({ length: p }, () => new Array<number>(p).fill(0));
+  keep.forEach((a, i) => keep.forEach((b, j) => {
+    inv[a]![b] = invK[i]![j]! / (scales[a]! * scales[b]!);
+  }));
   const df = fit.residualDf;
   const sigma = fit.residualSSP.map((r) => r.map((v) => v / df));
   const cov: number[][] = Array.from({ length: k * p }, (_, i) => Array.from({ length: k * p }, (_, j) => sigma[Math.floor(i / p)]![Math.floor(j / p)]! * inv[i % p]![j % p]!));
   const bhat: number[] = [];
-  for (let j = 0; j < k; j++) for (let a = 0; a < p; a++) bhat.push(fit.coefficients[a]![j]!);
+  for (let j = 0; j < k; j++) for (let a = 0; a < p; a++) bhat.push(aliased[a] ? 0 : fit.coefficients[a]![j]!);
+  let nullBasis = NO_NULL;
+  if (aliased.some(Boolean)) {
+    // (the null basis of each response's block)
+    const nb = nullBasisOf(X, aliased);
+    nullBasis = {
+      basis: Array.from({ length: k }, (_, j) => nb.basis.map((v) => Array.from({ length: k * p }, (_, i) => (Math.floor(i / p) === j ? v[i % p]! : 0)))).flat(),
+      scales: Array.from({ length: k * p }, (_, i) => nb.scales[i % p]!),
+    };
+  }
   const coefNames = fit.responseNames.flatMap((r) => fit.coefficientNames.map((c) => `${r}:${c}`));
   return {
     kind: "lm",
@@ -322,7 +339,7 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
     cov,
     covExp: new Array<number>(k * p).fill(0),
     sd: 1,
-    nullBasis: NO_NULL,
+    nullBasis,
     data,
     rhs: info.rhs,
     rowsOf: (nd) => predictionMatrix(info, nd),

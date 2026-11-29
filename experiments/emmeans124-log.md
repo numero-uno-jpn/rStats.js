@@ -257,3 +257,8 @@ nothing when every group has a single test.
    (first version: the error "fewer than 2 levels left" for that group).
 3. A test scaling the response by 1e300 and a covariate by 1e-300 at once failed: the slope 1e600 is not a double
    (lm's coefficient Inf). Not a defect; the test scales them separately.
+4. **manova with a rank-deficient design** (a multivariate response with nested factors, `cbind(resp, y2) ~ route +
+   drug`): every mean NaN; the aliased coefficients (NaN) entered the inverse of X'X (also in 1.23.0). Fixed: the
+   aliased columns are left out of the inverse, their coefficients set to 0 and the estimability checked with the null
+   basis of each response's block, as for lm (the first response's route means equal the univariate lm's).
+5. regrid, glmer and lmer with nesting: checked (regrid's route rates are the means of their drugs' rates).

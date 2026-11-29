@@ -4,8 +4,10 @@
 // (sums and products of frequencies), large nests, boolean and numeric grouping factors, nuisance factors.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { lm } from "../src/index.js";
-import { contrast, emmeans, emmSummary, emmTest, jointTests, pairs, refGrid, type EmmSummary } from "../src/entries/emmeans.js";
+import { glm, lm } from "../src/index.js";
+import { glmer } from "../src/entries/mixed.js";
+import { manova } from "../src/entries/multivariate.js";
+import { contrast, emmeans, emmSummary, emmTest, jointTests, pairs, refGrid, regrid, type EmmSummary } from "../src/entries/emmeans.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/emmeans124.json", import.meta.url), "utf8")) as Record<string, any>;
 const o = fx.edge;
@@ -230,4 +232,39 @@ describe("nesting with scales and a hierarchy", () => {
       (jb.data["F.ratio"] as number[]).forEach((v, i) => expect(relErr(v, ja.data["F.ratio"]![i] as number)).toBeLessThan(1e-9));
     });
   }
+});
+
+describe("nesting with other fits and regrid", () => {
+  const cnt = [2, 5, 3, 8, 6, 4, 9, 12, 7, 10, 3, 4, 6, 15, 8, 9, 7];
+  const S = Array.from({ length: 17 }, (_, i) => ["s1", "s2", "s3", "s4"][i % 4]!);
+  it("regrid of nested means: the route rate is the mean of its drugs' rates", () => {
+    const f = glm("cnt ~ route + drug", { ...d, cnt }, { family: "poisson" });
+    const drugs = emmSummary(regrid(emmeans(f, "drug")));
+    const routes = emmSummary(emmeans(regrid(emmeans(f, "drug")), "route"));
+    for (const r of ["injection", "oral", "topical"]) {
+      const m = (drugs.data.rate as number[]).filter((_, i) => drugs.data.route![i] === r);
+      const k = (routes.data.route as string[]).indexOf(r);
+      expect(Math.abs(m.reduce((a, b) => a + b, 0) / m.length - (routes.data.rate![k] as number))).toBeLessThan(1e-12);
+    }
+    expect(emmSummary(pairs(regrid(emmeans(f, "drug", { by: "route" })))).data.route).toEqual(["injection", "oral", "oral", "oral"]);
+  });
+  it("glmer: nesting detected, route means on the response scale", () => {
+    const b = [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1];
+    const f = glmer("b ~ route + drug + (1 | S)", { ...d, b, S }, { family: "binomial" });
+    expect(refGrid(f).nesting).toEqual({ drug: ["route"] });
+    const s = emmSummary(emmeans(f, "route"), { type: "response" });
+    expect(s.data.route).toEqual(["injection", "oral", "topical"]);
+    for (const p of s.data.prob as number[]) expect(p > 0 && p < 1).toBe(true);
+  });
+  it("manova: a multivariate response with nesting", () => {
+    const y2 = resp.map((v, i) => v * 0.5 + (i % 3));
+    const f = manova("cbind(resp, y2) ~ route + drug", { ...d, y2 });
+    const g = refGrid(f);
+    expect(g.nesting).toEqual({ drug: ["route"] });
+    const s = emmSummary(emmeans(f, "route", { by: "rep.meas" }));
+    expect(s.data.route).toEqual(["injection", "oral", "topical", "injection", "oral", "topical"]);
+    // the first response's route means are those of the univariate lm
+    const u = emmSummary(emmeans(lm("resp ~ route + drug", d), "route"));
+    (u.data.emmean as number[]).forEach((v, i) => expect(Math.abs(v - (s.data.emmean![i] as number))).toBeLessThan(1e-11));
+  });
 });
