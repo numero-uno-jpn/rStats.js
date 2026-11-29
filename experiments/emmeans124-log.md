@@ -296,3 +296,12 @@ evaluation). Statistically: with ρ > 0 and opposite boundary signs R's p values
 the plug-in of the estimates' signs is a reasonable first-order correction; the strict alternative is the maximum
 over all sign patterns. Decision (the user, 2026-11-29): treat it as R's error, use the plug-in (rStats.js's first
 implementation, log 7 reverted); the report to the developer remains to be written.
+
+## 10: the reproduction for the report (2026-11-29)
+
+`emmeans124-report.R` (PlantGrowth, `lm(weight ~ group)`): trt2 − ctrl (+0.494) and trt1 − ctrl (−0.371), correlation
++0.5, δ = 0.8. R's mvt p values (0.2283, 0.1159) equal pmvt with the correlation of the estimates; with the
+sign-aligned correlation (−0.5) they are (0.2790, 0.1351). R's mvt values are **smaller than Bonferroni's** (0.2821,
+0.1355), which bounds the familywise error rate: R's adjustment is anti-conservative here, as the review (9) said. A
+first version (the user's script with contrasts trt2 − ctrl and ctrl − trt1) gave estimates of one sign (0.494,
+0.371), for which both correlations agree: no difference.
