@@ -13,6 +13,42 @@
 ブランチ `dev/survival-1.26`・`dev/ordinal-1.25`・`dev/next-1.24` は残してある (消すならユーザーに確かめる。中身は archive/ のタグ)。
 **次:** ROADMAP の Next の 1 = メタ分析の残り [metafor の rma.mh・rma.peto・rma.glmm・rma.mv] (1.27.0)。範囲を決めるところから。
 
+**1.27.0 の始め方 (セッション 49、ユーザーの指示「次のセッションで 1.27.0 をやる」、2026-11-29):**
+1. `cd ~/repos/EMUYN/rStats.js && git checkout main` (main = v1.26.0 + HANDOFF・報告の文案のコミット、push していない)。作業ブランチを
+   `git checkout -b dev/meta-1.27` で作る (手元だけ、公開時に main へ squash。これまでと同じ)。
+2. **既にあるもの (重ねないこと):** `src/models/metaAnalysis.ts` の metafor の `escalc`・`rma` (11 の推定量、メタ回帰)・
+   `confintRma`・`predictRma`・`regtest` (1.5.0)、`src/meta/` の meta (`metagen`〜`trimfill`、`metabin.ts`・`metagen.ts`・
+   `metaextra.ts`・`metaother.ts`) と netmeta (1.20.0)、`/plot` の `forestPlotData`・`funnelPlotData`・`netgraphData`。
+3. **範囲をユーザーと決める (席を外す前に聞く、推奨を付けて AskUserQuestion で 1 つずつ):** 候補は ROADMAP の Next の 1:
+   - metafor の `rma.mh` (Mantel-Haenszel: OR・RR・RD・IRR、層の連続性補正の扱い) と `rma.peto` (Peto の OR)。
+   - `rma.glmm` (一般化線形混合モデル: model = UM.FS・UM.RS・CM.EL・CM.AL の範囲をどこまで。lme4 の glmer を土台に使えるか、
+     条件付き尤度は数値積分が要る)。
+   - 多層の `rma.mv` (random = ~ 1 | study/esid、struct (CS・HCS・UN・AR など) の範囲、method ML/REML、R の V 行列、
+     profile、`ranktest` を入れるか)。
+   - meta の異質性の区間の水準を R と照合する件 (ROADMAP に記載)。
+   - 描画用のデータ (rma.mv のフォレスト、L'Abbé の図など) と手引きの章 (第 5 章「メタ分析」?、英日)。
+   - emmeans の rma 対応は metafor 側 (emmprep) なので入れるか確かめる。
+4. **準備:** R のイメージには metafor (と metadat) が既にある (チェッカーの ALLOWED_PACKAGES にもある)。`rma.mv`・`rma.glmm` の
+   依存 (lme4・BiasedUrn・numDeriv など、`rma.glmm` の CM.EL は BiasedUrn) が入っているか R の中で確かめ、無ければ層を足して
+   arm64・x86_64 を作り直す。公開名を REFERENCE_FUNCTIONS に (`ls("package:metafor")` で、データ集や一般的な語は除く)。
+   Issue を作る (今回と同じく作ってよいか、文案を見せてから)。
+5. **R の実験** はこれまでと同じ: `sh experiments/rx.sh <名前>` (チェッカー → x86_64 の R 4.6.2)、ログ `experiments/meta127-log.md` に
+   時系列で外れも。ヘルプと vignette は文書として読んでよい (`tools::Rd_db("metafor")`)、スクリプトは残さずログに書く。R の
+   コンテナは同時に 1 つ。与えた母数での目的関数を R から取る方法 (rma.mv の `sigma2` 固定、`control`) を最初に探す。
+6. 公開まで 1.26.0 と同じ: 仕様書 (`oracle/meta127-behaviour.md`、Choices に [to confirm])、実装、fixture (`oracle/meta127.R` =
+   実験の写し `oracle/_meta127-*.R` をグローバル環境で sys.source)、端のケースの包括的な点検 (最初から計画に: 効果量・分散の
+   尺度 1e±300、分散 0 と巨大、研究 1 つ・k が大きい、事象 0 のセル・全部事象のセル (rma.mh/peto の連続性補正)、層が多い、
+   入れ子が深い、境界 (τ² = 0、ρ = ±1)、欠測)、文書 (英日)・API の訳 (`node scripts/api-ja-extract.mjs` → Haiku のエージェント
+   1 体、新しい型には `@category`)・r-functions (英日、`docs/ja/r-functions.json` に日本語の説明)・デモの例 (JSON を直して
+   `node scripts/demo-examples.mjs`、`npm run oracle -- demo`)・`node scripts/option-keys.mjs --write`・版・size・typedoc の
+   「含まれない型」の警告・CI の browser・証拠のタグ `archive/meta-1.27`・Issue に記録のコメント。
+**1.26.0 で学んだこと (次も):** R の内部の式は「設計した入力 + 候補の式」で 1 回目に当たることが多い (IPL、I-likelihood)。R の
+近似の細部 (最初の項・切片だけ・b の尺度) は対照の当てはめを並べて切り分けられた。R の出力が R 自身の別の出力と整合しないとき
+(coxme の疎な df) は R の中で整合性を計算して示すと強い証拠になる (外部 LLM のソース調査とユーザーの判断へ)。**バンドルを
+またぐ当てはめの情報は sharedWeakMap で共有する** (しないとブラウザのデモだけ失敗する)。収束判定は尺度に依らない形に (重み
+1e−300 で Newton の減少量だけでは止まる)。大きな群は遅延の和で O(n) に。
+**守ること:** push・タグ・公開・GitHub への書き込みはユーザーの確認なしにしない。R・GPL のソースは読まない。
+
 ## (済み) セッション 49 で最初にやること: 1.26.0 の公開の残り (2026-11-29、セッション 48 の終わりに書いた)
 
 **1.26.0 の公開 (2026-11-29、ユーザーの指示「進めろ」):** main `75328122` (作業ブランチ `dev/survival-1.26` を squash、中身は同じ)
