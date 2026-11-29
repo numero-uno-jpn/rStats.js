@@ -6,6 +6,15 @@
 
 ## セッション 50 で最初にやること: 1.27.0 の確認と公開 (2026-11-29、セッション 49 の終わりに書いた)
 
+**公開の進み (2026-11-29、ユーザーの指示「コミットしてよい。公開に進め」):** 作業ブランチにコミット (`7487f2a0`)、main に squash の 1
+コミット `790f3eb8` (中身は同じ) を push、CI (Node 22・24、ブラウザ) と Pages が緑、タグ v1.27.0 で Release が緑、npm に段階
+(stage id `3e9d5ec6-46e3-410d-97fd-cc6b3c622d4a`)。証拠のタグ `archive/meta-1.27` (push 済み)。**npm の承認はユーザー**
+(`npm stage approve 3e9d5ec6-46e3-410d-97fd-cc6b3c622d4a`、Mac の対話端末で。手元の npm のログインが切れていて `npm stage list`
+が E401: 先に `npm login`)。**残り:** 承認後の確認 (jsDelivr の dist/rstats.js・tests.js・plot.js・emmeans.js、Pages の手引き
+第 5 章 (英日)・API v1.27.0 (英日)・公開中のデモ)、Issue #577 へのコメント (文案 `experiments/meta127-issue-comment.md`) と
+閉じること (まだ確認を取っていない)、手元のブランチ `dev/meta-1.27` ほかを消すか (ユーザーに確かめる)。この HANDOFF の更新は
+main で push していない。
+
 **状態:** 手元の作業ブランチ `dev/meta-1.27` (main `f4f09eab` = v1.26.0 + HANDOFF・報告の文案、push していない)。**変更は
 すべて未コミット** (CLAUDE.md の「コミットは提案」に従い、ユーザーの確認を待つ)。版は 1.27.0 (package.json・lock、CHANGELOG
 2026-11-29、README 英日の Status と CDN、ROADMAP 英日 (Next の 1 を消した)、demo/app.js の VERSION)。
