@@ -126,7 +126,9 @@ export function frailtySpec(call: Call, label: string): FrailtySpec {
 export interface CoxphFrailty {
   /** The term's label, such as `"frailty(litter)"`. */
   term: string;
+  /** The frailty's distribution. */
   distribution: "gamma" | "gaussian";
+  /** How θ was chosen. */
   method: "em" | "reml" | "aic" | "df" | "fixed";
   /** The variance of the random effect. */
   theta: number;
@@ -138,6 +140,7 @@ export interface CoxphFrailty {
   df: number;
   /** The term's Wald test: chi-squared, degrees of freedom (`df`), upper tail (R's printout). */
   chisq: number;
+  /** The upper chi-squared tail of `chisq` on `df`. */
   pValue: number;
   /** The penalty at the solution (R's `penalty[2]`: b'b/(2θ) + (q/2) log(2πθ) gaussian, Σ (e^b − b − 1)/θ gamma). */
   penalty: number;

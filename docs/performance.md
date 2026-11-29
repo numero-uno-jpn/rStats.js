@@ -99,6 +99,18 @@ optimum). There is no size limit: 100000 rows take about 13 s.
 | poisson with 9 predictors `+ (1 \| g)`, 200 groups | 4000 | 1.5 s |
 | poisson `y ~ x + (1 \| g)`, 1000 groups | 100000 | 12.9 s |
 
+coxme (1.26.0) maximises the Laplace approximation of the integrated partial likelihood; each value of the variances
+is an inner Newton-Raphson fit of the penalized partial likelihood, whose information costs O(events × q²) for q
+random coefficients, or O(n) for the coefficients of R's sparse approximation (accumulated lazily). On an M-series Mac:
+
+| Model | n | rStats.js |
+|---|---|---|
+| rats `Surv(time, status) ~ rx + (1 \| litter)`, 100 litters, exact | 300 | 0.3 s |
+| eortc `Surv(y, uncens) ~ trt + (1 \| center)`, 37 centres | 2323 | 2.6 s |
+| eortc `~ trt + (1 \| center/trt)`, 74 + 37 levels | 2323 | 3.9 s |
+| `~ x + (1 \| g)`, 2000 groups (sparse), at a given variance | 20000 | 0.8 s |
+| `~ x + (1 \| g)`, 2000 groups (sparse), the variance estimated | 20000 | 5.7 s |
+
 ## Bundle size
 
 `npm run size` (`scripts/size.mjs`) bundles each import from the built `dist/` with esbuild, then minifies and gzips

@@ -298,15 +298,16 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 1.6 KB |
 | `setSeed`, `rnorm` | 2.0 KB |
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 26.2 / 27.9 / 38.4 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 26.3 / 27.9 / 38.5 KB |
 | `qbeta` / `pt` and `qt` | 43.9 / 40.4 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 48.6 / 65.6 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 27.0 / 77.5 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 54.9 / 74.0 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 33.1 / 22.2 / 8.0 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 29.4 / 66.2; 72.9 KB |
-| everything in the main entry point (`dist/rstats.js`) | 401.5 KB |
-| everything in `/emmeans` | 113.7 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 48.7 / 65.7 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 27.0 / 77.6 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 55.0 / 74.0 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 33.2 / 22.2 / 8.0 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 29.4 / 66.2; 73.0 KB |
+| `coxme` with all its methods (from `/mixed`) | 57.0 KB |
+| everything in the main entry point (`dist/rstats.js`) | 412.3 KB |
+| everything in `/emmeans` | 114.2 KB |
 
 (`npm run size` measures these.)
 

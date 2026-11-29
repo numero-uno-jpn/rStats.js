@@ -164,6 +164,11 @@
     "en": "For several fits, their formulas.",
     "ja": "複数の当てはめの場合は、それぞれの式です。"
   },
+  "CoxmeAnovaResult.rows#summary": {
+    "hash": "eff6c9242909",
+    "en": "The table's rows.",
+    "ja": "表の行です。"
+  },
   "CoxmeAnovaRow#summary": {
     "hash": "5591eaa3c6ca",
     "en": "A row of {@link coxmeAnova}'s table.",

@@ -24,7 +24,9 @@
 // the IPL, the variance and so the estimates are those of the approximation, as R's. `sparse: false` gives the exact
 // Laplace approximation.
 
+import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pchisq } from "../distributions/chisq.js";
+import type { CoxphFormulaResult } from "./coxph.js";
 import type { GroupLabel } from "../htest/groups.js";
 import { formatR } from "../htest/core/simulate.js";
 import { Warnings, reported } from "../internal/warnings.js";
@@ -1053,7 +1055,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
 }
 
 /** The pieces of a coxme fit's formula and its data (for anova's refits) */
-const FITS = new WeakMap<object, { lhs: string; fixedTerms: string[]; strataTerms: string[]; bars: string[]; data: DataFrame; options: CoxmeOptions }>();
+const FITS = sharedWeakMap<object, { lhs: string; fixedTerms: string[]; strataTerms: string[]; bars: string[]; data: DataFrame; options: CoxmeOptions }>("coxmeFits");
 
 /**
  * Predictions of a coxme fit: the linear predictors Xβ + Zb of the rows used (`"lp"`, not centred, as R's) or their
@@ -1105,16 +1107,13 @@ export interface CoxmeAnovaRow {
  * @category Mixed models
  */
 export interface CoxmeAnovaResult {
+  /** The table's rows. */
   rows: CoxmeAnovaRow[];
   /** For several fits, their formulas. */
   formulas?: string[];
 }
 
-interface CoxphLike {
-  loglik: readonly number[];
-  coefficients: readonly number[];
-  formula?: string;
-}
+type CoxphLike = Pick<CoxphFormulaResult, "loglik" | "coefficients" | "formula">;
 
 const isCoxme = (f: unknown): f is CoxmeResult => typeof f === "object" && f !== null && "varCorr" in f && "ranef" in f;
 
@@ -1143,7 +1142,7 @@ const isCoxme = (f: unknown): f is CoxmeResult => typeof f === "object" && f !==
  *
  * @category Mixed models
  */
-export function coxmeAnova(...fits: (CoxmeResult | CoxphLike)[]): CoxmeAnovaResult {
+export function coxmeAnova(...fits: (CoxmeResult | CoxphFormulaResult)[]): CoxmeAnovaResult {
   if (fits.length === 0) throw new RangeError("coxmeAnova needs a fit");
   const row = (name: string, loglik: number, prev: { loglik: number; df: number } | undefined, df: number): CoxmeAnovaRow => {
     if (prev === undefined) return { name, loglik, chisq: NaN, df: NaN, pValue: NaN };

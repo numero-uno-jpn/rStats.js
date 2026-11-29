@@ -17,6 +17,7 @@
 // chapters 4 (score residuals, Efron's weighting of tied deaths) and 7 (dfbeta residuals, clustering, the robust score
 // test).
 
+import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pchisq } from "../distributions/chisq.js";
 import { qnorm } from "../distributions/normal.js";
 import type { GroupLabel } from "../htest/groups.js";
@@ -1063,7 +1064,7 @@ function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOpt
 }
 
 /** The arrays and options a formula fit was made of (for survfit on the fit) */
-const COX_FRAMES = new WeakMap<object, { frame: SurvFrame; options: CoxphOptions }>();
+const COX_FRAMES = sharedWeakMap<object, { frame: SurvFrame; options: CoxphOptions }>("coxphFrames");
 
 /** @internal The arrays and options of a coxph formula fit */
 export function coxphFrameOf(fit: object): { frame: SurvFrame; options: CoxphOptions } | undefined {

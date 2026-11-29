@@ -339,6 +339,11 @@
     "en": "The term's degrees of freedom.",
     "ja": "項の自由度です。"
   },
+  "CoxphFrailty.distribution#summary": {
+    "hash": "16ee300bd22a",
+    "en": "The frailty's distribution.",
+    "ja": "フレイルティの分布です。"
+  },
   "CoxphFrailty.frail#summary": {
     "hash": "4ed700b8d590",
     "en": "The random coefficients (log frailties), one per level (R's `frail`).",
@@ -358,6 +363,16 @@
     "hash": "9d112750b6a9",
     "en": "The levels of the grouping.",
     "ja": "グループ化の水準です。"
+  },
+  "CoxphFrailty.method#summary": {
+    "hash": "58dba2ff9577",
+    "en": "How θ was chosen.",
+    "ja": "θ を選んだ方法です。"
+  },
+  "CoxphFrailty.pValue#summary": {
+    "hash": "acde989c3d47",
+    "en": "The upper chi-squared tail of `chisq` on `df`.",
+    "ja": "`df` の自由度での `chisq` のカイ二乗分布の上側確率です。"
   },
   "CoxphFrailty.penalty#summary": {
     "hash": "6120c95ca05a",
@@ -2229,6 +2244,11 @@
     "en": "Result of {@link timepoints}.",
     "ja": "{@link timepoints} の結果です。"
   },
+  "TmergeMatchType#summary": {
+    "hash": "8b2038b293ef",
+    "en": "A match type of {@link tmergeCounts}: where a new time fell relative to a subject's intervals.",
+    "ja": "{@link tmergeCounts} のマッチの種類: 新しい時刻が対象者の区間に対してどこに落ちたかです。"
+  },
   "TmergeOperation#summary": {
     "hash": "1ccebbf5f21a",
     "en": "An operation of {@link tmerge}: a time-dependent covariate (`\"tdc\"`: the value from its time on; without `value`\nan indicator 0 before and 1 from the first time), a cumulative count or sum (`\"cumtdc\"`), an event (`\"event\"`:\n`value` or 1 on the interval ending at its time) or a cumulative event count (`\"cumevent\"`).",
@@ -2243,6 +2263,11 @@
     "hash": "f468cd0e8b26",
     "en": "The column of `data2` with the times.",
     "ja": "時刻を入れた `data2` の列です。"
+  },
+  "TmergeOperation.type#summary": {
+    "hash": "0e534e18bd69",
+    "en": "The kind of operation.",
+    "ja": "操作の種類です。"
   },
   "TmergeOperation.value#summary": {
     "hash": "56f5db07707d",
@@ -2265,9 +2290,9 @@
     "ja": "被験者の ID です: 両方のデータセットにある列の名前です。"
   },
   "TmergeOptions.idname#summary": {
-    "hash": "17bdbb8dca5b",
-    "en": "First call: the names of the created id, start and stop columns (R's options idname, tstartname, tstopname).",
-    "ja": "最初の呼び出し時: 作成される ID 列、開始列、終了列の名前です (R のオプション idname、tstartname、tstopname)。"
+    "hash": "5bd0c11d9eb7",
+    "en": "First call: the name of the created id column (R's option idname). Default the `id` column's.",
+    "ja": "最初の呼び出し時: 作成される ID 列の名前です (R のオプション idname)。既定は `id` の列の名前です。"
   },
   "TmergeOptions.naRm#summary": {
     "hash": "3dff10d62848",
@@ -2289,10 +2314,20 @@
     "en": "First call: the column of `data1` with each subject's start (default 0).",
     "ja": "最初の呼び出し時: 被験者ごとの開始時刻を入れた `data1` の列です (既定は 0)。"
   },
+  "TmergeOptions.tstartname#summary": {
+    "hash": "36daec566d7e",
+    "en": "First call: the name of the start column (R's tstartname). Default `\"tstart\"`.",
+    "ja": "最初の呼び出し時: 開始列の名前です (R の tstartname)。既定は `\"tstart\"` です。"
+  },
   "TmergeOptions.tstop#summary": {
     "hash": "c28c7dd493ad",
     "en": "First call: the column of `data1` with each subject's stop (default the subject's last event time).",
     "ja": "最初の呼び出し時: 被験者ごとの終了時刻を入れた `data1` の列です (既定は被験者の最後のイベント時刻)。"
+  },
+  "TmergeOptions.tstopname#summary": {
+    "hash": "3352aec2da5b",
+    "en": "First call: the name of the stop column (R's tstopname). Default `\"tstop\"`.",
+    "ja": "最初の呼び出し時: 終了列の名前です (R の tstopname)。既定は `\"tstop\"` です。"
   },
   "clogit#@example": {
     "hash": "f2167be5edf2",

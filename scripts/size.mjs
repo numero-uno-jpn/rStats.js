@@ -32,6 +32,7 @@ cases.push(["lmer, lmerSummary, lmerContest, lmerAnova (from /mixed)", "lmer, lm
 cases.push(["glmer (from /mixed)", "glmer", mixedEntry]);
 cases.push(["glmer, glmerSummary, glmerAnova, glmerPredict (from /mixed)", "glmer, glmerSummary, glmerAnova, glmerPredict", mixedEntry]);
 cases.push(["clmm with all its methods (from /mixed)", "clmm, clmmSummary, clmmVcov, clmmPredict, clmmAnova", mixedEntry]);
+cases.push(["coxme with all its methods (from /mixed)", "coxme, coxmePredict, coxmeAnova", mixedEntry]);
 
 const regressionEntry = fileURLToPath(new URL("../dist/entries/regression.js", import.meta.url));
 cases.push(["polr (from /regression)", "polr", regressionEntry]);

@@ -97,9 +97,18 @@ options and the match-type counts.
    df reaches the target exactly (R: 10.016 for 10). Recommended: as is.
 7. **The non-sparse gaussian frailty's null loglik** [to confirm]: the PL at β = 0, b = 0 (R subtracts (q/2) log(2πθ),
    which then enters its LR test). Recommended: as is (R's is a quirk).
-8. **survSplit** [to confirm]: the episode of a row with a missing time is NaN (R: 2); no cut points give the data
-   with the start variable (R fails). Recommended: as is.
+8. **survSplit** [to confirm]: the episode of a row with a missing time is NaN (R: 2); its status is copied, as R's
+   help says (R's value is not stable: 1 in experiment 6, 0 in the fixture's run of the same script); no cut points
+   give the data with the start variable (R fails). Recommended: as is.
 9. **The frailty fit's form** [to confirm]: `coefficients` are always the fixed ones and the frailty values are in
    `frailty` (R's non-sparse fits put them in coef as gamma:1, ...); `penalty` is the final one only.
 10. **tt's linear predictors** are in the order of the rows, then the event times (R's own order differs).
 11. **coxmeMlist, refine.n, REML, the t frailty** are not implemented (outside the scope the user chose).
+12. **Errors and warnings at the edges** [to confirm]: coxme with no events, with a grouping of one level, or with a
+    numerically singular penalized information (weights of 1e200) is an error; a frailty term without events is an
+    error; a monotone likelihood gives the warning "the Newton-Raphson iterations did not converge: a coefficient may be
+    infinite". The standard errors come from the scaled variance (exact for covariates of 1e±300), and emmeans uses the
+    variance in units. Recommended: as is.
+13. **Speed**: the sparse coefficients' sums are accumulated lazily (n = 20000 with 2000 groups: 76 s to 6 s); below
+    400 coefficients the Newton direction uses the exact information (quadratic convergence) and the approximation only
+    enters the IPL and the variance at the solution, which is the same point.
