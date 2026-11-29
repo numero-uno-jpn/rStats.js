@@ -13,6 +13,7 @@ import { ptukey1, qtukey1 } from "../distributions/tukey.js";
 import { NO_NULL, buildGrid, isEmmGrid, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
+import { formatDigits } from "../htest/core/simulate.js";
 
 // ---------------------------------------------------------------------------------------------------------------
 // emmeans
@@ -582,8 +583,16 @@ export interface EmmSummaryOptions {
   type?: "link" | "response";
   /** The null value(s) on the linear-predictor scale. Default 0. */
   null?: number | readonly number[];
-  /** -1 (left-tailed, "<"), 0 (two-sided) or 1 (right-tailed, ">"). Default 0. */
-  side?: -1 | 0 | 1 | "<" | ">" | "=" | "!=" | "two-sided" | "left" | "right";
+  /**
+   * -1 (left-tailed: "<", "-", "left", "nonsuperiority"), 0 (two-sided: 2, "=", "!=", "two-sided", "both",
+   * "equivalence") or 1 (right-tailed: ">", "+", "right", "noninferiority"). Default 0.
+   */
+  side?: -1 | 0 | 1 | 2 | "<" | ">" | "=" | "!=" | "-" | "+" | "two-sided" | "both" | "left" | "right" | "equivalence" | "noninferiority" | "nonsuperiority";
+  /**
+   * The threshold δ of equivalence (side 0), non-inferiority (side 1) and non-superiority (side −1) tests, on the
+   * linear-predictor scale (R's `delta`). Default 0 (the ordinary tests). A negative value is taken as |δ| (as R).
+   */
+  delta?: number;
   /** A fixed df for every row (Infinity for asymptotic results). */
   df?: number;
   /** An adjustment across `by` groups of equal size: one of pAdjust's methods or "sidak". */
@@ -607,9 +616,9 @@ export interface EmmSummary {
 const P_ADJUST = ["holm", "hochberg", "hommel", "BH", "BY", "fdr", "bonferroni", "none"];
 
 function sideOf(side: EmmSummaryOptions["side"]): -1 | 0 | 1 {
-  if (side === undefined || side === 0 || side === "=" || side === "!=" || side === "two-sided") return 0;
-  if (side === -1 || side === "<" || side === "left") return -1;
-  if (side === 1 || side === ">" || side === "right") return 1;
+  if (side === undefined || side === 0 || side === 2 || side === "=" || side === "!=" || side === "two-sided" || side === "both" || side === "equivalence") return 0;
+  if (side === -1 || side === "<" || side === "-" || side === "left" || side === "nonsuperiority") return -1;
+  if (side === 1 || side === ">" || side === "+" || side === "right" || side === "noninferiority") return 1;
   throw new RangeError(`invalid 'side': ${String(side)}`);
 }
 
@@ -746,6 +755,11 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   const level = options.level ?? grid.level;
   if (!(level > 0 && level < 1)) throw new RangeError(`${fn}: 'level' must be between 0 and 1`);
   const side = sideOf(options.side);
+  if (options.delta !== undefined && (typeof options.delta !== "number" || Number.isNaN(options.delta) || options.delta === -Infinity)) throw new RangeError(`${fn}: 'delta' must be a single number`);
+  // (R takes a negative delta as |delta|, log124 1.7)
+  const delta = Math.abs(options.delta ?? 0);
+  // the tail of the tests: the equivalence test (delta > 0, side 0) is left-tailed (log124 1.3), the intervals keep `side`
+  const tSide: -1 | 0 | 1 = delta > 0 && side === 0 ? -1 : side;
   const type = options.type ?? grid.type ?? "link";
   const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   const adjustGiven = options.adjust ?? grid.adjust;
@@ -769,7 +783,12 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
 
   const lower = new Array<number>(n).fill(NaN);
   const upper = new Array<number>(n).fill(NaN);
-  const tRatio = est.map((e, i) => (e - nulls[i]!) / se[i]!);
+  // (the help page's statistics: (Q − θ₀ − δ)/SE, (Q − θ₀ + δ)/SE, (|Q − θ₀| − δ)/SE; δ = 0 the ordinary test)
+  const tRatio = est.map((e, i) => {
+    const q = e - nulls[i]!;
+    if (delta === 0) return q / se[i]!;
+    return (side === -1 ? q - delta : side === 1 ? q + delta : Math.abs(q) - delta) / se[i]!;
+  });
   const pv = new Array<number>(n).fill(NaN);
   let ciMethod = "none";
   let pMethod = "none";
@@ -830,10 +849,10 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     }
     // tests
     if (infer[1]) {
-      const a = m === 1 && adjustGiven !== "scheffe" ? "none" : effectiveAdjust(adjustGiven, grid, side, false);
+      const a = m === 1 && adjustGiven !== "scheffe" ? "none" : effectiveAdjust(adjustGiven, grid, tSide, false);
       pMethod = a;
       pCount = m;
-      const raw = rows.map((r) => pValue(tRatio[r]!, df[r]!, side));
+      const raw = rows.map((r) => pValue(tRatio[r]!, df[r]!, tSide));
       let adj: number[];
       switch (a) {
         case "tukey":
@@ -849,13 +868,19 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
           adj = rows.map((r) => (Number.isNaN(tRatio[r]!) ? NaN : Math.min(1, equicorrelatedExceedance(m, df[r]!, Math.abs(tRatio[r]!)))));
           break;
         case "mvt": {
-          const corr = familyCorrelation(grid, rows);
+          let corr = familyCorrelation(grid, rows);
+          if (delta > 0 && side === 0) {
+            // (Choice 15: the statistics (|Q_j − θ₀| − δ)/SE_j are s_j (Q_j − θ_j)/SE_j near the boundary, s_j the sign of
+            // Q_j − θ₀: their correlation is s_i s_j ρ_ij; R uses ρ_ij, log124 1b.2)
+            const sg = rows.map((r) => (est[r]! - nulls[r]! < 0 ? -1 : 1));
+            corr = corr.map((row, i) => row.map((v, j) => sg[i]! * sg[j]! * v));
+          }
           const d = Math.min(...rows.map((r) => df[r]!));
           adj = rows.map((r, i) => {
             const t = tRatio[r]!;
             if (Number.isNaN(t)) return NaN;
-            const q = side === 0 ? Math.abs(t) : side === 1 ? t : -t;
-            const lowerL = rows.map(() => (side === 0 ? -q : -Infinity));
+            const q = tSide === 0 ? Math.abs(t) : tSide === 1 ? t : -t;
+            const lowerL = rows.map(() => (tSide === 0 ? -q : -Infinity));
             const upperL = rows.map(() => q);
             const pr = 1 - mvtProbability({ lower: lowerL, upper: upperL, corr }, d, MVT_EPS, MVT_MAXPTS).value;
             // below MVT_TINY, 1 − P has lost its digits: the sum of the unadjusted p values (Bonferroni's bound, close to
@@ -940,8 +965,10 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   if (infer[1]) {
     if (pMethod !== "none") messages.push(adjustMessage("P value adjustment", pMethod, grid, pCount, rankR, "tests"));
     if (crossed) messages.push(`Cross-group P-value adjustment: ${options.crossAdjust} method for ${groups.length} tests`);
+    if (delta > 0) messages.push(`Statistics are tests of ${side === 0 ? "equivalence" : side === 1 ? "noninferiority" : "nonsuperiority"} with a threshold of ${formatDigits(delta, 5)}`);
+    // (R's order: the tail, then the scale; log124 1b.1)
+    if (tSide !== 0) messages.push(`P values are ${tSide === 1 ? "right" : "left"}-tailed`);
     if (back) messages.push(`Tests are performed on the ${tran!.name} scale`);
-    if (side !== 0) messages.push(`P values are ${side === 1 ? "right" : "left"}-tailed`);
   }
   return { columns, data, messages };
 }
@@ -1252,11 +1279,13 @@ const JOINT_TESTS_KEYS = /* @__PURE__ */ new Set([
 ]);
 const REGRID_KEYS = ["transform"] as const;
 const EMM_SUMMARY_KEYS = /* @__PURE__ */ new Set([
-  "infer", "level", "adjust", "by", "type", "null", "side", "df", "crossAdjust",
+  "infer", "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust",
 ]);
-const EMM_CONFINT_KEYS = ["level", "adjust", "by", "type", "null", "side", "df", "crossAdjust"] as const;
+const EMM_CONFINT_KEYS = /* @__PURE__ */ new Set([
+  "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust",
+]);
 const EMM_TEST_KEYS = /* @__PURE__ */ new Set([
-  "joint", "level", "adjust", "by", "type", "null", "side", "df", "crossAdjust",
+  "joint", "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust",
 ]);
 // Generated by `node scripts/option-keys.mjs --write` (end)
 
