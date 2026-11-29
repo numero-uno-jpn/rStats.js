@@ -59,7 +59,7 @@ export interface EmmTransform {
 
 /** What emmeans needs from a fitted model */
 export interface EmmModel {
-  kind: "lm" | "glm" | "lmer" | "glmer" | "ordinal";
+  kind: "lm" | "glm" | "lmer" | "glmer" | "ordinal" | "cox";
   /** The coefficients, one per column of the model matrix (0 for aliased columns) */
   bhat: number[];
   /** The names of the columns */
@@ -128,6 +128,10 @@ function buildModel(fn: string, fit: object): EmmModel {
   if ("REML" in f && "theta" in f && "fixef" in f) return mixedModel(fn, fit as LmerResult, false);
   if ("nAGQ" in f && "fixef" in f) return mixedModel(fn, fit as GlmerResult, true);
   const info = formulaInfoOf(fit);
+  // Cox models (1.26.0): coxph from a formula, coxme
+  if (info !== undefined && info.data !== undefined && info.rows !== undefined && "nevent" in f && "coefNames" in f && ("varCorr" in f || "logtest" in f)) {
+    return coxModel(fn, fit as CoxFitLike, info, "varCorr" in f);
+  }
   if (info === undefined || info.data === undefined || info.rows === undefined) {
     throw new TypeError(`${fn}: the fit must be an lm, aov, glm, lmer or glmer fit from a formula (not a copy of one)`);
   }
@@ -135,6 +139,59 @@ function buildModel(fn: string, fit: object): EmmModel {
   if ("responseNames" in f && "residualSSP" in f) return manovaModel(fn, fit as ManovaFit, info);
   if ("coefNames" in f && "aov" in f) return lmModel(fn, fit as LmFormulaResult, info);
   throw new TypeError(`${fn}: the fit must be an lm, aov, glm, lmer or glmer fit from a formula`);
+}
+
+/** What emmeans reads of a coxph or coxme fit */
+interface CoxFitLike {
+  coefficients: number[];
+  coefNames: string[];
+  /** coxph: the variance (the robust one when used, as R's vcov) */
+  var?: number[][];
+  /** coxme: the fixed effects' variance */
+  vcov?: number[][];
+  means: number[];
+  frailty?: unknown;
+}
+
+/**
+ * The model of a Cox fit (1.26.0): the linear predictor without an intercept on the log hazard-ratio scale (the link
+ * log, df Inf). coxph's rows are those of the model matrix; coxme's are centred at the fit's means, as emmeans' (log
+ * 7.5)
+ */
+function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: boolean): EmmModel {
+  if (fit.frailty !== undefined) throw new TypeError(`${fn}: a coxph fit with a frailty term is not supported (use coxme)`);
+  const p = fit.coefficients.length;
+  const cov = (centred ? fit.vcov : fit.var)!.map((r) => r.map((v) => (Number.isFinite(v) ? v : 0)));
+  const ic = info.colNames.indexOf("(Intercept)");
+  const keep = info.colNames.map((_, j) => j).filter((j) => j !== ic);
+  if (keep.length !== p) throw new TypeError(`${fn}: the fit's columns do not match its formula (strata() in an interaction is not supported)`);
+  const data = dataAtRows(info.data!, info.rows!);
+  const rowsOf = (nd: DataFrame): { x: number[][]; offset: number[] } => {
+    const r = predictionMatrix(info, nd);
+    return { x: r.x.map((row) => keep.map((j, k) => row[j]! - (centred ? fit.means[k]! : 0))), offset: r.offset };
+  };
+  const aliased = fit.coefficients.map((b) => Number.isNaN(b));
+  const link = linkTransform("log", Math.exp, Math.exp);
+  return {
+    kind: "cox",
+    fn,
+    bhat: fit.coefficients.map((b) => (Number.isNaN(b) ? 0 : b)),
+    coefNames: fit.coefNames,
+    cov,
+    covExp: new Array<number>(p).fill(0),
+    sd: 1,
+    nullBasis: aliased.some(Boolean) ? nullBasisOf(rowsOf(data).x, aliased) : NO_NULL,
+    data,
+    rhs: info.rhs,
+    rowsOf,
+    staticOffset: 0,
+    df: (rows) => rows.map(() => Infinity),
+    covFor: () => ({ cov, sd: 1, covExp: new Array<number>(p).fill(0) }),
+    ...(link === undefined ? {} : { link }),
+    invLabel: "response",
+    terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)).filter((t) => !/^strata\(/.test(t.label)),
+    sigma: NaN,
+  };
 }
 
 /** The model of an ordinal fit (clm, clmm, polr): asymptotic (df Inf); the grid is made by the mode (buildGrid) */

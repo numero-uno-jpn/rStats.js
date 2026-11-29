@@ -26,7 +26,7 @@ export type FormulaNode =
    * A variable: a column, or a call such as `log(x)` (`expr`, the name being its label as R deparses it); `special`
    * marks `offset()`, `strata()` and `cluster()`
    */
-  | { type: "var"; name: string; expr?: Expr; special?: "offset" | "strata" | "cluster" }
+  | { type: "var"; name: string; expr?: Expr; special?: "offset" | "strata" | "cluster" | "frailty" }
   | { type: "dot" }
   | { type: "num"; value: number; text: string }
   | { type: "binary"; op: "+" | "-" | "*" | "/" | ":" | "%in%" | "^"; left: FormulaNode; right: FormulaNode }
@@ -183,7 +183,7 @@ export function parseFormula(formula: string, allowError = false, allowBars = fa
     if (t.kind === "call") {
       const e = t.expr as Extract<Expr, { t: "call" }>;
       if (e.fn === "Surv") throw invalid("Surv() belongs on the left-hand side");
-      const special = e.fn === "offset" || e.fn === "strata" || e.fn === "cluster" ? e.fn : undefined;
+      const special = e.fn === "offset" || e.fn === "strata" || e.fn === "cluster" ? e.fn : e.fn === "frailty" || e.fn === "frailty.gamma" || e.fn === "frailty.gaussian" ? "frailty" : undefined;
       return special === undefined ? { type: "var", name: deparseExpr(e), expr: e } : { type: "var", name: deparseExpr(e), expr: e, special };
     }
     if (t.kind === "name") {

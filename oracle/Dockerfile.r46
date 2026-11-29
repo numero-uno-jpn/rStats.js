@@ -197,3 +197,11 @@ RUN install2.r --error --skipinstalled ordinal ucminf numDeriv \
     && Rscript -e 'pk <- c("ordinal", "ucminf", "numDeriv", "emmeans", "MASS"); \
                    for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
                    cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Survival, continued (1.26.0), in a layer of its own: coxme (Cox models with random effects) with bdsmatrix (its
+# block-diagonal sparse matrices); survival (frailty, tt, survSplit, tmerge) and emmeans came before. survminer is not
+# installed: its tables and plots are read off survival's own summaries.
+RUN install2.r --error --skipinstalled coxme bdsmatrix \
+    && Rscript -e 'pk <- c("coxme", "bdsmatrix", "survival", "emmeans", "Matrix"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'

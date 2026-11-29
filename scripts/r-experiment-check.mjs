@@ -23,7 +23,7 @@ const ALLOWED_PACKAGES = new Set([
   "tableone", "WeightIt", "CBPS", "survey", "sandwich", "nnet", "mediation", "interactions", "jtools", "lmtest",
   "AER", "betareg", "Formula", "qcc", "BradleyTerry2", "qvcalc", "timeROC", "survivalROC", "forecast", "tseries",
   "meta", "netmeta", "urca", "jsonlite", "splines", "emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm",
-  "multcomp", "ordinal", "ucminf", "numDeriv", "stats", "utils", "base", "grDevices", "graphics",
+  "multcomp", "ordinal", "ucminf", "numDeriv", "coxme", "bdsmatrix", "stats", "utils", "base", "grDevices", "graphics",
 ]);
 
 /** emmeans' contrast methods named by a string that are also functions of other reference packages */
@@ -674,6 +674,15 @@ const REFERENCE_FUNCTIONS = [
   "confint.clm", "convergence.clm", "logLik.clm", "model.frame.clm", "model.matrix.clm", "nobs.clm", "predict.clm",
   "print.clm", "profile.clm", "summary.clm", "vcov.clm", "anova.clmm", "condVar.clmm", "logLik.clmm",
   "model.matrix.clmm", "summary.clmm", "vcov.clmm", "ranef.clmm", "VarCorr.clmm", "ucminf", "genD", "jacobian", "grad", "hessian",
+  // Survival, continued (1.26.0): the exported functions of coxme (its data set eortc left out, and fixef, ranef and
+  // VarCorr, which lme4 has) and the S3 methods of coxme; bdsmatrix's functions (diag, backsolve and the group generics
+  // left out: base has them); survival's frailty, time-transform and data functions
+  "coxme", "coxme.control", "coxmeFull", "coxmeMlist", "expand.nested", "fixed.effects", "lmekin", "lmekin.control",
+  "random.effects", "anova.coxme", "fixef.coxme", "formula.coxme", "logLik.coxme", "predict.coxme", "print.coxme",
+  "ranef.coxme", "summary.coxme", "VarCorr.coxme", "vcov.coxme", "bdsBlock", "bdsI", "bdsmatrix", "bdsmatrix.ibd",
+  "bdsmatrix.reconcile", "gchol", "listbdsmatrix", "frailty.gamma", "frailty.gaussian", "frailty.t", "tmerge",
+  "tdc", "cumtdc", "cumevent", "coxpenal.fit", "survfit.formula", "summary.survfit", "basehaz",
+  "residuals.coxph", "predict.coxph", "summary.coxph", "anova.coxph", "vcov.coxph", "aeqSurv",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */

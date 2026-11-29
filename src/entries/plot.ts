@@ -5,6 +5,8 @@
 export type { PlotRow, PlotMeta, PlotData } from "../plot/types.js";
 export {
   survPlotData, cumincPlotData, rocPlotData, type SurvPlotDataOptions, type SurvStepRow,
+  // (1.26.0)
+  survTableData, coxphForestData, type SurvTableDataOptions,
 } from "../plot/survival.js";
 export {
   forestPlotData, funnelPlotData, netgraphData, type ForestPlotDataOptions, type FunnelPlotDataOptions,

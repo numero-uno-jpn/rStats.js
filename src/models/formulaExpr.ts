@@ -449,7 +449,7 @@ const MATH: Record<string, (x: number) => number> = {
 /** The functions a formula may call */
 export const KNOWN_FUNCTIONS = new Set([
   "log", "log2", "log10", "log1p", "exp", "expm1", "sqrt", "abs", "I", "c", "factor", "as.factor", "scale", "poly",
-  "ns", "bs", "offset", "strata", "cluster", "Surv",
+  "ns", "bs", "offset", "strata", "cluster", "Surv", "tt", "frailty", "frailty.gamma", "frailty.gaussian",
 ]);
 
 /** Throws a SyntaxError ("invalid formula: ...") for a call of a function a formula may not use */
@@ -492,6 +492,8 @@ function evalCall(e: Extract<Expr, { t: "call" }>, ctx: EvalContext): Value {
     }
     case "I":
     case "offset":
+    // (coxph's tt(x): the covariate, transformed per event time by the fit)
+    case "tt":
       return one();
     case "c": {
       const parts = e.args.map((a) => evalExpr(a.value, ctx));

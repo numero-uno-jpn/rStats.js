@@ -274,7 +274,13 @@ export {
   type CoxphControl,
   type CoxphResult,
   type CoxphTest,
+  type TimeTransform,
 } from "../models/coxph.js";
+// Frailty terms, survSplit and tmerge (1.26.0)
+export type { CoxphFrailty } from "../models/frailty.js";
+export {
+  survSplit, tmerge, tmergeCounts, TMERGE_TYPES, type SurvSplitOptions, type TmergeOptions, type TmergeOperation,
+} from "../models/survSplit.js";
 export { clogit, type ClogitOptions, type ClogitResult } from "../models/clogit.js";
 export { coxZph, type CoxZphOptions, type CoxZphResult, type CoxZphTransform, type CoxZphTerms } from "../models/coxZph.js";
 export { leveneTest, type LeveneTestOptions, type LeveneTestResult } from "../htest/leveneTest.js";
