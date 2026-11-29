@@ -66,12 +66,14 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 使う解析を R と rStats.js を並べて示し、例はテストが実行する。1.22.0 で第 1 章「群の比較」、1.23.0 で第 2 章「モデルと推定周辺
 平均」)。角括弧は各項目の照合先の R の関数またはパッケージです。
 
-1. **順序のあるモデル** [ordinal の `clm`、`clmm`] (1.24.0): 累積リンクモデルとその混合モデル。反復して測った評定尺度のデータ向け。
-2. **生存時間解析の続き** [coxme、survival の `frailty` と `tt`] (1.25.0): ランダム効果のある Cox モデル、時間で変わる共変量、
+1. **推定周辺平均の続き** [emmeans] (1.24.0、2026-11-29 に 1.23.0 の Choices の見直しで決定): 同等性・非劣性・非優越性の
+   検定 (`delta` と `side`)、入れ子の因子 (`nesting`、検出または指定)、対比の方法の `exclude`/`include`。
+2. **順序のあるモデル** [ordinal の `clm`、`clmm`] (1.25.0): 累積リンクモデルとその混合モデル。反復して測った評定尺度のデータ向け。
+3. **生存時間解析の続き** [coxme、survival の `frailty` と `tt`] (1.26.0): ランダム効果のある Cox モデル、時間で変わる共変量、
    層別のモデル。survminer 風の生存表と累積イベントの描画用のデータ。
-3. **メタ分析の残り** [metafor] (1.26.0): `rma.mh`、`rma.peto`、`rma.glmm` と多層の `rma.mv`。meta の異質性の区間の水準を
+4. **メタ分析の残り** [metafor] (1.27.0): `rma.mh`、`rma.peto`、`rma.glmm` と多層の `rma.mv`。meta の異質性の区間の水準を
    R と照合する。
-4. **検定の残り** (1.27.0): PMCMRplus の Conover・Nemenyi・Williams の検定、Kendall の W、Scheffé の方法、pROC の残り
+5. **検定の残り** (1.28.0): PMCMRplus の Conover・Nemenyi・Williams の検定、Kendall の W、Scheffé の方法、pROC の残り
    (部分 AUC の区間など)。Bland-Altman プロットと管理図の描画用のデータ。
 
 ## 決めて含めていないもの
@@ -79,18 +81,18 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 各版の挙動の文書 (`oracle/*-behaviour.md` の「Choices」または「rStats.js's choices」) に、含めなかったものとその理由を
 記録しています。主なもの:
 
-- **推定周辺平均** (1.23.0): 同等性の検定 (`delta`)、`bias.adjust`、counterfactuals、nesting、両辺の specs、`mult.levs`、
-  joint tests の `(confounded)` の行、`plot(emm, comparisons = TRUE)` の比較の矢印
-  ([oracle/emmeans-behaviour.md](oracle/emmeans-behaviour.md))。
+- **推定周辺平均** (1.23.0): `bias.adjust`、counterfactuals、両辺の specs、`mult.levs`、joint tests の `(confounded)` の行、
+  `plot(emm, comparisons = TRUE)` の比較の矢印 ([oracle/emmeans-behaviour.md](oracle/emmeans-behaviour.md)。`delta`・
+  `nesting`・`exclude`/`include` は次の予定の 1)。
 - **混合モデル**: ブートストラップの区間、`nAGQ > 1` の当てはめと分散パラメータのプロファイル、`simulate` の `newparams` と
   `allow.new.levels`、逆ガウス分布の乱数。
 - **メタ分析** (metafor、1.5.0): `ranktest`、推定量 `PMM`・`GENQ`・`GENQM` (`rma.mh`・`rma.peto`・`rma.glmm`・`rma.mv` は
-  次の予定の 3)。
+  次の予定の 4)。
 - **サンプルサイズ**: epiR のほかの族、McNemar の検定のサンプルサイズの探索、powerSurvEpi のパイロットデータ・交互作用・
   層別の形、`ph2single`、群逐次デザイン。
 - **生存時間解析**: `survfit` の `scale`、`crr` の `cengroup`、`coxph` のスコア残差と dfbeta 残差。
 - **診断の精度と一致**: pROC の Venkatraman の検定、平滑化した曲線、多クラスの曲線、座標の区間 (部分 AUC の区間は次の予定の
-  4)。Youden 指数の区間。回帰に基づく一致限界と反復測定の一致限界。mcr の `PaBaLarge`、`LinReg`、`WLinReg`、`PBequi`、`TS`。
+  5)。Youden 指数の区間。回帰に基づく一致限界と反復測定の一致限界。mcr の `PaBaLarge`、`LinReg`、`WLinReg`、`PBequi`、`TS`。
   欠測した評価のある `ICC`。TOSTER の `log_TOST`、`wilcox_TOST`、`boot_t_TOST`。
 - **時間依存 ROC**: survivalROC の最近傍の推定量。
 

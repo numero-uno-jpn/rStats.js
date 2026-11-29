@@ -68,14 +68,17 @@ Japanese: a common analysis of medical and psychological research with R and rSt
 by the tests; chapter 1 comparing groups in 1.22.0, chapter 2 models and estimated marginal means in 1.23.0). The R
 function or package each item is checked against is in brackets.
 
-1. **Ordinal models** [ordinal `clm`, `clmm`] (1.24.0): cumulative link models and their mixed version, for repeated
+1. **Estimated marginal means, continued** [emmeans] (1.24.0; decided 2026-11-29 in the review of 1.23.0's choices):
+   equivalence, non-inferiority and non-superiority tests (`delta` with `side`), nested factors (`nesting`, detected
+   or given) and `exclude`/`include` of the contrast methods.
+2. **Ordinal models** [ordinal `clm`, `clmm`] (1.25.0): cumulative link models and their mixed version, for repeated
    rating-scale data.
-2. **Survival, continued** [coxme, survival's `frailty` and `tt`] (1.25.0): Cox models with random effects,
+3. **Survival, continued** [coxme, survival's `frailty` and `tt`] (1.26.0): Cox models with random effects,
    time-varying covariates and stratified models; the plot data of survminer-style survival tables and cumulative
    events.
-3. **Meta-analysis, the rest** [metafor] (1.26.0): `rma.mh`, `rma.peto`, `rma.glmm` and the multilevel `rma.mv`; the
+4. **Meta-analysis, the rest** [metafor] (1.27.0): `rma.mh`, `rma.peto`, `rma.glmm` and the multilevel `rma.mv`; the
    level of meta's heterogeneity intervals checked against R.
-4. **Tests, the rest** (1.27.0): PMCMRplus's Conover, Nemenyi and Williams tests, Kendall's W, Scheffé's method, the
+5. **Tests, the rest** (1.28.0): PMCMRplus's Conover, Nemenyi and Williams tests, Kendall's W, Scheffé's method, the
    rest of pROC (partial AUC intervals and others); the plot data of Bland-Altman plots and control charts.
 
 ## Left out by decision
@@ -83,18 +86,19 @@ function or package each item is checked against is in brackets.
 Each version's behaviour document (`oracle/*-behaviour.md`, "Choices" or "rStats.js's choices") records what was left
 out and why. The main ones:
 
-- **Estimated marginal means** (1.23.0): equivalence tests (`delta`), `bias.adjust`, counterfactuals, nesting,
-  two-sided specs, `mult.levs`, the `(confounded)` rows of joint tests and the comparison arrows of
-  `plot(emm, comparisons = TRUE)` ([oracle/emmeans-behaviour.md](oracle/emmeans-behaviour.md)).
+- **Estimated marginal means** (1.23.0): `bias.adjust`, counterfactuals, two-sided specs, `mult.levs`, the
+  `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`
+  ([oracle/emmeans-behaviour.md](oracle/emmeans-behaviour.md); `delta`, `nesting` and `exclude`/`include` are item 1 of
+  Next).
 - **Mixed models**: bootstrap intervals, profiles of `nAGQ > 1` fits and of the dispersion, `newparams` and
   `allow.new.levels` in `simulate`, inverse Gaussian simulation.
 - **Meta-analysis** (metafor, 1.5.0): `ranktest`, the estimators `PMM`, `GENQ` and `GENQM` (`rma.mh`, `rma.peto`,
-  `rma.glmm` and `rma.mv` are item 3 of Next).
+  `rma.glmm` and `rma.mv` are item 4 of Next).
 - **Sample size**: epiR's other families, McNemar's sample-size search, powerSurvEpi's pilot-data, interaction and
   stratified forms, `ph2single`, group-sequential designs.
 - **Survival**: `survfit`'s `scale`, `crr`'s `cengroup`, the score and dfbeta residuals of `coxph`.
 - **Diagnostic accuracy and agreement**: pROC's Venkatraman test, smoothed curves, multiclass curves and the intervals
-  of coordinates (partial-AUC intervals are item 4 of Next); intervals of Youden's index; regression-based and
+  of coordinates (partial-AUC intervals are item 5 of Next); intervals of Youden's index; regression-based and
   repeated-measures limits of agreement; mcr's `PaBaLarge`, `LinReg`, `WLinReg`, `PBequi`, `TS`; `ICC` with missing
   ratings; TOSTER's `log_TOST`, `wilcox_TOST`, `boot_t_TOST`.
 - **Time-dependent ROC**: the nearest-neighbour estimator of survivalROC.

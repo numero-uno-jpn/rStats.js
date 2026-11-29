@@ -82,44 +82,48 @@ the Newton divided differences f[t_0..t_m] at x0 + (j − d/2) h. A variable kep
 empty cells give NA means, excluded from the family (tukey's k) and from joint tests (note "e"); lm's weights are the
 frequencies of the grid; regrid of an lmer grid keeps each row's df (a contrast the smallest of its rows').
 
-# Choices (decided by me as recommended, 2026-11-29, the user's instruction: "推奨で決めて記録"; to be confirmed)
+# Choices (decided by me as recommended, 2026-11-29, the user's instruction: "推奨で決めて記録"; reviewed by the user the same day)
 
-Each marked **[to confirm]** for the user's review.
+The user's review (2026-11-29, after the release): 5 (dunnettx exact), 2 (the columns' form), 3 (a reference to the
+data) and 13 (no size limit for mvt) kept as they are, chosen by the user; 9: `delta` (equivalence, non-inferiority
+and non-superiority tests), `nesting` (nested factors) and `exclude`/`include` of the contrast methods to be added in
+1.24.0 (the user's decision; the other items of 9 stay out). The others (1, 4, 6, 7, 8, 10, 11) were presented as
+"keep as they are" and no change was asked for.
 
-1. **[to confirm] Names and entry.** `refGrid`, `emmeans`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`,
+1. **Names and entry.** `refGrid`, `emmeans`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`,
    `emmSummary`, `emmConfint`, `emmTest` in a new entry `rStats.js/emmeans` (they need lm, glm, lmer and glmer
    together; the main entry stays small); `pmvt`, `pmvnorm`, `qmvt`, `qmvnorm` in `/distributions`. Options in camel
    case (`covReduce`, `covKeep`, `wtNuis`, `lmerDf`, `deltaVar`, `maxDegree`, `crossAdjust`).
-2. **[to confirm] Summaries** are `{ columns, data, messages }`: R's column names, one array per column, R's
+2. **Summaries** are `{ columns, data, messages }`: R's column names, one array per column, R's
    annotations as strings (R prints them under the table).
-3. **[to confirm] The data of a fit.** emmeans recovers the data from the fit: lm and glm keep a reference to their
+3. **The data of a fit.** emmeans recovers the data from the fit: lm and glm keep a reference to their
    data frame (not a copy) and the rows they used; lmer and glmer their snapshot. Changing the data frame after an lm
    or glm fit changes its grid (R's recover_data has the same property).
-4. **[to confirm] mvt is deterministic.** The multivariate t by a randomised lattice rule with fixed shifts (error
+4. **mvt is deterministic.** The multivariate t by a randomised lattice rule with fixed shifts (error
    below 1e-5 for the probabilities); R's is Monte Carlo (absolute error about 1e-3, changing with the seed). Below
    1e-4 the adjusted p value is m × the unadjusted one (Bonferroni's bound, which the exceedance probability
    approaches when the estimates are not almost perfectly correlated; 1 − P has no digits there in either program).
-5. **[to confirm] dunnettx is exact.** R's dunnettx is "our own ad hoc approximation" (its formula not documented)
+5. **dunnettx is exact.** R's dunnettx is "our own ad hoc approximation" (its formula not documented)
    to Dunnett's distribution with correlations 1/2; it differs from the exact values by up to about 4 % (log 6.6).
    rStats.js computes the exact distribution (a double integral, relative error about 1e-15) for the p values and
    the critical values, so its dunnettx values are not R's. (The alternative, finding R's approximation by probes,
    would reproduce an approximation of a quantity rStats.js can compute exactly.)
-6. **[to confirm] KR for ML fits** as pbkrtest (above), not a full REML analysis.
-7. **[to confirm] Joint df of lmer fits** as emmeans (the smallest df of the orthonormal basis), not KRmodcomp's
+6. **KR for ML fits** as pbkrtest (above), not a full REML analysis.
+7. **Joint df of lmer fits** as emmeans (the smallest df of the orthonormal basis), not KRmodcomp's
    ddf; lmerContest keeps lmerTest's joint df.
-8. **[to confirm] Unrounded tables.** R's joint_tests rounds df2 (2 decimals) and F (3 or 4 digits) in its data frame;
+8. **Unrounded tables.** R's joint_tests rounds df2 (2 decimals) and F (3 or 4 digits) in its data frame;
    rStats.js gives the full values.
-9. **[to confirm] Not supported** (an error or not offered): `delta` (equivalence tests), `bias.adjust`,
+9. **Not supported** (an error or not offered): `delta` (equivalence tests), `bias.adjust`,
    counterfactuals, `nesting`, `fac.reduce`, `weights = "show.levels"`, a formula or external function in
    `cov.reduce`, two-sided specs (`pairwise ~ A`: use contrast), `contr` in emmeans, `exclude`/`include` of the
    contrast methods, `transform` names beyond those listed, the `(confounded)` rows of joint_tests.
-10. **[to confirm] Non-estimable rows** (rank-deficient lm and glm): NaN, no note column (R's data frame, log 7.5);
+10. **Non-estimable rows** (rank-deficient lm and glm): NaN, no note column (R's data frame, log 7.5);
     `emmTest(joint: true)` of a group with a non-estimable row: NaN with note "nonEst" (R throws an error).
-11. **[to confirm] emtrends** uses R's forward difference quotient (the documented definition), not the exact
+11. **emtrends** uses R's forward difference quotient (the documented definition), not the exact
     derivative, so that the values are R's.
 12. **regrid's df** (R's, log 7.10): each new row keeps its df; a contrast of regridded rows takes the smallest df of
     the rows it involves.
-13. **[to confirm] mvt has no size limit** (as R): 29 consecutive contrasts take about 13 s; tukey, sidak and dunnettx
+13. **mvt has no size limit** (as R): 29 consecutive contrasts take about 13 s; tukey, sidak and dunnettx
     stay fast.
 
 # Departures from R (R's errors are not imitated; the user, 2026-11-27)
