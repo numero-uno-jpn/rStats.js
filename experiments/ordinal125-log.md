@@ -243,3 +243,15 @@ weights); R's values at few points differ "by the formulation of the change of v
 converge to the same marginal log-likelihood. The answer gives no formula that reproduces R's values at 2-10 points,
 so that explanation is not checked here (recorded as an outside opinion). **Decision (the user, 2026-11-29): the
 textbook rule stays, unchanged; the difference at few points is documented** (docs/differences-from-r.md, Choice 10).
+
+## The non-adaptive quadrature, R's rule (2026-11-29, supersedes the decision above)
+
+Before the user reported the difference to the author, a check of the draft's guess (the nodes not scaled by √2)
+with designed candidates at the same parameters, K = 2, 3, 5, 7, 10, 20 (R: −84.2902394419, −82.0965710052,
+−81.5402072237, −81.5541762140, −81.5557649827, −81.5559837745):
+(a) b = sd·x_k (x_k the exp(−x²) rule's nodes, unscaled) with the weights w_k^H/√π (normalised): −83.42, −81.94,
+−82.28, −82.21, −82.20, −82.20 (no); (b) b = sd·x_k with the weights w_k^H e^{x_k²} φ(x_k): **equal to R in every
+digit printed** (−84.2902394419 … −81.5559837745). (b) is a correct rule for ∫ f(sd·u) φ(u) du (the integrand written
+as f φ e^{x²} against e^{−x²}): the adaptive form with the centre 0 and the scale 1/√2. Not an error of R, so no bug
+report. The draft's "offset of 9 log(1/√2) = −3.12" did not hold either (the difference is −2.734).
+**Decision (the user, 2026-11-29): rStats.js uses R's rule.** Now R's values to 3e−14 for nAGQ −2 to −50.

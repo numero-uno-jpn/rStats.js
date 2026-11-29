@@ -270,10 +270,16 @@ function approximate(
           terms.push(Math.log(rule.weights[k]!) + e - 0.5 * uk * uk + 0.5 * z * z + Math.log(sd));
         }
       } else {
+        // non-adaptive, as R's ordinal (log "The non-adaptive quadrature, R's rule"): the exp(−x²) rule's nodes x_k used
+        // unscaled (u = x_k = z_k/√2) with the weights w_k^H e^{x_k²} φ(x_k), a correct rule for ∫ f(σu) φ(u) du: the
+        // adaptive form with the centre 0 and the scale 1/√2. (The standard-normal rule, u = z_k with w_k, has the same
+        // limit but other values at few points.)
+        const scale = Math.SQRT1_2;
         for (let k = 0; k < rule.nodes.length; k++) {
-          const e = ell(rule.nodes[k]!);
+          const z = rule.nodes[k]!, uk = z * scale;
+          const e = ell(uk);
           if (e === undefined) continue;
-          terms.push(Math.log(rule.weights[k]!) + e);
+          terms.push(Math.log(rule.weights[k]!) + e - 0.5 * uk * uk + 0.5 * z * z + Math.log(scale));
         }
       }
       const mx = Math.max(...terms);
@@ -379,7 +385,7 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
 /**
  * Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and
  * slopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature
- * (one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1). Equivalent to R's `ordinal::clmm()`.
+ * (one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1, R's rule). Equivalent to R's `ordinal::clmm()`.
  *
  * The conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B
  * and Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a

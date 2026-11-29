@@ -90,10 +90,10 @@ the packages. The fixtures: `test/fixtures/ordinal125.json` (`oracle/ordinal125.
 9. **clmm's inner Newton to |g| < 1e−13** (R's gradTol 1e−4), the outer optimisation L-BFGS-B then Newton steps on a
    numerical Hessian, the covariance from a Richardson-extrapolated numerical Hessian at the optimum (R's standard
    errors move by 1 % with its tolerance, log 3.1).
-10. **clmm's non-adaptive quadrature** (nAGQ < −1) is the textbook rule (nodes sd·z_k, the standard-normal rule with
-    normalised weights); R's values differ at few points and agree in the limit (log 5.1). Decided by the user
-    (2026-11-29, after an outside review of R's computation, log "The non-adaptive quadrature, decided"): unchanged,
-    documented.
+10. **clmm's non-adaptive quadrature** (nAGQ < −1) is R's rule (log "The non-adaptive quadrature, R's rule"): the
+    exp(−x²) rule's nodes x_k unscaled (b = sd·x_k) with the weights w_k e^{x_k²} φ(x_k), agreeing with R to 3e−14;
+    decided by the user (2026-11-29). (First rStats.js used the standard-normal rule, b = sd·z_k: the same limit,
+    other values at few points.)
 11. **clmm's weights are not rescaled** (the approximation is not linear in them, log 6).
 12. **clmmPredict** exists (R has no predict method for clmm): `conditional: false` (default) the population
     probabilities, `true` with the conditional modes (unknown levels 0).

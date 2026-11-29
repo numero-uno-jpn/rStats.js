@@ -2332,9 +2332,10 @@ and [experiments/ordinal125-log.md](../experiments/ordinal125-log.md).
   calls a fit with weights of 1e−6 singular).
 - **nominal_test and scale_test refit with the fit's options**; R's refits fail, and its table has NA rows, when clm
   was given a `control` argument.
-- **clmm's non-adaptive quadrature** (`nAGQ` < −1) is the textbook rule (b at sd times the standard-normal nodes);
-  R's values differ at few points (7 points: −81.669 against R's −81.554 at the same parameters) and agree in the limit
-  (20 points and more: −81.555984). The adaptive rule (nAGQ > 1) and the Laplace approximation agree with R to 1e−12.
+- **clmm's quadrature**: the Laplace approximation, the adaptive rule (nAGQ > 1) and the non-adaptive one (nAGQ < −1)
+  agree with R to 1e−12 at the same parameters. R's non-adaptive rule takes the exp(−x²) rule's nodes x_k unscaled
+  (b = sd·x_k) with the weights w_k e^{x_k²} φ(x_k): a correct rule with the same limit as the standard-normal one
+  (b = sd·z_k), but other values at few points (7 points: −81.554 against −81.669); rStats.js uses R's.
 - **clmmPredict** has no R counterpart (R's ordinal has no predict method for clmm): the probabilities with the random
   effects at 0 (the population, as emmeans uses) or at their conditional modes.
 - **clmm's vcov** has R's variance parameters (`ST1`, …: log sd for one scalar term, else the Cholesky factor's

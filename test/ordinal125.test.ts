@@ -222,7 +222,7 @@ describe("clmm against R (experiments 3-6)", () => {
       expect(Math.abs(r.logLik - E4[`obj${q}`].logLik)).toBeLessThan(1e-9);
       expect(relErr(r.u.map((v) => v * 1.1), E4[`obj${q}`].ranef.flat())).toBeLessThan(1e-9);
     }
-    for (const q of [2, 3, 7, 20]) {
+    for (const q of [2, 3, 7, 20, -2, -3, -5, -7, -10, -20, -50]) {
       const r = __clmmLogLikAt("rating ~ temp + contact + (1 | judge)", wine, { levels, nAGQ: q, start });
       expect(Math.abs(r.logLik - E5[`q${q}`].logLik)).toBeLessThan(1e-9);
     }
@@ -249,7 +249,7 @@ describe("clmm against R (experiments 3-6)", () => {
     expect(relErr(clmmSummary(m1).values.map((r) => r[1]!), E3.m1.summary.map((r: number[]) => r[1]))).toBeLessThan(2e-4);
     expect(m1.tau[0]).toBeCloseTo(Math.log(m1.stDev[0]!), 14);
   });
-  it.each([5, 10])("adaptive quadrature nAGQ = %i", (q) => {
+  it.each([5, 10, -10])("quadrature nAGQ = %i", (q) => {
     const f = clmm("rating ~ temp + contact + (1 | judge)", wine, { levels, nAGQ: q });
     expect(relErr(f.coefficients, E3[`agq${q}`].coef)).toBeLessThan(2e-5);
     expect(f.logLik).toBeGreaterThanOrEqual(E3[`agq${q}`].logLik - 1e-9);
