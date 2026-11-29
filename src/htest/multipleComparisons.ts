@@ -58,6 +58,15 @@ export interface PMCMRResult {
   colNames: string[];
   /** How the p-values were adjusted (`"single-step"` for the simultaneous probabilities). */
   pAdjustMethod: string;
+  /**
+   * The distribution of the statistics, as R's `dist` (`"q"` studentized range, `"t"`, `"z"`, `"X^2"`, `"F"`), for
+   * the tests added in 1.28.0.
+   */
+  dist?: string;
+  /** The parameters of that distribution, as R's `parameter` (e.g. `[k, df]` for the studentized range). */
+  parameter?: number[];
+  /** The alternative of the many-to-one tests added in 1.28.0. */
+  alternative?: Alternative;
   /** R's warnings. */
   warnings: string[];
 }
@@ -101,7 +110,7 @@ export type ManyOneUTestOptions = KwManyOneDunnTestOptions;
 
 const TIES_WARNING = "Ties are present. z-quantiles were corrected for ties.";
 
-interface Layout {
+export interface Layout {
   labels: string[];
   groups: number[][];
   n: number[];
@@ -109,7 +118,7 @@ interface Layout {
   k: number;
 }
 
-function layout(x: Sample, g: readonly GroupLabel[]): Layout {
+export function layout(x: Sample, g: readonly GroupLabel[]): Layout {
   const { labels, groups } = labelledGroups(x, g);
   const k = groups.length;
   if (k < 2) throw new RangeError("there must be at least two groups");
@@ -135,14 +144,14 @@ function meanRanks(d: Layout): { R: number[]; C: number } {
 }
 
 /** Lower-triangular table of f(i, j), i > j (row i - 1, column j), NaN above the diagonal */
-function lowerTable(k: number, f: (i: number, j: number) => number): number[][] {
+export function lowerTable(k: number, f: (i: number, j: number) => number): number[][] {
   const out = Array.from({ length: k - 1 }, () => new Array<number>(k - 1).fill(NaN));
   for (let j = 0; j < k - 1; j++) for (let i = j + 1; i < k; i++) out[i - 1]![j] = f(i, j);
   return out;
 }
 
 /** p.adjust over the lower-triangle cells, column by column (as R's pairwise.table) */
-function adjustLower(p: number[][], method: string): number[][] {
+export function adjustLower(p: number[][], method: string): number[][] {
   const k = p.length + 1;
   const raw: number[] = [];
   for (let j = 0; j < k - 1; j++) for (let i = j + 1; i < k; i++) raw.push(p[i - 1]![j]!);
@@ -153,7 +162,7 @@ function adjustLower(p: number[][], method: string): number[][] {
   return out;
 }
 
-function allPairs(d: Layout, method: string, statistic: number[][], pValue: number[][], adjust: string, warnings: string[] = []): PMCMRResult {
+export function allPairs(d: Layout, method: string, statistic: number[][], pValue: number[][], adjust: string, warnings: string[] = []): PMCMRResult {
   return {
     method,
     statistic,
@@ -165,7 +174,7 @@ function allPairs(d: Layout, method: string, statistic: number[][], pValue: numb
   };
 }
 
-function manyOne(d: Layout, method: string, statistic: number[], pValue: number[], adjust: string, warnings: string[] = []): PMCMRResult {
+export function manyOne(d: Layout, method: string, statistic: number[], pValue: number[], adjust: string, warnings: string[] = []): PMCMRResult {
   return {
     method,
     statistic: statistic.map((v) => [v]),
@@ -184,7 +193,7 @@ const upperRange = (q: number, k: number, df: number): number => ptukey(Math.abs
  * Group means, and the pooled variance sum (n_i - 1) s_i^2 / sum (n_i - 1) with its degrees of freedom, of the data
  * scaled by 2^-k (exact; the variances then stay in range). Means and standard errors are multiplied by 2^k for output
  */
-function pooled(d: Layout): { m: number[]; s2: number; df: number; k: number } {
+export function pooled(d: Layout): { m: number[]; s2: number; df: number; k: number } {
   const gm = groupMoments(d.groups);
   let df = 0;
   for (const n of gm.n) if (n > 1) df += n - 1;

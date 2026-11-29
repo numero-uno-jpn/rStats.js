@@ -70,13 +70,16 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `acfPlotData` | Plot data for an autocorrelation plot from `acf`: the bars and the band +- qnorm((1 + ci) / 2) / sqrt(n.used) of R's `plot.acf`. |
 | (not in R) | `baujatPlotData` | Plot data for a Baujat plot of an `rmaMh`, `rmaPeto` or `rma` fit: each study's contribution to Q,^2 / v_i, against its influence on the pooled estimate,^2 / var(estimate without it). |
 | (not in R) | `biplotData` | Plot data for a biplot of principal components, as R's `biplot.prcomp`: the observations' scores and the variables' loadings, with lambda the components' singular values sdev * sqrt(n). |
+| (not in R) | `blandAltmanPlotData` | Plot data for a Bland-Altman plot from `blandAltman`: the points of the pairs, the mean difference and the limits of agreement, and the confidence intervals of all three. |
 | (not in R) | `boxplotData` | Plot data for box plots of one or more groups, from `boxplotStats` (as R's `boxplot()`): a sample, or an object of named samples. |
 | (not in R) | `coefPlotData` | Plot data for a coefficient plot of a linear model: each coefficient with its confidence interval. |
 | (not in R) | `coxphForestData` | Plot data for a forest plot of the hazard ratios of a Cox model from a formula, as survminer's `ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for its reference level, with the number of rows of each level. |
 | (not in R) | `cumincPlotData` | Plot data for cumulative incidence curves of competing risks from `cuminc`: one step function per group and cause, with the pointwise standard error. |
+| (not in R) | `cusumPlotData` | Plot data for a CUSUM chart from `cusum`: the upper and lower cumulative sums of each group in standard errors, with the decision boundaries ±h and the points beyond them. |
 | (not in R) | `dendrogramData` | Plot data for the dendrogram of a hierarchical clustering: the leaves at x = 1, ..., n in the clustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`. |
 | (not in R) | `densityPlotData` | Plot data for a kernel density curve from `density`, with a rug of the data. |
 | (not in R) | `ecdfPlotData` | Plot data for the empirical distribution function of a sample (as R's `plot(ecdf(x))`): the steps at the distinct values, each with the fraction of values at or below it. |
+| (not in R) | `ewmaPlotData` | Plot data for an EWMA chart from `ewma`: the group statistics, the exponentially weighted moving average with its control limits at each point, the center, and the smoothed values outside their limits. |
 | (not in R) | `forecastPlotData` | Plot data for a forecast fan, as forecast's `plot.forecast`: the observed series, the point forecasts and their prediction intervals, from a forecast of rStats.js. |
 | (not in R) | `forestPlotData` | Plot data for a forest plot of a meta-analysis from `metagen` or of an intercept-only `rma` fit: one row per study (from the top. |
 | (not in R) | `funnelPlotData` | Plot data for a funnel plot from a `MetaResult` or an `rma` fit: the studies' estimates against their standard errors, the reference line and the pseudo confidence region reference +- z se for se from 0 to the largest standard error. |
@@ -86,6 +89,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `netgraphData` | Plot data for the network graph of a network meta-analysis from `netmeta`: the treatments on a circle and one edge per pair of treatments compared directly, with the number of studies that compare them. |
 | (not in R) | `ordinalProbData` | Plot data for the probabilities of an ordinal model's categories along one variable: a covariate or a factor, the other variables held at `at`. clm fits get confidence bands; clmm fits the population probabilities and polr fits the probabilities, without bands. |
 | (not in R) | `predictionBandData` | Plot data for the fitted line of a linear model with its confidence band and prediction band, from `predict`, over the given new predictor values. |
+| (not in R) | `qccPlotData` | Plot data for a Shewhart control chart from `qcc`: the group statistics of the calibration data and of the new data, the center line and the control limits at each group, and the points beyond the limits and those of violating runs. |
 | (not in R) | `qqPlotData` | Plot data for a normal Q-Q plot: the points of `qqnorm` and the line of `qqline` through the quartiles, drawn across the range of the theoretical quantiles. |
 | (not in R) | `rocPlotData` | Plot data for an ROC curve from `roc`: the curve with false positive rate and sensitivity, ordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index. |
 | (not in R) | `survPlotData` | Plot data for Kaplan-Meier survival curves from `survfit` or `survfitCoxph`: the steps with their confidence band, the censoring marks and a risk table. |
@@ -436,6 +440,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `cooks.distance()` | `lmCooksDistance` | Cook's distances of a linear model, one per row of non-zero weight. |
 | `pROC::coords()` | `coords` | Coordinates of a ROC curve: sensitivity, specificity, the counts, predictive values, likelihood ratios and the criteria of the best threshold, at every point of the curve, at the best threshold(s) or at given thresholds. |
 | `cor.test()` | `corTest` | Test for correlation between paired samples. |
+| `pROC::cov()` | `covRoc` | The covariance of the areas under two paired ROC curves. |
 | `survival::cox.zph()` | `coxZph` | Tests the proportional-hazards assumption using the score test of Grambsch and Therneau (1994). |
 | `survival::coxph()` | `coxph` | Cox proportional hazards regression. |
 | `cmprsk::crr()` | `crr` | Fine-Gray proportional subdistribution hazards regression. |
@@ -465,6 +470,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `factanal()` | `factanal` | Maximum-likelihood factor analysis of a data matrix or, with `options.covmat`, of a covariance matrix. |
 | `fisher.test()` | `fisherTest` | Fisher's exact test for count data. |
 | `fligner.test()` | `flignerTest` | Fligner-Killeen test of homogeneity of variances. |
+| `PMCMRplus::frdAllPairsConoverTest()` | `frdAllPairsConoverTest` | Conover's all-pairs comparison of rank sums after a Friedman test. |
+| `PMCMRplus::frdAllPairsNemenyiTest()` | `frdAllPairsNemenyiTest` | Nemenyi's all-pairs comparison of mean ranks after a Friedman test. |
+| `PMCMRplus::frdManyOneNemenyiTest()` | `frdManyOneNemenyiTest` | Nemenyi's many-to-one comparison of mean ranks against the control after a Friedman test. |
 | `friedman.test()` | `friedmanTest` | Friedman rank sum test for an unreplicated complete block design. |
 | `PMCMRplus::gamesHowellTest()` | `gamesHowellTest` | Games-Howell all-pairs test of means with Welch's standard errors and degrees of freedom. |
 | `multcomp::glht()` | `glhtDunnett` | Dunnett's many-to-one comparisons of a one-way ANOVA with simultaneous p-values. |
@@ -480,9 +488,13 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `DescTools::JonckheereTerpstraTest()` | `jonckheereTest` | Jonckheere-Terpstra test of equal distributions against ordered alternatives. |
 | `irr::kappa2()` | `kappa2` | Cohen's kappa for two raters, unweighted or weighted, with the z test of kappa = 0. |
 | `irr::kappam.fleiss()` | `kappamFleiss` | Fleiss' kappa for several raters, with the z test of kappa = 0 for Fleiss' kappa. |
+| `irr::kendall()` | `kendallW` | Kendall's coefficient of concordance W of the rankings of n subjects by m raters, with its chi-squared test. |
 | `kruskal.test()` | `kruskalTest` | Kruskal-Wallis rank sum test. |
 | `ks.test()` | `ksTest` | Kolmogorov-Smirnov test. |
+| `PMCMRplus::kwAllPairsConoverTest()` | `kwAllPairsConoverTest` | Conover's all-pairs comparison of mean ranks after a Kruskal-Wallis test. |
 | `PMCMRplus::kwAllPairsDunnTest()` | `kwAllPairsDunnTest` | Dunn's all-pairs test of mean ranks with adjusted p-values. |
+| `PMCMRplus::kwAllPairsNemenyiTest()` | `kwAllPairsNemenyiTest` | Nemenyi's all-pairs comparison of mean ranks after a Kruskal-Wallis test. |
+| `PMCMRplus::kwManyOneConoverTest()` | `kwManyOneConoverTest` | Conover's many-to-one comparison of mean ranks against the control. |
 | `PMCMRplus::kwManyOneDunnTest()` | `kwManyOneDunnTest` | Dunn's many-to-one test of mean ranks against the control. |
 | `coin::lbl_test()` | `lblTest` | Asymptotic linear-by-linear association test of a table of two ordered classifications. |
 | `car::leveneTest()` | `leveneTest` | Levene's test for homogeneity of variance across groups. |
@@ -537,6 +549,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `polycor::polyserial()` | `polyserial` | Polyserial correlation of a numeric variable and an ordinal one. |
 | `power.anova.test()` | `powerAnovaTest` | Power of the F test of a balanced one-way analysis of variance, or one of the other quantities for a given power. |
 | `power.prop.test()` | `powerPropTest` | Power of the test of two proportions, or the sample size, a probability or the significance level for a given power. |
+| `pROC::power.roc.test()` | `powerRocTest` | Power and sample size of tests of the area under ROC curves. |
 | `power.t.test()` | `powerTTest` | Power of a one- or two-sample t test, or the sample size, difference, standard deviation or significance level for a given power. |
 | `powerSurvEpi::powerCT.default()` | `powerCT` | Freedman clinical-trial power. |
 | `powerSurvEpi::powerEpi.default()` | `powerEpi` | Schoenfeld/Latouche Cox-model power. |
@@ -578,9 +591,12 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `rstandard()` | `glmRstandard` | Standardized Pearson or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit. |
 | `rstandard()` | `lmRstandard` | The standardized residuals of a linear model, one per row of non-zero weight. |
 | `rstudent()` | `lmRstudent` | The externally studentized residuals of a linear model, one per row of non-zero weight. |
+| `DescTools::ScheffeTest()` | `scheffePostHoc` | Scheffé's simultaneous intervals and p-values for all pairwise differences or for given contrasts of the group means of a one-way layout. |
+| `PMCMRplus::scheffeTest()` | `scheffeTest` | Scheffé's all-pairs test for a one-way layout with normal errors and equal variances. |
 | `timeROC::SeSpPPVNPV()` | `seSpPPVNPV` | Time-dependent sensitivity, specificity and predictive values of the rule "marker > cutpoint", with the weights of `timeROC`. |
 | `nortest::sf.test()` | `sfTest` | Shapiro-Francia test for normality. |
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk test of normality. |
+| `PMCMRplus::shirleyWilliamsTest()` | `shirleyWilliamsTest` | Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by Williams (1986). |
 | `powerSurvEpi::ssizeCT.default()` | `ssizeCT` | Freedman clinical-trial sample size. |
 | `powerSurvEpi::ssizeEpi.default()` | `ssizeEpi` | Schoenfeld/Latouche total sample size. |
 | `step()` | `step` | Stepwise selection of the terms of a linear or generalized linear model by AIC. |
@@ -607,10 +623,12 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `TukeyHSD()` | `TukeyHSD` | Tukey's honest significant differences between the group means of a one-way ANOVA. |
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | Tukey's all-pairs test of means. |
 | `var.test()` | `varTest` | F test that the variances of two normal samples have a given ratio. |
+| `pROC::var()` | `varRoc` | The variance of the area under a ROC curve. |
 | `metafor::vcalc()` | `vcalc` | The variance-covariance matrix of the sampling errors of dependent estimates from their variances and the structure of the dependence: clusters and subgroups, observations and types of constructs, time points, and contrasts sharing a condition. |
 | `sandwich::vcovCL()` | `vcovCL` | Clustered covariance matrix of the coefficients of an `lm` or `glm` fit. |
 | `sandwich::vcovHC()` | `vcovHC` | Heteroskedasticity-consistent covariance matrix of the coefficients of an `lm` or `glm` fit. |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon signed rank and rank sum tests. |
+| `PMCMRplus::williamsTest()` | `williamsTest` | Williams's step-down trend test of increasing dose levels against a zero-dose control, for normal data with a common variance. |
 | `BSDA::z.test()` | `zTest` | z test for the mean of one sample, or the difference of the means of two, with known standard deviations. |
 | (not in R) | `binomDiffEquivalenceTest` | Test of equivalence of two independent proportions x1/n1 and x2/n2 within a margin. |
 | (not in R) | `genqInterval` | The generalised Q interval for tau2 with study weights a. |

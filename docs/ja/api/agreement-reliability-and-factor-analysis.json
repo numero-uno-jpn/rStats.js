@@ -539,6 +539,61 @@
     "en": "Conger's exact kappa instead of Fleiss' (no test is then given). Default `false`.",
     "ja": "Fleiss の κ の代わりに Conger の正確な κ を求めます (このとき検定は求めません)。既定は `false`。"
   },
+  "KendallWOptions#summary": {
+    "hash": "ad27cb8fbc57",
+    "en": "Options of {@link kendallW}.",
+    "ja": "{@link kendallW} のオプションです。"
+  },
+  "KendallWOptions.correct#summary": {
+    "hash": "1fcd3b048e0a",
+    "en": "Correct W for ties within raters (irr's `correct`). Default `false`.",
+    "ja": "同じ評定者の中での同順位について W を補正します (irr の `correct`)。既定は `false`。"
+  },
+  "KendallWResult#summary": {
+    "hash": "64f5ba7d02fd",
+    "en": "Result of {@link kendallW} (irr's `irrlist`).",
+    "ja": "{@link kendallW} の結果です (irr の `irrlist`)。"
+  },
+  "KendallWResult.df#summary": {
+    "hash": "e200e1ab7ee0",
+    "en": "Its degrees of freedom, n − 1.",
+    "ja": "その自由度 n − 1 です。"
+  },
+  "KendallWResult.method#summary": {
+    "hash": "473babf2f26f",
+    "en": "\"Kendall's coefficient of concordance W\" (or \"Wt\" when corrected).",
+    "ja": "\"Kendall's coefficient of concordance W\" です (補正した場合は \"Wt\")。"
+  },
+  "KendallWResult.pValue#summary": {
+    "hash": "0511c6b4ad2e",
+    "en": "The p-value of the chi-squared test (valid for large samples).",
+    "ja": "カイ二乗検定の p 値です (大標本で有効です)。"
+  },
+  "KendallWResult.raters#summary": {
+    "hash": "dda1c05f2b6c",
+    "en": "Number of raters.",
+    "ja": "評定者の数です。"
+  },
+  "KendallWResult.statistic#summary": {
+    "hash": "1a7ded297adc",
+    "en": "The chi-squared statistic m (n − 1) W.",
+    "ja": "カイ二乗統計量 m (n − 1) W です。"
+  },
+  "KendallWResult.subjects#summary": {
+    "hash": "70de937f652c",
+    "en": "Number of subjects (complete rows).",
+    "ja": "被験者の数です (完全な行の数)。"
+  },
+  "KendallWResult.value#summary": {
+    "hash": "07bdd062ccab",
+    "en": "The coefficient W (or W_t).",
+    "ja": "係数 W (または W_t) です。"
+  },
+  "KendallWResult.warnings#summary": {
+    "hash": "90c51218eb67",
+    "en": "R's message \"Coefficient may be incorrect due to ties\" when uncorrected with ties (irr's `$error`).",
+    "ja": "同順位があり補正しない場合の、R のメッセージ \"Coefficient may be incorrect due to ties\" です (irr の `$error`)。"
+  },
   "McregBootstrapCiMethod#summary": {
     "hash": "e2c217ae97c6",
     "en": "Bootstrap intervals of {@link mcreg}.",
@@ -1093,6 +1148,26 @@
     "hash": "b2065862f357",
     "en": "Fleiss' kappa for several raters (or Conger's exact kappa), with the z test of kappa = 0 for Fleiss' kappa.\nEquivalent to `irr::kappam.fleiss(ratings, exact)` in R. The ratings are numeric, without missing values.\n\nThe p-value is computed as 2 Φ(−|z|), so small p-values are more accurate than irr's.",
     "ja": "複数の評定者に対する Fleiss の κ (または Conger の正確な κ) と、Fleiss の κ についての κ = 0 の z 検定です。R の `irr::kappam.fleiss(ratings, exact)` と同等です。評定は数値で、欠測値を含みません。\n\np 値は 2 Φ(−|z|) で計算するため、小さい p 値は irr の値より正確です。"
+  },
+  "kendallW#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "kendallW#@param options": {
+    "hash": "c6ef92578e3e",
+    "en": "See {@link KendallWOptions}.",
+    "ja": "{@link KendallWOptions} を参照してください。"
+  },
+  "kendallW#@param ratings": {
+    "hash": "e0d456c76dca",
+    "en": "An n × m matrix: one row per subject, one column per rater.",
+    "ja": "n × m の行列です。1 行が 1 人の被験者、1 列が 1 人の評定者です。"
+  },
+  "kendallW#summary": {
+    "hash": "ae0cd4f9803e",
+    "en": "Kendall's coefficient of concordance W of the rankings of n subjects by m raters, with its chi-squared test.\nEquivalent to `irr::kendall()` in R. Each rater's ratings are ranked (average ranks for ties); with `correct`, W is\ncorrected for those ties. Subjects with a missing rating are dropped (listwise).",
+    "ja": "n 人の被験者の、m 人の評定者による順位付けについての Kendall の一致係数 W と、そのカイ二乗検定です。R の `irr::kendall()` と同等です。各評定者の評定を順位にします (同順位は平均順位)。`correct` の場合は、それらの同順位について W を補正します。欠測評定のある被験者は除かれます (行単位)。"
   },
   "mcreg#@example": {
     "hash": "f2167be5edf2",

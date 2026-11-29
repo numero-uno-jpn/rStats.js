@@ -942,3 +942,10 @@
 | time-transform function | 時間変換関数 | 1.26.0。coxph の tt |
 | sparse approximation | 疎近似 | 1.26.0。coxme・frailty の情報行列の近似 |
 | match type (tmerge) | マッチの種類 | 1.26.0 |
+| many-to-one / all-pairs (comparisons) | 多対一 / 全対 (の比較) | 1.28.0 |
+| isotonic means | 単調回帰の平均 | 1.28.0。Williams の検定 |
+| pool adjacent violators algorithm (PAVA) | プール隣接違反者法 | 1.28.0 |
+| critical value | 臨界値 | 1.28.0 |
+| limits of agreement | 一致の限界 | 1.28.0。Bland-Altman |
+| binormal | 二正規 | 1.28.0。ROC の二正規モデル |
+| partial AUC | 部分 AUC | 1.28.0 |

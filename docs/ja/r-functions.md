@@ -70,13 +70,16 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `acfPlotData` | 自己相関の図の描画用データ |
 | (R にない) | `baujatPlotData` | Baujat の図の描画用のデータ: 各研究の Q への寄与と統合推定値への影響 |
 | (R にない) | `biplotData` | 主成分のバイプロットの描画用データ |
+| (R にない) | `blandAltmanPlotData` | blandAltman の結果から Bland-Altman プロットの描画用のデータ: 対の点、平均の差と一致の限界、その 3 つの信頼区間 |
 | (R にない) | `boxplotData` | 箱ひげ図の描画用データ |
 | (R にない) | `coefPlotData` | 係数と信頼区間の図の描画用データ |
 | (R にない) | `coxphForestData` | Cox モデルのハザード比のフォレストの図 (survminer の ggforest) の描画用のデータ: 係数ごとのハザード比・限界・p 値と因子の基準水準の行 |
 | (R にない) | `cumincPlotData` | 競合リスクの累積発生曲線の描画用データ |
+| (R にない) | `cusumPlotData` | cusum の結果から CUSUM 管理図の描画用のデータ: 各群の上側・下側の累積和 (標準誤差の単位)、判定の境界 ±h とそれを越えた点 |
 | (R にない) | `dendrogramData` | 樹形図の描画用データ |
 | (R にない) | `densityPlotData` | カーネル密度曲線の描画用データ |
 | (R にない) | `ecdfPlotData` | 経験分布関数の描画用データ |
+| (R にない) | `ewmaPlotData` | ewma の結果から EWMA 管理図の描画用のデータ: 群の統計量、指数加重移動平均と各点の管理限界、中心、限界の外の平滑値 |
 | (R にない) | `forecastPlotData` | 予測と予測区間の図の描画用データ |
 | (R にない) | `forestPlotData` | メタ分析の forest plot の描画用データ |
 | (R にない) | `funnelPlotData` | funnel plot の描画用データ (疑似信頼域・等高線) |
@@ -86,6 +89,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `netgraphData` | ネットワーク・メタアナリシスの網目図の描画用データ |
 | (R にない) | `ordinalProbData` | 順序のあるモデルのカテゴリの確率を 1 つの変数 (共変量または因子) に沿って並べた描画用のデータ。ほかの変数は `at` の値に固定し、clm では信頼帯つき |
 | (R にない) | `predictionBandData` | 回帰直線と信頼帯・予測帯の描画用データ |
+| (R にない) | `qccPlotData` | qcc の結果から Shewhart 管理図の描画用のデータ: 校正データと新しいデータの群の統計量、各群の中心線と管理限界、限界の外の点と連の違反の点 |
 | (R にない) | `qqPlotData` | 正規 Q-Q プロットとその直線の描画用データ |
 | (R にない) | `rocPlotData` | ROC 曲線の描画用データ |
 | (R にない) | `survPlotData` | 生存曲線の描画用データ (段差・打ち切り印・信頼帯・リスク表) |
@@ -436,6 +440,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `cooks.distance()` | `lmCooksDistance` | 線形モデルの Cook の距離 |
 | `pROC::coords()` | `coords` | ROC 曲線の座標: すべての点、最良の閾値、または与えた閾値での感度、特異度、計数、予測値、尤度比と最良の閾値の基準 |
 | `cor.test()` | `corTest` | 対応のある標本間の相関の検定 |
+| `pROC::cov()` | `covRoc` | 対になった 2 本の ROC 曲線の下の面積の共分散 |
 | `survival::cox.zph()` | `coxZph` | 比例ハザード性の検定 (Grambsch と Therneau (1994) のスコア検定) |
 | `survival::coxph()` | `coxph` | Cox 比例ハザード回帰 |
 | `cmprsk::crr()` | `crr` | Fine-Gray の部分分布ハザードの比例ハザード回帰 |
@@ -465,6 +470,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `factanal()` | `factanal` | データ行列、または `options.covmat` を与えたときは共分散行列の最尤因子分析 |
 | `fisher.test()` | `fisherTest` | 計数データに対する Fisher の正確検定 |
 | `fligner.test()` | `flignerTest` | 分散の均一性についての Fligner-Killeen 検定 |
+| `PMCMRplus::frdAllPairsConoverTest()` | `frdAllPairsConoverTest` | Friedman 検定の後の、順位和の Conover の全対比較 |
+| `PMCMRplus::frdAllPairsNemenyiTest()` | `frdAllPairsNemenyiTest` | Friedman 検定の後の、平均順位の Nemenyi の全対比較 |
+| `PMCMRplus::frdManyOneNemenyiTest()` | `frdManyOneNemenyiTest` | Friedman 検定の後の、平均順位の対照との Nemenyi の多対一比較 |
 | `friedman.test()` | `friedmanTest` | 反復のない完全ブロック計画に対する Friedman の順位和検定 |
 | `PMCMRplus::gamesHowellTest()` | `gamesHowellTest` | Welch の標準誤差と自由度による、平均の Games-Howell の全対比較検定 |
 | `multcomp::glht()` | `glhtDunnett` | 一元配置分散分析での Dunnett の多対一比較 (同時 p 値つき) |
@@ -480,9 +488,13 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `DescTools::JonckheereTerpstraTest()` | `jonckheereTest` | 順序のある対立仮説に対する、分布が等しいことについての Jonckheere-Terpstra 検定 |
 | `irr::kappa2()` | `kappa2` | 2 人の評定者に対する Cohen の κ (重みなしまたは重みつき) と、κ = 0 の z 検定 |
 | `irr::kappam.fleiss()` | `kappamFleiss` | 複数の評定者に対する Fleiss の κ と、Fleiss の κ についての κ = 0 の z 検定 |
+| `irr::kendall()` | `kendallW` | m 人の評定者による n 個の対象の順位付けの Kendall の一致係数 W と、その χ² 検定 |
 | `kruskal.test()` | `kruskalTest` | Kruskal-Wallis の順位和検定 |
 | `ks.test()` | `ksTest` | Kolmogorov-Smirnov 検定 |
+| `PMCMRplus::kwAllPairsConoverTest()` | `kwAllPairsConoverTest` | Kruskal-Wallis 検定の後の、平均順位の Conover の全対比較 |
 | `PMCMRplus::kwAllPairsDunnTest()` | `kwAllPairsDunnTest` | 平均順位の Dunn の全対比較検定 (調整済み p 値つき) |
+| `PMCMRplus::kwAllPairsNemenyiTest()` | `kwAllPairsNemenyiTest` | Kruskal-Wallis 検定の後の、平均順位の Nemenyi の全対比較 |
+| `PMCMRplus::kwManyOneConoverTest()` | `kwManyOneConoverTest` | 平均順位の、対照との Conover の多対一比較 |
 | `PMCMRplus::kwManyOneDunnTest()` | `kwManyOneDunnTest` | 対照群に対する平均順位の Dunn の多対一検定 |
 | `coin::lbl_test()` | `lblTest` | 2 つの順序のある分類の表に対する漸近的な線形と線形の連関 (linear-by-linear association) の検定 |
 | `car::leveneTest()` | `leveneTest` | 群間の分散の均一性についての Levene 検定 |
@@ -537,6 +549,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `polycor::polyserial()` | `polyserial` | 数値変数と順序変数のポリシリアル相関 |
 | `power.anova.test()` | `powerAnovaTest` | 釣り合い型一元配置分散分析の F 検定の検出力、または与えた検出力に対するほかの量のいずれか |
 | `power.prop.test()` | `powerPropTest` | 2 つの比率の検定の検出力、または与えた検出力に対する標本サイズ、確率の一方、有意水準のいずれか |
+| `pROC::power.roc.test()` | `powerRocTest` | ROC 曲線の下の面積の検定の検出力と標本サイズ |
 | `power.t.test()` | `powerTTest` | 1 標本または 2 標本 t 検定の検出力、または与えた検出力に対する標本サイズ、差、標準偏差、有意水準のいずれか |
 | `powerSurvEpi::powerCT.default()` | `powerCT` | Freedman の方法による臨床試験の検出力 |
 | `powerSurvEpi::powerEpi.default()` | `powerEpi` | Schoenfeld・Latouche の方法による Cox モデルの検出力 |
@@ -578,9 +591,12 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `rstandard()` | `glmRstandard` | `glm` の当てはめの標準化 Pearson 残差 (既定) または標準化逸脱度残差 (事前重みが 0 でない行について) |
 | `rstandard()` | `lmRstandard` | 線形モデルの標準化残差 |
 | `rstudent()` | `lmRstudent` | 線形モデルのスチューデント化残差 |
+| `DescTools::ScheffeTest()` | `scheffePostHoc` | 一元配置の群平均の全対の差または与えた対比についての、Scheffé の同時信頼区間と p 値 |
+| `PMCMRplus::scheffeTest()` | `scheffeTest` | 正規誤差・等分散の一元配置での Scheffé の全対検定 |
 | `timeROC::SeSpPPVNPV()` | `seSpPPVNPV` | 閾値「マーカー > c」の時間依存の感度・特異度・陽性的中率・陰性的中率 (timeROC の重み、iid 表現と標準誤差) |
 | `nortest::sf.test()` | `sfTest` | Shapiro-Francia の正規性検定 |
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk の正規性検定 |
+| `PMCMRplus::shirleyWilliamsTest()` | `shirleyWilliamsTest` | Williams の傾向検定の Shirley によるノンパラメトリック版 (Williams 1986 の用量ごとの再順位付け) |
 | `powerSurvEpi::ssizeCT.default()` | `ssizeCT` | Freedman の方法による臨床試験の標本サイズ |
 | `powerSurvEpi::ssizeEpi.default()` | `ssizeEpi` | Schoenfeld・Latouche の方法による全体の標本サイズ |
 | `step()` | `step` | AIC による線形・一般化線形モデルの項の段階的選択 |
@@ -607,10 +623,12 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `TukeyHSD()` | `TukeyHSD` | 一元配置分散分析の群平均の間の Tukey の HSD (honest significant differences) |
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | 平均の Tukey の全対比較検定 |
 | `var.test()` | `varTest` | 2 つの正規標本の分散が与えた比であることの F 検定 |
+| `pROC::var()` | `varRoc` | ROC 曲線の下の面積の分散 |
 | `metafor::vcalc()` | `vcalc` | 従属する推定値の標本誤差の分散共分散行列: クラスタと部分群、観測と構成概念の種類の相関、時点の自己相関、共有する条件 |
 | `sandwich::vcovCL()` | `vcovCL` | `lm` または `glm` の当てはめの係数のクラスター頑健な共分散行列 |
 | `sandwich::vcovHC()` | `vcovHC` | `lm` または `glm` の当てはめの係数の不均一分散に頑健な共分散行列 |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon の符号付き順位検定と順位和検定 |
+| `PMCMRplus::williamsTest()` | `williamsTest` | 等分散の正規データで、用量の増加をゼロ用量の対照と比べる Williams の段階的な傾向検定 |
 | `BSDA::z.test()` | `zTest` | 標準偏差が既知の場合の、1 標本の平均または 2 標本の平均の差の z 検定 |
 | (R にない) | `binomDiffEquivalenceTest` | 独立な 2 つの比率 x1/n1 と x2/n2 の差が許容幅の内にあること (同等性) の検定 |
 | (R にない) | `genqInterval` | tau2 の一般化 Q 区間 |

@@ -1,4 +1,14 @@
 {
+  "ConoverTestOptions#summary": {
+    "hash": "4d034e8184d0",
+    "en": "Options of the Conover tests (`p.adjust.method`).",
+    "ja": "Conover の検定のオプションです (`p.adjust.method`)。"
+  },
+  "ConoverTestOptions.pAdjustMethod#summary": {
+    "hash": "19c95cf85738",
+    "en": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+    "ja": "`\"single-step\"` (既定です。全対の比較はスチューデント化範囲、多対一の比較は多変量 t 分布または正規分布を使います) または、t 分布の p 値に適用する {@link pAdjust} の方法です。"
+  },
   "DunnTestMethod#summary": {
     "hash": "7ece85eb68d0",
     "en": "Adjustment method of {@link dunnTest} (dunn.test's `method`).",
@@ -68,6 +78,16 @@
     "hash": "5b9eeb382531",
     "en": "Alias of `Z`: the same array.",
     "ja": "`Z` の別名。同じ配列です。"
+  },
+  "FrdManyOneNemenyiTestOptions#summary": {
+    "hash": "c86f5da41de5",
+    "en": "Options of {@link frdManyOneNemenyiTest}.",
+    "ja": "{@link frdManyOneNemenyiTest} のオプションです。"
+  },
+  "FrdManyOneNemenyiTestOptions.alternative#summary": {
+    "hash": "87fa7517f601",
+    "en": "Alternative hypothesis of each group against the control. Default `\"two.sided\"`.",
+    "ja": "各群を対照と比べる際の対立仮説です。既定は `\"two.sided\"`。"
   },
   "GlhtDunnettOptions#summary": {
     "hash": "c250a66d17bb",
@@ -144,6 +164,26 @@
     "en": "p-value adjustment (see `pAdjust`). Default `\"holm\"`.",
     "ja": "p 値の調整 (`pAdjust` を参照)。既定は `\"holm\"`。"
   },
+  "KwAllPairsNemenyiTestOptions#summary": {
+    "hash": "8abb5b2abf2a",
+    "en": "Options of {@link kwAllPairsNemenyiTest}.",
+    "ja": "{@link kwAllPairsNemenyiTest} のオプションです。"
+  },
+  "KwAllPairsNemenyiTestOptions.dist#summary": {
+    "hash": "950fcb994fe4",
+    "en": "`\"Tukey\"` (default: the studentized range) or `\"Chisquare\"` (k − 1 df, corrected for ties).",
+    "ja": "`\"Tukey\"` (既定: スチューデント化範囲) または `\"Chisquare\"` (k − 1 自由度、同順位の補正あり) です。"
+  },
+  "KwManyOneConoverTestOptions#summary": {
+    "hash": "02a732594a89",
+    "en": "Options of {@link kwManyOneConoverTest}.",
+    "ja": "{@link kwManyOneConoverTest} のオプションです。"
+  },
+  "KwManyOneConoverTestOptions.alternative#summary": {
+    "hash": "87fa7517f601",
+    "en": "Alternative hypothesis of each group against the control. Default `\"two.sided\"`.",
+    "ja": "各群を対照と比べる際の対立仮説です。既定は `\"two.sided\"`。"
+  },
   "KwManyOneDunnTestOptions#summary": {
     "hash": "3aa2bd8eb9aa",
     "en": "Options of the many-to-one Dunn test.",
@@ -194,10 +234,20 @@
     "en": "Result of the PMCMRplus tests (R's `PMCMR` objects).",
     "ja": "PMCMRplus の検定の結果 (R の `PMCMR` オブジェクト)。"
   },
+  "PMCMRResult.alternative#summary": {
+    "hash": "062abc0dd375",
+    "en": "The alternative of the many-to-one tests added in 1.28.0.",
+    "ja": "1.28.0 で追加された多対一の検定の対立仮説です。"
+  },
   "PMCMRResult.colNames#summary": {
     "hash": "c06179ab4a9f",
     "en": "Labels of the columns (groups 1..k-1, or the control).",
     "ja": "列のラベル (群 1..k-1、または対照群)。"
+  },
+  "PMCMRResult.dist#summary": {
+    "hash": "5124cb58a2f4",
+    "en": "The distribution of the statistics, as R's `dist` (`\"q\"` studentized range, `\"t\"`, `\"z\"`, `\"X^2\"`, `\"F\"`), for\nthe tests added in 1.28.0.",
+    "ja": "1.28.0 で追加された検定について、統計量の分布を R の `dist` と同じく示します (`\"q\"` はスチューデント化範囲、`\"t\"`、`\"z\"`、`\"X^2\"`、`\"F\"`)。"
   },
   "PMCMRResult.method#summary": {
     "hash": "ad31a71008c5",
@@ -213,6 +263,11 @@
     "hash": "3763522b295e",
     "en": "p-values, in the same layout as `statistic`.",
     "ja": "p 値。配置は `statistic` と同じです。"
+  },
+  "PMCMRResult.parameter#summary": {
+    "hash": "1a5cfaa9e982",
+    "en": "The parameters of that distribution, as R's `parameter` (e.g. `[k, df]` for the studentized range).",
+    "ja": "その分布のパラメータです。R の `parameter` と同じく示します (スチューデント化範囲の場合は、例えば `[k, df]`)。"
   },
   "PMCMRResult.rowNames#summary": {
     "hash": "bf7e6b785bc6",
@@ -314,6 +369,86 @@
     "en": "Options for {@link pairwiseWilcoxTest}: those of the comparisons themselves, as for `wilcoxTest`.",
     "ja": "{@link pairwiseWilcoxTest} のオプション: 比較そのもののオプション (`wilcoxTest` と同じ)。"
   },
+  "ScheffePostHocOptions#summary": {
+    "hash": "25db85e1a8ac",
+    "en": "Options of {@link scheffePostHoc}.",
+    "ja": "{@link scheffePostHoc} のオプションです。"
+  },
+  "ScheffePostHocOptions.confLevel#summary": {
+    "hash": "2537d29484b1",
+    "en": "Confidence level of the simultaneous intervals, in (0, 1); `null` for p-values only (DescTools's NA). Default `0.95`.",
+    "ja": "同時信頼区間の信頼水準です。(0, 1) の範囲で指定します。p 値だけを求める場合は `null` です (DescTools の NA)。既定は `0.95`。"
+  },
+  "ScheffePostHocOptions.contrasts#summary": {
+    "hash": "0f888c84e686",
+    "en": "Contrasts as a levels × contrasts matrix (one row per group in the order of the sorted labels, one column per\ncontrast, each column summing to 0 as DescTools asks; not checked, as DescTools). Default: all pairwise differences.",
+    "ja": "対比を、水準 × 対比の行列で指定します (1 行が 1 つの群に対応し、並びは並べ替えたラベルの順序です。1 列が 1 つの対比に対応し、各列の和は DescTools の要求どおり 0 とします。この条件は DescTools と同じく確認しません)。既定は、すべての 2 群の差です。"
+  },
+  "ScheffePostHocResult#summary": {
+    "hash": "6ed140e9e1de",
+    "en": "Result of {@link scheffePostHoc}: one entry per contrast (DescTools's matrix with columns diff, lwr.ci, upr.ci and\npval).",
+    "ja": "{@link scheffePostHoc} の結果です。対比ごとに 1 つの要素があります (DescTools の行列を、列 diff、lwr.ci、upr.ci、pval で表したものです)。"
+  },
+  "ScheffePostHocResult.confLevel#summary": {
+    "hash": "d8ab7bc7126e",
+    "en": "The confidence level, or `null`.",
+    "ja": "信頼水準です。`null` の場合もあります。"
+  },
+  "ScheffePostHocResult.df#summary": {
+    "hash": "d065721bb58b",
+    "en": "The residual degrees of freedom N − k.",
+    "ja": "残差の自由度 N − k です。"
+  },
+  "ScheffePostHocResult.diff#summary": {
+    "hash": "b54b96a1d0df",
+    "en": "The estimates Σ c_i x̄_i.",
+    "ja": "推定値 Σ c_i x̄_i です。"
+  },
+  "ScheffePostHocResult.lower#summary": {
+    "hash": "e8f19f1b4868",
+    "en": "Lower ends of the simultaneous intervals (NaN without a level).",
+    "ja": "同時区間の下端です (信頼水準がなければ NaN)。"
+  },
+  "ScheffePostHocResult.names#summary": {
+    "hash": "2112095a7a1f",
+    "en": "The contrasts' names: \"j-i\" for a pair (later level minus earlier), else the positive levels, \"-\", the negative ones.",
+    "ja": "対比の名前です。組の場合は `\"j-i\"` (後の水準から前の水準を引いたもの)、それ以外は正の係数の水準、`\"-\"`、負の係数の水準を並べたものです。"
+  },
+  "ScheffePostHocResult.pValue#summary": {
+    "hash": "e085c2722a49",
+    "en": "Scheffé's p-values.",
+    "ja": "Scheffé の p 値です。"
+  },
+  "ScheffePostHocResult.upper#summary": {
+    "hash": "aee277ee95bb",
+    "en": "Upper ends of the simultaneous intervals (NaN without a level).",
+    "ja": "同時区間の上端です (信頼水準がなければ NaN)。"
+  },
+  "ScheffePostHocResult.warnings#summary": {
+    "hash": "45dba6599b95",
+    "en": "R's warnings (none).",
+    "ja": "R の警告です (ない場合は空の配列)。"
+  },
+  "ShirleyWilliamsTestOptions#summary": {
+    "hash": "0615acc9e019",
+    "en": "Options of {@link shirleyWilliamsTest}.",
+    "ja": "{@link shirleyWilliamsTest} のオプションです。"
+  },
+  "ShirleyWilliamsTestOptions.alternative#summary": {
+    "hash": "d23520ba20e3",
+    "en": "`\"two.sided\"` (default; it implies the permutation method, with R's message), `\"greater\"` or `\"less\"`.",
+    "ja": "`\"two.sided\"` (既定。順列法を用い、R と同じメッセージを出します)、`\"greater\"`、または `\"less\"` です。"
+  },
+  "ShirleyWilliamsTestOptions.method#summary": {
+    "hash": "36f54c6c7f4a",
+    "en": "`\"look-up\"` (default: Williams's critical values) or `\"boot\"` (permutation p-values, two-sided).",
+    "ja": "`\"look-up\"` (既定: Williams の臨界値) または `\"boot\"` (順列による p 値、両側) です。"
+  },
+  "ShirleyWilliamsTestOptions.nperm#summary": {
+    "hash": "53562aed8846",
+    "en": "Number of permutations of `\"boot\"`. Default `10000`. Use `setSeed` for R's values.",
+    "ja": "`\"boot\"` の順列の数です。既定は `10000`。R と同じ値にするには `setSeed` を使います。"
+  },
   "TamhaneT2Options#summary": {
     "hash": "5dcc501565e9",
     "en": "Options of Tamhane's T2 and T2' all-pairs tests.",
@@ -399,6 +534,71 @@
     "en": "R's warnings, each once, in R's order (an empty array when there are none).",
     "ja": "R の警告。各警告は 1 回ずつ、R と同じ順序で並びます (警告がない場合は空の配列)。"
   },
+  "WilliamsTestOptions#summary": {
+    "hash": "9b4a9c46019a",
+    "en": "Options of {@link williamsTest}.",
+    "ja": "{@link williamsTest} のオプションです。"
+  },
+  "WilliamsTestOptions.alternative#summary": {
+    "hash": "d288ccf44c86",
+    "en": "`\"greater\"` (default: an increasing trend) or `\"less\"`.",
+    "ja": "`\"greater\"` (既定: 増加傾向) または `\"less\"` です。"
+  },
+  "WilliamsTestResult#summary": {
+    "hash": "45b620f14d76",
+    "en": "Result of {@link williamsTest} and {@link shirleyWilliamsTest} (R's `osrt` objects).",
+    "ja": "{@link williamsTest} と {@link shirleyWilliamsTest} の結果です (R の `osrt` オブジェクト)。"
+  },
+  "WilliamsTestResult.alternative#summary": {
+    "hash": "2b8bdaf31dda",
+    "en": "The alternative.",
+    "ja": "対立仮説です。"
+  },
+  "WilliamsTestResult.control#summary": {
+    "hash": "9f0945152a81",
+    "en": "The label of the control.",
+    "ja": "対照のラベルです。"
+  },
+  "WilliamsTestResult.critValue#summary": {
+    "hash": "676b18c3db04",
+    "en": "Williams's critical values for α = 0.05 (one-sided), or `null` for the permutation p-values.",
+    "ja": "α = 0.05 (片側) の Williams の臨界値です。順列による p 値の場合は `null` です。"
+  },
+  "WilliamsTestResult.df#summary": {
+    "hash": "4af9e48d6286",
+    "en": "The degrees of freedom of the critical values (Infinity for the rank version).",
+    "ja": "臨界値の自由度です (順位版の場合は Infinity)。"
+  },
+  "WilliamsTestResult.method#summary": {
+    "hash": "ad31a71008c5",
+    "en": "Description of the test (R's `method`).",
+    "ja": "検定の説明です (R の `method`)。"
+  },
+  "WilliamsTestResult.pValue#summary": {
+    "hash": "a1f6ee785760",
+    "en": "The permutation p-values (`method` `\"boot\"`), or `null`.",
+    "ja": "順列による p 値です (`method` が `\"boot\"` の場合)。それ以外は `null` です。"
+  },
+  "WilliamsTestResult.reject#summary": {
+    "hash": "77ca41151418",
+    "en": "Whether each statistic exceeds its critical value (R's \"reject\"), or `null` for the permutation p-values.",
+    "ja": "各統計量が臨界値を超えるかどうかです (R の \"reject\")。順列による p 値の場合は `null` です。"
+  },
+  "WilliamsTestResult.rowNames#summary": {
+    "hash": "6aab2aa10d3f",
+    "en": "The labels of the doses (R's row names `mu1`, ...: here the group labels).",
+    "ja": "用量のラベルです (R の行名 `mu1` などに対応します。ここでは群のラベルです)。"
+  },
+  "WilliamsTestResult.statistic#summary": {
+    "hash": "929dcc1f6cab",
+    "en": "The statistic of each dose (doses 1..m, in the order of the sorted group labels after the control).",
+    "ja": "各用量の統計量です (用量 1 から m まで。対照の後で、並べ替えた群のラベルの順序です)。"
+  },
+  "WilliamsTestResult.warnings#summary": {
+    "hash": "afe16826248f",
+    "en": "R's warnings and messages.",
+    "ja": "R の警告とメッセージです。"
+  },
   "dscfAllPairsTest#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -429,6 +629,66 @@
     "en": "Dunnett's many-to-one test of means against the control (the first group), with the pooled variance. Equivalent to\n`PMCMRplus::dunnettTest()` in R. The p-values are the exact multivariate t probabilities (R approximates them by\nrandomised integration); two-sided, as in PMCMRplus, `min(1, 2 P(max T_i >= |t|))`.",
     "ja": "併合分散を用いた Dunnett の多対一検定です。各群の平均を対照群 (最初の群) と比べます。R の\n`PMCMRplus::dunnettTest()` と同等です。p 値は、多変量 t 分布の正確な確率です (R は乱数による\n積分で近似します)。PMCMRplus と同じく両側です (`min(1, 2 P(max T_i >= |t|))`)。"
   },
+  "frdAllPairsConoverTest(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "frdAllPairsConoverTest(0)#@param y": {
+    "hash": "ea7facda02bd",
+    "en": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n  `groups` and `blocks`.",
+    "ja": "ブロック × 群の行列です (行がブロック、群は \"1\"、\"2\"、... のラベルを付けます)。または、`groups` と `blocks` を付けた反応値です。"
+  },
+  "frdAllPairsConoverTest(0)#summary": {
+    "hash": "42da7378bd7f",
+    "en": "Conover's all-pairs comparison of rank sums after a Friedman test (an unreplicated complete block design).\nEquivalent to `PMCMRplus::frdAllPairsConoverTest()` in R. t = (R_j − R_i) / √(2 (b A₁ − Σ R_j²) / ((b − 1)(k − 1)))\nfor row i and column j (ranks within blocks, A₁ their sum of squares; computed exactly from the integer doubled\nranks). With `pAdjustMethod` `\"single-step\"` (the default) the statistic is t√2 with p-values from the studentized\nrange with k means and infinite df (as R); otherwise t with two-sided p-values on (b − 1)(k − 1) df, adjusted.",
+    "ja": "Friedman 検定の後の、順位和の Conover による全対比較です (繰り返しのない完備ブロック計画)。R の `PMCMRplus::frdAllPairsConoverTest()` と同等です。行 i と列 j について t = (R_j − R_i) / √(2 (b A₁ − Σ R_j²) / ((b − 1)(k − 1))) です (順位はブロックの中での順位、A₁ はその平方和で、整数の 2 倍の順位から厳密に計算します)。`pAdjustMethod` が `\"single-step\"` (既定) の場合、統計量は t√2 で、p 値は k 個の平均と無限大の自由度のスチューデント化範囲から求めます (R と同じです)。それ以外の場合は、統計量は t で、両側の p 値を (b − 1)(k − 1) 自由度で求めたうえで調整します。"
+  },
+  "frdAllPairsConoverTest(1)#summary": {
+    "hash": "3ddf3eaadc78",
+    "en": "Conover's all-pairs test from long data: responses, group labels and block labels (each combination once).",
+    "ja": "縦形式のデータからの Conover の全対検定です。反応値、群のラベル、ブロックのラベルを指定します (各組み合わせは 1 回ずつ)。"
+  },
+  "frdAllPairsNemenyiTest(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "frdAllPairsNemenyiTest(0)#@param y": {
+    "hash": "ea7facda02bd",
+    "en": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n  `groups` and `blocks`.",
+    "ja": "ブロック × 群の行列です (行がブロック、群は \"1\"、\"2\"、... のラベルを付けます)。または、`groups` と `blocks` を付けた反応値です。"
+  },
+  "frdAllPairsNemenyiTest(0)#summary": {
+    "hash": "ab5208c2f6bd",
+    "en": "Nemenyi's all-pairs comparison of mean ranks after a Friedman test (Nemenyi, Wilcoxon and Wilcox). Equivalent to\n`PMCMRplus::frdAllPairsNemenyiTest()` in R. The statistic is q = |R̄_i − R̄_j| / √(k (k + 1)/(12 b)) with p-values from the\nstudentized range (k means, infinite df).",
+    "ja": "Friedman 検定の後の、平均順位の Nemenyi による全対比較です (Nemenyi、Wilcoxon、Wilcox)。R の `PMCMRplus::frdAllPairsNemenyiTest()` と同等です。統計量は q = |R̄_i − R̄_j| / √(k (k + 1)/(12 b)) で、p 値は k 個の平均と無限大の自由度のスチューデント化範囲から求めます。"
+  },
+  "frdAllPairsNemenyiTest(1)#summary": {
+    "hash": "3a7d8f4d689f",
+    "en": "Nemenyi's all-pairs test from long data: responses, group labels and block labels (each combination once).",
+    "ja": "縦形式のデータからの Nemenyi の全対検定です。反応値、群のラベル、ブロックのラベルを指定します (各組み合わせは 1 回ずつ)。"
+  },
+  "frdManyOneNemenyiTest(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "frdManyOneNemenyiTest(0)#@param y": {
+    "hash": "e0af1cb1348a",
+    "en": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...; the first column is the\n  control), or the responses with `groups` and `blocks`.",
+    "ja": "ブロック × 群の行列です (行がブロック、群は \"1\"、\"2\"、... のラベルを付けます。最初の列が対照です)。または、`groups` と `blocks` を付けた反応値です。"
+  },
+  "frdManyOneNemenyiTest(0)#summary": {
+    "hash": "d8765575ad92",
+    "en": "Nemenyi's many-to-one comparison of mean ranks against the control (the first group) after a Friedman test\n(Nemenyi, Wilcoxon, Wilcox and Miller). Equivalent to `PMCMRplus::frdManyOneNemenyiTest()` in R. The statistic is\nz = (R̄_i − R̄_0) / √(k (k + 1)/(6 b)), with the exact simultaneous normal probabilities for the correlation ½\n(R integrates them at random, to about 1e−4); two-sided as P(max |Z_i| ≥ |z|). With two groups (R: an error) the\nsingle comparison is the normal test.",
+    "ja": "Friedman 検定の後の、平均順位の Nemenyi による多対一の比較です。各群を対照 (最初の群) と比べます (Nemenyi、Wilcoxon、Wilcox、Miller)。R の `PMCMRplus::frdManyOneNemenyiTest()` と同等です。統計量は z = (R̄_i − R̄_0) / √(k (k + 1)/(6 b)) で、相関 ½ の同時正規確率の正確な値を使います (R はこれを乱数で積分し、約 1e−4 の精度になります)。両側で、P(max |Z_i| ≥ |z|) として求めます。群が 2 つの場合 (R はエラーになります) は、1 つの比較として正規検定になります。"
+  },
+  "frdManyOneNemenyiTest(1)#summary": {
+    "hash": "0c0d25531c23",
+    "en": "Nemenyi's many-to-one test from long data: responses, group labels and block labels (each combination once).",
+    "ja": "縦形式のデータからの Nemenyi の多対一検定です。反応値、群のラベル、ブロックのラベルを指定します (各組み合わせは 1 回ずつ)。"
+  },
   "gamesHowellTest#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -449,6 +709,31 @@
     "en": "Dunnett's many-to-one comparisons of a one-way ANOVA with simultaneous p-values. Equivalent to\n`multcomp::glht()` in R. It gives `summary(glht(aov(y ~ g), linfct = mcp(g = \"Dunnett\"), alternative))`, with the\nexact multivariate t probabilities (R approximates them by randomised integration): two-sided\n`P(max |T_i| >= |t|)`, greater `P(max T_i >= t)`, less `P(min T_i <= t)`.",
     "ja": "一元配置分散分析に対する、同時 p 値を用いた Dunnett の多対一比較です。R の\n`multcomp::glht()` と同等です。その結果は `summary(glht(aov(y ~ g), linfct = mcp(g = \"Dunnett\"), alternative))` と同じで、\n正確な多変量 t 分布の確率 (R は乱数による積分で近似します) を用います。両側では\n`P(max |T_i| >= |t|)`、greater は `P(max T_i >= t)`、less は `P(min T_i <= t)` です。"
   },
+  "kwAllPairsConoverTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "kwAllPairsConoverTest#@param g": {
+    "hash": "ec5aad7ecb0b",
+    "en": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+    "ja": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+  },
+  "kwAllPairsConoverTest#@param options": {
+    "hash": "7e297eee8f71",
+    "en": "See {@link ConoverTestOptions}.",
+    "ja": "{@link ConoverTestOptions} を参照してください。"
+  },
+  "kwAllPairsConoverTest#@param x": {
+    "hash": "ecd17a6ae131",
+    "en": "Response values (missing values are dropped).",
+    "ja": "反応値です (欠測値は除かれます)。"
+  },
+  "kwAllPairsConoverTest#summary": {
+    "hash": "d2ef0e68934c",
+    "en": "Conover's all-pairs comparison of mean ranks after a Kruskal-Wallis test. Equivalent to\n`PMCMRplus::kwAllPairsConoverTest()` in R. With `pAdjustMethod` `\"single-step\"` (the default) the statistic is t√2\nand the p-values come from the studentized range with k means and N − k df; otherwise the statistic is t and the\ntwo-sided t-distribution p-values on N − k df are adjusted by {@link pAdjust}.",
+    "ja": "Kruskal-Wallis 検定の後の、平均順位の Conover による全対比較です。R の `PMCMRplus::kwAllPairsConoverTest()` と同等です。`pAdjustMethod` が `\"single-step\"` (既定) の場合、統計量は t√2 で、p 値は k 個の平均と N − k 自由度のスチューデント化範囲から求めます。それ以外の場合は、統計量は t で、N − k 自由度の両側の t 分布の p 値を {@link pAdjust} で調整します。"
+  },
   "kwAllPairsDunnTest#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -468,6 +753,56 @@
     "hash": "a478c04e9e8b",
     "en": "Dunn's all-pairs test of mean ranks with adjusted p-values. Equivalent to `PMCMRplus::kwAllPairsDunnTest()` in R.",
     "ja": "調整済みの p 値を用いた、平均順位の全対比較の Dunn 検定です。R の `PMCMRplus::kwAllPairsDunnTest()` と同等です。"
+  },
+  "kwAllPairsNemenyiTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "kwAllPairsNemenyiTest#@param g": {
+    "hash": "ec5aad7ecb0b",
+    "en": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+    "ja": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+  },
+  "kwAllPairsNemenyiTest#@param options": {
+    "hash": "00f27f0c135b",
+    "en": "See {@link KwAllPairsNemenyiTestOptions}.",
+    "ja": "{@link KwAllPairsNemenyiTestOptions} を参照してください。"
+  },
+  "kwAllPairsNemenyiTest#@param x": {
+    "hash": "ecd17a6ae131",
+    "en": "Response values (missing values are dropped).",
+    "ja": "反応値です (欠測値は除かれます)。"
+  },
+  "kwAllPairsNemenyiTest#summary": {
+    "hash": "4bb0f2b008b9",
+    "en": "Nemenyi's all-pairs comparison of mean ranks after a Kruskal-Wallis test (the Tukey-Kramer-Nemenyi test).\nEquivalent to `PMCMRplus::kwAllPairsNemenyiTest()` in R. With `dist` `\"Tukey\"` (the default) the statistic is\n|R̄_i − R̄_j| / √(N (N + 1)/12 (1/n_i + 1/n_j)) × √2 with p-values from the studentized range (k means, infinite df),\nnot corrected for ties (as R, with its warning); with `\"Chisquare\"` it is the square of the unscaled statistic\ndivided by Sachs's tie factor 1 − Σ(t³ − t)/(N³ − N), on k − 1 df.",
+    "ja": "Kruskal-Wallis 検定の後の、平均順位の Nemenyi による全対比較です (Tukey-Kramer-Nemenyi 検定)。R の `PMCMRplus::kwAllPairsNemenyiTest()` と同等です。`dist` が `\"Tukey\"` (既定) の場合、統計量は |R̄_i − R̄_j| / √(N (N + 1)/12 (1/n_i + 1/n_j)) × √2 で、p 値は k 個の平均と無限大の自由度のスチューデント化範囲から求めます。同順位の補正はしません (R と同じく、その警告を出します)。`\"Chisquare\"` の場合は、補正しない統計量を二乗したものを、Sachs の同順位因子 1 − Σ(t³ − t)/(N³ − N) で割った値で、k − 1 自由度です。"
+  },
+  "kwManyOneConoverTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "kwManyOneConoverTest#@param g": {
+    "hash": "957f4b14c4e4",
+    "en": "Group labels, parallel to `x` (groups in the order of the sorted labels; the first is the control).",
+    "ja": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序で、最初の群が対照です)。"
+  },
+  "kwManyOneConoverTest#@param options": {
+    "hash": "4a8433b56160",
+    "en": "See {@link KwManyOneConoverTestOptions}.",
+    "ja": "{@link KwManyOneConoverTestOptions} を参照してください。"
+  },
+  "kwManyOneConoverTest#@param x": {
+    "hash": "ecd17a6ae131",
+    "en": "Response values (missing values are dropped).",
+    "ja": "反応値です (欠測値は除かれます)。"
+  },
+  "kwManyOneConoverTest#summary": {
+    "hash": "87cf2c158761",
+    "en": "Conover's many-to-one comparison of mean ranks against the control (the first group). Equivalent to\n`PMCMRplus::kwManyOneConoverTest()` in R. With `pAdjustMethod` `\"single-step\"` (the default) the p-values are the\nexact simultaneous probabilities of the multivariate t with N − k df and Dunnett's correlations (R integrates them\nat random); two-sided as P(max |T_i| ≥ |t|). With two groups (R: an error) the single comparison is the t test.",
+    "ja": "Kruskal-Wallis 検定の後の、平均順位の Conover による多対一の比較です。各群を対照 (最初の群) と比べます。R の `PMCMRplus::kwManyOneConoverTest()` と同等です。`pAdjustMethod` が `\"single-step\"` (既定) の場合、p 値は、N − k 自由度の多変量 t 分布と Dunnett の相関による同時確率の正確な値です (R はこれを乱数で積分します)。両側で、P(max |T_i| ≥ |t|) として求めます。群が 2 つの場合 (R はエラーになります) は、1 つの比較として t 検定になります。"
   },
   "kwManyOneDunnTest#@example": {
     "hash": "f2167be5edf2",
@@ -574,6 +909,76 @@
     "en": "Pairwise Wilcoxon rank sum (or signed rank, with `paired`) tests between groups, with adjusted p-values. Equivalent\nto R's `pairwise.wilcox.test()`. `method` is that of the last comparison, as in R.",
     "ja": "調整済みの p 値を用いた、群どうしのペアごとの比較です。Wilcoxon の順位和検定を行います (`paired` を指定すると、Wilcoxon の符号付き順位検定)。R の\n`pairwise.wilcox.test()` と同等です。`method` の値は最後の比較のものになり、R と同じです。"
   },
+  "scheffePostHoc#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "scheffePostHoc#@param g": {
+    "hash": "ec5aad7ecb0b",
+    "en": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+    "ja": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+  },
+  "scheffePostHoc#@param options": {
+    "hash": "76812d2dca44",
+    "en": "See {@link ScheffePostHocOptions}.",
+    "ja": "{@link ScheffePostHocOptions} を参照してください。"
+  },
+  "scheffePostHoc#@param x": {
+    "hash": "ecd17a6ae131",
+    "en": "Response values (missing values are dropped).",
+    "ja": "反応値です (欠測値は除かれます)。"
+  },
+  "scheffePostHoc#summary": {
+    "hash": "f5cb00732d8a",
+    "en": "Scheffé's simultaneous intervals and p-values for all pairwise differences or for given contrasts of the group means\nof a one-way layout. Equivalent to `DescTools::ScheffeTest()` in R. With R's `x`, `g`, `contrasts` and\n`conf.level`, for a contrast c the interval is Σ c_i x̄_i ∓ √((k − 1) F_{level}(k − 1, N − k)) √(MSE Σ c_i²/n_i), and the p-value of F = (estimate/se)²/(k − 1).\nDescTools's form for an `aov` fit with several terms is not included.",
+    "ja": "一元配置の群の平均について、すべての 2 群の差、または与えられた対比に対する Scheffé の同時区間と p 値です。R の `DescTools::ScheffeTest()` と同等です。R の `x`、`g`、`contrasts`、`conf.level` に対応し、対比 c について、区間は Σ c_i x̄_i ∓ √((k − 1) F_{level}(k − 1, N − k)) √(MSE Σ c_i²/n_i)、p 値は F = (推定値/標準誤差)²/(k − 1) から求めます。複数の項を持つ `aov` の当てはめに対する DescTools の形式は含みません。"
+  },
+  "scheffeTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "scheffeTest#@param g": {
+    "hash": "ec5aad7ecb0b",
+    "en": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+    "ja": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+  },
+  "scheffeTest#@param x": {
+    "hash": "ecd17a6ae131",
+    "en": "Response values (missing values are dropped).",
+    "ja": "反応値です (欠測値は除かれます)。"
+  },
+  "scheffeTest#summary": {
+    "hash": "87e5ba07cc75",
+    "en": "Scheffé's all-pairs test for a one-way layout with normal errors and equal variances. Equivalent to\n`PMCMRplus::scheffeTest()` in R. The statistic is F = (x̄_i − x̄_j)² / (s² (1/n_i + 1/n_j)) / (k − 1) with the pooled\ns², and the p-value comes from F(k − 1, N − k). A group of one observation adds nothing to the pooled variance\n(R's result is NA there).",
+    "ja": "正規誤差と等分散を仮定した一元配置の、Scheffé の全対検定です。R の `PMCMRplus::scheffeTest()` と同等です。統計量は F = (x̄_i − x̄_j)² / (s² (1/n_i + 1/n_j)) / (k − 1) で、併合した s² を使います。p 値は F(k − 1, N − k) から求めます。観測値が 1 つだけの群は併合分散に加わりません (R の結果はそこで NA になります)。"
+  },
+  "shirleyWilliamsTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "shirleyWilliamsTest#@param g": {
+    "hash": "6086c00d040f",
+    "en": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels, the first being\n  the control. The groups are selected by label (R ranks the first observations in the data's order: the same when\n  the data are sorted by dose).",
+    "ja": "群のラベルです。`x` と対応します。対照と用量を並べ替えたラベルの順序で、最初が対照です。群はラベルで選びます (R は、データの中で最初に現れた観測値の順に順位を付けます。データが用量で並べ替えられている場合は同じです)。"
+  },
+  "shirleyWilliamsTest#@param options": {
+    "hash": "ab011c8990d6",
+    "en": "See {@link ShirleyWilliamsTestOptions}.",
+    "ja": "{@link ShirleyWilliamsTestOptions} を参照してください。"
+  },
+  "shirleyWilliamsTest#@param x": {
+    "hash": "ecd17a6ae131",
+    "en": "Response values (missing values are dropped).",
+    "ja": "反応値です (欠測値は除かれます)。"
+  },
+  "shirleyWilliamsTest#summary": {
+    "hash": "35651ae51021",
+    "en": "Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by\nWilliams (1986). Equivalent to `PMCMRplus::shirleyWilliamsTest()` in R. With `method` `\"look-up\"` (default) the\nstatistics are compared with Williams's critical values for infinite df (corrected for n₀/n_i, the first dose\nqnorm(0.95)); with `\"boot\"` (implied by the default two-sided alternative, with R's message) the p-values come from\n`nperm` permutations of all the data with R's random stream (`setSeed` gives R's values), the first dose's being\nthe two-sided normal one.",
+    "ja": "Williams の傾向検定のノンパラメトリックな版である Shirley の検定です。Williams (1986) が勧める、用量ごとの順位の付け直しを行います。R の `PMCMRplus::shirleyWilliamsTest()` と同等です。`method` が `\"look-up\"` (既定) の場合、統計量は、自由度を無限大とした Williams の臨界値と比べます (n₀/n_i で補正し、最初の用量は qnorm(0.95))。`\"boot\"` の場合 (既定の両側の対立仮説から導かれ、R のメッセージが出ます) は、p 値を、R の乱数ストリームを用いたすべてのデータの `nperm` 回の順列から求めます (`setSeed` で R と同じ値になります)。最初の用量は両側の正規分布によります。"
+  },
   "tamhaneT2Test#@param g": {
     "hash": "fc2672d87677",
     "en": "Group labels parallel to x; omit for a list of samples.",
@@ -603,5 +1008,30 @@
     "hash": "f0cf919e3691",
     "en": "Tukey's all-pairs test of means (Tukey-Kramer for unequal sizes). Equivalent to `PMCMRplus::tukeyTest()` in R.",
     "ja": "平均の Tukey の全対比較検定です (群のサイズが等しくない場合は Tukey-Kramer)。R の `PMCMRplus::tukeyTest()` と同等です。"
+  },
+  "williamsTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "williamsTest#@param g": {
+    "hash": "302fbd64d550",
+    "en": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels (e.g. \"0\", \"1\",\n  \"2\"), the first being the control.",
+    "ja": "群のラベルです。`x` と対応します。対照と用量を並べ替えたラベルの順序です (例: \"0\"、\"1\"、\"2\")。最初が対照です。"
+  },
+  "williamsTest#@param options": {
+    "hash": "f06f0ace7995",
+    "en": "See {@link WilliamsTestOptions}.",
+    "ja": "{@link WilliamsTestOptions} を参照してください。"
+  },
+  "williamsTest#@param x": {
+    "hash": "ecd17a6ae131",
+    "en": "Response values (missing values are dropped).",
+    "ja": "反応値です (欠測値は除かれます)。"
+  },
+  "williamsTest#summary": {
+    "hash": "807116fc57b2",
+    "en": "Williams's step-down trend test of increasing (or decreasing) dose levels against a zero-dose control, for normal\ndata with a common variance. Equivalent to `PMCMRplus::williamsTest()` in R. The isotonic means come from the pool\nadjacent violators algorithm over the control and the doses (as R), t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) with the\npooled s (for `\"less\"`, x̄₀ − μ*_i with the decreasing fit), compared with Williams's critical values for α = 0.05\none-sided (the first dose: Student's t), interpolated in df and corrected for n₀/n_i as R. There are no p-values,\nas in R. A warning (R's) for each dose with n₀/n_i outside [1, 6]. Critical values need df ≥ 5 (NaN below, as R's NA)\nand up to 10 doses; above df 1e6 the infinite-df row is used (R: NA). With one dose (R: an error) the test is the\none-sided t test.",
+    "ja": "増加 (または減少) する用量の水準を、用量ゼロの対照と比べる Williams の段階的な傾向検定です。共通の分散を持つ正規データを対象とします。R の `PMCMRplus::williamsTest()` と同等です。順序の制約のある平均 (単調回帰の平均、isotonic means) は、対照と用量について、プール隣接違反者法 (pool adjacent violators algorithm) で求めます (R と同じです)。t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) で、s は併合した標準偏差です (`\"less\"` の場合は、減少する当てはめによる x̄₀ − μ*_i)。これを、α = 0.05 の片側の Williams の臨界値と比べます (最初の用量は Student の t 分布)。臨界値は自由度について補間し、R と同じく n₀/n_i で補正します。R と同じく p 値はありません。n₀/n_i が [1, 6] の外にある用量ごとに、R の警告が出ます。臨界値は自由度が 5 以上必要で (それ未満は NaN、R の NA)、最大 10 用量まで対応します。自由度が 1e6 を超える場合は、自由度無限大の行を使います (R では NA)。用量が 1 つの場合 (R はエラーになります) は、片側の t 検定になります。"
   }
 }

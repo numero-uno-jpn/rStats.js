@@ -2212,3 +2212,41 @@ emmeans 2.0.4 と照合した挙動は [oracle/ordinal-behaviour.md](../../oracl
 - 提供しないもの: rma.mv の既知の相関行列 (`R`、`Rscale`)、空間・CAR・GEN の構造、`sparse`、`cvvc`。robust の
   clubSandwich (CR2)。vcalc の群との `time2` と `rvars`。rma.glmm の試験的な尺度 (RR・RD・PLN・PR) とほかの当てはめの
   パッケージ。rma.mh・rma.peto の leave1out と cumul。図そのもの。
+
+## 検定の残り (1.28.0)
+
+`/tests` の `kwAllPairsConoverTest`・`kwManyOneConoverTest`・`kwAllPairsNemenyiTest`・`frdAllPairsConoverTest`・
+`frdAllPairsNemenyiTest`・`frdManyOneNemenyiTest`・`williamsTest`・`shirleyWilliamsTest`・`scheffeTest`・
+`scheffePostHoc`・`kendallW`・`varRoc`・`covRoc`・`powerRocTest` と、`ciAuc`・`rocTest` の部分 AUC と座標の検定、`/plot` の
+`blandAltmanPlotData`・`qccPlotData`・`cusumPlotData`・`ewmaPlotData` ([手引き 6](guide/06-posthoc-agreement-diagnosis.md)
+も参照)。PMCMRplus 1.9.12・irr 0.85・DescTools 0.99.60・pROC 1.19.1 (R 4.6.2) と照合した振る舞いは
+[oracle/tests128-behaviour.md](../../oracle/tests128-behaviour.md) と [experiments/tests128-log.md](../../experiments/tests128-log.md)
+にあります。
+
+- **同時確率は厳密**: 多対一の single-step の p 値 (`kwManyOneConoverTest`・`frdManyOneNemenyiTest`) は多変量 t・正規の確率を
+  厳密に計算します。R は乱数で積分します (pmvt と、abseps 1e−3 の pmvnorm。最大 1e−4 ずれ、乱数の種で変わる。3 群では厳密)。
+  スチューデント化範囲の p 値は rStats.js の ptukey を使います (R のものは約 8 桁、1e−12 程度より小さいと 0)。
+- **群の中が一定のときの Conover の統計量**: 分母を順位の群内平方和として計算するので、そこでちょうど 0 になり、統計量は
+  無限大です (R は N − 1 − H が約 1e−15 に丸まり 1.4e8)。p 値はどちらも 0 です。
+- **R が止まるか NA を返す所**: 2 群では kwManyOneConoverTest・williamsTest・shirleyWilliamsTest ("subscript out of bounds")
+  と frdManyOneNemenyiTest ("'sigma' not specified") の代わりに 1 つの比較を計算します。scheffeTest・williamsTest で 1 例
+  だけの群は (R はすべて NA) 併合分散から外します。群のラベルは文字列でも受け付けます (R は "all group levels must be
+  finite")。群の中が一定の場合、scheffeTest・scheffePostHoc・williamsTest はエラーです (tukeyTest と同じく「併合した
+  群内分散が 0」。R は Inf)。ブロック計画の欠測は分かりやすいメッセージのエラーです (R は dimnames についてのエラー)。
+- **Shirley-Williams の群はラベルで選びます**: R はデータの並び順で先頭の観測を順位付けし直すので、用量の順に並んで
+  いないデータでは NA や 0 になります。並んだデータでは同じ値です。並べ替えの p 値は `setSeed` の後で R の乱数列に従います。
+- **Williams の臨界値**は PMCMRplus の値です (Williams の表を出力から読み取ったもの: 自由度 5〜120 と ∞、用量 2〜10、
+  n₀/nᵢ の β による補正、自由度での線形補間)。自由度 1e6 を超えると無限大の自由度の値を使います (R は NA)。Friedman 型の
+  検定の行列の形は、群を "1"、"2"、… と呼びます (R は列の名前)。
+- **pROC**: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median`
+  は pROC の中央の値 (反復の中央値) です (`estimate` は曲線の AUC のまま)。**Obuchowski の分散には A-B の共分散の項を
+  入れます** (pROC の二正規の当てはめ lm(qnorm(sp) ~ qnorm(se)) でのデルタ法の f² V(A) + g² V(B) + 2 f g Cov(A, B))。pROC の var
+  はこの項を落とし、cov は交差項を含むので、pROC では cov(r, r) ≠ var(r) です。rStats.js の varRoc は曲線自身との covRoc
+  (pROC の cov(r, r)) と等しく、pROC の var より約 10 % 小さくなります (実験 8 で 0.004872 と 0.005466)。Obuchowski の分散を
+  使う powerRocTest (パラメータのリスト、`method: "obuchowski"`) の検出力もそれに応じて変わります (実験 9 で pROC の 0.4304
+  に対して 0.5826)。補正した部分 AUC の Obuchowski の分散は補正の分だけ尺度を変えます (pROC は補正前の
+  値を返します)。部分 AUC の powerRocTest は、pROC のヘルプの記述どおり既定でブートストラップを使います (pROC は "DeLong
+  method is not supported for partial AUC" で止まる)。AUC は完全な精度まで解きます (R の uniroot は約 1e−4)。(0, 1) の外の
+  有意水準と負になる差の分散はエラーです (R は 1.68、NaN)。完全な曲線では極限の検出力 1 を返します (R は NaN)。
+- 含めていないもの: DescTools の ScheffeTest の複数の項をもつ aov の当てはめ (`which`)、α = 0.01 の Williams の検定
+  (PMCMRplus にもない)、power.williams.test、pROC の Venkatraman の検定、平滑化した曲線、ci.se・ci.sp・ci.coords、図そのもの。

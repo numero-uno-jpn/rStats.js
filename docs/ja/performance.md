@@ -122,6 +122,15 @@ M シリーズの Mac で、10 個ずつのクラスタの `~ 1 | a/b`:
 
 全体が 1 つの大きなブロック (交差した変量効果や、すべてをつなぐ V) なら、反復ごとに O(k³) かかります。
 
+## 多対一の p 値 (1.28.0)
+
+多対一の検定 (`dunnettTest`・`kwManyOneDunnTest`・`kwManyOneConoverTest`・`frdManyOneNemenyiTest`・`manyOneUTest`・
+`glhtDunnett`) の single-step の p 値は、R の乱数による積分の代わりに厳密な積分で求めます。自由度が無限大 (正規の統計量)
+なら 1 つの p 値は約 1 ms です。自由度が有限 (Dunnett の t、Conover の多対一) だと分散についての外側の積分が加わり、
+M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自由度 270) なら 4 秒かかり、29 の比較で約 2 分になります。
+外側の積分を有限の範囲にする案も試しましたが、遅くなりました (どちらにしても山の近くに節点が集まる)。群が多いときは
+`pAdjustMethod` (Holm など) を使えば p 値はすぐに出ます。
+
 ## バンドルサイズ
 
 `npm run size` (`scripts/size.mjs`) は、ビルドした `dist/` からの各 import を esbuild でバンドルし、minify して gzip で

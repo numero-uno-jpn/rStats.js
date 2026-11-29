@@ -126,6 +126,16 @@ P and one k × k product per component and iteration. On an M-series Mac, `~ 1 |
 
 A single large block (crossed random effects or a V that links everything) costs O(k³) per iteration.
 
+## Many-to-one p-values (1.28.0)
+
+The single-step p-values of the many-to-one tests (`dunnettTest`, `kwManyOneDunnTest`, `kwManyOneConoverTest`,
+`frdManyOneNemenyiTest`, `manyOneUTest`, `glhtDunnett`) are exact integrals instead of R's randomised ones. With
+infinite degrees of freedom (the normal statistics) one p-value takes about 1 ms; with finite df (Dunnett's t,
+Conover's many-to-one) the integral over the variance adds an outer dimension, about 1 s per comparison on an M-series
+Mac for 5 to 10 groups and 4 s for 30 (270 df), so 29 comparisons take about two minutes. A finite range for the outer
+integral was tried and was slower (dense nodes near the peak either way). For many groups `pAdjustMethod` (Holm, ...)
+gives the p-values at once.
+
 ## Bundle size
 
 `npm run size` (`scripts/size.mjs`) bundles each import from the built `dist/` with esbuild, then minifies and gzips

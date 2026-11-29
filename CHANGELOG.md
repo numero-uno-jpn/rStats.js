@@ -7,6 +7,31 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.28.0 - 2026-11-30
+
+### Added
+
+- **Conover's and Nemenyi's rank comparisons** (PMCMRplus, in `/tests`): after a Kruskal-Wallis test
+  `kwAllPairsConoverTest`, `kwManyOneConoverTest` (single-step from the exact multivariate t, or p.adjust's methods)
+  and `kwAllPairsNemenyiTest` (the studentized range, or the chi-squared form corrected for ties); after a Friedman test
+  `frdAllPairsConoverTest`, `frdAllPairsNemenyiTest` and `frdManyOneNemenyiTest` (a blocks-by-groups matrix or long
+  data with groups and blocks).
+- **Williams's trend tests** of doses against a zero-dose control: `williamsTest` (isotonic means, Williams's critical
+  values for α = 0.05 interpolated in df and corrected for n₀/nᵢ as PMCMRplus) and `shirleyWilliamsTest` (the rank
+  version with Williams's re-ranking; the table's critical values or permutation p-values with R's random stream).
+- **Scheffé's method**: `scheffeTest` (PMCMRplus, all pairs) and `scheffePostHoc` (DescTools's ScheffeTest: all pairs
+  or given contrasts with simultaneous intervals).
+- **Kendall's W** (irr's `kendall`): `kendallW`, with the correction for ties and its chi-squared test.
+- **The rest of pROC**: partial AUCs in `ciAuc` and `rocTest` (bootstrap, the McClish correction), `rocTest`'s
+  `"specificity"` and `"sensitivity"` methods, `varRoc` and `covRoc` (DeLong, bootstrap and Obuchowski's binormal
+  variance, full and partial), `powerRocTest` (one curve, two curves from roc objects, two curves from binormal
+  parameters, with partial areas); `ciAuc`'s bootstrap result has the `median` of the replicates (pROC's middle value).
+  Obuchowski's variance includes the A-B covariance term of the delta method, which pROC's `var` leaves out (it is
+  pROC's `cov` of the curve with itself; see docs/differences-from-r.md).
+- **Plot data** (in `/plot`): `blandAltmanPlotData`, `qccPlotData`, `cusumPlotData` and `ewmaPlotData`.
+- The analysis guide's chapter 6, post-hoc tests after rank tests, agreement and diagnostic accuracy (English and
+  Japanese, checked against R by the tests).
+
 ## 1.27.0 - 2026-11-29
 
 ### Added

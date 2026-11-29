@@ -339,6 +339,16 @@
     "en": "Plot data for a biplot of principal components ({@link prcomp}), as R's `biplot.prcomp`: the observations' scores and\nthe variables' loadings (draw these as arrows from the origin, usually on axes of their own), with lambda the\ncomponents' singular values sdev * sqrt(n).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `observations` (`x`, `y`, `index`, 1-based); `variables` (`x`, `y`, `variable`: 1-based or the name given).",
     "ja": "主成分のバイプロット ({@link prcomp}) のデータです。R の `biplot.prcomp` と同様に、観測値のスコアと変数の負荷量を返します (通常はそれぞれ独自の軸に描き、負荷量は原点から矢印で示します)。lambda は成分の特異値 sdev * sqrt(n) です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `observations` (`x`、`y`、`index`。1 始まり)、`variables` (`x`、`y`、`variable`: 1 始まりの番号、または指定された名前)。"
   },
+  "blandAltmanPlotData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "blandAltmanPlotData#summary": {
+    "hash": "ab22c7c0b79e",
+    "en": "Plot data for a Bland-Altman plot from {@link blandAltman}: the points (mean, difference) of the pairs, the mean\ndifference and the limits of agreement, and the confidence intervals of all three (as `bland.altman.plot` of\nBlandAltmanLeh with `conf.int`).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the mean of the pair, `y` the difference); `lines` (`y`, `kind` \"lower limit\", \"mean\ndifference\" or \"upper limit\"); `intervals` (`kind`, `lower`, `upper`: the confidence interval of each line).",
+    "ja": "{@link blandAltman} から得た Bland-Altman 図のための描画用のデータです。組の点 (平均、差)、平均の差、一致の限界、そして 3 つすべての信頼区間を含みます (BlandAltmanLeh の `bland.altman.plot` で `conf.int` を指定した場合に相当します)。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x` は組の平均、`y` は差)、`lines` (`y`、`kind` は \"lower limit\"、\"mean difference\"、\"upper limit\" のいずれか)、`intervals` (`kind`、`lower`、`upper`: 各線の信頼区間)。"
+  },
   "boxplotData#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -378,6 +388,16 @@
     "hash": "747783eb12ac",
     "en": "Plot data for cumulative incidence curves of competing risks from {@link cuminc}: one step function per group and\ncause (as `plot.cuminc` of cmprsk), with the pointwise standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x` (time), `y` (the estimate), `se` (the square root of its variance), `group` (the curve's name),\n`cause`, `stratum`.",
     "ja": "競合リスクの累積発生率曲線を描くための {@link cuminc} のデータです: 群と原因ごとに 1 つの階段関数を返し、点ごとの標準誤差を含みます (cmprsk の `plot.cuminc` と同様です)。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `steps`: `x` (時刻)、`y` (推定値)、`se` (分散の平方根)、`group` (曲線名)、`cause`、`stratum`。"
+  },
+  "cusumPlotData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "cusumPlotData#summary": {
+    "hash": "73197a2f7310",
+    "en": "Plot data for a CUSUM chart from {@link cusum} (as qcc's plot of a cusum object): the upper and lower cumulative\nsums of each group in standard errors, with the decision boundaries ±h and the points beyond them.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `sums` (`x` the group's 1-based index, `y` the cumulative sum, `side` \"upper\" or \"lower\", `phase`\n\"calibration\" or \"new\", `violation` whether it crosses its boundary); `boundaries` (`y` = h and −h, `side`).",
+    "ja": "{@link cusum} から得た CUSUM 管理図のための描画用のデータです (qcc の cusum オブジェクトの plot と同じです)。各群の上側と下側の累積和を標準誤差の単位で、判定の境界 ±h と、それを超える点とともに示します。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `sums` (`x` は群の 1 始まりの番号、`y` は累積和、`side` は \"upper\" または \"lower\"、`phase` は \"calibration\" または \"new\"、`violation` は境界を越えているかどうか)、`boundaries` (`y` は h と −h、`side`)。"
   },
   "dendrogramData#@example": {
     "hash": "f2167be5edf2",
@@ -448,6 +468,16 @@
     "hash": "3a4cd01a0706",
     "en": "Plot data for an interaction plot of estimated marginal means, as R's `emmip(fit, trace ~ x | by, plotit = FALSE)`:\none row per combination with `yvar` (the mean, back-transformed with `type: \"response\"`), `SE`, `df`, the\nvariables' values, `tvar` (the trace's level, \"1\" without one) and `xvar` (the x level), and with `CIs: true` the\nlimits `LCL` and `UCL`. Draw `yvar` against `xvar` with one line per `tvar`, a panel per `by` combination. Equivalent to `emmeans::emmip()` in R.",
     "ja": "推定周辺平均の交互作用プロットのプロットデータです。R の `emmip(fit, trace ~ x | by, plotit = FALSE)` と同じく、組み合わせごとに 1 行あり、`yvar` (平均。`type: \"response\"` で逆変換したもの)、`SE`、`df`、変数の値、`tvar` (trace の水準。trace がない場合は \"1\")、`xvar` (x の水準) を含みます。`CIs: true` の場合は、信頼区間の下限 `LCL` と上限 `UCL` も含みます。`tvar` ごとに 1 本の線を引き、`by` の組み合わせごとにパネルを作って、`xvar` に対して `yvar` を描きます。R の `emmeans::emmip()` と同等です。"
+  },
+  "ewmaPlotData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ewmaPlotData#summary": {
+    "hash": "e7a9a6821c49",
+    "en": "Plot data for an EWMA chart from {@link ewma} (as qcc's plot of an ewma object): the group statistics, the\nexponentially weighted moving average with its control limits at each point, the center, and the smoothed values\noutside their limits.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,\n`violation`); `center` (`y`).",
+    "ja": "{@link ewma} から得た EWMA 管理図のための描画用のデータです (qcc の ewma オブジェクトの plot と同じです)。群の統計量、各点での管理限界つきの指数重み付き移動平均、中心線、そして管理限界の外にある平滑化された値を含みます。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x`、`y` は群の統計量、`phase`)、`smooth` (`x`、`y` は平滑化された値、`lcl`、`ucl`、`violation`)、`center` (`y`)。"
   },
   "forecastPlotData#@example": {
     "hash": "f2167be5edf2",
@@ -563,6 +593,16 @@
     "hash": "ce37ec3e2951",
     "en": "Plot data for the fitted line of a linear model with its confidence band (for the mean) and prediction band (for a\nnew observation), from {@link predict}, over the given new predictor values.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `band`: `x` (the first predictor's value), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.",
     "ja": "{@link predict} から、指定した新しい説明変数の値に対する線形モデルの当てはめ直線、平均の信頼帯、および新しい観測値の予測帯を描くためのデータです。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `band`: `x` (最初の説明変数の値)、`fit`、`confLower`、`confUpper`、`predLower`、`predUpper`。"
+  },
+  "qccPlotData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "qccPlotData#summary": {
+    "hash": "e27af64542da",
+    "en": "Plot data for a Shewhart control chart from {@link qcc} (as `plot.qcc`): the group statistics of the calibration\ndata and of the new data, the center line and the control limits at each group (steps for unequal group sizes), and\nthe points beyond the limits (qcc's red) and those of violating runs (qcc's orange).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the group's 1-based index over data then newdata, `y` the statistic, `label` the group's\nlabel or its index, `phase` \"calibration\" or \"new\", `size` the group size, `status` \"beyond limits\", \"violating\nrun\" or \"in control\"); `limits` (`x`, `center`, `lcl`, `ucl` per group: draw them as steps centred on the groups).\n`meta.calibrationEnd` is the index of the last calibration group (a vertical line where new data start).",
+    "ja": "{@link qcc} から得た Shewhart 管理図のための描画用のデータです (`plot.qcc` と同じです)。校正データと新しいデータの群の統計量、各群での中心線と管理限界 (群の大きさが等しくない場合は階段状)、管理限界の外にある点 (qcc の赤) と、違反の連なりに属する点 (qcc のオレンジ) を含みます。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x` はデータ、続いて newdata の群の 1 始まりの番号、`y` は統計量、`label` は群のラベルまたは番号、`phase` は \"calibration\" または \"new\"、`size` は群の大きさ、`status` は \"beyond limits\"、\"violating run\"、\"in control\" のいずれか)、`limits` (`x`、`center`、`lcl`、`ucl` を群ごとに: 群の位置を中心とした階段状に描いてください)。`meta.calibrationEnd` は最後の校正データの群の番号です (新しいデータが始まる縦線の位置です)。"
   },
   "qqPlotData#@example": {
     "hash": "f2167be5edf2",
