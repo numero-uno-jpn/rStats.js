@@ -214,10 +214,13 @@ are silently ignored; duplicates give inconsistent families; fewer than two leve
     with the spellings "equivalence", "noninferiority", "nonsuperiority", "both", 2, "+", "-"); R also stores a delta
     given to emmeans() or contrast() as a default (not offered). Negative δ as R (|δ|); a vector, NaN or ±Infinity
     other than +Infinity: an error ("'delta' must be a single non-negative number"... R accepts Inf: allowed).
-15. **mvt for equivalence uses the correlation of the statistics** [to confirm]: (|Q_j − θ₀| − δ)/SE_j behaves near
-    the boundary as s_j (Q_j − θ_j)/SE_j with s_j the sign of Q_j − θ₀, so its correlation is s_i s_j ρ_ij; R uses ρ_ij
-    (log124 1b.2: 0.0027574 in R, 0.0025922 here for a pair of estimates of opposite signs). Same result when the
-    signs agree. (A departure from R; R's errors are not imitated.)
+15. **mvt for equivalence uses the correlation of the estimates, as R** (the user's decision, 2026-11-29). First
+    implemented with the correlation of the statistics: (|Q_j − θ₀| − δ)/SE_j behaves near the boundary as s_j (Q_j −
+    θ_j)/SE_j with s_j the sign of Q_j − θ₀, so its correlation is s_i s_j ρ_ij, whereas R uses ρ_ij (log124 1b.2:
+    0.0027574 in R, 0.0025922 with the flipped signs, for a pair of estimates of opposite signs; the same when the
+    signs agree). Not certainly an error of R (its documentation does not say which correlation, and calls its
+    adjustments often only approximate; the flipped version also plugs in the estimates' signs), so rStats.js follows
+    R, and a report to emmeans' developer is planned: the decision is revisited with the answer (HANDOFF).
 16. **The order of the annotations** without δ follows R (fix of 1.23.0).
 17. **nesting** [to confirm]: an option of refGrid/emmeans/emtrends/jointTests: a string (or strings) "A %in% B,
     C %in% (A*B)", a record `{ C: ["A", "B"] }` (a string for one grouping factor), or null (none); detected as R

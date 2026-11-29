@@ -1008,13 +1008,10 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
           adj = rows.map((r) => (Number.isNaN(tRatio[r]!) ? NaN : Math.min(1, equicorrelatedExceedance(m, df[r]!, Math.abs(tRatio[r]!)))));
           break;
         case "mvt": {
-          let corr = familyCorrelation(grid, rows);
-          if (delta > 0 && side === 0) {
-            // (Choice 15: the statistics (|Q_j − θ₀| − δ)/SE_j are s_j (Q_j − θ_j)/SE_j near the boundary, s_j the sign of
-            // Q_j − θ₀: their correlation is s_i s_j ρ_ij; R uses ρ_ij, log124 1b.2)
-            const sg = rows.map((r) => (est[r]! - nulls[r]! < 0 ? -1 : 1));
-            corr = corr.map((row, i) => row.map((v, j) => sg[i]! * sg[j]! * v));
-          }
+          // (equivalence tests too: the correlation of the estimates, as R (log124 1b.2, Choice 15). The statistics
+          // (|Q_j − θ₀| − δ)/SE_j have the correlation s_i s_j ρ_ij near the boundary, s_j the sign of Q_j − θ₀; matched
+          // to R for now (the user, 2026-11-29), to be reported to emmeans' developer)
+          const corr = familyCorrelation(grid, rows);
           const d = Math.min(...rows.map((r) => df[r]!));
           adj = rows.map((r, i) => {
             const t = tRatio[r]!;

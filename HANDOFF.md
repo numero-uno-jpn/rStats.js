@@ -35,7 +35,14 @@ ptukey の誤差)。glmer・regrid・manova と入れ子の組み合わせも確
 点検していないもの: lmer の入れ子の KR の大きな n での速さ。
 **検証:** 全体のテスト 699 ファイル・6449 件通過 (38 skip)、`npm run test:browser` (dist の 16/16 ×2、デモ 1315/1315)、size。
 デモの R の値 (`demo/r-results.json`) は作り直した。
-**ユーザーに確かめること:** 1. 仕様書の Choices 14〜21 (特に 15 mvt の同等性で R と違う相関、17 nesting の形、20 exclude の
+**後日の作業 (ユーザーの指示、2026-11-29、忘れないこと): emmeans の開発者への報告。** 同等性の検定 (`delta` > 0、`side` 0) を
+`adjust = "mvt"` で調整するとき、R は推定値の相関 ρ_ij を使う。検定統計量 (|Q_j − θ₀| − δ)/SE_j の境界での相関は s_i s_j ρ_ij
+(s_j は Q_j − θ₀ の符号) で、推定値の符号が違うと向きが逆になる (実験 1b.2: 符号の違う 2 つの対比で R 0.0027574・0.99829、
+符号を反転すると 0.0025922・0.96820)。R のバグと断定はしない (文書に記述がなく、調整は「often only approximate」、反転も推定値の
+符号での近似)。**rStats.js は今は R に合わせた** (Choice 15、ユーザーの決定)。報告を書き (再現は `experiments/emmeans124-delta2.R`
+の (b)、記録はログ 1b.2 と 7)、開発者の反応を見て rStats.js をどうするか決める (変えるなら `src/models/emmeans.ts` の mvt の節で
+相関の符号を反転するだけ)。報告の送り方はユーザーと相談 (以前の方針: 報告はユーザーが別の LLM で)。
+**ユーザーに確かめること:** 1. 仕様書の Choices 14〜21 (15 は R に合わせると決定済み。残りは特に 17 nesting の形、20 exclude の
 エラー)。2. よければ公開の手順 (これまでどおり): main に squash の 1 コミット → push → CI → タグ v1.24.0 → npm の承認 → 公開後の
 確認 (jsDelivr の dist/emmeans.js・Pages の手引き第 2 章 (英日)・API (英日)・デモ)。証拠のタグ `archive/emmeans-1.24`。
 3. Issue #574 に実験のまとめのコメントを書き、閉じる。

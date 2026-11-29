@@ -130,14 +130,15 @@ describe("delta, follow-up (log124 1b)", () => {
     expectTable(emmTest(g, { side: ">", delta: 0.1, type: "response" }), o.order_delta, 1e-10, { pTol: 1e-12, messages: true });
     expectTable(emmSummary(g, { infer: [true, true], side: ">", type: "response" }), o.order_both_nodelta, 1e-10, { pTol: 1e-12, messages: true });
   });
-  it("mvt for equivalence: the correlation of the statistics (Choice 15), R's for estimates of one sign", () => {
+  it("mvt for equivalence: the correlation of the estimates, as R (Choice 15)", () => {
     const emm = emmeans(lm("y ~ G + H + z", d1), "G");
     const cc = contrast(emm, { a: [-1, 1, 0, 0], b: [1, 0, -1, 0] }, { adjust: "mvt" });
     const s = emmTest(cc, { delta: 1.6, adjust: "mvt" });
     const p = s.data["p.value"] as number[];
-    // R: the correlation of the estimates (candidate 1); ours: signs flipped (candidate 2, computed in R with pmvt)
-    expect(Math.abs(p[0]! - o.cand_corrAbsQ[0])).toBeLessThan(2e-5);
-    expect(Math.abs(p[1]! - o.cand_corrAbsQ[1])).toBeLessThan(2e-5);
+    // R and rStats.js: the correlation of the estimates (candidate 1, computed in R with pmvt; R's own result equals it)
+    expect(Math.abs(p[0]! - o.cand_corrQ[0])).toBeLessThan(2e-5);
+    expect(Math.abs(p[1]! - o.cand_corrQ[1])).toBeLessThan(2e-5);
+    expectTable(s, o.cc_eq_mvt_seed1, 1e-12, { pTol: 2e-5, messages: true });
     expect(Math.abs(o.cc_eq_mvt_seed1.value.table[1]["p.value"] - o.cand_corrQ[1])).toBeLessThan(1e-12);
   });
   it("by groups, cross adjustment, side as numbers with intervals", () => {

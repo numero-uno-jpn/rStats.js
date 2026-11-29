@@ -189,8 +189,6 @@ of drug tests the differences among the drugs within the routes (3 df).
 - R's `dunnettx` adjustment is an approximation; rStats.js computes the exact Dunnett distribution (the p values differ
   by up to about 4 %). R's `mvt` is Monte Carlo (it changes with the seed by about 1e-3); rStats.js's is deterministic.
 - With responses or covariates of 1e±300 R's standard errors overflow or underflow; rStats.js's do not.
-- For equivalence tests with `adjust: "mvt"` rStats.js uses the correlation of the test statistics, R that of the
-  estimates (they differ when the estimates have different signs). Invalid `exclude`/`include` values are errors (R
-  ignores them).
+- Invalid `exclude`/`include` values are errors (R ignores them).
 
 See [differences from R](../differences-from-r.md#estimated-marginal-means-1230) and [its continuation](../differences-from-r.md#estimated-marginal-means-continued-1240) for the full list.

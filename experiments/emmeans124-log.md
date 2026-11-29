@@ -268,3 +268,10 @@ nothing when every group has a single test.
    3e-4 relative (9.33957e-6 against R's 9.33676e-6 for k 3, df 9: the independent integration of 4.1 gives
    9.339572507598e-6, rStats.js's), and R's Šidák p near 3.5e-8 differs in the 9th digit (R's 1 − (1 − p)^m loses
    digits; rStats.js uses expm1 and log1p): the examples' tolerances are 5e-4 and 1e-7.
+
+## 7: the mvt correlation of equivalence tests matched to R (2026-11-29)
+
+Reviewing Choice 15 with the user: rStats.js first used the correlation of the statistics (signs flipped by the
+estimates, 1b.2); since it is not certain that R's choice is an error (an approximation either way), the user decided
+to follow R (the correlation of the estimates) and to report the point to emmeans' developer later, deciding again
+with the answer. The test of 1b.2 now checks R's value (0.0027574, 0.99829).

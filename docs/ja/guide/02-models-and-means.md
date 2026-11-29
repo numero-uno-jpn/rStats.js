@@ -176,7 +176,6 @@ jointTests(fit5).data["model term"];                          // ["route", "rout
 - R の `dunnettx` の調整は近似です。rStats.js は Dunnett の分布を厳密に計算します (p 値は最大 4 % ほど違います)。R の `mvt`
   はモンテカルロで種により 1e-3 ほど変わります。rStats.js のものは決定的です。
 - 応答や共変量が 1e±300 のとき、R の標準誤差は桁あふれ・アンダーフローを起こしますが、rStats.js では起こりません。
-- `adjust: "mvt"` の同等性の検定で、rStats.js は検定統計量の相関を、R は推定値の相関を使います (推定値の符号が違うときに
-  違います)。正しくない `exclude`/`include` の値はエラーです (R は無視します)。
+- 正しくない `exclude`/`include` の値はエラーです (R は無視します)。
 
 全体は [R との違い](../differences-from-r.md#推定周辺平均-1230) と [その続き](../differences-from-r.md#推定周辺平均の続き-1240) を見てください。
