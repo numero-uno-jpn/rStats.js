@@ -89,7 +89,7 @@ describe("delta: equivalence, non-inferiority, non-superiority (log124 1)", () =
     expectTable(emmConfint(pw, { delta: 1 } as any), o.pw_confint_delta, 1e-9, { messages: true });
   });
   it("delta 0, negative, huge, tiny, Inf; vectors and NaN are errors", () => {
-    expectTable(emmTest(pw, { delta: 0 }), X
+    expectTable(emmTest(pw, { delta: 0 }), o.pw_delta0, 1e-12, { pTol: 1e-9, messages: true }); // (tukey: R's ptukey loses relative accuracy below 1e-4, 1.23.0 log 2.3)
     expectTable(emmTest(pw, { delta: 0, side: ">" }), o.pw_delta0_side, 1e-12, { pTol: 1e-14, messages: true });
     expectTable(emmTest(pw, { delta: -1 }), o.pw_delta_neg, 1e-12, { pTol: 1e-14, messages: true });
     expectTable(emmTest(pw, { delta: 1e300, adjust: "none" }), o.pw_delta_huge, 1e-12, { messages: true });
@@ -149,5 +149,109 @@ describe("delta, follow-up (log124 1b)", () => {
     expectTable(emmSummary(pw2, { infer: true, delta: 1, side: -1, adjust: "none" }), o.side_m1_both, 1e-12, { pTol: 1e-13, messages: true });
     expectTable(emmSummary(pw2, { infer: true, delta: 1, side: 2, adjust: "none" }), o.side_2_both, 1e-12, { pTol: 1e-13, messages: true });
     expectTable(emmSummary(pw2, { infer: true, delta: 1, side: "equivalence", adjust: "bonferroni", level: 0.9 }), o.side_eq_level, 1e-12, { pTol: 1e-13, messages: true });
+  });
+});
+
+// the cows data of emmeans' vignette "messy-data" (drug nested in route)
+const cows = {
+  route: [...Array(5).fill("injection"), ...Array(9).fill("oral")] as string[],
+  drug: [...Array(3).fill("Bovineumab"), ...Array(2).fill("Charloisazepam"), ...Array(4).fill("Angustatin"), ...Array(2).fill("Herefordmycin"), ...Array(3).fill("Mollycoddle")] as string[],
+  resp: [34, 35, 34, 44, 43, 36, 33, 36, 32, 26, 25, 25, 24, 24],
+  cnt: [2, 5, 3, 8, 6, 4, 9, 12, 7, 10, 3, 4, 6, 15],
+  S: Array.from({ length: 14 }, (_, i) => ["s1", "s2", "s3"][i % 3]!),
+};
+const NOTE_COWS = "NOTE: A nesting structure was detected in the fitted model:\n    drug %in% route";
+const linfctClose = (a: number[][], b: number[][], tol = 1e-13): void => {
+  expect(a.length).toBe(b.length);
+  a.forEach((row, i) => row.forEach((v, j) => expect(Math.abs(v - b[i]![j]!), `linfct[${i}][${j}]`).toBeLessThan(tol)));
+};
+
+describe("nesting (log124 2)", () => {
+  const o = fx.nest;
+  const fit = lm("resp ~ route + drug", cows);
+  it("detection, the reference grid in the nests", () => {
+    const rg = refGrid(fit);
+    expect(rg.nesting).toEqual({ drug: ["route"] });
+    expect(rg.messages).toEqual([o.cows_rg.messages.trim()]);
+    expect(rg.messages![0]).toBe(NOTE_COWS);
+    // (R's summary of a reference grid has no intervals; rStats.js's has, as in 1.23.0)
+    expectTable(emmSummary(rg), o.cows_rg, 1e-12);
+  });
+  it("the means of the grouping factor, each weighting", () => {
+    expectTable(emmSummary(emmeans(fit, "route")), o.cows_route, 1e-12, { messages: true, columns: true });
+    linfctClose(emmeans(fit, "route").linfct, o.cows_route.value.linfct);
+    for (const w of ["proportional", "cells", "outer", "flat"] as const) expectTable(emmSummary(emmeans(fit, "route", { weights: w })), o[`cows_route_${w === "proportional" ? "prop" : w}`], 1e-12, { messages: true });
+  });
+  it("the means of the nested factor carry the grouping factor", () => {
+    expectTable(emmSummary(emmeans(fit, "drug")), o.cows_drug, 1e-12, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(fit, "drug", { by: "route" })), o.cows_drug_by, 1e-12, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(fit, "~ 1")), o.cows_overall, 1e-12, { messages: true });
+    linfctClose(emmeans(fit, "~ 1").linfct, o.cows_overall.value.linfct);
+  });
+  // (tukey p values below 1e-4: R's ptukey is up to 1 % off (1.6482e-6 for 1.6336e-6 at k 5, df 9); rStats.js equals an
+  // independent integration of the studentized range, log124 4)
+  it("contrasts across and within the nests", () => {
+    expectTable(emmSummary(pairs(emmeans(fit, "route"), { reverse: true })), o.cows_pairs_route, 1e-12, { pTol: 1e-12, messages: true });
+    expectTable(emmSummary(pairs(emmeans(fit, "drug", { by: "route" }), { reverse: true })), o.cows_pairs_drug_by, 1e-10, { pTol: 3e-8, messages: true, columns: true });
+    expectTable(emmSummary(pairs(emmeans(fit, "drug"))), o.cows_pairs_drug, 1e-10, { pTol: 3e-8, messages: true, columns: true });
+    expectTable(emmSummary(pairs(emmeans(fit, "drug"), { by: null })), o.cows_pairs_drug_byNULL, 1e-10, { pTol: 3e-8, messages: true });
+    // (dunnettx: exact in rStats.js, R's approximation, Choice 5)
+    expectTable(emmSummary(contrast(emmeans(fit, "drug"), "trt.vs.ctrl")), o.cows_trt_drug, 1e-12, { pTol: 2e-3, messages: true });
+    expectTable(emmSummary(contrast(emmeans(fit, "drug"), "eff")), o.cows_eff_drug, 1e-12, { pTol: 1e-13, messages: true });
+  });
+  it("nesting given, and null", () => {
+    expectTable(emmSummary(emmeans(fit, "route", { nesting: null })), o.cows_nest_null, 1e-12, { messages: true, columns: true });
+    const a = emmeans(fit, "route", { nesting: "drug %in% route" });
+    expectTable(emmSummary(a), o.cows_nest_str, 1e-12, { messages: true });
+    expect(a.messages).toEqual([]);
+    expectTable(emmSummary(emmeans(fit, "route", { nesting: { drug: "route" } })), o.cows_nest_list, 1e-12, { messages: true });
+  });
+  const dt = {
+    A: [...Array(6).fill("a1"), ...Array(6).fill("a2"), ...Array(6).fill("a3")] as string[],
+    B: Array.from({ length: 18 }, (_, i) => (i % 2 === 0 ? "b1" : "b2")),
+    y: [5.1, 6.3, 6.9, 7.4, 6.2, 7.0, 8.8, 7.3, 6.1, 8.7, 8.9, 8.0, 9.5, 11.2, 8.6, 10.4, 9.1, 10.9],
+  };
+  it("detection from the terms (A + A:B, A / B), none for A * B", () => {
+    const t = lm("y ~ A + A:B", dt);
+    expect(refGrid(t).nesting).toEqual({ B: ["A"] });
+    expectTable(emmSummary(refGrid(t)), o.terms_rg, 1e-12);
+    expectTable(emmSummary(emmeans(t, "B")), o.terms_B, 1e-12, { messages: true, columns: true });
+    const ea = emmeans(t, "A");
+    expectTable(emmSummary(ea), o.terms_A, 1e-12, { messages: true });
+    expect(ea.messages).toContain("NOTE: Results may be misleading due to involvement in interactions");
+    expectTable(emmSummary(pairs(emmeans(t, "B"))), o.terms_pairsB, 1e-10, { pTol: 3e-8, messages: true });
+    expectTable(emmSummary(emmeans(t, "B", { nesting: null })), o.terms_null, 1e-12, { messages: true });
+    expect(refGrid(lm("y ~ A / B", dt)).nesting).toEqual({ B: ["A"] });
+    expect(refGrid(lm("y ~ A * B", dt)).nesting).toBeUndefined();
+  });
+  // the three-level hierarchy
+  const d3 = {
+    country: [...Array(12).fill("C1"), ...Array(12).fill("C2")] as string[],
+    state: ["S1", "S2", "S3", "S4"].flatMap((v) => Array(6).fill(v)) as string[],
+    city: ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"].flatMap((v) => Array(3).fill(v)) as string[],
+    trt: Array.from({ length: 24 }, (_, i) => ["x", "y", "x", "y", "x", "y"][i % 6]!),
+    x: [1.2, 0.4, 2.2, 1.9, 0.8, 1.5, 2.7, 1.1, 0.3, 2.0, 1.6, 0.9, 1.4, 2.5, 0.7, 1.8, 1.0, 2.3, 0.5, 1.7, 2.1, 1.3, 0.6, 2.4],
+    yy: [5.1, 6.3, 6.9, 7.4, 6.2, 7.0, 8.8, 7.3, 6.1, 8.7, 8.9, 8.0, 9.5, 11.2, 8.6, 10.4, 9.1, 10.9, 7.7, 8.1, 9.9, 8.4, 7.2, 10.1],
+  };
+  it("a hierarchy of three levels: the grid, staged averaging, the order of the annotation", () => {
+    const f3 = lm("yy ~ country + state + city + trt + x", d3);
+    const rg = refGrid(f3);
+    expect(rg.messages![0]).toBe(o.h3_rg.messages.trim());
+    expectTable(emmSummary(rg), o.h3_rg, 1e-12);
+    for (const [k, spec] of [["h3_country", "country"], ["h3_state", "state"], ["h3_city", "city"], ["h3_trt", "trt"], ["h3_trt_country", "~ trt | country"]] as const) {
+      expectTable(emmSummary(emmeans(f3, spec)), o[k], 1e-12, { messages: true, columns: true });
+    }
+    expectTable(emmSummary(pairs(emmeans(f3, "state"))), o.h3_pairs_state, 1e-10, { pTol: 3e-8, messages: true });
+    expectTable(emmSummary(emmeans(f3, "state", { nesting: "state %in% country, city %in% (state*country)" })), o.h3_nest_given, 1e-12, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(f3, "city", { nesting: "city %in% state" })), o.h3_nest_partial, 1e-12, { messages: true, columns: true });
+  });
+  it("glm and lmer", () => {
+    const gf = glm("cnt ~ route + drug", cows, { family: "poisson" });
+    expectTable(emmSummary(emmeans(gf, "route", { type: "response" })), o.glm_route, 1e-9, { messages: true });
+    expectTable(emmSummary(pairs(emmeans(gf, "drug")), { type: "response" }), o.glm_drug_pairs, 1e-7, { pTol: 1e-8, messages: true });
+    const mf = lmer("resp ~ route + drug + (1 | S)", cows);
+    expectTable(emmSummary(emmeans(mf, "route")), o.lmer_route, 1e-6, { messages: true });
+    // (tukey at df 7.06: R's ptukey is 1.5 % off for p near 1e-5, rStats.js equals an independent integration, log124 4)
+    expectTable(emmSummary(pairs(emmeans(mf, "drug"))), o.lmer_drug_pairs, 1e-6, { pTol: 3e-7, messages: true });
   });
 });
