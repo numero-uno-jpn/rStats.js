@@ -88,11 +88,14 @@ options and the match-type counts.
 3. **R's sparse approximation by default** [confirmed 2026-11-29: as recommended]: the default `sparse: [50, 0.02]` reproduces R's approximate
    IPL (and so its θ̂); `sparse: false` is the exact Laplace approximation. Recommended: R's default, for comparison
    with R.
-4. **Unresolved: the penalized df of a correlated first term with sparse levels** [user 2026-11-29: investigate further with R experiments]: rStats.js
+4. **The penalized df of a correlated first term with sparse levels** [confirmed 2026-11-29: the trace formula; R's value is a likely bug]: rStats.js
    (p + q) − tr(V_bb Σ⁻¹) = 60.29976, R 60.08517 (log 4.4; two candidates out). The IPL, vcov and coefficients agree.
    Experiment 8 (log 8): the same trace computed in R from R's own `variance` and penalty is 60.2997603116267, all
    digits of rStats.js; R's reported df is therefore not the trace of its own variance in this case (it is in the dense
-   and the intercept-only sparse cases). Recommended: keep the trace formula and document.
+   and the intercept-only sparse cases). An outside review of coxme's source (log 8.5, no code) judges R's value a
+   bug of its sparse trace computation (high confidence; the element-level cause not identified) and the full trace
+   correct. Decided: the trace formula; R's penalized df, and so its printout's penalized p-value, AIC and BIC, differ
+   in this case.
 5. **anova of one coxme fit with several fixed terms** [confirmed 2026-11-29: as recommended]: R fails ("need an object with call component");
    rStats.js refits with the terms added in turn (the random terms kept) and gives the sequential table.
 6. **The frailty's θ of the df and aic methods** [confirmed 2026-11-29: as recommended]: the θ of the fit (R reports its next proposal);

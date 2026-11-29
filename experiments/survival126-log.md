@@ -226,3 +226,14 @@ Choice 4, on the user's request ("investigate further"). The data of experiment 
    rule of feedback-rstats-self-implement-and-record).
 4. Conclusion: rStats.js keeps the trace formula, which agrees with R's own variance and penalty in this case and with
    R's df in every other case (dense, intercept-only sparse). Recorded as unresolved in the behaviour file.
+5. **Outside review (2026-11-29)**: the user had an outside LLM read coxme's source (the prompt is
+   `experiments/survival126-df-llm-prompt.md`; the answer describes the computation in mathematical terms only, with
+   no code). Its findings: df₂ = p + q − T, T a trace product of the inverse information and the penalty that coxme
+   computes with its own routine over the sparse representation (the block-diagonal part and the rest, the off-block
+   part summed with one weight although the sparse-by-dense elements of a symmetric matrix count twice); no
+   documentation describes a different definition of the df for sparse fits; it judges the difference a bug with high
+   confidence and the full trace (60.29976, rStats.js's) the correct value, while the exact element-level cause is not
+   identified (the weighting alone would err in the other direction, so the pairing of the intercept-slope elements
+   is suspected too). The df also enters the printout's penalized p-value, AIC and BIC (not the logliks, the
+   coefficients or the integrated row). **Decision (user, 2026-11-29): keep the trace formula; documented as a likely
+   bug of coxme.**
