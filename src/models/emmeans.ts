@@ -187,11 +187,15 @@ function averageStage(fn: string, g: EmmGrid, keep: readonly string[], w: EmmWei
   // the weights of each (t, o) cell; cells without a row of the grid (outside the nests) get no weight
   const cell = Array.from({ length: nT }, () => new Array<number>(nO).fill(0));
   const rowOf = Array.from({ length: nT }, () => new Array<number>(nO).fill(-1));
+  // (the frequencies divided by the power of two of the largest: sums and products of weights of 1e±300 stay in range;
+  // exact, so the weights' ratios are unchanged)
+  const wTop = Math.max(0, ...g.weights.filter(Number.isFinite));
+  const wShift = wTop > 0 ? -Math.floor(Math.log2(wTop)) : 0;
   g.linfct.forEach((_, r) => {
     const t = indexIn(g, tvars, r);
     const o = indexIn(g, ovars, r);
     rowOf[t]![o] = r;
-    cell[t]![o] = g.weights[r]!;
+    cell[t]![o] = ldexp(g.weights[r]!, wShift);
   });
   const present = (t: number, o: number): number => (rowOf[t]![o]! >= 0 ? 1 : 0);
   const W: number[][] = Array.from({ length: nT }, (_, t) => Array.from({ length: nO }, (_, o) => present(t, o)));
@@ -205,9 +209,11 @@ function averageStage(fn: string, g: EmmGrid, keep: readonly string[], w: EmmWei
       const margs = ovars.map((v) => {
         const m = new Array<number>(v.levels.length).fill(0);
         g.linfct.forEach((_, r) => {
-          m[v.levels.indexOf(g.grid[v.name]![r]!)]! += g.weights[r]!;
+          m[v.levels.indexOf(g.grid[v.name]![r]!)]! += ldexp(g.weights[r]!, wShift);
         });
-        return m;
+        // (each margin by the power of two of its largest: the product of several margins stays in range)
+        const top = Math.max(...m);
+        return top > 0 ? m.map((x) => ldexp(x, -Math.floor(Math.log2(top)))) : m;
       });
       const prod = Array.from({ length: nO }, (_, o) => {
         let k = o;
@@ -327,7 +333,7 @@ function famOf(g: EmmGrid, rows: readonly number[]): number {
  * undefined when neither is given. Positions are 1-based integers or labels; anything else is an error (R ignores
  * unknown labels and invalid positions silently, log124 3.5); duplicates count once.
  */
-function includedLevels(fn: string, labels: readonly string[], opts: ContrastOptions): number[] | undefined {
+function includedLevels(fn: string, labels: readonly string[], opts: ContrastOptions, allLabels: ReadonlySet<string> = new Set(labels)): number[] | undefined {
   if (opts.exclude !== undefined && opts.include !== undefined) throw new RangeError(`${fn}: cannot give both 'exclude' and 'include'`);
   const given = opts.exclude ?? opts.include;
   if (given === undefined) return undefined;
@@ -339,8 +345,9 @@ function includedLevels(fn: string, labels: readonly string[], opts: ContrastOpt
       idx.add(v - 1);
     } else if (typeof v === "string") {
       const i = labels.indexOf(v);
-      if (i < 0) throw new RangeError(`${fn}: '${v}' in '${opts.exclude !== undefined ? "exclude" : "include"}' is not one of the levels (${labels.join(", ")})`);
-      idx.add(i);
+      // (a label of another by group, as in nests of different levels, does not apply to this group)
+      if (i < 0 && !allLabels.has(v)) throw new RangeError(`${fn}: '${v}' in '${opts.exclude !== undefined ? "exclude" : "include"}' is not one of the levels (${[...allLabels].join(", ")})`);
+      if (i >= 0) idx.add(i);
     } else throw new TypeError(`${fn}: 'exclude' and 'include' take positions or labels`);
   }
   return labels.map((_, i) => i).filter((i) => (opts.exclude !== undefined ? !idx.has(i) : idx.has(i)));
@@ -548,6 +555,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   let labelVars = ["contrast"];
   let sumsZero = true;
   if (options.interaction !== undefined && (options.exclude !== undefined || options.include !== undefined)) throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with 'interaction'`);
+  const allLabels = new Set(groups.flatMap((grp) => grp.rows.map((r) => rowLabel(grid, primary, r))));
   for (const grp of groups) {
     const rows = grp.rows;
     let famRows: number[] | undefined;
@@ -584,9 +592,10 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
       desc = "interaction contrasts";
     } else {
       const labels = rows.map((r) => rowLabel(grid, primary, r));
-      const inc = includedLevels(fn, labels, options);
+      const inc = includedLevels(fn, labels, options, allLabels);
       let m: ReturnType<typeof methodCoefficients>;
-      if (inc === undefined) m = methodCoefficients(fn, method, labels, options);
+      // (a group whose levels are all kept, a nest of one level among others: as without exclude/include)
+      if (inc === undefined || (inc.length === labels.length && labels.length < 2)) m = methodCoefficients(fn, method, labels, options);
       else {
         if (typeof method !== "string" || method === "poly") throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with ${typeof method === "string" ? "poly" : "given coefficients"}`);
         const minLevels = method === "identity" ? 1 : 2;
@@ -918,12 +927,16 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   const ranks = new Set<number>();
   // tukey's family of a row: its contrast group's (log124 2b.2), the annotation names the last group's
   const famOfRow = (r: number): number => grid.rowFam?.[r] ?? grid.famSize;
-  let famLast = grid.famSize;
+  let famLast: number | string = grid.famSize;
   const alpha = 1 - level;
   for (const grp of groups) {
     const rows = grp.rows.filter((r) => !nonEst[r]);
     const m = rows.length;
-    if (m === 0) continue;
+    // (a last group without contrasts, a nest of one level: R's "varying family sizes", log124 5b)
+    if (m === 0) {
+      famLast = "varying";
+      continue;
+    }
     const rank = rankOf(rows.map((r) => grid.linfct[r]!));
     rankR = rank;
     ranks.add(rank);
@@ -1100,8 +1113,8 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   return { columns, data, messages };
 }
 
-function adjustMessage(what: string, method: string, fam: number, m: number, rank: number | string, noun: string): string {
-  if (method === "tukey") return `${what}: tukey method for comparing a family of ${fam} estimates`;
+function adjustMessage(what: string, method: string, fam: number | string, m: number, rank: number | string, noun: string): string {
+  if (method === "tukey") return fam === "varying" ? `${what}: tukey method for varying family sizes` : `${what}: tukey method for comparing a family of ${fam} estimates`;
   if (method === "scheffe") return `${what}: scheffe method with rank ${rank}`;
   return `${what}: ${method} method for ${m} ${noun}`;
 }

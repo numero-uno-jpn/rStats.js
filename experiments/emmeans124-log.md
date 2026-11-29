@@ -222,3 +222,38 @@ of a base package's function); renamed `meths`. 5 groups (unbalanced) × H, `lm(
    group's count even when that group has one row (mvt "for 1 tests", tukey "family of 2"); rStats.js keeps the
    method of an earlier adjusted group in the annotation.
 3. The dunnettx p values of exclude/include differ from R's by up to 0.007 (R's approximation; Choice 5).
+
+## Experiment 5: edge cases (2026-11-29)
+
+`emmeans124-edge.R` → `emmeans124-edge.json` (passed the checker first time). The cows data with a third route
+(topical) holding one drug.
+
+1. **A nest of one level**: the grid, the route means (topical = its drug), the overall mean (hierarchical over 3
+   routes). `pairs(drug | route)`: a row "(nothing)" with NA for topical and the annotation "tukey method for
+   varying family sizes"; joint_tests: route:drug df1 3 with note "e". exclude = "Mollycoddle" (a drug of oral only)
+   with `by = "route"`: applied in oral, the other nests unchanged, no annotation (all families of one test).
+2. **Missing values** in drug and resp: the rows dropped, nesting still detected, the means as expected.
+3. **A kept two-valued covariate** (sex 0/1) next to the nesting: crossed with the nests in the grid (12 rows);
+   "averaged over the levels of: drug, sex".
+4. **delta with responses × 1e300 and × 1e-300** (and delta scaled alike): R's SEs become Inf and NaN (× 1e300) or 0
+   (× 1e-300), the t ratios 0, NaN, ±Inf. rStats.js keeps its scale invariance (tests: t and p unchanged).
+5. **A non-estimable mean with delta**: NA estimate, SE, t and p; null shown.
+6. **Weights 1e300** (lm weights): proportional, outer and cells with nesting give the data means (R fine).
+
+## Experiment 5b: "varying family sizes" (2026-11-29)
+
+`emmeans124-edge2.R` → `emmeans124-edge2.json`. Pairs within nests of sizes (3, 2) → "family of 2", (2, 3) → 3,
+(2, 3, 1) → "varying family sizes", (3, 2, 2) → 2, (2, 2, 3) → 3, (2, 2) → no annotation, (3, 4) → 4, (4, 3) → 3.
+So the annotation names the last group's family, "varying family sizes" when the last group has no contrast, and
+nothing when every group has a single test.
+
+## 6: checks of the edge plan in rStats.js (2026-11-29)
+
+1. **Products of frequencies**: outer weights multiply the margins of the averaged factors; with lm weights of
+   1e±200 and two averaged factors the product left the range (Inf/Inf or 0/0 = NaN), also in 1.23.0. Fixed: the
+   frequencies divided by the power of two of the largest (exact), each margin likewise (also for nuisance's
+   proportional weights).
+2. A by group with a single level among nests (topical) and exclude/include: the group is left as without them
+   (first version: the error "fewer than 2 levels left" for that group).
+3. A test scaling the response by 1e300 and a covariate by 1e-300 at once failed: the slope 1e600 is not a double
+   (lm's coefficient Inf). Not a defect; the test scales them separately.

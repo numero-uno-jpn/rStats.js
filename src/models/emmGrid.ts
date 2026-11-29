@@ -1005,7 +1005,10 @@ function averageOut(g: EmmGrid, drop: readonly string[], wt: "equal" | "proporti
     return idx;
   };
   const marg = new Map<string, number>();
-  g.linfct.forEach((_, r) => marg.set(dropKey(r), (marg.get(dropKey(r)) ?? 0) + g.weights[r]!));
+  // (by the power of two of the largest frequency: no overflow of the sums for weights near 1e308, exact)
+  const wTop = Math.max(0, ...g.weights.filter(Number.isFinite));
+  const wShift = wTop > 0 ? -Math.floor(Math.log2(wTop)) : 0;
+  g.linfct.forEach((_, r) => marg.set(dropKey(r), (marg.get(dropKey(r)) ?? 0) + ldexp(g.weights[r]!, wShift)));
   g.linfct.forEach((row, r) => {
     const k = keepIndex(r);
     const w = wt === "equal" ? 1 : marg.get(dropKey(r))!;
