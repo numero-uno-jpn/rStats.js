@@ -72,7 +72,9 @@ the packages. The fixtures: `test/fixtures/ordinal125.json` (`oracle/ordinal125.
 21. `at = { cut: ["3|4"] }` restricts the pseudo-factor; a single-level pseudo-factor is not listed as averaged over.
 22. polr: coefficients c(beta, zeta) as R's vcov; clmm: the fixed part (alpha, beta) of the covariance.
 
-## Choices (R not imitated, or decided for rStats.js) [to confirm]
+## Choices (R not imitated, or decided for rStats.js)
+
+All fifteen confirmed by the user one by one (2026-11-29): each as recommended (10 changed to R's rule before).
 
 1. **The outer thresholds are ±∞** (R: ±1e5; with cauchit R's outer probabilities are off by atan(1e−5)/π = 3.2e−6
    and its fit by 5e−5, log 1.12). linear.predictor gives ±Infinity at the outer categories (R: ±1e5 − xβ) with SE 0.

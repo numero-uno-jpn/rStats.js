@@ -41,7 +41,7 @@ Hessian (R は 1 % 動く)、clmmPredict (R にない)。
 同じく別名になる (中心化で回避、文書に記載)。
 **検証:** 全体のテスト 702 ファイル・6532 件通過 (38 skip)、`npm run test:browser` (dist の 16/16 ×2、デモ 1315/1315)、size、typedoc (OrdinalMode の
 警告を直した)。デモの R の値 (`demo/r-results.json`) は作り直した。
-**ユーザーに確かめること:** 1. Choices 1〜15 (10 は決定済み)。2. よければ公開の手順 (これまでどおり): main に squash の
+**Choices 1〜15 はユーザーが 1 つずつ確認済み (2026-11-29): すべて推奨どおり (10 は R の規則に変えた)。** **ユーザーに確かめること:** 1. (済み)2. よければ公開の手順 (これまでどおり): main に squash の
 1 コミット → push → CI → タグ v1.25.0 → npm の承認 → 公開後の確認 (jsDelivr の dist/regression.js・mixed.js・emmeans.js・
 plot.js、Pages の手引き第 3 章 (英日)・API (英日)・デモ)。証拠のタグ `archive/ordinal-1.25`。3. Issue #575 に実験のまとめの
 コメントを書き、閉じる。4. 手元のブランチ `dev/next-1.24` を消すか (中身は archive/emmeans-1.24)。
