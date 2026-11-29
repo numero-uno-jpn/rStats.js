@@ -97,3 +97,82 @@ What they state:
    P-value adjustment: bonferroni method for 2 tests" before "Statistics are tests ...").
 4. **side as numbers with intervals**: −1: intervals (−Inf, upper); 2: two-sided intervals and the equivalence
    test; "equivalence" with level 0.9 and bonferroni: two-sided intervals with bonferroni for 6 estimates.
+
+## Experiment 2: nesting (2026-11-29)
+
+`emmeans124-nest.R` → `emmeans124-nest.json` (passed the checker first time). The cows data of the vignette (drug
+nested in route, `resp ~ route + drug`), a crossed 3 × 2 layout fitted as `y ~ A + A:B` and `y ~ A / B`, a
+three-level hierarchy (city in state in country, 24 rows, a crossed factor trt and a covariate x), a poisson glm and
+an lmer fit of the cows data. One extraction failed (`@` on joint_tests' summary; redone in 2b).
+
+1. **Detection message** (an R message, not in "mesg"): "NOTE: A nesting structure was detected in the fitted
+   model:\n    drug %in% route"; three levels: "state %in% country, city %in% (country*state)" (the grouping
+   factors in the grid's order, joined by `*` in parentheses when more than one). No message when `nesting` is given.
+2. **The reference grid**: R's grid object keeps the full crossing with `.wgt.` 0 for the combinations outside the
+   nests, but the summary shows only the combinations that occur (5 rows for cows; 16 for the hierarchy: the 8
+   cities × trt), in the crossing's order (first variable fastest).
+3. **emmeans of a grouping factor** (route): the mean of the drugs within each route: injection = (Bovineumab +
+   Charloisazepam)/2, linfct [1, 0, 0.5, 0.5, 0, 0]; "Results are averaged over the levels of: drug".
+   proportional = cells = outer = the frequencies of the drugs within the route (38 and 29, the data means); flat =
+   equal here.
+4. **emmeans of a nested factor** (drug): the grouping factor is carried along as a second variable of the means
+   (`drug route`), only the 5 combinations in the nests, drug fastest. `by = "route"`: the same table.
+5. **The overall mean** (`~ 1`): 33.472 = the mean of the two route means (linfct [1, 0.5, 0.25, 0.25, 1/6, 1/6]), not
+   the mean of the five cells (32.38): the averaging is hierarchical. "Results are averaged over the levels of:
+   drug, route".
+6. **Order of the averaged factors in the annotation** (hierarchy): country: "city, trt, state"; trt: "city, state,
+   country"; trt | country: "city, state"; city: "trt". So R averages in stages: first the factors that group no
+   other averaged factor (city, trt, in the grid's order), then state, then country.
+7. **Contrasts**: `pairs(emmeans(, "route"))` the usual; `pairs(emmeans(, "drug"))` without by: all 10 pairs of the
+   5 means, labels "Bovineumab injection - Charloisazepam injection", tukey for a family of 5 (the grouping factor is
+   a primary variable of the means, so it is not forced into by in 2.0.4); `by = NULL` the same; trt.vs.ctrl and eff
+   over the 5 means. With `by = "route"`: per route (injection 1 pair, oral 3), columns **route first, then
+   contrast**; tukey with each group's own number of means (injection: k = 2, the two-sided t test), one annotation
+   "tukey method for comparing a family of 3 estimates" (see 2b for which group it names).
+8. **nesting = NULL**: the route means average over all drugs including the empty combinations: NA (not
+   estimable), and the interval columns become asymp.LCL/asymp.UCL (df NA). `"drug %in% route"` and `list(drug =
+   "route")` give the detected result (without the message).
+9. **Terms-based detection**: `y ~ A + A:B` and `y ~ A / B` on crossed data: "B %in% A"; the grid keeps all 6 cells;
+   emmeans of B carries A (6 means `b1 a1`, ...); pairs of those: 15 pairs, tukey for 6; `nesting = NULL`: the usual
+   B means (averaged over A, with the interaction note). emmeans of A: "averaged over B" with the interaction note.
+   The crossed fit `y ~ A * B`: no nesting.
+10. **Hierarchy**: state means carry country (`state country`), city means carry country and state (`city country
+    state`); `nesting = "state %in% country, city %in% (state*country)"` gives the detected result; a partial nesting
+    `"city %in% state"` (country then crossed) gives NA means (country averaged over combinations without data).
+    `weights = "proportional"` for state: R's error "Nonconforming number of weights -- need 0".
+11. glm (type = "response": rates, pairs of the 5 drug means as ratios) and lmer (Kenward-Roger df) behave the same.
+
+## Experiment 2b: weights, family sizes, detection probes, joint tests with nesting (2026-11-29)
+
+`emmeans124-nest2.R` → `emmeans124-nest2.json`. First run: the output was not JSON (`weights = "show.levels"` prints
+its table); that line removed.
+
+1. **Weights for the overall mean** (cows): equal 33.472 and flat 33.472 (both hierarchical); proportional, outer and
+   cells 32.214 (the data mean). Consistent with averaging in stages, each stage with the weights rule on the
+   previous stage's grid (frequencies summed): stage 1 drugs within routes, stage 2 the routes (flat: routes with
+   data equally; outer/proportional/cells: the route frequencies 5 and 9). A numeric weights vector: errors ("need 2"
+   for 5 values, "need 3" for 2 values: R checks against a stage).
+2. **Family sizes with by groups of different sizes** (route levels reordered so that oral, 3 drugs, comes first):
+   tukey p values per group with the group's own k (oral 3, injection 2), the annotation "family of 2 estimates":
+   **the last group's** size; mvt "for 1 tests", dunnettx (trt.vs.ctrl) "for 1 tests", bonferroni "2 estimates", "2
+   tests": also the last group's; scheffe: "scheffe method with rank (varies)" when the groups' ranks differ.
+3. **joint_tests**: cows: terms "route" (df1 1, F = t² of the route contrast) and "route:drug" (df1 3: the drug
+   contrasts within the routes, 1 + 2); est.fcns rows of length 1. `y ~ A * B + A:B:C` (C %in% (A*B)): A, B, A:B
+   (averaged over C within the cells) and "A:B:C" with df1 6 (C within each of the 6 cells). The nested term is
+   labelled with its grouping factors in the grid's order. `joint_tests(cows.lm, by = "route")`: only
+   "(confounded)" rows with NA (the help: "joint_tests is flaky with models having nested fixed effects").
+4. emmeans of a reference grid or of the drug means keeps the nesting (the route means as in 1). `test(pairs(drug |
+   route), joint = TRUE)`: injection df1 1, oral df1 2 (note d).
+5. **Detection probes (the data rule)**: P with levels p1, p2 only in g1, p3 only in g2 and p4 in both: no nesting
+   (every level must occur with a single level of the other factor). Q a relabeling of g (both 2 levels, each level
+   with one of the other): "g %in% Q" only (one direction: the first factor of the grid in the second). A factor
+   crossed with a 3-level factor: nothing.
+6. **Detection probes (the terms rule)**: `y ~ A:B` (neither main effect): no nesting. `y ~ A * B + A:C`: "C %in% A".
+   `y ~ A * B + A:B:C`: "C %in% (A*B)". So: in an interaction term, the factors without a main effect are nested in
+   the term's factors that have one (none when no factor of the term has a main effect).
+7. A covariate with nesting (`y ~ g + P + x`): the grid has x at its mean; the g means average P within g. emtrends:
+   `emtrends(, "P", var = "x")` carries g (`P g`); `"g"` averages P.
+8. **nesting given** for a crossed fit (`y ~ A + B + C`, "B %in% A"): B means carry A (all 6 combinations exist);
+   A means "averaged over the levels of: B, C" (one stage, the grid's order). `list(C = c("A", "B"))`: C means carry
+   A and B (`C A B`, the list's order). A variable not in the grid ("B %in% Z"): error "Nonexistent variables
+   specified in 'nesting'".
