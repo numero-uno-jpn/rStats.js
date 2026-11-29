@@ -425,42 +425,81 @@ export interface QmvtOptions extends MvtOptions {
  * probability with a fixed number of points (that of the first evaluation reaching `abseps`), so that it is a smooth
  * deterministic function of c.
  */
-export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly (readonly number[])[], tail: QmvtOptions["tail"], abseps = 1e-6, maxpts?: number, bracket?: [number, number]): number {
+export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly (readonly number[])[], tail: QmvtOptions["tail"], abseps = 1e-5, maxpts?: number, bracket?: [number, number]): number {
   if (!(prob > 0 && prob < 1)) throw new RangeError(`${fn}: 'p' must be between 0 and 1`);
   const k = corr.length;
   const mode = tail ?? "both.tails";
   const R = corr.map((row) => [...row]);
-  let fixedN: number | undefined;
-  const P = (q: number): number => {
+  const P = (q: number, eps: number, n?: number): { value: number; n: number } => {
     const lower = new Array<number>(k).fill(mode === "upper.tail" ? q : mode === "both.tails" ? -q : -Infinity);
     const upper = new Array<number>(k).fill(mode === "lower.tail" || mode === "both.tails" ? q : Infinity);
-    const r = fixedN === undefined ? mvtProbabilityN({ lower, upper, corr: R }, df, abseps, maxpts) : mvtProbabilityN({ lower, upper, corr: R }, df, 0, fixedN);
-    fixedN ??= r.n;
-    return r.value;
+    return n === undefined ? mvtProbabilityN({ lower, upper, corr: R }, df, eps, maxpts) : mvtProbabilityN({ lower, upper, corr: R }, df, 0, n);
   };
   // upper.tail: P(T ≥ c) decreases in c
-  const g = (q: number): number => (mode === "upper.tail" ? prob - P(q) : P(q) - prob);
-  let lo: number;
-  let hi: number;
-  if (bracket !== undefined) [lo, hi] = bracket;
-  else {
-    lo = mode === "both.tails" ? 0 : -1;
-    hi = 1;
-  }
-  let ghi = g(hi);
-  while (ghi < 0 && hi < 1e6) {
-    lo = hi;
-    hi *= 2;
-    ghi = g(hi);
-  }
+  const sign = mode === "upper.tail" ? -1 : 1;
+  /** The Illinois rule on g between lo and hi (g(lo) < 0 < g(hi) after the sign) */
+  const solve = (g: (q: number) => number, lo0: number, hi0: number, tol: number): number => {
+    let lo = lo0;
+    let hi = hi0;
+    let glo = g(lo);
+    let ghi = g(hi);
+    for (let i = 0; i < 60 && ghi < 0; i++) {
+      lo = hi;
+      glo = ghi;
+      hi = hi > 0 ? hi * 2 : hi < -1 ? hi / 2 : 1;
+      ghi = g(hi);
+    }
+    for (let i = 0; i < 60 && glo > 0; i++) {
+      hi = lo;
+      ghi = glo;
+      lo = lo < 0 ? lo * 2 : lo > 1 ? lo / 2 : mode === "both.tails" ? 0 : -1;
+      glo = g(lo);
+      if (mode === "both.tails" && lo === 0) break;
+    }
+    if (glo > 0) return lo;
+    for (let it = 0; it < 100 && hi - lo > tol * Math.max(1, Math.abs(hi)); it++) {
+      let m = hi - (ghi * (hi - lo)) / (ghi - glo);
+      if (!(m > lo && m < hi)) m = 0.5 * (lo + hi);
+      const gm = g(m);
+      if (gm === 0) return m;
+      if ((gm < 0) === (glo < 0)) {
+        lo = m;
+        glo = gm;
+        ghi /= 2;
+      } else {
+        hi = m;
+        ghi = gm;
+        glo /= 2;
+      }
+    }
+    return 0.5 * (lo + hi);
+  };
+  // 1. a rough root with few points (each probability to 1e-3)
+  const [lo0, hi0] = bracket ?? (mode === "both.tails" ? [0, 1] : [-1, 1]);
+  const rough = solve((q) => sign * (P(q, 1e-3).value - prob), lo0, hi0, 1e-3);
+  // 2. the number of points that gives abseps there, then the root of that smooth deterministic function
+  const n = P(rough, abseps).n;
+  const g = (q: number): number => sign * (P(q, 0, n).value - prob);
+  // (a bracket a few times the rough root's error wide, widened step by step where it does not hold the root)
+  let width = 3e-3 * Math.max(1, Math.abs(rough));
+  let lo = rough - width;
+  let hi = rough + width;
   let glo = g(lo);
-  while (glo > 0 && mode !== "both.tails" && lo > -1e6) {
-    hi = lo;
-    ghi = glo;
-    lo = lo < 0 ? lo * 2 : -1;
-    glo = g(lo);
+  let ghi = g(hi);
+  for (let i = 0; i < 20 && (glo > 0 || ghi < 0); i++) {
+    width *= 2;
+    if (glo > 0) {
+      hi = lo;
+      ghi = glo;
+      lo = mode === "both.tails" ? Math.max(0, lo - width) : lo - width;
+      glo = g(lo);
+    } else {
+      lo = hi;
+      glo = ghi;
+      hi += width;
+      ghi = g(hi);
+    }
   }
-  if (glo > 0) return lo;
   for (let it = 0; it < 100 && hi - lo > 1e-10 * Math.max(1, Math.abs(hi)); it++) {
     let m = hi - (ghi * (hi - lo)) / (ghi - glo);
     if (!(m > lo && m < hi)) m = 0.5 * (lo + hi);
@@ -475,14 +514,14 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
       ghi = gm;
       glo /= 2;
     }
-    if (Math.abs(gm) < 1e-12) return m;
   }
   return 0.5 * (lo + hi);
 }
 
 /**
  * The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by
- * `tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. Deterministic, see {@link pmvt}. Equivalent to `mvtnorm::qmvt()` in R.
+ * `tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. Deterministic, see {@link pmvt}; the probabilities are computed
+ * to `abseps` (default 1e-5 here, R's 1e-3), which puts c within about 1e-4. Equivalent to `mvtnorm::qmvt()` in R.
  *
  * @example
  * ```ts

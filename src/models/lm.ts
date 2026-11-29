@@ -12,6 +12,7 @@
 // residuals, effects Q'y and sums of squares in double-double on the columns kept (src/models/ddLeastSquares.ts), and
 // keeps what the analyses of variance need (the effects, the model matrix, the terms).
 
+import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pf1 } from "../distributions/f.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
@@ -408,7 +409,7 @@ function zeroWeightRows(core: LmCore, Xall: number[][], Yall: number[], Wall: nu
  * The exponent qw of a QR decomposition of the model matrix of an lm fit with the weights divided by 2^qw (#199);
  * absent for the decomposition with the weights given
  */
-const QR_WEIGHT_EXPONENT = new WeakMap<QR, number>();
+const QR_WEIGHT_EXPONENT = sharedWeakMap<QR, number>("lmQrWeightExponent");
 
 /** The exponent qw of the weights of an lm fit's decomposition (0 for the decomposition with the weights given) */
 export function qrWeightExponent(q: QR): number {

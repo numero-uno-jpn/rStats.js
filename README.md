@@ -336,14 +336,15 @@ browser console, assign `window.rs = rs` yourself.
 
 A page that needs only some areas can load the per-area bundles instead: `dist/distributions.js`,
 `dist/tests.js`, `dist/linalg.js`, `dist/descriptive.js`, `dist/numerics.js`, `dist/special.js`,
-`dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/causal.js` and `dist/plot.js` export the same functions as the subpaths above, and share their common code through
+`dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/causal.js`, `dist/plot.js` and `dist/emmeans.js` export the same functions as the subpaths above, and share their common code through
 `dist/chunks/`, so loading two areas does not load that code twice. With its chunks, one area
 transfers 38 KB (`special`) to 357 KB (`tests`) gzipped.
 
 Use either `dist/rstats.js` or the per-area bundles on one page, not both: they are separate sets of modules, so a
 page that mixes them loads the common code twice and has two random number states (`setSeed` from one does not seed
-the generators of the other). The same holds for `dist/rstats.js` with `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/causal.js` or `dist/plot.js`, which bring their own copy
-of the common code.
+the generators of the other). The same holds for `dist/rstats.js` with `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/causal.js`, `dist/plot.js` or `dist/emmeans.js`, which bring their own copy
+of the common code. (Fits pass between the copies: an `lm` fit from `dist/rstats.js` can be given to `emmeans` from
+`dist/emmeans.js`, from 1.23.0.)
 
 Other npm-based CDNs work as well, for example `https://esm.sh/@numero-uno-jpn/rstats`. Release tags also contain
 the build output (`dist/`), which is not on the main branch, but jsDelivr's GitHub route

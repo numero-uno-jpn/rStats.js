@@ -37,6 +37,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - The fits of lm, glm and manova keep a reference to their data frame (and the rows used), so that emmeans can build
   the reference grid without the data being passed again.
+- Fits pass between the copies of the library on one page: the information kept with an lm or glm fit (its formula,
+  data and decomposition) is in maps shared through `globalThis`, so that an `lm` fit from `dist/rstats.js` can be
+  given to `emmeans` from `dist/emmeans.js` (they are separate module sets).
 
 ### Departures from R
 

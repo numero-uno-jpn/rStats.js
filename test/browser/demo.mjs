@@ -633,11 +633,11 @@ try {
     const { context, page, errors } = await openDemo(browser);
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`, { timeout: 20000 });
     check("status shows the CDN source", (await page.getAttribute(tid("status"), "data-source")) === "cdn");
-    // the demo loads dist/rstats.js and the areas that are not in it, dist/mixed.js and dist/regression.js
+    // the demo loads dist/rstats.js and the areas that are not in it (dist/mixed.js, ..., dist/emmeans.js)
     // names exported by both files (setWarningHandler) count once, as in the demo's merged library
     const exportCount = new Set(
       (
-        await Promise.all(["rstats.js", "mixed.js", "regression.js", "multivariate.js", "timeseries.js", "causal.js", "plot.js"].map((f) => import(new URL(`../../dist/${f}`, import.meta.url).href)))
+        await Promise.all(["rstats.js", "mixed.js", "regression.js", "multivariate.js", "timeseries.js", "causal.js", "plot.js", "emmeans.js"].map((f) => import(new URL(`../../dist/${f}`, import.meta.url).href)))
       ).flatMap((m) => Object.keys(m)),
     ).size;
     check(`status mentions ${exportCount} functions`, (await page.textContent(tid("status"))).includes(String(exportCount)));

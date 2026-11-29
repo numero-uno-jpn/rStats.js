@@ -2330,9 +2330,9 @@
     "ja": "⟦code1⟧"
   },
   "qmvt#summary": {
-    "hash": "2efa454dfcad",
-    "en": "The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by\n`tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. Deterministic, see {@link pmvt}. Equivalent to `mvtnorm::qmvt()` in R.",
-    "ja": "多変量 t 分布の等座標の分位点です: `tail` により、P(−c ≤ T ≤ c) = p となる c (または片側版) です。mvtnorm の `qmvt(p, tail, df, corr)` と同じです。決定的です ({@link pmvt} を参照)。R の `mvtnorm::qmvt()` と同等です。"
+    "hash": "d4ca2fe95a5e",
+    "en": "The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by\n`tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. Deterministic, see {@link pmvt}; the probabilities are computed\nto `abseps` (default 1e-5 here, R's 1e-3), which puts c within about 1e-4. Equivalent to `mvtnorm::qmvt()` in R.",
+    "ja": "多変量 t 分布の等座標の分位点です: `tail` により、P(−c ≤ T ≤ c) = p となる c (または片側版) です。mvtnorm の `qmvt(p, tail, df, corr)` と同じです。決定的です ({@link pmvt} を参照)。確率は `abseps` (ここでの既定は 1e-5、R は 1e-3) まで計算するので、c の誤差はおよそ 1e-4 以内です。R の `mvtnorm::qmvt()` と同等です。"
   },
   "qnbinom#@example": {
     "hash": "f2167be5edf2",

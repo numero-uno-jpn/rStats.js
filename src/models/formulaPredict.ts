@@ -6,6 +6,7 @@
 // na.action = na.pass, a row with a missing value gets NaN columns (its prediction NaN), and a factor level not seen in
 // the fit is an error ("factor g has new level d").
 
+import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { dotColumns, expandDot, type FormulaNode, type ParsedFormula } from "./formula.js";
 import type { FormulaState } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -29,7 +30,7 @@ export interface FormulaModelInfo {
   rows?: number[];
 }
 
-const INFO = new WeakMap<object, FormulaModelInfo>();
+const INFO = sharedWeakMap<object, FormulaModelInfo>("formulaInfo");
 
 /** The information of a fit's design for predictions (rhs as used, `.` expanded with the fit's data columns) */
 export function formulaModelInfo(parsed: ParsedFormula, d: Design, data: DataFrame, contrasts?: Record<string, DesignContrast>, rhs: FormulaNode | undefined = parsed.rhs): FormulaModelInfo {
@@ -106,7 +107,7 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
   return { x, offset, n, warnings: d.warnings };
 }
 
-const STATES = new WeakMap<object, FormulaState>();
+const STATES = sharedWeakMap<object, FormulaState>("formulaStates");
 
 /** Keeps the state of a fit's calls with the fit (for the fits whose predictions rebuild their own design) */
 export function setFormulaState<T extends object>(fit: T, state: FormulaState): T {

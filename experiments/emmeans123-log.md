@@ -266,3 +266,10 @@ second renamed one to `rd_GH` and added lm weights, small groups and a perfect f
    the log scale from a logit uses log μ = −log(1 + e^−η) (η = −800: −800, not log of an underflowed μ).
 6. emtrends divides by the step actually taken, (x0 + h) − x0, and raises h to twice the spacing of floating-point
    numbers at x0 where it is below it.
+7. **After the first CI run** (the browser job failed): the demo did not become ready in 20 s. Two causes, both
+   fixed: (a) the demo takes `lm` from `dist/rstats.js` and `emmeans` from `dist/emmeans.js`, separate module sets,
+   so the formula information kept in a module-level WeakMap was not seen ("the fit must be ... from a formula"):
+   the maps are now shared through `globalThis` (`src/internal/sharedWeakMap.ts`); (b) qmvt took 18 s for three
+   dimensions: the number of points was fixed at the first evaluation (q = 1, far from the root) to a probability
+   error of 1e-6; now a rough root with errors of 1e-3 first, then the points for 1e-5 at that root and a narrow
+   bracket (2.2 s; 2.667847 against qtukey(0.95, 3, 12)/√2 = 2.667864).

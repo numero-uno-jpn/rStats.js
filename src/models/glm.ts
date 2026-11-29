@@ -7,6 +7,7 @@
 // the QR decomposition of src/linalg/qr.ts with R's limited pivoting and the tolerance min(1e-7, epsilon / 1000), so
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
+import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pt1 } from "../distributions/t.js";
 import { pnorm } from "../distributions/normal.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
@@ -910,7 +911,7 @@ function unscaledResult(scaled: GlmResult, k: number, model: GlmModel): GlmResul
  * that went into the QR, may underflow to 0 for a row in it, so they do not tell (the hat values of the rows after it
  * were shifted by one)
  */
-const USED_ROWS = new WeakMap<GlmResult, boolean[]>();
+const USED_ROWS = sharedWeakMap<GlmResult, boolean[]>("glmUsedRows");
 function withUsedRows(used: boolean[] | undefined, fit: GlmResult): GlmResult {
   if (used !== undefined) USED_ROWS.set(fit, used);
   return fit;
