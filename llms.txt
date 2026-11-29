@@ -269,6 +269,7 @@ glmSummary(fit).pValue;  // ≈ [5.357e-8, 3.579e-9]
 - [Analysis guide 1: comparing groups](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/01-comparing-groups.md): t-test, ANOVA and covariate adjustment with R and rStats.js side by side
 - [Analysis guide 2: models and estimated marginal means](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/02-models-and-means.md): emmeans, contrasts and their adjustments, rates and odds ratios, Kenward-Roger for mixed models
 - [Analysis guide 3: ordinal responses](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/03-ordinal-responses.md): the proportional odds model, its assumption, category probabilities, judges as random effects
+- [Analysis guide 4: survival, continued](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/04-survival.md): the risk table, hazard ratios, effects that change over time (cox.zph, tt, survSplit), frailty terms and coxme, tmerge
 - [Plotting the results](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js
 
 ## Optional
