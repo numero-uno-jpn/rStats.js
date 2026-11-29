@@ -13,6 +13,34 @@ jsDelivr の dist (emmeans.js・rstats.js・plot.js) が 200、Pages の手引�
 **手元のブランチ:** `dev/next-1.24` は残してある (消すならユーザーに確かめる。中身は archive/emmeans-1.24)。
 **返事待ち:** rvlenth/emmeans#598 (同等性の検定 × mvt の相関、下の節の「後日の作業」)。返事が来たら rStats.js の Choice 15 を見直す。
 **次:** ROADMAP の Next の 1 = 順序のあるモデル [ordinal の `clm`、`clmm`] (1.25.0)。範囲を決めるところから (ユーザーと)。
+
+**1.25.0 の始め方 (セッション 47、ユーザーの指示「次のセッションで 1.25.0 の作業をする」、2026-11-29):**
+1. `cd ~/repos/EMUYN/rStats.js && git checkout main` (main `0fec4632` = v1.24.0 + この HANDOFF、push していない)。作業ブランチを
+   `git checkout -b dev/ordinal-1.25` で作る (手元だけ、公開時に main へ squash。これまでと同じ)。
+2. **範囲をユーザーと決める (席を外す前に聞く):** 候補は次のとおり。推奨を付けて AskUserQuestion で 1 つずつ。
+   - `clm` (累積リンクモデル): リンク (logit・probit・cloglog・loglog・cauchit)、閾値の形 (`threshold`: flexible・symmetric・
+     symmetric2・equidistant)、`nominal` (部分比例オッズ)・`scale` (位置・尺度モデル)、重み・offset、summary・anova・
+     confint (プロファイルと Wald)・predict (確率・累積確率・クラス)・nominal_test・scale_test。
+   - `clmm` (混合): ランダム切片・傾き、複数のランダム効果 (交差・入れ子)、Laplace と適応 Gauss-Hermite (`nAGQ`)、ranef・
+     VarCorr・predict。
+   - 既存の MASS `polr` (1.7.0、`src/models/polr.ts`) との関係 (clm は polr の上位互換、同じ当てはめは一致するはず)。
+   - emmeans の対応 (clm・clmm の参照グリッド、`mode` = latent・linear.predictor・cum.prob・exc.prob・prob・mean.class) を
+     1.25.0 に入れるか。
+   - 描画用のデータ (確率の曲線) と手引きの章 (第 3 章「順序のある応答」?、英日)。
+3. **準備:** R のイメージ (`oracle/Dockerfile.r46`) に ordinal (と依存の ucminf・numDeriv) の層を足して arm64・x86_64 を作り直す。
+   チェッカー (`scripts/r-experiment-check.mjs`) の ALLOWED_PACKAGES に ordinal (・ucminf) を足し、ordinal の公開名を
+   REFERENCE_FUNCTIONS に (名前は R の中で `ls("package:ordinal")` で取る。ソースは見ない)。Issue を作る (文案をユーザーに
+   見せてから、GitHub への書き込み)。
+4. **R の実験** は 1.24.0 と同じ手順: `sh experiments/rx.sh <名前>` (チェッカー → x86_64 の R 4.6.2)、ログ
+   `experiments/ordinal125-log.md` に時系列で外れも。ヘルプと vignette は文書なので読んでよい (`tools::Rd_db("ordinal")`、
+   チェッカーは tools を許さないのでスクリプトは残さずログに書く)。R のコンテナは同時に 1 つだけ。反復の当てはめは R の既定の
+   止め方が真の解の手前 (memory の oracle 手順) なので、厳しく当て直した値と比べる。
+5. 公開まで 1.24.0 と同じ: 仕様書 (`oracle/ordinal-behaviour.md`、Choices に [to confirm])、実装、端のケースの包括的な点検
+   (最初から計画に: 尺度 1e±300、共通の値、重み、分離 (完全・準完全)、空のカテゴリ、2 カテゴリ (= 二項)、多数のカテゴリ、
+   閾値の順序の崩れ、大きな n、clmm の分散 0 ・巨大)、文書 (英日)・API の訳・デモの例・版、CI の browser (デモ 20 秒以内)、
+   証拠のタグ `archive/ordinal-1.25`、Issue に記録のコメント。
+**方針 (これまでどおり):** 実装は私がこのセッションで (クラウドやエージェント任せにしない)、R の誤りは模倣せず違いを文書に、
+R の挙動は設計した入力で切り分ける、試行錯誤はログに時系列で。
 **守ること:** push・タグ・公開・GitHub への書き込みはユーザーの確認なしにしない。R・GPL のソースは読まない。
 
 ## (済み) セッション 47 で最初にやること: 1.24.0 の確認と公開 (2026-11-29、セッション 46 の終わりに書いた)
