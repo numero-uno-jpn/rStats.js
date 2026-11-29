@@ -393,9 +393,11 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  *
  * @example
  * ```ts
- * const fit = clmm("rating ~ temp + contact + (1 | judge)", wine);
- * fit.stDev; // [1.1311]
- * clmmSummary(fit);
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * const fit = clmm("y ~ x + (1 | s)", d, { levels });
+ * fit.beta; // { x: 0.60410 }
+ * fit.stDev; // [2.4797]
  * ```
  *
  * @category Mixed models
@@ -673,7 +675,9 @@ export interface ClmmSummaryResult {
  *
  * @example
  * ```ts
- * clmmSummary(clmm("rating ~ temp + contact + (1 | judge)", wine)).values[4];
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmmSummary(clmm("y ~ x + (1 | s)", d, { levels })).values[2]; // [0.60410, 0.22493, 2.6857, 0.0072381]
  * ```
  *
  * @category Mixed models
@@ -709,7 +713,9 @@ export interface ClmmVcovResult {
  *
  * @example
  * ```ts
- * clmmVcov(clmm("rating ~ temp + contact + (1 | judge)", wine)).rows; // ["1|2", ..., "contactyes", "ST1"]
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmmVcov(clmm("y ~ x + (1 | s)", d, { levels })).rows; // ["lo|mid", "mid|hi", "x", "ST1"]
  * ```
  *
  * @category Mixed models
@@ -757,8 +763,10 @@ export interface ClmmPredictResult {
  *
  * @example
  * ```ts
- * const fit = clmm("rating ~ temp + contact + (1 | judge)", wine);
- * clmmPredict(fit, { newdata: { temp: ["cold", "warm"], contact: ["no", "yes"] } }).values;
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * const fit = clmm("y ~ x + (1 | s)", d, { levels });
+ * clmmPredict(fit, { newdata: { x: [5] } }).values; // [[0.11877, 0.73133, 0.14990]]
  * ```
  *
  * @category Mixed models
@@ -825,7 +833,9 @@ export function clmmPredict(fit: ClmmResult, options: ClmmPredictOptions = {}): 
  *
  * @example
  * ```ts
- * clmmAnova(clmm("rating ~ temp + (1 | judge)", wine), clmm("rating ~ temp + contact + (1 | judge)", wine));
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmmAnova(clmm("y ~ 1 + (1 | s)", d, { levels }), clmm("y ~ x + (1 | s)", d, { levels })).values[1]; // [4, 46.820, -19.410, 11.947, 1, 0.00054725]
  * ```
  *
  * @category Mixed models

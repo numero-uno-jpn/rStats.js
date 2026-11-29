@@ -95,3 +95,10 @@ the packages. The fixtures: `test/fixtures/ordinal125.json` (`oracle/ordinal125.
 11. **clmm's weights are not rescaled** (the approximation is not linear in them, log 6).
 12. **clmmPredict** exists (R has no predict method for clmm): `conditional: false` (default) the population
     probabilities, `true` with the conditional modes (unknown levels 0).
+13. **Aliasing about the mean** (log edge 2): a location column whose spread is small against its mean (x + 1e8) is
+    not aliased (the tolerance relative to its norm about the mean when the constant is in the span; R's QR drops it).
+    clmm keeps lme4's rank check (as R).
+14. **Non-estimable grid rows** (log 9): emmeans rows not orthogonal to the null basis of the location design are NA,
+    as R; columns aliased by the nominal part are estimable through it.
+15. **The Wald tables on scaled columns** (log edge 3): the numeric variables divided by powers of 2, so that covariates
+    of 1e±300 give the same tables (R's X'X overflows).

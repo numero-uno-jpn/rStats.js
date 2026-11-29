@@ -312,9 +312,11 @@ const levelLabel = (v: unknown): string => (typeof v === "boolean" ? (v ? "TRUE"
  *
  * @example
  * ```ts
- * const fit = clm("rating ~ temp + contact", wine);
- * fit.beta; // { tempwarm: 2.5031, contactyes: 1.5278 }
- * clmSummary(fit);
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * const fit = clm("y ~ x + g", d, { levels });
+ * fit.beta; // { x: 0.76687, gb: 1.6181 }
+ * fit.alpha; // { "lo|mid": 2.5593, "mid|hi": 6.6216 }
  * ```
  *
  * @category Regression
@@ -657,7 +659,9 @@ export interface ClmSummaryResult {
  *
  * @example
  * ```ts
- * clmSummary(clm("rating ~ temp + contact", wine)).values[4]; // [2.5031, 0.52868, 4.7346, 2.1946e-6]
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmSummary(clm("y ~ x + g", d, { levels })).values[2]; // [0.76687, 0.23532, 3.2589, 0.0011185]
  * ```
  *
  * @category Regression
@@ -699,7 +703,9 @@ export interface ClmVcovResult {
  *
  * @example
  * ```ts
- * clmVcov(clm("rating ~ temp + contact", wine)).values[0][0]; // 0.26739
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmVcov(clm("y ~ x + g", d, { levels })).values[0][0]; // 1.4255
  * ```
  *
  * @category Regression
@@ -823,8 +829,10 @@ const expit = (x: number): number => (x >= 0 ? 1 / (1 + Math.exp(-x)) : Math.exp
  *
  * @example
  * ```ts
- * const fit = clm("rating ~ temp + contact", wine);
- * clmPredict(fit, { newdata: { temp: ["cold", "warm"], contact: ["no", "yes"] } }).fit;
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * const fit = clm("y ~ x + g", d, { levels });
+ * clmPredict(fit, { newdata: { x: [5], g: ["b"] } }).fit; // [[0.052498, 0.71050, 0.23700]]
  * ```
  *
  * @category Regression
@@ -1032,9 +1040,11 @@ const isClmFit = (x: unknown): x is ClmResult => typeof x === "object" && x !== 
  *
  * @example
  * ```ts
- * const fit = clm("rating ~ temp * contact", wine);
- * clmAnova(fit, { type: "II" });
- * clmAnova(clm("rating ~ temp", wine), fit);
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * const fit = clm("y ~ x + g", d, { levels });
+ * clmAnova(fit, { type: "II" }).values; // [[1, 10.620, 0.0011185], [1, 2.4566, 0.11704]]
+ * clmAnova(clm("y ~ x", d, { levels }), fit).values[1]; // [4, 37.453, -14.726, 2.7579, 1, 0.096775]
  * ```
  *
  * @category Regression
@@ -1121,7 +1131,9 @@ function profileFit(s: ClmState, idx: number, value: number, start: readonly num
  *
  * @example
  * ```ts
- * clmConfint(clm("rating ~ temp + contact", wine)).values; // [[1.50975, 3.59519], [0.61579, 2.49239]]
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmConfint(clm("y ~ x + g", d, { levels })).values; // [[0.38183, 1.3404], [-0.27917, 3.8915]]
  * ```
  *
  * @category Regression
@@ -1292,7 +1304,9 @@ function clmQuiet(formula: string, data: DataFrame, options: ClmOptions): ClmRes
  *
  * @example
  * ```ts
- * clmNominalTest(clm("rating ~ temp + contact", wine)).values[1]; // [3, -84.904, 187.81, 3.175, 0.36543]
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmNominalTest(clm("y ~ x + g", d, { levels })).values[1]; // [1, -14.663, 39.327, 0.12561, 0.72303]
  * ```
  *
  * @category Regression
@@ -1312,7 +1326,9 @@ export function clmNominalTest(fit: ClmResult, options: ClmTestOptions = {}): Cl
  *
  * @example
  * ```ts
- * clmScaleTest(clm("rating ~ temp + contact", wine)).values[1]; // [1, -86.439, 186.88, 0.10492, 0.746]
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmScaleTest(clm("y ~ x + g", d, { levels })).values[1]; // [1, -14.724, 39.448, 0.0048310, 0.94459]
  * ```
  *
  * @category Regression

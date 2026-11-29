@@ -63,8 +63,10 @@ export interface OrdinalProbRow {
  *
  * @example
  * ```ts
- * const fit = clm("rating ~ temp + contact", wine);
- * ordinalProbData(fit, "temp").layers.curves.length; // 10: 2 levels × 5 categories
+ * const d = { y: ["lo","lo","mid","lo","mid","mid","lo","mid","hi","mid","hi","hi","lo","mid","lo","mid","mid","hi","mid","hi","mid","hi","hi","hi"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: ["a","a","a","a","a","a","a","a","a","a","a","a","b","b","b","b","b","b","b","b","b","b","b","b"] };
+ * const fit = clm("y ~ x + g", d, { levels: { y: ["lo", "mid", "hi"] } });
+ * ordinalProbData(fit, "g").layers.curves.length; // 6 (2 levels × 3 categories)
+ * ordinalProbData(fit, "x", { n: 5 }).layers.curves.length; // 15
  * ```
  *
  * @category Plot data
