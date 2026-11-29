@@ -1,0 +1,275 @@
+import type { Sample } from "../htest/types.js";
+import { type FormulaModelInfo } from "./formulaPredict.js";
+import { type MixedModelStructure } from "./mixedStructure.js";
+import type { DesignContrast } from "./modelMatrix.js";
+import type { DataFrame } from "./modelFrame.js";
+import { type ClmLink, type ClmProblem, type ClmThreshold } from "./clmCore.js";
+import { type ClmAnovaResult, type OrdinalLikelihoodFit } from "./clm.js";
+/**
+ * Options for {@link clmm}.
+ *
+ * @category Mixed models
+ */
+export interface ClmmOptions {
+    /** The link. Default `"logit"`. */
+    link?: ClmLink;
+    /** The structure of the thresholds. Default `"flexible"`. */
+    threshold?: ClmThreshold;
+    /** Non-negative case weights, or the name of a data column. */
+    weights?: Sample | string;
+    /** 1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1: non-adaptive with |K| points (one scalar random-effects term only). */
+    nAGQ?: number;
+    /** Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries). */
+    start?: Sample;
+    contrasts?: Record<string, DesignContrast>;
+    levels?: Record<string, readonly string[]>;
+}
+/**
+ * The variance and correlation of one random-effects term (R's `VarCorr()` entry).
+ *
+ * @category Mixed models
+ */
+export interface ClmmVarCorr {
+    /** The grouping factor. */
+    group: string;
+    /** The columns of the term (`"(Intercept)"`, `"tempwarm"`, ...). */
+    names: string[];
+    /** The covariance matrix. */
+    covariance: number[][];
+    /** The standard deviations. */
+    stdDev: number[];
+    /** The correlation matrix. */
+    correlation: number[][];
+}
+/**
+ * The conditional modes of the random effects of one grouping factor (R's `ranef()` entry) and their conditional
+ * variances (R's `condVar()`).
+ *
+ * @category Mixed models
+ */
+export interface ClmmRanef {
+    group: string;
+    levels: string[];
+    columns: string[];
+    /** One row per level. */
+    values: number[][];
+    /** The conditional variances, as `values`. */
+    condVar: number[][];
+}
+/**
+ * A fitted cumulative link mixed model: R's `clmm` object.
+ *
+ * @category Mixed models
+ */
+export interface ClmmResult {
+    formula: string;
+    link: ClmLink;
+    threshold: ClmThreshold;
+    nAGQ: number;
+    /** c(alpha, beta) (R's `coef()` without tau). */
+    coefficients: number[];
+    coefNames: string[];
+    alpha: Record<string, number>;
+    beta: Record<string, number>;
+    /** The variance parameters as R optimises them (`ST` in R's vcov): log standard deviation for one scalar term, else the entries of the Cholesky factors (diagonals, then the entries below). */
+    tau: number[];
+    /** The standard deviations of the random effects, by term. */
+    stDev: number[];
+    varCorr: ClmmVarCorr[];
+    ranef: ClmmRanef[];
+    tJac: number[][];
+    yLevels: string[];
+    logLik: number;
+    /** Number of parameters: alpha, beta and the variance parameters. */
+    edf: number;
+    nobs: number;
+    n: number;
+    aic: number;
+    bic: number;
+    /** The fitted probabilities of the observed categories, the random effects at their conditional modes. */
+    fittedValues: number[];
+    /** The gradient of the log-likelihood at the estimates (numerical, R's parameters). */
+    gradient: number[];
+    maxGradient: number;
+    condH: number;
+    /** 0: converged; 1: the Hessian is singular or not positive definite (a variance at 0 or not identified). */
+    convergence: {
+        code: number;
+        message: string;
+    };
+    rows: number[];
+    warnings: string[];
+}
+interface ClmmState {
+    problem: ClmProblem;
+    A: {
+        cols: number[];
+        vals: number[];
+    }[];
+    q: number;
+    psi: number[];
+    cov: number[][];
+    exps: number[];
+    nFixed: number;
+    covNames: string[];
+    location: FormulaModelInfo;
+    xKeep: number[];
+    xNames: string[];
+    xCentre: number[];
+    xExp: number[];
+    structure: MixedModelStructure;
+    u: number[];
+}
+export declare function clmmState(fit: object): ClmmState | undefined;
+export type { ClmmState };
+/**
+ * Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and
+ * slopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature
+ * (one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1, R's rule). Equivalent to R's `ordinal::clmm()`.
+ *
+ * The conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B
+ * and Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a
+ * Richardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard
+ * errors move in the second digit with its tolerance).
+ *
+ * @param formula A formula such as `"rating ~ temp + contact + (1 | judge)"`.
+ * @param data The data frame: an object of columns.
+ * @param options The link, threshold structure, weights, quadrature, start, contrasts and levels.
+ * @returns The fit (R's `clmm` object).
+ *
+ * @example
+ * ```ts
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * const fit = clmm("y ~ x + (1 | s)", d, { levels });
+ * fit.beta; // { x: 0.60410 }
+ * fit.stDev; // [2.4797]
+ * ```
+ *
+ * @category Mixed models
+ */
+export declare function clmm(formula: string, data: DataFrame, options?: ClmmOptions): ClmmResult;
+/**
+ * Table of the coefficients of a cumulative link mixed model.
+ *
+ * @category Mixed models
+ */
+export interface ClmmSummaryResult {
+    rows: string[];
+    columns: ["Estimate", "Std. Error", "z value", "Pr(>|z|)"];
+    values: number[][];
+    varCorr: ClmmVarCorr[];
+    warnings: string[];
+}
+/**
+ * Summary of a cumulative link mixed model: the thresholds and location coefficients with standard errors, Wald z and
+ * p-values, and the variance components. Equivalent to R's `ordinal::summary.clmm()`.
+ *
+ * @param fit A fit returned by {@link clmm}.
+ * @returns The coefficient table and VarCorr.
+ *
+ * @example
+ * ```ts
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmmSummary(clmm("y ~ x + (1 | s)", d, { levels })).values[2]; // [0.60410, 0.22493, 2.6857, 0.0072381]
+ * ```
+ *
+ * @category Mixed models
+ */
+export declare function clmmSummary(fit: ClmmResult): ClmmSummaryResult;
+/**
+ * Covariance of the estimates of a cumulative link mixed model, the variance parameters (`ST1`, ...) in R's
+ * parameterisation included (those at the bound 0 left out).
+ *
+ * @category Mixed models
+ */
+export interface ClmmVcovResult {
+    rows: string[];
+    columns: string[];
+    values: number[][];
+    warnings: string[];
+}
+/**
+ * Covariance of the estimates (the inverse of the numerical Hessian of −logLik). Equivalent to R's `ordinal::vcov.clmm()`.
+ *
+ * @param fit A fit returned by {@link clmm}.
+ * @returns The covariance matrix.
+ *
+ * @example
+ * ```ts
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmmVcov(clmm("y ~ x + (1 | s)", d, { levels })).rows; // ["lo|mid", "mid|hi", "x", "ST1"]
+ * ```
+ *
+ * @category Mixed models
+ */
+export declare function clmmVcov(fit: ClmmResult): ClmmVcovResult;
+/**
+ * Options for {@link clmmPredict}.
+ *
+ * @category Mixed models
+ */
+export interface ClmmPredictOptions {
+    /** New data; omitted for the fitted rows. */
+    newdata?: DataFrame;
+    /** `"prob"` (default), `"class"`, `"cum.prob"` or `"linear.predictor"`. */
+    type?: "prob" | "class" | "cum.prob" | "linear.predictor";
+    /** Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0). */
+    conditional?: boolean;
+}
+/**
+ * Predictions of a cumulative link mixed model: one row per row of the data, one column per category (for `class`,
+ * the most likely categories).
+ *
+ * @category Mixed models
+ */
+export interface ClmmPredictResult {
+    rows: number;
+    columns: string[];
+    /** prob: P(Y = j); cum.prob: P(Y ≤ j); linear.predictor: θ_j − η (Infinity for the last category); class: one column. */
+    values: (number | string | null)[][];
+    warnings: string[];
+}
+/**
+ * Predict from a cumulative link mixed model: the probabilities at the random effects 0 (the population, as emmeans
+ * uses) or at their conditional modes. Not an R function. R's ordinal has no predict method for clmm fits.
+ *
+ * @param fit A fit returned by {@link clmm}.
+ * @param options New data, the type and whether to include the random effects.
+ * @returns The predictions.
+ *
+ * @example
+ * ```ts
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * const fit = clmm("y ~ x + (1 | s)", d, { levels });
+ * clmmPredict(fit, { newdata: { x: [5] } }).values; // [[0.11877, 0.73133, 0.14990]]
+ * ```
+ *
+ * @category Mixed models
+ */
+export declare function clmmPredict(fit: ClmmResult, options?: ClmmPredictOptions): ClmmPredictResult;
+/**
+ * Likelihood-ratio tests of nested cumulative link (mixed) models, sorted by the number of parameters. Equivalent to
+ * R's `ordinal::anova.clmm()`.
+ *
+ * @param fits Two or more fits of {@link clmm} or clm.
+ * @returns The table: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq).
+ *
+ * @example
+ * ```ts
+ * const d = { y: ["mid","lo","mid","lo","hi","mid","lo","lo","hi","mid","hi","mid","mid","mid","lo","lo","hi","hi","mid","mid","hi","hi","hi","mid"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: ["s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4","s1","s2","s3","s4"] };
+ * const levels = { y: ["lo", "mid", "hi"] };
+ * clmmAnova(clmm("y ~ 1 + (1 | s)", d, { levels }), clmm("y ~ x + (1 | s)", d, { levels })).values[1]; // [4, 46.820, -19.410, 11.947, 1, 0.00054725]
+ * ```
+ *
+ * @category Mixed models
+ */
+export declare function clmmAnova(...fits: OrdinalLikelihoodFit[]): ClmAnovaResult;
+/** @internal The approximate log-likelihood at the parameters `start` (R's c(alpha, beta, tau)), for the tests */
+export declare function __clmmLogLikAt(formula: string, data: DataFrame, options: ClmmOptions): {
+    logLik: number;
+    u: number[];
+};
