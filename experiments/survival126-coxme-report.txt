@@ -1,0 +1,27 @@
+                     df         trace
+sparse    60.0851502823 60.2997365843
+dense     60.1439653317 60.1439653317
+intercept 31.6167079508 31.6167079508
+Cox mixed-effects model fit by maximum likelihood
+  Data: d
+  events, n = 295, 400
+  Iterations= 0 5 
+                    NULL Integrated    Fitted
+Log-likelihood -1466.592  -1451.049 -1384.639
+
+                   Chisq    df          p   AIC    BIC
+Integrated loglik  31.08  1.00 2.4701e-08 29.08   25.4
+ Penalized loglik 163.90 60.09 1.4454e-11 43.73 -177.8
+
+Model:  Surv(time, status) ~ x + (1 + x | g1) 
+Fixed coefficients
+       coef exp(coef)   se(coef)    z       p
+x 0.4524799  1.572206 0.09905746 4.57 4.9e-06
+
+Random effects
+ Group Variable  Std Dev   Variance  Corr     
+ g1    Intercept 0.4472136 0.2000000 0.1000000
+       x         0.5477226 0.3000000          
+[1] ‘2.2.22’
+[1] ‘1.3.7’
+[1] "R version 4.6.2 (2026-10-29)"
