@@ -28,9 +28,9 @@ against R and are not a priority.
 
 ## Status
 
-1.25.0 (2026-11-29). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
-the first four of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0 and 1.24.0, ordinal
-models in 1.25.0) are done. The full
+1.26.0 (2026-11-29). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
+the first five of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0 and 1.24.0, ordinal
+models in 1.25.0, survival continued in 1.26.0) are done. The full
 list of functions is in the [README](README.md#what-is-included), the R functions and their rStats.js names in
 [docs/r-functions.md](docs/r-functions.md), and the known differences from R in
 [docs/differences-from-r.md](docs/differences-from-r.md).
@@ -48,17 +48,17 @@ list of functions is in the [README](README.md#what-is-included), the R function
 | Effect sizes, power and sample size | effectsize (Cohen's d, Hedges' g, eta, omega and epsilon squared with exact limits), `power.*.test`, pwr; epiR's trial designs, exact2x2's `powerPaired2x2`, powerSurvEpi, clinfun's `ph2simon` |
 | Model formulas | R's calls in every formula entry point (`log()`, `poly()`, `ns()`, `bs()`, `scale()`, `factor()`, `offset()`, transformed responses, `.`) with safe prediction on new data; `Surv()`, `strata()` and `cluster()` in coxph, survfit, survreg and coxZph (1.22.0; [docs/formulas.md](docs/formulas.md)) |
 | Linear models and analysis of variance | `lm`, `glm` (every family and link) with their summaries, residuals, influence measures, predictions, profile `confint` and `anova`; `aov` with `Error()` strata, car's `Anova` (types II and III), afex's `aov_ez`, `mauchly.test`; sandwich's `vcovHC`, `vcovCL` and lmtest's `coeftest`; `step`, `stepAIC`, `drop1`, `add1` (1.15.0); survey's `svyglm` |
-| Estimated marginal means | emmeans' `emmeans`, `ref_grid`, `contrast` (twelve methods, interaction and simple contrasts), `pairs`, `emtrends`, `joint_tests`, `regrid` and the summaries with all the adjustments (tukey, scheffe, sidak, bonferroni, dunnettx, mvt, p.adjust's) for lm, aov, glm, manova, lmer and glmer; the response scale (probabilities, rates, odds ratios); pbkrtest's Kenward-Roger df and adjusted covariance (`kenwardRoger`) (1.23.0, `/emmeans`); equivalence, non-inferiority and non-superiority tests (`delta`), nested factors (`nesting`) and `exclude`/`include` (1.24.0); clm, clmm and polr fits with the ordinal modes (1.25.0) |
-| Mixed models | lme4's `lmer` and `glmer` (Laplace and adaptive Gauss-Hermite) with their summaries, predictions, profile and Wald `confint` and `simulate`; lmerTest's Satterthwaite tests and Type I/II/III `anova`; ordinal's `clmm` (1.25.0) (`/mixed`) |
+| Estimated marginal means | emmeans' `emmeans`, `ref_grid`, `contrast` (twelve methods, interaction and simple contrasts), `pairs`, `emtrends`, `joint_tests`, `regrid` and the summaries with all the adjustments (tukey, scheffe, sidak, bonferroni, dunnettx, mvt, p.adjust's) for lm, aov, glm, manova, lmer and glmer; the response scale (probabilities, rates, odds ratios); pbkrtest's Kenward-Roger df and adjusted covariance (`kenwardRoger`) (1.23.0, `/emmeans`); equivalence, non-inferiority and non-superiority tests (`delta`), nested factors (`nesting`) and `exclude`/`include` (1.24.0); clm, clmm and polr fits with the ordinal modes (1.25.0); coxph and coxme fits (1.26.0) |
+| Mixed models | lme4's `lmer` and `glmer` (Laplace and adaptive Gauss-Hermite) with their summaries, predictions, profile and Wald `confint` and `simulate`; lmerTest's Satterthwaite tests and Type I/II/III `anova`; ordinal's `clmm` (1.25.0); coxme's `coxme` (1.26.0) (`/mixed`) |
 | Regression | MASS's `polr`, `rlm`, `stepAIC`, `nls` with self-starting models, quantreg's `rq`, geepack's `geeglm`, glmnet, nnet's `multinom` (1.14.0), AER's `tobit`, `betareg`, `loglin` and `loglm` (1.17.0), BradleyTerry2's `BTm` and qvcalc (1.18.0), ordinal's `clm` with nominal and scale effects, `nominal_test` and `scale_test` (1.25.0) (`/regression`) |
-| Survival analysis | `survdiff`, `survfit` (also weighted, robust and counting-process data), `coxph` (strata, cluster, robust variance), `coxZph`, `survreg`, `clogit` (1.12.0), cmprsk's `cuminc` and `crr`, survRM2's `rmst2`; time-dependent ROC (timeROC, survivalROC; 1.19.0) |
+| Survival analysis | `survdiff`, `survfit` (also weighted, robust and counting-process data), `coxph` (strata, cluster, robust variance), `coxZph`, `survreg`, `clogit` (1.12.0), cmprsk's `cuminc` and `crr`, survRM2's `rmst2`; time-dependent ROC (timeROC, survivalROC; 1.19.0); frailty terms (gamma and gaussian), `tt()` terms, strata interactions, `survSplit`, `tmerge` (1.26.0) |
 | Diagnostic accuracy and agreement | pROC (`roc`, `auc`, `ci.auc`, `roc.test`, `coords`), epiR's `epi.tests`, Bland-Altman, mcr's Deming and Passing-Bablok regression; irr's kappas and ICC, psych's ICC, alpha, omega, `polychor`, `polyserial`, `factanal` |
 | Meta-analysis | metafor's `escalc`, `rma` (eleven estimators, meta-regression), `confintRma`, `predictRma`, `regtest`; meta's `metagen` to `trimfill`; netmeta (1.20.0) |
 | Mediation and moderation | mediation's `mediate`, interactions' simple slopes and Johnson-Neyman, Sobel, Monte Carlo and moderated mediation (1.16.0) |
 | Causal inference | Matching's `Match`, cobalt's balance tables, tableone's SMD (1.12.0); WeightIt's `weightit` with trimming and summaries (1.13.0) (`/causal`) |
 | Multivariate analysis | `manova`, `lda`, `cancor`, `dist`, `hclust`, `kmeans`, `cmdscale`, ca's `ca` and `mjca`, `sammon`, `isoMDS` (`/multivariate`) |
 | Time series | `acf`, `pacf`, `ccf`, `arima`, `ar`, `HoltWinters`, `stl`, `decompose`; forecast's `Arima`, `auto.arima`, `ets` and helpers; tseries' tests (1.20.0, `/timeseries`) |
-| Plot data | the values R's plots draw, as rows for any plotting library: survival and ROC curves, forest, funnel and network plots, Q-Q plots, densities, box plots, plot.lm's diagnostics, forecasts, dendrograms, biplots (1.21.0), emmip and the marginal means (1.23.0), the probabilities of ordinal models (1.25.0) (`/plot`) |
+| Plot data | the values R's plots draw, as rows for any plotting library: survival and ROC curves, forest, funnel and network plots, Q-Q plots, densities, box plots, plot.lm's diagnostics, forecasts, dendrograms, biplots (1.21.0), emmip and the marginal means (1.23.0), the probabilities of ordinal models (1.25.0), survival tables and Cox forest plots (1.26.0) (`/plot`) |
 | Linear algebra and numerical methods | R's matrix functions (`qr` with R's pivoting, `chol`, `solve`, `svd`, `eigen`, `lu`, `prcomp`, `ginv`, `schur`, `expm`); `integrate`, `optimize`, `optim` (six methods, R's iterations), `uniroot`, splines, `ode`, numDeriv |
 | jStat | every jStat function has a replacement ([docs/migrating-from-jstat.md](docs/migrating-from-jstat.md)) |
 
@@ -67,15 +67,12 @@ list of functions is in the [README](README.md#what-is-included), the R function
 The plan of 2026-11-29, in this order; each version also adds a chapter to the **analysis guide** (English and
 Japanese: a common analysis of medical and psychological research with R and rStats.js side by side, its examples run
 by the tests; chapter 1 comparing groups in 1.22.0, chapter 2 models and estimated marginal means in 1.23.0, its section 5 on equivalence and nesting in 1.24.0, chapter 3
-ordinal responses in 1.25.0). The R
+ordinal responses in 1.25.0, chapter 4 survival in 1.26.0). The R
 function or package each item is checked against is in brackets.
 
-1. **Survival, continued** [coxme, survival's `frailty` and `tt`] (1.26.0): Cox models with random effects,
-   time-varying covariates and stratified models; the plot data of survminer-style survival tables and cumulative
-   events.
-2. **Meta-analysis, the rest** [metafor] (1.27.0): `rma.mh`, `rma.peto`, `rma.glmm` and the multilevel `rma.mv`; the
+1. **Meta-analysis, the rest** [metafor] (1.27.0): `rma.mh`, `rma.peto`, `rma.glmm` and the multilevel `rma.mv`; the
    level of meta's heterogeneity intervals checked against R.
-3. **Tests, the rest** (1.28.0): PMCMRplus's Conover, Nemenyi and Williams tests, Kendall's W, Scheffé's method, the
+2. **Tests, the rest** (1.28.0): PMCMRplus's Conover, Nemenyi and Williams tests, Kendall's W, Scheffé's method, the
    rest of pROC (partial AUC intervals and others); the plot data of Bland-Altman plots and control charts.
 
 ## Left out by decision
@@ -90,12 +87,12 @@ out and why. The main ones:
 - **Mixed models**: bootstrap intervals, profiles of `nAGQ > 1` fits and of the dispersion, `newparams` and
   `allow.new.levels` in `simulate`, inverse Gaussian simulation.
 - **Meta-analysis** (metafor, 1.5.0): `ranktest`, the estimators `PMM`, `GENQ` and `GENQM` (`rma.mh`, `rma.peto`,
-  `rma.glmm` and `rma.mv` are item 3 of Next).
+  `rma.glmm` and `rma.mv` are item 1 of Next).
 - **Sample size**: epiR's other families, McNemar's sample-size search, powerSurvEpi's pilot-data, interaction and
   stratified forms, `ph2single`, group-sequential designs.
 - **Survival**: `survfit`'s `scale`, `crr`'s `cengroup`, the score and dfbeta residuals of `coxph`.
 - **Diagnostic accuracy and agreement**: pROC's Venkatraman test, smoothed curves, multiclass curves and the intervals
-  of coordinates (partial-AUC intervals are item 4 of Next); intervals of Youden's index; regression-based and
+  of coordinates (partial-AUC intervals are item 2 of Next); intervals of Youden's index; regression-based and
   repeated-measures limits of agreement; mcr's `PaBaLarge`, `LinReg`, `WLinReg`, `PBequi`, `TS`; `ICC` with missing
   ratings; TOSTER's `log_TOST`, `wilcox_TOST`, `boot_t_TOST`.
 - **Time-dependent ROC**: the nearest-neighbour estimator of survivalROC.

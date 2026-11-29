@@ -702,5 +702,13 @@
   "qmvt": "多変量 t 分布の等座標の分位点",
   "qmvnorm": "多変量正規分布の等座標の分位点",
   "emmipData": "交互作用プロットの描画用データ",
-  "emmPlotData": "推定周辺平均と信頼区間の描画用データ"
+  "emmPlotData": "推定周辺平均と信頼区間の描画用データ",
+  "coxme": "変量効果つきの Cox モデルの当てはめ: 変量切片・相関のある変量傾き・入れ子と交差の項・縮小の項、積分部分尤度のラプラス近似を分散について最大化 (R の疎な近似が既定)",
+  "coxmePredict": "coxme の当てはめの予測: 使った行の線形予測子 Xβ + Zb (lp、中心化しない) またはその指数 (risk)",
+  "coxmeAnova": "coxme の当てはめの逸脱度分析: 1 つの当てはめでは固定項を順に足す表、複数では coxph・coxme の当てはめどうしの尤度比検定",
+  "survSplit": "生存データの各行を与えた時刻で分割する: (start, stop] の区間を内側の切断点で分け、事象は最後の区間に",
+  "tmerge": "時間依存の共変量と事象を持つ (tstart, tstop] のデータを作る: tdc・cumtdc・event・cumevent",
+  "tmergeCounts": "tmerge の結果を作った操作ごとの一致の種類の計数 (R の属性 tcount)",
+  "survTableData": "生存曲線の下の表 (survminer のリスク表・累積事象・累積打ち切り): 層と時刻ごとの at risk、区間と累計の事象数・打ち切り数",
+  "coxphForestData": "Cox モデルのハザード比のフォレストの図 (survminer の ggforest) の描画用のデータ: 係数ごとのハザード比・限界・p 値と因子の基準水準の行"
 }

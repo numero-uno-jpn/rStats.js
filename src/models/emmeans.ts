@@ -502,12 +502,19 @@ function byGroups(g: EmmGrid, by: readonly string[]): { key: Record<string, Grid
   return groups;
 }
 
+/** Whether every value of a grid variable reads as a number (R labels such levels with the variable's name) */
+function numericLevels(g: EmmGrid, p: string): boolean {
+  const vals = g.grid[p]!;
+  return vals.length > 0 && vals.every((v) => typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v)));
+}
+
 /** The label of a mean: its primary variables' values joined by spaces */
 function rowLabel(g: EmmGrid, primary: readonly string[], r: number): string {
   // (a numeric level gets its variable's name, as R: "dose0.5 - dose1", "cyl4 - cyl6"; guide 2)
   return primary.map((p) => {
     const v = g.grid[p]![r]!;
-    return typeof v === "number" ? `${p}${v}` : String(v);
+    // (a factor whose levels all read as numbers too: "ecog0 - ecog1", log 7.5)
+    return typeof v === "number" || numericLevels(g, p) ? `${p}${v}` : String(v);
   }).join(" ");
 }
 

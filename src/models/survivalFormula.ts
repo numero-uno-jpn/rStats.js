@@ -11,7 +11,7 @@
 
 import { formatR } from "../htest/core/simulate.js";
 import { numberLevels } from "../internal/levels.js";
-import { dotColumns, expandDot, formulaVariables, parseFormula, type FormulaNode, type ParsedFormula } from "./formula.js";
+import { dotColumns, expandDot, formulaVariables, parseFormula, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { evalExpr, deparseExpr, type Expr, type Value } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type DesignContrast } from "./modelMatrix.js";
@@ -134,12 +134,17 @@ function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []
 }
 
 /** The summands of a right-hand side, split into strata() terms, cluster() terms and the rest */
-function splitSpecials(rhs: FormulaNode): { rest: FormulaNode | undefined; strata: Call[]; cluster: Call[] } {
+function splitSpecials(rhs: FormulaNode): { rest: FormulaNode | undefined; strata: Call[]; cluster: Call[]; frailty: { call: Call; label: string }[]; inner: { label: string; call: Call }[] } {
   const strata: Call[] = [];
   const cluster: Call[] = [];
+  const frailty: { call: Call; label: string }[] = [];
   const strip = (n: FormulaNode): FormulaNode | undefined => {
     if (n.type === "var" && (n.special === "strata" || n.special === "cluster")) {
       (n.special === "strata" ? strata : cluster).push(n.expr as Call);
+      return undefined;
+    }
+    if (n.type === "var" && n.special === "frailty") {
+      frailty.push({ call: n.expr as Call, label: n.name });
       return undefined;
     }
     if (n.type === "paren") {
@@ -160,10 +165,23 @@ function splitSpecials(rhs: FormulaNode): { rest: FormulaNode | undefined; strat
     }
     return n;
   };
-  const rest = strip(rhs);
+  // strata() inside an interaction (`age * strata(sex)`, 1.26.0): a factor of the strata's labels named as the call
+  // (coefficients `age:strata(sex)sex=2`, as R's coxph); it stratifies the fit when the expansion has it as a term
+  const inner: { label: string; call: Call }[] = [];
+  const replace = (n: FormulaNode): FormulaNode => {
+    if (n.type === "var" && n.special === "strata") {
+      if (!inner.some((c) => c.label === n.name)) inner.push({ label: n.name, call: n.expr as Call });
+      return { type: "var", name: n.name };
+    }
+    if (n.type === "binary") return { ...n, left: replace(n.left), right: replace(n.right) };
+    if (n.type === "unary" || n.type === "paren") return { ...n, arg: replace(n.arg) };
+    return n;
+  };
+  const stripped = strip(rhs);
+  const rest = stripped === undefined ? undefined : replace(stripped);
   const check = (n: FormulaNode | undefined): void => {
     if (n === undefined) return;
-    if (n.type === "var" && (n.special === "strata" || n.special === "cluster")) {
+    if (n.type === "var" && (n.special === "cluster" || n.special === "frailty")) {
       throw new SyntaxError(`invalid formula: ${n.special}() must be a term of its own (interactions with it are not supported)`);
     }
     if (n.type === "binary") {
@@ -172,7 +190,7 @@ function splitSpecials(rhs: FormulaNode): { rest: FormulaNode | undefined; strat
     } else if (n.type === "unary" || n.type === "paren") check(n.arg);
   };
   check(rest);
-  return { rest, strata, cluster };
+  return { rest, strata, cluster, frailty, inner };
 }
 
 /** Options of the formula frame */
@@ -183,6 +201,8 @@ export interface SurvFrameOptions {
   allowCluster?: boolean;
   /** Whether the model has an intercept column (survreg) or not (coxph drops it) */
   keepIntercept?: boolean;
+  /** Whether a frailty() term is accepted (coxph) */
+  allowFrailty?: boolean;
 }
 
 /** A survival formula read into arrays (rows with a missing value dropped) */
@@ -204,6 +224,8 @@ export interface SurvFrame {
   strata?: { codes: number[]; names: string[] };
   /** Cluster label per row used */
   cluster?: string[];
+  /** The frailty() term: its call, label, and the level of each row used */
+  frailty?: { call: Call; label: string; levels: string[]; codes: number[] };
   /** The strata() terms crossed into one call (for new data) */
   strataCall?: Call;
   weights?: number[];
@@ -215,7 +237,7 @@ export interface SurvFrame {
   data: DataFrame;
 }
 
-const SYN = { time: "(time)", status: "(status)", start: "(start)", strata: "(strata)", cluster: "(cluster)", weights: "(weights)" };
+const SYN = { time: "(time)", status: "(status)", start: "(start)", strata: "(strata)", cluster: "(cluster)", weights: "(weights)", frailty: "(frailty)" };
 
 /** Reads `Surv(...) ~ rhs` on the data. */
 export function survFrame(formula: string, data: DataFrame, options: SurvFrameOptions = {}): SurvFrame {
@@ -226,7 +248,13 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   const columns = Object.keys(data);
   const n = Object.values(data)[0]?.length ?? 0;
   const rhs = expandDot(parsed.rhs, dotColumns(parsed, columns));
-  const { rest, strata, cluster } = splitSpecials(rhs);
+  const { rest, strata, cluster, frailty, inner } = splitSpecials(rhs);
+  // a strata() of an interaction whose expansion has it as a main term: removed from the model matrix (below) and
+  // a stratification, as R's (log 7.3)
+  const innerMain = rest === undefined ? [] : inner.filter((c) => termsOf({ response: undefined, rhs: rest }, columns, rest).termLabels.includes(c.label));
+  for (const c of innerMain) if (!strata.some((sc) => deparseExpr(sc) === c.label)) strata.push(c.call);
+  if (frailty.length > 0 && options.allowFrailty !== true) throw new SyntaxError("invalid formula: frailty() is only supported by coxph");
+  if (frailty.length > 1) throw new SyntaxError("invalid formula: only one frailty() term is supported");
   if (cluster.length > 1) throw new SyntaxError("invalid formula: only one cluster() term is allowed");
   if (cluster.length > 0 && options.allowCluster === false) throw new SyntaxError("invalid formula: cluster() is not allowed here");
   const survWarnings: string[] = [];
@@ -248,11 +276,25 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     const { levels, codes } = levelsOf(evalExpr(a[0]!.value, ctx));
     extra[SYN.cluster] = codes.map((c) => (c < 0 ? null : levels[c]!));
   }
+  let frailtyLevels: { levels: string[]; codes: number[] } | undefined;
+  if (frailty.length > 0) {
+    const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[] };
+    const a = frailty[0]!.call.args;
+    if (a.length < 1 || a[0]!.name !== undefined) throw new RangeError("frailty() needs the grouping variable as its first argument");
+    frailtyLevels = levelsOf(evalExpr(a[0]!.value, ctx));
+    extra[SYN.frailty] = frailtyLevels.codes.map((c) => (c < 0 ? null : String(c)));
+  }
   if (options.weights !== undefined) {
     const w = typeof options.weights === "string" ? data[options.weights] : options.weights;
     if (w === undefined) throw new RangeError(`object '${String(options.weights)}' not found`);
     if (w.length !== n) throw new RangeError("variable lengths differ (found for '(weights)')");
     extra[SYN.weights] = Array.from(w as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+  }
+  const innerLevels: Record<string, string[]> = {};
+  for (const c of inner) {
+    const v = strataValue(c.call, data, n);
+    extra[c.label] = v.codes.map((k) => (k < 0 ? null : v.levels[k]!));
+    innerLevels[c.label] = v.levels;
   }
   for (const k of Object.keys(extra)) if (Object.hasOwn(data, k)) throw new RangeError(`the data may not have a column named '${k}'`);
   const frameData: DataFrame = { ...data, ...extra };
@@ -262,6 +304,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   const d = design(mparsed, frameData, {
     extraVariables,
     dropUnusedLevels: true,
+    ...(inner.length === 0 ? {} : { levels: innerLevels }),
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.weights === undefined ? {} : { weights: SYN.weights }),
   });
@@ -278,9 +321,17 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     throw new TypeError(`${name} must be a vector`);
   };
   const intercept = d.terms.intercept;
-  const x = d.x.map((r) => (intercept ? r.slice(1) : r));
-  const colNames = intercept ? d.colNames.slice(1) : d.colNames.slice();
-  const assign = intercept ? d.assign.slice(1) : d.assign.slice();
+  let x = d.x.map((r) => (intercept ? r.slice(1) : r));
+  let colNames = intercept ? d.colNames.slice(1) : d.colNames.slice();
+  let assign = intercept ? d.assign.slice(1) : d.assign.slice();
+  // the main terms of strata() in interactions leave the model matrix (they stratify)
+  const dropTerms = new Set(innerMain.map((c) => d.terms.termLabels.indexOf(c.label) + 1).filter((k) => k > 0));
+  if (dropTerms.size > 0) {
+    const keepCols = assign.map((a, j) => (dropTerms.has(a) ? -1 : j)).filter((j) => j >= 0);
+    x = x.map((r) => keepCols.map((j) => r[j]!));
+    colNames = keepCols.map((j) => colNames[j]!);
+    assign = keepCols.map((j) => assign[j]!);
+  }
   const out: SurvFrame = {
     parsed,
     time: col(SYN.time),
@@ -306,6 +357,12 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     out.strata = { codes: codes.map((c) => re.get(c)!), names: used.map((c) => strataValue_!.levels[c]!) };
   }
   if (cluster.length > 0) out.cluster = labels(SYN.cluster);
+  if (frailtyLevels !== undefined) {
+    const codes = labels(SYN.frailty).map(Number);
+    const used = [...new Set(codes)].sort((a, b) => a - b);
+    const re = new Map(used.map((c, i) => [c, i]));
+    out.frailty = { call: frailty[0]!.call, label: frailty[0]!.label, levels: used.map((c) => frailtyLevels!.levels[c]!), codes: codes.map((c) => re.get(c)!) };
+  }
   if (d.frame.weights !== undefined) out.weights = d.frame.weights;
   return out;
 }

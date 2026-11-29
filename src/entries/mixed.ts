@@ -48,3 +48,10 @@ export {
   type ClmmOptions, type ClmmResult, type ClmmVarCorr, type ClmmRanef, type ClmmSummaryResult, type ClmmVcovResult,
   type ClmmPredictOptions, type ClmmPredictResult,
 } from "../models/clmm.js";
+
+// Cox models with random effects (1.26.0)
+export {
+  coxme, coxmePredict, coxmeAnova,
+  type CoxmeOptions, type CoxmeResult, type CoxmeVarCorr, type CoxmeRanef, type CoxmeTest, type CoxmeAnovaRow,
+  type CoxmeAnovaResult,
+} from "../models/coxme.js";

@@ -2134,3 +2134,44 @@ emmeans 2.0.4 と照合した挙動は [oracle/ordinal-behaviour.md](../../oracl
 - **emmeans**: latent・linear.predictor・cum.prob・exc.prob・prob・mean.class・scale の各モードは、clm で R と 1e−11 で
   一致します (尺度モデル、clmm、polr では R の当てはめの精度まで)。名義効果があるとき、latent の平均は名義の計画行列の
   グリッド平均を使います (wine のデータでの R の値。R は規則を文書にしていません)。
+
+## 生存時間解析の続き (1.26.0)
+
+`/mixed` の `coxme` とその関数、`coxph` の式の frailty 項・tt 項・層との交互作用、`/tests` の `survSplit`・`tmerge`・
+`tmergeCounts`、`/plot` の `survTableData`・`coxphForestData`、coxph・coxme の当てはめに対する emmeans
+([分析の手引き 4](guide/04-survival.md) を参照)。R 4.6.2 の coxme 2.2.22・survival・emmeans と照合した挙動は
+[oracle/survival126-behaviour.md](../../oracle/survival126-behaviour.md) と
+[experiments/survival126-log.md](../../experiments/survival126-log.md) にあります。
+
+- **coxme の分散は最適解まで求めます。** R の optim (BFGS、reltol 1e−5) は積分部分尤度の最大の手前で止まります
+  (分散が 4 桁目で動き、eortc で相対 3e−4)。rStats.js は約 1e−8 まで最大化します。分散を与えたとき (`vfixed`) の
+  IPL・罰則付き尤度・係数・ranef・vcov・df は R の内側の許容の範囲で一致します (R の Newton は PPL の相対変化 1e−8 で
+  止まるため 1e−13〜1e−7)。
+- **境界の分散は 0 です。** IPL を u = Λ⁻¹b で計算するので分散 0 (その項のないモデル) でも定義され、R の探索が小さな
+  正の値 (最大が 0 のデータで 4e−4) で止まるところを 0 にします。相関のあるブロックは相関 ±1 に達しえます。
+- **coxme の疎な近似は既定で R と同じです** (`sparse: [50, 0.02]`)。50 水準以上の最初のランダム項で、行の 2 % 以下の
+  水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は R の近似の値になります (rats の 100 腹: 分散
+  1.3174、厳密には 1.3530)。`sparse: false` で厳密な Laplace 近似です。1 つだけ違いが残ります: 疎な水準を持つ相関の
+  ある最初の項 (切片と傾き) の罰則付き df (R 60.0852、rStats.js 60.2998)。R の分散行列と罰則から R の中で同じトレースを
+  計算すると 60.2998 で全桁一致するので、この場合の R の df は R 自身の分散行列から出ていません (密な当てはめと疎な切片では
+  一致)。coxme のソースを外部で調べた結果も、疎な表現でのトレースの計算のバグと判断しています。rStats.js はトレースの値の
+  ままです (それに伴い R の罰則付きの p 値・AIC・BIC も違います)。IPL・vcov・係数は一致します。
+- **固定項が複数ある 1 つの coxme の anova** は、項を順に足したモデルを当てはめ直します (R は "need an object with
+  call component" で失敗)。predict に新しいデータはありません (R と同じ)。
+- **coxme のエラー**: 事象がない ("there are no events")、水準が 1 つのグループ (分散が識別できない)、罰則付き情報
+  行列が数値的に特異 (罰則が丸めに埋もれるほど大きな重み 1e200) はエラーです。単調な尤度 (完全分離) では係数が無限大
+  かもしれないという警告を出します。実装していないもの: `varlist`/coxmeMlist (血縁行列)、refine.n、t 分布の frailty。
+- **frailty 項**: df と aic の方法で R が返す `theta` は外側の反復の次の候補で、当てはめの値は履歴の最後の θ のもの
+  です。rStats.js は当てはめの θ を返し、厳密に解きます (df = 10 で df 10、R は 10.016)。当てはめの `coefficients` は
+  固定効果で、frailty の値は `frailty` にあります (R は疎でない当てはめでは `coef` に入れる)。疎でない gaussian frailty
+  の R の null の loglik は (q/2) log(2πθ) を引いた値で、尤度比検定に入ります。rStats.js の null の loglik は 0 での PL
+  です。frailty 項と tt 項、または頑健分散の組み合わせはエラーです。
+- **tt** は R と同じ計算 (全事象時点でデータを分割し、各区間の終点で共変量を変換) で 1e−15 まで一致します。線形予測子
+  は行の順、次に事象時点の順です (R の順は別)。NaN や ±Infinity を返す tt 関数はエラーです。
+- **survSplit**: 時間が欠測の行はそのまま残り episode は NaN です (R は 2)。切断点がないときは開始時刻の列を足した
+  データを返します (R は "number of columns of matrices must match" で失敗)。**tmerge** の計数は
+  `tmergeCounts(result)` です (R の属性 tcount)。
+- **Cox モデルの emmeans** は単位を分けた分散を使います (共変量 1e±300 でも平均と標準誤差は同じ。そこでは分散そのものは
+  倍精度の外)。水準が数に見える因子は、どのモデルでも対比のラベルに変数名を付けます (`ecog0 - ecog1`、R と同じ)。
+- coxme と frailty の当てはめの**標準誤差**は尺度を分けた分散から求めます (共変量 1e±300 でも正確。`vcov` そのものは
+  coxph と同じくそこで桁あふれ・アンダーフローします)。

@@ -154,6 +154,296 @@
     "en": "Covariance of the estimates of a cumulative link mixed model, the variance parameters (`ST1`, ...) in R's\nparameterisation included (those at the bound 0 left out).",
     "ja": "累積リンク混合モデルの推定値の共分散です。R のパラメータ化における分散パラメータ (`ST1` など) を含みます (境界 0 にあるものは除きます)。"
   },
+  "CoxmeAnovaResult#summary": {
+    "hash": "d9de67c5c272",
+    "en": "Result of {@link coxmeAnova}.",
+    "ja": "{@link coxmeAnova} の結果です。"
+  },
+  "CoxmeAnovaResult.formulas#summary": {
+    "hash": "a1b5aa1ee0ed",
+    "en": "For several fits, their formulas.",
+    "ja": "複数の当てはめの場合は、それぞれの式です。"
+  },
+  "CoxmeAnovaResult.rows#summary": {
+    "hash": "eff6c9242909",
+    "en": "The table's rows.",
+    "ja": "表の行です。"
+  },
+  "CoxmeAnovaRow#summary": {
+    "hash": "5591eaa3c6ca",
+    "en": "A row of {@link coxmeAnova}'s table.",
+    "ja": "{@link coxmeAnova} の表の 1 行です。"
+  },
+  "CoxmeAnovaRow.chisq#summary": {
+    "hash": "d71aafaed4cb",
+    "en": "2 × the change of loglik from the row before (NaN in the first row).",
+    "ja": "1 つ前の行からの対数尤度の変化の 2 倍です (1 行目は NaN です)。"
+  },
+  "CoxmeAnovaRow.df#summary": {
+    "hash": "3611eca1e53f",
+    "en": "The change of the degrees of freedom (NaN in the first row).",
+    "ja": "自由度の変化です (1 行目は NaN です)。"
+  },
+  "CoxmeAnovaRow.loglik#summary": {
+    "hash": "cb0c7b64c7d6",
+    "en": "The log partial likelihood: the integrated one of a coxme fit, the final one of a coxph fit.",
+    "ja": "対数部分尤度です。coxme の当てはめでは積分尤度、coxph の当てはめでは最終的な尤度です。"
+  },
+  "CoxmeAnovaRow.name#summary": {
+    "hash": "a6bf759add35",
+    "en": "The row's name (`\"NULL\"` and the terms for one fit, `\"1\"`, `\"2\"`, ... for several).",
+    "ja": "行の名前です (1 つの当てはめでは `\"NULL\"` と項、複数の当てはめでは `\"1\"`、`\"2\"`、... です)。"
+  },
+  "CoxmeAnovaRow.pValue#summary": {
+    "hash": "2cd24c2eeb5d",
+    "en": "Upper chi-squared tail (NaN in the first row).",
+    "ja": "カイ二乗分布の上側の裾の確率、すなわち p 値です (1 行目は NaN です)。"
+  },
+  "CoxmeOptions#summary": {
+    "hash": "ccc5a4702aa9",
+    "en": "Options of {@link coxme}.",
+    "ja": "{@link coxme} のオプションです。"
+  },
+  "CoxmeOptions.contrasts#summary": {
+    "hash": "0acc35385e8d",
+    "en": "A contrast per factor of the fixed part (default `\"contr.treatment\"`).",
+    "ja": "固定部分の因子ごとの対比です (既定は `\"contr.treatment\"`)。"
+  },
+  "CoxmeOptions.control#summary": {
+    "hash": "cbcfbc684d82",
+    "en": "Control of the inner Newton-Raphson iterations.",
+    "ja": "内側の Newton-Raphson 法の反復の制御です。"
+  },
+  "CoxmeOptions.control.iterMax#summary": {
+    "hash": "5f17da839027",
+    "en": "Maximum number of inner iterations per variance (default 100).",
+    "ja": "分散ごとの内側の反復の最大回数です (既定は 100)。"
+  },
+  "CoxmeOptions.sparse#summary": {
+    "hash": "9c418ae7a456",
+    "en": "coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact\nLaplace approximation.",
+    "ja": "coxme の疎近似 `[minLevels, maxShare]` (既定は `[50, 0.02]` で、R と同じです) です。`false` の場合は、厳密な\nLaplace 近似です。"
+  },
+  "CoxmeOptions.ties#summary": {
+    "hash": "25f97be6bf2d",
+    "en": "Handling of tied event times. Default `\"efron\"`.",
+    "ja": "同じ時刻に起きたイベントの扱いです。既定は `\"efron\"` です。"
+  },
+  "CoxmeOptions.vfixed#summary": {
+    "hash": "7b83dc22b676",
+    "en": "Fixed variances, one entry per random term in the order of `varCorr` (`null` to estimate a term): a number for a\nterm with one variance, or for a correlated term the variances followed by the correlations (by column of the\nlower triangle), as R's `vfixed = list(...)`.",
+    "ja": "固定する分散です。`varCorr` の順に、変量効果の項ごとに 1 つずつ指定します (推定する項は `null`)。1 つの分散の項では数値を、\n相関のある項では分散に続けて相関を (下三角の列ごとに) 指定します。R の `vfixed = list(...)` と同じです。"
+  },
+  "CoxmeOptions.vinit#summary": {
+    "hash": "5e71a06ebbf8",
+    "en": "Starting variances, in the same form as `vfixed` (default: the best of a grid of R's `varinit`).",
+    "ja": "初期の分散です。`vfixed` と同じ形です (既定は、R の `varinit` の格子のうち最も良いもの)。"
+  },
+  "CoxmeOptions.weights#summary": {
+    "hash": "3536ec3f2514",
+    "en": "Case weights: an array parallel to the rows of `data`, or the name of a column.",
+    "ja": "観測値の重みです: `data` の行と並ぶ配列、または列の名前です。"
+  },
+  "CoxmeRanef#summary": {
+    "hash": "6e73d2b17a61",
+    "en": "A random term's coefficients (R's `ranef(fit)[[term]]`).",
+    "ja": "変量効果の項の係数です (R の `ranef(fit)[[term]]` に当たります)。"
+  },
+  "CoxmeRanef.group#summary": {
+    "hash": "3a30cbd73b47",
+    "en": "The term's name, as in {@link CoxmeVarCorr}.",
+    "ja": "項の名前です ({@link CoxmeVarCorr} と同じです)。"
+  },
+  "CoxmeRanef.levels#summary": {
+    "hash": "a822081a9c5e",
+    "en": "The levels in R's order (for a sparse grouping the sparse levels first), or the shrunken columns.",
+    "ja": "水準です。R と同じ順序です (疎なグループ化では、疎な水準を先にします)。または、縮小後の列です。"
+  },
+  "CoxmeRanef.values#summary": {
+    "hash": "797b444bce19",
+    "en": "The coefficients: one row per level, one column per variable.",
+    "ja": "係数です。水準ごとに 1 行、変数ごとに 1 列です。"
+  },
+  "CoxmeRanef.variables#summary": {
+    "hash": "317ae26e9bc8",
+    "en": "The variables (columns of `values`).",
+    "ja": "変数です (`values` の列です)。"
+  },
+  "CoxmeResult#summary": {
+    "hash": "b72ee7c75f74",
+    "en": "Result of {@link coxme}.",
+    "ja": "{@link coxme} の結果です。"
+  },
+  "CoxmeResult.coefNames#summary": {
+    "hash": "52a85f22c68a",
+    "en": "Their names.",
+    "ja": "係数の名前です。"
+  },
+  "CoxmeResult.coefficients#summary": {
+    "hash": "2efef4de5afc",
+    "en": "The fixed coefficients (R's `fixef`).",
+    "ja": "固定効果の係数です (R の `fixef` に当たります)。"
+  },
+  "CoxmeResult.converged#summary": {
+    "hash": "038c13ae6a0d",
+    "en": "Whether the outer maximisation converged.",
+    "ja": "外側の最大化が収束したかどうかです。"
+  },
+  "CoxmeResult.df#summary": {
+    "hash": "d624688c454a",
+    "en": "Degrees of freedom of the integrated and of the penalized likelihood (R's `df`).",
+    "ja": "積分尤度と罰則付き尤度の自由度です (R の `df`)。"
+  },
+  "CoxmeResult.formula#summary": {
+    "hash": "b0def051d655",
+    "en": "The formula.",
+    "ja": "式です。"
+  },
+  "CoxmeResult.integrated#summary": {
+    "hash": "bca4ea53983c",
+    "en": "The tests of the printout: the integrated and the penalized likelihood ratio.",
+    "ja": "出力に表示される検定です: 積分尤度比と、罰則付きの尤度比です。"
+  },
+  "CoxmeResult.linearPredictors#summary": {
+    "hash": "41007a3164a9",
+    "en": "The linear predictors Xβ + Zb (not centred, as R's), one per row used, in input order.",
+    "ja": "線形予測子 Xβ + Zb です (R と同じく中心化しません)。使った行ごとに 1 つで、入力の順序です。"
+  },
+  "CoxmeResult.loglik#summary": {
+    "hash": "440b22ae91f8",
+    "en": "The log partial likelihoods: null (β = 0, b = 0), integrated (IPL), penalized (PPL) (R's `loglik`).",
+    "ja": "対数部分尤度です。帰無 (β = 0、b = 0)、統合 (IPL)、罰則付き (PPL) の順です (R の `loglik`)。"
+  },
+  "CoxmeResult.loglikFitted#summary": {
+    "hash": "6b962ce1f677",
+    "en": "The log partial likelihood at the solution, unpenalized (the printout's \"Fitted\").",
+    "ja": "解における、罰則のない対数部分尤度です (出力の \"Fitted\")。"
+  },
+  "CoxmeResult.means#summary": {
+    "hash": "73d3abafc5a1",
+    "en": "The means of the fixed covariates.",
+    "ja": "固定の共変量の平均です。"
+  },
+  "CoxmeResult.n#summary": {
+    "hash": "802a817520d6",
+    "en": "Number of observations used.",
+    "ja": "使った観測値の数です。"
+  },
+  "CoxmeResult.nevent#summary": {
+    "hash": "3b5c7530143e",
+    "en": "Number of events.",
+    "ja": "イベントの数です。"
+  },
+  "CoxmeResult.pValue#summary": {
+    "hash": "1a1a1d37b906",
+    "en": "Two-sided p-values.",
+    "ja": "両側の p 値です。"
+  },
+  "CoxmeResult.penalized#summary": {
+    "hash": "22fe0e528eef",
+    "en": "See `integrated`.",
+    "ja": "`integrated` を参照してください。"
+  },
+  "CoxmeResult.ranef#summary": {
+    "hash": "bc6d4226d439",
+    "en": "The random coefficients, one entry per term (R's `ranef`).",
+    "ja": "変量効果の係数です。項ごとに 1 つのエントリです (R の `ranef`)。"
+  },
+  "CoxmeResult.rows#summary": {
+    "hash": "a4601f570295",
+    "en": "0-based rows of the data used.",
+    "ja": "使ったデータの行です (0 から数えます)。"
+  },
+  "CoxmeResult.se#summary": {
+    "hash": "185dd267d492",
+    "en": "Standard errors of the fixed coefficients.",
+    "ja": "固定係数の標準誤差です。"
+  },
+  "CoxmeResult.varCorr#summary": {
+    "hash": "1cba1cb6e013",
+    "en": "The variances of the random effects, one entry per term (R's `VarCorr`).",
+    "ja": "変量効果の分散です。項ごとに 1 つのエントリです (R の `VarCorr`)。"
+  },
+  "CoxmeResult.variance#summary": {
+    "hash": "16b1725e3156",
+    "en": "The full variance matrix of (b, β), random coefficients first in the order of `ranef` (R's `variance`).",
+    "ja": "(b, β) の分散行列全体です。変量係数が先で、`ranef` の順です (R の `variance`)。"
+  },
+  "CoxmeResult.vcov#summary": {
+    "hash": "1e055cd224aa",
+    "en": "The variance matrix of the fixed coefficients (R's `vcov`).",
+    "ja": "固定係数の分散行列です (R の `vcov`)。"
+  },
+  "CoxmeResult.warnings#summary": {
+    "hash": "68a75becbd8c",
+    "en": "Warnings.",
+    "ja": "警告です。"
+  },
+  "CoxmeResult.z#summary": {
+    "hash": "cb055788100a",
+    "en": "Wald z statistics.",
+    "ja": "Wald の z 統計量です。"
+  },
+  "CoxmeTest#summary": {
+    "hash": "722ac98ddf32",
+    "en": "A likelihood-ratio test of the printout of a coxme fit.",
+    "ja": "coxme の当てはめの出力に表示される尤度比検定です。"
+  },
+  "CoxmeTest.aic#summary": {
+    "hash": "bcd2936fa02a",
+    "en": "chisq − 2 df.",
+    "ja": "chisq − 2 df です。"
+  },
+  "CoxmeTest.bic#summary": {
+    "hash": "094b8c3cd468",
+    "en": "chisq − log(events) df.",
+    "ja": "chisq − log(events) df です。"
+  },
+  "CoxmeTest.chisq#summary": {
+    "hash": "1aac5ff474f5",
+    "en": "2 (loglik − null loglik).",
+    "ja": "2 (loglik − 帰無の loglik) です。"
+  },
+  "CoxmeTest.df#summary": {
+    "hash": "16694fec65bc",
+    "en": "Degrees of freedom.",
+    "ja": "自由度です。"
+  },
+  "CoxmeTest.pValue#summary": {
+    "hash": "bd19d2ee648e",
+    "en": "Upper chi-squared tail.",
+    "ja": "カイ二乗分布の上側の裾の確率です。"
+  },
+  "CoxmeVarCorr#summary": {
+    "hash": "c88388a2dcf6",
+    "en": "A random effect's variances and correlations (R's `VarCorr(fit)[[term]]`).",
+    "ja": "変量効果の分散と相関です (R の `VarCorr(fit)[[term]]` に当たります)。"
+  },
+  "CoxmeVarCorr.correlation#summary": {
+    "hash": "f9a0c842147f",
+    "en": "The correlation matrix (identity for one variable).",
+    "ja": "相関行列です (変数が 1 つの場合は単位行列です)。"
+  },
+  "CoxmeVarCorr.group#summary": {
+    "hash": "836c0889d125",
+    "en": "The term's name (the grouping, such as `\"inst\"`, `\"center/trt\"`, `\"1\"` for a shrinkage term; repeated names get `.1`, `.2`).",
+    "ja": "項の名前です (グループ化の名前です。`\"inst\"`、`\"center/trt\"`、縮小の項では `\"1\"` です。同じ名前が重なる場合は `.1`、`.2` が付きます)。"
+  },
+  "CoxmeVarCorr.stdDev#summary": {
+    "hash": "42db8f2e05c9",
+    "en": "The standard deviations.",
+    "ja": "標準偏差です。"
+  },
+  "CoxmeVarCorr.variables#summary": {
+    "hash": "d94decd007ef",
+    "en": "The variables (`\"Intercept\"`, `\"(Intercept)\"` for nested terms, slopes by name, `\"(Shrinkage)\"`).",
+    "ja": "変数です (`\"Intercept\"`、入れ子の項では `\"(Intercept)\"`、傾きは名前、縮小の項では `\"(Shrinkage)\"` です)。"
+  },
+  "CoxmeVarCorr.variance#summary": {
+    "hash": "0afa1c766ed8",
+    "en": "The variances.",
+    "ja": "分散です。"
+  },
   "GlmerAnovaOptions#summary": {
     "hash": "42ac8150b657",
     "en": "Options of {@link glmerAnova} for one fit: there is none (R's `anova()` of one fit has none); any key is a\nRangeError. For several fits the options are {@link LmerCompareOptions}.",
@@ -1858,6 +2148,66 @@
     "hash": "6bc90975c5fb",
     "en": "Confidence intervals for a linear mixed-model fit. Equivalent to `lme4::confint.merMod()` in R.",
     "ja": "線形混合モデルの当てはめの信頼区間です。R の `lme4::confint.merMod()` と同等です。"
+  },
+  "coxme#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxme#@param data": {
+    "hash": "804617eb5ffd",
+    "en": "The data frame: an object of columns.",
+    "ja": "データフレームです (列のオブジェクト)。"
+  },
+  "coxme#@param formula": {
+    "hash": "e80e7b2685a9",
+    "en": "A formula such as `\"Surv(time, status) ~ x + (1 | g)\"`: the fixed part as for {@link coxph}\n(strata() included), random terms `(1 | g)` (an intercept per level), `(1 + x | g)` (a correlated intercept and\nslope), `(x | g)` (a slope only: no intercept is implied, as coxme), `(1 | a/b)` (nested: the terms `a/b` and\n`a`), several terms (crossed) and `(x + z | 1)` (shrinkage of covariates, one variance).",
+    "ja": "`\"Surv(time, status) ~ x + (1 | g)\"` のような式です。固定部分は {@link coxph} と同じです\n(strata() を含みます)。変量効果の項は、`(1 | g)` (水準ごとの切片)、`(1 + x | g)` (相関のある切片と傾き)、\n`(x | g)` (傾きだけです。coxme と同じく、切片は暗黙には含まれません)、`(1 | a/b)` (入れ子: 項 `a/b` と `a`)、\n複数の項 (交差)、`(x + z | 1)` (共変量の縮小。分散は 1 つ) です。"
+  },
+  "coxme#@param options": {
+    "hash": "6e21e66bf5f6",
+    "en": "See {@link CoxmeOptions}.",
+    "ja": "{@link CoxmeOptions} を参照してください。"
+  },
+  "coxme#summary": {
+    "hash": "542711fa347b",
+    "en": "Fit a Cox model with Gaussian random effects. Equivalent to R's `coxme::coxme()`.",
+    "ja": "ガウス分布の変量効果を持つ Cox モデルを当てはめます。R の `coxme::coxme()` と同等です。"
+  },
+  "coxmeAnova#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxmeAnova#@param fits": {
+    "hash": "6f00a5bc5345",
+    "en": "One coxme fit, or several fits.",
+    "ja": "coxme の当てはめ 1 つ、または複数の当てはめです。"
+  },
+  "coxmeAnova#summary": {
+    "hash": "705ecc676a07",
+    "en": "Analysis of deviance of coxme fits. Equivalent to R's `coxme::anova.coxme()`. One fit: a sequential table, the null log partial likelihood\n(no covariates, no random effects) and then the integrated likelihood as each fixed term is added in turn (each\nmodel refitted with the random terms; R refits through the fit's call, which fails for more than one term, log\n3.7), Df the number of the term's coefficients. Several fits (coxme or {@link coxph} formula fits, from the\nsmallest): their log likelihoods (integrated for coxme) and the likelihood-ratio tests of each against the one\nbefore, Df the change of the degrees of freedom (the integrated df of a coxme fit, the number of coefficients of a\ncoxph fit).",
+    "ja": "coxme の当てはめの逸脱度分析です。R の `coxme::anova.coxme()` と同等です。当てはめが 1 つの場合は逐次の表です。帰無の対数部分尤度 (共変量も変量効果もない場合) があり、その後、固定項を 1 つずつ加えるたびに積分尤度が続きます (それぞれのモデルは変量効果の項とともに当てはめ直します。R は当てはめの call を通して当てはめ直すため、項が 2 つ以上では失敗します。記録の 3.7)。Df は項の係数の数です。複数の当てはめの場合 (coxme または式を取る {@link coxph} の当てはめを、小さいものから順に) は、それぞれの対数尤度 (coxme の場合は積分尤度) と、各当てはめを 1 つ前と比べる尤度比検定です。Df は自由度の変化です (coxme の当てはめでは積分尤度の自由度、coxph の当てはめでは係数の数です)。"
+  },
+  "coxmePredict#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxmePredict#@param fit": {
+    "hash": "f45315879b39",
+    "en": "A {@link coxme} fit.",
+    "ja": "{@link coxme} の当てはめです。"
+  },
+  "coxmePredict#@param type": {
+    "hash": "6c0d37aede62",
+    "en": "`\"lp\"` (default) or `\"risk\"`.",
+    "ja": "`\"lp\"` (既定) または `\"risk\"` です。"
+  },
+  "coxmePredict#summary": {
+    "hash": "e7ac073bb84c",
+    "en": "Predictions of a coxme fit: the linear predictors Xβ + Zb of the rows used (`\"lp\"`, not centred, as R's) or their\nexponentials (`\"risk\"`). R does not support new data, nor does this. Equivalent to R's `coxme::predict.coxme()`.",
+    "ja": "coxme の当てはめの予測です: 使った行の線形予測子 Xβ + Zb (`\"lp\"`、R と同じく中心化しません)、またはその指数 (`\"risk\"`) です。R は新しいデータを扱わず、この関数も同様です。R の `coxme::predict.coxme()` と同等です。"
   },
   "glmer#@example": {
     "hash": "f2167be5edf2",

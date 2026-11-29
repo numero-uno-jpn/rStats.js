@@ -935,3 +935,10 @@
 | scale effects, scale model | 尺度効果、尺度モデル | 1.25.0。潜在変数の広がりの効果 |
 | latent variable | 潜在変数 | 1.25.0 |
 | observed information | 観測情報 | 1.25.0 |
+| frailty, frailty term | フレイルティ、フレイルティ項 | 1.26.0。群ごとの変量効果 (coxph の frailty()) |
+| integrated partial likelihood (IPL) | 積分部分尤度 | 1.26.0。変量効果について積分した部分尤度 (coxme) |
+| penalized partial likelihood (PPL) | 罰則付き部分尤度 | 1.26.0 |
+| shrinkage (term) | 縮小 (の項) | 1.26.0。coxme の (x \| 1) |
+| time-transform function | 時間変換関数 | 1.26.0。coxph の tt |
+| sparse approximation | 疎近似 | 1.26.0。coxme・frailty の情報行列の近似 |
+| match type (tmerge) | マッチの種類 | 1.26.0 |

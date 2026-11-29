@@ -7,6 +7,38 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.26.0 - 2026-11-29
+
+### Added
+
+- **Cox models with random effects** (coxme's `coxme`, in `/mixed`): random intercepts `(1 | g)`, correlated
+  intercepts and slopes `(1 + x | g)`, slopes alone, nested `(1 | a/b)` and crossed terms, shrinkage terms `(x | 1)`,
+  strata, case weights, Efron's and Breslow's ties and counting-process data; the integrated partial likelihood by the
+  Laplace approximation, maximised over the variances (or at given ones, `vfixed`), with R's sparse approximation by
+  default (`sparse: [50, 0.02]`, or `false` for the exact one); fixef, ranef, VarCorr, vcov, the integrated and
+  penalized tests of the printout, `coxmePredict` (lp, risk) and `coxmeAnova` (likelihood-ratio tests of coxph and coxme
+  fits, and the sequential table of one fit).
+- **Frailty terms** in `coxph`'s formula: `frailty(g)`, `frailty.gamma`, `frailty.gaussian` with theta, df, method
+  (gamma: em, aic, df, fixed; gaussian: reml, aic, df, fixed) and sparse; the gamma frailty's I-likelihood, the
+  terms' degrees of freedom, `var2` and the frailty's Wald test (in the fit's `frailty`).
+- **Time-transformed covariates**: `tt()` terms with the option `tt` (one function, or one per term), as R's split at
+  every event time. **strata() in interactions**: `(age + ph.karno) * strata(sex)` gives the coefficients
+  `age:strata(sex)sex=2` and stratifies.
+- **Counting-process data** (in `/tests`): `survSplit` (the cuts, the episode, id, zero, `Surv(start, stop, event)`) and
+  `tmerge` (tdc, cumtdc, event, cumevent, init, delay, na.rm, tdcstart, the names of the id and time columns) with
+  `tmergeCounts` (R's tcount).
+- **Plot data** (in `/plot`): `survTableData` (survminer's risk table, the events and censored by interval and in
+  running totals, from summary.survfit's values) and `coxphForestData` (ggforest's hazard ratios with reference rows
+  and counts).
+- **emmeans for Cox fits**: coxph and coxme fits on the log hazard-ratio scale, hazard ratios with
+  `type: "response"`.
+- The analysis guide's chapter 4, survival continued (English and Japanese, checked against R by the tests).
+
+### Changed
+
+- emmeans labels the levels of a factor that read as numbers with the factor's name in contrasts (`ecog0 - ecog1`), as
+  R, for every model (before only for numeric variables).
+
 ## 1.25.0 - 2026-11-29
 
 ### Added

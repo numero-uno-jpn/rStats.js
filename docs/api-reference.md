@@ -25,6 +25,8 @@ The functions are grouped by subject in the menu.
   adjusted means, contrasts and their adjustments, the response scale of logistic models and mixed models.
 - [Analysis guide 3: ordinal responses](https://numero-uno-jpn.github.io/rStats.js/docs/guide/03-ordinal-responses.html):
   the proportional odds model, its assumption, the probabilities of the categories and random effects of judges.
+- [Analysis guide 4: survival, continued](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html):
+  the risk table, hazard ratios, effects that change over time, clustered survival data (frailty, coxme) and tmerge.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
@@ -418,6 +420,31 @@ same for covariates of 1e±300 and large common values. emmeans takes clm, clmm 
 `"linear.predictor"`, `"cum.prob"`, `"exc.prob"`, `"prob"`, `"mean.class"`, `"scale"`) and `rescale`, and
 `ordinalProbData` in `/plot` gives the probability curves. See the
 [analysis guide 3](https://numero-uno-jpn.github.io/rStats.js/docs/guide/03-ordinal-responses.html).
+
+## Survival, continued
+
+Cox models with random effects, R's coxme `coxme`, are in `/mixed`; frailty and tt terms are in `coxph`'s formula, and
+`survSplit`, `tmerge` in `/tests`:
+
+```ts
+import { coxph, survfit, survSplit, tmerge, tmergeCounts } from "@numero-uno-jpn/rstats/tests";
+import { coxme, coxmeAnova, coxmePredict } from "@numero-uno-jpn/rstats/mixed";
+import { survTableData, coxphForestData } from "@numero-uno-jpn/rstats/plot";
+
+const fit = coxme("Surv(time, status) ~ rx + (1 | litter)", rats);   // the IPL maximised over the variance
+fit.varCorr; fit.ranef; fit.vcov; fit.integrated;                    // VarCorr, ranef, vcov, the printout's tests
+coxme("Surv(y, uncens) ~ trt + (1 | center/trt)", eortc);            // nested; (1 + x | g) correlated slopes
+coxmeAnova(coxph("Surv(time, status) ~ rx", rats), fit);             // likelihood ratio, as anova(coxph, coxme)
+coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // the gamma frailty (em): theta, df, I-likelihood
+coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
+survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
+survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // the risk table
+```
+
+coxme's variances are found to the optimum (R's optim stops earlier), a variance at the boundary is 0, and R's sparse
+approximation for groupings of 50 levels or more is the default (`sparse: false` for the exact one). emmeans takes
+coxph and coxme fits (log hazard ratios; hazard ratios with `type: "response"`). See the
+[analysis guide 4](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html).
 
 ## Estimated marginal means
 
