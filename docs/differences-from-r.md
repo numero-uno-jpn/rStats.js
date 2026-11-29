@@ -2393,3 +2393,44 @@ survival and emmeans on R 4.6.2, is in [oracle/survival126-behaviour.md](../orac
   in contrasts (`ecog0 - ecog1`), as R, for every model.
 - **Standard errors** of coxme and frailty fits come from the scaled variance (covariates of 1e±300: exact standard
   errors; `vcov` itself underflows or overflows there, as coxph's).
+
+## Meta-analysis, continued (1.27.0)
+
+`rmaMh`, `rmaPeto`, `rmaGlmm`, `rmaMv` with `profileRmaMv`, `confintRmaMv`, `predictRmaMv`, `robustRma` and `vcalc`,
+`ranktest` in `/tests`, `emmprep` in `/emmeans`, `labbePlotData`, `baujatPlotData` and forestPlotData's metafor fits
+in `/plot` (see the [analysis guide 5](guide/05-meta-analysis.md)); the behaviour, checked against metafor 5.2.1, meta
+8.5.0, lme4 and BiasedUrn on R 4.6.2, is in [oracle/meta127-behaviour.md](../oracle/meta127-behaviour.md) and
+[experiments/meta127-log.md](../experiments/meta127-log.md).
+
+- **rma.mv and rma.glmm are maximised to the optimum.** metafor's nlminb (rma.mv) and glmer's and nlminb's searches
+  (rma.glmm) stop near it: the components and coefficients differ from R's by up to 1e−5 relative (rma.glmm UM.RS's
+  standard errors by up to 4e−3, glmer's Hessian at its stopping point); the log-likelihood is never below R's. At
+  fixed components rma.mv's ML and REML log-likelihoods, coefficients and standard errors agree with R's to all
+  digits. A correlation at its bound is exactly ±1 (R: 0.99999999999); a component at 0 is exactly 0.
+- **rma.mv at extreme scales**: estimates near 1e−150 with variances near 1e−300 are fitted at unit scale (powers of
+  two) and mapped back, giving the same fit scaled; R gives σ² = 0 and a wrong log-likelihood there.
+- **rma.glmm's CM.EL heterogeneity Wald test is the exact one**: the Wald statistic of the tables' conditional maximum
+  likelihood estimates with their exact variances (163.089 for dat.bcg, which R itself computes from BiasedUrn's
+  moments); R's QE.Wld (268.59 with its default optimizer, 160.17 with bobyqa) comes from its numerical fit of the
+  saturated model. A table whose first cell is at the end of its range (estimate ±∞) contributes 0.
+- **rma.glmm UM.RS with `cor: true`** counts the correlation of the random effects among the parameters of AIC, BIC
+  and AICc (R does not: its AIC is 2 lower).
+- **rma.glmm's fit statistics are R's**: for the glmer fits of UM.FS, CM.AL, CM.EL (IRR), PLO and IRLN metafor reports
+  the log-likelihood of the data at the conditional modes of the random effects (the saturated log-likelihood less
+  half of glmer's deviance), for UM.RS lme4's logLik (with nAGQ > 1 without the saturated model's constant). They are
+  not the marginal log-likelihoods that the fits maximise; rStats.js reports R's for compatibility.
+- **rma.glmm with `drop00: false`**: the tables with no events (or only events) in both groups are left out of the
+  fits of UM.FS, CM.EL and CM.AL (their study effects are at ±∞ and contribute nothing) and counted in k, the degrees of
+  freedom and UM.FS's parameters as R does.
+- **confintRmaMv's limits are the roots** of the profile likelihood at the cut; R's root search is looser (1e−4
+  relative; dat.berkey1998's small lower limit of τ²₂ 5.47e−5 against R's 9.6e−5). profileRmaMv's default range is R's
+  ([est/4, max(4 est, 0.1)] for a variance; the 0.1 does not follow the data's scale, so for small variances give
+  `xlim`).
+- **ranktest** gives cor.test's exact p-value whenever there are no ties, also for 50 or more estimates (as R).
+- **meta's heterogeneity intervals** (tau2, tau, H, I2) use `levelHetstat` (0.95 by default) as R's level.hetstat, not
+  `level` (which sets only the study intervals; 1.20.0 to 1.26.0 used `level`).
+- **rma with a formula in `mods`** takes the intercept from the formula (`"~ x - 1"` has none, as metafor; before
+  1.27.0 an intercept was added).
+- Not offered: rma.mv's known correlation matrices (`R`, `Rscale`), the spatial, CAR and GEN structures, `sparse`,
+  `cvvc`; robust's clubSandwich (CR2); vcalc's `time2` with groups and `rvars`; rma.glmm's experimental measures (RR,
+  RD, PLN, PR) and the other fitting packages; rma.mh's and rma.peto's leave1out and cumul; the plots themselves.

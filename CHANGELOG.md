@@ -7,6 +7,39 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.27.0 - 2026-11-29
+
+### Added
+
+- **Mantel-Haenszel and Peto meta-analysis** (metafor's `rma.mh`, `rma.peto`, in `/tests`): `rmaMh` for odds ratios,
+  risk ratios and risk differences of 2x2 tables and incidence rate ratios and differences of person-time data (the
+  variances of Robins-Breslow-Greenland, Greenland-Robins and Sato-Greenland-Robins), the Cochran-Mantel-Haenszel test,
+  Tarone's test and the Breslow-Day statistic, Cochran's Q, I², H² and the fit statistics; `rmaPeto`; the continuity
+  corrections `add`, `to`, `drop00` with one or two values (the study estimates, then the method).
+- **Generalized linear mixed models for meta-analysis** (`rma.glmm`): `rmaGlmm` with the models UM.FS, UM.RS (`cor`),
+  CM.AL and CM.EL (the exact noncentral hypergeometric likelihood integrated over the random effect) for odds ratios,
+  and incidence rate ratios, logit proportions (PLO) and log incidence rates (IRLN); EE and ML, `coding`, `nAGQ`,
+  moderators, the Wald and likelihood-ratio tests of heterogeneity against the saturated model.
+- **Multilevel and multivariate meta-analysis** (`rma.mv`): `rmaMv` with `~ 1 | id` and nested `~ 1 | a/b` terms and up
+  to two `~ inner | outer` terms of the structures CS, HCS, UN, ID, DIAG, AR and HAR, a sampling covariance matrix V,
+  ML and REML maximised to the optimum, fixed sigma2, tau2, rho, gamma2 and phi, moderators, test t with `dfs`
+  residual or contain, btt; `profileRmaMv`, `confintRmaMv` (profile-likelihood intervals of the components),
+  `predictRmaMv`, `robustRma` (cluster-robust tests for rma and rmaMv fits, CR1 and CR0) and `vcalc` (the V matrix of
+  dependent estimates).
+- `ranktest` (Begg and Mazumdar's rank correlation test), `emmprep` (rma, rmaMv and rmaGlmm fits with a formula of
+  moderators for emmeans, in `/emmeans`), and escalc's measures PETO, IRR, IRD, PLO and IRLN.
+- **Plot data** (in `/plot`): `labbePlotData` (L'Abbé plots), `baujatPlotData` (Baujat plots of rmaMh, rmaPeto and rma
+  fits), and `forestPlotData` for rmaMh, rmaPeto, rmaMv and rmaGlmm fits (with metafor's weights).
+- The analysis guide's chapter 5, meta-analysis (English and Japanese, checked against R by the tests).
+- meta's functions take `levelHetstat` (meta's level.hetstat).
+
+### Fixed
+
+- **Breaking:** meta's intervals of the heterogeneity statistics (tau2, tau, H, I2: `metagen` and the functions built
+  on it, `metapropGlmm`) use `levelHetstat` (0.95 by default) as R, not `level` (which sets only the study intervals).
+- **Breaking:** `rma` with a formula in `mods` takes the intercept from the formula as metafor (`"~ x - 1"` has none;
+  before, an intercept was added).
+
 ## 1.26.0 - 2026-11-29
 
 ### Added

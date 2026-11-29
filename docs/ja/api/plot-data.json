@@ -144,6 +144,21 @@
     "en": "The centre of the region: `\"common\"` (default, as meta's funnel), `\"random\"`, or a number.",
     "ja": "領域の中心です: `\"common\"` (既定。meta の funnel と同じ)、`\"random\"`、または数値です。"
   },
+  "LabbePlotDataOptions#summary": {
+    "hash": "281adf424a52",
+    "en": "Options for {@link labbePlotData}.",
+    "ja": "{@link labbePlotData} のオプションです。"
+  },
+  "LabbePlotDataOptions.flip#summary": {
+    "hash": "d23310c90f92",
+    "en": "Put group 1 on the x axis and group 2 on the y axis (default false: group 2, the control, on the x axis).",
+    "ja": "群 1 を x 軸、群 2 を y 軸にします (既定 false: 対照の群 2 を x 軸に置きます)。"
+  },
+  "LabbePlotDataOptions.plim#summary": {
+    "hash": "cbbc07e7dabf",
+    "en": "The smallest and the largest point size (default [0.5, 3.5], as metafor's plim).",
+    "ja": "点の大きさの最小値と最大値です (既定 [0.5, 3.5]。metafor の plim と同じです)。"
+  },
   "LmDiagnosticsDataOptions#summary": {
     "hash": "e0c97db3a392",
     "en": "Options for {@link lmDiagnosticsData}.",
@@ -303,6 +318,11 @@
     "hash": "c3da0dd2d8b6",
     "en": "Plot data for an autocorrelation plot from {@link acf} (or {@link pacf}, {@link ccf}): the bars and the band\n+- qnorm((1 + ci) / 2) / sqrt(n.used) of R's `plot.acf` (white noise).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `bars` (`lag`, `acf`); `band` (`lag`, `lower`, `upper`, over the lags). `meta.clim` is the band's half-width.",
     "ja": "{@link acf} (または {@link pacf}、{@link ccf}) から自己相関プロットを描くためのデータです: 棒と、R の `plot.acf` における +- qnorm((1 + ci) / 2) / sqrt(n.used) の帯 (ホワイトノイズ) です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `bars` (`lag`、`acf`)、`band` (`lag`、`lower`、`upper`。ラグ全体にわたります)。`meta.clim` は帯の半幅です。"
+  },
+  "baujatPlotData#summary": {
+    "hash": "17b92a0254a8",
+    "en": "Plot data for a Baujat plot of an {@link rmaMh}, {@link rmaPeto} or {@link rma} fit: each study's contribution to Q,\n(y_i - estimate)^2 / v_i, against its influence on the pooled estimate, (estimate - estimate without it)^2 /\nvar(estimate without it). For rma (Viechtbauer 2021): the squared Pearson residual (y_i - fitted_i)^2 / (v_i +\ntau^2) against (fitted_i - fitted_i without the study)^2 / its variance in the fit without the study (tau^2\nestimated again). The values `metafor::baujat()` returns (x, y, ids, slab).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `id`, `label`).",
+    "ja": "{@link rmaMh}、{@link rmaPeto}、または {@link rma} の当てはめの Baujat プロットの描画用のデータです。各研究の Q への寄与 (y_i - 推定値)^2 / v_i を、統合推定値への影響 ((推定値 - その研究を除いた推定値)^2 / その研究を除いた推定値の分散) に対してとります。rma の場合 (Viechtbauer 2021) は、Pearson 残差の二乗 (y_i - fitted_i)^2 / (v_i + tau^2) を、その研究を除いた当てはめでの (fitted_i - その研究を除いた fitted_i)^2 / その分散 (tau^2 は改めて推定) に対してとります。`metafor::baujat()` が返す値 (x、y、ids、slab) です。R の関数ではありません。R の図はこれらの値を返さずに描きます。レイヤー: `studies` (`x`、`y`、`id`、`label`)。"
   },
   "biplotData#@example": {
     "hash": "f2167be5edf2",
@@ -473,6 +493,16 @@
     "hash": "6c231b6378f5",
     "en": "Plot data for a histogram: the bars of {@link hist} (from a sample, with hist's options, or from its result).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.",
     "ja": "ヒストグラムのデータです: 標本、hist のオプションを指定した標本、または {@link hist} の結果から得られる棒を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `bars`: `x0`、`x1` (区間の両端)、`mid`、`count`、`density`。"
+  },
+  "labbePlotData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "labbePlotData#summary": {
+    "hash": "56960b2ff51e",
+    "en": "Plot data for a L'Abbé plot of an {@link rmaMh} or {@link rmaPeto} fit: the arm-level outcomes of the two groups\nagainst each other (log odds for OR and PETO, log risks for RR, risks for RD, log rates for IRR, rates for IRD),\nwith the cells corrected as for the fit's study estimates (its first add and to), group 2 on the x axis. The point\nsizes are the inverse standard errors of the study estimates rescaled linearly to plim. The values of\n`metafor::labbe()` (its returned x, y, cex, ids and slab); the lines are the identity and the pooled effect\n(y = x + estimate).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `size`, `id`, `label`); `identity` and `pooled` (two points each, across the range of\nthe points).",
+    "ja": "{@link rmaMh} または {@link rmaPeto} の当てはめの L'Abbé プロットの描画用のデータです。2 群のアウトカムを互いに対してとります (OR と PETO は対数オッズ、RR は対数リスク、RD はリスク、IRR は対数率、IRD は率)。当てはめの研究の推定値と同じ (その最初の add と to) で補正したセルを用います。群 2 は x 軸です。点の大きさは、研究の推定値の逆標準誤差を plim に線形に再尺度化したものです。`metafor::labbe()` の値 (返される x、y、cex、ids、slab) です。線は恒等線と統合効果 (y = x + 推定値) です。R の関数ではありません。R の図はこれらの値を返さずに描きます。レイヤー: `studies` (`x`、`y`、`size`、`id`、`label`)、`identity` と `pooled` (それぞれ 2 点、点の範囲にわたる)。"
   },
   "lmDiagnosticsData#@example": {
     "hash": "f2167be5edf2",

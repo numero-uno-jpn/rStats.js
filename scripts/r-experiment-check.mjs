@@ -23,7 +23,7 @@ const ALLOWED_PACKAGES = new Set([
   "tableone", "WeightIt", "CBPS", "survey", "sandwich", "nnet", "mediation", "interactions", "jtools", "lmtest",
   "AER", "betareg", "Formula", "qcc", "BradleyTerry2", "qvcalc", "timeROC", "survivalROC", "forecast", "tseries",
   "meta", "netmeta", "urca", "jsonlite", "splines", "emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm",
-  "multcomp", "ordinal", "ucminf", "numDeriv", "coxme", "bdsmatrix", "stats", "utils", "base", "grDevices", "graphics",
+  "multcomp", "ordinal", "ucminf", "numDeriv", "coxme", "bdsmatrix", "BiasedUrn", "stats", "utils", "base", "grDevices", "graphics",
 ]);
 
 /** emmeans' contrast methods named by a string that are also functions of other reference packages */
@@ -31,6 +31,13 @@ const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly"]);
 
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [
+  // BiasedUrn (the noncentral hypergeometric distributions, rma.glmm's CM.EL, 1.27.0): its exported functions
+  "dFNCHypergeo", "dMFNCHypergeo", "dMWNCHypergeo", "dWNCHypergeo", "maxHypergeo", "maxMHypergeo", "meanFNCHypergeo",
+  "meanMFNCHypergeo", "meanMWNCHypergeo", "meanWNCHypergeo", "minHypergeo", "minMHypergeo", "modeFNCHypergeo",
+  "modeWNCHypergeo", "momentsMFNCHypergeo", "momentsMWNCHypergeo", "numFNCHypergeo", "numMFNCHypergeo",
+  "numMWNCHypergeo", "numWNCHypergeo", "oddsFNCHypergeo", "oddsMFNCHypergeo", "oddsMWNCHypergeo", "oddsWNCHypergeo",
+  "pFNCHypergeo", "pWNCHypergeo", "qFNCHypergeo", "qWNCHypergeo", "rFNCHypergeo", "rMFNCHypergeo", "rMWNCHypergeo",
+  "rWNCHypergeo", "varFNCHypergeo", "varMFNCHypergeo", "varMWNCHypergeo", "varWNCHypergeo",
   "cuminc", "timepoints", "crr", "predict.crr", "summary.crr", "print.crr", "print.summary.crr", "print.cuminc",
   "plot.cuminc", "plot.predict.crr", "crstm", "cinc", "crrfsv", "crrf", "crrvv", "crrsr", "crrfit",
   // epiR, exact2x2, clinfun and powerSurvEpi (sample size and power, roadmap item 1): their exported functions

@@ -27,6 +27,9 @@ The functions are grouped by subject in the menu.
   the proportional odds model, its assumption, the probabilities of the categories and random effects of judges.
 - [Analysis guide 4: survival, continued](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html):
   the risk table, hazard ratios, effects that change over time, clustered survival data (frailty, coxme) and tmerge.
+- [Analysis guide 5: meta-analysis](https://numero-uno-jpn.github.io/rStats.js/docs/guide/05-meta-analysis.html):
+  effect sizes, Mantel-Haenszel and Peto, the binomial-normal model, moderators, multilevel and multivariate models,
+  publication bias.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
@@ -392,6 +395,29 @@ netsplit(n); netleague(n, { digits: 2 });                // direct and indirect 
 `metagen` and its relatives follow meta's defaults (REML, the Q-profile interval for tau2, H and I2 with Higgins and
 Thompson's intervals); the estimates are exact at any scale of TE and seTE. `netmeta` is the frequentist graph-theoretical
 model of Rücker (2012) with multi-arm studies; disconnected networks are refused (see `netconnection`).
+
+## Meta-analysis, continued (metafor's rma.mh, rma.peto, rma.glmm, rma.mv; 1.27.0)
+
+```ts
+import { rmaMh, rmaPeto, rmaGlmm, rmaMv, vcalc, robustRma, confintRmaMv, profileRmaMv, predictRmaMv, ranktest }
+  from "@numero-uno-jpn/rstats/tests";
+import { emmeans, emmprep, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
+import { labbePlotData, baujatPlotData, forestPlotData } from "@numero-uno-jpn/rstats/plot";
+
+rmaMh({ measure: "OR", ai, bi, ci, di });                    // Mantel-Haenszel (also RR, RD, IRR, IRD), CMH and Tarone
+rmaPeto({ ai, bi, ci, di });                                 // Peto's odds ratio
+rmaGlmm({ measure: "OR", ai, bi, ci, di, model: "CM.EL" });  // UM.FS (default), UM.RS, CM.AL, CM.EL; IRR, PLO, IRLN
+const V = vcalc(vi, { cluster: study, obs: outcome, rho: 0.5 }).V;
+const f = rmaMv(yi, V, { mods: "~ outcome - 1", random: "~ outcome | study", struct: "UN", data });
+rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // multilevel
+confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
+ranktest(yi, { vi });
+emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+```
+
+`rmaMv` and `rmaGlmm` maximise to the optimum (R stops near it); `rmaMv`'s random effects are `~ 1 | id` terms (also
+nested) and up to two `~ inner | outer` terms with the structures CS, HCS, UN, ID, DIAG, AR and HAR, with ML or REML and
+any component fixed.
 
 ## Ordinal models
 

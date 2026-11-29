@@ -59,7 +59,7 @@ export interface EmmTransform {
 
 /** What emmeans needs from a fitted model */
 export interface EmmModel {
-  kind: "lm" | "glm" | "lmer" | "glmer" | "ordinal" | "cox";
+  kind: "lm" | "glm" | "lmer" | "glmer" | "ordinal" | "cox" | "rma";
   /** The coefficients, one per column of the model matrix (0 for aliased columns) */
   bhat: number[];
   /** The names of the columns */
@@ -127,6 +127,8 @@ function buildModel(fn: string, fit: object): EmmModel {
   if (op !== undefined) return ordinalModel(fn, op);
   if ("REML" in f && "theta" in f && "fixef" in f) return mixedModel(fn, fit as LmerResult, false);
   if ("nAGQ" in f && "fixef" in f) return mixedModel(fn, fit as GlmerResult, true);
+  // metafor's fits prepared by emmprep (1.27.0)
+  if ("emmprep" in f && (f as { emmprep: unknown }).emmprep === true) return rmaModel(fn, fit as EmmprepObject);
   const info = formulaInfoOf(fit);
   // Cox models (1.26.0): coxph from a formula, coxme
   if (info !== undefined && info.data !== undefined && info.rows !== undefined && "nevent" in f && "coefNames" in f && ("varCorr" in f || "logtest" in f)) {
@@ -139,6 +141,46 @@ function buildModel(fn: string, fit: object): EmmModel {
   if ("responseNames" in f && "residualSSP" in f) return manovaModel(fn, fit as ManovaFit, info);
   if ("coefNames" in f && "aov" in f) return lmModel(fn, fit as LmFormulaResult, info);
   throw new TypeError(`${fn}: the fit must be an lm, aov, glm, lmer or glmer fit from a formula`);
+}
+
+/** What {@link emmprep} returns: a meta-analysis fit with the settings of its reference grid (1.27.0)
+ * @category Estimated marginal means
+ */
+export interface EmmprepObject {
+  emmprep: true;
+  /** The fit (rma, rmaMv or rmaGlmm, its moderators a formula) */
+  fit: object;
+  /** The coefficients, their covariance and names, in the order of the formula's model matrix */
+  beta: number[]; vb: number[][];
+  /** The degrees of freedom (Infinity for z tests) */
+  df: number;
+  /** sqrt(tau2) (NaN when not known) */
+  sigma: number;
+  /** The back-transformation of the measure ("log" for ratios, "logit" for PLO), or none */
+  transform?: "log" | "logit";
+}
+
+/**
+ * The model of a meta-analysis fit prepared by emmprep: the moderators' formula and data, the coefficients and their
+ * covariance, df Inf (z) or the fit's (t), the back-transformation of the measure (log for ratios, logit for log odds)
+ */
+function rmaModel(fn: string, o: EmmprepObject): EmmModel {
+  const info = formulaInfoOf(o.fit);
+  if (info === undefined || info.data === undefined || info.rows === undefined) throw new TypeError(`${fn}: the fit's moderators must be a formula with data (and no redundant predictors)`);
+  const p = o.beta.length;
+  if (info.colNames.length !== p) throw new TypeError(`${fn}: the fit's coefficients do not match its formula's model matrix`);
+  const data = dataAtRows(info.data, info.rows);
+  const link = o.transform === "log" ? linkTransform("log", Math.exp, Math.exp)
+    : o.transform === "logit" ? linkTransform("logit", (e) => 1 / (1 + Math.exp(-e)), (e) => { const q = Math.exp(-Math.abs(e)); return q / ((1 + q) * (1 + q)); }) : undefined;
+  const cov = o.vb.map((r) => r.slice());
+  const covExp = new Array<number>(p).fill(0);
+  return {
+    kind: "rma", fn, bhat: o.beta.slice(), coefNames: info.colNames, cov, covExp, sd: 1, nullBasis: NO_NULL, data, rhs: info.rhs,
+    rowsOf: (nd) => predictionMatrix(info, nd), staticOffset: 0,
+    df: (rows) => rows.map(() => o.df), covFor: () => ({ cov, sd: 1, covExp }),
+    ...(link === undefined ? {} : { link }),
+    invLabel: "response", terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)), sigma: o.sigma,
+  };
 }
 
 /** What emmeans reads of a coxph or coxme fit */

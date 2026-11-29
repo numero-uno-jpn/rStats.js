@@ -469,3 +469,17 @@ export {
   netmeta, netrank, netsplit, decompDesign, netmeasures, pairwise, discomb, netcomb, netleague, netposet, netconnection,
   type NetmetaResult, type TreatmentMatrix, type NetsplitPart, type DecompDesignResult, type NetcombResult,
 } from "../meta/netmeta.js";
+// metafor's rma.mh, rma.peto, rma.glmm, rma.mv and their companions (1.27.0)
+export {
+  rmaMh, rmaPeto, type RmaMhOptions, type RmaPetoOptions, type RmaTableOptions, type RmaMhResult, type RmaMhMeasure,
+  type RmaCorrectionTo, type RmaFitStats,
+} from "../meta/rmaMh.js";
+export { rmaGlmm, type RmaGlmmOptions, type RmaGlmmResult, type RmaGlmmModel, type RmaGlmmMeasure, type RmaGlmmFitStats } from "../meta/rmaGlmm.js";
+export { rmaMv, type RmaMvOptions, type RmaMvResult, type RmaMvStruct, type RmaMvFitStats } from "../meta/rmaMv.js";
+export { robustRma, predictRmaMv, type RobustRmaOptions, type RobustRmaResult, type PredictRmaMvOptions } from "../meta/rmaRobust.js";
+export {
+  profileRmaMv, confintRmaMv, type RmaMvComponent, type ProfileRmaMvOptions, type ProfileRmaMvResult,
+  type ConfintRmaMvOptions, type ConfintRmaMvResult,
+} from "../meta/rmaMvProfile.js";
+export { vcalc, type VcalcOptions, type VcalcResult } from "../meta/vcalc.js";
+export { ranktest, type RanktestOptions, type RanktestResult } from "../meta/ranktest.js";

@@ -114,6 +114,18 @@ random coefficients, or O(n) for the coefficients of R's sparse approximation (a
 With `sparse: false` the information of q random coefficients is dense, O(events × q²) per evaluation: 500 groups
 with 5000 rows take more than 10 minutes. Keep R's default sparse approximation for large groupings.
 
+rma.mv (1.27.0) works with the k × k marginal covariance M, inverted by its blocks (the estimates linked by V or a
+random effect; independent clusters are separate blocks), and the projected Fisher scoring forms the k × k projection
+P and one k × k product per component and iteration. On an M-series Mac, `~ 1 | a/b` with clusters of 10:
+
+| k | rStats.js |
+|---|---|
+| 100 | 0.03 s |
+| 400 | 0.1 s |
+| 1000 | 0.7 s |
+
+A single large block (crossed random effects or a V that links everything) costs O(k³) per iteration.
+
 ## Bundle size
 
 `npm run size` (`scripts/size.mjs`) bundles each import from the built `dist/` with esbuild, then minifies and gzips

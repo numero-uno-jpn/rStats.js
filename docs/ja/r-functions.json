@@ -710,5 +710,18 @@
   "tmerge": "時間依存の共変量と事象を持つ (tstart, tstop] のデータを作る: tdc・cumtdc・event・cumevent",
   "tmergeCounts": "tmerge の結果を作った操作ごとの一致の種類の計数 (R の属性 tcount)",
   "survTableData": "生存曲線の下の表 (survminer のリスク表・累積事象・累積打ち切り): 層と時刻ごとの at risk、区間と累計の事象数・打ち切り数",
-  "coxphForestData": "Cox モデルのハザード比のフォレストの図 (survminer の ggforest) の描画用のデータ: 係数ごとのハザード比・限界・p 値と因子の基準水準の行"
+  "coxphForestData": "Cox モデルのハザード比のフォレストの図 (survminer の ggforest) の描画用のデータ: 係数ごとのハザード比・限界・p 値と因子の基準水準の行",
+  "rmaMh": "Mantel-Haenszel 法による等効果のメタ分析: 2x2 表のオッズ比・リスク比・リスク差と、人時データの率比・率差、CMH 検定と Tarone の異質性の検定",
+  "rmaPeto": "Peto 法によるオッズ比の等効果のメタ分析 (観測と期待の差の和と超幾何分布の分散)",
+  "rmaGlmm": "一般化線形混合モデルによるメタ分析: 研究の固定効果・変量効果 (UM.FS・UM.RS) と条件付きモデル (CM.EL は非心超幾何の厳密な尤度、CM.AL はその二項近似)、率比・ロジット割合・対数率",
+  "rmaMv": "多層・多変量のメタ分析: ~ 1 | id の項 (入れ子も) と CS・HCS・UN・ID・DIAG・AR・HAR の構造の ~ inner | outer の項、標本誤差の共分散行列 V、ML と REML、成分の固定",
+  "profileRmaMv": "多層・多変量のメタ分析の分散・相関の成分 1 つについての (制限付き) 対数尤度のプロファイル",
+  "confintRmaMv": "多層・多変量のメタ分析の分散・相関の成分のプロファイル尤度の信頼区間",
+  "predictRmaMv": "多層・多変量のメタ分析の予測値と信頼区間・予測区間",
+  "robustRma": "メタ分析の係数のクラスタロバストな検定と信頼区間 (サンドイッチ推定量、CR1・CR0)",
+  "vcalc": "従属する推定値の標本誤差の分散共分散行列: クラスタと部分群、観測と構成概念の種類の相関、時点の自己相関、共有する条件",
+  "ranktest": "ファンネルプロットの非対称の順位相関検定 (Begg と Mazumdar)",
+  "emmprep": "metafor の当てはめ (式の moderators) を推定周辺平均に渡すための準備",
+  "labbePlotData": "L'Abbé の図の描画用のデータ: 2 群の群ごとの値と点の大きさ、統合効果の線",
+  "baujatPlotData": "Baujat の図の描画用のデータ: 各研究の Q への寄与と統合推定値への影響"
 }
