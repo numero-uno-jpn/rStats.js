@@ -7,6 +7,38 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.24.0 - 2026-11-29
+
+### Added
+
+- **Equivalence, non-inferiority and non-superiority tests** of estimated marginal means and contrasts (emmeans'
+  `delta`): `emmSummary` and `emmTest` take `delta` (a threshold on the linear-predictor scale) with `side` 0
+  (equivalence, the two one-sided tests: t = (|Q − θ₀| − δ)/SE, left-tailed), 1 (non-inferiority) or −1
+  (non-superiority), with every adjustment (tukey, scheffe and dunnettx become sidak, as one-sided) and R's
+  annotations. `side` also takes R's spellings "equivalence", "noninferiority", "nonsuperiority", "both", "+", "-"
+  and 2. With `adjust: "mvt"` the equivalence tests use the correlation of the test statistics (R uses that of the
+  estimates, which can give too small p values when the estimates have different signs; see the differences from R).
+- **Nested factors** (emmeans' `nesting`): detected from the data (a factor whose every level occurs with a single
+  level of another) and from the terms (`A + A:B`, `A / B`), with R's note, or given as `nesting: "B %in% A, C %in%
+  (A*B)"`, a record, or `null` for none, in `refGrid`, `emmeans`, `emtrends` and `jointTests`. The reference grid holds
+  the combinations in the nests; means average within the nests in stages (hierarchical means); the means of a nested
+  factor carry its grouping factors; contrasts within the nests (`by` the grouping factor) use each nest's own Tukey
+  family; joint tests test a nested factor within its nests ("route:drug").
+- **`exclude` and `include`** of the contrast methods (pairwise, revpairwise, trt.vs.ctrl, trt.vs.ctrlk, dunnett,
+  consec, mean_chg, eff, del.eff, identity) in `contrast` and `pairs`: positions or labels, `ref` among all the levels.
+- The analysis guide's chapter 2 has a section 5 on equivalence tests, excluded levels and nested factors (English and
+  Japanese, checked against R by the tests).
+
+### Fixed
+
+- The order of the annotations of one-sided tests on the response scale is R's ("P values are right-tailed" before
+  "Tests are performed on the log scale").
+- Outer weights of two or more averaged factors with lm weights of 1e±200 gave NaN (the product of the margins left
+  the range); the frequencies are now scaled by powers of two (also for nuisance factors' proportional weights).
+- Summaries whose degrees of freedom are all NaN use the asymptotic column names (`asymp.LCL`, `asymp.UCL`), as R.
+- Estimated marginal means of a manova fit with a rank-deficient design (aliased columns, as with nested factors) were
+  all NaN; the aliased columns are now handled as for lm.
+
 ## 1.23.0 - 2026-11-29
 
 ### Added

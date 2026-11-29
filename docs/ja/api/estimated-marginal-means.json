@@ -19,6 +19,16 @@
     "en": "The `by` variables (default: those of the grid).",
     "ja": "`by` の変数です (既定は参照グリッドのもの)。"
   },
+  "ContrastOptions.exclude#summary": {
+    "hash": "79c955009877",
+    "en": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `interaction`.",
+    "ja": "対比から外す水準 (どの対比でも重み 0): `by` の群の中の平均の 1 から数えた位置、\nまたはそのラベル (R の `exclude`)。`include`、\"poly\"、与えた係数、`interaction` とは使えません。"
+  },
+  "ContrastOptions.include#summary": {
+    "hash": "d8b5918a9dfc",
+    "en": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`).",
+    "ja": "対比に使う水準で、ほかは外します (R の `include`、`exclude` の補集合)。"
+  },
   "ContrastOptions.interaction#summary": {
     "hash": "6b9ed42f3cff",
     "en": "Interaction contrasts: one method per variable (or one for all).",
@@ -124,6 +134,11 @@
     "en": "The method's description (\"pairwise differences\", ...).",
     "ja": "方法の説明です (\"pairwise differences\"、...)。"
   },
+  "EmmGrid.nesting#summary": {
+    "hash": "af551f085734",
+    "en": "The nesting: each nested factor with its grouping factors (R's `nesting`, `drug %in% route`).",
+    "ja": "入れ子: 入れ子の因子ごとに、それを含む因子 (R の `nesting`、`drug %in% route`)。"
+  },
   "EmmGrid.notes#summary": {
     "hash": "00add8bedaa5",
     "en": "R's messages (notes) to report with the summaries.",
@@ -189,6 +204,11 @@
     "en": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\".",
     "ja": "同じ大きさの `by` の群にまたがる調整です: pAdjust の方法のいずれか、または \"sidak\"。"
   },
+  "EmmSummaryOptions.delta#summary": {
+    "hash": "90b9e5636bdd",
+    "en": "The threshold δ of equivalence (side 0), non-inferiority (side 1) and non-superiority (side −1) tests, on the\nlinear-predictor scale (R's `delta`). Default 0 (the ordinary tests). A negative value is taken as |δ| (as R).",
+    "ja": "同等性 (side 0)・非劣性 (side 1)・非優越性 (side −1) の検定の閾値 δ で、\n線形予測子の尺度で与えます (R の `delta`)。既定は 0 (通常の検定)。負の値は |δ| とみなします (R と同じ)。"
+  },
   "EmmSummaryOptions.df#summary": {
     "hash": "7b067aca558a",
     "en": "A fixed df for every row (Infinity for asymptotic results).",
@@ -210,9 +230,9 @@
     "ja": "線形予測子の尺度での帰無値です。既定は 0。"
   },
   "EmmSummaryOptions.side#summary": {
-    "hash": "eaae9aff2afd",
-    "en": "-1 (left-tailed, \"<\"), 0 (two-sided) or 1 (right-tailed, \">\"). Default 0.",
-    "ja": "-1 (左側の裾、\"<\")、0 (両側)、または 1 (右側の裾、\">\")。既定は 0。"
+    "hash": "0a888a77d64a",
+    "en": "-1 (left-tailed: \"<\", \"-\", \"left\", \"nonsuperiority\"), 0 (two-sided: 2, \"=\", \"!=\", \"two-sided\", \"both\",\n\"equivalence\") or 1 (right-tailed: \">\", \"+\", \"right\", \"noninferiority\"). Default 0.",
+    "ja": "-1 (左側: \"<\"、\"-\"、\"left\"、\"nonsuperiority\")、0 (両側: 2、\"=\"、\"!=\"、\"two-sided\"、\"both\"、\n\"equivalence\")、1 (右側: \">\"、\"+\"、\"right\"、\"noninferiority\")。既定は 0。"
   },
   "EmmSummaryOptions.type#summary": {
     "hash": "1806a6846e88",
@@ -378,6 +398,11 @@
     "hash": "9eeb1c4afe81",
     "en": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
     "ja": "多変量の応答の成分を表す因子の名前です (R の `mult.names`)。既定は \"rep.meas\"。"
+  },
+  "RefGridOptions.nesting#summary": {
+    "hash": "6ca5b3988974",
+    "en": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one).",
+    "ja": "入れ子の因子 (R の `nesting`): \"B %in% A\"、\"C %in% (A*B)\" (複数はカンマで区切るか配列で)、レコード\n`{ B: \"A\", C: [\"A\", \"B\"] }`、または入れ子なしの null。既定はデータ (どの水準も別の因子の 1 つの水準とだけ現れる因子)\nと項 (交互作用の中で主効果のない因子は、その項の主効果のある因子に入れ子) から見つけます。"
   },
   "RefGridOptions.nuisance#summary": {
     "hash": "3162954ee364",

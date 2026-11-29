@@ -13,7 +13,7 @@ data are in `test/fixtures/guide02.json`.)
 ```js
 import { lm, glm } from "@numero-uno-jpn/rstats";
 import { lmer } from "@numero-uno-jpn/rstats/mixed";
-import { emmeans, pairs, contrast, emtrends, jointTests, regrid, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
+import { emmeans, pairs, contrast, emtrends, jointTests, regrid, refGrid, emmSummary, emmTest } from "@numero-uno-jpn/rstats/emmeans";
 ```
 
 A summary is `{ columns, data, messages }`: `data` has one array per column, named as R's (`emmean`, `SE`, `df`,
@@ -138,10 +138,59 @@ emmSummary(emtrends(fit4, "~ 1", { var: "Days" })).data["Days.trend"]; // [10.46
 Here the design is balanced and both methods give 17 df; with unbalanced data or several random effects they differ
 (see `kenwardRoger` for the adjusted covariance and the df of any hypothesis).
 
+## 5. Equivalence and nested factors
+
+**Equivalence.** A significance test cannot show that two means are the same; an equivalence test asks whether their
+difference is within a margin δ chosen beforehand (two one-sided tests, TOST). `delta` turns the tests of a summary
+into equivalence tests (`side` 0, the default), non-inferiority tests (`side: "noninferiority"`, H₀: θ ≤ −δ) or
+non-superiority tests (`side: "nonsuperiority"`, H₀: θ ≥ δ):
+
+| R | rStats.js |
+| --- | --- |
+| `test(pairs(emm2), delta = 3, adjust = "none")` | `emmTest(pairs(emm2), { delta: 3, adjust: "none" })` |
+| `test(contrast(emm2, "trt.vs.ctrl"), delta = 2, side = "noninferiority", adjust = "none")` | `emmTest(contrast(emm2, "trt.vs.ctrl"), { delta: 2, side: "noninferiority", adjust: "none" })` |
+
+```js
+const eq = emmTest(pairs(emm2), { delta: 3, adjust: "none" });
+eq.data["t.ratio"];  // [0.90586, 1.8586, -0.87264]: (|estimate| − 3) / SE
+eq.data["p.value"];  // [0.81363, 0.96318, 0.19514] (left-tailed)
+eq.messages;         // ["Statistics are tests of equivalence with a threshold of 3", "P values are left-tailed"]
+```
+
+Within ±3 mpg, 6 and 8 cylinders are not shown to be equivalent (p = 0.195): the difference 1.82 is inside the margin
+but its uncertainty (SE 1.36) is too large. The intervals of a summary are not changed by `delta`; an equivalence
+test at level α agrees with whether the 1 − 2α interval lies inside (−δ, δ).
+
+**Excluding levels from the contrasts.** `exclude` (or `include`) leaves levels out of a contrast method: `pairs(emm,
+{ exclude: [2] })` compares dose 0.5 with dose 2 only (in each supplement, with the Tukey family of the two doses).
+
+**Nested factors.** In the vignette's example of five drugs given by injection or orally, each drug belongs to one
+route: drug is nested in route. emmeans detects this from the data (each drug occurs with a single route) or from the
+terms (`A + A:B`: B is nested in A), or takes it from `nesting: "drug %in% route"`:
+
+```js
+const cows = { route: [...Array(5).fill("injection"), ...Array(9).fill("oral")],
+  drug: ["Bovineumab", "Bovineumab", "Bovineumab", "Charloisazepam", "Charloisazepam", "Angustatin", "Angustatin", "Angustatin",
+    "Angustatin", "Herefordmycin", "Herefordmycin", "Mollycoddle", "Mollycoddle", "Mollycoddle"],
+  resp: [34, 35, 34, 44, 43, 36, 33, 36, 32, 26, 25, 25, 24, 24] };
+const fit5 = lm("resp ~ route + drug", cows);
+refGrid(fit5).messages;                                       // ["NOTE: A nesting structure was detected ...drug %in% route"]
+emmSummary(emmeans(fit5, "route")).data.emmean;               // [38.917, 28.028]: the drugs averaged within each route
+emmSummary(pairs(emmeans(fit5, "~ drug | route"))).data["p.value"]; // [2.8306e-5, 7.1566e-5, 9.3368e-6, 0.60259]
+jointTests(fit5).data["model term"];                          // ["route", "route:drug"]
+```
+
+The means of a route average its own drugs only; the means of the drugs carry the route along (`drug route`); the
+pairs within each route are adjusted with that route's number of drugs (Tukey for 2 and for 3 means); the joint test
+of drug tests the differences among the drugs within the routes (3 df).
+
 ## Where rStats.js differs
 
 - R's `dunnettx` adjustment is an approximation; rStats.js computes the exact Dunnett distribution (the p values differ
   by up to about 4 %). R's `mvt` is Monte Carlo (it changes with the seed by about 1e-3); rStats.js's is deterministic.
 - With responses or covariates of 1e±300 R's standard errors overflow or underflow; rStats.js's do not.
+- For equivalence tests with `adjust: "mvt"` rStats.js uses the correlation of the test statistics, R that of the
+  estimates (they differ when the estimates have different signs; R's can give too small p values). Invalid
+  `exclude`/`include` values are errors (R ignores them).
 
-See [differences from R](../differences-from-r.md#estimated-marginal-means-1230) for the full list.
+See [differences from R](../differences-from-r.md#estimated-marginal-means-1230) and [its continuation](../differences-from-r.md#estimated-marginal-means-continued-1240) for the full list.

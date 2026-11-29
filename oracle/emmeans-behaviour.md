@@ -82,44 +82,48 @@ the Newton divided differences f[t_0..t_m] at x0 + (j − d/2) h. A variable kep
 empty cells give NA means, excluded from the family (tukey's k) and from joint tests (note "e"); lm's weights are the
 frequencies of the grid; regrid of an lmer grid keeps each row's df (a contrast the smallest of its rows').
 
-# Choices (decided by me as recommended, 2026-11-29, the user's instruction: "推奨で決めて記録"; to be confirmed)
+# Choices (decided by me as recommended, 2026-11-29, the user's instruction: "推奨で決めて記録"; reviewed by the user the same day)
 
-Each marked **[to confirm]** for the user's review.
+The user's review (2026-11-29, after the release): 5 (dunnettx exact), 2 (the columns' form), 3 (a reference to the
+data) and 13 (no size limit for mvt) kept as they are, chosen by the user; 9: `delta` (equivalence, non-inferiority
+and non-superiority tests), `nesting` (nested factors) and `exclude`/`include` of the contrast methods to be added in
+1.24.0 (the user's decision; the other items of 9 stay out). The others (1, 4, 6, 7, 8, 10, 11) were presented as
+"keep as they are" and no change was asked for.
 
-1. **[to confirm] Names and entry.** `refGrid`, `emmeans`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`,
+1. **Names and entry.** `refGrid`, `emmeans`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`,
    `emmSummary`, `emmConfint`, `emmTest` in a new entry `rStats.js/emmeans` (they need lm, glm, lmer and glmer
    together; the main entry stays small); `pmvt`, `pmvnorm`, `qmvt`, `qmvnorm` in `/distributions`. Options in camel
    case (`covReduce`, `covKeep`, `wtNuis`, `lmerDf`, `deltaVar`, `maxDegree`, `crossAdjust`).
-2. **[to confirm] Summaries** are `{ columns, data, messages }`: R's column names, one array per column, R's
+2. **Summaries** are `{ columns, data, messages }`: R's column names, one array per column, R's
    annotations as strings (R prints them under the table).
-3. **[to confirm] The data of a fit.** emmeans recovers the data from the fit: lm and glm keep a reference to their
+3. **The data of a fit.** emmeans recovers the data from the fit: lm and glm keep a reference to their
    data frame (not a copy) and the rows they used; lmer and glmer their snapshot. Changing the data frame after an lm
    or glm fit changes its grid (R's recover_data has the same property).
-4. **[to confirm] mvt is deterministic.** The multivariate t by a randomised lattice rule with fixed shifts (error
+4. **mvt is deterministic.** The multivariate t by a randomised lattice rule with fixed shifts (error
    below 1e-5 for the probabilities); R's is Monte Carlo (absolute error about 1e-3, changing with the seed). Below
    1e-4 the adjusted p value is m × the unadjusted one (Bonferroni's bound, which the exceedance probability
    approaches when the estimates are not almost perfectly correlated; 1 − P has no digits there in either program).
-5. **[to confirm] dunnettx is exact.** R's dunnettx is "our own ad hoc approximation" (its formula not documented)
+5. **dunnettx is exact.** R's dunnettx is "our own ad hoc approximation" (its formula not documented)
    to Dunnett's distribution with correlations 1/2; it differs from the exact values by up to about 4 % (log 6.6).
    rStats.js computes the exact distribution (a double integral, relative error about 1e-15) for the p values and
    the critical values, so its dunnettx values are not R's. (The alternative, finding R's approximation by probes,
    would reproduce an approximation of a quantity rStats.js can compute exactly.)
-6. **[to confirm] KR for ML fits** as pbkrtest (above), not a full REML analysis.
-7. **[to confirm] Joint df of lmer fits** as emmeans (the smallest df of the orthonormal basis), not KRmodcomp's
+6. **KR for ML fits** as pbkrtest (above), not a full REML analysis.
+7. **Joint df of lmer fits** as emmeans (the smallest df of the orthonormal basis), not KRmodcomp's
    ddf; lmerContest keeps lmerTest's joint df.
-8. **[to confirm] Unrounded tables.** R's joint_tests rounds df2 (2 decimals) and F (3 or 4 digits) in its data frame;
+8. **Unrounded tables.** R's joint_tests rounds df2 (2 decimals) and F (3 or 4 digits) in its data frame;
    rStats.js gives the full values.
-9. **[to confirm] Not supported** (an error or not offered): `delta` (equivalence tests), `bias.adjust`,
+9. **Not supported** (an error or not offered): `delta` (equivalence tests), `bias.adjust`,
    counterfactuals, `nesting`, `fac.reduce`, `weights = "show.levels"`, a formula or external function in
    `cov.reduce`, two-sided specs (`pairwise ~ A`: use contrast), `contr` in emmeans, `exclude`/`include` of the
    contrast methods, `transform` names beyond those listed, the `(confounded)` rows of joint_tests.
-10. **[to confirm] Non-estimable rows** (rank-deficient lm and glm): NaN, no note column (R's data frame, log 7.5);
+10. **Non-estimable rows** (rank-deficient lm and glm): NaN, no note column (R's data frame, log 7.5);
     `emmTest(joint: true)` of a group with a non-estimable row: NaN with note "nonEst" (R throws an error).
-11. **[to confirm] emtrends** uses R's forward difference quotient (the documented definition), not the exact
+11. **emtrends** uses R's forward difference quotient (the documented definition), not the exact
     derivative, so that the values are R's.
 12. **regrid's df** (R's, log 7.10): each new row keeps its df; a contrast of regridded rows takes the smallest df of
     the rows it involves.
-13. **[to confirm] mvt has no size limit** (as R): 29 consecutive contrasts take about 13 s; tukey, sidak and dunnettx
+13. **mvt has no size limit** (as R): 29 consecutive contrasts take about 13 s; tukey, sidak and dunnettx
     stay fast.
 
 # Departures from R (R's errors are not imitated; the user, 2026-11-27)
@@ -162,3 +166,79 @@ estimates), probabilities near 0 and 1 on the response scale (back-transformatio
 method), log scales with huge contrasts (ratio overflow); mvt with perfectly correlated rows, many rows, one-sided
 tests; dunnettx and tukey at tiny and at large p; weights with zeros; missing values in the data; large n (KR's
 n × n cost); every function with every option.
+
+# 1.24.0: delta, nesting, exclude/include (Issue #574)
+
+Scope decided by the user in the review of 1.23.0's Choices (2026-11-29): summary's `delta` (equivalence,
+non-inferiority and non-superiority tests), nested factors (`nesting`) and `exclude`/`include` of the contrast
+methods. R 4.6.2 public-call results (x86_64) in `experiments/emmeans124-*.R`, every attempt in
+`experiments/emmeans124-log.md` (cited as "log124 n"). No R or package source was consulted.
+
+## What R does
+
+**delta (log124 0.1, 1, 1b).** With δ > 0: nonsuperiority (side −1) t = (Q − θ₀ − δ)/SE, lower-tail p;
+noninferiority (side 1) t = (Q − θ₀ + δ)/SE, upper-tail p; equivalence (side 0, the default) t = (|Q − θ₀| − δ)/SE,
+lower-tail p (TOST). The equivalence test counts as one-sided for the adjustments (tukey, scheffe and dunnettx become
+sidak); the intervals are not affected (two-sided for side 0, with the adjustment as given). Negative δ is taken as
+|δ|; a vector or NA is an error; δ = 0 gives the ordinary tests. joint tests ignore δ. Annotations, after the
+P-value and cross-group adjustments: "Statistics are tests of equivalence with a threshold of 1"
+("nonsuperiority", "noninferiority"; δ with 5 significant digits), then "P values are left-tailed" (right for
+noninferiority), then "Tests are performed on the … scale". mvt for equivalence uses the correlation of the estimates.
+Also without δ, R puts "P values are …-tailed" before "Tests are performed on the … scale" (log124 1b.1; 1.23.0 had
+the reverse order).
+
+**Nesting (log124 0.3, 2, 2b).** Detected (1) from the data: a factor A is nested in B when every level of A occurs
+with a single level of B (all levels; the first of two relabelings only), (2) from the terms: in an interaction term,
+the factors without a main effect are nested in the term's factors that have one. R prints "NOTE: A nesting structure
+was detected in the fitted model:\n    drug %in% route" (several: "state %in% country, city %in% (country*state)",
+grouping factors in the grid's order). `nesting` overrides: a string "A %in% B, C %in% (A*B)" (or a vector of them),
+a named list, NULL (none); unknown variables: an error. The reference grid shows only the combinations of a nested
+factor and its grouping factors that occur. emmeans carries the grouping factors of a nested factor in the means
+(`drug route`, after specs and by), and averages in stages: first the factors averaged over that group no other
+averaged factor (in the grid's order), then their grouping factors, and so on, each stage with the weights rule on
+the previous stage's grid (equal and flat: hierarchical means; proportional, outer, cells: frequencies). Contrasts of
+means of a nested factor with its grouping factor as by: per nest, columns by first; without by: across all
+nests, labels "drug route". tukey uses each by group's own number of means; the annotation names the last group's;
+scheffe "rank (varies)" when the groups' ranks differ. joint_tests: a term with a nested factor is labelled with its
+grouping factors ("route:drug") and tests the contrasts of the nested factor within each nest.
+
+**exclude / include (log124 0.2, 3).** The method on the included levels only (0 elsewhere), for pairwise,
+revpairwise, trt.vs.ctrl (ref a position among all levels or a label; ref excluded: error "'exclude' set cannot
+overlap with 'ref'"), trt.vs.ctrlk (ref the last level), dunnett, consec, mean_chg, eff, del.eff, identity; families
+of the included levels (tukey) or the tests. Both given: error. poly ignores them; unknown labels and invalid indices
+are silently ignored; duplicates give inconsistent families; fewer than two levels left: "(nothing)" rows.
+
+# Choices of 1.24.0 (decided by me as recommended, 2026-11-29, the user's instruction "推奨で決めて記録"; reviewed by the user one by one the same day)
+
+The user's review (2026-11-29): 14, 16, 18, 19, 20 and 21 kept as they are; 15 decided separately (below); 17 kept,
+except that `nesting` given together with a grid (ignored before) is now an error.
+
+14. **delta in the summaries only** (kept, the user): `delta` is an option of emmSummary and emmTest (`side` as before,
+    with the spellings "equivalence", "noninferiority", "nonsuperiority", "both", 2, "+", "-"); R also stores a delta
+    given to emmeans() or contrast() as a default (not offered). Negative δ as R (|δ|); a vector, NaN or ±Infinity
+    other than +Infinity: an error ("'delta' must be a single non-negative number"... R accepts Inf: allowed).
+15. **mvt for equivalence uses the correlation of the statistics** (R's error not imitated; the user's decision,
+    2026-11-29, after an outside review). (|Q_j − θ₀| − δ)/SE_j behaves near the boundary as s_j (Q_j − θ_j)/SE_j with
+    s_j the sign of Q_j − θ₀, so its correlation is s_i s_j ρ_ij; R uses ρ_ij (log124 1b.2: 0.0027574 in R, 0.0025922
+    here for a pair of estimates of opposite signs; the same when the signs agree). The review (log124 9) found no
+    sign handling in R's code for this case and points out that with ρ_ij > 0 and opposite signs R's adjusted p values
+    are too small (the FWER is not controlled). The signs are the estimates' (a plug-in, as the review recommends over
+    R's; the maximum over all sign patterns, which bounds the FWER strictly but costs 2^(k−1) evaluations and is more
+    conservative, was not chosen). Reported by the user: rvlenth/emmeans#598 (answer awaited).
+16. **The order of the annotations** without δ follows R (fix of 1.23.0; kept, the user).
+17. **nesting** (kept, the user, with the change at the end): an option of refGrid/emmeans/emtrends/jointTests: a string (or strings) "A %in% B,
+    C %in% (A*B)", a record `{ C: ["A", "B"] }` (a string for one grouping factor), or null (none); detected as R
+    otherwise, the note in the grid's `messages`. The grid keeps only the combinations in the nests (R keeps the
+    others with weight 0 and hides them). `nesting` on an EmmGrid result: the grid's own (no re-detection); `nesting`
+    given with a grid (emmeans or jointTests of a grid) is an error (it was silently ignored; the user, 2026-11-29).
+18. **Weights with nesting** (kept, the user): in stages as R; "proportional" for a hierarchy of three levels gives the
+    staged frequencies (R: error "Nonconforming number of weights -- need 0"); a numeric weights vector with nesting:
+    an error (R's check is against an unspecified stage).
+19. **jointTests with nesting and `by`** (kept, the user): an error (R: only "(confounded)" rows with NA). Nested terms combined with
+    factors other than their grouping factors: the contrasts of the nested factor within each nest times the
+    consecutive contrasts of the others.
+20. **exclude/include** (kept, the user): options of contrast and pairs (positions 1-based among the levels of a by
+    group, or labels); unknown labels, positions out of range or not integers: an error (R ignores them silently);
+    duplicates count once (R's family is inconsistent); fewer than two levels left (one for identity): an error (R:
+    NA rows); with poly or with interaction contrasts: an error (R ignores them, or gives NA rows).
+21. **Interval columns when no df is finite** (all NaN; kept, the user): asymp.LCL/asymp.UCL as R (log124 2.8).

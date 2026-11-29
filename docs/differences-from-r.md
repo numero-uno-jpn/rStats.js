@@ -2263,10 +2263,40 @@ emmeans 2.0.4, pbkrtest and lmerTest on R 4.6.2, is in [oracle/emmeans-behaviour
 - **Tukey p values below about 1e-8** come from rStats.js's ptukey, which computes the upper tail directly; R's ptukey
   loses relative accuracy there (3.1151e-9 in R, 2.8909e-9 in rStats.js for t = −17.8, df 12, 4 means).
 - **Unrounded tables.** R's `joint_tests` rounds df2 and F in its data frame; `jointTests` gives the full values.
-- **Not offered:** equivalence tests (`delta`), `bias.adjust`, counterfactuals, nesting, `fac.reduce`,
-  `weights = "show.levels"`, a formula or function name in `cov.reduce` (functions are accepted), two-sided specs
-  (`pairwise ~ A`: use `contrast`), `exclude`/`include` of the contrast methods, `mult.levs`, the `(confounded)` rows of
-  joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`. Multivariate responses are manova fits
+- **Not offered:** `bias.adjust`, counterfactuals, `fac.reduce`, `weights = "show.levels"`, a formula or function
+  name in `cov.reduce` (functions are accepted), two-sided specs (`pairwise ~ A`: use `contrast`), `mult.levs`, the
+  `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`. (Equivalence tests,
+  nesting and `exclude`/`include` were added in 1.24.0, below.) Multivariate responses are manova fits
   (rStats.js has no matrix response in lm).
 - `emmTest(..., { joint: true })` of a group with a non-estimable row gives NaN with the note "nonEst" (R stops with an
   error).
+
+## Estimated marginal means, continued (1.24.0)
+
+Equivalence tests, nested factors and `exclude`/`include`; the behaviour, checked against emmeans 2.0.4 on R 4.6.2, is
+in [oracle/emmeans-behaviour.md](../oracle/emmeans-behaviour.md) ("1.24.0") and
+[experiments/emmeans124-log.md](../experiments/emmeans124-log.md).
+
+- **mvt for equivalence tests uses the correlation of the statistics** (R's error not imitated). With `delta` and
+  `side` 0 the statistics are (|Q − θ₀| − δ)/SE; near the boundary they behave as s_j (Q_j − θ_j)/SE_j, s_j the sign of
+  Q_j − θ₀, so their correlation is s_i s_j ρ_ij. R uses ρ_ij, the correlation of the estimates; when ρ_ij > 0 and the
+  signs differ this makes its adjusted p values too small (the familywise error rate is not controlled). The two agree
+  when the estimates have one sign (two contrasts of opposite signs: 0.0027574 in R, 0.0025922 in rStats.js). The signs
+  are those of the estimates (a plug-in): near θ₀ they can change with the data, and the p values with them.
+- **`delta` is an option of the summaries** (`emmSummary`, `emmTest`); R also keeps a delta given to `emmeans()` or
+  `contrast()` as a default of the result. A negative delta is |δ| as in R; a vector or NaN is an error.
+- **exclude/include check their values.** R silently ignores unknown labels and positions out of range, keeps
+  inconsistent families with duplicates, and gives "(nothing)" rows with NA when fewer than two levels are left, with
+  `poly` (which ignores them) and with interaction contrasts; rStats.js throws an error in each case (duplicates count
+  once). A label of another `by` group (as with nests of different levels) applies to its own group only, as in R.
+- **Nesting: no "(nothing)" rows.** A nest of one level has no pairwise contrast; R adds a row "(nothing)" with NA and
+  notes the joint test "e", rStats.js leaves the row out. Proportional weights over a three-level hierarchy give the
+  staged frequencies (R stops: "Nonconforming number of weights"); a numeric vector of weights with nesting is an
+  error (R's check is against an unstated stage). `jointTests` with `by` and nesting is an error (R gives only
+  "(confounded)" rows with NA). The reference grid holds only the combinations in the nests (R keeps the others with
+  weight 0 and hides them).
+- **Tukey p values below about 1e-4.** With small df R's ptukey can be 1 % off there (k 5, df 9: R 1.6482e-6,
+  rStats.js 1.6336e-6, equal to an independent integration of the studentized range).
+- **Weights of 1e±300.** The frequencies are divided by a power of two before the outer weights multiply their margins,
+  so lm weights of 1e±200 with two factors averaged over no longer give NaN (also a fix of 1.23.0).
+- 1.23.0 put "Tests are performed on the … scale" before "P values are …-tailed"; the order is now R's.

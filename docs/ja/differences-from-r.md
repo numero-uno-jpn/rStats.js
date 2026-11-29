@@ -2059,8 +2059,35 @@ R は図を描画しますが、rStats.js は R のプロットが描画する�
 - **1e-8 程度未満の Tukey の p 値**は rStats.js の ptukey が上側を直接計算します。R の ptukey はそこで相対精度を失います
   (t = −17.8、df 12、4 平均で R は 3.1151e-9、rStats.js は 2.8909e-9)。
 - **丸めない表。** R の `joint_tests` はデータフレームで df2 と F を丸めます。`jointTests` は丸めません。
-- **用意していないもの:** 同等性の検定 (`delta`)、`bias.adjust`、counterfactuals、nesting、`fac.reduce`、
-  `weights = "show.levels"`、`cov.reduce` の式や関数名 (関数は受け付けます)、両辺の specs (`pairwise ~ A`: `contrast` を使う)、
-  対比の方法の `exclude`/`include`、`mult.levs`、joint tests の `(confounded)` の行、`plot(emm, comparisons = TRUE)` の比較の矢印。
+- **用意していないもの:** `bias.adjust`、counterfactuals、`fac.reduce`、`weights = "show.levels"`、`cov.reduce` の式や関数名
+  (関数は受け付けます)、両辺の specs (`pairwise ~ A`: `contrast` を使う)、`mult.levs`、joint tests の `(confounded)` の行、
+  `plot(emm, comparisons = TRUE)` の比較の矢印 (同等性の検定・nesting・`exclude`/`include` は 1.24.0 で足しました。下を参照)。
   多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。
 - 推定不能な行を含む群の `emmTest(..., { joint: true })` は NaN と注記 "nonEst" を返します (R はエラーで止まります)。
+
+## 推定周辺平均の続き (1.24.0)
+
+同等性の検定・入れ子の因子・`exclude`/`include`。R 4.6.2 の emmeans 2.0.4 と照合した挙動は
+[oracle/emmeans-behaviour.md](../../oracle/emmeans-behaviour.md) の「1.24.0」と
+[experiments/emmeans124-log.md](../../experiments/emmeans124-log.md) にあります。
+
+- **同等性の検定の mvt は統計量の相関を使います** (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (|Q − θ₀| − δ)/SE で、
+  境界の近くでは s_j (Q_j − θ_j)/SE_j (s_j は Q_j − θ₀ の符号) のようにふるまうので、相関は s_i s_j ρ_ij です。R は推定値の相関
+  ρ_ij を使い、ρ_ij > 0 で符号が違うときに調整した p 値が小さくなりすぎます (族ごとの第一種の過誤率を守れません)。推定値の符号が
+  そろっていれば同じです (符号の違う 2 つの対比で R は 0.0027574、rStats.js は 0.0025922)。符号は推定値のもので (プラグイン)、
+  θ₀ の近くではデータで変わり、p 値もそれに伴って変わります。
+- **`delta` は要約の選択肢です** (`emmSummary`・`emmTest`)。R は `emmeans()` や `contrast()` に渡した delta も結果の既定として
+  持ちます。負の delta は R と同じく |δ| です。ベクトルや NaN はエラーです。
+- **exclude/include は値を確かめます。** R は知らないラベルや範囲外の位置を黙って無視し、重複では族の大きさが食い違い、
+  残りが 2 水準未満のとき・`poly` (無視する)・交互作用の対比では NA の "(nothing)" の行を返します。rStats.js はどれもエラーにします
+  (重複は 1 つと数えます)。別の `by` の群のラベル (水準の違う入れ子など) は、R と同じくその群にだけ効きます。
+- **入れ子: "(nothing)" の行は作りません。** 1 水準の入れ子には対比がありません。R は NA の "(nothing)" の行を足し、joint test に
+  "e" を付けます。rStats.js はその行を作りません。3 段の階層の proportional の重みは段ごとの度数になります (R は "Nonconforming
+  number of weights" で止まります)。入れ子のある数値の重みのベクトルはエラーです (R はどの段の数と比べるか示しません)。`by` と
+  入れ子のある `jointTests` はエラーです (R は NA の "(confounded)" の行だけを返します)。参照グリッドは入れ子の中の組み合わせだけを
+  持ちます (R はほかを重み 0 で持ち、表示しません)。
+- **1e-4 程度未満の Tukey の p 値。** df が小さいと R の ptukey はそこで 1 % ずれます (k 5、df 9 で R は 1.6482e-6、rStats.js は
+  1.6336e-6。スチューデント化された範囲の独立な積分と一致)。
+- **1e±300 の重み。** outer の重みが周辺の度数を掛ける前に、度数を 2 の冪で割ります。2 つの因子で平均する lm の重み 1e±200 で NaN に
+  なっていたのを直しました (1.23.0 の修正でもあります)。
+- 1.23.0 は "Tests are performed on the … scale" を "P values are …-tailed" の前に出していました。今は R の順です。

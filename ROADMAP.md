@@ -28,8 +28,8 @@ against R and are not a priority.
 
 ## Status
 
-1.23.0 (2026-11-29). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
-the first two of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0) are done. The full
+1.24.0 (2026-11-29). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
+the first three of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0 and 1.24.0) are done. The full
 list of functions is in the [README](README.md#what-is-included), the R functions and their rStats.js names in
 [docs/r-functions.md](docs/r-functions.md), and the known differences from R in
 [docs/differences-from-r.md](docs/differences-from-r.md).
@@ -47,7 +47,7 @@ list of functions is in the [README](README.md#what-is-included), the R function
 | Effect sizes, power and sample size | effectsize (Cohen's d, Hedges' g, eta, omega and epsilon squared with exact limits), `power.*.test`, pwr; epiR's trial designs, exact2x2's `powerPaired2x2`, powerSurvEpi, clinfun's `ph2simon` |
 | Model formulas | R's calls in every formula entry point (`log()`, `poly()`, `ns()`, `bs()`, `scale()`, `factor()`, `offset()`, transformed responses, `.`) with safe prediction on new data; `Surv()`, `strata()` and `cluster()` in coxph, survfit, survreg and coxZph (1.22.0; [docs/formulas.md](docs/formulas.md)) |
 | Linear models and analysis of variance | `lm`, `glm` (every family and link) with their summaries, residuals, influence measures, predictions, profile `confint` and `anova`; `aov` with `Error()` strata, car's `Anova` (types II and III), afex's `aov_ez`, `mauchly.test`; sandwich's `vcovHC`, `vcovCL` and lmtest's `coeftest`; `step`, `stepAIC`, `drop1`, `add1` (1.15.0); survey's `svyglm` |
-| Estimated marginal means | emmeans' `emmeans`, `ref_grid`, `contrast` (twelve methods, interaction and simple contrasts), `pairs`, `emtrends`, `joint_tests`, `regrid` and the summaries with all the adjustments (tukey, scheffe, sidak, bonferroni, dunnettx, mvt, p.adjust's) for lm, aov, glm, manova, lmer and glmer; the response scale (probabilities, rates, odds ratios); pbkrtest's Kenward-Roger df and adjusted covariance (`kenwardRoger`) (1.23.0, `/emmeans`) |
+| Estimated marginal means | emmeans' `emmeans`, `ref_grid`, `contrast` (twelve methods, interaction and simple contrasts), `pairs`, `emtrends`, `joint_tests`, `regrid` and the summaries with all the adjustments (tukey, scheffe, sidak, bonferroni, dunnettx, mvt, p.adjust's) for lm, aov, glm, manova, lmer and glmer; the response scale (probabilities, rates, odds ratios); pbkrtest's Kenward-Roger df and adjusted covariance (`kenwardRoger`) (1.23.0, `/emmeans`); equivalence, non-inferiority and non-superiority tests (`delta`), nested factors (`nesting`) and `exclude`/`include` (1.24.0) |
 | Mixed models | lme4's `lmer` and `glmer` (Laplace and adaptive Gauss-Hermite) with their summaries, predictions, profile and Wald `confint` and `simulate`; lmerTest's Satterthwaite tests and Type I/II/III `anova` (`/mixed`) |
 | Regression | MASS's `polr`, `rlm`, `stepAIC`, `nls` with self-starting models, quantreg's `rq`, geepack's `geeglm`, glmnet, nnet's `multinom` (1.14.0), AER's `tobit`, `betareg`, `loglin` and `loglm` (1.17.0), BradleyTerry2's `BTm` and qvcalc (1.18.0) (`/regression`) |
 | Survival analysis | `survdiff`, `survfit` (also weighted, robust and counting-process data), `coxph` (strata, cluster, robust variance), `coxZph`, `survreg`, `clogit` (1.12.0), cmprsk's `cuminc` and `crr`, survRM2's `rmst2`; time-dependent ROC (timeROC, survivalROC; 1.19.0) |
@@ -65,17 +65,17 @@ list of functions is in the [README](README.md#what-is-included), the R function
 
 The plan of 2026-11-29, in this order; each version also adds a chapter to the **analysis guide** (English and
 Japanese: a common analysis of medical and psychological research with R and rStats.js side by side, its examples run
-by the tests; chapter 1 comparing groups in 1.22.0, chapter 2 models and estimated marginal means in 1.23.0). The R
+by the tests; chapter 1 comparing groups in 1.22.0, chapter 2 models and estimated marginal means in 1.23.0, its section 5 on equivalence and nesting in 1.24.0). The R
 function or package each item is checked against is in brackets.
 
-1. **Ordinal models** [ordinal `clm`, `clmm`] (1.24.0): cumulative link models and their mixed version, for repeated
+1. **Ordinal models** [ordinal `clm`, `clmm`] (1.25.0): cumulative link models and their mixed version, for repeated
    rating-scale data.
-2. **Survival, continued** [coxme, survival's `frailty` and `tt`] (1.25.0): Cox models with random effects,
+2. **Survival, continued** [coxme, survival's `frailty` and `tt`] (1.26.0): Cox models with random effects,
    time-varying covariates and stratified models; the plot data of survminer-style survival tables and cumulative
    events.
-3. **Meta-analysis, the rest** [metafor] (1.26.0): `rma.mh`, `rma.peto`, `rma.glmm` and the multilevel `rma.mv`; the
+3. **Meta-analysis, the rest** [metafor] (1.27.0): `rma.mh`, `rma.peto`, `rma.glmm` and the multilevel `rma.mv`; the
    level of meta's heterogeneity intervals checked against R.
-4. **Tests, the rest** (1.27.0): PMCMRplus's Conover, Nemenyi and Williams tests, Kendall's W, Scheffé's method, the
+4. **Tests, the rest** (1.28.0): PMCMRplus's Conover, Nemenyi and Williams tests, Kendall's W, Scheffé's method, the
    rest of pROC (partial AUC intervals and others); the plot data of Bland-Altman plots and control charts.
 
 ## Left out by decision
@@ -83,9 +83,10 @@ function or package each item is checked against is in brackets.
 Each version's behaviour document (`oracle/*-behaviour.md`, "Choices" or "rStats.js's choices") records what was left
 out and why. The main ones:
 
-- **Estimated marginal means** (1.23.0): equivalence tests (`delta`), `bias.adjust`, counterfactuals, nesting,
-  two-sided specs, `mult.levs`, the `(confounded)` rows of joint tests and the comparison arrows of
-  `plot(emm, comparisons = TRUE)` ([oracle/emmeans-behaviour.md](oracle/emmeans-behaviour.md)).
+- **Estimated marginal means** (1.23.0): `bias.adjust`, counterfactuals, two-sided specs, `mult.levs`, the
+  `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`
+  ([oracle/emmeans-behaviour.md](oracle/emmeans-behaviour.md); `delta`, `nesting` and `exclude`/`include` added in
+  1.24.0).
 - **Mixed models**: bootstrap intervals, profiles of `nAGQ > 1` fits and of the dispersion, `newparams` and
   `allow.new.levels` in `simulate`, inverse Gaussian simulation.
 - **Meta-analysis** (metafor, 1.5.0): `ranktest`, the estimators `PMM`, `GENQ` and `GENQM` (`rma.mh`, `rma.peto`,

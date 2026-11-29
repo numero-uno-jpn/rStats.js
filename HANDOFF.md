@@ -1,7 +1,100 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
-最終更新: 2026-11-29 (セッション 45、Mac mini: **1.23.0 (推定周辺平均と対比) が作業ブランチ `dev/emmeans-1.23` で完成** (Issue #573、R の実験 0〜7、実装・照合・端のケース・文書・訳・デモ・版 1.23.0)。次は下の「セッション 46 で最初にやること: 1.23.0 の確認と公開」から。以前: 2026-11-29 (セッション 44 の終わり、Mac mini: **1.22.0 を公開** (式の拡張)。1.23.0 の準備を一部始めた (イメージ・チェッカー・範囲の決定、手元の作業ブランチ `dev/emmeans-1.23`)。次は下の「セッション 45 で最初にやること: 1.23.0 の準備の続き」から。以前: 2026-11-29 (セッション 44、Mac mini: 1.22.0 の準備が済んだ (Issue #572、手元の作業ブランチ `dev/formula-1.22`、R の実験 1〜4、仕様書 `oracle/formula-behaviour.md`、Choices はユーザーが全部推奨どおりに決めた)。次は下の「セッション 44 の続き: 1.22.0 の実装」から。以前: 2026-11-29 (セッション 43 の終わり、Mac mini: ROADMAP の 11〜16 と **1.22.0 (式の拡張) の範囲**を決めた。次のセッションは下の「セッション 44 で最初にやること: 1.22.0 (式の拡張) の準備」から。以前: 2026-11-28 (セッション 43 の終わり、Mac mini: **1.21.0 を公開** (描画用のデータ `/plot`)。次のセッションは下の「セッション 44 で最初にやること」から。以前: 2026-11-28 (セッション 43、Mac mini: 1.21.0 = 描画用のデータ関数の範囲をユーザーが決め、**1.21.0 が作業ブランチ `dev/plot-1.21` で完成** (実装・照合・訳・版まで)。次は下の「セッション 43 の続き: 1.21.0 (描画用のデータ)」の「残り」(ユーザーの確認と公開) から。以前: 2026-11-28 (セッション 42 の終わり、Mac mini: **1.20.0 を公開** (時系列とメタ分析)。次のセッションは下の「セッション 43 で最初にやること (1.20.0 公開後)」から。以前: 2026-11-28 (セッション 42 の終わり、Mac mini: **1.20.0 が作業ブランチで完成** (端のケース・文書・デモ・版 1.20.0、全体のテスト 5810 通過、先頭は下の節)。残りはユーザーの確認と公開。次は下の「セッション 43 で最初にやること」から。以前: 2026-11-28 (セッション 42、尺度以外の軸の一巡目 (ログ 107) と、ユーザーの決定による R への合わせと ets の高速化 (ログ 108)。以前: 2026-11-27 夜 (セッション 41 の終わり、Mac mini: 時系列の端のケースの一巡目 (尺度) を修正 (`dbadc278`、ログ 104)、ets の最適化を改善 (`b58afb40`、ログ 105)、最終桁の差は macOS の libm (ログ 106)。次のセッションは下の「セッション 42 で最初にやること」から。以前: 2026-11-27 夜 (セッション 40 の終わり、Mac mini: 未解決 A・B を解決、1.20.0 の時系列・meta・netmeta を全部実装し R と照合、配線・日本語訳まで。残りは端のケースの修正から。次のセッションは下の「セッション 41 で最初にやること」から。以前: 2026-11-27 夜 (セッション 39 の終わり、Mac mini: 1.20.0 の時系列の大部分を実装 (作業ブランチ `dev/ts-meta-1.20`、手元だけ、最後のコミット `92fac09b` の後に HANDOFF)。次のセッションは下の「セッション 40 で最初にやること」から。以前: 2026-11-26 (セッション 38、Mac mini: 1.20.0 の準備が済んだ (Issue #570、作業ブランチ `dev/ts-meta-1.20`、イメージ、チェッカー)。時系列の R の実験 1〜13 (arima・forecast の Arima・tseries・stats の土台) が済んだ。以前: 2026-11-26 (セッション 37、Mac mini: 1.19.0 (時間依存 ROC) を公開し、1.20.0 の範囲を決めた (時系列とメタ分析、下の節)。次は準備。以前: 2026-11-26 (セッション 36 の終わり、Mac mini: **1.18.0 を公開** (管理図・一対比較、1.16.0・1.17.0 の極端な尺度の修正)。次は 1.19.0 の範囲を決める (下の節)。以前: 2026-11-25 (セッション 36 の続き、**1.18.0 が作業ブランチ `dev/qcc-bt-1.18` でほぼ完成** (実装・fixture・端のケース 2 回・配線・デモ・文書・版 1.18.0)。残りはユーザーの確認と公開 (下の節)。以前: 2026-11-25 (セッション 36、1.18.0 の R の実験が済んだ)。以前: 2026-11-25 (セッション 35 の終わり、Mac mini: **1.17.0 を公開** (tobit・betareg・loglin・loglm、survreg の parms)。1.18.0 = 管理図と一対比較の範囲をユーザーが決め、準備済み (Issue #568、作業ブランチ `dev/qcc-bt-1.18`)。次は R の実験から (下の節)。以前: 2026-11-25 (セッション 35、1.17.0 が作業ブランチで完成。以前: 2026-11-25 (セッション 34 の終わり、Mac mini: **1.16.0 を公開** (mediate・simSlopes・johnsonNeyman・sobelTest・mediationMonteCarlo・moderatedMediation・mvrnorm)。次は 1.17.0 = Tobit 回帰・ベータ回帰・対数線形モデル、範囲はユーザーが決めた (下の節)、準備から)。以前: 2026-11-25 (セッション 34、1.16.0 が作業ブランチで完成)。以前: 2026-11-25 (セッション 33 の終わり、Mac mini: **1.15.0 を公開** (step・stepAIC・drop1・add1・extractAIC、glm の式の入口)。次は 1.16.0 = 媒介・調整・調整媒介分析、範囲はユーザーが決めた (下の節))。以前: 2026-11-25 (セッション 33、1.15.0 の範囲を決め、glm の式の入口と step 本体を実装)。以前: 2026-11-24 (セッション 32 の終わり、Mac mini: **1.14.0 を公開** (`/regression` の multinom とその関数)。次は 1.15.0 = 変数選択 (`step`・`stepAIC`、ROADMAP の 4)、範囲を決めるところから (下の節))。以前: 2026-11-24 (セッション 32、Mac mini: 1.14.0 を版 1.14.0 まで済み)。以前: 2026-11-24 (セッション 31 の終わり、Mac mini: **1.13.0 を公開** (`/causal` の weightit・trimWeights・weightSummary、`/tests` の svyglm・survfitCoxph、整数でない重みの survfit)。次の作業は未定 (ROADMAP の 3 = 多項ロジスティック回帰 `multinom` から))。以前: 2026-11-24 (セッション 31 の続き、Mac mini: 1.13.0 の fixture・実装・端のケース・文書 (英・日)・訳・デモまで済み)。以前: 2026-11-24 (セッション 31、Mac mini: 1.13.0 (IPTW) の準備。作業ブランチ `dev/iptw-1.13` (手元だけ)、Issue #563、イメージとチェッカーに WeightIt・CBPS・survey・sandwich、最初の R の実験 `experiments/iptw113` と仕様書 `oracle/weightit-behaviour.md`、Choices をユーザーが決めた。次は fixture と実装)。以前: 2026-11-24 (セッション 30 の終わり、Mac mini: **1.12.0 を公開** (`/causal` の match・matchWeights・balTab・tableOneSmd、`/tests` の clogit)。次は 1.13.0 = IPTW、範囲はユーザーが決めた (下の節))。以前: 2026-11-24 (セッション 30、Mac mini: 1.12.0 (マッチング) の準備。作業ブランチ `dev/psm-1.12` (手元だけ)、Issue #562、イメージとチェッカーに Matching・cobalt・tableone、最初の R の実験 3 本と仕様書の下書き `oracle/match-behaviour.md`。Match・バランス・clogit を実装して R と一致、端のケースも点検、訳・文書・デモ・版 1.12.0 まで済み。次は main への push とタグ)。以前: 2026-11-24 (セッション 29 の終わり、Mac mini: **1.11.0 を公開** (acf・pacf・ccf の `/timeseries`、ca・caSummary・caCoord・mjca・sammon・isoMDS)。次は 1.12.0 = 傾向スコア (ROADMAP の新しい 1 番)、範囲を決めるところから)。以前: 2026-11-24 (セッション 29: 1.11.0 の作業ブランチは完成、GitHub Actions が支払いのロックで止まっていて取り込み待ち)。以前: 2026-11-23 (セッション 29 の始め、Mac mini: 1.11.0 の範囲をユーザーが決めた (mjca も入れる、ほかは推奨どおり)。準備が全部済んだ (Issue #560・draft PR #561・作業ブランチ `work/ca-acf-mds-1.11`)。段階 1 も済み、Decisions を決めて choices・fixture・段階 2 の指示を置いた (ブランチ `40aa5d94`)。次は ChatGPT の段階 2 (実装))。以前: 2026-11-23 (セッション 28 の終わり、Mac mini: **1.10.0 を公開** (dist・hclust・cutree・kmeans・cmdscale)。次は 1.11.0 = ca・acf・pacf・isoMDS・sammon、1.12.0 = arima (ユーザーの決定)。範囲を決めるところから)。以前: 2026-11-22 夜 (セッション 28、Mac mini: 1.10.0 の範囲をユーザーが決め (全部推奨どおり)、準備 (チェッカー・R の実験・指示書) を main に置き、Issue #556・draft PR #557 を作った。段階 1 を終え、次は ChatGPT の段階 2)。以前: 2026-11-22 夜 (セッション 27 の終わり、Mac mini: **1.9.0 を公開** (T2・Page・Grubbs、manova・lda・cancor)。次は 1.10.0 = クラスタ分析と多次元尺度法 (ユーザーの決定)、範囲を決めるところから)。以前: 2026-11-22 (セッション 27 の始め、Mac mini: 1.9.0 の範囲を決め、準備中)。以前: 2026-11-22 (セッション 26 の終わり、Mac mini: **1.8.0 を公開** (rq・geeglm・glmnet)。次は 1.9.0 = 小さな検定 3 つ + 多変量 3 つ (ユーザーの決定)、範囲を決めるところから)。以前: 2026-11-20 夜 (セッション 26 の始め: 1.8.0 の範囲を決め、準備)。以前: 2026-11-20 夕 (セッション 25 の終わり、Mac mini: **1.7.0 を公開** (回帰 polr・rlm・nls、`/regression`)。次の作業は未定 (ROADMAP の 2 = 1.8.0)。以前: 2026-11-20 昼 (セッション 25、Mac mini: 段階 3 の端の入力の直しも済み (最後は私が引き継いだ)。次は「nls の後」の配線と文書)。以前: 2026-11-19 深夜 (セッション 24、polr・rlm は完了、nls を ChatGPT に依頼)。以前: 2026-11-19 (セッション 23、1.6.0 を公開 (混合モデルの confint と simulate))。以前: 2026-11-17 (セッション 22、1.5.0 を公開)。その前: 2026-11-16 (セッション 21、Mac mini: 1.4.0 を公開、同時刻の Gray の検定を ChatGPT がクリーンルームで修正 (1.4.1 に入る、未公開)、外注用の R の実験の仕組みを作った。次は ROADMAP の 1 番)
+最終更新: 2026-11-29 (セッション 46、Mac mini: **1.24.0 (推定周辺平均の続き: delta・nesting・exclude/include) が作業ブランチ `dev/next-1.24` で完成** (Issue #574、R の実験 0〜5b、実装・照合・端のケース・文書英日・訳・デモ・版 1.24.0)。次は下の「セッション 47 で最初にやること: 1.24.0 の確認と公開」から。以前: 2026-11-29 (セッション 45 の終わり、Mac mini: **1.23.0 を公開** (推定周辺平均と対比、`/emmeans`)。次は下の「セッション 46 で最初にやること: 1.24.0 の範囲を決める」から。以前: 2026-11-29 (セッション 45、Mac mini: **1.23.0 (推定周辺平均と対比) が作業ブランチ `dev/emmeans-1.23` で完成** (Issue #573、R の実験 0〜7、実装・照合・端のケース・文書・訳・デモ・版 1.23.0)。次は下の「セッション 46 で最初にやること: 1.23.0 の確認と公開」から。以前: 2026-11-29 (セッション 44 の終わり、Mac mini: **1.22.0 を公開** (式の拡張)。1.23.0 の準備を一部始めた (イメージ・チェッカー・範囲の決定、手元の作業ブランチ `dev/emmeans-1.23`)。次は下の「セッション 45 で最初にやること: 1.23.0 の準備の続き」から。以前: 2026-11-29 (セッション 44、Mac mini: 1.22.0 の準備が済んだ (Issue #572、手元の作業ブランチ `dev/formula-1.22`、R の実験 1〜4、仕様書 `oracle/formula-behaviour.md`、Choices はユーザーが全部推奨どおりに決めた)。次は下の「セッション 44 の続き: 1.22.0 の実装」から。以前: 2026-11-29 (セッション 43 の終わり、Mac mini: ROADMAP の 11〜16 と **1.22.0 (式の拡張) の範囲**を決めた。次のセッションは下の「セッション 44 で最初にやること: 1.22.0 (式の拡張) の準備」から。以前: 2026-11-28 (セッション 43 の終わり、Mac mini: **1.21.0 を公開** (描画用のデータ `/plot`)。次のセッションは下の「セッション 44 で最初にやること」から。以前: 2026-11-28 (セッション 43、Mac mini: 1.21.0 = 描画用のデータ関数の範囲をユーザーが決め、**1.21.0 が作業ブランチ `dev/plot-1.21` で完成** (実装・照合・訳・版まで)。次は下の「セッション 43 の続き: 1.21.0 (描画用のデータ)」の「残り」(ユーザーの確認と公開) から。以前: 2026-11-28 (セッション 42 の終わり、Mac mini: **1.20.0 を公開** (時系列とメタ分析)。次のセッションは下の「セッション 43 で最初にやること (1.20.0 公開後)」から。以前: 2026-11-28 (セッション 42 の終わり、Mac mini: **1.20.0 が作業ブランチで完成** (端のケース・文書・デモ・版 1.20.0、全体のテスト 5810 通過、先頭は下の節)。残りはユーザーの確認と公開。次は下の「セッション 43 で最初にやること」から。以前: 2026-11-28 (セッション 42、尺度以外の軸の一巡目 (ログ 107) と、ユーザーの決定による R への合わせと ets の高速化 (ログ 108)。以前: 2026-11-27 夜 (セッション 41 の終わり、Mac mini: 時系列の端のケースの一巡目 (尺度) を修正 (`dbadc278`、ログ 104)、ets の最適化を改善 (`b58afb40`、ログ 105)、最終桁の差は macOS の libm (ログ 106)。次のセッションは下の「セッション 42 で最初にやること」から。以前: 2026-11-27 夜 (セッション 40 の終わり、Mac mini: 未解決 A・B を解決、1.20.0 の時系列・meta・netmeta を全部実装し R と照合、配線・日本語訳まで。残りは端のケースの修正から。次のセッションは下の「セッション 41 で最初にやること」から。以前: 2026-11-27 夜 (セッション 39 の終わり、Mac mini: 1.20.0 の時系列の大部分を実装 (作業ブランチ `dev/ts-meta-1.20`、手元だけ、最後のコミット `92fac09b` の後に HANDOFF)。次のセッションは下の「セッション 40 で最初にやること」から。以前: 2026-11-26 (セッション 38、Mac mini: 1.20.0 の準備が済んだ (Issue #570、作業ブランチ `dev/ts-meta-1.20`、イメージ、チェッカー)。時系列の R の実験 1〜13 (arima・forecast の Arima・tseries・stats の土台) が済んだ。以前: 2026-11-26 (セッション 37、Mac mini: 1.19.0 (時間依存 ROC) を公開し、1.20.0 の範囲を決めた (時系列とメタ分析、下の節)。次は準備。以前: 2026-11-26 (セッション 36 の終わり、Mac mini: **1.18.0 を公開** (管理図・一対比較、1.16.0・1.17.0 の極端な尺度の修正)。次は 1.19.0 の範囲を決める (下の節)。以前: 2026-11-25 (セッション 36 の続き、**1.18.0 が作業ブランチ `dev/qcc-bt-1.18` でほぼ完成** (実装・fixture・端のケース 2 回・配線・デモ・文書・版 1.18.0)。残りはユーザーの確認と公開 (下の節)。以前: 2026-11-25 (セッション 36、1.18.0 の R の実験が済んだ)。以前: 2026-11-25 (セッション 35 の終わり、Mac mini: **1.17.0 を公開** (tobit・betareg・loglin・loglm、survreg の parms)。1.18.0 = 管理図と一対比較の範囲をユーザーが決め、準備済み (Issue #568、作業ブランチ `dev/qcc-bt-1.18`)。次は R の実験から (下の節)。以前: 2026-11-25 (セッション 35、1.17.0 が作業ブランチで完成。以前: 2026-11-25 (セッション 34 の終わり、Mac mini: **1.16.0 を公開** (mediate・simSlopes・johnsonNeyman・sobelTest・mediationMonteCarlo・moderatedMediation・mvrnorm)。次は 1.17.0 = Tobit 回帰・ベータ回帰・対数線形モデル、範囲はユーザーが決めた (下の節)、準備から)。以前: 2026-11-25 (セッション 34、1.16.0 が作業ブランチで完成)。以前: 2026-11-25 (セッション 33 の終わり、Mac mini: **1.15.0 を公開** (step・stepAIC・drop1・add1・extractAIC、glm の式の入口)。次は 1.16.0 = 媒介・調整・調整媒介分析、範囲はユーザーが決めた (下の節))。以前: 2026-11-25 (セッション 33、1.15.0 の範囲を決め、glm の式の入口と step 本体を実装)。以前: 2026-11-24 (セッション 32 の終わり、Mac mini: **1.14.0 を公開** (`/regression` の multinom とその関数)。次は 1.15.0 = 変数選択 (`step`・`stepAIC`、ROADMAP の 4)、範囲を決めるところから (下の節))。以前: 2026-11-24 (セッション 32、Mac mini: 1.14.0 を版 1.14.0 まで済み)。以前: 2026-11-24 (セッション 31 の終わり、Mac mini: **1.13.0 を公開** (`/causal` の weightit・trimWeights・weightSummary、`/tests` の svyglm・survfitCoxph、整数でない重みの survfit)。次の作業は未定 (ROADMAP の 3 = 多項ロジスティック回帰 `multinom` から))。以前: 2026-11-24 (セッション 31 の続き、Mac mini: 1.13.0 の fixture・実装・端のケース・文書 (英・日)・訳・デモまで済み)。以前: 2026-11-24 (セッション 31、Mac mini: 1.13.0 (IPTW) の準備。作業ブランチ `dev/iptw-1.13` (手元だけ)、Issue #563、イメージとチェッカーに WeightIt・CBPS・survey・sandwich、最初の R の実験 `experiments/iptw113` と仕様書 `oracle/weightit-behaviour.md`、Choices をユーザーが決めた。次は fixture と実装)。以前: 2026-11-24 (セッション 30 の終わり、Mac mini: **1.12.0 を公開** (`/causal` の match・matchWeights・balTab・tableOneSmd、`/tests` の clogit)。次は 1.13.0 = IPTW、範囲はユーザーが決めた (下の節))。以前: 2026-11-24 (セッション 30、Mac mini: 1.12.0 (マッチング) の準備。作業ブランチ `dev/psm-1.12` (手元だけ)、Issue #562、イメージとチェッカーに Matching・cobalt・tableone、最初の R の実験 3 本と仕様書の下書き `oracle/match-behaviour.md`。Match・バランス・clogit を実装して R と一致、端のケースも点検、訳・文書・デモ・版 1.12.0 まで済み。次は main への push とタグ)。以前: 2026-11-24 (セッション 29 の終わり、Mac mini: **1.11.0 を公開** (acf・pacf・ccf の `/timeseries`、ca・caSummary・caCoord・mjca・sammon・isoMDS)。次は 1.12.0 = 傾向スコア (ROADMAP の新しい 1 番)、範囲を決めるところから)。以前: 2026-11-24 (セッション 29: 1.11.0 の作業ブランチは完成、GitHub Actions が支払いのロックで止まっていて取り込み待ち)。以前: 2026-11-23 (セッション 29 の始め、Mac mini: 1.11.0 の範囲をユーザーが決めた (mjca も入れる、ほかは推奨どおり)。準備が全部済んだ (Issue #560・draft PR #561・作業ブランチ `work/ca-acf-mds-1.11`)。段階 1 も済み、Decisions を決めて choices・fixture・段階 2 の指示を置いた (ブランチ `40aa5d94`)。次は ChatGPT の段階 2 (実装))。以前: 2026-11-23 (セッション 28 の終わり、Mac mini: **1.10.0 を公開** (dist・hclust・cutree・kmeans・cmdscale)。次は 1.11.0 = ca・acf・pacf・isoMDS・sammon、1.12.0 = arima (ユーザーの決定)。範囲を決めるところから)。以前: 2026-11-22 夜 (セッション 28、Mac mini: 1.10.0 の範囲をユーザーが決め (全部推奨どおり)、準備 (チェッカー・R の実験・指示書) を main に置き、Issue #556・draft PR #557 を作った。段階 1 を終え、次は ChatGPT の段階 2)。以前: 2026-11-22 夜 (セッション 27 の終わり、Mac mini: **1.9.0 を公開** (T2・Page・Grubbs、manova・lda・cancor)。次は 1.10.0 = クラスタ分析と多次元尺度法 (ユーザーの決定)、範囲を決めるところから)。以前: 2026-11-22 (セッション 27 の始め、Mac mini: 1.9.0 の範囲を決め、準備中)。以前: 2026-11-22 (セッション 26 の終わり、Mac mini: **1.8.0 を公開** (rq・geeglm・glmnet)。次は 1.9.0 = 小さな検定 3 つ + 多変量 3 つ (ユーザーの決定)、範囲を決めるところから)。以前: 2026-11-20 夜 (セッション 26 の始め: 1.8.0 の範囲を決め、準備)。以前: 2026-11-20 夕 (セッション 25 の終わり、Mac mini: **1.7.0 を公開** (回帰 polr・rlm・nls、`/regression`)。次の作業は未定 (ROADMAP の 2 = 1.8.0)。以前: 2026-11-20 昼 (セッション 25、Mac mini: 段階 3 の端の入力の直しも済み (最後は私が引き継いだ)。次は「nls の後」の配線と文書)。以前: 2026-11-19 深夜 (セッション 24、polr・rlm は完了、nls を ChatGPT に依頼)。以前: 2026-11-19 (セッション 23、1.6.0 を公開 (混合モデルの confint と simulate))。以前: 2026-11-17 (セッション 22、1.5.0 を公開)。その前: 2026-11-16 (セッション 21、Mac mini: 1.4.0 を公開、同時刻の Gray の検定を ChatGPT がクリーンルームで修正 (1.4.1 に入る、未公開)、外注用の R の実験の仕組みを作った。次は ROADMAP の 1 番)
 
+
+## セッション 47 で最初にやること: 1.24.0 の確認と公開 (2026-11-29、セッション 46 の終わりに書いた)
+
+**状態:** 手元の作業ブランチ `dev/next-1.24` (push していない、main `5f8e1898` = v1.23.0 の上)。版は 1.24.0 (package.json・
+package-lock、CHANGELOG 2026-11-29、README・ROADMAP 英日、demo/app.js の VERSION)。ユーザーの指示 (2026-11-29): Issue は文案どおり
+作る (#574 を作った)、席を外す間に版 1.24.0 まで、Choices は推奨で決めて [to confirm] で記録、収まらなければ exclude/include →
+nesting の順で削る (全部収まった)、最後に端のケース・桁落ち・overflow・underflow を包括的に点検。Issue #574 へのコメント (実験の
+まとめ) はまだ書いていない (GitHub への書き込みなので確かめてから)。
+**できたこと:**
+- R の実験 (`experiments/emmeans124-*.R`・`.json`、時系列のログ `experiments/emmeans124-log.md`、補助 `experiments/rx.sh`):
+  0 ヘルプと vignette (文書)、1・1b delta と side (help の式が完全に一致、注記の順、mvt は推定値の相関)、2・2b nesting (検出の
+  規則をデータと項で切り分け、段階の平均、族の大きさ、joint tests)、3 exclude/include、4 実装中の確認 (R の ptukey は 1e-4 未満で
+  最大 1.5 % ずれる: 独立な積分で rStats.js が正しい)、5・5b 端のケース ("varying family sizes" の規則)。
+- 仕様書 `oracle/emmeans-behaviour.md` の「1.24.0」(R の挙動、**Choices 14〜21 に [to confirm]**)。
+- 実装: `src/models/emmeans.ts` (summary の `delta`・side の綴り・注記の順の修正、mvt の同等性は統計量の相関 (Choice 15)、
+  emmeans を段階の平均 `averageStage` に、contrast の `exclude`/`include` と群ごとの tukey の族 `rowFam`、入れ子の by の列順、
+  jointTests の入れ子の項 `nestedTermTest`、df が全部 NaN なら asymp の列)、`src/models/emmGrid.ts` (`nesting` の解析・検出・
+  グリッドの絞り込み・注記、nuisance との組み合わせ、重みの 2 の冪の正規化)。
+- テスト: `test/emmeans124.test.ts` (fixture `oracle/emmeans124.R` = 実験の写し `oracle/_emmeans124-*.R`)、
+  `test/emmeans124edge.test.ts` (1 水準の入れ子・欠損・保った共変量・delta の 1e±300 と 2^±1000・最大の delta・推定不能・
+  重み 1e±300 と outer の積・60 の入れ子・真偽値と数値の因子・nuisance・3 段の階層の尺度)、`test/guide02.test.ts` に第 5 節。
+- 文書: 手引き第 2 章の第 5 節「同等性と入れ子の因子」(英日、`oracle/guide02.R` に値)、`docs/differences-from-r.md` (英日) の
+  「Estimated marginal means, continued (1.24.0)」、`docs/api-reference.md` (英日) の例、CHANGELOG、README・ROADMAP 英日
+  (Next の 1 を消して番号を詰めた)、llms.txt、API の日本語訳 6 件 (`docs/ja/api/estimated-marginal-means.json`、未訳 0)、
+  デモの例 2 つ (`emm-equivalence`・`emm-nesting-exclude`、models のタブ)。
+**端のケースの点検 (ユーザーが毎回確かめる):** 点検したもの: delta の尺度 1e±300・2^±1000 (R は SE が Inf・NaN・0、rStats.js は
+t・p 不変)、delta の最大値・最小値・Inf・負・0・NaN・ベクトル、推定不能な行、mvt の同等性の符号・null・片側、重み 1e±300
+(outer の積の overflow を修正、1.23.0 からの不具合)、入れ子の応答・共変量の尺度 1e±300、1 水準の入れ子、欠損、大きな入れ子 (60
+水準)、3 段の階層、真偽値・数値の因子、nuisance、exclude の不正な値・重複・別の群のラベル・残り 1 水準、tukey の小さな p (R の
+ptukey の誤差)。glmer・regrid・manova と入れ子の組み合わせも確認 (manova の別名の列で平均が全部 NaN になる 1.23.0 からの不具合を修正)。
+入れ子のある lmer の KR の速さも確認 (n = 2400 で最初の要約が 0.7 秒、n² で増えるのは 1.23.0 と同じ、ログ 8)。未点検の軸は残っていない。
+**検証:** 全体のテスト 699 ファイル・6449 件通過 (38 skip)、`npm run test:browser` (dist の 16/16 ×2、デモ 1315/1315)、size。
+デモの R の値 (`demo/r-results.json`) は作り直した。
+**後日の作業 (ユーザーの指示、2026-11-29、忘れないこと): emmeans の開発者への報告。** 同等性の検定 (`delta` > 0、`side` 0) を
+`adjust = "mvt"` で調整するとき、R は推定値の相関 ρ_ij を使う。検定統計量 (|Q_j − θ₀| − δ)/SE_j の境界での相関は s_i s_j ρ_ij
+(s_j は Q_j − θ₀ の符号)。実験 1b.2: 符号の違う 2 つの対比で R 0.0027574・0.99829、反転すると 0.0025922・0.96820。ユーザーが外部の
+LLM に R のソースを読ませた意見 (ログ 9、コードの引用なし): 符号を扱う処理がなく見落としの可能性が高い、ρ_ij > 0 で符号が違うと
+p が小さくなりすぎて FWER を守れない。**ユーザーの決定: R のバグとして扱い、rStats.js は推定値の符号で反転する形 (Choice 15)。**
+**報告済み (2026-11-29、ユーザー): https://github.com/rvlenth/emmeans/issues/598** (再現は `experiments/emmeans124-report.R`、
+PlantGrowth で R の mvt が Bonferroni より小さい、ログ 10)。**返事待ち。** 開発者の答えしだいで rStats.js を見直す
+(`src/models/emmeans.ts` の mvt の節。全符号の組の最大を取る案も報告に書いてある)。
+**Choices 14〜21 はユーザーが 1 つずつ確認済み (2026-11-29):** 15 は符号を反転する形、ほかはそのまま。ただし 17 は、既存のグリッドに
+`nesting` を渡すと (黙って無視していたのを) エラーにした。
+**ユーザーに確かめること:** 1. よければ公開の手順 (これまでどおり): main に squash の 1 コミット → push → CI → タグ v1.24.0 → npm の承認 → 公開後の
+確認 (jsDelivr の dist/emmeans.js・Pages の手引き第 2 章 (英日)・API (英日)・デモ)。証拠のタグ `archive/emmeans-1.24`。
+2. Issue #574 に実験のまとめのコメントを書き、閉じる。
+**守ること:** push・タグ・公開・GitHub への書き込みはユーザーの確認なしにしない。R・GPL のソースは読まない。
+
+## セッション 46 で最初にやること: 1.24.0 (推定周辺平均の続き) の準備 (2026-11-29、セッション 45 の終わりに書いた)
+
+**1.23.0 の公開 (済み、2026-11-29):** main `5f8e1898` (= タグ v1.23.0)。main は 3 コミット: `462a39e0` (作業ブランチの
+squash、中身は同じ)、`d4887713` (ROADMAP 英日の書き直し、ユーザーの依頼)、`5f8e1898` (最初の CI の browser の失敗の修正:
+dist/rstats.js と分野別のファイルの間で fit の情報を globalThis の WeakMap で共有、qmvt を 2 段階に)。CI (Node 22・24、
+ブラウザ)・Pages・Release が緑、npm 1.23.0 (latest、stage id `f6d2d178-...` をユーザーが承認)。証拠のタグ
+`archive/emmeans-1.23` (= `6427f41a`、push 済み)、Issue #573 にクリーンルームの記録のコメントを書いて閉じた。公開後の確認:
+jsDelivr の dist (emmeans.js・rstats.js・plot.js) が 200、Pages の手引き第 2 章 (英日)・API v1.23.0 (英日)、公開中のデモで
+R との比較 334/334・ページのエラーなし。
+**手元のブランチ:** `dev/emmeans-1.23` は残してある (消すならユーザーに確かめる。中身は archive/emmeans-1.23)。
+**Choices の見直し (済み、2026-11-29、ユーザー):** 5 dunnettx は厳密のまま、2 要約は列の形のまま、3 データは参照のまま、
+13 mvt は上限なしのまま (ユーザーが選んだ)。9 のうち `delta` (同等性・非劣性・非優越性)・`nesting`・`exclude`/`include` を
+**1.24.0** で足す (ユーザーの決定、版も)。ROADMAP (英日) の Next を 1 つずつ後ろへずらした (順序のあるモデルは 1.25.0)。
+仕様書の [to confirm] の印は外し、見直しの結果を書いた。この変更は手元の `dev/next-1.24` にコミット (push していない)。
+**次:** 1.24.0 の準備: Issue を作る (GitHub への書き込みなので確かめる)、R の実験 (`experiments/emmeans124-*`: summary の
+`delta` と `side` の定義 (help の "Tests of significance, nonsuperiority, noninferiority, or equivalence" の節)、nesting の
+自動検出と指定・入れ子ごとの平均、`exclude`/`include` の各方法での係数と既定の調整)、仕様書、実装、端のケース。
+**新しいセッションの始め方 (ユーザーの指示「新しいセッションでやる」、2026-11-29):**
+1. `cd ~/repos/EMUYN/rStats.js && git checkout dev/next-1.24` (main `5f8e1898` = v1.23.0 の上に HANDOFF・仕様書・ROADMAP の
+   2 コミット。push していない。1.24.0 の作業もこのブランチで続け、公開時に main へ squash)。
+2. Issue の文案 (下) をユーザーに見せ、了承を得てから `gh issue create` で作る。
+3. R の実験は 1.23.0 と同じ手順: `node scripts/r-experiment-check.mjs experiments/<名前>.R` → `docker run --rm --network none
+   --platform linux/amd64 -v "$PWD/experiments:/e:ro" rstats-oracle-amd64:4.6.2 Rscript /e/<名前>.R > experiments/<名前>.json`
+   (補助の rx.sh を書くとよい)。ログ `experiments/emmeans124-log.md` に時系列で (外れも)。ヘルプは文書なので読んでよい
+   (`tools::Rd_db("emmeans")` を `tools::Rd2txt` で。チェッカーは tools を許さないのでスクリプトは残さず、ログに書く)。
+   R のコンテナは同時に 1 つだけ。mvtnorm の高精度の計算は x86_64 のエミュレーションで遅い (1.23.0 で 25 分かかって止めた)。
+4. 実装の入口: `src/models/emmeans.ts` (summary の `side` は済み、`delta` を足す。contrast の方法に exclude/include)、
+   `src/models/emmGrid.ts` (nesting: 参照グリッドの入れ子の検出と `nesting` オプション、emmeans の平均を入れ子ごとに)。
+   fixture は `oracle/emmeans124.R` (実験の写しを `oracle/_emmeans124-*.R` にして sys.source、1.23.0 と同じ方式)。
+5. 公開まで 1.23.0 と同じ: 端のケースの包括的な点検 (ユーザーが毎回確かめる)、文書 (英日)・API の訳 (`node
+   scripts/api-ja-extract.mjs` → Haiku のエージェント 1 体)・デモの例・版、CI の browser のジョブ (デモの読み込みは 20 秒以内:
+   重い例を入れない)、証拠のタグ `archive/emmeans-1.24`、Issue に記録のコメント。
+
+**Issue の文案 (未作成):**
+- タイトル: `1.24.0: estimated marginal means, continued (delta, nesting, exclude/include)`
+- 本文: "1.24.0: the parts of emmeans left out of 1.23.0 that the user chose to add (review of 1.23.0's choices,
+  2026-11-29): **equivalence, non-inferiority and non-superiority tests** (summary's `delta` with `side`, TOST); **nested
+  factors** (`nesting`: detected from the model and given, marginal means within the nests, contrasts and joint tests
+  with nesting); **`exclude` and `include`** of the contrast methods. With the edge-case checks from the start (scales,
+  empty nests, one-level nests, delta of 0 and huge, one-sided with each adjustment). Clean room as before: no source of
+  R or of the packages; the help pages, the papers and the exported functions' output; experiments checked with
+  `scripts/r-experiment-check.mjs`, run on x86_64 R 4.6.2, kept in `experiments/emmeans124*` with the log in time order.
+  Working branch `dev/next-1.24` (local)."
+
+**守ること:** push・タグ・公開・GitHub への書き込みはユーザーの確認なしにしない。R・GPL のソースは読まない。
 
 ## セッション 46 で最初にやること: 1.23.0 の確認と公開 (2026-11-29、セッション 45 の終わりに書いた)
 
