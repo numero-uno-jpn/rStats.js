@@ -32,7 +32,11 @@ export interface OrdinalProbDataOptions {
   level?: number;
 }
 
-/** One row of the curves: the value of the variable, the category and its probability (with a band for clm). */
+/**
+ * One row of the curves: the value of the variable, the category and its probability (with a band for clm).
+ *
+ * @category Plot data
+ */
 export interface OrdinalProbRow {
   [key: string]: number | string | boolean;
   x: number | string;

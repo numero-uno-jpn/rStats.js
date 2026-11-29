@@ -167,6 +167,15 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `emmTest(x, { delta: 0.5, side: "noninferiority" })` (equivalence by default, TOST), `nesting = "drug %in% route"` →
   `nesting: "drug %in% route"` (or `{ drug: "route" }`; detected otherwise), `pairs(emm, exclude = 2)` →
   `pairs(emm, { exclude: [2] })` (positions or labels; `include` likewise).
+- Ordinal models (1.25.0): ordinal's `clm(rating ~ temp + contact, scale = ~ temp, nominal = ~ contact, data = wine,
+  link = "probit", threshold = "equidistant")` → `clm("rating ~ temp + contact", wine, { scale: "~ temp", nominal:
+  "~ contact", link: "probit", threshold: "equidistant", levels: { rating: ["1", "2", "3", "4", "5"] } })` from
+  `/regression` (`summary` → `clmSummary`, `confint` → `clmConfint`, `anova` → `clmAnova`, `nominal_test` →
+  `clmNominalTest`, `scale_test` → `clmScaleTest`, `predict(fit, newdata, type = "prob", se.fit = TRUE)` →
+  `clmPredict(fit, { newdata, type: "prob", seFit: true })`); `clmm(rating ~ temp + (1 | judge), nAGQ = 10)` →
+  `clmm("rating ~ temp + (1 | judge)", wine, { nAGQ: 10 })` from `/mixed` (`VarCorr`/`ranef`/`condVar` → the fit's
+  `varCorr`/`ranef`); emmeans' `emmeans(fit, ~ rating | temp, mode = "prob")` → `emmeans(fit, "rating", { by:
+  "temp", mode: "prob" })` (also for polr fits).
 - Cox regression takes a formula (1.22.0): `coxph(Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id),
   data = d, ties = "breslow")` → `coxph("Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id)", d, { ties:
   "breslow" })`; likewise `survfit("Surv(time, status) ~ g", d)`, `survreg("Surv(time, status) ~ x + strata(s)", d)`,
@@ -247,6 +256,7 @@ glmSummary(fit).pValue;  // ≈ [5.357e-8, 3.579e-9]
 - [Model formulas](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/formulas.md): R's calls in a formula (log, poly, ns, bs, scale, factor, offset, Surv, strata, cluster), safe prediction, R code and its rStats.js form
 - [Analysis guide 1: comparing groups](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/01-comparing-groups.md): t-test, ANOVA and covariate adjustment with R and rStats.js side by side
 - [Analysis guide 2: models and estimated marginal means](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/02-models-and-means.md): emmeans, contrasts and their adjustments, rates and odds ratios, Kenward-Roger for mixed models
+- [Analysis guide 3: ordinal responses](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/03-ordinal-responses.md): the proportional odds model, its assumption, category probabilities, judges as random effects
 - [Plotting the results](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js
 
 ## Optional

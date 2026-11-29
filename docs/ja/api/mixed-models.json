@@ -1,4 +1,159 @@
 {
+  "ClmmOptions#summary": {
+    "hash": "9f47d8272278",
+    "en": "Options for {@link clmm}.",
+    "ja": ""
+  },
+  "ClmmOptions.link#summary": {
+    "hash": "4a0641528323",
+    "en": "The link. Default `\"logit\"`.",
+    "ja": ""
+  },
+  "ClmmOptions.nAGQ#summary": {
+    "hash": "6efa7058c480",
+    "en": "1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1: non-adaptive with |K| points (one scalar random-effects term only).",
+    "ja": ""
+  },
+  "ClmmOptions.start#summary": {
+    "hash": "27d2a1634d1f",
+    "en": "Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries).",
+    "ja": ""
+  },
+  "ClmmOptions.threshold#summary": {
+    "hash": "b599b0f46ae4",
+    "en": "The structure of the thresholds. Default `\"flexible\"`.",
+    "ja": ""
+  },
+  "ClmmOptions.weights#summary": {
+    "hash": "1597e48bdbe6",
+    "en": "Non-negative case weights, or the name of a data column.",
+    "ja": ""
+  },
+  "ClmmPredictOptions#summary": {
+    "hash": "8bf0e1ffc15d",
+    "en": "Options for {@link clmmPredict}.",
+    "ja": ""
+  },
+  "ClmmPredictOptions.conditional#summary": {
+    "hash": "188aea59b185",
+    "en": "Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0).",
+    "ja": ""
+  },
+  "ClmmPredictOptions.newdata#summary": {
+    "hash": "eadd8c49dcaf",
+    "en": "New data; omitted for the fitted rows.",
+    "ja": ""
+  },
+  "ClmmPredictOptions.type#summary": {
+    "hash": "927ee88dffa3",
+    "en": "`\"prob\"` (default), `\"class\"`, `\"cum.prob\"` or `\"linear.predictor\"`.",
+    "ja": ""
+  },
+  "ClmmPredictResult#summary": {
+    "hash": "52bf1c324338",
+    "en": "Predictions of a cumulative link mixed model: one row per row of the data, one column per category (for `class`,\nthe most likely categories).",
+    "ja": ""
+  },
+  "ClmmPredictResult.values#summary": {
+    "hash": "a12bee1ea025",
+    "en": "prob: P(Y = j); cum.prob: P(Y ≤ j); linear.predictor: θ_j − η (Infinity for the last category); class: one column.",
+    "ja": ""
+  },
+  "ClmmRanef#summary": {
+    "hash": "9b000acf0f19",
+    "en": "The conditional modes of the random effects of one grouping factor (R's `ranef()` entry) and their conditional\nvariances (R's `condVar()`).",
+    "ja": ""
+  },
+  "ClmmRanef.condVar#summary": {
+    "hash": "d521152ad20a",
+    "en": "The conditional variances, as `values`.",
+    "ja": ""
+  },
+  "ClmmRanef.values#summary": {
+    "hash": "0be7f7ea878f",
+    "en": "One row per level.",
+    "ja": ""
+  },
+  "ClmmResult#summary": {
+    "hash": "6ecbeca80d68",
+    "en": "A fitted cumulative link mixed model: R's `clmm` object.",
+    "ja": ""
+  },
+  "ClmmResult.coefficients#summary": {
+    "hash": "465d17da0a02",
+    "en": "c(alpha, beta) (R's `coef()` without tau).",
+    "ja": ""
+  },
+  "ClmmResult.convergence#summary": {
+    "hash": "fc730b151ee5",
+    "en": "0: converged; 1: the Hessian is singular or not positive definite (a variance at 0 or not identified).",
+    "ja": ""
+  },
+  "ClmmResult.edf#summary": {
+    "hash": "28f64edb4771",
+    "en": "Number of parameters: alpha, beta and the variance parameters.",
+    "ja": ""
+  },
+  "ClmmResult.fittedValues#summary": {
+    "hash": "2e721092d8e3",
+    "en": "The fitted probabilities of the observed categories, the random effects at their conditional modes.",
+    "ja": ""
+  },
+  "ClmmResult.gradient#summary": {
+    "hash": "fbc5568345dc",
+    "en": "The gradient of the log-likelihood at the estimates (numerical, R's parameters).",
+    "ja": ""
+  },
+  "ClmmResult.stDev#summary": {
+    "hash": "6720e6115822",
+    "en": "The standard deviations of the random effects, by term.",
+    "ja": ""
+  },
+  "ClmmResult.tau#summary": {
+    "hash": "b963366fa854",
+    "en": "The variance parameters as R optimises them (`ST` in R's vcov): log standard deviation for one scalar term, else the entries of the Cholesky factors (diagonals, then the entries below).",
+    "ja": ""
+  },
+  "ClmmSummaryResult#summary": {
+    "hash": "6e9c00355066",
+    "en": "Table of the coefficients of a cumulative link mixed model.",
+    "ja": ""
+  },
+  "ClmmVarCorr#summary": {
+    "hash": "118d4a42cdd0",
+    "en": "The variance and correlation of one random-effects term (R's `VarCorr()` entry).",
+    "ja": ""
+  },
+  "ClmmVarCorr.correlation#summary": {
+    "hash": "2dd51e1af4b5",
+    "en": "The correlation matrix.",
+    "ja": ""
+  },
+  "ClmmVarCorr.covariance#summary": {
+    "hash": "61bae0072b89",
+    "en": "The covariance matrix.",
+    "ja": ""
+  },
+  "ClmmVarCorr.group#summary": {
+    "hash": "5ba073b852b0",
+    "en": "The grouping factor.",
+    "ja": ""
+  },
+  "ClmmVarCorr.names#summary": {
+    "hash": "6be27c72c30f",
+    "en": "The columns of the term (`\"(Intercept)\"`, `\"tempwarm\"`, ...).",
+    "ja": ""
+  },
+  "ClmmVarCorr.stdDev#summary": {
+    "hash": "42db8f2e05c9",
+    "en": "The standard deviations.",
+    "ja": ""
+  },
+  "ClmmVcovResult#summary": {
+    "hash": "2a15cd99924d",
+    "en": "Covariance of the estimates of a cumulative link mixed model, the variance parameters (`ST1`, ...) in R's\nparameterisation included (those at the bound 0 left out).",
+    "ja": ""
+  },
   "GlmerAnovaOptions#summary": {
     "hash": "42ac8150b657",
     "en": "Options of {@link glmerAnova} for one fit: there is none (R's `anova()` of one fit has none); any key is a\nRangeError. For several fits the options are {@link LmerCompareOptions}.",
@@ -1578,6 +1733,121 @@
     "hash": "3475cd7cb1bc",
     "en": "Returns an iterable of values in the array",
     "ja": "配列の値を反復可能なオブジェクトで返します。"
+  },
+  "clmm#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "clmm#@param data": {
+    "hash": "804617eb5ffd",
+    "en": "The data frame: an object of columns.",
+    "ja": ""
+  },
+  "clmm#@param formula": {
+    "hash": "26433899cdfc",
+    "en": "A formula such as `\"rating ~ temp + contact + (1 | judge)\"`.",
+    "ja": ""
+  },
+  "clmm#@param options": {
+    "hash": "a35f86600400",
+    "en": "The link, threshold structure, weights, quadrature, start, contrasts and levels.",
+    "ja": ""
+  },
+  "clmm#@returns": {
+    "hash": "29732bf3447c",
+    "en": "The fit (R's `clmm` object).",
+    "ja": ""
+  },
+  "clmm#summary": {
+    "hash": "b9a41d5dbb73",
+    "en": "Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and\nslopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature\n(one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1). Equivalent to R's `ordinal::clmm()`.\n\nThe conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B\nand Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a\nRichardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard\nerrors move in the second digit with its tolerance, log 3).",
+    "ja": ""
+  },
+  "clmmAnova#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "clmmAnova#@param fits": {
+    "hash": "8a6055581a77",
+    "en": "Two or more fits of {@link clmm} or clm.",
+    "ja": ""
+  },
+  "clmmAnova#@returns": {
+    "hash": "88f5d547acdd",
+    "en": "The table: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq).",
+    "ja": ""
+  },
+  "clmmAnova#summary": {
+    "hash": "625d1398726c",
+    "en": "Likelihood-ratio tests of nested cumulative link (mixed) models, sorted by the number of parameters. Equivalent to\nR's `ordinal::anova.clmm()`.",
+    "ja": ""
+  },
+  "clmmPredict#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "clmmPredict#@param fit": {
+    "hash": "f2680c659448",
+    "en": "A fit returned by {@link clmm}.",
+    "ja": ""
+  },
+  "clmmPredict#@param options": {
+    "hash": "bea9bcc3c68b",
+    "en": "New data, the type and whether to include the random effects.",
+    "ja": ""
+  },
+  "clmmPredict#@returns": {
+    "hash": "18b7fda3e374",
+    "en": "The predictions.",
+    "ja": ""
+  },
+  "clmmPredict#summary": {
+    "hash": "95463ea13f93",
+    "en": "Predict from a cumulative link mixed model: the probabilities at the random effects 0 (the population, as emmeans\nuses) or at their conditional modes. Not an R function. R's ordinal has no predict method for clmm fits.",
+    "ja": ""
+  },
+  "clmmSummary#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "clmmSummary#@param fit": {
+    "hash": "f2680c659448",
+    "en": "A fit returned by {@link clmm}.",
+    "ja": ""
+  },
+  "clmmSummary#@returns": {
+    "hash": "a2b3c4e4c3f7",
+    "en": "The coefficient table and VarCorr.",
+    "ja": ""
+  },
+  "clmmSummary#summary": {
+    "hash": "1fc51eb639e3",
+    "en": "Summary of a cumulative link mixed model: the thresholds and location coefficients with standard errors, Wald z and\np-values, and the variance components. Equivalent to R's `ordinal::summary.clmm()`.",
+    "ja": ""
+  },
+  "clmmVcov#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "clmmVcov#@param fit": {
+    "hash": "f2680c659448",
+    "en": "A fit returned by {@link clmm}.",
+    "ja": ""
+  },
+  "clmmVcov#@returns": {
+    "hash": "61bae0072b89",
+    "en": "The covariance matrix.",
+    "ja": ""
+  },
+  "clmmVcov#summary": {
+    "hash": "c5439da87de6",
+    "en": "Covariance of the estimates (the inverse of the numerical Hessian of −logLik). Equivalent to R's `ordinal::vcov.clmm()`.",
+    "ja": ""
   },
   "confintGlmer#summary": {
     "hash": "3a77fd4a162c",

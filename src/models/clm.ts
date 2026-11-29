@@ -650,7 +650,7 @@ export interface ClmSummaryResult {
 
 /**
  * Summary of a cumulative link model: estimates, standard errors (observed information), Wald z statistics and
- * p-values. Equivalent to R's `coef(summary(fit))` for a `clm` fit.
+ * p-values (R's `coef(summary(fit))`). Equivalent to R's `ordinal::summary.clm()`.
  *
  * @param fit A fit returned by {@link clm}.
  * @returns The coefficient table.
@@ -692,8 +692,7 @@ export interface ClmVcovResult {
 }
 
 /**
- * Covariance of the estimated coefficients (the inverse of the observed information). Equivalent to R's `vcov()` for
- * a `clm` fit.
+ * Covariance of the estimated coefficients (the inverse of the observed information). Equivalent to R's `ordinal::vcov.clm()`.
  *
  * @param fit A fit returned by {@link clm}.
  * @returns The covariance matrix, aliased coefficients left out (entries beyond the double range overflow to ±Infinity).
@@ -811,7 +810,7 @@ const expit = (x: number): number => (x >= 0 ? 1 / (1 + Math.exp(-x)) : Math.exp
 
 /**
  * Predict from a cumulative link model: category probabilities, classes, cumulative probabilities or linear
- * predictors, with standard errors (delta method) and confidence intervals. Equivalent to R's `predict.clm()`.
+ * predictors, with standard errors (delta method) and confidence intervals. Equivalent to R's `ordinal::predict.clm()`.
  *
  * Differences from R (docs/differences-from-r.md): with the response in `newdata` the predictions are for its
  * categories as documented (R 4.6.2 with ordinal 2026.7.26 fails with "non-conformable arguments"); the outer
@@ -959,7 +958,11 @@ export interface ClmAnovaResult {
   warnings: string[];
 }
 
-/** A clm or clmm fit's likelihood summary, for the likelihood-ratio table */
+/**
+ * A clm or clmm fit's likelihood summary, for the likelihood-ratio table
+ *
+ * @category Regression
+ */
 export interface OrdinalLikelihoodFit {
   logLik: number;
   edf: number;
@@ -1021,7 +1024,7 @@ const isClmFit = (x: unknown): x is ClmResult => typeof x === "object" && x !== 
 /**
  * Analysis of deviance for cumulative link models: with one fit, the Type I, II or III table of Wald χ² tests of the
  * location terms (SAS definitions, as lmerTest); with several fits (clm or clmm), likelihood-ratio tests sorted by the
- * number of parameters. Equivalent to R's `anova.clm()`.
+ * number of parameters. Equivalent to R's `ordinal::anova.clm()`.
  *
  * @param fit A fit returned by {@link clm}.
  * @param rest More fits (likelihood-ratio tests), or the options of the one-fit table.
@@ -1109,8 +1112,8 @@ function profileFit(s: ClmState, idx: number, value: number, start: readonly num
 
 /**
  * Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the
- * likelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `confint.clm()`
- * (R interpolates a spline through about 8 profile steps, off by about 1e−5; and ignores `parm`).
+ * likelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.
+ * R interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.
  *
  * @param fit A fit returned by {@link clm}.
  * @param options The method, level and coefficients.
@@ -1281,7 +1284,7 @@ function clmQuiet(formula: string, data: DataFrame, options: ClmOptions): ClmRes
 
 /**
  * Likelihood-ratio tests of the proportional odds assumption: each term of the location formula moved to the nominal
- * part (and each term of the scale part copied to it), one at a time. Equivalent to R's `nominal_test()`.
+ * part (and each term of the scale part copied to it), one at a time. Equivalent to R's `ordinal::nominal_test()`.
  *
  * @param fit A fit returned by {@link clm}.
  * @param options The terms to test.
@@ -1301,7 +1304,7 @@ export function clmNominalTest(fit: ClmResult, options: ClmTestOptions = {}): Cl
 
 /**
  * Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time.
- * Equivalent to R's `scale_test()`.
+ * Equivalent to R's `ordinal::scale_test()`.
  *
  * @param fit A fit returned by {@link clm}.
  * @param options The terms to test.

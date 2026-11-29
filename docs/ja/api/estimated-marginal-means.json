@@ -394,6 +394,11 @@
     "en": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
     "ja": "lmer の当てはめの自由度の方法 (R の `lmer.df`)。既定は \"kenward-roger\"。"
   },
+  "RefGridOptions.mode#summary": {
+    "hash": "f55a254d3019",
+    "en": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+    "ja": ""
+  },
   "RefGridOptions.multName#summary": {
     "hash": "9eeb1c4afe81",
     "en": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
@@ -418,6 +423,11 @@
     "hash": "94d075a2b116",
     "en": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
     "ja": "一度に regrid します (R の `regrid`): \"response\"、\"log\"、\"logit\"、..."
+  },
+  "RefGridOptions.rescale#summary": {
+    "hash": "699b2f01cb65",
+    "en": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+    "ja": ""
   },
   "RefGridOptions.type#summary": {
     "hash": "9f32ee029555",

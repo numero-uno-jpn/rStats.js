@@ -219,3 +219,9 @@ for clmm (3e−5) and polr (2e−5).
    the inner iteration (3 per outer); with fewer Newton polish steps (2) and Richardson levels (2, the final Hessian 3)
    the fit takes 5 s (1004 evaluations).
 7. emmeans of every mode under a covariate of 1e300: estimates and SE unchanged to 1e−12.
+
+## Experiment 8: the guide's numbers (`oracle/guide03.R`, 2026-11-29)
+
+1. clmm with R's default control reports logLik −81.565409292 (experiment 3: −81.5654092921), higher than with the
+   tight inner tolerance (−81.5654127768) and than rStats.js (−81.5654127765): R's default inner Newton stops at |g| <
+   1e−4, which overstates the Laplace log-likelihood by 3.5e−6. rStats.js's value is R's tight one (3e−10 higher).

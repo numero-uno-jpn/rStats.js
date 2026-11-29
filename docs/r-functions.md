@@ -80,6 +80,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `histPlotData` | Plot data for a histogram: the bars of `hist`. |
 | (not in R) | `lmDiagnosticsData` | Plot data for the four default diagnostic plots of a linear model (`lm`), as R's `plot.lm` (`which = c(1, 2, 3, 5)`), for the rows of non-zero weight. |
 | (not in R) | `netgraphData` | Plot data for the network graph of a network meta-analysis from `netmeta`: the treatments on a circle and one edge per pair of treatments compared directly, with the number of studies that compare them. |
+| (not in R) | `ordinalProbData` | Plot data for the probabilities of an ordinal model's categories along one variable: a covariate or a factor, the other variables held at `at`. clm fits get confidence bands; clmm fits the population probabilities and polr fits the probabilities, without bands. |
 | (not in R) | `predictionBandData` | Plot data for the fitted line of a linear model with its confidence band and prediction band, from `predict`, over the given new predictor values. |
 | (not in R) | `qqPlotData` | Plot data for a normal Q-Q plot: the points of `qqnorm` and the line of `qqline` through the quartiles, drawn across the range of the theoretical quantiles. |
 | (not in R) | `rocPlotData` | Plot data for an ROC curve from `roc`: the curve with false positive rate and sensitivity, ordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index. |
@@ -89,6 +90,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 
 | R | rStats.js | Description |
 | --- | --- | --- |
+| `ordinal::anova.clm()` | `clmAnova` | Analysis of deviance for cumulative link models: with one fit, the Type I, II or III table of Wald χ² tests of the location terms; with several fits, likelihood-ratio tests sorted by the number of parameters. |
 | `MASS::anova.loglm()` | `loglmAnova` | Likelihood-ratio tests between nested `loglm` fits and of the last against the saturated model. |
 | `nnet::anova.multinom()` | `multinomAnova` | Likelihood-ratio tests of nested multinomial logistic regressions. |
 | `anova.nls()` | `nlsAnova` | Analysis of variance for nested nonlinear least-squares fits. |
@@ -98,7 +100,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `betareg::betareg()` | `betareg` | Beta regression for rates and proportions in (0, 1): the mean linked to a linear predictor, the precision phi constant (`y ~ x`) or linked to its own regressors (`y ~ x \| z`), fitted by maximum likelihood, or bias-corrected or bias-reduced. |
 | `BradleyTerry2::BTabilities()` | `btAbilities` | The abilities of the players of a Bradley-Terry model. |
 | `BradleyTerry2::BTm()` | `btm` | A Bradley-Terry model for paired comparisons: the probability that player1 beats player2 is `link^-1(lambda_1 - lambda_2)`. |
+| `ordinal::clm()` | `clm` | Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog, loglog and cauchit, structured thresholds, nominal effects and scale effects. |
 | `coef.glmnet()` | `glmnetCoef` | Extract coefficients at selected penalty values. |
+| `ordinal::confint.clm()` | `clmConfint` | Confidence intervals of a cumulative link model: profile likelihood or Wald. |
 | `nnet::confint.multinom()` | `multinomConfint` | Wald confidence intervals of the coefficients of a multinomial logistic regression. |
 | `confint.nls()` | `nlsConfint` | Wald or profile confidence intervals for nonlinear parameters. |
 | `confint.polr()` | `polrConfint` | Equivalent to R's `confint.polr()`. |
@@ -111,8 +115,10 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `MASS::loglm()` | `loglm` | Log-linear model given by a formula: a front end to `loglin`. |
 | `nnet::multinom()` | `multinom` | Multinomial logistic regression: baseline-category logits for a response with two or more levels, the first level the reference. |
 | `nls()` | `nls` | Nonlinear least-squares regression. |
+| `ordinal::nominal_test()` | `clmNominalTest` | Likelihood-ratio tests of the proportional odds assumption: each term of the location formula moved to the nominal part, one at a time. |
 | `MASS::polr()` | `polr` | Fit a cumulative-link ordinal regression. |
 | `betareg::predict.betareg()` | `betaregPredict` | Predictions of a `betareg` fit: means, linear predictors, precisions, variances, or the density, distribution function or quantiles of the fitted beta distributions. |
+| `ordinal::predict.clm()` | `clmPredict` | Predict from a cumulative link model: category probabilities, classes, cumulative probabilities or linear predictors, with standard errors and confidence intervals. |
 | `predict.geeglm()` | `geePredict` | Predict marginal means on the link or response scale. |
 | `predict.glmnet()` | `glmnetPredict` | Predict from a penalized generalized linear model. |
 | `nnet::predict.multinom()` | `multinomPredict` | Predictions of a multinomial logistic regression: probabilities of the levels, or the most probable level. |
@@ -129,7 +135,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `MASS::residuals.loglm()` | `loglmResiduals` | Residuals of a `loglm` fit, one per cell. |
 | `MASS::rlm()` | `rlm` | Robust M regression. |
 | `quantreg::rq()` | `rq` | Fit a linear conditional quantile model. |
+| `ordinal::scale_test()` | `clmScaleTest` | Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time. |
 | `betareg::summary.betareg()` | `betaregSummary` | Summary of a `betareg` fit. |
+| `ordinal::summary.clm()` | `clmSummary` | Summary of a cumulative link model: estimates, standard errors, Wald z statistics and p-values (R's `coef(summary(fit))`). |
 | `summary.geeglm()` | `geeSummary` | Summarize the coefficient estimates of a GEE fit. |
 | `nnet::summary.multinom()` | `multinomSummary` | Summary of a multinomial logistic regression. |
 | `summary.nls()` | `nlsSummary` | Summary of a nonlinear least-squares fit. |
@@ -138,6 +146,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `summary.rq()` | `rqSummary` | Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. |
 | `AER::summary.tobit()` | `tobitSummary` | Summary of a `tobit` fit: the Wald table with the scale and the Wald test of the regression. |
 | `AER::tobit()` | `tobit` | Tobit regression: a linear model for a response censored at a left and/or right limit, fitted by maximum likelihood with `survreg` on the response clipped to [left, right]. |
+| `ordinal::vcov.clm()` | `clmVcov` | Covariance of the estimated coefficients. |
 | `nnet::vcov.multinom()` | `multinomVcov` | Variance matrix of the coefficients of a multinomial logistic regression. |
 | `vcov.nls()` | `nlsVcov` | Covariance matrix of a nonlinear least-squares fit. |
 | `vcov.polr()` | `polrVcov` | Covariance matrix of the slopes and cut-points. |
@@ -736,8 +745,10 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 
 | R | rStats.js | Description |
 | --- | --- | --- |
+| `ordinal::anova.clmm()` | `clmmAnova` | Likelihood-ratio tests of nested cumulative link models, sorted by the number of parameters. |
 | `lme4::anova()` | `glmerAnova` | The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by `glmer`, or, given an array of fits, the likelihood-ratio comparison of the models. |
 | `lmerTest::anova()` | `lmerAnova` | The ANOVA table of a linear mixed model fitted by `lmer`, with Satterthwaite's denominator degrees of freedom (lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's `anova()` of several fits). |
+| `ordinal::clmm()` | `clmm` | Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs \| group)`, by the Laplace approximation or Gauss-Hermite quadrature. |
 | `lme4::confint.merMod()` | `confintGlmer` | Confidence intervals for a generalized linear mixed-model fit. |
 | `lme4::confint.merMod()` | `confintLmer` | Confidence intervals for a linear mixed-model fit. |
 | `lmerTest::contest()` | `lmerContest` | Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom. |
@@ -747,6 +758,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `lme4::predict()` | `lmerPredict` | Predictions of a linear mixed model fitted by `lmer`, at the rows of the fit or at new data, with all, some or none of the random-effects terms, optionally with their standard errors. |
 | `lme4::simulate.merMod()` | `simulateGlmer` | Simulations from a generalized linear mixed-model fit. |
 | `lme4::simulate.merMod()` | `simulateLmer` | Simulations from a linear mixed-model fit. |
+| `ordinal::summary.clmm()` | `clmmSummary` | Summary of a cumulative link mixed model: the thresholds and location coefficients with standard errors, Wald z and p-values, and the variance components. |
 | `lme4::summary()` | `glmerSummary` | The summary of a generalized linear mixed model fitted by `glmer`: the coefficient table with p-values, the correlation of the fixed effects, the quantiles of the scaled residuals, the information criteria, the variance components and the numbers of groups. |
 | `lmerTest::summary()` | `lmerSummary` | The coefficient table of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom and the p-values of the t-tests: the `summary()` of a fit by lmerTest. |
+| `ordinal::vcov.clmm()` | `clmmVcov` | Covariance of the estimates. |
+| (not in R) | `clmmPredict` | Predict from a cumulative link mixed model: the probabilities at the random effects 0 or at their conditional modes. |
 | (not in R) | `setWarningHandler` | Sets the function that receives R's warnings, and returns the one it replaces. |

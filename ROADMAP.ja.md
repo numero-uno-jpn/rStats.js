@@ -28,8 +28,8 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.24.0 (2026-11-29)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
-計画の最初の 3 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
+1.25.0 (2026-11-29)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
+計画の最初の 4 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
 rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)、R との既知の違いは
 [docs/ja/differences-from-r.md](docs/ja/differences-from-r.md) にあります。
 
@@ -46,9 +46,9 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 | 効果量・検出力・サンプルサイズ | effectsize (Cohen の d、Hedges の g、η²・ω²・ε² と厳密な限界)、`power.*.test`、pwr。epiR の試験デザイン、exact2x2 の `powerPaired2x2`、powerSurvEpi、clinfun の `ph2simon` |
 | モデル式 | すべての式の入口で R の呼び出し (`log()`、`poly()`、`ns()`、`bs()`、`scale()`、`factor()`、`offset()`、変換した応答、`.`) と新しいデータでの safe prediction。coxph・survfit・survreg・coxZph の `Surv()`・`strata()`・`cluster()` (1.22.0。[docs/ja/formulas.md](docs/ja/formulas.md)) |
 | 線形モデルと分散分析 | `lm`、`glm` (すべての族とリンク) と要約・残差・影響の指標・予測・プロファイルの `confint`・`anova`。`Error()` の層つきの `aov`、car の `Anova` (II 型と III 型)、afex の `aov_ez`、`mauchly.test`。sandwich の `vcovHC`・`vcovCL` と lmtest の `coeftest`。`step`、`stepAIC`、`drop1`、`add1` (1.15.0)。survey の `svyglm` |
-| 推定周辺平均 | emmeans の `emmeans`、`ref_grid`、`contrast` (12 の方法、交互作用の対比と単純効果)、`pairs`、`emtrends`、`joint_tests`、`regrid` と、すべての調整 (tukey・scheffe・sidak・bonferroni・dunnettx・mvt・p.adjust の方法) つきの要約。lm・aov・glm・manova・lmer・glmer に対応。応答の尺度 (確率・率・オッズ比)。pbkrtest の Kenward-Roger の df と調整した共分散 (`kenwardRoger`) (1.23.0、`/emmeans`)。同等性・非劣性・非優越性の検定 (`delta`)、入れ子の因子 (`nesting`)、`exclude`/`include` (1.24.0) |
-| 混合モデル | lme4 の `lmer` と `glmer` (Laplace と適応的 Gauss-Hermite) と要約・予測・プロファイルと Wald の `confint`・`simulate`。lmerTest の Satterthwaite の検定と I・II・III 型の `anova` (`/mixed`) |
-| 回帰 | MASS の `polr`・`rlm`・`stepAIC`・`nls` と自己開始モデル、quantreg の `rq`、geepack の `geeglm`、glmnet、nnet の `multinom` (1.14.0)、AER の `tobit`、`betareg`、`loglin`・`loglm` (1.17.0)、BradleyTerry2 の `BTm` と qvcalc (1.18.0) (`/regression`) |
+| 推定周辺平均 | emmeans の `emmeans`、`ref_grid`、`contrast` (12 の方法、交互作用の対比と単純効果)、`pairs`、`emtrends`、`joint_tests`、`regrid` と、すべての調整 (tukey・scheffe・sidak・bonferroni・dunnettx・mvt・p.adjust の方法) つきの要約。lm・aov・glm・manova・lmer・glmer に対応。応答の尺度 (確率・率・オッズ比)。pbkrtest の Kenward-Roger の df と調整した共分散 (`kenwardRoger`) (1.23.0、`/emmeans`)。同等性・非劣性・非優越性の検定 (`delta`)、入れ子の因子 (`nesting`)、`exclude`/`include` (1.24.0)。clm・clmm・polr の当てはめと順序のモードに対応 (1.25.0) |
+| 混合モデル | lme4 の `lmer` と `glmer` (Laplace と適応的 Gauss-Hermite) と要約・予測・プロファイルと Wald の `confint`・`simulate`。lmerTest の Satterthwaite の検定と I・II・III 型の `anova`。ordinal の `clmm` (1.25.0) (`/mixed`) |
+| 回帰 | MASS の `polr`・`rlm`・`stepAIC`・`nls` と自己開始モデル、quantreg の `rq`、geepack の `geeglm`、glmnet、nnet の `multinom` (1.14.0)、AER の `tobit`、`betareg`、`loglin`・`loglm` (1.17.0)、BradleyTerry2 の `BTm` と qvcalc (1.18.0)、ordinal の `clm` (名義効果と尺度効果、`nominal_test`・`scale_test`) (1.25.0) (`/regression`) |
 | 生存時間解析 | `survdiff`、`survfit` (重みつき・ロバスト・計数過程のデータも)、`coxph` (strata、cluster、ロバスト分散)、`coxZph`、`survreg`、`clogit` (1.12.0)、cmprsk の `cuminc`・`crr`、survRM2 の `rmst2`。時間依存 ROC (timeROC、survivalROC。1.19.0) |
 | 診断の精度と一致 | pROC (`roc`、`auc`、`ci.auc`、`roc.test`、`coords`)、epiR の `epi.tests`、Bland-Altman、mcr の Deming と Passing-Bablok の回帰。irr の κ と ICC、psych の ICC・α・ω、`polychor`、`polyserial`、`factanal` |
 | メタ分析 | metafor の `escalc`、`rma` (11 の推定量、メタ回帰)、`confintRma`、`predictRma`、`regtest`。meta の `metagen` から `trimfill` まで。netmeta (1.20.0) |
@@ -56,7 +56,7 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 | 因果推論 | Matching の `Match`、cobalt のバランス表、tableone の SMD (1.12.0)。WeightIt の `weightit` と切り詰め・要約 (1.13.0) (`/causal`) |
 | 多変量解析 | `manova`、`lda`、`cancor`、`dist`、`hclust`、`kmeans`、`cmdscale`、ca の `ca` と `mjca`、`sammon`、`isoMDS` (`/multivariate`) |
 | 時系列 | `acf`、`pacf`、`ccf`、`arima`、`ar`、`HoltWinters`、`stl`、`decompose`。forecast の `Arima`・`auto.arima`・`ets` と補助関数。tseries の検定 (1.20.0、`/timeseries`) |
-| 描画用のデータ | R の図が描く値を、どの描画ライブラリにも渡せる行として: 生存曲線と ROC 曲線、フォレスト・ファンネル・ネットワークの図、Q-Q プロット、密度、箱ひげ図、plot.lm の診断、予測、樹形図、バイプロット (1.21.0)、emmip と周辺平均 (1.23.0) (`/plot`) |
+| 描画用のデータ | R の図が描く値を、どの描画ライブラリにも渡せる行として: 生存曲線と ROC 曲線、フォレスト・ファンネル・ネットワークの図、Q-Q プロット、密度、箱ひげ図、plot.lm の診断、予測、樹形図、バイプロット (1.21.0)、emmip と周辺平均 (1.23.0)、順序のあるモデルの確率 (1.25.0) (`/plot`) |
 | 線形代数と数値計算 | R の行列の関数 (R のピボットつきの `qr`、`chol`、`solve`、`svd`、`eigen`、`lu`、`prcomp`、`ginv`、`schur`、`expm`)。`integrate`、`optimize`、`optim` (6 つの方法、R と同じ反復)、`uniroot`、スプライン、`ode`、numDeriv |
 | jStat | jStat のすべての関数に置き換えがあります ([docs/ja/migrating-from-jstat.md](docs/ja/migrating-from-jstat.md)) |
 
@@ -64,14 +64,13 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 
 2026-11-29 の計画を、この順に進めます。各版で **分析の手引き** に 1 章を足します (英語と日本語: 医学・心理学の研究でよく
 使う解析を R と rStats.js を並べて示し、例はテストが実行する。1.22.0 で第 1 章「群の比較」、1.23.0 で第 2 章「モデルと推定周辺
-平均」、1.24.0 でその第 5 節「同等性と入れ子の因子」)。角括弧は各項目の照合先の R の関数またはパッケージです。
+平均」、1.24.0 でその第 5 節「同等性と入れ子の因子」、1.25.0 で第 3 章「順序のある応答」)。角括弧は各項目の照合先の R の関数またはパッケージです。
 
-1. **順序のあるモデル** [ordinal の `clm`、`clmm`] (1.25.0): 累積リンクモデルとその混合モデル。反復して測った評定尺度のデータ向け。
-2. **生存時間解析の続き** [coxme、survival の `frailty` と `tt`] (1.26.0): ランダム効果のある Cox モデル、時間で変わる共変量、
+1. **生存時間解析の続き** [coxme、survival の `frailty` と `tt`] (1.26.0): ランダム効果のある Cox モデル、時間で変わる共変量、
    層別のモデル。survminer 風の生存表と累積イベントの描画用のデータ。
-3. **メタ分析の残り** [metafor] (1.27.0): `rma.mh`、`rma.peto`、`rma.glmm` と多層の `rma.mv`。meta の異質性の区間の水準を
+2. **メタ分析の残り** [metafor] (1.27.0): `rma.mh`、`rma.peto`、`rma.glmm` と多層の `rma.mv`。meta の異質性の区間の水準を
    R と照合する。
-4. **検定の残り** (1.28.0): PMCMRplus の Conover・Nemenyi・Williams の検定、Kendall の W、Scheffé の方法、pROC の残り
+3. **検定の残り** (1.28.0): PMCMRplus の Conover・Nemenyi・Williams の検定、Kendall の W、Scheffé の方法、pROC の残り
    (部分 AUC の区間など)。Bland-Altman プロットと管理図の描画用のデータ。
 
 ## 決めて含めていないもの

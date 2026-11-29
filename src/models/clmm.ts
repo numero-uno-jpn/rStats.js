@@ -666,7 +666,7 @@ export interface ClmmSummaryResult {
 
 /**
  * Summary of a cumulative link mixed model: the thresholds and location coefficients with standard errors, Wald z and
- * p-values, and the variance components. Equivalent to R's `summary()` of a `clmm` fit.
+ * p-values, and the variance components. Equivalent to R's `ordinal::summary.clmm()`.
  *
  * @param fit A fit returned by {@link clmm}.
  * @returns The coefficient table and VarCorr.
@@ -702,8 +702,7 @@ export interface ClmmVcovResult {
 }
 
 /**
- * Covariance of the estimates (the inverse of the numerical Hessian of −logLik). Equivalent to R's `vcov()` of a
- * `clmm` fit.
+ * Covariance of the estimates (the inverse of the numerical Hessian of −logLik). Equivalent to R's `ordinal::vcov.clmm()`.
  *
  * @param fit A fit returned by {@link clmm}.
  * @returns The covariance matrix.
@@ -749,8 +748,8 @@ export interface ClmmPredictResult {
 }
 
 /**
- * Predict from a cumulative link mixed model. R's ordinal has no predict method for clmm fits; this gives the
- * probabilities at the random effects 0 (the population, as emmeans uses) or at their conditional modes.
+ * Predict from a cumulative link mixed model: the probabilities at the random effects 0 (the population, as emmeans
+ * uses) or at their conditional modes. Not an R function. R's ordinal has no predict method for clmm fits.
  *
  * @param fit A fit returned by {@link clmm}.
  * @param options New data, the type and whether to include the random effects.
@@ -819,7 +818,7 @@ export function clmmPredict(fit: ClmmResult, options: ClmmPredictOptions = {}): 
 
 /**
  * Likelihood-ratio tests of nested cumulative link (mixed) models, sorted by the number of parameters. Equivalent to
- * R's `anova()` of `clmm` (and `clm`) fits.
+ * R's `ordinal::anova.clmm()`.
  *
  * @param fits Two or more fits of {@link clmm} or clm.
  * @returns The table: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq).

@@ -80,6 +80,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `histPlotData` | ヒストグラムの描画用データ |
 | (R にない) | `lmDiagnosticsData` | 線形モデルの診断図 4 枚の描画用データ |
 | (R にない) | `netgraphData` | ネットワーク・メタアナリシスの網目図の描画用データ |
+| (R にない) | `ordinalProbData` | 順序のあるモデルのカテゴリの確率を 1 つの変数 (共変量または因子) に沿って並べた描画用のデータ。ほかの変数は `at` の値に固定し、clm では信頼帯つき |
 | (R にない) | `predictionBandData` | 回帰直線と信頼帯・予測帯の描画用データ |
 | (R にない) | `qqPlotData` | 正規 Q-Q プロットとその直線の描画用データ |
 | (R にない) | `rocPlotData` | ROC 曲線の描画用データ |
@@ -89,6 +90,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
+| `ordinal::anova.clm()` | `clmAnova` | 累積リンクモデルの逸脱度分析: 1 つの当てはめなら位置の項の Wald χ² 検定の I・II・III 型の表、複数なら母数の数の順の尤度比検定 |
 | `MASS::anova.loglm()` | `loglmAnova` | 入れ子の対数線形モデルの尤度比検定 (飽和モデルとの比較つき) |
 | `nnet::anova.multinom()` | `multinomAnova` | 入れ子の多項ロジスティック回帰の尤度比検定 |
 | `anova.nls()` | `nlsAnova` | 入れ子の非線形回帰の当てはめどうしの F 検定 |
@@ -98,7 +100,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `betareg::betareg()` | `betareg` | ベータ回帰 (0 と 1 の間の割合の回帰、精度 φ も回帰できる、最尤・バイアス補正・バイアス減少) |
 | `BradleyTerry2::BTabilities()` | `btAbilities` | Bradley-Terry モデルの対象の能力と標準誤差 |
 | `BradleyTerry2::BTm()` | `btm` | Bradley-Terry モデルによる一対比較 (対象の能力、対戦の共変量、対象の共変量と変量効果の PQL) |
+| `ordinal::clm()` | `clm` | 累積リンクモデルの当てはめ: 比例オッズモデルと、logit・probit・cloglog・loglog・cauchit のリンク、構造のある閾値、名義効果、尺度効果による拡張 |
 | `coef.glmnet()` | `glmnetCoef` | 罰則つき回帰の係数 (経路の外の λ は線形補間) |
+| `ordinal::confint.clm()` | `clmConfint` | 累積リンクモデルの信頼区間: プロファイル尤度または Wald |
 | `nnet::confint.multinom()` | `multinomConfint` | 多項ロジスティック回帰の係数の Wald 信頼区間 |
 | `confint.nls()` | `nlsConfint` | 非線形回帰のパラメータのプロファイルまたは Wald の信頼区間 |
 | `confint.polr()` | `polrConfint` | 順序回帰の傾きのプロファイル尤度または Wald の信頼区間 |
@@ -111,8 +115,10 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `MASS::loglm()` | `loglm` | 式で指定する対数線形モデル (loglin の前処理、データフレームの度数も受ける) |
 | `nnet::multinom()` | `multinom` | 多項ロジスティック回帰 (基準カテゴリに対するロジット) |
 | `nls()` | `nls` | 非線形最小二乗法による回帰 (Gauss-Newton・部分線形の plinear・上下限つきの port、自己開始モデル) |
+| `ordinal::nominal_test()` | `clmNominalTest` | 比例オッズの仮定の尤度比検定: 位置の式の各項を 1 つずつ名義の部分へ移す |
 | `MASS::polr()` | `polr` | 累積リンクの順序ロジスティック回帰 (と probit・cloglog・loglog・cauchit) の最尤推定 |
 | `betareg::predict.betareg()` | `betaregPredict` | ベータ回帰の予測 (平均・線形予測子・精度・分散・密度・分布関数・分位点) |
+| `ordinal::predict.clm()` | `clmPredict` | 累積リンクモデルによる予測: カテゴリの確率・クラス・累積確率・線形予測子と、その標準誤差と信頼区間 |
 | `predict.geeglm()` | `geePredict` | 一般化推定方程式の線形予測子と平均の予測 (新しいデータも) |
 | `predict.glmnet()` | `glmnetPredict` | 罰則つき回帰の予測 (線形予測子・応答・クラス・非ゼロの係数) |
 | `nnet::predict.multinom()` | `multinomPredict` | 多項ロジスティック回帰の予測 (確率とクラス) |
@@ -129,7 +135,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `MASS::residuals.loglm()` | `loglmResiduals` | 対数線形モデルの残差 (deviance・pearson・response) |
 | `MASS::rlm()` | `rlm` | M 推定と MM 推定によるロバストな線形回帰 (反復重み付き最小二乗法) |
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
+| `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
 | `betareg::summary.betareg()` | `betaregSummary` | ベータ回帰の要約 (平均と精度の係数の Wald 検定) |
+| `ordinal::summary.clm()` | `clmSummary` | 累積リンクモデルの要約: 推定値・標準誤差・Wald の z 統計量・p 値 (R の `coef(summary(fit))`) |
 | `summary.geeglm()` | `geeSummary` | 一般化推定方程式の係数・相関・尺度の要約 |
 | `nnet::summary.multinom()` | `multinomSummary` | 多項ロジスティック回帰の Wald 検定・オッズ比・擬似 R² |
 | `summary.nls()` | `nlsSummary` | 非線形回帰のパラメータの推定値・標準誤差・t 値の表と残差の標準偏差 |
@@ -138,6 +146,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `summary.rq()` | `rqSummary` | 分位点回帰の係数の要約 (順位検定の反転による区間 rank と、局所の疎さによるサンドイッチの nid) |
 | `AER::summary.tobit()` | `tobitSummary` | Tobit 回帰の要約 (Wald の表・尺度・回帰の Wald 検定) |
 | `AER::tobit()` | `tobit` | Tobit 回帰 (下限・上限で打ち切られた応答の回帰、survreg の上に作る) |
+| `ordinal::vcov.clm()` | `clmVcov` | 累積リンクモデルの推定値の共分散 |
 | `nnet::vcov.multinom()` | `multinomVcov` | 多項ロジスティック回帰の係数の分散行列 |
 | `vcov.nls()` | `nlsVcov` | 非線形回帰のパラメータの共分散行列 |
 | `vcov.polr()` | `polrVcov` | 順序回帰の傾きとカットポイントの共分散行列 (観測情報量から) |
@@ -736,8 +745,10 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
+| `ordinal::anova.clmm()` | `clmmAnova` | 入れ子の累積リンク (混合) モデルの、母数の数の順の尤度比検定 |
 | `lme4::anova()` | `glmerAnova` | glmer の当てはめの固定効果の項の分散分析表 (逐次 Wald 統計量)、または glmer, lmer, glm の当てはめの尤度比検定による比較 |
 | `lmerTest::anova()` | `lmerAnova` | lmer の当てはめの Type III, II, I の分散分析表 (Satterthwaite の自由度による F 検定)、または複数の当てはめの尤度比検定による比較 |
+| `ordinal::clmm()` | `clmm` | 累積リンク混合モデルの当てはめ: 変量効果 `(lhs \| group)` つきの累積リンクモデルを、ラプラス近似または Gauss-Hermite 求積で |
 | `lme4::confint.merMod()` | `confintGlmer` | glmer の当てはめの信頼区間 (プロファイル尤度または Wald) |
 | `lme4::confint.merMod()` | `confintLmer` | lmer の当てはめの信頼区間 (プロファイル尤度または Wald) |
 | `lmerTest::contest()` | `lmerContest` | lmer の当てはめの固定効果の対比 L β = rhs の検定 (Satterthwaite の自由度による F 検定または t 検定) |
@@ -747,6 +758,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `lme4::predict()` | `lmerPredict` | lmer の当てはめの予測 (当てはめの行または新しいデータ、選んだ変量効果の項、標準誤差つきも可) |
 | `lme4::simulate.merMod()` | `simulateGlmer` | glmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |
 | `lme4::simulate.merMod()` | `simulateLmer` | lmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |
+| `ordinal::summary.clmm()` | `clmmSummary` | 累積リンク混合モデルの要約: 閾値と位置の係数の標準誤差・Wald の z・p 値と、分散成分 |
 | `lme4::summary()` | `glmerSummary` | glmer の当てはめの要約 (p 値つきの係数表、固定効果の相関、尺度化残差の分位点、情報量規準、分散成分、群の数) |
 | `lmerTest::summary()` | `lmerSummary` | lmer の当てはめの係数表 (Satterthwaite の自由度と t 検定の p 値つき) |
+| `ordinal::vcov.clmm()` | `clmmVcov` | 累積リンク混合モデルの推定値の共分散 |
+| (R にない) | `clmmPredict` | 累積リンク混合モデルによる予測: 変量効果を 0 (母集団) またはその条件付き最頻値としたときの確率 |
 | (R にない) | `setWarningHandler` | R の警告を受け取る関数の設定 (前の関数を返す) |

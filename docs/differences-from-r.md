@@ -2300,3 +2300,47 @@ in [oracle/emmeans-behaviour.md](../oracle/emmeans-behaviour.md) ("1.24.0") and
 - **Weights of 1e±300.** The frequencies are divided by a power of two before the outer weights multiply their margins,
   so lm weights of 1e±200 with two factors averaged over no longer give NaN (also a fix of 1.23.0).
 - 1.23.0 put "Tests are performed on the … scale" before "P values are …-tailed"; the order is now R's.
+
+## Ordinal models (1.25.0)
+
+`clm`, `clmm` and their methods in `/regression` and `/mixed`, emmeans on clm, clmm and polr fits, and
+`ordinalProbData` in `/plot` (see the [analysis guide 3](guide/03-ordinal-responses.md)); the behaviour, checked
+against ordinal 2026.7.26 and emmeans 2.0.4 on R 4.6.2, is in [oracle/ordinal-behaviour.md](../oracle/ordinal-behaviour.md)
+and [experiments/ordinal125-log.md](../experiments/ordinal125-log.md).
+
+- **The outer thresholds are ±∞.** R computes P(Y = 1) as F(θ₁ − η) − F(−1e5 − η); with the cauchit link F(−1e5) is
+  3.2e−6, so R's outer probabilities, its log-likelihood and its estimates are off (by 3.2e−6, 2.8e−4 and 5e−5 on the
+  wine data). `type: "linear.predictor"` gives ±Infinity for the outer categories, with SE 0 (R: ±1e5 − xβ).
+- **The fits are iterated to the optimum.** clm stops when the Newton step is below 1e−10 relative (R: |gradient| <
+  1e−6, its estimates are 1e−13 to 1e−9 off); clmm's inner Newton goes to |gradient| < 1e−13 (R: 1e−4, which overstates
+  its default log-likelihood by about 3.5e−6 on the wine data) and its outer optimisation to about 1e−8 (R's nlminb
+  stops near 1e−5). clmm's covariance comes from a Richardson-extrapolated numerical Hessian at the optimum; R's from a
+  numerical Hessian at its stopping point, so R's standard errors change by about 1 % with its tolerance.
+- **Scales.** Covariates of 1e±300 (location, scale and nominal), weights of 1e±300 and large common values give the
+  same fit as at scale 1 (columns divided by powers of 2, location columns centred when the threshold structure has a
+  common shift). A covariate x + 1e8 with a spread of 10 is not aliased in clm (R's QR, relative to the norm with the
+  mean, drops it); in clmm, as in R and lme4, it is, and centring it is the remedy. The Type I-III Wald tables are
+  computed on scaled columns (X'X does not overflow). A variance beyond the doubles (a covariate of 1e−300) overflows
+  in `clmVcov` only; the standard errors are exact.
+- **Predictions with the response in `newdata`** give the probabilities of the given categories, as R documents; R
+  4.6.2 fails with "non-conformable arguments". **Cumulative-probability intervals** are formed on the logit scale as
+  those of the probabilities (R's are symmetric on the probability scale and can leave [0, 1]).
+- **Profile-likelihood limits** are the exact roots of the signed root of the likelihood-ratio statistic (R interpolates
+  a spline through about 8 profile steps, 1e−5 to 1e−4 off); `parm` is honoured (R ignores it with a warning); a
+  profile that does not reach the limit gives ±Infinity with a warning; a singular fit gives NaN.
+- **The singularity test is relative** (smallest eigenvalue ≤ √ε times the largest; R's √ε is absolute, so that R
+  calls a fit with weights of 1e−6 singular).
+- **nominal_test and scale_test refit with the fit's options**; R's refits fail, and its table has NA rows, when clm
+  was given a `control` argument.
+- **clmm's non-adaptive quadrature** (`nAGQ` < −1) is the textbook rule (b at sd times the standard-normal nodes);
+  R's values differ at few points (7 points: −81.669 against R's −81.554 at the same parameters) and agree in the limit
+  (20 points and more: −81.555984). The adaptive rule (nAGQ > 1) and the Laplace approximation agree with R to 1e−12.
+- **clmmPredict** has no R counterpart (R's ordinal has no predict method for clmm): the probabilities with the random
+  effects at 0 (the population, as emmeans uses) or at their conditional modes.
+- **clmm's vcov** has R's variance parameters (`ST1`, …: log sd for one scalar term, else the Cholesky factor's
+  entries, diagonal first); one at its bound 0 is left out, with a warning (R leaves it out silently).
+- **Left out**: the flexible links (Aranda-Ordaz, log-gamma), `convergence()`, `slice()`, `clm2`/`clmm2`, scale and
+  nominal effects in clmm (R's clmm has none either).
+- **emmeans**: the modes latent, linear.predictor, cum.prob, exc.prob, prob, mean.class and scale agree with R to
+  1e−11 for clm (R's fit tolerance for scale models, clmm and polr). With nominal effects, the latent mean uses the
+  grid average of the nominal design (R's values on the wine data; R does not document the rule).

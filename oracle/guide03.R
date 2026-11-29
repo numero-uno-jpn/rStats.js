@@ -34,7 +34,7 @@ out$pairsLatent <- df_(pairs(emmeans(fit, ~ temp)))
 out$exc <- df_(emmeans(fit, ~ temp, mode = "exc.prob", at = list(cut = "3|4")))
 # 4. judges as random effects
 mm <- clmm(rating ~ temp + contact + (1 | judge), data = wine)
-out$mmCoef <- unname(coef(mm)); out$mmSd <- mm$stDev; out$mmLogLik <- as.numeric(logLik(mm))
+out$mmCoef <- unname(coef(mm)); out$mmSd <- unname(attr(VarCorr(mm)$judge, "stddev")); out$mmLogLik <- as.numeric(logLik(mm))
 out$mmSummary <- unname(coef(summary(mm)))
 a2 <- anova(clm(rating ~ temp + contact, data = wine), mm); out$anovaMixed <- lapply(a2, unname)
 out$mmRanef <- unname(as.matrix(ranef(mm)$judge))

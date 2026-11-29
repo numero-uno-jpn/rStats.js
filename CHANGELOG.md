@@ -7,6 +7,33 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.25.0 - 2026-11-29
+
+### Added
+
+- **Cumulative link models** (ordinal's `clm`, in `/regression`): `clm` with the links logit, probit, cloglog, loglog
+  and cauchit, the threshold structures flexible, symmetric, symmetric2 and equidistant, nominal effects (partial
+  proportional odds, `nominal: "~ x"`) and scale effects (`scale: "~ z"`, offsets in both), weights, offsets and
+  `start`; `clmSummary`, `clmVcov`, `clmPredict` (types prob, class, cum.prob, linear.predictor with standard errors
+  and intervals), `clmAnova` (Type I, II and III Wald tables with lmerTest's SAS definitions; likelihood-ratio tests of
+  several clm or clmm fits), `clmConfint` (exact profile-likelihood limits and Wald), `clmNominalTest` and
+  `clmScaleTest`. The fits are iterated to the optimum and are the same for covariates of 1e±300, weights of 1e±300
+  and large common values.
+- **Cumulative link mixed models** (ordinal's `clmm`, in `/mixed`): random intercepts and slopes, several crossed or
+  nested terms, the Laplace approximation and adaptive or non-adaptive Gauss-Hermite quadrature (`nAGQ`, one scalar
+  term); `varCorr`, `ranef` (with conditional variances), `clmmSummary`, `clmmVcov` (R's variance parameters),
+  `clmmAnova`, and `clmmPredict` (the population or conditional probabilities; R has no predict for clmm).
+- **emmeans for ordinal fits**: clm, clmm and polr fits in `refGrid`, `emmeans`, `contrast`, `pairs`, `emtrends`
+  with `mode` (`"latent"` by default, `"linear.predictor"`, `"cum.prob"`, `"exc.prob"`, `"prob"`, `"mean.class"`,
+  `"scale"`) and `rescale`, the pseudo-factors `cut` and the response as in R.
+- **Plot data**: `ordinalProbData` in `/plot`, the probabilities of the categories along a covariate or over the
+  levels of a factor (with confidence bands for clm).
+- The analysis guide's chapter 3, ordinal responses (English and Japanese, checked against R by the tests).
+
+### Changed
+
+- polr fits keep their data for emmeans (as lm and glm fits do).
+
 ## 1.24.0 - 2026-11-29
 
 ### Added
