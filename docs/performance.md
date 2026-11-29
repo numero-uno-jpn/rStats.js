@@ -111,6 +111,9 @@ random coefficients, or O(n) for the coefficients of R's sparse approximation (a
 | `~ x + (1 \| g)`, 2000 groups (sparse), at a given variance | 20000 | 0.8 s |
 | `~ x + (1 \| g)`, 2000 groups (sparse), the variance estimated | 20000 | 5.7 s |
 
+With `sparse: false` the information of q random coefficients is dense, O(events × q²) per evaluation: 500 groups
+with 5000 rows take more than 10 minutes. Keep R's default sparse approximation for large groupings.
+
 ## Bundle size
 
 `npm run size` (`scripts/size.mjs`) bundles each import from the built `dist/` with esbuild, then minifies and gzips
