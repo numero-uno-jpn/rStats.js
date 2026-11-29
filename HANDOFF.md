@@ -20,6 +20,33 @@ R との比較 334/334・ページのエラーなし。
 **次:** 1.24.0 の準備: Issue を作る (GitHub への書き込みなので確かめる)、R の実験 (`experiments/emmeans124-*`: summary の
 `delta` と `side` の定義 (help の "Tests of significance, nonsuperiority, noninferiority, or equivalence" の節)、nesting の
 自動検出と指定・入れ子ごとの平均、`exclude`/`include` の各方法での係数と既定の調整)、仕様書、実装、端のケース。
+**新しいセッションの始め方 (ユーザーの指示「新しいセッションでやる」、2026-11-29):**
+1. `cd ~/repos/EMUYN/rStats.js && git checkout dev/next-1.24` (main `5f8e1898` = v1.23.0 の上に HANDOFF・仕様書・ROADMAP の
+   2 コミット。push していない。1.24.0 の作業もこのブランチで続け、公開時に main へ squash)。
+2. Issue の文案 (下) をユーザーに見せ、了承を得てから `gh issue create` で作る。
+3. R の実験は 1.23.0 と同じ手順: `node scripts/r-experiment-check.mjs experiments/<名前>.R` → `docker run --rm --network none
+   --platform linux/amd64 -v "$PWD/experiments:/e:ro" rstats-oracle-amd64:4.6.2 Rscript /e/<名前>.R > experiments/<名前>.json`
+   (補助の rx.sh を書くとよい)。ログ `experiments/emmeans124-log.md` に時系列で (外れも)。ヘルプは文書なので読んでよい
+   (`tools::Rd_db("emmeans")` を `tools::Rd2txt` で。チェッカーは tools を許さないのでスクリプトは残さず、ログに書く)。
+   R のコンテナは同時に 1 つだけ。mvtnorm の高精度の計算は x86_64 のエミュレーションで遅い (1.23.0 で 25 分かかって止めた)。
+4. 実装の入口: `src/models/emmeans.ts` (summary の `side` は済み、`delta` を足す。contrast の方法に exclude/include)、
+   `src/models/emmGrid.ts` (nesting: 参照グリッドの入れ子の検出と `nesting` オプション、emmeans の平均を入れ子ごとに)。
+   fixture は `oracle/emmeans124.R` (実験の写しを `oracle/_emmeans124-*.R` にして sys.source、1.23.0 と同じ方式)。
+5. 公開まで 1.23.0 と同じ: 端のケースの包括的な点検 (ユーザーが毎回確かめる)、文書 (英日)・API の訳 (`node
+   scripts/api-ja-extract.mjs` → Haiku のエージェント 1 体)・デモの例・版、CI の browser のジョブ (デモの読み込みは 20 秒以内:
+   重い例を入れない)、証拠のタグ `archive/emmeans-1.24`、Issue に記録のコメント。
+
+**Issue の文案 (未作成):**
+- タイトル: `1.24.0: estimated marginal means, continued (delta, nesting, exclude/include)`
+- 本文: "1.24.0: the parts of emmeans left out of 1.23.0 that the user chose to add (review of 1.23.0's choices,
+  2026-11-29): **equivalence, non-inferiority and non-superiority tests** (summary's `delta` with `side`, TOST); **nested
+  factors** (`nesting`: detected from the model and given, marginal means within the nests, contrasts and joint tests
+  with nesting); **`exclude` and `include`** of the contrast methods. With the edge-case checks from the start (scales,
+  empty nests, one-level nests, delta of 0 and huge, one-sided with each adjustment). Clean room as before: no source of
+  R or of the packages; the help pages, the papers and the exported functions' output; experiments checked with
+  `scripts/r-experiment-check.mjs`, run on x86_64 R 4.6.2, kept in `experiments/emmeans124*` with the log in time order.
+  Working branch `dev/next-1.24` (local)."
+
 **守ること:** push・タグ・公開・GitHub への書き込みはユーザーの確認なしにしない。R・GPL のソースは読まない。
 
 ## セッション 46 で最初にやること: 1.23.0 の確認と公開 (2026-11-29、セッション 45 の終わりに書いた)
