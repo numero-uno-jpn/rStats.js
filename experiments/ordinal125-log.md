@@ -172,3 +172,50 @@ Findings:
    (−163.18): wrong for the Laplace approximation, which is not linear in the weights; fixed (weights as given):
    −155.934921774 (R's inner Newton stops near 1e−8 with "step factor reduced below minimum"), 0.5: −42.98217972,
    alternating 1, 2: −115.0280670 (R −115.0280670); the fit −114.1536347 (R −114.1536354, nlminb's stop).
+
+## Experiment 7: emmeans on clm, clmm and polr (`ordinal125-emm1`, 2026-11-29)
+
+Read first (documentation): emmeans' vignette "models", group O, and "sophisticated", section "Ordinal models":
+the grid has the variables of the location, scale and nominal formulas; modes latent (default), linear.predictor,
+cum.prob, exc.prob, prob, mean.class, scale (clm with a scale model; clmm: no scale); all but linear.predictor are an
+implied regrid; `rescale` for latent; a pseudo-factor `cut` (linear.predictor, cum.prob, exc.prob) or named as the
+response (prob). Findings from the output (the grids' tables, notes and `linfct`):
+
+1. **latent**: linfct = (−1/m per threshold, x): xβ − mean of the thresholds (equidistant: [−1, −1.5, x] = −(t1 +
+   1.5 s)); nominal effects at the grid average of the nominal design (both contact rows the same); `rescale = c(50,
+   10)`: 50 + 10 × latent. **With a scale model** the candidates (A) xβ − θ̄ − z̄ζ, (B) (xβ − θ̄)/exp(z̄ζ) (z̄ζ the
+   grid average of the log scale over the 9 judges), (D) the average of (xβ − θ̄)/σ_j: B agrees to 5e−9 (R's fit
+   tolerance), A and D are off by 0.6 and 0.12.
+2. **linear.predictor**: θ_j − xβ per row and cut (cut varies slowest), note "Results are given on the logit (not the
+   response) scale."; emmeans averages over cut too ("averaged over the levels of: contact, cut").
+3. **cum.prob, exc.prob, prob, mean.class**: estimate columns named as the mode, SE by the delta method; prob's
+   pseudo-factor `rating` is the first column and varies fastest; mean.class = J − Σ F_j (linfct −1 on each cum.prob).
+   `at = list(cut = "3|4")` restricts cut, and cut is then not listed as averaged over.
+4. **scale**: the grid of judge only, prediction = zᵀζ (judge 1: 0, SE 0), note "on the log (not the response) scale".
+5. clmm: the fixed part of vcov (the first 6 rows); polr: linfct over c(beta, zeta) (polr's order).
+6. emtrends on a clm covariate: the slope β_x, df Inf.
+rStats.js agrees to 1e−11 for clm (1e−6 to 1e−8 with scale effects, R's fit tolerance) and to R's stopping points
+for clmm (3e−5) and polr (2e−5).
+
+## Edge cases (rStats.js against its invariances, 2026-11-29; test/ordinal125edge.test.ts)
+
+1. clm with a covariate times 1e±300, 2^±1000, 1e±150: slopes scaled exactly, z, thresholds and logLik unchanged to
+   1e−14; scale and nominal covariates of 1e±300 the same; weights of 1e±200, 1e±300: estimates unchanged, SE × √w.
+2. **Found: a covariate with a large common value (x + 1e8, spread 10) was aliased** (the Gram-Schmidt tolerance 1e−7
+   relative to the norm with the mean, as R's QR: R drops it too). Fixed: relative to the norm about the mean when
+   the constant is in the span; x + 1e8 and x + 1e15 now give the same slope and logLik, the thresholds shifted by cβ.
+3. **Found: the Type I-III tables were NaN for a covariate of 1e300** (X'X overflows in the hypothesis matrices).
+   Fixed: the numeric variables divided by powers of 2 (each column by the product of its term's), the coefficients
+   and their covariance scaled to match: the tables agree with scale 1 to 1e−13.
+4. Complete separation: code 1, R's warning, NaN SE and limits; quasi-complete: finite. 30 categories with n = 1e5:
+   2.3 s. Far predictions (x = 1e5): probabilities from the log scale, logit intervals inside [0, 1]; cauchit at 1e12
+   still positive.
+5. clmm with a covariate times 1e±300: estimates to 1e−9 (the outer optimiser), logLik to 1e−14, z to 3e−8 (the
+   numerical Hessian). A common value 1e8: the column is aliased by the mixed-model structure (lme4's rank check, as
+   R); centring it is the remedy (docs). A variance at 0 (crossed bottle), a large one (sd 5.4), groups of one row,
+   two categories: fine.
+6. **Found: clmm took 91 s for n = 5000 with 50 groups**: the inner Newton halved its step 60 times at the end of
+   each solve, chasing rounding (30 inner evaluations per outer one). Fixed: a Newton decrement below 1e−15 |h| ends
+   the inner iteration (3 per outer); with fewer Newton polish steps (2) and Richardson levels (2, the final Hessian 3)
+   the fit takes 5 s (1004 evaluations).
+7. emmeans of every mode under a covariate of 1e300: estimates and SE unchanged to 1e−12.

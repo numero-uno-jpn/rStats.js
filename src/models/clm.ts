@@ -241,8 +241,13 @@ function independentColumns(cols: readonly (readonly number[])[], basis0: readon
     return s * Math.sqrt(t);
   };
   const basis: number[][] = [];
+  let hasConstant = false;
   const add = (v: number[]): boolean => {
-    const n0 = norm(v);
+    // (the tolerance relative to the column's norm about its mean when the constant is in the span: x + 1e8 with a
+    // spread of 10 is not aliased, though R's QR, relative to the norm with the mean, drops it)
+    const mean = v.reduce((t, x) => t + x, 0) / Math.max(1, v.length);
+    const n0 = hasConstant ? norm(v.map((x) => x - mean)) : norm(v);
+    if (hasConstant) v = v.map((x) => x - mean);
     if (!(n0 > 0) || !Number.isFinite(n0)) return false;
     let w = v.map((x) => x / n0);
     for (let pass = 0; pass < 2; pass++) {
@@ -256,6 +261,7 @@ function independentColumns(cols: readonly (readonly number[])[], basis0: readon
     if (!(n1 > 1e-7)) return false;
     w = w.map((x) => x / n1);
     basis.push(w);
+    if (!hasConstant && v.every((x) => x === v[0])) hasConstant = true;
     return true;
   };
   for (const b of basis0) add(b.slice());
@@ -1048,10 +1054,22 @@ export function clmAnova(fit: ClmResult, ...rest: (OrdinalLikelihoodFit | ClmAno
   const { nA, pX } = clmSizes(s.problem);
   const nAfree = s.free.slice(0, Object.keys(fit.alpha).length).filter(Boolean).length;
   void nA;
-  const beta = s.xKeep.map((j) => fit.beta[s.xNames[j]!]!);
+  // the design with its numeric variables divided by powers of 2 (a column by the product of its term's), so that X'X
+  // and the coefficients' covariance stay in range for covariates of 1e±300: the tests are unchanged
+  const desc = s.description;
+  const kv = new Map<string, number>();
+  for (const v of desc.variables) if (v.frame.kind === "numeric") kv.set(v.name, scaleExponent(v.frame.values));
+  const colExp = desc.assign.map((t) => (t === 0 ? 0 : desc.terms[t - 1]!.variables.reduce((e, v) => e + (kv.get(v) ?? 0), 0)));
+  const scaledDesc: FixedEffectsDescription = {
+    ...desc,
+    x: desc.x.map((r) => r.map((v, j) => ldexp(v, -colExp[j]!))),
+    variables: desc.variables.map((v) => (v.frame.kind === "numeric" ? { name: v.name, frame: { ...v.frame, values: v.frame.values.map((x) => ldexp(x, -kv.get(v.name)!)) } } : v)),
+  };
+  const ce = colExp.slice(1);
+  const beta = s.xKeep.map((j, k) => ldexp(fit.beta[s.xNames[j]!]!, ce[k]!));
   const vBeta = Array.from({ length: pX }, (_, i) => Array.from({ length: pX }, (_, j) =>
-    ldexp(ldexp(s.cov[nAfree + i]![nAfree + j]!, -s.exps[nAfree + i]!), -s.exps[nAfree + j]!)));
-  return reported("clmAnova", clmWaldTable(s.description, beta, vBeta, type));
+    ldexp(s.cov[nAfree + i]![nAfree + j]!, ce[i]! + ce[j]! - s.exps[nAfree + i]! - s.exps[nAfree + j]!)));
+  return reported("clmAnova", clmWaldTable(scaledDesc, beta, vBeta, type));
 }
 
 /**

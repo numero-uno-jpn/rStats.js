@@ -92,8 +92,11 @@ export function ordinalProbData(fit: ClmResult | ClmmResult | PolrResult, variab
     xs = info.xlevels[variable] ?? [...new Set(used(variable).map(String))];
   }
   const m = xs.length;
+  // (the response left out: with it in newdata the predictions would be of the observed categories only)
+  const formula = "model" in fit && typeof (fit as PolrResult).model?.formula === "string" ? (fit as PolrResult).model.formula : (fit as ClmResult).formula;
+  const response = formula.slice(0, formula.indexOf("~")).trim();
   for (const v of Object.keys(data)) {
-    if (v === variable) continue;
+    if (v === variable || v === response) continue;
     const c = data[v];
     if (c === undefined || c.length !== (Object.values(data)[0]?.length ?? 0)) continue;
     const given = options.at?.[v];

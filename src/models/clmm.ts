@@ -217,6 +217,15 @@ function approximate(
       // (not positive definite: a gradient step)
       step = cur.g.slice();
     }
+    // (a Newton decrement below the doubles' resolution of h: take the full step and stop; halving it would only
+    // chase rounding)
+    const decrement = step.reduce((t, v, c) => t + v * cur!.g[c]!, 0);
+    if (decrement < 1e-15 * Math.max(1, Math.abs(cur.h))) {
+      const cand = u.map((v, c) => v + step[c]!);
+      const ce = evalH(cand, true);
+      if (ce !== undefined && ce.h >= cur.h - 1e-14 * Math.max(1, Math.abs(cur.h))) { u = cand; cur = ce; }
+      break;
+    }
     let f = 1, accepted = false;
     for (let b = 0; b < 60; b++, f /= 2) {
       const cand = u.map((v, c) => v + f * step[c]!);
@@ -334,7 +343,7 @@ function thetaFromTau(s: MixedModelStructure, tau: readonly number[], scalarPath
 }
 
 /** A numerical Hessian with Richardson extrapolation (central differences, 4 halvings) */
-function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: readonly number[]): number[][] {
+function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: readonly number[], levels = 4): number[][] {
   const P = x.length;
   const f0 = f(x.slice());
   const H = Array.from({ length: P }, () => new Array<number>(P).fill(0));
@@ -350,7 +359,7 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
   for (let i = 0; i < P; i++) {
     for (let j = i; j < P; j++) {
       const vals: number[] = [];
-      for (let k = 0; k < 4; k++) {
+      for (let k = 0; k < levels; k++) {
         const hi = h0[i]! / 2 ** k, hj = h0[j]! / 2 ** k;
         const at = (si: number, sj: number): number => {
           const y = x.slice();
@@ -508,14 +517,14 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
   let psi = o1.par;
   // Newton steps on a numerical Hessian, the parameters at a bound held there
   const atBound = (x: readonly number[]): boolean[] => x.map((v, j) => lower[j] === 0 && v <= 1e-8);
-  for (let it = 0; it < 4; it++) {
+  for (let it = 0; it < 2; it++) {
     const bound = atBound(psi);
     const idx = psi.map((_, j) => j).filter((j) => !bound[j]);
     if (bound.some(Boolean)) for (let j = 0; j < P; j++) if (bound[j]) psi[j] = 0;
     const sub = (z: number[]): number => { const x = psi.slice(); idx.forEach((j, k) => { x[j] = z[k]!; }); return negLogLik(x, false); };
     const z0 = idx.map((j) => psi[j]!);
     const g = (() => { const h = hStep(z0); return z0.map((_, k) => { const u2 = z0.slice(), d2 = z0.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return (sub(u2) - sub(d2)) / (2 * h[k]!); }); })();
-    const Hn = numericHessian(sub, z0, z0.map((v) => 1e-3 * Math.max(1, Math.abs(v))));
+    const Hn = numericHessian(sub, z0, z0.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 2);
     let stepv: number[];
     try { const inv = chol2inv(chol(Hn)); stepv = inv.map((r) => r.reduce((t, v, j) => t + v * g[j]!, 0)); } catch { break; }
     const f0 = sub(z0);
@@ -551,7 +560,7 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
     return negLogLik([...x.slice(0, a + pX), ...thetaFromTau(s, tauX, scalarPath)], false);
   };
   const xR = [...fixedPart, ...tau.filter((_, k) => !tauBound[k])];
-  const Hm = numericHessian(objR, xR, xR.map((v) => 1e-3 * Math.max(1, Math.abs(v))));
+  const Hm = numericHessian(objR, xR, xR.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 3);
   const Hw = Hm.map((r) => r.map((v) => ldexp(v, wExp)));
   let code = 0, message = "successful convergence";
   let covInt: number[][];
