@@ -11,7 +11,7 @@
 ```js
 import { lm, glm } from "@numero-uno-jpn/rstats";
 import { lmer } from "@numero-uno-jpn/rstats/mixed";
-import { emmeans, pairs, contrast, emtrends, jointTests, regrid, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
+import { emmeans, pairs, contrast, emtrends, jointTests, regrid, refGrid, emmSummary, emmTest } from "@numero-uno-jpn/rstats/emmeans";
 ```
 
 要約は `{ columns, data, messages }` です: `data` は列ごとに 1 つの配列で、名前は R の列名 (`emmean`、`SE`、`df`、`lower.CL`、
@@ -128,10 +128,55 @@ emmSummary(emtrends(fit4, "~ 1", { var: "Days" })).data["Days.trend"]; // [10.46
 ここでは計画が釣り合っていて、どちらの方法も df は 17 です。不釣り合いなデータやランダム効果が複数あるときは違います
 (調整した共分散と任意の仮説の df は `kenwardRoger` で得られます)。
 
+## 5. 同等性と入れ子の因子
+
+**同等性。** 有意性の検定では 2 つの平均が同じだとは示せません。同等性の検定は、差が前もって決めた幅 δ の中にあるかを
+問います (2 つの片側検定、TOST)。`delta` を与えると、要約の検定が同等性の検定 (`side` 0、既定)、非劣性の検定 (`side:
+"noninferiority"`、H₀: θ ≤ −δ)、非優越性の検定 (`side: "nonsuperiority"`、H₀: θ ≥ δ) になります:
+
+| R | rStats.js |
+| --- | --- |
+| `test(pairs(emm2), delta = 3, adjust = "none")` | `emmTest(pairs(emm2), { delta: 3, adjust: "none" })` |
+| `test(contrast(emm2, "trt.vs.ctrl"), delta = 2, side = "noninferiority", adjust = "none")` | `emmTest(contrast(emm2, "trt.vs.ctrl"), { delta: 2, side: "noninferiority", adjust: "none" })` |
+
+```js
+const eq = emmTest(pairs(emm2), { delta: 3, adjust: "none" });
+eq.data["t.ratio"];  // [0.90586, 1.8586, -0.87264]: (|推定値| − 3) / SE
+eq.data["p.value"];  // [0.81363, 0.96318, 0.19514] (左側)
+eq.messages;         // ["Statistics are tests of equivalence with a threshold of 3", "P values are left-tailed"]
+```
+
+±3 mpg の幅では、6 気筒と 8 気筒が同等とは示せません (p = 0.195): 差 1.82 は幅の中ですが、不確かさ (SE 1.36) が大きすぎます。
+要約の区間は `delta` で変わりません。水準 α の同等性の検定は、1 − 2α の区間が (−δ, δ) に収まるかどうかと一致します。
+
+**水準を対比から外す。** `exclude` (か `include`) は対比の方法から水準を外します: `pairs(emm, { exclude: [2] })` は用量 0.5 と
+2 だけを比べます (サプリメントごとに、2 つの用量の Tukey の族で)。
+
+**入れ子の因子。** vignette の例では、5 つの薬を注射か経口で与え、どの薬も 1 つの経路に属します: drug は route に入れ子です。
+emmeans はこれをデータ (どの薬も 1 つの経路とだけ現れる) や項 (`A + A:B` なら B は A に入れ子) から見つけるか、
+`nesting: "drug %in% route"` で受け取ります:
+
+```js
+const cows = { route: [...Array(5).fill("injection"), ...Array(9).fill("oral")],
+  drug: ["Bovineumab", "Bovineumab", "Bovineumab", "Charloisazepam", "Charloisazepam", "Angustatin", "Angustatin", "Angustatin",
+    "Angustatin", "Herefordmycin", "Herefordmycin", "Mollycoddle", "Mollycoddle", "Mollycoddle"],
+  resp: [34, 35, 34, 44, 43, 36, 33, 36, 32, 26, 25, 25, 24, 24] };
+const fit5 = lm("resp ~ route + drug", cows);
+refGrid(fit5).messages;                                       // ["NOTE: A nesting structure was detected ...drug %in% route"]
+emmSummary(emmeans(fit5, "route")).data.emmean;               // [38.917, 28.028]: 経路ごとにその薬を平均
+emmSummary(pairs(emmeans(fit5, "~ drug | route"))).data["p.value"]; // [2.8306e-5, 7.1566e-5, 9.3368e-6, 0.60259]
+jointTests(fit5).data["model term"];                          // ["route", "route:drug"]
+```
+
+経路の平均はその経路の薬だけを平均します。薬の平均は経路を一緒に持ちます (`drug route`)。経路の中の対比較は、その経路の
+薬の数で調整します (2 つと 3 つの平均の Tukey)。drug の同時検定は、経路の中での薬の違いを検定します (3 df)。
+
 ## rStats.js が違うところ
 
 - R の `dunnettx` の調整は近似です。rStats.js は Dunnett の分布を厳密に計算します (p 値は最大 4 % ほど違います)。R の `mvt`
   はモンテカルロで種により 1e-3 ほど変わります。rStats.js のものは決定的です。
 - 応答や共変量が 1e±300 のとき、R の標準誤差は桁あふれ・アンダーフローを起こしますが、rStats.js では起こりません。
+- `adjust: "mvt"` の同等性の検定で、rStats.js は検定統計量の相関を、R は推定値の相関を使います (推定値の符号が違うときに
+  違います)。正しくない `exclude`/`include` の値はエラーです (R は無視します)。
 
-全体は [R との違い](../differences-from-r.md#推定周辺平均-1230) を見てください。
+全体は [R との違い](../differences-from-r.md#推定周辺平均-1230) と [その続き](../differences-from-r.md#推定周辺平均の続き-1240) を見てください。

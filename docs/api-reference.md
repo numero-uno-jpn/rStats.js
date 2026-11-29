@@ -410,6 +410,18 @@ emmSummary(pairs(lr), { type: "response" });             // odds ratios
 emmSummary(pairs(regrid(lr)));                           // differences of probabilities
 ```
 
+Equivalence, non-inferiority and non-superiority tests take `delta` (TOST for `side` 0), nested factors are detected
+or given with `nesting`, and the contrast methods take `exclude` or `include`:
+
+```ts
+emmTest(pairs(emm), { delta: 0.5 });                       // equivalence within ±0.5 (left-tailed p values)
+emmTest(pairs(emm), { delta: 0.5, side: "noninferiority" });
+const cows = lm("resp ~ route + drug", data);              // drug nested in route: detected
+emmSummary(emmeans(cows, "route"));                        // the drugs averaged within each route
+emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // pairs within each route
+emmSummary(pairs(emm, { exclude: ["placebo"] }));          // the other levels only
+```
+
 Summaries are `{ columns, data, messages }` with R's column names and R's annotations. The multivariate normal and t
 probabilities and quantiles (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, mvtnorm's) are in `/distributions`, and the data
 of interaction plots (`emmipData`) and of the means with their intervals (`emmPlotData`) in `/plot`. See the

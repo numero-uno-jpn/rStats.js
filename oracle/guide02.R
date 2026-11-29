@@ -1,4 +1,4 @@
-# issue: 573
+# issue: 573, 574
 # oracle-platform: amd64
 # The R results of the analysis guide's second chapter, "Models and estimated marginal means"
 # (docs/guide/02-models-and-means.md and docs/ja/guide/02-models-and-means.md, 1.23.0), for test/fixtures/guide02.json:
@@ -56,6 +56,21 @@ r$days_kr <- df_(summary(emmeans(f4, ~ Days, at = list(Days = c(0, 4, 9)))))
 r$days_sat <- df_(summary(emmeans(f4, ~ Days, at = list(Days = c(0, 4, 9)), lmer.df = "satterthwaite")))
 r$trend <- df_(summary(emtrends(f4, ~ 1, var = "Days")))
 r$theta <- getME(f4, "theta")
+
+# 5. equivalence and nested factors (1.24.0)
+r$eq <- df_(test(pairs(e2), delta = 3, adjust = "none"))
+r$eq_mesg <- attr(test(pairs(e2), delta = 3, adjust = "none"), "mesg")
+r$ni <- df_(test(contrast(e2, "trt.vs.ctrl"), delta = 2, side = "noninferiority", adjust = "none"))
+r$excl <- df_(summary(pairs(e1, exclude = 2)))
+cows <- data.frame(
+  route = rep(c("injection", "oral"), c(5, 9)),
+  drug = rep(c("Bovineumab", "Charloisazepam", "Angustatin", "Herefordmycin", "Mollycoddle"), c(3, 2, 4, 2, 3)),
+  resp = c(34, 35, 34, 44, 43, 36, 33, 36, 32, 26, 25, 25, 24, 24))
+out$cows <- cows
+f5 <- lm(resp ~ route + drug, data = cows)
+r$cows_route <- df_(summary(emmeans(f5, ~ route)))
+r$cows_pairs <- df_(summary(pairs(emmeans(f5, ~ drug | route))))
+r$cows_joint <- df_(joint_tests(f5))
 
 out$results <- r
 writeLines(toJSON(out, auto_unbox = TRUE, digits = I(17), null = "null", na = "string"), "/out/guide02.json")

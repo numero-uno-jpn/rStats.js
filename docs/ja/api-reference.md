@@ -359,6 +359,18 @@ emmSummary(pairs(lr), { type: "response" });             // オッズ比
 emmSummary(pairs(regrid(lr)));                           // 確率の差
 ```
 
+同等性・非劣性・非優越性の検定は `delta` で (`side` 0 は TOST)、入れ子の因子は自動で見つけるか `nesting` で与え、対比の方法は
+`exclude` か `include` を受け付けます:
+
+```ts
+emmTest(pairs(emm), { delta: 0.5 });                       // ±0.5 の範囲の同等性 (左側の p 値)
+emmTest(pairs(emm), { delta: 0.5, side: "noninferiority" });
+const cows = lm("resp ~ route + drug", data);              // drug は route に入れ子 (自動で見つける)
+emmSummary(emmeans(cows, "route"));                        // route ごとに drug を平均
+emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // route の中での対比較
+emmSummary(pairs(emm, { exclude: ["placebo"] }));          // ほかの水準だけ
+```
+
 要約は `{ columns, data, messages }` で、列名と注記は R と同じです。多変量正規・t の確率と分位点 (`pmvnorm`・`pmvt`・
 `qmvnorm`・`qmvt`、mvtnorm のもの) は `/distributions` に、交互作用プロットのデータ (`emmipData`) と平均と区間のデータ
 (`emmPlotData`) は `/plot` にあります。[分析の手引き 2](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html)
