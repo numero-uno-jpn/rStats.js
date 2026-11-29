@@ -32,7 +32,11 @@ function nonEstimableBy(train: readonly (readonly number[])[], aliased: readonly
   });
 }
 
-/** The ordinal modes of emmeans */
+/**
+ * The scales of the reference grids of ordinal fits (emmeans' `mode` for clm, clmm and polr)
+ *
+ * @category Estimated marginal means
+ */
 export type OrdinalMode = "latent" | "linear.predictor" | "cum.prob" | "exc.prob" | "prob" | "mean.class" | "scale";
 export const ORDINAL_MODES: readonly OrdinalMode[] = ["latent", "linear.predictor", "cum.prob", "exc.prob", "prob", "mean.class", "scale"];
 

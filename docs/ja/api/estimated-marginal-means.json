@@ -364,6 +364,11 @@
     "en": "The degrees-of-freedom methods for lmer fits (emmeans' `lmer.df`)",
     "ja": "lmer の当てはめに対する自由度の方法です (emmeans の `lmer.df`)"
   },
+  "OrdinalMode#summary": {
+    "hash": "3aedb82b0fc2",
+    "en": "The scales of the reference grids of ordinal fits (emmeans' `mode` for clm, clmm and polr)",
+    "ja": "順序のあるモデルの当てはめの参照グリッドの尺度です (clm・clmm・polr に対する emmeans の `mode`)"
+  },
   "RefGridOptions#summary": {
     "hash": "dbbdc566f27b",
     "en": "Options of {@link refGrid}.",

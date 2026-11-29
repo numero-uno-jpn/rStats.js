@@ -302,12 +302,13 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
 | `wilcoxTest` / `fisherTest` / `tTest` | 26.2 / 27.9 / 38.4 KB |
 | `qbeta` / `pt` と `qt` | 43.9 / 40.4 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 48.5 / 65.5 KB |
-| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 26.8 / 77.3 KB |
-| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 54.7 / 73.8 KB |
-| `polr` / `rlm` / `nls` (`/regression` から) | 32.6 / 21.9 / 8.0 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 401.2 KB |
-| `/emmeans` のすべて | 105.7 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 48.6 / 65.6 KB |
+| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 27.0 / 77.5 KB |
+| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 54.9 / 74.0 KB |
+| `polr` / `rlm` / `nls` (`/regression` から) | 33.1 / 22.2 / 8.0 KB |
+| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 29.4 / 66.2、72.9 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 401.5 KB |
+| `/emmeans` のすべて | 113.7 KB |
 
 (`npm run size` で測れます。)
 
