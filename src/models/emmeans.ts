@@ -1482,17 +1482,17 @@ import { evalExpr, parseExpr, exprVariables, type Expr } from "./formulaExpr.js"
 import { checkOptions } from "../internal/checkOptions.js";
 const EMMEANS_KEYS = /* @__PURE__ */ new Set([
   "by", "weights", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid",
-  "multName", "nesting",
+  "multName", "mode", "rescale", "nesting",
 ]);
 const CONTRAST_KEYS = ["by", "adjust", "ref", "reverse", "interaction", "simple", "exclude", "include"] as const;
 const PAIRS_KEYS = ["by", "adjust", "ref", "reverse", "simple", "exclude", "include"] as const;
 const EMTRENDS_KEYS = /* @__PURE__ */ new Set([
   "var", "deltaVar", "maxDegree", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
-  "regrid", "multName", "nesting", "by", "weights",
+  "regrid", "multName", "mode", "rescale", "nesting", "by", "weights",
 ]);
 const JOINT_TESTS_KEYS = /* @__PURE__ */ new Set([
   "by", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid", "multName",
-  "nesting",
+  "mode", "rescale", "nesting",
 ]);
 const REGRID_KEYS = ["transform"] as const;
 const EMM_SUMMARY_KEYS = /* @__PURE__ */ new Set([

@@ -12,7 +12,7 @@ import { ldexp } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
 import { optim } from "../optim/optim.js";
 import type { Sample } from "../htest/types.js";
-import { parseFormula } from "./formula.js";
+import { parseFormula, splitBarTerms } from "./formula.js";
 import { attachFormulaInfo, formulaModelInfo, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
 import { mixedModelStructure, fixedPartDesign, type MixedModelStructure } from "./mixedStructure.js";
 import { rowValues } from "./glmerStructure.js";
@@ -604,7 +604,7 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
   const edf = a + pX + tau.length;
   const coefNames = [...thrNames, ...xNames];
   const fd = fixedPartDesign(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }) }, true);
-  const location = formulaModelInfo(fd.parsed, fd.fixedDesign, frameData, contrasts);
+  const location = formulaModelInfo(fd.parsed, fd.fixedDesign, frameData, contrasts, splitBarTerms(fd.parsed.rhs).fixed ?? { type: "num", value: 1, text: "1" });
   const result: ClmmResult = {
     formula, link, threshold, nAGQ, coefficients: [...alphaR, ...betaR], coefNames,
     alpha: Object.fromEntries(thrNames.map((nm, i) => [nm, alphaR[i]!])), beta: Object.fromEntries(xNames.map((nm, i) => [nm, betaR[i]!])),

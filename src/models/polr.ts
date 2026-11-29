@@ -10,7 +10,7 @@ import { chol, chol2inv } from "../linalg/chol.js";
 import { optim } from "../optim/optim.js";
 import { reported } from "../internal/warnings.js";
 import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
-import { predictionState, setFormulaState } from "./formulaPredict.js";
+import { attachFormulaInfo, formulaModelInfo, predictionState, setFormulaState } from "./formulaPredict.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -737,6 +737,8 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   };
   // Keep the covariance on the public result without exposing optimisation coordinates.
   COVARIANCE.set(result, cov);
+  // (the data and rows for emmeans, 1.25.0)
+  attachFormulaInfo(result, formulaModelInfo(parsed, d, data, options.contrasts));
   return setFormulaState(reported("polr", result), d.formulaState);
 }
 
