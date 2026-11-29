@@ -25,6 +25,7 @@ const CATEGORIES = [
   "Generalized linear models",
   "Model selection",
   "Mixed models",
+  "Estimated marginal means",
   "Regression",
   "Multivariate analysis",
   "Survival analysis",

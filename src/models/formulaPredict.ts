@@ -23,6 +23,10 @@ export interface FormulaModelInfo {
   colNames: string[];
   /** The fit's offset argument when it named a column (evaluated on new data too, as R) */
   offsetColumn?: string;
+  /** The data frame given to the fit (the same object: the reference grids of emmeans read its variables) */
+  data?: DataFrame;
+  /** 0-based indices of the rows of `data` the fit used */
+  rows?: number[];
 }
 
 const INFO = new WeakMap<object, FormulaModelInfo>();
@@ -40,6 +44,8 @@ export function formulaModelInfo(parsed: ParsedFormula, d: Design, data: DataFra
     state: d.formulaState,
     xlevels,
     colNames: d.colNames,
+    data,
+    rows: d.frame.rows,
   };
   if (contrasts !== undefined) info.contrasts = contrasts;
   return info;

@@ -164,6 +164,46 @@
     "en": "Total number of objects; defaults to the sum of `x` (it must equal it, as in R).",
     "ja": "総数。既定値は `x` の和です (R と同じく、この値は和と一致していなければなりません)。"
   },
+  "MvtOptions#summary": {
+    "hash": "6e61634e3fbf",
+    "en": "Options of {@link pmvt} and {@link pmvnorm}.",
+    "ja": "{@link pmvt} と {@link pmvnorm} のオプション。"
+  },
+  "MvtOptions.abseps#summary": {
+    "hash": "506a5f7728cd",
+    "en": "Absolute error tolerance (3.5 standard errors). Default 1e-6.",
+    "ja": "絶対誤差の許容値 (標準誤差の 3.5 倍)。既定は 1e-6。"
+  },
+  "MvtOptions.corr#summary": {
+    "hash": "22a2659845f7",
+    "en": "The correlation matrix (array of rows); give this or `sigma`.",
+    "ja": "相関行列 (行の配列)。これまたは `sigma` のどちらかを指定します。"
+  },
+  "MvtOptions.maxpts#summary": {
+    "hash": "615587d2ea23",
+    "en": "Maximum number of points per shift. Default 1e6 / 12 (about 83,000).",
+    "ja": "1 つのシフトあたりの点の最大数。既定は 1e6 / 12 (約 83,000)。"
+  },
+  "MvtOptions.sigma#summary": {
+    "hash": "1d5929f0e6d1",
+    "en": "The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs.",
+    "ja": "共分散行列 (行の配列)。限界を標準偏差で割って、相関行列に標準化されます。"
+  },
+  "MvtProbability#summary": {
+    "hash": "0ce8147edf05",
+    "en": "The result of {@link pmvt} and {@link pmvnorm}: the probability and its estimated absolute error.",
+    "ja": "{@link pmvt} と {@link pmvnorm} の結果: 確率と、その推定された絶対誤差。"
+  },
+  "MvtProbability.error#summary": {
+    "hash": "eff5d71ace09",
+    "en": "The estimated absolute error (3.5 standard errors over the random shifts).",
+    "ja": "推定された絶対誤差 (ランダムなシフトにわたる標準誤差の 3.5 倍)。"
+  },
+  "MvtProbability.value#summary": {
+    "hash": "acd8cee9906b",
+    "en": "The probability.",
+    "ja": "確率。"
+  },
   "NegBinomialParams#summary": {
     "hash": "8caec01277e5",
     "en": "Parameters of the negative binomial distribution. Give exactly one of `prob` and `mu`.",
@@ -228,6 +268,16 @@
     "hash": "00e3d8bdaa6a",
     "en": "Scale (the lower limit of the support). Default `1`.",
     "ja": "尺度 (台の下限)。既定は `1`。"
+  },
+  "QmvtOptions#summary": {
+    "hash": "43e7ab706a10",
+    "en": "Options of {@link qmvt} and {@link qmvnorm}.",
+    "ja": "{@link qmvt} と {@link qmvnorm} のオプション。"
+  },
+  "QmvtOptions.tail#summary": {
+    "hash": "cf36779134c0",
+    "en": "\"both.tails\" (P(−c ≤ T ≤ c) = p, the default), \"lower.tail\" (P(T ≤ c) = p) or \"upper.tail\" (P(T ≥ c) = p).",
+    "ja": "\"both.tails\" (P(−c ≤ T ≤ c) = p、既定)、\"lower.tail\" (P(T ≤ c) = p)、または \"upper.tail\" (P(T ≥ c) = p)。"
   },
   "TailOptions#summary": {
     "hash": "4ddb0b806c3e",
@@ -1514,6 +1564,51 @@
     "en": "Distribution function of the logistic distribution. Equivalent to R's `plogis(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.",
     "ja": "ロジスティック分布の分布関数。R の `plogis(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
   },
+  "pmvnorm#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pmvnorm#summary": {
+    "hash": "2c1b3461d072",
+    "en": "The multivariate normal probability of a rectangle, P(lower ≤ X ≤ upper) for X ~ N(0, Σ), as mvtnorm's\n`pmvnorm(lower, upper, corr = corr)` or `sigma = sigma` (mean zero). See {@link pmvt}. Equivalent to `mvtnorm::pmvnorm()` in R.",
+    "ja": "多変量正規分布の長方形上の確率です。X ~ N(0, Σ) について P(lower ≤ X ≤ upper) を求めます。mvtnorm の `pmvnorm(lower, upper, corr = corr)` または `sigma = sigma` (平均は 0) と同じです。{@link pmvt} を参照してください。R の `mvtnorm::pmvnorm()` と同等です。"
+  },
+  "pmvt#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pmvt#@param df": {
+    "hash": "00674d80aaa7",
+    "en": "The degrees of freedom (Infinity gives the normal).",
+    "ja": "自由度 (Infinity の場合は正規分布になります)。"
+  },
+  "pmvt#@param lower": {
+    "hash": "8f50af6e8169",
+    "en": "The lower limits (−Infinity allowed).",
+    "ja": "下限 (−Infinity も可)。"
+  },
+  "pmvt#@param options": {
+    "hash": "8cafa00bc367",
+    "en": "The matrix and the tolerance, see {@link MvtOptions}.",
+    "ja": "行列と許容誤差です。{@link MvtOptions} を参照してください。"
+  },
+  "pmvt#@param upper": {
+    "hash": "8e072223d292",
+    "en": "The upper limits (Infinity allowed).",
+    "ja": "上限 (Infinity も可)。"
+  },
+  "pmvt#@returns": {
+    "hash": "5f2b843d00ba",
+    "en": "The probability and the estimated error.",
+    "ja": "確率と推定された誤差。"
+  },
+  "pmvt#summary": {
+    "hash": "244a3304cad9",
+    "en": "The multivariate t probability of a rectangle, P(lower ≤ T ≤ upper) for T with `df` degrees of freedom and\ncorrelation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no\n`delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised\nlattice rule with fixed shifts) and has an absolute error below `abseps` (estimated). Equivalent to `mvtnorm::pmvt()` in R.",
+    "ja": "多変量 t 分布の長方形上の確率です。自由度 `df`、相関 `corr` (または尺度行列 `sigma`) の T について P(lower ≤ T ≤ upper) を求めます。mvtnorm の `pmvt(lower, upper, df = df, corr = corr)` と同じです (中心分布。`delta` は使いません)。無限大の限界も、特異な行列も許されます。結果は決定的です (固定のシフトを用いる乱数化された格子則)。絶対誤差は (推定値で) `abseps` を下回ります。R の `mvtnorm::pmvt()` と同等です。"
+  },
   "pnbinom#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -2218,6 +2313,26 @@
     "hash": "ddb0eea03794",
     "en": "Quantile function of the logistic distribution. Equivalent to R's `qlogis(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)`.",
     "ja": "ロジスティック分布の分位点関数。R の `qlogis(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+  },
+  "qmvnorm#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "qmvnorm#summary": {
+    "hash": "0d0ea8a04aeb",
+    "en": "The equicoordinate quantile of the multivariate normal, as mvtnorm's `qmvnorm(p, tail, corr)`. See {@link qmvt}. Equivalent to `mvtnorm::qmvnorm()` in R.",
+    "ja": "多変量正規分布の等座標の分位点です。mvtnorm の `qmvnorm(p, tail, corr)` と同じです。{@link qmvt} を参照してください。R の `mvtnorm::qmvnorm()` と同等です。"
+  },
+  "qmvt#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "qmvt#summary": {
+    "hash": "2efa454dfcad",
+    "en": "The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by\n`tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. Deterministic, see {@link pmvt}. Equivalent to `mvtnorm::qmvt()` in R.",
+    "ja": "多変量 t 分布の等座標の分位点です: `tail` により、P(−c ≤ T ≤ c) = p となる c (または片側版) です。mvtnorm の `qmvt(p, tail, df, corr)` と同じです。決定的です ({@link pmvt} を参照)。R の `mvtnorm::qmvt()` と同等です。"
   },
   "qnbinom#@example": {
     "hash": "f2167be5edf2",

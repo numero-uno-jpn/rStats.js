@@ -29,6 +29,41 @@
     "en": "The fraction of the height range by which a leaf hangs below the merge that takes it in (R's `hang`). Default\n`0.1`, as `plot.hclust`; a negative value puts every leaf at height 0.",
     "ja": "葉を取り込む結合位置より下に垂らす高さの割合です (R の `hang`)。既定は `0.1` で、`plot.hclust` と同じです。負の値ではすべての葉の高さを 0 にします。"
   },
+  "EmmPlotDataOptions#summary": {
+    "hash": "877f4814b2d4",
+    "en": "Options of {@link emmPlotData}.",
+    "ja": "{@link emmPlotData} のオプション。"
+  },
+  "EmmPlotDataOptions.adjust#summary": {
+    "hash": "52b74835058b",
+    "en": "The interval adjustment (as {@link emmConfint}). Default none.",
+    "ja": "区間の調整です ({@link emmConfint} と同じ)。既定は none。"
+  },
+  "EmmPlotDataOptions.level#summary": {
+    "hash": "e9fa3a9de61a",
+    "en": "The confidence level. Default 0.95.",
+    "ja": "信頼水準です。既定は 0.95。"
+  },
+  "EmmPlotDataOptions.type#summary": {
+    "hash": "7fa01c9ef022",
+    "en": "\"response\" back-transforms.",
+    "ja": "\"response\" は逆変換を行います。"
+  },
+  "EmmipDataOptions#summary": {
+    "hash": "1c40831945c3",
+    "en": "Options of {@link emmipData}: those of {@link emmeans}, the intervals and the scale.",
+    "ja": "{@link emmipData} のオプションです: {@link emmeans} のオプション、区間、尺度。"
+  },
+  "EmmipDataOptions.CIs#summary": {
+    "hash": "386c04ff9e17",
+    "en": "Add the confidence limits `LCL` and `UCL`. Default false.",
+    "ja": "信頼区間の下限 `LCL` と上限 `UCL` を加えます。既定は false。"
+  },
+  "EmmipDataOptions.level#summary": {
+    "hash": "e9fa3a9de61a",
+    "en": "The confidence level. Default 0.95.",
+    "ja": "信頼水準です。既定は 0.95。"
+  },
   "ForecastPlotDataOptions#summary": {
     "hash": "0ee4d646cc08",
     "en": "Options for {@link forecastPlotData}.",
@@ -212,7 +247,7 @@
   "SurvStepRow.ymin#summary": {
     "hash": "8c4e6f075a7e",
     "en": "The lower and upper confidence limits (NaN where there are none).",
-    "ja": "信頼限界の下限と上限です (存在しない場合は NaN)。"
+    "ja": "信頼区間の下限と上限です (存在しない場合は NaN)。"
   },
   "acfPlotData#@example": {
     "hash": "f2167be5edf2",
@@ -298,6 +333,46 @@
     "hash": "e63a372957b8",
     "en": "Plot data for the empirical distribution function of a sample (as R's `plot(ecdf(x))`): the steps at the distinct\nvalues (draw them as steps after each point), each with the fraction of values at or below it.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x`, `y`. Missing values are left out.",
     "ja": "標本の経験分布関数を描くためのデータです (R の `plot(ecdf(x))` と同様)。異なる値ごとに階段を作り (各点の後で階段状に描画)、その値以下の観測値の割合を示します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `steps`: `x`、`y`。欠測値は除外します。"
+  },
+  "emmPlotData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "emmPlotData#summary": {
+    "hash": "380e6e399148",
+    "en": "Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one\nrow per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac` (the label of the\nmean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`.\n(The comparison arrows of `comparisons = TRUE` are not computed.) Equivalent to `emmeans::plot.emmGrid()` in R.",
+    "ja": "信頼区間つきの推定周辺平均のプロットデータです。R の `plot(emm, plotit = FALSE)` と同じく、平均ごとに 1 行あり、変数、`the.emmean`、`SE`、`df`、`lower.CL`、`upper.CL`、`pri.fac` (平均の主要な変数のラベル) を含みます。点を水平な区間の棒で描くには、`pri.fac` ごとに軸の 1 行を使います。(`comparisons = TRUE` の比較の矢印は計算されません。) R の `emmeans::plot.emmGrid()` と同等です。"
+  },
+  "emmipData#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "emmipData#@param formula": {
+    "hash": "f2d19b896396",
+    "en": "\"trace ~ x\" or \"trace ~ x | by\" (several variables joined by `*`); \"~ x\" for no trace.",
+    "ja": "\"trace ~ x\" または \"trace ~ x | by\" (複数の変数は `*` でつなぎます)。trace がない場合は \"~ x\"。"
+  },
+  "emmipData#@param object": {
+    "hash": "37bdfc7f2fbc",
+    "en": "A fitted model or a grid (as {@link emmeans}).",
+    "ja": "当てはめたモデルまたはグリッド ({@link emmeans} と同じ)。"
+  },
+  "emmipData#@param options": {
+    "hash": "d8c16b43e6c2",
+    "en": "`CIs`, `level`, `type` and the options of {@link emmeans}.",
+    "ja": "`CIs`、`level`、`type`、および {@link emmeans} のオプション。"
+  },
+  "emmipData#@returns": {
+    "hash": "66776b6a6c02",
+    "en": "The layer `lines`.",
+    "ja": "レイヤー `lines`。"
+  },
+  "emmipData#summary": {
+    "hash": "3a4cd01a0706",
+    "en": "Plot data for an interaction plot of estimated marginal means, as R's `emmip(fit, trace ~ x | by, plotit = FALSE)`:\none row per combination with `yvar` (the mean, back-transformed with `type: \"response\"`), `SE`, `df`, the\nvariables' values, `tvar` (the trace's level, \"1\" without one) and `xvar` (the x level), and with `CIs: true` the\nlimits `LCL` and `UCL`. Draw `yvar` against `xvar` with one line per `tvar`, a panel per `by` combination. Equivalent to `emmeans::emmip()` in R.",
+    "ja": "推定周辺平均の交互作用プロットのプロットデータです。R の `emmip(fit, trace ~ x | by, plotit = FALSE)` と同じく、組み合わせごとに 1 行あり、`yvar` (平均。`type: \"response\"` で逆変換したもの)、`SE`、`df`、変数の値、`tvar` (trace の水準。trace がない場合は \"1\")、`xvar` (x の水準) を含みます。`CIs: true` の場合は、信頼区間の下限 `LCL` と上限 `UCL` も含みます。`tvar` ごとに 1 本の線を引き、`by` の組み合わせごとにパネルを作って、`xvar` に対して `yvar` を描きます。R の `emmeans::emmip()` と同等です。"
   },
   "forecastPlotData#@example": {
     "hash": "f2167be5edf2",

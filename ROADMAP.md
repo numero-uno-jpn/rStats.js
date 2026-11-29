@@ -109,8 +109,16 @@ the later ones easier to build:
     `survreg` and `coxZph` (`Surv(time, status) ~ ...` with `strata()` and `cluster()`), so that R scripts can be ported
     as written; a table of R code patterns and their rStats.js form, and the first chapter of the analysis guide
     (comparing groups, from the t-test to analysis of variance and adjustment for covariates).
-12. **Estimated marginal means and contrasts** [emmeans] (1.23.0): `emmeans`, `contrast`, `pairs` and the simple effects
-    of interactions for lm, glm, aov and lmer fits; the plot data of estimated marginal means and interaction plots.
+12. **Estimated marginal means and contrasts** [emmeans]: done for 1.23.0 (the new entry `/emmeans`; scope decided 2026-11-29; see the [analysis guide 2](docs/guide/02-models-and-means.md)): `emmeans` (marginal means
+    with standard errors, degrees of freedom and intervals; `by` for simple effects, `at`, the weights), `contrast`
+    (pairwise, revpairwise, trt.vs.ctrl, consec, poly, eff, del.eff and given coefficients), `pairs`, `emtrends`,
+    `joint_tests`, the response scale of glm (`type = "response"`, `regrid`), offsets, `cov.reduce`, `nuisance`,
+    multivariate responses and the details of `summary` (`infer`), for lm, aov, glm, lmer and glmer fits; lmer's
+    Kenward-Roger degrees of freedom and adjusted covariance (pbkrtest, emmeans' default) besides Satterthwaite and
+    asymptotic; the adjustments tukey, sidak, bonferroni, holm, hochberg, hommel, BH, BY, fdr, scheffe, dunnettx,
+    none and the multivariate t (`mvt`, with the multivariate t distribution); the plot data of `emmip` (interaction
+    plots) and of the marginal means (`/plot`); the R-to-rStats.js table continued and the analysis guide's chapter 2
+    (models and estimated marginal means), English and Japanese.
 13. **Ordinal models** [ordinal `clm`, `clmm`] (1.24.0): cumulative link models and their mixed version, for repeated
     rating-scale data.
 14. **Survival, continued** [coxme, survival's `frailty` and `tt`] (1.25.0): Cox models with random effects, time-varying

@@ -7,6 +7,44 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.23.0 - 2026-11-29
+
+### Added
+
+- **Estimated marginal means and contrasts** (R's emmeans), in the new entry point `@numero-uno-jpn/rstats/emmeans`,
+  for lm, aov, glm, manova (multivariate responses, as R's mlm), lmer and glmer fits from a formula: `refGrid`
+  (`ref_grid`: factors at their levels, covariates at their means or `covReduce`, `covKeep`, `at`, `nuisance`,
+  offsets), `emmeans` (marginal means with `by` and the weights equal, proportional, outer, cells, flat or a vector),
+  `contrast` (pairwise, revpairwise, trt.vs.ctrl, trt.vs.ctrlk, dunnett, consec, poly, eff, del.eff, mean_chg,
+  identity, given coefficients; `interaction`, `simple`), `pairs`, `emtrends` (trends by R's difference quotient, with
+  `maxDegree` and `var = "log(x)"`), `jointTests` (`joint_tests`), `regrid`, and the summaries `emmSummary`,
+  `emmConfint` and `emmTest` (`infer`, `level`, `null`, `side`, `by`, `crossAdjust`, `type: "response"`, joint tests)
+  with R's column names and annotations. Adjustments: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm,
+  hochberg, hommel, BH, BY and fdr. The response scale of glm and glmer links and of transformed responses (`log(y)`,
+  `sqrt(y)`, `log(y + c)`, `log10`, `log2`, ...): probabilities, rates, odds ratios and ratios.
+- **Kenward-Roger for lmer fits** (`kenwardRoger`, pbkrtest's `vcovAdj` and `get_Lb_ddf`): the adjusted covariance
+  and the denominator df, emmeans' default for lmer fits, with Satterthwaite's (`lmerDf: "satterthwaite"`) and
+  asymptotic df as alternatives; the joint tests' df as emmeans computes them.
+- **The multivariate normal and t distributions** (mvtnorm): `pmvnorm`, `pmvt` (rectangle probabilities, singular
+  correlations allowed) and `qmvnorm`, `qmvt` (equicoordinate quantiles), in `/distributions`; deterministic (a
+  randomised lattice rule with fixed shifts).
+- **Plot data** in `/plot`: `emmipData` (emmip's interaction plots) and `emmPlotData` (the means with their intervals).
+- Documents: the second chapter of the analysis guide, [Models and estimated marginal means](docs/guide/02-models-and-means.md)
+  (adjusted means and their contrasts, the response scale of a Poisson model, a mixed model), English and Japanese,
+  its examples run by the tests; the table of R code and its rStats.js form continued with emmeans.
+
+### Changed
+
+- The fits of lm, glm and manova keep a reference to their data frame (and the rows used), so that emmeans can build
+  the reference grid without the data being passed again.
+
+### Departures from R
+
+- `dunnettx` is the exact Dunnett distribution (R's is an approximation, up to about 4 % apart); `mvt` is
+  deterministic (R's is Monte Carlo); standard errors stay correct for responses, covariates and weights of 1e±300,
+  where R's overflow or underflow; a slope aliased by a large common part of a covariate is NaN (R: 0). See
+  [docs/differences-from-r.md](docs/differences-from-r.md#estimated-marginal-means-1230).
+
 ## 1.22.0 - 2026-11-29
 
 ### Added

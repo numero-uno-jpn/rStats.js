@@ -10,6 +10,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [JavaScript の開発者のための rStats.js](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide-for-js-developers.html): データフレーム、欠測値、因子、式と、分析の一通りの例を扱います。R で分析を書く方法に慣れていない読者向けです。
 - [モデル式](https://numero-uno-jpn.github.io/rStats.js/docs/ja/formulas.html): 式の中の R の呼び出し (`log()`、`poly()`、`ns()`、`scale()`、`factor()`、`offset()`、`Surv()` など)、safe prediction、R のコードと rStats.js の形の対応を説明します。
 - [分析の手引き 1: 群の比較](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/01-comparing-groups.html): t 検定から分散分析、共変量による調整までを、R と rStats.js を並べて示します。
+- [分析の手引き 2: モデルと推定周辺平均](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html): 調整した平均、対比とその調整、ロジスティックモデルの応答の尺度、混合モデルを示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
 - [R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) と [精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html)。
@@ -337,6 +338,31 @@ netsplit(n); netleague(n, { digits: 2 });                // 直接と間接の�
 `metagen` とその仲間は meta の既定に従います (REML、tau2 の Q-profile 区間、Higgins と Thompson の区間付きの H と
 I2)。推定値は TE と seTE の尺度によらず正確です。`netmeta` は多群の研究を含む Rücker (2012) の頻度論のグラフ理論の
 模型です。連結でない網は受け付けません (`netconnection` を参照)。
+
+## 推定周辺平均
+
+R の emmeans と同じ推定周辺平均 (最小二乗平均)、多重性を調整した対比、傾き、同時検定は、別の入口 `/emmeans` にあります。
+式から当てはめた lm・aov・glm・manova (多変量応答)・lmer・glmer を受け付けます。lmer の自由度は Kenward-Roger (pbkrtest と同じ
+調整した共分散つき)・Satterthwaite・漸近から選べます:
+
+```ts
+import { lm, glm } from "@numero-uno-jpn/rstats";
+import { emmeans, pairs, contrast, emmSummary, emmConfint, jointTests, regrid } from "@numero-uno-jpn/rstats/emmeans";
+
+const emm = emmeans(lm("y ~ dose * supp", data), "dose");  // supp について平均 (等しい重み)
+emmSummary(emm);                                         // emmean, SE, df, lower.CL, upper.CL
+emmSummary(pairs(emm));                                  // 対比較 (Tukey で調整)
+emmSummary(contrast(emm, "trt.vs.ctrl"), { adjust: "mvt" });
+jointTests(lm("y ~ dose * supp", data));                 // 各項の III 型のような F 検定
+const lr = emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group");
+emmSummary(pairs(lr), { type: "response" });             // オッズ比
+emmSummary(pairs(regrid(lr)));                           // 確率の差
+```
+
+要約は `{ columns, data, messages }` で、列名と注記は R と同じです。多変量正規・t の確率と分位点 (`pmvnorm`・`pmvt`・
+`qmvnorm`・`qmvt`、mvtnorm のもの) は `/distributions` に、交互作用プロットのデータ (`emmipData`) と平均と区間のデータ
+(`emmPlotData`) は `/plot` にあります。[分析の手引き 2](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html)
+を見てください。
 
 ## 描画用のデータ
 

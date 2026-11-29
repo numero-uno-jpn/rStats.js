@@ -2,7 +2,7 @@
 // test/helpers/docComments.ts) and checks the values they show.
 //
 // Each ```ts block runs on its own, with every export of the areas in scope (those of src/index.ts and of the areas
-// not in it, src/entries/mixed.ts and src/entries/regression.ts; the TypeScript is stripped by esbuild). A statement followed by a value comment
+// not in it, src/entries/mixed.ts, src/entries/regression.ts and the others; the TypeScript is stripped by esbuild). A statement followed by a value comment
 // (`expr; // 0.0052`, or the comment alone on the next line) is checked against it:
 // - a number equals the actual value rounded to the significant digits written (`0.0052` for 0.00520162..., `10`
 //   has two significant digits), or, written to 13 or more digits, is within a relative 1e-12 of it (the last bits
@@ -26,6 +26,7 @@ import * as Multivariate from "../src/entries/multivariate.js";
 import * as Timeseries from "../src/entries/timeseries.js";
 import * as Causal from "../src/entries/causal.js";
 import * as Plot from "../src/entries/plot.js";
+import * as Emmeans from "../src/entries/emmeans.js";
 import * as R from "../src/index.js";
 import { collectFunctions, exampleBlocks } from "./helpers/docComments.js";
 
@@ -263,7 +264,7 @@ export function expectedValue(comment: string): Expected {
 // ---- Running a block ----
 
 /** Every export of the areas: src/index.ts and the areas that are not in it (src/entries/mixed.ts, src/entries/regression.ts, src/entries/multivariate.ts, src/entries/timeseries.ts, src/entries/causal.ts, src/entries/plot.ts) */
-const scope: Record<string, unknown> = { ...R, ...Mixed, ...Regression, ...Multivariate, ...Timeseries, ...Causal, ...Plot };
+const scope: Record<string, unknown> = { ...R, ...Mixed, ...Regression, ...Multivariate, ...Timeseries, ...Causal, ...Plot, ...Emmeans };
 const names = Object.keys(scope);
 const values = names.map((n) => scope[n]);
 

@@ -12,6 +12,7 @@ import * as multivariate from "../src/entries/multivariate.js";
 import * as timeseries from "../src/entries/timeseries.js";
 import * as causal from "../src/entries/causal.js";
 import * as plot from "../src/entries/plot.js";
+import * as emm from "../src/entries/emmeans.js";
 import * as lib from "../src/index.js";
 
 interface Example {
@@ -30,7 +31,7 @@ const rResults = (JSON.parse(readFileSync(path("demo/r-results.json"), "utf8")) 
 }).results;
 
 /** Every export of the areas: src/index.ts and the areas that are not in it (src/entries/mixed.ts) */
-const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...causal, ...plot };
+const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...causal, ...plot, ...emm };
 const names = Object.keys(scope);
 
 /**

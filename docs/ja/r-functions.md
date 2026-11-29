@@ -22,6 +22,22 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `moderatedMediation` | 調整媒介分析 (調整変数の低・高での効果と index of moderated mediation) |
 | (R にない) | `sobelTest` | 間接効果 a b の Sobel 検定 |
 
+## 推定周辺平均と対比 (`rStats.js/emmeans`)
+
+| R | rStats.js | 説明 |
+| --- | --- | --- |
+| `emmeans::confint.emmGrid()` | `emmConfint` | 推定周辺平均・対比の信頼区間 |
+| `emmeans::contrast()` | `contrast` | 推定周辺平均の対比 (対比較・対照との比較・多項式など) |
+| `emmeans::emmeans()` | `emmeans` | 推定周辺平均 (最小二乗平均) |
+| `emmeans::emtrends()` | `emtrends` | 数値の変数に対する傾きの推定周辺平均 |
+| `emmeans::joint_tests()` | `jointTests` | モデルの各項の同時検定 (推定周辺平均の対比による) |
+| `emmeans::pairs.emmGrid()` | `pairs` | 推定周辺平均の対比較 |
+| `emmeans::ref_grid()` | `refGrid` | 参照グリッド (因子の全水準の組と共変量の平均での予測) |
+| `emmeans::regrid()` | `regrid` | 推定値を応答の尺度などへ変換し直したグリッド |
+| `emmeans::summary.emmGrid()` | `emmSummary` | 推定周辺平均・対比の表 (区間・検定・多重性の調整) |
+| `emmeans::test.emmGrid()` | `emmTest` | 推定周辺平均・対比の検定 (同時検定も) |
+| `pbkrtest::vcovAdj()`, `pbkrtest::get_Lb_ddf()` | `kenwardRoger` | Kenward-Roger の調整した共分散と分母の自由度 |
+
 ## Multivariate analysis (`rStats.js/multivariate`)
 
 | R | rStats.js | 説明 |
@@ -48,6 +64,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
+| `emmeans::emmip()` | `emmipData` | 交互作用プロットの描画用データ |
+| `emmeans::plot.emmGrid()` | `emmPlotData` | 推定周辺平均と信頼区間の描画用データ |
 | (R にない) | `acfPlotData` | 自己相関の図の描画用データ |
 | (R にない) | `biplotData` | 主成分のバイプロットの描画用データ |
 | (R にない) | `boxplotData` | 箱ひげ図の描画用データ |
@@ -285,6 +303,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `plnorm()` | `plnorm` | 対数正規分布の分布関数 |
 | `plogis()` | `plogis` | ロジスティック分布の分布関数 |
 | `mvtnorm::pmvnorm()` | `pbvnorm` | 相関 `rho` の標準 2 変量正規分布に従う (X, Y) が長方形 `lower ≤ (X, Y) ≤ upper` に入る確率 |
+| `mvtnorm::pmvnorm()` | `pmvnorm` | 多変量正規分布の矩形の確率 |
+| `mvtnorm::pmvt()` | `pmvt` | 多変量 t 分布の矩形の確率 |
 | `pnbinom()` | `pnbinom` | 負の二項分布の分布関数 |
 | `pnorm()` | `pnorm` | 正規分布の分布関数 |
 | `extraDistr::ppareto()` | `ppareto` | Pareto 分布の分布関数 |
@@ -310,6 +330,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `extraDistr::qlaplace()` | `qlaplace` | Laplace 分布の分位点関数 |
 | `qlnorm()` | `qlnorm` | 対数正規分布の分位点関数 |
 | `qlogis()` | `qlogis` | ロジスティック分布の分位点関数 |
+| `mvtnorm::qmvnorm()` | `qmvnorm` | 多変量正規分布の等座標の分位点 |
+| `mvtnorm::qmvt()` | `qmvt` | 多変量 t 分布の等座標の分位点 |
 | `qnbinom()` | `qnbinom` | 負の二項分布の分位点関数 |
 | `qnorm()` | `qnorm` | 正規分布の分位点関数 |
 | `extraDistr::qpareto()` | `qpareto` | Pareto 分布の分位点関数 |

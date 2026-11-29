@@ -182,3 +182,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends libglpk40 \
     && Rscript -e 'pk <- c("forecast", "tseries", "meta", "netmeta", "metafor"); \
                    for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
                    cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# Estimated marginal means and contrasts (1.23.0), in a layer of its own: emmeans (emmeans, contrast, pairs, joint
+# tests) with estimability; pbkrtest (Kenward-Roger degrees of freedom for lmer) and lmerTest (Satterthwaite) for the
+# mixed models; multcomp and mvtnorm (the multivariate t adjustment) came before.
+RUN install2.r --error --skipinstalled emmeans estimability pbkrtest lmerTest \
+    && Rscript -e 'pk <- c("emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm", "lme4"); \
+                   for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'

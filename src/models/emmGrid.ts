@@ -1,0 +1,930 @@
+// Reference grids for estimated marginal means (1.23.0): the model of an lm, aov, glm, lmer or glmer fit as emmeans
+// sees it (coefficients, their covariance, the degrees of freedom, the link and the response transformation, the
+// model matrix of new rows), and the reference grid of R's ref_grid (the factors at their levels, the covariates
+// reduced, `at`, `cov.keep`, `nuisance`, `offset`).
+//
+// Written for rStats.js (no ported code) from oracle/emmeans-behaviour.md (log 0-6) and emmeans' documentation
+// (ref_grid, emmeans; R. V. Lenth, emmeans: Estimated Marginal Means, aka Least-Squares Means).
+
+import { chol2invColumns } from "../internal/scaledInverse.js";
+import { ldexp } from "../internal/summary.js";
+import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
+import { exprVariables, type Expr } from "./formulaExpr.js";
+import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
+import { familyOf, glmSummary, type GlmResult } from "./glm.js";
+import { glmerInternals, type GlmerResult } from "./glmer.js";
+import { kenwardRoger } from "./kenwardRoger.js";
+import { qrWeightExponent, type LmFormulaResult } from "./lm.js";
+import { lmerInternals, type LmerResult } from "./lmer.js";
+import { lmerSatterthwaite, tTestOf } from "./lmerTest.js";
+import { mixedFixedRows } from "./mixedPredict.js";
+import type { ManovaFit } from "../multivariate/manova.js";
+import { compareCodePoints, modelFrame, type DataFrame } from "./modelFrame.js";
+import { columnScale, dot, rowBasis } from "./emmLinalg.js";
+
+/**
+ * The degrees-of-freedom methods for lmer fits (emmeans' `lmer.df`)
+ *
+ * @category Estimated marginal means
+ */
+export type LmerDfMethod = "kenward-roger" | "satterthwaite" | "asymptotic";
+
+/**
+ * A transformation of the linear predictor: its name (as emmeans labels it) and its inverse with the derivative
+ *
+ * @category Estimated marginal means
+ */
+export interface EmmTransform {
+  /** The name in the messages ("logit", "log", "sqrt", "log(mu + 1)", ...) */
+  name: string;
+  /** The inverse of the transformation (η → μ) */
+  linkinv: (eta: number) => number;
+  /** dμ/dη */
+  muEta: (eta: number) => number;
+  /** Whether the inverse is decreasing (an inverse link: the interval limits swap) */
+  decreasing?: boolean;
+  /** The scale of contrasts on the response scale: "ratio" for log scales, "odds.ratio" for the logit */
+  ratio?: "ratio" | "odds.ratio";
+  /** @internal log μ in a stable form (regrid to the log scale: μ of 1e−348 underflows, its log is −800) */
+  logInv?: (eta: number) => number;
+  /** @internal d log μ / dη */
+  dLogInv?: (eta: number) => number;
+  /** @internal logit μ in a stable form (regrid to the logit scale) */
+  logitInv?: (eta: number) => number;
+  /** @internal its derivative */
+  dLogitInv?: (eta: number) => number;
+}
+
+/** What emmeans needs from a fitted model */
+export interface EmmModel {
+  kind: "lm" | "glm" | "lmer" | "glmer";
+  /** The coefficients, one per column of the model matrix (0 for aliased columns) */
+  bhat: number[];
+  /** The names of the columns */
+  coefNames: string[];
+  /**
+   * The covariance is V_ab = sd² 2^(−e_a − e_b) cov_ab with e = `covExp` (the scale kept apart, so that the squares of
+   * extreme scales do not overflow or underflow: a covariate of 1e−300 has a coefficient variance of 1e600)
+   */
+  cov: number[][];
+  covExp: number[];
+  sd: number;
+  /** The null basis of the model matrix in scaled columns (estimability of a linear function; empty when of full rank) */
+  nullBasis: { basis: number[][]; scales: number[] };
+  /** The data at the rows the fit used */
+  data: DataFrame;
+  /** The prior weights of those rows (lm's weights, glm's prior weights), which the frequencies of the grid sum (log 7.12) */
+  rowWeights?: number[];
+  /** The fixed part of the right-hand side */
+  rhs: FormulaNode;
+  /** The model-matrix rows and the offsets of new data */
+  rowsOf: (newdata: DataFrame) => { x: number[][]; offset: number[] };
+  /** The mean of the fit's offset that is not a formula term (glm's `offset` argument), or 0 */
+  staticOffset: number;
+  /** The degrees of freedom of linear functions (rows), and the joint df of a set of rows */
+  df: (rows: readonly (readonly number[])[], method?: LmerDfMethod) => number[];
+  /** The covariance for a df method (Kenward-Roger's adjusted one), as sd² × cov */
+  covFor: (method?: LmerDfMethod) => { cov: number[][]; sd: number; covExp: number[] };
+  /** The link (glm, glmer) and the response transformation, outermost last */
+  link?: EmmTransform;
+  responseTransform?: EmmTransform;
+  /** The label of the back-transformed estimate ("prob", "rate", "response") */
+  invLabel: string;
+  /** The model's terms (labels and variables), for joint_tests */
+  terms: { label: string; variables: string[] }[];
+  /** The residual SD (for lm and lmer), else NaN */
+  sigma: number;
+  fn: string;
+  /** A multivariate response (manova fits): the names of the responses; the coefficients are stacked by response */
+  responses?: string[];
+}
+
+const MODEL = new WeakMap<object, EmmModel>();
+
+/** The null basis of a full-rank model */
+export const NO_NULL: { basis: number[][]; scales: number[] } = { basis: [], scales: [] };
+
+/** The model of a fit (cached with the fit) */
+export function emmModelOf(fn: string, fit: object): EmmModel {
+  const cached = MODEL.get(fit);
+  if (cached !== undefined) return cached;
+  const m = buildModel(fn, fit);
+  MODEL.set(fit, m);
+  return m;
+}
+
+/** Whether an object is a reference grid (or a result of emmeans or contrast) */
+export const isEmmGrid = (x: unknown): x is EmmGrid => typeof x === "object" && x !== null && (x as EmmGrid).emmGrid === true;
+
+function buildModel(fn: string, fit: object): EmmModel {
+  if (typeof fit !== "object" || fit === null) throw new TypeError(`${fn}: the first argument must be a fitted model (lm, aov, glm, lmer or glmer)`);
+  const f = fit as Record<string, unknown>;
+  if ("REML" in f && "theta" in f && "fixef" in f) return mixedModel(fn, fit as LmerResult, false);
+  if ("nAGQ" in f && "fixef" in f) return mixedModel(fn, fit as GlmerResult, true);
+  const info = formulaInfoOf(fit);
+  if (info === undefined || info.data === undefined || info.rows === undefined) {
+    throw new TypeError(`${fn}: the fit must be an lm, aov, glm, lmer or glmer fit from a formula (not a copy of one)`);
+  }
+  if ("linearPredictors" in f && "family" in f) return glmModel(fn, fit as GlmResult, info);
+  if ("responseNames" in f && "residualSSP" in f) return manovaModel(fn, fit as ManovaFit, info);
+  if ("coefNames" in f && "aov" in f) return lmModel(fn, fit as LmFormulaResult, info);
+  throw new TypeError(`${fn}: the fit must be an lm, aov, glm, lmer or glmer fit from a formula`);
+}
+
+/** The data at the rows used */
+function dataAtRows(data: DataFrame, rows: readonly number[]): DataFrame {
+  return Object.fromEntries(Object.entries(data).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)]));
+}
+
+/**
+ * The null basis of a model matrix of full column count p with aliased columns (those with NaN coefficients), in the
+ * space of the columns divided by powers of two near their largest values (where the estimability of a linear function
+ * does not depend on the columns' units): for each aliased column j the vector with 1 at j and −b at the kept columns, b
+ * the least-squares coefficients of column j on the kept ones. A linear function l is estimable when (l / scale) · n = 0
+ * for every such n (log 7.8: x + 1e15 aliased with the intercept makes its slope non-estimable).
+ */
+function nullBasisOf(x: readonly (readonly number[])[], aliased: readonly boolean[]): { basis: number[][]; scales: number[] } {
+  const p = aliased.length;
+  const kept = aliased.flatMap((a, j) => (a ? [] : [j]));
+  const out: number[][] = [];
+  const scales = Array.from({ length: p }, (_, j) => columnScale(x.map((r) => r[j]!)));
+  const xs = x.map((r) => r.map((v, j) => v / scales[j]!));
+  const XtX = kept.map((a) => kept.map((b) => xs.reduce((s, r) => s + r[a]! * r[b]!, 0)));
+  const inv = symInv(XtX);
+  aliased.forEach((a, j) => {
+    if (!a) return;
+    const rhs = kept.map((k) => xs.reduce((s, r) => s + r[k]! * r[j]!, 0));
+    const b = inv.map((row) => dot(row, rhs));
+    const v = new Array<number>(p).fill(0);
+    v[j] = 1;
+    kept.forEach((k, i) => {
+      v[k] = -b[i]!;
+    });
+    const norm = Math.hypot(...v);
+    out.push(v.map((t) => t / norm));
+  });
+  return { basis: out, scales };
+}
+
+function symInv(a: number[][]): number[][] {
+  const n = a.length;
+  // Gauss-Jordan with partial pivoting (small matrices)
+  const m = a.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
+  for (let c = 0; c < n; c++) {
+    let piv = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(m[r]![c]!) > Math.abs(m[piv]![c]!)) piv = r;
+    [m[c], m[piv]] = [m[piv]!, m[c]!];
+    const d = m[c]![c]!;
+    for (let j = 0; j < 2 * n; j++) m[c]![j]! /= d;
+    for (let r = 0; r < n; r++) {
+      if (r === c) continue;
+      const f = m[r]![c]!;
+      if (f === 0) continue;
+      for (let j = 0; j < 2 * n; j++) m[r]![j]! -= f * m[c]![j]!;
+    }
+  }
+  return m.map((r) => r.slice(n));
+}
+
+/**
+ * The unscaled covariance (R'R)⁻¹ of a pivoted QR of rank r, in the original column order (aliased: 0), as the
+ * matrix and the column exponents: (R'R)⁻¹_ab = cov_ab 2^(−e_a − e_b) (`shift`: the weights' exponent of lm, even)
+ */
+function unscaledFromQR(qrm: number[][], pivot: readonly number[], rank: number, p: number, shift: number): { cov: number[][]; covExp: number[] } {
+  const R = qrm.slice(0, rank).map((row) => row.slice(0, rank));
+  const { inv, e } = rank > 0 ? chol2invColumns(R) : { inv: [], e: [] };
+  const cov = Array.from({ length: p }, () => new Array<number>(p).fill(0));
+  const covExp = new Array<number>(p).fill(0);
+  for (let a = 0; a < rank; a++) {
+    covExp[pivot[a]!] = e[a]! + shift / 2;
+    for (let b = 0; b < rank; b++) cov[pivot[a]!]![pivot[b]!] = inv[a]![b]!;
+  }
+  return { cov, covExp };
+}
+
+/** The terms of a fit's fixed part: labels and the data variables of each */
+function termsOf(rhs: FormulaNode, labels: readonly string[]): { label: string; variables: string[] }[] {
+  const varsByLabel = new Map<string, string[]>();
+  const walk = (n: FormulaNode): void => {
+    if (n.type === "var") varsByLabel.set(n.name, n.expr === undefined ? [n.name] : exprVariables(n.expr));
+    else if (n.type === "binary") {
+      walk(n.left);
+      walk(n.right);
+    } else if (n.type === "unary" || n.type === "paren" || n.type === "Error") walk(n.arg);
+  };
+  walk(rhs);
+  return labels.map((label) => {
+    const vars: string[] = [];
+    for (const part of label.split(":")) for (const v of varsByLabel.get(part) ?? [part]) if (!vars.includes(v)) vars.push(v);
+    return { label, variables: vars };
+  });
+}
+
+/** A response transformation of the formula's left-hand side (log(y), sqrt(y), log(y + c), ...), log 3.6 */
+function responseTransformOf(e: Expr | undefined): EmmTransform | undefined {
+  if (e === undefined || e.t !== "call") return undefined;
+  const name = e.fn;
+  const args = e.args.map((a) => a.value);
+  let arg = args[0];
+  if (arg === undefined) return undefined;
+  while (arg.t === "paren") arg = arg.arg;
+  // the constant added inside: y + c (or c + y)
+  let c = 0;
+  if (arg.t !== "name") {
+    if (arg.t === "bin" && (arg.op === "+" || arg.op === "-")) {
+      const [l, r] = [arg.l, arg.r];
+      if (l.t === "name" && r.t === "num") c = arg.op === "+" ? r.v : -r.v;
+      else if (r.t === "name" && l.t === "num" && arg.op === "+") c = l.v;
+      else if (name !== "I") return undefined;
+    } else if (name !== "I") return undefined;
+  }
+  const shifted = (base: string): string => (c === 0 ? base : `${base}(mu ${c > 0 ? "+" : "-"} ${Math.abs(c)})`);
+  switch (name) {
+    case "log":
+      if (args.length > 1) return undefined;
+      return { name: c === 0 ? "log" : shifted("log"), linkinv: (x) => Math.exp(x) - c, muEta: (x) => Math.exp(x), ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+    case "log2":
+      return { name: c === 0 ? "log2" : shifted("log2"), linkinv: (x) => 2 ** x - c, muEta: (x) => Math.LN2 * 2 ** x, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+    case "log10":
+      return { name: c === 0 ? "log10" : shifted("log10"), linkinv: (x) => 10 ** x - c, muEta: (x) => Math.LN10 * 10 ** x, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+    case "log1p":
+      if (c !== 0) return undefined;
+      return { name: "log1p", linkinv: (x) => Math.expm1(x), muEta: (x) => Math.exp(x) };
+    case "sqrt":
+      return { name: c === 0 ? "sqrt" : shifted("sqrt"), linkinv: (x) => x * x - c, muEta: (x) => 2 * x };
+    case "exp":
+      if (c !== 0) return undefined;
+      return { name: "exp", linkinv: (x) => Math.log(x), muEta: (x) => 1 / x };
+    case "I":
+      return { name: "identity", linkinv: (x) => x, muEta: () => 1 };
+    default:
+      return undefined;
+  }
+}
+
+/** A glm or glmer link as a transformation */
+function linkTransform(name: string, linkinv: (eta: number) => number, muEta: (eta: number) => number): EmmTransform | undefined {
+  if (name === "identity") return undefined;
+  const t: EmmTransform = { name, linkinv, muEta };
+  if (name === "log") {
+    t.ratio = "ratio";
+    t.logInv = (e) => e;
+    t.dLogInv = () => 1;
+  }
+  if (name === "logit") {
+    t.ratio = "odds.ratio";
+    // log μ = −log(1 + e^−η), d log μ / dη = 1 − μ = plogis(−η)
+    t.logInv = (e) => (e > 0 ? -Math.log1p(Math.exp(-e)) : e - Math.log1p(Math.exp(e)));
+    t.dLogInv = (e) => (e > 0 ? Math.exp(-e) / (1 + Math.exp(-e)) : 1 / (1 + Math.exp(e)));
+    t.logitInv = (e) => e;
+    t.dLogitInv = () => 1;
+  }
+  if (name === "inverse" || name === "1/mu^2") t.decreasing = true;
+  return t;
+}
+
+function labelOfFamily(family: string): string {
+  if (family === "binomial" || family === "quasibinomial") return "prob";
+  if (family === "poisson" || family === "quasipoisson") return "rate";
+  return "response";
+}
+
+function parsedRhs(formula: string, mixed: boolean, cbind = mixed): { rhs: FormulaNode; responseExpr: Expr | undefined } {
+  const parsed = parseFormula(formula, false, mixed, cbind);
+  const rhs = mixed ? splitBarTerms(parsed.rhs).fixed : parsed.rhs;
+  return { rhs: rhs ?? { type: "num", value: 1, text: "1" }, responseExpr: parsed.responseExpr };
+}
+
+/**
+ * A multivariate linear model (manova fit, R's mlm): the coefficients stacked by response, their covariance
+ * Σ ⊗ (X'X)⁻¹ with Σ the residual covariance, the df the residual df (log 6)
+ */
+function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmModel {
+  const data = dataAtRows(info.data!, info.rows!);
+  const X = predictionMatrix(info, data).x;
+  const p = X[0]?.length ?? 0;
+  const k = fit.responseNames.length;
+  const scales = Array.from({ length: p }, (_, j) => columnScale(X.map((r) => r[j]!)));
+  const Xs = X.map((r) => r.map((v, j) => v / scales[j]!));
+  const XtX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => Xs.reduce((s, r) => s + r[a]! * r[b]!, 0)));
+  const inv = symInv(XtX).map((r, a) => r.map((v, b) => v / (scales[a]! * scales[b]!)));
+  const df = fit.residualDf;
+  const sigma = fit.residualSSP.map((r) => r.map((v) => v / df));
+  const cov: number[][] = Array.from({ length: k * p }, (_, i) => Array.from({ length: k * p }, (_, j) => sigma[Math.floor(i / p)]![Math.floor(j / p)]! * inv[i % p]![j % p]!));
+  const bhat: number[] = [];
+  for (let j = 0; j < k; j++) for (let a = 0; a < p; a++) bhat.push(fit.coefficients[a]![j]!);
+  const coefNames = fit.responseNames.flatMap((r) => fit.coefficientNames.map((c) => `${r}:${c}`));
+  return {
+    kind: "lm",
+    fn,
+    bhat,
+    coefNames,
+    cov,
+    covExp: new Array<number>(k * p).fill(0),
+    sd: 1,
+    nullBasis: NO_NULL,
+    data,
+    rhs: info.rhs,
+    rowsOf: (nd) => predictionMatrix(info, nd),
+    staticOffset: 0,
+    df: (rows) => rows.map(() => df),
+    covFor: () => ({ cov, sd: 1, covExp: new Array<number>(k * p).fill(0) }),
+    invLabel: "response",
+    terms: termsOf(info.rhs, fit.termNames),
+    sigma: NaN,
+    responses: [...fit.responseNames],
+  };
+}
+
+function lmModel(fn: string, fit: LmFormulaResult, info: FormulaModelInfo): EmmModel {
+  const p = fit.coefNames.length;
+  const aliased = fit.coefficients.map((b) => Number.isNaN(b));
+  const shift = qrWeightExponent(fit.qr);
+  const { cov, covExp } = unscaledFromQR(fit.qr.qr, fit.qr.pivot, fit.rank, p, shift);
+  const { responseExpr } = parsedRhs(fit.formula, false);
+  const data = dataAtRows(info.data!, info.rows!);
+  const df = fit.dfResidual;
+  return {
+    kind: "lm",
+    fn,
+    bhat: fit.coefficients.map((b) => (Number.isNaN(b) ? 0 : b)),
+    coefNames: fit.coefNames,
+    cov,
+    covExp,
+    sd: fit.sigma,
+    nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.x, aliased) : NO_NULL,
+    data,
+    ...(fit.weights === undefined ? {} : { rowWeights: fit.weights }),
+    rhs: info.rhs,
+    rowsOf: (nd) => predictionMatrix(info, nd),
+    staticOffset: 0,
+    df: (rows) => rows.map(() => df),
+    covFor: () => ({ cov, sd: fit.sigma, covExp }),
+    ...(responseTransformOf(responseExpr) === undefined ? {} : { responseTransform: responseTransformOf(responseExpr)! }),
+    invLabel: "response",
+    terms: termsOf(info.rhs, fit.termLabels),
+    sigma: fit.sigma,
+  };
+}
+
+function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel {
+  const p = fit.coefficients.length;
+  const aliased = fit.coefficients.map((b) => Number.isNaN(b));
+  const sum = glmSummary(fit);
+  const piv = fit.qr === undefined ? [] : fit.qr.pivot.slice(0, fit.rank);
+  const cov = Array.from({ length: p }, () => new Array<number>(p).fill(0));
+  piv.forEach((a, i) => piv.forEach((b, j) => {
+    cov[a]![b] = sum.covUnscaled[i]![j]!;
+  }));
+  const sd = Math.sqrt(sum.dispersion);
+  const fam = familyOf(fit);
+  const { responseExpr } = parsedRhs((fit as GlmResult & { formula: string }).formula, false, true);
+  const data = dataAtRows(info.data!, info.rows!);
+  // the df: the residual df for gaussian and Gamma, Inf for the others (log 3.5: quasipoisson too)
+  // (log 7.1: inverse.gaussian and quasibinomial Inf too)
+  const tFamily = fit.family === "gaussian" || fit.family === "Gamma";
+  const df = tFamily ? fit.dfResidual : Infinity;
+  // the offset of the fit that is not an offset() term: the fit's offset minus the formula's offsets at its rows
+  const formulaOffset = predictionMatrix(info, data).offset;
+  const total = fit.model.offset;
+  let staticOffset = 0;
+  if (total.length > 0) {
+    let s = 0;
+    total.forEach((o, i) => {
+      s += o - (formulaOffset[i] ?? 0);
+    });
+    staticOffset = s / total.length;
+  }
+  const link = linkTransform(fit.link, (e) => fam.linkinv(e), (e) => fam.muEta(e));
+  const rt = responseTransformOf(responseExpr);
+  return {
+    kind: "glm",
+    fn,
+    bhat: fit.coefficients.map((b) => (Number.isNaN(b) ? 0 : b)),
+    coefNames: fit.model.columnNames,
+    cov,
+    covExp: new Array<number>(p).fill(0),
+    sd,
+    nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.model.x, aliased) : NO_NULL,
+    data,
+    ...(fit.priorWeights.length === (Object.values(data)[0]?.length ?? -1) ? { rowWeights: fit.priorWeights } : {}),
+    rhs: info.rhs,
+    rowsOf: (nd) => predictionMatrix(info, nd),
+    staticOffset,
+    df: (rows) => rows.map(() => df),
+    covFor: () => ({ cov, sd, covExp: new Array<number>(p).fill(0) }),
+    ...(link === undefined ? {} : { link }),
+    ...(rt === undefined ? {} : { responseTransform: rt }),
+    invLabel: labelOfFamily(fit.family),
+    terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)),
+    sigma: NaN,
+  };
+}
+
+/** The term labels of a right-hand side (from the design of the fit's data) */
+function termLabelsOf(rhs: FormulaNode, data: DataFrame): string[] {
+  const d = modelTerms(rhs, data);
+  return d;
+}
+
+import { termsOf as formulaTerms } from "./formula.js";
+// Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+import { checkOptions } from "../internal/checkOptions.js";
+const REF_GRID_KEYS = /* @__PURE__ */ new Set([
+  "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid", "multName",
+]);
+// Generated by `node scripts/option-keys.mjs --write` (end)
+
+function modelTerms(rhs: FormulaNode, data: DataFrame): string[] {
+  const t = formulaTerms({ response: undefined, rhs }, Object.keys(data), rhs);
+  return t.termLabels;
+}
+
+function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: boolean): EmmModel {
+  const internals = generalised ? glmerInternals(fit as GlmerResult) : lmerInternals(fit as LmerResult);
+  const s = internals.structure;
+  const data = dataAtRows(internals.snapshot, s.rows);
+  const { rhs, responseExpr } = parsedRhs(fit.formula, true);
+  const p = fit.fixefNames.length;
+  // the covariance as σ² × C (lmer) or 1 × vcov (glmer)
+  const sigma = generalised ? 1 : fit.sigma;
+  const sd = sigma;
+  const cov = fit.vcov.map((r) => r.map((v) => v / (sd * sd)));
+  const lfit = fit as LmerResult;
+  let krCache: ReturnType<typeof kenwardRoger> | undefined;
+  const kr = (): ReturnType<typeof kenwardRoger> => (krCache ??= kenwardRoger(lfit));
+  const df = (rows: readonly (readonly number[])[], method: LmerDfMethod = "kenward-roger"): number[] => {
+    if (generalised || method === "asymptotic") return rows.map(() => Infinity);
+    if (method === "kenward-roger") return rows.map((r) => (r.every((v) => v === 0) ? NaN : kr().ddf([r])));
+    const sat = lmerSatterthwaite(lfit);
+    return rows.map((r) => (r.every((v) => v === 0) ? NaN : tTestOf(sat, r, 0).df));
+  };
+  const zeroExp = new Array<number>(p).fill(0);
+  const covFor = (method: LmerDfMethod = "kenward-roger"): { cov: number[][]; sd: number; covExp: number[] } => {
+    if (generalised || method !== "kenward-roger") return { cov, sd, covExp: zeroExp };
+    return { cov: kr().vcovAdj.map((r) => r.map((v) => v / (sd * sd))), sd, covExp: zeroExp };
+  };
+  let link: EmmTransform | undefined;
+  let invLabel = "response";
+  if (generalised) {
+    const g = fit as GlmerResult;
+    const fam = glmerInternals(g).structure.family;
+    link = linkTransform(g.link, (e) => fam.linkinv(e), (e) => fam.muEta(e));
+    invLabel = labelOfFamily(g.family);
+  }
+  const rt = responseTransformOf(responseExpr);
+  return {
+    kind: generalised ? "glmer" : "lmer",
+    fn,
+    bhat: [...fit.fixef],
+    coefNames: fit.fixefNames,
+    cov,
+    covExp: zeroExp,
+    sd,
+    nullBasis: NO_NULL,
+    data,
+    rhs,
+    rowsOf: (nd) => mixedFixedRows(fit, generalised, nd),
+    staticOffset: 0,
+    df,
+    covFor,
+    ...(link === undefined ? {} : { link }),
+    ...(rt === undefined ? {} : { responseTransform: rt }),
+    invLabel,
+    terms: termsOf(rhs, s.xTermLabels),
+    sigma: generalised ? NaN : fit.sigma,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The reference grid
+
+/**
+ * A value of a grid variable: a factor level (string) or a covariate value (number)
+ *
+ * @category Estimated marginal means
+ */
+export type GridValue = string | number;
+
+/**
+ * A reference grid or a result of emmeans, contrast, emtrends or regrid (R's emmGrid).
+ *
+ * @category Estimated marginal means
+ */
+export interface EmmGrid {
+  /** Marks the object as a grid. */
+  emmGrid: true;
+  /** The variables of the grid, in order (the first varies fastest), with their levels. */
+  variables: {
+    /** The variable's name. */
+    name: string;
+    /** Its levels (factor levels, or the covariate's values). */
+    levels: GridValue[];
+  }[];
+  /** The value of each variable on each row. */
+  grid: Record<string, GridValue[]>;
+  /** The frequencies of each row in the data (R's `.wgt.`). */
+  weights: number[];
+  /** The offset of each row (R's `.offset.`). */
+  offset: number[];
+  /** The linear functions of the coefficients, one row per grid row (R's `linfct`). */
+  linfct: number[][];
+  /** The `by` variables. */
+  by: string[];
+  /** The name of the estimate ("prediction", "emmean", "estimate", "x.trend"). */
+  estName: string;
+  /** The kind of estimate ("prediction", "contrast", "pairs" for pairwise comparisons). */
+  estType: "prediction" | "contrast" | "pairs";
+  /** The default p-value adjustment. */
+  adjust: string;
+  /** The number of means a family of pairwise comparisons compares (tukey). */
+  famSize: number;
+  /** The transformation of the estimates (undefined: none). */
+  tran?: EmmTransform;
+  /** The label of back-transformed estimates. */
+  invLabel: string;
+  /** The variables averaged over. */
+  avgdOver: string[];
+  /** The method's description ("pairwise differences", ...). */
+  methDesc?: string;
+  /** The df method for lmer fits. */
+  lmerDf: LmerDfMethod;
+  /** A fixed df for every row (the `df` option), if given. */
+  df?: number;
+  /** The confidence level (default 0.95). */
+  level: number;
+  /** R's messages (notes) to report with the summaries. */
+  notes: string[];
+  /** @internal */
+  model: EmmModel;
+  /** @internal The coefficients and their covariance (sd² 2^(−e_a − e_b) cov_ab), after regrid too */
+  bhat: number[];
+  /** @internal */
+  cov: number[][];
+  /** @internal */
+  covExp: number[];
+  /** @internal */
+  sd: number;
+  /** @internal After regrid: the df of each row of the new coefficients, else undefined */
+  rowDf?: number[];
+  /** @internal The predict.type ("response") given to ref_grid or emmeans */
+  type?: "link" | "response";
+  /** @internal The null basis of the model matrix (scaled columns), for the estimability of the rows */
+  nullBasis: { basis: number[][]; scales: number[] };
+  /** @internal Whether the grid is a regridded one (no model-matrix structure) */
+  regridded: boolean;
+  /** R's messages at the construction (the note on interactions). */
+  messages?: string[];
+  /** @internal The label columns of a contrast grid */
+  labelVars?: string[];
+  /** @internal Contrasts of a transformation without a ratio scale: its name (the note of the summaries) */
+  stillOn?: string;
+  /** @internal The variables counted as factors (factors and covariates kept) */
+  factorVars?: string[];
+}
+
+/**
+ * How a covariate is reduced: a function name, a function, or the values
+ *
+ * @category Estimated marginal means
+ */
+export type CovReduce = "mean" | "median" | "range" | ((x: number[]) => number | number[]);
+
+/**
+ * Options of {@link refGrid}.
+ *
+ * @category Estimated marginal means
+ */
+export interface RefGridOptions {
+  /** Values of variables: factor levels or covariate values (R's `at`). */
+  at?: Record<string, readonly GridValue[]>;
+  /** How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". */
+  covReduce?: CovReduce | Record<string, CovReduce>;
+  /**
+   * Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept
+   * (default 2, as R's `cov.keep = "2"`).
+   */
+  covKeep?: number | readonly (string | number)[];
+  /** Factors averaged over and left out of the grid (R's `nuisance`). */
+  nuisance?: readonly string[];
+  /** The weights of the nuisance factors ("equal" or "proportional"; R's `wt.nuis`). Default "equal". */
+  wtNuis?: "equal" | "proportional";
+  /** An offset replacing the model's (R's `offset`, a number). */
+  offset?: number;
+  /** The df method of lmer fits (R's `lmer.df`). Default "kenward-roger". */
+  lmerDf?: LmerDfMethod;
+  /** A fixed df (R's `df`), Infinity for asymptotic results. */
+  df?: number;
+  /** "response" makes summaries back-transform by default (R's `type`). */
+  type?: "link" | "response";
+  /** Regrid at once (R's `regrid`): "response", "log", "logit", ... */
+  regrid?: RegridTransform;
+  /** The name of the factor of a multivariate response's components (R's `mult.names`). Default "rep.meas". */
+  multName?: string;
+}
+
+/**
+ * The transformations of {@link regrid}
+ *
+ * @category Estimated marginal means
+ */
+export type RegridTransform = "response" | "log" | "logit" | "probit" | "cloglog" | "sqrt" | "identity";
+
+/** The variables of a right-hand side's terms (the data variables inside calls), in order of appearance */
+function gridVariables(rhs: FormulaNode): { name: string; factorCall: boolean }[] {
+  const out: { name: string; factorCall: boolean }[] = [];
+  const add = (name: string, factorCall: boolean): void => {
+    const e = out.find((v) => v.name === name);
+    if (e === undefined) out.push({ name, factorCall });
+    else if (factorCall) e.factorCall = true;
+  };
+  const walk = (n: FormulaNode): void => {
+    if (n.type === "var") {
+      if (n.expr === undefined) add(n.name, false);
+      else {
+        const isFactor = n.expr.t === "call" && (n.expr.fn === "factor" || n.expr.fn === "as.factor" || n.expr.fn === "ordered");
+        for (const v of exprVariables(n.expr)) add(v, isFactor);
+      }
+    } else if (n.type === "binary") {
+      walk(n.left);
+      if (n.op !== "^") walk(n.right);
+    } else if (n.type === "unary" || n.type === "paren" || n.type === "Error") walk(n.arg);
+  };
+  walk(rhs);
+  return out;
+}
+
+const median = (x: number[]): number => {
+  const s = [...x].sort((a, b) => a - b);
+  const n = s.length;
+  return n % 2 === 1 ? s[(n - 1) / 2]! : (s[n / 2 - 1]! + s[n / 2]!) / 2;
+};
+
+/** The mean with a correction pass (accurate for values with a large common part) */
+export function accurateMean(x: readonly number[]): number {
+  const n = x.length;
+  if (n === 0) return NaN;
+  // the mean of x / 2^k (no overflow of the sum), then the mean of the residuals
+  const top = Math.max(...x.map(Math.abs));
+  const k = Number.isFinite(top) && top > 2 ** 1000 ? Math.ceil(Math.log2(top)) - 1000 : 0;
+  let s = 0;
+  for (const v of x) s += ldexp(v, -k);
+  let m = s / n;
+  let r = 0;
+  for (const v of x) r += ldexp(v, -k) - m;
+  m += r / n;
+  return ldexp(m, k);
+}
+
+function reduce(name: string, values: number[], how: CovReduce): number[] {
+  if (typeof how === "function") {
+    const r = how(values);
+    return Array.isArray(r) ? r : [r as number];
+  }
+  if (how === "mean") return [accurateMean(values)];
+  if (how === "median") return [median(values)];
+  if (how === "range") return [Math.min(...values), Math.max(...values)];
+  throw new RangeError(`invalid covReduce for '${name}': ${String(how)}`);
+}
+
+/** The levels of a factor variable of the data (as the fit's model frame orders them) */
+function factorLevels(data: DataFrame, name: string): string[] {
+  const mf = modelFrame(data, [name], {});
+  const v = mf.variables[0]!;
+  if (v.kind === "factor") return v.levels;
+  // a numeric variable kept as a factor (cov.keep, factor()): its distinct values, increasing
+  return [...new Set(Array.from(data[name]!, (x) => x as number).filter((x) => x !== null && !Number.isNaN(x)))].sort((a, b) => a - b).map(String);
+}
+
+const isNumericColumn = (col: DataFrame[string]): boolean => {
+  if (col instanceof Float64Array) return true;
+  return col.every((v) => v === null || typeof v === "number");
+};
+
+/**
+ * The reference grid of a fitted model: every combination of the levels of its factors with its covariates reduced
+ * (by default to their means; a covariate with at most two distinct values is kept as a factor), as R's
+ * `ref_grid(fit)`. The rows are ordered with the first variable varying fastest; `weights` are the frequencies of the
+ * rows' factor combinations in the data. Summaries give R's `prediction` (see {@link emmSummary}). Equivalent to `emmeans::ref_grid()` in R.
+ *
+ * @param fit An lm, aov, glm, lmer or glmer fit from a formula (the object returned, not a copy).
+ * @param options `at`, `covReduce`, `covKeep`, `nuisance`, `wtNuis`, `offset`, `lmerDf`, `df`, `type`, `regrid`.
+ * @returns The grid.
+ *
+ * @example
+ * ```ts
+ * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"], x: [1, 2, 1, 3, 2, 4] };
+ * const rg = refGrid(lm("y ~ g + x", d));
+ * rg.grid; // { g: ["a", "b", "c"], x: [2.1667, 2.1667, 2.1667] }
+ * ```
+ *
+ * @category Estimated marginal means
+ */
+export function refGrid(fit: object, options: RefGridOptions = {}): EmmGrid {
+  checkOptions(options, REF_GRID_KEYS, "refGrid"); // generated: option-keys.mjs
+  return buildGrid("refGrid", fit, options);
+}
+
+/** The reference grid (see refGrid); `fn` names the caller in messages */
+export function buildGrid(fn: string, fit: object, options: RefGridOptions, extra: { covAt?: Record<string, number[]> } = {}): EmmGrid {
+  const model = emmModelOf(fn, fit);
+  const data = model.data;
+  const vars = gridVariables(model.rhs);
+  const at = options.at ?? {};
+  for (const name of Object.keys(at)) {
+    if (!vars.some((v) => v.name === name)) throw new RangeError(`${fn}: '${name}' in 'at' is not a variable of the model`);
+  }
+  const keepN = typeof options.covKeep === "number" ? options.covKeep : 2;
+  const keepNames = Array.isArray(options.covKeep) ? options.covKeep.filter((v): v is string => typeof v === "string") : [];
+  const keepNumbers = Array.isArray(options.covKeep) ? options.covKeep.filter((v): v is number => typeof v === "number") : [];
+  const keepThreshold = Array.isArray(options.covKeep) ? (keepNumbers.length > 0 ? Math.max(...keepNumbers) : 0) : keepN;
+  const nuisance = options.nuisance ?? [];
+  const gvars: { name: string; levels: GridValue[]; counted: boolean; numeric: boolean }[] = [];
+  for (const v of vars) {
+    const col = data[v.name];
+    if (col === undefined) throw new RangeError(`${fn}: variable '${v.name}' not found in the fit's data`);
+    const numeric = isNumericColumn(col) && !v.factorCall;
+    if (!numeric) {
+      const levels = factorLevels(data, v.name);
+      const lv: GridValue[] = Object.hasOwn(at, v.name) ? at[v.name]!.map((x) => String(x)) : isNumericColumn(col) ? levels.map(Number) : levels;
+      if (Object.hasOwn(at, v.name)) for (const l of lv) if (!levels.includes(String(l))) throw new RangeError(`${fn}: '${String(l)}' is not a level of '${v.name}'`);
+      gvars.push({ name: v.name, levels: isNumericColumn(col) && Object.hasOwn(at, v.name) ? lv.map(Number) : lv, counted: true, numeric: isNumericColumn(col) });
+      continue;
+    }
+    const values = Array.from(col as ArrayLike<number | null>).filter((x): x is number => x !== null && !Number.isNaN(x));
+    if (extra.covAt !== undefined && Object.hasOwn(extra.covAt, v.name)) {
+      gvars.push({ name: v.name, levels: extra.covAt[v.name]!, counted: false, numeric: true });
+      continue;
+    }
+    if (Object.hasOwn(at, v.name)) {
+      gvars.push({ name: v.name, levels: at[v.name]!.map(Number), counted: false, numeric: true });
+      continue;
+    }
+    const distinct = [...new Set(values)].sort((a, b) => a - b);
+    if (keepNames.includes(v.name) || (distinct.length <= keepThreshold && !(options.covReduce !== undefined && typeof options.covReduce === "object" && Object.hasOwn(options.covReduce, v.name)))) {
+      gvars.push({ name: v.name, levels: distinct, counted: true, numeric: true });
+      continue;
+    }
+    const how = options.covReduce === undefined ? "mean" : typeof options.covReduce === "object" ? (options.covReduce[v.name] ?? "mean") : options.covReduce;
+    gvars.push({ name: v.name, levels: reduce(v.name, values, how), counted: false, numeric: true });
+  }
+  if (model.responses !== undefined) {
+    const nm = options.multName ?? "rep.meas";
+    gvars.push({ name: nm, levels: [...model.responses], counted: true, numeric: false });
+  }
+  for (const nm of nuisance) {
+    const g = gvars.find((v) => v.name === nm);
+    if (g === undefined || !g.counted) throw new RangeError(`${fn}: nuisance '${nm}' must be a factor of the model`);
+  }
+
+  // the rows: every combination, the first variable fastest
+  const nRows = gvars.reduce((n, v) => n * v.levels.length, 1);
+  const grid: Record<string, GridValue[]> = Object.fromEntries(gvars.map((v) => [v.name, new Array<GridValue>(nRows)]));
+  const codes: number[][] = Array.from({ length: nRows }, () => new Array<number>(gvars.length).fill(0));
+  for (let r = 0; r < nRows; r++) {
+    let k = r;
+    gvars.forEach((v, j) => {
+      const c = k % v.levels.length;
+      k = Math.floor(k / v.levels.length);
+      codes[r]![j] = c;
+      grid[v.name]![r] = v.levels[c]!;
+    });
+  }
+  // the frequencies of the counted variables' combinations
+  const multName = model.responses === undefined ? undefined : (options.multName ?? "rep.meas");
+  const counted = gvars.map((v, j) => (v.counted && v.name !== multName ? j : -1)).filter((j) => j >= 0);
+  const freq = new Map<string, number>();
+  const nData = Object.values(data)[0]?.length ?? 0;
+  for (let i = 0; i < nData; i++) {
+    const key = counted.map((j) => {
+      const val = data[gvars[j]!.name]![i];
+      return typeof val === "boolean" ? (val ? "TRUE" : "FALSE") : String(val);
+    }).join("\u0000");
+    freq.set(key, (freq.get(key) ?? 0) + (model.rowWeights?.[i] ?? 1));
+  }
+  const weights = codes.map((c) => freq.get(counted.map((j) => String(gvars[j]!.levels[c[j]!])).join("\u0000")) ?? 0);
+  // the model matrix of the rows
+  const newdata: DataFrame = Object.fromEntries(gvars.filter((v) => v.name !== multName).map((v) => {
+    const col = grid[v.name]!;
+    if (v.numeric) return [v.name, col.map(Number)];
+    const orig = data[v.name]!;
+    const isBool = !(orig instanceof Float64Array) && orig.some((x) => typeof x === "boolean");
+    return [v.name, isBool ? col.map((x) => x === "TRUE") : col.map(String)];
+  }));
+  let { x, offset: rowOffset } = model.rowsOf(newdata);
+  if (multName !== undefined) {
+    // the row of response j: the model-matrix row in the j-th block of the stacked coefficients
+    const k = model.responses!.length;
+    const p0 = x[0]?.length ?? 0;
+    const resp = grid[multName]!;
+    x = x.map((row, r) => {
+      const j = model.responses!.indexOf(resp[r] as string);
+      const out = new Array<number>(k * p0).fill(0);
+      row.forEach((v, a) => {
+        out[j * p0 + a] = v;
+      });
+      return out;
+    });
+    rowOffset = rowOffset.map(() => 0);
+  }
+  let offset = rowOffset.map((o) => o + model.staticOffset);
+  if (options.offset !== undefined) offset = offset.map(() => options.offset!);
+  let g: EmmGrid = {
+    emmGrid: true,
+    variables: gvars.map((v) => ({ name: v.name, levels: v.levels })),
+    grid,
+    weights,
+    offset,
+    linfct: x,
+    by: [],
+    estName: "prediction",
+    estType: "prediction",
+    adjust: "none",
+    famSize: nRows,
+    invLabel: model.invLabel,
+    avgdOver: [],
+    lmerDf: options.lmerDf ?? "kenward-roger",
+    level: 0.95,
+    notes: [],
+    model,
+    bhat: model.bhat,
+    ...model.covFor(options.lmerDf),
+    nullBasis: model.nullBasis,
+    regridded: false,
+    factorVars: gvars.filter((v) => v.counted).map((v) => v.name),
+  };
+  const tran = combinedTransform(model);
+  if (tran !== undefined) g.tran = tran;
+  if (options.df !== undefined) g.df = options.df;
+  if (options.type !== undefined) g.type = options.type;
+  if (nuisance.length > 0) g = averageOut(g, nuisance, options.wtNuis ?? "equal");
+  return g;
+}
+
+/** The link and the response transformation as one (a response transformation of a glm applies after its link) */
+function combinedTransform(m: EmmModel): EmmTransform | undefined {
+  if (m.link !== undefined && m.responseTransform !== undefined) {
+    const a = m.link;
+    const b = m.responseTransform;
+    return {
+      name: a.name,
+      linkinv: (e) => b.linkinv(a.linkinv(e)),
+      muEta: (e) => b.muEta(a.linkinv(e)) * a.muEta(e),
+      ...(a.decreasing === undefined ? {} : { decreasing: a.decreasing }),
+    };
+  }
+  return m.link ?? m.responseTransform;
+}
+
+/** Averages a grid over some of its variables (the nuisance factors) and drops them */
+function averageOut(g: EmmGrid, drop: readonly string[], wt: "equal" | "proportional"): EmmGrid {
+  const keep = g.variables.filter((v) => !drop.includes(v.name));
+  const nKeep = keep.reduce((n, v) => n * v.levels.length, 1);
+  const p = g.linfct[0]?.length ?? 0;
+  const lin = Array.from({ length: nKeep }, () => new Array<number>(p).fill(0));
+  const off = new Array<number>(nKeep).fill(0);
+  const wsum = new Array<number>(nKeep).fill(0);
+  const wts = new Array<number>(nKeep).fill(0);
+  // the marginal frequencies of the dropped combinations
+  const dropKey = (r: number): string => drop.map((d) => String(g.grid[d]![r])).join("\u0000");
+  const keepIndex = (r: number): number => {
+    let idx = 0;
+    let mult = 1;
+    for (const v of keep) {
+      idx += v.levels.indexOf(g.grid[v.name]![r]!) * mult;
+      mult *= v.levels.length;
+    }
+    return idx;
+  };
+  const marg = new Map<string, number>();
+  g.linfct.forEach((_, r) => marg.set(dropKey(r), (marg.get(dropKey(r)) ?? 0) + g.weights[r]!));
+  g.linfct.forEach((row, r) => {
+    const k = keepIndex(r);
+    const w = wt === "equal" ? 1 : marg.get(dropKey(r))!;
+    row.forEach((v, j) => {
+      lin[k]![j]! += w * v;
+    });
+    off[k]! += w * g.offset[r]!;
+    wsum[k]! += w;
+    wts[k]! += g.weights[r]!;
+  });
+  const grid: Record<string, GridValue[]> = Object.fromEntries(keep.map((v) => [v.name, new Array<GridValue>(nKeep)]));
+  for (let r = 0; r < nKeep; r++) {
+    let k = r;
+    for (const v of keep) {
+      grid[v.name]![r] = v.levels[k % v.levels.length]!;
+      k = Math.floor(k / v.levels.length);
+    }
+  }
+  return {
+    ...g,
+    variables: keep,
+    grid,
+    weights: wts,
+    offset: off.map((o, k) => o / wsum[k]!),
+    linfct: lin.map((row, k) => row.map((v) => v / wsum[k]!)),
+    avgdOver: [...g.avgdOver, ...drop],
+  };
+}
+
+export { averageOut, rowBasis, compareCodePoints, deparseFormula };

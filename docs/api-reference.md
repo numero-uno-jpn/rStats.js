@@ -21,6 +21,8 @@ The functions are grouped by subject in the menu.
   `poly()`, `ns()`, `scale()`, `factor()`, `offset()`, `Surv()`, ...), safe prediction, and R code with its rStats.js form.
 - [Analysis guide 1: comparing groups](https://numero-uno-jpn.github.io/rStats.js/docs/guide/01-comparing-groups.html):
   from the t-test to the analysis of variance and the adjustment for a covariate, R and rStats.js side by side.
+- [Analysis guide 2: models and estimated marginal means](https://numero-uno-jpn.github.io/rStats.js/docs/guide/02-models-and-means.html):
+  adjusted means, contrasts and their adjustments, the response scale of logistic models and mixed models.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
@@ -386,6 +388,32 @@ netsplit(n); netleague(n, { digits: 2 });                // direct and indirect 
 `metagen` and its relatives follow meta's defaults (REML, the Q-profile interval for tau2, H and I2 with Higgins and
 Thompson's intervals); the estimates are exact at any scale of TE and seTE. `netmeta` is the frequentist graph-theoretical
 model of Rücker (2012) with multi-arm studies; disconnected networks are refused (see `netconnection`).
+
+## Estimated marginal means
+
+Estimated marginal means (least-squares means), their contrasts with multiplicity adjustments, trends and joint
+tests, as R's emmeans, are in the separate `/emmeans` entry point. They take lm, aov, glm, manova (multivariate
+responses), lmer and glmer fits from a formula; for lmer fits the degrees of freedom are Kenward-Roger's (with the
+adjusted covariance, pbkrtest's), Satterthwaite's or asymptotic:
+
+```ts
+import { lm, glm } from "@numero-uno-jpn/rstats";
+import { emmeans, pairs, contrast, emmSummary, emmConfint, jointTests, regrid } from "@numero-uno-jpn/rstats/emmeans";
+
+const emm = emmeans(lm("y ~ dose * supp", data), "dose");  // averaged over supp (equal weights)
+emmSummary(emm);                                         // emmean, SE, df, lower.CL, upper.CL
+emmSummary(pairs(emm));                                  // pairwise differences, Tukey-adjusted
+emmSummary(contrast(emm, "trt.vs.ctrl"), { adjust: "mvt" });
+jointTests(lm("y ~ dose * supp", data));                 // type III-like F tests of each term
+const lr = emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group");
+emmSummary(pairs(lr), { type: "response" });             // odds ratios
+emmSummary(pairs(regrid(lr)));                           // differences of probabilities
+```
+
+Summaries are `{ columns, data, messages }` with R's column names and R's annotations. The multivariate normal and t
+probabilities and quantiles (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, mvtnorm's) are in `/distributions`, and the data
+of interaction plots (`emmipData`) and of the means with their intervals (`emmPlotData`) in `/plot`. See the
+[analysis guide 2](https://numero-uno-jpn.github.io/rStats.js/docs/guide/02-models-and-means.html).
 
 ## Plot data
 

@@ -2037,3 +2037,30 @@ R は図を描画しますが、rStats.js は R のプロットが描画する�
 - **境界の節点の外に節点を与えた `bs()`:** 当てはめ値は R と同じですが、係数は同じ空間の別の基底のものです。
 - **対応しないもの:** `survreg` の `cluster()` (その頑健な分散)、層・クラスター・計数過程のデータのある Cox の fit への `survfit`、オフセットのない fit (lmer・rlm・rq・multinom・betareg・tobit・manova: エラーで知らせます) の `offset()`、`aggregate()` の中の呼び出し、バッククォートの名前、[モデル式](formulas.md) にない関数。
 - R と同じもの: 当てはめで呼び出しが無限大を作るとエラー (rStats.js のメッセージは変数を示します: `NA/NaN/Inf in 'x': the variable 'log(x)' has infinite values`)、NaN はその行を除いて警告 `NaNs produced`。`Surv()` の status の 0/1 (または 1/2) 以外の値は欠測にして、R と同じ警告 `Invalid status value, converted to NA` を出します。
+
+## 推定周辺平均 (1.23.0)
+
+`/emmeans` の関数 ([分析の手引き 2](guide/02-models-and-means.md) を参照)。R 4.6.2 の emmeans 2.0.4・pbkrtest・lmerTest と照合
+した挙動は [oracle/emmeans-behaviour.md](../../oracle/emmeans-behaviour.md) にあります。
+
+- **dunnettx は厳密です。** R の `adjust = "dunnettx"` は相関 1/2 の Dunnett の分布への独自の近似です。rStats.js はその分布を
+  厳密に (2 重積分で) 計算するので、p 値と区間は R と最大 4 % ほど違います (等しい 5 群で 0.0060985、R は 0.0062717)。
+- **mvt は決定的です。** R の `adjust = "mvt"` は mvtnorm のモンテカルロ積分 (絶対誤差は 1e-3 程度、種で変わる) です。rStats.js は
+  シフトを固定した乱数化格子則 (誤差 1e-5 未満) で、毎回同じ値です。1e-4 未満では調整した p 値を調整前の m 倍 (Bonferroni の
+  上界) とします (推定値がほぼ完全に相関していなければ、そこでは厳密な値に近い)。`pmvt`・`pmvnorm`・`qmvt`・`qmvnorm` も同じく決定的です。
+- **極端な尺度。** 応答・共変量・重みを 1e±300 倍すると、R の標準誤差は Inf・NaN・0 になります (Tukey の族の大きさも小数になる)。
+  rStats.js は共分散を列の 2 の冪と分けて持ち、どの尺度でも t・p・df・F は同じ、推定値・SE・限界は同じ倍率になります。
+- **推定不能な傾きは NaN です。** 大きな共通部分を持つ共変量 (x + 1e15) は lm の階数の許容で切片と別名になります。R の
+  `emtrends` は傾き 0・SE 0 を返し、rStats.js は NaN を返します。推定可能性は列の尺度をそろえて判定するので、単位によりません。
+  R の `delta.var` が x での浮動小数の間隔より小さいときは、emtrends の刻みをその間隔まで上げます。
+- **逆変換した値を切り詰めません。** R の二項の逆リンクは確率とオッズ比を 2.2e-16 で切り詰めます。rStats.js はしません
+  (exp(−41) のオッズ比は 1.4e-18)。ロジットのモデルから対数の尺度への regrid は log μ = −log(1 + e^−η) を使い、μ がアンダー
+  フローしても正確です。
+- **1e-8 程度未満の Tukey の p 値**は rStats.js の ptukey が上側を直接計算します。R の ptukey はそこで相対精度を失います
+  (t = −17.8、df 12、4 平均で R は 3.1151e-9、rStats.js は 2.8909e-9)。
+- **丸めない表。** R の `joint_tests` はデータフレームで df2 と F を丸めます。`jointTests` は丸めません。
+- **用意していないもの:** 同等性の検定 (`delta`)、`bias.adjust`、counterfactuals、nesting、`fac.reduce`、
+  `weights = "show.levels"`、`cov.reduce` の式や関数名 (関数は受け付けます)、両辺の specs (`pairwise ~ A`: `contrast` を使う)、
+  対比の方法の `exclude`/`include`、`mult.levs`、joint tests の `(confounded)` の行、`plot(emm, comparisons = TRUE)` の比較の矢印。
+  多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。
+- 推定不能な行を含む群の `emmTest(..., { joint: true })` は NaN と注記 "nonEst" を返します (R はエラーで止まります)。

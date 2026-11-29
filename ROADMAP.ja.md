@@ -104,8 +104,13 @@ rStats.js に既にあるものと照らし合わせて決めました (2026-11-
     (R の safe prediction)。`coxph`・`survfit`・`survreg`・`coxZph` に式の入口 (`Surv(time, status) ~ ...`、`strata()`・
     `cluster()`) を足し、R のスクリプトをそのまま移せるようにする。R のコードの書き方と rStats.js の書き方の対応表と、
     分析の手引きの第 1 章 (群の比較: t 検定から分散分析、共変量の調整まで) を書く。
-12. **推定周辺平均と対比** [emmeans] (1.23.0): lm・glm・aov・lmer の当てはめに対する `emmeans`・`contrast`・`pairs` と、
-    交互作用の単純効果。推定周辺平均の図と交互作用の図の描画用データ。
+12. **推定周辺平均と対比** [emmeans]: 1.23.0 で済み (新しい入口 `/emmeans`、範囲は 2026-11-29 に決定、[分析の手引き 2](docs/ja/guide/02-models-and-means.md) を参照): `emmeans` (周辺平均と標準誤差・自由度・区間、
+    単純効果の `by`、`at`、重み)、`contrast` (pairwise・revpairwise・trt.vs.ctrl・consec・poly・eff・del.eff・係数の指定)、
+    `pairs`、`emtrends`、`joint_tests`、glm の応答の尺度 (`type = "response"`、`regrid`)、オフセット、`cov.reduce`、
+    `nuisance`、多変量応答、`summary` の細部 (`infer`)。対象は lm・aov・glm・lmer・glmer。lmer の Kenward-Roger の自由度と
+    調整した分散 (pbkrtest、emmeans の既定) を Satterthwaite・漸近とあわせて実装。調整は tukey・sidak・bonferroni・holm・
+    hochberg・hommel・BH・BY・fdr・scheffe・dunnettx・none と多変量 t (`mvt`、多変量 t 分布を実装)。`emmip` (交互作用
+    プロット) と周辺平均の描画用のデータ (`/plot`)。対応表の続きと分析の手引きの第 2 章 (モデルと推定周辺平均、英日)。
 13. **順序データのモデル** [ordinal の `clm`・`clmm`] (1.24.0): 累積リンクモデルとその混合モデル。尺度データの繰り返し
     測定に。
 14. **生存時間の続き** [coxme、survival の `frailty` と `tt`] (1.25.0): 変量効果のある Cox モデル、時間依存の共変量、

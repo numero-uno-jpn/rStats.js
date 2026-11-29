@@ -63,6 +63,14 @@ R と同じく式の `^` です (項 `x`)。ほかの関数は名前を示すエ
 | `predict(srfit, newdata = nd, type = "quantile", p = 0.5)` | `survregPredict(srfit, { newdata: nd, type: "quantile", p: 0.5 })` |
 | `cox.zph(coxfit)` | `coxZph(coxfit)` (項ごとに 1 行、項の名前で) |
 | `t.test(log(y) ~ factor(g), d)` | `tTest("log(y) ~ factor(g)", d)` |
+| `emmeans(fit, ~ A \| B)` (emmeans) | `emmeans(fit, "~ A \| B")` (`/emmeans`) |
+| `pairs(emm, adjust = "bonferroni")` | `emmSummary(pairs(emm), { adjust: "bonferroni" })` |
+| `contrast(emm, "trt.vs.ctrl", ref = 2)` | `contrast(emm, "trt.vs.ctrl", { ref: 2 })` |
+| `summary(emm, type = "response")`, `confint(emm)` | `emmSummary(emm, { type: "response" })`, `emmConfint(emm)` |
+| `emmeans(fit, ~ A, at = list(x = 2), weights = "proportional")` | `emmeans(fit, "A", { at: { x: [2] }, weights: "proportional" })` |
+| `emmeans(lmerfit, ~ A, lmer.df = "satterthwaite")` | `emmeans(lmerfit, "A", { lmerDf: "satterthwaite" })` |
+| `emtrends(fit, ~ A, var = "x")`, `joint_tests(fit)` | `emtrends(fit, "A", { var: "x" })`, `jointTests(fit)` |
+| `test(pairs(emm), joint = TRUE)`, `regrid(emm)` | `emmTest(pairs(emm), { joint: true })`, `regrid(emm)` |
 
 データフレームは列のオブジェクト (`{ y: [...], x: [...] }`) です。`null` か `NaN` が欠測値です。文字列と真偽値は因子に
 なります。
