@@ -7,6 +7,15 @@
 
 ## セッション 51 で最初にやること: 1.28.0 の確認と公開 (2026-11-30、セッション 50 の終わりに書いた)
 
+**公開の進み (2026-11-30、ユーザーの指示「公開に向けた作業を続けろ」):** Choices 1〜16 はユーザーが確認済み (16 は項を入れる)。
+作業ブランチにコミット (`769e0a6b`)、main に squash の 1 コミット `a3565994` (中身は同じ) を push、CI (Node 22・24、ブラウザ) と
+Pages が緑、タグ v1.28.0 で Release が緑、npm に段階 (stage id `572ec691-4ec6-4d9e-8ba1-e4cb9d943054`)。証拠のタグ
+`archive/tests-1.28` (push 済み)。**npm の承認はユーザー** (`npm stage approve 572ec691-4ec6-4d9e-8ba1-e4cb9d943054`、Mac の対話
+端末で。E409 なら数分待つ、E401 なら先に `npm login`)。**残り:** 承認後の確認 (jsDelivr の dist/rstats.js・entries/tests.js・plot.js、
+Pages の手引き第 6 章 (英日)・API v1.28.0 (英日)・公開中のデモ)、Issue #578 へのコメント (文案 `experiments/tests128-issue-comment.md`)
+と閉じること (まだ確認を取っていない)、pROC の作者への報告 (文案 `experiments/tests128-proc-report.md`、送るのはユーザー)、
+手元のブランチ `dev/tests-1.28` ほかを消すか。この HANDOFF の更新は main で push していない。
+
 **状態:** 手元の作業ブランチ `dev/tests-1.28` (main `357cb45c` = v1.27.0 + HANDOFF のコミット 3 つ、push していない)。**変更は
 すべて未コミット** (CLAUDE.md の「コミットは提案」に従う)。版は 1.28.0 (package.json・lock、CHANGELOG 2026-11-30、README 英日の
 Status と CDN とサイズ、ROADMAP 英日 (2026-11-29 の計画は完了、次の項目は未定)、demo/app.js の VERSION)。
