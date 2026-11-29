@@ -31,10 +31,13 @@ cases.push(["lmer (from /mixed)", "lmer", mixedEntry]);
 cases.push(["lmer, lmerSummary, lmerContest, lmerAnova (from /mixed)", "lmer, lmerSummary, lmerContest, lmerAnova", mixedEntry]);
 cases.push(["glmer (from /mixed)", "glmer", mixedEntry]);
 cases.push(["glmer, glmerSummary, glmerAnova, glmerPredict (from /mixed)", "glmer, glmerSummary, glmerAnova, glmerPredict", mixedEntry]);
+cases.push(["clmm with all its methods (from /mixed)", "clmm, clmmSummary, clmmVcov, clmmPredict, clmmAnova", mixedEntry]);
 
 const regressionEntry = fileURLToPath(new URL("../dist/entries/regression.js", import.meta.url));
 cases.push(["polr (from /regression)", "polr", regressionEntry]);
 cases.push(["polr with all its methods (from /regression)", "polr, polrSummary, polrVcov, polrPredict, polrConfint, polrAnova", regressionEntry]);
+cases.push(["clm (from /regression)", "clm", regressionEntry]);
+cases.push(["clm with all its methods (from /regression)", "clm, clmSummary, clmVcov, clmPredict, clmAnova, clmConfint, clmNominalTest, clmScaleTest", regressionEntry]);
 cases.push(["rlm (from /regression)", "rlm", regressionEntry]);
 cases.push(["rlm with all its methods (from /regression)", "rlm, rlmSummary, rlmVcov, psiHuber, psiHampel, psiBisquare", regressionEntry]);
 cases.push(["nls (from /regression)", "nls", regressionEntry]);

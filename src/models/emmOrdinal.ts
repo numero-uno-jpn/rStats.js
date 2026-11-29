@@ -9,10 +9,28 @@ import { formulaInfoOf, predictionMatrix, predictionState } from "./formulaPredi
 import { ldexp } from "../internal/summary.js";
 import { termsOf, type FormulaNode } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
-import { clmState, type ClmResult } from "./clm.js";
+import { clmState, independentColumns, type ClmResult } from "./clm.js";
 import { clmmState, type ClmmResult } from "./clmm.js";
 import { polrVcov, type PolrResult } from "./polr.js";
 import { linkCdf, linkLogCdf, linkLogDensity, type ClmLink } from "./clmCore.js";
+import { nullBasisOf } from "./emmGrid.js";
+import { dot } from "./emmLinalg.js";
+
+/**
+ * The non-estimability test of new rows of a full location design (intercept included) whose columns `aliased` were
+ * dropped: a row is not estimable when it is not orthogonal to the null basis of the training rows (emmeans' rule,
+ * as rowInference's for lm)
+ */
+function nonEstimableBy(train: readonly (readonly number[])[], aliased: readonly boolean[], rowsOf: (nd: DataFrame) => number[][]): ((nd: DataFrame) => boolean[]) | undefined {
+  if (!aliased.some(Boolean)) return undefined;
+  const { basis, scales } = nullBasisOf(train, aliased);
+  return (nd) => rowsOf(nd).map((l) => {
+    if (l.some((v) => Number.isNaN(v))) return true;
+    const ls = l.map((v, j) => v / scales[j]!);
+    const size = Math.max(...ls.map(Math.abs));
+    return size > 0 && basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
+  });
+}
 
 /** The ordinal modes of emmeans */
 export type OrdinalMode = "latent" | "linear.predictor" | "cum.prob" | "exc.prob" | "prob" | "mean.class" | "scale";
@@ -48,6 +66,8 @@ export interface OrdinalInfo {
   pS: number;
   /** The variables of the scale formula (the grid of mode "scale") */
   scaleRhs?: FormulaNode;
+  /** Which rows of new data are not estimable from the location design (columns aliased within it) */
+  nonEstimable?: (newdata: DataFrame) => boolean[];
   /** The rows of new data (scaleOnly: the scale part only, for mode "scale") */
   rows: (newdata: DataFrame, scaleOnly?: boolean) => OrdinalRows;
 }
@@ -93,6 +113,15 @@ export function ordinalParts(fit: object): {
       },
     };
     void nAll;
+    {
+      // estimability within the location design (columns aliased by the nominal part are estimable through it)
+      const full = (nd: DataFrame): number[][] => predictionMatrix(cs.location, nd).x.map((r) => (cs.hasIntercept ? r : [1, ...r]));
+      const train = full(atRows(cs.data, f.rows));
+      const xcols = train[0]!.slice(1).map((_, j) => train.map((r) => r[j + 1]!));
+      const keepX = independentColumns(xcols, [train.map(() => 1)]);
+      const ne = nonEstimableBy(train, [false, ...xcols.map((_, j) => !keepX.includes(j))], full);
+      if (ne !== undefined) info.nonEstimable = ne;
+    }
     // the variables of all three formulas
     const parts: FormulaNode[] = [cs.location.rhs];
     if (cs.scaleInfo !== undefined) parts.push(cs.scaleInfo.rhs);
@@ -119,6 +148,12 @@ export function ordinalParts(fit: object): {
         return { x, n: x.map(() => [1]), s: x.map(() => []), offset: pm.offset, sOffset: x.map(() => 0) };
       },
     };
+    {
+      const names = ms.location.colNames;
+      const train = predictionMatrix(ms.location, atRows(dataOfLocation(ms.location), f.rows)).x;
+      const ne = nonEstimableBy(train, names.map((nm) => nm !== "(Intercept)" && !ms.xNames.includes(nm)), (nd) => predictionMatrix(ms.location, nd).x);
+      if (ne !== undefined) info.nonEstimable = ne;
+    }
     const k = ms.nFixed;
     return {
       info, bhat: f.coefficients.slice(), coefNames: f.coefNames.slice(),
@@ -146,6 +181,15 @@ export function ordinalParts(fit: object): {
         return { x, n: x.map(() => [1]), s: x.map(() => []), offset: off, sOffset: x.map(() => 0) };
       },
     };
+    {
+      const fullRows = (nd: DataFrame): { x: number[][]; names: string[] } => {
+        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: m.factorLevels, contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
+        return { x: d.terms.intercept ? d.x : d.x.map((r) => [1, ...r]), names: d.terms.intercept ? d.colNames : ["(Intercept)", ...d.colNames] };
+      };
+      const tr = fullRows(atRows(polrData(pf), m.rows));
+      const ne = nonEstimableBy(tr.x, tr.names.map((nm) => nm !== "(Intercept)" && !m.columnNames.includes(nm)), (nd) => fullRows(nd).x);
+      if (ne !== undefined) info.nonEstimable = ne;
+    }
     const v = polrVcov(pf);
     const data = atRows(polrData(pf), m.rows);
     return {

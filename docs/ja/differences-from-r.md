@@ -2125,7 +2125,7 @@ emmeans 2.0.4 と照合した挙動は [oracle/ordinal-behaviour.md](../../oracl
   違い (7 点で同じ母数で −81.669 と R の −81.554)、点を増やすと一致します (20 点以上で −81.555984)。適応の規則 (nAGQ > 1)
   と Laplace 近似は R と 1e−12 で一致します。
 - **clmmPredict** は R にない関数です (R の ordinal には clmm の predict がありません): 変量効果を 0 (母集団、emmeans と
-  同じ) またはその条件付き最頻値としたときの確率を返します。
+  同じ) またはその条件付きモードとしたときの確率を返します。
 - **clmm の vcov** は R の分散の母数 (`ST1`、…: スカラーの項 1 つなら log sd、それ以外は Cholesky 因子の成分で対角が先) を
   含みます。境界 0 のものは警告つきで外します (R は黙って外します)。
 - **含めなかったもの**: 柔軟なリンク (Aranda-Ordaz、log-gamma)、`convergence()`、`slice()`、`clm2`/`clmm2`、clmm の尺度効果と

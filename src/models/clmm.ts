@@ -384,7 +384,7 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  * The conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B
  * and Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a
  * Richardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard
- * errors move in the second digit with its tolerance, log 3).
+ * errors move in the second digit with its tolerance).
  *
  * @param formula A formula such as `"rating ~ temp + contact + (1 | judge)"`.
  * @param data The data frame: an object of columns.

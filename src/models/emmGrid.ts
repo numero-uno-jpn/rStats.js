@@ -162,7 +162,7 @@ function dataAtRows(data: DataFrame, rows: readonly number[]): DataFrame {
  * the least-squares coefficients of column j on the kept ones. A linear function l is estimable when (l / scale) · n = 0
  * for every such n (log 7.8: x + 1e15 aliased with the intercept makes its slope non-estimable).
  */
-function nullBasisOf(x: readonly (readonly number[])[], aliased: readonly boolean[]): { basis: number[][]; scales: number[] } {
+export function nullBasisOf(x: readonly (readonly number[])[], aliased: readonly boolean[]): { basis: number[][]; scales: number[] } {
   const p = aliased.length;
   const kept = aliased.flatMap((a, j) => (a ? [] : [j]));
   const out: number[][] = [];
@@ -964,7 +964,12 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   }
   const tran = combinedTransform(model);
   if (tran !== undefined) g.tran = tran;
-  if (ord !== undefined && ordinalResult !== undefined) g = ordinalGrid(g, ord, mode, ordinalResult);
+  if (ord !== undefined && ordinalResult !== undefined) {
+    g = ordinalGrid(g, ord, mode, ordinalResult);
+    // (rows not estimable from the location design, as R: NA; not for mode "scale")
+    const nonEst = mode === "scale" ? undefined : ord.nonEstimable?.(newdata);
+    if (nonEst?.some(Boolean)) g = { ...g, linfct: g.linfct.map((l, i) => (nonEst[i] ? l.map(() => NaN) : l)) };
+  }
   if (options.df !== undefined) g.df = options.df;
   if (options.type !== undefined) g.type = options.type;
   if (nuisance.length > 0) g = averageOut(g, nuisance, options.wtNuis ?? "equal");

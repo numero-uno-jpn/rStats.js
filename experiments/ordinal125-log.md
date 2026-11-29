@@ -225,3 +225,12 @@ for clmm (3e−5) and polr (2e−5).
 1. clmm with R's default control reports logLik −81.565409292 (experiment 3: −81.5654092921), higher than with the
    tight inner tolerance (−81.5654127768) and than rStats.js (−81.5654127765): R's default inner Newton stops at |g| <
    1e−4, which overstates the Laplace log-likelihood by 3.5e−6. rStats.js's value is R's tight one (3e−10 higher).
+
+## Experiment 9: non-estimable grid rows of a clm fit, joint tests (`ordinal125-emm2`, 2026-11-29)
+
+Found in the second round of edge cases: rStats.js's emmeans on a clm fit with a location column aliased within the
+location design (g = the indicator of cold with contact, so that temp:contact is aliased) gave numbers for every
+row. R: temp:contact NA, the reference grid's rows NA where they are not estimable (cold/no/a, warm/no/a, warm/yes/a,
+cold/yes/b), so that every mean averaged over g is NA (also mean.class). Fixed: the rows not orthogonal to the null
+basis of the location design (columns aliased within it; those aliased by the nominal part stay estimable through it)
+are NA; now as R. joint_tests of clm: df2 Inf, F.ratio = Chisq/df1, agreeing to 1e−9.

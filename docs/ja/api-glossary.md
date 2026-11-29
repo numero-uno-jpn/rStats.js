@@ -926,3 +926,12 @@
 | frequency weights | 度数重み | 新規 (1.7.0)。`rlm` の `wtMethod: "case"`。case weights は「観測値の重み」 |
 | Proposal 2 (scale) | Proposal 2 (尺度) | 新規 (1.7.0)。Huber の尺度推定の名前は英字のまま |
 | IRLS weight | IRLS 重み | 新規 (1.7.0)。反復重み付き最小二乗法の重み |
+| cumulative link model | 累積リンクモデル | 1.25.0。ordinal の clm |
+| cumulative link mixed model | 累積リンク混合モデル | 1.25.0。ordinal の clmm |
+| ordinal model | 順序のあるモデル | 1.25.0。clm・clmm・polr の総称 (polr 単独は「順序回帰」) |
+| proportional odds model | 比例オッズモデル | 1.25.0 |
+| partial proportional odds | 部分比例オッズ | 1.25.0 |
+| nominal effects | 名義効果 | 1.25.0。閾値ごとに違う効果 |
+| scale effects, scale model | 尺度効果、尺度モデル | 1.25.0。潜在変数の広がりの効果 |
+| latent variable | 潜在変数 | 1.25.0 |
+| observed information | 観測情報 | 1.25.0 |

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { clm, clmAnova, clmConfint, clmNominalTest, clmPredict, clmScaleTest, clmSummary, clmVcov, polr } from "../src/entries/regression.js";
 import { clmm, clmmAnova, clmmSummary, clmmVcov } from "../src/entries/mixed.js";
-import { emmeans, emmSummary, emtrends, pairs, refGrid } from "../src/entries/emmeans.js";
+import { emmeans, emmSummary, emtrends, jointTests, pairs, refGrid } from "../src/entries/emmeans.js";
 import { __clmmLogLikAt } from "../src/models/clmm.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/ordinal125.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -356,5 +356,29 @@ describe("emmeans on ordinal fits against R (experiment 7)", () => {
   it("errors: mode on another fit, scale without a scale model, an unknown level of cut", () => {
     expect(() => refGrid(m1, { mode: "scale" })).toThrow("scale model");
     expect(() => emmeans(m1, "temp", { mode: "cum.prob", at: { cut: ["9|10"] } })).toThrow("not a level of 'cut'");
+  });
+});
+
+describe("emmeans: rows not estimable from the location design, joint tests (experiment 9)", () => {
+  const E9 = JSON.parse(readFileSync(new URL("./fixtures/ordinal125b.json", import.meta.url), "utf8")).emm2;
+  const d = { ...wine, g: wine.temp!.map((t: string, i: number) => (t === "cold" && wine.contact![i] === "yes" ? "a" : "b")) };
+  const f = clm("rating ~ temp * contact + g", d as never, { levels });
+  it("the aliased coefficient and the NA rows of R's grid and means", () => {
+    expect(Number.isNaN(f.beta["tempwarm:contactyes"]!)).toBe(true);
+    expect(Math.abs(f.beta.gb! - E9.coef[6])).toBeLessThan(1e-9);
+    const rg = emmSummary(refGrid(f));
+    (E9.rg.table as Record<string, unknown>[]).forEach((r, i) => {
+      if (r.prediction === "NA") expect(rg.data.prediction![i]).toBeNaN();
+      else expect(Math.abs(Number(rg.data.prediction![i]) - Number(r.prediction))).toBeLessThan(1e-9);
+    });
+    expect(emmSummary(emmeans(f, "temp", { by: "contact" })).data.emmean!.every((v) => Number.isNaN(Number(v)))).toBe(true);
+    expect(emmSummary(emmeans(f, "temp", { mode: "mean.class" })).data["mean.class"]!.every((v) => Number.isNaN(Number(v)))).toBe(true);
+  });
+  it("joint tests of a clm fit: chi-squared with df2 Inf", () => {
+    const jt = jointTests(clm("rating ~ temp * contact", wine, { levels }));
+    (E9.joint as Record<string, unknown>[]).forEach((r, i) => {
+      expect(Math.abs(Number(jt.data["p.value"]![i]) - Number(r["p.value"])) / Number(r["p.value"])).toBeLessThan(1e-9);
+      expect(jt.data.df2![i]).toBe(Infinity);
+    });
   });
 });

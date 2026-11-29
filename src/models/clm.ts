@@ -231,7 +231,7 @@ const scaleExponent = (values: readonly number[]): number => {
  * Columns of `cols` (n × k, by columns) that are not in the span of `basis0` and the earlier kept ones: modified
  * Gram-Schmidt twice, tolerance 1e−7 relative to the column's norm (as polr, R's QR tolerance)
  */
-function independentColumns(cols: readonly (readonly number[])[], basis0: readonly (readonly number[])[]): number[] {
+export function independentColumns(cols: readonly (readonly number[])[], basis0: readonly (readonly number[])[]): number[] {
   const norm = (v: readonly number[]): number => {
     let s = 0;
     for (const x of v) s = Math.max(s, Math.abs(x));

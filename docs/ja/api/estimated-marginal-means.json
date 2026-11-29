@@ -397,7 +397,7 @@
   "RefGridOptions.mode#summary": {
     "hash": "f55a254d3019",
     "en": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
-    "ja": ""
+    "ja": "順序のあるモデル (clm、clmm、polr) の当てはめです。グリッドの尺度は、`\"latent\"` (既定)、`\"linear.predictor\"`、`\"cum.prob\"`、\n`\"exc.prob\"`、`\"prob\"`、`\"mean.class\"`、または `\"scale\"` (尺度モデルを持つ clm の場合) です。他のあてはめには使いません。"
   },
   "RefGridOptions.multName#summary": {
     "hash": "9eeb1c4afe81",
@@ -427,7 +427,7 @@
   "RefGridOptions.rescale#summary": {
     "hash": "699b2f01cb65",
     "en": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
-    "ja": ""
+    "ja": "順序のあるモデルで mode が `\"latent\"` の場合です: 潜在変数の値に `rescale[1]` を掛け、`rescale[0]` を足したものです。既定は [0, 1] です。"
   },
   "RefGridOptions.type#summary": {
     "hash": "9f32ee029555",
