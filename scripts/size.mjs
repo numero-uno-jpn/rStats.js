@@ -37,6 +37,8 @@ const testsEntry = fileURLToPath(new URL("../dist/entries/tests.js", import.meta
 cases.push(["rmaMh, rmaPeto (from /tests)", "rmaMh, rmaPeto", testsEntry]);
 cases.push(["rmaMv with its methods (from /tests)", "rmaMv, profileRmaMv, confintRmaMv, predictRmaMv, robustRma, vcalc", testsEntry]);
 cases.push(["rmaGlmm (from /tests)", "rmaGlmm", testsEntry]);
+cases.push(["the Conover and Nemenyi tests (from /tests)", "kwAllPairsConoverTest, kwManyOneConoverTest, kwAllPairsNemenyiTest, frdAllPairsConoverTest, frdAllPairsNemenyiTest, frdManyOneNemenyiTest", testsEntry]);
+cases.push(["varRoc, covRoc, powerRocTest (from /tests)", "varRoc, covRoc, powerRocTest", testsEntry]);
 
 const regressionEntry = fileURLToPath(new URL("../dist/entries/regression.js", import.meta.url));
 cases.push(["polr (from /regression)", "polr", regressionEntry]);

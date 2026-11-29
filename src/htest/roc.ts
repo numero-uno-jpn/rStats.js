@@ -245,7 +245,7 @@ function thresholdBetween(a: number, b: number, direction: RocDirection): number
 }
 
 /** The curve of two samples in a direction (pROC's stored order: increasing specificity) */
-function curveOf(controls: readonly number[], cases: readonly number[], direction: RocDirection) {
+export function curveOf(controls: readonly number[], cases: readonly number[], direction: RocDirection) {
   const t = tally(controls, cases);
   const n = controls.length;
   const m = cases.length;
@@ -676,6 +676,73 @@ export function auc(curve: RocResult, options: AucOptions = {}): AucResult {
   if (correct) area = focus === "specificity" ? mcClishExact(x, y, n, m, lo, hi) : mcClishExact(x, y, m, n, lo, hi);
   else area = partialArea(x, y, lo, hi);
   return reported("auc", { auc: area, partialAuc: [hi, lo], focus, correct, warnings: [] });
+}
+
+/** A partial-AUC specification (pROC's partial.auc, partial.auc.focus and partial.auc.correct), limits sorted */
+export interface AucSpec {
+  lo: number;
+  hi: number;
+  focus: "specificity" | "sensitivity";
+  correct: boolean;
+}
+
+/** The partial-AUC specification of options as {@link auc} takes them, or null for the full AUC (checked as auc) */
+export function aucSpecOf(options: AucOptions): AucSpec | null {
+  const focus = matchChoice(options.focus, ["specificity", "sensitivity"] as const);
+  const correct = options.correct ?? false;
+  if (options.partialAuc === undefined) return null;
+  const pa = options.partialAuc;
+  if (!Array.isArray(pa) || pa.length !== 2 || pa.some((v) => typeof v !== "number")) {
+    throw new TypeError("partialAuc must be a numeric vector of length 2");
+  }
+  const hi = Math.max(pa[0]!, pa[1]!);
+  const lo = Math.min(pa[0]!, pa[1]!);
+  if (!(lo >= 0 && hi <= 1)) throw new RangeError("the limits of partialAuc must be within [0, 1]");
+  if (!(lo < hi)) throw new RangeError("the limits of partialAuc must differ");
+  return { lo, hi, focus, correct };
+}
+
+/**
+ * The area of a curve's points under a specification, as pROC computes it in a bootstrap replicate: the uncorrected
+ * partial area, and with `correct` McClish's linear map (1 + (A − min)/(max − min))/2 without pROC's NA below the
+ * diagonal (min = (hi − lo)(2 − hi − lo)/2, the diagonal's area, max = hi − lo): experiment 7 of 1.28.0
+ */
+export function specArea(sensitivities: readonly number[], specificities: readonly number[], fullAuc: number, spec: AucSpec | null): number {
+  if (spec === null) return fullAuc;
+  const [x, y] = spec.focus === "specificity" ? [specificities, sensitivities] : [[...sensitivities].reverse(), [...specificities].reverse()];
+  const a = partialArea(x, y, spec.lo, spec.hi);
+  return spec.correct ? mcClishLinear(a, spec) : a;
+}
+
+/** McClish's correction as a linear map of the uncorrected partial area */
+export function mcClishLinear(a: number, spec: AucSpec): number {
+  const span = spec.hi - spec.lo;
+  const min = (span * (2 - spec.hi - spec.lo)) / 2;
+  return (1 + (a - min) / (span - min)) / 2;
+}
+
+/** The area of two samples under a specification (the full AUC from the integer count, or the partial area) */
+export function specAucOf(controls: readonly number[], cases: readonly number[], direction: RocDirection, spec: AucSpec | null): number {
+  if (spec === null) return aucOf(controls, cases, direction);
+  const c = curveOf(controls, cases, direction);
+  return specArea(c.sensitivities, c.specificities, c.auc, spec);
+}
+
+/**
+ * The sensitivity of a curve at a specificity (or the specificity at a sensitivity), as pROC's coords with input
+ * "specificity" ("sensitivity"): where points have exactly that value, the upper-left-most (the largest other
+ * coordinate); otherwise the linear interpolation on the segment of the curve that crosses it (experiment 7 of 1.28.0)
+ */
+export function coordinateAt(sensitivities: readonly number[], specificities: readonly number[], input: "specificity" | "sensitivity", v: number): number {
+  const [a, b] = input === "specificity" ? [specificities, sensitivities] : [sensitivities, specificities];
+  let best = -Infinity;
+  for (let i = 0; i < a.length; i++) if (a[i] === v && b[i]! > best) best = b[i]!;
+  if (best > -Infinity) return best;
+  for (let i = 0; i + 1 < a.length; i++) {
+    const a0 = a[i]!, a1 = a[i + 1]!;
+    if ((a0 < v && v < a1) || (a0 > v && v > a1)) return b[i]! + ((v - a0) / (a1 - a0)) * (b[i + 1]! - b[i]!);
+  }
+  return NaN;
 }
 
 // ---- coords ----

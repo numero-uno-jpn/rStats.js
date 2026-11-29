@@ -2434,3 +2434,48 @@ in `/plot` (see the [analysis guide 5](guide/05-meta-analysis.md)); the behaviou
 - Not offered: rma.mv's known correlation matrices (`R`, `Rscale`), the spatial, CAR and GEN structures, `sparse`,
   `cvvc`; robust's clubSandwich (CR2); vcalc's `time2` with groups and `rvars`; rma.glmm's experimental measures (RR,
   RD, PLN, PR) and the other fitting packages; rma.mh's and rma.peto's leave1out and cumul; the plots themselves.
+
+## Tests, the rest (1.28.0)
+
+`kwAllPairsConoverTest`, `kwManyOneConoverTest`, `kwAllPairsNemenyiTest`, `frdAllPairsConoverTest`,
+`frdAllPairsNemenyiTest`, `frdManyOneNemenyiTest`, `williamsTest`, `shirleyWilliamsTest`, `scheffeTest`,
+`scheffePostHoc`, `kendallW`, `varRoc`, `covRoc`, `powerRocTest` and the partial AUCs and coordinate tests of `ciAuc`
+and `rocTest` in `/tests`, and `blandAltmanPlotData`, `qccPlotData`, `cusumPlotData` and `ewmaPlotData` in `/plot` (see
+the [analysis guide 6](guide/06-posthoc-agreement-diagnosis.md)); the behaviour, checked against PMCMRplus 1.9.12,
+irr 0.85, DescTools 0.99.60 and pROC 1.19.1 on R 4.6.2, is in
+[oracle/tests128-behaviour.md](../oracle/tests128-behaviour.md) and [experiments/tests128-log.md](../experiments/tests128-log.md).
+
+- **Exact simultaneous probabilities**: the single-step many-to-one p-values (`kwManyOneConoverTest`,
+  `frdManyOneNemenyiTest`) are the exact multivariate t and normal probabilities; R integrates them at random (pmvt,
+  and pmvnorm with abseps 1e−3: up to 1e−4 off, varying with the seed; exact for three groups). The studentized-range
+  p-values use rStats.js's ptukey (R's: about 8 digits; 0 below about 1e−12).
+- **Conover's statistics with groups constant within**: the denominator is computed as the within-group sum of
+  squares of the ranks, exactly 0 there, so the statistics are infinite (R: 1.4e8, its N − 1 − H rounding to about
+  1e−15); the p-values are 0 in both.
+- **Where R stops or gives NA**: with two groups kwManyOneConoverTest, williamsTest and shirleyWilliamsTest ("subscript
+  out of bounds") and frdManyOneNemenyiTest ("'sigma' not specified") compute the single comparison; a group of one
+  observation in scheffeTest and williamsTest (R: NA everywhere) is left out of the pooled variance; character group
+  labels are accepted (R: "all group levels must be finite"). Groups constant within are an error in scheffeTest,
+  scheffePostHoc and williamsTest ("the pooled within-group variance is 0", as tukeyTest; R: Inf); missing values in a
+  block design are an error with a clear message (R: an error about dimnames).
+- **Shirley-Williams's groups are selected by label**: R re-ranks the first observations in the data's order, which
+  gives NA and 0 for data not sorted by dose; for sorted data both agree. The permutation p-values follow R's random
+  stream after `setSeed`.
+- **Williams's critical values** are PMCMRplus's (Williams's tables read from its output: df 5 to 120 and ∞, doses 2 to
+  10, the β correction for n₀/nᵢ, linear interpolation in df); above df 1e6 the infinite-df value is used (R: NA). The
+  matrix form of the Friedman-type tests labels the groups "1", "2", ... (R: the column names).
+- **pROC**: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and
+  ciAuc's `median` is pROC's middle value (the median of the replicates; `estimate` stays the curve's AUC).
+  **Obuchowski's variance includes the A-B covariance term** (the delta method's f² V(A) + g² V(B) + 2 f g Cov(A, B)
+  with pROC's binormal fit lm(qnorm(sp) ~ qnorm(se))). pROC's var leaves the term out while its cov keeps the cross
+  terms, so that pROC's cov(r, r) ≠ var(r); rStats.js's varRoc equals covRoc of the curve with itself (pROC's cov(r, r))
+  and is about 10 % below pROC's var (0.004872 against 0.005466 in experiment 8); the powers of powerRocTest with
+  Obuchowski's variances (parameter lists, `method: "obuchowski"`) change accordingly (0.5826 against pROC's 0.4304 in
+  experiment 9). For a corrected partial AUC Obuchowski's variance is scaled by the correction (pROC returns the
+  uncorrected one). powerRocTest of partial curves uses the bootstrap by default, as pROC's help says (pROC stops with
+  "DeLong method is not supported for partial AUC"); its AUC is solved to full precision (R's uniroot: about 1e−4); a
+  significance level outside (0, 1) and a negative variance of the difference are errors (R: 1.68, NaN); a perfect
+  curve gives the limit, power 1 (R: NaN).
+- Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in
+  PMCMRplus either), power.williams.test, pROC's Venkatraman test, smoothed curves, ci.se/ci.sp/ci.coords; the plots
+  themselves.

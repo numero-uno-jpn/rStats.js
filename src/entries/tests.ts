@@ -256,6 +256,18 @@ export {
   type GlhtDunnettResult,
 } from "../htest/multipleComparisons.js";
 export {
+  kwAllPairsConoverTest, kwManyOneConoverTest, kwAllPairsNemenyiTest, frdAllPairsConoverTest, frdAllPairsNemenyiTest,
+  frdManyOneNemenyiTest, type ConoverTestOptions, type KwManyOneConoverTestOptions, type KwAllPairsNemenyiTestOptions,
+  type FrdManyOneNemenyiTestOptions,
+} from "../htest/conoverNemenyi.js";
+export {
+  williamsTest, shirleyWilliamsTest, type WilliamsTestOptions, type ShirleyWilliamsTestOptions, type WilliamsTestResult,
+} from "../htest/williams.js";
+export {
+  scheffeTest, scheffePostHoc, kendallW, type ScheffePostHocOptions, type ScheffePostHocResult, type KendallWOptions,
+  type KendallWResult,
+} from "../htest/scheffe.js";
+export {
   survdiff,
   survfit,
   type SurvdiffOptions,
@@ -339,6 +351,10 @@ export {
   type RocTestOptions,
   type RocTestResult,
 } from "../htest/rocTest.js";
+export {
+  varRoc, covRoc, powerRocTest, type VarRocOptions, type VarRocResult, type PowerRocTestOptions, type PowerRocTestResult,
+  type BinormalPairParameters,
+} from "../htest/rocVar.js";
 export {
   timeROC,
   timeROCConfint,

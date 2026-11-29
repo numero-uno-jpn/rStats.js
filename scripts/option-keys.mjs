@@ -341,7 +341,9 @@ const LINE_MARK = " // generated: option-keys.mjs";
  * of fits), which the merged keys of its options position cannot tell (src/models/lmerAnova.ts,
  * src/models/glmerAnova.ts)
  */
-const OWN_CHECK = new Set(["lmerAnova", "glmerAnova"]);
+// powerRocTest checks its own options too: their position depends on whether the first arguments are curves or
+// binormal parameters (src/htest/rocVar.ts)
+const OWN_CHECK = new Set(["lmerAnova", "glmerAnova", "powerRocTest"]);
 
 /**
  * Positions where an options object and the user's data with keys of its own (a data frame) can both come: the

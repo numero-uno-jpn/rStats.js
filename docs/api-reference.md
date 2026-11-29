@@ -30,6 +30,9 @@ The functions are grouped by subject in the menu.
 - [Analysis guide 5: meta-analysis](https://numero-uno-jpn.github.io/rStats.js/docs/guide/05-meta-analysis.html):
   effect sizes, Mantel-Haenszel and Peto, the binomial-normal model, moderators, multilevel and multivariate models,
   publication bias.
+- [Analysis guide 6: post-hoc tests, agreement and diagnostic accuracy](https://numero-uno-jpn.github.io/rStats.js/docs/guide/06-posthoc-agreement-diagnosis.html):
+  Conover, Nemenyi and Dunn after Kruskal-Wallis and Friedman, Williams's dose-response tests, Scheffé's contrasts,
+  Kendall's W and Bland-Altman, ROC curves compared and planned, control charts.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
