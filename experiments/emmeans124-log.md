@@ -305,3 +305,6 @@ sign-aligned correlation (−0.5) they are (0.2790, 0.1351). R's mvt values are 
 0.1355), which bounds the familywise error rate: R's adjustment is anti-conservative here, as the review (9) said. A
 first version (the user's script with contrasts trt2 − ctrl and ctrl − trt1) gave estimates of one sign (0.494,
 0.371), for which both correlations agree: no difference.
+
+Reported by the user to emmeans' developer on 2026-11-29: https://github.com/rvlenth/emmeans/issues/598 (with this
+reproduction). The answer is awaited.

@@ -40,8 +40,9 @@ ptukey の誤差)。glmer・regrid・manova と入れ子の組み合わせも確
 (s_j は Q_j − θ₀ の符号)。実験 1b.2: 符号の違う 2 つの対比で R 0.0027574・0.99829、反転すると 0.0025922・0.96820。ユーザーが外部の
 LLM に R のソースを読ませた意見 (ログ 9、コードの引用なし): 符号を扱う処理がなく見落としの可能性が高い、ρ_ij > 0 で符号が違うと
 p が小さくなりすぎて FWER を守れない。**ユーザーの決定: R のバグとして扱い、rStats.js は推定値の符号で反転する形 (Choice 15)。**
-残りは報告: rvlenth/emmeans に、再現 (`experiments/emmeans124-delta2.R` の (b)) と数値、反保守的になる場合を書く。送り方はユーザーと
-相談 (以前の方針: 報告はユーザーが別の LLM で)。開発者の答えしだいで rStats.js を見直す (`src/models/emmeans.ts` の mvt の節)。
+**報告済み (2026-11-29、ユーザー): https://github.com/rvlenth/emmeans/issues/598** (再現は `experiments/emmeans124-report.R`、
+PlantGrowth で R の mvt が Bonferroni より小さい、ログ 10)。**返事待ち。** 開発者の答えしだいで rStats.js を見直す
+(`src/models/emmeans.ts` の mvt の節。全符号の組の最大を取る案も報告に書いてある)。
 **ユーザーに確かめること:** 1. 仕様書の Choices 14〜21 (15 は符号を反転する形に決定済み。残りは特に 17 nesting の形、20 exclude の
 エラー)。2. よければ公開の手順 (これまでどおり): main に squash の 1 コミット → push → CI → タグ v1.24.0 → npm の承認 → 公開後の
 確認 (jsDelivr の dist/emmeans.js・Pages の手引き第 2 章 (英日)・API (英日)・デモ)。証拠のタグ `archive/emmeans-1.24`。
