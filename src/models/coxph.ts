@@ -894,7 +894,7 @@ function frailtyFormulaFit(formula: string, f: SurvFrame, options: Omit<CoxphFor
     ties,
   });
   const p = r.coefficients.length;
-  const se = r.var.map((row, j) => Math.sqrt(row[j]!));
+  const se = r.se;
   const z = r.coefficients.map((c, j) => c / se[j]!);
   const pz = z.map((v) => pchisq(v * v, 1, { lowerTail: false }));
   const a2 = (1 - confLevel) / 2;
@@ -993,6 +993,7 @@ function expandForTt(f: SurvFrame, ttCols: readonly { cols: number[]; fn: TimeTr
     for (const c of cols) {
       const v = fn(out.x.map((r) => r[c]!), out.time.slice());
       if (v.length !== out.x.length) throw new RangeError("a tt function must return one value per value of its covariate");
+      if (Array.from(v).some((y) => !Number.isFinite(Number(y)))) throw new RangeError("a tt function returned a missing or infinite value");
       out.x.forEach((r, k) => (r[c] = Number(v[k])));
     }
   }
@@ -1549,6 +1550,21 @@ export function fitCoxph(
   // Convert the score from the centred/scaled covariates to the original covariate units:
   // x_scaled = (x / 2^shift - mean) * scale, so dℓ/dβ_original = (dℓ/dβ_scaled) * 2^shift / scale.
   const first = ev.score.map((v, j) => ldexp(v / scales[j]!, shift[j]! + weightExp));
+  // the variance in units (for emmeans): var_ij = unit_ij 2^(-e_i - e_j), whatever the covariates' scales (a
+  // covariate of 1e300 has a variance of 1e−600, below the doubles)
+  {
+    let g = robustUnit === undefined ? -weightExp : -2 * dfExp;
+    const src = robustUnit ?? varFit;
+    let f = 1;
+    if (g % 2 !== 0) {
+      f = 2;
+      g -= 1;
+    }
+    Object.defineProperty(result, "varUnits", {
+      enumerable: false,
+      value: { unit: src.map((row) => row.map((v) => v * f)), exp: expo.map((e) => -(e + g / 2)) },
+    });
+  }
   Object.defineProperty(result, "coxZphData", {
     enumerable: false,
     value: {

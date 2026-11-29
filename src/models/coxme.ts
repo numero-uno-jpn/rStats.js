@@ -296,6 +296,8 @@ interface InnerFit {
   ipl: number;
   factor: StructuredFactor;
   iterations: number;
+  /** Whether the inner Newton-Raphson converged (not: a coefficient running to infinity) */
+  converged: boolean;
 }
 
 /**
@@ -530,6 +532,11 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   };
   let nevent = 0;
   for (const e of data0.event) if (e) nevent++;
+  if (nevent === 0) throw new RangeError("coxme: there are no events");
+  for (const term of terms) {
+    // (a single level's intercept is the baseline hazard's: its variance is not identified)
+    if (term.grouped && term.intercept && term.levels.length < 2) throw new RangeError(`coxme: the grouping '${term.group}' has only one level`);
+  }
 
   const lambdaOf = (theta: readonly number[]): number[][][] =>
     terms.map((term, t) => {
@@ -638,9 +645,9 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       info.dense.forEach((j, a) => j < q && (info.dd[a * nd + a]! += 1));
       return info;
     };
-    const finish = (cur: { ev: ReturnType<typeof evaluatePenalizedCox>; ppl: number }, factor: StructuredFactor): InnerFit => {
+    const finish = (cur: { ev: ReturnType<typeof evaluatePenalizedCox>; ppl: number }, factor: StructuredFactor, ok = true): InnerFit => {
       const f = sparseSlopes ? sparseSlopeFactor(theta, coef) : hasSparse && exactNewton ? factorStructured(dropSparse(cur.ev.info!, sparseFlags), q) : factor;
-      return { coef, ppl: cur.ppl, pl: cur.ev.loglik, ipl: cur.ppl - 0.5 * f.logDetLead!, factor: f, iterations };
+      return { coef, ppl: cur.ppl, pl: cur.ev.loglik, ipl: cur.ppl - 0.5 * f.logDetLead!, factor: f, iterations, converged: ok };
     };
     let cur = value(coef);
     let lastDec = Infinity;
@@ -652,9 +659,14 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       const step = solveStructured(factor, g);
       let dec = 0;
       for (let j = 0; j < m; j++) dec += step[j]! * g[j]!;
-      // converged when the Newton decrement reaches the rounding of the PPL, or stops decreasing near it
+      // converged when the step is below 1e−11 of the coefficients (u and the scaled β are of order 1), or the
+      // Newton decrement reaches the rounding of the PPL with a small step; or the decrement stops decreasing at its
+      // rounding. (The decrement alone is not scale-free: with weights of 1e−300 it is tiny at any β.)
+      let maxRel = 0;
+      for (let j = 0; j < m; j++) maxRel = Math.max(maxRel, Math.abs(step[j]!) / (1 + Math.abs(coef[j]!)));
       const tiny = 1e-24 * (1 + Math.abs(cur.ppl));
-      if (!(dec > tiny) || (dec < 1e-16 * (1 + Math.abs(cur.ppl)) && dec >= lastDec) || iterations >= iterMax) return finish(cur, factor);
+      if (maxRel <= 1e-11 || (!(dec > tiny) && maxRel <= 1e-6) || (dec < 1e-16 * (1 + Math.abs(cur.ppl)) && dec >= lastDec && maxRel <= 1e-6) || !Number.isFinite(dec)) return finish(cur, factor, true);
+      if (iterations >= iterMax) return finish(cur, factor, false);
       lastDec = dec;
       // Newton step with halving
       let t = 1;
@@ -669,7 +681,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
         }
         t /= 2;
       }
-      if (!moved) return finish(cur, factor);
+      if (!moved) return finish(cur, factor, maxRel <= 1e-6);
       iterations++;
     }
   };
@@ -887,6 +899,10 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     for (let c = 0; c < T.length; c++) for (let a = c; a < T.length; a++) thetaPos.push(T[a]![c]!);
   });
   const fit = inner(thetaPos);
+  // (the penalty's eigenvalue 1 in the directions the partial likelihood leaves free, such as the sum of a term's
+  // intercepts, is lost to the rounding of an information of 1e16 times more, e.g. with weights of 1e200)
+  if (fit.factor.singular) throw new RangeError("coxme: the penalized information is numerically singular (case weights too large for the penalty?)");
+  if (!fit.converged) warnings.add("the Newton-Raphson iterations did not converge: a coefficient may be infinite");
 
   // 6. back to b and β
   const uOf = fit.coef;
@@ -942,7 +958,8 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   for (let j = 0; j < q; j++) trU += vdiag[j]!;
   const nFree = free.length;
   const df: [number, number] = [p + nFree, m - trU];
-  const se = vcov.map((row, j) => Math.sqrt(row[j]!));
+  // (the standard errors from the scaled variance: the variance of a covariate of 1e300 is 1e−600, below the doubles)
+  const se = Array.from({ length: p }, (_, j) => Math.sqrt(Vfull[q + j]![q + j]!) * scales[j]!);
   const z = coefficients.map((c, j) => c / se[j]!);
   const pValue = z.map((v) => pchisq(v * v, 1, { lowerTail: false }));
   const test = (ll: number, d: number): CoxmeTest => {
@@ -1012,6 +1029,15 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     converged,
     warnings: warnings.list,
   };
+  // the variance of the fixed coefficients in units (for emmeans): vcov_ab = unit_ab 2^(−e_a − e_b)
+  {
+    const e = scales.map((sc) => Math.floor(Math.log2(sc)));
+    const mant = scales.map((sc, j) => sc / 2 ** e[j]!);
+    Object.defineProperty(result, "varUnits", {
+      enumerable: false,
+      value: { unit: Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => Vfull[q + a]![q + b]! * mant[a]! * mant[b]!)), exp: e.map((v) => -v) },
+    });
+  }
   // the pieces of the formula, for the refits of anova
   const strataTerms = (fixed === undefined ? [] : f.termLabels.filter((l) => /^strata\(/.test(l)));
   attachSurvInfo(result, f);

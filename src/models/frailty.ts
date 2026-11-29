@@ -158,6 +158,8 @@ export interface FrailtyFitResult {
   var2: number[][];
   /** Degrees of freedom of each fixed coefficient (var2 / var) */
   coefDf: number[];
+  /** Standard errors of the fixed coefficients (from the scaled variance) */
+  se: number[];
   loglik: [number, number];
   linearPredictors: number[];
   means: number[];
@@ -230,6 +232,7 @@ export function fitFrailty(
   };
   let nevent = 0;
   for (const e of data.event) if (e) nevent++;
+  if (nevent === 0) throw new RangeError("coxph: a frailty term needs events (there are none)");
   const dj = new Array<number>(q).fill(0);
   order.forEach((k, r) => data.event[r] && (dj[codes[k]!]! += w[k]!));
   const sparse = spec.sparse === true || (typeof spec.sparse === "number" && q > spec.sparse);
@@ -271,6 +274,7 @@ export function fitFrailty(
   }
   let warm: Float64Array<ArrayBufferLike> = new Float64Array(m);
   let innerTotal = 0;
+  let unconverged = false;
   const exact = !sparse || m <= 400;
   /** The fit at θ (θ = 0: the model without the frailty, b = 0) */
   const inner = (theta: number): Inner => {
@@ -299,7 +303,14 @@ export function fitFrailty(
       if (!active) for (let j = 0; j < q; j++) step[j] = 0;
       let dec = 0;
       for (let j = 0; j < m; j++) dec += step[j]! * g[j]!;
-      const done = !(dec > 1e-24 * (1 + Math.abs(cur.ppl))) || (dec < 1e-16 * (1 + Math.abs(cur.ppl)) && dec >= lastDec) || iterations >= 200;
+      // (the convergence test of coxme's inner loop: a small step relative to the coefficients, or the decrement at
+      // its rounding with a small step)
+      let maxRel = 0;
+      for (let j = 0; j < m; j++) maxRel = Math.max(maxRel, Math.abs(step[j]!) / (1 + Math.abs(coef[j]!)));
+      const tiny = 1e-24 * (1 + Math.abs(cur.ppl));
+      const ok = maxRel <= 1e-11 || (!(dec > tiny) && maxRel <= 1e-6) || (dec < 1e-16 * (1 + Math.abs(cur.ppl)) && dec >= lastDec && maxRel <= 1e-6) || !Number.isFinite(dec);
+      if (!ok && iterations >= 200) unconverged = true;
+      const done = ok || iterations >= 200;
       if (done) {
         // the approximate (sparse) informations at the solution
         const uinfo = sparse && exact ? dropSparse(info, flags) : info;
@@ -356,7 +367,8 @@ export function fitFrailty(
     const f = (lt: number): number => -iLoglik(at(lt), Math.exp(lt));
     const best = maximiseLog(f, gamma ? 0 : 0);
     theta = best.theta;
-    if (iLoglik(inner(0), 0) >= -best.value) theta = 0;
+    // (the boundary: θ = 0 when the maximum found is not above its value beyond rounding)
+    if (iLoglik(inner(0), 0) >= -best.value - 1e-12 * Math.abs(best.value)) theta = 0;
   } else if (spec.method === "aic") {
     // AIC: 2 (PL − df), df the frailty term's (R's history, log 5.7)
     const crit = (r: Inner, th: number): number => r.pl - termDf(r, th);
@@ -364,7 +376,7 @@ export function fitFrailty(
     const best = maximiseLog(f, 0);
     theta = best.theta;
     const r0 = inner(0);
-    if (crit(r0, 0) >= -best.value) theta = 0;
+    if (crit(r0, 0) >= -best.value - 1e-12 * Math.abs(best.value)) theta = 0;
   } else if (spec.method === "df") {
     const target = spec.df!;
     if (target >= q) throw new RangeError(`df = ${target} is not below the number of levels (${q})`);
@@ -392,7 +404,9 @@ export function fitFrailty(
       theta = Math.exp(unirootCore(g, lo, hi, { tol: 1e-13, maxiter: 500 }).root);
     }
   }
+  unconverged = false;
   const fit = inner(theta);
+  const warnings: string[] = unconverged ? ["the Newton-Raphson iterations did not converge: a coefficient may be infinite"] : [];
   function fixedDf(r: Inner): number[] {
     // var2 = H⁻¹ I H⁻¹ (I unpenalized), df_j = var2_jj / var_jj for the fixed coefficients
     const idx = Array.from({ length: p }, (_, j) => q + j);
@@ -439,7 +453,9 @@ export function fitFrailty(
   const coefficients = Array.from({ length: p }, (_, j) => fit.coef[q + j]! * scales[j]!);
   const varF = vScaled.map((row, a) => row.map((v, b) => v * scales[a]! * scales[b]!));
   const var2 = v2Scaled.map((row, a) => row.map((v, b) => v * scales[a]! * scales[b]!));
-  const coefDf = varF.map((row, a) => var2[a]![a]! / row[a]!);
+  const coefDf = vScaled.map((row, a) => v2Scaled[a]![a]! / row[a]!);
+  // (from the scaled variance: that of a covariate of 1e300 is 1e−600, below the doubles)
+  const se = vScaled.map((row, a) => Math.sqrt(row[a]!) * scales[a]!);
   const df = termDf(fit, theta);
   // the term's Wald test: b' (V_bb)⁻¹ b, with (V_bb)⁻¹ = H_bb − H_bβ H_ββ⁻¹ H_βb (log 5.6)
   const frail = Array.from({ length: q }, (_, j) => fit.coef[j]!);
@@ -493,7 +509,8 @@ export function fitFrailty(
       iter: [outer, innerTotal],
     },
     logtest: { statistic: stat, df: totalDf, pValue: pchisq(stat, totalDf, { lowerTail: false }) },
-    warnings: [],
+    se,
+    warnings,
   };
 }
 

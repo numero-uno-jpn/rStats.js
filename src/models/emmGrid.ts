@@ -161,7 +161,10 @@ interface CoxFitLike {
 function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: boolean): EmmModel {
   if (fit.frailty !== undefined) throw new TypeError(`${fn}: a coxph fit with a frailty term is not supported (use coxme)`);
   const p = fit.coefficients.length;
-  const cov = (centred ? fit.vcov : fit.var)!.map((r) => r.map((v) => (Number.isFinite(v) ? v : 0)));
+  // (the variance in units when the fit has it: covariates of 1e±300 give variances outside the doubles)
+  const units = (fit as { varUnits?: { unit: number[][]; exp: number[] } }).varUnits;
+  const cov = units?.unit ?? (centred ? fit.vcov : fit.var)!.map((r) => r.map((v) => (Number.isFinite(v) ? v : 0)));
+  const covExp = units?.exp ?? new Array<number>(p).fill(0);
   const ic = info.colNames.indexOf("(Intercept)");
   const keep = info.colNames.map((_, j) => j).filter((j) => j !== ic);
   if (keep.length !== p) throw new TypeError(`${fn}: the fit's columns do not match its formula (strata() in an interaction is not supported)`);
@@ -178,7 +181,7 @@ function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: 
     bhat: fit.coefficients.map((b) => (Number.isNaN(b) ? 0 : b)),
     coefNames: fit.coefNames,
     cov,
-    covExp: new Array<number>(p).fill(0),
+    covExp,
     sd: 1,
     nullBasis: aliased.some(Boolean) ? nullBasisOf(rowsOf(data).x, aliased) : NO_NULL,
     data,
@@ -186,7 +189,7 @@ function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: 
     rowsOf,
     staticOffset: 0,
     df: (rows) => rows.map(() => Infinity),
-    covFor: () => ({ cov, sd: 1, covExp: new Array<number>(p).fill(0) }),
+    covFor: () => ({ cov, sd: 1, covExp }),
     ...(link === undefined ? {} : { link }),
     invLabel: "response",
     terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)).filter((t) => !/^strata\(/.test(t.label)),

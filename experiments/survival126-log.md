@@ -188,3 +188,21 @@ iter.max = 100)`.
    from the start; one at the last stop changes nothing. `delay = 2` shifts the change times (not a value at the
    start). The options idname, tstartname, tstopname rename the columns. The counts (attribute tcount) per variable:
    early, late, gap, within, boundary, leading, trailing, tied, missid.
+
+## Experiment 7: tt, strata interactions, the risk table, emmeans on Cox fits (`survival126-tt1`, 2026-11-29)
+
+1. **tt** is the fit of the data split at every event time with the covariate transformed at the piece's stop
+   (`survSplit(cut = event times)` + the transformed column: coefficients, variance, loglik, score and Wald tests equal
+   to 1e−15). One function or a list (one per tt() term); names `tt(karno)`; with strata, Breslow ties and
+   counting-process data (heart) too. R's `n` and `nevent` are the original rows' (137); its linear predictors are one
+   per split row (5955) in an order of R's own (not the rows' order).
+2. **Strata interactions**: `(age + ph.karno) * strata(sex)` has the coefficients age, ph.karno,
+   `age:strata(sex)sex=2`, `ph.karno:strata(sex)sex=2` and is stratified by sex (the expansion's main term strata(sex)
+   is the stratification). survfit of stratified fits (with newdata) works in R.
+3. **summary(km, times, extend = TRUE)**: n.risk at each time (0 after the last), n.event and n.censor in the interval
+   since the time before (not cumulative), surv, cumhaz, limits; `censored = TRUE` gives the same counts.
+4. **emmeans on coxph**: the linear predictor without an intercept and without centring (ecog 0: 0.40826 =
+   ½ β_sexf2 + β_age mean(age)), df Inf, "Results are given on the log (not the response) scale"; type = "response"
+   gives exp(emmean) (column `response`) and the pairs ratios (`ecog0 / ecog1`). **A factor with numeric-looking
+   levels is labelled with its name** (ecog0, not 0). Strata are ignored. **emmeans on coxme**: the rows centred at
+   the fit's means, every column (0/1 ones too: R's coxme means are the plain column means, rats' rx 0.333).

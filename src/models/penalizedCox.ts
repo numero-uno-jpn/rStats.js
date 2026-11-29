@@ -193,6 +193,13 @@ export function evaluatePenalizedCox(
   const denseIdx = info?.dense ?? [];
   const sparseIdx = info?.sparse ?? [];
   let loglik = 0;
+  // the weights in units of a power of 2 near the largest (the risk sums of weights 1e300 overflowed): the log of the
+  // unit is added back to the log likelihood; the gradient and the information are ratios and do not depend on it
+  let wMax = 0;
+  for (const v of weight) if (v > wMax) wMax = v;
+  const wExp = wMax > 0 && Number.isFinite(wMax) ? Math.floor(Math.log2(wMax)) : 0;
+  const wUnit = 2 ** wExp;
+  const logUnit = wExp * Math.LN2;
   // the per-row weight of the first part of the information, A_i (in units of e^M)
   const aRow = new Float64Array(n);
   const s1 = new Float64Array(m);
@@ -205,6 +212,46 @@ export function evaluatePenalizedCox(
     const xi = x[i]!;
     for (let j = 0; j < p; j++) target[q + j]! += r * xi[j]!;
   };
+  // The sparse coefficients' parts of the gradient and of the information's second sum are lazy: a sparse
+  // coefficient's S1_j is constant between the entries (and exits) of its rows, so Σ_t Σ_s stepW S1_j / S0 is S1_j
+  // times a running sum PA of stepW / S0 over the event times of the constant stretch (S1_j² PB for the diagonal,
+  // S1_j PC_k for the elements against the dense coefficients, PC_k the running sum of stepW m_k / S0), flushed when
+  // S1_j changes; Efron's correction for the coefficients of the rows dying at a time is added at that time. The cost
+  // is O(n nnz + events (m_d + p)²) instead of O(events q m_d)
+  const lazy = info !== undefined && sparseIdx.length > 0;
+  const nd0 = denseIdx.length;
+  const lazyPos = new Int32Array(m).fill(-1);
+  if (lazy) sparseIdx.forEach((j, k) => (lazyPos[j] = k));
+  const snapA = new Float64Array(lazy ? sparseIdx.length : 0);
+  const snapB = new Float64Array(lazy ? sparseIdx.length : 0);
+  const snapC = new Float64Array(lazy ? sparseIdx.length * nd0 : 0);
+  const PC = new Float64Array(nd0);
+  let PA = 0;
+  let PB = 0;
+  const flush = (k: number): void => {
+    const j = sparseIdx[k]!;
+    const v = s1[j]!;
+    if (v !== 0) {
+      grad[j]! -= v * (PA - snapA[k]!);
+      info!.diag[k]! -= v * v * (PB - snapB[k]!);
+      const row = k * nd0;
+      for (let a = 0; a < nd0; a++) info!.sd[row + a]! -= v * (PC[a]! - snapC[row + a]!);
+    }
+    snapA[k] = PA;
+    snapB[k] = PB;
+    snapC.set(PC, k * nd0);
+  };
+  /** addRow to s1, flushing the lazy coefficients the row changes */
+  const addRisk = (i: number, r: number): void => {
+    if (lazy) {
+      const zi = z[i]!;
+      for (let k = 0; k < zi.cols.length; k++) {
+        const lk = lazyPos[zi.cols[k]!]!;
+        if (lk >= 0) flush(lk);
+      }
+    }
+    addRow(s1, i, r);
+  };
   for (let lo = 0; lo < n; ) {
     let hi = lo;
     while (!stratumEnd[hi]) hi++;
@@ -212,7 +259,7 @@ export function evaluatePenalizedCox(
     for (let i = lo; i <= hi; i++) if (eta[i]! > top) top = eta[i]!;
     const M = Number.isFinite(top) ? top : 0;
     const r = new Float64Array(hi - lo + 1);
-    for (let i = lo; i <= hi; i++) r[i - lo] = weight[i]! * Math.exp(eta[i]! - M);
+    for (let i = lo; i <= hi; i++) r[i - lo] = (weight[i]! / wUnit) * Math.exp(eta[i]! - M);
     // the event-time groups of the stratum: [first, last] rows with the same stop time
     const groups: { first: number; last: number; aRisk: number; aDeath: number; hasDeath: boolean }[] = [];
     for (let i = lo; i <= hi; ) {
@@ -225,6 +272,14 @@ export function evaluatePenalizedCox(
     }
     let s0 = 0;
     s1.fill(0);
+    if (lazy) {
+      PA = 0;
+      PB = 0;
+      PC.fill(0);
+      snapA.fill(0);
+      snapB.fill(0);
+      snapC.fill(0);
+    }
     // counting process: rows enter (by stop time, backwards) and leave when the time reaches their start
     const byStart =
       start === undefined
@@ -236,14 +291,14 @@ export function evaluatePenalizedCox(
       const t = time[grp.first]!;
       for (let i = grp.first; i <= grp.last; i++) {
         s0 += r[i - lo]!;
-        addRow(s1, i, r[i - lo]!);
+        addRisk(i, r[i - lo]!);
       }
       if (byStart !== undefined) {
         // remove the rows with start >= t (not at risk at t)
         while (leave < byStart.length && start![byStart[leave]!]! >= t) {
           const i = byStart[leave]!;
           s0 -= r[i - lo]!;
-          addRow(s1, i, -r[i - lo]!);
+          addRisk(i, -r[i - lo]!);
           leave++;
         }
       }
@@ -265,13 +320,34 @@ export function evaluatePenalizedCox(
       const stepW = dw / steps;
       let aRisk = 0;
       let aDeath = 0;
+      // (lazy: Efron's sums of the dying rows' coefficients, Σ stepW f / S0², Σ stepW f² / S0², Σ stepW f m_k / S0)
+      let bf = 0;
+      let bff = 0;
+      const cf = lazy ? new Float64Array(nd0) : md;
       for (let s = 0; s < steps; s++) {
         const f = efron ? s / steps : 0;
         const s0s = s0 - f * e0;
-        loglik -= stepW * (Math.log(s0s) + M);
-        for (let j = 0; j < m; j++) {
-          mean[j] = (s1[j]! - f * e1[j]!) / s0s;
-          grad[j]! -= stepW * mean[j]!;
+        loglik -= stepW * (Math.log(s0s) + M + logUnit);
+        if (lazy) {
+          for (let a = 0; a < nd0; a++) {
+            const j = denseIdx[a]!;
+            mean[j] = (s1[j]! - f * e1[j]!) / s0s;
+            grad[j]! -= stepW * mean[j]!;
+          }
+          PA += stepW / s0s;
+          PB += stepW / (s0s * s0s);
+          bf += (stepW * f) / (s0s * s0s);
+          bff += (stepW * f * f) / (s0s * s0s);
+          for (let a = 0; a < nd0; a++) {
+            const mk = mean[denseIdx[a]!]!;
+            PC[a]! += (stepW * mk) / s0s;
+            cf[a]! += (stepW * f * mk) / s0s;
+          }
+        } else {
+          for (let j = 0; j < m; j++) {
+            mean[j] = (s1[j]! - f * e1[j]!) / s0s;
+            grad[j]! -= stepW * mean[j]!;
+          }
         }
         aRisk += stepW / s0s;
         aDeath += (stepW * f) / s0s;
@@ -286,20 +362,32 @@ export function evaluatePenalizedCox(
             const row = a * nd;
             for (let b = 0; b <= a; b++) dd[row + b]! -= va * md[b]!;
           }
-          const sd = info.sd;
-          for (let k = 0; k < sparseIdx.length; k++) {
-            const ms = mean[sparseIdx[k]!]!;
-            if (ms === 0) continue;
-            const vs = stepW * ms;
-            info.diag[k]! -= vs * ms;
-            const row = k * nd;
-            for (let a = 0; a < nd; a++) sd[row + a]! -= vs * md[a]!;
+        }
+      }
+      if (lazy) {
+        // Efron's correction of the sparse coefficients of the rows dying at t (their S1_j − f E1_j)
+        for (let i = grp.first; i <= grp.last; i++) {
+          if (!event[i]) continue;
+          const zi = z[i]!;
+          for (let c = 0; c < zi.cols.length; c++) {
+            const j = zi.cols[c]!;
+            const k = lazyPos[j]!;
+            if (k < 0 || e1[j] === 0) continue;
+            const ej = e1[j]!;
+            grad[j]! += ej * aDeath;
+            info!.diag[k]! -= -2 * s1[j]! * ej * bf + ej * ej * bff;
+            const row = k * nd0;
+            for (let a = 0; a < nd0; a++) info!.sd[row + a]! += ej * cf[a]!;
+            // (once per coefficient and time)
+            e1[j] = 0;
           }
         }
       }
       grp.aRisk = aRisk;
       grp.aDeath = aDeath;
     }
+    // (the lazy coefficients' last stretches)
+    if (lazy) for (let k = 0; k < sparseIdx.length; k++) flush(k);
     if (info !== undefined) {
       // A_i: the hazard sums over the event times at which row i is at risk
       const cum: number[] = [];
