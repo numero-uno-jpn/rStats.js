@@ -2277,6 +2277,12 @@ Equivalence tests, nested factors and `exclude`/`include`; the behaviour, checke
 in [oracle/emmeans-behaviour.md](../oracle/emmeans-behaviour.md) ("1.24.0") and
 [experiments/emmeans124-log.md](../experiments/emmeans124-log.md).
 
+- **mvt for equivalence tests uses the correlation of the statistics** (R's error not imitated). With `delta` and
+  `side` 0 the statistics are (|Q − θ₀| − δ)/SE; near the boundary they behave as s_j (Q_j − θ_j)/SE_j, s_j the sign of
+  Q_j − θ₀, so their correlation is s_i s_j ρ_ij. R uses ρ_ij, the correlation of the estimates; when ρ_ij > 0 and the
+  signs differ this makes its adjusted p values too small (the familywise error rate is not controlled). The two agree
+  when the estimates have one sign (two contrasts of opposite signs: 0.0027574 in R, 0.0025922 in rStats.js). The signs
+  are those of the estimates (a plug-in): near θ₀ they can change with the data, and the p values with them.
 - **`delta` is an option of the summaries** (`emmSummary`, `emmTest`); R also keeps a delta given to `emmeans()` or
   `contrast()` as a default of the result. A negative delta is |δ| as in R; a vector or NaN is an error.
 - **exclude/include check their values.** R silently ignores unknown labels and positions out of range, keeps

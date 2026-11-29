@@ -16,7 +16,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   (equivalence, the two one-sided tests: t = (|Q − θ₀| − δ)/SE, left-tailed), 1 (non-inferiority) or −1
   (non-superiority), with every adjustment (tukey, scheffe and dunnettx become sidak, as one-sided) and R's
   annotations. `side` also takes R's spellings "equivalence", "noninferiority", "nonsuperiority", "both", "+", "-"
-  and 2.
+  and 2. With `adjust: "mvt"` the equivalence tests use the correlation of the test statistics (R uses that of the
+  estimates, which can give too small p values when the estimates have different signs; see the differences from R).
 - **Nested factors** (emmeans' `nesting`): detected from the data (a factor whose every level occurs with a single
   level of another) and from the terms (`A + A:B`, `A / B`), with R's note, or given as `nesting: "B %in% A, C %in%
   (A*B)"`, a record, or `null` for none, in `refGrid`, `emmeans`, `emtrends` and `jointTests`. The reference grid holds

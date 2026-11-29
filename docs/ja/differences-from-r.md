@@ -2071,6 +2071,11 @@ R は図を描画しますが、rStats.js は R のプロットが描画する�
 [oracle/emmeans-behaviour.md](../../oracle/emmeans-behaviour.md) の「1.24.0」と
 [experiments/emmeans124-log.md](../../experiments/emmeans124-log.md) にあります。
 
+- **同等性の検定の mvt は統計量の相関を使います** (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (|Q − θ₀| − δ)/SE で、
+  境界の近くでは s_j (Q_j − θ_j)/SE_j (s_j は Q_j − θ₀ の符号) のようにふるまうので、相関は s_i s_j ρ_ij です。R は推定値の相関
+  ρ_ij を使い、ρ_ij > 0 で符号が違うときに調整した p 値が小さくなりすぎます (族ごとの第一種の過誤率を守れません)。推定値の符号が
+  そろっていれば同じです (符号の違う 2 つの対比で R は 0.0027574、rStats.js は 0.0025922)。符号は推定値のもので (プラグイン)、
+  θ₀ の近くではデータで変わり、p 値もそれに伴って変わります。
 - **`delta` は要約の選択肢です** (`emmSummary`・`emmTest`)。R は `emmeans()` や `contrast()` に渡した delta も結果の既定として
   持ちます。負の delta は R と同じく |δ| です。ベクトルや NaN はエラーです。
 - **exclude/include は値を確かめます。** R は知らないラベルや範囲外の位置を黙って無視し、重複では族の大きさが食い違い、

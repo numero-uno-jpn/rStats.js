@@ -283,3 +283,16 @@ lmer `y ~ route + drug + (1 | S)` (20 drugs nested in 4 routes, 30 subjects cros
 (about n², KR's n × n matrices as in 1.23.0, the nesting adds nothing); the pairs within the routes (40 rows) 10-15 ms
 and the joint tests 4-8 ms afterwards. A first design made the subjects identical to the drugs (both functions of
 i mod 20): lmer did not converge, as expected for a random effect confounded with a fixed one; not a defect.
+
+## 9: an outside review of R's code for the mvt correlation (2026-11-29)
+
+The user asked another LLM to read emmeans' source and answer in prose without quoting code (the prompt asked for no
+code, no pseudo-code; the answer was given to me as text, and no source was read here). Its findings: summary.emmGrid
+computes the correlation of the estimates (cov2cor of their covariance) and passes it unchanged to pmvt for the
+equivalence test, after turning the statistic into (|Q − θ₀| − δ)/SE and the direction into a lower one-sided test;
+no sign handling, no comment or NEWS entry about an approximation: very likely an oversight (the two-sided and the
+one-sided cases are unaffected by the signs, only equivalence combines the absolute value with a one-sided
+evaluation). Statistically: with ρ > 0 and opposite boundary signs R's p values are too small (FWER not controlled);
+the plug-in of the estimates' signs is a reasonable first-order correction; the strict alternative is the maximum
+over all sign patterns. Decision (the user, 2026-11-29): treat it as R's error, use the plug-in (rStats.js's first
+implementation, log 7 reverted); the report to the developer remains to be written.
