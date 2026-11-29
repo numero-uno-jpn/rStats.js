@@ -78,6 +78,11 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   are refitted by ML). Pass the object `lmer` returned (not a copy). Kenward-Roger is not available.
 - Trial-design sample size and power: epiR's parallel-trial `epi.ss*` functions → `epiSsequb`, `epiSsequc`, `epiSsninfb`, `epiSsninfc`, `epiSssupb` and `epiSssupc`; exact paired McNemar power → `powerPaired2x2`; survival sample size and power → `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi` and `numDEpi`; Simon's two-stage design → `ph2simon`.
 - Meta-analysis: `metafor::escalc` → `escalc`, `rma.uni` → `rma`, `confint.rma` → `confintRma`, `predict.rma` → `predictRma`, and `regtest` → `regtest`. `rma` accepts effect sizes and sampling variances or an `escalc` result; moderators may be supplied as a numeric matrix.
+- metafor's other models (1.27.0): `rma.mh` → `rmaMh({ measure, ai, bi, ci, di })` (or x1i, t1i, x2i, t2i), `rma.peto` →
+  `rmaPeto`, `rma.glmm` → `rmaGlmm({ measure, ..., model })`, `rma.mv` → `rmaMv(yi, V, { random: "~ 1 | a/b", mods, data,
+  struct })` with `profileRmaMv`, `confintRmaMv`, `predictRmaMv`, `robust` → `robustRma(fit, cluster)`, `vcalc` →
+  `vcalc(vi, { cluster, obs, rho })`, `ranktest`, `emmprep` (in `/emmeans`), `labbe`/`baujat` → `labbePlotData`/
+  `baujatPlotData` (in `/plot`). Fixed components are arrays with `null` for estimated ones.
 - meta and netmeta (in the main entry point): `metagen(TE, seTE)`, `metabin(e1, n1, e2, n2, { sm: "OR", method: "MH" })`,
   `metacont`, `metainc`, `metacor`, `metamean`, `metarate`, `metaprop` (inverse variance; `metapropGlmm` for the GLMM),
   `metabias`, `trimfill`, `metareg`, `metainf`, `metacum`, `baujat`, `metaSubgroup`; `netmeta(TE, seTE, treat1, treat2,
@@ -270,6 +275,7 @@ glmSummary(fit).pValue;  // ≈ [5.357e-8, 3.579e-9]
 - [Analysis guide 2: models and estimated marginal means](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/02-models-and-means.md): emmeans, contrasts and their adjustments, rates and odds ratios, Kenward-Roger for mixed models
 - [Analysis guide 3: ordinal responses](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/03-ordinal-responses.md): the proportional odds model, its assumption, category probabilities, judges as random effects
 - [Analysis guide 4: survival, continued](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/04-survival.md): the risk table, hazard ratios, effects that change over time (cox.zph, tt, survSplit), frailty terms and coxme, tmerge
+- [Analysis guide 5: meta-analysis](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/05-meta-analysis.md): effect sizes and the random-effects model, Mantel-Haenszel and Peto, the binomial-normal model, moderators and emmprep, three-level and multivariate models, publication bias
 - [Plotting the results](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js
 
 ## Optional

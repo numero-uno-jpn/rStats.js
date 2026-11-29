@@ -2175,3 +2175,40 @@ emmeans 2.0.4 と照合した挙動は [oracle/ordinal-behaviour.md](../../oracl
   倍精度の外)。水準が数に見える因子は、どのモデルでも対比のラベルに変数名を付けます (`ecog0 - ecog1`、R と同じ)。
 - coxme と frailty の当てはめの**標準誤差**は尺度を分けた分散から求めます (共変量 1e±300 でも正確。`vcov` そのものは
   coxph と同じくそこで桁あふれ・アンダーフローします)。
+
+## メタ分析の続き (1.27.0)
+
+`/tests` の `rmaMh`、`rmaPeto`、`rmaGlmm`、`rmaMv` と `profileRmaMv`・`confintRmaMv`・`predictRmaMv`・`robustRma`・
+`vcalc`、`ranktest`、`/emmeans` の `emmprep`、`/plot` の `labbePlotData`・`baujatPlotData` と forestPlotData の metafor
+の当てはめ ([手引き 5](guide/05-meta-analysis.md) も参照)。metafor 5.2.1・meta 8.5.0・lme4・BiasedUrn (R 4.6.2) と照合
+した挙動は [oracle/meta127-behaviour.md](../../oracle/meta127-behaviour.md) と
+[experiments/meta127-log.md](../../experiments/meta127-log.md) にあります。
+
+- **rma.mv と rma.glmm は最適点まで最大化します。** metafor の nlminb (rma.mv) と glmer・nlminb の探索 (rma.glmm) は最適点
+  の手前で止まるため、成分と係数は R と最大で相対 1e−5 違います (rma.glmm の UM.RS の標準誤差は glmer の止まった点での
+  Hessian のため最大 4e−3)。対数尤度は R を下回りません。成分を固定すると、rma.mv の ML・REML の対数尤度・係数・標準誤差は
+  R と全桁一致します。境界の相関はちょうど ±1 (R は 0.99999999999)、0 の成分はちょうど 0 です。
+- **極端な尺度の rma.mv**: 1e−150 付近の推定値と 1e−300 付近の分散は、2 の冪で単位の尺度にして当てはめてから戻すので、
+  尺度を変えただけの同じ当てはめになります。R はそこで σ² = 0 と誤った対数尤度を返します。
+- **rma.glmm の CM.EL の異質性の Wald 検定は厳密な値です**: 各表の条件付き最尤推定値と厳密な分散による Wald 統計量
+  (dat.bcg で 163.089。R 自身が BiasedUrn のモーメントから計算しても同じ値)。R の QE.Wld (既定の最適化で 268.59、bobyqa
+  で 160.17) は飽和モデルの数値的な当てはめに依存します。最初のセルが範囲の端にある表 (推定値が ±∞) の寄与は 0 です。
+- **rma.glmm の UM.RS で `cor: true`** のとき、変量効果の相関を AIC・BIC・AICc のパラメータに数えます (R は数えず、AIC
+  が 2 小さい)。
+- **rma.glmm の当てはめの統計量は R のものです**: UM.FS・CM.AL・CM.EL (IRR)・PLO・IRLN の glmer の当てはめでは、metafor
+  は変量効果の条件付き最頻値でのデータの対数尤度 (飽和モデルの対数尤度から glmer の deviance の半分を引いたもの)、UM.RS
+  では lme4 の logLik (nAGQ > 1 では飽和モデルの定数を除く) を報告します。当てはめが最大化する周辺対数尤度ではありませんが、
+  互換性のため R の値を返します。
+- **rma.glmm の `drop00: false`**: 両群とも事象なし (または全部事象) の表は、UM.FS・CM.EL・CM.AL の当てはめから外し
+  (その研究効果は ±∞ で寄与しない)、k・自由度・UM.FS のパラメータには R と同じく数えます。
+- **confintRmaMv の限界はプロファイル尤度の切断点での根です**。R の根の探索は緩く (相対 1e−4。dat.berkey1998 の τ²₂ の
+  小さな下限は 5.47e−5、R は 9.6e−5)。profileRmaMv の既定の範囲は R と同じ (分散は [est/4, max(4 est, 0.1)]。0.1 はデータの尺度に従わないので、小さな分散では
+  `xlim` を指定してください)。
+- **ranktest** は同順位がなければ、推定値が 50 以上でも cor.test の厳密な p 値を返します (R と同じ)。
+- **meta の異質性の区間** (tau2・tau・H・I2) は R の level.hetstat と同じく `levelHetstat` (既定 0.95) を使い、`level`
+  (研究ごとの区間だけを決める) は使いません (1.20.0〜1.26.0 は `level` を使っていました)。
+- **`mods` に式を渡した rma** は切片を式から決めます (`"~ x - 1"` は切片なし、metafor と同じ。1.27.0 より前は切片を
+  足していました)。
+- 提供しないもの: rma.mv の既知の相関行列 (`R`、`Rscale`)、空間・CAR・GEN の構造、`sparse`、`cvvc`。robust の
+  clubSandwich (CR2)。vcalc の群との `time2` と `rvars`。rma.glmm の試験的な尺度 (RR・RD・PLN・PR) とほかの当てはめの
+  パッケージ。rma.mh・rma.peto の leave1out と cumul。図そのもの。

@@ -12,6 +12,8 @@ import type { MatrixInput } from "../linalg/matrix.js";
 import { reported } from "../internal/warnings.js";
 import { parseFormula } from "./formula.js";
 import { design } from "./modelMatrix.js";
+import { sharedWeakMap } from "../internal/sharedWeakMap.js";
+import { attachFormulaInfo, formulaModelInfo, type FormulaModelInfo } from "./formulaPredict.js";
 import type { DataFrame } from "./modelFrame.js";
 import { ddDiv, ddMul, ddSub, twoProd, twoSum } from "../special/dd.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
@@ -19,7 +21,8 @@ import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
 import { checkOptions, nestedOptions } from "../internal/checkOptions.js";
 import { isOptionsObject } from "../internal/optionalArgs.js";
 const ESCALC_KEYS = /* @__PURE__ */ new Set([
-  "ai", "bi", "ci", "di", "m1i", "sd1i", "n1i", "m2i", "sd2i", "n2i", "ri", "ni", "add", "to", "drop00",
+  "ai", "bi", "ci", "di", "m1i", "sd1i", "n1i", "m2i", "sd2i", "n2i", "ri", "ni", "x1i", "t1i", "x2i", "t2i", "xi",
+  "mi", "ti", "add", "to", "drop00",
 ]);
 const RMA_KEYS = ["method", "mods", "data", "intercept", "test", "level", "control"] as const;
 const RMA_CONTROL_KEYS = ["tau2Init", "threshold", "maxiter", "stepadj", "tol", "tau2Max"] as const;
@@ -37,10 +40,12 @@ export type MetaMethod = "EE" | "FE" | "DL" | "HE" | "HS" | "HSk" | "SJ" | "ML" 
  * @category Meta-analysis
  */
 export type MetaTest = "z" | "t" | "knha";
-/** Effect-size measure supported by {@link escalc}.
+/** Effect-size measure supported by {@link escalc}: from 2x2 tables RR, OR, RD and PETO (Peto's log odds ratio), from
+ * event counts and person-times IRR and IRD, from single groups PLO (log odds of a proportion) and IRLN (log incidence
+ * rate), and MD, SMD and ZCOR.
  * @category Meta-analysis
  */
-export type EscalcMeasure = "RR" | "OR" | "RD" | "MD" | "SMD" | "ZCOR";
+export type EscalcMeasure = "RR" | "OR" | "RD" | "PETO" | "IRR" | "IRD" | "PLO" | "IRLN" | "MD" | "SMD" | "ZCOR";
 
 /** Options for {@link escalc}.
  * @category Meta-analysis
@@ -50,6 +55,10 @@ export interface EscalcOptions {
   m1i?: readonly number[]; sd1i?: readonly number[]; n1i?: readonly number[];
   m2i?: readonly number[]; sd2i?: readonly number[]; n2i?: readonly number[];
   ri?: readonly number[]; ni?: readonly number[];
+  /** Events and person-times of the two groups (IRR, IRD). */
+  x1i?: readonly number[]; t1i?: readonly number[]; x2i?: readonly number[]; t2i?: readonly number[];
+  /** Events, non-events (or `ni`, the group sizes) and person-times of single groups (PLO, IRLN). */
+  xi?: readonly number[]; mi?: readonly number[]; ti?: readonly number[];
   add?: number; to?: "only0" | "all" | "if0all" | "none"; drop00?: boolean;
 }
 /** Study-level estimates returned by {@link escalc}.
@@ -315,17 +324,19 @@ function independentColumnIndices(rows:number[][]):number[] {
   }
   return keep;
 }
-function buildDesign(k:number,mods:RmaOptions["mods"],intercept:boolean,data?:DataFrame):{x:number[][];names:string[];warnings:string[]} {
+export function buildDesign(k:number,mods:RmaOptions["mods"],intercept:boolean,data?:DataFrame):{x:number[][];names:string[];warnings:string[];info?:FormulaModelInfo;dropped?:boolean} {
   let rows:number[][],names:string[]=[],explicitNames=false,rawModeratorCount=0;
   if(typeof mods==="string"){
     if(data===undefined) throw new TypeError("data is required when mods is a formula");
     const f=mods.includes("~")?mods:`~ ${mods}`;
-    const d=design(parseFormula(f),data,{intercept});
+    const parsed=parseFormula(f);
+    const d=design(parsed,data); // the formula decides the intercept (metafor ignores `intercept` then; 1.27.0: before, an intercept was added to "~ x - 1")
     rows=d.x;names=d.colNames.map(n=>n==="(Intercept)"?"intrcpt":n);
     if(d.frame.rows.length!==k) throw new RangeError("variable lengths differ between yi and mods");
     if(rows[0]!.length>k) throw new Error("Number of parameters to be estimated is larger than the number of observations.");
     const keep=independentColumnIndices(rows);
-    return {x:rows.map(r=>keep.map(j=>r[j]!)),names:keep.map(j=>names[j]??""),warnings:keep.length<rows[0]!.length?["Redundant predictors dropped from the model."]:[]};
+    // the formula's information for emmprep (the reference grids of emmeans)
+    return {x:rows.map(r=>keep.map(j=>r[j]!)),names:keep.map(j=>names[j]??""),warnings:keep.length<rows[0]!.length?["Redundant predictors dropped from the model."]:[],info:formulaModelInfo(parsed,d,data),dropped:keep.length<rows[0]!.length};
   }else if(mods===undefined){rows=Array.from({length:k},()=>[]);}
   else if(Array.isArray(mods)){
     if(mods.length===0) rows=Array.from({length:k},()=>[]);
@@ -424,10 +435,17 @@ export function escalc(measure:EscalcMeasure, options:EscalcOptions):EscalcResul
   checkOptions(options, ESCALC_KEYS, "escalc"); // generated: option-keys.mjs
   const warnings:string[]=[];
   const get=(key:keyof EscalcOptions):number[]|undefined=>options[key]===undefined?undefined:Array.from(options[key] as readonly number[]);
-  const keys:Record<EscalcMeasure,(keyof EscalcOptions)[]> = {
-    RR:["ai","bi","ci","di"],OR:["ai","bi","ci","di"],RD:["ai","bi","ci","di"],
+  if(measure==="IRR"||measure==="IRD"||measure==="PLO"||measure==="IRLN") return reported("escalc",escalcCounts(measure,options));
+  const keys:Record<Exclude<EscalcMeasure,"IRR"|"IRD"|"PLO"|"IRLN">,(keyof EscalcOptions)[]> = {
+    RR:["ai","bi","ci","di"],OR:["ai","bi","ci","di"],RD:["ai","bi","ci","di"],PETO:["ai","bi","ci","di"],
     MD:["m1i","sd1i","n1i","m2i","sd2i","n2i"],SMD:["m1i","sd1i","n1i","m2i","sd2i","n2i"],ZCOR:["ri","ni"]
   };
+  if(options.ai!==undefined&&options.ci!==undefined&&options.bi===undefined&&options.di===undefined&&options.n1i!==undefined&&options.n2i!==undefined&&keys[measure][0]==="ai"){
+    // the tables given as ai, ci, n1i and n2i (bi = n1i - ai, di = n2i - ci)
+    const ai=Array.from(options.ai,Number),ci=Array.from(options.ci,Number);
+    const {n1i:_n1,n2i:_n2,...rest}=options; void _n1; void _n2;
+    return escalc(measure,{...rest,bi:Array.from(options.n1i,(n,i)=>Number(n)-ai[i]!),di:Array.from(options.n2i,(n,i)=>Number(n)-ci[i]!)});
+  }
   const data=keys[measure].map(k=>get(k));
   const anyZero=data.slice(0,4).some(x=>x!.some(z=>z===0));
   if(data.some(x=>x===undefined)) throw new TypeError(`missing required arguments for measure ${measure}`);
@@ -468,6 +486,13 @@ export function escalc(measure:EscalcMeasure, options:EscalcOptions):EscalcResul
       } else if(measure==="OR"){
         y=Math.log1p(crossProductRatio(a,b,c,d,"OR"));
         v=invScale*(1/an+1/bn+1/cn+1/dn);
+      } else if(measure==="PETO"){
+        // Peto: (O - E) / V and 1 / V, O - E = (ad - bc) / N and V = n1 n2 m1 m2 / (N^2 (N - 1)), in the counts divided
+        // by a power of two so that the products stay in range, and the determinant in double-double
+        const ns=an+bn+cn+dn,m1=an+cn,m2=bn+dn,N=a+b+c+d;
+        const det=ddSub(twoProd(an,dn),twoProd(bn,cn)),oe=(det[0]+det[1])/ns*scale;
+        const V=(ab/ns)*(cd/ns)*m1*scale*(m2*scale/(N-1));
+        y=V>0?oe/V:NaN;v=V>0?1/V:NaN;
       } else {
         y=crossProductRatio(a,b,c,d,"RD");
         v=invScale*(an*bn/(ab*ab*ab)+cn*dn/(cd*cd*cd));
@@ -476,6 +501,72 @@ export function escalc(measure:EscalcMeasure, options:EscalcOptions):EscalcResul
     yi.push(y);vi.push(v);
   }
   return reported("escalc",{yi,vi,measure,warnings});
+}
+
+/** escalc for event counts and person-times (IRR, IRD) and single groups (PLO, IRLN). */
+function escalcCounts(measure:"IRR"|"IRD"|"PLO"|"IRLN",options:EscalcOptions):EscalcResult {
+  const warnings:string[]=[];
+  const get=(key:keyof EscalcOptions):number[]|undefined=>options[key]===undefined?undefined:Array.from(options[key] as readonly number[],Number);
+  let x1:number[],t1:number[],x2:number[],t2:number[];
+  if(measure==="IRR"||measure==="IRD"){
+    const g=[get("x1i"),get("t1i"),get("x2i"),get("t2i")];
+    if(g.some(z=>z===undefined)) throw new TypeError(`missing required arguments for measure ${measure} (x1i, t1i, x2i and t2i)`);
+    [x1,t1,x2,t2]=g as [number[],number[],number[],number[]];
+  }else{
+    const x=get("xi");
+    if(x===undefined) throw new TypeError(`missing required arguments for measure ${measure} (xi)`);
+    // PLO: the events against the non-events (mi, or ni - xi); IRLN: the events against the person-time
+    let m:number[]|undefined;
+    if(measure==="PLO"){const mi=get("mi"),ni=get("ni");m=mi??ni?.map((n,i)=>n-x[i]!);if(m===undefined)throw new TypeError("missing required arguments for measure PLO (mi or ni)");}
+    else {m=get("ti");if(m===undefined)throw new TypeError("missing required arguments for measure IRLN (ti)");}
+    x1=x;t1=m;x2=[];t2=[];
+  }
+  const n=x1.length;
+  if([t1,...(measure==="IRR"||measure==="IRD"?[x2,t2]:[])].some(z=>z.length!==n)) throw new RangeError("variable lengths differ");
+  const two=measure==="IRR"||measure==="IRD";
+  for(let i=0;i<n;i++){
+    const counts=two?[x1[i]!,x2[i]!]:measure==="PLO"?[x1[i]!,t1[i]!]:[x1[i]!];
+    if(counts.some(z=>z<0)) throw new RangeError("One or more counts are negative.");
+    const times=two?[t1[i]!,t2[i]!]:measure==="IRLN"?[t1[i]!]:[];
+    if(times.some(z=>z<=0)) throw new RangeError("One or more person-times are not positive.");
+  }
+  const zeroOf=(i:number):boolean=>two?(x1[i]===0||x2[i]===0):measure==="PLO"?(x1[i]===0||t1[i]===0):x1[i]===0;
+  const anyZero=Array.from({length:n},(_,i)=>zeroOf(i)).some(Boolean);
+  const correction=options.add??0.5,to=options.to??"only0";
+  const yi:number[]=[],vi:number[]=[];let infinite=false;
+  for(let i=0;i<n;i++){
+    if(options.drop00&&two&&x1[i]===0&&x2[i]===0){yi.push(NaN);vi.push(NaN);continue;}
+    const apply=to==="all"||(to==="only0"&&zeroOf(i))||(to==="if0all"&&anyZero);
+    const add=apply?correction:0;
+    let y:number,v:number;
+    if(two){
+      const a=x1[i]!+add,c=x2[i]!+add,ta=t1[i]!,tc=t2[i]!;
+      // the rates' difference and ratio from the cross product a tc - c ta in double-double (no cancellation for
+      // nearly equal rates), the counts and times divided by powers of two first (products of 1e+-300 stay in range)
+      const sa=powerOfTwoScale([a,c]),st=powerOfTwoScale([ta,tc]);
+      const an=a/sa,cn=c/sa,tan=ta/st,tcn=tc/st;
+      const det=ddSub(twoProd(an,tcn),twoProd(cn,tan));
+      if(measure==="IRR"){
+        const q=ddDiv(det,twoProd(cn,tan));y=a===0||c===0?NaN:Math.log1p(q[0]+q[1]);v=1/a+1/c;
+      }else{
+        const q=ddDiv(det,twoProd(tan,tcn));y=(q[0]+q[1])*(sa/st);v=(a/ta)/ta+(c/tc)/tc;
+      }
+    }else if(measure==="PLO"){const a=x1[i]!+add,b=t1[i]!+add;y=a===0||b===0?NaN:Math.log(a)-Math.log(b);v=1/a+1/b;}
+    else{const a=x1[i]!+add,t=t1[i]!;y=a===0?NaN:Math.log(a)-Math.log(t);v=1/a;}
+    if(!Number.isFinite(v)||Number.isNaN(y)){if(y===-Infinity||y===Infinity||v===Infinity)infinite=true;y=NaN;v=NaN;}
+    yi.push(y);vi.push(v);
+  }
+  if(infinite) warnings.push("Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.");
+  return {yi,vi,measure,warnings};
+}
+
+const RMA_MEASURE = sharedWeakMap<object, EscalcMeasure>("rmaMeasure");
+/** The measure of an rma fit of an escalc result (for emmprep's back-transformation). @internal */
+export function rmaMeasureOf(fit: object): EscalcMeasure | undefined { return RMA_MEASURE.get(fit); }
+
+/** The fit with its moderators' formula information kept (emmprep), when the moderators were a formula. */
+export function withFormula<T extends object>(built:{info?:FormulaModelInfo;dropped?:boolean},fit:T):T {
+  return built.info!==undefined&&!built.dropped?attachFormulaInfo(fit,built.info):fit;
 }
 
 /** A power of two near the scale of the effects (max |y| and sqrt v) when it is beyond 2^+-200, else 1 (log 110). */
@@ -561,9 +652,11 @@ export function rma(yi:readonly number[]|EscalcResult,viOrOptions?:readonly numb
     :(tau2===0?1:(tau2+vtilde)/vtilde);
   const R2=opts.mods===undefined||p===1?null:(tau2Null>0?100*Math.max(0,(tau2Null-tau2)/tau2Null):0);
   const info=tau2StandardError(y,v,X,method,tau2,fit,baseFit);
-  return reported("rma",{beta:{dim:[p,1],rowNames:p===1?(built.names[0]??"intrcpt"):built.names,colNames:null,rows:fit.beta.map(z=>[z])},se:scalar(se),zval:scalar(stat),pval:scalar(pv),
+  const out=withFormula(built,reported("rma",{beta:{dim:[p,1],rowNames:p===1?(built.names[0]??"intrcpt"):built.names,colNames:null,rows:fit.beta.map(z=>[z])},se:scalar(se),zval:scalar(stat),pval:scalar(pv),
     "ci.lb":scalar(lower),"ci.ub":scalar(upper),tau2,"se.tau2":info,QE:baseFit.qe,QEp:df===0?1:pchisq(baseFit.qe,df,{lowerTail:false}),
-    QM:qm,QMp:qmp,R2,p,m,I2,H2,k,yi:y,vi:v,mods:X,intercept:hasIntercept,method,test,level,warnings:built.warnings,covariance,tau2Null});
+    QM:qm,QMp:qmp,R2,p,m,I2,H2,k,yi:y,vi:v,mods:X,intercept:hasIntercept,method,test,level,warnings:built.warnings,covariance,tau2Null}));
+  if(isEscalc) RMA_MEASURE.set(out,(yi as EscalcResult).measure);
+  return out;
 }
 
 /** Computes heterogeneity confidence intervals. Equivalent to `metafor::confint.rma()` in R.

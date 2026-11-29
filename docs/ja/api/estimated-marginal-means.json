@@ -299,6 +299,56 @@
     "en": "The weights of the averaging. Default \"equal\".",
     "ja": "平均化の重みです。既定は \"equal\"。"
   },
+  "EmmprepObject#summary": {
+    "hash": "afe303f91734",
+    "en": "What {@link EmmprepObject.emmprep | emmprep} returns: a meta-analysis fit with the settings of its reference grid (1.27.0)",
+    "ja": "{@link EmmprepObject.emmprep | emmprep} が返すものです: 参照グリッドの設定を持つメタ分析の当てはめです (1.27.0)。"
+  },
+  "EmmprepObject.beta#summary": {
+    "hash": "831efa3c712c",
+    "en": "The coefficients, their covariance and names, in the order of the formula's model matrix",
+    "ja": "係数、その共分散と名前です。式の計画行列の順に並びます。"
+  },
+  "EmmprepObject.df#summary": {
+    "hash": "9f59a34d68a9",
+    "en": "The degrees of freedom (Infinity for z tests)",
+    "ja": "自由度です (z 検定では Infinity)。"
+  },
+  "EmmprepObject.fit#summary": {
+    "hash": "d625dd9b831e",
+    "en": "The fit (rma, rmaMv or rmaGlmm, its moderators a formula)",
+    "ja": "当てはめです (rma、rmaMv、または rmaGlmm。そのモデレーターは式です)。"
+  },
+  "EmmprepObject.sigma#summary": {
+    "hash": "910449222a43",
+    "en": "sqrt(tau2) (NaN when not known)",
+    "ja": "sqrt(tau2) です (わからない場合は NaN)。"
+  },
+  "EmmprepObject.transform#summary": {
+    "hash": "fdf3dd3bf901",
+    "en": "The back-transformation of the measure (\"log\" for ratios, \"logit\" for PLO), or none",
+    "ja": "逆変換です (比では \"log\"、PLO では \"logit\"。変換しない場合もあります)。"
+  },
+  "EmmprepOptions#summary": {
+    "hash": "67d9fc6b35c6",
+    "en": "Options for {@link emmprep}.",
+    "ja": "{@link emmprep} のオプションです。"
+  },
+  "EmmprepOptions.df#summary": {
+    "hash": "1b214bbfccb9",
+    "en": "The degrees of freedom (default: Infinity for z tests, the fit's for t tests: k - p, or the smallest of rma.mv's).",
+    "ja": "自由度です (既定: z 検定では Infinity、t 検定では当てはめのもの: k - p、または rma.mv の最小のもの)。"
+  },
+  "EmmprepOptions.measure#summary": {
+    "hash": "8e47f3de3a97",
+    "en": "The effect-size measure, for the back-transformation (type \"response\"): ratios (RR, OR, IRR, PETO) exp, PLO the\ninverse logit. Default: the fit's (rmaGlmm, or rma of an escalc result).",
+    "ja": "逆変換 (type \"response\") のための効果量の尺度です。比 (RR、OR、IRR、PETO) は exp、PLO は逆ロジットです。既定は当てはめのもの (rmaGlmm、または escalc の結果の rma) です。"
+  },
+  "EmmprepOptions.sigma#summary": {
+    "hash": "93ca6286d625",
+    "en": "sqrt(tau^2) for the prediction intervals and the bias adjustment (default: the fit's, when it has one tau^2).",
+    "ja": "予測区間とバイアス補正に使う sqrt(tau^2) です (既定: tau^2 を 1 つ持つ当てはめのもの)。"
+  },
   "EmtrendsOptions#summary": {
     "hash": "63526bb204e3",
     "en": "Options of {@link emtrends}.",
@@ -548,6 +598,31 @@
     "hash": "1d6f50873d97",
     "en": "Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs` (and\n`by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or\na formula `\"~ A\"`, `\"~ A * B\"`, `\"~ A | B\"` (B the `by` variable), `\"~ 1\"` (the overall mean). The summaries\n({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and\n{@link pairs} compare them.\n\nWeights: \"equal\" (default), \"proportional\" (the frequencies of the combinations averaged over), \"outer\" (the\nproduct of each factor's marginal frequencies), \"cells\" (the cell frequencies of each mean), \"flat\" (the cells with\ndata equally) or a vector, one weight per combination averaged over. Equivalent to `emmeans::emmeans()` in R.",
     "ja": "推定周辺平均: 参照グリッドの予測値を、`specs` (および `by`) に含まれない変数について平均したものです。R の `emmeans(fit, specs, by = by, weights = weights)` と同じです。`specs` は変数名、変数名の配列、または式 `\"~ A\"`、`\"~ A * B\"`、`\"~ A | B\"` (B は `by` の変数)、`\"~ 1\"` (全体の平均) です。要約 ({@link emmSummary}) は、平均を標準誤差、自由度、信頼区間とともに返します。{@link contrast} と {@link pairs} で比較します。\n\n重み: \"equal\" (既定)、\"proportional\" (平均をとる組み合わせの度数)、\"outer\" (各因子の周辺度数の積)、\"cells\" (各平均のセルの度数)、\"flat\" (データのあるセルを等しい重みで扱う)、またはベクトル (平均をとる組み合わせごとに 1 つの重み)。R の `emmeans::emmeans()` と同等です。"
+  },
+  "emmprep#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "emmprep#@param fit": {
+    "hash": "5f0315d6e1bb",
+    "en": "A fit whose moderators were a one-sided formula with `data`.",
+    "ja": "モデレーターが `data` とともに片側の式で与えられた当てはめです。"
+  },
+  "emmprep#@param options": {
+    "hash": "6353fd943721",
+    "en": "The df, sigma and the measure (for the back-transformation).",
+    "ja": "df、sigma、尺度 (逆変換のため) です。"
+  },
+  "emmprep#@returns": {
+    "hash": "34d8523eabc8",
+    "en": "An object to pass to emmeans.",
+    "ja": "emmeans に渡すオブジェクトです。"
+  },
+  "emmprep#summary": {
+    "hash": "b389627c559e",
+    "en": "Prepares an {@link rma}, {@link rmaMv} or {@link rmaGlmm} fit with a formula of moderators for {@link emmeans} (and\nthe other functions of reference grids). Equivalent to `metafor::emmprep()` in R. It wraps emmeans' qdrg.",
+    "ja": "{@link rma}、{@link rmaMv}、または {@link rmaGlmm} の当てはめを、モデレーターの片側の式とともに {@link emmeans} (および参照グリッドを使う他の関数) 用に準備します。R の `metafor::emmprep()` と同等です。emmeans の qdrg を包みます。"
   },
   "emtrends#@example": {
     "hash": "f2167be5edf2",

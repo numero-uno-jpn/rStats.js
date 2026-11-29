@@ -36,3 +36,5 @@ export {
 } from "../models/emmeans.js";
 export { kenwardRoger, type KenwardRoger } from "../models/kenwardRoger.js";
 export type { OrdinalMode } from "../models/emmOrdinal.js";
+export { emmprep, type EmmprepOptions } from "../models/emmRma.js";
+export type { EmmprepObject } from "../models/emmGrid.js";

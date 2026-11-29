@@ -13,6 +13,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [分析の手引き 2: モデルと推定周辺平均](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html): 調整した平均、対比とその調整、ロジスティックモデルの応答の尺度、混合モデルを示します。
 - [分析の手引き 3: 順序のある応答](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/03-ordinal-responses.html): 比例オッズモデル、その仮定、カテゴリの確率、審査員の変量効果を示します。
 - [分析の手引き 4: 生存時間解析の続き](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/04-survival.html): リスク表、ハザード比、時間で変わる効果、クラスタのある生存データ (frailty、coxme)、tmerge を示します。
+- [分析の手引き 5: メタ分析](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/05-meta-analysis.html): 効果量、Mantel-Haenszel と Peto、二項-正規モデル、moderators、多層と多変量のモデル、出版バイアスを示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
 - [R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) と [精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html)。
@@ -340,6 +341,28 @@ netsplit(n); netleague(n, { digits: 2 });                // 直接と間接の�
 `metagen` とその仲間は meta の既定に従います (REML、tau2 の Q-profile 区間、Higgins と Thompson の区間付きの H と
 I2)。推定値は TE と seTE の尺度によらず正確です。`netmeta` は多群の研究を含む Rücker (2012) の頻度論のグラフ理論の
 模型です。連結でない網は受け付けません (`netconnection` を参照)。
+
+## メタ分析の続き (metafor の rma.mh・rma.peto・rma.glmm・rma.mv。1.27.0)
+
+```ts
+import { rmaMh, rmaPeto, rmaGlmm, rmaMv, vcalc, robustRma, confintRmaMv, profileRmaMv, predictRmaMv, ranktest }
+  from "@numero-uno-jpn/rstats/tests";
+import { emmeans, emmprep, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
+import { labbePlotData, baujatPlotData, forestPlotData } from "@numero-uno-jpn/rstats/plot";
+
+rmaMh({ measure: "OR", ai, bi, ci, di });                    // Mantel-Haenszel (RR・RD・IRR・IRD も)、CMH と Tarone
+rmaPeto({ ai, bi, ci, di });                                 // Peto のオッズ比
+rmaGlmm({ measure: "OR", ai, bi, ci, di, model: "CM.EL" });  // UM.FS (既定)・UM.RS・CM.AL・CM.EL。IRR・PLO・IRLN
+const V = vcalc(vi, { cluster: study, obs: outcome, rho: 0.5 }).V;
+const f = rmaMv(yi, V, { mods: "~ outcome - 1", random: "~ outcome | study", struct: "UN", data });
+rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // 多層
+confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
+ranktest(yi, { vi });
+emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+```
+
+`rmaMv` と `rmaGlmm` は最適点まで最大化します (R はその手前で止まる)。`rmaMv` の変量効果は `~ 1 | id` の項 (入れ子も) と、
+CS・HCS・UN・ID・DIAG・AR・HAR の構造をもつ最大 2 つの `~ inner | outer` の項で、ML か REML、どの成分も固定できます。
 
 ## 順序のあるモデル
 

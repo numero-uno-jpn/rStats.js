@@ -29,6 +29,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `emmeans::confint.emmGrid()` | `emmConfint` | 推定周辺平均・対比の信頼区間 |
 | `emmeans::contrast()` | `contrast` | 推定周辺平均の対比 (対比較・対照との比較・多項式など) |
 | `emmeans::emmeans()` | `emmeans` | 推定周辺平均 (最小二乗平均) |
+| `metafor::emmprep()` | `emmprep` | metafor の当てはめ (式の moderators) を推定周辺平均に渡すための準備 |
 | `emmeans::emtrends()` | `emtrends` | 数値の変数に対する傾きの推定周辺平均 |
 | `emmeans::joint_tests()` | `jointTests` | モデルの各項の同時検定 (推定周辺平均の対比による) |
 | `emmeans::pairs.emmGrid()` | `pairs` | 推定周辺平均の対比較 |
@@ -67,6 +68,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `emmeans::emmip()` | `emmipData` | 交互作用プロットの描画用データ |
 | `emmeans::plot.emmGrid()` | `emmPlotData` | 推定周辺平均と信頼区間の描画用データ |
 | (R にない) | `acfPlotData` | 自己相関の図の描画用データ |
+| (R にない) | `baujatPlotData` | Baujat の図の描画用のデータ: 各研究の Q への寄与と統合推定値への影響 |
 | (R にない) | `biplotData` | 主成分のバイプロットの描画用データ |
 | (R にない) | `boxplotData` | 箱ひげ図の描画用データ |
 | (R にない) | `coefPlotData` | 係数と信頼区間の図の描画用データ |
@@ -79,6 +81,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `forestPlotData` | メタ分析の forest plot の描画用データ |
 | (R にない) | `funnelPlotData` | funnel plot の描画用データ (疑似信頼域・等高線) |
 | (R にない) | `histPlotData` | ヒストグラムの描画用データ |
+| (R にない) | `labbePlotData` | L'Abbé の図の描画用のデータ: 2 群の群ごとの値と点の大きさ、統合効果の線 |
 | (R にない) | `lmDiagnosticsData` | 線形モデルの診断図 4 枚の描画用データ |
 | (R にない) | `netgraphData` | ネットワーク・メタアナリシスの網目図の描画用データ |
 | (R にない) | `ordinalProbData` | 順序のあるモデルのカテゴリの確率を 1 つの変数 (共変量または因子) に沿って並べた描画用のデータ。ほかの変数は `at` の値に固定し、clm では信頼帯つき |
@@ -425,6 +428,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `effectsize::cohens_d()` | `cohensD` | Cohen の d: 2 標本、対応のある標本、または 1 標本と `mu` の平均の差を標準化した値と、非心 t 分布による信頼区間 |
 | `timeROC::compare()` | `timeROCCompare` | 同じ対象で測った 2 つのマーカーの時間依存 AUC の比較 (時点ごとの p 値と多重性を調整した p 値) |
 | `timeROC::confint.ipcwsurvivalROC()` | `timeROCConfint` | 時間依存 AUC の点ごとの信頼区間と時点にわたる同時信頼帯 (乗数ブートストラップ) |
+| `metafor::confint.rma.mv()` | `confintRmaMv` | 多層・多変量のメタ分析の分散・相関の成分のプロファイル尤度の信頼区間 |
 | `metafor::confint.rma()` | `confintRma` | 異質性の信頼区間 |
 | `confint()` | `confint` | `lm` で当てはめた線形モデルの係数の信頼区間 |
 | `confint()` | `glmConfint` | `glm` で当てはめた一般化線形モデルの係数のプロファイル尤度信頼区間 |
@@ -539,9 +543,11 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `exact2x2::powerPaired2x2()` | `powerPaired2x2` | 対応のある 2 値データの McNemar 検定の正確な検出力 |
 | `cmprsk::predict.crr()` | `predictCrr` | Fine-Gray の当てはめからの累積発生関数の予測 |
 | `metafor::predict.rma()` | `predictRma` | モデレーターの値での平均の効果とその予測区間 |
+| `metafor::predict.rma()` | `predictRmaMv` | 多層・多変量のメタ分析の予測値と信頼区間・予測区間 |
 | `predict.survreg()` | `survregPredict` | パラメトリック生存時間回帰モデルの予測値と標準誤差 |
 | `predict()` | `glmPredict` | `glm` で当てはめた一般化線形モデルの予測値とその標準誤差 |
 | `predict()` | `predict` | `lm` で当てはめた線形モデルの、説明変数の新しい値での予測値 (標準誤差と、必要に応じて区間つき) |
+| `metafor::profile.rma.mv()` | `profileRmaMv` | 多層・多変量のメタ分析の分散・相関の成分 1 つについての (制限付き) 対数尤度のプロファイル |
 | `prop.test()` | `propTest` | 比率が等しいこと、または与えた値であることの検定 |
 | `prop.trend.test()` | `propTrendTest` | 比率の傾向についてのカイ二乗検定 |
 | `pwr::pwr.2p.test()` | `pwr2pTest` | 標本サイズが等しい 2 つの比率の検定の検出力、または与えた検出力に対する効果量、標本サイズ、有意水準のいずれか |
@@ -556,11 +562,17 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pwr::pwr.t2n.test()` | `pwrT2nTest` | 標本サイズが異なる 2 標本 t 検定の検出力、または与えた検出力に対する標本サイズの一方、効果量、有意水準のいずれか |
 | `outliers::qgrubbs()` | `qgrubbs` | Grubbs の検定統計量の分位点 (type 10) |
 | `quade.test()` | `quadeTest` | 反復のない完全ブロック計画に対する Quade 検定 |
+| `metafor::ranktest()` | `ranktest` | ファンネルプロットの非対称の順位相関検定 (Begg と Mazumdar) |
 | `metafor::regtest()` | `regtest` | 回帰モデルによるファンネルプロットの非対称性の検定 |
 | `residuals.survreg()` | `survregResiduals` | パラメトリック生存時間回帰モデルの残差 (応答、deviance、working、dfbeta、影響度など) |
 | `residuals()` | `glmResiduals` | `glm` で当てはめた一般化線形モデルの残差 (1 行に 1 つ) |
+| `metafor::rma.glmm()` | `rmaGlmm` | 一般化線形混合モデルによるメタ分析: 研究の固定効果・変量効果 (UM.FS・UM.RS) と条件付きモデル (CM.EL は非心超幾何の厳密な尤度、CM.AL はその二項近似)、率比・ロジット割合・対数率 |
+| `metafor::rma.mh()` | `rmaMh` | Mantel-Haenszel 法による等効果のメタ分析: 2x2 表のオッズ比・リスク比・リスク差と、人時データの率比・率差、CMH 検定と Tarone の異質性の検定 |
+| `metafor::rma.mv()` | `rmaMv` | 多層・多変量のメタ分析: ~ 1 \| id の項 (入れ子も) と CS・HCS・UN・ID・DIAG・AR・HAR の構造の ~ inner \| outer の項、標本誤差の共分散行列 V、ML と REML、成分の固定 |
+| `metafor::rma.peto()` | `rmaPeto` | Peto 法によるオッズ比の等効果のメタ分析 (観測と期待の差の和と超幾何分布の分散) |
 | `metafor::rma.uni()` | `rma` | 固定効果・ランダム効果のメタアナリシス (メタ回帰を含む) |
 | `survRM2::rmst2()` | `rmst2` | 制限平均生存時間 (RMST) と制限平均損失時間 (RMTL)、その群間の差と比 |
+| `metafor::robust()` | `robustRma` | メタ分析の係数のクラスタロバストな検定と信頼区間 (サンドイッチ推定量、CR1・CR0) |
 | `pROC::roc.test()` | `rocTest` | 2 つの ROC 曲線の下の面積の差の検定 (DeLong の方法またはブートストラップ) |
 | `pROC::roc()` | `roc` | 2 値の応答に対する数値の予測変数の ROC 曲線 |
 | `rstandard()` | `glmRstandard` | `glm` の当てはめの標準化 Pearson 残差 (既定) または標準化逸脱度残差 (事前重みが 0 でない行について) |
@@ -595,6 +607,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `TukeyHSD()` | `TukeyHSD` | 一元配置分散分析の群平均の間の Tukey の HSD (honest significant differences) |
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | 平均の Tukey の全対比較検定 |
 | `var.test()` | `varTest` | 2 つの正規標本の分散が与えた比であることの F 検定 |
+| `metafor::vcalc()` | `vcalc` | 従属する推定値の標本誤差の分散共分散行列: クラスタと部分群、観測と構成概念の種類の相関、時点の自己相関、共有する条件 |
 | `sandwich::vcovCL()` | `vcovCL` | `lm` または `glm` の当てはめの係数のクラスター頑健な共分散行列 |
 | `sandwich::vcovHC()` | `vcovHC` | `lm` または `glm` の当てはめの係数の不均一分散に頑健な共分散行列 |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon の符号付き順位検定と順位和検定 |

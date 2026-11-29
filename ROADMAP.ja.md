@@ -28,8 +28,8 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.26.0 (2026-11-29)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
-計画の最初の 5 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析の続き) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
+1.27.0 (2026-11-29)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
+計画の最初の 6 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析の続き、1.27.0 のメタ分析の続き) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
 rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)、R との既知の違いは
 [docs/ja/differences-from-r.md](docs/ja/differences-from-r.md) にあります。
 
@@ -51,12 +51,12 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 | 回帰 | MASS の `polr`・`rlm`・`stepAIC`・`nls` と自己開始モデル、quantreg の `rq`、geepack の `geeglm`、glmnet、nnet の `multinom` (1.14.0)、AER の `tobit`、`betareg`、`loglin`・`loglm` (1.17.0)、BradleyTerry2 の `BTm` と qvcalc (1.18.0)、ordinal の `clm` (名義効果と尺度効果、`nominal_test`・`scale_test`) (1.25.0) (`/regression`) |
 | 生存時間解析 | `survdiff`、`survfit` (重みつき・ロバスト・計数過程のデータも)、`coxph` (strata、cluster、ロバスト分散)、`coxZph`、`survreg`、`clogit` (1.12.0)、cmprsk の `cuminc`・`crr`、survRM2 の `rmst2`。時間依存 ROC (timeROC、survivalROC。1.19.0)。frailty 項 (gamma と gaussian)、`tt()` 項、層との交互作用、`survSplit`、`tmerge` (1.26.0) |
 | 診断の精度と一致 | pROC (`roc`、`auc`、`ci.auc`、`roc.test`、`coords`)、epiR の `epi.tests`、Bland-Altman、mcr の Deming と Passing-Bablok の回帰。irr の κ と ICC、psych の ICC・α・ω、`polychor`、`polyserial`、`factanal` |
-| メタ分析 | metafor の `escalc`、`rma` (11 の推定量、メタ回帰)、`confintRma`、`predictRma`、`regtest`。meta の `metagen` から `trimfill` まで。netmeta (1.20.0) |
+| メタ分析 | metafor の `escalc`、`rma` (11 の推定量、メタ回帰)、`confintRma`、`predictRma`、`regtest`。meta の `metagen` から `trimfill` まで。netmeta (1.20.0)。metafor の `rma.mh`、`rma.peto`、`rma.glmm`、`rma.mv` (profile・confint・predict・robust・vcalc とともに)、`ranktest`、`emmprep` (1.27.0) |
 | 媒介と調整 | mediation の `mediate`、interactions の単純傾斜と Johnson-Neyman、Sobel、モンテカルロ、調整媒介 (1.16.0) |
 | 因果推論 | Matching の `Match`、cobalt のバランス表、tableone の SMD (1.12.0)。WeightIt の `weightit` と切り詰め・要約 (1.13.0) (`/causal`) |
 | 多変量解析 | `manova`、`lda`、`cancor`、`dist`、`hclust`、`kmeans`、`cmdscale`、ca の `ca` と `mjca`、`sammon`、`isoMDS` (`/multivariate`) |
 | 時系列 | `acf`、`pacf`、`ccf`、`arima`、`ar`、`HoltWinters`、`stl`、`decompose`。forecast の `Arima`・`auto.arima`・`ets` と補助関数。tseries の検定 (1.20.0、`/timeseries`) |
-| 描画用のデータ | R の図が描く値を、どの描画ライブラリにも渡せる行として: 生存曲線と ROC 曲線、フォレスト・ファンネル・ネットワークの図、Q-Q プロット、密度、箱ひげ図、plot.lm の診断、予測、樹形図、バイプロット (1.21.0)、emmip と周辺平均 (1.23.0)、順序のあるモデルの確率 (1.25.0)、生存表と Cox のフォレストの図 (1.26.0) (`/plot`) |
+| 描画用のデータ | R の図が描く値を、どの描画ライブラリにも渡せる行として: 生存曲線と ROC 曲線、フォレスト・ファンネル・ネットワークの図、Q-Q プロット、密度、箱ひげ図、plot.lm の診断、予測、樹形図、バイプロット (1.21.0)、emmip と周辺平均 (1.23.0)、順序のあるモデルの確率 (1.25.0)、生存表と Cox のフォレストの図 (1.26.0)、L'Abbé と Baujat の図と metafor のほかの当てはめのフォレストの図 (1.27.0) (`/plot`) |
 | 線形代数と数値計算 | R の行列の関数 (R のピボットつきの `qr`、`chol`、`solve`、`svd`、`eigen`、`lu`、`prcomp`、`ginv`、`schur`、`expm`)。`integrate`、`optimize`、`optim` (6 つの方法、R と同じ反復)、`uniroot`、スプライン、`ode`、numDeriv |
 | jStat | jStat のすべての関数に置き換えがあります ([docs/ja/migrating-from-jstat.md](docs/ja/migrating-from-jstat.md)) |
 
@@ -64,11 +64,9 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 
 2026-11-29 の計画を、この順に進めます。各版で **分析の手引き** に 1 章を足します (英語と日本語: 医学・心理学の研究でよく
 使う解析を R と rStats.js を並べて示し、例はテストが実行する。1.22.0 で第 1 章「群の比較」、1.23.0 で第 2 章「モデルと推定周辺
-平均」、1.24.0 でその第 5 節「同等性と入れ子の因子」、1.25.0 で第 3 章「順序のある応答」、1.26.0 で第 4 章「生存時間解析の続き」)。角括弧は各項目の照合先の R の関数またはパッケージです。
+平均」、1.24.0 でその第 5 節「同等性と入れ子の因子」、1.25.0 で第 3 章「順序のある応答」、1.26.0 で第 4 章「生存時間解析の続き」、1.27.0 で第 5 章「メタ分析」)。角括弧は各項目の照合先の R の関数またはパッケージです。
 
-1. **メタ分析の残り** [metafor] (1.27.0): `rma.mh`、`rma.peto`、`rma.glmm` と多層の `rma.mv`。meta の異質性の区間の水準を
-   R と照合する。
-2. **検定の残り** (1.28.0): PMCMRplus の Conover・Nemenyi・Williams の検定、Kendall の W、Scheffé の方法、pROC の残り
+1. **検定の残り** (1.28.0): PMCMRplus の Conover・Nemenyi・Williams の検定、Kendall の W、Scheffé の方法、pROC の残り
    (部分 AUC の区間など)。Bland-Altman プロットと管理図の描画用のデータ。
 
 ## 決めて含めていないもの
@@ -81,8 +79,8 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
   `nesting`・`exclude`/`include` は 1.24.0 で足した)。
 - **混合モデル**: ブートストラップの区間、`nAGQ > 1` の当てはめと分散パラメータのプロファイル、`simulate` の `newparams` と
   `allow.new.levels`、逆ガウス分布の乱数。
-- **メタ分析** (metafor、1.5.0): `ranktest`、推定量 `PMM`・`GENQ`・`GENQM` (`rma.mh`・`rma.peto`・`rma.glmm`・`rma.mv` は
-  次の予定の 1)。
+- **メタ分析** (metafor、1.5.0・1.27.0): 推定量 `PMM`・`GENQ`・`GENQM`。rma.mv の既知の相関行列 `R`、空間・CAR・GEN の構造と
+  `sparse`。robust の clubSandwich (CR2)。vcalc の `time2` と `rvars`。rma.glmm の RR・RD・PLN・PR。
 - **サンプルサイズ**: epiR のほかの族、McNemar の検定のサンプルサイズの探索、powerSurvEpi のパイロットデータ・交互作用・
   層別の形、`ph2single`、群逐次デザイン。
 - **生存時間解析**: `survfit` の `scale`、`crr` の `cengroup`、`coxph` のスコア残差と dfbeta 残差。

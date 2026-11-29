@@ -29,6 +29,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `emmeans::confint.emmGrid()` | `emmConfint` | The intervals of a grid. |
 | `emmeans::contrast()` | `contrast` | Contrasts of estimated marginal means, as R's `contrast(emm, method)`: "pairwise", "revpairwise", "trt.vs.ctrl", "consec", "poly", "eff", "del.eff", "mean_chg", "identity", or named coefficient vectors. |
 | `emmeans::emmeans()` | `emmeans` | Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs`, as R's `emmeans(fit, specs, by = by, weights = weights)`. |
+| `metafor::emmprep()` | `emmprep` | Prepares an `rma`, `rmaMv` or `rmaGlmm` fit with a formula of moderators for `emmeans`. |
 | `emmeans::emtrends()` | `emtrends` | Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable, by difference quotients of the reference-grid predictions, averaged as `emmeans`, as R's `emtrends(fit, specs, var)`. |
 | `emmeans::joint_tests()` | `jointTests` | Joint tests of the terms of a model: for each term, the joint test of its contrasts among the estimated marginal means of the reference grid, as R's `joint_tests(fit)`. |
 | `emmeans::pairs.emmGrid()` | `pairs` | Pairwise comparisons of estimated marginal means. |
@@ -67,6 +68,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `emmeans::emmip()` | `emmipData` | Plot data for an interaction plot of estimated marginal means, as R's `emmip(fit, trace ~ x \| by, plotit = FALSE)`: one row per combination with `yvar`, `SE`, `df`, the variables' values, `tvar` and `xvar`, and with `CIs: true` the limits `LCL` and `UCL`. |
 | `emmeans::plot.emmGrid()` | `emmPlotData` | Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one row per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac`. |
 | (not in R) | `acfPlotData` | Plot data for an autocorrelation plot from `acf`: the bars and the band +- qnorm((1 + ci) / 2) / sqrt(n.used) of R's `plot.acf`. |
+| (not in R) | `baujatPlotData` | Plot data for a Baujat plot of an `rmaMh`, `rmaPeto` or `rma` fit: each study's contribution to Q,^2 / v_i, against its influence on the pooled estimate,^2 / var(estimate without it). |
 | (not in R) | `biplotData` | Plot data for a biplot of principal components, as R's `biplot.prcomp`: the observations' scores and the variables' loadings, with lambda the components' singular values sdev * sqrt(n). |
 | (not in R) | `boxplotData` | Plot data for box plots of one or more groups, from `boxplotStats` (as R's `boxplot()`): a sample, or an object of named samples. |
 | (not in R) | `coefPlotData` | Plot data for a coefficient plot of a linear model: each coefficient with its confidence interval. |
@@ -79,6 +81,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `forestPlotData` | Plot data for a forest plot of a meta-analysis from `metagen` or of an intercept-only `rma` fit: one row per study (from the top. |
 | (not in R) | `funnelPlotData` | Plot data for a funnel plot from a `MetaResult` or an `rma` fit: the studies' estimates against their standard errors, the reference line and the pseudo confidence region reference +- z se for se from 0 to the largest standard error. |
 | (not in R) | `histPlotData` | Plot data for a histogram: the bars of `hist`. |
+| (not in R) | `labbePlotData` | Plot data for a L'Abbé plot of an `rmaMh` or `rmaPeto` fit: the arm-level outcomes of the two groups against each other, with the cells corrected as for the fit's study estimates, group 2 on the x axis. |
 | (not in R) | `lmDiagnosticsData` | Plot data for the four default diagnostic plots of a linear model (`lm`), as R's `plot.lm` (`which = c(1, 2, 3, 5)`), for the rows of non-zero weight. |
 | (not in R) | `netgraphData` | Plot data for the network graph of a network meta-analysis from `netmeta`: the treatments on a circle and one edge per pair of treatments compared directly, with the number of studies that compare them. |
 | (not in R) | `ordinalProbData` | Plot data for the probabilities of an ordinal model's categories along one variable: a covariate or a factor, the other variables held at `at`. clm fits get confidence bands; clmm fits the population probabilities and polr fits the probabilities, without bands. |
@@ -425,6 +428,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `effectsize::cohens_d()` | `cohensD` | Cohen's d: the standardized difference of means of two samples, of paired samples, or of one sample against `mu`, with a confidence interval from the noncentral t distribution. |
 | `timeROC::compare()` | `timeROCCompare` | Compares the time-dependent AUCs of two markers measured on the same subjects at each time, by the z statistic of the difference with the standard error from the difference of the iid representations; with `adjusted`, also the p-values adjusted for the several times, P(max_t \|Z_t\| >= \|z_t\|) for Z normal with the correlation of the statistics. |
 | `timeROC::confint.ipcwsurvivalROC()` | `timeROCConfint` | Pointwise confidence intervals of the time-dependent AUC and a simultaneous confidence band over the times, from the iid representation: the band's multiplier is the `level` quantile of the maximum over the times of the standardized multiplier-bootstrap process. |
+| `metafor::confint.rma.mv()` | `confintRmaMv` | Profile-likelihood confidence intervals of the variance and correlation components of an `rmaMv` fit: the values where the profiled log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the parameter space. |
 | `metafor::confint.rma()` | `confintRma` | Computes heterogeneity confidence intervals. |
 | `confint()` | `confint` | Confidence intervals for the coefficients of a linear model, for an `lm` fit. |
 | `confint()` | `glmConfint` | Profile likelihood confidence intervals for the coefficients of a generalized linear model, for a `glm` fit. |
@@ -539,9 +543,11 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `exact2x2::powerPaired2x2()` | `powerPaired2x2` | Exact power of McNemar's test for paired binary outcomes. |
 | `cmprsk::predict.crr()` | `predictCrr` | Predict cumulative incidence from a Fine-Gray fit. |
 | `metafor::predict.rma()` | `predictRma` | Predicts the mean effect and its prediction interval at moderator values. |
+| `metafor::predict.rma()` | `predictRmaMv` | Predicted values of an `rmaMv` fit with confidence and prediction intervals. |
 | `predict.survreg()` | `survregPredict` | Predictions from a parametric survival regression fit. |
 | `predict()` | `glmPredict` | Predictions of a generalized linear model with their standard errors, for a `glm` fit. |
 | `predict()` | `predict` | Predictions of a linear model at new values of the predictors, with standard errors and optionally intervals, for an `lm` fit. |
+| `metafor::profile.rma.mv()` | `profileRmaMv` | The profile of the log-likelihood of an `rmaMv` fit over one variance or correlation component. |
 | `prop.test()` | `propTest` | Test of equal or given proportions. |
 | `prop.trend.test()` | `propTrendTest` | Chi-squared test for trend in proportions. |
 | `pwr::pwr.2p.test()` | `pwr2pTest` | Power of the test of two proportions with equal sample sizes, or the effect size, sample size or significance level for a given power. |
@@ -556,11 +562,17 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pwr::pwr.t2n.test()` | `pwrT2nTest` | Power of a two-sample t test with unequal sample sizes, or a sample size, the effect size or the significance level for a given power. |
 | `outliers::qgrubbs()` | `qgrubbs` | Quantile of the type-10 Grubbs statistic. |
 | `quade.test()` | `quadeTest` | Quade test for an unreplicated complete block design. |
+| `metafor::ranktest()` | `ranktest` | The rank correlation test of funnel plot asymmetry of Begg and Mazumdar. |
 | `metafor::regtest()` | `regtest` | Tests for funnel-plot asymmetry using a regression model. |
 | `residuals.survreg()` | `survregResiduals` | Residuals from a parametric survival regression fit. |
 | `residuals()` | `glmResiduals` | Residuals of a generalized linear model, one per row, for a `glm` fit. |
+| `metafor::rma.glmm()` | `rmaGlmm` | Meta-analysis by generalized linear mixed models: the binomial-normal and Poisson-normal models for 2x2 tables, event counts and proportions, with fixed or random study effects or conditional on the margins. |
+| `metafor::rma.mh()` | `rmaMh` | Equal-effects meta-analysis by the Mantel-Haenszel method, for odds ratios, risk ratios and risk differences from 2x2 tables, and for incidence rate ratios and differences from event counts and person-times. |
+| `metafor::rma.mv()` | `rmaMv` | Multilevel and multivariate meta-analysis. |
+| `metafor::rma.peto()` | `rmaPeto` | Equal-effects meta-analysis of odds ratios by Peto's method. |
 | `metafor::rma.uni()` | `rma` | Fits an equal-effects or random-effects meta-analysis, including meta-regression. |
 | `survRM2::rmst2()` | `rmst2` | Restricted mean survival time, restricted mean time lost, and their between-arm contrasts. |
+| `metafor::robust()` | `robustRma` | Cluster-robust tests and confidence intervals of the coefficients of an `rma` or `rmaMv` fit. |
 | `pROC::roc.test()` | `rocTest` | Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap. |
 | `pROC::roc()` | `roc` | The ROC curve of a numeric predictor of a binary response. |
 | `rstandard()` | `glmRstandard` | Standardized Pearson or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit. |
@@ -595,6 +607,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `TukeyHSD()` | `TukeyHSD` | Tukey's honest significant differences between the group means of a one-way ANOVA. |
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | Tukey's all-pairs test of means. |
 | `var.test()` | `varTest` | F test that the variances of two normal samples have a given ratio. |
+| `metafor::vcalc()` | `vcalc` | The variance-covariance matrix of the sampling errors of dependent estimates from their variances and the structure of the dependence: clusters and subgroups, observations and types of constructs, time points, and contrasts sharing a condition. |
 | `sandwich::vcovCL()` | `vcovCL` | Clustered covariance matrix of the coefficients of an `lm` or `glm` fit. |
 | `sandwich::vcovHC()` | `vcovHC` | Heteroskedasticity-consistent covariance matrix of the coefficients of an `lm` or `glm` fit. |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon signed rank and rank sum tests. |
