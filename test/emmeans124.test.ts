@@ -255,3 +255,179 @@ describe("nesting (log124 2)", () => {
     expectTable(emmSummary(pairs(emmeans(mf, "drug"))), o.lmer_drug_pairs, 1e-6, { pTol: 3e-7, messages: true });
   });
 });
+
+describe("nesting, follow-up (log124 2b)", () => {
+  const o = fx.nest2;
+  const fit = lm("resp ~ route + drug", cows);
+  it("the weights of the overall mean and of the nested means (staged)", () => {
+    for (const w of ["equal", "proportional", "outer", "cells", "flat"] as const) {
+      expectTable(emmSummary(emmeans(fit, "~ 1", { weights: w })), o[`overall_${w}`], 1e-12, { messages: true });
+      expectTable(emmSummary(emmeans(fit, "drug", { weights: w })), o[`drug_${w}`], 1e-12, { messages: true });
+    }
+    expect(o.route_vec.error).toBeDefined();
+    expect(() => emmeans(fit, "route", { weights: [1, 2, 3, 4, 5] })).toThrow(/vector of weights/);
+  });
+  const cows2 = { ...cows };
+  it("families of by groups of different sizes (the larger first)", () => {
+    // (route's levels oral first: rStats.js orders a factor's levels by code points unless given, so relabel)
+    const c2d = { ...cows2, route: cows.route.map((r) => (r === "oral" ? "a_oral" : "b_injection")) };
+    const c2 = lm("resp ~ route + drug", c2d);
+    const rel = (ref: any): any => ({ value: { ...ref.value, table: ref.value.table.map((r: any) => ({ ...r, route: r.route === "oral" ? "a_oral" : "b_injection" })) } });
+    const pw = pairs(emmeans(c2, "drug", { by: "route" }));
+    expectTable(emmSummary(pw), rel(o.fam_larger_first), 1e-10, { pTol: 3e-8, messages: true, columns: true });
+    expectTable(emmSummary(pw, { adjust: "scheffe" }), rel(o.fam_scheffe), 1e-10, { pTol: 1e-12, messages: true });
+    expectTable(emmSummary(pw, { adjust: "mvt" }), rel(o.fam_mvt), 1e-10, { pTol: 3e-3, messages: true });
+    expectTable(emmSummary(emmeans(c2, "drug", { by: "route" })), rel(o.fam_emm_by), 1e-12, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(c2, "drug", { by: "route" }), { infer: [true, true], adjust: "bonferroni" }), rel(o.fam_emm_by_bonf), 1e-12, { pTol: 1e-14, messages: true });
+    expectTable(emmSummary(contrast(emmeans(c2, "drug", { by: "route" }), "trt.vs.ctrl")), rel(o.fam_consec), 1e-12, { pTol: 2e-3, messages: true });
+  });
+  it("joint tests with nesting", () => {
+    const j = jointTests(fit);
+    const r = o.cows_joint.value.table;
+    expect(j.data["model term"]).toEqual(r.map((x: any) => x["model term"]));
+    expect(j.data.df1).toEqual(r.map((x: any) => x.df1));
+    (j.data["F.ratio"] as number[]).forEach((f, i) => expect(Math.abs(f - r[i]["F.ratio"])).toBeLessThan(6e-4)); // (R rounds F)
+    (j.data["p.value"] as number[]).forEach((p, i) => expect(Math.abs(p - r[i]["p.value"]) / r[i]["p.value"]).toBeLessThan(1e-4));
+    expect(() => jointTests(fit, { by: "route" })).toThrow(/by/);
+    const d4 = {
+      A: [...Array(12).fill("a1"), ...Array(12).fill("a2")] as string[],
+      B: [0, 1].flatMap(() => ["b1", "b2", "b3"].flatMap((b) => Array(4).fill(b))) as string[],
+      C: Array.from({ length: 24 }, (_, i) => (i % 2 === 0 ? "c1" : "c2")),
+      y: [5.1, 6.3, 6.9, 7.4, 6.2, 7.0, 8.8, 7.3, 6.1, 8.7, 8.9, 8.0, 9.5, 11.2, 8.6, 10.4, 9.1, 10.9, 7.7, 8.1, 9.9, 8.4, 7.2, 10.1],
+    };
+    const f = lm("y ~ A * B + A:B:C", d4);
+    expect(refGrid(f).nesting).toEqual({ C: ["A", "B"] });
+    const j2 = jointTests(f);
+    const r2 = o.t_AB_ABC_joint.value.table;
+    expect(j2.data["model term"]).toEqual(r2.map((x: any) => x["model term"]));
+    expect(j2.data.df1).toEqual(r2.map((x: any) => x.df1));
+    (j2.data["F.ratio"] as number[]).forEach((v, i) => expect(Math.abs(v - r2[i]["F.ratio"])).toBeLessThan(6e-4));
+    expectTable(emmSummary(emmeans(f, "C")), o.t_AB_ABC_C, 1e-12, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(f, "A")), o.t_AB_ABC_A, 1e-12, { messages: true });
+    expect(refGrid(lm("y ~ A:B", d4)).nesting).toBeUndefined();
+    expect(refGrid(lm("y ~ A * B + A:C", d4)).nesting).toEqual({ C: ["A"] });
+    expect(refGrid(lm("y ~ A * B + A:C", d4)).messages![0]).toBe(o.t_AB_AC.messages.trim());
+  });
+  it("emmeans of grids keeps the nesting; test(joint) per nest", () => {
+    expectTable(emmSummary(emmeans(refGrid(fit), "route")), o.cows_rg_emm, 1e-12, { messages: true });
+    expectTable(emmSummary(emmeans(emmeans(fit, "drug"), "route")), o.cows_rg_emm2, 1e-12, { messages: true });
+    const t = emmTest(pairs(emmeans(fit, "drug", { by: "route" })), { joint: true });
+    const r = o.cows_test_joint.value;
+    expect(t.data.df1).toEqual(r.map((x: any) => x.df1));
+    (t.data["F.ratio"] as number[]).forEach((f, i) => expect(Math.abs(f - r[i]["F.ratio"])).toBeLessThan(6e-4));
+  });
+  const yv = [5.1, 6.3, 6.9, 7.4, 6.2, 7.0, 8.8, 7.3, 6.1, 8.7, 8.9, 8.0, 9.5, 11.2, 8.6, 10.4, 9.1, 10.9, 7.7, 8.1, 9.9, 8.4, 7.2, 10.1];
+  const g = [...Array(12).fill("g1"), ...Array(12).fill("g2")] as string[];
+  it("detection probes from the data", () => {
+    const P = [...["p1", "p2", "p4"].flatMap((v) => Array(4).fill(v)), ...["p3", "p4"].flatMap((v) => Array(6).fill(v))] as string[];
+    expect(refGrid(lm("y ~ g + P", { g, P, y: yv })).nesting).toBeUndefined();
+    expectTable(emmSummary(refGrid(lm("y ~ g + P", { g, P, y: yv }))), o.partial, 1e-12);
+    const Q = g.map((v) => (v === "g1" ? "q1" : "q2"));
+    const rq = refGrid(lm("y ~ g + Q + P", { g, Q, P, y: yv }));
+    expect(rq.nesting).toEqual({ g: ["Q"] });
+    expect(rq.messages![0]).toBe(o.relabel.messages.trim());
+    expectTable(emmSummary(rq), o.relabel, 1e-12);
+    const K = Array.from({ length: 24 }, (_, i) => ["k1", "k2", "k3"][i % 3]!);
+    expect(refGrid(lm("y ~ g + K", { g, K, y: yv })).nesting).toBeUndefined();
+  });
+  it("a covariate, emtrends", () => {
+    const P5 = [...["p1", "p2", "p3"].flatMap((v) => Array(4).fill(v)), ...["p4", "p5"].flatMap((v) => Array(6).fill(v))] as string[];
+    const x = [1.2, 0.4, 2.2, 1.9, 0.8, 1.5, 2.7, 1.1, 0.3, 2.0, 1.6, 0.9, 1.4, 2.5, 0.7, 1.8, 1.0, 2.3, 0.5, 1.7, 2.1, 1.3, 0.6, 2.4];
+    const d5 = { g, P: P5, x, y: yv };
+    expectTable(emmSummary(refGrid(lm("y ~ g + P + x", d5))), o.cov_rg, 1e-12);
+    expectTable(emmSummary(emmeans(lm("y ~ g + P + x", d5), "g")), o.cov_g, 1e-12, { messages: true });
+    const f5b = lm("y ~ g + P + g:x", d5);
+    expectTable(emmSummary(emtrends(f5b, "g", { var: "x" })), o.trend_g, 1e-7, { messages: true, columns: true });
+    expectTable(emmSummary(emtrends(f5b, "P", { var: "x" })), o.trend_P, 1e-7, { messages: true, columns: true });
+  });
+  it("nesting given for a crossed fit; errors", () => {
+    const d4 = {
+      A: [...Array(12).fill("a1"), ...Array(12).fill("a2")] as string[],
+      B: [0, 1].flatMap(() => ["b1", "b2", "b3"].flatMap((b) => Array(4).fill(b))) as string[],
+      C: Array.from({ length: 24 }, (_, i) => (i % 2 === 0 ? "c1" : "c2")),
+      y: yv,
+    };
+    const f6 = lm("y ~ A + B + C", d4);
+    expectTable(emmSummary(emmeans(f6, "B", { nesting: "B %in% A" })), o.given_crossed, 1e-12, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(f6, "A", { nesting: "B %in% A" })), o.given_crossed_A, 1e-12, { messages: true });
+    expectTable(emmSummary(emmeans(f6, "C", { nesting: { C: ["A", "B"] } })), o.given_list2, 1e-12, { messages: true, columns: true });
+    expect(o.given_bad.error).toMatch(/Nonexistent/);
+    expect(() => emmeans(f6, "B", { nesting: "B %in% Z" })).toThrow(/nonexistent/);
+    expect(() => emmeans(f6, "B", { nesting: "B in A" })).toThrow(/%in%/);
+    expect(() => emmeans(f6, "B", { nesting: "B %in% B" })).toThrow(/itself/);
+  });
+});
+
+describe("exclude and include (log124 3)", () => {
+  const o = fx.excl;
+  // (dunnettx: rStats.js's is the exact Dunnett distribution, R's an approximation up to 4 % off, Choice 5)
+  const DX = 1e-2;
+  const G5 = ["g1", "g2", "g3", "g4", "g5"].flatMap((g, i) => Array([4, 5, 3, 6, 4][i]!).fill(g)) as string[];
+  const H5 = Array.from({ length: 22 }, (_, i) => (i % 2 === 0 ? "h1" : "h2"));
+  const y5 = [5.1, 6.3, 6.9, 7.4, 6.2, 7.0, 8.8, 7.3, 6.1, 8.7, 8.9, 8.0, 9.5, 11.2, 8.6, 10.4, 9.1, 10.9, 7.7, 8.1, 9.9, 8.4];
+  const fit = lm("y ~ G * H", { G: G5, H: H5, y: y5 });
+  const emm = emmeans(fit, "G");
+  const coefOf = (c: ReturnType<typeof contrast>, ref: any): void => {
+    // R's coef(): one row per level, the levels' column then one column per contrast
+    const rows = ref.value.coef as any[];
+    const cols = Object.keys(rows[0]).slice(1);
+    // ours: the contrast's linfct over the means = K L (L the means' rows): solve by the means' identity
+    const id = contrast(emm, "identity");
+    cols.forEach((_, j) => {
+      const target = c.linfct[j]!;
+      const comb = rows.map((r) => r[cols[j]!] as number);
+      const lin = id.linfct[0]!.map((_, a) => comb.reduce((s, kv, i) => s + kv * id.linfct[i]![a]!, 0));
+      lin.forEach((v, a) => expect(Math.abs(v - target[a]!), `coef ${j}`).toBeLessThan(1e-12));
+    });
+  };
+  const methods = ["pairwise", "revpairwise", "trt.vs.ctrl", "trt.vs.ctrlk", "dunnett", "consec", "mean_chg", "eff", "del.eff", "identity", "trt.vs.ctrl1"] as const;
+  for (const m of methods) {
+    it(`${m}: exclude by position and by label, include`, () => {
+      const pTol = m === "dunnett" || m.startsWith("trt") ? DX : m === "consec" || m === "mean_chg" ? 3e-3 : 3e-8;
+      for (const [k, opt] of [["ex2", { exclude: 2 }], ["exlab", { exclude: ["g2", "g4"] }], ["in", { include: [1, 3, 5] }]] as const) {
+        const c = contrast(emm, m, opt);
+        coefOf(c, o[`${m}_${k}`]);
+        expectTable(emmSummary(c), o[`${m}_${k}`], 1e-10, { pTol, messages: true });
+      }
+    });
+  }
+  it("pairs, reverse, ref, labels in any order", () => {
+    expectTable(emmSummary(pairs(emm, { exclude: 2 })), o.pairs_ex, 1e-10, { pTol: 3e-8, messages: true });
+    expectTable(emmSummary(pairs(emm, { include: ["g5", "g1", "g3"] })), o.pairs_in_lab, 1e-10, { pTol: 3e-8, messages: true });
+    expectTable(emmSummary(pairs(emm, { reverse: true, exclude: 2 })), o.pairs_rev_ex, 1e-10, { pTol: 3e-8, messages: true });
+    expectTable(emmSummary(contrast(emm, "trt.vs.ctrl", { ref: 3, exclude: 2 })), o.trt_ref3_ex2, 1e-10, { pTol: DX, messages: true });
+    expectTable(emmSummary(contrast(emm, "trt.vs.ctrl", { ref: 3, include: [1, 3, 5] })), o.trt_ref3_in, 1e-10, { pTol: DX, messages: true });
+    expectTable(emmSummary(contrast(emm, "trt.vs.ctrl", { ref: "g3", exclude: "g1" })), o.trt_ref_lab_ex, 1e-10, { pTol: DX, messages: true });
+    expect(o.trt_ref_excluded.error).toMatch(/overlap/);
+    expect(() => contrast(emm, "trt.vs.ctrl", { ref: 2, exclude: 2 })).toThrow(/excluded/);
+    expect(() => contrast(emm, "trt.vs.ctrl", { ref: 1, include: [2, 3] })).toThrow(/excluded/);
+    expect(() => contrast(emm, "trt.vs.ctrlk", { exclude: 5 })).toThrow(/excluded/);
+  });
+  it("errors where R ignores or gives NA rows (Choice 20)", () => {
+    expect(o.both.error).toMatch(/both/);
+    expect(() => contrast(emm, "pairwise", { exclude: 1, include: [2, 3] })).toThrow(/both/);
+    for (const bad of ["zz", 9, -1, 0, 2.5]) expect(() => contrast(emm, "pairwise", { exclude: bad })).toThrow(/exclude/);
+    expect(() => contrast(emm, "pairwise", { exclude: [1, 2, 3, 4, 5] })).toThrow(/fewer than 2/);
+    expect(() => contrast(emm, "pairwise", { include: 3 })).toThrow(/fewer than 2/);
+    expect(() => contrast(emm, "pairwise", { include: [] })).toThrow(/fewer than 2/);
+    expect(() => contrast(emm, "eff", { include: 3 })).toThrow(/fewer than 2/);
+    expect(contrast(emm, "identity", { include: 3 }).linfct.length).toBe(1);
+    expectTable(emmSummary(contrast(emm, "eff", { include: [2, 4] })), o.two_left_eff, 1e-10, { pTol: 1e-12, messages: true });
+    expect(() => contrast(emm, "poly", { include: [2, 4] })).toThrow(/poly/);
+    expect(() => contrast(emm, { a: [1, -1, 0, 0, 0] }, { exclude: 3 })).toThrow(/given coefficients/);
+    const emm3 = emmeans(fit, "~ G * H");
+    expect(() => contrast(emm3, "eff", { interaction: ["consec", "pairwise"], exclude: 2 })).toThrow(/interaction/);
+    // duplicates count once (R's family is inconsistent): the same as exclude = 2
+    expect(emmSummary(pairs(emm, { exclude: [2, 2] }))).toEqual(emmSummary(pairs(emm, { exclude: 2 })));
+  });
+  it("by groups and simple; scheffe ranks", () => {
+    const emm2 = emmeans(fit, "G", { by: "H" });
+    expectTable(emmSummary(pairs(emm2, { exclude: "g3" })), o.by_ex, 1e-10, { pTol: 3e-8, messages: true, columns: true });
+    expectTable(emmSummary(contrast(emm2, "trt.vs.ctrl", { exclude: [2, 5] })), o.by_trt_ex, 1e-10, { pTol: DX, messages: true });
+    expectTable(emmSummary(contrast(emmeans(fit, "~ G * H"), "pairwise", { simple: "G", exclude: 2 })), o.simple_ex, 1e-10, { pTol: 3e-8, messages: true });
+    expectTable(emmSummary(pairs(emm, { exclude: [2, 4] }), { adjust: "scheffe" }), o.pairs_ex_scheffe, 1e-10, { pTol: 1e-12, messages: true });
+    expectTable(emmSummary(contrast(emm, "eff", { exclude: 2 }), { adjust: "scheffe" }), o.eff_ex_scheffe, 1e-10, { pTol: 1e-12, messages: true });
+    const ci = emmConfint(pairs(emm, { exclude: [2, 4] }));
+    expectTable(ci, { value: { table: o.pairs_ex_ci.value.ci, mesg: o.pairs_ex_ci.value.mesg } }, 1e-8, { messages: true });
+  });
+});

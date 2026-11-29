@@ -931,7 +931,8 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     // intervals
     if (infer[0]) {
       const a = m === 1 && adjustGiven !== "scheffe" ? "none" : effectiveAdjust(adjustGiven, grid, side, true);
-      ciMethod = a;
+      // (a later group of one row keeps an earlier group's method in the annotation, with the last group's count: log124 2b.2)
+      if (a !== "none" || m > 1) ciMethod = a;
       ciCount = m;
       let mvtCrit: number | undefined;
       if (a === "mvt") {
@@ -976,7 +977,7 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     // tests
     if (infer[1]) {
       const a = m === 1 && adjustGiven !== "scheffe" ? "none" : effectiveAdjust(adjustGiven, grid, tSide, false);
-      pMethod = a;
+      if (a !== "none" || m > 1) pMethod = a;
       pCount = m;
       const raw = rows.map((r) => pValue(tRatio[r]!, df[r]!, tSide));
       let adj: number[];
@@ -1246,6 +1247,15 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
     g = buildGrid(fn, fit, { ...options, covReduce });
   }
   const multi = g.variables.filter((v) => v.levels.length > 1).map((v) => v.name);
+  const nest = g.nesting ?? {};
+  if (Object.keys(nest).length > 0 && by.length > 0) throw new RangeError(`${fn}: 'by' is not supported with nested factors`);
+  const names = g.variables.map((v) => v.name);
+  // a term with a nested factor: with its grouping factors (log124 2b.3)
+  const closure = (vs: readonly string[]): string[] => {
+    const out = new Set(vs);
+    for (const v of vs) for (const x of nest[v] ?? []) out.add(x);
+    return names.filter((n) => out.has(n));
+  };
   // the terms by their sets of grid variables (several terms of one set tested together), in the model's order
   const seen = new Map<string, string[]>();
   const mult = g.model.responses === undefined ? undefined : g.variables[g.variables.length - 1]!.name;
@@ -1255,13 +1265,20 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
     const vars = g.variables.map((v) => v.name).filter((n) => t.variables.includes(n) && !by.includes(n));
     if (vars.length === 0 || !vars.every((v) => multi.includes(v))) continue;
     if (t.variables.some((v) => !g.variables.some((x) => x.name === v))) continue;
-    const ordered = t.variables.filter((v) => vars.includes(v));
+    const ordered = vars.some((v) => nest[v] !== undefined) ? closure(vars) : t.variables.filter((v) => vars.includes(v));
     const key = [...ordered].sort().join(":");
     if (!seen.has(key)) seen.set(key, ordered);
   }
   const labels: string[] = [];
   const res: { df1: number; df2: number; F: number; p: number; note: string; key: Record<string, GridValue> }[] = [];
   for (const vars of seen.values()) {
+    if (vars.some((v) => nest[v] !== undefined)) {
+      const t = nestedTermTest(g, vars, nest);
+      if (t.df1 === 0) continue;
+      labels.push(vars.join(":"));
+      res.push({ ...t, key: {} });
+      continue;
+    }
     const emm = emmeans(g, vars, { by });
     const con = vars.length === 1 ? contrast(emm, "consec", { by }) : contrast(emm, "eff", { by, interaction: vars.map(() => "consec" as ContrastMethod) });
     for (const grp of byGroups(con, by)) {
@@ -1284,6 +1301,60 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   if (anyE) data.note = res.map((r) => (r.note.includes("e") ? "e" : ""));
   // (rows ordered by the terms, then the by groups, as R: log 6.2)
   return { columns, data, messages: anyE ? ["e: df1 reduced due to non-estimability"] : [] };
+}
+
+/**
+ * The joint test of a term with nested factors N (grouping factors G, other factors X): within each combination of
+ * G, the consecutive contrasts of the combinations of N that occur, times the consecutive interaction contrasts of X
+ */
+function nestedTermTest(g: EmmGrid, vars: readonly string[], nest: Record<string, string[]>): ReturnType<typeof jointTestOf> {
+  const emm = emmeans(g, vars);
+  // N: the nested factors of the term that group no other of them (city, not state, in a hierarchy)
+  const nestedVars = vars.filter((v) => nest[v] !== undefined);
+  const Nset = nestedVars.filter((v) => !nestedVars.some((w) => w !== v && nest[w]!.includes(v)));
+  const G = vars.filter((v) => Nset.some((n) => nest[n]!.includes(v)));
+  const X = vars.filter((v) => !Nset.includes(v) && !G.includes(v));
+  const p = emm.linfct[0]?.length ?? 0;
+  const L: number[][] = [];
+  const off: number[] = [];
+  const consec = (k: number): number[][] => Array.from({ length: k - 1 }, (_, i) => Array.from({ length: k }, (_, j) => (j === i + 1 ? 1 : j === i ? -1 : 0)));
+  for (const grp of byGroups(emm, G)) {
+    const nKey = (r: number): string => Nset.map((v) => String(emm.grid[v]![r])).join("\u0000");
+    const nCombos = [...new Set(grp.rows.map(nKey))];
+    if (nCombos.length < 2) continue;
+    const cN = consec(nCombos.length);
+    const xVars = X.map((x) => emm.variables.find((v) => v.name === x)!);
+    const cX = xVars.map((v) => consec(v.levels.length));
+    const xCounts = cX.map((c) => c.length);
+    const nx = xCounts.reduce((a, b) => a * b, 1);
+    for (const kn of cN) {
+      for (let c = 0; c < nx; c++) {
+        let kk = c;
+        const idx = xCounts.map((n) => {
+          const i = kk % n;
+          kk = Math.floor(kk / n);
+          return i;
+        });
+        const lin = new Array<number>(p).fill(0);
+        let o = 0;
+        for (const r of grp.rows) {
+          let coef = kn[nCombos.indexOf(nKey(r))]!;
+          xVars.forEach((v, j) => {
+            coef *= cX[j]![idx[j]!]![v.levels.indexOf(emm.grid[v.name]![r]!)]!;
+          });
+          if (coef === 0) continue;
+          const lr = emm.linfct[r]!;
+          for (let j = 0; j < p; j++) lin[j]! += coef * lr[j]!;
+          o += coef * emm.offset[r]!;
+        }
+        L.push(lin);
+        off.push(o);
+      }
+    }
+  }
+  if (L.length === 0) return { df1: 0, df2: NaN, F: NaN, p: NaN, note: "" };
+  const tg = { ...emm, linfct: L, offset: off, weights: L.map(() => NaN), grid: {}, variables: [] } as EmmGrid;
+  return jointTestOf(tg, L.map((_, i) => i), undefined, g.df, true);
 }
 
 // ---------------------------------------------------------------------------------------------------------------

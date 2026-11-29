@@ -208,3 +208,17 @@ of a base package's function); renamed `meths`. 5 groups (unbalanced) × H, `lm(
    garbage ("(nothing)" rows with NA).
 7. `reverse = TRUE` with trt.vs.ctrl, consec and mean_chg reverses those too (not part of 1.24.0: rStats.js's
    `reverse` stays for pairwise only).
+
+## 4: checks while implementing (2026-11-29)
+
+1. **R's ptukey in the far tail.** Comparing rStats.js with experiment 2 (lmer pairs of the 5 drug means, k = 5,
+   df 7.0604 by Kenward-Roger) gave 1.4578e-5 for R's 1.4807e-5 (1.5 %); with lm (df 9) 1.6336e-6 for R's 1.6482e-6
+   (0.9 %). An independent integration written for this check (P(Q > q) = ∫ f_ν(s) k ∫ φ(z) [Φ(z)^(k−1) −
+   (Φ(z) − Φ(z − qs))^(k−1)] dz ds, the upper tail of the range directly, midpoint rule with steps 0.002 and 0.001
+   agreeing to 15 digits) gives 1.45782109737645e-5 and 1.63357368835303e-6: rStats.js's values. R's ptukey loses
+   relative accuracy below about 1e-4 (as noted in 1.23.0's log 2.3); the tests compare tukey p values with an
+   absolute tolerance there.
+2. **Annotation of families with a one-row group** (2b.2): R names the method of the adjusted groups with the last
+   group's count even when that group has one row (mvt "for 1 tests", tukey "family of 2"); rStats.js keeps the
+   method of an earlier adjusted group in the annotation.
+3. The dunnettx p values of exclude/include differ from R's by up to 0.007 (R's approximation; Choice 5).
