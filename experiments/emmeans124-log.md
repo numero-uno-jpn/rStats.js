@@ -176,3 +176,35 @@ its table); that line removed.
    A means "averaged over the levels of: B, C" (one stage, the grid's order). `list(C = c("A", "B"))`: C means carry
    A and B (`C A B`, the list's order). A variable not in the grid ("B %in% Z"): error "Nonexistent variables
    specified in 'nesting'".
+
+## Experiment 3: exclude and include (2026-11-29)
+
+`emmeans124-excl.R` → `emmeans124-excl.json`. First run refused by the checker: a variable named `methods` (the name
+of a base package's function); renamed `meths`. 5 groups (unbalanced) × H, `lm(y ~ G * H)`, the G means.
+
+1. **Coefficients**: the method is applied to the included levels only, the excluded levels get 0 in every
+   contrast: pairwise with exclude = 2: the 6 pairs of g1, g3, g4, g5; revpairwise, consec ("g3 - g1", "g4 - g3",
+   ...), mean_chg ("g1|g3": the mean of the later included levels minus the earlier ones), eff (1 − 1/k and −1/k
+   over the k included), del.eff (1 and −1/(k − 1)), identity (the rows of the included levels), trt.vs.ctrl
+   (each included level minus the reference), trt.vs.ctrlk (minus the last level g5), dunnett, trt.vs.ctrl1, tukey
+   (= pairwise). `exclude = 2`, `exclude = c("g2", "g4")`, `include = c(1, 3, 5)` and include by labels in any order
+   (`c("g5", "g1", "g3")`, used in the levels' order) behave as expected; exclude by labels and include of the
+   complement are identical.
+2. **Families**: tukey compares a family of the included levels (4 or 3); dunnettx, mvt, fdr: the number of tests;
+   scheffe: the rank of the rows (2 for the pairs of 3 levels, 3 for eff of 4). Intervals with tukey: family of 3.
+3. **trt.vs.ctrl's ref** is a position among **all** the levels (ref = 3 with exclude = 2 is g3), or a label;
+   `ref` excluded (ref = 2, exclude = 2) or not included (ref = 1, include = 2:3): error "'exclude' set cannot
+   overlap with 'ref'". trt.vs.ctrlk: the last level of all.
+4. **poly ignores exclude and include** (its usage has no exclude; the full 5-level polynomials are returned
+   silently).
+5. **Errors and odd inputs**: both given: error "Cannot specify both 'exclude' and 'include'". An unknown label ("zz"),
+   an index out of range (9), negative (−1), zero and fractional (2.5): **silently ignored** (nothing excluded).
+   Duplicates (exclude = c(2, 2)): the coefficients keep 4 levels (6 pairs) but the family is 3 (inconsistent).
+   Everything excluded, a single level left (pairwise with include = 3) and an empty include: one row "(nothing)"
+   with NA. eff with one level left: "g3 effect" with coefficients 0 and NaN. A logical vector: TRUE taken as the
+   index 1.
+6. **by groups**: the exclusion within each group (pairs by H without g3; trt.vs.ctrl by H without g2, g5).
+   `simple = "G"` the same. **Interaction contrasts** with exclude (`interaction = c("consec", "pairwise")`):
+   garbage ("(nothing)" rows with NA).
+7. `reverse = TRUE` with trt.vs.ctrl, consec and mean_chg reverses those too (not part of 1.24.0: rStats.js's
+   `reverse` stays for pairwise only).
