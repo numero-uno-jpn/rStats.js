@@ -356,6 +356,9 @@ describe("nesting, follow-up (log124 2b)", () => {
     expect(() => emmeans(f6, "B", { nesting: "B %in% Z" })).toThrow(/nonexistent/);
     expect(() => emmeans(f6, "B", { nesting: "B in A" })).toThrow(/%in%/);
     expect(() => emmeans(f6, "B", { nesting: "B %in% B" })).toThrow(/itself/);
+    // (Choice 17: with a grid, nesting would be ignored)
+    expect(() => emmeans(refGrid(f6), "B", { nesting: "B %in% A" })).toThrow(/built from the fit/);
+    expect(() => jointTests(refGrid(f6), { nesting: null })).toThrow(/built from the fit/);
   });
 });
 

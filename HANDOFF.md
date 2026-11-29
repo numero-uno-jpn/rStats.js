@@ -43,8 +43,9 @@ p が小さくなりすぎて FWER を守れない。**ユーザーの決定: R 
 **報告済み (2026-11-29、ユーザー): https://github.com/rvlenth/emmeans/issues/598** (再現は `experiments/emmeans124-report.R`、
 PlantGrowth で R の mvt が Bonferroni より小さい、ログ 10)。**返事待ち。** 開発者の答えしだいで rStats.js を見直す
 (`src/models/emmeans.ts` の mvt の節。全符号の組の最大を取る案も報告に書いてある)。
-**ユーザーに確かめること:** 1. 仕様書の Choices 14〜21 (15 は符号を反転する形に決定済み。残りは特に 17 nesting の形、20 exclude の
-エラー)。2. よければ公開の手順 (これまでどおり): main に squash の 1 コミット → push → CI → タグ v1.24.0 → npm の承認 → 公開後の
+**Choices 14〜21 はユーザーが 1 つずつ確認済み (2026-11-29):** 15 は符号を反転する形、ほかはそのまま。ただし 17 は、既存のグリッドに
+`nesting` を渡すと (黙って無視していたのを) エラーにした。
+**ユーザーに確かめること:**2. よければ公開の手順 (これまでどおり): main に squash の 1 コミット → push → CI → タグ v1.24.0 → npm の承認 → 公開後の
 確認 (jsDelivr の dist/emmeans.js・Pages の手引き第 2 章 (英日)・API (英日)・デモ)。証拠のタグ `archive/emmeans-1.24`。
 3. Issue #574 に実験のまとめのコメントを書き、閉じる。
 **守ること:** push・タグ・公開・GitHub への書き込みはユーザーの確認なしにしない。R・GPL のソースは読まない。

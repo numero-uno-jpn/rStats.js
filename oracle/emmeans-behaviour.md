@@ -208,9 +208,12 @@ overlap with 'ref'"), trt.vs.ctrlk (ref the last level), dunnett, consec, mean_c
 of the included levels (tukey) or the tests. Both given: error. poly ignores them; unknown labels and invalid indices
 are silently ignored; duplicates give inconsistent families; fewer than two levels left: "(nothing)" rows.
 
-# Choices of 1.24.0 (decided by me as recommended, 2026-11-29, the user's instruction "推奨で決めて記録") [to confirm]
+# Choices of 1.24.0 (decided by me as recommended, 2026-11-29, the user's instruction "推奨で決めて記録"; reviewed by the user one by one the same day)
 
-14. **delta in the summaries only** [to confirm]: `delta` is an option of emmSummary and emmTest (`side` as before,
+The user's review (2026-11-29): 14, 16, 18, 19, 20 and 21 kept as they are; 15 decided separately (below); 17 kept,
+except that `nesting` given together with a grid (ignored before) is now an error.
+
+14. **delta in the summaries only** (kept, the user): `delta` is an option of emmSummary and emmTest (`side` as before,
     with the spellings "equivalence", "noninferiority", "nonsuperiority", "both", 2, "+", "-"); R also stores a delta
     given to emmeans() or contrast() as a default (not offered). Negative δ as R (|δ|); a vector, NaN or ±Infinity
     other than +Infinity: an error ("'delta' must be a single non-negative number"... R accepts Inf: allowed).
@@ -221,20 +224,21 @@ are silently ignored; duplicates give inconsistent families; fewer than two leve
     sign handling in R's code for this case and points out that with ρ_ij > 0 and opposite signs R's adjusted p values
     are too small (the FWER is not controlled). The signs are the estimates' (a plug-in, as the review recommends over
     R's; the maximum over all sign patterns, which bounds the FWER strictly but costs 2^(k−1) evaluations and is more
-    conservative, was not chosen). A report to emmeans' developer is planned (HANDOFF).
-16. **The order of the annotations** without δ follows R (fix of 1.23.0).
-17. **nesting** [to confirm]: an option of refGrid/emmeans/emtrends/jointTests: a string (or strings) "A %in% B,
+    conservative, was not chosen). Reported by the user: rvlenth/emmeans#598 (answer awaited).
+16. **The order of the annotations** without δ follows R (fix of 1.23.0; kept, the user).
+17. **nesting** (kept, the user, with the change at the end): an option of refGrid/emmeans/emtrends/jointTests: a string (or strings) "A %in% B,
     C %in% (A*B)", a record `{ C: ["A", "B"] }` (a string for one grouping factor), or null (none); detected as R
     otherwise, the note in the grid's `messages`. The grid keeps only the combinations in the nests (R keeps the
-    others with weight 0 and hides them). `nesting` on an EmmGrid result: the grid's own (no re-detection).
-18. **Weights with nesting** [to confirm]: in stages as R; "proportional" for a hierarchy of three levels gives the
+    others with weight 0 and hides them). `nesting` on an EmmGrid result: the grid's own (no re-detection); `nesting`
+    given with a grid (emmeans or jointTests of a grid) is an error (it was silently ignored; the user, 2026-11-29).
+18. **Weights with nesting** (kept, the user): in stages as R; "proportional" for a hierarchy of three levels gives the
     staged frequencies (R: error "Nonconforming number of weights -- need 0"); a numeric weights vector with nesting:
     an error (R's check is against an unspecified stage).
-19. **jointTests with nesting and `by`**: an error (R: only "(confounded)" rows with NA). Nested terms combined with
+19. **jointTests with nesting and `by`** (kept, the user): an error (R: only "(confounded)" rows with NA). Nested terms combined with
     factors other than their grouping factors: the contrasts of the nested factor within each nest times the
     consecutive contrasts of the others.
-20. **exclude/include** [to confirm]: options of contrast and pairs (positions 1-based among the levels of a by
+20. **exclude/include** (kept, the user): options of contrast and pairs (positions 1-based among the levels of a by
     group, or labels); unknown labels, positions out of range or not integers: an error (R ignores them silently);
     duplicates count once (R's family is inconsistent); fewer than two levels left (one for identity): an error (R:
     NA rows); with poly or with interaction contrasts: an error (R ignores them, or gives NA rows).
-21. **Interval columns when no df is finite** (all NaN): asymp.LCL/asymp.UCL as R (log124 2.8).
+21. **Interval columns when no df is finite** (all NaN; kept, the user): asymp.LCL/asymp.UCL as R (log124 2.8).

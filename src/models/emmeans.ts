@@ -101,6 +101,8 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
 export function emmeans(object: object, specs: string | readonly string[], options: EmmeansOptions = {}): EmmGrid {
   checkOptions(options, EMMEANS_KEYS, "emmeans"); // generated: option-keys.mjs
   const fn = "emmeans";
+  // (the nesting of a grid is fixed when it is built from the fit: given with a grid it would be ignored, Choice 17)
+  if (isEmmGrid(object) && options.nesting !== undefined) throw new RangeError(`${fn}: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid`);
   const g = isEmmGrid(object) ? object : buildGrid(fn, object, options);
   const parsed = parseSpecs(fn, specs);
   const byGiven = options.by === undefined ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
@@ -1252,7 +1254,10 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   const fn = "jointTests";
   const by = options.by === undefined ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   let g: EmmGrid;
-  if (isEmmGrid(fit)) g = fit;
+  if (isEmmGrid(fit)) {
+    if (options.nesting !== undefined) throw new RangeError(`${fn}: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid`);
+    g = fit;
+  }
   else {
     const covReduce = options.covReduce ?? ((x: number[]): number[] => {
       const m = x.reduce((a, b) => a + b, 0) / x.length;
