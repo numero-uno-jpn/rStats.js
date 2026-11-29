@@ -163,7 +163,10 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `emmTest(x, { joint: true })`), which returns `{ columns, data, messages }` with R's column names (`emmean`, `SE`,
   `df`, `lower.CL`, `p.value`, `prob`, `odds.ratio`, ...); `joint_tests` → `jointTests`, `emtrends(fit, ~ A, var = "x")`
   → `emtrends(fit, "A", { var: "x" })`, `lmer.df = "satterthwaite"` → `lmerDf: "satterthwaite"` (Kenward-Roger by
-  default), `cov.reduce` → `covReduce`, `cov.keep` → `covKeep`.
+  default), `cov.reduce` → `covReduce`, `cov.keep` → `covKeep`. From 1.24.0: `test(x, delta = 0.5, side = "noninferiority")` →
+  `emmTest(x, { delta: 0.5, side: "noninferiority" })` (equivalence by default, TOST), `nesting = "drug %in% route"` →
+  `nesting: "drug %in% route"` (or `{ drug: "route" }`; detected otherwise), `pairs(emm, exclude = 2)` →
+  `pairs(emm, { exclude: [2] })` (positions or labels; `include` likewise).
 - Cox regression takes a formula (1.22.0): `coxph(Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id),
   data = d, ties = "breslow")` → `coxph("Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id)", d, { ties:
   "breslow" })`; likewise `survfit("Surv(time, status) ~ g", d)`, `survreg("Surv(time, status) ~ x + strata(s)", d)`,
