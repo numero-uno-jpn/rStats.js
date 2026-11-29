@@ -2365,8 +2365,9 @@ survival and emmeans on R 4.6.2, is in [oracle/survival126-behaviour.md](../orac
   levels, the information's elements between two intercepts of levels with at most 2 % of the rows are taken as 0, so
   that the IPL and the estimates are R's approximate ones (rats' 100 litters: the variance 1.3174 against 1.3530 exact);
   `sparse: false` gives the exact Laplace approximation. One difference remains: the penalized df of a correlated
-  first term (intercept and slope) with sparse levels (R 60.0852, rStats.js 60.2998, the trace formula that R's dense
-  fit agrees with); the IPL, vcov and coefficients agree.
+  first term (intercept and slope) with sparse levels (R 60.0852, rStats.js 60.2998); the same trace computed in R from
+  R's own variance matrix and penalty is 60.2998 to all digits, so R's reported df does not follow from its own
+  variance here (it does for dense fits and sparse intercepts); the IPL, vcov and coefficients agree.
 - **anova of one coxme fit with several fixed terms** refits the models with the terms added in turn (R fails with
   "need an object with call component"). predict has no new data, as R.
 - **coxme errors**: no events ("there are no events"), a grouping with one level (its variance is not identified), and

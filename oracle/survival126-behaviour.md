@@ -80,31 +80,33 @@ options and the match-type counts.
 
 ## Choices (R not imitated, or decided for rStats.js)
 
-1. **θ to the optimum** [to confirm]: the IPL is maximised to convergence (the minimiser of the mixed models on the
+1. **θ to the optimum** [confirmed 2026-11-29: as recommended]: the IPL is maximised to convergence (the minimiser of the mixed models on the
    Cholesky factors of the terms' blocks, a gradient by central differences); R stops at optim's reltol 1e−5 (θ moves
    in the fourth digit, log 1.5). Recommended: as is.
-2. **A variance at the boundary is 0** [to confirm]: the IPL is computed in u = Λ⁻¹b, which is defined at θ = 0 (the
+2. **A variance at the boundary is 0** [confirmed 2026-11-29: as recommended]: the IPL is computed in u = Λ⁻¹b, which is defined at θ = 0 (the
    model without the term, log 3.4); R stops at a small positive value (4e−4 for log 3.3). Recommended: as is.
-3. **R's sparse approximation by default** [to confirm]: the default `sparse: [50, 0.02]` reproduces R's approximate
+3. **R's sparse approximation by default** [confirmed 2026-11-29: as recommended]: the default `sparse: [50, 0.02]` reproduces R's approximate
    IPL (and so its θ̂); `sparse: false` is the exact Laplace approximation. Recommended: R's default, for comparison
    with R.
-4. **Unresolved: the penalized df of a correlated first term with sparse levels** [to confirm]: rStats.js
+4. **Unresolved: the penalized df of a correlated first term with sparse levels** [user 2026-11-29: investigate further with R experiments]: rStats.js
    (p + q) − tr(V_bb Σ⁻¹) = 60.29976, R 60.08517 (log 4.4; two candidates out). The IPL, vcov and coefficients agree.
-   Recommended: keep the trace formula (R's dense df agrees with it) and document.
-5. **anova of one coxme fit with several fixed terms** [to confirm]: R fails ("need an object with call component");
+   Experiment 8 (log 8): the same trace computed in R from R's own `variance` and penalty is 60.2997603116267, all
+   digits of rStats.js; R's reported df is therefore not the trace of its own variance in this case (it is in the dense
+   and the intercept-only sparse cases). Recommended: keep the trace formula and document.
+5. **anova of one coxme fit with several fixed terms** [confirmed 2026-11-29: as recommended]: R fails ("need an object with call component");
    rStats.js refits with the terms added in turn (the random terms kept) and gives the sequential table.
-6. **The frailty's θ of the df and aic methods** [to confirm]: the θ of the fit (R reports its next proposal);
+6. **The frailty's θ of the df and aic methods** [confirmed 2026-11-29: as recommended]: the θ of the fit (R reports its next proposal);
    df reaches the target exactly (R: 10.016 for 10). Recommended: as is.
-7. **The non-sparse gaussian frailty's null loglik** [to confirm]: the PL at β = 0, b = 0 (R subtracts (q/2) log(2πθ),
+7. **The non-sparse gaussian frailty's null loglik** [confirmed 2026-11-29: as recommended]: the PL at β = 0, b = 0 (R subtracts (q/2) log(2πθ),
    which then enters its LR test). Recommended: as is (R's is a quirk).
-8. **survSplit** [to confirm]: the episode of a row with a missing time is NaN (R: 2); its status is copied, as R's
+8. **survSplit** [confirmed 2026-11-29: as recommended]: the episode of a row with a missing time is NaN (R: 2); its status is copied, as R's
    help says (R's value is not stable: 1 in experiment 6, 0 in the fixture's run of the same script); no cut points
    give the data with the start variable (R fails). Recommended: as is.
-9. **The frailty fit's form** [to confirm]: `coefficients` are always the fixed ones and the frailty values are in
+9. **The frailty fit's form** [confirmed 2026-11-29: as recommended]: `coefficients` are always the fixed ones and the frailty values are in
    `frailty` (R's non-sparse fits put them in coef as gamma:1, ...); `penalty` is the final one only.
 10. **tt's linear predictors** are in the order of the rows, then the event times (R's own order differs).
 11. **coxmeMlist, refine.n, REML, the t frailty** are not implemented (outside the scope the user chose).
-12. **Errors and warnings at the edges** [to confirm]: coxme with no events, with a grouping of one level, or with a
+12. **Errors and warnings at the edges** [confirmed 2026-11-29: as recommended]: coxme with no events, with a grouping of one level, or with a
     numerically singular penalized information (weights of 1e200) is an error; a frailty term without events is an
     error; a monotone likelihood gives the warning "the Newton-Raphson iterations did not converge: a coefficient may be
     infinite". The standard errors come from the scaled variance (exact for covariates of 1e±300), and emmeans uses the

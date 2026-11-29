@@ -206,3 +206,23 @@ iter.max = 100)`.
    gives exp(emmean) (column `response`) and the pairs ratios (`ecog0 / ecog1`). **A factor with numeric-looking
    levels is labelled with its name** (ecog0, not 0). Strata are ignored. **emmeans on coxme**: the rows centred at
    the fit's means, every column (0/1 ones too: R's coxme means are the plain column means, rats' rx 0.333).
+
+## Experiment 8: the penalized df of a correlated sparse term (`survival126-df1`, `-df2`, 2026-11-29)
+
+Choice 4, on the user's request ("investigate further"). The data of experiment 3, `(1 + x | g1)` at vfixed
+(0.2, 0.1, 0.3), R's inner tolerance tightened.
+
+1. The first run stopped on an index beyond the intercept-only control's 81 rows; rerun with the indices clipped.
+2. **From R's own fit**: (p + q) − tr(V_bb P), with R's `variance` (V) and the penalty P = Σ⁻¹ per level (intercepts
+   1..80, slopes 81..160), is 60.2997603116267 — rStats.js's value to all digits — while R's `df[2]` is
+   60.0851738826078. The exact inverse of R's own H (from `hmat`, L D L') gives the same 60.29976; the diagonal-only
+   trace 59.84626. The dense fit: R's df 60.1439653 = the trace (all digits). The intercept-only sparse control: R's df
+   31.6167248779491 = the trace (all digits). R's V of the sparse fit is 0 between two intercepts (5852 zeros, as H).
+   **So R's df of this case is not the trace of its own variance with its own penalty**: the reported df is computed
+   by some other route that the documentation does not describe.
+3. Experiment 8b tried traces mixing the sparse and dense fits' H (approximate inverse × exact information and the
+   others): 60.1 to 92.7, none R's. The two fits' H differ by up to 16 on the diagonal, so their coefficients are not
+   in the same order and these mixed candidates are not meaningful; not pursued further (two experiments, per the
+   rule of feedback-rstats-self-implement-and-record).
+4. Conclusion: rStats.js keeps the trace formula, which agrees with R's own variance and penalty in this case and with
+   R's df in every other case (dense, intercept-only sparse). Recorded as unresolved in the behaviour file.

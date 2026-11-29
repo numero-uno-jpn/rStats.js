@@ -47,7 +47,7 @@ dist/rstats.js、coxphForestData を dist/plot.js) の情報を共有に直し�
 (上記)。(2) coxme の大きな q を sparse でなく (`sparse: false`) 当てはめると O(事象 × q²) で遅い (5000 行 500 群で 10 分を超えた: 文書 performance.md に記載。直すなら Hessian のベクトル積と共役勾配)。
 **検証:** 全体のテスト 705 ファイル・6608 件通過 (38 skip)、`npm run test:browser` (dist の 16/16 ×2、デモ 1315/1315)、size、
 typedoc (新しい「含まれない型」の警告 2 件を直した)。デモの R の値 (`demo/r-results.json`) は作り直した。
-**ユーザーに確かめること:** 1. Choices 1〜13 (仕様書の末尾、推奨つき)。2. よければ公開の手順 (これまでどおり): main に squash の
+**Choices 1〜13 はユーザーが 1 つずつ確認済み (2026-11-29): 4 以外は推奨どおり。4 (相関のある傾き × sparse の df) は「もう少し R の実験で探る」→ 実験 8・8b: R の分散行列と罰則から R の中で計算したトレースは rStats.js と全桁一致 (60.29976)、R の報告する df (60.08517) は自身の分散から出ていない。混ぜた候補は外れ、2 回で打ち切り。推奨はトレースの式のまま (ユーザーの判断待ち)。** **ユーザーに確かめること:** 1. (済み)2. よければ公開の手順 (これまでどおり): main に squash の
 1 コミット → push → CI → タグ v1.26.0 → npm の承認 → 公開後の確認 (jsDelivr の dist/mixed.js・tests.js・plot.js・emmeans.js、
 Pages の手引き第 4 章 (英日)・API (英日)・デモ)。証拠のタグ `archive/survival-1.26`。3. Issue #576 に実験のまとめのコメントを
 書き、閉じる。4. 手元のブランチ `dev/ordinal-1.25`・`dev/next-1.24` を消すか。
