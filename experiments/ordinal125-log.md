@@ -234,3 +234,12 @@ row. R: temp:contact NA, the reference grid's rows NA where they are not estimab
 cold/yes/b), so that every mean averaged over g is NA (also mean.class). Fixed: the rows not orthogonal to the null
 basis of the location design (columns aliased within it; those aliased by the nominal part stay estimable through it)
 are NA; now as R. joint_tests of clm: df2 Inf, F.ratio = Chisq/df1, agreeing to 1e−9.
+
+## The non-adaptive quadrature, decided (2026-11-29, after experiment 5)
+
+The user had an external LLM look into R's non-adaptive quadrature (experiment 5.1, unresolved). Its answer, with no
+code quoted: keep rStats.js's textbook rule (the standard-normal Gauss-Hermite rule, nodes sd·z_k, normalised
+weights); R's values at few points differ "by the formulation of the change of variables and the scaling", and both
+converge to the same marginal log-likelihood. The answer gives no formula that reproduces R's values at 2-10 points,
+so that explanation is not checked here (recorded as an outside opinion). **Decision (the user, 2026-11-29): the
+textbook rule stays, unchanged; the difference at few points is documented** (docs/differences-from-r.md, Choice 10).
