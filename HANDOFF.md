@@ -31,8 +31,10 @@ nesting の順で削る (全部収まった)、最後に端のケース・桁落
 t・p 不変)、delta の最大値・最小値・Inf・負・0・NaN・ベクトル、推定不能な行、mvt の同等性の符号・null・片側、重み 1e±300
 (outer の積の overflow を修正、1.23.0 からの不具合)、入れ子の応答・共変量の尺度 1e±300、1 水準の入れ子、欠損、大きな入れ子 (60
 水準)、3 段の階層、真偽値・数値の因子、nuisance、exclude の不正な値・重複・別の群のラベル・残り 1 水準、tukey の小さな p (R の
-ptukey の誤差)。点検していないもの: lmer の入れ子の KR の大きな n の速さ、glmer の入れ子 (glm と lmer は確認)、多変量応答
-(manova) と入れ子の組み合わせ、regrid と入れ子の組み合わせ。
+ptukey の誤差)。glmer・regrid・manova と入れ子の組み合わせも確認 (manova の別名の列で平均が全部 NaN になる 1.23.0 からの不具合を修正)。
+点検していないもの: lmer の入れ子の KR の大きな n での速さ。
+**検証:** 全体のテスト 699 ファイル・6449 件通過 (38 skip)、`npm run test:browser` (dist の 16/16 ×2、デモ 1315/1315)、size。
+デモの R の値 (`demo/r-results.json`) は作り直した。
 **ユーザーに確かめること:** 1. 仕様書の Choices 14〜21 (特に 15 mvt の同等性で R と違う相関、17 nesting の形、20 exclude の
 エラー)。2. よければ公開の手順 (これまでどおり): main に squash の 1 コミット → push → CI → タグ v1.24.0 → npm の承認 → 公開後の
 確認 (jsDelivr の dist/emmeans.js・Pages の手引き第 2 章 (英日)・API (英日)・デモ)。証拠のタグ `archive/emmeans-1.24`。
