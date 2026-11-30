@@ -5,6 +5,57 @@ JavaScript statistics library that reproduces R's results) with R. For each one,
 or of the package (R 4.6.x / R-devel and the current CRAN version; say which version you read) and decide whether it is
 a bug.
 
+## Round 2: read the source (required)
+
+A first round of answers on the issue (2026-11-30) was a review from the definitions and the documentation only: the
+source was not read. **That is not what is asked.** This round must be based on reading the source code itself.
+
+1. **Read the source of every item before deciding.** The source is public and readable on the web:
+   - R itself: the GitHub mirror of R's Subversion trunk, https://github.com/wch/r-source (raw files:
+     `https://raw.githubusercontent.com/wch/r-source/trunk/<path>`). The 4.6 branch is `tags/R-4-6-x` or the
+     branch `R-4-6-branch` of the same mirror.
+   - CRAN packages: the read-only mirror https://github.com/cran/<package> (the `R/` and `src/` directories of the
+     current CRAN version; raw files: `https://raw.githubusercontent.com/cran/<package>/master/<path>`).
+   - The places to start are in the table below; follow the calls from there.
+2. **For every item, state what you read:** the URL of each file and the line ranges, and the version (R trunk
+   revision or date, package version from its DESCRIPTION).
+3. **Decide from the code** whether the behaviour we describe is what the code does, and whether it is a bug. A verdict
+   that is not based on the code you read is not acceptable; if you could not open a file, say so for that item and
+   leave it `undecided`.
+4. The clean-room rules below still apply to **what you write**: read the code, but describe it in words and formulas
+   (no excerpts, no line-by-line paraphrase, no patches). File names, function names and line numbers are welcome.
+5. Search the tracker and the NEWS of each package (R: https://bugs.r-project.org and `doc/NEWS.Rd` in the
+   mirror) for an existing report or fix.
+
+| Report | Function | Where to start reading |
+|---|---|---|
+| R010 | R stats `ansari.test` | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/ansari.test.R |
+| R015 | DescTools `JonckheereTerpstraTest` | https://github.com/cran/DescTools/tree/master/R (search the R/ files for the function name) |
+| R016 | epiR `epi.2by2` (the score interval of the odds ratio) | https://github.com/cran/epiR/tree/master/R (`epi.2by2.R` and the functions it calls for the score interval) |
+| R017 | Exact `exact.test` (Boschloo, two-sided, square) | https://github.com/cran/Exact/tree/master/R |
+| R018 | R stats `wilcox.test` (R 4.6's conditional exact interval) | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/wilcox.test.R |
+| R019 | R stats `mcnemar.test` | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/mcnemar.test.R |
+| R020 | dunn.test `dunn.test` (the step-wise adjustments) | https://github.com/cran/dunn.test/tree/master/R |
+| R021 | R stats `glm.fit` | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/glm.R |
+| R022 | R stats `gaussian()$aic` | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/family.R |
+| R023 | R stats `residuals.glm` | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/glm.R |
+| R024 | R stats `optim(method = "CG")` (cgmin) | https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c |
+| R025 | nortest `pearson.test` | https://github.com/cran/nortest/tree/master/R |
+| R026 | psych `fa` (minres), `smc`, `alpha` | https://github.com/cran/psych/tree/master/R (`fa.R`, `smc.R`, `alpha.R` and what they call) |
+| R027 | R `qbinom` | https://github.com/wch/r-source/blob/trunk/src/nmath/qbinom.c (and the discrete quantile search it includes) |
+| R028 | R `qhyper` | https://github.com/wch/r-source/blob/trunk/src/nmath/qhyper.c |
+| R029 | R `besselY` | https://github.com/wch/r-source/blob/trunk/src/nmath/bessel_y.c |
+| R030 | R `isSymmetric`, `eigen` | https://github.com/wch/r-source/blob/trunk/src/library/base/R/ (isSymmetric and eigen) |
+| R031 | R `merge` (several keys) | https://github.com/wch/r-source/blob/trunk/src/library/base/R/merge.R |
+| R032 | R stats `quade.test` | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/quade.test.R |
+| R033 | expm `expm` (`order`) | https://github.com/cran/expm/tree/master/R |
+| R034 | R `qr.solve`, `qr(LAPACK = TRUE)` | https://github.com/wch/r-source/blob/trunk/src/library/base/R/qr.R |
+| R035 | R stats `mauchly.test` | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/mlm.R |
+| R036 | R `pbeta` (shape 0 or Inf) | https://github.com/wch/r-source/blob/trunk/src/nmath/pbeta.c |
+| R037 | R stats `integrate` | https://github.com/wch/r-source/blob/trunk/src/library/stats/R/integrate.R |
+| R038 | epiR `epi.ssequb`, `epi.ssequc`, `epi.sssupb` | https://github.com/cran/epiR/tree/master/R |
+| R039 | exact2x2 `powerPaired2x2` | https://github.com/cran/exact2x2/tree/master/R |
+
 ## Rules (important: clean room)
 
 rStats.js is written without reading R's or the packages' source (most of them are GPL). Your report will be read by
@@ -22,6 +73,8 @@ its developers, so:
 
 For each item (by its report id and entry ids):
 
+- **Source read:** the files (URLs), line ranges and versions you read (required; see Round 2).
+
 - **Verdict:** `bug` (a wrong result, a wrong formula, or an internal error a user can trigger with valid input),
   `not a bug` (intended, documented, or defensible; say where it is documented), or `undecided` (what is missing).
 - **Mechanism:** where and why it happens (words and formulas, rule 1), and whether the claim below is accurate.
@@ -37,8 +90,8 @@ Finish with a table: report id | package | verdict | already fixed or reported? 
 
 ## Where to write the answer
 
-Write the answer as **comments on the GitHub issue
-https://github.com/numero-uno-jpn/rStats.js/issues/579** (the issue is public; keep the clean-room rules above in
+Write the answer as **new comments on the GitHub issue
+https://github.com/numero-uno-jpn/rStats.js/issues/579**, each starting with the line `Round 2 (source read)` (the issue is public; keep the clean-room rules above in
 every comment):
 
 - one comment per item, or a few items per comment, each item headed by its report id and subject, for example
@@ -46,8 +99,8 @@ every comment):
   **Mechanism**, **Status upstream**, **Where to report**, **Minimal reproduction**, **Severity**), the entry ids in
   the heading or the first line;
 - the R calls of a reproduction in a fenced code block with the language `r`, with their output as comments;
-- a last comment headed `### Summary` with the table, one row per report id:
-  `| Report | Package | Verdict | Fixed or reported upstream? | Where to report |`.
+- a last comment headed `### Summary (round 2)` with the table, one row per report id:
+  `| Report | Package | Verdict | Source read (file, lines, version) | Fixed or reported upstream? | Where to report |`.
 
 If you cannot post to GitHub, return the same text, and the user will post it.
 
