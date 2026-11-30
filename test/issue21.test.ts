@@ -1,7 +1,7 @@
 // Issue #21: varimax and factanal with a row of zero loadings (review_fix_log_issue21.md).
 import { describe, expect, it } from "vitest";
 import { factanal } from "../src/index.js";
-import { varimax } from "../src/descriptive/factanal.js";
+import { varimaxRotation as varimax } from "../src/descriptive/factanal.js";
 
 // a correlation matrix whose first variable is uncorrelated with the others (R: set.seed(1), two blocks of 3 and 2)
 const v = [1, 0, 0, 0, 0, 0, 0, 1, 0.89875062415390001, -0.088538473624144558, -0.0605862550950045, -0.066000800825803605, 0, 0.89875062415390001, 1, -0.039588367161183463, -0.020287116624151209, -0.0050080142482852965, 0, -0.088538473624144558, -0.039588367161183463, 1, 0.95787847871703189, 0.95644244279883459, 0, -0.0605862550950045, -0.020287116624151209, 0.95787847871703189, 1, 0.93115805345878115, 0, -0.066000800825803605, -0.0050080142482852965, 0.95644244279883459, 0.93115805345878115, 1];
