@@ -228,7 +228,7 @@
 | [R008](https://github.com/robjhyndman/forecast/issues/1339) | forecast | Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M)) | 修正済み | 2026-11-27 | 2026-12-01 | D0801 |
 | R009 | forecast | croston() forecasts from the state before the last observation | 取り下げ |  | 2026-12-01 | D0805 |
 | R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 文案あり |  | 2026-11-30 | D0242, D0244 |
-| R011 | R (stats) | The third derivative divides by h once instead of h^2 | 文案あり |  | 2026-12-01 | D0574 |
+| [R011](https://bugs.r-project.org/show_bug.cgi?id=19388) | R (stats) | The third derivative divides by h once instead of h^2 | 送付済み | 2026-12-01 | 2026-12-01 | D0574 |
 | R012 | MASS | predict.polr ignores the offset of newdata | 文案あり |  | 2026-12-01 |  |
 | R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | 取り下げ |  | 2026-12-01 | D0803 |
 | R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 取り下げ |  | 2026-12-01 | D0807 |
@@ -318,7 +318,7 @@
 - R006 sent 2026-11-27: check for an answer (urca: ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0))
 - R008 fixed in forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: "forecast.ets() now uses the damping parameter in forecasts and prediction intervals for ETS(M,Ad,M) models": update rStats.js's documents and fixtures if they depend on the old behaviour
 - R010 draft: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
-- R011 draft: decide whether to send (R (stats): The third derivative divides by h once instead of h^2)
+- R011 sent 2026-12-01: check for an answer (R (stats): The third derivative divides by h once instead of h^2)
 - R012 draft: decide whether to send (MASS: predict.polr ignores the offset of newdata)
 - R015 draft: decide whether to send (DescTools: JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6)
 - R016 draft: decide whether to send (epiR: epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate)

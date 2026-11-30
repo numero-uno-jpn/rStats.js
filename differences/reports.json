@@ -618,13 +618,13 @@
     "package": "R (stats)",
     "component": "splinefunH / splinefun(method = \"monoH.FC\")",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "draft",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19388",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-10-24",
       "drafted": "2026-10-24",
-      "sent": null,
+      "sent": "2026-12-01",
       "lastChecked": "2026-12-01",
       "resolved": null
     },
@@ -634,10 +634,10 @@
       "D0574"
     ],
     "summary": "splinefunH(c(0, 2), c(0, 0), c(1, 1))(1, deriv = 3) is 6 in R and 3 (correct) in rStats.js.",
-    "response": "Not sent yet (the user has a draft, 2026-12-01).",
+    "response": "No answer yet (Bugzilla status UNCONFIRMED).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "A draft was written in 0.6.1 for the user to submit (memory: rstats-js-project); not recorded whether it was sent. On 2026-12-01 the user said it was not sent; the user's draft quotes R's code (one line and a diff), which is not kept here: the text below says it in words and formulas.",
+    "notes": "A draft was written in 0.6.1 for the user to submit (memory: rstats-js-project); not recorded whether it was sent. On 2026-12-01 the user said it was not sent; the user's draft quotes R's code (one line and a diff), which is not kept here: the text below says it in words and formulas. Submitted by the user on 2026-12-01 (Bugzilla 19388, 2026-11-30 16:40 UTC).",
     "bugReport": {
       "title": "splinefunH() and splinefun(method = \"monoH.FC\"): the third derivative is h times too large",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -661,6 +661,15 @@
         "experiments/splinefunH-extrapol.R"
       ],
       "versions": {}
+    },
+    "submission": {
+      "on": "2026-12-01",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19388",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19388",
+      "text": null,
+      "textNote": "the text as sent quotes R's code (a line of splinefunH0 and a one-line diff), so it is not copied here; the text below is the same report in words and formulas, with the same reproduction"
     }
   },
   {
