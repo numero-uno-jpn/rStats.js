@@ -127,11 +127,11 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 |---|---|---|---|---|
 | D0799 | 1.20.0 | `predictHoltWinters` | `predictHoltWinters`, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at fixed positions, R Bugzilla 19369). | error of R: confirmed; reports: R001 |
 | D0800 | 1.20.0 | `stl` | `stl` with robustness weights: 6 times the true median of \|R\| (R takes a wrong order statistic for some even lengths, R Bugzilla 19370). | error of R: confirmed; reports: R002 |
-| D0801 | 1.20.0 | `forecastEts` | `forecastEts`: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval coefficients, as the model defines them; `ets`'s amse for damped trends likewise. | error of R: suspected; reports: R008 |
-| D0803 | 1.20.0 | `autoArima` | `autoArima`'s stepwise search continues from the best model's own neighbours (R skips the neighbours without the constant after ARIMA(0,d,0) without one). | error of R: suspected; reports: R013 |
+| D0801 | 1.20.0 | `forecastEts` | `forecastEts`: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval coefficients, as the model defines them; `ets`'s amse for damped trends likewise. | error of R: confirmed; reports: R008, R044 |
+| D0803 | 1.20.0 | `autoArima` | `autoArima`'s stepwise search continues from the best model's own neighbours (R skips the neighbours without the constant after ARIMA(0,d,0) without one). | error of R: confirmed; reports: R013 |
 | D0804 | 1.20.0 | `ocsbTest` | `ndiffs(test = "pp")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current one); `ocsbTest` with a lag method compares the lags 0..maxlag and uses the chosen one (forecast reports and uses one lag less). | R: forecast; error of R: confirmed; reports: R006, R007 |
-| D0805 | 1.20.0 | `croston` | `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives each quarter its share; `hw(initial = "simple")`'s intervals use the model's beta; `thetaf` with a seasonal adjustment reseasonalises the interval bounds and gives the residuals y - fitted. | error of R: suspected; reports: R009, R040, R041, R042 |
-| D0807 | 1.20.0 | `meanf` | `meanf` with a missing value: the interval uses the number of observed values (R uses the length). | R: base R; error of R: suspected; reports: R014 |
+| D0805 | 1.20.0 | `croston` | `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives each quarter its share; `hw(initial = "simple")`'s intervals use the model's beta; `thetaf` with a seasonal adjustment reseasonalises the interval bounds and gives the residuals y - fitted. | error of R: confirmed; reports: R009, R040, R041, R042 |
+| D0807 | 1.20.0 | `meanf` | `meanf` with a missing value: the interval uses the number of observed values (R uses the length). | R: base R; error of R: confirmed; reports: R014 |
 
 <a id="r-bug-linear-algebra"></a>
 

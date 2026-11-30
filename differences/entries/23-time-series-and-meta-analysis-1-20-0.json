@@ -132,13 +132,16 @@
       "classification": "r-bug",
       "classSource": "section",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the model's definition (Hyndman et al. 2008) against forecast's output (experiments/tsmeta120-log.md)"
+        "verdict": "confirmed",
+        "basis": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug (both points fixed in the development version; already reported by the user as forecast#1339 and #1340)"
       },
       "reports": [
-        "R008"
+        "R008",
+        "R044"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-round3.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -230,13 +233,15 @@
       "classification": "r-bug",
       "classSource": "section",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the search as described (Hyndman and Khandakar 2008) against forecast's output"
+        "verdict": "confirmed",
+        "basis": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug (fixed in the development version)"
       },
       "reports": [
         "R013"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-round3.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -333,8 +338,8 @@
       "classification": "r-bug",
       "classSource": "section",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the methods' definitions against forecast's output (1.20.0)"
+        "verdict": "confirmed",
+        "basis": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug"
       },
       "reports": [
         "R009",
@@ -342,7 +347,9 @@
         "R041",
         "R042"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-round3.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -435,13 +442,15 @@
       "classification": "r-bug",
       "classSource": "section",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the interval's n: the observed values, against forecast's output"
+        "verdict": "confirmed",
+        "basis": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug (fixed in the development version)"
       },
       "reports": [
         "R014"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-round3.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",

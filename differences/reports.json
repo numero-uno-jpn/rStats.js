@@ -324,17 +324,17 @@
   },
   {
     "id": "R008",
-    "title": "ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early",
+    "title": "Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M))",
     "package": "forecast",
-    "component": "ets forecasts",
+    "component": "forecast.ets: the damping of class 3 models (ETS(M,Ad,M))",
     "channel": "github",
-    "url": null,
-    "status": "candidate",
+    "url": "https://github.com/robjhyndman/forecast/issues/1339",
+    "status": "fixed",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
       "drafted": null,
-      "sent": null,
+      "sent": "2026-11-27",
       "lastChecked": "2026-12-01",
       "resolved": null
     },
@@ -345,35 +345,29 @@
     "entries": [
       "D0801"
     ],
-    "summary": "Forecasts use l + b where the model has l + phi b; the interval's seasonal term is (j+1) mod m (35 % wider for UKgas).",
-    "response": "",
-    "fixedIn": null,
+    "summary": "For ETS(M,Ad,M) the analytical forecast uses the trend multiplier 1 + phi + ... + phi^(h-1) instead of phi + ... + phi^h (at h = 1: l + b instead of l + phi b).",
+    "response": "The maintainer answered on 2026-11-27 (not read); the development NEWS records the fix. The issue is open.",
+    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"forecast.ets() now uses the damping parameter in forecasts and prediction intervals for ETS(M,Ad,M) models\"",
     "followUp": [
-      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+      "When forecast's next release is on CRAN: compare forecastEts's ETS(M,Ad,M) forecasts and ets's amse with R again"
     ],
-    "notes": "Whether to report is the user's decision (HANDOFF, 1.20.0).",
-    "bugReport": {
-      "title": "ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early",
-      "to": "",
-      "body": "",
-      "reproduction": {
-        "code": "fit <- forecast::ets(AirPassengers, model = \"MAM\", damped = TRUE)\nfit$method\nst <- fit$states[nrow(fit$states), ]\nphi <- fit$par[[\"phi\"]]\nc(R_forecast_h1 = forecast::forecast(fit, h = 1)$mean[1], model_l_plus_phi_b = (st[[\"l\"]] + phi * st[[\"b\"]]) * st[[\"s12\"]], l_plus_b = (st[[\"l\"]] + st[[\"b\"]]) * st[[\"s12\"]])\nfit2 <- forecast::ets(UKgas, model = \"ANA\")\nfc2 <- forecast::forecast(fit2, h = 8, level = 95)\nhalf_R <- as.numeric(fc2$upper - fc2$mean)\ncj <- function(j, k) fit2$par[[\"alpha\"]] + fit2$par[[\"gamma\"]] * ((j + k) %% 4 == 0)\nhalf_model <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 0)^2)))\nhalf_shifted <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 1)^2)))\nround(rbind(R = half_R, model = half_model, shifted = half_shifted), 4)",
-        "observed": "> fit <- forecast::ets(AirPassengers, model = \"MAM\", damped = TRUE)\n> fit$method\n[1] \"ETS(M,Ad,M)\"\n> st <- fit$states[nrow(fit$states), ]\n> phi <- fit$par[[\"phi\"]]\n> c(R_forecast_h1 = forecast::forecast(fit, h = 1)$mean[1], model_l_plus_phi_b = (st[[\"l\"]] + phi * st[[\"b\"]]) * st[[\"s12\"]], l_plus_b = (st[[\"l\"]] + st[[\"b\"]]) * st[[\"s12\"]])\n     R_forecast_h1 model_l_plus_phi_b           l_plus_b \n          441.8018           441.7692           441.8018 \n> fit2 <- forecast::ets(UKgas, model = \"ANA\")\n> fc2 <- forecast::forecast(fit2, h = 8, level = 95)\n> half_R <- as.numeric(fc2$upper - fc2$mean)\n> cj <- function(j, k) fit2$par[[\"alpha\"]] + fit2$par[[\"gamma\"]] * ((j + k) %% 4 == 0)\n> half_model <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 0)^2)))\n> half_shifted <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 1)^2)))\n> round(rbind(R = half_R, model = half_model, shifted = half_shifted), 4)\n           [,1]    [,2]    [,3]     [,4]     [,5]     [,6]     [,7]    [,8]\nR       81.7373 83.0161 84.2754 115.3212 116.2311 117.1339 118.0298 141.872\nmodel   81.7373 83.0161 84.2754  85.5163 116.2311 117.1339 118.0298 118.919\nshifted 81.7373 83.0161 84.2754 115.3212 116.2311 117.1339 118.0298 141.872",
-        "expected": "",
-        "observedOn": "R version 4.6.2 (2026-10-29)",
-        "script": "experiments/repro/R008.R"
-      },
-      "environment": [
-        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
-      ],
-      "analysis": "",
-      "suggestion": "",
-      "severity": "low",
-      "evidence": [],
-      "versions": {
-        "forecast": "9.0.2"
+    "notes": "Whether to report is the user's decision (HANDOFF, 1.20.0). Found to be already reported by the user (forecast#1339, 2026-11-26 UTC) when round 3 was read. Its other points: the seasonal variance term is R044 (forecast#1340); ets's amse for damped trends is changed in the development source as well (round 3), not reported.",
+    "submission": {
+      "on": "2026-11-27",
+      "by": "user",
+      "channel": "github",
+      "ref": "robjhyndman/forecast#1339",
+      "url": "https://github.com/robjhyndman/forecast/issues/1339",
+      "text": "differences/reports/sent/R008-2026-11-27.md"
+    },
+    "correspondence": [
+      {
+        "on": "2026-11-27",
+        "from": "the maintainer (comment not read by Claude, to keep the clean room)",
+        "summary": "an answer",
+        "url": "https://github.com/robjhyndman/forecast/issues/1339#issuecomment-7209063703"
       }
-    }
+    ]
   },
   {
     "id": "R009",
@@ -382,7 +376,7 @@
     "component": "croston",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
@@ -397,12 +391,12 @@
       "D0805"
     ],
     "summary": "croston's forecast is its last fitted value, the state before the last observation: series ending in 0, 4 and 100 give the same forecast.",
-    "response": "",
-    "fixedIn": null,
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, fixed in the development version.",
+    "fixedIn": "the development source (round 3; the NEWS has no entry): croston's forecast uses the state after the last observation",
     "followUp": [
-      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+      "When forecast's next release is on CRAN: compare with R again"
     ],
-    "notes": "Listed as candidates to report (HANDOFF, 1.20.0). On 2026-12-01 its other three points became R040 (easter), R041 (hw simple) and R042 (thetaf).",
+    "notes": "Listed as candidates to report (HANDOFF, 1.20.0). On 2026-12-01 its other three points became R040 (easter), R041 (hw simple) and R042 (thetaf). Withdrawn on 2026-12-01: fixed in forecast's development version (nothing to send).",
     "bugReport": {
       "title": "croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds",
       "to": "",
@@ -515,11 +509,11 @@
     "component": "predict.polr",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-19",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-12-01",
       "resolved": null
@@ -530,30 +524,31 @@
     ],
     "entries": [],
     "summary": "The fit uses the offset but predictions on newdata drop it, unlike lm and glm.",
-    "response": "",
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version.",
     "fixedIn": null,
-    "followUp": [
-      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
-    ],
+    "followUp": [],
     "notes": "Judged a MASS bug (polr choices 13); the user was checking it in another repository; also undecided: cauchit, rlm's MM without nsamp, the exact S coefficient.",
     "bugReport": {
-      "title": "predict.polr ignores the offset of newdata",
-      "to": "",
-      "body": "",
+      "title": "predict.polr() ignores the offset of newdata",
+      "to": "e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION)",
+      "body": "A `polr()` fit with `offset()` in its formula uses the offset in the fit, but `predict()` with `newdata` returns the same probabilities for rows that differ only in the offset, equal to those with offset 0. `predict()` for `lm` and `glm` uses the newdata offset.",
       "reproduction": {
         "code": "d <- mtcars\nd$gearO <- factor(d$gear, ordered = TRUE)\nd$off <- d$qsec / 10\nfit <- MASS::polr(gearO ~ wt + offset(off), data = d)\nnd <- data.frame(wt = c(3, 3), off = c(0, 2))\npredict(fit, newdata = nd, type = \"probs\")\neta <- coef(fit)[[\"wt\"]] * nd$wt + nd$off\ncbind(plogis(fit$zeta[1] - eta), plogis(fit$zeta[2] - eta) - plogis(fit$zeta[1] - eta), 1 - plogis(fit$zeta[2] - eta))\npredict(lm(mpg ~ wt + offset(off), data = d), newdata = nd)",
         "observed": "> d <- mtcars\n> d$gearO <- factor(d$gear, ordered = TRUE)\n> d$off <- d$qsec / 10\n> fit <- MASS::polr(gearO ~ wt + offset(off), data = d)\n> nd <- data.frame(wt = c(3, 3), off = c(0, 2))\n> predict(fit, newdata = nd, type = \"probs\")\n          3        4          5\n1 0.8054428 0.176469 0.01808816\n2 0.8054428 0.176469 0.01808816\n> eta <- coef(fit)[[\"wt\"]] * nd$wt + nd$off\n> cbind(plogis(fit$zeta[1] - eta), plogis(fit$zeta[2] - eta) - plogis(fit$zeta[1] - eta), 1 - plogis(fit$zeta[2] - eta))\n          [,1]      [,2]       [,3]\n[1,] 0.8054428 0.1764690 0.01808816\n[2,] 0.3590859 0.5211055 0.11980857\n> predict(lm(mpg ~ wt + offset(off), data = d), newdata = nd)\n      1       2 \n19.4599 21.4599 ",
-        "expected": "",
+        "expected": "for the second row (offset 2) the probabilities 0.3591, 0.5211, 0.1198 (from the fitted coefficients and cut-points with the offset in the linear predictor), not those of the first row (offset 0).",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "script": "experiments/repro/R012.R"
       },
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "",
-      "suggestion": "",
-      "severity": "low",
-      "evidence": [],
+      "analysis": "With the linear predictor eta = x'beta + offset, P(Y <= k) = F(zeta_k - eta). The predictions on newdata take eta = x'beta only: the offset term of the formula is dropped when the model frame of newdata is built, so a fit with an offset predicts as if every new row had offset 0.",
+      "suggestion": "Add the offset of the formula (and an offset argument, if any) evaluated on newdata to the linear predictor, as predict.lm does.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/issue579-round3.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579"
+      ],
       "versions": {
         "MASS": "7.3.66"
       }
@@ -566,7 +561,7 @@
     "component": "auto.arima stepwise search",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
@@ -581,12 +576,12 @@
       "D0803"
     ],
     "summary": "rStats.js continues from the best model's own neighbours.",
-    "response": "",
-    "fixedIn": null,
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, fixed in the development version.",
+    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"auto.arima() stepwise search now searches models without a constant when the null model without one is best\"",
     "followUp": [
-      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+      "When forecast's next release is on CRAN: compare with R again"
     ],
-    "notes": "",
+    "notes": "Withdrawn on 2026-12-01: fixed in forecast's development version (nothing to send).",
     "bugReport": {
       "title": "auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one",
       "to": "",
@@ -617,7 +612,7 @@
     "component": "meanf",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
@@ -632,12 +627,12 @@
       "D0807"
     ],
     "summary": "The interval's n counts the missing values.",
-    "response": "",
-    "fixedIn": null,
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, fixed in the development version.",
+    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"mean_model() and meanf() now exclude missing observations when estimating uncertainty\"",
     "followUp": [
-      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+      "When forecast's next release is on CRAN: compare with R again"
     ],
-    "notes": "",
+    "notes": "Withdrawn on 2026-12-01: fixed in forecast's development version (nothing to send).",
     "bugReport": {
       "title": "meanf with missing values uses the length instead of the number of observed values",
       "to": "",
@@ -1843,7 +1838,7 @@
     "package": "forecast",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
@@ -1860,12 +1855,12 @@
     "entries": [
       "D0805"
     ],
-    "response": "",
-    "fixedIn": null,
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, fixed in the development version.",
+    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"easter() now returns the correct fractions when Easter spans two months or quarters and the series starts in April (or the second quarter) or ends in March (or the first quarter)\"",
     "followUp": [
-      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+      "When forecast's next release is on CRAN: compare with R again"
     ],
-    "notes": "Split from R009 on 2026-12-01 (one report per error).",
+    "notes": "Split from R009 on 2026-12-01 (one report per error). Withdrawn on 2026-12-01: fixed in forecast's development version (nothing to send).",
     "bugReport": {
       "title": "easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series",
       "to": "",
@@ -1897,11 +1892,11 @@
     "package": "forecast",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-12-01",
       "resolved": null
@@ -1913,12 +1908,35 @@
     "entries": [
       "D0805"
     ],
-    "response": "",
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version.",
     "fixedIn": null,
-    "followUp": [
-      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
-    ],
-    "notes": "Split from R009 on 2026-12-01 (one report per error)."
+    "followUp": [],
+    "notes": "Split from R009 on 2026-12-01 (one report per error).",
+    "bugReport": {
+      "title": "hw(initial = \"simple\"): the prediction intervals use the Holt-Winters beta* as the ets beta",
+      "to": "GitHub issues: https://github.com/robjhyndman/forecast/issues",
+      "body": "With `initial = \"simple\"`, `hw()` fits the Holt-Winters recursions, whose trend parameter is beta* (in the ets parameterisation beta = alpha beta*), and stores beta* as `par[\"beta\"]`. The analytical prediction intervals then use the ets variance formula with that beta* in the place of beta. For USAccDeaths the 95% half-width at h = 12 is 1835 where the model gives 1674.",
+      "reproduction": {
+        "code": "fc <- forecast::hw(USAccDeaths, seasonal = \"additive\", initial = \"simple\", h = 13, level = 95)\np <- fc$model$par\np[c(\"alpha\", \"beta\", \"gamma\")]\ncj <- function(beta) p[[\"alpha\"]] + beta * (1:12) + p[[\"gamma\"]] * ((1:12) %% 12 == 0)\nhalf <- function(beta) qnorm(0.975) * sqrt(fc$model$sigma2 * cumsum(c(1, cj(beta)^2)))\nround(rbind(R = as.numeric(fc$upper - fc$mean), with_stored_beta = half(p[[\"beta\"]]), with_alpha_times_beta = half(p[[\"alpha\"]] * p[[\"beta\"]])), 2)",
+        "observed": "> fc <- forecast::hw(USAccDeaths, seasonal = \"additive\", initial = \"simple\", h = 13, level = 95)\n> p <- fc$model$par\n> p[c(\"alpha\", \"beta\", \"gamma\")]\n     alpha       beta      gamma \n0.59500277 0.03129263 0.31924551 \n> cj <- function(beta) p[[\"alpha\"]] + beta * (1:12) + p[[\"gamma\"]] * ((1:12) %% 12 == 0)\n> half <- function(beta) qnorm(0.975) * sqrt(fc$model$sigma2 * cumsum(c(1, cj(beta)^2)))\n> round(rbind(R = as.numeric(fc$upper - fc$mean), with_stored_beta = half(p[[\"beta\"]]), with_alpha_times_beta = half(p[[\"alpha\"]] * p[[\"beta\"]])), 2)\n                        [,1]   [,2]   [,3]   [,4]    [,5]    [,6]    [,7]\nR                     655.06 772.93 884.86 993.28 1099.62 1204.77 1309.35\nwith_stored_beta      655.06 772.93 884.86 993.28 1099.62 1204.77 1309.35\nwith_alpha_times_beta 655.06 768.56 873.04 971.59 1065.98 1157.36 1246.51\n                         [,8]    [,9]   [,10]   [,11]   [,12]   [,13]\nR                     1413.77 1518.35 1623.32 1728.84 1835.05 2020.20\nwith_stored_beta      1413.77 1518.35 1623.32 1728.84 1835.05 2020.20\nwith_alpha_times_beta 1334.00 1420.23 1505.52 1590.11 1674.20 1832.58",
+        "expected": "the half-widths of the ets formula with beta = alpha beta* (the third row): 768.56 instead of 772.93 at h = 2, ..., 1674.20 instead of 1835.05 at h = 12.",
+        "script": "experiments/repro/R041.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "For the additive Holt-Winters model (ETS(A,A,A)) the h-step variance is sigma^2 (1 + sum_{j=1}^{h-1} c_j^2) with c_j = alpha + beta j + gamma 1{j mod m = 0}, where beta is the smoothing parameter of the trend in the error-correction form, beta = alpha beta*. R's half-widths equal this formula with beta* (the second row, to all digits shown), so the intervals are those of another model. The same mix enters the mean of the multiplicative model, which carries the variance.",
+      "suggestion": "Convert beta* to beta = alpha beta* before the variance (or store the converted value in the model).",
+      "severity": "medium",
+      "evidence": [
+        "experiments/issue579-round3.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579"
+      ],
+      "versions": {
+        "forecast": "9.0.2"
+      }
+    }
   },
   {
     "id": "R042",
@@ -1928,11 +1946,11 @@
     "package": "forecast",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-12-01",
       "resolved": null
@@ -1944,12 +1962,35 @@
     "entries": [
       "D0805"
     ],
-    "response": "",
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version.",
     "fixedIn": null,
-    "followUp": [
-      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
-    ],
-    "notes": "Split from R009 on 2026-12-01 (one report per error)."
+    "followUp": [],
+    "notes": "Split from R009 on 2026-12-01 (one report per error).",
+    "bugReport": {
+      "title": "thetaf() with a seasonal adjustment: the interval width is not reseasonalised",
+      "to": "GitHub issues: https://github.com/robjhyndman/forecast/issues",
+      "body": "With the seasonal adjustment (the default for seasonal data), `thetaf()` reseasonalises the mean, but its prediction intervals are the reseasonalised mean plus or minus the width computed on the seasonally adjusted scale: the width grows smoothly with h whatever the seasonal index of the month. For USAccDeaths the 95% half-width is 512 in January (index 0.908) and 813 in June (index 1.087) as if both were on the adjusted scale.",
+      "reproduction": {
+        "code": "fc <- forecast::thetaf(USAccDeaths, h = 12, level = 95)\nidx <- decompose(USAccDeaths, type = \"multiplicative\")$figure\nhalf <- as.numeric(fc$upper - fc$mean)\nround(rbind(mean = as.numeric(fc$mean), half_width = half, seasonal_index = idx[c(1:12)], half_over_index = half / idx), 3)",
+        "observed": "> fc <- forecast::thetaf(USAccDeaths, h = 12, level = 95)\n> idx <- decompose(USAccDeaths, type = \"multiplicative\")$figure\n> half <- as.numeric(fc$upper - fc$mean)\n> round(rbind(mean = as.numeric(fc$mean), half_width = half, seasonal_index = idx[c(1:12)], half_over_index = half / idx), 3)\n                    [,1]     [,2]     [,3]     [,4]     [,5]     [,6]      [,7]\nmean            8270.694 7508.924 8322.125 8554.144 9450.093 9870.934 10822.498\nhalf_width       511.692  584.399  649.012  707.751  761.974  812.588   860.229\nseasonal_index     0.908    0.825    0.915    0.941    1.040    1.087     1.192\nhalf_over_index  563.676  708.625  709.617  752.367  732.742  747.617   721.396\n                     [,8]     [,9]    [,10]    [,11]    [,12]\nmean            10091.841 8944.434 9329.290 8778.913 8990.776\nhalf_width        905.366  948.357  989.483 1028.966 1066.989\nseasonal_index      1.113    0.987    1.030    0.970    0.994\nhalf_over_index   813.694  961.050  960.741 1061.026 1073.613",
+        "expected": "bounds that are the adjusted-scale bounds reseasonalised, that is the half-width times the seasonal index of each month (465 instead of 512 in January, 883 instead of 813 in June).",
+        "script": "experiments/repro/R042.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The model is SES on the seasonally adjusted series y_t / s_t; its forecast distribution of y_{n+h} is s_{n+h} times that of the adjusted series, so the bounds of y are s_{n+h} times the adjusted bounds: both the mean and the width are multiplied by s_{n+h}. Multiplying only the mean makes the interval too narrow where s > 1 and too wide where s < 1.",
+      "suggestion": "Reseasonalise the lower and upper bounds (multiply them by the seasonal index), not only the mean.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/issue579-round3.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579"
+      ],
+      "versions": {
+        "forecast": "9.0.2"
+      }
+    }
   },
   {
     "id": "R043",
@@ -2021,6 +2062,53 @@
         "from": "an R developer (comment not read by Claude, to keep the clean room)",
         "summary": "a comment; the bug's status set to CONFIRMED",
         "url": "https://bugs.r-project.org/show_bug.cgi?id=19293#c2"
+      }
+    ]
+  },
+  {
+    "id": "R044",
+    "title": "Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A))",
+    "package": "forecast",
+    "component": "forecast.ets: the seasonal variance term of ETS(A,N,A) and ETS(M,N,A)",
+    "channel": "github",
+    "url": "https://github.com/robjhyndman/forecast/issues/1340",
+    "status": "fixed",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": "2026-11-27",
+      "lastChecked": "2026-12-01",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/repro/R008.R"
+    ],
+    "entries": [
+      "D0801"
+    ],
+    "summary": "For ETS(A,N,A) and ETS(M,N,A) the seasonal term of the interval coefficients c_j enters at (j + 1) mod m = 0 instead of j mod m = 0 (UKgas: the 95% half-width at h = 4 is 115.32 instead of 85.52).",
+    "response": "The maintainer answered on 2026-11-27 (not read); the development NEWS records the fix. The issue is open.",
+    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"forecast.ets() now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models\"",
+    "followUp": [
+      "When forecast's next release is on CRAN: compare forecastEts's ANA / MNA intervals with R again"
+    ],
+    "notes": "Split from R008 on 2026-12-01; already reported by the user (forecast#1340).",
+    "submission": {
+      "on": "2026-11-27",
+      "by": "user",
+      "channel": "github",
+      "ref": "robjhyndman/forecast#1340",
+      "url": "https://github.com/robjhyndman/forecast/issues/1340",
+      "text": "differences/reports/sent/R044-2026-11-27.md"
+    },
+    "correspondence": [
+      {
+        "on": "2026-11-27",
+        "from": "the maintainer (comment not read by Claude, to keep the clean room)",
+        "summary": "an answer",
+        "url": "https://github.com/robjhyndman/forecast/issues/1340#issuecomment-7209020805"
       }
     ]
   }
