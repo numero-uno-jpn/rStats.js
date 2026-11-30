@@ -242,13 +242,13 @@
     "component": "sparse trace (penalized df)",
     "channel": "email",
     "url": null,
-    "status": "unknown",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-11-29",
       "drafted": "2026-11-29",
-      "sent": null,
-      "lastChecked": null,
+      "sent": "2026-11-29",
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [
@@ -262,10 +262,44 @@
       "D0866"
     ],
     "summary": "R reports df 60.0852; the trace computed in R from R's own variance and penalty is 60.2998 (rStats.js's value).",
-    "response": "",
+    "response": "No answer recorded yet.",
     "fixedIn": null,
     "followUp": [],
-    "notes": "The draft was revised after an outside review; whether the user sent it is not recorded (to confirm)."
+    "notes": "The draft was revised after an outside review; whether the user sent it is not recorded (to confirm). The state was unknown until 2026-12-01: the user sent it by e-mail on 2026-11-29 (the text recorded as sent).",
+    "submission": {
+      "on": "2026-11-29",
+      "by": "user",
+      "channel": "email",
+      "ref": "e-mail to the maintainer (Terry Therneau), 2026-11-29 19:08",
+      "url": null,
+      "text": "differences/reports/sent/R004-2026-11-29.md"
+    },
+    "correspondence": [],
+    "bugReport": {
+      "title": "coxme: the penalized df (fit$df[2]) of a sparse term with correlated random intercepts and slopes does not match tr from the fit's variance",
+      "to": "e-mail: the maintainer of coxme (Terry Therneau, address in DESCRIPTION)",
+      "body": "For a sparse term with correlated random intercepts and slopes, fit$df[2] does not agree with (p + q) - tr(V_bb Sigma^{-1}) from the fit's own variance matrix, while the dense fit and a sparse intercept-only fit agree. (The text as sent is the frozen copy.)",
+      "reproduction": {
+        "code": "suppressPackageStartupMessages(library(coxme))\nset.seed(11)\nn <- 400\nd <- data.frame(g1 = sample(1:80, n, replace = TRUE), g2 = sample(1:60, n, replace = TRUE), s = rep(1:2, n / 2), x = rnorm(n))\nd$time <- rexp(n, exp(0.4 * d$x + rnorm(80, sd = 0.4)[d$g1] + rnorm(60, sd = 0.3)[d$g2] + d$x * rnorm(80, sd = 0.3)[d$g1]))\nd$status <- rbinom(n, 1, 0.75)\nv1 <- 0.2\nv2 <- 0.3\nr <- 0.1\nS <- matrix(c(v1, r * sqrt(v1 * v2), r * sqrt(v1 * v2), v2), 2)\nSi <- solve(S)\nq <- 160\np <- 1\nP <- matrix(0, q, q)\nfor (l in 1:80) { i <- c(l, 80 + l); P[i, i] <- Si }\ntracedf <- function(f) { V <- as.matrix(f$variance); (p + q) - sum(V[1:q, 1:q] * P) }\nfs <- coxme(Surv(time, status) ~ x + (1 + x | g1), data = d, vfixed = list(c(v1, r, v2)), eps = 1e-13, iter.max = 200)\nfd <- coxme(Surv(time, status) ~ x + (1 + x | g1), data = d, vfixed = list(c(v1, r, v2)), sparse = c(1000, 0.02), eps = 1e-13, iter.max = 200)\nfi <- coxme(Surv(time, status) ~ x + (1 | g1), data = d, vfixed = 0.2, eps = 1e-13, iter.max = 200)\nprint(rbind(sparse = c(df = fs$df[2], trace = tracedf(fs)), dense = c(df = fd$df[2], trace = tracedf(fd)), intercept = c(df = fi$df[2], trace = 81 - sum(diag(as.matrix(fi$variance))[1:80]) / 0.2)), digits = 12)",
+        "observed": "> suppressPackageStartupMessages(library(coxme))\n> set.seed(11)\n> n <- 400\n> d <- data.frame(g1 = sample(1:80, n, replace = TRUE), g2 = sample(1:60, n, replace = TRUE), s = rep(1:2, n / 2), x = rnorm(n))\n> d$time <- rexp(n, exp(0.4 * d$x + rnorm(80, sd = 0.4)[d$g1] + rnorm(60, sd = 0.3)[d$g2] + d$x * rnorm(80, sd = 0.3)[d$g1]))\n> d$status <- rbinom(n, 1, 0.75)\n> v1 <- 0.2\n> v2 <- 0.3\n> r <- 0.1\n> S <- matrix(c(v1, r * sqrt(v1 * v2), r * sqrt(v1 * v2), v2), 2)\n> Si <- solve(S)\n> q <- 160\n> p <- 1\n> P <- matrix(0, q, q)\n> for (l in 1:80) { i <- c(l, 80 + l); P[i, i] <- Si }\n> tracedf <- function(f) { V <- as.matrix(f$variance); (p + q) - sum(V[1:q, 1:q] * P) }\n> fs <- coxme(Surv(time, status) ~ x + (1 + x | g1), data = d, vfixed = list(c(v1, r, v2)), eps = 1e-13, iter.max = 200)\nWarning message: For numerical accuracy, tolerance should be < eps\n> fd <- coxme(Surv(time, status) ~ x + (1 + x | g1), data = d, vfixed = list(c(v1, r, v2)), sparse = c(1000, 0.02), eps = 1e-13, iter.max = 200)\nWarning message: For numerical accuracy, tolerance should be < eps\n> fi <- coxme(Surv(time, status) ~ x + (1 | g1), data = d, vfixed = 0.2, eps = 1e-13, iter.max = 200)\nWarning message: For numerical accuracy, tolerance should be < eps\n> print(rbind(sparse = c(df = fs$df[2], trace = tracedf(fs)), dense = c(df = fd$df[2], trace = tracedf(fd)), intercept = c(df = fi$df[2], trace = 81 - sum(diag(as.matrix(fi$variance))[1:80]) / 0.2)), digits = 12)\n                     df         trace\nsparse    60.0851738826 60.2997603116\ndense     60.1439653271 60.1439653271\nintercept 31.6167248779 31.6167248779",
+        "expected": "df equal to the trace for the sparse fit as for the dense one: 60.2998 (the sparse fit reports 60.0852)",
+        "script": "experiments/repro/R004.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The effective degrees of freedom of a penalized fit are (p + q) - tr(V_bb Sigma^{-1}), with V_bb the random-effects block of the inverse information. It matches df[2] for the dense fit and for a sparse fit with intercepts only, so the difference is specific to sparse terms with several correlated coefficients per level.",
+      "suggestion": "",
+      "severity": "medium",
+      "evidence": [
+        "experiments/survival126-coxme-report.R",
+        "experiments/survival126-coxme-report2.R"
+      ],
+      "versions": {
+        "coxme": "2.2.22"
+      }
+    }
   },
   {
     "id": "R005",
