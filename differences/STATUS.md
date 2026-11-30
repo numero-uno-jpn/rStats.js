@@ -21,8 +21,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 845 | not a question of a bug in R |
-| `suspected` | 2 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 37 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `suspected` | 1 | an error in R is suspected (from the output; not yet confirmed) |
+| `confirmed` | 38 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
@@ -220,7 +220,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 |---|---|---|---|---|---|---|
 | [R001](https://bugs.r-project.org/show_bug.cgi?id=19369) | R (stats) | Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models | acknowledged | 2026-11-27 |  | D0799 |
 | [R002](https://bugs.r-project.org/show_bug.cgi?id=19370) | R (stats) | Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls | sent | 2026-11-27 | 2026-12-01 | D0800 |
-| [R003](https://github.com/rvlenth/emmeans/issues/598) | emmeans | mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics | acknowledged | 2026-11-29 |  | D0845 |
+| [R003](https://github.com/rvlenth/emmeans/issues/598) | emmeans | mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics | acknowledged | 2026-11-29 | 2026-12-01 | D0845 |
 | R004 | coxme | The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix | sent | 2026-11-29 | 2026-12-01 | D0866 |
 | R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | sent | 2026-11-30 | 2026-12-01 | D0890 |
 | R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | sent | 2026-11-27 | 2026-12-01 | D0804 |
@@ -304,7 +304,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0804 | confirmed | forecast | R006, R007 | ndiffs(test = "pp") uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current … |
 | D0805 | confirmed |  | R009, R040, R041, R042 | croston forecasts from the state after the last observation; easter(easterMon = true) on quarterly data gives … |
 | D0807 | confirmed | base-r | R014 | meanf with a missing value: the interval uses the number of observed values (R uses the length). |
-| D0845 | suspected | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
+| D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D0866 | confirmed | coxme | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
 | D0890 | confirmed | pROC | R005 | pROC: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and … |
 

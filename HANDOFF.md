@@ -81,7 +81,7 @@ Bugzilla の出す順の提案: 1. 深刻さ中の 5 件 (R010 ansari.test・R01
 3. R031 merge (NA と文字列 "NA" の例を先に書き直してから) と R024 optim CG。4. R023 residuals.glm は最後か、出さない
 (収束していない当てはめで自由度 0 という珍しい組み合わせ)。送ったら `report submit`、返事は `report reply` で記録する。
 返事待ち: 返事なし 5 件 (R002 stl・R004 coxme・R005 pROC・R006 urca・R011 splinefunH)、議論中 3 件 (R001 HoltWinters・
-R003 emmeans・R043 fisher.test)。
+R003 emmeans・R043 fisher.test)。R003 は作者がバグと認めた (11-29、返事の要旨は台帳に、D0845 は confirmed)。
 **(済み) 以前の確かめ事項:** 1. コミット・push してよいか。2. 新しい r-bug 34 件 (STATUS の R の誤りの表、`due` に報告のない
 疑いとして出る) を報告の候補にするか。3. topic のパターンは機械的なので漏れ・誤りが残る (分野と分類は全件読んで直した)。
 

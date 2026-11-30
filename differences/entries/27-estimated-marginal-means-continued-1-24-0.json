@@ -29,8 +29,8 @@
       "classification": "r-bug",
       "classSource": "keyword",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the correlation of the two one-sided statistics derived and checked by simulation (experiments/emmeans124-log.md); reported, no answer yet"
+        "verdict": "confirmed",
+        "basis": "the maintainer agreed it is a bug (rvlenth/emmeans#598, 2026-11-29)"
       },
       "reports": [
         "R003"

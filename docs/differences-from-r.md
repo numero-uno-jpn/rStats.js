@@ -117,7 +117,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0845 | 1.24.0 | mvt for equivalence tests uses the correlation of the statistics | (R's error not imitated). With `delta` and `side` 0 the statistics are (\|Q − θ₀\| − δ)/SE; near the boundary they behave as s_j (Q_j − θ_j)/SE_j, s_j the sign of Q_j − θ₀, so their correlation is s_i s_j ρ_ij. R uses ρ_ij, the correlation of the estimates; when ρ_ij > 0 and the signs differ this makes its adjusted p values too small (the familywise error rate is not controlled). The two agree when the estimates have one sign (two contrasts of opposite signs: 0.0027574 in R, 0.0025922 in rStats.js). The signs are those of the estimates (a plug-in): near θ₀ they can change with the data, and the p values with them. | R: equivalence; error of R: suspected; reports: R003 |
+| D0845 | 1.24.0 | mvt for equivalence tests uses the correlation of the statistics | (R's error not imitated). With `delta` and `side` 0 the statistics are (\|Q − θ₀\| − δ)/SE; near the boundary they behave as s_j (Q_j − θ_j)/SE_j, s_j the sign of Q_j − θ₀, so their correlation is s_i s_j ρ_ij. R uses ρ_ij, the correlation of the estimates; when ρ_ij > 0 and the signs differ this makes its adjusted p values too small (the familywise error rate is not controlled). The two agree when the estimates have one sign (two contrasts of opposite signs: 0.0027574 in R, 0.0025922 in rStats.js). The signs are those of the estimates (a plug-in): near θ₀ they can change with the data, and the p values with them. | R: equivalence; error of R: confirmed; reports: R003 |
 
 <a id="r-bug-time-series"></a>
 

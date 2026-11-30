@@ -176,7 +176,7 @@
       "found": "2026-11-29",
       "drafted": null,
       "sent": "2026-11-29",
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -187,13 +187,12 @@
       "D0845"
     ],
     "summary": "The two one-sided statistics of an equivalence test have the correlation with the sign reversed; emmeans uses the correlation of the estimates.",
-    "response": "The maintainer answered on 2026-11-29 (not read by Claude, to keep the clean room: emmeans is GPL). The issue is open; its label 'bug' was set by the user with the report.",
+    "response": "The maintainer agreed it is a bug on 2026-11-29 and will fix it (the user passed on the answer, 2026-12-01).",
     "fixedIn": null,
     "followUp": [
-      "Check the issue for the maintainer's answer",
-      "When fixed: compare the mvt equivalence fixtures with R again"
+      "When the fix is released: compare emmeans' mvt adjustment of equivalence tests with R again (rStats.js uses the correlation of the statistics, with the signs)"
     ],
-    "notes": "Recorded from GitHub on 2026-12-01: the issue's body (the user's) and the dates; the maintainer's comment was not read.",
+    "notes": "Recorded from GitHub on 2026-12-01: the issue's body (the user's) and the dates; the maintainer's answer was passed on by the user on 2026-12-01 (no code in it).",
     "submission": {
       "on": "2026-11-29",
       "by": "user",
@@ -205,8 +204,8 @@
     "correspondence": [
       {
         "on": "2026-11-29",
-        "from": "the maintainer (comment not read by Claude, to keep the clean room)",
-        "summary": "an answer",
+        "from": "the maintainer (Russ Lenth)",
+        "summary": "agrees that it is a bug and needs to be fixed (\"I think you're right\"); will look into the code of the adjustment, which may make the fix more complicated than it is in principle; will keep the user posted",
         "url": "https://github.com/rvlenth/emmeans/issues/598#issuecomment-7250548650"
       }
     ],
