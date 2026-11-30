@@ -82,3 +82,26 @@ the lower triangle) differ by 2 to 9.
   every draw for sizes (1, 4) but half of them or fewer for (2, 3), (3, 4), (5, 7), (4, 2): the rule for two or more
   values of the first sample is not found. Left as a Choice (go on probing, or rStats.js's own draw documented as not
   R's stream, as rbinom's BTPE: D0427).
+
+## 7. The influence measures of glm (core129-glminf*.R, 2026-12-01)
+
+Fits: binomial (0/1, cbind with sizes, proportions with weights), poisson (with and without prior weights), Gamma
+(log link), gaussian, quasipoisson. The help page of `influence.measures` (read as text) says the lm method serves glm
+and "these were updated for R 4.6 to use working residuals and weights" (`weighted.residuals`), and that the glm values
+are Williams's (1987) approximations.
+
+- 7 (candidates from the fit's parts): dfbeta = (X'WX)^-1 x_i wr_i / (1 - h_i) with wr = sqrt(working weights) times
+  the working residuals (= `weighted.residuals`, the Pearson residuals at the weights of the last QR: 1e-7 from
+  `residuals(type = "pearson")` at the converged mean). lm.influence's sigma(i) is the lm formula with wr (exact). The
+  Williams likelihood residual, sigma(i) from the deviance residuals and the other candidates miss (0.1 to 5).
+- 7b, 7c: for gamma, gaussian and quasipoisson (estimated dispersion) every measure is the lm formula with wr and
+  sigma(i) (2e-16), except rstudent, which uses the Pearson residuals: rp / (sigma(i) sqrt(1 - h)) (exact; with wr
+  1.9e-6 off). Williams's residual is not used in R 4.6.
+- 7d: for binomial and poisson (dispersion 1), sigma(i) is replaced by 1 in dfbetas (dfbeta / sqrt(c_jj)), dffits
+  (wr sqrt(h) / (1 - h)) and rstudent (rp / sqrt(1 - h)), all exact; lm.influence's sigma stays the lm formula. The
+  flags are the lm rules with these values (0 differences); Cook's distance is `cooks.distance`. covratio is not
+  1 / (1 - h) (0.5 off).
+- 7e: covratio's implied ratio q = (covratio (1 - h))^(1/(2p)) equals sigma(i) / s (s = sqrt(sum(wr^2) / d)) for
+  quasipoisson, but not for binomial and poisson; it equals sqrt(d / (d - 1 + t^2)) with t = rstudent (row 1 of the
+  binomial: 1.05866 against 1.05865; row 3: 0.87868 both). So **covratio = 1 / ((1 - h) ((d - 1 + t^2) / d)^p)** with
+  t R's rstudent of the family: the same as (sigma(i) / s)^(2p) / (1 - h) for lm and the estimated dispersions.
