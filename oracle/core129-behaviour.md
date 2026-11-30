@@ -1,0 +1,71 @@
+# How R's influence diagnostics, contingency tables, multivariate basics and the remaining distributions behave (1.29.0)
+
+The behaviour of R 4.6.2 (x86_64) found in the experiments of `experiments/core129-log.md` (sections in brackets),
+and what rStats.js does. Clean room: R's help pages, the papers and the exported functions' output only.
+
+Decided with the user before the work (2026-12-01): the names after the model (`lmDfbetas`, `glmDfbetas`,
+`lmInfluenceMeasures`, `glmRstudent`, beside `lmCooksDistance`); the tables of loglin and loglm
+(`{ counts, dim, names, levels }`); pbirthday and qbirthday with R's approximation by default and `exact: true`.
+
+## Influence diagnostics (log 1)
+
+Belsley, Kuh and Welsch (1980); Cook and Weisberg (1982); the help page of `influence.measures`. With the weighted
+residuals r = sqrt(w) e, the leverages h, s the residual standard error, p the rank and d = n - p:
+
+- s_(i)^2 = (d s^2 - r_i^2 / (1 - h_i)) / (d - 1); rstudent = r / (s_(i) sqrt(1 - h));
+- dfbeta_i = (X'WX)^-1 x_i sqrt(w_i) r_i / (1 - h_i) (the change of the coefficients when row i is left out, R's
+  `lm.influence(fit)$coefficients`), dfbetas = dfbeta / (s_(i) sqrt(diag (X'WX)^-1));
+- dffits = rstudent sqrt(h / (1 - h)); covratio = (s_(i) / s)^(2p) / (1 - h);
+- the flags of `influence.measures`: |dfbetas| > 1, |dffit| > 3 sqrt(p / d), |1 - cov.r| > 3 p / d,
+  pf(cook.d, p, d) > 0.5, hat > 3 p / n.
+- Rows of weight 0 are left out; an aliased column is left out (its dfbeta column absent); a row with hat 1 has dfbeta
+  and dfbetas 0, sigma(i) = s, and NaN dffits, covratio, rstudent and Cook's distance, with no flag for those (R: NA).
+- glm: the same measures from the IRLS fit (its working weights and Pearson residuals), rstudent as Williams's (1987)
+  likelihood residual; the exact form is checked against R's output in the implementation (log 7).
+
+## Contingency tables (log 2)
+
+- `xtabs(formula, data, { weights?, addNA?, dropUnusedLevels? })`: counts (or the sum of the left-hand variable) by
+  the right-hand variables; rows with a missing value left out unless `addNA` (a level "NA", last); character levels
+  sorted, numbers as numbers, given levels in their order (unused kept unless `dropUnusedLevels`).
+- `ftable(table, { rowVars?, colVars? })`: the flat table, by default the last variable in the columns, the last row
+  variable fastest; returns the rows' and columns' labels and the values row by row.
+- `addmargins(table, { margins?, fun?, name? })`: margins named "Sum" (or the given name and function).
+- `propTable(table, margin?)` (`proportions`), `marginTable(table, margin?)` (`marginSums`): NaN where a margin is 0.
+
+## Multivariate basics (log 3)
+
+- `mahalanobis(x, center, cov, { inverted? })`, `covWt(x, { wt?, cor?, center?, method? })` (weights scaled to sum 1;
+  "unbiased" divides by 1 - sum(w^2)), `cov2cor`.
+- `princomp(x, { cor?, covmat?, scores? })`: the covariance with divisor n; sdev, loadings, center, scale, scores,
+  n.obs; `princompSummary` (the proportions), `princompPredict`.
+- `varimax(loadings, { normalize?, eps? })`, `promax(loadings, { m? })`: loadings and rotmat.
+
+## The remaining distributions (log 4 to 6)
+
+- `psmirnov(q, sizes, { z?, alternative?, exact?, lowerTail?, logP? })`: the lower tail P(D < q) as R; the upper
+  P(D >= q); ties through `z`; `exact: false` the asymptotic form. `qsmirnov`, `rsmirnov`.
+- `pbirthday(n, { classes?, coincident?, exact? })`, `qbirthday(prob, { classes?, coincident?, exact? })`.
+- `rWishart(n, df, sigma)`: R's stream (log 5: per column the chi-squared then the normals above, W = (UR)'(UR)).
+
+## Choices (R not imitated, or decided for rStats.js)
+
+Choices 1, 3, 4 and 5 decided by the user on 2026-12-01 (as recommended); 2 and 6 not asked yet (2 proceeds as
+recommended for now, 6 is probed further), to be confirmed.
+
+1. **[decided 2026-12-01: as recommended] One residual degree of freedom (n = p + 1)**: leaving any row out gives an exact fit, so s_(i) is 0 / 0. R gives
+   NaN for some rows and Inf for others, as rounding falls (sigma(i), covratio; dffits and rstudent NaN or 0).
+   Recommended: NaN for every row (the measures that need s_(i) have no value), documented.
+2. **[provisional: as recommended, to confirm] A row with hat value 1**: R's values (dfbeta and dfbetas 0, sigma(i) = s, NaN for the rest), and its flags of
+   dffit, cov.r and cook.d (R: NA) as `null`. Recommended: as R.
+3. **[decided 2026-12-01: as recommended] The order of character levels in xtabs**: rStats.js sorts by code point (as its other factors: D0724); R sorts in
+   the locale (different only for mixed case and non-ASCII letters). Recommended: code point, documented.
+4. **[decided 2026-12-01: as recommended] The signs of princomp's loadings** (and its scores): eigenvectors are defined up to sign, and rStats.js's eigen
+   may give the opposite sign to R's (D0568). Recommended: each column oriented so that its largest absolute element
+   is positive (as cmdscale, D0690), compared with R up to sign, documented.
+5. **[decided 2026-12-01: as recommended] qsmirnov at the ends**: R gives Inf (with the warning "no non-missing arguments to min") at p = 1, and -1 for the
+   one-sided statistic at p = 0. Recommended: the largest value of the support at p = 1 (1) and the smallest at p = 0
+   (0 for D+ and D-), documented.
+6. **[open: probing] rsmirnov's random stream**: R's draws are reproduced for a first sample of one value, not yet for more (log 6).
+   Recommended: probe further for a bounded time; if not found, rStats.js's own draw of the same distribution (exact,
+   from the stream in its own way), documented as not R's stream (as rbinom's BTPE, D0427).

@@ -266,6 +266,21 @@ const REFERENCE_FUNCTIONS = [
   "mjca.default",
   // stats autocorrelation (time series, 1.11.0): R's own code, GPL like the packages
   "acf", "pacf", "pacf.default", "ccf", "print.acf", "plot.acf",
+  // R's own statistics of the plan of 2026-12-01 (1.29.0 to 1.33.0): stats, splines and stats4, GPL like the packages.
+  // Names that are also everyday words of R (line, smooth, alias, proj, mle) are listed too: they may only be called.
+  "influence.measures", "lm.influence", "influence", "dfbeta", "dfbetas", "dffits", "covratio", "hatvalues",
+  "rstudent", "rstandard", "cooks.distance", "xtabs", "ftable", "addmargins", "prop.table", "proportions",
+  "margin.table", "marginSums", "mahalanobis", "cov.wt", "cov2cor", "princomp", "predict.princomp",
+  "summary.princomp", "loadings", "varimax", "promax", "psmirnov", "qsmirnov", "rsmirnov", "pbirthday", "qbirthday",
+  "rWishart", "loess", "predict.loess", "loess.control", "loess.smooth", "scatter.smooth", "smooth.spline",
+  "predict.smooth.spline", "supsmu", "ksmooth", "runmed", "smooth", "smoothEnds", "isoreg", "lowess", "nlm", "nlminb",
+  "constrOptim", "polyroot", "optim", "optimize", "optimise", "uniroot", "optimHess", "mle", "profile", "confint",
+  "fft", "mvfft", "nextn", "convolve", "spec.pgram", "spec.taper", "spec.ar", "spectrum", "cpgram", "kernel",
+  "kernapply", "df.kernel", "bandwidth.kernel", "is.tskernel", "StructTS", "KalmanLike", "KalmanRun", "KalmanSmooth",
+  "KalmanForecast", "makeARIMA", "tsSmooth", "tsdiag", "arima.sim", "ARMAacf", "ARMAtoMA", "acf2AR", "model.tables",
+  "se.contrast", "proj", "replications", "alias", "dummy.coef", "bs", "ns", "splineDesign", "interpSpline",
+  "periodicSpline", "backSpline", "splineKnots", "splineOrder", "polySpline", "xyVector", "ppr", "medpolish", "line",
+  "free1way.test", "free1way",
   // Propensity score matching (1.12.0): the exported functions and S3 methods of Matching, cobalt and tableone,
   // and survival's clogit
   "balanceUV", "GenMatch", "ks.boot", "Match", "MatchBalance", "Matchby", "print.summary.ks.boot",
