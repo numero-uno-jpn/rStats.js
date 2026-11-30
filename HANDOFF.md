@@ -43,6 +43,10 @@ PR#18711 で直っている可能性 → 送る前に R-devel で確かめる。
 本文を直し r-inaccurate、R029 取り下げ。D0662 (epiR rval) は n と power を両方与えた呼び出しのときだけ → 本文を直し
 not-a-bug、R038 から外した。R022 (gaussian の AIC) は PR#16008 として R-devel で修正済み → 取り下げ (fixedIn に記録)。
 D0135 (psych の勾配) だけ未決。送る候補は 25 件 (candidate)。どれを送るか、R-devel での確認をどうするかはユーザーと決める。
+**R-devel での確認 (同日、ユーザーの指示で push とイメージ):** `oracle/Dockerfile.rdevel` → イメージ `rstats-rdevel-amd64`
+(R-devel r91005、2026-11-28、`RDscript` で流す。jsonlite は -O0 で入れる: 模擬実行の gcc が -O2 で落ちた)。
+`experiments/rdevel579.R` を R 4.6.2 と R-devel で: R022 と D0078 (wilcox.test の 1 標本の区間) は R-devel で修正済み、ほかの R 本体の
+候補 (R010・R018 の D0079・R021・R023・R024・R027・R028・R031・R032・R036・R037) は R-devel でも残る。送るかはユーザーと決める。
 **(済み) 以前の確かめ事項:** 1. コミット・push してよいか。2. 新しい r-bug 34 件 (STATUS の R の誤りの表、`due` に報告のない
 疑いとして出る) を報告の候補にするか。3. topic のパターンは機械的なので漏れ・誤りが残る (分野と分類は全件読んで直した)。
 

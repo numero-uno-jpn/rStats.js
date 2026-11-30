@@ -285,7 +285,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0242",
       "D0244"
@@ -294,7 +296,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R010).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Found in 0.7.0; no report recorded."
+    "notes": "Found in 0.7.0; no report recorded. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R011",
@@ -503,16 +505,17 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
-      "D0078",
       "D0079"
     ],
     "summary": "The conditional exact interval: the one-sample lower end uses a strict tail (one Walsh average off, never -Inf), and an end at the first or last value is reported with tail 0, which overstates the level",
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R018).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. R-devel r91005 (2026-11-28) gives the classical one-sample interval (D0078: [1.165, 2.37], and -Inf for c(1, 2, 2, 3)); the two-sample end reported with tail 0 (D0079: [-4, Inf] at level 1) is still there. The report is about D0079 only."
   },
   {
     "id": "R019",
@@ -585,7 +588,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0087"
     ],
@@ -593,7 +598,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R021).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R022",
@@ -620,7 +625,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R022).",
     "fixedIn": "R-devel (4.7.0): \"glm() with zero weights now provides correct AIC and logLik(), fixing PR#16008\" (NEWS)",
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Already reported (PR#16008) and fixed in R-devel; nothing to send. Not ours to send: withdrawn, with the fix recorded in fixedIn."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Already reported (PR#16008) and fixed in R-devel; nothing to send. Not ours to send: withdrawn, with the fix recorded in fixedIn. Checked on R-devel r91005: the AIC of the fit with a row of weight 0 is that of the fit without it."
   },
   {
     "id": "R023",
@@ -639,7 +644,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0102"
     ],
@@ -647,7 +654,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R023).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R024",
@@ -666,7 +673,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0106"
     ],
@@ -674,7 +683,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R024).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R025",
@@ -748,17 +757,17 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0192"
     ],
     "summary": "qbinom(-1e10, 1e5, 0.01, log.p = TRUE) returns 37 although F(0) already exceeds p (the search stops early)",
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R027).",
     "fixedIn": null,
-    "followUp": [
-      "Before sending: run on R-devel (PR#18711 changed qbinom's inversion)"
-    ],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "followUp": [],
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R028",
@@ -777,7 +786,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0220"
     ],
@@ -785,7 +796,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R028).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R029",
@@ -858,7 +869,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0261"
     ],
@@ -866,7 +879,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R031).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R032",
@@ -885,7 +898,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0280"
     ],
@@ -893,7 +908,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R032).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R033",
@@ -993,7 +1008,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0359"
     ],
@@ -1001,7 +1018,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R037",
@@ -1020,7 +1037,9 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/rdevel579.R"
+    ],
     "entries": [
       "D0374"
     ],
@@ -1028,7 +1047,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R037).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
   },
   {
     "id": "R038",

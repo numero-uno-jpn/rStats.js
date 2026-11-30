@@ -235,7 +235,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | candidate |  | 2026-11-30 | D0262, D0263 |
 | R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | candidate |  | 2026-11-30 | D0068 |
 | R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | candidate |  | 2026-11-30 | D0071 |
-| R018 | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval | candidate |  | 2026-11-30 | D0078, D0079 |
+| R018 | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval | candidate |  | 2026-11-30 | D0079 |
 | R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | withdrawn |  | 2026-11-30 | D0081 |
 | R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | candidate |  | 2026-11-30 | D0086 |
 | R021 | R (stats) | glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici | candidate |  | 2026-11-30 | D0087 |
@@ -264,7 +264,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 |---|---|---|---|---|
 | D0068 | confirmed | epiR | R016 | epiR's score interval of the odds ratio (OR.strata.score of epi.2by2) — steps of 0.1% from 1.1 times (or … |
 | D0071 | confirmed | Exact | R017 | Exact's two-sided "square" Boschloo test — the region is completed by Barnard's convexity, which the … |
-| D0078 | confirmed | base-r | R018 | wilcox.test(x, conf.int = TRUE) (one sample or paired), exact with ties or zeros (the conditional interval of … |
+| D0078 | confirmed | base-r |  | wilcox.test(x, conf.int = TRUE) (one sample or paired), exact with ties or zeros (the conditional interval of … |
 | D0079 | confirmed | base-r | R018 | wilcox.test(x, y, conf.int = TRUE), exact with ties (the conditional interval of R 4.6) — an end at the first … |
 | D0086 | confirmed | dunn.test | R020 | dunn.test's step-wise adjustments (holm, hs, hochberg, bh, by) with tied p-values — ties ranked in the order … |
 | D0087 | confirmed |  | R021 | glm where an IRLS step increases the deviance (binomial y ~ x with all weights 1000) — glm.fit accepts the … |
@@ -337,4 +337,5 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R037 candidate: decide whether to send (R (stats): integrate over reversed infinite ranges: integrate)
 - R038 candidate: decide whether to send (epiR: epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs)
 - R039 candidate: decide whether to send (exact2x2: power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power)
+- D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
