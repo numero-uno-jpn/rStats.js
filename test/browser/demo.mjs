@@ -596,6 +596,8 @@ async function testCompare(page) {
     check("compare: notice without examples.json", (await page.$$(tid("compare-missing"))).length === 1);
     return;
   }
+  // the examples are computed off the page's thread (demo/exampleWorker.js): wait for the last result
+  await page.waitForSelector(`${tid("compare-summary")}[data-done="true"]`, { timeout: 120000 });
   const d = await page.$eval(tid("compare-summary"), (e) => ({ ...e.dataset }));
   check(`compare: all ${exampleCount} examples pass`, Number(d.total) === exampleCount && Number(d.pass) === exampleCount && Number(d.fail) === 0, JSON.stringify(d));
   if (Number(d.fail) > 0) {
@@ -723,6 +725,42 @@ try {
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
     check("?src=local: local source", (await page.getAttribute(tid("status"), "data-source")) === "local");
     check("?src=local: no page errors", errors.length === 0, errors.join(" | "));
+    await context.close();
+  }
+  // ?worker=0: the examples computed on the page itself (the fallback when no worker can be used) agree with R too
+  {
+    const { context, page, errors } = await openDemo(browser, { query: "?worker=0#compare" });
+    await page.waitForSelector(`${tid("compare-summary")}[data-done="true"]`, { timeout: 120000 });
+    const d = await page.$eval(tid("compare-summary"), (e) => ({ ...e.dataset }));
+    check(`?worker=0: all ${exampleCount} examples pass`, Number(d.total) === exampleCount && Number(d.pass) === exampleCount, JSON.stringify(d));
+    check("?worker=0: no page errors", errors.length === 0, errors.join(" | "));
+    await context.close();
+  }
+  // the page is ready before the examples are computed, and stays responsive while they are
+  {
+    const { context, page, errors } = await openDemo(browser);
+    await page.waitForSelector(`${tid("status")}[data-state="ready"]`, { timeout: 20000 });
+    const t = await page.evaluate(async () => {
+      const pending = document.querySelectorAll('[data-testid="example-status"].badge-pending').length;
+      // the longest gap between animation frames while the examples are computed
+      let worst = 0;
+      let last = performance.now();
+      const t0 = last;
+      await new Promise((resolve) => {
+        const tick = (now) => {
+          worst = Math.max(worst, now - last);
+          last = now;
+          if (!document.querySelector('[data-testid="example-status"].badge-pending') || now - t0 > 60000) resolve();
+          else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      return { pending, worst: Math.round(worst), total: Math.round(performance.now() - t0) };
+    });
+    check("examples: pending when the page is ready", t.pending > 0, JSON.stringify(t));
+    check("examples: the page stays responsive (no frame gap over 1 s)", t.worst < 1000, JSON.stringify(t));
+    console.log(`  examples computed in ${(t.total / 1000).toFixed(1)} s after ready; longest frame gap ${t.worst} ms`);
+    check("worker run: no page errors", errors.length === 0, errors.join(" | "));
     await context.close();
   }
   // the plotting libraries unavailable: a message and the demo's own SVG

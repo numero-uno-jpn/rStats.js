@@ -20,6 +20,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   for the width of their block and highlighted by highlight.js (loaded from jsDelivr when a code block is first shown;
   without them the code is shown as before).
 - **The demo shows the busy cursor while the library loads** (until the status line says it is ready, or fails).
+- **The demo's examples are computed in a Web Worker** (`demo/exampleWorker.js`): the page is ready in about a second instead of ten, the example cards say "computing" until their result arrives (the open tab's first), and the page stays responsive meanwhile; without a worker the page computes them itself, one per task (`?worker=0`).
 
 ## 1.28.0 - 2026-11-30
 

@@ -3,6 +3,7 @@
 
 import { getLang, t } from "./i18n.js";
 import { codeBlock, fmt, fmtRelErr, fmtValue, h, select, setChildren, checkbox } from "./util.js";
+import { makeRunner } from "./exampleEval.js";
 
 export const TABS = ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "causal", "linalg", "numerics", "plots"];
 
@@ -16,15 +17,6 @@ export function parseR(s) {
   if (v === "TRUE") return 1;
   if (v === "FALSE") return 0;
   return Number(v);
-}
-
-/** Flattens a returned value into numbers (nested arrays and typed arrays). */
-function flatten(v) {
-  if (typeof v === "number") return [v];
-  if (typeof v === "boolean") return [Number(v)];
-  if (ArrayBuffer.isView(v)) return Array.from(v);
-  if (Array.isArray(v)) return v.flatMap(flatten);
-  throw new TypeError(t("cmp.notNumeric"));
 }
 
 /** Largest relative error (absolute where R's value is 0); Infinity if NaN/Inf do not match or lengths differ. */
@@ -44,35 +36,124 @@ export function maxRelErr(js, r) {
   return worst;
 }
 
-/** Evaluates every example once and caches the results on ctx. */
+/** The examples that take a second or more: computed after the others of their tab */
+const SLOW = new Set(["mvt-probabilities", "lmer-confint-sim", "many-one", "glmer-confint-sim", "clmm-judges"]);
+
+/** Compares an example's result with R's and sets its status (as the demo always has) */
+function settle(entry, res) {
+  entry.value = res.value ?? null;
+  entry.jsError = res.jsErrorKey ? `TypeError: ${t(res.jsErrorKey)}` : (res.jsError ?? null);
+  if (entry.rStatus === "noR") entry.status = "noR";
+  else {
+    if (entry.rError != null || entry.jsError != null) entry.pass = entry.rError != null && entry.jsError != null;
+    else {
+      entry.relErr = maxRelErr(entry.value, entry.rValue);
+      entry.pass = entry.relErr <= entry.tol;
+    }
+    entry.status = entry.pass ? "pass" : "fail";
+  }
+}
+
+/** The order of computation: the open tab's examples, then the others; the slow ones after the others of their tab */
+function orderFor(ctx, tab) {
+  const rank = (e) => (e.ex.tab === tab ? 0 : 2) + (SLOW.has(e.ex.id) ? 1 : 0);
+  return ctx.evaluated
+    .filter((e) => e.status === "pending")
+    .map((e, i) => [rank(e), i, e.ex.id])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .map((x) => x[2]);
+}
+
+/**
+ * Every example's entry, at once and pending; the results come from demo/exampleWorker.js (off the page's thread)
+ * and are announced to ctx.onExample's listeners as they arrive. Without a worker (or when its library cannot be
+ * loaded) the page computes them itself, one per task.
+ */
 export function evaluateAll(ctx) {
   if (ctx.evaluated) return ctx.evaluated;
-  const names = Object.keys(ctx.lib);
-  const fns = names.map((n) => ctx.lib[n]);
   const results = ctx.rResults?.results ?? {};
+  ctx.exampleListeners = new Set();
+  ctx.onExample = (fn) => ctx.exampleListeners.add(fn);
+  ctx.examplesDone = false;
   ctx.evaluated = (ctx.examples ?? []).map((ex) => {
-    const tol = ex.tol ?? 1e-12;
-    const entry = { ex, tol, value: null, jsError: null, rValue: null, rError: null, relErr: NaN, pass: false, status: "fail" };
-    try {
-      entry.value = flatten(new Function(...names, `return (${ex.js});`)(...fns));
-    } catch (e) {
-      entry.jsError = `${e?.name ?? "Error"}: ${e?.message ?? e}`;
-    }
+    const entry = { ex, tol: ex.tol ?? 1e-12, value: null, jsError: null, rValue: null, rError: null, relErr: NaN, pass: false, status: "pending" };
     const r = results[ex.id];
-    if (r == null) entry.status = "noR";
+    if (r == null) entry.rStatus = "noR";
     else if (Array.isArray(r)) entry.rValue = r.map(parseR);
     else entry.rError = r.error ?? "error";
-    if (entry.status !== "noR") {
-      if (entry.rError != null || entry.jsError != null) {
-        entry.pass = entry.rError != null && entry.jsError != null;
-      } else {
-        entry.relErr = maxRelErr(entry.value, entry.rValue);
-        entry.pass = entry.relErr <= tol;
-      }
-      entry.status = entry.pass ? "pass" : "fail";
-    }
     return entry;
   });
+  const byId = new Map(ctx.evaluated.map((e) => [e.ex.id, e]));
+  let left = ctx.evaluated.length;
+  const announce = (entry) => {
+    if (entry) for (const fn of ctx.exampleListeners) fn(entry);
+    if (left === 0 && !ctx.examplesDone) {
+      ctx.examplesDone = true;
+      for (const fn of ctx.exampleListeners) fn(null);
+    }
+  };
+  const receive = (id, res) => {
+    const entry = byId.get(id);
+    if (!entry || entry.status !== "pending") return;
+    settle(entry, res);
+    left--;
+    announce(entry);
+  };
+  const firstTab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "distributions";
+
+  // the page's own loop: one example per task
+  let localTab = null;
+  const computeHere = () => {
+    const run = makeRunner(ctx.lib);
+    let order = orderFor(ctx, firstTab);
+    ctx.frontExamples = (tab) => (localTab = tab);
+    const step = () => {
+      if (localTab) {
+        order = orderFor(ctx, localTab);
+        localTab = null;
+      }
+      const id = order.shift();
+      if (id === undefined) return announce(null);
+      receive(id, run(byId.get(id).ex.js));
+      setTimeout(step, 0);
+    };
+    setTimeout(step, 0);
+  };
+
+  if (left === 0) {
+    setTimeout(() => announce(null), 0);
+    return ctx.evaluated;
+  }
+  let worker = null;
+  try {
+    worker = typeof Worker === "function" && ctx.libUrls && !ctx.noWorker ? new Worker(new URL("./exampleWorker.js", import.meta.url), { type: "module" }) : null;
+  } catch {
+    worker = null;
+  }
+  if (!worker) {
+    computeHere();
+    return ctx.evaluated;
+  }
+  let fellBack = false;
+  const fallBack = () => {
+    if (fellBack) return;
+    fellBack = true;
+    worker.terminate();
+    computeHere();
+  };
+  worker.onmessage = ({ data }) => {
+    if (data.type === "result") receive(data.id, data);
+    else if (data.type === "failed") fallBack();
+    else if (data.type === "done") announce(null);
+  };
+  worker.onerror = (e) => {
+    e.preventDefault?.();
+    fallBack();
+  };
+  ctx.frontExamples = (tab) => {
+    if (!fellBack) worker.postMessage({ type: "front", ids: orderFor(ctx, tab).filter((id) => byId.get(id).ex.tab === tab) });
+  };
+  worker.postMessage({ type: "start", urls: ctx.libUrls, examples: ctx.evaluated.map((e) => ({ id: e.ex.id, js: e.ex.js })), order: orderFor(ctx, firstTab) });
   return ctx.evaluated;
 }
 
@@ -82,32 +163,45 @@ function badge(entry) {
   return h("span", { class: `badge badge-${entry.status}`, "data-testid": "example-status", i18n: `cmp.${entry.status}` });
 }
 
-const jsShown = (e) => (e.jsError ? e.jsError : fmtValue(e.value.length === 1 ? e.value[0] : e.value));
+const PENDING = "…";
+const jsShown = (e) => (e.status === "pending" ? PENDING : e.jsError ? e.jsError : fmtValue(e.value.length === 1 ? e.value[0] : e.value));
 const rShown = (e) => (e.rError ? `${t("cmp.rError")}: ${e.rError}` : e.rValue ? fmtValue(e.rValue.length === 1 ? e.rValue[0] : e.rValue) : "–");
+const errShown = (e) => (e.status === "pending" ? PENDING : `${fmtRelErr(e.relErr)}  (${t("cmp.tol")} ${fmt(e.tol)})`);
 
+/** An example's card; update() shows its result once it has arrived (the code blocks are kept) */
 function card(entry) {
   const { ex } = entry;
   const js = codeBlock("js", "code.js");
   js.set(ex.js);
   const r = codeBlock("r", "code.r");
   r.set(ex.r);
-  return h(
+  const head = h("header", { class: "example-head" }, h("h4", { text: title(ex) }), badge(entry));
+  const jsValue = h("dd", { class: "num", text: jsShown(entry) });
+  const relErr = h("dd", { class: "num", text: errShown(entry) });
+  const el = h(
     "article",
     { class: `example-card status-${entry.status}`, "data-testid": "example-card", "data-id": ex.id },
-    h("header", { class: "example-head" }, h("h4", { text: title(ex) }), badge(entry)),
+    head,
     js.el,
     r.el,
     h(
       "dl",
       { class: "example-values" },
       h("dt", { text: "rStats.js" }),
-      h("dd", { class: "num", text: jsShown(entry) }),
+      jsValue,
       h("dt", { text: "R" }),
       h("dd", { class: "num", text: rShown(entry) }),
       h("dt", { i18n: "cmp.relErr" }),
-      h("dd", { class: "num", text: `${fmtRelErr(entry.relErr)}  (${t("cmp.tol")} ${fmt(entry.tol)})` }),
+      relErr,
     ),
   );
+  const update = () => {
+    el.className = `example-card status-${entry.status}`;
+    head.lastChild.replaceWith(badge(entry));
+    jsValue.textContent = jsShown(entry);
+    relErr.textContent = errShown(entry);
+  };
+  return { el, update };
 }
 
 /** The examples section shown at the bottom of a tab. */
@@ -133,10 +227,14 @@ export function exampleSection(ctx, tab) {
     }
     const list = evaluateAll(ctx).filter((e) => e.ex.tab === tab);
     count.textContent = `(${list.length})`;
-    setChildren(body, list.length ? list.map(card) : h("p", { class: "notice", i18n: "examples.none" }));
+    cards = new Map(list.map((e) => [e, card(e)]));
+    setChildren(body, list.length ? [...cards.values()].map((c) => c.el) : h("p", { class: "notice", i18n: "examples.none" }));
   }
+  let cards = new Map();
   ctx.refreshers.push(render);
   render();
+  // a card is filled in when its example's result arrives
+  ctx.onExample?.((entry) => entry && cards.get(entry)?.update());
   return el;
 }
 
@@ -159,7 +257,8 @@ export function createCompareTab(ctx) {
     const pass = all.filter((e) => e.status === "pass").length;
     const fail = all.filter((e) => e.status === "fail").length;
     const noR = all.filter((e) => e.status === "noR").length;
-    Object.assign(summary.dataset, { pass, fail, total: all.length, noR });
+    const pending = all.filter((e) => e.status === "pending").length;
+    Object.assign(summary.dataset, { pass, fail, total: all.length, noR, pending, done: String(Boolean(ctx.examplesDone)) });
     const info = ctx.rResults
       ? h("p", { class: "hint" }, t("cmp.rInfo", ctx.rResults.r_version ?? "?", ctx.rResults.platform ?? "?", ctx.rResults.generated ?? "?"))
       : h("p", { class: "notice", "data-testid": "compare-no-r", i18n: "cmp.noRFile" });
@@ -170,6 +269,7 @@ export function createCompareTab(ctx) {
         { class: "summary-row" },
         h("div", { class: `big-count ${fail ? "has-fail" : "all-pass"}` }, h("span", { class: "num", text: `${pass} / ${all.length}` }), " ", h("span", { i18n: "cmp.passed" })),
         fail ? h("span", { class: "badge badge-fail", text: `${fail} ${t("cmp.failed")}` }) : null,
+        pending ? h("span", { class: "badge badge-pending", text: `${pending} ${t("cmp.pendingShort")}` }) : null,
         noR ? h("span", { class: "badge badge-noR", text: `${noR} ${t("cmp.noRShort")}` }) : null,
       ),
       info,
@@ -231,5 +331,14 @@ export function createCompareTab(ctx) {
   );
   ctx.refreshers.push(render);
   render();
+  // the summary and the table follow the results as they arrive (at most every 200 ms), and once more at the end
+  let timer = null;
+  ctx.onExample?.((entry) => {
+    if (entry === null) {
+      clearTimeout(timer);
+      timer = null;
+      render();
+    } else if (!timer) timer = setTimeout(() => ((timer = null), render()), 200);
+  });
   return { el, update: render };
 }

@@ -13,6 +13,7 @@ import { createAreaTab } from "./areas.js";
 import { createDescriptiveTab } from "./descriptive.js";
 import { createNumericsTab } from "./numerics.js";
 import { createCompareTab } from "./examples.js";
+import { mergeLib } from "./exampleEval.js";
 
 /** The release whose build is loaded from jsDelivr. */
 const VERSION = "v1.28.0";
@@ -203,6 +204,8 @@ function buildTabs(ctx) {
     }
     if (focus) buttons[id].focus();
     if (location.hash !== `#${id}`) history.replaceState(null, "", `${location.search}#${id}`);
+    // the examples of the tab just opened are computed next
+    ctx.frontExamples?.(id);
   }
   function onKey(e, id) {
     const i = TAB_IDS.indexOf(id);
@@ -258,10 +261,11 @@ async function start() {
   const emmNames = new Set(Object.keys(emm));
   const [examplesFile, rResults] = await Promise.all([fetchJSON("examples.json"), fetchJSON("r-results.json")]);
   const ctx = {
-    lib: {
-      ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...causal, ...plot, ...emm,
-      ...(typeof areaRandom.setSeed === "function" ? { setSeed: (seed) => { areaRandom.setSeed(seed); return lib.setSeed(seed); } } : {}),
-    },
+    lib: mergeLib(lib, [mixed, regression, multivariate, timeseries, causal, plot, emm], areaRandom),
+    // the same files for demo/exampleWorker.js, which computes the examples off the page's thread
+    libUrls: { lib: libUrl, areas: [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, causalUrl, plotUrl, emmeansUrl], areaRandom: areaRandomUrl },
+    // ?worker=0: the examples computed on the page itself (the fallback, also for tests)
+    noWorker: params.get("worker") === "0",
     examples: Array.isArray(examplesFile?.examples) ? examplesFile.examples : null,
     rResults: rResults?.results ? rResults : null,
     refreshers: [],

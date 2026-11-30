@@ -920,6 +920,11 @@ thead th {
   background: var(--warn-soft);
   color: var(--warn);
 }
+/* an example still being computed (demo/exampleWorker.js) */
+.badge-pending {
+  background: var(--surface-2);
+  color: var(--muted);
+}
 
 /* ---------- compare tab ---------- */
 
