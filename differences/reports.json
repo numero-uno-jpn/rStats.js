@@ -275,11 +275,11 @@
     "component": "ansari.test",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-10-24",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -296,7 +296,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R010).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Found in 0.7.0; no report recorded. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Found in 0.7.0; no report recorded. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "ansari.test(conf.int = TRUE) stops with \"object 'cint' not found\" (ties) and \"object 'absigma' not found\" (separated samples)",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "With `conf.int = TRUE`, `ansari.test()` stops with an internal error in two situations where it has already decided, and warned, that it cannot compute the exact confidence interval: (1) small samples with ties (both samples have fewer than 50 values, so the exact branch is taken, and the ties then rule the exact interval out), and (2) samples with no non-negative ratio x/y (all x on one side of 0 and all y on the other), after the warning \"cannot compute confidence set, returning NA\".",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "In (1) the quantities of the exact interval are created only on the exact, tie-free path, but the code that assembles the result uses them whenever `conf.int = TRUE`. In (2) the interval computation returns before the quantities the estimate needs are created. Both are internal errors for valid input, on R 4.6.2 and R-devel.",
+      "suggestion": "Fall back to the asymptotic interval when ties rule out the exact one, and return NA limits and estimate when the confidence set cannot be computed.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
+      ],
+      "reproduction": {
+        "code": "ansari.test(c(1, 2, 3, 4), c(1, 2, 3, 5), conf.int = TRUE)\nansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE)",
+        "observed": "> ansari.test(c(1, 2, 3, 4), c(1, 2, 3, 5), conf.int = TRUE)\nError: object 'cint' not found\nWarning message: cannot compute exact p-value with ties\nWarning message: cannot compute exact confidence interval with ties\n> ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE)\nError: object 'absigma' not found\nWarning message: cannot compute confidence set, returning NA",
+        "expected": "(1) the test with the asymptotic interval and estimate (as with `exact = FALSE`), after the two warnings about the ties; (2) the test with NA limits and estimate, as the warning says.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> ansari.test(c(1, 2, 3, 4), c(1, 2, 3, 5), conf.int = TRUE)\nError: object 'cint' not found\nWarning message: cannot compute exact p-value with ties\nWarning message: cannot compute exact confidence interval with ties\n> ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE)\nError: object 'absigma' not found\nWarning message: cannot compute confidence set, returning NA",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R011",
@@ -413,11 +438,11 @@
     "component": "JonckheereTerpstraTest",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-10-26",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -432,20 +457,45 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R015).",
     "fixedIn": null,
     "followUp": [],
-    "notes": ""
+    "notes": "",
+    "bugReport": {
+      "title": "JonckheereTerpstraTest(): negative exact p-values (two-sided -1.727) for an increasing trend",
+      "to": "GitHub issues: https://github.com/AndriSignorell/DescTools/issues (maintainer: Andri Signorell)",
+      "body": "For three groups of six values without ties and a clear increasing trend, `JonckheereTerpstraTest()` returns the exact p-values -1.727 (two-sided) and -0.864 (`alternative = \"increasing\"`). The same data reversed give the right value, and clinfun's `jonckheere.test()` gives 9.33e-7 for the original data.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "A p-value cannot be negative. The exact branch forms one tail from a sum of the permutation probabilities and the other as 1 minus a cumulative sum, and the two-sided value as twice the smaller one, without keeping either tail in [0, 1]; for a statistic at the end of the support the tail that should be tiny comes out negative (and the two-sided value can exceed 1 in the other direction). The reversed data, whose small tail is the directly summed one, give the right value.",
+      "suggestion": "Sum the probabilities of the tail that is asked for directly (from the end of the support), instead of 1 minus the other tail, and keep the result in [0, 1].",
+      "severity": "high",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
+      ],
+      "reproduction": {
+        "code": "x <- c(10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1)\ng <- rep(1:3, each = 6)\nDescTools::JonckheereTerpstraTest(x, g)$p.value\nDescTools::JonckheereTerpstraTest(x, g, alternative = \"increasing\")$p.value\nDescTools::JonckheereTerpstraTest(rev(x), g)$p.value\nclinfun::jonckheere.test(x, g)$p.value",
+        "observed": "> x <- c(10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1)\n> g <- rep(1:3, each = 6)\n> DescTools::JonckheereTerpstraTest(x, g)$p.value\n[1] -1.727272\n> DescTools::JonckheereTerpstraTest(x, g, alternative = \"increasing\")$p.value\n[1] -0.8636359\n> DescTools::JonckheereTerpstraTest(rev(x), g)$p.value\n[1] 9.32774e-07\n> clinfun::jonckheere.test(x, g)$p.value\n[1] 9.32774e-07",
+        "expected": "a p-value in [0, 1]: 9.32774e-07 (clinfun::jonckheere.test, and the exact permutation distribution), for the two-sided test.",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "DescTools": "0.99.60"
+      }
+    }
   },
   {
     "id": "R016",
     "title": "epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate",
     "package": "epiR",
     "component": "epi.2by2 (OR.strata.score)",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -459,20 +509,45 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R016).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
+    "bugReport": {
+      "title": "epi.2by2(): the score interval of the odds ratio is exactly [est/1.1, 1.1 est] for large tables",
+      "to": "e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION)",
+      "body": "For a large 2 x 2 table, the score confidence interval of the odds ratio in `epi.2by2()` (`massoc.detail$OR.strata.score`) is exactly the estimate divided and multiplied by 1.1, whatever the data: for the table below [0.60606, 0.73333], which is 0.6667 / 1.1 and 0.6667 * 1.1.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The search for each limit starts at the estimate times (or divided by) 1.1 and moves outwards in steps of 0.1% until the score statistic crosses the cutoff. When the table is large, the interval is narrower than that, so the starting point is already outside and is returned at once: the limits are est/1.1 and 1.1 est.",
+      "suggestion": "Bracket each root (start the search at the estimate and move outwards until the statistic crosses the cutoff, then solve between the last two points, for example with uniroot).",
+      "severity": "medium",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
+      ],
+      "reproduction": {
+        "code": "tab <- as.table(matrix(c(1000, 2000, 3000, 4000), 2, byrow = TRUE))\nres <- epiR::epi.2by2(tab, method = \"cohort.count\")\nres$massoc.detail$OR.strata.score\nest <- (1000 * 4000) / (2000 * 3000)\nc(est / 1.1, est * 1.1)",
+        "observed": "> tab <- as.table(matrix(c(1000, 2000, 3000, 4000), 2, byrow = TRUE))\n> res <- epiR::epi.2by2(tab, method = \"cohort.count\")\n> res$massoc.detail$OR.strata.score\n        est     lower     upper\n1 0.6666667 0.6060606 0.7333333\n> est <- (1000 * 4000) / (2000 * 3000)\n> c(est / 1.1, est * 1.1)\n[1] 0.6060606 0.7333333",
+        "expected": "the limits where the score statistic equals the chi-squared cutoff: [0.60962, 0.72905] for this table.",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "epiR": "3.0.0"
+      }
+    }
   },
   {
     "id": "R017",
     "title": "exact.test(method = \"boschloo\"), two-sided \"square\": The rejection region is completed by Barnard's convexity",
     "package": "Exact",
     "component": "exact.test(method = \"boschloo\"), two-sided \"square\"",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -486,7 +561,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R017).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
+    "bugReport": {
+      "title": "exact.test(method = \"boschloo\", tsmethod = \"square\"): the two-sided rejection region contains tables with Fisher p-value 1",
+      "to": "e-mail: the maintainer of Exact (Peter Calhoun, address in DESCRIPTION)",
+      "body": "For 20/60 against 9/25, the two-sided Boschloo test with `tsmethod = \"square\"` returns 0.7856226. Its rejection region contains the tables (6, 2) and (54, 23) (successes in the two groups), whose two-sided Fisher p-value is 1, so they cannot be at least as extreme as the observed table under Boschloo's ordering. Evaluating the region table by table gives 0.785614.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "Boschloo's test orders the tables by their Fisher p-value. The region builder extends a row or a column of the region when its boundary heuristic predicts that the remaining tables have the same status, instead of evaluating each table. That shortcut assumes a monotone boundary that the two-sided Fisher p-value does not have, so tables with p-value 1 enter the region.",
+      "suggestion": "Evaluate the two-sided Fisher p-value of every table for the two-sided Boschloo region (or use the shortcut only where the boundary is known to be monotone).",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
+      ],
+      "reproduction": {
+        "code": "tab <- matrix(c(20, 40, 9, 16), 2)\ntab\nExact::exact.test(tab, method = \"boschloo\", alternative = \"two.sided\", tsmethod = \"square\", cond.row = FALSE, to.plot = FALSE)$p.value\nfisher.test(matrix(c(6, 54, 2, 23), 2))$p.value\nfisher.test(matrix(c(54, 6, 23, 2), 2))$p.value",
+        "observed": "> tab <- matrix(c(20, 40, 9, 16), 2)\n> tab\n     [,1] [,2]\n[1,]   20    9\n[2,]   40   16\n> Exact::exact.test(tab, method = \"boschloo\", alternative = \"two.sided\", tsmethod = \"square\", cond.row = FALSE, to.plot = FALSE)$p.value\n[1] 0.7856226\n> fisher.test(matrix(c(6, 54, 2, 23), 2))$p.value\n[1] 1\n> fisher.test(matrix(c(54, 6, 23, 2), 2))$p.value\n[1] 1",
+        "expected": "0.785614 (the rejection region evaluated table by table: every table whose Fisher p-value is at most the observed one).",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "Exact": "3.3"
+      }
+    }
   },
   {
     "id": "R018",
@@ -495,11 +595,11 @@
     "component": "wilcox.test (exact conditional interval with ties, R 4.6)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -515,7 +615,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R018).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. R-devel r91005 (2026-11-28) gives the classical one-sample interval (D0078: [1.165, 2.37], and -Inf for c(1, 2, 2, 3)); the two-sample end reported with tail 0 (D0079: [-4, Inf] at level 1) is still there. The report is about D0079 only."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. R-devel r91005 (2026-11-28) gives the classical one-sample interval (D0078: [1.165, 2.37], and -Inf for c(1, 2, 2, 3)); the two-sample end reported with tail 0 (D0079: [-4, Inf] at level 1) is still there. The report is about D0079 only.",
+    "bugReport": {
+      "title": "wilcox.test(conf.int = TRUE), two samples, exact with ties: an end at the first or last difference is reported with level 1",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "In R 4.6's conditional exact inference for two samples with ties, a confidence limit at the first or last of the pairwise differences is reported as if the tail beyond it had probability 0, so the reported level overstates the coverage: below, conf.level = 0.92 gives [-4, Inf] with the attribute conf.level 1. (The one-sample interval of the same kind was corrected in R-devel; the two-sample case is the same on R-devel r91005.)",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The achieved level of an interval obtained by inverting the conditional exact test is one minus the probability mass rejected beyond its ends. At an end that is the smallest (or largest) difference, the mass of the inclusive tail beyond it is not 0; it is the probability of the most extreme values of the statistic. Taking it as 0 makes the level 1.",
+      "suggestion": "At an end at the first or last difference, use the probability of the tail beyond it (P(W >= w_max) or P(W <= w_min)) in the achieved level.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276513857"
+      ],
+      "reproduction": {
+        "code": "wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)$conf.int",
+        "observed": "> wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)$conf.int\n[1]  -4 Inf\nattr(,\"conf.level\")\n[1] 1",
+        "expected": "[-4, Inf] with the achieved level 0.95: P(W >= 9) = 1/20 lies beyond -4, so the tail rejected at that end is 0.05, not 0.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)$conf.int\n[1]  -4 Inf\nattr(,\"conf.level\")\n[1] 1",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R019",
@@ -549,13 +674,13 @@
     "title": "step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons",
     "package": "dunn.test",
     "component": "step-wise adjustments (holm, hs, hochberg, bh, by)",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -569,7 +694,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R020).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
+    "bugReport": {
+      "title": "dunn.test(): tied p-values get different step-wise adjusted values (holm, hs, hochberg, bh, by)",
+      "to": "e-mail: the maintainer of dunn.test (Alexis Dinno, address in DESCRIPTION)",
+      "body": "When raw p-values are tied, the step-wise adjustments of `dunn.test()` rank the ties in the order of the comparisons, so the same p-value gets different adjusted values, and the values change when the groups are relabelled. Below, the p-value 0.414 is adjusted to 1, 0.828 and 0.414 with `method = \"holm\"`; `p.adjust()` gives 1 for all three.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "In a step-down (or step-up) procedure, tied p-values are decided together: the adjusted value of a run of ties is the one at its first (for step-down) position. Ranking ties by their position in the list of comparisons makes the result depend on the order of the groups.",
+      "suggestion": "Give tied p-values the same rank (the one the stopping rule decides on), or call p.adjust().",
+      "severity": "medium",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276513857"
+      ],
+      "reproduction": {
+        "code": "x <- c(1, 2, 3, 4, 5, 6, 7, 8)\ng <- c(\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"d\", \"d\")\nr <- dunn.test::dunn.test(x, g, method = \"holm\", kw = FALSE, table = FALSE, altp = TRUE)\ndata.frame(comparison = r$comparisons, P = r$altP, P.adjusted = r$altP.adjusted)\np.adjust(r$altP, \"holm\")",
+        "observed": "> x <- c(1, 2, 3, 4, 5, 6, 7, 8)\n> g <- c(\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"d\", \"d\")\n> r <- dunn.test::dunn.test(x, g, method = \"holm\", kw = FALSE, table = FALSE, altp = TRUE)\n> data.frame(comparison = r$comparisons, P = r$altP, P.adjusted = r$altP.adjusted)\n  comparison          P P.adjusted\n1      a - b 0.41421618 1.00000000\n2      a - c 0.10247043 0.51235217\n3      b - c 0.41421618 0.82843236\n4      a - d 0.01430588 0.08583527\n5      b - d 0.10247043 0.40988174\n6      c - d 0.41421618 0.41421618\n> p.adjust(r$altP, \"holm\")\n[1] 1.00000000 0.51235217 1.00000000 0.08583527 0.51235217 1.00000000",
+        "expected": "equal adjusted values for equal p-values: 1, 0.5124, 1, 0.0858, 0.5124, 1 (as p.adjust(P, \"holm\")).",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "dunn.test": "1.4.2"
+      }
+    }
   },
   {
     "id": "R021",
@@ -578,11 +728,11 @@
     "component": "glm.fit (step control)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -598,7 +748,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R021).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "glm.fit accepts an IRLS step that increases the deviance and reports convergence at coefficients of 1e15",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Models",
+      "body": "A binomial `glm(y ~ x)` whose rows all have weight 1000 reports `converged = TRUE` at coefficients of about 1e15 and deviance 144175, while the maximum likelihood fit is that of weights 1 (coefficients -4.249, 1.214, deviance 1000 x 4.956 = 4956). The deviance rose at each step (7564, 89255, 144175) and the steps were accepted.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "glm.fit halves a step only when the deviance is not finite or the mean is invalid, not when it increases. With large weights the first Newton step overshoots, the deviance rises, and the iterations stop where the relative change of the deviance is small, which happens on the way to infinity. The fit is then reported as converged.",
+      "suggestion": "Halve a step while the deviance increases (by more than a relative epsilon), as glm2 does.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276513857"
+      ],
+      "reproduction": {
+        "code": "x <- 1:6\ny <- c(0, 0, 1, 0, 1, 1)\nfit <- glm(y ~ x, family = binomial, weights = rep(1000, 6))\nc(coef(fit), deviance = deviance(fit), converged = fit$converged, iter = fit$iter)\nfit1 <- glm(y ~ x, family = binomial)\nc(coef(fit1), deviance_times_1000 = 1000 * deviance(fit1))",
+        "observed": "> x <- 1:6\n> y <- c(0, 0, 1, 0, 1, 1)\n> fit <- glm(y ~ x, family = binomial, weights = rep(1000, 6))\nWarning message: glm.fit: fitted probabilities numerically 0 or 1 occurred\n> c(coef(fit), deviance = deviance(fit), converged = fit$converged, iter = fit$iter)\n  (Intercept)             x      deviance     converged          iter \n-5.404320e+15  1.544091e+15  1.441746e+05  1.000000e+00  6.000000e+00 \n> fit1 <- glm(y ~ x, family = binomial)\n> c(coef(fit1), deviance_times_1000 = 1000 * deviance(fit1))\n        (Intercept)                   x deviance_times_1000 \n          -4.249097            1.214028         4955.973670 ",
+        "expected": "the maximum likelihood estimates -4.249097 and 1.214028 with deviance 4955.97 (the weights multiply the log likelihood by 1000 and do not change its maximum).",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> x <- 1:6\n> y <- c(0, 0, 1, 0, 1, 1)\n> fit <- glm(y ~ x, family = binomial, weights = rep(1000, 6))\nWarning message: glm.fit: fitted probabilities numerically 0 or 1 occurred\n> c(coef(fit), deviance = deviance(fit), converged = fit$converged, iter = fit$iter)\n  (Intercept)             x      deviance     converged          iter \n-5.404320e+15  1.544091e+15  1.441746e+05  1.000000e+00  6.000000e+00 \n> fit1 <- glm(y ~ x, family = binomial)\n> c(coef(fit1), deviance_times_1000 = 1000 * deviance(fit1))\n        (Intercept)                   x deviance_times_1000 \n          -4.249097            1.214028         4955.973670 ",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R022",
@@ -634,11 +809,11 @@
     "component": "residuals.glm (type = \"deviance\") without residual df",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -654,7 +829,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R023).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "residuals.glm(type = \"deviance\") is 0 for every row when df.residual = 0, also for a fit that has not converged",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Models",
+      "body": "For a fit without residual degrees of freedom, `residuals(fit, \"deviance\")` returns 0 for every row, also when the fit has not converged and its deviance is positive (0.1167 below). The squares of the deviance residuals should sum to the deviance.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The deviance residuals are set to 0 when df.residual is 0, on the assumption that a saturated fit has residuals 0. That holds at the maximum likelihood, not for a fit stopped earlier (or one whose maximum is at infinity), where the contributions are positive.",
+      "suggestion": "Compute the deviance residuals from the deviance contributions always (they are 0 to rounding for a converged saturated fit).",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276515066"
+      ],
+      "reproduction": {
+        "code": "fit <- glm(cbind(c(0, 1), c(1, 0)) ~ c(1, 2), family = binomial, control = list(maxit = 2))\nc(converged = fit$converged, df.residual = fit$df.residual, deviance = deviance(fit))\nresiduals(fit, type = \"deviance\")",
+        "observed": "> fit <- glm(cbind(c(0, 1), c(1, 0)) ~ c(1, 2), family = binomial, control = list(maxit = 2))\nWarning message: glm.fit: algorithm did not converge\n> c(converged = fit$converged, df.residual = fit$df.residual, deviance = deviance(fit))\n  converged df.residual    deviance \n   0.000000    0.000000    0.116701 \n> residuals(fit, type = \"deviance\")\n[1] 0 0",
+        "expected": "each row's signed square root of its deviance contribution (their squares summing to 0.116701).",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> fit <- glm(cbind(c(0, 1), c(1, 0)) ~ c(1, 2), family = binomial, control = list(maxit = 2))\nWarning message: glm.fit: algorithm did not converge\n> c(converged = fit$converged, df.residual = fit$df.residual, deviance = deviance(fit))\n  converged df.residual    deviance \n   0.000000    0.000000    0.116701 \n> residuals(fit, type = \"deviance\")\n[1] 0 0",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R024",
@@ -663,11 +863,11 @@
     "component": "optim(method = \"CG\") (cgmin)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -683,20 +883,45 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R024).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "optim(method = \"CG\"): the line search always tries the midpoint of the accepted step, not the minimum of the parabola",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "In `optim(method = \"CG\")`, after a step is accepted the next trial point is meant to be the minimum of the parabola through the starting value and the accepted point. It is always the midpoint of the step instead. For f(p) = (p - 3)^2 from 0, the points tried are 0, 6 (rejected), 1.2 (accepted), then 0.6; the parabola's minimum is 3. On a 3-variable quadratic, CG takes 46 function and 19 gradient evaluations and stops at 5.6e-14.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The parabola is fitted from the function values at the start of the line search and at the accepted point. The start's value is overwritten by the accepted one before the fit, so the two values are equal and the parabola's vertex is the midpoint.",
+      "suggestion": "Keep the start's function value until the parabola has been fitted.",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276515066"
+      ],
+      "reproduction": {
+        "code": "f <- function(p) (p[1] - 1)^2 + 2 * (p[2] - 2)^2 + 3 * (p[3] - 3)^2\ng <- function(p) c(2 * (p[1] - 1), 4 * (p[2] - 2), 6 * (p[3] - 3))\no <- optim(c(0, 0, 0), f, g, method = \"CG\")\nc(value = o$value, o$counts)\npts <- numeric()\nh <- function(p) { pts <<- c(pts, p); (p - 3)^2 }\no1 <- optim(0, h, function(p) 2 * (p - 3), method = \"CG\")\npts[1:4]",
+        "observed": "> f <- function(p) (p[1] - 1)^2 + 2 * (p[2] - 2)^2 + 3 * (p[3] - 3)^2\n> g <- function(p) c(2 * (p[1] - 1), 4 * (p[2] - 2), 6 * (p[3] - 3))\n> o <- optim(c(0, 0, 0), f, g, method = \"CG\")\n> c(value = o$value, o$counts)\n       value     function     gradient \n5.567526e-14 4.600000e+01 1.900000e+01 \n> pts <- numeric()\n> h <- function(p) { pts <<- c(pts, p); (p - 3)^2 }\n> o1 <- optim(0, h, function(p) 2 * (p - 3), method = \"CG\")\n> pts[1:4]\n[1] 0.0 6.0 1.2 0.6",
+        "expected": "the trial point 3 after 1.2 in the one-variable example (the minimum of the parabola with value 9 and slope -36 at 0 and value 3.24 at 1.2), and the minimum of the quadratic in far fewer evaluations.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> f <- function(p) (p[1] - 1)^2 + 2 * (p[2] - 2)^2 + 3 * (p[3] - 3)^2\n> g <- function(p) c(2 * (p[1] - 1), 4 * (p[2] - 2), 6 * (p[3] - 3))\n> o <- optim(c(0, 0, 0), f, g, method = \"CG\")\n> c(value = o$value, o$counts)\n       value     function     gradient \n5.567526e-14 4.600000e+01 1.900000e+01 \n> pts <- numeric()\n> h <- function(p) { pts <<- c(pts, p); (p - 3)^2 }\n> o1 <- optim(0, h, function(p) 2 * (p - 3), method = \"CG\")\n> pts[1:4]\n[1] 0.0 6.0 1.2 0.6",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R025",
     "title": "pearson.test: A value whose pnorm rounds to 1 falls in class k + 1",
     "package": "nortest",
     "component": "pearson.test",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -710,20 +935,45 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R025).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
+    "bugReport": {
+      "title": "pearson.test(): a value whose pnorm rounds to 1 is dropped from the class counts",
+      "to": "e-mail: the maintainer of nortest (Uwe Ligges, address in DESCRIPTION)",
+      "body": "In `pearson.test()`, a value far above the mean (about 8.3 sd or more) has `pnorm()` equal to 1 in double precision, so it falls into class k + 1, which `tabulate()` drops: the class counts sum to n - 1. For 99 zeros and 1e6, P = 1176.1.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The class of each value is computed from the probability scale (k classes of equal probability), and a probability of exactly 1 lands one past the last class. The extreme value is lost from the statistic.",
+      "suggestion": "Put probabilities equal to 1 into class k (for example take the minimum of the computed class and k).",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276515066"
+      ],
+      "reproduction": {
+        "code": "x <- c(rep(0, 99), 1e6)\nnortest::pearson.test(x)\npnorm(1e6, mean(x), sd(x))",
+        "observed": "> x <- c(rep(0, 99), 1e6)\n> nortest::pearson.test(x)\n\n\tPearson chi-square normality test\n\ndata:  x\nP = 1176.1, p-value < 2.2e-16\n\n> pnorm(1e6, mean(x), sd(x))\n[1] 1",
+        "expected": "P = 1174.26, with the value counted in the last class (the counts summing to n).",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "nortest": "1.0.4"
+      }
+    }
   },
   {
     "id": "R026",
     "title": "fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal",
     "package": "psych",
     "component": "fa (minres gradient), smc (for alpha's G6)",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -738,7 +988,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R026).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
+    "bugReport": {
+      "title": "alpha(): G6 is 0.5 for two copies of one item (smc gives 0 where the squared multiple correlation is 1)",
+      "to": "e-mail: the maintainer of psych (William Revelle, address in DESCRIPTION)",
+      "body": "For a singular item correlation matrix, the squared multiple correlations of `smc()` used for Guttman's lambda 6 (`G6` of `alpha()`) are wrong: an item that the others predict exactly gets 0 instead of 1. For two copies of one item, `smc()` gives 0 for both and G6 is 0.5.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The SMCs are computed from a (pseudo-)inverse of the correlation matrix and then clamped to [0, 1]; for a singular matrix the pseudo-inverse does not give 1 - 1/r^ii, and the clamp turns the result into 0. The SMC of item i is the R^2 of the regression of item i on the others, which is 1 when the others predict it exactly.",
+      "suggestion": "For a singular matrix, take each SMC as the R^2 of the regression of the item on the others.",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276516219"
+      ],
+      "reproduction": {
+        "code": "a <- c(1, 2, 3, 4, 5, 2, 3, 4)\npsych::alpha(data.frame(a = a, b = a), warnings = FALSE)$total$G6\npsych::smc(cor(data.frame(a = a, b = a)))",
+        "observed": "> a <- c(1, 2, 3, 4, 5, 2, 3, 4)\n> psych::alpha(data.frame(a = a, b = a), warnings = FALSE)$total$G6\n[1] 0.5\nWarning message: Matrix was not positive definite, smoothing was done\nWarning message: the model inverse times the r matrix is singular, replaced with Identity matrix which means fits are wrong\n> psych::smc(cor(data.frame(a = a, b = a)))\na b \n0 0 ",
+        "expected": "SMCs of 1 (each item is the other) and G6 = 1.",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "psych": "2.6.9"
+      }
+    }
   },
   {
     "id": "R027",
@@ -747,11 +1022,11 @@
     "component": "qbinom with log.p = TRUE and a deep log p",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -767,7 +1042,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R027).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "qbinom(log.p = TRUE) returns 37 for log p = -1e10 where the quantile is 0",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`qbinom(-1e10, 1e5, 0.01, log.p = TRUE)` returns 37 (also for log p -1e6 and -1e8; 0 for -1e4 and -1e5), with warnings that pbeta's log underflowed to -Inf. Since log P(X <= 0) = -1005.03 > -1e10, the quantile is 0. The same on R-devel r91005 (after PR#18711).",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "In the search the log distribution function at the trial values near the starting point evaluates to -Inf (the warnings), and -Inf compares as below the target, so the search stops above the quantile instead of going down to 0.",
+      "suggestion": "When the target log probability is below log P(X <= 0), return 0 before the search (and treat a -Inf log probability that comes from underflow as uninformative in the search).",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276516219"
+      ],
+      "reproduction": {
+        "code": "qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE)\npbinom(0, size = 1e5, prob = 0.01, log.p = TRUE)",
+        "observed": "> qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE)\n[1] 37\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99968, b=33, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99966, b=35, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99987, b=14, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99966, b=35, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99964, b=37, x=0.99,...) underflow to -Inf\n> pbinom(0, size = 1e5, prob = 0.01, log.p = TRUE)\n[1] -1005.034",
+        "expected": "0: the smallest x with log P(X <= x) >= -1e10.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE)\n[1] 37\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99968, b=33, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99966, b=35, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99987, b=14, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99966, b=35, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99964, b=37, x=0.99,...) underflow to -Inf\n> pbinom(0, size = 1e5, prob = 0.01, log.p = TRUE)\n[1] -1005.034",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R028",
@@ -776,11 +1076,11 @@
     "component": "qhyper near p = 1",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -796,7 +1096,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R028).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns 5000 (the largest value) where the quantile is 617",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`qhyper(1 - 1e-15, 1e4, 1e5, 5000)` returns 5000, the upper end of the support. The upper tail at 617 is already 2.16e-15, so the quantile (with the usual relative slack of the discrete quantile searches) is 617. The same on R-devel r91005.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The search accumulates the distribution function from below in double precision; near p = 1 the accumulated sum stays below p (by rounding) and the search runs to the end of the support. The upper tail, summed directly, is accurate there.",
+      "suggestion": "For p close to 1 compare the upper tail with 1 - p (summed from the top of the support) instead of the cumulative sum with p.",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276516219"
+      ],
+      "reproduction": {
+        "code": "qhyper(1 - 1e-15, 1e4, 1e5, 5000)\nphyper(617, 1e4, 1e5, 5000, lower.tail = FALSE)",
+        "observed": "> qhyper(1 - 1e-15, 1e4, 1e5, 5000)\n[1] 5000\n> phyper(617, 1e4, 1e5, 5000, lower.tail = FALSE)\n[1] 2.156418e-15",
+        "expected": "617: P(X > 617) = 2.16e-15 is within (1 - p) plus the slack of the discrete searches, P(X > 616) = 3.11e-15 is not.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> qhyper(1 - 1e-15, 1e4, 1e5, 5000)\n[1] 5000\n> phyper(617, 1e4, 1e5, 5000, lower.tail = FALSE)\n[1] 2.156418e-15",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R029",
@@ -859,11 +1184,11 @@
     "component": "merge on several keys",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -879,7 +1204,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R031).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "merge() on several keys matches rows whose keys differ (keys pasted with \"\\r\"; NA against \"NA\")",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Language",
+      "body": "With several `by` columns, `merge()` matches rows whose keys differ: (\"x\\r\", \"y\") against (\"x\", \"\\ry\"), and NA against the string \"NA\" in a character key. Each merge below should return no rows.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The values of the key columns are pasted into one string with \"\\r\" as the separator and the strings are matched; keys that contain the separator, or NA (pasted as \"NA\"), give equal strings for different keys.",
+      "suggestion": "Match on the key columns themselves (for example on integer codes of each column, combined), or escape the separator and encode NA distinctly.",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276517090"
+      ],
+      "reproduction": {
+        "code": "a <- data.frame(k1 = \"x\\r\", k2 = \"y\", v = 1)\nb <- data.frame(k1 = \"x\", k2 = \"\\ry\", w = 2)\nmerge(a, b, by = c(\"k1\", \"k2\"))\na2 <- data.frame(k1 = NA_character_, k2 = \"1\", v = 1)\nb2 <- data.frame(k1 = \"NA\", k2 = \"1\", w = 2)\nmerge(a2, b2, by = c(\"k1\", \"k2\"))",
+        "observed": "> a <- data.frame(k1 = \"x\\r\", k2 = \"y\", v = 1)\n> b <- data.frame(k1 = \"x\", k2 = \"\\ry\", w = 2)\n> merge(a, b, by = c(\"k1\", \"k2\"))\n   k1 k2 v w\n1 x\\r  y 1 2\n> a2 <- data.frame(k1 = NA_character_, k2 = \"1\", v = 1)\n> b2 <- data.frame(k1 = \"NA\", k2 = \"1\", w = 2)\n> merge(a2, b2, by = c(\"k1\", \"k2\"))\n    k1 k2 v w\n1 <NA>  1 1 2",
+        "expected": "0 rows in both merges: the keys are different.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> a <- data.frame(k1 = \"x\\r\", k2 = \"y\", v = 1)\n> b <- data.frame(k1 = \"x\", k2 = \"\\ry\", w = 2)\n> merge(a, b, by = c(\"k1\", \"k2\"))\n   k1 k2 v w\n1 x\\r  y 1 2\n> a2 <- data.frame(k1 = NA_character_, k2 = \"1\", v = 1)\n> b2 <- data.frame(k1 = \"NA\", k2 = \"1\", w = 2)\n> merge(a2, b2, by = c(\"k1\", \"k2\"))\n    k1 k2 v w\n1 <NA>  1 1 2",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R032",
@@ -888,11 +1238,11 @@
     "component": "quade.test with a missing value",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -908,20 +1258,45 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R032).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "quade.test() with a missing value: the dropped block is still counted in b",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "When a block (row) has a missing value, `quade.test()` drops it but still uses the original number of blocks b in the statistic and its degrees of freedom: below, F = 10 on (2, 8) df, while the same data without that block give F = 25 on (2, 6) df.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "With B = sum S_j^2 / b, the statistic (b - 1) B / (A - B) and the degrees of freedom (k - 1, (b - 1)(k - 1)) all use b. After the incomplete blocks are removed, b must be the number of remaining blocks.",
+      "suggestion": "Recompute b after removing the incomplete blocks.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276517090"
+      ],
+      "reproduction": {
+        "code": "y <- rbind(c(10, 12, 15), c(11, 14, 16), c(12, NA, 17), c(13, 15, 18), c(14, 16, 20))\nquade.test(y)\nquade.test(y[-3, ])",
+        "observed": "> y <- rbind(c(10, 12, 15), c(11, 14, 16), c(12, NA, 17), c(13, 15, 18), c(14, 16, 20))\n> quade.test(y)\n\n\tQuade test\n\ndata:  y\nQuade F = 10, num df = 2, denom df = 8, p-value = 0.006664\n\n> quade.test(y[-3, ])\n\n\tQuade test\n\ndata:  y[-3, ]\nQuade F = 25, num df = 2, denom df = 6, p-value = 0.00123\n",
+        "expected": "the test of the complete blocks: Quade F = 25, num df = 2, denom df = 6, p-value = 0.00123.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> y <- rbind(c(10, 12, 15), c(11, 14, 16), c(12, NA, 17), c(13, 15, 18), c(14, 16, 20))\n> quade.test(y)\n\n\tQuade test\n\ndata:  y\nQuade F = 10, num df = 2, denom df = 8, p-value = 0.006664\n\n> quade.test(y[-3, ])\n\n\tQuade test\n\ndata:  y[-3, ]\nQuade F = 25, num df = 2, denom df = 6, p-value = 0.00123\n",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R033",
     "title": "expm(method = \"Pade\" | \"Taylor\" | ..., order = 0): order = 0 silently returns the identity matrix instead of an error or",
     "package": "expm",
     "component": "expm(method = \"Pade\" | \"Taylor\" | ..., order = 0)",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -935,7 +1310,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R033).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
+    "bugReport": {
+      "title": "expm(method = \"Pade\" or \"Taylor\", order = 0) silently returns the identity matrix",
+      "to": "e-mail: the maintainers of expm (expm-developers@lists.R-forge.R-project.org)",
+      "body": "With `order = 0`, `expm()` with the methods \"Pade\", \"Taylor\", \"PadeO\" and \"TaylorO\" returns the identity matrix for any matrix, without an error or a warning; for the nilpotent matrix below the exponential is [[1, 1], [0, 1]].",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "An approximant of order 0 is the constant 1, so the result is the identity whatever the matrix. A zero order is not a meaningful request for these methods.",
+      "suggestion": "Check that order is a positive integer for the Padé and Taylor methods.",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276517090"
+      ],
+      "reproduction": {
+        "code": "A <- matrix(c(0, 0, 1, 0), 2)\nexpm::expm(A, method = \"Pade\", order = 0)\nexpm::expm(A, method = \"Taylor\", order = 0)\nexpm::expm(A, method = \"Pade\", order = 8)",
+        "observed": "> A <- matrix(c(0, 0, 1, 0), 2)\n> expm::expm(A, method = \"Pade\", order = 0)\n     [,1] [,2]\n[1,]    1    0\n[2,]    0    1\nattr(,\"accuracy\")\n[1] 1\n> expm::expm(A, method = \"Taylor\", order = 0)\n     [,1] [,2]\n[1,]    1    0\n[2,]    0    1\nattr(,\"accuracy\")\n[1] 1\n> expm::expm(A, method = \"Pade\", order = 8)\n     [,1] [,2]\n[1,]    1    1\n[2,]    0    1\nattr(,\"accuracy\")\n[1] 0",
+        "expected": "an error (the order must be a positive integer for these methods), or the exponential [[1, 1], [0, 1]].",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "expm": "1.0.1"
+      }
+    }
   },
   {
     "id": "R034",
@@ -998,11 +1398,11 @@
     "component": "pbeta with a shape 0 or Inf",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -1018,7 +1418,32 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "pbeta(q, 0, b) is positive for q < 0: the point masses are checked before q <= 0",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`pbeta(-1, 0, 2)` is 1 and `pbeta(-1, 0, 0)` is 0.5: the distribution function is positive left of the support [0, 1]. For shape parameters 0 or Inf the distribution is a point mass at 0 or 1 (or two), but a q below 0 is below every point of the support.",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The limiting cases a = 0, b = 0 or infinite shapes are handled before the check q <= 0, so their value at the point masses is returned also for q < 0.",
+      "suggestion": "Test q <= 0 and q >= 1 before the limiting cases of the shapes.",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276518374"
+      ],
+      "reproduction": {
+        "code": "pbeta(-1, 0, 2)\npbeta(-1, 0, 0)\npbeta(-1, 2, 2)",
+        "observed": "> pbeta(-1, 0, 2)\n[1] 1\n> pbeta(-1, 0, 0)\n[1] 0.5\n> pbeta(-1, 2, 2)\n[1] 0",
+        "expected": "0 for every q < 0 (and 1 for every q >= 1), whatever the shapes.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> pbeta(-1, 0, 2)\n[1] 1\n> pbeta(-1, 0, 0)\n[1] 0.5\n> pbeta(-1, 2, 2)\n[1] 0",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R037",
@@ -1027,11 +1452,11 @@
     "component": "integrate over reversed infinite ranges",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -1047,20 +1472,45 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R037).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "bugReport": {
+      "title": "integrate(f, 0, -Inf) and other reversed infinite ranges return the integral over the forward range",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`integrate(dnorm, 0, -Inf)` returns 0.5, the integral over (-Inf, 0), although the range is reversed; `integrate(dnorm, 0, -10)` returns -0.5. Likewise `integrate(f, Inf, 1)` returns the integral over (1, Inf) and `integrate(f, Inf, -Inf)` that over (-Inf, Inf).",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "For an infinite limit the range is mapped to the infinite-interval routines by the finite limit and the side of the infinite one, which loses the direction: the sign of a reversed range is not applied.",
+      "suggestion": "When lower > upper with an infinite limit, integrate over (upper, lower) and change the sign (and return 0 for (Inf, Inf) and (-Inf, -Inf)).",
+      "severity": "medium",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276518374"
+      ],
+      "reproduction": {
+        "code": "integrate(dnorm, 0, -Inf)$value\nintegrate(dnorm, -Inf, 0)$value\nintegrate(dnorm, 0, -10)$value",
+        "observed": "> integrate(dnorm, 0, -Inf)$value\n[1] 0.5\n> integrate(dnorm, -Inf, 0)$value\n[1] 0.5\n> integrate(dnorm, 0, -10)$value\n[1] -0.5",
+        "expected": "-0.5 for integrate(dnorm, 0, -Inf) (minus the integral over (-Inf, 0)), as for finite reversed limits.",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> integrate(dnorm, 0, -Inf)$value\n[1] 0.5\n> integrate(dnorm, -Inf, 0)$value\n[1] 0.5\n> integrate(dnorm, 0, -10)$value\n[1] -0.5",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   },
   {
     "id": "R038",
     "title": "epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs",
     "package": "epiR",
     "component": "epi.ssequb, epi.ssequc, epi.sssupb",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -1076,20 +1526,45 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R038).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
+    "bugReport": {
+      "title": "epi.ssequc() / epi.sssupb(): a negative power, an internal error for the equality power of means, a superiority power with unequal allocation",
+      "to": "e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION)",
+      "body": "Three problems in the power calculations: (1) `epi.ssequc()` returns a negative power (-0.666) for an equivalence design with n = 40; (2) `epi.ssequc(type = \"equality\")` with `n` given stops with \"object 'n.treat' not found\"; (3) `epi.sssupb()` with `r = 0.5` gives 0.302, far below the usual normal approximation for the same design (0.428), while with `r = 1` it agrees with it (0.4715).",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "(1) The equivalence power is computed as a difference of normal probabilities that can be negative when the margin is small relative to the standard error; it should be floored at 0 (it is a probability). (2) The equality branch for a given n refers to group sizes that are only defined in the branch that computes n. (3) The value for r != 1 does not follow from the binomial variances of the two group sizes implied by n and r.",
+      "suggestion": "",
+      "severity": "medium",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276519412"
+      ],
+      "reproduction": {
+        "code": "epiR::epi.ssequc(treat = 0.3, control = 0.3, sigma = 0.25, delta = 0.05, n = 40, power = NA, r = 1, type = \"equivalence\", nfractional = TRUE, alpha = 0.05)$power\nepiR::epi.ssequc(treat = 0.70, control = 0.65, sigma = 0.06, delta = NA, n = 120, power = NA, r = 2, type = \"equality\", nfractional = TRUE, alpha = 0.05)\nepiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 0.5, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power\nepiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 1, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power\nn1 <- 101 * 0.5 / 1.5\nn0 <- 101 / 1.5\npnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / n1 + 0.3 * 0.7 / n0) - qnorm(0.95))\npnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / 50.5 + 0.3 * 0.7 / 50.5) - qnorm(0.95))",
+        "observed": "> epiR::epi.ssequc(treat = 0.3, control = 0.3, sigma = 0.25, delta = 0.05, n = 40, power = NA, r = 1, type = \"equivalence\", nfractional = TRUE, alpha = 0.05)$power\n[1] -0.6658845\n> epiR::epi.ssequc(treat = 0.70, control = 0.65, sigma = 0.06, delta = NA, n = 120, power = NA, r = 2, type = \"equality\", nfractional = TRUE, alpha = 0.05)\nError: object 'n.treat' not found\n> epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 0.5, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power\n[1] 0.3023368\n> epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 1, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power\n[1] 0.471474\n> n1 <- 101 * 0.5 / 1.5\n> n0 <- 101 / 1.5\n> pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / n1 + 0.3 * 0.7 / n0) - qnorm(0.95))\n[1] 0.4269677\n> pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / 50.5 + 0.3 * 0.7 / 50.5) - qnorm(0.95))\n[1] 0.4708252",
+        "expected": "(1) a power in [0, 1] (the probability that both one-sided tests reject); (2) the two-sided power of the equality design; (3) about 0.428 for n = 101 with r = 0.5 (the normal approximation with the two groups' binomial variances, 33.7 and 67.3 subjects).",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "epiR": "3.0.0"
+      }
+    }
   },
   {
     "id": "R039",
     "title": "power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power",
     "package": "exact2x2",
     "component": "power of the paired 2 x 2 test with errbound = 0",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
-      "drafted": null,
+      "drafted": "2026-12-01",
       "sent": null,
       "lastChecked": "2026-11-30",
       "resolved": null
@@ -1103,6 +1578,31 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R039).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
+    "bugReport": {
+      "title": "powerPaired2x2(errbound = 0) is not the exact power (0.2266969 for 0.2266975)",
+      "to": "e-mail: the maintainer of exact2x2 (Michael Fay, address in DESCRIPTION)",
+      "body": "With `errbound = 0`, which should leave out no tail of the number of discordant pairs, `powerPaired2x2(pb = 0.5, pc = 0.3, npairs = 40)` returns 0.2266969, 6.4e-7 below the exact power 0.2266975378 (confirmed with rational arithmetic).",
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The exact power is the sum over the number of discordant pairs m of the binomial probability of m times the conditional power given m. A value 6.4e-7 below it means that some terms are still left out at errbound = 0.",
+      "suggestion": "At errbound = 0, sum over all m from 0 to npairs.",
+      "severity": "low",
+      "evidence": [
+        "experiments/reports-repro.R",
+        "experiments/issue579-log.md",
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276519412"
+      ],
+      "reproduction": {
+        "code": "exact2x2::powerPaired2x2(pb = 0.5, pc = 0.3, npairs = 40, errbound = 0)$power",
+        "observed": "> exact2x2::powerPaired2x2(pb = 0.5, pc = 0.3, npairs = 40, errbound = 0)$power\n[1] 0.2266969",
+        "expected": "0.2266975378 (the power summed over every number of discordant pairs).",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {
+        "exact2x2": "1.7.0"
+      }
+    }
   }
 ]

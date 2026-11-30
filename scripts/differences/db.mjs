@@ -16,6 +16,7 @@ import { dirname, join, normalize, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tagProblems } from "./tags.mjs";
 import { renderTables, tableProblems } from "./tables.mjs";
+import { renderReports, reportProblems } from "./reports.mjs";
 
 export const ROOT = normalize(join(dirname(fileURLToPath(import.meta.url)), "..", ".."));
 export const DB_DIR = join(ROOT, "differences");
@@ -268,7 +269,11 @@ export function check(db, { generated = true } = {}) {
       else if (!(e.reports ?? []).includes(r.id)) problems.push(`${at}: entry ${id} does not list it`);
     }
   }
+  for (const r of db.reports) for (const p of reportProblems(r)) problems.push(`reports.json ${r.id}: ${p}`);
   if (generated) {
+    for (const [path, text] of Object.entries(renderReports(db))) {
+      if (!existsSync(path) || readFileSync(path, "utf8") !== text) problems.push(`${relative(ROOT, path)} is not current (run render)`);
+    }
     const docs = renderDocuments(db);
     if (readFileSync(DOC_EN, "utf8") !== docs.en) problems.push("docs/differences-from-r.md is not the rendering of the database (edit differences/ and run `node scripts/differences.mjs render`)");
     if (readFileSync(DOC_JA, "utf8") !== docs.ja) problems.push("docs/ja/differences-from-r.md is not the rendering of the database (edit differences/ and run `node scripts/differences.mjs render`)");

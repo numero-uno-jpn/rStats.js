@@ -12,6 +12,8 @@ import { renderViewer } from "../scripts/differences/viewer.mjs";
 // @ts-expect-error: a JavaScript module of the repository's scripts
 import { autoTags, editTags, knownTag, tagsOf } from "../scripts/differences/tags.mjs";
 // @ts-expect-error: a JavaScript module of the repository's scripts
+import { reportProblems, reproScript, sendText } from "../scripts/differences/reports.mjs";
+// @ts-expect-error: a JavaScript module of the repository's scripts
 import { CLASS_ORDER, primaryArea, rowCells, tableProblems } from "../scripts/differences/tables.mjs";
 
 describe("the differences database", () => {
@@ -83,5 +85,26 @@ describe("the differences database", () => {
       if (e.classification === "r-bug") expect(e.bug.verdict).not.toBe("n/a");
       expect(e.review.status).toBe("reviewed");
     }
+  });
+  it("reports: the texts to send, the submission record and its checks", () => {
+    // every drafted report has a text with its reproduction as it was run
+    for (const r of db.reports.filter((x: { status: string }) => x.status === "draft")) {
+      const t: string = sendText(r);
+      expect(t.startsWith(`# ${r.bugReport.title}`)).toBe(true);
+      expect(r.bugReport.reproduction.observed).toMatch(/^> /);
+      expect(t).toContain(r.bugReport.reproduction.code.split("\n")[0]);
+    }
+    // a submission needs its date in dates.sent, a status after sending and the copy as sent
+    const r = structuredClone(db.reports.find((x: { status: string }) => x.status === "draft"));
+    r.submission = { on: "2026-12-01", by: "user", channel: "email", ref: null, url: null, text: "differences/reports/sent/none.md" };
+    const p: string[] = reportProblems(r);
+    expect(p.some((x) => x.includes("dates.sent"))).toBe(true);
+    expect(p.some((x) => x.includes("cannot be draft"))).toBe(true);
+    expect(p.some((x) => x.includes("does not exist"))).toBe(true);
+    expect(reportProblems({ ...r, submission: null, correspondence: [{ on: "soon", summary: "" }] }).length).toBe(2);
+    // the experiment of the reproductions is written statement by statement (no strings evaluated)
+    const s: string = reproScript([db.reports.find((x: { id: string }) => x.id === "R027")]);
+    expect(s).toContain("s[[1]] <- run1(qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE))");
+    expect(s).not.toMatch(/\beval\(|\bparse\(/);
   });
 });

@@ -18,6 +18,8 @@ database.
 | `document.json` | the skeleton of the documents as they were imported (headings, entries, tables, the paragraphs between them): the documents take from it their introduction, the column labels of the old tables and the notes of appendix A |
 | `reports.json` | the reports to R and to package authors, and the candidates for one |
 | `taxonomy.json` | the classes with the rule that decides each, and the tags: areas, topics (with their patterns) |
+| `reports/<id>.md`, `reports/README.md` | generated: one page per report (the text to send, its grounds, its record) and the index |
+| `reports/sent/<id>-<date>.md` | the texts as sent, frozen by `report submit` |
 | `review/<date>-<by>.txt` | the records of the reviews: one line per decision (`review-apply` applies a file) |
 | `STATUS.md`, `STATUS.ja.md` | generated: counts, reports, the bugs, what needs attention |
 | `../docs/differences/index.html` | generated: the viewer (the data embedded) |
@@ -170,6 +172,36 @@ gives (`list --tag topic:x`); correct the misses by hand.
 `status`: `candidate` (worth reporting, nothing drafted), `draft`, `sent`, `acknowledged`, `fixed` (with `fixedIn`, the
 version), `wont-fix`, `no-response`, `withdrawn`, `unknown` (not recorded: to confirm with the user). A sent report
 needs `dates.sent`.
+
+### The text to send, the submission and the answers
+
+A report to be sent has three more fields:
+
+- `bugReport`: the text to send. `title`, `to` (Bugzilla's product and component, the tracker's URL or the
+  maintainer's e-mail), `body` (what happens, in a few sentences), `reproduction` (`code`: R code, one statement per
+  line; `observed`, `observedOn`, `observedDevel`, `observedDevelOn`: the transcripts of the code as it ran, written by
+  `report repro`; `expected`: the right value and why), `analysis` (why it is wrong, in words and formulas: never the
+  source of R or of the package), `suggestion`, `severity` (`low`, `medium`, `high`), `environment`, `versions` (the
+  packages' versions of the run) and `evidence` (our files and the outside review).
+- `submission`: written by `report submit`: `on`, `by`, `channel`, `ref` (the tracker's number), `url` and `text`, the
+  copy of the text as sent, frozen in `reports/sent/<id>-<date>.md` (render never writes it; `check` requires it).
+- `correspondence`: the answers and other events after the submission (`on`, `from`, `summary`, `url`), written by
+  `report reply`.
+
+`render` writes one page per report, `reports/<id>.md` (the text to send in a block to paste, the grounds: the entries,
+the verdicts and the evidence, the record of the dates and answers, the follow-up), and the index `reports/README.md`.
+
+The steps of a report:
+
+1. `report draft R016` (a first `bugReport` from the database, status `draft`), then write the text in
+   `reports.json`: the code of the reproduction one statement per line.
+2. `report repro R016 ...` runs the code on x86_64 R 4.6.2 (and on R-devel, `oracle/Dockerfile.rdevel`, for the
+   reports on R itself) through `experiments/reports-repro.R` (generated; it passes the clean-room check) and records
+   the transcripts. Read them and correct the text until it says what the run shows. Then `render`.
+3. The user sends the text of `reports/<id>.md`; then `report submit R016 --on YYYY-MM-DD --channel r-bugzilla --ref
+   PR#19xxx --url ...`.
+4. Each answer: `report reply R016 --on YYYY-MM-DD --from maintainer --summary "..." [--url ...]`, with the outcome as
+   assignments when there is one (`status=fixed fixedIn=... dates.resolved=YYYY-MM-DD`).
 
 ## The documents
 

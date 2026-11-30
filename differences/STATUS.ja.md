@@ -227,36 +227,36 @@
 | R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | 不明 (要確認) |  |  | D0804 |
 | R008 | forecast | ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early | 候補 |  |  | D0801 |
 | R009 | forecast | croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds | 候補 |  |  | D0805 |
-| R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 候補 |  | 2026-11-30 | D0242, D0244 |
+| R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 文案あり |  | 2026-11-30 | D0242, D0244 |
 | R011 | R (stats) | The third derivative divides by h once instead of h^2 | 不明 (要確認) |  |  | D0574 |
 | R012 | MASS | predict.polr ignores the offset of newdata | 候補 |  |  |  |
 | R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | 候補 |  |  | D0803 |
 | R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 候補 |  |  | D0807 |
-| R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | 候補 |  | 2026-11-30 | D0262, D0263 |
-| R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | 候補 |  | 2026-11-30 | D0068 |
-| R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | 候補 |  | 2026-11-30 | D0071 |
-| R018 | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval | 候補 |  | 2026-11-30 | D0079 |
+| R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | 文案あり |  | 2026-11-30 | D0262, D0263 |
+| R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | 文案あり |  | 2026-11-30 | D0068 |
+| R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | 文案あり |  | 2026-11-30 | D0071 |
+| R018 | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval | 文案あり |  | 2026-11-30 | D0079 |
 | R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | 取り下げ |  | 2026-11-30 | D0081 |
-| R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | 候補 |  | 2026-11-30 | D0086 |
-| R021 | R (stats) | glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici | 候補 |  | 2026-11-30 | D0087 |
+| R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | 文案あり |  | 2026-11-30 | D0086 |
+| R021 | R (stats) | glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici | 文案あり |  | 2026-11-30 | D0087 |
 | [R022](https://bugs.r-project.org/show_bug.cgi?id=16008) | R (stats) | gaussian()$aic with prior weights 0: The gaussian family's aic takes log | 取り下げ |  | 2026-11-30 | D0101 |
-| R023 | R (stats) | residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi | 候補 |  | 2026-11-30 | D0102 |
-| R024 | R (stats) | optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola | 候補 |  | 2026-11-30 | D0106 |
-| R025 | nortest | pearson.test: A value whose pnorm rounds to 1 falls in class k + 1 | 候補 |  | 2026-11-30 | D0134 |
-| R026 | psych | fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal | 候補 |  | 2026-11-30 | D0135, D0136 |
-| R027 | R (stats) | qbinom with log.p = TRUE and a deep log p: qbinom | 候補 |  | 2026-11-30 | D0192 |
-| R028 | R (stats) | qhyper near p = 1: qhyper | 候補 |  | 2026-11-30 | D0220 |
+| R023 | R (stats) | residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi | 文案あり |  | 2026-11-30 | D0102 |
+| R024 | R (stats) | optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola | 文案あり |  | 2026-11-30 | D0106 |
+| R025 | nortest | pearson.test: A value whose pnorm rounds to 1 falls in class k + 1 | 文案あり |  | 2026-11-30 | D0134 |
+| R026 | psych | fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal | 文案あり |  | 2026-11-30 | D0135, D0136 |
+| R027 | R (stats) | qbinom with log.p = TRUE and a deep log p: qbinom | 文案あり |  | 2026-11-30 | D0192 |
+| R028 | R (stats) | qhyper near p = 1: qhyper | 文案あり |  | 2026-11-30 | D0220 |
 | R029 | R (base) | besselY for large x and fractional order: besselY | 取り下げ |  | 2026-11-30 | D0231 |
 | R030 | R (base) | isSymmetric (used by eigen): isSymmetric compares absolutely when mean \|a\| <= 100 eps | 取り下げ |  | 2026-11-30 | D0260 |
-| R031 | R (base) | merge on several keys: The keys of several columns are pasted with "\r" | 候補 |  | 2026-11-30 | D0261 |
-| R032 | R (stats) | quade.test with a missing value: A block with a missing value is dropped but still counted in b | 候補 |  | 2026-11-30 | D0280 |
-| R033 | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0): order = 0 silently returns the identity matrix instead of an error or | 候補 |  | 2026-11-30 | D0286 |
+| R031 | R (base) | merge on several keys: The keys of several columns are pasted with "\r" | 文案あり |  | 2026-11-30 | D0261 |
+| R032 | R (stats) | quade.test with a missing value: A block with a missing value is dropped but still counted in b | 文案あり |  | 2026-11-30 | D0280 |
+| R033 | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0): order = 0 silently returns the identity matrix instead of an error or | 文案あり |  | 2026-11-30 | D0286 |
 | R034 | R (base) | qr.solve of a LAPACK QR: A LAPACK QR always reports rank min | 取り下げ |  | 2026-11-30 | D0289 |
 | R035 | R (stats) | mauchly.test with one tested dimension: With one tested dimension W = 1 and p = 1 whatever the data | 取り下げ |  | 2026-11-30 | D0346 |
-| R036 | R (stats) | pbeta with a shape 0 or Inf: The point masses are checked before q <= 0 | 候補 |  | 2026-11-30 | D0359 |
-| R037 | R (stats) | integrate over reversed infinite ranges: integrate | 候補 |  | 2026-11-30 | D0374 |
-| R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | 候補 |  | 2026-11-30 | D0658, D0660, D0661 |
-| R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | 候補 |  | 2026-11-30 | D0663 |
+| R036 | R (stats) | pbeta with a shape 0 or Inf: The point masses are checked before q <= 0 | 文案あり |  | 2026-11-30 | D0359 |
+| R037 | R (stats) | integrate over reversed infinite ranges: integrate | 文案あり |  | 2026-11-30 | D0374 |
+| R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | 文案あり |  | 2026-11-30 | D0658, D0660, D0661 |
+| R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | 文案あり |  | 2026-11-30 | D0663 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -313,29 +313,29 @@
 - R007 unknown state: confirm with the user (forecast: ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one))
 - R008 candidate: decide whether to send (forecast: ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early)
 - R009 candidate: decide whether to send (forecast: croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds)
-- R010 candidate: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
+- R010 draft: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
 - R011 unknown state: confirm with the user (R (stats): The third derivative divides by h once instead of h^2)
 - R012 candidate: decide whether to send (MASS: predict.polr ignores the offset of newdata)
 - R013 candidate: decide whether to send (forecast: auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one)
 - R014 candidate: decide whether to send (forecast: meanf with missing values uses the length instead of the number of observed values)
-- R015 candidate: decide whether to send (DescTools: JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6)
-- R016 candidate: decide whether to send (epiR: epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate)
-- R017 candidate: decide whether to send (Exact: exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity)
-- R018 candidate: decide whether to send (R (stats): wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval)
-- R020 candidate: decide whether to send (dunn.test: step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons)
-- R021 candidate: decide whether to send (R (stats): glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici)
-- R023 candidate: decide whether to send (R (stats): residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi)
-- R024 candidate: decide whether to send (R (stats): optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola)
-- R025 candidate: decide whether to send (nortest: pearson.test: A value whose pnorm rounds to 1 falls in class k + 1)
-- R026 candidate: decide whether to send (psych: fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal)
-- R027 candidate: decide whether to send (R (stats): qbinom with log.p = TRUE and a deep log p: qbinom)
-- R028 candidate: decide whether to send (R (stats): qhyper near p = 1: qhyper)
-- R031 candidate: decide whether to send (R (base): merge on several keys: The keys of several columns are pasted with "\r")
-- R032 candidate: decide whether to send (R (stats): quade.test with a missing value: A block with a missing value is dropped but still counted in b)
-- R033 candidate: decide whether to send (expm: expm(method = "Pade" | "Taylor" | ..., order = 0): order = 0 silently returns the identity matrix instead of an error or)
-- R036 candidate: decide whether to send (R (stats): pbeta with a shape 0 or Inf: The point masses are checked before q <= 0)
-- R037 candidate: decide whether to send (R (stats): integrate over reversed infinite ranges: integrate)
-- R038 candidate: decide whether to send (epiR: epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs)
-- R039 candidate: decide whether to send (exact2x2: power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power)
+- R015 draft: decide whether to send (DescTools: JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6)
+- R016 draft: decide whether to send (epiR: epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate)
+- R017 draft: decide whether to send (Exact: exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity)
+- R018 draft: decide whether to send (R (stats): wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval)
+- R020 draft: decide whether to send (dunn.test: step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons)
+- R021 draft: decide whether to send (R (stats): glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici)
+- R023 draft: decide whether to send (R (stats): residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi)
+- R024 draft: decide whether to send (R (stats): optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola)
+- R025 draft: decide whether to send (nortest: pearson.test: A value whose pnorm rounds to 1 falls in class k + 1)
+- R026 draft: decide whether to send (psych: fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal)
+- R027 draft: decide whether to send (R (stats): qbinom with log.p = TRUE and a deep log p: qbinom)
+- R028 draft: decide whether to send (R (stats): qhyper near p = 1: qhyper)
+- R031 draft: decide whether to send (R (base): merge on several keys: The keys of several columns are pasted with "\r")
+- R032 draft: decide whether to send (R (stats): quade.test with a missing value: A block with a missing value is dropped but still counted in b)
+- R033 draft: decide whether to send (expm: expm(method = "Pade" | "Taylor" | ..., order = 0): order = 0 silently returns the identity matrix instead of an error or)
+- R036 draft: decide whether to send (R (stats): pbeta with a shape 0 or Inf: The point masses are checked before q <= 0)
+- R037 draft: decide whether to send (R (stats): integrate over reversed infinite ranges: integrate)
+- R038 draft: decide whether to send (epiR: epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs)
+- R039 draft: decide whether to send (exact2x2: power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power)
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d

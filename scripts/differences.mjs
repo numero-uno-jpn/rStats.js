@@ -12,6 +12,12 @@
 //   node scripts/differences.mjs add --after D0123 --en-file a.md --ja-file b.md [key=value ...]
 //   node scripts/differences.mjs report new --package pROC --title "..." [key=value ...]
 //   node scripts/differences.mjs report set R001 key=value ...
+//   node scripts/differences.mjs report draft R016 [--review issue579.md] [--force]   a first text to send (bugReport)
+//   node scripts/differences.mjs report submit R016 --on YYYY-MM-DD --channel r-bugzilla --ref PR#19xxx --url ...
+//                                                      the submission: the text as sent frozen in differences/reports/sent/
+//   node scripts/differences.mjs report repro [R016 ...] [--no-devel]   run the texts' reproductions on R 4.6.2 (and
+//                                                      R-devel) and record the transcripts in bugReport.reproduction
+//   node scripts/differences.mjs report reply R016 --on YYYY-MM-DD --from maintainer --summary "..." [--url ...] [status=fixed ...]
 //   node scripts/differences.mjs link D0123 R001       (unlink to remove)
 //   node scripts/differences.mjs due [--days 30]       reports and entries that need attention
 //   node scripts/differences.mjs tag D0123 +topic:ties -area:general   hand edits of the tags (kept when the rules run again)
@@ -27,6 +33,8 @@ import {
 } from "./differences/db.mjs";
 import { renderStatus } from "./differences/status.mjs";
 import { editTags, syncTags, tagContext } from "./differences/tags.mjs";
+import { CHANNELS, REPORTS_DIR, SENT_DIR, draftBugReport, readText, renderReports, reproScript, sendText, transcript } from "./differences/reports.mjs";
+import { execFileSync } from "node:child_process";
 import { renderViewer } from "./differences/viewer.mjs";
 
 const [cmd, ...args] = process.argv.slice(2);
@@ -66,7 +74,8 @@ function applySet(obj, s) {
   else o[last] = value;
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
+// the local date (the user's, not UTC)
+const today = () => new Date().toLocaleDateString("sv-SE");
 
 function fail(msg) {
   console.error(msg);
@@ -84,6 +93,8 @@ function writeGenerated(db) {
   writeFileSync(STATUS_JA, st.ja);
   mkdirSync(dirname(VIEWER), { recursive: true });
   writeFileSync(VIEWER, renderViewer(db));
+  mkdirSync(SENT_DIR, { recursive: true });
+  for (const [path, text] of Object.entries(renderReports(db))) writeFileSync(path, text);
 }
 
 function filterEntries(db, opts) {
@@ -239,7 +250,71 @@ switch (cmd) {
       if (!r) fail(`no report ${pos[0]}`);
       for (const s of sets) applySet(r, s);
       console.log(`updated ${r.id}`);
-    } else fail("report new | report set");
+    } else if (sub === "draft") {
+      // a first draft of the text to send, from the database and the outside review (issue #579, saved with --review)
+      const r = db.reports.find((x) => x.id === pos[0]);
+      if (!r) fail(`no report ${pos[0]}`);
+      if (r.bugReport && !opts.force) fail(`${r.id} has a bugReport already (edit reports.json, or --force to start again)`);
+      r.bugReport = draftBugReport(db, r, opts.review ? readText(opts.review) : null);
+      if (r.status === "candidate") r.status = "draft";
+      r.dates.drafted ??= today();
+      console.log(`drafted ${r.id}: edit its bugReport in differences/reports.json, then render`);
+    } else if (sub === "submit") {
+      // the record of a submission: the text as sent is frozen in differences/reports/sent/
+      const r = db.reports.find((x) => x.id === pos[0]);
+      if (!r) fail(`no report ${pos[0]}`);
+      if (!r.bugReport) fail(`${r.id} has no text to send (report draft ${r.id})`);
+      const on = opts.on ?? today();
+      const channel = opts.channel ?? r.channel;
+      if (!CHANNELS.includes(channel)) fail(`--channel must be one of ${CHANNELS.join(", ")}`);
+      const rel = `differences/reports/sent/${r.id}-${on}.md`;
+      mkdirSync(SENT_DIR, { recursive: true });
+      if (existsSync(join(SENT_DIR, `${r.id}-${on}.md`)) && !opts.force) fail(`${rel} exists (--force to replace it)`);
+      writeFileSync(join(SENT_DIR, `${r.id}-${on}.md`), `<!-- ${r.id}, as sent on ${on} (${channel}${opts.ref ? `, ${opts.ref}` : ""}); frozen: do not edit -->\n\n${sendText(r)}`);
+      r.submission = { on, by: opts.by ?? "user", channel, ref: opts.ref ?? null, url: opts.url ?? null, text: rel };
+      r.channel = channel;
+      r.status = "sent";
+      r.dates.sent = on;
+      if (opts.url) r.url = opts.url;
+      console.log(`submitted ${r.id} on ${on}; the text as sent: ${rel}`);
+    } else if (sub === "reply") {
+      // an answer or any other event after the submission
+      const r = db.reports.find((x) => x.id === pos[0]);
+      if (!r) fail(`no report ${pos[0]}`);
+      if (!opts.summary) fail("report reply needs --summary (and --on, --from, --url)");
+      const on = opts.on ?? today();
+      r.correspondence = [...(r.correspondence ?? []), { on, from: opts.from ?? "maintainer", summary: opts.summary, url: opts.url ?? null }];
+      r.dates.lastChecked = on;
+      for (const s of sets) applySet(r, s);
+      console.log(`recorded the answer of ${on} on ${r.id}`);
+    } else if (sub === "repro") {
+      // run the reproductions of the texts on x86_64 R 4.6.2 (and on R-devel for the reports on R itself) and put
+      // the transcripts into bugReport.reproduction.observed (and observedDevel)
+      const ids = pos.length ? pos : db.reports.filter((r) => r.bugReport?.reproduction?.code && ["candidate", "draft"].includes(r.status)).map((r) => r.id);
+      const reports = ids.map((id) => db.reports.find((x) => x.id === id) ?? fail(`no report ${id}`));
+      const exp = join(DB_DIR, "..", "experiments");
+      const run = (name, image, cmd, rs) => {
+        writeFileSync(join(exp, `${name}.R`), reproScript(rs));
+        execFileSync("node", ["scripts/r-experiment-check.mjs", `experiments/${name}.R`], { cwd: join(DB_DIR, ".."), stdio: "inherit" });
+        const json = execFileSync("docker", ["run", "--rm", "--network", "none", "--platform", "linux/amd64", "-v", `${exp}:/e:ro`, image, cmd, `/e/${name}.R`], { maxBuffer: 1 << 26 }).toString();
+        writeFileSync(join(exp, `${name}.json`), json);
+        return JSON.parse(json);
+      };
+      const rel = run("reports-repro", opts.image ?? "rstats-oracle-amd64:4.6.2", "Rscript", reports);
+      const base = reports.filter((r) => r.package.startsWith("R ("));
+      const dev = base.length && !opts["no-devel"] ? run("reports-repro-devel", opts.devel ?? "rstats-rdevel-amd64", "RDscript", base) : null;
+      for (const r of reports) {
+        const rp = r.bugReport.reproduction;
+        rp.observed = transcript(r, rel.out[r.id]);
+        rp.observedOn = rel.versions.R;
+        if (dev?.out[r.id]) {
+          rp.observedDevel = transcript(r, dev.out[r.id]);
+          rp.observedDevelOn = dev.versions.R;
+        }
+        r.bugReport.versions = Object.fromEntries(Object.entries(rel.versions).filter(([k, v]) => k !== "R" && v !== "NA" && r.package.includes(k)));
+      }
+      console.log(`ran ${reports.length} reproductions on ${rel.versions.R}${dev ? ` and ${dev.versions.R}` : ""}`);
+    } else fail("report new | set | draft | submit | reply | repro");
     const problems = check(db, { generated: false });
     if (problems.length) fail(problems.join("\n"));
     saveDb(db);

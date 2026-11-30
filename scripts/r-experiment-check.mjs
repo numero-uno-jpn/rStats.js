@@ -25,10 +25,16 @@ const ALLOWED_PACKAGES = new Set([
   "meta", "netmeta", "urca", "jsonlite", "splines", "emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm",
   "multcomp", "ordinal", "ucminf", "numDeriv", "coxme", "bdsmatrix", "BiasedUrn", "irr", "DescTools", "pROC",
   "BlandAltmanLeh", "stats", "utils", "base", "grDevices", "graphics",
+  // the reference packages of the reports to package authors (issue #579; differences/reports.json)
+  "Exact", "dunn.test", "nortest", "psych", "expm",
 ]);
 
-/** emmeans' contrast methods named by a string that are also functions of other reference packages */
-const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly"]);
+/**
+ * Method names given as strings that are also functions of other reference packages: emmeans' contrast methods, and
+ * Exact::exact.test(method = "boschloo") (exact2x2 has a function boschloo). A string reaches no code without get,
+ * match.fun or eval, which stay forbidden.
+ */
+const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly", "boschloo"]);
 
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [

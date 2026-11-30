@@ -16,6 +16,8 @@ rStats.js と R の既知の違いは、すべてこのデータベースの項�
 | `document.json` | 取り込んだときの文書の骨組み (見出し・項目・表・その間の段落)。文書は冒頭の説明、元の表の列の名前、付録 A の補足をここから取る |
 | `reports.json` | R やパッケージの作者への報告と、その候補 |
 | `taxonomy.json` | 分類とそれを決める規則、タグ (分野、性質とそのパターン) |
+| `reports/<番号>.md`・`reports/README.md` | 生成: 報告ごとのページ (送る文面、根拠、記録) と一覧 |
+| `reports/sent/<番号>-<日付>.md` | 送った文面の写し。`report submit` が固定する |
 | `review/<日付>-<誰>.txt` | 確認の記録。決定 1 つにつき 1 行 (`review-apply` で適用) |
 | `STATUS.md`・`STATUS.ja.md` | 生成: 件数、報告、R の誤り、対応が必要なもの |
 | `../docs/differences/index.html` | 生成: 一覧の画面 (データを埋め込み) |
@@ -128,6 +130,30 @@ rStats.js と R の既知の違いは、すべてこのデータベースの項�
 例は [英語版](README.md#a-report)。`status`: `candidate` (報告に値する、文案なし)、`draft` (文案あり)、`sent` (送付済み)、
 `acknowledged` (受理・議論中)、`fixed` (修正済み。`fixedIn` に版)、`wont-fix` (修正しない)、`no-response` (返事なし)、
 `withdrawn` (取り下げ)、`unknown` (記録がない: ユーザーに確かめる)。送付済みには `dates.sent` が要ります。
+
+### 送る文面、提出、返事
+
+送る報告には、さらに 3 つの欄があります (各欄の詳細は [英語版](README.md#the-text-to-send-the-submission-and-the-answers))。
+
+- `bugReport`: 送る文面。件名、宛先、本文、再現 (R のコードは 1 行に 1 文。実際に流した出力は `report repro` が書く)、
+  正しい値、なぜ誤りか (言葉と数式だけ。R やパッケージのソースは引用しない)、直し方の提案、深刻さ、環境、証拠。
+- `submission`: `report submit` が書く提出の記録。日付、誰が、どの経路で、相手側の番号、URL、送った文面の写し
+  (`reports/sent/<番号>-<日付>.md` に固定。render は書き換えず、check は存在を確かめる)。
+- `correspondence`: 提出の後の返事などの記録。`report reply` が足す。
+
+`render` は報告ごとのページ `reports/<番号>.md` (貼り付ける文面、根拠となる項目と判定と証拠、日付と返事の記録、
+この後すること) と、一覧 `reports/README.md` を書きます。
+
+報告の手順:
+
+1. `report draft R016` で台帳から最初の `bugReport` を作る (状態は `draft`)。`reports.json` で文面を書く。
+2. `report repro R016 ...` で、再現のコードを x86_64 の R 4.6.2 で流す。R 本体の報告は R-devel (`oracle/Dockerfile.rdevel`)
+   でも流す。実験ファイル `experiments/reports-repro.R` は自動で作られ、クリーンルームの検査を通る。出力を読み、
+   文面を実際の出力に合わせて直してから `render`。
+3. ユーザーが `reports/<番号>.md` の文面を送る。送ったら `report submit R016 --on YYYY-MM-DD --channel r-bugzilla
+   --ref PR#19xxx --url ...`。
+4. 返事が来るたびに `report reply R016 --on YYYY-MM-DD --from maintainer --summary "..." [--url ...]`。決着したら
+   その代入も一緒に (`status=fixed fixedIn=... dates.resolved=YYYY-MM-DD`)。
 
 ## 文書
 

@@ -47,6 +47,13 @@ D0135 (psych の勾配) だけ未決。送る候補は 25 件 (candidate)。ど�
 (R-devel r91005、2026-11-28、`RDscript` で流す。jsonlite は -O0 で入れる: 模擬実行の gcc が -O2 で落ちた)。
 `experiments/rdevel579.R` を R 4.6.2 と R-devel で: R022 と D0078 (wilcox.test の 1 標本の区間) は R-devel で修正済み、ほかの R 本体の
 候補 (R010・R018 の D0079・R021・R023・R024・R027・R028・R031・R032・R036・R037) は R-devel でも残る。送るかはユーザーと決める。
+**報告の提出の仕組み (2026-12-01、ユーザーの依頼):** reports.json に `bugReport` (送る文面: 件名・宛先・本文・再現・正しい値・
+解析・提案・深刻さ)・`submission` (提出の記録、送った文面の写し `differences/reports/sent/`)・`correspondence` (返事)。
+`scripts/differences/reports.mjs` が報告ごとの `differences/reports/R0xx.md` と一覧を生成。コマンド `report draft`・`repro`
+(再現を R 4.6.2 と R-devel で流して出力を記録、`experiments/reports-repro*.R` を自動生成)・`submit`・`reply`。
+クリーンルームの検査に Exact・dunn.test・nortest・psych・expm と手法名 "boschloo" を許した (ユーザー承認)。
+20 件 (R010・R015〜R039 の取り下げ以外) の文面は再現を実際に流して書いた (状態 draft)。残る候補 5 件 (R008・R009・
+R013・R014 forecast、R012 MASS) は外部のソース確認も送る形の再現もまだ: ユーザーと相談。
 **(済み) 以前の確かめ事項:** 1. コミット・push してよいか。2. 新しい r-bug 34 件 (STATUS の R の誤りの表、`due` に報告のない
 疑いとして出る) を報告の候補にするか。3. topic のパターンは機械的なので漏れ・誤りが残る (分野と分類は全件読んで直した)。
 
