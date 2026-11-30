@@ -2903,10 +2903,12 @@
       "classification": "r-inaccurate",
       "classSource": "section",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R Bugzilla PR#19293 (the user's report), status CONFIRMED by R core on 2026-11-28"
       },
-      "reports": [],
+      "reports": [
+        "R043"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {

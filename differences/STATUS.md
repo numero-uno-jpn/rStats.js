@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-891 entries (489 list items, 402 table rows) and 42 reports.
+891 entries (489 list items, 402 table rows) and 43 reports.
 
 ## By class
 
@@ -20,9 +20,9 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 846 | not a question of a bug in R |
+| `n/a` | 845 | not a question of a bug in R |
 | `suspected` | 6 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 32 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 33 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
@@ -218,7 +218,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 
 | Id | Package | Title | Status | Sent | Last checked | Entries |
 |---|---|---|---|---|---|---|
-| [R001](https://bugs.r-project.org/show_bug.cgi?id=19369) | R (stats) | Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models | sent | 2026-11-27 |  | D0799 |
+| [R001](https://bugs.r-project.org/show_bug.cgi?id=19369) | R (stats) | Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models | acknowledged | 2026-11-27 |  | D0799 |
 | [R002](https://bugs.r-project.org/show_bug.cgi?id=19370) | R (stats) | Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls | sent | 2026-11-27 |  | D0800 |
 | [R003](https://github.com/rvlenth/emmeans/issues/598) | emmeans | mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics | sent | 2026-11-29 |  | D0845 |
 | R004 | coxme | The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix | unknown |  |  | D0866 |
@@ -260,11 +260,13 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | candidate |  | 2026-12-01 | D0805 |
 | R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | candidate |  | 2026-12-01 | D0805 |
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | candidate |  | 2026-12-01 | D0805 |
+| [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | acknowledged | 2026-11-09 | 2026-12-01 | D0061 |
 
 ## Entries with a suspected or confirmed bug in R
 
 | Id | Verdict | Package | Reports | Text |
 |---|---|---|---|---|
+| D0061 | confirmed | base-r | R043 | fisher.test (2 x 2) and mantelhaen.test(exact = TRUE): the conditional MLE and the confidence limits — … |
 | D0068 | confirmed | epiR | R016 | epiR's score interval of the odds ratio (OR.strata.score of epi.2by2) — steps of 0.1% from 1.1 times (or … |
 | D0071 | confirmed | Exact | R017 | Exact's two-sided "square" Boschloo test — the region is completed by Barnard's convexity, which the … |
 | D0078 | confirmed | base-r |  | wilcox.test(x, conf.int = TRUE) (one sample or paired), exact with ties or zeros (the conditional interval of … |
@@ -307,7 +309,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 
 ## Needs attention
 
-- R001 sent 2026-11-27: check for an answer (R (stats): Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models)
+- R001 acknowledged: check whether it is fixed (R (stats): Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models)
 - R002 sent 2026-11-27: check for an answer (R (stats): Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls)
 - R003 sent 2026-11-29: check for an answer (emmeans: mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics)
 - R004 unknown state: confirm with the user (coxme: The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix)
@@ -343,5 +345,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R040 candidate: decide whether to send (forecast: easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series)
 - R041 candidate: decide whether to send (forecast: hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta)
 - R042 candidate: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
+- R043 acknowledged: check whether it is fixed (R (stats): fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance)
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d

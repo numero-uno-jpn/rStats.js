@@ -6,7 +6,7 @@
     "component": "predict.HoltWinters",
     "channel": "r-bugzilla",
     "url": "https://bugs.r-project.org/show_bug.cgi?id=19369",
-    "status": "sent",
+    "status": "acknowledged",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
@@ -23,12 +23,82 @@
       "D0799"
     ],
     "summary": "The multiplicative intervals read the seasonal factors at fixed positions instead of cyclically: the width jumps about threefold from h = 11 to 12 (co2), and h = 12, 24 are NA (AirPassengers).",
-    "response": "",
+    "response": "Discussed with an R developer on Bugzilla (2026-11-27 to 11-29); the user attached a patch and regression tests on 2026-11-29. Bugzilla status UNCONFIRMED.",
     "fixedIn": null,
     "followUp": [
       "When fixed in R: the fixtures of predictHoltWinters' multiplicative intervals can compare with R again"
     ],
-    "notes": "Reported by the user after an outside reading of the source (HANDOFF, session 40)."
+    "notes": "Reported by the user after an outside reading of the source (HANDOFF, session 40). Recorded from Bugzilla on 2026-12-01: the first comment, the user's comments (in summary: they discuss R's code) and the dates; the R developers' comments and the attachments were not read.",
+    "submission": {
+      "on": "2026-11-27",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19369",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19369",
+      "text": "differences/reports/sent/R001-2026-11-27.md"
+    },
+    "correspondence": [
+      {
+        "on": "2026-11-27",
+        "from": "an R developer (comment not read by Claude, to keep the clean room)",
+        "summary": "a comment",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19369#c1"
+      },
+      {
+        "on": "2026-11-27",
+        "from": "user",
+        "summary": "the change of the offset fixes the NA case; the remaining part is the wrap-around of the seasonal index at multiples of the frequency",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19369#c2"
+      },
+      {
+        "on": "2026-11-29",
+        "from": "an R developer (comment not read by Claude, to keep the clean room)",
+        "summary": "a comment",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19369#c3"
+      },
+      {
+        "on": "2026-11-29",
+        "from": "user",
+        "summary": "agrees with the approach proposed in the discussion; offers a patch with regression tests",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19369#c4"
+      },
+      {
+        "on": "2026-11-29",
+        "from": "an R developer (comment not read by Claude, to keep the clean room)",
+        "summary": "two comments",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19369#c5"
+      },
+      {
+        "on": "2026-11-29",
+        "from": "user",
+        "summary": "attached a patch (attachment 4190) and regression tests for tests/reg-tests-1e.R (attachment 4191)",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19369#c7"
+      }
+    ],
+    "bugReport": {
+      "title": "Bug in stats::predict.HoltWinters: Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "With seasonal = \"multiplicative\" and prediction.interval = TRUE, the variance of the prediction intervals reads the seasonal coefficients at the wrong positions: with a trend the interval width jumps at h >= frequency, without a trend the intervals are NA at regular horizons. (The text as sent is the frozen copy; this is its summary.)",
+      "reproduction": {
+        "code": "m1 <- HoltWinters(co2, alpha = 0.5, beta = 0.05, gamma = 0.5, seasonal = \"multiplicative\")\np1 <- predict(m1, n.ahead = 14, prediction.interval = TRUE)\np1[10:14, \"upr\"] - p1[10:14, \"fit\"]\nm2 <- HoltWinters(AirPassengers, alpha = 0.4, beta = FALSE, gamma = 0.5, seasonal = \"multiplicative\")\np2 <- predict(m2, n.ahead = 14, prediction.interval = TRUE)\nsum(is.na(p2))",
+        "observed": "> m1 <- HoltWinters(co2, alpha = 0.5, beta = 0.05, gamma = 0.5, seasonal = \"multiplicative\")\n> p1 <- predict(m1, n.ahead = 14, prediction.interval = TRUE)\n> p1[10:14, \"upr\"] - p1[10:14, \"fit\"]\n[1] 1.220615 1.306273 3.416036 2.672660 2.809289\n> m2 <- HoltWinters(AirPassengers, alpha = 0.4, beta = FALSE, gamma = 0.5, seasonal = \"multiplicative\")\n> p2 <- predict(m2, n.ahead = 14, prediction.interval = TRUE)\n> sum(is.na(p2))\n[1] 2",
+        "expected": "half-widths growing smoothly across h = 11, 12; no NA in the intervals without a trend",
+        "script": "experiments/repro/R001.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> m1 <- HoltWinters(co2, alpha = 0.5, beta = 0.05, gamma = 0.5, seasonal = \"multiplicative\")\n> p1 <- predict(m1, n.ahead = 14, prediction.interval = TRUE)\n> p1[10:14, \"upr\"] - p1[10:14, \"fit\"]\n[1] 1.220615 1.306273 3.416036 2.672660 2.809289\n> m2 <- HoltWinters(AirPassengers, alpha = 0.4, beta = FALSE, gamma = 0.5, seasonal = \"multiplicative\")\n> p2 <- predict(m2, n.ahead = 14, prediction.interval = TRUE)\n> sum(is.na(p2))\n[1] 2",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The intervals of the multiplicative model use var_h = var(residuals) sum_j (psi_j s_h / s_{h-j})^2 with cyclic seasonal indices; the seasonal factors are read at fixed positions of the coefficient vector, which point at the trend coefficient (with a trend) or past the end (without one) at multiples of the frequency.",
+      "suggestion": "Read the seasonal factors by their position in the cycle, mapping multiples of the frequency onto the last factor.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/tsmeta120-hw3.R"
+      ],
+      "versions": {}
+    }
   },
   {
     "id": "R002",
@@ -1840,5 +1910,78 @@
       "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
     ],
     "notes": "Split from R009 on 2026-12-01 (one report per error)."
+  },
+  {
+    "id": "R043",
+    "title": "fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance",
+    "package": "R (stats)",
+    "component": "fisher.test (2 x 2): conditional MLE and confidence limits",
+    "channel": "r-bugzilla",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19293",
+    "status": "acknowledged",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-09",
+      "drafted": null,
+      "sent": "2026-11-09",
+      "lastChecked": "2026-12-01",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0061"
+    ],
+    "summary": "The conditional MLE and the confidence limits use uniroot's default absolute tolerance (eps^0.25): for [[3, 1], [1, 3]] the 95% upper limit is 621.93 for 626.24 (0.7%), the 99% upper limit 2991.07 for 3186.25 (6%).",
+    "response": "CONFIRMED by R core (Bugzilla status, 2026-11-28).",
+    "fixedIn": null,
+    "followUp": [
+      "When it is fixed: compare fisherTest's 2 x 2 limits with R again (the fixtures pass by the high-precision references now)"
+    ],
+    "notes": "Reported by the user on 2026-11-09 (recorded in the database on 2026-12-01 from Bugzilla: the first comment, the user's comments and the dates; the R developers' comments were not read).",
+    "bugReport": {
+      "title": "fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "For 2x2 tables, fisher.test() computes the conditional MLE and the confidence limits with uniroot() using its default tolerance (tol = .Machine$double.eps^0.25, about 1.22e-4, absolute). When the root is small, this absolute tolerance is large in relative terms, and the reported values can be visibly wrong. (The text as sent is the frozen copy; this is its summary.)",
+      "reproduction": {
+        "code": "x <- matrix(c(3, 1, 1, 3), 2)\nfisher.test(x)$conf.int\nfisher.test(x, conf.level = 0.99)$conf.int\nfisher.test(x)$estimate",
+        "observed": "> x <- matrix(c(3, 1, 1, 3), 2)\n> fisher.test(x)$conf.int\n[1]   0.2117329 621.9337505\nattr(,\"conf.level\")\n[1] 0.95\n> fisher.test(x, conf.level = 0.99)$conf.int\n[1] 9.652447e-02 2.991074e+03\nattr(,\"conf.level\")\n[1] 0.99\n> fisher.test(x)$estimate\nodds ratio \n  6.408309 ",
+        "expected": "the 95% limits 0.2117356 and 626.2435, the 99% upper limit 3186.25, the conditional MLE 6.408320 (the roots solved to full precision)",
+        "script": "experiments/repro/R043.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> x <- matrix(c(3, 1, 1, 3), 2)\n> fisher.test(x)$conf.int\n[1]   0.2117329 621.9337505\nattr(,\"conf.level\")\n[1] 0.95\n> fisher.test(x, conf.level = 0.99)$conf.int\n[1] 9.652447e-02 2.991074e+03\nattr(,\"conf.level\")\n[1] 0.99\n> fisher.test(x)$estimate\nodds ratio \n  6.408309 ",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The upper limit is found by solving for t = 1/psi, whose root is about 0.0016 here; an absolute tolerance of 1.22e-4 allows a relative error of 7-8% in t and so in psi. The same holds for the other uniroot() calls (the lower limit, the conditional MLE).",
+      "suggestion": "Pass a much tighter tolerance to the uniroot() calls, or solve on the log(psi) scale so that the tolerance is effectively relative.",
+      "severity": "medium",
+      "evidence": [],
+      "versions": {}
+    },
+    "submission": {
+      "on": "2026-11-09",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19293",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19293",
+      "text": "differences/reports/sent/R043-2026-11-09.md"
+    },
+    "correspondence": [
+      {
+        "on": "2026-11-25",
+        "from": "an R developer (comment not read by Claude, to keep the clean room)",
+        "summary": "a comment",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19293#c1"
+      },
+      {
+        "on": "2026-11-28",
+        "from": "an R developer (comment not read by Claude, to keep the clean room)",
+        "summary": "a comment; the bug's status set to CONFIRMED",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19293#c2"
+      }
+    ]
   }
 ]

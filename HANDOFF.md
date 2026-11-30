@@ -58,6 +58,11 @@ R013・R014 forecast、R012 MASS) は外部のソース確認も送る形の再�
 R042 thetaf)。R008・R009・R012・R013・R014・R040 の再現を R 4.6.2 で流して記録 (easter は開始時点で割り当てがずれる誤りと
 分かった: experiments/easter-quarterly.R)。3 回目の依頼文 `experiments/r-bug-candidates-prompt-round3.md` (8 件、Issue #579 に
 `Round 3 (source read)` で返答)。返答が来たら記録して、文面を書く。
+**送付済みの Bugzilla 2 件を台帳に (2026-12-01、ユーザーの依頼):** Bug 19293 (fisher.test の uniroot の許容誤差) を R043 として
+新規に (D0061、R core が CONFIRMED → 状態 acknowledged、D0061 の判定 confirmed)。Bug 19369 (R001、predict.HoltWinters) に提出の
+記録とやりとり。どちらも最初の本文を `differences/reports/sent/` に固定。読んだのはユーザーのコメントと日付だけで、R の開発者の
+コメントと添付 (19369 の patch) は読んでいない。19369 のユーザーのコメントは R のコードに触れているので、要旨だけを記録した。
+R 4.6.2 と R-devel r91005 で再現 (どちらも残っている)。
 **(済み) 以前の確かめ事項:** 1. コミット・push してよいか。2. 新しい r-bug 34 件 (STATUS の R の誤りの表、`due` に報告のない
 疑いとして出る) を報告の候補にするか。3. topic のパターンは機械的なので漏れ・誤りが残る (分野と分類は全件読んで直した)。
 

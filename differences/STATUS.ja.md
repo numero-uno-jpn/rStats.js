@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 891 件 (箇条書き 489、表の行 402)、報告 42 件。
+項目 891 件 (箇条書き 489、表の行 402)、報告 43 件。
 
 ## 分類ごと
 
@@ -20,9 +20,9 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 846 | 該当しない |
+| `n/a` | 845 | 該当しない |
 | `suspected` | 6 | 疑い |
-| `confirmed` | 32 | 確定 |
+| `confirmed` | 33 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
@@ -218,7 +218,7 @@
 
 | 番号 | パッケージ | 表題 | 状態 | 送付 | 最後の確認 | 項目 |
 |---|---|---|---|---|---|---|
-| [R001](https://bugs.r-project.org/show_bug.cgi?id=19369) | R (stats) | Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models | 送付済み | 2026-11-27 |  | D0799 |
+| [R001](https://bugs.r-project.org/show_bug.cgi?id=19369) | R (stats) | Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models | 受理・議論中 | 2026-11-27 |  | D0799 |
 | [R002](https://bugs.r-project.org/show_bug.cgi?id=19370) | R (stats) | Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls | 送付済み | 2026-11-27 |  | D0800 |
 | [R003](https://github.com/rvlenth/emmeans/issues/598) | emmeans | mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics | 送付済み | 2026-11-29 |  | D0845 |
 | R004 | coxme | The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix | 不明 (要確認) |  |  | D0866 |
@@ -260,11 +260,13 @@
 | R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | 候補 |  | 2026-12-01 | D0805 |
 | R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | 候補 |  | 2026-12-01 | D0805 |
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | 候補 |  | 2026-12-01 | D0805 |
+| [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | 受理・議論中 | 2026-11-09 | 2026-12-01 | D0061 |
 
 ## R の誤りが疑われる・確かめられた項目
 
 | 番号 | 判定 | パッケージ | 報告 | 本文 |
 |---|---|---|---|---|
+| D0061 | 確定 | base-r | R043 | fisher.test (2 x 2) と mantelhaen.test(exact = TRUE) の条件付き最尤推定値と信頼限界 — psi の [0, 1] か 1/psi の [eps, 1] … |
 | D0068 | 確定 | epiR | R016 | epiR のオッズ比のスコア区間 (epi.2by2 の OR.strata.score) — 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど … |
 | D0071 | 確定 | Exact | R017 | Exact の両側 "square" の Boschloo 検定 — 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 … |
 | D0078 | 確定 | base-r |  | wilcox.test(x, conf.int = TRUE) (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) — 下端を P(V > v) <= alpha' … |
@@ -307,7 +309,7 @@
 
 ## 対応が必要なもの
 
-- R001 sent 2026-11-27: check for an answer (R (stats): Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models)
+- R001 acknowledged: check whether it is fixed (R (stats): Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models)
 - R002 sent 2026-11-27: check for an answer (R (stats): Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls)
 - R003 sent 2026-11-29: check for an answer (emmeans: mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics)
 - R004 unknown state: confirm with the user (coxme: The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix)
@@ -343,5 +345,6 @@
 - R040 candidate: decide whether to send (forecast: easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series)
 - R041 candidate: decide whether to send (forecast: hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta)
 - R042 candidate: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
+- R043 acknowledged: check whether it is fixed (R (stats): fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance)
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
