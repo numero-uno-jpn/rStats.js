@@ -25,49 +25,6 @@ out$R008 <- local({
   s[[12]] <- run1(round(rbind(R = half_R, model = half_model, shifted = half_shifted), 4))
   s
 })
-out$R009 <- local({
-  s <- list()
-  s[[1]] <- run1(f <- function(last) forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, last)), h = 1)$mean[1])
-  s[[2]] <- run1(c(last_0 = f(0), last_4 = f(4), last_100 = f(100)))
-  s[[3]] <- run1(fitted(forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, 4)), h = 1))[10])
-  s
-})
-out$R012 <- local({
-  s <- list()
-  s[[1]] <- run1(d <- mtcars)
-  s[[2]] <- run1(d$gearO <- factor(d$gear, ordered = TRUE))
-  s[[3]] <- run1(d$off <- d$qsec / 10)
-  s[[4]] <- run1(fit <- MASS::polr(gearO ~ wt + offset(off), data = d))
-  s[[5]] <- run1(nd <- data.frame(wt = c(3, 3), off = c(0, 2)))
-  s[[6]] <- run1(predict(fit, newdata = nd, type = "probs"))
-  s[[7]] <- run1(eta <- coef(fit)[["wt"]] * nd$wt + nd$off)
-  s[[8]] <- run1(cbind(plogis(fit$zeta[1] - eta), plogis(fit$zeta[2] - eta) - plogis(fit$zeta[1] - eta), 1 - plogis(fit$zeta[2] - eta)))
-  s[[9]] <- run1(predict(lm(mpg ~ wt + offset(off), data = d), newdata = nd))
-  s
-})
-out$R013 <- local({
-  s <- list()
-  s[[1]] <- run1(m <- forecast::auto.arima(LakeHuron))
-  s[[2]] <- run1(c(forecast::arimaorder(m), aicc = m$aicc))
-  s[[3]] <- run1(forecast::Arima(LakeHuron, order = c(2, 1, 1))$aicc)
-  s[[4]] <- run1(forecast::Arima(LakeHuron, order = c(1, 1, 0))$aicc)
-  s[[5]] <- run1(forecast::Arima(LakeHuron, order = c(0, 1, 0))$aicc)
-  s
-})
-out$R014 <- local({
-  s <- list()
-  s[[1]] <- run1(y <- c(1, 3, 2, NA, 4, 5))
-  s[[2]] <- run1(f <- forecast::meanf(y, h = 1, level = 95))
-  s[[3]] <- run1(c(R = f$upper[1] - f$mean[1], observed_n = qt(0.975, 4) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 5), length_n = qt(0.975, 5) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 6)))
-  s
-})
-out$R040 <- local({
-  s <- list()
-  s[[1]] <- run1(forecast::easter(ts(rep(1, 8), start = c(2012, 1), frequency = 4), easter.mon = TRUE))
-  s[[2]] <- run1(forecast::easter(ts(rep(1, 8), start = c(2012, 2), frequency = 4), easter.mon = TRUE))
-  s[[3]] <- run1(forecast::easter(ts(rep(1, 4), start = c(2013, 2), frequency = 4), easter.mon = TRUE))
-  s
-})
 pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

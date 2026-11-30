@@ -292,28 +292,34 @@ switch (cmd) {
       // the transcripts into bugReport.reproduction.observed (and observedDevel)
       const ids = pos.length ? pos : db.reports.filter((r) => r.bugReport?.reproduction?.code && ["candidate", "draft"].includes(r.status)).map((r) => r.id);
       const reports = ids.map((id) => db.reports.find((x) => x.id === id) ?? fail(`no report ${id}`));
+      // one experiment per report and R (experiments/repro/<id>.R, <id>-devel.R, with their .json): the evidence of
+      // each report's transcript stays when another report is run
       const exp = join(DB_DIR, "..", "experiments");
-      const run = (name, image, cmd, rs) => {
-        writeFileSync(join(exp, `${name}.R`), reproScript(rs));
-        execFileSync("node", ["scripts/r-experiment-check.mjs", `experiments/${name}.R`], { cwd: join(DB_DIR, ".."), stdio: "inherit" });
-        const json = execFileSync("docker", ["run", "--rm", "--network", "none", "--platform", "linux/amd64", "-v", `${exp}:/e:ro`, image, cmd, `/e/${name}.R`], { maxBuffer: 1 << 26 }).toString();
-        writeFileSync(join(exp, `${name}.json`), json);
+      mkdirSync(join(exp, "repro"), { recursive: true });
+      const run = (name, image, cmd, r) => {
+        writeFileSync(join(exp, "repro", `${name}.R`), reproScript([r]));
+        execFileSync("node", ["scripts/r-experiment-check.mjs", `experiments/repro/${name}.R`], { cwd: join(DB_DIR, ".."), stdio: "inherit" });
+        const json = execFileSync("docker", ["run", "--rm", "--network", "none", "--platform", "linux/amd64", "-v", `${exp}:/e:ro`, image, cmd, `/e/repro/${name}.R`], { maxBuffer: 1 << 26 }).toString();
+        writeFileSync(join(exp, "repro", `${name}.json`), json);
         return JSON.parse(json);
       };
-      const rel = run("reports-repro", opts.image ?? "rstats-oracle-amd64:4.6.2", "Rscript", reports);
-      const base = reports.filter((r) => r.package.startsWith("R ("));
-      const dev = base.length && !opts["no-devel"] ? run("reports-repro-devel", opts.devel ?? "rstats-rdevel-amd64", "RDscript", base) : null;
       for (const r of reports) {
+        const rel = run(r.id, opts.image ?? "rstats-oracle-amd64:4.6.2", "Rscript", r);
+        const dev = r.package.startsWith("R (") && !opts["no-devel"] ? run(`${r.id}-devel`, opts.devel ?? "rstats-rdevel-amd64", "RDscript", r) : null;
         const rp = r.bugReport.reproduction;
+        rp.script = `experiments/repro/${r.id}.R`;
         rp.observed = transcript(r, rel.out[r.id]);
         rp.observedOn = rel.versions.R;
-        if (dev?.out[r.id]) {
+        delete rp.observedDevel;
+        delete rp.observedDevelOn;
+        if (dev) {
           rp.observedDevel = transcript(r, dev.out[r.id]);
           rp.observedDevelOn = dev.versions.R;
         }
         r.bugReport.versions = Object.fromEntries(Object.entries(rel.versions).filter(([k, v]) => k !== "R" && v !== "NA" && r.package.includes(k)));
+        r.bugReport.evidence = (r.bugReport.evidence ?? []).filter((x) => x !== "experiments/reports-repro.R");
+        console.log(`${r.id}: ${rel.versions.R}${dev ? ` and ${dev.versions.R}` : ""}`);
       }
-      console.log(`ran ${reports.length} reproductions on ${rel.versions.R}${dev ? ` and ${dev.versions.R}` : ""}`);
     } else fail("report new | set | draft | submit | reply | repro");
     const problems = check(db, { generated: false });
     if (problems.length) fail(problems.join("\n"));

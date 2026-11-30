@@ -250,7 +250,8 @@
         "code": "fit <- forecast::ets(AirPassengers, model = \"MAM\", damped = TRUE)\nfit$method\nst <- fit$states[nrow(fit$states), ]\nphi <- fit$par[[\"phi\"]]\nc(R_forecast_h1 = forecast::forecast(fit, h = 1)$mean[1], model_l_plus_phi_b = (st[[\"l\"]] + phi * st[[\"b\"]]) * st[[\"s12\"]], l_plus_b = (st[[\"l\"]] + st[[\"b\"]]) * st[[\"s12\"]])\nfit2 <- forecast::ets(UKgas, model = \"ANA\")\nfc2 <- forecast::forecast(fit2, h = 8, level = 95)\nhalf_R <- as.numeric(fc2$upper - fc2$mean)\ncj <- function(j, k) fit2$par[[\"alpha\"]] + fit2$par[[\"gamma\"]] * ((j + k) %% 4 == 0)\nhalf_model <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 0)^2)))\nhalf_shifted <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 1)^2)))\nround(rbind(R = half_R, model = half_model, shifted = half_shifted), 4)",
         "observed": "> fit <- forecast::ets(AirPassengers, model = \"MAM\", damped = TRUE)\n> fit$method\n[1] \"ETS(M,Ad,M)\"\n> st <- fit$states[nrow(fit$states), ]\n> phi <- fit$par[[\"phi\"]]\n> c(R_forecast_h1 = forecast::forecast(fit, h = 1)$mean[1], model_l_plus_phi_b = (st[[\"l\"]] + phi * st[[\"b\"]]) * st[[\"s12\"]], l_plus_b = (st[[\"l\"]] + st[[\"b\"]]) * st[[\"s12\"]])\n     R_forecast_h1 model_l_plus_phi_b           l_plus_b \n          441.8018           441.7692           441.8018 \n> fit2 <- forecast::ets(UKgas, model = \"ANA\")\n> fc2 <- forecast::forecast(fit2, h = 8, level = 95)\n> half_R <- as.numeric(fc2$upper - fc2$mean)\n> cj <- function(j, k) fit2$par[[\"alpha\"]] + fit2$par[[\"gamma\"]] * ((j + k) %% 4 == 0)\n> half_model <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 0)^2)))\n> half_shifted <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 1)^2)))\n> round(rbind(R = half_R, model = half_model, shifted = half_shifted), 4)\n           [,1]    [,2]    [,3]     [,4]     [,5]     [,6]     [,7]    [,8]\nR       81.7373 83.0161 84.2754 115.3212 116.2311 117.1339 118.0298 141.872\nmodel   81.7373 83.0161 84.2754  85.5163 116.2311 117.1339 118.0298 118.919\nshifted 81.7373 83.0161 84.2754 115.3212 116.2311 117.1339 118.0298 141.872",
         "expected": "",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R008.R"
       },
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
@@ -300,7 +301,8 @@
         "code": "f <- function(last) forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, last)), h = 1)$mean[1]\nc(last_0 = f(0), last_4 = f(4), last_100 = f(100))\nfitted(forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, 4)), h = 1))[10]",
         "observed": "> f <- function(last) forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, last)), h = 1)$mean[1]\n> c(last_0 = f(0), last_4 = f(4), last_100 = f(100))\n   last_0    last_4  last_100 \n0.9521531 0.9521531 0.9521531 \n> fitted(forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, 4)), h = 1))[10]\n[1] 0.9521531",
         "expected": "",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R009.R"
       },
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
@@ -354,7 +356,6 @@
       "suggestion": "Fall back to the asymptotic interval when ties rule out the exact one, and return NA limits and estimate when the confidence set cannot be computed.",
       "severity": "medium",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
       ],
@@ -363,6 +364,7 @@
         "observed": "> ansari.test(c(1, 2, 3, 4), c(1, 2, 3, 5), conf.int = TRUE)\nError: object 'cint' not found\nWarning message: cannot compute exact p-value with ties\nWarning message: cannot compute exact confidence interval with ties\n> ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE)\nError: object 'absigma' not found\nWarning message: cannot compute confidence set, returning NA",
         "expected": "(1) the test with the asymptotic interval and estimate (as with `exact = FALSE`), after the two warnings about the ties; (2) the test with NA limits and estimate, as the warning says.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R010.R",
         "observedDevel": "> ansari.test(c(1, 2, 3, 4), c(1, 2, 3, 5), conf.int = TRUE)\nError: object 'cint' not found\nWarning message: cannot compute exact p-value with ties\nWarning message: cannot compute exact confidence interval with ties\n> ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE)\nError: object 'absigma' not found\nWarning message: cannot compute confidence set, returning NA",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -432,7 +434,8 @@
         "code": "d <- mtcars\nd$gearO <- factor(d$gear, ordered = TRUE)\nd$off <- d$qsec / 10\nfit <- MASS::polr(gearO ~ wt + offset(off), data = d)\nnd <- data.frame(wt = c(3, 3), off = c(0, 2))\npredict(fit, newdata = nd, type = \"probs\")\neta <- coef(fit)[[\"wt\"]] * nd$wt + nd$off\ncbind(plogis(fit$zeta[1] - eta), plogis(fit$zeta[2] - eta) - plogis(fit$zeta[1] - eta), 1 - plogis(fit$zeta[2] - eta))\npredict(lm(mpg ~ wt + offset(off), data = d), newdata = nd)",
         "observed": "> d <- mtcars\n> d$gearO <- factor(d$gear, ordered = TRUE)\n> d$off <- d$qsec / 10\n> fit <- MASS::polr(gearO ~ wt + offset(off), data = d)\n> nd <- data.frame(wt = c(3, 3), off = c(0, 2))\n> predict(fit, newdata = nd, type = \"probs\")\n          3        4          5\n1 0.8054428 0.176469 0.01808816\n2 0.8054428 0.176469 0.01808816\n> eta <- coef(fit)[[\"wt\"]] * nd$wt + nd$off\n> cbind(plogis(fit$zeta[1] - eta), plogis(fit$zeta[2] - eta) - plogis(fit$zeta[1] - eta), 1 - plogis(fit$zeta[2] - eta))\n          [,1]      [,2]       [,3]\n[1,] 0.8054428 0.1764690 0.01808816\n[2,] 0.3590859 0.5211055 0.11980857\n> predict(lm(mpg ~ wt + offset(off), data = d), newdata = nd)\n      1       2 \n19.4599 21.4599 ",
         "expected": "",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R012.R"
       },
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
@@ -482,7 +485,8 @@
         "code": "m <- forecast::auto.arima(LakeHuron)\nc(forecast::arimaorder(m), aicc = m$aicc)\nforecast::Arima(LakeHuron, order = c(2, 1, 1))$aicc\nforecast::Arima(LakeHuron, order = c(1, 1, 0))$aicc\nforecast::Arima(LakeHuron, order = c(0, 1, 0))$aicc",
         "observed": "> m <- forecast::auto.arima(LakeHuron)\n> c(forecast::arimaorder(m), aicc = m$aicc)\n       p        d        q     aicc \n  0.0000   1.0000   0.0000 220.2579 \n> forecast::Arima(LakeHuron, order = c(2, 1, 1))$aicc\n[1] 213.5061\n> forecast::Arima(LakeHuron, order = c(1, 1, 0))$aicc\n[1] 220.5817\n> forecast::Arima(LakeHuron, order = c(0, 1, 0))$aicc\n[1] 220.2579",
         "expected": "",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R013.R"
       },
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
@@ -532,7 +536,8 @@
         "code": "y <- c(1, 3, 2, NA, 4, 5)\nf <- forecast::meanf(y, h = 1, level = 95)\nc(R = f$upper[1] - f$mean[1], observed_n = qt(0.975, 4) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 5), length_n = qt(0.975, 5) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 6))",
         "observed": "> y <- c(1, 3, 2, NA, 4, 5)\n> f <- forecast::meanf(y, h = 1, level = 95)\n> c(R = f$upper[1] - f$mean[1], observed_n = qt(0.975, 4) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 5), length_n = qt(0.975, 5) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 6))\n         R observed_n   length_n \n  4.390104   4.808944   4.390104 ",
         "expected": "",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R014.R"
       },
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
@@ -584,7 +589,6 @@
       "suggestion": "Sum the probabilities of the tail that is asked for directly (from the end of the support), instead of 1 minus the other tail, and keep the result in [0, 1].",
       "severity": "high",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
       ],
@@ -592,7 +596,8 @@
         "code": "x <- c(10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1)\ng <- rep(1:3, each = 6)\nDescTools::JonckheereTerpstraTest(x, g)$p.value\nDescTools::JonckheereTerpstraTest(x, g, alternative = \"increasing\")$p.value\nDescTools::JonckheereTerpstraTest(rev(x), g)$p.value\nclinfun::jonckheere.test(x, g)$p.value",
         "observed": "> x <- c(10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1)\n> g <- rep(1:3, each = 6)\n> DescTools::JonckheereTerpstraTest(x, g)$p.value\n[1] -1.727272\n> DescTools::JonckheereTerpstraTest(x, g, alternative = \"increasing\")$p.value\n[1] -0.8636359\n> DescTools::JonckheereTerpstraTest(rev(x), g)$p.value\n[1] 9.32774e-07\n> clinfun::jonckheere.test(x, g)$p.value\n[1] 9.32774e-07",
         "expected": "a p-value in [0, 1]: 9.32774e-07 (clinfun::jonckheere.test, and the exact permutation distribution), for the two-sided test.",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R015.R"
       },
       "versions": {
         "DescTools": "0.99.60"
@@ -636,7 +641,6 @@
       "suggestion": "Bracket each root (start the search at the estimate and move outwards until the statistic crosses the cutoff, then solve between the last two points, for example with uniroot).",
       "severity": "medium",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
       ],
@@ -644,7 +648,8 @@
         "code": "tab <- as.table(matrix(c(1000, 2000, 3000, 4000), 2, byrow = TRUE))\nres <- epiR::epi.2by2(tab, method = \"cohort.count\")\nres$massoc.detail$OR.strata.score\nest <- (1000 * 4000) / (2000 * 3000)\nc(est / 1.1, est * 1.1)",
         "observed": "> tab <- as.table(matrix(c(1000, 2000, 3000, 4000), 2, byrow = TRUE))\n> res <- epiR::epi.2by2(tab, method = \"cohort.count\")\n> res$massoc.detail$OR.strata.score\n        est     lower     upper\n1 0.6666667 0.6060606 0.7333333\n> est <- (1000 * 4000) / (2000 * 3000)\n> c(est / 1.1, est * 1.1)\n[1] 0.6060606 0.7333333",
         "expected": "the limits where the score statistic equals the chi-squared cutoff: [0.60962, 0.72905] for this table.",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R016.R"
       },
       "versions": {
         "epiR": "3.0.0"
@@ -688,7 +693,6 @@
       "suggestion": "Evaluate the two-sided Fisher p-value of every table for the two-sided Boschloo region (or use the shortcut only where the boundary is known to be monotone).",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
       ],
@@ -696,7 +700,8 @@
         "code": "tab <- matrix(c(20, 40, 9, 16), 2)\ntab\nExact::exact.test(tab, method = \"boschloo\", alternative = \"two.sided\", tsmethod = \"square\", cond.row = FALSE, to.plot = FALSE)$p.value\nfisher.test(matrix(c(6, 54, 2, 23), 2))$p.value\nfisher.test(matrix(c(54, 6, 23, 2), 2))$p.value",
         "observed": "> tab <- matrix(c(20, 40, 9, 16), 2)\n> tab\n     [,1] [,2]\n[1,]   20    9\n[2,]   40   16\n> Exact::exact.test(tab, method = \"boschloo\", alternative = \"two.sided\", tsmethod = \"square\", cond.row = FALSE, to.plot = FALSE)$p.value\n[1] 0.7856226\n> fisher.test(matrix(c(6, 54, 2, 23), 2))$p.value\n[1] 1\n> fisher.test(matrix(c(54, 6, 23, 2), 2))$p.value\n[1] 1",
         "expected": "0.785614 (the rejection region evaluated table by table: every table whose Fisher p-value is at most the observed one).",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R017.R"
       },
       "versions": {
         "Exact": "3.3"
@@ -742,7 +747,6 @@
       "suggestion": "At an end at the first or last difference, use the probability of the tail beyond it (P(W >= w_max) or P(W <= w_min)) in the achieved level.",
       "severity": "medium",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276513857"
       ],
@@ -751,6 +755,7 @@
         "observed": "> wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)$conf.int\n[1]  -4 Inf\nattr(,\"conf.level\")\n[1] 1",
         "expected": "[-4, Inf] with the achieved level 0.95: P(W >= 9) = 1/20 lies beyond -4, so the tail rejected at that end is 0.05, not 0.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R018.R",
         "observedDevel": "> wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)$conf.int\n[1]  -4 Inf\nattr(,\"conf.level\")\n[1] 1",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -821,7 +826,6 @@
       "suggestion": "Give tied p-values the same rank (the one the stopping rule decides on), or call p.adjust().",
       "severity": "medium",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276513857"
       ],
@@ -829,7 +833,8 @@
         "code": "x <- c(1, 2, 3, 4, 5, 6, 7, 8)\ng <- c(\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"d\", \"d\")\nr <- dunn.test::dunn.test(x, g, method = \"holm\", kw = FALSE, table = FALSE, altp = TRUE)\ndata.frame(comparison = r$comparisons, P = r$altP, P.adjusted = r$altP.adjusted)\np.adjust(r$altP, \"holm\")",
         "observed": "> x <- c(1, 2, 3, 4, 5, 6, 7, 8)\n> g <- c(\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"d\", \"d\")\n> r <- dunn.test::dunn.test(x, g, method = \"holm\", kw = FALSE, table = FALSE, altp = TRUE)\n> data.frame(comparison = r$comparisons, P = r$altP, P.adjusted = r$altP.adjusted)\n  comparison          P P.adjusted\n1      a - b 0.41421618 1.00000000\n2      a - c 0.10247043 0.51235217\n3      b - c 0.41421618 0.82843236\n4      a - d 0.01430588 0.08583527\n5      b - d 0.10247043 0.40988174\n6      c - d 0.41421618 0.41421618\n> p.adjust(r$altP, \"holm\")\n[1] 1.00000000 0.51235217 1.00000000 0.08583527 0.51235217 1.00000000",
         "expected": "equal adjusted values for equal p-values: 1, 0.5124, 1, 0.0858, 0.5124, 1 (as p.adjust(P, \"holm\")).",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R020.R"
       },
       "versions": {
         "dunn.test": "1.4.2"
@@ -875,7 +880,6 @@
       "suggestion": "Halve a step while the deviance increases (by more than a relative epsilon), as glm2 does.",
       "severity": "medium",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276513857"
       ],
@@ -884,6 +888,7 @@
         "observed": "> x <- 1:6\n> y <- c(0, 0, 1, 0, 1, 1)\n> fit <- glm(y ~ x, family = binomial, weights = rep(1000, 6))\nWarning message: glm.fit: fitted probabilities numerically 0 or 1 occurred\n> c(coef(fit), deviance = deviance(fit), converged = fit$converged, iter = fit$iter)\n  (Intercept)             x      deviance     converged          iter \n-5.404320e+15  1.544091e+15  1.441746e+05  1.000000e+00  6.000000e+00 \n> fit1 <- glm(y ~ x, family = binomial)\n> c(coef(fit1), deviance_times_1000 = 1000 * deviance(fit1))\n        (Intercept)                   x deviance_times_1000 \n          -4.249097            1.214028         4955.973670 ",
         "expected": "the maximum likelihood estimates -4.249097 and 1.214028 with deviance 4955.97 (the weights multiply the log likelihood by 1000 and do not change its maximum).",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R021.R",
         "observedDevel": "> x <- 1:6\n> y <- c(0, 0, 1, 0, 1, 1)\n> fit <- glm(y ~ x, family = binomial, weights = rep(1000, 6))\nWarning message: glm.fit: fitted probabilities numerically 0 or 1 occurred\n> c(coef(fit), deviance = deviance(fit), converged = fit$converged, iter = fit$iter)\n  (Intercept)             x      deviance     converged          iter \n-5.404320e+15  1.544091e+15  1.441746e+05  1.000000e+00  6.000000e+00 \n> fit1 <- glm(y ~ x, family = binomial)\n> c(coef(fit1), deviance_times_1000 = 1000 * deviance(fit1))\n        (Intercept)                   x deviance_times_1000 \n          -4.249097            1.214028         4955.973670 ",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -956,7 +961,6 @@
       "suggestion": "Compute the deviance residuals from the deviance contributions always (they are 0 to rounding for a converged saturated fit).",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276515066"
       ],
@@ -965,6 +969,7 @@
         "observed": "> fit <- glm(cbind(c(0, 1), c(1, 0)) ~ c(1, 2), family = binomial, control = list(maxit = 2))\nWarning message: glm.fit: algorithm did not converge\n> c(converged = fit$converged, df.residual = fit$df.residual, deviance = deviance(fit))\n  converged df.residual    deviance \n   0.000000    0.000000    0.116701 \n> residuals(fit, type = \"deviance\")\n[1] 0 0",
         "expected": "each row's signed square root of its deviance contribution (their squares summing to 0.116701).",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R023.R",
         "observedDevel": "> fit <- glm(cbind(c(0, 1), c(1, 0)) ~ c(1, 2), family = binomial, control = list(maxit = 2))\nWarning message: glm.fit: algorithm did not converge\n> c(converged = fit$converged, df.residual = fit$df.residual, deviance = deviance(fit))\n  converged df.residual    deviance \n   0.000000    0.000000    0.116701 \n> residuals(fit, type = \"deviance\")\n[1] 0 0",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -1010,7 +1015,6 @@
       "suggestion": "Keep the start's function value until the parabola has been fitted.",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276515066"
       ],
@@ -1019,6 +1023,7 @@
         "observed": "> f <- function(p) (p[1] - 1)^2 + 2 * (p[2] - 2)^2 + 3 * (p[3] - 3)^2\n> g <- function(p) c(2 * (p[1] - 1), 4 * (p[2] - 2), 6 * (p[3] - 3))\n> o <- optim(c(0, 0, 0), f, g, method = \"CG\")\n> c(value = o$value, o$counts)\n       value     function     gradient \n5.567526e-14 4.600000e+01 1.900000e+01 \n> pts <- numeric()\n> h <- function(p) { pts <<- c(pts, p); (p - 3)^2 }\n> o1 <- optim(0, h, function(p) 2 * (p - 3), method = \"CG\")\n> pts[1:4]\n[1] 0.0 6.0 1.2 0.6",
         "expected": "the trial point 3 after 1.2 in the one-variable example (the minimum of the parabola with value 9 and slope -36 at 0 and value 3.24 at 1.2), and the minimum of the quadratic in far fewer evaluations.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R024.R",
         "observedDevel": "> f <- function(p) (p[1] - 1)^2 + 2 * (p[2] - 2)^2 + 3 * (p[3] - 3)^2\n> g <- function(p) c(2 * (p[1] - 1), 4 * (p[2] - 2), 6 * (p[3] - 3))\n> o <- optim(c(0, 0, 0), f, g, method = \"CG\")\n> c(value = o$value, o$counts)\n       value     function     gradient \n5.567526e-14 4.600000e+01 1.900000e+01 \n> pts <- numeric()\n> h <- function(p) { pts <<- c(pts, p); (p - 3)^2 }\n> o1 <- optim(0, h, function(p) 2 * (p - 3), method = \"CG\")\n> pts[1:4]\n[1] 0.0 6.0 1.2 0.6",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -1062,7 +1067,6 @@
       "suggestion": "Put probabilities equal to 1 into class k (for example take the minimum of the computed class and k).",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276515066"
       ],
@@ -1070,7 +1074,8 @@
         "code": "x <- c(rep(0, 99), 1e6)\nnortest::pearson.test(x)\npnorm(1e6, mean(x), sd(x))",
         "observed": "> x <- c(rep(0, 99), 1e6)\n> nortest::pearson.test(x)\n\n\tPearson chi-square normality test\n\ndata:  x\nP = 1176.1, p-value < 2.2e-16\n\n> pnorm(1e6, mean(x), sd(x))\n[1] 1",
         "expected": "P = 1174.26, with the value counted in the last class (the counts summing to n).",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R025.R"
       },
       "versions": {
         "nortest": "1.0.4"
@@ -1115,7 +1120,6 @@
       "suggestion": "For a singular matrix, take each SMC as the R^2 of the regression of the item on the others.",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276516219"
       ],
@@ -1123,7 +1127,8 @@
         "code": "a <- c(1, 2, 3, 4, 5, 2, 3, 4)\npsych::alpha(data.frame(a = a, b = a), warnings = FALSE)$total$G6\npsych::smc(cor(data.frame(a = a, b = a)))",
         "observed": "> a <- c(1, 2, 3, 4, 5, 2, 3, 4)\n> psych::alpha(data.frame(a = a, b = a), warnings = FALSE)$total$G6\n[1] 0.5\nWarning message: Matrix was not positive definite, smoothing was done\nWarning message: the model inverse times the r matrix is singular, replaced with Identity matrix which means fits are wrong\n> psych::smc(cor(data.frame(a = a, b = a)))\na b \n0 0 ",
         "expected": "SMCs of 1 (each item is the other) and G6 = 1.",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R026.R"
       },
       "versions": {
         "psych": "2.6.9"
@@ -1169,7 +1174,6 @@
       "suggestion": "When the target log probability is below log P(X <= 0), return 0 before the search (and treat a -Inf log probability that comes from underflow as uninformative in the search).",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276516219"
       ],
@@ -1178,6 +1182,7 @@
         "observed": "> qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE)\n[1] 37\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99968, b=33, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99966, b=35, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99987, b=14, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99966, b=35, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99964, b=37, x=0.99,...) underflow to -Inf\n> pbinom(0, size = 1e5, prob = 0.01, log.p = TRUE)\n[1] -1005.034",
         "expected": "0: the smallest x with log P(X <= x) >= -1e10.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R027.R",
         "observedDevel": "> qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE)\n[1] 37\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99968, b=33, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99966, b=35, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99987, b=14, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99966, b=35, x=0.99,...) underflow to -Inf\nWarning message: pbeta(*, log.p=TRUE) -> bpser(a=99964, b=37, x=0.99,...) underflow to -Inf\n> pbinom(0, size = 1e5, prob = 0.01, log.p = TRUE)\n[1] -1005.034",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -1223,7 +1228,6 @@
       "suggestion": "For p close to 1 compare the upper tail with 1 - p (summed from the top of the support) instead of the cumulative sum with p.",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276516219"
       ],
@@ -1232,6 +1236,7 @@
         "observed": "> qhyper(1 - 1e-15, 1e4, 1e5, 5000)\n[1] 5000\n> phyper(617, 1e4, 1e5, 5000, lower.tail = FALSE)\n[1] 2.156418e-15",
         "expected": "617: P(X > 617) = 2.16e-15 is within (1 - p) plus the slack of the discrete searches, P(X > 616) = 3.11e-15 is not.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R028.R",
         "observedDevel": "> qhyper(1 - 1e-15, 1e4, 1e5, 5000)\n[1] 5000\n> phyper(617, 1e4, 1e5, 5000, lower.tail = FALSE)\n[1] 2.156418e-15",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -1331,7 +1336,6 @@
       "suggestion": "Match on the key columns themselves (for example on integer codes of each column, combined), or escape the separator and encode NA distinctly.",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276517090"
       ],
@@ -1340,6 +1344,7 @@
         "observed": "> a <- data.frame(k1 = \"x\\r\", k2 = \"y\", v = 1)\n> b <- data.frame(k1 = \"x\", k2 = \"\\ry\", w = 2)\n> merge(a, b, by = c(\"k1\", \"k2\"))\n   k1 k2 v w\n1 x\\r  y 1 2\n> a2 <- data.frame(k1 = NA_character_, k2 = \"1\", v = 1)\n> b2 <- data.frame(k1 = \"NA\", k2 = \"1\", w = 2)\n> merge(a2, b2, by = c(\"k1\", \"k2\"))\n    k1 k2 v w\n1 <NA>  1 1 2",
         "expected": "0 rows in both merges: the keys are different.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R031.R",
         "observedDevel": "> a <- data.frame(k1 = \"x\\r\", k2 = \"y\", v = 1)\n> b <- data.frame(k1 = \"x\", k2 = \"\\ry\", w = 2)\n> merge(a, b, by = c(\"k1\", \"k2\"))\n   k1 k2 v w\n1 x\\r  y 1 2\n> a2 <- data.frame(k1 = NA_character_, k2 = \"1\", v = 1)\n> b2 <- data.frame(k1 = \"NA\", k2 = \"1\", w = 2)\n> merge(a2, b2, by = c(\"k1\", \"k2\"))\n    k1 k2 v w\n1 <NA>  1 1 2",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -1385,7 +1390,6 @@
       "suggestion": "Recompute b after removing the incomplete blocks.",
       "severity": "medium",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276517090"
       ],
@@ -1394,6 +1398,7 @@
         "observed": "> y <- rbind(c(10, 12, 15), c(11, 14, 16), c(12, NA, 17), c(13, 15, 18), c(14, 16, 20))\n> quade.test(y)\n\n\tQuade test\n\ndata:  y\nQuade F = 10, num df = 2, denom df = 8, p-value = 0.006664\n\n> quade.test(y[-3, ])\n\n\tQuade test\n\ndata:  y[-3, ]\nQuade F = 25, num df = 2, denom df = 6, p-value = 0.00123\n",
         "expected": "the test of the complete blocks: Quade F = 25, num df = 2, denom df = 6, p-value = 0.00123.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R032.R",
         "observedDevel": "> y <- rbind(c(10, 12, 15), c(11, 14, 16), c(12, NA, 17), c(13, 15, 18), c(14, 16, 20))\n> quade.test(y)\n\n\tQuade test\n\ndata:  y\nQuade F = 10, num df = 2, denom df = 8, p-value = 0.006664\n\n> quade.test(y[-3, ])\n\n\tQuade test\n\ndata:  y[-3, ]\nQuade F = 25, num df = 2, denom df = 6, p-value = 0.00123\n",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -1437,7 +1442,6 @@
       "suggestion": "Check that order is a positive integer for the Padé and Taylor methods.",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276517090"
       ],
@@ -1445,7 +1449,8 @@
         "code": "A <- matrix(c(0, 0, 1, 0), 2)\nexpm::expm(A, method = \"Pade\", order = 0)\nexpm::expm(A, method = \"Taylor\", order = 0)\nexpm::expm(A, method = \"Pade\", order = 8)",
         "observed": "> A <- matrix(c(0, 0, 1, 0), 2)\n> expm::expm(A, method = \"Pade\", order = 0)\n     [,1] [,2]\n[1,]    1    0\n[2,]    0    1\nattr(,\"accuracy\")\n[1] 1\n> expm::expm(A, method = \"Taylor\", order = 0)\n     [,1] [,2]\n[1,]    1    0\n[2,]    0    1\nattr(,\"accuracy\")\n[1] 1\n> expm::expm(A, method = \"Pade\", order = 8)\n     [,1] [,2]\n[1,]    1    1\n[2,]    0    1\nattr(,\"accuracy\")\n[1] 0",
         "expected": "an error (the order must be a positive integer for these methods), or the exponential [[1, 1], [0, 1]].",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R033.R"
       },
       "versions": {
         "expm": "1.0.1"
@@ -1545,7 +1550,6 @@
       "suggestion": "Test q <= 0 and q >= 1 before the limiting cases of the shapes.",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276518374"
       ],
@@ -1554,6 +1558,7 @@
         "observed": "> pbeta(-1, 0, 2)\n[1] 1\n> pbeta(-1, 0, 0)\n[1] 0.5\n> pbeta(-1, 2, 2)\n[1] 0",
         "expected": "0 for every q < 0 (and 1 for every q >= 1), whatever the shapes.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R036.R",
         "observedDevel": "> pbeta(-1, 0, 2)\n[1] 1\n> pbeta(-1, 0, 0)\n[1] 0.5\n> pbeta(-1, 2, 2)\n[1] 0",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -1599,7 +1604,6 @@
       "suggestion": "When lower > upper with an infinite limit, integrate over (upper, lower) and change the sign (and return 0 for (Inf, Inf) and (-Inf, -Inf)).",
       "severity": "medium",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276518374"
       ],
@@ -1608,6 +1612,7 @@
         "observed": "> integrate(dnorm, 0, -Inf)$value\n[1] 0.5\n> integrate(dnorm, -Inf, 0)$value\n[1] 0.5\n> integrate(dnorm, 0, -10)$value\n[1] -0.5",
         "expected": "-0.5 for integrate(dnorm, 0, -Inf) (minus the integral over (-Inf, 0)), as for finite reversed limits.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R037.R",
         "observedDevel": "> integrate(dnorm, 0, -Inf)$value\n[1] 0.5\n> integrate(dnorm, -Inf, 0)$value\n[1] 0.5\n> integrate(dnorm, 0, -10)$value\n[1] -0.5",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
@@ -1653,7 +1658,6 @@
       "suggestion": "",
       "severity": "medium",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276519412"
       ],
@@ -1661,7 +1665,8 @@
         "code": "epiR::epi.ssequc(treat = 0.3, control = 0.3, sigma = 0.25, delta = 0.05, n = 40, power = NA, r = 1, type = \"equivalence\", nfractional = TRUE, alpha = 0.05)$power\nepiR::epi.ssequc(treat = 0.70, control = 0.65, sigma = 0.06, delta = NA, n = 120, power = NA, r = 2, type = \"equality\", nfractional = TRUE, alpha = 0.05)\nepiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 0.5, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power\nepiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 1, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power\nn1 <- 101 * 0.5 / 1.5\nn0 <- 101 / 1.5\npnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / n1 + 0.3 * 0.7 / n0) - qnorm(0.95))\npnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / 50.5 + 0.3 * 0.7 / 50.5) - qnorm(0.95))",
         "observed": "> epiR::epi.ssequc(treat = 0.3, control = 0.3, sigma = 0.25, delta = 0.05, n = 40, power = NA, r = 1, type = \"equivalence\", nfractional = TRUE, alpha = 0.05)$power\n[1] -0.6658845\n> epiR::epi.ssequc(treat = 0.70, control = 0.65, sigma = 0.06, delta = NA, n = 120, power = NA, r = 2, type = \"equality\", nfractional = TRUE, alpha = 0.05)\nError: object 'n.treat' not found\n> epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 0.5, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power\n[1] 0.3023368\n> epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 1, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power\n[1] 0.471474\n> n1 <- 101 * 0.5 / 1.5\n> n0 <- 101 / 1.5\n> pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / n1 + 0.3 * 0.7 / n0) - qnorm(0.95))\n[1] 0.4269677\n> pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / 50.5 + 0.3 * 0.7 / 50.5) - qnorm(0.95))\n[1] 0.4708252",
         "expected": "(1) a power in [0, 1] (the probability that both one-sided tests reject); (2) the two-sided power of the equality design; (3) about 0.428 for n = 101 with r = 0.5 (the normal approximation with the two groups' binomial variances, 33.7 and 67.3 subjects).",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R038.R"
       },
       "versions": {
         "epiR": "3.0.0"
@@ -1705,7 +1710,6 @@
       "suggestion": "At errbound = 0, sum over all m from 0 to npairs.",
       "severity": "low",
       "evidence": [
-        "experiments/reports-repro.R",
         "experiments/issue579-log.md",
         "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276519412"
       ],
@@ -1713,7 +1717,8 @@
         "code": "exact2x2::powerPaired2x2(pb = 0.5, pc = 0.3, npairs = 40, errbound = 0)$power",
         "observed": "> exact2x2::powerPaired2x2(pb = 0.5, pc = 0.3, npairs = 40, errbound = 0)$power\n[1] 0.2266969",
         "expected": "0.2266975378 (the power summed over every number of discordant pairs).",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R039.R"
       },
       "versions": {
         "exact2x2": "1.7.0"
@@ -1759,7 +1764,8 @@
         "code": "forecast::easter(ts(rep(1, 8), start = c(2012, 1), frequency = 4), easter.mon = TRUE)\nforecast::easter(ts(rep(1, 8), start = c(2012, 2), frequency = 4), easter.mon = TRUE)\nforecast::easter(ts(rep(1, 4), start = c(2013, 2), frequency = 4), easter.mon = TRUE)",
         "observed": "> forecast::easter(ts(rep(1, 8), start = c(2012, 1), frequency = 4), easter.mon = TRUE)\n     Qtr1 Qtr2 Qtr3 Qtr4\n2012 0.00 1.00 0.00 0.00\n2013 0.75 0.25 0.00 0.00\n> forecast::easter(ts(rep(1, 8), start = c(2012, 2), frequency = 4), easter.mon = TRUE)\n     Qtr1 Qtr2 Qtr3 Qtr4\n2012      0.75 0.00 0.00\n2013 0.25 0.75 0.00 0.00\n2014 0.00               \nWarning message: number of items to replace is not a multiple of replacement length\n> forecast::easter(ts(rep(1, 4), start = c(2013, 2), frequency = 4), easter.mon = TRUE)\n     Qtr1 Qtr2 Qtr3 Qtr4\n2013         1    0    0\n2014    0               ",
         "expected": "",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "script": "experiments/repro/R040.R"
       },
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"

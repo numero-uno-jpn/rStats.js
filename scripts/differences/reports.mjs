@@ -88,7 +88,7 @@ export function reportDoc(db, r) {
     } else L.push(e.text.en.replace(/^- /, "").replace(/\n\s*/g, " "), "");
     if (e.bug.basis) L.push(`Verdict basis: ${e.bug.basis}`, "");
   }
-  const ev = [...new Set([...(r.reproductions ?? []), ...(r.bugReport?.evidence ?? [])])];
+  const ev = [...new Set([r.bugReport?.reproduction?.script, ...(r.reproductions ?? []), ...(r.bugReport?.evidence ?? [])].filter(Boolean))];
   if (ev.length) L.push("Evidence: " + ev.map((x) => (/^https?:/.test(x) ? `<${x}>` : `[${x}](../../${x})`)).join(", "), "");
   if (r.response) L.push(`Review: ${r.response}`, "");
   if (r.notes) L.push(`Notes: ${r.notes.trim()}`, "");
@@ -139,6 +139,8 @@ export function reportProblems(r) {
     if (!b.title) out.push("bugReport needs a title");
     if (b.severity && !SEVERITIES.includes(b.severity)) out.push(`unknown severity ${b.severity}`);
     if (b.reproduction && !b.reproduction.code) out.push("bugReport.reproduction needs its code");
+    if (b.reproduction?.script && !existsSync(join(ROOT, b.reproduction.script))) out.push(`the reproduction's experiment ${b.reproduction.script} does not exist`);
+    for (const x of b.evidence ?? []) if (!/^https?:/.test(x) && !existsSync(join(ROOT, x))) out.push(`evidence ${x} does not exist`);
   }
   if (!CHANNELS.includes(r.channel)) out.push(`unknown channel ${r.channel}`);
   const s = r.submission;
