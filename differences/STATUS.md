@@ -10,8 +10,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 134 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 252 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 45 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 395 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `r-bug` | 41 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 399 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 44 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 19 | a feature of R that rStats.js does not offer |
 | `note` | 2 | background or context, not a difference by itself |
@@ -21,10 +21,10 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 846 | not a question of a bug in R |
-| `suspected` | 35 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 27 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 6 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
-| `not-a-bug` | 0 | R's behaviour is intended or defensible |
-| `undecided` | 4 | under investigation |
+| `not-a-bug` | 4 | R's behaviour is intended or defensible |
+| `undecided` | 8 | under investigation |
 
 ## Review
 
@@ -34,8 +34,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Where R is inaccurate and rStats.js is closer to the truth | 151 | 119 | 18 | 13 |  |  |  | 1 |
-| Where R fails and rStats.js returns a value | 244 | 7 | 217 | 15 | 5 |  |  |  |
+| Where R is inaccurate and rStats.js is closer to the truth | 151 | 119 | 18 | 12 | 1 |  |  | 1 |
+| Where R fails and rStats.js returns a value | 244 | 7 | 217 | 12 | 8 |  |  |  |
 | Deliberate differences | 179 |  |  | 1 | 177 |  |  | 1 |
 | Behaviour matched to R | 37 |  |  |  |  | 37 |  |  |
 | Not supported | 27 |  |  | 1 | 15 |  | 11 |  |
@@ -77,7 +77,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Special functions (`special-functions`) | 29 | 7 | 16 | 1 | 1 | 4 |  |  |
 | Descriptive statistics (`descriptive-statistics`) | 35 | 4 | 12 |  | 16 | 3 |  |  |
 | Data frames (`data-frames`) | 11 |  |  | 1 | 8 |  | 2 |  |
-| Hypothesis tests (`hypothesis-tests`) | 131 | 34 | 37 | 14 | 36 | 9 | 1 |  |
+| Hypothesis tests (`hypothesis-tests`) | 131 | 34 | 37 | 12 | 38 | 9 | 1 |  |
 | Multiple comparisons (`multiple-comparisons`) | 20 | 4 | 4 |  | 10 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 29 | 3 | 15 | 5 | 6 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 21 | 5 | 4 | 2 | 9 |  | 1 |  |
@@ -93,7 +93,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Multivariate analysis (`multivariate-analysis`) | 24 |  | 1 |  | 23 |  |  |  |
 | Time series (`time-series`) | 19 | 1 |  | 7 | 10 | 1 |  |  |
 | Plot data (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
-| Linear algebra (`linear-algebra`) | 47 |  | 19 | 3 | 15 | 8 | 2 |  |
+| Linear algebra (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
 | Numerical methods (`numerical-methods`) | 39 |  | 24 | 3 | 4 | 6 | 2 |  |
 | Model formulas (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
 | General (the whole library) (`general`) | 3 |  |  |  | 3 |  |  |  |
@@ -104,7 +104,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 244 | 22 | 65 | 9 | 134 | 9 | 5 |  |
+| `base-r` | 244 | 22 | 65 | 7 | 136 | 9 | 5 |  |
 | `lme4` | 28 | 1 | 2 |  | 24 |  | 1 |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
 | `epiR` | 13 | 5 |  | 5 | 3 |  |  |  |
@@ -173,7 +173,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 241 | overflow and underflow beyond the double range | 27 | 159 |  | 54 | 1 |  |  |
 | `scale` | 117 | invariance under the units: data scaled by powers of ten or two, a large common value | 7 | 70 | 1 | 39 |  |  |  |
 | `ties` | 40 | ties and tied ranks | 2 | 7 | 5 | 19 | 5 | 2 |  |
-| `degenerate` | 103 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 10 | 21 | 4 | 59 | 8 |  | 1 |
+| `degenerate` | 103 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 10 | 21 | 3 | 60 | 8 |  | 1 |
 | `missing` | 46 | missing values (NA, NaN in data) |  | 10 | 2 | 29 | 3 | 2 |  |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 118 | checking of the input: what is an error in one and accepted in the other | 1 | 12 | 7 | 89 | 9 |  |  |
@@ -227,74 +227,70 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | unknown |  |  | D0804 |
 | R008 | forecast | ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early | candidate |  |  | D0801 |
 | R009 | forecast | croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds | candidate |  |  | D0805 |
-| R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | candidate |  |  | D0242, D0244 |
+| R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | candidate |  | 2026-11-30 | D0242, D0244 |
 | R011 | R (stats) | The third derivative divides by h once instead of h^2 | unknown |  |  | D0574 |
 | R012 | MASS | predict.polr ignores the offset of newdata | candidate |  |  |  |
 | R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | candidate |  |  | D0803 |
 | R014 | forecast | meanf with missing values uses the length instead of the number of observed values | candidate |  |  | D0807 |
-| R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | candidate |  |  | D0262, D0263 |
-| R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | candidate |  |  | D0068 |
-| R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | candidate |  |  | D0071 |
-| R018 | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval | candidate |  |  | D0078, D0079 |
-| R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | candidate |  |  | D0081 |
-| R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | candidate |  |  | D0086 |
-| R021 | R (stats) | glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici | candidate |  |  | D0087 |
-| R022 | R (stats) | gaussian()$aic with prior weights 0: The gaussian family's aic takes log | candidate |  |  | D0101 |
-| R023 | R (stats) | residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi | candidate |  |  | D0102 |
-| R024 | R (stats) | optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola | candidate |  |  | D0106 |
-| R025 | nortest | pearson.test: A value whose pnorm rounds to 1 falls in class k + 1 | candidate |  |  | D0134 |
-| R026 | psych | fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal | candidate |  |  | D0135, D0136 |
-| R027 | R (stats) | qbinom with log.p = TRUE and a deep log p: qbinom | candidate |  |  | D0192 |
-| R028 | R (stats) | qhyper near p = 1: qhyper | candidate |  |  | D0220 |
-| R029 | R (base) | besselY for large x and fractional order: besselY | candidate |  |  | D0231 |
-| R030 | R (base) | isSymmetric (used by eigen): isSymmetric compares absolutely when mean \|a\| <= 100 eps | candidate |  |  | D0260 |
-| R031 | R (base) | merge on several keys: The keys of several columns are pasted with "\r" | candidate |  |  | D0261 |
-| R032 | R (stats) | quade.test with a missing value: A block with a missing value is dropped but still counted in b | candidate |  |  | D0280 |
-| R033 | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0): order = 0 silently returns the identity matrix instead of an error or | candidate |  |  | D0286 |
-| R034 | R (base) | qr.solve of a LAPACK QR: A LAPACK QR always reports rank min | candidate |  |  | D0289 |
-| R035 | R (stats) | mauchly.test with one tested dimension: With one tested dimension W = 1 and p = 1 whatever the data | candidate |  |  | D0346 |
-| R036 | R (stats) | pbeta with a shape 0 or Inf: The point masses are checked before q <= 0 | candidate |  |  | D0359 |
-| R037 | R (stats) | integrate over reversed infinite ranges: integrate | candidate |  |  | D0374 |
-| R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | candidate |  |  | D0658, D0660, D0661, D0662 |
-| R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | candidate |  |  | D0663 |
+| R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | candidate |  | 2026-11-30 | D0262, D0263 |
+| R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | candidate |  | 2026-11-30 | D0068 |
+| R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | candidate |  | 2026-11-30 | D0071 |
+| R018 | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval | candidate |  | 2026-11-30 | D0078, D0079 |
+| R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | withdrawn |  | 2026-11-30 | D0081 |
+| R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | candidate |  | 2026-11-30 | D0086 |
+| R021 | R (stats) | glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici | candidate |  | 2026-11-30 | D0087 |
+| R022 | R (stats) | gaussian()$aic with prior weights 0: The gaussian family's aic takes log | candidate |  | 2026-11-30 | D0101 |
+| R023 | R (stats) | residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi | candidate |  | 2026-11-30 | D0102 |
+| R024 | R (stats) | optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola | candidate |  | 2026-11-30 | D0106 |
+| R025 | nortest | pearson.test: A value whose pnorm rounds to 1 falls in class k + 1 | candidate |  | 2026-11-30 | D0134 |
+| R026 | psych | fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal | candidate |  | 2026-11-30 | D0135, D0136 |
+| R027 | R (stats) | qbinom with log.p = TRUE and a deep log p: qbinom | candidate |  | 2026-11-30 | D0192 |
+| R028 | R (stats) | qhyper near p = 1: qhyper | candidate |  | 2026-11-30 | D0220 |
+| R029 | R (base) | besselY for large x and fractional order: besselY | candidate |  | 2026-11-30 | D0231 |
+| R030 | R (base) | isSymmetric (used by eigen): isSymmetric compares absolutely when mean \|a\| <= 100 eps | withdrawn |  | 2026-11-30 | D0260 |
+| R031 | R (base) | merge on several keys: The keys of several columns are pasted with "\r" | candidate |  | 2026-11-30 | D0261 |
+| R032 | R (stats) | quade.test with a missing value: A block with a missing value is dropped but still counted in b | candidate |  | 2026-11-30 | D0280 |
+| R033 | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0): order = 0 silently returns the identity matrix instead of an error or | candidate |  | 2026-11-30 | D0286 |
+| R034 | R (base) | qr.solve of a LAPACK QR: A LAPACK QR always reports rank min | withdrawn |  | 2026-11-30 | D0289 |
+| R035 | R (stats) | mauchly.test with one tested dimension: With one tested dimension W = 1 and p = 1 whatever the data | withdrawn |  | 2026-11-30 | D0346 |
+| R036 | R (stats) | pbeta with a shape 0 or Inf: The point masses are checked before q <= 0 | candidate |  | 2026-11-30 | D0359 |
+| R037 | R (stats) | integrate over reversed infinite ranges: integrate | candidate |  | 2026-11-30 | D0374 |
+| R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | candidate |  | 2026-11-30 | D0658, D0660, D0661, D0662 |
+| R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | candidate |  | 2026-11-30 | D0663 |
 
 ## Entries with a suspected or confirmed bug in R
 
 | Id | Verdict | Package | Reports | Text |
 |---|---|---|---|---|
 | D0068 | suspected | epiR | R016 | epiR's score interval of the odds ratio (OR.strata.score of epi.2by2) — steps of 0.1% from 1.1 times (or … |
-| D0071 | suspected | Exact | R017 | Exact's two-sided "square" Boschloo test — the region is completed by Barnard's convexity, which the … |
+| D0071 | undecided | Exact | R017 | Exact's two-sided "square" Boschloo test — the region is completed by Barnard's convexity, which the … |
 | D0078 | suspected | base-r | R018 | wilcox.test(x, conf.int = TRUE) (one sample or paired), exact with ties or zeros (the conditional interval of … |
 | D0079 | suspected | base-r | R018 | wilcox.test(x, y, conf.int = TRUE), exact with ties (the conditional interval of R 4.6) — an end at the first … |
-| D0081 | suspected | base-r | R019 | mcnemar.test (2 x 2, continuity correction) with fractional counts whose discordant cells differ by less than … |
 | D0086 | suspected | dunn.test | R020 | dunn.test's step-wise adjustments (holm, hs, hochberg, bh, by) with tied p-values — ties ranked in the order … |
 | D0087 | undecided |  | R021 | glm where an IRLS step increases the deviance (binomial y ~ x with all weights 1000) — glm.fit accepts the … |
 | D0101 | suspected |  | R022 | AIC of a gaussian glm with rows of weight 0 — Inf: the family's aic takes log(0) of their weights and counts … |
 | D0102 | undecided | base-r | R023 | residuals(glm, "deviance") without residual degrees of freedom — 0 for every row, also for a fit that has not … |
-| D0106 | suspected |  | R024 | optim(method = "CG") — cgmin overwrites the start's value with the accepted one before fitting the parabola … |
+| D0106 | undecided |  | R024 | optim(method = "CG") — cgmin overwrites the start's value with the accepted one before fitting the parabola … |
 | D0134 | suspected | nortest | R025 | nortest's pearson.test with a value whose pnorm rounds to 1 (an outlier about 8.3 sd or more above the mean) … |
 | D0135 | suspected | psych | R026 | psych's omega (minres) with a uniqueness at the lower bound 0.005 (a Heywood case) — fa passes L-BFGS-B the … |
-| D0136 | suspected | psych | R026 | psych's alpha with a singular item correlation matrix (a repeated item, an item that is the sum of others, or … |
+| D0136 | undecided | psych | R026 | psych's alpha with a singular item correlation matrix (a repeated item, an item that is the sum of others, or … |
 | D0192 | suspected |  | R027 | qbinom(-1e10, 1e5, 0.01, log.p = TRUE) — 37 (search stops early) — 0 (F(0) ≈ e^-1005 exceeds e^-1e10) |
 | D0220 | suspected |  | R028 | qhyper(1 - 1e-15, 1e4, 1e5, 5000) — 5000 — 617 (by definition) |
 | D0231 | suspected |  | R029 | besselY(1e6, -2.75) — -4.1e-4 — -2.8030753997749413e-5 |
 | D0242 | suspected | base-r | R010 | ansari.test(conf.int = TRUE) with ties and exact unset (or TRUE) — error "object 'cint' not found" (with both … |
 | D0244 | suspected | base-r | R010 | ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE) (exact, no ratio x / y >= 0 of the samples: all x on … |
-| D0260 | suspected |  | R030 | eigen() of a small nonsymmetric matrix such as matrix(c(1, 3, 2, 4), 2) * 1e-60 — treated as symmetric … |
 | D0261 | suspected |  | R031 | merge() on several keys whose values contain "\r", or NA against the text "NA" — rows with different keys … |
 | D0262 | suspected | DescTools | R015 | JonckheereTerpstraTest (DescTools) two-sided — can exceed 1 — at most 1 |
 | D0263 | suspected | DescTools, clinfun | R015 | JonckheereTerpstraTest (DescTools 0.99.60) exact p-value on R 4.6 — negative: -1.727 for three groups of six … |
 | D0280 | suspected | base-r | R032 | quade.test(y) where a block (row) has a missing value, e.g. y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17) … |
 | D0286 | suspected | expm | R033 | expm's expm(matrix(c(0, 0, 1, 0), 2), method = "Pade", order = 0) (also "Taylor", "PadeO", "TaylorO") — the … |
-| D0289 | undecided | base-r | R034 | qr.solve(qr(matrix(c(1, 2, 2, 4), 2), LAPACK = TRUE), c(3, 6)) (a LAPACK decomposition of deficient rank) — … |
-| D0346 | suspected |  | R035 | mauchly.test with one tested dimension (two measurements with X = ~1, or M one dimension larger than X) — W = … |
-| D0359 | suspected |  | R036 | pbeta(-1, 0, 2), pbeta(-1, 0, 0) (and an infinite shape) — 1, 0.5: the point masses are checked before q <= … |
+| D0359 | undecided |  | R036 | pbeta(-1, 0, 2), pbeta(-1, 0, 0) (and an infinite shape) — 1, 0.5: the point masses are checked before q <= … |
 | D0374 | suspected |  | R037 | integrate(f, 0, -Inf), integrate(f, Inf, 1), integrate(f, Inf, -Inf), integrate(f, Inf, Inf) — the integral … |
 | D0574 | suspected |  | R011 | Third derivative of a cubic Hermite spline (splinefunH, and splinefun with method: "monoH.FC", deriv = 3) … |
 | D0631 | confirmed | survival |  | Split points with id and survival before 3.8-12: with counting-process data and id, a row that ends where the … |
 | D0658 | suspected | epiR | R038 | Equivalence power (epiSsequb, epiSsequc): epiR's power can be negative (epi.ssequc(0.3, 0.3, sigma = 0.25 … |
 | D0660 | suspected | epiR | R038 | Equality power for means (epiSsequc, type: "equality"): epiR stops with an internal error (object 'n.treat' … |
-| D0661 | suspected | epiR | R038 | Superiority power for proportions with unequal allocation (epiSssupb): epiR's value follows no formula found … |
+| D0661 | undecided | epiR | R038 | Superiority power for proportions with unequal allocation (epiSssupb): epiR's value follows no formula found … |
 | D0662 | suspected | epiR | R038 | epiR's internal errors at power 0 or 1 (object 'rval' not found) are a RangeError with a message of … |
 | D0663 | undecided | exact2x2 | R039 | powerPaired2x2 with errbound = 0: exact2x2's value is not the exact power (for pb = 0.5, pc = 0.3, npairs = … |
 | D0799 | confirmed |  | R001 | predictHoltWinters, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at … |
@@ -328,7 +324,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R016 candidate: decide whether to send (epiR: epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate)
 - R017 candidate: decide whether to send (Exact: exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity)
 - R018 candidate: decide whether to send (R (stats): wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval)
-- R019 candidate: decide whether to send (R (stats): mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1)
 - R020 candidate: decide whether to send (dunn.test: step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons)
 - R021 candidate: decide whether to send (R (stats): glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici)
 - R022 candidate: decide whether to send (R (stats): gaussian()$aic with prior weights 0: The gaussian family's aic takes log)
@@ -339,12 +334,9 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R027 candidate: decide whether to send (R (stats): qbinom with log.p = TRUE and a deep log p: qbinom)
 - R028 candidate: decide whether to send (R (stats): qhyper near p = 1: qhyper)
 - R029 candidate: decide whether to send (R (base): besselY for large x and fractional order: besselY)
-- R030 candidate: decide whether to send (R (base): isSymmetric (used by eigen): isSymmetric compares absolutely when mean |a| <= 100 eps)
 - R031 candidate: decide whether to send (R (base): merge on several keys: The keys of several columns are pasted with "\r")
 - R032 candidate: decide whether to send (R (stats): quade.test with a missing value: A block with a missing value is dropped but still counted in b)
 - R033 candidate: decide whether to send (expm: expm(method = "Pade" | "Taylor" | ..., order = 0): order = 0 silently returns the identity matrix instead of an error or)
-- R034 candidate: decide whether to send (R (base): qr.solve of a LAPACK QR: A LAPACK QR always reports rank min)
-- R035 candidate: decide whether to send (R (stats): mauchly.test with one tested dimension: With one tested dimension W = 1 and p = 1 whatever the data)
 - R036 candidate: decide whether to send (R (stats): pbeta with a shape 0 or Inf: The point masses are checked before q <= 0)
 - R037 candidate: decide whether to send (R (stats): integrate over reversed infinite ranges: integrate)
 - R038 candidate: decide whether to send (epiR: epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs)

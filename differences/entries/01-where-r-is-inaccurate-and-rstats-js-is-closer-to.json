@@ -3249,7 +3249,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "the interval is [est/1.1, 1.1 est] for large tables whatever the data: the search starts from a fixed factor"
+        "basis": "the interval is [est/1.1, 1.1 est] for large tables whatever the data: the search starts from a fixed factor; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R016"
@@ -3401,8 +3401,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the rejection region is completed by a convexity the two-sided statistic does not have (tables with Fisher p 1 inside)"
+        "verdict": "undecided",
+        "basis": "the rejection region is completed by a convexity the two-sided statistic does not have (tables with Fisher p 1 inside); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (the two-sided rejection region is a convention to check against the method's definition)"
       },
       "reports": [
         "R017"
@@ -3748,7 +3748,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "R 4.6's conditional interval uses a strict tail, so an end is one Walsh average off and never -Inf"
+        "basis": "R 4.6's conditional interval uses a strict tail, so an end is one Walsh average off and never -Inf; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R018"
@@ -3802,7 +3802,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "an end at the first or last difference is reported with tail 0, which overstates the level"
+        "basis": "an end at the first or last difference is reported with tail 0, which overstates the level; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R018"
@@ -3897,11 +3897,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the continuity correction squares a negative corrected difference, so it increases the statistic"
+        "verdict": "not-a-bug",
+        "basis": "an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: not a bug (the continuity-corrected statistic is the documented one; fractional counts are outside the ordinary use); rStats.js's different behaviour is a design choice"
       },
       "reports": [
         "R019"
@@ -4151,7 +4151,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "tied p-values get different adjusted values that depend on the order of the comparisons"
+        "basis": "tied p-values get different adjusted values that depend on the order of the comparisons; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R020"
@@ -4203,7 +4203,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "undecided",
-        "basis": "glm.fit accepts a step that raises the deviance and reports convergence at coefficients of 1e15 (a limitation of its step control or a bug)"
+        "basis": "glm.fit accepts a step that raises the deviance and reports convergence at coefficients of 1e15 (a limitation of its step control or a bug); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R021"
@@ -4966,7 +4966,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "the gaussian family's aic takes log(0) of the zero weights and counts those rows in n, so the AIC is Inf"
+        "basis": "the gaussian family's aic takes log(0) of the zero weights and counts those rows in n, so the AIC is Inf; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R022"
@@ -5015,7 +5015,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "undecided",
-        "basis": "the deviance residuals are 0 for every row without residual df, also for a fit that has not converged"
+        "basis": "the deviance residuals are 0 for every row without residual df, also for a fit that has not converged; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R023"
@@ -5214,8 +5214,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "cgmin overwrites the start's value before fitting the parabola, so the line search always takes the midpoint"
+        "verdict": "undecided",
+        "basis": "cgmin overwrites the start's value before fitting the parabola, so the line search always takes the midpoint; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (no documented promise about CG's path)"
       },
       "reports": [
         "R024"
@@ -6609,7 +6609,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "a value whose pnorm rounds to 1 falls in class k + 1, which tabulate drops, so the counts sum to less than n"
+        "basis": "a value whose pnorm rounds to 1 falls in class k + 1, which tabulate drops, so the counts sum to less than n; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R025"
@@ -6667,7 +6667,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "fa passes L-BFGS-B the gradient of another objective (with the diagonal), so a Heywood fit stops above the minimum"
+        "basis": "fa passes L-BFGS-B the gradient of another objective (with the diagonal), so a Heywood fit stops above the minimum; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R026"
@@ -6714,8 +6714,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "smc's clamp gives an item predicted exactly by the others an SMC of 0 instead of 1, so G6 is wrong (issue #468)"
+        "verdict": "undecided",
+        "basis": "smc's clamp gives an item predicted exactly by the others an SMC of 0 instead of 1, so G6 is wrong (issue #468); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (a singular correlation matrix needs an explicit convention)"
       },
       "reports": [
         "R026"

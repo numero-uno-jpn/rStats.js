@@ -1989,7 +1989,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "qbinom's search stops at 37 for a log p of -1e10, where F(0) already exceeds p"
+        "basis": "qbinom's search stops at 37 for a log p of -1e10, where F(0) already exceeds p; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R027"
@@ -3266,7 +3266,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 617"
+        "basis": "qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 617; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R028"
@@ -3797,7 +3797,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "besselY(1e6, -2.75) is -4.1e-4 where the value is -2.8e-5 (not a rounding loss)"
+        "basis": "besselY(1e6, -2.75) is -4.1e-4 where the value is -2.8e-5 (not a rounding loss); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R029"
@@ -4299,7 +4299,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "an internal error message (an undefined variable)"
+        "basis": "an internal error message (an undefined variable); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R010"
@@ -4400,7 +4400,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "after the warning, the code refers to an undefined object instead of returning NA"
+        "basis": "after the warning, the code refers to an undefined object instead of returning NA; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R010"
@@ -5150,11 +5150,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "isSymmetric compares absolutely for small matrices, so a nonsymmetric matrix of 1e-60 is treated as symmetric"
+        "verdict": "not-a-bug",
+        "basis": "an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: not a bug (isSymmetric's absolute tolerance is documented behaviour (a limitation, not an error)); rStats.js's different behaviour is a design choice"
       },
       "reports": [
         "R030"
@@ -5200,7 +5200,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "the keys are pasted with \"\\r\", so keys containing \"\\r\", or NA against \"NA\", match although they differ"
+        "basis": "the keys are pasted with \"\\r\", so keys containing \"\\r\", or NA against \"NA\", match although they differ; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R031"
@@ -5244,7 +5244,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "a probability above 1"
+        "basis": "a probability above 1; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R015"
@@ -5297,7 +5297,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "a negative probability"
+        "basis": "a negative probability; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R015"
@@ -6173,7 +6173,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "a block with a missing value is dropped but still counted in b, so F and its df are wrong"
+        "basis": "a block with a missing value is dropped but still counted in b, so F and its df are wrong; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R032"
@@ -6455,7 +6455,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "order = 0 silently returns the identity matrix instead of the exponential"
+        "basis": "order = 0 silently returns the identity matrix instead of the exponential; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R033"
@@ -6598,11 +6598,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "a LAPACK QR always reports full rank, so qr.solve returns a solution of a singular system without a word"
+        "verdict": "not-a-bug",
+        "basis": "an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: not a bug (a LAPACK QR does not reveal the rank, as documented); rStats.js's different behaviour is a design choice"
       },
       "reports": [
         "R034"
@@ -9339,11 +9339,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "with one tested dimension W = 1 and p = 1 whatever the data"
+        "verdict": "not-a-bug",
+        "basis": "an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: not a bug (one dimension is always spherical: W = 1, p = 1 is the degenerate convention (the entry's own text says so; reclassifying it as r-bug on 2026-11-30 was a mistake)); rStats.js's different behaviour is a design choice"
       },
       "reports": [
         "R035"
@@ -9947,8 +9947,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 instead of 0"
+        "verdict": "undecided",
+        "basis": "the point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 instead of 0; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (whether shapes 0 and Inf are in R's documented domain)"
       },
       "reports": [
         "R036"
@@ -10646,7 +10646,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "integrate over (0, -Inf) and other reversed infinite ranges returns the integral over the forward range (wrong sign)"
+        "basis": "integrate over (0, -Inf) and other reversed infinite ranges returns the integral over the forward range (wrong sign); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
       },
       "reports": [
         "R037"
