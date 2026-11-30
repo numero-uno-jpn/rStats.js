@@ -64,7 +64,28 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 
 2026-11-29 の計画は済みました (**分析の手引き** の章も英語と日本語で: 1.22.0 で第 1 章「群の比較」、1.23.0 と 1.24.0 で
 第 2 章「モデルと推定周辺平均」、1.25.0 で第 3 章「順序のある応答」、1.26.0 で第 4 章「生存時間解析の続き」、1.27.0 で
-第 5 章「メタ分析」、1.28.0 で第 6 章「順位検定の後の事後検定、一致度と診断精度」)。次の項目はこれから決めます。
+第 5 章「メタ分析」、1.28.0 で第 6 章「順位検定の後の事後検定、一致度と診断精度」)。
+
+**2026-12-01 の計画: R 本体の統計 (base R の stats・splines・stats4) で rStats.js にまだないもの**を、すべて 5 つの版で
+入れます。`stats` の 457 個の関数のうち 186 個は [docs/r-functions.md](docs/r-functions.md) にあり、残りの多くは別の名前
+(`summary.lm` に対する `lmSummary`)、式の中の関数 (`poly`・`ns`・`bs`)、R の仕組みの関数 (総称関数、`model.frame`) です。
+残るもの:
+
+1. **1.29.0: 小さくてよく使うもの。** lm と glm の影響診断 (`influence.measures`・`dfbeta`・`dfbetas`・`dffits`・
+   `covratio`・`lm.influence`)、分割表 (`xtabs`・`ftable`・`addmargins`・`prop.table`・`margin.table`)、多変量の基本
+   (`mahalanobis`・`cov.wt`・`cov2cor`・`princomp`、単独の `varimax`・`promax`)、分布の残り (`psmirnov`・`qsmirnov`・
+   `rsmirnov`・`pbirthday`・`qbirthday`・`rWishart`)。
+2. **1.30.0: 平滑化。** `loess` (予測と既定の補間も)、`smooth.spline`・`supsmu`・`ksmooth`・`runmed`・`smooth`・`isoreg`。
+3. **1.31.0: 最適化と尤度。** `nlm`・`nlminb`・`constrOptim`・`polyroot`、`nls` の自己開始モデル (`SSlogis`・`SSasymp`・
+   `SSmicmen` など、`getInitial`)、`stats4::mle` とそのプロファイルと区間。
+4. **1.32.0: 時系列。** `fft`・`mvfft`・`convolve`・`spec.pgram`・`spec.taper`・`spectrum`・`cpgram`・`kernel`・`kernapply`、
+   状態空間モデル (`StructTS`・`KalmanLike`・`KalmanRun`・`KalmanSmooth`・`KalmanForecast`・`tsSmooth`)、`arima.sim`・
+   `ARMAacf`・`ARMAtoMA`・`acf2AR`。
+5. **1.33.0: 残り。** 分散分析の補助 (`model.tables`・`se.contrast`・`proj`・`replications`・`alias`・`dummy.coef`)、
+   splines の単独の関数 (`bs`・`ns`・`splineDesign`・`interpSpline`・`periodicSpline`・`backSpline`)、`ppr`・`medpolish`・
+   `line`、R 4.6 の `free1way.test`。
+
+各版の範囲 (関数、オプション、Choices) は、始める前にユーザーと決めます。
 
 ## 決めて含めていないもの
 

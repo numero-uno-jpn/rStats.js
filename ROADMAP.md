@@ -68,7 +68,31 @@ list of functions is in the [README](README.md#what-is-included), the R function
 The plan of 2026-11-29 is done (its chapters of the **analysis guide**, English and Japanese: chapter 1 comparing
 groups in 1.22.0, chapter 2 models and estimated marginal means in 1.23.0 and 1.24.0, chapter 3 ordinal responses in
 1.25.0, chapter 4 survival in 1.26.0, chapter 5 meta-analysis in 1.27.0, chapter 6 post-hoc tests, agreement and
-diagnostic accuracy in 1.28.0). The next items are to be decided.
+diagnostic accuracy in 1.28.0).
+
+**The plan of 2026-12-01: R's own statistics (the packages stats, splines and stats4 of base R) that rStats.js does not
+have yet**, all of them, in five versions. Of the 457 functions of `stats`, 186 are in
+[docs/r-functions.md](docs/r-functions.md); most of the others are there under other names (`lmSummary` for
+`summary.lm`), are terms of formulas (`poly`, `ns`, `bs`) or are R's machinery (generics, `model.frame`). What is
+left:
+
+1. **1.29.0: small and much used.** Regression influence diagnostics for lm and glm (`influence.measures`, `dfbeta`,
+   `dfbetas`, `dffits`, `covratio`, `lm.influence`); contingency tables (`xtabs`, `ftable`, `addmargins`,
+   `prop.table`, `margin.table`); multivariate basics (`mahalanobis`, `cov.wt`, `cov2cor`, `princomp`, `varimax` and
+   `promax` on their own); the remaining distributions (`psmirnov`, `qsmirnov`, `rsmirnov`, `pbirthday`,
+   `qbirthday`, `rWishart`).
+2. **1.30.0: smoothing.** `loess` (with its predictions and its default interpolation), `smooth.spline`, `supsmu`,
+   `ksmooth`, `runmed`, `smooth`, `isoreg`.
+3. **1.31.0: optimisation and likelihood.** `nlm`, `nlminb`, `constrOptim`, `polyroot`; the self-starting models of
+   `nls` (`SSlogis`, `SSasymp`, `SSmicmen`, ... with `getInitial`); `stats4::mle` with its profile and intervals.
+4. **1.32.0: time series.** `fft`, `mvfft`, `convolve`, `spec.pgram`, `spec.taper`, `spectrum`, `cpgram`, `kernel`
+   and `kernapply`; state-space models (`StructTS`, `KalmanLike`, `KalmanRun`, `KalmanSmooth`, `KalmanForecast`,
+   `tsSmooth`), `arima.sim`, `ARMAacf`, `ARMAtoMA`, `acf2AR`.
+5. **1.33.0: the rest.** The helpers of the analysis of variance (`model.tables`, `se.contrast`, `proj`,
+   `replications`, `alias`, `dummy.coef`); splines' functions on their own (`bs`, `ns`, `splineDesign`,
+   `interpSpline`, `periodicSpline`, `backSpline`); `ppr`, `medpolish`, `line`, and R 4.6's `free1way.test`.
+
+Each version's scope is settled with the user before it starts (the functions, the options, the Choices).
 
 ## Left out by decision
 
