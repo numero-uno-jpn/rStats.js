@@ -10,15 +10,15 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R015 <- local({
-  s <- list()
-  s[[1]] <- run1(x <- c(10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1))
-  s[[2]] <- run1(g <- rep(1:3, each = 6))
-  s[[3]] <- run1(DescTools::JonckheereTerpstraTest(x, g)$p.value)
-  s[[4]] <- run1(DescTools::JonckheereTerpstraTest(x, g, alternative = "increasing")$p.value)
-  s[[5]] <- run1(DescTools::JonckheereTerpstraTest(rev(x), g)$p.value)
-  s[[6]] <- run1(clinfun::jonckheere.test(x, g)$p.value)
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(x <- c(10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1))
+  steps_of_repro[[2]] <- run1(g <- rep(1:3, each = 6))
+  steps_of_repro[[3]] <- run1(DescTools::JonckheereTerpstraTest(x, g)$p.value)
+  steps_of_repro[[4]] <- run1(DescTools::JonckheereTerpstraTest(x, g, alternative = "increasing")$p.value)
+  steps_of_repro[[5]] <- run1(DescTools::JonckheereTerpstraTest(rev(x), g)$p.value)
+  steps_of_repro[[6]] <- run1(clinfun::jonckheere.test(x, g)$p.value)
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

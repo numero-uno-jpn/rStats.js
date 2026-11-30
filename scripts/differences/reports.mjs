@@ -70,7 +70,8 @@ export function reportDoc(db, r) {
   L.push("## The text to send", "");
   const t = sendText(r);
   if (t) {
-    L.push(s ? `Sent on ${s.on}; the copy as sent: [${s.text.split("/").pop()}](sent/${s.text.split("/").pop()}). Below: the current text.` : "Not sent yet. Paste the block below (its first line is the title).", "");
+    const copy = s?.text ? `the copy as sent: [${s.text.split("/").pop()}](sent/${s.text.split("/").pop()})` : `no copy of the text as sent (${s?.textNote ?? ""})`;
+    L.push(s ? `Sent on ${s.on}; ${copy}. Below: the current text.` : "Not sent yet. Paste the block below (its first line is the title).", "");
     L.push("````markdown", t.replace(/\n$/, ""), "````", "");
   } else L.push("No text yet (`node scripts/differences.mjs report draft " + r.id + "`).", "");
   // grounds
@@ -149,7 +150,8 @@ export function reportProblems(r) {
     if (!CHANNELS.includes(s.channel)) out.push(`unknown submission channel ${s.channel}`);
     if (r.dates?.sent !== s.on) out.push("dates.sent must be the submission's date");
     if (["candidate", "draft", "withdrawn", "unknown"].includes(r.status)) out.push(`a submitted report cannot be ${r.status}`);
-    if (!s.text || !existsSync(join(ROOT, s.text))) out.push(`the copy as sent (${s.text}) does not exist`);
+    // the copy as sent, or the reason there is none (textNote: for example a text not read, to keep the clean room)
+    if (s.text ? !existsSync(join(ROOT, s.text)) : !s.textNote) out.push(`the copy as sent (${s.text}) does not exist`);
   }
   for (const c of r.correspondence ?? []) {
     if (!DATE.test(c.on ?? "")) out.push("a correspondence entry needs its date");
@@ -208,9 +210,10 @@ export function reproScript(reports) {
   ];
   for (const r of reports) {
     const lines = r.bugReport.reproduction.code.trim().split("\n");
-    L.push(`out$${r.id} <- local({`, "  s <- list()");
-    lines.forEach((l, i) => L.push(`  s[[${i + 1}]] <- run1(${l})`));
-    L.push("  s", "})");
+    // (the collector's name must not be one the reproduction can use)
+    L.push(`out$${r.id} <- local({`, "  steps_of_repro <- list()");
+    lines.forEach((l, i) => L.push(`  steps_of_repro[[${i + 1}]] <- run1(${l})`));
+    L.push("  steps_of_repro", "})");
   }
   L.push('pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")');
   L.push('ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))');

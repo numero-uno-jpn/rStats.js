@@ -10,12 +10,12 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R025 <- local({
-  s <- list()
-  s[[1]] <- run1(x <- c(rep(0, 99), 1e6))
-  s[[2]] <- run1(nortest::pearson.test(x))
-  s[[3]] <- run1(pnorm(1e6, mean(x), sd(x)))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(x <- c(rep(0, 99), 1e6))
+  steps_of_repro[[2]] <- run1(nortest::pearson.test(x))
+  steps_of_repro[[3]] <- run1(pnorm(1e6, mean(x), sd(x)))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

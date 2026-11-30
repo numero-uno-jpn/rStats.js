@@ -10,15 +10,15 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R003 <- local({
-  s <- list()
-  s[[1]] <- run1(mod <- lm(weight ~ group, data = PlantGrowth))
-  s[[2]] <- run1(emm <- emmeans::emmeans(mod, ~ group))
-  s[[3]] <- run1(con <- emmeans::contrast(emm, list(trt2_vs_ctrl = c(-1, 0, 1), trt1_vs_ctrl = c(-1, 1, 0))))
-  s[[4]] <- run1(cov2cor(vcov(con)))
-  s[[5]] <- run1(set.seed(123))
-  s[[6]] <- run1(summary(emmeans::test(con, delta = 0.8, side = 0, adjust = "mvt"))$p.value)
-  s[[7]] <- run1(summary(emmeans::test(con, delta = 0.8, side = 0, adjust = "bonferroni"))$p.value)
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(mod <- lm(weight ~ group, data = PlantGrowth))
+  steps_of_repro[[2]] <- run1(emm <- emmeans::emmeans(mod, ~ group))
+  steps_of_repro[[3]] <- run1(con <- emmeans::contrast(emm, list(trt2_vs_ctrl = c(-1, 0, 1), trt1_vs_ctrl = c(-1, 1, 0))))
+  steps_of_repro[[4]] <- run1(cov2cor(vcov(con)))
+  steps_of_repro[[5]] <- run1(set.seed(123))
+  steps_of_repro[[6]] <- run1(summary(emmeans::test(con, delta = 0.8, side = 0, adjust = "mvt"))$p.value)
+  steps_of_repro[[7]] <- run1(summary(emmeans::test(con, delta = 0.8, side = 0, adjust = "bonferroni"))$p.value)
+  steps_of_repro
 })
 pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))

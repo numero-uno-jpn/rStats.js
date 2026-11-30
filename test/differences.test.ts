@@ -104,7 +104,7 @@ describe("the differences database", () => {
     expect(reportProblems({ ...r, submission: null, correspondence: [{ on: "soon", summary: "" }] }).length).toBe(2);
     // the experiment of the reproductions is written statement by statement (no strings evaluated)
     const s: string = reproScript([db.reports.find((x: { id: string }) => x.id === "R027")]);
-    expect(s).toContain("s[[1]] <- run1(qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE))");
+    expect(s).toContain("steps_of_repro[[1]] <- run1(qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE))");
     expect(s).not.toMatch(/\beval\(|\bparse\(/);
   });
 });

@@ -10,14 +10,14 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R017 <- local({
-  s <- list()
-  s[[1]] <- run1(tab <- matrix(c(20, 40, 9, 16), 2))
-  s[[2]] <- run1(tab)
-  s[[3]] <- run1(Exact::exact.test(tab, method = "boschloo", alternative = "two.sided", tsmethod = "square", cond.row = FALSE, to.plot = FALSE)$p.value)
-  s[[4]] <- run1(fisher.test(matrix(c(6, 54, 2, 23), 2))$p.value)
-  s[[5]] <- run1(fisher.test(matrix(c(54, 6, 23, 2), 2))$p.value)
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(tab <- matrix(c(20, 40, 9, 16), 2))
+  steps_of_repro[[2]] <- run1(tab)
+  steps_of_repro[[3]] <- run1(Exact::exact.test(tab, method = "boschloo", alternative = "two.sided", tsmethod = "square", cond.row = FALSE, to.plot = FALSE)$p.value)
+  steps_of_repro[[4]] <- run1(fisher.test(matrix(c(6, 54, 2, 23), 2))$p.value)
+  steps_of_repro[[5]] <- run1(fisher.test(matrix(c(54, 6, 23, 2), 2))$p.value)
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

@@ -10,12 +10,12 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R009 <- local({
-  s <- list()
-  s[[1]] <- run1(f <- function(last) forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, last)), h = 1)$mean[1])
-  s[[2]] <- run1(c(last_0 = f(0), last_4 = f(4), last_100 = f(100)))
-  s[[3]] <- run1(fitted(forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, 4)), h = 1))[10])
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(f <- function(last) forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, last)), h = 1)$mean[1])
+  steps_of_repro[[2]] <- run1(c(last_0 = f(0), last_4 = f(4), last_100 = f(100)))
+  steps_of_repro[[3]] <- run1(fitted(forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, 4)), h = 1))[10])
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

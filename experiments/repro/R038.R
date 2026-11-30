@@ -10,17 +10,17 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R038 <- local({
-  s <- list()
-  s[[1]] <- run1(epiR::epi.ssequc(treat = 0.3, control = 0.3, sigma = 0.25, delta = 0.05, n = 40, power = NA, r = 1, type = "equivalence", nfractional = TRUE, alpha = 0.05)$power)
-  s[[2]] <- run1(epiR::epi.ssequc(treat = 0.70, control = 0.65, sigma = 0.06, delta = NA, n = 120, power = NA, r = 2, type = "equality", nfractional = TRUE, alpha = 0.05))
-  s[[3]] <- run1(epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 0.5, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power)
-  s[[4]] <- run1(epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 1, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power)
-  s[[5]] <- run1(n1 <- 101 * 0.5 / 1.5)
-  s[[6]] <- run1(n0 <- 101 / 1.5)
-  s[[7]] <- run1(pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / n1 + 0.3 * 0.7 / n0) - qnorm(0.95)))
-  s[[8]] <- run1(pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / 50.5 + 0.3 * 0.7 / 50.5) - qnorm(0.95)))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(epiR::epi.ssequc(treat = 0.3, control = 0.3, sigma = 0.25, delta = 0.05, n = 40, power = NA, r = 1, type = "equivalence", nfractional = TRUE, alpha = 0.05)$power)
+  steps_of_repro[[2]] <- run1(epiR::epi.ssequc(treat = 0.70, control = 0.65, sigma = 0.06, delta = NA, n = 120, power = NA, r = 2, type = "equality", nfractional = TRUE, alpha = 0.05))
+  steps_of_repro[[3]] <- run1(epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 0.5, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power)
+  steps_of_repro[[4]] <- run1(epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 1, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power)
+  steps_of_repro[[5]] <- run1(n1 <- 101 * 0.5 / 1.5)
+  steps_of_repro[[6]] <- run1(n0 <- 101 / 1.5)
+  steps_of_repro[[7]] <- run1(pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / n1 + 0.3 * 0.7 / n0) - qnorm(0.95)))
+  steps_of_repro[[8]] <- run1(pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / 50.5 + 0.3 * 0.7 / 50.5) - qnorm(0.95)))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

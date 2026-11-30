@@ -10,15 +10,15 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R031 <- local({
-  s <- list()
-  s[[1]] <- run1(a <- data.frame(k1 = "x\r", k2 = "y", v = 1))
-  s[[2]] <- run1(b <- data.frame(k1 = "x", k2 = "\ry", w = 2))
-  s[[3]] <- run1(merge(a, b, by = c("k1", "k2")))
-  s[[4]] <- run1(a2 <- data.frame(k1 = NA_character_, k2 = "1", v = 1))
-  s[[5]] <- run1(b2 <- data.frame(k1 = "NA", k2 = "1", w = 2))
-  s[[6]] <- run1(merge(a2, b2, by = c("k1", "k2")))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(a <- data.frame(k1 = "x\r", k2 = "y", v = 1))
+  steps_of_repro[[2]] <- run1(b <- data.frame(k1 = "x", k2 = "\ry", w = 2))
+  steps_of_repro[[3]] <- run1(merge(a, b, by = c("k1", "k2")))
+  steps_of_repro[[4]] <- run1(a2 <- data.frame(k1 = NA_character_, k2 = "1", v = 1))
+  steps_of_repro[[5]] <- run1(b2 <- data.frame(k1 = "NA", k2 = "1", w = 2))
+  steps_of_repro[[6]] <- run1(merge(a2, b2, by = c("k1", "k2")))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

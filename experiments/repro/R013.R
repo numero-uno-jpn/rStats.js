@@ -10,14 +10,14 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R013 <- local({
-  s <- list()
-  s[[1]] <- run1(m <- forecast::auto.arima(LakeHuron))
-  s[[2]] <- run1(c(forecast::arimaorder(m), aicc = m$aicc))
-  s[[3]] <- run1(forecast::Arima(LakeHuron, order = c(2, 1, 1))$aicc)
-  s[[4]] <- run1(forecast::Arima(LakeHuron, order = c(1, 1, 0))$aicc)
-  s[[5]] <- run1(forecast::Arima(LakeHuron, order = c(0, 1, 0))$aicc)
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(m <- forecast::auto.arima(LakeHuron))
+  steps_of_repro[[2]] <- run1(c(forecast::arimaorder(m), aicc = m$aicc))
+  steps_of_repro[[3]] <- run1(forecast::Arima(LakeHuron, order = c(2, 1, 1))$aicc)
+  steps_of_repro[[4]] <- run1(forecast::Arima(LakeHuron, order = c(1, 1, 0))$aicc)
+  steps_of_repro[[5]] <- run1(forecast::Arima(LakeHuron, order = c(0, 1, 0))$aicc)
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

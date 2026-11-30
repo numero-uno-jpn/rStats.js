@@ -10,13 +10,13 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R043 <- local({
-  s <- list()
-  s[[1]] <- run1(x <- matrix(c(3, 1, 1, 3), 2))
-  s[[2]] <- run1(fisher.test(x)$conf.int)
-  s[[3]] <- run1(fisher.test(x, conf.level = 0.99)$conf.int)
-  s[[4]] <- run1(fisher.test(x)$estimate)
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(x <- matrix(c(3, 1, 1, 3), 2))
+  steps_of_repro[[2]] <- run1(fisher.test(x)$conf.int)
+  steps_of_repro[[3]] <- run1(fisher.test(x, conf.level = 0.99)$conf.int)
+  steps_of_repro[[4]] <- run1(fisher.test(x)$estimate)
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

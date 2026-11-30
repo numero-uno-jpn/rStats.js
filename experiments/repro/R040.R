@@ -10,12 +10,12 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R040 <- local({
-  s <- list()
-  s[[1]] <- run1(forecast::easter(ts(rep(1, 8), start = c(2012, 1), frequency = 4), easter.mon = TRUE))
-  s[[2]] <- run1(forecast::easter(ts(rep(1, 8), start = c(2012, 2), frequency = 4), easter.mon = TRUE))
-  s[[3]] <- run1(forecast::easter(ts(rep(1, 4), start = c(2013, 2), frequency = 4), easter.mon = TRUE))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(forecast::easter(ts(rep(1, 8), start = c(2012, 1), frequency = 4), easter.mon = TRUE))
+  steps_of_repro[[2]] <- run1(forecast::easter(ts(rep(1, 8), start = c(2012, 2), frequency = 4), easter.mon = TRUE))
+  steps_of_repro[[3]] <- run1(forecast::easter(ts(rep(1, 4), start = c(2013, 2), frequency = 4), easter.mon = TRUE))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

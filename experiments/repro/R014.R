@@ -10,12 +10,12 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R014 <- local({
-  s <- list()
-  s[[1]] <- run1(y <- c(1, 3, 2, NA, 4, 5))
-  s[[2]] <- run1(f <- forecast::meanf(y, h = 1, level = 95))
-  s[[3]] <- run1(c(R = f$upper[1] - f$mean[1], observed_n = qt(0.975, 4) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 5), length_n = qt(0.975, 5) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 6)))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(y <- c(1, 3, 2, NA, 4, 5))
+  steps_of_repro[[2]] <- run1(f <- forecast::meanf(y, h = 1, level = 95))
+  steps_of_repro[[3]] <- run1(c(R = f$upper[1] - f$mean[1], observed_n = qt(0.975, 4) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 5), length_n = qt(0.975, 5) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 6)))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

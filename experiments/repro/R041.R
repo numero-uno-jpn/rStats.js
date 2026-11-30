@@ -10,14 +10,14 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R041 <- local({
-  s <- list()
-  s[[1]] <- run1(fc <- forecast::hw(USAccDeaths, seasonal = "additive", initial = "simple", h = 13, level = 95))
-  s[[2]] <- run1(p <- fc$model$par)
-  s[[3]] <- run1(p[c("alpha", "beta", "gamma")])
-  s[[4]] <- run1(cj <- function(beta) p[["alpha"]] + beta * (1:12) + p[["gamma"]] * ((1:12) %% 12 == 0))
-  s[[5]] <- run1(half <- function(beta) qnorm(0.975) * sqrt(fc$model$sigma2 * cumsum(c(1, cj(beta)^2))))
-  s[[6]] <- run1(round(rbind(R = as.numeric(fc$upper - fc$mean), with_stored_beta = half(p[["beta"]]), with_alpha_times_beta = half(p[["alpha"]] * p[["beta"]])), 2))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(fc <- forecast::hw(USAccDeaths, seasonal = "additive", initial = "simple", h = 13, level = 95))
+  steps_of_repro[[2]] <- run1(p <- fc$model$par)
+  steps_of_repro[[3]] <- run1(p[c("alpha", "beta", "gamma")])
+  steps_of_repro[[4]] <- run1(cj <- function(beta) p[["alpha"]] + beta * (1:12) + p[["gamma"]] * ((1:12) %% 12 == 0))
+  steps_of_repro[[5]] <- run1(half <- function(beta) qnorm(0.975) * sqrt(fc$model$sigma2 * cumsum(c(1, cj(beta)^2))))
+  steps_of_repro[[6]] <- run1(round(rbind(R = as.numeric(fc$upper - fc$mean), with_stored_beta = half(p[["beta"]]), with_alpha_times_beta = half(p[["alpha"]] * p[["beta"]])), 2))
+  steps_of_repro
 })
 pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))

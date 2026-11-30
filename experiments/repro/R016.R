@@ -10,14 +10,14 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R016 <- local({
-  s <- list()
-  s[[1]] <- run1(tab <- as.table(matrix(c(1000, 2000, 3000, 4000), 2, byrow = TRUE)))
-  s[[2]] <- run1(res <- epiR::epi.2by2(tab, method = "cohort.count"))
-  s[[3]] <- run1(res$massoc.detail$OR.strata.score)
-  s[[4]] <- run1(est <- (1000 * 4000) / (2000 * 3000))
-  s[[5]] <- run1(c(est / 1.1, est * 1.1))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(tab <- as.table(matrix(c(1000, 2000, 3000, 4000), 2, byrow = TRUE)))
+  steps_of_repro[[2]] <- run1(res <- epiR::epi.2by2(tab, method = "cohort.count"))
+  steps_of_repro[[3]] <- run1(res$massoc.detail$OR.strata.score)
+  steps_of_repro[[4]] <- run1(est <- (1000 * 4000) / (2000 * 3000))
+  steps_of_repro[[5]] <- run1(c(est / 1.1, est * 1.1))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

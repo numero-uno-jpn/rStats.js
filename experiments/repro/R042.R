@@ -10,12 +10,12 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R042 <- local({
-  s <- list()
-  s[[1]] <- run1(fc <- forecast::thetaf(USAccDeaths, h = 12, level = 95))
-  s[[2]] <- run1(idx <- decompose(USAccDeaths, type = "multiplicative")$figure)
-  s[[3]] <- run1(half <- as.numeric(fc$upper - fc$mean))
-  s[[4]] <- run1(round(rbind(mean = as.numeric(fc$mean), half_width = half, seasonal_index = idx[c(1:12)], half_over_index = half / idx), 3))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(fc <- forecast::thetaf(USAccDeaths, h = 12, level = 95))
+  steps_of_repro[[2]] <- run1(idx <- decompose(USAccDeaths, type = "multiplicative")$figure)
+  steps_of_repro[[3]] <- run1(half <- as.numeric(fc$upper - fc$mean))
+  steps_of_repro[[4]] <- run1(round(rbind(mean = as.numeric(fc$mean), half_width = half, seasonal_index = idx[c(1:12)], half_over_index = half / idx), 3))
+  steps_of_repro
 })
 pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))

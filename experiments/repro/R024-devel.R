@@ -10,17 +10,17 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R024 <- local({
-  s <- list()
-  s[[1]] <- run1(f <- function(p) (p[1] - 1)^2 + 2 * (p[2] - 2)^2 + 3 * (p[3] - 3)^2)
-  s[[2]] <- run1(g <- function(p) c(2 * (p[1] - 1), 4 * (p[2] - 2), 6 * (p[3] - 3)))
-  s[[3]] <- run1(o <- optim(c(0, 0, 0), f, g, method = "CG"))
-  s[[4]] <- run1(c(value = o$value, o$counts))
-  s[[5]] <- run1(pts <- numeric())
-  s[[6]] <- run1(h <- function(p) { pts <<- c(pts, p); (p - 3)^2 })
-  s[[7]] <- run1(o1 <- optim(0, h, function(p) 2 * (p - 3), method = "CG"))
-  s[[8]] <- run1(pts[1:4])
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(f <- function(p) (p[1] - 1)^2 + 2 * (p[2] - 2)^2 + 3 * (p[3] - 3)^2)
+  steps_of_repro[[2]] <- run1(g <- function(p) c(2 * (p[1] - 1), 4 * (p[2] - 2), 6 * (p[3] - 3)))
+  steps_of_repro[[3]] <- run1(o <- optim(c(0, 0, 0), f, g, method = "CG"))
+  steps_of_repro[[4]] <- run1(c(value = o$value, o$counts))
+  steps_of_repro[[5]] <- run1(pts <- numeric())
+  steps_of_repro[[6]] <- run1(h <- function(p) { pts <<- c(pts, p); (p - 3)^2 })
+  steps_of_repro[[7]] <- run1(o1 <- optim(0, h, function(p) 2 * (p - 3), method = "CG"))
+  steps_of_repro[[8]] <- run1(pts[1:4])
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

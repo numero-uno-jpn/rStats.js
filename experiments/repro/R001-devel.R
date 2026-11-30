@@ -10,15 +10,15 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R001 <- local({
-  s <- list()
-  s[[1]] <- run1(m1 <- HoltWinters(co2, alpha = 0.5, beta = 0.05, gamma = 0.5, seasonal = "multiplicative"))
-  s[[2]] <- run1(p1 <- predict(m1, n.ahead = 14, prediction.interval = TRUE))
-  s[[3]] <- run1(p1[10:14, "upr"] - p1[10:14, "fit"])
-  s[[4]] <- run1(m2 <- HoltWinters(AirPassengers, alpha = 0.4, beta = FALSE, gamma = 0.5, seasonal = "multiplicative"))
-  s[[5]] <- run1(p2 <- predict(m2, n.ahead = 14, prediction.interval = TRUE))
-  s[[6]] <- run1(sum(is.na(p2)))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(m1 <- HoltWinters(co2, alpha = 0.5, beta = 0.05, gamma = 0.5, seasonal = "multiplicative"))
+  steps_of_repro[[2]] <- run1(p1 <- predict(m1, n.ahead = 14, prediction.interval = TRUE))
+  steps_of_repro[[3]] <- run1(p1[10:14, "upr"] - p1[10:14, "fit"])
+  steps_of_repro[[4]] <- run1(m2 <- HoltWinters(AirPassengers, alpha = 0.4, beta = FALSE, gamma = 0.5, seasonal = "multiplicative"))
+  steps_of_repro[[5]] <- run1(p2 <- predict(m2, n.ahead = 14, prediction.interval = TRUE))
+  steps_of_repro[[6]] <- run1(sum(is.na(p2)))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

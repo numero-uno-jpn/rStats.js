@@ -10,14 +10,14 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R020 <- local({
-  s <- list()
-  s[[1]] <- run1(x <- c(1, 2, 3, 4, 5, 6, 7, 8))
-  s[[2]] <- run1(g <- c("a", "a", "b", "b", "c", "c", "d", "d"))
-  s[[3]] <- run1(r <- dunn.test::dunn.test(x, g, method = "holm", kw = FALSE, table = FALSE, altp = TRUE))
-  s[[4]] <- run1(data.frame(comparison = r$comparisons, P = r$altP, P.adjusted = r$altP.adjusted))
-  s[[5]] <- run1(p.adjust(r$altP, "holm"))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(x <- c(1, 2, 3, 4, 5, 6, 7, 8))
+  steps_of_repro[[2]] <- run1(g <- c("a", "a", "b", "b", "c", "c", "d", "d"))
+  steps_of_repro[[3]] <- run1(r <- dunn.test::dunn.test(x, g, method = "holm", kw = FALSE, table = FALSE, altp = TRUE))
+  steps_of_repro[[4]] <- run1(data.frame(comparison = r$comparisons, P = r$altP, P.adjusted = r$altP.adjusted))
+  steps_of_repro[[5]] <- run1(p.adjust(r$altP, "holm"))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

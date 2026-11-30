@@ -113,7 +113,7 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": "2026-11-27",
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -122,12 +122,46 @@
       "D0800"
     ],
     "summary": "For about one in ten even lengths the robustness weights use a wrong order statistic instead of the median of |R| (6 h scale).",
-    "response": "",
+    "response": "No answer yet (Bugzilla status UNCONFIRMED, only the report itself on 2026-12-01).",
     "fixedIn": null,
     "followUp": [
       "When fixed in R: the stl fixtures with robust = TRUE on even lengths can compare with R again"
     ],
-    "notes": "Reported by the user after an outside reading of the source."
+    "notes": "Reported by the user after an outside reading of the source. Recorded on 2026-12-01 from Bugzilla's fields only (the title, the dates, the status); its text was not read.",
+    "submission": {
+      "on": "2026-11-27",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19370",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19370",
+      "text": null,
+      "textNote": "the first comment of the bug was not read or copied: it describes R's internals, and the user chose to keep the clean room (2026-12-01)"
+    },
+    "correspondence": [],
+    "bugReport": {
+      "title": "Bug in stats::stl: Incorrect median calculation in robustness weights (stlrwt) for even-length series due to consecutive psort calls",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "With robustness iterations, stl's scale of the bisquare weights should be h = 6 median |R|. For about one even-length series in ten, R uses 3 (s_a + s_b) where one of the two order statistics is not a middle one: for USAccDeaths (n = 72) the 25th and 37th instead of the 36th and 37th. (Our summary from the outputs; the text as sent was not read.)",
+      "reproduction": {
+        "code": "f2 <- stl(USAccDeaths, s.window = 7, inner = 2, outer = 2)\nf3 <- stl(USAccDeaths, s.window = 7, inner = 2, outer = 3)\nr <- abs(as.numeric(f2$time.series[, 3]))\nw <- f3$weights\nok <- w > 0 & w < 1\nrange(r[ok] / sqrt(1 - sqrt(w[ok])))\n6 * median(r)\ns <- sort(r)\n3 * (s[25] + s[37])",
+        "observed": "> f2 <- stl(USAccDeaths, s.window = 7, inner = 2, outer = 2)\n> f3 <- stl(USAccDeaths, s.window = 7, inner = 2, outer = 3)\n> r <- abs(as.numeric(f2$time.series[, 3]))\n> w <- f3$weights\n> ok <- w > 0 & w < 1\n> range(r[ok] / sqrt(1 - sqrt(w[ok])))\n[1] 478.9827 478.9827\n> 6 * median(r)\n[1] 569.4991\n> s <- sort(r)\n> 3 * (s[25] + s[37])\n[1] 478.9827",
+        "expected": "the scale implied by the weights equal to 6 * median(|R|) = 569.4991 (the weights are bisquare weights of |R| / h)",
+        "script": "experiments/repro/R002.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> f2 <- stl(USAccDeaths, s.window = 7, inner = 2, outer = 2)\n> f3 <- stl(USAccDeaths, s.window = 7, inner = 2, outer = 3)\n> r <- abs(as.numeric(f2$time.series[, 3]))\n> w <- f3$weights\n> ok <- w > 0 & w < 1\n> range(r[ok] / sqrt(1 - sqrt(w[ok])))\n[1] 478.9827 478.9827\n> 6 * median(r)\n[1] 569.4991\n> s <- sort(r)\n> 3 * (s[25] + s[37])\n[1] 478.9827",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "The weights of the next pass are w_i = (1 - (|R_i| / h)^2)^2 for |R_i| < h, so h = |R_i| / sqrt(1 - sqrt(w_i)) is the same for every such point and can be read from the output. For this series it is 478.98 = 3 (s_25 + s_37), not 6 median |R| = 3 (s_36 + s_37) = 569.50. In 400 random series, every odd length gave 6 median; 23 of 218 even lengths gave a pair with one wrong order statistic.",
+      "suggestion": "",
+      "severity": "medium",
+      "evidence": [
+        "experiments/tsmeta120-log.md"
+      ],
+      "versions": {}
+    }
   },
   {
     "id": "R003",
@@ -238,7 +272,7 @@
     "title": "var(method = \"obuchowski\") omits the A-B covariance term (var(r) != cov(r, r))",
     "package": "pROC",
     "component": "var(method = \"obuchowski\"), power.roc.test",
-    "channel": "unknown",
+    "channel": "email",
     "url": null,
     "status": "sent",
     "reporter": "user",
@@ -246,7 +280,7 @@
       "found": "2026-11-30",
       "drafted": "2026-11-30",
       "sent": "2026-11-30",
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [
@@ -260,13 +294,47 @@
       "D0890"
     ],
     "summary": "The variance has two terms, f² V(A) + g² V(B), while cov keeps the cross terms; the delta method needs 2 f g Cov(A, B). rStats.js includes the term (Choice 16 of 1.28.0).",
-    "response": "",
+    "response": "No answer as of 2026-12-01 (the user).",
     "fixedIn": null,
     "followUp": [
       "Record the channel (GitHub issue or e-mail) and the answer",
-      "If pROC fixes it: rStats.js's varRoc then agrees with pROC's var"
+      "If pROC fixes it: rStats.js's varRoc then agrees with pROC's var",
+      "No answer yet: ask the user again later; if there is none for a long while, consider the package's GitHub issues (https://github.com/xrobin/pROC/issues)"
     ],
-    "notes": "Sent by the user (2026-11-30) after an outside reading of the source (experiments/tests128-log.md section 15)."
+    "notes": "Sent by the user (2026-11-30) after an outside reading of the source (experiments/tests128-log.md section 15).",
+    "submission": {
+      "on": "2026-11-30",
+      "by": "user",
+      "channel": "email",
+      "ref": "e-mail to the maintainer (Xavier Robin)",
+      "url": null,
+      "text": "differences/reports/sent/R005-2026-11-30.md"
+    },
+    "correspondence": [],
+    "bugReport": {
+      "title": "var(method = \"obuchowski\") omits the A-B covariance term (var(r) != cov(r, r))",
+      "to": "e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION)",
+      "body": "var(roc, method = \"obuchowski\") omits the covariance term 2 f g Cov(A, B) of the delta-method variance, for the full and the partial AUC, while cov(roc1, roc2, method = \"obuchowski\") includes the corresponding cross terms, so the variance of a curve differs from its covariance with itself; power.roc.test(method = \"obuchowski\") inherits it. (The text as sent is the frozen copy.)",
+      "reproduction": {
+        "code": "suppressPackageStartupMessages(library(pROC))\nset.seed(42)\nctrl <- round(rnorm(30, 0, 1), 2)\ncas <- round(rnorm(25, 1, 1.3), 2)\nresp <- c(rep(0, 30), rep(1, 25))\nr1 <- roc(resp, c(ctrl, cas), quiet = TRUE)\nvar(r1, method = \"obuchowski\")\ncov(r1, r1, method = \"obuchowski\")\npower.roc.test(list(A1 = 1.2, B1 = 1, A2 = 0.8, B2 = 1.1, rn = 0.3, ra = 0.4, delta = 0.1), ncontrols = 60, ncases = 50)$power",
+        "observed": "> suppressPackageStartupMessages(library(pROC))\n> set.seed(42)\n> ctrl <- round(rnorm(30, 0, 1), 2)\n> cas <- round(rnorm(25, 1, 1.3), 2)\n> resp <- c(rep(0, 30), rep(1, 25))\n> r1 <- roc(resp, c(ctrl, cas), quiet = TRUE)\n> var(r1, method = \"obuchowski\")\n[1] 0.005466433\n> cov(r1, r1, method = \"obuchowski\")\n[1] 0.004872084\n> power.roc.test(list(A1 = 1.2, B1 = 1, A2 = 0.8, B2 = 1.1, rn = 0.3, ra = 0.4, delta = 0.1), ncontrols = 60, ncases = 50)$power\n[1] 0.4304179",
+        "expected": "var(r1) equal to cov(r1, r1) = 0.00487208369048923; the power 0.5826 with the term in both curves' variances",
+        "script": "experiments/repro/R005.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "With f and g the derivatives of the binormal AUC with respect to A and B and, per case, V(A) = 1 + B^2/R + A^2/2, V(B) = B^2 (1 + R) / (2R), Cov(A, B) = A B / 2 (Obuchowski and McClish 1997, Table 1), the delta-method variance is f^2 V(A) + g^2 V(B) + 2 f g Cov(A, B); the last term is left out.",
+      "suggestion": "Add f g A B (per case) in both the full and the partial branches.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/tests128-log.md"
+      ],
+      "versions": {
+        "pROC": "1.19.1"
+      }
+    }
   },
   {
     "id": "R006",

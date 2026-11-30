@@ -10,11 +10,11 @@ run1 <- function(expr) {
 }
 out <- list()
 out$R028 <- local({
-  s <- list()
-  s[[1]] <- run1(qhyper(1 - 1e-15, 1e4, 1e5, 5000))
-  s[[2]] <- run1(phyper(617, 1e4, 1e5, 5000, lower.tail = FALSE))
-  s
+  steps_of_repro <- list()
+  steps_of_repro[[1]] <- run1(qhyper(1 - 1e-15, 1e4, 1e5, 5000))
+  steps_of_repro[[2]] <- run1(phyper(617, 1e4, 1e5, 5000, lower.tail = FALSE))
+  steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))
