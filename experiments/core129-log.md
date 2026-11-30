@@ -105,3 +105,16 @@ are Williams's (1987) approximations.
   quasipoisson, but not for binomial and poisson; it equals sqrt(d / (d - 1 + t^2)) with t = rstudent (row 1 of the
   binomial: 1.05866 against 1.05865; row 3: 0.87868 both). So **covratio = 1 / ((1 - h) ((d - 1 + t^2) / d)^p)** with
   t R's rstudent of the family: the same as (sigma(i) / s)^(2p) / (1 - h) for lm and the estimated dispersions.
+
+## 8. A correction to section 1 (2026-12-01, while implementing)
+
+Section 1 said that a row with hat value 1 has sigma(i) = sigma. It does not: R gives sqrt(d / (d - 1)) sigma
+(2.3774 for lm_hat_one against sigma 2.1703, d = 6), the formula (d s^2 - r_i^2 / (1 - h_i)) / (d - 1) with r_i = 0.
+Leaving that row out leaves the residual sum of squares and the residual degrees of freedom unchanged (its coefficient
+goes too), so the residual standard error without it is s, as the help page of lm.influence defines sigma ("the
+estimate of the residual standard deviation obtained when the i-th case is dropped"). A Choice (2).
+
+Also found while implementing: glm's covratio takes t from the weighted working residuals (wr / sqrt(1 - h) for
+binomial and poisson), not from the Pearson residuals of rstudent: with rstudent's t the first binomial row was
+1.701971 against R's 1.701963 (section 7e's 1.05865 against 1.05866 was this, not rounding); with wr every value of
+glm_binomial, glm_poisson and glm_gamma agrees within 1e-10.

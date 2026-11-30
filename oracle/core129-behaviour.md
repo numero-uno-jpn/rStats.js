@@ -19,9 +19,13 @@ residuals r = sqrt(w) e, the leverages h, s the residual standard error, p the r
 - the flags of `influence.measures`: |dfbetas| > 1, |dffit| > 3 sqrt(p / d), |1 - cov.r| > 3 p / d,
   pf(cook.d, p, d) > 0.5, hat > 3 p / n.
 - Rows of weight 0 are left out; an aliased column is left out (its dfbeta column absent); a row with hat 1 has dfbeta
-  and dfbetas 0, sigma(i) = s, and NaN dffits, covratio, rstudent and Cook's distance, with no flag for those (R: NA).
-- glm: the same measures from the IRLS fit (its working weights and Pearson residuals), rstudent as Williams's (1987)
-  likelihood residual; the exact form is checked against R's output in the implementation (log 7).
+  and dfbetas 0, NaN dffits, covratio, rstudent and Cook's distance, with no flag for those (R: NA); its sigma(i) is
+  s in rStats.js (R: sqrt(d / (d - 1)) s, Choice 2, log 8).
+- glm (log 7, R 4.6): the lm formulas with wr = `weighted.residuals` (sqrt(working weights) times the working
+  residuals, at the weights of the last QR) and sigma(i) from wr; rstudent from the Pearson residuals,
+  rp / (sigma(i) sqrt(1 - h)). For binomial and poisson (dispersion 1) sigma(i) is 1 in dfbetas, dffits and
+  rstudent (lm.influence's sigma stays the lm formula). covratio = 1 / ((1 - h) ((d - 1 + t^2) / d)^p), t the rstudent
+  t from wr (not the Pearson residuals; log 8). Cook's distance: `glmCooksDistance`.
 
 ## Contingency tables (log 2)
 
@@ -56,8 +60,12 @@ recommended for now, 6 is probed further), to be confirmed.
 1. **[decided 2026-12-01: as recommended] One residual degree of freedom (n = p + 1)**: leaving any row out gives an exact fit, so s_(i) is 0 / 0. R gives
    NaN for some rows and Inf for others, as rounding falls (sigma(i), covratio; dffits and rstudent NaN or 0).
    Recommended: NaN for every row (the measures that need s_(i) have no value), documented.
-2. **[provisional: as recommended, to confirm] A row with hat value 1**: R's values (dfbeta and dfbetas 0, sigma(i) = s, NaN for the rest), and its flags of
-   dffit, cov.r and cook.d (R: NA) as `null`. Recommended: as R.
+2. **[provisional: as recommended, to confirm] A row with hat value 1** (a factor level with one observation):
+   dfbeta and dfbetas 0, NaN for dffits, covratio, rstudent and Cook's distance (as R), and their flags `null` (R:
+   NA). Its sigma(i): R gives sqrt(d / (d - 1)) s (the deletion formula with a residual of 0), but leaving the row out
+   removes its coefficient too and leaves the residual sum of squares and degrees of freedom as they were, so the
+   residual standard error without it is s (log 8). Recommended: s (R's value is wrong by its own definition; a
+   difference documented, not a bug report: the corner is rare and harmless for the other measures).
 3. **[decided 2026-12-01: as recommended] The order of character levels in xtabs**: rStats.js sorts by code point (as its other factors: D0724); R sorts in
    the locale (different only for mixed case and non-ASCII letters). Recommended: code point, documented.
 4. **[decided 2026-12-01: as recommended] The signs of princomp's loadings** (and its scores): eigenvectors are defined up to sign, and rStats.js's eigen
