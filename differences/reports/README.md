@@ -1,0 +1,82 @@
+# Reports to R and to package authors
+
+Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
+
+## draft (23)
+
+a draft exists; not sent
+
+| Report | Package | Component | Send to | Submitted | Entries |
+|---|---|---|---|---|---|
+| [R010](R010.md) | R (stats) | ansari.test | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0242, D0244 |
+| [R012](R012.md) | MASS | predict.polr | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  |  |
+| [R015](R015.md) | DescTools | JonckheereTerpstraTest | GitHub issues: https://github.com/AndriSignorell/DescTools/issues (maintainer: Andri Signorell) |  | D0262, D0263 |
+| [R016](R016.md) | epiR | epi.2by2 (OR.strata.score) | e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION) |  | D0068 |
+| [R017](R017.md) | Exact | exact.test(method = "boschloo"), two-sided "square" | e-mail: the maintainer of Exact (Peter Calhoun, address in DESCRIPTION) |  | D0071 |
+| [R018](R018.md) | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0079 |
+| [R020](R020.md) | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by) | e-mail: the maintainer of dunn.test (Alexis Dinno, address in DESCRIPTION) |  | D0086 |
+| [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0087 |
+| [R023](R023.md) | R (stats) | residuals.glm (type = "deviance") without residual df | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0102 |
+| [R024](R024.md) | R (stats) | optim(method = "CG") (cgmin) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0106 |
+| [R025](R025.md) | nortest | pearson.test | e-mail: the maintainer of nortest (Uwe Ligges, address in DESCRIPTION) |  | D0134 |
+| [R026](R026.md) | psych | fa (minres gradient), smc (for alpha's G6) | e-mail: the maintainer of psych (William Revelle, address in DESCRIPTION) |  | D0135, D0136 |
+| [R027](R027.md) | R (stats) | qbinom with log.p = TRUE and a deep log p | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0192 |
+| [R028](R028.md) | R (stats) | qhyper near p = 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0220 |
+| [R031](R031.md) | R (base) | merge on several keys | R Bugzilla (https://bugs.r-project.org), product R, component Language |  | D0261 |
+| [R032](R032.md) | R (stats) | quade.test with a missing value | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0280 |
+| [R033](R033.md) | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0) | e-mail: the maintainers of expm (expm-developers@lists.R-forge.R-project.org) |  | D0286 |
+| [R036](R036.md) | R (stats) | pbeta with a shape 0 or Inf | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0359 |
+| [R037](R037.md) | R (stats) | integrate over reversed infinite ranges | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0374 |
+| [R038](R038.md) | epiR | epi.ssequb, epi.ssequc, epi.sssupb | e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION) |  | D0658, D0660, D0661 |
+| [R039](R039.md) | exact2x2 | power of the paired 2 x 2 test with errbound = 0 | e-mail: the maintainer of exact2x2 (Michael Fay, address in DESCRIPTION) |  | D0663 |
+| [R041](R041.md) | forecast | hw(initial = "simple") intervals | GitHub issues: https://github.com/robjhyndman/forecast/issues |  | D0805 |
+| [R042](R042.md) | forecast | thetaf with a seasonal adjustment | GitHub issues: https://github.com/robjhyndman/forecast/issues |  | D0805 |
+
+## sent (5)
+
+sent; no answer yet
+
+| Report | Package | Component | Send to | Submitted | Entries |
+|---|---|---|---|---|---|
+| [R002](R002.md) | R (stats) | stl (stlrwt) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0800 |
+| [R004](R004.md) | coxme | sparse trace (penalized df) | e-mail: the maintainer of coxme (Terry Therneau, address in DESCRIPTION) | 2026-11-29 | D0866 |
+| [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
+| [R006](R006.md) | urca | ur.pp (use.lag = 0, the lagged level) | e-mail: the maintainer of urca (Bernhard Pfaff, address in DESCRIPTION) | 2026-11-27 | D0804 |
+| [R011](R011.md) | R (stats) | splinefunH / splinefun(method = "monoH.FC") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-01 | D0574 |
+
+## acknowledged (3)
+
+the maintainer answered and accepts it, or it is under discussion
+
+| Report | Package | Component | Send to | Submitted | Entries |
+|---|---|---|---|---|---|
+| [R001](R001.md) | R (stats) | predict.HoltWinters | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0799 |
+| [R003](R003.md) | emmeans | mvt adjustment of equivalence tests | GitHub issues: https://github.com/rvlenth/emmeans/issues | 2026-11-29 | D0845 |
+| [R043](R043.md) | R (stats) | fisher.test (2 x 2): conditional MLE and confidence limits | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-09 | D0061 |
+
+## fixed (2)
+
+fixed in R or the package (record the version)
+
+| Report | Package | Component | Send to | Submitted | Entries |
+|---|---|---|---|---|---|
+| [R008](R008.md) | forecast | forecast.ets: the damping of class 3 models (ETS(M,Ad,M)) |  | 2026-11-27 | D0801 |
+| [R044](R044.md) | forecast | forecast.ets: the seasonal variance term of ETS(A,N,A) and ETS(M,N,A) |  | 2026-11-27 | D0801 |
+
+## withdrawn (11)
+
+not to be reported (decided against)
+
+| Report | Package | Component | Send to | Submitted | Entries |
+|---|---|---|---|---|---|
+| [R007](R007.md) | forecast | ocsb.test lag selection |  |  | D0804 |
+| [R009](R009.md) | forecast | croston |  |  | D0805 |
+| [R013](R013.md) | forecast | auto.arima stepwise search |  |  | D0803 |
+| [R014](R014.md) | forecast | meanf |  |  | D0807 |
+| [R019](R019.md) | R (stats) | mcnemar.test (continuity correction) |  |  | D0081 |
+| [R022](R022.md) | R (stats) | gaussian()$aic with prior weights 0 |  |  | D0101 |
+| [R029](R029.md) | R (base) | besselY for large x and fractional order |  |  | D0231 |
+| [R030](R030.md) | R (base) | isSymmetric (used by eigen) |  |  | D0260 |
+| [R034](R034.md) | R (base) | qr.solve of a LAPACK QR |  |  | D0289 |
+| [R035](R035.md) | R (stats) | mauchly.test with one tested dimension |  |  | D0346 |
+| [R040](R040.md) | forecast | easter(easter.mon = TRUE) |  |  | D0805 |

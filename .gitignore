@@ -4,6 +4,6 @@ coverage/
 .DS_Store
 .Rhistory
 test/fixtures/*.mismatch.json
-reports/
+/reports/
 docs/api/
 __pycache__/
