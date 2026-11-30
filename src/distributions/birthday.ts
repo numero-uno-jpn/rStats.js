@@ -37,7 +37,7 @@ function exactCoincidence(n: number, c: number, k: number): number {
   if (n < k) return 0;
   if (n > c * (k - 1)) return 1;
   // S for one class: 1 for m < k, 0 otherwise
-  const one = Array.from({ length: n + 1 }, (_, m) => (m < k ? 1 : 0));
+  const one: number[] = Array.from({ length: n + 1 }, (_, m) => (m < k ? 1 : 0));
   const combine = (a: number[], ga: number, b: number[], gb: number): number[] => {
     const p = ga / (ga + gb);
     return Array.from({ length: n + 1 }, (_, m) => {
