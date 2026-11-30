@@ -36,9 +36,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:random"
+      ]
     },
     {
       "id": "D0672",
@@ -72,9 +80,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "topic:output",
+        "topic:random"
+      ]
     },
     {
       "id": "D0673",
@@ -98,8 +114,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "keyword",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -108,9 +124,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:base-r"
+      ]
     },
     {
       "id": "D0674",
@@ -146,9 +169,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "topic:output",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0675",
@@ -182,9 +213,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:mixed-models"
+      ]
     }
   ]
 }

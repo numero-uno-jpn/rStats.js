@@ -38,9 +38,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:distributions"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      },
+      "tags": [
+        "area:distributions",
+        "topic:exact",
+        "topic:overflow",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0002",
@@ -82,9 +99,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r"
+      ]
     },
     {
       "id": "D0003",
@@ -124,9 +148,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0004",
@@ -167,9 +200,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:large",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D0005",
@@ -208,9 +250,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0006",
@@ -248,9 +298,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0007",
@@ -288,9 +344,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0008",
@@ -328,9 +391,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0009",
@@ -368,9 +437,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0010",
@@ -408,9 +484,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0011",
@@ -448,9 +531,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0012",
@@ -488,9 +578,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0013",
@@ -528,9 +625,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0014",
@@ -568,9 +671,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0015",
@@ -609,9 +718,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0016",
@@ -649,9 +764,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0017",
@@ -689,9 +811,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0018",
@@ -729,9 +858,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0019",
@@ -769,9 +905,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0020",
@@ -809,9 +951,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0021",
@@ -849,9 +997,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0022",
@@ -889,9 +1044,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0023",
@@ -919,8 +1081,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -929,9 +1091,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0024",
@@ -969,9 +1137,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0025",
@@ -1009,9 +1184,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0026",
@@ -1039,8 +1221,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -1049,9 +1231,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0027",
@@ -1089,9 +1278,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0028",
@@ -1129,9 +1324,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0029",
@@ -1169,9 +1371,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0030",
@@ -1209,9 +1418,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0031",
@@ -1249,9 +1464,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0032",
@@ -1289,9 +1512,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0033",
@@ -1329,9 +1558,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0034",
@@ -1359,8 +1594,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -1369,9 +1604,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0035",
@@ -1400,8 +1643,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -1410,9 +1653,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0036",
@@ -1440,8 +1690,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -1450,9 +1700,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0037",
@@ -1490,9 +1747,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0038",
@@ -1530,9 +1794,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0039",
@@ -1570,9 +1841,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0040",
@@ -1610,9 +1888,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0041",
@@ -1650,9 +1935,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0042",
@@ -1690,9 +1981,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0043",
@@ -1730,9 +2028,23 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:distributions"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      },
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0044",
@@ -1770,9 +2082,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0045",
@@ -1800,8 +2118,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -1810,9 +2128,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0046",
@@ -1850,9 +2174,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0047",
@@ -1881,8 +2211,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -1891,9 +2221,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0048",
@@ -1931,9 +2267,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0049",
@@ -1971,9 +2314,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0050",
@@ -2012,9 +2362,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:special-functions",
+        "topic:large"
+      ]
     },
     {
       "id": "D0051",
@@ -2052,9 +2409,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:special-functions",
+        "topic:exact",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0052",
@@ -2092,9 +2457,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:special-functions",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0053",
@@ -2133,9 +2505,21 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "remove": [
+          "area:special-functions"
+        ]
+      },
+      "tags": [
+        "area:distributions",
+        "topic:cancellation"
+      ]
     },
     {
       "id": "D0054",
@@ -2175,9 +2559,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:special-functions",
+        "topic:large",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0055",
@@ -2194,8 +2586,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Bessel functions** for large x or order: R is off by 1e-13 to 1e-11 at many points and far off\n  at some (see the next section).",
-        "ja": "- **ベッセル関数**: x や次数が大きいと、R は多くの点で 1e-13〜1e-11 ずれ、大きく外れる点もあります\n  (次の節)。"
+        "en": "- **Bessel functions** for large x or order: R is off by 1e-13 to 1e-11 at many points and far off\n  at some (see D0228–D0241).",
+        "ja": "- **ベッセル関数**: x や次数が大きいと、R は多くの点で 1e-13〜1e-11 ずれ、大きく外れる点もあります\n  (D0228〜D0241)。"
       },
       "functions": [],
       "rFunctions": [],
@@ -2213,9 +2605,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:special-functions"
+      ]
     },
     {
       "id": "D0056",
@@ -2253,9 +2651,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:exact",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0057",
@@ -2293,9 +2701,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0058",
@@ -2333,9 +2749,23 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "topic:cancellation"
+        ]
+      },
+      "tags": [
+        "area:descriptive-statistics",
+        "topic:cancellation",
+        "topic:exact",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0059",
@@ -2361,8 +2791,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -2371,9 +2801,25 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:descriptive-statistics"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:descriptive-statistics",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0060",
@@ -2390,8 +2836,8 @@
       },
       "version": null,
       "text": {
-        "en": "| Correlation of values around 1e-200 | underflow, NA | finite result (as above) |",
-        "ja": "| 1e-200 前後の値の相関 | アンダーフローして NA | 有限の結果 (同上) |"
+        "en": "| Correlation of values around 1e-200 | underflow, NA | finite result (as D0059) |",
+        "ja": "| 1e-200 前後の値の相関 | アンダーフローして NA | 有限の結果 (D0059 と同じ) |"
       },
       "functions": [],
       "rFunctions": [],
@@ -2399,8 +2845,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -2409,9 +2855,24 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:descriptive-statistics"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:descriptive-statistics",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0061",
@@ -2449,9 +2910,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:r-version",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0062",
@@ -2489,9 +2960,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0063",
@@ -2529,9 +3008,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "topic:cancellation",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D0064",
@@ -2569,9 +3057,20 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "pkg:epiR",
+        "topic:convergence",
+        "topic:exact",
+        "topic:intervals"
+      ]
     },
     {
       "id": "D0065",
@@ -2609,9 +3108,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "pkg:epiR",
+        "topic:convergence",
+        "topic:intervals"
+      ]
     },
     {
       "id": "D0066",
@@ -2651,9 +3160,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:epitools",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0067",
@@ -2689,9 +3206,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:epitools",
+        "topic:p-values",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0068",
@@ -2719,19 +3245,30 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "the interval is [est/1.1, 1.1 est] for large tables whatever the data: the search starts from a fixed factor"
       },
-      "reports": [],
+      "reports": [
+        "R016"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:epiR",
+        "topic:intervals",
+        "topic:large"
+      ]
     },
     {
       "id": "D0069",
@@ -2771,9 +3308,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:exact2x2",
+        "topic:convergence",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0070",
@@ -2814,9 +3360,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:Exact",
+        "pkg:exact2x2",
+        "topic:convergence",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0071",
@@ -2842,19 +3398,29 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "the rejection region is completed by a convexity the two-sided statistic does not have (tables with Fisher p 1 inside)"
       },
-      "reports": [],
+      "reports": [
+        "R017"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:Exact",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0072",
@@ -2892,9 +3458,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "topic:p-values",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0073",
@@ -2932,9 +3507,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "topic:cancellation",
+        "topic:exact",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D0074",
@@ -2972,9 +3557,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:coin",
+        "topic:p-values",
+        "topic:r-version",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0075",
@@ -3010,9 +3605,20 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "pkg:clinfun",
+        "topic:large",
+        "topic:random",
+        "topic:ties"
+      ]
     },
     {
       "id": "D0076",
@@ -3048,9 +3654,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "pkg:clinfun",
+        "topic:r-version",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0077",
@@ -3088,9 +3704,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:p-values",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0078",
@@ -3119,19 +3744,33 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "R 4.6's conditional interval uses a strict tail, so an end is one Walsh average off and never -Inf"
       },
-      "reports": [],
+      "reports": [
+        "R018"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:r-version",
+        "topic:tail",
+        "topic:ties",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0079",
@@ -3159,19 +3798,33 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "an end at the first or last difference is reported with tail 0, which overstates the level"
       },
-      "reports": [],
+      "reports": [
+        "R018"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:r-version",
+        "topic:tail",
+        "topic:ties",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0080",
@@ -3197,8 +3850,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3207,9 +3860,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "topic:degenerate",
+        "topic:validation",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0081",
@@ -3235,19 +3897,28 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "the continuity correction squares a negative corrected difference, so it increases the statistic"
       },
-      "reports": [],
+      "reports": [
+        "R019"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r"
+      ]
     },
     {
       "id": "D0082",
@@ -3275,8 +3946,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3285,9 +3956,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:exact",
+        "topic:large"
+      ]
     },
     {
       "id": "D0083",
@@ -3325,9 +4005,21 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:mcr",
+        "topic:cancellation",
+        "topic:exact",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0084",
@@ -3365,9 +4057,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:irr",
+        "topic:cancellation",
+        "topic:exact"
+      ]
     },
     {
       "id": "D0085",
@@ -3398,8 +4099,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3408,9 +4109,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "pkg:car",
+        "topic:degenerate",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0086",
@@ -3436,19 +4147,31 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "tied p-values get different adjusted values that depend on the order of the comparisons"
       },
-      "reports": [],
+      "reports": [
+        "R020"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:dunn.test",
+        "topic:output",
+        "topic:p-values",
+        "topic:ties"
+      ]
     },
     {
       "id": "D0087",
@@ -3476,19 +4199,29 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "undecided",
+        "basis": "glm.fit accepts a step that raises the deviance and reports convergence at coefficients of 1e15 (a limitation of its step control or a bug)"
       },
-      "reports": [],
+      "reports": [
+        "R021"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:convergence",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0088",
@@ -3526,9 +4259,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:cancellation",
+        "topic:convergence",
+        "topic:exact",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0089",
@@ -3566,9 +4309,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0090",
@@ -3606,9 +4357,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:exact",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D0091",
@@ -3638,8 +4399,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3648,9 +4409,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:cancellation"
+      ]
     },
     {
       "id": "D0092",
@@ -3678,8 +4446,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3688,9 +4456,24 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0093",
@@ -3718,8 +4501,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3728,9 +4511,25 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0094",
@@ -3758,8 +4557,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3768,9 +4567,27 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0095",
@@ -3796,8 +4613,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3806,9 +4623,27 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0096",
@@ -3837,8 +4672,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-fails",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -3847,9 +4682,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0097",
@@ -3887,9 +4739,27 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:cancellation",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0098",
@@ -3929,9 +4799,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:linear-models-and-anova"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0099",
@@ -3971,9 +4858,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0100",
@@ -4012,9 +4916,25 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:generalized-linear-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:cancellation"
+      ]
     },
     {
       "id": "D0101",
@@ -4042,19 +4962,28 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "the gaussian family's aic takes log(0) of the zero weights and counts those rows in n, so the AIC is Inf"
       },
-      "reports": [],
+      "reports": [
+        "R022"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0102",
@@ -4082,19 +5011,29 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "undecided",
+        "basis": "the deviance residuals are 0 for every row without residual df, also for a fit that has not converged"
       },
-      "reports": [],
+      "reports": [
+        "R023"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0103",
@@ -4134,9 +5073,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models"
+      ]
     },
     {
       "id": "D0104",
@@ -4174,9 +5119,23 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      },
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output"
+      ]
     },
     {
       "id": "D0105",
@@ -4214,9 +5173,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0106",
@@ -4244,19 +5211,28 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "cgmin overwrites the start's value before fitting the parabola, so the line search always takes the midpoint"
       },
-      "reports": [],
+      "reports": [
+        "R024"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0107",
@@ -4292,9 +5268,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "topic:cancellation",
+        "topic:degenerate",
+        "topic:exact",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0108",
@@ -4330,9 +5316,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "topic:cancellation",
+        "topic:degenerate",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0109",
@@ -4368,9 +5363,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0110",
@@ -4406,9 +5408,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0111",
@@ -4444,9 +5453,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests"
+      ]
     },
     {
       "id": "D0112",
@@ -4482,9 +5497,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:lawstat",
+        "topic:cancellation",
+        "topic:p-values",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0113",
@@ -4520,9 +5545,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:Exact",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0114",
@@ -4558,9 +5591,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "topic:convergence",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0115",
@@ -4589,8 +5630,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "note",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -4599,9 +5640,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0116",
@@ -4637,9 +5685,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests"
+      ]
     },
     {
       "id": "D0117",
@@ -4675,9 +5729,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests"
+      ]
     },
     {
       "id": "D0118",
@@ -4717,9 +5777,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:e1071",
+        "topic:exact",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0119",
@@ -4762,9 +5831,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:r-version",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0120",
@@ -4781,8 +5860,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `TukeyHSD` | R's `ptukey` and `qtukey` (see above); the p-value is off by 3e-6 with df = 5 (two groups, where it follows from the t distribution) | agrees with high-precision values |",
-        "ja": "| `TukeyHSD` | R の `ptukey`・`qtukey` (上記)。df = 5 で p 値が 3e-6 ずれる (2 群なら t 分布から決まる) | 高精度の値と一致 |"
+        "en": "| `TukeyHSD` | R's `ptukey` and `qtukey` (see D0005); the p-value is off by 3e-6 with df = 5 (two groups, where it follows from the t distribution) | agrees with high-precision values |",
+        "ja": "| `TukeyHSD` | R の `ptukey`・`qtukey` (D0005)。df = 5 で p 値が 3e-6 ずれる (2 群なら t 分布から決まる) | 高精度の値と一致 |"
       },
       "functions": [
         "TukeyHSD",
@@ -4804,9 +5883,22 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "remove": [
+          "area:distributions"
+        ]
+      },
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:base-r",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0121",
@@ -4844,9 +5936,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova"
+      ]
     },
     {
       "id": "D0122",
@@ -4885,9 +5983,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "topic:exact"
+      ]
     },
     {
       "id": "D0123",
@@ -4923,9 +6028,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "topic:exact",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0124",
@@ -4963,9 +6076,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:linear-models-and-anova"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:exact",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D0125",
@@ -5003,9 +6133,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:effect-sizes-and-power"
+        ],
+        "remove": [
+          "area:numerical-methods",
+          "topic:intervals"
+        ]
+      },
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:pwr",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0126",
@@ -5043,9 +6190,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:effect-sizes-and-power"
+        ],
+        "remove": [
+          "area:numerical-methods"
+        ]
+      },
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:effectsize",
+        "topic:convergence",
+        "topic:intervals"
+      ]
     },
     {
       "id": "D0127",
@@ -5085,9 +6249,20 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "pkg:multcomp",
+        "pkg:mvtnorm",
+        "topic:p-values",
+        "topic:random"
+      ]
     },
     {
       "id": "D0128",
@@ -5125,9 +6300,25 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multiple-comparisons"
+        ],
+        "remove": [
+          "area:distributions"
+        ]
+      },
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:base-r",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0129",
@@ -5144,8 +6335,8 @@
       },
       "version": null,
       "text": {
-        "en": "| irr's kappa p-values | formed as 2 (1 − Φ(|z|)), losing small ones (2.2e-16 instead of 1.7e-16) | 2 Φ(−|z|) |",
-        "ja": "| irr の κ の p 値 | 2 (1 − Φ(|z|)) で作るので、小さい値が桁落ちする (1.7e-16 でなく 2.2e-16) | 2 Φ(−|z|) |"
+        "en": "| irr's kappa p-values | formed as 2 (1 − Φ(\\|z\\|)), losing small ones (2.2e-16 instead of 1.7e-16) | 2 Φ(−\\|z\\|) |",
+        "ja": "| irr の κ の p 値 | 2 (1 − Φ(\\|z\\|)) で作るので、小さい値が桁落ちする (1.7e-16 でなく 2.2e-16) | 2 Φ(−\\|z\\|) |"
       },
       "functions": [],
       "rFunctions": [],
@@ -5163,9 +6354,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:agreement-reliability-and-factor-analysis"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:irr",
+        "topic:cancellation",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0130",
@@ -5203,9 +6411,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:lme4",
+        "pkg:psych",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0131",
@@ -5244,9 +6461,20 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "area:linear-models-and-anova",
+        "pkg:psych",
+        "topic:degenerate",
+        "topic:exact",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0132",
@@ -5286,9 +6514,23 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "remove": [
+          "area:distributions",
+          "area:numerical-methods"
+        ]
+      },
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TOSTER",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0133",
@@ -5324,9 +6566,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:polycor",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0134",
@@ -5355,19 +6605,37 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "a value whose pnorm rounds to 1 falls in class k + 1, which tabulate drops, so the counts sum to less than n"
       },
-      "reports": [],
+      "reports": [
+        "R025"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:hypothesis-tests"
+        ],
+        "remove": [
+          "area:descriptive-statistics",
+          "area:distributions"
+        ]
+      },
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:nortest"
+      ]
     },
     {
       "id": "D0135",
@@ -5395,19 +6663,29 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "fa passes L-BFGS-B the gradient of another objective (with the diagonal), so a Heywood fit stops above the minimum"
       },
-      "reports": [],
+      "reports": [
+        "R026"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0136",
@@ -5433,19 +6711,37 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "smc's clamp gives an item predicted exactly by the others an SMC of 0 instead of 1, so G6 is wrong (issue #468)"
       },
-      "reports": [],
+      "reports": [
+        "R026"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:agreement-reliability-and-factor-analysis"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      },
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0137",
@@ -5483,9 +6779,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:cancellation",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D0138",
@@ -5523,9 +6828,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:exact",
+        "topic:ties",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0139",
@@ -5565,9 +6880,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:epiR",
+        "topic:cancellation"
+      ]
     },
     {
       "id": "D0140",
@@ -5605,9 +6928,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:epiR",
+        "topic:cancellation"
+      ]
     },
     {
       "id": "D0141",
@@ -5645,9 +6976,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:epiR"
+      ]
     },
     {
       "id": "D0142",
@@ -5689,9 +7027,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:extraDistr",
+        "topic:cancellation",
+        "topic:overflow",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0143",
@@ -5730,9 +7078,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0144",
@@ -5770,9 +7126,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions"
+      ]
     },
     {
       "id": "D0145",
@@ -5810,9 +7172,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0146",
@@ -5850,9 +7219,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:overflow",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0147",
@@ -5892,9 +7269,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:cancellation",
+        "topic:exact",
+        "topic:overflow",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0148",
@@ -5933,9 +7320,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:exact"
+      ]
     },
     {
       "id": "D0149",
@@ -5973,9 +7367,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:cancellation"
+      ]
     },
     {
       "id": "D0150",
@@ -6015,9 +7416,24 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "remove": [
+          "area:distributions",
+          "topic:interface"
+        ]
+      },
+      "tags": [
+        "area:special-functions",
+        "pkg:pracma",
+        "topic:convergence",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0151",
@@ -6056,9 +7472,22 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "remove": [
+          "area:distributions"
+        ]
+      },
+      "tags": [
+        "area:special-functions",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
     }
   ]
 }

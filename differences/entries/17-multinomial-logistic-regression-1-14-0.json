@@ -38,9 +38,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:nnet",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0740",
@@ -79,9 +87,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:data-frames",
+        "area:regression",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:large"
+      ]
     },
     {
       "id": "D0741",
@@ -117,9 +135,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:degenerate",
+        "topic:output"
+      ]
     },
     {
       "id": "D0742",
@@ -155,9 +181,21 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0743",
@@ -183,8 +221,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-fails",
-      "classSource": "keyword",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -193,9 +231,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:output"
+      ]
     },
     {
       "id": "D0744",
@@ -235,9 +282,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:cancellation",
+        "topic:missing",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0745",
@@ -276,9 +332,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:random-numbers",
+        "area:regression",
+        "pkg:base-r",
+        "topic:random",
+        "topic:ties"
+      ]
     }
   ]
 }

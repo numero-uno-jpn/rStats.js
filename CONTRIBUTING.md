@@ -103,7 +103,9 @@ Follow them in new code and in fixes.
    distribution functions too), not ignored: a misspelt option would otherwise give a wrong result without a sign.
 2. **R's bits where R is right, the right value only where R is wrong.** A correct value comes before agreement with
    R, but a fix is limited to the range where R (or the package) is wrong. Every value that differs from R is
-   recorded with its reason in [docs/differences-from-r.md](docs/differences-from-r.md) and its Japanese translation.
+   recorded with its reason in [docs/differences-from-r.md](docs/differences-from-r.md) and its Japanese translation:
+   both are generated from the database in [differences/](differences/README.md) (add the entry there, in both
+   languages, with its class and tags, and run `node scripts/differences.mjs render`).
 3. **Fallbacks leave the ordinary range alone.** A different path is taken only where the original result is not
    finite, out of range or has lost its digits, so results in the ordinary range keep their bits.
 4. **Limits on memory and time.** One array holds at most 2^24 values, and a call should finish within about 10

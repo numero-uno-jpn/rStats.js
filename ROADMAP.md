@@ -100,7 +100,7 @@ has). Structural equation models (`lavaan`, including confirmatory factor analys
 size of a library of their own; for the same reason item response theory [mirt, ltm], latent class analysis [poLCA],
 multiple imputation [mice] and Gaussian mixture models [mclust]. Recycling distribution parameters as vectors
 (`rnorm(3, mean = c(0, 10, 100))`), since `map` does the same with R's results and random stream (see
-[docs/differences-from-r.md](docs/differences-from-r.md#general)). The other RNG kinds (Wichmann-Hill,
+[docs/differences-from-r.md](docs/differences-from-r.md#design-choice-random-numbers)). The other RNG kinds (Wichmann-Hill,
 Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP) and normal kinds (Kinderman-Ramberg, Ahrens-Dieter, Box-Muller): they
 serve only to reproduce old code.
 

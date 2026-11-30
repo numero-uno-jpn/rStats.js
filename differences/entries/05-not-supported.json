@@ -38,9 +38,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:random-numbers"
+      ]
     },
     {
       "id": "D0613",
@@ -74,9 +80,25 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:random-numbers"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      },
+      "tags": [
+        "area:random-numbers",
+        "pkg:base-r",
+        "topic:random"
+      ]
     },
     {
       "id": "D0614",
@@ -110,9 +132,23 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:hypothesis-tests"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      },
+      "tags": [
+        "area:hypothesis-tests"
+      ]
     },
     {
       "id": "D0615",
@@ -148,9 +184,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:linear-algebra"
+      ]
     },
     {
       "id": "D0616",
@@ -188,9 +230,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models"
+      ]
     },
     {
       "id": "D0617",
@@ -233,9 +281,25 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:data-frames",
+        "area:linear-algebra",
+        "area:linear-models-and-anova",
+        "area:mixed-models",
+        "area:model-selection",
+        "pkg:lme4",
+        "pkg:lmerTest",
+        "topic:intervals",
+        "topic:missing",
+        "topic:random",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0618",
@@ -275,9 +339,20 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:data-frames",
+        "area:linear-models-and-anova",
+        "area:mixed-models",
+        "topic:intervals",
+        "topic:missing",
+        "topic:random"
+      ]
     },
     {
       "id": "D0619",
@@ -314,9 +389,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:numDeriv",
+        "topic:interface"
+      ]
     },
     {
       "id": "D0620",
@@ -352,9 +435,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:deSolve"
+      ]
     },
     {
       "id": "D0621",
@@ -392,9 +482,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:ties"
+      ]
     },
     {
       "id": "D0622",
@@ -430,9 +527,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "topic:intervals",
+        "topic:random"
+      ]
     },
     {
       "id": "D0623",
@@ -462,8 +567,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -472,9 +577,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0624",
@@ -502,8 +616,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -512,9 +626,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0625",
@@ -542,8 +664,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -552,9 +674,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0626",
@@ -582,8 +713,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -592,9 +723,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:degenerate",
+        "topic:output",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0627",
@@ -622,8 +762,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -632,9 +772,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0628",
@@ -662,8 +809,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -672,9 +819,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0629",
@@ -700,8 +854,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -710,9 +864,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:large",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0630",
@@ -742,8 +904,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -752,9 +914,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
     },
     {
       "id": "D0631",
@@ -780,19 +949,27 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "survival before 3.8-12 kept a split point of a subject's rows as a time of the curve; its NEWS calls this an error, fixed in 3.8-12"
       },
       "reports": [],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D0632",
@@ -818,8 +995,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -828,9 +1005,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
     },
     {
       "id": "D0633",
@@ -856,8 +1040,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -866,9 +1050,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:intervals"
+      ]
     },
     {
       "id": "D0634",
@@ -894,8 +1086,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -904,9 +1096,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0635",
@@ -934,8 +1134,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -944,9 +1144,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0636",
@@ -974,8 +1183,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -984,9 +1193,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:cancellation",
+        "topic:p-values",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0637",
@@ -1014,8 +1232,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -1024,9 +1242,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0638",
@@ -1054,8 +1279,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -1064,9 +1289,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:scale"
+      ]
     }
   ]
 }

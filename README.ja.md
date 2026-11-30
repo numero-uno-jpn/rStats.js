@@ -178,7 +178,7 @@ Type I・II・III の分散分析表を返します (自由度はその最適点
 `glmer("y ~ x + (1 | g)", d, { family: "poisson" })`。`glmerSummary` は p 値つきの係数表、`glmerAnova` は分散分析表
 または glmer・lmer・glm の当てはめの尤度比検定による比較、`glmerPredict` と `lmerPredict` は予測 (新しいデータ、
 一部または全部を除いた変量効果、標準誤差つきも可) を返します。`lmer` と同じく推定値は厳密な最適点です。標準誤差と
-`nAGQ > 1` については[違い](docs/ja/differences-from-r.md#混合モデル)を見てください。
+`nAGQ > 1` については[違い](docs/ja/differences-from-r.md#design-choice-mixed-models)を見てください。
 
 `confintLmer` と `confintGlmer` は、当てはめたモデルの信頼区間を返します (既定はプロファイル尤度法、
 `method: "Wald"` で Wald 法)。`simulateLmer` と `simulateGlmer` は、当てはめたモデルから応答データを生成します。
@@ -280,7 +280,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
   R の `options(warn = 2)` の代わりになり、`setWarningHandler(null)` で止まります。
 - 結果が定義されない入力はエラーにします。R が NaN や意味のない値を返す場合も同じです (たとえば不一致の
   組がない表の `mcnemarTest`、NaN を含む行列の `lu`)。分布の関数 (d/p/q/r) は、R と同じく不正な母数に NaN を返します。
-  [全般的な違い](docs/ja/differences-from-r.md#全般)を見てください。
+  [全般的な違い](docs/ja/differences-from-r.md#design-choice-general)を見てください。
 - 1 本の配列に 2^24 個を超える値を確保する計算や、10 秒ほどを超えて走る計算は、始める前に RangeError を
   投げます。正確な検定では `exact: false` を案内します。R はその多くを、時間がかかっても計算します。
   [上限](docs/ja/performance.md#上限)を見てください。

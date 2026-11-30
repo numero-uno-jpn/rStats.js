@@ -72,7 +72,7 @@ estimated log odds ratios, which is more exact when events are rare.
 ```
 
 R's glmer and nlminb stop near the maximum; rStats.js maximises to it, so its estimates agree with R's to about 1e−5
-(see [the differences from R](../differences-from-r.md#meta-analysis-continued-1270)).
+(see [the differences from R](../differences-from-r.md#design-choice-meta-analysis)).
 
 ## 4. Moderators and estimated marginal means
 

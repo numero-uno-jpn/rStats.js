@@ -204,7 +204,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `dunnettx` is the exact Dunnett distribution (R's is an approximation, up to about 4 % apart); `mvt` is
   deterministic (R's is Monte Carlo); standard errors stay correct for responses, covariates and weights of 1e±300,
   where R's overflow or underflow; a slope aliased by a large common part of a covariate is NaN (R: 0). See
-  [docs/differences-from-r.md](docs/differences-from-r.md#estimated-marginal-means-1230).
+  [docs/differences-from-r.md](docs/differences-from-r.md#design-choice-estimated-marginal-means).
 
 ## 1.22.0 - 2026-11-29
 
@@ -283,7 +283,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   `seasonalComponent`, `trendcycle`, `remainder`; tseries' `adfTest`, `kpssTest`, `ppTest`, `poTest`, `jarqueBeraTest`,
   `runsTest`, `terasvirtaTest`, `whiteTest`. Fits and tests are exact from 1e-300 to 2^1000 times a series, short and
   degenerate series and missing values are handled as R handles them, and infinite values are errors
-  ([the differences](docs/differences-from-r.md#time-series-and-meta-analysis-1200)).
+  ([the differences](docs/differences-from-r.md#design-choice-time-series)).
 - **Meta-analysis** in `/tests` (after meta): `metagen`, `metabin`, `metacont`, `metainc`, `metacor`, `metamean`,
   `metarate`, `metaprop`, `metapropGlmm`, `metaSubgroup`, `metabias`, `metareg`, `metainf`, `metacum`, `baujat`,
   `trimfill`, `heterogeneityIntervals`, `genqInterval`, `pWeightedChisq`; **network meta-analysis** (after netmeta):
@@ -350,7 +350,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 ### Added
 
 - **Tobit regression**: `tobit` and `tobitSummary` (after `AER::tobit`): a formula entry point to `survreg` for a response censored at a left and/or right limit, with any survreg distribution; the Wald test of the regression and the null model's log-likelihood (McFadden's R², the likelihood-ratio test).
-- **Beta regression**: `betareg`, `betaregSummary`, `betaregConfint`, `betaregPredict` and `betaregResiduals` (after `betareg::betareg`): constant precision (`y ~ x`) or a precision model (`y ~ x | z`), mean links logit, probit, cloglog, cauchit, log and loglog, precision links identity, log and sqrt, maximum likelihood, bias-corrected and bias-reduced estimates (Kosmidis and Firth 2010), predictions of the means, precisions, variances, densities, distribution functions and quantiles, and the seven types of residuals ([the differences](docs/differences-from-r.md#tobit-beta-regression-and-log-linear-models-1170)).
+- **Beta regression**: `betareg`, `betaregSummary`, `betaregConfint`, `betaregPredict` and `betaregResiduals` (after `betareg::betareg`): constant precision (`y ~ x`) or a precision model (`y ~ x | z`), mean links logit, probit, cloglog, cauchit, log and loglog, precision links identity, log and sqrt, maximum likelihood, bias-corrected and bias-reduced estimates (Kosmidis and Firth 2010), predictions of the means, precisions, variances, densities, distribution functions and quantiles, and the seven types of residuals ([the differences](docs/differences-from-r.md#design-choice-regression)).
 - `survreg` takes the t distribution's degrees of freedom also as `parms` (R's name), besides `df`; so does `tobit`.
 - **Log-linear models**: `loglin` (after `stats::loglin`: iterative proportional fitting with R's iterations), `loglm` (after `MASS::loglm`: a formula on a table or on a data frame of frequencies), `loglmResiduals` and `loglmAnova`.
 
@@ -358,7 +358,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Added
 
-- **Causal mediation analysis**: `mediate` (after `mediation::mediate`) for `lm` and binomial (logit, probit) `glm` mediator and outcome models: the average causal mediation effects, direct effects, total effect and proportions mediated with their averages, by the quasi-Bayesian approximation or the nonparametric bootstrap (percentile and BCa intervals), with `treatValue` / `controlValue`, `covariates` and HC3 covariances. The same draws, estimates, intervals and p-values as R under the same seed ([the differences](docs/differences-from-r.md#mediation-and-moderation-1160)).
+- **Causal mediation analysis**: `mediate` (after `mediation::mediate`) for `lm` and binomial (logit, probit) `glm` mediator and outcome models: the average causal mediation effects, direct effects, total effect and proportions mediated with their averages, by the quasi-Bayesian approximation or the nonparametric bootstrap (percentile and BCa intervals), with `treatValue` / `controlValue`, `covariates` and HC3 covariances. The same draws, estimates, intervals and p-values as R under the same seed ([the differences](docs/differences-from-r.md#design-choice-causal-inference)).
 - **Moderation**: `simSlopes` and `johnsonNeyman` (after `interactions::sim_slopes` and `johnson_neyman`): simple slopes at the moderator's mean ± SD or given values, with HC3, and the Johnson-Neyman interval.
 - **ReactiveStat's procedures**: `sobelTest`, `mediationMonteCarlo` (the Monte Carlo method on the coefficients) and `moderatedMediation` (effects at a low and a high moderator value and the index of moderated mediation).
 - **`mvrnorm`** (after `MASS::mvrnorm`) in the random numbers: R's values in 1 and 2 dimensions, R's distribution in more.
@@ -371,14 +371,14 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Added
 
-- **Stepwise model selection** for `lm` and `glm` fits: `step` and `stepAIC` (after `stats::step` and `MASS::stepAIC`: backward, forward and both directions with a lower and an upper scope, AIC or BIC through `k`, Mallows' Cp through `scale`; the selected fit, the path and every table examined), `drop1` and `add1` (with F and likelihood-ratio tests) and `extractAIC`. The search follows R, including its handling of missing values and its approximate AIC for Gamma glms ([the differences](docs/differences-from-r.md#stepwise-model-selection-1150)).
+- **Stepwise model selection** for `lm` and `glm` fits: `step` and `stepAIC` (after `stats::step` and `MASS::stepAIC`: backward, forward and both directions with a lower and an upper scope, AIC or BIC through `k`, Mallows' Cp through `scale`; the selected fit, the path and every table examined), `drop1` and `add1` (with F and likelihood-ratio tests) and `extractAIC`. The search follows R, including its handling of missing values and its approximate AIC for Gamma glms ([the differences](docs/differences-from-r.md#design-choice-model-selection)).
 - **`glm` with a formula and a data frame**: `glm(formula, data, { family, weights, offset, contrasts, levels })`, the formula language of `lm` (the binomial response also as `cbind(successes, failures)`); the result is the matrix form's with the formula's terms, and every glm method applies to it.
 
 ## 1.14.0 - 2026-11-24
 
 ### Added
 
-- **Multinomial logistic regression** in `/regression`: `multinom` (after `nnet::multinom`: baseline-category logits, case weights, decay), `multinomSummary` (Wald tests, odds ratios, McFadden's, Cox-Snell's and Nagelkerke's pseudo R²), `multinomConfint`, `multinomPredict` (probabilities and classes, R's tie-breaking), `multinomAnova` (likelihood-ratio tests of nested models) and `multinomVcov`. The coefficients are the exact maximum; R's BFGS stops about 1e-5 from it ([the differences](docs/differences-from-r.md#multinomial-logistic-regression-1140)).
+- **Multinomial logistic regression** in `/regression`: `multinom` (after `nnet::multinom`: baseline-category logits, case weights, decay), `multinomSummary` (Wald tests, odds ratios, McFadden's, Cox-Snell's and Nagelkerke's pseudo R²), `multinomConfint`, `multinomPredict` (probabilities and classes, R's tie-breaking), `multinomAnova` (likelihood-ratio tests of nested models) and `multinomVcov`. The coefficients are the exact maximum; R's BFGS stops about 1e-5 from it ([the differences](docs/differences-from-r.md#design-choice-regression)).
 
 ## 1.13.0 - 2026-11-24
 
@@ -398,7 +398,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - **Causal inference** in the separate `/causal` area: propensity score matching (`match`, after `Matching::Match` with `ties = FALSE` and `replace = FALSE`: ATT, ATE and ATC, 1:M, caliper), matching weights (`matchWeights`), covariate balance before and after (`balTab`, after `cobalt::bal.tab`) and tableone's standardized mean difference (`tableOneSmd`).
 - **Conditional logistic regression** (`clogit`, after `survival::clogit`): the exact conditional likelihood and the approximate (Breslow) one.
-- Ties among three or more matching candidates are broken by rStats.js's own rule; without ties, and with two tied candidates, the pairs and the random numbers are R's ([the differences](docs/differences-from-r.md#propensity-score-matching-and-conditional-logistic-regression-1120)).
+- Ties among three or more matching candidates are broken by rStats.js's own rule; without ties, and with two tied candidates, the pairs and the random numbers are R's ([the differences](docs/differences-from-r.md#design-choice-causal-inference)).
 
 ## 1.11.0 - 2026-11-24
 
@@ -431,7 +431,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   `dist/rstats.js`.
 - The deliberate differences from R (Welch's df without overflow, an error on a missing cell in Page's test,
   Grubbs' p for constant data and small p without cancellation, the signs of the LDA and canonical coefficients)
-  are documented in [the differences page](docs/differences-from-r.md#small-tests-tamhanes-t2-pages-test-and-grubbs-test).
+  are documented in [the differences page](docs/differences-from-r.md#design-choice-hypothesis-tests).
 - Checked against R 4.6.2 with PMCMRplus 1.9.12, outliers 0.15 and MASS 7.3.66, comparing every returned element,
   label and warning, and against independent computations (scales of 2^+-500, offsets of 1e8 and 1e12, subnormal
   tails, 100,000 rows, NaN and Infinity, degenerate designs). The bundle of everything except `/mixed`,
@@ -448,7 +448,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - **Inference scope:** rq summaries support `se: "rank"` and `"nid"`; GEE supports the sandwich `std.err: "san.se"`.
   rq's `iid`, `ker`, `boot` and rank `iid: false`, and GEE's `jack`, `j1s`, `fij` are not included in 1.8.0.
 - **Cross-validation:** `cvGlmnet` requires explicit fixed folds (`foldid`) and supports grouped and ungrouped summaries.
-  See [the documented differences from R](docs/differences-from-r.md#regression-rq-geeglm-and-glmnet).
+  See [the documented differences from R](docs/differences-from-r.md#design-choice-regression).
 - Checked against R 4.6.2 with quantreg 6.1, geepack 1.3.13 and glmnet 5.1, comparing every returned element with
   R's strict refits (R's defaults stop early: up to 2.3 away on the iris multinomial path), and against independent
   computations (closed forms for orthogonal designs, scale equivariance at 1e+-100, 100,000 rows, NaN and Infinity,
@@ -464,7 +464,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   (`rlm`, `rlmSummary`, `rlmVcov`, `psiHuber`, `psiHampel`, `psiBisquare`); and nonlinear least squares
   (`nls`, `nlsSummary`, `nlsVcov`, `nlsPredict`, `nlsConfint`, `nlsAnova`), including ten self-starting
   models. The area is not part of the root entry point or `dist/rstats.js`.
-  See [the documented differences from R](docs/differences-from-r.md#regression-polr-rlm-and-nls).
+  See [the documented differences from R](docs/differences-from-r.md#design-choice-regression).
   Checked against R and MASS, the NIST StRD nonlinear regression problems (every problem R's `nls` solves, to at
   least 8.6 certified digits) and independent computations (exact profile limits, scale equivariance, extreme
   linear predictors, NaN and Infinity, rank deficiency). The bundle of everything except `/mixed` and
@@ -1554,7 +1554,7 @@ Documentation only; the code is the same as in 0.11.0.
   errors, for the data or new rows (with their offset).
 - `glmConfint`: profile likelihood confidence intervals (likelihood ratio or Rao score), with the
   exact limits where R's `confint` interpolates a spline (R is up to 4.5e-4 standard errors from
-  them); see [docs/differences-from-r.md](docs/differences-from-r.md#generalized-linear-models).
+  them); see [docs/differences-from-r.md](docs/differences-from-r.md#design-choice-generalized-linear-models).
 - `glmAnova` (`anova.glm`): the sequential analysis of deviance of one fit (each column of `x` a
   term) and the comparison of several fits, with the `"Chisq"`/`"LRT"`, `"Rao"`, `"F"` and `"Cp"`
   tests and R 4.4's default test.

@@ -1,0 +1,198 @@
+# The first full review of the differences database (Claude, 2026-11-30, the user's request: review every entry's class
+# and tag it carefully). One line per decision, applied by scripts/differences/apply-review.mjs; an entry without a line
+# keeps its class and the rules' tags, and is marked reviewed too (read and accepted).
+#   =class          the class (taxonomy.json's rules)
+#   !verdict basis  the verdict on R, with its basis
+#   +tag / -tag     tag edits (kept when the rules are re-run)
+# Classes by content, not by section: R's NaN/Inf/NA/error where a value exists -> r-fails; a wrong formula or a
+# grossly wrong value from a flawed method -> r-bug; lost digits (rounding, tolerances, approximations) -> r-inaccurate.
+D0001 +area:distributions -area:general
+D0023 =r-fails
+D0026 =r-fails
+D0034 =r-fails
+D0035 =r-fails
+D0036 =r-fails
+D0043 +area:distributions -area:general
+D0045 =r-fails
+D0047 =r-fails
+D0053 -area:special-functions
+D0058 +topic:cancellation
+D0059 =r-fails +area:descriptive-statistics -area:hypothesis-tests
+D0060 =r-fails +area:descriptive-statistics -area:hypothesis-tests
+D0068 =r-bug !suspected the interval is [est/1.1, 1.1 est] for large tables whatever the data: the search starts from a fixed factor
+D0071 =r-bug !suspected the rejection region is completed by a convexity the two-sided statistic does not have (tables with Fisher p 1 inside)
+D0078 =r-bug !suspected R 4.6's conditional interval uses a strict tail, so an end is one Walsh average off and never -Inf
+D0079 =r-bug !suspected an end at the first or last difference is reported with tail 0, which overstates the level
+D0080 =r-fails
+D0081 =r-bug !suspected the continuity correction squares a negative corrected difference, so it increases the statistic
+D0082 =r-fails
+D0085 =r-fails
+D0086 =r-bug !suspected tied p-values get different adjusted values that depend on the order of the comparisons
+D0087 =r-bug !undecided glm.fit accepts a step that raises the deviance and reports convergence at coefficients of 1e15 (a limitation of its step control or a bug)
+D0091 =r-fails +area:generalized-linear-models -area:hypothesis-tests
+D0092 =r-fails +area:generalized-linear-models -area:hypothesis-tests
+D0093 =r-fails +area:generalized-linear-models -area:hypothesis-tests
+D0094 =r-fails +area:generalized-linear-models -area:hypothesis-tests
+D0095 =r-fails +area:generalized-linear-models -area:hypothesis-tests
+D0096 =r-fails +area:generalized-linear-models -area:hypothesis-tests
+D0097 +area:generalized-linear-models -area:hypothesis-tests
+D0098 +area:generalized-linear-models -area:linear-models-and-anova
+D0099 +area:generalized-linear-models -area:hypothesis-tests
+D0100 +area:generalized-linear-models -area:hypothesis-tests
+D0101 =r-bug !suspected the gaussian family's aic takes log(0) of the zero weights and counts those rows in n, so the AIC is Inf
+D0102 =r-bug !undecided the deviance residuals are 0 for every row without residual df, also for a fit that has not converged
+D0104 +topic:degenerate
+D0106 =r-bug !suspected cgmin overwrites the start's value before fitting the parabola, so the line search always takes the midpoint
+D0115 =note
+D0120 +area:multiple-comparisons -area:distributions
+D0124 +area:linear-models-and-anova -area:hypothesis-tests
+D0125 +area:effect-sizes-and-power -area:numerical-methods -topic:intervals
+D0126 +area:effect-sizes-and-power -area:numerical-methods
+D0128 +area:multiple-comparisons -area:distributions
+D0129 +area:agreement-reliability-and-factor-analysis -area:hypothesis-tests
+D0132 -area:distributions -area:numerical-methods
+D0134 =r-bug !suspected a value whose pnorm rounds to 1 falls in class k + 1, which tabulate drops, so the counts sum to less than n +area:hypothesis-tests -area:descriptive-statistics -area:distributions
+D0135 =r-bug !suspected fa passes L-BFGS-B the gradient of another objective (with the diagonal), so a Heywood fit stops above the minimum
+D0136 =r-bug !suspected smc's clamp gives an item predicted exactly by the others an SMC of 0 instead of 1, so G6 is wrong (issue #468) +area:agreement-reliability-and-factor-analysis -area:hypothesis-tests
+D0150 -area:distributions -topic:interface
+D0151 -area:distributions
+D0153 =r-inaccurate
+D0154 =r-inaccurate
+D0155 =r-inaccurate
+D0159 =r-inaccurate
+D0160 =r-inaccurate -topic:interface
+D0164 +area:hypothesis-tests -area:general
+D0165 +area:hypothesis-tests -area:general
+D0166 +area:hypothesis-tests -area:general
+D0169 +area:hypothesis-tests -area:general
+D0171 +area:hypothesis-tests -area:general
+D0172 -topic:large
+D0174 +area:generalized-linear-models -area:linear-models-and-anova
+D0182 +area:mixed-models -area:general
+D0183 -topic:weights
+D0184 -topic:weights
+D0185 -topic:weights
+D0186 -topic:large
+D0190 =design-choice
+D0191 =design-choice
+D0192 =r-bug !suspected qbinom's search stops at 37 for a log p of -1e10, where F(0) already exceeds p
+D0199 =r-inaccurate
+D0205 =r-inaccurate
+D0208 -topic:validation
+D0220 =r-bug !suspected qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 617
+D0221 +area:hypothesis-tests -area:general
+D0222 -area:distributions
+D0225 +area:mixed-models -area:linear-algebra -topic:missing
+D0231 =r-bug !suspected besselY(1e6, -2.75) is -4.1e-4 where the value is -2.8e-5 (not a rounding loss)
+D0242 =r-bug !suspected the exact branch with ties skips the interval and then refers to the undefined object 'cint'
+D0244 =r-bug !suspected after the warning, the code refers to an undefined object instead of returning NA
+D0247 -area:numerical-methods
+D0258 -topic:interface
+D0260 =r-bug !suspected isSymmetric compares absolutely for small matrices, so a nonsymmetric matrix of 1e-60 is treated as symmetric
+D0261 =r-bug !suspected the keys are pasted with "\r", so keys containing "\r", or NA against "NA", match although they differ
+D0262 =r-bug !suspected the two-sided p-value can exceed 1 +area:hypothesis-tests -area:general
+D0263 =r-bug !suspected the exact p-value is negative (-1.727) on R 4.6 +area:hypothesis-tests -area:general
+D0264 +area:distributions -area:special-functions
+D0266 +area:hypothesis-tests
+D0273 +area:linear-models-and-anova -area:general
+D0274 -topic:interface -topic:large -topic:tail -topic:r-version
+D0280 =r-bug !suspected a block with a missing value is dropped but still counted in b, so F and its df are wrong
+D0285 -topic:r-version
+D0286 =r-bug !suspected order = 0 silently returns the identity matrix instead of the exponential
+D0289 =r-bug !undecided a LAPACK QR always reports full rank, so qr.solve returns a solution of a singular system without a word
+D0291 =design-choice -area:mixed-models -topic:weights
+D0292 =design-choice
+D0299 -topic:exact
+D0300 -topic:exact
+D0312 -topic:r-version
+D0313 -topic:r-version -topic:tail
+D0341 +area:effect-sizes-and-power -area:general
+D0343 +area:effect-sizes-and-power -area:general
+D0346 =r-bug !suspected with one tested dimension W = 1 and p = 1 whatever the data +area:hypothesis-tests -area:general
+D0359 =r-bug !suspected the point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 instead of 0
+D0374 =r-bug !suspected integrate over (0, -Inf) and other reversed infinite ranges returns the integral over the forward range (wrong sign)
+D0385 =design-choice +area:mixed-models -area:linear-models-and-anova
+D0390 +area:generalized-linear-models -area:linear-models-and-anova
+D0391 +area:generalized-linear-models -area:general
+D0392 +area:generalized-linear-models -area:general
+D0396 +area:general -area:linear-algebra
+D0399 +area:general -area:descriptive-statistics
+D0415 +area:distributions -area:general
+D0427 -topic:validation
+D0451 +area:formulas -area:descriptive-statistics -area:linear-algebra -topic:random
+D0471 +area:generalized-linear-models -area:hypothesis-tests
+D0517 =note
+D0571 -area:descriptive-statistics
+D0575 +area:distributions -area:general
+D0576 +area:distributions -area:general
+D0623 =design-choice
+D0624 =design-choice
+D0625 =design-choice
+D0626 =design-choice
+D0627 =design-choice
+D0628 =design-choice
+D0629 =design-choice
+D0630 =design-choice
+D0632 =design-choice
+D0633 =design-choice
+D0634 =design-choice
+D0635 =design-choice
+D0636 =design-choice
+D0637 =design-choice
+D0638 =design-choice
+D0631 =r-bug !confirmed survival before 3.8-12 kept a split point of a subject's rows as a time of the curve; its NEWS calls this an error, fixed in 3.8-12
+D0613 +area:random-numbers -area:general
+D0614 +area:hypothesis-tests -area:general
+D0639 -area:generalized-linear-models -area:linear-models-and-anova
+D0658 =r-bug !suspected epiR's equivalence power can be negative
+D0660 =r-bug !suspected epiR stops with an internal error (object 'n.treat' not found)
+D0661 =r-bug !suspected epiR's superiority power with unequal allocation follows no formula for the design
+D0662 =r-bug !suspected epiR stops with internal errors (object 'rval' not found) at power 0 or 1
+D0663 =r-bug !undecided exact2x2's value at errbound = 0 is not the exact power
+D0666 +area:meta-analysis -area:numerical-methods
+D0668 +area:meta-analysis -area:numerical-methods
+D0670 =r-inaccurate
+D0673 =r-fails
+D0700 +area:multivariate-analysis -area:time-series
+D0701 +area:multivariate-analysis -area:time-series
+D0702 +area:multivariate-analysis -area:time-series
+D0703 +area:multivariate-analysis -area:time-series
+D0704 +area:multivariate-analysis -area:time-series
+D0707 +area:multivariate-analysis -area:time-series
+D0710 +area:multivariate-analysis -area:time-series
+D0721 +area:causal-inference -area:linear-models-and-anova
+D0723 +area:causal-inference -area:generalized-linear-models
+D0725 +area:causal-inference -area:generalized-linear-models
+D0732 =unsupported
+D0743 =design-choice
+D0750 =matched
+D0751 +area:model-selection -area:linear-algebra -area:mixed-models
+D0752 =design-choice -area:generalized-linear-models -area:linear-models-and-anova
+D0753 +area:causal-inference -area:random-numbers
+D0754 +area:causal-inference -area:linear-models-and-anova
+D0760 -area:linear-models-and-anova -area:random-numbers
+D0761 -area:distributions -area:survival-analysis
+D0764 +area:regression -area:survival-analysis
+D0771 =design-choice
+D0779 +area:descriptive-statistics -area:distributions
+D0785 +area:regression -area:descriptive-statistics
+D0786 =r-inaccurate
+D0788 -area:linear-models-and-anova
+D0789 +area:survival-analysis -area:linear-models-and-anova -area:random-numbers
+D0811 =design-choice
+D0813 =matched
+D0816 -area:time-series
+D0817 +area:plot-data -area:descriptive-statistics
+D0822 +area:plot-data -area:descriptive-statistics
+D0825 +area:plot-data -area:descriptive-statistics
+D0829 =r-inaccurate
+D0830 +area:formulas -area:descriptive-statistics
+D0831 +area:formulas -area:descriptive-statistics
+D0834 -area:data-frames
+D0837 +area:estimated-marginal-means -area:distributions
+D0886 +area:multiple-comparisons -area:general
+D0887 +area:multiple-comparisons -area:general
+D0888 +area:multiple-comparisons -area:random-numbers
+D0889 =design-choice +area:multiple-comparisons -area:general
+D0890 +area:hypothesis-tests -area:descriptive-statistics
+D0891 +area:multiple-comparisons -area:general

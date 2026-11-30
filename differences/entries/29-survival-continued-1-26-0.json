@@ -36,9 +36,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:coxme",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0865",
@@ -72,9 +80,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0866",
@@ -115,7 +132,14 @@
         "date": "2026-11-30",
         "note": ""
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:coxme",
+        "topic:exact",
+        "topic:p-values",
+        "topic:random"
+      ]
     },
     {
       "id": "D0867",
@@ -149,9 +173,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:coxme"
+      ]
     },
     {
       "id": "D0868",
@@ -185,9 +216,20 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:coxme",
+        "topic:degenerate",
+        "topic:output",
+        "topic:validation",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0869",
@@ -221,9 +263,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0870",
@@ -257,9 +307,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0871",
@@ -295,9 +353,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:missing"
+      ]
     },
     {
       "id": "D0872",
@@ -331,9 +397,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:emmeans",
+        "topic:output",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0873",
@@ -367,9 +443,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:coxme",
+        "topic:overflow",
+        "topic:scale"
+      ]
     }
   ]
 }

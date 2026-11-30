@@ -72,7 +72,7 @@ rmaPeto(t).beta;    // Peto のオッズ比は exp で 0.62223 (0.57457〜0.6738
 ```
 
 R の glmer と nlminb は最大点の近くで止まります。rStats.js は最大点まで求めるので、推定値は R とおよそ 1e−5 まで一致します
-([R との違い](../differences-from-r.md#メタ分析の続き-1270)を参照)。
+([R との違い](../differences-from-r.md#design-choice-meta-analysis)を参照)。
 
 ## 4. moderators と推定周辺平均
 

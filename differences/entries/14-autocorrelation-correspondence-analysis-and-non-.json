@@ -38,9 +38,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:dates-calendar",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0695",
@@ -78,9 +86,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series"
+      ]
     },
     {
       "id": "D0696",
@@ -116,9 +130,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:missing"
+      ]
     },
     {
       "id": "D0697",
@@ -154,9 +176,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:r-version",
+        "topic:random"
+      ]
     },
     {
       "id": "D0698",
@@ -192,9 +222,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series"
+      ]
     },
     {
       "id": "D0699",
@@ -232,9 +268,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r"
+      ]
     },
     {
       "id": "D0700",
@@ -270,9 +313,24 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0701",
@@ -308,9 +366,24 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0702",
@@ -346,9 +419,23 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis"
+      ]
     },
     {
       "id": "D0703",
@@ -384,9 +471,25 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis",
+        "topic:interface",
+        "topic:missing"
+      ]
     },
     {
       "id": "D0704",
@@ -422,9 +525,25 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0705",
@@ -462,9 +581,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis"
+      ]
     },
     {
       "id": "D0706",
@@ -502,9 +627,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:ties"
+      ]
     },
     {
       "id": "D0707",
@@ -540,9 +673,23 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis"
+      ]
     },
     {
       "id": "D0708",
@@ -580,9 +727,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:MASS",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0709",
@@ -620,9 +775,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:ties"
+      ]
     },
     {
       "id": "D0710",
@@ -658,9 +823,23 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:multivariate-analysis"
+        ],
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:multivariate-analysis"
+      ]
     }
   ]
 }

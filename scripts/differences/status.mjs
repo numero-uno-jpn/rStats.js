@@ -2,6 +2,7 @@
 // `node scripts/differences.mjs render`). Written for rStats.js.
 
 import { CLASSES, REPORT_STATUSES, VERDICTS, dueItems } from "./db.mjs";
+import { tagContext } from "./tags.mjs";
 
 const L = {
   en: {
@@ -12,13 +13,19 @@ const L = {
     byVerdict: "## Bugs in R: the verdicts",
     review: "## Review",
     reviewLine: (r, u) => `${r} reviewed, ${u} not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).`,
-    bySection: "## By section",
+    byArea: "## By area",
+    areaNote: "Every entry has one or more `area:` tags: the API category of the functions it names (see [README.md](README.md#tags)).",
+    byPkg: "## By R package",
+    pkgNote: "The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base and stats).",
+    byTopic: "## By topic",
+    topicNote: "The `topic:` tags: properties across areas, from fixed patterns on the text and edited by hand where they miss.",
+    bySection: "## By original section (of the documents before the tables)",
     byVersion: "## By version",
     reports: "## Reports to R and package authors",
     bugs: "## Entries with a suspected or confirmed bug in R",
     due: "## Needs attention",
     none: "Nothing.",
-    h: { cls: "Class", n: "Entries", desc: "Meaning", verdict: "Verdict", section: "Section", version: "Version", id: "Id", pkg: "Package", t: "Title", st: "Status", sent: "Sent", checked: "Last checked", ent: "Entries", text: "Text", rep: "Reports" },
+    h: { area: "Area", topic: "Topic", cls: "Class", n: "Entries", desc: "Meaning", verdict: "Verdict", section: "Section", version: "Version", id: "Id", pkg: "Package", t: "Title", st: "Status", sent: "Sent", checked: "Last checked", ent: "Entries", text: "Text", rep: "Reports" },
     classNames: Object.fromEntries(Object.keys(CLASSES).map((k) => [k, k])),
   },
   ja: {
@@ -29,13 +36,19 @@ const L = {
     byVerdict: "## R の誤りの判定",
     review: "## 確認",
     reviewLine: (r, u) => `確認済み ${r} 件、未確認 ${u} 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。`,
-    bySection: "## 節ごと",
+    byArea: "## 分野ごと",
+    areaNote: "どの項目にも `area:` のタグが 1 つ以上あります。名前の出る関数の API のカテゴリです ([README.ja.md](README.ja.md#タグ))。",
+    byPkg: "## R のパッケージごと",
+    pkgNote: "`pkg:` のタグ: 比べているパッケージ (`base-r` は R 本体の base と stats)。",
+    byTopic: "## 性質ごと",
+    topicNote: "`topic:` のタグ: 分野を横断する性質。本文への決まったパターンで付け、漏れや誤りは手で直します。",
+    bySection: "## 元の節ごと (表に組み直す前の文書の節)",
     byVersion: "## 版ごと",
     reports: "## R やパッケージの作者への報告",
     bugs: "## R の誤りが疑われる・確かめられた項目",
     due: "## 対応が必要なもの",
     none: "なし。",
-    h: { cls: "分類", n: "件数", desc: "意味", verdict: "判定", section: "節", version: "版", id: "番号", pkg: "パッケージ", t: "表題", st: "状態", sent: "送付", checked: "最後の確認", ent: "項目", text: "本文", rep: "報告" },
+    h: { area: "分野", topic: "性質", cls: "分類", n: "件数", desc: "意味", verdict: "判定", section: "節", version: "版", id: "番号", pkg: "パッケージ", t: "表題", st: "状態", sent: "送付", checked: "最後の確認", ent: "項目", text: "本文", rep: "報告" },
   },
 };
 
@@ -88,6 +101,26 @@ export function renderStatus(db) {
       return [ja ? f.section.ja : f.section.en, String(es.length), ...classes.map((c) => String(es.filter((e) => e.classification === c).length || ""))];
     });
     lines.push(table([t.h.section, t.h.n, ...classes.map((c) => `\`${c}\``)], secRows), "");
+    // tags
+    const tx = tagContext().taxonomy;
+    const has = (e, tag) => (e.tags ?? []).includes(tag);
+    const byTag = (tag) => entries.filter((e) => has(e, tag));
+    lines.push(t.byArea, "", t.areaNote, "");
+    lines.push(table([t.h.area, t.h.n, ...classes.map((c) => `\`${c}\``)], Object.keys(tx.areas).filter((a) => byTag(`area:${a}`).length).map((a) => {
+      const es = byTag(`area:${a}`);
+      return [`${tx.areas[a][ja ? 1 : 0]} (\`${a}\`)`, String(es.length), ...classes.map((c) => String(es.filter((e) => e.classification === c).length || ""))];
+    })), "");
+    const pkgs = [...new Set(entries.flatMap((e) => (e.tags ?? []).filter((x) => x.startsWith("pkg:"))))].sort((a, b) => byTag(b).length - byTag(a).length || a.localeCompare(b));
+    lines.push(t.byPkg, "", t.pkgNote, "");
+    lines.push(table([t.h.pkg, t.h.n, ...classes.map((c) => `\`${c}\``)], pkgs.map((p) => {
+      const es = byTag(p);
+      return [`\`${p.slice(4)}\``, String(es.length), ...classes.map((c) => String(es.filter((e) => e.classification === c).length || ""))];
+    })), "");
+    lines.push(t.byTopic, "", t.topicNote, "");
+    lines.push(table([t.h.topic, t.h.n, t.h.desc, ...classes.map((c) => `\`${c}\``)], Object.keys(tx.topics).map((k) => {
+      const es = byTag(`topic:${k}`);
+      return [`\`${k}\``, String(es.length), tx.topics[k][lang], ...classes.map((c) => String(es.filter((e) => e.classification === c).length || ""))];
+    })), "");
     // versions
     const versions = [...new Set(entries.map((e) => e.version).filter(Boolean))].sort((a, b) => a.split(".").map(Number).reduce((s, x, i) => s || x - b.split(".").map(Number)[i], 0));
     lines.push(t.byVersion, "", table([t.h.version, t.h.n, ...classes.map((c) => `\`${c}\``)], versions.map((v) => {
@@ -102,7 +135,7 @@ export function renderStatus(db) {
     // bugs
     const bugs = entries.filter((e) => ["suspected", "confirmed", "undecided"].includes(e.bug.verdict));
     lines.push(t.bugs, "");
-    lines.push(bugs.length === 0 ? t.none : table([t.h.id, t.h.verdict, t.h.rep, t.h.text], bugs.map((e) => [e.id, ja ? VERDICT_JA[e.bug.verdict] : e.bug.verdict, e.reports.join(", "), first(ja ? e.text.ja : e.text.en)])), "");
+    lines.push(bugs.length === 0 ? t.none : table([t.h.id, t.h.verdict, t.h.pkg, t.h.rep, t.h.text], bugs.map((e) => [e.id, ja ? VERDICT_JA[e.bug.verdict] : e.bug.verdict, (e.tags ?? []).filter((x) => x.startsWith("pkg:")).map((x) => x.slice(4)).join(", "), e.reports.join(", "), first(ja ? e.text.ja : e.text.en)])), "");
     // due (dates are not printed: the page changes only when the database does)
     lines.push(t.due, "");
     const due = dueItems(db, 0).map((s) => s.replace(/, last checked [^:]*:/, ":"));

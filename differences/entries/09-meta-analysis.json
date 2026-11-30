@@ -38,9 +38,24 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:meta-analysis"
+        ],
+        "remove": [
+          "area:numerical-methods"
+        ]
+      },
+      "tags": [
+        "area:meta-analysis",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0667",
@@ -76,9 +91,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:convergence",
+        "topic:output",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0668",
@@ -114,9 +139,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:meta-analysis"
+        ],
+        "remove": [
+          "area:numerical-methods"
+        ]
+      },
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:convergence",
+        "topic:intervals"
+      ]
     },
     {
       "id": "D0669",
@@ -152,9 +194,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:base-r",
+        "topic:exact"
+      ]
     },
     {
       "id": "D0670",
@@ -180,8 +230,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
-      "classSource": "default",
+      "classification": "r-inaccurate",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -190,9 +240,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "topic:cancellation",
+        "topic:large"
+      ]
     }
   ]
 }

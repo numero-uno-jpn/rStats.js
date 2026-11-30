@@ -4,6 +4,7 @@
 //   node scripts/differences.mjs render                write docs/differences-from-r.md (en, ja), differences/STATUS*.md, docs/differences/index.html
 //   node scripts/differences.mjs stats                 counts by class, verdict, review and version
 //   node scripts/differences.mjs list [filters]        --class X --verdict X --review X --version X --fn name --report R001
+//                                                      --tag area:x (repeat --tag, comma-separate: all must match)
 //                                                      --text regex --section regex --json
 //   node scripts/differences.mjs show D0123 | R001
 //   node scripts/differences.mjs set D0123 key=value ...   e.g. classification=r-bug bug.verdict=confirmed
@@ -13,15 +14,19 @@
 //   node scripts/differences.mjs report set R001 key=value ...
 //   node scripts/differences.mjs link D0123 R001       (unlink to remove)
 //   node scripts/differences.mjs due [--days 30]       reports and entries that need attention
-//   node scripts/differences.mjs import --force        (re)build the database from the two documents (the first import)
+//   node scripts/differences.mjs tag D0123 +topic:ties -area:general   hand edits of the tags (kept when the rules run again)
+//   node scripts/differences.mjs tags [--ns area|pkg|topic]   the tags in use with their counts
+//   node scripts/differences.mjs review-apply differences/review/<file>.txt --by claude|user --date YYYY-MM-DD
+//                                                      apply a review file (one line per decision) and mark every entry read
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
-  DB_DIR, DOC_EN, DOC_JA, STATUS_EN, STATUS_JA, VIEWER, check, classify, defaultVerdict, dueItems, linksIn, loadDb, namesIn,
+  CLASSES, VERDICTS, DB_DIR, DOC_EN, DOC_JA, STATUS_EN, STATUS_JA, VIEWER, check, classify, defaultVerdict, dueItems, linksIn, loadDb, namesIn,
   renderDocuments, saveDb, versionIn, writeDocument, writeEntriesFile, writeReports,
 } from "./differences/db.mjs";
 import { renderStatus } from "./differences/status.mjs";
+import { editTags, syncTags, tagContext } from "./differences/tags.mjs";
 import { renderViewer } from "./differences/viewer.mjs";
 
 const [cmd, ...args] = process.argv.slice(2);
@@ -69,6 +74,8 @@ function fail(msg) {
 }
 
 function writeGenerated(db) {
+  syncTags(db);
+  saveDb(db);
   const docs = renderDocuments(db);
   writeFileSync(DOC_EN, docs.en);
   writeFileSync(DOC_JA, docs.ja);
@@ -87,6 +94,7 @@ function filterEntries(db, opts) {
   if (opts.version) list = list.filter((e) => e.version === opts.version);
   if (opts.fn) list = list.filter((e) => e.functions.includes(opts.fn) || e.rFunctions.includes(opts.fn));
   if (opts.report) list = list.filter((e) => e.reports.includes(opts.report));
+  if (opts.tag) for (const t of String(opts.tag).split(",")) list = list.filter((e) => (e.tags ?? []).includes(t));
   if (opts.text) {
     const re = new RegExp(opts.text, "i");
     list = list.filter((e) => re.test(e.text.en) || re.test(e.text.ja));
@@ -117,6 +125,7 @@ switch (cmd) {
   }
   case "render": {
     const db = loadDb();
+    syncTags(db);
     const problems = check(db, { generated: false });
     if (problems.length) fail(problems.join("\n"));
     writeGenerated(db);
@@ -263,18 +272,85 @@ switch (cmd) {
     for (const line of dueItems(db, days)) console.log(line);
     break;
   }
-  case "import": {
-    const { opts } = parseArgs(args);
-    if (existsSync(join(DB_DIR, "document.json")) && !opts.force) fail("the database exists: import replaces it (use --force)");
-    const { importDocuments } = await import("./differences/import.mjs");
-    const { document, files, warnings } = importDocuments();
-    writeDocument(document);
-    for (const f of files) writeEntriesFile(f.name, { section: f.section, entries: f.entries });
-    if (!existsSync(join(DB_DIR, "reports.json"))) writeReports([]);
-    for (const w of warnings) console.warn(`warning: ${w}`);
-    console.log(`imported ${files.reduce((s, f) => s + f.entries.length, 0)} entries in ${files.length} files`);
+  case "tag": {
+    const db = loadDb();
+    const e = db.entries.get(args[0]);
+    if (!e) fail(`no entry ${args[0]}`);
+    try {
+      editTags(e, args.slice(1));
+    } catch (err) {
+      fail(err.message);
+    }
+    writeGenerated(db);
+    console.log(`${e.id}: ${e.tags.join(" ")}`);
     break;
   }
+  case "tags": {
+    const { opts } = parseArgs(args);
+    const db = loadDb();
+    const m = {};
+    for (const e of db.entries.values()) for (const t of e.tags ?? []) if (!opts.ns || t.startsWith(`${opts.ns}:`)) m[t] = (m[t] ?? 0) + 1;
+    for (const [t, n] of Object.entries(m).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) console.log(`${String(n).padStart(4)}  ${t}`);
+    break;
+  }
+  case "review-apply": {
+    const { pos, opts } = parseArgs(args);
+    if (!pos[0] || !opts.by || !opts.date) fail("review-apply <file> --by claude|user --date YYYY-MM-DD");
+    const db = loadDb();
+    const lines = readFileSync(pos[0], "utf8").split("\n").filter((l) => /^D\d{4}\b/.test(l));
+    const decided = new Map();
+    for (const line of lines) {
+      const id = line.slice(0, 5);
+      const e = db.entries.get(id);
+      if (!e) fail(`${pos[0]}: no entry ${id}`);
+      if (decided.has(id)) fail(`${pos[0]}: ${id} appears twice`);
+      decided.set(id, line);
+      let rest = line.slice(5).trim();
+      // the verdict with its basis runs to the first tag edit (or the end)
+      const tagStart = rest.search(/(^|\s)[+-](area|pkg|topic):/);
+      const tagPart = tagStart < 0 ? "" : rest.slice(tagStart).trim();
+      rest = (tagStart < 0 ? rest : rest.slice(0, tagStart)).trim();
+      const cls = rest.match(/^=(\S+)/);
+      if (cls) {
+        if (!(cls[1] in CLASSES)) fail(`${id}: unknown class ${cls[1]}`);
+        e.classification = cls[1];
+        e.classSource = "manual";
+        rest = rest.slice(cls[0].length).trim();
+      }
+      const v = rest.match(/^!(\S+)\s*(.*)$/);
+      if (v) {
+        if (!(v[1] in VERDICTS)) fail(`${id}: unknown verdict ${v[1]}`);
+        // a basis written before (with a report, say) is kept
+        e.bug = { verdict: v[1], basis: e.bug.basis || v[2].trim() };
+        rest = "";
+      }
+      if (rest) fail(`${id}: cannot read "${rest}"`);
+      if (e.classification === "r-bug" && e.bug.verdict === "n/a") fail(`${id}: an r-bug entry needs a verdict (!suspected basis ...)`);
+      if (tagPart) {
+        try {
+          editTags(e, tagPart.split(/\s+/));
+        } catch (err) {
+          fail(`${id}: ${err.message}`);
+        }
+      }
+    }
+    // every entry was read: those reviewed before keep their record
+    for (const e of db.entries.values()) {
+      if (e.review.status === "reviewed") continue;
+      e.review = { status: "reviewed", by: opts.by, date: opts.date, file: pos[0] };
+    }
+    syncTags(db);
+    const problems = check(db, { generated: false });
+    if (problems.length) fail(problems.join("\n"));
+    writeGenerated(db);
+    console.log(`applied ${decided.size} decisions; every entry marked reviewed by ${opts.by} (${opts.date})`);
+    break;
+  }
+  case "import":
+    // the documents are tables generated from the database since 2026-11-30; the import that built the database from
+    // the old documents (scripts/differences/import.mjs) is in the git history (commit 27bc61e9)
+    fail("import is retired: the database is the source and the documents are its tables (see differences/README.md)");
+    break;
   default:
     console.log(readFileSync(new URL(import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("//")).join("\n"));
 }

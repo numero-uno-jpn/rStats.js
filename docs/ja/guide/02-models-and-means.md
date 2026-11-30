@@ -179,4 +179,4 @@ jointTests(fit5).data["model term"];                          // ["route", "rout
 - `adjust: "mvt"` の同等性の検定で、rStats.js は検定統計量の相関を、R は推定値の相関を使います (推定値の符号が違うときに
   違い、R の値は p が小さくなりすぎることがあります)。正しくない `exclude`/`include` の値はエラーです (R は無視します)。
 
-全体は [R との違い](../differences-from-r.md#推定周辺平均-1230) と [その続き](../differences-from-r.md#推定周辺平均の続き-1240) を見てください。
+全体は [R との違い](../differences-from-r.md#design-choice-estimated-marginal-means) を見てください。

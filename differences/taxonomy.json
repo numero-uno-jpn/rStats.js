@@ -1,0 +1,267 @@
+{
+  "classes": {
+    "r-bug": {
+      "en": "R (or the package) computes a wrong result or a wrong formula; rStats.js does the right thing and does not imitate it",
+      "ja": "R (またはパッケージ) の結果や式が誤っている。rStats.js は正しく計算し、真似ない",
+      "rule": "the entry says R's value or method is wrong (not merely imprecise), whether or not R also stops"
+    },
+    "r-fails": {
+      "en": "R stops, returns NA/NaN/Inf, a value outside the range, hangs or runs out of memory where a value exists; rStats.js returns it",
+      "ja": "値があるのに R が止まる・NA/NaN/Inf や範囲外の値を返す・止まらない・メモリが尽きる。rStats.js は値を返す",
+      "rule": "R gives no usable value (error, NA, NaN, Inf, a probability outside [0, 1], a hang), without a wrong formula behind it"
+    },
+    "r-inaccurate": {
+      "en": "R's value is right in form but loses digits (rounding, approximations, early stopping, randomised integration); rStats.js is closer to the truth",
+      "ja": "R の値は形は正しいが桁を失う (丸め、近似、早い停止、乱数の積分)。rStats.js の方が真の値に近い",
+      "rule": "both give a value; R's differs from a high-precision or exact reference by more than rStats.js's"
+    },
+    "matched": {
+      "en": "rStats.js deliberately does what R does, also where that may surprise (R's quirks, conventions or limits kept on purpose)",
+      "ja": "驚くかもしれない所も含めて、rStats.js が意図して R と同じにしたもの (R の癖・約束・限界をあえて残す)",
+      "rule": "the entry states that rStats.js keeps R's behaviour"
+    },
+    "design-choice": {
+      "en": "rStats.js deliberately differs from R: interface, defaults, stricter checks, conventions, scope, or an exact method where R approximates",
+      "ja": "rStats.js が意図して R と違う: 入出力、既定値、より厳しい検査、約束事、範囲、R が近似する所での厳密な方法",
+      "rule": "a deliberate difference that is not about R being wrong, failing or imprecise"
+    },
+    "unsupported": {
+      "en": "a feature of R (an argument, a method, a function) that rStats.js does not offer",
+      "ja": "rStats.js にない R の機能 (引数、方法、関数)",
+      "rule": "the entry lists what is not offered"
+    },
+    "note": {
+      "en": "background or context, not a difference by itself",
+      "ja": "背景の説明で、それ自体は違いではない",
+      "rule": "explains how something is compared or computed without stating a difference"
+    }
+  },
+  "namespaces": {
+    "area": {
+      "en": "the area of rStats.js: the API category of the functions named (or the section)",
+      "ja": "rStats.js の分野: 名前の出る関数の API のカテゴリ (または節)"
+    },
+    "pkg": {
+      "en": "the R package whose behaviour is compared (base-r for R's own base and stats)",
+      "ja": "比べている R のパッケージ (base-r は R 本体の base と stats)"
+    },
+    "topic": {
+      "en": "a property across areas",
+      "ja": "分野を横断する性質"
+    }
+  },
+  "areas": {
+    "distributions": [
+      "Distributions",
+      "確率分布"
+    ],
+    "random-numbers": [
+      "Random numbers",
+      "乱数"
+    ],
+    "special-functions": [
+      "Special functions",
+      "特殊関数"
+    ],
+    "descriptive-statistics": [
+      "Descriptive statistics",
+      "記述統計"
+    ],
+    "data-frames": [
+      "Data frames",
+      "データフレーム"
+    ],
+    "hypothesis-tests": [
+      "Hypothesis tests",
+      "検定"
+    ],
+    "multiple-comparisons": [
+      "Multiple comparisons",
+      "多重比較"
+    ],
+    "effect-sizes-and-power": [
+      "Effect sizes, power and sample size",
+      "効果量・検出力・標本サイズ"
+    ],
+    "agreement-reliability-and-factor-analysis": [
+      "Agreement, reliability and factor analysis",
+      "一致度・信頼性・因子分析"
+    ],
+    "linear-models-and-anova": [
+      "Linear models and ANOVA",
+      "線形モデルと分散分析"
+    ],
+    "generalized-linear-models": [
+      "Generalized linear models",
+      "一般化線形モデル"
+    ],
+    "model-selection": [
+      "Model selection",
+      "モデル選択"
+    ],
+    "regression": [
+      "Regression",
+      "回帰"
+    ],
+    "mixed-models": [
+      "Mixed models",
+      "混合モデル"
+    ],
+    "survival-analysis": [
+      "Survival analysis",
+      "生存時間解析"
+    ],
+    "meta-analysis": [
+      "Meta-analysis",
+      "メタ分析"
+    ],
+    "estimated-marginal-means": [
+      "Estimated marginal means",
+      "推定周辺平均"
+    ],
+    "causal-inference": [
+      "Causal inference",
+      "因果推論"
+    ],
+    "multivariate-analysis": [
+      "Multivariate analysis",
+      "多変量解析"
+    ],
+    "time-series": [
+      "Time series",
+      "時系列"
+    ],
+    "plot-data": [
+      "Plot data",
+      "描画用のデータ"
+    ],
+    "linear-algebra": [
+      "Linear algebra",
+      "線形代数"
+    ],
+    "numerical-methods": [
+      "Numerical methods",
+      "数値計算"
+    ],
+    "formulas": [
+      "Model formulas",
+      "式"
+    ],
+    "general": [
+      "General (the whole library)",
+      "全般 (ライブラリ全体)"
+    ]
+  },
+  "topics": {
+    "tail": {
+      "en": "extreme tails and tiny probabilities",
+      "ja": "遠い裾と非常に小さい確率",
+      "pattern": "\\btails?\\b|tiny probabilit|log\\.p\\b|logP|lower\\.tail|far tail|underflows? to 0"
+    },
+    "cancellation": {
+      "en": "digits lost by subtraction or near-equal values",
+      "ja": "引き算や近い値による桁落ち",
+      "pattern": "cancel|catastroph|near-equal|nearly equal|1 − |1 - x|loses? (its )?digits|digits lost|relative error of|close to 1\\b"
+    },
+    "overflow": {
+      "en": "overflow and underflow beyond the double range",
+      "ja": "倍精度の範囲を超える桁あふれ・アンダーフロー",
+      "pattern": "overflow|underflow|beyond the double|out of the double range|subnormal|denormal|1e±?30\\d|1e-30\\d|1e308|2\\^±?10\\d\\d"
+    },
+    "scale": {
+      "en": "invariance under the units: data scaled by powers of ten or two, a large common value",
+      "ja": "単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値",
+      "pattern": "1e±\\d+|× ?1e[-+]?\\d|\\* ?1e\\d|2\\^±|scaled by|common value|\\+ ?1e(8|1\\d)|1e(8|1\\d) ?\\+|in (small|large) units|units|scale invarian|powers? of (two|2)"
+    },
+    "ties": {
+      "en": "ties and tied ranks",
+      "ja": "同順位",
+      "pattern": "\\bties?\\b|\\btied\\b|midrank"
+    },
+    "degenerate": {
+      "en": "degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input",
+      "ja": "退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空",
+      "pattern": "constant|zero variance|variance (of )?0|singular|perfect|degenerate|one group|single (group|observation|value|row|level)|empty|no residual|all (equal|tied|zero)|separation|aliased|rank[- ]deficient"
+    },
+    "missing": {
+      "en": "missing values (NA, NaN in data)",
+      "ja": "欠測値 (データの NA・NaN)",
+      "pattern": "missing|\\bna\\.rm\\b|naOmit|na\\.omit|complete cases|listwise"
+    },
+    "infinite-input": {
+      "en": "infinite values in the data",
+      "ja": "データの無限大",
+      "pattern": "infinite (value|input|count|weight|data)|Inf in the data|an Inf\\b|with Inf\\b|`Inf`"
+    },
+    "validation": {
+      "en": "checking of the input: what is an error in one and accepted in the other",
+      "ja": "入力の検査: 一方でエラー、他方で通るもの",
+      "pattern": "is an error|are errors|an error in rStats|RangeError|TypeError|rejected|not allowed|must be|invalid input|without meaning|checked"
+    },
+    "convergence": {
+      "en": "iterations and optimisers: where they stop, maxima, starting values",
+      "ja": "反復と最適化: 止まる所、最大点、初期値",
+      "pattern": "converg|optimi[sz]|iterat|maximi[sz]|stops? (near|earlier|at)|starting value|Newton|BFGS|nlminb|Nelder|L-BFGS|uniroot|tolerance|maxit"
+    },
+    "random": {
+      "en": "random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations",
+      "ja": "乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え",
+      "pattern": "random|seed|setSeed|set\\.seed|bootstrap|permutation|simulat|Monte Carlo|RNG|sample\\("
+    },
+    "exact": {
+      "en": "exact computation where the other side approximates (exact distributions, rationals, double-double)",
+      "ja": "一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double)",
+      "pattern": "double-double|exact rational|rationals?\\b|to all digits|correctly rounded|computed exactly|exactly (as|instead)|exact (value|values|integral|probabilit|distribution|interval|computation|conditional|method)"
+    },
+    "large": {
+      "en": "large sizes: performance, memory, limits on sizes",
+      "ja": "大きな規模: 速さ、メモリ、大きさの上限",
+      "pattern": "memory|\\bseconds?\\b|\\bminutes?\\b|takes? about \\d|too large|throws when|2\\^(2[4-9]|3\\d)|large (n|k|tables?|samples?|designs?)|n = \\d{4,}|\\d{5,} (observations|rows|values|points)|slow|speed|faster"
+    },
+    "interface": {
+      "en": "the interface: names, arguments, options, the shape of results",
+      "ja": "入出力: 名前、引数、オプション、結果の形",
+      "pattern": "option|argument|returns? (an? )?(object|array|table|rows)|camelCase|named|the result (has|is)|interface|signature|data frame|formula string|overload"
+    },
+    "output": {
+      "en": "messages, warnings, printing and labels",
+      "ja": "メッセージ、警告、表示、ラベル",
+      "pattern": "warning|message|printed|printing|label|column names|row names|names? of the|`method` (string|text)"
+    },
+    "intervals": {
+      "en": "confidence and prediction intervals",
+      "ja": "信頼区間と予測区間",
+      "pattern": "interval|conf(idence)?[ .]?int|confint|ci\\.|limits? of agreement|prediction band"
+    },
+    "p-values": {
+      "en": "p-values and test statistics",
+      "ja": "p 値と検定統計量",
+      "pattern": "p-values?|p value|pValue|p\\.value"
+    },
+    "r-version": {
+      "en": "depends on the version of R or of the package",
+      "ja": "R やパッケージの版による",
+      "pattern": "R \\d\\.\\d|R-devel|version \\d|\\d+\\.\\d+\\.\\d+ of"
+    },
+    "platform": {
+      "en": "depends on the platform (FMA, libm, x86_64 against arm64, BLAS)",
+      "ja": "環境による (FMA、libm、x86_64 と arm64、BLAS)",
+      "pattern": "\\bFMA\\b|libm|x86|arm64|BLAS|OpenBLAS|platform"
+    },
+    "lookup-table": {
+      "en": "tables of constants or critical values",
+      "ja": "定数や臨界値の表",
+      "pattern": "critical values|tabulated|table of (critical|constants|quantiles|coefficients)|(Williams|Dunnett|Shirley)'s table|from a table|lookup"
+    },
+    "weights": {
+      "en": "weights (case, frequency, sampling)",
+      "ja": "重み (ケース・度数・抽出)",
+      "pattern": "\\bweights?\\b|weighted"
+    },
+    "dates-calendar": {
+      "en": "dates and calendars",
+      "ja": "日付と暦",
+      "pattern": "calendar|easter|holiday|bizdays|monthdays"
+    }
+  }
+}

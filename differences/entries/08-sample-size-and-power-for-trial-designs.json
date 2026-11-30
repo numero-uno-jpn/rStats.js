@@ -31,19 +31,28 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
-      "classSource": "default",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "epiR's equivalence power can be negative"
       },
-      "reports": [],
+      "reports": [
+        "R038"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
     },
     {
       "id": "D0659",
@@ -79,9 +88,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
     },
     {
       "id": "D0660",
@@ -107,19 +123,28 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-fails",
-      "classSource": "keyword",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "epiR stops with an internal error (object 'n.treat' not found)"
       },
-      "reports": [],
+      "reports": [
+        "R038"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
     },
     {
       "id": "D0661",
@@ -145,19 +170,28 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
-      "classSource": "default",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "epiR's superiority power with unequal allocation follows no formula for the design"
       },
-      "reports": [],
+      "reports": [
+        "R038"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
     },
     {
       "id": "D0662",
@@ -181,19 +215,30 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
-      "classSource": "default",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "epiR stops with internal errors (object 'rval' not found) at power 0 or 1"
       },
-      "reports": [],
+      "reports": [
+        "R038"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR",
+        "topic:output",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0663",
@@ -219,19 +264,30 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
-      "classSource": "default",
+      "classification": "r-bug",
+      "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "undecided",
+        "basis": "exact2x2's value at errbound = 0 is not the exact power"
       },
-      "reports": [],
+      "reports": [
+        "R039"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2",
+        "topic:exact",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0664",
@@ -267,9 +323,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0665",
@@ -305,9 +369,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2",
+        "topic:exact"
+      ]
     }
   ]
 }

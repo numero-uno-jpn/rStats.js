@@ -91,7 +91,7 @@ SciPy のうち R に対応するもののない部分 (`scipy.special` の大�
 (`lavaan`。確認的因子分析とマルチレベル SEM を含む): それだけで 1 つのライブラリの規模があるためです。同じ理由で、項目反応
 理論 [mirt、ltm]、潜在クラス分析 [poLCA]、多重代入 [mice]、混合正規分布モデル [mclust] も対象外です。分布のパラメータの
 ベクトルとしてのリサイクル (`rnorm(3, mean = c(0, 10, 100))`): `map` で R と同じ結果と乱数列が得られるためです
-([docs/ja/differences-from-r.md](docs/ja/differences-from-r.md#全般) を参照)。ほかの RNG の種類 (Wichmann-Hill、
+([docs/ja/differences-from-r.md](docs/ja/differences-from-r.md#design-choice-random-numbers) を参照)。ほかの RNG の種類 (Wichmann-Hill、
 Marsaglia-Multicarry、Super-Duper、Knuth-TAOCP) と正規乱数の種類 (Kinderman-Ramberg、Ahrens-Dieter、Box-Muller):
 古いコードの再現にしか使わないためです。
 

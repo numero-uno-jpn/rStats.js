@@ -47,7 +47,19 @@
         "date": "2026-11-30",
         "note": "\"df = is an error in R\" is an interface difference, not a bug"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "remove": [
+          "area:distributions",
+          "area:survival-analysis"
+        ]
+      },
+      "tags": [
+        "area:regression",
+        "topic:interface",
+        "topic:validation",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0762",
@@ -85,9 +97,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression"
+      ]
     },
     {
       "id": "D0763",
@@ -123,9 +141,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0764",
@@ -163,9 +191,26 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:regression"
+        ],
+        "remove": [
+          "area:survival-analysis"
+        ]
+      },
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0765",
@@ -201,9 +246,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0766",
@@ -239,9 +292,15 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression"
+      ]
     },
     {
       "id": "D0767",
@@ -277,9 +336,21 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale",
+        "topic:validation",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0768",
@@ -315,9 +386,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:large",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0769",
@@ -355,9 +434,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r"
+      ]
     },
     {
       "id": "D0770",
@@ -393,9 +479,22 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0771",
@@ -421,8 +520,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-fails",
-      "classSource": "keyword",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -431,9 +530,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0772",
@@ -469,9 +576,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0773",
@@ -509,9 +625,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:interface"
+      ]
     },
     {
       "id": "D0774",
@@ -549,9 +673,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:cancellation",
+        "topic:p-values"
+      ]
     }
   ]
 }

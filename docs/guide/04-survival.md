@@ -149,5 +149,5 @@ R's calls are `tmerge(base, base, id = id, death = event(futime, status))` and
 dose", t2)`; `tmergeCounts(t2)` gives R's counts of where the new times fell (within an interval, at its end, before
 or after the follow-up).
 
-See also: [the differences from R](../differences-from-r.md#survival-continued-1260) and
+See also: [the differences from R](../differences-from-r.md#design-choice-survival-analysis) and
 [oracle/survival126-behaviour.md](../../oracle/survival126-behaviour.md).

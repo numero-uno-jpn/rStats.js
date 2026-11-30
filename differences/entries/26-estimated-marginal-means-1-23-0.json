@@ -36,9 +36,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:p-values"
+      ]
     },
     {
       "id": "D0837",
@@ -77,9 +86,27 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "add": [
+          "area:estimated-marginal-means"
+        ],
+        "remove": [
+          "area:distributions"
+        ]
+      },
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:mvtnorm",
+        "topic:degenerate",
+        "topic:p-values",
+        "topic:random"
+      ]
     },
     {
       "id": "D0838",
@@ -113,9 +140,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0839",
@@ -151,9 +188,20 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:scale",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0840",
@@ -187,9 +235,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
     },
     {
       "id": "D0841",
@@ -223,9 +279,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:base-r",
+        "topic:p-values",
+        "topic:tail"
+      ]
     },
     {
       "id": "D0842",
@@ -261,9 +326,17 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:base-r",
+        "topic:interface"
+      ]
     },
     {
       "id": "D0843",
@@ -301,9 +374,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0844",
@@ -339,9 +419,16 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:base-r"
+      ]
     }
   ]
 }

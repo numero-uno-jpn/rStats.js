@@ -1,18 +1,21 @@
 // The differences database (differences/): loading, saving, rendering the documents and checking. Written for
 // rStats.js. The CLI is scripts/differences.mjs; the layout and the workflow are described in differences/README.md.
 //
-// differences/document.json  the documents' skeleton: the anchors (headings, entries, tables) in order, each with the
-//                            lines before it in each language (blank lines and paragraphs), and the lines after the
-//                            last anchor
-// differences/entries/*.json one file per top-level section ("##"): its entries in document order
+// differences/document.json  the skeleton of the documents as they were imported (before 2026-11-30's tables): the
+//                            anchors (headings, entries, tables) in order with the lines before each; the documents
+//                            now take from it the introduction, the column labels of the old tables and the notes
+//                            between the entries (appendices A and B)
+// differences/entries/*.json one file per top-level section of the old documents ("##"): its entries in that order
 // differences/reports.json   the reports to R and package authors (and the candidates for one)
 //
-// docs/differences-from-r.md and docs/ja/differences-from-r.md are generated from these files (`render`), byte for
-// byte; differences/STATUS.md, differences/STATUS.ja.md and docs/differences/index.html too.
+// docs/differences-from-r.md and docs/ja/differences-from-r.md are generated from these files (`render`) as tables
+// by class and area (tables.mjs); differences/STATUS.md, differences/STATUS.ja.md and docs/differences/index.html too.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, normalize, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { tagProblems } from "./tags.mjs";
+import { renderTables, tableProblems } from "./tables.mjs";
 
 export const ROOT = normalize(join(dirname(fileURLToPath(import.meta.url)), "..", ".."));
 export const DB_DIR = join(ROOT, "differences");
@@ -102,25 +105,8 @@ export const writeReports = (reports) => writeJson(join(DB_DIR, "reports.json"),
 
 // ---- rendering the documents ----
 
-/** The lines of an anchor in a language */
-function anchorLines(a, lang, entries) {
-  if (a.kind === "heading") return [a.text[lang]];
-  if (a.kind === "entry") return entries.get(a.id).text[lang].split("\n");
-  // a table: the header lines, then one line per row entry
-  return [...a.header[lang], ...a.rows.map((id) => entries.get(id).text[lang])];
-}
-
-/** The two documents, exactly as they are to be on disk */
-export function renderDocuments(db) {
-  const out = {};
-  for (const lang of ["en", "ja"]) {
-    const lines = [];
-    for (const a of db.document.anchors) lines.push(...a.before[lang], ...anchorLines(a, lang, db.entries));
-    lines.push(...db.document.after[lang]);
-    out[lang] = lines.join("\n");
-  }
-  return out;
-}
+/** The two documents, exactly as they are to be on disk: tables by class and area (scripts/differences/tables.mjs) */
+export const renderDocuments = (db) => renderTables(db);
 
 // ---- metadata extracted from the text ----
 
@@ -255,6 +241,7 @@ export function check(db, { generated = true } = {}) {
       if (["confirmed", "not-a-bug"].includes(e.bug?.verdict) && !e.bug?.basis) problems.push(`${at}: a ${e.bug.verdict} verdict needs its basis`);
       for (const fn of e.functions ?? []) if (!exported.has(fn)) problems.push(`${at}: ${fn} is not exported`);
       for (const p of e.evidence ?? []) if (!existsSync(join(ROOT, p))) problems.push(`${at}: evidence ${p} does not exist`);
+      for (const p of tagProblems(e, { generated })) problems.push(`${at}: ${p}`);
       for (const r of e.reports ?? []) {
         if (!reportIds.has(r)) problems.push(`${at}: unknown report ${r}`);
         else if (!db.reports.find((x) => x.id === r).entries.includes(e.id)) problems.push(`${at}: report ${r} does not list it`);
@@ -286,6 +273,8 @@ export function check(db, { generated = true } = {}) {
     if (readFileSync(DOC_EN, "utf8") !== docs.en) problems.push("docs/differences-from-r.md is not the rendering of the database (edit differences/ and run `node scripts/differences.mjs render`)");
     if (readFileSync(DOC_JA, "utf8") !== docs.ja) problems.push("docs/ja/differences-from-r.md is not the rendering of the database (edit differences/ and run `node scripts/differences.mjs render`)");
   }
+  const docs = renderDocuments(db);
+  problems.push(...tableProblems(db, docs.en, "docs/differences-from-r.md"), ...tableProblems(db, docs.ja, "docs/ja/differences-from-r.md"));
   return problems;
 }
 

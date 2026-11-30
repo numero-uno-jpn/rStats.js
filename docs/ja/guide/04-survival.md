@@ -142,5 +142,5 @@ R では `tmerge(base, base, id = id, death = event(futime, status))` と `tmerg
 dose, 0))` です。結果は `coxph("Surv(tstart, tstop, death) ~ dose", t2)` で当てはめられます。`tmergeCounts(t2)` は新しい
 時刻がどこに落ちたか (区間の中、終わり、追跡の前や後) の R の計数を返します。
 
-参考: [R との違い](../differences-from-r.md#生存時間解析の続き-1260) と
+参考: [R との違い](../differences-from-r.md#design-choice-survival-analysis) と
 [oracle/survival126-behaviour.md](../../../oracle/survival126-behaviour.md)。

@@ -47,7 +47,11 @@
         "date": "2026-11-30",
         "note": ""
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:intervals"
+      ]
     },
     {
       "id": "D0800",
@@ -92,7 +96,11 @@
         "date": "2026-11-30",
         "note": ""
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0801",
@@ -138,7 +146,11 @@
         "date": "2026-11-30",
         "note": ""
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:intervals"
+      ]
     },
     {
       "id": "D0802",
@@ -182,7 +194,12 @@
         "date": "2026-11-30",
         "note": "an optimiser stopping early, not a wrong formula"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0803",
@@ -227,7 +244,11 @@
         "date": "2026-11-30",
         "note": ""
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0804",
@@ -274,7 +295,11 @@
         "date": "2026-11-30",
         "note": ""
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast"
+      ]
     },
     {
       "id": "D0805",
@@ -322,7 +347,12 @@
         "date": "2026-11-30",
         "note": ""
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:dates-calendar",
+        "topic:intervals"
+      ]
     },
     {
       "id": "D0806",
@@ -365,7 +395,13 @@
         "date": "2026-11-30",
         "note": "a stopping rule, not a wrong formula"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:convergence"
+      ]
     },
     {
       "id": "D0807",
@@ -410,7 +446,13 @@
         "date": "2026-11-30",
         "note": ""
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:missing"
+      ]
     },
     {
       "id": "D0808",
@@ -455,9 +497,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0809",
@@ -498,9 +549,21 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:netmeta",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:overflow",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0810",
@@ -536,9 +599,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:scale"
+      ]
     },
     {
       "id": "D0811",
@@ -571,8 +643,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-fails",
-      "classSource": "keyword",
+      "classification": "design-choice",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -581,9 +653,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:infinite-input",
+        "topic:output",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0812",
@@ -638,9 +719,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0813",
@@ -670,8 +760,8 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-fails",
-      "classSource": "keyword",
+      "classification": "matched",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -680,9 +770,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0814",
@@ -722,9 +821,18 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:weights"
+      ]
     },
     {
       "id": "D0815",
@@ -762,9 +870,19 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:netmeta",
+        "topic:missing",
+        "topic:output",
+        "topic:validation"
+      ]
     },
     {
       "id": "D0816",
@@ -803,9 +921,22 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": ""
+      "notes": "",
+      "tagEdits": {
+        "remove": [
+          "area:time-series"
+        ]
+      },
+      "tags": [
+        "area:meta-analysis",
+        "pkg:base-r",
+        "topic:ties"
+      ]
     }
   ]
 }

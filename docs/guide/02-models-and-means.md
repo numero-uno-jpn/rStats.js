@@ -193,4 +193,4 @@ of drug tests the differences among the drugs within the routes (3 df).
   estimates (they differ when the estimates have different signs; R's can give too small p values). Invalid
   `exclude`/`include` values are errors (R ignores them).
 
-See [differences from R](../differences-from-r.md#estimated-marginal-means-1230) and [its continuation](../differences-from-r.md#estimated-marginal-means-continued-1240) for the full list.
+See [differences from R](../differences-from-r.md#design-choice-estimated-marginal-means) for the full list.

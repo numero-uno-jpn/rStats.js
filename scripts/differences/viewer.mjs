@@ -2,15 +2,21 @@
 // `node scripts/differences.mjs render`; the data are embedded, no external files). Written for rStats.js.
 
 import { CLASSES, REPORT_STATUSES, VERDICTS } from "./db.mjs";
+import { tagContext } from "./tags.mjs";
 
 /** The viewer page */
 export function renderViewer(db) {
   const entries = [...db.entries.values()].map((e) => ({
     id: e.id, kind: e.kind, c: e.classification, v: e.bug.verdict, r: e.review.status, ver: e.version, fn: e.functions, rf: e.rFunctions,
-    rep: e.reports, s: e.section, t: e.text, basis: e.bug.basis, notes: e.notes, ev: e.evidence,
+    rep: e.reports, s: e.section, t: e.text, basis: e.bug.basis, notes: e.notes, ev: e.evidence, tg: e.tags ?? [],
   }));
+  const tx = tagContext().taxonomy;
+  const labels = {
+    area: Object.fromEntries(Object.entries(tx.areas).map(([k, v]) => [k, { en: v[0], ja: v[1] }])),
+    topic: Object.fromEntries(Object.entries(tx.topics).map(([k, v]) => [k, { en: v.en, ja: v.ja }])),
+  };
   const reports = db.reports.map((r) => ({ id: r.id, p: r.package, t: r.title, st: r.status, url: r.url, d: r.dates, e: r.entries, sum: r.summary, resp: r.response, fx: r.fixedIn }));
-  const data = JSON.stringify({ entries, reports, classes: CLASSES, verdicts: VERDICTS, statuses: REPORT_STATUSES }).replace(/</g, "\\u003c");
+  const data = JSON.stringify({ entries, reports, classes: CLASSES, verdicts: VERDICTS, statuses: REPORT_STATUSES, labels }).replace(/</g, "\\u003c");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -35,6 +41,11 @@ main { padding: 8px 16px 40px; max-width: 1100px; }
 .tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
 .tag.bug { color: var(--bug); border-color: currentColor; }
 .tag.rev { color: var(--ok); border-color: currentColor; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+button.t { font: inherit; font-size: 12px; cursor: pointer; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; background: transparent; color: var(--muted); }
+button.t:hover { color: var(--accent); border-color: var(--accent); }
+button.t.area { color: var(--accent); }
+button.reset { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); cursor: pointer; }
 .path { font-size: 12px; color: var(--muted); }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: rgba(127,127,127,.15); padding: 0 3px; border-radius: 3px; }
 a { color: var(--accent); }
@@ -54,8 +65,12 @@ details { margin: 12px 0; }
   <select id="cls"></select>
   <select id="ver"></select>
   <select id="rev"></select>
+  <select id="area"></select>
+  <select id="pkg"></select>
+  <select id="topic"></select>
   <select id="sec"></select>
   <input type="search" id="q" placeholder="Search text, functions, ids">
+  <button class="reset" id="reset">×</button>
 </div>
 <main>
   <details id="repbox"><summary id="repsum">Reports</summary><div id="reports"></div></details>
@@ -65,8 +80,8 @@ details { margin: 12px 0; }
 <script>
 const DB = ${data};
 const T = {
-  en: { title: "Differences from R", sub: "The database behind docs/differences-from-r.md: every item, with its class, the verdict on R, the reports and the review.", all: "all", cls: "Class", ver: "Version", rev: "Review", sec: "Section", q: "Search text, functions, ids", reports: "Reports to R and package authors", n: (k, n) => k + " of " + n + " entries", verdict: "verdict", rep: "report" },
-  ja: { title: "R との違い", sub: "docs/ja/differences-from-r.md の元のデータベース: 各項目の分類、R の誤りの判定、報告、確認の状態。", all: "すべて", cls: "分類", ver: "版", rev: "確認", sec: "節", q: "本文・関数・番号で検索", reports: "R やパッケージの作者への報告", n: (k, n) => n + " 件中 " + k + " 件", verdict: "判定", rep: "報告" },
+  en: { title: "Differences from R", sub: "The database behind docs/differences-from-r.md: every item, with its class, the verdict on R, the reports and the review.", all: "all", area: "Area", pkg: "R package", topic: "Topic", cls: "Class", ver: "Version", rev: "Review", sec: "Section", q: "Search text, functions, ids", reports: "Reports to R and package authors", n: (k, n) => k + " of " + n + " entries", verdict: "verdict", rep: "report" },
+  ja: { title: "R との違い", sub: "docs/ja/differences-from-r.md の元のデータベース: 各項目の分類、R の誤りの判定、報告、確認の状態。", all: "すべて", area: "分野", pkg: "R のパッケージ", topic: "性質", cls: "分類", ver: "版", rev: "確認", sec: "節", q: "本文・関数・番号で検索", reports: "R やパッケージの作者への報告", n: (k, n) => n + " 件中 " + k + " 件", verdict: "判定", rep: "報告" },
 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -91,6 +106,12 @@ function setup() {
   const vers = [...new Set(DB.entries.map((e) => e.ver).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   fill($("ver"), vers.map((v) => [v, v]), t.ver, lang);
   fill($("rev"), [["unreviewed", "unreviewed"], ["reviewed", "reviewed"], ["bug", t.verdict + ": suspected / confirmed / undecided"]], t.rev, lang);
+  const count = (tag) => DB.entries.filter((e) => e.tg.includes(tag)).length;
+  const lab = (ns, k) => DB.labels[ns]?.[k]?.[lang] ?? k;
+  fill($("area"), Object.keys(DB.labels.area).filter((k) => count("area:" + k)).map((k) => ["area:" + k, lab("area", k) + " (" + count("area:" + k) + ")"]), t.area, lang);
+  const pkgs = [...new Set(DB.entries.flatMap((e) => e.tg.filter((x) => x.startsWith("pkg:"))))].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+  fill($("pkg"), pkgs.map((k) => [k, k.slice(4) + " (" + count(k) + ")"]), t.pkg, lang);
+  fill($("topic"), Object.keys(DB.labels.topic).map((k) => ["topic:" + k, lab("topic", k) + " (" + count("topic:" + k) + ")"]), t.topic, lang);
   const secs = [...new Set(DB.entries.map((e) => e.s[lang][0]))];
   fill($("sec"), secs.map((s) => [s, s.replace(/^#+ /, "")]), t.sec, lang);
   const rows = DB.reports.map((r) => "<tr><td>" + (r.url ? '<a href="' + esc(r.url) + '">' + r.id + "</a>" : r.id) + "</td><td>" + esc(r.p) + "</td><td>" + esc(r.t) + "</td><td>" + esc(r.st) + "</td><td>" + esc(r.d.sent ?? "") + "</td><td>" + r.e.join(", ") + "</td></tr>");
@@ -99,10 +120,11 @@ function setup() {
 }
 function show() {
   const lang = $("lang").value, t = T[lang];
+  const tags = ["area", "pkg", "topic"].map((id) => $(id).value).filter(Boolean);
   const c = $("cls").value, v = $("ver").value, r = $("rev").value, s = $("sec").value, q = $("q").value.trim().toLowerCase();
-  const list = DB.entries.filter((e) => (!c || e.c === c) && (!v || e.ver === v) && (!s || e.s[lang][0] === s) &&
+  const list = DB.entries.filter((e) => tags.every((x) => e.tg.includes(x)) && (!c || e.c === c) && (!v || e.ver === v) && (!s || e.s[lang][0] === s) &&
     (!r || (r === "bug" ? ["suspected", "confirmed", "undecided"].includes(e.v) : e.r === r)) &&
-    (!q || (e.id + " " + e.t.en + " " + e.t.ja + " " + e.fn.join(" ") + " " + e.rf.join(" ")).toLowerCase().includes(q)));
+    (!q || (e.id + " " + e.t.en + " " + e.t.ja + " " + e.fn.join(" ") + " " + e.rf.join(" ") + " " + e.tg.join(" ")).toLowerCase().includes(q)));
   $("count").textContent = t.n(list.length, DB.entries.length);
   $("list").innerHTML = list.slice(0, 600).map((e) => {
     const tags = ['<span class="tag">' + e.id + "</span>", '<span class="tag">' + e.c + "</span>"];
@@ -111,10 +133,28 @@ function show() {
     tags.push('<span class="tag' + (e.r === "reviewed" ? " rev" : "") + '">' + e.r + "</span>");
     for (const x of e.rep) { const rp = DB.reports.find((y) => y.id === x); tags.push('<span class="tag bug">' + t.rep + " " + x + (rp ? ": " + esc(rp.st) : "") + "</span>"); }
     const text = e.kind === "row" ? e.t[lang].split("|").slice(1, -1).map((x) => md(x.trim(), lang)).join(" │ ") : md(e.t[lang].replace(/^- /, ""), lang);
-    return '<div class="e"><div class="meta">' + tags.join("") + '</div><div class="path">' + esc(e.s[lang].map((h) => h.replace(/^#+ /, "")).join(" › ")) + '</div><div class="txt">' + text + "</div></div>";
+    const chips = e.tg.map((x) => {
+      const [ns, k] = x.split(":");
+      const label = ns === "pkg" ? k : (DB.labels[ns]?.[k]?.[lang] ?? k);
+      return '<button class="t ' + ns + '" data-tag="' + esc(x) + '" title="' + esc(x) + '">' + esc(label) + "</button>";
+    });
+    return '<div class="e"><div class="meta">' + tags.join("") + '</div><div class="path">' + esc(e.s[lang].map((h) => h.replace(/^#+ /, "")).join(" › ")) + '</div><div class="txt">' + text + '</div><div class="tags">' + chips.join("") + "</div></div>";
   }).join("");
 }
-for (const id of ["cls", "ver", "rev", "sec"]) $(id).addEventListener("change", show);
+for (const id of ["area", "pkg", "topic", "cls", "ver", "rev", "sec"]) $(id).addEventListener("change", show);
+$("list").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button.t");
+  if (!b) return;
+  const tag = b.dataset.tag;
+  $(tag.split(":")[0]).value = tag;
+  show();
+  window.scrollTo({ top: 0 });
+});
+$("reset").addEventListener("click", () => {
+  for (const id of ["area", "pkg", "topic", "cls", "ver", "rev", "sec"]) $(id).value = "";
+  $("q").value = "";
+  show();
+});
 $("q").addEventListener("input", show);
 $("lang").addEventListener("change", setup);
 try { const l = localStorage.getItem("rstats-diff-lang"); if (l) $("lang").value = l; } catch {}

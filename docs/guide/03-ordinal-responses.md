@@ -130,4 +130,4 @@ or at their conditional modes.
 - clm's fit is iterated to the optimum, with covariates of any scale (1e±300) and large common values; predictions
   with the response in `newdata`, documented in R, fail there; cumulative-probability intervals are on the logit
   scale as those of the probabilities.
-- [Differences from R](../differences-from-r.md#ordinal-models-1250) lists the rest.
+- [Differences from R](../differences-from-r.md#design-choice-regression) lists the rest.

@@ -2,92 +2,217 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 891 件 (箇条書き 489、表の行 402)、報告 15 件。
+項目 891 件 (箇条書き 489、表の行 402)、報告 39 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 157 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 270 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 11 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 377 | rStats.js の設計上の選択 |
-| `matched` | 42 | R に合わせたもの (R の癖も含む) |
-| `unsupported` | 34 | rStats.js にない R の機能 |
-| `note` | 0 | 背景の説明 |
+| `r-inaccurate` | 134 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-fails` | 252 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 45 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 395 | rStats.js の設計上の選択 |
+| `matched` | 44 | R に合わせたもの (R の癖も含む) |
+| `unsupported` | 19 | rStats.js にない R の機能 |
+| `note` | 2 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 877 | 該当しない |
-| `suspected` | 9 | 疑い |
-| `confirmed` | 5 | 確定 |
+| `n/a` | 846 | 該当しない |
+| `suspected` | 35 | 疑い |
+| `confirmed` | 6 | 確定 |
 | `not-a-bug` | 0 | 誤りではない |
-| `undecided` | 0 | 調査中 |
+| `undecided` | 4 | 調査中 |
 
 ## 確認
 
-確認済み 18 件、未確認 873 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 891 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
-## 節ごと
+## 元の節ごと (表に組み直す前の文書の節)
 
-| 節 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` |
-|---|---|---|---|---|---|---|---|
-| R が不正確で、rStats.js のほうが真値に近い場合 | 151 | 151 |  |  |  |  |  |
-| R が失敗し、rStats.js が値を返す場合 | 244 |  | 244 |  |  |  |  |
-| 意図的な違い | 179 |  |  | 1 | 178 |  |  |
-| R に合わせた動作 | 37 |  |  |  |  | 37 |  |
-| 未対応 | 27 |  |  |  |  |  | 27 |
-| 競合リスク | 11 |  |  |  | 11 |  |  |
-| パラメトリック生存時間回帰 | 8 |  |  |  | 8 |  |  |
-| 試験デザインの標本サイズと検出力 | 8 |  | 1 |  | 7 |  |  |
-| メタアナリシス | 5 |  |  |  | 5 |  |  |
-| 混合モデルの confint と simulate | 5 | 1 |  |  | 4 |  |  |
-| 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 6 |  |  |  | 6 |  |  |
-| 多変量解析: manova・lda・cancor | 2 |  |  |  | 2 |  |  |
-| クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 10 |  |  |  | 10 |  |  |
-| 自己相関・対応分析・非計量の尺度法 (1.11.0) | 17 |  | 1 |  | 16 |  |  |
-| 傾向スコアのマッチングと条件付きロジスティック回帰 (1.12.0) | 12 |  | 1 |  | 11 |  |  |
-| 逆確率重み付け (1.13.0) | 16 |  | 1 |  | 15 |  |  |
-| 多項ロジスティック回帰 (1.14.0) | 7 |  | 1 |  | 6 |  |  |
-| 変数選択 (1.15.0) | 6 |  |  |  | 6 |  |  |
-| 媒介分析と調整分析 (1.16.0) | 9 |  | 3 |  | 6 |  |  |
-| Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 14 |  | 4 |  | 7 | 3 |  |
-| 管理図と一対比較 (1.18.0) | 12 |  | 1 |  | 11 |  |  |
-| 時間依存 ROC (1.19.0) | 12 |  | 2 |  | 9 | 1 |  |
-| 時系列とメタ分析 (1.20.0) | 18 | 2 | 2 | 7 | 6 |  | 1 |
-| 描画用のデータ (1.21.0) | 13 |  | 1 |  | 11 |  | 1 |
-| モデル式 (1.22.0) | 6 |  | 1 |  | 3 | 1 | 1 |
-| 推定周辺平均 (1.23.0) | 9 |  | 1 |  | 7 |  | 1 |
-| 推定周辺平均の続き (1.24.0) | 7 |  | 1 | 1 | 5 |  |  |
-| 順序のあるモデル (1.25.0) | 12 |  |  |  | 11 |  | 1 |
-| 生存時間解析の続き (1.26.0) | 10 | 1 | 2 | 1 | 6 |  |  |
-| メタ分析の続き (1.27.0) | 11 | 1 | 1 |  | 8 |  | 1 |
-| 検定の残り (1.28.0) | 7 | 1 | 2 | 1 | 2 |  | 1 |
+| 節 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
+|---|---|---|---|---|---|---|---|---|
+| R が不正確で、rStats.js のほうが真値に近い場合 | 151 | 119 | 18 | 13 |  |  |  | 1 |
+| R が失敗し、rStats.js が値を返す場合 | 244 | 7 | 217 | 15 | 5 |  |  |  |
+| 意図的な違い | 179 |  |  | 1 | 177 |  |  | 1 |
+| R に合わせた動作 | 37 |  |  |  |  | 37 |  |  |
+| 未対応 | 27 |  |  | 1 | 15 |  | 11 |  |
+| 競合リスク | 11 |  |  |  | 11 |  |  |  |
+| パラメトリック生存時間回帰 | 8 |  |  |  | 8 |  |  |  |
+| 試験デザインの標本サイズと検出力 | 8 |  |  | 5 | 3 |  |  |  |
+| メタアナリシス | 5 | 1 |  |  | 4 |  |  |  |
+| 混合モデルの confint と simulate | 5 |  | 1 |  | 4 |  |  |  |
+| 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 6 |  |  |  | 6 |  |  |  |
+| 多変量解析: manova・lda・cancor | 2 |  |  |  | 2 |  |  |  |
+| クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 10 |  |  |  | 10 |  |  |  |
+| 自己相関・対応分析・非計量の尺度法 (1.11.0) | 17 |  | 1 |  | 16 |  |  |  |
+| 傾向スコアのマッチングと条件付きロジスティック回帰 (1.12.0) | 12 |  | 1 |  | 11 |  |  |  |
+| 逆確率重み付け (1.13.0) | 16 |  |  |  | 15 |  | 1 |  |
+| 多項ロジスティック回帰 (1.14.0) | 7 |  |  |  | 7 |  |  |  |
+| 変数選択 (1.15.0) | 6 |  |  |  | 5 | 1 |  |  |
+| 媒介分析と調整分析 (1.16.0) | 9 |  | 2 |  | 7 |  |  |  |
+| Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 14 |  | 3 |  | 8 | 3 |  |  |
+| 管理図と一対比較 (1.18.0) | 12 | 1 |  |  | 11 |  |  |  |
+| 時間依存 ROC (1.19.0) | 12 |  | 2 |  | 9 | 1 |  |  |
+| 時系列とメタ分析 (1.20.0) | 18 | 2 |  | 7 | 7 | 1 | 1 |  |
+| 描画用のデータ (1.21.0) | 13 | 1 |  |  | 11 |  | 1 |  |
+| モデル式 (1.22.0) | 6 |  | 1 |  | 3 | 1 | 1 |  |
+| 推定周辺平均 (1.23.0) | 9 |  | 1 |  | 7 |  | 1 |  |
+| 推定周辺平均の続き (1.24.0) | 7 |  | 1 | 1 | 5 |  |  |  |
+| 順序のあるモデル (1.25.0) | 12 |  |  |  | 11 |  | 1 |  |
+| 生存時間解析の続き (1.26.0) | 10 | 1 | 2 | 1 | 6 |  |  |  |
+| メタ分析の続き (1.27.0) | 11 | 1 | 1 |  | 8 |  | 1 |  |
+| 検定の残り (1.28.0) | 7 | 1 | 1 | 1 | 3 |  | 1 |  |
+
+## 分野ごと
+
+どの項目にも `area:` のタグが 1 つ以上あります。名前の出る関数の API のカテゴリです ([README.ja.md](README.ja.md#タグ))。
+
+| 分野 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
+|---|---|---|---|---|---|---|---|---|
+| 確率分布 (`distributions`) | 158 | 57 | 55 | 3 | 35 | 7 |  | 1 |
+| 乱数 (`random-numbers`) | 38 |  | 14 |  | 22 |  | 2 |  |
+| 特殊関数 (`special-functions`) | 29 | 7 | 16 | 1 | 1 | 4 |  |  |
+| 記述統計 (`descriptive-statistics`) | 35 | 4 | 12 |  | 16 | 3 |  |  |
+| データフレーム (`data-frames`) | 11 |  |  | 1 | 8 |  | 2 |  |
+| 検定 (`hypothesis-tests`) | 131 | 34 | 37 | 14 | 36 | 9 | 1 |  |
+| 多重比較 (`multiple-comparisons`) | 20 | 4 | 4 |  | 10 | 1 | 1 |  |
+| 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 29 | 3 | 15 | 5 | 6 |  |  |  |
+| 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 21 | 5 | 4 | 2 | 9 |  | 1 |  |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 61 | 5 | 24 |  | 30 |  | 2 |  |
+| 一般化線形モデル (`generalized-linear-models`) | 59 | 8 | 20 | 3 | 22 | 4 | 1 | 1 |
+| モデル選択 (`model-selection`) | 8 |  |  |  | 6 | 1 | 1 |  |
+| 回帰 (`regression`) | 49 | 1 | 3 |  | 41 | 3 | 1 |  |
+| 混合モデル (`mixed-models`) | 42 |  | 6 |  | 34 |  | 2 |  |
+| 生存時間解析 (`survival-analysis`) | 75 | 2 | 15 | 2 | 53 | 1 | 2 |  |
+| メタ分析 (`meta-analysis`) | 22 | 4 | 1 |  | 15 |  | 2 |  |
+| 推定周辺平均 (`estimated-marginal-means`) | 16 |  | 2 | 1 | 12 |  | 1 |  |
+| 因果推論 (`causal-inference`) | 35 |  | 3 |  | 31 |  | 1 |  |
+| 多変量解析 (`multivariate-analysis`) | 24 |  | 1 |  | 23 |  |  |  |
+| 時系列 (`time-series`) | 19 | 1 |  | 7 | 10 | 1 |  |  |
+| 描画用のデータ (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
+| 線形代数 (`linear-algebra`) | 47 |  | 19 | 3 | 15 | 8 | 2 |  |
+| 数値計算 (`numerical-methods`) | 39 |  | 24 | 3 | 4 | 6 | 2 |  |
+| 式 (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
+| 全般 (ライブラリ全体) (`general`) | 3 |  |  |  | 3 |  |  |  |
+
+## R のパッケージごと
+
+`pkg:` のタグ: 比べているパッケージ (`base-r` は R 本体の base と stats)。
+
+| パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
+|---|---|---|---|---|---|---|---|---|
+| `base-r` | 244 | 22 | 65 | 9 | 134 | 9 | 5 |  |
+| `lme4` | 28 | 1 | 2 |  | 24 |  | 1 |  |
+| `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
+| `epiR` | 13 | 5 |  | 5 | 3 |  |  |  |
+| `pwr` | 11 | 1 | 9 |  | 1 |  |  |  |
+| `sandwich` | 11 |  |  |  | 11 |  |  |  |
+| `survival` | 10 | 1 | 2 | 1 | 6 |  |  |  |
+| `car` | 9 |  | 6 |  | 3 |  |  |  |
+| `exact2x2` | 9 | 2 | 1 | 1 | 5 |  |  |  |
+| `lmerTest` | 9 |  | 3 |  | 5 |  | 1 |  |
+| `Exact` | 8 | 3 |  | 1 | 1 | 3 |  |  |
+| `psych` | 8 | 2 | 1 | 2 | 3 |  |  |  |
+| `effectsize` | 7 | 1 | 4 |  | 2 |  |  |  |
+| `afex` | 6 |  | 3 |  | 3 |  |  |  |
+| `extraDistr` | 6 | 1 | 4 |  | 1 |  |  |  |
+| `meta` | 6 | 1 |  |  | 5 |  |  |  |
+| `metafor` | 6 | 3 |  |  | 3 |  |  |  |
+| `coxme` | 5 |  | 1 | 1 | 3 |  |  |  |
+| `expm` | 5 |  | 3 | 1 | 1 |  |  |  |
+| `irr` | 5 | 2 | 1 |  | 2 |  |  |  |
+| `numDeriv` | 5 |  | 2 |  | 2 |  | 1 |  |
+| `PMCMRplus` | 5 | 1 | 1 |  | 2 |  | 1 |  |
+| `pracma` | 5 | 1 | 4 |  |  |  |  |  |
+| `pROC` | 5 | 2 |  | 1 | 1 |  | 1 |  |
+| `emmeans` | 4 |  |  |  | 4 |  |  |  |
+| `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
+| `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
+| `MASS` | 4 |  | 1 |  | 3 |  |  |  |
+| `mvtnorm` | 4 | 1 | 1 |  | 2 |  |  |  |
+| `qcc` | 4 |  |  |  | 4 |  |  |  |
+| `TOSTER` | 4 | 1 | 1 |  | 2 |  |  |  |
+| `clinfun` | 3 | 2 |  | 1 |  |  |  |  |
+| `cmprsk` | 3 |  |  |  | 3 |  |  |  |
+| `deSolve` | 3 |  | 1 |  |  | 1 | 1 |  |
+| `e1071` | 3 | 1 | 2 |  |  |  |  |  |
+| `netmeta` | 3 |  |  |  | 3 |  |  |  |
+| `nortest` | 3 |  | 1 | 1 | 1 |  |  |  |
+| `polycor` | 3 | 1 | 2 |  |  |  |  |  |
+| `betareg` | 2 |  | 1 |  |  |  | 1 |  |
+| `cobalt` | 2 |  |  |  | 2 |  |  |  |
+| `coin` | 2 | 1 |  |  | 1 |  |  |  |
+| `dunn.test` | 2 |  |  | 1 | 1 |  |  |  |
+| `forecast` | 2 |  |  | 1 | 1 |  |  |  |
+| `lawstat` | 2 | 1 |  |  | 1 |  |  |  |
+| `mcr` | 2 | 1 |  |  | 1 |  |  |  |
+| `multcomp` | 2 | 1 |  |  | 1 |  |  |  |
+| `BlandAltmanLeh` | 1 |  |  |  | 1 |  |  |  |
+| `BSDA` | 1 |  | 1 |  |  |  |  |  |
+| `geepack` | 1 |  |  |  | 1 |  |  |  |
+| `lmtest` | 1 |  |  |  | 1 |  |  |  |
+| `Matrix` | 1 |  |  |  | 1 |  |  |  |
+| `nnet` | 1 |  |  |  | 1 |  |  |  |
+| `ordinal` | 1 |  |  |  | 1 |  |  |  |
+| `qvcalc` | 1 | 1 |  |  |  |  |  |  |
+| `tableone` | 1 |  |  |  | 1 |  |  |  |
+| `tidyr` | 1 |  |  |  | 1 |  |  |  |
+| `timeROC` | 1 |  |  |  | 1 |  |  |  |
+
+## 性質ごと
+
+`topic:` のタグ: 分野を横断する性質。本文への決まったパターンで付け、漏れや誤りは手で直します。
+
+| 性質 | 件数 | 意味 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
+|---|---|---|---|---|---|---|---|---|---|
+| `tail` | 77 | 遠い裾と非常に小さい確率 | 35 | 21 | 4 | 17 |  |  |  |
+| `cancellation` | 58 | 引き算や近い値による桁落ち | 24 | 12 |  | 18 | 3 |  | 1 |
+| `overflow` | 241 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 27 | 159 |  | 54 | 1 |  |  |
+| `scale` | 117 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 7 | 70 | 1 | 39 |  |  |  |
+| `ties` | 40 | 同順位 | 2 | 7 | 5 | 19 | 5 | 2 |  |
+| `degenerate` | 103 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 10 | 21 | 4 | 59 | 8 |  | 1 |
+| `missing` | 46 | 欠測値 (データの NA・NaN) |  | 10 | 2 | 29 | 3 | 2 |  |
+| `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
+| `validation` | 118 | 入力の検査: 一方でエラー、他方で通るもの | 1 | 12 | 7 | 89 | 9 |  |  |
+| `convergence` | 110 | 反復と最適化: 止まる所、最大点、初期値 | 22 | 19 | 5 | 53 | 8 | 1 | 2 |
+| `random` | 67 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 3 | 8 | 2 | 49 | 1 | 4 |  |
+| `exact` | 42 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 2 | 9 | 3 |  |  |
+| `large` | 44 | 大きな規模: 速さ、メモリ、大きさの上限 | 5 | 9 | 1 | 28 | 1 |  |  |
+| `interface` | 43 | 入出力: 名前、引数、オプション、結果の形 |  | 1 |  | 37 | 4 | 1 |  |
+| `output` | 102 | メッセージ、警告、表示、ラベル | 1 | 24 | 4 | 67 | 5 | 1 |  |
+| `intervals` | 73 | 信頼区間と予測区間 | 3 | 12 | 10 | 38 | 6 | 4 |  |
+| `p-values` | 81 | p 値と検定統計量 | 17 | 11 | 7 | 40 | 6 |  |  |
+| `r-version` | 38 | R やパッケージの版による | 10 | 8 | 6 | 10 | 4 |  |  |
+| `platform` | 7 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  |  | 6 | 1 |  |  |
+| `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
+| `weights` | 94 | 重み (ケース・度数・抽出) | 4 | 24 | 3 | 55 | 4 | 3 | 1 |
+| `dates-calendar` | 2 | 日付と暦 |  |  | 1 | 1 |  |  |  |
 
 ## 版ごと
 
-| 版 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` |
-|---|---|---|---|---|---|---|---|
-| 1.11.0 | 17 |  | 1 |  | 16 |  |  |
-| 1.12.0 | 12 |  | 1 |  | 11 |  |  |
-| 1.13.0 | 16 |  | 1 |  | 15 |  |  |
-| 1.14.0 | 7 |  | 1 |  | 6 |  |  |
-| 1.15.0 | 6 |  |  |  | 6 |  |  |
-| 1.16.0 | 8 |  | 2 |  | 6 |  |  |
-| 1.17.0 | 12 |  | 2 |  | 7 | 3 |  |
-| 1.18.0 | 15 |  | 4 |  | 11 |  |  |
-| 1.19.0 | 12 |  | 2 |  | 9 | 1 |  |
-| 1.20.0 | 18 | 2 | 2 | 7 | 6 |  | 1 |
-| 1.21.0 | 13 |  | 1 |  | 11 |  | 1 |
-| 1.22.0 | 6 |  | 1 |  | 3 | 1 | 1 |
-| 1.23.0 | 9 |  | 1 |  | 7 |  | 1 |
-| 1.24.0 | 7 |  | 1 | 1 | 5 |  |  |
-| 1.25.0 | 12 |  |  |  | 11 |  | 1 |
-| 1.26.0 | 10 | 1 | 2 | 1 | 6 |  |  |
-| 1.27.0 | 11 | 1 | 1 |  | 8 |  | 1 |
-| 1.28.0 | 7 | 1 | 2 | 1 | 2 |  | 1 |
+| 版 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
+|---|---|---|---|---|---|---|---|---|
+| 1.11.0 | 17 |  | 1 |  | 16 |  |  |  |
+| 1.12.0 | 12 |  | 1 |  | 11 |  |  |  |
+| 1.13.0 | 16 |  |  |  | 15 |  | 1 |  |
+| 1.14.0 | 7 |  |  |  | 7 |  |  |  |
+| 1.15.0 | 6 |  |  |  | 5 | 1 |  |  |
+| 1.16.0 | 8 |  | 1 |  | 7 |  |  |  |
+| 1.17.0 | 12 |  | 1 |  | 8 | 3 |  |  |
+| 1.18.0 | 15 | 1 | 3 |  | 11 |  |  |  |
+| 1.19.0 | 12 |  | 2 |  | 9 | 1 |  |  |
+| 1.20.0 | 18 | 2 |  | 7 | 7 | 1 | 1 |  |
+| 1.21.0 | 13 | 1 |  |  | 11 |  | 1 |  |
+| 1.22.0 | 6 |  | 1 |  | 3 | 1 | 1 |  |
+| 1.23.0 | 9 |  | 1 |  | 7 |  | 1 |  |
+| 1.24.0 | 7 |  | 1 | 1 | 5 |  |  |  |
+| 1.25.0 | 12 |  |  |  | 11 |  | 1 |  |
+| 1.26.0 | 10 | 1 | 2 | 1 | 6 |  |  |  |
+| 1.27.0 | 11 | 1 | 1 |  | 8 |  | 1 |  |
+| 1.28.0 | 7 | 1 | 1 | 1 | 3 |  | 1 |  |
 
 ## R やパッケージの作者への報告
 
@@ -102,31 +227,86 @@
 | R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | 不明 (要確認) |  |  | D0804 |
 | R008 | forecast | ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early | 候補 |  |  | D0801 |
 | R009 | forecast | croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds | 候補 |  |  | D0805 |
-| R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 候補 |  |  | D0242 |
+| R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 候補 |  |  | D0242, D0244 |
 | R011 | R (stats) | The third derivative divides by h once instead of h^2 | 不明 (要確認) |  |  | D0574 |
 | R012 | MASS | predict.polr ignores the offset of newdata | 候補 |  |  |  |
 | R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | 候補 |  |  | D0803 |
 | R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 候補 |  |  | D0807 |
 | R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | 候補 |  |  | D0262, D0263 |
+| R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | 候補 |  |  | D0068 |
+| R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | 候補 |  |  | D0071 |
+| R018 | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval | 候補 |  |  | D0078, D0079 |
+| R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | 候補 |  |  | D0081 |
+| R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | 候補 |  |  | D0086 |
+| R021 | R (stats) | glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici | 候補 |  |  | D0087 |
+| R022 | R (stats) | gaussian()$aic with prior weights 0: The gaussian family's aic takes log | 候補 |  |  | D0101 |
+| R023 | R (stats) | residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi | 候補 |  |  | D0102 |
+| R024 | R (stats) | optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola | 候補 |  |  | D0106 |
+| R025 | nortest | pearson.test: A value whose pnorm rounds to 1 falls in class k + 1 | 候補 |  |  | D0134 |
+| R026 | psych | fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal | 候補 |  |  | D0135, D0136 |
+| R027 | R (stats) | qbinom with log.p = TRUE and a deep log p: qbinom | 候補 |  |  | D0192 |
+| R028 | R (stats) | qhyper near p = 1: qhyper | 候補 |  |  | D0220 |
+| R029 | R (base) | besselY for large x and fractional order: besselY | 候補 |  |  | D0231 |
+| R030 | R (base) | isSymmetric (used by eigen): isSymmetric compares absolutely when mean \|a\| <= 100 eps | 候補 |  |  | D0260 |
+| R031 | R (base) | merge on several keys: The keys of several columns are pasted with "\r" | 候補 |  |  | D0261 |
+| R032 | R (stats) | quade.test with a missing value: A block with a missing value is dropped but still counted in b | 候補 |  |  | D0280 |
+| R033 | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0): order = 0 silently returns the identity matrix instead of an error or | 候補 |  |  | D0286 |
+| R034 | R (base) | qr.solve of a LAPACK QR: A LAPACK QR always reports rank min | 候補 |  |  | D0289 |
+| R035 | R (stats) | mauchly.test with one tested dimension: With one tested dimension W = 1 and p = 1 whatever the data | 候補 |  |  | D0346 |
+| R036 | R (stats) | pbeta with a shape 0 or Inf: The point masses are checked before q <= 0 | 候補 |  |  | D0359 |
+| R037 | R (stats) | integrate over reversed infinite ranges: integrate | 候補 |  |  | D0374 |
+| R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | 候補 |  |  | D0658, D0660, D0661, D0662 |
+| R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | 候補 |  |  | D0663 |
 
 ## R の誤りが疑われる・確かめられた項目
 
-| 番号 | 判定 | 報告 | 本文 |
-|---|---|---|---|
-| D0242 | 疑い | R010 | タイがあり exact を指定しない (または TRUE) ansari.test(conf.int = TRUE) — エラー "object 'cint' not found" (両方の標本が 50 未満だと R … |
-| D0262 | 疑い | R015 | JonckheereTerpstraTest (DescTools) の両側 p 値 — 1 を超えることがある — 最大 1 |
-| D0263 | 疑い | R015 | R 4.6 での JonckheereTerpstraTest (DescTools 0.99.60) の正確な p 値 — 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の x) で … |
-| D0574 | 疑い | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
-| D0799 | 確定 | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
-| D0800 | 確定 | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
-| D0801 | 疑い | R008 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 |
-| D0803 | 疑い | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 |
-| D0804 | 確定 | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
-| D0805 | 疑い | R009 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 hw(initial = "simple") の区間は模型の beta … |
-| D0807 | 疑い | R014 | 欠損のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
-| D0845 | 疑い | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
-| D0866 | 確定 | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
-| D0890 | 確定 | R005 | pROC: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の median は pROC の中央の値 (反復の中央値) です … |
+| 番号 | 判定 | パッケージ | 報告 | 本文 |
+|---|---|---|---|---|
+| D0068 | 疑い | epiR | R016 | epiR のオッズ比のスコア区間 (epi.2by2 の OR.strata.score) — 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど … |
+| D0071 | 疑い | Exact | R017 | Exact の両側 "square" の Boschloo 検定 — 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 … |
+| D0078 | 疑い | base-r | R018 | wilcox.test(x, conf.int = TRUE) (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) — 下端を P(V > v) <= alpha' … |
+| D0079 | 疑い | base-r | R018 | wilcox.test(x, y, conf.int = TRUE) の正確法で、同順位がある場合 (R 4.6 の条件付き区間) — 最初や最後の差にある端の裾を 0 と報告し、水準を過大にする … |
+| D0081 | 疑い | base-r | R019 | 不一致の 2 セルの差が 1 未満の小数の度数での mcnemar.test (2 x 2、連続性補正) — (abs(b - c) - 1)^2 / (b + c) … |
+| D0086 | 疑い | dunn.test | R020 | 同順位の p 値がある dunn.test の段階的な調整 (holm、hs、hochberg、bh、by) — 同順位を比較の順に順位付けし、同じ p 値に違う調整値が付く (holm で … |
+| D0087 | 調査中 |  | R021 | IRLS のステップで deviance が増える glm (すべての重みが 1000 の binomial の y ~ x) — glm.fit はそのステップを受け入れる。deviance は … |
+| D0101 | 疑い |  | R022 | 重み 0 の行がある gaussian glm の AIC — Inf。family の aic がその行の重みの log(0) を取り、n にも数える — その行は尤度に入れない (すべての … |
+| D0102 | 調査中 | base-r | R023 | 残差自由度のない residuals(glm, "deviance") — すべての行で 0。収束していない当てはめでも 0 (deviance 0.34 で残差 0) — 各行の寄与から計算する。二乗和が … |
+| D0106 | 疑い |  | R024 | optim(method = "CG") — cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 … |
+| D0134 | 疑い | nortest | R025 | nortest の pearson.test で、pnorm が 1 に丸まる値 (平均より約 8.3 sd 以上大きい外れ値) がある場合 — その値は k + 1 番目の区間になり、tabulate … |
+| D0135 | 疑い | psych | R026 | psych の omega (minres) で独自因子分散が下限 0.005 に張り付く場合 (Heywood) — fa は L-BFGS-B に、非対角の目的関数ではなく、対角を含めた残差の二乗和の勾配を渡す。2 … |
+| D0136 | 疑い | psych | R026 | 項目の相関行列が特異な場合の psych の alpha (同じ項目の重複、ほかの項目の和の項目、項目数が被験者数以上。Issue #468) — G6 を smc から求める。擬似逆行列と [0, 1] … |
+| D0192 | 疑い |  | R027 | qbinom(-1e10, 1e5, 0.01, log.p = TRUE) — 37 (探索が途中で止まる) — 0 (F(0) ≈ e^-1005 は e^-1e10 を超える) |
+| D0220 | 疑い |  | R028 | qhyper(1 - 1e-15, 1e4, 1e5, 5000) — 5000 — 617 (定義どおり) |
+| D0231 | 疑い |  | R029 | besselY(1e6, -2.75) — -4.1e-4 — -2.8030753997749413e-5 |
+| D0242 | 疑い | base-r | R010 | タイがあり exact を指定しない (または TRUE) ansari.test(conf.int = TRUE) — エラー "object 'cint' not found" (両方の標本が 50 未満だと R … |
+| D0244 | 疑い | base-r | R010 | ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE) (正確な方法で、標本の比 x / y >= 0 がない: x がすべて 0 の片側、y … |
+| D0260 | 疑い |  | R030 | matrix(c(1, 3, 2, 4), 2) * 1e-60 のような小さな非対称行列の eigen() — 対称とみなす (平均 \\|a\\| <= 100 eps で isSymmetric が絶対差で比べる) … |
+| D0261 | 疑い |  | R031 | 値に "\r" を含む複数キー、または NA と文字列 "NA" での merge() — 異なるキーの行が結合される (キーを "\r" で連結するため) — 等しいキーだけを結合 |
+| D0262 | 疑い | DescTools | R015 | JonckheereTerpstraTest (DescTools) の両側 p 値 — 1 を超えることがある — 最大 1 |
+| D0263 | 疑い | DescTools, clinfun | R015 | R 4.6 での JonckheereTerpstraTest (DescTools 0.99.60) の正確な p 値 — 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の x) で … |
+| D0280 | 疑い | base-r | R032 | 欠測値のあるブロック (行) を含む quade.test(y)。例: y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17), c(13,15,18) … |
+| D0286 | 疑い | expm | R033 | expm の expm(matrix(c(0, 0, 1, 0), 2), method = "Pade", order = 0) ("Taylor"、"PadeO"、"TaylorO" も) — 単位行列 (正しくは … |
+| D0289 | 調査中 | base-r | R034 | qr.solve(qr(matrix(c(1, 2, 2, 4), 2), LAPACK = TRUE), c(3, 6)) (ランク落ちの LAPACK の分解) — (8, -2.5)。LAPACK … |
+| D0346 | 疑い |  | R035 | 検定する次元が 1 の mauchly.test (X = ~1 で測定が 2 回、または M が X より 1 次元だけ大きい) — データによらず W = 1、p = 1 (1 次元は常に球面性を満たす。χ² … |
+| D0359 | 疑い |  | R036 | pbeta(-1, 0, 2)、pbeta(-1, 0, 0) (形状が無限大のときも) — 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる — 0 |
+| D0374 | 疑い |  | R037 | integrate(f, 0, -Inf)、integrate(f, Inf, 1)、integrate(f, Inf, -Inf)、integrate(f, Inf, Inf) — (0, Inf)、(-Inf … |
+| D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
+| D0631 | 確定 | survival |  | id のある区切りの時刻と survival 3.8-12 より前の版: 計数過程データで id を指定したとき、同じ被験者の次の行が始まる時刻で終わる行は、打ち切りでも曲線の時刻でもありません。survival … |
+| D0658 | 疑い | epiR | R038 | 同等性の検出力 (epiSsequb・epiSsequc): epiR の検出力は負になることがあり (epi.ssequc(0.3, 0.3, sigma = 0.25, delta = 0.05, n = 40) … |
+| D0660 | 疑い | epiR | R038 | 平均の equality の検出力 (epiSsequc、type: "equality"): epiR は内部のエラー (object 'n.treat' not found) で止まります。rStats.js … |
+| D0661 | 疑い | epiR | R038 | 割付が不均等な場合の比率の優越性の検出力 (epiSssupb): epiR の値は、出力から見つけたどの式にも従いません。 rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR … |
+| D0662 | 疑い | epiR | R038 | power が 0 か 1 のときの epiR の内部のエラー (object 'rval' not found) は、rStats.js では独自の文言の RangeError です。 |
+| D0663 | 調査中 | exact2x2 | R039 | errbound = 0 の powerPaired2x2: exact2x2 の値は正確な検出力ではありません (pb = 0.5、pc = 0.3、 npairs = 40 で … |
+| D0799 | 確定 |  | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
+| D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
+| D0801 | 疑い |  | R008 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 |
+| D0803 | 疑い |  | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 |
+| D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
+| D0805 | 疑い |  | R009 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 hw(initial = "simple") の区間は模型の beta … |
+| D0807 | 疑い | base-r | R014 | 欠損のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
+| D0845 | 疑い | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
+| D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
+| D0890 | 確定 | pROC | R005 | pROC: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の median は pROC の中央の値 (反復の中央値) です … |
 
 ## 対応が必要なもの
 
@@ -145,3 +325,28 @@
 - R013 candidate: decide whether to send (forecast: auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one)
 - R014 candidate: decide whether to send (forecast: meanf with missing values uses the length instead of the number of observed values)
 - R015 candidate: decide whether to send (DescTools: JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6)
+- R016 candidate: decide whether to send (epiR: epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate)
+- R017 candidate: decide whether to send (Exact: exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity)
+- R018 candidate: decide whether to send (R (stats): wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval)
+- R019 candidate: decide whether to send (R (stats): mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1)
+- R020 candidate: decide whether to send (dunn.test: step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons)
+- R021 candidate: decide whether to send (R (stats): glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici)
+- R022 candidate: decide whether to send (R (stats): gaussian()$aic with prior weights 0: The gaussian family's aic takes log)
+- R023 candidate: decide whether to send (R (stats): residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi)
+- R024 candidate: decide whether to send (R (stats): optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola)
+- R025 candidate: decide whether to send (nortest: pearson.test: A value whose pnorm rounds to 1 falls in class k + 1)
+- R026 candidate: decide whether to send (psych: fa (minres gradient), smc (for alpha's G6): fa passes L-BFGS-B the gradient of an objective with the diagonal)
+- R027 candidate: decide whether to send (R (stats): qbinom with log.p = TRUE and a deep log p: qbinom)
+- R028 candidate: decide whether to send (R (stats): qhyper near p = 1: qhyper)
+- R029 candidate: decide whether to send (R (base): besselY for large x and fractional order: besselY)
+- R030 candidate: decide whether to send (R (base): isSymmetric (used by eigen): isSymmetric compares absolutely when mean |a| <= 100 eps)
+- R031 candidate: decide whether to send (R (base): merge on several keys: The keys of several columns are pasted with "\r")
+- R032 candidate: decide whether to send (R (stats): quade.test with a missing value: A block with a missing value is dropped but still counted in b)
+- R033 candidate: decide whether to send (expm: expm(method = "Pade" | "Taylor" | ..., order = 0): order = 0 silently returns the identity matrix instead of an error or)
+- R034 candidate: decide whether to send (R (base): qr.solve of a LAPACK QR: A LAPACK QR always reports rank min)
+- R035 candidate: decide whether to send (R (stats): mauchly.test with one tested dimension: With one tested dimension W = 1 and p = 1 whatever the data)
+- R036 candidate: decide whether to send (R (stats): pbeta with a shape 0 or Inf: The point masses are checked before q <= 0)
+- R037 candidate: decide whether to send (R (stats): integrate over reversed infinite ranges: integrate)
+- R038 candidate: decide whether to send (epiR: epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs)
+- R039 candidate: decide whether to send (exact2x2: power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power)
+- D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d

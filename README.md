@@ -174,7 +174,7 @@ single scalar random-effects term: `glmer("y ~ x + (1 | g)", d, { family: "poiss
 coefficient table with p-values, `glmerAnova` the ANOVA table or the likelihood-ratio comparison of glmer, lmer and
 glm fits, and `glmerPredict` and `lmerPredict` the predictions (at new data, with some or none of the random
 effects, with standard errors). As for `lmer`, the estimates are the exact optimum; see the
-[differences](docs/differences-from-r.md#mixed-models) for the standard errors and `nAGQ > 1`.
+[differences](docs/differences-from-r.md#design-choice-mixed-models) for the standard errors and `nAGQ > 1`.
 
 `confintLmer` and `confintGlmer` give confidence intervals for fitted models (profile likelihood by default, or
 Wald intervals with `method: "Wald"`). `simulateLmer` and `simulateGlmer` simulate response data from a fitted model;
@@ -277,7 +277,7 @@ everyday use:
 - Input for which the result is not defined is an error, also where R returns NaN or a meaningless value (for
   example `mcnemarTest` on a table without discordant pairs, or `lu` of a matrix with NaN). The distribution
   functions (d/p/q/r) return NaN for invalid parameters, as R. See
-  [the general differences](docs/differences-from-r.md#general).
+  [the general differences](docs/differences-from-r.md#design-choice-general).
 - A computation that would allocate more than 2^24 values in one array or run for more than about 10 seconds throws
   a RangeError before it starts; the exact tests suggest `exact: false`. R computes most of these however long they
   take. See [Limits](docs/performance.md#limits).
