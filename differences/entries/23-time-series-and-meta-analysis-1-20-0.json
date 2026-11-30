@@ -1,0 +1,811 @@
+{
+  "section": {
+    "en": "Time series and meta-analysis (1.20.0)",
+    "ja": "時系列とメタ分析 (1.20.0)"
+  },
+  "entries": [
+    {
+      "id": "D0799",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `predictHoltWinters`, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at fixed\n  positions, R Bugzilla 19369).",
+        "ja": "- `predictHoltWinters` の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。"
+      },
+      "functions": [
+        "predictHoltWinters"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "section",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "outside reading of R's source (the user); reported as R Bugzilla 19369"
+      },
+      "reports": [
+        "R001"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0800",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `stl` with robustness weights: 6 times the true median of |R| (R takes a wrong order statistic for some even\n  lengths, R Bugzilla 19370).",
+        "ja": "- `stl` の頑健化の重み: |R| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。"
+      },
+      "functions": [
+        "stl"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "section",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "outside reading of R's source (the user); reported as R Bugzilla 19370"
+      },
+      "reports": [
+        "R002"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0801",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `forecastEts`: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval\n  coefficients, as the model defines them; `ets`'s amse for damped trends likewise.",
+        "ja": "- `forecastEts`: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。\n  `ets` の減衰傾向の amse も同じです。"
+      },
+      "functions": [
+        "ets",
+        "forecastEts"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "section",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the model's definition (Hyndman et al. 2008) against forecast's output (experiments/tsmeta120-log.md)"
+      },
+      "reports": [
+        "R008"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0802",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `hw(seasonal = \"multiplicative\")` and `ets` in general are optimised to the optimum (R's optimiser can stop at a\n  worse point; the log-likelihood is then higher in rStats.js and the forecasts can differ by a few percent on short\n  series).",
+        "ja": "- `hw(seasonal = \"multiplicative\")` と `ets` は最適点まで最適化します (R の最適化はより悪い点で止まることがあり、\n  そのとき rStats.js の対数尤度の方が高く、短い系列では予測が数 % 違うことがあります)。"
+      },
+      "functions": [
+        "ets",
+        "hw"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": "an optimiser stopping early, not a wrong formula"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0803",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `autoArima`'s stepwise search continues from the best model's own neighbours (R skips the neighbours without the\n  constant after ARIMA(0,d,0) without one).",
+        "ja": "- `autoArima` の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの\n  近傍を飛ばします)。"
+      },
+      "functions": [
+        "autoArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "section",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the search as described (Hyndman and Khandakar 2008) against forecast's output"
+      },
+      "reports": [
+        "R013"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0804",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `ndiffs(test = \"pp\")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current one);\n  `ocsbTest` with a lag method compares the lags 0..maxlag and uses the chosen one (forecast reports and uses one lag\n  less).",
+        "ja": "- `ndiffs(test = \"pp\")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。\n  ラグの選び方を指定した `ocsbTest` は 0..maxlag を比べ、選んだラグを使います (forecast は 1 つ少ないラグを報告し使います)。"
+      },
+      "functions": [
+        "ndiffs",
+        "ocsbTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "section",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "outside reading of the sources (the user, 1.20.0 session 40): urca builds the statistic with y_t; forecast's ocsb is off by one"
+      },
+      "reports": [
+        "R006",
+        "R007"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0805",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives\n  each quarter its share; `hw(initial = \"simple\")`'s intervals use the model's beta; `thetaf` with a seasonal\n  adjustment reseasonalises the interval bounds and gives the residuals y - fitted.",
+        "ja": "- `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。\n  `hw(initial = \"simple\")` の区間は模型の beta を使います。季節調整のある `thetaf` は区間の端を季節に戻し、残差は\n  y − 当てはめ値です。"
+      },
+      "functions": [
+        "croston",
+        "easter",
+        "hw",
+        "thetaf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "section",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the methods' definitions against forecast's output (1.20.0)"
+      },
+      "reports": [
+        "R009"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0806",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `rma` and the meta functions: REML is iterated to its maximum (metafor stops at an absolute change of 1e-5, which\n  can leave a small positive tau2).",
+        "ja": "- `rma` とメタ分析の関数: REML を最大点まで反復します (metafor は変化が絶対値で 1e-5 を下回ると止まり、小さな正の\n  tau2 が残ることがあります)。"
+      },
+      "functions": [
+        "rma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": "a stopping rule, not a wrong formula"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0807",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `meanf` with a missing value: the interval uses the number of observed values (R uses the length).",
+        "ja": "- 欠損のある `meanf`: 区間に観測値の数を使います (R は長さを使います)。"
+      },
+      "functions": [
+        "meanf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "section",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the interval's n: the observed values, against forecast's output"
+      },
+      "reports": [
+        "R014"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0808",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `ets`, `hw`, `holtWinters`, `thetaf` and the tests do not depend on the scale of the series; `arima`,\n  `forecastArima`, `autoArima` and `ar` give R's fits at ordinary scales and stay exact beyond 1e±60. From 1e-300 to\n  2^1000 the forecasts are equivariant and the statistics invariant. R's ets, hw and HoltWinters move by 2-40% at\n  1e-150 times a series, and most of R's fits and tests fail beyond 1e±150.",
+        "ja": "- `ets`・`hw`・`holtWinters`・`thetaf` と検定は系列の尺度によりません。`arima`・`forecastArima`・`autoArima`・`ar` は\n  ふつうの尺度で R と同じ当てはめを返し、1e±60 を超えても正確です。1e-300 から 2^1000 まで、予測は同変、統計量は\n  不変です。R の ets・hw・HoltWinters は系列を 1e-150 倍すると 2〜40% 動き、R の当てはめと検定の多くは 1e±150 を\n  超えると失敗します。"
+      },
+      "functions": [
+        "ar",
+        "arima",
+        "autoArima",
+        "ets",
+        "forecastArima",
+        "holtWinters",
+        "hw",
+        "thetaf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0809",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `netmeta` and its functions are equivariant in TE and seTE from 1e-300 to 1e300 (R's fails from 1e±10 on with a\n  singular system); the meta functions likewise (`confintRma`'s Q-profile bounds were wrong away from unit scale\n  before 1.20.0), and `rma` / `metareg` take moderators of any scale or with a large common value.",
+        "ja": "- `netmeta` とその関数は TE と seTE を 1e-300 倍から 1e300 倍しても同変です (R は 1e±10 から特異な連立方程式で\n  失敗します)。メタ分析の関数も同じです (`confintRma` の Q-profile の端は、1.20.0 より前は単位から離れた尺度で\n  誤っていました)。`rma`・`metareg` は、どの尺度の説明変数も、大きな共通の値を含む説明変数も受け付けます。"
+      },
+      "functions": [
+        "confintRma",
+        "metareg",
+        "netmeta",
+        "rma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0810",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- Statistics that do not depend on a common value (the unit-root and stationarity tests, Box.test, acf, the seasonal\n  coefficients of tslm) are exact for a series plus 1e15; R's lose digits there (acf about 1e-9 at + 1e8).",
+        "ja": "- 共通の値によらない統計量 (単位根と定常性の検定、Box.test、acf、tslm の季節の係数) は、系列に 1e15 を足しても\n  正確です。R はそこで桁を失います (acf は + 1e8 で約 1e-9)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0811",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- An infinite value is an error in every time-series function (R fails with various messages or returns NaN), except\n  `acf` / `pacf` / `ccf` and the arithmetic filters (`tsFilter`, `diffinv`, `ma`), which behave as R's.",
+        "ja": "- 無限大の値は、すべての時系列の関数でエラーです (R はさまざまなメッセージで失敗するか NaN を返します)。ただし\n  `acf`・`pacf`・`ccf` と算術のフィルタ (`tsFilter`・`diffinv`・`ma`) は R と同じに振る舞います。"
+      },
+      "functions": [
+        "acf",
+        "ccf",
+        "diffinv",
+        "ma",
+        "pacf",
+        "tsFilter"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0812",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by\n  the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf`\n  (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`,\n  `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`; elsewhere they are errors, as in R.",
+        "ja": "- 欠損値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`。そのほかでは R と同じくエラーです。"
+      },
+      "functions": [
+        "arima",
+        "boxCoxLambda",
+        "boxTest",
+        "ets",
+        "holt",
+        "hw",
+        "kpssTest",
+        "mstl",
+        "naInterp",
+        "naive",
+        "ndiffs",
+        "nsdiffs",
+        "rwf",
+        "ses",
+        "snaive",
+        "stlf",
+        "tsclean",
+        "tslm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0813",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- Short series as R: `ets` drops the seasonal component when n <= m and fits models with n <= (number of parameters)\n  + 4 by simple starting values without a likelihood; `autoArima` limits the seasonal orders to n / (3m) and uses the\n  AIC below four values, and returns the exact fit of a constant or polynomial series (sigma2 = 0); `hw` needs m + 3\n  values. Where R returns NA forecasts (ets's simple seasonal fits below two periods) or NaN statistics (terasvirta and\n  white on 3-5 values, pp on 3, po with collinear columns), rStats.js gives an error.",
+        "ja": "- 短い系列は R と同じ: `ets` は n ≤ m で季節を落とし、n ≤ (パラメタの数) + 4 の模型は尤度を使わず簡単な初期値で\n  当てはめます。`autoArima` は季節の次数を n / (3m) までにし、4 点未満では AIC を使い、定数や多項式の系列には\n  完全な当てはめ (sigma2 = 0) を返します。`hw` は m + 3 点を要します。R が NA の予測 (2 周期未満での ets の季節の\n  簡単な当てはめ) や NaN の統計量 (3〜5 点の terasvirta と white、3 点の pp、共線な列の po) を返すところは、\n  rStats.js ではエラーです。"
+      },
+      "functions": [
+        "autoArima",
+        "ets",
+        "hw"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0814",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- A constant series: `ets` forecasts the constant (the model asked for at its starting parameters); `stl` with\n  robustness weights and `tsoutliers` handle exact fits (R's results there come from rounding noise).",
+        "ja": "- 定数の系列: `ets` はその定数を予測します (指定の模型を出発点のパラメタで)。頑健化した `stl` と `tsoutliers` は\n  完全な当てはめを扱えます (R の結果はそこでは丸め誤差によります)。"
+      },
+      "functions": [
+        "ets",
+        "stl",
+        "tsoutliers"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0815",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- `netmeta`: a network without heterogeneity degrees of freedom reports tau2 as NaN (R's NA); missing TE / seTE and\n  seTE <= 0 are errors (R drops those comparisons with a warning).",
+        "ja": "- `netmeta`: 異質性の自由度のない網では tau2 を NaN とします (R の NA)。TE・seTE の欠損と seTE ≤ 0 はエラーです\n  (R はその比較を警告付きで除きます)。"
+      },
+      "functions": [
+        "netmeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0816",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Not supported"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "対応していないもの"
+        ]
+      },
+      "version": "1.20.0",
+      "text": {
+        "en": "- Plots; `netmeasures`' mean path length and minimal parallelism (the direct evidence proportion only); `supsmu`\n  keeps tied x as separate points (R returns the unique x).",
+        "ja": "- 図。`netmeasures` の平均経路長と最小並列性 (直接のエビデンスの割合だけを返します)。`supsmu` は同じ x を別の点として\n  扱います (R は重複のない x を返します)。"
+      },
+      "functions": [
+        "netmeasures",
+        "supsmu"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

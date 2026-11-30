@@ -1,0 +1,666 @@
+{
+  "section": {
+    "en": "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+    "ja": "自己相関・対応分析・非計量の尺度法 (1.11.0)"
+  },
+  "entries": [
+    {
+      "id": "D0694",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Lags are integer observation offsets. R time-series classes, calendar-time lag units and `frequency` metadata are not represented.",
+        "ja": "- ラグは整数の観測単位です。R の `ts` クラス、暦時間のラグ単位、`frequency` メタデータは表現しません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0695",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- `ccf` accepts two equal-length numeric arrays; it does not align unequal `ts` ranges.",
+        "ja": "- `ccf` は同じ長さの数値配列を受け取り、長さの異なる `ts` の期間を自動整列しません。"
+      },
+      "functions": [
+        "ccf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0696",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- `naAction` supports only `\"fail\"` and pairwise `\"pass\"`; R's full set of missing-value policies is not exposed.",
+        "ja": "- `naAction` は `\"fail\"` とペア単位の `\"pass\"` のみです。R の欠測値処理の全選択肢は公開していません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0697",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- PACF uses the ordinary double-precision Durbin–Levinson recursion. The `acf_long_partial_exact` fixture compares a 5,000-point random-walk series with an independent 200-bit reference: rStats.js's maximum absolute error is `1.9e-13`, versus `5.0e-12` for R 4.6.2.",
+        "ja": "- PACF は通常の double 精度による Durbin–Levinson 再帰を使います。`acf_long_partial_exact` fixture では 5,000 点のランダムウォーク系列を独立した 200 ビット参照値と照合し、rStats.js の最大絶対誤差は `1.9e-13`、R 4.6.2 は `5.0e-12` です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0698",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`acf`, `pacf` and `ccf`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`acf`、`pacf`、`ccf`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Correlations are evaluated after scale normalization for extreme magnitudes and large common offsets. Covariance results still obey IEEE-754 representability: a mathematically out-of-range covariance can be returned as zero or infinity.",
+        "ja": "- 極端な尺度や大きな共通オフセットでは、相関計算を正規化してから行います。共分散は IEEE-754 の表現範囲に従うため、数学的に表現範囲外の値は 0 または無限大になります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0699",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Supplementary row and column indices are one-based. `caCoord` is a convenience function for selecting the row/column map scaling; it is not a direct replacement for R's plotting method.",
+        "ja": "- 補助行・補助列のインデックスは 1 始まりです。`caCoord` は行・列の布置図の尺度を選ぶ補助関数で、R の描画メソッドそのものではありません。"
+      },
+      "functions": [
+        "caCoord"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0700",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Singular-vector signs are oriented deterministically. A valid R result may use the opposite sign on an axis while representing the same solution.",
+        "ja": "- 特異ベクトルの符号は決定的な規則でそろえます。同じ解でも、R が軸の符号を逆にして返す場合があります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0701",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- One-row, one-column and independent tables return a zero-inertia result with a zero singular value; summary tables remain available for these cases.",
+        "ja": "- 1 行、1 列、独立な表は、特異値 0 のゼロ慣性結果として返します。これらのケースでも要約表を取得できます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0702",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- The implemented variants are adjusted, indicator and Burt analyses. JCA is explicitly unsupported.",
+        "ja": "- 実装している方式は adjusted、indicator、Burt です。JCA は明示的に未対応です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0703",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Input is a data frame of categorical columns, not a precomputed contingency table. Rows containing missing or non-string entries are omitted and counted in `omitted`.",
+        "ja": "- 入力はカテゴリ列からなるデータフレームで、計算済みの分割表ではありません。欠測値または文字列以外を含む行は除外し、件数を `omitted` に返します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0704",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Supplementary variables and category subsets use one-based indices. Singular-axis signs are deterministic and may differ from R's orientation.",
+        "ja": "- 補助変数とカテゴリ部分集合のインデックスは 1 始まりです。特異軸の符号は決定的にそろえるため、R と向きが異なることがあります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0705",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Both accept the package's `DistResult` representation; the default starting configuration is classical MDS (`cmdscale`).",
+        "ja": "- どちらもパッケージの `DistResult` を受け取り、既定の初期配置は古典的多次元尺度法 (`cmdscale`) です。"
+      },
+      "functions": [
+        "cmdscale"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0706",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- For tied dissimilarities, pairs are sorted by increasing dissimilarity and ties retain the lower-triangle column order of R's condensed `dist` vector. Each pair remains a separate isotonic observation; tied dissimilarities are not pooled.",
+        "ja": "- 非類似度が同点の対は、非類似度の昇順に並べた後、R の `dist` の圧縮ベクトルに対応する下三角の列優先順を保ちます。各対を個別の観測として isotonic 回帰に渡し、同点の非類似度をまとめません。"
+      },
+      "functions": [
+        "dist"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0707",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Sammon's trace records the initial value, periodic updates and final stopping reason. Extreme dissimilarity scales are normalized internally and restored in the returned coordinates.",
+        "ja": "- Sammon の trace は初期値、定期的な更新値、最終停止理由を記録します。極端な非類似度尺度は内部で正規化し、返却座標を元の尺度に戻します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0708",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- `isoMDS` exposes the Minkowski power `p` and a stress trace. BFGS starts from the identity inverse Hessian in the original coordinates: neither the initial coordinates nor the inverse Hessian is normalized by scale. Its optimization path therefore depends on the starting scale, as R's does; no scale-equivariance guarantee is made. The optimizer was inferred from public R outputs, not translated from MASS source code.",
+        "ja": "- `isoMDS` は Minkowski 距離の指数 `p` と stress trace を公開します。BFGS は元の座標で単位行列から始め、初期座標も逆ヘッセ行列も尺度で正規化しません。そのため最適化の経路は R と同じく初期配置の尺度に依存し、尺度同変性は保証しません。最適化は R の公開出力から推定したもので、MASS のソースコードを移植したものではありません。"
+      },
+      "functions": [
+        "isoMDS"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0709",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- `isoMDS` follows R's iterates, but where R stops away from a minimum rStats.js goes on: on a 3 × 3 grid with tied\n  dissimilarities and on a small one-dimensional example R stops at a stress of 0.0038 and 0.0048 (percent) where\n  rStats.js reaches 0, a perfect monotone fit; on `eurodist` run to a tight tolerance R stops at 5.883548 in a flat valley\n  where rStats.js reaches 5.883535. The configurations then differ from R's. When a configuration distance is 0 (for\n  example a one-dimensional start with two equal values), the gradient is undefined and `isoMDS` returns the start\n  without moving, as R does.",
+        "ja": "- `isoMDS` は R と同じ反復をたどりますが、R が最小でない所で止まる場合は先へ進みます。同点の非類似度がある 3 × 3 の格子と\n  小さな 1 次元の例では、R は stress 0.0038 と 0.0048 (百分率) で止まり、rStats.js は 0 (完全に単調な当てはめ) に着きます。\n  `eurodist` を厳しい許容で回すと、R は平らな谷の途中の 5.883548 で止まり、rStats.js は 5.883535 に着きます。このとき配置は\n  R と違います。配置の距離が 0 のとき (例えば同じ値が 2 つある 1 次元の初期値) は勾配が定まらないので、R と同じく\n  動かずに初期値を返します。"
+      },
+      "functions": [
+        "isoMDS"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0710",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.11.0",
+      "text": {
+        "en": "- Coordinate signs are oriented deterministically. As with other SVD/MDS methods, sign differences alone do not indicate a different configuration.",
+        "ja": "- 座標軸の符号は決定的な規則でそろえます。SVD/MDS では符号だけの違いは別の配置を意味しません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "section": {
+    "en": "Multivariate analysis: manova, lda and cancor",
+    "ja": "多変量解析: manova・lda・cancor"
+  },
+  "entries": [
+    {
+      "id": "D0682",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **LDA discriminant directions:** the singular vectors do not have a uniquely determined sign. rStats.js chooses a deterministic orientation for each direction (the largest absolute coefficient is positive, with the first coefficient winning a tie). R may return the same direction with the opposite sign; predicted classes and posterior probabilities are unaffected.",
+        "ja": "- **LDA の判別方向:** 特異ベクトルの符号は一意に決まりません。rStats.js は、各方向で絶対値が最大の係数を正にする規則 (同点では先の係数) で符号を決定します。R は同じ方向を反対の符号で返すことがあります。予測クラスと事後確率は変わりません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0683",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Canonical correlation coefficients:** each canonical pair is defined up to a simultaneous sign change. rStats.js orients each x coefficient column so that its largest absolute entry is positive (the first entry wins a tie), then chooses the paired y sign to make the correlation positive. R may return a pair with both coefficient columns negated; canonical correlations are unchanged.",
+        "ja": "- **正準相関係数の符号:** 正準相関の各組は、x と y の係数列を同時に反転しても同じです。rStats.js は x の係数列で絶対値が最大の係数を正にし (同点では先の係数)、対応する y の符号は相関が正になるようにします。R は両方の係数列を反転した組を返すことがあります。正準相関自体は変わりません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

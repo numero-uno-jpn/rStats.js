@@ -1,0 +1,347 @@
+{
+  "section": {
+    "en": "Estimated marginal means (1.23.0)",
+    "ja": "推定周辺平均 (1.23.0)"
+  },
+  "entries": [
+    {
+      "id": "D0836",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- **dunnettx is exact.** R's `adjust = \"dunnettx\"` is its own approximation to Dunnett's distribution with correlations\n  1/2; rStats.js computes that distribution exactly (a double integral), so its p values and intervals differ from R's\n  by up to about 4 % (for 5 equal groups: 0.0060985 against R's 0.0062717).",
+        "ja": "- **dunnettx は厳密です。** R の `adjust = \"dunnettx\"` は相関 1/2 の Dunnett の分布への独自の近似です。rStats.js はその分布を\n  厳密に (2 重積分で) 計算するので、p 値と区間は R と最大 4 % ほど違います (等しい 5 群で 0.0060985、R は 0.0062717)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0837",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- **mvt is deterministic.** R's `adjust = \"mvt\"` uses mvtnorm's Monte Carlo integration (absolute error about 1e-3,\n  changing with the seed); rStats.js uses a randomised lattice rule with fixed shifts (error below 1e-5), the same\n  every time. Below 1e-4 its adjusted p value is m times the unadjusted one (Bonferroni's bound, close to the exact\n  value there unless the estimates are almost perfectly correlated). `pmvt`, `pmvnorm`, `qmvt` and `qmvnorm` are\n  deterministic in the same way.",
+        "ja": "- **mvt は決定的です。** R の `adjust = \"mvt\"` は mvtnorm のモンテカルロ積分 (絶対誤差は 1e-3 程度、種で変わる) です。rStats.js は\n  シフトを固定した乱数化格子則 (誤差 1e-5 未満) で、毎回同じ値です。1e-4 未満では調整した p 値を調整前の m 倍 (Bonferroni の\n  上界) とします (推定値がほぼ完全に相関していなければ、そこでは厳密な値に近い)。`pmvt`・`pmvnorm`・`qmvt`・`qmvnorm` も同じく決定的です。"
+      },
+      "functions": [
+        "pmvnorm",
+        "pmvt",
+        "qmvnorm",
+        "qmvt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0838",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- **Extreme scales.** With the response, a covariate or the weights scaled by 1e±300, R's standard errors become Inf,\n  NaN or 0 (and its Tukey family size a fraction); rStats.js keeps the covariance with the columns' powers of two apart\n  and gives the same t, p, df and F, and estimates, SEs and limits scaled by the same factor, for every scale.",
+        "ja": "- **極端な尺度。** 応答・共変量・重みを 1e±300 倍すると、R の標準誤差は Inf・NaN・0 になります (Tukey の族の大きさも小数になる)。\n  rStats.js は共分散を列の 2 の冪と分けて持ち、どの尺度でも t・p・df・F は同じ、推定値・SE・限界は同じ倍率になります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0839",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- **Non-estimable slopes are NaN.** A covariate with a large common part (x + 1e15) is aliased with the intercept by\n  lm's rank tolerance; R's `emtrends` then reports a slope of 0 with SE 0, rStats.js NaN. Estimability is checked with\n  the columns scaled, so that it does not depend on their units. The step of emtrends is raised to the spacing of\n  floating-point numbers at x where R's `delta.var` is below it.",
+        "ja": "- **推定不能な傾きは NaN です。** 大きな共通部分を持つ共変量 (x + 1e15) は lm の階数の許容で切片と別名になります。R の\n  `emtrends` は傾き 0・SE 0 を返し、rStats.js は NaN を返します。推定可能性は列の尺度をそろえて判定するので、単位によりません。\n  R の `delta.var` が x での浮動小数の間隔より小さいときは、emtrends の刻みをその間隔まで上げます。"
+      },
+      "functions": [
+        "emtrends"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0840",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- **No clamping of back-transformed values.** R's binomial inverse link floors probabilities and odds ratios at\n  2.2e-16; rStats.js does not (an odds ratio of exp(−41) is 1.4e-18). regrid to the log scale from a logit model uses\n  log μ = −log(1 + e^−η), exact where μ underflows.",
+        "ja": "- **逆変換した値を切り詰めません。** R の二項の逆リンクは確率とオッズ比を 2.2e-16 で切り詰めます。rStats.js はしません\n  (exp(−41) のオッズ比は 1.4e-18)。ロジットのモデルから対数の尺度への regrid は log μ = −log(1 + e^−η) を使い、μ がアンダー\n  フローしても正確です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0841",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- **Tukey p values below about 1e-8** come from rStats.js's ptukey, which computes the upper tail directly; R's ptukey\n  loses relative accuracy there (3.1151e-9 in R, 2.8909e-9 in rStats.js for t = −17.8, df 12, 4 means).",
+        "ja": "- **1e-8 程度未満の Tukey の p 値**は rStats.js の ptukey が上側を直接計算します。R の ptukey はそこで相対精度を失います\n  (t = −17.8、df 12、4 平均で R は 3.1151e-9、rStats.js は 2.8909e-9)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0842",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- **Unrounded tables.** R's `joint_tests` rounds df2 and F in its data frame; `jointTests` gives the full values.",
+        "ja": "- **丸めない表。** R の `joint_tests` はデータフレームで df2 と F を丸めます。`jointTests` は丸めません。"
+      },
+      "functions": [
+        "jointTests"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0843",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- **Not offered:** `bias.adjust`, counterfactuals, `fac.reduce`, `weights = \"show.levels\"`, a formula or function\n  name in `cov.reduce` (functions are accepted), two-sided specs (`pairwise ~ A`: use `contrast`), `mult.levs`, the\n  `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`. (Equivalence tests,\n  nesting and `exclude`/`include` were added in 1.24.0, below.) Multivariate responses are manova fits\n  (rStats.js has no matrix response in lm).",
+        "ja": "- **用意していないもの:** `bias.adjust`、counterfactuals、`fac.reduce`、`weights = \"show.levels\"`、`cov.reduce` の式や関数名\n  (関数は受け付けます)、両辺の specs (`pairwise ~ A`: `contrast` を使う)、`mult.levs`、joint tests の `(confounded)` の行、\n  `plot(emm, comparisons = TRUE)` の比較の矢印 (同等性の検定・nesting・`exclude`/`include` は 1.24.0 で足しました。下を参照)。\n  多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。"
+      },
+      "functions": [
+        "contrast"
+      ],
+      "rFunctions": [
+        "plot"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0844",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.23.0",
+      "text": {
+        "en": "- `emmTest(..., { joint: true })` of a group with a non-estimable row gives NaN with the note \"nonEst\" (R stops with an\n  error).",
+        "ja": "- 推定不能な行を含む群の `emmTest(..., { joint: true })` は NaN と注記 \"nonEst\" を返します (R はエラーで止まります)。"
+      },
+      "functions": [
+        "emmTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

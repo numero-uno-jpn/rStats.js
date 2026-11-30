@@ -1,0 +1,377 @@
+{
+  "section": {
+    "en": "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale",
+    "ja": "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+  },
+  "entries": [
+    {
+      "id": "D0684",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Extreme distance scales:** `dist` uses scaled arithmetic when the direct sum of powers overflows or underflows. R's direct calculation can return `Inf` after multiplying the input by 1e200 and zero after multiplying by 1e-200; rStats.js retains the scale-equivariant finite distance when it is representable.",
+        "ja": "- **距離の極端な尺度:** `dist` は、直接のべき乗和がオーバーフローまたはアンダーフローするとき、尺度化した計算を使います。R の直接計算は入力を 1e200 倍すると `Inf`、1e-200 倍すると 0 になりえますが、rStats.js は表現可能な距離の尺度同変性を保ちます。"
+      },
+      "functions": [
+        "dist"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0685",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Minkowski rounding:** for powers other than 1 and 2, the last bit can differ from R because JavaScript and R's platform math libraries may round `pow` differently.",
+        "ja": "- **Minkowski 距離の丸め:** p が 1・2 以外のとき、JavaScript と R のプラットフォームの数学ライブラリで `pow` の丸めが異なるため、最後の 1 ビットが違うことがあります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0686",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **K-means extreme scales:** when squaring would overflow or underflow, rStats.js normalizes the observations and starting centers for the calculation, then restores centers and sums of squares. The ordinary-scale path and random-start selection are unchanged.",
+        "ja": "- **極端な尺度の k-means:** 平方距離がオーバーフローまたはアンダーフローするとき、rStats.js は観測値と初期中心を計算用に正規化し、中心と平方和を元の尺度に戻します。通常の尺度の経路と初期中心の抽選は変わりません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0687",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Finite extreme Canberra terms:** when finite opposite-sign values would overflow the direct numerator or denominator, rStats.js evaluates the mathematically equivalent ratio after scaling the pair; the ordinary arithmetic path is unchanged.",
+        "ja": "- **有限値の極端な Canberra 項:** 有限の反対符号の値で直接の分子または分母がオーバーフローするとき、rStats.js は数学的に同じ比を尺度化して計算します。通常の計算経路は変わりません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0688",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Hierarchical-clustering input:** passing a square matrix directly to `hclust` gives a clear error directing the caller to `asDist`; R instead fails later with an internal missing-value message.",
+        "ja": "- **階層的クラスタ分析の入力:** 正方行列をそのまま `hclust` に渡すと、`asDist` を使うよう案内する明確なエラーになります。R は後段で内部の欠測値エラーになります。"
+      },
+      "functions": [
+        "asDist",
+        "hclust"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0689",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Ward.D2 at extreme scales:** rStats.js scales the squared-distance update and returns the scale-equivariant tree for a 1e200 multiple. R 4.6.2 can fail on that input.",
+        "ja": "- **極端な尺度の Ward.D2:** rStats.js は二乗距離の更新を尺度化し、1e200 倍でも尺度同変な木を返します。R 4.6.2 はこの入力で失敗することがあります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0690",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Classical MDS signs:** each coordinate column is oriented so its largest absolute component is positive (the first component wins a tie). R's signs depend on LAPACK and may be reversed.",
+        "ja": "- **古典的 MDS の符号:** 各座標列で絶対値最大の成分を正にします (同点では先の成分)。R の符号は LAPACK に依存し、反転することがあります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0691",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Cailliez rounding:** when the theoretical additive constant is zero, the computed value can be a small positive roundoff quantity; its magnitude depends on the eigensolver and platform.",
+        "ja": "- **Cailliez 定数の丸め:** 理論上の加算定数が 0 のとき、計算結果は丸め誤差による小さな正の値になることがあります。大きさは固有値計算とプラットフォームに依存します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0692",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Classical scaling at extreme magnitudes:** `cmdscale` normalizes dissimilarities before squaring to form the Gram matrix, then restores coordinates, eigenvalues, the optional matrix and the Cailliez constant to the original scale. The Cailliez eigenproblem also uses normalized dissimilarities; ordinary-scale arithmetic is unchanged.",
+        "ja": "- **極端な尺度の古典的 MDS:** `cmdscale` は Gram 行列を作る前に距離を正規化し、座標・固有値・要求された行列・Cailliez 定数を元の尺度に戻します。Cailliez の固有値問題も正規化した距離で計算します。通常の尺度の計算は変わりません。"
+      },
+      "functions": [
+        "cmdscale"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0693",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Returned components:** `cmdscale` always returns all eigenvalues and both goodness-of-fit values; R's `eig` and `list.` options are not needed. Warnings are returned in the `warnings` field.",
+        "ja": "- **返す要素:** `cmdscale` は常にすべての固有値と 2 つの適合度を返します。R の `eig`・`list.` オプションは不要です。警告は `warnings` に返します。"
+      },
+      "functions": [
+        "cmdscale"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

@@ -7,6 +7,10 @@ either because R itself is inaccurate or fails there, or because rStats.js delib
 differently. The test files record deliberate differences separately from the generated oracle fixtures. How cases are compared is described in
 [accuracy.md](accuracy.md).
 
+This page is generated from a database of the differences ([differences/](../differences/README.md)): each item has
+an id, a class, the verdict on whether R is in error, the reports to R and the package authors, and its review.
+[Search and filter it](differences/index.html); its state at a glance: [STATUS.md](../differences/STATUS.md).
+
 ## Where R is inaccurate and rStats.js is closer to the truth
 
 When a test case does not match R, it is compared with a high-precision reference value

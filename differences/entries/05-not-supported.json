@@ -1,0 +1,1072 @@
+{
+  "section": {
+    "en": "Not supported",
+    "ja": "未対応"
+  },
+  "entries": [
+    {
+      "id": "D0612",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Recycling of distribution parameters (`rnorm(3, mean = c(0, 10, 100))`).",
+        "ja": "- 分布パラメータのリサイクル (`rnorm(3, mean = c(0, 10, 100))`)。"
+      },
+      "functions": [
+        "rnorm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0613",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- RNG kinds other than R's default.",
+        "ja": "- R の既定以外の RNG の種類。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0614",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Fisher's `hybrid` and `workspace`, and Wilcoxon's `digits.rank`. Kendall's concordance count is O(n²).",
+        "ja": "- Fisher の `hybrid` と `workspace`、Wilcoxon の `digits.rank`。Kendall の一致ペアの数え上げは O(n²) です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0615",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `kappa`'s `inv_z`, complex matrices, and `EISPACK = TRUE` / `LINPACK = TRUE`.",
+        "ja": "- `kappa` の `inv_z`、複素行列、`EISPACK = TRUE` / `LINPACK = TRUE`。"
+      },
+      "functions": [
+        "kappa"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0616",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Formulas for `glm` (the predictors are a matrix; see [ROADMAP.md](../ROADMAP.md)).",
+        "ja": "- `glm` の formula (説明変数は行列で渡します。[ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [
+          "ROADMAP.md"
+        ],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0617",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `lmer`: the covariance structures of lme4 2.0 (`diag()`, `cs()`, `ar1()` terms), `weights`, `offset`, `subset`,\n  `na.action` (rows with a missing value are always dropped), `start` and `control`; `simulate`, `confint` and\n  `profile`; lmerTest's Kenward-Roger method, `ranova`, `ls_means` and `step`.",
+        "ja": "- `lmer`: lme4 2.0 の共分散の構造 (`diag()`・`cs()`・`ar1()` の項)、`weights`、`offset`、`subset`、`na.action`\n  (欠測値のある行は常に除きます)、`start`、`control`。`simulate`、`confint`、`profile`。lmerTest の\n  Kenward-Roger 法、`ranova`、`ls_means`、`step`。"
+      },
+      "functions": [
+        "confint",
+        "diag",
+        "lmer",
+        "step",
+        "subset"
+      ],
+      "rFunctions": [
+        "ar1",
+        "cs"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0618",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `glmer`: `subset`, `na.action` (rows with a missing value are always dropped), `control`, `mustart` and `etastart`\n  (`start` for theta and the fixed effects is available), the quasi families; `simulate`, `confint` and `profile`\n  (see [ROADMAP.md](../ROADMAP.md)). `nlmer` (see [ROADMAP.md](../ROADMAP.md)).",
+        "ja": "- `glmer`: `subset`、`na.action` (欠測値のある行は常に除きます)、`control`、`mustart`、`etastart` (θ と固定効果の\n  `start` は使えます)、quasi 族。`simulate`、`confint`、`profile` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。\n  `nlmer` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。"
+      },
+      "functions": [
+        "confint",
+        "glmer",
+        "subset"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [
+          "ROADMAP.md"
+        ],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0619",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- numDeriv's complex-step method (`method = \"complex\"`), which needs a function of a complex\n  argument, and the `side` argument of `grad` and `jacobian`.",
+        "ja": "- numDeriv の複素数ステップ法 (`method = \"complex\"`。複素数の引数を受け取る関数が要る) と、`grad`・\n  `jacobian` の `side` 引数。"
+      },
+      "functions": [
+        "grad",
+        "jacobian"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0620",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- deSolve's adaptive solvers (`lsoda`, `ode45`, ...); `ode` has the fixed-step `euler`, `rk2`\n  and `rk4`.",
+        "ja": "- deSolve の適応刻みの解法 (`lsoda`、`ode45` など)。`ode` は固定刻みの `euler`・`rk2`・`rk4` です。"
+      },
+      "functions": [
+        "ode"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0621",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `coxph`: counting-process data (`Surv(start, stop, event)`), `ties = \"exact\"`, offsets, `tt()` terms and\n  residuals (the score and dfbeta residuals behind the robust variance are not exported); concordance.",
+        "ja": "- `coxph`: 計数過程のデータ (`Surv(start, stop, event)`)、`ties = \"exact\"`、オフセット、`tt()` の項、\n  残差 (頑健分散の元になるスコア残差と dfbeta 残差は公開していません)、concordance。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [
+        "tt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0622",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `omega`: factoring methods other than minres, rotations other than oblimin, `n.iter` (bootstrap intervals) and\n  `poly = TRUE`.",
+        "ja": "- `omega`: minres 以外の因子抽出法、oblimin 以外の回転、`n.iter` (ブートストラップの区間)、`poly = TRUE`。"
+      },
+      "functions": [
+        "omega"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0623",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`coxZph` non-finite event transforms:** R returns NaN statistics when the transform is non-finite at event rows (for example, `log(0)`, `log(negative time)`, or an overflowing custom transform). The selected rStats.js API decision is to throw a `RangeError` instead.",
+        "ja": "- **`coxZph` のイベント時点の非有限変換値:** R はイベント行の変換値が非有限 (`log(0)`、負の時刻の `log`、カスタム変換のオーバーフローなど) の場合、統計量に NaN を返します。選択された rStats.js の API 方針では `RangeError` を投げます。"
+      },
+      "functions": [
+        "coxZph"
+      ],
+      "rFunctions": [
+        "log"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0624",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`coxZph` identity transform at times scaled by (2^{600}):** R overflows while forming (g^2) and returns NaN statistics. rStats.js scales the transform by an exact power of two before forming the information blocks and matches the unscaled reference.",
+        "ja": "- **時刻を (2^{600}) 倍した `coxZph` の identity 変換:** R は (g^2) の計算でオーバーフローし、統計量が NaN になります。rStats.js は情報行列を作る前に変換値を 2 の冪でスケーリングし、元の時刻での参照値と一致させます。"
+      },
+      "functions": [
+        "coxZph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0625",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`coxZph` with a covariate scaled by (2^{40}):** R's `dgesv` reports a computationally singular system, while rStats.js scales covariate columns internally and returns the scale-invariant reference result.",
+        "ja": "- **共変量を (2^{40}) 倍した `coxZph`:** R の `dgesv` は計算上特異な行列としてエラーにしますが、rStats.js は共変量列を内部スケーリングし、尺度不変な参照値を返します。"
+      },
+      "functions": [
+        "coxZph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0626",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`coxZph` degenerate inputs:** no events, fewer than two distinct event times, and a constant event-time transform are errors with rStats.js-specific messages rather than R's LAPACK or subscript errors.",
+        "ja": "- **`coxZph` の退化入力:** イベントなし、異なるイベント時刻が2つ未満、イベント時刻で変換値が一定の場合、R の LAPACK / subscript エラーではなく rStats.js 独自のメッセージでエラーにします。"
+      },
+      "functions": [
+        "coxZph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0627",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Extreme finite RMST endpoints:** `survfit` scales endpoints for restricted-mean areas and Greenwood area terms only when the full integration span subtraction would overflow, avoiding overflow in a subtraction such as `Number.MAX_VALUE - (-Number.MAX_VALUE)`. This returns the finite mathematical result where direct binary64 subtraction would overflow.",
+        "ja": "- **極端な有限 RMST 端点:** `survfit` は積分区間全体の端点減算がオーバーフローする場合に限り、端点をスケーリングして制限平均の面積と Greenwood の面積項を計算します。これにより `Number.MAX_VALUE - (-Number.MAX_VALUE)` のような減算の中間オーバーフローを避け、直接減算では Infinity になる有限の数学的結果を返します。"
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0628",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Case weights in `survfit`:** rStats.js requires non-negative safe-integer counts, rejects fractional or unsafe individual weights, and rejects a stratum total above `Number.MAX_SAFE_INTEGER`. This avoids rounded or infinite risk sets; `robust: true` requests the IJ variance for supported integer counts.",
+        "ja": "- **`survfit` のケース重み:** 非負の安全な整数（safe integer）のカウントだけを受け付けます。個々の重みが小数または安全整数の範囲外の場合、および層内の合計が `Number.MAX_SAFE_INTEGER` を超える場合はエラーにします。これによりリスク集合の丸めや Infinity 化を防ぎます。`robust: true` はこの範囲の整数カウントに対して IJ 分散を指定します。"
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0629",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Zero-total-weight strata:** rStats.js throws when a stratum has no positive total weight (including an all-zero fit), rather than returning a curve with no weighted risk set.",
+        "ja": "- **合計重みがゼロの層:** 層の正の重みの合計がゼロ (全重みゼロの fit を含む) の場合、rStats.js はエラーにします。重み付きリスク集合が存在しない曲線は返しません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0630",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Restricted-mean lower limits:** `survfit` accepts a numeric `rmean` between the integration origin `min(0, min(time))` and the first observed time. The area is defined there (survival is one), even though R errors.",
+        "ja": "- **制限平均の下限:** `survfit` は、積分開始点 `min(0, min(time))` から最初の観測時刻までの数値 `rmean` を受け付けます。その区間では生存率が 1 なので面積は定義されますが、R はエラーにします。"
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [
+        "min"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0631",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Split points with `id` and survival before 3.8-12:** with counting-process data and `id`, a row that ends where the same subject's next row starts is neither a censoring nor a time of the curve, as in survival 3.8-12 (R 4.6.2). Earlier versions sometimes kept such a time as a row with no events and no censorings (survival 3.8.3 under R 4.5.2: the first split point of each stratum); its NEWS calls this a minor error that left the curve unchanged.",
+        "ja": "- **`id` のある区切りの時刻と survival 3.8-12 より前の版:** 計数過程データで `id` を指定したとき、同じ被験者の次の行が始まる時刻で終わる行は、打ち切りでも曲線の時刻でもありません。survival 3.8-12 (R 4.6.2) と同じです。それより前の版は、その時刻をイベントも打ち切りもない行として残すことがありました (R 4.5.2 の survival 3.8.3 では各層の最初の区切りの時刻)。survival の NEWS は、曲線は変わらない小さな誤りとしています。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0632",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Robust exponential-hazard curves:** for `stype: 2`, the standard error of the cumulative hazard is converted to the standard error of survival for the summary result, and confidence limits use it on the log-survival scale. This corrects survival 3.8-12's robust-`stype: 2` treatment.",
+        "ja": "- **ロバストな指数ハザード曲線:** `stype: 2` では、累積ハザードの標準誤差を生存率の標準誤差に変換して要約結果に返し、信頼限界は対数生存率の尺度で計算します。これは survival 3.8-12 の robust-`stype: 2` の扱いを修正します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0633",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Robust Fleming–Harrington confidence limits:** with `ctype: 2`, the log-scale interval uses the selected IJ influence (KM for `stype: 1`, cumulative hazard for `stype: 2`); the public `stdErr` remains on the survival scale even when the underlying fit uses `logse`.",
+        "ja": "- **ロバストな Fleming–Harrington 信頼限界:** `ctype: 2` では、対数尺度の区間に選択された IJ influence（`stype: 1` は KM、`stype: 2` は累積ハザード）を使います。fit が `logse` を使う場合も、公開する `stdErr` は生存率尺度に戻します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0634",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Large-time restricted means:** the variance is evaluated after scaling time by a power of two, so squaring the integrated areas does not overflow when the final standard error is representable.",
+        "ja": "- **大きな時刻の制限平均:** 積分面積を二乗する前に時刻を 2 の冪でスケーリングし、最終的な標準誤差が表現可能な範囲で中間オーバーフローを防ぎます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0635",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`rmst2` boundaries:** non-positive restriction times, negative follow-up times, and restriction times before the first observation are errors, rather than returning degenerate or inconsistent estimates. Missing time, status, or arm values are errors; rows with missing covariates are omitted from the adjusted analysis.",
+        "ja": "- **`rmst2` の境界:** 制限時刻が 0 以下、追跡時刻が負、または制限時刻が最初の観測より前の場合はエラーにします。退化した推定値や一貫しない推定値は返しません。時刻・status・arm の欠損値はエラーにし、調整解析では共変量に欠損がある行を除外します。"
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0636",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`rmst2` p-values:** two-sided p-values are computed as `2 * pnorm(-abs(z))`, not `1 - pchisq(z^2, 1)`; the latter loses small probabilities by cancellation. The same normal-tail calculation is used for adjusted and unadjusted contrasts.",
+        "ja": "- **`rmst2` の p 値:** 両側 p 値は `2 * pnorm(-abs(z))` で計算し、桁落ちする `1 - pchisq(z^2, 1)` は使いません。調整済み・未調整の両方のコントラストに同じ正規分布の裾確率を使います。"
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0637",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`rmst2` zero-RMTL boundaries:** an unadjusted RMTL ratio is 0 or infinity when exactly one arm has zero RMTL; its confidence limits and p-value remain NaN, as in the reference.",
+        "ja": "- **`rmst2` の RMTL 比の境界:** 片方の群の RMTL だけが 0 の場合、未調整 RMTL 比は 0 または Infinity を返します。信頼区間と p 値は参照結果どおり NaN です。"
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0638",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported",
+          "Survival analysis"
+        ],
+        "ja": [
+          "未対応",
+          "生存時間解析"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Very large `rmst2` times:** follow-up times are divided by an exact power of two before integration and rescaled in the result. Ratio estimates and Wald statistics are therefore computed on a numerically better-scaled time axis without changing their units.",
+        "ja": "- **非常に大きな `rmst2` の追跡時刻:** 積分前に時刻を 2 の冪で除し、結果を元の単位に戻します。比と Wald 統計量を数値的に扱いやすい尺度で計算し、時刻の単位は保持します。"
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

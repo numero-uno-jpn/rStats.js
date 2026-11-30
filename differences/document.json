@@ -1,0 +1,6583 @@
+{
+  "version": 1,
+  "anchors": [
+    {
+      "kind": "heading",
+      "level": 1,
+      "text": {
+        "en": "# Differences from R",
+        "ja": "# R との違い"
+      },
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Where R is inaccurate and rStats.js is closer to the truth",
+        "ja": "## R が不正確で、rStats.js のほうが真値に近い場合"
+      },
+      "before": {
+        "en": [
+          "",
+          "English | [日本語](ja/differences-from-r.md)",
+          "",
+          "rStats.js aims to return the same results as R. This page lists the cases where it does not,",
+          "either because R itself is inaccurate or fails there, or because rStats.js deliberately behaves",
+          "differently. The test files record deliberate differences separately from the generated oracle fixtures. How cases are compared is described in",
+          "[accuracy.md](accuracy.md).",
+          "",
+          "This page is generated from a database of the differences ([differences/](../differences/README.md)): each item has",
+          "an id, a class, the verdict on whether R is in error, the reports to R and the package authors, and its review.",
+          "[Search and filter it](differences/index.html); its state at a glance: [STATUS.md](../differences/STATUS.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "[English](../differences-from-r.md) | 日本語",
+          "",
+          "> この文書は [英語版](../differences-from-r.md) の訳です。内容が食い違うときは英語版が正です。",
+          "",
+          "rStats.js は R と同じ結果を返すことを目指しています。このページには、そうならない場合をまとめます。",
+          "R 自身が不正確か失敗する場合と、rStats.js が意図的に違う動作をする場合です。テストではこれらのケースに",
+          "生成される oracle fixture には手を加えず、意図的な差は各テストファイルに別途記録しています。",
+          "ケースの比べ方は [accuracy.md](accuracy.md) で説明しています。",
+          "",
+          "このページは違いのデータベース ([differences/](../../differences/README.ja.md)) から生成しています。各項目には番号・分類・",
+          "R の誤りかどうかの判定・R やパッケージの作者への報告・確認の状態があります。",
+          "[検索と絞り込み](../differences/index.html)、全体の状況は [STATUS.ja.md](../../differences/STATUS.ja.md)。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Distributions",
+        "ja": "### 分布"
+      },
+      "before": {
+        "en": [
+          "",
+          "When a test case does not match R, it is compared with a high-precision reference value",
+          "computed with Rmpfr (256 to 1300 bits) or gmp (exact rationals). If rStats.js matches the",
+          "reference, the case passes as \"more accurate than R\".",
+          ""
+        ],
+        "ja": [
+          "",
+          "テストケースが R と一致しないときは、Rmpfr (256〜1300 ビット) または gmp (厳密な有理数) で計算した",
+          "高精度の参照値と比べます。rStats.js が参照値と一致すれば、そのケースは「R より正確」として合格します。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0001",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0002",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0003",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0004",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0005",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "table",
+      "header": {
+        "en": [
+          "| Call | R | Truth (Rmpfr) | rStats.js |",
+          "|---|---|---|---|"
+        ],
+        "ja": [
+          "| 呼び出し | R | 真値 (Rmpfr) | rStats.js |",
+          "|---|---|---|---|"
+        ]
+      },
+      "rows": [
+        "D0006",
+        "D0007",
+        "D0008",
+        "D0009",
+        "D0010",
+        "D0011",
+        "D0012",
+        "D0013",
+        "D0014",
+        "D0015",
+        "D0016",
+        "D0017",
+        "D0018",
+        "D0019",
+        "D0020",
+        "D0021",
+        "D0022",
+        "D0023",
+        "D0024",
+        "D0025",
+        "D0026",
+        "D0027",
+        "D0028",
+        "D0029",
+        "D0030",
+        "D0031",
+        "D0032",
+        "D0033",
+        "D0034",
+        "D0035",
+        "D0036",
+        "D0037",
+        "D0038",
+        "D0039",
+        "D0040",
+        "D0041",
+        "D0042",
+        "D0043",
+        "D0044",
+        "D0045",
+        "D0046",
+        "D0047",
+        "D0048",
+        "D0049"
+      ],
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Special functions",
+        "ja": "### 特殊関数"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0050",
+      "before": {
+        "en": [
+          "",
+          "The comparison values for these come from mpmath (100 to 800 digits) rather than Rmpfr.",
+          ""
+        ],
+        "ja": [
+          "",
+          "これらの比較に使う値は Rmpfr ではなく mpmath (100〜800 桁) で計算しています。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0051",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0052",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0053",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0054",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0055",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Sums",
+        "ja": "### 和"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0056",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0057",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Discrete quantiles with p extremely close to 1",
+        "ja": "### p が 1 に極めて近い離散分布の分位点"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Hypothesis tests",
+        "ja": "### 仮説検定"
+      },
+      "before": {
+        "en": [
+          "",
+          "For calls such as `qpois(0.999999999999999, 1e5)`, where 1 − p is below 1e-12, R compares",
+          "distribution-function values close to 1, and the rounding of 1 − (small value) shifts the answer",
+          "by a few units. rStats.js compares the small probabilities of the opposite tail and is not",
+          "affected.",
+          ""
+        ],
+        "ja": [
+          "",
+          "`qpois(0.999999999999999, 1e5)` のように 1 − p が 1e-12 より小さい呼び出しでは、R は 1 に近い",
+          "分布関数の値どうしを比べるため、1 − (小さい値) の丸めによって答えが数単位ずれます。rStats.js は",
+          "反対側の裾の小さな確率どうしを比べるので、この影響を受けません。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "table",
+      "header": {
+        "en": [
+          "| Case | R | rStats.js |",
+          "|---|---|---|"
+        ],
+        "ja": [
+          "| ケース | R | rStats.js |",
+          "|---|---|---|"
+        ]
+      },
+      "rows": [
+        "D0058",
+        "D0059",
+        "D0060",
+        "D0061",
+        "D0062",
+        "D0063",
+        "D0064",
+        "D0065",
+        "D0066",
+        "D0067",
+        "D0068",
+        "D0069",
+        "D0070",
+        "D0071",
+        "D0072",
+        "D0073",
+        "D0074",
+        "D0075",
+        "D0076",
+        "D0077",
+        "D0078",
+        "D0079",
+        "D0080",
+        "D0081",
+        "D0082",
+        "D0083",
+        "D0084",
+        "D0085",
+        "D0086",
+        "D0087",
+        "D0088",
+        "D0089",
+        "D0090",
+        "D0091",
+        "D0092",
+        "D0093",
+        "D0094",
+        "D0095",
+        "D0096",
+        "D0097",
+        "D0098",
+        "D0099",
+        "D0100",
+        "D0101",
+        "D0102",
+        "D0103",
+        "D0104",
+        "D0105",
+        "D0106",
+        "D0107",
+        "D0108",
+        "D0109",
+        "D0110",
+        "D0111",
+        "D0112",
+        "D0113",
+        "D0114",
+        "D0115",
+        "D0116",
+        "D0117",
+        "D0118",
+        "D0119",
+        "D0120",
+        "D0121",
+        "D0122",
+        "D0123",
+        "D0124",
+        "D0125",
+        "D0126",
+        "D0127",
+        "D0128",
+        "D0129",
+        "D0130",
+        "D0131",
+        "D0132",
+        "D0133",
+        "D0134",
+        "D0135",
+        "D0136",
+        "D0137",
+        "D0138",
+        "D0139",
+        "D0140",
+        "D0141"
+      ],
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Distributions outside base R",
+        "ja": "### R にない分布"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "table",
+      "header": {
+        "en": [
+          "| Case | R | rStats.js |",
+          "|---|---|---|"
+        ],
+        "ja": [
+          "| ケース | R | rStats.js |",
+          "|---|---|---|"
+        ]
+      },
+      "rows": [
+        "D0142",
+        "D0143",
+        "D0144",
+        "D0145",
+        "D0146",
+        "D0147",
+        "D0148",
+        "D0149",
+        "D0150",
+        "D0151"
+      ],
+      "before": {
+        "en": [
+          "",
+          "The R references are extraDistr (invgamma, kumar, pareto, triang, laplace), R's beta functions (arcsine) and",
+          "closed forms written in R (`distSummary`). The values here agree with 50-digit mpmath values",
+          "(`scripts/mpmath/extradist.py`, `scripts/mpmath/distsummary.py`).",
+          ""
+        ],
+        "ja": [
+          "",
+          "R 側の参照は extraDistr (invgamma・kumar・pareto・triang・laplace)、R のベータ分布の関数 (arcsine)、R で書いた",
+          "閉じた形 (`distSummary`) です。rStats.js の値は mpmath の 50 桁の値と一致します (`scripts/mpmath/extradist.py`、",
+          "`scripts/mpmath/distsummary.py`)。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Where R fails and rStats.js returns a value",
+        "ja": "## R が失敗し、rStats.js が値を返す場合"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "table",
+      "header": {
+        "en": [
+          "| Case | R | rStats.js |",
+          "|---|---|---|"
+        ],
+        "ja": [
+          "| ケース | R | rStats.js |",
+          "|---|---|---|"
+        ]
+      },
+      "rows": [
+        "D0152",
+        "D0153",
+        "D0154",
+        "D0155",
+        "D0156",
+        "D0157",
+        "D0158",
+        "D0159",
+        "D0160",
+        "D0161",
+        "D0162",
+        "D0163",
+        "D0164",
+        "D0165",
+        "D0166",
+        "D0167",
+        "D0168",
+        "D0169",
+        "D0170",
+        "D0171",
+        "D0172",
+        "D0173",
+        "D0174",
+        "D0175",
+        "D0176",
+        "D0177",
+        "D0178",
+        "D0179",
+        "D0180",
+        "D0181",
+        "D0182",
+        "D0183",
+        "D0184",
+        "D0185",
+        "D0186",
+        "D0187",
+        "D0188",
+        "D0189",
+        "D0190",
+        "D0191",
+        "D0192",
+        "D0193",
+        "D0194",
+        "D0195",
+        "D0196",
+        "D0197",
+        "D0198",
+        "D0199",
+        "D0200",
+        "D0201",
+        "D0202",
+        "D0203",
+        "D0204",
+        "D0205",
+        "D0206",
+        "D0207",
+        "D0208",
+        "D0209",
+        "D0210",
+        "D0211",
+        "D0212",
+        "D0213",
+        "D0214",
+        "D0215",
+        "D0216",
+        "D0217",
+        "D0218",
+        "D0219",
+        "D0220",
+        "D0221",
+        "D0222",
+        "D0223",
+        "D0224",
+        "D0225",
+        "D0226",
+        "D0227",
+        "D0228",
+        "D0229",
+        "D0230",
+        "D0231",
+        "D0232",
+        "D0233",
+        "D0234",
+        "D0235",
+        "D0236",
+        "D0237",
+        "D0238",
+        "D0239",
+        "D0240",
+        "D0241",
+        "D0242",
+        "D0243",
+        "D0244",
+        "D0245",
+        "D0246",
+        "D0247",
+        "D0248",
+        "D0249",
+        "D0250",
+        "D0251",
+        "D0252",
+        "D0253",
+        "D0254",
+        "D0255",
+        "D0256",
+        "D0257",
+        "D0258",
+        "D0259",
+        "D0260",
+        "D0261",
+        "D0262",
+        "D0263",
+        "D0264",
+        "D0265",
+        "D0266",
+        "D0267",
+        "D0268",
+        "D0269",
+        "D0270",
+        "D0271",
+        "D0272",
+        "D0273",
+        "D0274",
+        "D0275",
+        "D0276",
+        "D0277",
+        "D0278",
+        "D0279",
+        "D0280",
+        "D0281",
+        "D0282",
+        "D0283",
+        "D0284",
+        "D0285",
+        "D0286",
+        "D0287",
+        "D0288",
+        "D0289",
+        "D0290",
+        "D0291",
+        "D0292",
+        "D0293",
+        "D0294",
+        "D0295",
+        "D0296",
+        "D0297",
+        "D0298",
+        "D0299",
+        "D0300",
+        "D0301",
+        "D0302",
+        "D0303",
+        "D0304",
+        "D0305",
+        "D0306",
+        "D0307",
+        "D0308",
+        "D0309",
+        "D0310",
+        "D0311",
+        "D0312",
+        "D0313",
+        "D0314",
+        "D0315",
+        "D0316",
+        "D0317",
+        "D0318",
+        "D0319",
+        "D0320",
+        "D0321",
+        "D0322",
+        "D0323",
+        "D0324",
+        "D0325",
+        "D0326",
+        "D0327",
+        "D0328",
+        "D0329",
+        "D0330",
+        "D0331",
+        "D0332",
+        "D0333",
+        "D0334",
+        "D0335",
+        "D0336",
+        "D0337",
+        "D0338",
+        "D0339",
+        "D0340",
+        "D0341",
+        "D0342",
+        "D0343",
+        "D0344",
+        "D0345",
+        "D0346",
+        "D0347",
+        "D0348",
+        "D0349",
+        "D0350",
+        "D0351",
+        "D0352",
+        "D0353",
+        "D0354",
+        "D0355",
+        "D0356",
+        "D0357",
+        "D0358",
+        "D0359",
+        "D0360",
+        "D0361",
+        "D0362",
+        "D0363",
+        "D0364",
+        "D0365",
+        "D0366",
+        "D0367",
+        "D0368",
+        "D0369",
+        "D0370",
+        "D0371",
+        "D0372",
+        "D0373",
+        "D0374",
+        "D0375",
+        "D0376",
+        "D0377",
+        "D0378",
+        "D0379",
+        "D0380",
+        "D0381",
+        "D0382",
+        "D0383",
+        "D0384",
+        "D0385",
+        "D0386",
+        "D0387",
+        "D0388",
+        "D0389",
+        "D0390",
+        "D0391",
+        "D0392",
+        "D0393",
+        "D0394",
+        "D0395"
+      ],
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Deliberate differences",
+        "ja": "## 意図的な違い"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### General",
+        "ja": "### 全般"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0396",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0397",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0398",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0399",
+      "before": {
+        "en": [
+          "",
+          "  ```ts",
+          "  [0, 1, 2].map((m) => pnorm(1.96, { mean: m }));         // R: pnorm(1.96, mean = c(0, 1, 2))",
+          "  setSeed(1);",
+          "  [0, 10, 100].map((m) => rnorm(1, { mean: m })[0]);      // R: set.seed(1); rnorm(3, mean = c(0, 10, 100))",
+          "  // [-0.6264538107423324, 10.183643324222082, 99.16437138758995]",
+          "  ```"
+        ],
+        "ja": [
+          "",
+          "  ```ts",
+          "  [0, 1, 2].map((m) => pnorm(1.96, { mean: m }));         // R: pnorm(1.96, mean = c(0, 1, 2))",
+          "  setSeed(1);",
+          "  [0, 10, 100].map((m) => rnorm(1, { mean: m })[0]);      // R: set.seed(1); rnorm(3, mean = c(0, 10, 100))",
+          "  // [-0.6264538107423324, 10.183643324222082, 99.16437138758995]",
+          "  ```"
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0400",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0401",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0402",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0403",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Distributions",
+        "ja": "### 分布"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "table",
+      "header": {
+        "en": [
+          "| Case | R | rStats.js |",
+          "|---|---|---|"
+        ],
+        "ja": [
+          "| ケース | R | rStats.js |",
+          "|---|---|---|"
+        ]
+      },
+      "rows": [
+        "D0404",
+        "D0405",
+        "D0406",
+        "D0407",
+        "D0408",
+        "D0409",
+        "D0410",
+        "D0411",
+        "D0412",
+        "D0413",
+        "D0414",
+        "D0415",
+        "D0416",
+        "D0417",
+        "D0418",
+        "D0419",
+        "D0420",
+        "D0421",
+        "D0422",
+        "D0423"
+      ],
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0424",
+      "before": {
+        "en": [
+          "",
+          "The distribution functions of the discrete distributions take P[X ≤ q] as P[X ≤ k] with k the largest",
+          "count not above q. A q within min(1e-7, 1e-9 max(1, |q|)) of an integer counts as that integer (a computed",
+          "2.9999999999999996 is 3); any other q gives floor(q). Below q = 100 this is the rule by which `dpois`, `dgeom`,",
+          "`dnbinom`, `dhyper`, `dwilcox` and `dsignrank` decide whether x is an integer; above it the slack stays at R's 1e-7,",
+          "so that a q such as 1000 − 5e-7 (`ppois(1000 - 5e-7, 1000)` = P[X ≤ 999], as in R) is not counted as an integer. R adds 1e-7 before the floor,",
+          "so its distribution functions step 1e-7 before the integer and do not agree with its densities. Only q",
+          "within 1e-7 of an integer is affected. (R 4.5's `psignrank` rounded q + 1e-7 to the nearest integer, so that any q",
+          "with a fractional part of 0.5 or more changed, issues #145 and #146; R 4.6 takes the floor.) An earlier version had",
+          "kept R's floor(q + 1e-7) for `pbinom` as R's own behaviour; that decision was reversed for the sake of",
+          "correct values and agreement with the densities.",
+          "",
+          "For very flat `qnbinom` cases (size = 1e-10, p = 1 − 1e-10 and similar) the rounding width of p",
+          "contains dozens of integers, so the answer can differ from R by dozens; both answers are checked",
+          "to have a distribution function within 16ε of p.",
+          "",
+          "R's `dgeom` and `dnbinom` treat x as non-integer when |x − round(x)| > 1e-9 max(1, |x|).",
+          "rStats.js's `dpois` and `dbinom` use a threshold of 1e-7, which may differ from R near integers",
+          "(not verified).",
+          ""
+        ],
+        "ja": [
+          "",
+          "離散分布の分布関数は、P[X ≤ q] を q 以下の最大の整数 k の P[X ≤ k] とします。整数から",
+          "min(1e-7, 1e-9 max(1, |q|)) 以内の q はその整数とみなします (計算で作った 2.9999999999999996 は 3)。q < 100 では、これは",
+          "`dpois`・`dgeom`・`dnbinom`・`dhyper`・`dwilcox`・`dsignrank` が x を整数かどうか判定する規則と同じです。q ≥ 100 では幅を",
+          "R と同じ 1e-7 にとどめ、1000 − 5e-7 のような q を整数とみなしません (`ppois(1000 - 5e-7, 1000)` は R と同じく P[X ≤ 999])。それ以外の q は",
+          "floor(q) です。R は floor の前に 1e-7 を足すため、分布関数が整数の 1e-7 手前で段を上がり、密度関数と",
+          "食い違います。変わるのは整数から 1e-7 以内の q だけです (R 4.5 の `psignrank` は q + 1e-7 を最も近い整数に",
+          "丸めたため、小数部分が 0.5 以上のすべての q が変わりました。Issue #145・#146。R 4.6 は floor です)。以前の版では `pbinom` の",
+          "floor(q + 1e-7) を R と同じ処理として残しましたが、正しい値と密度関数との一致のためにこの判断を改めました。",
+          "",
+          "非常に平坦な `qnbinom` のケース (size = 1e-10、p = 1 − 1e-10 など) では、p の丸め幅に数十個の整数が",
+          "含まれるため、答えが R と数十ずれることがあります。どちらの答えも、分布関数が p から 16ε 以内にある",
+          "ことを確認しています。",
+          "",
+          "R の `dgeom` と `dnbinom` は、|x − round(x)| > 1e-9 max(1, |x|) のとき x を整数でないとみなします。",
+          "rStats.js の `dpois` と `dbinom` は 1e-7 のしきい値を使うため、整数の近くで R と異なる可能性があります",
+          "(未検証)。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0425",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Random numbers",
+        "ja": "### 乱数"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0426",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0427",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0428",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0429",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0430",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0431",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0432",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0433",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0434",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Hypothesis tests",
+        "ja": "### 仮説検定"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0435",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0436",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0437",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0438",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0439",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0440",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0441",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0442",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0443",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0444",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0445",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0446",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0447",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0448",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0449",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0450",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0451",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0452",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0453",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0454",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0455",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0456",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0457",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0458",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0459",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0460",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0461",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0462",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0463",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0464",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0465",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0466",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0467",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0468",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0469",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0470",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0471",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0472",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0473",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0474",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0475",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0476",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0477",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0478",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0479",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0480",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0481",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0482",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0483",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0484",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0485",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0486",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0487",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0488",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0489",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0490",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0491",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0492",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0493",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0494",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0495",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0496",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0497",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0498",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0499",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0500",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0501",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0502",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0503",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0504",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Data handling",
+        "ja": "### データの扱い"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0505",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0506",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0507",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0508",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0509",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Linear models",
+        "ja": "### 線形モデル"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0510",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0511",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Generalized linear models",
+        "ja": "### 一般化線形モデル"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0512",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0513",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0514",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0515",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0516",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0517",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Robust covariances (`vcovHC`, `vcovCL`, `coeftest`, `coefci`)",
+        "ja": "### 頑健な共分散 (`vcovHC`、`vcovCL`、`coeftest`、`coefci`)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0518",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0519",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0520",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0521",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0522",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0523",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0524",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0525",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0526",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0527",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0528",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0529",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Regression: polr, rlm and nls",
+        "ja": "### 回帰: polr・rlm・nls"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0530",
+      "before": {
+        "en": [
+          "",
+          "The reference decisions are recorded in [polr](../oracle/polr-behaviour.md), [rlm](../oracle/rlm-behaviour.md) and",
+          "[nls](../oracle/nls-behaviour.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "仕様の根拠は [polr](../../oracle/polr-behaviour.md)、[rlm](../../oracle/rlm-behaviour.md)、",
+          "[nls](../../oracle/nls-behaviour.md) の「rStats.js's choices」にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0531",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0532",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Regression: rq, geeglm and glmnet",
+        "ja": "### 回帰: rq・geeglm・glmnet"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0533",
+      "before": {
+        "en": [
+          "",
+          "The reference decisions are recorded in [rq](../oracle/rq-behaviour.md), [geeglm](../oracle/gee-behaviour.md) and",
+          "[glmnet](../oracle/glmnet-behaviour.md). The scope and differences below follow their final \"rStats.js's choices\".",
+          "",
+          "**Quantile regression**",
+          ""
+        ],
+        "ja": [
+          "",
+          "仕様の根拠は [rq](../../oracle/rq-behaviour.md)、[geeglm](../../oracle/gee-behaviour.md)、",
+          "[glmnet](../../oracle/glmnet-behaviour.md) の「rStats.js's choices」にあります。以下の範囲と違いは、そこでの最終決定に従います。",
+          "",
+          "**分位点回帰**",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0534",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0535",
+      "before": {
+        "en": [
+          "",
+          "**Generalized estimating equations**",
+          ""
+        ],
+        "ja": [
+          "",
+          "**一般化推定方程式**",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0536",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0537",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0538",
+      "before": {
+        "en": [
+          "",
+          "**Penalized regression**",
+          ""
+        ],
+        "ja": [
+          "",
+          "**正則化回帰**",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0539",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0540",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0541",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Mixed models",
+        "ja": "### 混合モデル"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0542",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0543",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0544",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0545",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0546",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0547",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0548",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0549",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0550",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0551",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0552",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0553",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0554",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0555",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0556",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0557",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0558",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0559",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0560",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0561",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0562",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0563",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0564",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0565",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Linear algebra",
+        "ja": "### 線形代数"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0566",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0567",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0568",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0569",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0570",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0571",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0572",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0573",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Numerical methods",
+        "ja": "### 数値計算"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0574",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Behaviour matched to R",
+        "ja": "## R に合わせた動作"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Distributions",
+        "ja": "### 分布"
+      },
+      "before": {
+        "en": [
+          "",
+          "These were determined from R's documentation and observed output, and for the special functions",
+          "also from R's source. They are listed because they are easy to get wrong.",
+          ""
+        ],
+        "ja": [
+          "",
+          "これらは R のドキュメントと観察した出力から決めました (特殊関数は R のソースも参照)。間違えやすい",
+          "ので載せています。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0575",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0576",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0577",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0578",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0579",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0580",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0581",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Hypothesis tests",
+        "ja": "### 仮説検定"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0582",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0583",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0584",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0585",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0586",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0587",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0588",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0589",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0590",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0591",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Generalized linear models",
+        "ja": "### 一般化線形モデル"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0592",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0593",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0594",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0595",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Linear algebra",
+        "ja": "### 線形代数"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0596",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0597",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0598",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0599",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0600",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0601",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0602",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0603",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Special functions",
+        "ja": "### 特殊関数"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0604",
+      "before": {
+        "en": [
+          "",
+          "By default rStats.js returns what R returns;",
+          "`{ rCompatible: false }` returns the mathematical value instead.",
+          ""
+        ],
+        "ja": [
+          "",
+          "既定では R と同じ値を返し、`{ rCompatible: false }` を渡すと",
+          "数学的な値を返します。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0605",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0606",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0607",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Numerical methods",
+        "ja": "### 数値計算"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0608",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0609",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0610",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0611",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Not supported",
+        "ja": "## 未対応"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0612",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0613",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0614",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0615",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0616",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0617",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0618",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0619",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0620",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0621",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0622",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Survival analysis",
+        "ja": "### 生存時間解析"
+      },
+      "before": {
+        "en": [
+          "",
+          ""
+        ],
+        "ja": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0623",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0624",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0625",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0626",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0627",
+      "before": {
+        "en": [
+          "",
+          ""
+        ],
+        "ja": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0628",
+      "before": {
+        "en": [
+          "",
+          ""
+        ],
+        "ja": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0629",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0630",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0631",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0632",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0633",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0634",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0635",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0636",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0637",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0638",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Competing risks",
+        "ja": "## 競合リスク"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0639",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0640",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0641",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `cuminc`, Gray's test and `crr`",
+        "ja": "### `cuminc`、Gray 検定、`crr`"
+      },
+      "before": {
+        "en": [
+          "",
+          ""
+        ],
+        "ja": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0642",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0643",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0644",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0645",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0646",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0647",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0648",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0649",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Parametric survival regression",
+        "ja": "## パラメトリック生存時間回帰"
+      },
+      "before": {
+        "en": [
+          "",
+          ""
+        ],
+        "ja": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0650",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0651",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0652",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0653",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0654",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0655",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0656",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0657",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Sample size and power for trial designs",
+        "ja": "## 試験デザインの標本サイズと検出力"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0658",
+      "before": {
+        "en": [
+          "",
+          "The references are epiR 3.0.0, exact2x2 1.7.0, powerSurvEpi 0.1.5 and clinfun 1.1.6; the details are in",
+          "[oracle/samplesize-behaviour.md](../oracle/samplesize-behaviour.md) (\"rStats.js's choices\").",
+          ""
+        ],
+        "ja": [
+          "",
+          "照合先は epiR 3.0.0、exact2x2 1.7.0、powerSurvEpi 0.1.5、clinfun 1.1.6 です。詳細は",
+          "[oracle/samplesize-behaviour.md](../../oracle/samplesize-behaviour.md) の「rStats.js's choices」にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0659",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0660",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0661",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0662",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0663",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0664",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0665",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Meta-analysis",
+        "ja": "## メタアナリシス"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0666",
+      "before": {
+        "en": [
+          "",
+          "The reference is metafor 5.2.1; the details are in [oracle/meta-behaviour.md](../oracle/meta-behaviour.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "照合先は metafor 5.2.1 です。詳細は [oracle/meta-behaviour.md](../../oracle/meta-behaviour.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0667",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0668",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0669",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0670",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Mixed models: confint and simulate",
+        "ja": "## 混合モデルの confint と simulate"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0671",
+      "before": {
+        "en": [
+          "",
+          "The reference is lme4 2.0-6; the details are in [oracle/mixedconfint-behaviour.md](../oracle/mixedconfint-behaviour.md)",
+          "and [oracle/mixedsimulate-behaviour.md](../oracle/mixedsimulate-behaviour.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "照合先は lme4 2.0-6 です。詳細は [oracle/mixedconfint-behaviour.md](../../oracle/mixedconfint-behaviour.md) と",
+          "[oracle/mixedsimulate-behaviour.md](../../oracle/mixedsimulate-behaviour.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0672",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0673",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0674",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0675",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Small tests: Tamhane's T2, Page's test and Grubbs' test",
+        "ja": "## 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+      },
+      "before": {
+        "en": [
+          "",
+          ""
+        ],
+        "ja": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0676",
+      "before": {
+        "en": [
+          "",
+          "The references are PMCMRplus and outliers; details and the decisions for each function are in",
+          "[oracle/tamhane-behaviour.md](../oracle/tamhane-behaviour.md),",
+          "[oracle/page-behaviour.md](../oracle/page-behaviour.md) and",
+          "[oracle/grubbs-behaviour.md](../oracle/grubbs-behaviour.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "照合先は PMCMRplus と outliers です。各関数の詳細と決定は",
+          "[oracle/tamhane-behaviour.md](../../oracle/tamhane-behaviour.md)、",
+          "[oracle/page-behaviour.md](../../oracle/page-behaviour.md)、",
+          "[oracle/grubbs-behaviour.md](../../oracle/grubbs-behaviour.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0677",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0678",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0679",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0680",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0681",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Multivariate analysis: manova, lda and cancor",
+        "ja": "## 多変量解析: manova・lda・cancor"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0682",
+      "before": {
+        "en": [
+          "",
+          "The references are R's stats package and MASS; details and the decisions are in",
+          "[oracle/manova-behaviour.md](../oracle/manova-behaviour.md),",
+          "[oracle/lda-behaviour.md](../oracle/lda-behaviour.md) and",
+          "[oracle/cancor-behaviour.md](../oracle/cancor-behaviour.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "照合先は R の stats と MASS です。詳細と決定は",
+          "[oracle/manova-behaviour.md](../../oracle/manova-behaviour.md)、",
+          "[oracle/lda-behaviour.md](../../oracle/lda-behaviour.md)、",
+          "[oracle/cancor-behaviour.md](../../oracle/cancor-behaviour.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0683",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale",
+        "ja": "## クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+      },
+      "before": {
+        "en": [
+          "",
+          ""
+        ],
+        "ja": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0684",
+      "before": {
+        "en": [
+          "",
+          "The references are R's `stats` functions. The implementation decisions are recorded in",
+          "[oracle/dist-behaviour.md](../oracle/dist-behaviour.md),",
+          "[oracle/hclust-behaviour.md](../oracle/hclust-behaviour.md),",
+          "[oracle/kmeans-behaviour.md](../oracle/kmeans-behaviour.md) and",
+          "[oracle/cmdscale-behaviour.md](../oracle/cmdscale-behaviour.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "照合先は R の `stats` です。実装の決定は",
+          "[oracle/dist-behaviour.md](../../oracle/dist-behaviour.md)、",
+          "[oracle/hclust-behaviour.md](../../oracle/hclust-behaviour.md)、",
+          "[oracle/kmeans-behaviour.md](../../oracle/kmeans-behaviour.md)、",
+          "[oracle/cmdscale-behaviour.md](../../oracle/cmdscale-behaviour.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0685",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0686",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0687",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0688",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0689",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0690",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0691",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0692",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0693",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+        "ja": "## 自己相関・対応分析・非計量の尺度法 (1.11.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `acf`, `pacf` and `ccf`",
+        "ja": "### `acf`、`pacf`、`ccf`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0694",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0695",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0696",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0697",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0698",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `ca`, `caSummary` and `caCoord`",
+        "ja": "### `ca`、`caSummary`、`caCoord`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0699",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0700",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0701",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `mjca`",
+        "ja": "### `mjca`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0702",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0703",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0704",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `sammon` and `isoMDS`",
+        "ja": "### `sammon`、`isoMDS`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0705",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0706",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0707",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0708",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0709",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0710",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Propensity score matching and conditional logistic regression (1.12.0)",
+        "ja": "## 傾向スコアのマッチングと条件付きロジスティック回帰 (1.12.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `match`",
+        "ja": "### `match`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0711",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0712",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0713",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0714",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0715",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0716",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `balTab`, `matchWeights` and `tableOneSmd`",
+        "ja": "### `balTab`・`matchWeights`・`tableOneSmd`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0717",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0718",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0719",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `clogit`",
+        "ja": "### `clogit`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0720",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0721",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0722",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Inverse probability of treatment weighting (1.13.0)",
+        "ja": "## 逆確率重み付け (1.13.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `weightit`, `trimWeights` and `weightSummary`",
+        "ja": "### `weightit`・`trimWeights`・`weightSummary`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0723",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0724",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0725",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0726",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0727",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0728",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `balTab` with a weightit result",
+        "ja": "### weightit の結果を与えた `balTab`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0729",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0730",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0731",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `svyglm`",
+        "ja": "### `svyglm`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0732",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0733",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `survfitCoxph`",
+        "ja": "### `survfitCoxph`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0734",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0735",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0736",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `survfit` with non-integer weights",
+        "ja": "### 整数でない重みを与えた `survfit`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0737",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0738",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Multinomial logistic regression (1.14.0)",
+        "ja": "## 多項ロジスティック回帰 (1.14.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `multinom` and its methods",
+        "ja": "### `multinom` とその関数"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0739",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0740",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0741",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0742",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0743",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0744",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0745",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Stepwise model selection (1.15.0)",
+        "ja": "## 変数選択 (1.15.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `step`, `stepAIC`, `drop1`, `add1`, `extractAIC`",
+        "ja": "### `step`・`stepAIC`・`drop1`・`add1`・`extractAIC`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0746",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0747",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0748",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0749",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0750",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0751",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Mediation and moderation (1.16.0)",
+        "ja": "## 媒介分析と調整分析 (1.16.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `mediate`",
+        "ja": "### `mediate`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0752",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0753",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0754",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0755",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0756",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `simSlopes`, `johnsonNeyman`",
+        "ja": "### `simSlopes`, `johnsonNeyman`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0757",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `mvrnorm`",
+        "ja": "### `mvrnorm`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0758",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0759",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0760",
+      "before": {
+        "en": [
+          "",
+          ""
+        ],
+        "ja": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Tobit, beta regression and log-linear models (1.17.0)",
+        "ja": "## Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `tobit`",
+        "ja": "### `tobit`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0761",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0762",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0763",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0764",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `betareg` and its methods",
+        "ja": "### `betareg` とその関数"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0765",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0766",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0767",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0768",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0769",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0770",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `loglin`, `loglm`, `loglmResiduals`, `loglmAnova`",
+        "ja": "### `loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0771",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0772",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0773",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0774",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Control charts and paired comparisons (1.18.0)",
+        "ja": "## 管理図と一対比較 (1.18.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `qcc` and the other control charts",
+        "ja": "### `qcc` とその他の管理図"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0775",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0776",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0777",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0778",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0779",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0780",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0781",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0782",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0783",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `btm`, `btAbilities`, `qvcalc`",
+        "ja": "### `btm`・`btAbilities`・`qvcalc`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0784",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0785",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0786",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Time-dependent ROC (1.19.0)",
+        "ja": "## 時間依存 ROC (1.19.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`",
+        "ja": "### `timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0787",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0788",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0789",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0790",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0791",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0792",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0793",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0794",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0795",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `survivalROC`",
+        "ja": "### `survivalROC`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0796",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0797",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0798",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Time series and meta-analysis (1.20.0)",
+        "ja": "## 時系列とメタ分析 (1.20.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Where R is in error and rStats.js follows the method",
+        "ja": "### R の誤りで、rStats.js は手法どおりにしたもの"
+      },
+      "before": {
+        "en": [
+          "",
+          "The references are stats 4.6.2, forecast 9.0.2, tseries, urca, meta and netmeta 3.7.0 (x86_64 R); the details are in",
+          "[oracle/tsmeta-behaviour.md](../oracle/tsmeta-behaviour.md) (\"Departures from R\").",
+          ""
+        ],
+        "ja": [
+          "",
+          "基準は stats 4.6.2、forecast 9.0.2、tseries、urca、meta、netmeta 3.7.0 (x86_64 の R) です。詳細は",
+          "[oracle/tsmeta-behaviour.md](../../oracle/tsmeta-behaviour.md) の「Departures from R」にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0799",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0800",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0801",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0802",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0803",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0804",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0805",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0806",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0807",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Scale",
+        "ja": "### 尺度"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0808",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0809",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0810",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Short, degenerate and invalid series",
+        "ja": "### 短い系列・退化した系列・不正な入力"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0811",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0812",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0813",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0814",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0815",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### Not supported",
+        "ja": "### 対応していないもの"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0816",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Plot data (1.21.0)",
+        "ja": "## 描画用のデータ (1.21.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `density`, `bwNrd0`, `bwNrd`",
+        "ja": "### `density`、`bwNrd0`、`bwNrd`"
+      },
+      "before": {
+        "en": [
+          "",
+          "R draws; rStats.js returns the values its plots draw (`/plot`, see [Plotting the results](plotting.md)), and the",
+          "statistics behind them (`/descriptive`, `/tests`).",
+          ""
+        ],
+        "ja": [
+          "",
+          "R は図を描画しますが、rStats.js は R のプロットが描画する値を返します (別の入口 `/plot`。[結果の描画](plotting.md) を参照)。その基礎となる統計量は `/descriptive` と `/tests` にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0817",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0818",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0819",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `lowess`",
+        "ja": "### `lowess`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0820",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0821",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `qqnorm`, `qqline`, `ppoints`, `boxplotStats`",
+        "ja": "### `qqnorm`、`qqline`、`ppoints`、`boxplotStats`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0822",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### `lmHatvalues`, `lmRstandard`, `lmRstudent`, `lmCooksDistance`",
+        "ja": "### `lmHatvalues`、`lmRstandard`、`lmRstudent`、`lmCooksDistance`"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0823",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0824",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### The plot-data functions",
+        "ja": "### 描画用データ関数"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0825",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0826",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0827",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### meta's `level` (a correction to 1.20.0)",
+        "ja": "### meta の `level` (1.20.0 の訂正)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0828",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": {
+        "en": "### meta's REML tau2 (a change from 1.20.0)",
+        "ja": "### meta の REML tau2 (1.20.0 からの変更)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0829",
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Model formulas (1.22.0)",
+        "ja": "## モデル式 (1.22.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0830",
+      "before": {
+        "en": [
+          "",
+          "The calls of a formula (see [Model formulas](formulas.md)); the behaviour, checked against R 4.6.2, is in",
+          "[oracle/formula-behaviour.md](../oracle/formula-behaviour.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "式の中の呼び出しです ([モデル式](formulas.md) を参照)。R 4.6.2 と照合した動きは",
+          "[oracle/formula-behaviour.md](../../oracle/formula-behaviour.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0831",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0832",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0833",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0834",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0835",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Estimated marginal means (1.23.0)",
+        "ja": "## 推定周辺平均 (1.23.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0836",
+      "before": {
+        "en": [
+          "",
+          "The functions of `/emmeans` (see the [analysis guide 2](guide/02-models-and-means.md)); the behaviour, checked against",
+          "emmeans 2.0.4, pbkrtest and lmerTest on R 4.6.2, is in [oracle/emmeans-behaviour.md](../oracle/emmeans-behaviour.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/emmeans` の関数 ([分析の手引き 2](guide/02-models-and-means.md) を参照)。R 4.6.2 の emmeans 2.0.4・pbkrtest・lmerTest と照合",
+          "した挙動は [oracle/emmeans-behaviour.md](../../oracle/emmeans-behaviour.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0837",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0838",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0839",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0840",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0841",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0842",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0843",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0844",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Estimated marginal means, continued (1.24.0)",
+        "ja": "## 推定周辺平均の続き (1.24.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0845",
+      "before": {
+        "en": [
+          "",
+          "Equivalence tests, nested factors and `exclude`/`include`; the behaviour, checked against emmeans 2.0.4 on R 4.6.2, is",
+          "in [oracle/emmeans-behaviour.md](../oracle/emmeans-behaviour.md) (\"1.24.0\") and",
+          "[experiments/emmeans124-log.md](../experiments/emmeans124-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "同等性の検定・入れ子の因子・`exclude`/`include`。R 4.6.2 の emmeans 2.0.4 と照合した挙動は",
+          "[oracle/emmeans-behaviour.md](../../oracle/emmeans-behaviour.md) の「1.24.0」と",
+          "[experiments/emmeans124-log.md](../../experiments/emmeans124-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0846",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0847",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0848",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0849",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0850",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0851",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Ordinal models (1.25.0)",
+        "ja": "## 順序のあるモデル (1.25.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0852",
+      "before": {
+        "en": [
+          "",
+          "`clm`, `clmm` and their methods in `/regression` and `/mixed`, emmeans on clm, clmm and polr fits, and",
+          "`ordinalProbData` in `/plot` (see the [analysis guide 3](guide/03-ordinal-responses.md)); the behaviour, checked",
+          "against ordinal 2026.7.26 and emmeans 2.0.4 on R 4.6.2, is in [oracle/ordinal-behaviour.md](../oracle/ordinal-behaviour.md)",
+          "and [experiments/ordinal125-log.md](../experiments/ordinal125-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/regression` と `/mixed` の `clm`・`clmm` とその関数、clm・clmm・polr の当てはめに対する emmeans、`/plot` の",
+          "`ordinalProbData` ([分析の手引き 3](guide/03-ordinal-responses.md) を参照)。R 4.6.2 の ordinal 2026.7.26 と",
+          "emmeans 2.0.4 と照合した挙動は [oracle/ordinal-behaviour.md](../../oracle/ordinal-behaviour.md) と",
+          "[experiments/ordinal125-log.md](../../experiments/ordinal125-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0853",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0854",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0855",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0856",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0857",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0858",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0859",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0860",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0861",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0862",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0863",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Survival, continued (1.26.0)",
+        "ja": "## 生存時間解析の続き (1.26.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0864",
+      "before": {
+        "en": [
+          "",
+          "`coxme` and its methods in `/mixed`, frailty terms, tt terms and strata interactions in `coxph`'s formula,",
+          "`survSplit`, `tmerge` and `tmergeCounts` in `/tests`, `survTableData` and `coxphForestData` in `/plot`, and emmeans on",
+          "coxph and coxme fits (see the [analysis guide 4](guide/04-survival.md)); the behaviour, checked against coxme 2.2.22,",
+          "survival and emmeans on R 4.6.2, is in [oracle/survival126-behaviour.md](../oracle/survival126-behaviour.md) and",
+          "[experiments/survival126-log.md](../experiments/survival126-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/mixed` の `coxme` とその関数、`coxph` の式の frailty 項・tt 項・層との交互作用、`/tests` の `survSplit`・`tmerge`・",
+          "`tmergeCounts`、`/plot` の `survTableData`・`coxphForestData`、coxph・coxme の当てはめに対する emmeans",
+          "([分析の手引き 4](guide/04-survival.md) を参照)。R 4.6.2 の coxme 2.2.22・survival・emmeans と照合した挙動は",
+          "[oracle/survival126-behaviour.md](../../oracle/survival126-behaviour.md) と",
+          "[experiments/survival126-log.md](../../experiments/survival126-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0865",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0866",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0867",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0868",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0869",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0870",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0871",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0872",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0873",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Meta-analysis, continued (1.27.0)",
+        "ja": "## メタ分析の続き (1.27.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0874",
+      "before": {
+        "en": [
+          "",
+          "`rmaMh`, `rmaPeto`, `rmaGlmm`, `rmaMv` with `profileRmaMv`, `confintRmaMv`, `predictRmaMv`, `robustRma` and `vcalc`,",
+          "`ranktest` in `/tests`, `emmprep` in `/emmeans`, `labbePlotData`, `baujatPlotData` and forestPlotData's metafor fits",
+          "in `/plot` (see the [analysis guide 5](guide/05-meta-analysis.md)); the behaviour, checked against metafor 5.2.1, meta",
+          "8.5.0, lme4 and BiasedUrn on R 4.6.2, is in [oracle/meta127-behaviour.md](../oracle/meta127-behaviour.md) and",
+          "[experiments/meta127-log.md](../experiments/meta127-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/tests` の `rmaMh`、`rmaPeto`、`rmaGlmm`、`rmaMv` と `profileRmaMv`・`confintRmaMv`・`predictRmaMv`・`robustRma`・",
+          "`vcalc`、`ranktest`、`/emmeans` の `emmprep`、`/plot` の `labbePlotData`・`baujatPlotData` と forestPlotData の metafor",
+          "の当てはめ ([手引き 5](guide/05-meta-analysis.md) も参照)。metafor 5.2.1・meta 8.5.0・lme4・BiasedUrn (R 4.6.2) と照合",
+          "した挙動は [oracle/meta127-behaviour.md](../../oracle/meta127-behaviour.md) と",
+          "[experiments/meta127-log.md](../../experiments/meta127-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0875",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0876",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0877",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0878",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0879",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0880",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0881",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0882",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0883",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0884",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Tests, the rest (1.28.0)",
+        "ja": "## 検定の残り (1.28.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0885",
+      "before": {
+        "en": [
+          "",
+          "`kwAllPairsConoverTest`, `kwManyOneConoverTest`, `kwAllPairsNemenyiTest`, `frdAllPairsConoverTest`,",
+          "`frdAllPairsNemenyiTest`, `frdManyOneNemenyiTest`, `williamsTest`, `shirleyWilliamsTest`, `scheffeTest`,",
+          "`scheffePostHoc`, `kendallW`, `varRoc`, `covRoc`, `powerRocTest` and the partial AUCs and coordinate tests of `ciAuc`",
+          "and `rocTest` in `/tests`, and `blandAltmanPlotData`, `qccPlotData`, `cusumPlotData` and `ewmaPlotData` in `/plot` (see",
+          "the [analysis guide 6](guide/06-posthoc-agreement-diagnosis.md)); the behaviour, checked against PMCMRplus 1.9.12,",
+          "irr 0.85, DescTools 0.99.60 and pROC 1.19.1 on R 4.6.2, is in",
+          "[oracle/tests128-behaviour.md](../oracle/tests128-behaviour.md) and [experiments/tests128-log.md](../experiments/tests128-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/tests` の `kwAllPairsConoverTest`・`kwManyOneConoverTest`・`kwAllPairsNemenyiTest`・`frdAllPairsConoverTest`・",
+          "`frdAllPairsNemenyiTest`・`frdManyOneNemenyiTest`・`williamsTest`・`shirleyWilliamsTest`・`scheffeTest`・",
+          "`scheffePostHoc`・`kendallW`・`varRoc`・`covRoc`・`powerRocTest` と、`ciAuc`・`rocTest` の部分 AUC と座標の検定、`/plot` の",
+          "`blandAltmanPlotData`・`qccPlotData`・`cusumPlotData`・`ewmaPlotData` ([手引き 6](guide/06-posthoc-agreement-diagnosis.md)",
+          "も参照)。PMCMRplus 1.9.12・irr 0.85・DescTools 0.99.60・pROC 1.19.1 (R 4.6.2) と照合した振る舞いは",
+          "[oracle/tests128-behaviour.md](../../oracle/tests128-behaviour.md) と [experiments/tests128-log.md](../../experiments/tests128-log.md)",
+          "にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0886",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0887",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0888",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0889",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0890",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0891",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    }
+  ],
+  "after": {
+    "en": [
+      ""
+    ],
+    "ja": [
+      ""
+    ]
+  }
+}

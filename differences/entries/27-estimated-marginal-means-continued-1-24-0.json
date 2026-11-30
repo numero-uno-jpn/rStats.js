@@ -1,0 +1,272 @@
+{
+  "section": {
+    "en": "Estimated marginal means, continued (1.24.0)",
+    "ja": "推定周辺平均の続き (1.24.0)"
+  },
+  "entries": [
+    {
+      "id": "D0845",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.24.0",
+      "text": {
+        "en": "- **mvt for equivalence tests uses the correlation of the statistics** (R's error not imitated). With `delta` and\n  `side` 0 the statistics are (|Q − θ₀| − δ)/SE; near the boundary they behave as s_j (Q_j − θ_j)/SE_j, s_j the sign of\n  Q_j − θ₀, so their correlation is s_i s_j ρ_ij. R uses ρ_ij, the correlation of the estimates; when ρ_ij > 0 and the\n  signs differ this makes its adjusted p values too small (the familywise error rate is not controlled). The two agree\n  when the estimates have one sign (two contrasts of opposite signs: 0.0027574 in R, 0.0025922 in rStats.js). The signs\n  are those of the estimates (a plug-in): near θ₀ they can change with the data, and the p values with them.",
+        "ja": "- **同等性の検定の mvt は統計量の相関を使います** (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (|Q − θ₀| − δ)/SE で、\n  境界の近くでは s_j (Q_j − θ_j)/SE_j (s_j は Q_j − θ₀ の符号) のようにふるまうので、相関は s_i s_j ρ_ij です。R は推定値の相関\n  ρ_ij を使い、ρ_ij > 0 で符号が違うときに調整した p 値が小さくなりすぎます (族ごとの第一種の過誤率を守れません)。推定値の符号が\n  そろっていれば同じです (符号の違う 2 つの対比で R は 0.0027574、rStats.js は 0.0025922)。符号は推定値のもので (プラグイン)、\n  θ₀ の近くではデータで変わり、p 値もそれに伴って変わります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the correlation of the two one-sided statistics derived and checked by simulation (experiments/emmeans124-log.md); reported, no answer yet"
+      },
+      "reports": [
+        "R003"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0846",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.24.0",
+      "text": {
+        "en": "- **`delta` is an option of the summaries** (`emmSummary`, `emmTest`); R also keeps a delta given to `emmeans()` or\n  `contrast()` as a default of the result. A negative delta is |δ| as in R; a vector or NaN is an error.",
+        "ja": "- **`delta` は要約の選択肢です** (`emmSummary`・`emmTest`)。R は `emmeans()` や `contrast()` に渡した delta も結果の既定として\n  持ちます。負の delta は R と同じく |δ| です。ベクトルや NaN はエラーです。"
+      },
+      "functions": [
+        "contrast",
+        "emmSummary",
+        "emmTest",
+        "emmeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0847",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.24.0",
+      "text": {
+        "en": "- **exclude/include check their values.** R silently ignores unknown labels and positions out of range, keeps\n  inconsistent families with duplicates, and gives \"(nothing)\" rows with NA when fewer than two levels are left, with\n  `poly` (which ignores them) and with interaction contrasts; rStats.js throws an error in each case (duplicates count\n  once). A label of another `by` group (as with nests of different levels) applies to its own group only, as in R.",
+        "ja": "- **exclude/include は値を確かめます。** R は知らないラベルや範囲外の位置を黙って無視し、重複では族の大きさが食い違い、\n  残りが 2 水準未満のとき・`poly` (無視する)・交互作用の対比では NA の \"(nothing)\" の行を返します。rStats.js はどれもエラーにします\n  (重複は 1 つと数えます)。別の `by` の群のラベル (水準の違う入れ子など) は、R と同じくその群にだけ効きます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0848",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.24.0",
+      "text": {
+        "en": "- **Nesting: no \"(nothing)\" rows.** A nest of one level has no pairwise contrast; R adds a row \"(nothing)\" with NA and\n  notes the joint test \"e\", rStats.js leaves the row out. Proportional weights over a three-level hierarchy give the\n  staged frequencies (R stops: \"Nonconforming number of weights\"); a numeric vector of weights with nesting is an\n  error (R's check is against an unstated stage). `jointTests` with `by` and nesting is an error (R gives only\n  \"(confounded)\" rows with NA). The reference grid holds only the combinations in the nests (R keeps the others with\n  weight 0 and hides them).",
+        "ja": "- **入れ子: \"(nothing)\" の行は作りません。** 1 水準の入れ子には対比がありません。R は NA の \"(nothing)\" の行を足し、joint test に\n  \"e\" を付けます。rStats.js はその行を作りません。3 段の階層の proportional の重みは段ごとの度数になります (R は \"Nonconforming\n  number of weights\" で止まります)。入れ子のある数値の重みのベクトルはエラーです (R はどの段の数と比べるか示しません)。`by` と\n  入れ子のある `jointTests` はエラーです (R は NA の \"(confounded)\" の行だけを返します)。参照グリッドは入れ子の中の組み合わせだけを\n  持ちます (R はほかを重み 0 で持ち、表示しません)。"
+      },
+      "functions": [
+        "jointTests"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0849",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.24.0",
+      "text": {
+        "en": "- **Tukey p values below about 1e-4.** With small df R's ptukey can be 1 % off there (k 5, df 9: R 1.6482e-6,\n  rStats.js 1.6336e-6, equal to an independent integration of the studentized range).",
+        "ja": "- **1e-4 程度未満の Tukey の p 値。** df が小さいと R の ptukey はそこで 1 % ずれます (k 5、df 9 で R は 1.6482e-6、rStats.js は\n  1.6336e-6。スチューデント化された範囲の独立な積分と一致)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0850",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.24.0",
+      "text": {
+        "en": "- **Weights of 1e±300.** The frequencies are divided by a power of two before the outer weights multiply their margins,\n  so lm weights of 1e±200 with two factors averaged over no longer give NaN (also a fix of 1.23.0).",
+        "ja": "- **1e±300 の重み。** outer の重みが周辺の度数を掛ける前に、度数を 2 の冪で割ります。2 つの因子で平均する lm の重み 1e±200 で NaN に\n  なっていたのを直しました (1.23.0 の修正でもあります)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0851",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.24.0",
+      "text": {
+        "en": "- 1.23.0 put \"Tests are performed on the … scale\" before \"P values are …-tailed\"; the order is now R's.",
+        "ja": "- 1.23.0 は \"Tests are performed on the … scale\" を \"P values are …-tailed\" の前に出していました。今は R の順です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

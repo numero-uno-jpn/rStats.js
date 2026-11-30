@@ -1,0 +1,369 @@
+{
+  "section": {
+    "en": "Mediation and moderation (1.16.0)",
+    "ja": "媒介分析と調整分析 (1.16.0)"
+  },
+  "entries": [
+    {
+      "id": "D0752",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mediate`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mediate`"
+        ]
+      },
+      "version": "1.16.0",
+      "text": {
+        "en": "- It takes the two fits and the data frame they were fitted on (`mediate(modelM, modelY, data, options)`), formula fits of `lm` or of `glm` with the binomial family (logit or probit) or gaussian, on the same rows, without weights or offsets. The treatment, the mediator and the `covariates` must be numeric variables (R also accepts a factor treatment, with a warning). The treatment must be in the outcome model (R: \"undefined columns selected\").",
+        "ja": "- 2 つの当てはめと、それに使ったデータフレームを受け取ります (`mediate(modelM, modelY, data, options)`)。`lm`、または 2 項 (logit・probit) かガウスの `glm` の式による当てはめで、同じ行・重みとオフセットなしに限ります。処置・媒介変数・`covariates` は数値の変数です (R は factor の処置も警告つきで受けます)。処置は結果モデルに含まれている必要があります (R: \"undefined columns selected\")。"
+      },
+      "functions": [
+        "glm",
+        "lm",
+        "mediate"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0753",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mediate`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mediate`"
+        ]
+      },
+      "version": "1.16.0",
+      "text": {
+        "en": "- With the same `setSeed`, the draws, estimates, intervals and p-values are R's. Two exceptions come from rounding only. A linear outcome's effects are taken as means of (row difference) × coefficients, so a draw whose two conditions agree is exactly 0; R's differences of predictions leave residues of about 1e-17 of either sign, which its p-value counts (rStats.js's p may differ by 2 / sims per such draw). And a binomial mediator's probability of exactly 0.5 in theory (a logit or probit intercept that is 0, common in bootstrap resamples of small binary data) comes out as 0.5 ± 1e-16 on different sides in R and rStats.js, and `rbinom` draws differently on the two sides.",
+        "ja": "- 同じ `setSeed` なら、抽出値・推定値・区間・p 値は R と同じです。例外は丸めだけによる 2 つです。線形の結果モデルの効果は (行の差) × 係数の平均で求めるので、2 つの条件が一致する抽出はちょうど 0 になります。R は予測値の差なので 1e-17 程度の正負の残りが出て、それを p 値で数えます (rStats.js の p 値はそのような抽出 1 つにつき 2 / sims だけ違いえます)。また、理論上ちょうど 0.5 になる 2 値の媒介変数の確率 (logit・probit の切片が 0 のとき。小さな 2 値のデータのブートストラップでよく起きる) は、R と rStats.js で 0.5 ± 1e-16 の別の側に出ることがあり、`rbinom` はその両側で違う値を引きます。"
+      },
+      "functions": [
+        "rbinom",
+        "setSeed"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0754",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mediate`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mediate`"
+        ]
+      },
+      "version": "1.16.0",
+      "text": {
+        "en": "- `sims` must be at least 2 (R's `sims = 1` errors without the bootstrap and with it for some models). `robustSE` with the bootstrap is ignored with R's warning; a bootstrap refit with an inestimable coefficient predicts with it as 0, with R's warning, as R's `predict` does.",
+        "ja": "- `sims` は 2 以上です (R の `sims = 1` はブートストラップなしでエラー、ありでもモデルによってエラー)。ブートストラップでの `robustSE` は R と同じ警告つきで無視します。ブートストラップの当てはめ直しで推定できない係数は、R の `predict` と同じく 0 として予測し、R と同じ警告を出します。"
+      },
+      "functions": [
+        "predict"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0755",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mediate`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mediate`"
+        ]
+      },
+      "version": "1.16.0",
+      "text": {
+        "en": "- The parameters are drawn with the symmetric square root of their covariance (as R), computed by the Jacobi method, which keeps the small eigenvalues of a covariance on very different scales: with the variables × 1e±150 the quasi-Bayesian draws have the same distribution as unscaled (R's break down: a proportion mediated of 5.6e-144, an ACME of 2e251). A covariance outside the double range (variables × 1e±300) is an error that points to the bootstrap (R errors too); the bootstrap is exactly scale-equivariant there (R errors at 1e300).",
+        "ja": "- 母数は共分散の対称な平方根で抽出します (R と同じ)。その計算は Jacobi 法で、尺度の大きく違う共分散でも小さな固有値を保ちます。変数が × 1e±150 のとき、準ベイズの抽出は尺度を変えない場合と同じ分布になります (R は壊れます: 媒介割合 5.6e-144、ACME 2e251)。倍精度の範囲を外れる共分散 (変数 × 1e±300) はエラーにして、ブートストラップを勧めます (R もエラー)。ブートストラップはそこでも尺度に対して正確に同変です (R は 1e300 でエラー)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0756",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mediate`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mediate`"
+        ]
+      },
+      "version": "1.16.0",
+      "text": {
+        "en": "- The draws are returned (`sims` of each effect); there is no `summary` printout, plot or `medsens`.",
+        "ja": "- 抽出値はそれぞれの効果の `sims` として返します。`summary` の表示・図・`medsens` はありません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0757",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`simSlopes`, `johnsonNeyman`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`simSlopes`, `johnsonNeyman`"
+        ]
+      },
+      "version": "1.16.0",
+      "text": {
+        "en": "- Only the slopes table (as with `confint = TRUE`) and the Johnson-Neyman bounds and flags are returned; the conditional intercepts, the plots and the false discovery rate control are not offered. The moderator is numeric.",
+        "ja": "- 返すのは傾きの表 (`confint = TRUE` のとき) と Johnson-Neyman の境界と印だけで、条件付き切片・図・偽発見率の制御はありません。調整変数は数値です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0758",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mvrnorm`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mvrnorm`"
+        ]
+      },
+      "version": "1.16.0",
+      "text": {
+        "en": "- In 3 or more dimensions the eigenvectors come from the Jacobi method, whose signs differ from LAPACK's (dsyevr's MRRR path, whose signs follow from intermediate quantities): the draws have R's distribution, not R's values. In 1 and 2 dimensions (LAPACK's closed form for 2 × 2, ported) they are R's. `empirical` is not offered; the result always has one row per draw (R returns a vector for `n = 1`).",
+        "ja": "- 3 次元以上では固有ベクトルを Jacobi 法で求め、その符号は LAPACK (dsyevr の MRRR の経路。符号は途中の量で決まる) と違うので、抽出は R と同じ分布ですが同じ値にはなりません。1 次元と 2 次元 (2 × 2 は LAPACK の閉じた形を移植) では R と同じ値です。`empirical` はありません。結果は常に抽出ごとに 1 行です (R は `n = 1` でベクトルを返す)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0759",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mvrnorm`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mvrnorm`"
+        ]
+      },
+      "version": "1.16.0",
+      "text": {
+        "en": "- So `moderatedMediation` with linear models (the Monte Carlo on all coefficients) agrees with ReactiveStat's R statistically; with a binary mediator or outcome (`mediate` twice) it gives R's values.",
+        "ja": "- そのため、線形のモデルでの `moderatedMediation` (全係数の Monte Carlo) は ReactiveStat の R と統計的に一致します。2 値の媒介変数か結果のとき (`mediate` を 2 回) は R と同じ値です。"
+      },
+      "functions": [
+        "mediate",
+        "moderatedMediation"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0760",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mvrnorm`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mvrnorm`"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- (1.18.0) `johnsonNeyman` solves its quadratic in rescaled units, so its bounds stay exact for an outcome or a\n  moderator near 1e±150 (R stops there, or gives NA bounds). `sobelTest` uses `hypot` for its standard error.\n  `sobelTest`, `mediationMonteCarlo`, `moderatedMediation` and `johnsonNeyman` stop with \"the ... coefficient covariance\n  is out of the double range (rescale the variables)\" where the coefficient variances leave the double range (about\n  1e±150 and beyond; R's `lm` reports them as NA or 0 there). Monte Carlo draws from a covariance on very different\n  scales differ from those at scale 1, with the same distribution (as R's `mvrnorm`).",
+        "ja": "- (1.18.0) `johnsonNeyman` は 2 次式を尺度を合わせた単位で解くので、結果変数や調整変数が 1e±150 程度でも境界は正確です\n  (R はそこで止まるか、NA の境界を返します)。`sobelTest` の標準誤差は `hypot` で計算します。`sobelTest`・`mediationMonteCarlo`・\n  `moderatedMediation`・`johnsonNeyman` は、係数の分散が倍精度の範囲を出る所 (1e±150 程度より先) では \"the ... coefficient\n  covariance is out of the double range (rescale the variables)\" のエラーで止まります (R の `lm` はそこで分散を NA か 0 と報告\n  します)。尺度が大きく違う共分散からのモンテカルロの乱数は、尺度 1 のときと値が違い、分布は同じです (R の `mvrnorm` と同じ)。"
+      },
+      "functions": [
+        "johnsonNeyman",
+        "lm",
+        "mediationMonteCarlo",
+        "moderatedMediation",
+        "mvrnorm",
+        "sobelTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

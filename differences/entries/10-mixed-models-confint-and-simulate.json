@@ -1,0 +1,190 @@
+{
+  "section": {
+    "en": "Mixed models: confint and simulate",
+    "ja": "混合モデルの confint と simulate"
+  },
+  "entries": [
+    {
+      "id": "D0671",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Partial `re.form` in simulation (known difference):** for a fit with two or more random-effects terms and a\n  partial `reForm`, rStats.js draws every unselected term's new effects from that term's own covariance factor (its own\n  `theta` block, correlated slopes included). lme4 2.0-6 scales an unselected term that is not the first one by the\n  preceding term's `theta`: with the terms B, A, C and B selected, A varies as B and C as A, whatever the formula's\n  order (shown with public outputs only; reported in issue #535). The random effects are drawn in R's number and\n  order; the values differ, and a Poisson response can then consume a different number of uniforms than R's.",
+        "ja": "- **シミュレーションの部分的な `re.form` (既知の違い):** 変量効果の項が 2 つ以上ある当てはめで部分的な `reForm` を\n  渡すと、rStats.js は選ばれなかった各項の新しい効果を、その項自身の共分散の因子 (その項の `theta` のブロック。相関の\n  ある傾きを含む) で引きます。lme4 2.0-6 は、先頭以外の選ばれなかった項に、1 つ前の項の `theta` を使います。項が\n  B、A、C で B を選ぶと、式の順によらず A は B の、C は A のばらつきになります (公開の出力だけで確かめた。Issue #535)。\n  変量効果の乱数の個数と順は R と同じです。値は違い、Poisson の応答では使う一様乱数の個数も R と違うことがあります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0672",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Profile endpoints:** rStats.js finds each endpoint as a root of the signed square root of the profiled deviance;\n  R interpolates a spline (or, after its warnings, a straight line) through a grid of profile points. Near a boundary\n  or with few groups the two differ in the third or fourth digit (2e-3 at a zero random-intercept variance, 2e-4\n  with two groups). For a very small `level`, whose cutoff is below the deviance's resolution, rStats.js interpolates\n  the signed root linearly near the estimate.",
+        "ja": "- **プロファイルの区間の端:** rStats.js は、プロファイル化した逸脱度の符号付き平方根の根として端を求めます。R は\n  プロファイルの格子点をスプライン (警告の後は直線) で補間します。境界の近くや群が少ないときは 3〜4 桁目で違います\n  (変量切片の分散が 0 のとき 2e-3、群が 2 つのとき 2e-4)。切れ目が逸脱度の分解能より小さいほど `level` が小さいときは、\n  推定値の近くで符号付き平方根を直線で補間します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0673",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Scales R cannot profile:** with the response multiplied by 1e+100, R's profile fails (\"profiling detected new,\n  lower deviance\"); at 1e-100 it warns and gives inaccurate limits. rStats.js's limits are the limits at scale 1\n  times the scale.",
+        "ja": "- **R がプロファイルできない尺度:** 応答を 1e+100 倍すると R のプロファイルは失敗し (\"profiling detected new, lower\n  deviance\")、1e-100 倍では警告を出して不正確な端を返します。rStats.js の端は、尺度 1 の端の尺度倍になります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0674",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Families with a dispersion:** R refuses to profile a `glmer` with Gamma or inverse Gaussian responses (\"can't\n  (yet) profile GLMMs with non-fixed scale parameters\"). rStats.js profiles the other parameters with the dispersion\n  as a nuisance parameter (checked by offset refits in R); the `.sigma` row is NaN with a warning.",
+        "ja": "- **分散パラメータのある family:** R は Gamma・逆ガウス分布の `glmer` のプロファイルを断ります (\"can't (yet)\n  profile GLMMs with non-fixed scale parameters\")。rStats.js は分散パラメータを局外パラメータとしてほかのパラメータを\n  プロファイルします (R での offset による当て直しで確かめた)。`.sigma` の行は NaN で、警告を出します。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0675",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Profiles of a local optimum:** for very sparse Poisson counts the Laplace fit can be a local optimum (in the\n  audit, fixing the intercept lower gave deviances below the fit's). Neither R nor rStats.js warns, and the lower\n  limit of the intercept is not meaningful there; the two differ (−4.16 and −3.88).",
+        "ja": "- **局所解のプロファイル:** 計数がとても少ない Poisson では、Laplace 近似の当てはめが局所解になることがあります (点検で、\n  切片を低く固定すると当てはめより小さい逸脱度になった)。R も rStats.js も警告を出さず、そこでの切片の下端には意味が\n  ありません。両者の値は違います (−4.16 と −3.88)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "section": {
+    "en": "Parametric survival regression",
+    "ja": "パラメトリック生存時間回帰"
+  },
+  "entries": [
+    {
+      "id": "D0650",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`survreg` underflow handling:** unlike `survival::survreg`, rStats.js evaluates the base-family likelihood in the log domain and does not replace underflowed likelihood contributions with -200 or use the corresponding ad hoc derivatives. This follows the high-precision design decision in `oracle/survreg-behaviour.md`; tests must compare affected cases with the reference values rather than R's substituted values.",
+        "ja": "- **`survreg` の underflow 処理:** `survival::survreg` と異なり、rStats.js は基本分布の尤度を対数領域で計算し、underflow した尤度を -200 に置き換えたり、それに対応する便宜的な導関数を使ったりしません。`oracle/survreg-behaviour.md` の高精度計算に関する決定に従い、該当ケースは R の代替値ではなく参照値と比較します。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [
+        "survival::survreg"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0651",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`survreg` null model:** the intercept-only model is iterated to the requested convergence tolerance rather than being silently capped at 20 iterations. The null likelihood can therefore differ from R on the `nullIter` reference case.",
+        "ja": "- **`survreg` の null model:** 切片のみのモデルは 20 回で打ち切らず、指定された収束条件まで反復します。そのため `nullIter` の参照ケースでは R と null 尤度が異なる場合があります。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0652",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`survregResiduals` interval rows:** interval-censored derivatives and the extreme-value interval centre use the mathematical derivatives and the required factor of sigma, rather than R's documented incorrect values.",
+        "ja": "- **`survregResiduals` の区間打ち切り:** 区間打ち切りの導関数と extreme-value の区間中心は、R の既知の誤りではなく数学的に正しい導関数と sigma を含む中心を使います。"
+      },
+      "functions": [
+        "survregResiduals"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0653",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`survreg` control and degenerate fits:** a negative `control.maxiter` is rejected, and data with no exact or finite-interval event or with an unestimable scale fail with an initialization error. R may proceed to an unhelpful initial fit for these inputs; rStats.js follows the selected API decision to reject them.",
+        "ja": "- **`survreg` の control と退化データ:** `control.maxiter` が負の場合は拒否します。また、exact event も有限区間イベントもないデータ、または scale を推定できないデータは初期化エラーにします。R がこのような入力で有用でない初期当てはめを返す場合でも、rStats.js は選択した API 方針に従って拒否します。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0654",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`survreg` with predictors in extreme units:** rStats.js scales the design-matrix columns before the weighted least squares and the Newton steps, so the coefficients (restored to their units), Wald z, log-likelihood and scale do not depend on a predictor's unit while its values are normal numbers. R (survival 3.8.12) gives the same values only while the squares of the column stay finite and normal: with `ovarian`'s `age * 2^k` (weibull and gaussian), up to `2^508`; from `2^509` R drops the column without a warning (coefficient NA, the other estimates those of the model without it), and from `2^-541` it does not converge and fails with `'names' attribute [4] must be the same length as the vector [2]`. rStats.js gives the unscaled fit from `2^-1000` to `2^1010`; with subnormal predictor values (`2^-1050`) it returns NaN estimates, a log-likelihood of -Infinity and R's warning `Ran out of iterations and did not converge`.",
+        "ja": "- **極端な単位の説明変数での `survreg`:** rStats.js は、重み付き最小二乗と Newton 法の前に計画行列の列の尺度をそろえます。そのため、説明変数の値が正規化数である限り、係数 (元の単位に戻した値)、Wald の z、対数尤度、尺度は説明変数の単位によりません。R (survival 3.8.12) が同じ値を返すのは、列の 2 乗が有限の正規化数に収まる間だけです。`ovarian` の `age * 2^k` (weibull と gaussian) では `2^508` までです。`2^509` 以上では警告なしにその列を落とし (係数は NA、ほかの推定値はその列を除いたモデルの値)、`2^-541` 以下では収束せず `'names' attribute [4] must be the same length as the vector [2]` のエラーになります。rStats.js は `2^-1000` から `2^1010` まで尺度を変えない場合と同じ当てはめを返します。説明変数の値が非正規化数のとき (`2^-1050`) は、推定値が NaN、対数尤度が -Infinity になり、R と同じ警告 `Ran out of iterations and did not converge` を返します。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0655",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`survreg` score coordinates:** rStats.js reports the analytic likelihood gradient in the original design-matrix coordinates `(β, log(scale))`, as defined in `oracle/survreg-behaviour.md` §3. The `score` field in R fixtures does not match that coordinate gradient for some non-converged fits; rStats.js validates its score against finite differences of its own log-likelihood instead of copying those R values.",
+        "ja": "- **`survreg` の score の座標系:** rStats.js は `oracle/survreg-behaviour.md` §3 の定義どおり、元の設計行列の座標 `(β, log(scale))` における対数尤度の解析的勾配を返します。R の fixture にある `score` は、未収束の一部の当てはめでこの座標系の勾配と一致しません。rStats.js では R の値を転記せず、自身の対数尤度を有限差分して score を検証します。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0656",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`survregPredict` newdata offsets:** rStats.js applies `newOffset` to the new linear predictor as specified by `η = Xβ + offset`. This differs from the R fixture's newdata predictions for the offset model; tests verify the additive effect on `lp`/`uquantile` and the corresponding `exp(newOffset)` multiplier on log-time response/quantiles.",
+        "ja": "- **`survregPredict` の newdata offset:** rStats.js は仕様どおり、新しい線形予測子に `newOffset` を `η = Xβ + offset` として加えます。offset 付きモデルの newdata 予測では R の fixture と異なるため、テストでは `lp`/`uquantile` への加算と、対数時間の response/quantile に対する `exp(newOffset)` の倍率を独立に検証します。"
+      },
+      "functions": [
+        "survregPredict"
+      ],
+      "rFunctions": [
+        "exp"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0657",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Separated one-event `survreg` fits:** in the one-event fixtures, continued iterations can drive the information matrix toward rank deficiency and make individual coefficients iteration-path dependent. Tests therefore validate the likelihood and analytic score rather than requiring unstable coefficient-by-coefficient equality with R.",
+        "ja": "- **1 件のイベントしかない分離状態の `survreg` 当てはめ:** 反復を続けると情報行列が特異に近づき、個々の係数は反復経路に依存します。そのため該当 fixture では、R の係数との単純な一致ではなく、対数尤度と解析的 score を検証します。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

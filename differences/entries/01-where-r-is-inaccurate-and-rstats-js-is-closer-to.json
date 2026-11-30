@@ -1,0 +1,6064 @@
+{
+  "section": {
+    "en": "Where R is inaccurate and rStats.js is closer to the truth",
+    "ja": "R が不正確で、rStats.js のほうが真値に近い場合"
+  },
+  "entries": [
+    {
+      "id": "D0001",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Far tails** (probabilities around 1e-200 to 1e-300): R is often off by about 1e-13 in\n  relative terms; rStats.js computes the exponent in double-double arithmetic and stays near\n  1e-15.",
+        "ja": "- **裾の奥** (確率が 1e-200〜1e-300 程度): R はしばしば相対誤差で 1e-13 程度ずれます。rStats.js は\n  指数部を double-double 演算で計算し、1e-15 程度に収まります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0002",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Large parameters** (shape around 1e5): R's `pbeta`, `dbeta` and `pgamma` can be off by\n  1e-13 to 1e-11. `plnorm`/`dlnorm` with, for example, meanlog = 700 and sdlog = 20 are off by\n  about 1e-13.",
+        "ja": "- **大きなパラメータ** (shape が 1e5 程度): R の `pbeta`、`dbeta`、`pgamma` は 1e-13〜1e-11 ずれる\n  ことがあります。`plnorm`/`dlnorm` は、たとえば meanlog = 700、sdlog = 20 で 1e-13 程度ずれます。"
+      },
+      "functions": [
+        "dbeta",
+        "dlnorm",
+        "pbeta",
+        "pgamma",
+        "plnorm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0003",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Non-central distributions:** R computes only the lower tail and returns 1 − (lower tail)\n  for the upper one, so upper tails are lost below an absolute error of about 1e-10. R's\n  non-central t switches to an approximation for |ncp| > 37.62, `pf` switches to a chi-squared\n  approximation for df2 > 1e8 (relative error about 1e-9), and the non-central `qt` and\n  `qchisq` invert with low accuracy and are cut off in the tails. With `ncp = 0`, R's F\n  distribution uses the non-central algorithm and loses accuracy (e.g.\n  `pf(1e5, 4, 5, ncp = 0, lower.tail = FALSE)` is off by 4e-5); rStats.js returns values as\n  accurate as the central distribution for `ncp: 0` (edge cases follow R's non-central\n  behaviour).",
+        "ja": "- **非心分布:** R は下側の裾だけを計算し、上側は 1 − (下側の裾) として返すため、上側の裾は絶対誤差\n  1e-10 程度より下が失われます。R の非心 t 分布は |ncp| > 37.62 で近似に切り替わり、`pf` は\n  df2 > 1e8 でカイ二乗近似に切り替わり (相対誤差 1e-9 程度)、非心の `qt` と `qchisq` は低い精度で\n  逆算し、裾では打ち切られます。`ncp = 0` のとき、R の F 分布は非心のアルゴリズムを使って精度を\n  落とします (たとえば `pf(1e5, 4, 5, ncp = 0, lower.tail = FALSE)` は 4e-5 ずれます)。rStats.js は\n  `ncp: 0` に対して中心分布と同じ精度の値を返します (端のケースは R の非心分布の動作に従います)。"
+      },
+      "functions": [
+        "pf",
+        "qchisq",
+        "qt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0004",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Signed rank and rank sum:** R's `dsignrank`/`psignrank` are off by about 1e-14 for n = 500\n  and 1000; for n = 1100 the central `dsignrank` is Inf and `psignrank(1000, 1100)` is 0 (truth\n  2.27e-308). `dwilcox(·, 200, 200)` is off by 1.4e-14 throughout, and R 4.6's `dwilcox`/`pwilcox`\n  (Löffler's formula) by 1e-14 already at m = n = 49.",
+        "ja": "- **符号付き順位と順位和:** R の `dsignrank`/`psignrank` は n = 500 と 1000 で 1e-14 程度ずれます。\n  n = 1100 では中央の `dsignrank` が Inf になり、`psignrank(1000, 1100)` は 0 になります (真値は\n  2.27e-308)。`dwilcox(·, 200, 200)` は全域で 1.4e-14 ずれ、R 4.6 の\n  `dwilcox`/`pwilcox` (Löffler の公式) は m = n = 49 で既に 1e-14 ずれます。"
+      },
+      "functions": [
+        "dsignrank",
+        "dwilcox",
+        "psignrank",
+        "pwilcox"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0005",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Studentized range:** R's `ptukey` is accurate to about 8 digits and `qtukey` to about 4;\n  upper tails below 1e-15 become 0. For large df (such as 1e5) R returns the df = ∞ value;\n  rStats.js computes the value for the given df.",
+        "ja": "- **スチューデント化された範囲:** R の `ptukey` の精度は 8 桁程度、`qtukey` は 4 桁程度です。\n  1e-15 より小さい上側の裾は 0 になります。大きな df (1e5 など) では R は df = ∞ の値を返します。\n  rStats.js は与えられた df での値を計算します。"
+      },
+      "functions": [
+        "ptukey",
+        "qtukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0006",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dgamma(110000.00000000001, 1e5)` | 2.4166502895221053e-207 | 2.4166502895188551e-207 | 2.416650289518855e-207 |",
+        "ja": "| `dgamma(110000.00000000001, 1e5)` | 2.4166502895221053e-207 | 2.4166502895188551e-207 | 2.416650289518855e-207 |"
+      },
+      "functions": [
+        "dgamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0007",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pgamma(1e-100, 3, lower.tail = FALSE, log.p = TRUE)` | -1.6666666666665175e-301 | -1.6666666666666667e-301 | -1.666666666666667e-301 |",
+        "ja": "| `pgamma(1e-100, 3, lower.tail = FALSE, log.p = TRUE)` | -1.6666666666665175e-301 | -1.6666666666666667e-301 | -1.666666666666667e-301 |"
+      },
+      "functions": [
+        "pgamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0008",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pbeta(0.99, 1e5, 100)` | 4.127552829240118e-296 | 4.1275528292396704e-296 | 4.1275528292396705e-296 |",
+        "ja": "| `pbeta(0.99, 1e5, 100)` | 4.127552829240118e-296 | 4.1275528292396704e-296 | 4.1275528292396705e-296 |"
+      },
+      "functions": [
+        "pbeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0009",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pnbinom(1e5, 1e-10, 0.001, lower.tail = FALSE)` | 3.5003255336351424e-56 | 3.5003255336350864e-56 | 3.500325533635079e-56 |",
+        "ja": "| `pnbinom(1e5, 1e-10, 0.001, lower.tail = FALSE)` | 3.5003255336351424e-56 | 3.5003255336350864e-56 | 3.500325533635079e-56 |"
+      },
+      "functions": [
+        "pnbinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0010",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pnbinom(1e8, 10, mu = 1e6, lower.tail = FALSE, log.p = TRUE)` | -879.62 | -950.61809786317 | -950.6180978631712 |",
+        "ja": "| `pnbinom(1e8, 10, mu = 1e6, lower.tail = FALSE, log.p = TRUE)` | -879.62 | -950.61809786317 | -950.6180978631712 |"
+      },
+      "functions": [
+        "pnbinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0011",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `phyper(0, 3, 1e6, 2, log.p = TRUE)` | -5.999993999861e-6 | -5.999994000011999976e-6 | same as truth |",
+        "ja": "| `phyper(0, 3, 1e6, 2, log.p = TRUE)` | -5.999993999861e-6 | -5.999994000011999976e-6 | 真値と同じ |"
+      },
+      "functions": [
+        "phyper"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0012",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `ptukey(30, 3, 10, lower.tail = FALSE)` | 2.880e-9 | 3.3124453334e-9 | same as truth |",
+        "ja": "| `ptukey(30, 3, 10, lower.tail = FALSE)` | 2.880e-9 | 3.3124453334e-9 | 真値と同じ |"
+      },
+      "functions": [
+        "ptukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0013",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `ptukey(3, 1000, 10)` | 0 | 1.3584e-5 | same as truth |",
+        "ja": "| `ptukey(3, 1000, 10)` | 0 | 1.3584e-5 | 真値と同じ |"
+      },
+      "functions": [
+        "ptukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0014",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `ptukey(0.5, 20, 2)` | 0 | 3.427e-8 | same as truth |",
+        "ja": "| `ptukey(0.5, 20, 2)` | 0 | 3.427e-8 | 真値と同じ |"
+      },
+      "functions": [
+        "ptukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0015",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qtukey(0.999, 3, 2)` | 42.41 (`ptukey` of it gives 0.99797) | | 60.418 |",
+        "ja": "| `qtukey(0.999, 3, 2)` | 42.41 (その値の `ptukey` は 0.99797) | | 60.418 |"
+      },
+      "functions": [
+        "ptukey",
+        "qtukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0016",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qtukey(-20, 10, 10, log.p = TRUE)` | 4.05e-5 | | 0.2084 |",
+        "ja": "| `qtukey(-20, 10, 10, log.p = TRUE)` | 4.05e-5 | | 0.2084 |"
+      },
+      "functions": [
+        "qtukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0017",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pchisq(1000, 5, ncp = 10, lower.tail = FALSE)` | 1.64e-180 | 1.7925e-176 | same as truth |",
+        "ja": "| `pchisq(1000, 5, ncp = 10, lower.tail = FALSE)` | 1.64e-180 | 1.7925e-176 | 真値と同じ |"
+      },
+      "functions": [
+        "pchisq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0018",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pbeta(1 - 1e-10, 2, 3, ncp = 1, lower.tail = FALSE)` | 1.7e-10 | 7.52e-30 | same as truth |",
+        "ja": "| `pbeta(1 - 1e-10, 2, 3, ncp = 1, lower.tail = FALSE)` | 1.7e-10 | 7.52e-30 | 真値と同じ |"
+      },
+      "functions": [
+        "pbeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0019",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pt(-1, 5, ncp = 10)` | 0 | 1.3248e-26 | same as truth |",
+        "ja": "| `pt(-1, 5, ncp = 10)` | 0 | 1.3248e-26 | 真値と同じ |"
+      },
+      "functions": [
+        "pt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0020",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pt(1, 5, ncp = 40)` | 1.009e-303 | 1.0887e-287 | same as truth |",
+        "ja": "| `pt(1, 5, ncp = 40)` | 1.009e-303 | 1.0887e-287 | 真値と同じ |"
+      },
+      "functions": [
+        "pt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0021",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pt(1, 1e-300, ncp = 1e4)` | 0 | 3.3623538933995988e-298 (mpmath) | 3.362353893399793e-298 |",
+        "ja": "| `pt(1, 1e-300, ncp = 1e4)` | 0 | 3.3623538933995988e-298 (mpmath) | 3.362353893399793e-298 |"
+      },
+      "functions": [
+        "pt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0022",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pt(1, 10, ncp = 1e9, log.p = TRUE)` | -4.7619047526190466e17 | -4.5454545454545440e17 (Rmpfr) | same as truth |",
+        "ja": "| `pt(1, 10, ncp = 1e9, log.p = TRUE)` | -4.7619047526190466e17 | -4.5454545454545440e17 (Rmpfr) | 真値と同じ |"
+      },
+      "functions": [
+        "pt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0023",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dt(1, 10, ncp = 1e9, log = TRUE)` | -Inf | -4.5454545454545436e17 (Rmpfr) | same as truth |",
+        "ja": "| `dt(1, 10, ncp = 1e9, log = TRUE)` | -Inf | -4.5454545454545436e17 (Rmpfr) | 真値と同じ |"
+      },
+      "functions": [
+        "dt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0024",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qt(1e-300, 1e-300, ncp = 1e4)` | 18961.503816218225 | 2.4637413705646497e-146 (mpmath) | 2.463741370564455e-146 |",
+        "ja": "| `qt(1e-300, 1e-300, ncp = 1e4)` | 18961.503816218225 | 2.4637413705646497e-146 (mpmath) | 2.463741370564455e-146 |"
+      },
+      "functions": [
+        "qt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0025",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qt(1e-300, 1e-100, ncp = 1e4)` | 1.8961503816217974e104 | 3.3196830107614348e-48 (mpmath) | 3.3196830107614347e-48 |",
+        "ja": "| `qt(1e-300, 1e-100, ncp = 1e4)` | 1.8961503816217974e104 | 3.3196830107614348e-48 (mpmath) | 3.3196830107614347e-48 |"
+      },
+      "functions": [
+        "qt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0026",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qt(-1419.5258582683982, 2, ncp = 0.5, lower.tail = FALSE, log.p = TRUE)` | Inf | 1.7976931348623157e308 (P[T > t] = c/t², c = (1 + δ²) Φ(δ) + δ φ(δ)) | 1.7976931348622732e308 |",
+        "ja": "| `qt(-1419.5258582683982, 2, ncp = 0.5, lower.tail = FALSE, log.p = TRUE)` | Inf | 1.7976931348623157e308 (P[T > t] = c/t²、c = (1 + δ²) Φ(δ) + δ φ(δ)) | 1.7976931348622732e308 |"
+      },
+      "functions": [
+        "qt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0027",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dchisq(1e4, 5, ncp = 10, log = TRUE)` | -2975.1 | -4688.08 | same as truth |",
+        "ja": "| `dchisq(1e4, 5, ncp = 10, log = TRUE)` | -2975.1 | -4688.08 | 真値と同じ |"
+      },
+      "functions": [
+        "dchisq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0028",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dchisq(1e-300, 0, ncp = 1)`, `dchisq(1.5e-323, 0, ncp = 1)` | 0 | 0.1516 | same as truth |",
+        "ja": "| `dchisq(1e-300, 0, ncp = 1)`、`dchisq(1.5e-323, 0, ncp = 1)` | 0 | 0.1516 | 真値と同じ |"
+      },
+      "functions": [
+        "dchisq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0029",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dchisq(1.5e-323, 2e-323, ncp = 1)` (subnormal x and df) | 0.6065306597126334 | 0.55598643806991397 (Rmpfr) | 0.5559864380699139 |",
+        "ja": "| `dchisq(1.5e-323, 2e-323, ncp = 1)` (x と df がサブノーマル) | 0.6065306597126334 | 0.55598643806991397 (Rmpfr) | 0.5559864380699139 |"
+      },
+      "functions": [
+        "dchisq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0030",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `df(1e10, 5, Inf, ncp = 0, log = TRUE)` | -1.25e11 | -2.5e10 | same as truth |",
+        "ja": "| `df(1e10, 5, Inf, ncp = 0, log = TRUE)` | -1.25e11 | -2.5e10 | 真値と同じ |"
+      },
+      "functions": [
+        "df"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0031",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qchisq(-1e10, 5, ncp = 1, lower.tail = FALSE, log.p = TRUE)` | 2.29e10 | 2.00e10 (checked with the distribution function) | same as truth |",
+        "ja": "| `qchisq(-1e10, 5, ncp = 1, lower.tail = FALSE, log.p = TRUE)` | 2.29e10 | 2.00e10 (分布関数で確認) | 真値と同じ |"
+      },
+      "functions": [
+        "qchisq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0032",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dbeta(1.05e-231, 0.194, 141.1, ncp = 1.39e-303)` (a noncentral density at a tiny ncp) | 9.3999238814454927e185 | 9.399923881445698e185 (mpmath) | same as truth (the central density) |",
+        "ja": "| `dbeta(1.05e-231, 0.194, 141.1, ncp = 1.39e-303)` (極小の ncp での非心密度) | 9.3999238814454927e185 | 9.399923881445698e185 (mpmath) | 真値と同じ (中心分布の密度) |"
+      },
+      "functions": [
+        "dbeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0033",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `df(2.86e-257, 0.0275, 3, ncp = 5e-324)` | 1.3617011778446392e251 | 1.3617011778446561e251 (mpmath) | 1.3617011778446567e251 (the central density) |",
+        "ja": "| `df(2.86e-257, 0.0275, 3, ncp = 5e-324)` | 1.3617011778446392e251 | 1.3617011778446561e251 (mpmath) | 1.3617011778446567e251 (中心分布の密度) |"
+      },
+      "functions": [
+        "df"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0034",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `df(1e100, 1e-200, 1e200, ncp = 1, log = TRUE)` (df1/df2 underflows) | Inf | -462.40331295992905 (the χ² limit, R's dchisq) | same as truth |",
+        "ja": "| `df(1e100, 1e-200, 1e200, ncp = 1, log = TRUE)` (df1/df2 がアンダーフロー) | Inf | -462.40331295992905 (χ² 極限、R の dchisq) | 真値と同じ |"
+      },
+      "functions": [
+        "df"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0035",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pf(1e290, 1, 1e290, ncp = 1, lower.tail = FALSE, log.p = TRUE)`, `df(..., log = TRUE)` (m q comparable to n beyond 1e290) | -Inf, NaN | -3.4657359027997265e289 (−n log(2)/2 to leading order; the central F's value) | -3.4657359027997267e289, the same |",
+        "ja": "| `pf(1e290, 1, 1e290, ncp = 1, lower.tail = FALSE, log.p = TRUE)`、`df(..., log = TRUE)` (1e290 を超える m q が n と同じ規模) | -Inf、NaN | -3.4657359027997265e289 (主要項 −n log(2)/2。中心 F の値) | -3.4657359027997267e289、同じ |"
+      },
+      "functions": [
+        "df",
+        "pf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0036",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `df(5e299, 2, 1e308, ncp = 1e300)` (a huge df2 with a huge noncentrality; issue #202) | NaN | about 3.98942279e-151 (the noncentral χ² limit 1e-150 / sqrt(2π) less the relative 2.5e-9 of χ²_df2/df2's spread) | 3.9894228040144464e-151 (the noncentral χ² limit, taken where pf takes it; before: 0) |",
+        "ja": "| `df(5e299, 2, 1e308, ncp = 1e300)` (巨大な df2 と巨大な非心度。Issue #202) | NaN | 約 3.98942279e-151 (非心 χ² の極限 1e-150 / sqrt(2π) から、χ²_df2/df2 のばらつきによる相対 2.5e-9 を引いた値) | 3.9894228040144464e-151 (非心 χ² の極限。pf が極限を使う条件で使う。修正前は 0) |"
+      },
+      "functions": [
+        "df"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0037",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qf(1.89e-13, 0.0885, 6.01e302)` | 4.6113445353195029e-287 | 4.6113445353197333e-287 (mpmath, the χ² limit) | 4.611344535319733e-287 |",
+        "ja": "| `qf(1.89e-13, 0.0885, 6.01e302)` | 4.6113445353195029e-287 | 4.6113445353197333e-287 (mpmath、χ² 極限) | 4.611344535319733e-287 |"
+      },
+      "functions": [
+        "qf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0038",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pbeta(0.973, 0.130, 8.15e-322, log.p = TRUE)` | -736.93128475074695 | -736.93155014878607 (mpmath) | same as truth |",
+        "ja": "| `pbeta(0.973, 0.130, 8.15e-322, log.p = TRUE)` | -736.93128475074695 | -736.93155014878607 (mpmath) | 真値と同じ |"
+      },
+      "functions": [
+        "pbeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0039",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dchisq(1.005e-308, 294.4, ncp = 2.91e304, log = TRUE)` | -1.0243631212370614e307 | -1.4537765239560228e304 (−λ/2; the rest is of order 1e5) | same as truth |",
+        "ja": "| `dchisq(1.005e-308, 294.4, ncp = 2.91e304, log = TRUE)` | -1.0243631212370614e307 | -1.4537765239560228e304 (−λ/2。残りは 1e5 程度) | 真値と同じ |"
+      },
+      "functions": [
+        "dchisq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0040",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dnorm(-1.59e-321, sd = 3e-323)` | 0 | 5.2576630112522621e-304 (mpmath) | 5.257663011252932e-304 (as truth for x / sd rounded, as in the log density) |",
+        "ja": "| `dnorm(-1.59e-321, sd = 3e-323)` | 0 | 5.2576630112522621e-304 (mpmath) | 5.257663011252932e-304 (対数密度と同じく x / sd を丸めたときの真値どおり) |"
+      },
+      "functions": [
+        "dnorm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0041",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dcauchy(-2.16543841389836e-309, scale = 1.57817263326e-312)` | 1.0713040120126725e305 | 1.0713040120123239e305 (mpmath) | same as truth |",
+        "ja": "| `dcauchy(-2.16543841389836e-309, scale = 1.57817263326e-312)` | 1.0713040120126725e305 | 1.0713040120123239e305 (mpmath) | 真値と同じ |"
+      },
+      "functions": [
+        "dcauchy"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0042",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dcauchy(1e-10, scale = 5e-324)` | 0 | 1.5726597949504821e-304 (mpmath) | same as truth |",
+        "ja": "| `dcauchy(1e-10, scale = 5e-324)` | 0 | 1.5726597949504821e-304 (mpmath) | 真値と同じ |"
+      },
+      "functions": [
+        "dcauchy"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0043",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `log(dlogis(-3.5667197e-316, scale = 4.81926e-319))` | -7.1442431635500565 | -7.1442419008923714 (mpmath) | same as truth |",
+        "ja": "| `log(dlogis(-3.5667197e-316, scale = 4.81926e-319))` | -7.1442431635500565 | -7.1442419008923714 (mpmath) | 真値と同じ |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "log"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0044",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dnbinom(57, 3.941094207e-315, 0.1246, log = TRUE)` | -735.57086040999684 | -735.57086038617797 (mpmath) | same as truth |",
+        "ja": "| `dnbinom(57, 3.941094207e-315, 0.1246, log = TRUE)` | -735.57086040999684 | -735.57086038617797 (mpmath) | 真値と同じ |"
+      },
+      "functions": [
+        "dnbinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0045",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dnbinom(1, 1e-200, mu = 1e200, log = TRUE)` (size / (size + mu) below the doubles) | -Inf | -460.51701859880914 (Rmpfr) | same as truth |",
+        "ja": "| `dnbinom(1, 1e-200, mu = 1e200, log = TRUE)` (size / (size + mu) が double の範囲より下) | -Inf | -460.51701859880914 (Rmpfr) | 真値と同じ |"
+      },
+      "functions": [
+        "dnbinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0046",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dweibull(x, shape, scale, log = TRUE)` with shape and scale within 2^-20 of each other (`dweibull(2^52 - 0.5, 2^52, 2^52 - 0.5, log = TRUE)`) | log(shape/scale) takes the rounding of the ratio: -0.99999999999999978 | -0.99999999999999989 (log1p of the exact difference) | same as truth |",
+        "ja": "| 形状と尺度の差が 2^-20 以内の `dweibull(x, shape, scale, log = TRUE)` (`dweibull(2^52 - 0.5, 2^52, 2^52 - 0.5, log = TRUE)`) | log(shape/scale) が比の丸めを受ける: -0.99999999999999978 | -0.99999999999999989 (厳密な差の log1p) | 真値と同じ |"
+      },
+      "functions": [
+        "dweibull"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0047",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pnbinom(0, 5e-324, mu = 1.797693e308)` and `qnbinom(0.5, ...)` (size / (size + mu) below the doubles) | 0 and NaN | 1 and 0 (the incomplete beta from the exact log of the ratio) | same as truth |",
+        "ja": "| `pnbinom(0, 5e-324, mu = 1.797693e308)` と `qnbinom(0.5, ...)` (size / (size + mu) が double の範囲より下) | 0 と NaN | 1 と 0 (比の正確な log からの不完全ベータ関数) | 真値と同じ |"
+      },
+      "functions": [
+        "pnbinom",
+        "qnbinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0048",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qexp(-720.6156070081367, 7.378938265185878e-258, log.p = TRUE)` | 1.4880736486358194e-56 | 1.4880736486357560e-56 (mpmath) | 1.4880736486357558e-56 |",
+        "ja": "| `qexp(-720.6156070081367, 7.378938265185878e-258, log.p = TRUE)` | 1.4880736486358194e-56 | 1.4880736486357560e-56 (mpmath) | 1.4880736486357558e-56 |"
+      },
+      "functions": [
+        "qexp"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0049",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qweibull(-720.6156070081367, 1, 1.3552e257, log.p = TRUE)` | 1.4880642941554512e-56 | 1.4880642941553880e-56 (mpmath) | same as truth |",
+        "ja": "| `qweibull(-720.6156070081367, 1, 1.3552e257, log.p = TRUE)` | 1.4880642941554512e-56 | 1.4880642941553880e-56 (mpmath) | 真値と同じ |"
+      },
+      "functions": [
+        "qweibull"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0050",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Special functions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`choose` and `lchoose`** with a non-integer n and large k: R is off by up to 2.6e-10\n  (`choose(10.3, 1e5)`).",
+        "ja": "- **`choose` と `lchoose`**: n が整数でなく k が大きいとき、R は最大 2.6e-10 ずれます\n  (`choose(10.3, 1e5)`)。"
+      },
+      "functions": [
+        "choose",
+        "lchoose"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0051",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Special functions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`choose`** with small k near overflow: R multiplies n by (n - 1)/2 and so on, two roundings per step, and\n  `choose(1.5e154, 2)` is 1.125e308, 0.91 ulp from the exact value; rStats.js gives 1.1250000000000002e308 (0.09\n  ulp), from the product in double-double (taken in the coordinates n / 2^s where it overflows on the way).",
+        "ja": "- **`choose`**: k が小さく値がオーバーフローに近いとき、R は n に (n - 1)/2 などを掛けていき、1 段に 2 回丸めます。\n  `choose(1.5e154, 2)` は R で 1.125e308 で、真値から 0.91 ulp ずれます。rStats.js は double-double の積で\n  1.1250000000000002e308 (0.09 ulp) を返します (途中で溢れる場合は n / 2^s の座標で積を取る)。"
+      },
+      "functions": [
+        "choose"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0052",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Special functions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`factorial`** near overflow: `factorial(170)` is off by 1.2e-13 in R.",
+        "ja": "- **`factorial`**: オーバーフローの近くで、R の `factorial(170)` は 1.2e-13 ずれます。"
+      },
+      "functions": [
+        "factorial"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0053",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Special functions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`dmultinom`** with large counts: R sums `lgamma` values and loses digits (2.8e-6 relative for\n  a count of 1e9; rStats.js multiplies binomial probabilities).",
+        "ja": "- **`dmultinom`**: 度数が大きいと、R は `lgamma` の値を足し合わせるので桁を失います (度数 1e9 で\n  相対 2.8e-6。rStats.js は二項確率を掛け合わせます)。"
+      },
+      "functions": [
+        "dmultinom",
+        "lgamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0054",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Special functions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`digamma`, `trigamma`, `psigamma`** for large negative x (`trigamma(-100000.25)` is off by\n  1.2e-11), near the positive zero of digamma and for very large x (`trigamma(1e300)` by 2.4e-14).",
+        "ja": "- **`digamma`、`trigamma`、`psigamma`**: 絶対値の大きい負の x (`trigamma(-100000.25)` は 1.2e-11\n  ずれる)、digamma の正の零点の近く、非常に大きい x (`trigamma(1e300)` は 2.4e-14 ずれる)。"
+      },
+      "functions": [
+        "digamma",
+        "psigamma",
+        "trigamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0055",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Special functions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Bessel functions** for large x or order: R is off by 1e-13 to 1e-11 at many points and far off\n  at some (see the next section).",
+        "ja": "- **ベッセル関数**: x や次数が大きいと、R は多くの点で 1e-13〜1e-11 ずれ、大きく外れる点もあります\n  (次の節)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0056",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Sums"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "和"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`sum`** of values in three or more bands of magnitude that later cancel: R's long double keeps 64 bits and\n  rStats.js's double-double 106, so a band far below the others is rounded away. `sum(c(1e308, 1e100, 1, -1e308,\n  -1e100))` is -1e100 in R and `sum(c(1e20, 1e3, 1e-10, -1e20, -1e3))` -1000; the exact values are 1 and 1e-10.\n  rStats.js keeps a bound on what its double-double lost and, only where that could change the rounded result,\n  forms the sum exactly (BigInt) and rounds it once: 1 and 1e-10 (issue #374). Other sums are unchanged.",
+        "ja": "- **`sum`** で、値が 3 つ以上の桁の帯に分かれ、あとで打ち消し合う場合: R の long double は 64 ビット、\n  rStats.js の double-double は 106 ビットを保つので、ほかよりずっと小さい帯は丸めで消えます。\n  `sum(c(1e308, 1e100, 1, -1e308, -1e100))` は R で -1e100、`sum(c(1e20, 1e3, 1e-10, -1e20, -1e3))` は -1000 で、\n  厳密な値は 1 と 1e-10 です。rStats.js は double-double が失った量の上界を数え、それが丸めた結果を変えうるときだけ\n  和を厳密に (BigInt で) 作って 1 回で丸めます: 1 と 1e-10 (Issue #374)。それ以外の和は変わりません。"
+      },
+      "functions": [
+        "sum"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0057",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Sums"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "和"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`mean`** of the same kind of values: R's `mean(c(1e308, 1e100, 1, -1e308, -1e100))` is -2.2e99 and\n  `mean(c(1e20, 1e3, 1e-10, -1e20, -1e3))` -360; the exact means are 0.2 and 2e-11. rStats.js applies the same bound\n  to its mean (and so to every statistic built on it) and, only where it could change the rounded mean, forms the mean\n  from the exact sum: 0.2 and 2.0000000000000002e-11 (issue #473). Other means are unchanged.",
+        "ja": "- **`mean`** で同じような値の場合: R の `mean(c(1e308, 1e100, 1, -1e308, -1e100))` は -2.2e99、\n  `mean(c(1e20, 1e3, 1e-10, -1e20, -1e3))` は -360 で、厳密な平均は 0.2 と 2e-11 です。rStats.js は平均 (と、それを使う\n  すべての統計量) にも同じ上界を使い、それが丸めた平均を変えうるときだけ厳密な和から平均を作ります:\n  0.2 と 2.0000000000000002e-11 (Issue #473)。それ以外の平均は変わりません。"
+      },
+      "functions": [
+        "mean"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0058",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Variance and correlation of data with a large mean and small spread (1e8 + noise of 1e-3) | variance off by 1.4e-11, `cor` by 2e-10 | sums in double-double |",
+        "ja": "| 平均が大きく散らばりが小さいデータ (1e8 + 1e-3 のノイズ) の分散と相関 | 分散が 1.4e-11、`cor` が 2e-10 ずれる | double-double で総和 |"
+      },
+      "functions": [
+        "cor"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0059",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Variance of values around 1e200 | squares overflow: variance Inf, t = 0, p = 1 | deviations rescaled by powers of two; finite result |",
+        "ja": "| 1e200 前後の値の分散 | 二乗がオーバーフロー: 分散 Inf、t = 0、p = 1 | 偏差を 2 のべき乗でスケーリングし、有限の結果 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0060",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Correlation of values around 1e-200 | underflow, NA | finite result (as above) |",
+        "ja": "| 1e-200 前後の値の相関 | アンダーフローして NA | 有限の結果 (同上) |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0061",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `fisher.test` (2 x 2) and `mantelhaen.test(exact = TRUE)`: the conditional MLE and the confidence limits | uniroot on psi in [0, 1] or 1/psi in [eps, 1] with the absolute tolerance eps^0.25: for [[3, 1], [1, 3]] the estimate is 1.7e-6 off, the 95% limits 1.3e-5 and 0.7% (621.93 for 626.24), the 99% upper limit 6%, and the 99.99% limit the end 1/eps (4.5e15 for 3.2e5) | the roots on the log scale of psi to the precision of the doubles (the tail equals alpha at the limits, the mean equals the count at the estimate) |",
+        "ja": "| `fisher.test` (2 x 2) と `mantelhaen.test(exact = TRUE)` の条件付き最尤推定値と信頼限界 | psi の [0, 1] か 1/psi の [eps, 1] で、絶対許容誤差 eps^0.25 の uniroot を使う。[[3, 1], [1, 3]] では推定値が 1.7e-6、95% の限界が 1.3e-5 と 0.7% (626.24 が 621.93)、99% の上限が 6% ずれ、99.99% の限界は区間の端 1/eps (3.2e5 が 4.5e15) | psi の対数の座標で、double の精度まで根を求める (限界で片側確率が alpha、推定値で平均が度数に一致する) |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "mantelhaen.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0062",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| DescTools' `BinomCI(method = \"midp\")` | uniroot on (0, p) and (p, 1) with the absolute tolerance 1.22e-4: limits 1e-6 to 1e-4 off, and those below 1e-4 grossly wrong (`BinomCI(5, 1e7, method = \"midp\")`: [0, 1.168e-4] for [1.832e-7, 1.108e-6]) | `binomCI`: the roots on the log scale of p, to the precision of the doubles |",
+        "ja": "| DescTools の `BinomCI(method = \"midp\")` | (0, p) と (p, 1) で絶対許容誤差 1.22e-4 の uniroot を使う。限界は 1e-6 から 1e-4 ずれ、1e-4 より小さい限界は大きく外れる (`BinomCI(5, 1e7, method = \"midp\")` で [1.832e-7, 1.108e-6] が [0, 1.168e-4]) | `binomCI`: p の対数の座標で、double の精度まで根を求める |"
+      },
+      "functions": [
+        "binomCI"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0063",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| DescTools' `BinomCI(method = \"wilson\")` and `\"wilsoncc\"`: the lower limit for small x, and Newcombe's `BinomDiffCI(method = \"score\")` built on it | centre - half, which cancels in proportion to centre / lower: 1/1e15 at the level 1 - 2^-53 gives 1.4134451872531834e-17 for 1.4134451872532935e-17 (350 ulps), `\"wilsoncc\"` 1/1000 at 95% 28 ulps | `binomCI`: the lower limit from the product of the two roots of the quadratic where centre - half would lose more than one bit (within a few ulps) |",
+        "ja": "| DescTools の `BinomCI(method = \"wilson\")` と `\"wilsoncc\"` の x が小さいときの下限、それを使う Newcombe の `BinomDiffCI(method = \"score\")` | 中心 - 半幅で求めるので、中心 / 下限 に比例して桁落ちする: 水準 1 - 2^-53 の 1/1e15 で 1.4134451872532935e-17 が 1.4134451872531834e-17 (350 ulp)、`\"wilsoncc\"` の 95% の 1/1000 で 28 ulp | `binomCI`: 中心 - 半幅が 1 ビットより多く失うところでは、下限を二次方程式の 2 根の積から求める (数 ulp 以内) |"
+      },
+      "functions": [
+        "binomCI"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0064",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| DescTools' `BinomDiffCI(method = \"mn\")` and `\"mee\"`, epiR's score interval of the attributable risk | mn: a bisection stopped at 1e-7 (about 1e-7 relative off); mee: uniroot with the tolerance 1.22e-4 (up to 8% for small differences); epiR: the bisection of mn, times 100 | `binomDiffCI`: the roots of the score statistic (the restricted MLE as the root of the score equation, started from Farrington and Manning's closed form, which alone holds only an absolute precision of eps and loses the digits of small proportions; p1 - p2 in double-double) |",
+        "ja": "| DescTools の `BinomDiffCI(method = \"mn\")` と `\"mee\"`、epiR の寄与危険のスコア区間 | mn は 1e-7 で止まる二分法 (相対 1e-7 ほどずれる)、mee は許容誤差 1.22e-4 の uniroot (小さい差で最大 8%)、epiR は mn の二分法の 100 倍 | `binomDiffCI`: スコア統計量の根 (制約付き最尤推定値はスコア方程式の根で、Farrington と Manning の閉じた形から始める。閉じた形だけでは絶対精度が eps しかなく、小さい割合の桁を失う。p1 - p2 は double-double) |"
+      },
+      "functions": [
+        "binomDiffCI"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0065",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| DescTools' `BinomRatioCI(method = \"koopman\")`, epiR's score interval of the risk ratio at a = N1 or c = N0 | uniroot with the tolerance 1.22e-4, or steps of 1.0001 at the boundaries (about 1e-4 relative); `1/1` against `0/1` gives the lower limit 2 instead of 0.5206 | `binomRatioCI`: the roots of Koopman's statistic |",
+        "ja": "| DescTools の `BinomRatioCI(method = \"koopman\")`、a = N1 か c = N0 での epiR のリスク比のスコア区間 | 許容誤差 1.22e-4 の uniroot か、境界での 1.0001 倍の刻み (相対 1e-4 ほど)。`1/1` 対 `0/1` の下限が 0.5206 でなく 2 | `binomRatioCI`: Koopman の統計量の根 |"
+      },
+      "functions": [
+        "binomRatioCI"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0066",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| epitools' `oddsratio(method = \"midp\")` | the median-unbiased estimate and mid-p limits by uniroot on [0, 1000] with the tolerance 1.22e-4: the upper limit of [[30, 2], [1, 40]] is 11606 instead of 12475 | `oddsRatio`: the roots on the log scale of the odds ratio |",
+        "ja": "| epitools の `oddsratio(method = \"midp\")` | 中央値不偏推定値と mid-p 限界を [0, 1000] 上で許容誤差 1.22e-4 の uniroot で求める。[[30, 2], [1, 40]] の上限が 12475 でなく 11606 | `oddsRatio`: オッズ比の対数の座標での根 |"
+      },
+      "functions": [
+        "oddsRatio"
+      ],
+      "rFunctions": [
+        "oddsratio"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0067",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| epitools' `midp.exact` p-value where it is below about 1e-16 | 2 min(m, 1 - m) with 1 - m formed from m: 0 for [[1000, 2000], [3000, 4000]] | both tails summed directly: the true small value |",
+        "ja": "| epitools の `midp.exact` の p 値が 1e-16 ほどより小さいとき | 2 min(m, 1 - m) の 1 - m を m から作るので、[[1000, 2000], [3000, 4000]] で 0 | 両側の裾を直接足す: 小さな真の値 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0068",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| epiR's score interval of the odds ratio (`OR.strata.score` of `epi.2by2`) | steps of 0.1% from 1.1 times (or 1/1.1 times) the estimate, so that for large tables the interval is exactly [est/1.1, 1.1 est] ([[1000, 2000], [3000, 4000]]: [0.60606, 0.73333], true [0.60962, 0.72905]) | `oddsRatio(method = \"score\")`: the roots of the statistic |",
+        "ja": "| epiR のオッズ比のスコア区間 (`epi.2by2` の `OR.strata.score`) | 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど [est/1.1, 1.1 est] になる ([[1000, 2000], [3000, 4000]] で [0.60606, 0.73333]、真値は [0.60962, 0.72905]) | `oddsRatio(method = \"score\")`: 統計量の根 |"
+      },
+      "functions": [
+        "oddsRatio"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0069",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| exact2x2's `fisher.exact(midp = TRUE)`: the confidence limits | uniroot on psi in (0, 1) or 1/psi in (eps, 1) with the tolerance 1.22e-4: the upper 95% limit of [[3, 1], [1, 3]] is 311.44 instead of 308.56, that of [[100, 1], [1, 100]] the end 1/eps (4.5036e15) instead of 198848 | `fisherTest(midp: true)`: the roots of the mid-p tails on the log scale of psi |",
+        "ja": "| exact2x2 の `fisher.exact(midp = TRUE)` の信頼限界 | psi ∈ (0, 1) か 1/psi ∈ (eps, 1) で許容誤差 1.22e-4 の uniroot を使う。[[3, 1], [1, 3]] の 95% 上限が 308.56 でなく 311.44、[[100, 1], [1, 100]] の上限が 198848 でなく端の 1/eps (4.5036e15) | `fisherTest(midp: true)`: psi の対数の座標での mid-p の裾の根 |"
+      },
+      "functions": [
+        "fisherTest"
+      ],
+      "rFunctions": [
+        "fisher.exact"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0070",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Boschloo's test: the p-value, a supremum over the nuisance parameter pi | Exact (`exact.test(method = \"boschloo\")`): the maximum over 100 points refined by `optimise` and rounded to 12 digits, up to 6.3e-9 relative below the supremum (80/200 against 100/200); exact2x2 (`boschloo()`): the maximum over 98 points, 1e-6 to 2e-4 below | `boschlooTest`: the supremum (a grid uniform on the arcsine scale of max(1000, 32 sqrt(n1 + n2)) points and Brent's method at every candidate maximum; within a few ulps of a 999-point grid refined to 1e-13) |",
+        "ja": "| Boschloo 検定の p 値 (局外母数 pi についての上限) | Exact (`exact.test(method = \"boschloo\")`): 100 点の最大を `optimise` で精密化し 12 桁に丸める。上限より相対で最大 6.3e-9 小さい (80/200 対 100/200)。exact2x2 (`boschloo()`): 98 点の最大で、1e-6 から 2e-4 小さい | `boschlooTest`: 上限そのもの (逆正弦の座標で等間隔の max(1000, 32 sqrt(n1 + n2)) 点の格子と、候補となるすべての極大での Brent 法。999 点の格子を 1e-13 まで精密化した値と数 ulp 以内で一致) |"
+      },
+      "functions": [
+        "boschlooTest"
+      ],
+      "rFunctions": [
+        "boschloo",
+        "exact.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0071",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Exact's two-sided `\"square\"` Boschloo test | the region is completed by Barnard's convexity, which the two-sided statistic does not have: for 20/60 against 9/25 it contains the tables (6, 2) and (54, 23), whose Fisher p-value is 1, and the p-value is 0.785623 instead of 0.785614 | the region evaluated table by table |",
+        "ja": "| Exact の両側 `\"square\"` の Boschloo 検定 | 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 (6, 2) と (54, 23) が棄却域に入り、p 値が 0.785614 でなく 0.785623 | 棄却域を表ごとに判定する |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0072",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| DescTools' `GTest` of a table: the p-value | `1 - pchisq(G, df)`, 0 below about 1.1e-16: 0 for [[500, 300], [300, 500]] (true 8.885160398737880e-24) | `gTest`: the upper tail |",
+        "ja": "| DescTools の表に対する `GTest` の p 値 | `1 - pchisq(G, df)` なので約 1.1e-16 より下で 0: [[500, 300], [300, 500]] で 0 (真値 8.885160398737880e-24) | `gTest`: 上側の裾 |"
+      },
+      "functions": [
+        "gTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0073",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| DescTools' `GTest`: the statistic where G is small against the counts | the plain sum of x log(x / E), which cancels: c(50, 49) gives 0.01010118187639042 for 0.01010118187637941 (1.1e-12 relative; a few 1e-15 in ordinary tables) | `gTest`: the deviance sum of x log(x / E) + E - x (nonnegative terms) with E in double-double |",
+        "ja": "| DescTools の `GTest` で G が度数に比べて小さいときの統計量 | x log(x / E) をそのまま足すので桁落ちする: c(50, 49) で 0.01010118187637941 でなく 0.01010118187639042 (相対 1.1e-12。普通の表では数 1e-15) | `gTest`: E を double-double で持ち、x log(x / E) + E - x (非負の項) を足す逸脱度の形 |"
+      },
+      "functions": [
+        "gTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0074",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| coin's `lbl_test` (asymptotic) | Z up to 2.3e-14 relative off ([[0, 0, 0], [1, 2, 3], [4, 5, 6]]: -0.5089133578079946 for -0.50891335780798256) and the p-values about 1e-16 absolute: 1.3022916078853086e-13 for 1.3023688113411116e-13 (`\"greater\"`, the 5 x 4 table of the fixture) | `lblTest`: Z from the correlation of the scores, the normal tails directly |",
+        "ja": "| coin の `lbl_test` (漸近) | Z が相対で最大 2.3e-14 ずれ ([[0, 0, 0], [1, 2, 3], [4, 5, 6]] で -0.50891335780798256 でなく -0.5089133578079946)、p 値は絶対で約 1e-16 ずれる: フィクスチャの 5 x 4 の表の `\"greater\"` で 1.3023688113411116e-13 でなく 1.3022916078853086e-13 | `lblTest`: スコアの相関からの Z と、正規分布の裾そのもの |"
+      },
+      "functions": [
+        "lblTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0075",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| clinfun's `jonckheere.test` and DescTools' `JonckheereTerpstraTest` with ties (normal approximation) | the null variance without ties (sum n_i m_i (n_i + m_i + 1) / 12), too large: p = 0.0086 for c(1, 1, 2, 2, 3, 3) in three groups | the permutation variance with the ties (Hollander & Wolfe): p = 0.0061; without ties as the packages |",
+        "ja": "| 同順位のある clinfun の `jonckheere.test` と DescTools の `JonckheereTerpstraTest` (正規近似) | 同順位のない帰無分散 (sum n_i m_i (n_i + m_i + 1) / 12) を使い、大きすぎる。3 群の c(1, 1, 2, 2, 3, 3) で p = 0.0086 | 同順位を入れた並べ替え分布の分散 (Hollander & Wolfe)。p = 0.0061。同順位がなければパッケージと同じ |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0076",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| clinfun's `jonckheere.test` and DescTools' `JonckheereTerpstraTest`, normal approximation with a large positive statistic | the upper tail as 1 - pnorm(z): 0 beyond z ~ 8.3 (1:101 in ordered groups of 34, 34, 33: p 0 for increasing and two-sided) | where 1 - pnorm(z) is below 1e-8, the upper tail pnorm(z, lower.tail = FALSE): 1.4902389037944e-26 (Rmpfr 1.4902389037944002e-26); above 1e-8 the packages' value (#280) |",
+        "ja": "| clinfun の `jonckheere.test` と DescTools の `JonckheereTerpstraTest` の正規近似で、統計量が大きい正の値 | 上側を 1 - pnorm(z) で求め、z が約 8.3 を超えると 0 (1:101 を 34、34、33 の順に並んだ群に分けると increasing と両側で p 0) | 1 - pnorm(z) が 1e-8 未満のときだけ上側を pnorm(z, lower.tail = FALSE) で直接求める。1.4902389037944e-26 (Rmpfr 1.4902389037944002e-26)。1e-8 以上ではパッケージと同じ値 (#280) |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0077",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `wilcox.test(x, exact = FALSE)` (also paired; two samples too), two-sided, with a small p-value from a large positive statistic | 2 (1 - F) with 1 - F formed from the lower tail F, which loses the digits: `wilcox.test(1:300, exact = FALSE)` gives p = 0 (`-(1:300)` gives 6.1141368593044447e-51, and `alternative = \"greater\"` 3.0570684296522223e-51) | the upper tail itself where it is below 1/64: 6.1141368593044446e-51 (twice R's own one-sided value). Above 1/64 R's 2 (1 - F); the values differ from R's by the rounding of 1 - F (a few 1e-17 absolute), beyond 1e-12 relative only below about p = 1e-4 |",
+        "ja": "| `wilcox.test(x, exact = FALSE)` (対応あり、2 標本も) の両側で、大きな正の統計量による小さな p 値 | 下側確率 F から作った 1 - F の 2 倍で、桁が失われる: `wilcox.test(1:300, exact = FALSE)` は p = 0 (`-(1:300)` は 6.1141368593044447e-51、`alternative = \"greater\"` は 3.0570684296522223e-51) | 上側確率が 1/64 未満ではその値そのもの: 6.1141368593044446e-51 (R 自身の片側の値の 2 倍)。1/64 以上では R の 2 (1 - F)。R との差は 1 - F の丸め (絶対値で 1e-17 程度) で、相対 1e-12 を超えるのは p が約 1e-4 未満の場合だけ |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "wilcox.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0078",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or zeros (the conditional interval of R 4.6) | the lower end where P(V > v) <= alpha' (a strict tail; the two-sample interval uses P(W >= w)), so it is one Walsh average too high and never -Inf, and an end at the first or last Walsh average is reported with tail 0: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` with `mu = 0.5` (a zero) gives [1.19, 2.37] at 0.9609375, where the data have no ties and the classical interval is [1.165, 2.37]; `c(1, 2, 2, 3)` gives [1, Inf] at level 1 | the lower end from P(V >= v) and the tails rejected at the ends: the classical interval for data without ties ([1.165, 2.37] at 0.9609375), (-Inf, Inf) for `c(1, 2, 2, 3)`, and the level that is achieved (the test compares both rules with exact counts) |",
+        "ja": "| `wilcox.test(x, conf.int = TRUE)` (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) | 下端を P(V > v) <= alpha' で棄却する (狭義の裾。2 標本の区間は P(W >= w))。そのため下端が Walsh 平均 1 つ分高く、-Inf にはならない。また最初や最後の Walsh 平均にある端の裾を 0 と報告する: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` で `mu = 0.5` (ゼロが 1 つ) は 0.9609375 の [1.19, 2.37]。データに同順位はなく、古典的な区間は [1.165, 2.37]。`c(1, 2, 2, 3)` は水準 1 の [1, Inf] | 下端を P(V >= v) で決め、端の裾はそこで棄却した確率: 同順位のないデータでは古典的な区間 (0.9609375 の [1.165, 2.37])、`c(1, 2, 2, 3)` では (-Inf, Inf)。水準は達成された値 (テストで両方の規則を正確な数え上げと比べる) |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "c",
+        "wilcox.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0079",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `wilcox.test(x, y, conf.int = TRUE)`, exact with ties (the conditional interval of R 4.6) | an end at the first or last difference is reported with tail 0, which overstates the level: `wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)` gives [-4, Inf] at level 1 | the same ends, with the tail rejected beyond them (P(W >= 9) = 1/20 below -4): level 0.95 (the test compares both rules with exact counts) |",
+        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` の正確法で、同順位がある場合 (R 4.6 の条件付き区間) | 最初や最後の差にある端の裾を 0 と報告し、水準を過大にする: `wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)` は水準 1 の [-4, Inf] | 端は同じで、その外で棄却した確率を裾とする (-4 より下では P(W >= 9) = 1/20): 水準 0.95 (テストで両方の規則を正確な数え上げと比べる) |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "wilcox.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0080",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `oneway.test` (Welch, the default) with one constant group | NaN throughout (the weight n / 0 is infinite): `oneway.test` on [1, 1, 1] and [2, 3, 4] | the limit as that group's variance tends to 0: F = sum over the other groups of w_i (m_i - m_z)^2 / ((k - 1)(1 + 2 (k - 2) c)) with c = sum 1 / (n_i - 1) / (k^2 - 1) over them, df2 = 1 / (3 c); F 12, df (1, 2), p 0.0742, as `t.test` (Welch) on the same data. With two or more constant groups the limit depends on how the variances tend to 0, so it is an error \"Welch's test is not defined with two or more constant groups\" (R NaN) (#313) |",
+        "ja": "| `oneway.test` (Welch、既定) で定数の群が 1 つ | 重み n / 0 が無限で、すべて NaN ([1, 1, 1] と [2, 3, 4] の `oneway.test`) | その群の分散を 0 に近づけた極限。F = (ほかの群の w_i (m_i - m_z)^2 の和) / ((k - 1)(1 + 2 (k - 2) c))、c = ほかの群の 1 / (n_i - 1) の和 / (k^2 - 1)、df2 = 1 / (3 c)。F 12、自由度 (1, 2)、p 0.0742 で、同じデータの `t.test` (Welch) と同じ。定数の群が 2 つ以上では極限が分散の近づき方で変わるので、エラー \"Welch's test is not defined with two or more constant groups\" (R は NaN) (#313) |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0081",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `mcnemar.test` (2 x 2, continuity correction) with fractional counts whose discordant cells differ by less than 1 | (abs(b - c) - 1)^2 / (b + c) squares the negative corrected difference, so the correction makes the statistic larger: 0.7 instead of 0.129 for b = 0.5, c = 0.2, and 0.1 (as without the correction) for b = 1.5, c = 1 | the corrected difference max(0, abs(b - c) - 1): statistic 0, p 1 there (R's `chisq.test` and `prop.test` clamp their corrections likewise); integer counts unchanged |",
+        "ja": "| 不一致の 2 セルの差が 1 未満の小数の度数での `mcnemar.test` (2 x 2、連続性補正) | (abs(b - c) - 1)^2 / (b + c) で負の補正後の差を二乗するので、補正で統計量が大きくなる。b = 0.5、c = 0.2 で 0.7 (補正なしは 0.129)、b = 1.5、c = 1 で 0.1 (補正なしと同じ) | 補正後の差を max(0, abs(b - c) - 1) とする。そこでは統計量 0、p 1 (R の `chisq.test` と `prop.test` も補正を同じように止めている)。整数の度数では変わらない |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0082",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `chisq.test(x)$stdres` (contingency table) with a margin small against the total | E (1 - r / n)(1 - c / n) in doubles loses the small margins: [[2^52, 0], [0, 0.1]] gives NaN, -Inf, -Inf, 2^26 (true: 2^26 in absolute value in all four cells); integer tables such as [[1e15, 7], [3, 11]] are off by 2e-14 relative | the complements 1 - r / n and 1 - c / n as the other rows' and columns' sums over n, and O - E and the variance in double-double, rounded once: 2^26 in all four cells, 21912524.504463962 for the second (the exact value rounded); in ordinary tables the last bits may differ from R's (#382) |",
+        "ja": "| 総和に比べて小さい周辺度数がある分割表の `chisq.test(x)$stdres` | E (1 - r / n)(1 - c / n) を倍精度で計算し、小さい周辺度数を落とす。[[2^52, 0], [0, 0.1]] で NaN、-Inf、-Inf、2^26 (正しくは 4 セルとも絶対値 2^26)。[[1e15, 7], [3, 11]] のような整数の表でも相対 2e-14 誤る | 補数 1 - r / n、1 - c / n をほかの行・列の和 / n とし、O - E と分散を倍精度 2 倍長で計算して最後に 1 回丸める。4 セルとも 2^26、2 つ目の例は 21912524.504463962 (真の値を丸めたもの)。通常の表でも R と末尾のビットが違うことがある (#382) |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "chisq.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0083",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| mcr's `mcreg(method.reg = \"Deming\")`: the slope for a small error ratio, the analytical standard errors, data of order 2^±500; `method.reg = \"WDeming\"` with data spanning more than about 1e154 | (λq - u + sqrt((u - λq)² + 4λp²))/(2λp) cancels when λq < u: `error.ratio = 1e-300` gives slope 0 (true 0.96786), 1e-12 a relative error of 7e-4, 1e300 Inf; 1 - p²/(uq) and the jackknife pseudo-values lose up to 7e-14; the sums overflow (NaN at 2^520) or its check sd(x) > 0 underflows (an error at 2^-540); the weights 1/m² of weighted Deming overflow | `mcreg`: the same root as 2p/(R - (λq - u)) where λq < u (and the equation divided by λ for λ > 1), (uq - p²)/(uq) in double-double, the jackknife standard error as (n - 1) sd of the leave-one-out estimates; x and y each scaled by a power of 2 (the error ratio with them), so that data in very different units keep their sums of squares; weighted Deming's sums formed from dx/m and dy/m and its weights divided by the largest (the reported 1/m² Infinity where beyond the range) |",
+        "ja": "| mcr の `mcreg(method.reg = \"Deming\")`: 誤差比が小さいときの傾き、解析的な標準誤差、2^±500 程度のデータ。約 1e154 を超える範囲にわたるデータでの `method.reg = \"WDeming\"` | (λq - u + sqrt((u - λq)² + 4λp²))/(2λp) は λq < u で桁が落ちる。`error.ratio = 1e-300` で傾き 0 (真の値 0.96786)、1e-12 で相対誤差 7e-4、1e300 で Inf。1 - p²/(uq) とジャックナイフの擬似値で最大 7e-14 を失う。和がオーバーフローする (2^520 で NaN) か、検査 sd(x) > 0 がアンダーフローする (2^-540 でエラー)。重み付き Deming の重み 1/m² がオーバーフローする | `mcreg`: λq < u では同じ根を 2p/(R - (λq - u)) で求める (λ > 1 では方程式を λ で割る)。(uq - p²)/(uq) を倍精度 2 倍長で、ジャックナイフの標準誤差を 1 点除外の推定値の sd の (n - 1) 倍で計算する。x と y をそれぞれ 2 の冪で正規化し (誤差比も合わせて変換)、単位が大きく異なるデータでも平方和を保つ。重み付き Deming は dx/m と dy/m から和を作り、重みを最大のもので割る (出力の 1/m² は範囲を超える所で Infinity) |"
+      },
+      "functions": [
+        "mcreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0084",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| irr's `icc` (two-way) with subject and rater effects much larger than the interaction | the residual mean square from the total, subject and rater sums of squares cancels: effects of 1e8 with an interaction of ±1 give ICC 1, F Inf, bounds NaN (true MSE 3/2) | where that subtraction is below 2^-20 of the total sum of squares (or 0 or less), the MSE is the sum of the squared residuals x - row mean - column mean + grand mean in double-double: ICC 0.9999999999999999, F 2e16; elsewhere the same bits as before (#392) |",
+        "ja": "| 被験者と評価者の効果が交互作用よりずっと大きいときの irr の `icc` (two-way) | 残差の平均平方を全体・被験者・評価者の平方和の引き算で求め、桁が落ちる。効果 1e8、交互作用 ±1 で ICC 1、F Inf、区間 NaN (真の MSE は 3/2) | その引き算の結果が全体の平方和の 2^-20 未満 (0 以下を含む) のときだけ、残差 x - 行平均 - 列平均 + 総平均 の平方和を倍精度 2 倍長で計算する。ICC 0.9999999999999999、F 2e16。それ以外は以前と同じビット (#392) |"
+      },
+      "functions": [
+        "icc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0085",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `oneway.test` (Welch), `var.test` and car's `leveneTest` with groups on very different scales (a group's spread below 2^-1022 times the largest value) | `oneway.test` on [1e200, 2e200], [0, 1e-100], [5, 7]: NaN (the variance of the first overflows); `var.test(c(1e308, 1e308), c(0, 1e-100))`: F Inf, p 0 (var of the first is Inf); `leveneTest` on [1e308, 1e308] and [0, 1e-100]: F 6.2e31, p 1.6e-32 | each group on its own scale only where its variance (or deviations) would fall below the normal range on the common one (as `bartlettTest`, #270): F 15, df2 4/3; ratio 0, F 0, p 0; F Inf, p 0 (the deviations are 0 in one group only). Elsewhere the same bits (#393) |",
+        "ja": "| 尺度が大きく違う群 (ある群の散らばりが最大の値の 2^-1022 倍未満) での `oneway.test` (Welch)、`var.test`、car の `leveneTest` | [1e200, 2e200]、[0, 1e-100]、[5, 7] の `oneway.test` は NaN (1 群目の分散が溢れる)。`var.test(c(1e308, 1e308), c(0, 1e-100))` は F Inf、p 0 (1 群目の var が Inf)。[1e308, 1e308] と [0, 1e-100] の `leveneTest` は F 6.2e31、p 1.6e-32 | 共通の座標で分散 (や偏差) が正規化数の範囲を下回るときだけ、各群を自分の座標で計算する (`bartlettTest` の #270 と同じ)。F 15、df2 4/3。比 0、F 0、p 0。F Inf、p 0 (偏差が 0 なのは片方の群だけ)。それ以外は以前と同じビット (#393) |"
+      },
+      "functions": [
+        "bartlettTest",
+        "leveneTest"
+      ],
+      "rFunctions": [
+        "var.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0086",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| dunn.test's step-wise adjustments (`holm`, `hs`, `hochberg`, `bh`, `by`) with tied p-values | ties ranked in the order of the comparisons: the same p-value gets different adjusted values (1, 0.828, 0.414 with `holm`), which change when the groups are relabelled | a run of ties takes the rank of its first, the one the stopping rule decides on: the same value whatever the order, the same decisions; without ties as dunn.test |",
+        "ja": "| 同順位の p 値がある dunn.test の段階的な調整 (`holm`、`hs`、`hochberg`、`bh`、`by`) | 同順位を比較の順に順位付けし、同じ p 値に違う調整値が付く (`holm` で 1、0.828、0.414)。群のラベルを付け替えると変わる | 同順位の組には、停止規則が判定に使う組の最初の順位を付ける。並び順によらず同じ値で、判定は同じ。同順位がなければ dunn.test と同じ |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0087",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `glm` where an IRLS step increases the deviance (binomial `y ~ x` with all weights 1000) | `glm.fit` accepts the step: the deviance went 7564, 89255, 144175 and stopped there, \"converged\", with coefficients of 1e15 (the maximum is 4956) | the step is halved while the deviance rises by epsilon (1e-8 by default) relative or more (glm2's rule): the maximum, the same as with weights 1; \"step size truncated due to increasing deviance\" |",
+        "ja": "| IRLS のステップで deviance が増える `glm` (すべての重みが 1000 の binomial の `y ~ x`) | `glm.fit` はそのステップを受け入れる。deviance は 7564、89255、144175 と進んでそこで止まり、係数 1e15 で「収束」(最大は 4956) | deviance が相対 epsilon (既定 1e-8) 以上増えるあいだステップを半分にする (glm2 の規則)。重み 1 と同じ最大に届く。警告 \"step size truncated due to increasing deviance\" |"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0088",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `glm` with the logit link where \\|eta\\| exceeds 30 | the C code clamps the inverse link and its derivative to the values at eps (a jump from 1 − 9.4e-14 at 30 to 1 − 2.2e-16 just beyond): the binomial fit of the counts (1e15, 1) and (1, 2) on x = 1, 2 stops at deviance 2139, not converged (the solution has eta = log 1e15) | the exact values beyond 30, up to the largest double below 1 and down to the least double: deviance 0.013 (1 − y = 1/(1e15 + 1) limits it); within 30 as R |",
+        "ja": "| logit リンクで \\|eta\\| が 30 を超える `glm` | C コードが逆リンクと微分を eps の値でクリップする (30 で 1 − 9.4e-14、すぐ先で 1 − 2.2e-16 に跳ぶ)。x = 1、2 で度数 (1e15, 1)、(1, 2) の binomial は deviance 2139 で止まり、収束しない (解は eta = log 1e15) | 30 の先も厳密な値。1 未満の最大の double と最小の double で止める。deviance 0.013 (1 − y = 1/(1e15 + 1) の表現で決まる)。30 以内は R と同じ |"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0089",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pexp(q, rate, log.p = TRUE)` where rate × q is subnormal (`pexp(1e-20, 1e-300, log.p = TRUE)`) | the log of the rounded subnormal product: -736.8272408909739 (1.1e-5 off) | log rate + log q: -736.8272297580946 |",
+        "ja": "| rate × q が非正規化数の `pexp(q, rate, log.p = TRUE)` (`pexp(1e-20, 1e-300, log.p = TRUE)`) | 非正規化数に丸めた積の対数: -736.8272408909739 (1.1e-5 ずれる) | log rate + log q: -736.8272297580946 |"
+      },
+      "functions": [
+        "pexp"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0090",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `glm` with the probit, cauchit, cloglog and power links at the ends | `make.link` clamps eta (or mu) to the values at eps and the derivatives to eps: Phi(−10) = 7.6e-24, 1 − exp(−e^-40) = 4.2e-18 and a mean of 1e-16 (power 0.5) become 2.2e-16, the cauchit derivative 3.2e-19 at −1e9 becomes 2.2e-16 | the exact values, kept within (0, 1) by the least double and the largest double below 1; within R's range as R |",
+        "ja": "| 端の値での probit・cauchit・cloglog・power リンクの `glm` | `make.link` が eta (または mu) を eps の値で、微分を eps でクリップする。Phi(−10) = 7.6e-24、1 − exp(−e^-40) = 4.2e-18、平均 1e-16 (power 0.5) が 2.2e-16 に、−1e9 での cauchit の微分 3.2e-19 も 2.2e-16 になる | 厳密な値。最小の double と 1 未満の最大の double で (0, 1) に収める。R の範囲内は R と同じ |"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0091",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The cloglog link `log(-log(1 - mu))` of a small mean | 1 − mu rounds to 1: −Inf for mu = 1e-20 (`glm` stops: \"NA/NaN/Inf in 'y'\") | `log(-log1p(-mu))`: finite |",
+        "ja": "| 小さな平均での cloglog リンク `log(-log(1 - mu))` | 1 − mu が 1 に丸まり、mu = 1e-20 で −Inf (`glm` は \"NA/NaN/Inf in 'y'\" で止まる) | `log(-log1p(-mu))` で有限 |"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [
+        "log"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0092",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The derivative of a power link where 1/lambda is out of range (`power(5e-324)$mu.eta(0.5)`, `power(.Machine$double.xmax)$mu.eta(5e-324)`) | NaN (Inf × 0) and Inf (eta^-1 overflows) | the least double (the derivative is below the double range) and 1.1258999068426242e15 (eta^(1/lambda)/(lambda eta)) |",
+        "ja": "| 1/lambda が範囲外の power リンクの微分 (`power(5e-324)$mu.eta(0.5)`、`power(.Machine$double.xmax)$mu.eta(5e-324)`) | NaN (Inf × 0) と Inf (eta^-1 が溢れる) | 最小の double (微分は double の範囲より小さい) と 1.1258999068426242e15 (eta^(1/lambda)/(lambda eta)) |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "power"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0093",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The inverse Gaussian deviance contribution (also quasi with variance `mu^3`) where (y − mu)² or y mu² is out of range (`inverse.gaussian()$dev.resids(1e-308, 1e308, 1)`, `(0.5, 1e300, 1)`, `(1e-200, 2e-200, 1)`) | NaN or Inf | ((y − mu)/mu)²/y: 1e308, 2, 2.5e199; where that overflows too (`(1e200, 1e-200, 1e-300)`, `(1e200, 1e-50, 1e-300)`; R Inf), w (y − mu)² / (y mu²) from the mantissas of w, y − mu, y and mu with their powers of 2 added back last: 1e300, 1 (issue #480) |",
+        "ja": "| (y − mu)² か y mu² が範囲外のときの逆ガウス分布の deviance の寄与 (分散 `mu^3` の quasi も。`inverse.gaussian()$dev.resids(1e-308, 1e308, 1)`、`(0.5, 1e300, 1)`、`(1e-200, 2e-200, 1)`) | NaN か Inf | ((y − mu)/mu)²/y: 1e308、2、2.5e199。これも溢れるとき (`(1e200, 1e-200, 1e-300)`、`(1e200, 1e-50, 1e-300)`。R は Inf) は、w (y − mu)² / (y mu²) を w、y − mu、y、mu の仮数で計算し、2 の冪を最後に戻す: 1e300、1 (Issue #480) |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "inverse.gaussian"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0094",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The poisson deviance contribution beyond 10% of the mean where y/mu, y log(y/mu) or its product with the weight leaves the doubles (also quasipoisson and quasi with variance `mu`): `poisson()$dev.resids(1e308, 1e-308, 1e-320)`, `(1e308, 1e-10, 1e-10)`, `(3e-320, 1e-320, 1e308)` | Inf | 2.83e-9, 1.46e301, 2.59e-12: y and mu in units of a power of 2, log(y/mu) from the logarithms where the ratio is out of range, and the weight's exponent taken out; elsewhere R's form and bits |",
+        "ja": "| 平均から 10% より離れたところで y/mu、y log(y/mu)、重みとの積が double の範囲を出るときの poisson の deviance の寄与 (quasipoisson と分散 `mu` の quasi も。`poisson()$dev.resids(1e308, 1e-308, 1e-320)`、`(1e308, 1e-10, 1e-10)`、`(3e-320, 1e-320, 1e308)`) | Inf | 2.83e-9、1.46e301、2.59e-12: y と mu を 2 の冪の単位で持ち、比が範囲外なら log(y/mu) を対数の差で作り、重みの指数を外に出す。それ以外は R の式とビット |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "poisson"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0095",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The Gamma deviance contribution beyond 10% of the mean where y/mu overflows or underflows, or 2 w overflows (also quasi with variance `mu^2`): `Gamma()$dev.resids(1e308, 1e-308, 1e-320)`, `(1e-308, 1e300, 1e-300)`, `(5, 2, 1e308)` | NaN, Inf, Inf | 2e296, 2.8e-297, 1.17e308: 2 w (r - 1 - log r) with r = y/mu as a mantissa and a power of 2, and the weight's exponent taken out; elsewhere R's form and bits |",
+        "ja": "| 平均から 10% より離れたところで y/mu が溢れるかアンダーフローするか、2 w が溢れるときの Gamma の deviance の寄与 (分散 `mu^2` の quasi も。`Gamma()$dev.resids(1e308, 1e-308, 1e-320)`、`(1e-308, 1e300, 1e-300)`、`(5, 2, 1e308)`) | NaN、Inf、Inf | 2e296、2.8e-297、1.17e308: r = y/mu を仮数と 2 の冪で持って 2 w (r - 1 - log r) とし、重みの指数を外に出す。それ以外は R の式とビット |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0096",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The binomial deviance contribution near the mean with a tiny mean or a weight above half the largest double (also quasibinomial and quasi with variance `mu(1-mu)`): `binomial()$dev.resids(y, 1e-300, 1e308)` with y one ulp above 1e-300, `(0.3, 0.3003, 1e308)` | Inf (the direct form; before this fix rStats.js gave NaN and Inf) | 2.748e-24, 4.284e301: where the deviance or 2 w times it leaves the doubles, bd0 with y and mu in units of a power of 2 and the weight's exponent taken out; elsewhere as before |",
+        "ja": "| 平均が極小か、重みが double の最大の半分を超えるときの、平均に近いところの binomial の deviance の寄与 (quasibinomial と分散 `mu(1-mu)` の quasi も。y が 1e-300 の 1 ulp 上の `binomial()$dev.resids(y, 1e-300, 1e308)`、`(0.3, 0.3003, 1e308)`) | Inf (直接の式。この修正の前の rStats.js は NaN と Inf) | 2.748e-24、4.284e301: deviance か 2 w 倍が double の範囲を出るときだけ、y と mu を 2 の冪の単位にした bd0 で作り、重みの指数を外に出す。それ以外は以前と同じ |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "binomial",
+        "mu"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0097",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The poisson deviance contribution near the mean with a tiny mean or a weight above half the largest double (also quasipoisson and quasi with variance `mu`): `poisson()$dev.resids(y, 1e-300, 1e308)` with y one ulp above 1e-300, `(5.1, 5, 1e308)` | 1.1e-8 (the direct form cancels) and Inf (before this fix rStats.js gave NaN and Inf) | 2.748e-24, 1.987e305: where 2 w bd0(y, mu) leaves the doubles or bd0 is subnormal, bd0 with y and mu in units of a power of 2 and the weight's exponent taken out; elsewhere as before |",
+        "ja": "| 平均が極小か、重みが double の最大の半分を超えるときの、平均に近いところの poisson の deviance の寄与 (quasipoisson と分散 `mu` の quasi も。y が 1e-300 の 1 ulp 上の `poisson()$dev.resids(y, 1e-300, 1e308)`、`(5.1, 5, 1e308)`) | 1.1e-8 (直接の式が桁落ち) と Inf (この修正の前の rStats.js は NaN と Inf) | 2.748e-24、1.987e305: 2 w bd0(y, mu) が double の範囲を出るか bd0 がサブノーマルのときだけ、y と mu を 2 の冪の単位にした bd0 で作り、重みの指数を外に出す。それ以外は以前と同じ |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "poisson"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0098",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| A given dispersion below the normal range in `summary.glm` and `predict.glm` (`summary(glm(y ~ x), dispersion = 2^-1074)` with x = 0:3) | standard errors 2^-537 and 0, the square roots of the rounded subnormal products 0.7 × 2^-1074 and 0.2 × 2^-1074 (`predict(se.fit = TRUE)`: 0) | sqrt(0.7) 2^-537 and sqrt(0.2) 2^-537: the dispersion held as m 4^s (m in [1, 4)) wherever its value in the units of the fit (rStats.js fits a gaussian response divided by a power of 2) is out of range, and the powers of 2 applied to the result; this also keeps dispersion 1 for a response of 1e308 (which R cannot fit) |",
+        "ja": "| `summary.glm`、`predict.glm` に正規化数の範囲より小さい dispersion を与えたとき (x = 0:3 で `summary(glm(y ~ x), dispersion = 2^-1074)`) | 標準誤差 2^-537 と 0 (丸めたサブノーマルの積 0.7 × 2^-1074、0.2 × 2^-1074 の平方根。`predict(se.fit = TRUE)` は 0) | sqrt(0.7) 2^-537 と sqrt(0.2) 2^-537: 当てはめの単位での値 (rStats.js は gaussian の応答を 2 の冪で割って当てはめる) が範囲外のときだけ dispersion を m 4^s (m は [1, 4)) で持ち、2 の冪を結果に掛ける。1e308 の応答 (R は当てはめられない) で dispersion 1 を与えた場合もこれで保たれる |"
+      },
+      "functions": [
+        "predict"
+      ],
+      "rFunctions": [
+        "summary"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0099",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The binomial, poisson and Gamma deviance contributions near y = mu (also quasibinomial, quasipoisson and quasi with variances `mu(1-mu)`, `mu` and `mu^2`): `binomial()$dev.resids(0.5, 0.5 + 2^-52, 1)`, `poisson()$dev.resids(1, 1 + 2^-52, 1)`, `Gamma()$dev.resids(1, 1 + 2^-52, 1)`, and (1000, 1001), (0.3, 0.3003) | the first-order terms cancel, about 2 eps / abs(t) relative off with t = (y - mu)/mu: -9.86e-32, 0, 9.86e-32 (true 1.97e-31, 4.93e-32, 4.93e-32); 6.8e-11 and 9.0e-11 off at t = 1e-3 | where abs(y - mu) < 0.1 mu (binomial: 0.1 min(mu, 1 - mu)) as 2 bd0(y, mu), 2 (bd0(y, mu) + bd0(1 - y, 1 - mu)) and -2 log1pmx(t), as R's dpois_raw and dbinom_raw switch to bd0: within a few ulp of the truth; beyond 10% R's form and bits. Deviances and deviance residuals of fits near a perfect fit change in the last digits (the glm fixture: 512 values of 69 cases, mostly 1e-15 to 1e-10 relative), and the rounding residue of a perfect fit is no longer negative |",
+        "ja": "| y = mu の近くの binomial・poisson・Gamma の deviance の寄与 (quasibinomial・quasipoisson と分散 `mu(1-mu)`・`mu`・`mu^2` の quasi も): `binomial()$dev.resids(0.5, 0.5 + 2^-52, 1)`、`poisson()$dev.resids(1, 1 + 2^-52, 1)`、`Gamma()$dev.resids(1, 1 + 2^-52, 1)`、(1000, 1001)、(0.3, 0.3003) | 1 次の項が打ち消し合い、t = (y - mu)/mu として相対約 2 eps / abs(t) ずれる: -9.86e-32、0、9.86e-32 (真値 1.97e-31、4.93e-32、4.93e-32)。t = 1e-3 で 6.8e-11・9.0e-11 のずれ | abs(y - mu) < 0.1 mu (binomial は 0.1 min(mu, 1 - mu)) のときだけ 2 bd0(y, mu)、2 (bd0(y, mu) + bd0(1 - y, 1 - mu))、-2 log1pmx(t) で計算する (R の dpois_raw・dbinom_raw が bd0 に切り替える条件と同じ形)。真値との差は数 ulp。10% の外は R の式・ビットのまま。完全な当てはまりに近い当てはめの deviance と deviance 残差は末尾の桁が変わり (glm の fixture では 69 件の 512 値、ほとんど相対 1e-15〜1e-10)、完全な当てはまりの丸めの残りが負にならない |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "binomial",
+        "mu",
+        "poisson"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0100",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| The binomial deviance contribution of y = 0 with a small mean (also quasibinomial and quasi with variance `mu(1-mu)`): `binomial()$dev.resids(0, 1e-20, 1)` | -2 log(1 − mu) with 1 − mu rounded: 0 for mu below 1.1e-16 (true 2e-20), about eps/(2 mu) relative off above | -2 log1p(−mu) for mu < 0.1: 2e-20; from mu = 0.1 on, R's form and bits. In the glm fixture the deviance residuals of 31 cases change, mostly in the last digit; the deviances of two separated fits (about 2e-10) change by 6e-7 relative |",
+        "ja": "| 平均が小さいときの y = 0 の binomial の deviance の寄与 (quasibinomial と分散 `mu(1-mu)` の quasi も): `binomial()$dev.resids(0, 1e-20, 1)` | 1 − mu を丸めてから -2 log(1 − mu): mu が 1.1e-16 未満で 0 (真値 2e-20)、それより上でも相対約 eps/(2 mu) ずれる | mu < 0.1 のときだけ -2 log1p(−mu): 2e-20。mu ≥ 0.1 は R の式・ビットのまま。glm の fixture では 31 件の deviance 残差が変わり (ほとんど末尾の桁)、分離した 2 件の当てはめの deviance (約 2e-10) は相対 6e-7 変わる |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "binomial",
+        "mu"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0101",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `AIC` of a gaussian `glm` with rows of weight 0 | Inf: the family's `aic` takes log(0) of their weights and counts them in n | the rows left out of the likelihood (every family): the AIC of the fit without them (5.84 for weights 1, 1, 1, 0) |",
+        "ja": "| 重み 0 の行がある gaussian `glm` の `AIC` | Inf。family の `aic` がその行の重みの log(0) を取り、n にも数える | その行は尤度に入れない (すべての family)。その行を除いた当てはめの AIC と同じ (重み 1, 1, 1, 0 で 5.84) |"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0102",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `residuals(glm, \"deviance\")` without residual degrees of freedom | 0 for every row, also for a fit that has not converged (deviance 0.34 with residuals 0) | each row's contribution: their squares sum to the deviance (rounding residue for a converged saturated fit) |",
+        "ja": "| 残差自由度のない `residuals(glm, \"deviance\")` | すべての行で 0。収束していない当てはめでも 0 (deviance 0.34 で残差 0) | 各行の寄与から計算する。二乗和が deviance になる (収束した飽和モデルでは丸めの残り) |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "residuals"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0103",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `glm` with the log link where eta < −36 | `pmax(exp(eta), eps)`: a mean of e^-100 is 2.2e-16 | exp(eta) down to the least double |",
+        "ja": "| log リンクで eta < −36 の `glm` | `pmax(exp(eta), eps)`。平均 e^-100 が 2.2e-16 になる | 最小の double まで exp(eta) |"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [
+        "pmax"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0104",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `glm` on separated data (binomial y = 0, 0, 0, 1, 1, 1 on x = 1..6; a saturated Poisson fit with a count of 0) | converged, with coefficients (−165, 47) that are only where the iterations stopped; at most \"fitted probabilities numerically 0 or 1 occurred\" | the same `converged`, with the warning \"the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)\" (the last step moved eta by more than 0.1); the coefficients go on further with the exact logit link |",
+        "ja": "| 分離したデータの `glm` (x = 1..6 で y = 0, 0, 0, 1, 1, 1 の binomial、度数 0 を含む飽和 Poisson) | 収束と報告し、係数 (−165, 47) は反復が止まった位置にすぎない。警告はせいぜい \"fitted probabilities numerically 0 or 1 occurred\" | `converged` は同じ。警告 \"the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)\" を付ける (最後のステップで eta が 0.1 より大きく動いた)。厳密な logit リンクでは係数はさらに先まで進む |"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0105",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `coxph` with a nearly aliased column (x2 = x1 + 1e-6 e) dropped by the Cholesky factorisation | survival's cholesky2 leaves the column's residual cross-products, which chsolve2 and chinv2 still use: coefficients and variances 4e-12 off the fit without the column | the dropped column zeroed: the fit without it, bit for bit |",
+        "ja": "| Cholesky 分解で落とされる、ほぼ共線な列 (x2 = x1 + 1e-6 e) のある `coxph` | survival の cholesky2 がその列の残差の積を残し、chsolve2 と chinv2 がそれを使う。係数と分散が、その列を除いた当てはめと 4e-12 ずれる | 落とした列を 0 にする。その列を除いた当てはめとビット一致 |"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0106",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `optim(method = \"CG\")` | cgmin overwrites the start's value with the accepted one before fitting the parabola, so its trial point is always the midpoint of the accepted step (quadratic of 3 variables: 46 function evaluations, value 5.6e-14; Rosenbrock from (-1.2, 1): value 3.1 at maxit 100) | the minimum of the parabola through the start and the accepted point (8 evaluations, value 1.8e-25; Rosenbrock 5.3e-8); the path differs from R's |",
+        "ja": "| `optim(method = \"CG\")` | cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 5.6e-14。(-1.2, 1) からの Rosenbrock は maxit 100 で値 3.1) | 始点と受け入れた点を通る放物線の最小点を試す (評価 8 回、値 1.8e-25。Rosenbrock は 5.3e-8)。経路は R と違う |"
+      },
+      "functions": [
+        "optim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0107",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Perfect correlation (e.g. `1:5` with itself) | r = 1 − 2 ulp; 1 − r² cancels, so t and p are far off (p = 4e-24 instead of 0; with noise of 1e-4 the p-value is off by 14%) | r and 1 − r² in double-double |",
+        "ja": "| 完全相関 (たとえば `1:5` とそれ自身) | r = 1 − 2 ulp。1 − r² が桁落ちし、t と p が大きくずれる (p が 0 でなく 4e-24。1e-4 のノイズがあると p 値が 14% ずれる) | r と 1 − r² を double-double で計算 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0108",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Kendall's exact upper tail | computed as 1 − (lower tail): 5.6e-16 instead of 3.8e-33 for perfect correlation with n = 30 | upper tail summed directly |",
+        "ja": "| Kendall の正確検定の上側の裾 | 1 − (下側の裾) として計算: n = 30 の完全相関で 3.8e-33 でなく 5.6e-16 | 上側の裾を直接合計 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0109",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Spearman, perfect correlation with n = 2 | S = 2.2e-16 (should be 0) | 0 |",
+        "ja": "| Spearman、n = 2 の完全相関 | S = 2.2e-16 (0 であるべき) | 0 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0110",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Spearman's t approximation with rho ≈ ±1 | p = 1e-62 for perfect correlation with n = 10 (should be 0) | 0 |",
+        "ja": "| rho ≈ ±1 での Spearman の t 近似 | n = 10 の完全相関で p = 1e-62 (0 であるべき) | 0 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0111",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Fisher's exact test for r × c tables | FEXACT rounding errors around 1e-11 relative (changing `workspace` changes the value by 2e-13) | matches exact enumeration |",
+        "ja": "| r × c 表の Fisher の正確検定 | FEXACT の丸め誤差が相対で 1e-11 程度 (`workspace` を変えると値が 2e-13 変わる) | 厳密な全列挙と一致 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0112",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `var.test`, `ansari.test`, `mood.test` and lawstat's `brunner.munzel.test`: upper tails | formed as 1 − P, so small p-values lose their relative accuracy (`var.test` returns 0 for p = 4e-58) | tails computed directly |",
+        "ja": "| `var.test`・`ansari.test`・`mood.test`・lawstat の `brunner.munzel.test` の上側の裾 | 1 − P の形で求めるので、小さな p 値は相対精度を失う (`var.test` は p = 4e-58 で 0 を返す) | 裾を直接計算 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0113",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Exact `ansari.test` p-values | R's sums of probabilities carry rounding of up to 1e-8 relative in small p-values (8.8e-9 for m = 60, n = 70) | agree with exact subset counts |",
+        "ja": "| `ansari.test` の正確な p 値 | 確率の和に丸め誤差が残り、小さな p 値で相対 1e-8 程度までずれる (m = 60、n = 70 で 8.8e-9) | 部分集合の厳密な数え上げと一致 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0114",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `ks.test`, asymptotic two-sided p-value | Kolmogorov's limiting series summed to a tolerance of 1e-6 (off by up to 1e-5) | agrees with `scipy.special.kolmogorov` |",
+        "ja": "| `ks.test` の漸近的な両側 p 値 | Kolmogorov の極限分布の級数を許容値 1e-6 で打ち切る (最大 1e-5 ずれる) | `scipy.special.kolmogorov` と一致 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0115",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `pchisq` and `pf` with a huge noncentrality (1e13 and more) far from the quantile | 0 and 1, correct (but R does not converge near the centre of such a distribution) | 0 and 1 (a Chernoff bound decides); near the centre not supported |",
+        "ja": "| 非心度が巨大 (1e13 以上) で分位点から遠い `pchisq` と `pf` | 0 と 1 で正しい (ただし、そのような分布の中心付近では R は収束しない) | 0 と 1 (Chernoff の上界で判定)。中心付近は対象外 |"
+      },
+      "functions": [
+        "pchisq",
+        "pf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0116",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `ks.test` two-sample statistic that is 0 | rounding residue of cumulative sums of 1/m and −1/n (±1e-16, sometimes negative) | 0 |",
+        "ja": "| 2 標本の `ks.test` で 0 になる統計量 | 1/m と −1/n の累積和の丸めの残り (±1e-16、負のこともある) | 0 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0117",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `fligner.test` and `prop.test` statistics that are 0 | rounding residue (1e-31) | 0 |",
+        "ja": "| `fligner.test`・`prop.test` で 0 になる統計量 | 丸めの残り (1e-31) | 0 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0118",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `skewness`, `kurtosis` and `cv` of data with a large mean and small spread | e1071 subtracts a mean rounded to double: skewness off by 8e-5, kurtosis by 2e-6 relative (1e8 + noise of 1e-3) | deviations from the double-double mean; agree with 60-digit values |",
+        "ja": "| 平均が大きくばらつきの小さいデータの `skewness`・`kurtosis`・`cv` | e1071 は double に丸めた平均を引くので、歪度が相対 8e-5、尖度が 2e-6 ずれる (1e8 + 1e-3 のノイズ) | double-double の平均からの偏差。60 桁の値と一致 |"
+      },
+      "functions": [
+        "cv",
+        "kurtosis",
+        "skewness"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0119",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `aov` (one way) with a large mean and small spread, or all values equal; `summary(aov(...))` (also with `Error()`, in each stratum) and `anova(lm(...))` of an exact fit | R fits through a QR decomposition: sums of squares off by 6e-8 (1e6 + noise of 1e-3); F = 1 or 0.6 from rounding residue when all values are equal, 5.9e30 or 3.4e64 when the groups are constant (`aov(y ~ g)` with y = 1, 1, 2, 2) | sums of squares within a few ulps (the QR of the fit on the response scaled to [1, 2)); a residual sum of squares below 1e-24 times the (weighted, uncentred) sum of squares of the response, as in `Anova`, is taken as 0 with the sums of squares of the terms at that level: F = Inf and p = 0, or NaN when all values are equal (`aovSummary`, also in each stratum of a fit with `Error()`, and the sequential table of `anova`) |",
+        "ja": "| 平均が大きくばらつきの小さいデータや、値がすべて等しいデータの一元配置 `aov`。完全に当てはまる当てはめの `summary(aov(...))` (`Error()` があれば各層) と `anova(lm(...))` | R は QR 分解で当てはめるので、平方和が 6e-8 ずれる (1e6 + 1e-3 のノイズ)。値がすべて等しいと丸めの残りから F = 1 や 0.6、群ごとに一定なら 5.9e30 や 3.4e64 (y = 1, 1, 2, 2 の `aov(y ~ g)`) | 平方和の誤差は数 ulp (応答を [1, 2) に正規化した当てはめの QR)。残差平方和が応答の平方和 (重み付き、中心化しない) の 1e-24 倍未満なら、`Anova` と同じく丸めの水準として 0 とし、その水準の項の平方和も 0 とする: F = Inf と p = 0、値がすべて等しいときは NaN (`aovSummary` (`Error()` のある当てはめでは各層) と `anova` の逐次の表) |"
+      },
+      "functions": [
+        "Anova",
+        "anova",
+        "aov",
+        "aovSummary"
+      ],
+      "rFunctions": [
+        "summary"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0120",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `TukeyHSD` | R's `ptukey` and `qtukey` (see above); the p-value is off by 3e-6 with df = 5 (two groups, where it follows from the t distribution) | agrees with high-precision values |",
+        "ja": "| `TukeyHSD` | R の `ptukey`・`qtukey` (上記)。df = 5 で p 値が 3e-6 ずれる (2 群なら t 分布から決まる) | 高精度の値と一致 |"
+      },
+      "functions": [
+        "TukeyHSD",
+        "ptukey",
+        "qtukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0121",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `lm` with nearly collinear columns (1e6 + noise, with an intercept) | coefficients off by 1.7e-9 from 60-digit values | 3.6e-11 (both within eps times the condition number) |",
+        "ja": "| ほぼ共線な列の `lm` (1e6 + ノイズと切片) | 係数が 60 桁の値から 1.7e-9 ずれる | 3.6e-11 (どちらも eps と条件数の積の範囲) |"
+      },
+      "functions": [
+        "lm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0122",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `lm` and `anova` from a formula with a large mean (1e6 + noise) | coefficients off by up to 1.5e-11 and R² by 2.8e-12 from exact rational values; sums of squares near 0 off by 1.6e-10 relative | fit in double-double; within 7e-15 of the exact values |",
+        "ja": "| 平均の大きいデータ (1e6 + ノイズ) の formula の `lm` と `anova` | 係数が厳密な有理数の値から最大 1.5e-11、R² が 2.8e-12 ずれる。0 に近い平方和は相対 1.6e-10 ずれる | double-double で当てはめる。厳密な値との差は 7e-15 以内 |"
+      },
+      "functions": [
+        "anova",
+        "lm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0123",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `mauchly.test` on contrasts given by `M` and `X` | W off by up to 4e-12 from the exact value, and the p-value near W = 1 by 1.3e-12 | W in double-double; within 1e-15 of the exact value |",
+        "ja": "| `M` と `X` で対比を指定した `mauchly.test` | W が厳密な値から最大 4e-12 ずれ、W ≈ 1 の p 値は 1.3e-12 ずれる | W を double-double で計算する。厳密な値との差は 1e-15 以内 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0124",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `contr.poly(k)` (in rStats.js, lmer's `contrasts: \"contr.poly\"`) | the QR of the powers of the scores: elements off by up to 3e-13 for k <= 15, 1.3e-12 at k = 16 and 6e-11 at k = 20, and from k = 23 the high-degree columns are other vectors altogether (error 0.9; at k = 24 the QR's numerical rank is 22) | for every k, the orthonormal polynomials by the three-term recurrence with full re-orthogonalisation: within 6e-16 of the exact values (k = 2 to 26), so the last bits differ from R's even for few levels |",
+        "ja": "| `contr.poly(k)` (rStats.js では lmer の `contrasts: \"contr.poly\"`) | 得点のべき乗の QR で作る。要素が k <= 15 で最大 3e-13、k = 16 で 1.3e-12、k = 20 で 6e-11 ずれ、k = 23 からは高次の列がまったく別のベクトル (誤差 0.9。k = 24 では QR の数値的なランクが 22) | すべての k で、3 項漸化式と全体の再直交化で作る直交多項式。厳密な値との差は 6e-16 以内 (k = 2〜26)。そのため水準が少なくても最終桁は R と違う |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "contr.poly"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0125",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Power calculations with noncentral distributions (`power.t.test`, `power.anova.test`, `pwr.*`) | R's noncentral t is accurate to about 1e-12 and its noncentral F to about 1e-9 (and t with more than 4e5 degrees of freedom uses an approximation), so computed powers and the sample sizes solved from them are off by up to 3e-8 | accurate noncentral distributions; the solved quantities follow R's `uniroot` calls (same interval and tolerance), so they keep R's tolerance |",
+        "ja": "| 非心分布を使う検出力の計算 (`power.t.test`、`power.anova.test`、`pwr.*`) | R の非心 t は 1e-12 程度、非心 F は 1e-9 程度の精度 (自由度 4e5 を超える t は近似式) なので、検出力とそこから解いた標本サイズが最大 3e-8 ずれる | 正確な非心分布。解く量は R と同じ `uniroot` の呼び出し (同じ区間と許容) なので、R の許容の精度のまま |"
+      },
+      "functions": [
+        "uniroot"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0126",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| effectsize's confidence intervals (`cohens_d`, `hedges_g`, `eta_squared`, ...) | the noncentrality parameters are found with Nelder-Mead (`optim`): limits off by about 1e-9, up to 3e-3 relative (a partial eta² upper limit of 0.25181 instead of 0.25111) | the exact limits |",
+        "ja": "| effectsize の信頼区間 (`cohens_d`、`hedges_g`、`eta_squared` など) | 非心度を Nelder-Mead (`optim`) で探すので、限界が 1e-9 程度、最大で相対 3e-3 ずれる (偏 η² の上限が 0.25111 でなく 0.25181) | 厳密な限界 |"
+      },
+      "functions": [
+        "optim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0127",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Dunnett-type p-values (multcomp's Dunnett, PMCMRplus's `dunnettTest` and single-step `kwManyOneDunnTest` and `manyOneUTest`) | mvtnorm's randomised integration: about 1e-3 absolute, different from run to run (seeded) | exact one-dimensional integral |",
+        "ja": "| Dunnett 型の p 値 (multcomp の Dunnett、PMCMRplus の `dunnettTest` と single-step の `kwManyOneDunnTest`・`manyOneUTest`) | mvtnorm の乱数を使う積分で、絶対 1e-3 程度。実行ごとに変わる (種で固定) | 1 次元積分で厳密に |"
+      },
+      "functions": [
+        "dunnettTest",
+        "kwManyOneDunnTest",
+        "manyOneUTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0128",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Studentized-range p-values of post-hoc tests (Steel-Dwass, Games-Howell, Tukey) | R's `ptukey`, about 8 digits (off by up to 3.4e-8 in the tests) | full precision |",
+        "ja": "| 多重比較 (Steel-Dwass、Games-Howell、Tukey) のステューデント化範囲の p 値 | R の `ptukey` は 8 桁程度 (テストで最大 3.4e-8 ずれる) | 完全な精度 |"
+      },
+      "functions": [
+        "ptukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0129",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| irr's kappa p-values | formed as 2 (1 − Φ(|z|)), losing small ones (2.2e-16 instead of 1.7e-16) | 2 Φ(−|z|) |",
+        "ja": "| irr の κ の p 値 | 2 (1 − Φ(|z|)) で作るので、小さい値が桁落ちする (1.7e-16 でなく 2.2e-16) | 2 Φ(−|z|) |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0130",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| psych's `ICC` with `lmer = TRUE` (the default) | the mean squares from lme4's REML fit, whose optimiser stops early: every value about 1e-5 to 1e-4 relative off | the REML estimates of the balanced two-way model in closed form (the ANOVA mean squares, or where a variance component would be negative, the residual mean square pooled with that one: Robertson, Wright and Dykstra's isotonic regression of the mean squares) |",
+        "ja": "| psych の `ICC` の `lmer = TRUE` (既定) | 平均平方を lme4 の REML の当てはめから作るが、最適化が早く止まる: どの値も相対 1e-5 から 1e-4 ずれる | 釣り合った二元配置モデルの REML 推定値を閉じた形で求める (ANOVA の平均平方。分散成分が負になる所では残差の平均平方をその平均平方と併合する: Robertson、Wright、Dykstra の平均平方の単調回帰) |"
+      },
+      "functions": [
+        "ICC"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0131",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| psych's `ICC` with `lmer = FALSE` on data scaled by 2^±520, with a large offset (1e6) or with a residual mean square of 0 | `aov`'s sums of squares: NaN, 3e-10 relative off, F about 1e31 | sums of squares in double-double from the exact differences of the ratings from the first row, the first column or both (which row and column offsets do not change), each scaled by a power of 2, so that an offset of a rater or subject far beyond the spread (1e100) does not swamp them; F Infinity and p 0 where the ratings differ between raters by constants (the residual is exactly 0) |",
+        "ja": "| 2^±520 倍したデータ、大きな定数 (1e6) を足したデータ、残差の平均平方が 0 のデータでの psych の `ICC` (`lmer = FALSE`) | `aov` の平方和: NaN、相対 3e-10 のずれ、F が約 1e31 | 評価から第 1 行、第 1 列、またはその両方を引いた正確な差 (行や列ごとの定数のずれで平方和は変わらない) をそれぞれ 2 の冪で正規化し、平方和を倍精度 2 倍長で計算する。評価者や対象者のずれが評価のばらつきよりはるかに大きくても (1e100) 平方和は崩れない。評価者間の差が定数の評価 (残差がちょうど 0) では F は Infinity、p は 0 |"
+      },
+      "functions": [
+        "ICC",
+        "aov"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0132",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| TOSTER's noncentral-t limits of the standardised mean difference (`smd_ci = \"nct\"`) | found by an optimiser (`optimize`, `nlm`): about 1e-9 relative off (up to 7e-9 in the tests) | the roots of the noncentral t, as `cohensD`; for a noncentrality above 37.62 R's own `pt` uses a normal approximation (Abramowitz and Stegun 26.7.10), so roots of R's `pt` are off there (1% at ncp 50: an upper limit 15.80 for 15.96 for a one-sample g of 11.2 with 8 values) |",
+        "ja": "| TOSTER の標準化平均差の非心 t による限界 (`smd_ci = \"nct\"`) | 最適化 (`optimize`、`nlm`) で求めるので相対 1e-9 程度ずれる (テストでは最大 7e-9) | `cohensD` と同じく非心 t 分布の根。非心度が 37.62 を超えると R の `pt` 自体が正規近似 (Abramowitz and Stegun 26.7.10) を使うので、R の `pt` の根はそこでずれる (非心度 50 で 1%: 8 個の値の 1 標本で g が 11.2 のとき上限 15.96 に対して 15.80) |"
+      },
+      "functions": [
+        "cohensD",
+        "optimize",
+        "pt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0133",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| polycor's maximum-likelihood estimates and standard errors (`ML = TRUE`, `std.err = TRUE`) | Nelder-Mead or BFGS stops early and the Hessian is taken by finite differences: off by up to 1e-3 relative; on strongly associated tables the two-step BFGS runs past 1 and reports 0.9999 with an infinite variance | the exact maximum (within 4e-15 of 160-bit values) and the analytic Hessian |",
+        "ja": "| polycor の最尤推定と標準誤差 (`ML = TRUE`、`std.err = TRUE`) | Nelder-Mead や BFGS が早めに止まり、ヘッセ行列は差分で求める: 相対で最大 1e-3 ずれる。関連の強い表では 2 段階推定の BFGS が 1 を越え、0.9999 と無限大の分散を返す | 尤度の厳密な最大値 (160 ビットの値と 4e-15 以内) と解析的なヘッセ行列 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0134",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| nortest's `pearson.test` with a value whose `pnorm` rounds to 1 (an outlier about 8.3 sd or more above the mean) | the value falls in class k + 1, which `tabulate` drops: the counts sum to less than n (1176.13 for 99 zeros and 1e6) | counted in the last class: 1174.26 |",
+        "ja": "| nortest の `pearson.test` で、`pnorm` が 1 に丸まる値 (平均より約 8.3 sd 以上大きい外れ値) がある場合 | その値は k + 1 番目の区間になり、`tabulate` が捨てる。計数の合計が n より小さくなる (0 が 99 個と 1e6 で 1176.13) | 最後の区間に数える: 1174.26 |"
+      },
+      "functions": [
+        "pnorm",
+        "tabulate"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0135",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| psych's `omega` (minres) with a uniqueness at the lower bound 0.005 (a Heywood case) | `fa` passes L-BFGS-B the gradient of the residual sum of squares with the diagonal, not that of the off-diagonal objective; the two minima agree in the interior but not at the bound, so the fit stops above the minimum, mostly with convergence 0 (0.5% to 3.4% above it in the tests; uniquenesses off by up to 0.05) | from that point, L-BFGS-B goes on with the objective's own gradient (factr 1e3) to the minimum; without a uniqueness at the bound as psych, bit for bit |",
+        "ja": "| psych の `omega` (minres) で独自因子分散が下限 0.005 に張り付く場合 (Heywood) | `fa` は L-BFGS-B に、非対角の目的関数ではなく、対角を含めた残差の二乗和の勾配を渡す。2 つの最小は内点では一致するが下限では一致せず、最小より高い点で、多くは convergence 0 で止まる (テストの例では 0.5%〜3.4% 高く、独自因子分散は最大 0.05 ずれる) | その点から目的関数そのものの勾配で L-BFGS-B を続け (factr 1e3)、最小に届く。下限に張り付かなければ psych と同じビット |"
+      },
+      "functions": [
+        "omega"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0136",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| psych's `alpha` with a singular item correlation matrix (a repeated item, an item that is the sum of others, or at least as many items as subjects; issue #468) | G6 from `smc`, whose pseudo-inverse and clamp to [0, 1] give an item that the others predict exactly an SMC of 0 instead of 1: G6 0.5 for two copies of one item, 0.712 for a = b next to c (the R^2 gives 0.956), negative values with more items than subjects (rStats.js before: an error, also for raw and standardized alpha) | each SMC as the R^2 of lm(x_i ~ x_-i) (R's QR, tol 1e-7): G6 1 and 0.956. Where the matrix is nonsingular, the SMC from its inverse as before (psych's value, except for nearly dependent items, where psych's `Pinv` drops small singular values). With at least as many items as subjects the centred items span at most n - 1 dimensions, so every item is predicted exactly by the others and G6 is always 1 (correct for the sample, but it carries no information) |",
+        "ja": "| 項目の相関行列が特異な場合の psych の `alpha` (同じ項目の重複、ほかの項目の和の項目、項目数が被験者数以上。Issue #468) | G6 を `smc` から求める。擬似逆行列と [0, 1] への切り詰めで、残りの項目で完全に予測できる項目の SMC が 1 でなく 0 になる。同じ項目 2 つで G6 0.5、a = b と c で 0.712 (R² からは 0.956)、項目数が被験者数より多いと負の値 (以前の rStats.js はエラーで、raw・std の alpha も返さなかった) | 各 SMC を lm(x_i ~ x_-i) の R² (R の QR、tol 1e-7) で求める。G6 は 1 と 0.956。行列が特異でなければ以前どおり逆行列から求める (psych と同じ値。ただし項目がほぼ従属なときは、psych の `Pinv` が小さい特異値を切り捨てるので違う)。項目数が被験者数以上なら、中心化した項目は高々 n - 1 次元に入るので、どの項目も残りで完全に予測でき、G6 は常に 1 になる (標本の上では正しいが、情報はない) |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0137",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| pROC's `coords` (`ret = \"all\"`) | the counts rebuilt as se · m and sp · n, not always integers (32/49 · 49 = 31.999999999999996); fpr = 1 − sp, lr_pos = se/(1 − sp) and closest.topleft cancel near sp = 1 (one false positive among 10000 controls: fpr 9.9999999999989e-05, lr_pos 10000.0000000011) | `coords`: every column from the integer counts, rounded once (fp/n, (tp n)/(m fp), ...) |",
+        "ja": "| pROC の `coords` (`ret = \"all\"`) | 計数を se · m と sp · n から作り直すので整数にならないことがある (32/49 · 49 = 31.999999999999996)。fpr = 1 − sp、lr_pos = se/(1 − sp)、closest.topleft は sp が 1 に近いと桁落ちする (対照 10000 のうち偽陽性 1: fpr 9.9999999999989e-05、lr_pos 10000.0000000011) | `coords`: すべての列を整数の計数から求め、1 回だけ丸める (fp/n、(tp n)/(m fp)、...) |"
+      },
+      "functions": [
+        "coords"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0138",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| pROC's `coords(x = \"best\")` | the criteria (se + r sp, the distance to the corner) compared with `==` after rounding: thresholds tied mathematically are lost (controls 7, 10, 12, 6, 10, 6 and cases 5, 2, 3, 1, 12, 14, 12, 14, 3, 14, 8, 13: only 11 for 11 and 12.5, both se + sp = 4/3) | `coords`: the criteria compared exactly (integer cross-products with the exact rational of the weights); every tied row |",
+        "ja": "| pROC の `coords(x = \"best\")` | 基準 (se + r sp、隅までの距離) を丸めたあと `==` で比べるので、数学的に同点の閾値が落ちる (対照 7, 10, 12, 6, 10, 6、症例 5, 2, 3, 1, 12, 14, 12, 14, 3, 14, 8, 13: 11 と 12.5 がともに se + sp = 4/3 なのに 11 だけ) | `coords`: 基準を厳密に比べる (重みの厳密な有理数での整数の積)。同点の行をすべて返す |"
+      },
+      "functions": [
+        "coords"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0139",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| epiR's `epi.tests(method = \"exact\")` | the Clopper-Pearson limits as 1 − qbeta(...), which loses digits for small limits (se = 1e-7: lower limit off by 4e-9 relative) | `diagnosticTests`: qbeta directly (binomCI's `\"clopper-pearson\"`) |",
+        "ja": "| epiR の `epi.tests(method = \"exact\")` | Clopper-Pearson の限界を 1 − qbeta(...) として求めるので、小さい限界で桁を失う (se = 1e-7: 下限が相対 4e-9 ずれる) | `diagnosticTests`: qbeta を直接使う (binomCI の `\"clopper-pearson\"`) |"
+      },
+      "functions": [
+        "diagnosticTests"
+      ],
+      "rFunctions": [
+        "epi.tests"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0140",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| epiR's `epi.tests`: the positive likelihood ratio and its limits when the specificity is near 1 | se/(1 − sp) with 1 − sp formed from sp: 180000.89999939842 for 180000.9 ([[9e5, 10], [1e5, 2e6]]) | `diagnosticTests`: 1 − sp = b/(b + d) from the counts (likewise 1 − se for LR−) |",
+        "ja": "| epiR の `epi.tests`: 特異度が 1 に近いときの陽性尤度比とその限界 | sp から作った 1 − sp による se/(1 − sp): 180000.9 が 180000.89999939842 ([[9e5, 10], [1e5, 2e6]]) | `diagnosticTests`: 計数から 1 − sp = b/(b + d) (LR− の 1 − se も同様) |"
+      },
+      "functions": [
+        "diagnosticTests"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0141",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| epiR's `epi.tests(method = \"wilson\")`: the lower limit at x = 0 | −2.8e-17 (rounding of centre − half) | 0 (binomCI's Wilson limits) |",
+        "ja": "| epiR の `epi.tests(method = \"wilson\")`: x = 0 での下限 | −2.8e-17 (centre − half の丸め) | 0 (binomCI の Wilson の限界) |"
+      },
+      "functions": [],
+      "rFunctions": [
+        "epi.tests"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0142",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Tails of `pinvgamma`, `pkumar`, `ppareto`, `plaplace`, `ptriang` | extraDistr evaluates the textbook formulas: 1 − x^a and 1 − p cancel and log probabilities are taken after the probability underflowed (`pkumar(1e-10, 1, 1)` is off by 8e-8, `pinvgamma(1e-300, 1, 1, log.p = TRUE)` is −Inf instead of −1e300) | tails computed directly |",
+        "ja": "| `pinvgamma`・`pkumar`・`ppareto`・`plaplace`・`ptriang` の裾 | extraDistr は教科書の式をそのまま計算するので、1 − x^a や 1 − p が桁落ちし、確率がアンダーフローしてから対数を取る (`pkumar(1e-10, 1, 1)` が 8e-8 ずれ、`pinvgamma(1e-300, 1, 1, log.p = TRUE)` が −1e300 でなく −Inf) | 裾を直接計算 |"
+      },
+      "functions": [
+        "pinvgamma",
+        "pkumar",
+        "plaplace",
+        "ppareto",
+        "ptriang"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0143",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Log tails of the order of a subnormal shape (`pkumar(0.2015, 0.4224, 1.85e-317, log.p = TRUE)`, `ppareto(318.7, 1.04e-317, 1, log.p = TRUE)`) | −Inf | −729.6448082452898, −728.127870954796 (mpmath: −729.64480824528978, −728.12787095479600) |",
+        "ja": "| 非正規化数の shape と同じ程度の裾の対数 (`pkumar(0.2015, 0.4224, 1.85e-317, log.p = TRUE)`、`ppareto(318.7, 1.04e-317, 1, log.p = TRUE)`) | −Inf | −729.6448082452898、−728.127870954796 (mpmath: −729.64480824528978、−728.12787095479600) |"
+      },
+      "functions": [
+        "pkumar",
+        "ppareto"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0144",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `dkumar(0.2015, 0.4224, 1.85e-317, log = TRUE)` | −728.528830589584 (off by 1.2e-10) | −728.5288305013036 (mpmath: −728.52883050130359) |",
+        "ja": "| `dkumar(0.2015, 0.4224, 1.85e-317, log = TRUE)` | −728.528830589584 (1.2e-10 ずれ) | −728.5288305013036 (mpmath: −728.52883050130359) |"
+      },
+      "functions": [
+        "dkumar"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0145",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `qkumar(-744.2443613428673, 1.1349, 0.1241, log.p = TRUE)` (a log p below the normal range) | 0 | 1.0076418889538287e-284 (mpmath: 1.0076418889538287057e-284) |",
+        "ja": "| `qkumar(-744.2443613428673, 1.1349, 0.1241, log.p = TRUE)` (log p が正規数の範囲より下) | 0 | 1.0076418889538287e-284 (mpmath: 1.0076418889538287057e-284) |"
+      },
+      "functions": [
+        "qkumar"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0146",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `ptriang(3.0662e-190, 0, 1.2412e133, 5.581e132, log.p = TRUE)` (a subnormal ratio of lengths) | −Inf | −1484.8619589788332 (mpmath: −1484.8619589788330) |",
+        "ja": "| `ptriang(3.0662e-190, 0, 1.2412e133, 5.581e132, log.p = TRUE)` (長さの比が非正規化数) | −Inf | −1484.8619589788332 (mpmath: −1484.8619589788330) |"
+      },
+      "functions": [
+        "ptriang"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0147",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Quantiles in the far tails (`qlaplace`, `qkumar`, `qtriang`, ...) | 1 − p rounds: `qlaplace(1e-300, lower.tail = FALSE)` is Inf | correctly rounded (maps back to p) |",
+        "ja": "| 遠い裾の分位点 (`qlaplace`・`qkumar`・`qtriang` など) | 1 − p が丸まる: `qlaplace(1e-300, lower.tail = FALSE)` が Inf | 正しく丸めた値 (p に戻る) |"
+      },
+      "functions": [
+        "qkumar",
+        "qlaplace",
+        "qtriang"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0148",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| Densities steep in a parameter (`dinvgamma` with alpha = 100, `dtriang` near the ends) | the rounding of beta / x or b − x is magnified (to 9e-14) | the division in double-double |",
+        "ja": "| 母数に対して急な密度 (alpha = 100 の `dinvgamma`、端に近い `dtriang`) | beta / x や b − x の丸めが拡大される (9e-14 まで) | 割り算を double-double で |"
+      },
+      "functions": [
+        "dinvgamma",
+        "dtriang"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0149",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `distSummary` skewness and kurtosis of `weibull` and `kumar` | the raw-moment formulas cancel: 9 digits of the kurtosis lost for shape 20 | central moments integrated directly (3e-14) |",
+        "ja": "| `weibull` と `kumar` の `distSummary` の歪度・尖度 | 生のモーメントからの式が桁落ちする (shape 20 で尖度の 9 桁を失う) | 中心モーメントを直接積分 (3e-14) |"
+      },
+      "functions": [
+        "distSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0150",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `erfinv` of a small argument (pracma's definition through `qnorm((1 - |y|) / 2)`) | the relative accuracy of y is lost: `erfinv(1e-10)` off by 8e-8, `erfinv(1e-300)` is −0 | Newton steps on `erf` |",
+        "ja": "| 小さい引数の `erfinv` (pracma の定義 `qnorm((1 - |y|) / 2)` を通す形) | y の相対精度が失われる: `erfinv(1e-10)` が 8e-8 ずれ、`erfinv(1e-300)` が −0 | `erf` のニュートン法 |"
+      },
+      "functions": [
+        "erf",
+        "erfinv",
+        "qnorm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0151",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions outside base R"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "R にない分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "| `gammainc` (R's `pgamma(x, a) * gamma(a)`) | two roundings, and exp of a large log where the product overflows (1e-13 for a = 200) | the series for x < a with `pow` |",
+        "ja": "| `gammainc` (R の `pgamma(x, a) * gamma(a)`) | 丸めが 2 回入り、積がオーバーフローすると大きな対数の exp になる (a = 200 で 1e-13) | x < a では `pow` を使った級数 |"
+      },
+      "functions": [
+        "gammainc",
+        "pgamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

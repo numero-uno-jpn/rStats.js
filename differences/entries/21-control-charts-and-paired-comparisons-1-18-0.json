@@ -1,0 +1,486 @@
+{
+  "section": {
+    "en": "Control charts and paired comparisons (1.18.0)",
+    "ja": "管理図と一対比較 (1.18.0)"
+  },
+  "entries": [
+    {
+      "id": "D0775",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- Values only: no plots, and no `qcc.options` (d2 and d3 are qcc's tables; the run length is `runLength`). Matrices are\n  arrays of rows with `null` or `NaN` for missing values; the limits are `{ lcl, ucl }` with one entry, or one per group.",
+        "ja": "- 値だけを返し、図は描きません。`qcc.options` はありません (d2・d3 は qcc の表、連の長さは `runLength`)。行列は行の配列で、\n  欠測は `null` か `NaN`。管理限界は `{ lcl, ucl }` で、要素が 1 つか、群ごとに 1 つです。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0776",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- NA statistics are left out of `beyondLimits` and `violatingRuns` (qcc puts NA into both lists).",
+        "ja": "- NA の統計量は `beyondLimits` と `violatingRuns` に入れません (qcc は両方に NA を入れます)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0777",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- As qcc (kept on purpose): groups larger than 25 switch the xbar chart's default to RMSDF without a message, and give\n  NA limits for the R chart (d2 and d3 stop there); the p chart has one pair of limits per group also with equal\n  sizes; `processCapability` uses the one-sided quantile qnorm(conf) for the limits of Cp_l and Cp_u, gives NaN Cp,\n  Cp_k and Cpm with one specification limit missing, and reports expected fractions below 1e-4 as 0.",
+        "ja": "- qcc と同じにしたこと (意図的): 群の大きさが 25 を超えると xbar 管理図の既定は知らせなく RMSDF に変わり、R 管理図の限界は\n  NA (d2・d3 の表がそこで終わる)。p 管理図は群の大きさが揃っていても群ごとの管理限界。`processCapability` は Cp_l と Cp_u の\n  区間に片側の分位点 qnorm(conf) を使い、規格の片方が欠けると Cp・Cp_k・Cpm は NaN、1e-4 未満の期待割合は 0 と報告します。"
+      },
+      "functions": [
+        "processCapability"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0778",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- qcc fails for probability limits of a p chart with equal sizes (\"dims [product 2] do not match ...\"); rStats.js gives\n  them. `qccOverdispersionTest` returns the full p-value (qcc rounds it to 5 significant digits).",
+        "ja": "- qcc は群の大きさが揃った p 管理図の確率限界で失敗します (\"dims [product 2] do not match ...\")。rStats.js は求めます。\n  `qccOverdispersionTest` は p 値をそのまま返します (qcc は有効 5 桁に丸めます)。"
+      },
+      "functions": [
+        "qccOverdispersionTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0779",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- The R chart's probability limits and OC curves use `qtukey` / `ptukey` with df = Inf, which are more accurate than\n  R's (R's differ by up to about 2.5e-7 there).",
+        "ja": "- R 管理図の確率限界と OC 曲線は自由度 Inf の `qtukey` / `ptukey` を使い、R のものより正確です (R はそこで最大 2.5e-7 ほど\n  ずれます)。"
+      },
+      "functions": [
+        "ptukey",
+        "qtukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0780",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- `mqcc` with a singular covariance matrix is an error (\"the covariance matrix is singular\").",
+        "ja": "- `mqcc` は共分散行列が特異ならエラー (\"the covariance matrix is singular\") です。"
+      },
+      "functions": [
+        "mqcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0781",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- Far from 1 in size (about 1e+-150 and beyond) rStats.js stays exact where R does not: `mqcc` scales each variable by\n  a power of 2 (R's statistics are NaN at 1e300 and its `solve` reports a singular system at 1e-300 or with variables\n  1e400 apart), `qccOverdispersionTest` scales the counts (R gives Inf at 1e200 and 0 at 1e-200), and `ewma`'s limits\n  stay exact at 1e-300 (R's are 33% off).",
+        "ja": "- 大きさが 1 から遠いデータ (1e±150 程度より先) でも、rStats.js は R が崩れる所で正確です。`mqcc` は変数ごとに 2 のべき乗で\n  割ります (R は 1e300 で統計量が NaN、1e-300 や 1e400 離れた変数では `solve` が特異と報告します)。`qccOverdispersionTest` は\n  計数を割ります (R は 1e200 で Inf、1e-200 で 0)。`ewma` の管理限界は 1e-300 でも正確です (R は 33% ずれます)。"
+      },
+      "functions": [
+        "ewma",
+        "mqcc",
+        "qccOverdispersionTest",
+        "solve"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0782",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- `ocCurves` refuses a c or u chart whose grid would exceed 1e6 points (R tries to allocate it: 1e9 points for a center\n  of 1e9).",
+        "ja": "- `ocCurves` は、格子が 1e6 点を超える c・u 管理図を断ります (R は確保しようとします。中心線が 1e9 なら 1e9 点)。"
+      },
+      "functions": [
+        "ocCurves"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0783",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- `medianChart` is not in R: the median chart of ReactiveStat with the JIS factors; unequal group sizes are an error.",
+        "ja": "- `medianChart` は R にはありません。ReactiveStat のメディアン管理図で、JIS の係数を使います。群の大きさが揃わなければエラーです。"
+      },
+      "functions": [
+        "medianChart"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0784",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`btm`, `btAbilities`, `qvcalc`"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`btm`・`btAbilities`・`qvcalc`"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- `btm(contests, options)` takes column names (`outcome`, `player1`, `player2`), a formula without a response\n  (`\"~ ..\"`, `\"~ .. + home\"`, `\"~ x[..] + (1 | ..)\"`), player covariates in `predictors` (one row per level) and\n  contest-level variables in `contestCovariates` (a pair of columns); `br = TRUE` (Firth) is not offered.",
+        "ja": "- `btm(contests, options)` は列名 (`outcome`・`player1`・`player2`)、応答のない式 (`\"~ ..\"`・`\"~ .. + home\"`・\n  `\"~ x[..] + (1 | ..)\"`)、`predictors` の対象の共変量 (水準ごとに 1 行)、`contestCovariates` の対戦の変数 (列の組) を\n  受け取ります。`br = TRUE` (Firth) はありません。"
+      },
+      "functions": [
+        "btm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0785",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`btm`, `btAbilities`, `qvcalc`"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`btm`・`btAbilities`・`qvcalc`"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- PQL is solved to the fixed point where sigma maximizes the REML likelihood of the working model; BTm stops at its\n  tolerance (1e-6 by default, about 1e-7 from the fixed point in sigma). Deviance and AIC are NaN with random effects,\n  as BTm's NA.",
+        "ja": "- PQL は、作業用モデルの REML 尤度を σ が最大にする固定点まで解きます。BTm は許容誤差 (既定 1e-6、σ で固定点から 1e-7 ほど)\n  で止まります。変量効果があるときの逸脱度と AIC は NaN です (BTm の NA)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0786",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`btm`, `btAbilities`, `qvcalc`"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`btm`・`btAbilities`・`qvcalc`"
+        ]
+      },
+      "version": "1.18.0",
+      "text": {
+        "en": "- `qvcalc` minimizes the least squares of the log variances to convergence; R's optimizer stops about 1e-8 short.",
+        "ja": "- `qvcalc` は分散の対数の最小二乗を収束まで解きます。R の最適化は 1e-8 ほど手前で止まります。"
+      },
+      "functions": [
+        "qvcalc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

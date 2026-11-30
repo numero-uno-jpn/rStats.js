@@ -1,0 +1,1514 @@
+{
+  "section": {
+    "en": "Behaviour matched to R",
+    "ja": "R に合わせた動作"
+  },
+  "entries": [
+    {
+      "id": "D0575",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Distributions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Slack in discrete quantile searches: relative 8ε for linear p and 2ε for log p.",
+        "ja": "- 離散分布の分位点探索の許容幅: 線形の p では相対 8ε、log p では 2ε。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0576",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Distributions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Beta point masses are checked in the order q ≥ 1, then parameters 0 or ∞, then q ≤ 0.",
+        "ja": "- ベータ分布の点質量は、q ≥ 1、次にパラメータが 0 または ∞、次に q ≤ 0 の順で調べます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0577",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Distributions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Hypergeometric and rank distributions round parameters half to even. `dhyper` returns NaN for\n  non-integer m, n, k; `phyper` and `qhyper` round them. Signrank/wilcox n and m are rounded and\n  give NaN if ≤ 0. (How q is taken to a count differs from R; see the deliberate differences.)",
+        "ja": "- 超幾何分布と順位の分布は、パラメータを偶数丸め (half to even) します。`dhyper` は整数でない m, n, k\n  に NaN を返し、`phyper` と `qhyper` はそれらを丸めます。signrank/wilcox の n と m は丸められ、\n  ≤ 0 なら NaN になります。(q を整数に直す方法は R と違います。意図的な違いを参照)"
+      },
+      "functions": [
+        "dhyper",
+        "phyper",
+        "qhyper"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0578",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Distributions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Non-central beta `pbeta` returns 0 or 1 for x ≤ 0 or x ≥ 1 even with invalid parameters.\n  Non-central chi-squared and beta with ncp = Inf give NaN (`qchisq` returns values only at the\n  end points). `pf(·, Inf, df2, ncp)` is NaN; `df(·, Inf, df2, ncp)` ignores ncp.",
+        "ja": "- 非心ベータの `pbeta` は、パラメータが不正でも x ≤ 0 または x ≥ 1 なら 0 または 1 を返します。\n  ncp = Inf の非心カイ二乗分布と非心ベータ分布は NaN を返します (`qchisq` は端点でのみ値を返します)。\n  `pf(·, Inf, df2, ncp)` は NaN です。`df(·, Inf, df2, ncp)` は ncp を無視します。"
+      },
+      "functions": [
+        "df",
+        "pbeta",
+        "pf",
+        "qchisq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0579",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Distributions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- The gamma distributions (and so `dgamma`, `pgamma`, `qgamma`) with a rate below about 5.6e-309 (subnormal):\n  scale = 1 / rate overflows to Inf, and the distribution is treated as lying at +Inf: `pgamma` and `dgamma`\n  are 0 at every finite x and `qgamma` is Inf, as in R (some quantiles of the exact distribution would be finite,\n  for example about 0.3 for `qgamma(3.3e-160, 0.5, rate = 4.19e-319)`). Only `pgamma(Inf, ...)` differs (1, not\n  NaN; see the table of deliberate differences).",
+        "ja": "- rate が約 5.6e-309 未満 (非正規化数) のガンマ分布 (`dgamma`、`pgamma`、`qgamma`) では、scale = 1 / rate が\n  Inf に溢れ、分布全体が +Inf にあるものとして扱います。有限の x では `pgamma` も `dgamma` も 0、`qgamma` は Inf\n  で、R と同じです (正確な分布では有限になる分位点もあります。たとえば `qgamma(3.3e-160, 0.5, rate = 4.19e-319)`\n  は約 0.3)。`pgamma(Inf, ...)` だけは違います (NaN ではなく 1。意図的な違いの表を参照)。"
+      },
+      "functions": [
+        "dgamma",
+        "pgamma",
+        "qgamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0580",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Distributions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `ptukey` returns NaN for nmeans < 2, df < 2 or nranges < 1; non-integer nmeans and nranges are\n  accepted.",
+        "ja": "- `ptukey` は nmeans < 2、df < 2、nranges < 1 で NaN を返します。整数でない nmeans と nranges は\n  受け付けます。"
+      },
+      "functions": [
+        "ptukey"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0581",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Distributions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "分布"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- The order in which arguments are checked (for example, `qcauchy` with scale = 0 returns\n  location before looking at p) follows R.",
+        "ja": "- 引数を調べる順序 (たとえば scale = 0 の `qcauchy` は p を見る前に location を返す) は R に従います。"
+      },
+      "functions": [
+        "qcauchy"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0582",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Missing values:** tests remove only NaN and keep Inf (`wilcoxTest`, `corTest`). Paired tests\n  remove pairs. `cor` with the default `use: \"everything\"` returns NaN when the data contain NaN,\n  as in R.",
+        "ja": "- **欠損値:** 検定が除くのは NaN だけで、Inf は残します (`wilcoxTest`、`corTest`)。対応のある検定では\n  ペアごと除きます。既定の `use: \"everything\"` の `cor` は、R と同じく、データに NaN があると NaN を\n  返します。"
+      },
+      "functions": [
+        "cor",
+        "corTest",
+        "wilcoxTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0583",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Confidence level checks:** `tTest` accepts exactly 0 and 1 (1 gives ±Inf);\n  `wilcoxTest` (only when `confInt` is true) and `fisherTest` (always) require an open interval;\n  `corTest` checks it only for Pearson.",
+        "ja": "- **信頼水準のチェック:** `tTest` はちょうど 0 と 1 を受け付けます (1 なら ±Inf)。\n  `wilcoxTest` (`confInt` が true のときだけ) と `fisherTest` (常に) は開区間を要求します。\n  `corTest` は Pearson のときだけチェックします。"
+      },
+      "functions": [
+        "corTest",
+        "fisherTest",
+        "tTest",
+        "wilcoxTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0584",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`tTest`:** data are \"essentially constant\" (an error) when the standard error is below 10ε\n  times the absolute mean. The equal-variance method name starts with a space\n  (`\" Two Sample t-test\"`), as in R.",
+        "ja": "- **`tTest`:** 標準誤差が平均の絶対値の 10ε 倍より小さいとき、データは「本質的に定数」とみなされ\n  エラーになります。等分散の手法名は R と同じく空白で始まります (`\" Two Sample t-test\"`)。"
+      },
+      "functions": [
+        "tTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0585",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`chisqTest`:** Yates' correction subtracts min(0.5, min |O − E|) from all cells (SciPy\n  corrects per cell); if that amount is 0, the method name does not mention Yates. Matrices of\n  2 × 2 or larger reject negative, NaN and Inf entries; vectors and 1-row or 1-column matrices\n  reject negative and NaN entries, Inf gives a NaN statistic, and 1-row or 1-column matrices are\n  treated as goodness-of-fit tests. `p` must sum to 1 within sqrt(ε) and is used without\n  renormalising. No `alternative` is returned.",
+        "ja": "- **`chisqTest`:** Yates の補正は min(0.5, min |O − E|) をすべてのセルから引きます (SciPy はセル\n  ごとに補正します)。その量が 0 なら、手法名に Yates は付きません。2 × 2 以上の行列は負の値、NaN、\n  Inf を拒否します。ベクトルと 1 行または 1 列の行列は負の値と NaN を拒否し、Inf では統計量が NaN に\n  なります。1 行または 1 列の行列は適合度検定として扱います。`p` の和は sqrt(ε) 以内で 1 でなければ\n  ならず、正規化し直さずにそのまま使います。`alternative` は返しません。"
+      },
+      "functions": [
+        "chisqTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0586",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`fisherTest`:** the odds-ratio estimate and interval reproduce R's `uniroot` behaviour,\n  including its error: the value at ψ = 1 decides whether to search ψ ∈ [0, 1] or 1/ψ ∈ [ε, 1]\n  with Brent's method (tolerance ε^0.25), so results can be up to 0.7% from the true root (the\n  upper limit for the tea-tasting table is 621.93 in both R and rStats.js; the true root is\n  626.24). The two-sided p-value sums tables with probability up to 1 + 1e-7 times the observed\n  one. Non-integer counts are rounded half to even. A 2 × 2 table with a zero margin gives p = 1,\n  estimate 0, interval [0, Inf]. For r × c tables `alternative` is not checked and is returned as\n  given. No `statistic` is returned.",
+        "ja": "- **`fisherTest`:** オッズ比の推定値と区間は、R の `uniroot` の動作をその誤差も含めて再現します。\n  ψ = 1 での値によって、ψ ∈ [0, 1] と 1/ψ ∈ [ε, 1] のどちらを Brent 法 (許容誤差 ε^0.25) で探索するか\n  が決まるため、結果は真の根から最大 0.7% ずれます (紅茶の味見の表の上限は R でも rStats.js でも\n  621.93 で、真の根は 626.24 です)。両側 p 値は、観測された表の確率の 1 + 1e-7 倍以下の確率をもつ表を\n  合計します。整数でない度数は偶数丸めします。周辺度数に 0 がある 2 × 2 表では p = 1、推定値 0、\n  区間 [0, Inf] になります。r × c 表では `alternative` をチェックせず、与えられたまま返します。\n  `statistic` は返しません。"
+      },
+      "functions": [
+        "fisherTest",
+        "uniroot"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0587",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`wilcoxTest`:** as R 4.6, by default (`exact` unset) the exact method is used for n < 50 (zeros\n  counted; both samples < 50 for two samples). With ties or zeros the exact test is the conditional\n  test given the mid-ranks; the exact signed rank test ranks the zeros with the data and leaves them\n  out of the scores (Pratt), while the normal approximation drops them first. Exact intervals report\n  the achieved confidence level. Normal-approximation intervals and estimates use the same search\n  range and objective as R and match to the last digit. `correct` 1 to 3 adds Edgeworth terms to the\n  normal p-value (without ties and zeros).",
+        "ja": "- **`wilcoxTest`:** R 4.6 と同じく、既定 (`exact` 未指定) では n < 50 (ゼロも数える。2 標本では両方が\n  < 50) で正確法を使います。同順位やゼロがあるときの正確検定は、中央順位を与えたときの条件付き検定です。\n  正確な符号付き順位検定はゼロもデータと一緒に順位を付け、スコアからは除きます (Pratt)。正規近似ではゼロを\n  先に除きます。正確な区間は達成された信頼水準を報告します。正規近似の区間と推定値は R と同じ探索範囲と\n  目的関数を使い、最後の桁まで一致します。`correct` の 1 から 3 は正規近似の p 値に Edgeworth 項を加えます\n  (同順位とゼロがない場合)。"
+      },
+      "functions": [
+        "wilcoxTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0588",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`corTest`:** Spearman's exact test (Best and Roberts 1975, AS 89) is used for n ≤ 1290\n  without ties (R's help says n < 1290, but 1290 is exact too): full enumeration for n ≤ 9,\n  Edgeworth series above. The p-value uses round(S). Spearman's `continuity` applies only to the\n  t approximation and always moves rho towards larger values, (rho + d)/(1 + d) with\n  d = 6/(n³ − n), regardless of sign or alternative; this looks like an R bug but is matched.\n  Kendall's exact test is the default for n < 50 without ties, and `exact: true` forces it for\n  n ≥ 50; `continuity` replaces S with sign(S)(|S| − 1). Pearson needs at least 3 pairs, Kendall\n  and Spearman at least 2; intervals need at least 4. Constant data give NaN statistic, p-value\n  and estimate.",
+        "ja": "- **`corTest`:** Spearman の正確検定 (Best and Roberts 1975, AS 89) は、同順位のない n ≤ 1290 で\n  使います (R のヘルプには n < 1290 とありますが、1290 も正確です)。n ≤ 9 では全列挙、それより上では\n  Edgeworth 級数です。p 値は round(S) を使います。Spearman の `continuity` は t 近似にだけ効き、\n  符号や alternative にかかわらず常に rho を大きくする方向、(rho + d)/(1 + d) (d = 6/(n³ − n)) に\n  動かします。R のバグに見えますが、合わせています。Kendall の正確検定は同順位のない n < 50 で既定と\n  なり、`exact: true` で n ≥ 50 でも強制できます。`continuity` は S を sign(S)(|S| − 1) に置き換え\n  ます。Pearson は 3 ペア以上、Kendall と Spearman は 2 ペア以上が必要で、区間には 4 ペア以上が必要\n  です。定数のデータでは統計量、p 値、推定値が NaN になります。"
+      },
+      "functions": [
+        "corTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0589",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`ansariTest` interval (`confInt: true`):** computed as R 4.6 does, with the locations taken as\n  0. Exact: the candidate ratios are the x_i / y_j ≥ 0, the statistic of x / s against y is\n  evaluated between consecutive candidates (and at 2.01 times the largest), the limits are the\n  candidates where it crosses R's `qansari` quantiles (whose cumulative sums have no slack, so a\n  probability that is exactly 1/2 can be missed by rounding, as in R), and limits that cannot be\n  formed are NaN (R's NA). Normal approximation: the standardised statistic (with ties, R 4.6's mean\n  and variance of the observed scores; R 4.5 took the no-ties mean) crosses the normal quantiles; the roots are\n  found with `uniroot` (tolerance 1e-4) between the smallest and largest ratio of the positive values\n  and of the non-positive x to the negative y; 0 / 0 at s = 0 is ranked last, as R's `rank` puts NA\n  last.",
+        "ja": "- **`ansariTest` の区間 (`confInt: true`):** R 4.6 と同じく位置を 0 として計算します。正確な方法:\n  候補の比は x_i / y_j ≥ 0 で、x / s と y の統計量を隣り合う候補の間 (と最大の候補の 2.01 倍) で\n  評価し、R の `qansari` の分位点を横切る候補を限界とします (`qansari` の累積和には余裕がないので、\n  ちょうど 1/2 の確率が丸めで見逃されることがあり、R と同じです)。限界を作れないときは NaN (R の NA)\n  です。正規近似: 標準化した統計量 (タイがあるときは R 4.6 と同じく、観測したスコアの平均と分散。R 4.5 は\n  タイがないときの平均を使っていました) が正規分位点を横切る点を、正の値どうしの比と、0 以下の x と負の y の比の最小から\n  最大の範囲で `uniroot` (許容誤差 1e-4) により求めます。s = 0 での 0 / 0 は、R の `rank` が NA を\n  最後に置くのと同じく最後の順位にします。"
+      },
+      "functions": [
+        "ansariTest",
+        "rank",
+        "uniroot"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0590",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Simulated p-values** (`chisqTest`, `fisherTest`): (1 + number of simulated statistics at least\n  (1 − 64ε) times the observed one) / (B + 1); for `fisherTest`, simulated tables whose\n  −Σ log(x_ij!) is at most the observed one / (1 + 64ε). The method gets R's suffix\n  `\" with simulated p-value\\n\\t (based on B replicates)\"` and the parameter is NaN (R's NA).\n  `chisqTest` uses the uncorrected statistic, does not simulate when a margin is 0 (the ordinary\n  test), and for goodness of fit draws B n categories at once and counts them n at a time (with a\n  non-integer total n, R's matrix of floor(n) rows, recycled, is reproduced). `fisherTest` drops\n  empty rows and columns first and ignores `simulatePValue` for 2 × 2 tables. In both functions `B` must be a positive\n  integer: R runs no simulation for `B = 0` and returns p = (1 + 0) / (0 + 1) = 1, a value computed from no data\n  (issues #488 and #489).",
+        "ja": "- **シミュレーションによる p 値** (`chisqTest`、`fisherTest`): (1 + 観測値の (1 − 64ε) 倍以上の\n  シミュレーション統計量の数) / (B + 1)。`fisherTest` では −Σ log(x_ij!) が観測値 / (1 + 64ε) 以下の\n  表を数えます。手法名には R と同じ `\" with simulated p-value\\n\\t (based on B replicates)\"` が付き、\n  パラメータは NaN (R の NA) です。`chisqTest` は補正しない統計量を使い、周辺和に 0 があるときは\n  シミュレーションせず通常の検定をします。適合度検定では B n 個のカテゴリをまとめて引き、n 個ずつ\n  数えます (総数 n が整数でないときの、R の floor(n) 行の行列とその再利用も再現します)。\n  `fisherTest` は先に空の行と列を除き、2 × 2 の表では `simulatePValue` を無視します。どちらの\n  関数でも `B` は 1 以上の整数です。R は `B = 0` でシミュレーションをせずに p = (1 + 0) / (0 + 1) = 1 を返しますが、\n  データを使っていない値です (Issue #488・#489)。"
+      },
+      "functions": [
+        "chisqTest",
+        "fisherTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0591",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`pAdjust`:** `n` defaults to the number of non-NaN values, and a smaller `n` is an error.\n  p-values outside [0, 1] are processed, with only the upper end capped at 1. Abbreviated method\n  names are case-sensitive.",
+        "ja": "- **`pAdjust`:** `n` の既定値は NaN でない値の個数で、それより小さい `n` はエラーです。[0, 1] の外の\n  p 値も処理し、上端だけを 1 で抑えます。省略した手法名は大文字と小文字を区別します。"
+      },
+      "functions": [
+        "pAdjust"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0592",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "一般化線形モデル"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Links:** a power link with lambda <= 0 is the log link (named `\"log\"`) and with lambda = 1 the\n  identity; other power links are named `\"mu^\"` with lambda rounded to 3 decimals. The inverse links\n  and their derivatives do not have R's eps (2^-52) clamps (logit beyond |eta| > 30, the log link,\n  probit and cauchit at the eps quantile, cloglog, power): they give the exact values, kept within\n  the doubles by the least double and, for probabilities, the largest double below 1 (see the\n  table: the logit, probit/cauchit/cloglog/power and log link rows).",
+        "ja": "- **リンク:** lambda <= 0 の power リンクは log リンク (名前は `\"log\"`)、lambda = 1 は identity です。\n  それ以外の power リンクの名前は `\"mu^\"` に lambda を小数 3 桁に丸めたものを続けたものです。逆リンク\n  とその導関数には R の eps (2^-52) のクリップ (|eta| > 30 の logit、log リンク、eps の分位点での\n  probit と cauchit、cloglog、power) がありません。厳密な値を返し、最小の double と、確率では 1 未満の\n  最大の double で double の範囲に収めます (表の logit、probit・cauchit・cloglog・power、log リンクの行)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0593",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "一般化線形モデル"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Iterations:** step halving after a non-finite deviance and after an invalid mean or linear\n  predictor sets the boundary flag, which reports the last iteration; \"no observations informative at\n  iteration k\" is a warning that ends the iterations without convergence. The working weights reported\n  (and used by the dispersion, the influence measures and the standard errors) are those of the last\n  least squares step, computed from the means before the last update; the QR tolerance is\n  min(1e-7, epsilon/1000), so with `epsilon: 1e-14` an exactly collinear column is no longer aliased.",
+        "ja": "- **反復:** 逸脱度が有限でないときと、平均や線形予測子が範囲外のときのステップの半減は、どちらも\n  boundary を設定し、boundary は最後の反復のものを表します。\"no observations informative at\n  iteration k\" は警告で、収束しないまま反復を終えます。返す作業重み (分散パラメータ、影響の尺度、\n  標準誤差に使うもの) は最後の最小二乗のステップのもので、最後の更新の前の平均から計算します。QR の\n  許容誤差は min(1e-7, epsilon/1000) なので、`epsilon: 1e-14` では完全に共線な列も aliased になりません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0594",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "一般化線形モデル"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **AIC:** the binomial AIC rounds m y half to even, as R's `round`. Rows of prior weight 0 are left out of the\n  likelihood in every family, where R's gaussian AIC is infinite (see the row \"`AIC` of a gaussian `glm` with rows of\n  weight 0\" under \"Where R is inaccurate and rStats.js is closer to the truth\").",
+        "ja": "- **AIC:** 二項分布の AIC は R の `round` と同じく m y を偶数への丸めで整数にします。事前重み 0 の行は、すべての\n  family で尤度に入れません (R の gaussian の AIC は無限大になる。「R が不正確で、rStats.js のほうが真値に近い場合」の「重み 0 の行がある gaussian `glm` の `AIC`」の行)。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0595",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "一般化線形モデル"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`glmAnova`:** the refits of the sequential table use the same `start` as the fit, which has the\n  wrong length for the smaller models (an error, as in R); the default test is `\"Chisq\"` when the\n  dispersion is known and `\"F\"` otherwise (R 4.4.0 and later).",
+        "ja": "- **`glmAnova`:** 逐次表の再当てはめは当てはめと同じ `start` を使うので、小さいモデルでは長さが合わず\n  エラーになります (R と同じです)。既定の検定は、分散パラメータが既知なら `\"Chisq\"`、そうでなければ\n  `\"F\"` です (R 4.4.0 以降)。"
+      },
+      "functions": [
+        "glmAnova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0596",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Linear algebra"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "線形代数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`qr` default pivoting:** columns are processed left to right; a column whose remaining norm\n  is below its original norm × tol (always, if the original norm is 0) is moved to the right end,\n  and moved columns are still transformed when their turn comes. rank = min(columns − moved,\n  rows).",
+        "ja": "- **`qr` の既定のピボット選択:** 列を左から右へ処理します。残りのノルムが元のノルム × tol より小さい\n  列 (元のノルムが 0 なら常に) は右端へ移し、移した列も順番が来れば変換します。\n  rank = min(列数 − 移した列数, 行数)。"
+      },
+      "functions": [
+        "qr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0597",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Linear algebra"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "線形代数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`qrFitted`, `qrResid`:** with k = 0 they return y unchanged; a 1-row matrix has residual 0.",
+        "ja": "- **`qrFitted`、`qrResid`:** k = 0 では y をそのまま返します。1 行の行列の残差は 0 です。"
+      },
+      "functions": [
+        "qrFitted",
+        "qrResid"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0598",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Linear algebra"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "線形代数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`qrX`:** `ncol` defaults to min(rows, columns); with pivoted columns, an `ncol` smaller than\n  the number of columns is an error. An `ncol` above max(rows, columns) is an error (R pads zero\n  columns, which are neither columns of x nor of an orthogonal completion); `ncol` 0 gives an empty matrix as in R.",
+        "ja": "- **`qrX`:** `ncol` の既定値は min(行数, 列数) です。ピボットで列が入れ替わっている場合、列数より\n  小さい `ncol` はエラーです。max(行数, 列数) を超える `ncol` もエラーです (R は 0 の列を足します。X の列でも直交補空間の\n  列でもありません)。`ncol` 0 は R と同じく空の行列です。"
+      },
+      "functions": [
+        "qrX"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0599",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Linear algebra"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "線形代数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`qrSolve`:** an error unless rank = min(rows, columns). For wide matrices the unused\n  coefficients are 0. `b` may be omitted only for square matrices.",
+        "ja": "- **`qrSolve`:** rank = min(行数, 列数) でなければエラーです。横長の行列では使わない係数は 0 です。\n  `b` を省略できるのは正方行列のときだけです。"
+      },
+      "functions": [
+        "qrSolve"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0600",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Linear algebra"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "線形代数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`qr(x, { lapack: true })`:** `qraux` (tau) has min(rows, columns) elements, one\n  per reflection, as in R; rank is always min(rows, columns); `qrFitted` and `qrResid` throw. Matrices\n  containing NaN or Inf are not rejected (R also returns meaningless values; the values need not\n  match R's). Where two columns tie for the pivot in exact arithmetic (e.g. `cbind(a, b, a + b, b)`),\n  rounding decides which comes first, in R as here: the reference LAPACK 3.12.1 is followed, and R's\n  choice depends on its BLAS and platform (R 4.6.2 on aarch64 and on x86_64 differ); the rank, |diag R|\n  and Q R P' = X do not depend on it.",
+        "ja": "- **`qr(x, { lapack: true })`:** `qraux` (tau) は R と同じく反射ごとに 1 つ、min(行数, 列数) 個です。rank は\n  常に min(行数, 列数) で、`qrFitted` と `qrResid` は例外を投げます。NaN や Inf を含む行列も拒否\n  しません (R も意味のない値を返します。値が R と一致する必要はありません)。厳密な計算では 2 つの列が\n  ピボットとして同点になる場合 (例: `cbind(a, b, a + b, b)`)、どちらが先になるかは R でもここでも丸めで\n  決まります。参照実装の LAPACK 3.12.1 に従い、R の選択は BLAS とプラットフォームによります (R 4.6.2 でも\n  aarch64 と x86_64 で異なります)。rank、|diag R|、Q R P' = X はこの選択によりません。"
+      },
+      "functions": [
+        "cbind",
+        "qr",
+        "qrFitted",
+        "qrResid"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0601",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Linear algebra"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "線形代数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`kappa`:** the default (`exact: false`) applies LINPACK's `dtrco` estimate to R from a QR\n  decomposition (after transposing wide matrices). With `norm: \"I\"` it uses the same triangle of\n  the transposed matrix, as R does. `triangular` has an effect only with `method: \"direct\"`, and\n  then also uses `dtrco`. As in R, these estimates through a triangular factor use the infinity norm only\n  for `norm: \"I\"` (not `\"i\"`) and the 1-norm for any other norm; R's warnings about the replaced norm are not\n  reported. Exact `kappa` of a singular matrix is Inf.",
+        "ja": "- **`kappa`:** 既定 (`exact: false`) では、QR 分解の R (横長の行列は転置した後) に LINPACK の\n  `dtrco` の推定を適用します。`norm: \"I\"` では、R と同じく転置行列の同じ三角部分を使います。\n  `triangular` は `method: \"direct\"` のときだけ効き、そのときも `dtrco` を使います。R と同じく、三角行列を\n  通すこれらの推定では、無限大ノルムを使うのは `norm: \"I\"` (`\"i\"` ではない) のときだけで、ほかのノルムは\n  すべて 1 ノルムになります。ノルムを置き換えたという R の警告は報告しません。特異行列の正確な\n  `kappa` は Inf です。"
+      },
+      "functions": [
+        "kappa"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0602",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Linear algebra"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "線形代数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`norm`:** `type` must be a single letter (\"One\" is an error). `type: \"2\"` returns NaN if the\n  matrix contains NaN and throws if it contains Inf.",
+        "ja": "- **`norm`:** `type` は 1 文字でなければなりません (\"One\" はエラー)。`type: \"2\"` は、行列が NaN を\n  含めば NaN を返し、Inf を含めば例外を投げます。"
+      },
+      "functions": [
+        "norm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0603",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Linear algebra"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "線形代数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`eigen`:** a matrix is treated as symmetric when sum|A − Aᵀ| / sum|A| ≤ 100ε (as\n  `isSymmetric`), and then only the lower triangle is used. General matrices return eigenvalues\n  in decreasing modulus, ties in their original order (the conjugate with positive imaginary part\n  first).",
+        "ja": "- **`eigen`:** sum|A − Aᵀ| / sum|A| ≤ 100ε のとき行列を対称とみなし (`isSymmetric` と同じ)、その場合は\n  下三角だけを使います。一般行列では固有値を絶対値の大きい順に返し、同じ値は元の順序を保ちます\n  (共役のうち虚部が正のものが先)。"
+      },
+      "functions": [
+        "eigen"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0604",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Special functions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **n near an integer in `choose` and `lchoose`:** R treats n within 1e-9 max(1, |n|) of an\n  integer as that integer, so `choose(1e-10, 2)` is 0 (mathematically -4.9999999995e-11) and\n  `choose(5 + 1e-9, 2)` is 10. For k < 30 `choose` keeps n in the product and rounds the result;\n  for k ≥ 30, and in `lchoose` for k ≥ 2, n itself is rounded, and for n < 0 the test is made on\n  k − 1 − n (so the tolerance is relative to it). `lchoose(n, 1)` is log|n| without rounding.",
+        "ja": "- **`choose` と `lchoose` で整数に近い n:** R は整数から 1e-9 max(1, |n|) 以内の n をその整数と\n  みなします。そのため `choose(1e-10, 2)` は 0 (数学的には -4.9999999995e-11)、\n  `choose(5 + 1e-9, 2)` は 10 です。k < 30 の `choose` は積には元の n を使い、結果を丸めます。\n  k ≥ 30 の `choose` と k ≥ 2 の `lchoose` は n そのものを丸め、n < 0 では k − 1 − n で判定します\n  (許容幅はそれに対する相対値)。`lchoose(n, 1)` は丸めずに log|n| を返します。"
+      },
+      "functions": [
+        "choose",
+        "lchoose"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0605",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Special functions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Infinite arguments:** `choose(±Inf, k)` is NaN for k ≥ 30 (±Inf below) and `lchoose(±Inf, k)`\n  is NaN for k ≥ 2; `choose(n, Inf)` is 0 and `lchoose(n, Inf)` is -Inf for finite n ≥ 0, NaN\n  otherwise. With `rCompatible: false`, `choose(±Inf, k)` is ±Inf for every k and\n  `choose(n, Inf)` is NaN.",
+        "ja": "- **無限大の引数:** `choose(±Inf, k)` は k ≥ 30 で NaN (それ未満は ±Inf)、`lchoose(±Inf, k)` は\n  k ≥ 2 で NaN です。`choose(n, Inf)` は有限の n ≥ 0 で 0、`lchoose(n, Inf)` は -Inf、それ以外は\n  NaN です。`rCompatible: false` では、`choose(±Inf, k)` はどの k でも ±Inf、`choose(n, Inf)` は\n  NaN です。"
+      },
+      "functions": [
+        "choose",
+        "lchoose"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0606",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Special functions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`trigamma(-Inf)` and `psigamma(-Inf, deriv)`:** R treats -Inf like the poles, giving Inf for\n  odd deriv and NaN for even (always NaN with `rCompatible: false`).",
+        "ja": "- **`trigamma(-Inf)` と `psigamma(-Inf, deriv)`:** R は -Inf を極と同じに扱い、deriv が奇数なら\n  Inf、偶数なら NaN を返します (`rCompatible: false` では常に NaN)。"
+      },
+      "functions": [
+        "psigamma",
+        "trigamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0607",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Special functions"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "特殊関数"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- k in `choose` and deriv in `psigamma` are rounded half to even (`psigamma(x, 2.5)` is\n  `psigamma(x, 2)`).",
+        "ja": "- `choose` の k と `psigamma` の deriv は偶数への丸めです (`psigamma(x, 2.5)` は `psigamma(x, 2)`)。"
+      },
+      "functions": [
+        "choose",
+        "psigamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0608",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Numerical methods"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "数値計算"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Functions are plain JS functions of a number** (`integrate`, `optimize`, `uniroot`) or of an\n  array (`grad`, `jacobian`, `hessian`); extra arguments (R's `...`) are passed through a closure.\n  `ode`'s `func(t, y, parms)` returns the derivatives as an array (deSolve's `list(dy)`) and the\n  result is an array of rows `[t, y1, y2, ...]`.",
+        "ja": "- **関数は数を受け取る普通の JS の関数** (`integrate`・`optimize`・`uniroot`)、または配列を受け取る\n  関数 (`grad`・`jacobian`・`hessian`) です。R の `...` にあたる追加の引数はクロージャで渡します。\n  `ode` の `func(t, y, parms)` は導関数を配列で返し (deSolve の `list(dy)`)、結果は行 `[t, y1, y2, ...]`\n  の配列です。"
+      },
+      "functions": [
+        "grad",
+        "hessian",
+        "integrate",
+        "jacobian",
+        "ode",
+        "optimize",
+        "uniroot"
+      ],
+      "rFunctions": [
+        "func",
+        "list"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0609",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Numerical methods"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "数値計算"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Results agree with R to the last bits where the functions do.** Where R and JS evaluate a\n  function differently in the last bit (R's `sum` accumulates in long double; `exp`, `log`, `sin`\n  and `cos` come from different libraries), the error estimate of `integrate` moves by up to a few\n  percent, a flat optimum by about 1e-14, and numerical derivatives by up to 1e-9 relative (a\n  difference quotient magnifies the function's rounding by |f| / h).",
+        "ja": "- **関数の値が R と同じなら、結果も末尾のビットまで R と一致します。** R と JS で関数の値が末尾の\n  ビットで違うとき (R の `sum` は long double で足す。`exp`・`log`・`sin`・`cos` は別のライブラリ)、\n  `integrate` の誤差の見積もりは数 % まで、平らな最適点は 1e-14 程度、数値微分は相対 1e-9 まで\n  動きます (差分商は関数の丸めを |f| / h 倍にする)。"
+      },
+      "functions": [
+        "integrate",
+        "sum"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0610",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Numerical methods"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "数値計算"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`uniroot`** returns `initIt` as NaN when the interval was not extended (R's NA) and does not\n  warn when `maxiter` is reached (`iter` is then `maxiter`, as in R).",
+        "ja": "- **`uniroot`** は区間を広げなかったとき `initIt` を NaN (R の NA) で返し、`maxiter` に達しても\n  警告しません (そのとき `iter` は R と同じく `maxiter`)。"
+      },
+      "functions": [
+        "uniroot"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0611",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Numerical methods"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "数値計算"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`optimize`** searches with NaN and +Inf values of the function as the largest double and -Inf as the most\n  negative, as R does, without R's warnings (\"NA/NaN replaced by maximum positive value\" and the like); `objective`\n  is the function's own value there (NaN or -Inf, as in R).",
+        "ja": "- **`optimize`** は、R と同じく、関数の値の NaN と +Inf を最大の double、-Inf を最小の double として探します。\n  R の警告 (\"NA/NaN replaced by maximum positive value\" など) は出しません。`objective` はその点の関数の値そのもの\n  です (R と同じく NaN や -Inf)。"
+      },
+      "functions": [
+        "optimize"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

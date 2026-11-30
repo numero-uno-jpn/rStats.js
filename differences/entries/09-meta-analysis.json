@@ -1,0 +1,198 @@
+{
+  "section": {
+    "en": "Meta-analysis",
+    "ja": "メタアナリシス"
+  },
+  "entries": [
+    {
+      "id": "D0666",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis"
+        ],
+        "ja": [
+          "メタアナリシス"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **EB and PM estimates of `tau2`:** rStats.js solves the documented estimating equation\n  `Q(tau2) = k - p` to near double precision. R's EB estimator uses Fisher scoring and stops when\n  the change in `tau2` is below `1e-5`; R's PM estimator uses `uniroot` with its default\n  absolute tolerance `eps^0.25`. On the Colditz fixture, the high-precision root is\n  `0.31806845220502395618`; R reports `0.31806851577130507` for EB and\n  `0.31809371186301522` for PM. These are stopping differences, not different estimators.",
+        "ja": "- **EB と PM の `tau2` の推定値:** rStats.js は、推定方程式 `Q(tau2) = k - p` を倍精度に近い精度まで解きます。R の EB\n  は Fisher スコアリングで `tau2` の変化が `1e-5` 未満になったところで止め、PM は `uniroot` の既定の絶対許容誤差\n  `eps^0.25` で止めます。Colditz の例では、高い精度で求めた根が `0.31806845220502395618` で、R は EB で\n  `0.31806851577130507`、PM で `0.31809371186301522` を返します。推定量の違いではなく、反復の止め方の違いです。"
+      },
+      "functions": [
+        "uniroot"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0667",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis"
+        ],
+        "ja": [
+          "メタアナリシス"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **EB/PM `se.tau2` (known difference):** rStats.js uses the first-order Q-profile delta-method\n  approximation\n  `sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)`, evaluated at the converged root.\n  The Colditz fixture gives `0.17691603426976156`. R's public-API fixture gives\n  `0.17366305545243807` (EB) and `0.17367414982800913` (PM), about 1.9% smaller.\n  The R help documents the `se.tau2` field but does not specify its EB/PM formula. Three\n  candidate approximations were checked on the Colditz fixture: the Q-profile delta method above\n  (`0.17691603426976156`), the ML Fisher-information approximation\n  `sqrt(2 / sum(w_i^2))` (`0.16065820987037540`), and the REML Fisher-information approximation\n  `sqrt(2 / (sum(w_i^2) - 2*sum(w_i^3)/sum(w_i) + (sum(w_i^2)/sum(w_i))^2))`\n  (`0.16857655354986841`). None reproduces R's values. The Sidik–Jonkman 2019 paper discusses\n  M-estimation variance estimators for EB/PM, but the available help and single fixture do not\n  identify which approximation produced metafor's result. This remains a labelled known\n  difference, not a convergence tolerance; the test checks the rStats.js formula strictly\n  rather than widening its tolerance to R.",
+        "ja": "- **EB と PM の `se.tau2` (既知の違い):** rStats.js は、収束した根で評価した Q-profile のデルタ法の一次近似\n  `sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)` を使います。Colditz の例で `0.17691603426976156` です。R は\n  EB で `0.17366305545243807`、PM で `0.17367414982800913` を返し、約 1.9% 小さい値です。R のヘルプには、EB と PM の\n  `se.tau2` の式が書かれていません。試した 3 つの近似 (上の Q-profile のデルタ法、ML の Fisher 情報\n  `sqrt(2 / sum(w_i^2))` で `0.16065820987037540`、REML の Fisher 情報で `0.16857655354986841`) は、どれも R の値に\n  一致しません。許容誤差を広げて R に合わせるのではなく、既知の違いとして記録し、テストは rStats.js の式を厳密に\n  確かめています。"
+      },
+      "functions": [],
+      "rFunctions": [
+        "sqrt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0668",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis"
+        ],
+        "ja": [
+          "メタアナリシス"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Q-profile and profile-likelihood interval endpoints:** rStats.js solves the defining\n  equations to near double precision. R's interval root search stops at the default\n  `uniroot` absolute tolerance `eps^0.25` (about `1.22e-4`), which can be material for a\n  small lower endpoint. For example, the high-precision PL lower endpoint for the BCG\n  meta-regression fixture is `0.005806634710718457`, while R reports\n  `0.005819022051320988`; the absolute difference is within that stopping tolerance.",
+        "ja": "- **Q-profile と profile likelihood の区間の端:** rStats.js は、区間を決める方程式を倍精度に近い精度まで解きます。\n  R の区間の根の探索は `uniroot` の既定の絶対許容誤差 `eps^0.25` (約 `1.22e-4`) で止まるため、小さい下限では差が\n  目立つことがあります。たとえば BCG のメタ回帰の例では、高い精度で求めた profile likelihood の下限が\n  `0.005806634710718457` で、R は `0.005819022051320988` を返します。差は R の止め方の許容誤差の範囲です。"
+      },
+      "functions": [
+        "uniroot"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0669",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis"
+        ],
+        "ja": [
+          "メタアナリシス"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`escalc` log ratios near 0 (`\"RR\"`, `\"OR\"`):** where the two groups' proportions differ by about 1e-12 or less,\n  R's log risk or odds ratio rounds to 0 (for example 0 where the exact log odds ratio is about -1e-12). rStats.js\n  keeps the difference of the cross products exactly (in double-double arithmetic, with a power-of-two scaling) and\n  returns the nonzero value.",
+        "ja": "- **0 に近い対数の比 (`escalc` の `\"RR\"`・`\"OR\"`):** 2 群の比率の差が 1e-12 程度以下のとき、R の対数リスク比・\n  対数オッズ比は 0 に丸められます (正確な対数オッズ比が約 -1e-12 の所で 0 など)。rStats.js は、交差積の差を\n  (2 の冪で尺度を揃えた double-double の演算で) 正確に保ち、0 でない値を返します。"
+      },
+      "functions": [
+        "escalc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0670",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis"
+        ],
+        "ja": [
+          "メタアナリシス"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`escalc` with `\"SMD\"` in large samples:** R's Hedges correction loses digits from the difference of the two\n  log-gamma values (relative errors of about 1e-9 at 1e6 per group and 4e-6 at 1e9); rStats.js uses the asymptotic\n  expansion of the gamma ratio for large degrees of freedom.",
+        "ja": "- **大きな標本での `escalc` の `\"SMD\"`:** R の Hedges の補正は、2 つの対数ガンマの値の差で桁を失います (1 群 1e6 で\n  相対誤差約 1e-9、1e9 で約 4e-6)。rStats.js は、自由度が大きいときガンマの比の漸近展開を使います。"
+      },
+      "functions": [
+        "escalc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,475 @@
+{
+  "section": {
+    "en": "Time-dependent ROC (1.19.0)",
+    "ja": "時間依存 ROC (1.19.0)"
+  },
+  "entries": [
+    {
+      "id": "D0787",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- The times are used as given: R adds the time 0 to a single time (with NA there).",
+        "ja": "- 時点は与えたとおりに使います。R は時点が 1 つのとき 0 を足します (そこは NA)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0788",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- The iid representation (and so the standard errors, `confint` and `compare`) handles tied times correctly: equal to\n  R's without ties; with tied times R mixes a by-time jump with a positional compensator and depends on the data order\n  within ties (the standard errors differ by about 1e-5 to 1e-3 in the examples). The form was checked by an\n  infinitesimal jackknife. Definition (ii)'s iid is centred on the reported AUC_2 (R's on N / (F (1 − F)), which\n  differs when events fall exactly at t). `seSpPPVNPV`'s Sp2 divides by the weighted mass of its controls (R's 1 − F,\n  the same unless events fall at t).",
+        "ja": "- iid 表現 (したがって標準誤差・`confint`・`compare`) は時刻の同点を正しく扱います。同点がなければ R と同じです。同点が\n  あると R は時刻ごとの跳びと位置ごとの補償子を混ぜ、同点の中のデータの順に依ります (例では標準誤差が 1e-5〜1e-3 ほど違い\n  ます)。この形は無限小のジャックナイフで確かめました。定義 (ii) の iid は報告する AUC_2 を中心にします (R は N / (F (1 − F))\n  が中心で、t ちょうどに事象があると違います)。`seSpPPVNPV` の Sp2 は対照の重みの合計で割ります (R は 1 − F。t に事象が\n  なければ同じです)。"
+      },
+      "functions": [
+        "confint",
+        "seSpPPVNPV"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0789",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- `confint`'s limits are not rounded (R rounds the percentages to 2 decimals). With the same `setSeed`, the band is R's\n  (one set of draws for both definitions of competing risks, as R).",
+        "ja": "- `confint` の限界は丸めません (R はパーセントを小数 2 桁に丸めます)。同じ `setSeed` なら同時信頼帯は R と同じです (競合\n  リスクの 2 つの定義で同じ乱数を使うのも R と同じです)。"
+      },
+      "functions": [
+        "confint",
+        "setSeed"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0790",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- `compare(adjusted = TRUE)`: the adjusted p-value P(max |Z| >= |z|) is computed deterministically as a sum of positive\n  terms (the first time whose |Z| reaches the bound), so small p-values keep their relative accuracy (down to 1e-88\n  and beyond): to rounding up to three times, to about 1e-6 relative from four on. R integrates 1 − P at random with\n  mvtnorm's default absolute tolerance 1e-3 (R's values were 3e-6 to 3e-5 off in the examples, and small p-values are\n  lost to the subtraction).",
+        "ja": "- `compare(adjusted = TRUE)`: 調整した p 値 P(max |Z| >= |z|) を、決まった方法で正の項の和 (|Z| が初めて限界に達する時点で\n  分ける) として計算するので、小さな p 値も相対精度を保ちます (1e-88 やそれ以下まで)。時点が 3 つまでは丸めの誤差まで、\n  4 つからは相対誤差 1e-6 ほどまでです。R は mvtnorm の既定の絶対許容誤差 1e-3 で 1 − P を乱数で積分します (例では R の値が\n  3e-6〜3e-5 ずれていました。小さな p 値は引き算で失われます)。"
+      },
+      "functions": [],
+      "rFunctions": [
+        "compare"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0791",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- Cox weights use the maximum of the partial likelihood with Efron ties (R's rms `cph` stops about 5e-7 short: weights\n  within about 1e-6), and the order of the times only (R's `cph` changes at times near 1e-300).",
+        "ja": "- Cox の重みは Efron の同点の扱いで部分尤度の最大値を使います (R の rms `cph` は 5e-7 ほど手前で止まり、重みは 1e-6 ほど\n  以内)。時刻は順序だけを使います (R の `cph` は 1e-300 付近の時刻で値が変わります)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0792",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- Aalen weights take tied censoring times together (R's timereg breaks ties with random noise, so R's weights depend on\n  the seed there); covariates dependent on the others are left out (R's fit then fails silently and uses weights 1).",
+        "ja": "- Aalen の重みは同じ時刻の打ち切りをまとめて扱います (R の timereg は同点を乱数で崩すので、そこでは R の重みが種に依ります)。\n  他の列に従属する共変量は外します (R の当てはめは黙って失敗し、重みを 1 にします)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0793",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- Where R fails, rStats.js computes: a time with a single survivor (R's competing-risks iid: \"incorrect number of\n  dimensions\"), n = 2, Cox weights with a constant or collinear covariate or without censoring.",
+        "ja": "- R が失敗するところも計算します: 生存者が 1 人だけの時点 (R の競合リスクの iid: \"incorrect number of dimensions\")、n = 2、\n  定数や共線の共変量または打ち切りのない Cox の重み。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0794",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- NA (NaN) subjects are dropped, as R. `compare` of a marker with itself gives NaN p-values (R stops).",
+        "ja": "- NA (NaN) の対象は R と同じく除きます。同じマーカーどうしの `compare` は p 値が NaN です (R は止まります)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0795",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- `timeROCAucCurve` gives the values that `plotAUCcurve` draws; `timeROCAucDiff` (not in R) the difference with its\n  pointwise interval (R's `plotAUCcurveDiff` also draws a band that returns nothing to check against). No plots.",
+        "ja": "- `timeROCAucCurve` は `plotAUCcurve` が描く値を、`timeROCAucDiff` (R にない関数) は差と点ごとの信頼区間を返します (R の\n  `plotAUCcurveDiff` は同時信頼帯も描きますが、確かめられる値を返しません)。描画はしません。"
+      },
+      "functions": [
+        "timeROCAucCurve",
+        "timeROCAucDiff"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0796",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`survivalROC`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`survivalROC`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- Only the Kaplan-Meier estimator (`method = \"KM\"`); R's default, the nearest-neighbour estimator, is not offered.",
+        "ja": "- Kaplan-Meier 推定量 (`method = \"KM\"`) だけです。R の既定の最近傍推定量はありません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0797",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`survivalROC`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`survivalROC`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- As R: given thresholds are sorted, and from two given thresholds on the last point is (0, 0); TP and FP are not\n  bounded by 1 and the AUC is the trapezoid in the order of the thresholds.",
+        "ja": "- R と同じく: 与えた閾値は並べ替え、閾値が 2 つ以上なら最後の点は (0, 0) です。TP と FP は 1 で抑えず、AUC は閾値の順の\n  台形則です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0798",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`survivalROC`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`survivalROC`"
+        ]
+      },
+      "version": "1.19.0",
+      "text": {
+        "en": "- A prediction time before the first time: S = 1 and TP is NaN (R reads the Kaplan-Meier at the first time instead).",
+        "ja": "- 予測時点が最初の時刻より前なら S = 1 で TP は NaN です (R は代わりに最初の時刻の Kaplan-Meier を読みます)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

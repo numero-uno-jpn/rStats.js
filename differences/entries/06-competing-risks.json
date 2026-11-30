@@ -1,0 +1,446 @@
+{
+  "section": {
+    "en": "Competing risks",
+    "ja": "競合リスク"
+  },
+  "entries": [
+    {
+      "id": "D0639",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks"
+        ],
+        "ja": [
+          "競合リスク"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Extreme adjusted RMST covariates:** `rmst2` scales covariate columns by exact powers of two around the existing `lm` / `glm` fits and transforms coefficients and covariance back to original units. This avoids intermediate cross-product overflow for finite scale-equivalent designs; extreme inputs can therefore remain finite where a direct binary64 design cross-product would overflow.",
+        "ja": "- **極端な尺度の調整 RMST 共変量:** `rmst2` は既存の `lm` / `glm` の当てはめの前後で、共変量列を 2 の冪でスケーリングし、係数と共分散を元の単位に戻します。有限で尺度等価な設計行列の中間クロス積がオーバーフローする場合でも、極端な入力で有限の結果を保ちます。"
+      },
+      "functions": [
+        "glm",
+        "lm",
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0640",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks"
+        ],
+        "ja": [
+          "競合リスク"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Large-offset Fine-Gray covariates:** `crr` forms the risk-set information from centered weighted products when the covariate offset is much larger than its spread, rather than subtracting two large raw moments. This preserves the small positive information that direct `E[Z²] - E[Z]²` can lose.",
+        "ja": "- **大きなオフセットを持つ Fine–Gray 共変量:** `crr` は、共変量のオフセットがそのばらつきより十分大きい場合、2 つの大きな生モーメントの差ではなく、中心化した重み付き積からリスク集合の情報行列を計算します。これにより `E[Z²] - E[Z]²` が失う小さな正の情報を保持します。"
+      },
+      "functions": [
+        "crr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0641",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks"
+        ],
+        "ja": [
+          "競合リスク"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Small or extreme predicted incidence:** `predictCrr` uses `-expm1(-H)` for cumulative incidence and combines `log(bfitj) + eta` before exponentiating when the direct baseline-times-risk product underflows or overflows. It can return a positive tiny incidence where `1 - exp(-H)` rounds to zero, or a finite incidence where `exp(eta)` alone overflows.",
+        "ja": "- **小さい予測発生率と極端な予測子:** `predictCrr` は累積発生率に `-expm1(-H)` を使い、基準ハザードと線形予測子の積が直接計算でアンダーフローまたはオーバーフローするときは、`log(bfitj) + eta` を先に計算します。`1 - exp(-H)` が 0 に丸める小さな正の発生率や、`exp(eta)` 単独ではオーバーフローする場合の有限な発生率を返せます。"
+      },
+      "functions": [
+        "predictCrr"
+      ],
+      "rFunctions": [
+        "exp",
+        "log"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0642",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `cuminc` rejects negative follow-up times. `cmprsk::cuminc` accepts them but returns curves that start at time zero and then move backwards; this violates the non-negative survival-time domain used by rStats.js.",
+        "ja": "- `cuminc` は負の追跡時間を拒否する。`cmprsk::cuminc` は負の時間を受け入れるが、曲線が時刻 0 から始まった後に時間軸を逆行する。これは rStats.js が採用する非負の生存時間の定義域に反する。"
+      },
+      "functions": [
+        "cuminc"
+      ],
+      "rFunctions": [
+        "cmprsk::cuminc"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0643",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Gray's p-value is evaluated as the upper chi-squared tail directly, rather than `1 - pchisq(stat, df)`; this avoids cancellation in the upper tail. A contrast covariance with reciprocal condition number below 1e-12 is treated as singular; it gives NaN for the statistic and p-value (the degrees of freedom are retained), rather than cmprsk's sentinel statistic -1 and p-value 1.",
+        "ja": "- Gray 検定の p 値は `1 - pchisq(stat, df)` ではなく、カイ二乗分布の上側確率を直接計算する。これにより上側確率の桁落ちを避ける。対比共分散行列の逆条件数が 1e-12 未満の場合は特異と扱い、自由度は保持したまま統計量と p 値を NaN とする（cmprsk の -1 と 1 という番兵値とは異なる）。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0644",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `crr` does not accept `cengroup` yet. The coefficient and likelihood calculation is determined, but the sandwich variance with separate censoring groups was not determined by the documented formula and experiments. The option is rejected instead of returning an unverified variance.",
+        "ja": "- `crr` は現時点で `cengroup` を受け付けない。群別打ち切り分布を使う係数・尤度は定義できるが、群別打ち切り分布を用いたサンドイッチ分散は、文書化された式と実験から特定できていない。未検証の分散を返さず、オプションを拒否する。"
+      },
+      "functions": [
+        "crr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0645",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `crr` accepts negative finite times, as cmprsk does. Unlike cmprsk, it is invariant to a change of time unit by very small powers of two; censoring weights use the verified `survfit` estimate and no absolute time tolerance is used.",
+        "ja": "- `crr` は cmprsk と同様に有限の負の時間を受け入れる。一方、cmprsk が失敗する極端に小さい時間尺度でも、時間単位を 2 の小さな冪倍しても結果が不変になる。打ち切り重みの Kaplan-Meier 推定には検証済みの `survfit` を使い、絶対時間許容差を使わない。"
+      },
+      "functions": [
+        "crr",
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0646",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- `crr` reports unrounded two-sided normal p-values. `summary.crr` rounds them for display; that rounding is not part of the numerical result.",
+        "ja": "- `crr` の両側正規 p 値は丸めずに返す。`summary.crr` の丸めは表示上の処理であり、数値結果には含めない。"
+      },
+      "functions": [
+        "crr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0647",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- With `variance: false`, `crr` returns `null` residuals and NaN matrices for `var`, `inf` and `invinf`; residuals are part of the variance calculation contract and are not returned in this mode.",
+        "ja": "- `variance: false` の場合、`crr` は残差を `null` とし、`var`、`inf`、`invinf` は NaN 行列を返す。このモードでは残差を返さない。"
+      },
+      "functions": [
+        "crr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0648",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- Coefficient names can be supplied with `names`; JavaScript cannot reproduce R's deparsed argument expressions. The default names are generated from the covariate columns.",
+        "ja": "- 係数名は `names` オプションで指定できる。JavaScript では R の引数式の deparse を再現できないためである。既定名は共変量列から生成する。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0649",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- The public API does not include `subset` or `na.action = \"fail\"`. Filter observations before calling; missing rows are omitted and their count is reported in `warnings` as `<k> cases omitted due to missing values`, following the selected rStats.js API even though R prints this text to standard output.",
+        "ja": "- 公開 API は `subset` と `na.action = \"fail\"` を提供しない。呼び出し前に行を抽出すること。欠損行は除外し、その数を `<k> cases omitted due to missing values` という `warnings` で返す。R はこの文を標準出力に表示するが、rStats.js では選択された API に従って warnings に格納する。"
+      },
+      "functions": [
+        "subset"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

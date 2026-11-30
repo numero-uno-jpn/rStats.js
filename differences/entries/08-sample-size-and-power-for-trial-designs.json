@@ -1,0 +1,313 @@
+{
+  "section": {
+    "en": "Sample size and power for trial designs",
+    "ja": "試験デザインの標本サイズと検出力"
+  },
+  "entries": [
+    {
+      "id": "D0658",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Equivalence power (`epiSsequb`, `epiSsequc`):** epiR's power can be negative (`epi.ssequc(0.3, 0.3, sigma = 0.25,\n  delta = 0.05, n = 40)` gives -0.666, and many small samples) and, for proportions, does not follow the formula of its means version.\n  rStats.js returns the probability that both one-sided tests reject, in the normal approximation, floored at 0. The\n  sample size keeps epiR's formula (with $z_{1-(1-power)/2}$, which matches R), so the two are not exact inverses.",
+        "ja": "- **同等性の検出力 (`epiSsequb`・`epiSsequc`):** epiR の検出力は負になることがあり (`epi.ssequc(0.3, 0.3, sigma = 0.25,\n  delta = 0.05, n = 40)` で -0.666 など、小さい標本の多く)、比率の版は平均の版の式にも従いません。rStats.js は、2 つの片側検定が\n  どちらも棄却する確率を正規近似で求め、0 未満にはしません。標本サイズは epiR の式 ($z_{1-(1-power)/2}$ を使うもの。\n  R と一致) のままなので、両者は厳密には逆算の関係になりません。"
+      },
+      "functions": [
+        "epiSsequb",
+        "epiSsequc"
+      ],
+      "rFunctions": [
+        "epi.ssequc"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0659",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Equality sample size for proportions with unequal allocation (`epiSsequb`, `type: \"equality\"`):** epiR leaves the\n  treatment group's size at the equal-allocation value and divides the control group's by `r`; rStats.js puts the\n  allocation ratio into the variance as in the other designs.",
+        "ja": "- **割付が不均等な場合の比率の equality の標本サイズ (`epiSsequb`、`type: \"equality\"`):** epiR は処置群の大きさを\n  均等割付の値のままにし、対照群を `r` で割ります。rStats.js は、ほかのデザインと同じく割付比を分散に入れます。"
+      },
+      "functions": [
+        "epiSsequb"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0660",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Equality power for means (`epiSsequc`, `type: \"equality\"`):** epiR stops with an internal error\n  (`object 'n.treat' not found`); rStats.js returns the two-sided power.",
+        "ja": "- **平均の equality の検出力 (`epiSsequc`、`type: \"equality\"`):** epiR は内部のエラー (`object 'n.treat' not found`)\n  で止まります。rStats.js は両側の検出力を返します。"
+      },
+      "functions": [
+        "epiSsequc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0661",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Superiority power for proportions with unequal allocation (`epiSssupb`):** epiR's value follows no formula found\n  from its outputs; rStats.js uses the normal formula with the two groups' binomial variances (the same as epiR's for\n  means, and as epiR's for proportions when `r = 1`).",
+        "ja": "- **割付が不均等な場合の比率の優越性の検出力 (`epiSssupb`):** epiR の値は、出力から見つけたどの式にも従いません。\n  rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR の平均の版、および `r = 1` の比率の版と同じ式)。"
+      },
+      "functions": [
+        "epiSssupb"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0662",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **epiR's internal errors at `power` 0 or 1** (`object 'rval' not found`) are a `RangeError` with a message of\n  rStats.js's.",
+        "ja": "- **`power` が 0 か 1 のときの epiR の内部のエラー** (`object 'rval' not found`) は、rStats.js では独自の文言の\n  `RangeError` です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0663",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`powerPaired2x2` with `errbound = 0`:** exact2x2's value is not the exact power (for `pb = 0.5`, `pc = 0.3`,\n  `npairs = 40` it is 0.2266969, 6.4e-7 below the exact 0.2266975378, which a rational computation confirms).\n  rStats.js computes it exactly. A positive `errbound` leaves out the tails of the number of discordant pairs, as in\n  exact2x2, and rStats.js's value is within `errbound` of R's.",
+        "ja": "- **`errbound = 0` の `powerPaired2x2`:** exact2x2 の値は正確な検出力ではありません (`pb = 0.5`、`pc = 0.3`、\n  `npairs = 40` で 0.2266969。有理数の計算で確かめた正確な値 0.2266975378 より 6.4e-7 小さい)。rStats.js は正確に\n  計算します。正の `errbound` では exact2x2 と同じく不一致の対の数の両端を省き、rStats.js の値は R の値と `errbound`\n  以内で一致します。"
+      },
+      "functions": [
+        "powerPaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0664",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`powerPaired2x2` with `sigLevel = 1`:** where the conditional tail probability is exactly 1/2, exact2x2's value\n  matches neither the inclusive nor the exclusive rejection rule; rStats.js rejects when the tail is at most\n  `sigLevel / 2` (0.9115873521 for the example above, where R gives 0.8826434).",
+        "ja": "- **`sigLevel = 1` の `powerPaired2x2`:** 条件付きの裾の確率がちょうど 1/2 になる所で、exact2x2 の値は、境界を含める\n  規則にも含めない規則にも一致しません。rStats.js は裾の確率が `sigLevel / 2` 以下のとき棄却します (上の例で\n  0.9115873521。R は 0.8826434)。"
+      },
+      "functions": [
+        "powerPaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0665",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **`powerPaired2x2` with rare discordant pairs:** for `pb = pc = 1e-10` and `npairs = 1000`, exact2x2 returns\n  2.39e-68; the exact power (a rational computation of the conditional binomial test) is 1.3681730464267324e-45,\n  which rStats.js returns.",
+        "ja": "- **不一致の対が非常にまれな場合の `powerPaired2x2`:** `pb = pc = 1e-10`、`npairs = 1000` で、exact2x2 は 2.39e-68 を\n  返します。正確な検出力 (条件付きの二項検定を有理数で計算したもの) は 1.3681730464267324e-45 で、rStats.js はこの\n  値を返します。"
+      },
+      "functions": [
+        "powerPaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

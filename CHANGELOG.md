@@ -7,6 +7,15 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Documentation
+
+- **A database of the differences from R** (`differences/`): every item of docs/differences-from-r.md (English and
+  Japanese) with an id, a class, the verdict on whether R is in error, the reports to R and the package authors and
+  their state, and its review; the documents, a status page and a searchable viewer (`docs/differences/index.html`) are
+  generated from it (`node scripts/differences.mjs`).
+
 ## 1.28.0 - 2026-11-30
 
 ### Added

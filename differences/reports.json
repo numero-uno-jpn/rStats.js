@@ -1,0 +1,434 @@
+[
+  {
+    "id": "R001",
+    "title": "Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models",
+    "package": "R (stats)",
+    "component": "predict.HoltWinters",
+    "channel": "r-bugzilla",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19369",
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": "2026-11-27",
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/tsmeta120-hw3.R"
+    ],
+    "entries": [
+      "D0799"
+    ],
+    "summary": "The multiplicative intervals read the seasonal factors at fixed positions instead of cyclically: the width jumps about threefold from h = 11 to 12 (co2), and h = 12, 24 are NA (AirPassengers).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "When fixed in R: the fixtures of predictHoltWinters' multiplicative intervals can compare with R again"
+    ],
+    "notes": "Reported by the user after an outside reading of the source (HANDOFF, session 40)."
+  },
+  {
+    "id": "R002",
+    "title": "Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls",
+    "package": "R (stats)",
+    "component": "stl (stlrwt)",
+    "channel": "r-bugzilla",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19370",
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": "2026-11-27",
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0800"
+    ],
+    "summary": "For about one in ten even lengths the robustness weights use a wrong order statistic instead of the median of |R| (6 h scale).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "When fixed in R: the stl fixtures with robust = TRUE on even lengths can compare with R again"
+    ],
+    "notes": "Reported by the user after an outside reading of the source."
+  },
+  {
+    "id": "R003",
+    "title": "mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics",
+    "package": "emmeans",
+    "component": "mvt adjustment of equivalence tests",
+    "channel": "github",
+    "url": "https://github.com/rvlenth/emmeans/issues/598",
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-29",
+      "drafted": null,
+      "sent": "2026-11-29",
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/emmeans124-report.R"
+    ],
+    "entries": [
+      "D0845"
+    ],
+    "summary": "The two one-sided statistics of an equivalence test have the correlation with the sign reversed; emmeans uses the correlation of the estimates.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "Check the issue for the maintainer's answer",
+      "When fixed: compare the mvt equivalence fixtures with R again"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "R004",
+    "title": "The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix",
+    "package": "coxme",
+    "component": "sparse trace (penalized df)",
+    "channel": "email",
+    "url": null,
+    "status": "unknown",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-29",
+      "drafted": "2026-11-29",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [
+      "experiments/survival126-coxme-report.md"
+    ],
+    "reproductions": [
+      "experiments/survival126-coxme-report.R",
+      "experiments/survival126-coxme-report2.R"
+    ],
+    "entries": [
+      "D0866"
+    ],
+    "summary": "R reports df 60.0852; the trace computed in R from R's own variance and penalty is 60.2998 (rStats.js's value).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "The draft was revised after an outside review; whether the user sent it is not recorded (to confirm)."
+  },
+  {
+    "id": "R005",
+    "title": "var(method = \"obuchowski\") omits the A-B covariance term (var(r) != cov(r, r))",
+    "package": "pROC",
+    "component": "var(method = \"obuchowski\"), power.roc.test",
+    "channel": "unknown",
+    "url": null,
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-30",
+      "drafted": "2026-11-30",
+      "sent": "2026-11-30",
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [
+      "experiments/tests128-proc-report.md"
+    ],
+    "reproductions": [
+      "experiments/tests128-roc2.R",
+      "experiments/tests128-roc3.R"
+    ],
+    "entries": [
+      "D0890"
+    ],
+    "summary": "The variance has two terms, f² V(A) + g² V(B), while cov keeps the cross terms; the delta method needs 2 f g Cov(A, B). rStats.js includes the term (Choice 16 of 1.28.0).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "Record the channel (GitHub issue or e-mail) and the answer",
+      "If pROC fixes it: rStats.js's varRoc then agrees with pROC's var"
+    ],
+    "notes": "Sent by the user (2026-11-30) after an outside reading of the source (experiments/tests128-log.md section 15)."
+  },
+  {
+    "id": "R006",
+    "title": "ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0)",
+    "package": "urca",
+    "component": "ur.pp (use.lag = 0, the lagged level)",
+    "channel": "email",
+    "url": null,
+    "status": "unknown",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0804"
+    ],
+    "summary": "Phillips and Perron's statistic uses the lagged level; urca's uses the current one.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found in 1.20.0 (session 40, outside source reading); the user was to report it to the maintainer: not recorded whether it was sent."
+  },
+  {
+    "id": "R007",
+    "title": "ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one)",
+    "package": "forecast",
+    "component": "ocsb.test lag selection",
+    "channel": "github",
+    "url": null,
+    "status": "unknown",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0804"
+    ],
+    "summary": "rStats.js compares 0..maxlag and uses the chosen lag (ocsbTest's lagMethod).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found in 1.20.0 (session 40, outside source reading); the user was to report it on GitHub: not recorded whether it was sent."
+  },
+  {
+    "id": "R008",
+    "title": "ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early",
+    "package": "forecast",
+    "component": "ets forecasts",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/tsmeta120-ets3.R"
+    ],
+    "entries": [
+      "D0801"
+    ],
+    "summary": "Forecasts use l + b where the model has l + phi b; the interval's seasonal term is (j+1) mod m (35 % wider for UKgas).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Whether to report is the user's decision (HANDOFF, 1.20.0)."
+  },
+  {
+    "id": "R009",
+    "title": "croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds",
+    "package": "forecast",
+    "component": "croston, easter, hw(initial = \"simple\"), thetaf",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0805"
+    ],
+    "summary": "Four small deviations from the methods found in 1.20.0.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Listed as candidates to report (HANDOFF, 1.20.0)."
+  },
+  {
+    "id": "R010",
+    "title": "ansari.test(conf.int = TRUE) with ties and an exact test: error \"object 'cint' not found\"",
+    "package": "R (stats)",
+    "component": "ansari.test",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-10-24",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0242"
+    ],
+    "summary": "With both samples under 50, ties and conf.int = TRUE the exact branch refers to an undefined variable.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found in 0.7.0; no report recorded."
+  },
+  {
+    "id": "R011",
+    "title": "The third derivative divides by h once instead of h^2",
+    "package": "R (stats)",
+    "component": "splinefunH / splinefun(method = \"monoH.FC\")",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "unknown",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-10-24",
+      "drafted": "2026-10-24",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0574"
+    ],
+    "summary": "splinefunH(c(0, 2), c(0, 0), c(1, 1))(1, deriv = 3) is 6 in R and 3 (correct) in rStats.js.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "A draft was written in 0.6.1 for the user to submit (memory: rstats-js-project); not recorded whether it was sent."
+  },
+  {
+    "id": "R012",
+    "title": "predict.polr ignores the offset of newdata",
+    "package": "MASS",
+    "component": "predict.polr",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-19",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/regression-polr-offset-predict.R"
+    ],
+    "entries": [],
+    "summary": "The fit uses the offset but predictions on newdata drop it, unlike lm and glm.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Judged a MASS bug (polr choices 13); the user was checking it in another repository; also undecided: cauchit, rlm's MM without nsamp, the exact S coefficient."
+  },
+  {
+    "id": "R013",
+    "title": "auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one",
+    "package": "forecast",
+    "component": "auto.arima stepwise search",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0803"
+    ],
+    "summary": "rStats.js continues from the best model's own neighbours.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R014",
+    "title": "meanf with missing values uses the length instead of the number of observed values",
+    "package": "forecast",
+    "component": "meanf",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0807"
+    ],
+    "summary": "The interval's n counts the missing values.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R015",
+    "title": "JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6",
+    "package": "DescTools",
+    "component": "JonckheereTerpstraTest",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-10-26",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0262",
+      "D0263"
+    ],
+    "summary": "The two-sided p-value can exceed 1; the exact p-value is negative (-1.727) for three groups on R 4.6.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  }
+]

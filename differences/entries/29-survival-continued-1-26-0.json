@@ -1,0 +1,375 @@
+{
+  "section": {
+    "en": "Survival, continued (1.26.0)",
+    "ja": "生存時間解析の続き (1.26.0)"
+  },
+  "entries": [
+    {
+      "id": "D0864",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **coxme's variances are found to the optimum.** R's optim (BFGS, reltol 1e−5) stops before the maximum of the\n  integrated partial likelihood (the variances move in the fourth digit, 3e−4 relative for eortc); rStats.js maximises\n  it to about 1e−8. At given variances (`vfixed`) the IPL, the penalized likelihood, the coefficients, ranef, vcov and\n  the df agree with R to its inner tolerance (R's Newton stops at a relative change of 1e−8 of the PPL: 1e−13 to 1e−7).",
+        "ja": "- **coxme の分散は最適解まで求めます。** R の optim (BFGS、reltol 1e−5) は積分部分尤度の最大の手前で止まります\n  (分散が 4 桁目で動き、eortc で相対 3e−4)。rStats.js は約 1e−8 まで最大化します。分散を与えたとき (`vfixed`) の\n  IPL・罰則付き尤度・係数・ranef・vcov・df は R の内側の許容の範囲で一致します (R の Newton は PPL の相対変化 1e−8 で\n  止まるため 1e−13〜1e−7)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0865",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **A variance at the boundary is 0**: the IPL is computed in u = Λ⁻¹b, defined at a variance of 0 (the model without\n  the term), where R's search stops at a small positive value (4e−4 on a data set whose maximum is at 0); a correlated\n  block can reach a correlation of ±1.",
+        "ja": "- **境界の分散は 0 です。** IPL を u = Λ⁻¹b で計算するので分散 0 (その項のないモデル) でも定義され、R の探索が小さな\n  正の値 (最大が 0 のデータで 4e−4) で止まるところを 0 にします。相関のあるブロックは相関 ±1 に達しえます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0866",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **coxme's sparse approximation is R's by default** (`sparse: [50, 0.02]`): in the first random term with at least 50\n  levels, the information's elements between two intercepts of levels with at most 2 % of the rows are taken as 0, so\n  that the IPL and the estimates are R's approximate ones (rats' 100 litters: the variance 1.3174 against 1.3530 exact);\n  `sparse: false` gives the exact Laplace approximation. One difference remains: the penalized df of a correlated\n  first term (intercept and slope) with sparse levels (R 60.0852, rStats.js 60.2998); the same trace computed in R from\n  R's own variance matrix and penalty is 60.2998 to all digits, so R's reported df does not follow from its own\n  variance here (it does for dense fits and sparse intercepts), and an outside review of coxme's source judges it a\n  bug of its sparse trace computation; rStats.js keeps the trace (R's penalized p-value, AIC and BIC differ with it).\n  The IPL, vcov and coefficients agree.",
+        "ja": "- **coxme の疎な近似は既定で R と同じです** (`sparse: [50, 0.02]`)。50 水準以上の最初のランダム項で、行の 2 % 以下の\n  水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は R の近似の値になります (rats の 100 腹: 分散\n  1.3174、厳密には 1.3530)。`sparse: false` で厳密な Laplace 近似です。1 つだけ違いが残ります: 疎な水準を持つ相関の\n  ある最初の項 (切片と傾き) の罰則付き df (R 60.0852、rStats.js 60.2998)。R の分散行列と罰則から R の中で同じトレースを\n  計算すると 60.2998 で全桁一致するので、この場合の R の df は R 自身の分散行列から出ていません (密な当てはめと疎な切片では\n  一致)。coxme のソースを外部で調べた結果も、疎な表現でのトレースの計算のバグと判断しています。rStats.js はトレースの値の\n  ままです (それに伴い R の罰則付きの p 値・AIC・BIC も違います)。IPL・vcov・係数は一致します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "the trace computed in R from R's own matrices (60.2998) and an outside review of coxme's source"
+      },
+      "reports": [
+        "R004"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0867",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **anova of one coxme fit with several fixed terms** refits the models with the terms added in turn (R fails with\n  \"need an object with call component\"). predict has no new data, as R.",
+        "ja": "- **固定項が複数ある 1 つの coxme の anova** は、項を順に足したモデルを当てはめ直します (R は \"need an object with\n  call component\" で失敗)。predict に新しいデータはありません (R と同じ)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0868",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **coxme errors**: no events (\"there are no events\"), a grouping with one level (its variance is not identified), and\n  a penalized information that is numerically singular (case weights so large, 1e200, that the penalty is lost to\n  rounding) are errors; a monotone likelihood (complete separation) gives the warning that a coefficient may be\n  infinite. Not implemented: `varlist`/coxmeMlist (kinship matrices), refine.n, the t frailty.",
+        "ja": "- **coxme のエラー**: 事象がない (\"there are no events\")、水準が 1 つのグループ (分散が識別できない)、罰則付き情報\n  行列が数値的に特異 (罰則が丸めに埋もれるほど大きな重み 1e200) はエラーです。単調な尤度 (完全分離) では係数が無限大\n  かもしれないという警告を出します。実装していないもの: `varlist`/coxmeMlist (血縁行列)、refine.n、t 分布の frailty。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0869",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **Frailty terms**: R's `theta` of the df and aic methods is the next proposal of its outer loop, its fit's values\n  belonging to the last θ of its history; rStats.js reports the θ of its fit, solved exactly (df = 10 gives df 10, R\n  10.016). The fit's `coefficients` are the fixed ones, the frailty values are in `frailty` (R puts them in `coef`\n  for non-sparse fits). R's null loglik of a non-sparse gaussian frailty subtracts (q/2) log(2πθ), which then enters\n  its likelihood-ratio test; rStats.js's null loglik is the PL at 0. A frailty term with tt() terms or the robust\n  variance is an error.",
+        "ja": "- **frailty 項**: df と aic の方法で R が返す `theta` は外側の反復の次の候補で、当てはめの値は履歴の最後の θ のもの\n  です。rStats.js は当てはめの θ を返し、厳密に解きます (df = 10 で df 10、R は 10.016)。当てはめの `coefficients` は\n  固定効果で、frailty の値は `frailty` にあります (R は疎でない当てはめでは `coef` に入れる)。疎でない gaussian frailty\n  の R の null の loglik は (q/2) log(2πθ) を引いた値で、尤度比検定に入ります。rStats.js の null の loglik は 0 での PL\n  です。frailty 項と tt 項、または頑健分散の組み合わせはエラーです。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0870",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **tt** is computed as R does (the data split at every event time, the covariate transformed at each split's stop)\n  and agrees to 1e−15; the linear predictors are in the order of the rows, then the event times (R's own order\n  differs). A tt function returning NaN or ±Infinity is an error.",
+        "ja": "- **tt** は R と同じ計算 (全事象時点でデータを分割し、各区間の終点で共変量を変換) で 1e−15 まで一致します。線形予測子\n  は行の順、次に事象時点の順です (R の順は別)。NaN や ±Infinity を返す tt 関数はエラーです。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0871",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **survSplit**: a row with a missing time keeps its row with episode NaN (R gives 2); no cut points give the data\n  with the start variable (R fails with \"number of columns of matrices must match\"). **tmerge**'s counts are\n  `tmergeCounts(result)` (R's attribute tcount).",
+        "ja": "- **survSplit**: 時間が欠測の行はそのまま残り episode は NaN です (R は 2)。切断点がないときは開始時刻の列を足した\n  データを返します (R は \"number of columns of matrices must match\" で失敗)。**tmerge** の計数は\n  `tmergeCounts(result)` です (R の属性 tcount)。"
+      },
+      "functions": [
+        "tmergeCounts"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0872",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **emmeans on Cox fits** uses the variance in units (covariates of 1e±300 give the same means and standard errors;\n  the variance itself is outside the doubles there). A factor whose levels read as numbers is labelled with its name\n  in contrasts (`ecog0 - ecog1`), as R, for every model.",
+        "ja": "- **Cox モデルの emmeans** は単位を分けた分散を使います (共変量 1e±300 でも平均と標準誤差は同じ。そこでは分散そのものは\n  倍精度の外)。水準が数に見える因子は、どのモデルでも対比のラベルに変数名を付けます (`ecog0 - ecog1`、R と同じ)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0873",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **Standard errors** of coxme and frailty fits come from the scaled variance (covariates of 1e±300: exact standard\n  errors; `vcov` itself underflows or overflows there, as coxph's).",
+        "ja": "- coxme と frailty の当てはめの**標準誤差**は尺度を分けた分散から求めます (共変量 1e±300 でも正確。`vcov` そのものは\n  coxph と同じくそこで桁あふれ・アンダーフローします)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

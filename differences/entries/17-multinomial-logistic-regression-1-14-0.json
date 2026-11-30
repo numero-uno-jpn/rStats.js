@@ -1,0 +1,284 @@
+{
+  "section": {
+    "en": "Multinomial logistic regression (1.14.0)",
+    "ja": "多項ロジスティック回帰 (1.14.0)"
+  },
+  "entries": [
+    {
+      "id": "D0739",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multinomial logistic regression (1.14.0)",
+          "`multinom` and its methods"
+        ],
+        "ja": [
+          "多項ロジスティック回帰 (1.14.0)",
+          "`multinom` とその関数"
+        ]
+      },
+      "version": "1.14.0",
+      "text": {
+        "en": "- The coefficients are the exact maximum of the likelihood (Newton's method to machine precision). nnet's BFGS stops earlier: by default about 1e-5 from it (6e-5 in `experiments/multinom114.R`), and even with `reltol = 1e-16` about 5e-8; the log-likelihood agrees to 17 digits. `maxit` counts Newton iterations (default 100).",
+        "ja": "- 係数は尤度の厳密な最大値です (Newton 法で機械精度まで)。nnet の BFGS はそれより早く止まります: 既定では 1e-5 程度手前 (`experiments/multinom114.R` で 6e-5)、`reltol = 1e-16` でも 5e-8 程度です。対数尤度は 17 桁一致します。`maxit` は Newton 法の反復の回数です (既定は 100)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0740",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multinomial logistic regression (1.14.0)",
+          "`multinom` and its methods"
+        ],
+        "ja": [
+          "多項ロジスティック回帰 (1.14.0)",
+          "`multinom` とその関数"
+        ]
+      },
+      "version": "1.14.0",
+      "text": {
+        "en": "- A formula and a data frame (no matrix response, no `censored`, `subset` or `contrasts` other than the treatment, sum and Helmert contrasts). For two levels the coefficients are a one-row matrix, and `multinomPredict(..., { type: \"probs\" })` gives both columns (R gives the probability of the second level).",
+        "ja": "- 式とデータフレームで与えます (応答の行列、`censored`、`subset` はありません。対比は処理対比・和対比・Helmert 対比です)。2 水準のときの係数は 1 行の行列で、`multinomPredict(..., { type: \"probs\" })` は 2 列を返します (R は 2 番目の水準の確率を返します)。"
+      },
+      "functions": [
+        "multinomPredict",
+        "subset"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0741",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multinomial logistic regression (1.14.0)",
+          "`multinom` and its methods"
+        ],
+        "ja": [
+          "多項ロジスティック回帰 (1.14.0)",
+          "`multinom` とその関数"
+        ]
+      },
+      "version": "1.14.0",
+      "text": {
+        "en": "- Constant and aliased columns are left out with a warning (`design appears to be rank-deficient, so dropping some coefs`) and NaN coefficients; R keeps all coefficients, which are then not identified (the deviance is the same). `edf` counts the coefficients estimated.",
+        "ja": "- 定数の列や別の列で表せる列は、警告 (`design appears to be rank-deficient, so dropping some coefs`) を出して除き、係数を NaN にします。R はすべての係数を残し、それらは識別できません (逸脱度は同じです)。`edf` は推定した係数の数です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0742",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multinomial logistic regression (1.14.0)",
+          "`multinom` and its methods"
+        ],
+        "ja": [
+          "多項ロジスティック回帰 (1.14.0)",
+          "`multinom` とその関数"
+        ]
+      },
+      "version": "1.14.0",
+      "text": {
+        "en": "- Each column is centred and divided by a power of 2 before the fit, so the fit does not depend on the scale of a covariate or on a large common offset. R's fit breaks down for a covariate near 1e±150 (deviance off by 45) and stops near 1e300 (`infinite or missing values in 'x'`), and for an offset of 1e8 or 1e15; for weights near 1e±200 R's fit breaks down while rStats.js's coefficients do not change (`experiments/multinom114-edge.R`). R's standard errors break down already for a covariate with a common offset of 100 (that of x1 came out as 0.0033 instead of 0.247, the intercept's as 1e-4 instead of 24.7), while the fit is still right; rStats.js's equal those of the unshifted fit transformed exactly (`experiments/multinom114-edge2.R`).",
+        "ja": "- 当てはめの前に各列を中心化し、2 のべき乗で割るので、共変量の尺度や大きな共通の値に依りません。R の当てはめは 1e±150 付近の共変量で崩れ (逸脱度が 45 ずれます)、1e300 付近で止まり (`infinite or missing values in 'x'`)、1e8 や 1e15 の共通の値でも崩れます。1e±200 付近の重みでも R の当てはめは崩れますが、rStats.js の係数は変わりません (`experiments/multinom114-edge.R`)。R の標準誤差は、共通の値が 100 の共変量でもう崩れます (当てはめは正しいのに、x1 の標準誤差が 0.247 ではなく 0.0033、切片が 24.7 ではなく 1e-4 になりました)。rStats.js の標準誤差は、ずらす前の当てはめを厳密に変換したものと一致します (`experiments/multinom114-edge2.R`)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0743",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multinomial logistic regression (1.14.0)",
+          "`multinom` and its methods"
+        ],
+        "ja": [
+          "多項ロジスティック回帰 (1.14.0)",
+          "`multinom` とその関数"
+        ]
+      },
+      "version": "1.14.0",
+      "text": {
+        "en": "- Separated data (the maximum does not exist): R stops where its optimiser stops; rStats.js reports `converged: false` with the warning `fitted probabilities numerically 0 or 1 occurred: ...`; the coefficients differ.",
+        "ja": "- 分離したデータ (最大値が存在しない) では、R は最適化が止まったところで止まります。rStats.js は `converged: false` と警告 `fitted probabilities numerically 0 or 1 occurred: ...` を返します。係数は異なります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0744",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multinomial logistic regression (1.14.0)",
+          "`multinom` and its methods"
+        ],
+        "ja": [
+          "多項ロジスティック回帰 (1.14.0)",
+          "`multinom` とその関数"
+        ]
+      },
+      "version": "1.14.0",
+      "text": {
+        "en": "- `multinomSummary` adds what ReactiveStat computes: the Wald p-values 2(1 − Φ(|z|)), the odds ratios and the pseudo R². The null model of the pseudo R² is the intercept-only fit on the rows the model uses, and n is their number (ReactiveStat fits it to every row with a response and divides by `nrow(data)`, which differs when a predictor has missing values).",
+        "ja": "- `multinomSummary` には ReactiveStat が計算するものを加えています: Wald の p 値 2(1 − Φ(|z|))、オッズ比、擬似 R²。擬似 R² の null モデルは、モデルが使った行での切片だけの当てはめで、n はその行数です (ReactiveStat は応答のあるすべての行に当てはめ、`nrow(data)` で割るので、説明変数に欠測値があると異なります)。"
+      },
+      "functions": [
+        "multinomSummary"
+      ],
+      "rFunctions": [
+        "nrow"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0745",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multinomial logistic regression (1.14.0)",
+          "`multinom` and its methods"
+        ],
+        "ja": [
+          "多項ロジスティック回帰 (1.14.0)",
+          "`multinom` とその関数"
+        ]
+      },
+      "version": "1.14.0",
+      "text": {
+        "en": "- `multinomPredict(type: \"class\")` breaks ties as R (`max.col`: within 1e-5 relative, one uniform per tie after the first), so the classes are R's after the same `setSeed`.",
+        "ja": "- `multinomPredict(type: \"class\")` は R と同じく同点を決めます (`max.col`: 相対 1e-5 以内、最初の後の同点ごとに一様乱数 1 つ)。そのため同じ `setSeed` の後では R と同じクラスになります。"
+      },
+      "functions": [
+        "multinomPredict",
+        "setSeed"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

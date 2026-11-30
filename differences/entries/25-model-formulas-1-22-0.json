@@ -1,0 +1,241 @@
+{
+  "section": {
+    "en": "Model formulas (1.22.0)",
+    "ja": "モデル式 (1.22.0)"
+  },
+  "entries": [
+    {
+      "id": "D0830",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.22.0",
+      "text": {
+        "en": "- **Nested calls are safe in predictions.** `poly`, `scale`, `ns`, `bs` and `factor` reuse what they learned from the\n  fitted data wherever they appear: also inside another call (`I(scale(x)^2)`, `log(poly(x, 2))`), where R recomputes\n  the inner call from the new data, so that R's prediction for a row depends on the other rows of the new data.",
+        "ja": "- **入れ子の呼び出しも予測で safe です。** `poly`・`scale`・`ns`・`bs`・`factor` は、どこに現れても当てはめたデータから学んだ値を使い回します。別の呼び出しの中 (`I(scale(x)^2)`・`log(poly(x, 2))`) でも同じです。R は内側の呼び出しを新しいデータから計算し直すので、ある行の予測が新しいデータのほかの行に左右されます。"
+      },
+      "functions": [
+        "scale"
+      ],
+      "rFunctions": [
+        "log"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0831",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.22.0",
+      "text": {
+        "en": "- **The bases do not depend on the units.** For x × 1e300, x × 1e-300 and 1e15 + x, `poly`, `scale`, `ns` and `bs` give\n  the coefficients and predictions of x, in every entry point (lm, glm, multinom, polr, rlm, rq, geeglm, betareg, tobit,\n  lmer, glmer, coxph, survreg). R fails there: poly stops (\"NA/NaN/Inf in foreign function call\", \"0 (non-NA) cases\"),\n  scale's coefficient is NA, ns's coefficients change, bs predicts NaN beyond the boundary knots; at x × 1e300 most\n  of R's model functions stop, at x × 1e-300 all but rq; and at 1e15 + x R's knots and centres are rounded to the\n  spacing of 1e15 (poly's predictions off by 4e-2, scale's intercept by 1e-2). rStats.js computes the knots and the\n  centre as differences from the smallest x.",
+        "ja": "- **基底は単位によりません。** x × 1e300、x × 1e-300、1e15 + x でも、`poly`・`scale`・`ns`・`bs` は x のときの係数と予測を返します。すべての入口 (lm・glm・multinom・polr・rlm・rq・geeglm・betareg・tobit・lmer・glmer・coxph・survreg) で同じです。R はそこで失敗します: poly は止まり (\"NA/NaN/Inf in foreign function call\"、\"0 (non-NA) cases\")、scale の係数は NA、ns の係数は変わり、bs は境界の節点の外で NaN を予測します。x × 1e300 では R のモデルの関数の多くが止まり、x × 1e-300 では rq 以外のすべてが止まります。1e15 + x では R の節点と中心が 1e15 の刻みに丸まります (poly の予測が 4e-2、scale の切片が 1e-2 ずれます)。rStats.js は節点と中心を x の最小値からの差で計算します。"
+      },
+      "functions": [
+        "scale"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0832",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.22.0",
+      "text": {
+        "en": "- **New data without a variable of the formula** is an error (`object 'x' not found`). R finds the fitted variable in\n  the formula's environment and predicts at the fitted rows, with a warning.",
+        "ja": "- **式の変数がない新しいデータ** はエラーです (`object 'x' not found`)。R は当てはめた変数を式の環境から見つけ、当てはめた行で予測して警告を出します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0833",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.22.0",
+      "text": {
+        "en": "- **`bs()` with a knot beyond the boundary knots:** R's fitted values, but the coefficients of another basis of the\n  same space.",
+        "ja": "- **境界の節点の外に節点を与えた `bs()`:** 当てはめ値は R と同じですが、係数は同じ空間の別の基底のものです。"
+      },
+      "functions": [],
+      "rFunctions": [
+        "bs"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0834",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.22.0",
+      "text": {
+        "en": "- **Not supported:** `cluster()` in `survreg` (its robust variance), `survfit` on a Cox fit with strata, clusters or\n  counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an\n  error says so), calls in `aggregate()`, backquoted names, functions other than those listed in\n  [Model formulas](formulas.md).",
+        "ja": "- **対応しないもの:** `survreg` の `cluster()` (その頑健な分散)、層・クラスター・計数過程のデータのある Cox の fit への `survfit`、オフセットのない fit (lmer・rlm・rq・multinom・betareg・tobit・manova: エラーで知らせます) の `offset()`、`aggregate()` の中の呼び出し、バッククォートの名前、[モデル式](formulas.md) にない関数。"
+      },
+      "functions": [
+        "aggregate",
+        "survfit",
+        "survreg"
+      ],
+      "rFunctions": [
+        "cluster",
+        "offset"
+      ],
+      "links": {
+        "paths": [
+          "docs/formulas.md"
+        ],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0835",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.22.0",
+      "text": {
+        "en": "- As R: an infinite value made by a call is an error in a fit (rStats.js's message names the variable: `NA/NaN/Inf in\n  'x': the variable 'log(x)' has infinite values`), a NaN drops the row with the warning `NaNs produced`; `Surv()`'s\n  status values other than 0/1 (or 1/2) are missing, with R's warning `Invalid status value, converted to NA`.",
+        "ja": "- R と同じもの: 当てはめで呼び出しが無限大を作るとエラー (rStats.js のメッセージは変数を示します: `NA/NaN/Inf in 'x': the variable 'log(x)' has infinite values`)、NaN はその行を除いて警告 `NaNs produced`。`Surv()` の status の 0/1 (または 1/2) 以外の値は欠測にして、R と同じ警告 `Invalid status value, converted to NA` を出します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}

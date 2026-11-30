@@ -1,0 +1,272 @@
+{
+  "section": {
+    "en": "Tests, the rest (1.28.0)",
+    "ja": "検定の残り (1.28.0)"
+  },
+  "entries": [
+    {
+      "id": "D0885",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Exact simultaneous probabilities**: the single-step many-to-one p-values (`kwManyOneConoverTest`,\n  `frdManyOneNemenyiTest`) are the exact multivariate t and normal probabilities; R integrates them at random (pmvt,\n  and pmvnorm with abseps 1e−3: up to 1e−4 off, varying with the seed; exact for three groups). The studentized-range\n  p-values use rStats.js's ptukey (R's: about 8 digits; 0 below about 1e−12).",
+        "ja": "- **同時確率は厳密**: 多対一の single-step の p 値 (`kwManyOneConoverTest`・`frdManyOneNemenyiTest`) は多変量 t・正規の確率を\n  厳密に計算します。R は乱数で積分します (pmvt と、abseps 1e−3 の pmvnorm。最大 1e−4 ずれ、乱数の種で変わる。3 群では厳密)。\n  スチューデント化範囲の p 値は rStats.js の ptukey を使います (R のものは約 8 桁、1e−12 程度より小さいと 0)。"
+      },
+      "functions": [
+        "frdManyOneNemenyiTest",
+        "kwManyOneConoverTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0886",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Conover's statistics with groups constant within**: the denominator is computed as the within-group sum of\n  squares of the ranks, exactly 0 there, so the statistics are infinite (R: 1.4e8, its N − 1 − H rounding to about\n  1e−15); the p-values are 0 in both.",
+        "ja": "- **群の中が一定のときの Conover の統計量**: 分母を順位の群内平方和として計算するので、そこでちょうど 0 になり、統計量は\n  無限大です (R は N − 1 − H が約 1e−15 に丸まり 1.4e8)。p 値はどちらも 0 です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0887",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Where R stops or gives NA**: with two groups kwManyOneConoverTest, williamsTest and shirleyWilliamsTest (\"subscript\n  out of bounds\") and frdManyOneNemenyiTest (\"'sigma' not specified\") compute the single comparison; a group of one\n  observation in scheffeTest and williamsTest (R: NA everywhere) is left out of the pooled variance; character group\n  labels are accepted (R: \"all group levels must be finite\"). Groups constant within are an error in scheffeTest,\n  scheffePostHoc and williamsTest (\"the pooled within-group variance is 0\", as tukeyTest; R: Inf); missing values in a\n  block design are an error with a clear message (R: an error about dimnames).",
+        "ja": "- **R が止まるか NA を返す所**: 2 群では kwManyOneConoverTest・williamsTest・shirleyWilliamsTest (\"subscript out of bounds\")\n  と frdManyOneNemenyiTest (\"'sigma' not specified\") の代わりに 1 つの比較を計算します。scheffeTest・williamsTest で 1 例\n  だけの群は (R はすべて NA) 併合分散から外します。群のラベルは文字列でも受け付けます (R は \"all group levels must be\n  finite\")。群の中が一定の場合、scheffeTest・scheffePostHoc・williamsTest はエラーです (tukeyTest と同じく「併合した\n  群内分散が 0」。R は Inf)。ブロック計画の欠測は分かりやすいメッセージのエラーです (R は dimnames についてのエラー)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0888",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Shirley-Williams's groups are selected by label**: R re-ranks the first observations in the data's order, which\n  gives NA and 0 for data not sorted by dose; for sorted data both agree. The permutation p-values follow R's random\n  stream after `setSeed`.",
+        "ja": "- **Shirley-Williams の群はラベルで選びます**: R はデータの並び順で先頭の観測を順位付けし直すので、用量の順に並んで\n  いないデータでは NA や 0 になります。並んだデータでは同じ値です。並べ替えの p 値は `setSeed` の後で R の乱数列に従います。"
+      },
+      "functions": [
+        "setSeed"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "default",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0889",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **Williams's critical values** are PMCMRplus's (Williams's tables read from its output: df 5 to 120 and ∞, doses 2 to\n  10, the β correction for n₀/nᵢ, linear interpolation in df); above df 1e6 the infinite-df value is used (R: NA). The\n  matrix form of the Friedman-type tests labels the groups \"1\", \"2\", ... (R: the column names).",
+        "ja": "- **Williams の臨界値**は PMCMRplus の値です (Williams の表を出力から読み取ったもの: 自由度 5〜120 と ∞、用量 2〜10、\n  n₀/nᵢ の β による補正、自由度での線形補間)。自由度 1e6 を超えると無限大の自由度の値を使います (R は NA)。Friedman 型の\n  検定の行列の形は、群を \"1\"、\"2\"、… と呼びます (R は列の名前)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0890",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- **pROC**: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and\n  ciAuc's `median` is pROC's middle value (the median of the replicates; `estimate` stays the curve's AUC).\n  **Obuchowski's variance includes the A-B covariance term** (the delta method's f² V(A) + g² V(B) + 2 f g Cov(A, B)\n  with pROC's binormal fit lm(qnorm(sp) ~ qnorm(se))). pROC's var leaves the term out while its cov keeps the cross\n  terms, so that pROC's cov(r, r) ≠ var(r); rStats.js's varRoc equals covRoc of the curve with itself (pROC's cov(r, r))\n  and is about 10 % below pROC's var (0.004872 against 0.005466 in experiment 8); the powers of powerRocTest with\n  Obuchowski's variances (parameter lists, `method: \"obuchowski\"`) change accordingly (0.5826 against pROC's 0.4304 in\n  experiment 9). For a corrected partial AUC Obuchowski's variance is scaled by the correction (pROC returns the\n  uncorrected one). powerRocTest of partial curves uses the bootstrap by default, as pROC's help says (pROC stops with\n  \"DeLong method is not supported for partial AUC\"); its AUC is solved to full precision (R's uniroot: about 1e−4); a\n  significance level outside (0, 1) and a negative variance of the difference are errors (R: 1.68, NaN); a perfect\n  curve gives the limit, power 1 (R: NaN).",
+        "ja": "- **pROC**: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median`\n  は pROC の中央の値 (反復の中央値) です (`estimate` は曲線の AUC のまま)。**Obuchowski の分散には A-B の共分散の項を\n  入れます** (pROC の二正規の当てはめ lm(qnorm(sp) ~ qnorm(se)) でのデルタ法の f² V(A) + g² V(B) + 2 f g Cov(A, B))。pROC の var\n  はこの項を落とし、cov は交差項を含むので、pROC では cov(r, r) ≠ var(r) です。rStats.js の varRoc は曲線自身との covRoc\n  (pROC の cov(r, r)) と等しく、pROC の var より約 10 % 小さくなります (実験 8 で 0.004872 と 0.005466)。Obuchowski の分散を\n  使う powerRocTest (パラメータのリスト、`method: \"obuchowski\"`) の検出力もそれに応じて変わります (実験 9 で pROC の 0.4304\n  に対して 0.5826)。補正した部分 AUC の Obuchowski の分散は補正の分だけ尺度を変えます (pROC は補正前の\n  値を返します)。部分 AUC の powerRocTest は、pROC のヘルプの記述どおり既定でブートストラップを使います (pROC は \"DeLong\n  method is not supported for partial AUC\" で止まる)。AUC は完全な精度まで解きます (R の uniroot は約 1e−4)。(0, 1) の外の\n  有意水準と負になる差の分散はエラーです (R は 1.68、NaN)。完全な曲線では極限の検出力 1 を返します (R は NaN)。"
+      },
+      "functions": [
+        "median"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "var(r) != cov(r, r) in pROC's own output, and an outside reading of pROC's source (experiments/tests128-log.md sections 14, 15)"
+      },
+      "reports": [
+        "R005"
+      ],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-11-30",
+        "note": "the bullet also states design choices of 1.28.0's pROC functions (median, partial AUCs, power)"
+      },
+      "notes": ""
+    },
+    {
+      "id": "D0891",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.28.0",
+      "text": {
+        "en": "- Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in\n  PMCMRplus either), power.williams.test, pROC's Venkatraman test, smoothed curves, ci.se/ci.sp/ci.coords; the plots\n  themselves.",
+        "ja": "- 含めていないもの: DescTools の ScheffeTest の複数の項をもつ aov の当てはめ (`which`)、α = 0.01 の Williams の検定\n  (PMCMRplus にもない)、power.williams.test、pROC の Venkatraman の検定、平滑化した曲線、ci.se・ci.sp・ci.coords、図そのもの。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": ""
+    }
+  ]
+}
