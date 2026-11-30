@@ -48,18 +48,26 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `ca::cacoord()` | `caCoord` | Computes row and column coordinates for a correspondence-analysis map. |
 | `stats::cancor()` | `cancor` | Canonical correlation analysis. |
 | `cmdscale()` | `cmdscale` | Classical multidimensional scaling of a dissimilarity structure. |
+| `cov.wt()` | `covWt` | Weighted covariance matrix of the rows of `x`. |
+| `cov2cor()` | `cov2cor` | The correlation matrix of a covariance matrix. |
 | `cutree()` | `cutree` | Cuts a hierarchical clustering tree into groups, by number of groups or by height. |
 | `dist()` | `dist` | Compute pairwise dissimilarities in lower-triangle column order. |
 | `hclust()` | `hclust` | Hierarchical agglomerative clustering of a dissimilarity structure by one of eight linkage methods. |
 | `MASS::isoMDS()` | `isoMDS` | Kruskal's non-metric multidimensional scaling. |
 | `kmeans()` | `kmeans` | K-means clustering by the Hartigan-Wong, Lloyd, Forgy or MacQueen algorithm. |
 | `MASS::lda()` | `lda` | Linear discriminant analysis. |
+| `mahalanobis()` | `mahalanobis` | Squared Mahalanobis distances' cov^-1 of the rows of `x`. |
 | `stats::manova()` | `manova` | Fit a multivariate analysis of variance model with sequential terms. |
 | `ca::mjca()` | `mjca` | Computes multiple correspondence analysis for categorical columns. |
 | `predict.lda()` | `ldaPredict` | Plug-in prediction for a fitted `lda` model. |
+| `predict.princomp()` | `princompPredict` | The scores of new rows on the components of a `princomp` fit. |
+| `princomp()` | `princomp` | Principal components analysis by the eigenvectors of the covariance or correlation matrix. |
+| `promax()` | `promax` | Promax rotation of a loadings matrix after a normalised varimax. |
 | `MASS::sammon()` | `sammon` | Maps dissimilarities into a lower-dimensional configuration by minimizing Sammon stress. |
 | `summary.ca()` | `caSummary` | Summarizes eigenvalues and row and column contributions from correspondence analysis. |
 | `summary.manova()` | `manovaSummary` | Summary tables for all four MANOVA statistics, with optional sequential intercept row. |
+| `summary.princomp()` | `princompSummary` | The importance of the components of a `princomp` fit: their standard deviations, proportions of the variance and cumulative proportions. |
+| `varimax()` | `varimax` | Varimax rotation of a loadings matrix. |
 
 ## Plot data (`rStats.js/plot`)
 
@@ -308,6 +316,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `parallel::nextRNGSubStream()` | `nextRNGSubStream` | The start of the next substream of L'Ecuyer-CMRG: the state advanced by 2^76 steps. |
 | `pbeta()` | `pbeta` | Distribution function of the beta distribution. |
 | `pbinom()` | `pbinom` | Distribution function of the binomial distribution. |
+| `pbirthday()` | `pbirthday` | The probability that among n people, `coincident` or more fall in the same of `classes` equally likely classes. |
 | `pcauchy()` | `pcauchy` | Distribution function of the Cauchy distribution. |
 | `pchisq()` | `pchisq` | Distribution function of the chi-squared distribution. |
 | `pexp()` | `pexp` | Distribution function of the exponential distribution. |
@@ -328,6 +337,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `extraDistr::ppareto()` | `ppareto` | Distribution function of the Pareto distribution. |
 | `ppois()` | `ppois` | Distribution function of the Poisson distribution. |
 | `psignrank()` | `psignrank` | Distribution function of the distribution of the Wilcoxon signed rank statistic. |
+| `psmirnov()` | `psmirnov` | The distribution function of the two-sample Smirnov statistic for samples of sizes m and n. |
 | `pt()` | `pt` | Distribution function of the t distribution. |
 | `extraDistr::ptriang()` | `ptriang` | Distribution function of the triangular distribution. |
 | `ptukey()` | `ptukey` | Distribution function of the studentized range distribution. |
@@ -336,6 +346,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pwilcox()` | `pwilcox` | Distribution function of the distribution of the Wilcoxon rank sum statistic. |
 | `qbeta()` | `qbeta` | Quantile function of the beta distribution. |
 | `qbinom()` | `qbinom` | Quantile function of the binomial distribution. |
+| `qbirthday()` | `qbirthday` | The smallest number of people for a probability of at least `prob` that `coincident` or more share one of `classes` equally likely classes. |
 | `qcauchy()` | `qcauchy` | Quantile function of the Cauchy distribution. |
 | `qchisq()` | `qchisq` | Quantile function of the chi-squared distribution. |
 | `qexp()` | `qexp` | Quantile function of the exponential distribution. |
@@ -355,6 +366,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `extraDistr::qpareto()` | `qpareto` | Quantile function of the Pareto distribution. |
 | `qpois()` | `qpois` | Quantile function of the Poisson distribution. |
 | `qsignrank()` | `qsignrank` | Quantile function of the distribution of the Wilcoxon signed rank statistic. |
+| `qsmirnov()` | `qsmirnov` | The quantile function of the exact two-sample Smirnov statistic, the inverse of `psmirnov`'s lower tail as R defines it: the smallest value q of the support with P(D < q) >= p. |
 | `qt()` | `qt` | Quantile function of the t distribution. |
 | `extraDistr::qtriang()` | `qtriang` | Quantile function of the triangular distribution. |
 | `qtukey()` | `qtukey` | Quantile function of the studentized range distribution. |
@@ -390,6 +402,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `runif()` | `runif` | Random numbers from the uniform distribution. |
 | `rweibull()` | `rweibull` | Random numbers from the Weibull distribution. |
 | `rwilcox()` | `rwilcox` | Random numbers from the distribution of the Wilcoxon rank sum statistic. |
+| `rWishart()` | `rWishart` | Random matrices from the Wishart distribution W_p(Sigma, df), the distribution of X'X for df rows X_i ~ N_p(0, Sigma). |
 | `sample.int()` | `sampleInt` | Random sample of integers from `0..n-1`. |
 | `sample()` | `sample` | Random sample of the elements of an array. |
 | `set.seed()` | `setSeed` | Seeds the random number generator. |
@@ -441,12 +454,20 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pROC::coords()` | `coords` | Coordinates of a ROC curve: sensitivity, specificity, the counts, predictive values, likelihood ratios and the criteria of the best threshold, at every point of the curve, at the best threshold(s) or at given thresholds. |
 | `cor.test()` | `corTest` | Test for correlation between paired samples. |
 | `pROC::cov()` | `covRoc` | The covariance of the areas under two paired ROC curves. |
+| `covratio()` | `glmCovratio` | COVRATIO of a generalized linear model, 1 / ((1 - h) ((d - 1 + t^2) / d)^p) with t the weighted working residual over sigma(i) sqrt(1 - h) (sigma(i) 1 for binomial and poisson). |
+| `covratio()` | `lmCovratio` | The ratio of the determinants of the coefficients' covariance matrices without and with each row, one per row of non-zero weight. |
 | `survival::cox.zph()` | `coxZph` | Tests the proportional-hazards assumption using the score test of Grambsch and Therneau (1994). |
 | `survival::coxph()` | `coxph` | Cox proportional hazards regression. |
 | `cmprsk::crr()` | `crr` | Fine-Gray proportional subdistribution hazards regression. |
 | `cmprsk::cuminc()` | `cuminc` | Cumulative incidence functions and Gray's tests for competing risks. |
 | `nortest::cvm.test()` | `cvmTest` | Cramer-von Mises test for normality. |
 | `netmeta::decomp.design()` | `decompDesign` | Q decomposed by design (netmeta's `decomp.design()`): the Q of each design = that of the network fitted to its studies alone, df(arms - 1); within = their sum, between = total - within. |
+| `dfbeta()` | `glmDfbeta` | The approximate change of each coefficient when each row is left out, for a `glm` fit. |
+| `dfbeta()` | `lmDfbeta` | The change of each coefficient when each row is left out. |
+| `dfbetas()` | `glmDfbetas` | dfbeta in units of the standard errors, for a `glm` fit. |
+| `dfbetas()` | `lmDfbetas` | The change of each coefficient when each row is left out, in units of its standard error from the fit without that row. |
+| `dffits()` | `glmDffits` | DFFITS of a generalized linear model, from the weighted working residuals. |
+| `dffits()` | `lmDffits` | The change of each fitted value when its row is left out, in units of its standard error, one per row of non-zero weight. |
 | `netmeta::discomb()` | `discomb` | The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network may be disconnected): treatments are "+"-joined components; the components' effects by weighted least squares on X = B C, Q.additive the weighted residual sum of squares on comparisons - rank(X) df, tau2 by the DL generalisation with the additive hat matrix. |
 | `drop1()` | `drop1` | The models with one term dropped, for lm and glm. |
 | `PMCMRplus::dscfAllPairsTest()` | `dscfAllPairsTest` | Dwass-Steel-Critchlow-Fligner all-pairs test of pairwise Mann-Whitney statistics. |
@@ -485,6 +506,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `effectsize::hedges_g()` | `hedgesG` | Hedges' g. |
 | `irr::icc()` | `icc` | Intraclass correlation coefficient with its F test and confidence interval. |
 | `psych::ICC()` | `ICC` | The six intraclass correlations of Shrout and Fleiss (1979), with their F tests and confidence intervals. |
+| `influence.measures()` | `glmInfluenceMeasures` | The influence diagnostics of a generalized linear model in one table, with R's flags. |
+| `influence.measures()` | `lmInfluenceMeasures` | The influence diagnostics of a linear model in one table: dfbetas, DFFITS, COVRATIO, Cook's distances and the leverages, with R's flags of the influential values. |
 | `DescTools::JonckheereTerpstraTest()` | `jonckheereTest` | Jonckheere-Terpstra test of equal distributions against ordered alternatives. |
 | `irr::kappa2()` | `kappa2` | Cohen's kappa for two raters, unweighted or weighted, with the z test of kappa = 0. |
 | `irr::kappam.fleiss()` | `kappamFleiss` | Fleiss' kappa for several raters, with the z test of kappa = 0 for Fleiss' kappa. |
@@ -499,6 +522,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `coin::lbl_test()` | `lblTest` | Asymptotic linear-by-linear association test of a table of two ordered classifications. |
 | `car::leveneTest()` | `leveneTest` | Levene's test for homogeneity of variance across groups. |
 | `nortest::lillie.test()` | `lillieTest` | Lilliefors test for normality. |
+| `lm.influence()`, `influence()` | `glmInfluence` | The basic quantities of the influence diagnostics of a generalized linear model: the leverages, the change of the coefficients when each row is left out, the residual standard error without each row and the weighted working residuals, one entry per row of non-zero prior weight. |
+| `lm.influence()`, `influence()` | `lmInfluence` | The basic quantities of the influence diagnostics of a linear model: the leverages, the change of the coefficients when each row is left out, the residual standard error without each row and the weighted residuals, one entry per row of non-zero weight. |
 | `lm()` | `lm` | Fit a linear model from a formula. |
 | `mantelhaen.test()` | `mantelhaenTest` | Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per stratum. |
 | `PMCMRplus::manyOneUTest()` | `manyOneUTest` | Steel's many-to-one rank test in its normal approximation: the Mann-Whitney statistic of each group against the control, each pair ranked on its own, standardised with the tie-corrected variance. |
@@ -590,6 +615,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pROC::roc()` | `roc` | The ROC curve of a numeric predictor of a binary response. |
 | `rstandard()` | `glmRstandard` | Standardized Pearson or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit. |
 | `rstandard()` | `lmRstandard` | The standardized residuals of a linear model, one per row of non-zero weight. |
+| `rstudent()` | `glmRstudent` | The studentized residuals of a generalized linear model: the Pearson residuals over sigma(i) sqrt(1 - h) (sigma(i) from the fit's weighted working residuals without the row; 1 for binomial and poisson), one per row of non-zero prior weight. |
 | `rstudent()` | `lmRstudent` | The externally studentized residuals of a linear model, one per row of non-zero weight. |
 | `DescTools::ScheffeTest()` | `scheffePostHoc` | Scheffé's simultaneous intervals and p-values for all pairwise differences or for given contrasts of the group means of a one-way layout. |
 | `PMCMRplus::scheffeTest()` | `scheffeTest` | Scheffé's all-pairs test for a one-way layout with normal errors and equal variances. |
@@ -690,6 +716,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 
 | R | rStats.js | Description |
 | --- | --- | --- |
+| `addmargins()` | `addmargins` | The table with margins added: a level `"Sum"` on each given dimension holding the sums over it, one dimension after another. |
 | `aggregate()` | `aggregate` | The function applied to the values of each group, as a data frame. |
 | `boxplot.stats()` | `boxplotStats` | The statistics a box plot draws. |
 | `bw.nrd()` | `bwNrd` | Scott's variation of the normal-reference bandwidth: 1.06 times the smaller of the standard deviation and the interquartile range divided by 1.34, times n^(-1/5). |
@@ -711,12 +738,14 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `qcc::ewmaSmooth()` | `ewmaSmooth` | EWMA smoothing of y in the order of x. |
 | `findInterval()` | `findInterval` | For each value, the number of break points at or below it. |
 | `fivenum()` | `fivenum` | Tukey's five-number summary. |
+| `ftable()` | `ftable` | A flat table: a contingency table of any dimension written as a matrix, some dimensions in the rows and the others in the columns. |
 | `DescTools::Gmean()` | `geometricMean` | Geometric mean exp(mean(log x)). |
 | `hist()` | `hist` | Histogram counts. |
 | `IQR()` | `IQR` | Interquartile range, the difference of the 0.75 and 0.25 quantiles. |
 | `e1071::kurtosis()` | `kurtosis` | Sample excess kurtosis. |
 | `lowess()` | `lowess` | The lowess smoother. |
 | `mad()` | `mad` | Median absolute deviation, scaled. |
+| `margin.table()`, `marginSums()` | `marginTable` | The sums of a table over the dimensions not given; with no margin, the total as a table of no dimension. |
 | `mean()` | `mean` | Arithmetic mean, optionally trimmed. |
 | `DescTools::MeanAD()` | `meanAD` | Mean absolute deviation from the centre. |
 | `median()` | `median` | Median of the values. |
@@ -732,6 +761,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pretty()` | `pretty` | About n + 1 equally spaced "round" values covering the range of `x`. |
 | `qcc::process.capability()` | `processCapability` | Process capability indices of an xbar or xbar.one chart. |
 | `prod()` | `prod` | Product of the values. |
+| `prop.table()`, `proportions()` | `propTable` | The table divided by its total, or by the sums over the dimensions not given. |
 | `qcc::qcc.groups()` | `qccGroups` | Groups data by a sample indicator into one row per sample, for `qcc`. |
 | `qcc::qcc.overdispersion.test()` | `qccOverdispersionTest` | The overdispersion test for binomial or Poisson counts. |
 | `qcc::qcc()` | `qcc` | A Shewhart control chart without the plot: the charted statistics, the center, the process standard deviation, the control limits and the points out of control. |
@@ -753,6 +783,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `unique()` | `unique` | Distinct values in order of first appearance. |
 | `var()` | `variance` | Sample variance. |
 | `weighted.mean()` | `weightedMean` | Weighted mean `sum(x w) / sum(w)`. |
+| `xtabs()` | `xtabs` | Contingency table of the rows of a data frame by the variables of a formula. |
 | (not in R) | `fromRows` | A data frame from an array of row objects, the usual shape of JSON and of parsed CSV. |
 | (not in R) | `medianChart` | The median chart of subgroups of equal size 2 to 10, with the JIS factors A4, D3, D4: medians charted around the mean median with limits `+- A4 Rbar`, ranges around Rbar with limits `D3 Rbar`, `D4 Rbar`. |
 | (not in R) | `toRows` | The rows of a data frame as an array of objects, the inverse of `fromRows`. |

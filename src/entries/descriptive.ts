@@ -18,6 +18,10 @@ export {
   type CutOptions,
   type FindIntervalOptions,
 } from "../descriptive/table.js";
+export {
+  xtabs, ftable, addmargins, propTable, marginTable,
+  type ContingencyTable, type TableInput, type XtabsOptions, type FtableOptions, type FlatTable, type AddmarginsOptions,
+} from "../descriptive/xtabs.js";
 export { completeCases, naOmit, type MissingVector } from "../descriptive/missing.js";
 export { hist, pretty, ecdf, type HistOptions, type HistResult, type PrettyOptions } from "../descriptive/hist.js";
 export {

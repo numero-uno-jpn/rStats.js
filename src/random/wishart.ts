@@ -12,7 +12,7 @@ import { rnorm1 } from "./continuous.js";
 
 /**
  * Random matrices from the Wishart distribution W_p(Sigma, df), the distribution of X'X for df rows X_i ~ N_p(0,
- * Sigma). Equivalent to R's `rWishart()`, with the same draws after `setSeed`. Returns an array of n p x p matrices
+ * Sigma). Equivalent to R's `rWishart()`. The same draws after `setSeed`. Returns an array of n p x p matrices
  * (R: a p x p x n array).
  *
  * @example

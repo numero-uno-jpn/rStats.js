@@ -1,4 +1,24 @@
 {
+  "AddmarginsOptions#summary": {
+    "hash": "b73d20d9fe95",
+    "en": "Options for {@link addmargins}.",
+    "ja": "{@link addmargins} のオプションです。"
+  },
+  "AddmarginsOptions.fun#summary": {
+    "hash": "d21490264d22",
+    "en": "The function of each margin, of the values along the dimension. Default: the sum.",
+    "ja": "各周辺に使う関数です。その次元に沿った値に適用します。既定は和です。"
+  },
+  "AddmarginsOptions.margin#summary": {
+    "hash": "16c1396126a6",
+    "en": "The dimensions to add a margin to, in order (names or 1-based numbers). Default: all of them.",
+    "ja": "周辺を加える次元です。順に処理します (名前または 1 始まりの番号)。既定はすべての次元です。"
+  },
+  "AddmarginsOptions.name#summary": {
+    "hash": "635ed3e0ba10",
+    "en": "The margin's level name. Default `\"Sum\"`, or the name of `fun` (as R).",
+    "ja": "周辺の水準名です。既定は `\"Sum\"` で、R と同じく `fun` の名前になる場合もあります。"
+  },
   "BoxplotStatsOptions#summary": {
     "hash": "cfa663990728",
     "en": "Options for {@link boxplotStats}.",
@@ -43,6 +63,31 @@
     "hash": "4fc341f97cde",
     "en": "The lower whisker, the lower hinge, the median, the upper hinge and the upper whisker (NaN for no values).",
     "ja": "下側のひげ、下側ヒンジ、中央値、上側ヒンジ、上側のひげです (値がない場合は NaN)。"
+  },
+  "ContingencyTable#summary": {
+    "hash": "2a2f2d2e551c",
+    "en": "A contingency table: the counts with the first dimension varying fastest (R's order), the number of levels of each\ndimension, the dimensions' names and the names of their levels.",
+    "ja": "分割表です。度数 (最初の次元が最も速く変わる、R と同じ順序)、各次元の水準数、次元の名前、各次元の水準の名前からなります。"
+  },
+  "ContingencyTable.counts#summary": {
+    "hash": "0e4aa0f64764",
+    "en": "The counts (or sums), the first dimension varying fastest.",
+    "ja": "度数 (または和) です。最初の次元が最も速く変わります。"
+  },
+  "ContingencyTable.dim#summary": {
+    "hash": "a9d5ec2f75e0",
+    "en": "The number of levels of each dimension.",
+    "ja": "各次元の水準数です。"
+  },
+  "ContingencyTable.levels#summary": {
+    "hash": "e6493f45f81b",
+    "en": "The names of the levels of each dimension.",
+    "ja": "各次元の水準の名前です。"
+  },
+  "ContingencyTable.names#summary": {
+    "hash": "92d78e03d9b5",
+    "en": "The names of the dimensions.",
+    "ja": "次元の名前です。"
   },
   "CorMethod#summary": {
     "hash": "b65b3fea7fc6",
@@ -408,6 +453,41 @@
     "hash": "58b3725839a5",
     "en": "Treat the last interval as closed on the right (with `leftOpen`, the first as closed on the left).",
     "ja": "最後の区間を右端で閉じた区間として扱います (`leftOpen` と併用する場合は、最初の区間を左端で閉じた区間として扱います)。"
+  },
+  "FlatTable#summary": {
+    "hash": "e639f2a2964f",
+    "en": "Result of {@link ftable}: a flat table.",
+    "ja": "{@link ftable} の結果で、平坦な表です。"
+  },
+  "FlatTable.colVars#summary": {
+    "hash": "0ff89783840e",
+    "en": "The column variables, outermost first (the last varies fastest across the columns).",
+    "ja": "列の変数です。外側のものが先です (最後のものが列方向で最も速く変わります)。"
+  },
+  "FlatTable.rowVars#summary": {
+    "hash": "7d5956f9a6e5",
+    "en": "The row variables, outermost first (the last varies fastest down the rows).",
+    "ja": "行の変数です。外側のものが先です (最後のものが行方向で最も速く変わります)。"
+  },
+  "FlatTable.values#summary": {
+    "hash": "53042d7820a4",
+    "en": "The values, one array per row.",
+    "ja": "値です。行ごとに 1 つの配列です。"
+  },
+  "FtableOptions#summary": {
+    "hash": "b63c7e0b4511",
+    "en": "Options for {@link ftable}.",
+    "ja": "{@link ftable} のオプションです。"
+  },
+  "FtableOptions.colVars#summary": {
+    "hash": "805de48c0e1e",
+    "en": "The dimensions of the columns (names or 1-based numbers). Default: the last dimension, or the rest of `rowVars`.",
+    "ja": "列にする次元です (名前または 1 始まりの番号)。既定は最後の次元、または `rowVars` の残りです。"
+  },
+  "FtableOptions.rowVars#summary": {
+    "hash": "f632ab6233c3",
+    "en": "The dimensions of the rows (names or 1-based numbers). Default: all but the column ones.",
+    "ja": "行にする次元です (名前または 1 始まりの番号)。既定は列にする次元以外のすべてです。"
   },
   "HistOptions#summary": {
     "hash": "3f53278cda79",
@@ -1384,6 +1464,11 @@
     "en": "Divide by the root mean square of each (centred) column, sqrt(sum v^2 / (n - 1)) (`true`, default: the standard\ndeviation when centred), by nothing (`false`) or by the given values.",
     "ja": "(中心化された) 各列を二乗平均平方根で割ります。sqrt(sum v^2 / (n - 1)) です (`true`、既定: 中心化されている場合は標準偏差)。\n割らない (`false`) か、指定した値で割ります。"
   },
+  "TableInput#summary": {
+    "hash": "1f44da36acd2",
+    "en": "A table given to the table functions: names and levels may be left out (then \"\", and \"1\", \"2\", ...).",
+    "ja": "表の関数に与える表です。名前と水準は省略できます (その場合は \"\" と、\"1\"、\"2\"、...)。"
+  },
   "TableOptions#summary": {
     "hash": "2d079e5ec645",
     "en": "Options for {@link table}.",
@@ -1408,6 +1493,41 @@
     "hash": "039814b7ea52",
     "en": "How ties are ranked, as R's `ties.method`.",
     "ja": "同順位の値の順位の付け方。R の `ties.method` と同じです。"
+  },
+  "XtabsOptions#summary": {
+    "hash": "7ed315f9606f",
+    "en": "Options for {@link xtabs}.",
+    "ja": "{@link xtabs} のオプションです。"
+  },
+  "XtabsOptions.addNA#summary": {
+    "hash": "efb9d5e2f20f",
+    "en": "Count missing values as a level `\"NA\"`, the last (R's `addNA = TRUE`). Default `false`: such rows are left out.",
+    "ja": "欠測値を、最後の水準 `\"NA\"` として数えます (R の `addNA = TRUE`)。既定は `false` で、その場合はそのような行を除外します。"
+  },
+  "XtabsOptions.dropUnusedLevels#summary": {
+    "hash": "f4785832f4ef",
+    "en": "Leave out the levels with no row (R's `drop.unused.levels`). Default `false`.",
+    "ja": "該当する行がない水準を除きます (R の `drop.unused.levels`)。既定は `false` です。"
+  },
+  "XtabsOptions.levels#summary": {
+    "hash": "f9e382b09682",
+    "en": "The levels of factors, by column (as `factor(x, levels = ...)`); values not among them are missing.",
+    "ja": "因子の水準です。列ごとに指定します (`factor(x, levels = ...)` と同じ)。これに含まれない値は欠測として扱います。"
+  },
+  "XtabsOptions.weights#summary": {
+    "hash": "55b923c1b508",
+    "en": "Weights to sum instead of counting rows (as a left-hand side): an array parallel to the rows, or a column's name.",
+    "ja": "行を数える代わりに合計する重みです (左辺と同様)。行に対応する配列、または列の名前を指定します。"
+  },
+  "addmargins#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "addmargins#summary": {
+    "hash": "02ade700fe43",
+    "en": "The table with margins added: a level `\"Sum\"` on each given dimension holding the sums over it, one dimension after\nanother (so with two the corner holds the total). Equivalent to R's `addmargins()`. One function serves all the margins.",
+    "ja": "周辺を加えた表です。指定した各次元に、その次元に沿った和を持つ水準 `\"Sum\"` を、1 つの次元ずつ順に加えます (2 つ指定すると、角に総和が入ります)。R の `addmargins()` と同等です。1 つの関数がすべての周辺に使われます。"
   },
   "boxplotStats#@example": {
     "hash": "f2167be5edf2",
@@ -1639,6 +1759,16 @@
     "en": "Tukey's five-number summary (minimum, lower hinge, median, upper hinge, maximum). Equivalent to R's `fivenum()`.\n`NaN` values are dropped.",
     "ja": "Tukey の五数要約 (最小値、下側ヒンジ、中央値、上側ヒンジ、最大値)。R の `fivenum()` と同等です。\n`NaN` の値は除外されます。"
   },
+  "ftable#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ftable#summary": {
+    "hash": "1ae86cf249ea",
+    "en": "A flat table: a contingency table of any dimension written as a matrix, some dimensions in the rows and the others\nin the columns. Equivalent to R's `ftable()`. For a table; dimensions in neither `rowVars` nor `colVars` are summed\nover.",
+    "ja": "平坦な表です。任意の次元の分割表を行列の形で表し、一部の次元を行に、残りを列に置きます。R の `ftable()` と同等です。表を対象とし、`rowVars` にも `colVars` にも含まれない次元は和をとります。"
+  },
   "geometricMean#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1693,6 +1823,16 @@
     "hash": "c0c189cab60d",
     "en": "Median absolute deviation, scaled. Equivalent to R's `mad()`.",
     "ja": "中央絶対偏差 (スケール調整済み)。R の `mad()` と同等です。"
+  },
+  "marginTable#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "marginTable#summary": {
+    "hash": "4f47857e59c5",
+    "en": "The sums of a table over the dimensions not given; with no margin, the total as a table of no dimension (`counts` of\none value). Equivalent to R's `margin.table()` and `marginSums()`.",
+    "ja": "指定しなかった次元について合計した表です。周辺を指定しない場合は、次元のない表 (`counts` が 1 つの値) として総和を返します。R の `margin.table()` および `marginSums()` と同等です。"
   },
   "mean#@example": {
     "hash": "f2167be5edf2",
@@ -1828,6 +1968,16 @@
     "hash": "0bcdbd340bce",
     "en": "Product of the values. Equivalent to R's `prod()`. 1 for an empty vector.",
     "ja": "値の積。R の `prod()` と同等です。空のベクトルの場合は 1 です。"
+  },
+  "propTable#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "propTable#summary": {
+    "hash": "abe83b57e8a5",
+    "en": "The table divided by its total, or by the sums over the dimensions not given (proportions within each level of the\ngiven dimensions). Equivalent to R's `prop.table()` and `proportions()`. NaN where a sum is 0.",
+    "ja": "表を総和で割ったもの、または指定しなかった次元についての和で割ったもの (指定した次元の各水準内の割合) です。R の `prop.table()` および `proportions()` と同等です。和が 0 の位置は NaN です。"
   },
   "qcc#@param data": {
     "hash": "3456f84969bf",
@@ -2083,5 +2233,20 @@
     "hash": "63f7fc2854a8",
     "en": "Weighted mean `sum(x w) / sum(w)`. Equivalent to R's `weighted.mean()`. Values with weight 0 do not enter the\nnumerator (even if infinite or NaN), and `naRm` drops missing values of `x` with their weights.",
     "ja": "重み付き平均 `sum(x w) / sum(w)`。R の `weighted.mean()` と同等です。重みが 0 の値は、\n(無限大や NaN であっても) 分子には入りません。`naRm` を指定すると、`x` の欠測値はその重みとともに除外されます。"
+  },
+  "xtabs#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "xtabs#@throws": {
+    "hash": "8cb119448caa",
+    "en": "RangeError for a malformed formula, an unknown column, or both a left-hand side and `weights`.",
+    "ja": "式の形式が不正な場合、未知の列を指定した場合、または左辺と `weights` の両方を指定した場合は RangeError を投げます。"
+  },
+  "xtabs#summary": {
+    "hash": "001104ba2336",
+    "en": "Contingency table of the rows of a data frame by the variables of a formula: `\"~ a + b\"` counts the rows, `\"n ~ a +\nb\"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are\nleft out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing\norder, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`).",
+    "ja": "データフレームの行を、式の変数で分類した分割表です。`\"~ a + b\"` は行を数え、`\"n ~ a +\nb\"` は列 `n` を合計します (`weights` を指定してもかまいません)。R の `xtabs()` と同等です。変数に欠測値のある行は、`addNA` を指定しない限り除外されます。文字列の列の水準はコードポイント順 (R ではロケール順)、数値は昇順に並べられ、`levels` を指定すると因子の水準がその順序になります (使われない水準は、`dropUnusedLevels` を指定しない限り残ります)。"
   }
 }

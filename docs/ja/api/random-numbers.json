@@ -239,6 +239,21 @@
     "en": "Random two-way tables with given row and column totals. Equivalent to R's `r2dtable()`.\n\nUses Patefield's (1981) algorithm and consumes the same uniforms as R, so after `setSeed` the tables are R's.\nEach table is returned as an array of rows (R returns a list of matrices).",
     "ja": "行和と列和を与えた 2 元分割表の乱数。R の `r2dtable()` と同等です。\n\nPatefield (1981) のアルゴリズムを使い、R と同じ一様乱数を消費するので、`setSeed` の後では表も R と同じになります。\n各表は行の配列として返されます (R は行列のリストを返します)。"
   },
+  "rWishart#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "rWishart#@throws": {
+    "hash": "dbdc6dae212d",
+    "en": "RangeError for a Sigma that is not positive definite or df < p (\"inconsistent degrees of freedom and dimension\").",
+    "ja": "Sigma が正定値でない場合、または df < p の場合は RangeError を投げます (\"inconsistent degrees of freedom and dimension\")。"
+  },
+  "rWishart#summary": {
+    "hash": "49dbc062200c",
+    "en": "Random matrices from the Wishart distribution W_p(Sigma, df), the distribution of X'X for df rows X_i ~ N_p(0,\nSigma). Equivalent to R's `rWishart()`. The same draws after `setSeed`. Returns an array of n p x p matrices\n(R: a p x p x n array).",
+    "ja": "ウィシャート分布 W_p(Sigma, df) からの乱数行列です。df 行の X_i ~ N_p(0, Sigma) に対する X'X の分布です。R の `rWishart()` と同等です。`setSeed` の後は同じ値が得られます。p x p 行列を n 個並べた配列を返します (R では p x p x n の配列)。"
+  },
   "rarcsine#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",

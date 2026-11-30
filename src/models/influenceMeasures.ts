@@ -241,7 +241,7 @@ function influenceOf(b: InfluenceBase): LmInfluence {
 /**
  * The basic quantities of the influence diagnostics of a linear model: the leverages, the change of the coefficients
  * when each row is left out, the residual standard error without each row and the weighted residuals, one entry per
- * row of non-zero weight. Equivalent to R's `lm.influence()` (`influence()`). For an `lm` fit; with one residual
+ * row of non-zero weight. Equivalent to R's `lm.influence()` and `influence()`. For an `lm` fit; with one residual
  * degree of freedom `sigma` is NaN.
  *
  * @example
@@ -390,7 +390,7 @@ export function lmInfluenceMeasures(fit: LmResult): InfluenceMeasures {
  * The basic quantities of the influence diagnostics of a generalized linear model (from its last weighted least
  * squares step): the leverages, the change of the coefficients when each row is left out, the residual standard error
  * without each row (from the weighted working residuals) and the weighted working residuals, one entry per row of
- * non-zero prior weight. Equivalent to R's `lm.influence()` (`influence()`) for a glm (R 4.6). For a `glm` fit.
+ * non-zero prior weight. Equivalent to R's `lm.influence()` and `influence()`. For a `glm` fit, with R 4.6's definitions.
  *
  * @example
  * ```ts
@@ -406,7 +406,7 @@ export function glmInfluence(fit: GlmResult): LmInfluence {
 
 /**
  * The approximate change of each coefficient when each row is left out (one step of the weighted least squares), for
- * a `glm` fit. Equivalent to R's `dfbeta()` (R 4.6, the working residuals and weights).
+ * a `glm` fit. Equivalent to R's `dfbeta()`. As R 4.6, from the working residuals and weights.
  *
  * @example
  * ```ts
@@ -420,7 +420,7 @@ export function glmDfbeta(fit: GlmResult): number[][] {
 }
 
 /**
- * dfbeta in units of the standard errors, for a `glm` fit. Equivalent to R's `dfbetas()` (R 4.6): the standard error
+ * dfbeta in units of the standard errors, for a `glm` fit. Equivalent to R's `dfbetas()`. As R 4.6: the standard error
  * without the row for an estimated dispersion, with the dispersion 1 for binomial and poisson.
  *
  * @example
@@ -435,8 +435,8 @@ export function glmDfbetas(fit: GlmResult): number[][] {
 }
 
 /**
- * DFFITS of a generalized linear model, from the weighted working residuals. Equivalent to R's `dffits()` (R 4.6). For
- * a `glm` fit.
+ * DFFITS of a generalized linear model, from the weighted working residuals. Equivalent to R's `dffits()`. As R 4.6,
+ * for a `glm` fit.
  *
  * @example
  * ```ts
@@ -452,7 +452,7 @@ export function glmDffits(fit: GlmResult): number[] {
 /**
  * COVRATIO of a generalized linear model, 1 / ((1 - h) ((d - 1 + t^2) / d)^p) with t the weighted working residual over
  * sigma(i) sqrt(1 - h) (sigma(i) 1 for binomial and poisson).
- * Equivalent to R's `covratio()` (R 4.6). For a `glm` fit.
+ * Equivalent to R's `covratio()`. As R 4.6, for a `glm` fit.
  *
  * @example
  * ```ts
@@ -468,7 +468,7 @@ export function glmCovratio(fit: GlmResult): number[] {
 /**
  * The studentized residuals of a generalized linear model: the Pearson residuals over sigma(i) sqrt(1 - h) (sigma(i)
  * from the fit's weighted working residuals without the row; 1 for binomial and poisson), one per row of non-zero
- * prior weight. Equivalent to R's `rstudent()` for a glm (R 4.6). NaN for a row of leverage 1.
+ * prior weight. Equivalent to R's `rstudent()`. As R 4.6, for a `glm` fit; NaN for a row of leverage 1.
  *
  * @example
  * ```ts
@@ -483,7 +483,7 @@ export function glmRstudent(fit: GlmResult): number[] {
 
 /**
  * The influence diagnostics of a generalized linear model in one table, with R's flags. Equivalent to R's
- * `influence.measures()` for a glm (R 4.6). For a `glm` fit.
+ * `influence.measures()`. As R 4.6, for a `glm` fit.
  *
  * @example
  * ```ts

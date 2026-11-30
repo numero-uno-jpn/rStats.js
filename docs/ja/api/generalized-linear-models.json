@@ -714,6 +714,46 @@
     "en": "Cook's distances, for the rows of non-zero prior weight, for a `glm` fit. Equivalent to R's `cooks.distance()`.",
     "ja": "`glm` の当てはめについて、事前重みが 0 でない行の Cook の距離です。R の `cooks.distance()` と同等です。"
   },
+  "glmCovratio#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "glmCovratio#summary": {
+    "hash": "9ada5d8c4826",
+    "en": "COVRATIO of a generalized linear model, 1 / ((1 - h) ((d - 1 + t^2) / d)^p) with t the weighted working residual over\nsigma(i) sqrt(1 - h) (sigma(i) 1 for binomial and poisson).\nEquivalent to R's `covratio()`. As R 4.6, for a `glm` fit.",
+    "ja": "一般化線形モデルの COVRATIO です。1 / ((1 - h) ((d - 1 + t^2) / d)^p) で、t は重み付き作業残差を sigma(i) sqrt(1 - h) で割ったものです (sigma(i) は二項分布とポアソン分布では 1)。R の `covratio()` と同等です。R 4.6 と同じく、`glm` の当てはめ結果を対象とします。"
+  },
+  "glmDfbeta#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "glmDfbeta#summary": {
+    "hash": "a71cd6258cd4",
+    "en": "The approximate change of each coefficient when each row is left out (one step of the weighted least squares), for\na `glm` fit. Equivalent to R's `dfbeta()`. As R 4.6, from the working residuals and weights.",
+    "ja": "各行を除いたときの各係数のおおよその変化です (重み付き最小二乗法の 1 ステップ)。`glm` の当てはめ結果を対象とします。R の `dfbeta()` と同等です。R 4.6 と同じく、作業残差と重みから求めます。"
+  },
+  "glmDfbetas#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "glmDfbetas#summary": {
+    "hash": "b7e5a17ec0a5",
+    "en": "dfbeta in units of the standard errors, for a `glm` fit. Equivalent to R's `dfbetas()`. As R 4.6: the standard error\nwithout the row for an estimated dispersion, with the dispersion 1 for binomial and poisson.",
+    "ja": "標準誤差を単位として表した dfbeta です。`glm` の当てはめ結果を対象とします。R の `dfbetas()` と同等です。R 4.6 と同じく、分散パラメータを推定する場合はその行を除いた標準誤差を使い、二項分布とポアソン分布では分散パラメータを 1 とします。"
+  },
+  "glmDffits#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "glmDffits#summary": {
+    "hash": "c9eb1209801e",
+    "en": "DFFITS of a generalized linear model, from the weighted working residuals. Equivalent to R's `dffits()`. As R 4.6,\nfor a `glm` fit.",
+    "ja": "一般化線形モデルの DFFITS です。重み付き作業残差から求めます。R の `dffits()` と同等です。R 4.6 と同じく、`glm` の当てはめ結果を対象とします。"
+  },
   "glmHatvalues#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -723,6 +763,26 @@
     "hash": "bc0d681dcfa7",
     "en": "Diagonal of the hat matrix of the last weighted least squares step, for the rows of non-zero prior weight, for a\n`glm` fit. Equivalent to R's `hatvalues()`.",
     "ja": "`glm` の当てはめについて、事前重みが 0 でない行の、最後の重み付き最小二乗ステップのハット行列の対角成分です。\nR の `hatvalues()` と同等です。"
+  },
+  "glmInfluence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "glmInfluence#summary": {
+    "hash": "215fdf55bf8e",
+    "en": "The basic quantities of the influence diagnostics of a generalized linear model (from its last weighted least\nsquares step): the leverages, the change of the coefficients when each row is left out, the residual standard error\nwithout each row (from the weighted working residuals) and the weighted working residuals, one entry per row of\nnon-zero prior weight. Equivalent to R's `lm.influence()` and `influence()`. For a `glm` fit, with R 4.6's definitions.",
+    "ja": "一般化線形モデルの影響診断の基本量です (最後の重み付き最小二乗法のステップから求めます)。てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差 (重み付き作業残差から求めます)、重み付き作業残差を、事前重みが 0 でない行ごとに 1 つ返します。R の `lm.influence()` および `influence()` と同等です。`glm` の当てはめ結果を対象とし、定義は R 4.6 に従います。"
+  },
+  "glmInfluenceMeasures#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "glmInfluenceMeasures#summary": {
+    "hash": "fbd5da59843d",
+    "en": "The influence diagnostics of a generalized linear model in one table, with R's flags. Equivalent to R's\n`influence.measures()`. As R 4.6, for a `glm` fit.",
+    "ja": "一般化線形モデルの影響診断を、R と同じ判定とともに 1 つの表にまとめたものです。R の `influence.measures()` と同等です。R 4.6 と同じく、`glm` の当てはめ結果を対象とします。"
   },
   "glmPredict#@example": {
     "hash": "f2167be5edf2",
@@ -783,6 +843,16 @@
     "hash": "2e663834b3aa",
     "en": "Standardized Pearson (default) or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit.\nEquivalent to R's `rstandard()`. The residuals are divided by sigma sqrt(1 - h), sigma the square root of the\ndispersion, as R 4.6, whose default type is `\"pearson\"` (R before 4.6: `\"deviance\"`).",
     "ja": "`glm` の当てはめについて、事前重みが 0 でない行の標準化 Pearson 残差 (既定) または標準化逸脱度残差です。\nR の `rstandard()` と同等です。残差は sigma sqrt(1 - h) で割ります (sigma は分散パラメータの平方根。R 4.6 と同じ)。R 4.6 の既定の type は `\"pearson\"` で、R 4.6 より前は `\"deviance\"` です。"
+  },
+  "glmRstudent#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "glmRstudent#summary": {
+    "hash": "39b966e15c03",
+    "en": "The studentized residuals of a generalized linear model: the Pearson residuals over sigma(i) sqrt(1 - h) (sigma(i)\nfrom the fit's weighted working residuals without the row; 1 for binomial and poisson), one per row of non-zero\nprior weight. Equivalent to R's `rstudent()`. As R 4.6, for a `glm` fit; NaN for a row of leverage 1.",
+    "ja": "一般化線形モデルのスチューデント化残差です。Pearson 残差を sigma(i) sqrt(1 - h) で割ったもので、sigma(i) はその行を除いた重み付き作業残差から求めます (二項分布とポアソン分布では 1)。事前重みが 0 でない行ごとに 1 つ返します。R の `rstudent()` と同等です。R 4.6 と同じく、`glm` の当てはめ結果を対象とし、てこ比が 1 の行では NaN です。"
   },
   "glmSummary#@example": {
     "hash": "f2167be5edf2",

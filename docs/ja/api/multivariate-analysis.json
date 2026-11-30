@@ -369,6 +369,61 @@
     "en": "Double-centered squared-distance matrix when xRet is true; otherwise null.",
     "ja": "xRet が true の場合は二重中心化した平方距離行列、それ以外の場合は null です。"
   },
+  "CovWtOptions#summary": {
+    "hash": "696e368ab6c4",
+    "en": "Options for {@link covWt}.",
+    "ja": "{@link covWt} のオプションです。"
+  },
+  "CovWtOptions.center#summary": {
+    "hash": "f11ba156e5f1",
+    "en": "`true` (default): centre at the weighted means; `false`: no centring; or the centre to use.",
+    "ja": "`true` (既定): 重み付き平均で中心化します。`false`: 中心化しません。または、使う中心を指定します。"
+  },
+  "CovWtOptions.cor#summary": {
+    "hash": "2bbd6f2d0441",
+    "en": "Also return the correlation matrix. Default `false`.",
+    "ja": "相関行列も返します。既定は `false` です。"
+  },
+  "CovWtOptions.method#summary": {
+    "hash": "e99f41ae3456",
+    "en": "`\"unbiased\"` (default): divide by 1 - sum(w^2) (w the scaled weights); `\"ML\"`: the maximum-likelihood estimate.",
+    "ja": "`\"unbiased\"` (既定): 1 - sum(w^2) で割ります (w は規格化した重み)。`\"ML\"`: 最尤推定値です。"
+  },
+  "CovWtOptions.wt#summary": {
+    "hash": "5046624cbf98",
+    "en": "Non-negative weights of the rows (scaled to sum 1). Default: equal weights.",
+    "ja": "各行の非負の重みです (和が 1 になるよう規格化されます)。既定は等しい重みです。"
+  },
+  "CovWtResult#summary": {
+    "hash": "4815458fe6ac",
+    "en": "Result of {@link covWt}.",
+    "ja": "{@link covWt} の結果です。"
+  },
+  "CovWtResult.center#summary": {
+    "hash": "d8cc24e60737",
+    "en": "The centre used (`false` without centring, as R's 0).",
+    "ja": "使われた中心です (中心化しない場合は `false` で、R の 0 に当たります)。"
+  },
+  "CovWtResult.cor#summary": {
+    "hash": "a406c06975f2",
+    "en": "The correlation matrix, with `cor: true`.",
+    "ja": "相関行列です。`cor: true` のときに返されます。"
+  },
+  "CovWtResult.cov#summary": {
+    "hash": "01973cd2a0a4",
+    "en": "The weighted covariance matrix.",
+    "ja": "重み付き共分散行列です。"
+  },
+  "CovWtResult.nObs#summary": {
+    "hash": "6fe3c8679d9a",
+    "en": "The number of rows.",
+    "ja": "行数です。"
+  },
+  "CovWtResult.wt#summary": {
+    "hash": "89b065806de4",
+    "en": "The weights scaled to sum 1, when weights were given.",
+    "ja": "和が 1 になるよう規格化した重みです。重みを指定したときに返されます。"
+  },
   "CutreeOptions.h#summary": {
     "hash": "5efafa1d8535",
     "en": "Merge-height cutoff; a vector requests one partition per element.",
@@ -874,6 +929,16 @@
     "en": "Numeric matrix entries in row-major order.",
     "ja": "行優先順の数値行列要素。"
   },
+  "MahalanobisOptions#summary": {
+    "hash": "73a220234d63",
+    "en": "Options for {@link mahalanobis}.",
+    "ja": "{@link mahalanobis} のオプションです。"
+  },
+  "MahalanobisOptions.inverted#summary": {
+    "hash": "994942f81377",
+    "en": "`cov` is already the inverse of the covariance matrix. Default `false`.",
+    "ja": "`cov` が既に共分散行列の逆行列であることを示します。既定は `false` です。"
+  },
   "ManovaFit#summary": {
     "hash": "7eeec5b1d462",
     "en": "A fitted sequential MANOVA model.",
@@ -1294,6 +1359,71 @@
     "en": "One-based variable indices treated as supplementary.",
     "ja": "補助として扱う変数の 1 始まりのインデックスです。"
   },
+  "PrincompOptions#summary": {
+    "hash": "292ea5a34b61",
+    "en": "Options for {@link princomp}.",
+    "ja": "{@link princomp} のオプションです。"
+  },
+  "PrincompOptions.cor#summary": {
+    "hash": "6a52d603d88e",
+    "en": "Use the correlation matrix (the variables scaled to unit variance). Default `false`.",
+    "ja": "相関行列を使います (変数を単位分散にスケーリングします)。既定は `false` です。"
+  },
+  "PrincompOptions.covmat#summary": {
+    "hash": "e3b9d26a02cc",
+    "en": "A covariance matrix to use instead of the data's (then `x` may be `null` and there are no scores).",
+    "ja": "データの代わりに使う共分散行列です (この場合 `x` は `null` でもよく、得点は返りません)。"
+  },
+  "PrincompOptions.scores#summary": {
+    "hash": "6c1c259358ab",
+    "en": "Return the scores. Default `true`.",
+    "ja": "得点を返します。既定は `true` です。"
+  },
+  "PrincompResult#summary": {
+    "hash": "91605a7002ee",
+    "en": "Result of {@link princomp}.",
+    "ja": "{@link princomp} の結果です。"
+  },
+  "PrincompResult.center#summary": {
+    "hash": "b3bba6cf9cd0",
+    "en": "The centring (NaN with a given covmat).",
+    "ja": "中心化に使った値です (covmat を指定した場合は NaN)。"
+  },
+  "PrincompResult.loadings#summary": {
+    "hash": "6db6b0df245b",
+    "en": "The loadings: the eigenvectors as columns (variables x components), each oriented so that its largest absolute element is positive.",
+    "ja": "負荷量です。固有ベクトルを列とし (変数 x 成分)、各列は絶対値が最大の要素が正になる向きにそろえます。"
+  },
+  "PrincompResult.nObs#summary": {
+    "hash": "a588930787e3",
+    "en": "The number of rows (NaN with a given covmat).",
+    "ja": "行数です (covmat を指定した場合は NaN)。"
+  },
+  "PrincompResult.scale#summary": {
+    "hash": "1a9fe9a85fee",
+    "en": "The scaling: 1, or the standard deviations (divisor n) with `cor`.",
+    "ja": "スケーリングに使った値です。1、または `cor` のときは標準偏差 (除数は n) です。"
+  },
+  "PrincompResult.scores#summary": {
+    "hash": "1b00ebc88e1b",
+    "en": "The scores (rows x components), when there are data and `scores` is not false.",
+    "ja": "得点です (行 x 成分)。データがあり、`scores` が false でない場合に返されます。"
+  },
+  "PrincompResult.sdev#summary": {
+    "hash": "a4d64dc57ff4",
+    "en": "The standard deviations of the components (the square roots of the eigenvalues).",
+    "ja": "各成分の標準偏差です (固有値の平方根)。"
+  },
+  "PromaxOptions#summary": {
+    "hash": "7a06965228f7",
+    "en": "Options for {@link promax}.",
+    "ja": "{@link promax} のオプションです。"
+  },
+  "PromaxOptions.m#summary": {
+    "hash": "ef5a54087b65",
+    "en": "The power of the target (Hendrickson and White's m). Default `4`.",
+    "ja": "目標行列のべき乗です (Hendrickson と White の m)。既定は `4` です。"
+  },
   "SammonInputTable#summary": {
     "hash": "e8139c74bbd2",
     "en": "A labelled square dissimilarity matrix.",
@@ -1404,6 +1534,21 @@
     "en": "Normalized Sammon stress at this iteration.",
     "ja": "この反復における正規化された Sammon ストレスです。"
   },
+  "VarimaxOptions#summary": {
+    "hash": "e91cdc454363",
+    "en": "Options for {@link varimax}.",
+    "ja": "{@link varimax} のオプションです。"
+  },
+  "VarimaxOptions.eps#summary": {
+    "hash": "8c1e2c518f99",
+    "en": "The relative tolerance of the criterion's increase that stops the iterations. Default `1e-5`.",
+    "ja": "反復を止める、基準の増加の相対許容誤差です。既定は `1e-5` です。"
+  },
+  "VarimaxOptions.normalize#summary": {
+    "hash": "38ae524f1d3d",
+    "en": "Kaiser normalisation (the rows scaled to unit length during the rotation). Default `true`.",
+    "ja": "Kaiser の正規化です (回転中、各行を単位長にスケーリングします)。既定は `true` です。"
+  },
   "asDist#summary": {
     "hash": "c5427c6f2769",
     "en": "Convert a square matrix using only its lower triangle. Equivalent to R's `as.dist()`.\nAn existing DistResult is returned unchanged.",
@@ -1448,6 +1593,31 @@
     "hash": "8eeb2e2817e3",
     "en": "Classical (metric) multidimensional scaling of a dissimilarity structure.\nEquivalent to R's `cmdscale()`.",
     "ja": "非類似度構造の古典的 (計量) 多次元尺度法です。\nR の `cmdscale()` と同等です。"
+  },
+  "cov2cor#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "cov2cor#summary": {
+    "hash": "0fdb3683f4b8",
+    "en": "The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to\nR's `cov2cor()`.",
+    "ja": "共分散行列から求めた相関行列です。V_ij / sqrt(V_ii V_jj) で、対角成分は厳密に 1 です。R の `cov2cor()` と同等です。"
+  },
+  "covWt#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "covWt#@throws": {
+    "hash": "0c5b4231adc2",
+    "en": "RangeError for negative weights or weights that do not sum to a positive number.",
+    "ja": "重みが負の場合、または重みの和が正でない場合は RangeError を投げます。"
+  },
+  "covWt#summary": {
+    "hash": "1b309b84d0e1",
+    "en": "Weighted covariance (and correlation) matrix of the rows of `x`. Equivalent to R's `cov.wt()`. The weights are\nscaled to sum 1; the unbiased estimate divides the weighted cross-products by 1 - sum(w^2).",
+    "ja": "`x` の行についての重み付き共分散行列 (と相関行列) です。R の `cov.wt()` と同等です。重みは和が 1 になるよう規格化され、不偏推定値は重み付きの積和を 1 - sum(w^2) で割ります。"
   },
   "cutree#summary": {
     "hash": "14ccc61484ed",
@@ -1554,6 +1724,21 @@
     "en": "Plug-in prediction for a fitted {@link lda} model. Equivalent to R's `predict.lda()`. The plug-in method only.",
     "ja": "当てはめ済みの {@link lda} モデルに対するプラグイン予測です。R の `predict.lda()` と同等です。プラグイン法のみをサポートします。"
   },
+  "mahalanobis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mahalanobis#@throws": {
+    "hash": "c675acd2c7b4",
+    "en": "RangeError for mismatched dimensions or a singular `cov`.",
+    "ja": "次元が合わない場合、または `cov` が特異な場合は RangeError を投げます。"
+  },
+  "mahalanobis#summary": {
+    "hash": "071d470ccdc9",
+    "en": "Squared Mahalanobis distances (x - center)' cov^-1 (x - center) of the rows of `x` (a vector is one row). Equivalent\nto R's `mahalanobis()`. `center` `false` means no centring.",
+    "ja": "`x` の各行の Mahalanobis の平方距離 (x - center)' cov^-1 (x - center) です (ベクトルは 1 行として扱います)。R の `mahalanobis()` と同等です。`center` が `false` のときは中心化しません。"
+  },
   "manova#@param data": {
     "hash": "41fb976d58fa",
     "en": "Data frame.",
@@ -1594,9 +1779,64 @@
     "en": "Computes multiple correspondence analysis for categorical columns.\nEquivalent to R's `ca::mjca()`.",
     "ja": "カテゴリ列の多重対応分析を計算します。\nR の `ca::mjca()` と同等です。"
   },
+  "princomp#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "princomp#@throws": {
+    "hash": "85364abc1a41",
+    "en": "RangeError for fewer rows than columns, or a covariance matrix that is not non-negative definite.",
+    "ja": "行数が列数より少ない場合、または共分散行列が非負定値でない場合は RangeError を投げます。"
+  },
+  "princomp#summary": {
+    "hash": "e3719308e9d6",
+    "en": "Principal components analysis by the eigenvectors of the covariance (divisor n) or correlation matrix. Equivalent\nto R's `princomp()`. The loadings' signs are fixed by making each column's largest absolute element positive (R's\nare LAPACK's, so they can differ by sign).",
+    "ja": "共分散行列 (除数は n) または相関行列の固有ベクトルによる主成分分析です。R の `princomp()` と同等です。負荷量の符号は、各列の絶対値が最大の要素が正になるように定めます (R の符号は LAPACK によるため、符号が異なることがあります)。"
+  },
+  "princompPredict#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "princompPredict#summary": {
+    "hash": "fc30153a3889",
+    "en": "The scores of new rows on the components of a `princomp` fit: (x - center) / scale times the loadings. Equivalent\nto R's `predict.princomp()`.",
+    "ja": "`princomp` の当てはめ結果の成分に対する、新しい行の得点です。(x - center) / scale に負荷量を掛けたものです。R の `predict.princomp()` と同等です。"
+  },
+  "princompSummary#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "princompSummary#summary": {
+    "hash": "0132acda1294",
+    "en": "The importance of the components of a `princomp` fit: their standard deviations, proportions of the variance and\ncumulative proportions. Equivalent to R's `summary.princomp()`.",
+    "ja": "`princomp` の当てはめ結果の成分の重要度です。標準偏差、分散の比率、累積比率を返します。R の `summary.princomp()` と同等です。"
+  },
+  "promax#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "promax#summary": {
+    "hash": "b8fdfe0de046",
+    "en": "Promax (oblique) rotation of a loadings matrix after a normalised varimax. Equivalent to R's `promax()`. Returns the\nrotated loadings and the rotation matrix (loadings = x rotmat).",
+    "ja": "正規化した varimax の後に行う、負荷量行列の Promax (斜交) 回転です。R の `promax()` と同等です。回転後の負荷量と回転行列を返します (loadings = x rotmat)。"
+  },
   "sammon#summary": {
     "hash": "f6d67282fe04",
     "en": "Maps dissimilarities into a lower-dimensional configuration by minimizing Sammon stress.\nEquivalent to R's `MASS::sammon()`.",
     "ja": "Sammon ストレスを最小化して、非類似度を低次元の配置に写像します。\nR の `MASS::sammon()` と同等です。"
+  },
+  "varimax#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "varimax#summary": {
+    "hash": "562c98fe898a",
+    "en": "Varimax rotation of a loadings matrix (variables x factors). Equivalent to R's `varimax()`. Returns the rotated\nloadings and the rotation matrix (loadings = x rotmat).",
+    "ja": "負荷量行列 (変数 x 因子) の varimax 回転です。R の `varimax()` と同等です。回転後の負荷量と回転行列を返します (loadings = x rotmat)。"
   }
 }
