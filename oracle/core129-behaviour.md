@@ -48,8 +48,13 @@ residuals r = sqrt(w) e, the leverages h, s the residual standard error, p the r
 ## The remaining distributions (log 4 to 6)
 
 - `psmirnov(q, sizes, { z?, alternative?, exact?, lowerTail?, logP? })`: the lower tail P(D < q) as R; the upper
-  P(D >= q); ties through `z`; `exact: false` the asymptotic form. `qsmirnov`, `rsmirnov`.
-- `pbirthday(n, { classes?, coincident?, exact? })`, `qbirthday(prob, { classes?, coincident?, exact? })`.
+  P(D >= q), each summed from its own terms; ties through `z`; `exact: false` the limiting form. R's `simulate` and
+  `B` (Monte Carlo) are left out. `qsmirnov(p, sizes, { z?, alternative? })`: the smallest q of the support with
+  P(D < q) >= p, as R (log 10); exact only. `rsmirnov`: Choice 6.
+- `pbirthday(n, { classes?, coincident?, exact? })`: exact for 2; for 3 or more R's approximation (found in log 9:
+  P = 1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1))))), 0 for n < k, 1 for n > c (k - 1)), or the exact
+  occupancy probability with `exact: true` (doubling over the classes; the help page's exact 187 and 1181 reproduced).
+  `qbirthday(prob, ...)`: the smallest n with pbirthday(n) >= prob; c (k - 1) + 1 at prob 1.
 - `rWishart(n, df, sigma)`: R's stream (log 5: per column the chi-squared then the normals above, W = (UR)'(UR)).
 
 ## Choices (R not imitated, or decided for rStats.js)
@@ -77,3 +82,6 @@ recommended for now, 6 is probed further), to be confirmed.
 6. **[open: probing] rsmirnov's random stream**: R's draws are reproduced for a first sample of one value, not yet for more (log 6).
    Recommended: probe further for a bounded time; if not found, rStats.js's own draw of the same distribution (exact,
    from the stream in its own way), documented as not R's stream (as rbinom's BTPE, D0427).
+7. **[provisional: as recommended, to confirm] psmirnov with log.p** (log 10): R replaces the whole vector by a Monte
+   Carlo approximation (B = 2000, with a warning) when one q > 0 has probability 0 (its log, -Inf, is taken as a failed
+   exact computation). Recommended: the log of the exact probabilities (-Inf where 0), documented; a candidate report.

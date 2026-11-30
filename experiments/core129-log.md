@@ -118,3 +118,28 @@ Also found while implementing: glm's covratio takes t from the weighted working 
 binomial and poisson), not from the Pearson residuals of rstudent: with rstudent's t the first binomial row was
 1.701971 against R's 1.701963 (section 7e's 1.05865 against 1.05866 was this, not rounding); with wr every value of
 glm_binomial, glm_poisson and glm_gamma agrees within 1e-10.
+
+## 9. pbirthday's approximation (core129-birthday*.R, 2026-12-01)
+
+The help page says the formula is approximate for coincident > 2 (Diaconis and Mosteller 1989) and gives no formula.
+- 9 (designed probes): with lambda = -log(1 - P) and m1 = n^k / (c^(k-1) k!), the ratio r = lambda / m1 depends on
+  x = n / c and k only; -log(r) / x tends to k / (k + 1) as x -> 0 (0.7498 for k = 3, 0.7999 for 4, 0.8333 for 5) and
+  the remainder is (1 / (2 (k + 1)^2)) x^2 to second order, the expansion of -x - log(1 - x / (k + 1)).
+- 9b: **P = 1 - exp(-n^k exp(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1)))))** for k >= 3 reproduces R within 1e-14 over
+  n 3 to 731, classes 30, 365, 1000, k 3, 4, 6, 10, except: P = 0 for n < k, and P = 1 for n > c (k - 1) (a
+  coincidence is certain; the formula goes negative there). n is used as given (88.4 gives a value between 88 and 89);
+  for k = 2 the exact product over i = 0, 1, ..., i < n (23.5 gives the value of 23). qbirthday is the smallest n with
+  pbirthday >= prob (every case of 30 checked: P(n - 1) < prob <= P(n)); qbirthday(0) = 1, qbirthday(1) = c (k - 1) + 1.
+
+## 10. psmirnov's log.p and qsmirnov's definition (core129-smirnovlog*.R, 2026-12-01)
+
+- Experiment 4's `psmirnov(q, log.p = TRUE)` was not the log of the exact values: exp of it gave multiples of 1/2000
+  (0.003, 0.05, 0.2515, ...), a Monte Carlo approximation with the default B = 2000. 10: for q = (0.2, 0.25, 0.5) the
+  log of the exact values, whatever the seed, and the stream is not used. 10b: the fallback happens when the vector
+  contains a q > 0 whose probability is 0 (q = 0.1 for sizes 5 and 7), together with any other q; R warns "computation
+  of exact probability failed, returning Monte Carlo approximation" and returns a simulation for every element (q = 0
+  alone, or 0.1 alone, gives 0 exactly). The log of 0 (-Inf) is taken as a failure of the exact computation. A candidate
+  R bug (Choice 7): rStats.js gives the log of the exact probabilities, -Inf where it is 0.
+- qsmirnov (found while implementing): R's quantile is the smallest value q of the support with P(D < q) >= p (its own
+  strict lower tail), not P(D <= q) >= p: for sizes 5 and 7, P(D <= 7/35) = 0.0101 and R's qsmirnov(0.01) = 8/35.
+  Every value of experiment 4 agrees with this definition (two-sided, ties, "greater").
