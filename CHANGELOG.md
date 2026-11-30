@@ -9,6 +9,25 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added (1.29.0, R's own statistics, small and much used; in progress on dev/core-1.29)
+
+- **Influence diagnostics of lm and glm** (in `/tests`): `lmInfluence` (R's `lm.influence`), `lmDfbeta`, `lmDfbetas`,
+  `lmDffits`, `lmCovratio`, `lmInfluenceMeasures` (R's `influence.measures` with its flags) and the same for glm
+  (`glmInfluence`, `glmDfbeta`, `glmDfbetas`, `glmDffits`, `glmCovratio`, `glmInfluenceMeasures`) with `glmRstudent`,
+  by R 4.6's definitions for glm (the working residuals and weights; dispersion 1 for binomial and poisson).
+- **Contingency tables** (in `/descriptive`): `xtabs` (counts or sums by a formula's variables, `addNA`, given levels),
+  `ftable`, `addmargins`, `propTable` (R's `prop.table` / `proportions`) and `marginTable` (`margin.table` /
+  `marginSums`), on tables `{ counts, dim, names, levels }` as loglm's.
+- **Multivariate basics** (in `/multivariate`): `mahalanobis`, `covWt`, `cov2cor`, `princomp` with `princompPredict` and
+  `princompSummary`, and `varimax` and `promax` on their own (`normalize`, `eps`, `m`).
+- **Distributions** (in `/distributions`): `psmirnov` and `qsmirnov` (the two-sample Smirnov statistic, exact with ties
+  or limiting), `pbirthday` and `qbirthday` (R's approximation for three or more coincident, found from R's output, or
+  `exact: true`), `rWishart` (R's draws after `setSeed`).
+
+### Changed
+
+- `lmRstudent` is NaN for every row of a fit with one residual degree of freedom (R gives NaN or 0 as rounding falls).
+
 ### Documentation
 
 - **A database of the differences from R** (`differences/`): every item of docs/differences-from-r.md (English and
