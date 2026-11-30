@@ -21,6 +21,8 @@ out$R011 <- local({
   steps_of_repro[[8]] <- run1(s <- splinefun(c(0, 1, 3, 4), c(0, 1, 2, 4), method = "fmm"))
   steps_of_repro[[9]] <- run1(s(2, deriv = 3))
   steps_of_repro[[10]] <- run1((s(2 + h, deriv = 2) - s(2 - h, deriv = 2)) / (2 * h))
+  steps_of_repro[[11]] <- run1(f(3, deriv = 3, extrapol = "cubic"))
+  steps_of_repro[[12]] <- run1(f(3, deriv = 3, extrapol = "linear"))
   steps_of_repro
 })
 pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme", "urca", "tseries")
