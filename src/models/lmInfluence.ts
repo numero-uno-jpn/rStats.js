@@ -110,7 +110,9 @@ export function lmRstudent(fit: LmResult): number[] {
   const s = fit.sigma;
   return r.map((v, i) => {
     const hi = h[i]!;
-    if (!(hi < 1)) return NaN;
+    // one residual degree of freedom: sigma(i) is 0 / 0 (R: NaN or 0 as rounding falls; Choice 1 of
+    // oracle/core129-behaviour.md)
+    if (!(hi < 1) || !(d > 1)) return NaN;
     // in units of s, so that residuals near 1e200 do not overflow when squared
     const u = v / s;
     const si = s * Math.sqrt((d - (u * u) / (1 - hi)) / (d - 1));
