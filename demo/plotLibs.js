@@ -10,8 +10,8 @@ export const LIBS = {
 
 const pending = new Map();
 
-/** Adds a classic script once; resolves when it has run */
-function loadScript(url) {
+/** Adds a classic script once; resolves when it has run (also used by codeFormat.js) */
+export function loadScript(url) {
   if (!pending.has(url)) {
     pending.set(
       url,

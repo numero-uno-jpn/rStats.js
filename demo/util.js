@@ -1,6 +1,7 @@
 // Shared helpers: DOM construction, parsing of user input, number formatting, code generation, copy buttons.
 
 import { t } from "./i18n.js";
+import { formatCode, highlightCode } from "./codeFormat.js";
 
 /**
  * Creates an element. props: class, text, i18n (key for textContent), i18nAttr ({ attr: key }), on ({ event: fn }),
@@ -208,16 +209,56 @@ export function codeBlock(lang, labelKey, testid) {
       },
     },
   });
+  const pre = h("pre", { tabindex: "0" }, code);
   const el = h(
     "div",
     { class: "code-block", "data-testid": testid },
     h("div", { class: "code-head" }, h("span", { class: "code-lang", i18n: labelKey }), status, button),
-    h("pre", { tabindex: "0" }, code),
+    pre,
   );
+  // the code is shown at once as it is, then replaced by its formatted and highlighted form (codeFormat.js) for the
+  // width of the block in characters; it is laid out again when that width changes (a hidden tab shown, the window
+  // resized). A later set() wins over an earlier one that is still formatting.
+  let text = "";
+  let width = 0;
+  let version = 0;
+  const columns = () => {
+    const box = pre.clientWidth;
+    if (!box) return 80; // not laid out yet (a hidden tab): the usual width until it is
+    const cs = getComputedStyle(pre);
+    const inner = box - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const ch = parseFloat(getComputedStyle(code).fontSize) * 0.6; // a monospace character is about 0.6 em wide
+    return Math.max(40, Math.min(100, Math.floor(inner / ch)));
+  };
+  const render = () => {
+    const v = ++version;
+    width = columns();
+    const w = width;
+    (async () => {
+      const formatted = await formatCode(lang, text, w);
+      if (v !== version) return;
+      code.textContent = formatted;
+      const html = await highlightCode(lang, formatted);
+      if (v !== version || html === null) return;
+      code.innerHTML = html;
+      code.classList.add("hljs");
+    })();
+  };
+  if (typeof ResizeObserver === "function") {
+    let timer;
+    new ResizeObserver(() => {
+      if (!text || columns() === width) return;
+      clearTimeout(timer);
+      timer = setTimeout(render, 120);
+    }).observe(pre);
+  }
   return {
     el,
-    set(text) {
-      code.textContent = text;
+    set(src) {
+      text = src;
+      code.textContent = src;
+      code.classList.remove("hljs");
+      render();
     },
   };
 }

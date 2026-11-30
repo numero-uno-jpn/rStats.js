@@ -15,6 +15,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   Japanese) with an id, a class, the verdict on whether R is in error, the reports to R and the package authors and
   their state, and its review; the documents, a status page and a searchable viewer (`docs/differences/index.html`) are
   generated from it (`node scripts/differences.mjs`).
+- **The demo's code is formatted and highlighted**: JavaScript by Prettier, R by the demo's own formatter
+  (`demo/rformat.js`: line breaks only inside brackets and between statements, data vectors packed), both laid out
+  for the width of their block and highlighted by highlight.js (loaded from jsDelivr when a code block is first shown;
+  without them the code is shown as before).
 
 ## 1.28.0 - 2026-11-30
 

@@ -27,6 +27,14 @@ const PLOT_LIBS = {
   "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/dist/plot.umd.min.js": "node_modules/@observablehq/plot/dist/plot.umd.min.js",
   "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.0/plotly.min.js": "node_modules/plotly.js-dist-min/plotly.min.js",
 };
+/** The libraries of the code blocks (demo/codeFormat.js): Prettier and highlight.js, the same versions from node_modules */
+const CODE_LIBS = {
+  "https://cdn.jsdelivr.net/npm/prettier@3.10.1/standalone.js": "node_modules/prettier/standalone.js",
+  "https://cdn.jsdelivr.net/npm/prettier@3.10.1/plugins/babel.js": "node_modules/prettier/plugins/babel.js",
+  "https://cdn.jsdelivr.net/npm/prettier@3.10.1/plugins/estree.js": "node_modules/prettier/plugins/estree.js",
+  "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js": "node_modules/@highlightjs/cdn-assets/highlight.min.js",
+  "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/languages/r.min.js": "node_modules/@highlightjs/cdn-assets/languages/r.min.js",
+};
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -63,7 +71,7 @@ function serveFile(route) {
   return route.fulfill({ status: 200, contentType: MIME[extname(file)] ?? "application/octet-stream", body: readFileSync(file) });
 }
 
-async function openDemo(browser, { cdn = "ok", query = "", contextOptions = {}, plotLibs = "ok" } = {}) {
+async function openDemo(browser, { cdn = "ok", query = "", contextOptions = {}, plotLibs = "ok", codeLibs = "ok" } = {}) {
   const context = await browser.newContext({ locale: "en-US", viewport: { width: 1280, height: 900 }, ...contextOptions });
   const page = await context.newPage();
   const errors = [];
@@ -85,6 +93,13 @@ async function openDemo(browser, { cdn = "ok", query = "", contextOptions = {}, 
   for (const [url, file] of Object.entries(PLOT_LIBS)) {
     await page.route(url, (route) =>
       plotLibs === "ok"
+        ? route.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", headers: { "access-control-allow-origin": "*" }, body: readFileSync(join(root, file)) })
+        : route.fulfill({ status: 404, contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: "not found" }),
+    );
+  }
+  for (const [url, file] of Object.entries(CODE_LIBS)) {
+    await page.route(url, (route) =>
+      codeLibs === "ok"
         ? route.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", headers: { "access-control-allow-origin": "*" }, body: readFileSync(join(root, file)) })
         : route.fulfill({ status: 404, contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: "not found" }),
     );
@@ -350,6 +365,26 @@ async function runMore(page, kind, panel, expected) {
     check(`${m}: code`, ((await page.textContent(`${tid(`${key}-code-js`)} code`)) ?? "").includes(`${m}(`));
   }
   return more.length;
+}
+
+/** The code blocks: R formatted by demo/rformat.js, JavaScript by Prettier, both highlighted (demo/codeFormat.js) */
+async function testCodeBlocks(page, { libs = true } = {}) {
+  const card = '[data-testid="example-card"][data-id="clm-nominal-scale-tests"]';
+  const code = (lang) => `${card} code.lang-${lang}`;
+  await page.waitForFunction((sel) => document.querySelector(sel)?.textContent.includes("\n"), code("r"), { timeout: 20000 });
+  const r = await page.textContent(code("r"));
+  check("code: R formatted on several lines", r.split("\n").length > 20 && r.includes("\n  d <- data.frame("), r.slice(0, 60));
+  check("code: R lines within the width (bar long atoms)", r.split("\n").filter((l) => l.length > 90).length === 0);
+  if (libs) {
+    await page.waitForFunction((sel) => document.querySelector(sel)?.classList.contains("hljs"), code("js"), { timeout: 20000 });
+    const js = await page.textContent(code("js"));
+    check("code: JS formatted by Prettier", js.split("\n").length > 10 && js.includes("\n  const "), js.slice(0, 60));
+    check("code: JS highlighted", (await page.$$(`${code("js")} .hljs-keyword`)).length > 0);
+    check("code: R highlighted", (await page.$$(`${code("r")} [class^="hljs-"]`)).length > 0);
+  } else {
+    await settle(page);
+    check("code libraries 404: JS shown as it is", !(await page.getAttribute(code("js"), "class")).includes("hljs") && !(await page.textContent(code("js"))).includes("\n"));
+  }
 }
 
 /** The area tabs: their intro, their example cards, and on Models the aov / TukeyHSD / lm section */
@@ -642,6 +677,7 @@ try {
     ).size;
     check(`status mentions ${exportCount} functions`, (await page.textContent(tid("status"))).includes(String(exportCount)));
     for (const [name, fn] of [
+      ["code blocks", testCodeBlocks],
       ["distributions", testDistributions],
       ["special functions", testSpecial],
       ["random numbers", testRandom],
@@ -687,6 +723,14 @@ try {
     check("plot libraries 404: fallback SVG", (await page.getAttribute(tid("plots-figure"), "data-state")) === "fallback" && (await page.$$(tid("plots-fallback"))).length === 1);
     check("plot libraries 404: message", (await page.textContent(tid("plots-lib-status"))).length > 10);
     check("plot libraries 404: no page errors", errors.filter((e) => !e.includes("Failed to load resource")).length === 0, errors.join(" | "));
+    await context.close();
+  }
+  // the code libraries unavailable: R still formatted (no library), JavaScript as it is, no highlighting
+  {
+    const { context, page, errors } = await openDemo(browser, { codeLibs: "404" });
+    await page.waitForSelector(`${tid("status")}[data-state="ready"]`, { timeout: 20000 });
+    await testCodeBlocks(page, { libs: false });
+    check("code libraries 404: no page errors", errors.filter((e) => !e.includes("Failed to load resource")).length === 0, errors.join(" | "));
     await context.close();
   }
   // jsDelivr answering 404 (e.g. while the repository is private): a clear message, no uncaught error

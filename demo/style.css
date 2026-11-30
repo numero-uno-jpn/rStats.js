@@ -22,6 +22,14 @@
   --warn-soft: #fbf3dc;
   --code-bg: #f4f6f9;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  /* the colours of the highlighted code (codeFormat.js, highlight.js's classes) */
+  --hl-keyword: #a626a4;
+  --hl-string: #2f7d32;
+  --hl-number: #9a4f00;
+  --hl-comment: #5f6873;
+  --hl-function: #2456c8;
+  --hl-literal: #b31d28;
+  --hl-operator: #5b6470;
   --radius: 10px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -51,6 +59,13 @@
     --warn-soft: #33290f;
     --code-bg: #12161b;
     --shadow: none;
+    --hl-keyword: #d19cf2;
+    --hl-string: #8fd19e;
+    --hl-number: #f0b072;
+    --hl-comment: #8b949e;
+    --hl-function: #7aa2ff;
+    --hl-literal: #ff8a8a;
+    --hl-operator: #9aa4b2;
     color-scheme: dark;
   }
 }
@@ -77,6 +92,13 @@
   --warn-soft: #33290f;
   --code-bg: #12161b;
   --shadow: none;
+  --hl-keyword: #d19cf2;
+  --hl-string: #8fd19e;
+  --hl-number: #f0b072;
+  --hl-comment: #8b949e;
+  --hl-function: #7aa2ff;
+  --hl-literal: #ff8a8a;
+  --hl-operator: #9aa4b2;
   color-scheme: dark;
 }
 
@@ -700,9 +722,44 @@ thead th {
 .copy-status:not(:empty) + .copy-btn {
   margin-left: 0;
 }
+/* formatted code (codeFormat.js): kept as laid out, scrolled sideways where a line is wider than the block */
 .code-block pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.hljs-keyword,
+.hljs-built_in.hljs-keyword {
+  color: var(--hl-keyword);
+}
+.hljs-string,
+.hljs-template-string,
+.hljs-regexp {
+  color: var(--hl-string);
+}
+.hljs-number {
+  color: var(--hl-number);
+}
+.hljs-comment {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-built_in {
+  color: var(--hl-function);
+}
+.hljs-literal {
+  color: var(--hl-literal);
+}
+.hljs-operator,
+.hljs-punctuation {
+  color: var(--hl-operator);
+}
+.hljs-params,
+.hljs-attr,
+.hljs-property,
+.hljs-variable {
+  color: inherit;
 }
 
 /* ---------- plots ---------- */
