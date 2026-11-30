@@ -337,7 +337,10 @@
         "basis": "the methods' definitions against forecast's output (1.20.0)"
       },
       "reports": [
-        "R009"
+        "R009",
+        "R040",
+        "R041",
+        "R042"
       ],
       "evidence": [],
       "followUp": [],

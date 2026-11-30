@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 891 件 (箇条書き 489、表の行 402)、報告 39 件。
+項目 891 件 (箇条書き 489、表の行 402)、報告 42 件。
 
 ## 分類ごと
 
@@ -225,13 +225,13 @@
 | R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | 送付済み | 2026-11-30 |  | D0890 |
 | R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | 不明 (要確認) |  |  | D0804 |
 | R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | 不明 (要確認) |  |  | D0804 |
-| R008 | forecast | ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early | 候補 |  |  | D0801 |
-| R009 | forecast | croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds | 候補 |  |  | D0805 |
+| R008 | forecast | ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early | 候補 |  | 2026-12-01 | D0801 |
+| R009 | forecast | croston() forecasts from the state before the last observation | 候補 |  | 2026-12-01 | D0805 |
 | R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 文案あり |  | 2026-11-30 | D0242, D0244 |
 | R011 | R (stats) | The third derivative divides by h once instead of h^2 | 不明 (要確認) |  |  | D0574 |
-| R012 | MASS | predict.polr ignores the offset of newdata | 候補 |  |  |  |
-| R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | 候補 |  |  | D0803 |
-| R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 候補 |  |  | D0807 |
+| R012 | MASS | predict.polr ignores the offset of newdata | 候補 |  | 2026-12-01 |  |
+| R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | 候補 |  | 2026-12-01 | D0803 |
+| R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 候補 |  | 2026-12-01 | D0807 |
 | R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | 文案あり |  | 2026-11-30 | D0262, D0263 |
 | R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | 文案あり |  | 2026-11-30 | D0068 |
 | R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | 文案あり |  | 2026-11-30 | D0071 |
@@ -257,6 +257,9 @@
 | R037 | R (stats) | integrate over reversed infinite ranges: integrate | 文案あり |  | 2026-11-30 | D0374 |
 | R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | 文案あり |  | 2026-11-30 | D0658, D0660, D0661 |
 | R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | 文案あり |  | 2026-11-30 | D0663 |
+| R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | 候補 |  | 2026-12-01 | D0805 |
+| R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | 候補 |  | 2026-12-01 | D0805 |
+| R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | 候補 |  | 2026-12-01 | D0805 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -296,7 +299,7 @@
 | D0801 | 疑い |  | R008 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 |
 | D0803 | 疑い |  | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 |
 | D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
-| D0805 | 疑い |  | R009 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 hw(initial = "simple") の区間は模型の beta … |
+| D0805 | 疑い |  | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 hw(initial = "simple") の区間は模型の beta … |
 | D0807 | 疑い | base-r | R014 | 欠損のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
 | D0845 | 疑い | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
@@ -312,7 +315,7 @@
 - R006 unknown state: confirm with the user (urca: ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0))
 - R007 unknown state: confirm with the user (forecast: ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one))
 - R008 candidate: decide whether to send (forecast: ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early)
-- R009 candidate: decide whether to send (forecast: croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds)
+- R009 candidate: decide whether to send (forecast: croston() forecasts from the state before the last observation)
 - R010 draft: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
 - R011 unknown state: confirm with the user (R (stats): The third derivative divides by h once instead of h^2)
 - R012 candidate: decide whether to send (MASS: predict.polr ignores the offset of newdata)
@@ -337,5 +340,8 @@
 - R037 draft: decide whether to send (R (stats): integrate over reversed infinite ranges: integrate)
 - R038 draft: decide whether to send (epiR: epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs)
 - R039 draft: decide whether to send (exact2x2: power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power)
+- R040 candidate: decide whether to send (forecast: easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series)
+- R041 candidate: decide whether to send (forecast: hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta)
+- R042 candidate: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d

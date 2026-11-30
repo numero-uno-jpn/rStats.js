@@ -225,7 +225,7 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -238,14 +238,37 @@
     "summary": "Forecasts use l + b where the model has l + phi b; the interval's seasonal term is (j+1) mod m (35 % wider for UKgas).",
     "response": "",
     "fixedIn": null,
-    "followUp": [],
-    "notes": "Whether to report is the user's decision (HANDOFF, 1.20.0)."
+    "followUp": [
+      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+    ],
+    "notes": "Whether to report is the user's decision (HANDOFF, 1.20.0).",
+    "bugReport": {
+      "title": "ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early",
+      "to": "",
+      "body": "",
+      "reproduction": {
+        "code": "fit <- forecast::ets(AirPassengers, model = \"MAM\", damped = TRUE)\nfit$method\nst <- fit$states[nrow(fit$states), ]\nphi <- fit$par[[\"phi\"]]\nc(R_forecast_h1 = forecast::forecast(fit, h = 1)$mean[1], model_l_plus_phi_b = (st[[\"l\"]] + phi * st[[\"b\"]]) * st[[\"s12\"]], l_plus_b = (st[[\"l\"]] + st[[\"b\"]]) * st[[\"s12\"]])\nfit2 <- forecast::ets(UKgas, model = \"ANA\")\nfc2 <- forecast::forecast(fit2, h = 8, level = 95)\nhalf_R <- as.numeric(fc2$upper - fc2$mean)\ncj <- function(j, k) fit2$par[[\"alpha\"]] + fit2$par[[\"gamma\"]] * ((j + k) %% 4 == 0)\nhalf_model <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 0)^2)))\nhalf_shifted <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 1)^2)))\nround(rbind(R = half_R, model = half_model, shifted = half_shifted), 4)",
+        "observed": "> fit <- forecast::ets(AirPassengers, model = \"MAM\", damped = TRUE)\n> fit$method\n[1] \"ETS(M,Ad,M)\"\n> st <- fit$states[nrow(fit$states), ]\n> phi <- fit$par[[\"phi\"]]\n> c(R_forecast_h1 = forecast::forecast(fit, h = 1)$mean[1], model_l_plus_phi_b = (st[[\"l\"]] + phi * st[[\"b\"]]) * st[[\"s12\"]], l_plus_b = (st[[\"l\"]] + st[[\"b\"]]) * st[[\"s12\"]])\n     R_forecast_h1 model_l_plus_phi_b           l_plus_b \n          441.8018           441.7692           441.8018 \n> fit2 <- forecast::ets(UKgas, model = \"ANA\")\n> fc2 <- forecast::forecast(fit2, h = 8, level = 95)\n> half_R <- as.numeric(fc2$upper - fc2$mean)\n> cj <- function(j, k) fit2$par[[\"alpha\"]] + fit2$par[[\"gamma\"]] * ((j + k) %% 4 == 0)\n> half_model <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 0)^2)))\n> half_shifted <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 1)^2)))\n> round(rbind(R = half_R, model = half_model, shifted = half_shifted), 4)\n           [,1]    [,2]    [,3]     [,4]     [,5]     [,6]     [,7]    [,8]\nR       81.7373 83.0161 84.2754 115.3212 116.2311 117.1339 118.0298 141.872\nmodel   81.7373 83.0161 84.2754  85.5163 116.2311 117.1339 118.0298 118.919\nshifted 81.7373 83.0161 84.2754 115.3212 116.2311 117.1339 118.0298 141.872",
+        "expected": "",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "",
+      "suggestion": "",
+      "severity": "low",
+      "evidence": [],
+      "versions": {
+        "forecast": "9.0.2"
+      }
+    }
   },
   {
     "id": "R009",
-    "title": "croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds",
+    "title": "croston() forecasts from the state before the last observation",
     "package": "forecast",
-    "component": "croston, easter, hw(initial = \"simple\"), thetaf",
+    "component": "croston",
     "channel": "github",
     "url": null,
     "status": "candidate",
@@ -254,7 +277,7 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -262,11 +285,34 @@
     "entries": [
       "D0805"
     ],
-    "summary": "Four small deviations from the methods found in 1.20.0.",
+    "summary": "croston's forecast is its last fitted value, the state before the last observation: series ending in 0, 4 and 100 give the same forecast.",
     "response": "",
     "fixedIn": null,
-    "followUp": [],
-    "notes": "Listed as candidates to report (HANDOFF, 1.20.0)."
+    "followUp": [
+      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+    ],
+    "notes": "Listed as candidates to report (HANDOFF, 1.20.0). On 2026-12-01 its other three points became R040 (easter), R041 (hw simple) and R042 (thetaf).",
+    "bugReport": {
+      "title": "croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds",
+      "to": "",
+      "body": "",
+      "reproduction": {
+        "code": "f <- function(last) forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, last)), h = 1)$mean[1]\nc(last_0 = f(0), last_4 = f(4), last_100 = f(100))\nfitted(forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, 4)), h = 1))[10]",
+        "observed": "> f <- function(last) forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, last)), h = 1)$mean[1]\n> c(last_0 = f(0), last_4 = f(4), last_100 = f(100))\n   last_0    last_4  last_100 \n0.9521531 0.9521531 0.9521531 \n> fitted(forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, 4)), h = 1))[10]\n[1] 0.9521531",
+        "expected": "",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "",
+      "suggestion": "",
+      "severity": "low",
+      "evidence": [],
+      "versions": {
+        "forecast": "9.0.2"
+      }
+    }
   },
   {
     "id": "R010",
@@ -363,7 +409,7 @@
       "found": "2026-11-19",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -374,8 +420,31 @@
     "summary": "The fit uses the offset but predictions on newdata drop it, unlike lm and glm.",
     "response": "",
     "fixedIn": null,
-    "followUp": [],
-    "notes": "Judged a MASS bug (polr choices 13); the user was checking it in another repository; also undecided: cauchit, rlm's MM without nsamp, the exact S coefficient."
+    "followUp": [
+      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+    ],
+    "notes": "Judged a MASS bug (polr choices 13); the user was checking it in another repository; also undecided: cauchit, rlm's MM without nsamp, the exact S coefficient.",
+    "bugReport": {
+      "title": "predict.polr ignores the offset of newdata",
+      "to": "",
+      "body": "",
+      "reproduction": {
+        "code": "d <- mtcars\nd$gearO <- factor(d$gear, ordered = TRUE)\nd$off <- d$qsec / 10\nfit <- MASS::polr(gearO ~ wt + offset(off), data = d)\nnd <- data.frame(wt = c(3, 3), off = c(0, 2))\npredict(fit, newdata = nd, type = \"probs\")\neta <- coef(fit)[[\"wt\"]] * nd$wt + nd$off\ncbind(plogis(fit$zeta[1] - eta), plogis(fit$zeta[2] - eta) - plogis(fit$zeta[1] - eta), 1 - plogis(fit$zeta[2] - eta))\npredict(lm(mpg ~ wt + offset(off), data = d), newdata = nd)",
+        "observed": "> d <- mtcars\n> d$gearO <- factor(d$gear, ordered = TRUE)\n> d$off <- d$qsec / 10\n> fit <- MASS::polr(gearO ~ wt + offset(off), data = d)\n> nd <- data.frame(wt = c(3, 3), off = c(0, 2))\n> predict(fit, newdata = nd, type = \"probs\")\n          3        4          5\n1 0.8054428 0.176469 0.01808816\n2 0.8054428 0.176469 0.01808816\n> eta <- coef(fit)[[\"wt\"]] * nd$wt + nd$off\n> cbind(plogis(fit$zeta[1] - eta), plogis(fit$zeta[2] - eta) - plogis(fit$zeta[1] - eta), 1 - plogis(fit$zeta[2] - eta))\n          [,1]      [,2]       [,3]\n[1,] 0.8054428 0.1764690 0.01808816\n[2,] 0.3590859 0.5211055 0.11980857\n> predict(lm(mpg ~ wt + offset(off), data = d), newdata = nd)\n      1       2 \n19.4599 21.4599 ",
+        "expected": "",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "",
+      "suggestion": "",
+      "severity": "low",
+      "evidence": [],
+      "versions": {
+        "MASS": "7.3.66"
+      }
+    }
   },
   {
     "id": "R013",
@@ -390,7 +459,7 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -401,8 +470,31 @@
     "summary": "rStats.js continues from the best model's own neighbours.",
     "response": "",
     "fixedIn": null,
-    "followUp": [],
-    "notes": ""
+    "followUp": [
+      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+    ],
+    "notes": "",
+    "bugReport": {
+      "title": "auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one",
+      "to": "",
+      "body": "",
+      "reproduction": {
+        "code": "m <- forecast::auto.arima(LakeHuron)\nc(forecast::arimaorder(m), aicc = m$aicc)\nforecast::Arima(LakeHuron, order = c(2, 1, 1))$aicc\nforecast::Arima(LakeHuron, order = c(1, 1, 0))$aicc\nforecast::Arima(LakeHuron, order = c(0, 1, 0))$aicc",
+        "observed": "> m <- forecast::auto.arima(LakeHuron)\n> c(forecast::arimaorder(m), aicc = m$aicc)\n       p        d        q     aicc \n  0.0000   1.0000   0.0000 220.2579 \n> forecast::Arima(LakeHuron, order = c(2, 1, 1))$aicc\n[1] 213.5061\n> forecast::Arima(LakeHuron, order = c(1, 1, 0))$aicc\n[1] 220.5817\n> forecast::Arima(LakeHuron, order = c(0, 1, 0))$aicc\n[1] 220.2579",
+        "expected": "",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "",
+      "suggestion": "",
+      "severity": "low",
+      "evidence": [],
+      "versions": {
+        "forecast": "9.0.2"
+      }
+    }
   },
   {
     "id": "R014",
@@ -417,7 +509,7 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -428,8 +520,31 @@
     "summary": "The interval's n counts the missing values.",
     "response": "",
     "fixedIn": null,
-    "followUp": [],
-    "notes": ""
+    "followUp": [
+      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+    ],
+    "notes": "",
+    "bugReport": {
+      "title": "meanf with missing values uses the length instead of the number of observed values",
+      "to": "",
+      "body": "",
+      "reproduction": {
+        "code": "y <- c(1, 3, 2, NA, 4, 5)\nf <- forecast::meanf(y, h = 1, level = 95)\nc(R = f$upper[1] - f$mean[1], observed_n = qt(0.975, 4) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 5), length_n = qt(0.975, 5) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 6))",
+        "observed": "> y <- c(1, 3, 2, NA, 4, 5)\n> f <- forecast::meanf(y, h = 1, level = 95)\n> c(R = f$upper[1] - f$mean[1], observed_n = qt(0.975, 4) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 5), length_n = qt(0.975, 5) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 6))\n         R observed_n   length_n \n  4.390104   4.808944   4.390104 ",
+        "expected": "",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "",
+      "suggestion": "",
+      "severity": "low",
+      "evidence": [],
+      "versions": {
+        "forecast": "9.0.2"
+      }
+    }
   },
   {
     "id": "R015",
@@ -1604,5 +1719,120 @@
         "exact2x2": "1.7.0"
       }
     }
+  },
+  {
+    "id": "R040",
+    "title": "easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series",
+    "component": "easter(easter.mon = TRUE)",
+    "summary": "With easter.mon = TRUE the shares of the Easter days go to the wrong periods when the series starts in some periods (start 2012 Q2: Q2 2012 gets 0.75, Q1 2013 0.25, Q2 2013 1; from 2012 Q1 the same quarters get 1, 0.75 and 0.25); monthly data too.",
+    "package": "forecast",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-01",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/tsmeta120-simple2.R",
+      "experiments/easter-quarterly.R"
+    ],
+    "entries": [
+      "D0805"
+    ],
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+    ],
+    "notes": "Split from R009 on 2026-12-01 (one report per error).",
+    "bugReport": {
+      "title": "easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series",
+      "to": "",
+      "body": "",
+      "reproduction": {
+        "code": "forecast::easter(ts(rep(1, 8), start = c(2012, 1), frequency = 4), easter.mon = TRUE)\nforecast::easter(ts(rep(1, 8), start = c(2012, 2), frequency = 4), easter.mon = TRUE)\nforecast::easter(ts(rep(1, 4), start = c(2013, 2), frequency = 4), easter.mon = TRUE)",
+        "observed": "> forecast::easter(ts(rep(1, 8), start = c(2012, 1), frequency = 4), easter.mon = TRUE)\n     Qtr1 Qtr2 Qtr3 Qtr4\n2012 0.00 1.00 0.00 0.00\n2013 0.75 0.25 0.00 0.00\n> forecast::easter(ts(rep(1, 8), start = c(2012, 2), frequency = 4), easter.mon = TRUE)\n     Qtr1 Qtr2 Qtr3 Qtr4\n2012      0.75 0.00 0.00\n2013 0.25 0.75 0.00 0.00\n2014 0.00               \nWarning message: number of items to replace is not a multiple of replacement length\n> forecast::easter(ts(rep(1, 4), start = c(2013, 2), frequency = 4), easter.mon = TRUE)\n     Qtr1 Qtr2 Qtr3 Qtr4\n2013         1    0    0\n2014    0               ",
+        "expected": "",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "",
+      "suggestion": "",
+      "severity": "medium",
+      "evidence": [],
+      "versions": {
+        "forecast": "9.0.2"
+      }
+    }
+  },
+  {
+    "id": "R041",
+    "title": "hw(initial = \"simple\"): the intervals put the Holt-Winters beta* into the ets variance as beta",
+    "component": "hw(initial = \"simple\") intervals",
+    "summary": "R's own filter uses the Holt-Winters beta* (beta = alpha beta*), and the ets variance formula of the intervals (and the multiplicative mean) takes that beta* as if it were the ets beta.",
+    "package": "forecast",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-01",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/tsmeta120-simple2.R"
+    ],
+    "entries": [
+      "D0805"
+    ],
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+    ],
+    "notes": "Split from R009 on 2026-12-01 (one report per error)."
+  },
+  {
+    "id": "R042",
+    "title": "thetaf with a seasonal adjustment: the interval width is not reseasonalised",
+    "component": "thetaf with a seasonal adjustment",
+    "summary": "The intervals are the reseasonalised mean +- the width on the seasonally adjusted scale (the mean is reseasonalised, the width is not), and the residuals are on the adjusted scale.",
+    "package": "forecast",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-27",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": "2026-12-01",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/tsmeta120-simple2.R"
+    ],
+    "entries": [
+      "D0805"
+    ],
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "An outside reading of the source (round 3): experiments/r-bug-candidates-prompt-round3.md, answers in issue #579"
+    ],
+    "notes": "Split from R009 on 2026-12-01 (one report per error)."
   }
 ]

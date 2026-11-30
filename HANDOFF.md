@@ -54,6 +54,10 @@ D0135 (psych の勾配) だけ未決。送る候補は 25 件 (candidate)。ど�
 クリーンルームの検査に Exact・dunn.test・nortest・psych・expm と手法名 "boschloo" を許した (ユーザー承認)。
 20 件 (R010・R015〜R039 の取り下げ以外) の文面は再現を実際に流して書いた (状態 draft)。残る候補 5 件 (R008・R009・
 R013・R014 forecast、R012 MASS) は外部のソース確認も送る形の再現もまだ: ユーザーと相談。
+**残りの候補 (同日、ユーザーの指示「同じ手順で」):** R009 を 1 件 1 報告に分けた (R009 croston、R040 easter、R041 hw simple、
+R042 thetaf)。R008・R009・R012・R013・R014・R040 の再現を R 4.6.2 で流して記録 (easter は開始時点で割り当てがずれる誤りと
+分かった: experiments/easter-quarterly.R)。3 回目の依頼文 `experiments/r-bug-candidates-prompt-round3.md` (8 件、Issue #579 に
+`Round 3 (source read)` で返答)。返答が来たら記録して、文面を書く。
 **(済み) 以前の確かめ事項:** 1. コミット・push してよいか。2. 新しい r-bug 34 件 (STATUS の R の誤りの表、`due` に報告のない
 疑いとして出る) を報告の候補にするか。3. topic のパターンは機械的なので漏れ・誤りが残る (分野と分類は全件読んで直した)。
 

@@ -9,165 +9,65 @@ run1 <- function(expr) {
   paste(c(o, w), collapse = "\n")
 }
 out <- list()
-out$R010 <- local({
+out$R008 <- local({
   s <- list()
-  s[[1]] <- run1(ansari.test(c(1, 2, 3, 4), c(1, 2, 3, 5), conf.int = TRUE))
-  s[[2]] <- run1(ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE))
+  s[[1]] <- run1(fit <- forecast::ets(AirPassengers, model = "MAM", damped = TRUE))
+  s[[2]] <- run1(fit$method)
+  s[[3]] <- run1(st <- fit$states[nrow(fit$states), ])
+  s[[4]] <- run1(phi <- fit$par[["phi"]])
+  s[[5]] <- run1(c(R_forecast_h1 = forecast::forecast(fit, h = 1)$mean[1], model_l_plus_phi_b = (st[["l"]] + phi * st[["b"]]) * st[["s12"]], l_plus_b = (st[["l"]] + st[["b"]]) * st[["s12"]]))
+  s[[6]] <- run1(fit2 <- forecast::ets(UKgas, model = "ANA"))
+  s[[7]] <- run1(fc2 <- forecast::forecast(fit2, h = 8, level = 95))
+  s[[8]] <- run1(half_R <- as.numeric(fc2$upper - fc2$mean))
+  s[[9]] <- run1(cj <- function(j, k) fit2$par[["alpha"]] + fit2$par[["gamma"]] * ((j + k) %% 4 == 0))
+  s[[10]] <- run1(half_model <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 0)^2))))
+  s[[11]] <- run1(half_shifted <- qnorm(0.975) * sqrt(fit2$sigma2 * cumsum(c(1, cj(1:7, 1)^2))))
+  s[[12]] <- run1(round(rbind(R = half_R, model = half_model, shifted = half_shifted), 4))
   s
 })
-out$R015 <- local({
+out$R009 <- local({
   s <- list()
-  s[[1]] <- run1(x <- c(10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1))
-  s[[2]] <- run1(g <- rep(1:3, each = 6))
-  s[[3]] <- run1(DescTools::JonckheereTerpstraTest(x, g)$p.value)
-  s[[4]] <- run1(DescTools::JonckheereTerpstraTest(x, g, alternative = "increasing")$p.value)
-  s[[5]] <- run1(DescTools::JonckheereTerpstraTest(rev(x), g)$p.value)
-  s[[6]] <- run1(clinfun::jonckheere.test(x, g)$p.value)
+  s[[1]] <- run1(f <- function(last) forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, last)), h = 1)$mean[1])
+  s[[2]] <- run1(c(last_0 = f(0), last_4 = f(4), last_100 = f(100)))
+  s[[3]] <- run1(fitted(forecast::croston(ts(c(0, 2, 0, 0, 3, 0, 1, 0, 0, 4)), h = 1))[10])
   s
 })
-out$R016 <- local({
+out$R012 <- local({
   s <- list()
-  s[[1]] <- run1(tab <- as.table(matrix(c(1000, 2000, 3000, 4000), 2, byrow = TRUE)))
-  s[[2]] <- run1(res <- epiR::epi.2by2(tab, method = "cohort.count"))
-  s[[3]] <- run1(res$massoc.detail$OR.strata.score)
-  s[[4]] <- run1(est <- (1000 * 4000) / (2000 * 3000))
-  s[[5]] <- run1(c(est / 1.1, est * 1.1))
+  s[[1]] <- run1(d <- mtcars)
+  s[[2]] <- run1(d$gearO <- factor(d$gear, ordered = TRUE))
+  s[[3]] <- run1(d$off <- d$qsec / 10)
+  s[[4]] <- run1(fit <- MASS::polr(gearO ~ wt + offset(off), data = d))
+  s[[5]] <- run1(nd <- data.frame(wt = c(3, 3), off = c(0, 2)))
+  s[[6]] <- run1(predict(fit, newdata = nd, type = "probs"))
+  s[[7]] <- run1(eta <- coef(fit)[["wt"]] * nd$wt + nd$off)
+  s[[8]] <- run1(cbind(plogis(fit$zeta[1] - eta), plogis(fit$zeta[2] - eta) - plogis(fit$zeta[1] - eta), 1 - plogis(fit$zeta[2] - eta)))
+  s[[9]] <- run1(predict(lm(mpg ~ wt + offset(off), data = d), newdata = nd))
   s
 })
-out$R017 <- local({
+out$R013 <- local({
   s <- list()
-  s[[1]] <- run1(tab <- matrix(c(20, 40, 9, 16), 2))
-  s[[2]] <- run1(tab)
-  s[[3]] <- run1(Exact::exact.test(tab, method = "boschloo", alternative = "two.sided", tsmethod = "square", cond.row = FALSE, to.plot = FALSE)$p.value)
-  s[[4]] <- run1(fisher.test(matrix(c(6, 54, 2, 23), 2))$p.value)
-  s[[5]] <- run1(fisher.test(matrix(c(54, 6, 23, 2), 2))$p.value)
+  s[[1]] <- run1(m <- forecast::auto.arima(LakeHuron))
+  s[[2]] <- run1(c(forecast::arimaorder(m), aicc = m$aicc))
+  s[[3]] <- run1(forecast::Arima(LakeHuron, order = c(2, 1, 1))$aicc)
+  s[[4]] <- run1(forecast::Arima(LakeHuron, order = c(1, 1, 0))$aicc)
+  s[[5]] <- run1(forecast::Arima(LakeHuron, order = c(0, 1, 0))$aicc)
   s
 })
-out$R018 <- local({
+out$R014 <- local({
   s <- list()
-  s[[1]] <- run1(wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = "greater", conf.level = 0.92)$conf.int)
+  s[[1]] <- run1(y <- c(1, 3, 2, NA, 4, 5))
+  s[[2]] <- run1(f <- forecast::meanf(y, h = 1, level = 95))
+  s[[3]] <- run1(c(R = f$upper[1] - f$mean[1], observed_n = qt(0.975, 4) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 5), length_n = qt(0.975, 5) * sd(y, na.rm = TRUE) * sqrt(1 + 1 / 6)))
   s
 })
-out$R020 <- local({
+out$R040 <- local({
   s <- list()
-  s[[1]] <- run1(x <- c(1, 2, 3, 4, 5, 6, 7, 8))
-  s[[2]] <- run1(g <- c("a", "a", "b", "b", "c", "c", "d", "d"))
-  s[[3]] <- run1(r <- dunn.test::dunn.test(x, g, method = "holm", kw = FALSE, table = FALSE, altp = TRUE))
-  s[[4]] <- run1(data.frame(comparison = r$comparisons, P = r$altP, P.adjusted = r$altP.adjusted))
-  s[[5]] <- run1(p.adjust(r$altP, "holm"))
+  s[[1]] <- run1(forecast::easter(ts(rep(1, 8), start = c(2012, 1), frequency = 4), easter.mon = TRUE))
+  s[[2]] <- run1(forecast::easter(ts(rep(1, 8), start = c(2012, 2), frequency = 4), easter.mon = TRUE))
+  s[[3]] <- run1(forecast::easter(ts(rep(1, 4), start = c(2013, 2), frequency = 4), easter.mon = TRUE))
   s
 })
-out$R021 <- local({
-  s <- list()
-  s[[1]] <- run1(x <- 1:6)
-  s[[2]] <- run1(y <- c(0, 0, 1, 0, 1, 1))
-  s[[3]] <- run1(fit <- glm(y ~ x, family = binomial, weights = rep(1000, 6)))
-  s[[4]] <- run1(c(coef(fit), deviance = deviance(fit), converged = fit$converged, iter = fit$iter))
-  s[[5]] <- run1(fit1 <- glm(y ~ x, family = binomial))
-  s[[6]] <- run1(c(coef(fit1), deviance_times_1000 = 1000 * deviance(fit1)))
-  s
-})
-out$R023 <- local({
-  s <- list()
-  s[[1]] <- run1(fit <- glm(cbind(c(0, 1), c(1, 0)) ~ c(1, 2), family = binomial, control = list(maxit = 2)))
-  s[[2]] <- run1(c(converged = fit$converged, df.residual = fit$df.residual, deviance = deviance(fit)))
-  s[[3]] <- run1(residuals(fit, type = "deviance"))
-  s
-})
-out$R024 <- local({
-  s <- list()
-  s[[1]] <- run1(f <- function(p) (p[1] - 1)^2 + 2 * (p[2] - 2)^2 + 3 * (p[3] - 3)^2)
-  s[[2]] <- run1(g <- function(p) c(2 * (p[1] - 1), 4 * (p[2] - 2), 6 * (p[3] - 3)))
-  s[[3]] <- run1(o <- optim(c(0, 0, 0), f, g, method = "CG"))
-  s[[4]] <- run1(c(value = o$value, o$counts))
-  s[[5]] <- run1(pts <- numeric())
-  s[[6]] <- run1(h <- function(p) { pts <<- c(pts, p); (p - 3)^2 })
-  s[[7]] <- run1(o1 <- optim(0, h, function(p) 2 * (p - 3), method = "CG"))
-  s[[8]] <- run1(pts[1:4])
-  s
-})
-out$R025 <- local({
-  s <- list()
-  s[[1]] <- run1(x <- c(rep(0, 99), 1e6))
-  s[[2]] <- run1(nortest::pearson.test(x))
-  s[[3]] <- run1(pnorm(1e6, mean(x), sd(x)))
-  s
-})
-out$R026 <- local({
-  s <- list()
-  s[[1]] <- run1(a <- c(1, 2, 3, 4, 5, 2, 3, 4))
-  s[[2]] <- run1(psych::alpha(data.frame(a = a, b = a), warnings = FALSE)$total$G6)
-  s[[3]] <- run1(psych::smc(cor(data.frame(a = a, b = a))))
-  s
-})
-out$R027 <- local({
-  s <- list()
-  s[[1]] <- run1(qbinom(-1e10, size = 1e5, prob = 0.01, log.p = TRUE))
-  s[[2]] <- run1(pbinom(0, size = 1e5, prob = 0.01, log.p = TRUE))
-  s
-})
-out$R028 <- local({
-  s <- list()
-  s[[1]] <- run1(qhyper(1 - 1e-15, 1e4, 1e5, 5000))
-  s[[2]] <- run1(phyper(617, 1e4, 1e5, 5000, lower.tail = FALSE))
-  s
-})
-out$R031 <- local({
-  s <- list()
-  s[[1]] <- run1(a <- data.frame(k1 = "x\r", k2 = "y", v = 1))
-  s[[2]] <- run1(b <- data.frame(k1 = "x", k2 = "\ry", w = 2))
-  s[[3]] <- run1(merge(a, b, by = c("k1", "k2")))
-  s[[4]] <- run1(a2 <- data.frame(k1 = NA_character_, k2 = "1", v = 1))
-  s[[5]] <- run1(b2 <- data.frame(k1 = "NA", k2 = "1", w = 2))
-  s[[6]] <- run1(merge(a2, b2, by = c("k1", "k2")))
-  s
-})
-out$R032 <- local({
-  s <- list()
-  s[[1]] <- run1(y <- rbind(c(10, 12, 15), c(11, 14, 16), c(12, NA, 17), c(13, 15, 18), c(14, 16, 20)))
-  s[[2]] <- run1(quade.test(y))
-  s[[3]] <- run1(quade.test(y[-3, ]))
-  s
-})
-out$R033 <- local({
-  s <- list()
-  s[[1]] <- run1(A <- matrix(c(0, 0, 1, 0), 2))
-  s[[2]] <- run1(expm::expm(A, method = "Pade", order = 0))
-  s[[3]] <- run1(expm::expm(A, method = "Taylor", order = 0))
-  s[[4]] <- run1(expm::expm(A, method = "Pade", order = 8))
-  s
-})
-out$R036 <- local({
-  s <- list()
-  s[[1]] <- run1(pbeta(-1, 0, 2))
-  s[[2]] <- run1(pbeta(-1, 0, 0))
-  s[[3]] <- run1(pbeta(-1, 2, 2))
-  s
-})
-out$R037 <- local({
-  s <- list()
-  s[[1]] <- run1(integrate(dnorm, 0, -Inf)$value)
-  s[[2]] <- run1(integrate(dnorm, -Inf, 0)$value)
-  s[[3]] <- run1(integrate(dnorm, 0, -10)$value)
-  s
-})
-out$R038 <- local({
-  s <- list()
-  s[[1]] <- run1(epiR::epi.ssequc(treat = 0.3, control = 0.3, sigma = 0.25, delta = 0.05, n = 40, power = NA, r = 1, type = "equivalence", nfractional = TRUE, alpha = 0.05)$power)
-  s[[2]] <- run1(epiR::epi.ssequc(treat = 0.70, control = 0.65, sigma = 0.06, delta = NA, n = 120, power = NA, r = 2, type = "equality", nfractional = TRUE, alpha = 0.05))
-  s[[3]] <- run1(epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 0.5, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power)
-  s[[4]] <- run1(epiR::epi.sssupb(treat = 0.50, control = 0.30, delta = 0.05, n = 101, power = NA, r = 1, sided.test = 1, nfractional = TRUE, alpha = 0.05)$power)
-  s[[5]] <- run1(n1 <- 101 * 0.5 / 1.5)
-  s[[6]] <- run1(n0 <- 101 / 1.5)
-  s[[7]] <- run1(pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / n1 + 0.3 * 0.7 / n0) - qnorm(0.95)))
-  s[[8]] <- run1(pnorm((0.50 - 0.30 - 0.05) / sqrt(0.5 * 0.5 / 50.5 + 0.3 * 0.7 / 50.5) - qnorm(0.95)))
-  s
-})
-out$R039 <- local({
-  s <- list()
-  s[[1]] <- run1(exact2x2::powerPaired2x2(pb = 0.5, pc = 0.3, npairs = 40, errbound = 0)$power)
-  s
-})
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))

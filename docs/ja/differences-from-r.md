@@ -131,7 +131,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0801 | 1.20.0 | `forecastEts` | `forecastEts`: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。`ets` の減衰傾向の amse も同じです。 | R の誤り: 疑い; 報告: R008 |
 | D0803 | 1.20.0 | `autoArima` | `autoArima` の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの近傍を飛ばします)。 | R の誤り: 疑い; 報告: R013 |
 | D0804 | 1.20.0 | `ocsbTest` | `ndiffs(test = "pp")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。ラグの選び方を指定した `ocsbTest` は 0..maxlag を比べ、選んだラグを使います (forecast は 1 つ少ないラグを報告し使います)。 | R: forecast; R の誤り: 確定; 報告: R006, R007 |
-| D0805 | 1.20.0 | `croston` | `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。`hw(initial = "simple")` の区間は模型の beta を使います。季節調整のある `thetaf` は区間の端を季節に戻し、残差はy − 当てはめ値です。 | R の誤り: 疑い; 報告: R009 |
+| D0805 | 1.20.0 | `croston` | `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。`hw(initial = "simple")` の区間は模型の beta を使います。季節調整のある `thetaf` は区間の端を季節に戻し、残差はy − 当てはめ値です。 | R の誤り: 疑い; 報告: R009, R040, R041, R042 |
 | D0807 | 1.20.0 | `meanf` | 欠損のある `meanf`: 区間に観測値の数を使います (R は長さを使います)。 | R: R 本体; R の誤り: 疑い; 報告: R014 |
 
 <a id="r-bug-linear-algebra"></a>

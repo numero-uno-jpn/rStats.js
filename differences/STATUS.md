@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-891 entries (489 list items, 402 table rows) and 39 reports.
+891 entries (489 list items, 402 table rows) and 42 reports.
 
 ## By class
 
@@ -225,13 +225,13 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | sent | 2026-11-30 |  | D0890 |
 | R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | unknown |  |  | D0804 |
 | R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | unknown |  |  | D0804 |
-| R008 | forecast | ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early | candidate |  |  | D0801 |
-| R009 | forecast | croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds | candidate |  |  | D0805 |
+| R008 | forecast | ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early | candidate |  | 2026-12-01 | D0801 |
+| R009 | forecast | croston() forecasts from the state before the last observation | candidate |  | 2026-12-01 | D0805 |
 | R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | draft |  | 2026-11-30 | D0242, D0244 |
 | R011 | R (stats) | The third derivative divides by h once instead of h^2 | unknown |  |  | D0574 |
-| R012 | MASS | predict.polr ignores the offset of newdata | candidate |  |  |  |
-| R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | candidate |  |  | D0803 |
-| R014 | forecast | meanf with missing values uses the length instead of the number of observed values | candidate |  |  | D0807 |
+| R012 | MASS | predict.polr ignores the offset of newdata | candidate |  | 2026-12-01 |  |
+| R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | candidate |  | 2026-12-01 | D0803 |
+| R014 | forecast | meanf with missing values uses the length instead of the number of observed values | candidate |  | 2026-12-01 | D0807 |
 | R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | draft |  | 2026-11-30 | D0262, D0263 |
 | R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | draft |  | 2026-11-30 | D0068 |
 | R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | draft |  | 2026-11-30 | D0071 |
@@ -257,6 +257,9 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R037 | R (stats) | integrate over reversed infinite ranges: integrate | draft |  | 2026-11-30 | D0374 |
 | R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | draft |  | 2026-11-30 | D0658, D0660, D0661 |
 | R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | draft |  | 2026-11-30 | D0663 |
+| R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | candidate |  | 2026-12-01 | D0805 |
+| R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | candidate |  | 2026-12-01 | D0805 |
+| R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | candidate |  | 2026-12-01 | D0805 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -296,7 +299,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0801 | suspected |  | R008 | forecastEts: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval … |
 | D0803 | suspected |  | R013 | autoArima's stepwise search continues from the best model's own neighbours (R skips the neighbours without … |
 | D0804 | confirmed | forecast | R006, R007 | ndiffs(test = "pp") uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current … |
-| D0805 | suspected |  | R009 | croston forecasts from the state after the last observation; easter(easterMon = true) on quarterly data gives … |
+| D0805 | suspected |  | R009, R040, R041, R042 | croston forecasts from the state after the last observation; easter(easterMon = true) on quarterly data gives … |
 | D0807 | suspected | base-r | R014 | meanf with a missing value: the interval uses the number of observed values (R uses the length). |
 | D0845 | suspected | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D0866 | confirmed | coxme | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
@@ -312,7 +315,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R006 unknown state: confirm with the user (urca: ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0))
 - R007 unknown state: confirm with the user (forecast: ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one))
 - R008 candidate: decide whether to send (forecast: ets: the damped trend of class 3 models at h = 1, and the seasonal index of the ANA/MNA interval coefficients one step early)
-- R009 candidate: decide whether to send (forecast: croston's last state, easter() on quarterly data, hw(simple)'s interval beta, thetaf's seasonal adjustment of the bounds)
+- R009 candidate: decide whether to send (forecast: croston() forecasts from the state before the last observation)
 - R010 draft: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
 - R011 unknown state: confirm with the user (R (stats): The third derivative divides by h once instead of h^2)
 - R012 candidate: decide whether to send (MASS: predict.polr ignores the offset of newdata)
@@ -337,5 +340,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R037 draft: decide whether to send (R (stats): integrate over reversed infinite ranges: integrate)
 - R038 draft: decide whether to send (epiR: epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs)
 - R039 draft: decide whether to send (exact2x2: power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power)
+- R040 candidate: decide whether to send (forecast: easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series)
+- R041 candidate: decide whether to send (forecast: hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta)
+- R042 candidate: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
