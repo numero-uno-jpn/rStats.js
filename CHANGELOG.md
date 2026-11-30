@@ -19,6 +19,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   (`demo/rformat.js`: line breaks only inside brackets and between statements, data vectors packed), both laid out
   for the width of their block and highlighted by highlight.js (loaded from jsDelivr when a code block is first shown;
   without them the code is shown as before).
+- **The demo shows the busy cursor while the library loads** (until the status line says it is ready, or fails).
 
 ## 1.28.0 - 2026-11-30
 

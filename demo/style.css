@@ -120,6 +120,12 @@ body {
   overflow-x: hidden;
 }
 
+/* the busy cursor while the library loads (the status line says "loading" until app.js sets ready or error) */
+html:has(#status[data-state="loading"]),
+html:has(#status[data-state="loading"]) * {
+  cursor: wait;
+}
+
 [hidden] {
   display: none !important;
 }

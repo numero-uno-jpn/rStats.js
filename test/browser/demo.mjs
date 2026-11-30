@@ -668,6 +668,17 @@ try {
     const { context, page, errors } = await openDemo(browser);
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`, { timeout: 20000 });
     check("status shows the CDN source", (await page.getAttribute(tid("status"), "data-source")) === "cdn");
+    // the busy cursor: while the status says loading (style.css), not once ready
+    const cursors = await page.evaluate(() => {
+      const st = document.querySelector("#status");
+      const ready = getComputedStyle(document.body).cursor;
+      st.dataset.state = "loading";
+      const loading = [getComputedStyle(document.body).cursor, getComputedStyle(document.querySelector("button")).cursor];
+      st.dataset.state = "ready";
+      return { ready, loading };
+    });
+    check("cursor: busy while loading, also over buttons", cursors.loading.every((c) => c === "wait"), JSON.stringify(cursors));
+    check("cursor: normal once ready", cursors.ready !== "wait", cursors.ready);
     // the demo loads dist/rstats.js and the areas that are not in it (dist/mixed.js, ..., dist/emmeans.js)
     // names exported by both files (setWarningHandler) count once, as in the demo's merged library
     const exportCount = new Set(
@@ -739,6 +750,7 @@ try {
     await page.waitForSelector(tid("load-error"), { timeout: 20000 });
     const text = await page.textContent(tid("load-error"));
     check("CDN 404: message suggests ?src=local", text.includes("?src=local") && text.includes("npm run build"), text);
+    check("CDN 404: cursor not busy after the error", (await page.evaluate(() => getComputedStyle(document.body).cursor)) !== "wait");
     check("CDN 404: no page errors", errors.length === 0, errors.join(" | "));
     await context.close();
   }
