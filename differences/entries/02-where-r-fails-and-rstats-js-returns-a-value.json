@@ -1988,13 +1988,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "qbinom's search stops at 37 for a log p of -1e10, where F(0) already exceeds p; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "reproduced on x86_64 R 4.6.2 (experiments/issue579-check.R): qbinom gives 37 at log p -1e6, -1e8 and -1e10 (0 is right: log F(0) = -1005.03), with pbeta's warnings that bpser's log underflowed to -Inf; the outside reading of the source (issue #579 round 2) could not derive it. R-devel's NEWS has a qbinom inversion fix (PR#18711): check R-devel before reporting"
       },
       "reports": [
         "R027"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -3265,13 +3267,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 617; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R028)"
       },
       "reports": [
         "R028"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -3782,8 +3786,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `besselY(1e6, -2.75)` | -4.1e-4 | -2.8030753997749413e-5 |",
-        "ja": "| `besselY(1e6, -2.75)` | -4.1e-4 | -2.8030753997749413e-5 |"
+        "en": "| `besselY(1e6, -2.75)` | -2.80307539972648e-5 (1.7e-11 relative; this page had -4.1e-4 before 2026-11-30, not reproduced on R 4.6.2) | -2.8030753997749413e-5 |",
+        "ja": "| `besselY(1e6, -2.75)` | -2.80307539972648e-5 (相対 1.7e-11。2026-11-30 まではこのページに -4.1e-4 とあったが、R 4.6.2 では再現しない) | -2.8030753997749413e-5 |"
       },
       "functions": [
         "besselY"
@@ -3793,16 +3797,18 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "besselY(1e6, -2.75) is -4.1e-4 where the value is -2.8e-5 (not a rounding loss); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "not-a-bug",
+        "basis": "not reproduced: on x86_64 R 4.6.2 besselY(1e6, -2.75) is -2.80307539972648e-5, 1.7e-11 relative from the mpmath value (experiments/issue579-check.R); the -4.1e-4 written on 2026-10-24 is not R's value now"
       },
       "reports": [
         "R029"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -3812,7 +3818,8 @@
       },
       "notes": "",
       "tags": [
-        "area:special-functions"
+        "area:special-functions",
+        "topic:r-version"
       ]
     },
     {
@@ -4298,13 +4305,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "an internal error message (an undefined variable); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R010)"
       },
       "reports": [
         "R010"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -4399,13 +4408,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "after the warning, the code refers to an undefined object instead of returning NA; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R010)"
       },
       "reports": [
         "R010"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -5199,13 +5210,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the keys are pasted with \"\\r\", so keys containing \"\\r\", or NA against \"NA\", match although they differ; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R031)"
       },
       "reports": [
         "R031"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -5243,13 +5256,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "a probability above 1; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R015)"
       },
       "reports": [
         "R015"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -5296,13 +5311,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "a negative probability; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R015)"
       },
       "reports": [
         "R015"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -6172,13 +6189,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "a block with a missing value is dropped but still counted in b, so F and its df are wrong; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R032)"
       },
       "reports": [
         "R032"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -6454,13 +6473,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "order = 0 silently returns the identity matrix instead of the exponential; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R033)"
       },
       "reports": [
         "R033"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -9947,13 +9968,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "the point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 instead of 0; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (whether shapes 0 and Inf are in R's documented domain)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R036)"
       },
       "reports": [
         "R036"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -10645,13 +10668,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "integrate over (0, -Inf) and other reversed infinite ranges returns the integral over the forward range (wrong sign); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R037)"
       },
       "reports": [
         "R037"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",

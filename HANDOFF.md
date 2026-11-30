@@ -37,6 +37,12 @@
 4 項目 (D0081 mcnemar の分数の度数、D0260 isSymmetric の許容誤差、D0289 LAPACK の QR の階数、D0346 mauchly の 1 次元) は
 not-a-bug と design-choice に、報告 R019・R030・R034・R035 は withdrawn。D0346 を r-bug にしたのは私の誤り (本文自体が
 「1 次元は常に球面性を満たす」)。ソースによる確認は未了: 送る前に最新の R-devel / CRAN で再現し、追跡システムを調べる。
+**2 回目 (ソースを読む、Issue #579 の 8 コメント) と私の確認 (experiments/issue579-log.md、issue579-check.R):** ソースで
+確定した誤り 25 項目は verdict confirmed。D0192 (qbinom) は R 4.6.2 で再現 (37、正しくは 0) して confirmed、ただし R-devel の
+PR#18711 で直っている可能性 → 送る前に R-devel で確かめる。D0231 (besselY) は再現せず (R は相対 1.7e-11、-4.1e-4 は誤記) →
+本文を直し r-inaccurate、R029 取り下げ。D0662 (epiR rval) は n と power を両方与えた呼び出しのときだけ → 本文を直し
+not-a-bug、R038 から外した。R022 (gaussian の AIC) は PR#16008 として R-devel で修正済み → 取り下げ (fixedIn に記録)。
+D0135 (psych の勾配) だけ未決。送る候補は 25 件 (candidate)。どれを送るか、R-devel での確認をどうするかはユーザーと決める。
 **(済み) 以前の確かめ事項:** 1. コミット・push してよいか。2. 新しい r-bug 34 件 (STATUS の R の誤りの表、`due` に報告のない
 疑いとして出る) を報告の候補にするか。3. topic のパターンは機械的なので漏れ・誤りが残る (分野と分類は全件読んで直した)。
 

@@ -3248,13 +3248,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the interval is [est/1.1, 1.1 est] for large tables whatever the data: the search starts from a fixed factor; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R016)"
       },
       "reports": [
         "R016"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -3401,13 +3403,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "the rejection region is completed by a convexity the two-sided statistic does not have (tables with Fisher p 1 inside); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (the two-sided rejection region is a convention to check against the method's definition)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R017)"
       },
       "reports": [
         "R017"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -3747,13 +3751,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R 4.6's conditional interval uses a strict tail, so an end is one Walsh average off and never -Inf; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R018)"
       },
       "reports": [
         "R018"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -3801,13 +3807,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "an end at the first or last difference is reported with tail 0, which overstates the level; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R018)"
       },
       "reports": [
         "R018"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -4150,13 +4158,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "tied p-values get different adjusted values that depend on the order of the comparisons; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R020)"
       },
       "reports": [
         "R020"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -4202,13 +4212,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "glm.fit accepts a step that raises the deviance and reports convergence at coefficients of 1e15 (a limitation of its step control or a bug); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R021)"
       },
       "reports": [
         "R021"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -4965,13 +4977,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the gaussian family's aic takes log(0) of the zero weights and counts those rows in n, so the AIC is Inf; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R022)"
       },
       "reports": [
         "R022"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -5014,13 +5028,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "the deviance residuals are 0 for every row without residual df, also for a fit that has not converged; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R023)"
       },
       "reports": [
         "R023"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -5214,13 +5230,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "cgmin overwrites the start's value before fitting the parabola, so the line search always takes the midpoint; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (no documented promise about CG's path)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R024)"
       },
       "reports": [
         "R024"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -6608,13 +6626,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "a value whose pnorm rounds to 1 falls in class k + 1, which tabulate drops, so the counts sum to less than n; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R025)"
       },
       "reports": [
         "R025"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -6666,13 +6686,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "fa passes L-BFGS-B the gradient of another objective (with the diagonal), so a Heywood fit stops above the minimum; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "undecided",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): undecided (the minres gradient needs a mathematical check)"
       },
       "reports": [
         "R026"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -6714,13 +6736,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "smc's clamp gives an item predicted exactly by the others an SMC of 0 instead of 1, so G6 is wrong (issue #468); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (a singular correlation matrix needs an explicit convention)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R026)"
       },
       "reports": [
         "R026"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",

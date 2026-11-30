@@ -34,13 +34,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "epiR's equivalence power can be negative; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R038)"
       },
       "reports": [
         "R038"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -126,13 +128,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "epiR stops with an internal error (object 'n.treat' not found); an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R038)"
       },
       "reports": [
         "R038"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -173,13 +177,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "epiR's superiority power with unequal allocation follows no formula for the design; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (the design formula to compare with)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R038)"
       },
       "reports": [
         "R038"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -206,8 +212,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **epiR's internal errors at `power` 0 or 1** (`object 'rval' not found`) are a `RangeError` with a message of\n  rStats.js's.",
-        "ja": "- **`power` が 0 か 1 のときの epiR の内部のエラー** (`object 'rval' not found`) は、rStats.js では独自の文言の\n  `RangeError` です。"
+        "en": "- **`power` 0 or 1** is a `RangeError` with a message of rStats.js's. epiR stops with \"Target power is not\n  reachable\" at power 0 and returns Inf at power 1; given `n` as well, it stops with the internal error\n  `object 'rval' not found`.",
+        "ja": "- **`power` が 0 か 1** のときは、rStats.js では独自の文言の `RangeError` です。epiR は power 0 では「Target power is\n  not reachable」で止まり、power 1 では Inf を返します。`n` も与えると内部のエラー `object 'rval' not found` で止まります。"
       },
       "functions": [],
       "rFunctions": [],
@@ -215,16 +221,16 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "epiR stops with internal errors (object 'rval' not found) at power 0 or 1; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: agrees it is a bug"
+        "verdict": "not-a-bug",
+        "basis": "reproduced on x86_64 R 4.6.2 with epiR 3.0.0 (experiments/issue579-check.R): 'object rval not found' comes only when both n and power are given; with n = NA, power 0 is 'Target power is not reachable' and power 1 gives Inf. A call that gives both is outside the function's use (an unhelpful message, not a wrong result)"
       },
-      "reports": [
-        "R038"
+      "reports": [],
+      "evidence": [
+        "experiments/issue579-log.md"
       ],
-      "evidence": [],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -267,13 +273,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "exact2x2's value at errbound = 0 is not the exact power; an outside LLM's review of 2026-11-30 (issue #579) from the definitions and the documentation; it did not read the source or run R: undecided (whether errbound = 0 is meant to request the exact power)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R039)"
       },
       "reports": [
         "R039"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/issue579-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",

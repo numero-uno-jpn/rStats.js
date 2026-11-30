@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (41)
+- [R の誤り](#r-bug) (39)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (252)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (134)
-- [意図的な違い](#design-choice) (399)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (135)
+- [意図的な違い](#design-choice) (400)
 - [R に合わせた挙動](#matched) (44)
 - [対応していないもの](#unsupported) (19)
 - [補足](#note) (2)
@@ -42,17 +42,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0192 |  | `qbinom(-1e10, 1e5, 0.01, log.p = TRUE)` | **R:** 37 (探索が途中で止まる)<br>**rStats.js:** 0 (F(0) ≈ e^-1005 は e^-1e10 を超える) | R の誤り: 疑い; 報告: R027 |
-| D0220 |  | `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | **R:** 5000<br>**rStats.js:** 617 (定義どおり) | R の誤り: 疑い; 報告: R028 |
-| D0359 |  | `pbeta(-1, 0, 2)`、`pbeta(-1, 0, 0)` (形状が無限大のときも) | **R:** 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる<br>**rStats.js:** 0 | R の誤り: 調査中; 報告: R036 |
-
-<a id="r-bug-special-functions"></a>
-
-### 特殊関数
-
-| 番号 | 版 | 対象 | 違い | 関連 |
-|---|---|---|---|---|
-| D0231 |  | `besselY(1e6, -2.75)` | **R:** -4.1e-4<br>**rStats.js:** -2.8030753997749413e-5 | R の誤り: 疑い; 報告: R029 |
+| D0192 |  | `qbinom(-1e10, 1e5, 0.01, log.p = TRUE)` | **R:** 37 (探索が途中で止まる)<br>**rStats.js:** 0 (F(0) ≈ e^-1005 は e^-1e10 を超える) | R の誤り: 確定; 報告: R027 |
+| D0220 |  | `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | **R:** 5000<br>**rStats.js:** 617 (定義どおり) | R の誤り: 確定; 報告: R028 |
+| D0359 |  | `pbeta(-1, 0, 2)`、`pbeta(-1, 0, 0)` (形状が無限大のときも) | **R:** 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる<br>**rStats.js:** 0 | R の誤り: 確定; 報告: R036 |
 
 <a id="r-bug-data-frames"></a>
 
@@ -60,7 +52,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0261 |  | 値に "\r" を含む複数キー、または `NA` と文字列 "NA" での `merge()` | **R:** 異なるキーの行が結合される (キーを "\r" で連結するため)<br>**rStats.js:** 等しいキーだけを結合 | R の誤り: 疑い; 報告: R031 |
+| D0261 |  | 値に "\r" を含む複数キー、または `NA` と文字列 "NA" での `merge()` | **R:** 異なるキーの行が結合される (キーを "\r" で連結するため)<br>**rStats.js:** 等しいキーだけを結合 | R の誤り: 確定; 報告: R031 |
 
 <a id="r-bug-hypothesis-tests"></a>
 
@@ -68,17 +60,17 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0068 |  | epiR のオッズ比のスコア区間 (`epi.2by2` の `OR.strata.score`) | **R:** 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど [est/1.1, 1.1 est] になる ([[1000, 2000], [3000, 4000]] で [0.60606, 0.73333]、真値は [0.60962, 0.72905])<br>**rStats.js:** `oddsRatio(method = "score")`: 統計量の根 | R: epiR; R の誤り: 疑い; 報告: R016 |
-| D0071 |  | Exact の両側 `"square"` の Boschloo 検定 | **R:** 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 (6, 2) と (54, 23) が棄却域に入り、p 値が 0.785614 でなく 0.785623<br>**rStats.js:** 棄却域を表ごとに判定する | R: Exact; R の誤り: 調査中; 報告: R017 |
-| D0078 |  | `wilcox.test(x, conf.int = TRUE)` (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) | **R:** 下端を P(V > v) <= alpha' で棄却する (狭義の裾。2 標本の区間は P(W >= w))。そのため下端が Walsh 平均 1 つ分高く、-Inf にはならない。また最初や最後の Walsh 平均にある端の裾を 0 と報告する: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` で `mu = 0.5` (ゼロが 1 つ) は 0.9609375 の [1.19, 2.37]。データに同順位はなく、古典的な区間は [1.165, 2.37]。`c(1, 2, 2, 3)` は水準 1 の [1, Inf]<br>**rStats.js:** 下端を P(V >= v) で決め、端の裾はそこで棄却した確率: 同順位のないデータでは古典的な区間 (0.9609375 の [1.165, 2.37])、`c(1, 2, 2, 3)` では (-Inf, Inf)。水準は達成された値 (テストで両方の規則を正確な数え上げと比べる) | R: R 本体; R の誤り: 疑い; 報告: R018 |
-| D0079 |  | `wilcox.test(x, y, conf.int = TRUE)` の正確法で、同順位がある場合 (R 4.6 の条件付き区間) | **R:** 最初や最後の差にある端の裾を 0 と報告し、水準を過大にする: `wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = "greater", conf.level = 0.92)` は水準 1 の [-4, Inf]<br>**rStats.js:** 端は同じで、その外で棄却した確率を裾とする (-4 より下では P(W >= 9) = 1/20): 水準 0.95 (テストで両方の規則を正確な数え上げと比べる) | R: R 本体; R の誤り: 疑い; 報告: R018 |
-| D0086 |  | 同順位の p 値がある dunn.test の段階的な調整 (`holm`、`hs`、`hochberg`、`bh`、`by`) | **R:** 同順位を比較の順に順位付けし、同じ p 値に違う調整値が付く (`holm` で 1、0.828、0.414)。群のラベルを付け替えると変わる<br>**rStats.js:** 同順位の組には、停止規則が判定に使う組の最初の順位を付ける。並び順によらず同じ値で、判定は同じ。同順位がなければ dunn.test と同じ | R: dunn.test; R の誤り: 疑い; 報告: R020 |
-| D0134 |  | nortest の `pearson.test` で、`pnorm` が 1 に丸まる値 (平均より約 8.3 sd 以上大きい外れ値) がある場合 | **R:** その値は k + 1 番目の区間になり、`tabulate` が捨てる。計数の合計が n より小さくなる (0 が 99 個と 1e6 で 1176.13)<br>**rStats.js:** 最後の区間に数える: 1174.26 | R: nortest; R の誤り: 疑い; 報告: R025 |
-| D0242 |  | タイがあり `exact` を指定しない (または `TRUE`) `ansari.test(conf.int = TRUE)` | **R:** エラー "object 'cint' not found" (両方の標本が 50 未満だと R は正確な方法の分岐に入り、タイがあると区間を飛ばす)<br>**rStats.js:** 正規近似の区間と推定値 (`exact: false` と同じ)。警告は R が止まる前の 2 つ ("cannot compute exact p-value with ties"、"cannot compute exact confidence interval with ties"。R 4.6 より前は "intervals") | R: R 本体; R の誤り: 疑い; 報告: R010 |
-| D0244 |  | `ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE)` (正確な方法で、標本の比 x / y >= 0 がない: x がすべて 0 の片側、y がすべてその反対側) | **R:** 警告 "cannot compute confidence set, returning NA" のあと、エラー "object 'absigma' not found"<br>**rStats.js:** 区間の端と推定値は NaN。警告は "cannot compute confidence set, returning NA"。統計量と p 値は R が止まる前に計算するものと同じ | R: R 本体; R の誤り: 疑い; 報告: R010 |
-| D0262 |  | `JonckheereTerpstraTest` (DescTools) の両側 p 値 | **R:** 1 を超えることがある<br>**rStats.js:** 最大 1 | R: DescTools; R の誤り: 疑い; 報告: R015 |
-| D0263 |  | R 4.6 での `JonckheereTerpstraTest` (DescTools 0.99.60) の正確な p 値 | **R:** 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の `x`) で -1.727。R 4.5.2 では 9.3277404228e-7<br>**rStats.js:** 正確な p 値 9.327740420177e-7。R 4.6.2 の clinfun の `jonckheere.test` と同じ | R: DescTools, clinfun; R の誤り: 疑い; 報告: R015 |
-| D0280 |  | 欠測値のあるブロック (行) を含む `quade.test(y)`。例: `y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17), c(13,15,18), c(14,16,20))` | **R:** F = 10、df (2, 8)、p = 0.00666。除いたブロックも b に数える (B = ΣS_j^2 / b、(b − 1) B / (A − B)、df (b − 1)(k − 1)) ので、同じデータの `quade.test(y[-3, ])` (F = 25、df (2, 6)、p = 0.00123) と結果が違う。R のバグ (4.5.2 で実行して確認)<br>**rStats.js:** 完全なブロックだけでの検定: F = 25、df (2, 6)、p = 0.00123 (ブロックを除いたデータと同じ) | R: R 本体; R の誤り: 疑い; 報告: R032 |
+| D0068 |  | epiR のオッズ比のスコア区間 (`epi.2by2` の `OR.strata.score`) | **R:** 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど [est/1.1, 1.1 est] になる ([[1000, 2000], [3000, 4000]] で [0.60606, 0.73333]、真値は [0.60962, 0.72905])<br>**rStats.js:** `oddsRatio(method = "score")`: 統計量の根 | R: epiR; R の誤り: 確定; 報告: R016 |
+| D0071 |  | Exact の両側 `"square"` の Boschloo 検定 | **R:** 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 (6, 2) と (54, 23) が棄却域に入り、p 値が 0.785614 でなく 0.785623<br>**rStats.js:** 棄却域を表ごとに判定する | R: Exact; R の誤り: 確定; 報告: R017 |
+| D0078 |  | `wilcox.test(x, conf.int = TRUE)` (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) | **R:** 下端を P(V > v) <= alpha' で棄却する (狭義の裾。2 標本の区間は P(W >= w))。そのため下端が Walsh 平均 1 つ分高く、-Inf にはならない。また最初や最後の Walsh 平均にある端の裾を 0 と報告する: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` で `mu = 0.5` (ゼロが 1 つ) は 0.9609375 の [1.19, 2.37]。データに同順位はなく、古典的な区間は [1.165, 2.37]。`c(1, 2, 2, 3)` は水準 1 の [1, Inf]<br>**rStats.js:** 下端を P(V >= v) で決め、端の裾はそこで棄却した確率: 同順位のないデータでは古典的な区間 (0.9609375 の [1.165, 2.37])、`c(1, 2, 2, 3)` では (-Inf, Inf)。水準は達成された値 (テストで両方の規則を正確な数え上げと比べる) | R: R 本体; R の誤り: 確定; 報告: R018 |
+| D0079 |  | `wilcox.test(x, y, conf.int = TRUE)` の正確法で、同順位がある場合 (R 4.6 の条件付き区間) | **R:** 最初や最後の差にある端の裾を 0 と報告し、水準を過大にする: `wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = "greater", conf.level = 0.92)` は水準 1 の [-4, Inf]<br>**rStats.js:** 端は同じで、その外で棄却した確率を裾とする (-4 より下では P(W >= 9) = 1/20): 水準 0.95 (テストで両方の規則を正確な数え上げと比べる) | R: R 本体; R の誤り: 確定; 報告: R018 |
+| D0086 |  | 同順位の p 値がある dunn.test の段階的な調整 (`holm`、`hs`、`hochberg`、`bh`、`by`) | **R:** 同順位を比較の順に順位付けし、同じ p 値に違う調整値が付く (`holm` で 1、0.828、0.414)。群のラベルを付け替えると変わる<br>**rStats.js:** 同順位の組には、停止規則が判定に使う組の最初の順位を付ける。並び順によらず同じ値で、判定は同じ。同順位がなければ dunn.test と同じ | R: dunn.test; R の誤り: 確定; 報告: R020 |
+| D0134 |  | nortest の `pearson.test` で、`pnorm` が 1 に丸まる値 (平均より約 8.3 sd 以上大きい外れ値) がある場合 | **R:** その値は k + 1 番目の区間になり、`tabulate` が捨てる。計数の合計が n より小さくなる (0 が 99 個と 1e6 で 1176.13)<br>**rStats.js:** 最後の区間に数える: 1174.26 | R: nortest; R の誤り: 確定; 報告: R025 |
+| D0242 |  | タイがあり `exact` を指定しない (または `TRUE`) `ansari.test(conf.int = TRUE)` | **R:** エラー "object 'cint' not found" (両方の標本が 50 未満だと R は正確な方法の分岐に入り、タイがあると区間を飛ばす)<br>**rStats.js:** 正規近似の区間と推定値 (`exact: false` と同じ)。警告は R が止まる前の 2 つ ("cannot compute exact p-value with ties"、"cannot compute exact confidence interval with ties"。R 4.6 より前は "intervals") | R: R 本体; R の誤り: 確定; 報告: R010 |
+| D0244 |  | `ansari.test(c(1, 2, 3), c(-1, -2, -4), conf.int = TRUE)` (正確な方法で、標本の比 x / y >= 0 がない: x がすべて 0 の片側、y がすべてその反対側) | **R:** 警告 "cannot compute confidence set, returning NA" のあと、エラー "object 'absigma' not found"<br>**rStats.js:** 区間の端と推定値は NaN。警告は "cannot compute confidence set, returning NA"。統計量と p 値は R が止まる前に計算するものと同じ | R: R 本体; R の誤り: 確定; 報告: R010 |
+| D0262 |  | `JonckheereTerpstraTest` (DescTools) の両側 p 値 | **R:** 1 を超えることがある<br>**rStats.js:** 最大 1 | R: DescTools; R の誤り: 確定; 報告: R015 |
+| D0263 |  | R 4.6 での `JonckheereTerpstraTest` (DescTools 0.99.60) の正確な p 値 | **R:** 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の `x`) で -1.727。R 4.5.2 では 9.3277404228e-7<br>**rStats.js:** 正確な p 値 9.327740420177e-7。R 4.6.2 の clinfun の `jonckheere.test` と同じ | R: DescTools, clinfun; R の誤り: 確定; 報告: R015 |
+| D0280 |  | 欠測値のあるブロック (行) を含む `quade.test(y)`。例: `y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17), c(13,15,18), c(14,16,20))` | **R:** F = 10、df (2, 8)、p = 0.00666。除いたブロックも b に数える (B = ΣS_j^2 / b、(b − 1) B / (A − B)、df (b − 1)(k − 1)) ので、同じデータの `quade.test(y[-3, ])` (F = 25、df (2, 6)、p = 0.00123) と結果が違う。R のバグ (4.5.2 で実行して確認)<br>**rStats.js:** 完全なブロックだけでの検定: F = 25、df (2, 6)、p = 0.00123 (ブロックを除いたデータと同じ) | R: R 本体; R の誤り: 確定; 報告: R032 |
 | D0890 | 1.28.0 | pROC | 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median`は pROC の中央の値 (反復の中央値) です (`estimate` は曲線の AUC のまま)。**Obuchowski の分散には A-B の共分散の項を入れます** (pROC の二正規の当てはめ lm(qnorm(sp) ~ qnorm(se)) でのデルタ法の f² V(A) + g² V(B) + 2 f g Cov(A, B))。pROC の varはこの項を落とし、cov は交差項を含むので、pROC では cov(r, r) ≠ var(r) です。rStats.js の varRoc は曲線自身との covRoc (pROC の cov(r, r)) と等しく、pROC の var より約 10 % 小さくなります (実験 8 で 0.004872 と 0.005466)。Obuchowski の分散を使う powerRocTest (パラメータのリスト、`method: "obuchowski"`) の検出力もそれに応じて変わります (実験 9 で pROC の 0.4304に対して 0.5826)。補正した部分 AUC の Obuchowski の分散は補正の分だけ尺度を変えます (pROC は補正前の値を返します)。部分 AUC の powerRocTest は、pROC のヘルプの記述どおり既定でブートストラップを使います (pROC は "DeLong method is not supported for partial AUC" で止まる)。AUC は完全な精度まで解きます (R の uniroot は約 1e−4)。(0, 1) の外の有意水準と負になる差の分散はエラーです (R は 1.68、NaN)。完全な曲線では極限の検出力 1 を返します (R は NaN)。 | R: pROC; R の誤り: 確定; 報告: R005 |
 
 <a id="r-bug-effect-sizes-and-power"></a>
@@ -87,11 +79,10 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0658 |  | 同等性の検出力 (`epiSsequb`・`epiSsequc`) | epiR の検出力は負になることがあり (`epi.ssequc(0.3, 0.3, sigma = 0.25, delta = 0.05, n = 40)` で -0.666 など、小さい標本の多く)、比率の版は平均の版の式にも従いません。rStats.js は、2 つの片側検定がどちらも棄却する確率を正規近似で求め、0 未満にはしません。標本サイズは epiR の式 ($z_{1-(1-power)/2}$ を使うもの。R と一致) のままなので、両者は厳密には逆算の関係になりません。 | R: epiR; R の誤り: 疑い; 報告: R038 |
-| D0660 |  | 平均の equality の検出力 (`epiSsequc`、`type: "equality"`) | epiR は内部のエラー (`object 'n.treat' not found`)で止まります。rStats.js は両側の検出力を返します。 | R: epiR; R の誤り: 疑い; 報告: R038 |
-| D0661 |  | 割付が不均等な場合の比率の優越性の検出力 (`epiSssupb`) | epiR の値は、出力から見つけたどの式にも従いません。rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR の平均の版、および `r = 1` の比率の版と同じ式)。 | R: epiR; R の誤り: 調査中; 報告: R038 |
-| D0662 |  | `power` が 0 か 1 のときの epiR の内部のエラー | (`object 'rval' not found`) は、rStats.js では独自の文言の`RangeError` です。 | R: epiR; R の誤り: 疑い; 報告: R038 |
-| D0663 |  | `errbound = 0` の `powerPaired2x2` | exact2x2 の値は正確な検出力ではありません (`pb = 0.5`、`pc = 0.3`、`npairs = 40` で 0.2266969。有理数の計算で確かめた正確な値 0.2266975378 より 6.4e-7 小さい)。rStats.js は正確に計算します。正の `errbound` では exact2x2 と同じく不一致の対の数の両端を省き、rStats.js の値は R の値と `errbound`以内で一致します。 | R: exact2x2; R の誤り: 調査中; 報告: R039 |
+| D0658 |  | 同等性の検出力 (`epiSsequb`・`epiSsequc`) | epiR の検出力は負になることがあり (`epi.ssequc(0.3, 0.3, sigma = 0.25, delta = 0.05, n = 40)` で -0.666 など、小さい標本の多く)、比率の版は平均の版の式にも従いません。rStats.js は、2 つの片側検定がどちらも棄却する確率を正規近似で求め、0 未満にはしません。標本サイズは epiR の式 ($z_{1-(1-power)/2}$ を使うもの。R と一致) のままなので、両者は厳密には逆算の関係になりません。 | R: epiR; R の誤り: 確定; 報告: R038 |
+| D0660 |  | 平均の equality の検出力 (`epiSsequc`、`type: "equality"`) | epiR は内部のエラー (`object 'n.treat' not found`)で止まります。rStats.js は両側の検出力を返します。 | R: epiR; R の誤り: 確定; 報告: R038 |
+| D0661 |  | 割付が不均等な場合の比率の優越性の検出力 (`epiSssupb`) | epiR の値は、出力から見つけたどの式にも従いません。rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR の平均の版、および `r = 1` の比率の版と同じ式)。 | R: epiR; R の誤り: 確定; 報告: R038 |
+| D0663 |  | `errbound = 0` の `powerPaired2x2` | exact2x2 の値は正確な検出力ではありません (`pb = 0.5`、`pc = 0.3`、`npairs = 40` で 0.2266969。有理数の計算で確かめた正確な値 0.2266975378 より 6.4e-7 小さい)。rStats.js は正確に計算します。正の `errbound` では exact2x2 と同じく不一致の対の数の両端を省き、rStats.js の値は R の値と `errbound`以内で一致します。 | R: exact2x2; R の誤り: 確定; 報告: R039 |
 
 <a id="r-bug-agreement-reliability-and-factor-analysis"></a>
 
@@ -99,8 +90,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0135 |  | psych の `omega` (minres) で独自因子分散が下限 0.005 に張り付く場合 (Heywood) | **R:** `fa` は L-BFGS-B に、非対角の目的関数ではなく、対角を含めた残差の二乗和の勾配を渡す。2 つの最小は内点では一致するが下限では一致せず、最小より高い点で、多くは convergence 0 で止まる (テストの例では 0.5%〜3.4% 高く、独自因子分散は最大 0.05 ずれる)<br>**rStats.js:** その点から目的関数そのものの勾配で L-BFGS-B を続け (factr 1e3)、最小に届く。下限に張り付かなければ psych と同じビット | R: psych; R の誤り: 疑い; 報告: R026 |
-| D0136 |  | 項目の相関行列が特異な場合の psych の `alpha` (同じ項目の重複、ほかの項目の和の項目、項目数が被験者数以上。Issue #468) | **R:** G6 を `smc` から求める。擬似逆行列と [0, 1] への切り詰めで、残りの項目で完全に予測できる項目の SMC が 1 でなく 0 になる。同じ項目 2 つで G6 0.5、a = b と c で 0.712 (R² からは 0.956)、項目数が被験者数より多いと負の値 (以前の rStats.js はエラーで、raw・std の alpha も返さなかった)<br>**rStats.js:** 各 SMC を lm(x_i ~ x_-i) の R² (R の QR、tol 1e-7) で求める。G6 は 1 と 0.956。行列が特異でなければ以前どおり逆行列から求める (psych と同じ値。ただし項目がほぼ従属なときは、psych の `Pinv` が小さい特異値を切り捨てるので違う)。項目数が被験者数以上なら、中心化した項目は高々 n - 1 次元に入るので、どの項目も残りで完全に予測でき、G6 は常に 1 になる (標本の上では正しいが、情報はない) | R: psych; R の誤り: 調査中; 報告: R026 |
+| D0135 |  | psych の `omega` (minres) で独自因子分散が下限 0.005 に張り付く場合 (Heywood) | **R:** `fa` は L-BFGS-B に、非対角の目的関数ではなく、対角を含めた残差の二乗和の勾配を渡す。2 つの最小は内点では一致するが下限では一致せず、最小より高い点で、多くは convergence 0 で止まる (テストの例では 0.5%〜3.4% 高く、独自因子分散は最大 0.05 ずれる)<br>**rStats.js:** その点から目的関数そのものの勾配で L-BFGS-B を続け (factr 1e3)、最小に届く。下限に張り付かなければ psych と同じビット | R: psych; R の誤り: 調査中; 報告: R026 |
+| D0136 |  | 項目の相関行列が特異な場合の psych の `alpha` (同じ項目の重複、ほかの項目の和の項目、項目数が被験者数以上。Issue #468) | **R:** G6 を `smc` から求める。擬似逆行列と [0, 1] への切り詰めで、残りの項目で完全に予測できる項目の SMC が 1 でなく 0 になる。同じ項目 2 つで G6 0.5、a = b と c で 0.712 (R² からは 0.956)、項目数が被験者数より多いと負の値 (以前の rStats.js はエラーで、raw・std の alpha も返さなかった)<br>**rStats.js:** 各 SMC を lm(x_i ~ x_-i) の R² (R の QR、tol 1e-7) で求める。G6 は 1 と 0.956。行列が特異でなければ以前どおり逆行列から求める (psych と同じ値。ただし項目がほぼ従属なときは、psych の `Pinv` が小さい特異値を切り捨てるので違う)。項目数が被験者数以上なら、中心化した項目は高々 n - 1 次元に入るので、どの項目も残りで完全に予測でき、G6 は常に 1 になる (標本の上では正しいが、情報はない) | R: psych; R の誤り: 確定; 報告: R026 |
 
 <a id="r-bug-generalized-linear-models"></a>
 
@@ -108,9 +99,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0087 |  | IRLS のステップで deviance が増える `glm` (すべての重みが 1000 の binomial の `y ~ x`) | **R:** `glm.fit` はそのステップを受け入れる。deviance は 7564、89255、144175 と進んでそこで止まり、係数 1e15 で「収束」(最大は 4956)<br>**rStats.js:** deviance が相対 epsilon (既定 1e-8) 以上増えるあいだステップを半分にする (glm2 の規則)。重み 1 と同じ最大に届く。警告 "step size truncated due to increasing deviance" | R の誤り: 調査中; 報告: R021 |
-| D0101 |  | 重み 0 の行がある gaussian `glm` の `AIC` | **R:** Inf。family の `aic` がその行の重みの log(0) を取り、n にも数える<br>**rStats.js:** その行は尤度に入れない (すべての family)。その行を除いた当てはめの AIC と同じ (重み 1, 1, 1, 0 で 5.84) | R の誤り: 疑い; 報告: R022 |
-| D0102 |  | 残差自由度のない `residuals(glm, "deviance")` | **R:** すべての行で 0。収束していない当てはめでも 0 (deviance 0.34 で残差 0)<br>**rStats.js:** 各行の寄与から計算する。二乗和が deviance になる (収束した飽和モデルでは丸めの残り) | R: R 本体; R の誤り: 調査中; 報告: R023 |
+| D0087 |  | IRLS のステップで deviance が増える `glm` (すべての重みが 1000 の binomial の `y ~ x`) | **R:** `glm.fit` はそのステップを受け入れる。deviance は 7564、89255、144175 と進んでそこで止まり、係数 1e15 で「収束」(最大は 4956)<br>**rStats.js:** deviance が相対 epsilon (既定 1e-8) 以上増えるあいだステップを半分にする (glm2 の規則)。重み 1 と同じ最大に届く。警告 "step size truncated due to increasing deviance" | R の誤り: 確定; 報告: R021 |
+| D0101 |  | 重み 0 の行がある gaussian `glm` の `AIC` | **R:** Inf。family の `aic` がその行の重みの log(0) を取り、n にも数える<br>**rStats.js:** その行は尤度に入れない (すべての family)。その行を除いた当てはめの AIC と同じ (重み 1, 1, 1, 0 で 5.84) | R の誤り: 確定; 報告: R022 |
+| D0102 |  | 残差自由度のない `residuals(glm, "deviance")` | **R:** すべての行で 0。収束していない当てはめでも 0 (deviance 0.34 で残差 0)<br>**rStats.js:** 各行の寄与から計算する。二乗和が deviance になる (収束した飽和モデルでは丸めの残り) | R: R 本体; R の誤り: 確定; 報告: R023 |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -149,7 +140,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0286 |  | expm の `expm(matrix(c(0, 0, 1, 0), 2), method = "Pade", order = 0)` ("Taylor"、"PadeO"、"TaylorO" も) | **R:** 単位行列 (正しくは [[1, 1], [0, 1]])<br>**rStats.js:** エラー。これらの方法では order は正の整数 (Higham08 系は R と同じく order を無視する)。NaN や無限大を含む 2 × 2 以上の行列は、どの方法でもエラー (Padé・Taylor 系は NaN を返していた) | R: expm; R の誤り: 疑い; 報告: R033 |
+| D0286 |  | expm の `expm(matrix(c(0, 0, 1, 0), 2), method = "Pade", order = 0)` ("Taylor"、"PadeO"、"TaylorO" も) | **R:** 単位行列 (正しくは [[1, 1], [0, 1]])<br>**rStats.js:** エラー。これらの方法では order は正の整数 (Higham08 系は R と同じく order を無視する)。NaN や無限大を含む 2 × 2 以上の行列は、どの方法でもエラー (Padé・Taylor 系は NaN を返していた) | R: expm; R の誤り: 確定; 報告: R033 |
 
 <a id="r-bug-numerical-methods"></a>
 
@@ -157,8 +148,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0106 |  | `optim(method = "CG")` | **R:** cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 5.6e-14。(-1.2, 1) からの Rosenbrock は maxit 100 で値 3.1)<br>**rStats.js:** 始点と受け入れた点を通る放物線の最小点を試す (評価 8 回、値 1.8e-25。Rosenbrock は 5.3e-8)。経路は R と違う | R の誤り: 調査中; 報告: R024 |
-| D0374 |  | `integrate(f, 0, -Inf)`、`integrate(f, Inf, 1)`、`integrate(f, Inf, -Inf)`、`integrate(f, Inf, Inf)` | **R:** (0, Inf)、(-Inf, 1)、(-Inf, Inf)、(-Inf, Inf) での積分。無限大の端点の符号を見ない<br>**rStats.js:** (-Inf, 0)、(1, Inf)、(-Inf, Inf) での積分の符号を反転したもの、および 0 | R の誤り: 疑い; 報告: R037 |
+| D0106 |  | `optim(method = "CG")` | **R:** cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 5.6e-14。(-1.2, 1) からの Rosenbrock は maxit 100 で値 3.1)<br>**rStats.js:** 始点と受け入れた点を通る放物線の最小点を試す (評価 8 回、値 1.8e-25。Rosenbrock は 5.3e-8)。経路は R と違う | R の誤り: 確定; 報告: R024 |
+| D0374 |  | `integrate(f, 0, -Inf)`、`integrate(f, Inf, 1)`、`integrate(f, Inf, -Inf)`、`integrate(f, Inf, Inf)` | **R:** (0, Inf)、(-Inf, 1)、(-Inf, Inf)、(-Inf, Inf) での積分。無限大の端点の符号を見ない<br>**rStats.js:** (-Inf, 0)、(1, Inf)、(-Inf, Inf) での積分の符号を反転したもの、および 0 | R の誤り: 確定; 報告: R037 |
 | D0574 |  | 3 次 Hermite スプラインの 3 階微分 | (`splinefunH` と、`method: "monoH.FC"` の `splinefun` で`deriv = 3`): rStats.js は数学的に正しい値、幅 h の区間で (6 m_i + 6 m_{i+1} − 12 δ) / h² を返します。R (4.5.2 と R-devel) は h で 1 回しか割らず、その h 倍を返します。R のバグと思われます。幅 1 の区間では両者は一致します。たとえば `splinefunH(c(0, 2), c(0, 0), c(1, 1))(1, deriv = 3)` は、R では6、rStats.js では 3 です。 | R の誤り: 疑い; 報告: R011 |
 
 <a id="r-fails"></a>
@@ -642,6 +633,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0055 |  | ベッセル関数 | x や次数が大きいと、R は多くの点で 1e-13〜1e-11 ずれ、大きく外れる点もあります(D0228〜D0241)。 |  |
 | D0150 |  | 小さい引数の `erfinv` (pracma の定義 <code>qnorm((1 - &#124;y&#124;) / 2)</code> を通す形) | **R:** y の相対精度が失われる: `erfinv(1e-10)` が 8e-8 ずれ、`erfinv(1e-300)` が −0<br>**rStats.js:** `erf` のニュートン法 | R: pracma |
 | D0151 |  | `gammainc` (R の `pgamma(x, a) * gamma(a)`) | **R:** 丸めが 2 回入り、積がオーバーフローすると大きな対数の exp になる (a = 200 で 1e-13)<br>**rStats.js:** x < a では `pow` を使った級数 | R: R 本体 |
+| D0231 |  | `besselY(1e6, -2.75)` | **R:** -2.80307539972648e-5 (相対 1.7e-11。2026-11-30 まではこのページに -4.1e-4 とあったが、R 4.6.2 では再現しない)<br>**rStats.js:** -2.8030753997749413e-5 | R の誤り: 誤りではない; 報告: R029 |
 
 <a id="r-inaccurate-descriptive-statistics"></a>
 
@@ -962,6 +954,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0465 |  | (0, 1) の外の信頼水準 | は、lm の `confint` と `predict` (R は NaN の限界、負の水準では別の被覆率の区間を返す) と効果量(`cohensD`、`etaSquared` など。effectsize と同じ) でエラーです。 | 線形モデルと分散分析; R: effectsize |
 | D0659 |  | 割付が不均等な場合の比率の equality の標本サイズ (`epiSsequb`、`type: "equality"`) | epiR は処置群の大きさを均等割付の値のままにし、対照群を `r` で割ります。rStats.js は、ほかのデザインと同じく割付比を分散に入れます。 | R: epiR |
+| D0662 |  | `power` が 0 か 1 | のときは、rStats.js では独自の文言の `RangeError` です。epiR は power 0 では「Target power is not reachable」で止まり、power 1 では Inf を返します。`n` も与えると内部のエラー `object 'rval' not found` で止まります。 | R: epiR; R の誤り: 誤りではない |
 | D0664 |  | `sigLevel = 1` の `powerPaired2x2` | 条件付きの裾の確率がちょうど 1/2 になる所で、exact2x2 の値は、境界を含める規則にも含めない規則にも一致しません。rStats.js は裾の確率が `sigLevel / 2` 以下のとき棄却します (上の例で0.9115873521。R は 0.8826434)。 | R: exact2x2 |
 | D0665 |  | 不一致の対が非常にまれな場合の `powerPaired2x2` | `pb = pc = 1e-10`、`npairs = 1000` で、exact2x2 は 2.39e-68 を返します。正確な検出力 (条件付きの二項検定を有理数で計算したもの) は 1.3681730464267324e-45 で、rStats.js はこの値を返します。 | R: exact2x2 |
 

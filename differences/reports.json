@@ -291,11 +291,9 @@
       "D0244"
     ],
     "summary": "With both samples under 50, ties and conf.int = TRUE the exact branch refers to an undefined variable.",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R010.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R010).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Found in 0.7.0; no report recorded."
   },
   {
@@ -429,11 +427,9 @@
       "D0263"
     ],
     "summary": "The two-sided p-value can exceed 1; the exact p-value is negative (-1.727) for three groups on R 4.6.",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R015.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R015).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": ""
   },
   {
@@ -458,11 +454,9 @@
       "D0068"
     ],
     "summary": "The score interval of the odds ratio is searched in steps from 1.1 times the estimate, so for large tables it is exactly [est/1.1, 1.1 est] whatever the data",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R016.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R016).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -487,11 +481,9 @@
       "D0071"
     ],
     "summary": "The rejection region is completed by Barnard's convexity, which the two-sided Boschloo statistic does not have: tables with Fisher p-value 1 enter it",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R017.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R017).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -517,11 +509,9 @@
       "D0079"
     ],
     "summary": "The conditional exact interval: the one-sample lower end uses a strict tail (one Walsh average off, never -Inf), and an end at the first or last value is reported with tail 0, which overstates the level",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R018.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R018).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -546,10 +536,10 @@
       "D0081"
     ],
     "summary": "With fractional counts whose discordant cells differ by less than 1, (|b - c| - 1)^2 squares a negative corrected difference, so the correction increases the statistic",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R019.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R019).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not a bug in the outside review."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not a bug in the outside review. Round 2 (source read) agrees: not a bug."
   },
   {
     "id": "R020",
@@ -573,11 +563,9 @@
       "D0086"
     ],
     "summary": "Tied p-values are ranked in the order of the comparisons, so equal p-values get different adjusted values that change when the groups are relabelled",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R020.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R020).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -602,11 +590,9 @@
       "D0087"
     ],
     "summary": "An IRLS step that increases the deviance is accepted and the fit reports convergence at coefficients of 1e15 (binomial y ~ x with all weights 1000)",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R021.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R021).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -615,15 +601,15 @@
     "package": "R (stats)",
     "component": "gaussian()$aic with prior weights 0",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "candidate",
-    "reporter": "user",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=16008",
+    "status": "withdrawn",
+    "reporter": "others (PR#16008)",
     "dates": {
       "found": "2026-11-30",
       "drafted": null,
       "sent": null,
       "lastChecked": "2026-11-30",
-      "resolved": null
+      "resolved": "2026-11-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -631,12 +617,10 @@
       "D0101"
     ],
     "summary": "The gaussian family's aic takes log(0) of the zero weights and counts those rows in n, so AIC is Inf",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R022.",
-    "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R022).",
+    "fixedIn": "R-devel (4.7.0): \"glm() with zero weights now provides correct AIC and logLik(), fixing PR#16008\" (NEWS)",
+    "followUp": [],
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Already reported (PR#16008) and fixed in R-devel; nothing to send. Not ours to send: withdrawn, with the fix recorded in fixedIn."
   },
   {
     "id": "R023",
@@ -660,11 +644,9 @@
       "D0102"
     ],
     "summary": "The deviance residuals are 0 for every row when there are no residual degrees of freedom, also for a fit that has not converged",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R023.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R023).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -689,11 +671,9 @@
       "D0106"
     ],
     "summary": "cgmin overwrites the start's value with the accepted one before fitting the parabola, so its trial point is always the midpoint of the accepted step",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R024.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R024).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -718,11 +698,9 @@
       "D0134"
     ],
     "summary": "A value whose pnorm rounds to 1 falls in class k + 1, which tabulate drops, so the class counts sum to less than n",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R025.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R025).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -748,11 +726,9 @@
       "D0136"
     ],
     "summary": "fa passes L-BFGS-B the gradient of an objective with the diagonal, not of the off-diagonal one it minimises (Heywood fits stop above the minimum); smc's pseudo-inverse and clamp give an item predicted exactly an SMC of 0, so alpha's G6 is wrong for singular correlation matrices",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R026.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R026).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -777,10 +753,10 @@
       "D0192"
     ],
     "summary": "qbinom(-1e10, 1e5, 0.01, log.p = TRUE) returns 37 although F(0) already exceeds p (the search stops early)",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R027.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R027).",
     "fixedIn": null,
     "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
+      "Before sending: run on R-devel (PR#18711 changed qbinom's inversion)"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -806,11 +782,9 @@
       "D0220"
     ],
     "summary": "qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 617",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R028.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R028).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -820,7 +794,7 @@
     "component": "besselY for large x and fractional order",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
@@ -835,12 +809,10 @@
       "D0231"
     ],
     "summary": "besselY(1e6, -2.75) is -4.1e-4 where the value is -2.8e-5",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R029.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R029).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
+    "followUp": [],
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not reproduced on R 4.6.2 (R's value is right to 1.7e-11)."
   },
   {
     "id": "R030",
@@ -864,10 +836,10 @@
       "D0260"
     ],
     "summary": "isSymmetric compares absolutely when mean |a| <= 100 eps, so a small nonsymmetric matrix (1e-60 times an ordinary one) is treated as symmetric and eigen returns wrong eigenvalues",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R030.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R030).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not a bug in the outside review."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not a bug in the outside review. Round 2 (source read) agrees: not a bug."
   },
   {
     "id": "R031",
@@ -891,11 +863,9 @@
       "D0261"
     ],
     "summary": "The keys of several columns are pasted with \"\\r\", so keys containing \"\\r\", or NA against the text \"NA\", match although they differ",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R031.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R031).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -920,11 +890,9 @@
       "D0280"
     ],
     "summary": "A block with a missing value is dropped but still counted in b, so F and its degrees of freedom are wrong",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R032.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R032).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -949,11 +917,9 @@
       "D0286"
     ],
     "summary": "order = 0 silently returns the identity matrix instead of an error or the exponential",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R033.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R033).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -978,10 +944,10 @@
       "D0289"
     ],
     "summary": "A LAPACK QR always reports rank min(n, p), so qr.solve returns a solution of a singular system without a warning",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R034.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R034).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not a bug in the outside review (a documentation clarification at most)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not a bug in the outside review (a documentation clarification at most). Round 2 (source read) agrees: not a bug."
   },
   {
     "id": "R035",
@@ -1005,10 +971,10 @@
       "D0346"
     ],
     "summary": "With one tested dimension W = 1 and p = 1 whatever the data",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R035.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R035).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not a bug (and our reclassification was a mistake)."
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Withdrawn on 2026-11-30: not a bug (and our reclassification was a mistake). Round 2 (source read) agrees: not a bug."
   },
   {
     "id": "R036",
@@ -1032,11 +998,9 @@
       "D0359"
     ],
     "summary": "The point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 (and pbeta(-1, 0, 0) is 0.5): the distribution function is positive left of its support",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R036.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -1061,11 +1025,9 @@
       "D0374"
     ],
     "summary": "integrate(f, 0, -Inf), integrate(f, Inf, 1) and the like return the integral over the forward range (the sign of the reversal is lost)",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R037.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R037).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -1089,15 +1051,12 @@
     "entries": [
       "D0658",
       "D0660",
-      "D0661",
-      "D0662"
+      "D0661"
     ],
     "summary": "Sample size and power for trial designs: equivalence power can be negative, internal errors (object 'n.treat' / 'rval' not found), a superiority power with unequal allocation that follows no formula for the design",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R038.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R038).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
   {
@@ -1122,11 +1081,9 @@
       "D0663"
     ],
     "summary": "The power at errbound = 0 is not the exact power",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): see the comment for R039.",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R039).",
     "fixedIn": null,
-    "followUp": [
-      "The outside review did not read the source or run R: before sending, check the current R-devel / CRAN version and the tracker, and reproduce on it"
-    ],
+    "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   }
 ]
