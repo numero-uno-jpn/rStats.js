@@ -60,3 +60,25 @@ lm (plain, weighted, a weight 0, an aliased column, no intercept, a factor level
 - `rWishart(n, df, Sigma)`: an array p x p x n; df < p is an error ("inconsistent degrees of freedom and
   dimension"); its use of the stream (Bartlett's decomposition: chi-squared and normal draws in some order) to be
   found by designed probes.
+
+## 5. rWishart's use of the stream (core129-rwishart.R, 2026-12-01)
+
+Designed probes with Sigma the identity (p = 2, 3, 4; df 4, 5, 5.5, 7) and a general Sigma: **column by column
+(j = 1..p), first sqrt(rchisq(1, df - j + 1)) on the diagonal of an upper-triangular U, then rnorm(1) for the rows
+1..j-1 above it; W = (U R)'(U R) with R = chol(Sigma) (the upper factor)**. Exact (difference 0) in every case, also
+for two draws in a row (the second continues the stream). The other orders (normals first, all the diagonal first,
+the lower triangle) differ by 2 to 9.
+
+## 6. rsmirnov's use of the stream (core129-rsmirnov*.R, 2026-12-01)
+
+- Not a permutation of the pooled data by sample (four variants), not the inversion qsmirnov(runif(n)) (or 1 - u),
+  not hypergeometric draws per distinct value (rhyper, or qhyper of one uniform, four variants): 0.11 to 0.8 off.
+- The number of uniforms per draw (6b): N - 1 without ties (11 for sizes 5 and 7, 12 for 9 and 4, 49 for 20 and 30,
+  1 for 1 and 1, 4 for 2 and 3); with ties the number of distinct values - 1 (6 for 12 values of 7 distinct).
+- The smallest case (6e, 6f: sizes (1, 4) and (1, 5), "greater", whose D+ gives the rank of the single first-sample
+  value; 2000 seeds): the values are assigned from the smallest; at a step with k values left the first sample's
+  value comes next when u > 1 - 1/k, except at the last step (k = 2), where it comes when u < 1/2.
+- 6g: the rule "j = floor(u (ml + nl)); the first sample's when j >= nl, at the last step when j < ml" reproduces
+  every draw for sizes (1, 4) but half of them or fewer for (2, 3), (3, 4), (5, 7), (4, 2): the rule for two or more
+  values of the first sample is not found. Left as a Choice (go on probing, or rStats.js's own draw documented as not
+  R's stream, as rbinom's BTPE: D0427).
