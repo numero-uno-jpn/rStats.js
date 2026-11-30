@@ -437,13 +437,13 @@
     "component": "ocsb.test lag selection",
     "channel": "github",
     "url": null,
-    "status": "unknown",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -452,10 +452,12 @@
       "D0804"
     ],
     "summary": "rStats.js compares 0..maxlag and uses the chosen lag (ocsbTest's lagMethod).",
-    "response": "",
-    "fixedIn": null,
-    "followUp": [],
-    "notes": "Found in 1.20.0 (session 40, outside source reading); the user was to report it on GitHub: not recorded whether it was sent."
+    "response": "Not sent (the user, 2026-12-01); fixed in forecast's development version.",
+    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01): \"ocsb.test() lag selection now considers lag 0 and returns the lag that minimises the criterion\"; not in 9.0.2 on CRAN",
+    "followUp": [
+      "When forecast's next release is on CRAN: compare ocsbTest and nsdiffs(test = \"ocsb\") with R again"
+    ],
+    "notes": "Found in 1.20.0 (session 40, outside source reading); the user was to report it on GitHub: not recorded whether it was sent. Withdrawn on 2026-12-01: not sent, and already fixed in the development version."
   },
   {
     "id": "R008",
@@ -617,13 +619,13 @@
     "component": "splinefunH / splinefun(method = \"monoH.FC\")",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "unknown",
+    "status": "draft",
     "reporter": "user",
     "dates": {
       "found": "2026-10-24",
       "drafted": "2026-10-24",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-01",
       "resolved": null
     },
     "drafts": [],
@@ -632,10 +634,32 @@
       "D0574"
     ],
     "summary": "splinefunH(c(0, 2), c(0, 0), c(1, 1))(1, deriv = 3) is 6 in R and 3 (correct) in rStats.js.",
-    "response": "",
+    "response": "Not sent yet (the user has a draft, 2026-12-01).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "A draft was written in 0.6.1 for the user to submit (memory: rstats-js-project); not recorded whether it was sent."
+    "notes": "A draft was written in 0.6.1 for the user to submit (memory: rstats-js-project); not recorded whether it was sent. On 2026-12-01 the user said it was not sent; the user's draft quotes R's code (one line and a diff), which is not kept here: the text below says it in words and formulas.",
+    "bugReport": {
+      "title": "splinefunH() and splinefun(method = \"monoH.FC\"): the third derivative is h times too large",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "The third derivative of the cubic Hermite interpolant returned by splinefunH(), and so by splinefun(method = \"monoH.FC\"), is h times the correct value on an interval of width h = x[i+1] - x[i]. The derivatives 0 to 2 are right, so the error shows only on intervals with h != 1. The \"fmm\" spline is consistent. With extrapol = \"cubic\" the points outside the range are affected the same way; with extrapol = \"linear\" they return 0 for deriv = 3.",
+      "reproduction": {
+        "code": "f <- splinefunH(c(0, 2), c(0, 0), c(1, 1))\nf(1, deriv = 3)\nh <- 1e-4\n(f(1 + h, deriv = 2) - f(1 - h, deriv = 2)) / (2 * h)\ng <- splinefun(c(0, 1, 3, 4), c(0, 1, 2, 4), method = \"monoH.FC\")\ng(2, deriv = 3)\n(g(2 + h, deriv = 2) - g(2 - h, deriv = 2)) / (2 * h)\ns <- splinefun(c(0, 1, 3, 4), c(0, 1, 2, 4), method = \"fmm\")\ns(2, deriv = 3)\n(s(2 + h, deriv = 2) - s(2 - h, deriv = 2)) / (2 * h)",
+        "observed": "> f <- splinefunH(c(0, 2), c(0, 0), c(1, 1))\n> f(1, deriv = 3)\n[1] 6\n> h <- 1e-4\n> (f(1 + h, deriv = 2) - f(1 - h, deriv = 2)) / (2 * h)\n[1] 3\n> g <- splinefun(c(0, 1, 3, 4), c(0, 1, 2, 4), method = \"monoH.FC\")\n> g(2, deriv = 3)\n[1] 3\n> (g(2 + h, deriv = 2) - g(2 - h, deriv = 2)) / (2 * h)\n[1] 1.5\n> s <- splinefun(c(0, 1, 3, 4), c(0, 1, 2, 4), method = \"fmm\")\n> s(2, deriv = 3)\n[1] 1\n> (s(2 + h, deriv = 2) - s(2 - h, deriv = 2)) / (2 * h)\n[1] 1",
+        "expected": "f(1, deriv = 3) = 3: the piece is p(x) = x - 1.5 x^2 + 0.5 x^3, p'''(x) = 3 (the second derivative is linear on the interval, so the central difference is exact); g(2, deriv = 3) = 1.5 (interval width 2)",
+        "script": "experiments/repro/R011.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> f <- splinefunH(c(0, 2), c(0, 0), c(1, 1))\n> f(1, deriv = 3)\n[1] 6\n> h <- 1e-4\n> (f(1 + h, deriv = 2) - f(1 - h, deriv = 2)) / (2 * h)\n[1] 3\n> g <- splinefun(c(0, 1, 3, 4), c(0, 1, 2, 4), method = \"monoH.FC\")\n> g(2, deriv = 3)\n[1] 3\n> (g(2 + h, deriv = 2) - g(2 - h, deriv = 2)) / (2 * h)\n[1] 1.5\n> s <- splinefun(c(0, 1, 3, 4), c(0, 1, 2, 4), method = \"fmm\")\n> s(2, deriv = 3)\n[1] 1\n> (s(2 + h, deriv = 2) - s(2 - h, deriv = 2)) / (2 * h)\n[1] 1",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "With t = (x - x_i) / h, the Hermite basis functions are polynomials in t, so the k-th derivative with respect to x carries the factor 1/h^k. The third derivative of the piece is (-12 (y_{i+1} - y_i) / h + 6 m_i + 6 m_{i+1}) / h^2; the value returned has the scaling of the second derivative, 1/h instead of 1/h^2.",
+      "suggestion": "In the third-derivative case, divide by h^2 instead of h (this also fixes extrapol = \"cubic\").",
+      "severity": "low",
+      "evidence": [],
+      "versions": {}
+    }
   },
   {
     "id": "R012",
