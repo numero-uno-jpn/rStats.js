@@ -113,20 +113,20 @@
 
 | 番号 | 判定 | 報告 | 本文 |
 |---|---|---|---|
-| D0242 | 疑い | R010 | タイがあり `exact` を指定しない (または `TRUE`) `ansari.test(conf.int = TRUE)` \| エラー "object 'cint' not found" (両方の標本が 50 未満… |
-| D0262 | 疑い | R015 | `JonckheereTerpstraTest` (DescTools) の両側 p 値 \| 1 を超えることがある \| 最大 1 \| |
-| D0263 | 疑い | R015 | R 4.6 での `JonckheereTerpstraTest` (DescTools 0.99.60) の正確な p 値 \| 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の `x`… |
-| D0574 | 疑い | R011 | **3 次 Hermite スプラインの 3 階微分** (`splinefunH` と、`method: "monoH.FC"` の `splinefun` で `deriv = 3`): rStats.js は数学的… |
-| D0799 | 確定 | R001 | `predictHoltWinters` の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
-| D0800 | 確定 | R002 | `stl` の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
-| D0801 | 疑い | R008 | `forecastEts`: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 `ets` の減衰傾向の amse も同じです。 |
-| D0803 | 疑い | R013 | `autoArima` の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 |
-| D0804 | 確定 | R006, R007 | `ndiffs(test = "pp")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した `ocsbTest` は … |
-| D0805 | 疑い | R009 | `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。 `hw(initial = "simple")` の区間は模型の be… |
-| D0807 | 疑い | R014 | 欠損のある `meanf`: 区間に観測値の数を使います (R は長さを使います)。 |
-| D0845 | 疑い | R003 | **同等性の検定の mvt は統計量の相関を使います** (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − θ… |
-| D0866 | 確定 | R004 | **coxme の疎な近似は既定で R と同じです** (`sparse: [50, 0.02]`)。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL … |
-| D0890 | 確定 | R005 | **pROC**: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median` は pROC の中央の値 (反復の中央値) です (`… |
+| D0242 | 疑い | R010 | タイがあり exact を指定しない (または TRUE) ansari.test(conf.int = TRUE) — エラー "object 'cint' not found" (両方の標本が 50 未満だと R … |
+| D0262 | 疑い | R015 | JonckheereTerpstraTest (DescTools) の両側 p 値 — 1 を超えることがある — 最大 1 |
+| D0263 | 疑い | R015 | R 4.6 での JonckheereTerpstraTest (DescTools 0.99.60) の正確な p 値 — 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の x) で … |
+| D0574 | 疑い | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
+| D0799 | 確定 | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
+| D0800 | 確定 | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
+| D0801 | 疑い | R008 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 |
+| D0803 | 疑い | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 |
+| D0804 | 確定 | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
+| D0805 | 疑い | R009 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 hw(initial = "simple") の区間は模型の beta … |
+| D0807 | 疑い | R014 | 欠損のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
+| D0845 | 疑い | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
+| D0866 | 確定 | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
+| D0890 | 確定 | R005 | pROC: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の median は pROC の中央の値 (反復の中央値) です … |
 
 ## 対応が必要なもの
 

@@ -113,20 +113,20 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Id | Verdict | Reports | Text |
 |---|---|---|---|
-| D0242 | suspected | R010 | `ansari.test(conf.int = TRUE)` with ties and `exact` unset (or `TRUE`) \| error "object 'cint' not found" (with… |
-| D0262 | suspected | R015 | `JonckheereTerpstraTest` (DescTools) two-sided \| can exceed 1 \| at most 1 \| |
-| D0263 | suspected | R015 | `JonckheereTerpstraTest` (DescTools 0.99.60) exact p-value on R 4.6 \| negative: -1.727 for three groups of six… |
-| D0574 | suspected | R011 | **Third derivative of a cubic Hermite spline** (`splinefunH`, and `splinefun` with `method: "monoH.FC"`, `deri… |
-| D0799 | confirmed | R001 | `predictHoltWinters`, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at fix… |
-| D0800 | confirmed | R002 | `stl` with robustness weights: 6 times the true median of \|R\| (R takes a wrong order statistic for some even l… |
-| D0801 | suspected | R008 | `forecastEts`: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval co… |
-| D0803 | suspected | R013 | `autoArima`'s stepwise search continues from the best model's own neighbours (R skips the neighbours without t… |
-| D0804 | confirmed | R006, R007 | `ndiffs(test = "pp")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the curren… |
-| D0805 | suspected | R009 | `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gi… |
-| D0807 | suspected | R014 | `meanf` with a missing value: the interval uses the number of observed values (R uses the length). |
-| D0845 | suspected | R003 | **mvt for equivalence tests uses the correlation of the statistics** (R's error not imitated). With `delta` an… |
-| D0866 | confirmed | R004 | **coxme's sparse approximation is R's by default** (`sparse: [50, 0.02]`): in the first random term with at le… |
-| D0890 | confirmed | R005 | **pROC**: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and… |
+| D0242 | suspected | R010 | ansari.test(conf.int = TRUE) with ties and exact unset (or TRUE) — error "object 'cint' not found" (with both … |
+| D0262 | suspected | R015 | JonckheereTerpstraTest (DescTools) two-sided — can exceed 1 — at most 1 |
+| D0263 | suspected | R015 | JonckheereTerpstraTest (DescTools 0.99.60) exact p-value on R 4.6 — negative: -1.727 for three groups of six … |
+| D0574 | suspected | R011 | Third derivative of a cubic Hermite spline (splinefunH, and splinefun with method: "monoH.FC", deriv = 3) … |
+| D0799 | confirmed | R001 | predictHoltWinters, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at … |
+| D0800 | confirmed | R002 | stl with robustness weights: 6 times the true median of \|R\| (R takes a wrong order statistic for some even … |
+| D0801 | suspected | R008 | forecastEts: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval … |
+| D0803 | suspected | R013 | autoArima's stepwise search continues from the best model's own neighbours (R skips the neighbours without … |
+| D0804 | confirmed | R006, R007 | ndiffs(test = "pp") uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current … |
+| D0805 | suspected | R009 | croston forecasts from the state after the last observation; easter(easterMon = true) on quarterly data gives … |
+| D0807 | suspected | R014 | meanf with a missing value: the interval uses the number of observed values (R uses the length). |
+| D0845 | suspected | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
+| D0866 | confirmed | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
+| D0890 | confirmed | R005 | pROC: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and … |
 
 ## Needs attention
 

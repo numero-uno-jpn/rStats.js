@@ -52,9 +52,17 @@ const VERDICT_JA = { "n/a": "該当しない", suspected: "疑い", confirmed: "
 const STATUS_JA = { candidate: "候補", draft: "文案あり", sent: "送付済み", acknowledged: "受理・議論中", fixed: "修正済み", "wont-fix": "修正しない", "no-response": "返事なし", withdrawn: "取り下げ", unknown: "不明 (要確認)" };
 
 const esc = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
+/**
+ * A one-line summary of an entry for a table cell: the Markdown taken out (code spans, emphasis, links: a span cut in
+ * two broke the table), a row's cells joined with " — ", cut at a word boundary
+ */
 const first = (s, n = 110) => {
-  const t = s.replace(/^[-|]\s*/, "").replace(/\s+/g, " ");
-  return t.length > n ? `${t.slice(0, n)}…` : t;
+  let t = s.replace(/^- /, "").replace(/^\|\s*|\s*\|$/g, "").replace(/\s+\|\s+/g, " — ");
+  t = t.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").replace(/`/g, "").replace(/\s+/g, " ").trim();
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n);
+  const sp = cut.lastIndexOf(" ");
+  return `${(sp > n / 2 ? cut.slice(0, sp) : cut).replace(/[\s,;:(]+$/, "")} …`;
 };
 const table = (head, rows) => [`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((r) => `| ${r.map(esc).join(" | ")} |`)].join("\n");
 
