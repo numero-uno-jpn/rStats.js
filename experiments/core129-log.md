@@ -143,3 +143,20 @@ The help page says the formula is approximate for coincident > 2 (Diaconis and M
 - qsmirnov (found while implementing): R's quantile is the smallest value q of the support with P(D < q) >= p (its own
   strict lower tail), not P(D <= q) >= p: for sizes 5 and 7, P(D <= 7/35) = 0.0101 and R's qsmirnov(0.01) = 8/35.
   Every value of experiment 4 agrees with this definition (two-sided, ties, "greater").
+
+## 6 (continued). rsmirnov found (core129-rsmirnov8..12.R, 2026-12-01)
+
+- 6h: sizes (2, 2): D+ and D- from "greater" and "less" after the same seed are equal (0, 0.5 or 1 both): "less" is
+  not the same arrangement read the other way. The first value belongs to the first sample when u1 < 1/2 (D+ = 1 needs
+  u1 in [0.01, 0.485]), against the (1, k) cases where it did when u1 > 1 - 1/k.
+- 6i: the rule "the sample with more values left (the first on a tie) gives the next value when u < its count left /
+  values left" reproduces every draw (500 seeds) for sizes (1, 4), (2, 2), (2, 3), (5, 7), (4, 2), (9, 4), (20, 30),
+  two-sided and "greater", without ties; "less" misses (433 of 500).
+- 6j: "less" is "greater" with the sizes swapped (0 of 400 off for (3, 4), (5, 7), (2, 2)). With ties, the number of
+  the sample's values in a group of equal values by qhyper (two orientations) misses; 6k: three more (qhyper(u, a, b,
+  k), its mirror, rhyper) miss too.
+- 6l: **a draw is r2dtable(1, c(m, n), the counts of the distinct values)** (Patefield's algorithm, one uniform per
+  column but the last, which is why the uniforms counted in 6b were the number of distinct values - 1), the first row
+  the first sample's counts; for "less", r2dtable(1, c(n, m), counts) and its second row. 0 of 400 off in every case,
+  with and without ties. rStats.js's r2dtable reproduces R's stream, so rsmirnov does too (Choice 6 resolved: R's
+  draws).

@@ -397,6 +397,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `extraDistr::rpareto()` | `rpareto` | Pareto 分布の乱数 |
 | `rpois()` | `rpois` | ポアソン分布の乱数 |
 | `rsignrank()` | `rsignrank` | Wilcoxon の符号付き順位統計量の分布の乱数 |
+| `rsmirnov()` | `rsmirnov` | 帰無仮説のもとでの 2 標本スミルノフ統計量の乱数 (合併したデータ `z` で同順位も)。 |
 | `rt()` | `rt` | Student の t 分布の乱数 |
 | `extraDistr::rtriang()` | `rtriang` | 三角分布の乱数 |
 | `runif()` | `runif` | 一様分布の乱数 |

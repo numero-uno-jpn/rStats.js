@@ -74,6 +74,21 @@
     "en": "Reads or changes the kinds of random number generation. Equivalent to R's `RNGkind()`.\n\n- `kind: \"Mersenne-Twister\"` (or `\"default\"`): R's default generator.\n- `kind: \"L'Ecuyer-CMRG\"`: L'Ecuyer's MRG32k3a, with independent streams for parallel work\n  ({@link nextRNGStream}, {@link nextRNGSubStream}).\n- `sampleKind: \"Rounding\"`: indices drawn as `floor(n * u)`, as `sample`, `sampleInt` and\n  `rwilcox` did in R before 3.6.0 (slightly non-uniform for large n; R warns about it, rStats.js\n  does not). `\"Rejection\"` (or `\"default\"`) is R's default since 3.6.0. Other functions are not\n  affected.\n\nAs in R, changing `kind` seeds the new generator from the next uniform of the current one (also\nwhen the kind does not change), so a stream stays reproducible from the last {@link setSeed};\nchanging only `sampleKind` keeps the stream. Call {@link setSeed} afterwards to seed the new\ngenerator directly: `RNGkind({ kind }); setSeed(seed)` is R's `set.seed(seed, kind)`. Also as in R,\na call that gives a kind seeds a generator that has not been seeded yet (from the clock, as a\nfirst draw would); a call without kinds only reads them.",
     "ja": "乱数生成の種類を読み取るか変更します。R の `RNGkind()` と同等です。\n\n- `kind: \"Mersenne-Twister\"` (または `\"default\"`): R の既定の乱数生成器です。\n- `kind: \"L'Ecuyer-CMRG\"`: L'Ecuyer の MRG32k3a です。並列処理向けに、互いに独立したストリームを使えます\n  ({@link nextRNGStream}、{@link nextRNGSubStream})。\n- `sampleKind: \"Rounding\"`: 添字を `floor(n * u)` で抽出します。これは、3.6.0 より前の R の `sample`、`sampleInt`、\n  `rwilcox` と同じ方法です (n が大きいとわずかに一様でなくなります。R はこれを警告しますが、rStats.js\n  は警告しません)。`\"Rejection\"` (または `\"default\"`) は、3.6.0 以降の R の既定です。\n  ほかの関数には影響しません。\n\nR と同じく、`kind` を変更すると、現在の生成器の次の一様乱数から、新しい生成器の種が決まります (\n種類が変わらない場合も同じです)。そのため、ストリームは最後の {@link setSeed} から再現できます。\n`sampleKind` だけを変更した場合は、ストリームは保たれます。その後で {@link setSeed} を呼ぶと、新しい生成器に直接種を与えます。\n`RNGkind({ kind }); setSeed(seed)` は、R の `set.seed(seed, kind)` に当たります。また、R と同じく、\n種類を指定する呼び出しは、まだ種を与えられていない生成器に、(最初の乱数を抽出するときと同じく) 時刻から種を与えます。\n種類を指定しない呼び出しは、種類を読み取るだけです。"
   },
+  "RsmirnovOptions#summary": {
+    "hash": "d987ea7a7596",
+    "en": "Options for {@link rsmirnov}.",
+    "ja": "{@link rsmirnov} のオプションです。"
+  },
+  "RsmirnovOptions.alternative#summary": {
+    "hash": "bcbe55b05613",
+    "en": "The statistic, as in {@link psmirnov}.",
+    "ja": "統計量の種類です。{@link psmirnov} と同じです。"
+  },
+  "RsmirnovOptions.z#summary": {
+    "hash": "ae35907833ef",
+    "en": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
+    "ja": "2 つの標本を合わせたデータです (長さ m + n)。{@link psmirnov} と同じです。"
+  },
   "SampleKindName#summary": {
     "hash": "432bfd756c72",
     "en": "How `sample` turns uniforms into indices, R's `RNGkind(sample.kind)`.",
@@ -813,6 +828,16 @@
     "hash": "e7745ab441ee",
     "en": "Random numbers from the distribution of the Wilcoxon signed rank statistic.\nEquivalent to R's `rsignrank()`.",
     "ja": "Wilcoxon の符号付き順位統計量の分布からの乱数。\nR の `rsignrank()` と同等です。"
+  },
+  "rsmirnov#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "rsmirnov#summary": {
+    "hash": "c701b9dcc47c",
+    "en": "Random values of the two-sample Smirnov statistic under the null hypothesis (given the pooled data `z` with ties).\nEquivalent to R's `rsmirnov()`. The same draws as R after `setSeed`: each is a random 2 x G table with row sums\n(m, n) and column sums the numbers of each distinct value (R's `r2dtable`, Patefield's algorithm), the first row the\nfirst sample's counts (for `\"less\"`, the second row of the table with the rows swapped), found from R's output\n(experiments/core129-log.md, section 6).",
+    "ja": "帰無仮説のもとでの 2 標本スミルノフ統計量の乱数です (同順位は合わせたデータ `z` で与えます)。\nR の `rsmirnov()` と同等です。`setSeed` の後は R と同じ値を引きます: 1 回ごとに、行和が\n(m, n)、列和が各値の個数の 2 x G の乱数の表 (R の `r2dtable`、Patefield の方法) を作り、その 1 行目を\n1 つ目の標本の個数とします (`\"less\"` では行を入れ替えた表の 2 行目)。これは R の出力から見つけたものです\n(experiments/core129-log.md の 6 節)。"
   },
   "rt#@example": {
     "hash": "f2167be5edf2",

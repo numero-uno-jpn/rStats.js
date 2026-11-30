@@ -397,6 +397,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `extraDistr::rpareto()` | `rpareto` | Random numbers from the Pareto distribution. |
 | `rpois()` | `rpois` | Random numbers from the Poisson distribution. |
 | `rsignrank()` | `rsignrank` | Random numbers from the distribution of the Wilcoxon signed rank statistic. |
+| `rsmirnov()` | `rsmirnov` | Random values of the two-sample Smirnov statistic under the null hypothesis. |
 | `rt()` | `rt` | Random numbers from Student's t distribution. |
 | `extraDistr::rtriang()` | `rtriang` | Random numbers from the triangular distribution. |
 | `runif()` | `runif` | Random numbers from the uniform distribution. |

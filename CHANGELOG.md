@@ -22,7 +22,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   `princompSummary`, and `varimax` and `promax` on their own (`normalize`, `eps`, `m`).
 - **Distributions** (in `/distributions`): `psmirnov` and `qsmirnov` (the two-sample Smirnov statistic, exact with ties
   or limiting), `pbirthday` and `qbirthday` (R's approximation for three or more coincident, found from R's output, or
-  `exact: true`), `rWishart` (R's draws after `setSeed`).
+  `exact: true`), `rsmirnov` and `rWishart` (R's draws after `setSeed`: rsmirnov's are random 2 x G tables as
+  `r2dtable`, found from R's output).
 
 ### Changed
 

@@ -50,7 +50,7 @@ residuals r = sqrt(w) e, the leverages h, s the residual standard error, p the r
 - `psmirnov(q, sizes, { z?, alternative?, exact?, lowerTail?, logP? })`: the lower tail P(D < q) as R; the upper
   P(D >= q), each summed from its own terms; ties through `z`; `exact: false` the limiting form. R's `simulate` and
   `B` (Monte Carlo) are left out. `qsmirnov(p, sizes, { z?, alternative? })`: the smallest q of the support with
-  P(D < q) >= p, as R (log 10); exact only. `rsmirnov`: Choice 6.
+  P(D < q) >= p, as R (log 10); exact only. `rsmirnov(n, sizes, { z?, alternative? })`: R's draws (log 6l).
 - `pbirthday(n, { classes?, coincident?, exact? })`: exact for 2; for 3 or more R's approximation (found in log 9:
   P = 1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1))))), 0 for n < k, 1 for n > c (k - 1)), or the exact
   occupancy probability with `exact: true` (doubling over the classes; the help page's exact 187 and 1181 reproduced).
@@ -59,8 +59,8 @@ residuals r = sqrt(w) e, the leverages h, s the residual standard error, p the r
 
 ## Choices (R not imitated, or decided for rStats.js)
 
-Choices 1, 3, 4 and 5 decided by the user on 2026-12-01 (as recommended); 2 and 6 not asked yet (2 proceeds as
-recommended for now, 6 is probed further), to be confirmed.
+Choices 1, 3, 4 and 5 decided by the user on 2026-12-01 (as recommended); 2 and 7 proceed as recommended for now, to
+be confirmed; 6 was resolved by the experiments (R's draws reproduced).
 
 1. **[decided 2026-12-01: as recommended] One residual degree of freedom (n = p + 1)**: leaving any row out gives an exact fit, so s_(i) is 0 / 0. R gives
    NaN for some rows and Inf for others, as rounding falls (sigma(i), covratio; dffits and rstudent NaN or 0).
@@ -79,9 +79,9 @@ recommended for now, 6 is probed further), to be confirmed.
 5. **[decided 2026-12-01: as recommended] qsmirnov at the ends**: R gives Inf (with the warning "no non-missing arguments to min") at p = 1, and -1 for the
    one-sided statistic at p = 0. Recommended: the largest value of the support at p = 1 (1) and the smallest at p = 0
    (0 for D+ and D-), documented.
-6. **[open: probing] rsmirnov's random stream**: R's draws are reproduced for a first sample of one value, not yet for more (log 6).
-   Recommended: probe further for a bounded time; if not found, rStats.js's own draw of the same distribution (exact,
-   from the stream in its own way), documented as not R's stream (as rbinom's BTPE, D0427).
+6. **[resolved 2026-12-01 by the experiments: R's draws] rsmirnov's random stream**: each draw is r2dtable(1, c(m, n),
+   the counts of the distinct values), the first row the first sample's (for "less", the rows swapped and the second
+   row) (log 6l). rStats.js's r2dtable reproduces R's stream, so rsmirnov gives R's values after `setSeed`.
 7. **[provisional: as recommended, to confirm] psmirnov with log.p** (log 10): R replaces the whole vector by a Monte
    Carlo approximation (B = 2000, with a warning) when one q > 0 has probability 0 (its log, -Inf, is taken as a failed
    exact computation). Recommended: the log of the exact probabilities (-Inf where 0), documented; a candidate report.

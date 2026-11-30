@@ -2,7 +2,7 @@
 // core129-birthday*.json, core129-log.md 4, 5, 9)
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { psmirnov, qsmirnov } from "../src/distributions/smirnov.js";
+import { psmirnov, qsmirnov, rsmirnov } from "../src/distributions/smirnov.js";
 import { pbirthday, qbirthday } from "../src/distributions/birthday.js";
 import { rWishart } from "../src/random/wishart.js";
 import { setSeed } from "../src/random/rng.js";
@@ -80,3 +80,19 @@ describe("rWishart (R's stream)", () => {
     expect(() => rWishart(1, 1, [[1, 0], [0, 1]])).toThrow("inconsistent degrees of freedom and dimension");
   });
 });
+
+describe("rsmirnov (R's stream: r2dtable, log 6)", () => {
+  it("without and with ties, and the stream of experiment 6", () => {
+    setSeed(1);
+    close(rsmirnov(10, [5, 7]), R.rsmirnov);
+    setSeed(1);
+    close(rsmirnov(10, [5, 7], { z }), R.rsmirnov_ties);
+    // (that file holds two JSON documents, one per line: the first is experiment 6)
+    const S = JSON.parse(readFileSync(new URL("../experiments/core129-rsmirnov.json", import.meta.url), "utf8").split("\n")[0]!);
+    setSeed(1);
+    close(rsmirnov(10, [5, 7], { alternative: "greater" }), S.greater.r);
+    setSeed(3);
+    close(rsmirnov(8, [9, 4]), S.unequal.r);
+  });
+});
+

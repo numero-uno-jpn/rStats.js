@@ -51,7 +51,7 @@ export { rhyper } from "../random/hyper.js";
 export { r2dtable } from "../random/r2dtable.js";
 export { mvrnorm, type MvrnormOptions } from "../random/mvrnorm.js";
 export { rWishart } from "../random/wishart.js";
-export { psmirnov, qsmirnov, type PsmirnovOptions, type QsmirnovOptions } from "../distributions/smirnov.js";
+export { psmirnov, qsmirnov, rsmirnov, type PsmirnovOptions, type QsmirnovOptions, type RsmirnovOptions } from "../distributions/smirnov.js";
 export { pbirthday, qbirthday, type BirthdayOptions } from "../distributions/birthday.js";
 export { rinvgamma, rkumar, rpareto, rtriang, rlaplace, rarcsine } from "../random/extra.js";
 
