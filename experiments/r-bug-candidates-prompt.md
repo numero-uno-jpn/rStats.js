@@ -35,6 +35,22 @@ For each item (by its report id and entry ids):
 
 Finish with a table: report id | package | verdict | already fixed or reported? | where to report.
 
+## Where to write the answer
+
+Write the answer as **comments on the GitHub issue
+https://github.com/numero-uno-jpn/rStats.js/issues/579** (the issue is public; keep the clean-room rules above in
+every comment):
+
+- one comment per item, or a few items per comment, each item headed by its report id and subject, for example
+  `### R019: mcnemar.test (continuity correction)`, followed by the fields above as a list (**Verdict**,
+  **Mechanism**, **Status upstream**, **Where to report**, **Minimal reproduction**, **Severity**), the entry ids in
+  the heading or the first line;
+- the R calls of a reproduction in a fenced code block with the language `r`, with their output as comments;
+- a last comment headed `### Summary` with the table, one row per report id:
+  `| Report | Package | Verdict | Fixed or reported upstream? | Where to report |`.
+
+If you cannot post to GitHub, return the same text, and the user will post it.
+
 ## The items
 
 Each item gives what we observed. "R" is R's value or behaviour, "rStats.js" is ours (believed correct). Our observations

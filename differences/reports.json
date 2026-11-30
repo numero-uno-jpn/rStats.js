@@ -293,7 +293,9 @@
     "summary": "With both samples under 50, ties and conf.int = TRUE the exact branch refers to an undefined variable.",
     "response": "",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
+    ],
     "notes": "Found in 0.7.0; no report recorded."
   },
   {
@@ -429,7 +431,9 @@
     "summary": "The two-sided p-value can exceed 1; the exact p-value is negative (-1.727) for three groups on R 4.6.",
     "response": "",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
+    ],
     "notes": ""
   },
   {
@@ -457,7 +461,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -486,7 +490,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -516,7 +520,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -545,7 +549,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -574,7 +578,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -603,7 +607,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -632,7 +636,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -661,7 +665,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -690,7 +694,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -719,7 +723,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -749,7 +753,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -778,7 +782,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -807,7 +811,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -836,7 +840,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -865,7 +869,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -894,7 +898,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -923,7 +927,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -952,7 +956,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -981,7 +985,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -1010,7 +1014,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -1039,7 +1043,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -1068,7 +1072,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -1100,7 +1104,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   },
@@ -1129,7 +1133,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [
-      "An outside reading of the source (experiments/r-bug-candidates-prompt.md) decides whether to report it"
+      "An outside reading of the source decides whether to report it: experiments/r-bug-candidates-prompt.md, answers in issue #579"
     ],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one."
   }
