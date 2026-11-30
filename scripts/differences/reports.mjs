@@ -212,7 +212,7 @@ export function reproScript(reports) {
     lines.forEach((l, i) => L.push(`  s[[${i + 1}]] <- run1(${l})`));
     L.push("  s", "})");
   }
-  L.push('pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS")');
+  L.push('pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")');
   L.push('ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))');
   L.push('cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))');
   return `${L.join("\n")}\n`;

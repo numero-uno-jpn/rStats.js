@@ -136,7 +136,7 @@
     "component": "mvt adjustment of equivalence tests",
     "channel": "github",
     "url": "https://github.com/rvlenth/emmeans/issues/598",
-    "status": "sent",
+    "status": "acknowledged",
     "reporter": "user",
     "dates": {
       "found": "2026-11-29",
@@ -153,13 +153,53 @@
       "D0845"
     ],
     "summary": "The two one-sided statistics of an equivalence test have the correlation with the sign reversed; emmeans uses the correlation of the estimates.",
-    "response": "",
+    "response": "The maintainer answered on 2026-11-29 (not read by Claude, to keep the clean room: emmeans is GPL). The issue is open; its label 'bug' was set by the user with the report.",
     "fixedIn": null,
     "followUp": [
       "Check the issue for the maintainer's answer",
       "When fixed: compare the mvt equivalence fixtures with R again"
     ],
-    "notes": ""
+    "notes": "Recorded from GitHub on 2026-12-01: the issue's body (the user's) and the dates; the maintainer's comment was not read.",
+    "submission": {
+      "on": "2026-11-29",
+      "by": "user",
+      "channel": "github",
+      "ref": "rvlenth/emmeans#598",
+      "url": "https://github.com/rvlenth/emmeans/issues/598",
+      "text": "differences/reports/sent/R003-2026-11-29.md"
+    },
+    "correspondence": [
+      {
+        "on": "2026-11-29",
+        "from": "the maintainer (comment not read by Claude, to keep the clean room)",
+        "summary": "an answer",
+        "url": "https://github.com/rvlenth/emmeans/issues/598#issuecomment-7250548650"
+      }
+    ],
+    "bugReport": {
+      "title": "mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics",
+      "to": "GitHub issues: https://github.com/rvlenth/emmeans/issues",
+      "body": "For equivalence tests (delta > 0, side = 0) with adjust = \"mvt\", the multivariate t probability uses the correlation matrix of the estimates, while the statistics fold both tails, so their correlation near the boundaries is s_i s_j rho_ij with s = sign(estimate - null). With estimates of opposite signs the mvt p-values are anti-conservative, below the Bonferroni ones. (The text as sent is the frozen copy; this is its summary.)",
+      "reproduction": {
+        "code": "mod <- lm(weight ~ group, data = PlantGrowth)\nemm <- emmeans::emmeans(mod, ~ group)\ncon <- emmeans::contrast(emm, list(trt2_vs_ctrl = c(-1, 0, 1), trt1_vs_ctrl = c(-1, 1, 0)))\ncov2cor(vcov(con))\nset.seed(123)\nsummary(emmeans::test(con, delta = 0.8, side = 0, adjust = \"mvt\"))$p.value\nsummary(emmeans::test(con, delta = 0.8, side = 0, adjust = \"bonferroni\"))$p.value",
+        "observed": "> mod <- lm(weight ~ group, data = PlantGrowth)\n> emm <- emmeans::emmeans(mod, ~ group)\n> con <- emmeans::contrast(emm, list(trt2_vs_ctrl = c(-1, 0, 1), trt1_vs_ctrl = c(-1, 1, 0)))\n> cov2cor(vcov(con))\n             trt2_vs_ctrl trt1_vs_ctrl\ntrt2_vs_ctrl          1.0          0.5\ntrt1_vs_ctrl          0.5          1.0\n> set.seed(123)\n> summary(emmeans::test(con, delta = 0.8, side = 0, adjust = \"mvt\"))$p.value\n[1] 0.2283158 0.1159443\n> summary(emmeans::test(con, delta = 0.8, side = 0, adjust = \"bonferroni\"))$p.value\n[1] 0.2820574 0.1354822",
+        "expected": "mvt p-values at most the Bonferroni ones: 0.2790 and 0.1351 with the correlation of the statistics, diag(s) R diag(s) (here -0.5)",
+        "script": "experiments/repro/R003.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "Near the boundaries null +- delta the folded statistic of contrast j behaves as s_j (est_j - theta_j) / SE_j, so the correlation of two statistics is s_i s_j rho_ij. Using rho_ij when the signs differ puts positive correlation where it is negative, and the joint tail probability is underestimated.",
+      "suggestion": "Use diag(s) R diag(s), or, to control the FWER over every boundary configuration, the maximum over s in {-1, 1}^k (or the probability of the hyperrectangle [-delta, delta]^k directly).",
+      "severity": "medium",
+      "evidence": [
+        "experiments/emmeans124-report.R"
+      ],
+      "versions": {
+        "emmeans": "2.0.4"
+      }
+    }
   },
   {
     "id": "R004",
