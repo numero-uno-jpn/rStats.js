@@ -74,6 +74,14 @@ R013 auto.arima・R014 meanf・R040 easter は開発版で修正済み、R009 cr
 R011 (splinefunH) はユーザーが 2026-12-01 に Bugzilla 19388 として提出 (送った本文は R のコードを引用しているので写しは残さず、台帳には言葉と数式の文面)。extrapol = "cubic" の範囲外も誤ることを確認 (experiments/splinefunH-extrapol.R)。
 以上で送付済みの確認は完了。以前の記述: 残りは
 R007 forecast ocsb・R011 splinefunH (状態不明)。
+**提出の予定 (2026-12-01、ユーザーの決定: しばらく待つ):** 未送付の文面 23 件 (Bugzilla 11 件、パッケージの作者宛て 12 件) は
+`differences/reports/R0xx.md` にある。一度に全部は出さない (R core は少人数のボランティアで、同じ人からの多数の報告は負担になる)。
+Bugzilla の出す順の提案: 1. 深刻さ中の 5 件 (R010 ansari.test・R018 wilcox.test・R021 glm.fit・R032 quade.test・R037 integrate)
+を週に 2〜3 件ずつ、先に出した件 (19388 など) の反応を見ながら。2. 分布の 3 件 (R027 qbinom・R028 qhyper・R036 pbeta)。
+3. R031 merge (NA と文字列 "NA" の例を先に書き直してから) と R024 optim CG。4. R023 residuals.glm は最後か、出さない
+(収束していない当てはめで自由度 0 という珍しい組み合わせ)。送ったら `report submit`、返事は `report reply` で記録する。
+返事待ち: 返事なし 5 件 (R002 stl・R004 coxme・R005 pROC・R006 urca・R011 splinefunH)、議論中 3 件 (R001 HoltWinters・
+R003 emmeans・R043 fisher.test)。
 **(済み) 以前の確かめ事項:** 1. コミット・push してよいか。2. 新しい r-bug 34 件 (STATUS の R の誤りの表、`due` に報告のない
 疑いとして出る) を報告の候補にするか。3. topic のパターンは機械的なので漏れ・誤りが残る (分野と分類は全件読んで直した)。
 
