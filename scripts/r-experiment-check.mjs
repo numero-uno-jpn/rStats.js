@@ -25,6 +25,8 @@ const ALLOWED_PACKAGES = new Set([
   "meta", "netmeta", "urca", "jsonlite", "splines", "emmeans", "estimability", "pbkrtest", "lmerTest", "mvtnorm",
   "multcomp", "ordinal", "ucminf", "numDeriv", "coxme", "bdsmatrix", "BiasedUrn", "irr", "DescTools", "pROC",
   "BlandAltmanLeh", "stats", "utils", "base", "grDevices", "graphics",
+  // R's own stats4 (mle and its methods, 1.31.0; the plan of 2026-12-01)
+  "stats4",
   // the reference packages of the reports to package authors (issue #579; differences/reports.json)
   "Exact", "dunn.test", "nortest", "psych", "expm",
 ]);
