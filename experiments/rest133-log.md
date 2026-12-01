@@ -394,3 +394,24 @@ power.free1way.test and rfree1way; the task's name is the printed method class "
 - medpolish: the sweep order was not tested against an independent candidate (deaths and 3 other recorded cases are the
   fixtures).
 - plot methods (plot.medpolish, plot.ppr, plot.free1way?) not looked at.
+
+## 7. The ANOVA helpers on fits with Error() strata (session 52, 2026-12-01; rest133-secontrast-strata.R, -strata2.R)
+
+Implemented from the rules of 1.4, 1.6 and 2.1 (src/models/aovStrataTables.ts): the fit keeps its treatment design and an
+orthonormal basis of each stratum in the space of the observations; in each stratum the projected response is fitted on
+the projected treatment columns in order. proj (every stratum's columns, 6e-14 from R's npk tables, onedf names as R's),
+model.tables (effects and their se from each term's stratum, means without se and R's warning; a term in two strata:
+R's "design is unbalanced so cannot proceed") and se.contrast agree with every recorded R value (npk Error(block),
+Error(block/(N+K)), the Yates design, the 2^2 in 3 replicates).
+
+Two designed probes settled what the recorded cases left open in se.contrast:
+- **Which stratum.** In all the recorded cases the contrast's last stratum was also the one with the most of it. A 2^3 in
+  4 replicates of 2 blocks, B:C confounded with the blocks in replicates 1 to 3 (efficiency 3/4 between blocks, 1/4
+  within): R gives 0.508763 = sigma_within |w|^2 / |P_W w| (the block stratum's candidate 2.2131). So R uses the last
+  stratum where the contrast has a projection, not the one with the largest efficiency.
+- **A part outside the treatments.** Adding k times a pure block contrast (blocks 1-4 against 5-8) to B:C in the Yates
+  design (k = 0.5, 1, 2, 4) leaves R's value at 3.89965, while sigma_s |w|^2 / |P_s w| with the full w changes: R uses
+  the part of w in the treatment space (the projection onto the treatment columns, intercept included). With it every
+  probe agrees to 1e-14.
+
+The checks are test/rest133strata.test.ts.

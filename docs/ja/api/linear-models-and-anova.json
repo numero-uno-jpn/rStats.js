@@ -984,6 +984,16 @@
     "en": "The projections: one row per observation used, one column per name.",
     "ja": "射影です: 使われた観測値ごとに 1 行、名前ごとに 1 列です。"
   },
+  "ProjStrataResult#summary": {
+    "hash": "ca9d2f9c1ec0",
+    "en": "Result of {@link proj} for a fit with Error() strata.",
+    "ja": "Error() の層のある当てはめの {@link proj} の結果です。"
+  },
+  "ProjStrataResult.strata#summary": {
+    "hash": "42de2be4bcf6",
+    "en": "One table per stratum, in order.",
+    "ja": "層ごとに 1 つの表です (順に)。"
+  },
   "ReplicationsResult#summary": {
     "hash": "7075be7a4a03",
     "en": "Result of {@link replications}.",
@@ -1495,9 +1505,9 @@
     "ja": "重み付きの当てはめ、未知の `cterms`、または当てはめの行に対応しないデータのときは RangeError です。"
   },
   "modelTables#summary": {
-    "hash": "5a9e41995b00",
-    "en": "Tables of effects or means of the factor terms of an aov fit. Equivalent to R's `model.tables()`. `data` is the data\nof the fit. Unbalanced designs get no standard errors (R's message \"Design is unbalanced - use se.contrast() for\nse's\"); covariates are ignored with R's warning.",
-    "ja": "aov の当てはめについて、因子の項の効果または平均の表です。R の `model.tables()` と同等です。`data` は当てはめに使ったデータです。釣り合い型でない計画では標準誤差を返しません (R のメッセージ \"Design is unbalanced - use se.contrast() for se's\")。共変量は R の警告を出して無視します。"
+    "hash": "7ddf19a3d70f",
+    "en": "Tables of effects or means of the factor terms of an aov fit. Equivalent to R's `model.tables()`. `data` is the data\nof the fit. Unbalanced designs get no standard errors (R's message \"Design is unbalanced - use se.contrast() for\nse's\"); covariates are ignored with R's warning. For a fit with Error() strata each term's effects come from the\nstratum where it lives, with that stratum's standard errors (a term in two strata: R's error \"design is unbalanced so\ncannot proceed\"; means get no standard errors, with R's warning).",
+    "ja": "aov の当てはめについて、因子の項の効果または平均の表です。R の `model.tables()` と同等です。`data` は当てはめに使ったデータです。釣り合い型でない計画では標準誤差を返しません (R のメッセージ \"Design is unbalanced - use se.contrast() for se's\")。共変量は R の警告を出して無視します。Error() の層のある当てはめでは、各項の効果はその項がある層から求め、標準誤差もその層のものです (2 つの層にまたがる項は R のエラー \"design is unbalanced so cannot proceed\"。平均には標準誤差を付けず、R の警告を出します)。"
   },
   "predict#@example": {
     "hash": "f2167be5edf2",
@@ -1544,15 +1554,20 @@
     "en": "R's warning for those rows; present only when there are some.",
     "ja": "それらの行に対する R の警告です。該当する行があるときだけ存在します。"
   },
-  "proj#@example": {
+  "proj(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
-  "proj#summary": {
+  "proj(0)#summary": {
     "hash": "abc8c1ba161d",
     "en": "The projections of the response onto the terms of a linear model or aov fit (sequentially, as the ANOVA table):\nthe columns add up to the response and their sums of squares are the sequential sums of squares. Equivalent to R's\n`proj()`. Observations of weight 0 get rows of zeros (R fails there).",
     "ja": "線形モデルまたは aov の当てはめについて、応答を各項へ射影したものです (分散分析表と同じく逐次)。列を足し合わせると応答になり、列の平方和は逐次平方和になります。R の `proj()` と同等です。重みが 0 の観測値は 0 の行になります (R ではここで失敗します)。"
+  },
+  "proj(1)#summary": {
+    "hash": "a3d86f810c09",
+    "en": "The projections of the response onto the terms of each error stratum of an aov fit with an Error() term: one table\nper stratum (\"(Intercept)\", the strata of the Error() terms, \"Within\"), the columns of all strata adding up to the\nresponse. Equivalent to R's `proj()` of an aovlist.",
+    "ja": "Error() 項のある aov の当てはめについて、応答を誤差の各層の項へ射影したものです。層ごとに 1 つの表を返し (\"(Intercept)\"、Error() の項の層、\"Within\")、すべての層の列を足し合わせると応答になります。R の aovlist に対する `proj()` と同等です。"
   },
   "replications#@example": {
     "hash": "f2167be5edf2",
@@ -1575,9 +1590,9 @@
     "ja": "合計が 0 にならない係数や列、または長さの違う群のときは RangeError です。"
   },
   "seContrast#summary": {
-    "hash": "ac8b7a4c0637",
-    "en": "The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of\nrows (boolean arrays over the rows of `data`, each group's coefficient spread evenly over its rows), or as columns of\nweights on the rows (one standard error per column). Equivalent to R's `se.contrast()`.",
-    "ja": "観測値の対比の標準誤差 sigma sqrt(w' H w) です (H はハット行列)。行の群 (`data` の行に対する真偽値の配列で、各群の係数をその群の行に等分します)、または行への重みの列 (列ごとに 1 つの標準誤差) で与えます。R の `se.contrast()` と同等です。"
+    "hash": "49b9863a982f",
+    "en": "The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of\nrows (boolean arrays over the rows of `data`, each group's coefficient spread evenly over its rows), or as columns of\nweights on the rows (one standard error per column). Equivalent to R's `se.contrast()`. For a fit with Error() strata,\nsigma_s |w|^2 / |P_s w| with the part of w in the treatment space and the last stratum s where it has a projection\nP_s w (as R).",
+    "ja": "観測値の対比の標準誤差 sigma sqrt(w' H w) です (H はハット行列)。行の群 (`data` の行に対する真偽値の配列で、各群の係数をその群の行に等分します)、または行への重みの列 (列ごとに 1 つの標準誤差) で与えます。R の `se.contrast()` と同等です。Error() の層のある当てはめでは、w の処理の空間にある部分を使い、その射影 P_s w が 0 でない最後の層 s で sigma_s |w|^2 / |P_s w| とします (R と同じ)。"
   },
   "vcovCL#@example": {
     "hash": "f2167be5edf2",
