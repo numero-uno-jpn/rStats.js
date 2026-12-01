@@ -7,7 +7,31 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.33.0 - 2026-12-02
+
+### Added
+
+- **Splines** (in `/smoothing`): `bs`, `ns`, `predictBasis`, `splineDesign`, `interpSpline`, `periodicSpline`,
+  `polySpline`, `predictSpline`, `backSpline`, `splineKnots`, `splineOrder`.
+- **ANOVA helpers** (in `/regression`): `proj`, `modelTables`, `seContrast` (also for aov fits with Error() strata, as
+  R's aovlist methods), `replications`, `alias`, `dummyCoef`; and Tukey's resistant line `line`.
+- **free1way** (in `/tests`): the semiparametric one-way layout of R 4.6 with blocks, censoring and weights, its four
+  tests (`free1waySummary`) and intervals (`free1wayConfint`, also PI/AUC and OVL); `nbins` (R's quantile classes) and
+  `MPL_Jeffreys` (the Jeffreys-penalised likelihood); `rfree1way` (R's draws after the same seed) and
+  `powerFree1wayTest` (power, sample size or shift from the exact expected information, R's simulated value its limit).
+- **ppr** with `pprPredict` (in `/smoothing`): projection pursuit regression of one response from Friedman's SMART
+  with rStats.js's smoothers (supsmu, smoothing splines), agreeing with R's roughly (a few per cent on data without
+  ties; R's own fit is sensitive to the data's order and ties).
+- **medpolish** (in `/descriptive`).
+
+### Documentation
+
+- **The analysis guide's chapter 11**, English and Japanese (`docs/guide/11-splines-anova-free1way.md`): natural
+  splines of R's `women` in a model and interpolating splines, the tables of `npk` (also with `Error(block)`),
+  `free1way` as a Wilcoxon test with R's draws and its power, `medpolish` and Tukey's line, and `ppr` on a ridge
+  surface, every number checked against R (`test/guide11.test.ts`).
+- `interpSpline`'s description: beyond a scale of x of about 1e+-100 the polynomial pieces' coefficients leave the
+  range of the doubles (the B-spline form does not); found by the edge-case checks of 1.33.0's functions.
 
 ## 1.32.0 - 2026-12-01
 

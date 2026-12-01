@@ -253,3 +253,5 @@ export {
   mle, mleSummary, mleProfile, mleConfint,
   type MleOptions, type MleFit, type MleProfileOptions, type MleProfile, type MleConfintOptions,
 } from "../models/mle.js";
+export { line, type LineResult } from "../models/tukeyEda.js";
+export { proj, modelTables, seContrast, replications, alias, dummyCoef, type ProjOptions, type ProjResult, type ProjStrataResult, type FactorTable, type ModelTablesOptions, type ModelTablesResult, type SeContrastOptions, type ReplicationsResult, type NamedMatrix, type AliasResult, type DummyCoefOptions } from "../models/aovTables.js";

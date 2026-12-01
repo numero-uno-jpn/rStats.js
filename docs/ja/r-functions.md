@@ -107,6 +107,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
+| `alias()` | `alias` | 線形モデルの係数の別名関係 (完全・部分)。 |
 | `ordinal::anova.clm()` | `clmAnova` | 累積リンクモデルの逸脱度分析: 1 つの当てはめなら位置の項の Wald χ² 検定の I・II・III 型の表、複数なら母数の数の順の尤度比検定 |
 | `MASS::anova.loglm()` | `loglmAnova` | 入れ子の対数線形モデルの尤度比検定 (飽和モデルとの比較つき) |
 | `nnet::anova.multinom()` | `multinomAnova` | 入れ子の多項ロジスティック回帰の尤度比検定 |
@@ -127,12 +128,15 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `stats4::confint()` | `mleConfint` | mle の当てはめの自由な母数のプロファイル尤度による信頼区間。 |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | 勝敗の表から対象の組ごとの勝ち数を作る |
 | `cv.glmnet()` | `cvGlmnet` | 罰則つき回帰の交差検証 (分割を与える foldid、lambda.min と lambda.1se) |
+| `dummy.coef()` | `dummyCoef` | すべての水準に展開した係数。 |
 | `geepack::geeglm()` | `geeglm` | 一般化推定方程式 (作業相関 independence・exchangeable・ar1・unstructured・userdefined・fixed、サンドイッチ分散) |
 | `getInitial()` | `getInitial` | 自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。 |
 | `glmnet::glmnet()` | `glmnet` | 罰則つき一般化線形モデル (lasso・elastic net・ridge) の λ の経路 (gaussian・binomial・poisson・multinomial) |
+| `line()` | `line` | Tukey の抵抗性直線 (外側の 3 分の 1 のメディアンを通る直線)。 |
 | `loglin()` | `loglin` | 反復比例当てはめによる対数線形モデル (分割表の周辺を指定) |
 | `MASS::loglm()` | `loglm` | 式で指定する対数線形モデル (loglin の前処理、データフレームの度数も受ける) |
 | `stats4::mle()` | `mle` | 負の対数尤度を optim で最小にする最尤推定。 |
+| `model.tables()` | `modelTables` | aov の効果または平均の表。 |
 | `nnet::multinom()` | `multinom` | 多項ロジスティック回帰 (基準カテゴリに対するロジット) |
 | `nls()` | `nls` | 非線形最小二乗法による回帰 (Gauss-Newton・部分線形の plinear・上下限つきの port、自己開始モデル) |
 | `ordinal::nominal_test()` | `clmNominalTest` | 比例オッズの仮定の尤度比検定: 位置の式の各項を 1 つずつ名義の部分へ移す |
@@ -147,16 +151,19 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quantreg::predict.rq()` | `rqPredict` | 分位点回帰の当てはめ値と新しいデータでの予測 |
 | `predict.rq()` | `rqPredictInterval` | 分位点回帰の予測の信頼区間 (nid による none と、τ をずらした当てはめの direct) |
 | `stats4::profile()` | `mleProfile` | mle の当てはめの自由な母数の尤度のプロファイル (R の格子)。 |
+| `proj()` | `proj` | 線形モデルの項への応答の射影。 |
 | `MASS::psi.bisquare()` | `psiBisquare` | Tukey の bisquare の psi 関数 (重み・値・微分) |
 | `MASS::psi.hampel()` | `psiHampel` | Hampel の 3 段の psi 関数 (重み・値・微分) |
 | `MASS::psi.huber()` | `psiHuber` | Huber の psi 関数 (重み・値・微分) |
 | `geepack::QIC()` | `geeQIC` | 一般化推定方程式の QIC・QICu・準尤度・CIC |
 | `qvcalc::qvcalc()` | `qvcalc` | 準分散 (基準に依らない比較のための準標準誤差) |
+| `replications()` | `replications` | 因子の項の繰り返し数。 |
 | `betareg::residuals.betareg()` | `betaregResiduals` | ベータ回帰の残差 (quantile・deviance・pearson・response・weighted・sweighted・sweighted2) |
 | `MASS::residuals.loglm()` | `loglmResiduals` | 対数線形モデルの残差 (deviance・pearson・response) |
 | `MASS::rlm()` | `rlm` | M 推定と MM 推定によるロバストな線形回帰 (反復重み付き最小二乗法) |
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
 | `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
+| `se.contrast()` | `seContrast` | 観測の対比の標準誤差。 |
 | `SSasymp()` | `SSasymp` | 漸近回帰のモデルとその勾配。 |
 | `SSasympOff()` | `SSasympOff` | ずれのある漸近回帰のモデルとその勾配。 |
 | `SSasympOrig()` | `SSasympOrig` | 原点を通る漸近回帰のモデルとその勾配。 |
@@ -191,18 +198,31 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | R | rStats.js | 説明 |
 | --- | --- | --- |
 | `anova.loess()` | `anovaLoess` | 同じデータの入れ子の loess の当てはめを比べる。 |
+| `splines::backSpline()` | `backSpline` | 単調なスプラインの逆関数。 |
+| `splines::bs()` | `bs` | 区分多項式の B スプライン基底。 |
+| `splines::interpSpline()` | `interpSpline` | 自然 3 次の補間スプライン。 |
 | `isoreg()` | `isoreg` | プール隣接違反者法による単調 (増加) 最小二乗回帰。 |
 | `ksmooth()` | `ksmooth` | 格子の点での Nadaraya-Watson のカーネル回帰。 |
 | `loess.smooth()` | `loessSmooth` | x の範囲の等間隔の点での loess の曲線 (R の scatter.smooth の曲線)。 |
 | `loess()` | `loess` | 局所多項式回帰 (LOESS)。 |
 | `lowess()` | `lowess` | 局所重みつき回帰による平滑化 |
 | `.nknots.smspl()` | `nknotsSmspl` | smooth.spline が n 個の異なる x に使う内側の節点の数。 |
+| `splines::ns()` | `ns` | 自然 3 次スプラインの基底。 |
+| `splines::periodicSpline()` | `periodicSpline` | 周期的な補間スプライン。 |
+| `splines::polySpline()` | `polySpline` | スプラインの多項式表現。 |
+| `ppr()` | `ppr` | 射影追跡回帰 (Friedman の SMART。R とはおおまかに一致)。 |
 | `predict.loess()` | `predictLoess` | loess の当てはめの新しい点での予測。 |
+| `predict.ppr()` | `pprPredict` | ppr の当てはめの予測。 |
 | `predict.smooth.spline()` | `predictSmoothSpline` | 平滑化スプラインの新しい x での値 (または導関数)。 |
+| `predict()` | `predictBasis` | 当てはめた結び目による新しい x での基底。 |
+| `predict()` | `predictSpline` | スプラインの値と導関数。 |
 | `runmed()` | `runmed` | 奇数の幅 k の移動中央値と Tukey の端の規則。 |
 | `smooth.spline()` | `smoothSpline` | 3 次の平滑化スプライン。 |
 | `smooth()` | `tukeySmooth` | Tukey の移動中央値による平滑 (3RS3R・3RSS・3RSR・3R・3・S) と twicing。 |
 | `smoothEnds()` | `smoothEnds` | 移動中央値の平滑の端を、小さくなる奇数の窓の中央値と Tukey の端点の規則で平滑する。 |
+| `splines::splineDesign()` | `splineDesign` | 任意の結び目の B スプラインの計画行列。 |
+| `splines::splineKnots()` | `splineKnots` | スプラインの結び目。 |
+| `splines::splineOrder()` | `splineOrder` | スプラインの階数。 |
 | `supsmu()` | `supsmu` | Friedman のスーパースムーザー |
 
 ## 時系列解析 (`rStats.js/timeseries`)
@@ -509,6 +529,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `metafor::confint.rma.mv()` | `confintRmaMv` | 多層・多変量のメタ分析の分散・相関の成分のプロファイル尤度の信頼区間 |
 | `metafor::confint.rma()` | `confintRma` | 異質性の信頼区間 |
 | `confint()` | `confint` | `lm` で当てはめた線形モデルの係数の信頼区間 |
+| `confint()` | `free1wayConfint` | free1way の係数の信頼区間 (検定の反転、PI・OVL)。 |
 | `confint()` | `glmConfint` | `glm` で当てはめた一般化線形モデルの係数のプロファイル尤度信頼区間 |
 | `cooks.distance()` | `glmCooksDistance` | `glm` の当てはめの Cook の距離 (事前重みが 0 でない行について) |
 | `cooks.distance()` | `lmCooksDistance` | 線形モデルの Cook の距離 |
@@ -555,6 +576,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `PMCMRplus::frdAllPairsConoverTest()` | `frdAllPairsConoverTest` | Friedman 検定の後の、順位和の Conover の全対比較 |
 | `PMCMRplus::frdAllPairsNemenyiTest()` | `frdAllPairsNemenyiTest` | Friedman 検定の後の、平均順位の Nemenyi の全対比較 |
 | `PMCMRplus::frdManyOneNemenyiTest()` | `frdManyOneNemenyiTest` | Friedman 検定の後の、平均順位の対照との Nemenyi の多対一比較 |
+| `free1way()` | `free1way` | セミパラメトリックな一元配置 (潜在尺度のずれの検定と推定)。 |
 | `friedman.test()` | `friedmanTest` | 反復のない完全ブロック計画に対する Friedman の順位和検定 |
 | `PMCMRplus::gamesHowellTest()` | `gamesHowellTest` | Welch の標準誤差と自由度による、平均の Games-Howell の全対比較検定 |
 | `multcomp::glht()` | `glhtDunnett` | 一元配置分散分析での Dunnett の多対一比較 (同時 p 値つき) |
@@ -634,6 +656,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `polycor::polychor()` | `polychor` | 2 つの順序変数のポリコリック相関 |
 | `polycor::polyserial()` | `polyserial` | 数値変数と順序変数のポリシリアル相関 |
 | `power.anova.test()` | `powerAnovaTest` | 釣り合い型一元配置分散分析の F 検定の検出力、または与えた検出力に対するほかの量のいずれか |
+| `power.free1way.test()` | `powerFree1wayTest` | free1way の Wald 検定の検出力、または必要な大きさやずれ (期待情報量を正確に計算)。 |
 | `power.prop.test()` | `powerPropTest` | 2 つの比率の検定の検出力、または与えた検出力に対する標本サイズ、確率の一方、有意水準のいずれか |
 | `pROC::power.roc.test()` | `powerRocTest` | ROC 曲線の下の面積の検定の検出力と標本サイズ |
 | `power.t.test()` | `powerTTest` | 1 標本または 2 標本 t 検定の検出力、または与えた検出力に対する標本サイズ、差、標準偏差、有意水準のいずれか |
@@ -665,6 +688,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `metafor::regtest()` | `regtest` | 回帰モデルによるファンネルプロットの非対称性の検定 |
 | `residuals.survreg()` | `survregResiduals` | パラメトリック生存時間回帰モデルの残差 (応答、deviance、working、dfbeta、影響度など) |
 | `residuals()` | `glmResiduals` | `glm` で当てはめた一般化線形モデルの残差 (1 行に 1 つ) |
+| `rfree1way()` | `rfree1way` | 半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。 |
 | `metafor::rma.glmm()` | `rmaGlmm` | 一般化線形混合モデルによるメタ分析: 研究の固定効果・変量効果 (UM.FS・UM.RS) と条件付きモデル (CM.EL は非心超幾何の厳密な尤度、CM.AL はその二項近似)、率比・ロジット割合・対数率 |
 | `metafor::rma.mh()` | `rmaMh` | Mantel-Haenszel 法による等効果のメタ分析: 2x2 表のオッズ比・リスク比・リスク差と、人時データの率比・率差、CMH 検定と Tarone の異質性の検定 |
 | `metafor::rma.mv()` | `rmaMv` | 多層・多変量のメタ分析: ~ 1 \| id の項 (入れ子も) と CS・HCS・UN・ID・DIAG・AR・HAR の構造の ~ inner \| outer の項、標本誤差の共分散行列 V、ML と REML、成分の固定 |
@@ -690,6 +714,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `MASS::stepAIC()` | `stepAIC` | AIC による段階的選択 (MASS) |
 | `DescTools::StuartMaxwellTest()` | `stuartMaxwellTest` | 正方の表の周辺の一様性についての Stuart-Maxwell 検定 |
 | `summary()` | `aovSummary` | `aov` で当てはめた分散分析の表 |
+| `summary()` | `free1waySummary` | free1way の係数の表と 4 つの検定。 |
 | `summary()` | `glmSummary` | `glm` で当てはめた一般化線形モデルの要約: 分散パラメータ、係数の表、推定値の共分散 |
 | `survival::survdiff()` | `survdiff` | 生存曲線の差の検定: Harrington と Fleming の G-rho 族 (`rho = 0` でログランク検定) |
 | `survival::survfit.coxph()` | `survfitCoxph` | Cox モデルの共変量の値ごとの予測生存曲線 (調整生存曲線) |
@@ -810,6 +835,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `mean()` | `mean` | 算術平均 (刈り込み平均も可) |
 | `DescTools::MeanAD()` | `meanAD` | 中心からの平均絶対偏差 |
 | `median()` | `median` | 中央値 |
+| `medpolish()` | `medpolish` | 2 元表の Tukey のメディアンポリッシュ。 |
 | `merge()` | `merge` | キー列による 2 つのデータフレームの結合 |
 | `DescTools::Mode()` | `modes` | 最も頻度の高い値とその度数 |
 | `qcc::mqcc()` | `mqcc` | 多変量管理図 (Hotelling の T2、群のあるデータと個別のデータ) |

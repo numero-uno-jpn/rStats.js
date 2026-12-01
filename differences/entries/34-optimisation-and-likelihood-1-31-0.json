@@ -90,7 +90,9 @@
         "verdict": "suspected",
         "basis": "experiments/optim131-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R050"
+      ],
       "evidence": [
         "experiments/optim131-log.md"
       ],
@@ -189,7 +191,9 @@
         "verdict": "suspected",
         "basis": "experiments/optim131-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R051"
+      ],
       "evidence": [
         "experiments/optim131-log.md"
       ],
@@ -286,7 +290,9 @@
         "verdict": "suspected",
         "basis": "experiments/optim131-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R052"
+      ],
       "evidence": [
         "experiments/optim131-log.md"
       ],

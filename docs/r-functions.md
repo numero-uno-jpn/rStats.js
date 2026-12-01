@@ -107,6 +107,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 
 | R | rStats.js | Description |
 | --- | --- | --- |
+| `alias()` | `alias` | The aliasing of a linear model: the coefficients that are exact linear combinations of others and, optionally, the correlations of the estimates. |
 | `ordinal::anova.clm()` | `clmAnova` | Analysis of deviance for cumulative link models: with one fit, the Type I, II or III table of Wald χ² tests of the location terms; with several fits, likelihood-ratio tests sorted by the number of parameters. |
 | `MASS::anova.loglm()` | `loglmAnova` | Likelihood-ratio tests between nested `loglm` fits and of the last against the saturated model. |
 | `nnet::anova.multinom()` | `multinomAnova` | Likelihood-ratio tests of nested multinomial logistic regressions. |
@@ -127,12 +128,15 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `stats4::confint()` | `mleConfint` | Profile-likelihood confidence intervals of the free parameters of an mle fit. |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | The wins of each pair of players from a table of wins. |
 | `cv.glmnet()` | `cvGlmnet` | Cross-validate a penalized generalized linear model. |
+| `dummy.coef()` | `dummyCoef` | The coefficients of a linear model expanded to all levels of each term: for a factor term the value of each cell, for a covariate its coefficient, for a term of several numeric columns all its coefficients. |
 | `geepack::geeglm()` | `geeglm` | Fit a marginal generalized estimating equation model. |
 | `getInitial()` | `getInitial` | The starting values of a self-starting nls model: the least-squares estimates of its parameters. |
 | `glmnet::glmnet()` | `glmnet` | Fit a penalized generalized linear model path. |
+| `line()` | `line` | Tukey's resistant line through the medians of the outer thirds, refined iter times. |
 | `loglin()` | `loglin` | Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting, given the margins to fit (the maximal terms, e.g. |
 | `MASS::loglm()` | `loglm` | Log-linear model given by a formula: a front end to `loglin`. |
 | `stats4::mle()` | `mle` | Maximum likelihood estimation by minimising a minus log-likelihood with optim. |
+| `model.tables()` | `modelTables` | Tables of effects or means of the factor terms of an aov fit. |
 | `nnet::multinom()` | `multinom` | Multinomial logistic regression: baseline-category logits for a response with two or more levels, the first level the reference. |
 | `nls()` | `nls` | Nonlinear least-squares regression. |
 | `ordinal::nominal_test()` | `clmNominalTest` | Likelihood-ratio tests of the proportional odds assumption: each term of the location formula moved to the nominal part, one at a time. |
@@ -147,16 +151,19 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `quantreg::predict.rq()` | `rqPredict` | Predict conditional quantiles for new observations. |
 | `predict.rq()` | `rqPredictInterval` | Confidence intervals for conditional quantile predictions using nid or direct quantile refits. |
 | `stats4::profile()` | `mleProfile` | The likelihood profiles of the free parameters of an mle fit, on R's grid. |
+| `proj()` | `proj` | The projections of the response onto the terms of a linear model or aov fit: the columns add up to the response and their sums of squares are the sequential sums of squares. |
 | `MASS::psi.bisquare()` | `psiBisquare` | Tukey's bisquare psi function. |
 | `MASS::psi.hampel()` | `psiHampel` | Hampel's three-part psi function. |
 | `MASS::psi.huber()` | `psiHuber` | Huber's psi function. |
 | `geepack::QIC()` | `geeQIC` | Calculate quasi-likelihood information criteria for a GEE fit. |
 | `qvcalc::qvcalc()` | `qvcalc` | Quasi variances. |
+| `replications()` | `replications` | The number of replications of each factor term of a formula in the data. |
 | `betareg::residuals.betareg()` | `betaregResiduals` | Residuals of a `betareg` fit. |
 | `MASS::residuals.loglm()` | `loglmResiduals` | Residuals of a `loglm` fit, one per cell. |
 | `MASS::rlm()` | `rlm` | Robust M regression. |
 | `quantreg::rq()` | `rq` | Fit a linear conditional quantile model. |
 | `ordinal::scale_test()` | `clmScaleTest` | Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time. |
+| `se.contrast()` | `seContrast` | The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of rows, or as columns of weights on the rows. |
 | `SSasymp()` | `SSasymp` | The asymptotic regression model Asym + exp(-exp(lrc) input) with its gradient. |
 | `SSasympOff()` | `SSasympOff` | The asymptotic regression model with an offset, Asym (1 - exp(-exp(lrc))), with its gradient. |
 | `SSasympOrig()` | `SSasympOrig` | The asymptotic regression model through the origin, Asym (1 - exp(-exp(lrc) input)), with its gradient. |
@@ -191,18 +198,31 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | R | rStats.js | Description |
 | --- | --- | --- |
 | `anova.loess()` | `anovaLoess` | Compares nested loess fits of the same data. |
+| `splines::backSpline()` | `backSpline` | The inverse of a monotone interpolation spline, as a spline in polynomial form on the fitted values. |
+| `splines::bs()` | `bs` | The B-spline basis of a piecewise polynomial of the given degree. |
+| `splines::interpSpline()` | `interpSpline` | The natural cubic interpolation spline through (x, y). |
 | `isoreg()` | `isoreg` | Isotonic least-squares regression by the pool-adjacent-violators algorithm. |
 | `ksmooth()` | `ksmooth` | Nadaraya-Watson kernel regression at a grid of points. |
 | `loess.smooth()` | `loessSmooth` | The loess curve at evenly spaced points over the range of x. |
 | `loess()` | `loess` | Local polynomial regression. |
 | `lowess()` | `lowess` | The lowess smoother. |
 | `.nknots.smspl()` | `nknotsSmspl` | The number of inner knots smooth.spline uses for n unique x values. |
+| `splines::ns()` | `ns` | The basis of a natural cubic spline. |
+| `splines::periodicSpline()` | `periodicSpline` | The periodic interpolation spline through (x, y) with the given period. |
+| `splines::polySpline()` | `polySpline` | The polynomial form of a spline. |
+| `ppr()` | `ppr` | Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). |
 | `predict.loess()` | `predictLoess` | Predictions of a loess fit at new points. |
+| `predict.ppr()` | `pprPredict` | Predictions of a ppr fit at new rows of the predictors: each ridge function interpolated linearly between the fitted cases and held constant beyond them. |
 | `predict.smooth.spline()` | `predictSmoothSpline` | Values of a smoothing spline at new x. |
+| `predict()` | `predictBasis` | The basis evaluated at new x with the knots of a fitted one. |
+| `predict()` | `predictSpline` | Evaluates a spline object at x. |
 | `runmed()` | `runmed` | Running medians of odd span k, with Tukey's end rules. |
 | `smooth.spline()` | `smoothSpline` | A cubic smoothing spline. |
 | `smooth()` | `tukeySmooth` | Tukey's running-median smoothers, with twicing. |
 | `smoothEnds()` | `smoothEnds` | Smooths the ends of a running-median smooth by medians of decreasing odd windows and Tukey's end-point rule. |
+| `splines::splineDesign()` | `splineDesign` | The design matrix of the B-splines of order ord on the knots at x, or of their derivatives. |
+| `splines::splineKnots()` | `splineKnots` | The knots of a spline object. |
+| `splines::splineOrder()` | `splineOrder` | The order of a spline object. |
 | `supsmu()` | `supsmu` | Friedman's super smoother. |
 
 ## Time series analysis (`rStats.js/timeseries`)
@@ -509,6 +529,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `metafor::confint.rma.mv()` | `confintRmaMv` | Profile-likelihood confidence intervals of the variance and correlation components of an `rmaMv` fit: the values where the profiled log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the parameter space. |
 | `metafor::confint.rma()` | `confintRma` | Computes heterogeneity confidence intervals. |
 | `confint()` | `confint` | Confidence intervals for the coefficients of a linear model, for an `lm` fit. |
+| `confint()` | `free1wayConfint` | Confidence intervals for the coefficients of a `free1way` fit by inverting a test, on the shift scale or mapped to PI/AUC or OVL. |
 | `confint()` | `glmConfint` | Profile likelihood confidence intervals for the coefficients of a generalized linear model, for a `glm` fit. |
 | `cooks.distance()` | `glmCooksDistance` | Cook's distances, for the rows of non-zero prior weight, for a `glm` fit. |
 | `cooks.distance()` | `lmCooksDistance` | Cook's distances of a linear model, one per row of non-zero weight. |
@@ -555,6 +576,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `PMCMRplus::frdAllPairsConoverTest()` | `frdAllPairsConoverTest` | Conover's all-pairs comparison of rank sums after a Friedman test. |
 | `PMCMRplus::frdAllPairsNemenyiTest()` | `frdAllPairsNemenyiTest` | Nemenyi's all-pairs comparison of mean ranks after a Friedman test. |
 | `PMCMRplus::frdManyOneNemenyiTest()` | `frdManyOneNemenyiTest` | Nemenyi's many-to-one comparison of mean ranks against the control after a Friedman test. |
+| `free1way()` | `free1way` | The semiparametric one-way layout: are the groups' distributions shifted on the latent scale of the link? A fit of F_k(y) = G(theta(y) - delta_k) by empirical likelihood, with Wald, likelihood ratio, Rao score and permutation tests and intervals. |
 | `friedman.test()` | `friedmanTest` | Friedman rank sum test for an unreplicated complete block design. |
 | `PMCMRplus::gamesHowellTest()` | `gamesHowellTest` | Games-Howell all-pairs test of means with Welch's standard errors and degrees of freedom. |
 | `multcomp::glht()` | `glhtDunnett` | Dunnett's many-to-one comparisons of a one-way ANOVA with simultaneous p-values. |
@@ -634,6 +656,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `polycor::polychor()` | `polychor` | Polychoric correlation of two ordinal variables. |
 | `polycor::polyserial()` | `polyserial` | Polyserial correlation of a numeric variable and an ordinal one. |
 | `power.anova.test()` | `powerAnovaTest` | Power of the F test of a balanced one-way analysis of variance, or one of the other quantities for a given power. |
+| `power.free1way.test()` | `powerFree1wayTest` | The power of the Wald test of free1way's shifts, or the control group's size or the shift for a given power. |
 | `power.prop.test()` | `powerPropTest` | Power of the test of two proportions, or the sample size, a probability or the significance level for a given power. |
 | `pROC::power.roc.test()` | `powerRocTest` | Power and sample size of tests of the area under ROC curves. |
 | `power.t.test()` | `powerTTest` | Power of a one- or two-sample t test, or the sample size, difference, standard deviation or significance level for a given power. |
@@ -665,6 +688,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `metafor::regtest()` | `regtest` | Tests for funnel-plot asymmetry using a regression model. |
 | `residuals.survreg()` | `survregResiduals` | Residuals from a parametric survival regression fit. |
 | `residuals()` | `glmResiduals` | Residuals of a generalized linear model, one per row, for a `glm` fit. |
+| `rfree1way()` | `rfree1way` | Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or classes with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U. |
 | `metafor::rma.glmm()` | `rmaGlmm` | Meta-analysis by generalized linear mixed models: the binomial-normal and Poisson-normal models for 2x2 tables, event counts and proportions, with fixed or random study effects or conditional on the margins. |
 | `metafor::rma.mh()` | `rmaMh` | Equal-effects meta-analysis by the Mantel-Haenszel method, for odds ratios, risk ratios and risk differences from 2x2 tables, and for incidence rate ratios and differences from event counts and person-times. |
 | `metafor::rma.mv()` | `rmaMv` | Multilevel and multivariate meta-analysis. |
@@ -690,6 +714,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `MASS::stepAIC()` | `stepAIC` | Stepwise selection by AIC. |
 | `DescTools::StuartMaxwellTest()` | `stuartMaxwellTest` | Stuart-Maxwell test of marginal homogeneity of a square table. |
 | `summary()` | `aovSummary` | The table of an analysis of variance fitted by `aov`. |
+| `summary()` | `free1waySummary` | The coefficient table of a `free1way` fit and, with `test`, one of the four tests of delta = mu. |
 | `summary()` | `glmSummary` | Summary of a generalized linear model: the dispersion, the coefficient table and the covariance of the estimates, for a `glm` fit. |
 | `survival::survdiff()` | `survdiff` | Test of the difference between survival curves: the G-rho family of Harrington and Fleming, the log-rank test for `rho = 0`. |
 | `survival::survfit.coxph()` | `survfitCoxph` | Predicted survival curves of a Cox model for covariate profiles. |
@@ -810,6 +835,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `mean()` | `mean` | Arithmetic mean, optionally trimmed. |
 | `DescTools::MeanAD()` | `meanAD` | Mean absolute deviation from the centre. |
 | `median()` | `median` | Median of the values. |
+| `medpolish()` | `medpolish` | Tukey's median polish of a two-way table: x[i][j] = overall + row[i] + col[j] + residual. |
 | `merge()` | `merge` | Join two data frames on key columns. |
 | `DescTools::Mode()` | `modes` | The most frequent values and their frequency. |
 | `qcc::mqcc()` | `mqcc` | A multivariate control chart of Hotelling's T2. |

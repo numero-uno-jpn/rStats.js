@@ -86,7 +86,9 @@
         "verdict": "suspected",
         "basis": "experiments/ts132-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R053"
+      ],
       "evidence": [
         "experiments/ts132-log.md"
       ],
@@ -133,7 +135,9 @@
         "verdict": "suspected",
         "basis": "experiments/ts132-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R054"
+      ],
       "evidence": [
         "experiments/ts132-log.md"
       ],
@@ -383,7 +387,9 @@
         "verdict": "suspected",
         "basis": "experiments/ts132-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R055"
+      ],
       "evidence": [
         "experiments/ts132-log.md"
       ],
@@ -488,7 +494,9 @@
         "verdict": "suspected",
         "basis": "experiments/ts132-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R056"
+      ],
       "evidence": [
         "experiments/ts132-log.md"
       ],
@@ -588,7 +596,10 @@
         "verdict": "suspected",
         "basis": "experiments/ts132-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R057",
+        "R058"
+      ],
       "evidence": [
         "experiments/ts132-log.md"
       ],

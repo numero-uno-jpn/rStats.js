@@ -199,8 +199,8 @@
       },
       "notes": "",
       "tags": [
-        "area:formulas",
-        "pkg:base-r"
+        "area:smoothing",
+        "pkg:splines"
       ]
     },
     {

@@ -172,6 +172,25 @@ one-way with unequal n, covariates, weights, empty cell, no intercept, NA respon
 6. splineKnots / splineOrder / xyVector: knots (non-decreasing vector, the x for the polynomial forms, the extended
    knots for the B-spline forms), order 4 (or ord), xyVector with `$x`, `$y` (also `as.numeric`, `as.matrix`).
 
+### 3.7 Implementation time (2026-12-01)
+
+- **The knot shoving rule** (rest133-shove.R, 15 designed cases; output only): a computed interior knot equal to a
+  boundary knot moves inside by exactly 1/8 of the gap to the nearest knot not on that boundary (ratio 0.125 for gaps
+  of 1 to 100 on both sides, two knots on one boundary move together, ns the same; given `knots` are not moved). Honest
+  note: the 1/8 rule came to mind as a candidate before the probe (possibly from memory of how such code is usually
+  written), so the probe was designed to determine the ratio from output alone (varying the gap by two orders of
+  magnitude); it is the output that fixes it. A constant x: R places one interior knot at the value (bs: 4 columns,
+  each row (1, 0, 0, 0), both warnings; ns: the error).
+- **A fractional df**: the probabilities are seq(0, 1, length.out = nk + 2) (length rounded up) without the first and
+  the trunc(nk + 2)-th element: df = 4.5 gives the probabilities (1/3, 1) and the knots (4.333, 20 shoved to 18.042),
+  as R. (The formula code's bs/ns truncate nk instead: a difference for a fractional df inside formulas, left as is.)
+- **The (ord - 1)-th derivative at the right end** of the inner knots is 0 in R (splineDesign derivs 3 at x = 7 for knots
+  1..10; the B-spline forms' third derivative at their last knot; ppolySpline's last row has c3 = 0).
+- **backSpline's end pieces** (rest133-backends.R, 40 new increasing data sets with random spacing and curvature of
+  either sign): the rule "left end: the quadratic with the slope of its interior end when its second coefficient
+  (s2 - m) / h is negative, else the secant; right end: the quadratic when (m - s) / h is positive, else the secant"
+  matches all 40 to 1e-9 (and the 12 of experiment 3c). Decreasing splines are inverted through y -> -y.
+
 ## 4. medpolish and line (rest133-medpolish-line.R, -medpolish-trace.R, -line-candidates.R)
 
 1. **medpolish** on the help page's deaths: overall 8, row effects 6 -1 0 2 -8, column effects 0 -1 0, residuals as the
@@ -333,6 +352,34 @@ power.free1way.test and rfree1way; the task's name is the printed method class "
 8. `power.free1way.test` and `rfree1way` (simulation-based Hessian approximation, `nsim = 100`, seeds): read the help page
    only; not explored (stream use).
 
+### 6.8 Implementation time (2026-12-01)
+
+- The candidate formulas, ported to TypeScript with Newton's method (the thetas of each block profiled through the block
+  structure of the Hessian), reproduce R to 1e-8 to 1e-6: the two-sample fits under the four links, ties, a binary
+  response, three groups, weights, Mantel-Haenszel (UCBAdmissions as weights), McNemar (1600 blocks of two), censored
+  data under the four links: coefficients, logLik, vcov, and the Permutation, Wald, LRT and Rao statistics with their
+  p-values; the exact two-sample p-value (0.151981, as wilcox.test's).
+- **The tie of an event and a censoring** (Decisions 23, open in 6.4): the convention "a censored observation tied with
+  an event counts as *before* it" (it adds log(1 - F) at the last event time strictly before) reproduces R's
+  coefficient, logLik and all four statistics on the tie data set (1.37304; Perm Z 1.32268); "censored after events"
+  gave 1.2024. So R's rule is found from its output; Decisions 23's fallback is not needed.
+- **mu other than 0 in the permutation test**: not found. The probe rest133-free1way-mu.R shows that the object's
+  `perm` component (Statistic 1.60303, Expectation 0, Covariance 1.13533) is the same for mu = 0, 0.5, 2 while the
+  summary's z is 1.50446, 1.00442, -0.44184; `negresiduals` are the residuals at the unrestricted MLE. Candidates tried
+  (all from output only): the null model's residuals with the offset (1.01177), the same with the covariance at mu = 0
+  (0.99878), residuals at the MLE thresholds with delta = mu (0.97355; 1.06628 with the covariance at 0), the pooled
+  thresholds with the offset (1.03406), residuals without the offset (1.46815). None matches, so rStats.js uses the first
+  (documented as a difference); the permutation interval of confint (which inverts this test) differs accordingly
+  ((-0.507, 5.876) against R's (-0.439, 3.528)). The Wald, LRT and Rao intervals agree.
+- **Monte Carlo (B > 0)**: neither sample() per replicate within blocks (seeds 1, 2: 0.1625, 0.154 against R's 0.165,
+  0.14) nor r2dtable of the bins x groups table (0.156, 0.146) reproduces R's stream: own draws, documented (Decisions 21).
+- **A dependence on options(contrasts)** (found while checking the demo example against R): with
+  `options(contrasts = c("contr.helmert", "contr.poly"))` R's summary(free1way(v ~ g), test = "Permutation") gives
+  Perm Z 0.75223, half of 1.50446 under the default contrasts, while the coefficient, logLik and the Wald, LRT and Rao
+  statistics are unchanged (demo/examples.json, aov-helpers-free1way-133, before the fix of the example). A test
+  statistic should not depend on the coding of the groups: a report candidate. rStats.js has no global contrasts.
+- Not done at this time: nbins, MPL_Jeffreys, power.free1way.test, rfree1way.
+
 ## What is left (not done in the time)
 
 - backSpline's end-piece rule (the empirical sign rule is not derived); a derivation would take designed probes with
@@ -347,3 +394,107 @@ power.free1way.test and rfree1way; the task's name is the printed method class "
 - medpolish: the sweep order was not tested against an independent candidate (deaths and 3 other recorded cases are the
   fixtures).
 - plot methods (plot.medpolish, plot.ppr, plot.free1way?) not looked at.
+
+## 7. The ANOVA helpers on fits with Error() strata (session 52, 2026-12-01; rest133-secontrast-strata.R, -strata2.R)
+
+Implemented from the rules of 1.4, 1.6 and 2.1 (src/models/aovStrataTables.ts): the fit keeps its treatment design and an
+orthonormal basis of each stratum in the space of the observations; in each stratum the projected response is fitted on
+the projected treatment columns in order. proj (every stratum's columns, 6e-14 from R's npk tables, onedf names as R's),
+model.tables (effects and their se from each term's stratum, means without se and R's warning; a term in two strata:
+R's "design is unbalanced so cannot proceed") and se.contrast agree with every recorded R value (npk Error(block),
+Error(block/(N+K)), the Yates design, the 2^2 in 3 replicates).
+
+Two designed probes settled what the recorded cases left open in se.contrast:
+- **Which stratum.** In all the recorded cases the contrast's last stratum was also the one with the most of it. A 2^3 in
+  4 replicates of 2 blocks, B:C confounded with the blocks in replicates 1 to 3 (efficiency 3/4 between blocks, 1/4
+  within): R gives 0.508763 = sigma_within |w|^2 / |P_W w| (the block stratum's candidate 2.2131). So R uses the last
+  stratum where the contrast has a projection, not the one with the largest efficiency.
+- **A part outside the treatments.** Adding k times a pure block contrast (blocks 1-4 against 5-8) to B:C in the Yates
+  design (k = 0.5, 1, 2, 4) leaves R's value at 3.89965, while sigma_s |w|^2 / |P_s w| with the full w changes: R uses
+  the part of w in the treatment space (the projection onto the treatment columns, intercept included). With it every
+  probe agrees to 1e-14.
+
+The checks are test/rest133strata.test.ts.
+
+## 8. free1way's nbins and MPL_Jeffreys (session 52, 2026-12-01; rest133-free1way-nbins.R, -nbins2.R)
+
+- **nbins**: probe 1 (y = 1..20, exp(1:20 / 4) and a tied set, two alternating groups, nbins 1 to 25) gave the same
+  tables for the linear and the skewed set: the classes go by rank, not by width; nbins + 1 classes. Probe 2 compared
+  free1way's class counts with cut() at R's quantiles of every type (1 to 9), both closures and two probability rules:
+  only **type 7 (R's default) at k / (nbins + 1), right-closed** matches every case (nbins 5 and 7 tell the types apart).
+  With -Inf and Inf as outer breaks and repeated quantiles once this also explains R's "'breaks' are not unique" for an
+  infinite response (two Inf breaks). Implemented as a replacement of y by its class; the coefficients agree with R's to
+  1e-11 for all 24 cases.
+- **MPL_Jeffreys**: at R's penalised estimate (its par: the shift and the 14 steps of the 2-sample set) the penalised
+  logLik R reports equals l + 0.5 c log det I with I the observed information of all the parameters in (delta, theta)
+  (c = 0.5: 9.380865 against 9.380866); R's vcov is the inverse profile information of the unpenalised likelihood at the
+  penalised estimate (0.746311 both). With c >= 1 and classes of one observation the penalised likelihood is flat (c = 1)
+  or unbounded (c > 1) as two steps meet (log P falls as log eps, the penalty rises as c log(1 / eps)): R's thetas there
+  end with two steps 1e-5 apart, i.e. where nlminb stopped, and R fails at c = 2 on the 3-group set ("error computing the
+  Hessian determinant"). Implemented by BFGS over the shift and the steps (log increments), the log determinant through
+  the blocks' tridiagonal information and the shifts' profile: c = 0.5 agrees with R to 1e-6 (2 and 3 groups), UCBAdmissions
+  (c = 1, 0.5) to R's logLik within 1e-11 with the coefficient 2e-5 to 8e-5 off and rStats.js's penalised logLik higher
+  than R's (R's optimiser stops earlier). The ill-posed cases warn ("flat or unbounded where two steps meet") or fail with
+  a clear error. Only Wald tests and intervals, as R.
+
+The checks are test/rest133free1way2.test.ts.
+
+## 9. rfree1way and power.free1way.test (session 52, 2026-12-01; rest133-rfree1way.R, -power-free1way.R, -2.R, -3.R)
+
+- The help page (read as text): rfree1way(n, prob, alloc_ratio, blocks, strata_ratio, delta, offset, link) and
+  power.free1way.test(n, prob = rep(1/n, n), ..., nsim = 100, seed): "the power function relies on a simulation-based
+  approximation of the Hessian".
+- **rfree1way's stream**, from its output after set.seed against candidates: the control outcomes are runif's values
+  themselves (delta 0: exactly runif(6)); group k's are G(Q(U) + delta_k) (delta 1: plogis(qlogis(u) + 1)); one uniform
+  per row, the groups in order and within them the blocks ("Control", "B"; "block1", "block2"); with `prob` the class of
+  G(Q(U) + delta) under the cumulative probabilities ("Y1", "Y2", ...). Every probe exact (5e-16).
+- **power.free1way.test**: its one-sided power gives ncp = qnorm(power) + qnorm(1 - alpha) = 1.92 for seed 4 and nsim 1,
+  which reproduces its two-sided power and the one at alpha 0.01: a Wald test with ncp = (delta - mu) sqrt(I). R's I
+  (3.0587, 3.0658, 3.0586, 3.0772 for seeds 4 and 5, nsim 1 and 2) varies little, much less than the profile information
+  of one simulated data set of 45 (2.43 to 3.08, at the MLE or at the true parameters, with prob = rep(1/n, n) as R's
+  default), and lies within 1 % of the **exact expected information** at the true parameters (3.0888): so R approximates
+  the expected information by simulation, in a way not found (its stream). Implemented with the exact expected
+  information (the expected counts of each class as a table's weights, the steps profiled out): 0.48842 against R's
+  0.48813 with nsim 100; the sample size for power 0.8 is 43 as R's. Documented as R's approximation of this value.
+- offset (rfree1way) is not offered (its sign and use were not probed).
+
+The checks are test/rest133powerfree1way.test.ts.
+
+## 10. ppr (session 52, 2026-12-01; rest133-rock.R for the data)
+
+Implemented from Friedman's description of SMART and R's help page (src/smoothing/ppr.ts): standardised response (yb,
+ys: R's), terms added up to max.terms with Gauss-Newton steps on each direction from the least-squares start, the
+ridge functions smoothed by supsmu or smoothSpline and standardised, backfitting by optlevel, backward removal of the
+smallest |beta| down to nterms. R's gof is the weighted residual sum of squares, not divided (sim nt1: 1.61080 = the
+RSS of R's fitted values). On section 5's simulated data (no ties): gof 1.5925 against R's 1.6108 (1 term), 0.7783
+against 0.8011 (2 terms), directions within 0.02 to 0.06; splines with df 6: 0.91889 against 0.91974; gcvspline: 0.597
+against 0.952 (the second term's GCV gives 20 df against R's 4.1: R's internal spline chooses differently; recorded in
+D0946). rock (ties): within the range R's own fit spans under row orders. Properties tested: unit directions, fitted =
+yb + ys sum beta f, gof = the residual sum of squares, predictions at the cases = the fitted values, invariance to the
+scale of x, of y (gof by c^2) and of the weights.
+- The demo's surface (session 52, rest133-ppr-demo.R): y = (a + b)^2 + 0.5 sin(3 (a - b)), exactly two ridge functions.
+  The first version (one start: the least-squares direction) reached gof 4.4 with two supsmu terms against R's 0.035:
+  the residual after the first term has no linear trend, so its least-squares direction is arbitrary, and Gauss-Newton
+  from an axis did not leave it (supsmu's local wiggles give a noisy slope). Fixed by (1) the slope over about 5 % of
+  the cases on each side and (2) several starts per new term, the least-squares direction, the axes and (p <= 6) the
+  pairs' diagonals, ranked by the loss of their ridge function, the best three searched: two supsmu terms 0.0347
+  against R's 0.0351, one term (from three) 6.2824 against 6.2798; one term alone 6.16 against R's 54.95 (R's search
+  stops at a worse direction). Splines of df 6 with two terms remain 15 % above R's (0.732 against 0.638).
+
+## 11. The edge cases of every public function (session 52, 2026-12-01)
+
+Probes (scales 1e+-8 to 1e+-300, shifts 1e8 and 1e12, short and degenerate input, large sizes) for the splines,
+medpolish, line and free1way (ppr: section 10; the ANOVA helpers on strata: section 7):
+- bs, ns, backSpline and periodicSpline are invariant to the scale of x to 1e+-150 (4e-16); shifts of 1e8 and 1e12
+  carry only the rounding of the shifted data (6e-10 and 5e-6).
+- interpSpline: invariant at 1e+-8 (R fails there: "system is computationally singular"), but at 1e150 the prediction
+  was 13 % off and at 1e-150 infinite: the polynomial pieces' coefficients are in units of 1 / x^3 (1e-450 underflows,
+  1e450 overflows), a limit of the representation that R shares; the B-spline form (bSpline: true) is unaffected
+  (1.6e-13). Documented in the function's description, not changed.
+- medpolish, line: effects and coefficients scale exactly with y (and x) to 1e+-300; line is exactly shift-invariant;
+  free1way's coefficient is unchanged by any scale and a shift of 1e12 (only the order matters).
+- Degenerate input: R's errors (no non-missing values, fewer than 4 points, repeated x), NaN rows of bs for NaN,
+  medpolish of 1 x 1, line of 2 points and of constant x (NaN). Large sizes: bs of 1e5 values 0.11 s, interpSpline
+  through 1e5 points 0.02 s, medpolish 300 x 300 0.05 s, free1way of 2000 observations 1.3 s.
+
+The checks are test/rest133edge.test.ts.

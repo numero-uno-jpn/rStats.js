@@ -1904,6 +1904,26 @@
     "en": "Null-model deviance for the fitted family.",
     "ja": "当てはめた分布族に対する帰無モデルの逸脱度です。"
   },
+  "LineResult#summary": {
+    "hash": "4709507fbacd",
+    "en": "Result of {@link line}.",
+    "ja": "{@link line} の結果です。"
+  },
+  "LineResult.coefficients#summary": {
+    "hash": "cc229efa305d",
+    "en": "The intercept and the slope.",
+    "ja": "切片と傾きです。"
+  },
+  "LineResult.fitted#summary": {
+    "hash": "6c5c52a965f7",
+    "en": "The fitted values (of the pairs without missing values).",
+    "ja": "当てはめ値です (欠測値のない対について)。"
+  },
+  "LineResult.residuals#summary": {
+    "hash": "bea9dd9d65b3",
+    "en": "The residuals.",
+    "ja": "残差です。"
+  },
   "LoglinOptions#summary": {
     "hash": "f5798ff0eb82",
     "en": "Options for {@link loglin}.",
@@ -4773,6 +4793,21 @@
     "hash": "f95fa91f356b",
     "en": "Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.",
     "ja": "ペナルティ付き一般化線形モデルから予測します。R の `predict.glmnet()` と同等です。"
+  },
+  "line#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "line#@throws": {
+    "hash": "c052767cb028",
+    "en": "RangeError for fewer than 2 pairs, lengths that differ, or iter not a positive integer.",
+    "ja": "対が 2 つ未満、長さの不一致、または iter が正の整数でないときは RangeError です。"
+  },
+  "line#summary": {
+    "hash": "25cbacc48921",
+    "en": "Tukey's resistant line through the medians of the outer thirds, refined iter times. Equivalent to R's `line()`. Pairs\nwith a missing value are left out; infinite y are kept (as R). Without y, x is the series and 1..n the abscissa.",
+    "ja": "外側の 3 分の 1 の中央値を通る Tukey の抵抗性直線を、iter 回改良したものです。R の `line()` と同等です。欠測値を含む対は除外し、無限大の y は (R と同じく) 残します。y がないときは、x が系列で、1..n が横軸になります。"
   },
   "loglin#@example": {
     "hash": "f2167be5edf2",

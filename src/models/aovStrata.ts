@@ -25,6 +25,7 @@ import type { DataFrame } from "./modelFrame.js";
 import { design } from "./modelMatrix.js";
 import { AOV_PERFECT_FIT, aovPerfectFit, rssWithinRounding, strataSummaryWarnings } from "./anovaSequential.js";
 import { scaledTables } from "./scaledTables.js";
+import { strataState } from "./aovStrataTables.js";
 
 /**
  * The table of one error stratum, as `summary(aov(...))` prints it.
@@ -224,6 +225,28 @@ export function aovStrataFit(
   );
   const strata = both.map((b) => b[0]);
   const result: AovStrataFit = { formula, multistratum: true, strata, rows: dt.frame.rows, warnings };
+  // for proj, modelTables and seContrast (aovStrataTables.ts): an orthonormal basis of each stratum in the space of
+  // the observations (the error model's columns orthogonalised in the pivoted order, twice for accuracy), the rest Within
+  const basis: number[][] = [];
+  for (const j of kept) {
+    const v = Array.from(ecols[j]!);
+    for (let pass = 0; pass < 2; pass++) {
+      for (const b of basis) {
+        let c = 0;
+        for (let i = 0; i < n; i++) c += b[i]! * v[i]!;
+        for (let i = 0; i < n; i++) v[i]! -= c * b[i]!;
+      }
+    }
+    let ss = 0;
+    for (const t of v) ss += t * t;
+    const norm = Math.sqrt(ss);
+    basis.push(v.map((t) => t / norm));
+  }
+  strataState.set(result, {
+    y: Array.from(y), x: dt.x.map((r) => Array.from(r)), assign: Array.from(dt.assign), termLabels: dt.terms.termLabels.slice(),
+    colNames: dt.colNames.slice(), design: dt,
+    strata: groups.map((g) => ({ name: g.name, basis: g.name === "Within" ? null : g.idx.map((k) => basis[k]!), dim: g.idx.length })),
+  });
   scaledTables.set(result, both.map((b) => b[1]));
   // summary.aov's warning for the strata it summarises (not the intercept stratum), given by aovSummary
   if (both.some((b, i) => b[2] && groups[i]!.name !== "(Intercept)")) strataSummaryWarnings.set(result, [AOV_PERFECT_FIT]);

@@ -62,3 +62,4 @@ export {
 // Types used by the functions above, also exported from the root and the other subpaths
 export type { Sample } from "../htest/types.js";
 export type { DataFrame } from "../models/modelFrame.js";
+export { medpolish, type MedpolishOptions, type MedpolishResult } from "../models/tukeyEda.js";

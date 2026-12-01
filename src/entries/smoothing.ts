@@ -14,3 +14,5 @@ export {
 // re-exported from their areas, so that the smoothers are in one place
 export { lowess } from "../descriptive/lowess.js";
 export { supsmu, type SupsmuOptions } from "../timeseries/stl.js";
+export { bs, ns, predictBasis, splineDesign, interpSpline, periodicSpline, polySpline, predictSpline, backSpline, splineKnots, splineOrder, type SplineBasis, type SplineBasisOptions, type SplineDesignOptions, type InterpSplineOptions, type PeriodicSplineOptions, type PolySpline, type BSpline, type SplineObject } from "../models/splines.js";
+export { ppr, pprPredict, type PprOptions, type PprResult } from "../smoothing/ppr.js";

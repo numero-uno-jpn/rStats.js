@@ -1,5 +1,245 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 52 で最初にやること (2026-12-01、セッション 51 の終わりに書いた)
+
+**この HANDOFF は作業ブランチ `dev/rest-1.33` のもの** (main の HANDOFF は古い)。新しいセッションでは最初に
+`git checkout dev/rest-1.33` してからこの節を読む。作業ツリーはきれい (未コミットの変更なし)。Mac mini だけで作業。
+
+### セッション 52 の進み具合 (2026-12-01)
+
+**1.29.0 を公開した** (ユーザーの指示「進めろ」「承認した」):
+- 手引き第 7 章 (影響の診断・分割表・主成分・2 つの分布、`oracle/guide07.R`・`test/guide07.test.ts`) を dev/core-1.29 に足し、
+  main に squash の 1 コミット `b83e5d71` を push。証拠のタグ `archive/core-1.29` (push 済み)。
+- Pages が落ちた: `docs/ja/api/other.json` (どの関数にも対応しない古い訳のファイル) の `TableInput#summary` が
+  descriptive-statistics.json と重複 → 消して `88c85eab` を push、Pages・CI 緑。**api-ja-extract は空になった other.json を
+  消さない** (次からも注意)。
+- タグ v1.29.0 → Release 緑 → npm 段階 → ユーザーが承認 → npm 1.29.0 (latest)。公開後の確認: jsDelivr の dist 5 本 200、
+  Pages の手引き第 7 章 (英日)・API v1.29.0 (英日)、公開中のデモ (Playwright、CDN 版) で R との比較 356/356・ページのエラーなし。
+- Issue #580 にまとめのコメントを書いて閉じた。
+
+**載せ直し:** dev/smooth-1.30〜dev/rest-1.33 を新しい main の上へ `git rebase --onto main 6f8f7129 --update-refs` で載せ直した
+(衝突なし、差は第 7 章と other.json の削除だけ)。元の位置は手元のタグ `pre-rebase/{smooth-1.30,optim-1.31,ts-1.32,rest-1.33}`
+(push していない、不要になったら消してよいかユーザーに聞く)。
+
+**1.30.0 を公開した** (ユーザーの指示「進めろ」「承認した」): main に squash の 1 コミット `d11a8987`、証拠のタグ
+`archive/smooth-1.30`、CI・Pages 緑、v1.30.0 → Release → npm 1.30.0 (latest)。公開後の確認: jsDelivr の dist (rstats.js・
+smoothing.js・entries/smoothing.js・entries/timeseries.js) 200、Pages の手引き第 8 章 (英日)・API v1.30.0 (英日、supsmu の
+新しい説明も)、公開中のデモで R との比較 360/360・エラーなし。記録用の Issue #581 を作り、まとめのコメントを書いて閉じた。
+その後 dev/optim-1.31〜dev/rest-1.33 を新しい main の上へ載せ直した (`git rebase --onto main 9aa78f64~1 --update-refs`、
+衝突は CHANGELOG の節の順と生成物だけ: 1.31〜1.33 の節を Unreleased に残し、差異の文書・STATUS・index.html・
+docs/ja/r-functions.md は作り直した。差は 1.30.0 の 33 ファイルだけ)。**次は 1.31.0** (端のケースの包括的な点検 →
+手引き第 9 章 → 版 → ユーザーの確認 → 公開)。
+
+**1.31.0 を公開した** (ユーザーの指示「進めろ」「承認した」): main に squash の `6c76d006`、証拠のタグ `archive/optim-1.31`。
+main の CI が 2 回落ちた: (1) guide09 の nlminb の照合の許容 1e-7 が Node 22 で 1.4e-7 (止まる点が Math.log・exp の最後の桁で
+動く、最適点から 6e-8) → 許容 2e-7 にして `e0f6ad4e` を push。(2) Node 24 で distributionProperties の時間の判定
+(dsignrank(302775, 1100) が 1.08 秒 > 1 秒、ランナーの遅さ、無関係) → 失敗したジョブだけ再実行で緑。v1.31.0 → Release →
+npm 1.31.0 (latest)。公開後の確認: jsDelivr 200、Pages の手引き第 9 章 (英日)・API v1.31.0 (英日、NlminbOptions.scale の新しい
+訳)、公開中のデモで R との比較 362/362・エラーなし。Issue #582 を作り、まとめを書いて閉じた。dev/ts-1.32・dev/rest-1.33 を
+新しい main の上へ載せ直した (元の位置は手元のタグ `pre-rebase2/*`、差は 1.31.0 の 34 ファイル)。**次は 1.32.0** (端のケースの
+包括的な点検 → 手引き第 10 章 → 版 → ユーザーの確認 → 公開)。**注意**: distributionProperties の時間の判定は CI で揺らぐ。
+
+**1.32.0 を公開した** (ユーザーの指示「進めろ」「承認した」): main に squash の `4d063a83`、証拠のタグ `archive/ts-1.32`、
+CI・Pages は 1 回で緑、v1.32.0 → npm 1.32.0 (latest)。公開後の確認: jsDelivr 200、Pages の手引き第 10 章 (英日)・API v1.32.0、
+公開中のデモで R との比較 365/365・エラーなし。Issue #583 を作り、まとめを書いて閉じた。dev/rest-1.33 を新しい main の上へ
+載せ直した (元の位置は手元のタグ `pre-rebase3/rest-1.33`。衝突: demo/examples.json は 1.32.0 の許容 1e-4 の行を残して
+1.33.0 の 2 例を足す、differences/document.json は 1.33.0 の版に D0945 を D0934 の直後へ挿入、CHANGELOG は 1.33.0 の節を
+Unreleased に)。差は 1.32.0 の 35 ファイルだけ、差異の check 通過。
+
+**次は 1.33.0** (最後の版): 下の「1.33.0 の残り」の実装 (ppr、power.free1way.test と rfree1way、free1way の nbins と
+MPL_Jeffreys、Error() 層の proj・modelTables・seContrast、mu ≠ 0 の並べ替え) → 端のケースの包括的な点検 → 手引き第 11 章 →
+版 → ユーザーの確認 → 公開。手元のタグ `pre-rebase/*`・`pre-rebase2/*`・`pre-rebase3/*` は
+ユーザーの許可で消した (2026-12-01、どれも push していなかった)。
+
+**1.33.0 の残りの実装が済んだ** (dev/rest-1.33、`919ce04d`〜`6d45d900`、手元だけ):
+- Error() 層のある aov の proj・modelTables・seContrast (`src/models/aovStrataTables.ts`、試験 `test/rest133strata.test.ts`)。
+  seContrast は設計した探り 2 つで規則を確定 (ログ rest133 7): **対比の効率が正の最後の層**の sigma を使う (B:C の効率が
+  ブロック間 3/4 でも Within)、**対比の処理の空間にある部分**を使う (純粋なブロックの対比を足しても R は不変)。
+- free1way の nbins (ログ 8: R の分位点の型 7、確率 k/(nbins+1)、右閉じ、全 24 例が 1e-11) と MPL_Jeffreys (l + 0.5 c log det I、
+  vcov は罰則つきの推定値での縮約情報、Wald だけ。c >= 1 で度数の少ない区分は R の最適化の止まり所に依存: 警告・誤り)。
+- rfree1way (R の乱数の流れと全桁一致) と powerFree1wayTest (期待情報量を正確に。R の nsim = 3000 と 0.1 % 以内、n も 43 で一致。
+  R の strata_ratio は 2 つ目以降のブロック)。ログ 9。
+- ppr と pprPredict (`src/smoothing/ppr.ts`、ログ 10): 同順位のない模擬データで gof が R の 1〜3 % (supsmu)、0.1 % (df 6 の
+  スプライン)。gcvspline は R の中のスプラインと GCV の選び方が違い大きくずれる (差異 D0946)。
+- 差異 D0946〜D0948 を新設、D0939・D0944 を更新。CHANGELOG の 1.33.0 の節。
+- ppr の探索を改良 (ログ rest133 10 の追記): 新しい項の始点を複数 (最小二乗の方向・座標軸・対角) から損失で上位 3 つ、傾きを
+  前後 5 % の幅の差分で。デモの面 (2 つのリッジ関数) で supsmu の 2 項が R と 1 % (0.0347 と 0.0351)。df 6 のスプラインの 2 項は
+  R より 15 % 大きいまま。
+- デモの例 2 件 (free1way-power-133、ppr-133) を追加し R の値を作り直した (369 例、全例一致)。@category は重なりの最初だけ。
+- 全体のテスト 751 ファイル・7164 件、ブラウザのデモ 1332/1332、差異の check 通過 (2026-12-01)。
+- 端のケースの点検 (ログ rest133 11、`test/rest133edge.test.ts`): スプライン・medpolish・line・free1way を尺度 1e±8〜1e±300・
+  ずらし 1e8/1e12・退化・大きな n で。直すべき誤りはなし。interpSpline の多項式の形は 1e±100 を超えると係数が溢れる
+  (B-スプラインの形は平気) → 説明に書いた。ppr は 10 の改良、ANOVA の層は 7 で点検済み。
+- 手引き第 11 章 (英日、`docs/guide/11-splines-anova-free1way.md`、`oracle/guide11.R`、`test/guide11.test.ts` 5 件): ns の lm・
+  interpSpline・backSpline、npk の表 (Error(block) も)、rfree1way → free1way = Wilcoxon、検出力と n、medpolish・line、ppr。
+  README・API の表紙 (英日)・llms.txt からリンク。
+- 版 1.33.0: package.json/lock、demo/app.js、README (状態・CDN・関数表に rfree1way・powerFree1wayTest・ppr・pprPredict・サイズ
+  表 2 行・メイン 461.7 KB)、ROADMAP 英日 (5 済み、2026-12-01 の計画の 5 版すべて済み)、CHANGELOG の見出しと Documentation、
+  size.mjs、用語集 9 行。
+- 確認: tsc、全体 753 ファイル・7177 件、ブラウザのデモ 1332/1332、差異の check、訳の stale 0 (2026-12-01)。
+- **残り:** ユーザーの確認 → 公開 (main へ squash、archive/rest-1.33、v1.33.0、npm の承認はユーザー、公開後の確認、Issue)。
+  free1way の mu ≠ 0 の並べ替え統計量は D0942 のまま (候補 6 つ外れ)。
+
+**1.32.0 の公開前の作業の記録 (dev/ts-1.32、`562fa439`):**
+- 端のケースの点検 (ログ ts132 12、`test/ts132edge.test.ts`、R の実験 ts132-edge)。直したもの: structTS・tsSmooth を
+  (y - y[0]) / 2^k で当てはめて戻す (R は 1e100 で失敗、1e-100 で誤り、1e12 のずらしで 7 % 動く → 差異 D0945 を新設。
+  **番号は D0945**: 1.33.0 が D0935〜D0944 を使っているので飛ばした)。UKgas の trend の符号が 52 → 0 (R と同じ) になり試験を
+  直した。nextn の Map の溢れ (1e9 付近)、specPgram の 1e6 個での Math.max(...) のスタック溢れ、cpgram の 1e300 での NaN、
+  convolve の空の x。R と同じなので変えないもの: armaToMa の発散、acf2AR、cpgram の定数の系列 (NaN)。
+- 手引き第 10 章 (ldeaths のスペクトル、lh の累積ピリオドグラム、ARMA の道具、Nile のローカルレベル)。
+- デモの例 ts-statespace-132 の許容を 1e-5 → 1e-4 (structTS の分散が R の最適化の許容内で 1.6e-5 動いた)。
+- 版 1.32.0、用語集 5 語、size に fft と structTS。型検査・全体のテスト 743 ファイル・ブラウザのデモ 1332/1332 通過。
+- dev/rest-1.33 はまだ `562fa439` を含まない。**次:** ユーザーの確認 → 公開 → 1.33.0 (残りの実装・端のケース・手引き)。
+
+**1.31.0 の公開前の作業の記録 (dev/optim-1.31、`5112ff89`):**
+- 端のケースの包括的な点検 (ログ optim131 9、`test/optim131edge.test.ts` 23 件、R の実験 optim131-edge・edge2・edge3)。R と
+  同じ問題を流して、R の限界と rStats.js の不具合を分けた。直したもの:
+  - **nlminb の `scale` が効いていなかった** (D0921 に「受け付けるが効かない」と記録済みだった): R の PORT と同じく scale * x の
+    上で最小化。D0921 から scale を外した。
+  - **nls の自己開始モデルの初期値で x と y が入れ替わっていた** (`initialValue(name, rawY, x)`、1.7.0 から。両方の範囲が
+    0〜10 の試験では見えなかった)。対数の率と b3 の初期値を x の範囲に合わせ、下限を相対に。
+  - nls の正規方程式でヤコビアンの列を 2 の冪で揃える (1e±100 の 2 乗の溢れ)、共分散の列のノルムも。
+  - getInitial は x と y を 2 の冪で揃えて当てはめ、モデルごとの規則で戻す: 10 モデルとも 1e±8〜1e300 と 2^±900 で同じ当てはめ
+    (R は y 2^-900 で失敗)。
+  - 自己開始モデルの勾配が極端な入力で NaN (SSlogis・SSfpl・SSmicmen・SSweibull) → 極限の 0。
+  - nlminb が平らな最適点で 7e-6 手前で止まった (R は 6e-8) → L-BFGS-B の factr を rel.tol * 1e-4 / eps に: 6e-10。
+  - R と同じなので変えないもの: nlm の typsize なし・目的関数の 1e±300 倍・1e8 のずらし、constrOptim の尺度 (mu が絶対値)、
+    mle の parscale なし。polyroot の次数 1000 は 11 秒 (記録のみ)。
+- 手引き第 9 章 (最適化と尤度: precip のガンマの最尤を nlm と nlminb で、constrOptim の 2 次計画、mle とプロファイルの区間、
+  Puromycin の SSmicmen、AR(2) の polyroot)。`oracle/guide09.R`・`test/guide09.test.ts`。
+- 版 1.31.0 (package・lock・demo・README 英日の状態と CDN と size・ROADMAP 英日・CHANGELOG・size.mjs・用語集 6 語)。
+- 型検査、全体のテスト 735 ファイル・6956 件、ブラウザのデモ 1332/1332、差異の check、訳 (stale 0) が通過。
+- dev/ts-1.32・dev/rest-1.33 はまだ `5112ff89` を含まない (1.31.0 を main に入れた後で載せ直す)。
+- **次:** ユーザーに 1.31.0 の公開前の確認 → 公開 (1.30.0 と同じ手順、Issue を作って閉じる) → 1.32.0。
+
+**1.30.0 の公開前の作業の記録 (dev/smooth-1.30、`9aa78f64` 版・`b8bd2bc6` 手引き):**
+- 版 1.30.0 (package・lock・demo の VERSION・README 英日の状態と CDN と size の行・ROADMAP 英日・CHANGELOG の節・
+  size.mjs に loess と smoothSpline・用語集に 1.30.0 の 12 語)。isoreg の訳の PAVA を用語集の「プール隣接違反者法」に揃えた。
+- 手引き第 8 章 (平滑化、cars と Nile、`oracle/guide08.R`・`test/guide08.test.ts`)。書いている途中で R と合わない所が 3 つ
+  見つかり、どれも既存の差異だった (ログ smooth130 10):
+  - loess の既定の統計量 (R は one.delta を近似、D0902): 章では R 側を `statistics = "exact"` で照合。
+  - smooth.spline の cv = TRUE (D0911): spar 1.5 近くでは df − 2 が R も rStats.js も丸めに支配される (罰則の零空間の丸め ×
+    λ)。章では GCV を使う。
+  - **supsmu の同順位 × span "cv"** (cars で最大 8.5 %): 固定の span と同順位なしの cv は R と全桁一致。R の `trace = TRUE` で、
+    違うのは最小の帯 (0.05) の交差検証の残差だけと特定。候補 2 つが外れて打ち切り。D0909 と supsmu の TSDoc (英日) を
+    正確に直した。**1.30.0 より前からある不一致** (1.30.0 で入ったものではない)。続けるなら trace の値を設計した小さな
+    データで追う。
+- 型検査、全体のテスト 727 ファイル・6864 件、ブラウザのデモ 1332/1332、差異の check がすべて通過。
+- **次:** ユーザーに 1.30.0 の公開前の確認 → main へ squash・push・タグ・npm (1.29.0 と同じ手順)。その後 dev/optim-1.31 以降を
+  新しい main の上へ載せ直す (`git rebase --onto main <dev/smooth-1.30 の旧先頭 = 9aa78f64~1> dev/rest-1.33 --update-refs`、
+  CHANGELOG の Unreleased で衝突しうる)。
+
+### いまの状態 (一目で)
+
+R 本体 (stats・splines・stats4) の機能で rStats.js にないものを 1.29.0〜1.33.0 の 5 つの版で入れる計画 (ROADMAP、ユーザーの決定
+「これ全部サポートしましょう」)。5 つの版を **積み重ねたブランチ** で実装した。**どれも push していない** (GitHub への書き込みは
+すべてユーザーの確認が要る)。
+
+| 版 | ブランチ (先頭) | 前のブランチからのコミット | 状態 |
+|---|---|---|---|
+| 1.29.0 | `dev/core-1.29` (`6f8f7129`、main の上) | 24 | **完成**、版の番号も 1.29.0。公開待ち |
+| 1.30.0 | `dev/smooth-1.30` (`4af5e6b6`) | 12 | 機能は完成。版の番号は 1.29.0 のまま |
+| 1.31.0 | `dev/optim-1.31` (`99542f4b`) | 10 | 機能は完成。同上 |
+| 1.32.0 | `dev/ts-1.32` (`0161c2fe`) | 12 | 機能は完成。同上 |
+| 1.33.0 | `dev/rest-1.33` (`53c92877`) | 11 | **大部分**。残りは下の「1.33.0 の残り」 |
+
+- main は origin/main より 1 コミット先 (`d87e48d1` ROADMAP、未 push)。`efa03de4` (HANDOFF) は dev/core-1.29 にだけある。
+- 全体のテスト (dev/rest-1.33): 741 ファイル・7079 件通過、38 件 skip。型検査・ビルド通過。ブラウザのデモ 1332/1332。
+- GitHub の Issue #580 (1.29.0) は OPEN のまま、記録はまだ書いていない。1.30.0〜1.33.0 の Issue は作っていない。
+- 各版の仕様と判断: `oracle/{core129,smooth130,optim131,ts132,rest133}-behaviour.md` の末尾「Decisions (2026-12-01)」
+  (1.30.0 以降は Choices をユーザーから委任されて私が決めた。推奨から変えたのは「R の誤りは模倣しない」による 3 か所)。
+  実装中の見直しは各 oracle の末尾の Notes と、各 `experiments/*-log.md` の「Implementation time」の節。
+- 差異のデータベース: 1.29.0 D0892〜D0900、1.30.0 D0901〜D0911、1.31.0 D0912〜D0921、1.32.0 D0922〜D0934、1.33.0
+  D0935〜D0944 (`differences/entries/32〜36-*.json`)。
+
+### ユーザーの決定 (2026-12-01、セッション 51 の終わり)
+
+- **1 版ずつ公開する** (1.29.0 → 1.30.0 → 1.31.0 → 1.32.0 → 1.33.0)。手順は下の 1. のとおり。
+- **1.33.0 の残りをやる** (下の「1.33.0 の残り」をすべて。ppr も)。
+- **`experiments/smooth130-lo-grid.json` (4.6 MB) は残す** (squash でも消さない)。
+- **手引きの章を作る** (1.29〜1.33 のそれぞれ、1.25〜1.28 の章と同じ作り方)。
+- **R への報告は候補ごとに文案を作る** (ユーザーの指示): セッション 51 の終わりに作った。**R045〜R062 の 18 件**
+  (`differences/reports.json`、頁は `differences/reports/R045.md`〜`R062.md`、再現は `experiments/repro/R045*.R`〜`R062*.R`)。
+  どれも再現コードを R 4.6.2 と R-devel r91005 (2026-11-28) で実際に走らせ、出力を文案に入れてある (`report repro`)。
+  送るのはユーザー (状態は draft)。送ったら `node scripts/differences.mjs report submit R0xx --on YYYY-MM-DD --channel
+  r-bugzilla --ref PR#... --url ...`。
+  - R045 lm.influence の sigma (hat 1)、R046 psmirnov(log.p)、R047 loess の span > 1、R048 smooth の changed、R049 runmed の
+    na.omit、R050 nlm・nlminb の有限でない始点、R051 nlminb の false convergence、R052 constrOptim の符号 7、R053 nextn、
+    R054 convolve の filter、R055 StructTS の欠測の loglik、R056 makeARIMA、R057 ARMAacf (segfault は再現コードに入れず本文で)、
+    R058 acf2AR、R059 splineDesign の負の derivs、R060 interpSpline の尺度・period・ord、R061 backSpline の減少、
+    R062 free1way の contrasts。
+  - **R048 は送らない**: 例は R-devel r91005 で直っていた (changed が TRUE)。copy / do.ends の件は R-devel で未確認。
+  - **R049 は R-devel でも違う** (値は変わったが 1 つ目が 1.5、正しくは 1): 本文に両方を書いた。
+  - 文案は私 (Claude) の作。送る前にユーザーが読み、必要なら別の LLM で R のソースを確かめてもらう (クリーンルームの流れ)。
+
+**セッション 52 の順の案:** (1) 1.29.0 の公開前の確認をユーザーにお願いし、手引きの章を足して公開 → (2) 1.30.0 を新しい main の上に
+載せ直し、版の番号を上げ、端のケースは済み、手引きの章 → 公開 → (3) 1.31.0・(4) 1.32.0 は端のケースの一巡と手引きの章の後に公開
+→ (5) 1.33.0 は残りの実装・端のケース・手引きの章の後に公開。push・タグ・npm はその都度ユーザーに確かめる。
+
+### ユーザーに判断してもらったこと (経緯: 上の決定で 1〜4 は答え済み、5 は未)
+
+1. **公開の進め方**: 1.29.0 から順に。1 版ずつ「main へ squash → push → タグ → Actions (main に 1 回 + タグ、節約) →
+   npm の承認 (ユーザー) → 公開後の確認 (npm・jsDelivr・Pages・デモ) → Issue を閉じる」。次の版のブランチを新しい main の上に
+   載せ直し (rebase か cherry-pick)、版の番号を上げる (package.json・demo/app.js の VERSION・README/ROADMAP/CHANGELOG・size の行・
+   用語集)。CHANGELOG の「Unreleased」に 1.30〜1.33 の節が積んであるので、公開する版の節だけを版の見出しへ移す。
+   5 版まとめて 1 つにする案もあり得るが、計画は 5 版。どちらにするかユーザーに聞く。
+2. **1.33.0 の残りをやるか** (下の節)。どれも Decisions の範囲内で、時間の都合で未着手。
+3. **`experiments/smooth130-lo-grid.json` (4.6 MB)**: 1.30.0 の予備調査の格子。squash の前に残すか消すか。
+4. **手引きの章** (1.25〜1.28 は手引きに章を足した): 1.29〜1.33 にも作るか。
+5. **R への報告の候補** (→ 文案は R045〜R062 に作った、上の決定の節。以下は元の一覧):
+   - psmirnov(log.p = TRUE) がベクトル全体をモンテカルロに置き換える (1.29.0、ログ core129 10)。
+   - lm の hat = 1 の行の sigma(i) (1.29.0、ログ 8)。
+   - runmed の na.omit、smooth の iter の数え方、loess の span > 1 (1.30.0)。
+   - convolve の "filter" の端 (m = 1 で値を落とす)、ARMAacf(0.8, lag.max = 0, pacf = TRUE) の segfault、ARMAacf の非定常、
+     StructTS の欠測ありの loglik の n/N、makeARIMA の非定常 (1.32.0)。
+   - nlminb の厳密な 2 次関数で false convergence (1.31.0)。
+   - backSpline の減少するスプライン、splineDesign の負の derivs、interpSpline の尺度 1e±8 (1.33.0)。
+   - **free1way の並べ替え統計量が options(contrasts) に左右される** (Helmert で半分、1.33.0 で新しく見つけた、ログ rest133 6.8)。
+
+### 1.33.0 の残り (ユーザーの判断の後に)
+
+- **ppr**: Friedman (1984) の SMART を 1.30.0 の平滑化で移植 (Decisions 13: R とは大まかにしか合わない前提、性質のテストと
+  同順位のないデータでの gof が R の数 % 以内)。予備調査はログ rest133 5。規模は大きい。
+- **power.free1way.test と rfree1way**: 乱数の使い方を探ってから (見つからなければ自前の抽出と文書化)。
+- **free1way の nbins と MPL_Jeffreys**: nbins は区切り方を設計した探りで決める (R は nbins 4 で 5 区間、Inf で
+  "'breaks' are not unique")。Jeffreys は -0.5 log det(情報行列) × 係数の罰則 (UCB で coef -0.09939、logLik -2576.6 が目標)。
+- **Error() 層のある当てはめの ANOVA の補助関数** (proj・modelTables・seContrast): `src/models/aovStrata.ts` に層の射影を
+  足す必要がある。規則はログ rest133 1.4・1.6 (層の sigma と効率)。
+- **free1way の mu ≠ 0 の並べ替え統計量** (と並べ替えの区間): R の規則が見つからなかった (候補 6 つ、
+  `experiments/rest133-free1way-mu.*`)。R の perm の Statistic・Expectation・Covariance は mu によらず同じで、summary の z だけが
+  変わる。続けるなら、z(mu) の形を mu の格子で探る設計した探りから。いまは差異 D0942 として記録。
+- **free1way のモンテカルロ**: R の乱数の使い方は見つからず (sample() でも r2dtable でも不一致)。差異として記録済み。
+
+### 1.33.0 の公開前の点検 (まだ)
+
+今までの版の進め方の「端のケースの包括的な点検」(尺度 1e±8〜1e±300、ずらし、退化、大きな n、誤りの入力) は 1.29.0 と 1.30.0
+では済ませたが、**1.31.0〜1.33.0 は R と照合したテストと主要な誤りの入力だけ**。公開の前に一巡させる (feedback の記憶
+「rStats.js は包括的な端のケースの点検を最初から」)。ユーザーは公開前に毎回確かめる。
+
+### このセッション (51) でやったこと (要約)
+
+- ユーザーの離席中に 1.29〜1.33 の予備調査を sonnet エージェントで並列に実行し、1.29.0 を実装。
+- ユーザーが戻って Choices を確認 (1.29 の 2・7、1.30 の 1〜3 とクリーンルームの懸念「導き直す」)、その後の判断を私に委任。
+- 1.30.0〜1.33.0 を実装 (上の表)。各版で R と照合したテスト `test/{core129,smooth130,optim131,ts132,rest133}*.test.ts`、
+  デモの例 (1.29: 5、1.30: 4、1.31: 2、1.32: 3、1.33: 2)、日本語 API の訳 (各版 sonnet エージェント)、README・CHANGELOG。
+- 実装中に R の出力から決めたこと (どれも設計した探り、出力だけ):
+  - 1.32.0: specPgram の自由度にゼロ詰めの N0/N が入る (予備調査の記述を訂正)。
+  - 1.33.0: bs/ns の結び目の押し込み = 隣の結び目との間隔の 1/8 (15 例。候補が記憶から浮かんだ可能性をログに正直に書き、
+    比率を出力だけで決めた)。backSpline の端の区間の規則 (新しい 40 組で一致)。splineDesign の右端の (ord-1) 階微分は 0。
+    free1way で事象と同時刻の打ち切りは「事象の前」(4 つの統計量すべて R と一致、Decisions 23 の未確定が解消)。
+- 古いバックグラウンドの待機 (lmer の oracle、CI #656) を止めた。
+
+### 注意 (このセッションで学んだこと)
+
+- 実験の検査 (`scripts/r-experiment-check.mjs`) は関数を値として渡すのを拒む (`bs` を引数に渡せない): 文字列で分岐させる。
+- デモには「smoothing」のタブがない: 平滑化の例は descriptive や numerics のタブに置く (1.33.0 で一度間違えた)。
+- R の free1way を呼ぶ例では `options(contrasts)` を既定に戻してから (上の R の挙動のため)。
+- `docs/ja/api-glossary.md` は aliased (column) を「縮退した」としているが、1.33.0 の alias の訳は「別名関係」を使った
+  (訳のエージェントの報告)。用語集をどちらに揃えるか、次の訳の前に決める。
+- R の関数に対応しない公開関数の文は「Not an R function.」の固定の形 (test/rNames.test.ts)。
+
+### 以前の「最終更新」の行 (経緯)
+
 最終更新: 2026-12-01 (セッション 51、Mac mini: **1.29.0 の準備** (R 本体の統計の 1 つ目、Issue #580、作業ブランチ `dev/core-1.29`)。下の「1.29.0」。その前に、デモのコードの整形と色付け・読み込み中のカーソル・例の計算の Web Worker 化 (main に push 済み)、報告の提出の仕組み (differences/reports/)。以前: 2026-11-30 (セッション 50 の続き、Mac mini: 差異のデータベースの**分類を全項目見直し、タグを付け、文書をすべて表に組み直した** (コミットしていない、下の「差異のデータベース: 分類の見直しとタグ」と「文書を表に」)。以前: 2026-11-30 (セッション 50 の続き、Mac mini: **R との違いのデータベース** (`differences/`) を作り、main に push (`27bc61e9`)。下の「差異のデータベース」。以前: 2026-11-30 (セッション 50 の終わり、Mac mini: **1.28.0 を公開**。以前: 2026-11-30 (セッション 50、Mac mini: **1.28.0 (検定の残り: Conover・Nemenyi (KW 型と Friedman 型)、Williams・Shirley-Williams、Scheffé (PMCMRplus と DescTools)、Kendall の W、pROC の残り (部分 AUC の区間と検定、特異度・感度の検定、var・cov・power.roc.test)、Bland-Altman と管理図の描画用のデータ、手引き第 6 章) が作業ブランチ `dev/tests-1.28` で完成** (Issue #578、R の実験 0〜12 とログ 13、実装・照合・端のケース・文書英日・訳・デモ・版 1.28.0、コミットしていない)。次は下の「セッション 51 で最初にやること: 1.28.0 の確認と公開」から。以前: 2026-11-30 (セッション 49 の終わり、Mac mini: **1.27.0 を公開** (メタ分析の続き)。次は下の「セッション 50 で最初にやること: 次の版 (検定の残り、1.28.0) の準備」から。以前: 2026-11-29 (セッション 49、Mac mini: **1.27.0 (メタ分析の続き: rma.mh・rma.peto・rma.glmm・rma.mv と profile・confint・predict・robust・vcalc、ranktest・emmprep、labbe・baujat・forest、meta の levelHetstat、手引き第 5 章) が作業ブランチ `dev/meta-1.27` で完成** (Issue #577、R の実験 0〜6 とログ 7、実装・照合・端のケース・文書英日・訳・デモ・版 1.27.0、コミットしていない)。次は下の「セッション 50 で最初にやること: 1.27.0 の確認と公開」から。以前: 2026-11-29 (セッション 48 の終わり、Mac mini: **1.26.0 を公開**。次は下の「セッション 49 で最初にやること: 次の版 (メタ分析の残り、1.27.0) の準備」から。以前: 2026-11-29 (セッション 48、Mac mini: **1.26.0 (生存時間解析の続き: coxme・frailty・tt・層の交互作用・survSplit・tmerge・生存表とフォレスト・Cox の emmeans・手引き第 4 章) が作業ブランチ `dev/survival-1.26` で完成** (Issue #576、R の実験 0〜7、実装・照合・端のケース・文書英日・訳・デモ・版 1.26.0)。次は下の「セッション 49 で最初にやること: 1.26.0 の確認と公開」から。以前: 2026-11-29 (セッション 47 の終わり、Mac mini: **1.25.0 を公開** (順序のあるモデル: clm・clmm・emmeans の順序モード・ordinalProbData・手引き第 3 章)。次は下の「セッション 48 で最初にやること: 次の版 (生存時間解析の続き、1.26.0) の準備」から。以前: 2026-11-29 (セッション 47、Mac mini: **1.25.0 (順序のあるモデル: clm・clmm・emmeans の順序モード・ordinalProbData・手引き第 3 章) が作業ブランチ `dev/ordinal-1.25` で完成** (Issue #575、R の実験 0〜9、実装・照合・端のケース・文書英日・訳・デモ・版 1.25.0)。1.25.0 を公開 (npm・jsDelivr・Pages・デモを確認済み)。次は 1.26.0 (生存時間解析の続き) の範囲を決めるところから (下の節)。以前: 2026-11-29 (セッション 46 の終わり、Mac mini: **1.24.0 を公開** (推定周辺平均の続き: delta・nesting・exclude/include)。次は下の「セッション 47 で最初にやること: 次の版 (順序のあるモデル、1.25.0) の準備」から。以前: 2026-11-29 (セッション 46、Mac mini: **1.24.0 (推定周辺平均の続き: delta・nesting・exclude/include) が作業ブランチ `dev/next-1.24` で完成** (Issue #574、R の実験 0〜5b、実装・照合・端のケース・文書英日・訳・デモ・版 1.24.0)。次は下の「セッション 47 で最初にやること: 1.24.0 の確認と公開」から。以前: 2026-11-29 (セッション 45 の終わり、Mac mini: **1.23.0 を公開** (推定周辺平均と対比、`/emmeans`)。次は下の「セッション 46 で最初にやること: 1.24.0 の範囲を決める」から。以前: 2026-11-29 (セッション 45、Mac mini: **1.23.0 (推定周辺平均と対比) が作業ブランチ `dev/emmeans-1.23` で完成** (Issue #573、R の実験 0〜7、実装・照合・端のケース・文書・訳・デモ・版 1.23.0)。次は下の「セッション 46 で最初にやること: 1.23.0 の確認と公開」から。以前: 2026-11-29 (セッション 44 の終わり、Mac mini: **1.22.0 を公開** (式の拡張)。1.23.0 の準備を一部始めた (イメージ・チェッカー・範囲の決定、手元の作業ブランチ `dev/emmeans-1.23`)。次は下の「セッション 45 で最初にやること: 1.23.0 の準備の続き」から。以前: 2026-11-29 (セッション 44、Mac mini: 1.22.0 の準備が済んだ (Issue #572、手元の作業ブランチ `dev/formula-1.22`、R の実験 1〜4、仕様書 `oracle/formula-behaviour.md`、Choices はユーザーが全部推奨どおりに決めた)。次は下の「セッション 44 の続き: 1.22.0 の実装」から。以前: 2026-11-29 (セッション 43 の終わり、Mac mini: ROADMAP の 11〜16 と **1.22.0 (式の拡張) の範囲**を決めた。次のセッションは下の「セッション 44 で最初にやること: 1.22.0 (式の拡張) の準備」から。以前: 2026-11-28 (セッション 43 の終わり、Mac mini: **1.21.0 を公開** (描画用のデータ `/plot`)。次のセッションは下の「セッション 44 で最初にやること」から。以前: 2026-11-28 (セッション 43、Mac mini: 1.21.0 = 描画用のデータ関数の範囲をユーザーが決め、**1.21.0 が作業ブランチ `dev/plot-1.21` で完成** (実装・照合・訳・版まで)。次は下の「セッション 43 の続き: 1.21.0 (描画用のデータ)」の「残り」(ユーザーの確認と公開) から。以前: 2026-11-28 (セッション 42 の終わり、Mac mini: **1.20.0 を公開** (時系列とメタ分析)。次のセッションは下の「セッション 43 で最初にやること (1.20.0 公開後)」から。以前: 2026-11-28 (セッション 42 の終わり、Mac mini: **1.20.0 が作業ブランチで完成** (端のケース・文書・デモ・版 1.20.0、全体のテスト 5810 通過、先頭は下の節)。残りはユーザーの確認と公開。次は下の「セッション 43 で最初にやること」から。以前: 2026-11-28 (セッション 42、尺度以外の軸の一巡目 (ログ 107) と、ユーザーの決定による R への合わせと ets の高速化 (ログ 108)。以前: 2026-11-27 夜 (セッション 41 の終わり、Mac mini: 時系列の端のケースの一巡目 (尺度) を修正 (`dbadc278`、ログ 104)、ets の最適化を改善 (`b58afb40`、ログ 105)、最終桁の差は macOS の libm (ログ 106)。次のセッションは下の「セッション 42 で最初にやること」から。以前: 2026-11-27 夜 (セッション 40 の終わり、Mac mini: 未解決 A・B を解決、1.20.0 の時系列・meta・netmeta を全部実装し R と照合、配線・日本語訳まで。残りは端のケースの修正から。次のセッションは下の「セッション 41 で最初にやること」から。以前: 2026-11-27 夜 (セッション 39 の終わり、Mac mini: 1.20.0 の時系列の大部分を実装 (作業ブランチ `dev/ts-meta-1.20`、手元だけ、最後のコミット `92fac09b` の後に HANDOFF)。次のセッションは下の「セッション 40 で最初にやること」から。以前: 2026-11-26 (セッション 38、Mac mini: 1.20.0 の準備が済んだ (Issue #570、作業ブランチ `dev/ts-meta-1.20`、イメージ、チェッカー)。時系列の R の実験 1〜13 (arima・forecast の Arima・tseries・stats の土台) が済んだ。以前: 2026-11-26 (セッション 37、Mac mini: 1.19.0 (時間依存 ROC) を公開し、1.20.0 の範囲を決めた (時系列とメタ分析、下の節)。次は準備。以前: 2026-11-26 (セッション 36 の終わり、Mac mini: **1.18.0 を公開** (管理図・一対比較、1.16.0・1.17.0 の極端な尺度の修正)。次は 1.19.0 の範囲を決める (下の節)。以前: 2026-11-25 (セッション 36 の続き、**1.18.0 が作業ブランチ `dev/qcc-bt-1.18` でほぼ完成** (実装・fixture・端のケース 2 回・配線・デモ・文書・版 1.18.0)。残りはユーザーの確認と公開 (下の節)。以前: 2026-11-25 (セッション 36、1.18.0 の R の実験が済んだ)。以前: 2026-11-25 (セッション 35 の終わり、Mac mini: **1.17.0 を公開** (tobit・betareg・loglin・loglm、survreg の parms)。1.18.0 = 管理図と一対比較の範囲をユーザーが決め、準備済み (Issue #568、作業ブランチ `dev/qcc-bt-1.18`)。次は R の実験から (下の節)。以前: 2026-11-25 (セッション 35、1.17.0 が作業ブランチで完成。以前: 2026-11-25 (セッション 34 の終わり、Mac mini: **1.16.0 を公開** (mediate・simSlopes・johnsonNeyman・sobelTest・mediationMonteCarlo・moderatedMediation・mvrnorm)。次は 1.17.0 = Tobit 回帰・ベータ回帰・対数線形モデル、範囲はユーザーが決めた (下の節)、準備から)。以前: 2026-11-25 (セッション 34、1.16.0 が作業ブランチで完成)。以前: 2026-11-25 (セッション 33 の終わり、Mac mini: **1.15.0 を公開** (step・stepAIC・drop1・add1・extractAIC、glm の式の入口)。次は 1.16.0 = 媒介・調整・調整媒介分析、範囲はユーザーが決めた (下の節))。以前: 2026-11-25 (セッション 33、1.15.0 の範囲を決め、glm の式の入口と step 本体を実装)。以前: 2026-11-24 (セッション 32 の終わり、Mac mini: **1.14.0 を公開** (`/regression` の multinom とその関数)。次は 1.15.0 = 変数選択 (`step`・`stepAIC`、ROADMAP の 4)、範囲を決めるところから (下の節))。以前: 2026-11-24 (セッション 32、Mac mini: 1.14.0 を版 1.14.0 まで済み)。以前: 2026-11-24 (セッション 31 の終わり、Mac mini: **1.13.0 を公開** (`/causal` の weightit・trimWeights・weightSummary、`/tests` の svyglm・survfitCoxph、整数でない重みの survfit)。次の作業は未定 (ROADMAP の 3 = 多項ロジスティック回帰 `multinom` から))。以前: 2026-11-24 (セッション 31 の続き、Mac mini: 1.13.0 の fixture・実装・端のケース・文書 (英・日)・訳・デモまで済み)。以前: 2026-11-24 (セッション 31、Mac mini: 1.13.0 (IPTW) の準備。作業ブランチ `dev/iptw-1.13` (手元だけ)、Issue #563、イメージとチェッカーに WeightIt・CBPS・survey・sandwich、最初の R の実験 `experiments/iptw113` と仕様書 `oracle/weightit-behaviour.md`、Choices をユーザーが決めた。次は fixture と実装)。以前: 2026-11-24 (セッション 30 の終わり、Mac mini: **1.12.0 を公開** (`/causal` の match・matchWeights・balTab・tableOneSmd、`/tests` の clogit)。次は 1.13.0 = IPTW、範囲はユーザーが決めた (下の節))。以前: 2026-11-24 (セッション 30、Mac mini: 1.12.0 (マッチング) の準備。作業ブランチ `dev/psm-1.12` (手元だけ)、Issue #562、イメージとチェッカーに Matching・cobalt・tableone、最初の R の実験 3 本と仕様書の下書き `oracle/match-behaviour.md`。Match・バランス・clogit を実装して R と一致、端のケースも点検、訳・文書・デモ・版 1.12.0 まで済み。次は main への push とタグ)。以前: 2026-11-24 (セッション 29 の終わり、Mac mini: **1.11.0 を公開** (acf・pacf・ccf の `/timeseries`、ca・caSummary・caCoord・mjca・sammon・isoMDS)。次は 1.12.0 = 傾向スコア (ROADMAP の新しい 1 番)、範囲を決めるところから)。以前: 2026-11-24 (セッション 29: 1.11.0 の作業ブランチは完成、GitHub Actions が支払いのロックで止まっていて取り込み待ち)。以前: 2026-11-23 (セッション 29 の始め、Mac mini: 1.11.0 の範囲をユーザーが決めた (mjca も入れる、ほかは推奨どおり)。準備が全部済んだ (Issue #560・draft PR #561・作業ブランチ `work/ca-acf-mds-1.11`)。段階 1 も済み、Decisions を決めて choices・fixture・段階 2 の指示を置いた (ブランチ `40aa5d94`)。次は ChatGPT の段階 2 (実装))。以前: 2026-11-23 (セッション 28 の終わり、Mac mini: **1.10.0 を公開** (dist・hclust・cutree・kmeans・cmdscale)。次は 1.11.0 = ca・acf・pacf・isoMDS・sammon、1.12.0 = arima (ユーザーの決定)。範囲を決めるところから)。以前: 2026-11-22 夜 (セッション 28、Mac mini: 1.10.0 の範囲をユーザーが決め (全部推奨どおり)、準備 (チェッカー・R の実験・指示書) を main に置き、Issue #556・draft PR #557 を作った。段階 1 を終え、次は ChatGPT の段階 2)。以前: 2026-11-22 夜 (セッション 27 の終わり、Mac mini: **1.9.0 を公開** (T2・Page・Grubbs、manova・lda・cancor)。次は 1.10.0 = クラスタ分析と多次元尺度法 (ユーザーの決定)、範囲を決めるところから)。以前: 2026-11-22 (セッション 27 の始め、Mac mini: 1.9.0 の範囲を決め、準備中)。以前: 2026-11-22 (セッション 26 の終わり、Mac mini: **1.8.0 を公開** (rq・geeglm・glmnet)。次は 1.9.0 = 小さな検定 3 つ + 多変量 3 つ (ユーザーの決定)、範囲を決めるところから)。以前: 2026-11-20 夜 (セッション 26 の始め: 1.8.0 の範囲を決め、準備)。以前: 2026-11-20 夕 (セッション 25 の終わり、Mac mini: **1.7.0 を公開** (回帰 polr・rlm・nls、`/regression`)。次の作業は未定 (ROADMAP の 2 = 1.8.0)。以前: 2026-11-20 昼 (セッション 25、Mac mini: 段階 3 の端の入力の直しも済み (最後は私が引き継いだ)。次は「nls の後」の配線と文書)。以前: 2026-11-19 深夜 (セッション 24、polr・rlm は完了、nls を ChatGPT に依頼)。以前: 2026-11-19 (セッション 23、1.6.0 を公開 (混合モデルの confint と simulate))。以前: 2026-11-17 (セッション 22、1.5.0 を公開)。その前: 2026-11-16 (セッション 21、Mac mini: 1.4.0 を公開、同時刻の Gray の検定を ChatGPT がクリーンルームで修正 (1.4.1 に入る、未公開)、外注用の R の実験の仕組みを作った。次は ROADMAP の 1 番)
 
 
@@ -78,7 +318,16 @@ arimaSim (R の乱数の流れと一致)、makeArima・Kalman の 4 関数、str
 実装中に分かったこと (oracle の末尾の Notes と log 3 の訂正): ゼロ詰めは自由度に N0/N で入る (予備調査の誤り)、尺度合わせ
 (Decisions 7) の得は小さい、UKgas の trend は同じ分散で符号 52。デモの例 3 件、差異 D0922〜D0934、日本語 API の訳、README・
 CHANGELOG。全体のテスト 737 ファイル・7031 件、ブラウザのデモ 1332 件が通過。
-**次:** 1.33.0 (`oracle/rest133-behaviour.md` の決定どおり) を `dev/rest-1.33` (dev/ts-1.32 の上) で。
+**1.33.0 は作業ブランチ `dev/rest-1.33` (dev/ts-1.32 の上、手元だけ) で大部分を実装** (2026-12-01): `/smoothing` に splines パッケージ
+(bs・ns・predictBasis・splineDesign・interpSpline・periodicSpline・polySpline・predictSpline・backSpline・splineKnots・splineOrder)、
+`/regression` に proj・modelTables・seContrast・replications・alias・dummyCoef・line、`/tests` に free1way・free1waySummary・
+free1wayConfint、`/descriptive` に medpolish。R と照合 (test/rest133*.test.ts)。実装中の設計した探り: 結び目の押し込み (1/8 規則、
+15 例)、backSpline の端 (新しい 40 組で一致)、free1way の同時刻の打ち切り (事象の前: R と完全一致)、free1way の mu と乱数 (見つからず)。
+R の不具合の候補: free1way の並べ替え統計量が options(contrasts) に左右される。デモの例 2 件、差異 D0935〜D0944、README・CHANGELOG。
+**1.33.0 の残り (ユーザーの判断を仰ぐもの):** ppr (Friedman の SMART の移植: 大きい)、power.free1way.test と rfree1way、free1way の
+nbins と MPL_Jeffreys、Error() 層つきの ANOVA の補助関数 (aovStrata に射影を足す作業)、free1way の mu ≠ 0 の並べ替え統計量と
+その区間 (R の規則が見つからず差異として記録)。どれも Decisions の範囲内だが時間の都合で未着手。
+**公開の順:** 1.29.0 → 1.30.0 → 1.31.0 → 1.32.0 → 1.33.0 (積み重ねたブランチ、すべて未 push)。版の番号上げは 1.29.0 の公開後に順に。
 
 ## 差異のデータベース: 分類の見直しとタグ (2026-11-30、セッション 50 の続き、コミットしていない)
 

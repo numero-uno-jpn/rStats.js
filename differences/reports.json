@@ -2280,5 +2280,928 @@
         "url": "https://github.com/robjhyndman/forecast/issues/1340#issuecomment-7209020805"
       }
     ]
+  },
+  {
+    "id": "R045",
+    "title": "lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s",
+    "package": "R (stats)",
+    "component": "lm.influence (sigma of a row with leverage 1)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0893"
+    ],
+    "summary": "For a row with hat value 1, lm.influence()$sigma is sqrt(d / (d - 1)) times the residual standard error, though leaving the row out leaves the residual sum of squares and the residual degrees of freedom unchanged",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Models",
+      "body": "In a one-way layout where one level has a single observation, that observation has hat value 1. `lm.influence(fit)$sigma` for it is 2.3774 while the residual standard error of the fit is 2.1703 (d = 6 residual df): the value of the deletion formula (d s^2 - e_i^2 / (1 - h_i)) / (d - 1) with e_i = 0. But dropping that row also drops the coefficient of its level, so the refit has the same residual sum of squares and the same residual df, and its residual standard deviation is s. The help page defines sigma as \"the estimate of the residual standard deviation obtained when the i-th case is dropped from the regression\", which is s here.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The deletion formula assumes the row's removal costs one residual degree of freedom; for h_i = 1 it costs none (the column space loses a dimension too). See experiments/core129-log.md (section 8).",
+      "suggestion": "For h_i = 1 (within the tolerance used for the hat values), return s (or NaN with a note), not the formula's value. The refit in the reproduction shows the value.",
+      "severity": "low",
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "reproduction": {
+        "code": "y <- c(2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1, 18.3, 30)\ng <- factor(c(\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\"))\nfit <- lm(y ~ g)\nlm.influence(fit)$hat[10]\nlm.influence(fit)$sigma[10]\nsummary(fit)$sigma\nsummary(lm(y ~ g, subset = -10))$sigma",
+        "observed": "> y <- c(2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1, 18.3, 30)\n> g <- factor(c(\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\"))\n> fit <- lm(y ~ g)\n> lm.influence(fit)$hat[10]\n10 \n 1 \n> lm.influence(fit)$sigma[10]\n      10 \n2.377394 \n> summary(fit)$sigma\n[1] 2.170253\n> summary(lm(y ~ g, subset = -10))$sigma\n[1] 2.170253",
+        "expected": "lm.influence(fit)$sigma[10] equal to the residual standard error of the fit without row 10 (2.1703 here), the value of the last line.",
+        "script": "experiments/repro/R045.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> y <- c(2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1, 18.3, 30)\n> g <- factor(c(\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\"))\n> fit <- lm(y ~ g)\n> lm.influence(fit)$hat[10]\n10 \n 1 \n> lm.influence(fit)$sigma[10]\n      10 \n2.377394 \n> summary(fit)$sigma\n[1] 2.170253\n> summary(lm(y ~ g, subset = -10))$sigma\n[1] 2.170253",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R046",
+    "title": "psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0",
+    "package": "R (stats)",
+    "component": "psmirnov(log.p = TRUE)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0898"
+    ],
+    "summary": "When a q > 0 has probability 0, psmirnov(..., log.p = TRUE) warns that the exact computation failed and returns a simulation (B = 2000) for every element, also for the q whose exact value is available",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7), log.p = TRUE)` warns \"computation of exact probability failed, returning Monte Carlo approximation\" and returns the logs of multiples of 1/2000 that change with the seed. Without `log.p` the exact values are returned (0 for q = 0.1). The log of a probability 0 is -Inf, a valid answer, not a failure: the exact log probabilities are available for every element.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "It seems that a -Inf from the log of an exact 0 is taken as a failure of the exact algorithm, which then falls back to simulation for the whole vector. See experiments/core129-log.md (section 10).",
+      "suggestion": "Return log(exact) (with -Inf for exact zeros) when log.p = TRUE; keep the Monte Carlo fallback for real failures.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "reproduction": {
+        "code": "set.seed(1)\npsmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7), log.p = TRUE)\nlog(psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7)))\npsmirnov(c(0.25, 0.5), sizes = c(5, 7), log.p = TRUE)",
+        "observed": "> set.seed(1)\n> psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7), log.p = TRUE)\n[1]       -Inf -3.2701691 -0.4004776\nWarning message: computation of exact probability failed, returning Monte Carlo approximation\n> log(psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7)))\n[1]       -Inf -3.2088255 -0.3979179\n> psmirnov(c(0.25, 0.5), sizes = c(5, 7), log.p = TRUE)\n[1] -3.2088255 -0.3979179",
+        "expected": "The second line's values (-Inf, then the logs of the exact probabilities), as the fourth line gives for the elements without a zero probability.",
+        "script": "experiments/repro/R046.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> set.seed(1)\n> psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7), log.p = TRUE)\n[1]       -Inf -3.2701691 -0.4004776\nWarning message: computation of exact probability failed, returning Monte Carlo approximation\n> log(psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7)))\n[1]       -Inf -3.2088255 -0.3979179\n> psmirnov(c(0.25, 0.5), sizes = c(5, 7), log.p = TRUE)\n[1] -3.2088255 -0.3979179",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R047",
+    "title": "loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p)",
+    "package": "R (stats)",
+    "component": "loess with span > 1",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0904"
+    ],
+    "summary": "loess's help page says that for span > 1 the 'neighbourhood' includes all points and the tricube weights use the maximum distance times span^(1/p); the fits reproduce sqrt(span) for p = 1, 2 and 3 instead",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p)",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "From the help page of loess (argument span): \"For alpha > 1 all points are used, with the 'maximum distance' assumed to be alpha^(1/p) times the actual maximum distance for p explanatory variables.\" Fitting the same data by local regression with tricube weights on the radius (max distance) x f, the fits of loess(..., span = 1.5, surface = \"direct\") are reproduced to 4e-15 with f = sqrt(1.5) for one, two and three predictors, and are off by 3e-3 to 1.5e-2 with f = 1.5^(1/p) for p = 1 and 3 (for p = 2 the two agree). Either the documentation or the code is wrong.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The factor found by scanning f for p = 1 was 1.2245 = sqrt(1.5) (experiments/smooth130-log.md, the loess section). See experiments/smooth130-log.md (loess, span > 1).",
+      "suggestion": "Make the code and the help page agree (span^(1/p) as documented, or document sqrt(span)).",
+      "severity": "low",
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "reproduction": {
+        "code": "x <- c(1, 2, 3, 5, 6, 8, 9, 11, 13, 14)\ny <- c(2.1, 2.9, 4.2, 4.8, 6.3, 6.9, 8.4, 9.1, 9.7, 11.2)\nfitted(loess(y ~ x, span = 1.5, degree = 1, surface = \"direct\"))\nw <- function(x0, f) { d <- abs(x - x0); h <- max(d) * f; (1 - pmin(d / h, 1)^3)^3 }\nsapply(x, function(x0) { ww <- w(x0, sqrt(1.5)); sum(coef(lm(y ~ x, weights = ww)) * c(1, x0)) })\nsapply(x, function(x0) { ww <- w(x0, 1.5); sum(coef(lm(y ~ x, weights = ww)) * c(1, x0)) })",
+        "observed": "> x <- c(1, 2, 3, 5, 6, 8, 9, 11, 13, 14)\n> y <- c(2.1, 2.9, 4.2, 4.8, 6.3, 6.9, 8.4, 9.1, 9.7, 11.2)\n> fitted(loess(y ~ x, span = 1.5, degree = 1, surface = \"direct\"))\n [1]  2.378444  3.068352  3.757974  5.138753  5.829407  7.166606  7.787673\n [8]  9.050224 10.313519 10.943405\n> w <- function(x0, f) { d <- abs(x - x0); h <- max(d) * f; (1 - pmin(d / h, 1)^3)^3 }\n> sapply(x, function(x0) { ww <- w(x0, sqrt(1.5)); sum(coef(lm(y ~ x, weights = ww)) * c(1, x0)) })\n [1]  2.378444  3.068352  3.757974  5.138753  5.829407  7.166606  7.787673\n [8]  9.050224 10.313519 10.943405\n> sapply(x, function(x0) { ww <- w(x0, 1.5); sum(coef(lm(y ~ x, weights = ww)) * c(1, x0)) })\n [1]  2.427612  3.100861  3.774156  5.122899  5.798872  7.130791  7.768152\n [8]  9.056055 10.347243 10.992495",
+        "expected": "With one predictor the first line should equal the third (span^(1/p) = 1.5); it equals the second (sqrt(1.5)).",
+        "script": "experiments/repro/R047.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> x <- c(1, 2, 3, 5, 6, 8, 9, 11, 13, 14)\n> y <- c(2.1, 2.9, 4.2, 4.8, 6.3, 6.9, 8.4, 9.1, 9.7, 11.2)\n> fitted(loess(y ~ x, span = 1.5, degree = 1, surface = \"direct\"))\n [1]  2.378444  3.068352  3.757974  5.138753  5.829407  7.166606  7.787673\n [8]  9.050224 10.313519 10.943405\n> w <- function(x0, f) { d <- abs(x - x0); h <- max(d) * f; (1 - pmin(d / h, 1)^3)^3 }\n> sapply(x, function(x0) { ww <- w(x0, sqrt(1.5)); sum(coef(lm(y ~ x, weights = ww)) * c(1, x0)) })\n [1]  2.378444  3.068352  3.757974  5.138753  5.829407  7.166606  7.787673\n [8]  9.050224 10.313519 10.943405\n> sapply(x, function(x0) { ww <- w(x0, 1.5); sum(coef(lm(y ~ x, weights = ww)) * c(1, x0)) })\n [1]  2.427612  3.100861  3.774156  5.122899  5.798872  7.130791  7.768152\n [8]  9.056055 10.347243 10.992495",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R048",
+    "title": "smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage",
+    "package": "R (stats)",
+    "component": "smooth (kind \"S\" and the compound kinds)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0907"
+    ],
+    "summary": "smooth(x, kind = \"S\") can change values and report changed = FALSE; the compound kinds then skip the stages after S. Also endrule = \"copy\" does not copy in the S stage of the compound kinds, and do.ends = TRUE switches the S end rule off",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "When R 4.7.0 is released: compare tukeySmooth with R again (the changed flag and the 3RS3R stages); recheck the copy / do.ends part on R-devel"
+    ],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending. The 'changed' flag of the example is right in R-devel r91005, so this need not be sent. The endrule = \"copy\" / do.ends part (experiments/smooth130-log.md item 5) was not rechecked on R-devel: check it before deciding whether anything remains to report. DO NOT SEND as it stands: the example is fixed in R-devel r91005 (attr changed TRUE there).",
+    "bugReport": {
+      "title": "smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`smooth(c(4, 4, 4, 4, 2, 2, 3, 3, 2, 2, 3, 3, 1, 0), kind = \"S\")` changes six values and has attribute changed = FALSE. Over 158 designed vectors the flag is wrong in 8; for 3RS3R this makes smooth return the 3R stage unchanged although S changed values (the later 3R stage is skipped). Separately, with endrule = \"copy\" the compound kinds run their S step with do.ends = TRUE, and a user's do.ends = TRUE switches it off; the result's endrule attribute shows the other rule.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The bookkeeping of 'changed' in the S step and the coding of endrule/do.ends for the S stage look mixed up (observed only from outputs; experiments/smooth130-log.md, items 3 to 5). See experiments/smooth130-log.md (smooth, items 3 to 5).",
+      "suggestion": "Set 'changed' whenever S changes a value; apply the end rule as given in every stage.",
+      "severity": "low",
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "reproduction": {
+        "code": "s <- smooth(c(4, 4, 4, 4, 2, 2, 3, 3, 2, 2, 3, 3, 1, 0), kind = \"S\")\nas.vector(s)\nattr(s, \"changed\")",
+        "observed": "> s <- smooth(c(4, 4, 4, 4, 2, 2, 3, 3, 2, 2, 3, 3, 1, 0), kind = \"S\")\n> as.vector(s)\n [1] 4 4 4 4 4 3 2 2 3 3 2 3 1 0\n> attr(s, \"changed\")\n[1] FALSE",
+        "expected": "attr(s, \"changed\") TRUE, since the values differ from the input.",
+        "script": "experiments/repro/R048.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> s <- smooth(c(4, 4, 4, 4, 2, 2, 3, 3, 2, 2, 3, 3, 1, 0), kind = \"S\")\n> as.vector(s)\n [1] 4 4 4 4 4 3 2 2 3 3 2 3 1 0\n> attr(s, \"changed\")\n[1] TRUE",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R049",
+    "title": "runmed(na.action = \"na.omit\") returns shifted values and uninitialised memory",
+    "package": "R (stats)",
+    "component": "runmed(na.action = \"na.omit\")",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0908"
+    ],
+    "summary": "The help page says na.action = \"na.omit\" gives runmed(x[!is.na(x)], k, ...); R 4.6.2 returns a vector of the length of x with shifted, wrong values and an uninitialised first element",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending. Still wrong in R-devel r91005, but differently (the first value): mention both in the report.",
+    "bugReport": {
+      "title": "runmed(na.action = \"na.omit\") returns shifted values and uninitialised memory",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`runmed(c(1, 5, NA, 2, 8, 3, 9), 3, na.action = \"na.omit\")` should be (at the non-NA positions) `runmed(c(1, 5, 2, 8, 3, 9), 3)`. With a longer vector the first element was 1.36e-312 and differed between runs (uninitialised memory). R-devel r91005 (2026-11-28) gives a different but still wrong result for the first example: 1.5 2.0 NA 5.0 3.0 8.0 9.0 (the interior is right; the first value should be 1, the median end rule of the omitted series). The third line (an NA in the middle of a longer series) is right in both, as a control.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "Observed only from the outputs; the result seems to be written at the wrong offsets after the omission. See experiments/smooth130-log.md (runmed, item 6).",
+      "suggestion": "Return runmed(x[!is.na(x)], k, ...) (possibly put back at the non-NA positions with NA elsewhere), as documented.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "reproduction": {
+        "code": "runmed(c(1, 5, NA, 2, 8, 3, 9), 3, na.action = \"na.omit\")\nrunmed(c(1, 5, 2, 8, 3, 9), 3)\nrunmed(c(5, 3, 8, 1, NA, 9, 2, 7, 4, 6, 10, 0, 12, 11), 3, endrule = \"median\", na.action = \"na.omit\")",
+        "observed": "> runmed(c(1, 5, NA, 2, 8, 3, 9), 3, na.action = \"na.omit\")\n[1]  1  1 NA  2  3  8  9\nattr(,\"k\")\n[1] 3\n> runmed(c(1, 5, 2, 8, 3, 9), 3)\n[1] 1 2 5 3 8 9\nattr(,\"k\")\n[1] 3\n> runmed(c(5, 3, 8, 1, NA, 9, 2, 7, 4, 6, 10, 0, 12, 11), 3, endrule = \"median\", na.action = \"na.omit\")\n [1]  5  5  3  8 NA  2  7  4  6  6  6 10 11 11\nattr(,\"k\")\n[1] 3",
+        "expected": "The values of the second line (and NA at the position of the NA, or the shorter vector, as documented).",
+        "script": "experiments/repro/R049.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> runmed(c(1, 5, NA, 2, 8, 3, 9), 3, na.action = \"na.omit\")\n[1] 1.5 2.0  NA 5.0 3.0 8.0 9.0\nattr(,\"k\")\n[1] 3\n> runmed(c(1, 5, 2, 8, 3, 9), 3)\n[1] 1 2 5 3 8 9\nattr(,\"k\")\n[1] 3\n> runmed(c(5, 3, 8, 1, NA, 9, 2, 7, 4, 6, 10, 0, 12, 11), 3, endrule = \"median\", na.action = \"na.omit\")\n [1]  5  5  3  8 NA  2  7  4  6  6  6 10 11 11\nattr(,\"k\")\n[1] 3",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R050",
+    "title": "nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there",
+    "package": "R (stats)",
+    "component": "nlm and nlminb at a non-finite start",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0913"
+    ],
+    "summary": "With an objective that is NaN at the start, nlm returns the start with the largest double as the minimum and code 1, and nlminb returns objective Inf with convergence 0 and \"X-convergence (3)\"",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`nlm(function(p) NaN, c(1, 2))` returns estimate c(1, 2), minimum 1.797693e+308 and code 1 (\"relative gradient is close to zero, current iterate is probably solution\"). `nlminb(c(1, 2), function(p) NaN)` returns convergence 0 with message \"X-convergence (3)\" and objective Inf (with warnings). Both report success on a function that was never evaluated to a number. optim stops with \"function cannot be evaluated at initial parameters\".",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The non-finite value at the start is replaced (nlm by the largest double, nlminb by Inf) and the iteration then finds no direction. See experiments/optim131-log.md (nlm and nlminb, non-finite values).",
+      "suggestion": "Stop with an error at a non-finite start, as optim does.",
+      "severity": "low",
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "reproduction": {
+        "code": "a <- nlm(function(p) NaN, c(1, 2))\na$minimum\na$estimate\na$code\nb <- nlminb(c(1, 2), function(p) NaN)\nb$objective\nb$convergence\nb$message\ntryCatch(optim(c(1, 2), function(p) NaN), error = conditionMessage)",
+        "observed": "> a <- nlm(function(p) NaN, c(1, 2))\nWarning message: NA/NaN replaced by maximum positive value\nWarning message: NA/NaN replaced by maximum positive value\nWarning message: NA/NaN replaced by maximum positive value\n> a$minimum\n[1] 1.797693e+308\n> a$estimate\n[1] 1 2\n> a$code\n[1] 1\n> b <- nlminb(c(1, 2), function(p) NaN)\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\n> b$objective\n[1] Inf\n> b$convergence\n[1] 0\n> b$message\n[1] \"X-convergence (3)\"\n> tryCatch(optim(c(1, 2), function(p) NaN), error = conditionMessage)\n[1] \"function cannot be evaluated at initial parameters\"",
+        "expected": "An error, as optim's.",
+        "script": "experiments/repro/R050.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> a <- nlm(function(p) NaN, c(1, 2))\nWarning message: NA/NaN replaced by maximum positive value\nWarning message: NA/NaN replaced by maximum positive value\nWarning message: NA/NaN replaced by maximum positive value\n> a$minimum\n[1] 1.797693e+308\n> a$estimate\n[1] 1 2\n> a$code\n[1] 1\n> b <- nlminb(c(1, 2), function(p) NaN)\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\n> b$objective\n[1] Inf\n> b$convergence\n[1] 0\n> b$message\n[1] \"X-convergence (3)\"\n> tryCatch(optim(c(1, 2), function(p) NaN), error = conditionMessage)\n[1] \"function cannot be evaluated at initial parameters\"",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R051",
+    "title": "nlminb reports \"false convergence (8)\" at the optimum of an exactly quadratic function",
+    "package": "R (stats)",
+    "component": "nlminb on an exactly quadratic objective",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0915"
+    ],
+    "summary": "Minimising sum((x - 1)^2) (five parameters) without a gradient, nlminb ends within 3e-8 of the optimum but returns convergence 1 with \"false convergence (8)\"",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "nlminb reports \"false convergence (8)\" at the optimum of an exactly quadratic function",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "Minimising sum((x - 1)^2) over five parameters from c(0.3, -0.7, 1.4, 0.2, -1.1) without a gradient, nlminb ends within 3e-8 of the optimum (objective 9.4e-16) after 2 iterations but returns convergence 1 with \"false convergence (8)\". (From some other starts it reports X-convergence.) On a well-conditioned quadratic a user is likely to read this as a failure.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "PORT's false-convergence test triggers when the objective is exactly quadratic and the finite-difference gradient noise dominates near the optimum (an interpretation, from outputs only). See experiments/optim131-log.md (section 2).",
+      "suggestion": "If this is PORT's intended behaviour, document it; otherwise treat a point where the objective cannot be decreased and the step is tiny as convergence.",
+      "severity": "low",
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "reproduction": {
+        "code": "x0 <- c(0.3, -0.7, 1.4, 0.2, -1.1)\nr <- nlminb(x0, function(x) sum((x - 1)^2))\nr$par\nr$objective\nr$convergence\nr$message",
+        "observed": "> x0 <- c(0.3, -0.7, 1.4, 0.2, -1.1)\n> r <- nlminb(x0, function(x) sum((x - 1)^2))\n> r$par\n[1] 1 1 1 1 1\n> r$objective\n[1] 9.387363e-16\n> r$convergence\n[1] 1\n> r$message\n[1] \"false convergence (8)\"",
+        "expected": "convergence 0 with an X- or relative-convergence message.",
+        "script": "experiments/repro/R051.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> x0 <- c(0.3, -0.7, 1.4, 0.2, -1.1)\n> r <- nlminb(x0, function(x) sum((x - 1)^2))\n> r$par\n[1] 1 1 1 1 1\n> r$objective\n[1] 9.387363e-16\n> r$convergence\n[1] 1\n> r$message\n[1] \"false convergence (8)\"",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R052",
+    "title": "constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration",
+    "package": "R (stats)",
+    "component": "constrOptim (convergence at the last outer iteration)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0917"
+    ],
+    "summary": "constrOptim returns convergence 7 (\"Barrier algorithm ran out of iterations and did not converge\") whenever the loop reaches outer.iterations, even when the convergence test held at that iteration: the same par is reported with convergence 0 for outer.iterations one larger",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "With the help page's quadratic programming example, outer.iterations = 3 gives convergence 7 and outer.iterations = 4 gives convergence 0, with the same par, value, counts and outer.iterations (3) in both results. Also, a `ci` of the wrong length is recycled with a warning from %*% instead of an error.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The status is set from the loop count rather than from the test (observed from the outputs). See experiments/optim131-log.md (section 3).",
+      "suggestion": "Report convergence 0 when the test holds at the last iteration; check length(ci) == nrow(ui).",
+      "severity": "low",
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "reproduction": {
+        "code": "fQP <- function(b) { -sum(c(0, 5, 0) * b) + 0.5 * sum(b * b) }\ngQP <- function(b) { -c(0, 5, 0) + b }\nAmat <- matrix(c(-4, -3, 0, 2, 1, 0, 0, -2, 1), 3, 3)\nbvec <- c(-8, 2, 0)\na <- constrOptim(c(2, -1, -1), fQP, gQP, ui = t(Amat), ci = bvec, outer.iterations = 3)\nb <- constrOptim(c(2, -1, -1), fQP, gQP, ui = t(Amat), ci = bvec, outer.iterations = 4)\nrbind(a$par, b$par)\nc(a$convergence, b$convergence)\nc(a$outer.iterations, b$outer.iterations)",
+        "observed": "> fQP <- function(b) { -sum(c(0, 5, 0) * b) + 0.5 * sum(b * b) }\n> gQP <- function(b) { -c(0, 5, 0) + b }\n> Amat <- matrix(c(-4, -3, 0, 2, 1, 0, 0, -2, 1), 3, 3)\n> bvec <- c(-8, 2, 0)\n> a <- constrOptim(c(2, -1, -1), fQP, gQP, ui = t(Amat), ci = bvec, outer.iterations = 3)\n> b <- constrOptim(c(2, -1, -1), fQP, gQP, ui = t(Amat), ci = bvec, outer.iterations = 4)\n> rbind(a$par, b$par)\n          [,1]     [,2]     [,3]\n[1,] 0.4761908 1.047619 2.095238\n[2,] 0.4761908 1.047619 2.095238\n> c(a$convergence, b$convergence)\n[1] 7 0\n> c(a$outer.iterations, b$outer.iterations)\n[1] 3 3",
+        "expected": "convergence 0 in both (the test held at the third outer iteration).",
+        "script": "experiments/repro/R052.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> fQP <- function(b) { -sum(c(0, 5, 0) * b) + 0.5 * sum(b * b) }\n> gQP <- function(b) { -c(0, 5, 0) + b }\n> Amat <- matrix(c(-4, -3, 0, 2, 1, 0, 0, -2, 1), 3, 3)\n> bvec <- c(-8, 2, 0)\n> a <- constrOptim(c(2, -1, -1), fQP, gQP, ui = t(Amat), ci = bvec, outer.iterations = 3)\n> b <- constrOptim(c(2, -1, -1), fQP, gQP, ui = t(Amat), ci = bvec, outer.iterations = 4)\n> rbind(a$par, b$par)\n          [,1]     [,2]     [,3]\n[1,] 0.4761908 1.047619 2.095238\n[2,] 0.4761908 1.047619 2.095238\n> c(a$convergence, b$convergence)\n[1] 7 0\n> c(a$outer.iterations, b$outer.iterations)\n[1] 3 3",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R053",
+    "title": "nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest",
+    "package": "R (stats)",
+    "component": "nextn",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0923"
+    ],
+    "summary": "nextn(10.5) returns 10, smaller than n; nextn(-5) returns 1; nextn(91, c(2, 6)) returns 128 although 96 = 6 * 2^4 is a smaller product of the factors",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "The help page says nextn returns \"the smallest integer, greater than or equal to n, which can be obtained as a product of powers of the values contained in factors\". nextn(10.5) = 10 is less than n. For non-coprime factors the help page warns that the result may not be minimal; the example nextn(91, c(2, 6)) = 128 against 96 shows it. A negative n gives 1 without a warning.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The non-integer n seems to be truncated by the conversion to integer before the search; the factor test divides greedily. See experiments/ts132-log.md (section 1).",
+      "suggestion": "Use ceiling(n) (or an error for a non-integer n); an error for n < 0; at least document the non-minimal results more clearly.",
+      "severity": "low",
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "reproduction": {
+        "code": "nextn(10.5)\nnextn(-5)\nnextn(91, c(2, 6))\n6 * 2^4",
+        "observed": "> nextn(10.5)\n[1] 10\n> nextn(-5)\n[1] 1\n> nextn(91, c(2, 6))\n[1] 128\n> 6 * 2^4\n[1] 96",
+        "expected": "nextn(10.5) at least 11 (12 with the default factors); 96 for the third line.",
+        "script": "experiments/repro/R053.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> nextn(10.5)\n[1] 10\n> nextn(-5)\n[1] 1\n> nextn(91, c(2, 6))\n[1] 128\n> 6 * 2^4\n[1] 96",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R054",
+    "title": "convolve(type = \"filter\") drops values when y has length 1 and returns an empty vector when n = m = 1",
+    "package": "R (stats)",
+    "component": "convolve(type = \"filter\")",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0924"
+    ],
+    "summary": "type = \"filter\" should return the middle n - m + 1 values of the open convolution; with m = 1 it drops the first and last value, with n = m = 1 it returns numeric(0), and y longer than x gives numeric(0) silently",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "convolve(type = \"filter\") drops values when y has length 1 and returns an empty vector when n = m = 1",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`convolve(1:4, 2, type = \"f\")` returns (4, 6), not (2, 4, 6, 8). `convolve(2, 3, type = \"f\")` returns numeric(0), not 6. For m >= 2 the result is the middle n - m + 1 values of type \"open\" (convolve(1:6, c(1, 1), type = \"f\") is 3 5 7 9 11).",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The middle part seems to be taken by dropping indices 1:(m-1) and the last m-1, which for m = 1 is r[-c(1, 0)], dropping the first element (and the same at the end). See experiments/ts132-log.md (section 1).",
+      "suggestion": "Return r[m:n] of the open result (all of it when m = 1); an error for m > n.",
+      "severity": "low",
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "reproduction": {
+        "code": "convolve(1:4, 2, type = \"f\")\nconvolve(2, 3, type = \"f\")\nconvolve(1:6, c(1, 1), type = \"f\")\nconvolve(1:3, 1:5, type = \"f\")",
+        "observed": "> convolve(1:4, 2, type = \"f\")\n[1] 4 6\n> convolve(2, 3, type = \"f\")\nnumeric(0)\n> convolve(1:6, c(1, 1), type = \"f\")\n[1]  3  5  7  9 11\n> convolve(1:3, 1:5, type = \"f\")\nnumeric(0)",
+        "expected": "2 4 6 8; 6; 3 5 7 9 11; an error (or a documented empty result) for the last line.",
+        "script": "experiments/repro/R054.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> convolve(1:4, 2, type = \"f\")\n[1] 4 6\n> convolve(2, 3, type = \"f\")\nnumeric(0)\n> convolve(1:6, c(1, 1), type = \"f\")\n[1]  3  5  7  9 11\n> convolve(1:3, 1:5, type = \"f\")\nnumeric(0)",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R055",
+    "title": "StructTS: with missing values loglik multiplies the Gaussian part by n/N",
+    "package": "R (stats)",
+    "component": "StructTS with missing values (loglik)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0929"
+    ],
+    "summary": "With N of the n values observed, StructTS's loglik is -0.5 (n/N) (sum log F + sum v^2/F) - 0.5 N log(2 pi); the Gaussian log-likelihood of the same filter is -0.5 (sum log F + sum v^2/F) - 0.5 N log(2 pi)",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "StructTS: with missing values loglik multiplies the Gaussian part by n/N",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Models",
+      "body": "For Nile with three values set to NA, StructTS(x, \"level\")$loglik is -642.118, while the Gaussian log-likelihood of the fitted model (the prediction errors of the filter, summed over the observed values) is -625.528. Without missing values the two are equal. The fitted variances are not affected (the objective is the same up to a constant), but logLik, AIC and likelihood-ratio comparisons of fits with missing values are.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The value is consistent with an average over the N observed terms scaled up by the length n of the series (found by rebuilding the value with the filter's pieces, experiments/ts132-log.md section 6). See experiments/ts132-log.md (section 6).",
+      "suggestion": "Use the sum over the observed values (no n/N factor), and the same in loglik0.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/ts132-log.md",
+        "experiments/ts132-structts3.json"
+      ],
+      "reproduction": {
+        "code": "x <- Nile\nx[c(20, 21, 50)] <- NA\nfit <- StructTS(x, \"level\")\nfit$loglik\nk <- KalmanLike(as.vector(x), fit$model0, nit = -1L)\nN <- sum(!is.na(x))\n-0.5 * (N * (2 * k$Lik - log(k$s2)) + N * k$s2) - 0.5 * N * log(2 * pi)",
+        "observed": "> x <- Nile\n> x[c(20, 21, 50)] <- NA\n> fit <- StructTS(x, \"level\")\n> fit$loglik\n[1] -642.1179\n> k <- KalmanLike(as.vector(x), fit$model0, nit = -1L)\n> N <- sum(!is.na(x))\n> -0.5 * (N * (2 * k$Lik - log(k$s2)) + N * k$s2) - 0.5 * N * log(2 * pi)\n[1] -625.5285",
+        "expected": "fit$loglik equal to the last line (the Gaussian log-likelihood over the observed values).",
+        "script": "experiments/repro/R055.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> x <- Nile\n> x[c(20, 21, 50)] <- NA\n> fit <- StructTS(x, \"level\")\n> fit$loglik\n[1] -642.1179\n> k <- KalmanLike(as.vector(x), fit$model0, nit = -1L)\n> N <- sum(!is.na(x))\n> -0.5 * (N * (2 * k$Lik - log(k$s2)) + N * k$s2) - 0.5 * N * log(2 * pi)\n[1] -625.5285",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R056",
+    "title": "makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error",
+    "package": "R (stats)",
+    "component": "makeARIMA (non-stationary phi, SSinit)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0931"
+    ],
+    "summary": "makeARIMA(1.1, numeric(0), numeric(0))$Pn is -4.76 (a negative variance), phi = 1 gives Inf, and SSinit = \"foo\" is silently the default",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "makeARIMA is the documented constructor of the state-space form for KalmanLike and friends. For a non-stationary AR part the stationary covariance does not exist; the result has Pn = -4.76 (phi = 1.1) or Inf (phi = 1) and the filter then gives nonsense. An unknown SSinit is not an error (match.arg is not used). Also, KalmanLike's nit >= 1 has no documented meaning.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "From the outputs only. See experiments/ts132-log.md (section 7).",
+      "suggestion": "An error for a non-stationary phi when there is no differencing; match.arg for SSinit; document nit or restrict it to -1 and 0.",
+      "severity": "low",
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "reproduction": {
+        "code": "makeARIMA(1.1, numeric(0), numeric(0))$Pn\nmakeARIMA(1, numeric(0), numeric(0))$Pn\nmakeARIMA(0.5, numeric(0), numeric(0), SSinit = \"foo\")$Pn",
+        "observed": "> makeARIMA(1.1, numeric(0), numeric(0))$Pn\n          [,1]\n[1,] -4.761905\n> makeARIMA(1, numeric(0), numeric(0))$Pn\n     [,1]\n[1,]  Inf\n> makeARIMA(0.5, numeric(0), numeric(0), SSinit = \"foo\")$Pn\n         [,1]\n[1,] 1.333333",
+        "expected": "Errors for the first two and the third (or a warning).",
+        "script": "experiments/repro/R056.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> makeARIMA(1.1, numeric(0), numeric(0))$Pn\n          [,1]\n[1,] -4.761905\n> makeARIMA(1, numeric(0), numeric(0))$Pn\n     [,1]\n[1,]  Inf\n> makeARIMA(0.5, numeric(0), numeric(0), SSinit = \"foo\")$Pn\n         [,1]\n[1,] 1.333333",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R057",
+    "title": "ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values",
+    "package": "R (stats)",
+    "component": "ARMAacf (lag.max = 0, pacf; stationarity)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0933"
+    ],
+    "summary": "ARMAacf with lag.max = 0 and pacf = TRUE ends R with \"caught segfault ... memory not mapped\"; with pacf = FALSE it returns two values (named \"0\" and NA); a non-stationary AR part gives the formal solution (values above 1) without a warning",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "`ARMAacf(0.8, lag.max = 0, pacf = TRUE)` crashes the R session (not included in the reproduction below for that reason; observed on R 4.6.2 x86_64). `ARMAacf(c(0.6, 0.3, -0.2), lag.max = 0)` returns c(1, 0.6923) with names \"0\" and NA, where c(`0` = 1) is expected. `ARMAacf(1.1, lag.max = 3)` returns 1, 1.1, 1.21, 1.331: autocorrelations above 1 for a model that has none.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "From the outputs only. See experiments/ts132-log.md (section 10).",
+      "suggestion": "lag.max = 0: return the value at lag 0 (and an empty pacf); check that the AR part is stationary (or warn).",
+      "severity": "high",
+      "evidence": [
+        "experiments/ts132-log.md",
+        "experiments/ts132-arma3.R"
+      ],
+      "reproduction": {
+        "code": "ARMAacf(c(0.6, 0.3, -0.2), lag.max = 0)\nARMAacf(0.8, lag.max = 1, pacf = TRUE)\nARMAacf(1.1, lag.max = 3)",
+        "observed": "> ARMAacf(c(0.6, 0.3, -0.2), lag.max = 0)\n        0      <NA> \n1.0000000 0.6923077 \n> ARMAacf(0.8, lag.max = 1, pacf = TRUE)\n[1] 0.8\n> ARMAacf(1.1, lag.max = 3)\n    0     1     2     3 \n1.000 1.100 1.210 1.331 ",
+        "expected": "c(`0` = 1) for the first line; an error or warning for the third. (And no crash for ARMAacf(0.8, lag.max = 0, pacf = TRUE), which should give numeric(0).)",
+        "script": "experiments/repro/R057.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> ARMAacf(c(0.6, 0.3, -0.2), lag.max = 0)\n        0      <NA> \n1.0000000 0.6923077 \n> ARMAacf(0.8, lag.max = 1, pacf = TRUE)\n[1] 0.8\n> ARMAacf(1.1, lag.max = 3)\n    0     1     2     3 \n1.000 1.100 1.210 1.331 ",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R058",
+    "title": "acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients",
+    "package": "R (stats)",
+    "component": "acf2AR (a sequence that is not positive definite)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0933"
+    ],
+    "summary": "acf2AR(c(1, 0.9, 0.1)) returns AR(2) coefficients (4.26, -3.74) from a sequence whose Durbin-Levinson partial autocorrelation exceeds 1 in modulus; acf2AR(c(1, 1.2)) returns 1.2",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "A sequence is an autocorrelation function only if the Toeplitz matrix is positive definite, i.e. every partial autocorrelation is below 1 in modulus. acf2AR does not check, and returns coefficients of a non-stationary 'fit'.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "From the outputs only. See experiments/ts132-log.md (section 10).",
+      "suggestion": "An error (or a warning) when a partial autocorrelation reaches 1 in modulus.",
+      "severity": "low",
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "reproduction": {
+        "code": "acf2AR(c(1, 0.9, 0.1))\nacf2AR(c(1, 1.2))",
+        "observed": "> acf2AR(c(1, 0.9, 0.1))\n             1         2\nar(1) 0.900000  0.000000\nar(2) 4.263158 -3.736842\n> acf2AR(c(1, 1.2))\n        1\nar(1) 1.2",
+        "expected": "Errors (the sequences are not autocorrelations).",
+        "script": "experiments/repro/R058.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> acf2AR(c(1, 0.9, 0.1))\n             1         2\nar(1) 0.900000  0.000000\nar(2) 4.263158 -3.736842\n> acf2AR(c(1, 1.2))\n        1\nar(1) 1.2",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R059",
+    "title": "splineDesign silently treats a negative derivs as 0",
+    "package": "R (splines)",
+    "component": "splineDesign with a negative derivs",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0936"
+    ],
+    "summary": "splineDesign(knots, x, derivs = -1) returns the values (derivs = 0) without an error, while derivs >= ord is an error",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "splineDesign silently treats a negative derivs as 0",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Add-ons",
+      "body": "`splineDesign(1:10, 4:7, derivs = -1)` equals `splineDesign(1:10, 4:7)`. derivs = 4 with ord = 4 is an error (\"derivs = 4 >= ord = 4, but should be in {0,..,ord-1}\"), so the lower end of the range is not checked.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "From the outputs only. See experiments/rest133-log.md (section 3.2).",
+      "suggestion": "The same error for derivs < 0.",
+      "severity": "low",
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "reproduction": {
+        "code": "library(splines)\nall.equal(splineDesign(1:10, 4:7, derivs = -1), splineDesign(1:10, 4:7))\ntryCatch(splineDesign(1:10, 4:7, derivs = 4), error = conditionMessage)",
+        "observed": "> library(splines)\n> all.equal(splineDesign(1:10, 4:7, derivs = -1), splineDesign(1:10, 4:7))\n[1] TRUE\n> tryCatch(splineDesign(1:10, 4:7, derivs = 4), error = conditionMessage)\n[1] \"derivs = 4 >= ord = 4, but should be in {0,..,ord-1}\"",
+        "expected": "An error for derivs = -1, like the one for derivs = 4.",
+        "script": "experiments/repro/R059.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> library(splines)\n> all.equal(splineDesign(1:10, 4:7, derivs = -1), splineDesign(1:10, 4:7))\n[1] TRUE\n> tryCatch(splineDesign(1:10, 4:7, derivs = 4), error = conditionMessage)\n[1] \"derivs = 4 >= ord = 4, but should be in {0,..,ord-1}\"",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R060",
+    "title": "interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails",
+    "package": "R (splines)",
+    "component": "interpSpline (scale of x, period, ord)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0937"
+    ],
+    "summary": "interpSpline(x * 1e8, y) fails with \"system is computationally singular\" (1e3 and 1e5 work); the documented argument period is accepted and ignored; ord = 3 or 5 fails with \"object 'derivs' not found\"",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Add-ons",
+      "body": "The natural cubic interpolating spline does not depend on the unit of x, but `interpSpline(c(1, 2, 4, 5, 7, 8, 10) * 1e8, y)` stops with \"system is computationally singular\" (likewise 1e-8). `interpSpline(x, y, period = 6)` returns the natural spline (class npolySpline), ignoring period; periodicSpline is the periodic one. `interpSpline(x, y, ord = 3L)` fails with \"object 'derivs' not found\".",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The singular system seems to come from a tolerance on an unscaled design matrix (observed only from the outputs). See experiments/rest133-log.md (section 3.3).",
+      "suggestion": "Scale x (e.g. to [0, 1]) before solving; document or remove period and ord.",
+      "severity": "low",
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "reproduction": {
+        "code": "library(splines)\nxi <- c(1, 2, 4, 5, 7, 8, 10)\nyi <- c(1, 3, 2, 6, 5, 8, 9)\npredict(interpSpline(xi, yi), 3)$y\ntryCatch(predict(interpSpline(xi * 1e8, yi), 3e8)$y, error = conditionMessage)\nclass(interpSpline(xi, yi, period = 12))\ntryCatch(interpSpline(xi, yi, ord = 3L), error = conditionMessage)",
+        "observed": "> library(splines)\n> xi <- c(1, 2, 4, 5, 7, 8, 10)\n> yi <- c(1, 3, 2, 6, 5, 8, 9)\n> predict(interpSpline(xi, yi), 3)$y\n[1] 1.874739\n> tryCatch(predict(interpSpline(xi * 1e8, yi), 3e8)$y, error = conditionMessage)\n[1] \"system is computationally singular: reciprocal condition number = 3.25813e-17\"\n> class(interpSpline(xi, yi, period = 12))\n[1] \"npolySpline\" \"polySpline\"  \"spline\"     \n> tryCatch(interpSpline(xi, yi, ord = 3L), error = conditionMessage)\n[1] \"object 'derivs' not found\"",
+        "expected": "The same value (1.8747) for the scaled x; an error or a periodic spline for period; ord either working or not documented.",
+        "script": "experiments/repro/R060.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> library(splines)\n> xi <- c(1, 2, 4, 5, 7, 8, 10)\n> yi <- c(1, 3, 2, 6, 5, 8, 9)\n> predict(interpSpline(xi, yi), 3)$y\n[1] 1.874739\n> tryCatch(predict(interpSpline(xi * 1e8, yi), 3e8)$y, error = conditionMessage)\n[1] \"system is computationally singular: reciprocal condition number = 3.25813e-17\"\n> class(interpSpline(xi, yi, period = 12))\n[1] \"npolySpline\" \"polySpline\"  \"spline\"     \n> tryCatch(interpSpline(xi, yi, ord = 3L), error = conditionMessage)\n[1] \"object 'derivs' not found\"",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R061",
+    "title": "backSpline of a decreasing interpolation spline returns a meaningless inverse",
+    "package": "R (splines)",
+    "component": "backSpline of a decreasing spline",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0938"
+    ],
+    "summary": "For a strictly decreasing spline, backSpline returns a polySpline whose first coefficient row is (8, NA, NA, NA) and whose predictions are wrong (NA at y = 2, 76.26 at y = 4)",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "backSpline of a decreasing interpolation spline returns a meaningless inverse",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Add-ons",
+      "body": "`backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))` is accepted (the spline is strictly monotone), but its coefficient matrix starts with the row (8, NA, NA, NA) and its pieces do not interpolate the data: predict() gives NA at y = 2, 76.26 at y = 4 and 1.65 at y = 7, where the inverse is between 3 and 5, between 2 and 3, and between 1 and 2. For the increasing spline of the same x the inverse is fine.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The construction seems to assume increasing fitted values at the knots (observed from the outputs only). See experiments/rest133-log.md (sections 3.5 and 3.7).",
+      "suggestion": "Sort by the fitted values and mirror (or use y -> -y) for decreasing splines, or stop with an error.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "reproduction": {
+        "code": "library(splines)\nb <- backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))\nb$knots\nb$coefficients\npredict(b, c(2, 4, 7))$y",
+        "observed": "> library(splines)\n> b <- backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))\n> b$knots\n[1] 1.0 2.5 3.0 6.0 9.0\n> b$coefficients\n     [,1]       [,2]         [,3]        [,4]\n[1,]    8         NA           NA          NA\n[2,]    5  3.5966387  3.731092437  0.00000000\n[3,]    3 -0.4798206 29.273994800 44.46727211\n[4,]    2 -0.3065903 -0.031000381 -0.01330491\n[5,]    1 -0.3600764 -0.008914358  0.00000000\n> predict(b, c(2, 4, 7))$y\n[1]        NA 76.261446  1.649104",
+        "expected": "Predictions between the data: at y = 4 about 2.6 (between x = 2 at y = 6 and x = 3 at y = 3), at y = 2 between 5 and 8, at y = 7 between 1 and 2.",
+        "script": "experiments/repro/R061.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> library(splines)\n> b <- backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))\n> b$knots\n[1] 1.0 2.5 3.0 6.0 9.0\n> b$coefficients\n     [,1]       [,2]         [,3]        [,4]\n[1,]    8         NA           NA          NA\n[2,]    5  3.5966387  3.731092437  0.00000000\n[3,]    3 -0.4798206 29.273994800 44.46727211\n[4,]    2 -0.3065903 -0.031000381 -0.01330491\n[5,]    1 -0.3600764 -0.008914358  0.00000000\n> predict(b, c(2, 4, 7))$y\n[1]        NA 76.261446  1.649104",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
+  },
+  {
+    "id": "R062",
+    "title": "free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts)",
+    "package": "R (stats)",
+    "component": "free1way (permutation statistic and options(contrasts))",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-01",
+      "drafted": "2026-12-01",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D0943"
+    ],
+    "summary": "With options(contrasts = c(\"contr.helmert\", \"contr.poly\")), summary(free1way(v ~ g), test = \"Permutation\") gives Perm Z 0.7522, half of the 1.5045 under the default contrasts, while the coefficient, logLik and the Wald, LRT and Rao statistics are unchanged",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "bugReport": {
+      "title": "free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts)",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "A test statistic of the group effect should not depend on how the groups are coded. On a two-sample data set (8 and 7 observations) the permutation z is 1.5045 under contr.treatment (equal to the Wilcoxon-Mann-Whitney z without correction, as the help page says) and 0.7522 under contr.helmert; the p-value changes accordingly (0.1325 against 0.452). The estimate and the other three tests do not change.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "The permutation statistic seems to be computed from the model matrix of the groups, whose Helmert column is (-1, 1) instead of (0, 1), without rescaling (observed from the outputs only). See experiments/rest133-log.md (section 6.8); demo/examples.json (aov-helpers-free1way-133).",
+      "suggestion": "Build the permutation statistic from group indicators, independently of options(contrasts).",
+      "severity": "medium",
+      "evidence": [
+        "experiments/rest133-log.md",
+        "demo/examples.json"
+      ],
+      "reproduction": {
+        "code": "v <- c(1.1, 2.3, 2.9, 3.4, 4.8, 5.2, 6.7, 7.1, 2.2, 3.8, 5.9, 6.4, 8.0, 8.8, 9.5)\ng <- factor(rep(c(\"a\", \"b\"), c(8, 7)))\nd <- data.frame(v, g)\nsummary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic\nop <- options(contrasts = c(\"contr.helmert\", \"contr.poly\"))\nsummary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic\ncoef(free1way(v ~ g, data = d))\noptions(op)",
+        "observed": "> v <- c(1.1, 2.3, 2.9, 3.4, 4.8, 5.2, 6.7, 7.1, 2.2, 3.8, 5.9, 6.4, 8.0, 8.8, 9.5)\n> g <- factor(rep(c(\"a\", \"b\"), c(8, 7)))\n> d <- data.frame(v, g)\n> summary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic\n  Perm Z \n1.504458 \n> op <- options(contrasts = c(\"contr.helmert\", \"contr.poly\"))\n> summary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic\n   Perm Z \n0.7522288 \n> coef(free1way(v ~ g, data = d))\n      gb \n1.539342 \n> options(op)",
+        "expected": "The same Perm Z (1.5045) under both settings.",
+        "script": "experiments/repro/R062.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> v <- c(1.1, 2.3, 2.9, 3.4, 4.8, 5.2, 6.7, 7.1, 2.2, 3.8, 5.9, 6.4, 8.0, 8.8, 9.5)\n> g <- factor(rep(c(\"a\", \"b\"), c(8, 7)))\n> d <- data.frame(v, g)\n> summary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic\n  Perm Z \n1.504458 \n> op <- options(contrasts = c(\"contr.helmert\", \"contr.poly\"))\n> summary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic\n   Perm Z \n0.7522288 \n> coef(free1way(v ~ g, data = d))\n      gb \n1.539342 \n> options(op)",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "versions": {}
+    }
   }
 ]

@@ -28,8 +28,8 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.32.0 (2026-12-01)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
-計画の 7 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析の続き、1.27.0 のメタ分析の続き、1.28.0 の検定の残り) と、2026-12-01 の計画の 5 つの版の最初の 4 つ (R 本体の統計の小さくてよく使うもの、1.29.0。平滑化、1.30.0。最適化と尤度、1.31.0。時系列、1.32.0) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
+1.33.0 (2026-12-02)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
+計画の 7 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析の続き、1.27.0 のメタ分析の続き、1.28.0 の検定の残り) と、2026-12-01 の計画の 5 つの版 (R 本体の統計の小さくてよく使うもの、1.29.0。平滑化、1.30.0。最適化と尤度、1.31.0。時系列、1.32.0。残り、1.33.0) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
 rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)、R との既知の違いは
 [docs/ja/differences-from-r.md](docs/ja/differences-from-r.md) にあります。
 
@@ -81,9 +81,9 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 4. **1.32.0: 時系列** (済み)。 `fft`・`mvfft`・`convolve`・`spec.pgram`・`spec.taper`・`spectrum`・`cpgram`・`kernel`・`kernapply`、
    状態空間モデル (`StructTS`・`KalmanLike`・`KalmanRun`・`KalmanSmooth`・`KalmanForecast`・`tsSmooth`)、`arima.sim`・
    `ARMAacf`・`ARMAtoMA`・`acf2AR`。
-5. **1.33.0: 残り。** 分散分析の補助 (`model.tables`・`se.contrast`・`proj`・`replications`・`alias`・`dummy.coef`)、
+5. **1.33.0: 残り** (済み)。 分散分析の補助 (`model.tables`・`se.contrast`・`proj`・`replications`・`alias`・`dummy.coef`)、
    splines の単独の関数 (`bs`・`ns`・`splineDesign`・`interpSpline`・`periodicSpline`・`backSpline`)、`ppr`・`medpolish`・
-   `line`、R 4.6 の `free1way.test`。
+   `line`、R 4.6 の `free1way.test` (`rfree1way`・`power.free1way.test` も)。
 
 各版の範囲 (関数、オプション、Choices) は、始める前にユーザーと決めます。
 

@@ -7042,6 +7042,140 @@
         "en": [],
         "ja": []
       }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)",
+        "ja": "## スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0935",
+      "before": {
+        "en": [
+          "",
+          "`/smoothing`: the splines package (`bs`, `ns`, `splineDesign`, `interpSpline`, `periodicSpline`, `backSpline`, ...);",
+          "`/regression`: `proj`, `modelTables`, `seContrast`, `replications`, `alias`, `dummyCoef`, `line`; `/tests`: `free1way` with",
+          "`free1waySummary` and `free1wayConfint`; `/descriptive`: `medpolish`. The behaviour, checked against R 4.6.2, is in",
+          "[oracle/rest133-behaviour.md](../oracle/rest133-behaviour.md) and [experiments/rest133-log.md](../experiments/rest133-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/smoothing`: splines パッケージ (`bs`・`ns`・`splineDesign`・`interpSpline`・`periodicSpline`・`backSpline` など)。",
+          "`/regression`: `proj`・`modelTables`・`seContrast`・`replications`・`alias`・`dummyCoef`・`line`。`/tests`: `free1way` と `free1waySummary`・",
+          "`free1wayConfint`。`/descriptive`: `medpolish`。R 4.6.2 と照合した振る舞いは [oracle/rest133-behaviour.md](../../oracle/rest133-behaviour.md) と",
+          "[experiments/rest133-log.md](../../experiments/rest133-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0936",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0937",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0938",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0939",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0940",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0941",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0942",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0943",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0946",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0947",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0948",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0944",
+      "before": {
+        "en": [],
+        "ja": []
+      }
     }
   ],
   "after": {

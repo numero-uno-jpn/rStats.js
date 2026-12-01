@@ -1,4 +1,24 @@
 {
+  "AliasResult#summary": {
+    "hash": "b1a13b0874e7",
+    "en": "Result of {@link alias}.",
+    "ja": "{@link alias} の結果です。"
+  },
+  "AliasResult.complete#summary": {
+    "hash": "c71a470dad03",
+    "en": "Each aliased coefficient (rows) as a combination of the estimable ones (columns); absent without aliasing.",
+    "ja": "別名関係にある各係数 (行) を、推定可能な係数 (列) の組み合わせで表したものです。別名関係がなければ存在しません。"
+  },
+  "AliasResult.model#summary": {
+    "hash": "b0def051d655",
+    "en": "The formula.",
+    "ja": "式です。"
+  },
+  "AliasResult.partial#summary": {
+    "hash": "273bc1972e6c",
+    "en": "The correlations of the estimates above the diagonal (with `partial`); absent when all are 0.",
+    "ja": "推定値の相関です (対角の上側、`partial` を指定したとき)。すべて 0 のときは存在しません。"
+  },
   "Anova#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -368,6 +388,36 @@
     "hash": "d9dafc5f270d",
     "en": "A contrast of a factor: R's `contr.treatment`, `contr.sum` or `contr.helmert`.",
     "ja": "因子の対比方法です: R の `contr.treatment`、`contr.sum`、または `contr.helmert`。"
+  },
+  "DummyCoefOptions#summary": {
+    "hash": "8b2409f81563",
+    "en": "Options for {@link dummyCoef}.",
+    "ja": "{@link dummyCoef} のオプションです。"
+  },
+  "DummyCoefOptions.contrasts#summary": {
+    "hash": "ed17b232a8ac",
+    "en": "The contrasts the fit used (as for {@link lm}).",
+    "ja": "当てはめで使った対比です ({@link lm} と同じ)。"
+  },
+  "DummyCoefOptions.useNa#summary": {
+    "hash": "2d8c7fe757bc",
+    "en": "Aliased coefficients as NaN instead of 0. Default `false`.",
+    "ja": "別名関係にある係数を 0 ではなく NaN にします。既定は `false` です。"
+  },
+  "FactorTable#summary": {
+    "hash": "9a5e4401da73",
+    "en": "A table of {@link modelTables} or {@link replications}: the factors with their levels, and one value per cell (the\nfirst factor varying fastest; NaN for an empty cell).",
+    "ja": "{@link modelTables} または {@link replications} の表です: 因子とその水準、およびセルごとの値 (最初の因子が最も速く動きます。空のセルは NaN) です。"
+  },
+  "FactorTable.factors#summary": {
+    "hash": "486be7f76c1a",
+    "en": "The factors of the term and their levels.",
+    "ja": "項の因子とその水準です。"
+  },
+  "FactorTable.values#summary": {
+    "hash": "62a10eee0307",
+    "en": "One value per cell.",
+    "ja": "セルごとの値です。"
   },
   "InfluenceMeasures#summary": {
     "hash": "d31e2e833830",
@@ -809,6 +859,81 @@
     "en": "The model matrix (array of rows).",
     "ja": "モデル行列です (行の配列)。"
   },
+  "ModelTablesOptions#summary": {
+    "hash": "706a093702de",
+    "en": "Options for {@link modelTables}.",
+    "ja": "{@link modelTables} のオプションです。"
+  },
+  "ModelTablesOptions.cterms#summary": {
+    "hash": "6829ef4bf65a",
+    "en": "The terms to tabulate. Default: all factor terms.",
+    "ja": "表にする項です。既定は、すべての因子の項です。"
+  },
+  "ModelTablesOptions.se#summary": {
+    "hash": "b62a4dbd0525",
+    "en": "Also the standard errors (balanced designs). Default `false`.",
+    "ja": "標準誤差も返します (釣り合い型の計画)。既定は `false` です。"
+  },
+  "ModelTablesOptions.type#summary": {
+    "hash": "e862ac833fec",
+    "en": "\"effects\" (default) or \"means\".",
+    "ja": "\"effects\" (既定) または \"means\" です。"
+  },
+  "ModelTablesResult#summary": {
+    "hash": "b87fd335fd13",
+    "en": "Result of {@link modelTables}.",
+    "ja": "{@link modelTables} の結果です。"
+  },
+  "ModelTablesResult.grandMean#summary": {
+    "hash": "6206e0134f43",
+    "en": "The grand mean (type \"means\").",
+    "ja": "総平均です (type が \"means\" のとき)。"
+  },
+  "ModelTablesResult.n#summary": {
+    "hash": "cb16beeb4c41",
+    "en": "The replications of each term: a number when balanced, else the counts per cell.",
+    "ja": "各項の繰り返し数です: 釣り合い型なら数値、そうでなければセルごとの度数です。"
+  },
+  "ModelTablesResult.se#summary": {
+    "hash": "1be3bd3ba4bb",
+    "en": "The standard errors of each term (effects, or differences of means), for balanced designs with `se`.",
+    "ja": "各項の標準誤差です (効果、または平均の差)。`se` を指定した釣り合い型の計画のときです。"
+  },
+  "ModelTablesResult.tables#summary": {
+    "hash": "8d123d4e3e89",
+    "en": "The table of each term.",
+    "ja": "各項の表です。"
+  },
+  "ModelTablesResult.type#summary": {
+    "hash": "7e8407c1d142",
+    "en": "\"effects\" or \"means\".",
+    "ja": "\"effects\" または \"means\" です。"
+  },
+  "ModelTablesResult.warnings#summary": {
+    "hash": "afe16826248f",
+    "en": "R's warnings and messages.",
+    "ja": "R の警告とメッセージです。"
+  },
+  "NamedMatrix#summary": {
+    "hash": "8f36175fcc25",
+    "en": "A matrix with row and column names.",
+    "ja": "行名と列名を持つ行列です。"
+  },
+  "NamedMatrix.colNames#summary": {
+    "hash": "9462e94d6d75",
+    "en": "The column names.",
+    "ja": "列名です。"
+  },
+  "NamedMatrix.rowNames#summary": {
+    "hash": "ed7b25189191",
+    "en": "The row names.",
+    "ja": "行名です。"
+  },
+  "NamedMatrix.values#summary": {
+    "hash": "53042d7820a4",
+    "en": "The values, one array per row.",
+    "ja": "値です。行ごとに 1 つの配列です。"
+  },
   "PredictOptions#summary": {
     "hash": "63d4e841245e",
     "en": "Options for {@link predict}.",
@@ -824,10 +949,90 @@
     "en": "Confidence level of the interval. Default `0.95`.",
     "ja": "区間の信頼水準です。既定は `0.95`。"
   },
+  "ProjOptions#summary": {
+    "hash": "59ddddd17510",
+    "en": "Options for {@link proj}.",
+    "ja": "{@link proj} のオプションです。"
+  },
+  "ProjOptions.onedf#summary": {
+    "hash": "632874846bf8",
+    "en": "One column per coefficient instead of per term. Default `false`.",
+    "ja": "項ごとではなく、係数ごとに 1 列にします。既定は `false` です。"
+  },
+  "ProjOptions.unweightedScale#summary": {
+    "hash": "fda905855c4c",
+    "en": "For a weighted fit: the columns on the scale of y (divided by sqrt(w)) instead of sqrt(w) y. Default `false`.",
+    "ja": "重み付きの当てはめのとき: 列を sqrt(w) y ではなく y の尺度 (sqrt(w) で割ったもの) にします。既定は `false` です。"
+  },
+  "ProjResult#summary": {
+    "hash": "a739027fd926",
+    "en": "Result of {@link proj}.",
+    "ja": "{@link proj} の結果です。"
+  },
+  "ProjResult.colNames#summary": {
+    "hash": "807dc850b9b3",
+    "en": "The column names: \"(Intercept)\", the terms (or coefficients), \"Residuals\".",
+    "ja": "列名です: \"(Intercept)\"、項 (または係数)、\"Residuals\" です。"
+  },
+  "ProjResult.df#summary": {
+    "hash": "89fa005187b0",
+    "en": "The degrees of freedom of each column.",
+    "ja": "各列の自由度です。"
+  },
+  "ProjResult.values#summary": {
+    "hash": "8e6dce5b020e",
+    "en": "The projections: one row per observation used, one column per name.",
+    "ja": "射影です: 使われた観測値ごとに 1 行、名前ごとに 1 列です。"
+  },
+  "ProjStrataResult#summary": {
+    "hash": "ca9d2f9c1ec0",
+    "en": "Result of {@link proj} for a fit with Error() strata.",
+    "ja": "Error() の層のある当てはめの {@link proj} の結果です。"
+  },
+  "ProjStrataResult.strata#summary": {
+    "hash": "42de2be4bcf6",
+    "en": "One table per stratum, in order.",
+    "ja": "層ごとに 1 つの表です (順に)。"
+  },
+  "ReplicationsResult#summary": {
+    "hash": "7075be7a4a03",
+    "en": "Result of {@link replications}.",
+    "ja": "{@link replications} の結果です。"
+  },
+  "ReplicationsResult.balanced#summary": {
+    "hash": "c66cebdd10cd",
+    "en": "Whether every cell of every term has the same count.",
+    "ja": "すべての項のすべてのセルの度数が等しいかどうかです。"
+  },
+  "ReplicationsResult.replications#summary": {
+    "hash": "953ae608d39c",
+    "en": "The replication of each term when balanced.",
+    "ja": "釣り合い型のときの、各項の繰り返し数です。"
+  },
+  "ReplicationsResult.tables#summary": {
+    "hash": "b68a66920a9a",
+    "en": "The counts per cell of each term.",
+    "ja": "各項のセルごとの度数です。"
+  },
+  "ReplicationsResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
   "RobustFit#summary": {
     "hash": "41f77e4ecfcc",
     "en": "A fit that {@link vcovHC}, {@link vcovCL}, {@link coeftest} and {@link coefci} take: the result of {@link lm} (from a\nmatrix or a formula) or of {@link glm}.",
     "ja": "{@link vcovHC}、{@link vcovCL}、{@link coeftest}、{@link coefci} が受け取る当てはめです。{@link lm} の結果 (行列\nから、または式から) か、{@link glm} の結果です。"
+  },
+  "SeContrastOptions#summary": {
+    "hash": "9c32655439c2",
+    "en": "Options for {@link seContrast}.",
+    "ja": "{@link seContrast} のオプションです。"
+  },
+  "SeContrastOptions.coef#summary": {
+    "hash": "e392f48207c5",
+    "en": "With a list of groups: the coefficients of the groups (summing to 0). Default `[-1, 1, 0, ...]`.",
+    "ja": "群のリストを与えたとき: 群の係数です (合計が 0)。既定は `[-1, 1, 0, ...]` です。"
   },
   "VcovArgument#summary": {
     "hash": "71d1505749f1",
@@ -918,6 +1123,16 @@
     "hash": "3db2080f70ed",
     "en": "R's warnings.",
     "ja": "R の警告です。"
+  },
+  "alias#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "alias#summary": {
+    "hash": "7faaae4cfdde",
+    "en": "The aliasing of a linear model: the coefficients that are exact linear combinations of others (Complete) and,\noptionally, the correlations of the estimates (Partial). Equivalent to R's `alias()`. R prints Complete as\nfractions; these are the numbers.",
+    "ja": "線形モデルの別名関係です: 他の係数の厳密な線形結合になっている係数 (Complete)、および任意で推定値の相関 (Partial) を返します。R の `alias()` と同等です。R は Complete を分数で表示しますが、ここでは数値で返します。"
   },
   "anova#@example": {
     "hash": "f2167be5edf2",
@@ -1088,6 +1303,16 @@
     "hash": "5ebeae73b6c5",
     "en": "Upper limits, one per coefficient (R's second column, `97.5 %` by default).",
     "ja": "信頼区間の上限です。係数ごとに 1 つです (R の 2 列目。既定は `97.5 %`)。"
+  },
+  "dummyCoef#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "dummyCoef#summary": {
+    "hash": "1177c4e7a0e9",
+    "en": "The coefficients of a linear model expanded to all levels of each term (aliased ones 0): for a factor term the value\nof each cell (the first factor varying fastest, names joined by \":\"), for a covariate its coefficient (per level of\nthe factors it interacts with), for a term of several numeric columns (poly, ns) all its coefficients. Equivalent to\nR's `dummy.coef()`. `data` is the data of the fit.",
+    "ja": "線形モデルの係数を、各項のすべての水準に展開したものです (別名関係にある係数は 0)。因子の項では各セルの値 (最初の因子が最も速く動き、名前は \":\" でつなぎます)、共変量では係数 (交互作用する因子の水準ごと)、複数の数値列からなる項 (poly、ns) ではそのすべての係数です。R の `dummy.coef()` と同等です。`data` は当てはめに使ったデータです。"
   },
   "lm(0)#@example": {
     "hash": "f2167be5edf2",
@@ -1269,6 +1494,21 @@
     "en": "The model matrix of a formula on a data frame, with the attributes of R's `terms()`. Equivalent to R's\n`model.matrix(formula, data)`. With `contrasts.arg`, together with `attr(terms(formula), ...)`.\n\nRows with a missing value (`null`, or `NaN` in a numeric column) in any variable of the formula are dropped first.\nStrings are factors of the values in the rows kept (sorted by code point), unless `levels` gives the levels, which\nare then all kept even without a row (their columns are 0); booleans are factors with always the two levels FALSE\nand TRUE; numbers are numeric. The response may be of any type: it only drops its rows with a missing value.",
     "ja": "データフレームに対する式のモデル行列です。R の `terms()` の属性つきです。R の\n`model.matrix(formula, data)` と同等です。`contrasts.arg` を付けた場合も同等で、属性は `attr(terms(formula), ...)` に相当します。\n\n式のどの変数でも、欠測値 (`null`、または数値の列の `NaN`) がある行は、最初に除きます。\n文字列は残った行の値の因子です (コードポイント順に並べます)。ただし `levels` で水準を与えた場合は、\n行がなくても、その水準はすべて残ります (列は 0 になります)。真偽値は、\n常に FALSE と TRUE の 2 水準の因子です。数値は数値のままです。応答変数はどの型でもかまいません。欠測値のある行を除くだけです。"
   },
+  "modelTables#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "modelTables#@throws": {
+    "hash": "872b83b6fc56",
+    "en": "RangeError for a weighted fit, unknown `cterms`, or data that do not give the fit's rows.",
+    "ja": "重み付きの当てはめ、未知の `cterms`、または当てはめの行に対応しないデータのときは RangeError です。"
+  },
+  "modelTables#summary": {
+    "hash": "7ddf19a3d70f",
+    "en": "Tables of effects or means of the factor terms of an aov fit. Equivalent to R's `model.tables()`. `data` is the data\nof the fit. Unbalanced designs get no standard errors (R's message \"Design is unbalanced - use se.contrast() for\nse's\"); covariates are ignored with R's warning. For a fit with Error() strata each term's effects come from the\nstratum where it lives, with that stratum's standard errors (a term in two strata: R's error \"design is unbalanced so\ncannot proceed\"; means get no standard errors, with R's warning).",
+    "ja": "aov の当てはめについて、因子の項の効果または平均の表です。R の `model.tables()` と同等です。`data` は当てはめに使ったデータです。釣り合い型でない計画では標準誤差を返しません (R のメッセージ \"Design is unbalanced - use se.contrast() for se's\")。共変量は R の警告を出して無視します。Error() の層のある当てはめでは、各項の効果はその項がある層から求め、標準誤差もその層のものです (2 つの層にまたがる項は R のエラー \"design is unbalanced so cannot proceed\"。平均には標準誤差を付けず、R の警告を出します)。"
+  },
   "predict#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1313,6 +1553,46 @@
     "hash": "91c0f33972df",
     "en": "R's warning for those rows; present only when there are some.",
     "ja": "それらの行に対する R の警告です。該当する行があるときだけ存在します。"
+  },
+  "proj(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "proj(0)#summary": {
+    "hash": "abc8c1ba161d",
+    "en": "The projections of the response onto the terms of a linear model or aov fit (sequentially, as the ANOVA table):\nthe columns add up to the response and their sums of squares are the sequential sums of squares. Equivalent to R's\n`proj()`. Observations of weight 0 get rows of zeros (R fails there).",
+    "ja": "線形モデルまたは aov の当てはめについて、応答を各項へ射影したものです (分散分析表と同じく逐次)。列を足し合わせると応答になり、列の平方和は逐次平方和になります。R の `proj()` と同等です。重みが 0 の観測値は 0 の行になります (R ではここで失敗します)。"
+  },
+  "proj(1)#summary": {
+    "hash": "59eb045c5faa",
+    "en": "The projections of the response onto the terms of each error stratum of an aov fit with an Error() term: one table\nper stratum (\"(Intercept)\", the strata of the Error() terms, \"Within\"), the columns of all strata adding up to the\nresponse, as R's proj of an aovlist.",
+    "ja": "Error() 項のある aov の当てはめについて、応答を誤差の各層の項へ射影したものです。層ごとに 1 つの表を返し (\"(Intercept)\"、Error() の項の層、\"Within\")、すべての層の列を足し合わせると応答になります。R の aovlist に対する proj と同じです。"
+  },
+  "replications#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "replications#summary": {
+    "hash": "6baf63e9e382",
+    "en": "The number of replications of each factor term of a formula in the data (rows with a missing value dropped).\nEquivalent to R's `replications()`.",
+    "ja": "データの中で、式の各因子の項の繰り返し数です (欠測値を含む行は除外します)。R の `replications()` と同等です。"
+  },
+  "seContrast#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "seContrast#@throws": {
+    "hash": "38f93883891f",
+    "en": "RangeError for coefficients or columns that do not sum to 0, or groups of the wrong length.",
+    "ja": "合計が 0 にならない係数や列、または長さの違う群のときは RangeError です。"
+  },
+  "seContrast#summary": {
+    "hash": "49b9863a982f",
+    "en": "The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of\nrows (boolean arrays over the rows of `data`, each group's coefficient spread evenly over its rows), or as columns of\nweights on the rows (one standard error per column). Equivalent to R's `se.contrast()`. For a fit with Error() strata,\nsigma_s |w|^2 / |P_s w| with the part of w in the treatment space and the last stratum s where it has a projection\nP_s w (as R).",
+    "ja": "観測値の対比の標準誤差 sigma sqrt(w' H w) です (H はハット行列)。行の群 (`data` の行に対する真偽値の配列で、各群の係数をその群の行に等分します)、または行への重みの列 (列ごとに 1 つの標準誤差) で与えます。R の `se.contrast()` と同等です。Error() の層のある当てはめでは、w の処理の空間にある部分を使い、その射影 P_s w が 0 でない最後の層 s で sigma_s |w|^2 / |P_s w| とします (R と同じ)。"
   },
   "vcovCL#@example": {
     "hash": "f2167be5edf2",
