@@ -21,6 +21,8 @@ not in the main entry point:
   `sammon`, `isoMDS` and their methods;
 - `/timeseries`: `acf`, `pacf`, `ccf`, `arima`, `autoArima`, `ets`, `forecast`, `holtWinters`, `stl`, the simple
   forecasting methods and tseries' tests;
+- `/smoothing`: `loess`, `smoothSpline`, `supsmu`, `lowess`, `runmed`, `tukeySmooth` (R's `smooth`), `ksmooth`, `isoreg` and
+  their methods (1.30.0);
 - `/causal`: `match`, `weightit`, `balTab`, `mediate`, `simSlopes` and the other matching, weighting, mediation and
   moderation functions;
 - `/plot`: the values R's plots draw, as rows for any plotting library (`survPlotData`, `forestPlotData`, ...).

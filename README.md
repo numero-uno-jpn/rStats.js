@@ -217,6 +217,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | Distributions (d/p/q) | normal, t, chi-squared, F, beta, gamma, binomial, Poisson, uniform, exponential, log-normal, logistic, Cauchy, Weibull, geometric, negative binomial, hypergeometric, Wilcoxon signed rank and rank sum, studentized range (`ptukey`, `qtukey`), the two-sample Smirnov statistic (`psmirnov`, `qsmirnov`, exact with ties), coincidences (`pbirthday`, `qbirthday`), non-central chi-squared, t, F and beta (`ncp`); the multinomial probability (`dmultinom`); inverse gamma, Kumaraswamy, Pareto, triangular, Laplace (extraDistr) and arcsine; `distSummary` (mean, variance, sd, median, mode, skewness, kurtosis) |
 | Random numbers | `setSeed` (`set.seed`), `RNGkind` (Mersenne-Twister and L'Ecuyer-CMRG, `sample.kind` Rejection and Rounding), `getRandomSeed`/`setRandomSeed` (`.Random.seed`), `nextRNGStream`/`nextRNGSubStream` (`parallel`), 26 `r*` functions, `sample`, `sampleInt` (`sample.int`), `r2dtable`, `mvrnorm` (`MASS::mvrnorm`), `rWishart`, `rsmirnov` |
 | Time series | From `@numero-uno-jpn/rstats/timeseries`: `acf`, `pacf`, `ccf`; `arima`, `predictArima`, `arima0`, `ar`, `holtWinters`, `stl`, `decompose`, `tsFilter` (`filter`), `diffinv`, `boxTest` (`Box.test`), `supsmu` (stats); `forecastArima` (`Arima`), `autoArima` (`auto.arima`), `ets`, `forecast`, `meanf`, `naive`, `snaive`, `rwf`, `ses`, `holt`, `hw`, `thetaf`, `croston`, `stlf`, `stlm`, `mstl`, `tslm`, `boxCox`, `boxCoxLambda`, `ndiffs`, `nsdiffs`, `ocsbTest`, `accuracy`, `dmTest`, `tsCV`, `naInterp`, `tsoutliers`, `tsclean`, `fourier`, `easter`, `bizdays` and the other helpers (forecast); `adfTest`, `kpssTest`, `ppTest`, `poTest`, `jarqueBeraTest`, `runsTest`, `terasvirtaTest`, `whiteTest` (tseries) |
+| Smoothing | From `@numero-uno-jpn/rstats/smoothing` (1.30.0): `loess` (R's interpolated surface in one predictor, exact statistics) with `predictLoess`, `anovaLoess`, `loessSmooth` (`loess.smooth`); `smoothSpline` (`smooth.spline`) with `predictSmoothSpline`; `supsmu` (with weights and periodic x), `lowess`, `runmed`, `smoothEnds`, `tukeySmooth` (`smooth`), `ksmooth`, `isoreg` |
 | Causal inference | `match` (propensity score matching: `Matching::Match` with `ties = FALSE`, `replace = FALSE`; ATT, ATE and ATC, 1:M, caliper), `matchWeights` (`cobalt::get.w`), `weightit` (inverse probability weights: `WeightIt::weightit` with glm, cbps, ipt and ebal; ATE, ATT, ATC and ATO), `trimWeights` and `weightSummary`, `balTab` (standardized mean differences and variance ratios before and after: `cobalt::bal.tab`) and `tableOneSmd` (`tableone::ExtractSmd`); `mediate` (causal mediation analysis: `mediation::mediate`, quasi-Bayesian and bootstrap), `simSlopes` and `johnsonNeyman` (`interactions::sim_slopes`), `sobelTest`, `mediationMonteCarlo` and `moderatedMediation` (the index of moderated mediation), from `@numero-uno-jpn/rstats/causal` |
 | Plot data | the values R's plots draw, as rows for any plotting library: `survPlotData`, `cumincPlotData`, `rocPlotData`, `forestPlotData`, `funnelPlotData`, `netgraphData`, `qqPlotData`, `densityPlotData`, `boxplotData`, `ecdfPlotData`, `histPlotData`, `lmDiagnosticsData`, `coefPlotData`, `predictionBandData`, `acfPlotData`, `forecastPlotData`, `dendrogramData`, `biplotData`, `ordinalProbData`, `survTableData`, `coxphForestData`, `labbePlotData`, `baujatPlotData`, `blandAltmanPlotData`, `qccPlotData`, `cusumPlotData`, `ewmaPlotData`, from `@numero-uno-jpn/rstats/plot` ([plotting the results](docs/plotting.md)) |
 | Descriptive statistics | `sum`, `prod`, `mean`, `weightedMean` (`weighted.mean`), `variance` (`var`), `sd`, `median`, `range`, `cumsum`, `cumprod`, `cummax`, `cummin`, `diff`, `quantile`, `IQR`, `fivenum`, `mad`, `rank`, `cov`, `cor`, `tabulate`, `table`, `unique`, `cut`, `findInterval`, contingency tables (`xtabs`, `ftable`, `addmargins`, `propTable` (`prop.table`), `marginTable` (`margin.table`)), `pretty`, `hist`, `ecdf`, `density`, `bwNrd0`, `bwNrd`, `qqnorm`, `qqline`, `ppoints`, `boxplotStats` (`boxplot.stats`), `lowess`, `scale`, `skewness`, `kurtosis`, `geometricMean`, `modes`, `meanAD`, `cv`; control charts (qcc): `qcc` (xbar, R, S, individual values, p, np, c, u, g), `shewhartRules`, `cusum`, `ewma`, `ewmaSmooth`, `ocCurves`, `processCapability`, `mqcc` (Hotelling's T2), `qccOverdispersionTest`, `paretoChart`, `qccGroups`, and the median chart `medianChart` |
@@ -319,11 +320,11 @@ Each area is also a subpath export, for importing one area without the rest:
 `predict`, and `glm` with its methods), `/linalg`, `/descriptive`, `/numerics` and `/special` (these six make up
 the main entry point), and `/mixed` (`lmer`, `glmer` and their methods), `/regression` (`polr`, `rlm`, `nls`, `rq`,
 `geeglm`, `glmnet`, `multinom`, `tobit`, `betareg`, ... and their methods), `/multivariate`, `/timeseries`,
-`/causal`, `/plot` and `/emmeans`; these last seven areas are only available this way, not from the main entry point.
+`/smoothing`, `/causal`, `/plot` and `/emmeans`; these last eight areas are only available this way, not from the main entry point.
 
 Without a bundler, load the single-file build `dist/rstats.js` (one minified ES module with every
 function of the main entry point, that is, all but those of `/mixed`, `/regression`, `/multivariate`, `/timeseries`,
-`/causal`, `/plot` and `/emmeans`; 401 KB gzipped) from jsDelivr, which serves each npm release:
+`/smoothing`, `/causal`, `/plot` and `/emmeans`; 401 KB gzipped) from jsDelivr, which serves each npm release:
 
 ```html
 <script type="module">
@@ -341,13 +342,13 @@ browser console, assign `window.rs = rs` yourself.
 
 A page that needs only some areas can load the per-area bundles instead: `dist/distributions.js`,
 `dist/tests.js`, `dist/linalg.js`, `dist/descriptive.js`, `dist/numerics.js`, `dist/special.js`,
-`dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/causal.js`, `dist/plot.js` and `dist/emmeans.js` export the same functions as the subpaths above, and share their common code through
+`dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js` and `dist/emmeans.js` export the same functions as the subpaths above, and share their common code through
 `dist/chunks/`, so loading two areas does not load that code twice. With its chunks, one area
 transfers 38 KB (`special`) to 357 KB (`tests`) gzipped.
 
 Use either `dist/rstats.js` or the per-area bundles on one page, not both: they are separate sets of modules, so a
 page that mixes them loads the common code twice and has two random number states (`setSeed` from one does not seed
-the generators of the other). The same holds for `dist/rstats.js` with `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/causal.js`, `dist/plot.js` or `dist/emmeans.js`, which bring their own copy
+the generators of the other). The same holds for `dist/rstats.js` with `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js` or `dist/emmeans.js`, which bring their own copy
 of the common code. (Fits pass between the copies: an `lm` fit from `dist/rstats.js` can be given to `emmeans` from
 `dist/emmeans.js`, from 1.23.0.)
 

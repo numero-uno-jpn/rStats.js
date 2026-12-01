@@ -285,8 +285,8 @@ export interface SupsmuOptions {
 
 /**
  * Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`. The
- * result has the unique x; at tied x the fit of the observations is averaged (Choice 8 of
- * oracle/smooth130-behaviour.md: as R in the middle and at the end of the data, not always at its start).
+ * result has the unique x; at tied x the fit of the observations is averaged (as R in the middle and at the end of the
+ * data, not always at its start).
  *
  * @example
  * ```ts

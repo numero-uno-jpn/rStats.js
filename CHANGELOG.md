@@ -9,6 +9,21 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added (1.30.0, smoothing; on the work branch dev/smooth-1.30)
+
+- **A new entry `/smoothing`**: `loess` (local polynomial regression: R's interpolated surface over a k-d tree for one
+  predictor, the direct surface for two to four, exact statistics, the symmetric family) with `predictLoess` (standard
+  errors), `anovaLoess` and `loessSmooth` (`loess.smooth`); `smoothSpline` (`smooth.spline`: GCV, CV, a target df, spar
+  or lambda; R's internal approximations reproduced so that spar, lambda and df mean what they mean in R) with
+  `predictSmoothSpline` and `nknotsSmspl`; `runmed` and `smoothEnds`; `tukeySmooth` (R's `smooth`); `ksmooth`; `isoreg`;
+  `supsmu` and `lowess` re-exported.
+- `supsmu`: weights (`wt`) and periodic x (`periodic`); the unique x in the result, the fits of tied x averaged.
+
+### Fixed
+
+- `supsmu`'s window is min(2k + 1, n) points as R's (one point fewer for an even n before: 3e-2 off at span 1, 0.34 at
+  n = 4).
+
 ## 1.29.0 - 2026-12-01
 
 ### Added

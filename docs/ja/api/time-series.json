@@ -919,11 +919,6 @@
     "en": "STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series (Box-Cox\ntransformed with `lambda`), then `ets(adjusted, etsModel)` (default \"ZZN\") or, with `method: \"arima\"`,\n`auto.arima(adjusted, seasonal = FALSE)` (log 93: R's model has no seasonal part).\nEquivalent to `forecast::stlm()` in R.",
     "ja": "季節調整済み系列のモデルを用いた STL 分解です (forecast の `stlm()`): 系列を (`lambda` で Box-Cox 変換して) mstl で分解し、`ets(adjusted, etsModel)` (既定 \"ZZN\")、または `method: \"arima\"` の場合は `auto.arima(adjusted, seasonal = FALSE)` を適用します (log 93: R のモデルには季節成分がありません)。\nR の `forecast::stlm()` と同等です。"
   },
-  "supsmu#summary": {
-    "hash": "e5e1a82432ab",
-    "en": "Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`.\nTied x are not handled as R does.",
-    "ja": "Friedman のスーパースムーザーです (交差検証によって変数幅を選ぶ移動直線法)。R の `supsmu()` と同等ですが、同じ x の値の扱いは R と異なります。"
-  },
   "terasvirtaTest#summary": {
     "hash": "70a8e7ef8c49",
     "en": "Teraesvirta's neural network test for neglected nonlinearity (tseries' `terasvirta.test()`): y_t on 1 and its lags,\nthen also on the second and third order products of the lags; Chisq = n log(SSR0 / SSR1) (n the series length) or\nF on (df, n - lag - df) (log 14). The series is standardised when `scale` (default).\nEquivalent to `tseries::terasvirta.test()` in R.",

@@ -42,7 +42,7 @@ export interface KsmoothOptions {
  * // { x: [1, 6, 11], y: [2.2274, 2.3031, 8.8857] }
  * ```
  *
- * @throws RangeError when x and y differ in length (R reads beyond y; Choice 7).
+ * @throws RangeError when x and y differ in length (R reads beyond y), or for a decreasing `rangeX`.
  * @category Smoothing
  */
 export function ksmooth(x: readonly number[], y: readonly number[], options: KsmoothOptions = {}): { x: number[]; y: number[] } {

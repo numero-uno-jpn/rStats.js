@@ -117,7 +117,7 @@ export interface RunmedResult {
 
 /**
  * Running medians of odd span k, with Tukey's end rules. Equivalent to R's `runmed()`. Both of R's algorithms give the
- * same values). An even k is made odd (k + 1) and a k larger than n the largest odd k <= n, with R's warnings.
+ * same values. An even k is made odd (k + 1) and a k larger than n the largest odd k <= n, with R's warnings.
  *
  * @example
  * ```ts
