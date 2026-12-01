@@ -145,6 +145,11 @@ spec1 (options and fields), spec2 (candidate formulas rebuilt in R from `spec.ta
 - `spectrum(x, method = "pgram")` is `spec.pgram` (identical output) and `method = "a"` `spec.ar`; `spectrum(lh, method = "x")` errors `'arg' should be one of "pgram", "ar"`.
   The frequency scaling: the spectral density is divided by `frequency(x)` and freq is multiplied (ts with frequency 4: freq to 2, spectrum x 0.25; `deltat = 0.1`: freq to 5, spectrum / 10).
 
+- **Correction (2026-12-01, while implementing):** the padding *does* enter df. R's `pad_df` (spec2) is 1.19439 with pad = 0.5
+  (N0 = 48, N = 72) and 1.79159 without: the ratio is exactly N0 / N. So `df = df.kernel(k) / (u4 / u2^2) * N0 / N`; the
+  implementation with this factor matches all 43 spec1 cases (padded, `fast` with N0 = 47, ldeaths, two series) to 1e-13.
+  The `dfbw` rebuild above used only unpadded cases, which is why the factor went unnoticed.
+
 ## 4. spec.ar (ts132-specar.R)
 
 Rebuilt exactly (1e-15): `fit <- ar(x, method, order.max = order, aic = is.null(order))`; `freq = seq(0, 0.5, length.out = n.freq) * frequency(x)`;
