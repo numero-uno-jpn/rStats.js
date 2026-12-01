@@ -1,6 +1,6 @@
 {
   "name": "@numero-uno-jpn/rstats",
-  "version": "1.29.0",
+  "version": "1.30.0",
   "description": "R-compatible statistics for JavaScript and the browser: distributions, random numbers that match set.seed(), hypothesis tests, linear and mixed models, regression, survival, meta-analysis, time series, causal inference and plot data, tested against R.",
   "keywords": [
     "statistics",
@@ -81,6 +81,11 @@
       "types": "./dist/entries/timeseries.d.ts",
       "import": "./dist/entries/timeseries.js",
       "default": "./dist/entries/timeseries.js"
+    },
+    "./smoothing": {
+      "types": "./dist/entries/smoothing.d.ts",
+      "import": "./dist/entries/smoothing.js",
+      "default": "./dist/entries/smoothing.js"
     },
     "./causal": {
       "types": "./dist/entries/causal.d.ts",

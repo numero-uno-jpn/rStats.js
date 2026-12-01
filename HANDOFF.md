@@ -58,7 +58,14 @@ power.free1way.test・rfree1way も実装)。
 **1.29.0 は完成** (版 1.29.0、差異の項目 D0892〜D0900、README・ROADMAP・CHANGELOG・用語集、全体のテスト 6796 通過、ブラウザの
 デモのテスト通過)。残りはユーザーの確認と公開 (main への squash・タグ・npm の承認)。GitHub の Issue #580 への記録もまだ。
 `experiments/smooth130-lo-grid.json` は 4.6 MB (squash の前に消すか決める)。
-**次:** 1.30.0 を作業ブランチ `dev/smooth-1.30` (dev/core-1.29 の上に積む、手元だけ) で進める。
+**1.30.0 は作業ブランチ `dev/smooth-1.30` (dev/core-1.29 の上、手元だけ) でほぼ完成** (2026-12-01): 新しい入口 `/smoothing` に
+runmed・smoothEnds・tukeySmooth (smooth)・ksmooth・isoreg・smoothSpline (と predict・nknotsSmspl)・loess (と predict・anova・
+loessSmooth)、supsmu の修正 (窓 min(2k+1, n)、既存の不具合) と追加 (wt・periodic・同じ x の平均)。R と 1e-10〜1e-13 で一致
+(test/smooth130*.test.ts)。実装中に R の出力から見つけたこと: runmed の端の窓、smooth の iter の数え方、isoreg の同順位の
+まとめ方と並び、ksmooth の欠測の x。端のケースで loess の尺度の不安定と遅さを直した (ログの Implementation notes)。デモの例 4 件、
+差異の項目 D0901〜D0911 (分野 smoothing を分類表に追加)、日本語 API の訳、README・CHANGELOG・llms.txt。全体のテスト 725 ファイル・
+6855 件、ブラウザのデモ 1332 件が通過。残り: 版の番号 (1.29.0 の公開の後に 1.30.0 へ)、ROADMAP の状態、手引きの章を作るかの判断。
+**次:** 1.31.0 (最適化と尤度、`oracle/optim131-behaviour.md` の決定どおり) を `dev/optim-1.31` (dev/smooth-1.30 の上) で。
 
 ## 差異のデータベース: 分類の見直しとタグ (2026-11-30、セッション 50 の続き、コミットしていない)
 

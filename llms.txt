@@ -21,6 +21,8 @@ not in the main entry point:
   `sammon`, `isoMDS` and their methods;
 - `/timeseries`: `acf`, `pacf`, `ccf`, `arima`, `autoArima`, `ets`, `forecast`, `holtWinters`, `stl`, the simple
   forecasting methods and tseries' tests;
+- `/smoothing`: `loess`, `smoothSpline`, `supsmu`, `lowess`, `runmed`, `tukeySmooth` (R's `smooth`), `ksmooth`, `isoreg` and
+  their methods (1.30.0);
 - `/causal`: `match`, `weightit`, `balTab`, `mediate`, `simSlopes` and the other matching, weighting, mediation and
   moderation functions;
 - `/plot`: the values R's plots draw, as rows for any plotting library (`survPlotData`, `forestPlotData`, ...).
@@ -278,6 +280,7 @@ glmSummary(fit).pValue;  // ≈ [5.357e-8, 3.579e-9]
 - [Analysis guide 5: meta-analysis](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/05-meta-analysis.md): effect sizes and the random-effects model, Mantel-Haenszel and Peto, the binomial-normal model, moderators and emmprep, three-level and multivariate models, publication bias
 - [Analysis guide 6: post-hoc tests, agreement and diagnostic accuracy](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/06-posthoc-agreement-diagnosis.md): Conover, Nemenyi and Dunn after Kruskal-Wallis and Friedman tests, Williams's and Shirley-Williams's dose-response tests, Scheffé's contrasts, Kendall's W, Bland-Altman, partial AUCs, roc.test's specificity test, var, cov and power.roc.test, control charts
 - [Analysis guide 7: influence, contingency tables, principal components and two distributions](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/07-influence-tables-components.md): influence.measures for lm and glm, xtabs, ftable, addmargins and prop.table (Simpson's paradox in UCBAdmissions), princomp with varimax and promax, Mahalanobis distances and cov.wt, psmirnov with ties, the birthday problem, rWishart
+- [Analysis guide 8: smoothing](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/08-smoothing.md): loess with its predictions, anova and exact statistics, smoothing splines by GCV or df with derivatives, running medians and Tukey's smoothers, ksmooth, supsmu with a fixed span, isotonic regression
 - [Plotting the results](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js
 
 ## Optional

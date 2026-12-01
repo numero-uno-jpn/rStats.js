@@ -131,6 +131,10 @@
       "Time series",
       "時系列"
     ],
+    "smoothing": [
+      "Smoothing",
+      "平滑化"
+    ],
     "plot-data": [
       "Plot data",
       "描画用のデータ"

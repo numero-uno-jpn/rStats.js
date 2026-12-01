@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (41)
+- [Where R is in error](#r-bug) (44)
 - [Where R fails and rStats.js returns a value](#r-fails) (252)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (135)
-- [Deliberate differences](#design-choice) (405)
+- [Deliberate differences](#design-choice) (411)
 - [Behaviour matched to R](#matched) (44)
-- [Not supported](#unsupported) (20)
-- [Notes](#note) (3)
+- [Not supported](#unsupported) (21)
+- [Notes](#note) (4)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -141,6 +141,16 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0804 | 1.20.0 | `ocsbTest` | `ndiffs(test = "pp")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current one); `ocsbTest` with a lag method compares the lags 0..maxlag and uses the chosen one (forecast reports and uses one lag less). | R: forecast; error of R: confirmed; reports: R006, R007 |
 | D0805 | 1.20.0 | `croston` | `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives each quarter its share; `hw(initial = "simple")`'s intervals use the model's beta; `thetaf` with a seasonal adjustment reseasonalises the interval bounds and gives the residuals y - fitted. | error of R: confirmed; reports: R009, R040, R041, R042 |
 | D0807 | 1.20.0 | `meanf` | `meanf` with a missing value: the interval uses the number of observed values (R uses the length). | R: base R; error of R: confirmed; reports: R014 |
+
+<a id="r-bug-smoothing"></a>
+
+### Smoothing
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0904 | 1.30.0 | loess with span > 1 | the neighbourhood radius is the largest distance times span^(1/p), as R's help page says. R uses sqrt(span) for every number of predictors p (the same for p = 2 only; 3e-3 to 1.5e-2 apart in the fits for p = 1 and 3). | R: base R; error of R: suspected |
+| D0907 | 1.30.0 | smooth (tukeySmooth) | R's flag of a changed S step is wrong in some cases and then skips the stages after it (it returns the 3R stage), and its compound kinds with endrule "copy" run S with do.ends switched (on by default, off when given). rStats.js always runs the later stages, "copy" copies and doEnds is as given. R does not split flats of three values either, although its help page says it does; rStats.js does as R there. | R: base R; error of R: suspected |
+| D0908 | 1.30.0 | runmed with na.action = "na.omit" | R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives the documented result (the smoother of the values present, at their positions). | error of R: suspected |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -1312,6 +1322,19 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0812 | 1.20.0 | `arima` | Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf` (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`, `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`; elsewhere they are errors, as in R. | R: base R |
 | D0814 | 1.20.0 | `ets` | A constant series: `ets` forecasts the constant (the model asked for at its starting parameters); `stl` with robustness weights and `tsoutliers` handle exact fits (R's results there come from rounding noise). | R: base R |
 
+<a id="design-choice-smoothing"></a>
+
+### Smoothing
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0901 | 1.30.0 | smooth.spline reproduces R's internal approximations | the penalty with 0.333 where the exact integral has 1/3 (the fit 1e-4 from the exact penalised spline), the ratio of lambda = r 256^(3 spar - 1) over the diagonals 3 to nk - 3 (the help page says the full traces) and the fit of the last point of the search (lambda 5.5e-4 from the best spar's): so that spar, lambda and df mean what they mean in R. Found from R's output and derived again from it alone. | R: base R |
+| D0902 | 1.30.0 | loess's statistics are exact | trace.hat, one.delta and two.delta of the operator itself (R's `statistics = "exact"`). R's default approximates one.delta and two.delta (Cleveland and Grosse 1991): -0.06% in the median, down to -14% and -19% for small spans, so s, the standard errors, the degrees of freedom and anova's F differ from R's default by as much. | R: base R |
+| D0903 | 1.30.0 | loess with two to four predictors uses the direct surface | R's default interpolates over a k-d tree in two or more dimensions too, which is not reproduced (1.4% to 6.2% of the range of y from the direct surface, the trace up to 10%). With one predictor the interpolated surface is R's (1e-13). | R: base R |
+| D0905 | 1.30.0 | loess's s for the symmetric family | is from Cleveland's pseudovalues, an approximation: R's rule was not found (13.47 for cars in R). The fitted values, the robustness iterations and the statistics (of the Gaussian operator, as R) are R's. | R: base R |
+| D0909 | 1.30.0 | supsmu | the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not always at its start or with weights, where R's rule was not found). With tied x and the default span "cv" the result differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and "cv" without ties agree with R). | R: base R |
+| D0910 | 1.30.0 | Errors where R's behaviour is an accident | ksmooth with x and y of different lengths (R reads beyond y), ksmooth with a decreasing range.x (R: NA everywhere), smooth.spline with lambda = 0 or beyond 1e10; smoothEnds on fewer than three values returns them (R: internal errors). | R: base R |
+
 <a id="design-choice-plot-data"></a>
 
 ### Plot data
@@ -1596,7 +1619,7 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0816 | 1.20.0 | `netmeasures` | Plots; `netmeasures`' mean path length and minimal parallelism (the direct evidence proportion only); `supsmu` keeps tied x as separate points (R returns the unique x). | R: base R |
+| D0816 | 1.20.0 | `netmeasures` | Plots; `netmeasures`' mean path length and minimal parallelism (the direct evidence proportion only); `supsmu` keeps tied x as separate points (R returns the unique x). | Smoothing; R: base R |
 | D0884 | 1.27.0 |  | Not offered: rma.mv's known correlation matrices (`R`, `Rscale`), the spatial, CAR and GEN structures, `sparse`, `cvvc`; robust's clubSandwich (CR2); vcalc's `time2` with groups and `rvars`; rma.glmm's experimental measures (RR, RD, PLN, PR) and the other fitting packages; rma.mh's and rma.peto's leave1out and cumul; the plots themselves. |  |
 
 <a id="unsupported-estimated-marginal-means"></a>
@@ -1648,6 +1671,14 @@ Features of R that rStats.js does not offer.
 |---|---|---|---|---|
 | D0834 | 1.22.0 | Not supported | `cluster()` in `survreg` (its robust variance), `survfit` on a Cox fit with strata, clusters or counting-process data, `offset()` in the fits without an offset (lmer, rlm, rq, multinom, betareg, tobit, manova: an error says so), calls in `aggregate()`, backquoted names, functions other than those listed in [Model formulas](formulas.md). | Survival analysis; R: betareg |
 
+<a id="unsupported-general"></a>
+
+### General (the whole library)
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0911 | 1.30.0 |  | Not offered: smooth.spline's keep.stuff, auxM and the exactness of cv = TRUE with tied x (Brent's path differs from R's on a flat criterion); scatter.smooth as a plot (loessSmooth gives its curve); the plot methods; sparse output. |  |
+
 <a id="note"></a>
 
 ## Notes
@@ -1670,6 +1701,14 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D0517 |  | Comparisons with R in the tests | residuals of a well-fitting model cancel in y − mu and are compared relative to max(\|y\|, \|mu\|) (scaled as each kind of residual is), deviance residuals and deviances relative to the rounding of the logarithms of y/mu, and linear predictors near 0 relative to the sum of \|x_j b_j\|. Beyond these, three kinds of cases differ from R by more than 1e-12: complete or quasi-complete separation, where the estimate is at infinity and the coefficients are where the iterations stopped (they agree to 4e-11; the weights exp(−\|eta\|) and what depends on them, such as the hat values, to 1.5e-9); fits stopped at the boundary with a mean within 1e-8 of the end of its range (log-binomial with mu near 1, identity-Poisson with mu near 0), which is the result of a cancellation and known only to eps times its condition number (up to 7.3e-4 for a standard error that depends on a mean of 3.9e-14); and the AIC of a gaussian perfect fit, n log of a deviance that is rounding residue. |  |
 | D0894 | 1.29.0 | glm's influence measures follow R 4.6 | the lm formulas with the working residuals and weights (`weighted.residuals`), rstudent from the Pearson residuals, and sigma(i) = 1 for binomial and poisson in dfbetas, dffits and rstudent; covratio's t from the weighted working residuals. Earlier R used Williams's likelihood residuals. |  |
+
+<a id="note-smoothing"></a>
+
+### Smoothing
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0906 | 1.30.0 | loess's interpolated surface with small cells dominated by ties | (floor(n span cell) <= 3, e.g. cars with span 0.3): R's vertices there were not found and the fit differs (0.8 for that example); from 4 points per cell on it is R's. | R: base R |
 
 <a id="appendix-a"></a>
 
@@ -1706,6 +1745,7 @@ The notes that stood between the entries of this page before it was rearranged i
 | Meta-analysis, continued (1.27.0) | `rmaMh`, `rmaPeto`, `rmaGlmm`, `rmaMv` with `profileRmaMv`, `confintRmaMv`, `predictRmaMv`, `robustRma` and `vcalc`, `ranktest` in `/tests`, `emmprep` in `/emmeans`, `labbePlotData`, `baujatPlotData` and forestPlotData's metafor fits in `/plot` (see the [analysis guide 5](guide/05-meta-analysis.md)); the behaviour, checked against metafor 5.2.1, meta 8.5.0, lme4 and BiasedUrn on R 4.6.2, is in [oracle/meta127-behaviour.md](../oracle/meta127-behaviour.md) and [experiments/meta127-log.md](../experiments/meta127-log.md). |
 | Tests, the rest (1.28.0) | `kwAllPairsConoverTest`, `kwManyOneConoverTest`, `kwAllPairsNemenyiTest`, `frdAllPairsConoverTest`, `frdAllPairsNemenyiTest`, `frdManyOneNemenyiTest`, `williamsTest`, `shirleyWilliamsTest`, `scheffeTest`, `scheffePostHoc`, `kendallW`, `varRoc`, `covRoc`, `powerRocTest` and the partial AUCs and coordinate tests of `ciAuc` and `rocTest` in `/tests`, and `blandAltmanPlotData`, `qccPlotData`, `cusumPlotData` and `ewmaPlotData` in `/plot` (see the [analysis guide 6](guide/06-posthoc-agreement-diagnosis.md)); the behaviour, checked against PMCMRplus 1.9.12, irr 0.85, DescTools 0.99.60 and pROC 1.19.1 on R 4.6.2, is in [oracle/tests128-behaviour.md](../oracle/tests128-behaviour.md) and [experiments/tests128-log.md](../experiments/tests128-log.md). |
 | R's own statistics, small and much used (1.29.0) | `lmInfluence`, `lmDfbeta`, `lmDfbetas`, `lmDffits`, `lmCovratio`, `lmInfluenceMeasures`, the glm ones and `glmRstudent` in `/tests`, `xtabs`, `ftable`, `addmargins`, `propTable` and `marginTable` in `/descriptive`, `mahalanobis`, `covWt`, `cov2cor`, `princomp`, `varimax` and `promax` in `/multivariate`, and `psmirnov`, `qsmirnov`, `rsmirnov`, `pbirthday`, `qbirthday` and `rWishart` in `/distributions`; the behaviour, checked against R 4.6.2, is in [oracle/core129-behaviour.md](../oracle/core129-behaviour.md) and [experiments/core129-log.md](../experiments/core129-log.md). |
+| Smoothing (1.30.0) | `runmed`, `smoothEnds`, `tukeySmooth` (R's `smooth`), `ksmooth`, `isoreg`, `smoothSpline` with `predictSmoothSpline` and `nknotsSmspl`, `loess` with `predictLoess`, `anovaLoess` and `loessSmooth`, and `supsmu` (with `wt` and `periodic`) in the new entry `/smoothing`; the behaviour, checked against R 4.6.2, is in [oracle/smooth130-behaviour.md](../oracle/smooth130-behaviour.md) and [experiments/smooth130-log.md](../experiments/smooth130-log.md). |
 
 <a id="appendix-b"></a>
 

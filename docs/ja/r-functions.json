@@ -773,5 +773,18 @@
   "addmargins": "周辺を足した表: 指定した各次元に、その次元の合計を持つ水準 `\"Sum\"` を、次元ごとに順に足す (2 次元なら隅は総計)。",
   "propTable": "表を総計で、または指定しない次元の和で割ったもの (指定した次元の各水準の中の割合)。",
   "marginTable": "指定しない次元について和をとった表。周辺を指定しなければ、次元のない表としての総計。",
-  "rsmirnov": "帰無仮説のもとでの 2 標本スミルノフ統計量の乱数 (合併したデータ `z` で同順位も)。"
+  "rsmirnov": "帰無仮説のもとでの 2 標本スミルノフ統計量の乱数 (合併したデータ `z` で同順位も)。",
+  "#smoothing": "平滑化",
+  "runmed": "奇数の幅 k の移動中央値と Tukey の端の規則。",
+  "smoothEnds": "移動中央値の平滑の端を、小さくなる奇数の窓の中央値と Tukey の端点の規則で平滑する。",
+  "tukeySmooth": "Tukey の移動中央値による平滑 (3RS3R・3RSS・3RSR・3R・3・S) と twicing。",
+  "ksmooth": "格子の点での Nadaraya-Watson のカーネル回帰。",
+  "isoreg": "プール隣接違反者法による単調 (増加) 最小二乗回帰。",
+  "smoothSpline": "3 次の平滑化スプライン。",
+  "predictSmoothSpline": "平滑化スプラインの新しい x での値 (または導関数)。",
+  "nknotsSmspl": "smooth.spline が n 個の異なる x に使う内側の節点の数。",
+  "loess": "局所多項式回帰 (LOESS)。",
+  "predictLoess": "loess の当てはめの新しい点での予測。",
+  "anovaLoess": "同じデータの入れ子の loess の当てはめを比べる。",
+  "loessSmooth": "x の範囲の等間隔の点での loess の曲線 (R の scatter.smooth の曲線)。"
 }

@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.29.0。** R の stats パッケージの数値計算の中心
+状態: **1.30.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -220,6 +220,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 分布 (d/p/q) | 正規、t、カイ二乗、F、ベータ、ガンマ、二項、ポアソン、一様、指数、対数正規、ロジスティック、コーシー、ワイブル、幾何、負の二項、超幾何、Wilcoxon の符号付き順位と順位和、スチューデント化された範囲 (`ptukey`, `qtukey`)、2 標本スミルノフ統計量 (`psmirnov`, `qsmirnov`、同順位つきも厳密)、一致の確率 (`pbirthday`, `qbirthday`)、非心カイ二乗・t・F・ベータ (`ncp`)。多項分布の確率 (`dmultinom`)。逆ガンマ、Kumaraswamy、Pareto、三角、Laplace (extraDistr) と逆正弦。`distSummary` (平均・分散・標準偏差・中央値・最頻値・歪度・尖度) |
 | 乱数 | `setSeed` (`set.seed`), `RNGkind` (Mersenne-Twister と L'Ecuyer-CMRG、`sample.kind` の Rejection と Rounding), `getRandomSeed`/`setRandomSeed` (`.Random.seed`), `nextRNGStream`/`nextRNGSubStream` (`parallel`), 26 個の `r*` 関数, `sample`, `sampleInt` (`sample.int`), `r2dtable`, `mvrnorm` (`MASS::mvrnorm`), `rWishart`, `rsmirnov` |
 | 時系列 | `@numero-uno-jpn/rstats/timeseries` から: `acf`、`pacf`、`ccf`。`arima`、`predictArima`、`arima0`、`ar`、`holtWinters`、`stl`、`decompose`、`tsFilter` (`filter`)、`diffinv`、`boxTest` (`Box.test`)、`supsmu` (stats)。`forecastArima` (`Arima`)、`autoArima` (`auto.arima`)、`ets`、`forecast`、`meanf`、`naive`、`snaive`、`rwf`、`ses`、`holt`、`hw`、`thetaf`、`croston`、`stlf`、`stlm`、`mstl`、`tslm`、`boxCox`、`boxCoxLambda`、`ndiffs`、`nsdiffs`、`ocsbTest`、`accuracy`、`dmTest`、`tsCV`、`naInterp`、`tsoutliers`、`tsclean`、`fourier`、`easter`、`bizdays` などの補助関数 (forecast)。`adfTest`、`kpssTest`、`ppTest`、`poTest`、`jarqueBeraTest`、`runsTest`、`terasvirtaTest`、`whiteTest` (tseries) |
+| 平滑化 | `@numero-uno-jpn/rstats/smoothing` から (1.30.0): `loess` (1 変数では R と同じ補間面、正確な統計量) と `predictLoess`・`anovaLoess`・`loessSmooth` (`loess.smooth`)、`smoothSpline` (`smooth.spline`) と `predictSmoothSpline`、`supsmu` (重みと周期つき)、`lowess`、`runmed`、`smoothEnds`、`tukeySmooth` (`smooth`)、`ksmooth`、`isoreg` |
 | 因果推論 | `match` (傾向スコアのマッチング: `ties = FALSE`・`replace = FALSE` の `Matching::Match`。ATT・ATE・ATC、1:M、キャリパー)、`matchWeights` (`cobalt::get.w`)、`weightit` (逆確率重み: glm・cbps・ipt・ebal の `WeightIt::weightit`。ATE・ATT・ATC・ATO)、`trimWeights`・`weightSummary`、`balTab` (マッチング・重み付けの前後の標準化平均差と分散比: `cobalt::bal.tab`)、`tableOneSmd` (`tableone::ExtractSmd`)、`mediate` (因果媒介分析: `mediation::mediate`、準ベイズ近似とブートストラップ)、`simSlopes`・`johnsonNeyman` (`interactions::sim_slopes`)、`sobelTest`・`mediationMonteCarlo`・`moderatedMediation` (index of moderated mediation)、`@numero-uno-jpn/rstats/causal` |
 | 描画用のデータ | R の図が描く値を、どの描画ライブラリにも渡せる行の配列で返す: `survPlotData`、`cumincPlotData`、`rocPlotData`、`forestPlotData`、`funnelPlotData`、`netgraphData`、`qqPlotData`、`densityPlotData`、`boxplotData`、`ecdfPlotData`、`histPlotData`、`lmDiagnosticsData`、`coefPlotData`、`predictionBandData`、`acfPlotData`、`forecastPlotData`、`dendrogramData`、`biplotData`、`ordinalProbData`、`survTableData`、`coxphForestData`、`labbePlotData`、`baujatPlotData`、`blandAltmanPlotData`、`qccPlotData`、`cusumPlotData`、`ewmaPlotData`、`@numero-uno-jpn/rstats/plot` ([結果の描画](docs/ja/plotting.md)) |
 | 記述統計 | `sum`, `prod`, `mean`, `weightedMean` (`weighted.mean`), `variance` (`var`), `sd`, `median`, `range`, `cumsum`, `cumprod`, `cummax`, `cummin`, `diff`, `quantile`, `IQR`, `fivenum`, `mad`, `rank`, `cov`, `cor`, `tabulate`, `table`, `unique`, `cut`, `findInterval`, 分割表 (`xtabs`, `ftable`, `addmargins`, `propTable` (`prop.table`), `marginTable` (`margin.table`)), `pretty`, `hist`, `ecdf`, `density`, `bwNrd0`, `bwNrd`, `qqnorm`, `qqline`, `ppoints`, `boxplotStats` (`boxplot.stats`), `lowess`, `scale`, `skewness`, `kurtosis`, `geometricMean`, `modes`, `meanAD`, `cv`。管理図 (qcc): `qcc` (xbar・R・S・個別値・p・np・c・u・g)、`shewhartRules`、`cusum`、`ewma`、`ewmaSmooth`、`ocCurves`、`processCapability`、`mqcc` (Hotelling の T2)、`qccOverdispersionTest`、`paretoChart`、`qccGroups`、メディアン管理図 `medianChart` |
@@ -245,7 +246,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 線形代数 | `matMul` (`%*%`), `add`, `subtract`, `multiply`, `divide`, `outer`, `t`, `diag`, `cbind`, `rbind`, `matrix`, `kronecker`, `seq`, `crossprod`, `tcrossprod`, `norm`, `backsolve`, `forwardsolve`, `chol`, `chol2inv`, `qr` と `qrQ`, `qrR`, `qrX`, `qrCoef`, `qrQy`, `qrQty`, `qrResid`, `qrFitted`, `qrSolve` (`qr.Q` …), `solve`, `det`, `determinant`, `rcond`, `kappa`, `svd`, `eigen`, `lu`, `prcomp`, `ginv` (MASS)、`schur`、`expm` |
 | 数値計算 | `integrate`, `optimize`, `optim`, `optimHess`, `uniroot`, `approx`, `spline`, `splinefun`, `splinefunH`, `barylag`, `hermiteInterp`, `ode`, `grad`, `jacobian`, `hessian` |
 
-R の分析の書き方 (データフレーム、formula、因子) に慣れていない場合は、[docs/ja/guide-for-js-developers.md](docs/ja/guide-for-js-developers.md) が JavaScript の開発者の立場から例を使って説明しています。分析の手引きは、よくある分析を R と rStats.js を並べて示します: [1. 群の比較](docs/ja/guide/01-comparing-groups.md)、[2. モデルと推定周辺平均](docs/ja/guide/02-models-and-means.md)、[3. 順序のある応答](docs/ja/guide/03-ordinal-responses.md)、[4. 生存時間解析の続き](docs/ja/guide/04-survival.md)、[5. メタ分析](docs/ja/guide/05-meta-analysis.md)、[6. 順位検定の後の事後検定、一致度と診断精度](docs/ja/guide/06-posthoc-agreement-diagnosis.md)、[7. 影響の診断、分割表、主成分と 2 つの分布](docs/ja/guide/07-influence-tables-components.md)。
+R の分析の書き方 (データフレーム、formula、因子) に慣れていない場合は、[docs/ja/guide-for-js-developers.md](docs/ja/guide-for-js-developers.md) が JavaScript の開発者の立場から例を使って説明しています。分析の手引きは、よくある分析を R と rStats.js を並べて示します: [1. 群の比較](docs/ja/guide/01-comparing-groups.md)、[2. モデルと推定周辺平均](docs/ja/guide/02-models-and-means.md)、[3. 順序のある応答](docs/ja/guide/03-ordinal-responses.md)、[4. 生存時間解析の続き](docs/ja/guide/04-survival.md)、[5. メタ分析](docs/ja/guide/05-meta-analysis.md)、[6. 順位検定の後の事後検定、一致度と診断精度](docs/ja/guide/06-posthoc-agreement-diagnosis.md)、[7. 影響の診断、分割表、主成分と 2 つの分布](docs/ja/guide/07-influence-tables-components.md)、[8. 平滑化](docs/ja/guide/08-smoothing.md)。
 
 jStat から移るときは [docs/ja/migrating-from-jstat.md](docs/ja/migrating-from-jstat.md) に jStat の全関数の置き換えがあります。
 
@@ -311,7 +312,8 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.6 / 70.0 / 107.1 KB |
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 52.1 / 15.4 KB |
 | lm と glm の影響診断 (`/tests` から) | 48.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 448.6 KB |
+| `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 43.4 / 4.2 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 448.7 KB |
 | `/emmeans` のすべて | 114.8 KB |
 
 (`npm run size` で測れます。)
@@ -320,16 +322,16 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 `@numero-uno-jpn/rstats/distributions`、`/tests` (検定、`lm`・`confint`・`predict`、`glm` とその関数)、`/linalg`、
 `/descriptive`、`/numerics`、`/special` (この 6 つでメインの入口を作ります)、`/mixed` (`lmer`・`glmer` とその関数)、
 `/regression` (`polr`・`rlm`・`nls`・`rq`・`geeglm`・`glmnet`・`multinom`・`tobit`・`betareg` などとその関数)、
-`/multivariate`、`/timeseries`、`/causal`、`/plot`、`/emmeans` です。後の 7 つの分野は、この方法でしか import できません
+`/multivariate`、`/timeseries`、`/smoothing`、`/causal`、`/plot`、`/emmeans` です。後の 8 つの分野は、この方法でしか import できません
 (メインの入口には含めていません)。
 
 バンドラを使わない場合は、1 ファイルにまとめたビルド `dist/rstats.js` (メインの入口のすべての関数、つまり `/mixed`・`/regression`・`/multivariate`・
-`/timeseries`・`/causal`・`/plot`・`/emmeans` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 401 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
+`/timeseries`・`/smoothing`・`/causal`・`/plot`・`/emmeans` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 401 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
 そのまま配信します。
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.29.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.30.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
@@ -343,13 +345,13 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 一部の分野だけを使うページでは、代わりに分野ごとのバンドルを読み込めます。`dist/distributions.js`、
 `dist/tests.js`、`dist/linalg.js`、`dist/descriptive.js`、`dist/numerics.js`、`dist/special.js`、
-`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js`、`dist/timeseries.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js` は上のサブパスと同じ関数を export し、共通のコードを `dist/chunks/` で共有します。そのため、
+`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js`、`dist/timeseries.js`、`dist/smoothing.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js` は上のサブパスと同じ関数を export し、共通のコードを `dist/chunks/` で共有します。そのため、
 2 つの分野を読み込んでも共通部分は 1 回しか読み込まれません。chunk を含めた 1 分野の転送量は、gzip で
 38 KB (`special`) から 357 KB (`tests`) です。
 
 1 つのページでは、`dist/rstats.js` か分野ごとのバンドルのどちらか一方だけを使ってください。両者は別々の
 モジュールの集まりなので、混ぜると共通のコードが 2 回読み込まれ、乱数の状態も 2 つになります (一方の `setSeed`
-は他方の乱数に効きません)。`dist/rstats.js` と `dist/mixed.js`・`dist/regression.js`・`dist/multivariate.js`・`dist/timeseries.js`・`dist/causal.js`・`dist/plot.js`・`dist/emmeans.js` を一緒に読み込む場合も、
+は他方の乱数に効きません)。`dist/rstats.js` と `dist/mixed.js`・`dist/regression.js`・`dist/multivariate.js`・`dist/timeseries.js`・`dist/smoothing.js`・`dist/causal.js`・`dist/plot.js`・`dist/emmeans.js` を一緒に読み込む場合も、
 これらは共通のコードを別に持ち込みます (1.23.0 から、当てはめの結果は別のコピーにも渡せます: `dist/rstats.js` の `lm`
 の結果を `dist/emmeans.js` の `emmeans` に渡せます)。
 
