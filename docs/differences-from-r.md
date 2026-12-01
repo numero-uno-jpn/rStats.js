@@ -1445,7 +1445,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0399 |  | NA is represented by NaN | R tells `NA` from `NaN` (for example `table` and `unique` count them apart); rStats.js has one `NaN`. |  |
-| D0402 |  | Computation limits | A call that would allocate more than 2^24 values in one array, or run for more than about 10 seconds, throws a RangeError before it allocates or computes (exact tests suggest `exact: false`); R computes most of these however long they take, or runs out of memory. The bounds are listed in [performance.md](performance.md#limits) and described with R's behaviour under [Hypothesis tests](#hypothesis-tests-1) and [Random numbers](#random-numbers) below. | R: base R |
+| D0402 |  | Computation limits | A call that would allocate more than 2^24 values in one array, or run for more than about 10 seconds, throws a RangeError before it allocates or computes (exact tests suggest `exact: false`); R computes most of these however long they take, or runs out of memory. The bounds are listed in [performance.md](performance.md#limits) and described with R's behaviour under [Hypothesis tests](#design-choice-hypothesis-tests) and [Random numbers](#design-choice-random-numbers) below. | R: base R |
 
 <a id="matched"></a>
 

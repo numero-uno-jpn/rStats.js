@@ -400,8 +400,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Computation limits.** A call that would allocate more than 2^24 values in one array, or run for more than about\n  10 seconds, throws a RangeError before it allocates or computes (exact tests suggest `exact: false`); R computes most\n  of these however long they take, or runs out of memory. The bounds are listed in\n  [performance.md](performance.md#limits) and described with R's behaviour under\n  [Hypothesis tests](#hypothesis-tests-1) and [Random numbers](#random-numbers) below.",
-        "ja": "- **計算量の上限。** 1 本の配列に 2^24 個を超える値を確保する呼び出しや、10 秒ほどを超えて走る呼び出しは、確保や計算の前に\n  RangeError を投げます (正確な検定では `exact: false` を案内します)。R はその多くを、時間がかかっても計算するか、メモリが\n  足りなくなります。上限の一覧は [performance.md](performance.md#上限) にあり、R の動作を含めた説明は下の\n  [仮説検定](#仮説検定-1) と [乱数](#乱数) にあります。"
+        "en": "- **Computation limits.** A call that would allocate more than 2^24 values in one array, or run for more than about\n  10 seconds, throws a RangeError before it allocates or computes (exact tests suggest `exact: false`); R computes most\n  of these however long they take, or runs out of memory. The bounds are listed in\n  [performance.md](performance.md#limits) and described with R's behaviour under\n  [Hypothesis tests](#design-choice-hypothesis-tests) and [Random numbers](#design-choice-random-numbers) below.",
+        "ja": "- **計算量の上限。** 1 本の配列に 2^24 個を超える値を確保する呼び出しや、10 秒ほどを超えて走る呼び出しは、確保や計算の前に\n  RangeError を投げます (正確な検定では `exact: false` を案内します)。R はその多くを、時間がかかっても計算するか、メモリが\n  足りなくなります。上限の一覧は [performance.md](performance.md#上限) にあり、R の動作を含めた説明は下の\n  [仮説検定](#design-choice-hypothesis-tests) と [乱数](#design-choice-random-numbers) にあります。"
       },
       "functions": [],
       "rFunctions": [],
