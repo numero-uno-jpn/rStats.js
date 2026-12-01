@@ -391,8 +391,8 @@ export interface SpecArResult {
 
 /**
  * The spectral density of an autoregression fitted to x (or of an {@link ar} fit): var.pred / |1 - sum a_k
- * e^{-2 pi i f k}|^2 / frequency at nFreq frequencies from 0 to frequency / 2. Equivalent to R's `spec.ar()` (the numbers;
- * nothing is drawn).
+ * e^{-2 pi i f k}|^2 / frequency at nFreq frequencies from 0 to frequency / 2. Equivalent to R's `spec.ar()`. Only the
+ * numbers: nothing is drawn.
  *
  * @example
  * ```ts
@@ -400,7 +400,7 @@ export interface SpecArResult {
  *   1.8, 2.7, 3.0, 2.3, 2.0, 2.0, 2.9, 2.9, 2.7, 2.7, 2.3, 2.6, 2.4, 1.8, 1.7, 1.5, 1.4, 2.1, 3.3, 3.5, 3.5, 3.1, 2.6, 2.1,
  *   3.4, 3.0, 2.9];
  * const s = specAr(lh, { nFreq: 3 });
- * [s.order, ...s.spec]; // [3, 0.48246, 0.67993, 0.088215]
+ * [s.order, ...s.spec]; // [3, 0.48246, 0.11858, 0.088215]
  * ```
  *
  * @throws RangeError for an order below 1 or not below the length, nFreq below 1, or the errors of {@link ar}.
