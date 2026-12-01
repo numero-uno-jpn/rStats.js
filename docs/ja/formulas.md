@@ -25,7 +25,7 @@ predict(fit, { x: [5, 16] }).fit;    // x = 5 と 16 での当てはめた多項
 | 式の中 | 意味 |
 | --- | --- |
 | `log(x)`、`log(x, base = 2)`、`log2(x)`、`log10(x)`、`log1p(x)`、`exp(x)`、`expm1(x)`、`sqrt(x)`、`abs(x)` | 変換した列 |
-| `I(x^2)`、`I(x * z)`、`I(x > 6)`、`I((x - 10) * (x > 10))` | 算術 (`+ - * / ^ %% %/%`)、比較、`& | !` |
+| `I(x^2)`、`I(x * z)`、`I(x > 6)`、`I((x - 10) * (x > 10))` | 算術 (`+ - * / ^ %% %/%`)、比較、`& \| !` |
 | `poly(x, 2)`、`poly(x, 3, raw = TRUE)`、`poly(x, z, degree = 2)` | 直交多項式 (または素の累乗) |
 | `ns(x, df = 3)`、`ns(x, knots = c(10, 15))`、`bs(x, df = 5, degree = 2)` | 自然スプラインと B スプライン (`df`・`knots`・`degree`・`intercept`・`Boundary.knots`) |
 | `scale(x)`、`scale(x, center = FALSE)` | 中心化と尺度化 |
