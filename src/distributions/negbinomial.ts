@@ -190,7 +190,7 @@ function upperSeries(x: number, par: Params): number | undefined {
   return undefined;
 }
 
-function quantileRaw(p: number, par: Params, lowerTail: boolean, logP: boolean): number {
+function quantileSearch(p: number, par: Params, lowerTail: boolean, logP: boolean): number {
   // Starting value from the Cornish-Fisher expansion (p or q kept times 2^k: scaled back, 0 below the doubles; #103)
   const [kp, kq] = par.shift ?? [0, 0];
   const prob = kp > 0 ? unshift(par.pd, kp).value : par.pd[0] + par.pd[1];
@@ -213,8 +213,8 @@ function quantileRaw(p: number, par: Params, lowerTail: boolean, logP: boolean):
     // -log q = log(1 + p/q) (taking log of a rounded q loses digits for small p)
     const g = qgamma1(p, par.size, 1, lowerTail, logP);
     y0 = g / Math.log1p(prob / qv);
-    // A finite gamma quantile divided by a tiny -log q beyond the doubles: so is the quantile (the distribution
-    // function cannot be evaluated out there; qnbinom(2.2e-284, 2.7e37, { prob: 1.9e-279 }) threw a TypeError)
+    // A finite gamma quantile divided by a tiny -log q beyond the doubles: so is the quantile below size 2^960 (larger
+    // sizes are redone by quantileRaw); qnbinom(2.2e-284, 2.7e37, { prob: 1.9e-279 }) threw a TypeError out there
     if (y0 === Infinity && g > 0 && Number.isFinite(g)) return Infinity;
   } else {
     const z = qnorm(p, { lowerTail, logP });
@@ -231,6 +231,35 @@ function quantileRaw(p: number, par: Params, lowerTail: boolean, logP: boolean):
     lo: 0,
     hi: Infinity,
   });
+}
+
+/** Sizes from which a search without a finite answer is repeated for a quarter of the size (quantileRaw) */
+const QUARTER_MIN_SIZE = 2 ** 960;
+/** |log p| beyond which the quarter size takes log p / 4 (quantileRaw) */
+const QUARTER_DEEP_LOG = 1e100;
+
+/**
+ * The quantile by the integer search; where that gives no finite answer and size >= 2^960, 4 times the quantile of
+ * Y ~ NB(size / 4, prob). Near the largest double the search failed although the quantile is below it: pnbinom is NaN
+ * where size + y overflows, and for prob < 0.05 the gamma starting value lies up to prob / 2 above the quantile and
+ * overflowed first (qnbinom(0.5, 7.3e306, { prob: 0.04 }) was NaN and qnbinom(0.5, 7.4e306, { prob: 0.04 }) Infinity
+ * for about 24 size). Y needs y / 4, and size / 4 + y / 4 stays finite up to twice the quantile (powers of 2: exact).
+ *
+ * Why 4 Y has the same quantile: the search fails only where the quantile is near or beyond the largest double, so
+ * (central p) the mean and size are both above 2^960 and size (1 - prob) = mean prob is above 2^959: the standard
+ * deviation of X is below 2^-479 of its mean, and that of 4 Y twice it. For |log p| <= 1e100 both quantiles lie within
+ * 1.5e50 standard deviations of the mean, inside one spacing of the doubles (2^-53 relative), and both searches return
+ * the same double: the one at or above the mean, at which both distribution functions are 1/2 within 2^-470 (they
+ * differ only if some other double is within 1e50 standard deviations of the mean, a chance below 1e-78 per call). Deep
+ * in a tail (|log p| > 1e100; then the mean may be small) log P[X <= y] = 4 log P[Y <= y / 4] + O(log size), as the
+ * cumulant generating function is linear in size (Chernoff), so Y takes log p / 4: O(log size) is far below the
+ * rounding of log p there. Results that were finite are not touched
+ */
+function quantileRaw(p: number, par: Params, lowerTail: boolean, logP: boolean): number {
+  const q = quantileSearch(p, par, lowerTail, logP);
+  if (Number.isFinite(q) || !(par.size >= QUARTER_MIN_SIZE)) return q;
+  const target = logP && p < -QUARTER_DEEP_LOG ? p / 4 : p;
+  return 4 * quantileSearch(target, { ...par, size: par.size / 4 }, lowerTail, logP);
 }
 
 /**
