@@ -376,7 +376,9 @@ export interface InterpSplineOptions {
 /**
  * The natural cubic interpolation spline through (x, y) (second derivative 0 at the ends, linear beyond them).
  * Equivalent to `splines::interpSpline()` in R. Unlike R, a scale of x of 1e8 or 1e-8 works (R: "system is
- * computationally singular"); R's `period` (ignored by R) and `ord` (failing in R) are not offered.
+ * computationally singular"); beyond about 1e+-100 the polynomial pieces' coefficients (in units of 1 / x^3) leave
+ * the range of the doubles (the B-spline form, `bSpline: true`, does not). R's `period` (ignored by R) and `ord`
+ * (failing in R) are not offered.
  *
  * @example
  * ```ts

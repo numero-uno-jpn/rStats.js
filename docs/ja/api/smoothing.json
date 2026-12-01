@@ -915,9 +915,9 @@
     "ja": "点が 4 つ未満、x の重複、または欠測値か無限大の値があるときは RangeError です。"
   },
   "interpSpline#summary": {
-    "hash": "4666f58ddee2",
-    "en": "The natural cubic interpolation spline through (x, y) (second derivative 0 at the ends, linear beyond them).\nEquivalent to `splines::interpSpline()` in R. Unlike R, a scale of x of 1e8 or 1e-8 works (R: \"system is\ncomputationally singular\"); R's `period` (ignored by R) and `ord` (failing in R) are not offered.",
-    "ja": "(x, y) を通る自然 3 次補間スプラインです (両端で 2 階微分が 0、その外側では線形)。`splines::interpSpline()` と同等です。R と違い、x の尺度が 1e8 や 1e-8 でも動作します (R: \"system is computationally singular\")。R の `period` (R では無視されます) と `ord` (R では失敗します) は用意していません。"
+    "hash": "aed9c3b629d4",
+    "en": "The natural cubic interpolation spline through (x, y) (second derivative 0 at the ends, linear beyond them).\nEquivalent to `splines::interpSpline()` in R. Unlike R, a scale of x of 1e8 or 1e-8 works (R: \"system is\ncomputationally singular\"); beyond about 1e+-100 the polynomial pieces' coefficients (in units of 1 / x^3) leave\nthe range of the doubles (the B-spline form, `bSpline: true`, does not). R's `period` (ignored by R) and `ord`\n(failing in R) are not offered.",
+    "ja": "(x, y) を通る自然 3 次補間スプラインです (両端で 2 階微分が 0、その外側では線形)。`splines::interpSpline()` と同等です。R と違い、x の尺度が 1e8 や 1e-8 でも動作します (R: \"system is computationally singular\")。およそ 1e±100 を超えると、多項式の区間の係数 (単位は 1 / x^3) が倍精度の範囲を出ます (B-スプラインの形、`bSpline: true` では出ません)。R の `period` (R では無視されます) と `ord` (R では失敗します) は用意していません。"
   },
   "isoreg#@example": {
     "hash": "f2167be5edf2",

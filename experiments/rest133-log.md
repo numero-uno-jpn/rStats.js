@@ -480,3 +480,21 @@ scale of x, of y (gof by c^2) and of the weights.
   pairs' diagonals, ranked by the loss of their ridge function, the best three searched: two supsmu terms 0.0347
   against R's 0.0351, one term (from three) 6.2824 against 6.2798; one term alone 6.16 against R's 54.95 (R's search
   stops at a worse direction). Splines of df 6 with two terms remain 15 % above R's (0.732 against 0.638).
+
+## 11. The edge cases of every public function (session 52, 2026-12-01)
+
+Probes (scales 1e+-8 to 1e+-300, shifts 1e8 and 1e12, short and degenerate input, large sizes) for the splines,
+medpolish, line and free1way (ppr: section 10; the ANOVA helpers on strata: section 7):
+- bs, ns, backSpline and periodicSpline are invariant to the scale of x to 1e+-150 (4e-16); shifts of 1e8 and 1e12
+  carry only the rounding of the shifted data (6e-10 and 5e-6).
+- interpSpline: invariant at 1e+-8 (R fails there: "system is computationally singular"), but at 1e150 the prediction
+  was 13 % off and at 1e-150 infinite: the polynomial pieces' coefficients are in units of 1 / x^3 (1e-450 underflows,
+  1e450 overflows), a limit of the representation that R shares; the B-spline form (bSpline: true) is unaffected
+  (1.6e-13). Documented in the function's description, not changed.
+- medpolish, line: effects and coefficients scale exactly with y (and x) to 1e+-300; line is exactly shift-invariant;
+  free1way's coefficient is unchanged by any scale and a shift of 1e12 (only the order matters).
+- Degenerate input: R's errors (no non-missing values, fewer than 4 points, repeated x), NaN rows of bs for NaN,
+  medpolish of 1 x 1, line of 2 points and of constant x (NaN). Large sizes: bs of 1e5 values 0.11 s, interpSpline
+  through 1e5 points 0.02 s, medpolish 300 x 300 0.05 s, free1way of 2000 observations 1.3 s.
+
+The checks are test/rest133edge.test.ts.
