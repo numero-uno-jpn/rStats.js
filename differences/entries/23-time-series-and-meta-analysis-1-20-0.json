@@ -946,6 +946,7 @@
       },
       "tags": [
         "area:meta-analysis",
+        "area:smoothing",
         "pkg:base-r",
         "topic:ties"
       ]

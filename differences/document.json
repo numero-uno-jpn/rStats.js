@@ -6674,6 +6674,124 @@
         "en": [],
         "ja": []
       }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Smoothing (1.30.0)",
+        "ja": "## 平滑化 (1.30.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0901",
+      "before": {
+        "en": [
+          "",
+          "`runmed`, `smoothEnds`, `tukeySmooth` (R's `smooth`), `ksmooth`, `isoreg`, `smoothSpline` with `predictSmoothSpline` and",
+          "`nknotsSmspl`, `loess` with `predictLoess`, `anovaLoess` and `loessSmooth`, and `supsmu` (with `wt` and `periodic`) in the new",
+          "entry `/smoothing`; the behaviour, checked against R 4.6.2, is in [oracle/smooth130-behaviour.md](../oracle/smooth130-behaviour.md)",
+          "and [experiments/smooth130-log.md](../experiments/smooth130-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "新しい入口 `/smoothing` の `runmed`・`smoothEnds`・`tukeySmooth` (R の `smooth`)・`ksmooth`・`isoreg`・`smoothSpline` と",
+          "`predictSmoothSpline`・`nknotsSmspl`、`loess` と `predictLoess`・`anovaLoess`・`loessSmooth`、`supsmu` (`wt` と `periodic` つき)。",
+          "R 4.6.2 と照合した振る舞いは [oracle/smooth130-behaviour.md](../../oracle/smooth130-behaviour.md) と",
+          "[experiments/smooth130-log.md](../../experiments/smooth130-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0902",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0903",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0904",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0905",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0906",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0907",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0908",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0909",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0910",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0911",
+      "before": {
+        "en": [],
+        "ja": []
+      }
     }
   ],
   "after": {

@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (41)
+- [R の誤り](#r-bug) (44)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (252)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (135)
-- [意図的な違い](#design-choice) (405)
+- [意図的な違い](#design-choice) (411)
 - [R に合わせた挙動](#matched) (44)
-- [対応していないもの](#unsupported) (20)
-- [補足](#note) (3)
+- [対応していないもの](#unsupported) (21)
+- [補足](#note) (4)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -160,6 +160,16 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0106 |  | `optim(method = "CG")` | **R:** cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 5.6e-14。(-1.2, 1) からの Rosenbrock は maxit 100 で値 3.1)<br>**rStats.js:** 始点と受け入れた点を通る放物線の最小点を試す (評価 8 回、値 1.8e-25。Rosenbrock は 5.3e-8)。経路は R と違う | R の誤り: 確定; 報告: R024 |
 | D0374 |  | `integrate(f, 0, -Inf)`、`integrate(f, Inf, 1)`、`integrate(f, Inf, -Inf)`、`integrate(f, Inf, Inf)` | **R:** (0, Inf)、(-Inf, 1)、(-Inf, Inf)、(-Inf, Inf) での積分。無限大の端点の符号を見ない<br>**rStats.js:** (-Inf, 0)、(1, Inf)、(-Inf, Inf) での積分の符号を反転したもの、および 0 | R の誤り: 確定; 報告: R037 |
 | D0574 |  | 3 次 Hermite スプラインの 3 階微分 | (`splinefunH` と、`method: "monoH.FC"` の `splinefun` で`deriv = 3`): rStats.js は数学的に正しい値、幅 h の区間で (6 m_i + 6 m_{i+1} − 12 δ) / h² を返します。R (4.5.2 と R-devel) は h で 1 回しか割らず、その h 倍を返します。R のバグと思われます。幅 1 の区間では両者は一致します。たとえば `splinefunH(c(0, 2), c(0, 0), c(1, 1))(1, deriv = 3)` は、R では6、rStats.js では 3 です。 | R の誤り: 疑い; 報告: R011 |
+
+<a id="r-bug-general"></a>
+
+### 全般 (ライブラリ全体)
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0904 | 1.30.0 | span > 1 の loess | 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を使います (p = 2 のときだけ同じ。p = 1 と 3 では当てはめが 3e-3 から 1.5e-2 ずれる)。 | smoothing; R: R 本体; R の誤り: 疑い |
+| D0907 | 1.30.0 | smooth (tukeySmooth) | R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。またendrule "copy" の複合の種類では、S を do.ends を反転して実行します (既定で入り、与えると切れる)。rStats.js は後の段を常に実行し、"copy" は写し、doEnds は与えたとおりです。ヘルプとは違って R は 3 つの平らな箇所を分けませんが、そこは R と同じにしています。 | smoothing; R: R 本体; R の誤り: 疑い |
+| D0908 | 1.30.0 | na.action = "na.omit" の runmed | R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果(欠測でない値の平滑を、その位置に) を返します。 | smoothing; R の誤り: 疑い |
 
 <a id="r-fails"></a>
 
@@ -1376,6 +1386,12 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0399 |  | NA は NaN で表します | R は `NA` と `NaN` を区別します (たとえば `table` と `unique` は別々に数える)が、rStats.js には `NaN` が 1 つしかありません。 |  |
 | D0402 |  | 計算量の上限 | 1 本の配列に 2^24 個を超える値を確保する呼び出しや、10 秒ほどを超えて走る呼び出しは、確保や計算の前にRangeError を投げます (正確な検定では `exact: false` を案内します)。R はその多くを、時間がかかっても計算するか、メモリが足りなくなります。上限の一覧は [performance.md](performance.md#上限) にあり、R の動作を含めた説明は下の[仮説検定](#仮説検定-1) と [乱数](#乱数) にあります。 | R: R 本体 |
+| D0901 | 1.30.0 | smooth.spline は R の内部の近似を再現します | 正確な積分では 1/3 のところを 0.333 とする罰則 (当てはまりは正確な罰則付きスプラインから 1e-4 ずれる)、lambda = r 256^(3 spar - 1) の比を対角の 3 から nk - 3 で計算すること (ヘルプは全体のトレース)、探索の最後の点の当てはめを返すこと (lambda は最良の spar のものから 5.5e-4 ずれる)。spar・lambda・df が R と同じ意味になるようにするためです。R の出力から見つけ、R の出力だけから導き直しました。 | smoothing; R: R 本体 |
+| D0902 | 1.30.0 | loess の統計量は正確な値です | 演算子そのものの trace.hat・one.delta・two.delta (R の `statistics = "exact"`)。R の既定はone.delta と two.delta を近似します (Cleveland と Grosse 1991): 中央値で -0.06%、小さな span では -14% と -19% まで。そのため s・標準誤差・自由度・anova の F は R の既定からその分ずれます。 | smoothing; R: R 本体 |
+| D0903 | 1.30.0 | 2 から 4 個の予測変数の loess は直接の面を使います | R の既定は 2 次元以上でも k-d 木で補間しますが、それは再現していません(直接の面から y の範囲の 1.4% から 6.2%、トレースで最大 10%)。予測変数が 1 個なら補間面は R と同じです (1e-13)。 | smoothing; R: R 本体 |
+| D0905 | 1.30.0 | symmetric 族の loess の s | は Cleveland の擬似値による近似です。R の規則は見つかっていません (cars で R は 13.47)。当てはめ値・頑健化の反復・統計量 (R と同じくガウスの演算子のもの) は R と同じです。 | smoothing; R: R 本体 |
+| D0909 | 1.30.0 | supsmu | 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことがある)。 | smoothing; R: R 本体 |
+| D0910 | 1.30.0 | R の偶然の振る舞いの箇所は誤りに | 長さの違う x と y の ksmooth (R は y の先を読む)、減少する range.x の ksmooth (R はすべてNA)、lambda = 0 または 1e10 を超える smooth.spline。3 個未満の値の smoothEnds はその値を返します (R は内部の誤り)。 | smoothing; R: R 本体 |
 
 <a id="matched"></a>
 
@@ -1597,7 +1613,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0816 | 1.20.0 | `netmeasures` | 図。`netmeasures` の平均経路長と最小並列性 (直接のエビデンスの割合だけを返します)。`supsmu` は同じ x を別の点として扱います (R は重複のない x を返します)。 | R: R 本体 |
+| D0816 | 1.20.0 | `netmeasures` | 図。`netmeasures` の平均経路長と最小並列性 (直接のエビデンスの割合だけを返します)。`supsmu` は同じ x を別の点として扱います (R は重複のない x を返します)。 | smoothing; R: R 本体 |
 | D0884 | 1.27.0 |  | 提供しないもの: rma.mv の既知の相関行列 (`R`、`Rscale`)、空間・CAR・GEN の構造、`sparse`、`cvvc`。robust のclubSandwich (CR2)。vcalc の群との `time2` と `rvars`。rma.glmm の試験的な尺度 (RR・RD・PLN・PR) とほかの当てはめのパッケージ。rma.mh・rma.peto の leave1out と cumul。図そのもの。 |  |
 
 <a id="unsupported-estimated-marginal-means"></a>
@@ -1649,6 +1665,14 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0834 | 1.22.0 | 対応しないもの | `survreg` の `cluster()` (その頑健な分散)、層・クラスター・計数過程のデータのある Cox の fit への `survfit`、オフセットのない fit (lmer・rlm・rq・multinom・betareg・tobit・manova: エラーで知らせます) の `offset()`、`aggregate()` の中の呼び出し、バッククォートの名前、[モデル式](formulas.md) にない関数。 | 生存時間解析; R: betareg |
 
+<a id="unsupported-general"></a>
+
+### 全般 (ライブラリ全体)
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0911 | 1.30.0 |  | 含めていないもの: smooth.spline の keep.stuff・auxM、同じ x のある cv = TRUE の厳密な一致 (平らな基準で Brent の経路が R と分かれる)、図としての scatter.smooth (その曲線は loessSmooth)、図の関数、疎な出力。 |  |
+
 <a id="note"></a>
 
 ## 補足
@@ -1671,6 +1695,14 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0517 |  | テストでの R との比較 | よく当てはまるモデルの残差は y − mu で桁落ちするので、max(\|y\|, \|mu\|) (残差の種類ごとに同じ倍率をかけたもの) に対する相対誤差で比べます。逸脱度残差と逸脱度は y/mu の対数の丸めに対して、0 に近い線形予測子は \|x_j b_j\| の和に対して比べます。これを超えて R と 1e-12 より大きく違うのは 3 種類です。完全分離と準完全分離では推定値が無限遠にあり、係数は反復が止まった位置の値です (4e-11 まで一致し、重み exp(−\|eta\|) とそれに依存する量、たとえば hat 値は 1.5e-9 まで)。境界で止まり、平均が値域の端から 1e-8 以内にある当てはめ (mu が 1 に近い log リンクの二項分布、mu が0 に近い identity リンクの Poisson) では、その平均は桁落ちの結果で、eps とその条件数の積までしか決まりません (3.9e-14 の平均に依存する標準誤差で最大 7.3e-4)。gaussian の完全な当てはめの AIC は、丸め誤差だけの逸脱度の n log です。 |  |
 | D0894 | 1.29.0 | glm の影響診断は R 4.6 の定義 | 作業残差と重み (`weighted.residuals`) による lm の式、rstudent はピアソン残差から、二項とポアソンでは dfbetas・dffits・rstudent で sigma(i) = 1、covratio の t は重み付き作業残差から。R の以前の版は Williams の尤度残差を使っていました。 |  |
+
+<a id="note-general"></a>
+
+### 全般 (ライブラリ全体)
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0906 | 1.30.0 | 同順位が多い小さなセルの loess の補間面 | (floor(n span cell) <= 3、例えば span 0.3 の cars): R の頂点は見つかっておらず、当てはめが違います (その例で 0.8)。セルあたり 4 点以上なら R と同じです。 | smoothing; R: R 本体 |
 
 <a id="appendix-a"></a>
 
@@ -1707,6 +1739,7 @@ rStats.js にない R の機能。
 | メタ分析の続き (1.27.0) | `/tests` の `rmaMh`、`rmaPeto`、`rmaGlmm`、`rmaMv` と `profileRmaMv`・`confintRmaMv`・`predictRmaMv`・`robustRma`・`vcalc`、`ranktest`、`/emmeans` の `emmprep`、`/plot` の `labbePlotData`・`baujatPlotData` と forestPlotData の metaforの当てはめ ([手引き 5](guide/05-meta-analysis.md) も参照)。metafor 5.2.1・meta 8.5.0・lme4・BiasedUrn (R 4.6.2) と照合した挙動は [oracle/meta127-behaviour.md](../../oracle/meta127-behaviour.md) と[experiments/meta127-log.md](../../experiments/meta127-log.md) にあります。 |
 | 検定の残り (1.28.0) | `/tests` の `kwAllPairsConoverTest`・`kwManyOneConoverTest`・`kwAllPairsNemenyiTest`・`frdAllPairsConoverTest`・`frdAllPairsNemenyiTest`・`frdManyOneNemenyiTest`・`williamsTest`・`shirleyWilliamsTest`・`scheffeTest`・`scheffePostHoc`・`kendallW`・`varRoc`・`covRoc`・`powerRocTest` と、`ciAuc`・`rocTest` の部分 AUC と座標の検定、`/plot` の`blandAltmanPlotData`・`qccPlotData`・`cusumPlotData`・`ewmaPlotData` ([手引き 6](guide/06-posthoc-agreement-diagnosis.md)も参照)。PMCMRplus 1.9.12・irr 0.85・DescTools 0.99.60・pROC 1.19.1 (R 4.6.2) と照合した振る舞いは[oracle/tests128-behaviour.md](../../oracle/tests128-behaviour.md) と [experiments/tests128-log.md](../../experiments/tests128-log.md)にあります。 |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | `/tests` の `lmInfluence`・`lmDfbeta`・`lmDfbetas`・`lmDffits`・`lmCovratio`・`lmInfluenceMeasures`・glm の同じもの・`glmRstudent`、`/descriptive` の `xtabs`・`ftable`・`addmargins`・`propTable`・`marginTable`、`/multivariate` の `mahalanobis`・`covWt`・`cov2cor`・`princomp`・`varimax`・`promax`、`/distributions` の `psmirnov`・`qsmirnov`・`rsmirnov`・`pbirthday`・`qbirthday`・`rWishart`。R 4.6.2 と照合した振る舞いは [oracle/core129-behaviour.md](../../oracle/core129-behaviour.md) と[experiments/core129-log.md](../../experiments/core129-log.md) にあります。 |
+| 平滑化 (1.30.0) | 新しい入口 `/smoothing` の `runmed`・`smoothEnds`・`tukeySmooth` (R の `smooth`)・`ksmooth`・`isoreg`・`smoothSpline` と`predictSmoothSpline`・`nknotsSmspl`、`loess` と `predictLoess`・`anovaLoess`・`loessSmooth`、`supsmu` (`wt` と `periodic` つき)。R 4.6.2 と照合した振る舞いは [oracle/smooth130-behaviour.md](../../oracle/smooth130-behaviour.md) と[experiments/smooth130-log.md](../../experiments/smooth130-log.md) にあります。 |
 
 <a id="appendix-b"></a>
 

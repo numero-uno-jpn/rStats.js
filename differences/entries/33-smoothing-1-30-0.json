@@ -1,0 +1,541 @@
+{
+  "section": {
+    "en": "Smoothing (1.30.0)",
+    "ja": "平滑化 (1.30.0)"
+  },
+  "entries": [
+    {
+      "id": "D0901",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **smooth.spline reproduces R's internal approximations**: the penalty with 0.333 where the exact integral has 1/3 (the\n  fit 1e-4 from the exact penalised spline), the ratio of lambda = r 256^(3 spar - 1) over the diagonals 3 to nk - 3 (the\n  help page says the full traces) and the fit of the last point of the search (lambda 5.5e-4 from the best spar's): so that\n  spar, lambda and df mean what they mean in R. Found from R's output and derived again from it alone.",
+        "ja": "- **smooth.spline は R の内部の近似を再現します**: 正確な積分では 1/3 のところを 0.333 とする罰則 (当てはまりは正確な罰則付き\n  スプラインから 1e-4 ずれる)、lambda = r 256^(3 spar - 1) の比を対角の 3 から nk - 3 で計算すること (ヘルプは全体のトレース)、\n  探索の最後の点の当てはめを返すこと (lambda は最良の spar のものから 5.5e-4 ずれる)。spar・lambda・df が R と同じ意味になるように\n  するためです。R の出力から見つけ、R の出力だけから導き直しました。"
+      },
+      "functions": [
+        "smoothSpline"
+      ],
+      "rFunctions": [
+        "smooth.spline()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:exact"
+      ]
+    },
+    {
+      "id": "D0902",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **loess's statistics are exact**: trace.hat, one.delta and two.delta of the operator itself (R's `statistics = \"exact\"`).\n  R's default approximates one.delta and two.delta (Cleveland and Grosse 1991): -0.06% in the median, down to -14% and -19%\n  for small spans, so s, the standard errors, the degrees of freedom and anova's F differ from R's default by as much.",
+        "ja": "- **loess の統計量は正確な値です**: 演算子そのものの trace.hat・one.delta・two.delta (R の `statistics = \"exact\"`)。R の既定は\n  one.delta と two.delta を近似します (Cleveland と Grosse 1991): 中央値で -0.06%、小さな span では -14% と -19% まで。そのため s・\n  標準誤差・自由度・anova の F は R の既定からその分ずれます。"
+      },
+      "functions": [
+        "loess",
+        "predictLoess",
+        "anovaLoess"
+      ],
+      "rFunctions": [
+        "loess()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0903",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **loess with two to four predictors uses the direct surface**: R's default interpolates over a k-d tree in two or more\n  dimensions too, which is not reproduced (1.4% to 6.2% of the range of y from the direct surface, the trace up to 10%).\n  With one predictor the interpolated surface is R's (1e-13).",
+        "ja": "- **2 から 4 個の予測変数の loess は直接の面を使います**: R の既定は 2 次元以上でも k-d 木で補間しますが、それは再現していません\n  (直接の面から y の範囲の 1.4% から 6.2%、トレースで最大 10%)。予測変数が 1 個なら補間面は R と同じです (1e-13)。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [
+        "loess()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0904",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **loess with span > 1**: the neighbourhood radius is the largest distance times span^(1/p), as R's help page says. R uses\n  sqrt(span) for every number of predictors p (the same for p = 2 only; 3e-3 to 1.5e-2 apart in the fits for p = 1 and 3).",
+        "ja": "- **span > 1 の loess**: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を\n  使います (p = 2 のときだけ同じ。p = 1 と 3 では当てはめが 3e-3 から 1.5e-2 ずれる)。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [
+        "loess()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/smooth130-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0905",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **loess's s for the symmetric family** is from Cleveland's pseudovalues, an approximation: R's rule was not found (13.47\n  for cars in R). The fitted values, the robustness iterations and the statistics (of the Gaussian operator, as R) are R's.",
+        "ja": "- **symmetric 族の loess の s** は Cleveland の擬似値による近似です。R の規則は見つかっていません (cars で R は 13.47)。当てはめ値・\n  頑健化の反復・統計量 (R と同じくガウスの演算子のもの) は R と同じです。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [
+        "loess()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D0906",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **loess's interpolated surface with small cells dominated by ties** (floor(n span cell) <= 3, e.g. cars with span 0.3):\n  R's vertices there were not found and the fit differs (0.8 for that example); from 4 points per cell on it is R's.",
+        "ja": "- **同順位が多い小さなセルの loess の補間面** (floor(n span cell) <= 3、例えば span 0.3 の cars): R の頂点は見つかっておらず、\n  当てはめが違います (その例で 0.8)。セルあたり 4 点以上なら R と同じです。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [
+        "loess()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D0907",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **smooth (tukeySmooth)**: R's flag of a changed S step is wrong in some cases and then skips the stages after it (it\n  returns the 3R stage), and its compound kinds with endrule \"copy\" run S with do.ends switched (on by default, off when\n  given). rStats.js always runs the later stages, \"copy\" copies and doEnds is as given. R does not split flats of three\n  values either, although its help page says it does; rStats.js does as R there.",
+        "ja": "- **smooth (tukeySmooth)**: R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また\n  endrule \"copy\" の複合の種類では、S を do.ends を反転して実行します (既定で入り、与えると切れる)。rStats.js は後の段を常に実行し、\n  \"copy\" は写し、doEnds は与えたとおりです。ヘルプとは違って R は 3 つの平らな箇所を分けませんが、そこは R と同じにしています。"
+      },
+      "functions": [
+        "tukeySmooth"
+      ],
+      "rFunctions": [
+        "smooth()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/smooth130-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0908",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **runmed with na.action = \"na.omit\"**: R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives the\n  documented result (the smoother of the values present, at their positions).",
+        "ja": "- **na.action = \"na.omit\" の runmed**: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果\n  (欠測でない値の平滑を、その位置に) を返します。"
+      },
+      "functions": [
+        "runmed"
+      ],
+      "rFunctions": [
+        "runmed()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/smooth130-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "topic:large",
+        "topic:missing",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D0909",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found).",
+        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。"
+      },
+      "functions": [
+        "supsmu"
+      ],
+      "rFunctions": [
+        "supsmu()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:ties",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0910",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- **Errors where R's behaviour is an accident**: ksmooth with x and y of different lengths (R reads beyond y), ksmooth with\n  a decreasing range.x (R: NA everywhere), smooth.spline with lambda = 0 or beyond 1e10; smoothEnds on fewer than three\n  values returns them (R: internal errors).",
+        "ja": "- **R の偶然の振る舞いの箇所は誤りに**: 長さの違う x と y の ksmooth (R は y の先を読む)、減少する range.x の ksmooth (R はすべて\n  NA)、lambda = 0 または 1e10 を超える smooth.spline。3 個未満の値の smoothEnds はその値を返します (R は内部の誤り)。"
+      },
+      "functions": [
+        "ksmooth",
+        "smoothSpline",
+        "smoothEnds"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0911",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.30.0",
+      "text": {
+        "en": "- Not offered: smooth.spline's keep.stuff, auxM and the exactness of cv = TRUE with tied x (Brent's path differs from R's\n  on a flat criterion); scatter.smooth as a plot (loessSmooth gives its curve); the plot methods; sparse output.",
+        "ja": "- 含めていないもの: smooth.spline の keep.stuff・auxM、同じ x のある cv = TRUE の厳密な一致 (平らな基準で Brent の経路が R と\n  分かれる)、図としての scatter.smooth (その曲線は loessSmooth)、図の関数、疎な出力。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/smooth130-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "topic:ties"
+      ]
+    }
+  ]
+}
