@@ -203,7 +203,9 @@ export function specPgram(x: readonly number[] | readonly (readonly number[])[],
       v = v.map((y) => y - xm);
     }
     v = specTaper(v, taper);
-    const big = Math.max(...v.map((y) => Math.abs(y)).filter(Number.isFinite), 0);
+    // (a loop: Math.max(...v) overflows the call stack for about 1e5 values and more)
+    let big = 0;
+    for (const y of v) { const a = Math.abs(y); if (a > big && Number.isFinite(a)) big = a; }
     const e = big > 0 ? Math.round(Math.log2(big)) : 0;
     scales.push(2 ** e);
     return v.map((y) => y / 2 ** e);
@@ -342,7 +344,12 @@ export function cpgram(x: readonly number[], options: CpgramOptions = {}): Cpgra
   const n = v0.length;
   if (n < 4) throw new RangeError("cpgram needs at least 4 values");
   const xm = v0.reduce((a, b) => a + b, 0) / n;
-  const v = specTaper(v0.map((t) => t - xm), taper);
+  // the centred series divided by a power of two near its largest value (exact; the cumulative periodogram is a ratio):
+  // the squares of the transform neither overflow nor underflow (1.32.0: NaN for x scaled by 1e300)
+  let big = 0;
+  for (const t of v0) { const a = Math.abs(t - xm); if (a > big && Number.isFinite(a)) big = a; }
+  const sc = big > 0 ? 2 ** Math.round(Math.log2(big)) : 1;
+  const v = specTaper(v0.map((t) => (t - xm) / sc), taper);
   const f = fft(v);
   let npts = Math.floor(n / 2) + 1;
   const y = Array.from({ length: npts }, (_, j) => (j === 0 ? 0 : (f.re[j]! ** 2 + f.im[j]! ** 2) / n));

@@ -2,14 +2,14 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-934 entries (532 list items, 402 table rows) and 44 reports.
+935 entries (533 list items, 402 table rows) and 44 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
 | `r-inaccurate` | 135 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 253 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-fails` | 254 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 52 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 423 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 44 | rStats.js deliberately matches R, including R's quirks |
@@ -20,7 +20,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 875 | not a question of a bug in R |
+| `n/a` | 876 | not a question of a bug in R |
 | `suspected` | 14 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 38 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-934 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+935 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -68,7 +68,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | R's own statistics, small and much used (1.29.0) | 9 |  |  | 2 | 5 |  | 1 | 1 |
 | Smoothing (1.30.0) | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | Optimisation and likelihood (1.31.0) | 10 |  | 1 | 3 | 5 |  | 1 |  |
-| Spectra, kernels and state-space models (1.32.0) | 13 |  |  | 5 | 7 |  | 1 |  |
+| Spectra, kernels and state-space models (1.32.0) | 14 |  | 1 | 5 | 7 |  | 1 |  |
 
 ## By area
 
@@ -95,13 +95,13 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Estimated marginal means (`estimated-marginal-means`) | 16 |  | 2 | 1 | 12 |  | 1 |  |
 | Causal inference (`causal-inference`) | 35 |  | 3 |  | 31 |  | 1 |  |
 | Multivariate analysis (`multivariate-analysis`) | 25 |  | 1 |  | 24 |  |  |  |
-| Time series (`time-series`) | 19 | 1 |  | 7 | 10 | 1 |  |  |
+| Time series (`time-series`) | 32 | 1 | 1 | 12 | 17 | 1 |  |  |
 | Smoothing (`smoothing`) | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | Plot data (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
 | Linear algebra (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
 | Numerical methods (`numerical-methods`) | 46 |  | 25 | 6 | 7 | 6 | 2 |  |
 | Model formulas (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
-| General (the whole library) (`general`) | 18 |  |  | 5 | 10 |  | 3 |  |
+| General (the whole library) (`general`) | 6 |  |  |  | 3 |  | 3 |  |
 
 ## By R package
 
@@ -176,14 +176,14 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 78 | extreme tails and tiny probabilities | 35 | 21 | 5 | 17 |  |  |  |
 | `cancellation` | 58 | digits lost by subtraction or near-equal values | 24 | 12 |  | 18 | 3 |  | 1 |
-| `overflow` | 242 | overflow and underflow beyond the double range | 27 | 159 |  | 55 | 1 |  |  |
-| `scale` | 120 | invariance under the units: data scaled by powers of ten or two, a large common value | 7 | 71 | 1 | 41 |  |  |  |
+| `overflow` | 243 | overflow and underflow beyond the double range | 27 | 160 |  | 55 | 1 |  |  |
+| `scale` | 121 | invariance under the units: data scaled by powers of ten or two, a large common value | 7 | 72 | 1 | 41 |  |  |  |
 | `ties` | 43 | ties and tied ranks | 2 | 7 | 5 | 20 | 5 | 3 | 1 |
 | `degenerate` | 106 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 10 | 21 | 5 | 61 | 8 |  | 1 |
 | `missing` | 49 | missing values (NA, NaN in data) |  | 10 | 4 | 30 | 3 | 2 |  |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 123 | checking of the input: what is an error in one and accepted in the other | 1 | 12 | 9 | 92 | 9 |  |  |
-| `convergence` | 120 | iterations and optimisers: where they stop, maxima, starting values | 22 | 20 | 8 | 58 | 8 | 2 | 2 |
+| `convergence` | 121 | iterations and optimisers: where they stop, maxima, starting values | 22 | 21 | 8 | 58 | 8 | 2 | 2 |
 | `random` | 70 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 3 | 8 | 3 | 50 | 1 | 5 |  |
 | `exact` | 45 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
 | `large` | 46 | large sizes: performance, memory, limits on sizes | 5 | 9 | 2 | 29 | 1 |  |  |
@@ -191,7 +191,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `output` | 107 | messages, warnings, printing and labels | 1 | 24 | 5 | 71 | 5 | 1 |  |
 | `intervals` | 74 | confidence and prediction intervals | 3 | 12 | 10 | 39 | 6 | 4 |  |
 | `p-values` | 82 | p-values and test statistics | 17 | 11 | 7 | 41 | 6 |  |  |
-| `r-version` | 41 | depends on the version of R or of the package | 11 | 8 | 7 | 10 | 4 |  | 1 |
+| `r-version` | 42 | depends on the version of R or of the package | 11 | 9 | 7 | 10 | 4 |  | 1 |
 | `platform` | 7 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
 | `weights` | 96 | weights (case, frequency, sampling) | 4 | 24 | 3 | 56 | 4 | 3 | 2 |
@@ -222,7 +222,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.29.0 | 9 |  |  | 2 | 5 |  | 1 | 1 |
 | 1.30.0 | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | 1.31.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |
-| 1.32.0 | 13 |  |  | 5 | 7 |  | 1 |  |
+| 1.32.0 | 14 |  | 1 | 5 | 7 |  | 1 |  |
 
 ## Reports to R and package authors
 

@@ -1415,9 +1415,9 @@
     "ja": "⟦code1⟧"
   },
   "convolve#@throws": {
-    "hash": "e5f32ffe05a0",
-    "en": "RangeError for unequal lengths with \"circular\", an empty y with \"open\" or \"filter\", or y longer than x with\n  \"filter\".",
-    "ja": "\"circular\" で長さが等しくない場合、\"open\" または \"filter\" で y が空の場合、または \"filter\" で y が x より長い場合は RangeError です。"
+    "hash": "3cb47171111f",
+    "en": "RangeError for unequal lengths with \"circular\", an empty x or y with \"open\" or \"filter\", or y longer than x with\n  \"filter\".",
+    "ja": "\"circular\" で長さが等しくない場合、\"open\" または \"filter\" で x か y が空の場合、または \"filter\" で y が x より長い場合は RangeError です。"
   },
   "convolve#summary": {
     "hash": "1dd58474b23f",

@@ -155,18 +155,26 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   if (obs.some((v) => !Number.isFinite(v))) throw new RangeError("infinite values in the series");
   if (obs.length < 2) throw new RangeError("StructTS needs at least 2 observed values");
   const mean = obs.reduce((a, b) => a + b, 0) / obs.length;
-  const vx = obs.reduce((a, b) => a + (b - mean) ** 2, 0) / (obs.length - 1) / 100;
-  if (!(vx > 0)) throw new RangeError("the series is constant: the variances cannot be estimated");
+  const vxY = obs.reduce((a, b) => a + (b - mean) ** 2, 0) / (obs.length - 1) / 100;
+  if (!(vxY > 0)) throw new RangeError("the series is constant: the variances cannot be estimated");
+  // The fit is made on z = (y - y[0]) / s, s a power of two near y's standard deviation (exact), and mapped back: the
+  // variances scale by s^2, the level shifts by y[0], the log-likelihood by -N log s (1.32.0: the Kalman filter's
+  // products of variances overflowed or underflowed for y scaled by 1e+-100, and a shift of 1e12 moved the fit, in R as
+  // well; the fit is now the same in any units)
+  const shift = y[0]!, sc = 2 ** Math.round(Math.log2(Math.sqrt(vxY * 100)));
+  y.forEach((v, i) => (y[i] = (v - shift) / sc));
+  const vx = vxY / (sc * sc);
   const names = NAMES[type];
   const np = names.length;
-  const fixed = options.fixed ?? new Array<number>(np).fill(NaN);
+  const fixed = (options.fixed ?? new Array<number>(np).fill(NaN)).map((v) => v / (sc * sc));
   if (fixed.length !== np) throw new RangeError(`'fixed' must have ${np} values (${names.join(", ")})`);
-  if (fixed.some((v) => !Number.isNaN(v) && !(v >= 0 && Number.isFinite(v)))) throw new RangeError("fixed variances must be finite and non-negative");
+  if ((options.fixed ?? []).some((v) => !Number.isNaN(v) && !(v >= 0 && Number.isFinite(v)))) throw new RangeError("fixed variances must be finite and non-negative");
   const free = fixed.map((v) => Number.isNaN(v));
   if (!free.some(Boolean)) throw new RangeError("all parameters were fixed");
-  const init = options.init ?? new Array<number>(np).fill(vx);
-  if (init.length !== np) throw new RangeError(`'init' must have ${np} values (${names.join(", ")})`);
-  if (init.some((v, i) => free[i] && !(v > 0 && Number.isFinite(v)))) throw new RangeError("starting values must be positive and finite");
+  const initY = options.init ?? new Array<number>(np).fill(vxY);
+  if (initY.length !== np) throw new RangeError(`'init' must have ${np} values (${names.join(", ")})`);
+  if (initY.some((v, i) => free[i] && !(v > 0 && Number.isFinite(v)))) throw new RangeError("starting values must be positive and finite");
+  const init = initY.map((v) => v / (sc * sc));
   const { p } = structure(type, f);
   const a0 = [y[0]!, ...new Array<number>(p - 1).fill(0)];
   const P0 = Array.from({ length: p }, () => new Array<number>(p).fill(1e6 * vx));
@@ -182,23 +190,24 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   const nf = start.length;
   const opt = optim(start, objective, { method: "L-BFGS-B", lower: new Array<number>(nf).fill(0), upper: new Array<number>(nf).fill(Infinity), ...(options.optimControl !== undefined ? { control: options.optimControl } : {}) });
   const variances = full(opt.par);
-  const model0 = modelOf(type, f, variances, a0, P0);
-  const [S1, S2, N] = pieces(y, model0);
-  const run = kalmanRun(y, model0, { nit: -1, update: true });
+  const modelZ = modelOf(type, f, variances, a0, P0);
+  const [S1, S2, N] = pieces(y, modelZ);
+  const run = kalmanRun(y, modelZ, { nit: -1, update: true });
   const stateNames = type === "level" ? ["level"] : type === "trend" ? ["level", "slope"] : ["level", "slope", "sea"];
   const fitted: Record<string, number[]> = {};
-  stateNames.forEach((s, j) => (fitted[s] = run.states.map((r) => r[j]!)));
+  stateNames.forEach((nm, j) => (fitted[nm] = run.states.map((r) => r[j]! * sc + (j === 0 ? shift : 0))));
   const warnings = opt.convergence === 0 ? [] : [`possible convergence problem: 'optim' gave code = ${opt.convergence} and message '${opt.message ?? ""}'`];
+  const logS = N * Math.log(sc);
   return {
-    coef: Object.fromEntries(names.map((nm, i) => [nm, variances[i]!])),
-    loglik: -0.5 * (S1 + S2) - 0.5 * N * Math.log(2 * Math.PI),
-    loglik0: -0.5 * (S1 + S2) + n * Math.log(2 * Math.PI),
+    coef: Object.fromEntries(names.map((nm, i) => [nm, variances[i]! * sc * sc])),
+    loglik: -0.5 * (S1 + S2) - 0.5 * N * Math.log(2 * Math.PI) - logS,
+    loglik0: -0.5 * (S1 + S2) + n * Math.log(2 * Math.PI) - logS,
     code: opt.convergence,
     residuals: run.resid,
     fitted,
-    model0,
-    model: run.mod!,
-    data: y,
+    model0: rescaleModel(modelZ, shift, sc),
+    model: rescaleModel(run.mod!, shift, sc),
+    data: Array.from(x),
     type,
     warnings,
   };
@@ -218,9 +227,22 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
  * @category Time series
  */
 export function tsSmooth(fit: StructTSResult): Record<string, number[]> {
-  const s = kalmanSmooth(fit.data, fit.model0, { nit: -1 });
+  // on the data in the units of the fit (as structTS: y = shift + sc z), mapped back
+  const obs = fit.data.filter((v) => !Number.isNaN(v));
+  const mean = obs.reduce((a, b) => a + b, 0) / obs.length;
+  const sd = Math.sqrt(obs.reduce((a, b) => a + (b - mean) ** 2, 0) / (obs.length - 1));
+  const shift = fit.data[0]!, sc = sd > 0 ? 2 ** Math.round(Math.log2(sd)) : 1;
+  const z = fit.data.map((v) => (v - shift) / sc);
+  const s = kalmanSmooth(z, rescaleModel(fit.model0, -shift / sc, 1 / sc), { nit: -1 });
   const stateNames = fit.type === "level" ? ["level"] : fit.type === "trend" ? ["level", "slope"] : ["level", "slope", "sea"];
-  return Object.fromEntries(stateNames.map((nm, j) => [nm, s.smooth.map((r) => r[j]!)]));
+  return Object.fromEntries(stateNames.map((nm, j) => [nm, s.smooth.map((r) => r[j]! * sc + (j === 0 ? shift : 0))]));
+}
+
+/** The model of y = shift + sc z from the model of z: the states times sc (the level also shifted), variances sc^2 */
+function rescaleModel(mod: StateSpaceModel, shift: number, sc: number): StateSpaceModel {
+  const s2 = sc * sc;
+  const sq = (m: number[][]): number[][] => m.map((r) => r.map((v) => v * s2));
+  return { ...mod, a: mod.a.map((v, j) => v * sc + (j === 0 ? shift : 0)), P: sq(mod.P), Pn: sq(mod.Pn), V: sq(mod.V), h: mod.h * s2 };
 }
 
 /**

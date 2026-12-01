@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.31.0.** The goal is to cover the numerical core of R's
+Status: **1.32.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -243,7 +243,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | Linear algebra | `matMul` (`%*%`), `add`, `subtract`, `multiply`, `divide`, `outer`, `t`, `diag`, `cbind`, `rbind`, `matrix`, `kronecker`, `seq`, `crossprod`, `tcrossprod`, `norm`, `backsolve`, `forwardsolve`, `chol`, `chol2inv`, `qr` with `qrQ`, `qrR`, `qrX`, `qrCoef`, `qrQy`, `qrQty`, `qrResid`, `qrFitted`, `qrSolve` (`qr.Q` …), `solve`, `det`, `determinant`, `rcond`, `kappa`, `svd`, `eigen`, `lu`, `prcomp`, `ginv` (MASS), `schur`, `expm` |
 | Numerical methods | `integrate`, `optimize`, `optim`, `optimHess`, `nlm`, `nlminb`, `constrOptim`, `polyroot` (1.31.0), `uniroot`, `approx`, `spline`, `splinefun`, `splinefunH`, `barylag`, `hermiteInterp`, `ode`, `grad`, `jacobian`, `hessian` |
 
-New to R's way of writing an analysis (data frames, formulas, factors)? [docs/guide-for-js-developers.md](docs/guide-for-js-developers.md) explains it from a JavaScript developer's point of view, with a worked example. The analysis guide shows common analyses with R and rStats.js side by side: [1. Comparing groups](docs/guide/01-comparing-groups.md), [2. Models and estimated marginal means](docs/guide/02-models-and-means.md), [3. Ordinal responses](docs/guide/03-ordinal-responses.md), [4. Survival, continued](docs/guide/04-survival.md), [5. Meta-analysis](docs/guide/05-meta-analysis.md), [6. Post-hoc tests, agreement and diagnostic accuracy](docs/guide/06-posthoc-agreement-diagnosis.md), [7. Influence, contingency tables, principal components and two distributions](docs/guide/07-influence-tables-components.md), [8. Smoothing](docs/guide/08-smoothing.md), [9. Optimisation and likelihood](docs/guide/09-optimisation.md).
+New to R's way of writing an analysis (data frames, formulas, factors)? [docs/guide-for-js-developers.md](docs/guide-for-js-developers.md) explains it from a JavaScript developer's point of view, with a worked example. The analysis guide shows common analyses with R and rStats.js side by side: [1. Comparing groups](docs/guide/01-comparing-groups.md), [2. Models and estimated marginal means](docs/guide/02-models-and-means.md), [3. Ordinal responses](docs/guide/03-ordinal-responses.md), [4. Survival, continued](docs/guide/04-survival.md), [5. Meta-analysis](docs/guide/05-meta-analysis.md), [6. Post-hoc tests, agreement and diagnostic accuracy](docs/guide/06-posthoc-agreement-diagnosis.md), [7. Influence, contingency tables, principal components and two distributions](docs/guide/07-influence-tables-components.md), [8. Smoothing](docs/guide/08-smoothing.md), [9. Optimisation and likelihood](docs/guide/09-optimisation.md), [10. Spectra and state-space models](docs/guide/10-spectra-state-space.md).
 
 Coming from jStat? [docs/migrating-from-jstat.md](docs/migrating-from-jstat.md) lists the replacement for every jStat function.
 
@@ -312,6 +312,7 @@ removed. Approximate sizes after minification and gzip:
 | the influence diagnostics of lm and glm (from `/tests`) | 48.2 KB |
 | `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 43.4 / 4.2 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 16.4 / 24.4 KB |
+| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 4.2 / 15.1 KB |
 | everything in the main entry point (`dist/rstats.js`) | 453.4 KB |
 | everything in `/emmeans` | 114.8 KB |
 
@@ -330,7 +331,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.31.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.32.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

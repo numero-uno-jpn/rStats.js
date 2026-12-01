@@ -50,7 +50,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "pkg:base-r"
       ]
     },
@@ -98,7 +98,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general"
+        "area:time-series"
       ]
     },
     {
@@ -145,7 +145,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "pkg:base-r",
         "topic:degenerate",
         "topic:validation"
@@ -195,7 +195,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "topic:missing"
       ]
     },
@@ -243,7 +243,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "pkg:base-r",
         "topic:output"
       ]
@@ -293,7 +293,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "pkg:base-r",
         "topic:interface",
         "topic:overflow",
@@ -346,7 +346,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "pkg:base-r",
         "topic:p-values"
       ]
@@ -395,7 +395,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "pkg:base-r",
         "topic:missing"
       ]
@@ -444,7 +444,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "pkg:base-r",
         "topic:convergence",
         "topic:degenerate",
@@ -500,7 +500,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "topic:validation"
       ]
     },
@@ -548,7 +548,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "pkg:base-r",
         "topic:random",
         "topic:validation"
@@ -600,7 +600,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:time-series",
         "topic:degenerate"
       ]
     },
@@ -645,6 +645,62 @@
       "notes": "",
       "tags": [
         "area:general"
+      ]
+    },
+    {
+      "id": "D0945",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **StructTS on a scaled or shifted series**: R fails for a series scaled by 1e100 (\"L-BFGS-B needs finite values of\n  'fn'\"), returns wrong variances at 1e-100 (0.022 for 0.16) and moves at a shift of 1e12 (7 %): the Kalman filter's\n  products of variances overflow or underflow. rStats.js fits (y - y[0]) / s, s a power of two near the standard\n  deviation, and maps the fit back: the same variances (times s^2) at every scale. cpgram likewise for x scaled by 1e300.",
+        "ja": "- **尺度を変えた系列やずらした系列の StructTS**: R は 1e100 倍した系列で失敗し (\"L-BFGS-B needs finite values of 'fn'\")、\n  1e-100 倍では間違った分散を返し (0.16 に対して 0.022)、1e12 ずらすと当てはめが動きます (7 %)。カルマン・フィルタの分散の積が\n  溢れたりアンダーフローしたりするためです。rStats.js は (y - y[0]) / s (s は標準偏差に近い 2 の冪) を当てはめて元の単位に\n  戻すので、どの尺度でも同じ分散 (の s^2 倍) になります。1e300 倍した x の cpgram も同様です。"
+      },
+      "functions": [
+        "structTS",
+        "tsSmooth",
+        "cpgram"
+      ],
+      "rFunctions": [
+        "StructTS()",
+        "tsSmooth()",
+        "cpgram()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "keyword",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md",
+        "experiments/ts132-edge.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:convergence",
+        "topic:overflow",
+        "topic:r-version",
+        "topic:scale"
       ]
     }
   ]

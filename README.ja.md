@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.31.0。** R の stats パッケージの数値計算の中心
+状態: **1.32.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -246,7 +246,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 線形代数 | `matMul` (`%*%`), `add`, `subtract`, `multiply`, `divide`, `outer`, `t`, `diag`, `cbind`, `rbind`, `matrix`, `kronecker`, `seq`, `crossprod`, `tcrossprod`, `norm`, `backsolve`, `forwardsolve`, `chol`, `chol2inv`, `qr` と `qrQ`, `qrR`, `qrX`, `qrCoef`, `qrQy`, `qrQty`, `qrResid`, `qrFitted`, `qrSolve` (`qr.Q` …), `solve`, `det`, `determinant`, `rcond`, `kappa`, `svd`, `eigen`, `lu`, `prcomp`, `ginv` (MASS)、`schur`、`expm` |
 | 数値計算 | `integrate`, `optimize`, `optim`, `optimHess`, `nlm`, `nlminb`, `constrOptim`, `polyroot` (1.31.0), `uniroot`, `approx`, `spline`, `splinefun`, `splinefunH`, `barylag`, `hermiteInterp`, `ode`, `grad`, `jacobian`, `hessian` |
 
-R の分析の書き方 (データフレーム、formula、因子) に慣れていない場合は、[docs/ja/guide-for-js-developers.md](docs/ja/guide-for-js-developers.md) が JavaScript の開発者の立場から例を使って説明しています。分析の手引きは、よくある分析を R と rStats.js を並べて示します: [1. 群の比較](docs/ja/guide/01-comparing-groups.md)、[2. モデルと推定周辺平均](docs/ja/guide/02-models-and-means.md)、[3. 順序のある応答](docs/ja/guide/03-ordinal-responses.md)、[4. 生存時間解析の続き](docs/ja/guide/04-survival.md)、[5. メタ分析](docs/ja/guide/05-meta-analysis.md)、[6. 順位検定の後の事後検定、一致度と診断精度](docs/ja/guide/06-posthoc-agreement-diagnosis.md)、[7. 影響の診断、分割表、主成分と 2 つの分布](docs/ja/guide/07-influence-tables-components.md)、[8. 平滑化](docs/ja/guide/08-smoothing.md)、[9. 最適化と尤度](docs/ja/guide/09-optimisation.md)。
+R の分析の書き方 (データフレーム、formula、因子) に慣れていない場合は、[docs/ja/guide-for-js-developers.md](docs/ja/guide-for-js-developers.md) が JavaScript の開発者の立場から例を使って説明しています。分析の手引きは、よくある分析を R と rStats.js を並べて示します: [1. 群の比較](docs/ja/guide/01-comparing-groups.md)、[2. モデルと推定周辺平均](docs/ja/guide/02-models-and-means.md)、[3. 順序のある応答](docs/ja/guide/03-ordinal-responses.md)、[4. 生存時間解析の続き](docs/ja/guide/04-survival.md)、[5. メタ分析](docs/ja/guide/05-meta-analysis.md)、[6. 順位検定の後の事後検定、一致度と診断精度](docs/ja/guide/06-posthoc-agreement-diagnosis.md)、[7. 影響の診断、分割表、主成分と 2 つの分布](docs/ja/guide/07-influence-tables-components.md)、[8. 平滑化](docs/ja/guide/08-smoothing.md)、[9. 最適化と尤度](docs/ja/guide/09-optimisation.md)、[10. スペクトルと状態空間モデル](docs/ja/guide/10-spectra-state-space.md)。
 
 jStat から移るときは [docs/ja/migrating-from-jstat.md](docs/ja/migrating-from-jstat.md) に jStat の全関数の置き換えがあります。
 
@@ -314,6 +314,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | lm と glm の影響診断 (`/tests` から) | 48.2 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 43.4 / 4.2 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 16.4 / 24.4 KB |
+| `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 4.2 / 15.1 KB |
 | メインの入口のすべて (`dist/rstats.js`) | 453.4 KB |
 | `/emmeans` のすべて | 114.8 KB |
 
@@ -332,7 +333,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.31.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.32.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

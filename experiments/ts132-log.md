@@ -286,3 +286,33 @@ stays up). Recorded in `ts132-arma3.R` (expected: no json). The case was removed
 - `spec.pgram` of an `mts` with `spans` on each pair for 4+ series: only the generic rule (column order i + (j-1)(j-2)/2) was verified with 3 series.
 - StructTS: the optimiser path is reproduced in a prototype to ~1e-6; not yet tested: all 8 datasets with `fixed`, NA data, and the full `fitted` / `residuals` vectors against the prototype (the objective with NA: `n/N` factor included in the prototype's loglik only; the optimiser's objective in the prototype is `/N`, and R's is also `/N` per the loglik rebuild: expected the same path).
 - fft in JavaScript for primes: not implemented here (research only); the choices are below.
+
+## 12. The edge cases of every public function (2026-12-01, session 52)
+
+Probes on rStats.js (scales 1e+-8 to 1e+-300, shifts, long series, short and degenerate input, wrong input), then R on
+what failed or was unclear (ts132-edge.R):
+
+- **fft**: linear in the scale to 1e+-300 (2^-1060 loses digits as subnormals do); 2^20 values and a prime length 100003
+  round-trip to 1e-15 (0.26 s for 100003). A first "Maximum call stack size exceeded" at 2^20 was the probe's own
+  Math.max(...array).
+- **nextn(1e9 + 7)** failed with "Map maximum size exceeded" (one memo of every candidate): the test is now a search
+  over the divisions of each candidate; 1006632960 and 2147483648 for 2^31 - 1, as R.
+- **specPgram on 1e6 values** overflowed the call stack (Math.max(...v) over the series): a loop now (0.9 s). The
+  spectrum scales by c^2 (1e+-150 exact; 1e+-300 overflows the spectrum itself, as R); a shift or a linear trend of 1e8
+  is removed (to the rounding of the shifted data).
+- **cpgram** gave NaN for x scaled by 1e300 (the squares of the transform overflowed; the cumulative periodogram is a
+  ratio): the centred series is divided by a power of two first. A constant series gives NaN in R and rStats.js (0 / 0).
+- **structTS**: R and rStats.js both failed for a series scaled by 1e100 ("L-BFGS-B needs finite values of 'fn'"),
+  both returned wrong variances at 1e-100 (0.022 for 0.16) and moved at a shift of 1e12 (R 7 %): the Kalman filter's
+  products of variances (P^2) overflow or underflow, although structTS already optimised the variances divided by
+  var(x) / 100. **Fixed**: the fit is made on (y - y[0]) / s, s a power of two near y's standard deviation, and mapped
+  back (variances s^2, the level shifted, the states s, the log-likelihood -N log s, the models' a, P, Pn, V, h); tsSmooth
+  likewise. The variances agree to 1e-9 for 1e+-8 and 1e+-100 and a shift of 1e8. UKgas's trend model now ends with
+  code 0, as R (52 before).
+- convolve: an empty x with "open" or "filter" was JavaScript's "Invalid array length": now a clear error (R: "invalid
+  'times' value").
+- Unchanged, as R: kernels (m = 0, m = 1e5), kernapply on a short x (an error), armaAcf near the unit root (lag 2000 to
+  1e-12) and its errors, armaToMa of an explosive model (no check, as R), acf2AR of an acf whose first value is not 1
+  (R's values), arima.sim of 1e6 values (0.12 s), Kalman functions on scaled series (s2 by c^2).
+
+The checks are test/ts132edge.test.ts.

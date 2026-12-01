@@ -248,14 +248,19 @@ export function nextn(n: number, factors: readonly number[] = [2, 3, 5]): number
   if (factors.length === 0) throw new RangeError("no factors");
   if (factors.some((f) => !Number.isInteger(f) || f < 2)) throw new RangeError("invalid factors");
   const fs = [...new Set(factors)].sort((a, b) => b - a);
-  const memo = new Map<number, boolean>();
-  const isProduct = (m: number): boolean => {
-    if (m === 1) return true;
-    const known = memo.get(m);
-    if (known !== undefined) return known;
-    const r = fs.some((f) => m % f === 0 && isProduct(m / f));
-    memo.set(m, r);
-    return r;
+  // whether m is a product of the factors: a search over the divisions by them, remembering only the quotients of
+  // the current candidate (1.32.0: one memo for all the candidates overflowed a Map near n = 1e9)
+  const isProduct = (m0: number): boolean => {
+    const stack = [m0];
+    const seen = new Set<number>();
+    while (stack.length > 0) {
+      const m = stack.pop()!;
+      if (m === 1) return true;
+      if (seen.has(m)) continue;
+      seen.add(m);
+      for (const f of fs) if (m % f === 0) stack.push(m / f);
+    }
+    return false;
   };
   for (let m = Math.max(n, 1); ; m++) if (isProduct(m)) return m;
 }
@@ -288,7 +293,7 @@ export interface ConvolveOptions {
  * convolve([1, 2, 3, 4, 5, 6], [1, 1], { type: "filter" }); // [3, 5, 7, 9, 11]
  * ```
  *
- * @throws RangeError for unequal lengths with "circular", an empty y with "open" or "filter", or y longer than x with
+ * @throws RangeError for unequal lengths with "circular", an empty x or y with "open" or "filter", or y longer than x with
  *   "filter".
  * @category Time series
  */
@@ -304,6 +309,7 @@ export function convolve(x: readonly number[], y: readonly number[], options: Co
     xp = Array.from(x); yp = Array.from(y);
   } else {
     if (m === 0) throw new RangeError("'y' must not be empty");
+    if (n === 0) throw new RangeError("'x' must not be empty");
     if (type === "filter" && m > n) throw new RangeError("'y' must not be longer than 'x' for type \"filter\"");
     xp = [...new Array<number>(m - 1).fill(0), ...x];
     yp = [...y, ...new Array<number>(n - 1).fill(0)];

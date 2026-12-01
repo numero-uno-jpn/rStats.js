@@ -22,8 +22,8 @@ describe("structTS", () => {
     coefClose(Object.values(f.coef), e.coef, key);
     expect(Object.keys(f.coef)).toEqual(e.coefnames);
     expect(Math.abs(f.loglik - e.loglik)).toBeLessThan(1e-6 * Math.abs(e.loglik) + 1e-7);
-    // UKgas trend: the same variances, but L-BFGS-B's line search ends with code 52 here where R's reports 0
-    expect(f.code).toBe(key === "ukgas_trend" ? 52 : 0);
+    // (UKgas trend ended with L-BFGS-B's code 52 before the fit was made on the normalised series in 1.32.0; now 0, as R)
+    expect(f.code).toBe(0);
     if (e.residuals?.v) f.residuals.slice(0, 20).forEach((v, i) => expect(Math.abs(v - e.residuals.v[i]), `resid ${i}`).toBeLessThan(1e-3));
     if (e.fitted?.v) f.fitted.level!.slice(0, 20).forEach((v, i) => expect(Math.abs(v - e.fitted.v[i]) / Math.abs(e.fitted.v[i])).toBeLessThan(1e-5));
   });

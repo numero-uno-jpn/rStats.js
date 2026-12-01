@@ -976,3 +976,8 @@
 | companion matrix | コンパニオン行列 | 1.31.0。`polyroot` の計算法 |
 | self-starting model | 自己開始モデル | 1.31.0。`SSlogis` など、`getInitial` |
 | profile (of a likelihood) | プロファイル | 1.31.0。`mleProfile`・`mleConfint` |
+| periodogram / cumulative periodogram | ピリオドグラム / 累積ピリオドグラム | 1.32.0。`specPgram`・`cpgram` |
+| taper | テーパー | 1.32.0。`specTaper` |
+| (squared) coherency / phase | (2 乗) コヒーレンス / 位相 | 1.32.0。`specPgram` |
+| state-space model / Kalman filter | 状態空間モデル / カルマン・フィルタ | 1.32.0。`makeArima`・`kalmanLike` など |
+| local level model / basic structural model | ローカルレベルモデル / 基本構造モデル | 1.32.0。`structTS` |
