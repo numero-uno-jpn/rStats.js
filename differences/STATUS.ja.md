@@ -2,33 +2,33 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 911 件 (箇条書き 509、表の行 402)、報告 44 件。
+項目 921 件 (箇条書き 519、表の行 402)、報告 44 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
 | `r-inaccurate` | 135 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 252 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 44 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 411 | rStats.js の設計上の選択 |
+| `r-fails` | 253 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 47 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 416 | rStats.js の設計上の選択 |
 | `matched` | 44 | R に合わせたもの (R の癖も含む) |
-| `unsupported` | 21 | rStats.js にない R の機能 |
+| `unsupported` | 22 | rStats.js にない R の機能 |
 | `note` | 4 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 860 | 該当しない |
-| `suspected` | 6 | 疑い |
+| `n/a` | 867 | 該当しない |
+| `suspected` | 9 | 疑い |
 | `confirmed` | 38 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 911 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 921 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -67,6 +67,7 @@
 | 検定の残り (1.28.0) | 7 | 1 | 1 | 1 | 3 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 9 |  |  | 2 | 5 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 11 |  |  | 3 | 6 |  | 1 | 1 |
+| 最適化と尤度 (1.31.0) | 10 |  | 1 | 3 | 5 |  | 1 |  |
 
 ## 分野ごと
 
@@ -83,10 +84,10 @@
 | 多重比較 (`multiple-comparisons`) | 20 | 4 | 4 |  | 10 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 29 | 3 | 15 | 4 | 7 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 21 | 5 | 4 | 2 | 9 |  | 1 |  |
-| 線形モデルと分散分析 (`linear-models-and-anova`) | 63 | 5 | 24 | 1 | 31 |  | 2 |  |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 60 | 5 | 21 | 1 | 31 |  | 2 |  |
 | 一般化線形モデル (`generalized-linear-models`) | 61 | 8 | 20 | 4 | 22 | 4 | 1 | 2 |
 | モデル選択 (`model-selection`) | 8 |  |  |  | 6 | 1 | 1 |  |
-| 回帰 (`regression`) | 49 | 1 | 3 |  | 41 | 3 | 1 |  |
+| 回帰 (`regression`) | 58 | 3 | 7 |  | 44 | 3 | 1 |  |
 | 混合モデル (`mixed-models`) | 42 |  | 6 |  | 34 |  | 2 |  |
 | 生存時間解析 (`survival-analysis`) | 75 | 2 | 15 | 2 | 53 | 1 | 2 |  |
 | メタ分析 (`meta-analysis`) | 22 | 4 | 1 |  | 15 |  | 2 |  |
@@ -97,9 +98,9 @@
 | 平滑化 (`smoothing`) | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | 描画用のデータ (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
 | 線形代数 (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
-| 数値計算 (`numerical-methods`) | 39 |  | 24 | 3 | 4 | 6 | 2 |  |
+| 数値計算 (`numerical-methods`) | 46 |  | 25 | 6 | 7 | 6 | 2 |  |
 | 式 (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
-| 全般 (ライブラリ全体) (`general`) | 4 |  |  |  | 3 |  | 1 |  |
+| 全般 (ライブラリ全体) (`general`) | 5 |  |  |  | 3 |  | 2 |  |
 
 ## R のパッケージごと
 
@@ -107,7 +108,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 258 | 22 | 65 | 10 | 146 | 9 | 5 | 1 |
+| `base-r` | 257 | 20 | 62 | 11 | 149 | 9 | 5 | 1 |
 | `lme4` | 28 | 1 | 2 |  | 24 |  | 1 |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
 | `epiR` | 13 | 5 |  | 4 | 4 |  |  |  |
@@ -119,6 +120,7 @@
 | `lmerTest` | 9 |  | 3 |  | 5 |  | 1 |  |
 | `Exact` | 8 | 3 |  | 1 | 1 | 3 |  |  |
 | `psych` | 8 | 2 | 1 | 2 | 3 |  |  |  |
+| `stats4` | 8 | 2 | 4 |  | 2 |  |  |  |
 | `effectsize` | 7 | 1 | 4 |  | 2 |  |  |  |
 | `afex` | 6 |  | 3 |  | 3 |  |  |  |
 | `extraDistr` | 6 | 1 | 4 |  | 1 |  |  |  |
@@ -174,19 +176,19 @@
 | `tail` | 78 | 遠い裾と非常に小さい確率 | 35 | 21 | 5 | 17 |  |  |  |
 | `cancellation` | 58 | 引き算や近い値による桁落ち | 24 | 12 |  | 18 | 3 |  | 1 |
 | `overflow` | 241 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 27 | 159 |  | 54 | 1 |  |  |
-| `scale` | 117 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 7 | 70 | 1 | 39 |  |  |  |
+| `scale` | 119 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 7 | 71 | 1 | 40 |  |  |  |
 | `ties` | 43 | 同順位 | 2 | 7 | 5 | 20 | 5 | 3 | 1 |
 | `degenerate` | 103 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 10 | 21 | 3 | 60 | 8 |  | 1 |
 | `missing` | 47 | 欠測値 (データの NA・NaN) |  | 10 | 3 | 29 | 3 | 2 |  |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 118 | 入力の検査: 一方でエラー、他方で通るもの | 1 | 12 | 6 | 90 | 9 |  |  |
-| `convergence` | 111 | 反復と最適化: 止まる所、最大点、初期値 | 22 | 19 | 5 | 54 | 8 | 1 | 2 |
+| `validation` | 119 | 入力の検査: 一方でエラー、他方で通るもの | 1 | 12 | 7 | 90 | 9 |  |  |
+| `convergence` | 119 | 反復と最適化: 止まる所、最大点、初期値 | 22 | 20 | 8 | 57 | 8 | 2 | 2 |
 | `random` | 69 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 3 | 8 | 3 | 49 | 1 | 5 |  |
 | `exact` | 45 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
-| `large` | 45 | 大きな規模: 速さ、メモリ、大きさの上限 | 5 | 9 | 2 | 28 | 1 |  |  |
-| `interface` | 43 | 入出力: 名前、引数、オプション、結果の形 |  | 1 |  | 37 | 4 | 1 |  |
-| `output` | 104 | メッセージ、警告、表示、ラベル | 1 | 24 | 4 | 69 | 5 | 1 |  |
-| `intervals` | 73 | 信頼区間と予測区間 | 3 | 12 | 10 | 38 | 6 | 4 |  |
+| `large` | 46 | 大きな規模: 速さ、メモリ、大きさの上限 | 5 | 9 | 2 | 29 | 1 |  |  |
+| `interface` | 44 | 入出力: 名前、引数、オプション、結果の形 |  | 1 |  | 38 | 4 | 1 |  |
+| `output` | 106 | メッセージ、警告、表示、ラベル | 1 | 24 | 5 | 70 | 5 | 1 |  |
+| `intervals` | 74 | 信頼区間と予測区間 | 3 | 12 | 10 | 39 | 6 | 4 |  |
 | `p-values` | 81 | p 値と検定統計量 | 17 | 11 | 7 | 40 | 6 |  |  |
 | `r-version` | 41 | R やパッケージの版による | 11 | 8 | 7 | 10 | 4 |  | 1 |
 | `platform` | 7 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  |  | 6 | 1 |  |  |
@@ -218,6 +220,7 @@
 | 1.28.0 | 7 | 1 | 1 | 1 | 3 |  | 1 |  |
 | 1.29.0 | 9 |  |  | 2 | 5 |  | 1 | 1 |
 | 1.30.0 | 11 |  |  | 3 | 6 |  | 1 | 1 |
+| 1.31.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |
 
 ## R やパッケージの作者への報告
 
@@ -317,6 +320,9 @@
 | D0904 | 疑い | base-r |  | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
 | D0907 | 疑い | base-r |  | smooth (tukeySmooth): R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また endrule "copy" の複合の種類では、S を … |
 | D0908 | 疑い |  |  | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
+| D0913 | 疑い | base-r |  | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
+| D0915 | 疑い |  |  | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
+| D0917 | 疑い |  |  | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
 
 ## 対応が必要なもの
 
@@ -360,3 +366,6 @@
 - D0904 r-bug (suspected) without a report: - **loess with span > 1**: the neighbourhood radius is the largest distance time
 - D0907 r-bug (suspected) without a report: - **smooth (tukeySmooth)**: R's flag of a changed S step is wrong in some cases 
 - D0908 r-bug (suspected) without a report: - **runmed with na.action = "na.omit"**: R 4.6.2 returns shifted values and unin
+- D0913 r-bug (suspected) without a report: - **nlm and nlminb at a non-finite start**: R returns the start as the solution 
+- D0915 r-bug (suspected) without a report: - **nlminb on an exactly quadratic objective**: R reports "false convergence (8)
+- D0917 r-bug (suspected) without a report: - **constrOptim**: convergence 0 when the outer test holds at the last allowed o

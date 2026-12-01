@@ -65,7 +65,14 @@ loessSmooth)、supsmu の修正 (窓 min(2k+1, n)、既存の不具合) と追�
 まとめ方と並び、ksmooth の欠測の x。端のケースで loess の尺度の不安定と遅さを直した (ログの Implementation notes)。デモの例 4 件、
 差異の項目 D0901〜D0911 (分野 smoothing を分類表に追加)、日本語 API の訳、README・CHANGELOG・llms.txt。全体のテスト 725 ファイル・
 6855 件、ブラウザのデモ 1332 件が通過。残り: 版の番号 (1.29.0 の公開の後に 1.30.0 へ)、ROADMAP の状態、手引きの章を作るかの判断。
-**次:** 1.31.0 (最適化と尤度、`oracle/optim131-behaviour.md` の決定どおり) を `dev/optim-1.31` (dev/smooth-1.30 の上) で。
+**1.31.0 は作業ブランチ `dev/optim-1.31` (dev/smooth-1.30 の上、手元だけ) でほぼ完成** (2026-12-01): `/numerics` に nlm・nlminb・
+constrOptim・polyroot、`/regression` に mle (mleSummary・mleProfile・mleConfint)・getInitial・SS 関数 10 個。R と照合
+(test/optim131*.test.ts): 最適点は R の許容まで、constrOptim の外側の反復の数と障壁の値、mle の格子と R の補間、getInitial は
+1e-5。実装中に決定を 2 つ見直した (oracle の Decisions に記録): polyroot はコンパニオン行列の固有値 (Jenkins-Traub ではなく)、
+mle の既定の方法は R と同じ (Brent を自動で選ばない)。nlm は R が止まる悪い尺度の問題でも収束する工夫 (f の尺度、最初の割線の
+尺度合わせ、収束の判定の前に中心差分)。デモの例 2 件、差異 D0912〜D0921、日本語 API の訳、README・CHANGELOG。全体のテスト
+731 ファイル・6919 件が通過。
+**次:** 1.32.0 (時系列、`oracle/ts132-behaviour.md` の決定どおり) を `dev/ts-1.32` (dev/optim-1.31 の上) で。
 
 ## 差異のデータベース: 分類の見直しとタグ (2026-11-30、セッション 50 の続き、コミットしていない)
 

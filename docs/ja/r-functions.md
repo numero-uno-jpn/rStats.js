@@ -124,12 +124,15 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `confint.nls()` | `nlsConfint` | 非線形回帰のパラメータのプロファイルまたは Wald の信頼区間 |
 | `confint.polr()` | `polrConfint` | 順序回帰の傾きのプロファイル尤度または Wald の信頼区間 |
 | `confint()` | `betaregConfint` | ベータ回帰の係数の Wald 信頼区間 |
+| `stats4::confint()` | `mleConfint` | mle の当てはめの自由な母数のプロファイル尤度による信頼区間。 |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | 勝敗の表から対象の組ごとの勝ち数を作る |
 | `cv.glmnet()` | `cvGlmnet` | 罰則つき回帰の交差検証 (分割を与える foldid、lambda.min と lambda.1se) |
 | `geepack::geeglm()` | `geeglm` | 一般化推定方程式 (作業相関 independence・exchangeable・ar1・unstructured・userdefined・fixed、サンドイッチ分散) |
+| `getInitial()` | `getInitial` | 自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。 |
 | `glmnet::glmnet()` | `glmnet` | 罰則つき一般化線形モデル (lasso・elastic net・ridge) の λ の経路 (gaussian・binomial・poisson・multinomial) |
 | `loglin()` | `loglin` | 反復比例当てはめによる対数線形モデル (分割表の周辺を指定) |
 | `MASS::loglm()` | `loglm` | 式で指定する対数線形モデル (loglin の前処理、データフレームの度数も受ける) |
+| `stats4::mle()` | `mle` | 負の対数尤度を optim で最小にする最尤推定。 |
 | `nnet::multinom()` | `multinom` | 多項ロジスティック回帰 (基準カテゴリに対するロジット) |
 | `nls()` | `nls` | 非線形最小二乗法による回帰 (Gauss-Newton・部分線形の plinear・上下限つきの port、自己開始モデル) |
 | `ordinal::nominal_test()` | `clmNominalTest` | 比例オッズの仮定の尤度比検定: 位置の式の各項を 1 つずつ名義の部分へ移す |
@@ -143,6 +146,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `predict.polr()` | `polrPredict` | 順序回帰の当てはめによる、新しいデータの水準または各水準の確率の予測 |
 | `quantreg::predict.rq()` | `rqPredict` | 分位点回帰の当てはめ値と新しいデータでの予測 |
 | `predict.rq()` | `rqPredictInterval` | 分位点回帰の予測の信頼区間 (nid による none と、τ をずらした当てはめの direct) |
+| `stats4::profile()` | `mleProfile` | mle の当てはめの自由な母数の尤度のプロファイル (R の格子)。 |
 | `MASS::psi.bisquare()` | `psiBisquare` | Tukey の bisquare の psi 関数 (重み・値・微分) |
 | `MASS::psi.hampel()` | `psiHampel` | Hampel の 3 段の psi 関数 (重み・値・微分) |
 | `MASS::psi.huber()` | `psiHuber` | Huber の psi 関数 (重み・値・微分) |
@@ -153,6 +157,16 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `MASS::rlm()` | `rlm` | M 推定と MM 推定によるロバストな線形回帰 (反復重み付き最小二乗法) |
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
 | `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
+| `SSasymp()` | `SSasymp` | 漸近回帰のモデルとその勾配。 |
+| `SSasympOff()` | `SSasympOff` | ずれのある漸近回帰のモデルとその勾配。 |
+| `SSasympOrig()` | `SSasympOrig` | 原点を通る漸近回帰のモデルとその勾配。 |
+| `SSbiexp()` | `SSbiexp` | 2 つの指数の和のモデルとその勾配。 |
+| `SSfol()` | `SSfol` | 1 次のコンパートメントモデルとその勾配。 |
+| `SSfpl()` | `SSfpl` | 4 母数のロジスティックのモデルとその勾配。 |
+| `SSgompertz()` | `SSgompertz` | Gompertz のモデルとその勾配。 |
+| `SSlogis()` | `SSlogis` | ロジスティックのモデルとその勾配。 |
+| `SSmicmen()` | `SSmicmen` | Michaelis-Menten のモデルとその勾配。 |
+| `SSweibull()` | `SSweibull` | Weibull の成長のモデルとその勾配。 |
 | `betareg::summary.betareg()` | `betaregSummary` | ベータ回帰の要約 (平均と精度の係数の Wald 検定) |
 | `ordinal::summary.clm()` | `clmSummary` | 累積リンクモデルの要約: 推定値・標準誤差・Wald の z 統計量・p 値 (R の `coef(summary(fit))`) |
 | `summary.geeglm()` | `geeSummary` | 一般化推定方程式の係数・相関・尺度の要約 |
@@ -162,6 +176,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `summary.rlm()` | `rlmSummary` | ロバスト回帰の係数の推定値・標準誤差・t 値の表と残差の尺度 |
 | `summary.rq()` | `rqSummary` | 分位点回帰の係数の要約 (順位検定の反転による区間 rank と、局所の疎さによるサンドイッチの nid) |
 | `AER::summary.tobit()` | `tobitSummary` | Tobit 回帰の要約 (Wald の表・尺度・回帰の Wald 検定) |
+| `stats4::summary()` | `mleSummary` | mle の当てはめの係数表: 自由な母数の推定値と標準誤差、-2 logLik。 |
 | `AER::tobit()` | `tobit` | Tobit 回帰 (下限・上限で打ち切られた応答の回帰、survreg の上に作る) |
 | `ordinal::vcov.clm()` | `clmVcov` | 累積リンクモデルの推定値の共分散 |
 | `nnet::vcov.multinom()` | `multinomVcov` | 多項ロジスティック回帰の係数の分散行列 |
@@ -814,14 +829,18 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | --- | --- | --- |
 | `approx()` | `approx` | 線形補間または定数補間 |
 | `pracma::barylag()` | `barylag` | 点を通る重心形式の Lagrange 補間 |
+| `constrOptim()` | `constrOptim` | 線形の不等式制約 ui theta - ci >= 0 のもとでの最小化 (optim の周りの適応的な対数障壁)。 |
 | `numDeriv::grad()` | `grad` | ベクトルのスカラー関数の勾配 |
 | `numDeriv::hessian()` | `hessian` | Richardson 外挿による、ベクトルのスカラー関数のヘッセ行列 |
 | `integrate()` | `integrate` | 有限または無限の範囲での 1 変数関数の積分 |
 | `numDeriv::jacobian()` | `jacobian` | ベクトルのベクトル関数のヤコビ行列: 第 i 行は i 番目の値の導関数 |
+| `nlm()` | `nlm` | 直線探索つきの準ニュートン法による制約のない最小化。 |
+| `nlminb()` | `nlminb` | 母数に境界のある関数の最小化。 |
 | `deSolve::ode()` | `ode` | 初期値問題 y' = func(t, y, parms)、y(times[0]) = y の解 (`times` の各区間で固定の 1 ステップ) |
 | `optim()` | `optim` | 開始点 `par` からの `fn` の汎用の最小化 |
 | `optimHess()` | `optimHess` | 勾配の中心差分による、par での fn の数値微分によるヘッセ行列 |
 | `optimize()` | `optimize` | Brent の黄金分割探索と放物線探索による、区間上の 1 変数関数の最小値 |
+| `polyroot()` | `polyroot` | 多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根。 |
 | `spline()` | `spline` | 与えた点または等間隔の点での 3 次スプライン補間 |
 | `splinefun()` | `splinefun` | 点を通る 3 次スプライン (`x` と導関数の階数の関数として) |
 | `splinefunH()` | `splinefunH` | 点 `x` で値 `y` と傾き `m` をとる 3 次 Hermite スプライン (`x` と導関数の階数の関数として、データの外では線形) |

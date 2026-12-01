@@ -970,3 +970,9 @@
 | twicing | twicing (英字のまま) | 1.30.0。`tukeySmooth` |
 | kernel regression / bandwidth | カーネル回帰 / バンド幅 | 1.30.0。`ksmooth` |
 | isotonic regression | 単調回帰 | 1.30.0。`isoreg` |
+| quasi-Newton method / line search | 準ニュートン法 / 直線探索 | 1.31.0。`nlm` |
+| typical size (typsize) | 典型的な大きさ | 1.31.0。`nlm` |
+| (logarithmic) barrier | (対数) 障壁 | 1.31.0。`constrOptim` |
+| companion matrix | コンパニオン行列 | 1.31.0。`polyroot` の計算法 |
+| self-starting model | 自己開始モデル | 1.31.0。`SSlogis` など、`getInitial` |
+| profile (of a likelihood) | プロファイル | 1.31.0。`mleProfile`・`mleConfint` |

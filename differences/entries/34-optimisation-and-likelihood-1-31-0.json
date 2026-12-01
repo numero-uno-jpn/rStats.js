@@ -1,0 +1,501 @@
+{
+  "section": {
+    "en": "Optimisation and likelihood (1.31.0)",
+    "ja": "最適化と尤度 (1.31.0)"
+  },
+  "entries": [
+    {
+      "id": "D0912",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **nlm, nlminb: the optimum, not R's path**: R's iterations and borderline codes (1, 2 or 3) cannot be reproduced; the\n  estimates agree with R's to R's stopping tolerance (nlm about 1e-6, nlminb 1e-8) and the codes and messages by their kind.\n  nlminb uses a bound-constrained quasi-Newton method (L-BFGS-B, projected Newton steps with a hessian) instead of PORT's.",
+        "ja": "- **nlm・nlminb: R の経路ではなく最適点**: R の反復の数と境目の符号 (1・2・3) は再現できません。推定値は R の停止の許容 (nlm で約\n  1e-6、nlminb で 1e-8) まで R と一致し、符号とメッセージは種類で一致します。nlminb は PORT の代わりに境界つきの準ニュートン法\n  (L-BFGS-B、ヘッセ行列があれば射影したニュートンの段) を使います。"
+      },
+      "functions": [
+        "nlm",
+        "nlminb"
+      ],
+      "rFunctions": [
+        "nlm()",
+        "nlminb()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D0913",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **nlm and nlminb at a non-finite start**: R returns the start as the solution (nlm: the largest double as the minimum,\n  code 1; nlminb: objective Inf with convergence 0). rStats.js: an error.",
+        "ja": "- **始点で有限でない nlm と nlminb**: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で\n  convergence 0)。rStats.js は誤りにします。"
+      },
+      "functions": [
+        "nlm",
+        "nlminb"
+      ],
+      "rFunctions": [
+        "nlm()",
+        "nlminb()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/optim131-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D0914",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **nlm, nlminb, constrOptim on badly scaled problems**: R stops early far from the optimum for a function scaled by\n  1e-8 or parameters shifted by 1e8 (nlm: (9.99999, 9.99999) for the optimum (1, 2)); rStats.js converges (nlm takes the\n  scale of f from f(x0) when it is below 1, and scales its first secant step to the curvature).",
+        "ja": "- **尺度の悪い問題での nlm・nlminb・constrOptim**: 1e-8 倍した関数や 1e8 ずらした母数では、R は最適点から遠いところで早く止まります\n  (nlm: 最適点 (1, 2) に対して (9.99999, 9.99999))。rStats.js は収束します (nlm は f の尺度が 1 より小さければ f(x0) からとり、\n  最初の割線の段を曲率に合わせる)。"
+      },
+      "functions": [
+        "nlm",
+        "nlminb",
+        "constrOptim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0915",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **nlminb on an exactly quadratic objective**: R reports \"false convergence (8)\" with convergence 1 although it is at\n  the optimum; rStats.js converges (convergence 0).",
+        "ja": "- **ちょうど 2 次の目的関数の nlminb**: R は最適点にいるのに \"false convergence (8)\" と convergence 1 を返します。rStats.js は収束\n  (convergence 0) とします。"
+      },
+      "functions": [
+        "nlminb"
+      ],
+      "rFunctions": [
+        "nlminb()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/optim131-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D0916",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **nlm's hessian**: forward second differences with the step (10^-ndigit)^(1/3) max(|x_i|, typsize_i) as R, but with\n  |x_i| where R takes the signed x_i (R's step at a negative coordinate falls back to typsize).",
+        "ja": "- **nlm のヘッセ行列**: R と同じく刻み (10^-ndigit)^(1/3) max(|x_i|, typsize_i) の前進の 2 階差分ですが、R が符号つきの x_i をとる\n  ところで |x_i| をとります (R の刻みは負の座標で typsize になる)。"
+      },
+      "functions": [
+        "nlm"
+      ],
+      "rFunctions": [
+        "nlm()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D0917",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **constrOptim**: convergence 0 when the outer test holds at the last allowed outer iteration (R reports 7, \"Barrier\n  algorithm ran out of iterations\"); a ci of the wrong length is an error (R recycles it); BFGS or CG without a gradient\n  is an error with a clear message (R: could not find function \"grad\").",
+        "ja": "- **constrOptim**: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、\"Barrier algorithm ran out of iterations\")。\n  長さの違う ci は誤り (R は繰り返して使う)。勾配のない BFGS と CG は明確なメッセージの誤り (R: could not find function \"grad\")。"
+      },
+      "functions": [
+        "constrOptim"
+      ],
+      "rFunctions": [
+        "constrOptim()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/optim131-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "topic:convergence",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0918",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **polyroot**: the eigenvalues of the companion matrix (with the variable scaled by a power of two and Newton polishing)\n  instead of Jenkins and Traub's algorithm: the same roots, sorted by modulus then argument (R's order is its algorithm's,\n  roughly by modulus); complex coefficients are not accepted.",
+        "ja": "- **polyroot**: Jenkins と Traub の方法の代わりにコンパニオン行列の固有値 (変数を 2 の冪で尺度合わせし、ニュートン法で仕上げる):\n  同じ根を絶対値、次に偏角の順に返します (R の順はその方法のもので、おおよそ絶対値の順)。複素数の係数は受け付けません。"
+      },
+      "functions": [
+        "polyroot"
+      ],
+      "rFunctions": [
+        "polyroot()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:interface",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0919",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **getInitial** returns the least-squares fit of the self-starting model (R's starting values agree with it to about\n  1e-7, SSfol's are a non-converged start); exact (noise-free) data are fitted where R's starting routines fail.",
+        "ja": "- **getInitial** は自己開始モデルの最小二乗の当てはめを返します (R の初期値はそれと約 1e-7 で一致し、SSfol のものは収束していない\n  始点)。R の初期値の手順が失敗するノイズのないデータも当てはめます。"
+      },
+      "functions": [
+        "getInitial"
+      ],
+      "rFunctions": [
+        "getInitial()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D0920",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- **mle's confint**: the exact roots of the profile likelihood by default; R interpolates its profile grid (a spline of z,\n  inverted linearly): 1e-4 relative from the roots on smooth likelihoods, 87% off for a binomial limit near the bound.\n  `method: \"spline\"` gives R's interpolation; NaN only on the side the profile does not reach (R: NA on both).",
+        "ja": "- **mle の confint**: 既定ではプロファイル尤度の正確な根です。R はプロファイルの格子を補間します (z のスプラインを線形に逆に引く):\n  滑らかな尤度で根から相対 1e-4、境界に近い二項の限界で 87% ずれます。`method: \"spline\"` で R の補間。プロファイルが届かない側\n  だけ NaN (R は両側で NA)。"
+      },
+      "functions": [
+        "mleConfint"
+      ],
+      "rFunctions": [
+        "stats4::confint()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:stats4",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D0921",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.31.0",
+      "text": {
+        "en": "- Not offered: nlm's print.level and the use of an analytic hessian in its steps (accepted gradients only); nlminb's\n  step.min, step.max, sing.tol, xf.tol, scale.init, diff.g (accepted without effect); mle's vector-valued\n  parameters, update and plot; polyroot with complex coefficients.",
+        "ja": "- 含めていないもの: nlm の print.level と、段での解析的なヘッセ行列の利用 (勾配だけ受け付ける)。nlminb の step.min・\n  step.max・sing.tol・xf.tol・scale.init・diff.g (受け付けるが効かない)。mle のベクトルの母数・update・plot。複素数の係数の polyroot。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/optim131-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "topic:convergence"
+      ]
+    }
+  ]
+}

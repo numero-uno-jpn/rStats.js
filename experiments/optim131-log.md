@@ -180,3 +180,55 @@ The trace shows, at x = (0.99987, 0.99973) after 20 forward-difference iteration
 
 About 2.5 hours. Left: mle's maxsteps-limited grid details, nlm's switch rule (now described: triggered by a failed line search),
 nlminb's PORT-specific ties (not reproducible), constrOptim's trial-point counts, getInitial's rules for the nine other routines except for what the help page says, polyroot's order (only the property "smallest modulus first, roughly").
+
+## 9. The edge cases of every public function (2026-12-01, session 52)
+
+Probes on rStats.js, then the same problems in R (optim131-edge.R, edge2, edge3) to tell R's limits from rStats.js's:
+
+- **nlm**: without typsize a minimum at 1e8 (or 1e+-100) stops at the start with code 1, in R and rStats.js alike (the
+  gradient test is relative to max(|x|, typsize)); with typsize both solve 1e+-8 and 1e+-100 (rStats.js to 5e-14). An
+  objective scaled by 1e+-300 fails in both (R: errors "non-finite value supplied by 'nlm'"); a shift of 1e8 with unit
+  curvature: both stop at the start (code 3, the forward-difference step 1.5 against a curvature of 1).
+- **nlminb**: `scale` had no effect in rStats.js (documented in D0921 as accepted without effect), while R's PORT works
+  on scale * x: with scale = 1 / c R solves c = 1e+-8 and 1e+-100 exactly, rStats.js stopped at the start. **Fixed**:
+  the minimisation over u = scale * x (bounds, gradient and hessian transformed), now exact to 1e-10 at every scale, with
+  bounds too (R is 7e-9 off at 1e100). Without scale both stop at the start (R: "both X-convergence and relative
+  convergence (5)").
+- **constrOptim** on a box scaled by c: R and rStats.js give the same (Nelder-Mead: (0.499221, 2) for c = 1, the start
+  (1, 1) unchanged for c = 1e8 and 1e100, also with parscale in R: the barrier's mu is absolute). Unchanged.
+- **mle**: scaled data need parscale in R (without: "NaNs produced" from the finite differences of 1e-3); with parscale
+  R and rStats.js solve 1e8 (R's standard errors 1 % off, rStats.js 4 %: numerical hessians), both fail at 1e-8.
+- **getInitial / nls's self-starting models**: R's starting routines give the same fit for x and y scaled by 1e+-8,
+  1e+-100, x by 2^900 and 1e300 (all ten models except SSweibull at the largest x), failing only for y near 1e-271
+  ("number of iterations exceeded"). rStats.js failed for SSlogis as soon as x or y was scaled by 1e8 ("singular
+  gradient"). Three causes found and fixed:
+  1. **nls's generic starting values took x and y swapped** (`initialValue(name, rawY, x)` for `(name, x, y)`): unseen
+     while x and y had about the same range (the test data: both 0 to 10). Present since nls's self-starting models
+     (1.7.0); it also affected `nls()` without `start`.
+  2. The log rates (lrc, lrc1, lrc2, lKe, lKa, lCl) and b3 started from constants tuned to x spanning 9.5 (11.75,
+     23.75): they now move with the range of x (the same values at the reference ranges); the floors of the range,
+     Drop and K are relative to the data.
+  3. The Gauss-Newton normal equations squared the Jacobian's columns (under- and overflow at 1e+-100): the columns are
+     now scaled by powers of two first (also in the covariance's column norms). And getInitial divides x and y by
+     powers of two near their largest values and maps the fitted parameters back by each model's rule (location and
+     scale with x, amplitudes with y, log rates by -log of the x scale, SSweibull's lrc by -pwr log, SSgompertz's b3 to
+     the power 1 / scale, SSfol's lCl also by -log of the y scale): every model gives the same fit (to 1e-7) for x and y
+     scaled by 1e+-8, 1e+-100, 2^+-900 and 1e300, beyond R (y 2^-900).
+- **The self-starting models' gradients** at extreme inputs: SSlogis and SSfpl gave NaN where exp((xmid - x) / scal)
+  overflowed (the limit is 0), SSmicmen Infinity and NaN at x = 1e308 (Vm x overflowed), SSweibull NaN at x = 1e300
+  (0 * Infinity): fixed by the logistic weights computed without overflow, x / (K + x) first, and 0 where the Weibull
+  exponential is 0. SSfol with lKe = lKa is 0 / 0 (NaN), as R's formula: kept.
+- **polyroot**: coefficients scaled by 1e+-300 and 1e-320, roots of 1e+-150, leading and all zeros, NaN and Inf
+  (R's error), degree 200 (0.24 s, roots of unity to 2e-16); degree 1000 takes 11 s (the companion matrix's QR is
+  O(n^3); R's Jenkins-Traub is O(n^2)): recorded, not changed.
+- Wrong input: nlm (NaN start, empty p), nlminb (empty start, non-finite start, NaN away from the start avoided),
+  constrOptim (start on the boundary), polyroot, getInitial (too few observations, no self-starting model): errors as
+  documented.
+
+The checks are test/optim131edge.test.ts (23 tests).
+- **nlminb's precision on a flat optimum** (found writing the guide's chapter 9: a gamma distribution fitted to R's
+  `precip`): rStats.js stopped 7e-6 (relative) from the exact optimum (from log(a) - digamma(a) = log(mean) -
+  mean(log x)), R's PORT 6e-8, both with the objective within rel.tol: L-BFGS-B stopped when its relative reduction
+  fell below rel.tol. Its factr is now rel.tol * 1e-4 / eps: 6e-10 from the optimum (20 iterations, 28 + 104
+  evaluations), the tests of 1.31.0 unchanged. (nlm there: rStats.js 1.4e-7 from the optimum, R 1.6e-5, both within
+  gradtol.)

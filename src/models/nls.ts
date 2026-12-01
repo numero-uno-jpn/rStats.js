@@ -226,30 +226,36 @@ function expressionVariables(expr: NlsExpr, out = new Set<string>()): Set<string
   return out;
 }
 
+// The generic starting values of the self-starting models, from the predictor x and the response y (1.31.0: they
+// were called with x and y swapped, which went unnoticed while both had about the same range; the floors are relative
+// to the data's scale, so that the start follows x and y scaled by any power of ten)
 function initialValue(name: string, x: number[], y: number[]): number {
   const ymin = minOf(y), ymax = maxOf(y), xMin = minOf(x), xMax = maxOf(x);
-  const range = Math.max(xMax - xMin, 1);
+  const range = xMax - xMin > 0 ? xMax - xMin : Math.max(Math.abs(xMax), Number.MIN_VALUE);
   const lower = name.toLowerCase();
   if (name === "Asym" || name === "Vm" || name === "B") return ymax;
   if (name === "R0" || name === "A") return ymin;
-  if (name === "Drop") return Math.max(ymax - ymin, 1e-3);
+  if (name === "Drop") return ymax - ymin > 0 ? ymax - ymin : 1e-3 * Math.max(Math.abs(ymax), Number.MIN_VALUE);
   if (name === "K") {
     const target = (ymin + ymax) / 2;
     let best = 0;
     for (let i = 1; i < y.length; i++) if (Math.abs(y[i]! - target) < Math.abs(y[best]! - target)) best = i;
-    return Math.max(Math.abs(x[best]!), 1e-6);
+    return Math.abs(x[best]!) > 0 ? Math.abs(x[best]!) : 1e-6 * range;
   }
   if (name === "xmid" || name === "c0") return (xMin + xMax) / 2;
   if (name === "scal") return range / 4;
+  // the rates (as their logs) and b3 fit data whose x spans about 9.5 (11.75 for SSbiexp, 23.75 for SSfol's time):
+  // they move with the scale of x, so that the start has the same shape whatever the unit of x (1.31.0)
+  const logRate = (value: number, reference: number): number => value - Math.log(range / reference);
   if (name === "b2") return 2;
-  if (name === "b3") return 0.6;
-  if (name === "lrc") return -1;
-  if (name === "lrc1") return 0;
-  if (name === "lrc2") return -1.5;
-  if (name === "lKe") return -2.5;
-  if (name === "lKa") return 0.5;
-  if (name === "lCl") return -3;
-  if (name === "lrc" || lower.startsWith("lr")) return -1;
+  if (name === "b3") return 0.6 ** (9.5 / range);
+  if (name === "lrc") return logRate(-1, 9.5);
+  if (name === "lrc1") return logRate(0, 11.75);
+  if (name === "lrc2") return logRate(-1.5, 11.75);
+  if (name === "lKe") return logRate(-2.5, 23.75);
+  if (name === "lKa") return logRate(0.5, 23.75);
+  if (name === "lCl") return logRate(-3, 23.75);
+  if (name === "lrc" || lower.startsWith("lr")) return logRate(-1, 9.5);
   if (name === "pwr") return 1.5;
   if (name === "A1") return ymax * 0.7;
   if (name === "A2") return ymax * 0.3;
@@ -383,6 +389,16 @@ function inverse(A: number[][]): number[][] {
   return Array.from({ length: n }, (_, i) => columns.map(col => col[i]!));
 }
 
+/** For each column of J, the power of two nearest its largest absolute value (1 for a column of zeros) */
+function columnScales(J: number[][]): number[] {
+  const p = J[0]?.length ?? 0;
+  return Array.from({ length: p }, (_, a) => {
+    let m = 0;
+    for (const row of J) { const v = Math.abs(row[a]!); if (v > m) m = v; }
+    return m > 0 && Number.isFinite(m) ? 2 ** Math.round(Math.log2(m)) : 1;
+  });
+}
+
 function normalEquations(J: number[][], residuals: number[], weights: number[]): { matrix: number[][]; rhs: number[] } {
   const p = J[0]?.length ?? 0;
   const matrix = Array.from({ length: p }, () => Array(p).fill(0) as number[]);
@@ -504,7 +520,11 @@ function fitCore(
   let converged = false, iterations = 0;
   let failureReason = "number of iterations exceeded; nonlinear fit did not converge";
   for (; iterations < control.maxiter; iterations++) {
-    const { matrix, rhs } = normalEquations(current.jacobian, current.residuals, weights);
+    // The normal equations of the Jacobian with its columns scaled by powers of two (exact), so that the squares of
+    // columns of very different sizes neither overflow nor underflow (x or y scaled by 1e+-100: 1.31.0); matrix, rhs
+    // and the step below are in the scaled parameters, the step is scaled back before it is used
+    const colScale = columnScales(current.jacobian);
+    const { matrix, rhs } = normalEquations(current.jacobian.map(row => row.map((v, j) => v / colScale[j]!)), current.residuals, weights);
     const boundTolerance = values.map(value => Math.max(16 * Number.EPSILON, Math.sqrt(control.tol) * 0.1) * Math.max(1, Math.abs(value)));
     const freeIndices = names.map((_, i) => i).filter(i => algorithm !== "port" || !(
       (values[i]! <= lower[i]! + boundTolerance[i]! && rhs[i]! <= 0)
@@ -524,7 +544,7 @@ function fitCore(
     }
     const delta = Array.from({ length: names.length }, () => 0);
     for (let i = 0; i < freeIndices.length; i++) delta[freeIndices[i]!] = reducedDelta[i]!;
-    const projectedDelta = delta.map((value, i) => {
+    const projectedDeltaScaled = delta.map((value, i) => {
       if (algorithm !== "port") return value;
       // If an active-bound parameter has an inward gradient, never take an infeasible Newton direction.
       if (values[i]! <= lower[i]! + boundTolerance[i]!) {
@@ -535,6 +555,7 @@ function fitCore(
       }
       return value;
     });
+    const projectedDelta = projectedDeltaScaled.map((value, i) => value / colScale[i]!);
     const scaledGradientNorm = Math.max(0, ...rhs.map((value, i) =>
       projectedDelta[i] === 0 ? 0 : Math.abs(value) / (Math.sqrt(Math.max(matrix[i]![i]!, Number.MIN_VALUE))
         * (Math.sqrt(current.objective) + control.scaleOffset + Number.EPSILON))));
@@ -551,7 +572,7 @@ function fitCore(
     // within the rounding noise of the objective is then the solution. The objective alone is not a stopping rule:
     // its rounding noise allows coefficient errors of about sqrt(eps), so a small step is always required.
     const noise = objectiveNoise(current.residuals, y, weights);
-    const predictedDecrease = projectedDelta.reduce((sum, value, i) => sum + value * rhs[i]!, 0);
+    const predictedDecrease = projectedDeltaScaled.reduce((sum, value, i) => sum + value * rhs[i]!, 0);
     const smallStep = algorithm === "port" || stepNorm <= stepTolerance;
     if (smallStep && (scaledGradientNorm <= gradientTolerance || predictedDecrease <= noise)) {
       // Take the final full step when it does not raise the objective: it costs one evaluation and removes the
@@ -598,8 +619,9 @@ function fitCore(
 
 function covarianceFromJacobian(J: number[][], weights: number[], sigma2: number): number[][] {
   const p = J[0]?.length ?? 0;
-  const columnNorms = Array.from({ length: p }, (_, a) =>
-    Math.sqrt(J.reduce((sum, row, i) => sum + weights[i]! * row[a]! * row[a]!, 0)));
+  // the norms with each column scaled by a power of two first, so that their squares do not overflow or underflow
+  const columnNorms = columnScales(J).map((c, a) =>
+    c * Math.sqrt(J.reduce((sum, row, i) => sum + weights[i]! * (row[a]! / c) ** 2, 0)));
   if (columnNorms.some(scale => !(scale > 0) || !Number.isFinite(scale))) {
     throw new Error("singular gradient matrix; parameters are not locally identifiable");
   }
@@ -679,7 +701,7 @@ export function nls(formula: string, data: DataFrame, options: NlsOptions = {}):
     throw new Error("starting parameter names must be unique");
   }
   if (options.start && Object.values(options.start).some(v => !Number.isFinite(v))) throw new RangeError("starting values must be finite");
-  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(name, rawY, column(data, variables.find(v => dataNames.has(v)) ?? parsed.response)));
+  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(name, column(data, variables.find(v => dataNames.has(v)) ?? parsed.response), rawY));
   if (!options.start && /\bSSmicmen\s*\(/.test(formula)) {
     const predictorName = variables.find(name => dataNames.has(name));
     if (predictorName) {

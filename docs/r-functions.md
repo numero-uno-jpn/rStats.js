@@ -124,12 +124,15 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `confint.nls()` | `nlsConfint` | Wald or profile confidence intervals for nonlinear parameters. |
 | `confint.polr()` | `polrConfint` | Equivalent to R's `confint.polr()`. |
 | `confint()` | `betaregConfint` | Wald confidence intervals of all coefficients of a `betareg` fit. |
+| `stats4::confint()` | `mleConfint` | Profile-likelihood confidence intervals of the free parameters of an mle fit. |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | The wins of each pair of players from a table of wins. |
 | `cv.glmnet()` | `cvGlmnet` | Cross-validate a penalized generalized linear model. |
 | `geepack::geeglm()` | `geeglm` | Fit a marginal generalized estimating equation model. |
+| `getInitial()` | `getInitial` | The starting values of a self-starting nls model: the least-squares estimates of its parameters. |
 | `glmnet::glmnet()` | `glmnet` | Fit a penalized generalized linear model path. |
 | `loglin()` | `loglin` | Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting, given the margins to fit (the maximal terms, e.g. |
 | `MASS::loglm()` | `loglm` | Log-linear model given by a formula: a front end to `loglin`. |
+| `stats4::mle()` | `mle` | Maximum likelihood estimation by minimising a minus log-likelihood with optim. |
 | `nnet::multinom()` | `multinom` | Multinomial logistic regression: baseline-category logits for a response with two or more levels, the first level the reference. |
 | `nls()` | `nls` | Nonlinear least-squares regression. |
 | `ordinal::nominal_test()` | `clmNominalTest` | Likelihood-ratio tests of the proportional odds assumption: each term of the location formula moved to the nominal part, one at a time. |
@@ -143,6 +146,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `predict.polr()` | `polrPredict` | Predict ordinal categories or their probabilities for new observations. |
 | `quantreg::predict.rq()` | `rqPredict` | Predict conditional quantiles for new observations. |
 | `predict.rq()` | `rqPredictInterval` | Confidence intervals for conditional quantile predictions using nid or direct quantile refits. |
+| `stats4::profile()` | `mleProfile` | The likelihood profiles of the free parameters of an mle fit, on R's grid. |
 | `MASS::psi.bisquare()` | `psiBisquare` | Tukey's bisquare psi function. |
 | `MASS::psi.hampel()` | `psiHampel` | Hampel's three-part psi function. |
 | `MASS::psi.huber()` | `psiHuber` | Huber's psi function. |
@@ -153,6 +157,16 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `MASS::rlm()` | `rlm` | Robust M regression. |
 | `quantreg::rq()` | `rq` | Fit a linear conditional quantile model. |
 | `ordinal::scale_test()` | `clmScaleTest` | Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time. |
+| `SSasymp()` | `SSasymp` | The asymptotic regression model Asym + exp(-exp(lrc) input) with its gradient. |
+| `SSasympOff()` | `SSasympOff` | The asymptotic regression model with an offset, Asym (1 - exp(-exp(lrc))), with its gradient. |
+| `SSasympOrig()` | `SSasympOrig` | The asymptotic regression model through the origin, Asym (1 - exp(-exp(lrc) input)), with its gradient. |
+| `SSbiexp()` | `SSbiexp` | The biexponential model A1 exp(-exp(lrc1) input) + A2 exp(-exp(lrc2) input) with its gradient. |
+| `SSfol()` | `SSfol` | The first-order compartment model Dose exp(lKe + lKa - lCl) (exp(-exp(lKe) input) - exp(-exp(lKa) input)) / (exp(lKa) - exp(lKe)) with its gradient with respect to lKe, lKa and lCl. |
+| `SSfpl()` | `SSfpl` | The four-parameter logistic model A + (B - A) / (1 + exp((xmid - input) / scal)) with its gradient. |
+| `SSgompertz()` | `SSgompertz` | The Gompertz model Asym exp(-b2 b3^input) with its gradient. |
+| `SSlogis()` | `SSlogis` | The logistic model Asym / (1 + exp((xmid - input) / scal)) with its gradient. |
+| `SSmicmen()` | `SSmicmen` | The Michaelis-Menten model Vm input / with its gradient. |
+| `SSweibull()` | `SSweibull` | The Weibull growth model Asym - Drop exp(-exp(lrc) input^pwr) with its gradient. |
 | `betareg::summary.betareg()` | `betaregSummary` | Summary of a `betareg` fit. |
 | `ordinal::summary.clm()` | `clmSummary` | Summary of a cumulative link model: estimates, standard errors, Wald z statistics and p-values (R's `coef(summary(fit))`). |
 | `summary.geeglm()` | `geeSummary` | Summarize the coefficient estimates of a GEE fit. |
@@ -162,6 +176,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `summary.rlm()` | `rlmSummary` | Coefficient table of a robust fit. |
 | `summary.rq()` | `rqSummary` | Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. |
 | `AER::summary.tobit()` | `tobitSummary` | Summary of a `tobit` fit: the Wald table with the scale and the Wald test of the regression. |
+| `stats4::summary()` | `mleSummary` | The coefficient table of an mle fit: estimates and standard errors of the free parameters, and -2 logLik. |
 | `AER::tobit()` | `tobit` | Tobit regression: a linear model for a response censored at a left and/or right limit, fitted by maximum likelihood with `survreg` on the response clipped to [left, right]. |
 | `ordinal::vcov.clm()` | `clmVcov` | Covariance of the estimated coefficients. |
 | `nnet::vcov.multinom()` | `multinomVcov` | Variance matrix of the coefficients of a multinomial logistic regression. |
@@ -814,14 +829,18 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | --- | --- | --- |
 | `approx()` | `approx` | Linear or constant interpolation. |
 | `pracma::barylag()` | `barylag` | Lagrange interpolation in barycentric form through the points (xi, yi). |
+| `constrOptim()` | `constrOptim` | Minimises a function subject to linear inequality constraints ui theta - ci >= 0, by an adaptive logarithmic barrier around optim. |
 | `numDeriv::grad()` | `grad` | Gradient of a scalar function of a vector. |
 | `numDeriv::hessian()` | `hessian` | Hessian matrix of a scalar function of a vector, by Richardson extrapolation. |
 | `integrate()` | `integrate` | Integral of a function of one variable over a finite or infinite range. |
 | `numDeriv::jacobian()` | `jacobian` | Jacobian of a vector function of a vector: row i holds the derivatives of the i-th value. |
+| `nlm()` | `nlm` | Minimises a function by a quasi-Newton method with a line search. |
+| `nlminb()` | `nlminb` | Minimises a function subject to bounds on its parameters. |
 | `deSolve::ode()` | `ode` | Solve the initial value problem y' = func(t, y, parms), y(times[0]) = y, with one fixed step per interval of `times`. |
 | `optim()` | `optim` | General-purpose minimisation of `fn` from the starting point `par`. |
 | `optimHess()` | `optimHess` | Numerically differentiated Hessian of fn at par, from central differences of the gradient. |
 | `optimize()` | `optimize` | Minimum of a function of one variable on an interval, by Brent's golden-section and parabolic search. |
+| `polyroot()` | `polyroot` | The roots of the polynomial z[0] + z[1] x + ... + z[n] x^n. |
 | `spline()` | `spline` | Cubic spline interpolation at given or equally spaced points. |
 | `splinefun()` | `splinefun` | The cubic spline through the points, as a function of `x` and the order of derivative. |
 | `splinefunH()` | `splinefunH` | The cubic Hermite spline with values `y` and slopes `m` at the points `x`, as a function of `x` and the order of derivative; linear outside the data. |

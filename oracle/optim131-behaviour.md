@@ -173,7 +173,10 @@ reviewed one by one:
 6. Badly scaled problems: converge to the optimum (R stops early). Documented.
 7. constrOptim: convergence 0 when the last allowed outer iteration passes the test.
 8. constrOptim's input checks: clear errors (ci's length, ui as a matrix, a gradient required for BFGS and CG).
-9. polyroot: Jenkins-Traub from the paper; tests compare sets.
+9. polyroot: Jenkins-Traub from the paper; tests compare sets. **Revised while implementing (2026-12-01)**: the
+   eigenvalues of the companion matrix of the polynomial in a variable scaled by a power of two, polished by Newton steps
+   (src/linalg/eigen.ts is tested against R; R's order cannot be compared without its algorithm either way; the scaling
+   gives the same range of coefficients as R's, 1e-300 to 1e300). The roots sorted by modulus, then argument.
 10. polyroot: the algorithm's values (tiny imaginary parts kept).
 11. getInitial: the least-squares optimum for all ten models, with R's "too few distinct values" errors and thresholds.
 12. Exact (noise-free) data: nls returns the estimates (D0532), not R's failure.
@@ -181,8 +184,8 @@ reviewed one by one:
     vector-valued parameters left out.
 14. mle's confint: the exact roots of the profile likelihood by default, R's grid and spline interpolation through an
     option (`method: "r"`), `profile` returning R's grid; NA where the level is not reached, as R.
-15. mle: method, lower, upper and control passed to optim (BFGS by default, L-BFGS-B with bounds, Brent for one bounded
-    parameter); fixed parameters out of vcov, summary and confint.
+15. mle: method, lower, upper and control passed to optim (BFGS by default, L-BFGS-B with bounds, as R; Brent only when
+    given: revised while implementing, R does not choose it); fixed parameters out of vcov, summary and confint.
 16. mle's vcov: optimHess; a singular hessian an error with a clear message.
 
 Scope: print.level accepted and ignored; nlm's analytic hessian attribute not used in the steps (only the gradient);

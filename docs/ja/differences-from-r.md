@@ -20,12 +20,12 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (44)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (252)
+- [R の誤り](#r-bug) (47)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (253)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (135)
-- [意図的な違い](#design-choice) (411)
+- [意図的な違い](#design-choice) (416)
 - [R に合わせた挙動](#matched) (44)
-- [対応していないもの](#unsupported) (21)
+- [対応していないもの](#unsupported) (22)
 - [補足](#note) (4)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -170,6 +170,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0106 |  | `optim(method = "CG")` | **R:** cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 5.6e-14。(-1.2, 1) からの Rosenbrock は maxit 100 で値 3.1)<br>**rStats.js:** 始点と受け入れた点を通る放物線の最小点を試す (評価 8 回、値 1.8e-25。Rosenbrock は 5.3e-8)。経路は R と違う | R の誤り: 確定; 報告: R024 |
 | D0374 |  | `integrate(f, 0, -Inf)`、`integrate(f, Inf, 1)`、`integrate(f, Inf, -Inf)`、`integrate(f, Inf, Inf)` | **R:** (0, Inf)、(-Inf, 1)、(-Inf, Inf)、(-Inf, Inf) での積分。無限大の端点の符号を見ない<br>**rStats.js:** (-Inf, 0)、(1, Inf)、(-Inf, Inf) での積分の符号を反転したもの、および 0 | R の誤り: 確定; 報告: R037 |
 | D0574 |  | 3 次 Hermite スプラインの 3 階微分 | (`splinefunH` と、`method: "monoH.FC"` の `splinefun` で`deriv = 3`): rStats.js は数学的に正しい値、幅 h の区間で (6 m_i + 6 m_{i+1} − 12 δ) / h² を返します。R (4.5.2 と R-devel) は h で 1 回しか割らず、その h 倍を返します。R のバグと思われます。幅 1 の区間では両者は一致します。たとえば `splinefunH(c(0, 2), c(0, 0), c(1, 1))(1, deriv = 3)` は、R では6、rStats.js では 3 です。 | R の誤り: 疑い; 報告: R011 |
+| D0913 | 1.31.0 | 始点で有限でない nlm と nlminb | R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf でconvergence 0)。rStats.js は誤りにします。 | R: R 本体; R の誤り: 疑い |
+| D0915 | 1.31.0 | ちょうど 2 次の目的関数の nlminb | R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束(convergence 0) とします。 | R の誤り: 疑い |
+| D0917 | 1.31.0 | constrOptim | 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。長さの違う ci は誤り (R は繰り返して使う)。勾配のない BFGS と CG は明確なメッセージの誤り (R: could not find function "grad")。 | R の誤り: 疑い |
 
 <a id="r-fails"></a>
 
@@ -388,10 +391,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0175 |  | x の列が 1 から遠い (x の 1e-200 倍や 1e200 倍) `summary(lm)`、`summary(glm)`、`confint(glm)` | **R:** 標準誤差が Inf か 0 ((R'R)^-1 が溢れるか 0 に落ちる)、t が 0 か Inf、p が 1 か 0。プロファイル区間も求まらない<br>**rStats.js:** 逆行列の前に R の列を 2 の冪で割る。t、p、区間は x そのものと同じ (尺度を戻さない共分散は、範囲外なら今まで通り Inf か 0) | R: R 本体 |
+| D0175 |  | x の列が 1 から遠い (x の 1e-200 倍や 1e200 倍) `summary(lm)`、`summary(glm)`、`confint(glm)` | **R:** 標準誤差が Inf か 0 ((R'R)^-1 が溢れるか 0 に落ちる)、t が 0 か Inf、p が 1 か 0。プロファイル区間も求まらない<br>**rStats.js:** 逆行列の前に R の列を 2 の冪で割る。t、p、区間は x そのものと同じ (尺度を戻さない共分散は、範囲外なら今まで通り Inf か 0) | 回帰; R: stats4 |
 | D0177 |  | 重み 0 の行に巨大な応答がある `anova(lm(...))` と car の `Anova`: `y = c(1, 2, 4, 3, 1e308)`、`x = 0:4`、重み 1, 1, 1, 1, 0 | **R:** `anova`: エラー "missing value where TRUE/FALSE needed"。`Anova`: すべて NaN<br>**rStats.js:** 最初の 4 行で当てはめた表 (Sum Sq 3.2 と 1.8、F 3.56)。応答の尺度を重みが正の行だけから決める (Issue #350) | R: car |
 | D0178 |  | 重みの和が double の最大を超える重み付き `lm` の car の `Anova` (タイプ II・III): `x = 0:4`、`y = c(1, 2, 1, 3, 1) * 1e-154` の `lm(y ~ x, weights = rep(1e308, 5))` | **R:** エラー "system is computationally singular: reciprocal condition number = 0"<br>**rStats.js:** Sum Sq 0.1 と 3.1、F 0.0968、p 0.776 (`anova` と同じ)。重みの和が溢れるときだけ、重みを偶数の 2 の冪で割る (Issue #347) | R: car |
-| D0179 |  | `x = 0:3`、`y = c(0, 1, 2, 4)` の `summary(lm(y ~ x, weights = c(1e308, 1e308, 1e308, 2^-1074)))` (重み付き残差平方和がサブノーマルの範囲) | **R:** sigma 0 (rss / df = 2^-1075 が 0 に丸まる)、標準誤差 0、R^2 と F は NaN<br>**rStats.js:** sigma 2^-537.5 = 1.57e-162、R^2 1、F Inf、標準誤差もこの sigma から。共通の尺度で正の重みがアンダーフローするときだけ、元の重みで 2 の冪を単位にして rss を作る (Issue #388。残差の自由度 1 では R と同じ 2^-537) | R: R 本体 |
 | D0189 |  | すべての重みが 1e-308 未満の `lm` | **R:** 標準誤差 Inf (5e-324 で NaN)、t 0、p 1<br>**rStats.js:** 重み 1 と同じ値 ((R'R)^-1 を、重みを 2 の冪で割った尺度で作る) |  |
 | D0265 |  | 小さな単位の共変量 x (x * 1e-4) での `aov(y ~ x + w + Error(id/w))` | **R:** x の行が消える (層への射影の平方和が 1e-5 を超える列だけを採用するため)<br>**rStats.js:** x の尺度によらず同じ表 (しきい値は列自身の平方和の 1e-14 倍。以前の 1e-5 × 列の平均二乗では、主に被験者間で変動する共変量の小さな被験者内成分も落ちていた) |  |
 | D0273 |  | 応答の単位を変えた (1e-4 倍、1e±100 程度) afex の `aov_ez` と `mauchly.test` | **R:** 球面性の補正と Mauchly 検定が消える (car の固有値の絶対しきい値)、または W が NaN<br>**rStats.js:** 尺度によらず同じ ε と W (ランクは最大固有値とデータの平方和に対する相対値で判定。W は det(U / (trace(U)/p)) で計算) | R: afex, car |
@@ -404,12 +406,10 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0313 |  | `x = c(1e-200, 2e-200, 3e-200)`、`y = c(1e-200, 2e-200, 4e-200)` の `predict(lm(y ~ 0 + x), data.frame(x = 1e200), se.fit = TRUE)$se.fit` (残差標準誤差 4.2e-201 を掛ける前に R^-T x が約 1e400。Issue #196) | **R:** NaN (R の残差標準誤差は 0 にアンダーフロー)<br>**rStats.js:** 1.1293848786315636e199 (Rmpfr 1.12938487863156401e199。R^-T x が範囲の外のときだけ、x を 2 の冪で割って解き直す)。`x = c(1e200, 2e200, 3e200)`、`y = c(1e100, 2e100, 4e100)` の `x = 1e-200`: R は 0、rStats.js は 1.129384878631563e-301 | R: R 本体 |
 | D0314 |  | `x1 = c(0, 1, 0, 1)`、`x2 = c(0, 0, 1, 1)`、`y = c(0, 1, 1, 2)` の `predict(glm(y ~ x1 + x2, gaussian), data.frame(x1 = 1.5e308, x2 = 1.5e308), se.fit = TRUE, dispersion = 1e-300)$se.fit` (`glmPredict`。sqrt(dispersion) を掛ける前の R^-T x のノルムが約 2.1e308。Issue #175) | **R:** Inf<br>**rStats.js:** 2.1213203435596427e158 (newdata を 2^100 で割った値の 2^100 倍。二乗が溢れたときの受け皿で積が有限でないときだけ、ノルムに先に sqrt(dispersion) を掛ける) | 一般化線形モデル |
 | D0315 |  | `x = c(0.7e308, 0.8e308, 0.9e308)`、`y = c(1, 2, 3)` の `lm(y ~ x, weights = c(2, 2, 2))` (sqrt(w) x の列のノルムが 1.97e308。Issue #199) と、同じデータの式の形の `lm(y ~ x)` (double-double の再計算が列を二乗していた) | **R:** 係数が NaN (重みなしでも)<br>**rStats.js:** 式の形で -5.999999999999999 と 1e-307 (Rmpfr -5.99999999999999933、9.99999999999999889e-308)、重みつきの行列の形で -5.999999999999992 と 9.999999999999993e-308。重みつきの分解が有限でないときは、`qr` は重みを 2^qw で割った (最大の重みが [1/4, 1)) 分解で、`predict` はそれを考慮する | 線形代数 |
-| D0330 |  | `summary(glm(...), dispersion = -1)` (`glmAnova`、`glmPredict`、`glmRstandard`、`glmCooksDistance` も) | **R:** 標準誤差が NaN (警告あり)<br>**rStats.js:** エラー。dispersion は 0 以上の有限値 (0 なら R と同じく標準誤差 0) | 一般化線形モデル; R: R 本体 |
 | D0344 |  | 共変量 x が 1e-200 や 1e200 程度の `aov(y ~ x + W + Error(id))`、共変量 z が 1e-200 程度の `Error(z)` | **R:** x はすべての層から消える (2 乗がアンダーフローする)。z は正しい<br>**rStats.js:** 単位を変えた同じデータと同じ表。処置と誤差モデルの各列を、列ごとの 2 の冪で割る (層は列が張る空間だけで決まる) |  |
 | D0345 |  | 残差自由度が次元より少ない `mauchly.test` (`mauchly.test(lm(cbind(c(1, 3), c(2, 7)) ~ 1))`) | **R:** NaN、または W = 0 で p = 1、または W 2e-17 で p 9e-4 (共分散はデータによらず特異)<br>**rStats.js:** エラー。検定には残差自由度が足りない | R: R 本体 |
 | D0373 |  | `lm(y ~ x, weights = rep(1e308, n))` (重み付きの平方和が double の範囲を超える) | **R:** R² NaN、F NaN<br>**rStats.js:** 重みを一律に何倍しても同じ値 (テストの例で R² 0.982)。sigma は倍率の平方根に比例する。平方和は重みを 2 の冪で割って作る |  |
 | D0384 |  | 小さな単位の説明変数を含む lmerTest の `anova(fit, type = 1)` (type 2 も)。例: <code>lmer(y ~ x1 + I(x2 * 1e-6) + (1 &#124; g))</code> | **R:** x1 の type I の F が type II の F になる (13.96 が 14.45)。Doolittle 分解のピボットと要素を、データの単位のまま 1e-6 と比べるため。lmerTest のバグ (R 4.5.2 で実行して確認)<br>**rStats.js:** 単位によらず同じ検定 (分解を、対角を 1 に正規化した交差積行列で行う) | 混合モデル; R: lmerTest |
-| D0389 |  | y が 1e-6 を 99 個と 5000 の `summary(glm(y ~ 1, Gamma("log"), weights = rep(2e304, 100)))` など、分散パラメータは有限だが Pearson 残差の重みつき平方和が溢れる当てはめ (`glmAnova`・`glmPredict`・`glmRstandard`・`glmCooksDistance` も) | **R:** dispersion が Inf<br>**rStats.js:** 2.0e306。和が溢れるときだけ、各項を (sqrt(w) r)^2 とし、残差とその積を 2 の冪で割って和を取り、残差自由度で割ってから指数を戻す | 一般化線形モデル; R: R 本体 |
 
 <a id="r-fails-generalized-linear-models"></a>
 
@@ -427,7 +427,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0176 |  | 重み 1e308 か、重み 0 の行に無限大の応答がある `glm` (gaussian、切片あり) | **R:** null deviance が NaN (重みの和が溢れる、0 × Inf)<br>**rStats.js:** 5e306 と 4.67。重みを 2 の冪で割り、重み 0 の行を除く |  |
 | D0293 |  | `cooks.distance(glm(y ~ x, binomial), dispersion = 1e308)`、(r / (1 - h))^2 が溢れる Cook の距離 (事前の重み 1.5e306 の binomial の当てはめ。R は当てはめられない) | **R:** すべての行で 0 (h / (dispersion p) がアンダーフロー)<br>**rStats.js:** 1.4e-309、…、9.0e-307 (dispersion 1 の距離を 1e308 で割った値) と 1.35e308。二乗が溢れるか h / (dispersion p) が正規化数の下に落ちるときは、残差と dispersion を 2 の冪を単位にして計算する | R: R 本体 |
 | D0294 |  | 作業重み w mu.eta(eta)^2 / V(mu) の途中が、重みは範囲内なのに溢れるかアンダーフローする `glm`: poisson の `y = c(1e308, 1e308)`、Gamma (inverse リンク) の `y = c(1e308, 1e308)`、平均 1e200 か 1e-200 の inverse.gaussian (log リンク)、平均 1e-320 の poisson (offset `log(1e-320)`) | **R:** "NA/NaN/Inf in 'x'" (poisson、Gamma)。作業重み NaN (平均 1e200)。平均を 2.2e-16 に切り上げて収束、deviance 2e200 (平均 1e-200)。平均と重みを 2.2e-16 に切り上げる (1e-320)<br>**rStats.js:** 当てはまる: log(1e308) = 709.196 で null deviance 0、1e-308、重み 1/mu = 1e-200、平均 1e-200、重み 1e-320。mu.eta^2、V(mu)、w mu.eta^2 が正規化数の範囲の外のときだけ、mu.eta = c mu^a と V = mu^p から重みを sqrt(w) abs(c) mu^((2a - p)/2) で作る (identity・log・inverse・sqrt・1/mu^2・power リンク、分散 1・mu・mu^2・mu^3)。作業残差・Pearson 残差も同じ。正の平均で V = mu^p がアンダーフローしても "0s in V(mu)" にしない。null モデルの平均は、重み付きの和が溢れるときだけ応答も 2 の冪で割る。binomial のリンクは R の式のまま。Gamma の例では作業重み mu^2 = 1e616 そのものが double で表せないので、重みは Inf、dispersion と標準誤差は NaN | R: R 本体 |
+| D0330 |  | `summary(glm(...), dispersion = -1)` (`glmAnova`、`glmPredict`、`glmRstandard`、`glmCooksDistance` も) | **R:** 標準誤差が NaN (警告あり)<br>**rStats.js:** エラー。dispersion は 0 以上の有限値 (0 なら R と同じく標準誤差 0) | 回帰; R: stats4 |
 | D0380 |  | 重み 0 の観測の逸脱度の寄与が 0 × Inf になる `glm` (poisson、y = 1e308) | **R:** 逸脱度が NaN<br>**rStats.js:** その観測は 0 を足す (逸脱度残差も 0) |  |
+| D0389 |  | y が 1e-6 を 99 個と 5000 の `summary(glm(y ~ 1, Gamma("log"), weights = rep(2e304, 100)))` など、分散パラメータは有限だが Pearson 残差の重みつき平方和が溢れる当てはめ (`glmAnova`・`glmPredict`・`glmRstandard`・`glmCooksDistance` も) | **R:** dispersion が Inf<br>**rStats.js:** 2.0e306。和が溢れるときだけ、各項を (sqrt(w) r)^2 とし、残差とその積を 2 の冪で割って和を取り、残差自由度で割ってから指数を戻す | 回帰; R: stats4 |
 | D0390 |  | `anova(glm(1e154 ~ 0, gaussian("log")), test = "Cp")` など、分散パラメータが double の最大値の半分を超える、パラメータのないモデルの Cp | **R:** Cp が NaN (2 × dispersion が溢れて 0 を掛ける)<br>**rStats.js:** 残差逸脱度の 1e308。罰則を 2 (n − df) × dispersion の順に計算する (R の順で溢れない範囲では同じビット) | R: R 本体 |
 | D0391 |  | y = 1e154 の `AIC(glm(y ~ 0, gaussian("log")))` など、逸脱度は有限だが 2 pi × 逸脱度が溢れる gaussian の当てはめ | **R:** Inf (`log(2 * pi * dev / n)`)<br>**rStats.js:** 真の値 714.034。2 pi × dev が溢れるときだけ log(2 pi) + log(dev / n)。それ以外は R の式 | R: R 本体 |
 | D0392 |  | 事前の重みの和 sw で dev / sw が溢れる inverse Gaussian の AIC (`inverse.gaussian()$aic(1, NULL, 1, 1e-10, 1e308)`) | **R:** Inf (`log(dev / sum(wt) * 2 * pi)`)<br>**rStats.js:** 真の値 2.0000000735。2 pi × dev と dev / sw が溢れるときは log(2 pi) + log(dev) - log(sw)、2 pi × dev だけが溢れるときは log(2 pi) + log(dev / sw) (sw = 1e308、dev = 3e307 では R と同じく 1.634e308、R より 1 ulp 小さい。Issue #479)。それ以外は R の式 | R: R 本体 |
@@ -438,6 +440,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D0179 |  | `x = 0:3`、`y = c(0, 1, 2, 4)` の `summary(lm(y ~ x, weights = c(1e308, 1e308, 1e308, 2^-1074)))` (重み付き残差平方和がサブノーマルの範囲) | **R:** sigma 0 (rss / df = 2^-1075 が 0 に丸まる)、標準誤差 0、R^2 と F は NaN<br>**rStats.js:** sigma 2^-537.5 = 1.57e-162、R^2 1、F Inf、標準誤差もこの sigma から。共通の尺度で正の重みがアンダーフローするときだけ、元の重みで 2 の冪を単位にして rss を作る (Issue #388。残差の自由度 1 では R と同じ 2^-537) | R: stats4 |
 | D0767 | 1.17.0 |  | 当てはめでは列を中心化して 2 の冪で割り、係数・共分散・バイアスを厳密に戻します。共変量を 1e±150 や 1e±300 倍しても、1e8 の共通の値を足しても、尺度をそろえた当てはめと同じになります (R は "missing value where TRUE/FALSE needed" や "non-finite value supplied by optim" で止まります)。R の精度の初期値が正にならないとき (重みの和が係数の数より小さい、応答が 0 や 1 に近い) は、応答のモーメントから始めて R と同じ当てはめに達します。観測数が係数の数より少ないとエラーです (R は "missing value where TRUE/FALSE needed")。 | R: R 本体 |
 | D0763 | 1.18.0 |  | `tobit` と `survreg` は、共通の大きな値を持つ共変量 (x + 1e8) も R と同じく当てはめます (Cholesky の許容誤差で切片と共線と判定されたときは、共変量を中心化して当てはめ直します。以前は NaN でした)。共変量が 1e±300 程度でも標準誤差と`tobitSummary` の Wald 検定は正確です (R は係数が別名になる、または反復が収束しないと報告します)。 |  |
 | D0770 | 1.18.0 |  | `betaregSummary`・`betaregConfint` の標準誤差は尺度を合わせた共分散から求めるので、共変量が 1e±300 程度でも正確です(R は "missing value where TRUE/FALSE needed" で止まります)。応答が 1e-300 ならエラーです (R は "NaNs produced" で NaN)。 | R: R 本体 |
@@ -560,6 +563,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0377 |  | numDeriv の `hessian(function(x) (x[1] / 1e100)^2 + x[1] / 1e100 * x[2] / 1e100, c(1e100, 1e100), method.args = list(d = 2e54))` など、刻みの 2 乗や 2 h_i h_j が溢れる場合 | **R:** 対角は 2.0007e-200 (最初の刻みの商が 0)、非対角は NaN<br>**rStats.js:** 2e-200 と 1e-200。刻みの積が溢れるときは、差を刻みで 1 つずつ割る | R: numDeriv |
 | D0378 |  | numDeriv の `hessian(function(x) 1e-92 * x[1]^2, 0, method.args = list(eps = 1e200, r = 2))` と `hessian(function(x) 1e-92 * x[1] * x[2] + 0.5e-92 * x[1]^2, c(0, 0), method.args = list(eps = 1e200, r = 2))` (1e308 に近い有限の値の 2 階差分 f(x + h) - 2 f(x) + f(x - h) が溢れる) | **R:** NaN<br>**rStats.js:** 2e-92、対角・非対角とも 1e-92。そのときだけ、各項を刻みで割ってから足す (Issue #504) | R: numDeriv |
 | D0379 |  | f(1) と f(2) が同符号で、その積がアンダーフローする `uniroot(f, c(1, 2), extendInt = "yes")` (1e-300 (x − 5)) | **R:** "f() values at end points not of opposite sign"<br>**rStats.js:** ほかの同符号の値と同じく区間を広げる (5) |  |
+| D0914 | 1.31.0 | 尺度の悪い問題での nlm・nlminb・constrOptim | 1e-8 倍した関数や 1e8 ずらした母数では、R は最適点から遠いところで早く止まります(nlm: 最適点 (1, 2) に対して (9.99999, 9.99999))。rStats.js は収束します (nlm は f の尺度が 1 より小さければ f(x0) からとり、最初の割線の段を曲率に合わせる)。 | R: R 本体 |
 
 <a id="r-fails-formulas"></a>
 
@@ -745,7 +749,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0119 |  | 平均が大きくばらつきの小さいデータや、値がすべて等しいデータの一元配置 `aov`。完全に当てはまる当てはめの `summary(aov(...))` (`Error()` があれば各層) と `anova(lm(...))` | **R:** R は QR 分解で当てはめるので、平方和が 6e-8 ずれる (1e6 + 1e-3 のノイズ)。値がすべて等しいと丸めの残りから F = 1 や 0.6、群ごとに一定なら 5.9e30 や 3.4e64 (y = 1, 1, 2, 2 の `aov(y ~ g)`)<br>**rStats.js:** 平方和の誤差は数 ulp (応答を [1, 2) に正規化した当てはめの QR)。残差平方和が応答の平方和 (重み付き、中心化しない) の 1e-24 倍未満なら、`Anova` と同じく丸めの水準として 0 とし、その水準の項の平方和も 0 とする: F = Inf と p = 0、値がすべて等しいときは NaN (`aovSummary` (`Error()` のある当てはめでは各層) と `anova` の逐次の表) | R: R 本体 |
+| D0119 |  | 平均が大きくばらつきの小さいデータや、値がすべて等しいデータの一元配置 `aov`。完全に当てはまる当てはめの `summary(aov(...))` (`Error()` があれば各層) と `anova(lm(...))` | **R:** R は QR 分解で当てはめるので、平方和が 6e-8 ずれる (1e6 + 1e-3 のノイズ)。値がすべて等しいと丸めの残りから F = 1 や 0.6、群ごとに一定なら 5.9e30 や 3.4e64 (y = 1, 1, 2, 2 の `aov(y ~ g)`)<br>**rStats.js:** 平方和の誤差は数 ulp (応答を [1, 2) に正規化した当てはめの QR)。残差平方和が応答の平方和 (重み付き、中心化しない) の 1e-24 倍未満なら、`Anova` と同じく丸めの水準として 0 とし、その水準の項の平方和も 0 とする: F = Inf と p = 0、値がすべて等しいときは NaN (`aovSummary` (`Error()` のある当てはめでは各層) と `anova` の逐次の表) | 回帰; R: stats4 |
 | D0121 |  | ほぼ共線な列の `lm` (1e6 + ノイズと切片) | **R:** 係数が 60 桁の値から 1.7e-9 ずれる<br>**rStats.js:** 3.6e-11 (どちらも eps と条件数の積の範囲) |  |
 | D0122 |  | 平均の大きいデータ (1e6 + ノイズ) の formula の `lm` と `anova` | **R:** 係数が厳密な有理数の値から最大 1.5e-11、R² が 2.8e-12 ずれる。0 に近い平方和は相対 1.6e-10 ずれる<br>**rStats.js:** double-double で当てはめる。厳密な値との差は 7e-15 以内 |  |
 | D0124 |  | `contr.poly(k)` (rStats.js では lmer の `contrasts: "contr.poly"`) | **R:** 得点のべき乗の QR で作る。要素が k <= 15 で最大 3e-13、k = 16 で 1.3e-12、k = 20 で 6e-11 ずれ、k = 23 からは高次の列がまったく別のベクトル (誤差 0.9。k = 24 では QR の数値的なランクが 22)<br>**rStats.js:** すべての k で、3 項漸化式と全体の再直交化で作る直交多項式。厳密な値との差は 6e-16 以内 (k = 2〜26)。そのため水準が少なくても最終桁は R と違う | R: R 本体 |
@@ -759,7 +763,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0088 |  | logit リンクで \|eta\| が 30 を超える `glm` | **R:** C コードが逆リンクと微分を eps の値でクリップする (30 で 1 − 9.4e-14、すぐ先で 1 − 2.2e-16 に跳ぶ)。x = 1、2 で度数 (1e15, 1)、(1, 2) の binomial は deviance 2139 で止まり、収束しない (解は eta = log 1e15)<br>**rStats.js:** 30 の先も厳密な値。1 未満の最大の double と最小の double で止める。deviance 0.013 (1 − y = 1/(1e15 + 1) の表現で決まる)。30 以内は R と同じ |  |
 | D0090 |  | 端の値での probit・cauchit・cloglog・power リンクの `glm` | **R:** `make.link` が eta (または mu) を eps の値で、微分を eps でクリップする。Phi(−10) = 7.6e-24、1 − exp(−e^-40) = 4.2e-18、平均 1e-16 (power 0.5) が 2.2e-16 に、−1e9 での cauchit の微分 3.2e-19 も 2.2e-16 になる<br>**rStats.js:** 厳密な値。最小の double と 1 未満の最大の double で (0, 1) に収める。R の範囲内は R と同じ | R: R 本体 |
 | D0097 |  | 平均が極小か、重みが double の最大の半分を超えるときの、平均に近いところの poisson の deviance の寄与 (quasipoisson と分散 `mu` の quasi も。y が 1e-300 の 1 ulp 上の `poisson()$dev.resids(y, 1e-300, 1e308)`、`(5.1, 5, 1e308)`) | **R:** 1.1e-8 (直接の式が桁落ち) と Inf (この修正の前の rStats.js は NaN と Inf)<br>**rStats.js:** 2.748e-24、1.987e305: 2 w bd0(y, mu) が double の範囲を出るか bd0 がサブノーマルのときだけ、y と mu を 2 の冪の単位にした bd0 で作り、重みの指数を外に出す。それ以外は以前と同じ |  |
-| D0098 |  | `summary.glm`、`predict.glm` に正規化数の範囲より小さい dispersion を与えたとき (x = 0:3 で `summary(glm(y ~ x), dispersion = 2^-1074)`) | **R:** 標準誤差 2^-537 と 0 (丸めたサブノーマルの積 0.7 × 2^-1074、0.2 × 2^-1074 の平方根。`predict(se.fit = TRUE)` は 0)<br>**rStats.js:** sqrt(0.7) 2^-537 と sqrt(0.2) 2^-537: 当てはめの単位での値 (rStats.js は gaussian の応答を 2 の冪で割って当てはめる) が範囲外のときだけ dispersion を m 4^s (m は [1, 4)) で持ち、2 の冪を結果に掛ける。1e308 の応答 (R は当てはめられない) で dispersion 1 を与えた場合もこれで保たれる | R: R 本体 |
+| D0098 |  | `summary.glm`、`predict.glm` に正規化数の範囲より小さい dispersion を与えたとき (x = 0:3 で `summary(glm(y ~ x), dispersion = 2^-1074)`) | **R:** 標準誤差 2^-537 と 0 (丸めたサブノーマルの積 0.7 × 2^-1074、0.2 × 2^-1074 の平方根。`predict(se.fit = TRUE)` は 0)<br>**rStats.js:** sqrt(0.7) 2^-537 と sqrt(0.2) 2^-537: 当てはめの単位での値 (rStats.js は gaussian の応答を 2 の冪で割って当てはめる) が範囲外のときだけ dispersion を m 4^s (m は [1, 4)) で持ち、2 の冪を結果に掛ける。1e308 の応答 (R は当てはめられない) で dispersion 1 を与えた場合もこれで保たれる | 回帰; R: stats4 |
 | D0099 |  | y = mu の近くの binomial・poisson・Gamma の deviance の寄与 (quasibinomial・quasipoisson と分散 `mu(1-mu)`・`mu`・`mu^2` の quasi も): `binomial()$dev.resids(0.5, 0.5 + 2^-52, 1)`、`poisson()$dev.resids(1, 1 + 2^-52, 1)`、`Gamma()$dev.resids(1, 1 + 2^-52, 1)`、(1000, 1001)、(0.3, 0.3003) | **R:** 1 次の項が打ち消し合い、t = (y - mu)/mu として相対約 2 eps / abs(t) ずれる: -9.86e-32、0、9.86e-32 (真値 1.97e-31、4.93e-32、4.93e-32)。t = 1e-3 で 6.8e-11・9.0e-11 のずれ<br>**rStats.js:** abs(y - mu) < 0.1 mu (binomial は 0.1 min(mu, 1 - mu)) のときだけ 2 bd0(y, mu)、2 (bd0(y, mu) + bd0(1 - y, 1 - mu))、-2 log1pmx(t) で計算する (R の dpois_raw・dbinom_raw が bd0 に切り替える条件と同じ形)。真値との差は数 ulp。10% の外は R の式・ビットのまま。完全な当てはまりに近い当てはめの deviance と deviance 残差は末尾の桁が変わり (glm の fixture では 69 件の 512 値、ほとんど相対 1e-15〜1e-10)、完全な当てはまりの丸めの残りが負にならない | R: R 本体 |
 | D0100 |  | 平均が小さいときの y = 0 の binomial の deviance の寄与 (quasibinomial と分散 `mu(1-mu)` の quasi も): `binomial()$dev.resids(0, 1e-20, 1)` | **R:** 1 − mu を丸めてから -2 log(1 − mu): mu が 1.1e-16 未満で 0 (真値 2e-20)、それより上でも相対約 eps/(2 mu) ずれる<br>**rStats.js:** mu < 0.1 のときだけ -2 log1p(−mu): 2e-20。mu ≥ 0.1 は R の式・ビットのまま。glm の fixture では 31 件の deviance 残差が変わり (ほとんど末尾の桁)、分離した 2 件の当てはめの deviance (約 2e-10) は相対 6e-7 変わる | R: R 本体 |
 | D0103 |  | log リンクで eta < −36 の `glm` | **R:** `pmax(exp(eta), eps)`。平均 e^-100 が 2.2e-16 になる<br>**rStats.js:** 最小の double まで exp(eta) |  |
@@ -1098,6 +1102,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0860 | 1.25.0 | clmmPredict | は R にない関数です (R の ordinal には clmm の predict がありません): 変量効果を 0 (母集団、emmeans と同じ) またはその条件付きモードとしたときの確率を返します。 | R: emmeans, ordinal |
 | D0861 | 1.25.0 | clmm の vcov | は R の分散の母数 (`ST1`、…: スカラーの項 1 つなら log sd、それ以外は Cholesky 因子の成分で対角が先) を含みます。境界 0 のものは警告つきで外します (R は黙って外します)。 | R: R 本体 |
 | D0863 | 1.25.0 | emmeans | latent・linear.predictor・cum.prob・exc.prob・prob・mean.class・scale の各モードは、clm で R と 1e−11 で一致します (尺度モデル、clmm、polr では R の当てはめの精度まで)。名義効果があるとき、latent の平均は名義の計画行列のグリッド平均を使います (wine のデータでの R の値。R は規則を文書にしていません)。 | R: emmeans |
+| D0919 | 1.31.0 | getInitial | は自己開始モデルの最小二乗の当てはめを返します (R の初期値はそれと約 1e-7 で一致し、SSfol のものは収束していない始点)。R の初期値の手順が失敗するノイズのないデータも当てはめます。 | R: R 本体 |
+| D0920 | 1.31.0 | mle の confint | 既定ではプロファイル尤度の正確な根です。R はプロファイルの格子を補間します (z のスプラインを線形に逆に引く):滑らかな尤度で根から相対 1e-4、境界に近い二項の限界で 87% ずれます。`method: "spline"` で R の補間。プロファイルが届かない側だけ NaN (R は両側で NA)。 | R: stats4 |
 
 <a id="design-choice-mixed-models"></a>
 
@@ -1252,7 +1258,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0718 | 1.12.0 | `tableOneSmd` | `tableOneSmd` は 2 群だけを扱います (3 群以上の層での、群の組ごとの平均は扱いません)。 |  |
 | D0719 | 1.12.0 | `balTab` | 標準化した差と分散比は尺度にも共通の値にもよりません。rStats.js は列を 2 のべき乗で誤差なく尺度をそろえ、先頭の値を引いてから計算します。R の `bal.tab` は 1e300 付近の共変量で 0 と NaN、1e-300 付近で誤った値を返し、`tableone` は 0 と Inf を返します。大きな共通の値 (1e15 + 小さな差) ではどちらも桁を失います。rStats.js は尺度を変える前のデータと同じ値を返します。1.13.0 から `balTab` は、尺度に左右される cobalt の規則を 1 つだけ取り入れました: 共変量の単位での SD が sqrt(eps) ≈ 1.5e-8 未満なら、標本全体の SD (除数 n − 1) に置き換えます。そのため 1e-300 付近の共変量では、R と同じくその分母になります。 | R: cobalt, tableone |
 | D0720 | 1.12.0 |  | `method` は `"exact"` (既定) か `"approximate"` (= `"breslow"`) です。`"efron"` はありません。 |  |
-| D0721 | 1.12.0 | `summary` | 共変量は行列で与えます (式はありません)。`waldtest` の Wald 統計量は丸めません (R の `summary()` は小数 2 桁に丸めます)。 | R: R 本体 |
+| D0721 | 1.12.0 | `summary` | 共変量は行列で与えます (式はありません)。`waldtest` の Wald 統計量は丸めません (R の `summary()` は小数 2 桁に丸めます)。 | 回帰; R: stats4 |
 | D0722 | 1.12.0 |  | 情報を持たない組 (症例だけ、または対照だけ) しか無いとき、R の exact は反復を使い切り、係数 0 と意味のない分散を返します。rStats.js も同じく反復を使い切り、NaN を返します。大きな組 (例えば 2000 人で症例 1000) の正確な尤度では、部分集合の大きさごとに 2 のべき乗を別に持つので、和が overflow しません。 | R: R 本体 |
 | D0723 | 1.13.0 | `glm` | 2 値の処置だけです。手法は `glm` (`"ps"` は別名で、`"glm"` と報告します)、`cbps` (ちょうど識別される形。logit と probit)、`ipt` (logit)、`ebal` です。energy・optweight・gbm・bart はありません (ソルバーや乱数に左右され、R と同じ値にならないため)。`s.weights`・`moments`・`int` もありません。 | R: R 本体 |
 | D0724 | 1.13.0 |  | 共変量は数値または文字列の列で与えます (文字列は因子で、水準はコードポイント順)。式はありません。欠測値はエラーです (R は手法によって除く、補完する、警告するのいずれかです)。 |  |
@@ -1380,6 +1386,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0443 |  | "Richardson" 法の `grad`・`jacobian`・`hessian` | は、r > 512 で刻みを作る前に "'r' must be at most 512" を投げます(`jacobian` は x での関数の値だけを計算済み)。r = 513 からは外挿の係数 4^512 が溢れて結果はすべて NaN になり (numDerivも同じ)、外挿の O(r^2) の手数は巨大な r では終わりません。512 までは値を変えていません (r = 20 ほどから精度が落ち、既定の `d` では最小の刻みが x の ulp の半分を下回る r = 41 から意味のない値になるのも numDeriv と同じ。Issue #123)。 | R: numDeriv |
 | D0448 |  | `optim` の `maxit` には上限を置きません | (R と同じく 2147483647 までの整数)。時間は maxit 回の `fn` の評価に比例します (SANN は必ず maxit 回評価し、軽い `fn` でも 2^31 で 20 分ほど。ほかの方法は収束すると止まる)。`integrate` の`subdivisions`、`uniroot` の `maxiter` と同じく、時間の大半は呼び出し側の関数です。 |  |
+| D0912 | 1.31.0 | nlm・nlminb: R の経路ではなく最適点 | R の反復の数と境目の符号 (1・2・3) は再現できません。推定値は R の停止の許容 (nlm で約1e-6、nlminb で 1e-8) まで R と一致し、符号とメッセージは種類で一致します。nlminb は PORT の代わりに境界つきの準ニュートン法(L-BFGS-B、ヘッセ行列があれば射影したニュートンの段) を使います。 | R: R 本体 |
+| D0916 | 1.31.0 | nlm のヘッセ行列 | R と同じく刻み (10^-ndigit)^(1/3) max(\|x_i\|, typsize_i) の前進の 2 階差分ですが、R が符号つきの x_i をとるところで \|x_i\| をとります (R の刻みは負の座標で typsize になる)。 | R: R 本体 |
+| D0918 | 1.31.0 | polyroot | Jenkins と Traub の方法の代わりにコンパニオン行列の固有値 (変数を 2 の冪で尺度合わせし、ニュートン法で仕上げる):同じ根を絶対値、次に偏角の順に返します (R の順はその方法のもので、おおよそ絶対値の順)。複素数の係数は受け付けません。 | R: R 本体 |
 
 <a id="design-choice-formulas"></a>
 
@@ -1679,6 +1688,7 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0911 | 1.30.0 |  | 含めていないもの: smooth.spline の keep.stuff・auxM、同じ x のある cv = TRUE の厳密な一致 (平らな基準で Brent の経路が R と分かれる)、図としての scatter.smooth (その曲線は loessSmooth)、図の関数、疎な出力。 |  |
+| D0921 | 1.31.0 |  | 含めていないもの: nlm の print.level と、段での解析的なヘッセ行列の利用 (勾配だけ受け付ける)。nlminb の step.min・step.max・sing.tol・xf.tol・scale.init・diff.g (受け付けるが効かない)。mle のベクトルの母数・update・plot。複素数の係数の polyroot。 |  |
 
 <a id="note"></a>
 
@@ -1747,6 +1757,7 @@ rStats.js にない R の機能。
 | 検定の残り (1.28.0) | `/tests` の `kwAllPairsConoverTest`・`kwManyOneConoverTest`・`kwAllPairsNemenyiTest`・`frdAllPairsConoverTest`・`frdAllPairsNemenyiTest`・`frdManyOneNemenyiTest`・`williamsTest`・`shirleyWilliamsTest`・`scheffeTest`・`scheffePostHoc`・`kendallW`・`varRoc`・`covRoc`・`powerRocTest` と、`ciAuc`・`rocTest` の部分 AUC と座標の検定、`/plot` の`blandAltmanPlotData`・`qccPlotData`・`cusumPlotData`・`ewmaPlotData` ([手引き 6](guide/06-posthoc-agreement-diagnosis.md)も参照)。PMCMRplus 1.9.12・irr 0.85・DescTools 0.99.60・pROC 1.19.1 (R 4.6.2) と照合した振る舞いは[oracle/tests128-behaviour.md](../../oracle/tests128-behaviour.md) と [experiments/tests128-log.md](../../experiments/tests128-log.md)にあります。 |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | `/tests` の `lmInfluence`・`lmDfbeta`・`lmDfbetas`・`lmDffits`・`lmCovratio`・`lmInfluenceMeasures`・glm の同じもの・`glmRstudent`、`/descriptive` の `xtabs`・`ftable`・`addmargins`・`propTable`・`marginTable`、`/multivariate` の `mahalanobis`・`covWt`・`cov2cor`・`princomp`・`varimax`・`promax`、`/distributions` の `psmirnov`・`qsmirnov`・`rsmirnov`・`pbirthday`・`qbirthday`・`rWishart`。R 4.6.2 と照合した振る舞いは [oracle/core129-behaviour.md](../../oracle/core129-behaviour.md) と[experiments/core129-log.md](../../experiments/core129-log.md) にあります。 |
 | 平滑化 (1.30.0) | 新しい入口 `/smoothing` の `runmed`・`smoothEnds`・`tukeySmooth` (R の `smooth`)・`ksmooth`・`isoreg`・`smoothSpline` と`predictSmoothSpline`・`nknotsSmspl`、`loess` と `predictLoess`・`anovaLoess`・`loessSmooth`、`supsmu` (`wt` と `periodic` つき)。R 4.6.2 と照合した振る舞いは [oracle/smooth130-behaviour.md](../../oracle/smooth130-behaviour.md) と[experiments/smooth130-log.md](../../experiments/smooth130-log.md) にあります。 |
+| 最適化と尤度 (1.31.0) | `/numerics` の `nlm`・`nlminb`・`constrOptim`・`polyroot`、`/regression` の `mle` と `mleSummary`・`mleProfile`・`mleConfint`、`getInitial` と自己開始モデル (`SSlogis` など)。R 4.6.2 と照合した振る舞いは [oracle/optim131-behaviour.md](../../oracle/optim131-behaviour.md) と[experiments/optim131-log.md](../../experiments/optim131-log.md) にあります。 |
 
 <a id="appendix-b"></a>
 
