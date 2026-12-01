@@ -98,3 +98,35 @@ then the AR recursion, drop the burn-in, then `diffinv` of order d (output n + d
 - **StructTS on mts, `tsSmooth` on Arima**: R errors; not included.
 - **Order of work**: (1) fft/nextn/convolve (general-length fft, tests against direct DFT); (2) kernels, kernapply; (3) specTaper, specPgram (univariate, then multivariate), spectrum, cpgram, specAr; (4) armaAcf, armaToMa, acf2Ar, arimaSim; (5) Kalman core (makeArima, kalmanLike/Run/Smooth/Forecast); (6) structTS, tsSmooth, tsdiag; (7) docs and fixtures from `experiments/ts132-*.json`.
 - **Size estimate**: ~25 functions; fft (hard-ish: Bluestein, tests), StructTS and Kalman (medium: the prototype is 40 lines; the oracle fixtures exist), the rest easy; one new file per family under `src/timeseries` plus a spectra entry.
+
+## Decisions (2026-12-01)
+
+The owner delegated the decisions to Claude, each reviewed one by one. As recommended, except 11:
+
+1. fft: mixed radix plus Bluestein for large prime factors, exactly reduced twiddle angles; agreement with R to 1e-12
+   relative documented (R is the less accurate one for large primes).
+2. nextn: nextn(0) = 1; negative and non-integer n an error; factors validated; the true smallest product.
+3. convolve "filter": the correct middle part (m <= n), an error for m > n; R's corners a report candidate.
+4. convolve: exactly R's convention (a correlation), documented.
+5. kernapply: direct sums, NA only where a window touches it; R's "x shorter than kernel" error.
+6. bandwidthKernel: NaN as R, documented.
+7. specPgram: internal scaling by a power of two (no overflow at 1e160).
+8. specPgram: a clear error for n = 1; `naAction: "fail" | "omit" | "pass" | "contiguous"` (default "fail").
+9. cpgram: the plotted numbers, as R (the last point dropped for an even count); an error for n <= 3.
+10. StructTS: R's objective and default start exactly; tests with rtol 1e-4 on the variances, 1e-8 on loglik.
+11. **StructTS with missing values: `loglik` is the true Gaussian log-likelihood** (not as recommended: R's value is
+    inflated by n/N, an error by the owner's rule "R の誤りは模倣しない"); R's scaling documented in the differences
+    database and a report candidate. The fitted variances are the same either way.
+12. StructTS: lengths of `fixed`/`init` validated; non-positive start values an error where the series has variance; a
+    clear error for a constant series.
+13. StructTS: R's single default start only; `init` as R; the multimodality documented.
+14. Kalman functions: nit -1 and 0 only (a RangeError otherwise).
+15. Kalman functions and makeArima: shapes validated; nonstationary phi and unknown ssInit errors.
+16. arimaSim: errors for a short `innov`, unknown model names and non-integer n; R's stream and n.start rule exactly.
+17. armaAcf etc.: lagMax 0 gives (1) and an empty pacf; "ar part not stationary" where no solution exists; acf2Ar errors
+    when |pacf| >= 1; R's crash a report candidate.
+18. tsdiag: the three data sets, not the plot.
+
+Scope as recommended: multivariate pgram (coherency, phase) included; dirichlet and fejer kernels included; fft and mvfft
+only (no N-d); SSinit "Rossignol2011" accepted with one algorithm; StructTS on mts and tsSmooth on Arima out. Order of
+work as proposed.

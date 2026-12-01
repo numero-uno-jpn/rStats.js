@@ -158,3 +158,35 @@ Reuse: `optim`, `optimHess` (central differences of the gradient or of fn), `sol
 
 - mle's `maxsteps`-limited grid (finer steps) is not pinned; the default grid and the confint interpolation are.
 - R's nlm and nlminb outputs depend on PORT/Dennis-Schnabel details (e.g. when nlm switches to central differences); rStats.js can only match the optimum, not the code/messages of borderline cases.
+
+## Decisions (2026-12-01)
+
+The owner delegated the decisions to Claude ("この質問も含め、全てあなたが慎重に推薦を決めてその決定に従う"), each
+reviewed one by one:
+
+1. nlm's derivatives: R's rules (forward gradient, the switch to central differences, the hessian's forward second
+   differences), with |x_i| where R uses the signed x_i (a difference documented: R's step looks like a missing abs).
+2. Iteration counts: rStats.js's own; tests compare the optimum and the category of the code. Documented.
+3. A non-finite value at the start: an error, not R's nonsense result.
+4. nlminb on an exact quadratic: convergence 0 (R: false convergence 8). Documented.
+5. nlminb's messages: PORT's wording for 3, 4, 5, 6, 9, 10; lower > upper an error.
+6. Badly scaled problems: converge to the optimum (R stops early). Documented.
+7. constrOptim: convergence 0 when the last allowed outer iteration passes the test.
+8. constrOptim's input checks: clear errors (ci's length, ui as a matrix, a gradient required for BFGS and CG).
+9. polyroot: Jenkins-Traub from the paper; tests compare sets.
+10. polyroot: the algorithm's values (tiny imaginary parts kept).
+11. getInitial: the least-squares optimum for all ten models, with R's "too few distinct values" errors and thresholds.
+12. Exact (noise-free) data: nls returns the estimates (D0532), not R's failure.
+13. mle: a function of an object of named scalar parameters; `start` required; `fixed`, `lower`, `upper` objects;
+    vector-valued parameters left out.
+14. mle's confint: the exact roots of the profile likelihood by default, R's grid and spline interpolation through an
+    option (`method: "r"`), `profile` returning R's grid; NA where the level is not reached, as R.
+15. mle: method, lower, upper and control passed to optim (BFGS by default, L-BFGS-B with bounds, Brent for one bounded
+    parameter); fixed parameters out of vcov, summary and confint.
+16. mle's vcov: optimHess; a singular hessian an error with a clear message.
+
+Scope: print.level accepted and ignored; nlm's analytic hessian attribute not used in the steps (only the gradient);
+nlminb implements x.tol, rel.tol, abs.tol, eval.max, iter.max and accepts the other controls without effect
+(documented); constrOptim with every optim method (tests for Nelder-Mead and BFGS); mle's update and plot left out; the SS
+functions as standalone functions with their gradients included; polyroot with complex coefficients left out. Order of
+work as proposed: constrOptim, nlm, polyroot, getInitial and the SS functions, nlminb, mle.

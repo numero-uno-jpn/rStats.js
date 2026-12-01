@@ -130,3 +130,29 @@ and censorings verified). Reuse: `optim`/`polr` machinery for the profile fit; `
 Easy: line, medpolish, bs/ns, splineDesign, interpSpline, polySpline, periodicSpline, replications, proj, dummyCoef,
 alias (about 11 small functions). Medium: modelTables, seContrast with strata and efficiencies, backSpline. Hard: free1way
 (about 8 functions/methods). ppr: infeasible to match.
+
+## Decisions (2026-12-01)
+
+The owner delegated the decisions to Claude, each reviewed one by one. As recommended, except 13 and 21 and the power
+functions (the owner's decision of 2026-12-01 was to support all of R's functions of the plan):
+
+1. model.tables with weights: an error.  2. Unbalanced: no se, the message in `warnings`.  3. Covariates: R's warning,
+the factors' tables.  4. proj with a zero weight: zero rows.  5. dummy.coef of poly: all columns.  6. bs degree: as R.
+7. ns with knots outside: a clear error.  8. Negative derivs: an error.  9. sparse: left out (dense only).
+10. interpSpline period / ord != 4: errors.  11. interpSpline: scale-free.  12. backSpline: (a), with designed probes of
+the end pieces before release; decreasing splines handled correctly (documented).
+13. **ppr: implemented** from Friedman (1984) with 1.30.0's smoothers, documented as agreeing with R only roughly (R's
+SMART is chaotic on data with ties: its gof changes by 40% when the rows are reversed); tested by properties and by gof
+within a few percent of R's on tie-free data. Done after 1.30.0's supsmu fix.
+14. ppr nterms > max.terms: an error.  15. medpolish maxiter = 0: zero iterations with the warning.  16. NA with
+naRm = FALSE: a clear error.  17. line with Inf and ties: as R.  18. line iter < 1: an error.  19. free1way separation:
+Infinity with a warning.  20. Fractional weights supported, negative an error.
+21. **free1way B > 0 (Monte Carlo): implemented**; its use of the stream probed first; if not found, rStats.js's own
+draws documented as not R's stream.
+22. Inf in y: a clear error.  23. Censored ties: the standard convention (censored after events), documented, probed
+further before release.
+
+Scope: order of work as proposed (line, medpolish, bs/ns, the spline objects, the ANOVA helpers, backSpline, free1way,
+ppr). free1way in two steps within 1.33.0 (uncensored asymptotic first; then censoring, exact, Monte Carlo, Jeffreys).
+`power.free1way.test` and `rfree1way` included (their streams probed; if not found, own draws documented). Sparse
+output, plot methods and the formula method of interpSpline left out.
