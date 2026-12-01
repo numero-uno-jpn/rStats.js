@@ -67,8 +67,11 @@ list of functions is in the [README](README.md#what-is-included), the R function
 
 ## Next
 
-Not decided yet. Each version's scope is settled with the user before it starts (the functions, the options, the
-Choices).
+**1.34.0: the results of a check of the whole repository** (decided 2026-12-02): every function compared with R or a
+reference (the multivariate normal and t among them), R's values kept only in experiments moved to oracles, timing
+checks that do not depend on the machine's load, R's warnings in every model and test result, an unknown option a
+RangeError everywhere, the demo covering every function, and GitHub Actions that run less. Each version's scope is
+settled with the user before it starts (the functions, the options, the Choices).
 
 The plans done so far: the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0); the plan of
 2026-11-29 (formulas, estimated marginal means, ordinal models, survival, meta-analysis and the rest of the tests,
