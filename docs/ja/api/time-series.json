@@ -1685,9 +1685,9 @@
     "ja": "⟦code1⟧"
   },
   "kernelCoefficients#summary": {
-    "hash": "ce5f1a7f4f86",
-    "en": "The kernel's coefficients on -m..m. Equivalent to R's `k[-m:m]`.",
-    "ja": "-m..m 上の核の係数です。R の `k[-m:m]` と同等です。"
+    "hash": "e07a3fe75625",
+    "en": "The kernel's coefficients on -m..m. Not an R function. R writes `k[-m:m]`.",
+    "ja": "-m..m 上の核の係数です。R の関数ではありません。R では `k[-m:m]` と書きます。"
   },
   "kernelValue#@example": {
     "hash": "f2167be5edf2",
@@ -1695,9 +1695,9 @@
     "ja": "⟦code1⟧"
   },
   "kernelValue#summary": {
-    "hash": "15e60ed51271",
-    "en": "The kernel's coefficient k[i] (k[-i] = k[i]; NaN outside -m..m; i truncated to an integer, as R). Equivalent to R's\n`[.tskernel()`.",
-    "ja": "核の係数 k[i] です (k[-i] = k[i]。-m..m の外は NaN。i は R と同じく整数に切り捨てます)。R の `[.tskernel()` と同等です。"
+    "hash": "08f36fb6e96b",
+    "en": "The kernel's coefficient k[i] (k[-i] = k[i]; NaN outside -m..m; i truncated to an integer, as R). Not an R\nfunction. R indexes a tskernel as `k[i]`.",
+    "ja": "核の係数 k[i] です (k[-i] = k[i]。-m..m の外は NaN。i は R と同じく整数に切り捨てます)。R の関数ではありません。R では tskernel を `k[i]` で添字づけします。"
   },
   "kpssPValue#summary": {
     "hash": "71b5702bfaba",

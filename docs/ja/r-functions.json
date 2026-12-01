@@ -811,8 +811,6 @@
   "nextn": "与えた因数の冪の積で n 以上の最小の整数。",
   "convolve": "fft による畳み込みと相関 (circular・open・filter)。",
   "kernel": "平滑化の核 (Daniell・修正 Daniell・Dirichlet・Fejer、または係数)。",
-  "kernelValue": "平滑化の核の係数 k[i]。",
-  "kernelCoefficients": "平滑化の核の -m..m の係数。",
   "dfKernel": "平滑化の核の等価自由度。",
   "bandwidthKernel": "平滑化の核の帯域幅。",
   "kernapply": "系列を核で平滑化する。核どうしの畳み込みも。",
@@ -831,5 +829,7 @@
   "kalmanForecast": "状態空間モデルからの予測。",
   "structTS": "基本構造時系列モデルの最尤推定。",
   "tsSmooth": "構造時系列モデルの平滑化した状態。",
-  "tsdiag": "時系列の当てはめの診断 (標準化残差・自己相関・Ljung-Box の p 値) の数値。"
+  "tsdiag": "時系列の当てはめの診断 (標準化残差・自己相関・Ljung-Box の p 値) の数値。",
+  "kernelValue": "平滑化の核の係数 k[i]。",
+  "kernelCoefficients": "平滑化の核の -m..m の係数。"
 }

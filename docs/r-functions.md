@@ -209,7 +209,6 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 
 | R | rStats.js | Description |
 | --- | --- | --- |
-| `[.tskernel()` | `kernelValue` | The kernel's coefficient k[i]. |
 | `forecast::accuracy()` | `accuracy` | Accuracy measures (forecast's `accuracy()`). |
 | `stats::acf()` | `acf` | Computes autocorrelation, autocovariance or partial autocorrelation of a univariate series. |
 | `acf2AR()` | `acf2Ar` | The autoregressive coefficients of orders 1..n-1 fitted by the Yule-Walker equations to an autocorrelation sequence acf[0..n-1]: row p holds the AR(p) coefficients; the diagonal is the partial autocorrelation. |
@@ -253,7 +252,6 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::hw()` | `hw` | Holt-Winters seasonal method (forecast's `hw()`): ets AAA or MAM (damped. |
 | `forecast::InvBoxCox()` | `invBoxCox` | The inverse Box-Cox transformation, with forecast's bias adjustment when `fvar` is given and `biasadj` is true. |
 | `tseries::jarque.bera.test()` | `jarqueBeraTest` | The Jarque-Bera test for normality (tseries' `jarque.bera.test()`): n (S^2/6 + (K - 3)^2/24) with the moments over n, chi-squared with 2 df. |
-| `k[-m:m]` | `kernelCoefficients` | The kernel's coefficients on -m..m. |
 | `KalmanForecast()` | `kalmanForecast` | Forecasts nAhead observations from the model's current state. |
 | `KalmanLike()` | `kalmanLike` | The likelihood of a series under a state-space model by the Kalman filter. |
 | `KalmanRun()` | `kalmanRun` | Runs the Kalman filter: the likelihood, the standardised innovations and the filtered states. |
@@ -307,6 +305,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `tsSmooth()` | `tsSmooth` | The smoothed states of a structural model fit: level,,, from all observations. |
 | `tseries::white.test()` | `whiteTest` | White's neural network test for neglected nonlinearity (tseries' `white.test()`): q logistic hidden units with weights runif((lag + 1) q, -range/2, range/2), their principal components 2..qstar + 1, then the statistic as `terasvirtaTest`. |
 | (not in R) | `easterSunday` | Easter Sunday of year Y as [month, day]. |
+| (not in R) | `kernelCoefficients` | The kernel's coefficients on -m..m. |
+| (not in R) | `kernelValue` | The kernel's coefficient k[i]. |
 | (not in R) | `kpssPValue` | The KPSS table's p-value, linear in the statistic between the 10%, 5%, 2.5%, 1% points, clamped to [0.01, 0.10]. |
 | (not in R) | `kpssStatistic` | The KPSS statistic with a given truncation lag. |
 | (not in R) | `minRootModulus` | The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k. |

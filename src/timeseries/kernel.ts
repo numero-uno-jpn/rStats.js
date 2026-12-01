@@ -125,8 +125,8 @@ export function kernel(coef: string | readonly number[], options: KernelOptions 
 }
 
 /**
- * The kernel's coefficient k[i] (k[-i] = k[i]; NaN outside -m..m; i truncated to an integer, as R). Equivalent to R's
- * `[.tskernel()`.
+ * The kernel's coefficient k[i] (k[-i] = k[i]; NaN outside -m..m; i truncated to an integer, as R). Not an R
+ * function. R indexes a tskernel as `k[i]`.
  *
  * @example
  * ```ts
@@ -142,7 +142,7 @@ export function kernelValue(k: Kernel, i: number): number {
 }
 
 /**
- * The kernel's coefficients on -m..m. Equivalent to R's `k[-m:m]`.
+ * The kernel's coefficients on -m..m. Not an R function. R writes `k[-m:m]`.
  *
  * @example
  * ```ts

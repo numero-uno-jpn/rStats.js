@@ -209,7 +209,6 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
-| `[.tskernel()` | `kernelValue` | 平滑化の核の係数 k[i]。 |
 | `forecast::accuracy()` | `accuracy` | 時系列予測の精度指標 |
 | `stats::acf()` | `acf` | 自己相関・自己共分散・偏自己相関 |
 | `acf2AR()` | `acf2Ar` | 自己相関の列から Yule-Walker 方程式で求める AR 係数。 |
@@ -253,7 +252,6 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `forecast::hw()` | `hw` | Holt-Winters 季節法 |
 | `forecast::InvBoxCox()` | `invBoxCox` | 逆 Box-Cox 変換 |
 | `tseries::jarque.bera.test()` | `jarqueBeraTest` | Jarque-Bera 正規性検定 |
-| `k[-m:m]` | `kernelCoefficients` | 平滑化の核の -m..m の係数。 |
 | `KalmanForecast()` | `kalmanForecast` | 状態空間モデルからの予測。 |
 | `KalmanLike()` | `kalmanLike` | 状態空間モデルの Kalman フィルタによる尤度。 |
 | `KalmanRun()` | `kalmanRun` | Kalman フィルタの実行 (尤度・標準化したイノベーション・フィルタした状態)。 |
@@ -307,6 +305,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `tsSmooth()` | `tsSmooth` | 構造時系列モデルの平滑化した状態。 |
 | `tseries::white.test()` | `whiteTest` | White ニューラルネットワーク検定 |
 | (R にない) | `easterSunday` | イースターの日曜日 |
+| (R にない) | `kernelCoefficients` | 平滑化の核の -m..m の係数。 |
+| (R にない) | `kernelValue` | 平滑化の核の係数 k[i]。 |
 | (R にない) | `kpssPValue` | KPSS 表による p 値の補間 |
 | (R にない) | `kpssStatistic` | KPSS 検定統計量 |
 | (R にない) | `minRootModulus` | 多項式の根の最小絶対値 |
