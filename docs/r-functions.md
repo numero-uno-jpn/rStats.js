@@ -171,6 +171,18 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `vcov()` | `geeVcov` | Return robust or model-based coefficient covariance. |
 | `qvcalc::worstErrors()` | `worstErrors` | The worst relative errors of the quasi standard errors over all contrasts. |
 
+## Smoothing (`rStats.js/smoothing`)
+
+| R | rStats.js | Description |
+| --- | --- | --- |
+| `isoreg()` | `isoreg` | Isotonic least-squares regression by the pool-adjacent-violators algorithm. |
+| `ksmooth()` | `ksmooth` | Nadaraya-Watson kernel regression at a grid of points. |
+| `lowess()` | `lowess` | The lowess smoother. |
+| `runmed()` | `runmed` | Running medians of odd span k, with Tukey's end rules. |
+| `smooth()` | `tukeySmooth` | Tukey's running-median smoothers, with twicing. |
+| `smoothEnds()` | `smoothEnds` | Smooths the ends of a running-median smooth by medians of decreasing odd windows and Tukey's end-point rule. |
+| `supsmu()` | `supsmu` | Friedman's super smoother. |
+
 ## Time series analysis (`rStats.js/timeseries`)
 
 | R | rStats.js | Description |

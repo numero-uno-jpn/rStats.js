@@ -51,7 +51,7 @@ function interior(x: readonly number[], k: number): number[] {
  *
  * @example
  * ```ts
- * smoothEnds([1, 9, 2, 8, 3, 7, 4], 5); // [1, 2, 8, 8, 3, 7, 7]
+ * smoothEnds([1, 9, 2, 8, 3, 7, 4], 5); // [2, 2, 2, 8, 3, 4, 4]
  * ```
  *
  * @throws RangeError for a k that is not odd and positive.
@@ -112,7 +112,7 @@ export interface RunmedResult {
 }
 
 /**
- * Running medians of odd span k, with Tukey's end rules. Equivalent to R's `runmed()` (both of R's algorithms give the
+ * Running medians of odd span k, with Tukey's end rules. Equivalent to R's `runmed()`. Both of R's algorithms give the
  * same values). An even k is made odd (k + 1) and a k larger than n the largest odd k <= n, with R's warnings.
  *
  * @example

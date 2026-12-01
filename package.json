@@ -82,6 +82,11 @@
       "import": "./dist/entries/timeseries.js",
       "default": "./dist/entries/timeseries.js"
     },
+    "./smoothing": {
+      "types": "./dist/entries/smoothing.d.ts",
+      "import": "./dist/entries/smoothing.js",
+      "default": "./dist/entries/smoothing.js"
+    },
     "./causal": {
       "types": "./dist/entries/causal.d.ts",
       "import": "./dist/entries/causal.js",

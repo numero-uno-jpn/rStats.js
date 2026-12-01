@@ -171,6 +171,18 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `vcov()` | `geeVcov` | 一般化推定方程式の係数のサンドイッチ共分散行列 |
 | `qvcalc::worstErrors()` | `worstErrors` | 準標準誤差の、すべての対比での最悪の相対誤差 |
 
+## 平滑化 (`rStats.js/smoothing`)
+
+| R | rStats.js | 説明 |
+| --- | --- | --- |
+| `isoreg()` | `isoreg` | 隣接違反プール法による単調 (増加) 最小二乗回帰。 |
+| `ksmooth()` | `ksmooth` | 格子の点での Nadaraya-Watson のカーネル回帰。 |
+| `lowess()` | `lowess` | 局所重みつき回帰による平滑化 |
+| `runmed()` | `runmed` | 奇数の幅 k の移動中央値と Tukey の端の規則。 |
+| `smooth()` | `tukeySmooth` | Tukey の移動中央値による平滑 (3RS3R・3RSS・3RSR・3R・3・S) と twicing。 |
+| `smoothEnds()` | `smoothEnds` | 移動中央値の平滑の端を、小さくなる奇数の窓の中央値と Tukey の端点の規則で平滑する。 |
+| `supsmu()` | `supsmu` | Friedman のスーパースムーザー |
+
 ## 時系列解析 (`rStats.js/timeseries`)
 
 | R | rStats.js | 説明 |

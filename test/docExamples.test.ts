@@ -24,6 +24,7 @@ import * as Mixed from "../src/entries/mixed.js";
 import * as Regression from "../src/entries/regression.js";
 import * as Multivariate from "../src/entries/multivariate.js";
 import * as Timeseries from "../src/entries/timeseries.js";
+import * as Smoothing from "../src/entries/smoothing.js";
 import * as Causal from "../src/entries/causal.js";
 import * as Plot from "../src/entries/plot.js";
 import * as Emmeans from "../src/entries/emmeans.js";
@@ -264,7 +265,7 @@ export function expectedValue(comment: string): Expected {
 // ---- Running a block ----
 
 /** Every export of the areas: src/index.ts and the areas that are not in it (src/entries/mixed.ts, src/entries/regression.ts, src/entries/multivariate.ts, src/entries/timeseries.ts, src/entries/causal.ts, src/entries/plot.ts) */
-const scope: Record<string, unknown> = { ...R, ...Mixed, ...Regression, ...Multivariate, ...Timeseries, ...Causal, ...Plot, ...Emmeans };
+const scope: Record<string, unknown> = { ...R, ...Mixed, ...Regression, ...Multivariate, ...Timeseries, ...Smoothing, ...Causal, ...Plot, ...Emmeans };
 const names = Object.keys(scope);
 const values = names.map((n) => scope[n]);
 

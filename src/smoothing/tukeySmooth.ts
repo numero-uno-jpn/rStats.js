@@ -155,7 +155,7 @@ function smoothOnce(x: readonly number[], kind: TukeySmoothKind, tukey: boolean,
  *
  * @example
  * ```ts
- * tukeySmooth([4, 1, 3, 6, 6, 4, 1, 6, 2, 4, 2]).y; // [3, 3, 3, 6, 6, 4, 4, 4, 2, 2, 2]
+ * tukeySmooth([4, 1, 3, 6, 6, 4, 1, 6, 2, 4, 2]).y; // [3, 3, 3, 3, 4, 4, 4, 4, 2, 2, 2]
  * ```
  *
  * @throws RangeError for missing values or an unknown kind.
