@@ -4829,6 +4829,7 @@
       },
       "tags": [
         "area:generalized-linear-models",
+        "area:regression",
         "pkg:stats4",
         "topic:overflow",
         "topic:scale"
@@ -5861,6 +5862,7 @@
       "notes": "",
       "tags": [
         "area:linear-models-and-anova",
+        "area:regression",
         "pkg:stats4",
         "topic:degenerate",
         "topic:r-version",

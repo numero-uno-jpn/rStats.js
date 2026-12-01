@@ -39,6 +39,8 @@ The functions are grouped by subject in the menu.
 - [Analysis guide 8: smoothing](https://numero-uno-jpn.github.io/rStats.js/docs/guide/08-smoothing.html):
   loess, smoothing splines, running medians and Tukey's smoothers, kernel regression, the super smoother, isotonic
   regression.
+- [Analysis guide 9: optimisation and likelihood](https://numero-uno-jpn.github.io/rStats.js/docs/guide/09-optimisation.html):
+  nlm, nlminb and constrOptim, mle with its profile intervals, self-starting nonlinear models, polyroot.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.

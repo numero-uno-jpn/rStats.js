@@ -25,6 +25,16 @@ export interface SelfStartValue {
 const vec = (x: number | readonly number[]): number[] => (typeof x === "number" ? [x] : Array.from(x));
 
 /**
+ * The logistic weights of t = (xmid - input) / scal without overflow: s = 1 / (1 + exp(t)) and s (1 - s) =
+ * exp(t) / (1 + exp(t))^2 (1.31.0: exp(t) overflowed for t above 709, and the gradient was NaN where its limit is 0)
+ */
+function logisticParts(t: number): { s: number; s1s: number } {
+  if (t > 0) { const e = Math.exp(-t), d = 1 + e; return { s: e / d, s1s: e / (d * d) }; }
+  const e = Math.exp(t), d = 1 + e;
+  return { s: 1 / d, s1s: e / (d * d) };
+}
+
+/**
  * The logistic model Asym / (1 + exp((xmid - input) / scal)) with its gradient. Equivalent to R's `SSlogis()`.
  *
  * @example
@@ -38,9 +48,9 @@ export function SSlogis(input: number | readonly number[], Asym: number, xmid: n
   const x = vec(input);
   const value: number[] = [], gradient: number[][] = [];
   for (const v of x) {
-    const e = Math.exp((xmid - v) / scal), d = 1 + e;
-    value.push(Asym / d);
-    gradient.push([1 / d, (-Asym * e) / (scal * d * d), (Asym * e * (xmid - v)) / (scal * scal * d * d)]);
+    const t = (xmid - v) / scal, { s, s1s } = logisticParts(t);
+    value.push(Asym * s);
+    gradient.push([s, (-Asym * s1s) / scal, s1s === 0 ? 0 : (Asym * s1s * t) / scal]);
   }
   return { value, gradient };
 }
@@ -60,9 +70,9 @@ export function SSfpl(input: number | readonly number[], A: number, B: number, x
   const x = vec(input);
   const value: number[] = [], gradient: number[][] = [];
   for (const v of x) {
-    const e = Math.exp((xmid - v) / scal), d = 1 + e;
-    value.push(A + (B - A) / d);
-    gradient.push([1 - 1 / d, 1 / d, (-(B - A) * e) / (scal * d * d), ((B - A) * e * (xmid - v)) / (scal * scal * d * d)]);
+    const t = (xmid - v) / scal, { s, s1s } = logisticParts(t);
+    value.push(A + (B - A) * s);
+    gradient.push([1 - s, s, (-(B - A) * s1s) / scal, s1s === 0 ? 0 : ((B - A) * s1s * t) / scal]);
   }
   return { value, gradient };
 }
@@ -80,8 +90,9 @@ export function SSfpl(input: number | readonly number[], A: number, B: number, x
 export function SSmicmen(input: number | readonly number[], Vm: number, K: number): SelfStartValue {
   const x = vec(input);
   return {
-    value: x.map((v) => (Vm * v) / (K + v)),
-    gradient: x.map((v) => [v / (K + v), (-Vm * v) / (K + v) ** 2]),
+    // r = input / (K + input) first, so that a huge input neither overflows Vm input nor (K + input)^2
+    value: x.map((v) => Vm * (v / (K + v))),
+    gradient: x.map((v) => { const r = v / (K + v); return [r, (-Vm * r) / (K + v)]; }),
   };
 }
 
@@ -237,6 +248,8 @@ export function SSweibull(input: number | readonly number[], Asym: number, Drop:
     value: x.map((v) => Asym - Drop * Math.exp(-k * v ** pwr)),
     gradient: x.map((v) => {
       const xp = v ** pwr, E = Math.exp(-k * xp);
+      // E falls faster than k input^pwr grows: the products are 0 where E is (not 0 * Infinity)
+      if (E === 0) return [1, 0, 0, 0];
       return [1, -E, Drop * E * k * xp, v > 0 ? Drop * E * k * xp * Math.log(v) : 0];
     }),
   };
@@ -258,6 +271,58 @@ export function SSweibull(input: number | readonly number[], Asym: number, Drop:
  */
 export function getInitial(formula: string, data: DataFrame): Record<string, number> {
   if (!/\bSS[A-Za-z]+\s*\(/.test(formula)) throw new RangeError("getInitial: the formula needs a self-starting model (SSlogis, SSmicmen, ...)");
+  const scaled = unitScale(formula, data);
+  if (scaled !== undefined) {
+    const fit = nls(formula, scaled.data);
+    return scaled.back({ ...fit.coefficients });
+  }
   const fit = nls(formula, data);
   return { ...fit.coefficients };
+}
+
+/**
+ * x and y divided by powers of two near their largest absolute values (exact), and the map of the parameters fitted to
+ * them back to the data's units, for a formula `y ~ SSmodel(x, p1, p2, ...)` with plain column names: the fit is then
+ * the same whatever the units of x and y (1.31.0: x or y scaled by 1e+-100 or more overflowed the model's derivatives;
+ * R's own starting routines handle such scales). undefined for any other formula (fitted as given).
+ */
+function unitScale(formula: string, data: DataFrame): { data: DataFrame; back: (p: Record<string, number>) => Record<string, number> } | undefined {
+  const m = /^\s*([A-Za-z.][A-Za-z0-9._]*)\s*~\s*(SS[A-Za-z]+)\s*\(([^()]*)\)\s*$/.exec(formula);
+  if (m === null) return undefined;
+  const [, yName, model, argText] = m;
+  const args = argText!.split(",").map((a) => a.trim());
+  const nInputs = model === "SSfol" ? 2 : 1;
+  const xName = args[nInputs - 1]!;
+  const names = args.slice(nInputs);
+  const name = /^[A-Za-z.][A-Za-z0-9._]*$/;
+  if (!args.every((a) => name.test(a)) || !(yName! in data) || !(xName in data)) return undefined;
+  const col = (c: string): number[] => Array.from(data[c] as ArrayLike<number>, Number);
+  const power = (v: number[]): number => {
+    let mx = 0;
+    for (const a of v) if (Number.isFinite(a) && Math.abs(a) > mx) mx = Math.abs(a);
+    return mx > 0 ? 2 ** Math.round(Math.log2(mx)) : 1;
+  };
+  const xv = col(xName), yv = col(yName!);
+  const sx = power(xv), sy = power(yv);
+  if (sx === 1 && sy === 1) return undefined;
+  const lx = Math.log(sx), ly = Math.log(sy);
+  // the parameters by their position in the model's call
+  const P = (k: number): string => names[k]!;
+  const rules: Record<string, (p: Record<string, number>) => void> = {
+    SSlogis: (p) => { p[P(0)]! *= sy; p[P(1)]! *= sx; p[P(2)]! *= sx; },
+    SSfpl: (p) => { p[P(0)]! *= sy; p[P(1)]! *= sy; p[P(2)]! *= sx; p[P(3)]! *= sx; },
+    SSmicmen: (p) => { p[P(0)]! *= sy; p[P(1)]! *= sx; },
+    SSasymp: (p) => { p[P(0)]! *= sy; p[P(1)]! *= sy; p[P(2)]! -= lx; },
+    SSasympOff: (p) => { p[P(0)]! *= sy; p[P(1)]! -= lx; p[P(2)]! *= sx; },
+    SSasympOrig: (p) => { p[P(0)]! *= sy; p[P(1)]! -= lx; },
+    SSbiexp: (p) => { p[P(0)]! *= sy; p[P(1)]! -= lx; p[P(2)]! *= sy; p[P(3)]! -= lx; },
+    SSgompertz: (p) => { p[P(0)]! *= sy; p[P(2)] = p[P(2)]! ** (1 / sx); },
+    SSweibull: (p) => { p[P(0)]! *= sy; p[P(1)]! *= sy; p[P(2)]! -= p[P(3)]! * lx; },
+    // y = Dose exp(lKe + lKa - lCl) / (exp(lKa) - exp(lKe)) (exp(-exp(lKe) t) - exp(-exp(lKa) t)): Dose as given
+    SSfol: (p) => { p[P(0)]! -= lx; p[P(1)]! -= lx; p[P(2)]! -= lx + ly; },
+  };
+  const rule = rules[model!];
+  if (rule === undefined || names.length < 2) return undefined;
+  const scaled: DataFrame = { ...data, [xName]: xv.map((v) => v / sx), [yName!]: yv.map((v) => v / sy) };
+  return { data: scaled, back: (p) => { rule(p); return p; } };
 }

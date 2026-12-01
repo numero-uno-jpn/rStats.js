@@ -9,7 +9,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
-### Added (1.31.0, optimisation and likelihood; on the work branch dev/optim-1.31)
+## 1.31.0 - 2026-12-01
+
+### Added
 
 - **Optimisers** (in `/numerics`): `nlm` (a quasi-Newton method with a line search, R's finite-difference rules and
   codes), `nlminb` (bounds; R's tolerances and PORT's kinds of ending), `constrOptim` (linear inequality constraints by an
@@ -18,6 +20,23 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   profile-likelihood roots, or R's interpolation); `getInitial` and the ten self-starting models on their own (`SSlogis`,
   `SSfpl`, `SSmicmen`, `SSasymp`, `SSasympOff`, `SSasympOrig`, `SSbiexp`, `SSfol`, `SSgompertz`, `SSweibull`) with their
   gradients.
+- `nlminb`'s `scale` works as R's (the minimisation is over scale * x); before it was accepted without effect.
+
+### Documentation
+
+- **The analysis guide's chapter 9**, English and Japanese (`docs/guide/09-optimisation.md`): a gamma likelihood by
+  `nlm` and `nlminb`, a quadratic programme by `constrOptim`, `mle` with its profile intervals, a self-starting model
+  on R's `Puromycin`, and `polyroot` for an AR(2) process, every number checked against R (`test/guide09.test.ts`).
+
+### Fixed
+
+- `nls` without `start` (a self-starting model): its generic starting values took the response for the predictor and
+  the predictor for the response (since 1.7.0; unseen while both had about the same range), and the starting log
+  rates did not follow the unit of x: SSlogis failed as soon as x or y was scaled by 1e8. `getInitial` now gives the
+  same fit for x and y in any unit (1e+-8 to 1e300 tested), and nls's Gauss-Newton steps scale the Jacobian's columns
+  so that their squares stay in range.
+- The self-starting models' gradients are finite at extreme inputs (SSlogis and SSfpl gave NaN where the exponential
+  overflowed, SSmicmen Infinity at x = 1e308, SSweibull NaN at x = 1e300).
 
 ## 1.30.0 - 2026-12-01
 

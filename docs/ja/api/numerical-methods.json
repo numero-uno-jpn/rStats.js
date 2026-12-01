@@ -360,9 +360,9 @@
     "ja": "下限です (リサイクルされます)。既定は `-Infinity` です。"
   },
   "NlminbOptions.scale#summary": {
-    "hash": "e0588e131eb2",
-    "en": "Accepted (R's scaling of the parameters).",
-    "ja": "受け付けます (R のパラメータの尺度化)。"
+    "hash": "56c2085edbe1",
+    "en": "The scaling of the parameters (recycled): the minimisation works on scale * x, as R's PORT routines, so that\nparameters of very different sizes can be given steps of one size (scale about 1 / the parameter's size). Default `1`.",
+    "ja": "パラメータの尺度です (循環して使います)。R の PORT のルーチンと同じく scale * x の上で最小化するので、大きさが大きく違うパラメータにも同じ大きさの刻みを与えられます (scale はおよそパラメータの大きさの逆数)。既定は `1`。"
   },
   "NlminbOptions.upper#summary": {
     "hash": "434f52fbda9c",

@@ -1173,6 +1173,7 @@
       "notes": "",
       "tags": [
         "area:linear-models-and-anova",
+        "area:regression",
         "pkg:stats4",
         "topic:intervals",
         "topic:overflow",
@@ -1367,7 +1368,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:regression",
         "pkg:stats4",
         "topic:overflow",
         "topic:scale",
@@ -8604,6 +8605,7 @@
       "notes": "",
       "tags": [
         "area:generalized-linear-models",
+        "area:regression",
         "pkg:stats4",
         "topic:output",
         "topic:validation"
@@ -11406,6 +11408,7 @@
       "notes": "",
       "tags": [
         "area:generalized-linear-models",
+        "area:regression",
         "pkg:stats4",
         "topic:overflow",
         "topic:scale",

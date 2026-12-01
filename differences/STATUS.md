@@ -87,7 +87,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear models and ANOVA (`linear-models-and-anova`) | 60 | 5 | 21 | 1 | 31 |  | 2 |  |
 | Generalized linear models (`generalized-linear-models`) | 61 | 8 | 20 | 4 | 22 | 4 | 1 | 2 |
 | Model selection (`model-selection`) | 8 |  |  |  | 6 | 1 | 1 |  |
-| Regression (`regression`) | 49 | 1 | 3 |  | 41 | 3 | 1 |  |
+| Regression (`regression`) | 58 | 3 | 7 |  | 44 | 3 | 1 |  |
 | Mixed models (`mixed-models`) | 42 |  | 6 |  | 34 |  | 2 |  |
 | Survival analysis (`survival-analysis`) | 75 | 2 | 15 | 2 | 53 | 1 | 2 |  |
 | Meta-analysis (`meta-analysis`) | 22 | 4 | 1 |  | 15 |  | 2 |  |
@@ -98,9 +98,9 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Smoothing (`smoothing`) | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | Plot data (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
 | Linear algebra (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
-| Numerical methods (`numerical-methods`) | 39 |  | 24 | 3 | 4 | 6 | 2 |  |
+| Numerical methods (`numerical-methods`) | 46 |  | 25 | 6 | 7 | 6 | 2 |  |
 | Model formulas (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
-| General (the whole library) (`general`) | 15 |  | 2 | 3 | 8 |  | 2 |  |
+| General (the whole library) (`general`) | 5 |  |  |  | 3 |  | 2 |  |
 
 ## By R package
 

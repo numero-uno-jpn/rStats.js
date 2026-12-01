@@ -50,7 +50,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:numerical-methods",
         "pkg:base-r",
         "topic:convergence",
         "topic:output"
@@ -102,7 +102,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:numerical-methods",
         "pkg:base-r",
         "topic:convergence"
       ]
@@ -151,7 +151,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:numerical-methods",
         "pkg:base-r",
         "topic:convergence",
         "topic:scale"
@@ -201,7 +201,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:numerical-methods",
         "topic:convergence"
       ]
     },
@@ -249,7 +249,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:numerical-methods",
         "pkg:base-r",
         "topic:large"
       ]
@@ -298,7 +298,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:numerical-methods",
         "topic:convergence",
         "topic:output",
         "topic:validation"
@@ -348,7 +348,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:numerical-methods",
         "pkg:base-r",
         "topic:convergence",
         "topic:interface",
@@ -399,7 +399,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:regression",
         "pkg:base-r",
         "topic:convergence"
       ]
@@ -448,7 +448,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:regression",
         "pkg:stats4",
         "topic:intervals"
       ]
@@ -466,8 +466,8 @@
       },
       "version": "1.31.0",
       "text": {
-        "en": "- Not offered: nlm's print.level and the use of an analytic hessian in its steps (accepted gradients only); nlminb's\n  scale, step.min, step.max, sing.tol, xf.tol, scale.init, diff.g (accepted without effect); mle's vector-valued\n  parameters, update and plot; polyroot with complex coefficients.",
-        "ja": "- 含めていないもの: nlm の print.level と、段での解析的なヘッセ行列の利用 (勾配だけ受け付ける)。nlminb の scale・step.min・\n  step.max・sing.tol・xf.tol・scale.init・diff.g (受け付けるが効かない)。mle のベクトルの母数・update・plot。複素数の係数の polyroot。"
+        "en": "- Not offered: nlm's print.level and the use of an analytic hessian in its steps (accepted gradients only); nlminb's\n  step.min, step.max, sing.tol, xf.tol, scale.init, diff.g (accepted without effect); mle's vector-valued\n  parameters, update and plot; polyroot with complex coefficients.",
+        "ja": "- 含めていないもの: nlm の print.level と、段での解析的なヘッセ行列の利用 (勾配だけ受け付ける)。nlminb の step.min・\n  step.max・sing.tol・xf.tol・scale.init・diff.g (受け付けるが効かない)。mle のベクトルの母数・update・plot。複素数の係数の polyroot。"
       },
       "functions": [],
       "rFunctions": [],

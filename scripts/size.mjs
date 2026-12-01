@@ -63,6 +63,8 @@ cases.push(["cancor (from /multivariate)", "cancor", multivariateEntry]);
 const smoothingEntry = fileURLToPath(new URL("../dist/entries/smoothing.js", import.meta.url));
 cases.push(["loess with its methods (from /smoothing)", "loess, predictLoess, anovaLoess, loessSmooth", smoothingEntry]);
 cases.push(["smoothSpline with its predictions (from /smoothing)", "smoothSpline, predictSmoothSpline", smoothingEntry]);
+cases.push(["nlm, nlminb and constrOptim (from /numerics)", "nlm, nlminb, constrOptim", fileURLToPath(new URL("../dist/entries/numerics.js", import.meta.url))]);
+cases.push(["mle with its methods (from /regression)", "mle, mleSummary, mleProfile, mleConfint", regressionEntry]);
 
 const rows = [];
 for (const [label, names, from = dist] of cases) {
