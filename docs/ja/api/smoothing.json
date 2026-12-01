@@ -24,6 +24,46 @@
     "en": "The residual sums of squares.",
     "ja": "残差平方和です。"
   },
+  "BSpline#summary": {
+    "hash": "16f2b439655c",
+    "en": "A spline in B-spline form (R's nbSpline or pbSpline).",
+    "ja": "B スプライン形式のスプラインです (R の nbSpline または pbSpline)。"
+  },
+  "BSpline.coefficients#summary": {
+    "hash": "718a7081cc69",
+    "en": "The B-spline coefficients.",
+    "ja": "B スプラインの係数です。"
+  },
+  "BSpline.kind#summary": {
+    "hash": "010c592ceed5",
+    "en": "\"nbSpline\" (natural) or \"pbSpline\" (periodic).",
+    "ja": "\"nbSpline\" (自然) または \"pbSpline\" (周期的) です。"
+  },
+  "BSpline.knots#summary": {
+    "hash": "523599310d40",
+    "en": "The full knot sequence.",
+    "ja": "結び目の全体の列です。"
+  },
+  "BSpline.order#summary": {
+    "hash": "19d882bb0f16",
+    "en": "The order (4: cubic).",
+    "ja": "次数 (order) です (4: 3 次)。"
+  },
+  "BSpline.period#summary": {
+    "hash": "14ef1b72a51e",
+    "en": "The period of a periodic spline.",
+    "ja": "周期的スプラインの周期です。"
+  },
+  "InterpSplineOptions#summary": {
+    "hash": "fcd460e2e1c1",
+    "en": "Options for {@link interpSpline}.",
+    "ja": "{@link interpSpline} のオプションです。"
+  },
+  "InterpSplineOptions.bSpline#summary": {
+    "hash": "8fc464026346",
+    "en": "Return the B-spline form (nbSpline) instead of the polynomial form (npolySpline). Default `false`.",
+    "ja": "多項式形式 (npolySpline) ではなく B スプライン形式 (nbSpline) を返します。既定は `false` です。"
+  },
   "IsoregResult#summary": {
     "hash": "ed3bbd2cb76b",
     "en": "Result of {@link isoreg}.",
@@ -258,6 +298,46 @@
     "hash": "69274972a942",
     "en": "Default `2/3`.",
     "ja": "既定は `2/3` です。"
+  },
+  "PeriodicSplineOptions#summary": {
+    "hash": "e9eedf21fb82",
+    "en": "Options for {@link periodicSpline}.",
+    "ja": "{@link periodicSpline} のオプションです。"
+  },
+  "PeriodicSplineOptions.ord#summary": {
+    "hash": "adbd32172be4",
+    "en": "The order of the spline (at least 2). Default `4`.",
+    "ja": "スプラインの次数 (order、2 以上) です。既定は `4` です。"
+  },
+  "PeriodicSplineOptions.period#summary": {
+    "hash": "56cc336c8776",
+    "en": "The period. Default `2 pi`.",
+    "ja": "周期です。既定は `2 pi` です。"
+  },
+  "PolySpline#summary": {
+    "hash": "fb76d3f6f703",
+    "en": "A spline in polynomial form (R's npolySpline, ppolySpline or polySpline): Taylor coefficients (value, slope, second\nderivative / 2, third / 6) of the piece to the right of each knot.",
+    "ja": "多項式形式のスプラインです (R の npolySpline、ppolySpline または polySpline)。各結び目の右側の区間のテイラー係数 (値、傾き、2 階微分 / 2、3 階微分 / 6) です。"
+  },
+  "PolySpline.coefficients#summary": {
+    "hash": "b8c79f369052",
+    "en": "One row of 4 coefficients per knot.",
+    "ja": "結び目ごとに 4 つの係数からなる 1 行です。"
+  },
+  "PolySpline.kind#summary": {
+    "hash": "1249df2ca107",
+    "en": "\"npolySpline\" (natural), \"ppolySpline\" (periodic) or \"polySpline\" (backSpline's).",
+    "ja": "\"npolySpline\" (自然)、\"ppolySpline\" (周期的) または \"polySpline\" (backSpline の結果) です。"
+  },
+  "PolySpline.knots#summary": {
+    "hash": "cdb444a95e82",
+    "en": "The knots.",
+    "ja": "結び目です。"
+  },
+  "PolySpline.period#summary": {
+    "hash": "14ef1b72a51e",
+    "en": "The period of a periodic spline.",
+    "ja": "周期的スプラインの周期です。"
   },
   "PredictLoessOptions#summary": {
     "hash": "8a7731d3fd9c",
@@ -494,6 +574,106 @@
     "en": "The weighted mean of y at each unique x.",
     "ja": "相異なる各 x での y の重み付き平均です。"
   },
+  "SplineBasis#summary": {
+    "hash": "e1e69c42b80d",
+    "en": "A B-spline (bs) or natural cubic spline (ns) basis: the matrix and the knots that define it.",
+    "ja": "B スプライン (bs) または自然 3 次スプライン (ns) の基底です: 基底の行列と、それを定める結び目です。"
+  },
+  "SplineBasis.basis#summary": {
+    "hash": "8223e9c02744",
+    "en": "The basis: one row per x (NaN for a missing x), one column per basis function.",
+    "ja": "基底です: x ごとに 1 行 (欠測の x は NaN)、基底関数ごとに 1 列です。"
+  },
+  "SplineBasis.boundaryKnots#summary": {
+    "hash": "dae932f86c0c",
+    "en": "The boundary knots.",
+    "ja": "境界の結び目です。"
+  },
+  "SplineBasis.degree#summary": {
+    "hash": "720f04d31879",
+    "en": "The degree (3 for ns).",
+    "ja": "次数 (degree) です (ns では 3)。"
+  },
+  "SplineBasis.intercept#summary": {
+    "hash": "3a4e273922fd",
+    "en": "Whether the intercept column is included.",
+    "ja": "切片の列を含むかどうかです。"
+  },
+  "SplineBasis.kind#summary": {
+    "hash": "4727db2b9851",
+    "en": "\"bs\" or \"ns\".",
+    "ja": "\"bs\" または \"ns\" です。"
+  },
+  "SplineBasis.knots#summary": {
+    "hash": "b45d203a3a42",
+    "en": "The interior knots.",
+    "ja": "内部の結び目です。"
+  },
+  "SplineBasis.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
+  "SplineBasisOptions#summary": {
+    "hash": "34725c3d2d10",
+    "en": "Options for {@link bs} and {@link ns}.",
+    "ja": "{@link bs} と {@link ns} のオプションです。"
+  },
+  "SplineBasisOptions.boundaryKnots#summary": {
+    "hash": "948cae6edaba",
+    "en": "The boundary knots. Default: the range of the non-missing x.",
+    "ja": "境界の結び目です。既定は、欠測でない x の範囲です。"
+  },
+  "SplineBasisOptions.degree#summary": {
+    "hash": "d9111af2f642",
+    "en": "bs only: the degree of the piecewise polynomial (truncated to an integer, as R). Default `3`.",
+    "ja": "bs のみ: 区分多項式の次数です (R と同じく整数に切り捨てます)。既定は `3` です。"
+  },
+  "SplineBasisOptions.df#summary": {
+    "hash": "16023cbc8f76",
+    "en": "The number of columns (chooses the interior knots at quantiles of x; ignored when `knots` is given).",
+    "ja": "列の数です (x の分位点に内部の結び目を選びます。`knots` を与えたときは無視されます)。"
+  },
+  "SplineBasisOptions.intercept#summary": {
+    "hash": "5915252a298d",
+    "en": "Include the first B-spline (an intercept column). Default `false`.",
+    "ja": "最初の B スプライン (切片の列) を含めます。既定は `false` です。"
+  },
+  "SplineBasisOptions.knots#summary": {
+    "hash": "b45d203a3a42",
+    "en": "The interior knots.",
+    "ja": "内部の結び目です。"
+  },
+  "SplineBasisOptions.warnOutside#summary": {
+    "hash": "f2a01994cffc",
+    "en": "bs only: warn when x is outside the boundary knots. Default `true`.",
+    "ja": "bs のみ: x が境界の結び目の外にあるときに警告します。既定は `true` です。"
+  },
+  "SplineDesignOptions#summary": {
+    "hash": "e35883f2f815",
+    "en": "Options for {@link splineDesign}.",
+    "ja": "{@link splineDesign} のオプションです。"
+  },
+  "SplineDesignOptions.derivs#summary": {
+    "hash": "b6e0f97ed6ce",
+    "en": "The derivative at each x (recycled; 0 to ord - 1). Default `0`.",
+    "ja": "各 x での微分の階数です (繰り返し使います。0 から ord - 1)。既定は `0` です。"
+  },
+  "SplineDesignOptions.ord#summary": {
+    "hash": "3398f28c4af1",
+    "en": "The order of the B-splines (degree + 1). Default `4`.",
+    "ja": "B スプラインの次数 (order、degree + 1) です。既定は `4` です。"
+  },
+  "SplineDesignOptions.outerOk#summary": {
+    "hash": "cff270805795",
+    "en": "Allow x outside the inner knots (the partial B-splines; zero outside all knots). Default `false`.",
+    "ja": "x が内側の結び目の外にあることを許します (部分的な B スプライン。すべての結び目の外では 0)。既定は `false` です。"
+  },
+  "SplineObject#summary": {
+    "hash": "bf68907e23a4",
+    "en": "A spline object of the splines package.",
+    "ja": "splines パッケージのスプラインオブジェクトです。"
+  },
   "SupsmuOptions#summary": {
     "hash": "264815d443db",
     "en": "Options for {@link supsmu}.",
@@ -584,6 +764,51 @@
     "en": "Compares nested loess fits of the same data. Equivalent to R's `anova.loess()`. F = ((RSS_a - RSS_b) / (delta1_a -\ndelta1_b)) / (RSS_b / delta1_b), b the model with more parameters, with the degrees of freedom (delta1_a - delta1_b)^2\n/ (delta2_a - delta2_b) and delta1_b^2 / delta2_b.",
     "ja": "同じデータに当てはめた、入れ子の loess の当てはめを比べます。R の `anova.loess()` と同等です。F = ((RSS_a - RSS_b) / (delta1_a - delta1_b)) / (RSS_b / delta1_b) で、b はパラメータの多いモデルです。自由度は (delta1_a - delta1_b)^2 / (delta2_a - delta2_b) と delta1_b^2 / delta2_b です。"
   },
+  "backSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "backSpline#@throws": {
+    "hash": "c24b37921674",
+    "en": "RangeError for a periodic spline, fewer than 4 knots, or a spline that is not strictly monotone.",
+    "ja": "周期的スプライン、結び目が 4 つ未満、または厳密に単調でないスプラインのときは RangeError です。"
+  },
+  "backSpline#summary": {
+    "hash": "fb16073e8513",
+    "en": "The inverse of a monotone interpolation spline, as a spline in polynomial form on the fitted values. Equivalent to\n`splines::backSpline()` in R. The interior pieces are cubic Hermite pieces with the slopes 1 / f'; the end pieces are\nR's quadratic or linear pieces (found from R's output). Unlike R, a decreasing spline is inverted correctly (R's\nresult is garbage).",
+    "ja": "単調な補間スプラインの逆関数で、当てはめ値の上の多項式形式のスプラインとして返します。`splines::backSpline()` と同等です。内部の区間は傾き 1 / f' の Hermite 3 次の区間で、両端の区間は R の 2 次または 1 次の区間です (R の出力から求めました)。R と違い、減少するスプラインも正しく逆変換できます (R の結果は無意味な値になります)。"
+  },
+  "bs#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "bs#@throws": {
+    "hash": "d0c75fa2762e",
+    "en": "RangeError for a degree below 1 or no non-missing x.",
+    "ja": "次数が 1 未満、または欠測でない x がないときは RangeError です。"
+  },
+  "bs#summary": {
+    "hash": "ea9006a4de87",
+    "en": "The B-spline basis of a piecewise polynomial of the given degree. Equivalent to `splines::bs()` in R.",
+    "ja": "指定した次数の区分多項式の B スプライン基底です。R の `splines::bs()` と同等です。"
+  },
+  "interpSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "interpSpline#@throws": {
+    "hash": "ff0b39e570b5",
+    "en": "RangeError for fewer than 4 points, repeated x, or missing or infinite values.",
+    "ja": "点が 4 つ未満、x の重複、または欠測値か無限大の値があるときは RangeError です。"
+  },
+  "interpSpline#summary": {
+    "hash": "4666f58ddee2",
+    "en": "The natural cubic interpolation spline through (x, y) (second derivative 0 at the ends, linear beyond them).\nEquivalent to `splines::interpSpline()` in R. Unlike R, a scale of x of 1e8 or 1e-8 works (R: \"system is\ncomputationally singular\"); R's `period` (ignored by R) and `ord` (failing in R) are not offered.",
+    "ja": "(x, y) を通る自然 3 次補間スプラインです (両端で 2 階微分が 0、その外側では線形)。`splines::interpSpline()` と同等です。R と違い、x の尺度が 1e8 や 1e-8 でも動作します (R: \"system is computationally singular\")。R の `period` (R では無視されます) と `ord` (R では失敗します) は用意していません。"
+  },
   "isoreg#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -659,6 +884,56 @@
     "en": "The number of inner knots smooth.spline uses for n unique x values (`all.knots = FALSE`). Equivalent to R's\n`.nknots.smspl()`. n for n < 50, then growing like a power of n through 100 knots at n = 200, 140 at 800 and 200 at\n3200, and 200 + (n - 3200)^0.2 beyond.",
     "ja": "相異なる x の値が n 個のとき、smooth.spline が使う内側の節点の数です (`all.knots = FALSE`)。R の `.nknots.smspl()` と同等です。n < 50 のときは n で、そこから n のべき乗で増え、n = 200 で 100 個、800 で 140 個、3200 で 200 個になり、それより大きいときは 200 + (n - 3200)^0.2 です。"
   },
+  "ns#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ns#@throws": {
+    "hash": "1a19affa1cf6",
+    "en": "RangeError for no non-missing x, all interior knots on a boundary knot, or knots outside the boundary.",
+    "ja": "欠測でない x がない、内部の結び目がすべて境界の結び目に一致する、または結び目が境界の外にあるときは RangeError です。"
+  },
+  "ns#summary": {
+    "hash": "24f8c6d19750",
+    "en": "The basis of a natural cubic spline (linear beyond the boundary knots). Equivalent to `splines::ns()` in R. Unlike R,\ninterior knots outside the boundary knots are a clear error (R: \"NA/NaN/Inf in foreign function call\").",
+    "ja": "自然 3 次スプライン (境界の結び目の外側では線形) の基底です。R の `splines::ns()` と同等です。R と違い、境界の結び目の外にある内部の結び目は明確なエラーになります (R: \"NA/NaN/Inf in foreign function call\")。"
+  },
+  "periodicSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "periodicSpline#@throws": {
+    "hash": "6d2c00029089",
+    "en": "RangeError for an ord below 2, fewer than ord points, repeated x, missing values, or a range of x not below\n  the period.",
+    "ja": "ord が 2 未満、点が ord 個未満、x の重複、欠測値、または x の範囲が周期未満でないときは RangeError です。"
+  },
+  "periodicSpline#summary": {
+    "hash": "5b373a3f64a2",
+    "en": "The periodic interpolation spline through (x, y) with the given period (B-spline form on knots wrapped by the\nperiod). Equivalent to `splines::periodicSpline()` in R.",
+    "ja": "(x, y) を通り、指定した周期を持つ周期的補間スプラインです (周期で折り返した結び目の上の B スプライン形式)。`splines::periodicSpline()` と同等です。"
+  },
+  "polySpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "polySpline#summary": {
+    "hash": "3ed790d440fd",
+    "en": "The polynomial form of a spline (npolySpline from nbSpline, ppolySpline from pbSpline). Equivalent to\n`splines::polySpline()` in R.",
+    "ja": "スプラインの多項式形式です (nbSpline からは npolySpline、pbSpline からは ppolySpline)。`splines::polySpline()` と同等です。"
+  },
+  "predictBasis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "predictBasis#summary": {
+    "hash": "161ec3b060eb",
+    "en": "The basis evaluated at new x with the knots of a fitted one (bs extrapolates the end polynomials, with R's warning;\nns linearly). Equivalent to R's `predict()`. For bs and ns bases.",
+    "ja": "当てはめ済みの基底の結び目を使って、新しい x で評価した基底です (bs は端の多項式で外挿し、R の警告を出します。ns は線形に外挿します)。R の `predict()` と同等です。bs と ns の基底に使います。"
+  },
   "predictLoess#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -683,6 +958,21 @@
     "hash": "1742a9c8de5e",
     "en": "Values (or derivatives) of a smoothing spline at new x. Equivalent to R's `predict.smooth.spline()`. Beyond the range\nof the data the spline continues as a straight line (the boundary value and slope; the second and third derivatives\n0 there). NaN for a missing x.",
     "ja": "新しい x での平滑化スプラインの値 (または導関数) です。R の `predict.smooth.spline()` と同等です。データの範囲の外では、スプラインは直線として続きます (境界での値と傾き。2 階と 3 階の導関数はそこで 0)。x が欠測値のときは NaN です。"
+  },
+  "predictSpline#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "predictSpline#@throws": {
+    "hash": "4016039059a7",
+    "en": "RangeError for a derivative outside 0..3 or a missing x.",
+    "ja": "微分の階数が 0..3 の範囲外、または欠測の x のときは RangeError です。"
+  },
+  "predictSpline#summary": {
+    "hash": "27b0411d0275",
+    "en": "Evaluates a spline object (or a derivative, 0 to 3) at x. Natural splines extrapolate linearly; periodic ones wrap x\ninto a period; backSpline's result is NaN outside its knots. Equivalent to R's `predict()`. For spline objects.",
+    "ja": "スプラインオブジェクト (またはその微分、0 から 3 階) を x で評価します。自然スプラインは線形に外挿し、周期的スプラインは x を 1 周期に折り返します。backSpline の結果は結び目の外では NaN です。R の `predict()` と同等です。スプラインオブジェクトに使います。"
   },
   "runmed#@example": {
     "hash": "f2167be5edf2",
@@ -728,6 +1018,41 @@
     "hash": "4b8fe7f51424",
     "en": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search).",
     "ja": "3 次の平滑化スプラインです。R の `smooth.spline()` と同等です。平滑化パラメータは、与える (`spar` または `lambda`)、目標の `df` から求める、または一般化 (既定) もしくは通常のクロスバリデーションで選ぶ、のいずれかです。R の内部の近似を再現しているので、spar、lambda、df は R と同じ意味になります (1/3 に対するペナルティの 0.333、対角成分 3 から nk - 3 にわたる比、探索の最後の点での当てはめ)。"
+  },
+  "splineDesign#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "splineDesign#@throws": {
+    "hash": "3989f5d88096",
+    "en": "RangeError for missing values, too few knots, an invalid ord or derivs, or x outside the inner knots without\n  outerOk.",
+    "ja": "欠測値、結び目の不足、不正な ord や derivs があるとき、または outerOk なしで x が内側の結び目の外にあるときは RangeError です。"
+  },
+  "splineDesign#summary": {
+    "hash": "02166d37273e",
+    "en": "The design matrix of the B-splines of order ord on the knots at x (one row per x, one column per B-spline), or of\ntheir derivatives. Equivalent to `splines::splineDesign()` in R. Dense only (R's sparse form is left out).",
+    "ja": "結び目の上の次数 ord の B スプラインを x で評価した計画行列 (x ごとに 1 行、B スプラインごとに 1 列)、またはその微分です。R の `splines::splineDesign()` と同等です。密な行列のみです (R の疎な形式は含みません)。"
+  },
+  "splineKnots#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "splineKnots#summary": {
+    "hash": "1703f6cfdee6",
+    "en": "The knots of a spline object. Equivalent to `splines::splineKnots()` in R.",
+    "ja": "スプラインオブジェクトの結び目です。R の `splines::splineKnots()` と同等です。"
+  },
+  "splineOrder#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "splineOrder#summary": {
+    "hash": "ff987fa898cc",
+    "en": "The order of a spline object (4 for the cubic polynomial forms). Equivalent to `splines::splineOrder()` in R.",
+    "ja": "スプラインオブジェクトの次数 (order) です (3 次の多項式形式では 4)。R の `splines::splineOrder()` と同等です。"
   },
   "supsmu#@example": {
     "hash": "f2167be5edf2",

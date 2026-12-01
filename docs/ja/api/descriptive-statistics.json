@@ -769,6 +769,66 @@
     "en": "The group ranges.",
     "ja": "群の範囲です。"
   },
+  "MedpolishOptions#summary": {
+    "hash": "232b58465a10",
+    "en": "Options for {@link medpolish}.",
+    "ja": "{@link medpolish} のオプションです。"
+  },
+  "MedpolishOptions.eps#summary": {
+    "hash": "4ffa69861d80",
+    "en": "The relative tolerance on the sum of absolute residuals. Default `0.01`.",
+    "ja": "残差の絶対値の和に対する相対許容誤差です。既定は `0.01` です。"
+  },
+  "MedpolishOptions.maxiter#summary": {
+    "hash": "9bb8f9e58cd4",
+    "en": "The largest number of iterations. Default `10`.",
+    "ja": "反復の最大回数です。既定は `10` です。"
+  },
+  "MedpolishOptions.naRm#summary": {
+    "hash": "10b74a9e3c98",
+    "en": "Ignore missing values in the medians (their residuals stay NaN). Default `false`: an error.",
+    "ja": "中央値の計算で欠測値を無視します (その残差は NaN のままです)。既定は `false` で、エラーになります。"
+  },
+  "MedpolishResult#summary": {
+    "hash": "7af8be148d9c",
+    "en": "Result of {@link medpolish}.",
+    "ja": "{@link medpolish} の結果です。"
+  },
+  "MedpolishResult.col#summary": {
+    "hash": "847dec94d7b8",
+    "en": "The column effects.",
+    "ja": "列の効果です。"
+  },
+  "MedpolishResult.converged#summary": {
+    "hash": "9c821b9d30c6",
+    "en": "Whether the iterations converged.",
+    "ja": "反復が収束したかどうかです。"
+  },
+  "MedpolishResult.overall#summary": {
+    "hash": "4719e0b8136c",
+    "en": "The overall effect.",
+    "ja": "全体の効果です。"
+  },
+  "MedpolishResult.residuals#summary": {
+    "hash": "5851f82012c6",
+    "en": "The residuals (rows).",
+    "ja": "残差です (行ごと)。"
+  },
+  "MedpolishResult.row#summary": {
+    "hash": "00093a3b23a9",
+    "en": "The row effects.",
+    "ja": "行の効果です。"
+  },
+  "MedpolishResult.trace#summary": {
+    "hash": "56151d41473c",
+    "en": "The sum of absolute residuals after each iteration (R prints it as its trace).",
+    "ja": "各反復の後の残差の絶対値の和です (R は trace として表示します)。"
+  },
+  "MedpolishResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
   "MomentOptions#summary": {
     "hash": "255c005b65ce",
     "en": "Options for {@link skewness} and {@link kurtosis}.",
@@ -1878,6 +1938,21 @@
     "hash": "f1aef5f56c4b",
     "en": "The median chart (Me-R chart) of subgroups of equal size 2 to 10, with the JIS factors A4, D3, D4: medians charted\naround the mean median with limits `+- A4 Rbar`, ranges around Rbar with limits `D3 Rbar`, `D4 Rbar` (the procedure of\nReactiveStat; not in qcc). Unequal group sizes are an error.\n\nNot an R function. qcc has no median chart; this is the procedure of ReactiveStat with the JIS factors.",
     "ja": "大きさが等しい 2 から 10 の群のメディアン管理図 (Me-R 管理図) で、JIS の係数 A4、D3、D4 を用います: メディアンを、メディアンの平均のまわりに管理限界 `+- A4 Rbar` で描き、範囲を Rbar のまわりに管理限界 `D3 Rbar`、`D4 Rbar` で描きます (ReactiveStat の手順で、qcc にはありません)。群の大きさが等しくないときはエラーです。\n\nR の関数ではありません。qcc にメディアン管理図はなく、これは JIS の係数を用いる ReactiveStat の手順です。"
+  },
+  "medpolish#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "medpolish#@throws": {
+    "hash": "f358c71185ac",
+    "en": "RangeError for a ragged table, a missing value with naRm false, or a negative maxiter.",
+    "ja": "行の長さが揃っていない表、naRm が false で欠測値がある、または maxiter が負のときは RangeError です。"
+  },
+  "medpolish#summary": {
+    "hash": "405f6cd9e9f3",
+    "en": "Tukey's median polish of a two-way table: x[i][j] = overall + row[i] + col[j] + residual. Equivalent to R's\n`medpolish()`.",
+    "ja": "2 元表の Tukey のメディアンポリッシュです: x[i][j] = overall + row[i] + col[j] + residual。R の `medpolish()` と同等です。"
   },
   "modes#@example": {
     "hash": "f2167be5edf2",

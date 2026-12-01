@@ -969,6 +969,161 @@
     "en": "Result of {@link fisherTest}. Has no `statistic` or `statisticName`, because R's\n`fisher.test()` does not return a statistic. For 2 x 2 tables, `estimate` is the\nconditional maximum likelihood estimate of the odds ratio and `confInt` its interval;\nfor larger tables only `method`, `alternative` and `pValue` are set.",
     "ja": "{@link fisherTest} の結果。`statistic` と `statisticName` はありません。R の\n`fisher.test()` は統計量を返さないためです。2 x 2 表では、`estimate` はオッズ比の\n条件付き最尤推定値で、`confInt` はその区間です。\nより大きい表では、`method`、`alternative`、`pValue` だけが設定されます。"
   },
+  "Free1wayConfintOptions#summary": {
+    "hash": "41e4446453cb",
+    "en": "Options for {@link free1wayConfint}.",
+    "ja": "{@link free1wayConfint} のオプションです。"
+  },
+  "Free1wayConfintOptions.level#summary": {
+    "hash": "a57b990b46e1",
+    "en": "The confidence level. Default `0.95`.",
+    "ja": "信頼水準です。既定は `0.95` です。"
+  },
+  "Free1wayConfintOptions.test#summary": {
+    "hash": "bf78329a0cb7",
+    "en": "The test inverted. Default `\"Permutation\"` (two groups only).",
+    "ja": "反転する検定です。既定は `\"Permutation\"` です (2 群のみ)。"
+  },
+  "Free1wayConfintOptions.what#summary": {
+    "hash": "a2daf6de4810",
+    "en": "The scale: \"shift\" (delta, default), \"PI\" (= \"AUC\": the probability that the second group is larger on the latent scale), \"OVL\" (the overlap of the latent densities).",
+    "ja": "尺度です: \"shift\" (delta、既定)、\"PI\" (= \"AUC\": 潜在尺度で 2 番目の群の方が大きい確率)、\"OVL\" (潜在密度の重なり) です。"
+  },
+  "Free1wayLink#summary": {
+    "hash": "a9331aca54b0",
+    "en": "The link of {@link free1way}: the distribution G of the latent shift model.",
+    "ja": "{@link free1way} のリンクです: ずれの潜在モデルの分布 G です。"
+  },
+  "Free1wayOptions#summary": {
+    "hash": "5172843ca895",
+    "en": "Options for {@link free1way}.",
+    "ja": "{@link free1way} のオプションです。"
+  },
+  "Free1wayOptions.B#summary": {
+    "hash": "40d0e914864b",
+    "en": "The number of Monte Carlo permutations for the permutation p-value (0: asymptotic). Default `0`. The permutations\ncome from rStats.js's random stream (see {@link setSeed}) but not in R's way: the p-values differ from R's for the\nsame seed (R's use of its stream was not found).",
+    "ja": "並べ替え検定の p 値のための、モンテカルロ並べ替えの回数です (0: 漸近)。既定は `0` です。並べ替えは rStats.js の乱数ストリーム ({@link setSeed} を参照) から作りますが、R とは違う方法です: 同じ乱数の種でも p 値は R と異なります (R の乱数ストリームの使い方は分かりませんでした)。"
+  },
+  "Free1wayOptions.blocks#summary": {
+    "hash": "ba4922bd6e43",
+    "en": "The blocks (strata): each has its own control distribution.",
+    "ja": "ブロック (層) です: それぞれが独自の対照分布を持ちます。"
+  },
+  "Free1wayOptions.event#summary": {
+    "hash": "05f5aa6caeab",
+    "en": "For right-censored responses: true for an event, false for a censored time.",
+    "ja": "右側打ち切りの応答のとき: イベントなら true、打ち切りの時刻なら false です。"
+  },
+  "Free1wayOptions.exact#summary": {
+    "hash": "19c3aa8b853c",
+    "en": "The exact permutation distribution (two groups, one block, no censoring). Default `false`.",
+    "ja": "正確な並べ替え分布です (2 群、1 ブロック、打ち切りなし)。既定は `false` です。"
+  },
+  "Free1wayOptions.link#summary": {
+    "hash": "4a0641528323",
+    "en": "The link. Default `\"logit\"`.",
+    "ja": "リンクです。既定は `\"logit\"` です。"
+  },
+  "Free1wayOptions.mu#summary": {
+    "hash": "ef24fdbf7f82",
+    "en": "The shifts under the null hypothesis (one per group after the first; recycled). Default `0`.",
+    "ja": "帰無仮説のもとでのずれです (最初の群の後の群ごとに 1 つ。繰り返し使います)。既定は `0` です。"
+  },
+  "Free1wayOptions.weights#summary": {
+    "hash": "fec90003f099",
+    "en": "Case weights (non-negative, fractional allowed).",
+    "ja": "観測値の重みです (非負。小数も可)。"
+  },
+  "Free1wayResult#summary": {
+    "hash": "397a6b144d1e",
+    "en": "Result of {@link free1way}.",
+    "ja": "{@link free1way} の結果です。"
+  },
+  "Free1wayResult.coefNames#summary": {
+    "hash": "66548e1cab86",
+    "en": "Their names: the group variable's levels after the first.",
+    "ja": "その名前です: 群の変数の、最初の水準の後の水準です。"
+  },
+  "Free1wayResult.coefficients#summary": {
+    "hash": "e711a5708df8",
+    "en": "The shifts delta_2..delta_K less mu (R's coef).",
+    "ja": "ずれ delta_2..delta_K から mu を引いたものです (R の coef)。"
+  },
+  "Free1wayResult.levels#summary": {
+    "hash": "1e22c58f33d0",
+    "en": "The groups' levels.",
+    "ja": "群の水準です。"
+  },
+  "Free1wayResult.link#summary": {
+    "hash": "90e1f5862da3",
+    "en": "The link.",
+    "ja": "リンクです。"
+  },
+  "Free1wayResult.logLik#summary": {
+    "hash": "7b1ac56037bb",
+    "en": "The log-likelihood at the maximum.",
+    "ja": "最大での対数尤度です。"
+  },
+  "Free1wayResult.logLikNull#summary": {
+    "hash": "38a76fdc8b25",
+    "en": "The log-likelihood at delta = mu.",
+    "ja": "delta = mu での対数尤度です。"
+  },
+  "Free1wayResult.method#summary": {
+    "hash": "59e4f9ebb20c",
+    "en": "The method (R's title).",
+    "ja": "方法です (R のタイトル)。"
+  },
+  "Free1wayResult.mu#summary": {
+    "hash": "66a35cc99985",
+    "en": "The null shifts.",
+    "ja": "帰無仮説のもとでのずれです。"
+  },
+  "Free1wayResult.nBlocks#summary": {
+    "hash": "6f4bd6a3402b",
+    "en": "The number of blocks with information.",
+    "ja": "情報を持つブロックの数です。"
+  },
+  "Free1wayResult.perm#summary": {
+    "hash": "decc3de098f5",
+    "en": "The permutation statistic: T - E, its covariance, and the Monte Carlo or exact p-value when asked.",
+    "ja": "並べ替え検定の統計量です: T - E、その共分散、および指定したときはモンテカルロまたは正確な p 値です。"
+  },
+  "Free1wayResult.rao#summary": {
+    "hash": "5866a2913c18",
+    "en": "The Rao score statistic and the score at the null.",
+    "ja": "Rao のスコア統計量と、帰無仮説でのスコアです。"
+  },
+  "Free1wayResult.vcov#summary": {
+    "hash": "6d755a47611d",
+    "en": "The covariance of the coefficients (inverse of the profile observed information).",
+    "ja": "係数の共分散です (プロファイルした観測情報量の逆行列)。"
+  },
+  "Free1wayResult.warnings#summary": {
+    "hash": "68a75becbd8c",
+    "en": "Warnings.",
+    "ja": "警告です。"
+  },
+  "Free1waySummary#summary": {
+    "hash": "35e8df360aac",
+    "en": "Result of {@link free1waySummary}.",
+    "ja": "{@link free1waySummary} の結果です。"
+  },
+  "Free1waySummary.coefficients#summary": {
+    "hash": "9b75f9c9310a",
+    "en": "The coefficient table: estimate, standard error, z, p.",
+    "ja": "係数の表です: 推定値、標準誤差、z、p 値です。"
+  },
+  "Free1waySummary.test#summary": {
+    "hash": "d87d5591437c",
+    "en": "The test asked for: its statistic (z for one coefficient with Permutation or Wald, else chi-squared), df, p.",
+    "ja": "指定した検定です: その統計量 (係数が 1 つで Permutation または Wald のときは z、それ以外はカイ二乗)、自由度、p 値です。"
+  },
+  "Free1wayTest#summary": {
+    "hash": "4dca080f2e6a",
+    "en": "A test of {@link free1waySummary}.",
+    "ja": "{@link free1waySummary} の検定です。"
+  },
   "GTestCorrection#summary": {
     "hash": "08050b65a63b",
     "en": "Corrections of {@link gTest}.",
@@ -3238,6 +3393,51 @@
     "hash": "5450f86c67d5",
     "en": "Fligner-Killeen test from a formula and a data frame. As R's `fligner.test(formula, data)`: `\"y ~ g\"`,\none group per level of `g`. Only the variables of the formula count: the rows where one of them is missing are\ndropped.",
     "ja": "式とデータフレームから行う Fligner-Killeen 検定です。R の `fligner.test(formula, data)` と同じく、`\"y ~ g\"` では、\n`g` の水準ごとに 1 つの群を作ります。式の変数だけが対象になり、そのどちらかが欠測している行は\n除かれます。"
+  },
+  "free1way#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "free1way#@throws": {
+    "hash": "71dda305d992",
+    "en": "RangeError for fewer than two groups or two response values, lengths that differ, negative weights, or\n  infinite or missing values in the response.",
+    "ja": "群が 2 つ未満、応答の値が 2 種類未満、長さの不一致、負の重み、または応答に無限大か欠測値があるときは RangeError です。"
+  },
+  "free1way#summary": {
+    "hash": "621516726116",
+    "en": "The semiparametric one-way layout: are the groups' distributions shifted on the latent scale of the link? A fit of\nF_k(y) = G(theta(y) - delta_k) by empirical likelihood (blocks with their own theta), with Wald, likelihood ratio, Rao\nscore and permutation tests (see {@link free1waySummary}) and intervals ({@link free1wayConfint}). Equivalent to R's\n`free1way()`. For the logit link the permutation test is the Wilcoxon or Kruskal-Wallis test (Friedman's with one\nobservation per group and block). Unlike R, fractional weights work (R fails), a separation gives an infinite estimate\nwith a warning (R reports a huge finite one), and infinite responses are a clear error.",
+    "ja": "セミパラメトリックな一元配置です: 群の分布は、リンクの潜在尺度上でずれているか。F_k(y) = G(theta(y) - delta_k) を経験尤度で当てはめ (ブロックごとに独自の theta)、Wald 検定、尤度比検定、Rao のスコア検定、並べ替え検定 ({@link free1waySummary} を参照) と、区間 ({@link free1wayConfint}) を与えます。R の `free1way()` と同等です。logit リンクでは、並べ替え検定は Wilcoxon 検定または Kruskal-Wallis 検定になります (群とブロックごとに観測値が 1 つのときは Friedman 検定)。R と違い、小数の重みも使え (R は失敗します)、分離があるときは警告つきで無限大の推定値を返し (R は非常に大きな有限値を返します)、応答が無限大のときは明確なエラーになります。"
+  },
+  "free1wayConfint#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "free1wayConfint#@throws": {
+    "hash": "0bacfbc8ff44",
+    "en": "RangeError for the permutation interval with more than two groups.",
+    "ja": "3 群以上で並べ替え検定の区間を求めたときは RangeError です。"
+  },
+  "free1wayConfint#summary": {
+    "hash": "1976b2e585b2",
+    "en": "Confidence intervals for the coefficients of a {@link free1way} fit by inverting a test (or the Wald interval), on\nthe shift scale or mapped to PI/AUC or OVL. Equivalent to R's `confint()`. For free1way fits.",
+    "ja": "{@link free1way} の当てはめの係数について、検定を反転して (または Wald 区間で) 求めた信頼区間です。ずれの尺度か、PI/AUC または OVL に変換した尺度で返します。R の `confint()` と同等です。free1way の当てはめに使います。"
+  },
+  "free1waySummary#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "free1waySummary#@throws": {
+    "hash": "4b4cb6aca86d",
+    "en": "RangeError for a one-sided alternative with several coefficients.",
+    "ja": "係数が複数のときに片側の対立仮説を指定すると RangeError です。"
+  },
+  "free1waySummary#summary": {
+    "hash": "02632fb1ba6f",
+    "en": "The coefficient table of a {@link free1way} fit and, with `test`, one of the four tests of delta = mu. Equivalent to\nR's `summary()`. For free1way fits. For one coefficient the permutation statistic is z, the Wald statistic z for a\none-sided alternative and chi-squared otherwise, the likelihood ratio and Rao's chi-squared. With mu other than 0 the\npermutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found\nfrom its output: experiments/rest133-free1way-mu.json), and so does the permutation interval of\n{@link free1wayConfint}.",
+    "ja": "{@link free1way} の当てはめの係数の表と、`test` を指定したときは、delta = mu の 4 つの検定のうちの 1 つです。R の `summary()` と同等です。free1way の当てはめに使います。係数が 1 つのとき、並べ替え検定の統計量は z、Wald 統計量は片側の対立仮説では z、そうでなければカイ二乗、尤度比と Rao はカイ二乗です。mu が 0 以外のとき、並べ替え検定の統計量は、オフセット mu を付けた帰無モデルの残差のものです。R のものとは異なり (R の規則は出力から分かりませんでした: experiments/rest133-free1way-mu.json)、{@link free1wayConfint} の並べ替え検定の区間も同様に異なります。"
   },
   "friedmanTest(0)#@example": {
     "hash": "f2167be5edf2",
