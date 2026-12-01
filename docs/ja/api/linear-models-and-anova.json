@@ -369,6 +369,46 @@
     "en": "A contrast of a factor: R's `contr.treatment`, `contr.sum` or `contr.helmert`.",
     "ja": "因子の対比方法です: R の `contr.treatment`、`contr.sum`、または `contr.helmert`。"
   },
+  "InfluenceMeasures#summary": {
+    "hash": "d31e2e833830",
+    "en": "Result of {@link lmInfluenceMeasures} and {@link glmInfluenceMeasures}: R's `influence.measures()`, one entry per\nrow of non-zero weight.",
+    "ja": "{@link lmInfluenceMeasures} と {@link glmInfluenceMeasures} の結果です。R の `influence.measures()` に相当し、重みが 0 でない行ごとに 1 つの要素を持ちます。"
+  },
+  "InfluenceMeasures.cookD#summary": {
+    "hash": "f2185cd93735",
+    "en": "Cook's distances (R's `cook.d`).",
+    "ja": "Cook の距離です (R の `cook.d`)。"
+  },
+  "InfluenceMeasures.covRatio#summary": {
+    "hash": "b554f0576eda",
+    "en": "COVRATIO (R's `cov.r`).",
+    "ja": "COVRATIO です (R の `cov.r`)。"
+  },
+  "InfluenceMeasures.dfbetas#summary": {
+    "hash": "f97d1509039c",
+    "en": "dfbetas, one column per coefficient that is not aliased (R's `dfb.*` columns).",
+    "ja": "dfbetas です。縮退していない係数ごとに 1 列です (R の `dfb.*` 列)。"
+  },
+  "InfluenceMeasures.dffit#summary": {
+    "hash": "a76bd518815a",
+    "en": "DFFITS (R's `dffit`).",
+    "ja": "DFFITS です (R の `dffit`)。"
+  },
+  "InfluenceMeasures.hat#summary": {
+    "hash": "910018b6e2b4",
+    "en": "The leverages (R's `hat`).",
+    "ja": "てこ比です (R の `hat`)。"
+  },
+  "InfluenceMeasures.isInfluential#summary": {
+    "hash": "60dd5be25633",
+    "en": "Which values are influential (R's `is.inf`), by R's rules: |dfbetas| > 1, |dffit| > 3 sqrt(p / (n - p)),\n|1 - cov.r| > 3 p / (n - p), the F(p, n - p) distribution function at cook.d > 0.5, hat > 3 p / n. `null` where the\nvalue is NaN (R: NA).",
+    "ja": "影響が大きい値かどうかです (R の `is.inf`)。R の基準に従い、|dfbetas| > 1、|dffit| > 3 sqrt(p / (n - p))、|1 - cov.r| > 3 p / (n - p)、cook.d での F(p, n - p) の分布関数 > 0.5、hat > 3 p / n のいずれかです。値が NaN の位置は `null` です (R では NA)。"
+  },
+  "InfluenceMeasures.names#summary": {
+    "hash": "c442d567e67e",
+    "en": "The names of the coefficients, in the order of the columns of `dfbetas`.",
+    "ja": "係数の名前です。`dfbetas` の列の順に並びます。"
+  },
   "LmFormulaOptions#summary": {
     "hash": "31a89099c3ea",
     "en": "Options of {@link lm} with a formula.",
@@ -468,6 +508,36 @@
     "hash": "f2042e6a14a6",
     "en": "The response (rows used).",
     "ja": "使った行の応答変数です。"
+  },
+  "LmInfluence#summary": {
+    "hash": "65d77f4d8c3a",
+    "en": "Result of {@link lmInfluence} and {@link glmInfluence}: R's `lm.influence()`, one entry per row of non-zero weight.",
+    "ja": "{@link lmInfluence} と {@link glmInfluence} の結果です。R の `lm.influence()` に相当し、重みが 0 でない行ごとに 1 つの要素を持ちます。"
+  },
+  "LmInfluence.coefficients#summary": {
+    "hash": "4f8e556e8e35",
+    "en": "The change of the coefficients when each row is left out (R's `coefficients`, the same as `dfbeta`): one row per\nobservation, one column per coefficient that is not aliased (see `names`).",
+    "ja": "各行を除いたときの係数の変化です (R の `coefficients` で、`dfbeta` と同じ)。観測値ごとに 1 行、縮退していない係数ごとに 1 列です (`names` を参照)。"
+  },
+  "LmInfluence.hat#summary": {
+    "hash": "910018b6e2b4",
+    "en": "The leverages (R's `hat`).",
+    "ja": "てこ比です (R の `hat`)。"
+  },
+  "LmInfluence.names#summary": {
+    "hash": "2abe9a7e9cf0",
+    "en": "The names of the coefficients, in the order of the columns.",
+    "ja": "係数の名前です。列の順に並びます。"
+  },
+  "LmInfluence.sigma#summary": {
+    "hash": "dd87ecdc62f7",
+    "en": "The residual standard error of the fit without each row (R's `sigma`).",
+    "ja": "各行を除いた当てはめの残差標準誤差です (R の `sigma`)。"
+  },
+  "LmInfluence.wtRes#summary": {
+    "hash": "ea71dfb304ed",
+    "en": "The weighted residuals (R's `wt.res`; for glm, the working residuals times the square roots of the weights).",
+    "ja": "重み付き残差です (R の `wt.res`。glm では、作業残差に重みの平方根を掛けたもの)。"
   },
   "LmOptions#summary": {
     "hash": "a53ec0091f86",
@@ -1069,6 +1139,46 @@
     "en": "Cook's distances of a linear model, one per row of non-zero weight. Equivalent to R's `cooks.distance()`. For an\n`lm` fit; NaN for a row of leverage 1.",
     "ja": "線形モデルの Cook の距離です。重みが 0 でない行ごとに 1 つ返します。R の `cooks.distance()` と同等です。`lm` の当てはめ結果を対象とし、てこ比が 1 の行では NaN です。"
   },
+  "lmCovratio#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "lmCovratio#summary": {
+    "hash": "4e76477aad50",
+    "en": "The ratio of the determinants of the coefficients' covariance matrices without and with each row (COVRATIO), one per\nrow of non-zero weight. Equivalent to R's `covratio()`. For an `lm` fit; NaN for a row of leverage 1 and with one\nresidual degree of freedom.",
+    "ja": "各行を除く場合と除かない場合の、係数の共分散行列の行列式の比 (COVRATIO) です。重みが 0 でない行ごとに 1 つ返します。R の `covratio()` と同等です。`lm` の当てはめ結果を対象とし、てこ比が 1 の行と、残差の自由度が 1 のときは NaN です。"
+  },
+  "lmDfbeta#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "lmDfbeta#summary": {
+    "hash": "78cced331e82",
+    "en": "The change of each coefficient when each row is left out (one row per observation of non-zero weight, one column per\ncoefficient that is not aliased). Equivalent to R's `dfbeta()`. For an `lm` fit.",
+    "ja": "各行を除いたときの各係数の変化です (重みが 0 でない観測値ごとに 1 行、縮退していない係数ごとに 1 列)。R の `dfbeta()` と同等です。`lm` の当てはめ結果を対象とします。"
+  },
+  "lmDfbetas#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "lmDfbetas#summary": {
+    "hash": "030c80f57985",
+    "en": "The change of each coefficient when each row is left out, in units of its standard error from the fit without that\nrow. Equivalent to R's `dfbetas()`. For an `lm` fit; 0 for a row of leverage 1, NaN with one residual degree of\nfreedom.",
+    "ja": "各行を除いたときの各係数の変化を、その行を除いた当てはめでの標準誤差を単位として表したものです。R の `dfbetas()` と同等です。`lm` の当てはめ結果を対象とし、てこ比が 1 の行では 0、残差の自由度が 1 のときは NaN です。"
+  },
+  "lmDffits#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "lmDffits#summary": {
+    "hash": "e4fecb3abd82",
+    "en": "The change of each fitted value when its row is left out, in units of its standard error (DFFITS), one per row of\nnon-zero weight. Equivalent to R's `dffits()`. For an `lm` fit; NaN for a row of leverage 1 and with one residual\ndegree of freedom.",
+    "ja": "その行を除いたときの各当てはめ値の変化を、標準誤差を単位として表したもの (DFFITS) です。重みが 0 でない行ごとに 1 つ返します。R の `dffits()` と同等です。`lm` の当てはめ結果を対象とし、てこ比が 1 の行と、残差の自由度が 1 のときは NaN です。"
+  },
   "lmHatvalues#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1078,6 +1188,26 @@
     "hash": "c227b0c2f9aa",
     "en": "The leverages (the diagonal of the hat matrix) of a linear model, one per row of non-zero weight. Equivalent to R's\n`hatvalues()`. For an `lm` fit.",
     "ja": "線形モデルのてこ比 (ハット行列の対角成分) です。重みが 0 でない行ごとに 1 つ返します。R の `hatvalues()` と同等です。`lm` の当てはめ結果を対象とします。"
+  },
+  "lmInfluence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "lmInfluence#summary": {
+    "hash": "c6179e29cfae",
+    "en": "The basic quantities of the influence diagnostics of a linear model: the leverages, the change of the coefficients\nwhen each row is left out, the residual standard error without each row and the weighted residuals, one entry per\nrow of non-zero weight. Equivalent to R's `lm.influence()` and `influence()`. For an `lm` fit; with one residual\ndegree of freedom `sigma` is NaN.",
+    "ja": "線形モデルの影響診断の基本量です。てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差、重み付き残差を、重みが 0 でない行ごとに 1 つ返します。R の `lm.influence()` および `influence()` と同等です。`lm` の当てはめ結果を対象とし、残差の自由度が 1 のときは `sigma` は NaN です。"
+  },
+  "lmInfluenceMeasures#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "lmInfluenceMeasures#summary": {
+    "hash": "5dc42ae690c4",
+    "en": "The influence diagnostics of a linear model in one table: dfbetas, DFFITS, COVRATIO, Cook's distances and the\nleverages, with R's flags of the influential values. Equivalent to R's `influence.measures()`. For an `lm` fit.",
+    "ja": "線形モデルの影響診断を 1 つの表にまとめたものです。dfbetas、DFFITS、COVRATIO、Cook の距離、てこ比と、R と同じ影響が大きい値の判定を含みます。R の `influence.measures()` と同等です。`lm` の当てはめ結果を対象とします。"
   },
   "lmRstandard#@example": {
     "hash": "f2167be5edf2",

@@ -33,6 +33,9 @@ The functions are grouped by subject in the menu.
 - [Analysis guide 6: post-hoc tests, agreement and diagnostic accuracy](https://numero-uno-jpn.github.io/rStats.js/docs/guide/06-posthoc-agreement-diagnosis.html):
   Conover, Nemenyi and Dunn after Kruskal-Wallis and Friedman, Williams's dose-response tests, Scheffé's contrasts,
   Kendall's W and Bland-Altman, ROC curves compared and planned, control charts.
+- [Analysis guide 7: influence, contingency tables, principal components and two distributions](https://numero-uno-jpn.github.io/rStats.js/docs/guide/07-influence-tables-components.html):
+  influence measures of lm and glm, xtabs and proportions (Simpson's paradox), principal components with rotations,
+  Mahalanobis distances and weighted covariances, the two-sample Smirnov distribution with ties, the birthday problem.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.

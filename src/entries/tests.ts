@@ -97,6 +97,11 @@ export {
   lmHatvalues, lmRstandard, lmRstudent, lmCooksDistance, type LmRstandardOptions,
 } from "../models/lmInfluence.js";
 export {
+  lmInfluence, lmDfbeta, lmDfbetas, lmDffits, lmCovratio, lmInfluenceMeasures,
+  glmInfluence, glmDfbeta, glmDfbetas, glmDffits, glmCovratio, glmRstudent, glmInfluenceMeasures,
+  type LmInfluence, type InfluenceMeasures,
+} from "../models/influenceMeasures.js";
+export {
   glm,
   glmSummary,
   glmResiduals,

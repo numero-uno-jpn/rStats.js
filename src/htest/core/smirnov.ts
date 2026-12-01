@@ -36,10 +36,18 @@ export interface SmirnovOptions {
  * @param n - Size of the second sample (y).
  */
 export function psmirnovUpper(d: number, m: number, n: number, options: SmirnovOptions = {}): number {
+  return psmirnovTails(d, m, n, options).upper;
+}
+
+/**
+ * Both tails, P(D < d) and P(D >= d), each summed from its own terms (the lower tail is the fraction of paths that stay
+ * inside to (m, n)), so that each keeps its relative accuracy where it is small (psmirnov, 1.29.0).
+ */
+export function psmirnovTails(d: number, m: number, n: number, options: SmirnovOptions = {}): { lower: number; upper: number } {
   const alternative = options.alternative ?? "two.sided";
-  if (Number.isNaN(d) || !(m >= 1) || !(n >= 1) || m !== Math.floor(m) || n !== Math.floor(n)) return NaN;
-  if (d <= 0) return 1;
-  if (d > 1) return 0;
+  if (Number.isNaN(d) || !(m >= 1) || !(n >= 1) || m !== Math.floor(m) || n !== Math.floor(n)) return { lower: NaN, upper: NaN };
+  if (d <= 0) return { lower: 0, upper: 1 };
+  if (d > 1) return { lower: 1, upper: 0 };
   // where the statistic is observed: after step s = i + j (1..m+n-1), or only where z changes
   const N = m + n;
   let observed: boolean[] | undefined;
@@ -59,6 +67,7 @@ export function psmirnovUpper(d: number, m: number, n: number, options: SmirnovO
   let prev = new Float64Array(n + 1);
   let cur = new Float64Array(n + 1);
   let p = 0;
+  let inside = 0;
   for (let i = 0; i <= m; i++) {
     for (let j = 0; j <= n; j++) {
       if (i === 0 && j === 0) {
@@ -74,9 +83,10 @@ export function psmirnovUpper(d: number, m: number, n: number, options: SmirnovO
       } else {
         cur[j] = reach;
       }
+      if (i === m && j === n) inside = cur[j]!;
     }
     [prev, cur] = [cur, prev];
     cur.fill(0);
   }
-  return Math.min(p, 1);
+  return { lower: Math.min(inside, 1), upper: Math.min(p, 1) };
 }

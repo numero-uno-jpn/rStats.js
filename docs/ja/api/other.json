@@ -1,0 +1,7 @@
+{
+  "TableInput#summary": {
+    "hash": "2cccff54a02f",
+    "en": "A table given to the functions here: names and levels may be left out (then \"\", and \"1\", \"2\", ...)",
+    "ja": "ここでの関数に与える表です。名前と水準は省略できます (その場合は \"\" と、\"1\"、\"2\"、...)。"
+  }
+}

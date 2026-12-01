@@ -48,18 +48,26 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `ca::cacoord()` | `caCoord` | 対応分析の地図の種類ごとの座標 (主・標準・対称・バイプロットなど) |
 | `stats::cancor()` | `cancor` | 正準相関分析 |
 | `cmdscale()` | `cmdscale` | 古典的 (計量) 多次元尺度法 |
+| `cov.wt()` | `covWt` | 行の重み付き共分散行列 (と相関行列)。 |
+| `cov2cor()` | `cov2cor` | 共分散行列から相関行列を作る。対角はちょうど 1。 |
 | `cutree()` | `cutree` | 階層クラスタリングの木を、群の数か高さで切って群に分ける |
 | `dist()` | `dist` | 行どうしの距離 (非類似度) を下三角の順に計算する |
 | `hclust()` | `hclust` | 非類似度による階層クラスタリング (8 つの連結法) |
 | `MASS::isoMDS()` | `isoMDS` | Kruskal の非計量多次元尺度法 |
 | `kmeans()` | `kmeans` | k-means クラスタリング (Hartigan-Wong・Lloyd・Forgy・MacQueen) |
 | `MASS::lda()` | `lda` | 線形判別分析 (moment 法) |
+| `mahalanobis()` | `mahalanobis` | 行の (x - center)' cov^-1 (x - center)、平方マハラノビス距離。 |
 | `stats::manova()` | `manova` | 多変量分散分析 (逐次の型 I の項) |
 | `ca::mjca()` | `mjca` | 多重対応分析 (指示行列・Burt 行列・調整) |
 | `predict.lda()` | `ldaPredict` | 線形判別分析によるクラス・事後確率・判別得点の予測 |
+| `predict.princomp()` | `princompPredict` | `princomp` の当てはめの成分での新しい行の得点。 |
+| `princomp()` | `princomp` | 共分散行列 (除数 n) または相関行列の固有ベクトルによる主成分分析。 |
+| `promax()` | `promax` | 正規化したバリマックスの後の、負荷量行列のプロマックス (斜交) 回転。 |
 | `MASS::sammon()` | `sammon` | Sammon の非線形写像 |
 | `summary.ca()` | `caSummary` | 対応分析の要約 (固有値の表、行・列の質・慣性・相関・寄与) |
 | `summary.manova()` | `manovaSummary` | 多変量分散分析の検定表 (Pillai・Wilks・Hotelling-Lawley・Roy) |
+| `summary.princomp()` | `princompSummary` | `princomp` の当てはめの成分の重要度: 標準偏差、分散の割合、累積の割合。 |
+| `varimax()` | `varimax` | 負荷量行列のバリマックス回転。 |
 
 ## 描画用のデータ (`rStats.js/plot`)
 
@@ -308,6 +316,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `parallel::nextRNGSubStream()` | `nextRNGSubStream` | L'Ecuyer-CMRG の次のサブストリームの開始状態: 状態を 2^76 ステップ進めたもの |
 | `pbeta()` | `pbeta` | ベータ分布の分布関数 |
 | `pbinom()` | `pbinom` | 二項分布の分布関数 |
+| `pbirthday()` | `pbirthday` | n 人のうち `coincident` 人以上が `classes` 個の等確率の分類の同じものに入る確率 (誕生日問題)。 |
 | `pcauchy()` | `pcauchy` | コーシー分布の分布関数 |
 | `pchisq()` | `pchisq` | カイ二乗分布の分布関数 |
 | `pexp()` | `pexp` | 指数分布の分布関数 |
@@ -328,6 +337,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `extraDistr::ppareto()` | `ppareto` | Pareto 分布の分布関数 |
 | `ppois()` | `ppois` | ポアソン分布の分布関数 |
 | `psignrank()` | `psignrank` | Wilcoxon の符号付き順位統計量の分布の分布関数 |
+| `psmirnov()` | `psmirnov` | 大きさ m と n の 2 標本のスミルノフ統計量の分布関数: P(D < q) (`lowerTail: false` で P(D >= q))。 |
 | `pt()` | `pt` | t 分布の分布関数 |
 | `extraDistr::ptriang()` | `ptriang` | 三角分布の分布関数 |
 | `ptukey()` | `ptukey` | スチューデント化された範囲の分布の分布関数 |
@@ -336,6 +346,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pwilcox()` | `pwilcox` | Wilcoxon の順位和統計量の分布の分布関数 |
 | `qbeta()` | `qbeta` | ベータ分布の分位点関数 |
 | `qbinom()` | `qbinom` | 二項分布の分位点関数 |
+| `qbirthday()` | `qbirthday` | `coincident` 人以上が `classes` 個の等確率の分類の 1 つを共有する確率が `prob` 以上となる最小の人数。 |
 | `qcauchy()` | `qcauchy` | コーシー分布の分位点関数 |
 | `qchisq()` | `qchisq` | カイ二乗分布の分位点関数 |
 | `qexp()` | `qexp` | 指数分布の分位点関数 |
@@ -355,6 +366,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `extraDistr::qpareto()` | `qpareto` | Pareto 分布の分位点関数 |
 | `qpois()` | `qpois` | ポアソン分布の分位点関数 |
 | `qsignrank()` | `qsignrank` | Wilcoxon の符号付き順位統計量の分布の分位点関数 |
+| `qsmirnov()` | `qsmirnov` | 正確な 2 標本スミルノフ統計量の分位点関数。R の定義どおり `psmirnov` の下側の逆: P(D < q) >= p となる台の最小の値 q。 |
 | `qt()` | `qt` | t 分布の分位点関数 |
 | `extraDistr::qtriang()` | `qtriang` | 三角分布の分位点関数 |
 | `qtukey()` | `qtukey` | スチューデント化された範囲の分布の分位点関数 |
@@ -385,11 +397,13 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `extraDistr::rpareto()` | `rpareto` | Pareto 分布の乱数 |
 | `rpois()` | `rpois` | ポアソン分布の乱数 |
 | `rsignrank()` | `rsignrank` | Wilcoxon の符号付き順位統計量の分布の乱数 |
+| `rsmirnov()` | `rsmirnov` | 帰無仮説のもとでの 2 標本スミルノフ統計量の乱数 (合併したデータ `z` で同順位も)。 |
 | `rt()` | `rt` | Student の t 分布の乱数 |
 | `extraDistr::rtriang()` | `rtriang` | 三角分布の乱数 |
 | `runif()` | `runif` | 一様分布の乱数 |
 | `rweibull()` | `rweibull` | ワイブル分布の乱数 |
 | `rwilcox()` | `rwilcox` | Wilcoxon の順位和統計量の分布の乱数 |
+| `rWishart()` | `rWishart` | ウィシャート分布 W_p(Sigma, df) からの乱数行列。 |
 | `sample.int()` | `sampleInt` | `0..n-1` の整数からの無作為抽出 |
 | `sample()` | `sample` | 配列の要素からの無作為抽出 |
 | `set.seed()` | `setSeed` | 乱数生成器のシードの設定 |
@@ -441,12 +455,20 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pROC::coords()` | `coords` | ROC 曲線の座標: すべての点、最良の閾値、または与えた閾値での感度、特異度、計数、予測値、尤度比と最良の閾値の基準 |
 | `cor.test()` | `corTest` | 対応のある標本間の相関の検定 |
 | `pROC::cov()` | `covRoc` | 対になった 2 本の ROC 曲線の下の面積の共分散 |
+| `covratio()` | `glmCovratio` | 一般化線形モデルの COVRATIO。1 / ((1 - h) ((d - 1 + t^2) / d)^p)、t は重み付き作業残差を sigma(i) sqrt(1 - h) で割ったもの (二項とポアソンでは sigma(i) は 1)。 |
+| `covratio()` | `lmCovratio` | 各行を除いた場合と含めた場合の係数の共分散行列の行列式の比 (COVRATIO)。 |
 | `survival::cox.zph()` | `coxZph` | 比例ハザード性の検定 (Grambsch と Therneau (1994) のスコア検定) |
 | `survival::coxph()` | `coxph` | Cox 比例ハザード回帰 |
 | `cmprsk::crr()` | `crr` | Fine-Gray の部分分布ハザードの比例ハザード回帰 |
 | `cmprsk::cuminc()` | `cuminc` | 競合リスクの累積発生関数と Gray の検定 |
 | `nortest::cvm.test()` | `cvmTest` | Cramer-von Mises の正規性検定 |
 | `netmeta::decomp.design()` | `decompDesign` | デザイン別の Q 分解 |
+| `dfbeta()` | `glmDfbeta` | 各行を除いたときの各係数の近似的な変化 (重み付き最小二乗の 1 段)。 |
+| `dfbeta()` | `lmDfbeta` | 各行を除いたときの各係数の変化。 |
+| `dfbetas()` | `glmDfbetas` | dfbeta を標準誤差の単位で。 |
+| `dfbetas()` | `lmDfbetas` | 各行を除いたときの各係数の変化を、その行を除いた当てはめの標準誤差の単位で。 |
+| `dffits()` | `glmDffits` | 一般化線形モデルの DFFITS。重み付き作業残差から。 |
+| `dffits()` | `lmDffits` | 各行を除いたときのその当てはめ値の変化を、その標準誤差の単位で (DFFITS)。 |
 | `netmeta::discomb()` | `discomb` | 加法的成分ネットワーク・メタアナリシス |
 | `drop1()` | `drop1` | 項を 1 つずつ除いたモデルの比較 (lm と glm) |
 | `PMCMRplus::dscfAllPairsTest()` | `dscfAllPairsTest` | 対ごとの Mann-Whitney 統計量による Dwass-Steel-Critchlow-Fligner の全対比較検定 |
@@ -485,6 +507,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `effectsize::hedges_g()` | `hedgesG` | Hedges の g |
 | `irr::icc()` | `icc` | 級内相関係数と、その F 検定および信頼区間 |
 | `psych::ICC()` | `ICC` | Shrout と Fleiss の 6 種類の級内相関係数と、その F 検定および信頼区間 |
+| `influence.measures()` | `glmInfluenceMeasures` | 一般化線形モデルの影響診断の一覧表と R の印。 |
+| `influence.measures()` | `lmInfluenceMeasures` | 線形モデルの影響診断の一覧表: dfbetas、DFFITS、COVRATIO、クックの距離、てこ比と、R の影響の大きい値の印。 |
 | `DescTools::JonckheereTerpstraTest()` | `jonckheereTest` | 順序のある対立仮説に対する、分布が等しいことについての Jonckheere-Terpstra 検定 |
 | `irr::kappa2()` | `kappa2` | 2 人の評定者に対する Cohen の κ (重みなしまたは重みつき) と、κ = 0 の z 検定 |
 | `irr::kappam.fleiss()` | `kappamFleiss` | 複数の評定者に対する Fleiss の κ と、Fleiss の κ についての κ = 0 の z 検定 |
@@ -499,6 +523,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `coin::lbl_test()` | `lblTest` | 2 つの順序のある分類の表に対する漸近的な線形と線形の連関 (linear-by-linear association) の検定 |
 | `car::leveneTest()` | `leveneTest` | 群間の分散の均一性についての Levene 検定 |
 | `nortest::lillie.test()` | `lillieTest` | Lilliefors の正規性検定 |
+| `lm.influence()`, `influence()` | `glmInfluence` | 一般化線形モデルの影響診断の基本量 (最後の重み付き最小二乗の段から): てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差、重み付き作業残差。 |
+| `lm.influence()`, `influence()` | `lmInfluence` | 線形モデルの影響診断の基本量: てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差、重み付き残差。 |
 | `lm()` | `lm` | 式からの線形モデルの当てはめ |
 | `mantelhaen.test()` | `mantelhaenTest` | 層ごとに 1 つずつの分割表の組での条件付き独立性についての Cochran-Mantel-Haenszel のカイ二乗検定 |
 | `PMCMRplus::manyOneUTest()` | `manyOneUTest` | Steel の多対一順位検定の正規近似: 各群と対照群の Mann-Whitney 統計量を、対ごとに順位を付け、同順位を補正した分散で標準化したもの |
@@ -590,6 +616,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pROC::roc()` | `roc` | 2 値の応答に対する数値の予測変数の ROC 曲線 |
 | `rstandard()` | `glmRstandard` | `glm` の当てはめの標準化 Pearson 残差 (既定) または標準化逸脱度残差 (事前重みが 0 でない行について) |
 | `rstandard()` | `lmRstandard` | 線形モデルの標準化残差 |
+| `rstudent()` | `glmRstudent` | 一般化線形モデルのスチューデント化残差: ピアソン残差を sigma(i) sqrt(1 - h) で割ったもの。 |
 | `rstudent()` | `lmRstudent` | 線形モデルのスチューデント化残差 |
 | `DescTools::ScheffeTest()` | `scheffePostHoc` | 一元配置の群平均の全対の差または与えた対比についての、Scheffé の同時信頼区間と p 値 |
 | `PMCMRplus::scheffeTest()` | `scheffeTest` | 正規誤差・等分散の一元配置での Scheffé の全対検定 |
@@ -690,6 +717,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
+| `addmargins()` | `addmargins` | 周辺を足した表: 指定した各次元に、その次元の合計を持つ水準 `"Sum"` を、次元ごとに順に足す (2 次元なら隅は総計)。 |
 | `aggregate()` | `aggregate` | 各群の値に関数を適用した結果 (データフレームとして) |
 | `boxplot.stats()` | `boxplotStats` | 箱ひげ図の統計量 |
 | `bw.nrd()` | `bwNrd` | Scott の正規基準の帯域幅 |
@@ -711,12 +739,14 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `qcc::ewmaSmooth()` | `ewmaSmooth` | 指数重み付き移動平均による平滑化 |
 | `findInterval()` | `findInterval` | 各値について、それ以下の区切り点の数 |
 | `fivenum()` | `fivenum` | Tukey の五数要約 |
+| `ftable()` | `ftable` | 平らな表: 任意の次元の分割表を、いくつかの次元を行、残りを列とする行列として書く。 |
 | `DescTools::Gmean()` | `geometricMean` | 幾何平均 exp(mean(log x)) |
 | `hist()` | `hist` | ヒストグラムの度数 |
 | `IQR()` | `IQR` | 四分位範囲 (0.75 分位点と 0.25 分位点の差) |
 | `e1071::kurtosis()` | `kurtosis` | 標本の超過尖度 |
 | `lowess()` | `lowess` | 局所重みつき回帰による平滑化 |
 | `mad()` | `mad` | 定数倍した中央絶対偏差 |
+| `margin.table()`, `marginSums()` | `marginTable` | 指定しない次元について和をとった表。周辺を指定しなければ、次元のない表としての総計。 |
 | `mean()` | `mean` | 算術平均 (刈り込み平均も可) |
 | `DescTools::MeanAD()` | `meanAD` | 中心からの平均絶対偏差 |
 | `median()` | `median` | 中央値 |
@@ -732,6 +762,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pretty()` | `pretty` | `x` の範囲を覆う、約 n + 1 個の等間隔の「きりのよい」値 |
 | `qcc::process.capability()` | `processCapability` | 工程能力指数 (Cp・Cp_l・Cp_u・Cp_k・Cpm と信頼区間、規格外の割合) |
 | `prod()` | `prod` | 値の積 |
+| `prop.table()`, `proportions()` | `propTable` | 表を総計で、または指定しない次元の和で割ったもの (指定した次元の各水準の中の割合)。 |
 | `qcc::qcc.groups()` | `qccGroups` | 群の番号でデータを群 × 観測の行列にまとめる |
 | `qcc::qcc.overdispersion.test()` | `qccOverdispersionTest` | 二項・ポアソンの計数の過分散の検定 |
 | `qcc::qcc()` | `qcc` | シューハート管理図 (xbar・R・S・個別値・p・np・c・u・g、σ の推定法、確率限界、管理外れの点) |
@@ -753,6 +784,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `unique()` | `unique` | 重複を除いた値 (最初に現れた順) |
 | `var()` | `variance` | 標本分散 |
 | `weighted.mean()` | `weightedMean` | 加重平均 `sum(x w) / sum(w)` |
+| `xtabs()` | `xtabs` | データフレームの行の、式の変数による分割表: `"~ a + b"` は行を数え、`"n ~ a + b"` は列 `n` を合計する (または `weights`)。 |
 | (R にない) | `fromRows` | 行オブジェクトの配列 (JSON や解析した CSV の通常の形) からのデータフレーム |
 | (R にない) | `medianChart` | メディアン管理図 (Me-R 管理図、JIS の係数 A4・D3・D4、群の大きさ 2〜10) |
 | (R にない) | `toRows` | データフレームの行のオブジェクトの配列 (`fromRows` の逆) |

@@ -14,6 +14,26 @@
     "en": "Upper limit. Default `1`.",
     "ja": "上限。既定は `1`。"
   },
+  "BirthdayOptions#summary": {
+    "hash": "e8231e1024e8",
+    "en": "Options for {@link pbirthday} and {@link qbirthday}.",
+    "ja": "{@link pbirthday} と {@link qbirthday} のオプションです。"
+  },
+  "BirthdayOptions.classes#summary": {
+    "hash": "d5c68704ffe9",
+    "en": "The number of equally likely classes. Default `365`.",
+    "ja": "同様に確からしい区分の数です。既定は `365` です。"
+  },
+  "BirthdayOptions.coincident#summary": {
+    "hash": "76789b5e2a30",
+    "en": "How many must share a class. Default `2`.",
+    "ja": "同じ区分に入る人数です。既定は `2` です。"
+  },
+  "BirthdayOptions.exact#summary": {
+    "hash": "2934ece2b001",
+    "en": "For `coincident` >= 3, the exact probability instead of R's approximation. Default `false`.",
+    "ja": "`coincident` が 3 以上のとき、R の近似ではなく厳密な確率を返します。既定は `false` です。"
+  },
   "DensityOptions#summary": {
     "hash": "669784697657",
     "en": "Options shared by the density / probability mass (`d*`) functions.\nCorresponds to R's `log` argument.",
@@ -269,6 +289,36 @@
     "en": "Scale (the lower limit of the support). Default `1`.",
     "ja": "尺度 (台の下限)。既定は `1`。"
   },
+  "PsmirnovOptions#summary": {
+    "hash": "3f5f4e9dfd41",
+    "en": "Options for {@link psmirnov}.",
+    "ja": "{@link psmirnov} のオプションです。"
+  },
+  "PsmirnovOptions.alternative#summary": {
+    "hash": "5d58a8310a69",
+    "en": "`\"two.sided\"` (default): max |F_x - F_y|; `\"greater\"`: max (F_x - F_y); `\"less\"`: max (F_y - F_x).",
+    "ja": "`\"two.sided\"` (既定): max |F_x - F_y|、`\"greater\"`: max (F_x - F_y)、`\"less\"`: max (F_y - F_x) です。"
+  },
+  "PsmirnovOptions.exact#summary": {
+    "hash": "352352179d53",
+    "en": "The exact distribution (default `true`) or the limiting one.",
+    "ja": "厳密な分布 (既定は `true`) か、極限分布かを選びます。"
+  },
+  "PsmirnovOptions.logP#summary": {
+    "hash": "8d7f4c1ced45",
+    "en": "Return log probabilities. Default `false`.",
+    "ja": "確率の対数を返します。既定は `false` です。"
+  },
+  "PsmirnovOptions.lowerTail#summary": {
+    "hash": "e6309670e575",
+    "en": "`true` (default): P(D < q); `false`: P(D >= q).",
+    "ja": "`true` (既定): P(D < q)、`false`: P(D >= q) です。"
+  },
+  "PsmirnovOptions.z#summary": {
+    "hash": "0ffb8cfa5a31",
+    "en": "The pooled data of both samples (length m + n): the distribution given them, with ties. Default: no ties.",
+    "ja": "2 つの標本を合わせたデータです (長さ m + n)。これを与えると、同順位を考慮した分布になります。既定は同順位なしです。"
+  },
   "QmvtOptions#summary": {
     "hash": "43e7ab706a10",
     "en": "Options of {@link qmvt} and {@link qmvnorm}.",
@@ -278,6 +328,21 @@
     "hash": "cf36779134c0",
     "en": "\"both.tails\" (P(−c ≤ T ≤ c) = p, the default), \"lower.tail\" (P(T ≤ c) = p) or \"upper.tail\" (P(T ≥ c) = p).",
     "ja": "\"both.tails\" (P(−c ≤ T ≤ c) = p、既定)、\"lower.tail\" (P(T ≤ c) = p)、または \"upper.tail\" (P(T ≥ c) = p)。"
+  },
+  "QsmirnovOptions#summary": {
+    "hash": "1aa9959e7b07",
+    "en": "Options for {@link qsmirnov}.",
+    "ja": "{@link qsmirnov} のオプションです。"
+  },
+  "QsmirnovOptions.alternative#summary": {
+    "hash": "bcbe55b05613",
+    "en": "The statistic, as in {@link psmirnov}.",
+    "ja": "統計量の種類です。{@link psmirnov} と同じです。"
+  },
+  "QsmirnovOptions.z#summary": {
+    "hash": "ae35907833ef",
+    "en": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
+    "ja": "2 つの標本を合わせたデータです (長さ m + n)。{@link psmirnov} と同じです。"
   },
   "TailOptions#summary": {
     "hash": "4ddb0b806c3e",
@@ -1219,6 +1284,16 @@
     "en": "Distribution function of the binomial distribution. Equivalent to R's `pbinom(q, size, prob, lower.tail = TRUE, log.p = FALSE)`.",
     "ja": "二項分布の分布関数。R の `pbinom(q, size, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。"
   },
+  "pbirthday#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pbirthday#summary": {
+    "hash": "d0cc0f0068f1",
+    "en": "The probability that among n people, `coincident` or more fall in the same of `classes` equally likely classes (the\nbirthday problem). Equivalent to R's `pbirthday()`. Exact for 2 coincident, Diaconis and Mosteller's approximation\nfor more (as R), or exact for any number with `exact: true`.",
+    "ja": "n 人のうち、同様に確からしい `classes` 個の区分のどれか 1 つに `coincident` 人以上が入る確率です (誕生日問題)。R の `pbirthday()` と同等です。2 人の場合は厳密、それより多い場合は R と同じく Diaconis と Mosteller の近似、`exact: true` なら人数によらず厳密な値です。"
+  },
   "pbvnorm#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1744,6 +1819,26 @@
     "en": "Distribution function of the distribution of the Wilcoxon signed rank statistic. Equivalent to R's `psignrank(q, n, lower.tail = TRUE, log.p = FALSE)`.",
     "ja": "Wilcoxon の符号付き順位統計量の分布の分布関数。R の `psignrank(q, n, lower.tail = TRUE, log.p = FALSE)` と同等です。"
   },
+  "psmirnov(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "psmirnov(0)#summary": {
+    "hash": "912dfb4c1397",
+    "en": "The distribution function of the two-sample Smirnov statistic for samples of sizes m and n: P(D < q) (or P(D >= q)\nwith `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`\nwhen there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.",
+    "ja": "標本サイズ m と n の 2 標本 Smirnov 統計量の分布関数です。P(D < q) を返します (`lowerTail: false` なら P(D >= q))。R の `psmirnov()` と同等です。既定では厳密 (格子経路) で、同順位がある場合は合わせたデータ `z` を与えます。各裾はそれぞれの項から和をとるため、小さい確率も精度が保たれます。"
+  },
+  "psmirnov(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "psmirnov(1)#summary": {
+    "hash": "912dfb4c1397",
+    "en": "The distribution function of the two-sample Smirnov statistic for samples of sizes m and n: P(D < q) (or P(D >= q)\nwith `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`\nwhen there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.",
+    "ja": "標本サイズ m と n の 2 標本 Smirnov 統計量の分布関数です。P(D < q) を返します (`lowerTail: false` なら P(D >= q))。R の `psmirnov()` と同等です。既定では厳密 (格子経路) で、同順位がある場合は合わせたデータ `z` を与えます。各裾はそれぞれの項から和をとるため、小さい確率も精度が保たれます。"
+  },
   "pt#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1993,6 +2088,21 @@
     "hash": "422fa3b9da03",
     "en": "Quantile function of the binomial distribution. Equivalent to R's `qbinom(p, size, prob, lower.tail = TRUE, log.p = FALSE)`.",
     "ja": "二項分布の分位点関数。R の `qbinom(p, size, prob, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+  },
+  "qbirthday#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "qbirthday#@throws": {
+    "hash": "44f140d502d8",
+    "en": "RangeError for a probability outside [0, 1].",
+    "ja": "確率が [0, 1] の範囲外の場合は RangeError を投げます。"
+  },
+  "qbirthday#summary": {
+    "hash": "2f7b678b8838",
+    "en": "The smallest number of people for a probability of at least `prob` that `coincident` or more share one of `classes`\nequally likely classes. Equivalent to R's `qbirthday()`. The smallest n with pbirthday(n) >= prob.",
+    "ja": "確率が `prob` 以上になる、同様に確からしい `classes` 個の区分のどれか 1 つに `coincident` 人以上が入るための最小の人数です。R の `qbirthday()` と同等です。pbirthday(n) >= prob を満たす最小の n です。"
   },
   "qcauchy#@example": {
     "hash": "f2167be5edf2",
@@ -2468,6 +2578,36 @@
     "hash": "e0b69d69feb9",
     "en": "Quantile function of the distribution of the Wilcoxon signed rank statistic. Equivalent to R's `qsignrank(p, n, lower.tail = TRUE, log.p = FALSE)`.",
     "ja": "Wilcoxon の符号付き順位統計量の分布の分位点関数。R の `qsignrank(p, n, lower.tail = TRUE, log.p = FALSE)` と同等です。"
+  },
+  "qsmirnov(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "qsmirnov(0)#@throws": {
+    "hash": "44f140d502d8",
+    "en": "RangeError for a probability outside [0, 1].",
+    "ja": "確率が [0, 1] の範囲外の場合は RangeError を投げます。"
+  },
+  "qsmirnov(0)#summary": {
+    "hash": "6d6c5e303c6e",
+    "en": "The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R\ndefines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1\nthe largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).",
+    "ja": "厳密な 2 標本 Smirnov 統計量の分位関数で、R の定義による {@link psmirnov} の下側確率の逆関数です。P(D < q) >= p を満たす、台の最小の値 q です。R の `qsmirnov()` と同等です。厳密です。p = 1 では台の最大値、p = 0 では最小値を返します (R では、1 で Inf、片側統計量の 0 で -1)。"
+  },
+  "qsmirnov(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "qsmirnov(1)#@throws": {
+    "hash": "44f140d502d8",
+    "en": "RangeError for a probability outside [0, 1].",
+    "ja": "確率が [0, 1] の範囲外の場合は RangeError を投げます。"
+  },
+  "qsmirnov(1)#summary": {
+    "hash": "6d6c5e303c6e",
+    "en": "The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R\ndefines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1\nthe largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).",
+    "ja": "厳密な 2 標本 Smirnov 統計量の分位関数で、R の定義による {@link psmirnov} の下側確率の逆関数です。P(D < q) >= p を満たす、台の最小の値 q です。R の `qsmirnov()` と同等です。厳密です。p = 1 では台の最大値、p = 0 では最小値を返します (R では、1 で Inf、片側統計量の 0 で -1)。"
   },
   "qt#@example": {
     "hash": "f2167be5edf2",

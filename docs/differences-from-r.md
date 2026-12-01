@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (39)
+- [Where R is in error](#r-bug) (41)
 - [Where R fails and rStats.js returns a value](#r-fails) (252)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (135)
-- [Deliberate differences](#design-choice) (400)
+- [Deliberate differences](#design-choice) (405)
 - [Behaviour matched to R](#matched) (44)
-- [Not supported](#unsupported) (19)
-- [Notes](#note) (2)
+- [Not supported](#unsupported) (20)
+- [Notes](#note) (3)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -44,6 +44,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0192 |  | `qbinom(-1e10, 1e5, 0.01, log.p = TRUE)` | **R:** 37 (search stops early)<br>**rStats.js:** 0 (F(0) ≈ e^-1005 exceeds e^-1e10) | error of R: confirmed; reports: R027 |
 | D0220 |  | `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | **R:** 5000<br>**rStats.js:** 617 (by definition) | error of R: confirmed; reports: R028 |
 | D0359 |  | `pbeta(-1, 0, 2)`, `pbeta(-1, 0, 0)` (and an infinite shape) | **R:** 1, 0.5: the point masses are checked before q <= 0, so the distribution function is positive left of its support<br>**rStats.js:** 0 | error of R: confirmed; reports: R036 |
+| D0898 | 1.29.0 | psmirnov with log.p | rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the whole vector by a Monte Carlo approximation (B = 2000, varying with the seed) with the warning "computation of exact probability failed, returning Monte Carlo approximation" when one q > 0 has probability 0 (it takes log(0) for a failure). | error of R: suspected |
 
 <a id="r-bug-data-frames"></a>
 
@@ -91,6 +92,14 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 |---|---|---|---|---|
 | D0135 |  | psych's `omega` (minres) with a uniqueness at the lower bound 0.005 (a Heywood case) | **R:** `fa` passes L-BFGS-B the gradient of the residual sum of squares with the diagonal, not that of the off-diagonal objective; the two minima agree in the interior but not at the bound, so the fit stops above the minimum, mostly with convergence 0 (0.5% to 3.4% above it in the tests; uniquenesses off by up to 0.05)<br>**rStats.js:** from that point, L-BFGS-B goes on with the objective's own gradient (factr 1e3) to the minimum; without a uniqueness at the bound as psych, bit for bit | R: psych; error of R: undecided; reports: R026 |
 | D0136 |  | psych's `alpha` with a singular item correlation matrix (a repeated item, an item that is the sum of others, or at least as many items as subjects; issue #468) | **R:** G6 from `smc`, whose pseudo-inverse and clamp to [0, 1] give an item that the others predict exactly an SMC of 0 instead of 1: G6 0.5 for two copies of one item, 0.712 for a = b next to c (the R^2 gives 0.956), negative values with more items than subjects (rStats.js before: an error, also for raw and standardized alpha)<br>**rStats.js:** each SMC as the R^2 of lm(x_i ~ x_-i) (R's QR, tol 1e-7): G6 1 and 0.956. Where the matrix is nonsingular, the SMC from its inverse as before (psych's value, except for nearly dependent items, where psych's `Pinv` drops small singular values). With at least as many items as subjects the centred items span at most n - 1 dimensions, so every item is predicted exactly by the others and G6 is always 1 (correct for the sample, but it carries no information) | R: psych; error of R: confirmed; reports: R026 |
+
+<a id="r-bug-linear-models-and-anova"></a>
+
+### Linear models and ANOVA
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0893 | 1.29.0 | A row with leverage 1 | (a factor level with one observation): its sigma(i) is s in rStats.js. R gives sqrt(d / (d - 1)) s, the deletion formula with a residual of 0; but leaving the row out removes its coefficient too and leaves the residual sum of squares and degrees of freedom unchanged, so the residual standard deviation without it is s (the help page's definition). The other measures are R's (dfbeta and dfbetas 0; dffits, covratio, rstudent and Cook's distance NaN, their flags `null` for R's NA). | Generalized linear models; R: base R; error of R: suspected |
 
 <a id="r-bug-generalized-linear-models"></a>
 
@@ -824,6 +833,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0477 |  | `qgeom` | takes the slack of the other discrete quantiles (8 ε relative on p, 2 ε on the log scale) where it is below half a step, and is otherwise exact for p as given; it equals `qnbinom` with size 1. R's closed form subtracts 1e-12 from the ratio of logs, which takes y − 1 for a p up to 1e-12 relative above a jump: `qgeom(0.7500000000000866, 0.5)` is 1 in R, where P[X <= 1] = 0.75 < p (2 here, as R's `qnbinom(p, 1, 0.5)`), and `qgeom(0.8757104766401955, 1.1843097327690854e-6, lower.tail = FALSE)` is 112065 in R (112064 here and in R's `qnbinom`, p being `pgeom(112064)`). | R: base R |
 | D0478 |  | `phyper` and `qhyper` | whose support reaches beyond 2^53 are NaN: the tail sums step through the integers one by one, which no longer move there (`phyper(5e16, 1e17, 1e17, 1e17)` did not return). Below 2^53 the time grows as the standard deviation, with a bound (a RangeError, see D0444). Likewise `dhyper`, `phyper` and `qhyper` inside the support are NaN where m + n is not exact in double precision (`dhyper(0, 1, 1e16, 1e16)`: the population 1 + 1e16 rounds to k = 1e16, and R gives 1, 0 for x = 1, 0); the ends of the support and the binomial limit (k / (m + n) below 2^-60) still answer. |  |
 | D0479 |  | `dwilcox`, `pwilcox` and `qwilcox` | with mn beyond 2^53 are NaN: the statistic ranges over 0..mn, whose integers are not all doubles there (as `phyper` above). The table was built in min(m, n) passes even for one entry (`dwilcox(0, 1e12, 1e12)` would have taken about 50 minutes). The bound is on the exact product: m = 3, n = 3002399751580331 (mn = 2^53 + 1, which rounds to 2^53) is NaN too. Likewise **`dsignrank`, `psignrank` and `qsignrank`** are NaN for n >= 2^27, where n(n + 1)/2 exceeds 2^53 (R's `psignrank(5, 134217733)` did not finish in two minutes). |  |
+| D0897 | 1.29.0 | qsmirnov at p = 0 and p = 1 | gives the smallest and the largest value of the support (0 and 1); R gives -1 for a one-sided statistic at 0 and Inf with a warning at 1. | R: base R |
+| D0900 | 1.29.0 | pbirthday and qbirthday | give R's approximation for three or more coincident by default (its formula, which the help page does not give, found from R's output: 1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1)))))), and the exact probability with `exact: true` (the help page's exact 187 and 1181 for 4 and 10 coincident). | R: base R |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -876,6 +887,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0781 | 1.18.0 | `mqcc` | Far from 1 in size (about 1e+-150 and beyond) rStats.js stays exact where R does not: `mqcc` scales each variable by a power of 2 (R's statistics are NaN at 1e300 and its `solve` reports a singular system at 1e-300 or with variables 1e400 apart), `qccOverdispersionTest` scales the counts (R gives Inf at 1e200 and 0 at 1e-200), and `ewma`'s limits stay exact at 1e-300 (R's are 33% off). | Linear algebra; R: base R |
 | D0782 | 1.18.0 | `ocCurves` | `ocCurves` refuses a c or u chart whose grid would exceed 1e6 points (R tries to allocate it: 1e9 points for a center of 1e9). |  |
 | D0783 | 1.18.0 | `medianChart` | `medianChart` is not in R: the median chart of ReactiveStat with the JIS factors; unequal group sizes are an error. |  |
+| D0895 | 1.29.0 | xtabs's levels of a string column | are sorted by code point, as the other factors of rStats.js; R sorts them in the locale (different for mixed case and letters outside ASCII). |  |
 
 <a id="design-choice-data-frames"></a>
 
@@ -994,6 +1006,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0522 |  | HC1 with as many observations as coefficients | its factor n / (n − k) (`vcovHC`) or (n − 1) / (n − k) (`vcovCL`) is infinite and sandwich returns a matrix of NaN; rStats.js throws a RangeError. | R: sandwich |
 | D0527 |  | `vcovCL`'s default type is HC1 for an lm and HC0 for a glm | as sandwich's (a glm is not an lm for its test). | R: sandwich |
 | D0528 |  | `coeftest` and `coefci` | a covariance with a negative, NaN or infinite variance is a RangeError (R gives NaN standard errors with `NaNs produced`, or carries NaN and Infinity through to the statistics and p-values), and so is a `level` outside [0, 1] (R gives NaN limits). Only the diagonal is used, as R's: the matrix is not checked for symmetry. The `vcov` option takes a matrix (matched by position; it must be p × p, or k × k for the coefficients that are not aliased, where R recycles), the result of `vcovHC` or `vcovCL` (matched by name) or a function of the fit; options of the covariance function are passed by closing over them instead of R's `...`. `parm` takes 0-based indices. As lmtest, a glm gets z tests and normal quantiles by default for every family. | R: lmtest |
+| D0892 | 1.29.0 | One residual degree of freedom | with n = p + 1 every fit without a row is exact, so sigma(i) is 0 / 0; rStats.js gives NaN for sigma(i) and every measure that needs it (dfbetas, dffits, covratio, rstudent, also `lmRstudent`) in every row. R gives NaN for some rows and Inf or 0 for others, as rounding falls. | R: base R |
 
 <a id="design-choice-generalized-linear-models"></a>
 
@@ -1280,6 +1293,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0707 | 1.11.0 |  | Sammon's trace records the initial value, periodic updates and final stopping reason. Extreme dissimilarity scales are normalized internally and restored in the returned coordinates. |  |
 | D0708 | 1.11.0 | `isoMDS` | `isoMDS` exposes the Minkowski power `p` and a stress trace. BFGS starts from the identity inverse Hessian in the original coordinates: neither the initial coordinates nor the inverse Hessian is normalized by scale. Its optimization path therefore depends on the starting scale, as R's does; no scale-equivariance guarantee is made. The optimizer was inferred from public R outputs, not translated from MASS source code. | R: MASS |
 | D0710 | 1.11.0 |  | Coordinate signs are oriented deterministically. As with other SVD/MDS methods, sign differences alone do not indicate a different configuration. |  |
+| D0896 | 1.29.0 | princomp's loadings | have each column oriented so that its largest absolute element is positive (as `cmdscale`); R's signs are LAPACK's, so loadings and scores can differ from R's by the sign of a column. | R: base R |
 
 <a id="design-choice-time-series"></a>
 
@@ -1502,6 +1516,14 @@ rStats.js deliberately does what R does, also where that may surprise.
 
 Features of R that rStats.js does not offer.
 
+<a id="unsupported-distributions"></a>
+
+### Distributions
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0899 | 1.29.0 |  | Not offered: psmirnov's and qsmirnov's `simulate` and `B` (Monte Carlo); qsmirnov's limiting form (`exact = FALSE`). |  |
+
 <a id="unsupported-random-numbers"></a>
 
 ### Random numbers
@@ -1647,6 +1669,7 @@ Background, not a difference by itself.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0517 |  | Comparisons with R in the tests | residuals of a well-fitting model cancel in y − mu and are compared relative to max(\|y\|, \|mu\|) (scaled as each kind of residual is), deviance residuals and deviances relative to the rounding of the logarithms of y/mu, and linear predictors near 0 relative to the sum of \|x_j b_j\|. Beyond these, three kinds of cases differ from R by more than 1e-12: complete or quasi-complete separation, where the estimate is at infinity and the coefficients are where the iterations stopped (they agree to 4e-11; the weights exp(−\|eta\|) and what depends on them, such as the hat values, to 1.5e-9); fits stopped at the boundary with a mean within 1e-8 of the end of its range (log-binomial with mu near 1, identity-Poisson with mu near 0), which is the result of a cancellation and known only to eps times its condition number (up to 7.3e-4 for a standard error that depends on a mean of 3.9e-14); and the AIC of a gaussian perfect fit, n log of a deviance that is rounding residue. |  |
+| D0894 | 1.29.0 | glm's influence measures follow R 4.6 | the lm formulas with the working residuals and weights (`weighted.residuals`), rstudent from the Pearson residuals, and sigma(i) = 1 for binomial and poisson in dfbetas, dffits and rstudent; covratio's t from the weighted working residuals. Earlier R used Williams's likelihood residuals. |  |
 
 <a id="appendix-a"></a>
 
@@ -1682,6 +1705,7 @@ The notes that stood between the entries of this page before it was rearranged i
 | Survival, continued (1.26.0) | `coxme` and its methods in `/mixed`, frailty terms, tt terms and strata interactions in `coxph`'s formula, `survSplit`, `tmerge` and `tmergeCounts` in `/tests`, `survTableData` and `coxphForestData` in `/plot`, and emmeans on coxph and coxme fits (see the [analysis guide 4](guide/04-survival.md)); the behaviour, checked against coxme 2.2.22, survival and emmeans on R 4.6.2, is in [oracle/survival126-behaviour.md](../oracle/survival126-behaviour.md) and [experiments/survival126-log.md](../experiments/survival126-log.md). |
 | Meta-analysis, continued (1.27.0) | `rmaMh`, `rmaPeto`, `rmaGlmm`, `rmaMv` with `profileRmaMv`, `confintRmaMv`, `predictRmaMv`, `robustRma` and `vcalc`, `ranktest` in `/tests`, `emmprep` in `/emmeans`, `labbePlotData`, `baujatPlotData` and forestPlotData's metafor fits in `/plot` (see the [analysis guide 5](guide/05-meta-analysis.md)); the behaviour, checked against metafor 5.2.1, meta 8.5.0, lme4 and BiasedUrn on R 4.6.2, is in [oracle/meta127-behaviour.md](../oracle/meta127-behaviour.md) and [experiments/meta127-log.md](../experiments/meta127-log.md). |
 | Tests, the rest (1.28.0) | `kwAllPairsConoverTest`, `kwManyOneConoverTest`, `kwAllPairsNemenyiTest`, `frdAllPairsConoverTest`, `frdAllPairsNemenyiTest`, `frdManyOneNemenyiTest`, `williamsTest`, `shirleyWilliamsTest`, `scheffeTest`, `scheffePostHoc`, `kendallW`, `varRoc`, `covRoc`, `powerRocTest` and the partial AUCs and coordinate tests of `ciAuc` and `rocTest` in `/tests`, and `blandAltmanPlotData`, `qccPlotData`, `cusumPlotData` and `ewmaPlotData` in `/plot` (see the [analysis guide 6](guide/06-posthoc-agreement-diagnosis.md)); the behaviour, checked against PMCMRplus 1.9.12, irr 0.85, DescTools 0.99.60 and pROC 1.19.1 on R 4.6.2, is in [oracle/tests128-behaviour.md](../oracle/tests128-behaviour.md) and [experiments/tests128-log.md](../experiments/tests128-log.md). |
+| R's own statistics, small and much used (1.29.0) | `lmInfluence`, `lmDfbeta`, `lmDfbetas`, `lmDffits`, `lmCovratio`, `lmInfluenceMeasures`, the glm ones and `glmRstudent` in `/tests`, `xtabs`, `ftable`, `addmargins`, `propTable` and `marginTable` in `/descriptive`, `mahalanobis`, `covWt`, `cov2cor`, `princomp`, `varimax` and `promax` in `/multivariate`, and `psmirnov`, `qsmirnov`, `rsmirnov`, `pbirthday`, `qbirthday` and `rWishart` in `/distributions`; the behaviour, checked against R 4.6.2, is in [oracle/core129-behaviour.md](../oracle/core129-behaviour.md) and [experiments/core129-log.md](../experiments/core129-log.md). |
 
 <a id="appendix-b"></a>
 

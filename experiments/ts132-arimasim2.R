@@ -1,0 +1,63 @@
+# 1.32.0 experiment 20: arima.sim's random stream. The default call after set.seed is compared with explicit calls whose
+# innov / start.innov are drawn by rnorm in each candidate order (a designed probe: only public functions).
+suppressPackageStartupMessages(library(jsonlite))
+cap <- function(expr) tryCatch(expr, error = function(e) paste("error:", conditionMessage(e)))
+out <- list()
+nst <- function(model, n) { r <- tryCatch(arima.sim(model, n = n, innov = rep(0, n), start.innov = numeric(0)), error = function(e) conditionMessage(e)); if (is.character(r)) { m <- regmatches(r, regexpr("[0-9]+", r)); if (length(m)) as.integer(m) else 0L } else 0L }
+check <- function(model, n, seed = 1, ...) {
+  nstt <- nst(model, n)
+  set.seed(seed); def <- as.vector(arima.sim(model, n = n, ...))
+  # order A: burn-in draws first, then the n innovations
+  set.seed(seed); st <- rnorm(nstt, ...); inn <- rnorm(n, ...); A <- as.vector(arima.sim(model, n = n, innov = inn, start.innov = st))
+  # order B: n innovations first, then the burn-in draws
+  set.seed(seed); inn <- rnorm(n, ...); st <- rnorm(nstt, ...); B <- as.vector(arima.sim(model, n = n, innov = inn, start.innov = st))
+  list(n.start = nstt, maxdiff_A = max(abs(def - A)), maxdiff_B = max(abs(def - B)), def = def[1:3])
+}
+out$ar05 <- check(list(ar = 0.5), 10)
+out$ar09 <- check(list(ar = 0.9), 20)
+out$ma2 <- check(list(ma = c(0.5, 0.3)), 10)
+out$arma11 <- check(list(ar = 0.6, ma = 0.3), 15)
+out$ar2 <- check(list(ar = c(0.5, -0.3)), 12)
+out$white <- check(list(), 8)
+out$int1 <- cap(check(list(order = c(1, 1, 0), ar = 0.5), 10))
+out$int2 <- cap(check(list(order = c(0, 2, 1), ma = 0.4), 10))
+out$sd2 <- check(list(ar = 0.5), 10, sd = 2)
+out$seed_other <- check(list(ar = 0.5), 10, seed = 123)
+# a custom generator with extra arguments (uniform); the arguments in ... go to both calls
+rg <- function(n, ...) runif(n, ...)
+chk_rg <- function(model, n, seed = 1) { nstt <- nst(model, n); set.seed(seed); def <- as.vector(arima.sim(model, n = n, rand.gen = rg, min = -1, max = 2))
+  set.seed(seed); st <- runif(nstt, -1, 2); inn <- runif(n, -1, 2); A <- as.vector(arima.sim(model, n = n, innov = inn, start.innov = st))
+  set.seed(seed); inn <- runif(n, -1, 2); st <- runif(nstt, -1, 2); B <- as.vector(arima.sim(model, n = n, innov = inn, start.innov = st)); list(maxdiff_A = max(abs(def - A)), maxdiff_B = max(abs(def - B)), n.start = nstt) }
+out$rg_ar <- chk_rg(list(ar = 0.5), 10)
+out$rg_ma <- chk_rg(list(ma = 0.5), 10)
+# when innov is supplied the burn-in draws still come from rand.gen: the state of the stream afterwards
+set.seed(5); invisible(arima.sim(list(ar = 0.5), n = 10, innov = rep(0, 10))); after_innov <- runif(1)
+set.seed(5); invisible(rnorm(10)); after10 <- runif(1)
+set.seed(5); invisible(rnorm(20)); after20 <- runif(1)
+out$stream_after_innov_given <- list(after_innov = after_innov, after_rnorm10 = after10, after_rnorm20 = after20, n.start = nst(list(ar = 0.5), 10))
+set.seed(5); invisible(arima.sim(list(ar = 0.5), n = 10, start.innov = rep(0, 10))); a1 <- runif(1)
+out$stream_after_startinnov_given <- list(after = a1, after_rnorm10 = after10)
+set.seed(5); invisible(arima.sim(list(ar = 0.5), n = 10)); a2 <- runif(1)
+out$stream_after_default <- list(after = a2, after_rnorm20 = after20)
+set.seed(5); invisible(arima.sim(list(), n = 10)); a3 <- runif(1)
+out$stream_after_white <- list(after = a3, after_rnorm10 = after10)
+set.seed(5); invisible(arima.sim(list(ma = 0.5), n = 10)); a4 <- runif(1); set.seed(5); invisible(rnorm(11)); a4b <- runif(1)
+out$stream_after_ma <- list(after = a4, after_rnorm11 = a4b)
+set.seed(5); invisible(arima.sim(list(order = c(1, 1, 0), ar = 0.5), n = 10)); a5 <- runif(1)
+out$stream_after_int <- list(after = a5, nstt = nst(list(order = c(1, 1, 0), ar = 0.5), 10), after_rnorm20 = after20)
+# which part of a longer innov is used (n = 6, innov 1:9)
+out$innov_long_used <- cap({ r <- as.vector(arima.sim(list(), n = 6, innov = c(1:9))); r })
+out$innov_long_used_ar <- cap({ r <- as.vector(arima.sim(list(ar = 0.5), n = 6, innov = c(1:9), start.innov = rep(0, 50))); r })
+out$innov_short_used_ar <- cap({ r <- as.vector(arima.sim(list(ar = 0.5), n = 6, innov = c(1, 2, 3), start.innov = rep(0, 50))); r })
+out$innov_short_white <- cap({ r <- arima.sim(list(), n = 6, innov = c(1, 2, 3)); list(v = as.vector(r), len = length(r)) })
+# the default call, long run: first values for the owner's fixtures
+set.seed(42); out$fixture_ar1_n20 <- as.vector(arima.sim(list(ar = 0.7), n = 20))
+set.seed(42); out$fixture_ma2_n20 <- as.vector(arima.sim(list(ma = c(0.6, -0.3)), n = 20))
+set.seed(42); out$fixture_arma11_n20 <- as.vector(arima.sim(list(ar = 0.6, ma = 0.4), n = 20))
+set.seed(42); out$fixture_arima110_n20 <- as.vector(arima.sim(list(order = c(1, 1, 0), ar = 0.5), n = 20))
+set.seed(42); out$fixture_ar2_sd3_n20 <- as.vector(arima.sim(list(ar = c(0.5, -0.3)), n = 20, sd = 3))
+set.seed(42); out$fixture_white_n10 <- as.vector(arima.sim(list(), n = 10))
+set.seed(42); out$fixture_arima011_n20 <- as.vector(arima.sim(list(order = c(0, 1, 1), ma = 0.5), n = 20))
+set.seed(42); out$fixture_arima022_n10 <- as.vector(arima.sim(list(order = c(0, 2, 2), ma = c(0.5, 0.2)), n = 10))
+set.seed(42); out$fixture_ar_near <- as.vector(arima.sim(list(ar = 0.99), n = 10))
+cat(toJSON(out, auto_unbox = TRUE, digits = NA, na = "string"))

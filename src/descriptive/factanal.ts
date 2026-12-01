@@ -139,10 +139,13 @@ const matMul = (A: readonly (readonly number[])[], B: readonly (readonly number[
   }));
 const transpose = (A: readonly (readonly number[])[]): number[][] => A[0]!.map((_, j) => A.map((r) => r[j]!));
 
-/** Varimax rotation (normalised, eps 1e-5, at most 1000 iterations); also used by omega */
-export function varimax(L: readonly (readonly number[])[]): { loadings: number[][]; rotmat: number[][] } {
+/**
+ * Varimax rotation (Kaiser's normalisation unless `normalize` is false, the relative tolerance `eps`, at most 1000
+ * iterations); also used by omega and by the standalone varimax (src/multivariate/princomp.ts)
+ */
+export function varimaxRotation(L: readonly (readonly number[])[], normalize = true, eps = 1e-5): { loadings: number[][]; rotmat: number[][] } {
   const k = L[0]!.length;
-  const len = L.map((r) => Math.sqrt(sumOnce(r.map((v) => v * v))));
+  const len = L.map((r) => (normalize ? Math.sqrt(sumOnce(r.map((v) => v * v))) : 1));
   // Rows of zero loadings have no Kaiser normalisation (0/0) and say nothing about the rotation: the rotation is that
   // of the other rows (as R's varimax of them), and they stay 0. R's varimax and factanal failed on them ("infinite or
   // missing values in 'x'" in the SVD; issue #21)
@@ -166,7 +169,7 @@ export function varimax(L: readonly (readonly number[])[]): { loadings: number[]
     T = matMul(sv.u!, transpose(sv.v!));
     const previous = total;
     total = sumOnce(sv.d);
-    if (total < previous * (1 + 1e-5)) break;
+    if (total < previous * (1 + eps)) break;
   }
   const Z = matMul(X, T);
   const loadings = L.map((r) => r.map(() => 0));
@@ -174,11 +177,11 @@ export function varimax(L: readonly (readonly number[])[]): { loadings: number[]
   return { loadings, rotmat: T };
 }
 
-/** Promax rotation (m = 4) */
-function promax(L: readonly (readonly number[])[]): { loadings: number[][]; rotmat: number[][] } {
-  const v = varimax(L);
+/** Promax rotation (the power m, 4 by default) after the normalised varimax */
+export function promaxRotation(L: readonly (readonly number[])[], m = 4): { loadings: number[][]; rotmat: number[][] } {
+  const v = varimaxRotation(L);
   const X = v.loadings;
-  const Q = X.map((r) => r.map((x) => x * Math.abs(x) ** 3));
+  const Q = X.map((r) => r.map((x) => x * Math.abs(x) ** (m - 1)));
   const U0 = qrCoef(qr(X), Q) as number[][];
   const d = solve(matMul(transpose(U0), U0)).map((r, i) => r[i]!);
   const U = U0.map((r) => r.map((u, j) => u * Math.sqrt(d[j]!)));
@@ -261,7 +264,7 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
   const rotation = options.rotation ?? "varimax";
   if (rotation !== "varimax" && rotation !== "promax" && rotation !== "none") throw new RangeError(`unknown rotation '${String(rotation)}'`);
   if (rotation !== "none" && q >= 2) {
-    const r = rotation === "varimax" ? varimax(L) : promax(L);
+    const r = rotation === "varimax" ? varimaxRotation(L) : promaxRotation(L);
     const sorted = orderAndSignColumns(r.loadings, r.rotmat);
     L = sorted.L;
     rotmat = sorted.rot;
