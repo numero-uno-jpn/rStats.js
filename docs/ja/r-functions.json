@@ -786,5 +786,6 @@
   "loess": "局所多項式回帰 (LOESS)。",
   "predictLoess": "loess の当てはめの新しい点での予測。",
   "anovaLoess": "同じデータの入れ子の loess の当てはめを比べる。",
-  "loessSmooth": "x の範囲の等間隔の点での loess の曲線 (R の scatter.smooth の曲線)。"
+  "loessSmooth": "x の範囲の等間隔の点での loess の曲線 (R の scatter.smooth の曲線)。",
+  "constrOptim": "線形の不等式制約 ui theta - ci >= 0 のもとでの最小化 (optim の周りの適応的な対数障壁)。"
 }

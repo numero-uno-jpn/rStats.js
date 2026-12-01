@@ -814,6 +814,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | --- | --- | --- |
 | `approx()` | `approx` | Linear or constant interpolation. |
 | `pracma::barylag()` | `barylag` | Lagrange interpolation in barycentric form through the points (xi, yi). |
+| `constrOptim()` | `constrOptim` | Minimises a function subject to linear inequality constraints ui theta - ci >= 0, by an adaptive logarithmic barrier around optim. |
 | `numDeriv::grad()` | `grad` | Gradient of a scalar function of a vector. |
 | `numDeriv::hessian()` | `hessian` | Hessian matrix of a scalar function of a vector, by Richardson extrapolation. |
 | `integrate()` | `integrate` | Integral of a function of one variable over a finite or infinite range. |

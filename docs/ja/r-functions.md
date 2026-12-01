@@ -814,6 +814,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | --- | --- | --- |
 | `approx()` | `approx` | 線形補間または定数補間 |
 | `pracma::barylag()` | `barylag` | 点を通る重心形式の Lagrange 補間 |
+| `constrOptim()` | `constrOptim` | 線形の不等式制約 ui theta - ci >= 0 のもとでの最小化 (optim の周りの適応的な対数障壁)。 |
 | `numDeriv::grad()` | `grad` | ベクトルのスカラー関数の勾配 |
 | `numDeriv::hessian()` | `hessian` | Richardson 外挿による、ベクトルのスカラー関数のヘッセ行列 |
 | `integrate()` | `integrate` | 有限または無限の範囲での 1 変数関数の積分 |

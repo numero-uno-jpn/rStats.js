@@ -18,6 +18,7 @@ export type { OdeFunc, OdeOptions } from "../numerics/ode.js";
 export { grad, hessian, jacobian } from "../numerics/deriv.js";
 export type { DerivOptions } from "../numerics/deriv.js";
 export { optim, optimHess } from "../optim/optim.js";
+export { constrOptim, type ConstrOptimOptions, type ConstrOptimResult } from "../optim/constrOptim.js";
 export type { OptimControl, OptimMethod, OptimOptions, OptimResult } from "../optim/optim.js";
 // Types used by the functions above, also exported from the root and the other subpaths
 export type { Sample } from "../htest/types.js";
