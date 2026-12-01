@@ -5,6 +5,18 @@
 **この HANDOFF は作業ブランチ `dev/rest-1.33` のもの** (main の HANDOFF は古い)。新しいセッションでは最初に
 `git checkout dev/rest-1.33` してからこの節を読む。作業ツリーはきれい (未コミットの変更なし)。Mac mini だけで作業。
 
+### セッション 52 の進み具合 (2026-12-01)
+
+- **1.29.0 の手引き第 7 章を作った** (dev/core-1.29 の `54f5a321`、手元だけ): `docs/guide/07-influence-tables-components.md`
+  と日本語版、`oracle/guide07.R` (x86_64 R 4.6.2) → `test/fixtures/guide07.json`、`test/guide07.test.ts` (5 件、章の数値を
+  すべて照合)。README 英日・llms.txt・API 参照英日・CHANGELOG の 1.29.0 に章へのリンク。全体のテスト 720 ファイル・6801 件通過。
+  題材: LifeCycleSavings の influence.measures、Dobson の glm、UCBAdmissions (Simpson のパラドックス) と warpbreaks、
+  USArrests の princomp・varimax・promax・mahalanobis・cov.wt、psmirnov の同順位・誕生日問題・rWishart。
+  気づいたこと: データフレームの文字列の水準は並べ替えた順 (R の因子の順にするには `levels` を渡す、章に書いた)。
+  princomp の第 2 成分は R と符号が逆 (Choice 4 の規則どおり、章に書いた)。
+- dev/smooth-1.30 以降はまだ `54f5a321` を含まない (main への squash の後に載せ直すときに一緒になる)。
+- **次: ユーザーに 1.29.0 の公開前の確認をお願いする** → 承認の後、main へ squash・push・タグ・npm (その都度確認)。
+
 ### いまの状態 (一目で)
 
 R 本体 (stats・splines・stats4) の機能で rStats.js にないものを 1.29.0〜1.33.0 の 5 つの版で入れる計画 (ROADMAP、ユーザーの決定
