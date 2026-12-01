@@ -47,19 +47,30 @@
 - 確認: 文書の試験 (differences・rIndexDoc・formulasDoc・guide・plotting・guide01〜11) 通過、リンクとアンカーの検査、表の
   列数の検査。全体のテストの結果は下の「確認」。
 
-**直していない、判断が要るもの** (次のセッションでユーザーと):
-1. TypeDoc の警告 1492 件 (前から。新しく増えてはいない)。大半は複数のフィールドに 1 つのコメントを書いて最初の
-   フィールドにしか付かないもの (StlResult、ClmPredictResult、EtsOptions、描画用のデータの戻り値など)。CONTRIBUTING は
-   「警告なし」と書いているので、直すか CONTRIBUTING を直すか。直すと訳が数百件増える。
-2. 型を export していないための警告 7 件 (EtsError、EtsSeason、EtsTrend、Params、SmirnovAlternative、SurvregTable、
-   FnValue)。直すにはコードの変更 (export を足す)。
-3. エラーの文言に古い版: Grubbs「not supported in rStats.js 1.9.0」、rq と gee の「not supported yet」。コードなので今回は
-   触っていない (エラーの文言は API に含めない約束なので変えてよい)。
-4. `free1wayConfint` の `test` の既定は「Permutation」と書いてあるが、Jeffreys の罰則つきの当てはめでは Wald。
-   `line` の `iter`、`alias` の `complete`/`partial` の既定が文書にない。
-5. accuracy.md の許容誤差の表は分野ごとの実際の値までは書いていない (後から足した分野は 1 行にまとめた)。分野ごとに
-   書くならテストのファイルを調べて表を作る。
-6. 手元のブランチ dev/core-1.29 … dev/rest-1.33 は残したまま (消すならユーザーに確認)。
+**後でまとめてやる作業 (ユーザーの決定 2026-12-02: どれも直す、ただし今はやらない)**:
+1. **TypeDoc の警告 1492 件をすべてなくす** (選択肢 1「全部に説明を書く」)。CONTRIBUTING の「no warnings」に実態を合わせる。
+   - 内訳: 「does not have any documentation」1485 件 (src/plot 430、src/meta 380、src/models 335、src/timeseries 230、
+     src/htest 76、src/smoothing 13、src/descriptive 12、src/multivariate 7、src/numerics 2) と、下の 2 の 7 件。
+   - 全一覧: `briefs/typedoc-warnings-1.33.txt` (1.33.0 の時点、`npx typedoc@0.28.20` の出力)。
+   - 原因は主に 3 つ: (a) 1 つのコメントで隣の複数のフィールドを説明し、最初のフィールドにしか付かない (候補 519 件を
+     機械的に拾った一覧: `briefs/typedoc-shared-comments-1.33.txt`。StlOptions、ClmPredictResult、ClmmResult、EtsOptions、
+     AutoArimaOptions、描画用のデータの戻り値、meta など)。(b) 戻り値を名前のない入れ子のオブジェクトで書き、中のフィールドに
+     説明がない (`ewmaPlotData` の `meta.nsigmas` など)。(c) 単に説明がない (`EmmprepObject.vb` など)。
+   - 進め方: 分野ごとに TSDoc を書く → `npx typedoc@0.28.20` で減ったことを確かめる → `node scripts/api-ja-extract.mjs` →
+     新しい項目を訳す (数百件。用語集 `docs/ja/api-glossary.md` に従う)。docExamples・rNames・unknownOptions の試験を流す。
+     説明は推測で書かず、実装を読んで値の意味と単位を確かめる。
+2. **型を export していないための警告 7 件**: EtsError・EtsSeason・EtsTrend (`src/timeseries/ets.ts`、EtsSpec から参照)、Params
+   (`src/models/mle.ts`、MleFit.coef)、SmirnovAlternative (`src/htest/core/smirnov.ts`、PsmirnovOptions.alternative)、
+   SurvregTable (`src/models/survreg.ts`、SurvregResult.table)、FnValue (`src/optim/nlm.ts`、nlm の f)。型を entries から
+   export する (コードの変更。公開 API が増えるので CHANGELOG に書く)。説明と訳も。
+3. **エラーの文言に残る古い版**: Grubbs の「Grubbs type N is not supported in rStats.js 1.9.0 (type 10 only)」
+   (`src/htest/grubbs.ts`)、rq と gee の「not supported yet」。版の番号や「yet」を外す。エラーの文言は API に含めない約束
+   (README の Versioning) なので patch の変更でよい。文言を照合している試験があれば合わせる。
+4. **`free1wayConfint` の `test` の既定の説明**: 「Permutation」とだけ書いてあるが、Jeffreys の罰則つきの当てはめ
+   (`MPL_Jeffreys`) では Wald。TSDoc を直して訳し直す。ついでに `line` の `iter` (既定 1)、`alias` の `complete`・`partial`
+   の既定も文書に書く。
+- ほかに未決のもの: accuracy.md の許容誤差の表は、後から足した分野を 1 行にまとめただけ (分野ごとの実際の値は書いていない)。
+  手元のブランチ dev/core-1.29 … dev/rest-1.33 は残したまま (消すならユーザーに確認)。
 
 **次:** ユーザーに dev/docs-check を確かめてもらい、main へ squash (push・Pages は Actions を使うので、次の作業とまとめるか
 ユーザーと決める)。包括的なチェックの続き (コード・テスト・デモなど) の範囲もユーザーと決める。
