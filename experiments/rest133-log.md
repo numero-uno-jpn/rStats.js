@@ -373,6 +373,11 @@ power.free1way.test and rfree1way; the task's name is the printed method class "
   ((-0.507, 5.876) against R's (-0.439, 3.528)). The Wald, LRT and Rao intervals agree.
 - **Monte Carlo (B > 0)**: neither sample() per replicate within blocks (seeds 1, 2: 0.1625, 0.154 against R's 0.165,
   0.14) nor r2dtable of the bins x groups table (0.156, 0.146) reproduces R's stream: own draws, documented (Decisions 21).
+- **A dependence on options(contrasts)** (found while checking the demo example against R): with
+  `options(contrasts = c("contr.helmert", "contr.poly"))` R's summary(free1way(v ~ g), test = "Permutation") gives
+  Perm Z 0.75223, half of 1.50446 under the default contrasts, while the coefficient, logLik and the Wald, LRT and Rao
+  statistics are unchanged (demo/examples.json, aov-helpers-free1way-133, before the fix of the example). A test
+  statistic should not depend on the coding of the groups: a report candidate. rStats.js has no global contrasts.
 - Not done at this time: nbins, MPL_Jeffreys, power.free1way.test, rfree1way.
 
 ## What is left (not done in the time)
