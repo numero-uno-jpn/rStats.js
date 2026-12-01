@@ -1,9 +1,73 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 53 (2026-12-02): repo 全体の包括的なチェック、その 1 (文書)
+
+ユーザーの指示「まず文書に矛盾がないか、最新の状態を反映しているか、読みやすく構成されているか、問題点を見つけて自律的に
+修正まで」。最初の質問への答え: 範囲は利用者向けの文書 + src の TSDoc (HANDOFF の整理と briefs/・review-logs/・experiments/
+は対象外)、作業ブランチでコミットして push しない、大きな組み替えまで実施してよい。
+
+**作業ブランチ `dev/docs-check`** (main `8d478365` から、手元だけ、push していない)。コミットは文書のまとまりごと:
+- README 英日: 機能表をメインの入口とサブパス専用の分野の 2 つの表に分けた (「混合モデル」の行が途中の改行で 2 つに
+  切れて GitHub で崩れていたのを直した、版の注記 (1.3x.0) を外した、表になかった `emmipData`・`emmPlotData`・`specAr`・
+  `cvLm`・`nknotsSmspl` を足し、`pmvt` などを分布の行へ)。文書の一覧を「Documentation」の節に。`dist/rstats.js` は gzip で
+  461 KB (401 と書いていた)、分野のバンドルの転送量は 38〜427 KB (357 と書いていた)、nls 8.1 KB。デモの説明 (タブの実際)、
+  版の番号の節の 0.x の段落を短く、日本語版の重複した 2 文を削除、「メタアナリシス」を「メタ分析」に統一 (r-functions.json も)。
+- 分析の手引き: 目次 `docs/guide/README.md` と `docs/ja/guide/README.md` を新設、各章に言語の切り替え・日本語版の「訳です」の
+  注記・前後の章と目次へのリンク。第 4 章の題を「生存時間解析の続き」→「生存時間解析」(英日、API の表紙、llms.txt も)。
+  第 11 章の書き出し (「最後の部分」) を単独で読める文に。
+- 言語の切り替えのなかった文書 (formulas・guide-for-js-developers・plotting・r-functions (scripts/r-index.mjs で生成)・
+  API の表紙) に付けた。
+- ROADMAP 英日: 完了表に 1.29〜1.33 の内容 (平滑化の行を新設、時系列・多変量・回帰・数値計算などに追記)。「次の予定」は
+  済んだ計画の列挙だったので「まだ決めていない」+ 済んだ計画の要約 1 段落に。大きさの節に `dist/smoothing.js` と 461 KB。
+- CONTRIBUTING 英日: サブパス専用の分野に smoothing と emmeans、リリース手順に ROADMAP の状態・大きさの表・日本語 API の訳
+  (api-ja-extract)・差異の check を追加。
+- docs/performance.md 英日: 大きさの表が 1.4.0 (2026-11-16) のままだったので 1.33.0 で測り直した (全分野の行も)。
+  `scripts/size.mjs` に抜けていた smoothing を足した。
+- docs/plotting.md 英日: 1.21.0 より後の描画関数 (emmip・ordinal・survTable・coxphForest・labbe・baujat・Bland-Altman・
+  qcc・cusum・ewma) の節を新設。CDN の例が `dist/rstats.js` と `dist/plot.js` を混ぜていた (README の注意に反する) → 
+  `dist/tests.js` + `dist/plot.js`、版も 1.21.0 → 1.33.0。
+- llms.txt: 分野ごとに並べ直した (Models / Survival / Tests / Meta / Multivariate・causal / Time series・smoothing・
+  optimisation / Plot data / Examples / Docs / Optional。Optional を最後に)。サブパス専用は「6 つ」→ 8 つ (emmeans が
+  抜けていた)。lmerTest の項の「Kenward-Roger is not available」は誤り → `/emmeans` の `kenwardRoger`。1.28〜1.33 の関数
+  (影響診断、分割表、ANOVA の補助、mle、self-start、free1way、PMCMRplus の続き、スペクトル・状態空間、平滑化・スプライン、
+  最適化) を追加。omega が Cox の項に紛れていたのを移した。
+- API の表紙 (`docs/api-reference.md` 英日): 節を版の順から分野の順に並べ替え、新しい節 4 つ (影響の診断と free1way、
+  スペクトルと状態空間、平滑化とスプライン、最適化と尤度。例は手引きの試験済みの呼び出し)。CDN の URL が 1.22.0 のまま
+  だった → 1.33.0 と全部の分野のバンドル。メソッドの名前の段落が「接頭辞、例外は predictCrr だけ」と事実に反していた
+  (confintRma・predictLoess など後置が多数) → 書き直し。
+- docs/accuracy.md 英日: 許容誤差の表に、後から足した分野 (glm 以降のモデル、生存、メタ、多変量、時系列、平滑化、emmeans)
+  の行を追加 (テストのファイルごとに設定、おおむね 1e-10〜1e-14、R の最適化が手前で止まる所は緩く差異に記録)。
+- 表のセルが code の中の `|` で割れていた 2 か所 (formulas の論理演算子、jStat の subtract。後者は scripts/jstat-guide.mjs)。
+- 差異 DB の D0402: 日本語のリンク `#仮説検定-1` が表への組み直しで消えた見出しを指していた → `#design-choice-...` に (英も)。
+- package.json の description に推定周辺平均・多変量・平滑化を追加。CHANGELOG に「Unreleased / Documentation」の節。
+- **TSDoc** (エージェント 1 体、R・GPL のソースは読ませていない): 20 か所を修正 (コードと違う既定値: polr の maxit 2000・
+  reltol 1e-15、nlm の fscale、MvtOptions.abseps、nlminb の効かない control は 7 つ。emmeans の関数が受け取る当てはめの
+  一覧と contrast の exclude/include、rma の @param 名、GlmResult.family/link、ppr のフィールド、Grubbs と rq の「1.9.0 では」
+  などの版の言及)。日本語訳 23 件を私が訳した (stale 0)。報告の全文は残していない (要点は下)。
+- 確認: 文書の試験 (differences・rIndexDoc・formulasDoc・guide・plotting・guide01〜11) 通過、リンクとアンカーの検査、表の
+  列数の検査。全体のテストの結果は下の「確認」。
+
+**直していない、判断が要るもの** (次のセッションでユーザーと):
+1. TypeDoc の警告 1492 件 (前から。新しく増えてはいない)。大半は複数のフィールドに 1 つのコメントを書いて最初の
+   フィールドにしか付かないもの (StlResult、ClmPredictResult、EtsOptions、描画用のデータの戻り値など)。CONTRIBUTING は
+   「警告なし」と書いているので、直すか CONTRIBUTING を直すか。直すと訳が数百件増える。
+2. 型を export していないための警告 7 件 (EtsError、EtsSeason、EtsTrend、Params、SmirnovAlternative、SurvregTable、
+   FnValue)。直すにはコードの変更 (export を足す)。
+3. エラーの文言に古い版: Grubbs「not supported in rStats.js 1.9.0」、rq と gee の「not supported yet」。コードなので今回は
+   触っていない (エラーの文言は API に含めない約束なので変えてよい)。
+4. `free1wayConfint` の `test` の既定は「Permutation」と書いてあるが、Jeffreys の罰則つきの当てはめでは Wald。
+   `line` の `iter`、`alias` の `complete`/`partial` の既定が文書にない。
+5. accuracy.md の許容誤差の表は分野ごとの実際の値までは書いていない (後から足した分野は 1 行にまとめた)。分野ごとに
+   書くならテストのファイルを調べて表を作る。
+6. 手元のブランチ dev/core-1.29 … dev/rest-1.33 は残したまま (消すならユーザーに確認)。
+
+**次:** ユーザーに dev/docs-check を確かめてもらい、main へ squash (push・Pages は Actions を使うので、次の作業とまとめるか
+ユーザーと決める)。包括的なチェックの続き (コード・テスト・デモなど) の範囲もユーザーと決める。
+
 ## セッション 52 で最初にやること (2026-12-01、セッション 51 の終わりに書いた)
 
-**この HANDOFF は作業ブランチ `dev/rest-1.33` のもの** (main の HANDOFF は古い)。新しいセッションでは最初に
-`git checkout dev/rest-1.33` してからこの節を読む。作業ツリーはきれい (未コミットの変更なし)。Mac mini だけで作業。
+(この節はセッション 51 の終わりに作業ブランチ `dev/rest-1.33` で書いたもの。1.33.0 まで main に入ったので、いまは main の
+HANDOFF が最新。)
 
 ### セッション 52 の進み具合 (2026-12-01)
 

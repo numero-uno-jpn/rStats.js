@@ -7,6 +7,26 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Documentation
+
+- **A check of every document against 1.33.0.** The README's function table is split into the main entry point and
+  the subpath areas (a row that a line break had cut in two is whole again; functions that were missing are added),
+  with a Documentation section; the sizes of `dist/rstats.js` (461 KB gzipped, not 401) and of the area bundles are
+  right in the README, the roadmap and `docs/performance.md` (whose table was 1.4.0's).
+- The roadmap's table of what is done covers 1.29.0 to 1.33.0; `llms.txt` is ordered by subject and names the eight
+  subpath areas and the functions of 1.28.0 to 1.33.0 (and `kenwardRoger` in `/emmeans` instead of "Kenward-Roger is
+  not available"); the API reference's front page has sections for the areas of 1.28.0 to 1.33.0, ordered by subject,
+  and the CDN URL of the current version.
+- The analysis guide has a contents page, language links and links between its chapters; chapter 4 is "Survival
+  analysis". Every document links to its translation.
+- `docs/plotting.md` describes the plot data added after 1.21.0, and its CDN example no longer mixes `dist/rstats.js`
+  with the area bundles.
+- Doc comments: defaults as the code has them (`polr`'s `maxit` and `reltol`, `nlm`'s `fscale`, the multivariate t's
+  `abseps`, `nlminb`'s controls without effect), the fits that emmeans' functions take, `rma`'s parameter names.
+- Two table cells that GitHub split at a `|` inside code are escaped.
+
 ## 1.33.0 - 2026-12-02
 
 ### Added
