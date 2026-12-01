@@ -410,9 +410,9 @@
     "ja": "各リッジ関数の等価自由度です (スプラインの方法。supsmu では 0)。"
   },
   "PprResult.fitted#summary": {
-    "hash": "240bfb1e6c0c",
-    "en": "The fitted values and residuals.",
-    "ja": "当てはめ値と残差です。"
+    "hash": "d51ceddfde28",
+    "en": "The fitted values.",
+    "ja": "当てはめ値です。"
   },
   "PprResult.gof#summary": {
     "hash": "1e4774f1a32c",
@@ -424,10 +424,20 @@
     "en": "The weighted residual sum of squares for 1, 2, ..., maxTerms terms (0 below nterms).",
     "ja": "項の数 1, 2, ..., maxTerms ごとの重みつき残差平方和です (nterms より少ない所は 0)。"
   },
+  "PprResult.ml#summary": {
+    "hash": "937630318a21",
+    "en": "The maximum number of terms (`maxTerms`).",
+    "ja": "項の最大の数です (`maxTerms`)。"
+  },
   "PprResult.mu#summary": {
-    "hash": "fc67e5cc0a9d",
-    "en": "The number of terms and the maximum number.",
-    "ja": "項の数と、その最大の数です。"
+    "hash": "d1c4dde21235",
+    "en": "The number of terms (`nterms`).",
+    "ja": "項の数です (`nterms`)。"
+  },
+  "PprResult.residuals#summary": {
+    "hash": "d5fd0cb691fa",
+    "en": "The residuals y - fitted.",
+    "ja": "残差 y - fitted です。"
   },
   "PprResult.warnings#summary": {
     "hash": "3db2080f70ed",

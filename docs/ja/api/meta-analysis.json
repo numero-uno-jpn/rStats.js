@@ -1014,6 +1014,16 @@
     "en": "Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.",
     "ja": "回帰モデルを用いてファンネルプロットの非対称性を検定します。R の `metafor::regtest()` と同等です。"
   },
+  "rma#@param maybeOptions": {
+    "hash": "7affeeff1add",
+    "en": "Estimator, moderators, inference and iteration controls (when the variances are given).",
+    "ja": "推定量、調整変数、推測、反復の制御 (分散を渡したとき)。"
+  },
+  "rma#@param viOrOptions": {
+    "hash": "4a1a769cf759",
+    "en": "Sampling variances, or the options when yi is an escalc result.",
+    "ja": "標本分散。yi が escalc の結果のときはオプション。"
+  },
   "rma#@param yi": {
     "hash": "ad68ae864008",
     "en": "Study effect estimates, or the result of {@link escalc}.",

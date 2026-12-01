@@ -525,9 +525,9 @@
     "ja": "方法、または名前で指定する係数です (`by` の群の平均ごとに 1 つ)。"
   },
   "contrast#@param options": {
-    "hash": "499b37cdb9e9",
-    "en": "`by`, `adjust`, `ref`, `reverse`, `interaction`, `simple`.",
-    "ja": "`by`、`adjust`、`ref`、`reverse`、`interaction`、`simple`。"
+    "hash": "4124bccb987c",
+    "en": "`by`, `adjust`, `ref`, `reverse`, `interaction`, `simple`, `exclude`, `include`.",
+    "ja": "`by`、`adjust`、`ref`、`reverse`、`interaction`、`simple`、`exclude`、`include`。"
   },
   "contrast#@returns": {
     "hash": "1cfe118ca637",
@@ -575,9 +575,9 @@
     "ja": "⟦code1⟧"
   },
   "emmeans#@param object": {
-    "hash": "4b681441ddae",
-    "en": "A fitted model (lm, aov, glm, lmer, glmer from a formula) or a grid ({@link refGrid}, an earlier result).",
-    "ja": "当てはめたモデル (式から作った lm、aov、glm、lmer、glmer) またはグリッド ({@link refGrid}、以前の結果)。"
+    "hash": "4a2940166ecf",
+    "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or\n  coxme), the result of {@link emmprep}, or a grid ({@link refGrid}, an earlier result).",
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme)、{@link emmprep} の結果、またはグリッド ({@link refGrid}、以前の結果)。"
   },
   "emmeans#@param options": {
     "hash": "b08827d833e4",
@@ -630,9 +630,9 @@
     "ja": "⟦code1⟧"
   },
   "emtrends#@param fit": {
-    "hash": "f1c37e730a36",
-    "en": "A fitted model (lm, aov, glm, lmer, glmer from a formula).",
-    "ja": "当てはめたモデル (式から作った lm、aov、glm、lmer、glmer)。"
+    "hash": "e8679cd11584",
+    "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\n  the result of {@link emmprep}.",
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme) または {@link emmprep} の結果。"
   },
   "emtrends#@param options": {
     "hash": "f3665517a325",
@@ -655,9 +655,9 @@
     "ja": "線形の傾きの推定周辺平均です。数値変数に関する線形予測子の傾きを、参照グリッドの予測値の差分商で求め、{@link emmeans} と同じく平均します。R の `emtrends(fit, specs, var)` と同じです。傾きを比較するには {@link pairs} または {@link contrast} を使います。R の `emmeans::emtrends()` と同等です。"
   },
   "jointTests#@param fit": {
-    "hash": "0f504c7801d1",
-    "en": "A fitted model (lm, aov, glm, lmer, glmer from a formula) or a grid.",
-    "ja": "当てはめたモデル (式から作った lm、aov、glm、lmer、glmer) またはグリッド。"
+    "hash": "c5f8aa1d1071",
+    "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme),\n  the result of {@link emmprep}, or a grid.",
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme)、{@link emmprep} の結果、またはグリッド。"
   },
   "jointTests#@param options": {
     "hash": "701d494f4386",
@@ -710,14 +710,14 @@
     "ja": "⟦code1⟧"
   },
   "refGrid#@param fit": {
-    "hash": "43c0afc34f41",
-    "en": "An lm, aov, glm, lmer or glmer fit from a formula (the object returned, not a copy).",
-    "ja": "式から当てはめた lm、aov、glm、lmer、glmer (返されたオブジェクトで、コピーではない)。"
+    "hash": "8443c31ddbe2",
+    "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\n  the result of {@link emmprep} (the object returned, not a copy).",
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme) または {@link emmprep} の結果 (返されたオブジェクトで、コピーではない)。"
   },
   "refGrid#@param options": {
-    "hash": "0f978e6ad9db",
-    "en": "`at`, `covReduce`, `covKeep`, `nuisance`, `wtNuis`, `offset`, `lmerDf`, `df`, `type`, `regrid`.",
-    "ja": "`at`、`covReduce`、`covKeep`、`nuisance`、`wtNuis`、`offset`、`lmerDf`、`df`、`type`、`regrid`。"
+    "hash": "6b3f381548e4",
+    "en": "See {@link RefGridOptions}.",
+    "ja": "{@link RefGridOptions} を参照してください。"
   },
   "refGrid#@returns": {
     "hash": "66445fd2c749",

@@ -3200,9 +3200,9 @@
     "ja": "応答変数と説明変数の水準の明示的な指定です。"
   },
   "PolrOptions.maxit#summary": {
-    "hash": "a2971c5e1e9a",
-    "en": "Maximum optimisation iterations. Default `1000`.",
-    "ja": "最適化の最大反復回数です。既定は `1000` です。"
+    "hash": "0454a219c076",
+    "en": "Maximum optimisation iterations. Default `2000`.",
+    "ja": "最適化の最大反復回数です。既定は `2000` です。"
   },
   "PolrOptions.method#summary": {
     "hash": "aab36f9c6edf",
@@ -3215,9 +3215,9 @@
     "ja": "線形予測子に加えるオフセットです。"
   },
   "PolrOptions.reltol#summary": {
-    "hash": "5a17ad04a3b5",
-    "en": "Relative optimisation tolerance. Default `1e-12`.",
-    "ja": "相対最適化許容誤差です。既定は `1e-12` です。"
+    "hash": "4cdbfe050c0a",
+    "en": "Relative optimisation tolerance. Default `1e-15`.",
+    "ja": "相対最適化許容誤差です。既定は `1e-15` です。"
   },
   "PolrOptions.start#summary": {
     "hash": "f964aa8c8009",
@@ -4070,9 +4070,9 @@
     "ja": "係数の推定共分散行列 (または複数の行列) です。"
   },
   "RqSummaryOptions.iid#summary": {
-    "hash": "33273aba3708",
-    "en": "The iid form of the rank test (R's `iid`). Only `true` (the default) is supported in 1.8.0.",
-    "ja": "順位検定の iid 形式です (R の `iid`)。1.8.0 では `true` (既定) のみサポートされます。"
+    "hash": "4b4d397aae30",
+    "en": "The iid form of the rank test (R's `iid`). Only `true` (the default) is supported.",
+    "ja": "順位検定の iid 形式です (R の `iid`)。`true` (既定) のみサポートされます。"
   },
   "RqSummaryOptions.level#summary": {
     "hash": "b45aec5d34bf",

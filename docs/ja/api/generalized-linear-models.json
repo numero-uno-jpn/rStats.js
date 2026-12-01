@@ -365,9 +365,9 @@
     "ja": "残差の自由度です (R の `df.residual`)。"
   },
   "GlmResult.family#summary": {
-    "hash": "93a29071db65",
-    "en": "The family's name and the link's name (`\"mu^0.333\"` for a power link).",
-    "ja": "分布族の名前とリンクの名前です (べき乗リンクの場合は `\"mu^0.333\"`)。"
+    "hash": "aac96f55d8bb",
+    "en": "The family's name.",
+    "ja": "分布族の名前です。"
   },
   "GlmResult.fittedValues#summary": {
     "hash": "b2419492488b",
@@ -385,9 +385,9 @@
     "ja": "線形予測子です。行ごとに 1 つで、オフセットを含みます (R の `linear.predictors`)。"
   },
   "GlmResult.link#summary": {
-    "hash": "02db169cd281",
-    "en": "The link's name, such as `\"logit\"`.",
-    "ja": "リンクの名前です (例: `\"logit\"`)。"
+    "hash": "43a209e132dd",
+    "en": "The link's name, such as `\"logit\"` (`\"mu^0.333\"` for a power link).",
+    "ja": "リンクの名前です (例: `\"logit\"`。べき乗リンクの場合は `\"mu^0.333\"`)。"
   },
   "GlmResult.model#summary": {
     "hash": "396b26c6adc2",

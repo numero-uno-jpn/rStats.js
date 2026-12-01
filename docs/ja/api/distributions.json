@@ -190,9 +190,9 @@
     "ja": "{@link pmvt} と {@link pmvnorm} のオプション。"
   },
   "MvtOptions.abseps#summary": {
-    "hash": "506a5f7728cd",
-    "en": "Absolute error tolerance (3.5 standard errors). Default 1e-6.",
-    "ja": "絶対誤差の許容値 (標準誤差の 3.5 倍)。既定は 1e-6。"
+    "hash": "3cc9d85187d3",
+    "en": "Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm).",
+    "ja": "絶対誤差の許容値 (標準誤差の 3.5 倍)。既定は 1e-6 (qmvt と qmvnorm では 1e-5)。"
   },
   "MvtOptions.corr#summary": {
     "hash": "22a2659845f7",
@@ -1510,9 +1510,9 @@
     "ja": "統計量の値。"
   },
   "pgrubbs#@param type": {
-    "hash": "7a06a3bc9cc0",
-    "en": "Only 10 is supported; 11 and 20 are intentionally deferred.",
-    "ja": "10 のみをサポートします。11 と 20 は意図的に後回しにしています。"
+    "hash": "7f3732460122",
+    "en": "Only 10 is supported (11 and 20 are a RangeError).",
+    "ja": "10 のみをサポートします (11 と 20 は RangeError)。"
   },
   "pgrubbs#summary": {
     "hash": "b255bfec6d04",
@@ -2295,9 +2295,9 @@
     "ja": "確率の値。"
   },
   "qgrubbs#@param type": {
-    "hash": "7a06a3bc9cc0",
-    "en": "Only 10 is supported; 11 and 20 are intentionally deferred.",
-    "ja": "10 のみをサポートします。11 と 20 は意図的に後回しにしています。"
+    "hash": "7f3732460122",
+    "en": "Only 10 is supported (11 and 20 are a RangeError).",
+    "ja": "10 のみをサポートします (11 と 20 は RangeError)。"
   },
   "qgrubbs#summary": {
     "hash": "7a825802ee37",

@@ -190,9 +190,9 @@
     "ja": "{@link nlm} のオプション"
   },
   "NlmOptions.fscale#summary": {
-    "hash": "5ef1c3b99e63",
-    "en": "The typical size of f at the minimum. Default `1`.",
-    "ja": "最小点における f の典型的な大きさです。既定は `1` です。"
+    "hash": "f2f4f61cd05d",
+    "en": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
+    "ja": "最小点における f の典型的な大きさです。既定は 1、または開始点の |f| がそれより小さければその値です (R: 1)。"
   },
   "NlmOptions.gradtol#summary": {
     "hash": "b1ac272fbe7d",
@@ -270,9 +270,9 @@
     "ja": "R の警告"
   },
   "NlminbControl#summary": {
-    "hash": "137ab69b2f53",
-    "en": "The control of {@link nlminb} (R's `control`; the last six are accepted without effect on rStats.js's method).",
-    "ja": "{@link nlminb} の制御です (R の `control`。最後の 6 つは受け付けますが、rStats.js の方法には影響しません)。"
+    "hash": "1bbff0a60e87",
+    "en": "The control of {@link nlminb} (R's `control`; the last seven are accepted without effect on rStats.js's method).",
+    "ja": "{@link nlminb} の制御です (R の `control`。最後の 7 つは受け付けますが、rStats.js の方法には影響しません)。"
   },
   "NlminbControl.absTol#summary": {
     "hash": "243326d437a5",

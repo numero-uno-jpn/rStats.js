@@ -1285,9 +1285,9 @@
     "ja": "両側 p 値を使用します。既定: false。"
   },
   "GrubbsTestOptions.type#summary": {
-    "hash": "14e70d7139b5",
-    "en": "Grubbs test type. Only 10 is supported in 1.9.0. Default 10.",
-    "ja": "Grubbs 検定のタイプです。1.9.0 では 10 のみをサポートします。既定: 10。"
+    "hash": "f65158529df5",
+    "en": "Grubbs test type. Only 10 is supported (11 and 20 are a RangeError). Default 10.",
+    "ja": "Grubbs 検定のタイプです。10 のみをサポートします (11 と 20 は RangeError)。既定: 10。"
   },
   "GrubbsTestResult#summary": {
     "hash": "bb591cbd8d7b",
