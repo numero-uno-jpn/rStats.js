@@ -205,3 +205,15 @@ RUN install2.r --error --skipinstalled coxme bdsmatrix \
     && Rscript -e 'pk <- c("coxme", "bdsmatrix", "survival", "emmeans", "Matrix"); \
                    for (p in pk) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
                    cat(sprintf("%s %s\n", pk, sapply(pk, function(p) as.character(packageVersion(p)))), sep = "")'
+
+# The noncentral hypergeometric distributions (BiasedUrn), which the meta-analysis oracles of 1.27.0 load for
+# metafor's rma.glmm (CM.EL): metafor only suggests it, so install2.r did not install it with metafor. Added for
+# 1.34.0 in a layer of its own at the end, so that the layers above stay the cached ones; the build fails if the
+# snapshot gives another version than that of the fixtures (test/fixtures/meta127.json). tidyr and tidyselect
+# (oracle/pivot.R) come with the packages above; their versions are checked here too.
+RUN install2.r --error --skipinstalled BiasedUrn \
+    && Rscript -e 'want <- c(BiasedUrn = "2.0.12", metafor = "5.2.1", tidyr = "1.3.2", tidyselect = "1.2.1"); \
+                   for (p in names(want)) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
+                   cat(sprintf("%s %s\n", names(got), got), sep = ""); \
+                   if (!identical(unname(got), unname(want))) quit(status = 1)'

@@ -1,0 +1,16 @@
+# 1.32.0 edge cases (2026-12-01, session 52): R's behaviour on the cases where rStats.js's probes failed or were unclear
+library(jsonlite)
+tr <- function(expr) tryCatch(expr, error = function(e) list(error = conditionMessage(e)))
+out <- list()
+set.seed(6); m <- cumsum(rnorm(100, sd = 0.5)); lv <- m + rnorm(100)
+out$lv <- lv
+f0 <- StructTS(lv, type = "level")
+out$level <- list(coef = unname(f0$coef), loglik = f0$loglik)
+for (c in c(1e8, 1e-8, 1e100, 1e-100)) out$scaled[[format(c)]] <- tr({ f <- StructTS(lv * c, type = "level"); list(coef = unname(f$coef) / c^2, loglik = f$loglik) })
+for (s in c(1e8, 1e12)) out$shift[[format(s)]] <- tr({ f <- StructTS(lv + s, type = "level"); list(coef = unname(f$coef), loglik = f$loglik) })
+out$nextn <- tr(c(nextn(1e9 + 7), nextn(2^31 - 1)))
+out$acf2AR <- tr(unname(acf2AR(c(2, 1, 0.5))))
+out$cpgramConst <- tr({ x <- ts(rep(3, 20)); y <- spec.pgram(x, taper = 0.1, detrend = FALSE, demean = TRUE, plot = FALSE); as.list(y$spec[1:3]) })
+out$convolveEmpty <- tr(convolve(numeric(0), 2, type = "open"))
+x <- rnorm(2^20); t0 <- proc.time()[[3]]; f <- fft(x); out$fftBig <- list(n = length(f), re1 = Re(f[2]), time = proc.time()[[3]] - t0)
+cat(toJSON(out, auto_unbox = TRUE, digits = I(17), na = "string"), "\n")

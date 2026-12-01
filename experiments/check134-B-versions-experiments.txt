@@ -1,0 +1,93 @@
+R version 4.6.2 (2026-10-29) aarch64 
+BLAS: /usr/lib/aarch64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: 3.12.0 
+jsonlite 2.0.0
+Rmpfr 1.1.3
+gmp 0.7.5.1
+MASS 7.3.66
+Matrix 1.7.6
+extraDistr (not installed)
+e1071 1.7.17
+DescTools 0.99.60
+pracma 2.4.6
+deSolve (not installed)
+numDeriv 2016.8.1.1
+BSDA (not installed)
+lawstat (not installed)
+car 3.1.5
+afex (not installed)
+lme4 2.0.6
+effectsize (not installed)
+pwr (not installed)
+PMCMRplus 1.9.12
+dunn.test 1.4.2
+multcomp 1.4.32
+mvtnorm 1.4.2
+clinfun 1.1.6
+nortest 1.0.4
+irr 0.85
+psych 2.6.9
+GPArotation 2026.8.2
+polycor (not installed)
+expm 1.0.1
+survival 3.8.12
+exact2x2 1.7.0
+Exact 3.3
+epitools (not installed)
+coin (not installed)
+epiR 3.0.0
+equivalence (not installed)
+pROC 1.19.1
+BlandAltmanLeh 0.3.1
+mcr (not installed)
+TOSTER (not installed)
+survRM2 (not installed)
+cmprsk 2.2.12
+powerSurvEpi 0.1.5
+metafor 5.2.1
+metadat 1.6.0
+quantreg 6.1
+geepack 1.3.13
+glmnet 5.1
+outliers 0.15
+ca 0.72
+Matching 4.10.15
+cobalt 5.0.0
+tableone 0.13.2
+survey 4.5
+WeightIt 2.1.0
+CBPS 0.24
+sandwich 3.1.3
+mediation 4.5.1
+interactions 1.2.0
+jtools 2.3.1
+lmtest 0.9.40
+AER 1.2.17
+betareg 3.2.6
+qcc 2.7
+BradleyTerry2 1.1.4
+qvcalc 1.0.4
+timeROC 0.4.1
+survivalROC 1.0.3.1
+timereg 2.0.7
+pec 2025.6.24
+forecast 9.0.2
+tseries 0.10.63
+urca 1.3.4
+meta 8.5.0
+netmeta 3.7.0
+emmeans 2.0.4
+estimability 2.0.0
+pbkrtest 0.5.5
+lmerTest 3.2.1
+ordinal 2026.7.26
+ucminf 1.2.3
+coxme 2.2.22
+bdsmatrix 1.3.7
+BiasedUrn 2.0.12
+tidyr 1.3.2
+tidyselect 1.2.1
+nnet 7.3.21
+SparseM 1.84.2
+MatrixModels 0.5.4
+Formula 1.2.6

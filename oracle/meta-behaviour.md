@@ -3,7 +3,9 @@
 Issue: #529  
 Base: `ff9517c8cf35d0e509582bb9db5338f217e77531`  
 Reference: R 4.6.2, metafor 5.2.1, metadat 1.6.0  
-Stage: 1 only (behaviour specification and R fixture generators)
+Stage: 1 only (behaviour specification and R fixture generators)  
+Oracle: `oracle/metafor.R` (test/fixtures/metaEscalc.json, metaRma.json, metaIntervals.json, metaEgger.json; until 1.20.0
+it was `oracle/meta.R`, which now writes meta's fixture)
 
 ## Evidence and clean-room boundary
 

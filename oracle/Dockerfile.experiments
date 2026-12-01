@@ -153,3 +153,50 @@ RUN apt-get update && apt-get install -y --no-install-recommends libglpk40 \
                    got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
                    cat(sprintf("%s %s\n", names(got), got), sep = ""); \
                    if (!identical(unname(got), unname(want))) quit(status = 1)'
+
+# The packages scripts/r-experiment-check.mjs allows beyond those above (1.21.0 to 1.33.0), at the versions of the
+# fixtures (rstats-oracle:4.6.2), added for 1.34.0 in layers of their own. Estimated marginal means (1.23.0): emmeans
+# with estimability, pbkrtest and lmerTest; multcomp and mvtnorm (the multivariate t adjustment).
+RUN install2.r --error --skipinstalled emmeans estimability pbkrtest lmerTest multcomp \
+    && Rscript -e 'want <- c(emmeans = "2.0.4", estimability = "2.0.0", pbkrtest = "0.5.5", lmerTest = "3.2.1", \
+                            multcomp = "1.4.32", mvtnorm = "1.4.2", lme4 = "2.0.6"); \
+                   for (p in names(want)) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
+                   cat(sprintf("%s %s\n", names(got), got), sep = ""); \
+                   if (!identical(unname(got), unname(want))) quit(status = 1)'
+
+# Ordinal models (1.25.0): ordinal with ucminf and numDeriv
+RUN install2.r --error --skipinstalled ordinal ucminf numDeriv \
+    && Rscript -e 'want <- c(ordinal = "2026.7.26", ucminf = "1.2.3", numDeriv = "2016.8.1.1"); \
+                   for (p in names(want)) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
+                   cat(sprintf("%s %s\n", names(got), got), sep = ""); \
+                   if (!identical(unname(got), unname(want))) quit(status = 1)'
+
+# Survival continued (1.26.0): coxme with bdsmatrix
+RUN install2.r --error --skipinstalled coxme bdsmatrix \
+    && Rscript -e 'want <- c(coxme = "2.2.22", bdsmatrix = "1.3.7", survival = "3.8.12"); \
+                   for (p in names(want)) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
+                   cat(sprintf("%s %s\n", names(got), got), sep = ""); \
+                   if (!identical(unname(got), unname(want))) quit(status = 1)'
+
+# Meta-analysis continued (1.27.0): BiasedUrn (metafor's rma.glmm, CM.EL)
+RUN install2.r --error --skipinstalled BiasedUrn \
+    && Rscript -e 'want <- c(BiasedUrn = "2.0.12"); \
+                   for (p in names(want)) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
+                   cat(sprintf("%s %s\n", names(got), got), sep = ""); \
+                   if (!identical(unname(got), unname(want))) quit(status = 1)'
+
+# Tests, agreement and diagnostic accuracy (1.28.0 and the reports to package authors): irr, DescTools (which loads
+# fs, linking to libuv), pROC, BlandAltmanLeh, Exact, dunn.test, nortest, psych and expm
+RUN apt-get update && apt-get install -y --no-install-recommends libuv1t64 \
+    && rm -rf /var/lib/apt/lists/* \
+    && install2.r --error --skipinstalled irr DescTools pROC BlandAltmanLeh Exact dunn.test nortest psych expm \
+    && Rscript -e 'want <- c(irr = "0.85", DescTools = "0.99.60", pROC = "1.19.1", BlandAltmanLeh = "0.3.1", \
+                            Exact = "3.3", dunn.test = "1.4.2", nortest = "1.0.4", psych = "2.6.9", expm = "1.0.1"); \
+                   for (p in names(want)) suppressPackageStartupMessages(library(p, character.only = TRUE)); \
+                   got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
+                   cat(sprintf("%s %s\n", names(got), got), sep = ""); \
+                   if (!identical(unname(got), unname(want))) quit(status = 1)'
