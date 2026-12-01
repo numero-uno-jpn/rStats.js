@@ -850,5 +850,8 @@
   "seContrast": "観測の対比の標準誤差。",
   "replications": "因子の項の繰り返し数。",
   "alias": "線形モデルの係数の別名関係 (完全・部分)。",
-  "dummyCoef": "すべての水準に展開した係数。"
+  "dummyCoef": "すべての水準に展開した係数。",
+  "free1way": "セミパラメトリックな一元配置 (潜在尺度のずれの検定と推定)。",
+  "free1waySummary": "free1way の係数の表と 4 つの検定。",
+  "free1wayConfint": "free1way の係数の信頼区間 (検定の反転、PI・OVL)。"
 }

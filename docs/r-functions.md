@@ -527,6 +527,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `metafor::confint.rma.mv()` | `confintRmaMv` | Profile-likelihood confidence intervals of the variance and correlation components of an `rmaMv` fit: the values where the profiled log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the parameter space. |
 | `metafor::confint.rma()` | `confintRma` | Computes heterogeneity confidence intervals. |
 | `confint()` | `confint` | Confidence intervals for the coefficients of a linear model, for an `lm` fit. |
+| `confint()` | `free1wayConfint` | Confidence intervals for the coefficients of a `free1way` fit by inverting a test, on the shift scale or mapped to PI/AUC or OVL. |
 | `confint()` | `glmConfint` | Profile likelihood confidence intervals for the coefficients of a generalized linear model, for a `glm` fit. |
 | `cooks.distance()` | `glmCooksDistance` | Cook's distances, for the rows of non-zero prior weight, for a `glm` fit. |
 | `cooks.distance()` | `lmCooksDistance` | Cook's distances of a linear model, one per row of non-zero weight. |
@@ -573,6 +574,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `PMCMRplus::frdAllPairsConoverTest()` | `frdAllPairsConoverTest` | Conover's all-pairs comparison of rank sums after a Friedman test. |
 | `PMCMRplus::frdAllPairsNemenyiTest()` | `frdAllPairsNemenyiTest` | Nemenyi's all-pairs comparison of mean ranks after a Friedman test. |
 | `PMCMRplus::frdManyOneNemenyiTest()` | `frdManyOneNemenyiTest` | Nemenyi's many-to-one comparison of mean ranks against the control after a Friedman test. |
+| `free1way()` | `free1way` | The semiparametric one-way layout: are the groups' distributions shifted on the latent scale of the link? A fit of F_k(y) = G(theta(y) - delta_k) by empirical likelihood, with Wald, likelihood ratio, Rao score and permutation tests and intervals. |
 | `friedman.test()` | `friedmanTest` | Friedman rank sum test for an unreplicated complete block design. |
 | `PMCMRplus::gamesHowellTest()` | `gamesHowellTest` | Games-Howell all-pairs test of means with Welch's standard errors and degrees of freedom. |
 | `multcomp::glht()` | `glhtDunnett` | Dunnett's many-to-one comparisons of a one-way ANOVA with simultaneous p-values. |
@@ -708,6 +710,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `MASS::stepAIC()` | `stepAIC` | Stepwise selection by AIC. |
 | `DescTools::StuartMaxwellTest()` | `stuartMaxwellTest` | Stuart-Maxwell test of marginal homogeneity of a square table. |
 | `summary()` | `aovSummary` | The table of an analysis of variance fitted by `aov`. |
+| `summary()` | `free1waySummary` | The coefficient table of a `free1way` fit and, with `test`, one of the four tests of delta = mu. |
 | `summary()` | `glmSummary` | Summary of a generalized linear model: the dispersion, the coefficient table and the covariance of the estimates, for a `glm` fit. |
 | `survival::survdiff()` | `survdiff` | Test of the difference between survival curves: the G-rho family of Harrington and Fleming, the log-rank test for `rho = 0`. |
 | `survival::survfit.coxph()` | `survfitCoxph` | Predicted survival curves of a Cox model for covariate profiles. |

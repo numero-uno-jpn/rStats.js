@@ -527,6 +527,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `metafor::confint.rma.mv()` | `confintRmaMv` | 多層・多変量のメタ分析の分散・相関の成分のプロファイル尤度の信頼区間 |
 | `metafor::confint.rma()` | `confintRma` | 異質性の信頼区間 |
 | `confint()` | `confint` | `lm` で当てはめた線形モデルの係数の信頼区間 |
+| `confint()` | `free1wayConfint` | free1way の係数の信頼区間 (検定の反転、PI・OVL)。 |
 | `confint()` | `glmConfint` | `glm` で当てはめた一般化線形モデルの係数のプロファイル尤度信頼区間 |
 | `cooks.distance()` | `glmCooksDistance` | `glm` の当てはめの Cook の距離 (事前重みが 0 でない行について) |
 | `cooks.distance()` | `lmCooksDistance` | 線形モデルの Cook の距離 |
@@ -573,6 +574,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `PMCMRplus::frdAllPairsConoverTest()` | `frdAllPairsConoverTest` | Friedman 検定の後の、順位和の Conover の全対比較 |
 | `PMCMRplus::frdAllPairsNemenyiTest()` | `frdAllPairsNemenyiTest` | Friedman 検定の後の、平均順位の Nemenyi の全対比較 |
 | `PMCMRplus::frdManyOneNemenyiTest()` | `frdManyOneNemenyiTest` | Friedman 検定の後の、平均順位の対照との Nemenyi の多対一比較 |
+| `free1way()` | `free1way` | セミパラメトリックな一元配置 (潜在尺度のずれの検定と推定)。 |
 | `friedman.test()` | `friedmanTest` | 反復のない完全ブロック計画に対する Friedman の順位和検定 |
 | `PMCMRplus::gamesHowellTest()` | `gamesHowellTest` | Welch の標準誤差と自由度による、平均の Games-Howell の全対比較検定 |
 | `multcomp::glht()` | `glhtDunnett` | 一元配置分散分析での Dunnett の多対一比較 (同時 p 値つき) |
@@ -708,6 +710,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `MASS::stepAIC()` | `stepAIC` | AIC による段階的選択 (MASS) |
 | `DescTools::StuartMaxwellTest()` | `stuartMaxwellTest` | 正方の表の周辺の一様性についての Stuart-Maxwell 検定 |
 | `summary()` | `aovSummary` | `aov` で当てはめた分散分析の表 |
+| `summary()` | `free1waySummary` | free1way の係数の表と 4 つの検定。 |
 | `summary()` | `glmSummary` | `glm` で当てはめた一般化線形モデルの要約: 分散パラメータ、係数の表、推定値の共分散 |
 | `survival::survdiff()` | `survdiff` | 生存曲線の差の検定: Harrington と Fleming の G-rho 族 (`rho = 0` でログランク検定) |
 | `survival::survfit.coxph()` | `survfitCoxph` | Cox モデルの共変量の値ごとの予測生存曲線 (調整生存曲線) |
