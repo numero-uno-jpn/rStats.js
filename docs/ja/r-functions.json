@@ -782,5 +782,9 @@
   "isoreg": "隣接違反プール法による単調 (増加) 最小二乗回帰。",
   "smoothSpline": "3 次の平滑化スプライン。",
   "predictSmoothSpline": "平滑化スプラインの新しい x での値 (または導関数)。",
-  "nknotsSmspl": "smooth.spline が n 個の異なる x に使う内側の節点の数。"
+  "nknotsSmspl": "smooth.spline が n 個の異なる x に使う内側の節点の数。",
+  "loess": "局所多項式回帰 (LOESS)。",
+  "predictLoess": "loess の当てはめの新しい点での予測。",
+  "anovaLoess": "同じデータの入れ子の loess の当てはめを比べる。",
+  "loessSmooth": "x の範囲の等間隔の点での loess の曲線 (R の scatter.smooth の曲線)。"
 }

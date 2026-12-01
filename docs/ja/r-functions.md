@@ -175,10 +175,14 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
+| `anova.loess()` | `anovaLoess` | 同じデータの入れ子の loess の当てはめを比べる。 |
 | `isoreg()` | `isoreg` | 隣接違反プール法による単調 (増加) 最小二乗回帰。 |
 | `ksmooth()` | `ksmooth` | 格子の点での Nadaraya-Watson のカーネル回帰。 |
+| `loess.smooth()` | `loessSmooth` | x の範囲の等間隔の点での loess の曲線 (R の scatter.smooth の曲線)。 |
+| `loess()` | `loess` | 局所多項式回帰 (LOESS)。 |
 | `lowess()` | `lowess` | 局所重みつき回帰による平滑化 |
 | `.nknots.smspl()` | `nknotsSmspl` | smooth.spline が n 個の異なる x に使う内側の節点の数。 |
+| `predict.loess()` | `predictLoess` | loess の当てはめの新しい点での予測。 |
 | `predict.smooth.spline()` | `predictSmoothSpline` | 平滑化スプラインの新しい x での値 (または導関数)。 |
 | `runmed()` | `runmed` | 奇数の幅 k の移動中央値と Tukey の端の規則。 |
 | `smooth.spline()` | `smoothSpline` | 3 次の平滑化スプライン。 |

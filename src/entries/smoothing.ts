@@ -7,6 +7,10 @@ export {
   smoothSpline, predictSmoothSpline, nknotsSmspl,
   type SmoothSplineOptions, type SmoothSplineResult, type SmoothSplineControl, type PredictSmoothSplineOptions,
 } from "../smoothing/smoothSpline.js";
+export {
+  loess, predictLoess, anovaLoess, loessSmooth,
+  type LoessOptions, type LoessResult, type PredictLoessOptions, type AnovaLoessResult, type LoessSmoothOptions,
+} from "../smoothing/loess.js";
 // re-exported from their areas, so that the smoothers are in one place
 export { lowess } from "../descriptive/lowess.js";
-export { supsmu } from "../timeseries/stl.js";
+export { supsmu, type SupsmuOptions } from "../timeseries/stl.js";
