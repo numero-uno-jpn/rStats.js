@@ -134,7 +134,7 @@ export interface LineResult {
  *
  * @example
  * ```ts
- * line([1, 2, 3, 4, 5, 6, 7, 8, 9], [2, 5, 3, 8, 7, 12, 9, 15, 14]).coefficients; // [0.66667, 1.6667]
+ * line([1, 2, 3, 4, 5, 6, 7, 8, 9], [2, 5, 3, 8, 7, 12, 9, 15, 14]).coefficients; // [0.16667, 1.8333]
  * ```
  *
  * @throws RangeError for fewer than 2 pairs, lengths that differ, or iter not a positive integer.
