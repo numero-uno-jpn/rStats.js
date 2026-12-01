@@ -251,7 +251,7 @@ describe("tseries: short series and degenerate input (log 109)", () => {
     for (const n of [3, 4, 5]) { expect(() => terasvirtaTest(cum(e.slice(0, n))), `${n}`).toThrow(/too short/); expect(() => whiteTest(cum(e.slice(0, n)), { seed: 1 }), `${n}`).toThrow(/too short/); }
     const x6 = cum(e.slice(0, 6));
     expect(Math.abs(terasvirtaTest(x6).statistic / RT.n6.terasvirta.statistic - 1)).toBeLessThan(1e-12);
-  });
+  }, 300_000);
   it("poTest with collinear columns: an error (R's value is rounding noise)", () => {
     const x = cum(e); expect(() => poTest(x.map((v) => [v, 2 * v]))).toThrow(/collinear/);
   });

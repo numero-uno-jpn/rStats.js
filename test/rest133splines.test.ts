@@ -1,10 +1,10 @@
 // 1.33.0: the splines package against R (experiments/rest133-splines.json, -splines2.json, -splines3.json,
 // rest133-shove.json, rest133-log.md 3; Decisions 6-12).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { backSpline, bs, interpSpline, ns, periodicSpline, polySpline, predictBasis, predictSpline, splineDesign, splineKnots, splineOrder, type PolySpline, type BSpline } from "../src/models/splines.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const load = (f: string): any => JSON.parse(readFileSync(new URL(`../experiments/${f}.json`, import.meta.url), "utf8"));
+const load = (f: string): any => experimentR(f);
 const S = load("rest133-splines"), S3 = load("rest133-splines3"), SH = load("rest133-shove"), BE = load("rest133-backends");
 const num = (v: unknown): number => (v === "NA" || v === "NaN" ? NaN : v === "Inf" ? Infinity : v === "-Inf" ? -Infinity : (v as number));
 const close = (a: number[], b0: unknown, tol = 1e-12, what = ""): void => {

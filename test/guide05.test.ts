@@ -24,11 +24,13 @@ describe("analysis guide 5: meta-analysis", () => {
     close(e.yi, r.re.yi, 1e-12);
     close(e.vi, r.re.vi, 1e-14);
     const beta = f.beta.rows[0]![0]!;
-    close([beta, f.se as number, f["ci.lb"] as number, f["ci.ub"] as number], [r.re.beta, r.re.se, ...r.re.ci], 1e-6);
-    close([f.tau2, f.I2, f.QE, f.QEp], [r.re.tau2, r.re.I2, r.re.QE, r.re.QEp], 1e-5);
+    // (the REML fits agree to 1e-15 with R's (9e-14 at most): 1e-10 leaves room for the last digits of Math.log and
+    // Math.exp, which differ between Node versions; 1e-6 and 1e-5 before)
+    close([beta, f.se as number, f["ci.lb"] as number, f["ci.ub"] as number], [r.re.beta, r.re.se, ...r.re.ci], 1e-10);
+    close([f.tau2, f.I2, f.QE, f.QEp], [r.re.tau2, r.re.I2, r.re.QE, r.re.QEp], 1e-10);
     const p = predictRma(f);
     const ex = (x: number | number[]): number => Math.exp(Array.isArray(x) ? x[0]! : x);
-    close([ex(p.pred), ex(p["ci.lb"]), ex(p["ci.ub"]), ex(p["pi.lb"]), ex(p["pi.ub"])], [r.re.pred.pred, r.re.pred["ci.lb"], r.re.pred["ci.ub"], r.re.pred["pi.lb"], r.re.pred["pi.ub"]], 1e-5);
+    close([ex(p.pred), ex(p["ci.lb"]), ex(p["ci.ub"]), ex(p["pi.lb"]), ex(p["pi.ub"])], [r.re.pred.pred, r.re.pred["ci.lb"], r.re.pred["ci.ub"], r.re.pred["pi.lb"], r.re.pred["pi.ub"]], 1e-10);
   });
   it("2. Mantel-Haenszel and Peto", () => {
     const mh = rmaMh({ measure: "RR", ...t }), mo = rmaMh({ measure: "OR", ...t }), pe = rmaPeto(t);
@@ -40,6 +42,8 @@ describe("analysis guide 5: meta-analysis", () => {
   });
   it("3. the binomial-normal model", () => {
     const g = rmaGlmm({ measure: "OR", ...t });
+    // R's rma.glmm stops its optimiser about 2e-5 from the optimum (1.8e-5 observed), and the conditional likelihood
+    // (CM.EL) about 8e-6
     close([g.beta[0]!, g["ci.lb"][0]!, g["ci.ub"][0]!].map(Math.exp), r.glmm.or, 1e-4);
     close([g.tau2, g["QE.LRT"]], [r.glmm.tau2, r.glmm.lrt], 1e-4);
     const c = rmaGlmm({ measure: "OR", ...t, model: "CM.EL" });
@@ -49,22 +53,26 @@ describe("analysis guide 5: meta-analysis", () => {
   it("4. moderators and estimated marginal means", () => {
     const data = { ablat: b.ablat, alloc: b.alloc };
     const fm = rma(e, { mods: "~ ablat", data });
-    close([...fm.beta.rows.map((x) => x[0]!), ...(fm.se as number[])], [...r.mods.beta, ...r.mods.se], 1e-5);
-    close([fm.R2!, fm.tau2, fm.QM, fm.QMp], [r.mods.R2, r.mods.tau2, r.mods.QM, r.mods.QMp], 1e-4);
+    // (agree to 6e-15 with R's: 1e-5 and 1e-4 before; 1e-10 as above)
+    close([...fm.beta.rows.map((x) => x[0]!), ...(fm.se as number[])], [...r.mods.beta, ...r.mods.se], 1e-10);
+    close([fm.R2!, fm.tau2, fm.QM, fm.QMp], [r.mods.R2, r.mods.tau2, r.mods.QM, r.mods.QMp], 1e-10);
     const fa = rma(e, { mods: "~ alloc", data });
     const s = emmSummary(emmeans(emmprep(fa), "alloc"), { type: "response" });
     expect(s.data.alloc).toEqual(r.mods.emm.alloc);
-    close(s.data.response as number[], r.mods.emm.response, 1e-5);
-    close(s.data["asymp.LCL"] as number[], r.mods.emm["asymp.LCL"], 1e-5);
+    close(s.data.response as number[], r.mods.emm.response, 1e-10);
+    close(s.data["asymp.LCL"] as number[], r.mods.emm["asymp.LCL"], 1e-10);
   });
   it("5. a three-level model", () => {
     const k = r.konst;
     const m3 = rmaMv(k.yi, k.vi, { random: "~ 1 | district/school", data: { district: k.district, school: k.school } });
+    // rma.mv's REML (nlminb) stops about 3e-8 from the optimum, and R's profile limits of the variance components, found
+    // by a root search, are about 5e-4 off
     close([m3.beta[0]!, m3.se[0]!, ...m3.sigma2], [r.ml.beta, r.ml.se, ...r.ml.sigma2], 1e-6);
     close([m3["fit.stats"].REML.ll], [r.ml.ll], 1e-12);
     const ci = confintRmaMv(m3).random;
     close([ci[0]!["ci.lb"], ci[0]!["ci.ub"], ci[1]!["ci.lb"], ci[1]!["ci.ub"]], [r.ml.ci1[1], r.ml.ci1[2], r.ml.ci2[1], r.ml.ci2[2]], 1e-3);
     const rb = robustRma(m3, k.district);
+    // (the robust standard error and p value follow the fit: 9e-10 observed, but the fit itself agrees only to 3e-8)
     close([rb.se[0]!, rb.pval[0]!], [r.ml.robSe, r.ml.robP], 1e-6);
   });
   it("6. a multivariate model", () => {
@@ -72,13 +80,16 @@ describe("analysis guide 5: meta-analysis", () => {
     const V = vcalc(B.vi, { cluster: B.trial, obs: B.outcome, rho: 0.4 }).V;
     close(V.flat(), B.V.flat(), 1e-14);
     const mv = rmaMv(B.yi, V, { mods: "~ outcome - 1", random: "~ outcome | trial", struct: "UN", data: { outcome: B.outcome, trial: B.trial } });
+    // rma.mv with an unstructured matrix: where nlminb stops, 5e-7 in the coefficients and 1e-6 in the variances and
+    // the correlation (1e-4 before)
     close([...mv.beta, ...mv.se], [...B.beta, ...B.se], 1e-5);
-    close([...mv.tau2, ...mv.rho], [...B.tau2, B.rho], 1e-4);
+    close([...mv.tau2, ...mv.rho], [...B.tau2, B.rho], 1e-5);
   });
   it("7. publication bias", () => {
     const k = ranktest(f);
     close([k.tau, k.pval], [r.bias.rank.tau, r.bias.rank.pval], 1e-12);
     const g = regtest(f);
-    close([g.zval, g.pval], [r.bias.reg.zval, r.bias.reg.pval], 1e-5);
+    // (4e-15 observed; 1e-5 before)
+    close([g.zval, g.pval], [r.bias.reg.zval, r.bias.reg.pval], 1e-10);
   });
 });

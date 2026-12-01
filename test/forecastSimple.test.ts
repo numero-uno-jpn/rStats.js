@@ -255,7 +255,8 @@ describe("stlm and forecast() (forecast)", () => {
     expect(forecast(ukgas, { frequency: 4 }).mean.length).toBe(8);
     const z = arr(X.ts_z24.y); const f = forecast(z, { frequency: 24 });
     expect(f.method).toBe(X.ts_z24.fc.method); expect(f.mean.length).toBe(48);
-    expect(rel(f.mean, arr(X.ts_z24.fc.mean))).toBeLessThan(1e-3);
+    // (R's ets inside stlf stops its optimiser early: 2.8e-5 observed in the mean; 1e-3 before)
+    expect(rel(f.mean, arr(X.ts_z24.fc.mean))).toBeLessThan(3e-4);
   });
   it("forecast() on HoltWinters, ar and stats' arima fits", () => {
     const hwf = forecast(holtWinters(arr(X.hw.x), { frequency: 12 }), { h: 6 });

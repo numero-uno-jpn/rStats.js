@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { rwilcox, runif, setSeed } from "../src/index.js";
 import { unifIndex } from "../src/random/rng.js";
+import { expectWithin } from "./helpers/timing.js";
 
 /** The array version (before the revision) */
 function arrayRankSum(m: number, n: number): number {
@@ -46,10 +47,11 @@ describe("review 12 (revision)", () => {
 
   it("allocates nothing of the size of m + n", () => {
     // an Int32Array of 2e9 (8 GB) before
-    setSeed(1);
-    const t = performance.now();
-    const v = rwilcox(5, 2e9, 10);
-    expect(performance.now() - t).toBeLessThan(100);
+    // (well under 1 ms; filling the array took seconds; the limit is a guard between the two, test/helpers/timing.ts)
+    const v = expectWithin(500, () => {
+      setSeed(1);
+      return rwilcox(5, 2e9, 10);
+    }, "rwilcox(5, 2e9, 10)");
     expect(v.every((w) => Number.isInteger(w) && w >= 0 && w <= 2e10)).toBe(true);
     expect(() => rwilcox(1, 2147483648, 5)).toThrow("m + n must be at most 2147483647");
   });
@@ -58,11 +60,11 @@ describe("review 12 (revision)", () => {
     setSeed(11);
     const next = runif(1)[0];
     setSeed(11);
-    const t = performance.now();
-    // 3.4 s per value before
-    expect(() => rwilcox(2, 10, 2 ** 24 + 5)).toThrow("n must be at most 2^24 (16777216)");
-    expect(() => rwilcox(1, 1e9, 2 ** 24 + 1)).toThrow("n must be at most 2^24 (16777216)");
-    expect(performance.now() - t).toBeLessThan(100);
+    // 3.4 s per value before; well under 1 ms now (the limit is a guard between the two, test/helpers/timing.ts)
+    expectWithin(500, () => {
+      expect(() => rwilcox(2, 10, 2 ** 24 + 5)).toThrow("n must be at most 2^24 (16777216)");
+      expect(() => rwilcox(1, 1e9, 2 ** 24 + 1)).toThrow("n must be at most 2^24 (16777216)");
+    }, "rwilcox n > 2^24");
     expect(runif(1)[0]).toBe(next);
   });
 });

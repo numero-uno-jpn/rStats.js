@@ -2,12 +2,13 @@
 // input for the Fourier transform, convolution, kernels, spectra, the ARMA tools, the Kalman functions and structTS.
 // Against R where R is right (experiments/ts132-edge.json), and the invariances where R breaks.
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
 import * as T from "../src/entries/timeseries.js";
 import { setSeed } from "../src/random/rng.js";
 import { rnorm } from "../src/random/continuous.js";
+import { expectWithin } from "./helpers/timing.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const R = JSON.parse(readFileSync(new URL("../experiments/ts132-edge.json", import.meta.url), "utf8"));
+const R = experimentR("ts132-edge");
 /** the largest |a - b| relative to the largest |b| (loops: no spread of long arrays) */
 const relMax = (a: readonly number[], b: readonly number[]): number => {
   let s = 0, d = 0;
@@ -31,9 +32,9 @@ describe("fft, nextn, convolve", () => {
     for (const n of [2 ** 20, 100003]) {
       setSeed(2);
       const z = rnorm(n);
-      const t0 = Date.now();
-      const b = T.fft(T.fft(z), { inverse: true });
-      expect(Date.now() - t0, `${n}`).toBeLessThan(20000);
+      // (about 1 to 4 s for 2^20 depending on the load, against hours for a quadratic transform: the limit is a guard,
+      // test/helpers/timing.ts)
+      const b = expectWithin(60000, () => T.fft(T.fft(z), { inverse: true }), `fft ${n}`);
       expect(relMax(b.re.map((v) => v / n), z), `${n}`).toBeLessThan(1e-14);
     }
   });
@@ -130,9 +131,8 @@ describe("structTS on scaled and shifted series (1.32.0: the fit on the normalis
     expect(() => T.structTS(new Array<number>(30).fill(5), { type: "level" })).toThrow(/constant/);
     setSeed(8);
     const z = rnorm(2000).map((v, i) => v + 0.01 * i);
-    const t0 = Date.now();
-    T.structTS(z, { type: "trend" });
-    expect(Date.now() - t0).toBeLessThan(10000);
+    // (about 0.2 s; the limit is a guard against an optimiser that does not stop, test/helpers/timing.ts)
+    expectWithin(10000, () => T.structTS(z, { type: "trend" }), "structTS");
   });
   it("kalmanLike on a scaled series: s2 scales by c^2", () => {
     const a = T.kalmanLike(y, T.makeArima([0.5], [0.3], [])), b = T.kalmanLike(y.map((v) => v * 1e100), T.makeArima([0.5], [0.3], []));

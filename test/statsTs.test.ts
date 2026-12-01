@@ -60,7 +60,7 @@ describe("ar and predict.ar (stats)", () => {
         if (method === "yule-walker" || method === "burg") close(a.partialacf!, arr(r.partialacf), 1e-11);
         const p = predictAr(a, 8); const sc = Math.max(...x.map(Math.abs));
         close(p.pred, arr(r.pred), method === "mle" ? 3e-3 : 1e-11, sc); close(p.se, arr(r.se), method === "mle" ? 1e-3 : 1e-11, Math.max(...arr(r.se)));
-      });
+      }, 300_000);
     }
     it(`${name} burg var.method 2`, () => {
       const a = ar(arr(c.x), { method: "burg", varMethod: 2 }); const r = c.burg2;

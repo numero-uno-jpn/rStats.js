@@ -24,7 +24,7 @@ describe("medpolish", () => {
     close(colMajor(m.residuals), e.residuals, 1e-12, what);
     expect(m.warnings, what).toEqual([e.warnings].flat());
   };
-  it("R's fixtures", () => {
+  it("medpolish: R's fixtures", () => {
     check(medpolish(deaths), R.deaths, "deaths");
     check(medpolish(deaths, { eps: 0.5 }), R.deaths_eps_big, "eps big");
     check(medpolish(deaths, { eps: 0 }), R.deaths_eps_zero, "eps 0");
@@ -60,7 +60,7 @@ describe("medpolish", () => {
 describe("line", () => {
   const cars = { speed: [4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25],
     dist: [2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34, 34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56, 76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85] };
-  it("R's fixtures", () => {
+  it("line: R's fixtures", () => {
     const c = line(cars.speed, cars.dist);
     close(c.coefficients, R.line_cars.coef);
     close(c.fitted, R.line_cars.fitted);

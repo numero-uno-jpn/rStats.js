@@ -56,7 +56,7 @@ describe("ppoints", () => {
       expect(maxRel(ppoints(v.n, { a: 1 }), arr(v.a1))).toBeLessThan(1e-15);
     });
   }
-  it("edge cases as R", () => {
+  it("ppoints: edge cases as R", () => {
     expect(maxRel(ppoints([9, 8, 7]), arr(edge.pp_vec!.value))).toBeLessThan(1e-15);
     expect(ppoints(0)).toEqual([]);
     expect(maxRel(ppoints(2.7), arr(edge.pp_frac!.value))).toBeLessThan(1e-15);
@@ -78,7 +78,7 @@ describe("qqnorm and qqline", () => {
       }
     });
   }
-  it("edge cases as R", () => {
+  it("qqnorm and qqline: edge cases as R", () => {
     expect(() => qqnorm([])).toThrow("y is empty or has only NAs");
     expect(() => qqnorm([NaN, NaN])).toThrow("y is empty or has only NAs");
     expect(qqnorm([5]).x).toEqual([0]);
@@ -115,7 +115,7 @@ describe("boxplotStats", () => {
     expect(arr(g.n)).toEqual([12, 12, 12, 12, 12, 12]);
     expect(arr(g.out)).toEqual([7, 12]);
   });
-  it("edge cases as R", () => {
+  it("boxplotStats: edge cases as R", () => {
     for (const k of ["b_empty", "b_allna"]) {
       const b = boxplotStats(k === "b_empty" ? [] : [NaN, NaN]);
       expect(b.stats.every(Number.isNaN)).toBe(true);
@@ -209,7 +209,7 @@ describe("bwNrd0 and bwNrd", () => {
       expect(maxRel([bwNrd(y)], [num(v.nrd)])).toBeLessThan(1e-15);
     });
   }
-  it("edge cases as R", () => {
+  it("bwNrd0 and bwNrd: edge cases as R", () => {
     expect(bwNrd0([1, 1])).toBeCloseTo(num(edge.bw_nrd0_two!.value), 15);
     expect(bwNrd0([0, 0, 0])).toBeCloseTo(num(edge.bw_nrd0_zero!.value), 15);
     expect(maxRel([bwNrd0([1, 2, 2, 2, 2, 2, 9])], [num(edge.bw_nrd0_iqr0!.value)])).toBeLessThan(1e-15);
@@ -251,7 +251,7 @@ describe("density", () => {
     expect(peakRel(r.y, arr(e.value.y))).toBeLessThan(tol);
     expect(r.warnings).toEqual(warningsOf(k));
   };
-  it("edge cases as R", () => {
+  it("density: edge cases as R", () => {
     same("d_one_bw", density([4], { bw: 0.5 }));
     same("d_nan_narm", density([1, NaN, 3, 4], { naRm: true }));
     same("d_inf", density([1, Infinity, 3, 4]));
@@ -333,7 +333,7 @@ describe("lm influence measures", () => {
     for (const k of which) expect(maxRel(got[k]!, arr(c[k]), 1e-300), k).toBeLessThan(tol);
   };
   for (const [k, c] of Object.entries(fx.influence as Record<string, any>)) it(k, () => check(c));
-  it("edge cases as R", () => {
+  it("lm influence measures: edge cases as R", () => {
     const v = (k: string) => ({ ...edge[k]!.value, X: (edge[k] as any).X, y: (edge[k] as any).y, w: (edge[k] as any).w });
     // leverage 1 and a single residual degree of freedom: the deleted fits are R's round-off (rstudent NaN or 0)
     check(v("i_lev1"), 1e-12, ["hat", "rstandard", "rstandardPred", "cooks"]);

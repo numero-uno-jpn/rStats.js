@@ -6,6 +6,7 @@ import * as S from "../src/entries/smoothing.js";
 import { medpolish } from "../src/entries/descriptive.js";
 import { line } from "../src/entries/regression.js";
 import { free1way } from "../src/entries/tests.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const relMax = (a: readonly number[], b: readonly number[]): number => {
   let s = 0, d = 0;
@@ -49,12 +50,9 @@ describe("splines in other units of x", () => {
   });
   it("large n: bs of 1e5 values and interpSpline through 1e5 points within a second", () => {
     const xx = Array.from({ length: 100000 }, (_, i) => i / 1000);
-    let t0 = Date.now();
-    S.bs(xx, { df: 10 });
-    expect(Date.now() - t0).toBeLessThan(5000);
-    t0 = Date.now();
-    S.interpSpline(xx, xx.map(Math.sin));
-    expect(Date.now() - t0).toBeLessThan(5000);
+    // (0.1 to 0.3 s each; the limits are guards against quadratic work, test/helpers/timing.ts)
+    expectWithin(5000, () => S.bs(xx, { df: 10 }), "bs");
+    expectWithin(5000, () => S.interpSpline(xx, xx.map(Math.sin)), "interpSpline");
   });
 });
 
@@ -84,12 +82,9 @@ describe("medpolish, line and free1way at the ends", () => {
   });
   it("large sizes: medpolish of 300 x 300, free1way of 2000 observations", () => {
     const mm = Array.from({ length: 300 }, (_, i) => Array.from({ length: 300 }, (_, j) => (i * 7 + j * 13) % 17));
-    let t0 = Date.now();
-    medpolish(mm);
-    expect(Date.now() - t0).toBeLessThan(5000);
+    // (about 0.1 s and 4 s; the limits are guards, test/helpers/timing.ts)
+    expectWithin(5000, () => medpolish(mm), "medpolish");
     const yy = Array.from({ length: 2000 }, (_, i) => Math.sin(i) * 10 + (i % 2));
-    t0 = Date.now();
-    free1way(yy, yy.map((_, i) => (i % 2 ? "a" : "b")));
-    expect(Date.now() - t0).toBeLessThan(20000);
+    expectWithin(60000, () => free1way(yy, yy.map((_, i) => (i % 2 ? "a" : "b"))), "free1way");
   });
 });

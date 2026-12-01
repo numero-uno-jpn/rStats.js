@@ -1,6 +1,7 @@
 // External review of binomTest and poissonTest (review_fix_log_20261031_57.md).
 import { describe, expect, it } from "vitest";
 import { binomTest, poissonTest } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 describe("review 57", () => {
   it("HTEST-006, HTEST-007, HTEST-008: totals that overflow and a time base of 0 are errors", () => {
@@ -42,11 +43,9 @@ describe("review 57", () => {
 
 describe("review 57 large counts", () => {
   it("HTEST-005: binomTest and poissonTest with counts beyond 2^53 return", () => {
-    // the bisection in firstTrue and lastTrue never ended once its midpoint rounded to an end (R: "too long a vector")
-    const t0 = performance.now();
-    for (const v of [binomTest(0, 1e20).pValue, binomTest(1e20, 1e20).pValue, poissonTest(0, { r: 1e20 }).pValue]) {
-      expect(v >= 0 && v <= 1).toBe(true);
-    }
-    expect(performance.now() - t0).toBeLessThan(500);
+    // the bisection in firstTrue and lastTrue never ended once its midpoint rounded to an end (R: "too long a vector");
+    // a few ms now (the limit is a guard, test/helpers/timing.ts)
+    const ps = expectWithin(1000, () => [binomTest(0, 1e20).pValue, binomTest(1e20, 1e20).pValue, poissonTest(0, { r: 1e20 }).pValue], "counts beyond 2^53");
+    for (const v of ps) expect(v >= 0 && v <= 1).toBe(true);
   });
 });

@@ -8,6 +8,7 @@ import { dlogis1, plogis1, qlogis1 } from "../src/distributions/logistic.js";
 import { distSummary, dnorm, fisherTest, glhtDunnett, integrate, pnorm, qnorm } from "../src/index.js";
 import { lgamma } from "../src/special/gamma.js";
 import { lbeta } from "../src/special/beta.js";
+import { expectWithin } from "./helpers/timing.js";
 
 type D = (x: number, l: number, s: number, log: boolean) => number;
 type P = (q: number, l: number, s: number, lower: boolean, logP: boolean) => number;
@@ -96,9 +97,8 @@ describe("two-sided binomTest by search", () => {
   });
   it("takes no time for a billion trials", async () => {
     const { binomTest } = await import("../src/index.js");
-    const t0 = Date.now();
-    const r = binomTest(500_010_000, 1_000_000_000, { p: 0.5 }).pValue;
-    expect(Date.now() - t0).toBeLessThan(1000);
+    // (about 1 ms: a sum over the support would take minutes; the limit is a guard, test/helpers/timing.ts)
+    const r = expectWithin(1000, () => binomTest(500_010_000, 1_000_000_000, { p: 0.5 }).pValue, "binomTest 1e9");
     expect(r).toBeGreaterThan(0);
     expect(r).toBeLessThan(1);
   });

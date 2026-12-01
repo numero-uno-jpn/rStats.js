@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { besselI, besselJ, besselK, besselY, erfc, erfcinv, gamma, lbeta } from "../src/index.js";
 import { nextDown } from "./helpers/float.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const MIN = Number.MIN_VALUE;
 const scaled = { exponScaled: true };
@@ -84,32 +85,34 @@ describe("review 47", () => {
 
 describe("review 47 large order", () => {
   it("SPEC-007: besselY for x below 1e-308 returns at once", () => {
-    // the continued fraction ran 1e8 NaN steps (1.4 s)
-    const t0 = performance.now();
-    besselY(1e-310, 0);
-    besselY(MIN, 2);
-    expect(performance.now() - t0).toBeLessThan(200);
+    // the continued fraction ran 1e8 NaN steps (1.4 s); well under 1 ms now (the limit is a guard between the two,
+    // test/helpers/timing.ts)
+    expectWithin(200, () => {
+      besselY(1e-310, 0);
+      besselY(MIN, 2);
+    }, "besselY below 1e-308");
   });
 
   it("SPEC-009: results far out of range at large orders return at once", () => {
-    const t0 = performance.now();
-    expect(besselK(1, 1e12)).toBe(Infinity);
-    expect(besselY(1, 1e12)).toBe(-Infinity);
-    expect(besselY(10, 1e12)).toBe(-Infinity);
-    expect(besselJ(1e7, 1e12)).toBe(0);
-    expect(besselI(1e12, 1e12)).toBe(Infinity);
-    expect(besselI(1e12, 1e12, scaled)).toBe(0);
-    expect(besselK(1e12, 1e12)).toBe(0);
-    expect(besselK(1e12, 1e12, scaled)).toBe(Infinity);
-    // negative orders through the reflection formulas
-    expect(besselI(1, -1e12 - 0.25)).toBe(Infinity);
-    expect(besselY(1, -1e12 - 0.25)).toBe(-Infinity);
-    expect(besselY(1, -1e12 - 0.5)).toBe(0); // cos(pi v) = 0: sin(pi v) J_v
-    expect(besselJ(1, -1e12 - 0.25)).toBe(Infinity);
-    // 4 to 6 s each before
-    expect(besselK(1e8, 2e8)).toBe(Infinity);
-    expect(besselY(10, 1e8)).toBe(-Infinity);
-    expect(performance.now() - t0).toBeLessThan(500);
+    // (4 to 6 s each before, see below; well under 1 ms now; the limit is a guard, test/helpers/timing.ts)
+    expectWithin(500, () => {
+      expect(besselK(1, 1e12)).toBe(Infinity);
+      expect(besselY(1, 1e12)).toBe(-Infinity);
+      expect(besselY(10, 1e12)).toBe(-Infinity);
+      expect(besselJ(1e7, 1e12)).toBe(0);
+      expect(besselI(1e12, 1e12)).toBe(Infinity);
+      expect(besselI(1e12, 1e12, scaled)).toBe(0);
+      expect(besselK(1e12, 1e12)).toBe(0);
+      expect(besselK(1e12, 1e12, scaled)).toBe(Infinity);
+      // negative orders through the reflection formulas
+      expect(besselI(1, -1e12 - 0.25)).toBe(Infinity);
+      expect(besselY(1, -1e12 - 0.25)).toBe(-Infinity);
+      expect(besselY(1, -1e12 - 0.5)).toBe(0); // cos(pi v) = 0: sin(pi v) J_v
+      expect(besselJ(1, -1e12 - 0.25)).toBe(Infinity);
+      // 4 to 6 s each before
+      expect(besselK(1e8, 2e8)).toBe(Infinity);
+      expect(besselY(10, 1e8)).toBe(-Infinity);
+    }, "large orders");
     // near the limits the bounds do not decide and the values are computed as before (R: -6.9607110114750608e194,
     // 1.1025714402933915e-144)
     expect(besselY(500, 1001)).toBe(-6.9607110114749359e194);

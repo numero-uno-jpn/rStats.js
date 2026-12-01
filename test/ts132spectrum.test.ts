@@ -1,6 +1,5 @@
 // 1.32.0: specTaper, specPgram, spectrum, cpgram, specAr against R (experiments/ts132-spec1.json, ts132-specar.json,
 // ts132-cpgram2.json, ts132-log.md 3-5; Decisions 7-9).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { cpgram, specPgram, spectrum, specTaper, type SpecPgramOptions } from "../src/timeseries/spectrum.js";
 import { specAr } from "../src/timeseries/forecastUtils.js";
@@ -8,8 +7,9 @@ import { ar } from "../src/timeseries/statsTs.js";
 import { kernel } from "../src/timeseries/kernel.js";
 import { rnorm } from "../src/random/continuous.js";
 import { setSeed } from "../src/random/rng.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const load = (f: string): any => JSON.parse(readFileSync(new URL(`../experiments/${f}.json`, import.meta.url), "utf8"));
+const load = (f: string): any => experimentR(f);
 const R1 = load("ts132-spec1"), RA = load("ts132-specar"), RC = load("ts132-cpgram2"), D = load("ts132-data");
 const lh: number[] = D.lh, ldeaths: number[] = D.ldeaths, mdeaths: number[] = D.mdeaths, fdeaths: number[] = D.fdeaths;
 const rel = (a: number[], b: unknown[], tol: number, what: string): void => {

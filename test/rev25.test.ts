@@ -2,11 +2,12 @@
 // Only the rejections are run beyond the bounds (they come before any sum); inside them the values are unchanged.
 import { describe, expect, it } from "vitest";
 import { phyper, qhyper } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
+// A rejection comes before any sum and takes well under 1 ms; the sums it replaces took 5 s to minutes. The limit of
+// 500 ms is a guard between the two (test/helpers/timing.ts).
 const quick = (f: () => unknown, message: string) => {
-  const t = performance.now();
-  expect(f).toThrow(message);
-  expect(performance.now() - t).toBeLessThan(100);
+  expectWithin(500, () => expect(f).toThrow(message), message);
 };
 
 describe("review 25 (revision)", () => {

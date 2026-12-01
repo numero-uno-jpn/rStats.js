@@ -2,10 +2,10 @@
 // within a few per cent of R's on smooth data without ties (Decisions 13; R's SMART is extremely sensitive to the data's
 // order and ties: experiments/rest133-log.md section 5). R's values: experiments/rest133-ppr.json.
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
 import { ppr, pprPredict } from "../src/entries/smoothing.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const load = (n: string): Record<string, any> => { const s = readFileSync(new URL(`../experiments/${n}.json`, import.meta.url), "utf8"); try { return JSON.parse(s); } catch { return JSON.parse(s.split("\n")[0]!); } };
+const load = (n: string): Record<string, any> => experimentR(n);
 const R = load("rest133-ppr"), rock = load("rest133-rock");
 const sd = R.sim_data as Record<string, number[]>;
 const X = sd.x1!.map((_, i) => [sd.x1![i]!, sd.x2![i]!, sd.x3![i]!, sd.x4![i]!]);

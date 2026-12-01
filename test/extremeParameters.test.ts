@@ -39,16 +39,17 @@ import {
 } from "../src/index.js";
 import { standardizeDD } from "../src/internal/ddexp.js";
 import { nextUp } from "./helpers/float.js";
+import { expectWithin } from "./helpers/timing.js";
 
-/** Time bound per call (ms): every call here takes a few ms, at most about 150 for the first ptukey with a given nmeans */
-const LIMIT = 1000;
+/**
+ * Time bound per call (ms): every call here takes a few ms, at most about 450 for the first ptukey with a given nmeans
+ * (a guard against calls that do not return, test/helpers/timing.ts; 1000 before, which a loaded machine could reach)
+ */
+const LIMIT = 3000;
 
 /** Runs f, checks the time bound and returns its value */
 function timed<T>(f: () => T): T {
-  const t0 = performance.now();
-  const v = f();
-  expect(performance.now() - t0).toBeLessThan(LIMIT);
-  return v;
+  return expectWithin(LIMIT, f);
 }
 
 const rel = (a: number, b: number): number => Math.abs(a - b) / Math.abs(b);

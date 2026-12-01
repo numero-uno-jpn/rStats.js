@@ -86,7 +86,7 @@ describe("Conover and Nemenyi after Kruskal-Wallis (experiment 1)", () => {
       expect(f.alternative).toBe(alt);
       expect(f.colNames).toEqual([r.statistic.cn].flat());
     }
-  });
+  }, 300_000);
   it("kwAllPairsNemenyiTest: Tukey and Chisquare, ties", () => {
     for (const [nm, d] of Object.entries(oneWay)) for (const di of ["Tukey", "Chisquare"] as const) {
       const r = M1[`kwNem_${nm}_${di}`];

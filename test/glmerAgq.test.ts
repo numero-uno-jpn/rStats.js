@@ -318,7 +318,10 @@ describe("glmer with nAGQ > 1", () => {
     const data = dataFrameOf(cbpp.data, cbpp.dataTypes);
     const k2 = glmer(cbpp.formula as string, data, { ...optionsOf(cbpp), nAGQ: 2 });
     const k25 = glmer(cbpp.formula as string, data, optionsOf(cbpp));
-    expect(k2.logLik).toBeCloseTo(-92.0, 0);
+    // The log-likelihood with K = 2 lies near the Laplace approximation's (R: -92.03; -92.026 here, -92.035 with K = 2),
+    // not at R's -50.06 for nAGQ = 2: the bound is about 10 times the difference of the two approximations
+    const laplace = glmer(cbpp.formula as string, data, { ...optionsOf(cbpp), nAGQ: 1 });
+    expect(Math.abs(k2.logLik - laplace.logLik)).toBeLessThan(0.1);
     expect(Math.abs(k2.logLik - k25.logLik)).toBeLessThan(0.1);
   });
 

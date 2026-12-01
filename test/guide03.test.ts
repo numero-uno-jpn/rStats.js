@@ -1,5 +1,8 @@
 // The examples of the analysis guide's third chapter (docs/guide/03-ordinal-responses.md and its Japanese version,
 // 1.25.0) against R (test/fixtures/guide03.json from oracle/guide03.R): every number the chapter shows.
+//
+// Tolerances: clm's values to 1e-7 or better; clmm's where R's optimiser and its inner Newton stop, 1e-6 to 5e-5 off
+// (observed), compared to 1e-5 to 2e-4.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import type { DataFrame } from "../src/index.js";

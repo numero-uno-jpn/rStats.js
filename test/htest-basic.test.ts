@@ -20,7 +20,7 @@ import { pexp, pf, pnorm, punif } from "../src/index.js";
 import { mean, variance } from "../src/internal/summary.js";
 import { flignerTest, friedmanTest, kruskalTest, moodTest, quadeTest } from "../src/htest/rankTests.js";
 import type { Alternative } from "../src/htest/types.js";
-import { hasFixture, num, relativeError } from "./helpers/fixture.js";
+import { num, relativeError } from "./helpers/fixture.js";
 import { arg, defined, htestSuite, type HTestArg } from "./helpers/htest.js";
 
 type Args = Record<string, unknown>;
@@ -192,72 +192,67 @@ const vecOrNum = (a: HTestArg | undefined): number | number[] | undefined => {
 const rAlt = (a: Record<string, HTestArg>) =>
   defined({ alternative: arg.str<Alternative>(a.alternative), confLevel: arg.num(a.confLevel) });
 
-if (hasFixture("binomTest"))
-  htestSuite({
-    name: "binomTest",
-    call: (a) => {
-      const x = vecOrNum(a.x)!;
-      const o = defined({ p: arg.num(a.p), ...rAlt(a) });
-      return typeof x === "number" ? binomTest(x, arg.num(a.n)!, o) : binomTest(x as [number, number], o);
-    },
-    tolerance: 1e-12,
-    // no trials defines no test: an error, as binomTest(0, 0) (R returns a p-value of 1 for c(0, 0); review 48)
-    substitute: (c) =>
-      JSON.stringify(c.args.x) === '["0","0"]'
-        ? { expected: { error: "'n' must be a positive integer >= 'x'" }, reason: "binom.test(c(0, 0)): R returns p = 1" }
-        : undefined,
-  });
-if (hasFixture("poissonTest"))
-  htestSuite({
-    name: "poissonTest",
-    call: (a) => poissonTest(arg.vec(a.x)!, defined({ T: arg.vec(a.T), r: arg.num(a.r), ...rAlt(a) })),
-    tolerance: 1e-12,
-    // a time base of 0 defines no rate: an error (R returns NaN or Infinity for the estimate and the interval; review 57)
-    substitute: (c) =>
-      ([] as unknown[]).concat(c.args.T).includes("0")
-        ? { expected: { error: "'T' must be positive" }, reason: "poisson.test with T = 0: R returns NaN or Infinity" }
-        : undefined,
-  });
-if (hasFixture("varTest"))
-  htestSuite({
-    name: "varTest",
-    call: (a) => varTest(arg.vec(a.x)!, arg.vec(a.y)!, defined({ ratio: arg.num(a.ratio), ...rAlt(a) })),
-    tolerance: 1e-12,
-    knownDifference: (a, field, expected, actual) => {
-      // data with a large mean and a small spread (1e8 + 1e-3 noise): R's var is off by about 1e-11 there, where
-      // the variances here agree with 50-digit values
-      const x = arg.vec(a.x)!.filter(Number.isFinite);
-      const cv = Math.sqrt(variance(x)) / Math.abs(mean(x));
-      if (cv < 1e-6 && Math.abs(actual - expected) <= 1e-9 * Math.abs(expected))
-        return "R's variance of data with a large mean and a small spread is off by about 1e-11";
-      if (field !== "pValue") return undefined;
-      // R forms the upper tail as 1 - pf(F): reproduce that and accept R's value when it is what R computed
-      const r = varTest(arg.vec(a.x)!, arg.vec(a.y)!, defined({ ratio: arg.num(a.ratio), ...rAlt(a) }));
-      const [d1, d2] = r.parameter;
-      const lower = pf(r.statistic, d1, d2);
-      const alt = r.alternative;
-      const rway = alt === "less" ? lower : alt === "greater" ? 1 - lower : 2 * Math.min(lower, 1 - lower);
-      // 1 - P with P near 1 has an absolute error of about 1e-16 in R as in the reproduction
-      return Math.abs(rway - expected) <= 1e-15
-        ? "R takes the upper tail as 1 - P, losing small p-values"
-        : undefined;
-    },
-  });
-if (hasFixture("bartlettTest"))
-  htestSuite({
-    name: "bartlettTest",
-    call: (a) => bartlettTest((a.groups as unknown as string[][]).map((g) => (Array.isArray(g) ? g : [g]).map(num))),
-    tolerance: 1e-12,
-  });
-if (hasFixture("mcnemarTest"))
-  htestSuite({
-    name: "mcnemarTest",
-    call: (a) =>
-      a.y === undefined
-        ? mcnemarTest(arg.mat(a.x)!, defined({ correct: arg.bool(a.correct) }))
-        : mcnemarTest(arg.vec(a.x)!, arg.vec(a.y)!, defined({ correct: arg.bool(a.correct) })),
-    tolerance: 1e-13,
-  });
+htestSuite({
+  name: "binomTest",
+  call: (a) => {
+    const x = vecOrNum(a.x)!;
+    const o = defined({ p: arg.num(a.p), ...rAlt(a) });
+    return typeof x === "number" ? binomTest(x, arg.num(a.n)!, o) : binomTest(x as [number, number], o);
+  },
+  tolerance: 1e-12,
+  // no trials defines no test: an error, as binomTest(0, 0) (R returns a p-value of 1 for c(0, 0); review 48)
+  substitute: (c) =>
+    JSON.stringify(c.args.x) === '["0","0"]'
+      ? { expected: { error: "'n' must be a positive integer >= 'x'" }, reason: "binom.test(c(0, 0)): R returns p = 1" }
+      : undefined,
+});
+htestSuite({
+  name: "poissonTest",
+  call: (a) => poissonTest(arg.vec(a.x)!, defined({ T: arg.vec(a.T), r: arg.num(a.r), ...rAlt(a) })),
+  tolerance: 1e-12,
+  // a time base of 0 defines no rate: an error (R returns NaN or Infinity for the estimate and the interval; review 57)
+  substitute: (c) =>
+    ([] as unknown[]).concat(c.args.T).includes("0")
+      ? { expected: { error: "'T' must be positive" }, reason: "poisson.test with T = 0: R returns NaN or Infinity" }
+      : undefined,
+});
+htestSuite({
+  name: "varTest",
+  call: (a) => varTest(arg.vec(a.x)!, arg.vec(a.y)!, defined({ ratio: arg.num(a.ratio), ...rAlt(a) })),
+  tolerance: 1e-12,
+  knownDifference: (a, field, expected, actual) => {
+    // data with a large mean and a small spread (1e8 + 1e-3 noise): R's var is off by about 1e-11 there, where
+    // the variances here agree with 50-digit values
+    const x = arg.vec(a.x)!.filter(Number.isFinite);
+    const cv = Math.sqrt(variance(x)) / Math.abs(mean(x));
+    if (cv < 1e-6 && Math.abs(actual - expected) <= 1e-9 * Math.abs(expected))
+      return "R's variance of data with a large mean and a small spread is off by about 1e-11";
+    if (field !== "pValue") return undefined;
+    // R forms the upper tail as 1 - pf(F): reproduce that and accept R's value when it is what R computed
+    const r = varTest(arg.vec(a.x)!, arg.vec(a.y)!, defined({ ratio: arg.num(a.ratio), ...rAlt(a) }));
+    const [d1, d2] = r.parameter;
+    const lower = pf(r.statistic, d1, d2);
+    const alt = r.alternative;
+    const rway = alt === "less" ? lower : alt === "greater" ? 1 - lower : 2 * Math.min(lower, 1 - lower);
+    // 1 - P with P near 1 has an absolute error of about 1e-16 in R as in the reproduction
+    return Math.abs(rway - expected) <= 1e-15
+      ? "R takes the upper tail as 1 - P, losing small p-values"
+      : undefined;
+  },
+});
+htestSuite({
+  name: "bartlettTest",
+  call: (a) => bartlettTest((a.groups as unknown as string[][]).map((g) => (Array.isArray(g) ? g : [g]).map(num))),
+  tolerance: 1e-12,
+});
+htestSuite({
+  name: "mcnemarTest",
+  call: (a) =>
+    a.y === undefined
+      ? mcnemarTest(arg.mat(a.x)!, defined({ correct: arg.bool(a.correct) }))
+      : mcnemarTest(arg.vec(a.x)!, arg.vec(a.y)!, defined({ correct: arg.bool(a.correct) })),
+  tolerance: 1e-13,
+});
 
 const rGroups = (a: Record<string, HTestArg>): number[][] =>
   (a.groups as unknown as (string | string[])[]).map((g) => (Array.isArray(g) ? g : [g]).map(num));
@@ -265,187 +260,176 @@ const rSuites: [string, (a: Record<string, HTestArg>) => object, number][] = [
   ["kruskalTest", (a) => kruskalTest(rGroups(a)), 1e-12],
   ["friedmanTest", (a) => friedmanTest(arg.mat(a.y)!), 1e-12],
 ];
-for (const [name, call, tolerance] of rSuites) if (hasFixture(name)) htestSuite({ name, call, tolerance });
-if (hasFixture("onewayTest")) {
-  htestSuite({
-    name: "onewayTest",
-    call: (a) => onewayTest(rGroups(a), defined({ varEqual: arg.bool(a.varEqual) })),
-    tolerance: 1e-12,
-    // R's Welch test is NaN with a constant group; rStats.js gives the limit as its variance tends to 0 (#313)
-    knownDifference: (a, field, expected, actual) =>
-      a.varEqual === undefined && Number.isNaN(expected) && Number.isFinite(actual) && (field === "statistic" || field === "parameter" || field === "pValue")
-        ? "Welch's test with one constant group: the limit (R NaN)"
-        : undefined,
-  });
-}
+for (const [name, call, tolerance] of rSuites) htestSuite({ name, call, tolerance });
+htestSuite({
+  name: "onewayTest",
+  call: (a) => onewayTest(rGroups(a), defined({ varEqual: arg.bool(a.varEqual) })),
+  tolerance: 1e-12,
+  // R's Welch test is NaN with a constant group; rStats.js gives the limit as its variance tends to 0 (#313)
+  knownDifference: (a, field, expected, actual) =>
+    a.varEqual === undefined && Number.isNaN(expected) && Number.isFinite(actual) && (field === "statistic" || field === "parameter" || field === "pValue")
+      ? "Welch's test with one constant group: the limit (R NaN)"
+      : undefined,
+});
 // R's quade.test counts the blocks dropped for a missing value in b (a bug: the result then differs from that for the
 // data without those blocks). rStats.js uses the complete blocks, so these cases are compared with the result for the
 // matrix of complete rows, which R's answer for that matrix matches
-if (hasFixture("quadeTest")) {
-  htestSuite({
-    name: "quadeTest",
-    call: (a) => quadeTest(arg.mat(a.y)!),
-    tolerance: 1e-12,
-    substitute: (c) => {
-      const y = arg.mat(c.args.y)!;
-      const complete = y.filter((r) => r.every((v) => !Number.isNaN(v)));
-      if (complete.length === y.length || complete.length < 2) return undefined;
-      const r = quadeTest(complete);
-      return {
-        expected: {
-          ...c.expected,
-          statistic: String(r.statistic),
-          parameter: r.parameter.map(String),
-          pValue: String(r.pValue),
-        },
-        reason: "R's quade.test counts the dropped incomplete blocks (compared with the complete rows alone)",
-      };
-    },
-  });
-}
-if (hasFixture("shapiroTest"))
-  htestSuite({
-    name: "shapiroTest",
-    call: (a) => shapiroTest(arg.vec(a.x)!),
-    tolerance: 1e-12,
-    // at n = 5000 the p-value follows log(1 - W) with 1 - W near 3e-4, which the rounding of the sums of 5000 terms
-    // leaves good to about 1e-12 (in R as here)
-    fieldTolerance: { pValue: 3e-12 },
-  });
-if (hasFixture("flignerTest"))
-  htestSuite({
-    name: "flignerTest",
-    call: (a) => flignerTest(rGroups(a)),
-    tolerance: 1e-12,
-    // a statistic that is exactly 0 here is rounding residue (1e-31) in R, which subtracts sum S^2 / n - n mean(a)^2
-    floor: { statistic: 1e-10 },
-  });
-if (hasFixture("propTest"))
-  htestSuite({
-    name: "propTest",
-    call: (a) =>
-      propTest(arg.vec(a.x)!, arg.vec(a.n)!, defined({ p: arg.vec(a.p), correct: arg.bool(a.correct), ...rAlt(a) })),
-    tolerance: 1e-12,
-    // a continuity correction reduced to |O - E| gives exactly 0 here and rounding residue in R
-    floor: { statistic: 1e-3 },
-  });
-if (hasFixture("mantelhaenTest"))
-  htestSuite({
-    name: "mantelhaenTest",
-    call: (a) =>
-      mantelhaenTest(
-        (a.x as unknown as string[][][]).map((t) => t.map((r) => (Array.isArray(r) ? r : [r]).map(num))),
-        defined({ correct: arg.bool(a.correct), exact: arg.bool(a.exact), ...rAlt(a) }),
-      ),
-    tolerance: 1e-12,
-    // the exact test's estimate and limits: R's stop where uniroot's absolute tolerance eps^0.25 does (1e-6 to several
-    // percent off); the roots here are to the precision of the doubles (review 58). The asymptotic test as R
-    knownDifference: (a, field) =>
-      a.exact === true && (field === "estimate" || field === "confInt") ? "R's uniroot tolerance on the exact estimate and limits" : undefined,
-  });
+htestSuite({
+  name: "quadeTest",
+  call: (a) => quadeTest(arg.mat(a.y)!),
+  tolerance: 1e-12,
+  substitute: (c) => {
+    const y = arg.mat(c.args.y)!;
+    const complete = y.filter((r) => r.every((v) => !Number.isNaN(v)));
+    if (complete.length === y.length || complete.length < 2) return undefined;
+    const r = quadeTest(complete);
+    return {
+      expected: {
+        ...c.expected,
+        statistic: String(r.statistic),
+        parameter: r.parameter.map(String),
+        pValue: String(r.pValue),
+      },
+      reason: "R's quade.test counts the dropped incomplete blocks (compared with the complete rows alone)",
+    };
+  },
+});
+htestSuite({
+  name: "shapiroTest",
+  call: (a) => shapiroTest(arg.vec(a.x)!),
+  tolerance: 1e-12,
+  // at n = 5000 the p-value follows log(1 - W) with 1 - W near 3e-4, which the rounding of the sums of 5000 terms
+  // leaves good to about 1e-12 (in R as here)
+  fieldTolerance: { pValue: 3e-12 },
+});
+htestSuite({
+  name: "flignerTest",
+  call: (a) => flignerTest(rGroups(a)),
+  tolerance: 1e-12,
+  // a statistic that is exactly 0 here is rounding residue (1e-31) in R, which subtracts sum S^2 / n - n mean(a)^2
+  floor: { statistic: 1e-10 },
+});
+htestSuite({
+  name: "propTest",
+  call: (a) =>
+    propTest(arg.vec(a.x)!, arg.vec(a.n)!, defined({ p: arg.vec(a.p), correct: arg.bool(a.correct), ...rAlt(a) })),
+  tolerance: 1e-12,
+  // a continuity correction reduced to |O - E| gives exactly 0 here and rounding residue in R
+  floor: { statistic: 1e-3 },
+});
+htestSuite({
+  name: "mantelhaenTest",
+  call: (a) =>
+    mantelhaenTest(
+      (a.x as unknown as string[][][]).map((t) => t.map((r) => (Array.isArray(r) ? r : [r]).map(num))),
+      defined({ correct: arg.bool(a.correct), exact: arg.bool(a.exact), ...rAlt(a) }),
+    ),
+  tolerance: 1e-12,
+  // the exact test's estimate and limits: R's stop where uniroot's absolute tolerance eps^0.25 does (1e-6 to several
+  // percent off); the roots here are to the precision of the doubles (review 58). The asymptotic test as R
+  knownDifference: (a, field) =>
+    a.exact === true && (field === "estimate" || field === "confInt") ? "R's uniroot tolerance on the exact estimate and limits" : undefined,
+});
 /** A p-value R forms as 1 - P (P near 1) is good to about 1e-16 absolutely; within 1e-15 the difference is R's */
 const oneMinusP = (_a: unknown, field: string, expected: number, actual: number): string | undefined =>
   field === "pValue" && Math.abs(actual - expected) <= 1e-15 ? "R forms the p-value as 1 - P, losing small values" : undefined;
 
-if (hasFixture("ansariTest"))
-  htestSuite({
-    knownDifference: (a, field, expected, actual) => {
-      const r = oneMinusP(a, field, expected, actual);
-      if (r !== undefined || field !== "pValue") return r;
-      // the exact distribution here agrees with exact subset counts (htest_ansariTest.scipy.json); R's sums of
-      // probabilities carry rounding of up to about 1e-9 relative in small p-values
-      const x = arg.vec(a.x) ?? [];
-      const y = arg.vec(a.y)!;
-      const z = [...x, ...y];
-      const exact = (arg.bool(a.exact) ?? (x.length < 50 && y.length < 50)) && new Set(z).size === z.length;
-      return exact && Math.abs(actual - expected) <= 1e-9 * expected
-        ? "R's exact Ansari-Bradley probabilities carry rounding (the values here agree with exact counts)"
-        : undefined;
-    },
-    name: "ansariTest",
-    call: (a) =>
-      ansariTest(
-        arg.vec(a.x) ?? [],
-        arg.vec(a.y)!,
-        defined({ alternative: arg.str<Alternative>(a.alternative), exact: arg.bool(a.exact) }),
-      ),
-    tolerance: 1e-12,
-  });
+htestSuite({
+  knownDifference: (a, field, expected, actual) => {
+    const r = oneMinusP(a, field, expected, actual);
+    if (r !== undefined || field !== "pValue") return r;
+    // the exact distribution here agrees with exact subset counts (htest_ansariTest.scipy.json); R's sums of
+    // probabilities carry rounding of up to about 1e-9 relative in small p-values
+    const x = arg.vec(a.x) ?? [];
+    const y = arg.vec(a.y)!;
+    const z = [...x, ...y];
+    const exact = (arg.bool(a.exact) ?? (x.length < 50 && y.length < 50)) && new Set(z).size === z.length;
+    return exact && Math.abs(actual - expected) <= 1e-9 * expected
+      ? "R's exact Ansari-Bradley probabilities carry rounding (the values here agree with exact counts)"
+      : undefined;
+  },
+  name: "ansariTest",
+  call: (a) =>
+    ansariTest(
+      arg.vec(a.x) ?? [],
+      arg.vec(a.y)!,
+      defined({ alternative: arg.str<Alternative>(a.alternative), exact: arg.bool(a.exact) }),
+    ),
+  tolerance: 1e-12,
+});
 // against lawstat::brunner.munzel.test (oracle/brunnermunzel.R); small p-values, which lawstat forms as 1 - pt,
 // are compared with the upper tail computed directly (the reference)
-if (hasFixture("brunnerMunzelTest"))
-  htestSuite({
-    name: "brunnerMunzelTest",
-    call: (a) =>
-      brunnerMunzelTest(
-        arg.vec(a.x)!,
-        arg.vec(a.y)!,
-        defined({ alternative: arg.str<Alternative>(a.alternative), confLevel: arg.num(a.confLevel) }),
-      ),
-    tolerance: 1e-12,
-    // #320: a sample of one value is an error (the variance estimate divides by n - 1 = 0)
-    substitute: (c) => {
-      const size = (v: HTestArg): number => arg.vec(v)!.filter((e) => !Number.isNaN(e)).length;
-      const x = size(c.args.x!);
-      if (x !== 1 && size(c.args.y!) !== 1) return undefined;
-      return {
-        expected: { error: `not enough '${x === 1 ? "x" : "y"}' observations` },
-        reason: "lawstat returns NaN for a sample of one value",
-      };
-    },
-  });
+htestSuite({
+  name: "brunnerMunzelTest",
+  call: (a) =>
+    brunnerMunzelTest(
+      arg.vec(a.x)!,
+      arg.vec(a.y)!,
+      defined({ alternative: arg.str<Alternative>(a.alternative), confLevel: arg.num(a.confLevel) }),
+    ),
+  tolerance: 1e-12,
+  // #320: a sample of one value is an error (the variance estimate divides by n - 1 = 0)
+  substitute: (c) => {
+    const size = (v: HTestArg): number => arg.vec(v)!.filter((e) => !Number.isNaN(e)).length;
+    const x = size(c.args.x!);
+    if (x !== 1 && size(c.args.y!) !== 1) return undefined;
+    return {
+      expected: { error: `not enough '${x === 1 ? "x" : "y"}' observations` },
+      reason: "lawstat returns NaN for a sample of one value",
+    };
+  },
+});
 /** Arguments without the empty lists that R's NULL becomes in the repeated cases of oracle/ansariconf.R */
 const present = (args: Record<string, HTestArg>): Record<string, HTestArg> =>
   Object.fromEntries(Object.entries(args).filter(([, v]) => !(Array.isArray(v) && v.length === 0)));
-if (hasFixture("ansariTestConfInt"))
-  htestSuite({
-    name: "ansariTestConfInt",
-    call: (args) => {
+htestSuite({
+  name: "ansariTestConfInt",
+  call: (args) => {
+    const a = present(args);
+    return ansariTest(
+      arg.vec(a.x) ?? [],
+      arg.vec(a.y)!,
+      defined({
+        alternative: arg.str<Alternative>(a.alternative),
+        exact: arg.bool(a.exact),
+        confInt: arg.bool(a.confInt),
+        confLevel: arg.num(a.confLevel),
+      }),
+    );
+  },
+  tolerance: 1e-12,
+  // the normal-approximation limits and estimate are roots found by uniroot (tolerance 1e-4), in R as here
+  fieldTolerance: { estimate: 1e-4, confInt: 1e-4 },
+  knownDifference: (a, field, expected, actual) => {
+    const r = oneMinusP(a, field, expected, actual);
+    if (r !== undefined || field !== "pValue") return r;
+    const x = arg.vec(a.x) ?? [];
+    const y = arg.vec(a.y)!;
+    const z = [...x, ...y].filter((v) => !Number.isNaN(v));
+    const exact = (arg.bool(a.exact) ?? (x.length < 50 && y.length < 50)) && new Set(z).size === z.length;
+    // up to 8.8e-9 for m = 60, n = 70 with exact = TRUE (exact count: 1.7603147168435401e-6; R 1.7603147013e-6)
+    return exact && Math.abs(actual - expected) <= 1e-8 * expected
+      ? "R's exact Ansari-Bradley probabilities carry rounding (the values here agree with exact counts)"
+      : undefined;
+  },
+  // R fails with "object 'cint' not found" when exact is left at its default and there are ties (it falls back to
+  // the normal approximation but skips its interval); the oracle repeats each such case with exact = FALSE
+  substitute: (c, cases) => {
+    if (c.expected.error !== "object 'cint' not found") return undefined;
+    const key = (args: Record<string, HTestArg>): string => {
       const a = present(args);
-      return ansariTest(
-        arg.vec(a.x) ?? [],
-        arg.vec(a.y)!,
-        defined({
-          alternative: arg.str<Alternative>(a.alternative),
-          exact: arg.bool(a.exact),
-          confInt: arg.bool(a.confInt),
-          confLevel: arg.num(a.confLevel),
-        }),
-      );
-    },
-    tolerance: 1e-12,
-    // the normal-approximation limits and estimate are roots found by uniroot (tolerance 1e-4), in R as here
-    fieldTolerance: { estimate: 1e-4, confInt: 1e-4 },
-    knownDifference: (a, field, expected, actual) => {
-      const r = oneMinusP(a, field, expected, actual);
-      if (r !== undefined || field !== "pValue") return r;
-      const x = arg.vec(a.x) ?? [];
-      const y = arg.vec(a.y)!;
-      const z = [...x, ...y].filter((v) => !Number.isNaN(v));
-      const exact = (arg.bool(a.exact) ?? (x.length < 50 && y.length < 50)) && new Set(z).size === z.length;
-      // up to 8.8e-9 for m = 60, n = 70 with exact = TRUE (exact count: 1.7603147168435401e-6; R 1.7603147013e-6)
-      return exact && Math.abs(actual - expected) <= 1e-8 * expected
-        ? "R's exact Ansari-Bradley probabilities carry rounding (the values here agree with exact counts)"
-        : undefined;
-    },
-    // R fails with "object 'cint' not found" when exact is left at its default and there are ties (it falls back to
-    // the normal approximation but skips its interval); the oracle repeats each such case with exact = FALSE
-    substitute: (c, cases) => {
-      if (c.expected.error !== "object 'cint' not found") return undefined;
-      const key = (args: Record<string, HTestArg>): string => {
-        const a = present(args);
-        return JSON.stringify(Object.keys(a).filter((k) => k !== "exact").sort().map((k) => [k, a[k]]));
-      };
-      const twin = cases.find((d) => d.args.exact === false && key(d.args) === key(c.args));
-      if (twin === undefined) throw new Error("no exact = FALSE case for an R 'cint' error");
-      // the warnings are those R gives before it stops (its exact method cannot be used), not those of the twin's interval
-      const warnings = ["cannot compute exact p-value with ties", "cannot compute exact confidence interval with ties"];
-      return {
-        expected: { ...twin.expected, warnings },
-        reason: "R's 'cint' error with ties: compared with exact = FALSE (docs/differences-from-r.md), with R's warnings before it stops",
-      };
-    },
-  });
+      return JSON.stringify(Object.keys(a).filter((k) => k !== "exact").sort().map((k) => [k, a[k]]));
+    };
+    const twin = cases.find((d) => d.args.exact === false && key(d.args) === key(c.args));
+    if (twin === undefined) throw new Error("no exact = FALSE case for an R 'cint' error");
+    // the warnings are those R gives before it stops (its exact method cannot be used), not those of the twin's interval
+    const warnings = ["cannot compute exact p-value with ties", "cannot compute exact confidence interval with ties"];
+    return {
+      expected: { ...twin.expected, warnings },
+      reason: "R's 'cint' error with ties: compared with exact = FALSE (docs/differences-from-r.md), with R's warnings before it stops",
+    };
+  },
+});
 const ksCall = (a: Record<string, HTestArg>) => {
   const cdf = arg.str(a.cdf);
   const y =
@@ -458,58 +442,55 @@ const ksCall = (a: Record<string, HTestArg>) => {
           : (q: number) => punif(q);
   return ksTest(arg.vec(a.x) ?? [], y, defined({ alternative: arg.str<Alternative>(a.alternative), exact: arg.bool(a.exact) }));
 };
-if (hasFixture("ksTest"))
-  htestSuite({
-    name: "ksTest",
-    call: ksCall,
-    tolerance: 1e-12,
-    // p-values formed as 1 - P(D < d) have absolute accuracy only: the asymptotic ones and R's exact two-sided
-    // one-sample ones (off by 1e-15 absolute at n = 80 and 90; here those with 2 P(D+ >= d) < 1e-2 are formed as the
-    // upper tail directly, #483, and differ from R's by 8e-13 to 1.6e-11 relative in 5 cases). The other exact
-    // p-values are compared relatively. Statistics near 0 are rounding residue of R's cumulative sums of 1/m and -1/n (here the
-    // differences of the empirical distribution functions are formed directly)
-    floor: {
-      pValue: (c) => {
-        const method = String(c.expected.method ?? "");
-        const oneSampleTwoSided = method === "Exact one-sample Kolmogorov-Smirnov test" && c.expected.alternative === "two-sided";
-        return method.startsWith("Asymptotic") || oneSampleTwoSided ? 1e-2 : 0;
-      },
-      statistic: 1e-3,
+htestSuite({
+  name: "ksTest",
+  call: ksCall,
+  tolerance: 1e-12,
+  // p-values formed as 1 - P(D < d) have absolute accuracy only: the asymptotic ones and R's exact two-sided
+  // one-sample ones (off by 1e-15 absolute at n = 80 and 90; here those with 2 P(D+ >= d) < 1e-2 are formed as the
+  // upper tail directly, #483, and differ from R's by 8e-13 to 1.6e-11 relative in 5 cases). The other exact
+  // p-values are compared relatively. Statistics near 0 are rounding residue of R's cumulative sums of 1/m and -1/n (here the
+  // differences of the empirical distribution functions are formed directly)
+  floor: {
+    pValue: (c) => {
+      const method = String(c.expected.method ?? "");
+      const oneSampleTwoSided = method === "Exact one-sample Kolmogorov-Smirnov test" && c.expected.alternative === "two-sided";
+      return method.startsWith("Asymptotic") || oneSampleTwoSided ? 1e-2 : 0;
     },
-    knownDifference: (a, field, expected, actual) => {
-      // R sums Kolmogorov's limiting series to a tolerance of 1e-6 (the values here agree with
-      // scipy.special.kolmogorov, htest_ksTest.scipy.json); the exact p-values are not exempted
-      const two = (arg.str(a.alternative) ?? "two.sided") === "two.sided";
-      return field === "pValue" &&
-        two &&
-        Math.abs(actual - expected) <= 1e-4 &&
-        ksCall(a).method.startsWith("Asymptotic")
-        ? "R sums the limiting Kolmogorov series only to a tolerance of 1e-6"
-        : undefined;
-    },
-  });
-if (hasFixture("pairwise"))
-  htestSuite({
-    name: "pairwise",
-    call: (a) => {
-      const kind = arg.str(a.kind);
-      const o = defined({ pAdjustMethod: arg.str(a.pAdjustMethod), alternative: arg.str<Alternative>(a.alternative) });
-      if (kind === "prop") return pairwisePropTest(arg.vec(a.x)!, arg.vec(a.n)!, defined({ pAdjustMethod: o.pAdjustMethod }));
-      const x = arg.vec(a.x)!;
-      const g = a.g as string[];
-      if (kind === "wilcox" || kind === "wilcoxPaired") return pairwiseWilcoxTest(x, g, { ...o, paired: kind === "wilcoxPaired" });
-      return pairwiseTTest(x, g, { ...o, paired: kind === "paired", poolSd: kind === "pooled" });
-    },
-    tolerance: 1e-12,
-  });
-if (hasFixture("moodTest"))
-  htestSuite({
-    name: "moodTest",
-    call: (a) => moodTest(arg.vec(a.x)!, arg.vec(a.y)!, defined({ alternative: arg.str<Alternative>(a.alternative) })),
-    tolerance: 1e-12,
-    // with ties, R 4.6 (Mielke's correction, (N - 2 cumsum(t) + t)^2) gives the exact permutation variance of the
-    // averaged scores, as here; R 4.5.2 had (N - t)^2 and was excused here until the fixtures came from R 4.6
-  });
+    statistic: 1e-3,
+  },
+  knownDifference: (a, field, expected, actual) => {
+    // R sums Kolmogorov's limiting series to a tolerance of 1e-6 (the values here agree with
+    // scipy.special.kolmogorov, htest_ksTest.scipy.json); the exact p-values are not exempted
+    const two = (arg.str(a.alternative) ?? "two.sided") === "two.sided";
+    return field === "pValue" &&
+      two &&
+      Math.abs(actual - expected) <= 1e-4 &&
+      ksCall(a).method.startsWith("Asymptotic")
+      ? "R sums the limiting Kolmogorov series only to a tolerance of 1e-6"
+      : undefined;
+  },
+});
+htestSuite({
+  name: "pairwise",
+  call: (a) => {
+    const kind = arg.str(a.kind);
+    const o = defined({ pAdjustMethod: arg.str(a.pAdjustMethod), alternative: arg.str<Alternative>(a.alternative) });
+    if (kind === "prop") return pairwisePropTest(arg.vec(a.x)!, arg.vec(a.n)!, defined({ pAdjustMethod: o.pAdjustMethod }));
+    const x = arg.vec(a.x)!;
+    const g = a.g as string[];
+    if (kind === "wilcox" || kind === "wilcoxPaired") return pairwiseWilcoxTest(x, g, { ...o, paired: kind === "wilcoxPaired" });
+    return pairwiseTTest(x, g, { ...o, paired: kind === "paired", poolSd: kind === "pooled" });
+  },
+  tolerance: 1e-12,
+});
+htestSuite({
+  name: "moodTest",
+  call: (a) => moodTest(arg.vec(a.x)!, arg.vec(a.y)!, defined({ alternative: arg.str<Alternative>(a.alternative) })),
+  tolerance: 1e-12,
+  // with ties, R 4.6 (Mielke's correction, (N - 2 cumsum(t) + t)^2) gives the exact permutation variance of the
+  // averaged scores, as here; R 4.5.2 had (N - t)^2 and was excused here until the fixtures came from R 4.6
+});
 
 // With ties the R fixture cannot be the reference (above), so the statistic is checked against its definition: the
 // sum of the averaged scores over the first sample, standardised with the mean and variance of that sum over all

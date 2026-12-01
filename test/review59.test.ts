@@ -1,6 +1,7 @@
 // External review of htest (HTEST-018 to 030, review_fix_log_20261031_59.md).
 import { describe, expect, it } from "vitest";
 import { chisqTest, flignerTest, jonckheereTest, ksTest, mcnemarTest, pAdjust, pnorm, quadeTest, varTest, wilcoxTest } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 /** JT of values assigned to ordered groups of the given sizes (ties count 1/2) */
 function jtOf(values: readonly number[], sizes: readonly number[]): number {
@@ -96,9 +97,8 @@ describe("review 59 large n", () => {
   it("HTEST-030: pAdjust with n = Infinity is an error; BY with a large n returns", () => {
     // the harmonic sum never ended (R: "too long a vector")
     expect(() => pAdjust([0.01, 0.02], { method: "BY", n: Infinity })).toThrow(/finite/);
-    const t0 = performance.now();
-    const r = pAdjust([0.01, 0.02], { method: "BY", n: 1e12 });
-    expect(performance.now() - t0).toBeLessThan(200);
+    // (well under 1 ms: the expansion, not the sum of 1e12 terms; the limit is a guard, test/helpers/timing.ts)
+    const r = expectWithin(1000, () => pAdjust([0.01, 0.02], { method: "BY", n: 1e12 }), "BY n = 1e12");
     expect(r).toEqual([1, 1]);
     // the expansion against the sum at its switch
     const q = (n: number) => (pAdjust([1e-9], { method: "BY", n }) as number[])[0]! / (n * 1e-9);

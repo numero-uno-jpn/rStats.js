@@ -78,6 +78,7 @@ describe("timeROC against R", () => {
             expect(maxDiff(inf.iid2, R.iid2)).toBeLessThan(1e-13);
           }
         } else {
+          // (with tied times the two iid forms differ: 2.3e-4 observed in the standard deviations)
           expect(maxDiff(sd, sl(R.sd1))).toBeLessThan(1e-3);
         }
       }
@@ -150,7 +151,8 @@ describe("the tie-correct iid by the infinitesimal jackknife", () => {
         worst = Math.max(worst, Math.abs(num - exact[k]!));
       }
       expect(worst).toBeLessThan(1e-6);
-      // the reported (asymptotic) form stays close to the exact one
+      // the reported (asymptotic) form stays close to the exact one (they differ by terms of order 1/n; not a comparison
+      // with R)
       const asym = aucInfluence(dat, at, def).inf;
       const sd = (x: number[]) => Math.sqrt(x.reduce((s, v) => s + v * v, 0) / n);
       expect(Math.abs(sd(asym) - sd(exact)) / sd(exact)).toBeLessThan(0.1);

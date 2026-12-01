@@ -1,14 +1,14 @@
 // 1.29.0: psmirnov, qsmirnov, pbirthday, qbirthday, rWishart against R (experiments/core129-distributions.json,
 // core129-birthday*.json, core129-log.md 4, 5, 9)
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { psmirnov, qsmirnov, rsmirnov } from "../src/distributions/smirnov.js";
 import { pbirthday, qbirthday } from "../src/distributions/birthday.js";
 import { rWishart } from "../src/random/wishart.js";
 import { setSeed } from "../src/random/rng.js";
 import { runif } from "../src/random/continuous.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const read = (f: string): any => JSON.parse(readFileSync(new URL(`../experiments/${f}.json`, import.meta.url), "utf8"));
+const read = (f: string): any => experimentR(f);
 const R = read("core129-distributions");
 const B = read("core129-birthday");
 const num = (v: unknown): number => (v === "Inf" ? Infinity : v === "-Inf" ? -Infinity : v === "NaN" || v === "NA" ? NaN : (v as number));
@@ -88,7 +88,7 @@ describe("rsmirnov (R's stream: r2dtable, log 6)", () => {
     setSeed(1);
     close(rsmirnov(10, [5, 7], { z }), R.rsmirnov_ties);
     // (that file holds two JSON documents, one per line: the first is experiment 6)
-    const S = JSON.parse(readFileSync(new URL("../experiments/core129-rsmirnov.json", import.meta.url), "utf8").split("\n")[0]!);
+    const S = experimentR("core129-rsmirnov");
     setSeed(1);
     close(rsmirnov(10, [5, 7], { alternative: "greater" }), S.greater.r);
     setSeed(3);

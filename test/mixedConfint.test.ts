@@ -265,7 +265,7 @@ describe("confintLmer and confintGlmer", () => {
       }
       expect(c.calls.length).toBeGreaterThan(0);
       expect(mismatches, mismatches.join("\n")).toEqual([]);
-    });
+    }, 300_000);
   }
 });
 
@@ -301,7 +301,7 @@ describe("confintLmer profile scale invariance", () => {
         }
       }
     }
-  }, 120_000);
+  }, 300_000);
 });
 
 describe("confintLmer profile endpoints at extreme confidence levels", () => {

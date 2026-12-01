@@ -3,6 +3,7 @@
 // Expected values are R 4.6.2's (oracle/wilcox46-behaviour.md) unless they are exact probabilities computed here.
 import { describe, expect, it } from "vitest";
 import { pairwiseWilcoxTest, wilcoxTest } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const close = (actual: number, expected: number, tol = 1e-13): void => {
   expect(Math.abs(actual - expected)).toBeLessThanOrEqual(tol * Math.abs(expected));
@@ -206,11 +207,13 @@ describe("wilcoxTest, limits of the exact conditional test", () => {
   const rounded = (n: number, shift: number): number[] => seq(1, n).map((i) => Math.round(10 * Math.sin(i * 1.7) + shift) / 2);
 
   it("throws a RangeError suggesting exact: false before long computations", () => {
-    const t0 = performance.now();
-    expect(() => wilcoxTest(rounded(3000, 1), { exact: true })).toThrow(/use exact: false/);
-    expect(() => wilcoxTest(rounded(400, 1), rounded(400, 0), { exact: true })).toThrow(/use exact: false/);
-    expect(() => wilcoxTest(rounded(150, 1), rounded(150, 0), { exact: true, confInt: true })).toThrow(RangeError);
-    expect(performance.now() - t0).toBeLessThan(3000);
+    // (about 1 to 2 s depending on the load; the exact distributions take much longer; the limit is a guard,
+    // test/helpers/timing.ts)
+    expectWithin(20000, () => {
+      expect(() => wilcoxTest(rounded(3000, 1), { exact: true })).toThrow(/use exact: false/);
+      expect(() => wilcoxTest(rounded(400, 1), rounded(400, 0), { exact: true })).toThrow(/use exact: false/);
+      expect(() => wilcoxTest(rounded(150, 1), rounded(150, 0), { exact: true, confInt: true })).toThrow(RangeError);
+    }, "rejections");
   });
 
   it("computes the sizes R handles (49 x 49 with an interval)", () => {

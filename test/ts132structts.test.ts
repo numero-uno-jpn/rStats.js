@@ -1,12 +1,12 @@
 // 1.32.0: structTS, tsSmooth, tsdiag against R (experiments/ts132-structts1..4.json, ts132-kalman5.json,
 // ts132-tsdiag.json, ts132-log.md 6-8; Decisions 10-13, 18).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { structTS, tsSmooth, tsdiag } from "../src/timeseries/structTS.js";
 import { arima } from "../src/timeseries/arima.js";
 import { kalmanSmooth } from "../src/timeseries/kalman.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const load = (f: string): any => JSON.parse(readFileSync(new URL(`../experiments/${f}.json`, import.meta.url), "utf8"));
+const load = (f: string): any => experimentR(f);
 const S1 = load("ts132-structts1"), S3 = load("ts132-structts3"), S4 = load("ts132-structts4"), K5 = load("ts132-kalman5"), TD = load("ts132-tsdiag"), D = load("ts132-data");
 const lg = (a: number[]): number[] => a.map(Math.log10);
 // variances to 1e-4 relative (R's optimiser stops at 1e7 eps; Decisions 10), zero where R's is zero
@@ -24,7 +24,8 @@ describe("structTS", () => {
     expect(Math.abs(f.loglik - e.loglik)).toBeLessThan(1e-6 * Math.abs(e.loglik) + 1e-7);
     // (UKgas trend ended with L-BFGS-B's code 52 before the fit was made on the normalised series in 1.32.0; now 0, as R)
     expect(f.code).toBe(0);
-    if (e.residuals?.v) f.residuals.slice(0, 20).forEach((v, i) => expect(Math.abs(v - e.residuals.v[i]), `resid ${i}`).toBeLessThan(1e-3));
+    // (the residuals follow the variances, where R's L-BFGS-B stops: 7.7e-6 observed; 1e-3 before)
+    if (e.residuals?.v) f.residuals.slice(0, 20).forEach((v, i) => expect(Math.abs(v - e.residuals.v[i]), `resid ${i}`).toBeLessThan(1e-4));
     if (e.fitted?.v) f.fitted.level!.slice(0, 20).forEach((v, i) => expect(Math.abs(v - e.fitted.v[i]) / Math.abs(e.fitted.v[i])).toBeLessThan(1e-5));
   });
   it("missing values: R's variances; the Gaussian loglik (Decisions 11)", () => {
@@ -64,6 +65,8 @@ describe("tsSmooth and tsdiag", () => {
     // R's experiment smoothed model0 with nit 0 (the first state then known exactly: 1120 with variance 0)
     const k = kalmanSmooth(D.Nile, f.model0, { nit: 0 });
     k.smooth.slice(0, 3).forEach((v, i) => expect(Math.abs(v[0]! - K5.ks_level.smooth_head[i]) / K5.ks_level.smooth_head[i]).toBeLessThan(1e-6));
+    // (the smoothing uses each side's own fit: the variances, and so the smoothed variances, differ where R's
+    // L-BFGS-B stops)
     k.var.slice(0, 3).forEach((v, i) => expect(Math.abs(v[0]![0]! - K5.ks_level.var_head[i])).toBeLessThan(1e-3 * Math.max(1, K5.ks_level.var_head[i])));
     const s = tsSmooth(f);
     expect(s.level!.length).toBe(100);

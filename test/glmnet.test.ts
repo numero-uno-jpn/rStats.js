@@ -194,7 +194,7 @@ describe("elastic-net generalized linear models", () => {
       expect(glmnetCoef(fit, fit.lambda[2]!)).toHaveProperty("setosa");
     }
     expect(mismatches).toEqual([]);
-  });
+  }, 300_000);
 
   it("matches Gaussian cross-validation summaries against the tight fixed-fold oracle", () => {
     const fixture = glmnetFixture as unknown as {

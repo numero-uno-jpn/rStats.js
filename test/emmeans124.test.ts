@@ -104,6 +104,7 @@ describe("delta: equivalence, non-inferiority, non-superiority (log124 1)", () =
     const t = emmTest(pw, { joint: true, delta: 1 });
     const r = o.joint_delta.value.table[0];
     expect(t.data.df1).toEqual([r.df1]);
+    // (R's table rounds F to three decimals: 121.836)
     expect(Math.abs((t.data["F.ratio"]![0] as number) - r["F.ratio"])).toBeLessThan(1e-3);
   });
   it("glm: z tests, the response scale", () => {

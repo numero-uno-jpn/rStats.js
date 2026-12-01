@@ -148,6 +148,7 @@ describe("polr: fit, summary and covariance", () => {
         for (let j = 0; j < covariance.values[i]!.length; j++) {
           // Compare the full matrix on a common scale: tiny off-diagonal
           // entries should not receive an unstable cell-relative tolerance.
+          // (R's vcov inverts the Hessian that optim forms by finite differences of the gradient; 5e-4 covers their error)
           expect(Math.abs(covariance.values[i]![j]! - expectedCovariance[i]![j]!) / scale,
             `${id} vcov[${i},${j}]`).toBeLessThanOrEqual(5e-4);
         }

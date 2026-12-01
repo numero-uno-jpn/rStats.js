@@ -42,12 +42,8 @@ htestSuite({
   // closed forms of qnorm and qbeta; the midp limits against the roots (`reference`) to 1e-13, as they were solved
   tolerance: 1e-13,
   substitute,
-  // x = 1, n = 1000 at 0.999999: the lower limit 1e-5 is the difference of terms near 25 (2x + kappa^2 - 1 and
-  // kappa sqrt(...)), which turns the rounding of kappa into 1.7e-13 relative
-  knownDifference: (a, field, e, v) =>
-    arg.str(a.method) === "wilsoncc" && field === "lwr.ci" && Math.abs(v - e) <= 1e-12 * Math.abs(e)
-      ? "wilsoncc: cancellation in DescTools' formula for a small lower limit (within 1e-12)"
-      : undefined,
+  // (wilsoncc at x = 1, n = 1000 and 0.999999 had a known difference for the cancellation in DescTools' formula,
+  // 1.7e-13 relative; it agrees within the tolerance now, and the exception was removed)
 });
 
 describe("binomCI", () => {

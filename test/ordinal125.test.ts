@@ -2,6 +2,10 @@
 // effects, weights, offsets, predict, anova, confint, nominal_test, scale_test), clmm (Laplace, quadrature, random
 // slopes, crossed and nested terms, weights) and emmeans on clm, clmm and polr fits (test/fixtures/ordinal125.json from
 // oracle/ordinal125.R; the behaviour in experiments/ordinal125-log.md and oracle/ordinal-behaviour.md).
+//
+// Tolerances: clm agrees with R to 1e-9 or better (both solve the score equations to their rounding), but R's profile
+// limits (confint) are 1e-5 to 1e-4 from those here; clmm and polr stop where their optimisers stop, 1e-6 to 3e-5 from
+// the optimum in the estimates, summaries and emmeans (observed), and the tolerances are about 5 to 10 times that.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { clm, clmAnova, clmConfint, clmNominalTest, clmPredict, clmScaleTest, clmSummary, clmVcov, polr } from "../src/entries/regression.js";

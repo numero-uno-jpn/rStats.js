@@ -1,17 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { digamma, psigamma, trigamma } from "../src/index.js";
-import { hasFixture, num } from "./helpers/fixture.js";
+import { num } from "./helpers/fixture.js";
 import { referenceSuite } from "./helpers/mpmath.js";
 import { fixtureSuite } from "./helpers/suite.js";
 
 // R fixtures from oracle/psigamma.R (npm run oracle -- psigamma). Where R is inaccurate or returns NaN (x < 0
 // with deriv >= 6, and overflow near 0), the cases pass by the mpmath values in <name>.ref.json.
 // The tolerance of psigamma is that of the mpmath comparison below
-if (hasFixture("digamma")) {
-  fixtureSuite({ name: "digamma", tolerance: 1e-14, call: (a) => digamma(num(a.x)) });
-  fixtureSuite({ name: "trigamma", tolerance: 1e-14, call: (a) => trigamma(num(a.x)) });
-  fixtureSuite({ name: "psigamma", tolerance: 2e-14, call: (a) => psigamma(num(a.x), num(a.deriv)) });
-}
+fixtureSuite({ name: "digamma", tolerance: 1e-14, call: (a) => digamma(num(a.x)) });
+fixtureSuite({ name: "trigamma", tolerance: 1e-14, call: (a) => trigamma(num(a.x)) });
+fixtureSuite({ name: "psigamma", tolerance: 2e-14, call: (a) => psigamma(num(a.x), num(a.deriv)) });
 
 referenceSuite({ name: "digamma", tolerance: 1e-14, call: (a) => digamma(num(a.x)) });
 referenceSuite({ name: "trigamma", tolerance: 1e-14, call: (a) => trigamma(num(a.x), { rCompatible: false }) });

@@ -6,7 +6,8 @@ describe("review 18", () => {
   it("dnbinom with size + mu beyond the largest double", () => {
     // p = q = 0.5 (both were 0): P[X = 0] = 0.5^1e308 = 0 (R 4.5.2 gives 1)
     expect(dnbinom(0, 1e308, { mu: 1e308 })).toBe(0);
-    expect(dnbinom(0, 1e308, { mu: 1e308, log: true })).toBeCloseTo(-1e308 * Math.LN2, -300);
+    // (size log(1/2) to the rounding: 2.2e-16 relative to the product of the doubles; toBeCloseTo(..., -300) allowed 7e-9 before)
+    expect(Math.abs(dnbinom(0, 1e308, { mu: 1e308, log: true }) / (-1e308 * Math.LN2) - 1)).toBeLessThan(4 * Number.EPSILON);
   });
   it("the hypergeometric of a population far larger than the draws is the binomial", () => {
     // R 4.5.2 gives NaN (m + n overflows)

@@ -3,6 +3,7 @@
 // the standard deviation where the variance overflows), and wilcox (log probabilities below 1e-612, mn beyond 2^53).
 import { describe, expect, it } from "vitest";
 import { distSummary, dwilcox, pbeta, ppareto, pwilcox, qbeta, qpareto, qwilcox } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 describe("review 45: distribution functions", () => {
   it("DIST-001: ppareto counts the point mass at b when a is infinite", () => {
@@ -33,13 +34,14 @@ describe("review 45: distribution functions", () => {
     expect(qbeta(0.5, 1, 1.7e308) / (Math.LN2 / 1.7e308)).toBeCloseTo(1, 12);
   });
   it("DIST-008: wilcox with mn beyond 2^53 is NaN at once", () => {
-    // the table loop ran m times for a table of one entry (about 50 minutes for m = 1e12)
-    const t0 = performance.now();
-    expect(dwilcox(0, 1e12, 1e12)).toBeNaN();
-    expect(pwilcox(0, 1e12, 1e12)).toBeNaN();
-    expect(qwilcox(0.5, 1e12, 1e12)).toBeNaN();
-    expect(dwilcox(0, 2 ** 27, 2 ** 27)).toBeNaN();
-    expect(performance.now() - t0).toBeLessThan(1000);
+    // the table loop ran m times for a table of one entry (about 50 minutes for m = 1e12); well under 1 ms now (the
+    // limit is a guard, test/helpers/timing.ts)
+    expectWithin(1000, () => {
+      expect(dwilcox(0, 1e12, 1e12)).toBeNaN();
+      expect(pwilcox(0, 1e12, 1e12)).toBeNaN();
+      expect(qwilcox(0.5, 1e12, 1e12)).toBeNaN();
+      expect(dwilcox(0, 2 ** 27, 2 ** 27)).toBeNaN();
+    }, "wilcox mn > 2^53");
   });
 });
 

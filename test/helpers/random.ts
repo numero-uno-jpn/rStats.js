@@ -58,12 +58,14 @@ export interface RandomSpec {
   isSummary?: (args: RandomCase["args"]) => boolean;
   /**
    * Cases whose values deliberately differ from R's (docs/differences-from-r.md): a reason when they do. Only allowed
-   * when the uniform drawn next is R's, so the stream stays R's
+   * when the uniform drawn next is R's, so the stream stays R's. The counts and reasons are printed; the suite fails
+   * when it excludes no case
    */
   knownDifference?: (args: RandomCase["args"], actual: number[]) => string | undefined;
   /**
    * Cases where R's stream cannot be kept, because R's algorithm accepts or rejects differently (docs/differences-from-r.md):
-   * a reason when the case is one of them. Its values and the uniform drawn next may then differ from R's
+   * a reason when the case is one of them. Its values and the uniform drawn next may then differ from R's (the suite
+   * fails when no case needs it)
    */
   streamDifference?: (args: RandomCase["args"]) => string | undefined;
 }
@@ -76,6 +78,8 @@ export function randomSuite(specs: RandomSpec[]): void {
         const failures: string[] = [];
         let values = 0;
         let maxRel = 0;
+        let knownUsed = 0;
+        let streamUsed = 0;
         const errors: number[] = [];
         const known = new Map<string, number>();
         const t0 = performance.now();
@@ -100,6 +104,7 @@ export function randomSuite(specs: RandomSpec[]): void {
             const reason = spec.knownDifference?.(c.args, actual);
             if (reason !== undefined) {
               known.set(reason, (known.get(reason) ?? 0) + 1);
+              knownUsed++;
               continue;
             }
           }
@@ -107,6 +112,7 @@ export function randomSuite(specs: RandomSpec[]): void {
             const reason = spec.streamDifference?.(c.args);
             if (reason !== undefined) {
               known.set(reason, (known.get(reason) ?? 0) + 1);
+              streamUsed++;
               continue;
             }
           }
@@ -119,12 +125,19 @@ export function randomSuite(specs: RandomSpec[]): void {
             );
           }
         }
-        console.log(`${spec.name}: ${fixture.cases.length} cases, ${values} values, max relative error ${maxRel.toExponential(2)}`);
+        const notes = [...known].map(([r, n]) => `, ${n} excluded as known differences (${r})`).join("");
+        console.log(`${spec.name}: ${fixture.cases.length} cases, ${values} values, max relative error ${maxRel.toExponential(2)}${notes}`);
         if (precisionMode !== undefined) {
           writePrecision(summarize(spec.name, errors, failures.length, performance.now() - t0));
           return;
         }
         expect(failures, `${failures.length} case(s) differ from R:\n${failures.slice(0, 15).join("\n")}`).toHaveLength(0);
+        // A known difference that no case needs any more fails, so that a reason that no longer applies is removed
+        const unused = [
+          spec.knownDifference !== undefined && knownUsed === 0 ? "knownDifference" : undefined,
+          spec.streamDifference !== undefined && streamUsed === 0 ? "streamDifference" : undefined,
+        ].filter((u) => u !== undefined);
+        expect(unused, `${spec.name}: known differences that no case needs`).toEqual([]);
       });
     });
   }

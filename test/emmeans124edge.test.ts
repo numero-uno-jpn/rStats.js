@@ -8,6 +8,7 @@ import { glm, lm } from "../src/index.js";
 import { glmer } from "../src/entries/mixed.js";
 import { manova } from "../src/entries/multivariate.js";
 import { contrast, emmeans, emmSummary, emmTest, jointTests, pairs, refGrid, regrid, type EmmSummary } from "../src/entries/emmeans.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/emmeans124.json", import.meta.url), "utf8")) as Record<string, any>;
 const o = fx.edge;
@@ -161,10 +162,8 @@ describe("other edges", () => {
     const dg = Array.from({ length: n }, (_, i) => `d${String(Math.floor(i / 6)).padStart(2, "0")}`);
     const yy = Array.from({ length: n }, (_, i) => 10 + Math.sin(i) + Math.floor(i / 60));
     const f = lm("y ~ r + dd", { r: rt, dd: dg, y: yy });
-    const t0 = performance.now();
-    const er = emmSummary(emmeans(f, "r"));
-    const ed = emmSummary(emmeans(f, "dd"));
-    expect(performance.now() - t0).toBeLessThan(5000);
+    // (about 0.1 s; the limit is a guard, test/helpers/timing.ts)
+    const [er, ed] = expectWithin(5000, () => [emmSummary(emmeans(f, "r")), emmSummary(emmeans(f, "dd"))], "nests");
     expect(ed.data.dd!.length).toBe(60);
     for (let k = 0; k < 6; k++) {
       const m = (ed.data.emmean as number[]).filter((_, i) => ed.data.r![i] === `r${k}`);

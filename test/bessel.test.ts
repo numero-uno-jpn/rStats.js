@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { besselI, besselJ, besselK, besselY } from "../src/index.js";
-import { bool, hasFixture, num } from "./helpers/fixture.js";
+import { bool, num } from "./helpers/fixture.js";
 import { loadReference, referenceSuite } from "./helpers/mpmath.js";
 import { fixtureSuite } from "./helpers/suite.js";
 
@@ -24,22 +24,20 @@ function cancellation(name: string): (args: Record<string, string | boolean>, e:
 
 // R fixtures from oracle/bessel.R (npm run oracle -- bessel). Where R is inaccurate, the cases pass by the
 // mpmath values in <name>.ref.json
-if (hasFixture("besselI")) {
-  fixtureSuite({ name: "besselI", tolerance: 1e-14, call: (a) => besselI(num(a.x), num(a.nu), opt(a)) });
-  fixtureSuite({ name: "besselK", tolerance: 1e-14, call: (a) => besselK(num(a.x), num(a.nu), opt(a)) });
-  fixtureSuite({
-    name: "besselJ",
-    tolerance: 1e-14,
-    call: (a) => besselJ(num(a.x), num(a.nu)),
-    knownDifference: cancellation("besselJ"),
-  });
-  fixtureSuite({
-    name: "besselY",
-    tolerance: 1e-14,
-    call: (a) => besselY(num(a.x), num(a.nu)),
-    knownDifference: cancellation("besselY"),
-  });
-}
+fixtureSuite({ name: "besselI", tolerance: 1e-14, call: (a) => besselI(num(a.x), num(a.nu), opt(a)) });
+fixtureSuite({ name: "besselK", tolerance: 1e-14, call: (a) => besselK(num(a.x), num(a.nu), opt(a)) });
+fixtureSuite({
+  name: "besselJ",
+  tolerance: 1e-14,
+  call: (a) => besselJ(num(a.x), num(a.nu)),
+  knownDifference: cancellation("besselJ"),
+});
+fixtureSuite({
+  name: "besselY",
+  tolerance: 1e-14,
+  call: (a) => besselY(num(a.x), num(a.nu)),
+  knownDifference: cancellation("besselY"),
+});
 
 referenceSuite({ name: "besselI", tolerance: 1e-14, call: (a) => besselI(num(a.x), num(a.nu), opt(a)) });
 referenceSuite({ name: "besselK", tolerance: 1e-14, call: (a) => besselK(num(a.x), num(a.nu), opt(a)) });

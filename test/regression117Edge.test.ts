@@ -4,6 +4,9 @@ import { betareg, betaregPredict, tobit, loglin, loglm } from "../src/entries/re
 
 // The first pass over the edge cases (experiments/regression117-edge.R, x86_64 R): R's values where R fits, and
 // exact scale equivariance where R fails (log 27-29)
+//
+// Tolerances: betareg's and tobit's fits stop where R's optimisers stop (betareg's BFGS and Fisher scoring, survreg's
+// Newton), so the coefficients are compared to 1e-6 (1e-5 for an all-censored level).
 const R = JSON.parse(readFileSync(new URL("../experiments/regression117-edge.json", import.meta.url), "utf8")) as Record<string, any>;
 const d = JSON.parse(readFileSync(new URL("./fixtures/betareg.json", import.meta.url), "utf8")).data.d as Record<string, number[]>;
 const coef = (r: ReturnType<typeof betareg>) => [...r.coefficients.mean, ...r.coefficients.precision];

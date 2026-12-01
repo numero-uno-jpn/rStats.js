@@ -39,6 +39,8 @@ describe("polyroot", () => {
     sameSet(polyroot([1, 0, 1]), R.conj_pair_order, 1e-12);
   });
   it("multiple and clustered roots to the problem's sensitivity", () => {
+    // A root of multiplicity m moves by about ε^(1/m) under rounding of the coefficients (1e-2 for m = 8, 6e-6 for 3,
+    // 1e-4 for 4), for R's roots as for these: the tolerances are of that order
     sameSet(polyroot([1, 8, 28, 56, 70, 56, 28, 8, 1]), R.binom8, 1e-1);
     sameSet(polyroot([-1, 3, -3, 1]), R.multiple3, 1e-4);
     sameSet(polyroot([1, -4, 6, -4, 1]), R.multiple4, 1e-3);

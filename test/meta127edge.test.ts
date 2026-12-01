@@ -1,10 +1,14 @@
 // 1.27.0's edge cases: scales of the counts, estimates, variances and moderators near the ends of the doubles,
 // common values, zero and degenerate tables, one or two studies, boundaries of the components, large k (against R's
 // values from experiment 6 where R is right, and the invariances where R breaks: experiments/meta127-log.md).
+//
+// Tolerances: where R fits, its optimisers (nlminb in rma.mv, rma.glmm's) stop 1e-9 to 3e-5 from the optimum (observed),
+// and the comparisons allow 3e-8 to 1e-3, about 5 to 30 times that.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { escalc, ranktest, rma, rmaGlmm, rmaMh, rmaMv, rmaPeto, robustRma, vcalc, confintRmaMv } from "../src/entries/tests.js";
 import { labbePlotData } from "../src/entries/plot.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/meta127.json", import.meta.url), "utf8")) as Record<string, any>;
 const E = fx.edge1, K = fx.mv1.konst, B = fx.mh1.bcgData;
@@ -158,9 +162,8 @@ describe("rma.mv at the ends", () => {
     let s = 1;
     const rnd = (): number => { s = (s * 69069 + 1) % 4294967296; return s / 4294967296; };
     for (let i = 0; i < n; i++) { d.a.push(Math.floor(i / 40)); d.b.push(Math.floor(i / 8)); d.c.push(Math.floor(i / 2)); y.push(rnd() - 0.5 + (Math.floor(i / 40) % 3) * 0.2); v.push(0.01 + 0.05 * rnd()); }
-    const t0 = Date.now();
-    const f = rmaMv(y, v, { random: "~ 1 | a/b/c", data: d });
-    expect(Date.now() - t0).toBeLessThan(60000);
+    // (about 0.4 s; the limit is a guard against an optimiser that does not stop, test/helpers/timing.ts)
+    const f = expectWithin(10000, () => rmaMv(y, v, { random: "~ 1 | a/b/c", data: d }), "rmaMv");
     expect(f.sigma2).toHaveLength(3);
     expect(f.sigma2.every((x) => x >= 0)).toBe(true);
     expect(Number.isFinite(f["fit.stats"].REML.ll)).toBe(true);
@@ -193,13 +196,14 @@ describe("rma's formula moderators (Choice 11)", () => {
 describe("rma.glmm, ranktest at the ends", () => {
   it("counts x 100, k = 2, PLO with zeros (R)", () => {
     const big = rmaGlmm({ measure: "OR", ai: B.a.map((x: number) => x * 100), bi: B.b.map((x: number) => x * 100), ci: B.c.map((x: number) => x * 100), di: B.d.map((x: number) => x * 100) });
+    // (rma.glmm's optimiser stops early: 3e-5, 0 and 1.5e-6 observed in the three fits)
     expect(rel(big.beta[0]!, E.glmmBig.beta)).toBeLessThan(1e-4);
     expect(rel(big["QE.LRT"], E.glmmBig.QL)).toBeLessThan(1e-11);
     const two = rmaGlmm({ measure: "OR", ai: [4, 6], bi: [119, 300], ci: [11, 29], di: [128, 274] });
     expect(rel(two.beta[0]!, E.glmmTwo.beta)).toBeLessThan(1e-5);
     expect(two.tau2).toBeLessThan(1e-6);
     const plo = rmaGlmm({ measure: "PLO", xi: [0, 3, 5, 0], ni: [20, 30, 25, 18] });
-    expect(rel(plo.beta[0]!, E.glmmPLO0.beta)).toBeLessThan(1e-3);
+    expect(rel(plo.beta[0]!, E.glmmPLO0.beta)).toBeLessThan(2e-5);
     expect(() => rmaGlmm({ measure: "OR", ai: [0, 0, 0], bi: [20, 30, 25], ci: [2, 5, 3], di: [18, 25, 22], model: "CM.EL" })).toThrow("Cannot fit");
   });
   it("CM.EL with large tables (the noncentral hypergeometric sums) and EE at the scale of the counts", () => {
