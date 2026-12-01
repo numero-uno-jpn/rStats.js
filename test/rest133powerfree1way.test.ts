@@ -64,6 +64,19 @@ describe("powerFree1wayTest: the exact expected information (R: simulated, withi
     const s = readFileSync(new URL("../experiments/rest133-power-free1way3.json", import.meta.url), "utf8");
     if (s.trim() === "") return;
     const L = JSON.parse(s);
-    if (L.base?.power !== undefined) near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power, L.base.power, 0.003);
+    // nsim = 3000: within 0.1 % for every design
+    near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power, L.base.power, 0.001);
+    near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2, alternative: "greater" }).power, L.greater.power, 0.001);
+    near(powerFree1wayTest(15, { delta: 0.6, allocRatio: 2, link: "probit" }).power, L.probit.power, 0.001);
+    near(powerFree1wayTest(20, { delta: 0.7, link: "cloglog" }).power, L.cloglog.power, 0.001);
+    near(powerFree1wayTest(10, { delta: [0.5, 1] }).power, L.K3.power, 0.001);
+    near(powerFree1wayTest(12, { prob: [0.1, 0.2, 0.3, 0.4], delta: 1 }).power, L.prob.power, 0.001);
+    near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2, mu: 0.3 }).power, L.mu.power, 0.001);
+    expect(powerFree1wayTest(null, { delta: Math.log(3), power: 0.8 }).n).toBe(L.solve_n.n);
+    near(powerFree1wayTest(42, { delta: Math.log(3) }).power, L.solve_n_42.power, 0.002);
+    // R fails to bracket the shift for power 0.9 with n = 20; rStats.js solves it
+    expect(L.solve_delta.error).toMatch(/extending the interval/);
+    // strata_ratio is given for the blocks after the first (R: an error for one value per block)
+    expect(L.blocks.error).toBe("invalid argument 'strata_ratio'");
   });
 });

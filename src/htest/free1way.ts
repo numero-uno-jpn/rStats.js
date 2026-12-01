@@ -842,7 +842,7 @@ export interface Free1wayDesign {
   allocRatio?: number | readonly number[];
   /** The number of blocks. Default: the number of `prob` arrays, or 1. */
   blocks?: number;
-  /** The size of each block relative to the first (one value per block, the first 1; recycled). Default `1`. */
+  /** The size of each block after the first relative to the first (recycled over the blocks after the first, as R). Default `1`. */
   strataRatio?: number | readonly number[];
   /** The true shifts of the groups after the first (one per group). Default `0` (two groups). */
   delta?: number | readonly number[];
@@ -867,7 +867,7 @@ function designOf(n: number, d: Free1wayDesign, fn: string): DesignCells {
     return Array.from({ length: len }, (_, i) => a[i % a.length]!);
   };
   const alloc = [1, ...rec(d.allocRatio, K - 1, 1)];
-  const strata = rec(d.strataRatio, nb, 1);
+  const strata = [1, ...rec(d.strataRatio, nb - 1, 1)];
   const sizes = Array.from({ length: nb }, (_, b) => alloc.map((a) => {
     const m = n * strata[b]! * a;
     if (!(Math.abs(m - Math.round(m)) < 1e-9 && Math.round(m) >= 1)) throw new RangeError(`${fn}: the group sizes n * strataRatio * allocRatio must be positive integers`);

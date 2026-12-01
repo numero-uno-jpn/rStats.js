@@ -1020,9 +1020,9 @@
     "ja": "各ブロックの対照群の分布で、順序のある区分の確率です (1 つの配列、またはブロックごとに 1 つ)。既定は連続の対照群で (0, 1) の一様分布 (rfree1way)、または等確率の n 個の区分 (powerFree1wayTest、R の rep(1 / n, n))。"
   },
   "Free1wayDesign.strataRatio#summary": {
-    "hash": "173743cd77e5",
-    "en": "The size of each block relative to the first (one value per block, the first 1; recycled). Default `1`.",
-    "ja": "最初のブロックに対する各ブロックの大きさの比です (ブロックごとに 1 つで最初は 1、循環して使います)。既定は `1`。"
+    "hash": "58546b993275",
+    "en": "The size of each block after the first relative to the first (recycled over the blocks after the first, as R). Default `1`.",
+    "ja": "最初のブロックに対する、2 つ目以降の各ブロックの大きさの比です (2 つ目以降のブロックに循環して使います。R と同じ)。既定は `1`。"
   },
   "Free1wayLink#summary": {
     "hash": "a9331aca54b0",
