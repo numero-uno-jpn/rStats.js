@@ -654,6 +654,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `polycor::polychor()` | `polychor` | 2 つの順序変数のポリコリック相関 |
 | `polycor::polyserial()` | `polyserial` | 数値変数と順序変数のポリシリアル相関 |
 | `power.anova.test()` | `powerAnovaTest` | 釣り合い型一元配置分散分析の F 検定の検出力、または与えた検出力に対するほかの量のいずれか |
+| `power.free1way.test()` | `powerFree1wayTest` | free1way の Wald 検定の検出力、または必要な大きさやずれ (期待情報量を正確に計算)。 |
 | `power.prop.test()` | `powerPropTest` | 2 つの比率の検定の検出力、または与えた検出力に対する標本サイズ、確率の一方、有意水準のいずれか |
 | `pROC::power.roc.test()` | `powerRocTest` | ROC 曲線の下の面積の検定の検出力と標本サイズ |
 | `power.t.test()` | `powerTTest` | 1 標本または 2 標本 t 検定の検出力、または与えた検出力に対する標本サイズ、差、標準偏差、有意水準のいずれか |
@@ -685,6 +686,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `metafor::regtest()` | `regtest` | 回帰モデルによるファンネルプロットの非対称性の検定 |
 | `residuals.survreg()` | `survregResiduals` | パラメトリック生存時間回帰モデルの残差 (応答、deviance、working、dfbeta、影響度など) |
 | `residuals()` | `glmResiduals` | `glm` で当てはめた一般化線形モデルの残差 (1 行に 1 つ) |
+| `rfree1way()` | `rfree1way` | 半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。 |
 | `metafor::rma.glmm()` | `rmaGlmm` | 一般化線形混合モデルによるメタ分析: 研究の固定効果・変量効果 (UM.FS・UM.RS) と条件付きモデル (CM.EL は非心超幾何の厳密な尤度、CM.AL はその二項近似)、率比・ロジット割合・対数率 |
 | `metafor::rma.mh()` | `rmaMh` | Mantel-Haenszel 法による等効果のメタ分析: 2x2 表のオッズ比・リスク比・リスク差と、人時データの率比・率差、CMH 検定と Tarone の異質性の検定 |
 | `metafor::rma.mv()` | `rmaMv` | 多層・多変量のメタ分析: ~ 1 \| id の項 (入れ子も) と CS・HCS・UN・ID・DIAG・AR・HAR の構造の ~ inner \| outer の項、標本誤差の共分散行列 V、ML と REML、成分の固定 |

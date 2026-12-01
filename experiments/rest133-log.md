@@ -438,3 +438,24 @@ The checks are test/rest133strata.test.ts.
   a clear error. Only Wald tests and intervals, as R.
 
 The checks are test/rest133free1way2.test.ts.
+
+## 9. rfree1way and power.free1way.test (session 52, 2026-12-01; rest133-rfree1way.R, -power-free1way.R, -2.R, -3.R)
+
+- The help page (read as text): rfree1way(n, prob, alloc_ratio, blocks, strata_ratio, delta, offset, link) and
+  power.free1way.test(n, prob = rep(1/n, n), ..., nsim = 100, seed): "the power function relies on a simulation-based
+  approximation of the Hessian".
+- **rfree1way's stream**, from its output after set.seed against candidates: the control outcomes are runif's values
+  themselves (delta 0: exactly runif(6)); group k's are G(Q(U) + delta_k) (delta 1: plogis(qlogis(u) + 1)); one uniform
+  per row, the groups in order and within them the blocks ("Control", "B"; "block1", "block2"); with `prob` the class of
+  G(Q(U) + delta) under the cumulative probabilities ("Y1", "Y2", ...). Every probe exact (5e-16).
+- **power.free1way.test**: its one-sided power gives ncp = qnorm(power) + qnorm(1 - alpha) = 1.92 for seed 4 and nsim 1,
+  which reproduces its two-sided power and the one at alpha 0.01: a Wald test with ncp = (delta - mu) sqrt(I). R's I
+  (3.0587, 3.0658, 3.0586, 3.0772 for seeds 4 and 5, nsim 1 and 2) varies little, much less than the profile information
+  of one simulated data set of 45 (2.43 to 3.08, at the MLE or at the true parameters, with prob = rep(1/n, n) as R's
+  default), and lies within 1 % of the **exact expected information** at the true parameters (3.0888): so R approximates
+  the expected information by simulation, in a way not found (its stream). Implemented with the exact expected
+  information (the expected counts of each class as a table's weights, the steps profiled out): 0.48842 against R's
+  0.48813 with nsim 100; the sample size for power 0.8 is 43 as R's. Documented as R's approximation of this value.
+- offset (rfree1way) is not offered (its sign and use were not probed).
+
+The checks are test/rest133powerfree1way.test.ts.

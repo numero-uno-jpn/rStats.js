@@ -853,5 +853,7 @@
   "dummyCoef": "すべての水準に展開した係数。",
   "free1way": "セミパラメトリックな一元配置 (潜在尺度のずれの検定と推定)。",
   "free1waySummary": "free1way の係数の表と 4 つの検定。",
-  "free1wayConfint": "free1way の係数の信頼区間 (検定の反転、PI・OVL)。"
+  "free1wayConfint": "free1way の係数の信頼区間 (検定の反転、PI・OVL)。",
+  "rfree1way": "半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。",
+  "powerFree1wayTest": "free1way の Wald 検定の検出力、または必要な大きさやずれ (期待情報量を正確に計算)。"
 }

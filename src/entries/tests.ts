@@ -504,4 +504,4 @@ export {
 } from "../meta/rmaMvProfile.js";
 export { vcalc, type VcalcOptions, type VcalcResult } from "../meta/vcalc.js";
 export { ranktest, type RanktestOptions, type RanktestResult } from "../meta/ranktest.js";
-export { free1way, free1waySummary, free1wayConfint, type Free1wayLink, type Free1wayOptions, type Free1wayResult, type Free1wayTest, type Free1waySummary, type Free1wayConfintOptions } from "../htest/free1way.js";
+export { free1way, free1waySummary, free1wayConfint, rfree1way, powerFree1wayTest, type Free1wayDesign, type PowerFree1wayOptions, type Free1wayLink, type Free1wayOptions, type Free1wayResult, type Free1wayTest, type Free1waySummary, type Free1wayConfintOptions } from "../htest/free1way.js";

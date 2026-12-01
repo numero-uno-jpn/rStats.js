@@ -989,6 +989,41 @@
     "en": "The scale: \"shift\" (delta, default), \"PI\" (= \"AUC\": the probability that the second group is larger on the latent scale), \"OVL\" (the overlap of the latent densities).",
     "ja": "尺度です: \"shift\" (delta、既定)、\"PI\" (= \"AUC\": 潜在尺度で 2 番目の群の方が大きい確率)、\"OVL\" (潜在密度の重なり) です。"
   },
+  "Free1wayDesign#summary": {
+    "hash": "140bb56b5c87",
+    "en": "Options of {@link rfree1way} and {@link powerFree1wayTest}: the design of a semiparametric one-way layout.",
+    "ja": "{@link rfree1way} と {@link powerFree1wayTest} のオプションで、半パラメトリックな一元配置の計画です。"
+  },
+  "Free1wayDesign.allocRatio#summary": {
+    "hash": "6aeb9eb0b186",
+    "en": "The size of each but the first group relative to the control group (recycled). Default `1`.",
+    "ja": "最初の群 (対照群) に対する、それ以外の各群の大きさの比です (循環して使います)。既定は `1`。"
+  },
+  "Free1wayDesign.blocks#summary": {
+    "hash": "dfef6b7a37c1",
+    "en": "The number of blocks. Default: the number of `prob` arrays, or 1.",
+    "ja": "ブロックの数です。既定は `prob` の配列の数、または 1。"
+  },
+  "Free1wayDesign.delta#summary": {
+    "hash": "866d47ae84de",
+    "en": "The true shifts of the groups after the first (one per group). Default `0` (two groups).",
+    "ja": "最初より後の群の真のずれです (群ごとに 1 つ)。既定は `0` (2 群)。"
+  },
+  "Free1wayDesign.link#summary": {
+    "hash": "4a0641528323",
+    "en": "The link. Default `\"logit\"`.",
+    "ja": "リンクです。既定は `\"logit\"`。"
+  },
+  "Free1wayDesign.prob#summary": {
+    "hash": "5c1e94bb1f83",
+    "en": "The control distribution of each block: the probabilities of its ordered classes (one array, or one per block).\nDefault: continuous controls, uniform on (0, 1) (rfree1way), or n equally likely classes (powerFree1wayTest, R's\nrep(1 / n, n)).",
+    "ja": "各ブロックの対照群の分布で、順序のある区分の確率です (1 つの配列、またはブロックごとに 1 つ)。既定は連続の対照群で (0, 1) の一様分布 (rfree1way)、または等確率の n 個の区分 (powerFree1wayTest、R の rep(1 / n, n))。"
+  },
+  "Free1wayDesign.strataRatio#summary": {
+    "hash": "173743cd77e5",
+    "en": "The size of each block relative to the first (one value per block, the first 1; recycled). Default `1`.",
+    "ja": "最初のブロックに対する各ブロックの大きさの比です (ブロックごとに 1 つで最初は 1、循環して使います)。既定は `1`。"
+  },
   "Free1wayLink#summary": {
     "hash": "a9331aca54b0",
     "en": "The link of {@link free1way}: the distribution G of the latent shift model.",
@@ -1743,6 +1778,31 @@
     "hash": "e551d05a8831",
     "en": "Time base (one sample) or expected first count under the null hypothesis (two samples).",
     "ja": "時間の基準 (1 標本)、または帰無仮説の下での最初の度数の期待値 (2 標本)。"
+  },
+  "PowerFree1wayOptions#summary": {
+    "hash": "c20e152efc22",
+    "en": "Options for {@link powerFree1wayTest}.",
+    "ja": "{@link powerFree1wayTest} のオプションです。"
+  },
+  "PowerFree1wayOptions.alternative#summary": {
+    "hash": "0836aef0e8f5",
+    "en": "\"two.sided\" (default), \"less\" or \"greater\" (one shift only).",
+    "ja": "\"two.sided\" (既定)、\"less\"、\"greater\" (ずれが 1 つのときだけ) のいずれかです。"
+  },
+  "PowerFree1wayOptions.mu#summary": {
+    "hash": "9ddedca88136",
+    "en": "The shifts under the null hypothesis. Default `0`.",
+    "ja": "帰無仮説のずれです。既定は `0`。"
+  },
+  "PowerFree1wayOptions.power#summary": {
+    "hash": "33ab9f08b963",
+    "en": "The power to reach: give it without `n` (or without `delta`) to solve for that.",
+    "ja": "達成したい検出力です。`n` を (または `delta` を) 与えずに指定すると、それを解きます。"
+  },
+  "PowerFree1wayOptions.sigLevel#summary": {
+    "hash": "e27084cbbc46",
+    "en": "The significance level. Default `0.05`.",
+    "ja": "有意水準です。既定は `0.05`。"
   },
   "PowerRocTestOptions#summary": {
     "hash": "20875e901a18",
@@ -3949,6 +4009,21 @@
     "en": "Exact test of a Poisson rate, or comparison of two Poisson rates. Equivalent to R's `poisson.test()`.",
     "ja": "ポアソン率についての正確検定、または 2 つのポアソン率の比較です。R の `poisson.test()` と同等です。"
   },
+  "powerFree1wayTest#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerFree1wayTest#@throws": {
+    "hash": "5c1084c5333c",
+    "en": "RangeError for a design that is not valid, or n and power both missing.",
+    "ja": "計画が正しくない場合、または n と検出力の両方がない場合は RangeError です。"
+  },
+  "powerFree1wayTest#summary": {
+    "hash": "d8a38bba1321",
+    "en": "The power of the Wald test of free1way's shifts, or the control group's size or the shift for a given power.\nEquivalent to R's `power.free1way.test()`. The power comes from the expected (Fisher) information at the true shifts,\ncomputed exactly from the design's class probabilities (the steps of each block profiled out), where R approximates\nthat information by `nsim` simulated data sets: R's values vary with the seed by about 1 % and approach rStats.js's as\nnsim grows. Two groups: the normal approximation with ncp (delta - mu) sqrt(I); more groups: the noncentral\nchi-squared with ncp (delta - mu)' I (delta - mu). Solving for n gives the smallest integer n reaching the power.",
+    "ja": "free1way のずれの Wald 検定の検出力、または与えた検出力に必要な対照群の大きさやずれです。R の `power.free1way.test()` と同等です。検出力は真のずれでの期待 (Fisher) 情報量から求め、計画の区分の確率から正確に計算します (各ブロックの段は縮約して除きます)。R はこの情報量を `nsim` 個の模擬データで近似するので、R の値は種によって約 1 % 揺らぎ、nsim を増やすと rStats.js の値に近づきます。2 群では ncp (delta - mu) sqrt(I) の正規近似、3 群以上では ncp (delta - mu)' I (delta - mu) の非心カイ二乗分布です。n を解くと、検出力に達する最小の整数 n を返します。"
+  },
   "powerRocTest(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -4063,6 +4138,21 @@
     "hash": "8f3c2b48b491",
     "en": "Quade test from a formula and a data frame. As R's `quade.test(formula, data)`: `\"y ~ w | b\"` with the\ngroups `w` and the blocks `b`. The rows where `y`, `w` or `b` is missing are dropped first; then every combination\nof group and block must occur exactly once (else the error `not an unreplicated complete block design`).",
     "ja": "式とデータフレームから行う Quade の検定です。R の `quade.test(formula, data)` と同じく、`\"y ~ w | b\"` では、群 `w` とブロック `b` を使います。\nまず、`y`、`w`、`b` のどれかが欠測している行を除きます。\nその後、群とブロックの各組み合わせがちょうど 1 回ずつ現れる必要があります (そうでない場合は、エラー `not an unreplicated complete block design` になります)。"
+  },
+  "rfree1way#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "rfree1way#@throws": {
+    "hash": "1717acbc11e3",
+    "en": "RangeError for sizes that are not positive integers, or an unknown link.",
+    "ja": "大きさが正の整数でない場合、またはリンクが不明な場合は RangeError です。"
+  },
+  "rfree1way#summary": {
+    "hash": "3dabdb98588e",
+    "en": "Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or\nclasses with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U (a latent shift on the\nlink's scale). Equivalent to R's `rfree1way()`. The outcomes come from rStats.js's random stream in R's order (one\nuniform per row: the groups in order, within them the blocks), so they are R's after the same {@link setSeed}.\nReturns the columns: y (numbers, or the class labels \"Y1\", \"Y2\", ...), groups (\"Control\", \"B\", \"C\", ...) and blocks\n(\"block1\", ...) when there are several.",
+    "ja": "半パラメトリックな一元配置からの標本です。各ブロックで、対照群の値は (0, 1) の一様分布 (または確率 `prob` の区分) で、群 k の値は一様乱数 U に対する G(Q(U) + delta_k) です (リンクの尺度での潜在的なずれ)。R の `rfree1way()` と同等です。値は rStats.js の乱数の流れから R と同じ順序 (行ごとに一様乱数を 1 つ。群の順に、その中でブロックの順) で取るので、同じ {@link setSeed} の後は R と同じ値になります。列 y (数値、または区分のラベル \"Y1\"、\"Y2\"、…)、groups (\"Control\"、\"B\"、\"C\"、…)、ブロックが複数あれば blocks (\"block1\"、…) を返します。"
   },
   "roc(0)#@example": {
     "hash": "f2167be5edf2",

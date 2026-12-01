@@ -1565,9 +1565,9 @@
     "ja": "線形モデルまたは aov の当てはめについて、応答を各項へ射影したものです (分散分析表と同じく逐次)。列を足し合わせると応答になり、列の平方和は逐次平方和になります。R の `proj()` と同等です。重みが 0 の観測値は 0 の行になります (R ではここで失敗します)。"
   },
   "proj(1)#summary": {
-    "hash": "a3d86f810c09",
-    "en": "The projections of the response onto the terms of each error stratum of an aov fit with an Error() term: one table\nper stratum (\"(Intercept)\", the strata of the Error() terms, \"Within\"), the columns of all strata adding up to the\nresponse. Equivalent to R's `proj()` of an aovlist.",
-    "ja": "Error() 項のある aov の当てはめについて、応答を誤差の各層の項へ射影したものです。層ごとに 1 つの表を返し (\"(Intercept)\"、Error() の項の層、\"Within\")、すべての層の列を足し合わせると応答になります。R の aovlist に対する `proj()` と同等です。"
+    "hash": "59eb045c5faa",
+    "en": "The projections of the response onto the terms of each error stratum of an aov fit with an Error() term: one table\nper stratum (\"(Intercept)\", the strata of the Error() terms, \"Within\"), the columns of all strata adding up to the\nresponse, as R's proj of an aovlist.",
+    "ja": "Error() 項のある aov の当てはめについて、応答を誤差の各層の項へ射影したものです。層ごとに 1 つの表を返し (\"(Intercept)\"、Error() の項の層、\"Within\")、すべての層の列を足し合わせると応答になります。R の aovlist に対する proj と同じです。"
   },
   "replications#@example": {
     "hash": "f2167be5edf2",

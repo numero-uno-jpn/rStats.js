@@ -654,6 +654,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `polycor::polychor()` | `polychor` | Polychoric correlation of two ordinal variables. |
 | `polycor::polyserial()` | `polyserial` | Polyserial correlation of a numeric variable and an ordinal one. |
 | `power.anova.test()` | `powerAnovaTest` | Power of the F test of a balanced one-way analysis of variance, or one of the other quantities for a given power. |
+| `power.free1way.test()` | `powerFree1wayTest` | The power of the Wald test of free1way's shifts, or the control group's size or the shift for a given power. |
 | `power.prop.test()` | `powerPropTest` | Power of the test of two proportions, or the sample size, a probability or the significance level for a given power. |
 | `pROC::power.roc.test()` | `powerRocTest` | Power and sample size of tests of the area under ROC curves. |
 | `power.t.test()` | `powerTTest` | Power of a one- or two-sample t test, or the sample size, difference, standard deviation or significance level for a given power. |
@@ -685,6 +686,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `metafor::regtest()` | `regtest` | Tests for funnel-plot asymmetry using a regression model. |
 | `residuals.survreg()` | `survregResiduals` | Residuals from a parametric survival regression fit. |
 | `residuals()` | `glmResiduals` | Residuals of a generalized linear model, one per row, for a `glm` fit. |
+| `rfree1way()` | `rfree1way` | Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or classes with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U. |
 | `metafor::rma.glmm()` | `rmaGlmm` | Meta-analysis by generalized linear mixed models: the binomial-normal and Poisson-normal models for 2x2 tables, event counts and proportions, with fixed or random study effects or conditional on the margins. |
 | `metafor::rma.mh()` | `rmaMh` | Equal-effects meta-analysis by the Mantel-Haenszel method, for odds ratios, risk ratios and risk differences from 2x2 tables, and for incidence rate ratios and differences from event counts and person-times. |
 | `metafor::rma.mv()` | `rmaMv` | Multilevel and multivariate meta-analysis. |
