@@ -21,7 +21,16 @@
 (衝突なし、差は第 7 章と other.json の削除だけ)。元の位置は手元のタグ `pre-rebase/{smooth-1.30,optim-1.31,ts-1.32,rest-1.33}`
 (push していない、不要になったら消してよいかユーザーに聞く)。
 
-**1.30.0 は公開の準備が済んだ (dev/smooth-1.30、`9aa78f64` 版・`b8bd2bc6` 手引き)、ユーザーの確認待ち:**
+**1.30.0 を公開した** (ユーザーの指示「進めろ」「承認した」): main に squash の 1 コミット `d11a8987`、証拠のタグ
+`archive/smooth-1.30`、CI・Pages 緑、v1.30.0 → Release → npm 1.30.0 (latest)。公開後の確認: jsDelivr の dist (rstats.js・
+smoothing.js・entries/smoothing.js・entries/timeseries.js) 200、Pages の手引き第 8 章 (英日)・API v1.30.0 (英日、supsmu の
+新しい説明も)、公開中のデモで R との比較 360/360・エラーなし。記録用の Issue #581 を作り、まとめのコメントを書いて閉じた。
+その後 dev/optim-1.31〜dev/rest-1.33 を新しい main の上へ載せ直した (`git rebase --onto main 9aa78f64~1 --update-refs`、
+衝突は CHANGELOG の節の順と生成物だけ: 1.31〜1.33 の節を Unreleased に残し、差異の文書・STATUS・index.html・
+docs/ja/r-functions.md は作り直した。差は 1.30.0 の 33 ファイルだけ)。**次は 1.31.0** (端のケースの包括的な点検 →
+手引き第 9 章 → 版 → ユーザーの確認 → 公開)。
+
+**1.30.0 の公開前の作業の記録 (dev/smooth-1.30、`9aa78f64` 版・`b8bd2bc6` 手引き):**
 - 版 1.30.0 (package・lock・demo の VERSION・README 英日の状態と CDN と size の行・ROADMAP 英日・CHANGELOG の節・
   size.mjs に loess と smoothSpline・用語集に 1.30.0 の 12 語)。isoreg の訳の PAVA を用語集の「プール隣接違反者法」に揃えた。
 - 手引き第 8 章 (平滑化、cars と Nile、`oracle/guide08.R`・`test/guide08.test.ts`)。書いている途中で R と合わない所が 3 つ
