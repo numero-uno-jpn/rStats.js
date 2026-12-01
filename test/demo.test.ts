@@ -10,6 +10,7 @@ import * as mixed from "../src/entries/mixed.js";
 import * as regression from "../src/entries/regression.js";
 import * as multivariate from "../src/entries/multivariate.js";
 import * as timeseries from "../src/entries/timeseries.js";
+import * as smoothing from "../src/entries/smoothing.js";
 import * as causal from "../src/entries/causal.js";
 import * as plot from "../src/entries/plot.js";
 import * as emm from "../src/entries/emmeans.js";
@@ -31,7 +32,7 @@ const rResults = (JSON.parse(readFileSync(path("demo/r-results.json"), "utf8")) 
 }).results;
 
 /** Every export of the areas: src/index.ts and the areas that are not in it (src/entries/mixed.ts) */
-const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...causal, ...plot, ...emm };
+const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...smoothing, ...causal, ...plot, ...emm };
 const names = Object.keys(scope);
 
 /**

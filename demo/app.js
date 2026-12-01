@@ -34,6 +34,8 @@ const regressionUrl = `${distUrl}regression.js`;
 const multivariateUrl = `${distUrl}multivariate.js`;
 /** The time-series area (acf, pacf, ccf, from 1.11.0): a separate file, since it is not in dist/rstats.js */
 const timeseriesUrl = `${distUrl}timeseries.js`;
+/** The smoothing area (loess, smoothSpline, runmed, from 1.30.0): a separate file, since it is not in dist/rstats.js */
+const smoothingUrl = `${distUrl}smoothing.js`;
 /** The causal-inference area (match, balTab, from 1.12.0): a separate file, since it is not in dist/rstats.js */
 const causalUrl = `${distUrl}causal.js`;
 /** The plot-data area (survPlotData, forestPlotData, from 1.21.0): a separate file, since it is not in dist/rstats.js */
@@ -231,15 +233,18 @@ async function start() {
   let regression;
   let multivariate;
   let timeseries;
+  let smoothing;
   let causal;
   let plot;
   let emm;
   let areaRandom;
   try {
-    [lib, mixed, regression, multivariate, timeseries, causal, plot, emm, areaRandom] = await Promise.all([
+    [lib, mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, areaRandom] = await Promise.all([
       import(libUrl), import(mixedUrl), import(regressionUrl), import(multivariateUrl),
       // a release before 1.11.0 has no timeseries.js: the demo then runs without it
       import(timeseriesUrl).catch(() => ({})),
+      // and a release before 1.30.0 no smoothing.js
+      import(smoothingUrl).catch(() => ({})),
       // and a release before 1.12.0 no causal.js
       import(causalUrl).catch(() => ({})),
       // and a release before 1.21.0 no plot.js
@@ -256,14 +261,16 @@ async function start() {
   const regressionNames = new Set(Object.keys(regression));
   const multivariateNames = new Set(Object.keys(multivariate));
   const timeseriesNames = new Set(Object.keys(timeseries));
+  // (smoothing.js re-exports lowess and supsmu: those are imported from their own areas)
+  const smoothingNames = new Set(Object.keys(smoothing).filter((n) => !(n in lib) && !timeseriesNames.has(n)));
   const causalNames = new Set(Object.keys(causal));
   const plotNames = new Set(Object.keys(plot));
   const emmNames = new Set(Object.keys(emm));
   const [examplesFile, rResults] = await Promise.all([fetchJSON("examples.json"), fetchJSON("r-results.json")]);
   const ctx = {
-    lib: mergeLib(lib, [mixed, regression, multivariate, timeseries, causal, plot, emm], areaRandom),
+    lib: mergeLib(lib, [mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm], areaRandom),
     // the same files for demo/exampleWorker.js, which computes the examples off the page's thread
-    libUrls: { lib: libUrl, areas: [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, causalUrl, plotUrl, emmeansUrl], areaRandom: areaRandomUrl },
+    libUrls: { lib: libUrl, areas: [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, smoothingUrl, causalUrl, plotUrl, emmeansUrl], areaRandom: areaRandomUrl },
     // ?worker=0: the examples computed on the page itself (the fallback, also for tests)
     noWorker: params.get("worker") === "0",
     examples: Array.isArray(examplesFile?.examples) ? examplesFile.examples : null,
@@ -275,17 +282,19 @@ async function start() {
       const fromRegression = unique.filter((n) => regressionNames.has(n));
       const fromMultivariate = unique.filter((n) => multivariateNames.has(n));
       const fromTimeseries = unique.filter((n) => timeseriesNames.has(n));
+      const fromSmoothing = unique.filter((n) => smoothingNames.has(n));
       const fromCausal = unique.filter((n) => causalNames.has(n));
       const fromPlot = unique.filter((n) => plotNames.has(n));
       const fromEmm = unique.filter((n) => emmNames.has(n));
       const fromMain = unique.filter((n) => !mixedNames.has(n) && !regressionNames.has(n) && !multivariateNames.has(n) &&
-        !timeseriesNames.has(n) && !causalNames.has(n) && !plotNames.has(n) && !emmNames.has(n));
+        !timeseriesNames.has(n) && !smoothingNames.has(n) && !causalNames.has(n) && !plotNames.has(n) && !emmNames.has(n));
       return [
         ...(fromMain.length ? [`const { ${fromMain.join(", ")} } = await import("${libUrl}");`] : []),
         ...(fromMixed.length ? [`const { ${fromMixed.join(", ")} } = await import("${mixedUrl}");`] : []),
         ...(fromRegression.length ? [`const { ${fromRegression.join(", ")} } = await import("${regressionUrl}");`] : []),
         ...(fromMultivariate.length ? [`const { ${fromMultivariate.join(", ")} } = await import("${multivariateUrl}");`] : []),
         ...(fromTimeseries.length ? [`const { ${fromTimeseries.join(", ")} } = await import("${timeseriesUrl}");`] : []),
+        ...(fromSmoothing.length ? [`const { ${fromSmoothing.join(", ")} } = await import("${smoothingUrl}");`] : []),
         ...(fromCausal.length ? [`const { ${fromCausal.join(", ")} } = await import("${causalUrl}");`] : []),
         ...(fromPlot.length ? [`const { ${fromPlot.join(", ")} } = await import("${plotUrl}");`] : []),
         ...(fromEmm.length ? [`const { ${fromEmm.join(", ")} } = await import("${emmeansUrl}");`] : []),
