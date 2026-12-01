@@ -30,7 +30,16 @@ smoothing.js・entries/smoothing.js・entries/timeseries.js) 200、Pages の手�
 docs/ja/r-functions.md は作り直した。差は 1.30.0 の 33 ファイルだけ)。**次は 1.31.0** (端のケースの包括的な点検 →
 手引き第 9 章 → 版 → ユーザーの確認 → 公開)。
 
-**1.31.0 は公開の準備が済んだ (dev/optim-1.31、`5112ff89`)、ユーザーの確認待ち:**
+**1.31.0 を公開した** (ユーザーの指示「進めろ」「承認した」): main に squash の `6c76d006`、証拠のタグ `archive/optim-1.31`。
+main の CI が 2 回落ちた: (1) guide09 の nlminb の照合の許容 1e-7 が Node 22 で 1.4e-7 (止まる点が Math.log・exp の最後の桁で
+動く、最適点から 6e-8) → 許容 2e-7 にして `e0f6ad4e` を push。(2) Node 24 で distributionProperties の時間の判定
+(dsignrank(302775, 1100) が 1.08 秒 > 1 秒、ランナーの遅さ、無関係) → 失敗したジョブだけ再実行で緑。v1.31.0 → Release →
+npm 1.31.0 (latest)。公開後の確認: jsDelivr 200、Pages の手引き第 9 章 (英日)・API v1.31.0 (英日、NlminbOptions.scale の新しい
+訳)、公開中のデモで R との比較 362/362・エラーなし。Issue #582 を作り、まとめを書いて閉じた。dev/ts-1.32・dev/rest-1.33 を
+新しい main の上へ載せ直した (元の位置は手元のタグ `pre-rebase2/*`、差は 1.31.0 の 34 ファイル)。**次は 1.32.0** (端のケースの
+包括的な点検 → 手引き第 10 章 → 版 → ユーザーの確認 → 公開)。**注意**: distributionProperties の時間の判定は CI で揺らぐ。
+
+**1.31.0 の公開前の作業の記録 (dev/optim-1.31、`5112ff89`):**
 - 端のケースの包括的な点検 (ログ optim131 9、`test/optim131edge.test.ts` 23 件、R の実験 optim131-edge・edge2・edge3)。R と
   同じ問題を流して、R の限界と rStats.js の不具合を分けた。直したもの:
   - **nlminb の `scale` が効いていなかった** (D0921 に「受け付けるが効かない」と記録済みだった): R の PORT と同じく scale * x の
