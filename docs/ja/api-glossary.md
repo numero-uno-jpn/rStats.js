@@ -949,3 +949,12 @@
 | limits of agreement | 一致の限界 | 1.28.0。Bland-Altman |
 | binormal | 二正規 | 1.28.0。ROC の二正規モデル |
 | partial AUC | 部分 AUC | 1.28.0 |
+| influence diagnostics / influence measures | 影響診断 | 1.29.0。lm と glm |
+| DFBETA, DFBETAS, DFFITS, COVRATIO | 英字のまま | 1.29.0。影響診断の測度の名前 |
+| flat table | 平坦な表 | 1.29.0。`ftable` |
+| margin (of a table) / margins | 周辺 | 1.29.0。`addmargins`・`marginTable` |
+| squared Mahalanobis distance | Mahalanobis の平方距離 | 1.29.0 |
+| loadings | 負荷量 | 1.29.0。`princomp`・`varimax`・`promax` |
+| two-sample Smirnov statistic | 2 標本スミルノフ統計量 | 1.29.0。`psmirnov`・`qsmirnov`・`rsmirnov` |
+| coincidence (birthday problem) | 一致 (誕生日問題) | 1.29.0。`pbirthday`・`qbirthday` |
+| Wishart distribution | ウィシャート分布 | 1.29.0。`rWishart` |

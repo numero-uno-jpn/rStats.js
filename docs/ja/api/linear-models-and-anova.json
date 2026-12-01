@@ -1147,7 +1147,7 @@
   "lmCovratio#summary": {
     "hash": "4e76477aad50",
     "en": "The ratio of the determinants of the coefficients' covariance matrices without and with each row (COVRATIO), one per\nrow of non-zero weight. Equivalent to R's `covratio()`. For an `lm` fit; NaN for a row of leverage 1 and with one\nresidual degree of freedom.",
-    "ja": "各行を除く場合と除かない場合の、係数の共分散行列の行列式の比 (COVRATIO) です。重みが 0 でない行ごとに 1 つ返します。R の `covratio()` と同等です。`lm` の当てはめ結果を対象とし、てこ比が 1 で残差の自由度が 1 の行では NaN です。"
+    "ja": "各行を除く場合と除かない場合の、係数の共分散行列の行列式の比 (COVRATIO) です。重みが 0 でない行ごとに 1 つ返します。R の `covratio()` と同等です。`lm` の当てはめ結果を対象とし、てこ比が 1 の行と、残差の自由度が 1 のときは NaN です。"
   },
   "lmDfbeta#@example": {
     "hash": "f2167be5edf2",
@@ -1177,7 +1177,7 @@
   "lmDffits#summary": {
     "hash": "e4fecb3abd82",
     "en": "The change of each fitted value when its row is left out, in units of its standard error (DFFITS), one per row of\nnon-zero weight. Equivalent to R's `dffits()`. For an `lm` fit; NaN for a row of leverage 1 and with one residual\ndegree of freedom.",
-    "ja": "その行を除いたときの各当てはめ値の変化を、標準誤差を単位として表したもの (DFFITS) です。重みが 0 でない行ごとに 1 つ返します。R の `dffits()` と同等です。`lm` の当てはめ結果を対象とし、てこ比が 1 で残差の自由度が 1 の行では NaN です。"
+    "ja": "その行を除いたときの各当てはめ値の変化を、標準誤差を単位として表したもの (DFFITS) です。重みが 0 でない行ごとに 1 つ返します。R の `dffits()` と同等です。`lm` の当てはめ結果を対象とし、てこ比が 1 の行と、残差の自由度が 1 のときは NaN です。"
   },
   "lmHatvalues#@example": {
     "hash": "f2167be5edf2",

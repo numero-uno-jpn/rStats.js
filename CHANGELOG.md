@@ -9,7 +9,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
-### Added (1.29.0, R's own statistics, small and much used; in progress on dev/core-1.29)
+## 1.29.0 - 2026-12-01
+
+### Added
 
 - **Influence diagnostics of lm and glm** (in `/tests`): `lmInfluence` (R's `lm.influence`), `lmDfbeta`, `lmDfbetas`,
   `lmDffits`, `lmCovratio`, `lmInfluenceMeasures` (R's `influence.measures` with its flags) and the same for glm

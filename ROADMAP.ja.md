@@ -28,8 +28,8 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.28.0 (2026-11-30)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
-計画の 7 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析の続き、1.27.0 のメタ分析の続き、1.28.0 の検定の残り) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
+1.29.0 (2026-12-01)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
+計画の 7 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析の続き、1.27.0 のメタ分析の続き、1.28.0 の検定の残り) と、2026-12-01 の計画の 5 つの版の最初 (R 本体の統計の小さくてよく使うもの、1.29.0) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
 rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)、R との既知の違いは
 [docs/ja/differences-from-r.md](docs/ja/differences-from-r.md) にあります。
 
@@ -71,7 +71,7 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 (`summary.lm` に対する `lmSummary`)、式の中の関数 (`poly`・`ns`・`bs`)、R の仕組みの関数 (総称関数、`model.frame`) です。
 残るもの:
 
-1. **1.29.0: 小さくてよく使うもの。** lm と glm の影響診断 (`influence.measures`・`dfbeta`・`dfbetas`・`dffits`・
+1. **1.29.0: 小さくてよく使うもの** (済み)。 lm と glm の影響診断 (`influence.measures`・`dfbeta`・`dfbetas`・`dffits`・
    `covratio`・`lm.influence`)、分割表 (`xtabs`・`ftable`・`addmargins`・`prop.table`・`margin.table`)、多変量の基本
    (`mahalanobis`・`cov.wt`・`cov2cor`・`princomp`、単独の `varimax`・`promax`)、分布の残り (`psmirnov`・`qsmirnov`・
    `rsmirnov`・`pbirthday`・`qbirthday`・`rWishart`)。
