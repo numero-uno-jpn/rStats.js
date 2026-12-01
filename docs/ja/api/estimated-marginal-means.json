@@ -314,6 +314,11 @@
     "en": "The degrees of freedom (Infinity for z tests)",
     "ja": "自由度です (z 検定では Infinity)。"
   },
+  "EmmprepObject.emmprep#summary": {
+    "hash": "fc6fea3c83f7",
+    "en": "Marks the object as prepared for `emmeans` (always `true`).",
+    "ja": "オブジェクトが `emmeans` 用に準備済みであることを示します (常に `true`)。"
+  },
   "EmmprepObject.fit#summary": {
     "hash": "d625dd9b831e",
     "en": "The fit (rma, rmaMv or rmaGlmm, its moderators a formula)",
@@ -328,6 +333,11 @@
     "hash": "fdf3dd3bf901",
     "en": "The back-transformation of the measure (\"log\" for ratios, \"logit\" for PLO), or none",
     "ja": "逆変換です (比では \"log\"、PLO では \"logit\"。変換しない場合もあります)。"
+  },
+  "EmmprepObject.vb#summary": {
+    "hash": "97264c871d9b",
+    "en": "The covariance matrix of `beta`.",
+    "ja": "`beta` の共分散行列です。"
   },
   "EmmprepOptions#summary": {
     "hash": "67d9fc6b35c6",

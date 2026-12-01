@@ -4,6 +4,16 @@
     "en": "Options for {@link clmm}.",
     "ja": "{@link clmm} のオプションです。"
   },
+  "ClmmOptions.contrasts#summary": {
+    "hash": "523825624a20",
+    "en": "Contrasts for factors of the fixed effects.",
+    "ja": "固定効果の因子の対比です。"
+  },
+  "ClmmOptions.levels#summary": {
+    "hash": "c494d55f399c",
+    "en": "Explicit level orders (the response's too: the order of its categories).",
+    "ja": "水準の順序を明示します (応答変数の分も含み、カテゴリの順序になります)。"
+  },
   "ClmmOptions.link#summary": {
     "hash": "4a0641528323",
     "en": "The link. Default `\"logit\"`.",
@@ -54,20 +64,50 @@
     "en": "Predictions of a cumulative link mixed model: one row per row of the data, one column per category (for `class`,\nthe most likely categories).",
     "ja": "累積リンク混合モデルの予測です。データの行ごとに 1 行、カテゴリごとに 1 列があります (`class` の場合は、\n最も確からしいカテゴリです)。"
   },
+  "ClmmPredictResult.columns#summary": {
+    "hash": "30f8de81f295",
+    "en": "The categories (one column each), or `[\"class\"]` for the type `class`.",
+    "ja": "カテゴリです (1 列ずつ)。型が `class` の場合は `[\"class\"]` です。"
+  },
+  "ClmmPredictResult.rows#summary": {
+    "hash": "822dcf60ea0b",
+    "en": "The number of rows predicted.",
+    "ja": "予測した行数です。"
+  },
   "ClmmPredictResult.values#summary": {
     "hash": "a12bee1ea025",
     "en": "prob: P(Y = j); cum.prob: P(Y ≤ j); linear.predictor: θ_j − η (Infinity for the last category); class: one column.",
     "ja": "prob: P(Y = j); cum.prob: P(Y ≤ j); linear.predictor: θ_j − η (最後のカテゴリは Infinity); class: 1 列です。"
+  },
+  "ClmmPredictResult.warnings#summary": {
+    "hash": "7e5df64eb16d",
+    "en": "Warnings raised by the prediction.",
+    "ja": "予測で出た警告です。"
   },
   "ClmmRanef#summary": {
     "hash": "9b000acf0f19",
     "en": "The conditional modes of the random effects of one grouping factor (R's `ranef()` entry) and their conditional\nvariances (R's `condVar()`).",
     "ja": "1 つの群化因子の変量効果の条件付きモード (R の `ranef()` の要素) と、その条件付き分散 (R の `condVar()`) です。"
   },
+  "ClmmRanef.columns#summary": {
+    "hash": "e9b042f9c776",
+    "en": "The columns of the term (`\"(Intercept)\"`, ...).",
+    "ja": "項の列です (`\"(Intercept)\"`、...)。"
+  },
   "ClmmRanef.condVar#summary": {
     "hash": "d521152ad20a",
     "en": "The conditional variances, as `values`.",
     "ja": "条件付き分散です。形式は `values` と同じです。"
+  },
+  "ClmmRanef.group#summary": {
+    "hash": "5ba073b852b0",
+    "en": "The grouping factor.",
+    "ja": "群化因子です。"
+  },
+  "ClmmRanef.levels#summary": {
+    "hash": "63e1e0e00442",
+    "en": "The levels of the grouping factor, one per row of `values`.",
+    "ja": "群化因子の水準です。`values` の行ごとに 1 つです。"
   },
   "ClmmRanef.values#summary": {
     "hash": "0be7f7ea878f",
@@ -79,15 +119,55 @@
     "en": "A fitted cumulative link mixed model: R's `clmm` object.",
     "ja": "当てはめた累積リンク混合モデルです。R の `clmm` オブジェクトに対応します。"
   },
+  "ClmmResult.aic#summary": {
+    "hash": "c4e47665476e",
+    "en": "Akaike's information criterion, -2 logLik + 2 edf.",
+    "ja": "赤池情報量規準です。-2 logLik + 2 edf。"
+  },
+  "ClmmResult.alpha#summary": {
+    "hash": "396a3bde16ed",
+    "en": "The threshold parameters, by name.",
+    "ja": "閾値のパラメータです (名前つき)。"
+  },
+  "ClmmResult.beta#summary": {
+    "hash": "4841991378ca",
+    "en": "The location coefficients, by name.",
+    "ja": "位置の係数です (名前つき)。"
+  },
+  "ClmmResult.bic#summary": {
+    "hash": "b387241a4a4f",
+    "en": "The Bayesian information criterion, -2 logLik + log(nobs) edf.",
+    "ja": "ベイズ情報量規準です。-2 logLik + log(nobs) edf。"
+  },
+  "ClmmResult.coefNames#summary": {
+    "hash": "e22015044b9e",
+    "en": "The names of `coefficients`: the thresholds, then the location coefficients.",
+    "ja": "`coefficients` の名前です。閾値、続いて位置の係数の順です。"
+  },
   "ClmmResult.coefficients#summary": {
     "hash": "465d17da0a02",
     "en": "c(alpha, beta) (R's `coef()` without tau).",
     "ja": "c(alpha, beta) です (R の `coef()` から tau を除いたもの)。"
   },
+  "ClmmResult.condH#summary": {
+    "hash": "7c0ad7c52635",
+    "en": "The condition number of the Hessian (largest over smallest eigenvalue).",
+    "ja": "ヘッセ行列の条件数です (最大固有値を最小固有値で割った値)。"
+  },
   "ClmmResult.convergence#summary": {
     "hash": "fc730b151ee5",
     "en": "0: converged; 1: the Hessian is singular or not positive definite (a variance at 0 or not identified).",
     "ja": "0 は収束、1 は Hessian が特異であるか正定値でないことを表します (分散が 0 にある、または識別されていない場合)。"
+  },
+  "ClmmResult.convergence.code#summary": {
+    "hash": "53c32304cfdd",
+    "en": "The code: 0 converged, 1 the Hessian singular or not positive definite.",
+    "ja": "コードです: 0 は収束、1 はヘッセ行列が特異または正定値でないことを表します。"
+  },
+  "ClmmResult.convergence.message#summary": {
+    "hash": "07210f742609",
+    "en": "The message belonging to the code.",
+    "ja": "コードに対応するメッセージです。"
   },
   "ClmmResult.edf#summary": {
     "hash": "28f64edb4771",
@@ -99,25 +179,120 @@
     "en": "The fitted probabilities of the observed categories, the random effects at their conditional modes.",
     "ja": "観測されたカテゴリの当てはめ確率です。変量効果は条件付きモードにします。"
   },
+  "ClmmResult.formula#summary": {
+    "hash": "b0def051d655",
+    "en": "The formula.",
+    "ja": "式です。"
+  },
   "ClmmResult.gradient#summary": {
     "hash": "fbc5568345dc",
     "en": "The gradient of the log-likelihood at the estimates (numerical, R's parameters).",
     "ja": "推定値における対数尤度の勾配です (数値微分による、R のパラメータに対するもの)。"
+  },
+  "ClmmResult.link#summary": {
+    "hash": "d45910a1a2f7",
+    "en": "The link used.",
+    "ja": "使ったリンクです。"
+  },
+  "ClmmResult.logLik#summary": {
+    "hash": "ab092b5da805",
+    "en": "The maximised log-likelihood.",
+    "ja": "最大化した対数尤度です。"
+  },
+  "ClmmResult.maxGradient#summary": {
+    "hash": "506669eb2643",
+    "en": "max |gradient|.",
+    "ja": "max |勾配| です。"
+  },
+  "ClmmResult.n#summary": {
+    "hash": "8e2a19303001",
+    "en": "The number of rows used.",
+    "ja": "使った行数です。"
+  },
+  "ClmmResult.nAGQ#summary": {
+    "hash": "96e80595279f",
+    "en": "The number of quadrature points asked for (1: the Laplace approximation).",
+    "ja": "指定した求積点の数です (1 は Laplace 近似)。"
+  },
+  "ClmmResult.nobs#summary": {
+    "hash": "78c5c6391665",
+    "en": "The sum of the weights.",
+    "ja": "重みの和です。"
+  },
+  "ClmmResult.ranef#summary": {
+    "hash": "5a29b3b0626f",
+    "en": "The conditional modes of the random effects, one entry per grouping factor.",
+    "ja": "変量効果の条件付きモードです。群化因子ごとに 1 つの要素があります。"
+  },
+  "ClmmResult.rows#summary": {
+    "hash": "f4fd3a9529c1",
+    "en": "0-based indices of the rows of `data` used.",
+    "ja": "使った `data` の行の 0 始まりの添字です。"
   },
   "ClmmResult.stDev#summary": {
     "hash": "6720e6115822",
     "en": "The standard deviations of the random effects, by term.",
     "ja": "変量効果の標準偏差です (項ごと)。"
   },
+  "ClmmResult.tJac#summary": {
+    "hash": "9babb57b6f30",
+    "en": "The Jacobian of the threshold structure: rows the thresholds, columns the threshold parameters.",
+    "ja": "閾値の構造のヤコビ行列です。行は閾値、列は閾値のパラメータです。"
+  },
   "ClmmResult.tau#summary": {
     "hash": "b963366fa854",
     "en": "The variance parameters as R optimises them (`ST` in R's vcov): log standard deviation for one scalar term, else the entries of the Cholesky factors (diagonals, then the entries below).",
     "ja": "R が最適化する分散パラメータです (R の vcov の `ST`)。変量効果の項が 1 つのスカラーの場合は標準偏差の対数、それ以外の場合はコレスキー因子の要素です (対角要素が先で、その後に下側の要素が続きます)。"
   },
+  "ClmmResult.threshold#summary": {
+    "hash": "e5f4516ea7a2",
+    "en": "The structure of the thresholds used.",
+    "ja": "使った閾値の構造です。"
+  },
+  "ClmmResult.varCorr#summary": {
+    "hash": "6371ab11768c",
+    "en": "The variance and correlation of each random-effects term.",
+    "ja": "変量効果の各項の分散と相関です。"
+  },
+  "ClmmResult.warnings#summary": {
+    "hash": "6306d5ed6acd",
+    "en": "Warnings raised by the fit.",
+    "ja": "当てはめで出た警告です。"
+  },
+  "ClmmResult.yLevels#summary": {
+    "hash": "f8d15349de1e",
+    "en": "The categories used, in order.",
+    "ja": "使ったカテゴリです (順序どおり)。"
+  },
   "ClmmSummaryResult#summary": {
     "hash": "6e9c00355066",
     "en": "Table of the coefficients of a cumulative link mixed model.",
     "ja": "累積リンク混合モデルの係数の表です。"
+  },
+  "ClmmSummaryResult.columns#summary": {
+    "hash": "ef9e1f9a5acc",
+    "en": "The column labels.",
+    "ja": "列のラベルです。"
+  },
+  "ClmmSummaryResult.rows#summary": {
+    "hash": "24d94249fa08",
+    "en": "The coefficient names: the thresholds, then the location coefficients.",
+    "ja": "係数の名前です。閾値、続いて位置の係数の順です。"
+  },
+  "ClmmSummaryResult.values#summary": {
+    "hash": "76c6dc0baa95",
+    "en": "The table, one row per name in `rows`, columns as in `columns`.",
+    "ja": "表です。`rows` の名前ごとに 1 行で、列は `columns` のとおりです。"
+  },
+  "ClmmSummaryResult.varCorr#summary": {
+    "hash": "6371ab11768c",
+    "en": "The variance and correlation of each random-effects term.",
+    "ja": "変量効果の各項の分散と相関です。"
+  },
+  "ClmmSummaryResult.warnings#summary": {
+    "hash": "2e4e2557329d",
+    "en": "Warnings of the fit.",
+    "ja": "当てはめの警告です。"
   },
   "ClmmVarCorr#summary": {
     "hash": "118d4a42cdd0",
@@ -153,6 +328,26 @@
     "hash": "2a15cd99924d",
     "en": "Covariance of the estimates of a cumulative link mixed model, the variance parameters (`ST1`, ...) in R's\nparameterisation included (those at the bound 0 left out).",
     "ja": "累積リンク混合モデルの推定値の共分散です。R のパラメータ化における分散パラメータ (`ST1` など) を含みます (境界 0 にあるものは除きます)。"
+  },
+  "ClmmVcovResult.columns#summary": {
+    "hash": "089a0b8ab92f",
+    "en": "The same names (the columns).",
+    "ja": "同じ名前です (列)。"
+  },
+  "ClmmVcovResult.rows#summary": {
+    "hash": "4dd0aadbbdc8",
+    "en": "The names of the parameters (the rows).",
+    "ja": "パラメータの名前です (行)。"
+  },
+  "ClmmVcovResult.values#summary": {
+    "hash": "61bae0072b89",
+    "en": "The covariance matrix.",
+    "ja": "共分散行列です。"
+  },
+  "ClmmVcovResult.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
   },
   "CoxmeAnovaResult#summary": {
     "hash": "d9de67c5c272",

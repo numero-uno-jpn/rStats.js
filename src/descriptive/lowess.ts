@@ -50,7 +50,12 @@ function median(v: readonly number[]): number {
  *   negative `iter` or `delta`.
  * @category Descriptive statistics
  */
-export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): { x: number[]; y: number[] } {
+export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
+  /** The `x` values, sorted in increasing order. */
+  x: number[];
+  /** The smoothed `y` at those `x`. */
+  y: number[];
+} {
   checkOptions(options, LOWESS_KEYS, "lowess"); // generated: option-keys.mjs
   const n = x.length;
   if (y.length !== n) throw new RangeError("'x' and 'y' lengths differ");

@@ -293,7 +293,14 @@ export function princompPredict(fit: PrincompResult, newdata: MatrixInput | Samp
  *
  * @category Multivariate analysis
  */
-export function princompSummary(fit: PrincompResult): { sdev: number[]; proportion: number[]; cumulative: number[] } {
+export function princompSummary(fit: PrincompResult): {
+  /** The standard deviations of the components. */
+  sdev: number[];
+  /** The proportion of the total variance of each component. */
+  proportion: number[];
+  /** The running sum of `proportion`. */
+  cumulative: number[];
+} {
   const v = fit.sdev.map((s) => s * s);
   const total = v.reduce((a, b) => a + b, 0);
   const proportion = v.map((x) => x / total);
@@ -324,7 +331,12 @@ export interface VarimaxOptions {
  *
  * @category Multivariate analysis
  */
-export function varimax(x: MatrixInput, options: VarimaxOptions = {}): { loadings: number[][]; rotmat: number[][] } {
+export function varimax(x: MatrixInput, options: VarimaxOptions = {}): {
+  /** The rotated loadings (variables x factors). */
+  loadings: number[][];
+  /** The rotation matrix (factors x factors). */
+  rotmat: number[][];
+} {
   checkOptions(options, VARIMAX_KEYS, "varimax"); // generated: option-keys.mjs
   const L = x.map((r) => Array.from(r));
   const k = L[0]?.length ?? 0;
@@ -355,7 +367,12 @@ export interface PromaxOptions {
  *
  * @category Multivariate analysis
  */
-export function promax(x: MatrixInput, options: PromaxOptions = {}): { loadings: number[][]; rotmat: number[][] } {
+export function promax(x: MatrixInput, options: PromaxOptions = {}): {
+  /** The rotated loadings (variables x factors). */
+  loadings: number[][];
+  /** The rotation matrix (factors x factors). */
+  rotmat: number[][];
+} {
   checkOptions(options, PROMAX_KEYS, "promax"); // generated: option-keys.mjs
   const L = x.map((r) => Array.from(r));
   const k = L[0]?.length ?? 0;

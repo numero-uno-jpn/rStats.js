@@ -1529,6 +1529,26 @@
     "en": "A table given to the table functions: names and levels may be left out (then \"\", and \"1\", \"2\", ...).",
     "ja": "表の関数に与える表です。名前と水準は省略できます (その場合は \"\" と、\"1\"、\"2\"、...)。"
   },
+  "TableInput.counts#summary": {
+    "hash": "0e4aa0f64764",
+    "en": "The counts (or sums), the first dimension varying fastest.",
+    "ja": "度数 (または合計) です。最初の次元が最も速く変化します。"
+  },
+  "TableInput.dim#summary": {
+    "hash": "a9d5ec2f75e0",
+    "en": "The number of levels of each dimension.",
+    "ja": "各次元の水準の数です。"
+  },
+  "TableInput.levels#summary": {
+    "hash": "5d0b3c77c6ad",
+    "en": "The names of the levels of each dimension. Default: \"1\", \"2\", ...",
+    "ja": "各次元の水準の名前です。既定: \"1\", \"2\", ..."
+  },
+  "TableInput.names#summary": {
+    "hash": "51f7693186fa",
+    "en": "The names of the dimensions. Default: empty strings.",
+    "ja": "次元の名前です。既定: 空文字列です。"
+  },
   "TableOptions#summary": {
     "hash": "2d079e5ec645",
     "en": "Options for {@link table}.",
@@ -1874,6 +1894,16 @@
     "en": "The lowess smoother. Equivalent to R's `lowess()`. It returns the points sorted by `x` with the smoothed `y`.\n\nUnlike R, a missing value (NaN) in `y` is an error: R returns the data unsmoothed in that case.",
     "ja": "lowess 平滑化です。R の `lowess()` と同等です。`x` でソートした点と平滑化した `y` を返します。\nR と異なり、`y` に欠測値 (NaN) があるとエラーになります。その場合、R は平滑化せずにデータを返します。"
   },
+  "lowess.x#summary": {
+    "hash": "f16a1d890eb7",
+    "en": "The `x` values, sorted in increasing order.",
+    "ja": "昇順に並べた `x` の値です。"
+  },
+  "lowess.y#summary": {
+    "hash": "073dc897ee2b",
+    "en": "The smoothed `y` at those `x`.",
+    "ja": "それらの `x` での平滑化した `y` です。"
+  },
   "mad#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -2093,6 +2123,16 @@
     "hash": "ac56cb096460",
     "en": "The line of a Q-Q plot through two quantiles (the quartiles by default) of the data and of the reference\ndistribution. Equivalent to R's `qqline()`. R draws the line and returns nothing; here its intercept and slope.\nMissing values are ignored.",
     "ja": "データと参照分布の 2 つの分位点 (既定では四分位点) を通る Q-Q プロットの直線です。R の `qqline()` と同等です。R は直線を描画して値を返しませんが、ここでは切片と傾きを返します。欠測値は無視します。"
+  },
+  "qqline.intercept#summary": {
+    "hash": "6266c2e97c25",
+    "en": "The intercept of the line.",
+    "ja": "直線の切片です。"
+  },
+  "qqline.slope#summary": {
+    "hash": "e033864eeb85",
+    "en": "The slope of the line.",
+    "ja": "直線の傾きです。"
   },
   "qqnorm#@example": {
     "hash": "f2167be5edf2",

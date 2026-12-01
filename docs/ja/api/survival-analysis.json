@@ -694,10 +694,140 @@
     "en": "Fine-Gray regression fit.",
     "ja": "Fine-Gray 回帰の当てはめ結果です。"
   },
+  "CrrResult.bfitj#summary": {
+    "hash": "25ab80c5d223",
+    "en": "The baseline subdistribution hazard increment at each time in `uftime`.",
+    "ja": "`uftime` の各時点でのベースライン部分分布ハザードの増分です。"
+  },
+  "CrrResult.coefficients#summary": {
+    "hash": "89b63efe9e77",
+    "en": "The estimated coefficients (log subdistribution hazard ratios), baseline covariates first.",
+    "ja": "推定された係数です (部分分布ハザード比の対数)。ベースラインの共変量が先に並びます。"
+  },
+  "CrrResult.converged#summary": {
+    "hash": "b426a6721e34",
+    "en": "Whether the Newton iterations met the convergence tolerance.",
+    "ja": "Newton 反復が収束の許容誤差を満たしたかどうかです。"
+  },
   "CrrResult.covariateDimensions#summary": {
     "hash": "d1a84c002f2b",
     "en": "Number of baseline and time-varying covariates.",
     "ja": "ベースライン共変量と時間依存性共変量の数です。"
+  },
+  "CrrResult.expCoef#summary": {
+    "hash": "ef9caa65873a",
+    "en": "The exponentiated coefficients (subdistribution hazard ratios); absent when `variance` is false.",
+    "ja": "係数の指数 (部分分布ハザード比) です。`variance` が false のときはありません。"
+  },
+  "CrrResult.inf#summary": {
+    "hash": "a4d084c215e9",
+    "en": "The information matrix at the estimate (NaN when `variance` is false).",
+    "ja": "推定値での情報行列です (`variance` が false のときは NaN)。"
+  },
+  "CrrResult.invinf#summary": {
+    "hash": "4dba5ef8f2f9",
+    "en": "The inverse of `inf` (NaN when `variance` is false).",
+    "ja": "`inf` の逆行列です (`variance` が false のときは NaN)。"
+  },
+  "CrrResult.iterations#summary": {
+    "hash": "3af7849f528c",
+    "en": "The number of Newton iterations used.",
+    "ja": "使われた Newton 反復の回数です。"
+  },
+  "CrrResult.loglik#summary": {
+    "hash": "b543fc3842c1",
+    "en": "The log pseudo-likelihood at the estimate.",
+    "ja": "推定値での対数擬似尤度です。"
+  },
+  "CrrResult.loglikNull#summary": {
+    "hash": "b740d398330f",
+    "en": "The log pseudo-likelihood with all coefficients zero.",
+    "ja": "すべての係数が 0 のときの対数擬似尤度です。"
+  },
+  "CrrResult.logtest#summary": {
+    "hash": "e824a7b9f339",
+    "en": "The likelihood-ratio test of all coefficients being zero.",
+    "ja": "すべての係数が 0 であるという仮説の尤度比検定です。"
+  },
+  "CrrResult.logtest.df#summary": {
+    "hash": "90fc0d203f42",
+    "en": "The degrees of freedom, the number of coefficients.",
+    "ja": "自由度です。係数の数に等しくなります。"
+  },
+  "CrrResult.logtest.statistic#summary": {
+    "hash": "0702be463225",
+    "en": "Twice the difference of `loglik` and `loglikNull`.",
+    "ja": "`loglik` と `loglikNull` の差の 2 倍です。"
+  },
+  "CrrResult.lower#summary": {
+    "hash": "8c4e68e81c77",
+    "en": "The lower confidence limits of the exponentiated coefficients; absent when `variance` is false.",
+    "ja": "係数の指数の信頼下限です。`variance` が false のときはありません。"
+  },
+  "CrrResult.n#summary": {
+    "hash": "d084140ce9b3",
+    "en": "The number of observations used.",
+    "ja": "使われた観測値の数です。"
+  },
+  "CrrResult.nMissing#summary": {
+    "hash": "b46e0b00b8a6",
+    "en": "The number of observations dropped for missing values.",
+    "ja": "欠測値のために除外された観測値の数です。"
+  },
+  "CrrResult.names#summary": {
+    "hash": "d58f25987315",
+    "en": "The coefficient names.",
+    "ja": "係数の名前です。"
+  },
+  "CrrResult.pValue#summary": {
+    "hash": "8f25340eedf6",
+    "en": "The two-sided normal p-values of `z`; absent when `variance` is false.",
+    "ja": "`z` の両側正規 p 値です。`variance` が false のときはありません。"
+  },
+  "CrrResult.res#summary": {
+    "hash": "e3ac660d09ed",
+    "en": "The score contribution at each time in `uftime` (one row per time, one column per coefficient); `null` when `variance` is false.",
+    "ja": "`uftime` の各時点でのスコアへの寄与です (時点ごとに 1 行、係数ごとに 1 列)。`variance` が false のときは `null` です。"
+  },
+  "CrrResult.score#summary": {
+    "hash": "ede928536005",
+    "en": "The score vector at the estimate.",
+    "ja": "推定値でのスコアベクトルです。"
+  },
+  "CrrResult.se#summary": {
+    "hash": "663bd281e8d5",
+    "en": "The standard errors; absent when `variance` is false.",
+    "ja": "標準誤差です。`variance` が false のときはありません。"
+  },
+  "CrrResult.tfs#summary": {
+    "hash": "57383e00f53e",
+    "en": "The time functions of `cov2` evaluated at `uftime`, one row per time (`[[0]]` without `cov2`).",
+    "ja": "`cov2` の時間関数を `uftime` で評価した値です。時点ごとに 1 行です (`cov2` がない場合は `[[0]]`)。"
+  },
+  "CrrResult.uftime#summary": {
+    "hash": "62edd867d836",
+    "en": "The unique failure times of the modelled cause, sorted.",
+    "ja": "モデル化した原因の相異なる失敗時点です。昇順に並びます。"
+  },
+  "CrrResult.upper#summary": {
+    "hash": "860dfb5c99a1",
+    "en": "The upper confidence limits of the exponentiated coefficients; absent when `variance` is false.",
+    "ja": "係数の指数の信頼上限です。`variance` が false のときはありません。"
+  },
+  "CrrResult.var#summary": {
+    "hash": "5d36df403980",
+    "en": "The sandwich variance matrix of the coefficients (zeros when `variance` is false).",
+    "ja": "係数のサンドイッチ分散行列です (`variance` が false のときは 0)。"
+  },
+  "CrrResult.warnings#summary": {
+    "hash": "6306d5ed6acd",
+    "en": "Warnings raised by the fit.",
+    "ja": "当てはめで出た警告です。"
+  },
+  "CrrResult.z#summary": {
+    "hash": "74d2eac44f9b",
+    "en": "The Wald statistics, coefficient / se; absent when `variance` is false.",
+    "ja": "Wald 統計量で、係数 / se です。`variance` が false のときはありません。"
   },
   "CrrTimeFunction#summary": {
     "hash": "ec50d46693d2",
@@ -708,6 +838,36 @@
     "hash": "35b4c8933548",
     "en": "A cumulative-incidence curve, represented by its step-function corners.",
     "ja": "階段関数の折れ点で表した累積発生率曲線です。"
+  },
+  "CumincCurve.cause#summary": {
+    "hash": "1f48c0d201a2",
+    "en": "The cause (event code) of the curve.",
+    "ja": "曲線の原因 (イベントコード) です。"
+  },
+  "CumincCurve.est#summary": {
+    "hash": "80172f56e5a3",
+    "en": "The estimated cumulative incidence at each corner.",
+    "ja": "各角での累積発生率の推定値です。"
+  },
+  "CumincCurve.group#summary": {
+    "hash": "d8b4c2420818",
+    "en": "The group label.",
+    "ja": "群のラベルです。"
+  },
+  "CumincCurve.name#summary": {
+    "hash": "bf40aad0b799",
+    "en": "The curve's name: the group label and the cause, separated by a space.",
+    "ja": "曲線の名前です: 群のラベルと原因を空白で区切ったものです。"
+  },
+  "CumincCurve.time#summary": {
+    "hash": "bfde2793c976",
+    "en": "The times of the step-function corners, starting at 0.",
+    "ja": "階段関数の角の時点です。0 から始まります。"
+  },
+  "CumincCurve.var#summary": {
+    "hash": "5c9cb1caeb96",
+    "en": "The estimated variance of `est` at each corner.",
+    "ja": "各角での `est` の推定分散です。"
   },
   "CumincOptions#summary": {
     "hash": "74cdfb3a492a",
@@ -739,10 +899,45 @@
     "en": "Result of {@link cuminc}.",
     "ja": "{@link cuminc} の結果です。"
   },
+  "CumincResult.curves#summary": {
+    "hash": "06c416ca2a7d",
+    "en": "One curve for each group and cause.",
+    "ja": "群と原因ごとに 1 本の曲線です。"
+  },
+  "CumincResult.tests#summary": {
+    "hash": "33a5696a038a",
+    "en": "Gray's test for each cause; present only when there are two or more groups.",
+    "ja": "原因ごとの Gray 検定です。群が 2 つ以上のときだけ含まれます。"
+  },
+  "CumincResult.warnings#summary": {
+    "hash": "6306d5ed6acd",
+    "en": "Warnings raised by the fit.",
+    "ja": "当てはめで出た警告です。"
+  },
   "CumincTest#summary": {
     "hash": "af0eab370221",
     "en": "One cause's Gray test across the groups.",
     "ja": "原因ごとに、群間で比較した Gray 検定の結果です。"
+  },
+  "CumincTest.cause#summary": {
+    "hash": "4ef645772579",
+    "en": "The cause (event code) tested.",
+    "ja": "検定した原因 (イベントコード) です。"
+  },
+  "CumincTest.df#summary": {
+    "hash": "92854e5114fb",
+    "en": "The degrees of freedom, the number of groups less one.",
+    "ja": "自由度です。群の数より 1 小さい値です。"
+  },
+  "CumincTest.pValue#summary": {
+    "hash": "2168a076444a",
+    "en": "The upper-tail p-value of `stat`.",
+    "ja": "`stat` の上側 p 値です。"
+  },
+  "CumincTest.stat#summary": {
+    "hash": "665806ea68a8",
+    "en": "The chi-squared statistic (NaN if the covariance is singular).",
+    "ja": "カイ二乗統計量です (共分散が特異な場合は NaN)。"
   },
   "Rmst2Options#summary": {
     "hash": "cb0470476362",
@@ -779,15 +974,70 @@
     "en": "Covariate-adjusted between-arm contrasts, present when covariates are supplied.",
     "ja": "共変量を指定した場合に得られる、共変量調整済みの群間比較です。"
   },
+  "Rmst2Result.adjusted.difference#summary": {
+    "hash": "ec97e5232dfe",
+    "en": "Adjusted difference of the restricted mean survival times.",
+    "ja": "制限平均生存時間の調整済みの差です。"
+  },
+  "Rmst2Result.adjusted.ratio#summary": {
+    "hash": "06db8dffba16",
+    "en": "Adjusted ratio of the restricted mean survival times.",
+    "ja": "制限平均生存時間の調整済みの比です。"
+  },
+  "Rmst2Result.adjusted.rmtlRatio#summary": {
+    "hash": "0640725ced93",
+    "en": "Adjusted ratio of the restricted mean times lost.",
+    "ja": "制限平均損失時間の調整済みの比です。"
+  },
+  "Rmst2Result.arm0#summary": {
+    "hash": "7e57d38c4093",
+    "en": "Unadjusted per-arm estimates for arm 0; omitted when covariate adjustment is requested.",
+    "ja": "群 0 の非調整の群ごとの推定値です。共変量による調整を指定した場合は省略されます。"
+  },
+  "Rmst2Result.arm0.rmst#summary": {
+    "hash": "d26768ddb667",
+    "en": "Restricted mean survival time of arm 0.",
+    "ja": "群 0 の制限平均生存時間です。"
+  },
+  "Rmst2Result.arm0.rmtl#summary": {
+    "hash": "231da951b575",
+    "en": "Restricted mean time lost of arm 0 (tau less the restricted mean survival time).",
+    "ja": "群 0 の制限平均損失時間です (tau から制限平均生存時間を引いた値)。"
+  },
   "Rmst2Result.arm1#summary": {
     "hash": "f172909de532",
     "en": "Unadjusted per-arm estimates; omitted when covariate adjustment is requested.",
     "ja": "群ごとの非調整推定値です。共変量調整を指定した場合は省略されます。"
   },
+  "Rmst2Result.arm1.rmst#summary": {
+    "hash": "84f4a028becd",
+    "en": "Restricted mean survival time of arm 1.",
+    "ja": "群 1 の制限平均生存時間です。"
+  },
+  "Rmst2Result.arm1.rmtl#summary": {
+    "hash": "19a72478dc0d",
+    "en": "Restricted mean time lost of arm 1 (tau less the restricted mean survival time).",
+    "ja": "群 1 の制限平均損失時間です (tau から制限平均生存時間を引いた値)。"
+  },
   "Rmst2Result.coefficients#summary": {
     "hash": "d5fb3edba4f5",
     "en": "Coefficient estimates, robust standard errors and Wald tests for the three adjusted models.",
     "ja": "3 つの調整モデルの係数推定値、ロバスト標準誤差、Wald 検定です。"
+  },
+  "Rmst2Result.coefficients.difference#summary": {
+    "hash": "91683e6dfef8",
+    "en": "The model for the difference of the restricted mean survival times.",
+    "ja": "制限平均生存時間の差のモデルです。"
+  },
+  "Rmst2Result.coefficients.ratio#summary": {
+    "hash": "a6551b566cb7",
+    "en": "The model for the ratio of the restricted mean survival times.",
+    "ja": "制限平均生存時間の比のモデルです。"
+  },
+  "Rmst2Result.coefficients.rmtlRatio#summary": {
+    "hash": "fc91b067dbf2",
+    "en": "The model for the ratio of the restricted mean times lost.",
+    "ja": "制限平均損失時間の比のモデルです。"
   },
   "Rmst2Result.confLevel#summary": {
     "hash": "de28d52a4081",
@@ -795,9 +1045,19 @@
     "ja": "信頼水準です。"
   },
   "Rmst2Result.difference#summary": {
-    "hash": "5d18e2e2430b",
-    "en": "Unadjusted between-arm contrasts.",
-    "ja": "非調整の群間比較です。"
+    "hash": "45263a3a4918",
+    "en": "Unadjusted difference of the restricted mean survival times (arm 1 minus arm 0).",
+    "ja": "制限平均生存時間の非調整の差です (群 1 から群 0 を引いた値)。"
+  },
+  "Rmst2Result.ratio#summary": {
+    "hash": "7ce25e81bd38",
+    "en": "Unadjusted ratio of the restricted mean survival times (arm 1 over arm 0).",
+    "ja": "制限平均生存時間の非調整の比です (群 1 / 群 0)。"
+  },
+  "Rmst2Result.rmtlRatio#summary": {
+    "hash": "f70ccdc91d9f",
+    "en": "Unadjusted ratio of the restricted mean times lost (arm 1 over arm 0).",
+    "ja": "制限平均損失時間の非調整の比です (群 1 / 群 0)。"
   },
   "Rmst2Result.tau#summary": {
     "hash": "0f62c809e62d",
@@ -833,6 +1093,21 @@
     "hash": "995c925bf65d",
     "en": "Intercept, treatment indicator and covariate names.",
     "ja": "切片、治療群の指標、共変量の名前です。"
+  },
+  "RmstCoefficientTable.pValue#summary": {
+    "hash": "e7daa90f8fd1",
+    "en": "Two-sided normal-tail p-values of `z`.",
+    "ja": "`z` の両側正規 p 値です。"
+  },
+  "RmstCoefficientTable.se#summary": {
+    "hash": "dfde8313e989",
+    "en": "Robust standard errors of the coefficients.",
+    "ja": "係数のロバスト標準誤差です。"
+  },
+  "RmstCoefficientTable.z#summary": {
+    "hash": "721490fba37b",
+    "en": "Wald statistics, estimate / se.",
+    "ja": "Wald 統計量で、推定値 / se です。"
   },
   "RmstContrast#summary": {
     "hash": "321dcff73114",
@@ -1399,10 +1674,30 @@
     "en": "Unweighted risk/event/censor counts, present when case weights were supplied.",
     "ja": "ケース重みを指定した場合に得られる、重み付け前のリスク集合・イベント・打ち切りの数です。"
   },
+  "SurvfitResult.counts.nCensor#summary": {
+    "hash": "df7aaba85e77",
+    "en": "Unweighted number censored at each time.",
+    "ja": "各時点で打ち切られた数です (重みなし)。"
+  },
+  "SurvfitResult.counts.nEvent#summary": {
+    "hash": "26c7ef39b31a",
+    "en": "Unweighted number of events at each time.",
+    "ja": "各時点でのイベントの数です (重みなし)。"
+  },
+  "SurvfitResult.counts.nRisk#summary": {
+    "hash": "640c433c01f3",
+    "en": "Unweighted number at risk just before each time.",
+    "ja": "各時点の直前のリスク集合の大きさです (重みなし)。"
+  },
   "SurvfitResult.cumhaz#summary": {
-    "hash": "308db345e473",
-    "en": "Cumulative hazard and its standard error.",
-    "ja": "累積ハザードとその標準誤差です。"
+    "hash": "7783d01c71a4",
+    "en": "Cumulative hazard.",
+    "ja": "累積ハザードです。"
+  },
+  "SurvfitResult.events#summary": {
+    "hash": "3794a3c20f8e",
+    "en": "Per stratum: the weighted total number of events (summary table).",
+    "ja": "層ごと: 重み付きのイベント総数です (要約表)。"
   },
   "SurvfitResult.logse#summary": {
     "hash": "ab5f00cd7879",
@@ -1410,14 +1705,19 @@
     "ja": "標準誤差が生存率の対数尺度で表されているかどうかです。"
   },
   "SurvfitResult.lower#summary": {
-    "hash": "24592c41a662",
-    "en": "Lower and upper pointwise confidence limits.",
-    "ja": "各時点の信頼区間の下限と上限です。"
+    "hash": "3bbf0e314cbe",
+    "en": "Lower pointwise confidence limit of `surv`.",
+    "ja": "`surv` の各時点の信頼下限です。"
   },
   "SurvfitResult.median#summary": {
     "hash": "dbc11c8c8b7a",
     "en": "Per stratum: median, lower median limit, upper median limit.",
     "ja": "層ごとの [中央値、中央値の下限、中央値の上限] です。"
+  },
+  "SurvfitResult.medianRows#summary": {
+    "hash": "ed9ccea63f68",
+    "en": "The stratum names, labelling the rows of `median`.",
+    "ja": "層の名前です。`median` の行のラベルになります。"
   },
   "SurvfitResult.n#summary": {
     "hash": "e97188d37e1c",
@@ -1434,20 +1734,40 @@
     "en": "Weighted number of events at each time.",
     "ja": "各時点での重み付きイベント数です。"
   },
+  "SurvfitResult.nMax#summary": {
+    "hash": "a476f6af61bf",
+    "en": "Per stratum: the largest number at risk (summary table).",
+    "ja": "層ごと: リスク集合の大きさの最大値です (要約表)。"
+  },
   "SurvfitResult.nRisk#summary": {
     "hash": "6dfe62908656",
     "en": "Weighted number at risk just before each time.",
     "ja": "各時点の直前における重み付きリスク集合の人数です。"
   },
+  "SurvfitResult.nStart#summary": {
+    "hash": "4c2816a5995f",
+    "en": "Per stratum: the number at risk at the first time (summary table).",
+    "ja": "層ごと: 最初の時点でのリスク集合の大きさです (要約表)。"
+  },
   "SurvfitResult.records#summary": {
-    "hash": "9d9ba541d6b1",
-    "en": "Summary-table record count, maximum risk set, starting risk set and weighted event total.",
-    "ja": "要約表の記録数、最大リスク集合の人数、開始時点のリスク集合の人数、重み付きイベント総数です。"
+    "hash": "2ef914ef57d2",
+    "en": "Per stratum: the number of records (summary table).",
+    "ja": "層ごと: レコード数です (要約表)。"
   },
   "SurvfitResult.rmean#summary": {
-    "hash": "f2313155855e",
-    "en": "Restricted mean survival time and its standard error per stratum (NaN when rmean is \"none\").",
-    "ja": "層ごとの制限平均生存時間とその標準誤差です (rmean が \"none\" の場合は NaN)。"
+    "hash": "4a0b295b3e49",
+    "en": "Restricted mean survival time per stratum (NaN when rmean is \"none\").",
+    "ja": "層ごとの制限平均生存時間です (rmean が \"none\" の場合は NaN)。"
+  },
+  "SurvfitResult.seRmean#summary": {
+    "hash": "6292247d67dd",
+    "en": "Standard error of `rmean` per stratum (NaN when rmean is \"none\").",
+    "ja": "層ごとの `rmean` の標準誤差です (rmean が \"none\" の場合は NaN)。"
+  },
+  "SurvfitResult.stdChaz#summary": {
+    "hash": "cef66e62fbb5",
+    "en": "Standard error of the cumulative hazard.",
+    "ja": "累積ハザードの標準誤差です。"
   },
   "SurvfitResult.stdErr#summary": {
     "hash": "0e5da684cd2a",
@@ -1474,10 +1794,30 @@
     "en": "R-style summary table, with column and row names.",
     "ja": "列名と行名を持つ、R 形式の要約表です。"
   },
+  "SurvfitResult.table.colNames#summary": {
+    "hash": "517b7a667ba8",
+    "en": "The column names of the table.",
+    "ja": "表の列名です。"
+  },
+  "SurvfitResult.table.rowNames#summary": {
+    "hash": "dd9e955a92fe",
+    "en": "The row names, one per stratum.",
+    "ja": "行名です。層ごとに 1 つです。"
+  },
+  "SurvfitResult.table.table#summary": {
+    "hash": "66adb645a8be",
+    "en": "The values, one row per stratum, columns as in `colNames`.",
+    "ja": "値です。層ごとに 1 行で、列は `colNames` に対応します。"
+  },
   "SurvfitResult.time#summary": {
     "hash": "0ddc3b355df4",
     "en": "Distinct observed times, including censoring times.",
     "ja": "打ち切り時刻を含む、観測された相異なる時刻です。"
+  },
+  "SurvfitResult.upper#summary": {
+    "hash": "a81cd35c3242",
+    "en": "Upper pointwise confidence limit of `surv`.",
+    "ja": "`surv` の各時点の信頼上限です。"
   },
   "SurvfitResult.warnings#summary": {
     "hash": "137237a195bb",
@@ -1544,6 +1884,21 @@
     "en": "Iteration controls for {@link survreg}.",
     "ja": "{@link survreg} の反復計算の制御オプションです。"
   },
+  "SurvregControl.maxiter#summary": {
+    "hash": "3119a396031b",
+    "en": "Maximum number of iterations. Default `30`.",
+    "ja": "反復の最大回数です。既定は `30` です。"
+  },
+  "SurvregControl.relTolerance#summary": {
+    "hash": "fabf11e6700a",
+    "en": "Relative tolerance for convergence. Default `1e-9`.",
+    "ja": "収束の相対許容誤差です。既定は `1e-9` です。"
+  },
+  "SurvregControl.tolerChol#summary": {
+    "hash": "fd35d2c29432",
+    "en": "Tolerance for the Cholesky decomposition of the information matrix. Default `1e-10`.",
+    "ja": "情報行列のコレスキー分解の許容誤差です。既定は `1e-10` です。"
+  },
   "SurvregDistribution#summary": {
     "hash": "fcacba176a33",
     "en": "Built-in parametric distributions supported by {@link survreg}.",
@@ -1569,35 +1924,145 @@
     "en": "Options for {@link survreg}.",
     "ja": "{@link survreg} のオプションです。"
   },
+  "SurvregOptions.confLevel#summary": {
+    "hash": "d481a450c564",
+    "en": "A confidence level. Not used by the fit, whose table has no intervals.",
+    "ja": "信頼水準です。当てはめでは使いません (表に区間がないため)。"
+  },
+  "SurvregOptions.control#summary": {
+    "hash": "e77ce26d229d",
+    "en": "Iteration controls.",
+    "ja": "反復の制御です。"
+  },
   "SurvregOptions.df#summary": {
     "hash": "01b207af08e3",
     "en": "Degrees of freedom of the t distribution (default 4, at least 3); `parms` is the same, as R names it (give one).",
     "ja": "t 分布の自由度です (既定は 4、3 以上)。R の名前の `parms` も同じです (どちらか一方を渡します)。"
+  },
+  "SurvregOptions.dist#summary": {
+    "hash": "e24bd7487760",
+    "en": "The distribution of the response. Default `\"weibull\"`.",
+    "ja": "応答の分布です。既定は `\"weibull\"` です。"
+  },
+  "SurvregOptions.init#summary": {
+    "hash": "a01afe40736a",
+    "en": "Starting values: one per coefficient, or one per coefficient and log scale.",
+    "ja": "初期値です。係数ごとに 1 つ、または係数ごとと対数尺度に 1 つずつです。"
+  },
+  "SurvregOptions.intercept#summary": {
+    "hash": "432fb03eec04",
+    "en": "Whether to fit an intercept. Default `true`.",
+    "ja": "切片を当てはめるかどうかです。既定は `true` です。"
+  },
+  "SurvregOptions.offset#summary": {
+    "hash": "1e757187c527",
+    "en": "An offset added to the linear predictor, one per observation. Default all 0.",
+    "ja": "線形予測子に加えるオフセットです。観測値ごとに 1 つです。既定はすべて 0 です。"
   },
   "SurvregOptions.parms#summary": {
     "hash": "600fd8f98fe2",
     "en": "R's name for `df`: the degrees of freedom of the t distribution (give one of the two).",
     "ja": "`df` の R での名前で、t 分布の自由度です (2 つのうちどちらか一方を渡します)。"
   },
+  "SurvregOptions.scale#summary": {
+    "hash": "95c442ab0c4d",
+    "en": "A fixed scale (positive). Default: estimated. It is not valid with several strata.",
+    "ja": "固定する尺度です (正の値)。既定: 推定します。複数の層がある場合は使えません。"
+  },
+  "SurvregOptions.strata#summary": {
+    "hash": "37b5a296e030",
+    "en": "Strata, one per observation; each stratum gets its own scale.",
+    "ja": "層です。観測値ごとに 1 つで、層ごとに独自の尺度を持ちます。"
+  },
+  "SurvregOptions.time2#summary": {
+    "hash": "35ac395207e3",
+    "en": "The end of each interval, for `\"interval\"` and `\"interval2\"` data.",
+    "ja": "各区間の終点です。`\"interval\"` と `\"interval2\"` のデータで使います。"
+  },
+  "SurvregOptions.type#summary": {
+    "hash": "60522bb5f6a8",
+    "en": "The coding of the response. Default `\"right\"`.",
+    "ja": "応答の符号化です。既定は `\"right\"` です。"
+  },
+  "SurvregOptions.weights#summary": {
+    "hash": "3ab6a85ed15f",
+    "en": "Case weights, one per observation (positive). Default all 1.",
+    "ja": "観測値の重みです。観測値ごとに 1 つです (正の値)。既定はすべて 1 です。"
+  },
   "SurvregPredictOptions#summary": {
     "hash": "d7082a052308",
     "en": "Prediction options for {@link survregPredict}.",
     "ja": "{@link survregPredict} の予測オプションです。"
+  },
+  "SurvregPredictOptions.newOffset#summary": {
+    "hash": "6383ee98eabf",
+    "en": "The offset of each new case (used when the fit had an offset).",
+    "ja": "新しい各観測値のオフセットです (当てはめにオフセットがあったときに使います)。"
+  },
+  "SurvregPredictOptions.newStrata#summary": {
+    "hash": "12284f58c176",
+    "en": "The stratum of each new case; needed for a fit with several strata when `newX` is given.",
+    "ja": "新しい各観測値の層です。複数の層がある当てはめで `newX` を指定するときに必要です。"
+  },
+  "SurvregPredictOptions.newX#summary": {
+    "hash": "4557e945c104",
+    "en": "New covariates, one row per case, without the intercept column. Default: the fit's own rows.",
+    "ja": "新しい共変量です。観測値ごとに 1 行で、切片の列は含めません。既定: 当てはめに使った行です。"
   },
   "SurvregPredictOptions.newdata#summary": {
     "hash": "25dcebd16793",
     "en": "For a fit from a formula: new data with the formula's variables (instead of newX and newStrata).",
     "ja": "式で当てはめた fit のとき: 式の変数を持つ新しいデータです (newX と newStrata の代わり)。"
   },
+  "SurvregPredictOptions.p#summary": {
+    "hash": "501eb5a7fe61",
+    "en": "The probabilities of the quantile types. Default `[0.1, 0.9]`.",
+    "ja": "分位点の種類で使う確率です。既定は `[0.1, 0.9]` です。"
+  },
+  "SurvregPredictOptions.seFit#summary": {
+    "hash": "aca8841059d0",
+    "en": "Also return the standard errors of the predictions. Default `false`.",
+    "ja": "予測の標準誤差も返します。既定は `false` です。"
+  },
+  "SurvregPredictOptions.type#summary": {
+    "hash": "6844ff572ae4",
+    "en": "`\"lp\"` (default, also `\"linear\"` and `\"link\"`): the linear predictor; `\"response\"`: the predicted time; `\"quantile\"`: quantiles of the time; `\"uquantile\"`: quantiles on the model's scale.",
+    "ja": "`\"lp\"` (既定。`\"linear\"` と `\"link\"` も同じ): 線形予測子、`\"response\"`: 予測された時間、`\"quantile\"`: 時間の分位点、`\"uquantile\"`: モデルの尺度での分位点です。"
+  },
   "SurvregPredictionResult#summary": {
     "hash": "95469183ba09",
     "en": "Predictions and their standard errors.",
     "ja": "予測値とその標準誤差です。"
   },
+  "SurvregPredictionResult.fit#summary": {
+    "hash": "d5e8408bdaaa",
+    "en": "The predictions; a matrix (one row per case, one column per probability) for several quantiles.",
+    "ja": "予測値です。複数の分位点を求める場合は行列です (観測値ごとに 1 行、確率ごとに 1 列)。"
+  },
+  "SurvregPredictionResult.seFit#summary": {
+    "hash": "2792e202de6a",
+    "en": "The standard errors of `fit`, laid out the same way.",
+    "ja": "`fit` の標準誤差です。同じ形に並びます。"
+  },
+  "SurvregPredictionResult.warnings#summary": {
+    "hash": "7e5df64eb16d",
+    "en": "Warnings raised by the prediction.",
+    "ja": "予測で出た警告です。"
+  },
   "SurvregResidualsOptions#summary": {
     "hash": "961c067f8ace",
     "en": "Residual options for {@link survregResiduals}.",
     "ja": "{@link survregResiduals} の残差のオプションです。"
+  },
+  "SurvregResidualsOptions.type#summary": {
+    "hash": "b0fce3675533",
+    "en": "The kind of residual. Default `\"response\"`.",
+    "ja": "残差の種類です。既定は `\"response\"` です。"
+  },
+  "SurvregResidualsOptions.weighted#summary": {
+    "hash": "aea5bb45500d",
+    "en": "Multiply the residuals by the case weights. Default `false`.",
+    "ja": "残差に観測値の重みを掛けます。既定は `false` です。"
   },
   "SurvregResult#summary": {
     "hash": "d6ee152c557e",
@@ -1803,6 +2268,31 @@
     "hash": "7376cbcc7da5",
     "en": "Their z statistics.",
     "ja": "それらの z 統計量です。"
+  },
+  "SurvregTable#summary": {
+    "hash": "27c17bc9af7f",
+    "en": "Coefficient and log-scale summary table.",
+    "ja": "係数と対数尺度の要約表です。"
+  },
+  "SurvregTable.p#summary": {
+    "hash": "75384e7106e9",
+    "en": "The two-sided normal p-values of `z`.",
+    "ja": "`z` の両側正規 p 値です。"
+  },
+  "SurvregTable.se#summary": {
+    "hash": "82ea709fd1e8",
+    "en": "Their standard errors.",
+    "ja": "それらの標準誤差です。"
+  },
+  "SurvregTable.value#summary": {
+    "hash": "616dafdfc26e",
+    "en": "The coefficients, followed by the log scale (or one entry per stratum).",
+    "ja": "係数に続いて対数尺度 (または層ごとに 1 つ) が並びます。"
+  },
+  "SurvregTable.z#summary": {
+    "hash": "c8a036ad4b32",
+    "en": "The Wald statistics, value / se.",
+    "ja": "Wald 統計量で、value / se です。"
   },
   "SurvregType#summary": {
     "hash": "c788656777ad",
@@ -2243,6 +2733,26 @@
     "hash": "7fb95860db1f",
     "en": "Result of {@link timepoints}.",
     "ja": "{@link timepoints} の結果です。"
+  },
+  "TimepointsResult.curveNames#summary": {
+    "hash": "d944833fc5d8",
+    "en": "The names of the curves, one per row of `est` and `var`.",
+    "ja": "曲線の名前です。`est` と `var` の行ごとに 1 つです。"
+  },
+  "TimepointsResult.est#summary": {
+    "hash": "f27ccc5f7b6c",
+    "en": "The estimated cumulative incidence, one row per curve and one column per time (NaN outside the curve's range).",
+    "ja": "累積発生率の推定値です。曲線ごとに 1 行、時点ごとに 1 列です (曲線の範囲外は NaN)。"
+  },
+  "TimepointsResult.times#summary": {
+    "hash": "8214d359734d",
+    "en": "The requested times, sorted, without repeats or missing values.",
+    "ja": "要求された時点です。昇順で、重複と欠測値は除きます。"
+  },
+  "TimepointsResult.var#summary": {
+    "hash": "2ddba65aeab3",
+    "en": "The estimated variance of `est`, laid out the same way.",
+    "ja": "`est` の推定分散です。同じ形に並びます。"
   },
   "TmergeMatchType#summary": {
     "hash": "8b2038b293ef",

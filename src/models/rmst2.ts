@@ -70,8 +70,11 @@ export interface RmstCoefficientTable {
   names: string[];
   /** Model coefficients (log-scale coefficients for ratio models). */
   estimate: number[];
+  /** Robust standard errors of the coefficients. */
   se: number[];
+  /** Wald statistics, estimate / se. */
   z: number[];
+  /** Two-sided normal-tail p-values of `z`. */
   pValue: number[];
   /** Confidence limits: coefficient scale for the difference model, exponentiated scale for ratio models. */
   confInt: [number[], number[]];
@@ -91,16 +94,43 @@ export interface Rmst2Result {
   /** Warnings, each distinct message once. */
   warnings: string[];
   /** Unadjusted per-arm estimates; omitted when covariate adjustment is requested. */
-  arm1?: { rmst: RmstEstimate; rmtl: RmstEstimate };
-  arm0?: { rmst: RmstEstimate; rmtl: RmstEstimate };
-  /** Unadjusted between-arm contrasts. */
+  arm1?: {
+    /** Restricted mean survival time of arm 1. */
+    rmst: RmstEstimate;
+    /** Restricted mean time lost of arm 1 (tau less the restricted mean survival time). */
+    rmtl: RmstEstimate;
+  };
+  /** Unadjusted per-arm estimates for arm 0; omitted when covariate adjustment is requested. */
+  arm0?: {
+    /** Restricted mean survival time of arm 0. */
+    rmst: RmstEstimate;
+    /** Restricted mean time lost of arm 0 (tau less the restricted mean survival time). */
+    rmtl: RmstEstimate;
+  };
+  /** Unadjusted difference of the restricted mean survival times (arm 1 minus arm 0). */
   difference: RmstContrast;
+  /** Unadjusted ratio of the restricted mean survival times (arm 1 over arm 0). */
   ratio: RmstContrast;
+  /** Unadjusted ratio of the restricted mean times lost (arm 1 over arm 0). */
   rmtlRatio: RmstContrast;
   /** Covariate-adjusted between-arm contrasts, present when covariates are supplied. */
-  adjusted?: { difference: RmstContrast; ratio: RmstContrast; rmtlRatio: RmstContrast };
+  adjusted?: {
+    /** Adjusted difference of the restricted mean survival times. */
+    difference: RmstContrast;
+    /** Adjusted ratio of the restricted mean survival times. */
+    ratio: RmstContrast;
+    /** Adjusted ratio of the restricted mean times lost. */
+    rmtlRatio: RmstContrast;
+  };
   /** Coefficient estimates, robust standard errors and Wald tests for the three adjusted models. */
-  coefficients?: { difference: RmstCoefficientTable; ratio: RmstCoefficientTable; rmtlRatio: RmstCoefficientTable };
+  coefficients?: {
+    /** The model for the difference of the restricted mean survival times. */
+    difference: RmstCoefficientTable;
+    /** The model for the ratio of the restricted mean survival times. */
+    ratio: RmstCoefficientTable;
+    /** The model for the ratio of the restricted mean times lost. */
+    rmtlRatio: RmstCoefficientTable;
+  };
 }
 
 interface Row { time: number; status: number; arm: number; x: number[]; index: number }

@@ -27,11 +27,17 @@ const CRR_KEYS = /* @__PURE__ */ new Set([
  * @category Survival analysis
  */
 export interface CumincCurve {
+  /** The curve's name: the group label and the cause, separated by a space. */
   name: string;
+  /** The group label. */
   group: string;
+  /** The cause (event code) of the curve. */
   cause: string;
+  /** The times of the step-function corners, starting at 0. */
   time: number[];
+  /** The estimated cumulative incidence at each corner. */
   est: number[];
+  /** The estimated variance of `est` at each corner. */
   var: number[];
 }
 
@@ -39,9 +45,13 @@ export interface CumincCurve {
  * @category Survival analysis
  */
 export interface CumincTest {
+  /** The cause (event code) tested. */
   cause: string;
+  /** The chi-squared statistic (NaN if the covariance is singular). */
   stat: number;
+  /** The degrees of freedom, the number of groups less one. */
   df: number;
+  /** The upper-tail p-value of `stat`. */
   pValue: number;
 }
 
@@ -63,8 +73,11 @@ export interface CumincOptions {
  * @category Survival analysis
  */
 export interface CumincResult {
+  /** One curve for each group and cause. */
   curves: CumincCurve[];
+  /** Gray's test for each cause; present only when there are two or more groups. */
   tests?: CumincTest[];
+  /** Warnings raised by the fit. */
   warnings: string[];
 }
 
@@ -72,9 +85,13 @@ export interface CumincResult {
  * @category Survival analysis
  */
 export interface TimepointsResult {
+  /** The names of the curves, one per row of `est` and `var`. */
   curveNames: string[];
+  /** The requested times, sorted, without repeats or missing values. */
   times: number[];
+  /** The estimated cumulative incidence, one row per curve and one column per time (NaN outside the curve's range). */
   est: number[][];
+  /** The estimated variance of `est`, laid out the same way. */
   var: number[][];
 }
 
@@ -421,29 +438,58 @@ export interface CrrOptions {
  * @category Survival analysis
  */
 export interface CrrResult {
+  /** The estimated coefficients (log subdistribution hazard ratios), baseline covariates first. */
   coefficients: number[];
+  /** The coefficient names. */
   names: string[];
+  /** The sandwich variance matrix of the coefficients (zeros when `variance` is false). */
   var: number[][];
+  /** The standard errors; absent when `variance` is false. */
   se?: number[];
+  /** The Wald statistics, coefficient / se; absent when `variance` is false. */
   z?: number[];
+  /** The two-sided normal p-values of `z`; absent when `variance` is false. */
   pValue?: number[];
+  /** The lower confidence limits of the exponentiated coefficients; absent when `variance` is false. */
   lower?: number[];
+  /** The upper confidence limits of the exponentiated coefficients; absent when `variance` is false. */
   upper?: number[];
+  /** The exponentiated coefficients (subdistribution hazard ratios); absent when `variance` is false. */
   expCoef?: number[];
+  /** The log pseudo-likelihood at the estimate. */
   loglik: number;
+  /** The log pseudo-likelihood with all coefficients zero. */
   loglikNull: number;
-  logtest: { statistic: number; df: number };
+  /** The likelihood-ratio test of all coefficients being zero. */
+  logtest: {
+    /** Twice the difference of `loglik` and `loglikNull`. */
+    statistic: number;
+    /** The degrees of freedom, the number of coefficients. */
+    df: number;
+  };
+  /** The score vector at the estimate. */
   score: number[];
+  /** The information matrix at the estimate (NaN when `variance` is false). */
   inf: number[][];
+  /** The inverse of `inf` (NaN when `variance` is false). */
   invinf: number[][];
+  /** Whether the Newton iterations met the convergence tolerance. */
   converged: boolean;
+  /** The number of Newton iterations used. */
   iterations: number;
+  /** The number of observations used. */
   n: number;
+  /** The number of observations dropped for missing values. */
   nMissing: number;
+  /** The unique failure times of the modelled cause, sorted. */
   uftime: number[];
+  /** The baseline subdistribution hazard increment at each time in `uftime`. */
   bfitj: number[];
+  /** The score contribution at each time in `uftime` (one row per time, one column per coefficient); `null` when `variance` is false. */
   res: number[][] | null;
+  /** The time functions of `cov2` evaluated at `uftime`, one row per time (`[[0]]` without `cov2`). */
   tfs: number[][];
+  /** Warnings raised by the fit. */
   warnings: string[];
   /** Number of baseline and time-varying covariates. */
   covariateDimensions: [number, number];

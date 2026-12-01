@@ -96,16 +96,27 @@ export interface StlOptions {
   frequency: number;
   /** The seasonal loess span (odd, >= 7 recommended) or "periodic". */
   sWindow: number | "periodic";
+  /** The degree of the seasonal loess. Default 0 (and 0 with a periodic `sWindow`). */
   sDegree?: 0 | 1;
+  /** The span of the trend loess (made odd). Default: from the period and `sWindow`. */
   tWindow?: number;
+  /** The degree of the trend loess. Default 1. */
   tDegree?: 0 | 1;
+  /** The span of the low-pass loess (made odd). Default: the period. */
   lWindow?: number;
+  /** The degree of the low-pass loess. Default: `tDegree`. */
   lDegree?: 0 | 1;
+  /** The step between the points where the seasonal loess is evaluated (the rest are interpolated). Default: a tenth of `sWindow`, rounded up. */
   sJump?: number;
+  /** The step of the trend loess. Default: a tenth of its span, rounded up. */
   tJump?: number;
+  /** The step of the low-pass loess. Default: a tenth of its span, rounded up. */
   lJump?: number;
+  /** Use robustness iterations. Default `false`. */
   robust?: boolean;
+  /** The number of inner (loess) iterations. Default 1 with `robust`, otherwise 2. */
   inner?: number;
+  /** The number of outer (robustness) iterations. Default 15 with `robust`, otherwise 0. */
   outer?: number;
 }
 
@@ -115,16 +126,23 @@ export interface StlOptions {
  * @category Time series
  */
 export interface StlResult {
+  /** The seasonal component. */
   seasonal: number[];
+  /** The trend component. */
   trend: number[];
+  /** The remainder: the series minus the seasonal and trend components. */
   remainder: number[];
   /** The robustness weights of the last pass (all 1 without robustness iterations). */
   weights: number[];
   /** The windows (s, t, l), degrees, jumps and iteration counts used. */
   win: [number, number, number];
+  /** The degrees (s, t, l) used. */
   deg: [number, number, number];
+  /** The jumps (s, t, l) used. */
   jump: [number, number, number];
+  /** The number of inner iterations used. */
   inner: number;
+  /** The number of outer iterations used. */
   outer: number;
 }
 
@@ -297,7 +315,12 @@ export interface SupsmuOptions {
  * @throws RangeError for a span outside [0, 1], weights of the wrong length, or periodic x outside [0, 1].
  * @category Smoothing
  */
-export function supsmu(x: readonly number[], y: readonly number[], options: SupsmuOptions = {}): { x: number[]; y: number[] } {
+export function supsmu(x: readonly number[], y: readonly number[], options: SupsmuOptions = {}): {
+  /** The unique x values, sorted. */
+  x: number[];
+  /** The smoothed values at them. */
+  y: number[];
+} {
   checkOptions(options, SUPSMU_KEYS, "supsmu"); // generated: option-keys.mjs
   const span0 = options.span ?? "cv";
   if (span0 !== "cv" && !(typeof span0 === "number" && span0 >= 0 && span0 <= 1)) throw new RangeError("'span' must be between 0 and 1.");
@@ -385,11 +408,15 @@ function supsmuSorted(xs0: readonly number[], ys: readonly number[], span: numbe
  * @category Time series
  */
 export interface MstlResult {
+  /** The series (missing values kept). */
   data: number[];
+  /** The trend component. */
   trend: number[];
   /** The seasonal component (absent for a non-seasonal series). */
   seasonal?: number[];
+  /** The remainder: the series minus the trend and seasonal components (NaN where the series is missing). */
   remainder: number[];
+  /** The seasonal period used (1 by default). */
   frequency: number;
 }
 
@@ -516,7 +543,14 @@ function ocsbRegression(y: readonly number[], m: number, L: number, t0: number, 
 export function ocsbTest(
   x: readonly number[],
   options: { frequency: number; maxlag?: number; lagMethod?: "fixed" | "AIC" | "BIC" | "AICc" },
-): { statistic: number; critical: number; lagOrder: number } {
+): {
+  /** The test statistic. */
+  statistic: number;
+  /** The critical value for the period. */
+  critical: number;
+  /** The number of lags used. */
+  lagOrder: number;
+} {
   checkOptions(options, OCSB_TEST_KEYS, "ocsbTest"); // generated: option-keys.mjs
   // missing values: an error, as R's (log 107)
   const m = options.frequency; const y = tsInput(x, "ocsbTest"); const maxlag = options.maxlag ?? 0; const method = options.lagMethod ?? "fixed";

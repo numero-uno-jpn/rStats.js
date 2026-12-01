@@ -51,80 +51,222 @@ export type EscalcMeasure = "RR" | "OR" | "RD" | "PETO" | "IRR" | "IRD" | "PLO" 
  * @category Meta-analysis
  */
 export interface EscalcOptions {
-  ai?: readonly number[]; bi?: readonly number[]; ci?: readonly number[]; di?: readonly number[];
-  m1i?: readonly number[]; sd1i?: readonly number[]; n1i?: readonly number[];
-  m2i?: readonly number[]; sd2i?: readonly number[]; n2i?: readonly number[];
-  ri?: readonly number[]; ni?: readonly number[];
-  /** Events and person-times of the two groups (IRR, IRD). */
-  x1i?: readonly number[]; t1i?: readonly number[]; x2i?: readonly number[]; t2i?: readonly number[];
-  /** Events, non-events (or `ni`, the group sizes) and person-times of single groups (PLO, IRLN). */
-  xi?: readonly number[]; mi?: readonly number[]; ti?: readonly number[];
-  add?: number; to?: "only0" | "all" | "if0all" | "none"; drop00?: boolean;
+  /** The 2x2 tables (RR, OR, RD, PETO): events of group 1. */
+  ai?: readonly number[];
+  /** The 2x2 tables: non-events of group 1. */
+  bi?: readonly number[];
+  /** The 2x2 tables: events of group 2. */
+  ci?: readonly number[];
+  /** The 2x2 tables: non-events of group 2. */
+  di?: readonly number[];
+  /** The means of group 1 (MD, SMD). */
+  m1i?: readonly number[];
+  /** The standard deviations of group 1 (MD, SMD). */
+  sd1i?: readonly number[];
+  /** The sizes of group 1 (MD, SMD). */
+  n1i?: readonly number[];
+  /** The means of group 2 (MD, SMD). */
+  m2i?: readonly number[];
+  /** The standard deviations of group 2 (MD, SMD). */
+  sd2i?: readonly number[];
+  /** The sizes of group 2 (MD, SMD). */
+  n2i?: readonly number[];
+  /** The correlations (ZCOR). */
+  ri?: readonly number[];
+  /** The sample sizes (ZCOR), or the group sizes of single groups (PLO; an alternative to `mi`). */
+  ni?: readonly number[];
+  /** Events of group 1 (IRR, IRD). */
+  x1i?: readonly number[];
+  /** Person-times of group 1 (IRR, IRD). */
+  t1i?: readonly number[];
+  /** Events of group 2 (IRR, IRD). */
+  x2i?: readonly number[];
+  /** Person-times of group 2 (IRR, IRD). */
+  t2i?: readonly number[];
+  /** Events of single groups (PLO, IRLN). */
+  xi?: readonly number[];
+  /** Non-events of single groups (PLO; or give `ni`, the group sizes). */
+  mi?: readonly number[];
+  /** Person-times of single groups (IRLN). */
+  ti?: readonly number[];
+  /** The amount added to the cells of the tables (default 1/2). */
+  add?: number;
+  /** When `add` is added: to the tables with a zero cell, to all, to all if any has one, or never (default "only0"). */
+  to?: "only0" | "all" | "if0all" | "none";
+  /** Drop the tables with no events (or only events) in both groups (default true). */
+  drop00?: boolean;
 }
 /** Study-level estimates returned by {@link escalc}.
  * @category Meta-analysis
  */
-export interface EscalcResult { yi: number[]; vi: number[]; measure: EscalcMeasure; warnings: string[]; }
+export interface EscalcResult {
+  /** The study estimates (on the log scale for ratio measures). */
+  yi: number[];
+  /** The sampling variances of the estimates. */
+  vi: number[];
+  /** The measure that was computed. */
+  measure: EscalcMeasure;
+  /** The warnings of the call. */
+  warnings: string[];
+}
 /** Iteration controls for {@link rma}.
  * @category Meta-analysis
  */
 export interface RmaControl {
-  tau2Init?: number; threshold?: number; maxiter?: number; stepadj?: number; tol?: number; tau2Max?: number;
+  /** The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate). */
+  tau2Init?: number;
+  /** The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5). */
+  threshold?: number;
+  /** The maximum number of iterations (default 100). */
+  maxiter?: number;
+  /** The multiplier of each Fisher scoring step (default 1). */
+  stepadj?: number;
+  /** The relative tolerance of the root search of the PM estimator (default 1e-14). */
+  tol?: number;
+  /** The upper end of the root search for tau^2 of the EB and PM estimators. */
+  tau2Max?: number;
 }
 /** A moderator matrix with optional column and row names.
  * @category Meta-analysis
  */
 export interface ModeratorMatrix extends Record<string, unknown> {
+  /** The matrix as an array of rows. */
   rows?: readonly (readonly number[])[];
+  /** The matrix as an array of columns. */
   columns?: readonly (readonly number[])[];
+  /** The dimensions: [number of rows, number of columns]. */
   dim?: readonly number[];
+  /** The names of the rows (null: none). */
   rowNames?: readonly string[] | string | null;
+  /** The names of the columns (null: none). */
   colNames?: readonly string[] | string | null;
 }
 /** Options for {@link rma}.
  * @category Meta-analysis
  */
 export interface RmaOptions {
+  /** The estimator of tau^2 (default "REML"). */
   method?: MetaMethod;
+  /** Moderators: a one-sided formula (with `data`), a vector or a matrix. */
   mods?: MatrixInput | readonly number[] | string | ModeratorMatrix;
+  /** The data frame that the formula of `mods` refers to. */
   data?: DataFrame;
+  /** Whether the model has an intercept (default true). */
   intercept?: boolean;
+  /** The tests and intervals of the coefficients: "z", "t" or "knha" (default "z"). */
   test?: MetaTest;
+  /** Confidence level in percent (default 95). */
   level?: number;
+  /** Iteration controls. */
   control?: RmaControl;
 }
 /** A numeric matrix with its dimensions and dimnames.
  * @category Meta-analysis
  */
 export interface NumericMatrix extends Record<string, unknown> {
+  /** The dimensions: [number of rows, number of columns]. */
   dim: number[];
+  /** The names of the rows (null: none). */
   rowNames: string | string[] | null;
+  /** The names of the columns (null: none). */
   colNames: string | string[] | null;
+  /** The matrix as an array of rows. */
   rows: number[][];
 }
 /** Fitted meta-analysis model returned by {@link rma}.
  * @category Meta-analysis
  */
 export interface RmaResult {
-  beta: NumericMatrix; se: number | number[]; zval: number | number[]; pval: number | number[];
-  "ci.lb": number | number[]; "ci.ub": number | number[];
-  tau2: number; "se.tau2": number; QE: number; QEp: number; QM: number; QMp: number;
-  R2: number | null; p: number; m: number; I2: number; H2: number; k: number;
-  yi: number[]; vi: number[]; mods: number[][]; intercept: boolean; method: MetaMethod; test: MetaTest;
-  level: number; warnings: string[]; covariance: number[][]; tau2Null: number;
+  /** The coefficient estimates, as a column matrix. */
+  beta: NumericMatrix;
+  /** The standard errors of the coefficients (a number when there is one coefficient). */
+  se: number | number[];
+  /** The test statistics of the coefficients. */
+  zval: number | number[];
+  /** The two-sided p-values of the coefficient tests. */
+  pval: number | number[];
+  /** The lower bounds of the confidence intervals of the coefficients. */
+  "ci.lb": number | number[];
+  /** The upper bounds of the confidence intervals of the coefficients. */
+  "ci.ub": number | number[];
+  /** The estimate of the between-study variance (0 for equal effects). */
+  tau2: number;
+  /** The standard error of tau2 (NaN for equal effects). */
+  "se.tau2": number;
+  /** The test statistic of (residual) heterogeneity. */
+  QE: number;
+  /** The p-value of the test of (residual) heterogeneity. */
+  QEp: number;
+  /** The omnibus test statistic of the moderator coefficients. */
+  QM: number;
+  /** The p-value of the omnibus test. */
+  QMp: number;
+  /** The percentage of heterogeneity explained by the moderators (null without moderators). */
+  R2: number | null;
+  /** The number of coefficients. */
+  p: number;
+  /** The number of coefficients tested by the omnibus test. */
+  m: number;
+  /** The I^2 statistic in percent. */
+  I2: number;
+  /** The H^2 statistic. */
+  H2: number;
+  /** The number of estimates. */
+  k: number;
+  /** The study estimates. */
+  yi: number[];
+  /** The sampling variances. */
+  vi: number[];
+  /** The model matrix (one row per estimate, with the intercept column when there is one). */
+  mods: number[][];
+  /** Whether the model has an intercept. */
+  intercept: boolean;
+  /** The estimator of tau^2. */
+  method: MetaMethod;
+  /** The kind of test of the coefficients. */
+  test: MetaTest;
+  /** The confidence level in percent. */
+  level: number;
+  /** The warnings of the call. */
+  warnings: string[];
+  /** The variance-covariance matrix of the coefficients (scaled for the Knapp-Hartung test). */
+  covariance: number[][];
+  /** The estimate of tau^2 of the model without moderators. */
+  tau2Null: number;
 }
 /** Options for {@link confintRma}.
  * @category Meta-analysis
  */
-export interface ConfintRmaOptions { type?: "QP" | "PL"; level?: number; }
+export interface ConfintRmaOptions {
+  /** The interval: "QP" (from the Q-profile, default) or "PL" (profile likelihood). */
+  type?: "QP" | "PL";
+  /** Confidence level in percent (default: the fit's). */
+  level?: number;
+}
 /** Options for {@link predictRma}.
  * @category Meta-analysis
  */
-export interface PredictRmaOptions { newmods?: MatrixInput | readonly number[]; predtype?: "default" | "riley"; level?: number; }
+export interface PredictRmaOptions {
+  /** The moderator values to predict at (one row per prediction, without the intercept column). */
+  newmods?: MatrixInput | readonly number[];
+  /** The prediction interval: "default" or "riley" (a t critical value on k - p - 1 degrees of freedom). */
+  predtype?: "default" | "riley";
+  /** Confidence level in percent (default: the fit's). */
+  level?: number;
+}
 /** Options for {@link regtest}.
  * @category Meta-analysis
  */
-export interface RegtestOptions { model?: "rma" | "lm"; predictor?: "sei" | "vi" | "ninv"; retFit?: boolean; level?: number; }
+export interface RegtestOptions {
+  /** The regression model: "rma" (default, a meta-regression) or "lm" (a weighted linear regression). */
+  model?: "rma" | "lm";
+  /** The predictor: the standard error "sei" (default), the variance "vi" or "ninv". */
+  predictor?: "sei" | "vi" | "ninv";
+  /** Return the fitted meta-regression (model "rma") in the result's `fit`. */
+  retFit?: boolean;
+  /** Confidence level in percent (default 95). */
+  level?: number;
+}
 
 const scalar = (x: number[]): number | number[] => x.length === 1 ? x[0]! : x;
 const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((s, x, i) => s + x * b[i]!, 0);
@@ -662,7 +804,36 @@ export function rma(yi:readonly number[]|EscalcResult,viOrOptions?:readonly numb
 /** Computes heterogeneity confidence intervals. Equivalent to `metafor::confint.rma()` in R.
  * @category Meta-analysis
  */
-export function confintRma(object:RmaResult,options:ConfintRmaOptions={}):{random:{dim:number[];rowNames:string[];colNames:string[];rows:{estimate:number;"ci.lb":number;"ci.ub":number}[]};digits:Record<string,string>; "ci.null":boolean;"lb.sign":string;"ub.sign":string;"tau2.min":string} {
+export function confintRma(object:RmaResult,options:ConfintRmaOptions={}):{
+  /** The estimates and intervals of tau^2, tau, I^2 (%) and H^2, as a 4 x 3 matrix with names. */
+  random:{
+    /** The dimensions [4, 3]. */
+    dim:number[];
+    /** The names of the rows: tau^2, tau, I^2(%) and H^2. */
+    rowNames:string[];
+    /** The names of the columns: estimate, ci.lb, ci.ub. */
+    colNames:string[];
+    /** The rows of the matrix, in the order of rowNames. */
+    rows:{
+      /** The estimate. */
+      estimate:number;
+      /** The lower bound of the confidence interval. */
+      "ci.lb":number;
+      /** The upper bound of the confidence interval. */
+      "ci.ub":number;
+    }[];
+  };
+  /** Fixed display settings: the number of digits for each kind of output. */
+  digits:Record<string,string>;
+  /** A fixed flag, always false here. */
+  "ci.null":boolean;
+  /** A fixed display setting for the sign of the lower bound, always the empty string. */
+  "lb.sign":string;
+  /** A fixed display setting for the sign of the upper bound, always the empty string. */
+  "ub.sign":string;
+  /** A fixed setting for the smallest tau^2, always "0". */
+  "tau2.min":string;
+} {
   checkOptions(options, CONFINT_RMA_KEYS, "confintRma"); // generated: option-keys.mjs
   const type=options.type??"QP",level=options.level??object.level,alpha=1-level/100;
   if(type!=="QP"&&type!=="PL") throw new RangeError("type must be 'QP' or 'PL'");
@@ -709,7 +880,20 @@ export function confintRma(object:RmaResult,options:ConfintRmaOptions={}):{rando
 /** Predicts the mean effect and its prediction interval at moderator values. Equivalent to `metafor::predict.rma()` in R.
  * @category Meta-analysis
  */
-export function predictRma(object:RmaResult,options:PredictRmaOptions={}):{pred:number|number[];se:number|number[];"ci.lb":number|number[];"ci.ub":number|number[];"pi.lb":number|number[];"pi.ub":number|number[]} {
+export function predictRma(object:RmaResult,options:PredictRmaOptions={}):{
+  /** The predicted values. */
+  pred:number|number[];
+  /** The standard errors of the predicted values. */
+  se:number|number[];
+  /** The lower bounds of the confidence intervals. */
+  "ci.lb":number|number[];
+  /** The upper bounds of the confidence intervals. */
+  "ci.ub":number|number[];
+  /** The lower bounds of the prediction intervals. */
+  "pi.lb":number|number[];
+  /** The upper bounds of the prediction intervals. */
+  "pi.ub":number|number[];
+} {
   checkOptions(options, PREDICT_RMA_KEYS, "predictRma"); // generated: option-keys.mjs
   const level=options.level??object.level,alpha=1-level/100,p=object.mods[0]!.length;
   let rows:number[][];
@@ -738,7 +922,28 @@ export function predictRma(object:RmaResult,options:PredictRmaOptions={}):{pred:
 /** Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.
  * @category Meta-analysis
  */
-export function regtest(x:readonly number[]|RmaResult,viOrOptions?:readonly number[]|RegtestOptions,maybeOptions:RegtestOptions={}):{model:string;predictor:string;zval:number;pval:number;dfs:number;est:number;"ci.lb":number;"ci.ub":number;warnings:string[];fit?:RmaResult} {
+export function regtest(x:readonly number[]|RmaResult,viOrOptions?:readonly number[]|RegtestOptions,maybeOptions:RegtestOptions={}):{
+  /** The regression model used. */
+  model:string;
+  /** The predictor used. */
+  predictor:string;
+  /** The test statistic of the asymmetry test (the predictor's coefficient for "rma", the intercept for "lm"). */
+  zval:number;
+  /** The p-value of the asymmetry test. */
+  pval:number;
+  /** The degrees of freedom of the test (NaN for model "rma"). */
+  dfs:number;
+  /** The estimated effect at predictor value 0. */
+  est:number;
+  /** The lower bound of the confidence interval of est. */
+  "ci.lb":number;
+  /** The upper bound of the confidence interval of est. */
+  "ci.ub":number;
+  /** The warnings of the call. */
+  warnings:string[];
+  /** The fitted meta-regression (model "rma" with retFit). */
+  fit?:RmaResult;
+} {
   if (isOptionsObject(viOrOptions)) checkOptions(viOrOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
   checkOptions(maybeOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
   const isFit=typeof x==="object"&&"beta" in x;

@@ -41,7 +41,14 @@ function pinvSym(A: Mat): Mat {
  *
  * @category Meta-analysis
  */
-export interface TreatmentMatrix { rows: string[]; cols: string[]; values: number[][] }
+export interface TreatmentMatrix {
+  /** The row treatment names. */
+  rows: string[];
+  /** The column treatment names. */
+  cols: string[];
+  /** The values: `values[i][j]` belongs to row treatment i and column treatment j. */
+  values: number[][];
+}
 
 /**
  * The result of {@link netmeta} (R's element names).
@@ -49,16 +56,82 @@ export interface TreatmentMatrix { rows: string[]; cols: string[]; values: numbe
  * @category Meta-analysis
  */
 export interface NetmetaResult {
-  trts: string[]; studlab: string[]; treat1: string[]; treat2: string[]; TE: number[]; seTE: number[];
-  k: number; n: number; m: number;
-  "TE.common": TreatmentMatrix; "seTE.common": TreatmentMatrix; "lower.common": TreatmentMatrix; "upper.common": TreatmentMatrix;
-  "TE.random": TreatmentMatrix; "seTE.random": TreatmentMatrix; "lower.random": TreatmentMatrix; "upper.random": TreatmentMatrix;
-  "lower.predict": TreatmentMatrix; "upper.predict": TreatmentMatrix;
-  "TE.direct.common": TreatmentMatrix; "seTE.direct.common": TreatmentMatrix; "TE.direct.random": TreatmentMatrix; "seTE.direct.random": TreatmentMatrix;
-  Q: number; "df.Q": number; "pval.Q": number; tau2: number; I2: number; "lower.I2": number; "upper.I2": number;
-  "Q.heterogeneity": number; "df.Q.heterogeneity": number; "Q.inconsistency": number; "df.Q.inconsistency": number;
-  "w.common": number[]; "w.random": number[];
-  referenceGroup: string | null; level: number;
+  /** The treatment names, sorted. */
+  trts: string[];
+  /** The study label of each contrast, as given. */
+  studlab: string[];
+  /** The first treatment of each contrast, as given. */
+  treat1: string[];
+  /** The second treatment of each contrast, as given. */
+  treat2: string[];
+  /** The contrast estimates (treat1 versus treat2), as given. */
+  TE: number[];
+  /** The standard errors of the contrasts, as given. */
+  seTE: number[];
+  /** The number of studies. */
+  k: number;
+  /** The number of treatments. */
+  n: number;
+  /** The number of contrasts (pairwise comparisons) in the data. */
+  m: number;
+  /** The common-effect network estimates (row treatment versus column treatment). */
+  "TE.common": TreatmentMatrix;
+  /** The standard errors of the common-effect network estimates. */
+  "seTE.common": TreatmentMatrix;
+  /** The lower bounds of the common-effect intervals (at `levelMa`). */
+  "lower.common": TreatmentMatrix;
+  /** The upper bounds of the common-effect intervals (at `levelMa`). */
+  "upper.common": TreatmentMatrix;
+  /** The random-effects network estimates (row treatment versus column treatment). */
+  "TE.random": TreatmentMatrix;
+  /** The standard errors of the random-effects network estimates. */
+  "seTE.random": TreatmentMatrix;
+  /** The lower bounds of the random-effects intervals (at `levelMa`). */
+  "lower.random": TreatmentMatrix;
+  /** The upper bounds of the random-effects intervals (at `levelMa`). */
+  "upper.random": TreatmentMatrix;
+  /** The lower bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal). */
+  "lower.predict": TreatmentMatrix;
+  /** The upper bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal). */
+  "upper.predict": TreatmentMatrix;
+  /** The direct (pairwise) common-effect estimates (NaN without direct evidence). */
+  "TE.direct.common": TreatmentMatrix;
+  /** The standard errors of the direct common-effect estimates. */
+  "seTE.direct.common": TreatmentMatrix;
+  /** The direct (pairwise) random-effects estimates (NaN without direct evidence). */
+  "TE.direct.random": TreatmentMatrix;
+  /** The standard errors of the direct random-effects estimates. */
+  "seTE.direct.random": TreatmentMatrix;
+  /** The total Q statistic of the common-effect model. */
+  Q: number;
+  /** Degrees of freedom of Q. */
+  "df.Q": number;
+  /** The p-value of Q (upper tail of chi-square; NaN without degrees of freedom). */
+  "pval.Q": number;
+  /** The between-study variance (NaN when it cannot be estimated). */
+  tau2: number;
+  /** I2 as a proportion, from Q and its degrees of freedom. */
+  I2: number;
+  /** The lower bound of the I2 interval (at `level`). */
+  "lower.I2": number;
+  /** The upper bound of the I2 interval (at `level`). */
+  "upper.I2": number;
+  /** Q within designs. */
+  "Q.heterogeneity": number;
+  /** Degrees of freedom of the within-design Q. */
+  "df.Q.heterogeneity": number;
+  /** Q between designs (total Q minus the within-design Q). */
+  "Q.inconsistency": number;
+  /** Degrees of freedom of the between-design Q. */
+  "df.Q.inconsistency": number;
+  /** The common-effect weight of each contrast. */
+  "w.common": number[];
+  /** The random-effects weight of each contrast. */
+  "w.random": number[];
+  /** The reference treatment, or null when none was given. */
+  referenceGroup: string | null;
+  /** The confidence level of the network intervals (`levelMa`, default 0.95). */
+  level: number;
 }
 
 interface Fit { theta: number[]; Lp: Mat; Q: number; w: number[]; B: Mat }
@@ -209,7 +282,22 @@ export function netrank(fit: NetmetaResult, options: { random?: boolean; smallVa
  *
  * @category Meta-analysis
  */
-export interface NetsplitPart { comparison: string[]; TE: number[]; seTE: number[]; lower: number[]; upper: number[]; z: number[]; p: number[] }
+export interface NetsplitPart {
+  /** The comparison labels, "treatment:treatment". */
+  comparison: string[];
+  /** The estimate of each comparison. */
+  TE: number[];
+  /** The standard error of each estimate. */
+  seTE: number[];
+  /** The lower bound of each interval (at the fit's `level`). */
+  lower: number[];
+  /** The upper bound of each interval (at the fit's `level`). */
+  upper: number[];
+  /** The z statistic of each estimate (estimate / standard error). */
+  z: number[];
+  /** The two-sided p-value of each z. */
+  p: number[];
+}
 
 /**
  * Direct and indirect evidence for each comparison (netmeta's `netsplit()`, back-calculation): the direct estimate (the
@@ -219,7 +307,12 @@ export interface NetsplitPart { comparison: string[]; TE: number[]; seTE: number
  *
  * @category Meta-analysis
  */
-export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect.random" | "compare.random" | "direct.common" | "indirect.common" | "compare.common", NetsplitPart> & { "prop.random": number[]; "prop.common": number[] } {
+export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect.random" | "compare.random" | "direct.common" | "indirect.common" | "compare.common", NetsplitPart> & {
+  /** The direct evidence proportion of each comparison, random effects (v_network / v_direct; 0 without direct evidence). */
+  "prop.random": number[];
+  /** The direct evidence proportion of each comparison, common effect (v_network / v_direct; 0 without direct evidence). */
+  "prop.common": number[];
+} {
   const n = fit.trts.length; const z = qnorm(0.5 + fit.level / 2) as number; const comps: [number, number][] = [];
   // pairs in treatment order; a pair with the reference group is written "other:reference" (as netmeta)
   const ref = fit.referenceGroup === null ? -1 : fit.trts.indexOf(fit.referenceGroup);
@@ -257,7 +350,20 @@ export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect
  *
  * @category Meta-analysis
  */
-export function netconnection(treat1: readonly string[], treat2: readonly string[], studlab?: readonly string[]): { "n.subnets": number; k: number; n: number; m: number; D: TreatmentMatrix; subnet: Record<string, number> } {
+export function netconnection(treat1: readonly string[], treat2: readonly string[], studlab?: readonly string[]): {
+  /** The number of connected subnetworks. */
+  "n.subnets": number;
+  /** The number of studies. */
+  k: number;
+  /** The number of treatments. */
+  n: number;
+  /** The number of comparisons (contrasts). */
+  m: number;
+  /** The distance matrix: shortest path lengths between treatments (Infinity between subnets). */
+  D: TreatmentMatrix;
+  /** The subnet number (from 1) of each treatment. */
+  subnet: Record<string, number>;
+} {
   const trts = [...new Set([...treat1, ...treat2])].sort(); const n = trts.length;
   const D = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (__, j) => (i === j ? 0 : Infinity)));
   treat1.forEach((a, i) => { const x = trts.indexOf(a), y = trts.indexOf(treat2[i]!); D[x]![y] = 1; D[y]![x] = 1; });
@@ -274,8 +380,25 @@ export function netconnection(treat1: readonly string[], treat2: readonly string
  */
 export interface DecompDesignResult {
   /** Total, within designs, between designs. */
-  "Q.decomp": { Q: number[]; df: number[]; pval: number[] };
-  "Q.het.design": { design: string[]; Q: number[]; df: number[]; pval: number[] };
+  "Q.decomp": {
+    /** The Q values (total, within designs, between designs). */
+    Q: number[];
+    /** The degrees of freedom of those Q values. */
+    df: number[];
+    /** The p-values of those Q values (NaN without degrees of freedom). */
+    pval: number[];
+  };
+  /** Q within each design. */
+  "Q.het.design": {
+    /** The design names (treatments sorted and joined by ":"). */
+    design: string[];
+    /** The Q of each design. */
+    Q: number[];
+    /** The degrees of freedom of each design's Q. */
+    df: number[];
+    /** The p-value of each design's Q (NaN without degrees of freedom). */
+    pval: number[];
+  };
 }
 
 /** The design of each study: its treatments sorted and joined by ":". */
@@ -320,7 +443,10 @@ export function decompDesign(fit: NetmetaResult): DecompDesignResult {
  *
  * @category Meta-analysis
  */
-export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = {}): { proportion: Record<string, number> } {
+export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = {}): {
+  /** The direct evidence proportion of each comparison "treatment:treatment" (0 without direct evidence). */
+  proportion: Record<string, number>;
+} {
   checkOptions(options, NETMEASURES_KEYS, "netmeasures"); // generated: option-keys.mjs
   const kind = options.random === false ? "common" : "random"; const n = fit.trts.length; const DS = fit[`seTE.direct.${kind}`].values;
   const proportion: Record<string, number> = {}; const cs = extremeEffectScale(fit.TE, fit.seTE);
@@ -340,7 +466,18 @@ export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = 
  *
  * @category Meta-analysis
  */
-export function pairwise(data: { treat: readonly string[]; studlab: readonly string[]; n: readonly number[]; event?: readonly number[]; mean?: readonly number[]; sd?: readonly number[] }, options: { sm?: "OR" | "RR" | "RD" | "MD"; incr?: number } = {}): { TE: number[]; seTE: number[]; treat1: string[]; treat2: string[]; studlab: string[] } {
+export function pairwise(data: { treat: readonly string[]; studlab: readonly string[]; n: readonly number[]; event?: readonly number[]; mean?: readonly number[]; sd?: readonly number[] }, options: { sm?: "OR" | "RR" | "RD" | "MD"; incr?: number } = {}): {
+  /** The contrast estimates (treat1 versus treat2): log odds ratio, log risk ratio, risk difference or mean difference. */
+  TE: number[];
+  /** The standard errors of the contrasts. */
+  seTE: number[];
+  /** The first treatment of each contrast. */
+  treat1: string[];
+  /** The second treatment of each contrast. */
+  treat2: string[];
+  /** The study label of each contrast. */
+  studlab: string[];
+} {
   checkOptions(data, PAIRWISE_KEYS_0, "pairwise"); // generated: option-keys.mjs
   checkOptions(options, PAIRWISE_KEYS_1, "pairwise"); // generated: option-keys.mjs
   const sm = options.sm ?? (data.event ? "OR" : "MD"); const incr = options.incr ?? 0.5;
@@ -369,9 +506,32 @@ export function pairwise(data: { treat: readonly string[]; studlab: readonly str
  * @category Meta-analysis
  */
 export interface NetcombResult {
-  comps: string[]; "Comp.common": number[]; "seComp.common": number[]; "Comp.random": number[]; "seComp.random": number[];
-  trts: string[]; "Comb.common": number[]; "seComb.common": number[]; "Comb.random": number[]; "seComb.random": number[];
-  "Q.additive": number; "df.Q.additive": number; tau2: number;
+  /** The component names (without the `inactive` one), sorted. */
+  comps: string[];
+  /** The common-effect estimate of each component. */
+  "Comp.common": number[];
+  /** The standard error of each common-effect component estimate. */
+  "seComp.common": number[];
+  /** The random-effects estimate of each component. */
+  "Comp.random": number[];
+  /** The standard error of each random-effects component estimate. */
+  "seComp.random": number[];
+  /** The treatment (combination) names, sorted. */
+  trts: string[];
+  /** The common-effect estimate of each treatment, the sum of its components. */
+  "Comb.common": number[];
+  /** The standard error of each common-effect treatment estimate. */
+  "seComb.common": number[];
+  /** The random-effects estimate of each treatment, the sum of its components. */
+  "Comb.random": number[];
+  /** The standard error of each random-effects treatment estimate. */
+  "seComb.random": number[];
+  /** Q of the additive model (weighted residual sum of squares). */
+  "Q.additive": number;
+  /** Degrees of freedom of the additive Q (comparisons minus the rank of the design matrix). */
+  "df.Q.additive": number;
+  /** The between-study variance. */
+  tau2: number;
 }
 
 /**

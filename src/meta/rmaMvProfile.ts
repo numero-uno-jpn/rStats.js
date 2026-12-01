@@ -15,7 +15,18 @@ const CONFINT_RMA_MV_KEYS = ["level", "sigma2", "tau2", "rho", "gamma2", "phi"] 
 /** Which component of an {@link rmaMv} fit: its kind and its 1-based number.
  * @category Meta-analysis
  */
-export interface RmaMvComponent { sigma2?: number; tau2?: number; rho?: number; gamma2?: number; phi?: number; }
+export interface RmaMvComponent {
+  /** The number of a sigma^2 component. */
+  sigma2?: number;
+  /** The number of a tau^2 component. */
+  tau2?: number;
+  /** The number of a rho component. */
+  rho?: number;
+  /** The number of a gamma^2 component. */
+  gamma2?: number;
+  /** The number of a phi component. */
+  phi?: number;
+}
 type Group = keyof RmaMvComponent;
 const GROUPS: Group[] = ["sigma2", "tau2", "rho", "gamma2", "phi"];
 
@@ -60,7 +71,20 @@ export interface ProfileRmaMvOptions extends RmaMvComponent {
 /** Result of {@link profileRmaMv}.
  * @category Meta-analysis
  */
-export interface ProfileRmaMvResult { component: Group; index: number; x: number[]; ll: number[]; estimate: number; llMax: number; }
+export interface ProfileRmaMvResult {
+  /** The kind of component profiled. */
+  component: Group;
+  /** The 1-based number of the component. */
+  index: number;
+  /** The values of the component at which the likelihood was evaluated. */
+  x: number[];
+  /** The maximised (restricted) log-likelihood at each value of x (NaN where the refit failed). */
+  ll: number[];
+  /** The estimate of the component in the fit. */
+  estimate: number;
+  /** The (restricted) log-likelihood of the fit, the maximum. */
+  llMax: number;
+}
 
 /**
  * The profile of the (restricted) log-likelihood of an {@link rmaMv} fit over one variance or correlation component
@@ -110,7 +134,20 @@ export interface ConfintRmaMvOptions extends RmaMvComponent {
  * @category Meta-analysis
  */
 export interface ConfintRmaMvResult {
-  random: { component: string; estimate: number; "ci.lb": number; "ci.ub": number; sqrt?: [number, number, number] }[];
+  /** One row per component. */
+  random: {
+    /** The name of the component (the kind, with .n when the kind has several). */
+    component: string;
+    /** The estimate of the component. */
+    estimate: number;
+    /** The lower bound of the confidence interval. */
+    "ci.lb": number;
+    /** The upper bound of the confidence interval. */
+    "ci.ub": number;
+    /** The square roots of the estimate, the lower and the upper bound (variance components only). */
+    sqrt?: [number, number, number];
+  }[];
+  /** The confidence level in percent. */
   level: number;
 }
 

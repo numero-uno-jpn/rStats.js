@@ -344,10 +344,15 @@ export interface InfluenceMeasures {
    * value is NaN (R: NA).
    */
   isInfluential: {
+    /** Flags of `dfbetas`, one row per observation, columns as in `dfbetas`. */
     dfbetas: boolean[][];
+    /** Flags of `dffit`, one per observation; `null` where the value is NaN. */
     dffit: (boolean | null)[];
+    /** Flags of `covRatio`, one per observation; `null` where the value is NaN. */
     covRatio: (boolean | null)[];
+    /** Flags of `cookD`, one per observation; `null` where the value is NaN. */
     cookD: (boolean | null)[];
+    /** Flags of `hat`, one per observation. */
     hat: boolean[];
   };
 }

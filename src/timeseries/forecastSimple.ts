@@ -31,8 +31,20 @@ const TSLM_KEYS = ["frequency", "trend", "season"] as const;
  * @category Time series
  */
 export interface SimpleForecast {
-  mean: number[]; lower: number[][]; upper: number[][]; level: number[];
-  fitted: number[]; residuals: number[]; method: string;
+  /** The point forecasts. */
+  mean: number[];
+  /** The lower limits: one row per horizon, one column per level. */
+  lower: number[][];
+  /** The upper limits: one row per horizon, one column per level. */
+  upper: number[][];
+  /** The confidence levels of the intervals, in percent. */
+  level: number[];
+  /** The in-sample one-step fitted values. */
+  fitted: number[];
+  /** The residuals: the series minus the fitted values. */
+  residuals: number[];
+  /** The name of the method. */
+  method: string;
   /** The ets model behind ses / holt / hw / stlf. */
   model?: EtsResult;
 }
@@ -238,7 +250,14 @@ export function thetaf(y: readonly number[], options: { frequency?: number; h?: 
  *
  * @category Time series
  */
-export function croston(y: readonly number[], options: { h?: number; alpha?: number; type?: "croston" | "sba" | "sbj" } = {}): { mean: number[]; fitted: number[]; method: string } {
+export function croston(y: readonly number[], options: { h?: number; alpha?: number; type?: "croston" | "sba" | "sbj" } = {}): {
+  /** The point forecast, the same value for every horizon. */
+  mean: number[];
+  /** The in-sample fitted values (NaN at the first time). */
+  fitted: number[];
+  /** The name of the method. */
+  method: string;
+} {
   checkOptions(options, CROSTON_KEYS, "croston"); // generated: option-keys.mjs
   const h = options.h ?? 10; const alpha = options.alpha ?? 0.1; const type = options.type ?? "croston";
   const k = type === "croston" ? 1 : type === "sba" ? 1 - alpha / 2 : 1 - alpha / (2 - alpha);
@@ -286,9 +305,25 @@ export function stlf(y: readonly number[], options: { frequency: number; h?: num
  * @category Time series
  */
 export interface TslmResult {
-  coefficients: number[]; coefficientNames: string[]; fitted: number[]; residuals: number[];
+  /** The regression coefficients. */
+  coefficients: number[];
+  /** The names of the coefficients: "(Intercept)", "trend", "season2", ... */
+  coefficientNames: string[];
+  /** The fitted values. */
+  fitted: number[];
+  /** The residuals. */
+  residuals: number[];
   /** Forecasts with t intervals from the regression. */
-  forecast: (h: number, level?: readonly number[]) => { mean: number[]; lower: number[][]; upper: number[][]; level: number[] };
+  forecast: (h: number, level?: readonly number[]) => {
+    /** The point forecasts. */
+    mean: number[];
+    /** The lower limits: one row per horizon, one column per level. */
+    lower: number[][];
+    /** The upper limits: one row per horizon, one column per level. */
+    upper: number[][];
+    /** The confidence levels, in percent. */
+    level: number[];
+  };
 }
 
 /**

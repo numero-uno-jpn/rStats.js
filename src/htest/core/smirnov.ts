@@ -14,6 +14,11 @@
 
 import { dhyper1 } from "../../distributions/hypergeometric.js";
 
+/**
+ * Alternative hypothesis of the Smirnov distribution functions: "two.sided", "less" or "greater".
+ *
+ * @category Distributions
+ */
 export type SmirnovAlternative = "two.sided" | "less" | "greater";
 
 export interface SmirnovOptions {

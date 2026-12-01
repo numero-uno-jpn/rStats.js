@@ -629,6 +629,31 @@
     "en": "The B-spline fit: the knots (on [0, 1]), the coefficients, and the range of x they are scaled from.",
     "ja": "B スプラインの当てはめです。節点 ([0, 1] 上)、係数、およびそれらの尺度の元になった x の範囲を持ちます。"
   },
+  "SmoothSplineResult.fit.coef#summary": {
+    "hash": "718a7081cc69",
+    "en": "The B-spline coefficients.",
+    "ja": "B-スプラインの係数です。"
+  },
+  "SmoothSplineResult.fit.knot#summary": {
+    "hash": "fa3859700be2",
+    "en": "The knots, scaled to [0, 1].",
+    "ja": "節点です。[0, 1] に尺度化したものです。"
+  },
+  "SmoothSplineResult.fit.min#summary": {
+    "hash": "e569adfba174",
+    "en": "The smallest unique x, the origin of the scaling.",
+    "ja": "一意な x の最小値です。尺度化の原点です。"
+  },
+  "SmoothSplineResult.fit.nk#summary": {
+    "hash": "0fefa675be92",
+    "en": "The number of B-spline coefficients.",
+    "ja": "B-スプラインの係数の数です。"
+  },
+  "SmoothSplineResult.fit.range#summary": {
+    "hash": "90f2265e913f",
+    "en": "The range of the unique x, the scale of the scaling.",
+    "ja": "一意な x の範囲です。尺度化の尺度です。"
+  },
   "SmoothSplineResult.fitted#summary": {
     "hash": "26ceb76c8029",
     "en": "The fitted values at the observations, in their order.",
@@ -959,6 +984,16 @@
     "en": "Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the\nobservations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut\noff at 4 standard deviations. NaN where no observation has weight, and everywhere when an x is missing (as R).",
     "ja": "格子点での Nadaraya-Watson のカーネル回帰です。R の `ksmooth()` と同等です。box の核は、0.5 バンド幅以内の観測値に等しい重みを与えます。normal の核の標準偏差は 0.3706506 バンド幅で、標準偏差の 4 倍で打ち切ります。重みを持つ観測値がない点では NaN で、x に欠測値があるときはすべての点で NaN です (R と同じ)。"
   },
+  "ksmooth.x#summary": {
+    "hash": "54f4b97e9992",
+    "en": "The evaluation points: `xPoints`, or `nPoints` evenly spaced points.",
+    "ja": "評価点です。`xPoints`、または等間隔の `nPoints` 個の点です。"
+  },
+  "ksmooth.y#summary": {
+    "hash": "a88a0dee8512",
+    "en": "The smoothed values at them (NaN where no observation has weight).",
+    "ja": "その点での平滑化した値です (重みを持つ観測値がない点は NaN)。"
+  },
   "loess(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -993,6 +1028,16 @@
     "hash": "6592ed8be984",
     "en": "The loess curve at evenly spaced points over the range of x (R's scatter.smooth curve). Equivalent to R's\n`loess.smooth()`. A symmetric loess of degree 1 and span 2/3 by default, evaluated at 50 points.",
     "ja": "x の範囲を等間隔に区切った点での loess 曲線です (R の scatter.smooth の曲線)。R の `loess.smooth()` と同等です。既定は次数 1、スパン 2/3 の symmetric な loess で、50 点で評価します。"
+  },
+  "loessSmooth.x#summary": {
+    "hash": "625287b1cbca",
+    "en": "The evaluation points, evenly spaced over the range of x.",
+    "ja": "評価点です。x の範囲に等間隔に置きます。"
+  },
+  "loessSmooth.y#summary": {
+    "hash": "eb94354ed565",
+    "en": "The fitted loess values at them.",
+    "ja": "その点での loess の当てはめ値です。"
   },
   "nknotsSmspl#@example": {
     "hash": "f2167be5edf2",
@@ -1094,6 +1139,26 @@
     "en": "Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's\n`predict.loess()`. With the interpolated surface, NaN outside the range of the data (as R). With `se`, the standard\nerrors s ||l|| (l the operator row of the prediction), the residual scale and the degrees of freedom one.delta^2 /\ntwo.delta.",
     "ja": "新しい点での loess の当てはめの予測値です (説明変数が 1 つのときは点ごとの数値、複数のときは行)。R の `predict.loess()` と同等です。補間した曲面では、データの範囲の外は (R と同じく) NaN です。`se` を指定すると、標準誤差 s ||l|| (l は予測の作用素の行)、残差の尺度、および自由度 one.delta^2 / two.delta も返します。"
   },
+  "predictLoess.df#summary": {
+    "hash": "ea36b4045c5c",
+    "en": "The degrees of freedom one.delta^2 / two.delta (with `se`).",
+    "ja": "自由度 one.delta^2 / two.delta です (`se` を指定した場合)。"
+  },
+  "predictLoess.fit#summary": {
+    "hash": "99f15fd39d08",
+    "en": "The predicted values.",
+    "ja": "予測値です。"
+  },
+  "predictLoess.residualScale#summary": {
+    "hash": "c1d8340dc2a5",
+    "en": "The residual scale s (with `se`).",
+    "ja": "残差の尺度 s です (`se` を指定した場合)。"
+  },
+  "predictLoess.se#summary": {
+    "hash": "83dcf055bcba",
+    "en": "The standard errors of the predictions (with `se`).",
+    "ja": "予測の標準誤差です (`se` を指定した場合)。"
+  },
   "predictSmoothSpline#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1123,6 +1188,16 @@
     "hash": "27b0411d0275",
     "en": "Evaluates a spline object (or a derivative, 0 to 3) at x. Natural splines extrapolate linearly; periodic ones wrap x\ninto a period; backSpline's result is NaN outside its knots. Equivalent to R's `predict()`. For spline objects.",
     "ja": "スプラインオブジェクト (またはその微分、0 から 3 階) を x で評価します。自然スプラインは線形に外挿し、周期的スプラインは x を 1 周期に折り返します。backSpline の結果は結び目の外では NaN です。R の `predict()` と同等です。スプラインオブジェクトに使います。"
+  },
+  "predictSpline.x#summary": {
+    "hash": "d8577a007fe4",
+    "en": "The points the spline was evaluated at (the input `x`).",
+    "ja": "スプラインを評価した点です (入力の `x`)。"
+  },
+  "predictSpline.y#summary": {
+    "hash": "c04eb421d1a5",
+    "en": "The values of the spline (or of its derivative) at `x`.",
+    "ja": "`x` でのスプラインの値 (またはその導関数の値) です。"
   },
   "runmed#@example": {
     "hash": "f2167be5edf2",
@@ -1218,6 +1293,16 @@
     "hash": "116d78704344",
     "en": "Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`. The\nresult has the unique x; at tied x the fit of the observations is averaged (as R in the middle and at the end of the\ndata, not always at its start). With tied x and the span `\"cv\"` the result differs from R's (R's cross-validation\nwith ties was not found): give a fixed span for such data.",
     "ja": "Friedman のスーパースムーザー (クロスバリデーションで選ぶ可変のスパンによる移動直線) です。R の `supsmu()` と同等です。結果は相異なる x を持ち、x が同じ値のところでは観測値の当てはめを平均します (データの中ほどと終わりでは R と同じで、始まりでは常に同じではありません)。x が同じ値を持ち span が `\"cv\"` のときは、結果が R と違います (同じ値があるときの R の交差検証の規則は見つかっていません)。そのようなデータには固定の span を与えてください。"
+  },
+  "supsmu.x#summary": {
+    "hash": "6b8c2c3917e5",
+    "en": "The unique x values, sorted.",
+    "ja": "一意な x の値です。昇順に並べています。"
+  },
+  "supsmu.y#summary": {
+    "hash": "50e8c30ec3e0",
+    "en": "The smoothed values at them.",
+    "ja": "その点での平滑化した値です。"
   },
   "tukeySmooth#@example": {
     "hash": "f2167be5edf2",

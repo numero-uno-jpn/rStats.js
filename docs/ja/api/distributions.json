@@ -344,6 +344,11 @@
     "en": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
     "ja": "2 つの標本を合わせたデータです (長さ m + n)。{@link psmirnov} と同じです。"
   },
+  "SmirnovAlternative#summary": {
+    "hash": "54cf9cc4aea8",
+    "en": "Alternative hypothesis of the Smirnov distribution functions: \"two.sided\", \"less\" or \"greater\".",
+    "ja": "Smirnov 分布関数の対立仮説です: \"two.sided\"、\"less\"、\"greater\"。"
+  },
   "TailOptions#summary": {
     "hash": "4ddb0b806c3e",
     "en": "Options shared by the distribution (`p*`) and quantile (`q*`) functions.\nCorrespond to R's `lower.tail` and `log.p` arguments.",

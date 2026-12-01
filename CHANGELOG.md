@@ -9,6 +9,12 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added
+
+- Types that public signatures already used are now exported (type only): `EtsError`, `EtsTrend`, `EtsSeason` (`/timeseries`),
+  `MleParams` (`/regression`, the former internal `Params` of `mle`), `SurvregTable` (`/tests`), `FnValue` (`/numerics`)
+  and `SmirnovAlternative` (`/distributions`).
+
 ### Documentation
 
 - **A check of every document against 1.33.0.** The README's function table is split into the main entry point and
@@ -25,6 +31,11 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   with the area bundles.
 - Doc comments: defaults as the code has them (`polr`'s `maxit` and `reltol`, `nlm`'s `fscale`, the multivariate t's
   `abseps`, `nlminb`'s controls without effect), the fits that emmeans' functions take, `rma`'s parameter names.
+- Every public member has a doc comment (TypeDoc reports no warnings): fields that shared one comment have their own, and the
+  fields of nested result objects are described. `free1wayConfint`'s `test` default is `"Wald"` for a fit penalised by
+  Jeffreys's prior; the defaults of `line`'s `iter` and `alias`'s `complete` and `partial` are written down.
+- Error messages no longer name a version or say "yet": `Grubbs type N is not supported (type 10 only)`, and `rq`, `gee`
+  and `modelTables` messages that said "not supported yet" or "not yet implemented".
 - Two table cells that GitHub split at a `|` inside code are escaped.
 
 ## 1.33.0 - 2026-12-02

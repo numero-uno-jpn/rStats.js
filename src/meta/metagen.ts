@@ -57,17 +57,86 @@ export interface MetaCommonOptions {
  * @category Meta-analysis
  */
 export interface MetaResult {
-  TE: number[]; seTE: number[]; k: number;
-  "TE.common": number; "seTE.common": number; "lower.common": number; "upper.common": number; "statistic.common": number; "pval.common": number;
-  "TE.random": number; "seTE.random": number; "lower.random": number; "upper.random": number; "statistic.random": number; "pval.random": number;
+  /** The study effect estimates, as given. */
+  TE: number[];
+  /** The study standard errors, as given. */
+  seTE: number[];
+  /** The number of studies. */
+  k: number;
+  /** The common-effect pooled estimate (inverse variance). */
+  "TE.common": number;
+  /** The standard error of the common-effect estimate. */
+  "seTE.common": number;
+  /** The lower bound of the common-effect interval (at `levelMa`). */
+  "lower.common": number;
+  /** The upper bound of the common-effect interval (at `levelMa`). */
+  "upper.common": number;
+  /** The z statistic of the common effect (estimate / standard error). */
+  "statistic.common": number;
+  /** The two-sided p-value of the common effect. */
+  "pval.common": number;
+  /** The random-effects pooled estimate. */
+  "TE.random": number;
+  /** The standard error of the random-effects estimate (the Hartung-Knapp one with `methodRandomCi` "HK"). */
+  "seTE.random": number;
+  /** The lower bound of the random-effects interval (at `levelMa`). */
+  "lower.random": number;
+  /** The upper bound of the random-effects interval (at `levelMa`). */
+  "upper.random": number;
+  /** The test statistic of the random effect (z, or t with Hartung-Knapp). */
+  "statistic.random": number;
+  /** The two-sided p-value of the random effect (normal, or t with Hartung-Knapp). */
+  "pval.random": number;
   /** Degrees of freedom of the random interval (k - 1 with Hartung-Knapp, else null). */
   "df.random": number | null;
-  "seTE.predict": number; "lower.predict": number; "upper.predict": number; "df.predict": number;
-  Q: number; "df.Q": number; "pval.Q": number;
-  tau2: number; "lower.tau2": number; "upper.tau2": number; tau: number; "lower.tau": number; "upper.tau": number;
-  H: number; "lower.H": number; "upper.H": number; I2: number; "lower.I2": number; "upper.I2": number;
-  "w.common": number[]; "w.random": number[];
-  methodTau: MetaTauMethod; methodRandomCi: "classic" | "HK"; methodTauCi: "QP" | "J" | "BJ";
+  /** The standard error of the prediction interval, sqrt(tau2 + seTE.random^2) with the classic standard error. */
+  "seTE.predict": number;
+  /** The lower bound of the prediction interval (at `levelPredict`). */
+  "lower.predict": number;
+  /** The upper bound of the prediction interval (at `levelPredict`). */
+  "upper.predict": number;
+  /** Degrees of freedom of the prediction interval (k - 1). */
+  "df.predict": number;
+  /** Cochran's Q statistic of heterogeneity. */
+  Q: number;
+  /** Degrees of freedom of Q (k - 1). */
+  "df.Q": number;
+  /** The p-value of Q (upper tail of chi-square; NaN with one study). */
+  "pval.Q": number;
+  /** The between-study variance (NaN with one study). */
+  tau2: number;
+  /** The lower bound of the tau2 interval. */
+  "lower.tau2": number;
+  /** The upper bound of the tau2 interval. */
+  "upper.tau2": number;
+  /** The between-study standard deviation, sqrt(tau2). */
+  tau: number;
+  /** The lower bound of the tau interval, sqrt of the tau2 bound. */
+  "lower.tau": number;
+  /** The upper bound of the tau interval, sqrt of the tau2 bound. */
+  "upper.tau": number;
+  /** Higgins and Thompson's H, at least 1 (NaN with one study). */
+  H: number;
+  /** The lower bound of the H interval (at `levelHetstat`). */
+  "lower.H": number;
+  /** The upper bound of the H interval (at `levelHetstat`). */
+  "upper.H": number;
+  /** Higgins and Thompson's I2 as a proportion in [0, 1] (NaN with one study). */
+  I2: number;
+  /** The lower bound of the I2 interval (at `levelHetstat`). */
+  "lower.I2": number;
+  /** The upper bound of the I2 interval (at `levelHetstat`). */
+  "upper.I2": number;
+  /** The common-effect weights, 1 / seTE^2. */
+  "w.common": number[];
+  /** The random-effects weights, 1 / (seTE^2 + tau2). */
+  "w.random": number[];
+  /** The tau2 estimator used. */
+  methodTau: MetaTauMethod;
+  /** The random-effects interval method used. */
+  methodRandomCi: "classic" | "HK";
+  /** The tau2 interval method used. */
+  methodTauCi: "QP" | "J" | "BJ";
 }
 
 const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
@@ -147,7 +216,20 @@ export function genqInterval(y: readonly number[], v: readonly number[], a: read
  *
  * @category Meta-analysis
  */
-export function heterogeneityIntervals(Q: number, k: number, level: number): { H: number; lH: number; uH: number; I2: number; lI2: number; uI2: number } {
+export function heterogeneityIntervals(Q: number, k: number, level: number): {
+  /** H, the square root of Q / (k - 1), at least 1 (NaN with one study). */
+  H: number;
+  /** The lower bound of the H interval (NaN unless k > 2). */
+  lH: number;
+  /** The upper bound of the H interval (NaN unless k > 2). */
+  uH: number;
+  /** I2 as a proportion, (Q - (k - 1)) / Q, at least 0 (NaN with one study). */
+  I2: number;
+  /** The lower bound of the I2 interval, from the H bound. */
+  lI2: number;
+  /** The upper bound of the I2 interval, from the H bound. */
+  uI2: number;
+} {
   const dfQ = k - 1;
   // meta reports H at least 1 (Q below its degrees of freedom: H = 1)
   const H = k > 1 ? Math.max(1, Math.sqrt(Q / dfQ)) : NaN; const I2 = k > 1 ? Math.max(0, (Q - dfQ) / Q) : NaN;

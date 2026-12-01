@@ -114,7 +114,12 @@ export interface QqlineOptions {
  * @throws RangeError when there is no value that is not missing, or for probabilities outside [0, 1].
  * @category Descriptive statistics
  */
-export function qqline(y: Sample, options: QqlineOptions = {}): { intercept: number; slope: number } {
+export function qqline(y: Sample, options: QqlineOptions = {}): {
+  /** The intercept of the line. */
+  intercept: number;
+  /** The slope of the line. */
+  slope: number;
+} {
   checkOptions(options, QQLINE_KEYS, "qqline"); // generated: option-keys.mjs
   const v = Array.from(y).filter((t) => !Number.isNaN(t));
   if (v.length === 0) throw new RangeError("y is empty or has only NAs");

@@ -68,7 +68,16 @@ export function tsFilter(x: readonly number[], f: readonly number[], options: { 
  *
  * @category Time series
  */
-export function boxTest(x: readonly number[], options: { lag?: number; type?: "Box-Pierce" | "Ljung-Box"; fitdf?: number } = {}): { statistic: number; parameter: number; pValue: number; method: string } {
+export function boxTest(x: readonly number[], options: { lag?: number; type?: "Box-Pierce" | "Ljung-Box"; fitdf?: number } = {}): {
+  /** The test statistic Q. */
+  statistic: number;
+  /** The degrees of freedom of the chi-squared distribution (lag - fitdf). */
+  parameter: number;
+  /** The p-value. */
+  pValue: number;
+  /** The name of the test. */
+  method: string;
+} {
   checkOptions(options, BOX_TEST_KEYS, "boxTest"); // generated: option-keys.mjs
   const lag = options.lag ?? 1; const type = options.type ?? "Box-Pierce"; const fitdf = options.fitdf ?? 0;
   // divided by a power of two (exact; the statistic does not depend on the scale), so that 1e+-300 works. Missing
@@ -121,7 +130,20 @@ export function diffinv(x: readonly number[], options: { lag?: number; differenc
  *
  * @category Time series
  */
-export interface DecomposeResult { x: number[]; seasonal: number[]; trend: number[]; random: number[]; figure: number[]; type: "additive" | "multiplicative" }
+export interface DecomposeResult {
+  /** The series. */
+  x: number[];
+  /** The seasonal component, the figure repeated over the series. */
+  seasonal: number[];
+  /** The trend, a moving average (NaN where the filter does not fit). */
+  trend: number[];
+  /** The remainder after removing the trend and the seasonal component. */
+  random: number[];
+  /** The seasonal figure: one value per position in the cycle. */
+  figure: number[];
+  /** The kind of decomposition. */
+  type: "additive" | "multiplicative";
+}
 
 /**
  * Classical seasonal decomposition by moving averages (stats' `decompose()`). `start` is the position (1..frequency)
@@ -158,17 +180,25 @@ export function decompose(x: readonly number[], options: { frequency: number; ty
  * @category Time series
  */
 export interface ArResult {
+  /** The chosen order. */
   order: number;
+  /** The coefficients of the autoregression, of length `order`. */
   ar: number[];
+  /** The estimated variance of the prediction error (the innovations). */
   varPred: number;
+  /** The mean subtracted from the series (0 without `demean`). */
   xMean: number;
   /** ar.ols's intercept (of the demeaned series). */
   xIntercept?: number;
   /** aic minus its minimum, for orders 0..orderMax. */
   aic: number[];
+  /** The partial autocorrelations (Yule-Walker and Burg only). */
   partialacf?: number[];
+  /** The residuals (NaN for the first `order` values). */
   residuals: number[];
+  /** The name of the fitting method. */
   method: string;
+  /** The largest order considered. */
   orderMax: number;
   /** The series (for predictions). */
   x: number[];
@@ -271,7 +301,12 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
  *
  * @category Time series
  */
-export function predictAr(fit: ArResult, nAhead = 1): { pred: number[]; se: number[] } {
+export function predictAr(fit: ArResult, nAhead = 1): {
+  /** The point predictions. */
+  pred: number[];
+  /** Their standard errors. */
+  se: number[];
+} {
   const p = fit.order; const x = fit.x; const mu = fit.xMean; const c = fit.xIntercept ?? 0;
   const hist = x.map((v) => v - mu); const pred: number[] = [];
   for (let h = 0; h < nAhead; h++) {

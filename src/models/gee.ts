@@ -560,7 +560,7 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   if (!["independence", "exchangeable", "ar1", "unstructured", "userdefined", "fixed"].includes(corstr)) throw new RangeError("unknown working correlation");
   const requestedStdErr = options["std.err"] as string | undefined;
   if (requestedStdErr !== undefined && requestedStdErr !== "san.se")
-    throw new RangeError(`std.err = "${requestedStdErr}" is not supported yet; use "san.se"`);
+    throw new RangeError(`std.err = "${requestedStdErr}" is not supported; use "san.se"`);
   const stdErr: GeeStdErr = requestedStdErr ?? "san.se";
   const epsilon = options.epsilon ?? 1e-4, maxit = options.maxit ?? 25;
   if (!(epsilon > 0) || !Number.isFinite(epsilon) || !Number.isInteger(maxit) || maxit < 1) throw new RangeError("invalid convergence controls");

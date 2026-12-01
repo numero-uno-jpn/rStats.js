@@ -41,16 +41,44 @@ const qOf = (te: readonly number[], se: readonly number[]): number => {
  * @category Meta-analysis
  */
 export interface MetaSubgroupResult {
+  /** The subgroup labels, in order of first appearance among the studies with finite values. */
   levels: string[];
-  "TE.common.w": number[]; "seTE.common.w": number[]; "TE.random.w": number[]; "seTE.random.w": number[];
-  "tau2.w": number[]; "Q.w": number[]; "k.w": number[];
+  /** The common-effect estimate of each subgroup. */
+  "TE.common.w": number[];
+  /** The standard error of the common-effect estimate of each subgroup. */
+  "seTE.common.w": number[];
+  /** The random-effects estimate of each subgroup. */
+  "TE.random.w": number[];
+  /** The standard error of the random-effects estimate of each subgroup. */
+  "seTE.random.w": number[];
+  /** The between-study variance of each subgroup (the common one with `tauCommon`). */
+  "tau2.w": number[];
+  /** Q within each subgroup. */
+  "Q.w": number[];
+  /** The number of studies in each subgroup. */
+  "k.w": number[];
+  /** The within-subgroup Q summed over the subgroups. */
   "Q.w.common": number;
   /** With `tauCommon`: equal to Q.w.common (as meta); otherwise absent. */
   "Q.w.random"?: number;
-  "Q.b.common": number; "Q.b.random": number; "df.Q.b": number; "df.Q.w": number;
-  "pval.Q.b.common": number; "pval.Q.b.random": number;
-  /** The overall tau2 and random effect (of `overall`). */
-  tau2: number; "TE.random": number; "seTE.random": number;
+  /** Q between subgroups, from the common-effect subgroup estimates. */
+  "Q.b.common": number;
+  /** Q between subgroups, from the random-effects subgroup estimates. */
+  "Q.b.random": number;
+  /** Degrees of freedom of Q between subgroups (number of subgroups - 1). */
+  "df.Q.b": number;
+  /** Degrees of freedom of Q within subgroups (the sum of k - 1 over the subgroups). */
+  "df.Q.w": number;
+  /** The p-value of `Q.b.common` (upper tail of chi-square). */
+  "pval.Q.b.common": number;
+  /** The p-value of `Q.b.random` (upper tail of chi-square). */
+  "pval.Q.b.random": number;
+  /** The overall tau2 (of `overall`). */
+  tau2: number;
+  /** The overall random-effects estimate (of `overall`). */
+  "TE.random": number;
+  /** The standard error of the overall random-effects estimate (of `overall`). */
+  "seTE.random": number;
 }
 
 /**
@@ -103,7 +131,18 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
  *
  * @category Meta-analysis
  */
-export interface MetabiasResult { statistic: number; df: number | null; pValue: number; estimate: [number, number]; method: string }
+export interface MetabiasResult {
+  /** The test statistic (t, or z for "Begg" and "Thompson"). */
+  statistic: number;
+  /** Degrees of freedom of the test (null for "Begg"). */
+  df: number | null;
+  /** The two-sided p-value. */
+  pValue: number;
+  /** The coefficient and its standard error ("Begg": Kendall's S and its standard deviation). */
+  estimate: [number, number];
+  /** The name of the test. */
+  method: string;
+}
 
 /** The t test of coefficient j of a weighted least squares fit. */
 function lmT(X: number[][], y: number[], j: number, weights?: number[]): { est: number; se: number; t: number; df: number } {
@@ -179,7 +218,22 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
  *
  * @category Meta-analysis
  */
-export interface MetaInfluenceResult { TE: number[]; seTE: number[]; lower: number[]; upper: number[]; pval: number[]; tau2: number[]; I2: number[] }
+export interface MetaInfluenceResult {
+  /** The pooled estimate of each step. */
+  TE: number[];
+  /** The standard error of the pooled estimate of each step. */
+  seTE: number[];
+  /** The lower bound of the pooled interval of each step. */
+  lower: number[];
+  /** The upper bound of the pooled interval of each step. */
+  upper: number[];
+  /** The p-value of the pooled effect of each step. */
+  pval: number[];
+  /** The between-study variance of each step (NaN with one study). */
+  tau2: number[];
+  /** I2 of each step, as a proportion. */
+  I2: number[];
+}
 
 function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions): MetaInfluenceResult {
   const out: MetaInfluenceResult = { TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [] };
@@ -226,7 +280,12 @@ export function metacum(m: MetaResult, options: MetaCommonOptions & { pooled?: "
  *
  * @category Meta-analysis
  */
-export function baujat(m: MetaResult): { x: number[]; y: number[] } {
+export function baujat(m: MetaResult): {
+  /** Each study's contribution to Q. */
+  x: number[];
+  /** Each study's influence on the common estimate. */
+  y: number[];
+} {
   // TE and seTE divided by a power of two beyond 2^+-200 (x and y do not depend on it; log 110)
   const idx = finiteIdx(m); const x: number[] = [], y: number[] = [];
   const c = extremeEffectScale(idx.map((i) => m.TE[i]!), idx.map((i) => m.seTE[i]!));
@@ -245,7 +304,20 @@ export function baujat(m: MetaResult): { x: number[]; y: number[] } {
  *
  * @category Meta-analysis
  */
-export interface TrimfillResult { k0: number; side: "left" | "right"; TE: number[]; seTE: number[]; filled: boolean[]; meta: MetaResult }
+export interface TrimfillResult {
+  /** The estimated number of missing studies. */
+  k0: number;
+  /** The side on which studies were filled. */
+  side: "left" | "right";
+  /** The study estimates: the originals followed by the filled ones. */
+  TE: number[];
+  /** The study standard errors: the originals followed by the filled ones. */
+  seTE: number[];
+  /** True for each filled (added) study. */
+  filled: boolean[];
+  /** The meta-analysis of the augmented data. */
+  meta: MetaResult;
+}
 
 /**
  * Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated

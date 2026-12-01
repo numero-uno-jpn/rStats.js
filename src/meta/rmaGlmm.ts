@@ -41,17 +41,41 @@ export type RmaGlmmMeasure = "OR" | "IRR" | "PLO" | "IRLN";
  * @category Meta-analysis
  */
 export interface RmaGlmmOptions {
+  /** The effect-size measure; it decides which of the data arguments are used. */
   measure: RmaGlmmMeasure;
-  /** 2x2 tables (OR): ai, bi, ci, di, or ai, ci with n1i, n2i. */
-  ai?: readonly number[]; bi?: readonly number[]; ci?: readonly number[]; di?: readonly number[];
-  n1i?: readonly number[]; n2i?: readonly number[];
-  /** Event counts and person-times of two groups (IRR). */
-  x1i?: readonly number[]; t1i?: readonly number[]; x2i?: readonly number[]; t2i?: readonly number[];
-  /** Single groups: events xi with non-events mi or sizes ni (PLO), or with person-times ti (IRLN). */
-  xi?: readonly number[]; mi?: readonly number[]; ni?: readonly number[]; ti?: readonly number[];
+  /** 2x2 tables (OR): events of group 1 (with bi, ci, di, or with ci, n1i, n2i). */
+  ai?: readonly number[];
+  /** Non-events of group 1 (OR; or give n1i instead). */
+  bi?: readonly number[];
+  /** Events of group 2 (OR). */
+  ci?: readonly number[];
+  /** Non-events of group 2 (OR; or give n2i instead). */
+  di?: readonly number[];
+  /** The sizes of group 1 (OR; an alternative to bi). */
+  n1i?: readonly number[];
+  /** The sizes of group 2 (OR; an alternative to di). */
+  n2i?: readonly number[];
+  /** Event counts of group 1 (IRR). */
+  x1i?: readonly number[];
+  /** Person-times of group 1 (IRR). */
+  t1i?: readonly number[];
+  /** Event counts of group 2 (IRR). */
+  x2i?: readonly number[];
+  /** Person-times of group 2 (IRR). */
+  t2i?: readonly number[];
+  /** Single groups: the events (PLO, IRLN). */
+  xi?: readonly number[];
+  /** Single groups: the non-events (PLO; or give ni instead). */
+  mi?: readonly number[];
+  /** Single groups: the sizes (PLO; an alternative to mi). */
+  ni?: readonly number[];
+  /** Single groups: the person-times (IRLN). */
+  ti?: readonly number[];
   /** Moderators: a one-sided formula (with `data`), a vector or a matrix. */
   mods?: MatrixInput | readonly number[] | string | ModeratorMatrix;
+  /** The data frame that the formula of `mods` refers to. */
   data?: DataFrame;
+  /** Whether the model has an intercept (default true). */
   intercept?: boolean;
   /** The model type for OR and IRR (default "UM.FS"). */
   model?: RmaGlmmModel;
@@ -61,34 +85,106 @@ export interface RmaGlmmOptions {
   coding?: number;
   /** UM.RS: correlated random study and group effects (default false). */
   cor?: boolean;
+  /** The tests and intervals of the coefficients: "z" (normal) or "t" (default "z"). */
   test?: "z" | "t";
+  /** Confidence level in percent (default 95). */
   level?: number;
+  /** The 1-based positions of the coefficients of the omnibus test (default: all but the intercept). */
   btt?: readonly number[];
   /** Points of the adaptive Gauss-Hermite quadrature (default 7; 1 is the Laplace approximation; UM.RS with ML uses 1). */
   nAGQ?: number;
   /** The correction of the study estimates (yi, vi; the plots and I2), as escalc. */
-  add?: number; to?: RmaCorrectionTo; drop00?: boolean;
+  add?: number;
+  /** When `add` is added to the cells (default "only0"). */
+  to?: RmaCorrectionTo;
+  /** Drop the tables with no events (or only events) in both groups (OR, IRR; default true). */
+  drop00?: boolean;
 }
 
 /** Fit statistics of {@link rmaGlmm}.
  * @category Meta-analysis
  */
-export interface RmaGlmmFitStats { ll: number; dev: number; AIC: number; BIC: number; AICc: number; }
+export interface RmaGlmmFitStats {
+  /** The log-likelihood. */
+  ll: number;
+  /** The deviance (against the saturated model). */
+  dev: number;
+  /** Akaike's information criterion. */
+  AIC: number;
+  /** The Bayesian information criterion. */
+  BIC: number;
+  /** The small-sample corrected AIC. */
+  AICc: number;
+}
 /** Result of {@link rmaGlmm}.
  * @category Meta-analysis
  */
 export interface RmaGlmmResult {
-  model: "rma.glmm"; type: RmaGlmmModel; measure: RmaGlmmMeasure; method: "ML" | "EE";
-  names: string[]; beta: number[]; se: number[]; zval: number[]; pval: number[]; "ci.lb": number[]; "ci.ub": number[]; vb: number[][];
-  /** The (residual) heterogeneity and, for UM.RS, the variance of the study effects. */
-  tau2: number; sigma2: number;
-  /** The Wald-type and likelihood-ratio tests of (residual) heterogeneity (saturated against equal effects). */
-  "QE.Wld": number; "QEp.Wld": number; "QE.LRT": number; "QEp.LRT": number; QEdf: number;
-  QM: number; QMp: number; QMdf: [number, number]; btt: number[];
-  I2: number; H2: number;
-  k: number; p: number; test: "z" | "t"; level: number;
+  /** The method that produced the fit. */
+  model: "rma.glmm";
+  /** The model type. */
+  type: RmaGlmmModel;
+  /** The effect-size measure. */
+  measure: RmaGlmmMeasure;
+  /** "ML" (random effects) or "EE" (equal effects). */
+  method: "ML" | "EE";
+  /** The names of the coefficients. */
+  names: string[];
+  /** The coefficient estimates. */
+  beta: number[];
+  /** The standard errors of the coefficients. */
+  se: number[];
+  /** The test statistics of the coefficients. */
+  zval: number[];
+  /** The two-sided p-values of the coefficient tests. */
+  pval: number[];
+  /** The lower bounds of the confidence intervals of the coefficients. */
+  "ci.lb": number[];
+  /** The upper bounds of the confidence intervals of the coefficients. */
+  "ci.ub": number[];
+  /** The variance-covariance matrix of the coefficients. */
+  vb: number[][];
+  /** The (residual) heterogeneity: the variance of the random effects (0 for equal effects). */
+  tau2: number;
+  /** For UM.RS, the variance of the study effects. */
+  sigma2: number;
+  /** The Wald-type test of (residual) heterogeneity (saturated model against the fit). */
+  "QE.Wld": number;
+  /** The p-value of the Wald-type test of heterogeneity. */
+  "QEp.Wld": number;
+  /** The likelihood-ratio test of (residual) heterogeneity (saturated model against equal effects). */
+  "QE.LRT": number;
+  /** The p-value of the likelihood-ratio test of heterogeneity. */
+  "QEp.LRT": number;
+  /** The degrees of freedom of the heterogeneity tests (k - p). */
+  QEdf: number;
+  /** The omnibus test of the coefficients in btt (an F statistic when test is "t"). */
+  QM: number;
+  /** The p-value of the omnibus test. */
+  QMp: number;
+  /** The degrees of freedom of the omnibus test: (m, df), with df NaN when test is "z". */
+  QMdf: [number, number];
+  /** The 1-based positions of the coefficients tested by the omnibus test. */
+  btt: number[];
+  /** The I^2 statistic in percent (0 for equal effects). */
+  I2: number;
+  /** The H^2 statistic (1 for equal effects). */
+  H2: number;
+  /** The number of tables given. */
+  k: number;
+  /** The number of coefficients. */
+  p: number;
+  /** The kind of test of the coefficients. */
+  test: "z" | "t";
+  /** The confidence level in percent. */
+  level: number;
+  /** The fit statistics. */
   "fit.stats": RmaGlmmFitStats;
-  yi: number[]; vi: number[];
+  /** The finite study estimates (of the tables kept; for the plots and I^2). */
+  yi: number[];
+  /** The variances of the study estimates. */
+  vi: number[];
+  /** The warnings of the call. */
   warnings: string[];
 }
 

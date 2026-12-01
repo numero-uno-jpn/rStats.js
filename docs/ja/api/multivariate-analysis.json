@@ -1814,6 +1814,21 @@
     "en": "The importance of the components of a `princomp` fit: their standard deviations, proportions of the variance and\ncumulative proportions. Equivalent to R's `summary.princomp()`.",
     "ja": "`princomp` の当てはめ結果の成分の重要度です。標準偏差、分散の比率、累積比率を返します。R の `summary.princomp()` と同等です。"
   },
+  "princompSummary.cumulative#summary": {
+    "hash": "d86359f8680d",
+    "en": "The running sum of `proportion`.",
+    "ja": "`proportion` の累積和です。"
+  },
+  "princompSummary.proportion#summary": {
+    "hash": "756df0f347a6",
+    "en": "The proportion of the total variance of each component.",
+    "ja": "各成分が全分散に占める割合です。"
+  },
+  "princompSummary.sdev#summary": {
+    "hash": "881500e14858",
+    "en": "The standard deviations of the components.",
+    "ja": "各成分の標準偏差です。"
+  },
   "promax#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1823,6 +1838,16 @@
     "hash": "b8fdfe0de046",
     "en": "Promax (oblique) rotation of a loadings matrix after a normalised varimax. Equivalent to R's `promax()`. Returns the\nrotated loadings and the rotation matrix (loadings = x rotmat).",
     "ja": "正規化した varimax の後に行う、負荷量行列の Promax (斜交) 回転です。R の `promax()` と同等です。回転後の負荷量と回転行列を返します (loadings = x rotmat)。"
+  },
+  "promax.loadings#summary": {
+    "hash": "d972f0b43ff3",
+    "en": "The rotated loadings (variables x factors).",
+    "ja": "回転後の負荷量です (変数 x 因子)。"
+  },
+  "promax.rotmat#summary": {
+    "hash": "3caa9764d6d5",
+    "en": "The rotation matrix (factors x factors).",
+    "ja": "回転行列です (因子 x 因子)。"
   },
   "sammon#summary": {
     "hash": "f6d67282fe04",
@@ -1838,5 +1863,15 @@
     "hash": "562c98fe898a",
     "en": "Varimax rotation of a loadings matrix (variables x factors). Equivalent to R's `varimax()`. Returns the rotated\nloadings and the rotation matrix (loadings = x rotmat).",
     "ja": "負荷量行列 (変数 x 因子) の varimax 回転です。R の `varimax()` と同等です。回転後の負荷量と回転行列を返します (loadings = x rotmat)。"
+  },
+  "varimax.loadings#summary": {
+    "hash": "d972f0b43ff3",
+    "en": "The rotated loadings (variables x factors).",
+    "ja": "回転後の負荷量です (変数 x 因子)。"
+  },
+  "varimax.rotmat#summary": {
+    "hash": "3caa9764d6d5",
+    "en": "The rotation matrix (factors x factors).",
+    "ja": "回転行列です (因子 x 因子)。"
   }
 }

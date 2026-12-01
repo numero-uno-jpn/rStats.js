@@ -33,13 +33,41 @@ const HIST_PLOT_DATA_KEYS = ["breaks", "right", "includeLowest"] as const;
  */
 export function qqPlotData(y: Sample) {
   const q = qqnorm(y);
-  const points = q.x.flatMap((x, i) => (Number.isNaN(x) ? [] : [{ x, y: q.y[i]!, index: i }]));
+  const points = q.x.flatMap((x, i) => (Number.isNaN(x) ? [] : [{
+    /** The theoretical normal quantile. */
+    x,
+    /** The sample value. */
+    y: q.y[i]!,
+    /** The position of the value in the data. */
+    index: i,
+  }]));
   const { intercept, slope } = qqline(y);
   const xs = points.map((p) => p.x);
   const lo = Math.min(...xs), hi = Math.max(...xs);
   return {
-    layers: { points, line: [{ x: lo, y: intercept + slope * lo }, { x: hi, y: intercept + slope * hi }] },
-    meta: { xLabel: "Theoretical quantiles", yLabel: "Sample quantiles", intercept, slope },
+    /** The data layers to draw. */
+    layers: {
+      /** One point per non-missing value. */
+      points,
+      /** The Q-Q line: its two end points, at the smallest and largest theoretical quantile. */
+      line: [{
+        /** The theoretical quantile of the end point. */
+        x: lo,
+        /** The height of the line there. */
+        y: intercept + slope * lo,
+      }, { x: hi, y: intercept + slope * hi }],
+    },
+    /** Labels and the line's coefficients. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "Theoretical quantiles",
+      /** The y axis label. */
+      yLabel: "Sample quantiles",
+      /** The intercept of the line. */
+      intercept,
+      /** The slope of the line. */
+      slope,
+    },
   };
 }
 
@@ -60,8 +88,36 @@ export function densityPlotData(x: Sample, options: KernelDensityOptions = {}) {
   checkOptions(options, DENSITY_PLOT_DATA_KEYS, "densityPlotData"); // generated: option-keys.mjs
   const d = density(x, options);
   return {
-    layers: { curve: d.x.map((v, i) => ({ x: v, y: d.y[i]! })), rug: Array.from(x).filter(Number.isFinite).map((v) => ({ x: v })) },
-    meta: { xLabel: `N = ${d.n}   Bandwidth = ${Number(d.bw.toPrecision(4))}`, yLabel: "Density", bw: d.bw, n: d.n, kernel: d.kernel, warnings: d.warnings },
+    /** The data layers to draw. */
+    layers: {
+      /** The density curve. */
+      curve: d.x.map((v, i) => ({
+        /** The point where the density is evaluated. */
+        x: v,
+        /** The estimated density. */
+        y: d.y[i]!,
+      })),
+      /** The rug: one tick per finite data value. */
+      rug: Array.from(x).filter(Number.isFinite).map((v) => ({
+        /** The data value. */
+        x: v,
+      })),
+    },
+    /** Labels and settings of the estimate. */
+    meta: {
+      /** The x axis label, showing `N` and the bandwidth. */
+      xLabel: `N = ${d.n}   Bandwidth = ${Number(d.bw.toPrecision(4))}`,
+      /** The y axis label. */
+      yLabel: "Density",
+      /** The bandwidth used. */
+      bw: d.bw,
+      /** The number of observations. */
+      n: d.n,
+      /** The kernel used. */
+      kernel: d.kernel,
+      /** The warnings of the estimate (an empty array when there are none). */
+      warnings: d.warnings,
+    },
   };
 }
 
@@ -92,10 +148,44 @@ export function boxplotData(
   for (const [group, v] of named) {
     const b = boxplotStats(v, options);
     const [lower, q1, median, q3, upper] = b.stats;
-    boxes.push({ group, lower, q1, median, q3, upper, n: b.n, notchLower: b.conf[0] ?? NaN, notchUpper: b.conf[1] ?? NaN });
-    for (const y of b.out) outliers.push({ group, y });
+    boxes.push({
+      /** The group's name (`""` for a single sample). */
+      group,
+      /** The lower whisker. */
+      lower,
+      /** The lower hinge (first quartile). */
+      q1,
+      /** The median. */
+      median,
+      /** The upper hinge (third quartile). */
+      q3,
+      /** The upper whisker. */
+      upper,
+      /** The number of values that are not missing. */
+      n: b.n,
+      /** The lower end of the notch (NaN with `doConf: false`). */
+      notchLower: b.conf[0] ?? NaN,
+      /** The upper end of the notch (NaN with `doConf: false`). */
+      notchUpper: b.conf[1] ?? NaN,
+    });
+    for (const y of b.out) outliers.push({
+      /** The group's name. */
+      group,
+      /** The outlying value. */
+      y,
+    });
   }
-  return { layers: { boxes, outliers }, meta: {} };
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One box per group. */
+      boxes,
+      /** The values beyond the whiskers, one row each. */
+      outliers,
+    },
+    /** Empty: there are no labels. */
+    meta: {},
+  };
 }
 
 /**
@@ -115,12 +205,30 @@ export function boxplotData(
 export function ecdfPlotData(x: Sample) {
   const v = Array.from(x).filter((t) => !Number.isNaN(t)).sort((a, b) => a - b);
   const n = v.length;
-  const steps: { x: number; y: number }[] = [];
+  const steps: {
+    /** The distinct value. */
+    x: number;
+    /** The fraction of values at or below it. */
+    y: number;
+  }[] = [];
   v.forEach((t, i) => {
     if (i + 1 < n && v[i + 1] === t) return;
     steps.push({ x: t, y: (i + 1) / n });
   });
-  return { layers: { steps }, meta: { xLabel: "x", yLabel: "Fn(x)" } };
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One step per distinct value. */
+      steps,
+    },
+    /** Labels for the axes. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "x",
+      /** The y axis label. */
+      yLabel: "Fn(x)",
+    },
+  };
 }
 
 /**
@@ -139,6 +247,28 @@ export function ecdfPlotData(x: Sample) {
 export function histPlotData(x: Sample | HistResult, options: HistOptions = {}) {
   checkOptions(options, HIST_PLOT_DATA_KEYS, "histPlotData"); // generated: option-keys.mjs
   const h = "breaks" in x && "counts" in x ? (x as HistResult) : hist(x as Sample, options);
-  const bars = h.counts.map((c, i) => ({ x0: h.breaks[i]!, x1: h.breaks[i + 1]!, mid: h.mids[i]!, count: c, density: h.density[i]! }));
-  return { layers: { bars }, meta: { yLabel: "Frequency" } };
+  const bars = h.counts.map((c, i) => ({
+    /** The lower end of the cell. */
+    x0: h.breaks[i]!,
+    /** The upper end of the cell. */
+    x1: h.breaks[i + 1]!,
+    /** The midpoint of the cell. */
+    mid: h.mids[i]!,
+    /** The number of values in the cell. */
+    count: c,
+    /** The density of the cell (the count scaled to make the bars' total area 1). */
+    density: h.density[i]!,
+  }));
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One bar per cell. */
+      bars,
+    },
+    /** Labels for the axes. */
+    meta: {
+      /** The y axis label. */
+      yLabel: "Frequency",
+    },
+  };
 }

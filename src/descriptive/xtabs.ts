@@ -43,9 +43,13 @@ export interface ContingencyTable {
  * @category Descriptive statistics
  */
 export interface TableInput {
+  /** The counts (or sums), the first dimension varying fastest. */
   counts: readonly number[];
+  /** The number of levels of each dimension. */
   dim: readonly number[];
+  /** The names of the dimensions. Default: empty strings. */
   names?: readonly string[];
+  /** The names of the levels of each dimension. Default: "1", "2", ... */
   levels?: readonly (readonly string[])[];
 }
 
@@ -226,9 +230,19 @@ export interface FtableOptions {
  */
 export interface FlatTable {
   /** The row variables, outermost first (the last varies fastest down the rows). */
-  rowVars: { name: string; levels: string[] }[];
+  rowVars: {
+    /** The name of the dimension. */
+    name: string;
+    /** The names of its levels. */
+    levels: string[];
+  }[];
   /** The column variables, outermost first (the last varies fastest across the columns). */
-  colVars: { name: string; levels: string[] }[];
+  colVars: {
+    /** The name of the dimension. */
+    name: string;
+    /** The names of its levels. */
+    levels: string[];
+  }[];
   /** The values, one array per row. */
   values: number[][];
 }

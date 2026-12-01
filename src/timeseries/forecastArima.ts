@@ -113,17 +113,27 @@ export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero
  * @category Time series
  */
 export interface ForecastArimaOptions {
+  /** The non-seasonal order (p, d, q). Default (0, 0, 0). */
   order?: readonly [number, number, number];
+  /** The seasonal order (P, D, Q). Default (0, 0, 0). */
   seasonal?: readonly [number, number, number];
+  /** The seasonal period. Default 1. */
   frequency?: number;
+  /** The external regressors, one array per column. */
   xreg?: readonly (readonly number[])[];
+  /** The names of the regressors. Default "xreg" or "xreg1", "xreg2", ... */
   xregNames?: readonly string[];
+  /** Include a mean (only without differencing). Default `true`. */
   includeMean?: boolean;
+  /** Include a drift term (with one order of differencing). Default `false`. */
   includeDrift?: boolean;
+  /** Include a constant: a mean without differencing, a drift with one difference; `false` drops both. */
   includeConstant?: boolean;
   /** A Box-Cox lambda, or "auto" for {@link boxCoxLambda}. */
   lambda?: number | "auto";
+  /** Adjust the back-transformed forecasts for bias (with `lambda`). Default `false`. */
   biasadj?: boolean;
+  /** The fitting method. Default `"CSS-ML"`. */
   method?: "CSS-ML" | "ML" | "CSS";
 }
 
@@ -137,9 +147,13 @@ export interface ForecastArimaResult extends ArimaResult {
   sigma2: number;
   /** stats' MLE of the innovations variance. */
   sigma2Mle: number;
+  /** The corrected Akaike criterion. */
   aicc: number;
+  /** The Bayesian information criterion. */
   bic: number;
+  /** The Box-Cox lambda used, or null for none. */
   lambda: number | null;
+  /** Whether the back-transformation was bias-adjusted. */
   biasadj: boolean;
   /** Fitted values on the original scale. */
   fitted: number[];
@@ -208,10 +222,15 @@ function forecastArimaCore(y: readonly number[], options: ForecastArimaOptions, 
  * @category Time series
  */
 export interface ForecastResult {
+  /** The point forecasts. */
   mean: number[];
+  /** The lower limits: one row per horizon, one column per level. */
   lower: number[][];
+  /** The upper limits: one row per horizon, one column per level. */
   upper: number[][];
+  /** The confidence levels of the intervals, in percent. */
   level: number[];
+  /** The name of the model. */
   method: string;
   /** Forecast standard errors on the transformed scale (where analytic). */
   se?: number[];

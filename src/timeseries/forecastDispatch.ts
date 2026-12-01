@@ -24,6 +24,7 @@ const FORECAST_KEYS = ["h", "level", "frequency"] as const;
  * @category Time series
  */
 export interface StlmResult {
+  /** The kind of result, always `"stlm"`. */
   kind: "stlm";
   /** The decomposition of the (Box-Cox transformed) series. */
   stl: MstlResult;
@@ -33,9 +34,13 @@ export interface StlmResult {
   adjusted: number[];
   /** The in-sample fit on the original scale. */
   fitted: number[];
+  /** The residuals of the in-sample fit. */
   residuals: number[];
+  /** The seasonal period. */
   frequency: number;
+  /** The Box-Cox lambda used, or null for none. */
   lambda: number | null;
+  /** Whether the back-transformation was bias-adjusted. */
   biasadj: boolean;
 }
 
@@ -44,7 +49,18 @@ export interface StlmResult {
  *
  * @category Time series
  */
-export interface ForecastOutput { mean: number[]; lower: number[][]; upper: number[][]; level: number[]; method: string }
+export interface ForecastOutput {
+  /** The point forecasts. */
+  mean: number[];
+  /** The lower limits: one row per horizon, one column per level. */
+  lower: number[][];
+  /** The upper limits: one row per horizon, one column per level. */
+  upper: number[][];
+  /** The confidence levels of the intervals, in percent. */
+  level: number[];
+  /** The name of the model. */
+  method: string;
+}
 
 /**
  * STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series (Box-Cox

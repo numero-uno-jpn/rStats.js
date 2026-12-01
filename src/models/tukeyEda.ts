@@ -140,7 +140,7 @@ export interface LineResult {
  * @throws RangeError for fewer than 2 pairs, lengths that differ, or iter not a positive integer.
  * @category Regression
  */
-export function line(x: readonly number[], y?: readonly number[], options: { iter?: number } = {}): LineResult {
+export function line(x: readonly number[], y?: readonly number[], options: { /** The number of fits: 1 is the resistant line itself, each further one corrects the slope by the residuals' medians. Default `1`. A positive integer. */ iter?: number } = {}): LineResult {
   checkOptions(options, LINE_KEYS, "line"); // generated: option-keys.mjs
   const iter = options.iter ?? 1;
   if (!Number.isInteger(iter) || iter < 1) throw new RangeError("'iter' must be a positive integer");

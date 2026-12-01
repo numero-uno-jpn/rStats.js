@@ -132,7 +132,16 @@ export interface Free1wayResult {
   /** The null shifts. */
   mu: number[];
   /** The permutation statistic: T - E, its covariance, and the Monte Carlo or exact p-value when asked. */
-  perm: { centred: number[]; covariance: number[][]; pValueMC?: number; pValueExact?: number };
+  perm: {
+    /** The permutation statistic less its expectation (T - E), one per coefficient. */
+    centred: number[];
+    /** The covariance matrix of the permutation statistic. */
+    covariance: number[][];
+    /** The Monte Carlo permutation p-value; present when `B` is positive. */
+    pValueMC?: number;
+    /** The exact permutation p-value; present when `exact` was asked and is available. */
+    pValueExact?: number;
+  };
   /** The Rao score statistic and the score at the null. */
   rao: number;
   /** The method (R's title). */
@@ -693,9 +702,33 @@ export type Free1wayTest = "Permutation" | "Wald" | "LRT" | "Rao";
  */
 export interface Free1waySummary {
   /** The coefficient table: estimate, standard error, z, p. */
-  coefficients: { name: string; estimate: number; se: number; z: number; pValue: number }[];
+  coefficients: {
+    /** The coefficient's name (a group level after the first). */
+    name: string;
+    /** The estimated shift. */
+    estimate: number;
+    /** The standard error, from the covariance of the fit. */
+    se: number;
+    /** The Wald statistic, estimate / se. */
+    z: number;
+    /** The two-sided p-value of `z` from the normal distribution. */
+    pValue: number;
+  }[];
   /** The test asked for: its statistic (z for one coefficient with Permutation or Wald, else chi-squared), df, p. */
-  test?: { name: string; statistic: number; df?: number; pValue: number; alternative: string; method: string };
+  test?: {
+    /** The name of the statistic (for example "Wald chi-squared" or "Perm Z"). */
+    name: string;
+    /** The value of the statistic. */
+    statistic: number;
+    /** The degrees of freedom of the chi-squared statistic; absent for a z statistic. */
+    df?: number;
+    /** The p-value of the test. */
+    pValue: number;
+    /** The alternative used: "two.sided", "less" or "greater". */
+    alternative: string;
+    /** The fit's `method` (the test's title). */
+    method: string;
+  };
 }
 
 /**
@@ -760,7 +793,7 @@ export function free1waySummary(fit: Free1wayResult, options: { test?: Free1wayT
  * @category Hypothesis tests
  */
 export interface Free1wayConfintOptions {
-  /** The test inverted. Default `"Permutation"` (two groups only). */
+  /** The test inverted. Default `"Permutation"` (two groups only), but `"Wald"` for a fit penalised by Jeffreys's prior (`MPL_Jeffreys`), where only `"Wald"` is available. */
   test?: Free1wayTest;
   /** The confidence level. Default `0.95`. */
   level?: number;
@@ -909,7 +942,14 @@ function shifted(L: LinkFns, u: number, delta: number): number {
  * @throws RangeError for sizes that are not positive integers, or an unknown link.
  * @category Hypothesis tests
  */
-export function rfree1way(n: number, options: Free1wayDesign = {}): { y: (number | string)[]; groups: string[]; blocks?: string[] } {
+export function rfree1way(n: number, options: Free1wayDesign = {}): {
+  /** The outcomes: numbers, or the class labels "Y1", "Y2", ... when `prob` is given. */
+  y: (number | string)[];
+  /** The group of each outcome: "Control", "B", "C", ... */
+  groups: string[];
+  /** The block of each outcome ("block1", ...); present only with several blocks. */
+  blocks?: string[];
+} {
   checkOptions(options, RFREE1WAY_KEYS, "rfree1way"); // generated: option-keys.mjs
   const { K, L, delta, sizes, probs, nb } = designOf(n, options, "rfree1way");
   const d = [0, ...delta];
@@ -961,7 +1001,22 @@ export interface PowerFree1wayOptions extends Free1wayDesign {
  * @throws RangeError for a design that is not valid, or n and power both missing.
  * @category Hypothesis tests
  */
-export function powerFree1wayTest(n: number | null, options: PowerFree1wayOptions = {}): { n: number; delta: number[]; mu: number[]; sigLevel: number; power: number; alternative: string; link: Free1wayLink } {
+export function powerFree1wayTest(n: number | null, options: PowerFree1wayOptions = {}): {
+  /** The size of the control group (given, or solved for). */
+  n: number;
+  /** The true shifts of the groups after the first (given, or solved for). */
+  delta: number[];
+  /** The shifts under the null hypothesis, one per shift in `delta`. */
+  mu: number[];
+  /** The significance level. */
+  sigLevel: number;
+  /** The power (given, or reached). */
+  power: number;
+  /** The alternative: "two.sided", "less" or "greater". */
+  alternative: string;
+  /** The link used. */
+  link: Free1wayLink;
+} {
   checkOptions(options, POWER_FREE1WAY_TEST_KEYS, "powerFree1wayTest"); // generated: option-keys.mjs
   const alpha = options.sigLevel ?? 0.05;
   if (!(alpha > 0 && alpha < 1)) throw new RangeError("'sig.level' must be in (0, 1)");

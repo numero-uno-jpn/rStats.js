@@ -129,6 +129,11 @@
     "en": "Coordinates with |x| below this get the step `eps`. Default `sqrt(2.220446e-16 / 7e-7)`.",
     "ja": "|x| がこの値より小さい座標には、ステップ `eps` を使います。既定: `sqrt(2.220446e-16 / 7e-7)` です。"
   },
+  "FnValue#summary": {
+    "hash": "7b714036ff37",
+    "en": "What the objective function of {@link nlm} returns: the value, or the value with its `gradient`.",
+    "ja": "{@link nlm} の目的関数が返すものです: 値、または値と `gradient` です。"
+  },
   "IntegrateOptions#summary": {
     "hash": "d6ac0f9f1aa4",
     "en": "Options for {@link integrate}.",
@@ -938,6 +943,16 @@
     "hash": "1d823936a977",
     "en": "The (complex) roots of the polynomial z[0] + z[1] x + ... + z[n] x^n. Equivalent to R's `polyroot()`. Returns the real\nand imaginary parts, sorted by increasing modulus (R returns its algorithm's order, roughly the same); roots of a\nzero constant term are exact zeros, trailing zero coefficients are dropped.",
     "ja": "多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根です。R の `polyroot()` と同等です。実部と虚部を、絶対値の小さい順に並べて返します (R はアルゴリズム固有の順序で返しますが、おおよそ同じです)。定数項が 0 の場合の根は厳密な 0 になり、末尾の 0 の係数は取り除かれます。"
+  },
+  "polyroot.im#summary": {
+    "hash": "938342a3cbb4",
+    "en": "The imaginary parts of the roots.",
+    "ja": "根の虚部です。"
+  },
+  "polyroot.re#summary": {
+    "hash": "a86aaa08c430",
+    "en": "The real parts of the roots.",
+    "ja": "根の実部です。"
   },
   "spline#@example": {
     "hash": "f2167be5edf2",

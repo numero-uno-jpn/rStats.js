@@ -527,7 +527,12 @@ export function polySpline(s: SplineObject): PolySpline {
  * @throws RangeError for a derivative outside 0..3 or a missing x.
  * @category Smoothing
  */
-export function predictSpline(s: SplineObject, x: readonly number[], options: { deriv?: number } = {}): { x: number[]; y: number[] } {
+export function predictSpline(s: SplineObject, x: readonly number[], options: { deriv?: number } = {}): {
+  /** The points the spline was evaluated at (the input `x`). */
+  x: number[];
+  /** The values of the spline (or of its derivative) at `x`. */
+  y: number[];
+} {
   checkOptions(s, PREDICT_SPLINE_KEYS_0, "predictSpline"); // generated: option-keys.mjs
   checkOptions(options, PREDICT_SPLINE_KEYS_2, "predictSpline"); // generated: option-keys.mjs
   const deriv = options.deriv ?? 0;

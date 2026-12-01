@@ -87,7 +87,10 @@ export interface ProjResult {
  */
 export interface ProjStrataResult {
   /** One table per stratum, in order. */
-  strata: (ProjResult & { stratum: string })[];
+  strata: (ProjResult & {
+    /** The name of the stratum ("(Intercept)", an `Error()` term or "Within"). */
+    stratum: string;
+  })[];
 }
 
 function stateOf(fit: AovStrataFit): StrataState {
@@ -179,7 +182,12 @@ function cellsOf(fr: Frame, term: number): { factors: { name: string; levels: st
  */
 export interface FactorTable {
   /** The factors of the term and their levels. */
-  factors: { name: string; levels: string[] }[];
+  factors: {
+    /** The name of the factor. */
+    name: string;
+    /** The levels of the factor, in order. */
+    levels: string[];
+  }[];
   /** One value per cell. */
   values: number[];
 }
@@ -346,7 +354,7 @@ function modelTablesStrata(fit: AovStrataFit, type: "effects" | "means", options
   }
   const out: ModelTablesResult = { type, ...(type === "means" ? { grandMean: grand } : {}), tables, n, warnings };
   if (options.se === true) {
-    if (type === "means") warnings.push("SEs for type 'means' are not yet implemented");
+    if (type === "means") warnings.push("SEs for type 'means' are not implemented");
     else if (!balanced) warnings.push("Design is unbalanced - use se.contrast() for se's");
     else out.se = Object.fromEntries(Object.entries(reps).map(([lab, r]) => [lab, sigma[where(lab)]! / Math.sqrt(r)]));
   }
@@ -522,7 +530,7 @@ export interface AliasResult {
  *
  * @category Linear models and ANOVA
  */
-export function alias(fit: LmFormulaResult, options: { complete?: boolean; partial?: boolean } = {}): AliasResult {
+export function alias(fit: LmFormulaResult, options: { /** Whether to compute `complete`. Default `true` (it is still absent without aliasing). */ complete?: boolean; /** Whether to compute `partial`. Default `false`. */ partial?: boolean } = {}): AliasResult {
   checkOptions(options, ALIAS_KEYS, "alias"); // generated: option-keys.mjs
   const { qr } = fit;
   const rank = qr.rank, p = qr.pivot.length;
@@ -592,7 +600,12 @@ export interface DummyCoefOptions {
  *
  * @category Linear models and ANOVA
  */
-export function dummyCoef(fit: LmFormulaResult, data: DataFrame, options: DummyCoefOptions = {}): Record<string, { names: string[]; values: number[] }> {
+export function dummyCoef(fit: LmFormulaResult, data: DataFrame, options: DummyCoefOptions = {}): Record<string, {
+  /** The level names of the term. */
+  names: string[];
+  /** The coefficient of each level, in the order of `names`. */
+  values: number[];
+}> {
   checkOptions(options, DUMMY_COEF_KEYS, "dummyCoef"); // generated: option-keys.mjs
   const fr = frameOf(fit, data, options.contrasts);
   const coef = fit.coefficients.map((v) => (Number.isNaN(v) && options.useNa !== true ? 0 : v));

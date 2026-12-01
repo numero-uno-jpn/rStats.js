@@ -75,7 +75,9 @@ export interface ClmResult {
   scale?: string;
   /** The nominal formula, if any. */
   nominal?: string;
+  /** The link used. */
   link: ClmLink;
+  /** The structure of the thresholds used. */
   threshold: ClmThreshold;
   /** The coefficients c(alpha, beta, zeta) as R's `coef()` (aliased ones NaN); names may repeat between beta and zeta. */
   coefficients: number[];
@@ -88,13 +90,36 @@ export interface ClmResult {
   /** The scale coefficients (aliased ones NaN). */
   zeta: Record<string, number>;
   /** Which coefficients are aliased (not estimable from the model matrices). */
-  aliased: { alpha: boolean[]; beta: boolean[]; zeta: boolean[] };
+  aliased: {
+    /** Flags for the threshold parameters. */
+    alpha: boolean[];
+    /** Flags for the location coefficients. */
+    beta: boolean[];
+    /** Flags for the scale coefficients. */
+    zeta: boolean[];
+  };
   /** The Jacobian of the threshold structure (R's `tJac`): rows the thresholds, columns the threshold parameters. */
   tJac: number[][];
   /** The thresholds for each combination of the levels of the factors of `nominal` (numeric variables at 0): R's `Theta`. */
-  Theta: { rows: string[][]; columns: string[]; factors: string[]; values: number[][] };
+  Theta: {
+    /** The level of each factor of `nominal` for each combination (one array of levels per row of `values`). */
+    rows: string[][];
+    /** The names of the thresholds. */
+    columns: string[];
+    /** The names of the factors of `nominal`. */
+    factors: string[];
+    /** The thresholds: one row per combination, one column per threshold. */
+    values: number[][];
+  };
   /** With nominal effects, the threshold parameters by row of the nominal model matrix (R's `alpha.mat`). */
-  alphaMat?: { rows: string[]; columns: string[]; values: number[][] };
+  alphaMat?: {
+    /** The names of the columns of the nominal model matrix. */
+    rows: string[];
+    /** The names of the thresholds. */
+    columns: string[];
+    /** The threshold parameters: one row per row of `rows`, one column per threshold. */
+    values: number[][];
+  };
   /** The categories used (levels with positive weight), in order (R's `y.levels`). */
   yLevels: string[];
   /** The maximised log-likelihood. */
@@ -105,7 +130,9 @@ export interface ClmResult {
   nobs: number;
   /** The number of rows used (R's `n`). */
   n: number;
+  /** Akaike's information criterion, -2 logLik + 2 edf. */
   aic: number;
+  /** The Bayesian information criterion, -2 logLik + log(nobs) edf. */
   bic: number;
   /** The fitted probabilities of the observed categories. */
   fittedValues: number[];
@@ -118,9 +145,15 @@ export interface ClmResult {
   /** Newton iterations and step halvings. */
   niter: [number, number];
   /** R's convergence code (0 success; 1 the Hessian singular; −1, −2, −3 failures) and its message. */
-  convergence: { code: number; message: string };
+  convergence: {
+    /** The code: 0 success, 1 the Hessian singular, -1, -2, -3 failures. */
+    code: number;
+    /** The message belonging to the code. */
+    message: string;
+  };
   /** 0-based indices of the rows of `data` used. */
   rows: number[];
+  /** Warnings raised by the fit. */
   warnings: string[];
 }
 
@@ -641,12 +674,27 @@ function standardErrors(s: ClmState): number[] {
 export interface ClmSummaryResult {
   /** Coefficient names (R's order: alpha, beta, zeta; aliased rows included, NaN). */
   rows: string[];
+  /** The column labels. */
   columns: ["Estimate", "Std. Error", "z value", "Pr(>|z|)"];
+  /** The table, one row per name in `rows`, columns as in `columns`; NaN for aliased coefficients. */
   values: number[][];
   /** The number of thresholds (the first rows), the location and the scale rows. */
-  parts: { alpha: number; beta: number; zeta: number };
+  parts: {
+    /** The number of threshold rows. */
+    alpha: number;
+    /** The number of location rows. */
+    beta: number;
+    /** The number of scale rows. */
+    zeta: number;
+  };
   /** R's convergence code and message. */
-  convergence: { code: number; message: string };
+  convergence: {
+    /** The code, as in {@link ClmResult}. */
+    code: number;
+    /** The message belonging to the code. */
+    message: string;
+  };
+  /** Warnings of the fit. */
   warnings: string[];
 }
 
@@ -689,9 +737,13 @@ export function clmSummary(fit: ClmResult): ClmSummaryResult {
  * @category Regression
  */
 export interface ClmVcovResult {
+  /** The names of the estimated coefficients (the rows). */
   rows: string[];
+  /** The same names (the columns). */
   columns: string[];
+  /** The covariance matrix. */
   values: number[][];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 
@@ -744,23 +796,37 @@ export interface ClmPredictOptions {
 export interface ClmPredictResult {
   /** `prob`: the probabilities; `class`: the most likely categories. */
   fit?: number[] | number[][] | (string | null)[];
+  /** `prob`: the standard errors of `fit`, when `seFit` is asked. */
   seFit?: number[] | number[][];
+  /** `prob`: the lower confidence limits of `fit`, when `interval` is asked. */
   lwr?: number[] | number[][];
+  /** `prob`: the upper confidence limits of `fit`, when `interval` is asked. */
   upr?: number[] | number[][];
-  /** `cum.prob`: P(Y ≤ j) and P(Y ≤ j − 1). */
+  /** `cum.prob`: P(Y ≤ j). */
   cprob1?: number[] | number[][];
+  /** `cum.prob`: P(Y ≤ j − 1). */
   cprob2?: number[] | number[][];
+  /** `cum.prob`: the standard errors of `cprob1`, when `seFit` is asked. */
   seCprob1?: number[] | number[][];
+  /** `cum.prob`: the standard errors of `cprob2`, when `seFit` is asked. */
   seCprob2?: number[] | number[][];
-  /** `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). */
+  /** `linear.predictor`: η_j (±Infinity at the outer categories). */
   eta1?: number[] | number[][];
+  /** `linear.predictor`: η_{j−1} (±Infinity at the outer categories). */
   eta2?: number[] | number[][];
+  /** `linear.predictor`: the standard errors of `eta1`, when `seFit` is asked. */
   seEta1?: number[] | number[][];
+  /** `linear.predictor`: the standard errors of `eta2`, when `seFit` is asked. */
   seEta2?: number[] | number[][];
+  /** `cum.prob` or `linear.predictor`: the lower confidence limits of `cprob1` or `eta1`, when `interval` is asked. */
   lwr1?: number[] | number[][];
+  /** `cum.prob` or `linear.predictor`: the lower confidence limits of `cprob2` or `eta2`, when `interval` is asked. */
   lwr2?: number[] | number[][];
+  /** `cum.prob` or `linear.predictor`: the upper confidence limits of `cprob1` or `eta1`, when `interval` is asked. */
   upr1?: number[] | number[][];
+  /** `cum.prob` or `linear.predictor`: the upper confidence limits of `cprob2` or `eta2`, when `interval` is asked. */
   upr2?: number[] | number[][];
+  /** Warnings raised by the prediction. */
   warnings: string[];
 }
 
@@ -957,12 +1023,15 @@ export interface ClmAnovaOptions {
  * @category Regression
  */
 export interface ClmAnovaResult {
+  /** The terms (one fit) or the model labels (several fits). */
   rows: string[];
   /** One fit: Df, Chisq, Pr(>Chisq); several: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq). */
   columns: string[];
   /** The table (NaN where R prints NA). */
   values: number[][];
+  /** The heading lines of the table. */
   heading: string[];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 
@@ -972,9 +1041,13 @@ export interface ClmAnovaResult {
  * @category Regression
  */
 export interface OrdinalLikelihoodFit {
+  /** The maximised log-likelihood. */
   logLik: number;
+  /** The number of estimated parameters. */
   edf: number;
+  /** The sum of the weights. */
   nobs: number;
+  /** The model's formula. */
   formula: string;
 }
 
@@ -1105,9 +1178,13 @@ export interface ClmConfintOptions {
  * @category Regression
  */
 export interface ClmConfintResult {
+  /** The coefficient names. */
   rows: string[];
+  /** The column labels (the lower and upper limits, as percentages). */
   columns: string[];
+  /** The limits, one row per coefficient. */
   values: number[][];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 
@@ -1223,10 +1300,15 @@ export interface ClmTestOptions {
  * @category Regression
  */
 export interface ClmTestResult {
+  /** `"<none>"` (the fit as it is), then each term tested. */
   rows: string[];
+  /** The column labels. */
   columns: ["Df", "logLik", "AIC", "LRT", "Pr(>Chi)"];
+  /** The table, one row per entry of `rows`, columns as in `columns`. */
   values: number[][];
+  /** The heading lines of the table. */
   heading: string[];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 

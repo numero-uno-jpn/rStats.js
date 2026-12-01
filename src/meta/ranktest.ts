@@ -29,6 +29,7 @@ export interface RanktestResult {
   pval: number;
   /** Whether the p-value is exact. */
   exact: boolean;
+  /** The warnings of the call (always empty here: the normal-approximation warning for ties is suppressed). */
   warnings: string[];
 }
 

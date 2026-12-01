@@ -41,7 +41,7 @@ describe("Error(block) on npk", () => {
       else mm.tables[lab]!.values.forEach((v, i) => close(v, t.values[i]));
     }
     expect(mm.se).toBeUndefined();
-    expect(mm.warnings).toContain("SEs for type 'means' are not yet implemented");
+    expect(mm.warnings).toContain("SEs for type 'means' are not implemented");
   });
 });
 

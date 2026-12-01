@@ -24,7 +24,12 @@ import { eigen } from "../linalg/eigen.js";
  * @throws RangeError for a missing or infinite coefficient ("invalid polynomial coefficient").
  * @category Numerical methods
  */
-export function polyroot(z: readonly number[]): { re: number[]; im: number[] } {
+export function polyroot(z: readonly number[]): {
+  /** The real parts of the roots. */
+  re: number[];
+  /** The imaginary parts of the roots. */
+  im: number[];
+} {
   if (z.some((v) => !Number.isFinite(v))) throw new RangeError("invalid polynomial coefficient");
   let a = Array.from(z);
   while (a.length > 0 && a[a.length - 1] === 0) a.pop();

@@ -63,42 +63,144 @@ export interface RmaMvOptions {
   rho?: number | readonly (number | null)[];
   /** As tau2 and rho, for the second inner | outer term. */
   gamma2?: number | readonly (number | null)[];
+  /** As tau2 and rho, for the second inner | outer term (its correlations). */
   phi?: number | readonly (number | null)[];
   /** Study labels. */
   slab?: readonly string[];
   /** Iteration controls. */
-  control?: { maxiter?: number; sigma2Init?: readonly number[]; tau2Init?: readonly number[]; rhoInit?: readonly number[]; gamma2Init?: readonly number[]; phiInit?: readonly number[] };
+  control?: {
+    /** The maximum number of optimiser iterations (default 1000). */
+    maxiter?: number;
+    /** The starting values of the sigma^2 components. */
+    sigma2Init?: readonly number[];
+    /** The starting values of the tau^2 components. */
+    tau2Init?: readonly number[];
+    /** The starting values of the rho components. */
+    rhoInit?: readonly number[];
+    /** The starting values of the gamma^2 components. */
+    gamma2Init?: readonly number[];
+    /** The starting values of the phi components. */
+    phiInit?: readonly number[];
+  };
 }
 
 /** Fit statistics of {@link rmaMv}: log-likelihood, deviance, AIC, BIC and AICc.
  * @category Meta-analysis
  */
-export interface RmaMvFitStats { ll: number; dev: number; AIC: number; BIC: number; AICc: number; }
+export interface RmaMvFitStats {
+  /** The log-likelihood. */
+  ll: number;
+  /** The deviance. */
+  dev: number;
+  /** Akaike's information criterion. */
+  AIC: number;
+  /** The Bayesian information criterion. */
+  BIC: number;
+  /** The small-sample corrected AIC. */
+  AICc: number;
+}
 
 /** Result of {@link rmaMv}.
  * @category Meta-analysis
  */
 export interface RmaMvResult {
+  /** The method that produced the fit. */
   model: "rma.mv";
-  /** Coefficients with their names, standard errors, tests and intervals, and their covariance matrix. */
-  names: string[]; beta: number[]; se: number[]; zval: number[]; pval: number[]; "ci.lb": number[]; "ci.ub": number[]; vb: number[][];
-  /** The variance and correlation components (empty when the model has none of the kind). */
-  sigma2: number[]; tau2: number[]; rho: number[]; gamma2: number[]; phi: number[];
+  /** The names of the coefficients. */
+  names: string[];
+  /** The coefficient estimates. */
+  beta: number[];
+  /** The standard errors of the coefficients. */
+  se: number[];
+  /** The test statistics of the coefficients. */
+  zval: number[];
+  /** The two-sided p-values of the coefficient tests. */
+  pval: number[];
+  /** The lower bounds of the confidence intervals of the coefficients. */
+  "ci.lb": number[];
+  /** The upper bounds of the confidence intervals of the coefficients. */
+  "ci.ub": number[];
+  /** The variance-covariance matrix of the coefficients. */
+  vb: number[][];
+  /** The sigma^2 components (empty when the model has none). */
+  sigma2: number[];
+  /** The tau^2 components of the first inner | outer term (empty when the model has none). */
+  tau2: number[];
+  /** The correlations of the first inner | outer term (empty when the model has none). */
+  rho: number[];
+  /** The gamma^2 components of the second inner | outer term (empty when the model has none). */
+  gamma2: number[];
+  /** The correlations of the second inner | outer term (empty when the model has none). */
+  phi: number[];
   /** Which components were fixed (given, or fixed to 0 for a single-level factor). */
-  fixed: { sigma2: boolean[]; tau2: boolean[]; rho: boolean[]; gamma2: boolean[]; phi: boolean[] };
-  /** The levels of the sigma^2 terms, and the names of the terms. */
-  "s.nlevels": number[]; "s.names": string[];
-  /** The outer and inner factors and the inner levels of the inner | outer terms. */
-  "g.names": string[]; "g.levels": string[]; "g.nlevels": [number, number] | [];
-  "h.names": string[]; "h.levels": string[]; "h.nlevels": [number, number] | [];
+  fixed: {
+    /** Which sigma^2 components were fixed. */
+    sigma2: boolean[];
+    /** Which tau^2 components were fixed. */
+    tau2: boolean[];
+    /** Which rho components were fixed. */
+    rho: boolean[];
+    /** Which gamma^2 components were fixed. */
+    gamma2: boolean[];
+    /** Which phi components were fixed. */
+    phi: boolean[];
+  };
+  /** The number of levels of each sigma^2 term. */
+  "s.nlevels": number[];
+  /** The names of the sigma^2 terms. */
+  "s.names": string[];
+  /** The names of the inner and outer factor of the first inner | outer term. */
+  "g.names": string[];
+  /** The inner levels of the first inner | outer term. */
+  "g.levels": string[];
+  /** The number of inner levels and of outer levels of the first inner | outer term (empty when there is none). */
+  "g.nlevels": [number, number] | [];
+  /** The names of the inner and outer factor of the second inner | outer term. */
+  "h.names": string[];
+  /** The inner levels of the second inner | outer term. */
+  "h.levels": string[];
+  /** The number of inner levels and of outer levels of the second inner | outer term (empty when there is none). */
+  "h.nlevels": [number, number] | [];
+  /** The structure of each inner | outer term. */
   struct: RmaMvStruct[];
-  /** The test of (residual) heterogeneity (with V only) and the omnibus test of the coefficients in btt. */
-  QE: number; QEp: number; QM: number; QMp: number; QMdf: [number, number]; btt: number[];
-  k: number; p: number; ddf: number[]; method: "REML" | "ML"; test: "z" | "t"; level: number;
-  "fit.stats": { ML: RmaMvFitStats; REML: RmaMvFitStats };
+  /** The test of (residual) heterogeneity (with V only). */
+  QE: number;
+  /** The p-value of the test of (residual) heterogeneity. */
+  QEp: number;
+  /** The omnibus test of the coefficients in btt (an F statistic when test is "t"). */
+  QM: number;
+  /** The p-value of the omnibus test. */
+  QMp: number;
+  /** The degrees of freedom of the omnibus test: (m, df), with df NaN when test is "z". */
+  QMdf: [number, number];
+  /** The 1-based positions of the coefficients tested by the omnibus test. */
+  btt: number[];
+  /** The number of estimates. */
+  k: number;
+  /** The number of coefficients. */
+  p: number;
+  /** The degrees of freedom of the tests of the coefficients (NaN when test is "z"). */
+  ddf: number[];
+  /** The estimation method. */
+  method: "REML" | "ML";
+  /** The kind of test of the coefficients. */
+  test: "z" | "t";
+  /** The confidence level in percent. */
+  level: number;
+  /** The fit statistics under ML and under REML. */
+  "fit.stats": {
+    /** The statistics of the ML likelihood. */
+    ML: RmaMvFitStats;
+    /** The statistics of the REML likelihood. */
+    REML: RmaMvFitStats;
+  };
   /** The optimiser's iterations. */
   iterations: number;
-  yi: number[]; slab: string[];
+  /** The estimates. */
+  yi: number[];
+  /** The study labels. */
+  slab: string[];
+  /** The warnings of the call. */
   warnings: string[];
 }
 

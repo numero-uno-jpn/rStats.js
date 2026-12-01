@@ -62,14 +62,23 @@ export interface EpiOptions {
  * @category Effect sizes and power
  */
 export interface EpiResult {
+  /** Total sample size, `nTreat + nControl`. */
   nTotal: number;
+  /** Treatment-group size (rounded up unless `nfractional` is true). */
   nTreat: number;
+  /** Control-group size (rounded up unless `nfractional` is true). */
   nControl: number;
+  /** Total sample size before rounding. */
   nTotalUnrounded: number;
+  /** Treatment-group size before rounding. */
   nTreatUnrounded: number;
+  /** Control-group size before rounding. */
   nControlUnrounded: number;
+  /** The target power when solving for sample size, otherwise the power reached with the given `n`. */
   power: number;
+  /** The margin used; absent for the equality test, which has none. */
   delta?: number;
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 type EpiKind = "equivalence" | "noninferiority" | "superiority";
@@ -291,27 +300,42 @@ export function epiSssupc(treat: number, control: number, sigma: number, delta: 
  * @category Effect sizes and power
  */
 export interface PowerPaired2x2Options {
+  /** The significance level. Default `0.05`. */
   sigLevel?: number;
+  /** `"two.sided"` (default) or `"one.sided"`. */
   alternative?: "two.sided" | "one.sided" | (string & {});
+  /** For a two-sided test: also count rejections in the wrong direction. Default `false`. */
   strict?: boolean;
+  /** The odds ratio of the discordant pairs under the null hypothesis. Default `1`. */
   nullOddsRatio?: number;
   /** Probability budget omitted from the extreme tails of the discordant-pair count. Default 1e-6; zero uses all counts. */
   errbound?: number;
+  /** The way the two-sided p-value is formed: `"central"` (default), `"minlike"` or `"blaker"`. */
   tsmethod?: "central" | "minlike" | "blaker" | (string & {});
 }
 /** Result of the exact paired McNemar power calculation.
  * @category Effect sizes and power
  */
 export interface PowerPaired2x2Result {
+  /** The exact power. */
   power: number;
+  /** The number of pairs. */
   npairs: number;
+  /** The probability of a discordant pair with control 0 and treatment 1. */
   pb: number;
+  /** The probability of a discordant pair with control 1 and treatment 0. */
   pc: number;
+  /** The significance level used. */
   sigLevel: number;
+  /** The alternative used. */
   alternative: "two.sided" | "one.sided";
+  /** The odds ratio of the discordant pairs under the null hypothesis. */
   nullOddsRatio: number;
+  /** A note giving the `errbound` used. */
   note: string;
+  /** The title of the method, including the `tsmethod` where it matters. */
   method: string;
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 function binomialMasses(n: number, p: number): number[] {
@@ -415,11 +439,19 @@ export function powerPaired2x2(pb: number, pc: number, npairs: number, options: 
 /** Significance-level options for survival sample-size calculations.
  * @category Effect sizes and power
  */
-export interface SurvivalOptions { alpha?: number; }
+export interface SurvivalOptions {
+  /** The significance level (two-sided). Default `0.05`. */
+  alpha?: number;
+}
 /** Result of a Freedman clinical-trial sample-size calculation.
  * @category Effect sizes and power
  */
-export interface SSizeCTResult { nE: number; nC: number; }
+export interface SSizeCTResult {
+  /** Experimental-group sample size (rounded up). */
+  nE: number;
+  /** Control-group sample size (rounded up). */
+  nC: number;
+}
 /** Freedman clinical-trial power. Equivalent to `powerSurvEpi::powerCT.default()` in R.
  * @param nE Experimental-group sample size.
  * @param nC Control-group sample size.
@@ -543,15 +575,54 @@ export function numDEpi(power: number, theta: number, p: number, rho2: number, o
 /** A feasible two-stage Simon candidate.
  * @category Effect sizes and power
  */
-export interface SimonRow { r1:number; n1:number; r:number; n:number; enP0:number; petP0:number; }
+export interface SimonRow {
+  /** Stage 1: the trial stops for futility if at most this many responses are seen. */
+  r1: number;
+  /** The number of patients in stage 1. */
+  n1: number;
+  /** Final cutoff: the drug is rejected if at most this many responses are seen in all `n` patients. */
+  r: number;
+  /** The total number of patients (both stages). */
+  n: number;
+  /** The expected sample size when the response rate is `pu`. */
+  enP0: number;
+  /** The probability of stopping early (after stage 1) when the response rate is `pu`. */
+  petP0: number;
+}
 /** A selected Simon design and its interval of q values.
  * @category Effect sizes and power
  */
-export interface SimonDesign extends SimonRow { qLo:number; qHi:number; }
+export interface SimonDesign extends SimonRow {
+  /** The lower end of the interval of weights q for which this design is the best. */
+  qLo: number;
+  /** The upper end of the interval of weights q for which this design is the best. */
+  qHi: number;
+}
 /** Candidate designs and selected minimax, optimal and admissible Simon designs.
  * @category Effect sizes and power
  */
-export interface SimonDesignResult { out: SimonRow[]; minimax: SimonDesign; optimal: SimonDesign; admissible: SimonDesign[]; pu:number; pa:number; alpha:number; beta:number; nmax:number; warnings:string[]; }
+export interface SimonDesignResult {
+  /** For each total size n, the candidate design with the smallest expected sample size. */
+  out: SimonRow[];
+  /** The design with the smallest total sample size. */
+  minimax: SimonDesign;
+  /** The design with the smallest expected sample size under `pu`. */
+  optimal: SimonDesign;
+  /** The admissible designs, from the minimax to the optimal one. */
+  admissible: SimonDesign[];
+  /** The unacceptable response rate. */
+  pu: number;
+  /** The desirable response rate. */
+  pa: number;
+  /** The maximum type-I error allowed (`ep1`). */
+  alpha: number;
+  /** The maximum type-II error allowed (`ep2`). */
+  beta: number;
+  /** The maximum total sample size searched. */
+  nmax: number;
+  /** Warnings raised by the search. */
+  warnings: string[];
+}
 function cumulative(mass:readonly number[]):number[] {
   const out=new Array<number>(mass.length); let sum=0,correction=0;
   for(let i=0;i<mass.length;i++){

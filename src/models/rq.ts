@@ -981,12 +981,12 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
   checkOptions(options, RQ_SUMMARY_KEYS, "rqSummary"); // generated: option-keys.mjs
   const extendedOptions = options as RqSummaryOptions & { iid?: unknown };
   if (options.se === "rank" && extendedOptions.iid === false)
-    throw new RangeError('se = "rank", iid = false is not supported yet; omit iid or use se = "nid"');
+    throw new RangeError('se = "rank", iid = false is not supported; omit iid or use se = "nid"');
   for (const key of Object.keys(options)) if (!["se", "covariance", "level"].includes(key)) throw new TypeError("unused argument (" + key + ")");
   const model = fit.model;
   const requestedSe = options.se as string | undefined;
   if (requestedSe !== undefined && requestedSe !== "nid" && requestedSe !== "rank")
-    throw new RangeError(`se = "${requestedSe}" is not supported yet; use "rank" or "nid"`);
+    throw new RangeError(`se = "${requestedSe}" is not supported; use "rank" or "nid"`);
   const se = requestedSe ?? (model.y.length <= 1000 ? "rank" : "nid");
   // R's default for the rank intervals is alpha = 0.1; the nid bandwidth uses 0.95
   const level = options.level ?? (se === "rank" ? 0.9 : 0.95);

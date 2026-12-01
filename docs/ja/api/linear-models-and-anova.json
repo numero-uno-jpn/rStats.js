@@ -454,6 +454,31 @@
     "en": "Which values are influential (R's `is.inf`), by R's rules: |dfbetas| > 1, |dffit| > 3 sqrt(p / (n - p)),\n|1 - cov.r| > 3 p / (n - p), the F(p, n - p) distribution function at cook.d > 0.5, hat > 3 p / n. `null` where the\nvalue is NaN (R: NA).",
     "ja": "影響が大きい値かどうかです (R の `is.inf`)。R の基準に従い、|dfbetas| > 1、|dffit| > 3 sqrt(p / (n - p))、|1 - cov.r| > 3 p / (n - p)、cook.d での F(p, n - p) の分布関数 > 0.5、hat > 3 p / n のいずれかです。値が NaN の位置は `null` です (R では NA)。"
   },
+  "InfluenceMeasures.isInfluential.cookD#summary": {
+    "hash": "47916d9d2cca",
+    "en": "Flags of `cookD`, one per observation; `null` where the value is NaN.",
+    "ja": "`cookD` のフラグです。観測値ごとに 1 つで、値が NaN の位置は `null` です。"
+  },
+  "InfluenceMeasures.isInfluential.covRatio#summary": {
+    "hash": "8e801abd974d",
+    "en": "Flags of `covRatio`, one per observation; `null` where the value is NaN.",
+    "ja": "`covRatio` のフラグです。観測値ごとに 1 つで、値が NaN の位置は `null` です。"
+  },
+  "InfluenceMeasures.isInfluential.dfbetas#summary": {
+    "hash": "156df5be1831",
+    "en": "Flags of `dfbetas`, one row per observation, columns as in `dfbetas`.",
+    "ja": "`dfbetas` のフラグです。観測値ごとに 1 行で、列は `dfbetas` と同じです。"
+  },
+  "InfluenceMeasures.isInfluential.dffit#summary": {
+    "hash": "2628d88b771e",
+    "en": "Flags of `dffit`, one per observation; `null` where the value is NaN.",
+    "ja": "`dffit` のフラグです。観測値ごとに 1 つで、値が NaN の位置は `null` です。"
+  },
+  "InfluenceMeasures.isInfluential.hat#summary": {
+    "hash": "22affa14c81f",
+    "en": "Flags of `hat`, one per observation.",
+    "ja": "`hat` のフラグです。観測値ごとに 1 つです。"
+  },
   "InfluenceMeasures.names#summary": {
     "hash": "c442d567e67e",
     "en": "The names of the coefficients, in the order of the columns of `dfbetas`.",

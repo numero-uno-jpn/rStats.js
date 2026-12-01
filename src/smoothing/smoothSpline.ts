@@ -135,7 +135,18 @@ export interface SmoothSplineResult {
   /** The number of iterations of the search (0 without a search). */
   iter: number;
   /** The B-spline fit: the knots (on [0, 1]), the coefficients, and the range of x they are scaled from. */
-  fit: { knot: number[]; nk: number; coef: number[]; min: number; range: number };
+  fit: {
+    /** The knots, scaled to [0, 1]. */
+    knot: number[];
+    /** The number of B-spline coefficients. */
+    nk: number;
+    /** The B-spline coefficients. */
+    coef: number[];
+    /** The smallest unique x, the origin of the scaling. */
+    min: number;
+    /** The range of the unique x, the scale of the scaling. */
+    range: number;
+  };
   /** The fitted values at the observations, in their order. */
   fitted: number[];
   /** The residuals y - fitted. */

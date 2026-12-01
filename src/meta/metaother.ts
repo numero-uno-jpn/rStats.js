@@ -208,7 +208,14 @@ export function metaprop(event: readonly number[], n: readonly number[], options
  *
  * @category Meta-analysis
  */
-export type MetapropGlmmResult = Omit<MetaResult, "Q" | "df.Q" | "pval.Q"> & { Q: [number, number]; "df.Q": [number, number]; "pval.Q": [number, number] };
+export type MetapropGlmmResult = Omit<MetaResult, "Q" | "df.Q" | "pval.Q"> & {
+  /** The heterogeneity statistic as [Wald, LRT]. */
+  Q: [number, number];
+  /** The degrees of freedom of Q as [Wald, LRT] (both k - 1). */
+  "df.Q": [number, number];
+  /** The p-values of Q as [Wald, LRT] (upper tail of the chi-squared distribution). */
+  "pval.Q": [number, number];
+};
 
 /**
  * Meta-analysis of single proportions by a random intercept logistic model (meta's `metaprop()` default, method

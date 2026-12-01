@@ -45,7 +45,12 @@ export interface KsmoothOptions {
  * @throws RangeError when x and y differ in length (R reads beyond y), or for a decreasing `rangeX`.
  * @category Smoothing
  */
-export function ksmooth(x: readonly number[], y: readonly number[], options: KsmoothOptions = {}): { x: number[]; y: number[] } {
+export function ksmooth(x: readonly number[], y: readonly number[], options: KsmoothOptions = {}): {
+  /** The evaluation points: `xPoints`, or `nPoints` evenly spaced points. */
+  x: number[];
+  /** The smoothed values at them (NaN where no observation has weight). */
+  y: number[];
+} {
   checkOptions(options, KSMOOTH_KEYS, "ksmooth"); // generated: option-keys.mjs
   if (x.length !== y.length) throw new RangeError("'x' and 'y' lengths differ");
   const kernel = options.kernel ?? "box";

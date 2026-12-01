@@ -30,7 +30,16 @@ const WHITE_TEST_KEYS = ["lag", "qstar", "q", "range", "type", "scale", "seed"] 
  *
  * @category Time series
  */
-export interface TseriesTest { statistic: number; parameter: number | number[]; pValue: number; method: string }
+export interface TseriesTest {
+  /** The test statistic. */
+  statistic: number;
+  /** The parameter of the test: a lag order, or the degrees of freedom (two for an F test; empty for the runs test). */
+  parameter: number | number[];
+  /** The p-value. */
+  pValue: number;
+  /** The name of the test. */
+  method: string;
+}
 
 const approx = (xs: readonly number[], ys: readonly number[], x: number): number => {
   if (x <= xs[0]!) return ys[0]!;

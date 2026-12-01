@@ -77,11 +77,15 @@ export interface ArimaOptions {
  * @category Time series
  */
 export interface ArimaStateModel {
+  /** The coefficients of the autoregressive part (including the seasonal one, expanded). */
   phi: number[];
+  /** The coefficients of the moving-average part (including the seasonal one, expanded). */
   theta: number[];
+  /** The coefficients of the lags 1.. of the differencing, (1 - B)^d (1 - B^s)^D. */
   delta: number[];
   /** Filtered state and covariance at the end of the series (in units of sigma2). */
   a: number[];
+  /** The covariance of the state (in units of sigma2). */
   P: number[][];
 }
 
@@ -716,7 +720,12 @@ function convergedGradient(f: (u: number[]) => number, u0: readonly number[]): n
  *
  * @category Time series
  */
-export interface PredictArimaResult { pred: number[]; se: number[]; }
+export interface PredictArimaResult {
+  /** The point predictions. */
+  pred: number[];
+  /** Their standard errors. */
+  se: number[];
+}
 
 /**
  * Forecasts from an {@link arima} fit by the Kalman filter (the exact predictor from the finite past). Equivalent to

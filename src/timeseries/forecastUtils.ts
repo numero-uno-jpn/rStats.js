@@ -41,7 +41,24 @@ const meanOf = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0) / 
  *
  * @category Time series
  */
-export interface AccuracyRow { ME: number; RMSE: number; MAE: number; MPE: number; MAPE: number; MASE: number; ACF1: number; TheilU?: number }
+export interface AccuracyRow {
+  /** The mean error. */
+  ME: number;
+  /** The root mean squared error. */
+  RMSE: number;
+  /** The mean absolute error. */
+  MAE: number;
+  /** The mean percentage error. */
+  MPE: number;
+  /** The mean absolute percentage error. */
+  MAPE: number;
+  /** The mean absolute scaled error: MAE over the training data's mean |y_t - y_{t-m}|. */
+  MASE: number;
+  /** The lag-1 autocorrelation of the errors. */
+  ACF1: number;
+  /** Theil's U (only for the test set). */
+  TheilU?: number;
+}
 
 /**
  * Accuracy measures (forecast's `accuracy()`): ME, RMSE, MAE, MPE, MAPE, MASE (scaled by the training data's mean
@@ -50,7 +67,12 @@ export interface AccuracyRow { ME: number; RMSE: number; MAE: number; MPE: numbe
  *
  * @category Time series
  */
-export function accuracy(training: { y: readonly number[]; fitted: readonly number[] }, options: { frequency?: number; test?: { y: readonly number[]; forecast: readonly number[] } } = {}): { training: AccuracyRow; test?: AccuracyRow } {
+export function accuracy(training: { y: readonly number[]; fitted: readonly number[] }, options: { frequency?: number; test?: { y: readonly number[]; forecast: readonly number[] } } = {}): {
+  /** The measures on the training data. */
+  training: AccuracyRow;
+  /** The measures on the test set (when `test` is given). */
+  test?: AccuracyRow;
+} {
   checkOptions(training, ACCURACY_KEYS_0, "accuracy"); // generated: option-keys.mjs
   checkOptions(options, ACCURACY_KEYS_1, "accuracy"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "test"), ACCURACY_TEST_KEYS, "accuracy", "test"); // generated: option-keys.mjs
@@ -107,7 +129,12 @@ export function ma(x: readonly number[], order: number, options: { centre?: bool
  *
  * @category Time series
  */
-export function fourier(options: { frequency: number; K: number; n: number; h?: number }): { names: string[]; columns: number[][] } {
+export function fourier(options: { frequency: number; K: number; n: number; h?: number }): {
+  /** The column names, "S1-12", "C1-12", ... */
+  names: string[];
+  /** The columns, one array of values per name. */
+  columns: number[][];
+} {
   checkOptions(options, FOURIER_KEYS, "fourier"); // generated: option-keys.mjs
   const m = options.frequency; const t0 = options.h !== undefined ? options.n : 0; const len = options.h ?? options.n;
   const names: string[] = [], columns: number[][] = [];
@@ -254,7 +281,14 @@ export function bizdays(options: { startYear: number; startPeriod?: number; n: n
  *
  * @category Time series
  */
-export function dmTest(e1: readonly number[], e2: readonly number[], options: { alternative?: "two.sided" | "less" | "greater"; h?: number; power?: number } = {}): { statistic: number; parameter: number; pValue: number } {
+export function dmTest(e1: readonly number[], e2: readonly number[], options: { alternative?: "two.sided" | "less" | "greater"; h?: number; power?: number } = {}): {
+  /** The test statistic. */
+  statistic: number;
+  /** The degrees of freedom of the t distribution (n - 1). */
+  parameter: number;
+  /** The p-value. */
+  pValue: number;
+} {
   checkOptions(options, DM_TEST_KEYS, "dmTest"); // generated: option-keys.mjs
   const h = options.h ?? 1; const power = options.power ?? 2; const alt = options.alternative ?? "two.sided";
   if (e1.length !== e2.length) throw new RangeError("dmTest: e1 and e2 must have the same length");
@@ -278,7 +312,18 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: { 
  *
  * @category Time series
  */
-export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): { CV: number; AIC: number; AICc: number; BIC: number; AdjR2: number } {
+export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): {
+  /** The cross-validation statistic: the mean of the squared leave-one-out errors. */
+  CV: number;
+  /** Akaike's information criterion. */
+  AIC: number;
+  /** The corrected Akaike criterion. */
+  AICc: number;
+  /** The Bayesian information criterion. */
+  BIC: number;
+  /** The adjusted R^2. */
+  AdjR2: number;
+} {
   // y less a large common value (the residuals do not depend on it) and divided by a power of two (exact): the sums of
   // squares stay in range at 1e+-300 and keep their digits at y + 1e15 (log 110); CV and AIC mapped back
   const yc = centred(y0); const sy = powerOfTwoScale(yc); const y = yc.map((v) => v / sy);
@@ -315,7 +360,16 @@ function invertSmall(A: number[][]): number[][] {
  *
  * @category Time series
  */
-export function checkresiduals(residuals: readonly number[], options: { frequency?: number; df?: number } = {}): { statistic: number; parameter: number; pValue: number; lag: number } {
+export function checkresiduals(residuals: readonly number[], options: { frequency?: number; df?: number } = {}): {
+  /** The Ljung-Box statistic. */
+  statistic: number;
+  /** The degrees of freedom (lag - df). */
+  parameter: number;
+  /** The p-value. */
+  pValue: number;
+  /** The lag used. */
+  lag: number;
+} {
   checkOptions(options, CHECKRESIDUALS_KEYS, "checkresiduals"); // generated: option-keys.mjs
   const res = residuals.filter(Number.isFinite); const n = res.length; const m = options.frequency ?? 1; const df = options.df ?? 0;
   let lag = m > 1 ? Math.min(2 * m, n / 5) : Math.min(10, n / 5);
@@ -519,7 +573,12 @@ function outlierPass(x: readonly number[], m: number): number[] {
  *
  * @category Time series
  */
-export function tsoutliers(x: readonly number[], options: { frequency?: number; iterate?: number } = {}): { index: number[]; replacements: number[] } {
+export function tsoutliers(x: readonly number[], options: { frequency?: number; iterate?: number } = {}): {
+  /** The 0-based positions of the outliers, increasing. */
+  index: number[];
+  /** The values that replace them, in the same order. */
+  replacements: number[];
+} {
   checkOptions(options, TSOUTLIERS_KEYS, "tsoutliers"); // generated: option-keys.mjs
   const m = options.frequency ?? 1; const it = options.iterate ?? 2;
   let flags = new Set<number>(); let cur = tsInput(x, "tsoutliers", { missing: "allow" });

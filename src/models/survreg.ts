@@ -39,25 +39,58 @@ export type SurvregType = "right" | "left" | "interval" | "interval2";
 /** Iteration controls for {@link survreg}.
  * @category Survival analysis
  */
-export interface SurvregControl { maxiter?: number; relTolerance?: number; tolerChol?: number; }
+export interface SurvregControl {
+  /** Maximum number of iterations. Default `30`. */
+  maxiter?: number;
+  /** Relative tolerance for convergence. Default `1e-9`. */
+  relTolerance?: number;
+  /** Tolerance for the Cholesky decomposition of the information matrix. Default `1e-10`. */
+  tolerChol?: number;
+}
 /** Options for {@link survreg}.
  * @category Survival analysis
  */
 export interface SurvregOptions {
-  type?: SurvregType; time2?: readonly number[]; dist?: SurvregDistribution; weights?: readonly number[];
-  offset?: readonly number[]; strata?: readonly (string | number | boolean)[];
-  scale?: number; init?: readonly number[];
+  /** The coding of the response. Default `"right"`. */
+  type?: SurvregType;
+  /** The end of each interval, for `"interval"` and `"interval2"` data. */
+  time2?: readonly number[];
+  /** The distribution of the response. Default `"weibull"`. */
+  dist?: SurvregDistribution;
+  /** Case weights, one per observation (positive). Default all 1. */
+  weights?: readonly number[];
+  /** An offset added to the linear predictor, one per observation. Default all 0. */
+  offset?: readonly number[];
+  /** Strata, one per observation; each stratum gets its own scale. */
+  strata?: readonly (string | number | boolean)[];
+  /** A fixed scale (positive). Default: estimated. It is not valid with several strata. */
+  scale?: number;
+  /** Starting values: one per coefficient, or one per coefficient and log scale. */
+  init?: readonly number[];
   /** Degrees of freedom of the t distribution (default 4, at least 3); `parms` is the same, as R names it (give one). */
   df?: number;
   /** R's name for `df`: the degrees of freedom of the t distribution (give one of the two). */
   parms?: number;
+  /** Iteration controls. */
   control?: SurvregControl;
-  intercept?: boolean; confLevel?: number;
+  /** Whether to fit an intercept. Default `true`. */
+  intercept?: boolean;
+  /** A confidence level. Not used by the fit, whose table has no intervals. */
+  confLevel?: number;
 }
 /** Coefficient and log-scale summary table.
  * @category Survival analysis
  */
-export interface SurvregTable { value: number[]; se: number[]; z: number[]; p: number[]; }
+export interface SurvregTable {
+  /** The coefficients, followed by the log scale (or one entry per stratum). */
+  value: number[];
+  /** Their standard errors. */
+  se: number[];
+  /** The Wald statistics, value / se. */
+  z: number[];
+  /** The two-sided normal p-values of `z`. */
+  p: number[];
+}
 /** Result of {@link survreg}, including the fitted model data needed by diagnostics.
  * @category Survival analysis
  */
@@ -147,20 +180,41 @@ export interface SurvregResult {
  * @category Survival analysis
  */
 export interface SurvregPredictOptions {
+  /** `"lp"` (default, also `"linear"` and `"link"`): the linear predictor; `"response"`: the predicted time; `"quantile"`: quantiles of the time; `"uquantile"`: quantiles on the model's scale. */
   type?: "lp" | "linear" | "link" | "response" | "quantile" | "uquantile";
-  p?: number | readonly number[]; newX?: readonly (readonly number[])[]; newStrata?: readonly (string | number | boolean)[];
-  newOffset?: readonly number[]; seFit?: boolean;
+  /** The probabilities of the quantile types. Default `[0.1, 0.9]`. */
+  p?: number | readonly number[];
+  /** New covariates, one row per case, without the intercept column. Default: the fit's own rows. */
+  newX?: readonly (readonly number[])[];
+  /** The stratum of each new case; needed for a fit with several strata when `newX` is given. */
+  newStrata?: readonly (string | number | boolean)[];
+  /** The offset of each new case (used when the fit had an offset). */
+  newOffset?: readonly number[];
+  /** Also return the standard errors of the predictions. Default `false`. */
+  seFit?: boolean;
   /** For a fit from a formula: new data with the formula's variables (instead of newX and newStrata). */
   newdata?: DataFrame;
 }
 /** Predictions and their standard errors.
  * @category Survival analysis
  */
-export interface SurvregPredictionResult { fit: number[] | number[][]; seFit?: number[] | number[][]; warnings: string[]; }
+export interface SurvregPredictionResult {
+  /** The predictions; a matrix (one row per case, one column per probability) for several quantiles. */
+  fit: number[] | number[][];
+  /** The standard errors of `fit`, laid out the same way. */
+  seFit?: number[] | number[][];
+  /** Warnings raised by the prediction. */
+  warnings: string[];
+}
 /** Residual options for {@link survregResiduals}.
  * @category Survival analysis
  */
-export interface SurvregResidualsOptions { type?: "response" | "deviance" | "working" | "dfbeta" | "dfbetas" | "ldcase" | "ldresp" | "ldshape" | "matrix"; weighted?: boolean; }
+export interface SurvregResidualsOptions {
+  /** The kind of residual. Default `"response"`. */
+  type?: "response" | "deviance" | "working" | "dfbeta" | "dfbetas" | "ldcase" | "ldresp" | "ldshape" | "matrix";
+  /** Multiply the residuals by the case weights. Default `false`. */
+  weighted?: boolean;
+}
 
 const survregNumericState = new WeakMap<SurvregResult,{V:number[][];xExponent:number[]}>();
 /** The covariance in the fit's scaled coordinates (coefficient j times 2^xExponent[j]), for statistics of covariates far from 1 in size */

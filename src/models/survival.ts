@@ -130,31 +130,52 @@ export interface SurvfitResult {
   stdErr: number[];
   /** Alias of `stdErr`. */
   stdError: number[];
-  /** Lower and upper pointwise confidence limits. */
+  /** Lower pointwise confidence limit of `surv`. */
   lower: number[];
+  /** Upper pointwise confidence limit of `surv`. */
   upper: number[];
-  /** Cumulative hazard and its standard error. */
+  /** Cumulative hazard. */
   cumhaz: number[];
+  /** Standard error of the cumulative hazard. */
   stdChaz: number[];
   /** Whether the standard error is on the log-survival scale. */
   logse: boolean;
   /** Number of retained records per stratum. */
   n: number[];
   /** Unweighted risk/event/censor counts, present when case weights were supplied. */
-  counts?: { nRisk: number[]; nEvent: number[]; nCensor: number[] };
-  /** Summary-table record count, maximum risk set, starting risk set and weighted event total. */
+  counts?: {
+    /** Unweighted number at risk just before each time. */
+    nRisk: number[];
+    /** Unweighted number of events at each time. */
+    nEvent: number[];
+    /** Unweighted number censored at each time. */
+    nCensor: number[];
+  };
+  /** Per stratum: the number of records (summary table). */
   records: number[];
+  /** Per stratum: the largest number at risk (summary table). */
   nMax: number[];
+  /** Per stratum: the number at risk at the first time (summary table). */
   nStart: number[];
+  /** Per stratum: the weighted total number of events (summary table). */
   events: number[];
-  /** Restricted mean survival time and its standard error per stratum (NaN when rmean is "none"). */
+  /** Restricted mean survival time per stratum (NaN when rmean is "none"). */
   rmean: number[];
+  /** Standard error of `rmean` per stratum (NaN when rmean is "none"). */
   seRmean: number[];
   /** Per stratum: median, lower median limit, upper median limit. */
   median: number[][];
+  /** The stratum names, labelling the rows of `median`. */
   medianRows: string[];
   /** R-style summary table, with column and row names. */
-  table: { colNames: string[]; rowNames: string[]; table: number[][] };
+  table: {
+    /** The column names of the table. */
+    colNames: string[];
+    /** The row names, one per stratum. */
+    rowNames: string[];
+    /** The values, one row per stratum, columns as in `colNames`. */
+    table: number[][];
+  };
   /** Warnings produced by the fit. */
   warnings: string[];
 }

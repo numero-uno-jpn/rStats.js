@@ -82,7 +82,7 @@ function pgrubbs10(q: number, n: number): number {
  * @category Distributions
  */
 export function pgrubbs<T extends Vectorizable>(q: T, n: number, type: number = 10): VectorResult<T> {
-  if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported in rStats.js 1.9.0 (type 10 only)`);
+  if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported (type 10 only)`);
   return vectorize(q, (v) => pgrubbs10(v, n));
 }
 
@@ -124,7 +124,7 @@ function qgrubbs10(p: number, n: number): number {
  * @category Distributions
  */
 export function qgrubbs<T extends Vectorizable>(p: T, n: number, type: number = 10): VectorResult<T> {
-  if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported in rStats.js 1.9.0 (type 10 only)`);
+  if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported (type 10 only)`);
   return vectorize(p, (v) => qgrubbs10(v, n));
 }
 
@@ -142,7 +142,7 @@ export function qgrubbs<T extends Vectorizable>(p: T, n: number, type: number = 
 export function grubbsTest(x: Sample, options: GrubbsTestOptions = {}): GrubbsTestResult {
   checkOptions(options, GRUBBS_TEST_KEYS, "grubbsTest"); // generated: option-keys.mjs
   const type = options.type ?? 10;
-  if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported in rStats.js 1.9.0 (type 10 only)`);
+  if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported (type 10 only)`);
   const values = Array.from(x).filter((v) => !Number.isNaN(v));
   if (values.some((v) => !Number.isFinite(v))) throw new RangeError("x must contain finite values");
   const n = values.length;

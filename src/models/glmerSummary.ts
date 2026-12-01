@@ -53,7 +53,12 @@ export interface GlmerSummary {
   /** The variance components (R's `VarCorr()`, not scaled by sigma; no residual row). */
   varCorr: LmerVarCorr[];
   /** The number of levels of each grouping factor (R's `ngrps()`), in the order of the fit's `ranef`. */
-  nGroups: { group: string; levels: number }[];
+  nGroups: {
+    /** The name of the grouping factor. */
+    group: string;
+    /** The number of levels of the grouping factor. */
+    levels: number;
+  }[];
   /** Number of observations (R's `Number of obs`). */
   nObs: number;
   /** The log-likelihood (the fit's). */

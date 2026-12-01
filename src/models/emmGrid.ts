@@ -147,11 +147,14 @@ function buildModel(fn: string, fit: object): EmmModel {
  * @category Estimated marginal means
  */
 export interface EmmprepObject {
+  /** Marks the object as prepared for `emmeans` (always `true`). */
   emmprep: true;
   /** The fit (rma, rmaMv or rmaGlmm, its moderators a formula) */
   fit: object;
   /** The coefficients, their covariance and names, in the order of the formula's model matrix */
-  beta: number[]; vb: number[][];
+  beta: number[];
+  /** The covariance matrix of `beta`. */
+  vb: number[][];
   /** The degrees of freedom (Infinity for z tests) */
   df: number;
   /** sqrt(tau2) (NaN when not known) */

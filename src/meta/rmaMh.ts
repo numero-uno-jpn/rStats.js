@@ -41,9 +41,18 @@ export type RmaMhMeasure = "OR" | "RR" | "RD" | "IRR" | "IRD";
  * @category Meta-analysis
  */
 export interface RmaTableOptions {
-  /** The 2x2 tables: events and non-events of group 1 (ai, bi) and group 2 (ci, di); or ai, ci with n1i, n2i. */
-  ai?: readonly number[]; bi?: readonly number[]; ci?: readonly number[]; di?: readonly number[];
-  n1i?: readonly number[]; n2i?: readonly number[];
+  /** The 2x2 tables: events of group 1 (with bi, ci, di; or with ci, n1i, n2i). */
+  ai?: readonly number[];
+  /** Non-events of group 1 (or give n1i instead). */
+  bi?: readonly number[];
+  /** Events of group 2. */
+  ci?: readonly number[];
+  /** Non-events of group 2 (or give n2i instead). */
+  di?: readonly number[];
+  /** The sizes of group 1 (an alternative to bi). */
+  n1i?: readonly number[];
+  /** The sizes of group 2 (an alternative to di). */
+  n2i?: readonly number[];
   /** The amount added to the cells: one value (the study estimates only) or two (the estimates, then the method). Default 1/2. */
   add?: number | readonly number[];
   /** When `add` is added, one value or two as `add`. Default "only0". */
@@ -59,9 +68,16 @@ export interface RmaTableOptions {
  * @category Meta-analysis
  */
 export interface RmaMhOptions extends RmaTableOptions {
+  /** The effect-size measure (default "OR"). */
   measure?: RmaMhMeasure;
-  /** Events and person-times of the two groups (IRR, IRD). */
-  x1i?: readonly number[]; t1i?: readonly number[]; x2i?: readonly number[]; t2i?: readonly number[];
+  /** The events of group 1 (IRR, IRD). */
+  x1i?: readonly number[];
+  /** The person-times of group 1 (IRR, IRD). */
+  t1i?: readonly number[];
+  /** The events of group 2 (IRR, IRD). */
+  x2i?: readonly number[];
+  /** The person-times of group 2 (IRR, IRD). */
+  t2i?: readonly number[];
   /** The continuity correction of the Cochran-Mantel-Haenszel test (OR) and of the Mantel-Haenszel test (IRR). Default true. */
   correct?: boolean;
 }
@@ -73,30 +89,92 @@ export type RmaPetoOptions = RmaTableOptions;
 /** Fit statistics of an equal-effects model (the ML column of metafor's fit.stats).
  * @category Meta-analysis
  */
-export interface RmaFitStats { ll: number; dev: number; AIC: number; BIC: number; AICc: number; }
+export interface RmaFitStats {
+  /** The log-likelihood. */
+  ll: number;
+  /** The deviance (the heterogeneity statistic Q). */
+  dev: number;
+  /** Akaike's information criterion. */
+  AIC: number;
+  /** The Bayesian information criterion. */
+  BIC: number;
+  /** The small-sample corrected AIC. */
+  AICc: number;
+}
 
 /** Result of {@link rmaMh} and {@link rmaPeto}.
  * @category Meta-analysis
  */
 export interface RmaMhResult {
+  /** The method that produced the fit. */
   model: "rma.mh" | "rma.peto";
+  /** The effect-size measure. */
   measure: RmaMhMeasure | "PETO";
-  /** The pooled estimate (log scale for OR, RR, IRR and PETO), its standard error, z, p and interval. */
-  beta: number; se: number; zval: number; pval: number; "ci.lb": number; "ci.ub": number;
+  /** The pooled estimate (log scale for OR, RR, IRR and PETO). */
+  beta: number;
+  /** The standard error of the pooled estimate. */
+  se: number;
+  /** The z statistic of the pooled estimate. */
+  zval: number;
+  /** The two-sided p-value of the pooled estimate. */
+  pval: number;
+  /** The lower bound of the confidence interval of the pooled estimate. */
+  "ci.lb": number;
+  /** The upper bound of the confidence interval of the pooled estimate. */
+  "ci.ub": number;
   /** The test of heterogeneity: Cochran's Q about the pooled estimate (Peto: about the sums of O - E). */
-  QE: number; QEp: number; I2: number; H2: number;
+  QE: number;
+  /** The p-value of the heterogeneity test. */
+  QEp: number;
+  /** The I^2 statistic in percent. */
+  I2: number;
+  /** The H^2 statistic (QE divided by its degrees of freedom). */
+  H2: number;
   /** Cochran-Mantel-Haenszel (OR, with the continuity correction when `correct`) or Mantel-Haenszel (IRR) test. */
-  MH: number; MHp: number;
-  /** Tarone's test of heterogeneity and the Breslow-Day statistic (OR). */
-  TA: number; TAp: number; BD: number; BDp: number;
+  MH: number;
+  /** The p-value of the MH test. */
+  MHp: number;
+  /** Tarone's test of heterogeneity (OR). */
+  TA: number;
+  /** The p-value of Tarone's test. */
+  TAp: number;
+  /** The Breslow-Day statistic (OR). */
+  BD: number;
+  /** The p-value of the Breslow-Day test. */
+  BDp: number;
   /** Cochran's statistic (OR: the CMH statistic with the variances' N^3 denominator). */
-  CO: number; COp: number;
-  /** Number of tables used by the method, and of finite study estimates. */
-  k: number; "k.yi": number; "k.all": number;
-  /** The finite study estimates and variances (of the tables kept), and all of them (NaN where not finite). */
-  yi: number[]; vi: number[]; "yi.f": number[]; "vi.f": number[]; slab: string[];
+  CO: number;
+  /** The p-value of Cochran's statistic. */
+  COp: number;
+  /** Number of tables used by the method. */
+  k: number;
+  /** The number of finite study estimates. */
+  "k.yi": number;
+  /** The number of tables given. */
+  "k.all": number;
+  /** The finite study estimates (of the tables kept). */
+  yi: number[];
+  /** The variances of the finite study estimates. */
+  vi: number[];
+  /** The study estimates of all the tables (NaN where not finite). */
+  "yi.f": number[];
+  /** The variances of the study estimates of all the tables (NaN where not finite). */
+  "vi.f": number[];
+  /** The study labels. */
+  slab: string[];
+  /** The fit statistics of the equal-effects model. */
   "fit.stats": RmaFitStats;
-  level: number; add: number[]; to: RmaCorrectionTo[]; drop00: boolean[]; correct: boolean;
+  /** The confidence level in percent. */
+  level: number;
+  /** The amounts added to the cells (for the study estimates, then the method). */
+  add: number[];
+  /** When `add` was added (for the study estimates, then the method). */
+  to: RmaCorrectionTo[];
+  /** Whether tables with no events (or only events) in both groups were dropped (for the study estimates, then the method). */
+  drop00: boolean[];
+  /** Whether the continuity correction of the MH test was used. */
+  correct: boolean;
+  /** The warnings of the call. */
   warnings: string[];
 }
 
