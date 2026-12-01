@@ -20,12 +20,12 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (47)
+- [R の誤り](#r-bug) (52)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (253)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (135)
-- [意図的な違い](#design-choice) (416)
+- [意図的な違い](#design-choice) (423)
 - [R に合わせた挙動](#matched) (44)
-- [対応していないもの](#unsupported) (22)
+- [対応していないもの](#unsupported) (23)
 - [補足](#note) (4)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -173,6 +173,18 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0913 | 1.31.0 | 始点で有限でない nlm と nlminb | R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf でconvergence 0)。rStats.js は誤りにします。 | R: R 本体; R の誤り: 疑い |
 | D0915 | 1.31.0 | ちょうど 2 次の目的関数の nlminb | R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束(convergence 0) とします。 | R の誤り: 疑い |
 | D0917 | 1.31.0 | constrOptim | 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。長さの違う ci は誤り (R は繰り返して使う)。勾配のない BFGS と CG は明確なメッセージの誤り (R: could not find function "grad")。 | R の誤り: 疑い |
+
+<a id="r-bug-general"></a>
+
+### 全般 (ライブラリ全体)
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0923 | 1.32.0 | nextn | R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を返します (nextn(91, c(2, 6)) は 128。96 = 6 x 2^4 のほうが小さい)。rStats.js は負や整数でない n と 2 未満の因数を誤りにし、最小の積を返します。 | R の誤り: 疑い |
+| D0924 | 1.32.0 | convolve の "filter" | R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 とy が x より長いときに空のベクトルを返します。rStats.js は m <= n なら常に中央の n - m + 1 個を返し、m > n は誤りです。和は直接計算します (正確な 0 は 0 のまま。R の値は fft を通るので約 1e-15 の誤差)。複素数の入力は含めません。 | R: R 本体; R の誤り: 疑い |
+| D0929 | 1.32.0 | 欠測のある structTS | R の `loglik` は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます(欠測 3 個の Nile: -642.118、ガウスの値は -625.528)。rStats.js はガウスの対数尤度を返します (当てはめた分散は同じ: 目的関数は R のもの)。欠測がなければ両者は等しくなります。 | R: R 本体; R の誤り: 疑い |
+| D0931 | 1.32.0 | Kalman の関数と makeArima | R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMAは非定常な AR 部分に負や無限の Pn を与え、知らない SSinit を無視する)。rStats.js: nit は -1 か 0、T・Z・V・a・P・Pn の形を確かめ、makeArima は非定常な AR 部分と知らない ssInit を誤りにします (2 つの SSinit はここでは同じ Pn)。 | R の誤り: 疑い |
+| D0933 | 1.32.0 | armaAcf と acf2Ar | R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUEで lag.max = 0 だと R が異常終了します。acf2AR は正定値でない列も受け付けます (意味のない係数)。rStats.js: 非定常な AR 部分は誤り、lagMax 0 で [1] と空の pacf、偏自己相関の絶対値が 1 に達したら誤り。armaToMa は R と同じく確かめません。 | R の誤り: 疑い |
 
 <a id="r-fails"></a>
 
@@ -1408,6 +1420,13 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0399 |  | NA は NaN で表します | R は `NA` と `NaN` を区別します (たとえば `table` と `unique` は別々に数える)が、rStats.js には `NaN` が 1 つしかありません。 |  |
 | D0402 |  | 計算量の上限 | 1 本の配列に 2^24 個を超える値を確保する呼び出しや、10 秒ほどを超えて走る呼び出しは、確保や計算の前にRangeError を投げます (正確な検定では `exact: false` を案内します)。R はその多くを、時間がかかっても計算するか、メモリが足りなくなります。上限の一覧は [performance.md](performance.md#上限) にあり、R の動作を含めた説明は下の[仮説検定](#仮説検定-1) と [乱数](#乱数) にあります。 | R: R 本体 |
+| D0922 | 1.32.0 | fft | 混合基数と Bluestein のチャープ変換で任意の長さを扱い、角度は正確に約分します。相対誤差は約 1e-15 にとどまり、R の誤差は大きな素因数をもつ長さで約 3e-13 まで増えます (時間はその因数の 2 乗で増える)。両者は相対 1e-12 で一致します。R のインパルスの変換はちょうど 1、ここでは 1e-15 以内です。2 次元以上の配列 (R の行列の fft) は含めず、`mvfft` が列ごとに変換します。 | R: R 本体 |
+| D0925 | 1.32.0 | 欠測のある kernapply | R は fft で畳み込むので、1 つの欠測ですべての値が NA になります。rStats.js は直接に和をとり、窓に欠測を含む値だけが NaN です。 |  |
+| D0926 | 1.32.0 | bandwidthKernel | は平方根の中の和が負のとき (一部の Dirichlet の核) R と同じく NaN ですが、R の警告 "NaNs produced" は出しません。 | R: R 本体 |
+| D0927 | 1.32.0 | specPgram | 変換の前に各系列を 2 の冪で尺度合わせするので、途中の値はあふれません (R は 1e160 あたりのデータから Inf。そこではスペクトル自体も倍精度の範囲を超えるので、得は小さい)。値が 1 つの系列は明確な誤りです (R: "subscript out of bounds")。欠測の扱いはオプション `naAction` です(R の na.action の関数)。自由度には R と同じくゼロ詰めの因子 N0 / N が入ります。 | R: R 本体 |
+| D0928 | 1.32.0 | cpgram と tsdiag | は R の図が描く数値を返します (累積ピリオドグラムとその帯。標準化残差、帯つきの自己相関、fitdf 0 の Ljung-Boxの p 値)。描画はしません。cpgram は 4 個以上の値が要ります (それ未満で R は "subscript out of bounds" で失敗)。 | R: R 本体 |
+| D0930 | 1.32.0 | structTS | R の目的関数・始点・最適化 (L-BFGS-B) をそのまま使い、分散は相対約 1e-6 で一致します (R は相対 1e7 eps で止まる)。ただし収束の符号は違うことがあります (log10(UKgas) の "trend": ここでは 52、R は 0、分散は同じ)。R と違い、`init` と `fixed` は分散ごとに 1 つの値が要り、始点は正、一定の系列は明確な誤りです (R: "L-BFGS-B needs finite values of 'fn'")。複数の系列 (mts) は含めません。 | R: R 本体 |
+| D0932 | 1.32.0 | arimaSim | R の乱数の流れをそのまま使います (助走の分を先に、次にイノベーション。`setSeed` の後の値は R の `set.seed` の後と同じ)。R と違い、n より短い `innov` (R は NA で埋める)、知らないモデルの項目 (R は `list(phi = 0.5)` で白色雑音を模擬)、整数でない n (R は切り捨て) は誤りです。 | R: R 本体 |
 
 <a id="matched"></a>
 
@@ -1689,6 +1708,7 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0911 | 1.30.0 |  | 含めていないもの: smooth.spline の keep.stuff・auxM、同じ x のある cv = TRUE の厳密な一致 (平らな基準で Brent の経路が R と分かれる)、図としての scatter.smooth (その曲線は loessSmooth)、図の関数、疎な出力。 |  |
 | D0921 | 1.31.0 |  | 含めていないもの: nlm の print.level と、段での解析的なヘッセ行列の利用 (勾配だけ受け付ける)。nlminb の step.min・step.max・sing.tol・xf.tol・scale.init・diff.g (受け付けるが効かない)。mle のベクトルの母数・update・plot。複素数の係数の polyroot。 |  |
+| D0934 | 1.32.0 |  | 含めていないもの: 2 次元以上の配列の fft、convolve の複素数の入力、複数の系列の spec.ar と StructTS、arima の当てはめの tsSmooth (R にも方法がない)、KalmanLike の nit >= 1、図そのもの (spectrum・cpgram・tsdiag)。 |  |
 
 <a id="note"></a>
 
@@ -1758,6 +1778,7 @@ rStats.js にない R の機能。
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | `/tests` の `lmInfluence`・`lmDfbeta`・`lmDfbetas`・`lmDffits`・`lmCovratio`・`lmInfluenceMeasures`・glm の同じもの・`glmRstudent`、`/descriptive` の `xtabs`・`ftable`・`addmargins`・`propTable`・`marginTable`、`/multivariate` の `mahalanobis`・`covWt`・`cov2cor`・`princomp`・`varimax`・`promax`、`/distributions` の `psmirnov`・`qsmirnov`・`rsmirnov`・`pbirthday`・`qbirthday`・`rWishart`。R 4.6.2 と照合した振る舞いは [oracle/core129-behaviour.md](../../oracle/core129-behaviour.md) と[experiments/core129-log.md](../../experiments/core129-log.md) にあります。 |
 | 平滑化 (1.30.0) | 新しい入口 `/smoothing` の `runmed`・`smoothEnds`・`tukeySmooth` (R の `smooth`)・`ksmooth`・`isoreg`・`smoothSpline` と`predictSmoothSpline`・`nknotsSmspl`、`loess` と `predictLoess`・`anovaLoess`・`loessSmooth`、`supsmu` (`wt` と `periodic` つき)。R 4.6.2 と照合した振る舞いは [oracle/smooth130-behaviour.md](../../oracle/smooth130-behaviour.md) と[experiments/smooth130-log.md](../../experiments/smooth130-log.md) にあります。 |
 | 最適化と尤度 (1.31.0) | `/numerics` の `nlm`・`nlminb`・`constrOptim`・`polyroot`、`/regression` の `mle` と `mleSummary`・`mleProfile`・`mleConfint`、`getInitial` と自己開始モデル (`SSlogis` など)。R 4.6.2 と照合した振る舞いは [oracle/optim131-behaviour.md](../../oracle/optim131-behaviour.md) と[experiments/optim131-log.md](../../experiments/optim131-log.md) にあります。 |
+| スペクトル・核・状態空間モデル (1.32.0) | `/timeseries` の `fft`・`mvfft`・`nextn`・`convolve`、核 (`kernel`・`kernapply` など)、`specTaper`・`specPgram`・`spectrum`・`cpgram`・`specAr` (拡張)、`armaAcf`・`armaToMa`・`acf2Ar`・`arimaSim`・`makeArima`、Kalman の関数、`structTS`・`tsSmooth`・`tsdiag`。R 4.6.2 と照合した振る舞いは [oracle/ts132-behaviour.md](../../oracle/ts132-behaviour.md) と[experiments/ts132-log.md](../../experiments/ts132-log.md) にあります。 |
 
 <a id="appendix-b"></a>
 

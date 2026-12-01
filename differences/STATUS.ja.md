@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 921 件 (箇条書き 519、表の行 402)、報告 44 件。
+項目 934 件 (箇条書き 532、表の行 402)、報告 44 件。
 
 ## 分類ごと
 
@@ -10,25 +10,25 @@
 |---|---|---|
 | `r-inaccurate` | 135 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 253 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 47 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 416 | rStats.js の設計上の選択 |
+| `r-bug` | 52 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 423 | rStats.js の設計上の選択 |
 | `matched` | 44 | R に合わせたもの (R の癖も含む) |
-| `unsupported` | 22 | rStats.js にない R の機能 |
+| `unsupported` | 23 | rStats.js にない R の機能 |
 | `note` | 4 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 867 | 該当しない |
-| `suspected` | 9 | 疑い |
+| `n/a` | 875 | 該当しない |
+| `suspected` | 14 | 疑い |
 | `confirmed` | 38 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 921 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 934 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -68,6 +68,7 @@
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 9 |  |  | 2 | 5 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | 最適化と尤度 (1.31.0) | 10 |  | 1 | 3 | 5 |  | 1 |  |
+| スペクトル・核・状態空間モデル (1.32.0) | 13 |  |  | 5 | 7 |  | 1 |  |
 
 ## 分野ごと
 
@@ -100,7 +101,7 @@
 | 線形代数 (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
 | 数値計算 (`numerical-methods`) | 46 |  | 25 | 6 | 7 | 6 | 2 |  |
 | 式 (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
-| 全般 (ライブラリ全体) (`general`) | 5 |  |  |  | 3 |  | 2 |  |
+| 全般 (ライブラリ全体) (`general`) | 18 |  |  | 5 | 10 |  | 3 |  |
 
 ## R のパッケージごと
 
@@ -108,7 +109,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 257 | 20 | 62 | 11 | 149 | 9 | 5 | 1 |
+| `base-r` | 265 | 20 | 62 | 13 | 155 | 9 | 5 | 1 |
 | `lme4` | 28 | 1 | 2 |  | 24 |  | 1 |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
 | `epiR` | 13 | 5 |  | 4 | 4 |  |  |  |
@@ -175,21 +176,21 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 78 | 遠い裾と非常に小さい確率 | 35 | 21 | 5 | 17 |  |  |  |
 | `cancellation` | 58 | 引き算や近い値による桁落ち | 24 | 12 |  | 18 | 3 |  | 1 |
-| `overflow` | 241 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 27 | 159 |  | 54 | 1 |  |  |
-| `scale` | 119 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 7 | 71 | 1 | 40 |  |  |  |
+| `overflow` | 242 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 27 | 159 |  | 55 | 1 |  |  |
+| `scale` | 120 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 7 | 71 | 1 | 41 |  |  |  |
 | `ties` | 43 | 同順位 | 2 | 7 | 5 | 20 | 5 | 3 | 1 |
-| `degenerate` | 103 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 10 | 21 | 3 | 60 | 8 |  | 1 |
-| `missing` | 47 | 欠測値 (データの NA・NaN) |  | 10 | 3 | 29 | 3 | 2 |  |
+| `degenerate` | 106 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 10 | 21 | 5 | 61 | 8 |  | 1 |
+| `missing` | 49 | 欠測値 (データの NA・NaN) |  | 10 | 4 | 30 | 3 | 2 |  |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 119 | 入力の検査: 一方でエラー、他方で通るもの | 1 | 12 | 7 | 90 | 9 |  |  |
-| `convergence` | 119 | 反復と最適化: 止まる所、最大点、初期値 | 22 | 20 | 8 | 57 | 8 | 2 | 2 |
-| `random` | 69 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 3 | 8 | 3 | 49 | 1 | 5 |  |
+| `validation` | 123 | 入力の検査: 一方でエラー、他方で通るもの | 1 | 12 | 9 | 92 | 9 |  |  |
+| `convergence` | 120 | 反復と最適化: 止まる所、最大点、初期値 | 22 | 20 | 8 | 58 | 8 | 2 | 2 |
+| `random` | 70 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 3 | 8 | 3 | 50 | 1 | 5 |  |
 | `exact` | 45 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
 | `large` | 46 | 大きな規模: 速さ、メモリ、大きさの上限 | 5 | 9 | 2 | 29 | 1 |  |  |
-| `interface` | 44 | 入出力: 名前、引数、オプション、結果の形 |  | 1 |  | 38 | 4 | 1 |  |
-| `output` | 106 | メッセージ、警告、表示、ラベル | 1 | 24 | 5 | 70 | 5 | 1 |  |
+| `interface` | 45 | 入出力: 名前、引数、オプション、結果の形 |  | 1 |  | 39 | 4 | 1 |  |
+| `output` | 107 | メッセージ、警告、表示、ラベル | 1 | 24 | 5 | 71 | 5 | 1 |  |
 | `intervals` | 74 | 信頼区間と予測区間 | 3 | 12 | 10 | 39 | 6 | 4 |  |
-| `p-values` | 81 | p 値と検定統計量 | 17 | 11 | 7 | 40 | 6 |  |  |
+| `p-values` | 82 | p 値と検定統計量 | 17 | 11 | 7 | 41 | 6 |  |  |
 | `r-version` | 41 | R やパッケージの版による | 11 | 8 | 7 | 10 | 4 |  | 1 |
 | `platform` | 7 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
@@ -221,6 +222,7 @@
 | 1.29.0 | 9 |  |  | 2 | 5 |  | 1 | 1 |
 | 1.30.0 | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | 1.31.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |
+| 1.32.0 | 13 |  |  | 5 | 7 |  | 1 |  |
 
 ## R やパッケージの作者への報告
 
@@ -323,6 +325,11 @@
 | D0913 | 疑い | base-r |  | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
 | D0915 | 疑い |  |  | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
 | D0917 | 疑い |  |  | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
+| D0923 | 疑い |  |  | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
+| D0924 | 疑い | base-r |  | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
+| D0929 | 疑い | base-r |  | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
+| D0931 | 疑い |  |  | Kalman の関数と makeArima: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA は非定常な AR 部分に負や無限の Pn … |
+| D0933 | 疑い |  |  | armaAcf と acf2Ar: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE で … |
 
 ## 対応が必要なもの
 
@@ -369,3 +376,8 @@
 - D0913 r-bug (suspected) without a report: - **nlm and nlminb at a non-finite start**: R returns the start as the solution 
 - D0915 r-bug (suspected) without a report: - **nlminb on an exactly quadratic objective**: R reports "false convergence (8)
 - D0917 r-bug (suspected) without a report: - **constrOptim**: convergence 0 when the outer test holds at the last allowed o
+- D0923 r-bug (suspected) without a report: - **nextn**: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), re
+- D0924 r-bug (suspected) without a report: - **convolve "filter"**: R drops values for a y of length 1 (convolve(1:4, 2, ty
+- D0929 r-bug (suspected) without a report: - **structTS with missing values**: R's `loglik` is -0.5 (n / N)(sum log F + sum
+- D0931 r-bug (suspected) without a report: - **Kalman functions and makeArima**: R checks nothing (wrong sizes recycle or c
+- D0933 r-bug (suspected) without a report: - **armaAcf and acf2Ar**: R's ARMAacf does not check stationarity (ARMAacf(1.1) 

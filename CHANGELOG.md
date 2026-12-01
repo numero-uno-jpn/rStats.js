@@ -9,6 +9,19 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added (1.32.0, spectra, kernels and state-space models; on the work branch dev/ts-1.32)
+
+- **Fourier transform** (in `/timeseries`): `fft` of any length (mixed radix and Bluestein, about 1e-15 relative),
+  `mvfft`, `nextn`, `convolve`.
+- **Kernels and spectra**: `kernel` (Daniell, modified Daniell, Dirichlet, Fejer or coefficients), `kernelValue`,
+  `kernelCoefficients`, `dfKernel`, `bandwidthKernel`, `kernapply`; `specTaper`, `specPgram` (several series with
+  coherency and phase), `spectrum`, `cpgram` (the plotted numbers); `specAr` gains `order`, `method`, `frequency` and
+  `ar` fits.
+- **ARMA tools**: `armaAcf` (and the pacf), `armaToMa`, `acf2Ar`, `arimaSim` (R's random stream: the same values as
+  R's after the same seed).
+- **State-space models**: `makeArima`, `kalmanLike`, `kalmanRun`, `kalmanSmooth`, `kalmanForecast`, `structTS`
+  (level, trend, BSM), `tsSmooth`, `tsdiag` (the numbers).
+
 ## 1.31.0 - 2026-12-01
 
 ### Added

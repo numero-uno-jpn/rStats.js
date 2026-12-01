@@ -1,0 +1,651 @@
+{
+  "section": {
+    "en": "Spectra, kernels and state-space models (1.32.0)",
+    "ja": "スペクトル・核・状態空間モデル (1.32.0)"
+  },
+  "entries": [
+    {
+      "id": "D0922",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **fft**: any length by mixed radix and Bluestein's chirp transform with exactly reduced angles: the relative error\n  stays about 1e-15, where R's grows to about 3e-13 for lengths with a large prime factor (and its time grows as the\n  square of that factor). The two agree to 1e-12 relative; R's transform of an impulse is exactly 1, here within 1e-15.\n  Arrays of more than one dimension (R's fft of a matrix) are not offered: `mvfft` transforms columns.",
+        "ja": "- **fft**: 混合基数と Bluestein のチャープ変換で任意の長さを扱い、角度は正確に約分します。相対誤差は約 1e-15 にとどまり、R の誤差は\n  大きな素因数をもつ長さで約 3e-13 まで増えます (時間はその因数の 2 乗で増える)。両者は相対 1e-12 で一致します。R のインパルスの\n  変換はちょうど 1、ここでは 1e-15 以内です。2 次元以上の配列 (R の行列の fft) は含めず、`mvfft` が列ごとに変換します。"
+      },
+      "functions": [
+        "fft",
+        "mvfft"
+      ],
+      "rFunctions": [
+        "fft()",
+        "mvfft()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0923",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **nextn**: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with factors\n  that are not coprime, a product that is not the smallest (nextn(91, c(2, 6)) is 128; 96 = 6 x 2^4 is smaller).\n  rStats.js: errors for negative and non-integer n and for factors below 2, and the smallest product.",
+        "ja": "- **nextn**: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を\n  返します (nextn(91, c(2, 6)) は 128。96 = 6 x 2^4 のほうが小さい)。rStats.js は負や整数でない n と 2 未満の因数を誤りにし、最小の積\n  を返します。"
+      },
+      "functions": [
+        "nextn"
+      ],
+      "rFunctions": [
+        "nextn()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/ts132-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general"
+      ]
+    },
+    {
+      "id": "D0924",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **convolve \"filter\"**: R drops values for a y of length 1 (convolve(1:4, 2, type = \"f\") is (4, 6), not (2, 4, 6, 8)),\n  returns an empty vector for n = m = 1 and for y longer than x. rStats.js returns the middle n - m + 1 values whenever\n  m <= n and is an error for m > n. The sums are direct (exact zeros stay 0; R's values come through fft, with errors\n  about 1e-15); complex input is not offered.",
+        "ja": "- **convolve の \"filter\"**: R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = \"f\") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と\n  y が x より長いときに空のベクトルを返します。rStats.js は m <= n なら常に中央の n - m + 1 個を返し、m > n は誤りです。和は直接\n  計算します (正確な 0 は 0 のまま。R の値は fft を通るので約 1e-15 の誤差)。複素数の入力は含めません。"
+      },
+      "functions": [
+        "convolve"
+      ],
+      "rFunctions": [
+        "convolve()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/ts132-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0925",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **kernapply with missing values**: R convolves through fft, so one missing value makes every value NA; rStats.js sums\n  directly and only the values whose window holds it are NaN.",
+        "ja": "- **欠測のある kernapply**: R は fft で畳み込むので、1 つの欠測ですべての値が NA になります。rStats.js は直接に和をとり、窓に欠測を\n  含む値だけが NaN です。"
+      },
+      "functions": [
+        "kernapply"
+      ],
+      "rFunctions": [
+        "kernapply()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D0926",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **bandwidthKernel** is NaN where the sum under the square root is negative (some Dirichlet kernels), as R, but\n  without R's warning \"NaNs produced\".",
+        "ja": "- **bandwidthKernel** は平方根の中の和が負のとき (一部の Dirichlet の核) R と同じく NaN ですが、R の警告 \"NaNs produced\" は出しません。"
+      },
+      "functions": [
+        "bandwidthKernel"
+      ],
+      "rFunctions": [
+        "bandwidth.kernel()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D0927",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **specPgram**: each series is scaled by a power of two before the transform, so no intermediate value overflows (R gives Inf\n  from about 1e160 data, where the spectrum itself is also beyond the range of doubles: the gain is small); a series of one value is a clear\n  error (R: \"subscript out of bounds\"); the NA policy is an option `naAction` (R's na.action functions). The degrees of\n  freedom include the padding factor N0 / N, as R's.",
+        "ja": "- **specPgram**: 変換の前に各系列を 2 の冪で尺度合わせするので、途中の値はあふれません (R は 1e160 あたりのデータから Inf。そこでは\n  スペクトル自体も倍精度の範囲を超えるので、得は小さい)。値が 1 つの系列は明確な誤りです (R: \"subscript out of bounds\")。欠測の扱いはオプション `naAction` です\n  (R の na.action の関数)。自由度には R と同じくゼロ詰めの因子 N0 / N が入ります。"
+      },
+      "functions": [
+        "specPgram",
+        "spectrum"
+      ],
+      "rFunctions": [
+        "spec.pgram()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:overflow",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0928",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **cpgram and tsdiag** return the numbers R's plots draw (the cumulative periodogram and its band; the standardised\n  residuals, their autocorrelations with the band and the Ljung-Box p-values with fitdf 0); nothing is drawn. cpgram\n  needs 4 values (R fails with \"subscript out of bounds\" below that).",
+        "ja": "- **cpgram と tsdiag** は R の図が描く数値を返します (累積ピリオドグラムとその帯。標準化残差、帯つきの自己相関、fitdf 0 の Ljung-Box\n  の p 値)。描画はしません。cpgram は 4 個以上の値が要ります (それ未満で R は \"subscript out of bounds\" で失敗)。"
+      },
+      "functions": [
+        "cpgram",
+        "tsdiag"
+      ],
+      "rFunctions": [
+        "cpgram()",
+        "tsdiag()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D0929",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **structTS with missing values**: R's `loglik` is -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi), with the\n  first part inflated by n / N (Nile with 3 missing values: -642.118, the Gaussian value -625.528); rStats.js returns the\n  Gaussian log-likelihood (the fitted variances are the same: the objective is R's). Without missing values the two are\n  equal.",
+        "ja": "- **欠測のある structTS**: R の `loglik` は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます\n  (欠測 3 個の Nile: -642.118、ガウスの値は -625.528)。rStats.js はガウスの対数尤度を返します (当てはめた分散は同じ: 目的関数は R の\n  もの)。欠測がなければ両者は等しくなります。"
+      },
+      "functions": [
+        "structTS"
+      ],
+      "rFunctions": [
+        "StructTS()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/ts132-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D0930",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **structTS**: R's objective, start and optimiser (L-BFGS-B): the variances agree to about 1e-6 relative (R stops at a\n  relative tolerance of 1e7 eps), but the convergence code can differ (log10(UKgas), \"trend\": 52 here, 0 in R, the same\n  variances). Unlike R, `init` and `fixed` must have one value per variance, start values must be positive, and a\n  constant series is a clear error (R: \"L-BFGS-B needs finite values of 'fn'\"). Several series (mts) are not offered.",
+        "ja": "- **structTS**: R の目的関数・始点・最適化 (L-BFGS-B) をそのまま使い、分散は相対約 1e-6 で一致します (R は相対 1e7 eps で止まる)。\n  ただし収束の符号は違うことがあります (log10(UKgas) の \"trend\": ここでは 52、R は 0、分散は同じ)。R と違い、`init` と `fixed` は\n  分散ごとに 1 つの値が要り、始点は正、一定の系列は明確な誤りです (R: \"L-BFGS-B needs finite values of 'fn'\")。複数の系列 (mts) は\n  含めません。"
+      },
+      "functions": [
+        "structTS"
+      ],
+      "rFunctions": [
+        "StructTS()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0931",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **Kalman functions and makeArima**: R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented meaning,\n  makeARIMA gives a negative or infinite Pn for a non-stationary AR part and ignores an unknown SSinit). rStats.js:\n  nit must be -1 or 0, the shapes of T, Z, V, a, P and Pn are checked, and makeArima is an error for a non-stationary\n  AR part and an unknown ssInit (both SSinit methods give the same Pn here).",
+        "ja": "- **Kalman の関数と makeArima**: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA\n  は非定常な AR 部分に負や無限の Pn を与え、知らない SSinit を無視する)。rStats.js: nit は -1 か 0、T・Z・V・a・P・Pn の形を確かめ、\n  makeArima は非定常な AR 部分と知らない ssInit を誤りにします (2 つの SSinit はここでは同じ Pn)。"
+      },
+      "functions": [
+        "kalmanLike",
+        "kalmanRun",
+        "kalmanSmooth",
+        "kalmanForecast",
+        "makeArima"
+      ],
+      "rFunctions": [
+        "KalmanLike()",
+        "makeARIMA()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/ts132-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0932",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **arimaSim**: R's random stream exactly (the burn-in draws first, then the innovations; the same values after\n  `setSeed` as R's after `set.seed`). Unlike R, an `innov` shorter than n (R pads with NA), unknown model fields (R\n  simulates white noise for `list(phi = 0.5)`) and a non-integer n (R truncates) are errors.",
+        "ja": "- **arimaSim**: R の乱数の流れをそのまま使います (助走の分を先に、次にイノベーション。`setSeed` の後の値は R の `set.seed` の後と同じ)。\n  R と違い、n より短い `innov` (R は NA で埋める)、知らないモデルの項目 (R は `list(phi = 0.5)` で白色雑音を模擬)、整数でない n (R は\n  切り捨て) は誤りです。"
+      },
+      "functions": [
+        "arimaSim"
+      ],
+      "rFunctions": [
+        "arima.sim()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0933",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- **armaAcf and acf2Ar**: R's ARMAacf does not check stationarity (ARMAacf(1.1) is 1.1^k, above 1), returns two\n  values for lag.max = 0 and crashes R for lag.max = 0 with pacf = TRUE; acf2AR accepts sequences that are not positive\n  definite (garbage coefficients). rStats.js: an error for a non-stationary AR part, [1] and an empty pacf for lagMax 0,\n  and an error when a partial autocorrelation reaches 1 in modulus. armaToMa does not check, as R.",
+        "ja": "- **armaAcf と acf2Ar**: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE\n  で lag.max = 0 だと R が異常終了します。acf2AR は正定値でない列も受け付けます (意味のない係数)。rStats.js: 非定常な AR 部分は誤り、\n  lagMax 0 で [1] と空の pacf、偏自己相関の絶対値が 1 に達したら誤り。armaToMa は R と同じく確かめません。"
+      },
+      "functions": [
+        "armaAcf",
+        "acf2Ar"
+      ],
+      "rFunctions": [
+        "ARMAacf()",
+        "acf2AR()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/ts132-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D0934",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.32.0",
+      "text": {
+        "en": "- Not offered: fft of arrays of more than one dimension; complex input of convolve; spec.ar and StructTS for several\n  series; tsSmooth of an arima fit (R: no method either); KalmanLike's nit >= 1; the plots themselves (spectrum,\n  cpgram, tsdiag).",
+        "ja": "- 含めていないもの: 2 次元以上の配列の fft、convolve の複素数の入力、複数の系列の spec.ar と StructTS、arima の当てはめの tsSmooth\n  (R にも方法がない)、KalmanLike の nit >= 1、図そのもの (spectrum・cpgram・tsdiag)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general"
+      ]
+    }
+  ]
+}

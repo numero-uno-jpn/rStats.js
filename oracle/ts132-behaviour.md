@@ -130,3 +130,11 @@ The owner delegated the decisions to Claude, each reviewed one by one. As recomm
 Scope as recommended: multivariate pgram (coherency, phase) included; dirichlet and fejer kernels included; fft and mvfft
 only (no N-d); SSinit "Rossignol2011" accepted with one algorithm; StructTS on mts and tsSmooth on Arima out. Order of
 work as proposed.
+
+Notes from the implementation (2026-12-01):
+
+- 7: the scaling is implemented, but its gain is small: R's Inf at 1e160 data is where the spectrum itself (about the
+  square of the data) is beyond the range of doubles; only intermediate overflow is removed. 1e200 data cannot work.
+- The degrees of freedom include the padding factor N0 / N (the research note said the padding does not enter df; R's
+  output says it does: experiments/ts132-log.md 3, correction).
+- StructTS: the UKgas "trend" fit ends with L-BFGS-B code 52 here (0 in R) at the same variances, as the prototype did.
