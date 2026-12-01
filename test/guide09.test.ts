@@ -30,8 +30,10 @@ describe("analysis guide 9: optimisation and likelihood", () => {
     expect(a.code).toBe(r.nlm.code);
     close(a.hessian!.flat(), r.nlm.hess, 1e-3);
     const b = nlminb([1, 1], nll, { lower: [1e-8, 1e-8] });
-    close(b.par, r.nlminb.par, 1e-7);
-    close(b.par, [4.717079726541279, 0.13521522557653132], 1e-8);
+    // within about 1e-7 of the exact optimum, as R's (the stopping point moves with the last digits of Math.log and
+    // Math.exp, which differ between Node versions: 6e-10 on Node 24, 6e-8 on Node 22)
+    close(b.par, r.nlminb.par, 3e-7);
+    close(b.par, [4.717079726541279, 0.13521522557653132], 2e-7);
     close([b.objective], [r.nlminb.obj], 1e-12);
     expect(b.convergence).toBe(0);
     close(a.estimate.map(Math.exp), b.par, 3e-5);
