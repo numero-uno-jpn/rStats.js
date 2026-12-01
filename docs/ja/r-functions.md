@@ -127,6 +127,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | 勝敗の表から対象の組ごとの勝ち数を作る |
 | `cv.glmnet()` | `cvGlmnet` | 罰則つき回帰の交差検証 (分割を与える foldid、lambda.min と lambda.1se) |
 | `geepack::geeglm()` | `geeglm` | 一般化推定方程式 (作業相関 independence・exchangeable・ar1・unstructured・userdefined・fixed、サンドイッチ分散) |
+| `getInitial()` | `getInitial` | 自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。 |
 | `glmnet::glmnet()` | `glmnet` | 罰則つき一般化線形モデル (lasso・elastic net・ridge) の λ の経路 (gaussian・binomial・poisson・multinomial) |
 | `loglin()` | `loglin` | 反復比例当てはめによる対数線形モデル (分割表の周辺を指定) |
 | `MASS::loglm()` | `loglm` | 式で指定する対数線形モデル (loglin の前処理、データフレームの度数も受ける) |
@@ -153,6 +154,16 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `MASS::rlm()` | `rlm` | M 推定と MM 推定によるロバストな線形回帰 (反復重み付き最小二乗法) |
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
 | `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
+| `SSasymp()` | `SSasymp` | 漸近回帰のモデルとその勾配。 |
+| `SSasympOff()` | `SSasympOff` | ずれのある漸近回帰のモデルとその勾配。 |
+| `SSasympOrig()` | `SSasympOrig` | 原点を通る漸近回帰のモデルとその勾配。 |
+| `SSbiexp()` | `SSbiexp` | 2 つの指数の和のモデルとその勾配。 |
+| `SSfol()` | `SSfol` | 1 次のコンパートメントモデルとその勾配。 |
+| `SSfpl()` | `SSfpl` | 4 母数のロジスティックのモデルとその勾配。 |
+| `SSgompertz()` | `SSgompertz` | Gompertz のモデルとその勾配。 |
+| `SSlogis()` | `SSlogis` | ロジスティックのモデルとその勾配。 |
+| `SSmicmen()` | `SSmicmen` | Michaelis-Menten のモデルとその勾配。 |
+| `SSweibull()` | `SSweibull` | Weibull の成長のモデルとその勾配。 |
 | `betareg::summary.betareg()` | `betaregSummary` | ベータ回帰の要約 (平均と精度の係数の Wald 検定) |
 | `ordinal::summary.clm()` | `clmSummary` | 累積リンクモデルの要約: 推定値・標準誤差・Wald の z 統計量・p 値 (R の `coef(summary(fit))`) |
 | `summary.geeglm()` | `geeSummary` | 一般化推定方程式の係数・相関・尺度の要約 |

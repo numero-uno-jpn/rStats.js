@@ -788,5 +788,16 @@
   "anovaLoess": "同じデータの入れ子の loess の当てはめを比べる。",
   "loessSmooth": "x の範囲の等間隔の点での loess の曲線 (R の scatter.smooth の曲線)。",
   "constrOptim": "線形の不等式制約 ui theta - ci >= 0 のもとでの最小化 (optim の周りの適応的な対数障壁)。",
-  "polyroot": "多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根。"
+  "polyroot": "多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根。",
+  "SSlogis": "ロジスティックのモデルとその勾配。",
+  "SSfpl": "4 母数のロジスティックのモデルとその勾配。",
+  "SSmicmen": "Michaelis-Menten のモデルとその勾配。",
+  "SSasymp": "漸近回帰のモデルとその勾配。",
+  "SSasympOff": "ずれのある漸近回帰のモデルとその勾配。",
+  "SSasympOrig": "原点を通る漸近回帰のモデルとその勾配。",
+  "SSbiexp": "2 つの指数の和のモデルとその勾配。",
+  "SSfol": "1 次のコンパートメントモデルとその勾配。",
+  "SSgompertz": "Gompertz のモデルとその勾配。",
+  "SSweibull": "Weibull の成長のモデルとその勾配。",
+  "getInitial": "自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。"
 }

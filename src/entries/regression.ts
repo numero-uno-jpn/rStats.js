@@ -245,3 +245,7 @@ export {
   type CountsToBinomialResult,
   type QvcalcResult,
 } from "../models/bradleyterry.js";
+export {
+  SSlogis, SSfpl, SSmicmen, SSasymp, SSasympOff, SSasympOrig, SSbiexp, SSfol, SSgompertz, SSweibull, getInitial,
+  type SelfStartValue,
+} from "../models/selfStart.js";
