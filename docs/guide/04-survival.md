@@ -1,4 +1,6 @@
-# Analysis guide 4: survival, continued
+# Analysis guide 4: survival analysis
+
+English | [日本語](../ja/guide/04-survival.md)
 
 Time-to-event data bring their own questions: what share of patients is still at risk at each time, whether a
 covariate's effect fades with time, and what to do when patients come in clusters (litters, centres, families). R
@@ -151,3 +153,7 @@ or after the follow-up).
 
 See also: [the differences from R](../differences-from-r.md#design-choice-survival-analysis) and
 [oracle/survival126-behaviour.md](../../oracle/survival126-behaviour.md).
+
+---
+
+Previous: [3. Ordinal responses](03-ordinal-responses.md) · [Contents](README.md) · Next: [5. Meta-analysis](05-meta-analysis.md)

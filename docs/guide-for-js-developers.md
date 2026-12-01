@@ -1,5 +1,7 @@
 # rStats.js for JavaScript developers
 
+English | [日本語](ja/guide-for-js-developers.md)
+
 rStats.js follows R: the same function names, the same arguments and the same numbers as R, so that an analysis
 written by a statistician in R can be moved to the browser or Node and give identical results. That makes a few
 things look unusual to a JavaScript developer. This page explains them with one small example: a trial with a

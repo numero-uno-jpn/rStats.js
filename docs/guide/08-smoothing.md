@@ -1,5 +1,7 @@
 # Analysis guide 8: smoothing
 
+English | [日本語](../ja/guide/08-smoothing.md)
+
 A scatterplot often needs a curve that follows the data without a model of its shape: how stopping distance grows
 with speed, or where the level of a series changes. R has several smoothers in stats (`loess`, `smooth.spline`,
 `supsmu`, `ksmooth`, `runmed`, `smooth`, `isoreg`); rStats.js has them in `@numero-uno-jpn/rstats/smoothing`. The data
@@ -115,3 +117,7 @@ ir.iKnots;  // 2, 4, 6, 15, 19, 31, 43, 45, 50: where its steps end
 but with tied x values R's choice differs from rStats.js's (a rule not found; a fixed span, as here, is R's), so use a
 fixed span when x has ties. `isoreg` fits the least-squares step function that never decreases, by pooling adjacent
 violators: the stopping distance as a function of speed when it is assumed only to grow.
+
+---
+
+Previous: [7. Influence, contingency tables, principal components and two distributions](07-influence-tables-components.md) · [Contents](README.md) · Next: [9. Optimisation and likelihood](09-optimisation.md)

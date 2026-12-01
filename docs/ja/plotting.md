@@ -1,5 +1,9 @@
 # 結果の描画
 
+[English](../plotting.md) | 日本語
+
+> この文書は [英語版](../plotting.md) の訳です。内容が食い違うときは英語版が正です。
+
 rStats.js は計算を行いますが、描画は行いません。1.21.0 から、エントリ `@numero-uno-jpn/rstats/plot` (CDN では `dist/plot.js`) を使うと、R のプロットが描画する値を、どの JavaScript 描画ライブラリでも利用できる行配列として取り出せます。このページでは、そのデータ形式と、[Observable Plot](https://observablehq.com/plot/) および [Plotly.js](https://plotly.com/javascript/) への渡し方を説明します。Vega-Lite、ECharts、D3 でも同じ行データを使えます。
 
 (例の rStats.js 部分は `test/plotting.test.ts` で実行しています。)

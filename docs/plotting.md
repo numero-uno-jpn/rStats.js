@@ -1,5 +1,7 @@
 # Plotting the results
 
+English | [日本語](ja/plotting.md)
+
 rStats.js computes; it does not draw. From 1.21.0 the entry `@numero-uno-jpn/rstats/plot` (`dist/plot.js` on a CDN)
 turns results into the values R's plots draw, as arrays of rows that any JavaScript plotting library takes. This page
 shows the shape and how to hand it to [Observable Plot](https://observablehq.com/plot/) and

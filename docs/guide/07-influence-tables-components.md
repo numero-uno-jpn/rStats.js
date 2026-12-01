@@ -1,5 +1,7 @@
 # Analysis guide 7: influence, contingency tables, principal components and two distributions
 
+English | [日本語](../ja/guide/07-influence-tables-components.md)
+
 After a regression is fitted, the next question is whether a few observations carry it. Counts are tabulated and
 compared as proportions; several correlated variables are summarised by a few components; and two distributions
 come up in everyday work, that of the two-sample Kolmogorov-Smirnov statistic and the birthday problem's. All of these
@@ -173,3 +175,7 @@ The birthday functions answer "how likely is a shared class" and "how many peopl
 probability" for any number of classes; for three or more sharing, R uses an approximation, which rStats.js follows
 by default. `rWishart` returns its matrices as an array (R's is a p × p × n array) and draws R's values after
 `setSeed`.
+
+---
+
+Previous: [6. Post-hoc tests after rank tests, agreement and diagnostic accuracy](06-posthoc-agreement-diagnosis.md) · [Contents](README.md) · Next: [8. Smoothing](08-smoothing.md)

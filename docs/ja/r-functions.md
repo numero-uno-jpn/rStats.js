@@ -1,5 +1,7 @@
 # R の関数と rStats.js の関数
 
+[English](../r-functions.md) | 日本語
+
 R の関数から、rStats.js でそれに当たる関数を引くための一覧です (`node scripts/r-index.mjs --ja` で生成)。ほかのパッケージの
 関数は `package::function()` と書いています。引数の書き方は [JavaScript の開発者のための rStats.js](guide-for-js-developers.md) を、
 各関数の詳しい説明は [API リファレンス](https://numero-uno-jpn.github.io/rStats.js/ja/api/) を参照してください。
@@ -94,7 +96,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `histPlotData` | ヒストグラムの描画用データ |
 | (R にない) | `labbePlotData` | L'Abbé の図の描画用のデータ: 2 群の群ごとの値と点の大きさ、統合効果の線 |
 | (R にない) | `lmDiagnosticsData` | 線形モデルの診断図 4 枚の描画用データ |
-| (R にない) | `netgraphData` | ネットワーク・メタアナリシスの網目図の描画用データ |
+| (R にない) | `netgraphData` | ネットワーク・メタ分析の網目図の描画用データ |
 | (R にない) | `ordinalProbData` | 順序のあるモデルのカテゴリの確率を 1 つの変数 (共変量または因子) に沿って並べた描画用のデータ。ほかの変数は `at` の値に固定し、clm では信頼帯つき |
 | (R にない) | `predictionBandData` | 回帰直線と信頼帯・予測帯の描画用データ |
 | (R にない) | `qccPlotData` | qcc の結果から Shewhart 管理図の描画用のデータ: 校正データと新しいデータの群の統計量、各群の中心線と管理限界、限界の外の点と連の違反の点 |
@@ -550,7 +552,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `dfbetas()` | `lmDfbetas` | 各行を除いたときの各係数の変化を、その行を除いた当てはめの標準誤差の単位で。 |
 | `dffits()` | `glmDffits` | 一般化線形モデルの DFFITS。重み付き作業残差から。 |
 | `dffits()` | `lmDffits` | 各行を除いたときのその当てはめ値の変化を、その標準誤差の単位で (DFFITS)。 |
-| `netmeta::discomb()` | `discomb` | 加法的成分ネットワーク・メタアナリシス |
+| `netmeta::discomb()` | `discomb` | 加法的成分ネットワーク・メタ分析 |
 | `drop1()` | `drop1` | 項を 1 つずつ除いたモデルの比較 (lm と glm) |
 | `PMCMRplus::dscfAllPairsTest()` | `dscfAllPairsTest` | 対ごとの Mann-Whitney 統計量による Dwass-Steel-Critchlow-Fligner の全対比較検定 |
 | `dunn.test::dunn.test()` | `dunnTest` | 平均順位のすべての対についての Dunn の検定 |
@@ -632,7 +634,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `netmeta::netconnection()` | `netconnection` | ネットワークの連結成分 |
 | `netmeta::netleague()` | `netleague` | ネットワークのリーグテーブル |
 | `netmeta::netmeasures()` | `netmeasures` | ネットワーク指標 |
-| `netmeta::netmeta()` | `netmeta` | 頻度論的ネットワーク・メタアナリシス |
+| `netmeta::netmeta()` | `netmeta` | 頻度論的ネットワーク・メタ分析 |
 | `netmeta::netposet()` | `netposet` | 複数アウトカムにおける治療の半順序 |
 | `netmeta::netrank()` | `netrank` | ネットワークメタ分析の P スコア |
 | `netmeta::netsplit()` | `netsplit` | 直接・間接エビデンスの分割 |
@@ -693,7 +695,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `metafor::rma.mh()` | `rmaMh` | Mantel-Haenszel 法による等効果のメタ分析: 2x2 表のオッズ比・リスク比・リスク差と、人時データの率比・率差、CMH 検定と Tarone の異質性の検定 |
 | `metafor::rma.mv()` | `rmaMv` | 多層・多変量のメタ分析: ~ 1 \| id の項 (入れ子も) と CS・HCS・UN・ID・DIAG・AR・HAR の構造の ~ inner \| outer の項、標本誤差の共分散行列 V、ML と REML、成分の固定 |
 | `metafor::rma.peto()` | `rmaPeto` | Peto 法によるオッズ比の等効果のメタ分析 (観測と期待の差の和と超幾何分布の分散) |
-| `metafor::rma.uni()` | `rma` | 固定効果・ランダム効果のメタアナリシス (メタ回帰を含む) |
+| `metafor::rma.uni()` | `rma` | 固定効果・ランダム効果のメタ分析 (メタ回帰を含む) |
 | `survRM2::rmst2()` | `rmst2` | 制限平均生存時間 (RMST) と制限平均損失時間 (RMTL)、その群間の差と比 |
 | `metafor::robust()` | `robustRma` | メタ分析の係数のクラスタロバストな検定と信頼区間 (サンドイッチ推定量、CR1・CR0) |
 | `pROC::roc.test()` | `rocTest` | 2 つの ROC 曲線の下の面積の差の検定 (DeLong の方法またはブートストラップ) |

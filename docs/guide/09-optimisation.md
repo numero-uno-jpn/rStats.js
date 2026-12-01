@@ -1,5 +1,7 @@
 # Analysis guide 9: optimisation and likelihood
 
+English | [日本語](../ja/guide/09-optimisation.md)
+
 When no ready-made function fits the model, the analysis is written as a function to minimise: a negative
 log-likelihood, a sum of squares, a criterion with constraints. R has general minimisers in stats (`nlm`, `nlminb`,
 `constrOptim`, besides `optim`), `stats4::mle` for likelihoods with their profiles, and self-starting models that find
@@ -127,3 +129,7 @@ r.re.map((v, i) => Math.hypot(v, r.im[i]));  // 1.1547, 1.1547: outside the unit
 
 The complex pair means that the autocorrelations oscillate as they decay. rStats.js returns the roots sorted by modulus,
 then argument (R's order is that of its algorithm, roughly by modulus).
+
+---
+
+Previous: [8. Smoothing](08-smoothing.md) · [Contents](README.md) · Next: [10. Spectra and state-space models](10-spectra-state-space.md)

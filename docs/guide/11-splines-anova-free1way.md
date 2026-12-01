@@ -1,5 +1,7 @@
 # Analysis guide 11: splines, ANOVA tables, free1way and resistant methods
 
+English | [日本語](../ja/guide/11-splines-anova-free1way.md)
+
 The last of R's own statistics in rStats.js: the splines package (bases for models and interpolating splines), the
 tables of a designed experiment (`model.tables`, `se.contrast`, also with error strata), R 4.6's `free1way` (rank tests
 as models, with data and power for planning), Tukey's resistant methods (`medpolish`, `line`) and projection pursuit
@@ -125,3 +127,7 @@ f.gof;     // 0.035 (R: 0.0351)
 ppr writes y as a sum of smooth functions of linear combinations of the predictors and finds the directions itself.
 rStats.js builds Friedman's SMART with its own smoothers; R runs SMART's Fortran, whose result moves with the data's
 order and ties, so the two agree only roughly (here to about 1 %).
+
+---
+
+Previous: [10. Spectra and state-space models](10-spectra-state-space.md) · [Contents](README.md)

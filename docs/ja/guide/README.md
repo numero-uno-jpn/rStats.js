@@ -1,0 +1,32 @@
+# 分析の手引き
+
+[English](../../guide/README.md) | 日本語
+
+> この文書は [英語版](../../guide/README.md) の訳です。内容が食い違うときは英語版が正です。
+
+よくある分析を、R の例のデータで、R と rStats.js を並べて示します。示す数はすべて R (R 4.6.2 と oracle のイメージの
+パッケージ) の値で、rStats.js が同じ値を返すことをテスト (`test/guide01.test.ts`〜`test/guide11.test.ts`) が確かめています。
+R の分析の書き方に慣れていない場合は、[JavaScript の開発者のための手引き](../guide-for-js-developers.md) から読んでください。
+
+1. [群の比較](01-comparing-groups.md): t 検定、分散分析、共変量による調整。
+2. [モデルと推定周辺平均](02-models-and-means.md): 調整した平均、対比とその調整、率とオッズ比、混合モデルの Kenward-Roger。
+3. [順序のある応答](03-ordinal-responses.md): 比例オッズモデル、その仮定、カテゴリの確率、変量効果としての審査員。
+4. [生存時間解析](04-survival.md): リスク表、ハザード比、時間とともに変わる効果 (`cox.zph`・`tt()`・`survSplit`)、
+   frailty 項と coxme、`tmerge`。
+5. [メタ分析](05-meta-analysis.md): 効果量とランダム効果モデル、Mantel-Haenszel と Peto、二項-正規モデル、調整変数、
+   3 水準と多変量のモデル、出版バイアス。
+6. [順位検定の後の事後検定、一致度と診断精度](06-posthoc-agreement-diagnosis.md): Conover・Nemenyi・Dunn、Williams の
+   用量反応の検定、Scheffé の対比、Kendall の W、Bland-Altman、ROC 曲線の比較と計画、管理図。
+7. [影響の診断、分割表、主成分と 2 つの分布](07-influence-tables-components.md): lm と glm の影響の指標、`xtabs` と割合、
+   回転つきの主成分、マハラノビス距離、同順位のある 2 標本スミルノフ分布、誕生日問題。
+8. [平滑化](08-smoothing.md): loess、平滑化スプライン、移動中央値と Tukey の平滑化、カーネル回帰、super smoother、
+   単調回帰。
+9. [最適化と尤度](09-optimisation.md): `nlm`・`nlminb`・`constrOptim`、`mle` とプロファイルによる区間、自己開始の
+   非線形モデル、`polyroot`。
+10. [スペクトルと状態空間モデル](10-spectra-state-space.md): ピリオドグラムと AR のスペクトル、累積ピリオドグラム、
+    ARMA の道具、構造時系列モデルとカルマンフィルタ。
+11. [スプライン、分散分析の表、free1way、抵抗性のある方法](11-splines-anova-free1way.md): モデルの中の自然スプラインと
+    補間スプライン、誤差層のある `model.tables` と `se.contrast`、`free1way` とそのデータと検出力、`medpolish` と Tukey の
+    直線、射影追跡回帰。
+
+[モデル式](../formulas.md)、[結果の描画](../plotting.md)、[R との違い](../differences-from-r.md) も見てください。

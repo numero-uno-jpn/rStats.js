@@ -1,5 +1,9 @@
 # 分析の手引き 6: 順位検定の後の事後検定、一致度と診断精度
 
+[English](../../guide/06-posthoc-agreement-diagnosis.md) | 日本語
+
+> この文書は [英語版](../../guide/06-posthoc-agreement-diagnosis.md) の訳です。内容が食い違うときは英語版が正です。
+
 順位検定で群に差があると分かったら、次はどの群の間かを知りたくなります。用量反応の研究では、どの用量から効果が現れるかを
 調べます。評定者や測定器は一致の程度で、診断のマーカーは精度で比べ、それを基に研究を計画します。R では PMCMRplus・
 DescTools・irr・BlandAltmanLeh・pROC・qcc を使います。rStats.js では `@numero-uno-jpn/rstats/tests`、`/descriptive`、
@@ -174,3 +178,7 @@ ewma(d.slice(0, 25), { newdata: d.slice(25) }).violations;  // 37、38、39、40
 新しいデータの終わり近くで工程が管理から外れています。`qccPlotData(q)` は、各点とその状態 (管理内・限界の外・連の違反)、
 中心と限界、新しいデータの始まりを返します。`cusumPlotData` と `ewmaPlotData` は残りの 2 つの管理図について同じことを
 します。
+
+---
+
+前: [5. メタ分析](05-meta-analysis.md) · [目次](README.md) · 次: [7. 影響の診断、分割表、主成分と 2 つの分布](07-influence-tables-components.md)

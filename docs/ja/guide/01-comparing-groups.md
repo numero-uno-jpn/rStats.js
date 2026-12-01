@@ -1,5 +1,9 @@
 # 分析の手引き 1: 群の比較
 
+[English](../../guide/01-comparing-groups.md) | 日本語
+
+> この文書は [英語版](../../guide/01-comparing-groups.md) の訳です。内容が食い違うときは英語版が正です。
+
 t 検定から分散分析、共変量による調整まで、R と rStats.js を並べて示します。データは R の例のデータ 2 つです:
 `ToothGrowth` (モルモット 60 匹の歯の長さ `len`、補給物 `supp` は "OJ" か "VC"、量 `dose` は 0.5・1・2 mg/日) と、
 `mtcars` の 4 列 (燃費 `mpg`、変速機 `am` は 0 が自動・1 が手動、重さ `wt` は 1000 ポンド単位、馬力 `hp`)。JavaScript では
@@ -130,3 +134,7 @@ predict(fit3, { am: [0, 1], wt: [3, 3] }).fit.map(Math.exp); // [20.747, 18.892]
 
 予測は、新しい 2 行からではなく、当てはめた重さの直交多項式を使います (R の safe prediction)。式に書けるものは
 [モデル式](../formulas.md) を見てください。
+
+---
+
+[目次](README.md) · 次: [2. モデルと推定周辺平均](02-models-and-means.md)

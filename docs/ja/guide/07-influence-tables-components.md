@@ -1,5 +1,9 @@
 # 分析の手引き 7: 影響の診断、分割表、主成分と 2 つの分布
 
+[English](../../guide/07-influence-tables-components.md) | 日本語
+
+> この文書は [英語版](../../guide/07-influence-tables-components.md) の訳です。内容が食い違うときは英語版が正です。
+
 回帰を当てはめたら、次は少数の観測が結果を左右していないかを確かめます。度数は表にまとめて割合で比べ、相関のある
 いくつもの変数は少数の成分に要約します。日々の作業では、2 標本の Kolmogorov-Smirnov 統計量の分布と誕生日問題の分布も
 よく使います。どれも R 本体 (stats) の機能で、rStats.js では `@numero-uno-jpn/rstats/tests`、`/descriptive`、
@@ -167,3 +171,7 @@ rWishart(2, 5, [[1, 0.5], [0.5, 2]]);             // [[[2.42, 3.83], [3.83, 18.6
 95 % 点)。誕生日の関数は、任意の分類の数について「同じ分類に入る確率」と「ある確率になる人数」に答えます。3 人以上が
 同じになる場合、R は近似を使い、rStats.js も既定でそれに従います。`rWishart` は行列を配列で返し (R は p × p × n の配列)、
 `setSeed` の後は R と同じ値を引きます。
+
+---
+
+前: [6. 順位検定の後の事後検定、一致度と診断精度](06-posthoc-agreement-diagnosis.md) · [目次](README.md) · 次: [8. 平滑化](08-smoothing.md)

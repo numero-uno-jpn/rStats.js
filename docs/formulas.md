@@ -1,5 +1,7 @@
 # Model formulas
 
+English | [日本語](ja/formulas.md)
+
 From 1.22.0 the model formulas of rStats.js take R's common calls, so that the formulas of R scripts can be ported as
 they are written: transformations, `I()`, polynomials, splines, `scale()`, `factor()`, `offset()`, the dot, transformed
 responses, and `Surv()` with `strata()` and `cluster()` for survival models. Predictions on new data reuse what the

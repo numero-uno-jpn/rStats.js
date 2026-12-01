@@ -25,7 +25,7 @@ The functions are grouped by subject in the menu.
   adjusted means, contrasts and their adjustments, the response scale of logistic models and mixed models.
 - [Analysis guide 3: ordinal responses](https://numero-uno-jpn.github.io/rStats.js/docs/guide/03-ordinal-responses.html):
   the proportional odds model, its assumption, the probabilities of the categories and random effects of judges.
-- [Analysis guide 4: survival, continued](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html):
+- [Analysis guide 4: survival analysis](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html):
   the risk table, hazard ratios, effects that change over time, clustered survival data (frailty, coxme) and tmerge.
 - [Analysis guide 5: meta-analysis](https://numero-uno-jpn.github.io/rStats.js/docs/guide/05-meta-analysis.html):
   effect sizes, Mantel-Haenszel and Peto, the binomial-normal model, moderators, multilevel and multivariate models,
