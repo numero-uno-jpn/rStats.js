@@ -72,13 +72,15 @@ export interface PprResult {
   ys: number;
   /** The equivalent degrees of freedom of each ridge function (the spline methods; 0 for supsmu). */
   edf: number[];
-  /** The fitted values and residuals. */
+  /** The fitted values. */
   fitted: number[];
+  /** The residuals y - fitted. */
   residuals: number[];
   /** The names of the variables. */
   xNames: string[];
-  /** The number of terms and the maximum number. */
+  /** The number of terms (`nterms`). */
   mu: number;
+  /** The maximum number of terms (`maxTerms`). */
   ml: number;
   /** R's warnings. */
   warnings: string[];

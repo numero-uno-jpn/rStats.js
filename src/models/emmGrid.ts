@@ -864,8 +864,9 @@ const isNumericColumn = (col: DataFrame[string]): boolean => {
  * `ref_grid(fit)`. The rows are ordered with the first variable varying fastest; `weights` are the frequencies of the
  * rows' factor combinations in the data. Summaries give R's `prediction` (see {@link emmSummary}). Equivalent to `emmeans::ref_grid()` in R.
  *
- * @param fit An lm, aov, glm, lmer or glmer fit from a formula (the object returned, not a copy).
- * @param options `at`, `covReduce`, `covKeep`, `nuisance`, `wtNuis`, `offset`, `lmerDf`, `df`, `type`, `regrid`.
+ * @param fit A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or
+ *   the result of {@link emmprep} (the object returned, not a copy).
+ * @param options See {@link RefGridOptions}.
  * @returns The grid.
  *
  * @example

@@ -1,6 +1,7 @@
 // Mixed models (rStats.js/mixed): linear mixed models fitted by REML or maximum likelihood, as lme4's lmer, lmerTest's
 // Satterthwaite t- and F-tests and ANOVA tables of their fixed effects, the likelihood-ratio comparison of fits, and
-// generalized linear mixed models, as lme4's glmer, and the predictions of both
+// generalized linear mixed models, as lme4's glmer, with the predictions, simulations and confidence intervals of both;
+// cumulative link mixed models (ordinal's clmm) and Cox models with random effects (coxme)
 
 export { lmer, type LmerContrastName, type LmerOptions, type LmerResult, type LmerVarCorr, type LmerRanef } from "../models/lmer.js";
 export {

@@ -26,7 +26,7 @@ export interface NlmOptions {
   hessian?: boolean;
   /** The typical size of each parameter. Default `1`. */
   typsize?: number | readonly number[];
-  /** The typical size of f at the minimum. Default `1`. */
+  /** The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1). */
   fscale?: number;
   /** The number of significant digits of f. Default `12`. */
   ndigit?: number;

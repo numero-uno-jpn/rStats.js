@@ -199,9 +199,9 @@ export interface GlmResult {
   weights: number[];
   /** Working residuals. */
   residuals: number[];
-  /** The family's name and the link's name (`"mu^0.333"` for a power link). */
+  /** The family's name. */
   family: GlmFamilyName;
-  /** The link's name, such as `"logit"`. */
+  /** The link's name, such as `"logit"` (`"mu^0.333"` for a power link). */
   link: string;
   /** R's warnings, each once, in order of first appearance. */
   warnings: string[];

@@ -47,9 +47,9 @@ export interface PolrOptions {
   contrasts?: Record<string, "contr.treatment" | "contr.sum" | "contr.helmert">;
   /** Explicit response and predictor levels. */
   levels?: Record<string, readonly string[]>;
-  /** Maximum optimisation iterations. Default `1000`. */
+  /** Maximum optimisation iterations. Default `2000`. */
   maxit?: number;
-  /** Relative optimisation tolerance. Default `1e-12`. */
+  /** Relative optimisation tolerance. Default `1e-15`. */
   reltol?: number;
 }
 

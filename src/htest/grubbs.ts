@@ -18,7 +18,7 @@ const GRUBBS_TEST_KEYS = ["type", "opposite", "twoSided"] as const;
  * @category Hypothesis tests
  */
 export interface GrubbsTestOptions {
-  /** Grubbs test type. Only 10 is supported in 1.9.0. Default 10. */
+  /** Grubbs test type. Only 10 is supported (11 and 20 are a RangeError). Default 10. */
   type?: 10 | 11 | 20;
   /** Test the lowest rather than the highest observation. Default false. */
   opposite?: boolean;
@@ -77,7 +77,7 @@ function pgrubbs10(q: number, n: number): number {
  *
  * @param q Statistic value(s).
  * @param n Sample size.
- * @param type Only 10 is supported; 11 and 20 are intentionally deferred.
+ * @param type Only 10 is supported (11 and 20 are a RangeError).
  *
  * @category Distributions
  */
@@ -119,7 +119,7 @@ function qgrubbs10(p: number, n: number): number {
  *
  * @param p Probability value(s).
  * @param n Sample size.
- * @param type Only 10 is supported; 11 and 20 are intentionally deferred.
+ * @param type Only 10 is supported (11 and 20 are a RangeError).
  *
  * @category Distributions
  */

@@ -36,7 +36,7 @@ export interface MvtOptions {
   corr?: readonly (readonly number[])[];
   /** The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs. */
   sigma?: readonly (readonly number[])[];
-  /** Absolute error tolerance (3.5 standard errors). Default 1e-6. */
+  /** Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm). */
   abseps?: number;
   /** Maximum number of points per shift. Default 1e6 / 12 (about 83,000). */
   maxpts?: number;

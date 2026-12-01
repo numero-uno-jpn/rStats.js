@@ -585,8 +585,8 @@ export function rescaleRma(r:RmaResult,c:number,yi:readonly number[],vi:readonly
  * Fits an equal-effects or random-effects meta-analysis, including meta-regression. Equivalent to `metafor::rma.uni()` in R.
  *
  * @param yi Study effect estimates, or the result of {@link escalc}.
- * @param vi Sampling variances (omitted when yi is an escalc result).
- * @param options Estimator, moderators, inference and iteration controls.
+ * @param viOrOptions Sampling variances, or the options when yi is an escalc result.
+ * @param maybeOptions Estimator, moderators, inference and iteration controls (when the variances are given).
  * @returns Coefficients, heterogeneity statistics, tests and model metadata.
  * @category Meta-analysis
  */

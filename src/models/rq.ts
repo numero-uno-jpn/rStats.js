@@ -665,7 +665,7 @@ export interface RqSummaryOptions {
   covariance?: boolean;
   /** Confidence level for reported intervals. */
   level?: number;
-  /** The iid form of the rank test (R's `iid`). Only `true` (the default) is supported in 1.8.0. */
+  /** The iid form of the rank test (R's `iid`). Only `true` (the default) is supported. */
   iid?: boolean;
 }
 /** A coefficient row in an rq summary.
