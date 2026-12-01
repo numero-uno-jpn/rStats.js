@@ -2104,6 +2104,181 @@
     "en": "Cells of the table.",
     "ja": "表のセルの数です。"
   },
+  "MleConfintOptions#summary": {
+    "hash": "77391b8c4a90",
+    "en": "Options for {@link mleConfint}.",
+    "ja": "{@link mleConfint} のオプション"
+  },
+  "MleConfintOptions.level#summary": {
+    "hash": "a57b990b46e1",
+    "en": "The confidence level. Default `0.95`.",
+    "ja": "信頼水準です。既定は `0.95` です。"
+  },
+  "MleConfintOptions.method#summary": {
+    "hash": "f7bd589301ea",
+    "en": "`\"exact\"` (default): the roots of the profile likelihood; `\"spline\"`: R's interpolation of its profile grid.",
+    "ja": "`\"exact\"` (既定): プロファイル尤度の根。`\"spline\"`: R によるプロファイルの格子の補間。"
+  },
+  "MleConfintOptions.parm#summary": {
+    "hash": "745ea23b24b9",
+    "en": "The free parameters (names or 0-based indices). Default: all.",
+    "ja": "自由なパラメータ (名前、または 0 始まりの添字)。既定: すべて。"
+  },
+  "MleFit#summary": {
+    "hash": "78fec724b138",
+    "en": "Result of {@link mle}.",
+    "ja": "{@link mle} の結果"
+  },
+  "MleFit.aic#summary": {
+    "hash": "0633e26e0a62",
+    "en": "-2 logLik + 2 df.",
+    "ja": "-2 logLik + 2 df です。"
+  },
+  "MleFit.bic#summary": {
+    "hash": "c2c980faf9d2",
+    "en": "-2 logLik + log(nobs) df (NaN without nobs).",
+    "ja": "-2 logLik + log(nobs) df です (nobs がなければ NaN)。"
+  },
+  "MleFit.coef#summary": {
+    "hash": "e865e7a08879",
+    "en": "All the parameters (the fixed ones too).",
+    "ja": "すべてのパラメータです (固定したものも含みます)。"
+  },
+  "MleFit.details#summary": {
+    "hash": "0ead8f63c528",
+    "en": "optim's result.",
+    "ja": "optim の結果です。"
+  },
+  "MleFit.df#summary": {
+    "hash": "1b20e7e48410",
+    "en": "The number of free parameters.",
+    "ja": "自由なパラメータの数です。"
+  },
+  "MleFit.free#summary": {
+    "hash": "5457e9a57088",
+    "en": "The names of the free parameters, in order.",
+    "ja": "自由なパラメータの名前を、順に並べたものです。"
+  },
+  "MleFit.logLik#summary": {
+    "hash": "1e8d17ea0693",
+    "en": "The log-likelihood at the estimates.",
+    "ja": "推定値における対数尤度です。"
+  },
+  "MleFit.method#summary": {
+    "hash": "cb7b9cad0207",
+    "en": "The optim method used.",
+    "ja": "用いた optim の方法です。"
+  },
+  "MleFit.min#summary": {
+    "hash": "57c9e6ac58ff",
+    "en": "The minimum of the minus log-likelihood.",
+    "ja": "負の対数尤度の最小値です。"
+  },
+  "MleFit.nobs#summary": {
+    "hash": "5e3b72363cc2",
+    "en": "The number of observations, when given (NaN otherwise).",
+    "ja": "観測数です (与えた場合。与えなければ NaN)。"
+  },
+  "MleFit.vcov#summary": {
+    "hash": "d4242818a5a8",
+    "en": "The covariance of the free parameters' estimates (rows and columns in the order of `free`).",
+    "ja": "自由なパラメータの推定値の共分散行列です (行と列は `free` の順)。"
+  },
+  "MleFit.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告"
+  },
+  "MleOptions#summary": {
+    "hash": "700d6fd7b753",
+    "en": "Options for {@link mle}.",
+    "ja": "{@link mle} のオプション"
+  },
+  "MleOptions.control#summary": {
+    "hash": "c0265ee6c028",
+    "en": "optim's control.",
+    "ja": "optim の control です。"
+  },
+  "MleOptions.fixed#summary": {
+    "hash": "c74b52166e15",
+    "en": "Parameters held at given values.",
+    "ja": "与えた値に固定するパラメータです。"
+  },
+  "MleOptions.lower#summary": {
+    "hash": "3483a5bb4755",
+    "en": "Lower bounds of free parameters (then L-BFGS-B).",
+    "ja": "自由なパラメータの下限です (指定すると L-BFGS-B になります)。"
+  },
+  "MleOptions.method#summary": {
+    "hash": "0c379b2b4eb4",
+    "en": "optim's method. Default `\"BFGS\"`, or `\"L-BFGS-B\"` with bounds.",
+    "ja": "optim の method です。既定は `\"BFGS\"` で、境界を指定した場合は `\"L-BFGS-B\"` です。"
+  },
+  "MleOptions.nobs#summary": {
+    "hash": "5f8a42bba9d5",
+    "en": "The number of observations (for BIC).",
+    "ja": "観測数です (BIC 用)。"
+  },
+  "MleOptions.start#summary": {
+    "hash": "9e0a23951582",
+    "en": "The starting values of the parameters, by name (required: every parameter of the likelihood).",
+    "ja": "パラメータの初期値を、名前で指定します (必須: 尤度のすべてのパラメータ)。"
+  },
+  "MleOptions.upper#summary": {
+    "hash": "304e0136d603",
+    "en": "Upper bounds of free parameters (then L-BFGS-B).",
+    "ja": "自由なパラメータの上限です (指定すると L-BFGS-B になります)。"
+  },
+  "MleProfile#summary": {
+    "hash": "3942b23895e6",
+    "en": "The profile of one parameter: z and the parameters' values at each grid point, in increasing order of the parameter.",
+    "ja": "1 つのパラメータのプロファイルです。格子の各点における z とパラメータの値を、パラメータの昇順に並べたものです。"
+  },
+  "MleProfile.name#summary": {
+    "hash": "2db406d0d78c",
+    "en": "The parameter profiled.",
+    "ja": "プロファイルを求めたパラメータです。"
+  },
+  "MleProfile.parVals#summary": {
+    "hash": "32c1172da47c",
+    "en": "All the free parameters' values at each point (rows), in the order of `free`.",
+    "ja": "各点 (行) における、すべての自由なパラメータの値です (列は `free` の順)。"
+  },
+  "MleProfile.z#summary": {
+    "hash": "41b3148f5c4b",
+    "en": "The signed root of the likelihood ratio at each point.",
+    "ja": "各点における、尤度比の符号付き平方根です。"
+  },
+  "MleProfileOptions#summary": {
+    "hash": "c6f761a02d1f",
+    "en": "Options for {@link mleProfile}.",
+    "ja": "{@link mleProfile} のオプション"
+  },
+  "MleProfileOptions.alpha#summary": {
+    "hash": "5df78b0de518",
+    "en": "zmax = qnorm(1 - alpha / 2). Default `0.01`.",
+    "ja": "zmax = qnorm(1 - alpha / 2) です。既定は `0.01` です。"
+  },
+  "MleProfileOptions.del#summary": {
+    "hash": "44a603537e00",
+    "en": "The step in standard errors. Default zmax / 5.",
+    "ja": "標準誤差を単位とする刻み幅です。既定は zmax / 5 です。"
+  },
+  "MleProfileOptions.maxsteps#summary": {
+    "hash": "bd42345b78c9",
+    "en": "The largest number of steps in each direction. Default `100`.",
+    "ja": "各方向のステップ数の上限です。既定は `100` です。"
+  },
+  "MleProfileOptions.which#summary": {
+    "hash": "3888150d6089",
+    "en": "The free parameters to profile (names or 0-based indices). Default: all.",
+    "ja": "プロファイルを求める自由なパラメータ (名前、または 0 始まりの添字)。既定: すべて。"
+  },
+  "MleProfileOptions.zmax#summary": {
+    "hash": "df804d6da875",
+    "en": "The largest |z| (default from `alpha`).",
+    "ja": "|z| の上限です (既定は `alpha` から決まります)。"
+  },
   "MultinomAnovaResult#summary": {
     "hash": "3af162e2d68b",
     "en": "Result of {@link multinomAnova}: one row per model, in increasing order of the number of coefficients.",
@@ -3944,6 +4119,121 @@
     "en": "Joint Wald statistic for the tested slope restrictions across quantiles.",
     "ja": "複数の分位点にわたる検定対象の傾きの制約に対する同時 Wald 統計量です。"
   },
+  "SSasymp#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSasymp#summary": {
+    "hash": "dc79f93b07c5",
+    "en": "The asymptotic regression model Asym + (R0 - Asym) exp(-exp(lrc) input) with its gradient. Equivalent to R's\n`SSasymp()`.",
+    "ja": "勾配つきの漸近回帰モデル Asym + (R0 - Asym) exp(-exp(lrc) input) です。R の `SSasymp()` と同等です。"
+  },
+  "SSasympOff#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSasympOff#summary": {
+    "hash": "dbe9ea1b8ade",
+    "en": "The asymptotic regression model with an offset, Asym (1 - exp(-exp(lrc) (input - c0))), with its gradient. Equivalent\nto R's `SSasympOff()`.",
+    "ja": "勾配つきの、オフセットのある漸近回帰モデル Asym (1 - exp(-exp(lrc) (input - c0))) です。R の `SSasympOff()` と同等です。"
+  },
+  "SSasympOrig#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSasympOrig#summary": {
+    "hash": "09f182143cf3",
+    "en": "The asymptotic regression model through the origin, Asym (1 - exp(-exp(lrc) input)), with its gradient. Equivalent to\nR's `SSasympOrig()`.",
+    "ja": "勾配つきの、原点を通る漸近回帰モデル Asym (1 - exp(-exp(lrc) input)) です。R の `SSasympOrig()` と同等です。"
+  },
+  "SSbiexp#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSbiexp#summary": {
+    "hash": "28a52ef4bb14",
+    "en": "The biexponential model A1 exp(-exp(lrc1) input) + A2 exp(-exp(lrc2) input) with its gradient. Equivalent to R's\n`SSbiexp()`.",
+    "ja": "勾配つきの二重指数モデル A1 exp(-exp(lrc1) input) + A2 exp(-exp(lrc2) input) です。R の `SSbiexp()` と同等です。"
+  },
+  "SSfol#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSfol#summary": {
+    "hash": "6e13cfe587dd",
+    "en": "The first-order compartment model Dose exp(lKe + lKa - lCl) (exp(-exp(lKe) input) - exp(-exp(lKa) input)) /\n(exp(lKa) - exp(lKe)) with its gradient with respect to lKe, lKa and lCl. Equivalent to R's `SSfol()`.",
+    "ja": "lKe、lKa、lCl に関する勾配つきの、1 次吸収の 1 コンパートメントモデル Dose exp(lKe + lKa - lCl) (exp(-exp(lKe) input) - exp(-exp(lKa) input)) / (exp(lKa) - exp(lKe)) です。R の `SSfol()` と同等です。"
+  },
+  "SSfpl#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSfpl#summary": {
+    "hash": "c383397a88ee",
+    "en": "The four-parameter logistic model A + (B - A) / (1 + exp((xmid - input) / scal)) with its gradient. Equivalent to R's\n`SSfpl()`.",
+    "ja": "勾配つきの 4 パラメータのロジスティックモデル A + (B - A) / (1 + exp((xmid - input) / scal)) です。R の `SSfpl()` と同等です。"
+  },
+  "SSgompertz#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSgompertz#summary": {
+    "hash": "a7a33c45c4a0",
+    "en": "The Gompertz model Asym exp(-b2 b3^input) with its gradient. Equivalent to R's `SSgompertz()`.",
+    "ja": "勾配つきの Gompertz モデル Asym exp(-b2 b3^input) です。R の `SSgompertz()` と同等です。"
+  },
+  "SSlogis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSlogis#summary": {
+    "hash": "643c6ad157a6",
+    "en": "The logistic model Asym / (1 + exp((xmid - input) / scal)) with its gradient. Equivalent to R's `SSlogis()`.",
+    "ja": "勾配つきのロジスティックモデル Asym / (1 + exp((xmid - input) / scal)) です。R の `SSlogis()` と同等です。"
+  },
+  "SSmicmen#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSmicmen#summary": {
+    "hash": "2788e13a12fe",
+    "en": "The Michaelis-Menten model Vm input / (K + input) with its gradient. Equivalent to R's `SSmicmen()`.",
+    "ja": "勾配つきの Michaelis-Menten モデル Vm input / (K + input) です。R の `SSmicmen()` と同等です。"
+  },
+  "SSweibull#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "SSweibull#summary": {
+    "hash": "e18e17ffe864",
+    "en": "The Weibull growth model Asym - Drop exp(-exp(lrc) input^pwr) with its gradient. Equivalent to R's `SSweibull()`.",
+    "ja": "勾配つきの、ワイブル成長モデル Asym - Drop exp(-exp(lrc) input^pwr) です。R の `SSweibull()` と同等です。"
+  },
+  "SelfStartValue#summary": {
+    "hash": "8632d843ec04",
+    "en": "The value and gradient of a self-starting model: one value per input, and per input the derivatives with respect\nto the parameters in their order.",
+    "ja": "自己開始モデルの値と勾配です。入力ごとに 1 つの値と、入力ごとのパラメータに関する導関数 (パラメータの順) を持ちます。"
+  },
+  "SelfStartValue.gradient#summary": {
+    "hash": "6b753d28a4d1",
+    "en": "The gradient: one row per input, one column per parameter (R's \"gradient\" attribute).",
+    "ja": "勾配です。入力ごとに 1 行、パラメータごとに 1 列です (R の \"gradient\" 属性)。"
+  },
+  "SelfStartValue.value#summary": {
+    "hash": "e53924797cc0",
+    "en": "The model's values.",
+    "ja": "モデルの値です。"
+  },
   "TobitCounts#summary": {
     "hash": "4f7e1fbabd39",
     "en": "The censoring counts of a {@link tobit} fit.",
@@ -4429,6 +4719,21 @@
     "en": "Fit a marginal generalized estimating equation model.\nEquivalent to `geepack::geeglm()` in R.",
     "ja": "周辺一般化推定方程式モデルを当てはめます。\nR の `geepack::geeglm()` と同等です。"
   },
+  "getInitial#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "getInitial#@throws": {
+    "hash": "74c15d376807",
+    "en": "RangeError when the model does not converge or the formula has no self-starting model.",
+    "ja": "モデルが収束しない場合、または式に自己開始モデルがない場合は RangeError です。"
+  },
+  "getInitial#summary": {
+    "hash": "c5786d2a0a00",
+    "en": "The starting values of a self-starting nls model: the least-squares estimates of its parameters. Equivalent to R's\n`getInitial()`. R's starting routines give values that agree with these to about 1e-7 (they fit the model in their\nown steps); rStats.js also fits exact (noise-free) data, where R's routines fail.",
+    "ja": "自己開始モデルの nls の初期値で、そのパラメータの最小二乗推定値です。R の `getInitial()` と同等です。R の初期値ルーチンは、これと約 1e-7 の範囲で一致する値を返します (R のルーチンは独自の段階でモデルを当てはめます)。rStats.js は、R のルーチンが失敗する厳密な (ノイズのない) データも当てはめます。"
+  },
   "glmnet(0)#summary": {
     "hash": "692d4eef9734",
     "en": "Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.",
@@ -4508,6 +4813,51 @@
     "hash": "4c23ec7c5177",
     "en": "Residuals of a {@link loglm} fit, one per cell (R's order). Equivalent to `MASS::residuals.loglm()` in R.",
     "ja": "{@link loglm} の当てはめの残差で、セルごとに 1 つです (R の順序)。R の `MASS::residuals.loglm()` と同等です。"
+  },
+  "mle#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mle#@throws": {
+    "hash": "80e36a812ce6",
+    "en": "RangeError for names in `fixed` or the bounds that are not in `start`, or a singular hessian.",
+    "ja": "`fixed` の名前や境界が `start` にない場合、またはヘッセ行列が特異な場合は RangeError です。"
+  },
+  "mle#summary": {
+    "hash": "5642e7420c58",
+    "en": "Maximum likelihood estimation by minimising a minus log-likelihood with optim. Equivalent to `stats4::mle()` in R. The\nlikelihood is a function of an object of named parameters; `start` names them all. The covariance is the inverse of\nthe numerical hessian at the optimum.",
+    "ja": "負の対数尤度を optim で最小化する最尤法です。R の `stats4::mle()` と同等です。尤度は、名前付きのパラメータのオブジェクトの関数で、`start` がそのすべてに名前を付けます。共分散行列は、最適解における数値的なヘッセ行列の逆行列です。"
+  },
+  "mleConfint#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mleConfint#summary": {
+    "hash": "47ce79f74ee2",
+    "en": "Profile-likelihood confidence intervals of the free parameters of an mle fit. Equivalent to `stats4::confint()` in\nR. With the exact roots of the profile likelihood by default (R interpolates its profile grid: `method:\n\"spline\"` gives R's values; R's are about 1e-4 relative off the roots on smooth likelihoods, more near a bound). NaN\nwhere the profile does not reach the level (R: NA).",
+    "ja": "mle の当てはめにおける、自由なパラメータのプロファイル尤度による信頼区間です。R の `stats4::confint()` と同等です。既定では、プロファイル尤度の厳密な根を用います (R はプロファイルの格子を補間します。`method: \"spline\"` で R の値になります。R の値は、滑らかな尤度では根から相対で約 1e-4 ずれ、境界の近くではさらにずれます)。プロファイルが水準に達しない場合は NaN です (R: NA)。"
+  },
+  "mleProfile#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mleProfile#summary": {
+    "hash": "575fa154ccb4",
+    "en": "The likelihood profiles of the free parameters of an mle fit, on R's grid (steps of del standard errors until |z|\nreaches zmax). Equivalent to `stats4::profile()` in R. For an mle fit.",
+    "ja": "mle の当てはめにおける、自由なパラメータのプロファイル尤度です。R と同じ格子 (|z| が zmax に達するまで、標準誤差 del 刻みのステップ) で求めます。R の `stats4::profile()` と同等です。mle の当てはめに対して使います。"
+  },
+  "mleSummary#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mleSummary#summary": {
+    "hash": "17f66c7b15b3",
+    "en": "The coefficient table of an mle fit: estimates and standard errors of the free parameters, and -2 logLik. Equivalent\nto `stats4::summary()` in R. For an mle fit.",
+    "ja": "mle の当てはめの係数表です。自由なパラメータの推定値と標準誤差、および -2 logLik を返します。R の `stats4::summary()` と同等です。mle の当てはめに対して使います。"
   },
   "multinom#@example": {
     "hash": "f2167be5edf2",

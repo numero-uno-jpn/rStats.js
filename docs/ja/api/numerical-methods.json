@@ -44,6 +44,61 @@
     "en": "Value right of the data. Default: NaN (rule 1) or the last y (rule 2).",
     "ja": "データの右側の値です。既定: 規則 1 のとき NaN、規則 2 のとき最後の y です。"
   },
+  "ConstrOptimOptions#summary": {
+    "hash": "afd6d7ad00d8",
+    "en": "Options for {@link constrOptim}.",
+    "ja": "{@link constrOptim} のオプション"
+  },
+  "ConstrOptimOptions.control#summary": {
+    "hash": "be9ca6149214",
+    "en": "optim's control (fnscale -1 maximises).",
+    "ja": "optim の control です (fnscale を -1 にすると最大化します)。"
+  },
+  "ConstrOptimOptions.grad#summary": {
+    "hash": "345b9bf9ff11",
+    "en": "The gradient of f; required for `\"BFGS\"` and `\"CG\"`.",
+    "ja": "f の勾配です。`\"BFGS\"` と `\"CG\"` では必須です。"
+  },
+  "ConstrOptimOptions.hessian#summary": {
+    "hash": "9765de638455",
+    "en": "Also optim's hessian of the barrier objective at the solution. Default `false`.",
+    "ja": "解における、障壁つき目的関数の optim のヘッセ行列も返します。既定は `false` です。"
+  },
+  "ConstrOptimOptions.method#summary": {
+    "hash": "0bd835d90516",
+    "en": "optim's method. Default `\"Nelder-Mead\"` without `grad`, `\"BFGS\"` with it.",
+    "ja": "optim の method です。既定は、`grad` がなければ `\"Nelder-Mead\"`、あれば `\"BFGS\"` です。"
+  },
+  "ConstrOptimOptions.mu#summary": {
+    "hash": "8b548105368b",
+    "en": "The barrier's weight. Default `1e-4`.",
+    "ja": "障壁の重みです。既定は `1e-4` です。"
+  },
+  "ConstrOptimOptions.outerEps#summary": {
+    "hash": "2eed596bec8b",
+    "en": "The relative tolerance of the outer iterations. Default `1e-5`.",
+    "ja": "外側の反復の相対許容誤差です。既定は `1e-5` です。"
+  },
+  "ConstrOptimOptions.outerIterations#summary": {
+    "hash": "a8bfeddad31f",
+    "en": "The largest number of outer iterations. Default `100`.",
+    "ja": "外側の反復の最大回数です。既定は `100` です。"
+  },
+  "ConstrOptimResult#summary": {
+    "hash": "b912448cec34",
+    "en": "Result of {@link constrOptim}.",
+    "ja": "{@link constrOptim} の結果"
+  },
+  "ConstrOptimResult.barrierValue#summary": {
+    "hash": "43a6d577659a",
+    "en": "The barrier's value at the solution.",
+    "ja": "解における障壁の値です。"
+  },
+  "ConstrOptimResult.outerIterations#summary": {
+    "hash": "11c934eaf288",
+    "en": "The number of outer iterations.",
+    "ja": "外側の反復の回数です。"
+  },
   "DerivOptions#summary": {
     "hash": "0a51a1dd3e17",
     "en": "Options for {@link grad}, {@link jacobian} and {@link hessian}.",
@@ -128,6 +183,231 @@
     "hash": "91eb44afeb63",
     "en": "The estimate of the integral.",
     "ja": "積分の推定値です。"
+  },
+  "NlmOptions#summary": {
+    "hash": "bf903e5a9735",
+    "en": "Options for {@link nlm}.",
+    "ja": "{@link nlm} のオプション"
+  },
+  "NlmOptions.fscale#summary": {
+    "hash": "5ef1c3b99e63",
+    "en": "The typical size of f at the minimum. Default `1`.",
+    "ja": "最小点における f の典型的な大きさです。既定は `1` です。"
+  },
+  "NlmOptions.gradtol#summary": {
+    "hash": "b1ac272fbe7d",
+    "en": "The tolerance of the scaled gradient. Default `1e-6`.",
+    "ja": "尺度化した勾配の許容誤差です。既定は `1e-6` です。"
+  },
+  "NlmOptions.hessian#summary": {
+    "hash": "b6bd70cc4fde",
+    "en": "Also the hessian at the minimum (forward second differences). Default `false`.",
+    "ja": "最小点におけるヘッセ行列も返します (前進 2 階差分)。既定は `false` です。"
+  },
+  "NlmOptions.iterlim#summary": {
+    "hash": "999efe135cd3",
+    "en": "The largest number of iterations. Default `100`.",
+    "ja": "反復の最大回数です。既定は `100` です。"
+  },
+  "NlmOptions.ndigit#summary": {
+    "hash": "1fe9243bc0c4",
+    "en": "The number of significant digits of f. Default `12`.",
+    "ja": "f の有効数字の桁数です。既定は `12` です。"
+  },
+  "NlmOptions.stepmax#summary": {
+    "hash": "1839dbded1d2",
+    "en": "The largest scaled step. Default max(1000 sqrt(sum((p / typsize)^2)), 1000).",
+    "ja": "尺度化したステップの最大値です。既定は max(1000 sqrt(sum((p / typsize)^2)), 1000) です。"
+  },
+  "NlmOptions.steptol#summary": {
+    "hash": "0e35ac6d633b",
+    "en": "The smallest relative step. Default `1e-6`.",
+    "ja": "相対ステップの最小値です。既定は `1e-6` です。"
+  },
+  "NlmOptions.typsize#summary": {
+    "hash": "ae9b632ff777",
+    "en": "The typical size of each parameter. Default `1`.",
+    "ja": "各パラメータの典型的な大きさです。既定は `1` です。"
+  },
+  "NlmResult#summary": {
+    "hash": "7690982f8897",
+    "en": "Result of {@link nlm}.",
+    "ja": "{@link nlm} の結果"
+  },
+  "NlmResult.code#summary": {
+    "hash": "08bdf35f50a9",
+    "en": "R's codes: 1 and 2 a solution, 3 the last step failed, 4 the iteration limit, 5 the step limit exceeded five times.",
+    "ja": "R のコードです。1 と 2 は解が得られたこと、3 は最後のステップが失敗したこと、4 は反復回数の上限、5 は 5 回続けてステップの上限を超えたことを表します。"
+  },
+  "NlmResult.estimate#summary": {
+    "hash": "559d3261f09b",
+    "en": "The point found.",
+    "ja": "見つかった点です。"
+  },
+  "NlmResult.gradient#summary": {
+    "hash": "a1b8f2cc87ad",
+    "en": "The gradient there (analytic, or the last finite differences).",
+    "ja": "その点における勾配です (解析的な勾配、または最後の差分)。"
+  },
+  "NlmResult.hessian#summary": {
+    "hash": "ea48f7f10698",
+    "en": "The hessian there (with `hessian: true`).",
+    "ja": "その点におけるヘッセ行列です (`hessian: true` の場合)。"
+  },
+  "NlmResult.iterations#summary": {
+    "hash": "36e5d1b31f2c",
+    "en": "The number of iterations.",
+    "ja": "反復の回数です。"
+  },
+  "NlmResult.minimum#summary": {
+    "hash": "4243ac4d04c6",
+    "en": "The value of f at the estimate.",
+    "ja": "推定値における f の値です。"
+  },
+  "NlmResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告"
+  },
+  "NlminbControl#summary": {
+    "hash": "137ab69b2f53",
+    "en": "The control of {@link nlminb} (R's `control`; the last six are accepted without effect on rStats.js's method).",
+    "ja": "{@link nlminb} の制御です (R の `control`。最後の 6 つは受け付けますが、rStats.js の方法には影響しません)。"
+  },
+  "NlminbControl.absTol#summary": {
+    "hash": "243326d437a5",
+    "en": "Stop when the objective falls to this value (a non-negative objective). Default `0`.",
+    "ja": "目的関数がこの値まで下がったら停止します (非負の目的関数の場合)。既定は `0` です。"
+  },
+  "NlminbControl.diffG#summary": {
+    "hash": "9df7fafa2bca",
+    "en": "Accepted (R's finite-difference step factor).",
+    "ja": "受け付けます (R の差分のステップの係数)。"
+  },
+  "NlminbControl.evalMax#summary": {
+    "hash": "eda7193c0c8b",
+    "en": "The largest number of evaluations of the objective. Default `200`.",
+    "ja": "目的関数の評価回数の上限です。既定は `200` です。"
+  },
+  "NlminbControl.iterMax#summary": {
+    "hash": "f26f74c510b9",
+    "en": "The largest number of iterations. Default `150`.",
+    "ja": "反復の最大回数です。既定は `150` です。"
+  },
+  "NlminbControl.relTol#summary": {
+    "hash": "58db7faca505",
+    "en": "The relative tolerance of the objective. Default `1e-10`.",
+    "ja": "目的関数の相対許容誤差です。既定は `1e-10` です。"
+  },
+  "NlminbControl.scaleInit#summary": {
+    "hash": "19700276d77e",
+    "en": "Accepted (R's initial scale).",
+    "ja": "受け付けます (R の初期の尺度)。"
+  },
+  "NlminbControl.singTol#summary": {
+    "hash": "7021dffbad29",
+    "en": "Accepted (R's singular-convergence tolerance).",
+    "ja": "受け付けます (R の特異収束の許容誤差)。"
+  },
+  "NlminbControl.stepMax#summary": {
+    "hash": "9883dd7db094",
+    "en": "Accepted (R's largest step).",
+    "ja": "受け付けます (R のステップの最大値)。"
+  },
+  "NlminbControl.stepMin#summary": {
+    "hash": "6bda797eab2c",
+    "en": "Accepted (R's smallest step).",
+    "ja": "受け付けます (R のステップの最小値)。"
+  },
+  "NlminbControl.trace#summary": {
+    "hash": "d36c936bacd2",
+    "en": "Accepted (R's tracing interval; nothing is printed).",
+    "ja": "受け付けます (R の追跡の間隔。何も出力しません)。"
+  },
+  "NlminbControl.xTol#summary": {
+    "hash": "164d3dc37204",
+    "en": "The relative tolerance of the parameters. Default `1.5e-8`.",
+    "ja": "パラメータの相対許容誤差です。既定は `1.5e-8` です。"
+  },
+  "NlminbControl.xfTol#summary": {
+    "hash": "415ee6513d4e",
+    "en": "Accepted (R's false-convergence tolerance).",
+    "ja": "受け付けます (R の偽収束の許容誤差)。"
+  },
+  "NlminbOptions#summary": {
+    "hash": "93ffbae20f34",
+    "en": "Options for {@link nlminb}.",
+    "ja": "{@link nlminb} のオプション"
+  },
+  "NlminbOptions.control#summary": {
+    "hash": "084b7028fa8d",
+    "en": "The control.",
+    "ja": "制御です。"
+  },
+  "NlminbOptions.gradient#summary": {
+    "hash": "6594b29d0742",
+    "en": "The gradient of the objective. Default: central differences.",
+    "ja": "目的関数の勾配です。既定: 中心差分です。"
+  },
+  "NlminbOptions.hessian#summary": {
+    "hash": "5c0867701143",
+    "en": "The hessian of the objective (rows), used to refine the solution.",
+    "ja": "目的関数のヘッセ行列です (行の配列)。解の仕上げに使います。"
+  },
+  "NlminbOptions.lower#summary": {
+    "hash": "fe29bc0d3b9c",
+    "en": "Lower bounds (recycled). Default `-Infinity`.",
+    "ja": "下限です (リサイクルされます)。既定は `-Infinity` です。"
+  },
+  "NlminbOptions.scale#summary": {
+    "hash": "e0588e131eb2",
+    "en": "Accepted (R's scaling of the parameters).",
+    "ja": "受け付けます (R のパラメータの尺度化)。"
+  },
+  "NlminbOptions.upper#summary": {
+    "hash": "434f52fbda9c",
+    "en": "Upper bounds (recycled). Default `Infinity`.",
+    "ja": "上限です (リサイクルされます)。既定は `Infinity` です。"
+  },
+  "NlminbResult#summary": {
+    "hash": "fadea5f7fd90",
+    "en": "Result of {@link nlminb}.",
+    "ja": "{@link nlminb} の結果"
+  },
+  "NlminbResult.convergence#summary": {
+    "hash": "4aa871cb91bf",
+    "en": "0 for success, 1 otherwise.",
+    "ja": "成功なら 0、そうでなければ 1 です。"
+  },
+  "NlminbResult.evaluations#summary": {
+    "hash": "eea98e922e7b",
+    "en": "The evaluations of the objective and of the gradient.",
+    "ja": "目的関数と勾配の評価回数です。"
+  },
+  "NlminbResult.iterations#summary": {
+    "hash": "36e5d1b31f2c",
+    "en": "The number of iterations.",
+    "ja": "反復の回数です。"
+  },
+  "NlminbResult.message#summary": {
+    "hash": "73c2cd3dbbaf",
+    "en": "PORT's message for the kind of ending.",
+    "ja": "終了の種類に対応する PORT のメッセージです。"
+  },
+  "NlminbResult.objective#summary": {
+    "hash": "982250d0ba62",
+    "en": "The objective there.",
+    "ja": "その点における目的関数の値です。"
+  },
+  "NlminbResult.par#summary": {
+    "hash": "559d3261f09b",
+    "en": "The point found.",
+    "ja": "見つかった点です。"
+  },
+  "NlminbResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告"
   },
   "OdeFunc#summary": {
     "hash": "bfdc92a908f9",
@@ -494,6 +774,21 @@
     "en": "Lagrange interpolation in barycentric form through the points (xi, yi). Equivalent to `pracma::barylag()` in R.\nThe points must lie within the range of the nodes.",
     "ja": "点 (xi, yi) を通る、重心形式の Lagrange 補間です。R の `pracma::barylag()` と同等です。\n点は節点の範囲内になければなりません。"
   },
+  "constrOptim#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "constrOptim#@throws": {
+    "hash": "987de9f56cde",
+    "en": "RangeError for a start that is not strictly feasible, dimensions that do not agree, or a gradient-based\n  method without `grad`.",
+    "ja": "始点が厳密には実行可能でない場合、次元が一致しない場合、または勾配を使う方法で `grad` がない場合は RangeError です。"
+  },
+  "constrOptim#summary": {
+    "hash": "c3cde3a3d4f9",
+    "en": "Minimises a function subject to linear inequality constraints ui theta - ci >= 0, by an adaptive logarithmic barrier\naround optim. Equivalent to R's `constrOptim()`. The starting value must be strictly inside the feasible region.\n`value` is f at the solution; the barrier keeps the solution slightly inside the region (about mu away).",
+    "ja": "線形不等式制約 ui theta - ci >= 0 のもとで、optim を用いた適応的な対数障壁法により関数を最小化します。R の `constrOptim()` と同等です。始点は実行可能領域の厳密な内部になければなりません。`value` は解における f の値です。障壁により、解は領域のわずかに内側 (mu 程度) になります。"
+  },
   "grad#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -543,6 +838,36 @@
     "hash": "a5540fc8ad79",
     "en": "Jacobian of a vector function of a vector: row i holds the derivatives of the i-th value. Equivalent to\n`numDeriv::jacobian(func, x, method)` in R.",
     "ja": "ベクトルのベクトル関数のヤコビ行列です: 行 i には、i 番目の値の導関数が入ります。R の\n`numDeriv::jacobian(func, x, method)` と同等です。"
+  },
+  "nlm#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "nlm#@throws": {
+    "hash": "1614563502fd",
+    "en": "RangeError for an empty or missing parameter, a non-finite value at the start, or invalid limits.",
+    "ja": "パラメータが空または欠けている場合、始点で値が有限でない場合、または制限が不正な場合は RangeError です。"
+  },
+  "nlm#summary": {
+    "hash": "ccfaf76e6db6",
+    "en": "Minimises a function by a quasi-Newton method with a line search. Equivalent to R's `nlm()`. f returns a number, or\nan object with the value and its analytic gradient. The estimate agrees with R's to about gradtol (R stops at the\nsame tolerance); the iteration counts are rStats.js's own.",
+    "ja": "直線探索つきの準ニュートン法で関数を最小化します。R の `nlm()` と同等です。f は数値、または値とその解析的な勾配を持つオブジェクトを返します。推定値は R の値と gradtol 程度の範囲で一致します (R も同じ許容誤差で停止します)。反復回数は rStats.js 独自のものです。"
+  },
+  "nlminb#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "nlminb#@throws": {
+    "hash": "038843e2a21e",
+    "en": "RangeError for an empty start, lower > upper, a non-finite objective at the start, or a gradient of the wrong\n  length or with missing values.",
+    "ja": "始点が空の場合、lower > upper の場合、始点で目的関数が有限でない場合、または勾配の長さが違う場合や欠測値を含む場合は RangeError です。"
+  },
+  "nlminb#summary": {
+    "hash": "f422da7472d9",
+    "en": "Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with\nR's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian\nis given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.",
+    "ja": "パラメータの境界のもとで関数を最小化します。R の `nlminb()` と同等です。解は R の許容誤差 (relTol 1e-10、xTol 1.5e-8) の範囲で R と一致します。方法 (L-BFGS-B で、ヘッセ行列を与えた場合は射影ニュートンのステップを用います) とその回数は rStats.js 独自のもので、メッセージは R の PORT のメッセージと同じ種類の終了を示します。"
   },
   "ode#@example": {
     "hash": "f2167be5edf2",
@@ -598,6 +923,21 @@
     "hash": "d7477b776712",
     "en": "Location of the minimum or maximum (R's `minimum` or `maximum`).",
     "ja": "最小値または最大値の位置です (R の `minimum` または `maximum`)。"
+  },
+  "polyroot#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "polyroot#@throws": {
+    "hash": "f6d68d97c38c",
+    "en": "RangeError for a missing or infinite coefficient (\"invalid polynomial coefficient\").",
+    "ja": "係数が欠けている場合や無限大の場合 (\"invalid polynomial coefficient\") は RangeError です。"
+  },
+  "polyroot#summary": {
+    "hash": "1d823936a977",
+    "en": "The (complex) roots of the polynomial z[0] + z[1] x + ... + z[n] x^n. Equivalent to R's `polyroot()`. Returns the real\nand imaginary parts, sorted by increasing modulus (R returns its algorithm's order, roughly the same); roots of a\nzero constant term are exact zeros, trailing zero coefficients are dropped.",
+    "ja": "多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根です。R の `polyroot()` と同等です。実部と虚部を、絶対値の小さい順に並べて返します (R はアルゴリズム固有の順序で返しますが、おおよそ同じです)。定数項が 0 の場合の根は厳密な 0 になり、末尾の 0 の係数は取り除かれます。"
   },
   "spline#@example": {
     "hash": "f2167be5edf2",
