@@ -352,6 +352,29 @@ power.free1way.test and rfree1way; the task's name is the printed method class "
 8. `power.free1way.test` and `rfree1way` (simulation-based Hessian approximation, `nsim = 100`, seeds): read the help page
    only; not explored (stream use).
 
+### 6.8 Implementation time (2026-12-01)
+
+- The candidate formulas, ported to TypeScript with Newton's method (the thetas of each block profiled through the block
+  structure of the Hessian), reproduce R to 1e-8 to 1e-6: the two-sample fits under the four links, ties, a binary
+  response, three groups, weights, Mantel-Haenszel (UCBAdmissions as weights), McNemar (1600 blocks of two), censored
+  data under the four links: coefficients, logLik, vcov, and the Permutation, Wald, LRT and Rao statistics with their
+  p-values; the exact two-sample p-value (0.151981, as wilcox.test's).
+- **The tie of an event and a censoring** (Decisions 23, open in 6.4): the convention "a censored observation tied with
+  an event counts as *before* it" (it adds log(1 - F) at the last event time strictly before) reproduces R's
+  coefficient, logLik and all four statistics on the tie data set (1.37304; Perm Z 1.32268); "censored after events"
+  gave 1.2024. So R's rule is found from its output; Decisions 23's fallback is not needed.
+- **mu other than 0 in the permutation test**: not found. The probe rest133-free1way-mu.R shows that the object's
+  `perm` component (Statistic 1.60303, Expectation 0, Covariance 1.13533) is the same for mu = 0, 0.5, 2 while the
+  summary's z is 1.50446, 1.00442, -0.44184; `negresiduals` are the residuals at the unrestricted MLE. Candidates tried
+  (all from output only): the null model's residuals with the offset (1.01177), the same with the covariance at mu = 0
+  (0.99878), residuals at the MLE thresholds with delta = mu (0.97355; 1.06628 with the covariance at 0), the pooled
+  thresholds with the offset (1.03406), residuals without the offset (1.46815). None matches, so rStats.js uses the first
+  (documented as a difference); the permutation interval of confint (which inverts this test) differs accordingly
+  ((-0.507, 5.876) against R's (-0.439, 3.528)). The Wald, LRT and Rao intervals agree.
+- **Monte Carlo (B > 0)**: neither sample() per replicate within blocks (seeds 1, 2: 0.1625, 0.154 against R's 0.165,
+  0.14) nor r2dtable of the bins x groups table (0.156, 0.146) reproduces R's stream: own draws, documented (Decisions 21).
+- Not done at this time: nbins, MPL_Jeffreys, power.free1way.test, rfree1way.
+
 ## What is left (not done in the time)
 
 - backSpline's end-piece rule (the empirical sign rule is not derived); a derivation would take designed probes with
