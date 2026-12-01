@@ -47,28 +47,20 @@
 - 確認: 文書の試験 (differences・rIndexDoc・formulasDoc・guide・plotting・guide01〜11) 通過、リンクとアンカーの検査、表の
   列数の検査。全体のテストの結果は下の「確認」。
 
-**後でまとめてやる作業 (ユーザーの決定 2026-12-02: どれも直す、ただし今はやらない)**:
-1. **TypeDoc の警告 1492 件をすべてなくす** (選択肢 1「全部に説明を書く」)。CONTRIBUTING の「no warnings」に実態を合わせる。
-   - 内訳: 「does not have any documentation」1485 件 (src/plot 430、src/meta 380、src/models 335、src/timeseries 230、
-     src/htest 76、src/smoothing 13、src/descriptive 12、src/multivariate 7、src/numerics 2) と、下の 2 の 7 件。
-   - 全一覧: `briefs/typedoc-warnings-1.33.txt` (1.33.0 の時点、`npx typedoc@0.28.20` の出力)。
-   - 原因は主に 3 つ: (a) 1 つのコメントで隣の複数のフィールドを説明し、最初のフィールドにしか付かない (候補 519 件を
-     機械的に拾った一覧: `briefs/typedoc-shared-comments-1.33.txt`。StlOptions、ClmPredictResult、ClmmResult、EtsOptions、
-     AutoArimaOptions、描画用のデータの戻り値、meta など)。(b) 戻り値を名前のない入れ子のオブジェクトで書き、中のフィールドに
-     説明がない (`ewmaPlotData` の `meta.nsigmas` など)。(c) 単に説明がない (`EmmprepObject.vb` など)。
-   - 進め方: 分野ごとに TSDoc を書く → `npx typedoc@0.28.20` で減ったことを確かめる → `node scripts/api-ja-extract.mjs` →
-     新しい項目を訳す (数百件。用語集 `docs/ja/api-glossary.md` に従う)。docExamples・rNames・unknownOptions の試験を流す。
-     説明は推測で書かず、実装を読んで値の意味と単位を確かめる。
-2. **型を export していないための警告 7 件**: EtsError・EtsSeason・EtsTrend (`src/timeseries/ets.ts`、EtsSpec から参照)、Params
-   (`src/models/mle.ts`、MleFit.coef)、SmirnovAlternative (`src/htest/core/smirnov.ts`、PsmirnovOptions.alternative)、
-   SurvregTable (`src/models/survreg.ts`、SurvregResult.table)、FnValue (`src/optim/nlm.ts`、nlm の f)。型を entries から
-   export する (コードの変更。公開 API が増えるので CHANGELOG に書く)。説明と訳も。
-3. **エラーの文言に残る古い版**: Grubbs の「Grubbs type N is not supported in rStats.js 1.9.0 (type 10 only)」
-   (`src/htest/grubbs.ts`)、rq と gee の「not supported yet」。版の番号や「yet」を外す。エラーの文言は API に含めない約束
-   (README の Versioning) なので patch の変更でよい。文言を照合している試験があれば合わせる。
-4. **`free1wayConfint` の `test` の既定の説明**: 「Permutation」とだけ書いてあるが、Jeffreys の罰則つきの当てはめ
-   (`MPL_Jeffreys`) では Wald。TSDoc を直して訳し直す。ついでに `line` の `iter` (既定 1)、`alias` の `complete`・`partial`
-   の既定も文書に書く。
+**保留にしていた 4 項目は済んだ** (ユーザーの指示で Sonnet のエージェントに直させた、コミット `15aec34f`): TypeDoc の警告
+1492 → 0 (すべての export した型と、名前のない結果のオブジェクトのフィールドに 1 つずつ説明)、型の export 7 件 (EtsError・
+EtsTrend・EtsSeason・MleParams (内部の Params を改名)・SurvregTable・FnValue・SmirnovAlternative)、エラーの文言の古い版と
+「yet」を削除 (試験 3 つも)、free1wayConfint・line・alias の既定値の説明、日本語 API の訳 (9554 件、未訳・stale 0)。報告は
+`briefs/fix-deferred-1.33.ja.md` (コードから判断できなかった説明の一覧つき)。私の確認: HEAD とビルドを比べて、変わったのは
+エラーの文言と型の export だけ (`rocPlotData` の `best` のキーの順が変わっていたのは元に戻した)。型検査、全体のテスト
+753 ファイル・7177 件、TypeDoc の警告 0、訳の結果のフィールドの誤訳 5 件を直した。**注意**: このエージェントは自分で
+さらにサブエージェントを起こしていた (同時 4 体の指示を超えた可能性。依頼文で禁じていなかった)。
+用語集に足す候補 (エージェントが選んだ訳): layers → 層、rug → ラグ、futility → 無効、イノベーション、情報量規準。
+
+**repo 全体の点検の一覧 (直していない)**: `briefs/check-2026-12.ja.md` (目次と優先順) と `briefs/check-2026-12/` (src・テスト・デモ・
+scripts/CI の 4 つの報告の全文)。ユーザーの決定: まず一覧だけ、互換性を壊すものは報告だけ。**次はこの一覧から、どれを
+どの順・どの版で直すかをユーザーと決める。**
+
 - ほかに未決のもの: accuracy.md の許容誤差の表は、後から足した分野を 1 行にまとめただけ (分野ごとの実際の値は書いていない)。
   手元のブランチ dev/core-1.29 … dev/rest-1.33 は残したまま (消すならユーザーに確認)。
 
