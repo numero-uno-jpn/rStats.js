@@ -48,8 +48,8 @@ Unreleased に)。差は 1.32.0 の 35 ファイルだけ、差異の check 通�
 
 **次は 1.33.0** (最後の版): 下の「1.33.0 の残り」の実装 (ppr、power.free1way.test と rfree1way、free1way の nbins と
 MPL_Jeffreys、Error() 層の proj・modelTables・seContrast、mu ≠ 0 の並べ替え) → 端のケースの包括的な点検 → 手引き第 11 章 →
-版 → ユーザーの確認 → 公開。手元に残っているタグ `pre-rebase/*`・`pre-rebase2/*`・`pre-rebase3/*` (push していない) は、
-消してよいかユーザーに聞く。
+版 → ユーザーの確認 → 公開。手元のタグ `pre-rebase/*`・`pre-rebase2/*`・`pre-rebase3/*` は
+ユーザーの許可で消した (2026-12-01、どれも push していなかった)。
 
 **1.32.0 の公開前の作業の記録 (dev/ts-1.32、`562fa439`):**
 - 端のケースの点検 (ログ ts132 12、`test/ts132edge.test.ts`、R の実験 ts132-edge)。直したもの: structTS・tsSmooth を
