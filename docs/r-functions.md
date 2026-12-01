@@ -124,6 +124,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `confint.nls()` | `nlsConfint` | Wald or profile confidence intervals for nonlinear parameters. |
 | `confint.polr()` | `polrConfint` | Equivalent to R's `confint.polr()`. |
 | `confint()` | `betaregConfint` | Wald confidence intervals of all coefficients of a `betareg` fit. |
+| `stats4::confint()` | `mleConfint` | Profile-likelihood confidence intervals of the free parameters of an mle fit. |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | The wins of each pair of players from a table of wins. |
 | `cv.glmnet()` | `cvGlmnet` | Cross-validate a penalized generalized linear model. |
 | `geepack::geeglm()` | `geeglm` | Fit a marginal generalized estimating equation model. |
@@ -131,6 +132,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `glmnet::glmnet()` | `glmnet` | Fit a penalized generalized linear model path. |
 | `loglin()` | `loglin` | Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting, given the margins to fit (the maximal terms, e.g. |
 | `MASS::loglm()` | `loglm` | Log-linear model given by a formula: a front end to `loglin`. |
+| `stats4::mle()` | `mle` | Maximum likelihood estimation by minimising a minus log-likelihood with optim. |
 | `nnet::multinom()` | `multinom` | Multinomial logistic regression: baseline-category logits for a response with two or more levels, the first level the reference. |
 | `nls()` | `nls` | Nonlinear least-squares regression. |
 | `ordinal::nominal_test()` | `clmNominalTest` | Likelihood-ratio tests of the proportional odds assumption: each term of the location formula moved to the nominal part, one at a time. |
@@ -144,6 +146,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `predict.polr()` | `polrPredict` | Predict ordinal categories or their probabilities for new observations. |
 | `quantreg::predict.rq()` | `rqPredict` | Predict conditional quantiles for new observations. |
 | `predict.rq()` | `rqPredictInterval` | Confidence intervals for conditional quantile predictions using nid or direct quantile refits. |
+| `stats4::profile()` | `mleProfile` | The likelihood profiles of the free parameters of an mle fit, on R's grid. |
 | `MASS::psi.bisquare()` | `psiBisquare` | Tukey's bisquare psi function. |
 | `MASS::psi.hampel()` | `psiHampel` | Hampel's three-part psi function. |
 | `MASS::psi.huber()` | `psiHuber` | Huber's psi function. |
@@ -173,6 +176,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `summary.rlm()` | `rlmSummary` | Coefficient table of a robust fit. |
 | `summary.rq()` | `rqSummary` | Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. |
 | `AER::summary.tobit()` | `tobitSummary` | Summary of a `tobit` fit: the Wald table with the scale and the Wald test of the regression. |
+| `stats4::summary()` | `mleSummary` | The coefficient table of an mle fit: estimates and standard errors of the free parameters, and -2 logLik. |
 | `AER::tobit()` | `tobit` | Tobit regression: a linear model for a response censored at a left and/or right limit, fitted by maximum likelihood with `survreg` on the response clipped to [left, right]. |
 | `ordinal::vcov.clm()` | `clmVcov` | Covariance of the estimated coefficients. |
 | `nnet::vcov.multinom()` | `multinomVcov` | Variance matrix of the coefficients of a multinomial logistic regression. |

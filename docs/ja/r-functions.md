@@ -124,6 +124,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `confint.nls()` | `nlsConfint` | 非線形回帰のパラメータのプロファイルまたは Wald の信頼区間 |
 | `confint.polr()` | `polrConfint` | 順序回帰の傾きのプロファイル尤度または Wald の信頼区間 |
 | `confint()` | `betaregConfint` | ベータ回帰の係数の Wald 信頼区間 |
+| `stats4::confint()` | `mleConfint` | mle の当てはめの自由な母数のプロファイル尤度による信頼区間。 |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | 勝敗の表から対象の組ごとの勝ち数を作る |
 | `cv.glmnet()` | `cvGlmnet` | 罰則つき回帰の交差検証 (分割を与える foldid、lambda.min と lambda.1se) |
 | `geepack::geeglm()` | `geeglm` | 一般化推定方程式 (作業相関 independence・exchangeable・ar1・unstructured・userdefined・fixed、サンドイッチ分散) |
@@ -131,6 +132,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `glmnet::glmnet()` | `glmnet` | 罰則つき一般化線形モデル (lasso・elastic net・ridge) の λ の経路 (gaussian・binomial・poisson・multinomial) |
 | `loglin()` | `loglin` | 反復比例当てはめによる対数線形モデル (分割表の周辺を指定) |
 | `MASS::loglm()` | `loglm` | 式で指定する対数線形モデル (loglin の前処理、データフレームの度数も受ける) |
+| `stats4::mle()` | `mle` | 負の対数尤度を optim で最小にする最尤推定。 |
 | `nnet::multinom()` | `multinom` | 多項ロジスティック回帰 (基準カテゴリに対するロジット) |
 | `nls()` | `nls` | 非線形最小二乗法による回帰 (Gauss-Newton・部分線形の plinear・上下限つきの port、自己開始モデル) |
 | `ordinal::nominal_test()` | `clmNominalTest` | 比例オッズの仮定の尤度比検定: 位置の式の各項を 1 つずつ名義の部分へ移す |
@@ -144,6 +146,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `predict.polr()` | `polrPredict` | 順序回帰の当てはめによる、新しいデータの水準または各水準の確率の予測 |
 | `quantreg::predict.rq()` | `rqPredict` | 分位点回帰の当てはめ値と新しいデータでの予測 |
 | `predict.rq()` | `rqPredictInterval` | 分位点回帰の予測の信頼区間 (nid による none と、τ をずらした当てはめの direct) |
+| `stats4::profile()` | `mleProfile` | mle の当てはめの自由な母数の尤度のプロファイル (R の格子)。 |
 | `MASS::psi.bisquare()` | `psiBisquare` | Tukey の bisquare の psi 関数 (重み・値・微分) |
 | `MASS::psi.hampel()` | `psiHampel` | Hampel の 3 段の psi 関数 (重み・値・微分) |
 | `MASS::psi.huber()` | `psiHuber` | Huber の psi 関数 (重み・値・微分) |
@@ -173,6 +176,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `summary.rlm()` | `rlmSummary` | ロバスト回帰の係数の推定値・標準誤差・t 値の表と残差の尺度 |
 | `summary.rq()` | `rqSummary` | 分位点回帰の係数の要約 (順位検定の反転による区間 rank と、局所の疎さによるサンドイッチの nid) |
 | `AER::summary.tobit()` | `tobitSummary` | Tobit 回帰の要約 (Wald の表・尺度・回帰の Wald 検定) |
+| `stats4::summary()` | `mleSummary` | mle の当てはめの係数表: 自由な母数の推定値と標準誤差、-2 logLik。 |
 | `AER::tobit()` | `tobit` | Tobit 回帰 (下限・上限で打ち切られた応答の回帰、survreg の上に作る) |
 | `ordinal::vcov.clm()` | `clmVcov` | 累積リンクモデルの推定値の共分散 |
 | `nnet::vcov.multinom()` | `multinomVcov` | 多項ロジスティック回帰の係数の分散行列 |

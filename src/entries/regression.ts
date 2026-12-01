@@ -249,3 +249,7 @@ export {
   SSlogis, SSfpl, SSmicmen, SSasymp, SSasympOff, SSasympOrig, SSbiexp, SSfol, SSgompertz, SSweibull, getInitial,
   type SelfStartValue,
 } from "../models/selfStart.js";
+export {
+  mle, mleSummary, mleProfile, mleConfint,
+  type MleOptions, type MleFit, type MleProfileOptions, type MleProfile, type MleConfintOptions,
+} from "../models/mle.js";

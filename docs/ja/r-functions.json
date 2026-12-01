@@ -799,5 +799,9 @@
   "SSfol": "1 次のコンパートメントモデルとその勾配。",
   "SSgompertz": "Gompertz のモデルとその勾配。",
   "SSweibull": "Weibull の成長のモデルとその勾配。",
-  "getInitial": "自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。"
+  "getInitial": "自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。",
+  "mle": "負の対数尤度を optim で最小にする最尤推定。",
+  "mleSummary": "mle の当てはめの係数表: 自由な母数の推定値と標準誤差、-2 logLik。",
+  "mleProfile": "mle の当てはめの自由な母数の尤度のプロファイル (R の格子)。",
+  "mleConfint": "mle の当てはめの自由な母数のプロファイル尤度による信頼区間。"
 }
