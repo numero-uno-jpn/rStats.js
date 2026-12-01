@@ -184,8 +184,8 @@ reviewed one by one:
     vector-valued parameters left out.
 14. mle's confint: the exact roots of the profile likelihood by default, R's grid and spline interpolation through an
     option (`method: "r"`), `profile` returning R's grid; NA where the level is not reached, as R.
-15. mle: method, lower, upper and control passed to optim (BFGS by default, L-BFGS-B with bounds, Brent for one bounded
-    parameter); fixed parameters out of vcov, summary and confint.
+15. mle: method, lower, upper and control passed to optim (BFGS by default, L-BFGS-B with bounds, as R; Brent only when
+    given: revised while implementing, R does not choose it); fixed parameters out of vcov, summary and confint.
 16. mle's vcov: optimHess; a singular hessian an error with a clear message.
 
 Scope: print.level accepted and ignored; nlm's analytic hessian attribute not used in the steps (only the gradient);

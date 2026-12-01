@@ -834,6 +834,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `numDeriv::hessian()` | `hessian` | Hessian matrix of a scalar function of a vector, by Richardson extrapolation. |
 | `integrate()` | `integrate` | Integral of a function of one variable over a finite or infinite range. |
 | `numDeriv::jacobian()` | `jacobian` | Jacobian of a vector function of a vector: row i holds the derivatives of the i-th value. |
+| `nlm()` | `nlm` | Minimises a function by a quasi-Newton method with a line search. |
 | `deSolve::ode()` | `ode` | Solve the initial value problem y' = func(t, y, parms), y(times[0]) = y, with one fixed step per interval of `times`. |
 | `optim()` | `optim` | General-purpose minimisation of `fn` from the starting point `par`. |
 | `optimHess()` | `optimHess` | Numerically differentiated Hessian of fn at par, from central differences of the gradient. |
