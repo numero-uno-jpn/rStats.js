@@ -855,5 +855,7 @@
   "free1waySummary": "free1way の係数の表と 4 つの検定。",
   "free1wayConfint": "free1way の係数の信頼区間 (検定の反転、PI・OVL)。",
   "rfree1way": "半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。",
-  "powerFree1wayTest": "free1way の Wald 検定の検出力、または必要な大きさやずれ (期待情報量を正確に計算)。"
+  "powerFree1wayTest": "free1way の Wald 検定の検出力、または必要な大きさやずれ (期待情報量を正確に計算)。",
+  "ppr": "射影追跡回帰 (Friedman の SMART。R とはおおまかに一致)。",
+  "pprPredict": "ppr の当てはめの予測。"
 }

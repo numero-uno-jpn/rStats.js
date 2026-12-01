@@ -21,8 +21,8 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (55)
 - [Where R fails and rStats.js returns a value](#r-fails) (255)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (135)
-- [Deliberate differences](#design-choice) (428)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (136)
+- [Deliberate differences](#design-choice) (430)
 - [Behaviour matched to R](#matched) (44)
 - [Not supported](#unsupported) (24)
 - [Notes](#note) (4)
@@ -732,6 +732,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D0141 |  | epiR's `epi.tests(method = "wilson")`: the lower limit at x = 0 | **R:** −2.8e-17 (rounding of centre − half)<br>**rStats.js:** 0 (binomCI's Wilson limits) | R: epiR |
 | D0159 |  | `poisson.test(2^53 + 2, r = 2^53 + 2, alternative = "greater")` (beyond 2^53, x - 1 rounds) | **R:** 0.50000000980826 (P[X >= x] as ppois(x - 1, upper) with a rounded x - 1)<br>**rStats.js:** 0.50000000140118 = P[X > x] + dpois(x), true 1/2 + 1/(3 sqrt(2 pi x)) to first order; also the upper tails of the two-sided p-value (issue #323) | R: base R |
 | D0160 |  | `binom.test(2^53, 2^54, alternative = "greater")`, `binom.test(2^53 + 2, 2^54 + 4, alternative = "greater")` (beyond 2^53, x - 1 or n - (x - 1) rounds) | **R:** 0.5, 0.500000011889406 (pbinom(x - 1, upper) with a rounded argument)<br>**rStats.js:** 0.5000000029723516 = P[X > x] + dbinom(x) (true 1/2 + dbinom(n/2)/2); also the upper tails of the two-sided p-value (issue #324) | R: base R |
+| D0947 | 1.33.0 | powerFree1wayTest | uses the exact expected (Fisher) information at the true shifts (from the design's class probabilities, the steps profiled out); R's power.free1way.test approximates it by `nsim` simulated data sets, so R's power varies with the seed by about 1 % (nsim 100) and approaches rStats.js's as nsim grows (within 0.1 % at 3000 for every design tried). R fails to bracket the shift for some powers ("did not succeed extending the interval endpoints"); rStats.js solves it. | R: base R |
 
 <a id="r-inaccurate-multiple-comparisons"></a>
 
@@ -984,6 +985,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0681 |  | Constant Grubbs samples | the statistics and p-value are undefined, so rStats.js returns NaN for the p-value. R returns 0 here; this is the one R defect identified for these 1.9.0 tests. | R: base R |
 | D0941 | 1.33.0 | free1way | coefficients, log-likelihood, covariance and the Permutation, Wald, LRT and Rao statistics agree with R's (Newton's method on the empirical likelihood; a censoring tied with an event counts as before it, as R's output shows). Fractional weights work (R fails: "NA/NaN gradient evaluation"); a separation is flagged with a warning (R reports a huge finite estimate); infinite responses are a clear error (R: "'breaks' are not unique"). The Monte Carlo p-value (B > 0) uses rStats.js's stream in its own way: not R's values for the same seed. | R: base R |
 | D0942 | 1.33.0 | free1way with mu other than 0 | the permutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found from its output; six candidates tried), and so does the permutation interval of free1wayConfint. With mu = 0 (the default) the permutation test agrees with R's (the Wilcoxon, Kruskal-Wallis, Friedman, McNemar and Mantel-Haenszel tests for the logit link). | R: base R |
+| D0948 | 1.33.0 | free1way's MPL_Jeffreys | maximises l + 0.5 c log det I over all the parameters (found from R's output, with R's vcov at the penalised estimate). Where classes hold few observations the penalised likelihood is flat (c = 1) or unbounded (c > 1) as two steps meet, and R's estimate is where its optimiser stops: rStats.js's differs there (it warns, or fails where unbounded); well-defined cases (c < 1, or tables with large counts such as UCBAdmissions) agree, with rStats.js's penalised logLik slightly higher than R's. | R: base R |
 
 <a id="design-choice-multiple-comparisons"></a>
 
@@ -1048,7 +1050,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0527 |  | `vcovCL`'s default type is HC1 for an lm and HC0 for a glm | as sandwich's (a glm is not an lm for its test). | R: sandwich |
 | D0528 |  | `coeftest` and `coefci` | a covariance with a negative, NaN or infinite variance is a RangeError (R gives NaN standard errors with `NaNs produced`, or carries NaN and Infinity through to the statistics and p-values), and so is a `level` outside [0, 1] (R gives NaN limits). Only the diagonal is used, as R's: the matrix is not checked for symmetry. The `vcov` option takes a matrix (matched by position; it must be p × p, or k × k for the coefficients that are not aliased, where R recycles), the result of `vcovHC` or `vcovCL` (matched by name) or a function of the fit; options of the covariance function are passed by closing over them instead of R's `...`. `parm` takes 0-based indices. As lmtest, a glm gets z tests and normal quantiles by default for every family. | R: lmtest |
 | D0892 | 1.29.0 | One residual degree of freedom | with n = p + 1 every fit without a row is exact, so sigma(i) is 0 / 0; rStats.js gives NaN for sigma(i) and every measure that needs it (dfbetas, dffits, covratio, rstudent, also `lmRstudent`) in every row. R gives NaN for some rows and Inf or 0 for others, as rounding falls. | R: base R |
-| D0939 | 1.33.0 | proj, modelTables, seContrast, alias, dummyCoef | take the fit's `data` as an argument (rStats.js fits do not keep their model frame) and do not cover fits with Error() strata. modelTables of a weighted fit is an error (R returns tables unlike the help page's); dummyCoef of a term of several numeric columns (poly) gives all its coefficients (R's table is incomplete); proj gives zero rows for observations of weight 0 (R fails). | R: base R |
+| D0939 | 1.33.0 | proj, modelTables, seContrast, alias, dummyCoef | take the fit's `data` as an argument (rStats.js fits do not keep their model frame; proj, modelTables and seContrast also cover fits with Error() strata, as R's aovlist methods). modelTables of a weighted fit is an error (R returns tables unlike the help page's); dummyCoef of a term of several numeric columns (poly) gives all its coefficients (R's table is incomplete); proj gives zero rows for observations of weight 0 (R fails). | R: base R |
 
 <a id="design-choice-generalized-linear-models"></a>
 
@@ -1377,6 +1379,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0909 | 1.30.0 | supsmu | the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not always at its start or with weights, where R's rule was not found). With tied x and the default span "cv" the result differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and "cv" without ties agree with R). | R: base R |
 | D0910 | 1.30.0 | Errors where R's behaviour is an accident | ksmooth with x and y of different lengths (R reads beyond y), ksmooth with a decreasing range.x (R: NA everywhere), smooth.spline with lambda = 0 or beyond 1e10; smoothEnds on fewer than three values returns them (R: internal errors). | R: base R |
 | D0935 | 1.33.0 | bs, ns | R's knots (type-7 quantiles, a fractional df as R's, knots on a boundary moved inside by 1/8 of the gap to the nearest knot, found from R's output) and bases; unlike R, ns with interior knots outside the boundary knots is a clear error (R: "NA/NaN/Inf in foreign function call"). (bs and ns inside formulas still truncate a fractional df.) | R: splines |
+| D0946 | 1.33.0 | ppr | is built from Friedman's description of SMART with rStats.js's smoothers (supsmu, smoothSpline): R's fits come from SMART's Fortran search, which R's help page calls extremely sensitive to the compiler and which moves with the data's order and ties (R's gof on rock changes by 40 % when the rows are reversed). rStats.js's gof is within a few per cent of R's on smooth data without ties (1 to 3 % with supsmu, 0.1 % with splines of given df); with `gcvspline` its GCV chooses the ridge functions' smoothness as smooth.spline does, which can give many more degrees of freedom than R's own spline in ppr (20 against 4 on a test set). | R: splines |
 
 <a id="design-choice-plot-data"></a>
 
@@ -1725,7 +1728,7 @@ Features of R that rStats.js does not offer.
 | D0911 | 1.30.0 |  | Not offered: smooth.spline's keep.stuff, auxM and the exactness of cv = TRUE with tied x (Brent's path differs from R's on a flat criterion); scatter.smooth as a plot (loessSmooth gives its curve); the plot methods; sparse output. |  |
 | D0921 | 1.31.0 |  | Not offered: nlm's print.level and the use of an analytic hessian in its steps (accepted gradients only); nlminb's step.min, step.max, sing.tol, xf.tol, scale.init, diff.g (accepted without effect); mle's vector-valued parameters, update and plot; polyroot with complex coefficients. |  |
 | D0934 | 1.32.0 |  | Not offered: fft of arrays of more than one dimension; complex input of convolve; spec.ar and StructTS for several series; tsSmooth of an arima fit (R: no method either); KalmanLike's nit >= 1; the plots themselves (spectrum, cpgram, tsdiag). |  |
-| D0944 | 1.33.0 |  | Not offered (yet): ppr; power.free1way.test and rfree1way; free1way's nbins and MPL_Jeffreys; the ANOVA helpers on fits with Error() strata; the formula method of interpSpline and the plots. |  |
+| D0944 | 1.33.0 |  | Not offered: ppr with several responses (`ww`); rfree1way's `offset`; the formula method of interpSpline; the plots. |  |
 
 <a id="note"></a>
 

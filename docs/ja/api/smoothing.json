@@ -339,6 +339,116 @@
     "en": "The period of a periodic spline.",
     "ja": "周期的スプラインの周期です。"
   },
+  "PprOptions#summary": {
+    "hash": "e301c474246f",
+    "en": "Options for {@link ppr}.",
+    "ja": "{@link ppr} のオプションです。"
+  },
+  "PprOptions.bass#summary": {
+    "hash": "881a8df080a1",
+    "en": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`.",
+    "ja": "supsmu の bass です (0〜10。範囲の外は R と同じく 0)。既定は `0`。"
+  },
+  "PprOptions.df#summary": {
+    "hash": "650e7c50ef39",
+    "en": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`.",
+    "ja": "\"spline\" のときの各リッジ関数の等価自由度です。既定は `5`。"
+  },
+  "PprOptions.gcvpen#summary": {
+    "hash": "9e9758c0a7f6",
+    "en": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`.",
+    "ja": "\"gcvspline\" のときの、GCV での自由度 1 つあたりの罰則です。既定は `1`。"
+  },
+  "PprOptions.maxTerms#summary": {
+    "hash": "7b52511c3e61",
+    "en": "The number of terms to build before removing them down to nterms. Default `nterms`.",
+    "ja": "nterms まで減らす前に作る項の数です。既定は `nterms`。"
+  },
+  "PprOptions.nterms#summary": {
+    "hash": "50c1a5dc6586",
+    "en": "The number of terms of the final model.",
+    "ja": "最終的なモデルの項の数です。"
+  },
+  "PprOptions.optlevel#summary": {
+    "hash": "97d362e52198",
+    "en": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions).",
+    "ja": "項を当てはめ直す程度です。0 (しない)、1 (リッジ関数と係数)、2 (既定) または 3 (方向も)。"
+  },
+  "PprOptions.smMethod#summary": {
+    "hash": "c5947e852976",
+    "en": "The smoother of the ridge functions: \"supsmu\" (default), \"spline\" (with `df`) or \"gcvspline\".",
+    "ja": "リッジ関数の平滑化です。\"supsmu\" (既定)、\"spline\" (`df` を使う)、\"gcvspline\" のいずれかです。"
+  },
+  "PprOptions.span#summary": {
+    "hash": "f575c7a94a04",
+    "en": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R).",
+    "ja": "supsmu のスパンです。0 (既定) で交差検証、または 1 までの値 (それより大きい値は R と同じく 1)。"
+  },
+  "PprOptions.weights#summary": {
+    "hash": "211cd8f3c5dd",
+    "en": "Case weights (non-negative). Default: equal.",
+    "ja": "ケースの重み (非負) です。既定は等しい重み。"
+  },
+  "PprResult#summary": {
+    "hash": "6758cd7fc698",
+    "en": "Result of {@link ppr}.",
+    "ja": "{@link ppr} の結果です。"
+  },
+  "PprResult.alpha#summary": {
+    "hash": "b71d6f204568",
+    "en": "The directions: one column of unit length per term (variables x terms).",
+    "ja": "方向です。項ごとに長さ 1 の列 (変数 x 項) です。"
+  },
+  "PprResult.beta#summary": {
+    "hash": "7352ce02145e",
+    "en": "The coefficients of the terms (on the scale of the standardised response).",
+    "ja": "項の係数です (標準化した応答の尺度)。"
+  },
+  "PprResult.edf#summary": {
+    "hash": "e3af4aef7ad1",
+    "en": "The equivalent degrees of freedom of each ridge function (the spline methods; 0 for supsmu).",
+    "ja": "各リッジ関数の等価自由度です (スプラインの方法。supsmu では 0)。"
+  },
+  "PprResult.fitted#summary": {
+    "hash": "240bfb1e6c0c",
+    "en": "The fitted values and residuals.",
+    "ja": "当てはめ値と残差です。"
+  },
+  "PprResult.gof#summary": {
+    "hash": "1e4774f1a32c",
+    "en": "The weighted residual sum of squares of the model.",
+    "ja": "モデルの重みつき残差平方和です。"
+  },
+  "PprResult.gofn#summary": {
+    "hash": "ae4325b98b38",
+    "en": "The weighted residual sum of squares for 1, 2, ..., maxTerms terms (0 below nterms).",
+    "ja": "項の数 1, 2, ..., maxTerms ごとの重みつき残差平方和です (nterms より少ない所は 0)。"
+  },
+  "PprResult.mu#summary": {
+    "hash": "fc67e5cc0a9d",
+    "en": "The number of terms and the maximum number.",
+    "ja": "項の数と、その最大の数です。"
+  },
+  "PprResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告です。"
+  },
+  "PprResult.xNames#summary": {
+    "hash": "aaac53deb0fe",
+    "en": "The names of the variables.",
+    "ja": "変数の名前です。"
+  },
+  "PprResult.yb#summary": {
+    "hash": "b861f415b229",
+    "en": "The weighted mean of the response.",
+    "ja": "応答の重みつき平均です。"
+  },
+  "PprResult.ys#summary": {
+    "hash": "259f039e49f4",
+    "en": "The root mean square of the response about yb.",
+    "ja": "yb のまわりの応答の二乗平均平方根です。"
+  },
   "PredictLoessOptions#summary": {
     "hash": "8a7731d3fd9c",
     "en": "Options for {@link predictLoess}.",
@@ -923,6 +1033,36 @@
     "hash": "3ed790d440fd",
     "en": "The polynomial form of a spline (npolySpline from nbSpline, ppolySpline from pbSpline). Equivalent to\n`splines::polySpline()` in R.",
     "ja": "スプラインの多項式形式です (nbSpline からは npolySpline、pbSpline からは ppolySpline)。`splines::polySpline()` と同等です。"
+  },
+  "ppr(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ppr(0)#@throws": {
+    "hash": "1b4a93fa488d",
+    "en": "RangeError for missing values, weights of the wrong length or negative, nterms < 1 or nterms > maxTerms.",
+    "ja": "欠測値がある場合、重みの長さが違うか負の場合、nterms < 1 または nterms > maxTerms の場合は RangeError です。"
+  },
+  "ppr(0)#summary": {
+    "hash": "b3b65fc41d99",
+    "en": "Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.",
+    "ja": "1 つの応答の射影追跡回帰 y = yb + ys sum_m beta_m f_m(alpha_m' x) です。R の `ppr()` と同等です。Friedman の SMART の手順を rStats.js の平滑化で組んでいます。R の当てはめは SMART の Fortran の探索から得られ、データの順序・同順位・コンパイラに左右されるので、rStats.js の方向と gof は R とおおまかにしか一致しません (同順位のない滑らかなデータで数パーセント以内)。予測変数の行列と応答、または式とデータフレームで与えます。"
+  },
+  "ppr(1)#summary": {
+    "hash": "1266308e006c",
+    "en": "Projection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).",
+    "ja": "式とデータフレームによる射影追跡回帰です (数値の予測変数。R の式のメソッド)。"
+  },
+  "pprPredict#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "pprPredict#summary": {
+    "hash": "ad53b7c2bc55",
+    "en": "Predictions of a ppr fit at new rows of the predictors: each ridge function interpolated linearly between the fitted\ncases and held constant beyond them. Equivalent to R's `predict.ppr()`.",
+    "ja": "ppr の当てはめの、予測変数の新しい行での予測です。各リッジ関数を当てはめたケースの間で線形に補間し、その外では一定に保ちます。R の `predict.ppr()` と同等です。"
   },
   "predictBasis#@example": {
     "hash": "f2167be5edf2",

@@ -459,3 +459,16 @@ The checks are test/rest133free1way2.test.ts.
 - offset (rfree1way) is not offered (its sign and use were not probed).
 
 The checks are test/rest133powerfree1way.test.ts.
+
+## 10. ppr (session 52, 2026-12-01; rest133-rock.R for the data)
+
+Implemented from Friedman's description of SMART and R's help page (src/smoothing/ppr.ts): standardised response (yb,
+ys: R's), terms added up to max.terms with Gauss-Newton steps on each direction from the least-squares start, the
+ridge functions smoothed by supsmu or smoothSpline and standardised, backfitting by optlevel, backward removal of the
+smallest |beta| down to nterms. R's gof is the weighted residual sum of squares, not divided (sim nt1: 1.61080 = the
+RSS of R's fitted values). On section 5's simulated data (no ties): gof 1.5925 against R's 1.6108 (1 term), 0.7783
+against 0.8011 (2 terms), directions within 0.02 to 0.06; splines with df 6: 0.91889 against 0.91974; gcvspline: 0.597
+against 0.952 (the second term's GCV gives 20 df against R's 4.1: R's internal spline chooses differently; recorded in
+D0946). rock (ties): within the range R's own fit spans under row orders. Properties tested: unit directions, fitted =
+yb + ys sum beta f, gof = the residual sum of squares, predictions at the cases = the fitted values, invariance to the
+scale of x, of y (gof by c^2) and of the weights.

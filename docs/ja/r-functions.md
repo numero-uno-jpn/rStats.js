@@ -210,7 +210,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `splines::ns()` | `ns` | 自然 3 次スプラインの基底。 |
 | `splines::periodicSpline()` | `periodicSpline` | 周期的な補間スプライン。 |
 | `splines::polySpline()` | `polySpline` | スプラインの多項式表現。 |
+| `ppr()` | `ppr` | 射影追跡回帰 (Friedman の SMART。R とはおおまかに一致)。 |
 | `predict.loess()` | `predictLoess` | loess の当てはめの新しい点での予測。 |
+| `predict.ppr()` | `pprPredict` | ppr の当てはめの予測。 |
 | `predict.smooth.spline()` | `predictSmoothSpline` | 平滑化スプラインの新しい x での値 (または導関数)。 |
 | `predict()` | `predictBasis` | 当てはめた結び目による新しい x での基底。 |
 | `predict()` | `predictSpline` | スプラインの値と導関数。 |

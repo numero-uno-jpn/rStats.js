@@ -13,12 +13,16 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - **Splines** (in `/smoothing`): `bs`, `ns`, `predictBasis`, `splineDesign`, `interpSpline`, `periodicSpline`,
   `polySpline`, `predictSpline`, `backSpline`, `splineKnots`, `splineOrder`.
-- **ANOVA helpers** (in `/regression`): `proj`, `modelTables`, `seContrast`, `replications`, `alias`, `dummyCoef`; and
-  Tukey's resistant line `line`.
+- **ANOVA helpers** (in `/regression`): `proj`, `modelTables`, `seContrast` (also for aov fits with Error() strata, as
+  R's aovlist methods), `replications`, `alias`, `dummyCoef`; and Tukey's resistant line `line`.
 - **free1way** (in `/tests`): the semiparametric one-way layout of R 4.6 with blocks, censoring and weights, its four
-  tests (`free1waySummary`) and intervals (`free1wayConfint`, also PI/AUC and OVL).
+  tests (`free1waySummary`) and intervals (`free1wayConfint`, also PI/AUC and OVL); `nbins` (R's quantile classes) and
+  `MPL_Jeffreys` (the Jeffreys-penalised likelihood); `rfree1way` (R's draws after the same seed) and
+  `powerFree1wayTest` (power, sample size or shift from the exact expected information, R's simulated value its limit).
+- **ppr** with `pprPredict` (in `/smoothing`): projection pursuit regression of one response from Friedman's SMART
+  with rStats.js's smoothers (supsmu, smoothing splines), agreeing with R's roughly (a few per cent on data without
+  ties; R's own fit is sensitive to the data's order and ties).
 - **medpolish** (in `/descriptive`).
-- Not yet: ppr, power.free1way.test, rfree1way, free1way's nbins and MPL_Jeffreys, the ANOVA helpers on Error() strata.
 
 ## 1.32.0 - 2026-12-01
 

@@ -210,7 +210,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `splines::ns()` | `ns` | The basis of a natural cubic spline. |
 | `splines::periodicSpline()` | `periodicSpline` | The periodic interpolation spline through (x, y) with the given period. |
 | `splines::polySpline()` | `polySpline` | The polynomial form of a spline. |
+| `ppr()` | `ppr` | Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). |
 | `predict.loess()` | `predictLoess` | Predictions of a loess fit at new points. |
+| `predict.ppr()` | `pprPredict` | Predictions of a ppr fit at new rows of the predictors: each ridge function interpolated linearly between the fitted cases and held constant beyond them. |
 | `predict.smooth.spline()` | `predictSmoothSpline` | Values of a smoothing spline at new x. |
 | `predict()` | `predictBasis` | The basis evaluated at new x with the knots of a fitted one. |
 | `predict()` | `predictSpline` | Evaluates a spline object at x. |
