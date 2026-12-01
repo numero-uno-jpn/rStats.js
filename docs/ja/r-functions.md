@@ -835,6 +835,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `integrate()` | `integrate` | 有限または無限の範囲での 1 変数関数の積分 |
 | `numDeriv::jacobian()` | `jacobian` | ベクトルのベクトル関数のヤコビ行列: 第 i 行は i 番目の値の導関数 |
 | `nlm()` | `nlm` | 直線探索つきの準ニュートン法による制約のない最小化。 |
+| `nlminb()` | `nlminb` | 母数に境界のある関数の最小化。 |
 | `deSolve::ode()` | `ode` | 初期値問題 y' = func(t, y, parms)、y(times[0]) = y の解 (`times` の各区間で固定の 1 ステップ) |
 | `optim()` | `optim` | 開始点 `par` からの `fn` の汎用の最小化 |
 | `optimHess()` | `optimHess` | 勾配の中心差分による、par での fn の数値微分によるヘッセ行列 |

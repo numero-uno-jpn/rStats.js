@@ -20,6 +20,7 @@ export type { DerivOptions } from "../numerics/deriv.js";
 export { optim, optimHess } from "../optim/optim.js";
 export { polyroot } from "../numerics/polyroot.js";
 export { nlm, type NlmOptions, type NlmResult } from "../optim/nlm.js";
+export { nlminb, type NlminbOptions, type NlminbControl, type NlminbResult } from "../optim/nlminb.js";
 export { constrOptim, type ConstrOptimOptions, type ConstrOptimResult } from "../optim/constrOptim.js";
 export type { OptimControl, OptimMethod, OptimOptions, OptimResult } from "../optim/optim.js";
 // Types used by the functions above, also exported from the root and the other subpaths
