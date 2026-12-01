@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 945 件 (箇条書き 543、表の行 402)、報告 44 件。
+項目 945 件 (箇条書き 543、表の行 402)、報告 62 件。
 
 ## 分類ごと
 
@@ -80,16 +80,16 @@
 | 確率分布 (`distributions`) | 162 | 57 | 55 | 4 | 37 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 38 |  | 14 |  | 22 |  | 2 |  |
 | 特殊関数 (`special-functions`) | 29 | 8 | 16 |  | 1 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 36 | 4 | 12 |  | 17 | 3 |  |  |
+| 記述統計 (`descriptive-statistics`) | 37 | 4 | 12 |  | 18 | 3 |  |  |
 | データフレーム (`data-frames`) | 11 |  |  | 1 | 8 |  | 2 |  |
-| 検定 (`hypothesis-tests`) | 131 | 34 | 37 | 12 | 38 | 9 | 1 |  |
+| 検定 (`hypothesis-tests`) | 134 | 34 | 37 | 13 | 40 | 9 | 1 |  |
 | 多重比較 (`multiple-comparisons`) | 20 | 4 | 4 |  | 10 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 29 | 3 | 15 | 4 | 7 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 21 | 5 | 4 | 2 | 9 |  | 1 |  |
-| 線形モデルと分散分析 (`linear-models-and-anova`) | 60 | 5 | 21 | 1 | 31 |  | 2 |  |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 61 | 5 | 21 | 1 | 32 |  | 2 |  |
 | 一般化線形モデル (`generalized-linear-models`) | 61 | 8 | 20 | 4 | 22 | 4 | 1 | 2 |
 | モデル選択 (`model-selection`) | 8 |  |  |  | 6 | 1 | 1 |  |
-| 回帰 (`regression`) | 58 | 3 | 7 |  | 44 | 3 | 1 |  |
+| 回帰 (`regression`) | 59 | 3 | 7 |  | 45 | 3 | 1 |  |
 | 混合モデル (`mixed-models`) | 42 |  | 6 |  | 34 |  | 2 |  |
 | 生存時間解析 (`survival-analysis`) | 75 | 2 | 15 | 2 | 53 | 1 | 2 |  |
 | メタ分析 (`meta-analysis`) | 22 | 4 | 1 |  | 15 |  | 2 |  |
@@ -97,12 +97,12 @@
 | 因果推論 (`causal-inference`) | 35 |  | 3 |  | 31 |  | 1 |  |
 | 多変量解析 (`multivariate-analysis`) | 25 |  | 1 |  | 24 |  |  |  |
 | 時系列 (`time-series`) | 32 | 1 | 1 | 12 | 17 | 1 |  |  |
-| 平滑化 (`smoothing`) | 11 |  |  | 3 | 6 |  | 1 | 1 |
+| 平滑化 (`smoothing`) | 17 |  | 1 | 5 | 9 |  | 1 | 1 |
 | 描画用のデータ (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
 | 線形代数 (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
 | 数値計算 (`numerical-methods`) | 46 |  | 25 | 6 | 7 | 6 | 2 |  |
-| 式 (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
-| 全般 (ライブラリ全体) (`general`) | 16 |  | 1 | 3 | 8 |  | 4 |  |
+| 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
+| 全般 (ライブラリ全体) (`general`) | 7 |  |  |  | 3 |  | 4 |  |
 
 ## R のパッケージごと
 
@@ -275,6 +275,24 @@
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | 文案あり |  | 2026-12-01 | D0805 |
 | [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | 受理・議論中 | 2026-11-09 | 2026-12-01 | D0061 |
 | [R044](https://github.com/robjhyndman/forecast/issues/1340) | forecast | Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A)) | 修正済み | 2026-11-27 | 2026-12-01 | D0801 |
+| R045 | R (stats) | lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s | 文案あり |  |  | D0893 |
+| R046 | R (stats) | psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0 | 文案あり |  |  | D0898 |
+| R047 | R (stats) | loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p) | 文案あり |  |  | D0904 |
+| R048 | R (stats) | smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage | 文案あり |  |  | D0907 |
+| R049 | R (stats) | runmed(na.action = "na.omit") returns shifted values and uninitialised memory | 文案あり |  |  | D0908 |
+| R050 | R (stats) | nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there | 文案あり |  |  | D0913 |
+| R051 | R (stats) | nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function | 文案あり |  |  | D0915 |
+| R052 | R (stats) | constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration | 文案あり |  |  | D0917 |
+| R053 | R (stats) | nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest | 文案あり |  |  | D0923 |
+| R054 | R (stats) | convolve(type = "filter") drops values when y has length 1 and returns an empty vector when n = m = 1 | 文案あり |  |  | D0924 |
+| R055 | R (stats) | StructTS: with missing values loglik multiplies the Gaussian part by n/N | 文案あり |  |  | D0929 |
+| R056 | R (stats) | makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error | 文案あり |  |  | D0931 |
+| R057 | R (stats) | ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values | 文案あり |  |  | D0933 |
+| R058 | R (stats) | acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients | 文案あり |  |  | D0933 |
+| R059 | R (splines) | splineDesign silently treats a negative derivs as 0 | 文案あり |  |  | D0936 |
+| R060 | R (splines) | interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails | 文案あり |  |  | D0937 |
+| R061 | R (splines) | backSpline of a decreasing interpolation spline returns a meaningless inverse | 文案あり |  |  | D0938 |
+| R062 | R (stats) | free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts) | 文案あり |  |  | D0943 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -320,22 +338,22 @@
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D0890 | 確定 | pROC | R005 | pROC: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の median は pROC の中央の値 (反復の中央値) です … |
-| D0893 | 疑い | base-r |  | てこ比が 1 の行 (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた sqrt(d / (d - 1)) s … |
-| D0898 | 疑い |  |  | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
-| D0904 | 疑い | base-r |  | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
-| D0907 | 疑い | base-r |  | smooth (tukeySmooth): R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また endrule "copy" の複合の種類では、S を … |
-| D0908 | 疑い |  |  | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
-| D0913 | 疑い | base-r |  | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
-| D0915 | 疑い |  |  | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
-| D0917 | 疑い |  |  | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
-| D0923 | 疑い |  |  | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
-| D0924 | 疑い | base-r |  | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
-| D0929 | 疑い | base-r |  | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
-| D0931 | 疑い |  |  | Kalman の関数と makeArima: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA は非定常な AR 部分に負や無限の Pn … |
-| D0933 | 疑い |  |  | armaAcf と acf2Ar: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE で … |
-| D0936 | 疑い | splines |  | splineDesign の負の derivs: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の sparse = TRUE) は含めません。 |
-| D0938 | 疑い | splines |  | 減少するスプラインの backSpline: R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく 逆にします (y -> -y … |
-| D0943 | 疑い | base-r |  | R の free1way と options(contrasts): Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752 対 … |
+| D0893 | 疑い | base-r | R045 | てこ比が 1 の行 (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた sqrt(d / (d - 1)) s … |
+| D0898 | 疑い |  | R046 | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
+| D0904 | 疑い | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
+| D0907 | 疑い | base-r | R048 | smooth (tukeySmooth): R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また endrule "copy" の複合の種類では、S を … |
+| D0908 | 疑い |  | R049 | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
+| D0913 | 疑い | base-r | R050 | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
+| D0915 | 疑い |  | R051 | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
+| D0917 | 疑い |  | R052 | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
+| D0923 | 疑い |  | R053 | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
+| D0924 | 疑い | base-r | R054 | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
+| D0929 | 疑い | base-r | R055 | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
+| D0931 | 疑い |  | R056 | Kalman の関数と makeArima: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA は非定常な AR 部分に負や無限の Pn … |
+| D0933 | 疑い |  | R057, R058 | armaAcf と acf2Ar: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE で … |
+| D0936 | 疑い | splines | R059 | splineDesign の負の derivs: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の sparse = TRUE) は含めません。 |
+| D0938 | 疑い | splines | R061 | 減少するスプラインの backSpline: R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく 逆にします (y -> -y … |
+| D0943 | 疑い | base-r | R062 | R の free1way と options(contrasts): Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752 対 … |
 
 ## 対応が必要なもの
 
@@ -372,21 +390,23 @@
 - R042 draft: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
 - R043 acknowledged: check whether it is fixed (R (stats): fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance)
 - R044 fixed in forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: "forecast.ets() now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models": update rStats.js's documents and fixtures if they depend on the old behaviour
+- R045 draft: decide whether to send (R (stats): lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s)
+- R046 draft: decide whether to send (R (stats): psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0)
+- R047 draft: decide whether to send (R (stats): loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p))
+- R048 draft: decide whether to send (R (stats): smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage)
+- R049 draft: decide whether to send (R (stats): runmed(na.action = "na.omit") returns shifted values and uninitialised memory)
+- R050 draft: decide whether to send (R (stats): nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there)
+- R051 draft: decide whether to send (R (stats): nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function)
+- R052 draft: decide whether to send (R (stats): constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration)
+- R053 draft: decide whether to send (R (stats): nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest)
+- R054 draft: decide whether to send (R (stats): convolve(type = "filter") drops values when y has length 1 and returns an empty vector when n = m = 1)
+- R055 draft: decide whether to send (R (stats): StructTS: with missing values loglik multiplies the Gaussian part by n/N)
+- R056 draft: decide whether to send (R (stats): makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error)
+- R057 draft: decide whether to send (R (stats): ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values)
+- R058 draft: decide whether to send (R (stats): acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients)
+- R059 draft: decide whether to send (R (splines): splineDesign silently treats a negative derivs as 0)
+- R060 draft: decide whether to send (R (splines): interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails)
+- R061 draft: decide whether to send (R (splines): backSpline of a decreasing interpolation spline returns a meaningless inverse)
+- R062 draft: decide whether to send (R (stats): free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts))
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
-- D0893 r-bug (suspected) without a report: - **A row with leverage 1** (a factor level with one observation): its sigma(i) 
-- D0898 r-bug (suspected) without a report: - **psmirnov with log.p**: rStats.js gives the log of the exact probabilities (-
-- D0904 r-bug (suspected) without a report: - **loess with span > 1**: the neighbourhood radius is the largest distance time
-- D0907 r-bug (suspected) without a report: - **smooth (tukeySmooth)**: R's flag of a changed S step is wrong in some cases 
-- D0908 r-bug (suspected) without a report: - **runmed with na.action = "na.omit"**: R 4.6.2 returns shifted values and unin
-- D0913 r-bug (suspected) without a report: - **nlm and nlminb at a non-finite start**: R returns the start as the solution 
-- D0915 r-bug (suspected) without a report: - **nlminb on an exactly quadratic objective**: R reports "false convergence (8)
-- D0917 r-bug (suspected) without a report: - **constrOptim**: convergence 0 when the outer test holds at the last allowed o
-- D0923 r-bug (suspected) without a report: - **nextn**: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), re
-- D0924 r-bug (suspected) without a report: - **convolve "filter"**: R drops values for a y of length 1 (convolve(1:4, 2, ty
-- D0929 r-bug (suspected) without a report: - **structTS with missing values**: R's `loglik` is -0.5 (n / N)(sum log F + sum
-- D0931 r-bug (suspected) without a report: - **Kalman functions and makeArima**: R checks nothing (wrong sizes recycle or c
-- D0933 r-bug (suspected) without a report: - **armaAcf and acf2Ar**: R's ARMAacf does not check stationarity (ARMAacf(1.1) 
-- D0936 r-bug (suspected) without a report: - **splineDesign** with a negative `derivs`: R silently uses 0; rStats.js: an er
-- D0938 r-bug (suspected) without a report: - **backSpline of a decreasing spline**: R's result is garbage (an NA row first,
-- D0943 r-bug (suspected) without a report: - **R's free1way and options(contrasts)**: with Helmert contrasts set globally, 

@@ -50,7 +50,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:smoothing",
         "pkg:splines"
       ]
     },
@@ -86,7 +86,9 @@
         "verdict": "suspected",
         "basis": "experiments/rest133-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R059"
+      ],
       "evidence": [
         "experiments/rest133-log.md"
       ],
@@ -98,7 +100,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:smoothing",
         "pkg:splines"
       ]
     },
@@ -134,7 +136,9 @@
         "verdict": "n/a",
         "basis": ""
       },
-      "reports": [],
+      "reports": [
+        "R060"
+      ],
       "evidence": [
         "experiments/rest133-log.md"
       ],
@@ -146,7 +150,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:smoothing",
         "pkg:splines",
         "topic:degenerate",
         "topic:scale"
@@ -184,7 +188,9 @@
         "verdict": "suspected",
         "basis": "experiments/rest133-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R061"
+      ],
       "evidence": [
         "experiments/rest133-log.md"
       ],
@@ -196,7 +202,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:smoothing",
         "pkg:splines",
         "topic:r-version"
       ]
@@ -253,7 +259,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:linear-models-and-anova",
         "pkg:base-r",
         "topic:interface",
         "topic:validation",
@@ -306,7 +312,8 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:descriptive-statistics",
+        "area:regression",
         "pkg:base-r",
         "topic:convergence",
         "topic:missing",
@@ -357,7 +364,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:hypothesis-tests",
         "pkg:base-r",
         "topic:convergence",
         "topic:degenerate",
@@ -413,7 +420,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:hypothesis-tests",
         "pkg:base-r",
         "topic:intervals",
         "topic:random"
@@ -451,7 +458,9 @@
         "verdict": "suspected",
         "basis": "experiments/rest133-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R062"
+      ],
       "evidence": [
         "experiments/rest133-log.md"
       ],
@@ -463,7 +472,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:hypothesis-tests",
         "pkg:base-r",
         "topic:interface",
         "topic:random"

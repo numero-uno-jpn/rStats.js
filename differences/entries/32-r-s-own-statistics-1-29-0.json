@@ -84,7 +84,9 @@
         "verdict": "suspected",
         "basis": "log 8 / log 10 of experiments/core129-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R045"
+      ],
       "evidence": [
         "experiments/core129-log.md"
       ],
@@ -328,7 +330,9 @@
         "verdict": "suspected",
         "basis": "log 8 / log 10 of experiments/core129-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R046"
+      ],
       "evidence": [
         "experiments/core129-log.md"
       ],

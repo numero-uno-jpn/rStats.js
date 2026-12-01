@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-945 entries (543 list items, 402 table rows) and 44 reports.
+945 entries (543 list items, 402 table rows) and 62 reports.
 
 ## By class
 
@@ -80,16 +80,16 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Distributions (`distributions`) | 162 | 57 | 55 | 4 | 37 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 38 |  | 14 |  | 22 |  | 2 |  |
 | Special functions (`special-functions`) | 29 | 8 | 16 |  | 1 | 4 |  |  |
-| Descriptive statistics (`descriptive-statistics`) | 36 | 4 | 12 |  | 17 | 3 |  |  |
+| Descriptive statistics (`descriptive-statistics`) | 37 | 4 | 12 |  | 18 | 3 |  |  |
 | Data frames (`data-frames`) | 11 |  |  | 1 | 8 |  | 2 |  |
-| Hypothesis tests (`hypothesis-tests`) | 131 | 34 | 37 | 12 | 38 | 9 | 1 |  |
+| Hypothesis tests (`hypothesis-tests`) | 134 | 34 | 37 | 13 | 40 | 9 | 1 |  |
 | Multiple comparisons (`multiple-comparisons`) | 20 | 4 | 4 |  | 10 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 29 | 3 | 15 | 4 | 7 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 21 | 5 | 4 | 2 | 9 |  | 1 |  |
-| Linear models and ANOVA (`linear-models-and-anova`) | 60 | 5 | 21 | 1 | 31 |  | 2 |  |
+| Linear models and ANOVA (`linear-models-and-anova`) | 61 | 5 | 21 | 1 | 32 |  | 2 |  |
 | Generalized linear models (`generalized-linear-models`) | 61 | 8 | 20 | 4 | 22 | 4 | 1 | 2 |
 | Model selection (`model-selection`) | 8 |  |  |  | 6 | 1 | 1 |  |
-| Regression (`regression`) | 58 | 3 | 7 |  | 44 | 3 | 1 |  |
+| Regression (`regression`) | 59 | 3 | 7 |  | 45 | 3 | 1 |  |
 | Mixed models (`mixed-models`) | 42 |  | 6 |  | 34 |  | 2 |  |
 | Survival analysis (`survival-analysis`) | 75 | 2 | 15 | 2 | 53 | 1 | 2 |  |
 | Meta-analysis (`meta-analysis`) | 22 | 4 | 1 |  | 15 |  | 2 |  |
@@ -97,12 +97,12 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Causal inference (`causal-inference`) | 35 |  | 3 |  | 31 |  | 1 |  |
 | Multivariate analysis (`multivariate-analysis`) | 25 |  | 1 |  | 24 |  |  |  |
 | Time series (`time-series`) | 32 | 1 | 1 | 12 | 17 | 1 |  |  |
-| Smoothing (`smoothing`) | 11 |  |  | 3 | 6 |  | 1 | 1 |
+| Smoothing (`smoothing`) | 17 |  | 1 | 5 | 9 |  | 1 | 1 |
 | Plot data (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
 | Linear algebra (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
 | Numerical methods (`numerical-methods`) | 46 |  | 25 | 6 | 7 | 6 | 2 |  |
-| Model formulas (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
-| General (the whole library) (`general`) | 16 |  | 1 | 3 | 8 |  | 4 |  |
+| Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
+| General (the whole library) (`general`) | 7 |  |  |  | 3 |  | 4 |  |
 
 ## By R package
 
@@ -275,6 +275,24 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | draft |  | 2026-12-01 | D0805 |
 | [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | acknowledged | 2026-11-09 | 2026-12-01 | D0061 |
 | [R044](https://github.com/robjhyndman/forecast/issues/1340) | forecast | Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A)) | fixed | 2026-11-27 | 2026-12-01 | D0801 |
+| R045 | R (stats) | lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s | draft |  |  | D0893 |
+| R046 | R (stats) | psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0 | draft |  |  | D0898 |
+| R047 | R (stats) | loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p) | draft |  |  | D0904 |
+| R048 | R (stats) | smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage | draft |  |  | D0907 |
+| R049 | R (stats) | runmed(na.action = "na.omit") returns shifted values and uninitialised memory | draft |  |  | D0908 |
+| R050 | R (stats) | nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there | draft |  |  | D0913 |
+| R051 | R (stats) | nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function | draft |  |  | D0915 |
+| R052 | R (stats) | constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration | draft |  |  | D0917 |
+| R053 | R (stats) | nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest | draft |  |  | D0923 |
+| R054 | R (stats) | convolve(type = "filter") drops values when y has length 1 and returns an empty vector when n = m = 1 | draft |  |  | D0924 |
+| R055 | R (stats) | StructTS: with missing values loglik multiplies the Gaussian part by n/N | draft |  |  | D0929 |
+| R056 | R (stats) | makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error | draft |  |  | D0931 |
+| R057 | R (stats) | ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values | draft |  |  | D0933 |
+| R058 | R (stats) | acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients | draft |  |  | D0933 |
+| R059 | R (splines) | splineDesign silently treats a negative derivs as 0 | draft |  |  | D0936 |
+| R060 | R (splines) | interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails | draft |  |  | D0937 |
+| R061 | R (splines) | backSpline of a decreasing interpolation spline returns a meaningless inverse | draft |  |  | D0938 |
+| R062 | R (stats) | free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts) | draft |  |  | D0943 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -320,22 +338,22 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D0866 | confirmed | coxme | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
 | D0890 | confirmed | pROC | R005 | pROC: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and … |
-| D0893 | suspected | base-r |  | A row with leverage 1 (a factor level with one observation): its sigma(i) is s in rStats.js. R gives sqrt(d / … |
-| D0898 | suspected |  |  | psmirnov with log.p: rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the … |
-| D0904 | suspected | base-r |  | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
-| D0907 | suspected | base-r |  | smooth (tukeySmooth): R's flag of a changed S step is wrong in some cases and then skips the stages after it … |
-| D0908 | suspected |  |  | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
-| D0913 | suspected | base-r |  | nlm and nlminb at a non-finite start: R returns the start as the solution (nlm: the largest double as the … |
-| D0915 | suspected |  |  | nlminb on an exactly quadratic objective: R reports "false convergence (8)" with convergence 1 although it is … |
-| D0917 | suspected |  |  | constrOptim: convergence 0 when the outer test holds at the last allowed outer iteration (R reports 7 … |
-| D0923 | suspected |  |  | nextn: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with … |
-| D0924 | suspected | base-r |  | convolve "filter": R drops values for a y of length 1 (convolve(1:4, 2, type = "f") is (4, 6), not (2, 4, 6 … |
-| D0929 | suspected | base-r |  | structTS with missing values: R's loglik is -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi), with the … |
-| D0931 | suspected |  |  | Kalman functions and makeArima: R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented … |
-| D0933 | suspected |  |  | armaAcf and acf2Ar: R's ARMAacf does not check stationarity (ARMAacf(1.1) is 1.1^k, above 1), returns two … |
-| D0936 | suspected | splines |  | splineDesign with a negative derivs: R silently uses 0; rStats.js: an error. Sparse output (R's sparse = … |
-| D0938 | suspected | splines |  | backSpline of a decreasing spline: R's result is garbage (an NA row first, values like 76 for 3.4); rStats.js … |
-| D0943 | suspected | base-r |  | R's free1way and options(contrasts): with Helmert contrasts set globally, R's permutation statistic is half … |
+| D0893 | suspected | base-r | R045 | A row with leverage 1 (a factor level with one observation): its sigma(i) is s in rStats.js. R gives sqrt(d / … |
+| D0898 | suspected |  | R046 | psmirnov with log.p: rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the … |
+| D0904 | suspected | base-r | R047 | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
+| D0907 | suspected | base-r | R048 | smooth (tukeySmooth): R's flag of a changed S step is wrong in some cases and then skips the stages after it … |
+| D0908 | suspected |  | R049 | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
+| D0913 | suspected | base-r | R050 | nlm and nlminb at a non-finite start: R returns the start as the solution (nlm: the largest double as the … |
+| D0915 | suspected |  | R051 | nlminb on an exactly quadratic objective: R reports "false convergence (8)" with convergence 1 although it is … |
+| D0917 | suspected |  | R052 | constrOptim: convergence 0 when the outer test holds at the last allowed outer iteration (R reports 7 … |
+| D0923 | suspected |  | R053 | nextn: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with … |
+| D0924 | suspected | base-r | R054 | convolve "filter": R drops values for a y of length 1 (convolve(1:4, 2, type = "f") is (4, 6), not (2, 4, 6 … |
+| D0929 | suspected | base-r | R055 | structTS with missing values: R's loglik is -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi), with the … |
+| D0931 | suspected |  | R056 | Kalman functions and makeArima: R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented … |
+| D0933 | suspected |  | R057, R058 | armaAcf and acf2Ar: R's ARMAacf does not check stationarity (ARMAacf(1.1) is 1.1^k, above 1), returns two … |
+| D0936 | suspected | splines | R059 | splineDesign with a negative derivs: R silently uses 0; rStats.js: an error. Sparse output (R's sparse = … |
+| D0938 | suspected | splines | R061 | backSpline of a decreasing spline: R's result is garbage (an NA row first, values like 76 for 3.4); rStats.js … |
+| D0943 | suspected | base-r | R062 | R's free1way and options(contrasts): with Helmert contrasts set globally, R's permutation statistic is half … |
 
 ## Needs attention
 
@@ -372,21 +390,23 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R042 draft: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
 - R043 acknowledged: check whether it is fixed (R (stats): fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance)
 - R044 fixed in forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: "forecast.ets() now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models": update rStats.js's documents and fixtures if they depend on the old behaviour
+- R045 draft: decide whether to send (R (stats): lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s)
+- R046 draft: decide whether to send (R (stats): psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0)
+- R047 draft: decide whether to send (R (stats): loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p))
+- R048 draft: decide whether to send (R (stats): smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage)
+- R049 draft: decide whether to send (R (stats): runmed(na.action = "na.omit") returns shifted values and uninitialised memory)
+- R050 draft: decide whether to send (R (stats): nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there)
+- R051 draft: decide whether to send (R (stats): nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function)
+- R052 draft: decide whether to send (R (stats): constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration)
+- R053 draft: decide whether to send (R (stats): nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest)
+- R054 draft: decide whether to send (R (stats): convolve(type = "filter") drops values when y has length 1 and returns an empty vector when n = m = 1)
+- R055 draft: decide whether to send (R (stats): StructTS: with missing values loglik multiplies the Gaussian part by n/N)
+- R056 draft: decide whether to send (R (stats): makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error)
+- R057 draft: decide whether to send (R (stats): ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values)
+- R058 draft: decide whether to send (R (stats): acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients)
+- R059 draft: decide whether to send (R (splines): splineDesign silently treats a negative derivs as 0)
+- R060 draft: decide whether to send (R (splines): interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails)
+- R061 draft: decide whether to send (R (splines): backSpline of a decreasing interpolation spline returns a meaningless inverse)
+- R062 draft: decide whether to send (R (stats): free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts))
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
-- D0893 r-bug (suspected) without a report: - **A row with leverage 1** (a factor level with one observation): its sigma(i) 
-- D0898 r-bug (suspected) without a report: - **psmirnov with log.p**: rStats.js gives the log of the exact probabilities (-
-- D0904 r-bug (suspected) without a report: - **loess with span > 1**: the neighbourhood radius is the largest distance time
-- D0907 r-bug (suspected) without a report: - **smooth (tukeySmooth)**: R's flag of a changed S step is wrong in some cases 
-- D0908 r-bug (suspected) without a report: - **runmed with na.action = "na.omit"**: R 4.6.2 returns shifted values and unin
-- D0913 r-bug (suspected) without a report: - **nlm and nlminb at a non-finite start**: R returns the start as the solution 
-- D0915 r-bug (suspected) without a report: - **nlminb on an exactly quadratic objective**: R reports "false convergence (8)
-- D0917 r-bug (suspected) without a report: - **constrOptim**: convergence 0 when the outer test holds at the last allowed o
-- D0923 r-bug (suspected) without a report: - **nextn**: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), re
-- D0924 r-bug (suspected) without a report: - **convolve "filter"**: R drops values for a y of length 1 (convolve(1:4, 2, ty
-- D0929 r-bug (suspected) without a report: - **structTS with missing values**: R's `loglik` is -0.5 (n / N)(sum log F + sum
-- D0931 r-bug (suspected) without a report: - **Kalman functions and makeArima**: R checks nothing (wrong sizes recycle or c
-- D0933 r-bug (suspected) without a report: - **armaAcf and acf2Ar**: R's ARMAacf does not check stationarity (ARMAacf(1.1) 
-- D0936 r-bug (suspected) without a report: - **splineDesign** with a negative `derivs`: R silently uses 0; rStats.js: an er
-- D0938 r-bug (suspected) without a report: - **backSpline of a decreasing spline**: R's result is garbage (an NA row first,
-- D0943 r-bug (suspected) without a report: - **R's free1way and options(contrasts)**: with Helmert contrasts set globally, 

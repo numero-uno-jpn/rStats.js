@@ -2951,6 +2951,7 @@
         "area:formulas",
         "area:linear-models-and-anova",
         "area:mixed-models",
+        "area:smoothing",
         "pkg:lme4",
         "pkg:splines"
       ]

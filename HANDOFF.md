@@ -34,7 +34,19 @@ R 本体 (stats・splines・stats4) の機能で rStats.js にないものを 1.
 - **1.33.0 の残りをやる** (下の「1.33.0 の残り」をすべて。ppr も)。
 - **`experiments/smooth130-lo-grid.json` (4.6 MB) は残す** (squash でも消さない)。
 - **手引きの章を作る** (1.29〜1.33 のそれぞれ、1.25〜1.28 の章と同じ作り方)。
-- R への報告の候補 (下の 5.) はまだ答えをもらっていない: セッション 52 で改めて聞く。
+- **R への報告は候補ごとに文案を作る** (ユーザーの指示): セッション 51 の終わりに作った。**R045〜R062 の 18 件**
+  (`differences/reports.json`、頁は `differences/reports/R045.md`〜`R062.md`、再現は `experiments/repro/R045*.R`〜`R062*.R`)。
+  どれも再現コードを R 4.6.2 と R-devel r91005 (2026-11-28) で実際に走らせ、出力を文案に入れてある (`report repro`)。
+  送るのはユーザー (状態は draft)。送ったら `node scripts/differences.mjs report submit R0xx --on YYYY-MM-DD --channel
+  r-bugzilla --ref PR#... --url ...`。
+  - R045 lm.influence の sigma (hat 1)、R046 psmirnov(log.p)、R047 loess の span > 1、R048 smooth の changed、R049 runmed の
+    na.omit、R050 nlm・nlminb の有限でない始点、R051 nlminb の false convergence、R052 constrOptim の符号 7、R053 nextn、
+    R054 convolve の filter、R055 StructTS の欠測の loglik、R056 makeARIMA、R057 ARMAacf (segfault は再現コードに入れず本文で)、
+    R058 acf2AR、R059 splineDesign の負の derivs、R060 interpSpline の尺度・period・ord、R061 backSpline の減少、
+    R062 free1way の contrasts。
+  - **R048 は送らない**: 例は R-devel r91005 で直っていた (changed が TRUE)。copy / do.ends の件は R-devel で未確認。
+  - **R049 は R-devel でも違う** (値は変わったが 1 つ目が 1.5、正しくは 1): 本文に両方を書いた。
+  - 文案は私 (Claude) の作。送る前にユーザーが読み、必要なら別の LLM で R のソースを確かめてもらう (クリーンルームの流れ)。
 
 **セッション 52 の順の案:** (1) 1.29.0 の公開前の確認をユーザーにお願いし、手引きの章を足して公開 → (2) 1.30.0 を新しい main の上に
 載せ直し、版の番号を上げ、端のケースは済み、手引きの章 → 公開 → (3) 1.31.0・(4) 1.32.0 は端のケースの一巡と手引きの章の後に公開
@@ -50,7 +62,7 @@ R 本体 (stats・splines・stats4) の機能で rStats.js にないものを 1.
 2. **1.33.0 の残りをやるか** (下の節)。どれも Decisions の範囲内で、時間の都合で未着手。
 3. **`experiments/smooth130-lo-grid.json` (4.6 MB)**: 1.30.0 の予備調査の格子。squash の前に残すか消すか。
 4. **手引きの章** (1.25〜1.28 は手引きに章を足した): 1.29〜1.33 にも作るか。
-5. **R への報告の候補** (報告はユーザーが別の LLM で送る、`differences/reports/` の仕組み):
+5. **R への報告の候補** (→ 文案は R045〜R062 に作った、上の決定の節。以下は元の一覧):
    - psmirnov(log.p = TRUE) がベクトル全体をモンテカルロに置き換える (1.29.0、ログ core129 10)。
    - lm の hat = 1 の行の sigma(i) (1.29.0、ログ 8)。
    - runmed の na.omit、smooth の iter の数え方、loess の span > 1 (1.30.0)。
