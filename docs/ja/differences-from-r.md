@@ -20,12 +20,12 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (52)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (254)
+- [R の誤り](#r-bug) (55)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (255)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (135)
-- [意図的な違い](#design-choice) (423)
+- [意図的な違い](#design-choice) (428)
 - [R に合わせた挙動](#matched) (44)
-- [対応していないもの](#unsupported) (23)
+- [対応していないもの](#unsupported) (24)
 - [補足](#note) (4)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -178,6 +178,16 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0913 | 1.31.0 | 始点で有限でない nlm と nlminb | R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf でconvergence 0)。rStats.js は誤りにします。 | R: R 本体; R の誤り: 疑い |
 | D0915 | 1.31.0 | ちょうど 2 次の目的関数の nlminb | R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束(convergence 0) とします。 | R の誤り: 疑い |
 | D0917 | 1.31.0 | constrOptim | 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。長さの違う ci は誤り (R は繰り返して使う)。勾配のない BFGS と CG は明確なメッセージの誤り (R: could not find function "grad")。 | R の誤り: 疑い |
+
+<a id="r-bug-general"></a>
+
+### 全般 (ライブラリ全体)
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0936 | 1.33.0 | splineDesign | の負の `derivs`: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の `sparse = TRUE`) は含めません。 | R: splines; R の誤り: 疑い |
+| D0938 | 1.33.0 | 減少するスプラインの backSpline | R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく逆にします (y -> -y を通して)。増加するスプラインでは R の区間を端まで再現します (R の出力から 52 組で見つけた規則)。 | R: splines; R の誤り: 疑い |
+| D0943 | 1.33.0 | R の free1way と options(contrasts) | Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752対 1.504)。係数とほかの統計量は変わりません。検定統計量が群の符号化に左右されるべきではありません。rStats.js には全体の対比の設定がありません。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-fails"></a>
 
@@ -585,6 +595,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0831 | 1.22.0 | 基底は単位によりません | x × 1e300、x × 1e-300、1e15 + x でも、`poly`・`scale`・`ns`・`bs` は x のときの係数と予測を返します。すべての入口 (lm・glm・multinom・polr・rlm・rq・geeglm・betareg・tobit・lmer・glmer・coxph・survreg) で同じです。R はそこで失敗します: poly は止まり ("NA/NaN/Inf in foreign function call"、"0 (non-NA) cases")、scale の係数は NA、ns の係数は変わり、bs は境界の節点の外で NaN を予測します。x × 1e300 では R のモデルの関数の多くが止まり、x × 1e-300 では rq 以外のすべてが止まります。1e15 + x では R の節点と中心が 1e15 の刻みに丸まります (poly の予測が 4e-2、scale の切片が 1e-2 ずれます)。rStats.js は節点と中心を x の最小値からの差で計算します。 | R: betareg |
+
+<a id="r-fails-general"></a>
+
+### 全般 (ライブラリ全体)
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0937 | 1.33.0 | x を 1e8 倍・1e-8 倍した interpSpline | R は失敗します ("system is computationally singular")。rStats.js は当てはめます (自然スプラインの三重対角の連立方程式)。R の `period` (R は無視) と `ord` (R では失敗) は含めません。 | R: splines |
 
 <a id="r-inaccurate"></a>
 
@@ -1018,7 +1036,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0190 |  | 大きい方のモデルが実質的に完全適合する `anova(fit1, fit2)` (y = 1 + x + z が厳密に成り立つ) | **R:** 警告なしで F 2.6e30、p 4e-16 (1 つのモデルの表は警告する)<br>**rStats.js:** 同じ値に警告 "ANOVA F-tests on an essentially perfect fit are unreliable" を付ける |  |
 | D0291 |  | `anova(lm(y ~ x2), lm(y ~ x1 + x3))` や、入れ子でない glm の `anova()` (どちらのモデルも他方の特別な場合でない) | **R:** F 検定 (例では F 1110、p 4.6e-7)、glm では尤度比検定<br>**rStats.js:** 検定しない。F、p 値、検定の列は NaN (`lmerAnova` と同じ)。入れ子かどうかは、パラメータの少ないモデルの列が他方の列空間に入るかを、正の重みの行で QR のランクで判定する (重み 0 の行は尤度に入らない) |  |
 | D0292 |  | offset の違う glm の `anova()` (`glm(y ~ 1, poisson)` と `glm(y ~ x, poisson, offset = log(y) - x/2)`) | **R:** 尤度比検定 (p = 0.000417)<br>**rStats.js:** 検定しない (NaN)。列と同じく、offset の差も大きいモデルの列空間に入るときだけ入れ子とする | 一般化線形モデル |
-| D0451 |  | formula | は文字列で、変数名、`.`、`+`、`-`、`*`、`/`、`:`、`%in%`、`^`、括弧、`0` と `1`、`aov` では 1 つの `Error()`、`lmer` では変量効果の項 <code>(lhs &#124; g)</code> と <code>(lhs &#124;&#124; g)</code> に対応します (lme4 2.0 の共分散の構造 `diag()`・`cs()`・`ar1()` には対応しません)。1.22.0 から[モデル式](formulas.md) の呼び出し (`log(x)`、`I(x^2)`、`poly(x, 2)`、`ns()`、`bs()`、`scale()`、`factor()`、`offset()`、変換した応答) に対応します。バッククォートの名前とほかの関数には対応しません。対比は `contr.treatment` (既定)、`contr.sum`、`contr.helmert` です (`lmer` では `contr.poly` も)。解析できない formula は、R の構文エラーの代わりに "invalid formula: ..." を投げます。変数名は、Unicode の文字、文字の数字 (Ⅰ など)、`.`、ASCII 以外の数字のどれかで始まり (`.` と ASCII の数字は数の始まりです。`_` では始められません)、文字、記号でない数字、結合文字、`.`、`_` が続きます (`転帰 ~ 年齢` が使えます)。これは Windows 版 R より広い範囲です。Windows 版 R は、結合文字 (`नमस्ते`、母音記号のあるタイ文字、分解した é) とBMP の外の文字 (`𝐀`、CJK 拡張 B) を名前に含めません。Linux 版 R はどちらも含めます。 | 式, 混合モデル; R: lme4 |
+| D0451 |  | formula | は文字列で、変数名、`.`、`+`、`-`、`*`、`/`、`:`、`%in%`、`^`、括弧、`0` と `1`、`aov` では 1 つの `Error()`、`lmer` では変量効果の項 <code>(lhs &#124; g)</code> と <code>(lhs &#124;&#124; g)</code> に対応します (lme4 2.0 の共分散の構造 `diag()`・`cs()`・`ar1()` には対応しません)。1.22.0 から[モデル式](formulas.md) の呼び出し (`log(x)`、`I(x^2)`、`poly(x, 2)`、`ns()`、`bs()`、`scale()`、`factor()`、`offset()`、変換した応答) に対応します。バッククォートの名前とほかの関数には対応しません。対比は `contr.treatment` (既定)、`contr.sum`、`contr.helmert` です (`lmer` では `contr.poly` も)。解析できない formula は、R の構文エラーの代わりに "invalid formula: ..." を投げます。変数名は、Unicode の文字、文字の数字 (Ⅰ など)、`.`、ASCII 以外の数字のどれかで始まり (`.` と ASCII の数字は数の始まりです。`_` では始められません)、文字、記号でない数字、結合文字、`.`、`_` が続きます (`転帰 ~ 年齢` が使えます)。これは Windows 版 R より広い範囲です。Windows 版 R は、結合文字 (`नमस्ते`、母音記号のあるタイ文字、分解した é) とBMP の外の文字 (`𝐀`、CJK 拡張 B) を名前に含めません。Linux 版 R はどちらも含めます。 | 式, 混合モデル; R: lme4, splines |
 | D0454 |  | R がデータの表示で締めくくる `aovEz` のメッセージ | (欠測値で除いた id、被験者内の空のセル、被験者間の空のセル) は、表示の手前で終わります。 |  |
 | D0455 |  | `aovEz` の欠測値 | 応答が `null` か `NaN` ならその id を除きます (afex の "Missing values for ... ID(s)")。応答の無限大はエラーです。id や因子が欠測の行は除きます。被験者内の項の誤差 SSP 行列が特異なときは、その p 値が未補正であることを警告します (afex は何も出しません)。被験者内因子が 1 水準なら、被験者間因子と同じくエラーです (afex は空の表を返します)。 | R: afex |
 | D0456 |  | `aovEz` で `between` や `within` に同じ因子名が重複するとき、または両方に同じ名前があるとき | はエラーです("duplicated factor names in 'between': A"、"factors in both 'between' and 'within': A")。afex の `aov_ez` は重複を黙って除き (`between = c("A", "A")` は 1 因子の表)、両方にある名前では "No observations remain after removing missing values" で止まります。重複した名前は打ち間違い (別の因子のつもり) なので、小さいモデルとして当てはめません。 | R: afex |
@@ -1418,7 +1436,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0830 | 1.22.0 | 入れ子の呼び出しも予測で safe です | `poly`・`scale`・`ns`・`bs`・`factor` は、どこに現れても当てはめたデータから学んだ値を使い回します。別の呼び出しの中 (`I(scale(x)^2)`・`log(poly(x, 2))`) でも同じです。R は内側の呼び出しを新しいデータから計算し直すので、ある行の予測が新しいデータのほかの行に左右されます。 | R: R 本体 |
 | D0832 | 1.22.0 | 式の変数がない新しいデータ | はエラーです (`object 'x' not found`)。R は当てはめた変数を式の環境から見つけ、当てはめた行で予測して警告を出します。 |  |
-| D0833 | 1.22.0 | 境界の節点の外に節点を与えた `bs()` | 当てはめ値は R と同じですが、係数は同じ空間の別の基底のものです。 | R: R 本体 |
+| D0833 | 1.22.0 | 境界の節点の外に節点を与えた `bs()` | 当てはめ値は R と同じですが、係数は同じ空間の別の基底のものです。 | R: splines |
 
 <a id="design-choice-general"></a>
 
@@ -1428,6 +1446,11 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0399 |  | NA は NaN で表します | R は `NA` と `NaN` を区別します (たとえば `table` と `unique` は別々に数える)が、rStats.js には `NaN` が 1 つしかありません。 |  |
 | D0402 |  | 計算量の上限 | 1 本の配列に 2^24 個を超える値を確保する呼び出しや、10 秒ほどを超えて走る呼び出しは、確保や計算の前にRangeError を投げます (正確な検定では `exact: false` を案内します)。R はその多くを、時間がかかっても計算するか、メモリが足りなくなります。上限の一覧は [performance.md](performance.md#上限) にあり、R の動作を含めた説明は下の[仮説検定](#仮説検定-1) と [乱数](#乱数) にあります。 | R: R 本体 |
+| D0935 | 1.33.0 | bs・ns | R の結び目 (タイプ 7 の分位点、R と同じ小数の df、境界と一致した結び目は最寄りの結び目との間隔の 1/8 だけ内側へ: R の出力から見つけた規則) と基底です。R と違い、境界の外に内部の結び目がある ns は明確な誤りです (R: "NA/NaN/Inf in foreign function call")。(式の中の bs・ns は小数の df をまだ切り捨てます。) | R: splines |
+| D0939 | 1.33.0 | proj・modelTables・seContrast・alias・dummyCoef | は当てはめの `data` を引数にとります (rStats.js の当てはめはモデルフレームを持たない)。Error() 層のある当てはめは扱いません。重みつきの当てはめの modelTables は誤りです (R はヘルプと違う表を返す)。数値の列が複数ある項 (poly) の dummyCoef はすべての係数を返します (R の表は欠ける)。重み 0 の観測の proj は 0 の行です (R は失敗)。 | R: R 本体 |
+| D0940 | 1.33.0 | medpolish | の maxiter 0 は反復しません (R は "1:0" で 2 回まわる)。naRm false での欠測は明確な誤りです (R: "missing value where TRUE/FALSE needed")。経過は返します (R は印刷)。**line** の iter は正の整数です (R は 1 未満で median(y) と傾き 0、2.5 は切り捨て)。 | R: R 本体 |
+| D0941 | 1.33.0 | free1way | 係数・対数尤度・共分散と Permutation・Wald・LRT・Rao の統計量は R と一致します (経験尤度へのニュートン法。事象と同時刻の打ち切りは事象の前: R の出力のとおり)。小数の重みも動きます (R は "NA/NaN gradient evaluation" で失敗)。分離は警告で知らせます (R は巨大な有限の推定値)。無限大の応答は明確な誤りです (R: "'breaks' are not unique")。モンテカルロの p 値 (B > 0) はrStats.js の乱数を独自の方法で使います: 同じ種でも R の値とは違います。 | R: R 本体 |
+| D0942 | 1.33.0 | mu が 0 でない free1way | 並べ替えの統計量はオフセット mu つきの帰無モデルの残差のものです。R のものは違います (規則は R の出力から見つからなかった: 候補 6 つ)。free1wayConfint の並べ替えの区間も同様に違います。mu = 0 (既定) の並べ替え検定は R と一致します(logit リンクで Wilcoxon・Kruskal-Wallis・Friedman・McNemar・Mantel-Haenszel の検定)。 | R: R 本体 |
 
 <a id="matched"></a>
 
@@ -1710,6 +1733,7 @@ rStats.js にない R の機能。
 | D0911 | 1.30.0 |  | 含めていないもの: smooth.spline の keep.stuff・auxM、同じ x のある cv = TRUE の厳密な一致 (平らな基準で Brent の経路が R と分かれる)、図としての scatter.smooth (その曲線は loessSmooth)、図の関数、疎な出力。 |  |
 | D0921 | 1.31.0 |  | 含めていないもの: nlm の print.level と、段での解析的なヘッセ行列の利用 (勾配だけ受け付ける)。nlminb の step.min・step.max・sing.tol・xf.tol・scale.init・diff.g (受け付けるが効かない)。mle のベクトルの母数・update・plot。複素数の係数の polyroot。 |  |
 | D0934 | 1.32.0 |  | 含めていないもの: 2 次元以上の配列の fft、convolve の複素数の入力、複数の系列の spec.ar と StructTS、arima の当てはめの tsSmooth (R にも方法がない)、KalmanLike の nit >= 1、図そのもの (spectrum・cpgram・tsdiag)。 |  |
+| D0944 | 1.33.0 |  | まだ含めていないもの: ppr、power.free1way.test と rfree1way、free1way の nbins と MPL_Jeffreys、Error() 層のある当てはめの ANOVA の補助関数、interpSpline の式の方法と図。 |  |
 
 <a id="note"></a>
 
@@ -1780,6 +1804,7 @@ rStats.js にない R の機能。
 | 平滑化 (1.30.0) | 新しい入口 `/smoothing` の `runmed`・`smoothEnds`・`tukeySmooth` (R の `smooth`)・`ksmooth`・`isoreg`・`smoothSpline` と`predictSmoothSpline`・`nknotsSmspl`、`loess` と `predictLoess`・`anovaLoess`・`loessSmooth`、`supsmu` (`wt` と `periodic` つき)。R 4.6.2 と照合した振る舞いは [oracle/smooth130-behaviour.md](../../oracle/smooth130-behaviour.md) と[experiments/smooth130-log.md](../../experiments/smooth130-log.md) にあります。 |
 | 最適化と尤度 (1.31.0) | `/numerics` の `nlm`・`nlminb`・`constrOptim`・`polyroot`、`/regression` の `mle` と `mleSummary`・`mleProfile`・`mleConfint`、`getInitial` と自己開始モデル (`SSlogis` など)。R 4.6.2 と照合した振る舞いは [oracle/optim131-behaviour.md](../../oracle/optim131-behaviour.md) と[experiments/optim131-log.md](../../experiments/optim131-log.md) にあります。 |
 | スペクトル・核・状態空間モデル (1.32.0) | `/timeseries` の `fft`・`mvfft`・`nextn`・`convolve`、核 (`kernel`・`kernapply` など)、`specTaper`・`specPgram`・`spectrum`・`cpgram`・`specAr` (拡張)、`armaAcf`・`armaToMa`・`acf2Ar`・`arimaSim`・`makeArima`、Kalman の関数、`structTS`・`tsSmooth`・`tsdiag`。R 4.6.2 と照合した振る舞いは [oracle/ts132-behaviour.md](../../oracle/ts132-behaviour.md) と[experiments/ts132-log.md](../../experiments/ts132-log.md) にあります。 |
+| スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | `/smoothing`: splines パッケージ (`bs`・`ns`・`splineDesign`・`interpSpline`・`periodicSpline`・`backSpline` など)。`/regression`: `proj`・`modelTables`・`seContrast`・`replications`・`alias`・`dummyCoef`・`line`。`/tests`: `free1way` と `free1waySummary`・`free1wayConfint`。`/descriptive`: `medpolish`。R 4.6.2 と照合した振る舞いは [oracle/rest133-behaviour.md](../../oracle/rest133-behaviour.md) と[experiments/rest133-log.md](../../experiments/rest133-log.md) にあります。 |
 
 <a id="appendix-b"></a>
 

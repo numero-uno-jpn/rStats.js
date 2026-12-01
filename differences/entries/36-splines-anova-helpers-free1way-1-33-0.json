@@ -1,0 +1,516 @@
+{
+  "section": {
+    "en": "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)",
+    "ja": "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+  },
+  "entries": [
+    {
+      "id": "D0935",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **bs, ns**: R's knots (type-7 quantiles, a fractional df as R's, knots on a boundary moved inside by 1/8 of the gap\n  to the nearest knot, found from R's output) and bases; unlike R, ns with interior knots outside the boundary knots is a\n  clear error (R: \"NA/NaN/Inf in foreign function call\"). (bs and ns inside formulas still truncate a fractional df.)",
+        "ja": "- **bs・ns**: R の結び目 (タイプ 7 の分位点、R と同じ小数の df、境界と一致した結び目は最寄りの結び目との間隔の 1/8 だけ内側へ:\n  R の出力から見つけた規則) と基底です。R と違い、境界の外に内部の結び目がある ns は明確な誤りです (R: \"NA/NaN/Inf in foreign\n  function call\")。(式の中の bs・ns は小数の df をまだ切り捨てます。)"
+      },
+      "functions": [
+        "bs",
+        "ns"
+      ],
+      "rFunctions": [
+        "splines::bs()",
+        "splines::ns()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:splines"
+      ]
+    },
+    {
+      "id": "D0936",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **splineDesign** with a negative `derivs`: R silently uses 0; rStats.js: an error. Sparse output (R's `sparse =\n  TRUE`) is not offered.",
+        "ja": "- **splineDesign** の負の `derivs`: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の `sparse = TRUE`) は含めません。"
+      },
+      "functions": [
+        "splineDesign"
+      ],
+      "rFunctions": [
+        "splines::splineDesign()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/rest133-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:splines"
+      ]
+    },
+    {
+      "id": "D0937",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **interpSpline** at x scaled by 1e8 or 1e-8: R fails (\"system is computationally singular\"); rStats.js fits\n  (the natural spline's tridiagonal system). R's `period` (ignored by R) and `ord` (failing in R) are not offered.",
+        "ja": "- **x を 1e8 倍・1e-8 倍した interpSpline**: R は失敗します (\"system is computationally singular\")。rStats.js は当てはめます (自然\n  スプラインの三重対角の連立方程式)。R の `period` (R は無視) と `ord` (R では失敗) は含めません。"
+      },
+      "functions": [
+        "interpSpline"
+      ],
+      "rFunctions": [
+        "splines::interpSpline()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:splines",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D0938",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **backSpline of a decreasing spline**: R's result is garbage (an NA row first, values like 76 for 3.4); rStats.js\n  inverts it correctly (through y -> -y). For increasing splines R's pieces are reproduced, including its end pieces\n  (a rule found from R's output on 52 data sets).",
+        "ja": "- **減少するスプラインの backSpline**: R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく\n  逆にします (y -> -y を通して)。増加するスプラインでは R の区間を端まで再現します (R の出力から 52 組で見つけた規則)。"
+      },
+      "functions": [
+        "backSpline"
+      ],
+      "rFunctions": [
+        "splines::backSpline()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/rest133-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:splines",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D0939",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **proj, modelTables, seContrast, alias, dummyCoef** take the fit's `data` as an argument (rStats.js fits do not\n  keep their model frame) and do not cover fits with Error() strata. modelTables of a weighted fit is an error (R\n  returns tables unlike the help page's); dummyCoef of a term of several numeric columns (poly) gives all its\n  coefficients (R's table is incomplete); proj gives zero rows for observations of weight 0 (R fails).",
+        "ja": "- **proj・modelTables・seContrast・alias・dummyCoef** は当てはめの `data` を引数にとります (rStats.js の当てはめはモデルフレームを\n  持たない)。Error() 層のある当てはめは扱いません。重みつきの当てはめの modelTables は誤りです (R はヘルプと違う表を返す)。\n  数値の列が複数ある項 (poly) の dummyCoef はすべての係数を返します (R の表は欠ける)。重み 0 の観測の proj は 0 の行です (R は失敗)。"
+      },
+      "functions": [
+        "proj",
+        "modelTables",
+        "seContrast",
+        "alias",
+        "dummyCoef"
+      ],
+      "rFunctions": [
+        "proj()",
+        "model.tables()",
+        "se.contrast()",
+        "alias()",
+        "dummy.coef()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0940",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **medpolish** with maxiter 0 runs no iteration (R runs two passes, \"1:0\"); a missing value with naRm false is a\n  clear error (R: \"missing value where TRUE/FALSE needed\"); the trace is returned (R prints it). **line**'s iter must be a\n  positive integer (R gives median(y) and slope 0 below 1 and truncates 2.5).",
+        "ja": "- **medpolish** の maxiter 0 は反復しません (R は \"1:0\" で 2 回まわる)。naRm false での欠測は明確な誤りです (R: \"missing value where\n  TRUE/FALSE needed\")。経過は返します (R は印刷)。**line** の iter は正の整数です (R は 1 未満で median(y) と傾き 0、2.5 は切り捨て)。"
+      },
+      "functions": [
+        "medpolish",
+        "line"
+      ],
+      "rFunctions": [
+        "medpolish()",
+        "line()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0941",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **free1way**: coefficients, log-likelihood, covariance and the Permutation, Wald, LRT and Rao statistics agree with\n  R's (Newton's method on the empirical likelihood; a censoring tied with an event counts as before it, as R's output\n  shows). Fractional weights work (R fails: \"NA/NaN gradient evaluation\"); a separation is flagged with a warning (R\n  reports a huge finite estimate); infinite responses are a clear error (R: \"'breaks' are not unique\"). The Monte Carlo\n  p-value (B > 0) uses rStats.js's stream in its own way: not R's values for the same seed.",
+        "ja": "- **free1way**: 係数・対数尤度・共分散と Permutation・Wald・LRT・Rao の統計量は R と一致します (経験尤度へのニュートン法。事象と\n  同時刻の打ち切りは事象の前: R の出力のとおり)。小数の重みも動きます (R は \"NA/NaN gradient evaluation\" で失敗)。分離は警告で\n  知らせます (R は巨大な有限の推定値)。無限大の応答は明確な誤りです (R: \"'breaks' are not unique\")。モンテカルロの p 値 (B > 0) は\n  rStats.js の乱数を独自の方法で使います: 同じ種でも R の値とは違います。"
+      },
+      "functions": [
+        "free1way"
+      ],
+      "rFunctions": [
+        "free1way()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output",
+        "topic:p-values",
+        "topic:random",
+        "topic:ties",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0942",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **free1way with mu other than 0**: the permutation statistic is that of the null model's residuals with the offset\n  mu; R's differs (its rule was not found from its output; six candidates tried), and so does the permutation interval\n  of free1wayConfint. With mu = 0 (the default) the permutation test agrees with R's (the Wilcoxon, Kruskal-Wallis,\n  Friedman, McNemar and Mantel-Haenszel tests for the logit link).",
+        "ja": "- **mu が 0 でない free1way**: 並べ替えの統計量はオフセット mu つきの帰無モデルの残差のものです。R のものは違います (規則は R の出力\n  から見つからなかった: 候補 6 つ)。free1wayConfint の並べ替えの区間も同様に違います。mu = 0 (既定) の並べ替え検定は R と一致します\n  (logit リンクで Wilcoxon・Kruskal-Wallis・Friedman・McNemar・Mantel-Haenszel の検定)。"
+      },
+      "functions": [
+        "free1way",
+        "free1wayConfint"
+      ],
+      "rFunctions": [
+        "free1way()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D0943",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- **R's free1way and options(contrasts)**: with Helmert contrasts set globally, R's permutation statistic is half of\n  the default one (Perm Z 0.752 against 1.504) while the coefficient and the other statistics are unchanged; a test\n  statistic should not depend on the coding of the groups. rStats.js has no global contrasts.",
+        "ja": "- **R の free1way と options(contrasts)**: Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752\n  対 1.504)。係数とほかの統計量は変わりません。検定統計量が群の符号化に左右されるべきではありません。rStats.js には全体の対比の\n  設定がありません。"
+      },
+      "functions": [
+        "free1way"
+      ],
+      "rFunctions": [
+        "free1way()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/rest133-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D0944",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.33.0",
+      "text": {
+        "en": "- Not offered (yet): ppr; power.free1way.test and rfree1way; free1way's nbins and MPL_Jeffreys; the ANOVA helpers on\n  fits with Error() strata; the formula method of interpSpline and the plots.",
+        "ja": "- まだ含めていないもの: ppr、power.free1way.test と rfree1way、free1way の nbins と MPL_Jeffreys、Error() 層のある当てはめの ANOVA の\n  補助関数、interpSpline の式の方法と図。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/rest133-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:general"
+      ]
+    }
+  ]
+}

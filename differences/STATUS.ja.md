@@ -2,33 +2,33 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 935 件 (箇条書き 533、表の行 402)、報告 44 件。
+項目 945 件 (箇条書き 543、表の行 402)、報告 44 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
 | `r-inaccurate` | 135 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 254 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 52 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 423 | rStats.js の設計上の選択 |
+| `r-fails` | 255 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 55 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 428 | rStats.js の設計上の選択 |
 | `matched` | 44 | R に合わせたもの (R の癖も含む) |
-| `unsupported` | 23 | rStats.js にない R の機能 |
+| `unsupported` | 24 | rStats.js にない R の機能 |
 | `note` | 4 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 876 | 該当しない |
-| `suspected` | 14 | 疑い |
+| `n/a` | 883 | 該当しない |
+| `suspected` | 17 | 疑い |
 | `confirmed` | 38 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 935 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 945 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -69,6 +69,7 @@
 | 平滑化 (1.30.0) | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | 最適化と尤度 (1.31.0) | 10 |  | 1 | 3 | 5 |  | 1 |  |
 | スペクトル・核・状態空間モデル (1.32.0) | 14 |  | 1 | 5 | 7 |  | 1 |  |
+| スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | 10 |  | 1 | 3 | 5 |  | 1 |  |
 
 ## 分野ごと
 
@@ -101,7 +102,7 @@
 | 線形代数 (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
 | 数値計算 (`numerical-methods`) | 46 |  | 25 | 6 | 7 | 6 | 2 |  |
 | 式 (`formulas`) | 7 |  | 1 |  | 4 | 1 | 1 |  |
-| 全般 (ライブラリ全体) (`general`) | 6 |  |  |  | 3 |  | 3 |  |
+| 全般 (ライブラリ全体) (`general`) | 16 |  | 1 | 3 | 8 |  | 4 |  |
 
 ## R のパッケージごと
 
@@ -109,7 +110,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 265 | 20 | 62 | 13 | 155 | 9 | 5 | 1 |
+| `base-r` | 269 | 20 | 62 | 14 | 158 | 9 | 5 | 1 |
 | `lme4` | 28 | 1 | 2 |  | 24 |  | 1 |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
 | `epiR` | 13 | 5 |  | 4 | 4 |  |  |  |
@@ -127,6 +128,7 @@
 | `extraDistr` | 6 | 1 | 4 |  | 1 |  |  |  |
 | `meta` | 6 | 1 |  |  | 5 |  |  |  |
 | `metafor` | 6 | 3 |  |  | 3 |  |  |  |
+| `splines` | 6 |  | 1 | 2 | 3 |  |  |  |
 | `coxme` | 5 |  | 1 | 1 | 3 |  |  |  |
 | `expm` | 5 |  | 3 | 1 | 1 |  |  |  |
 | `irr` | 5 | 2 | 1 |  | 2 |  |  |  |
@@ -177,24 +179,24 @@
 | `tail` | 78 | 遠い裾と非常に小さい確率 | 35 | 21 | 5 | 17 |  |  |  |
 | `cancellation` | 58 | 引き算や近い値による桁落ち | 24 | 12 |  | 18 | 3 |  | 1 |
 | `overflow` | 243 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 27 | 160 |  | 55 | 1 |  |  |
-| `scale` | 121 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 7 | 72 | 1 | 41 |  |  |  |
-| `ties` | 43 | 同順位 | 2 | 7 | 5 | 20 | 5 | 3 | 1 |
-| `degenerate` | 106 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 10 | 21 | 5 | 61 | 8 |  | 1 |
-| `missing` | 49 | 欠測値 (データの NA・NaN) |  | 10 | 4 | 30 | 3 | 2 |  |
+| `scale` | 122 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 7 | 73 | 1 | 41 |  |  |  |
+| `ties` | 44 | 同順位 | 2 | 7 | 5 | 21 | 5 | 3 | 1 |
+| `degenerate` | 108 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 10 | 22 | 5 | 62 | 8 |  | 1 |
+| `missing` | 50 | 欠測値 (データの NA・NaN) |  | 10 | 4 | 31 | 3 | 2 |  |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 123 | 入力の検査: 一方でエラー、他方で通るもの | 1 | 12 | 9 | 92 | 9 |  |  |
-| `convergence` | 121 | 反復と最適化: 止まる所、最大点、初期値 | 22 | 21 | 8 | 58 | 8 | 2 | 2 |
-| `random` | 70 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 3 | 8 | 3 | 50 | 1 | 5 |  |
+| `validation` | 125 | 入力の検査: 一方でエラー、他方で通るもの | 1 | 12 | 9 | 94 | 9 |  |  |
+| `convergence` | 123 | 反復と最適化: 止まる所、最大点、初期値 | 22 | 21 | 8 | 60 | 8 | 2 | 2 |
+| `random` | 73 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 3 | 8 | 4 | 52 | 1 | 5 |  |
 | `exact` | 45 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
 | `large` | 46 | 大きな規模: 速さ、メモリ、大きさの上限 | 5 | 9 | 2 | 29 | 1 |  |  |
-| `interface` | 45 | 入出力: 名前、引数、オプション、結果の形 |  | 1 |  | 39 | 4 | 1 |  |
-| `output` | 107 | メッセージ、警告、表示、ラベル | 1 | 24 | 5 | 71 | 5 | 1 |  |
-| `intervals` | 74 | 信頼区間と予測区間 | 3 | 12 | 10 | 39 | 6 | 4 |  |
-| `p-values` | 82 | p 値と検定統計量 | 17 | 11 | 7 | 41 | 6 |  |  |
-| `r-version` | 42 | R やパッケージの版による | 11 | 9 | 7 | 10 | 4 |  | 1 |
+| `interface` | 47 | 入出力: 名前、引数、オプション、結果の形 |  | 1 | 1 | 40 | 4 | 1 |  |
+| `output` | 108 | メッセージ、警告、表示、ラベル | 1 | 24 | 5 | 72 | 5 | 1 |  |
+| `intervals` | 75 | 信頼区間と予測区間 | 3 | 12 | 10 | 40 | 6 | 4 |  |
+| `p-values` | 83 | p 値と検定統計量 | 17 | 11 | 7 | 42 | 6 |  |  |
+| `r-version` | 43 | R やパッケージの版による | 11 | 9 | 8 | 10 | 4 |  | 1 |
 | `platform` | 7 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 96 | 重み (ケース・度数・抽出) | 4 | 24 | 3 | 56 | 4 | 3 | 2 |
+| `weights` | 98 | 重み (ケース・度数・抽出) | 4 | 24 | 3 | 58 | 4 | 3 | 2 |
 | `dates-calendar` | 2 | 日付と暦 |  |  | 1 | 1 |  |  |  |
 
 ## 版ごと
@@ -223,6 +225,7 @@
 | 1.30.0 | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | 1.31.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |
 | 1.32.0 | 14 |  | 1 | 5 | 7 |  | 1 |  |
+| 1.33.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |
 
 ## R やパッケージの作者への報告
 
@@ -330,6 +333,9 @@
 | D0929 | 疑い | base-r |  | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
 | D0931 | 疑い |  |  | Kalman の関数と makeArima: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA は非定常な AR 部分に負や無限の Pn … |
 | D0933 | 疑い |  |  | armaAcf と acf2Ar: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE で … |
+| D0936 | 疑い | splines |  | splineDesign の負の derivs: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の sparse = TRUE) は含めません。 |
+| D0938 | 疑い | splines |  | 減少するスプラインの backSpline: R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく 逆にします (y -> -y … |
+| D0943 | 疑い | base-r |  | R の free1way と options(contrasts): Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752 対 … |
 
 ## 対応が必要なもの
 
@@ -381,3 +387,6 @@
 - D0929 r-bug (suspected) without a report: - **structTS with missing values**: R's `loglik` is -0.5 (n / N)(sum log F + sum
 - D0931 r-bug (suspected) without a report: - **Kalman functions and makeArima**: R checks nothing (wrong sizes recycle or c
 - D0933 r-bug (suspected) without a report: - **armaAcf and acf2Ar**: R's ARMAacf does not check stationarity (ARMAacf(1.1) 
+- D0936 r-bug (suspected) without a report: - **splineDesign** with a negative `derivs`: R silently uses 0; rStats.js: an er
+- D0938 r-bug (suspected) without a report: - **backSpline of a decreasing spline**: R's result is garbage (an NA row first,
+- D0943 r-bug (suspected) without a report: - **R's free1way and options(contrasts)**: with Helmert contrasts set globally, 

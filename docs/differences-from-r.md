@@ -19,12 +19,12 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (52)
-- [Where R fails and rStats.js returns a value](#r-fails) (254)
+- [Where R is in error](#r-bug) (55)
+- [Where R fails and rStats.js returns a value](#r-fails) (255)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (135)
-- [Deliberate differences](#design-choice) (423)
+- [Deliberate differences](#design-choice) (428)
 - [Behaviour matched to R](#matched) (44)
-- [Not supported](#unsupported) (23)
+- [Not supported](#unsupported) (24)
 - [Notes](#note) (4)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -177,6 +177,16 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0913 | 1.31.0 | nlm and nlminb at a non-finite start | R returns the start as the solution (nlm: the largest double as the minimum, code 1; nlminb: objective Inf with convergence 0). rStats.js: an error. | R: base R; error of R: suspected |
 | D0915 | 1.31.0 | nlminb on an exactly quadratic objective | R reports "false convergence (8)" with convergence 1 although it is at the optimum; rStats.js converges (convergence 0). | error of R: suspected |
 | D0917 | 1.31.0 | constrOptim | convergence 0 when the outer test holds at the last allowed outer iteration (R reports 7, "Barrier algorithm ran out of iterations"); a ci of the wrong length is an error (R recycles it); BFGS or CG without a gradient is an error with a clear message (R: could not find function "grad"). | error of R: suspected |
+
+<a id="r-bug-general"></a>
+
+### General (the whole library)
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0936 | 1.33.0 | splineDesign | with a negative `derivs`: R silently uses 0; rStats.js: an error. Sparse output (R's `sparse = TRUE`) is not offered. | R: splines; error of R: suspected |
+| D0938 | 1.33.0 | backSpline of a decreasing spline | R's result is garbage (an NA row first, values like 76 for 3.4); rStats.js inverts it correctly (through y -> -y). For increasing splines R's pieces are reproduced, including its end pieces (a rule found from R's output on 52 data sets). | R: splines; error of R: suspected |
+| D0943 | 1.33.0 | R's free1way and options(contrasts) | with Helmert contrasts set globally, R's permutation statistic is half of the default one (Perm Z 0.752 against 1.504) while the coefficient and the other statistics are unchanged; a test statistic should not depend on the coding of the groups. rStats.js has no global contrasts. | R: base R; error of R: suspected |
 
 <a id="r-fails"></a>
 
@@ -584,6 +594,14 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0831 | 1.22.0 | The bases do not depend on the units | For x × 1e300, x × 1e-300 and 1e15 + x, `poly`, `scale`, `ns` and `bs` give the coefficients and predictions of x, in every entry point (lm, glm, multinom, polr, rlm, rq, geeglm, betareg, tobit, lmer, glmer, coxph, survreg). R fails there: poly stops ("NA/NaN/Inf in foreign function call", "0 (non-NA) cases"), scale's coefficient is NA, ns's coefficients change, bs predicts NaN beyond the boundary knots; at x × 1e300 most of R's model functions stop, at x × 1e-300 all but rq; and at 1e15 + x R's knots and centres are rounded to the spacing of 1e15 (poly's predictions off by 4e-2, scale's intercept by 1e-2). rStats.js computes the knots and the centre as differences from the smallest x. | R: betareg |
+
+<a id="r-fails-general"></a>
+
+### General (the whole library)
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0937 | 1.33.0 | interpSpline | at x scaled by 1e8 or 1e-8: R fails ("system is computationally singular"); rStats.js fits (the natural spline's tridiagonal system). R's `period` (ignored by R) and `ord` (failing in R) are not offered. | R: splines |
 
 <a id="r-inaccurate"></a>
 
@@ -1017,7 +1035,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0190 |  | `anova(fit1, fit2)` where the larger model fits essentially perfectly (y = 1 + x + z exactly) | **R:** F 2.6e30 and p 4e-16 without a warning (the table of one fit warns)<br>**rStats.js:** the same values with the warning "ANOVA F-tests on an essentially perfect fit are unreliable" |  |
 | D0291 |  | `anova(lm(y ~ x2), lm(y ~ x1 + x3))` and `anova()` of glm fits that are not nested (neither model is a special case of the other) | **R:** an F test (F 1110, p 4.6e-7 in the example), or a likelihood ratio test for glm<br>**rStats.js:** no test: F, the p-value and the test columns are NaN, as `lmerAnova` (nested: the columns of the model with fewer parameters lie in the column space of the other, judged by the QR rank on the rows of positive weight: rows of weight 0 are not in the likelihoods) |  |
 | D0292 |  | `anova()` of glm fits with different offsets (`glm(y ~ 1, poisson)` and `glm(y ~ x, poisson, offset = log(y) - x/2)`) | **R:** a likelihood ratio test (p = 0.000417)<br>**rStats.js:** no test (NaN): the fits are nested only when the difference of the offsets also lies in the column space of the larger model, as for the columns | Generalized linear models |
-| D0451 |  | Formulas | are strings and support variable names, `.`, `+`, `-`, `*`, `/`, `:`, `%in%`, `^`, parentheses, `0` and `1`, one `Error()` term in `aov`, and random-effects terms <code>(lhs &#124; g)</code> and <code>(lhs &#124;&#124; g)</code> in `lmer` (not the covariance structures `diag()`, `cs()`, `ar1()` of lme4 2.0). From 1.22.0 the calls of [Model formulas](formulas.md) (`log(x)`, `I(x^2)`, `poly(x, 2)`, `ns()`, `bs()`, `scale()`, `factor()`, `offset()`, transformed responses) are supported; backquoted names and other functions are not. Contrasts are `contr.treatment` (default), `contr.sum` and `contr.helmert` (and `contr.poly` in `lmer`). A formula that cannot be parsed throws "invalid formula: ..." instead of R's parse error. A variable name starts with a Unicode letter, a letter number (such as Ⅰ), `.` or a digit that is not ASCII (`.` followed by an ASCII digit starts a number; `_` cannot start a name), and goes on with letters, numbers that are not symbols, combining marks, `.` and `_` (`転帰 ~ 年齢` works). This is wider than R on Windows, which takes no combining marks (`नमस्ते`, Thai with vowel signs, a decomposed é) and no character outside the BMP (`𝐀`, CJK Extension B) in a name; R on Linux takes both. | Model formulas, Mixed models; R: lme4 |
+| D0451 |  | Formulas | are strings and support variable names, `.`, `+`, `-`, `*`, `/`, `:`, `%in%`, `^`, parentheses, `0` and `1`, one `Error()` term in `aov`, and random-effects terms <code>(lhs &#124; g)</code> and <code>(lhs &#124;&#124; g)</code> in `lmer` (not the covariance structures `diag()`, `cs()`, `ar1()` of lme4 2.0). From 1.22.0 the calls of [Model formulas](formulas.md) (`log(x)`, `I(x^2)`, `poly(x, 2)`, `ns()`, `bs()`, `scale()`, `factor()`, `offset()`, transformed responses) are supported; backquoted names and other functions are not. Contrasts are `contr.treatment` (default), `contr.sum` and `contr.helmert` (and `contr.poly` in `lmer`). A formula that cannot be parsed throws "invalid formula: ..." instead of R's parse error. A variable name starts with a Unicode letter, a letter number (such as Ⅰ), `.` or a digit that is not ASCII (`.` followed by an ASCII digit starts a number; `_` cannot start a name), and goes on with letters, numbers that are not symbols, combining marks, `.` and `_` (`転帰 ~ 年齢` works). This is wider than R on Windows, which takes no combining marks (`नमस्ते`, Thai with vowel signs, a decomposed é) and no character outside the BMP (`𝐀`, CJK Extension B) in a name; R on Linux takes both. | Model formulas, Mixed models; R: lme4, splines |
 | D0454 |  | `aovEz` messages that R completes with a printout of the data | (ids removed for missing values, empty within-subject cells, empty between-subject cells) stop where the printout starts. |  |
 | D0455 |  | `aovEz` and missing values | a response that is `null` or `NaN` removes its id (afex's "Missing values for ... ID(s)"), an infinite response is an error, and rows with a missing id or factor value are dropped. When the error SSP matrix of a within-subject term is singular, a warning says that its p-values are uncorrected (afex prints none). A within-subject factor with one level is an error, as a between-subject one is (afex returns an empty table). | R: afex |
 | D0456 |  | `aovEz` with a factor name repeated | in `between` or `within`, or given in both, is an error ("duplicated factor names in 'between': A", "factors in both 'between' and 'within': A"). afex's `aov_ez` drops a repeat silently (`between = c("A", "A")` is the one-factor table) and stops with "No observations remain after removing missing values" for a name in both. A repeated name is a slip (another factor meant), so it is not fitted as a smaller model. | R: afex |
@@ -1417,7 +1435,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 |---|---|---|---|---|
 | D0830 | 1.22.0 | Nested calls are safe in predictions | `poly`, `scale`, `ns`, `bs` and `factor` reuse what they learned from the fitted data wherever they appear: also inside another call (`I(scale(x)^2)`, `log(poly(x, 2))`), where R recomputes the inner call from the new data, so that R's prediction for a row depends on the other rows of the new data. | R: base R |
 | D0832 | 1.22.0 | New data without a variable of the formula | is an error (`object 'x' not found`). R finds the fitted variable in the formula's environment and predicts at the fitted rows, with a warning. |  |
-| D0833 | 1.22.0 | `bs()` with a knot beyond the boundary knots | R's fitted values, but the coefficients of another basis of the same space. | R: base R |
+| D0833 | 1.22.0 | `bs()` with a knot beyond the boundary knots | R's fitted values, but the coefficients of another basis of the same space. | R: splines |
 
 <a id="design-choice-general"></a>
 
@@ -1427,6 +1445,11 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 |---|---|---|---|---|
 | D0399 |  | NA is represented by NaN | R tells `NA` from `NaN` (for example `table` and `unique` count them apart); rStats.js has one `NaN`. |  |
 | D0402 |  | Computation limits | A call that would allocate more than 2^24 values in one array, or run for more than about 10 seconds, throws a RangeError before it allocates or computes (exact tests suggest `exact: false`); R computes most of these however long they take, or runs out of memory. The bounds are listed in [performance.md](performance.md#limits) and described with R's behaviour under [Hypothesis tests](#hypothesis-tests-1) and [Random numbers](#random-numbers) below. | R: base R |
+| D0935 | 1.33.0 | bs, ns | R's knots (type-7 quantiles, a fractional df as R's, knots on a boundary moved inside by 1/8 of the gap to the nearest knot, found from R's output) and bases; unlike R, ns with interior knots outside the boundary knots is a clear error (R: "NA/NaN/Inf in foreign function call"). (bs and ns inside formulas still truncate a fractional df.) | R: splines |
+| D0939 | 1.33.0 | proj, modelTables, seContrast, alias, dummyCoef | take the fit's `data` as an argument (rStats.js fits do not keep their model frame) and do not cover fits with Error() strata. modelTables of a weighted fit is an error (R returns tables unlike the help page's); dummyCoef of a term of several numeric columns (poly) gives all its coefficients (R's table is incomplete); proj gives zero rows for observations of weight 0 (R fails). | R: base R |
+| D0940 | 1.33.0 | medpolish | with maxiter 0 runs no iteration (R runs two passes, "1:0"); a missing value with naRm false is a clear error (R: "missing value where TRUE/FALSE needed"); the trace is returned (R prints it). **line**'s iter must be a positive integer (R gives median(y) and slope 0 below 1 and truncates 2.5). | R: base R |
+| D0941 | 1.33.0 | free1way | coefficients, log-likelihood, covariance and the Permutation, Wald, LRT and Rao statistics agree with R's (Newton's method on the empirical likelihood; a censoring tied with an event counts as before it, as R's output shows). Fractional weights work (R fails: "NA/NaN gradient evaluation"); a separation is flagged with a warning (R reports a huge finite estimate); infinite responses are a clear error (R: "'breaks' are not unique"). The Monte Carlo p-value (B > 0) uses rStats.js's stream in its own way: not R's values for the same seed. | R: base R |
+| D0942 | 1.33.0 | free1way with mu other than 0 | the permutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found from its output; six candidates tried), and so does the permutation interval of free1wayConfint. With mu = 0 (the default) the permutation test agrees with R's (the Wilcoxon, Kruskal-Wallis, Friedman, McNemar and Mantel-Haenszel tests for the logit link). | R: base R |
 
 <a id="matched"></a>
 
@@ -1709,6 +1732,7 @@ Features of R that rStats.js does not offer.
 | D0911 | 1.30.0 |  | Not offered: smooth.spline's keep.stuff, auxM and the exactness of cv = TRUE with tied x (Brent's path differs from R's on a flat criterion); scatter.smooth as a plot (loessSmooth gives its curve); the plot methods; sparse output. |  |
 | D0921 | 1.31.0 |  | Not offered: nlm's print.level and the use of an analytic hessian in its steps (accepted gradients only); nlminb's step.min, step.max, sing.tol, xf.tol, scale.init, diff.g (accepted without effect); mle's vector-valued parameters, update and plot; polyroot with complex coefficients. |  |
 | D0934 | 1.32.0 |  | Not offered: fft of arrays of more than one dimension; complex input of convolve; spec.ar and StructTS for several series; tsSmooth of an arima fit (R: no method either); KalmanLike's nit >= 1; the plots themselves (spectrum, cpgram, tsdiag). |  |
+| D0944 | 1.33.0 |  | Not offered (yet): ppr; power.free1way.test and rfree1way; free1way's nbins and MPL_Jeffreys; the ANOVA helpers on fits with Error() strata; the formula method of interpSpline and the plots. |  |
 
 <a id="note"></a>
 
@@ -1779,6 +1803,7 @@ The notes that stood between the entries of this page before it was rearranged i
 | Smoothing (1.30.0) | `runmed`, `smoothEnds`, `tukeySmooth` (R's `smooth`), `ksmooth`, `isoreg`, `smoothSpline` with `predictSmoothSpline` and `nknotsSmspl`, `loess` with `predictLoess`, `anovaLoess` and `loessSmooth`, and `supsmu` (with `wt` and `periodic`) in the new entry `/smoothing`; the behaviour, checked against R 4.6.2, is in [oracle/smooth130-behaviour.md](../oracle/smooth130-behaviour.md) and [experiments/smooth130-log.md](../experiments/smooth130-log.md). |
 | Optimisation and likelihood (1.31.0) | `nlm`, `nlminb`, `constrOptim` and `polyroot` in `/numerics`, and `mle` with `mleSummary`, `mleProfile` and `mleConfint`, `getInitial` and the self-starting models (`SSlogis`, ...) in `/regression`; the behaviour, checked against R 4.6.2, is in [oracle/optim131-behaviour.md](../oracle/optim131-behaviour.md) and [experiments/optim131-log.md](../experiments/optim131-log.md). |
 | Spectra, kernels and state-space models (1.32.0) | In `/timeseries`: `fft`, `mvfft`, `nextn`, `convolve`, the kernels (`kernel`, `kernapply`, ...), `specTaper`, `specPgram`, `spectrum`, `cpgram`, `specAr` (extended), `armaAcf`, `armaToMa`, `acf2Ar`, `arimaSim`, `makeArima`, the Kalman functions, `structTS`, `tsSmooth` and `tsdiag`; the behaviour, checked against R 4.6.2, is in [oracle/ts132-behaviour.md](../oracle/ts132-behaviour.md) and [experiments/ts132-log.md](../experiments/ts132-log.md). |
+| Splines, ANOVA helpers, free1way, medpolish and line (1.33.0) | `/smoothing`: the splines package (`bs`, `ns`, `splineDesign`, `interpSpline`, `periodicSpline`, `backSpline`, ...); `/regression`: `proj`, `modelTables`, `seContrast`, `replications`, `alias`, `dummyCoef`, `line`; `/tests`: `free1way` with `free1waySummary` and `free1wayConfint`; `/descriptive`: `medpolish`. The behaviour, checked against R 4.6.2, is in [oracle/rest133-behaviour.md](../oracle/rest133-behaviour.md) and [experiments/rest133-log.md](../experiments/rest133-log.md). |
 
 <a id="appendix-b"></a>
 

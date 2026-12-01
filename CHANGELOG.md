@@ -9,6 +9,17 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added (1.33.0, splines, ANOVA helpers, free1way, medpolish, line; on the work branch dev/rest-1.33)
+
+- **Splines** (in `/smoothing`): `bs`, `ns`, `predictBasis`, `splineDesign`, `interpSpline`, `periodicSpline`,
+  `polySpline`, `predictSpline`, `backSpline`, `splineKnots`, `splineOrder`.
+- **ANOVA helpers** (in `/regression`): `proj`, `modelTables`, `seContrast`, `replications`, `alias`, `dummyCoef`; and
+  Tukey's resistant line `line`.
+- **free1way** (in `/tests`): the semiparametric one-way layout of R 4.6 with blocks, censoring and weights, its four
+  tests (`free1waySummary`) and intervals (`free1wayConfint`, also PI/AUC and OVL).
+- **medpolish** (in `/descriptive`).
+- Not yet: ppr, power.free1way.test, rfree1way, free1way's nbins and MPL_Jeffreys, the ANOVA helpers on Error() strata.
+
 ## 1.32.0 - 2026-12-01
 
 ### Added
