@@ -320,7 +320,7 @@ removed. Approximate sizes after minification and gzip:
 | `glm` and `glmSummary` / `glm` with all its methods | 48.7 / 65.7 KB |
 | `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 27.0 / 77.6 KB |
 | `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 55.0 / 74.0 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 33.2 / 22.2 / 8.0 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 33.2 / 22.2 / 8.1 KB |
 | `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 29.4 / 66.2; 73.0 KB |
 | `coxme` with all its methods (from `/mixed`) | 57.0 KB |
 | `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 32.6 / 70.0 / 107.1 KB |

@@ -146,29 +146,35 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `pnorm` | 3.1 KB | 1.6 KB |
 | `setSeed`, `rnorm` | 4.0 KB | 2.0 KB |
 | `solve` / `svd` / `eigen` | 5.6 / 5.2 / 12.7 KB | 2.4 / 2.4 / 5.1 KB |
-| `wilcoxTest` | 46.7 KB | 18.9 KB |
+| `wilcoxTest` | 67.7 KB | 26.3 KB |
 | `fisherTest` | 62.8 KB | 27.9 KB |
-| `tTest` | 70.9 KB | 31.0 KB |
+| `tTest` | 91.9 KB | 38.5 KB |
 | `qbeta` | 98.4 KB | 43.9 KB |
 | `pt`, `qt` | 89.7 KB | 40.4 KB |
-| `glm`, `glmSummary` / `glm` with all its methods | 85.2 / 122.3 KB | 35.1 / 51.4 KB |
-| everything (except `/mixed` and `/regression`) | 860.9 KB | 322.2 KB |
-| `@numero-uno-jpn/rstats/distributions` (all of it) | 241.8 KB | 95.6 KB |
-| `@numero-uno-jpn/rstats/tests` (all of it) | 687.9 KB | 262.4 KB |
+| `glm`, `glmSummary` / `glm` with all its methods | 123.5 / 162.6 KB | 48.7 / 65.7 KB |
+| everything in the main entry point | 1239.3 KB | 461.7 KB |
+| `@numero-uno-jpn/rstats/distributions` (all of it) | 261.1 KB | 102.9 KB |
+| `@numero-uno-jpn/rstats/tests` (all of it) | 1011.4 KB | 381.4 KB |
 | `@numero-uno-jpn/rstats/linalg` (all of it) | 65.6 KB | 24.1 KB |
-| `@numero-uno-jpn/rstats/descriptive` (all of it) | 58.8 KB | 21.7 KB |
-| `@numero-uno-jpn/rstats/numerics` (all of it) | 64.7 KB | 26.3 KB |
+| `@numero-uno-jpn/rstats/descriptive` (all of it) | 224.0 KB | 91.0 KB |
+| `@numero-uno-jpn/rstats/numerics` (all of it) | 89.0 KB | 35.7 KB |
 | `@numero-uno-jpn/rstats/special` (all of it) | 67.6 KB | 30.4 KB |
-| `@numero-uno-jpn/rstats/mixed`: `lmer` alone / with lmerTest's tests | 50.1 / 164.6 KB | 19.4 / 70.0 KB |
-| `@numero-uno-jpn/rstats/mixed`: `glmer` alone / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 116.9 / 160.4 KB | 47.2 / 66.1 KB |
-| `@numero-uno-jpn/rstats/mixed` (all of it) | 250.2 KB | 101.5 KB |
-| `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 60.7 / 120.3 KB | 24.6 / 52.4 KB |
-| `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 38.0 / 38.4 KB | 14.6 / 14.7 KB |
-| `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 21.4 / 107.4 KB | 7.9 / 45.7 KB |
-| `@numero-uno-jpn/rstats/regression` (all of it) | 201.6 KB | 83.6 KB |
+| `@numero-uno-jpn/rstats/mixed`: `lmer` alone / with lmerTest's tests | 71.9 / 186.5 KB | 27.0 / 77.6 KB |
+| `@numero-uno-jpn/rstats/mixed`: `glmer` alone / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 138.8 / 183.1 KB | 55.0 / 74.0 KB |
+| `@numero-uno-jpn/rstats/mixed` (all of it) | 374.9 KB | 148.4 KB |
+| `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 84.4 / 144.2 KB | 33.2 / 61.2 KB |
+| `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 59.6 / 60.0 KB | 22.2 / 22.4 KB |
+| `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 22.0 / 108.0 KB | 8.1 / 45.9 KB |
+| `@numero-uno-jpn/rstats/regression` (all of it) | 516.5 KB | 196.1 KB |
+| `@numero-uno-jpn/rstats/multivariate` (all of it) | 205.1 KB | 80.2 KB |
+| `@numero-uno-jpn/rstats/timeseries` (all of it) | 353.6 KB | 144.1 KB |
+| `@numero-uno-jpn/rstats/smoothing` (all of it) | 167.2 KB | 71.0 KB |
+| `@numero-uno-jpn/rstats/causal` (all of it) | 239.9 KB | 96.6 KB |
+| `@numero-uno-jpn/rstats/plot` (all of it) | 399.6 KB | 155.5 KB |
+| `@numero-uno-jpn/rstats/emmeans` (all of it) | 289.9 KB | 114.8 KB |
 
 The subpath rows are an area bundled on its own. The per-area CDN files (`dist/<area>.js`) share code between areas
-through `dist/chunks/`, so one area loaded from them transfers more: 39 KB (`special`) to 288 KB (`tests`) gzipped,
+through `dist/chunks/`, so one area loaded from them transfers more: 38 KB (`special`) to 427 KB (`tests`) gzipped,
 chunks included. `pt` is large because the non-central t and the double-double building blocks come with it; the
 tests with a formula form bring the formula and model-frame code.
 
@@ -213,7 +219,7 @@ Apple M1 (Mac mini), Node.js 24, the `tsc` build, 2026-10-26 (version 0.11.0). D
 bench` (`scripts/bench.mjs`), one call at a time, the minimum of 5 runs; its inputs come from the library's own
 `setSeed`/`runif`, so every build sees the same ones. Linear algebra: the minimum of 5 runs of the mean of 20 calls
 (3 for n = 300). R 4.5.2 (arm64) in the same machine's container, the same kind of inputs from R's own random
-numbers. The bundle sizes were measured on 2026-11-16 with the code of 1.4.0 (Node.js 24; the sizes do not
+numbers. The bundle sizes were measured on 2026-12-02 with the code of 1.33.0 (Node.js 24; the sizes do not
 depend on the machine). The mixed models were measured on 2026-10-27 (the code of 0.12.0; the fits of `lmer` and
 `lmerSummary` again with the code of 0.15.0), with lme4 2.0.6 in the same container.
 

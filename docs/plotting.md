@@ -2,7 +2,7 @@
 
 English | [日本語](ja/plotting.md)
 
-rStats.js computes; it does not draw. From 1.21.0 the entry `@numero-uno-jpn/rstats/plot` (`dist/plot.js` on a CDN)
+rStats.js computes; it does not draw. The entry `@numero-uno-jpn/rstats/plot` (`dist/plot.js` on a CDN)
 turns results into the values R's plots draw, as arrays of rows that any JavaScript plotting library takes. This page
 shows the shape and how to hand it to [Observable Plot](https://observablehq.com/plot/) and
 [Plotly.js](https://plotly.com/javascript/); Vega-Lite, ECharts and D3 take the same rows.
@@ -158,15 +158,31 @@ with the confidence band and the prediction band over `xs`.
   merge centred over its two clusters, as `plot.hclust` (`hang` as R's).
 - `biplotData(prcomp(...))`: the observations and the variables of `biplot.prcomp` (`scale`, `pcBiplot`).
 
+## Means, ordinal models, survival tables, meta-analysis and control charts
+
+- `emmipData(fit, "trace ~ x")`: the interaction plot of estimated marginal means (`emmeans::emmip`), one line per
+  trace level; `emmPlotData(emmeans(...))`: the means with their confidence intervals (`plot(emm)`).
+- `ordinalProbData(fit, variable)`: the probabilities of the categories of a clm, clmm or polr fit along one variable,
+  with confidence bands for clm.
+- `survTableData(survfit(...), { times })`: survminer's tables under a survival plot (number at risk, cumulative
+  events and censored); `coxphForestData(coxph(...))`: the hazard ratios of `ggforest`, with the reference levels.
+- `labbePlotData(rmaMh(...))` and `baujatPlotData(fit)`: metafor's L'Abbé and Baujat plots.
+- `blandAltmanPlotData(blandAltman(x, y))`: the points, the limits of agreement and their confidence intervals.
+- `qccPlotData(qcc(...))`, `cusumPlotData(cusum(...))`, `ewmaPlotData(ewma(...))`: qcc's control charts, with the
+  limits and the points beyond them or in violating runs.
+
 ## Loading from a CDN
 
 ```html
 <script type="module">
-  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.21.0/dist/rstats.js";
-  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.21.0/dist/plot.js";
+  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.33.0/dist/tests.js";
+  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.33.0/dist/plot.js";
   import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/+esm";
   const fit = R.survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]);
   const km = P.survPlotData(fit);
   document.body.append(Plot.line(km.layers.steps, { x: "x", y: "y", curve: "step-after" }).plot());
 </script>
 ```
+
+`survfit` comes from the area bundle `dist/tests.js`, which shares its code with `dist/plot.js`; do not mix the
+single-file `dist/rstats.js` with the area bundles on one page (see the README's "Using it in the browser").

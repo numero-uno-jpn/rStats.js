@@ -25,7 +25,7 @@ rStats.js に関心を持っていただきありがとうございます。こ�
    1 行で、数値は `%.17g` で書式化した文字列にする。
 2. `src/` に置く実装。その分野の `src/entries/<area>.ts` (サブパスの export) から export する
    (`src/index.ts` はメインの入口の分野 (distributions・tests・linalg・descriptive・numerics・special) を再 export
-   します。mixed・regression・multivariate・timeseries・causal・plot はサブパスからだけ export します)。
+   します。mixed・regression・multivariate・timeseries・smoothing・causal・plot・emmeans はサブパスからだけ export します)。
 3. `test/<name>.test.ts`: フィクスチャに対して実装を実行し、相対誤差を確かめる。
 
 フィクスチャを生成し直すには、Docker 上の R が必要です。
@@ -192,7 +192,10 @@ rStats.js は MIT ライセンスです。それを保つために、次のこ�
 1. `NOT_IN_DEMO_YET` (`test/demo.test.ts`) に挙げた export のデモ例を追加して、このリストを空に
    します (`npm run demo:r` が必要)。`package.json` の `version`、`CHANGELOG.md` の日付、`demo/app.js` の `VERSION` (デモが
    jsDelivr から読み込むタグ)、`README.md` と `README.ja.md` の状態と CDN の URL、`docs/api-reference.md` と
-   `docs/ja/api-reference.md` の CDN の URL を更新してコミットし、タグを付けて push します:
+   `docs/ja/api-reference.md` の CDN の URL、`ROADMAP.md` と `ROADMAP.ja.md` の状態、`README.md`・`README.ja.md`・
+   `docs/performance.md` の大きさの表 (`npm run size`) を更新します。日本語の API の訳を更新し
+   (`node scripts/api-ja-extract.mjs` の後、`stale` の項目を訳し直す。`docs/ja/api/TRANSLATING.md` を参照)、差異の
+   データベースを確かめます (`node scripts/differences.mjs check`)。コミットし、タグを付けて push します:
    `git tag vX.Y.Z && git push origin vX.Y.Z`。
 2. `.github/workflows/release.yml` がテストを実行してビルドし、`dist/` も含むコミットへタグを
    移します (ワークフローが終わったら、`git fetch --tags --force` でローカルのタグを更新してください)。main

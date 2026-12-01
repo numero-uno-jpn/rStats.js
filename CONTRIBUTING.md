@@ -23,7 +23,8 @@ Every function is compared with R output. Adding a function means adding three f
    one case per line, with numbers printed as `%.17g` strings.
 2. The implementation in `src/`, exported from its area's `src/entries/<area>.ts` (the subpath
    export; `src/index.ts` re-exports the areas of the main entry point: distributions, tests, linalg, descriptive,
-   numerics and special; mixed, regression, multivariate, timeseries, causal and plot are subpath exports only).
+   numerics and special; mixed, regression, multivariate, timeseries, smoothing, causal, plot and emmeans are subpath
+   exports only).
 3. `test/<name>.test.ts` — runs the implementation on the fixture and checks the relative error.
 
 Regenerating fixtures requires R in Docker:
@@ -193,8 +194,11 @@ rStats.js is MIT licensed. To keep it that way:
 1. Add demo examples for the exports listed in `NOT_IN_DEMO_YET` (`test/demo.test.ts`) and empty
    the list (this needs `npm run demo:r`). Update `version` in `package.json`, the date in
    `CHANGELOG.md`, `VERSION` in `demo/app.js` (the tag the demo loads from jsDelivr), the Status and the CDN URL
-   in `README.md` and `README.ja.md` and the CDN URL in `docs/api-reference.md` and `docs/ja/api-reference.md`,
-   commit, then tag and push:
+   in `README.md` and `README.ja.md` and the CDN URL in `docs/api-reference.md` and `docs/ja/api-reference.md`, the
+   Status in `ROADMAP.md` and `ROADMAP.ja.md`, and the size tables in `README.md`, `README.ja.md` and
+   `docs/performance.md` (`npm run size`). Update the Japanese API translations (`node scripts/api-ja-extract.mjs`,
+   then translate the entries marked `stale`; see `docs/ja/api/TRANSLATING.md`) and check the database of differences
+   (`node scripts/differences.mjs check`). Commit, then tag and push:
    `git tag vX.Y.Z && git push origin vX.Y.Z`.
 2. `.github/workflows/release.yml` runs the tests, builds, and moves the tag to a commit that also
    contains `dist/`. (After the workflow has run, `git fetch --tags --force` updates your local tag.) The main branch

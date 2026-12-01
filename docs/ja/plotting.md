@@ -4,7 +4,7 @@
 
 > この文書は [英語版](../plotting.md) の訳です。内容が食い違うときは英語版が正です。
 
-rStats.js は計算を行いますが、描画は行いません。1.21.0 から、エントリ `@numero-uno-jpn/rstats/plot` (CDN では `dist/plot.js`) を使うと、R のプロットが描画する値を、どの JavaScript 描画ライブラリでも利用できる行配列として取り出せます。このページでは、そのデータ形式と、[Observable Plot](https://observablehq.com/plot/) および [Plotly.js](https://plotly.com/javascript/) への渡し方を説明します。Vega-Lite、ECharts、D3 でも同じ行データを使えます。
+rStats.js は計算を行いますが、描画は行いません。エントリ `@numero-uno-jpn/rstats/plot` (CDN では `dist/plot.js`) を使うと、R のプロットが描画する値を、どの JavaScript 描画ライブラリでも利用できる行配列として取り出せます。このページでは、そのデータ形式と、[Observable Plot](https://observablehq.com/plot/) および [Plotly.js](https://plotly.com/javascript/) への渡し方を説明します。Vega-Lite、ECharts、D3 でも同じ行データを使えます。
 
 (例の rStats.js 部分は `test/plotting.test.ts` で実行しています。)
 
@@ -137,15 +137,31 @@ Plot.plot({
 - `dendrogramData(hclust(...))`: `plot.hclust` と同様に、クラスタリング順の 1, …, n に葉を配置し、結合する 2 つのクラスターの中央に結合位置を置いた樹形図の線分を返します (`hang` も R と同じです)。
 - `biplotData(prcomp(...))`: `biplot.prcomp` の観測値と変数を返します (`scale`、`pcBiplot`)。
 
+## 周辺平均、順序のあるモデル、生存表、メタ分析、管理図
+
+- `emmipData(fit, "trace ~ x")`: 推定周辺平均の交互作用の図 (`emmeans::emmip`)。trace の水準ごとに 1 本の線です。
+  `emmPlotData(emmeans(...))`: 周辺平均とその信頼区間 (`plot(emm)`)。
+- `ordinalProbData(fit, variable)`: clm・clmm・polr の当てはめの、1 つの変数に沿ったカテゴリの確率。clm では信頼帯も
+  返します。
+- `survTableData(survfit(...), { times })`: 生存曲線の下に置く survminer の表 (リスク集合の大きさ、累積の事象数と打ち切り数)。
+  `coxphForestData(coxph(...))`: `ggforest` のハザード比 (基準の水準の行も)。
+- `labbePlotData(rmaMh(...))` と `baujatPlotData(fit)`: metafor の L'Abbé の図と Baujat の図。
+- `blandAltmanPlotData(blandAltman(x, y))`: 点、一致の限界、それらの信頼区間。
+- `qccPlotData(qcc(...))`・`cusumPlotData(cusum(...))`・`ewmaPlotData(ewma(...))`: qcc の管理図。管理限界と、限界の外の点や
+  規則に反する連の点も返します。
+
 ## CDN からの読み込み
 
 ```html
 <script type="module">
-  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.21.0/dist/rstats.js";
-  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.21.0/dist/plot.js";
+  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.33.0/dist/tests.js";
+  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.33.0/dist/plot.js";
   import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/+esm";
   const fit = R.survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]);
   const km = P.survPlotData(fit);
   document.body.append(Plot.line(km.layers.steps, { x: "x", y: "y", curve: "step-after" }).plot());
 </script>
 ```
+
+`survfit` は分野ごとのバンドル `dist/tests.js` から読み込みます。これは `dist/plot.js` とコードを共有します。1 つのページで
+1 ファイルの `dist/rstats.js` と分野ごとのバンドルを混ぜないでください (README の「ブラウザで使う」を参照)。
