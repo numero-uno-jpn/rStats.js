@@ -19,6 +19,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [分析の手引き 8: 平滑化](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/08-smoothing.html): loess、平滑化スプライン、移動中央値と Tukey の平滑化、カーネル回帰、スーパースムーザー、単調回帰を示します。
 - [分析の手引き 9: 最適化と尤度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/09-optimisation.html): nlm・nlminb・constrOptim、プロファイルによる区間つきの mle、自己開始の非線形モデル、polyroot を示します。
 - [分析の手引き 10: スペクトルと状態空間モデル](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/10-spectra-state-space.html): ピリオドグラムと AR のスペクトル、累積ピリオドグラム、ARMA の道具、構造時系列モデルとカルマン・フィルタを示します。
+- [分析の手引き 11: スプライン、分散分析の表、free1way、抵抗性のある方法](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/11-splines-anova-free1way.html): モデルの中の自然スプラインと補間スプライン、誤差層もある model.tables と se.contrast、データと検出力もある free1way、medpolish と Tukey の直線、射影追跡回帰を示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
 - [R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) と [精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html)。

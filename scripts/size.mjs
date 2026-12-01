@@ -68,6 +68,8 @@ cases.push(["mle with its methods (from /regression)", "mle, mleSummary, mleProf
 const timeseriesEntry = fileURLToPath(new URL("../dist/entries/timeseries.js", import.meta.url));
 cases.push(["fft and specPgram (from /timeseries)", "fft, specPgram", timeseriesEntry]);
 cases.push(["structTS with tsSmooth (from /timeseries)", "structTS, tsSmooth", timeseriesEntry]);
+cases.push(["bs, ns and interpSpline (from /smoothing)", "bs, ns, interpSpline, predictSpline", smoothingEntry]);
+cases.push(["free1way with its summary, intervals and power (from /tests)", "free1way, free1waySummary, free1wayConfint, powerFree1wayTest", testsEntry]);
 
 const rows = [];
 for (const [label, names, from = dist] of cases) {

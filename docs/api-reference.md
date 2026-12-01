@@ -43,6 +43,9 @@ The functions are grouped by subject in the menu.
   nlm, nlminb and constrOptim, mle with its profile intervals, self-starting nonlinear models, polyroot.
 - [Analysis guide 10: spectra and state-space models](https://numero-uno-jpn.github.io/rStats.js/docs/guide/10-spectra-state-space.html):
   periodograms and AR spectra, the cumulative periodogram, ARMA tools, structural time series and the Kalman filter.
+- [Analysis guide 11: splines, ANOVA tables, free1way and resistant methods](https://numero-uno-jpn.github.io/rStats.js/docs/guide/11-splines-anova-free1way.html):
+  natural splines in models and interpolating splines, model.tables and se.contrast with error strata, free1way with its
+  data and power, medpolish and Tukey's line, projection pursuit regression.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.

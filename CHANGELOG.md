@@ -7,9 +7,9 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.33.0 - 2026-12-01
 
-### Added (1.33.0, splines, ANOVA helpers, free1way, medpolish, line; on the work branch dev/rest-1.33)
+### Added
 
 - **Splines** (in `/smoothing`): `bs`, `ns`, `predictBasis`, `splineDesign`, `interpSpline`, `periodicSpline`,
   `polySpline`, `predictSpline`, `backSpline`, `splineKnots`, `splineOrder`.
@@ -23,6 +23,15 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   with rStats.js's smoothers (supsmu, smoothing splines), agreeing with R's roughly (a few per cent on data without
   ties; R's own fit is sensitive to the data's order and ties).
 - **medpolish** (in `/descriptive`).
+
+### Documentation
+
+- **The analysis guide's chapter 11**, English and Japanese (`docs/guide/11-splines-anova-free1way.md`): natural
+  splines of R's `women` in a model and interpolating splines, the tables of `npk` (also with `Error(block)`),
+  `free1way` as a Wilcoxon test with R's draws and its power, `medpolish` and Tukey's line, and `ppr` on a ridge
+  surface, every number checked against R (`test/guide11.test.ts`).
+- `interpSpline`'s description: beyond a scale of x of about 1e+-100 the polynomial pieces' coefficients leave the
+  range of the doubles (the B-spline form does not); found by the edge-case checks of 1.33.0's functions.
 
 ## 1.32.0 - 2026-12-01
 

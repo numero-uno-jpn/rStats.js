@@ -981,3 +981,12 @@
 | (squared) coherency / phase | (2 乗) コヒーレンス / 位相 | 1.32.0。`specPgram` |
 | state-space model / Kalman filter | 状態空間モデル / カルマン・フィルタ | 1.32.0。`makeArima`・`kalmanLike` など |
 | local level model / basic structural model | ローカルレベルモデル / 基本構造モデル | 1.32.0。`structTS` |
+| B-spline basis / natural spline | B-スプラインの基底 / 自然スプライン | 1.33.0。`bs`・`ns` |
+| interpolation spline / periodic spline | 補間スプライン / 周期スプライン | 1.33.0。`interpSpline`・`periodicSpline` |
+| error stratum | 誤差層 | 1.33.0。`proj`・`modelTables`・`seContrast` (Error() のある aov) |
+| contrast | 対比 | 1.33.0。`seContrast` |
+| median polish | メディアン・ポリッシュ | 1.33.0。`medpolish` |
+| resistant line | 抵抗性のある直線 | 1.33.0。`line` |
+| semiparametric one-way layout | セミパラメトリックな一元配置 | 1.33.0。`free1way` |
+| Jeffreys prior penalisation | Jeffreys 事前分布による罰則 | 1.33.0。`free1way` の `MPL_Jeffreys` |
+| projection pursuit regression / ridge function | 射影追跡回帰 / リッジ関数 | 1.33.0。`ppr` |

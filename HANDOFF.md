@@ -67,9 +67,18 @@ MPL_Jeffreys、Error() 層の proj・modelTables・seContrast、mu ≠ 0 の並�
   R より 15 % 大きいまま。
 - デモの例 2 件 (free1way-power-133、ppr-133) を追加し R の値を作り直した (369 例、全例一致)。@category は重なりの最初だけ。
 - 全体のテスト 751 ファイル・7164 件、ブラウザのデモ 1332/1332、差異の check 通過 (2026-12-01)。
-- **残り:** 1.33.0 の公開関数すべての端のケースの包括的な点検 (1.31・1.32 と同じ手順: 探り → R で同じ問題 → 直す →
-  `test/rest133edge.test.ts`)、手引き第 11 章 (スプライン・ANOVA の補助・free1way・medpolish・line・ppr)、版 1.33.0、ユーザーの確認、
-  公開。free1way の mu ≠ 0 の並べ替え統計量は D0942 のまま (候補 6 つ外れ)。
+- 端のケースの点検 (ログ rest133 11、`test/rest133edge.test.ts`): スプライン・medpolish・line・free1way を尺度 1e±8〜1e±300・
+  ずらし 1e8/1e12・退化・大きな n で。直すべき誤りはなし。interpSpline の多項式の形は 1e±100 を超えると係数が溢れる
+  (B-スプラインの形は平気) → 説明に書いた。ppr は 10 の改良、ANOVA の層は 7 で点検済み。
+- 手引き第 11 章 (英日、`docs/guide/11-splines-anova-free1way.md`、`oracle/guide11.R`、`test/guide11.test.ts` 5 件): ns の lm・
+  interpSpline・backSpline、npk の表 (Error(block) も)、rfree1way → free1way = Wilcoxon、検出力と n、medpolish・line、ppr。
+  README・API の表紙 (英日)・llms.txt からリンク。
+- 版 1.33.0: package.json/lock、demo/app.js、README (状態・CDN・関数表に rfree1way・powerFree1wayTest・ppr・pprPredict・サイズ
+  表 2 行・メイン 461.7 KB)、ROADMAP 英日 (5 済み、2026-12-01 の計画の 5 版すべて済み)、CHANGELOG の見出しと Documentation、
+  size.mjs、用語集 9 行。
+- 確認: tsc、全体 753 ファイル・7177 件、ブラウザのデモ 1332/1332、差異の check、訳の stale 0 (2026-12-01)。
+- **残り:** ユーザーの確認 → 公開 (main へ squash、archive/rest-1.33、v1.33.0、npm の承認はユーザー、公開後の確認、Issue)。
+  free1way の mu ≠ 0 の並べ替え統計量は D0942 のまま (候補 6 つ外れ)。
 
 **1.32.0 の公開前の作業の記録 (dev/ts-1.32、`562fa439`):**
 - 端のケースの点検 (ログ ts132 12、`test/ts132edge.test.ts`、R の実験 ts132-edge)。直したもの: structTS・tsSmooth を

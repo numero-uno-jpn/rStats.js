@@ -28,11 +28,11 @@ against R and are not a priority.
 
 ## Status
 
-1.32.0 (2026-12-01). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
+1.33.0 (2026-12-01). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
 the seven of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0 and 1.24.0, ordinal
 models in 1.25.0, survival continued in 1.26.0, meta-analysis continued in 1.27.0, the rest of the tests in 1.28.0)
-are done, and the first four of the five versions of the plan of 2026-12-01 (R's own statistics, small and much used,
-in 1.29.0; smoothing in 1.30.0; optimisation and likelihood in 1.31.0; time series in 1.32.0). The full
+are done, and so are the five versions of the plan of 2026-12-01 (R's own statistics, small and much used, in 1.29.0;
+smoothing in 1.30.0; optimisation and likelihood in 1.31.0; time series in 1.32.0; the rest in 1.33.0). The full
 list of functions is in the [README](README.md#what-is-included), the R functions and their rStats.js names in
 [docs/r-functions.md](docs/r-functions.md), and the known differences from R in
 [docs/differences-from-r.md](docs/differences-from-r.md).
@@ -89,9 +89,10 @@ left:
 4. **1.32.0: time series** (done). `fft`, `mvfft`, `convolve`, `spec.pgram`, `spec.taper`, `spectrum`, `cpgram`, `kernel`
    and `kernapply`; state-space models (`StructTS`, `KalmanLike`, `KalmanRun`, `KalmanSmooth`, `KalmanForecast`,
    `tsSmooth`), `arima.sim`, `ARMAacf`, `ARMAtoMA`, `acf2AR`.
-5. **1.33.0: the rest.** The helpers of the analysis of variance (`model.tables`, `se.contrast`, `proj`,
+5. **1.33.0: the rest** (done). The helpers of the analysis of variance (`model.tables`, `se.contrast`, `proj`,
    `replications`, `alias`, `dummy.coef`); splines' functions on their own (`bs`, `ns`, `splineDesign`,
-   `interpSpline`, `periodicSpline`, `backSpline`); `ppr`, `medpolish`, `line`, and R 4.6's `free1way.test`.
+   `interpSpline`, `periodicSpline`, `backSpline`); `ppr`, `medpolish`, `line`, and R 4.6's `free1way.test` (with
+   `rfree1way` and `power.free1way.test`).
 
 Each version's scope is settled with the user before it starts (the functions, the options, the Choices).
 
