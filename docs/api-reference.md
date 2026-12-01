@@ -41,6 +41,8 @@ The functions are grouped by subject in the menu.
   regression.
 - [Analysis guide 9: optimisation and likelihood](https://numero-uno-jpn.github.io/rStats.js/docs/guide/09-optimisation.html):
   nlm, nlminb and constrOptim, mle with its profile intervals, self-starting nonlinear models, polyroot.
+- [Analysis guide 10: spectra and state-space models](https://numero-uno-jpn.github.io/rStats.js/docs/guide/10-spectra-state-space.html):
+  periodograms and AR spectra, the cumulative periodogram, ARMA tools, structural time series and the Kalman filter.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.

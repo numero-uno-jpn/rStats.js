@@ -5,7 +5,7 @@
 
 import { pt } from "../distributions/t.js";
 import { lm } from "../models/lm.js";
-import { ar } from "./statsTs.js";
+import { ar, type ArResult } from "./statsTs.js";
 import { boxTest } from "./statsTs.js";
 import { mstl, seasadj, supsmu, type MstlResult } from "./stl.js";
 import { centred, powerOfTwoScale } from "./scale.js";
@@ -25,7 +25,7 @@ const BIZDAYS_KEYS = ["startYear", "startPeriod", "n", "frequency", "finCenter"]
 const DM_TEST_KEYS = ["alternative", "h", "power"] as const;
 const CHECKRESIDUALS_KEYS = ["frequency", "df"] as const;
 const TS_CV_KEYS = ["h"] as const;
-const SPEC_AR_KEYS = ["nFreq"] as const;
+const SPEC_AR_KEYS = ["nFreq", "order", "method", "frequency"] as const;
 const NA_INTERP_KEYS = ["frequency"] as const;
 const TSOUTLIERS_KEYS = ["frequency", "iterate"] as const;
 const TSCLEAN_KEYS = ["frequency", "replaceMissing", "iterate"] as const;
@@ -358,20 +358,73 @@ export function arimaorder(fit: ArimaResult): Record<string, number> {
 // findfrequency (spec.ar)
 
 /**
- * The AR spectrum (stats' `spec.ar()` at n.freq frequencies 0..0.5) of x: var.pred / |1 - sum a_k e^{-2 pi i f k}|^2. Equivalent to R's `spec.ar()`.
+ * Options for {@link specAr}.
  *
  * @category Time series
  */
-export function specAr(x: readonly number[], options: { nFreq?: number } = {}): { freq: number[]; spec: number[]; order: number } {
+export interface SpecArOptions {
+  /** The number of frequencies from 0 to 0.5 (cycles per observation; a fraction rounded up, as R). Default `500`. */
+  nFreq?: number;
+  /** The order of the autoregression (truncated to an integer, as R). Default: chosen by AIC. */
+  order?: number;
+  /** The fitting method of {@link ar}. Default `"yule-walker"`. */
+  method?: "yule-walker" | "burg" | "ols" | "mle";
+  /** The number of observations per unit of time (the frequencies are multiplied by it, the density divided). Default `1`. */
+  frequency?: number;
+}
+
+/**
+ * Result of {@link specAr}.
+ *
+ * @category Time series
+ */
+export interface SpecArResult {
+  /** The frequencies, from 0 to frequency / 2. */
+  freq: number[];
+  /** The spectral density of the fitted autoregression. */
+  spec: number[];
+  /** The order of the fit. */
+  order: number;
+  /** R's method label, such as "AR (3) spectrum " (with R's trailing space). */
+  method: string;
+}
+
+/**
+ * The spectral density of an autoregression fitted to x (or of an {@link ar} fit): var.pred / |1 - sum a_k
+ * e^{-2 pi i f k}|^2 / frequency at nFreq frequencies from 0 to frequency / 2. Equivalent to R's `spec.ar()`. Only the
+ * numbers: nothing is drawn.
+ *
+ * @example
+ * ```ts
+ * const lh = [2.4, 2.4, 2.4, 2.2, 2.1, 1.5, 2.3, 2.3, 2.5, 2.0, 1.9, 1.7, 2.2, 1.8, 3.2, 3.2, 2.7, 2.2, 2.2, 1.9, 1.9,
+ *   1.8, 2.7, 3.0, 2.3, 2.0, 2.0, 2.9, 2.9, 2.7, 2.7, 2.3, 2.6, 2.4, 1.8, 1.7, 1.5, 1.4, 2.1, 3.3, 3.5, 3.5, 3.1, 2.6, 2.1,
+ *   3.4, 3.0, 2.9];
+ * const s = specAr(lh, { nFreq: 3 });
+ * [s.order, ...s.spec]; // [3, 0.48246, 0.11858, 0.088215]
+ * ```
+ *
+ * @throws RangeError for an order below 1 or not below the length, nFreq below 1, or the errors of {@link ar}.
+ * @category Time series
+ */
+export function specAr(x: readonly number[] | ArResult, options: SpecArOptions = {}): SpecArResult {
   checkOptions(options, SPEC_AR_KEYS, "specAr"); // generated: option-keys.mjs
-  const fit = ar(x); const nf = options.nFreq ?? 500;
-  const freq = Array.from({ length: nf }, (_, i) => (0.5 * i) / (nf - 1));
+  const nf = Math.ceil(options.nFreq ?? 500);
+  if (!(nf >= 1)) throw new RangeError("'nFreq' must be at least 1");
+  let fit: ArResult;
+  if (Array.isArray(x)) {
+    const order = options.order === undefined ? undefined : Math.trunc(options.order);
+    if (order !== undefined && order < 1) throw new RangeError("'order.max' must be >= 1");
+    if (order !== undefined && order >= x.length) throw new RangeError("'order.max' must be < 'n.obs'");
+    fit = ar(x, { ...(options.method !== undefined ? { method: options.method } : {}), ...(order !== undefined ? { orderMax: order, aic: false } : {}) });
+  } else fit = x as ArResult;
+  const fr = options.frequency ?? 1;
+  const freq = Array.from({ length: nf }, (_, i) => (nf === 1 ? 0 : (0.5 * i) / (nf - 1)));
   const spec = freq.map((f) => {
     let re = 1, im = 0;
     for (let k = 0; k < fit.order; k++) { re -= fit.ar[k]! * Math.cos(2 * Math.PI * f * (k + 1)); im += fit.ar[k]! * Math.sin(2 * Math.PI * f * (k + 1)); }
-    return fit.varPred / (re * re + im * im);
+    return fit.varPred / (re * re + im * im) / fr;
   });
-  return { freq, spec, order: fit.order };
+  return { freq: freq.map((f) => f * fr), spec, order: fit.order, method: `AR (${fit.order}) spectrum ` };
 }
 
 /**

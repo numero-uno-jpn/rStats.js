@@ -6900,6 +6900,148 @@
         "en": [],
         "ja": []
       }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Spectra, kernels and state-space models (1.32.0)",
+        "ja": "## スペクトル・核・状態空間モデル (1.32.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0922",
+      "before": {
+        "en": [
+          "",
+          "In `/timeseries`: `fft`, `mvfft`, `nextn`, `convolve`, the kernels (`kernel`, `kernapply`, ...), `specTaper`, `specPgram`,",
+          "`spectrum`, `cpgram`, `specAr` (extended), `armaAcf`, `armaToMa`, `acf2Ar`, `arimaSim`, `makeArima`, the Kalman functions,",
+          "`structTS`, `tsSmooth` and `tsdiag`; the behaviour, checked against R 4.6.2, is in",
+          "[oracle/ts132-behaviour.md](../oracle/ts132-behaviour.md) and [experiments/ts132-log.md](../experiments/ts132-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/timeseries` の `fft`・`mvfft`・`nextn`・`convolve`、核 (`kernel`・`kernapply` など)、`specTaper`・`specPgram`・`spectrum`・",
+          "`cpgram`・`specAr` (拡張)、`armaAcf`・`armaToMa`・`acf2Ar`・`arimaSim`・`makeArima`、Kalman の関数、`structTS`・`tsSmooth`・`tsdiag`。",
+          "R 4.6.2 と照合した振る舞いは [oracle/ts132-behaviour.md](../../oracle/ts132-behaviour.md) と",
+          "[experiments/ts132-log.md](../../experiments/ts132-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0923",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0924",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0925",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0926",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0927",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0928",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0929",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0930",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0931",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0932",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0933",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0934",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0945",
+      "before": {
+        "en": [],
+        "ja": []
+      }
     }
   ],
   "after": {

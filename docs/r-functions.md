@@ -211,26 +211,35 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | --- | --- | --- |
 | `forecast::accuracy()` | `accuracy` | Accuracy measures (forecast's `accuracy()`). |
 | `stats::acf()` | `acf` | Computes autocorrelation, autocovariance or partial autocorrelation of a univariate series. |
+| `acf2AR()` | `acf2Ar` | The autoregressive coefficients of orders 1..n-1 fitted by the Yule-Walker equations to an autocorrelation sequence acf[0..n-1]: row p holds the AR(p) coefficients; the diagonal is the partial autocorrelation. |
 | `tseries::adf.test()` | `adfTest` | The augmented Dickey-Fuller test (tseries' `adf.test()`). |
 | `ar()` | `ar` | Fits an autoregressive model with the order chosen by AIC (stats' `ar()`). |
+| `arima.sim()` | `arimaSim` | Simulates an ARIMA process, drawing as R does, so the values equal R's for the same seed. |
 | `arima()` | `arima` | Fits an ARIMA model by exact maximum likelihood or conditional sum of squares. |
 | `forecast::Arima()` | `forecastArima` | Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and forecast's innovations variance, AICc and BIC. |
 | `arima0()` | `arima0` | stats' `arima0()`: an ARIMA model by maximum likelihood of the differenced series, with R's fast recursions once the prediction variance is within `delta` of its limit. |
 | `forecast::arimaorder()` | `arimaorder` | The (p, d, q) or of an ARIMA fit (forecast's `arimaorder()`). |
+| `ARMAacf()` | `armaAcf` | The theoretical autocorrelations or partial autocorrelations of a stationary ARMA process x_t = sum ar_i x_{t-i} + e_t + sum ma_j e_{t-j}. |
+| `ARMAtoMA()` | `armaToMa` | The weights psi_1..psi_lagMax of the MA(infinity) representation of an ARMA process. |
 | `forecast::auto.arima()` | `autoArima` | Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by `ndiffs`, D by `nsdiffs`, then the stepwise search on the AICc. |
+| `bandwidth.kernel()` | `bandwidthKernel` | The bandwidth of a smoothing kernel, sqrt(sum (1/12 + i^2) k[i]). |
 | `forecast::bizdays()` | `bizdays` | Trading days in each month or quarter (forecast's `bizdays()`): weekdays minus the holidays of the financial centre. |
 | `Box.test()` | `boxTest` | Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations, Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom. |
 | `forecast::BoxCox.lambda()` | `boxCoxLambda` | Chooses the Box-Cox lambda by Guerrero's method or the profile log-likelihood. |
 | `forecast::BoxCox()` | `boxCox` | The Box-Cox transformation: log(x) for lambda = 0, (sign(x) \|x\|^lambda - 1) / lambda otherwise. |
 | `stats::ccf()` | `ccf` | Computes cross-correlation or cross-covariance of two equal-length series. |
 | `forecast::checkresiduals()` | `checkresiduals` | The Ljung-Box test of a model's residuals (forecast's `checkresiduals()`, without the plots): lag = min(2m, n/5) for seasonal data or min(10, n/5), at least df + 3, df = the number of ARMA coefficients. |
+| `convolve()` | `convolve` | R's convolve: with the default conj, the correlation r[k] = sum_j x[(j + k) mod n] y[j], of the zero-padded sequences, or its middle part. |
+| `cpgram()` | `cpgram` | The cumulative periodogram of a series and the 95% Kolmogorov-Smirnov band of a white noise, as R's `cpgram()` draws them. |
 | `forecast::croston()` | `croston` | Croston's method for intermittent demand (forecast's `croston()`). |
 | `forecast::CV()` | `cvLm` | Cross-validation and information criteria of a linear model (forecast's `CV()`). |
 | `decompose()` | `decompose` | Classical seasonal decomposition by moving averages (stats' `decompose()`). |
+| `df.kernel()` | `dfKernel` | The equivalent degrees of freedom of a smoothing kernel, 2 / sum k[i]^2. |
 | `diffinv()` | `diffinv` | The inverse of differencing (stats' `diffinv()`): the cumulative sums at the given lag, repeated `differences` times, starting from `xi`. |
 | `forecast::dm.test()` | `dmTest` | The Diebold-Mariano test with the Harvey-Leybourne-Newbold correction (forecast's `dm.test()`): d = \|e1\|^power - \|e2\|^power, its variance from the autocovariances up to h - 1, t(n - 1). |
 | `forecast::easter()` | `easter` | The Easter holidays in each month or quarter (forecast's `easter()`): the share of Good Friday .. |
 | `forecast::ets()` | `ets` | Exponential smoothing state space model (forecast's `ets()`): one model, or the smallest information criterion among the allowed models for the letters given as "Z". |
+| `fft()` | `fft` | The discrete Fourier transform y[h] = sum_k z[k] exp(-2 pi i k h / n) of a real or complex vector of any length. |
 | `filter()` | `tsFilter` | Linear filtering of a series (stats' `filter()`): convolution, y_i = sum_j f_j x_{i + o - (j - 1)} with o = 0 for `sides: 1` and floor(p / 2) for `sides: 2`, or recursive, y_i = x_i + sum_j f_j y_{i - j} with `init`. |
 | `forecast::findfrequency()` | `findfrequency` | The dominant period of a series (forecast's `findfrequency()`): 1 unless the maximum of the AR spectrum of the detrended series exceeds 10; then round(1 / f) at the maximum, or, when the maximum is at the lowest frequency, at the largest value after the spectrum first rises. |
 | `forecast::forecast()` | `forecast` | Forecasts from a series or a fitted model (forecast's `forecast()`): - a series: ets, or stlf when the period is 13 or more and the series is longer than two periods; - an `ets` fit, a `forecastArima` / `autoArima` fit, a stats `arima` fit, an `stlm` fit, a `holtWinters` fit or an `ar` fit. |
@@ -243,14 +252,23 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::hw()` | `hw` | Holt-Winters seasonal method (forecast's `hw()`): ets AAA or MAM (damped. |
 | `forecast::InvBoxCox()` | `invBoxCox` | The inverse Box-Cox transformation, with forecast's bias adjustment when `fvar` is given and `biasadj` is true. |
 | `tseries::jarque.bera.test()` | `jarqueBeraTest` | The Jarque-Bera test for normality (tseries' `jarque.bera.test()`): n (S^2/6 + (K - 3)^2/24) with the moments over n, chi-squared with 2 df. |
+| `KalmanForecast()` | `kalmanForecast` | Forecasts nAhead observations from the model's current state. |
+| `KalmanLike()` | `kalmanLike` | The likelihood of a series under a state-space model by the Kalman filter. |
+| `KalmanRun()` | `kalmanRun` | Runs the Kalman filter: the likelihood, the standardised innovations and the filtered states. |
+| `KalmanSmooth()` | `kalmanSmooth` | The fixed-interval smoothed states and their variances. |
+| `kernapply()` | `kernapply` | Smooths a series with a kernel: r[i] = sum_j k[j] x[i + j], or convolves two kernels. |
+| `kernel()` | `kernel` | A smoothing kernel: by name or by its coefficients k[0..m]. |
 | `tseries::kpss.test()` | `kpssTest` | The KPSS test (tseries' `kpss.test()`): the null "Level" or "Trend", truncation lag trunc(4 (n/100)^0.25) or trunc(12 (n/100)^0.25); p interpolated in the KPSS table. |
 | `forecast::ma()` | `ma` | Moving-average smoother (forecast's `ma()`): order k, centred for even k when `centre`. |
+| `makeARIMA()` | `makeArima` | The state-space form of an ARIMA model: r = max(p, q + 1) ARMA states and d differencing states; Pn is the stationary covariance of the ARMA part and kappa on the differencing states. |
 | `forecast::meanf()` | `meanf` | Forecasts by the mean (forecast's `meanf()`): intervals mean +- qt(level, n - 1) sd(y) sqrt(1 + 1/n). |
 | `forecast::monthdays()` | `monthdays` | Days in each month or quarter (forecast's `monthdays()`). |
 | `forecast::mstl()` | `mstl` | forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series the trend is supsmu(1:n, x). |
+| `mvfft()` | `mvfft` | The transform of each column. |
 | `forecast::na.interp()` | `naInterp` | Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series; for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K = min(5, floor(m/2)) and a polynomial of degree min(6, floor(n/10))), the seasonally adjusted series interpolated linearly. |
 | `forecast::naive()` | `naive` | Naive forecasts (forecast's `naive()`). |
 | `forecast::ndiffs()` | `ndiffs` | The number of first differences needed for stationarity by a unit root test. |
+| `nextn()` | `nextn` | The smallest integer not less than n that is a product of powers of the factors. |
 | `forecast::nsdiffs()` | `nsdiffs` | The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) / var(seasonal + remainder)), exceeds 0.64, or by the OCSB test. |
 | `forecast::ocsb.test()` | `ocsbTest` | The Osborn-Chui-Smith-Birchenhall test for a seasonal unit root: with w = Delta_m Delta_1 y and L lags, the AR(L) coefficients a of w by least squares, then the regression of w_t on w_{t-1..L} and the two auxiliary series filtered by a, (1 - a(B)) Delta_m y_{t-1} and (1 - a(B)) Delta_1 y_{t-m}, without a constant; the statistic is the t value of the second. |
 | `stats::pacf()` | `pacf` | Computes partial autocorrelation of a univariate series with the Durbin–Levinson recursion. |
@@ -267,20 +285,28 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::seasonaldummy()` | `seasonaldummy` | Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position of the first row. |
 | `forecast::ses()` | `ses` | Simple exponential smoothing (forecast's `ses()`): ets(y, "ANN"), or with `initial: "simple"` the level started at y_1 and alpha minimising the one-step SSE. |
 | `forecast::snaive()` | `snaive` | Seasonal naive forecasts (forecast's `snaive()`): y_{n - m + ...}, se_h = sigma sqrt(floor((h - 1)/m) + 1). |
-| `spec.ar()` | `specAr` | The AR spectrum (stats' `spec.ar()` at n.freq frequencies 0..0.5) of x: var.pred / \|1 - sum a_k e^{-2 pi i f k}\|^2. |
+| `spec.ar()` | `specAr` | The spectral density of an autoregression fitted to x: var.pred / \|1 - sum a_k e^{-2 pi i f k}\|^2 / frequency at nFreq frequencies from 0 to frequency / 2. |
+| `spec.pgram()` | `specPgram` | The periodogram of one series or of several, with coherency and phase. |
+| `spec.taper()` | `specTaper` | The split cosine bell taper: the first and last floor(n p) values multiplied by 0.5 (1 - cos(pi (2i - 1) / (2m))), i = 1..m. |
+| `spectrum()` | `spectrum` | The spectral density by the periodogram or by an autoregressive fit. |
 | `stl()` | `stl` | Seasonal-trend decomposition by loess. |
 | `forecast::stlf()` | `stlf` | STL + ETS forecasts (forecast's `stlf()`): mstl(y), forecast(ets(seasonally adjusted, "ZZN")), plus the last cycle of the seasonal component repeated. |
 | `forecast::stlm()` | `stlm` | STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series, then `ets(adjusted, etsModel)` or, with `method: "arima"`, `auto.arima(adjusted, seasonal = FALSE)` (log 93. |
+| `StructTS()` | `structTS` | Fits a basic structural model by maximum likelihood. |
 | `supsmu()` | `supsmu` | Friedman's super smoother. |
 | `tseries::terasvirta.test()` | `terasvirtaTest` | Teraesvirta's neural network test for neglected nonlinearity (tseries' `terasvirta.test()`): y_t on 1 and its lags, then also on the second and third order products of the lags; Chisq = n log(SSR0 / SSR1) or F on. |
 | `forecast::thetaf()` | `thetaf` | The theta method (forecast's `thetaf()`): a seasonality test \|r_m\| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a multiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 with b the slope of lm(y ~ t), reseasonalised. |
 | `forecast::trendcycle()` | `trendcycle` | The trend-cycle component of an `mstl` decomposition (forecast's `trendcycle()`). |
 | `forecast::tsclean()` | `tsclean` | The series with missing values interpolated and outliers replaced (forecast's `tsclean()`). |
 | `forecast::tsCV()` | `tsCV` | Time series cross-validation (forecast's `tsCV()`): for each origin t the forecast errors of y_{t+1..t+h} from the fit to y_1..y_t, stored in row t. |
+| `tsdiag()` | `tsdiag` | The three panels of R's diagnostic plot of a time series fit, as numbers: the standardised residuals, their autocorrelations with the white-noise band, and the Ljung-Box p-values at lags 1..gofLag. |
 | `forecast::tslm()` | `tslm` | Linear regression on a trend (1..n) and seasonal dummies (forecast's `tslm(y ~ trend + season)`), the first season the baseline. |
 | `forecast::tsoutliers()` | `tsoutliers` | Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu, points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes, the union of the flags. |
+| `tsSmooth()` | `tsSmooth` | The smoothed states of a structural model fit: level,,, from all observations. |
 | `tseries::white.test()` | `whiteTest` | White's neural network test for neglected nonlinearity (tseries' `white.test()`): q logistic hidden units with weights runif((lag + 1) q, -range/2, range/2), their principal components 2..qstar + 1, then the statistic as `terasvirtaTest`. |
 | (not in R) | `easterSunday` | Easter Sunday of year Y as [month, day]. |
+| (not in R) | `kernelCoefficients` | The kernel's coefficients on -m..m. |
+| (not in R) | `kernelValue` | The kernel's coefficient k[i]. |
 | (not in R) | `kpssPValue` | The KPSS table's p-value, linear in the statistic between the 10%, 5%, 2.5%, 1% points, clamped to [0.01, 0.10]. |
 | (not in R) | `kpssStatistic` | The KPSS statistic with a given truncation lag. |
 | (not in R) | `minRootModulus` | The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k. |

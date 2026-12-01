@@ -211,26 +211,35 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | --- | --- | --- |
 | `forecast::accuracy()` | `accuracy` | 時系列予測の精度指標 |
 | `stats::acf()` | `acf` | 自己相関・自己共分散・偏自己相関 |
+| `acf2AR()` | `acf2Ar` | 自己相関の列から Yule-Walker 方程式で求める AR 係数。 |
 | `tseries::adf.test()` | `adfTest` | 拡張 Dickey-Fuller 検定 |
 | `ar()` | `ar` | 自己回帰モデルの当てはめ |
+| `arima.sim()` | `arimaSim` | ARIMA 過程の模擬 (R と同じ乱数の流れ)。 |
 | `arima()` | `arima` | ARIMA モデルの当てはめ |
 | `forecast::Arima()` | `forecastArima` | Box-Cox 変換とドリフトを用いた ARIMA モデルの当てはめ |
 | `arima0()` | `arima0` | 差分系列の最尤法による ARIMA モデルの当てはめ |
 | `forecast::arimaorder()` | `arimaorder` | ARIMA モデルの次数と周期 |
+| `ARMAacf()` | `armaAcf` | ARMA 過程の理論的な自己相関と偏自己相関。 |
+| `ARMAtoMA()` | `armaToMa` | ARMA 過程の無限 MA 表現の重み。 |
 | `forecast::auto.arima()` | `autoArima` | 自動 ARIMA モデルの選択と当てはめ |
+| `bandwidth.kernel()` | `bandwidthKernel` | 平滑化の核の帯域幅。 |
 | `forecast::bizdays()` | `bizdays` | 各月・四半期の営業日数 |
 | `Box.test()` | `boxTest` | Box-Pierce 検定・Ljung-Box 検定 |
 | `forecast::BoxCox.lambda()` | `boxCoxLambda` | Box-Cox 変換の lambda の選択 |
 | `forecast::BoxCox()` | `boxCox` | Box-Cox 変換 |
 | `stats::ccf()` | `ccf` | 2 つの系列の相互相関・相互共分散 |
 | `forecast::checkresiduals()` | `checkresiduals` | モデル残差の Ljung-Box 検定 |
+| `convolve()` | `convolve` | fft による畳み込みと相関 (circular・open・filter)。 |
+| `cpgram()` | `cpgram` | 累積ピリオドグラムと白色雑音の 95% の帯 (描く数値)。 |
 | `forecast::croston()` | `croston` | 間欠需要に対する Croston 法 |
 | `forecast::CV()` | `cvLm` | 線形モデルの交差検証と情報量規準 |
 | `decompose()` | `decompose` | 移動平均による古典的季節分解 |
+| `df.kernel()` | `dfKernel` | 平滑化の核の等価自由度。 |
 | `diffinv()` | `diffinv` | 差分の逆演算 |
 | `forecast::dm.test()` | `dmTest` | Diebold-Mariano 検定 |
 | `forecast::easter()` | `easter` | 月・四半期ごとのイースター休暇日数 |
 | `forecast::ets()` | `ets` | 指数平滑状態空間モデルの選択と当てはめ |
+| `fft()` | `fft` | 任意の長さの離散フーリエ変換。 |
 | `filter()` | `tsFilter` | 時系列の線形フィルタリング |
 | `forecast::findfrequency()` | `findfrequency` | 時系列の卓越周期の推定 |
 | `forecast::forecast()` | `forecast` | 時系列・モデルからの予測 |
@@ -243,14 +252,23 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `forecast::hw()` | `hw` | Holt-Winters 季節法 |
 | `forecast::InvBoxCox()` | `invBoxCox` | 逆 Box-Cox 変換 |
 | `tseries::jarque.bera.test()` | `jarqueBeraTest` | Jarque-Bera 正規性検定 |
+| `KalmanForecast()` | `kalmanForecast` | 状態空間モデルからの予測。 |
+| `KalmanLike()` | `kalmanLike` | 状態空間モデルの Kalman フィルタによる尤度。 |
+| `KalmanRun()` | `kalmanRun` | Kalman フィルタの実行 (尤度・標準化したイノベーション・フィルタした状態)。 |
+| `KalmanSmooth()` | `kalmanSmooth` | 固定区間の平滑化した状態とその分散。 |
+| `kernapply()` | `kernapply` | 系列を核で平滑化する。核どうしの畳み込みも。 |
+| `kernel()` | `kernel` | 平滑化の核 (Daniell・修正 Daniell・Dirichlet・Fejer、または係数)。 |
 | `tseries::kpss.test()` | `kpssTest` | KPSS 検定 |
 | `forecast::ma()` | `ma` | 移動平均による平滑化 |
+| `makeARIMA()` | `makeArima` | ARIMA モデルの状態空間表現。 |
 | `forecast::meanf()` | `meanf` | 平均による時系列予測 |
 | `forecast::monthdays()` | `monthdays` | 各月・四半期の日数 |
 | `forecast::mstl()` | `mstl` | 多重季節性の STL 分解 |
+| `mvfft()` | `mvfft` | 列ごとの離散フーリエ変換。 |
 | `forecast::na.interp()` | `naInterp` | 時系列の欠測値補間 |
 | `forecast::naive()` | `naive` | ナイーブ予測 |
 | `forecast::ndiffs()` | `ndiffs` | 定常性に必要な 1 階差分の回数 |
+| `nextn()` | `nextn` | 与えた因数の冪の積で n 以上の最小の整数。 |
 | `forecast::nsdiffs()` | `nsdiffs` | 必要な季節差分の回数 |
 | `forecast::ocsb.test()` | `ocsbTest` | 季節単位根に対する OCSB 検定 |
 | `stats::pacf()` | `pacf` | 偏自己相関 |
@@ -268,19 +286,27 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `forecast::ses()` | `ses` | 単純指数平滑法 |
 | `forecast::snaive()` | `snaive` | 季節ナイーブ予測 |
 | `spec.ar()` | `specAr` | 自己回帰スペクトル |
+| `spec.pgram()` | `specPgram` | (平滑化した) ピリオドグラムによるスペクトル密度。複数の系列のコヒーレンスと位相も。 |
+| `spec.taper()` | `specTaper` | 分割コサインベルのテーパー。 |
+| `spectrum()` | `spectrum` | ピリオドグラムまたは AR の当てはめによるスペクトル密度。 |
 | `stl()` | `stl` | loess による季節・トレンド分解 |
 | `forecast::stlf()` | `stlf` | STL と ETS による予測 |
 | `forecast::stlm()` | `stlm` | 季節調整済み系列に対するモデルを用いた STL 分解 |
+| `StructTS()` | `structTS` | 基本構造時系列モデルの最尤推定。 |
 | `supsmu()` | `supsmu` | Friedman のスーパースムーザー |
 | `tseries::terasvirta.test()` | `terasvirtaTest` | Teraesvirta ニューラルネットワーク検定 |
 | `forecast::thetaf()` | `thetaf` | theta 法による時系列予測 |
 | `forecast::trendcycle()` | `trendcycle` | 時系列分解のトレンド・周期成分 |
 | `forecast::tsclean()` | `tsclean` | 欠測値補間と外れ値置換による時系列のクリーニング |
 | `forecast::tsCV()` | `tsCV` | 時系列の交差検証 |
+| `tsdiag()` | `tsdiag` | 時系列の当てはめの診断 (標準化残差・自己相関・Ljung-Box の p 値) の数値。 |
 | `forecast::tslm()` | `tslm` | トレンドと季節ダミー変数による線形回帰 |
 | `forecast::tsoutliers()` | `tsoutliers` | 時系列の外れ値検出と置換 |
+| `tsSmooth()` | `tsSmooth` | 構造時系列モデルの平滑化した状態。 |
 | `tseries::white.test()` | `whiteTest` | White ニューラルネットワーク検定 |
 | (R にない) | `easterSunday` | イースターの日曜日 |
+| (R にない) | `kernelCoefficients` | 平滑化の核の -m..m の係数。 |
+| (R にない) | `kernelValue` | 平滑化の核の係数 k[i]。 |
 | (R にない) | `kpssPValue` | KPSS 表による p 値の補間 |
 | (R にない) | `kpssStatistic` | KPSS 検定統計量 |
 | (R にない) | `minRootModulus` | 多項式の根の最小絶対値 |

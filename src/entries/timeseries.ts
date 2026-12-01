@@ -9,6 +9,12 @@ export { ets, forecastEts, type EtsOptions, type EtsResult, type EtsForecast, ty
 export { tsFilter, boxTest, diffinv, decompose, ar, predictAr, arima0, type DecomposeResult, type ArResult } from "../timeseries/statsTs.js";
 export { holtWinters, predictHoltWinters, type HoltWintersOptions, type HoltWintersResult } from "../timeseries/holtWinters.js";
 export { meanf, rwf, naive, snaive, ses, holt, hw, thetaf, croston, stlf, tslm, type SimpleForecast, type TslmResult } from "../timeseries/forecastSimple.js";
-export { accuracy, ma, fourier, seasonaldummy, monthdays, easter, easterSunday, bizdays, dmTest, cvLm, checkresiduals, tsCV, arimaorder, specAr, findfrequency, naInterp, tsoutliers, tsclean, seasonalComponent, trendcycle, remainder, type AccuracyRow } from "../timeseries/forecastUtils.js";
+export { accuracy, ma, fourier, seasonaldummy, monthdays, easter, easterSunday, bizdays, dmTest, cvLm, checkresiduals, tsCV, arimaorder, specAr, type SpecArOptions, type SpecArResult, findfrequency, naInterp, tsoutliers, tsclean, seasonalComponent, trendcycle, remainder, type AccuracyRow } from "../timeseries/forecastUtils.js";
 export { stlm, forecastStlm, forecast, type StlmResult, type ForecastOutput } from "../timeseries/forecastDispatch.js";
 export { adfTest, kpssTest, ppTest, poTest, jarqueBeraTest, runsTest, terasvirtaTest, whiteTest, type TseriesTest } from "../timeseries/tseries.js";
+export { fft, mvfft, nextn, convolve, type ComplexVector, type FftOptions, type ConvolveOptions } from "../timeseries/fft.js";
+export { kernel, kernelValue, kernelCoefficients, dfKernel, bandwidthKernel, kernapply, type Kernel, type KernelOptions, type KernapplyOptions } from "../timeseries/kernel.js";
+export { specTaper, specPgram, spectrum, cpgram, type SpecPgramOptions, type SpecResult, type SpecNaAction, type SpectrumOptions, type CpgramOptions, type CpgramResult } from "../timeseries/spectrum.js";
+export { armaAcf, armaToMa, acf2Ar, arimaSim, type ArmaAcfOptions, type ArimaSimModel, type ArimaSimOptions } from "../timeseries/armaTools.js";
+export { makeArima, kalmanLike, kalmanRun, kalmanSmooth, kalmanForecast, type StateSpaceModel, type KalmanOptions, type KalmanLikeResult, type KalmanRunResult, type KalmanSmoothResult, type KalmanForecastResult, type MakeArimaOptions } from "../timeseries/kalman.js";
+export { structTS, tsSmooth, tsdiag, type StructTSOptions, type StructTSResult, type TsdiagResult } from "../timeseries/structTS.js";

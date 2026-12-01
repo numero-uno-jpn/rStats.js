@@ -9,6 +9,35 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+## 1.32.0 - 2026-12-01
+
+### Added
+
+- **Fourier transform** (in `/timeseries`): `fft` of any length (mixed radix and Bluestein, about 1e-15 relative),
+  `mvfft`, `nextn`, `convolve`.
+- **Kernels and spectra**: `kernel` (Daniell, modified Daniell, Dirichlet, Fejer or coefficients), `kernelValue`,
+  `kernelCoefficients`, `dfKernel`, `bandwidthKernel`, `kernapply`; `specTaper`, `specPgram` (several series with
+  coherency and phase), `spectrum`, `cpgram` (the plotted numbers); `specAr` gains `order`, `method`, `frequency` and
+  `ar` fits.
+- **ARMA tools**: `armaAcf` (and the pacf), `armaToMa`, `acf2Ar`, `arimaSim` (R's random stream: the same values as
+  R's after the same seed).
+- **State-space models**: `makeArima`, `kalmanLike`, `kalmanRun`, `kalmanSmooth`, `kalmanForecast`, `structTS`
+  (level, trend, BSM), `tsSmooth`, `tsdiag` (the numbers).
+- `structTS` and `tsSmooth` fit the series in its own units: a series scaled by 1e+-100 or shifted by 1e8 gives the same
+  variances (R fails or moves there).
+
+### Fixed
+
+- `nextn` near 1e9 (a memo overflowed), `specPgram` on about 1e5 values and more (a spread overflowed the call stack),
+  `cpgram` for a series scaled by 1e300 (NaN), `convolve` with an empty x (a clear error): found by the edge-case checks
+  of 1.32.0's functions before the release.
+
+### Documentation
+
+- **The analysis guide's chapter 10**, English and Japanese (`docs/guide/10-spectra-state-space.md`): spectra of R's
+  `ldeaths`, the cumulative periodogram of `lh`, ARMA tools and `arimaSim`, and a local level model of the `Nile` with
+  its smoothing and forecasts, every number checked against R (`test/guide10.test.ts`).
+
 ## 1.31.0 - 2026-12-01
 
 ### Added

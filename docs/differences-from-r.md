@@ -19,12 +19,12 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (47)
-- [Where R fails and rStats.js returns a value](#r-fails) (253)
+- [Where R is in error](#r-bug) (52)
+- [Where R fails and rStats.js returns a value](#r-fails) (254)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (135)
-- [Deliberate differences](#design-choice) (416)
+- [Deliberate differences](#design-choice) (423)
 - [Behaviour matched to R](#matched) (44)
-- [Not supported](#unsupported) (22)
+- [Not supported](#unsupported) (23)
 - [Notes](#note) (4)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -141,6 +141,11 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0804 | 1.20.0 | `ocsbTest` | `ndiffs(test = "pp")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current one); `ocsbTest` with a lag method compares the lags 0..maxlag and uses the chosen one (forecast reports and uses one lag less). | R: forecast; error of R: confirmed; reports: R006, R007 |
 | D0805 | 1.20.0 | `croston` | `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives each quarter its share; `hw(initial = "simple")`'s intervals use the model's beta; `thetaf` with a seasonal adjustment reseasonalises the interval bounds and gives the residuals y - fitted. | error of R: confirmed; reports: R009, R040, R041, R042 |
 | D0807 | 1.20.0 | `meanf` | `meanf` with a missing value: the interval uses the number of observed values (R uses the length). | R: base R; error of R: confirmed; reports: R014 |
+| D0923 | 1.32.0 | nextn | R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with factors that are not coprime, a product that is not the smallest (nextn(91, c(2, 6)) is 128; 96 = 6 x 2^4 is smaller). rStats.js: errors for negative and non-integer n and for factors below 2, and the smallest product. | error of R: suspected |
+| D0924 | 1.32.0 | convolve "filter" | R drops values for a y of length 1 (convolve(1:4, 2, type = "f") is (4, 6), not (2, 4, 6, 8)), returns an empty vector for n = m = 1 and for y longer than x. rStats.js returns the middle n - m + 1 values whenever m <= n and is an error for m > n. The sums are direct (exact zeros stay 0; R's values come through fft, with errors about 1e-15); complex input is not offered. | R: base R; error of R: suspected |
+| D0929 | 1.32.0 | structTS with missing values | R's `loglik` is -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi), with the first part inflated by n / N (Nile with 3 missing values: -642.118, the Gaussian value -625.528); rStats.js returns the Gaussian log-likelihood (the fitted variances are the same: the objective is R's). Without missing values the two are equal. | R: base R; error of R: suspected |
+| D0931 | 1.32.0 | Kalman functions and makeArima | R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented meaning, makeARIMA gives a negative or infinite Pn for a non-stationary AR part and ignores an unknown SSinit). rStats.js: nit must be -1 or 0, the shapes of T, Z, V, a, P and Pn are checked, and makeArima is an error for a non-stationary AR part and an unknown ssInit (both SSinit methods give the same Pn here). | error of R: suspected |
+| D0933 | 1.32.0 | armaAcf and acf2Ar | R's ARMAacf does not check stationarity (ARMAacf(1.1) is 1.1^k, above 1), returns two values for lag.max = 0 and crashes R for lag.max = 0 with pacf = TRUE; acf2AR accepts sequences that are not positive definite (garbage coefficients). rStats.js: an error for a non-stationary AR part, [1] and an empty pacf for lagMax 0, and an error when a partial autocorrelation reaches 1 in modulus. armaToMa does not check, as R. | error of R: suspected |
 
 <a id="r-bug-smoothing"></a>
 
@@ -510,6 +515,14 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0709 | 1.11.0 | `isoMDS` | `isoMDS` follows R's iterates, but where R stops away from a minimum rStats.js goes on: on a 3 × 3 grid with tied dissimilarities and on a small one-dimensional example R stops at a stress of 0.0038 and 0.0048 (percent) where rStats.js reaches 0, a perfect monotone fit; on `eurodist` run to a tight tolerance R stops at 5.883548 in a flat valley where rStats.js reaches 5.883535. The configurations then differ from R's. When a configuration distance is 0 (for example a one-dimensional start with two equal values), the gradient is undefined and `isoMDS` returns the start without moving, as R does. | R: base R |
+
+<a id="r-fails-time-series"></a>
+
+### Time series
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D0945 | 1.32.0 | StructTS on a scaled or shifted series | R fails for a series scaled by 1e100 ("L-BFGS-B needs finite values of 'fn'"), returns wrong variances at 1e-100 (0.022 for 0.16) and moves at a shift of 1e12 (7 %): the Kalman filter's products of variances overflow or underflow. rStats.js fits (y - y[0]) / s, s a power of two near the standard deviation, and maps the fit back: the same variances (times s^2) at every scale. cpgram likewise for x scaled by 1e300. |  |
 
 <a id="r-fails-linear-algebra"></a>
 
@@ -1327,6 +1340,13 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0811 | 1.20.0 | `acf` | An infinite value is an error in every time-series function (R fails with various messages or returns NaN), except `acf` / `pacf` / `ccf` and the arithmetic filters (`tsFilter`, `diffinv`, `ma`), which behave as R's. |  |
 | D0812 | 1.20.0 | `arima` | Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf` (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`, `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`; elsewhere they are errors, as in R. | R: base R |
 | D0814 | 1.20.0 | `ets` | A constant series: `ets` forecasts the constant (the model asked for at its starting parameters); `stl` with robustness weights and `tsoutliers` handle exact fits (R's results there come from rounding noise). | R: base R |
+| D0922 | 1.32.0 | fft | any length by mixed radix and Bluestein's chirp transform with exactly reduced angles: the relative error stays about 1e-15, where R's grows to about 3e-13 for lengths with a large prime factor (and its time grows as the square of that factor). The two agree to 1e-12 relative; R's transform of an impulse is exactly 1, here within 1e-15. Arrays of more than one dimension (R's fft of a matrix) are not offered: `mvfft` transforms columns. | R: base R |
+| D0925 | 1.32.0 | kernapply with missing values | R convolves through fft, so one missing value makes every value NA; rStats.js sums directly and only the values whose window holds it are NaN. |  |
+| D0926 | 1.32.0 | bandwidthKernel | is NaN where the sum under the square root is negative (some Dirichlet kernels), as R, but without R's warning "NaNs produced". | R: base R |
+| D0927 | 1.32.0 | specPgram | each series is scaled by a power of two before the transform, so no intermediate value overflows (R gives Inf from about 1e160 data, where the spectrum itself is also beyond the range of doubles: the gain is small); a series of one value is a clear error (R: "subscript out of bounds"); the NA policy is an option `naAction` (R's na.action functions). The degrees of freedom include the padding factor N0 / N, as R's. | R: base R |
+| D0928 | 1.32.0 | cpgram and tsdiag | return the numbers R's plots draw (the cumulative periodogram and its band; the standardised residuals, their autocorrelations with the band and the Ljung-Box p-values with fitdf 0); nothing is drawn. cpgram needs 4 values (R fails with "subscript out of bounds" below that). | R: base R |
+| D0930 | 1.32.0 | structTS | R's objective, start and optimiser (L-BFGS-B): the variances agree to about 1e-6 relative (R stops at a relative tolerance of 1e7 eps), but the convergence code can differ (log10(UKgas), "trend": 52 here, 0 in R, the same variances). Unlike R, `init` and `fixed` must have one value per variance, start values must be positive, and a constant series is a clear error (R: "L-BFGS-B needs finite values of 'fn'"). Several series (mts) are not offered. | R: base R |
+| D0932 | 1.32.0 | arimaSim | R's random stream exactly (the burn-in draws first, then the innovations; the same values after `setSeed` as R's after `set.seed`). Unlike R, an `innov` shorter than n (R pads with NA), unknown model fields (R simulates white noise for `list(phi = 0.5)`) and a non-integer n (R truncates) are errors. | R: base R |
 
 <a id="design-choice-smoothing"></a>
 
@@ -1688,6 +1708,7 @@ Features of R that rStats.js does not offer.
 |---|---|---|---|---|
 | D0911 | 1.30.0 |  | Not offered: smooth.spline's keep.stuff, auxM and the exactness of cv = TRUE with tied x (Brent's path differs from R's on a flat criterion); scatter.smooth as a plot (loessSmooth gives its curve); the plot methods; sparse output. |  |
 | D0921 | 1.31.0 |  | Not offered: nlm's print.level and the use of an analytic hessian in its steps (accepted gradients only); nlminb's step.min, step.max, sing.tol, xf.tol, scale.init, diff.g (accepted without effect); mle's vector-valued parameters, update and plot; polyroot with complex coefficients. |  |
+| D0934 | 1.32.0 |  | Not offered: fft of arrays of more than one dimension; complex input of convolve; spec.ar and StructTS for several series; tsSmooth of an arima fit (R: no method either); KalmanLike's nit >= 1; the plots themselves (spectrum, cpgram, tsdiag). |  |
 
 <a id="note"></a>
 
@@ -1757,6 +1778,7 @@ The notes that stood between the entries of this page before it was rearranged i
 | R's own statistics, small and much used (1.29.0) | `lmInfluence`, `lmDfbeta`, `lmDfbetas`, `lmDffits`, `lmCovratio`, `lmInfluenceMeasures`, the glm ones and `glmRstudent` in `/tests`, `xtabs`, `ftable`, `addmargins`, `propTable` and `marginTable` in `/descriptive`, `mahalanobis`, `covWt`, `cov2cor`, `princomp`, `varimax` and `promax` in `/multivariate`, and `psmirnov`, `qsmirnov`, `rsmirnov`, `pbirthday`, `qbirthday` and `rWishart` in `/distributions`; the behaviour, checked against R 4.6.2, is in [oracle/core129-behaviour.md](../oracle/core129-behaviour.md) and [experiments/core129-log.md](../experiments/core129-log.md). |
 | Smoothing (1.30.0) | `runmed`, `smoothEnds`, `tukeySmooth` (R's `smooth`), `ksmooth`, `isoreg`, `smoothSpline` with `predictSmoothSpline` and `nknotsSmspl`, `loess` with `predictLoess`, `anovaLoess` and `loessSmooth`, and `supsmu` (with `wt` and `periodic`) in the new entry `/smoothing`; the behaviour, checked against R 4.6.2, is in [oracle/smooth130-behaviour.md](../oracle/smooth130-behaviour.md) and [experiments/smooth130-log.md](../experiments/smooth130-log.md). |
 | Optimisation and likelihood (1.31.0) | `nlm`, `nlminb`, `constrOptim` and `polyroot` in `/numerics`, and `mle` with `mleSummary`, `mleProfile` and `mleConfint`, `getInitial` and the self-starting models (`SSlogis`, ...) in `/regression`; the behaviour, checked against R 4.6.2, is in [oracle/optim131-behaviour.md](../oracle/optim131-behaviour.md) and [experiments/optim131-log.md](../experiments/optim131-log.md). |
+| Spectra, kernels and state-space models (1.32.0) | In `/timeseries`: `fft`, `mvfft`, `nextn`, `convolve`, the kernels (`kernel`, `kernapply`, ...), `specTaper`, `specPgram`, `spectrum`, `cpgram`, `specAr` (extended), `armaAcf`, `armaToMa`, `acf2Ar`, `arimaSim`, `makeArima`, the Kalman functions, `structTS`, `tsSmooth` and `tsdiag`; the behaviour, checked against R 4.6.2, is in [oracle/ts132-behaviour.md](../oracle/ts132-behaviour.md) and [experiments/ts132-log.md](../experiments/ts132-log.md). |
 
 <a id="appendix-b"></a>
 

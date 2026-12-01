@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.31.0。** R の stats パッケージの数値計算の中心
+状態: **1.32.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -219,7 +219,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 特殊関数 | `gamma`, `lgamma`, `beta`, `lbeta`, `choose`, `lchoose`, `factorial`, `lfactorial`, `digamma`, `trigamma`, `psigamma`, `besselI`, `besselK`, `besselJ`, `besselY`。R にはない `erf`, `erfc`, `erfinv`, `erfcinv`, `gammainc`, `perm` と、R の C API (Rmath.h) の `log1pmx`, `lgamma1p`, `log1mexp`, `log1pexp` も |
 | 分布 (d/p/q) | 正規、t、カイ二乗、F、ベータ、ガンマ、二項、ポアソン、一様、指数、対数正規、ロジスティック、コーシー、ワイブル、幾何、負の二項、超幾何、Wilcoxon の符号付き順位と順位和、スチューデント化された範囲 (`ptukey`, `qtukey`)、2 標本スミルノフ統計量 (`psmirnov`, `qsmirnov`、同順位つきも厳密)、一致の確率 (`pbirthday`, `qbirthday`)、非心カイ二乗・t・F・ベータ (`ncp`)。多項分布の確率 (`dmultinom`)。逆ガンマ、Kumaraswamy、Pareto、三角、Laplace (extraDistr) と逆正弦。`distSummary` (平均・分散・標準偏差・中央値・最頻値・歪度・尖度) |
 | 乱数 | `setSeed` (`set.seed`), `RNGkind` (Mersenne-Twister と L'Ecuyer-CMRG、`sample.kind` の Rejection と Rounding), `getRandomSeed`/`setRandomSeed` (`.Random.seed`), `nextRNGStream`/`nextRNGSubStream` (`parallel`), 26 個の `r*` 関数, `sample`, `sampleInt` (`sample.int`), `r2dtable`, `mvrnorm` (`MASS::mvrnorm`), `rWishart`, `rsmirnov` |
-| 時系列 | `@numero-uno-jpn/rstats/timeseries` から: `acf`、`pacf`、`ccf`。`arima`、`predictArima`、`arima0`、`ar`、`holtWinters`、`stl`、`decompose`、`tsFilter` (`filter`)、`diffinv`、`boxTest` (`Box.test`)、`supsmu` (stats)。`forecastArima` (`Arima`)、`autoArima` (`auto.arima`)、`ets`、`forecast`、`meanf`、`naive`、`snaive`、`rwf`、`ses`、`holt`、`hw`、`thetaf`、`croston`、`stlf`、`stlm`、`mstl`、`tslm`、`boxCox`、`boxCoxLambda`、`ndiffs`、`nsdiffs`、`ocsbTest`、`accuracy`、`dmTest`、`tsCV`、`naInterp`、`tsoutliers`、`tsclean`、`fourier`、`easter`、`bizdays` などの補助関数 (forecast)。`adfTest`、`kpssTest`、`ppTest`、`poTest`、`jarqueBeraTest`、`runsTest`、`terasvirtaTest`、`whiteTest` (tseries) |
+| 時系列 | `@numero-uno-jpn/rstats/timeseries` から: `acf`、`pacf`、`ccf`。`arima`、`predictArima`、`arima0`、`ar`、`holtWinters`、`stl`、`decompose`、`tsFilter` (`filter`)、`diffinv`、`boxTest` (`Box.test`)、`supsmu` (stats)。`forecastArima` (`Arima`)、`autoArima` (`auto.arima`)、`ets`、`forecast`、`meanf`、`naive`、`snaive`、`rwf`、`ses`、`holt`、`hw`、`thetaf`、`croston`、`stlf`、`stlm`、`mstl`、`tslm`、`boxCox`、`boxCoxLambda`、`ndiffs`、`nsdiffs`、`ocsbTest`、`accuracy`、`dmTest`、`tsCV`、`naInterp`、`tsoutliers`、`tsclean`、`fourier`、`easter`、`bizdays` などの補助関数 (forecast)。`adfTest`、`kpssTest`、`ppTest`、`poTest`、`jarqueBeraTest`、`runsTest`、`terasvirtaTest`、`whiteTest` (tseries)、`fft`、`mvfft`、`nextn`、`convolve`、`kernel`、`kernapply`、`dfKernel`、`bandwidthKernel`、`specTaper`、`specPgram`、`spectrum`、`cpgram`、`armaAcf`、`armaToMa`、`acf2Ar`、`arimaSim`、`makeArima`、`kalmanLike`、`kalmanRun`、`kalmanSmooth`、`kalmanForecast`、`structTS`、`tsSmooth`、`tsdiag` (1.32.0) |
 | 平滑化 | `@numero-uno-jpn/rstats/smoothing` から (1.30.0): `loess` (1 変数では R と同じ補間面、正確な統計量) と `predictLoess`・`anovaLoess`・`loessSmooth` (`loess.smooth`)、`smoothSpline` (`smooth.spline`) と `predictSmoothSpline`、`supsmu` (重みと周期つき)、`lowess`、`runmed`、`smoothEnds`、`tukeySmooth` (`smooth`)、`ksmooth`、`isoreg` |
 | 因果推論 | `match` (傾向スコアのマッチング: `ties = FALSE`・`replace = FALSE` の `Matching::Match`。ATT・ATE・ATC、1:M、キャリパー)、`matchWeights` (`cobalt::get.w`)、`weightit` (逆確率重み: glm・cbps・ipt・ebal の `WeightIt::weightit`。ATE・ATT・ATC・ATO)、`trimWeights`・`weightSummary`、`balTab` (マッチング・重み付けの前後の標準化平均差と分散比: `cobalt::bal.tab`)、`tableOneSmd` (`tableone::ExtractSmd`)、`mediate` (因果媒介分析: `mediation::mediate`、準ベイズ近似とブートストラップ)、`simSlopes`・`johnsonNeyman` (`interactions::sim_slopes`)、`sobelTest`・`mediationMonteCarlo`・`moderatedMediation` (index of moderated mediation)、`@numero-uno-jpn/rstats/causal` |
 | 描画用のデータ | R の図が描く値を、どの描画ライブラリにも渡せる行の配列で返す: `survPlotData`、`cumincPlotData`、`rocPlotData`、`forestPlotData`、`funnelPlotData`、`netgraphData`、`qqPlotData`、`densityPlotData`、`boxplotData`、`ecdfPlotData`、`histPlotData`、`lmDiagnosticsData`、`coefPlotData`、`predictionBandData`、`acfPlotData`、`forecastPlotData`、`dendrogramData`、`biplotData`、`ordinalProbData`、`survTableData`、`coxphForestData`、`labbePlotData`、`baujatPlotData`、`blandAltmanPlotData`、`qccPlotData`、`cusumPlotData`、`ewmaPlotData`、`@numero-uno-jpn/rstats/plot` ([結果の描画](docs/ja/plotting.md)) |
@@ -246,7 +246,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 線形代数 | `matMul` (`%*%`), `add`, `subtract`, `multiply`, `divide`, `outer`, `t`, `diag`, `cbind`, `rbind`, `matrix`, `kronecker`, `seq`, `crossprod`, `tcrossprod`, `norm`, `backsolve`, `forwardsolve`, `chol`, `chol2inv`, `qr` と `qrQ`, `qrR`, `qrX`, `qrCoef`, `qrQy`, `qrQty`, `qrResid`, `qrFitted`, `qrSolve` (`qr.Q` …), `solve`, `det`, `determinant`, `rcond`, `kappa`, `svd`, `eigen`, `lu`, `prcomp`, `ginv` (MASS)、`schur`、`expm` |
 | 数値計算 | `integrate`, `optimize`, `optim`, `optimHess`, `nlm`, `nlminb`, `constrOptim`, `polyroot` (1.31.0), `uniroot`, `approx`, `spline`, `splinefun`, `splinefunH`, `barylag`, `hermiteInterp`, `ode`, `grad`, `jacobian`, `hessian` |
 
-R の分析の書き方 (データフレーム、formula、因子) に慣れていない場合は、[docs/ja/guide-for-js-developers.md](docs/ja/guide-for-js-developers.md) が JavaScript の開発者の立場から例を使って説明しています。分析の手引きは、よくある分析を R と rStats.js を並べて示します: [1. 群の比較](docs/ja/guide/01-comparing-groups.md)、[2. モデルと推定周辺平均](docs/ja/guide/02-models-and-means.md)、[3. 順序のある応答](docs/ja/guide/03-ordinal-responses.md)、[4. 生存時間解析の続き](docs/ja/guide/04-survival.md)、[5. メタ分析](docs/ja/guide/05-meta-analysis.md)、[6. 順位検定の後の事後検定、一致度と診断精度](docs/ja/guide/06-posthoc-agreement-diagnosis.md)、[7. 影響の診断、分割表、主成分と 2 つの分布](docs/ja/guide/07-influence-tables-components.md)、[8. 平滑化](docs/ja/guide/08-smoothing.md)、[9. 最適化と尤度](docs/ja/guide/09-optimisation.md)。
+R の分析の書き方 (データフレーム、formula、因子) に慣れていない場合は、[docs/ja/guide-for-js-developers.md](docs/ja/guide-for-js-developers.md) が JavaScript の開発者の立場から例を使って説明しています。分析の手引きは、よくある分析を R と rStats.js を並べて示します: [1. 群の比較](docs/ja/guide/01-comparing-groups.md)、[2. モデルと推定周辺平均](docs/ja/guide/02-models-and-means.md)、[3. 順序のある応答](docs/ja/guide/03-ordinal-responses.md)、[4. 生存時間解析の続き](docs/ja/guide/04-survival.md)、[5. メタ分析](docs/ja/guide/05-meta-analysis.md)、[6. 順位検定の後の事後検定、一致度と診断精度](docs/ja/guide/06-posthoc-agreement-diagnosis.md)、[7. 影響の診断、分割表、主成分と 2 つの分布](docs/ja/guide/07-influence-tables-components.md)、[8. 平滑化](docs/ja/guide/08-smoothing.md)、[9. 最適化と尤度](docs/ja/guide/09-optimisation.md)、[10. スペクトルと状態空間モデル](docs/ja/guide/10-spectra-state-space.md)。
 
 jStat から移るときは [docs/ja/migrating-from-jstat.md](docs/ja/migrating-from-jstat.md) に jStat の全関数の置き換えがあります。
 
@@ -314,6 +314,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | lm と glm の影響診断 (`/tests` から) | 48.2 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 43.4 / 4.2 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 16.4 / 24.4 KB |
+| `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 4.2 / 15.1 KB |
 | メインの入口のすべて (`dist/rstats.js`) | 453.4 KB |
 | `/emmeans` のすべて | 114.8 KB |
 
@@ -332,7 +333,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.31.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.32.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

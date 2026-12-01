@@ -72,7 +72,13 @@ constrOptim・polyroot、`/regression` に mle (mleSummary・mleProfile・mleCon
 mle の既定の方法は R と同じ (Brent を自動で選ばない)。nlm は R が止まる悪い尺度の問題でも収束する工夫 (f の尺度、最初の割線の
 尺度合わせ、収束の判定の前に中心差分)。デモの例 2 件、差異 D0912〜D0921、日本語 API の訳、README・CHANGELOG。全体のテスト
 731 ファイル・6919 件が通過。
-**次:** 1.32.0 (時系列、`oracle/ts132-behaviour.md` の決定どおり) を `dev/ts-1.32` (dev/optim-1.31 の上) で。
+**1.32.0 は作業ブランチ `dev/ts-1.32` (dev/optim-1.31 の上、手元だけ) でほぼ完成** (2026-12-01): `/timeseries` に fft・mvfft・
+nextn・convolve、核 (kernel・kernapply など)、specTaper・specPgram・spectrum・cpgram、specAr の拡張、armaAcf・armaToMa・acf2Ar・
+arimaSim (R の乱数の流れと一致)、makeArima・Kalman の 4 関数、structTS・tsSmooth・tsdiag。R と照合 (test/ts132*.test.ts)。
+実装中に分かったこと (oracle の末尾の Notes と log 3 の訂正): ゼロ詰めは自由度に N0/N で入る (予備調査の誤り)、尺度合わせ
+(Decisions 7) の得は小さい、UKgas の trend は同じ分散で符号 52。デモの例 3 件、差異 D0922〜D0934、日本語 API の訳、README・
+CHANGELOG。全体のテスト 737 ファイル・7031 件、ブラウザのデモ 1332 件が通過。
+**次:** 1.33.0 (`oracle/rest133-behaviour.md` の決定どおり) を `dev/rest-1.33` (dev/ts-1.32 の上) で。
 
 ## 差異のデータベース: 分類の見直しとタグ (2026-11-30、セッション 50 の続き、コミットしていない)
 

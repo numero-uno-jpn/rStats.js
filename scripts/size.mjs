@@ -65,6 +65,9 @@ cases.push(["loess with its methods (from /smoothing)", "loess, predictLoess, an
 cases.push(["smoothSpline with its predictions (from /smoothing)", "smoothSpline, predictSmoothSpline", smoothingEntry]);
 cases.push(["nlm, nlminb and constrOptim (from /numerics)", "nlm, nlminb, constrOptim", fileURLToPath(new URL("../dist/entries/numerics.js", import.meta.url))]);
 cases.push(["mle with its methods (from /regression)", "mle, mleSummary, mleProfile, mleConfint", regressionEntry]);
+const timeseriesEntry = fileURLToPath(new URL("../dist/entries/timeseries.js", import.meta.url));
+cases.push(["fft and specPgram (from /timeseries)", "fft, specPgram", timeseriesEntry]);
+cases.push(["structTS with tsSmooth (from /timeseries)", "structTS, tsSmooth", timeseriesEntry]);
 
 const rows = [];
 for (const [label, names, from = dist] of cases) {
