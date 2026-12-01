@@ -7,15 +7,36 @@
 
 ### セッション 52 の進み具合 (2026-12-01)
 
-- **1.29.0 の手引き第 7 章を作った** (dev/core-1.29 の `54f5a321`、手元だけ): `docs/guide/07-influence-tables-components.md`
-  と日本語版、`oracle/guide07.R` (x86_64 R 4.6.2) → `test/fixtures/guide07.json`、`test/guide07.test.ts` (5 件、章の数値を
-  すべて照合)。README 英日・llms.txt・API 参照英日・CHANGELOG の 1.29.0 に章へのリンク。全体のテスト 720 ファイル・6801 件通過。
-  題材: LifeCycleSavings の influence.measures、Dobson の glm、UCBAdmissions (Simpson のパラドックス) と warpbreaks、
-  USArrests の princomp・varimax・promax・mahalanobis・cov.wt、psmirnov の同順位・誕生日問題・rWishart。
-  気づいたこと: データフレームの文字列の水準は並べ替えた順 (R の因子の順にするには `levels` を渡す、章に書いた)。
-  princomp の第 2 成分は R と符号が逆 (Choice 4 の規則どおり、章に書いた)。
-- dev/smooth-1.30 以降はまだ `54f5a321` を含まない (main への squash の後に載せ直すときに一緒になる)。
-- **次: ユーザーに 1.29.0 の公開前の確認をお願いする** → 承認の後、main へ squash・push・タグ・npm (その都度確認)。
+**1.29.0 を公開した** (ユーザーの指示「進めろ」「承認した」):
+- 手引き第 7 章 (影響の診断・分割表・主成分・2 つの分布、`oracle/guide07.R`・`test/guide07.test.ts`) を dev/core-1.29 に足し、
+  main に squash の 1 コミット `b83e5d71` を push。証拠のタグ `archive/core-1.29` (push 済み)。
+- Pages が落ちた: `docs/ja/api/other.json` (どの関数にも対応しない古い訳のファイル) の `TableInput#summary` が
+  descriptive-statistics.json と重複 → 消して `88c85eab` を push、Pages・CI 緑。**api-ja-extract は空になった other.json を
+  消さない** (次からも注意)。
+- タグ v1.29.0 → Release 緑 → npm 段階 → ユーザーが承認 → npm 1.29.0 (latest)。公開後の確認: jsDelivr の dist 5 本 200、
+  Pages の手引き第 7 章 (英日)・API v1.29.0 (英日)、公開中のデモ (Playwright、CDN 版) で R との比較 356/356・ページのエラーなし。
+- Issue #580 にまとめのコメントを書いて閉じた。
+
+**載せ直し:** dev/smooth-1.30〜dev/rest-1.33 を新しい main の上へ `git rebase --onto main 6f8f7129 --update-refs` で載せ直した
+(衝突なし、差は第 7 章と other.json の削除だけ)。元の位置は手元のタグ `pre-rebase/{smooth-1.30,optim-1.31,ts-1.32,rest-1.33}`
+(push していない、不要になったら消してよいかユーザーに聞く)。
+
+**1.30.0 は公開の準備が済んだ (dev/smooth-1.30、`9aa78f64` 版・`b8bd2bc6` 手引き)、ユーザーの確認待ち:**
+- 版 1.30.0 (package・lock・demo の VERSION・README 英日の状態と CDN と size の行・ROADMAP 英日・CHANGELOG の節・
+  size.mjs に loess と smoothSpline・用語集に 1.30.0 の 12 語)。isoreg の訳の PAVA を用語集の「プール隣接違反者法」に揃えた。
+- 手引き第 8 章 (平滑化、cars と Nile、`oracle/guide08.R`・`test/guide08.test.ts`)。書いている途中で R と合わない所が 3 つ
+  見つかり、どれも既存の差異だった (ログ smooth130 10):
+  - loess の既定の統計量 (R は one.delta を近似、D0902): 章では R 側を `statistics = "exact"` で照合。
+  - smooth.spline の cv = TRUE (D0911): spar 1.5 近くでは df − 2 が R も rStats.js も丸めに支配される (罰則の零空間の丸め ×
+    λ)。章では GCV を使う。
+  - **supsmu の同順位 × span "cv"** (cars で最大 8.5 %): 固定の span と同順位なしの cv は R と全桁一致。R の `trace = TRUE` で、
+    違うのは最小の帯 (0.05) の交差検証の残差だけと特定。候補 2 つが外れて打ち切り。D0909 と supsmu の TSDoc (英日) を
+    正確に直した。**1.30.0 より前からある不一致** (1.30.0 で入ったものではない)。続けるなら trace の値を設計した小さな
+    データで追う。
+- 型検査、全体のテスト 727 ファイル・6864 件、ブラウザのデモ 1332/1332、差異の check がすべて通過。
+- **次:** ユーザーに 1.30.0 の公開前の確認 → main へ squash・push・タグ・npm (1.29.0 と同じ手順)。その後 dev/optim-1.31 以降を
+  新しい main の上へ載せ直す (`git rebase --onto main <dev/smooth-1.30 の旧先頭 = 9aa78f64~1> dev/rest-1.33 --update-refs`、
+  CHANGELOG の Unreleased で衝突しうる)。
 
 ### いまの状態 (一目で)
 
