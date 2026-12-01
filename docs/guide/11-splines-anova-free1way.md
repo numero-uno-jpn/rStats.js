@@ -2,7 +2,7 @@
 
 English | [日本語](../ja/guide/11-splines-anova-free1way.md)
 
-More of R's own statistics: the splines package (bases for models and interpolating splines), the
+R's own statistics that the other chapters leave out: the splines package (bases for models and interpolating splines), the
 tables of a designed experiment (`model.tables`, `se.contrast`, also with error strata), R 4.6's `free1way` (rank tests
 as models, with data and power for planning), Tukey's resistant methods (`medpolish`, `line`) and projection pursuit
 regression (`ppr`). They are in `@numero-uno-jpn/rstats/smoothing`, `/regression`, `/tests` and `/descriptive`. The data
