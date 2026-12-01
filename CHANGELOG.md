@@ -33,6 +33,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Documentation
 
+- **The analysis guide's chapter 7**, English and Japanese (`docs/guide/07-influence-tables-components.md`): the
+  influence measures of lm and glm, contingency tables (Simpson's paradox in `UCBAdmissions`), principal components
+  with varimax and promax, Mahalanobis distances and weighted covariances, `psmirnov` with ties, the birthday problem
+  and `rWishart`, every number checked against R (`test/guide07.test.ts`).
 - **A database of the differences from R** (`differences/`): every item of docs/differences-from-r.md (English and
   Japanese) with an id, a class, the verdict on whether R is in error, the reports to R and the package authors and
   their state, and its review; the documents, a status page and a searchable viewer (`docs/differences/index.html`) are
