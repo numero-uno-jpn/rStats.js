@@ -415,3 +415,26 @@ Two designed probes settled what the recorded cases left open in se.contrast:
   probe agrees to 1e-14.
 
 The checks are test/rest133strata.test.ts.
+
+## 8. free1way's nbins and MPL_Jeffreys (session 52, 2026-12-01; rest133-free1way-nbins.R, -nbins2.R)
+
+- **nbins**: probe 1 (y = 1..20, exp(1:20 / 4) and a tied set, two alternating groups, nbins 1 to 25) gave the same
+  tables for the linear and the skewed set: the classes go by rank, not by width; nbins + 1 classes. Probe 2 compared
+  free1way's class counts with cut() at R's quantiles of every type (1 to 9), both closures and two probability rules:
+  only **type 7 (R's default) at k / (nbins + 1), right-closed** matches every case (nbins 5 and 7 tell the types apart).
+  With -Inf and Inf as outer breaks and repeated quantiles once this also explains R's "'breaks' are not unique" for an
+  infinite response (two Inf breaks). Implemented as a replacement of y by its class; the coefficients agree with R's to
+  1e-11 for all 24 cases.
+- **MPL_Jeffreys**: at R's penalised estimate (its par: the shift and the 14 steps of the 2-sample set) the penalised
+  logLik R reports equals l + 0.5 c log det I with I the observed information of all the parameters in (delta, theta)
+  (c = 0.5: 9.380865 against 9.380866); R's vcov is the inverse profile information of the unpenalised likelihood at the
+  penalised estimate (0.746311 both). With c >= 1 and classes of one observation the penalised likelihood is flat (c = 1)
+  or unbounded (c > 1) as two steps meet (log P falls as log eps, the penalty rises as c log(1 / eps)): R's thetas there
+  end with two steps 1e-5 apart, i.e. where nlminb stopped, and R fails at c = 2 on the 3-group set ("error computing the
+  Hessian determinant"). Implemented by BFGS over the shift and the steps (log increments), the log determinant through
+  the blocks' tridiagonal information and the shifts' profile: c = 0.5 agrees with R to 1e-6 (2 and 3 groups), UCBAdmissions
+  (c = 1, 0.5) to R's logLik within 1e-11 with the coefficient 2e-5 to 8e-5 off and rStats.js's penalised logLik higher
+  than R's (R's optimiser stops earlier). The ill-posed cases warn ("flat or unbounded where two steps meet") or fail with
+  a clear error. Only Wald tests and intervals, as R.
+
+The checks are test/rest133free1way2.test.ts.

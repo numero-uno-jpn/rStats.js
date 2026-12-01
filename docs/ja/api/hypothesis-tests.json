@@ -1004,6 +1004,11 @@
     "en": "The number of Monte Carlo permutations for the permutation p-value (0: asymptotic). Default `0`. The permutations\ncome from rStats.js's random stream (see {@link setSeed}) but not in R's way: the p-values differ from R's for the\nsame seed (R's use of its stream was not found).",
     "ja": "並べ替え検定の p 値のための、モンテカルロ並べ替えの回数です (0: 漸近)。既定は `0` です。並べ替えは rStats.js の乱数ストリーム ({@link setSeed} を参照) から作りますが、R とは違う方法です: 同じ乱数の種でも p 値は R と異なります (R の乱数ストリームの使い方は分かりませんでした)。"
   },
+  "Free1wayOptions.MPL_Jeffreys#summary": {
+    "hash": "a3146ee21d70",
+    "en": "Penalise the likelihood by Jeffreys's prior (as R's `MPL_Jeffreys`): maximise l + 0.5 c log det I, I the observed\ninformation of all the parameters (the shifts and every block's steps), c = 1 for `true` or the number given. The\ncovariance is then the inverse profile information at the penalised estimate, and only the Wald test is available.\nWhere a class has few observations the penalised likelihood can be flat or unbounded as two steps meet (c >= 1): R's\nestimate there is wherever its optimiser stops; rStats.js's may differ (well-defined cases, such as tables with large\ncounts or c < 1, agree with R).",
+    "ja": "尤度に Jeffreys の事前分布の罰則をかけます (R の `MPL_Jeffreys` と同じ)。l + 0.5 c log det I を最大化します。I はすべての母数 (ずれと各ブロックの段) の観測情報行列で、c は `true` なら 1、数を与えればその数です。共分散は罰則つきの推定値での縮約した情報行列の逆行列になり、使える検定は Wald だけです。度数の少ない区間があると、2 つの段が重なる方向で罰則つきの尤度が平らになるか上に有界でなくなります (c >= 1)。そこでは R の推定値は最適化が止まった所で、rStats.js の値は違うことがあります (度数の大きい表や c < 1 のようによく定まる場合は R と同じです)。"
+  },
   "Free1wayOptions.blocks#summary": {
     "hash": "ba4922bd6e43",
     "en": "The blocks (strata): each has its own control distribution.",
@@ -1029,6 +1034,11 @@
     "en": "The shifts under the null hypothesis (one per group after the first; recycled). Default `0`.",
     "ja": "帰無仮説のもとでのずれです (最初の群の後の群ごとに 1 つ。繰り返し使います)。既定は `0` です。"
   },
+  "Free1wayOptions.nbins#summary": {
+    "hash": "a8321ee18fe6",
+    "en": "Coarsen a numeric response into nbins + 1 classes of about equal size before the fit (as R's): the breaks are the\nresponse's quantiles (R's default type 7) at the probabilities k / (nbins + 1), repeated values once, the classes\nclosed on the right; empty classes drop out (a large nbins keeps every distinct value). Not with censored data.",
+    "ja": "当てはめの前に、数値の応答をほぼ同じ大きさの nbins + 1 個の区間にまとめます (R と同じ)。区切りは確率 k / (nbins + 1) での応答の分位点 (R の既定の型 7) で、同じ値は 1 つにし、区間は右端を含みます。空の区間は除きます (nbins が大きいと異なる値がすべて残ります)。打ち切りのあるデータには使えません。"
+  },
   "Free1wayOptions.weights#summary": {
     "hash": "fec90003f099",
     "en": "Case weights (non-negative, fractional allowed).",
@@ -1048,6 +1058,11 @@
     "hash": "e711a5708df8",
     "en": "The shifts delta_2..delta_K less mu (R's coef).",
     "ja": "ずれ delta_2..delta_K から mu を引いたものです (R の coef)。"
+  },
+  "Free1wayResult.jeffreys#summary": {
+    "hash": "75f8ef6f5938",
+    "en": "The Jeffreys penalty's factor c (0 without it).",
+    "ja": "Jeffreys の罰則の係数 c です (罰則なしは 0)。"
   },
   "Free1wayResult.levels#summary": {
     "hash": "1e22c58f33d0",
