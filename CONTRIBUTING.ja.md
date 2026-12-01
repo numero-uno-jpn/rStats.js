@@ -192,12 +192,13 @@ rStats.js は MIT ライセンスです。それを保つために、次のこ�
 1. `NOT_IN_DEMO_YET` (`test/demo.test.ts`) に挙げた export のデモ例を追加して、このリストを空に
    します (`npm run demo:r` が必要)。`package.json` の `version`、`CHANGELOG.md` の日付、`demo/app.js` の `VERSION` (デモが
    jsDelivr から読み込むタグ)、`README.md` と `README.ja.md` の状態と CDN の URL、`docs/api-reference.md` と
-   `docs/ja/api-reference.md` の CDN の URL、`ROADMAP.md` と `ROADMAP.ja.md` の状態、`README.md`・`README.ja.md`・
+   `docs/ja/api-reference.md` の CDN の URL、`docs/plotting.md` と `docs/ja/plotting.md` の CDN の URL (`rstats@X.Y.Z`)、`ROADMAP.md` と `ROADMAP.ja.md` の状態、`README.md`・`README.ja.md`・
    `docs/performance.md` の大きさの表 (`npm run size`) を更新します。日本語の API の訳を更新し
    (`node scripts/api-ja-extract.mjs` の後、`stale` の項目を訳し直す。`docs/ja/api/TRANSLATING.md` を参照)、差異の
    データベースを確かめます (`node scripts/differences.mjs check`)。コミットし、タグを付けて push します:
    `git tag vX.Y.Z && git push origin vX.Y.Z`。
-2. `.github/workflows/release.yml` がテストを実行してビルドし、`dist/` も含むコミットへタグを
+2. `.github/workflows/release.yml` がビルドし (型検査とテストは、タグを付けたコミットで CI が成功していれば省きます。
+   ワークフローのコメントを参照)、`dist/` も含むコミットへタグを
    移します (ワークフローが終わったら、`git fetch --tags --force` でローカルのタグを更新してください)。main
    ブランチには `dist/` を一切含めません。jsDelivr は npm からビルドを配信します
    (`cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@X.Y.Z/`)。GitHub の経路 (`cdn.jsdelivr.net/gh/...`) は、リポジトリが

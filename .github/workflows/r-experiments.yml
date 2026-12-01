@@ -6,6 +6,9 @@ name: R experiments
 # Before anything runs, scripts/r-experiment-check.mjs (taken from main, not from the branch) rejects the scripts
 # that could show the reference packages' source (clean room: cmprsk is GPL). The container has no network, 2 GB of
 # memory and 120 seconds per script. The output goes to the Issue as a comment and to the job summary.
+# Only the scripts this push added or changed are considered (on the first push of a branch: the scripts that differ from
+# main), never the whole directory; experiments/repro/ (the reproductions of the differences database) is not a
+# contributor's place and is not matched. Failure notes go once to each Issue, at most 5 Issues per run.
 on:
   push:
     branches: ["work/**"]
@@ -44,12 +47,14 @@ jobs:
           BEFORE: ${{ github.event.before }}
           INPUT_FILES: ${{ inputs.files }}
         run: |
+          git fetch --quiet origin main
           if [ -n "$INPUT_FILES" ]; then
             files="$INPUT_FILES"
-          elif [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            files=$(git ls-files 'experiments/*.R')
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            # first push of a branch: what differs from main (not every script of the repository)
+            files=$(git diff --name-only --diff-filter=AM origin/main...HEAD -- ':(glob)experiments/*.R')
           else
-            files=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'experiments/*.R')
+            files=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- ':(glob)experiments/*.R')
           fi
           : > files.txt
           for f in $files; do
@@ -60,6 +65,10 @@ jobs:
             if [ -f "$f" ]; then echo "$f" >> files.txt; fi
           done
           echo "Scripts:"; cat files.txt
+          if [ "$(wc -l < files.txt)" -gt 10 ]; then
+            echo "::error::more than 10 scripts in one run; push them in smaller groups or name them in a manual run"
+            exit 1
+          fi
 
       - name: Clean-room check (the check of main)
         id: check
@@ -77,19 +86,25 @@ jobs:
       - name: Report a failed check
         if: steps.check.outputs.status != '' && steps.check.outputs.status != '0'
         run: |
+          seen=" "; posted=0
+          {
+            echo "## R experiment not run"
+            echo
+            echo "Commit \`$GITHUB_SHA\` on \`$GITHUB_REF_NAME\`. The clean-room check (scripts/r-experiment-check.mjs) rejected the scripts of this push, so none was run. Rewrite the lines below and push again:"
+            echo
+            echo '```'
+            cat check.txt
+            echo '```'
+          } > comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
           for f in $(cat files.txt); do
             issue=$(head -n 5 "$f" | sed -nE 's/^#[[:space:]]*issue:[[:space:]]*([0-9]+).*/\1/p' | head -n 1)
-            {
-              echo "## R experiment not run: \`$f\`"
-              echo
-              echo "Commit \`$GITHUB_SHA\` on \`$GITHUB_REF_NAME\`. The clean-room check (scripts/r-experiment-check.mjs) rejected the scripts of this push, so none was run. Rewrite the lines below and push again:"
-              echo
-              echo '```'
-              cat check.txt
-              echo '```'
-            } > comment.md
-            cat comment.md >> "$GITHUB_STEP_SUMMARY"
-            if [ -n "$issue" ]; then gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body-file comment.md; fi
+            case "$seen" in *" $issue "*) continue ;; esac
+            seen="$seen$issue "
+            if [ -n "$issue" ] && [ "$posted" -lt 5 ]; then
+              gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+              posted=$((posted + 1))
+            fi
           done
           exit 1
 

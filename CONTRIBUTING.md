@@ -194,13 +194,15 @@ rStats.js is MIT licensed. To keep it that way:
 1. Add demo examples for the exports listed in `NOT_IN_DEMO_YET` (`test/demo.test.ts`) and empty
    the list (this needs `npm run demo:r`). Update `version` in `package.json`, the date in
    `CHANGELOG.md`, `VERSION` in `demo/app.js` (the tag the demo loads from jsDelivr), the Status and the CDN URL
-   in `README.md` and `README.ja.md` and the CDN URL in `docs/api-reference.md` and `docs/ja/api-reference.md`, the
+   in `README.md` and `README.ja.md`, the CDN URL in `docs/api-reference.md` and `docs/ja/api-reference.md` and the
+   CDN URLs (`rstats@X.Y.Z`) in `docs/plotting.md` and `docs/ja/plotting.md`, the
    Status in `ROADMAP.md` and `ROADMAP.ja.md`, and the size tables in `README.md`, `README.ja.md` and
    `docs/performance.md` (`npm run size`). Update the Japanese API translations (`node scripts/api-ja-extract.mjs`,
    then translate the entries marked `stale`; see `docs/ja/api/TRANSLATING.md`) and check the database of differences
    (`node scripts/differences.mjs check`). Commit, then tag and push:
    `git tag vX.Y.Z && git push origin vX.Y.Z`.
-2. `.github/workflows/release.yml` runs the tests, builds, and moves the tag to a commit that also
+2. `.github/workflows/release.yml` builds (and runs the typecheck and the tests, unless CI already passed on the
+   tagged commit; see the comment in the workflow), and moves the tag to a commit that also
    contains `dist/`. (After the workflow has run, `git fetch --tags --force` updates your local tag.) The main branch
    never contains `dist/`. jsDelivr serves the build from npm (`cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@X.Y.Z/`);
    its GitHub route (`cdn.jsdelivr.net/gh/...`) does not serve the tags from 0.12.0 on, since the repository exceeds

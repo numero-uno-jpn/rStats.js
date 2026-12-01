@@ -241,8 +241,9 @@ DAMAGE.
   - `BLAS/SRC/dtrsm.f`, `SRC/dlange.f`, `SRC/dpotf2.f`, `SRC/dpstf2.f`, `SRC/dpotri.f` (`dtrti2.f`, `dlauu2.f`),
     `SRC/dgeqp3.f` (`dlaqp2.f`, `dlarfg.f`, `dlarf.f`; v3.12.1: `dlaqp2.f` with `dlarf1f.f`), `SRC/dorm2r.f`
     (v3.12.1, with `dlarf1f.f`), `SRC/dgetf2.f`, `SRC/dgetrs.f`,
-    `SRC/dgecon.f`, `SRC/dtrcon.f`, `SRC/dlacn2.f`, `SRC/dgebal.f`, `SRC/dgebak.f`, `SRC/dlanv2.f`
-- Used in: `src/linalg/basic.ts`, `src/linalg/norm.ts`, `src/linalg/chol.ts`, `src/linalg/qr.ts`, `src/linalg/solve.ts`, `src/linalg/svd.ts`, `src/linalg/balance.ts`, `src/linalg/schur.ts`
+    `SRC/dgecon.f`, `SRC/dtrcon.f`, `SRC/dlacn2.f`, `SRC/dgebal.f`, `SRC/dgebak.f`, `SRC/dlanv2.f`,
+    `SRC/dlaev2.f` (v3.12.0; the 2 x 2 symmetric eigendecomposition)
+- Used in: `src/linalg/basic.ts`, `src/linalg/norm.ts`, `src/linalg/chol.ts`, `src/linalg/qr.ts`, `src/linalg/solve.ts`, `src/linalg/svd.ts`, `src/linalg/balance.ts`, `src/linalg/schur.ts`, `src/random/mvrnorm.ts`
 - License: modified BSD
 
 ```
@@ -324,7 +325,8 @@ they are listed so that readers can find the originals.
   "L-BFGS-B" of `optim` — `src/optim/lbfgsb.ts`
 - QUADPACK (Piessens, de Doncker-Kapenga, Überhuber, Kahaner 1983): `dqagse` and `dqagie` (adaptive
   Gauss–Kronrod quadrature with extrapolation), behind `integrate` — `src/integrate/quadpack.ts`,
-  ported from SciPy's C translation (see SciPy above)
+  ported from SciPy's C translation (see SciPy above); and the nodes and weights of its 7-15 Gauss–Kronrod rule,
+  used for the integrals of the noncentral distributions — `src/internal/noncentral.ts`
 
 ---
 

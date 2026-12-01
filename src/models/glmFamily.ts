@@ -193,7 +193,8 @@ function namedLink(name: GlmLinkName): LinkFunctions {
       return {
         name,
         link: logit,
-        // R's C code clamps |eta| > 30 to the values at eps, a jump (1 - 9.4e-14 at 30, 1 - 2.2e-16 just beyond) that
+        // R's binomial()$linkinv returns the values at eps beyond |eta| = 30 (observed in its output): a jump
+        // (1 - 9.4e-14 at 30, 1 - 2.2e-16 just beyond) that
         // kept fits from their solution. Beyond 30 the exact values (as R's formula within), down to the least double
         // and up to the largest double below 1: mu is never 0 or 1, so the variance stays positive
         linkinv: (e) => {

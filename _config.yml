@@ -1,0 +1,57 @@
+# Jekyll configuration for GitHub Pages (.github/workflows/pages.yml). The only setting is `exclude`: what Jekyll must
+# not copy into the site. The repository is about 200 MB and most of it is not part of the site (test fixtures, the
+# experiments' output, sources), so without this list every Pages run copied it all.
+#
+# The site is: README (the front page), the Markdown documents (docs/, CONTRIBUTING, ROADMAP, CHANGELOG,
+# THIRD_PARTY_NOTICES), demo/, llms.txt, the differences viewer (docs/differences/index.html) and the pages of
+# differences/ that the documents link to (README, STATUS), plus oracle/*.md and experiments/*-log.md, which the
+# documents link to. The API reference (api/, ja/api/) is added later by the workflow.
+#
+# Setting `exclude` replaces Jekyll's own default list, so the defaults (the last block) are written out again.
+# When a document starts to link to a file that is excluded here, take it out of this list.
+exclude:
+  # code and tests (not part of the site)
+  - src
+  - test
+  - scripts
+  - dist
+  - coverage
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - tsconfig.build.json
+  - tsconfig.typedoc.json
+  - typedoc.json
+  - vitest.config.ts
+  # working notes and the hand-over file
+  - HANDOFF.md
+  - briefs
+  - reports
+  - docs/review-logs
+  - docs/ja/api # the Japanese API translations (the workflow reads them from the checkout, not from the site)
+  # the database of differences: only its READMEs and STATUS pages are linked
+  - differences/entries
+  - differences/review
+  - differences/reports
+  - differences/*.json
+  # oracle sources (the *-behaviour.md notes are linked and stay)
+  - oracle/*.R
+  - oracle/Dockerfile*
+  # experiments: only the *-log.md files are linked and stay
+  - experiments/*.R
+  - experiments/*.json
+  - experiments/*.txt
+  - experiments/*.mjs
+  - experiments/*.sh
+  - experiments/repro
+  # Jekyll's defaults
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles

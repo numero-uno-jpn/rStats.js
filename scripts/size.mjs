@@ -6,6 +6,7 @@
 import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { AREAS } from "./areas.mjs";
 
 const dist = fileURLToPath(new URL("../dist/index.js", import.meta.url));
 const cases = [
@@ -24,8 +25,7 @@ const cases = [
   ["everything", "*"],
 ];
 
-const areas = ["distributions", "tests", "linalg", "descriptive", "numerics", "special", "mixed", "regression", "multivariate", "timeseries", "smoothing", "causal", "plot", "emmeans"];
-for (const a of areas) cases.push([`rStats.js/${a} (all of it)`, "*", fileURLToPath(new URL(`../dist/entries/${a}.js`, import.meta.url))]);
+for (const a of AREAS) cases.push([`rStats.js/${a} (all of it)`, "*", fileURLToPath(new URL(`../dist/entries/${a}.js`, import.meta.url))]);
 const mixedEntry = fileURLToPath(new URL("../dist/entries/mixed.js", import.meta.url));
 cases.push(["lmer (from /mixed)", "lmer", mixedEntry]);
 cases.push(["lmer, lmerSummary, lmerContest, lmerAnova (from /mixed)", "lmer, lmerSummary, lmerContest, lmerAnova", mixedEntry]);
