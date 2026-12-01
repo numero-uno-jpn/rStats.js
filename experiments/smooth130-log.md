@@ -435,3 +435,9 @@ seq(min(x), max(x), length.out = evaluation)) exactly (difference 0); scatter.sm
   ends at the first of equal slopes (help4: knots 4 5 6 9 10, two blocks of the same fit).
 - ksmooth: a missing x makes every value NA, an infinite evaluation point gives NA; a decreasing range.x gives NA
   everywhere (rStats.js: an error).
+- Edge checks of the implementation (2026-12-01): loess's local fits were ill-conditioned for x scaled by 1e-8 or 1e8
+  (degree 2: the columns differ by the radius squared; fits 6 to 8 off) - the local cross-product matrix is now scaled to
+  a unit diagonal before its (pseudo-)inverse: x scaled by 1e+-8 within 2e-13, y scaled within 5e-15, x shifted by 1e8
+  and 1e12 exact (x centred first, Choice 12; R is 0.096 off at 1e12). A constant x uses the direct surface (the fitted
+  value the mean). loess's statistics through L = H G (the Hermite weights on the vertices' operators) in O(n^2 m): n =
+  1500 in 0.5 s (9.6 s before); smooth.spline's leverages from the inverse once: n = 5000 in 1 s (9 s before).

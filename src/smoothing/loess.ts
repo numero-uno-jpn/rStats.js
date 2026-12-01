@@ -114,7 +114,7 @@ export interface LoessResult {
   warnings: string[];
 }
 
-interface LoessState { model: Model; y: number[]; robust: number[]; vertices?: { v: number[]; ops: LocalOps[] }; family: string }
+interface LoessState { model: Model; y: number[]; robust: number[]; vertices?: { v: number[]; ops: LocalOps[] }; family: string; centre: number[] }
 const STATE = new WeakMap<LoessResult, LoessState>();
 
 /** The 10%-trimmed standard deviation: ceil(0.1 n) values removed at each end */
@@ -143,9 +143,12 @@ function design(xr: readonly number[], x0: readonly number[], degree: number, dr
 }
 
 /** Solves the symmetric system A b = r by eigen-free Gaussian elimination with a pseudoinverse fallback (small k) */
-function pseudoSolve(A: number[][], tol = 1e-10): number[][] {
-  // the inverse (or pseudoinverse) of a small symmetric positive semi-definite matrix by Jacobi rotations
-  const k = A.length;
+function pseudoSolve(A0: number[][], tol = 1e-10): number[][] {
+  // the inverse (or pseudoinverse) of a small symmetric positive semi-definite matrix by Jacobi rotations, after
+  // scaling it to a unit diagonal (the columns of a local polynomial differ in scale by powers of the radius)
+  const k = A0.length;
+  const dsc = A0.map((r, i) => (r[i]! > 0 ? 1 / Math.sqrt(r[i]!) : 1));
+  const A = A0.map((r, i) => r.map((v, j) => v * dsc[i]! * dsc[j]!));
   const a = A.map((r) => r.slice());
   const V: number[][] = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : 0)));
   for (let sweep = 0; sweep < 100; sweep++) {
@@ -182,7 +185,7 @@ function pseudoSolve(A: number[][], tol = 1e-10): number[][] {
   return Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => {
     let s = 0;
     for (let l = 0; l < k; l++) s += V[i]![l]! * inv[l]! * V[j]![l]!;
-    return s;
+    return s * dsc[i]! * dsc[j]!;
   }));
 }
 
@@ -261,6 +264,19 @@ function kdVertices(xsorted: readonly number[], fc: number): number[] {
 function hermite(x: number, a: number, b: number): [number, number, number, number] {
   const h = b - a, t = (x - a) / h;
   return [2 * t ** 3 - 3 * t ** 2 + 1, (t ** 3 - 2 * t ** 2 + t) * h, -2 * t ** 3 + 3 * t ** 2, (t ** 3 - t ** 2) * h];
+}
+
+/** The Hermite weights of x on the values and slopes of the vertices (value 0, slope 0, value 1, slope 1, ...) */
+function hermiteWeights(v: readonly number[], x: number, nv: number): number[] {
+  let c = 0;
+  while (c < v.length - 2 && x > v[c + 1]!) c++;
+  const [h0, h1, h2, h3] = hermite(x, v[c]!, v[c + 1]!);
+  const out = new Array<number>(2 * nv).fill(0);
+  out[2 * c] = h0;
+  out[2 * c + 1] = h1;
+  out[2 * c + 2] = h2;
+  out[2 * c + 3] = h3;
+  return out;
 }
 
 /** The operator row of the interpolated surface at x */
@@ -342,6 +358,9 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     }
   }
   if (!(span > 0)) throw new RangeError("span is too small");
+  // x centred (each predictor less its mean: the local fits do not change, rounding at large offsets does; Choice 12)
+  const centre = X[0]!.map((_, j) => X.reduce((a, r) => a + r[j]!, 0) / n);
+  X = X.map((r) => r.map((v, j) => v - centre[j]!));
   const normalize = options.normalize ?? true;
   const scale = X[0]!.map((_, j) => (normalize && p > 1 ? trimmedSd(X.map((r) => r[j]!)) || 1 : 1));
   const w = options.weights === undefined ? new Array<number>(n).fill(1) : Array.from(options.weights);
@@ -350,14 +369,15 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     x: X, xs: X.map((r) => r.map((v, j) => v / scale[j]!)), scale, distVars, w, span, degree,
     dropSquare: new Set(options.dropSquare ?? []), n, p,
   };
-  const surface = (options.surface ?? "interpolate") === "interpolate" && p === 1 ? "interpolate" : "direct";
+  const xRange = p === 1 ? Math.max(...X.map((r) => r[0]!)) - Math.min(...X.map((r) => r[0]!)) : 0;
+  const surface = (options.surface ?? "interpolate") === "interpolate" && p === 1 && xRange > 0 ? "interpolate" : "direct";
   const family = options.family ?? "gaussian";
   if (family !== "gaussian" && family !== "symmetric") throw new RangeError("'family' must be \"gaussian\" or \"symmetric\"");
   const iterations = family === "symmetric" ? (options.iterations ?? 4) : 1;
   if (!(iterations >= 1)) throw new RangeError("'iterations' must be at least 1");
   const cell = options.cell ?? 0.2;
   // the operator of the fitted values for given robustness weights
-  const operator = (robust: readonly number[]): { L: number[][]; vertices?: { v: number[]; ops: LocalOps[] } } => {
+  const operator = (robust: readonly number[]): { L: number[][]; vertices?: { v: number[]; ops: LocalOps[] }; H?: number[][]; G?: number[][] } => {
     const extra = w.map((v, i) => v * robust[i]!);
     if (surface === "direct") return { L: X.map((xi) => localFit(model, xi, extra).value) };
     const xsorted = X.map((r) => r[0]!).sort((a, b) => a - b);
@@ -368,7 +388,11 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
       return degree === 0 ? { value: o.value, slope: new Array<number>(n).fill(0) } : o;
     });
     const vertices = { v, ops };
-    return { L: X.map((xi) => interpRow(vertices, xi[0]!)), vertices };
+    // L = H G: H the Hermite weights of the points on the vertices' values and slopes, G their operator rows
+    const G = ops.flatMap((o) => [o.value, o.slope]);
+    const H = X.map((xi) => hermiteWeights(v, xi[0]!, ops.length));
+    const L = H.map((h) => G[0]!.map((_, i) => h.reduce((a, hv, r) => (hv === 0 ? a : a + hv * G[r]![i]!), 0)));
+    return { L, vertices, H, G };
   };
   let robust = new Array<number>(n).fill(1);
   const first = operator(robust);
@@ -391,15 +415,32 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   let traceHat = 0, oneDelta = 0, twoDelta = 0;
   if (stats !== "none") {
     const L = first.L;
-    const A = L.map((row, i) => row.map((v, j) => (i === j ? 1 : 0) - v));
     for (let i = 0; i < n; i++) traceHat += L[i]![i]!;
-    for (const row of A) for (const v of row) oneDelta += v * v;
-    // M = A'A, two.delta = sum of M^2
+    // M = (I - L)'(I - L) = I - L - L' + L'L; one.delta = tr(M), two.delta = the sum of M's squared elements. L'L in
+    // O(n^2 m) through L = H G (m = twice the vertices) for the interpolated surface, O(n^3) for the direct one
+    let LtL: number[][];
+    if (first.H !== undefined && first.G !== undefined) {
+      const { H, G } = first;
+      const m = G.length;
+      const W = Array.from({ length: m }, (_, a) => Array.from({ length: m }, (_, b) => H.reduce((s2, h) => s2 + h[a]! * h[b]!, 0)));
+      const WG = W.map((row) => G[0]!.map((_, j) => row.reduce((s2, wv, r) => s2 + wv * G[r]![j]!, 0)));
+      LtL = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => {
+        let s2 = 0;
+        for (let a = 0; a < m; a++) s2 += G[a]![i]! * WG[a]![j]!;
+        return s2;
+      }));
+    } else {
+      LtL = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => {
+        let s2 = 0;
+        for (let k = 0; k < n; k++) s2 += L[k]![i]! * L[k]![j]!;
+        return s2;
+      }));
+    }
     for (let i = 0; i < n; i++) {
-      for (let j = i; j < n; j++) {
-        let mij = 0;
-        for (let k = 0; k < n; k++) mij += A[k]![i]! * A[k]![j]!;
-        twoDelta += (i === j ? 1 : 2) * mij * mij;
+      for (let j = 0; j < n; j++) {
+        const mij = (i === j ? 1 : 0) - L[i]![j]! - L[j]![i]! + LtL[i]![j]!;
+        if (i === j) oneDelta += mij;
+        twoDelta += mij * mij;
       }
     }
   }
@@ -420,7 +461,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const out: LoessResult = {
     fitted, residuals, enp: stats === "none" ? -n : oneDelta + 2 * traceHat - n, s, oneDelta, twoDelta, traceHat, span, degree, surface, n, warnings,
   };
-  STATE.set(out, { model, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), family });
+  STATE.set(out, { model, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), family, centre });
   return reported("loess", out);
 }
 
@@ -452,8 +493,8 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   checkOptions(options, PREDICT_LOESS_KEYS, "predictLoess"); // generated: option-keys.mjs
   const st = STATE.get(fit);
   if (st === undefined) throw new RangeError("predictLoess: not a loess fit");
-  const { model, y, robust, vertices } = st;
-  const pts = (newdata as readonly unknown[]).map((r) => (typeof r === "number" ? [r] : Array.from(r as readonly number[])));
+  const { model, y, robust, vertices, centre } = st;
+  const pts = (newdata as readonly unknown[]).map((r) => (typeof r === "number" ? [r] : Array.from(r as readonly number[])).map((v, j) => v - centre[j]!));
   const lo = Math.min(...model.x.map((r) => r[0]!)), hi = Math.max(...model.x.map((r) => r[0]!));
   const extra = model.w.map((v, i) => v * robust[i]!);
   const rows = pts.map((pt) => {

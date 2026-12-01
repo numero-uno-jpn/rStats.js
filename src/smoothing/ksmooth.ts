@@ -59,6 +59,7 @@ export function ksmooth(x: readonly number[], y: readonly number[], options: Ksm
     pts = Array.from(options.xPoints).filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
   } else {
     const xs = pairs.map((p) => p[0]);
+    if (xs.length === 0 && options.rangeX === undefined) throw new RangeError("ksmooth: no data: give 'rangeX' or 'xPoints'");
     const [lo, hi] = options.rangeX ?? [Math.min(...xs), Math.max(...xs)];
     // R returns NA everywhere for a decreasing range (its algorithm assumes increasing points): an error here
     if (hi < lo) throw new RangeError("'rangeX' must be increasing");

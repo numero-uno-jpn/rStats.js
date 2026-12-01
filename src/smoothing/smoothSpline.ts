@@ -295,9 +295,15 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
     if (L === null) throw new RangeError("smoothing parameter value too extreme");
     const coef = cholSolve(L, XtWz);
     const f = B.map((row) => row.reduce((s, v, i) => s + v * coef[i]!, 0));
+    // the leverages from the inverse once (each basis row has at most four non-zero values)
+    const Ainv = Array.from({ length: nk }, (_, j) => cholSolve(L, Array.from({ length: nk }, (_, i) => (i === j ? 1 : 0))));
     const lev = B.map((row, k) => {
-      const z = cholSolve(L, row);
-      return wk[k]! * row.reduce((s, v, i) => s + v * z[i]!, 0);
+      let q = 0;
+      for (let a = 0; a < nk; a++) {
+        if (row[a] === 0) continue;
+        for (let b = 0; b < nk; b++) if (row[b] !== 0) q += row[a]! * row[b]! * Ainv[a]![b]!;
+      }
+      return wk[k]! * q;
     });
     const df = lev.reduce((a, b) => a + b, 0);
     let rss = 0;
