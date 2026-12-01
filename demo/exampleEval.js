@@ -46,3 +46,86 @@ export function makeRunner(lib) {
     }
   };
 }
+
+// ---------- the [Run] button of the code blocks (demo/runModal.js) ----------
+
+/** The `const { a, b } = await import("url");` lines of the demo's code: the names are already in scope here */
+const IMPORT_LINE = /^[ \t]*(?:const|let|var)\s*\{[^}]*\}\s*=\s*await\s+import\(\s*(["'`])[^"'`]*\1\s*\)\s*;?[ \t]*$/gm;
+const installed = new Set();
+
+/** A value that survives postMessage: functions, errors and cycles become { __rs } markers, the rest is copied */
+export function sanitize(v, seen = new Set(), depth = 0) {
+  if (typeof v === "function") return { __rs: "function", name: v.name || "" };
+  if (v === null || typeof v !== "object") return v;
+  if (ArrayBuffer.isView(v) || v instanceof ArrayBuffer || v instanceof Date) return v;
+  if (seen.has(v)) return { __rs: "circular" };
+  if (depth > 40) return { __rs: "deep" };
+  seen.add(v);
+  let out;
+  if (v instanceof Error) out = { __rs: "error", name: v.name, message: v.message };
+  else if (Array.isArray(v)) out = v.map((x) => sanitize(x, seen, depth + 1));
+  else if (v instanceof Map) out = new Map([...v].map(([k, x]) => [sanitize(k, seen, depth + 1), sanitize(x, seen, depth + 1)]));
+  else if (v instanceof Set) out = new Set([...v].map((x) => sanitize(x, seen, depth + 1)));
+  else {
+    out = {};
+    for (const k of Object.keys(v)) {
+      let x;
+      try {
+        x = v[k];
+      } catch (e) {
+        x = { __rs: "error", name: e?.name ?? "Error", message: String(e?.message ?? e) };
+      }
+      out[k] = sanitize(x, seen, depth + 1);
+    }
+  }
+  seen.delete(v);
+  return out;
+}
+
+/**
+ * Runs code as it would run pasted into a console that has the library's functions in scope: statements, then the value
+ * of the last expression is the result (a global eval, whose completion value that is). The import lines of the demo's
+ * code are dropped (the names are in scope already). Returns { ok: true, value, logs, ms } or { ok: false, name,
+ * message, logs, ms }; the value can be posted (sanitize).
+ */
+export function runCode(lib, code) {
+  for (const n of Object.keys(lib)) {
+    if (installed.has(n) || !(n in globalThis)) {
+      globalThis[n] = lib[n];
+      installed.add(n);
+    }
+  }
+  const logs = [];
+  const saved = {};
+  for (const m of ["log", "info", "warn", "error", "debug"]) {
+    saved[m] = console[m];
+    console[m] = (...a) => {
+      if (logs.length < 200) logs.push({ level: m, text: a.map((x) => (typeof x === "string" ? x : safeString(x))).join(" ") });
+    };
+  }
+  const t0 = performance.now();
+  try {
+    const src = code.replace(IMPORT_LINE, "");
+    const trimmed = src.trim();
+    let value;
+    try {
+      value = (0, eval)(trimmed.startsWith("{") && trimmed.endsWith("}") ? `(${trimmed})` : src);
+    } catch (e) {
+      if (!(e instanceof SyntaxError) || !trimmed.startsWith("{")) throw e;
+      value = (0, eval)(src);
+    }
+    return { ok: true, value: sanitize(value), logs, ms: performance.now() - t0 };
+  } catch (e) {
+    return { ok: false, name: e?.name ?? "Error", message: String(e?.message ?? e), logs, ms: performance.now() - t0 };
+  } finally {
+    for (const [m, f] of Object.entries(saved)) console[m] = f;
+  }
+}
+
+function safeString(x) {
+  try {
+    return typeof x === "object" && x !== null ? JSON.stringify(sanitize(x)) : String(x);
+  } catch {
+    return String(x);
+  }
+}

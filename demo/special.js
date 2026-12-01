@@ -49,7 +49,8 @@ export function createSpecialTab(ctx) {
   const xLabel = h("label", { for: "special-x-input" });
   xInput.id = "special-x-input";
   const bLabel = h("span", { class: "mono" });
-  const bField = h("div", { class: "field" }, h("label", {}, bLabel), bInput);
+  bInput.id = "special-b-input";
+  const bField = h("div", { class: "field" }, h("label", { for: "special-b-input" }, bLabel), bInput);
   let spec = funcs[0];
 
   function changeFn() {

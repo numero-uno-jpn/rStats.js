@@ -387,17 +387,171 @@ async function testCodeBlocks(page, { libs = true } = {}) {
   }
 }
 
+/** The [Run] button of the JavaScript code blocks: the modal, the result views, errors, Stop, Esc, focus */
+async function testRunModal(page) {
+  const modal = tid("run-modal");
+  const done = () =>
+    page.waitForFunction(() => document.querySelector('[data-testid="run-modal"]')?.dataset.state === "idle" && document.querySelector('[data-testid="run-out"]').children.length > 0, null, { timeout: 30000 });
+  const runCode = async (code) => {
+    await page.fill(tid("run-code"), code);
+    await page.evaluate(() => (document.querySelector('[data-testid="run-out"]').textContent = ""));
+    await page.click(tid("run-again"));
+    await done();
+  };
+  await page.click(tid("tab-distributions"));
+  // R blocks have no [Run]; JavaScript blocks do; the plots' own code (it needs the DOM) does not
+  check("run: no button on the R code", (await page.$$(`${tid("dist-code-r")} .run-btn`)).length === 0);
+  check("run: button on the JS code of a form", (await page.$$(tid("dist-code-js-run"))).length === 1);
+  const cards = await page.$$eval('[data-testid="example-card"]', (els) =>
+    els.map((e) => [e.querySelectorAll("code.lang-js").length, e.querySelectorAll(".run-btn").length, e.querySelectorAll(".code-block:has(code.lang-r) .run-btn").length]),
+  );
+  check("run: every example card has a [Run] on its JS code, none on R", cards.length > 100 && cards.every(([j, r, onR]) => j === 1 && r === 1 && onR === 0), JSON.stringify(cards.find(([j, r, onR]) => !(j === 1 && r === 1 && onR === 0))));
+
+  await page.click(tid("dist-code-js-run"));
+  await page.waitForSelector(`${modal}[open]`);
+  await done();
+  check("run: the form's code is shown in an editable area", (await page.inputValue(tid("run-code"))).length > 10);
+  check("run: focus is inside the dialog", await page.evaluate(() => document.querySelector('[data-testid="run-modal"]').contains(document.activeElement)));
+  const first = (await page.textContent(tid("run-out"))).trim();
+  check("run: the form's code gives a result", (await page.$$(tid("run-error"))).length === 0 && (await page.$$(tid("run-summary"))).length === 1, first);
+
+  // an htest: R-like print, warnings, the JSON tab
+  await runCode("const x = [1, 2, 3, 4, 5];\nconst y = [2, 4, 5, 4, 6.5];\ntTest(x, y);");
+  const ht = await page.textContent(tid("run-htest"));
+  check("run: htest printed like R", ht.includes("Welch Two Sample t-test") && /t = -?[\d.]+, df = [\d.]+, p-value = [\d.]+/.test(ht) && ht.includes("percent confidence interval") && ht.includes("mean of x"), ht);
+  await page.click(tid("run-tab-json"));
+  check("run: JSON tab shows the raw fields", (await page.textContent(tid("run-json"))).includes("pValue"));
+  await runCode("chisqTest([[1, 2], [3, 4]]);");
+  check("run: warnings shown prominently", (await page.$$(tid("run-warnings"))).length === 1 && (await page.textContent(tid("run-warnings"))).length > 12);
+
+  // a model: the coefficient table
+  await runCode('lm("y ~ x", { x: [1, 2, 3, 4, 5, 6], y: [2.1, 3.9, 6.2, 7.8, 10.1, 12.2] });');
+  const coef = await page.$$eval(`${tid("run-coef")} tbody tr`, (rows) => rows.map((r) => r.textContent));
+  check("run: lm gives a coefficient table", coef.length === 2 && coef[0].includes("(Intercept)"), coef.join(" | "));
+
+  // numbers and matrices as tables, special values and typed arrays in the JSON tree
+  await runCode("[[1, 2, 3], [4, 5, 6]];");
+  check("run: a matrix as a table", (await page.$$(`${tid("run-summary")} table.matrix tbody tr`)).length === 2);
+  await runCode("new Float64Array([1, NaN, Infinity, -0]);");
+  const vec = await page.textContent(tid("run-summary"));
+  check("run: a typed array as a vector", vec.includes("Float64Array") && vec.includes("NaN"), vec);
+  await page.click(tid("run-tab-json"));
+  const js = await page.textContent(tid("run-json"));
+  check("run: JSON tree handles NaN, Infinity and typed arrays", js.includes("NaN") && js.includes("Infinity") && js.includes("Float64Array(4)"), js);
+  await runCode("new Map([['a', [1, 2]], ['b', { c: 3 }]]);");
+  check("run: a Map", (await page.textContent(tid("run-summary"))).includes("a"));
+  await runCode("Array.from({ length: 5000 }, (_, i) => i);");
+  check("run: a long array is truncated", (await page.$$(tid("run-truncated"))).length === 1);
+  await page.click(tid("run-tab-json"));
+  check("run: the JSON tree of a long array is truncated", (await page.$$(`${tid("run-json")} .json-more`)).length >= 1 && (await page.$$(`${tid("run-json")} .json-row`)).length <= 120);
+  await runCode("console.log('hello', 1); 42;");
+  check("run: console output kept", (await page.$$(tid("run-tab-console"))).length === 1);
+  await runCode("const a = 1;");
+  check("run: no value says so", (await page.$$(tid("run-summary"))).length === 1 && (await page.textContent(tid("run-summary"))).length > 10);
+
+  // errors with their class and message
+  for (const [code, name] of [["pnorm(", "SyntaxError"], ["null.x;", "TypeError"], ["new Array(-1);", "RangeError"], ["throw new Error('boom');", "Error"], ["nonexistentFunction(1);", "ReferenceError"]]) {
+    await runCode(code);
+    const got = await page.textContent(tid("run-error-name"));
+    check(`run: ${name} shown with its class`, got === name, `${got}`);
+    check(`run: ${name} has a message`, (await page.textContent(tid("run-error-message"))).length > 3);
+  }
+
+  // Stop: a loop that never ends; a fresh worker runs the next code
+  await page.fill(tid("run-code"), "let s = 0; for (;;) s++;");
+  await page.evaluate(() => (document.querySelector('[data-testid="run-out"]').textContent = ""));
+  await page.click(tid("run-again"));
+  await page.waitForFunction(() => document.querySelector('[data-testid="run-modal"]').dataset.state === "running");
+  check("run: Stop is enabled while running", (await page.isEnabled(tid("run-stop"))) && !(await page.isEnabled(tid("run-again"))));
+  await page.waitForTimeout(500);
+  await page.click(tid("run-stop"));
+  await page.waitForFunction(() => document.querySelector('[data-testid="run-modal"]').dataset.state === "idle");
+  check("run: stopped", (await page.textContent(tid("run-status"))).length > 3 && (await page.$$(tid("run-error"))).length === 0);
+  await runCode("1 + 1;");
+  check("run: after Stop a fresh worker runs", (await page.textContent(tid("run-scalar"))).trim() === "2");
+
+  // Esc closes, focus returns to the button
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
+  check("run: Esc closes and focus returns to the button", (await page.evaluate(() => document.activeElement?.dataset.testid)) === "dist-code-js-run");
+
+  // an example card: its code runs too; 360 px; Japanese text
+  await page.click(tid("tab-tests"));
+  await page.locator('[data-testid="panel-tests"] [data-testid="example-card"] .run-btn').first().click();
+  await done();
+  check("run: an example card's code runs", (await page.$$(tid("run-error"))).length === 0 && (await page.$$(tid("run-summary"))).length === 1);
+  await page.setViewportSize({ width: 360, height: 700 });
+  await page.waitForTimeout(100);
+  const fits = await page.evaluate(() => {
+    const d = document.querySelector('[data-testid="run-modal"]');
+    const r = d.getBoundingClientRect();
+    return { w: Math.round(r.width), sx: d.scrollWidth - d.clientWidth, doc: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  check("run: usable at 360 px (no sideways scroll)", fits.w <= 360 && fits.sx <= 0 && fits.doc <= 0, JSON.stringify(fits));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.keyboard.press("Escape");
+  await page.click(tid("lang-toggle"));
+  await page.locator('[data-testid="panel-tests"] [data-testid="example-card"] .run-btn').first().click();
+  await done();
+  check("run: Japanese text", (await page.textContent(tid("run-again"))) === "もう一度実行" && (await page.textContent(tid("run-stop"))) === "中止");
+  await page.keyboard.press("Escape");
+  await page.click(tid("lang-toggle"));
+  await noErrors(page, "run");
+}
+
+/** The forms of the area tabs: every function of every form runs on its default inputs and shows a result and its code */
+async function testAreaForms(page) {
+  const areas = { survival: ["survfit", "coxph", "survdiff"], meta: ["metagen", "rma"], multivariate: ["kmeans", "hclust", "princomp"], timeseries: ["arima", "acf"], smoothing: ["loess", "smoothSpline"], models: ["emmeans", "lmer", "polr", "multinom"] };
+  for (const [area, fns] of Object.entries(areas)) {
+    await page.click(tid(`tab-${area}`));
+    await settle(page);
+    const key = `forms-${area}`;
+    const listed = await page.$$eval(`${tid(`${key}-fn`)} option`, (os) => os.map((o) => o.value));
+    check(`${area} form: functions ${fns.join(", ")}`, fns.every((f) => listed.includes(f)), listed.join());
+    for (const fn of fns) {
+      await page.selectOption(tid(`${key}-fn`), fn);
+      await settle(page);
+      await noErrors(page, `${area} form ${fn}`, tid(`panel-${area}`));
+      const view = await page.textContent(tid(`${key}-view`));
+      const jsCode = await page.textContent(`${tid(`${key}-code-js`)} code`);
+      const rCode = await page.textContent(`${tid(`${key}-code-r`)} code`);
+      check(`${area} form ${fn}: a result is shown`, view.trim().length > 20 && !view.includes("NaN NaN"), view.slice(0, 80));
+      check(`${area} form ${fn}: JS and R code shown`, jsCode.includes(fn) && rCode.length > 10, jsCode.slice(0, 60));
+      check(`${area} form ${fn}: its description`, (await page.textContent(tid(`${key}-desc`))).length > 20);
+    }
+    // the code of the last function runs in the [Run] modal to the same kind of result
+    await page.click(tid(`${key}-code-js-run`));
+    await page.waitForFunction(() => document.querySelector('[data-testid="run-modal"]')?.dataset.state === "idle" && document.querySelector('[data-testid="run-out"]').children.length > 0, null, { timeout: 30000 });
+    check(`${area} form: its JS code runs in the modal`, (await page.$$(tid("run-error"))).length === 0, await page.textContent(tid("run-out")));
+    await page.keyboard.press("Escape");
+  }
+  // an input error is shown as an error, not thrown
+  await page.click(tid("tab-survival"));
+  await page.selectOption(tid("forms-survival-fn"), "survfit");
+  await page.fill(tid("forms-survival-time"), "1, 2, x");
+  await page.waitForSelector(`${tid("forms-survival-error")}:not([hidden])`, { timeout: 5000 }).catch(() => {});
+  check("form: a bad number shows an error", (await shownErrors(page, tid("panel-survival"))).length === 1);
+  await page.fill(tid("forms-survival-time"), "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12");
+  await page.waitForSelector(`${tid("forms-survival-error")}[hidden]`, { state: "attached", timeout: 5000 }).catch(() => {});
+  check("form: and clears it", (await shownErrors(page, tid("panel-survival"))).length === 0);
+  // smoothing tab: example cards of the smoothing functions
+  await page.click(tid("tab-smoothing"));
+  const cards = await page.$$(`${tid("panel-smoothing")} [data-testid="example-card"]`);
+  check("smoothing: the examples that call its functions", cards.length >= 4, String(cards.length));
+}
+
 /** The area tabs: their intro, their example cards, and on Models the aov / TukeyHSD / lm section */
 async function testAreas(page) {
   const all = JSON.parse(readFileSync(examplesPath, "utf8")).examples;
-  for (const area of ["models", "survival", "meta", "multivariate", "timeseries", "causal"]) {
+  for (const area of ["models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal"]) {
     await page.click(tid(`tab-${area}`));
     await settle(page);
     await noErrors(page, area, tid(`panel-${area}`));
     check(`${area}: intro`, (await page.$$(tid(`area-${area}`))).length === 1);
     const cards = await page.$$(`${tid(`panel-${area}`)} [data-testid="example-card"]`);
     const expected = all.filter((e) => e.tab === area).length;
-    check(`${area}: ${expected} example cards`, cards.length === expected && expected > 0, String(cards.length));
+    // smoothing has no examples of its own tab yet: it shows those that call its functions
+    check(`${area}: ${expected} example cards`, area === "smoothing" ? cards.length > 0 : cards.length === expected && expected > 0, String(cards.length));
   }
   await page.click(tid("tab-models"));
   await settle(page);
@@ -432,7 +586,10 @@ async function plotsDrawn(page, title) {
     },
     title,
     { timeout: 30000 },
-  );
+  ).catch(async (e) => {
+    const info = await page.evaluate(() => ({ state: document.querySelector('[data-testid="plots-figure"]')?.dataset.state, status: document.querySelector('[data-testid="plots-lib-status"]')?.textContent, hidden: document.querySelector('[data-testid="panel-plots"]')?.hidden, h: document.querySelector('[data-testid="plots-figure"]')?.getBoundingClientRect().height, err: [...document.querySelectorAll('[data-testid="panel-plots"] .error-box')].map((x) => x.textContent) }));
+    throw new Error(`plotsDrawn: ${JSON.stringify(info)}`);
+  });
 }
 
 async function testPlots(page) {
@@ -440,7 +597,7 @@ async function testPlots(page) {
   await plotsDrawn(page);
   await noErrors(page, "plots", tid("panel-plots"));
   const ids = await page.$$eval('[data-testid^="plots-fig-"]', (bs) => bs.map((b) => b.dataset.id));
-  check("plots: 16 figures listed", ids.length === 16, ids.join());
+  check("plots: 27 figures listed", ids.length === 27, ids.join());
   for (const library of ["observable", "plotly"]) {
     await page.click(tid(`plots-lib-${library}`));
     for (const id of ids) {
@@ -463,6 +620,17 @@ async function testPlots(page) {
     }
   }
   await noErrors(page, "plots after every figure", tid("panel-plots"));
+  // the example CSV of the figures of 1.23.0 to 1.28.0 (no R values of their own: the checks are against the library)
+  for (const id of ["survtable", "coxforest", "labbe", "baujat", "emmip", "emmplot", "ordinalprob", "blandaltman", "qccchart", "cusumchart", "ewmachart"]) {
+    await page.click(tid(`plots-fig-${id}`));
+    await page.selectOption(tid("plots-dataset"), "csv");
+    await plotsDrawn(page);
+    check(`plots ${id}: own CSV drawn`, (await page.getAttribute(tid("plots-figure"), "data-state")) === "drawn" && (await page.$$(`${tid("plots-figure")} svg`)).length > 0);
+    await noErrors(page, `plots ${id} csv`, tid("panel-plots"));
+  }
+  // labels: every form control of the tab has a name
+  const unnamed = await page.$$eval(`${tid("panel-plots")} input, ${tid("panel-plots")} select, ${tid("panel-plots")} textarea`, (els) => els.filter((e) => !e.labels?.length && !e.getAttribute("aria-label")).map((e) => e.dataset.testid));
+  check("plots: every control has a label", unnamed.length === 0, unnamed.join());
   // the user's CSV, the rows of a layer, the downloads and the code
   await page.click(tid("plots-lib-observable"));
   await page.click(tid("plots-fig-km"));
@@ -611,7 +779,8 @@ async function testCompare(page) {
   check("compare: filter by tab", lin.length > 0 && lin.length < exampleCount);
   await page.selectOption(tid("compare-filter"), "all");
   // example cards on the other tabs
-  const cards = await page.$$eval('[data-testid="example-card"]', (cs) => cs.length);
+  // (the smoothing tab repeats the cards of the examples that call its functions)
+  const cards = await page.$$eval('[data-testid="example-card"]', (cs) => new Set(cs.map((c) => c.dataset.id)).size);
   check("example cards on the other tabs", cards === exampleCount, String(cards));
 }
 
@@ -632,7 +801,7 @@ async function testLanguage(page) {
 async function testNoHorizontalScroll(browser) {
   const { context, page, errors } = await openDemo(browser, { contextOptions: { viewport: { width: 360, height: 780 } } });
   await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
-  for (const tab of ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "causal", "linalg", "numerics", "plots", "compare"]) {
+  for (const tab of ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
     await page.click(tid(`tab-${tab}`));
     await settle(page);
     const w = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -652,7 +821,7 @@ async function screenshots(browser) {
   for (const { name, contextOptions } of configs) {
     const { context, page } = await openDemo(browser, { contextOptions });
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
-    for (const tab of ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "causal", "linalg", "numerics", "plots", "compare"]) {
+    for (const tab of ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
       await page.click(tid(`tab-${tab}`));
       await settle(page);
       await page.screenshot({ path: join(shotsDir, `${name}-${tab}.png`), fullPage: true });
@@ -691,18 +860,21 @@ try {
     check(`status mentions ${exportCount} functions`, (await page.textContent(tid("status"))).includes(String(exportCount)));
     for (const [name, fn] of [
       ["code blocks", testCodeBlocks],
+      ["run modal", testRunModal],
       ["distributions", testDistributions],
       ["special functions", testSpecial],
       ["random numbers", testRandom],
       ["descriptive statistics", testDescriptive],
       ["hypothesis tests", testTests],
       ["area tabs", testAreas],
+      ["area forms", testAreaForms],
       ["linear algebra", testLinalg],
       ["numerical methods", testNumerics],
       ["plots", testPlots],
       ["compare with R", testCompare],
       ["language", testLanguage],
     ]) {
+      if (process.env.DEMO_ONLY && !process.env.DEMO_ONLY.split(",").includes(name)) continue;
       const before = failures;
       const t0 = Date.now();
       await fn(page);

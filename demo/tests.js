@@ -1,4 +1,4 @@
-// Hypothesis tests tab: tTest, chisqTest, fisherTest, wilcoxTest, cor/corTest, pAdjust. Results are printed like
+// Hypothesis tests tab: tTest, chisqTest, fisherTest, wilcoxTest, cor/corTest, pAdjust, and one section per kind of the other tests (counts, spread, k samples, blocks, pairwise). Results are printed like
 // R's print(htest) and shown as raw JSON.
 
 import { t } from "./i18n.js";

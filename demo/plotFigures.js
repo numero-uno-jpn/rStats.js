@@ -45,6 +45,16 @@ function bandTraces(xs, lo, hi, color, name, shape) {
 
 const groupsOf = (rows, key = "group") => [...new Set(rows.map((r) => r[key]))];
 
+// ---- the control charts: qcc (xbar), cusum and ewma on subgroups, one row per subgroup ----
+
+const SUBGROUPS = [[72, 84, 79], [56, 87, 33], [55, 73, 22], [44, 80, 54], [97, 26, 48], [83, 89, 91], [12, 31, 45]];
+const subgroupsFromCsv = (rows) => {
+  const cols = Object.keys(rows[0] ?? {}).filter((k) => k !== "label");
+  return { rows: rows.map((r) => cols.map((c) => num(r[c]))) };
+};
+const SUBGROUP_CSV = { columns: ["one column per measurement of a subgroup, one row per subgroup"], example: "m1,m2,m3\n72,84,79\n56,87,33\n55,73,22\n44,80,54\n97,26,48\n83,89,91\n12,31,45" };
+const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+
 export const FIGURES = [
   // ------------------------------------------------------------------ survival and ROC
   {
@@ -656,7 +666,361 @@ export const FIGURES = [
       { label: "|loadings| of PC1 and PC2", js: pd.meta.rotation.flatMap((row) => [Math.abs(row[0]), Math.abs(row[1])]), r: r.absRotation.flat() },
     ],
   },
+  // ------------------------------------------------------------------ the figures of 1.23.0 to 1.28.0 (inline data; the checks are against the library's own functions, see selfChecks)
+  {
+    id: "survtable", section: "survival", fns: ["survfit", "survTableData"],
+    title: { en: "Risk table under a survival curve", ja: "生存曲線の下のリスク表" },
+    datasets: { toy: "a small sample (two groups)" },
+    inline: { toy: { time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11, 15, 14, 13, 16], status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1], group: ["A", "A", "A", "A", "A", "A", "A", "A", "B", "B", "B", "B", "B", "B", "B", "B"], times: [0, 4, 8, 12, 16] } },
+    csv: { columns: ["time", "status", "group"], example: "time,status,group\n5,1,A\n8,0,A\n12,1,B\n15,1,B\n20,0,B\n3,1,A\n9,1,B" },
+    fromCsv: (rows) => ({ time: rows.map((r) => num(r.time)), status: rows.map((r) => num(r.status)), group: rows.map((r) => String(r.group ?? "all")), times: null }),
+    compute: (L, d) => L.survTableData(L.survfit(d.time, d.status, { group: d.group }), d.times ? { times: d.times } : {}),
+    observable: (Plot, pd) => Plot.plot({
+      x: { label: pd.meta.xLabel }, y: { label: null, domain: pd.meta.groups }, marginLeft: 80, height: 40 + 40 * pd.meta.groups.length,
+      marks: [Plot.text(pd.layers.rows, { x: "x", y: "group", text: "nRisk", fontSize: 13 }), Plot.ruleX(pd.layers.rows, { x: "x", strokeOpacity: 0.1 })],
+    }),
+    plotly: (pd) => ({
+      data: pd.meta.groups.map((g) => {
+        const s = pd.layers.rows.filter((r) => r.group === g);
+        return { x: s.map((r) => r.x), y: s.map(() => g), mode: "text", text: s.map((r) => String(r.nRisk)), textfont: { size: 14 }, name: g, showlegend: false };
+      }),
+      layout: layout({ height: 120 + 40 * pd.meta.groups.length, xaxis: { title: pd.meta.xLabel }, yaxis: { type: "category" }, margin: { l: 90, r: 20, t: 20, b: 50 } }),
+    }),
+    table: (pd) => ({ title: "Events and censorings by time", rows: pd.layers.rows.map((r) => ({ group: r.group, time: r.x, nRisk: r.nRisk, nEvent: r.nEvent, nCensor: r.nCensor, cumEvent: r.cumEvent, surv: r.surv })) }),
+    code: (d) => ({
+      setup: `const tab = survTableData(survfit(${arr(d.time)}, ${arr(d.status)}, { group: ${arr(d.group)} })${d.times ? `, { times: ${js(d.times)} }` : ""});`,
+      observable: `Plot.plot({ y: { domain: tab.meta.groups }, marks: [\n  Plot.text(tab.layers.rows, { x: "x", y: "group", text: "nRisk" }),\n] })`,
+      plotly: `Plotly.newPlot("tab", tab.meta.groups.map((g) => {\n  const c = fromRows(tab.layers.rows.filter((r) => r.group === g));\n  return { x: c.x, y: c.x.map(() => g), mode: "text", text: c.nRisk.map(String) };\n}));`,
+    }),
+    selfChecks: (L, pd, d) => {
+      const rows = pd.layers.rows;
+      const names = pd.meta.groups;
+      const first = names.map((g) => rows.find((r) => r.group === g).nRisk);
+      const sizes = names.map((g) => d.group.filter((x) => `group=${x}` === g || x === g).length);
+      const events = names.map((g) => Math.max(...rows.filter((r) => r.group === g).map((r) => r.cumEvent)));
+      const total = names.map((g) => d.status.filter((s, i) => (`group=${d.group[i]}` === g || d.group[i] === g) && s === 1 && d.time[i] <= Math.max(...rows.map((r) => r.x))).length);
+      return [
+        { label: "number at risk at the first time = the group's size", js: first, r: sizes },
+        { label: "cumulative events at the last time = the group's events", js: events, r: total },
+      ];
+    },
+  },
+  {
+    id: "coxforest", section: "survival", fns: ["coxph", "coxphForestData"],
+    title: { en: "Forest plot of Cox hazard ratios", ja: "Cox のハザード比のフォレスト図" },
+    datasets: { toy: "a small sample (two covariates)" },
+    inline: { toy: { time: [5, 3, 8, 1, 9, 4, 7, 2, 6, 11, 10, 12, 14, 13, 16, 15], status: [1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1], x: [61, 70, 55, 74, 58, 66, 60, 72, 59, 52, 64, 50, 68, 57, 63, 71], z: [1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0] } },
+    csv: { columns: ["time", "status", "x", "z"], example: "time,status,x,z\n5,1,61,1\n3,1,70,0\n8,0,55,1\n1,1,74,0\n9,0,58,0\n4,1,66,1\n7,1,60,1\n2,1,72,0\n6,0,59,1\n11,1,52,0" },
+    fromCsv: (rows) => ({ time: rows.map((r) => num(r.time)), status: rows.map((r) => num(r.status)), x: rows.map((r) => num(r.x)), z: rows.map((r) => num(r.z)) }),
+    compute: (L, d) => L.coxphForestData(L.coxph("Surv(time, status) ~ x + z", d)),
+    observable: (Plot, pd) => Plot.plot({
+      marginLeft: 70, x: { type: "log", label: pd.meta.xLabel, grid: true }, y: { label: null },
+      marks: [Plot.ruleX([1], { stroke: "gray", strokeDasharray: "4,4" }), Plot.link(pd.layers.rows.filter((r) => !r.reference), { x1: "lower", x2: "upper", y: "term", stroke: COLORS[0] }), Plot.dot(pd.layers.rows.filter((r) => !r.reference), { x: "estimate", y: "term", fill: COLORS[0], r: 5 })],
+    }),
+    plotly: (pd) => {
+      const rows = pd.layers.rows.filter((r) => !r.reference);
+      return {
+        data: [{ x: rows.map((r) => r.estimate), y: rows.map((r) => r.term), mode: "markers", marker: { color: COLORS[0], size: 9 }, error_x: { type: "data", symmetric: false, array: rows.map((r) => r.upper - r.estimate), arrayminus: rows.map((r) => r.estimate - r.lower) }, showlegend: false }],
+        layout: layout({ xaxis: { type: "log", title: pd.meta.xLabel }, yaxis: { type: "category" }, shapes: [{ type: "line", x0: 1, x1: 1, y0: 0, y1: 1, yref: "paper", line: { dash: "dot", color: "gray" } }], margin: { l: 80, r: 20, t: 20, b: 50 } }),
+      };
+    },
+    table: (pd) => ({ title: "Hazard ratios", rows: pd.layers.rows.map((r) => ({ term: r.term, estimate: r.estimate, lower: r.lower, upper: r.upper, pValue: r.pValue })) }),
+    code: (d) => ({
+      setup: `const fit = coxph("Surv(time, status) ~ x + z", { time: ${arr(d.time)}, status: ${arr(d.status)}, x: ${arr(d.x)}, z: ${arr(d.z)} });\nconst fp = coxphForestData(fit);`,
+      observable: `Plot.plot({ x: { type: "log" }, marks: [\n  Plot.ruleX([1]),\n  Plot.link(fp.layers.rows, { x1: "lower", x2: "upper", y: "term" }),\n  Plot.dot(fp.layers.rows, { x: "estimate", y: "term" }),\n] })`,
+      plotly: `Plotly.newPlot("fp", [{ x: fp.layers.rows.map((r) => r.estimate), y: fp.layers.rows.map((r) => r.term), mode: "markers" }], { xaxis: { type: "log" } });`,
+    }),
+    selfChecks: (L, pd, d) => {
+      const fit = L.coxph("Surv(time, status) ~ x + z", d);
+      const rows = pd.layers.rows.filter((r) => !r.reference);
+      return [
+        { label: "hazard ratios = exp(coefficients)", js: rows.map((r) => r.estimate), r: Array.from(fit.coefficients, Math.exp) },
+        { label: "limits = exp(coef ± qnorm(0.975) se)", js: rows.flatMap((r) => [r.lower, r.upper]), r: Array.from(fit.coefficients, (b, i) => [Math.exp(b - 1.959963984540054 * fit.stdError[i]), Math.exp(b + 1.959963984540054 * fit.stdError[i])]).flat(), tol: 1e-7 },
+      ];
+    },
+  },
+  {
+    id: "labbe", section: "meta", fns: ["rmaMh", "labbePlotData"],
+    title: { en: "L'Abbé plot (arm-level log odds)", ja: "L'Abbé プロット (群ごとの対数オッズ)" },
+    datasets: { bcg: "six trials (BCG-like counts)" },
+    inline: { bcg: { ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] } },
+    csv: { columns: ["ai", "bi", "ci", "di"], example: "ai,bi,ci,di\n4,119,11,128\n6,300,29,274\n3,228,11,209\n62,13536,248,12619" },
+    fromCsv: (rows) => ({ ai: rows.map((r) => num(r.ai)), bi: rows.map((r) => num(r.bi)), ci: rows.map((r) => num(r.ci)), di: rows.map((r) => num(r.di)) }),
+    compute: (L, d) => L.labbePlotData(L.rmaMh({ measure: "OR", ...d })),
+    observable: (Plot, pd) => Plot.plot({
+      aspectRatio: 1, x: { label: pd.meta.xLabel, grid: true }, y: { label: pd.meta.yLabel, grid: true },
+      marks: [Plot.line(pd.layers.identity, { x: "x", y: "y", stroke: "gray", strokeDasharray: "4,4" }), Plot.line(pd.layers.pooled, { x: "x", y: "y", stroke: COLORS[1] }), Plot.dot(pd.layers.studies, { x: "x", y: "y", r: "size", fill: COLORS[0], fillOpacity: 0.6, channels: { study: "label" }, tip: true })],
+    }),
+    plotly: (pd) => ({
+      data: [
+        { ...xy(pd.layers.identity), mode: "lines", line: { dash: "dot", color: "gray" }, name: "no effect" },
+        { ...xy(pd.layers.pooled), mode: "lines", line: { color: COLORS[1] }, name: "pooled" },
+        { ...xy(pd.layers.studies), mode: "markers", text: pd.layers.studies.map((s) => s.label), marker: { color: COLORS[0], opacity: 0.6, size: pd.layers.studies.map((s) => 8 + 22 * s.size) }, name: "studies" },
+      ],
+      layout: layout({ xaxis: { title: pd.meta.xLabel }, yaxis: { title: pd.meta.yLabel, scaleanchor: "x" } }),
+    }),
+    code: (d) => ({
+      setup: `const fit = rmaMh({ measure: "OR", ai: ${arr(d.ai)}, bi: ${arr(d.bi)}, ci: ${arr(d.ci)}, di: ${arr(d.di)} });\nconst lb = labbePlotData(fit);`,
+      observable: `Plot.plot({ aspectRatio: 1, marks: [\n  Plot.line(lb.layers.identity, { x: "x", y: "y" }),\n  Plot.line(lb.layers.pooled, { x: "x", y: "y" }),\n  Plot.dot(lb.layers.studies, { x: "x", y: "y", r: "size" }),\n] })`,
+      plotly: `Plotly.newPlot("lb", [{ ...fromRows(lb.layers.studies), mode: "markers" }]);`,
+    }),
+    selfChecks: (L, pd, d) => [
+      { label: "x = log odds of the second group, y = of the first", js: pd.layers.studies.flatMap((s) => [s.x, s.y]), r: d.ai.flatMap((a, i) => [Math.log(d.ci[i] / d.di[i]), Math.log(a / d.bi[i])]) },
+    ],
+  },
+  {
+    id: "baujat", section: "meta", fns: ["rmaMh", "baujatPlotData"],
+    title: { en: "Baujat plot (contribution to Q against influence)", ja: "Baujat プロット (Q への寄与と影響)" },
+    datasets: { bcg: "six trials (BCG-like counts)" },
+    inline: { bcg: { ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] } },
+    csv: { columns: ["ai", "bi", "ci", "di"], example: "ai,bi,ci,di\n4,119,11,128\n6,300,29,274\n3,228,11,209\n62,13536,248,12619" },
+    fromCsv: (rows) => ({ ai: rows.map((r) => num(r.ai)), bi: rows.map((r) => num(r.bi)), ci: rows.map((r) => num(r.ci)), di: rows.map((r) => num(r.di)) }),
+    compute: (L, d) => L.baujatPlotData(L.rmaMh({ measure: "OR", ...d })),
+    observable: (Plot, pd) => Plot.plot({
+      x: { label: pd.meta.xLabel, grid: true }, y: { label: pd.meta.yLabel, grid: true },
+      marks: [Plot.dot(pd.layers.studies, { x: "x", y: "y", fill: COLORS[0], r: 5 }), Plot.text(pd.layers.studies, { x: "x", y: "y", text: "label", dy: -9 })],
+    }),
+    plotly: (pd) => ({
+      data: [{ ...xy(pd.layers.studies), mode: "markers+text", text: pd.layers.studies.map((s) => s.label), textposition: "top center", marker: { color: COLORS[0], size: 9 }, showlegend: false }],
+      layout: layout({ xaxis: { title: pd.meta.xLabel }, yaxis: { title: pd.meta.yLabel } }),
+    }),
+    code: (d) => ({
+      setup: `const fit = rmaMh({ measure: "OR", ai: ${arr(d.ai)}, bi: ${arr(d.bi)}, ci: ${arr(d.ci)}, di: ${arr(d.di)} });\nconst bj = baujatPlotData(fit);`,
+      observable: `Plot.plot({ marks: [\n  Plot.dot(bj.layers.studies, { x: "x", y: "y" }),\n  Plot.text(bj.layers.studies, { x: "x", y: "y", text: "label", dy: -9 }),\n] })`,
+      plotly: `Plotly.newPlot("bj", [{ ...fromRows(bj.layers.studies), mode: "markers+text", text: bj.layers.studies.map((s) => s.label) }]);`,
+    }),
+    selfChecks: (L, pd, d) => {
+      const rows = pd.layers.studies;
+      return [
+        { label: "one point per study, in the order of the input", js: rows.map((s) => s.id), r: d.ai.map((_, i) => i + 1) },
+        { label: "both coordinates are non-negative", js: rows.flatMap((s) => [s.x >= 0 ? 1 : 0, s.y >= 0 ? 1 : 0]), r: rows.flatMap(() => [1, 1]) },
+      ];
+    },
+  },
+  {
+    id: "emmip", section: "models", fns: ["lm", "emmipData"],
+    title: { en: "Interaction plot of estimated marginal means (emmip)", ja: "推定周辺平均の交互作用プロット (emmip)" },
+    datasets: { toy: "a two-factor sample (A, B)" },
+    inline: { toy: { y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1], A: ["a1", "a1", "a1", "a1", "a2", "a2", "a2", "a2", "a3", "a3", "a3", "a3", "a1", "a2", "a2", "a3", "a3", "a3"], B: ["b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2"] } },
+    csv: { columns: ["y", "A", "B"], example: "y,A,B\n5.1,a1,b1\n6.4,a1,b2\n6.9,a1,b1\n8.2,a1,b2\n7.4,a2,b1\n9.9,a2,b2\n5.8,a2,b1\n7.1,a2,b2\n9.3,a3,b1\n9.0,a3,b2\n11.2,a3,b1\n7.4,a3,b2" },
+    fromCsv: (rows) => ({ y: rows.map((r) => num(r.y)), A: rows.map((r) => String(r.A)), B: rows.map((r) => String(r.B)) }),
+    compute: (L, d) => L.emmipData(L.lm("y ~ A * B", d), "B ~ A"),
+    observable: (Plot, pd) => Plot.plot({
+      x: { label: pd.meta.xLabel }, y: { label: pd.meta.yLabel, grid: true }, color: { legend: true },
+      marks: [Plot.line(pd.layers.lines, { x: "xvar", y: "yvar", stroke: "tvar", strokeWidth: 2 }), Plot.ruleX(pd.layers.lines, { x: "xvar", y1: (r) => r.yvar - r.SE, y2: (r) => r.yvar + r.SE, stroke: "tvar" }), Plot.dot(pd.layers.lines, { x: "xvar", y: "yvar", stroke: "tvar", fill: "tvar" })],
+    }),
+    plotly: (pd) => ({
+      data: [...new Set(pd.layers.lines.map((r) => r.tvar))].map((g, i) => {
+        const s = pd.layers.lines.filter((r) => r.tvar === g);
+        return { x: s.map((r) => r.xvar), y: s.map((r) => r.yvar), mode: "lines+markers", line: { color: COLORS[i % 6] }, error_y: { type: "data", array: s.map((r) => r.SE), visible: true }, name: g };
+      }),
+      layout: layout({ xaxis: { title: pd.meta.xLabel, type: "category" }, yaxis: { title: pd.meta.yLabel } }),
+    }),
+    code: (d) => ({
+      setup: `const fit = lm("y ~ A * B", { y: ${arr(d.y)}, A: ${arr(d.A)}, B: ${arr(d.B)} });\nconst ip = emmipData(fit, "B ~ A");`,
+      observable: `Plot.plot({ color: { legend: true }, marks: [\n  Plot.line(ip.layers.lines, { x: "xvar", y: "yvar", stroke: "tvar" }),\n  Plot.dot(ip.layers.lines, { x: "xvar", y: "yvar", stroke: "tvar" }),\n] })`,
+      plotly: `const names = [...new Set(ip.layers.lines.map((r) => r.tvar))];\nPlotly.newPlot("ip", names.map((g) => ({ ...fromRows(ip.layers.lines.filter((r) => r.tvar === g)), name: g, mode: "lines+markers" })));`,
+    }),
+    selfChecks: (L, pd, d) => {
+      const em = L.emmSummary(L.emmeans(L.lm("y ~ A * B", d), ["A", "B"]));
+      const key = (a, b) => `${a}|${b}`;
+      const ref = new Map(em.data.A.map((a, i) => [key(a, em.data.B[i]), em.data.emmean[i]]));
+      const rows = pd.layers.lines;
+      return [{ label: "means = emmeans(fit, c(\"A\", \"B\"))", js: rows.map((r) => r.yvar), r: rows.map((r) => ref.get(key(r.xvar, r.tvar))), tol: 1e-9 }];
+    },
+  },
+  {
+    id: "emmplot", section: "models", fns: ["lm", "emmeans", "emmPlotData"],
+    title: { en: "Estimated marginal means with confidence intervals (plot.emmGrid)", ja: "推定周辺平均と信頼区間 (plot.emmGrid)" },
+    datasets: { toy: "three groups" },
+    inline: { toy: { y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4], g: ["a", "a", "a", "a", "b", "b", "b", "b", "c", "c", "c", "c"] } },
+    csv: { columns: ["y", "g"], example: "y,g\n5.1,a\n6.4,a\n6.9,a\n7.4,b\n9.9,b\n5.8,b\n9.3,c\n9.0,c\n11.2,c" },
+    fromCsv: (rows) => ({ y: rows.map((r) => num(r.y)), g: rows.map((r) => String(r.g)) }),
+    compute: (L, d) => L.emmPlotData(L.emmeans(L.lm("y ~ g", d), "g")),
+    observable: (Plot, pd) => Plot.plot({
+      marginLeft: 60, x: { label: pd.meta.xLabel, grid: true }, y: { label: null },
+      marks: [Plot.link(pd.layers.means, { x1: "lower.CL", x2: "upper.CL", y: "pri.fac", stroke: COLORS[0], strokeWidth: 3 }), Plot.dot(pd.layers.means, { x: "the.emmean", y: "pri.fac", fill: COLORS[1], r: 5 })],
+    }),
+    plotly: (pd) => ({
+      data: [{ x: pd.layers.means.map((r) => r["the.emmean"]), y: pd.layers.means.map((r) => r["pri.fac"]), mode: "markers", marker: { color: COLORS[1], size: 9 }, error_x: { type: "data", symmetric: false, array: pd.layers.means.map((r) => r["upper.CL"] - r["the.emmean"]), arrayminus: pd.layers.means.map((r) => r["the.emmean"] - r["lower.CL"]) }, showlegend: false }],
+      layout: layout({ xaxis: { title: pd.meta.xLabel }, yaxis: { type: "category" }, margin: { l: 70, r: 20, t: 20, b: 50 } }),
+    }),
+    code: (d) => ({
+      setup: `const fit = lm("y ~ g", { y: ${arr(d.y)}, g: ${arr(d.g)} });\nconst ep = emmPlotData(emmeans(fit, "g"));`,
+      observable: `Plot.plot({ marks: [\n  Plot.link(ep.layers.means, { x1: "lower.CL", x2: "upper.CL", y: "pri.fac" }),\n  Plot.dot(ep.layers.means, { x: "the.emmean", y: "pri.fac" }),\n] })`,
+      plotly: `Plotly.newPlot("ep", [{ x: ep.layers.means.map((r) => r["the.emmean"]), y: ep.layers.means.map((r) => r["pri.fac"]), mode: "markers" }]);`,
+    }),
+    selfChecks: (L, pd, d) => {
+      const s = L.emmSummary(L.emmeans(L.lm("y ~ g", d), "g")).data;
+      return [
+        { label: "means = emmSummary(emmeans(fit, \"g\"))", js: pd.layers.means.map((r) => r["the.emmean"]), r: Array.from(s.emmean) },
+        { label: "confidence limits", js: pd.layers.means.flatMap((r) => [r["lower.CL"], r["upper.CL"]]), r: Array.from(s["lower.CL"], (v, i) => [v, s["upper.CL"][i]]).flat() },
+      ];
+    },
+  },
+  {
+    id: "ordinalprob", section: "models", fns: ["polr", "ordinalProbData"],
+    title: { en: "Category probabilities of an ordinal model", ja: "順序モデルのカテゴリ確率" },
+    datasets: { toy: "three ordered categories (1, 2, 3) and a covariate" },
+    inline: { toy: { y: ["1", "1", "1", "2", "1", "2", "2", "3", "2", "3", "3", "1", "3", "2", "1", "3", "2", "3"], x: [1, 1.5, 0.5, 2, 2.5, 2.5, 3, 3.5, 3.5, 4, 5, 3, 4.5, 2.2, 1.2, 4.1, 3.1, 3.9] } },
+    csv: { columns: ["y (ordered categories: 1, 2, 3, ...)", "x"], example: "y,x\n1,1\n1,1.5\n1,0.5\n2,2\n1,2.5\n2,2.5\n2,3\n3,3.5\n2,3.5\n3,4\n3,5\n1,3\n3,4.5\n2,2.2" },
+    fromCsv: (rows) => ({ y: rows.map((r) => String(r.y)), x: rows.map((r) => num(r.x)) }),
+    compute: (L, d) => L.ordinalProbData(L.polr("y ~ x", d), "x"),
+    observable: (Plot, pd) => Plot.plot({
+      x: { label: pd.meta.xLabel, grid: true }, y: { label: pd.meta.yLabel, domain: [0, 1], grid: true }, color: { legend: true },
+      marks: [Plot.line(pd.layers.curves, { x: "x", y: "prob", stroke: "category", strokeWidth: 2 })],
+    }),
+    plotly: (pd) => ({
+      data: [...new Set(pd.layers.curves.map((r) => r.category))].map((c, i) => {
+        const s = pd.layers.curves.filter((r) => r.category === c);
+        return { x: s.map((r) => r.x), y: s.map((r) => r.prob), mode: "lines", line: { color: COLORS[i % 6] }, name: c };
+      }),
+      layout: layout({ xaxis: { title: pd.meta.xLabel }, yaxis: { title: pd.meta.yLabel, range: [0, 1] } }),
+    }),
+    code: (d) => ({
+      setup: `const fit = polr("y ~ x", { y: ${arr(d.y)}, x: ${arr(d.x)} });\nconst op = ordinalProbData(fit, "x");`,
+      observable: `Plot.plot({ color: { legend: true }, marks: [\n  Plot.line(op.layers.curves, { x: "x", y: "prob", stroke: "category" }),\n] })`,
+      plotly: `const cats = [...new Set(op.layers.curves.map((r) => r.category))];\nPlotly.newPlot("op", cats.map((c) => ({ ...fromRows(op.layers.curves.filter((r) => r.category === c)), name: c, mode: "lines" })));`,
+    }),
+    selfChecks: (L, pd) => {
+      const sums = new Map();
+      for (const r of pd.layers.curves) sums.set(r.x, (sums.get(r.x) ?? 0) + r.prob);
+      return [{ label: "the category probabilities sum to 1 at every x", js: [...sums.values()], r: [...sums.values()].map(() => 1), tol: 1e-9 }];
+    },
+  },
+  {
+    id: "blandaltman", section: "quality", fns: ["blandAltman", "blandAltmanPlotData"],
+    title: { en: "Bland-Altman plot", ja: "Bland-Altman プロット" },
+    datasets: { toy: "two measurement methods on ten subjects" },
+    inline: { toy: { x: [10.1, 12.3, 9.8, 15.2, 11.1, 13.4, 14.8, 9.9, 12.0, 16.3], y: [10.6, 12.0, 10.4, 15.9, 11.0, 14.1, 15.3, 10.3, 12.9, 16.8] } },
+    csv: { columns: ["x (method 1)", "y (method 2)"], example: "x,y\n10.1,10.6\n12.3,12.0\n9.8,10.4\n15.2,15.9\n11.1,11.0\n13.4,14.1" },
+    fromCsv: (rows) => ({ x: rows.map((r) => num(r.x)), y: rows.map((r) => num(r.y)) }),
+    compute: (L, d) => L.blandAltmanPlotData(L.blandAltman(d.x, d.y)),
+    observable: (Plot, pd) => Plot.plot({
+      x: { label: pd.meta.xLabel, grid: true }, y: { label: pd.meta.yLabel, grid: true },
+      marks: [Plot.dot(pd.layers.points, { x: "x", y: "y", fill: COLORS[0] }), Plot.ruleY(pd.layers.lines, { y: "y", stroke: (r) => (r.kind === "mean difference" ? COLORS[1] : "gray"), strokeDasharray: (r) => (r.kind === "mean difference" ? null : "5,4") }), Plot.text(pd.layers.lines, { y: "y", text: "kind", frameAnchor: "right", dy: -6, fontSize: 10 })],
+    }),
+    plotly: (pd) => ({
+      data: [{ ...xy(pd.layers.points), mode: "markers", marker: { color: COLORS[0] }, name: "differences" }],
+      layout: layout({ xaxis: { title: pd.meta.xLabel }, yaxis: { title: pd.meta.yLabel }, shapes: pd.layers.lines.map((l) => ({ type: "line", xref: "paper", x0: 0, x1: 1, y0: l.y, y1: l.y, line: { dash: l.kind === "mean difference" ? "solid" : "dash", color: l.kind === "mean difference" ? COLORS[1] : "gray" } })), annotations: pd.layers.lines.map((l) => ({ xref: "paper", x: 1, y: l.y, text: l.kind, showarrow: false, xanchor: "right", yshift: 8, font: { size: 10 } })) }),
+    }),
+    table: (pd) => ({ title: "Limits with their confidence intervals", rows: pd.layers.intervals }),
+    code: (d) => ({
+      setup: `const ba = blandAltmanPlotData(blandAltman(${arr(d.x)}, ${arr(d.y)}));`,
+      observable: `Plot.plot({ marks: [\n  Plot.dot(ba.layers.points, { x: "x", y: "y" }),\n  Plot.ruleY(ba.layers.lines, { y: "y" }),\n] })`,
+      plotly: `Plotly.newPlot("ba", [{ ...fromRows(ba.layers.points), mode: "markers" }], { shapes: ba.layers.lines.map((l) => ({ type: "line", xref: "paper", x0: 0, x1: 1, y0: l.y, y1: l.y })) });`,
+    }),
+    selfChecks: (L, pd, d) => [
+      { label: "differences = x − y, means = (x + y) / 2", js: pd.layers.points.flatMap((p) => [p.x, p.y]), r: d.x.flatMap((a, i) => [(a + d.y[i]) / 2, a - d.y[i]]), tol: 1e-12 },
+      { label: "mean difference line", js: [pd.layers.lines.find((l) => l.kind === "mean difference").y], r: [d.x.reduce((s, a, i) => s + a - d.y[i], 0) / d.x.length], tol: 1e-12 },
+    ],
+  },
+  ...["qcc", "cusum", "ewma"].map((kind) => qualityFigure(kind)),
 ];
+
+function qualityFigure(kind) {
+  const common = { section: "quality", datasets: { toy: "seven subgroups of three" }, inline: { toy: { rows: SUBGROUPS } }, csv: SUBGROUP_CSV, fromCsv: subgroupsFromCsv };
+  const setup = (d, call) => `const groups = ${js(d.rows)};\nconst chart = ${call};`;
+  if (kind === "qcc") {
+    return {
+      ...common, id: "qccchart", fns: ["qcc", "qccPlotData"],
+      title: { en: "Shewhart chart (xbar)", ja: "Shewhart 管理図 (xbar)" },
+      compute: (L, d) => L.qccPlotData(L.qcc(d.rows, { type: "xbar" })),
+      observable: (Plot, pd) => Plot.plot({
+        x: { label: pd.meta.xLabel }, y: { label: pd.meta.yLabel, grid: true },
+        marks: [
+          Plot.line(pd.layers.limits, { x: "x", y: "ucl", stroke: COLORS[1], curve: "step" }), Plot.line(pd.layers.limits, { x: "x", y: "lcl", stroke: COLORS[1], curve: "step" }),
+          Plot.line(pd.layers.limits, { x: "x", y: "center", stroke: "gray" }), Plot.line(pd.layers.points, { x: "x", y: "y", stroke: COLORS[0] }),
+          Plot.dot(pd.layers.points, { x: "x", y: "y", fill: (r) => (r.status === "in control" ? COLORS[0] : COLORS[1]) }),
+        ],
+      }),
+      plotly: (pd) => ({
+        data: [
+          { x: pd.layers.limits.map((r) => r.x), y: pd.layers.limits.map((r) => r.ucl), mode: "lines", line: { shape: "hv", color: COLORS[1] }, name: "UCL" },
+          { x: pd.layers.limits.map((r) => r.x), y: pd.layers.limits.map((r) => r.lcl), mode: "lines", line: { shape: "hv", color: COLORS[1] }, name: "LCL" },
+          { x: pd.layers.limits.map((r) => r.x), y: pd.layers.limits.map((r) => r.center), mode: "lines", line: { color: "gray" }, name: "center" },
+          { ...xy(pd.layers.points), mode: "lines+markers", line: { color: COLORS[0] }, marker: { color: pd.layers.points.map((r) => (r.status === "in control" ? COLORS[0] : COLORS[1])) }, name: "group means" },
+        ],
+        layout: layout({ xaxis: { title: pd.meta.xLabel }, yaxis: { title: pd.meta.yLabel } }),
+      }),
+      code: (d) => ({
+        setup: setup(d, `qccPlotData(qcc(groups, { type: "xbar" }))`),
+        observable: `Plot.plot({ marks: [\n  Plot.line(chart.layers.limits, { x: "x", y: "ucl", curve: "step" }),\n  Plot.line(chart.layers.limits, { x: "x", y: "lcl", curve: "step" }),\n  Plot.line(chart.layers.points, { x: "x", y: "y" }),\n] })`,
+        plotly: `Plotly.newPlot("chart", [{ ...fromRows(chart.layers.points), mode: "lines+markers" }]);`,
+      }),
+      selfChecks: (L, pd, d) => {
+        const means = d.rows.map(mean);
+        return [
+          { label: "plotted points = the subgroup means", js: pd.layers.points.map((p) => p.y), r: means, tol: 1e-12 },
+          { label: "center line = the mean of the subgroup means", js: [pd.layers.limits[0].center], r: [mean(means)], tol: 1e-12 },
+          { label: "limits are symmetric about the center", js: [pd.layers.limits[0].ucl - pd.layers.limits[0].center], r: [pd.layers.limits[0].center - pd.layers.limits[0].lcl], tol: 1e-9 },
+        ];
+      },
+    };
+  }
+  if (kind === "cusum") {
+    return {
+      ...common, id: "cusumchart", fns: ["cusum", "cusumPlotData"],
+      title: { en: "CUSUM chart", ja: "CUSUM 管理図" },
+      compute: (L, d) => L.cusumPlotData(L.cusum(d.rows)),
+      observable: (Plot, pd) => Plot.plot({
+        x: { label: pd.meta.xLabel }, y: { label: pd.meta.yLabel, grid: true }, color: { legend: true },
+        marks: [Plot.ruleY(pd.layers.boundaries, { y: "y", stroke: COLORS[1], strokeDasharray: "5,4" }), Plot.ruleY([0]), Plot.line(pd.layers.sums, { x: "x", y: "y", stroke: "side" }), Plot.dot(pd.layers.sums, { x: "x", y: "y", stroke: "side", fill: (r) => (r.violation ? COLORS[1] : "none") })],
+      }),
+      plotly: (pd) => ({
+        data: ["upper", "lower"].map((side, i) => {
+          const s = pd.layers.sums.filter((r) => r.side === side);
+          return { x: s.map((r) => r.x), y: s.map((r) => r.y), mode: "lines+markers", line: { color: COLORS[i] }, name: side };
+        }),
+        layout: layout({ xaxis: { title: pd.meta.xLabel }, yaxis: { title: pd.meta.yLabel }, shapes: pd.layers.boundaries.map((b) => ({ type: "line", xref: "paper", x0: 0, x1: 1, y0: b.y, y1: b.y, line: { dash: "dash", color: COLORS[1] } })) }),
+      }),
+      code: (d) => ({
+        setup: setup(d, `cusumPlotData(cusum(groups))`),
+        observable: `Plot.plot({ marks: [\n  Plot.ruleY(chart.layers.boundaries, { y: "y" }),\n  Plot.line(chart.layers.sums, { x: "x", y: "y", stroke: "side" }),\n] })`,
+        plotly: `const upper = fromRows(chart.layers.sums.filter((r) => r.side === "upper"));\nPlotly.newPlot("chart", [{ x: upper.x, y: upper.y, mode: "lines+markers" }]);`,
+      }),
+      selfChecks: (L, pd, d) => {
+        // the upper sum is max(0, previous + z - k) with z the standardized group mean and k = 1/2 (seShift 1)
+        const means = d.rows.map(mean);
+        const centre = pd.meta.center;
+        const se = pd.meta.stdDev / Math.sqrt(d.rows[0].length);
+        let up = 0;
+        const ref = means.map((m) => (up = Math.max(0, up + (m - centre) / se - pd.meta.seShift / 2)));
+        return [{ label: "upper sums by the recurrence max(0, S + z − k)", js: pd.layers.sums.filter((r) => r.side === "upper").map((r) => r.y), r: ref, tol: 1e-9 }];
+      },
+    };
+  }
+  return {
+    ...common, id: "ewmachart", fns: ["ewma", "ewmaPlotData"],
+    title: { en: "EWMA chart", ja: "EWMA 管理図" },
+    compute: (L, d) => L.ewmaPlotData(L.ewma(d.rows)),
+    observable: (Plot, pd) => Plot.plot({
+      x: { label: pd.meta.xLabel }, y: { label: pd.meta.yLabel, grid: true },
+      marks: [Plot.line(pd.layers.smooth, { x: "x", y: "ucl", stroke: COLORS[1], curve: "step" }), Plot.line(pd.layers.smooth, { x: "x", y: "lcl", stroke: COLORS[1], curve: "step" }), Plot.ruleY(pd.layers.center, { y: "y", stroke: "gray" }), Plot.dot(pd.layers.points, { x: "x", y: "y", fill: "gray", r: 3 }), Plot.line(pd.layers.smooth, { x: "x", y: "y", stroke: COLORS[0], strokeWidth: 2 })],
+    }),
+    plotly: (pd) => ({
+      data: [
+        { x: pd.layers.smooth.map((r) => r.x), y: pd.layers.smooth.map((r) => r.ucl), mode: "lines", line: { shape: "hv", color: COLORS[1] }, name: "UCL" },
+        { x: pd.layers.smooth.map((r) => r.x), y: pd.layers.smooth.map((r) => r.lcl), mode: "lines", line: { shape: "hv", color: COLORS[1] }, name: "LCL" },
+        { ...xy(pd.layers.points), mode: "markers", marker: { color: "gray", size: 6 }, name: "group means" },
+        { ...xy(pd.layers.smooth), mode: "lines+markers", line: { color: COLORS[0] }, name: "EWMA" },
+      ],
+      layout: layout({ xaxis: { title: pd.meta.xLabel }, yaxis: { title: pd.meta.yLabel } }),
+    }),
+    code: (d) => ({
+      setup: setup(d, `ewmaPlotData(ewma(groups))`),
+      observable: `Plot.plot({ marks: [\n  Plot.line(chart.layers.smooth, { x: "x", y: "ucl", curve: "step" }),\n  Plot.line(chart.layers.smooth, { x: "x", y: "lcl", curve: "step" }),\n  Plot.line(chart.layers.smooth, { x: "x", y: "y" }),\n] })`,
+      plotly: `Plotly.newPlot("chart", [{ ...fromRows(chart.layers.smooth), mode: "lines+markers" }]);`,
+    }),
+    selfChecks: (L, pd, d) => {
+      // z_i = lambda y_i + (1 - lambda) z_(i-1), starting from the center line
+      const means = d.rows.map(mean);
+      let z = pd.layers.center[0].y;
+      const ref = means.map((m) => (z = pd.meta.lambda * m + (1 - pd.meta.lambda) * z));
+      return [{ label: "smoothed values by the recurrence z = λ y + (1 − λ) z", js: pd.layers.smooth.map((r) => r.y), r: ref, tol: 1e-9 }];
+    },
+  };
+}
 
 function xy(rows) {
   return { x: rows.map((r) => r.x), y: rows.map((r) => r.y) };
@@ -668,10 +1032,12 @@ export const SECTIONS = {
   dist: { en: "Distributions", ja: "分布" },
   models: { en: "Models", ja: "モデル" },
   ts: { en: "Time series and multivariate", ja: "時系列と多変量" },
+  quality: { en: "Quality control and agreement", ja: "品質管理と一致度" },
 };
 
 /** The inputs of a figure from the example data (demo/plot-data.json) */
 export function exampleInput(fig, data, datasetId) {
+  if (fig.inline) return { ...fig.inline[datasetId] };
   const d = data.datasets[datasetId];
   if (fig.id === "km") return { ...d, riskTimes: data.r.km[datasetId]?.times };
   return { ...d };
@@ -683,23 +1049,32 @@ export function rValues(fig, data, datasetId) {
   return keys.map((k) => data.r[k]?.[datasetId]);
 }
 
-/** The checks with their largest relative difference and whether it is within the tolerance */
+/** One check with its largest relative difference and whether it is within the tolerance */
+function finishCheck(c, self) {
+  const tol = c.tol ?? 1e-9;
+  // R's NA (null in JSON, as timepoints after a curve's last time) is not compared
+  const js = c.js.map(Number), r = [].concat(c.r).map((v) => (v == null ? NaN : Number(v)));
+  let worst = js.length === r.length ? 0 : Infinity;
+  js.forEach((v, i) => {
+    const e = r[i];
+    if (Number.isNaN(e)) return;
+    const d = Math.abs(v - e) / Math.max(Math.abs(e), 1e-300);
+    worst = Math.max(worst, v === e ? 0 : Number.isNaN(d) ? Infinity : Math.abs(e) < 1e-12 ? Math.abs(v - e) : d);
+  });
+  return { label: c.label, js, r, worst, ok: worst <= tol, self };
+}
+
+/**
+ * The checks with their largest relative difference and whether it is within the tolerance. A figure with R's values
+ * (demo/plot-data.json) is compared with R; one with inline data (fig.inline) has selfChecks, which compare the plot
+ * data with what the library's own functions give for the same data (R's values for those functions are the example
+ * cards of the "Plot data" tab, compared with R in "Compare with R")
+ */
 export function runChecks(L, fig, pd, input, data, datasetId) {
+  if (fig.selfChecks) return fig.selfChecks(L, pd, input).map((c) => finishCheck(c, true));
   const rv = rValues(fig, data, datasetId);
   if (rv.some((v) => v === undefined)) return [];
-  return fig.checks(L, pd, input, ...rv).map((c) => {
-    const tol = c.tol ?? 1e-9;
-    // R's NA (null in JSON, as timepoints after a curve's last time) is not compared
-    const js = c.js.map(Number), r = [].concat(c.r).map((v) => (v == null ? NaN : Number(v)));
-    let worst = js.length === r.length ? 0 : Infinity;
-    js.forEach((v, i) => {
-      const e = r[i];
-      if (Number.isNaN(e)) return;
-      const d = Math.abs(v - e) / Math.max(Math.abs(e), 1e-300);
-      worst = Math.max(worst, v === e ? 0 : Number.isNaN(d) ? Infinity : Math.abs(e) < 1e-12 ? Math.abs(v - e) : d);
-    });
-    return { label: c.label, js, r, worst, ok: worst <= tol };
-  });
+  return fig.checks(L, pd, input, ...rv).map((c) => finishCheck(c, false));
 }
 
 /** Japanese for the labels of the checks and of the extra tables (English is the key) */
@@ -744,6 +1119,27 @@ export const LABELS_JA = {
   "Studies (weights in %)": "研究 (重みは %)",
   "Direct comparisons": "直接比較",
   "Coefficients with 95% confidence intervals": "係数と 95% 信頼区間",
+  "number at risk at the first time = the group's size": "最初の時刻のリスク集合の大きさ = 群の大きさ",
+  "cumulative events at the last time = the group's events": "最後の時刻の累積事象数 = 群の事象数",
+  "Events and censorings by time": "時刻ごとの事象と打ち切り",
+  "hazard ratios = exp(coefficients)": "ハザード比 = exp(係数)",
+  "limits = exp(coef ± qnorm(0.975) se)": "限界 = exp(係数 ± qnorm(0.975) × 標準誤差)",
+  "Hazard ratios": "ハザード比",
+  "x = log odds of the second group, y = of the first": "x = 第 2 群の対数オッズ、y = 第 1 群の対数オッズ",
+  "one point per study, in the order of the input": "研究ごとに 1 点 (入力の順)",
+  "both coordinates are non-negative": "2 つの座標はどちらも 0 以上",
+  "means = emmeans(fit, c(\"A\", \"B\"))": "平均 = emmeans(fit, c(\"A\", \"B\"))",
+  "means = emmSummary(emmeans(fit, \"g\"))": "平均 = emmSummary(emmeans(fit, \"g\"))",
+  "confidence limits": "信頼限界",
+  "the category probabilities sum to 1 at every x": "どの x でもカテゴリ確率の和は 1",
+  "differences = x − y, means = (x + y) / 2": "差 = x − y、平均 = (x + y) / 2",
+  "mean difference line": "平均の差の線",
+  "Limits with their confidence intervals": "限界とその信頼区間",
+  "plotted points = the subgroup means": "描く点 = 部分群の平均",
+  "center line = the mean of the subgroup means": "中心線 = 部分群の平均の平均",
+  "limits are symmetric about the center": "限界は中心線に対して対称",
+  "upper sums by the recurrence max(0, S + z − k)": "上側の累積和 (漸化式 max(0, S + z − k))",
+  "smoothed values by the recurrence z = λ y + (1 − λ) z": "平滑値 (漸化式 z = λ y + (1 − λ) z)",
 };
 
 /** A label in the current language */
