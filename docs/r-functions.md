@@ -107,6 +107,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 
 | R | rStats.js | Description |
 | --- | --- | --- |
+| `alias()` | `alias` | The aliasing of a linear model: the coefficients that are exact linear combinations of others and, optionally, the correlations of the estimates. |
 | `ordinal::anova.clm()` | `clmAnova` | Analysis of deviance for cumulative link models: with one fit, the Type I, II or III table of Wald χ² tests of the location terms; with several fits, likelihood-ratio tests sorted by the number of parameters. |
 | `MASS::anova.loglm()` | `loglmAnova` | Likelihood-ratio tests between nested `loglm` fits and of the last against the saturated model. |
 | `nnet::anova.multinom()` | `multinomAnova` | Likelihood-ratio tests of nested multinomial logistic regressions. |
@@ -127,6 +128,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `stats4::confint()` | `mleConfint` | Profile-likelihood confidence intervals of the free parameters of an mle fit. |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | The wins of each pair of players from a table of wins. |
 | `cv.glmnet()` | `cvGlmnet` | Cross-validate a penalized generalized linear model. |
+| `dummy.coef()` | `dummyCoef` | The coefficients of a linear model expanded to all levels of each term: for a factor term the value of each cell, for a covariate its coefficient, for a term of several numeric columns all its coefficients. |
 | `geepack::geeglm()` | `geeglm` | Fit a marginal generalized estimating equation model. |
 | `getInitial()` | `getInitial` | The starting values of a self-starting nls model: the least-squares estimates of its parameters. |
 | `glmnet::glmnet()` | `glmnet` | Fit a penalized generalized linear model path. |
@@ -134,6 +136,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `loglin()` | `loglin` | Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting, given the margins to fit (the maximal terms, e.g. |
 | `MASS::loglm()` | `loglm` | Log-linear model given by a formula: a front end to `loglin`. |
 | `stats4::mle()` | `mle` | Maximum likelihood estimation by minimising a minus log-likelihood with optim. |
+| `model.tables()` | `modelTables` | Tables of effects or means of the factor terms of an aov fit. |
 | `nnet::multinom()` | `multinom` | Multinomial logistic regression: baseline-category logits for a response with two or more levels, the first level the reference. |
 | `nls()` | `nls` | Nonlinear least-squares regression. |
 | `ordinal::nominal_test()` | `clmNominalTest` | Likelihood-ratio tests of the proportional odds assumption: each term of the location formula moved to the nominal part, one at a time. |
@@ -148,16 +151,19 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `quantreg::predict.rq()` | `rqPredict` | Predict conditional quantiles for new observations. |
 | `predict.rq()` | `rqPredictInterval` | Confidence intervals for conditional quantile predictions using nid or direct quantile refits. |
 | `stats4::profile()` | `mleProfile` | The likelihood profiles of the free parameters of an mle fit, on R's grid. |
+| `proj()` | `proj` | The projections of the response onto the terms of a linear model or aov fit: the columns add up to the response and their sums of squares are the sequential sums of squares. |
 | `MASS::psi.bisquare()` | `psiBisquare` | Tukey's bisquare psi function. |
 | `MASS::psi.hampel()` | `psiHampel` | Hampel's three-part psi function. |
 | `MASS::psi.huber()` | `psiHuber` | Huber's psi function. |
 | `geepack::QIC()` | `geeQIC` | Calculate quasi-likelihood information criteria for a GEE fit. |
 | `qvcalc::qvcalc()` | `qvcalc` | Quasi variances. |
+| `replications()` | `replications` | The number of replications of each factor term of a formula in the data. |
 | `betareg::residuals.betareg()` | `betaregResiduals` | Residuals of a `betareg` fit. |
 | `MASS::residuals.loglm()` | `loglmResiduals` | Residuals of a `loglm` fit, one per cell. |
 | `MASS::rlm()` | `rlm` | Robust M regression. |
 | `quantreg::rq()` | `rq` | Fit a linear conditional quantile model. |
 | `ordinal::scale_test()` | `clmScaleTest` | Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time. |
+| `se.contrast()` | `seContrast` | The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of rows, or as columns of weights on the rows. |
 | `SSasymp()` | `SSasymp` | The asymptotic regression model Asym + exp(-exp(lrc) input) with its gradient. |
 | `SSasympOff()` | `SSasympOff` | The asymptotic regression model with an offset, Asym (1 - exp(-exp(lrc))), with its gradient. |
 | `SSasympOrig()` | `SSasympOrig` | The asymptotic regression model through the origin, Asym (1 - exp(-exp(lrc) input)), with its gradient. |

@@ -107,6 +107,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
+| `alias()` | `alias` | 線形モデルの係数の別名関係 (完全・部分)。 |
 | `ordinal::anova.clm()` | `clmAnova` | 累積リンクモデルの逸脱度分析: 1 つの当てはめなら位置の項の Wald χ² 検定の I・II・III 型の表、複数なら母数の数の順の尤度比検定 |
 | `MASS::anova.loglm()` | `loglmAnova` | 入れ子の対数線形モデルの尤度比検定 (飽和モデルとの比較つき) |
 | `nnet::anova.multinom()` | `multinomAnova` | 入れ子の多項ロジスティック回帰の尤度比検定 |
@@ -127,6 +128,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `stats4::confint()` | `mleConfint` | mle の当てはめの自由な母数のプロファイル尤度による信頼区間。 |
 | `BradleyTerry2::countsToBinomial()` | `countsToBinomial` | 勝敗の表から対象の組ごとの勝ち数を作る |
 | `cv.glmnet()` | `cvGlmnet` | 罰則つき回帰の交差検証 (分割を与える foldid、lambda.min と lambda.1se) |
+| `dummy.coef()` | `dummyCoef` | すべての水準に展開した係数。 |
 | `geepack::geeglm()` | `geeglm` | 一般化推定方程式 (作業相関 independence・exchangeable・ar1・unstructured・userdefined・fixed、サンドイッチ分散) |
 | `getInitial()` | `getInitial` | 自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。 |
 | `glmnet::glmnet()` | `glmnet` | 罰則つき一般化線形モデル (lasso・elastic net・ridge) の λ の経路 (gaussian・binomial・poisson・multinomial) |
@@ -134,6 +136,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `loglin()` | `loglin` | 反復比例当てはめによる対数線形モデル (分割表の周辺を指定) |
 | `MASS::loglm()` | `loglm` | 式で指定する対数線形モデル (loglin の前処理、データフレームの度数も受ける) |
 | `stats4::mle()` | `mle` | 負の対数尤度を optim で最小にする最尤推定。 |
+| `model.tables()` | `modelTables` | aov の効果または平均の表。 |
 | `nnet::multinom()` | `multinom` | 多項ロジスティック回帰 (基準カテゴリに対するロジット) |
 | `nls()` | `nls` | 非線形最小二乗法による回帰 (Gauss-Newton・部分線形の plinear・上下限つきの port、自己開始モデル) |
 | `ordinal::nominal_test()` | `clmNominalTest` | 比例オッズの仮定の尤度比検定: 位置の式の各項を 1 つずつ名義の部分へ移す |
@@ -148,16 +151,19 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quantreg::predict.rq()` | `rqPredict` | 分位点回帰の当てはめ値と新しいデータでの予測 |
 | `predict.rq()` | `rqPredictInterval` | 分位点回帰の予測の信頼区間 (nid による none と、τ をずらした当てはめの direct) |
 | `stats4::profile()` | `mleProfile` | mle の当てはめの自由な母数の尤度のプロファイル (R の格子)。 |
+| `proj()` | `proj` | 線形モデルの項への応答の射影。 |
 | `MASS::psi.bisquare()` | `psiBisquare` | Tukey の bisquare の psi 関数 (重み・値・微分) |
 | `MASS::psi.hampel()` | `psiHampel` | Hampel の 3 段の psi 関数 (重み・値・微分) |
 | `MASS::psi.huber()` | `psiHuber` | Huber の psi 関数 (重み・値・微分) |
 | `geepack::QIC()` | `geeQIC` | 一般化推定方程式の QIC・QICu・準尤度・CIC |
 | `qvcalc::qvcalc()` | `qvcalc` | 準分散 (基準に依らない比較のための準標準誤差) |
+| `replications()` | `replications` | 因子の項の繰り返し数。 |
 | `betareg::residuals.betareg()` | `betaregResiduals` | ベータ回帰の残差 (quantile・deviance・pearson・response・weighted・sweighted・sweighted2) |
 | `MASS::residuals.loglm()` | `loglmResiduals` | 対数線形モデルの残差 (deviance・pearson・response) |
 | `MASS::rlm()` | `rlm` | M 推定と MM 推定によるロバストな線形回帰 (反復重み付き最小二乗法) |
 | `quantreg::rq()` | `rq` | 分位点回帰 (Barrodale-Roberts の単体法 br と内点法 fn、複数の τ、重み) |
 | `ordinal::scale_test()` | `clmScaleTest` | 尺度効果の尤度比検定: 位置の式の各項を 1 つずつ尺度の部分へ足す |
+| `se.contrast()` | `seContrast` | 観測の対比の標準誤差。 |
 | `SSasymp()` | `SSasymp` | 漸近回帰のモデルとその勾配。 |
 | `SSasympOff()` | `SSasympOff` | ずれのある漸近回帰のモデルとその勾配。 |
 | `SSasympOrig()` | `SSasympOrig` | 原点を通る漸近回帰のモデルとその勾配。 |

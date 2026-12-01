@@ -844,5 +844,11 @@
   "predictSpline": "スプラインの値と導関数。",
   "backSpline": "単調なスプラインの逆関数。",
   "splineKnots": "スプラインの結び目。",
-  "splineOrder": "スプラインの階数。"
+  "splineOrder": "スプラインの階数。",
+  "proj": "線形モデルの項への応答の射影。",
+  "modelTables": "aov の効果または平均の表。",
+  "seContrast": "観測の対比の標準誤差。",
+  "replications": "因子の項の繰り返し数。",
+  "alias": "線形モデルの係数の別名関係 (完全・部分)。",
+  "dummyCoef": "すべての水準に展開した係数。"
 }
