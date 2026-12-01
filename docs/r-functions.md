@@ -823,6 +823,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `optim()` | `optim` | General-purpose minimisation of `fn` from the starting point `par`. |
 | `optimHess()` | `optimHess` | Numerically differentiated Hessian of fn at par, from central differences of the gradient. |
 | `optimize()` | `optimize` | Minimum of a function of one variable on an interval, by Brent's golden-section and parabolic search. |
+| `polyroot()` | `polyroot` | The roots of the polynomial z[0] + z[1] x + ... + z[n] x^n. |
 | `spline()` | `spline` | Cubic spline interpolation at given or equally spaced points. |
 | `splinefun()` | `splinefun` | The cubic spline through the points, as a function of `x` and the order of derivative. |
 | `splinefunH()` | `splinefunH` | The cubic Hermite spline with values `y` and slopes `m` at the points `x`, as a function of `x` and the order of derivative; linear outside the data. |

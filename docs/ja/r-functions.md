@@ -823,6 +823,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `optim()` | `optim` | 開始点 `par` からの `fn` の汎用の最小化 |
 | `optimHess()` | `optimHess` | 勾配の中心差分による、par での fn の数値微分によるヘッセ行列 |
 | `optimize()` | `optimize` | Brent の黄金分割探索と放物線探索による、区間上の 1 変数関数の最小値 |
+| `polyroot()` | `polyroot` | 多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根。 |
 | `spline()` | `spline` | 与えた点または等間隔の点での 3 次スプライン補間 |
 | `splinefun()` | `splinefun` | 点を通る 3 次スプライン (`x` と導関数の階数の関数として) |
 | `splinefunH()` | `splinefunH` | 点 `x` で値 `y` と傾き `m` をとる 3 次 Hermite スプライン (`x` と導関数の階数の関数として、データの外では線形) |
