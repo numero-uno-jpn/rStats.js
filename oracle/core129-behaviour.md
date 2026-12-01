@@ -59,13 +59,13 @@ residuals r = sqrt(w) e, the leverages h, s the residual standard error, p the r
 
 ## Choices (R not imitated, or decided for rStats.js)
 
-Choices 1, 3, 4 and 5 decided by the user on 2026-12-01 (as recommended); 2 and 7 proceed as recommended for now, to
-be confirmed; 6 was resolved by the experiments (R's draws reproduced).
+Choices 1 to 5 and 7 decided by the user on 2026-12-01 (all as recommended); 6 was resolved by the experiments (R's
+draws reproduced).
 
 1. **[decided 2026-12-01: as recommended] One residual degree of freedom (n = p + 1)**: leaving any row out gives an exact fit, so s_(i) is 0 / 0. R gives
    NaN for some rows and Inf for others, as rounding falls (sigma(i), covratio; dffits and rstudent NaN or 0).
    Recommended: NaN for every row (the measures that need s_(i) have no value), documented.
-2. **[provisional: as recommended, to confirm] A row with hat value 1** (a factor level with one observation):
+2. **[decided 2026-12-01: as recommended] A row with hat value 1** (a factor level with one observation):
    dfbeta and dfbetas 0, NaN for dffits, covratio, rstudent and Cook's distance (as R), and their flags `null` (R:
    NA). Its sigma(i): R gives sqrt(d / (d - 1)) s (the deletion formula with a residual of 0), but leaving the row out
    removes its coefficient too and leaves the residual sum of squares and degrees of freedom as they were, so the
@@ -82,6 +82,6 @@ be confirmed; 6 was resolved by the experiments (R's draws reproduced).
 6. **[resolved 2026-12-01 by the experiments: R's draws] rsmirnov's random stream**: each draw is r2dtable(1, c(m, n),
    the counts of the distinct values), the first row the first sample's (for "less", the rows swapped and the second
    row) (log 6l). rStats.js's r2dtable reproduces R's stream, so rsmirnov gives R's values after `setSeed`.
-7. **[provisional: as recommended, to confirm] psmirnov with log.p** (log 10): R replaces the whole vector by a Monte
+7. **[decided 2026-12-01: as recommended, a report candidate] psmirnov with log.p** (log 10): R replaces the whole vector by a Monte
    Carlo approximation (B = 2000, with a warning) when one q > 0 has probability 0 (its log, -Inf, is taken as a failed
    exact computation). Recommended: the log of the exact probabilities (-Inf where 0), documented; a candidate report.
