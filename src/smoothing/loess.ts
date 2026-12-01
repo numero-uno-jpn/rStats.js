@@ -539,6 +539,11 @@ export interface AnovaLoessResult {
   fValue: number[];
   /** The p-values. */
   pValue: number[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fits. anova.loess gives
+   * none of its own (experiments/check134-C2-misc.json).
+   */
+  warnings: string[];
 }
 
 /**
@@ -569,7 +574,7 @@ export function anovaLoess(...fits: LoessResult[]): AnovaLoessResult {
     fValue.push(F);
     pValue.push(pf(F, d1, d2, { lowerTail: false }) as number);
   }
-  return { enp: fits.map((f) => f.enp), rss, fValue, pValue };
+  return reported("anovaLoess", { enp: fits.map((f) => f.enp), rss, fValue, pValue, warnings: [...new Set(fits.flatMap((f) => f.warnings))] }, ...fits);
 }
 
 /**

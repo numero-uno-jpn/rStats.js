@@ -223,6 +223,11 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
   "tau2.level": (string | null)[];
   /** The inner level whose gamma^2 entered each prediction interval (null when there is no level). */
   "gamma2.level": (string | null)[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit. metafor gives none
+   * of its own here (experiments/check134-C2-rma.json).
+   */
+  warnings: string[];
 } {
   checkOptions(options, PREDICT_RMA_MV_KEYS, "predictRmaMv"); // generated: option-keys.mjs
   const m = rmaMvModel(fit);
@@ -255,7 +260,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     if (!(idx >= 0 && idx < levels.length)) throw new RangeError(`Unknown level '${g}'.`);
     return [vals[vals.length === 1 ? 0 : idx]!, levels[idx]!];
   };
-  const out = { pred: [] as number[], se: [] as number[], "ci.lb": [] as number[], "ci.ub": [] as number[], "pi.lb": [] as number[], "pi.ub": [] as number[], "tau2.level": [] as (string | null)[], "gamma2.level": [] as (string | null)[] };
+  const out = { pred: [] as number[], se: [] as number[], "ci.lb": [] as number[], "ci.ub": [] as number[], "pi.lb": [] as number[], "pi.ub": [] as number[], "tau2.level": [] as (string | null)[], "gamma2.level": [] as (string | null)[], warnings: fit.warnings.slice() };
   rows.forEach((r, i) => {
     const pred = r.reduce((s, x, j) => s + x * beta[j]!, 0);
     let v = 0; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) v += r[a]! * vb[a]![b]! * r[b]!;

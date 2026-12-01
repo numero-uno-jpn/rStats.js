@@ -4,6 +4,7 @@
 // mstl, nsdiffs, ocsb: items 39-42, 47). No R or package source was read.
 
 import { lm, type LmResult } from "../models/lm.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { OCSB_CRITICAL, OCSB_M } from "./ocsbCritical.js";
 import { centred, powerOfTwoScale, shiftReference, standardise } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -144,6 +145,8 @@ export interface StlResult {
   inner: number;
   /** The number of outer iterations used. */
   outer: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 /**
@@ -204,10 +207,11 @@ export function stl(x: readonly number[], options: StlOptions): StlResult {
     season.forEach((v, i) => { sums[i % np]! += v; cnt[i % np]!++; });
     season = season.map((_, i) => sums[i % np]! / cnt[i % np]!);
   }
-  return {
+  // (R's stl gives no warning: experiments/check134-C-log.md, 3)
+  return reported("stl", {
     seasonal: season, trend, remainder: y.map((v, i) => v - season[i]! - trend[i]!), weights: rw,
-    win: [sWindow, tWindow, lWindow], deg: [sDegree, tDegree, lDegree], jump: [sJump, tJump, lJump], inner, outer,
-  };
+    win: [sWindow, tWindow, lWindow], deg: [sDegree, tDegree, lDegree], jump: [sJump, tJump, lJump], inner, outer, warnings: [],
+  });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -418,6 +422,8 @@ export interface MstlResult {
   remainder: number[];
   /** The seasonal period used (1 by default). */
   frequency: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 /**
@@ -432,15 +438,16 @@ export function mstl(x: readonly number[], options: { frequency?: number; sWindo
   const m = options.frequency ?? 1; const n = x.length; const data = tsInput(x, "mstl", { missing: "allow" });
   // missing values as R's (log 108): the decomposition of naInterp(x), with data and remainder missing there
   if (data.some((v) => Number.isNaN(v))) {
-    const r = mstl(naInterp(data, { frequency: m }), options);
-    return { ...r, data, remainder: r.remainder.map((v, i) => (Number.isNaN(data[i]!) ? NaN : v)) };
+    const r = unreported(() => mstl(naInterp(data, { frequency: m }), options));
+    return reported("mstl", { ...r, data, remainder: r.remainder.map((v, i) => (Number.isNaN(data[i]!) ? NaN : v)) });
   }
   if (m > 1 && n > 2 * m) {
-    const r = stl(data, { frequency: m, sWindow: options.sWindow ?? 11, robust: options.robust ?? false });
-    return { data, trend: r.trend, seasonal: r.seasonal, remainder: r.remainder, frequency: m };
+    const r = unreported(() => stl(data, { frequency: m, sWindow: options.sWindow ?? 11, robust: options.robust ?? false }));
+    return reported("mstl", { data, trend: r.trend, seasonal: r.seasonal, remainder: r.remainder, frequency: m, warnings: r.warnings });
   }
   const t = supsmu(data.map((_, i) => i + 1), data).y;
-  return { data, trend: t, remainder: data.map((v, i) => v - t[i]!), frequency: m };
+  // (R's mstl gives no warning: experiments/check134-C-log.md, 3)
+  return reported("mstl", { data, trend: t, remainder: data.map((v, i) => v - t[i]!), frequency: m, warnings: [] });
 }
 
 /**
@@ -516,7 +523,7 @@ function ocsbRegression(y: readonly number[], m: number, L: number, t0: number, 
     const w: number[] = []; for (let t = m + 1; t < n; t++) w.push(dd(t));
     const X: number[][] = [], Y: number[] = [];
     for (let t = arFrom; t < w.length; t++) { X.push(Array.from({ length: L }, (_, i) => w[t - 1 - i]!)); Y.push(w[t]!); }
-    a = lm(X, Y, { intercept: false }).coefficients;
+    a = unreported(() => lm(X, Y, { intercept: false })).coefficients;
   }
   const rows: number[][] = [], resp: number[] = [];
   for (let t = t0; t < n; t++) {
@@ -524,7 +531,7 @@ function ocsbRegression(y: readonly number[], m: number, L: number, t0: number, 
     for (let i = 1; i <= L; i++) { z4 -= a[i - 1]! * dm(t - 1 - i); z5 -= a[i - 1]! * d1(t - m - i); }
     rows.push([...Array.from({ length: L }, (_, i) => dd(t - 1 - i)), z4, z5]); resp.push(dd(t));
   }
-  return lm(rows, resp, { intercept: false });
+  return unreported(() => lm(rows, resp, { intercept: false }));
 }
 
 /**
@@ -550,6 +557,8 @@ export function ocsbTest(
   critical: number;
   /** The number of lags used. */
   lagOrder: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 } {
   checkOptions(options, OCSB_TEST_KEYS, "ocsbTest"); // generated: option-keys.mjs
   // missing values: an error, as R's (log 107)
@@ -569,5 +578,6 @@ export function ocsbTest(
     }
   }
   const f = ocsbRegression(y, m, L, m + 1 + L, L);
-  return { statistic: f.coefTable.tValue[L + 1]!, critical: ocsbCritical(m), lagOrder: L };
+  // (R's ocsb.test gave no warning on the series of experiments/check134-C-log.md, 3)
+  return reported("ocsbTest", { statistic: f.coefTable.tValue[L + 1]!, critical: ocsbCritical(m), lagOrder: L, warnings: [] });
 }

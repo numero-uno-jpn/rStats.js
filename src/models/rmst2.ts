@@ -6,7 +6,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { crossprod } from "../linalg/basic.js";
 import { matMul } from "../linalg/ops.js";
 import { solve } from "../linalg/solve.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { wideSum, wideSumAdd, wideSumValue } from "../internal/summary.js";
 import { glm } from "./glm.js";
 import { lm } from "./lm.js";
@@ -149,7 +149,7 @@ function contrast(estimate: number, se: number, z: number, test: number): RmstCo
  * The complementary area is accumulated from survfit's returned step curve to avoid tau - RMST cancellation.
  */
 function armCurve(rows: Row[], tau: number): { rmst: Curve; rmtl: Curve } {
-  const fit = survfit(rows.map(r => r.time), rows.map(r => r.status), { rmean: tau });
+  const fit = unreported(() => survfit(rows.map(r => r.time), rows.map(r => r.status), { rmean: tau }));
   const rmst = fit.rmean[0]!;
   const se = fit.seRmean[0]!;
   let previous = 0, survival = 1;
@@ -187,11 +187,11 @@ function censorWeights(rows: Row[]): number[] {
   const weights = new Array<number>(rows.length).fill(0);
   for (const arm of [0, 1]) {
     const indices = rows.flatMap((r, i) => r.arm === arm ? [i] : []);
-    const fit = survfit(
+    const fit = unreported(() => survfit(
       indices.map(i => rows[i]!.time),
       indices.map(i => rows[i]!.status === 0 ? 1 : 0),
       { rmean: "none" },
-    );
+    ));
     for (const i of indices) {
       const row = rows[i]!;
       if (row.status === 0) continue;
@@ -229,9 +229,9 @@ function adjustedFit(
   const Z = rows.map((_, i) => [1, ...predictors[i]!]);
   const parameterScales = [1, ...columnScales];
   const w = censorWeights(rows);
-  const fit = logLink
+  const fit = unreported(() => logLink
     ? glm(predictors, y, { family: "poisson", weights: w })
-    : lm(predictors, y, { weights: w });
+    : lm(predictors, y, { weights: w }));
   if (logLink && !(fit as ReturnType<typeof glm>).converged) {
     throw new Error("the adjusted RMST Poisson model did not converge");
   }
@@ -247,11 +247,11 @@ function adjustedFit(
   // B's extra influence term for the separately estimated censoring distribution, arm by arm.
   for (const arm of [0, 1]) {
     const indices = rows.flatMap((r, i) => r.arm === arm ? [i] : []);
-    const censorFit = survfit(
+    const censorFit = unreported(() => survfit(
       indices.map(i => rows[i]!.time),
       indices.map(i => rows[i]!.status === 0 ? 1 : 0),
       { rmean: "none" },
-    );
+    ));
     for (let k = 0; k < censorFit.time.length; k++) {
       const u = censorFit.time[k]!;
       const dC = censorFit.nEvent[k]!;

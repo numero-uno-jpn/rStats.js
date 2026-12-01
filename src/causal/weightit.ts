@@ -514,6 +514,8 @@ export interface WeightSummaryResult {
   control: WeightSummaryGroup;
   /** Whether the weights were stabilised (R shows the mean weights then). */
   stabilized: boolean;
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the weightit result. */
+  warnings: string[];
 }
 
 function groupSummary(w: readonly number[], index: readonly number[]): WeightSummaryGroup {
@@ -543,5 +545,10 @@ function groupSummary(w: readonly number[], index: readonly number[]): WeightSum
  */
 export function weightSummary(w: WeightitResult): WeightSummaryResult {
   const treated = w.treat.flatMap((t, i) => (t ? [i] : [])), control = w.treat.flatMap((t, i) => (t ? [] : [i]));
-  return { treated: groupSummary(w.weights, treated), control: groupSummary(w.weights, control), stabilized: w.stabilized };
+  // summary.weightit gives no warnings of its own (experiments/check134-C2-causal.json)
+  return reported("weightSummary", {
+    treated: groupSummary(w.weights, treated), control: groupSummary(w.weights, control), stabilized: w.stabilized,
+    // a hand-made weights object (weights and treat only) has no warnings
+    warnings: w.warnings?.slice() ?? [],
+  }, w);
 }

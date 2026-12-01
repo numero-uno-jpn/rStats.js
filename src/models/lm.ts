@@ -110,6 +110,8 @@ export interface LmResult {
   rows: number[];
   /** The weights of the rows used, if any. */
   weights?: number[];
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 /**
@@ -164,6 +166,23 @@ export interface LmFormulaResult extends LmResult {
   warnings: string[];
 }
 
+/** summary.lm's warning of a residual variance negligible against the fitted values */
+const PERFECT_FIT = "essentially perfect fit: summary may be unreliable";
+
+/**
+ * summary.lm: residual variance negligible against the fitted values' mean square and variance (all of the response
+ * scaled by 2^-k, as fitted)
+ */
+function isPerfectFit(core: LmCore): boolean {
+  const r = core.result;
+  const k = core.yScale ?? 0;
+  const f = core.fitRows.map((i) => ldexp(r.fittedValues[i]!, -k));
+  const m = f.reduce((s, v) => s + v, 0) / f.length;
+  const v = f.length > 1 ? f.reduce((s, t) => s + (t - m) ** 2, 0) / (f.length - 1) : NaN;
+  const resvar = (core.rssScaled ?? core.rss) / r.dfResidual;
+  return Number.isFinite(resvar) && resvar < 1e-30 * (m * m + v);
+}
+
 /** The formula fit (lm, and aov without Error()) */
 export function lmFormulaFit(formula: string, d: Design, aov: boolean): LmFormulaResult {
   const y = d.y;
@@ -174,16 +193,7 @@ export function lmFormulaFit(formula: string, d: Design, aov: boolean): LmFormul
   const core = fitLm(d.x, off === undefined ? y : y.map((v, i) => v - off[i]!), d.frame.weights, d.terms.intercept, true);
   const r = core.result;
   const warnings = [...d.warnings];
-  if (!aov) {
-    // summary.lm: residual variance negligible against the fitted values' mean square and variance (all of the
-    // response scaled by 2^-k, as fitted)
-    const k = core.yScale ?? 0;
-    const f = core.fitRows.map((i) => ldexp(r.fittedValues[i]!, -k));
-    const m = f.reduce((s, v) => s + v, 0) / f.length;
-    const v = f.length > 1 ? f.reduce((s, t) => s + (t - m) ** 2, 0) / (f.length - 1) : NaN;
-    const resvar = (core.rssScaled ?? core.rss) / r.dfResidual;
-    if (Number.isFinite(resvar) && resvar < 1e-30 * (m * m + v)) warnings.push("essentially perfect fit: summary may be unreliable");
-  }
+  if (!aov && isPerfectFit(core)) warnings.push(PERFECT_FIT);
   if (off !== undefined) r.fittedValues = r.fittedValues.map((f, i) => f + off[i]!);
   const out: LmFormulaResult = {
     ...r,
@@ -274,9 +284,11 @@ function lmMatrix(x: MatrixInput | Sample, y: Sample, options: LmOptions): LmRes
   if (Wall?.some((w) => w < 0)) throw new RangeError("missing or negative weights not allowed");
   const Xall = xr.filter((_, i) => keep[i]).map((r) => (intercept ? [1, ...r] : r));
   const Yall = ys.filter((_, i) => keep[i]);
-  const result = fitLm(Xall, Yall, Wall, intercept).result;
+  const core = fitLm(Xall, Yall, Wall, intercept);
+  const result = core.result;
   result.rows = keep.flatMap((k, i) => (k ? [i] : []));
-  return setInputRowCount(result, ys.length);
+  if (isPerfectFit(core)) result.warnings = [PERFECT_FIT];
+  return reported("lm", setInputRowCount(result, ys.length));
 }
 
 /** The quantities of a fit that the formula interface and the analyses of variance need besides the result */
@@ -545,6 +557,7 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
     qr: q,
     x: Xall,
     rows: Xall.map((_, i) => i),
+    warnings: [],
   };
   if (Wall !== undefined) result.weights = Wall;
   const dfInt = intercept ? 1 : 0;

@@ -15,7 +15,7 @@ import { eigen } from "../linalg/eigen.js";
 import { solve } from "../linalg/solve.js";
 import { midpoint } from "../internal/extremes.js";
 import { mergeTiedTimes } from "./tiedTimes.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { wideSum, wideSumAdd, wideSumValue } from "../internal/summary.js";
 import type { DataFrame } from "./modelFrame.js";
 import { survfitGroups } from "./survivalFormula.js";
@@ -421,7 +421,9 @@ export function survfit(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOption
 export function survfit(time: readonly number[] | string | CoxphFormulaResult, status?: readonly number[] | DataFrame | SurvfitCoxphFitOptions, options: SurvfitOptions | SurvfitFormulaOptions = {}): SurvfitResult | SurvfitCoxphResult {
   if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_KEYS_1, "survfit"); // generated: option-keys.mjs
   checkOptions(options, SURVFIT_KEYS_2, "survfit"); // generated: option-keys.mjs
-  if (typeof time === "object" && !Array.isArray(time)) return survfitCoxph(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions);
+  if (typeof time === "object" && !Array.isArray(time)) {
+    return reported("survfit", unreported(() => survfitCoxph(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions)), time);
+  }
   if (typeof time === "string") return survfitFormula(time, status as DataFrame, options as SurvfitFormulaOptions);
   return survfitArrays(time as readonly number[], status as readonly number[], options as SurvfitOptions);
 }
@@ -456,9 +458,9 @@ function survfitFormula(formula: string, data: DataFrame, options: SurvfitFormul
   if (ids !== undefined) o.id = ids;
   if (frame.start !== undefined) o.start = frame.start;
   if (groups !== undefined) o.group = groups.codes;
-  const fit = survfitArrays(frame.time, frame.status, o);
+  const fit = unreported(() => survfitArrays(frame.time, frame.status, o));
   if (frame.warnings.length > 0) fit.warnings = [...frame.warnings, ...fit.warnings.filter((w) => !frame.warnings.includes(w))];
-  if (groups === undefined) return fit;
+  if (groups === undefined) return reported("survfit", fit);
   // the groups were numbered in R's order: their names as R's
   const rename = (l: string): string => {
     const m = /^group=(\d+)$/.exec(l);
@@ -467,7 +469,7 @@ function survfitFormula(formula: string, data: DataFrame, options: SurvfitFormul
   fit.strata = fit.strata.map(rename);
   fit.medianRows = fit.medianRows.map(rename);
   fit.table.rowNames = fit.table.rowNames.map(rename);
-  return fit;
+  return reported("survfit", fit);
 }
 
 function survfitArrays(time: readonly number[], status: readonly number[], options: SurvfitOptions = {}): SurvfitResult {

@@ -451,6 +451,8 @@ export interface SSizeCTResult {
   nE: number;
   /** Control-group sample size (rounded up). */
   nC: number;
+  /** R's warnings: always an empty array (ssizeCT gives none; experiments/check134-C2-misc.json). */
+  warnings: string[];
 }
 /** Freedman clinical-trial power. Equivalent to `powerSurvEpi::powerCT.default()` in R.
  * @param nE Experimental-group sample size.
@@ -500,7 +502,7 @@ export function ssizeCT(power: number, k: number, pE: number, pC: number, RR: nu
   const zz = z(1-alpha/2)+z(power);
   const m = (1/k)*(((k*RR+1)/(RR-1))**2)*(zz*zz);
   const den = k*pE+pC;
-  return { nE: Math.ceil(m*k/den), nC: Math.ceil(m/den) };
+  return { nE: Math.ceil(m*k/den), nC: Math.ceil(m/den), warnings: [] };
 }
 /** Schoenfeld/Latouche Cox-model power. Equivalent to `powerSurvEpi::powerEpi.default()` in R.
  * @param n Total sample size.

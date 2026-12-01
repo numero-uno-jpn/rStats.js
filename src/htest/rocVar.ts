@@ -22,7 +22,7 @@
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { variance } from "../internal/summary.js";
 import { uniroot } from "../internal/uniroot.js";
-import { reported, Warnings } from "../internal/warnings.js";
+import { reported, Warnings, unreported } from "../internal/warnings.js";
 import { cor } from "./cor.js";
 import { matchChoice } from "./power.js";
 import { aucSpecOf, specAucOf, type AucSpec, type RocResult } from "./roc.js";
@@ -619,10 +619,10 @@ function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warn
   const vo: VarRocOptions = {};
   for (const k of ["method", "partialAuc", "focus", "bootN", "bootStratified"] as const) if (o[k] !== undefined) (vo as Record<string, unknown>)[k] = o[k];
   const spec = aucSpecOf(vo);
-  const est = (r: RocResult): number => (spec === null ? r.auc : auc(r, aucOptionsOf(spec)).auc);
-  const v1 = varRoc(r1, vo);
-  const v2 = varRoc(r2, vo);
-  const cv = covRoc(r1, r2, vo);
+  const est = (r: RocResult): number => (spec === null ? r.auc : unreported(() => auc(r, aucOptionsOf(spec))).auc);
+  const v1 = unreported(() => varRoc(r1, vo));
+  const v2 = unreported(() => varRoc(r2, vo));
+  const cv = unreported(() => covRoc(r1, r2, vo));
   for (const m of [...v1.warnings, ...v2.warnings, ...cv.warnings]) w.add(m);
   const ncases = r1.cases.length;
   const ncontrols = r1.controls.length;

@@ -429,6 +429,8 @@ export interface MultinomSummaryResult {
   coxSnell: number;
   /** Nagelkerke's: Cox and Snell's / (1 − exp(2 nullLogLik / n)). */
   nagelkerke: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
 }
 
 /**
@@ -445,13 +447,13 @@ export function multinomSummary(fit: MultinomResult): MultinomSummaryResult {
   const n = fit.n, ll = fit.logLik, l0 = nullFit;
   // -expm1: 1 - exp(x) loses every digit when x is tiny (weights near 1e-200 give a log-likelihood near 1e-198)
   const coxSnell = -Math.expm1((2 / n) * (l0 - ll));
-  return {
+  return reported("multinomSummary", {
     coefficients: coefficients.map((r) => r.slice()), se: se.map((r) => r.slice()), zValue,
     pValue: zValue.map((row) => row.map((z) => 2 * pnorm(-Math.abs(z)))),
     oddsRatios: coefficients.map((row) => row.map(Math.exp)),
     deviance: fit.deviance, aic: fit.aic, logLik: ll, nullLogLik: l0, mcFadden: 1 - ll / l0, coxSnell,
-    nagelkerke: coxSnell / -Math.expm1((2 / n) * l0),
-  };
+    nagelkerke: coxSnell / -Math.expm1((2 / n) * l0), warnings: fit.warnings.slice(),
+  }, fit);
 }
 
 /** The maximised log-likelihood of the intercept-only model: the weighted proportions of the levels */
@@ -473,6 +475,8 @@ export interface MultinomVcovResult {
   vcov: number[][];
   /** Row and column names, `"B:(Intercept)"`, `"B:x1"`, ... */
   names: string[];
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
 }
 
 /**
@@ -480,7 +484,7 @@ export interface MultinomVcovResult {
  * @category Regression
  */
 export function multinomVcov(fit: MultinomResult): MultinomVcovResult {
-  return { vcov: fit.vcov.map((r) => r.slice()), names: fit.parameterNames.slice() };
+  return reported("multinomVcov", { vcov: fit.vcov.map((r) => r.slice()), names: fit.parameterNames.slice(), warnings: fit.warnings.slice() }, fit);
 }
 
 /**
@@ -505,6 +509,8 @@ export interface MultinomConfintResult {
   upper: number[][];
   /** The confidence level. */
   level: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
 }
 
 /**
@@ -517,11 +523,11 @@ export function multinomConfint(fit: MultinomResult, options: MultinomConfintOpt
   const { level = 0.95 } = options;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be between 0 and 1");
   const z = qnorm((1 + level) / 2);
-  return {
+  return reported("multinomConfint", {
     lower: fit.coefficients.map((row, k) => row.map((c, j) => c - z * fit.se[k]![j]!)),
     upper: fit.coefficients.map((row, k) => row.map((c, j) => c + z * fit.se[k]![j]!)),
-    level,
-  };
+    level, warnings: fit.warnings.slice(),
+  }, fit);
 }
 
 /**
@@ -605,6 +611,8 @@ export interface MultinomAnovaResult {
   lrStat: number[];
   /** Upper chi-squared p-values (NaN for the first). */
   pValue: number[];
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fits. */
+  warnings: string[];
 }
 
 /**
@@ -618,7 +626,7 @@ export function multinomAnova(...fits: MultinomResult[]): MultinomAnovaResult {
   if (fits.some((f) => f.n !== n || f.levels.length !== K)) throw new RangeError("the models must be fitted to the same data");
   const rows = fits.map((f) => ({ f, residDf: n * (K - 1) - f.edf }))
     .sort((a, b) => b.residDf - a.residDf);
-  const out: MultinomAnovaResult = { model: [], residDf: [], residDev: [], test: [], df: [], lrStat: [], pValue: [] };
+  const out: MultinomAnovaResult = { model: [], residDf: [], residDev: [], test: [], df: [], lrStat: [], pValue: [], warnings: [...new Set(fits.flatMap((f) => f.warnings))] };
   rows.forEach(({ f, residDf }, i) => {
     const rhs = f.model.formula.slice(f.model.formula.indexOf("~") + 1).trim().replace(/\s+/g, " ");
     out.model.push(rhs); out.residDf.push(residDf); out.residDev.push(f.deviance);
@@ -628,5 +636,5 @@ export function multinomAnova(...fits: MultinomResult[]): MultinomAnovaResult {
     out.test.push(`${i} vs ${i + 1}`); out.df.push(df); out.lrStat.push(lr);
     out.pValue.push(pchisq(lr, df, { lowerTail: false }));
   });
-  return out;
+  return reported("multinomAnova", out, ...fits);
 }

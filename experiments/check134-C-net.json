@@ -1,0 +1,206 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "netmeta": "3.7.0",
+  "res": {
+    "net_loop": {
+      "ok": true,
+      "warnings": []
+    },
+    "netrank_loop": {
+      "ok": true,
+      "warnings": []
+    },
+    "netsplit_loop": {
+      "ok": true,
+      "warnings": []
+    },
+    "decomp_loop": {
+      "ok": true,
+      "warnings": []
+    },
+    "measures_loop": {
+      "ok": true,
+      "warnings": []
+    },
+    "league_loop": {
+      "ok": true,
+      "warnings": []
+    },
+    "tau2_loop": {
+      "ok": true,
+      "warnings": []
+    },
+    "net_star": {
+      "ok": true,
+      "warnings": []
+    },
+    "netrank_star": {
+      "ok": true,
+      "warnings": []
+    },
+    "netsplit_star": {
+      "ok": true,
+      "warnings": []
+    },
+    "decomp_star": {
+      "ok": true,
+      "warnings": []
+    },
+    "measures_star": {
+      "ok": true,
+      "warnings": []
+    },
+    "league_star": {
+      "ok": true,
+      "warnings": []
+    },
+    "tau2_star": {
+      "ok": true,
+      "warnings": []
+    },
+    "net_star1": {
+      "ok": true,
+      "warnings": []
+    },
+    "netrank_star1": {
+      "ok": true,
+      "warnings": []
+    },
+    "netsplit_star1": {
+      "ok": true,
+      "warnings": []
+    },
+    "decomp_star1": {
+      "ok": true,
+      "warnings": []
+    },
+    "measures_star1": {
+      "ok": true,
+      "warnings": []
+    },
+    "league_star1": {
+      "ok": true,
+      "warnings": []
+    },
+    "tau2_star1": {
+      "ok": true,
+      "warnings": []
+    },
+    "net_consistent": {
+      "ok": true,
+      "warnings": []
+    },
+    "netrank_consistent": {
+      "ok": true,
+      "warnings": []
+    },
+    "netsplit_consistent": {
+      "ok": true,
+      "warnings": []
+    },
+    "decomp_consistent": {
+      "ok": true,
+      "warnings": []
+    },
+    "measures_consistent": {
+      "ok": true,
+      "warnings": []
+    },
+    "league_consistent": {
+      "ok": true,
+      "warnings": []
+    },
+    "tau2_consistent": {
+      "ok": true,
+      "warnings": []
+    },
+    "net_three": {
+      "ok": true,
+      "warnings": []
+    },
+    "netrank_three": {
+      "ok": true,
+      "warnings": []
+    },
+    "netsplit_three": {
+      "ok": true,
+      "warnings": []
+    },
+    "decomp_three": {
+      "ok": true,
+      "warnings": []
+    },
+    "measures_three": {
+      "ok": true,
+      "warnings": []
+    },
+    "league_three": {
+      "ok": true,
+      "warnings": []
+    },
+    "tau2_three": {
+      "ok": true,
+      "warnings": []
+    },
+    "net_na": {
+      "ok": true,
+      "warnings": ["Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis."]
+    },
+    "net_se0": {
+      "ok": true,
+      "warnings": ["Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis."]
+    },
+    "net_disconnected": {
+      "error": "Network consists of 2 separate sub-networks.\n  Use R function 'netconnection' to identify sub-networks.",
+      "warnings": []
+    },
+    "net_same": {
+      "error": "Treatments must be different (arguments 'treat1' and 'treat2').",
+      "warnings": []
+    },
+    "pairwise_OR": {
+      "ok": true,
+      "warnings": []
+    },
+    "pairwise_RR": {
+      "ok": true,
+      "warnings": []
+    },
+    "pairwise_RD": {
+      "ok": true,
+      "warnings": []
+    },
+    "pairwise_allevents": {
+      "ok": true,
+      "warnings": []
+    },
+    "pairwise_MD_sd0": {
+      "ok": true,
+      "warnings": []
+    },
+    "netconnection": {
+      "ok": true,
+      "warnings": []
+    },
+    "netcomb": {
+      "ok": true,
+      "warnings": []
+    },
+    "discomb": {
+      "ok": true,
+      "warnings": []
+    },
+    "discomb_disc": {
+      "ok": true,
+      "warnings": ["The following components are not uniquely identifiable: 'C', 'D'"]
+    },
+    "metamean_both": {
+      "ok": true,
+      "warnings": ["NaNs produced", "Studies with non-positive standard deviation get no weight in meta-analysis."]
+    },
+    "metamean_both_same": {
+      "ok": true,
+      "warnings": ["NaNs produced", "Studies with non-positive standard deviation get no weight in meta-analysis."]
+    }
+  }
+}

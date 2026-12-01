@@ -8,7 +8,7 @@ import { qcauchy } from "../distributions/cauchy.js";
 import { pchisq } from "../distributions/chisq.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { optim } from "../optim/optim.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
 import { attachFormulaInfo, formulaModelInfo, predictionState, setFormulaState } from "./formulaPredict.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
@@ -684,11 +684,11 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
     return logLikelihood;
   };
   const evaluate = (theta: number[]) => polrDerivatives(scaledX, y, weights, offset, k, method, theta);
-  const fit = optim(theta0, objective, {
+  const fit = unreported(() => optim(theta0, objective, {
     method: "BFGS",
     gr: (theta) => evaluate(theta).gradient,
     control: { maxit: options.maxit ?? 2000, reltol: options.reltol ?? 1e-15 },
-  });
+  }));
   // BFGS supplies a robust starting point; the exact score and observed Hessian finish the fit.
   // Its iteration-limit code is not decisive if the Newton refinement reaches the score tolerance.
   // The score is a sum of weighted row contributions, so its absolute scale
@@ -930,11 +930,11 @@ function profileConstrainedFit(
   let usedBfgs = false;
   const bfgsFallback = (): boolean => {
     try {
-      const result = optim(point, (candidate) => evaluate(candidate).value, {
+      const result = unreported(() => optim(point, (candidate) => evaluate(candidate).value, {
         method: "BFGS",
         gr: (candidate) => evaluate(candidate).gradient,
         control: { maxit: 1000, reltol: 1e-14 },
-      });
+      }));
       if (!result.par.every(Number.isFinite)) return false;
       point = result.par;
       current = evaluate(point);

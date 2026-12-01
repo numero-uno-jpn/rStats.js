@@ -10,7 +10,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { factorLabels, compareLabels, type GroupLabel } from "../htest/groups.js";
 import { levelText } from "../internal/levels.js";
-import { reported, Warnings } from "../internal/warnings.js";
+import { reported, Warnings, unreported } from "../internal/warnings.js";
 import { sum } from "../internal/summary.js";
 import { solve } from "../linalg/solve.js";
 import { survfit } from "./survival.js";
@@ -49,6 +49,8 @@ export interface CumincTest {
   cause: string;
   /** The chi-squared statistic (NaN if the covariance is singular). */
   stat: number;
+  /** Alias of `stat`: the same value. */
+  statistic: number;
   /** The degrees of freedom, the number of groups less one. */
   df: number;
   /** The upper-tail p-value of `stat`. */
@@ -93,6 +95,11 @@ export interface TimepointsResult {
   est: number[][];
   /** The estimated variance of `est`, laid out the same way. */
   var: number[][];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the cuminc result.
+   * timepoints gives none of its own (experiments/check134-C2-misc.json).
+   */
+  warnings: string[];
 }
 
 interface CompetingRow {
@@ -203,7 +210,7 @@ export function cuminc(
       // genuinely distinct small times are not collapsed (cuminc itself is scale invariant).
       const timeScale = maxTime > 0 && maxTime < 1
         ? 2 ** Math.min(1023, Math.ceil(-Math.log2(maxTime))) : 1;
-      const km = survfit(rr.map((r) => r.time * timeScale), rr.map((r) => (r.status === cencodeValue ? 0 : 1)));
+      const km = unreported(() => survfit(rr.map((r) => r.time * timeScale), rr.map((r) => (r.status === cencodeValue ? 0 : 1))));
       const times = [0];
       const ests = [0];
       const vars = [0];
@@ -365,7 +372,7 @@ function grayTests(rows: readonly CompetingRow[], groups: readonly GroupLabel[],
     } catch {
       statistic = NaN; pValue = NaN;
     }
-    out.push({ cause: levelText(cause), stat: statistic, df, pValue });
+    out.push({ cause: levelText(cause), stat: statistic, statistic, df, pValue });
   }
   return out;
 }
@@ -400,7 +407,7 @@ export function timepoints(fit: CumincResult, times: readonly number[]): Timepoi
     }
     est.push(erow); variance.push(vrow);
   }
-  return { curveNames: fit.curves.map((c) => c.name), times: ts, est, var: variance };
+  return reported("timepoints", { curveNames: fit.curves.map((c) => c.name), times: ts, est, var: variance, warnings: fit.warnings.slice() }, fit);
 }
 
 /** Time-dependent covariate transformation for {@link crr}.
@@ -593,7 +600,7 @@ export function crr(
   const maxAbsTime = t.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   const timeScale = maxAbsTime > 0 && maxAbsTime < 1
     ? 2 ** Math.min(1023, Math.ceil(-Math.log2(maxAbsTime))) : 1;
-  const censorFit = survfit(t.map((v) => v * timeScale), s.map((v) => (v === cencodeValue ? 1 : 0)));
+  const censorFit = unreported(() => survfit(t.map((v) => v * timeScale), s.map((v) => (v === cencodeValue ? 1 : 0))));
   const censorBefore = (u: number): number => {
     const scaledU = u * timeScale;
     let g = 1;

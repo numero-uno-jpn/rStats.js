@@ -4,6 +4,7 @@
 // the admissible region of chapter 10 and the forecast variances of chapter 6. No R or package source was read.
 
 import { optim } from "../optim/optim.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { qnorm } from "../distributions/normal.js";
 import { rnorm } from "../random/continuous.js";
 import { setSeed } from "../random/rng.js";
@@ -362,11 +363,11 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
       const before = v;
       if (bounds === "usual") {
         try {
-          const r = optim(u, boxed, { method: "L-BFGS-B", lower: lo, upper: hi, control: { factr: 1, ndeps: 1e-7 } });
+          const r = unreported(() => optim(u, boxed, { method: "L-BFGS-B", lower: lo, upper: hi, control: { factr: 1, ndeps: 1e-7 } }));
           if (r.value < v) { v = r.value; u = r.par; }
         } catch { /* dropped */ }
       }
-      const r2 = optim(u, objective, { method: "Nelder-Mead", control: { maxit: 4000, reltol: 1e-14 } });
+      const r2 = unreported(() => optim(u, objective, { method: "Nelder-Mead", control: { maxit: 4000, reltol: 1e-14 } }));
       if (r2.value < v) { v = r2.value; u = r2.par; }
       if (!(before - v > 1e-12 * Math.max(1, Math.abs(v)))) break;
     }
@@ -375,7 +376,7 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
   let best: number[] | null = null; let bestV = Infinity;
   for (const st of starts) {
     if (!Number.isFinite(objective(st))) continue;
-    const r = optim(st, objective, { method: "Nelder-Mead", control: { maxit: 2000, reltol: 1e-10 } });
+    const r = unreported(() => optim(st, objective, { method: "Nelder-Mead", control: { maxit: 2000, reltol: 1e-10 } }));
     const [u, v] = refine(r.par, r.value);
     if (v < bestV) { bestV = v; best = u; }
   }
@@ -465,6 +466,8 @@ export interface EtsResult {
   lambda: number | null;
   /** Whether the back-transformation was bias-adjusted. */
   biasadj: boolean;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 function methodName(spec: EtsSpec): string {
@@ -491,7 +494,7 @@ function finish(y: readonly number[], f: FitOut, nmse: number, lambda: number | 
   const fittedZ = f.filter.mu;
   const fitted = lambda === null ? fittedZ.slice() : invBoxCox(fittedZ, lambda, { biasadj, fvar: sigma2 });
   return { spec: f.spec, method: methodName(f.spec), par: f.par, nParams: p, loglik, aic, bic, aicc, sigma2, mse, amse,
-    fitted, residuals: f.filter.e.slice(), states: f.filter.states, x, lambda, biasadj };
+    fitted, residuals: f.filter.e.slice(), states: f.filter.states, x, lambda, biasadj, warnings: [] };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -542,6 +545,9 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const errs: EtsError[] = model[0] === "Z" ? (additiveOnly || !positive ? ["A"] : ["A", "M"]) : [model[0] as EtsError];
   const trends: EtsTrend[] = model[1] === "Z" ? (options.allowMultiplicativeTrend && !additiveOnly && positive ? ["N", "A", "M"] : ["N", "A"]) : [model[1] as EtsTrend];
   const seasonal = m0 > 1 && m0 <= 24;
+  // forecast's warning when the seasonal component is to be chosen (Z) at a period above 24 (experiments/
+  // check134-C-log.md, 4: not for N; a seasonal letter A or M is an error in R)
+  const warnings = m0 > 24 && model[2] === "Z" ? ["I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts."] : [];
   const seasons: EtsSeason[] = model[2] === "Z" ? (!seasonal ? ["N"] : additiveOnly || !positive ? ["N", "A"] : ["N", "A", "M"]) : [model[2] as EtsSeason];
   const fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>> = {};
   for (const k of ["alpha", "beta", "gamma", "phi"] as const) if (options[k] !== undefined) fixed[k] = options[k]!;
@@ -566,7 +572,7 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
     const start = { alpha: 0.5, ...(trend !== "N" ? { beta: 0.05 } : {}), ...(season !== "N" ? { gamma: 0.05 } : {}), ...(spec.damped ? { phi: 0.95 } : {}), ...fixed };
     const f = fitModel(zs, spec, start, init);
     if (!f) throw new Error("ets: no model able to be fitted");
-    return unscaleFit(finish(zs, { ...f, nParams: Object.keys(start).length - Object.keys(fixed).length + 1 + (trend !== "N" ? 1 : 0) + (season !== "N" ? m0 - 1 : 0) }, nmse, null, false, zs), c, lambda, biasadj, x, sh);
+    return withEtsWarnings(unscaleFit(finish(zs, { ...f, nParams: Object.keys(start).length - Object.keys(fixed).length + 1 + (trend !== "N" ? 1 : 0) + (season !== "N" ? m0 - 1 : 0) }, nmse, null, false, zs), c, lambda, biasadj, x, sh), warnings);
   }
   // short series as R's (log 107-108): with n <= m the seasonal component is dropped; a model with n <= npars + 4
   // (npars = the smoothing parameters and the initial states) is not fitted by the likelihood but by the one-step
@@ -628,7 +634,13 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   if (!best) { let mse = Infinity; for (const f of fits) if (f.simple && f.r.mse < mse) { mse = f.r.mse; best = f.r; } }
   if (!best && firstError) throw firstError;
   if (!best) throw new Error("ets: no model able to be fitted");
-  return unscaleFit(best, c, lambda, biasadj, x, sh);
+  return withEtsWarnings(unscaleFit(best, c, lambda, biasadj, x, sh), warnings);
+}
+
+/** The fit with ets's warnings, passed to the handler (the same object: a fit far from unit scale is registered) */
+function withEtsWarnings(fit: EtsResult, warnings: string[]): EtsResult {
+  fit.warnings = warnings;
+  return reported("ets", fit);
 }
 
 /** Fits a given model with given smoothing parameters and initial states (no estimation): for ses/holt/hw "simple". */
@@ -668,6 +680,11 @@ export interface EtsForecast {
   method: string;
   /** The forecast variances, one per horizon (when they are analytic). */
   variance?: number[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts
+   * give none of their own (experiments/check134-C-log.md, 3).
+   */
+  warnings: string[];
 }
 
 /**
@@ -696,7 +713,7 @@ export function forecastEts(fit: EtsResult, options: { h?: number; level?: reado
     mean = invBoxCox(mean, lam, { biasadj, ...(variance ? { fvar: variance } : {}) });
     lower = lower.map((r) => invBoxCox(r, lam)); upper = upper.map((r) => invBoxCox(r, lam));
   }
-  return { mean, lower, upper, level, method: fit.method, ...(variance ? { variance } : {}) };
+  return { mean, lower, upper, level, method: fit.method, ...(variance ? { variance } : {}), warnings: fit.warnings.slice() };
 }
 
 /** forecastEts on the fit's own scale, before the inverse Box-Cox transformation. */

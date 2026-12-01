@@ -5,6 +5,7 @@
 
 import { pt } from "../distributions/t.js";
 import { lm } from "../models/lm.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { ar, type ArResult } from "./statsTs.js";
 import { boxTest } from "./statsTs.js";
 import { mstl, seasadj, supsmu, type MstlResult } from "./stl.js";
@@ -288,6 +289,8 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: { 
   parameter: number;
   /** The p-value. */
   pValue: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 } {
   checkOptions(options, DM_TEST_KEYS, "dmTest"); // generated: option-keys.mjs
   const h = options.h ?? 1; const power = options.power ?? 2; const alt = options.alternative ?? "two.sided";
@@ -302,7 +305,8 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: { 
   const k = Math.sqrt((n + 1 - 2 * h + (h * (h - 1)) / n) / n); const statistic = stat0 * k;
   const df = n - 1;
   const pValue = alt === "two.sided" ? 2 * (pt(-Math.abs(statistic), df) as number) : alt === "less" ? (pt(statistic, df) as number) : (pt(statistic, df, { lowerTail: false }) as number);
-  return { statistic, parameter: df, pValue };
+  // (forecast's dm.test gave no warning on the errors of experiments/check134-C-log.md, 3)
+  return reported("dmTest", { statistic, parameter: df, pValue, warnings: [] });
 }
 
 /**
@@ -327,7 +331,7 @@ export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): 
   // y less a large common value (the residuals do not depend on it) and divided by a power of two (exact): the sums of
   // squares stay in range at 1e+-300 and keep their digits at y + 1e15 (log 110); CV and AIC mapped back
   const yc = centred(y0); const sy = powerOfTwoScale(yc); const y = yc.map((v) => v / sy);
-  const f = lm(x as number[][], y as number[], {}); const n = y.length; const k = x[0]!.length;
+  const f = unreported(() => lm(x as number[][], y as number[], {})); const n = y.length; const k = x[0]!.length;
   const X = x.map((r) => [1, ...r]); const p = k + 1;
   const A = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => X.reduce((s, r) => s + r[i]! * r[j]!, 0)));
   const inv = invertSmall(A);
@@ -369,13 +373,15 @@ export function checkresiduals(residuals: readonly number[], options: { frequenc
   pValue: number;
   /** The lag used. */
   lag: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 } {
   checkOptions(options, CHECKRESIDUALS_KEYS, "checkresiduals"); // generated: option-keys.mjs
   const res = residuals.filter(Number.isFinite); const n = res.length; const m = options.frequency ?? 1; const df = options.df ?? 0;
   let lag = m > 1 ? Math.min(2 * m, n / 5) : Math.min(10, n / 5);
   lag = Math.max(df + 3, lag); lag = Math.floor(lag);
-  const r = boxTest(res, { lag, type: "Ljung-Box", fitdf: df });
-  return { statistic: r.statistic, parameter: r.parameter, pValue: r.pValue, lag };
+  const r = unreported(() => boxTest(res, { lag, type: "Ljung-Box", fitdf: df }));
+  return reported("checkresiduals", { statistic: r.statistic, parameter: r.parameter, pValue: r.pValue, lag, warnings: r.warnings });
 }
 
 /** The number of ARMA coefficients of a fit (for checkresiduals' df). */
@@ -441,6 +447,11 @@ export interface SpecArResult {
   order: number;
   /** R's method label, such as "AR (3) spectrum " (with R's trailing space). */
   method: string;
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the {@link ar} fit (made
+   * here or given). spec.ar gives none of its own (experiments/check134-C2-misc.json).
+   */
+  warnings: string[];
 }
 
 /**
@@ -469,7 +480,7 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
     const order = options.order === undefined ? undefined : Math.trunc(options.order);
     if (order !== undefined && order < 1) throw new RangeError("'order.max' must be >= 1");
     if (order !== undefined && order >= x.length) throw new RangeError("'order.max' must be < 'n.obs'");
-    fit = ar(x, { ...(options.method !== undefined ? { method: options.method } : {}), ...(order !== undefined ? { orderMax: order, aic: false } : {}) });
+    fit = unreported(() => ar(x, { ...(options.method !== undefined ? { method: options.method } : {}), ...(order !== undefined ? { orderMax: order, aic: false } : {}) }));
   } else fit = x as ArResult;
   const fr = options.frequency ?? 1;
   const freq = Array.from({ length: nf }, (_, i) => (nf === 1 ? 0 : (0.5 * i) / (nf - 1)));
@@ -478,7 +489,8 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
     for (let k = 0; k < fit.order; k++) { re -= fit.ar[k]! * Math.cos(2 * Math.PI * f * (k + 1)); im += fit.ar[k]! * Math.sin(2 * Math.PI * f * (k + 1)); }
     return fit.varPred / (re * re + im * im) / fr;
   });
-  return { freq: freq.map((f) => f * fr), spec, order: fit.order, method: `AR (${fit.order}) spectrum ` };
+  return reported("specAr", { freq: freq.map((f) => f * fr), spec, order: fit.order, method: `AR (${fit.order}) spectrum `, warnings: fit.warnings.slice() },
+    ...(Array.isArray(x) ? [] : [x]));
 }
 
 /**
@@ -490,7 +502,7 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
  * @category Time series
  */
 export function findfrequency(x: readonly number[]): number {
-  const xs = tsInput(x, "findfrequency", { missing: "allow", minLength: 2 }).filter(Number.isFinite); const res = lm(xs.map((_, t) => [t + 1]), xs, {}).residuals;
+  const xs = tsInput(x, "findfrequency", { missing: "allow", minLength: 2 }).filter(Number.isFinite); const res = unreported(() => lm(xs.map((_, t) => [t + 1]), xs, {})).residuals;
   const { freq, spec } = specAr(res);
   if (Math.max(...spec) <= 10) return 1;
   let jm = 0; for (let j = 1; j < spec.length; j++) if (spec[j]! > spec[jm]!) jm = j;
@@ -537,7 +549,7 @@ export function naInterp(x: readonly number[], options: { frequency?: number } =
   const tm = (n + 1) / 2, ts = n / 2;
   const rowsAll = x.map((_, t) => [...four.map((c) => c[t]!), ...Array.from({ length: deg }, (_, d) => ((t + 1 - tm) / ts) ** (d + 1))]);
   const okIdx = x.map((v, i) => (Number.isNaN(v) ? -1 : i)).filter((i) => i >= 0);
-  const f = lm(okIdx.map((i) => rowsAll[i]!), okIdx.map((i) => x[i]!), {});
+  const f = unreported(() => lm(okIdx.map((i) => rowsAll[i]!), okIdx.map((i) => x[i]!), {}));
   const pred = (r: number[]): number => f.coefficients[0]! + r.reduce((s, v, j) => s + v * f.coefficients[j + 1]!, 0);
   const filled = x.map((v, i) => (Number.isNaN(v) ? pred(rowsAll[i]!) : v));
   const seas = mstl(filled, { frequency: m, robust: true }).seasonal ?? new Array<number>(n).fill(0);

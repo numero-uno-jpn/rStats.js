@@ -16,7 +16,7 @@ import { buildDesign, escalc, withFormula, type ModeratorMatrix } from "../model
 import type { DataFrame } from "../models/modelFrame.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { optim } from "../optim/optim.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
 import { logDensity, logIntegrated, tableMargins, type TableMargins } from "./noncentralHypergeometric.js";
 import type { RmaCorrectionTo } from "./rmaMh.js";
@@ -219,10 +219,10 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
   const k = a.length;
   if ([b, ...(c.length ? [c, d] : [])].some((z) => z.length !== k)) throw new RangeError("variable lengths differ");
   for (let i = 0; i < k; i++) for (const v of [a[i]!, b[i]!, ...(c.length ? [c[i]!, d[i]!] : [])]) if (!(v >= 0) || !Number.isFinite(v)) throw new RangeError("One or more counts or times are negative or missing.");
-  const esc = o.measure === "OR" ? escalc("OR", { ai: a, bi: b, ci: c, di: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true })
-    : o.measure === "IRR" ? escalc("IRR", { x1i: a, t1i: b, x2i: c, t2i: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true })
-      : o.measure === "PLO" ? escalc("PLO", { xi: a, mi: b, add: o.add ?? 0.5, to: o.to ?? "only0" })
-        : escalc("IRLN", { xi: a, ti: b, add: o.add ?? 0.5, to: o.to ?? "only0" });
+  const esc = o.measure === "OR" ? unreported(() => escalc("OR", { ai: a, bi: b, ci: c, di: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))
+    : o.measure === "IRR" ? unreported(() => escalc("IRR", { x1i: a, t1i: b, x2i: c, t2i: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))
+      : o.measure === "PLO" ? unreported(() => escalc("PLO", { xi: a, mi: b, add: o.add ?? 0.5, to: o.to ?? "only0" }))
+        : unreported(() => escalc("IRLN", { xi: a, ti: b, add: o.add ?? 0.5, to: o.to ?? "only0" }));
   for (const w of esc.warnings) warnings.push(w);
   const info = buildDesign(k, o.mods, o.intercept ?? true, o.data);
   for (const w of info.warnings) warnings.push(w);
@@ -281,8 +281,8 @@ function waldDiagonal(theta: number[], w: number[], X: number[][]): number {
 
 /** A GLM fit by rStats.js's glm (R's glm.fit): coefficients, their covariance, the deviance and log-likelihood. */
 function glmFit(X: number[][], y: number[], w: number[], offset: number[], family: "binomial" | "poisson") {
-  const f = glm(X, y, { family, weights: w, offset, intercept: false, epsilon: 1e-12, maxit: 200 });
-  const s = glmSummary(f);
+  const f = unreported(() => glm(X, y, { family, weights: w, offset, intercept: false, epsilon: 1e-12, maxit: 200 }));
+  const s = unreported(() => glmSummary(f));
   return { coef: f.coefficients, cov: s.covUnscaled, deviance: f.deviance, logLik: -f.aic / 2 + f.rank, rank: f.rank };
 }
 
@@ -386,7 +386,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       } else {
         const fx = [...studyCols, ...xcols].join(" + ");
         const data: DataFrame = rows as unknown as DataFrame;
-        const fit = glmer(`y ~ 0 + ${fx} + (0 + gc | study)`, data, { family, weights: family === "binomial" ? "w" : undefined, offset: family === "poisson" ? "off" : undefined, nAGQ } as Parameters<typeof glmer>[2]);
+        const fit = unreported(() => glmer(`y ~ 0 + ${fx} + (0 + gc | study)`, data, { family, weights: family === "binomial" ? "w" : undefined, offset: family === "poisson" ? "off" : undefined, nAGQ } as Parameters<typeof glmer>[2]));
         const ix = fit.fixefNames.map((nm, j) => [nm, j] as const).filter(([nm]) => xcols.includes(nm)).map(([, j]) => j);
         beta = ix.map((j) => fit.fixef[j]!); vb = ix.map((a) => ix.map((b) => fit.vcov[a]![b]!));
         // metafor's log-likelihood of these fits is that of the data given the conditional modes (the saturated
@@ -404,8 +404,8 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       const q = method === "ML" ? 1 : nAGQ;
       if (method === "ML" && nAGQ > 1) warnings.push("Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.");
       const gd: DataFrame = { ...data, ...Object.fromEntries(studyCols.map((sc, j) => [`g${j + 1}`, (rows[sc] as number[]).map((v, r) => v * G[r]!)])) };
-      const satFit = glmer(`y ~ 1 + ${studyCols.map((_, j) => `g${j + 1}`).join(" + ")} + (1 | study)`, gd, opts(q));
-      const eeFit = glmer(`y ~ 1 + ${fx} + (1 | study)`, data, opts(q));
+      const satFit = unreported(() => glmer(`y ~ 1 + ${studyCols.map((_, j) => `g${j + 1}`).join(" + ")} + (1 | study)`, gd, opts(q)));
+      const eeFit = unreported(() => glmer(`y ~ 1 + ${fx} + (1 | study)`, data, opts(q)));
       // R's logLik of a glmer fit with nAGQ > 1 leaves out the saturated model's constant (lme4), which metafor reports
       const full = glmFit(satX, y, w, off, family).logLik;
       const rl = (f: { logLik: number }): number => (q > 1 ? f.logLik - full : f.logLik);
@@ -418,7 +418,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
         sigma2 = eeFit.varCorr[0]!.sd[0]! ** 2; ll = llEE; nPar = 1 + p + 1;
       } else {
         const re = options.cor ? "(1 + gc | study)" : "(1 | study) + (0 + gc | study)";
-        const fit = glmer(`y ~ 1 + ${fx} + ${re}`, data, opts(1));
+        const fit = unreported(() => glmer(`y ~ 1 + ${fx} + ${re}`, data, opts(1)));
         const ix = fit.fixefNames.map((nm, j) => [nm, j] as const).filter(([nm]) => xcols.includes(nm)).map(([, j]) => j);
         beta = ix.map((j) => fit.fixef[j]!); vb = ix.map((a) => ix.map((b2) => fit.vcov[a]![b2]!));
         if (options.cor) { sigma2 = fit.varCorr[0]!.sd[0]! ** 2; tau2 = fit.varCorr[0]!.sd[1]! ** 2; }
@@ -445,7 +445,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       const xcols = names.map((_, j) => `x${j + 1}`);
       const data: Record<string, (number | string)[]> = { y, w, off, study: Array.from({ length: k }, (_, i) => `s${i + 1}`) };
       xcols.forEach((c, j) => { data[c] = X.map((r) => r[j]!); });
-      const fit = glmer(`y ~ 0 + ${xcols.join(" + ")} + (1 | study)`, data as unknown as DataFrame, { family, ...(family === "binomial" ? { weights: "w" } : {}), offset: "off", nAGQ } as Parameters<typeof glmer>[2]);
+      const fit = unreported(() => glmer(`y ~ 0 + ${xcols.join(" + ")} + (1 | study)`, data as unknown as DataFrame, { family, ...(family === "binomial" ? { weights: "w" } : {}), offset: "off", nAGQ } as Parameters<typeof glmer>[2]));
       beta = fit.fixef; vb = fit.vcov; tau2 = fit.varCorr[0]!.sd[0]! ** 2; devGiven = fit.deviance; ll = llSat - fit.deviance / 2; nPar = p + 1;
       for (const m of fit.warnings) warnings.push(m);
     }
@@ -557,7 +557,7 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
     return -s;
   };
   const start = [...ee.beta, 0.3];
-  const o = optim(start, negll, { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } });
+  const o = unreported(() => optim(start, negll, { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } }));
   let par = o.par.slice();
   // compare with tau = 0 (the boundary)
   const atZero = [...ee.beta, 0];

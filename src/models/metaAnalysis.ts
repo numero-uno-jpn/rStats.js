@@ -9,7 +9,7 @@ import { pf } from "../distributions/f.js";
 import { pt, qt } from "../distributions/t.js";
 import { solve } from "../linalg/solve.js";
 import type { MatrixInput } from "../linalg/matrix.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { parseFormula } from "./formula.js";
 import { design } from "./modelMatrix.js";
 import { sharedWeakMap } from "../internal/sharedWeakMap.js";
@@ -833,6 +833,8 @@ export function confintRma(object:RmaResult,options:ConfintRmaOptions={}):{
   "ub.sign":string;
   /** A fixed setting for the smallest tau^2, always "0". */
   "tau2.min":string;
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. confint gives none of its own (experiments/check134-C2-rma.json). */
+  warnings:string[];
 } {
   checkOptions(options, CONFINT_RMA_KEYS, "confintRma"); // generated: option-keys.mjs
   const type=options.type??"QP",level=options.level??object.level,alpha=1-level/100;
@@ -874,7 +876,7 @@ export function confintRma(object:RmaResult,options:ConfintRmaOptions={}):{
   return {random:{dim:[4,3],rowNames:labels,colNames:["estimate","ci.lb","ci.ub"],
     rows:labels.map((_,i)=>({estimate:est[i]!,"ci.lb":low[i]!,"ci.ub":up[i]!}))},
     digits:{est:"4",se:"4",test:"4",pval:"4",ci:"4",var:"4",sevar:"4",fit:"4",het:"4"},
-    "ci.null":false,"lb.sign":"","ub.sign":"","tau2.min":"0"};
+    "ci.null":false,"lb.sign":"","ub.sign":"","tau2.min":"0",warnings:object.warnings.slice()};
 }
 
 /** Predicts the mean effect and its prediction interval at moderator values. Equivalent to `metafor::predict.rma()` in R.
@@ -893,6 +895,8 @@ export function predictRma(object:RmaResult,options:PredictRmaOptions={}):{
   "pi.lb":number|number[];
   /** The upper bounds of the prediction intervals. */
   "pi.ub":number|number[];
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. predict gives none of its own (experiments/check134-C2-rma.json). */
+  warnings:string[];
 } {
   checkOptions(options, PREDICT_RMA_KEYS, "predictRma"); // generated: option-keys.mjs
   const level=options.level??object.level,alpha=1-level/100,p=object.mods[0]!.length;
@@ -916,7 +920,7 @@ export function predictRma(object:RmaResult,options:PredictRmaOptions={}):{
   const piScale=rows.map((_,i)=>Math.sqrt(se[i]!**2+object.tau2));
   return {pred:scalar(pred),se:scalar(se),"ci.lb":scalar(pred.map((z,i)=>z-crit*se[i]!)),
     "ci.ub":scalar(pred.map((z,i)=>z+crit*se[i]!)),"pi.lb":scalar(pred.map((z,i)=>z-piCrit*piScale[i]!)),
-    "pi.ub":scalar(pred.map((z,i)=>z+piCrit*piScale[i]!))};
+    "pi.ub":scalar(pred.map((z,i)=>z+piCrit*piScale[i]!)),warnings:object.warnings.slice()};
 }
 
 /** Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.
@@ -964,14 +968,15 @@ export function regtest(x:readonly number[]|RmaResult,viOrOptions?:readonly numb
     stat=fit.beta[0]!/seTest;se=seLimit;df=y.length-2;
     pv=2*pt(-Math.abs(stat),df);
   } else {
-    fitted=rma(y,v,{method:"REML",mods:z,intercept:true,test:"z"});
+    fitted=unreported(()=>rma(y,v,{method:"REML",mods:z,intercept:true,test:"z"}));
     est=fitted.beta.rows[0]![0]!;se=Array.isArray(fitted.se)?fitted.se[0]!:fitted.se;
     const moderatorZ=Array.isArray(fitted.zval)?fitted.zval[1]!:NaN;
     const moderatorP=Array.isArray(fitted.pval)?fitted.pval[1]!:NaN;
     stat=moderatorZ;df=NaN;pv=moderatorP;
   }
   const crit=model==="lm"?qt(1-(1-level/100)/2,df):qnorm(1-(1-level/100)/2);
-  const warnings:string[]=[];
+  // (the warnings of the meta-regression regtest fits, as R's, then its own)
+  const warnings:string[]=fitted===undefined?[]:fitted.warnings.slice();
   if(model==="lm"&&(!Number.isFinite(stat)||!Number.isFinite(pv)||!Number.isFinite(se)))warnings.push("NaNs produced");
   const out={model,predictor,zval:stat,pval:pv,dfs:df,est,"ci.lb":est-crit*se,"ci.ub":est+crit*se,warnings};
   return reported("regtest",options.retFit&&fitted!==undefined?{...out,fit:fitted}:out);

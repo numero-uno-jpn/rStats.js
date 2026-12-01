@@ -5,6 +5,7 @@
 // (experiments/core129-log.md, section 3). princomp uses the covariance with divisor n (the maximum-likelihood
 // estimate), as its help page says; the eigenvectors' signs are not defined, and rStats.js orients each column so
 // that its largest absolute element is positive (Choice 4 of oracle/core129-behaviour.md; R's signs come from LAPACK).
+import { reported } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { solve } from "../linalg/solve.js";
@@ -193,6 +194,8 @@ export interface PrincompResult {
   nObs: number;
   /** The scores (rows x components), when there are data and `scores` is not false. */
   scores?: number[][];
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 /** Each column of the eigenvectors with its largest absolute element positive (Choice 4) */
@@ -251,9 +254,10 @@ export function princomp(x: MatrixInput | null, options: PrincompOptions = {}): 
   if (e.values.some((v) => v < -10 * Number.EPSILON * Math.abs(e.values[0]!))) throw new RangeError("covariance matrix is not non-negative definite");
   const sdev = e.values.map((v) => Math.sqrt(Math.max(v, 0)));
   const loadings = orient(e.vectors!);
-  const out: PrincompResult = { sdev, loadings, center, scale, nObs };
+  // (R's princomp gave no warning on the data of experiments/check134-C-log.md, 5)
+  const out: PrincompResult = { sdev, loadings, center, scale, nObs, warnings: [] };
   if (rows !== undefined && options.scores !== false && options.covmat === undefined) out.scores = princompScores(out, rows);
-  return out;
+  return reported("princomp", out);
 }
 
 function princompScores(fit: PrincompResult, rows: number[][]): number[][] {
@@ -300,12 +304,14 @@ export function princompSummary(fit: PrincompResult): {
   proportion: number[];
   /** The running sum of `proportion`. */
   cumulative: number[];
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
 } {
   const v = fit.sdev.map((s) => s * s);
   const total = v.reduce((a, b) => a + b, 0);
   const proportion = v.map((x) => x / total);
   let acc = 0;
-  return { sdev: fit.sdev.slice(), proportion, cumulative: proportion.map((x) => (acc += x)) };
+  return reported("princompSummary", { sdev: fit.sdev.slice(), proportion, cumulative: proportion.map((x) => (acc += x)), warnings: (fit.warnings ?? []).slice() }, fit);
 }
 
 /**

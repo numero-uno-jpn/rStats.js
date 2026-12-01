@@ -749,6 +749,11 @@ export interface EmmSummary {
   data: Record<string, (number | string)[]>;
   /** R's annotations (averaging, confidence level, adjustments, scales). */
   messages: string[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the grid (the fit's).
+   * The summaries give none of their own (experiments/emmeans123-*.json, emmeans124-*.json, check134-C2-log.md).
+   */
+  warnings: string[];
 }
 
 const P_ADJUST = ["holm", "hochberg", "hommel", "BH", "BY", "fdr", "bonferroni", "none"];
@@ -1121,7 +1126,7 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     if (tSide !== 0) messages.push(`P values are ${tSide === 1 ? "right" : "left"}-tailed`);
     if (back) messages.push(`Tests are performed on the ${tran!.name} scale`);
   }
-  return { columns, data, messages };
+  return { columns, data, messages, warnings: grid.warnings.slice() };
 }
 
 function adjustMessage(what: string, method: string, fam: number | string, m: number, rank: number | string, noun: string): string {
@@ -1184,7 +1189,7 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
     if (notes.includes("d")) messages.push("d: df1 reduced due to linear dependence");
     if (notes.includes("nonEst")) messages.push("nonEst: not estimable");
   }
-  return { columns, data, messages };
+  return { columns, data, messages, warnings: grid.warnings.slice() };
 }
 
 /** The joint Wald test of some rows of a grid */
@@ -1328,7 +1333,7 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   data["p.value"] = res.map((r) => r.p);
   if (anyE) data.note = res.map((r) => (r.note.includes("e") ? "e" : ""));
   // (rows ordered by the terms, then the by groups, as R: log 6.2)
-  return { columns, data, messages: anyE ? ["e: df1 reduced due to non-estimability"] : [] };
+  return { columns, data, messages: anyE ? ["e: df1 reduced due to non-estimability"] : [], warnings: g.warnings.slice() };
 }
 
 /**

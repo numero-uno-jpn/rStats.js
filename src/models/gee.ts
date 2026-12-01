@@ -21,6 +21,7 @@ const GEEGLM_KEYS = /* @__PURE__ */ new Set([
 ]);
 const GEEGLM_FAMILY_KEYS = ["family", "link", "variance"] as const;
 const GEEGLM_FAMILY_LINK_KEYS = ["power"] as const;
+const GEE_SUMMARY_KEYS = [] as const;
 const GEE_VCOV_KEYS = ["type"] as const;
 const GEE_PREDICT_KEYS = ["newdata", "type", "newoffset"] as const;
 const GEE_ANOVA_KEYS = ["test"] as const;
@@ -229,6 +230,8 @@ export interface GeeVcovResult {
   columns: string[];
   /** Numeric values in the returned summary table. */
   values: number[][];
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
 }
 
 /** Prediction options for a GEE fit.
@@ -253,6 +256,11 @@ export interface GeeAnovaResult {
   columns: ["Df", "X2", "Pr(>Chi)"];
   /** Numeric values in the returned summary table. */
   values: number[][];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the refits of the smaller
+   * models of a sequential table.
+   */
+  warnings: string[];
 }
 
 function zeros(n: number, m: number): number[][] {
@@ -543,6 +551,8 @@ export interface GeeQICResult {
   params: number;
   /** Finite-sample corrected QIC. */
   QICC: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
 }
 
 /**
@@ -722,7 +732,7 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
 export function geeVcov(fit: GeeResult, options: GeeVcovOptions = {}): GeeVcovResult {
   checkOptions(options, GEE_VCOV_KEYS, "geeVcov"); // generated: option-keys.mjs
   const a = options.type === "naive" ? fit.modelCovariance : fit.covariance;
-  return { rows: fit.columnNames, columns: fit.columnNames, values: a.map((r) => r.slice()) };
+  return reported("geeVcov", { rows: fit.columnNames, columns: fit.columnNames, values: a.map((r) => r.slice()), warnings: fit.warnings.slice() }, fit);
 }
 
 /**
@@ -731,6 +741,7 @@ export function geeVcov(fit: GeeResult, options: GeeVcovOptions = {}): GeeVcovRe
  * @category Regression
  */
 export function geeSummary(fit: GeeResult, options: Record<string, never> = {}): GeeSummaryResult {
+  checkOptions(options, GEE_SUMMARY_KEYS, "geeSummary"); // generated: option-keys.mjs
   const values = fit.coefficients.map((estimate, i) => {
     const se = Math.sqrt(fit.covariance[i]![i]!);
     const z = estimate / se;
@@ -843,18 +854,20 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
     return reported("geeAnova", { rows: ["Model"], columns: ["Df", "X2", "Pr(>Chi)"] as ["Df", "X2", "Pr(>Chi)"],
       values: [[test.df, test.statistic, test.p]], warnings: [] }, fit);
   }
-  const rows: string[] = [], values: number[][] = [];
+  // (the warnings of the refits of the smaller models, as R's anova refits them)
+  const rows: string[] = [], values: number[][] = [], refitWarnings = new Warnings();
   for (let j = 0; j < labels.length; j++) {
     const prefix = labels.slice(0, j + 1);
     const rhs = (fit.model.intercept ? "" : "0 + ") + prefix.join(" + ");
     const formula = fit.model.responseVariable + " ~ " + rhs;
-    const prefixFit = j === labels.length - 1 ? fit : refitForAnova(fit, formula);
+    const prefixFit = j === labels.length - 1 ? fit : unreported(() => refitForAnova(fit, formula));
+    if (prefixFit !== fit) for (const w of prefixFit.warnings) refitWarnings.add(w);
     const indices = prefixFit.model.termAssign.map((a, i) => a === j + 1 ? i : -1).filter((i) => i >= 0);
     const test = waldBlock(prefixFit, indices);
     rows.push(labels[j]!);
     values.push([test.df, test.statistic, test.p]);
   }
-  return reported("geeAnova", { rows, columns: ["Df", "X2", "Pr(>Chi)"] as ["Df", "X2", "Pr(>Chi)"], values, warnings: [] }, fit);
+  return reported("geeAnova", { rows, columns: ["Df", "X2", "Pr(>Chi)"] as ["Df", "X2", "Pr(>Chi)"], values, warnings: refitWarnings.list }, fit);
 }
 
 /**
@@ -884,6 +897,6 @@ export function geeQIC(fit: GeeResult): GeeQICResult {
   const k = new Set(fit.clusterIds.map((v) => String(v))).size;
   // The finite-sample correction counts both mean-model and estimated working-correlation parameters.
   const totalParams = p + fit.alpha.length;
-  return { QIC: qic, QICu: qicu, Q: q, CIC: cic, params: p, QICC: k > totalParams + 1
-    ? qic + 2 * totalParams * (totalParams + 1) / (k - totalParams - 1) : NaN };
+  return reported("geeQIC", { QIC: qic, QICu: qicu, Q: q, CIC: cic, params: p, QICC: k > totalParams + 1
+    ? qic + 2 * totalParams * (totalParams + 1) / (k - totalParams - 1) : NaN, warnings: fit.warnings.slice() }, fit);
 }

@@ -22,6 +22,7 @@
 import { lmer, lmerInternals, type LmerResult } from "./lmer.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
 import { add, columnScale, crossMul, identity, mul, scale, symInverse, trace, transpose, zeros, type Mat } from "./emmLinalg.js";
+import { reported, unreported } from "../internal/warnings.js";
 
 /** A variance parameter's G = U S U' (U undefined: the identity, the residual variance) */
 interface Param {
@@ -45,6 +46,11 @@ export interface KenwardRoger {
   W: number[][];
   /** The denominator df for the rows of L (ℓ = rank of L); NaN when they cannot be computed */
   ddf: (L: readonly (readonly number[])[]) => number;
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of its
+   * REML refit (an ML fit). pbkrtest gives none of its own here (experiments/emmeans123-lmer.json).
+   */
+  warnings: string[];
 }
 
 const CACHE = new WeakMap<LmerResult, KenwardRoger>();
@@ -77,9 +83,11 @@ export function kenwardRoger(fit: LmerResult): KenwardRoger {
   if (cached !== undefined) return cached;
   const internals = lmerInternals(fit);
   let reml = fit;
-  if (!internals.reml) reml = lmer(fit.formula, internals.snapshot, { ...internals.options, REML: true });
+  if (!internals.reml) reml = unreported(() => lmer(fit.formula, internals.snapshot, { ...internals.options, REML: true }));
   const ri = lmerInternals(reml);
   const kr = kenwardRogerAt(ri.structure, ri.theta, reml.sigma, internals.reml ? undefined : fit.vcov);
+  kr.warnings = [...new Set([...fit.warnings, ...(reml === fit ? [] : reml.warnings)])];
+  reported("kenwardRoger", kr, fit);
   CACHE.set(fit, kr);
   return kr;
 }
@@ -237,7 +245,7 @@ export function kenwardRogerAt(s: MixedModelStructure, theta: readonly number[],
     return krDf(ell, A1, A2);
   };
 
-  return { vcovAdj: unscale(phiA), vcov: unscale(phi), W: Wreal, ddf };
+  return { vcovAdj: unscale(phiA), vcov: unscale(phi), W: Wreal, ddf, warnings: [] };
 }
 
 /** tr(a b) */

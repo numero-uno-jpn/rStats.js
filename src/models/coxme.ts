@@ -29,7 +29,7 @@ import { pchisq } from "../distributions/chisq.js";
 import type { CoxphFormulaResult } from "./coxph.js";
 import type { GroupLabel } from "../htest/groups.js";
 import { formatR } from "../htest/core/simulate.js";
-import { Warnings, reported } from "../internal/warnings.js";
+import { Warnings, reported, unreported } from "../internal/warnings.js";
 import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
 import { deparseExpr, evalExpr, type Expr } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -1111,6 +1111,11 @@ export interface CoxmeAnovaResult {
   rows: CoxmeAnovaRow[];
   /** For several fits, their formulas. */
   formulas?: string[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fits (with one fit, also
+   * those of the refits of its smaller models). anova.coxme gives none of its own (experiments/check134-C2-misc.json).
+   */
+  warnings: string[];
 }
 
 type CoxphLike = Pick<CoxphFormulaResult, "loglik" | "coefficients" | "formula">;
@@ -1157,17 +1162,19 @@ export function coxmeAnova(...fits: (CoxmeResult | CoxphFormulaResult)[]): Coxme
     if (pieces === undefined) throw new TypeError("the fit was not made by coxme");
     const rows: CoxmeAnovaRow[] = [row("NULL", fit.loglik[0], undefined, 0)];
     let prev = { loglik: fit.loglik[0], df: 0 };
+    const refitWarnings: string[] = fit.warnings.slice();
     const { lhs, fixedTerms, strataTerms, bars, data, options } = pieces;
     let cols = 0;
     fixedTerms.forEach((term, k) => {
       const formula = `${lhs} ~ ${[...fixedTerms.slice(0, k + 1), ...strataTerms, ...bars].join(" + ")}`;
-      const sub = k === fixedTerms.length - 1 ? fit : fitCoxme(formula, data, options);
+      const sub = k === fixedTerms.length - 1 ? fit : unreported(() => fitCoxme(formula, data, options));
+      for (const w of sub.warnings) if (!refitWarnings.includes(w)) refitWarnings.push(w);
       const nCols = sub.coefNames.length - cols;
       cols = sub.coefNames.length;
       rows.push(row(term, sub.loglik[1], prev, prev.df + nCols));
       prev = { loglik: sub.loglik[1], df: prev.df + nCols };
     });
-    return { rows };
+    return reported("coxmeAnova", { rows, warnings: refitWarnings }, fit);
   }
   const ll = (f: CoxmeResult | CoxphLike): { loglik: number; df: number } =>
     isCoxme(f) ? { loglik: f.loglik[1], df: f.df[0] } : { loglik: f.loglik[f.loglik.length - 1]!, df: f.coefficients.filter((c) => !Number.isNaN(c)).length };
@@ -1178,5 +1185,5 @@ export function coxmeAnova(...fits: (CoxmeResult | CoxphFormulaResult)[]): Coxme
     rows.push(row(String(i + 1), v.loglik, prev, v.df));
     prev = v;
   });
-  return { rows, formulas: fits.map((f) => f.formula ?? "") };
+  return reported("coxmeAnova", { rows, formulas: fits.map((f) => f.formula ?? ""), warnings: [...new Set(fits.flatMap((f) => f.warnings ?? []))] }, ...fits);
 }

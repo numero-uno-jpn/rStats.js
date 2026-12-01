@@ -15,6 +15,8 @@ import { checkOptions } from "../internal/checkOptions.js";
 const RLM_KEYS = /* @__PURE__ */ new Set([
   "method", "psi", "scaleEst", "init", "weights", "wtMethod", "k", "a", "b", "c", "k2", "maxit", "acc",
 ]);
+const RLM_SUMMARY_KEYS = [] as const;
+const RLM_VCOV_KEYS = [] as const;
 const PSI_HUBER_KEYS = ["deriv", "k"] as const;
 const PSI_HAMPEL_KEYS = ["deriv", "a", "b", "c"] as const;
 const PSI_BISQUARE_KEYS = ["deriv", "c"] as const;
@@ -917,6 +919,7 @@ export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}):
 * @category Regression
 */
 export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}): RlmSummaryResult {
+  checkOptions(options, RLM_SUMMARY_KEYS, "rlmSummary"); // generated: option-keys.mjs
  const rows = fit.model.columnNames;
  const values = rows.map((_, i) => {
    const se = Math.sqrt(fit.covariance[i]![i]!);
@@ -939,6 +942,7 @@ export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}):
 * @category Regression
 */
 export function rlmVcov(fit: RlmResult, options: Record<string, never> = {}): RlmVcovResult {
+  checkOptions(options, RLM_VCOV_KEYS, "rlmVcov"); // generated: option-keys.mjs
  return reported("rlmVcov", {
    rows: fit.model.columnNames, columns: fit.model.columnNames,
    values: fit.covariance, warnings: fit.warnings,

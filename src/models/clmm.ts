@@ -9,7 +9,7 @@
 import { pnorm } from "../distributions/normal.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { ldexp } from "../internal/summary.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { optim } from "../optim/optim.js";
 import type { Sample } from "../htest/types.js";
 import { parseFormula, splitBarTerms } from "./formula.js";
@@ -551,7 +551,7 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
       return (negLogLik(up, false) - negLogLik(dn, false)) / (up[j]! - dn[j]!);
     });
   };
-  const o1 = optim(start, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } });
+  const o1 = unreported(() => optim(start, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } }));
   let psi = o1.par;
   // Newton steps on a numerical Hessian, the parameters at a bound held there
   const atBound = (x: readonly number[]): boolean[] => x.map((v, j) => lower[j] === 0 && v <= 1e-8);

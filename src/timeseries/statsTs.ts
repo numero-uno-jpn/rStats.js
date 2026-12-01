@@ -4,6 +4,7 @@
 
 import { pchisq } from "../distributions/chisq.js";
 import { lm } from "../models/lm.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { arima, expandArma, minRootModulus, stationaryCovariance, type ArimaResult } from "./arima.js";
 import { optim } from "../optim/optim.js";
 import { centred, powerOfTwoScale, standardise } from "./scale.js";
@@ -77,13 +78,15 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
   pValue: number;
   /** The name of the test. */
   method: string;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 } {
   checkOptions(options, BOX_TEST_KEYS, "boxTest"); // generated: option-keys.mjs
   const lag = options.lag ?? 1; const type = options.type ?? "Box-Pierce"; const fitdf = options.fitdf ?? 0;
   // divided by a power of two (exact; the statistic does not depend on the scale), so that 1e+-300 works. Missing
   // values as R's (acf with na.pass: the products over the pairs both observed; n the number observed; log 107)
   const v0 = standardise(centred(tsInput(x, "boxTest", { missing: "allow", minLength: 2 })));
-  const missing = v0.some((a) => Number.isNaN(a)); const ra = missing ? acf(v0, { lagMax: lag, naAction: "pass" }).acf : [];
+  const missing = v0.some((a) => Number.isNaN(a)); const ra = missing ? unreported(() => acf(v0, { lagMax: lag, naAction: "pass" })).acf : [];
   const v = v0.filter((a) => !Number.isNaN(a)); const n = v.length; const mean = v.reduce((a, b) => a + b, 0) / n;
   const c0 = v.reduce((a, b) => a + (b - mean) ** 2, 0) / n;
   let q = 0;
@@ -93,7 +96,8 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
   }
   const statistic = type === "Box-Pierce" ? n * q : n * (n + 2) * q;
   const df = lag - fitdf;
-  return { statistic, parameter: df, pValue: pchisq(statistic, df, { lowerTail: false }) as number, method: type === "Box-Pierce" ? "Box-Pierce test" : "Box-Ljung test" };
+  // (R's Box.test gives no warning: experiments/check134-C-log.md, 3)
+  return reported("boxTest", { statistic, parameter: df, pValue: pchisq(statistic, df, { lowerTail: false }) as number, method: type === "Box-Pierce" ? "Box-Pierce test" : "Box-Ljung test", warnings: [] });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -143,6 +147,8 @@ export interface DecomposeResult {
   figure: number[];
   /** The kind of decomposition. */
   type: "additive" | "multiplicative";
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 /**
@@ -168,7 +174,8 @@ export function decompose(x: readonly number[], options: { frequency: number; ty
   figure = figure.map((v) => (type === "additive" ? v - mean : v / mean));
   const seasonal = x.map((_, i) => figure[i % f]!);
   const random = x.map((v, i) => (type === "additive" ? v - seasonal[i]! - trend[i]! : v / (seasonal[i]! * trend[i]!)));
-  return { x: x.slice(), seasonal, trend, random, figure, type };
+  // (R's decompose gives no warning: experiments/check134-C-log.md, 3)
+  return reported("decompose", { x: x.slice(), seasonal, trend, random, figure, type, warnings: [] });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -202,6 +209,11 @@ export interface ArResult {
   orderMax: number;
   /** The series (for predictions). */
   x: number[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): for "mle", those of the arima0 fits
+   * of the orders.
+   */
+  warnings: string[];
 }
 
 /**
@@ -218,13 +230,13 @@ export function ar(x: readonly number[], options: { method?: "yule-walker" | "bu
   // far from unit scale (the squares near the ends of the range), the fit of x / c for a power of two c (exact), mapped
   // back (1.20.0, log 104); at ordinary scales the series itself (the MLE's optimiser is R's)
   const c = powerOfTwoScale(x.map(Number));
-  if (Math.abs(Math.log2(c)) <= 200) return arFit(x, options);
+  if (Math.abs(Math.log2(c)) <= 200) return reported("ar", arFit(x, options));
   const r = arFit(x.map((v) => Number(v) / c), options);
   const out = { ...r, varPred: r.varPred * c * c, xMean: r.xMean * c, ...(r.xIntercept !== undefined ? { xIntercept: r.xIntercept * c } : {}),
     residuals: r.residuals.map((v) => v * c), x: x.map(Number) };
   // the standardised variance kept for predictAr's standard errors, in range where varPred itself is not (log 110)
   AR_SCALED.set(out, { varPred: r.varPred, c });
-  return out;
+  return reported("ar", out);
 }
 
 const AR_SCALED = new WeakMap<ArResult, { varPred: number; c: number }>();
@@ -252,7 +264,7 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
       }
       const order = pickOrder(aicAll); const coef = coefs[order]!;
       // var.pred = v_p n / (n - (p + 1)) (log 10)
-      return { order, ar: coef, varPred: (vs[order]! * n) / (n - (order + 1)), xMean, aic: rel(aicAll), partialacf: pacf, residuals: residualsOf(coef, xMean), method: "Yule-Walker", orderMax, x: xs };
+      return { order, ar: coef, varPred: (vs[order]! * n) / (n - (order + 1)), xMean, aic: rel(aicAll), partialacf: pacf, residuals: residualsOf(coef, xMean), method: "Yule-Walker", orderMax, x: xs, warnings: [] };
     }
     // Burg: forward and backward errors, reflection coefficients (log 11)
     const varMethod = options.varMethod ?? 1;
@@ -272,7 +284,7 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
     const vv = varMethod === 1 ? v1s : v2s;
     const aicB = vv.map((v, k) => n * Math.log(v) + 2 * k);
     const order = pickOrder(aicB); const coef = coefs[order]!;
-    return { order, ar: coef, varPred: vv[order]!, xMean, aic: rel(aicB), partialacf: pacf, residuals: residualsOf(coef, xMean), method: "Burg", orderMax, x: xs };
+    return { order, ar: coef, varPred: vv[order]!, xMean, aic: rel(aicB), partialacf: pacf, residuals: residualsOf(coef, xMean), method: "Burg", orderMax, x: xs, warnings: [] };
   }
   if (method === "ols") {
     // each order on its own n - k rows: aic = n log(RSS_k / (n - k)) + 2k (log 11)
@@ -283,17 +295,18 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
       for (let t = k; t < n; t++) { rows.push(Array.from({ length: k }, (_, j) => z[t - j - 1]!)); resp.push(z[t]!); }
       let coef: number[] = [], intercept: number, rss: number;
       if (k === 0) { intercept = resp.reduce((a, b) => a + b, 0) / resp.length; rss = resp.reduce((a, b) => a + (b - intercept) ** 2, 0); }
-      else { const f = lm(rows, resp, {}); intercept = f.coefficients[0]!; coef = f.coefficients.slice(1); rss = f.residuals.reduce((a, b) => a + b * b, 0); }
+      else { const f = unreported(() => lm(rows, resp, {})); intercept = f.coefficients[0]!; coef = f.coefficients.slice(1); rss = f.residuals.reduce((a, b) => a + b * b, 0); }
       fits.push({ coef, intercept, rss }); aicO.push(n * Math.log(rss / (n - k)) + 2 * k);
     }
     const order = pickOrder(aicO); const ff = fits[order]!;
-    return { order, ar: ff.coef, varPred: ff.rss / (n - order), xMean, xIntercept: ff.intercept, aic: rel(aicO), residuals: residualsOf(ff.coef, xMean, ff.intercept), method: "Unconstrained LS", orderMax, x: xs };
+    return { order, ar: ff.coef, varPred: ff.rss / (n - order), xMean, xIntercept: ff.intercept, aic: rel(aicO), residuals: residualsOf(ff.coef, xMean, ff.intercept), method: "Unconstrained LS", orderMax, x: xs, warnings: [] };
   }
   // mle: arima0 for each order (log 12)
-  const fits = Array.from({ length: orderMax + 1 }, (_, k) => arima0(xs, { order: [k, 0, 0], includeMean: demean }));
+  const fits = Array.from({ length: orderMax + 1 }, (_, k) => unreported(() => arima0(xs, { order: [k, 0, 0], includeMean: demean })));
   const aicM = fits.map((f) => f.aic); const order = pickOrder(aicM); const ff = fits[order]!;
   const mean = demean ? ff.coef[ff.coef.length - 1]! : 0;
-  return { order, ar: ff.coef.slice(0, order), varPred: ff.sigma2, xMean: mean, aic: rel(aicM), residuals: residualsOf(ff.coef.slice(0, order), mean), method: "MLE", orderMax, x: xs };
+  return { order, ar: ff.coef.slice(0, order), varPred: ff.sigma2, xMean: mean, aic: rel(aicM), residuals: residualsOf(ff.coef.slice(0, order), mean), method: "MLE", orderMax, x: xs,
+    warnings: [...new Set(fits.flatMap((f) => f.warnings))] };
 }
 
 /**
@@ -376,7 +389,7 @@ export function arima0(x: readonly number[], options: { order?: readonly [number
   for (let k = 0; k < seasonal[1]; k++) w = w.slice(s).map((v, i) => v - w[i]!);
   const includeMean = (options.includeMean ?? true) && order[1] + seasonal[1] === 0;
   // the exact fit (arima's) as the start, then the arima0 likelihood optimised from there
-  const fit = arima(w, { order: [order[0], 0, order[2]], seasonal: { order: [seasonal[0], 0, seasonal[2]], period: s }, frequency: s, includeMean, method: "ML" });
+  const fit = unreported(() => arima(w, { order: [order[0], 0, order[2]], seasonal: { order: [seasonal[0], 0, seasonal[2]], period: s }, frequency: s, includeMean, method: "ML" }));
   const [p, q, P, Q] = [order[0], order[2], seasonal[0], seasonal[2]];
   const narma = p + q + P + Q;
   const obj = (c: readonly number[]): number => {
@@ -387,18 +400,21 @@ export function arima0(x: readonly number[], options: { order?: readonly [number
     const f = arima0Filter(w.map((v) => v - mu), phi, theta, delta);
     return 0.5 * Math.log(f.ssq / f.n) + (0.5 * f.sumlog) / f.n;
   };
-  let coef = fit.coef.slice();
+  let coef = fit.coef.slice(); let code = 0;
   if (delta > 0 && coef.length > 0) {
     let best = obj(coef);
     for (let round = 0; round < 3; round++) {
-      const r = optim(coef, (c) => { const v = obj(c); return Number.isFinite(v) ? v : 1e300; }, { method: "Nelder-Mead", control: { reltol: 1e-14, maxit: 5000 } });
-      if (!(r.value < best - 1e-15)) break; best = r.value; coef = r.par;
+      const r = unreported(() => optim(coef, (c) => { const v = obj(c); return Number.isFinite(v) ? v : 1e300; }, { method: "Nelder-Mead", control: { reltol: 1e-14, maxit: 5000 } }));
+      if (!(r.value < best - 1e-15)) break; best = r.value; coef = r.par; code = r.convergence;
     }
   }
+  // R's warning of a convergence code other than 0 (experiments/check134-C-log.md, 3); here only when the last
+  // Nelder-Mead run that improved the fit stopped at its iteration limit (R's single run stops earlier)
+  const warnings = code === 0 ? [] : [`possible convergence problem: optim gave code = ${code}`];
   const ar = coef.slice(0, p), ma = coef.slice(p, p + q), sar = coef.slice(p + q, p + q + P), sma = coef.slice(p + q + P, narma);
   const { phi, theta } = expandArma(ar, ma, sar, sma, s);
   const mu = includeMean ? coef[narma]! : 0;
   const f = arima0Filter(w.map((v) => v - mu), phi, theta, delta);
   const sigma2 = f.ssq / f.n; const loglik = -0.5 * (f.n * Math.log(2 * Math.PI * sigma2) + f.sumlog + f.n);
-  return { ...fit, coef, sigma2, loglik, aic: -2 * loglik + 2 * (coef.length + 1), residuals: f.resid, arma: [p, q, P, Q, s, order[1], seasonal[1]] };
+  return reported("arima0", { ...fit, coef, sigma2, loglik, aic: -2 * loglik + 2 * (coef.length + 1), residuals: f.resid, arma: [p, q, P, Q, s, order[1], seasonal[1]], warnings });
 }

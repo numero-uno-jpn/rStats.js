@@ -12,6 +12,7 @@
 // controlled by that prior) are left out of the likelihood. The innovations variance is concentrated out.
 
 import { optim, optimHess } from "../optim/optim.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import { powerOfTwoScale } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -129,6 +130,8 @@ export interface ArimaResult {
   xreg: number[][];
   /** Whether a mean was included. */
   includeMean: boolean;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -443,12 +446,12 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   // the fit of x / c for a power of two c (exact), mapped back (log 104). Not at ordinary scales, where the fit is
   // R's: the kappa prior is absolute (the fits at 1e+-150 equal the unit-scale fit to 1e-7, as R's).
   const c = powerOfTwoScale(x);
-  if (Math.abs(Math.log2(c)) <= 200) return arimaFit(x, options);
+  if (Math.abs(Math.log2(c)) <= 200) return reported("arima", arimaFit(x, options));
   const narma0 = (options.order?.[0] ?? 0) + (options.order?.[2] ?? 0) + (() => { const { P, Q } = normalizeSeasonal(options); return P + Q; })();
   const regScale = (v: readonly number[] | undefined): number[] | undefined => v?.map((u, i) => (i >= narma0 ? u / c : u));
   const fs = arimaFit(x.map((v) => v / c), { ...options,
     ...(options.fixed ? { fixed: regScale(options.fixed)! } : {}), ...(options.init ? { init: regScale(options.init)! } : {}) });
-  return unscaleArima(fs, c, x);
+  return reported("arima", unscaleArima(fs, c, x));
 }
 
 const ARIMA_SCALED = new WeakMap<object, { fit: ArimaResult; c: number }>();
@@ -493,6 +496,13 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const kappa = options.kappa ?? 1e6;
   let transformPars = (options.transformPars ?? true) && method !== "CSS";
   if (transformPars && mask.slice(0, p).some((m) => !m) || transformPars && mask.slice(p + q, p + q + P).some((m) => !m)) transformPars = false;
+  // R's warnings (experiments/check134-C-log.md, 4): fixed AR or seasonal AR coefficients with transform.pars (also
+  // for CSS, where it is not used), and a convergence code of the optimiser other than 0 (rStats.js iterates BFGS to
+  // the optimum, where R's single run can stop with code 1)
+  const warnings: string[] = [];
+  if ((options.transformPars ?? true) && (mask.slice(0, p).some((m) => !m) || mask.slice(p + q, p + q + P).some((m) => !m))) {
+    warnings.push("some AR parameters were fixed: setting transform.pars = FALSE");
+  }
   const nCondCss = d + D * s + Math.max(options.nCond ?? 0, p + P * s) - (options.nCond !== undefined ? 0 : 0);
   const nCond = Math.max(options.nCond ?? 0, d + D * s + p + P * s);
   void nCondCss;
@@ -557,7 +567,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     let cur = start.slice(); let code = 0; let last = fn(cur);
     // BFGS to near the optimum (a stricter reltol runs to maxit on the objective's rounding noise), then Newton below
     for (let round = 0; round < 2; round++) {
-      const r = optim(cur, (v) => { const f = fn(v); return Number.isFinite(f) ? f : 1e300; }, { method: "BFGS", control: { reltol: 1e-12, maxit: 500 } });
+      const r = unreported(() => optim(cur, (v) => { const f = fn(v); return Number.isFinite(f) ? f : 1e300; }, { method: "BFGS", control: { reltol: 1e-12, maxit: 500 } }));
       code = r.convergence; const improved = last - r.value; cur = r.par; last = r.value;
       if (!(improved > 1e-15 * Math.max(1, Math.abs(last)))) break;
     }
@@ -653,7 +663,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     const u0 = freeOf(useTrans ? toTransformed(coefNat) : coefNat);
     const g = (u: number[]): number => scale * objective(useTrans ? toNatural(full(u)) : full(u));
     let H: number[][];
-    if ((options.hessian ?? "R") === "R") H = optimHess(u0, g);
+    if ((options.hessian ?? "R") === "R") H = unreported(() => optimHess(u0, g));
     else H = convergedHessian(g, u0);
     const Hinv = invertSymmetric(H);
     if (useTrans) {
@@ -674,8 +684,9 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   }
   const npar = nFree + 1;
   const aic = method === "CSS" ? NaN : -2 * loglik + 2 * npar;
+  if (code !== 0) warnings.push(`possible convergence problem: optim gave code = ${code}`);
   return { coef: coefNat, coefNames, sigma2, varCoef, loglik, aic, arma: [p, q, P, Q, s, d, D], residuals: resid, method,
-    nCond: method === "CSS" ? nCond : 0, nobs, code, mask, model, x, xreg: xreg0, includeMean };
+    nCond: method === "CSS" ? nCond : 0, nobs, code, mask, model, x, xreg: xreg0, includeMean, warnings };
 }
 
 function solveSymmetric(A: number[][], b: number[]): number[] {
@@ -725,6 +736,11 @@ export interface PredictArimaResult {
   pred: number[];
   /** Their standard errors. */
   se: number[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts
+   * give none of their own (experiments/check134-C-log.md, 3).
+   */
+  warnings: string[];
 }
 
 /**
@@ -739,7 +755,7 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: 
   const sc = ARIMA_SCALED.get(fit);
   if (sc) {
     const r = predictArima(sc.fit, nAhead, { ...options, ...(options.sigma2 !== undefined ? { sigma2: options.sigma2 / sc.c / sc.c } : {}) });
-    return { pred: r.pred.map((v) => v * sc.c), se: r.se.map((v) => v * sc.c) };
+    return { pred: r.pred.map((v) => v * sc.c), se: r.se.map((v) => v * sc.c), warnings: fit.warnings.slice() };
   }
   const { phi, theta, delta } = fit.model; let a = fit.model.a.slice(); let P = fit.model.P.map((r) => r.slice());
   const p = phi.length, q = theta.length; const r = Math.max(p, q + 1); const nd = delta.length; const rd = r + nd;
@@ -769,5 +785,5 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: 
     for (let c = 0; c < newx.length; c++) m += reg[k++]! * Number(newx[c]![h]!);
     pred.push(m); se.push(Math.sqrt(sigma2 * F));
   }
-  return { pred, se };
+  return { pred, se, warnings: fit.warnings.slice() };
 }

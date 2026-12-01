@@ -2,7 +2,7 @@
 // and the primal-dual interior-point method of Portnoy and Koenker (1997).
 // This implementation is independently derived from those published equations and public numerical output.
 
-import { reported } from "../internal/warnings.js";
+import { reported, reportWarnings } from "../internal/warnings.js";
 import { qr, qrCoef } from "../linalg/qr.js";
 import { parseFormula } from "./formula.js";
 import { predictionState, setFormulaState } from "./formulaPredict.js";
@@ -1005,7 +1005,7 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
         coefficients.push({ tau: model.tau[k]!, term, estimate: beta[j]!, stdError: NaN, statistic: NaN, pValue: NaN, lower, upper });
       });
     }
-    return { coefficients, se, warnings };
+    return reported("rqSummary", { coefficients, se, warnings }, fit);
   }
   const covariances = model.tau.map((tau) => rqNidCovariance(model, tau, level, warnings));
   const coefficients: RqCoefficientSummary[] = [];
@@ -1018,7 +1018,7 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
     const pValue = 2 * (pt(-Math.abs(statistic), model.y.length - model.columnNames.length) as number);
     coefficients.push({ tau: model.tau[k]!, term, estimate, stdError, statistic, pValue });
   }
-  return { coefficients, ...(options.covariance ? { covariance: covariances } : {}), se, warnings };
+  return reported("rqSummary", { coefficients, ...(options.covariance ? { covariance: covariances } : {}), se, warnings: [...new Set(warnings)] }, fit);
 }
 
 /** Confidence intervals for conditional quantile predictions using nid or direct quantile refits. Equivalent to R's `predict.rq()`.
@@ -1095,7 +1095,9 @@ export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqW
     if (omitted.length === 0 || smallModel.columnNames.some((name) => !model.columnNames.includes(name))) {
       throw new RangeError("the second model must be a strict nested submodel of the first");
     }
-    const covariance = rqNidCovariance(model, model.tau[0]!, 0.95);
+    // the fits' warnings, then anova.rq's own ("n non-positive fis" of its covariance, as summary.rq's)
+    const warnings = [...new Set([...fit.warnings, ...reducedOrJoint.warnings])];
+    const covariance = rqNidCovariance(model, model.tau[0]!, 0.95, warnings);
     const indices = omitted.map((v) => v.i);
     const small = indices.map((i) => indices.map((j) => covariance[i]![j]!));
     const inv = rqInverse(small);
@@ -1105,12 +1107,18 @@ export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqW
     const df = omitted.length;
     const dfResidual = model.y.length - model.columnNames.length;
     const fStatistic = statistic / df;
-    return { statistic: fStatistic, df, dfResidual, pValue: pf(fStatistic, df, dfResidual, { lowerTail: false }) as number, method: "Wald" };
+    return reported("rqAnova", { statistic: fStatistic, df, dfResidual, pValue: pf(fStatistic, df, dfResidual, { lowerTail: false }) as number,
+      method: "Wald" as const, warnings: [...new Set(warnings)] }, fit, reducedOrJoint);
   }
   const model = fit.model;
   const tested = Array.from({ length: model.columnNames.length - 1 }, (_, j) => j + 1);
-  if (reducedOrJoint === false) return tested.map((j) => rqMultiTauWald(fit, [j]));
-  return rqMultiTauWald(fit, tested);
+  if (reducedOrJoint === false) {
+    const tests = tested.map((j) => rqMultiTauWald(fit, [j]));
+    // one call: each distinct warning once to the handler
+    reportWarnings("rqAnova", [...new Set(tests.flatMap((t) => t.warnings))].filter((w) => !fit.warnings.includes(w)));
+    return tests;
+  }
+  return reported("rqAnova", rqMultiTauWald(fit, tested), fit);
 }
 
 /** Result of a quantile-regression Wald comparison.
@@ -1127,6 +1135,11 @@ export interface RqWaldResult {
   pValue: number;
   /** Wald comparison method used for the multi-quantile test. */
   method: "Wald";
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fits, then anova.rq's
+   * "n non-positive fis" (experiments/check134-C2-misc2.json; R then stops where its covariance is singular).
+   */
+  warnings: string[];
 }
 
 function rqMultiTauWald(fit: RqResult, tested: number[]): RqWaldResult {
@@ -1149,7 +1162,8 @@ function rqMultiTauWald(fit: RqResult, tested: number[]): RqWaldResult {
     }
   }
   const q = restrictions.length;
-  const bread = model.tau.map((tau) => rqInverse(rqBread(model, tau, 0.95)));
+  const warnings = fit.warnings.slice();
+  const bread = model.tau.map((tau) => rqInverse(rqBread(model, tau, 0.95, warnings)));
   const meat = rqMeat(model);
   const covariance = Array.from({ length: p * m }, () => new Array<number>(p * m).fill(0));
   for (let a = 0; a < m; a++) for (let b = 0; b < m; b++) {
@@ -1168,5 +1182,6 @@ function rqMultiTauWald(fit: RqResult, tested: number[]): RqWaldResult {
   // R: n m - (the number of restrictions); 148 for n = 50, three taus and one slope, 176 for n = 60 and two slopes
   const dfResidual = model.y.length * m - q;
   const fStatistic = statistic / q;
-  return { statistic: fStatistic, df: q, dfResidual, pValue: pf(fStatistic, q, dfResidual, { lowerTail: false }) as number, method: "Wald" };
+  return { statistic: fStatistic, df: q, dfResidual, pValue: pf(fStatistic, q, dfResidual, { lowerTail: false }) as number, method: "Wald",
+    warnings: [...new Set(warnings)] };
 }

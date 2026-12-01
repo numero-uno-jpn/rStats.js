@@ -1,0 +1,6 @@
+Comparison not considered in network meta-analysis:
+ studlab treat1 treat2 TE seTE
+      s1      A      B NA  0.1
+Comparison not considered in network meta-analysis:
+ studlab treat1 treat2   TE seTE
+      s1      A      B -0.3    0

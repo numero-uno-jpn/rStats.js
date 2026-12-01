@@ -405,8 +405,14 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
   let draws: Effects[];
   let point: Effects | undefined;
   if (!boot) {
-    const vm = robust ? vcovHC(modelM, { type: "HC3" }).vcov : modelCovariance(modelM).vcov;
-    const vy = robust ? vcovHC(modelY, { type: "HC3" }).vcov : modelCovariance(modelY).vcov;
+    // (sandwich's warnings of the HC3 covariances are mediate's, as R's mediate calls vcovHC)
+    const hcOf = (fit: MediationModel): number[][] => {
+      const hc = unreported(() => vcovHC(fit, { type: "HC3" }));
+      for (const w of hc.warnings) if (!warnings.includes(w)) warnings.push(w);
+      return hc.vcov;
+    };
+    const vm = robust ? hcOf(modelM) : modelCovariance(modelM).vcov;
+    const vy = robust ? hcOf(modelY) : modelCovariance(modelY).vcov;
     const A = drawParameters(m.coef, vm, sims, "mediator"), B = drawParameters(y.coef, vy, sims, "outcome");
     const x1 = mediatorRows(ctx, t1), x0 = mediatorRows(ctx, t0);
     // the mediator for all simulations at once, a sims x n matrix filled by column

@@ -12,6 +12,7 @@ import type { LmFormulaResult } from "../models/lm.js";
 import type { GlmFormulaResult } from "../models/glm.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { mean as meanDD, variance } from "../internal/summary.js";
 import { qt, pt } from "../distributions/t.js";
 import { qnorm, pnorm } from "../distributions/normal.js";
@@ -62,6 +63,12 @@ export interface JohnsonNeymanResult {
   modrange: [number, number];
   /** The significance level. */
   alpha: number;
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of the
+   * HC3 covariance with `robust` (sandwich's warning for hat values close to 1). johnson_neyman gives none of its own
+   * (experiments/check134-C2-causal.json).
+   */
+  warnings: string[];
 }
 
 /**
@@ -110,6 +117,11 @@ export interface SimSlopesResult {
   p: number[];
   /** The Johnson-Neyman interval, when asked for. */
   jn?: JohnsonNeymanResult;
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of the
+   * HC3 covariance with `robust`. sim_slopes gives none of its own (experiments/check134-C2-causal.json).
+   */
+  warnings: string[];
 }
 
 interface Parts {
@@ -121,6 +133,8 @@ interface Parts {
   df: number;
   isGlm: boolean;
   w: number[];
+  /** The fit's warnings and those of its HC3 covariance */
+  warnings: string[];
 }
 
 /** The coefficients and covariances of the predictor and the interaction, and the moderator's values on the model's rows */
@@ -134,7 +148,8 @@ function parts(fit: ModerationModel, data: DataFrame, pred: string, modx: string
     throw new RangeError("the model's family is not supported (binomial or gaussian)");
   const inter = [`${pred}:${modx}`, `${modx}:${pred}`].find((k) => names.includes(k));
   if (!names.includes(pred) || inter === undefined) throw new RangeError(`the model has no coefficients '${pred}' and '${pred}:${modx}'`);
-  const cov = robust === "HC3" ? vcovHC(fit, { type: "HC3" }) : modelCovariance(fit);
+  const hc = robust === "HC3" ? unreported(() => vcovHC(fit, { type: "HC3" })) : undefined;
+  const cov = hc ?? modelCovariance(fit);
   const i1 = cov.names.indexOf(pred), i3 = cov.names.indexOf(inter);
   if (i1 < 0 || i3 < 0) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
   const c = fit.coefficients;
@@ -146,6 +161,7 @@ function parts(fit: ModerationModel, data: DataFrame, pred: string, modx: string
   return {
     b1: c[names.indexOf(pred)]!, b3: c[names.indexOf(inter)]!, v11: cov.vcov[i1]![i1]!, v13: cov.vcov[i1]![i3]!,
     v33: cov.vcov[i3]![i3]!, df: fit.dfResidual, isGlm: isGlm && (fit as GlmFormulaResult).family === "binomial", w,
+    warnings: [...new Set([...(fit.warnings ?? []), ...(hc?.warnings ?? [])])],
   };
 }
 
@@ -178,7 +194,7 @@ function jn(q: Parts, alpha: number): JohnsonNeymanResult {
   // interactions reports inside = FALSE when the interval could not be found
   const inside = !failed && A < 0;
   const allSig = !(bounds[0] > lo && bounds[0] < hi) && !(bounds[1] > lo && bounds[1] < hi);
-  return { bounds, inside, failed, allSig, modrange, alpha };
+  return { bounds, inside, failed, allSig, modrange, alpha, warnings: q.warnings.slice() };
 }
 
 /**
@@ -211,7 +227,7 @@ function jn(q: Parts, alpha: number): JohnsonNeymanResult {
  */
 export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: JohnsonNeymanOptions): JohnsonNeymanResult {
   checkOptions(options, JOHNSON_NEYMAN_KEYS, "johnsonNeyman"); // generated: option-keys.mjs
-  return jn(parts(fit, data, options.pred, options.modx, options.robust ?? false), options.alpha ?? 0.05);
+  return reported("johnsonNeyman", jn(parts(fit, data, options.pred, options.modx, options.robust ?? false), options.alpha ?? 0.05), fit);
 }
 
 /**
@@ -262,8 +278,8 @@ export function simSlopes(fit: ModerationModel, data: DataFrame, options: SimSlo
   const p = statistic.map((t) => 2 * (q.isGlm ? (pnorm(-Math.abs(t)) as number) : (pt(-Math.abs(t), q.df) as number)));
   const out: SimSlopesResult = {
     values, estimate, se, lower: estimate.map((e, i) => e - crit * se[i]!), upper: estimate.map((e, i) => e + crit * se[i]!),
-    statistic, statisticName: q.isGlm ? "z" : "t", p,
+    statistic, statisticName: q.isGlm ? "z" : "t", p, warnings: q.warnings.slice(),
   };
   if (options.johnsonNeyman ?? true) out.jn = jn(q, options.jnAlpha ?? 0.05);
-  return out;
+  return reported("simSlopes", out, fit);
 }

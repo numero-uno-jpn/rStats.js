@@ -1,5 +1,6 @@
 // Canonical correlation from the cross-product matrices and their symmetric whitening decompositions.
 
+import { reported } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import { svd } from "../linalg/svd.js";
 import { qr } from "../linalg/qr.js";
@@ -53,6 +54,8 @@ export interface CancorResult {
   xcenter: number[];
   /** Centers applied to the columns of y. */
   ycenter: number[];
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 function cross(a: number[][], b: number[][] = a): number[][] {
   const out = Array.from({ length: a[0]?.length ?? 0 }, () => new Array<number>(b[0]?.length ?? 0).fill(0));
@@ -172,11 +175,13 @@ export function cancor(x: VectorOrMatrix, y: VectorOrMatrix, options: CancorOpti
   const xRows = options.xNames === undefined ? null : px.map((i) => xNames[i]!);
   const yRows = options.yNames === undefined ? null : py.map((i) => yNames[i]!);
   const cor = dec.d.slice(0, ncan);
-  return {
+  // (R's cancor gave no warning on the data of experiments/check134-C-log.md, 5)
+  return reported("cancor", {
     cor,
     xcoef: { rows: xRows, cols: null, values: ax },
     ycoef: { rows: yRows, cols: null, values: by },
     xcenter: xc,
     ycenter: yc,
-  };
+    warnings: [],
+  });
 }
