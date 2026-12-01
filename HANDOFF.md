@@ -39,7 +39,19 @@ npm 1.31.0 (latest)。公開後の確認: jsDelivr 200、Pages の手引き第 9
 新しい main の上へ載せ直した (元の位置は手元のタグ `pre-rebase2/*`、差は 1.31.0 の 34 ファイル)。**次は 1.32.0** (端のケースの
 包括的な点検 → 手引き第 10 章 → 版 → ユーザーの確認 → 公開)。**注意**: distributionProperties の時間の判定は CI で揺らぐ。
 
-**1.32.0 は公開の準備が済んだ (dev/ts-1.32、`562fa439`)、ユーザーの確認待ち:**
+**1.32.0 を公開した** (ユーザーの指示「進めろ」「承認した」): main に squash の `4d063a83`、証拠のタグ `archive/ts-1.32`、
+CI・Pages は 1 回で緑、v1.32.0 → npm 1.32.0 (latest)。公開後の確認: jsDelivr 200、Pages の手引き第 10 章 (英日)・API v1.32.0、
+公開中のデモで R との比較 365/365・エラーなし。Issue #583 を作り、まとめを書いて閉じた。dev/rest-1.33 を新しい main の上へ
+載せ直した (元の位置は手元のタグ `pre-rebase3/rest-1.33`。衝突: demo/examples.json は 1.32.0 の許容 1e-4 の行を残して
+1.33.0 の 2 例を足す、differences/document.json は 1.33.0 の版に D0945 を D0934 の直後へ挿入、CHANGELOG は 1.33.0 の節を
+Unreleased に)。差は 1.32.0 の 35 ファイルだけ、差異の check 通過。
+
+**次は 1.33.0** (最後の版): 下の「1.33.0 の残り」の実装 (ppr、power.free1way.test と rfree1way、free1way の nbins と
+MPL_Jeffreys、Error() 層の proj・modelTables・seContrast、mu ≠ 0 の並べ替え) → 端のケースの包括的な点検 → 手引き第 11 章 →
+版 → ユーザーの確認 → 公開。手元に残っているタグ `pre-rebase/*`・`pre-rebase2/*`・`pre-rebase3/*` (push していない) は、
+消してよいかユーザーに聞く。
+
+**1.32.0 の公開前の作業の記録 (dev/ts-1.32、`562fa439`):**
 - 端のケースの点検 (ログ ts132 12、`test/ts132edge.test.ts`、R の実験 ts132-edge)。直したもの: structTS・tsSmooth を
   (y - y[0]) / 2^k で当てはめて戻す (R は 1e100 で失敗、1e-100 で誤り、1e12 のずらしで 7 % 動く → 差異 D0945 を新設。
   **番号は D0945**: 1.33.0 が D0935〜D0944 を使っているので飛ばした)。UKgas の trend の符号が 52 → 0 (R と同じ) になり試験を
