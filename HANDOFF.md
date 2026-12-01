@@ -78,7 +78,16 @@ arimaSim (R の乱数の流れと一致)、makeArima・Kalman の 4 関数、str
 実装中に分かったこと (oracle の末尾の Notes と log 3 の訂正): ゼロ詰めは自由度に N0/N で入る (予備調査の誤り)、尺度合わせ
 (Decisions 7) の得は小さい、UKgas の trend は同じ分散で符号 52。デモの例 3 件、差異 D0922〜D0934、日本語 API の訳、README・
 CHANGELOG。全体のテスト 737 ファイル・7031 件、ブラウザのデモ 1332 件が通過。
-**次:** 1.33.0 (`oracle/rest133-behaviour.md` の決定どおり) を `dev/rest-1.33` (dev/ts-1.32 の上) で。
+**1.33.0 は作業ブランチ `dev/rest-1.33` (dev/ts-1.32 の上、手元だけ) で大部分を実装** (2026-12-01): `/smoothing` に splines パッケージ
+(bs・ns・predictBasis・splineDesign・interpSpline・periodicSpline・polySpline・predictSpline・backSpline・splineKnots・splineOrder)、
+`/regression` に proj・modelTables・seContrast・replications・alias・dummyCoef・line、`/tests` に free1way・free1waySummary・
+free1wayConfint、`/descriptive` に medpolish。R と照合 (test/rest133*.test.ts)。実装中の設計した探り: 結び目の押し込み (1/8 規則、
+15 例)、backSpline の端 (新しい 40 組で一致)、free1way の同時刻の打ち切り (事象の前: R と完全一致)、free1way の mu と乱数 (見つからず)。
+R の不具合の候補: free1way の並べ替え統計量が options(contrasts) に左右される。デモの例 2 件、差異 D0935〜D0944、README・CHANGELOG。
+**1.33.0 の残り (ユーザーの判断を仰ぐもの):** ppr (Friedman の SMART の移植: 大きい)、power.free1way.test と rfree1way、free1way の
+nbins と MPL_Jeffreys、Error() 層つきの ANOVA の補助関数 (aovStrata に射影を足す作業)、free1way の mu ≠ 0 の並べ替え統計量と
+その区間 (R の規則が見つからず差異として記録)。どれも Decisions の範囲内だが時間の都合で未着手。
+**公開の順:** 1.29.0 → 1.30.0 → 1.31.0 → 1.32.0 → 1.33.0 (積み重ねたブランチ、すべて未 push)。版の番号上げは 1.29.0 の公開後に順に。
 
 ## 差異のデータベース: 分類の見直しとタグ (2026-11-30、セッション 50 の続き、コミットしていない)
 
