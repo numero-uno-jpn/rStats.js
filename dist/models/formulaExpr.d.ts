@@ -1,0 +1,150 @@
+/** A syntactic name (as src/models/formula.ts) */
+export declare const NAME: RegExp;
+/** An expression inside a formula call. */
+export type Expr = {
+    t: "num";
+    v: number;
+} | {
+    t: "str";
+    v: string;
+} | {
+    t: "bool";
+    v: boolean;
+} | {
+    t: "name";
+    v: string;
+} | {
+    t: "call";
+    fn: string;
+    args: {
+        name?: string;
+        value: Expr;
+    }[];
+} | {
+    t: "un";
+    op: "-" | "+" | "!";
+    arg: Expr;
+} | {
+    t: "bin";
+    op: string;
+    l: Expr;
+    r: Expr;
+} | {
+    t: "paren";
+    arg: Expr;
+};
+/** Parses an R expression (a call's text, or a left-hand side). */
+export declare function parseExpr(src: string): Expr;
+/** An expression as R deparses it (the label of a call in a formula). */
+export declare function deparseExpr(e: Expr): string;
+/** The column names an expression uses, in order of first appearance */
+export declare function exprVariables(e: Expr, out?: string[]): string[];
+/** A value of an expression: numbers (NaN missing), logicals or strings (null missing), a factor, or a matrix. */
+export type Value = {
+    k: "num";
+    v: number[];
+} | {
+    k: "lgl";
+    v: (boolean | null)[];
+} | {
+    k: "str";
+    v: (string | null)[];
+} | {
+    k: "fac";
+    levels: string[];
+    codes: number[];
+} | {
+    k: "mat";
+    cols: number[][];
+    names: string[];
+};
+/**
+ * poly()'s coefficients: R's alpha and norm2, here of the recurrence on (x − center) / scale (the orthonormal basis
+ * does not change under that map; it keeps the recurrence in range for x of 1e±300 and accurate for x = 1e15 + small
+ * differences, where R overflows or loses digits: oracle/formula-behaviour.md, log 5)
+ */
+export interface PolyCoefs {
+    alpha: number[];
+    norm2: number[];
+    center: number;
+    scale: number;
+}
+/** What a data-dependent call learned from the data it was fitted on (the state of safe prediction). */
+export type CallState = {
+    kind: "poly";
+    raw: boolean;
+    degree: number[];
+    coefs?: PolyCoefs[];
+}
+/** (`origin` + `offset` is the centre: the deviations from a value of the data, exact for 1e15 + x; log 6) */
+ | {
+    kind: "scale";
+    center: number | null;
+    scale: number | null;
+    origin?: number;
+    offset?: number;
+}
+/** (`origin`: the knots computed and kept as differences from the smallest x, `relKnots`, `relBoundary`; log 6) */
+ | {
+    kind: "ns" | "bs";
+    knots: number[];
+    boundary: [number, number];
+    degree: number;
+    intercept: boolean;
+    origin?: number;
+    relKnots?: number[];
+    relBoundary?: [number, number];
+} | {
+    kind: "factor";
+    levels: string[];
+    given: boolean;
+};
+/** The states of the calls of a formula, by the call's label. A plain object, kept in the fits. */
+export type FormulaState = Record<string, CallState>;
+/** The context of an evaluation */
+export interface EvalContext {
+    data: Readonly<Record<string, ArrayLike<unknown>>>;
+    /** Rows (the length of the columns) */
+    n: number;
+    /** The states learned so far (fit) or given (prediction) */
+    state: FormulaState;
+    /** Whether `state` comes from a fit (prediction: reuse, and new factor levels are an error) */
+    predicting: boolean;
+    warnings: string[];
+}
+/** Evaluates an expression on the context's data. */
+export declare function evalExpr(e: Expr, ctx: EvalContext): Value;
+/** The functions a formula may call */
+export declare const KNOWN_FUNCTIONS: Set<string>;
+/** Throws a SyntaxError ("invalid formula: ...") for a call of a function a formula may not use */
+export declare function checkFunctions(e: Expr): void;
+/** The calls that are only allowed as a whole term or response of some functions */
+export declare const SPECIALS: Set<string>;
+/**
+ * The orthogonal polynomial basis of x (degree columns) by the three-term recurrence on u = (x − center) / scale,
+ * with the coefficients (given: a prediction with the fit's)
+ */
+export declare function polyOrthogonal(x: readonly number[], degree: number, coefs?: PolyCoefs): {
+    cols: number[][];
+    coefs: PolyCoefs;
+};
+/**
+ * The values (or the `deriv`-th derivatives) of all the B-splines of order `ord` on the knots `t` at u, for u in
+ * [t[ord-1], t[ncol]] (the interval containing u, the last closed on the right): de Boor's recurrence.
+ */
+export declare function bsplineValues(t: readonly number[], ord: number, u: number, deriv?: number): number[];
+/** The ns() or bs() basis of x with the given knots (NaN rows stay NaN) */
+export declare function splineBasis(kind: "ns" | "bs", xGiven: readonly number[], s: {
+    knots: number[];
+    boundary: [number, number];
+    degree: number;
+    intercept: boolean;
+    origin?: number;
+    relKnots?: number[];
+    relBoundary?: [number, number];
+}): {
+    cols: number[][];
+    outside: boolean;
+};
+/** The number of rows of a value (for recycling a constant to the data) */
+export declare function valueLength(v: Value): number;
