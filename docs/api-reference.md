@@ -36,6 +36,9 @@ The functions are grouped by subject in the menu.
 - [Analysis guide 7: influence, contingency tables, principal components and two distributions](https://numero-uno-jpn.github.io/rStats.js/docs/guide/07-influence-tables-components.html):
   influence measures of lm and glm, xtabs and proportions (Simpson's paradox), principal components with rotations,
   Mahalanobis distances and weighted covariances, the two-sample Smirnov distribution with ties, the birthday problem.
+- [Analysis guide 8: smoothing](https://numero-uno-jpn.github.io/rStats.js/docs/guide/08-smoothing.html):
+  loess, smoothing splines, running medians and Tukey's smoothers, kernel regression, the super smoother, isotonic
+  regression.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.

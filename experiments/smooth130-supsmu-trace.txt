@@ -1,0 +1,18 @@
+== cars
+smooth(span=0.05, iper=+1) -> (var, cvar) = (0.8, -7)
+smooth(span= 0.2, iper=-1) -> (var, cvar) = (40.5455, 164.617)
+smooth(span= 0.2, iper=+1) -> (var, cvar) = (40.5455, 328.091)
+smooth(span= 0.2, iper=-1) -> (var, cvar) = (40.5455, 119.561)
+smooth(span= 0.5, iper=+1) -> (var, cvar) = (244.296, 1364.85)
+smooth(span= 0.2, iper=-1) -> (var, cvar) = (40.5455, 84.0842)
+smooth(span= 0.2, iper=-1) -> (var, cvar) = (40.5455, 4.22727)
+smooth(span=0.05, iper=-1) -> (var, cvar) = (0.8, 3.93269)
+== jittered
+smooth(span=0.05, iper=+1) -> (var, cvar) = (0.795627, -7.089)
+smooth(span= 0.2, iper=-1) -> (var, cvar) = (40.5266, 13697.8)
+smooth(span= 0.2, iper=+1) -> (var, cvar) = (40.5266, 384.629)
+smooth(span= 0.2, iper=-1) -> (var, cvar) = (40.5266, 70.9212)
+smooth(span= 0.5, iper=+1) -> (var, cvar) = (244.28, 1364.74)
+smooth(span= 0.2, iper=-1) -> (var, cvar) = (40.5266, 24.8594)
+smooth(span= 0.2, iper=-1) -> (var, cvar) = (40.5266, 2.7543)
+smooth(span=0.05, iper=-1) -> (var, cvar) = (0.795627, 3.97179)

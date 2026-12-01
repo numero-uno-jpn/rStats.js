@@ -408,8 +408,8 @@
       },
       "version": "1.30.0",
       "text": {
-        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found).",
-        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。"
+        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found). With tied x and the default span \"cv\" the result\n  differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their\n  rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and \"cv\" without\n  ties agree with R).",
+        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。同じ x があり、span が既定の \"cv\" のときは、結果が R と違います (cars で最大 8.5 %)。狭い帯 (span 0.05) の交差検証の\n  残差がそこで R と違い、その規則は見つかっていません (R の trace で分かる。中間と広い帯の残差、同じ x のある固定の span、\n  同じ x のない \"cv\" は R と同じ)。"
       },
       "functions": [
         "supsmu"
@@ -429,7 +429,9 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/smooth130-log.md"
+        "experiments/smooth130-log.md",
+        "experiments/smooth130-supsmu-cars.R",
+        "experiments/smooth130-supsmu-trace.R"
       ],
       "followUp": [],
       "review": {

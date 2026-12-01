@@ -16,6 +16,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [分析の手引き 5: メタ分析](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/05-meta-analysis.html): 効果量、Mantel-Haenszel と Peto、二項-正規モデル、moderators、多層と多変量のモデル、出版バイアスを示します。
 - [分析の手引き 6: 順位検定の後の事後検定、一致度と診断精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/06-posthoc-agreement-diagnosis.html): Kruskal-Wallis と Friedman の後の Conover・Nemenyi・Dunn、Williams の用量反応の検定、Scheffé の対比、Kendall の W と Bland-Altman、ROC 曲線の比較と研究の計画、管理図を示します。
 - [分析の手引き 7: 影響の診断、分割表、主成分と 2 つの分布](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/07-influence-tables-components.html): lm と glm の影響の診断、xtabs と割合 (Simpson のパラドックス)、主成分と回転、Mahalanobis の距離と重み付きの共分散、同順位のある 2 標本の Smirnov 分布、誕生日問題を示します。
+- [分析の手引き 8: 平滑化](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/08-smoothing.html): loess、平滑化スプライン、移動中央値と Tukey の平滑化、カーネル回帰、スーパースムーザー、単調回帰を示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
 - [R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) と [精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html)。

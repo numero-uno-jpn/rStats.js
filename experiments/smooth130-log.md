@@ -441,3 +441,26 @@ seq(min(x), max(x), length.out = evaluation)) exactly (difference 0); scatter.sm
   and 1e12 exact (x centred first, Choice 12; R is 0.096 off at 1e12). A constant x uses the direct surface (the fitted
   value the mean). loess's statistics through L = H G (the Hermite weights on the vertices' operators) in O(n^2 m): n =
   1500 in 0.5 s (9.6 s before); smooth.spline's leverages from the inverse once: n = 5000 in 1 s (9 s before).
+
+## 10. Found while writing the analysis guide's chapter 8 (2026-12-01, session 52)
+
+Every number of the chapter on R's `cars` and `Nile` was compared with rStats.js (test/guide08.test.ts). Three cars
+results differed; all three were already items of the differences, and two probes give their causes:
+
+- **loess's default statistics** (enp 4.7791 in R, 4.8268 in rStats.js): R's default approximates one.delta (D0902); with
+  `statistics = "exact"` every statistic agrees to 1e-10, and the fitted values and trace of the default fit agree.
+- **smooth.spline with cv = TRUE** (D0911; spar 1.4779 in R, 1.4494 in rStats.js, df 2.0000096 and 2.0000152):
+  smooth130-ss-largespar.R gives df - 2 for spar 1.20, 1.21, ..., 1.50 (cars). The two agree to 3e-6 relative at 1.20 and
+  part steadily, -1e-4 at 1.32, -1e-2 at 1.45, -7 % at 1.50 (rStats.js lower); lambda is the same to 3e-16. The penalty
+  annihilates constants and lines to 1.3e-16 relative (measured), but times lambda (about 1e4) that rounding is a
+  perturbation of the null space comparable to df - 2 near 1.5: both R and rStats.js are rounding-limited there (R's
+  values are not smoother; an extrapolation of df - 2 ~ 1 / lambda from 1.30 gives 6.6e-6 at 1.50, R 6.74e-6, rStats.js
+  6.28e-6). The CV criterion is flat there (349.0315226 at R's spar, 349.0315486 at rStats.js's by R), so Brent's
+  search ends elsewhere. Not pursued (a conditioning limit, not a rule).
+- **supsmu with tied x and span "cv"** (cars: up to 8.5 % off): smooth130-supsmu-cars.R: fixed spans 0.05, 0.2, 0.3, 0.5
+  with the ties agree with R to 1e-14, and "cv" on x made distinct agrees to 7e-14; so the difference is the cross-
+  validation with ties. smooth130-supsmu-trace.R (`trace = TRUE`, documented on the help page) prints for each call of
+  the running-lines smoother the sums (sxx, sxy) of its last window. The smooths of the cross-validated residuals of
+  the midrange (119.561) and woofer (84.0842) agree with |y - fit| / (1 - h); that of the tweeter (span 0.05, five
+  points) does not (R 164.617; the formula 72.34, a refit without the point 95.41, windows extended to whole tie groups
+  58.68, shrunk to whole groups NaN). Two candidates missed: stopped (D0909 updated with this).

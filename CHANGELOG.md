@@ -21,6 +21,14 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   `supsmu` and `lowess` re-exported.
 - `supsmu`: weights (`wt`) and periodic x (`periodic`); the unique x in the result, the fits of tied x averaged.
 
+### Documentation
+
+- **The analysis guide's chapter 8**, English and Japanese (`docs/guide/08-smoothing.md`): loess (predictions, anova,
+  R's approximate and rStats.js's exact statistics), smoothing splines, running medians and Tukey's smoothers, ksmooth,
+  supsmu and isoreg on R's `cars` and `Nile`, every number checked against R (`test/guide08.test.ts`).
+- The differences from R: supsmu with tied x and the default span `"cv"` differs from R (D0909, found while writing
+  the chapter; the cross-validated residuals of the smallest span, whose rule was not found).
+
 ### Fixed
 
 - `supsmu`'s window is min(2k + 1, n) points as R's (one point fewer for an even n before: 3e-2 off at span 1, 0.34 at

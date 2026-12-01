@@ -286,7 +286,8 @@ export interface SupsmuOptions {
 /**
  * Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`. The
  * result has the unique x; at tied x the fit of the observations is averaged (as R in the middle and at the end of the
- * data, not always at its start).
+ * data, not always at its start). With tied x and the span `"cv"` the result differs from R's (R's cross-validation
+ * with ties was not found): give a fixed span for such data.
  *
  * @example
  * ```ts
