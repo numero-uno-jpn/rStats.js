@@ -9,6 +9,16 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added (1.31.0, optimisation and likelihood; on the work branch dev/optim-1.31)
+
+- **Optimisers** (in `/numerics`): `nlm` (a quasi-Newton method with a line search, R's finite-difference rules and
+  codes), `nlminb` (bounds; R's tolerances and PORT's kinds of ending), `constrOptim` (linear inequality constraints by an
+  adaptive log barrier around `optim`), `polyroot`.
+- **Likelihood** (in `/regression`): `mle` (stats4) with `mleSummary`, `mleProfile` (R's grid) and `mleConfint` (exact
+  profile-likelihood roots, or R's interpolation); `getInitial` and the ten self-starting models on their own (`SSlogis`,
+  `SSfpl`, `SSmicmen`, `SSasymp`, `SSasympOff`, `SSasympOrig`, `SSbiexp`, `SSfol`, `SSgompertz`, `SSweibull`) with their
+  gradients.
+
 ## 1.30.0 - 2026-12-01
 
 ### Added

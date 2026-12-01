@@ -6792,6 +6792,114 @@
         "en": [],
         "ja": []
       }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## Optimisation and likelihood (1.31.0)",
+        "ja": "## 最適化と尤度 (1.31.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0912",
+      "before": {
+        "en": [
+          "",
+          "`nlm`, `nlminb`, `constrOptim` and `polyroot` in `/numerics`, and `mle` with `mleSummary`, `mleProfile` and `mleConfint`,",
+          "`getInitial` and the self-starting models (`SSlogis`, ...) in `/regression`; the behaviour, checked against R 4.6.2, is in",
+          "[oracle/optim131-behaviour.md](../oracle/optim131-behaviour.md) and [experiments/optim131-log.md](../experiments/optim131-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/numerics` の `nlm`・`nlminb`・`constrOptim`・`polyroot`、`/regression` の `mle` と `mleSummary`・`mleProfile`・`mleConfint`、",
+          "`getInitial` と自己開始モデル (`SSlogis` など)。R 4.6.2 と照合した振る舞いは [oracle/optim131-behaviour.md](../../oracle/optim131-behaviour.md) と",
+          "[experiments/optim131-log.md](../../experiments/optim131-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0913",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0914",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0915",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0916",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0917",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0918",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0919",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0920",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0921",
+      "before": {
+        "en": [],
+        "ja": []
+      }
     }
   ],
   "after": {

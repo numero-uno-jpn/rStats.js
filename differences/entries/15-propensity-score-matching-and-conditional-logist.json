@@ -529,7 +529,7 @@
       },
       "tags": [
         "area:causal-inference",
-        "pkg:base-r"
+        "pkg:stats4"
       ]
     },
     {
