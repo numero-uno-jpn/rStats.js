@@ -33,6 +33,7 @@ const CATEGORIES = [
   "Linear algebra",
   "Numerical methods",
   "Time series",
+  "Smoothing",
   "Causal inference",
   "Plot data",
 ];
