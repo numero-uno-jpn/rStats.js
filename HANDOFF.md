@@ -57,6 +57,14 @@ EtsTrend・EtsSeason・MleParams (内部の Params を改名)・SurvregTable・F
 さらにサブエージェントを起こしていた (同時 4 体の指示を超えた可能性。依頼文で禁じていなかった)。
 用語集に足す候補 (エージェントが選んだ訳): layers → 層、rug → ラグ、futility → 無効、イノベーション、情報量規準。
 
+**Docker のイメージを整理した (2026-12-02、colima の Docker 領域が満杯になった件で cloud-r-docker 側から相談、ユーザーの指示):**
+rstats-rdevel-amd64・rocker/r-devel・node:24・rstats-experiments:4.6.2 を削除 (95% → 84%)。残したのは rstats-oracle:4.6.2 と
+rstats-oracle-amd64:4.6.2 (fixture と R の実験に必須)。**R-devel のイメージはもうない**: R の誤りの疑いを報告する前の確認
+(`node scripts/differences.mjs report repro`) は、`docker build --pull --platform linux/amd64 -f oracle/Dockerfile.rdevel -t
+rstats-rdevel-amd64 oracle` で作り直してから流す (R-devel は日々変わるので作り直すほうが正しい。約 8GB、使い終わったら消す)
+か、`--no-devel` を付ける。rstats-experiments は `oracle/Dockerfile.experiments` から作り直せる (r-experiments.yml の手元の再現用)。
+colima の Docker 領域は cloud-r と共有 (40GB、60GB に拡張予定): 一時的なイメージはセッションの終わりに消す。
+
 **repo 全体の点検の一覧 (直していない)**: `briefs/check-2026-12.ja.md` (目次と優先順) と `briefs/check-2026-12/` (src・テスト・デモ・
 scripts/CI の 4 つの報告の全文)。ユーザーの決定: まず一覧だけ、互換性を壊すものは報告だけ。**次はこの一覧から、どれを
 どの順・どの版で直すかをユーザーと決める。**
