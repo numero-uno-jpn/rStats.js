@@ -597,7 +597,7 @@
   "isoreg#summary": {
     "hash": "f6473f2fb45d",
     "en": "Isotonic (monotonically increasing) least-squares regression by the pool-adjacent-violators algorithm. Equivalent to\nR's `isoreg()`. With one argument, x is 1, ..., n. Tied x values get one fitted value (as R).",
-    "ja": "隣接違反プール法による、単調 (単調増加) な最小二乗回帰です。R の `isoreg()` と同等です。引数が 1 つのときは、x を 1, ..., n とします。x が同じ値のものには、(R と同じく) 1 つの当てはめ値を与えます。"
+    "ja": "プール隣接違反者法による、単調 (単調増加) な最小二乗回帰です。R の `isoreg()` と同等です。引数が 1 つのときは、x を 1, ..., n とします。x が同じ値のものには、(R と同じく) 1 つの当てはめ値を与えます。"
   },
   "ksmooth#@example": {
     "hash": "f2167be5edf2",

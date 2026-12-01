@@ -60,6 +60,9 @@ const multivariateEntry = fileURLToPath(new URL("../dist/entries/multivariate.js
 cases.push(["manova with its summary (from /multivariate)", "manova, manovaSummary", multivariateEntry]);
 cases.push(["lda with its predictions (from /multivariate)", "lda, ldaPredict", multivariateEntry]);
 cases.push(["cancor (from /multivariate)", "cancor", multivariateEntry]);
+const smoothingEntry = fileURLToPath(new URL("../dist/entries/smoothing.js", import.meta.url));
+cases.push(["loess with its methods (from /smoothing)", "loess, predictLoess, anovaLoess, loessSmooth", smoothingEntry]);
+cases.push(["smoothSpline with its predictions (from /smoothing)", "smoothSpline, predictSmoothSpline", smoothingEntry]);
 
 const rows = [];
 for (const [label, names, from = dist] of cases) {

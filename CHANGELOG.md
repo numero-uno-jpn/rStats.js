@@ -9,7 +9,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
-### Added (1.30.0, smoothing; on the work branch dev/smooth-1.30)
+## 1.30.0 - 2026-12-01
+
+### Added
 
 - **A new entry `/smoothing`**: `loess` (local polynomial regression: R's interpolated surface over a k-d tree for one
   predictor, the direct surface for two to four, exact statistics, the symmetric family) with `predictLoess` (standard

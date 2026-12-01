@@ -176,7 +176,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | R | rStats.js | 説明 |
 | --- | --- | --- |
 | `anova.loess()` | `anovaLoess` | 同じデータの入れ子の loess の当てはめを比べる。 |
-| `isoreg()` | `isoreg` | 隣接違反プール法による単調 (増加) 最小二乗回帰。 |
+| `isoreg()` | `isoreg` | プール隣接違反者法による単調 (増加) 最小二乗回帰。 |
 | `ksmooth()` | `ksmooth` | 格子の点での Nadaraya-Watson のカーネル回帰。 |
 | `loess.smooth()` | `loessSmooth` | x の範囲の等間隔の点での loess の曲線 (R の scatter.smooth の曲線)。 |
 | `loess()` | `loess` | 局所多項式回帰 (LOESS)。 |

@@ -28,11 +28,11 @@ against R and are not a priority.
 
 ## Status
 
-1.29.0 (2026-12-01). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
+1.30.0 (2026-12-01). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
 the seven of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0 and 1.24.0, ordinal
 models in 1.25.0, survival continued in 1.26.0, meta-analysis continued in 1.27.0, the rest of the tests in 1.28.0)
-are done, and the first of the five versions of the plan of 2026-12-01 (R's own statistics, small and much used, in
-1.29.0). The full
+are done, and the first two of the five versions of the plan of 2026-12-01 (R's own statistics, small and much used,
+in 1.29.0; smoothing in 1.30.0). The full
 list of functions is in the [README](README.md#what-is-included), the R functions and their rStats.js names in
 [docs/r-functions.md](docs/r-functions.md), and the known differences from R in
 [docs/differences-from-r.md](docs/differences-from-r.md).
@@ -82,7 +82,7 @@ left:
    `prop.table`, `margin.table`); multivariate basics (`mahalanobis`, `cov.wt`, `cov2cor`, `princomp`, `varimax` and
    `promax` on their own); the remaining distributions (`psmirnov`, `qsmirnov`, `rsmirnov`, `pbirthday`,
    `qbirthday`, `rWishart`).
-2. **1.30.0: smoothing.** `loess` (with its predictions and its default interpolation), `smooth.spline`, `supsmu`,
+2. **1.30.0: smoothing** (done). `loess` (with its predictions and its default interpolation), `smooth.spline`, `supsmu`,
    `ksmooth`, `runmed`, `smooth`, `isoreg`.
 3. **1.31.0: optimisation and likelihood.** `nlm`, `nlminb`, `constrOptim`, `polyroot`; the self-starting models of
    `nls` (`SSlogis`, `SSasymp`, `SSmicmen`, ... with `getInitial`); `stats4::mle` with its profile and intervals.

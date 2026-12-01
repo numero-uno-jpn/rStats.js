@@ -958,3 +958,15 @@
 | two-sample Smirnov statistic | 2 標本スミルノフ統計量 | 1.29.0。`psmirnov`・`qsmirnov`・`rsmirnov` |
 | coincidence (birthday problem) | 一致 (誕生日問題) | 1.29.0。`pbirthday`・`qbirthday` |
 | Wishart distribution | ウィシャート分布 | 1.29.0。`rWishart` |
+| local polynomial regression (loess) | 局所多項式回帰 | 1.30.0。`loess` |
+| span | スパン | 1.30.0。loess・runmed・supsmu の窓の大きさ |
+| k-d tree | k-d 木 | 1.30.0。loess の補間 |
+| smoothing spline | 平滑化スプライン | 1.30.0。`smoothSpline` |
+| (generalized) cross-validation, GCV | (一般化) クロスバリデーション | 1.30.0 |
+| equivalent degrees of freedom | 等価自由度 | 1.30.0 |
+| knot | 節点 | 1.30.0。`smoothSpline`・`nknotsSmspl` |
+| running median | 移動中央値 | 1.30.0。`runmed`・`tukeySmooth` |
+| end rule | 端の規則 | 1.30.0。`runmed`・`smoothEnds` |
+| twicing | twicing (英字のまま) | 1.30.0。`tukeySmooth` |
+| kernel regression / bandwidth | カーネル回帰 / バンド幅 | 1.30.0。`ksmooth` |
+| isotonic regression | 単調回帰 | 1.30.0。`isoreg` |
