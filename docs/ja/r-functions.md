@@ -178,7 +178,10 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `isoreg()` | `isoreg` | 隣接違反プール法による単調 (増加) 最小二乗回帰。 |
 | `ksmooth()` | `ksmooth` | 格子の点での Nadaraya-Watson のカーネル回帰。 |
 | `lowess()` | `lowess` | 局所重みつき回帰による平滑化 |
+| `.nknots.smspl()` | `nknotsSmspl` | smooth.spline が n 個の異なる x に使う内側の節点の数。 |
+| `predict.smooth.spline()` | `predictSmoothSpline` | 平滑化スプラインの新しい x での値 (または導関数)。 |
 | `runmed()` | `runmed` | 奇数の幅 k の移動中央値と Tukey の端の規則。 |
+| `smooth.spline()` | `smoothSpline` | 3 次の平滑化スプライン。 |
 | `smooth()` | `tukeySmooth` | Tukey の移動中央値による平滑 (3RS3R・3RSS・3RSR・3R・3・S) と twicing。 |
 | `smoothEnds()` | `smoothEnds` | 移動中央値の平滑の端を、小さくなる奇数の窓の中央値と Tukey の端点の規則で平滑する。 |
 | `supsmu()` | `supsmu` | Friedman のスーパースムーザー |

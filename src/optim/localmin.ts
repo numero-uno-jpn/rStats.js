@@ -19,10 +19,19 @@ export interface LocalMinResult {
  * A local minimum of f in [lower, upper], to within about 3 tol + 2 sqrt(eps) |x| (Brent's localmin).
  *
  * @param tol - Tolerance (default .Machine$double.eps^0.25).
+ * @param eps - The relative part of the tolerance, tol1 = eps |x| + tol / 3 (default sqrt(.Machine$double.eps), as
+ *   optimize; smooth.spline's control.spar uses 2e-8).
+ * @param maxit - The largest number of iterations (default: no limit, as optimize; smooth.spline's maxit is 500).
  */
-export function localMin(f: (x: number) => number, lower: number, upper: number, tol = LOCALMIN_TOL): LocalMinResult {
+export function localMin(
+  f: (x: number) => number,
+  lower: number,
+  upper: number,
+  tol = LOCALMIN_TOL,
+  eps = Math.sqrt(Number.EPSILON),
+  maxit = Infinity,
+): LocalMinResult {
   const c = 0.5 * (3 - Math.sqrt(5));
-  const eps = Math.sqrt(Number.EPSILON);
   let a = lower;
   let b = upper;
   let v = a + c * (b - a);
@@ -35,7 +44,7 @@ export function localMin(f: (x: number) => number, lower: number, upper: number,
   let fw = fx;
   let evaluations = 1;
   const tol3 = tol / 3;
-  for (;;) {
+  for (let iter = 0; iter < maxit; iter++) {
     const xm = 0.5 * (a + b);
     const tol1 = eps * Math.abs(x) + tol3;
     const t2 = 2 * tol1;

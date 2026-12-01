@@ -178,7 +178,10 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `isoreg()` | `isoreg` | Isotonic least-squares regression by the pool-adjacent-violators algorithm. |
 | `ksmooth()` | `ksmooth` | Nadaraya-Watson kernel regression at a grid of points. |
 | `lowess()` | `lowess` | The lowess smoother. |
+| `.nknots.smspl()` | `nknotsSmspl` | The number of inner knots smooth.spline uses for n unique x values. |
+| `predict.smooth.spline()` | `predictSmoothSpline` | Values of a smoothing spline at new x. |
 | `runmed()` | `runmed` | Running medians of odd span k, with Tukey's end rules. |
+| `smooth.spline()` | `smoothSpline` | A cubic smoothing spline. |
 | `smooth()` | `tukeySmooth` | Tukey's running-median smoothers, with twicing. |
 | `smoothEnds()` | `smoothEnds` | Smooths the ends of a running-median smooth by medians of decreasing odd windows and Tukey's end-point rule. |
 | `supsmu()` | `supsmu` | Friedman's super smoother. |
