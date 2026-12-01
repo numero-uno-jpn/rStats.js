@@ -4,7 +4,7 @@
 
 > この文書は [英語版](../../guide/11-splines-anova-free1way.md) の訳です。内容が食い違うときは英語版が正です。
 
-rStats.js が R から移す統計の最後の部分です。splines パッケージ (モデルの基底と補間スプライン)、計画された実験の表
+R 本体の統計のうち、ほかの章で扱わないものです。splines パッケージ (モデルの基底と補間スプライン)、計画された実験の表
 (`model.tables`・`se.contrast`、誤差層があっても)、R 4.6 の `free1way` (順位による検定をモデルとして扱い、計画のための
 データと検出力もある)、Tukey の抵抗性のある方法 (`medpolish`・`line`)、射影追跡回帰 (`ppr`) です。rStats.js では
 `@numero-uno-jpn/rstats/smoothing`・`/regression`・`/tests`・`/descriptive` にあります。データは R の `women`・`npk`・`cars`、
