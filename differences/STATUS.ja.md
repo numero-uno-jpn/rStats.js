@@ -94,6 +94,7 @@
 | 因果推論 (`causal-inference`) | 35 |  | 3 |  | 31 |  | 1 |  |
 | 多変量解析 (`multivariate-analysis`) | 25 |  | 1 |  | 24 |  |  |  |
 | 時系列 (`time-series`) | 19 | 1 |  | 7 | 10 | 1 |  |  |
+| 平滑化 (`smoothing`) | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | 描画用のデータ (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
 | 線形代数 (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
 | 数値計算 (`numerical-methods`) | 39 |  | 24 | 3 | 4 | 6 | 2 |  |

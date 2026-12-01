@@ -94,6 +94,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Causal inference (`causal-inference`) | 35 |  | 3 |  | 31 |  | 1 |  |
 | Multivariate analysis (`multivariate-analysis`) | 25 |  | 1 |  | 24 |  |  |  |
 | Time series (`time-series`) | 19 | 1 |  | 7 | 10 | 1 |  |  |
+| Smoothing (`smoothing`) | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | Plot data (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
 | Linear algebra (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
 | Numerical methods (`numerical-methods`) | 39 |  | 24 | 3 | 4 | 6 | 2 |  |
