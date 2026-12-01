@@ -130,6 +130,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `geepack::geeglm()` | `geeglm` | Fit a marginal generalized estimating equation model. |
 | `getInitial()` | `getInitial` | The starting values of a self-starting nls model: the least-squares estimates of its parameters. |
 | `glmnet::glmnet()` | `glmnet` | Fit a penalized generalized linear model path. |
+| `line()` | `line` | Tukey's resistant line through the medians of the outer thirds, refined iter times. |
 | `loglin()` | `loglin` | Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting, given the margins to fit (the maximal terms, e.g. |
 | `MASS::loglm()` | `loglm` | Log-linear model given by a formula: a front end to `loglin`. |
 | `stats4::mle()` | `mle` | Maximum likelihood estimation by minimising a minus log-likelihood with optim. |
@@ -810,6 +811,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `mean()` | `mean` | Arithmetic mean, optionally trimmed. |
 | `DescTools::MeanAD()` | `meanAD` | Mean absolute deviation from the centre. |
 | `median()` | `median` | Median of the values. |
+| `medpolish()` | `medpolish` | Tukey's median polish of a two-way table: x[i][j] = overall + row[i] + col[j] + residual. |
 | `merge()` | `merge` | Join two data frames on key columns. |
 | `DescTools::Mode()` | `modes` | The most frequent values and their frequency. |
 | `qcc::mqcc()` | `mqcc` | A multivariate control chart of Hotelling's T2. |

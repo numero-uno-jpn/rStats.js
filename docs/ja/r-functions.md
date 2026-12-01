@@ -130,6 +130,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `geepack::geeglm()` | `geeglm` | 一般化推定方程式 (作業相関 independence・exchangeable・ar1・unstructured・userdefined・fixed、サンドイッチ分散) |
 | `getInitial()` | `getInitial` | 自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。 |
 | `glmnet::glmnet()` | `glmnet` | 罰則つき一般化線形モデル (lasso・elastic net・ridge) の λ の経路 (gaussian・binomial・poisson・multinomial) |
+| `line()` | `line` | Tukey の抵抗性直線 (外側の 3 分の 1 のメディアンを通る直線)。 |
 | `loglin()` | `loglin` | 反復比例当てはめによる対数線形モデル (分割表の周辺を指定) |
 | `MASS::loglm()` | `loglm` | 式で指定する対数線形モデル (loglin の前処理、データフレームの度数も受ける) |
 | `stats4::mle()` | `mle` | 負の対数尤度を optim で最小にする最尤推定。 |
@@ -810,6 +811,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `mean()` | `mean` | 算術平均 (刈り込み平均も可) |
 | `DescTools::MeanAD()` | `meanAD` | 中心からの平均絶対偏差 |
 | `median()` | `median` | 中央値 |
+| `medpolish()` | `medpolish` | 2 元表の Tukey のメディアンポリッシュ。 |
 | `merge()` | `merge` | キー列による 2 つのデータフレームの結合 |
 | `DescTools::Mode()` | `modes` | 最も頻度の高い値とその度数 |
 | `qcc::mqcc()` | `mqcc` | 多変量管理図 (Hotelling の T2、群のあるデータと個別のデータ) |

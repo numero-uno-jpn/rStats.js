@@ -253,3 +253,4 @@ export {
   mle, mleSummary, mleProfile, mleConfint,
   type MleOptions, type MleFit, type MleProfileOptions, type MleProfile, type MleConfintOptions,
 } from "../models/mle.js";
+export { line, type LineResult } from "../models/tukeyEda.js";

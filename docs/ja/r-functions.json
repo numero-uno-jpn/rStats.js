@@ -831,5 +831,7 @@
   "tsSmooth": "構造時系列モデルの平滑化した状態。",
   "tsdiag": "時系列の当てはめの診断 (標準化残差・自己相関・Ljung-Box の p 値) の数値。",
   "kernelValue": "平滑化の核の係数 k[i]。",
-  "kernelCoefficients": "平滑化の核の -m..m の係数。"
+  "kernelCoefficients": "平滑化の核の -m..m の係数。",
+  "medpolish": "2 元表の Tukey のメディアンポリッシュ。",
+  "line": "Tukey の抵抗性直線 (外側の 3 分の 1 のメディアンを通る直線)。"
 }
