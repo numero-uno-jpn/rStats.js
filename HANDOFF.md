@@ -30,6 +30,27 @@ smoothing.js・entries/smoothing.js・entries/timeseries.js) 200、Pages の手�
 docs/ja/r-functions.md は作り直した。差は 1.30.0 の 33 ファイルだけ)。**次は 1.31.0** (端のケースの包括的な点検 →
 手引き第 9 章 → 版 → ユーザーの確認 → 公開)。
 
+**1.31.0 は公開の準備が済んだ (dev/optim-1.31、`5112ff89`)、ユーザーの確認待ち:**
+- 端のケースの包括的な点検 (ログ optim131 9、`test/optim131edge.test.ts` 23 件、R の実験 optim131-edge・edge2・edge3)。R と
+  同じ問題を流して、R の限界と rStats.js の不具合を分けた。直したもの:
+  - **nlminb の `scale` が効いていなかった** (D0921 に「受け付けるが効かない」と記録済みだった): R の PORT と同じく scale * x の
+    上で最小化。D0921 から scale を外した。
+  - **nls の自己開始モデルの初期値で x と y が入れ替わっていた** (`initialValue(name, rawY, x)`、1.7.0 から。両方の範囲が
+    0〜10 の試験では見えなかった)。対数の率と b3 の初期値を x の範囲に合わせ、下限を相対に。
+  - nls の正規方程式でヤコビアンの列を 2 の冪で揃える (1e±100 の 2 乗の溢れ)、共分散の列のノルムも。
+  - getInitial は x と y を 2 の冪で揃えて当てはめ、モデルごとの規則で戻す: 10 モデルとも 1e±8〜1e300 と 2^±900 で同じ当てはめ
+    (R は y 2^-900 で失敗)。
+  - 自己開始モデルの勾配が極端な入力で NaN (SSlogis・SSfpl・SSmicmen・SSweibull) → 極限の 0。
+  - nlminb が平らな最適点で 7e-6 手前で止まった (R は 6e-8) → L-BFGS-B の factr を rel.tol * 1e-4 / eps に: 6e-10。
+  - R と同じなので変えないもの: nlm の typsize なし・目的関数の 1e±300 倍・1e8 のずらし、constrOptim の尺度 (mu が絶対値)、
+    mle の parscale なし。polyroot の次数 1000 は 11 秒 (記録のみ)。
+- 手引き第 9 章 (最適化と尤度: precip のガンマの最尤を nlm と nlminb で、constrOptim の 2 次計画、mle とプロファイルの区間、
+  Puromycin の SSmicmen、AR(2) の polyroot)。`oracle/guide09.R`・`test/guide09.test.ts`。
+- 版 1.31.0 (package・lock・demo・README 英日の状態と CDN と size・ROADMAP 英日・CHANGELOG・size.mjs・用語集 6 語)。
+- 型検査、全体のテスト 735 ファイル・6956 件、ブラウザのデモ 1332/1332、差異の check、訳 (stale 0) が通過。
+- dev/ts-1.32・dev/rest-1.33 はまだ `5112ff89` を含まない (1.31.0 を main に入れた後で載せ直す)。
+- **次:** ユーザーに 1.31.0 の公開前の確認 → 公開 (1.30.0 と同じ手順、Issue を作って閉じる) → 1.32.0。
+
 **1.30.0 の公開前の作業の記録 (dev/smooth-1.30、`9aa78f64` 版・`b8bd2bc6` 手引き):**
 - 版 1.30.0 (package・lock・demo の VERSION・README 英日の状態と CDN と size の行・ROADMAP 英日・CHANGELOG の節・
   size.mjs に loess と smoothSpline・用語集に 1.30.0 の 12 語)。isoreg の訳の PAVA を用語集の「プール隣接違反者法」に揃えた。
