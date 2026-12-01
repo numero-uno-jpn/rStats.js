@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 891 件 (箇条書き 489、表の行 402)、報告 44 件。
+項目 900 件 (箇条書き 498、表の行 402)、報告 44 件。
 
 ## 分類ごと
 
@@ -10,25 +10,25 @@
 |---|---|---|
 | `r-inaccurate` | 135 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 252 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 39 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 400 | rStats.js の設計上の選択 |
+| `r-bug` | 41 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 405 | rStats.js の設計上の選択 |
 | `matched` | 44 | R に合わせたもの (R の癖も含む) |
-| `unsupported` | 19 | rStats.js にない R の機能 |
-| `note` | 2 | 背景の説明 |
+| `unsupported` | 20 | rStats.js にない R の機能 |
+| `note` | 3 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 845 | 該当しない |
-| `suspected` | 1 | 疑い |
+| `n/a` | 852 | 該当しない |
+| `suspected` | 3 | 疑い |
 | `confirmed` | 38 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 891 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 900 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -65,6 +65,7 @@
 | 生存時間解析の続き (1.26.0) | 10 | 1 | 2 | 1 | 6 |  |  |  |
 | メタ分析の続き (1.27.0) | 11 | 1 | 1 |  | 8 |  | 1 |  |
 | 検定の残り (1.28.0) | 7 | 1 | 1 | 1 | 3 |  | 1 |  |
+| R 本体の統計 (小さくてよく使うもの) (1.29.0) | 9 |  |  | 2 | 5 |  | 1 | 1 |
 
 ## 分野ごと
 
@@ -72,17 +73,17 @@
 
 | 分野 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| 確率分布 (`distributions`) | 158 | 57 | 55 | 3 | 35 | 7 |  | 1 |
+| 確率分布 (`distributions`) | 162 | 57 | 55 | 4 | 37 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 38 |  | 14 |  | 22 |  | 2 |  |
 | 特殊関数 (`special-functions`) | 29 | 8 | 16 |  | 1 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 35 | 4 | 12 |  | 16 | 3 |  |  |
+| 記述統計 (`descriptive-statistics`) | 36 | 4 | 12 |  | 17 | 3 |  |  |
 | データフレーム (`data-frames`) | 11 |  |  | 1 | 8 |  | 2 |  |
 | 検定 (`hypothesis-tests`) | 131 | 34 | 37 | 12 | 38 | 9 | 1 |  |
 | 多重比較 (`multiple-comparisons`) | 20 | 4 | 4 |  | 10 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 29 | 3 | 15 | 4 | 7 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 21 | 5 | 4 | 2 | 9 |  | 1 |  |
-| 線形モデルと分散分析 (`linear-models-and-anova`) | 61 | 5 | 24 |  | 30 |  | 2 |  |
-| 一般化線形モデル (`generalized-linear-models`) | 59 | 8 | 20 | 3 | 22 | 4 | 1 | 1 |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 63 | 5 | 24 | 1 | 31 |  | 2 |  |
+| 一般化線形モデル (`generalized-linear-models`) | 61 | 8 | 20 | 4 | 22 | 4 | 1 | 2 |
 | モデル選択 (`model-selection`) | 8 |  |  |  | 6 | 1 | 1 |  |
 | 回帰 (`regression`) | 49 | 1 | 3 |  | 41 | 3 | 1 |  |
 | 混合モデル (`mixed-models`) | 42 |  | 6 |  | 34 |  | 2 |  |
@@ -90,7 +91,7 @@
 | メタ分析 (`meta-analysis`) | 22 | 4 | 1 |  | 15 |  | 2 |  |
 | 推定周辺平均 (`estimated-marginal-means`) | 16 |  | 2 | 1 | 12 |  | 1 |  |
 | 因果推論 (`causal-inference`) | 35 |  | 3 |  | 31 |  | 1 |  |
-| 多変量解析 (`multivariate-analysis`) | 24 |  | 1 |  | 23 |  |  |  |
+| 多変量解析 (`multivariate-analysis`) | 25 |  | 1 |  | 24 |  |  |  |
 | 時系列 (`time-series`) | 19 | 1 |  | 7 | 10 | 1 |  |  |
 | 描画用のデータ (`plot-data`) | 11 |  |  |  | 10 |  | 1 |  |
 | 線形代数 (`linear-algebra`) | 47 |  | 19 | 1 | 17 | 8 | 2 |  |
@@ -104,7 +105,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 244 | 22 | 65 | 7 | 136 | 9 | 5 |  |
+| `base-r` | 249 | 22 | 65 | 8 | 140 | 9 | 5 |  |
 | `lme4` | 28 | 1 | 2 |  | 24 |  | 1 |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
 | `epiR` | 13 | 5 |  | 4 | 4 |  |  |  |
@@ -168,7 +169,7 @@
 
 | 性質 | 件数 | 意味 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|---|
-| `tail` | 77 | 遠い裾と非常に小さい確率 | 35 | 21 | 4 | 17 |  |  |  |
+| `tail` | 78 | 遠い裾と非常に小さい確率 | 35 | 21 | 5 | 17 |  |  |  |
 | `cancellation` | 58 | 引き算や近い値による桁落ち | 24 | 12 |  | 18 | 3 |  | 1 |
 | `overflow` | 241 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 27 | 159 |  | 54 | 1 |  |  |
 | `scale` | 117 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 7 | 70 | 1 | 39 |  |  |  |
@@ -178,17 +179,17 @@
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 118 | 入力の検査: 一方でエラー、他方で通るもの | 1 | 12 | 6 | 90 | 9 |  |  |
 | `convergence` | 110 | 反復と最適化: 止まる所、最大点、初期値 | 22 | 19 | 5 | 53 | 8 | 1 | 2 |
-| `random` | 67 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 3 | 8 | 2 | 49 | 1 | 4 |  |
-| `exact` | 42 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 2 | 9 | 3 |  |  |
+| `random` | 69 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 3 | 8 | 3 | 49 | 1 | 5 |  |
+| `exact` | 44 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 10 | 3 |  |  |
 | `large` | 44 | 大きな規模: 速さ、メモリ、大きさの上限 | 5 | 9 | 1 | 28 | 1 |  |  |
 | `interface` | 43 | 入出力: 名前、引数、オプション、結果の形 |  | 1 |  | 37 | 4 | 1 |  |
-| `output` | 102 | メッセージ、警告、表示、ラベル | 1 | 24 | 3 | 68 | 5 | 1 |  |
+| `output` | 104 | メッセージ、警告、表示、ラベル | 1 | 24 | 4 | 69 | 5 | 1 |  |
 | `intervals` | 73 | 信頼区間と予測区間 | 3 | 12 | 10 | 38 | 6 | 4 |  |
 | `p-values` | 81 | p 値と検定統計量 | 17 | 11 | 7 | 40 | 6 |  |  |
-| `r-version` | 39 | R やパッケージの版による | 11 | 8 | 6 | 10 | 4 |  |  |
+| `r-version` | 40 | R やパッケージの版による | 11 | 8 | 6 | 10 | 4 |  | 1 |
 | `platform` | 7 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 94 | 重み (ケース・度数・抽出) | 4 | 24 | 3 | 55 | 4 | 3 | 1 |
+| `weights` | 95 | 重み (ケース・度数・抽出) | 4 | 24 | 3 | 55 | 4 | 3 | 2 |
 | `dates-calendar` | 2 | 日付と暦 |  |  | 1 | 1 |  |  |  |
 
 ## 版ごと
@@ -213,6 +214,7 @@
 | 1.26.0 | 10 | 1 | 2 | 1 | 6 |  |  |  |
 | 1.27.0 | 11 | 1 | 1 |  | 8 |  | 1 |  |
 | 1.28.0 | 7 | 1 | 1 | 1 | 3 |  | 1 |  |
+| 1.29.0 | 9 |  |  | 2 | 5 |  | 1 | 1 |
 
 ## R やパッケージの作者への報告
 
@@ -307,6 +309,8 @@
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D0890 | 確定 | pROC | R005 | pROC: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の median は pROC の中央の値 (反復の中央値) です … |
+| D0893 | 疑い | base-r |  | てこ比が 1 の行 (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた sqrt(d / (d - 1)) s … |
+| D0898 | 疑い |  |  | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
 
 ## 対応が必要なもの
 
@@ -345,3 +349,5 @@
 - R044 fixed in forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: "forecast.ets() now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models": update rStats.js's documents and fixtures if they depend on the old behaviour
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
+- D0893 r-bug (suspected) without a report: - **A row with leverage 1** (a factor level with one observation): its sigma(i) 
+- D0898 r-bug (suspected) without a report: - **psmirnov with log.p**: rStats.js gives the log of the exact probabilities (-

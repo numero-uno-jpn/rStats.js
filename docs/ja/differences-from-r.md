@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (39)
+- [R の誤り](#r-bug) (41)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (252)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (135)
-- [意図的な違い](#design-choice) (400)
+- [意図的な違い](#design-choice) (405)
 - [R に合わせた挙動](#matched) (44)
-- [対応していないもの](#unsupported) (19)
-- [補足](#note) (2)
+- [対応していないもの](#unsupported) (20)
+- [補足](#note) (3)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -45,6 +45,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0192 |  | `qbinom(-1e10, 1e5, 0.01, log.p = TRUE)` | **R:** 37 (探索が途中で止まる)<br>**rStats.js:** 0 (F(0) ≈ e^-1005 は e^-1e10 を超える) | R の誤り: 確定; 報告: R027 |
 | D0220 |  | `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | **R:** 5000<br>**rStats.js:** 617 (定義どおり) | R の誤り: 確定; 報告: R028 |
 | D0359 |  | `pbeta(-1, 0, 2)`、`pbeta(-1, 0, 0)` (形状が無限大のときも) | **R:** 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる<br>**rStats.js:** 0 | R の誤り: 確定; 報告: R036 |
+| D0898 | 1.29.0 | psmirnov の log.p | rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、「computation of exact probability failed, returning Monte Carlo approximation」と警告して、ベクトル全体を乱数による近似(B = 2000、種で変わる) に置き換えます (log(0) を失敗とみなすため)。 | R の誤り: 疑い |
 
 <a id="r-bug-data-frames"></a>
 
@@ -92,6 +93,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 |---|---|---|---|---|
 | D0135 |  | psych の `omega` (minres) で独自因子分散が下限 0.005 に張り付く場合 (Heywood) | **R:** `fa` は L-BFGS-B に、非対角の目的関数ではなく、対角を含めた残差の二乗和の勾配を渡す。2 つの最小は内点では一致するが下限では一致せず、最小より高い点で、多くは convergence 0 で止まる (テストの例では 0.5%〜3.4% 高く、独自因子分散は最大 0.05 ずれる)<br>**rStats.js:** その点から目的関数そのものの勾配で L-BFGS-B を続け (factr 1e3)、最小に届く。下限に張り付かなければ psych と同じビット | R: psych; R の誤り: 調査中; 報告: R026 |
 | D0136 |  | 項目の相関行列が特異な場合の psych の `alpha` (同じ項目の重複、ほかの項目の和の項目、項目数が被験者数以上。Issue #468) | **R:** G6 を `smc` から求める。擬似逆行列と [0, 1] への切り詰めで、残りの項目で完全に予測できる項目の SMC が 1 でなく 0 になる。同じ項目 2 つで G6 0.5、a = b と c で 0.712 (R² からは 0.956)、項目数が被験者数より多いと負の値 (以前の rStats.js はエラーで、raw・std の alpha も返さなかった)<br>**rStats.js:** 各 SMC を lm(x_i ~ x_-i) の R² (R の QR、tol 1e-7) で求める。G6 は 1 と 0.956。行列が特異でなければ以前どおり逆行列から求める (psych と同じ値。ただし項目がほぼ従属なときは、psych の `Pinv` が小さい特異値を切り捨てるので違う)。項目数が被験者数以上なら、中心化した項目は高々 n - 1 次元に入るので、どの項目も残りで完全に予測でき、G6 は常に 1 になる (標本の上では正しいが、情報はない) | R: psych; R の誤り: 確定; 報告: R026 |
+
+<a id="r-bug-linear-models-and-anova"></a>
+
+### 線形モデルと分散分析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0893 | 1.29.0 | てこ比が 1 の行 | (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れたsqrt(d / (d - 1)) s を返しますが、その行を除くと係数も 1 つ消え、残差平方和も自由度も変わらないので、除いた残差標準偏差はs です (ヘルプの定義)。ほかの測度は R と同じです (dfbeta・dfbetas は 0、dffits・covratio・rstudent・Cook の距離は NaN、印は R の NA の代わりに `null`)。 | 一般化線形モデル; R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-generalized-linear-models"></a>
 
@@ -825,6 +834,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0477 |  | `qgeom` | は、ほかの離散分布の量子関数と同じ許容幅 (p に相対 8ε、log 尺度で 2ε) を、それが 1 段の半分未満のときだけ使い、それ以外は与えられた p に対して厳密な答えを返します。`qnbinom` の size = 1 と一致します。R の閉じた式は log の比から 1e-12を引くので、跳びより相対 1e-12 まで上の p で y − 1 を返します。`qgeom(0.7500000000000866, 0.5)` は R で 1 ですが、P[X <= 1] = 0.75 < p です (ここでは R の `qnbinom(p, 1, 0.5)` と同じ 2)。`qgeom(0.8757104766401955, 1.1843097327690854e-6, lower.tail = FALSE)` は R で 112065 です (p は `pgeom(112064)` で、ここと R の `qnbinom` は 112064)。 | R: R 本体 |
 | D0478 |  | `phyper`・`qhyper` | は、台が 2^53 を超えると NaN です。裾の和は整数を 1 つずつ進むので、そこでは進まなくなります(`phyper(5e16, 1e17, 1e17, 1e17)` は終わらなかった)。2^53 未満では時間が標準偏差に比例し、上限があります (RangeError。D0444 を参照)。同じく、m + n が double で厳密でないとき、`dhyper`・`phyper`・`qhyper` は台の中で NaN です (`dhyper(0, 1, 1e16, 1e16)`:母集団 1 + 1e16 が k = 1e16 に丸まり、R は x = 1, 0 で 1, 0 を返す)。台の端と二項分布の極限 (k / (m + n) が 2^-60 未満) は値を返します。 |  |
 | D0479 |  | `dwilcox`・`pwilcox`・`qwilcox` | は、mn が 2^53 を超えると NaN です。統計量は 0..mn の整数をとり、そこでは整数がすべてはdouble で表せません (上の `phyper` と同じ)。表は、項が 1 つでも min(m, n) 回の段で作るので、`dwilcox(0, 1e12, 1e12)` は50 分ほどかかるところでした。判定は厳密な積で行います。m = 3、n = 3002399751580331 (mn = 2^53 + 1 で、double では 2^53 に丸まる) も NaN です。同じく **`dsignrank`・`psignrank`・`qsignrank`** は、n(n + 1)/2 が 2^53 を超える n ≥ 2^27 で NaN です (R の `psignrank(5, 134217733)` は 2 分で終わらなかった)。 |  |
+| D0897 | 1.29.0 | qsmirnov の p = 0 と p = 1 | は台の最小値と最大値 (0 と 1) を返します。R は片側の統計量の 0 で -1、1 で警告つきの Inf を返します。 | R: R 本体 |
+| D0900 | 1.29.0 | pbirthday と qbirthday | は、3 人以上の一致では既定で R の近似 (ヘルプにない式を R の出力から特定: 1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1)))))) を、`exact: true` で正確な確率を返します (ヘルプにある 4 人と10 人の正確な値 187 と 1181)。 | R: R 本体 |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -877,6 +888,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0781 | 1.18.0 | `mqcc` | 大きさが 1 から遠いデータ (1e±150 程度より先) でも、rStats.js は R が崩れる所で正確です。`mqcc` は変数ごとに 2 のべき乗で割ります (R は 1e300 で統計量が NaN、1e-300 や 1e400 離れた変数では `solve` が特異と報告します)。`qccOverdispersionTest` は計数を割ります (R は 1e200 で Inf、1e-200 で 0)。`ewma` の管理限界は 1e-300 でも正確です (R は 33% ずれます)。 | 線形代数; R: R 本体 |
 | D0782 | 1.18.0 | `ocCurves` | `ocCurves` は、格子が 1e6 点を超える c・u 管理図を断ります (R は確保しようとします。中心線が 1e9 なら 1e9 点)。 |  |
 | D0783 | 1.18.0 | `medianChart` | `medianChart` は R にはありません。ReactiveStat のメディアン管理図で、JIS の係数を使います。群の大きさが揃わなければエラーです。 |  |
+| D0895 | 1.29.0 | xtabs の文字列の列の水準 | は、rStats.js のほかの因子と同じく符号位置の順です。R はロケールの順に並べます (大文字と小文字の混在や ASCII 以外の文字で違います)。 |  |
 
 <a id="design-choice-data-frames"></a>
 
@@ -995,6 +1007,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0522 |  | 観測数と係数の数が等しいときの HC1 | 係数 n / (n − k) (`vcovHC`)、(n − 1) / (n − k) (`vcovCL`) が無限大になり、sandwich は NaN の行列を返します。rStats.js は RangeError を投げます。 | R: sandwich |
 | D0527 |  | `vcovCL` の既定の type は、lm では HC1、glm では HC0 です | sandwich と同じです (sandwich の判定では glm はlm ではありません)。 | R: sandwich |
 | D0528 |  | `coeftest` と `coefci` | 対角が負、NaN、無限大の共分散は RangeError です (R は `NaNs produced` で NaN の標準誤差を返すか、NaN や Infinity をそのまま統計量と p 値に持ち込みます)。[0, 1] の外の `level` も RangeError です(R は NaN の区間を返します)。使うのは対角だけで、R と同じく対称性は確かめません。`vcov` オプションには、行列(位置で対応させます。p × p か、縮退していない係数についての k × k でなければなりません。R はリサイクルします)、`vcovHC` か `vcovCL` の結果 (名前で対応させます)、当てはめの関数のどれかを渡せます。共分散の関数のオプションは、R の `...` の代わりにクロージャーに閉じ込めて渡します。`parm` は 0 始まりの添字を受け付けます。lmtest と同じく、glm では既定で、どの族でも z 検定と正規分布の分位点を使います。 | R: lmtest |
+| D0892 | 1.29.0 | 残差の自由度が 1 | n = p + 1 では 1 行を除いた当てはめはすべて完全に当てはまり、sigma(i) は 0 / 0 です。rStats.js はsigma(i) とそれを使う測度 (dfbetas・dffits・covratio・rstudent、`lmRstudent` も) をすべての行で NaN にします。R は丸めの具合で、行によって NaN、Inf、0 が混ざります。 | R: R 本体 |
 
 <a id="design-choice-generalized-linear-models"></a>
 
@@ -1281,6 +1294,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0707 | 1.11.0 |  | Sammon の trace は初期値、定期的な更新値、最終停止理由を記録します。極端な非類似度尺度は内部で正規化し、返却座標を元の尺度に戻します。 |  |
 | D0708 | 1.11.0 | `isoMDS` | `isoMDS` は Minkowski 距離の指数 `p` と stress trace を公開します。BFGS は元の座標で単位行列から始め、初期座標も逆ヘッセ行列も尺度で正規化しません。そのため最適化の経路は R と同じく初期配置の尺度に依存し、尺度同変性は保証しません。最適化は R の公開出力から推定したもので、MASS のソースコードを移植したものではありません。 | R: MASS |
 | D0710 | 1.11.0 |  | 座標軸の符号は決定的な規則でそろえます。SVD/MDS では符号だけの違いは別の配置を意味しません。 |  |
+| D0896 | 1.29.0 | princomp の負荷量 | は、各列の絶対値最大の要素が正になる向きにそろえます (`cmdscale` と同じ)。R の符号は LAPACK のものなので、負荷量と得点は列の符号だけ R と違うことがあります。 | R: R 本体 |
 
 <a id="design-choice-time-series"></a>
 
@@ -1503,6 +1517,14 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 
 rStats.js にない R の機能。
 
+<a id="unsupported-distributions"></a>
+
+### 確率分布
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0899 | 1.29.0 |  | 含めていないもの: psmirnov と qsmirnov の `simulate` と `B` (モンテカルロ)、qsmirnov の極限分布 (`exact = FALSE`)。 |  |
+
 <a id="unsupported-random-numbers"></a>
 
 ### 乱数
@@ -1648,6 +1670,7 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0517 |  | テストでの R との比較 | よく当てはまるモデルの残差は y − mu で桁落ちするので、max(\|y\|, \|mu\|) (残差の種類ごとに同じ倍率をかけたもの) に対する相対誤差で比べます。逸脱度残差と逸脱度は y/mu の対数の丸めに対して、0 に近い線形予測子は \|x_j b_j\| の和に対して比べます。これを超えて R と 1e-12 より大きく違うのは 3 種類です。完全分離と準完全分離では推定値が無限遠にあり、係数は反復が止まった位置の値です (4e-11 まで一致し、重み exp(−\|eta\|) とそれに依存する量、たとえば hat 値は 1.5e-9 まで)。境界で止まり、平均が値域の端から 1e-8 以内にある当てはめ (mu が 1 に近い log リンクの二項分布、mu が0 に近い identity リンクの Poisson) では、その平均は桁落ちの結果で、eps とその条件数の積までしか決まりません (3.9e-14 の平均に依存する標準誤差で最大 7.3e-4)。gaussian の完全な当てはめの AIC は、丸め誤差だけの逸脱度の n log です。 |  |
+| D0894 | 1.29.0 | glm の影響診断は R 4.6 の定義 | 作業残差と重み (`weighted.residuals`) による lm の式、rstudent はピアソン残差から、二項とポアソンでは dfbetas・dffits・rstudent で sigma(i) = 1、covratio の t は重み付き作業残差から。R の以前の版は Williams の尤度残差を使っていました。 |  |
 
 <a id="appendix-a"></a>
 
@@ -1683,6 +1706,7 @@ rStats.js にない R の機能。
 | 生存時間解析の続き (1.26.0) | `/mixed` の `coxme` とその関数、`coxph` の式の frailty 項・tt 項・層との交互作用、`/tests` の `survSplit`・`tmerge`・`tmergeCounts`、`/plot` の `survTableData`・`coxphForestData`、coxph・coxme の当てはめに対する emmeans ([分析の手引き 4](guide/04-survival.md) を参照)。R 4.6.2 の coxme 2.2.22・survival・emmeans と照合した挙動は[oracle/survival126-behaviour.md](../../oracle/survival126-behaviour.md) と[experiments/survival126-log.md](../../experiments/survival126-log.md) にあります。 |
 | メタ分析の続き (1.27.0) | `/tests` の `rmaMh`、`rmaPeto`、`rmaGlmm`、`rmaMv` と `profileRmaMv`・`confintRmaMv`・`predictRmaMv`・`robustRma`・`vcalc`、`ranktest`、`/emmeans` の `emmprep`、`/plot` の `labbePlotData`・`baujatPlotData` と forestPlotData の metaforの当てはめ ([手引き 5](guide/05-meta-analysis.md) も参照)。metafor 5.2.1・meta 8.5.0・lme4・BiasedUrn (R 4.6.2) と照合した挙動は [oracle/meta127-behaviour.md](../../oracle/meta127-behaviour.md) と[experiments/meta127-log.md](../../experiments/meta127-log.md) にあります。 |
 | 検定の残り (1.28.0) | `/tests` の `kwAllPairsConoverTest`・`kwManyOneConoverTest`・`kwAllPairsNemenyiTest`・`frdAllPairsConoverTest`・`frdAllPairsNemenyiTest`・`frdManyOneNemenyiTest`・`williamsTest`・`shirleyWilliamsTest`・`scheffeTest`・`scheffePostHoc`・`kendallW`・`varRoc`・`covRoc`・`powerRocTest` と、`ciAuc`・`rocTest` の部分 AUC と座標の検定、`/plot` の`blandAltmanPlotData`・`qccPlotData`・`cusumPlotData`・`ewmaPlotData` ([手引き 6](guide/06-posthoc-agreement-diagnosis.md)も参照)。PMCMRplus 1.9.12・irr 0.85・DescTools 0.99.60・pROC 1.19.1 (R 4.6.2) と照合した振る舞いは[oracle/tests128-behaviour.md](../../oracle/tests128-behaviour.md) と [experiments/tests128-log.md](../../experiments/tests128-log.md)にあります。 |
+| R 本体の統計 (小さくてよく使うもの) (1.29.0) | `/tests` の `lmInfluence`・`lmDfbeta`・`lmDfbetas`・`lmDffits`・`lmCovratio`・`lmInfluenceMeasures`・glm の同じもの・`glmRstudent`、`/descriptive` の `xtabs`・`ftable`・`addmargins`・`propTable`・`marginTable`、`/multivariate` の `mahalanobis`・`covWt`・`cov2cor`・`princomp`・`varimax`・`promax`、`/distributions` の `psmirnov`・`qsmirnov`・`rsmirnov`・`pbirthday`・`qbirthday`・`rWishart`。R 4.6.2 と照合した振る舞いは [oracle/core129-behaviour.md](../../oracle/core129-behaviour.md) と[experiments/core129-log.md](../../experiments/core129-log.md) にあります。 |
 
 <a id="appendix-b"></a>
 

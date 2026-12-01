@@ -1,0 +1,449 @@
+{
+  "section": {
+    "en": "R's own statistics, small and much used (1.29.0)",
+    "ja": "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+  },
+  "entries": [
+    {
+      "id": "D0892",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- **One residual degree of freedom**: with n = p + 1 every fit without a row is exact, so sigma(i) is 0 / 0; rStats.js\n  gives NaN for sigma(i) and every measure that needs it (dfbetas, dffits, covratio, rstudent, also `lmRstudent`) in\n  every row. R gives NaN for some rows and Inf or 0 for others, as rounding falls.",
+        "ja": "- **残差の自由度が 1**: n = p + 1 では 1 行を除いた当てはめはすべて完全に当てはまり、sigma(i) は 0 / 0 です。rStats.js は\n  sigma(i) とそれを使う測度 (dfbetas・dffits・covratio・rstudent、`lmRstudent` も) をすべての行で NaN にします。R は丸めの\n  具合で、行によって NaN、Inf、0 が混ざります。"
+      },
+      "functions": [
+        "lmInfluence",
+        "lmRstudent"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0893",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- **A row with leverage 1** (a factor level with one observation): its sigma(i) is s in rStats.js. R gives\n  sqrt(d / (d - 1)) s, the deletion formula with a residual of 0; but leaving the row out removes its coefficient too and\n  leaves the residual sum of squares and degrees of freedom unchanged, so the residual standard deviation without it is s\n  (the help page's definition). The other measures are R's (dfbeta and dfbetas 0; dffits, covratio, rstudent and Cook's\n  distance NaN, their flags `null` for R's NA).",
+        "ja": "- **てこ比が 1 の行** (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた\n  sqrt(d / (d - 1)) s を返しますが、その行を除くと係数も 1 つ消え、残差平方和も自由度も変わらないので、除いた残差標準偏差は\n  s です (ヘルプの定義)。ほかの測度は R と同じです (dfbeta・dfbetas は 0、dffits・covratio・rstudent・Cook の距離は NaN、\n  印は R の NA の代わりに `null`)。"
+      },
+      "functions": [
+        "lmInfluence",
+        "glmInfluence"
+      ],
+      "rFunctions": [
+        "lm.influence()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "log 8 / log 10 of experiments/core129-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:linear-models-and-anova",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0894",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- **glm's influence measures follow R 4.6**: the lm formulas with the working residuals and weights\n  (`weighted.residuals`), rstudent from the Pearson residuals, and sigma(i) = 1 for binomial and poisson in dfbetas,\n  dffits and rstudent; covratio's t from the weighted working residuals. Earlier R used Williams's likelihood residuals.",
+        "ja": "- **glm の影響診断は R 4.6 の定義**: 作業残差と重み (`weighted.residuals`) による lm の式、rstudent はピアソン残差から、\n  二項とポアソンでは dfbetas・dffits・rstudent で sigma(i) = 1、covratio の t は重み付き作業残差から。R の以前の版は Williams の\n  尤度残差を使っていました。"
+      },
+      "functions": [
+        "glmInfluenceMeasures",
+        "glmRstudent"
+      ],
+      "rFunctions": [
+        "influence.measures()",
+        "rstudent()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:r-version",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D0895",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- **xtabs's levels of a string column** are sorted by code point, as the other factors of rStats.js; R sorts them in\n  the locale (different for mixed case and letters outside ASCII).",
+        "ja": "- **xtabs の文字列の列の水準**は、rStats.js のほかの因子と同じく符号位置の順です。R はロケールの順に並べます (大文字と\n  小文字の混在や ASCII 以外の文字で違います)。"
+      },
+      "functions": [
+        "xtabs"
+      ],
+      "rFunctions": [
+        "xtabs()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics"
+      ]
+    },
+    {
+      "id": "D0896",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- **princomp's loadings** have each column oriented so that its largest absolute element is positive (as\n  `cmdscale`); R's signs are LAPACK's, so loadings and scores can differ from R's by the sign of a column.",
+        "ja": "- **princomp の負荷量**は、各列の絶対値最大の要素が正になる向きにそろえます (`cmdscale` と同じ)。R の符号は LAPACK の\n  ものなので、負荷量と得点は列の符号だけ R と違うことがあります。"
+      },
+      "functions": [
+        "princomp"
+      ],
+      "rFunctions": [
+        "princomp()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0897",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- **qsmirnov at p = 0 and p = 1** gives the smallest and the largest value of the support (0 and 1); R gives -1 for a\n  one-sided statistic at 0 and Inf with a warning at 1.",
+        "ja": "- **qsmirnov の p = 0 と p = 1** は台の最小値と最大値 (0 と 1) を返します。R は片側の統計量の 0 で -1、1 で警告つきの Inf を\n  返します。"
+      },
+      "functions": [
+        "qsmirnov"
+      ],
+      "rFunctions": [
+        "qsmirnov()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D0898",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- **psmirnov with log.p**: rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the\n  whole vector by a Monte Carlo approximation (B = 2000, varying with the seed) with the warning \"computation of exact\n  probability failed, returning Monte Carlo approximation\" when one q > 0 has probability 0 (it takes log(0) for a\n  failure).",
+        "ja": "- **psmirnov の log.p**: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、\n  「computation of exact probability failed, returning Monte Carlo approximation」と警告して、ベクトル全体を乱数による近似\n  (B = 2000、種で変わる) に置き換えます (log(0) を失敗とみなすため)。"
+      },
+      "functions": [
+        "psmirnov"
+      ],
+      "rFunctions": [
+        "psmirnov()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "log 8 / log 10 of experiments/core129-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:exact",
+        "topic:output",
+        "topic:random",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D0899",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- Not offered: psmirnov's and qsmirnov's `simulate` and `B` (Monte Carlo); qsmirnov's limiting form (`exact = FALSE`).",
+        "ja": "- 含めていないもの: psmirnov と qsmirnov の `simulate` と `B` (モンテカルロ)、qsmirnov の極限分布 (`exact = FALSE`)。"
+      },
+      "functions": [
+        "psmirnov",
+        "qsmirnov"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D0900",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.29.0",
+      "text": {
+        "en": "- **pbirthday and qbirthday** give R's approximation for three or more coincident by default (its formula, which the\n  help page does not give, found from R's output: 1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1)))))), and the\n  exact probability with `exact: true` (the help page's exact 187 and 1181 for 4 and 10 coincident).",
+        "ja": "- **pbirthday と qbirthday** は、3 人以上の一致では既定で R の近似 (ヘルプにない式を R の出力から特定:\n  1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1)))))) を、`exact: true` で正確な確率を返します (ヘルプにある 4 人と\n  10 人の正確な値 187 と 1181)。"
+      },
+      "functions": [
+        "pbirthday",
+        "qbirthday"
+      ],
+      "rFunctions": [
+        "pbirthday()",
+        "qbirthday()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/core129-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:exact"
+      ]
+    }
+  ]
+}

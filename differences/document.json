@@ -6570,6 +6570,110 @@
         "en": [],
         "ja": []
       }
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": {
+        "en": "## R's own statistics, small and much used (1.29.0)",
+        "ja": "## R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+      },
+      "before": {
+        "en": [
+          ""
+        ],
+        "ja": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0892",
+      "before": {
+        "en": [
+          "",
+          "`lmInfluence`, `lmDfbeta`, `lmDfbetas`, `lmDffits`, `lmCovratio`, `lmInfluenceMeasures`, the glm ones and `glmRstudent`",
+          "in `/tests`, `xtabs`, `ftable`, `addmargins`, `propTable` and `marginTable` in `/descriptive`, `mahalanobis`, `covWt`,",
+          "`cov2cor`, `princomp`, `varimax` and `promax` in `/multivariate`, and `psmirnov`, `qsmirnov`, `rsmirnov`, `pbirthday`,",
+          "`qbirthday` and `rWishart` in `/distributions`; the behaviour, checked against R 4.6.2, is in",
+          "[oracle/core129-behaviour.md](../oracle/core129-behaviour.md) and [experiments/core129-log.md](../experiments/core129-log.md).",
+          ""
+        ],
+        "ja": [
+          "",
+          "`/tests` の `lmInfluence`・`lmDfbeta`・`lmDfbetas`・`lmDffits`・`lmCovratio`・`lmInfluenceMeasures`・glm の同じもの・`glmRstudent`、",
+          "`/descriptive` の `xtabs`・`ftable`・`addmargins`・`propTable`・`marginTable`、`/multivariate` の `mahalanobis`・`covWt`・",
+          "`cov2cor`・`princomp`・`varimax`・`promax`、`/distributions` の `psmirnov`・`qsmirnov`・`rsmirnov`・`pbirthday`・`qbirthday`・",
+          "`rWishart`。R 4.6.2 と照合した振る舞いは [oracle/core129-behaviour.md](../../oracle/core129-behaviour.md) と",
+          "[experiments/core129-log.md](../../experiments/core129-log.md) にあります。",
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0893",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0894",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0895",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0896",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0897",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0898",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0899",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D0900",
+      "before": {
+        "en": [],
+        "ja": []
+      }
     }
   ],
   "after": {
