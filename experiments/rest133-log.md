@@ -472,3 +472,11 @@ against 0.952 (the second term's GCV gives 20 df against R's 4.1: R's internal s
 D0946). rock (ties): within the range R's own fit spans under row orders. Properties tested: unit directions, fitted =
 yb + ys sum beta f, gof = the residual sum of squares, predictions at the cases = the fitted values, invariance to the
 scale of x, of y (gof by c^2) and of the weights.
+- The demo's surface (session 52, rest133-ppr-demo.R): y = (a + b)^2 + 0.5 sin(3 (a - b)), exactly two ridge functions.
+  The first version (one start: the least-squares direction) reached gof 4.4 with two supsmu terms against R's 0.035:
+  the residual after the first term has no linear trend, so its least-squares direction is arbitrary, and Gauss-Newton
+  from an axis did not leave it (supsmu's local wiggles give a noisy slope). Fixed by (1) the slope over about 5 % of
+  the cases on each side and (2) several starts per new term, the least-squares direction, the axes and (p <= 6) the
+  pairs' diagonals, ranked by the loss of their ridge function, the best three searched: two supsmu terms 0.0347
+  against R's 0.0351, one term (from three) 6.2824 against 6.2798; one term alone 6.16 against R's 54.95 (R's search
+  stops at a worse direction). Splines of df 6 with two terms remain 15 % above R's (0.732 against 0.638).

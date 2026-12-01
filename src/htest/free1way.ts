@@ -897,7 +897,8 @@ function shifted(L: LinkFns, u: number, delta: number): number {
  * link's scale). Equivalent to R's `rfree1way()`. The outcomes come from rStats.js's random stream in R's order (one
  * uniform per row: the groups in order, within them the blocks), so they are R's after the same {@link setSeed}.
  * Returns the columns: y (numbers, or the class labels "Y1", "Y2", ...), groups ("Control", "B", "C", ...) and blocks
- * ("block1", ...) when there are several.
+ * ("block1", ...) when there are several. ({@link free1way} sorts string groups, "B" before "Control": give it the
+ * groups as numbers, Control 1, to keep the control as the reference, as R's factor does.)
  *
  * @example
  * ```ts

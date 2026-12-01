@@ -128,7 +128,6 @@ function solve(A: number[][], b: number[]): number[] | null {
 export function ppr(x: readonly (readonly number[])[], y: readonly number[], options: PprOptions): PprResult;
 /**
  * Projection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).
- * @category Smoothing
  */
 export function ppr(formula: string, data: DataFrame, options: PprOptions): PprResult;
 export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly number[] | DataFrame, options: PprOptions): PprResult {
@@ -208,8 +207,11 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
       // the slope of beta f along z by divided differences over the sorted cases
       const ord = z.map((_, i) => i).sort((a, b) => z[a]! - z[b]!);
       const d = new Array<number>(n).fill(0);
+      // (over about 5 % of the cases on each side: the smooth's local wiggles, which supsmu's small spans leave, would
+      // otherwise give the Gauss-Newton step a noisy slope)
+      const h = Math.max(1, Math.round(0.05 * n));
       for (let k = 0; k < n; k++) {
-        const lo = ord[Math.max(0, k - 1)]!, hi = ord[Math.min(n - 1, k + 1)]!;
+        const lo = ord[Math.max(0, k - h)]!, hi = ord[Math.min(n - 1, k + h)]!;
         const dz = z[hi]! - z[lo]!;
         d[ord[k]!] = dz > 0 ? (cur.beta * (cur.f[hi]! - cur.f[lo]!)) / dz : 0;
       }
@@ -257,7 +259,21 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
   const terms: Term[] = [];
   for (let m = 0; m < ml; m++) {
     const t = residualOf(terms);
-    terms.push(fitTerm(t, startDirection(t)));
+    // several starts (the least-squares direction, which is arbitrary for a residual without a linear trend, and the
+    // coordinate axes): the best fitted term
+    const axes = Array.from({ length: Math.min(p, 10) }, (_, j) => xNames.map((_, q) => (q === j ? 1 : 0)));
+    const diagonals: number[][] = [];
+    if (p <= 6) for (let a = 0; a < p; a++) for (let b = a + 1; b < p; b++) for (const sgn of [1, -1]) diagonals.push(xNames.map((_, q) => (q === a ? 1 : q === b ? sgn : 0)));
+    // the candidates ranked by the loss of their ridge function alone, the best three searched from
+    const ranked = [startDirection(t), ...axes, ...diagonals].map((a) => ({ a, l: lossOf(t, ridgeOf(normalize(a), t)) })).sort((u, v) => u.l - v.l);
+    const starts = ranked.slice(0, 3).map((c) => c.a);
+    let best: Term | null = null, bestLoss = Infinity;
+    for (const s0 of starts) {
+      const cand = fitTerm(t, s0);
+      const l = lossOf(t, cand);
+      if (l < bestLoss) { best = cand; bestLoss = l; }
+    }
+    terms.push(best!);
     backfit(terms);
   }
   // backward: the least important term removed down to mu terms, gofn on the way

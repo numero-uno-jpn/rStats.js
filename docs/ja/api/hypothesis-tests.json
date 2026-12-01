@@ -4150,9 +4150,9 @@
     "ja": "大きさが正の整数でない場合、またはリンクが不明な場合は RangeError です。"
   },
   "rfree1way#summary": {
-    "hash": "3dabdb98588e",
-    "en": "Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or\nclasses with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U (a latent shift on the\nlink's scale). Equivalent to R's `rfree1way()`. The outcomes come from rStats.js's random stream in R's order (one\nuniform per row: the groups in order, within them the blocks), so they are R's after the same {@link setSeed}.\nReturns the columns: y (numbers, or the class labels \"Y1\", \"Y2\", ...), groups (\"Control\", \"B\", \"C\", ...) and blocks\n(\"block1\", ...) when there are several.",
-    "ja": "半パラメトリックな一元配置からの標本です。各ブロックで、対照群の値は (0, 1) の一様分布 (または確率 `prob` の区分) で、群 k の値は一様乱数 U に対する G(Q(U) + delta_k) です (リンクの尺度での潜在的なずれ)。R の `rfree1way()` と同等です。値は rStats.js の乱数の流れから R と同じ順序 (行ごとに一様乱数を 1 つ。群の順に、その中でブロックの順) で取るので、同じ {@link setSeed} の後は R と同じ値になります。列 y (数値、または区分のラベル \"Y1\"、\"Y2\"、…)、groups (\"Control\"、\"B\"、\"C\"、…)、ブロックが複数あれば blocks (\"block1\"、…) を返します。"
+    "hash": "c0c01afa11f2",
+    "en": "Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or\nclasses with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U (a latent shift on the\nlink's scale). Equivalent to R's `rfree1way()`. The outcomes come from rStats.js's random stream in R's order (one\nuniform per row: the groups in order, within them the blocks), so they are R's after the same {@link setSeed}.\nReturns the columns: y (numbers, or the class labels \"Y1\", \"Y2\", ...), groups (\"Control\", \"B\", \"C\", ...) and blocks\n(\"block1\", ...) when there are several. ({@link free1way} sorts string groups, \"B\" before \"Control\": give it the\ngroups as numbers, Control 1, to keep the control as the reference, as R's factor does.)",
+    "ja": "半パラメトリックな一元配置からの標本です。各ブロックで、対照群の値は (0, 1) の一様分布 (または確率 `prob` の区分) で、群 k の値は一様乱数 U に対する G(Q(U) + delta_k) です (リンクの尺度での潜在的なずれ)。R の `rfree1way()` と同等です。値は rStats.js の乱数の流れから R と同じ順序 (行ごとに一様乱数を 1 つ。群の順に、その中でブロックの順) で取るので、同じ {@link setSeed} の後は R と同じ値になります。列 y (数値、または区分のラベル \"Y1\"、\"Y2\"、…)、groups (\"Control\"、\"B\"、\"C\"、…)、ブロックが複数あれば blocks (\"block1\"、…) を返します。({@link free1way} は文字列の群を並べ替えるので \"B\" が \"Control\" より先になります。R の因子と同じく対照群を基準にするには、群を数 (Control を 1) にして渡してください。)"
   },
   "roc(0)#@example": {
     "hash": "f2167be5edf2",

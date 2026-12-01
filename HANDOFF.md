@@ -51,6 +51,26 @@ MPL_Jeffreys、Error() 層の proj・modelTables・seContrast、mu ≠ 0 の並�
 版 → ユーザーの確認 → 公開。手元のタグ `pre-rebase/*`・`pre-rebase2/*`・`pre-rebase3/*` は
 ユーザーの許可で消した (2026-12-01、どれも push していなかった)。
 
+**1.33.0 の残りの実装が済んだ** (dev/rest-1.33、`919ce04d`〜`6d45d900`、手元だけ):
+- Error() 層のある aov の proj・modelTables・seContrast (`src/models/aovStrataTables.ts`、試験 `test/rest133strata.test.ts`)。
+  seContrast は設計した探り 2 つで規則を確定 (ログ rest133 7): **対比の効率が正の最後の層**の sigma を使う (B:C の効率が
+  ブロック間 3/4 でも Within)、**対比の処理の空間にある部分**を使う (純粋なブロックの対比を足しても R は不変)。
+- free1way の nbins (ログ 8: R の分位点の型 7、確率 k/(nbins+1)、右閉じ、全 24 例が 1e-11) と MPL_Jeffreys (l + 0.5 c log det I、
+  vcov は罰則つきの推定値での縮約情報、Wald だけ。c >= 1 で度数の少ない区分は R の最適化の止まり所に依存: 警告・誤り)。
+- rfree1way (R の乱数の流れと全桁一致) と powerFree1wayTest (期待情報量を正確に。R の nsim = 3000 と 0.1 % 以内、n も 43 で一致。
+  R の strata_ratio は 2 つ目以降のブロック)。ログ 9。
+- ppr と pprPredict (`src/smoothing/ppr.ts`、ログ 10): 同順位のない模擬データで gof が R の 1〜3 % (supsmu)、0.1 % (df 6 の
+  スプライン)。gcvspline は R の中のスプラインと GCV の選び方が違い大きくずれる (差異 D0946)。
+- 差異 D0946〜D0948 を新設、D0939・D0944 を更新。CHANGELOG の 1.33.0 の節。
+- ppr の探索を改良 (ログ rest133 10 の追記): 新しい項の始点を複数 (最小二乗の方向・座標軸・対角) から損失で上位 3 つ、傾きを
+  前後 5 % の幅の差分で。デモの面 (2 つのリッジ関数) で supsmu の 2 項が R と 1 % (0.0347 と 0.0351)。df 6 のスプラインの 2 項は
+  R より 15 % 大きいまま。
+- デモの例 2 件 (free1way-power-133、ppr-133) を追加し R の値を作り直した (369 例、全例一致)。@category は重なりの最初だけ。
+- 全体のテスト 751 ファイル・7164 件、ブラウザのデモ 1332/1332、差異の check 通過 (2026-12-01)。
+- **残り:** 1.33.0 の公開関数すべての端のケースの包括的な点検 (1.31・1.32 と同じ手順: 探り → R で同じ問題 → 直す →
+  `test/rest133edge.test.ts`)、手引き第 11 章 (スプライン・ANOVA の補助・free1way・medpolish・line・ppr)、版 1.33.0、ユーザーの確認、
+  公開。free1way の mu ≠ 0 の並べ替え統計量は D0942 のまま (候補 6 つ外れ)。
+
 **1.32.0 の公開前の作業の記録 (dev/ts-1.32、`562fa439`):**
 - 端のケースの点検 (ログ ts132 12、`test/ts132edge.test.ts`、R の実験 ts132-edge)。直したもの: structTS・tsSmooth を
   (y - y[0]) / 2^k で当てはめて戻す (R は 1e100 で失敗、1e-100 で誤り、1e12 のずらしで 7 % 動く → 差異 D0945 を新設。

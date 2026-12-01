@@ -114,7 +114,6 @@ export function proj(fit: LmFormulaResult, options?: ProjOptions): ProjResult;
  * The projections of the response onto the terms of each error stratum of an aov fit with an Error() term: one table
  * per stratum ("(Intercept)", the strata of the Error() terms, "Within"), the columns of all strata adding up to the
  * response, as R's proj of an aovlist.
- * @category Linear models and ANOVA
  */
 export function proj(fit: AovStrataFit, options?: ProjOptions): ProjStrataResult;
 export function proj(fit: LmFormulaResult | AovStrataFit, options: ProjOptions = {}): ProjResult | ProjStrataResult {
