@@ -192,18 +192,29 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | R | rStats.js | Description |
 | --- | --- | --- |
 | `anova.loess()` | `anovaLoess` | Compares nested loess fits of the same data. |
+| `splines::backSpline()` | `backSpline` | The inverse of a monotone interpolation spline, as a spline in polynomial form on the fitted values. |
+| `splines::bs()` | `bs` | The B-spline basis of a piecewise polynomial of the given degree. |
+| `splines::interpSpline()` | `interpSpline` | The natural cubic interpolation spline through (x, y). |
 | `isoreg()` | `isoreg` | Isotonic least-squares regression by the pool-adjacent-violators algorithm. |
 | `ksmooth()` | `ksmooth` | Nadaraya-Watson kernel regression at a grid of points. |
 | `loess.smooth()` | `loessSmooth` | The loess curve at evenly spaced points over the range of x. |
 | `loess()` | `loess` | Local polynomial regression. |
 | `lowess()` | `lowess` | The lowess smoother. |
 | `.nknots.smspl()` | `nknotsSmspl` | The number of inner knots smooth.spline uses for n unique x values. |
+| `splines::ns()` | `ns` | The basis of a natural cubic spline. |
+| `splines::periodicSpline()` | `periodicSpline` | The periodic interpolation spline through (x, y) with the given period. |
+| `splines::polySpline()` | `polySpline` | The polynomial form of a spline. |
 | `predict.loess()` | `predictLoess` | Predictions of a loess fit at new points. |
 | `predict.smooth.spline()` | `predictSmoothSpline` | Values of a smoothing spline at new x. |
+| `predict()` | `predictBasis` | The basis evaluated at new x with the knots of a fitted one. |
+| `predict()` | `predictSpline` | Evaluates a spline object at x. |
 | `runmed()` | `runmed` | Running medians of odd span k, with Tukey's end rules. |
 | `smooth.spline()` | `smoothSpline` | A cubic smoothing spline. |
 | `smooth()` | `tukeySmooth` | Tukey's running-median smoothers, with twicing. |
 | `smoothEnds()` | `smoothEnds` | Smooths the ends of a running-median smooth by medians of decreasing odd windows and Tukey's end-point rule. |
+| `splines::splineDesign()` | `splineDesign` | The design matrix of the B-splines of order ord on the knots at x, or of their derivatives. |
+| `splines::splineKnots()` | `splineKnots` | The knots of a spline object. |
+| `splines::splineOrder()` | `splineOrder` | The order of a spline object. |
 | `supsmu()` | `supsmu` | Friedman's super smoother. |
 
 ## Time series analysis (`rStats.js/timeseries`)

@@ -833,5 +833,16 @@
   "kernelValue": "平滑化の核の係数 k[i]。",
   "kernelCoefficients": "平滑化の核の -m..m の係数。",
   "medpolish": "2 元表の Tukey のメディアンポリッシュ。",
-  "line": "Tukey の抵抗性直線 (外側の 3 分の 1 のメディアンを通る直線)。"
+  "line": "Tukey の抵抗性直線 (外側の 3 分の 1 のメディアンを通る直線)。",
+  "bs": "区分多項式の B スプライン基底。",
+  "ns": "自然 3 次スプラインの基底。",
+  "predictBasis": "当てはめた結び目による新しい x での基底。",
+  "splineDesign": "任意の結び目の B スプラインの計画行列。",
+  "interpSpline": "自然 3 次の補間スプライン。",
+  "periodicSpline": "周期的な補間スプライン。",
+  "polySpline": "スプラインの多項式表現。",
+  "predictSpline": "スプラインの値と導関数。",
+  "backSpline": "単調なスプラインの逆関数。",
+  "splineKnots": "スプラインの結び目。",
+  "splineOrder": "スプラインの階数。"
 }

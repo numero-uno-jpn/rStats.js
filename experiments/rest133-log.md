@@ -172,6 +172,25 @@ one-way with unequal n, covariates, weights, empty cell, no intercept, NA respon
 6. splineKnots / splineOrder / xyVector: knots (non-decreasing vector, the x for the polynomial forms, the extended
    knots for the B-spline forms), order 4 (or ord), xyVector with `$x`, `$y` (also `as.numeric`, `as.matrix`).
 
+### 3.7 Implementation time (2026-12-01)
+
+- **The knot shoving rule** (rest133-shove.R, 15 designed cases; output only): a computed interior knot equal to a
+  boundary knot moves inside by exactly 1/8 of the gap to the nearest knot not on that boundary (ratio 0.125 for gaps
+  of 1 to 100 on both sides, two knots on one boundary move together, ns the same; given `knots` are not moved). Honest
+  note: the 1/8 rule came to mind as a candidate before the probe (possibly from memory of how such code is usually
+  written), so the probe was designed to determine the ratio from output alone (varying the gap by two orders of
+  magnitude); it is the output that fixes it. A constant x: R places one interior knot at the value (bs: 4 columns,
+  each row (1, 0, 0, 0), both warnings; ns: the error).
+- **A fractional df**: the probabilities are seq(0, 1, length.out = nk + 2) (length rounded up) without the first and
+  the trunc(nk + 2)-th element: df = 4.5 gives the probabilities (1/3, 1) and the knots (4.333, 20 shoved to 18.042),
+  as R. (The formula code's bs/ns truncate nk instead: a difference for a fractional df inside formulas, left as is.)
+- **The (ord - 1)-th derivative at the right end** of the inner knots is 0 in R (splineDesign derivs 3 at x = 7 for knots
+  1..10; the B-spline forms' third derivative at their last knot; ppolySpline's last row has c3 = 0).
+- **backSpline's end pieces** (rest133-backends.R, 40 new increasing data sets with random spacing and curvature of
+  either sign): the rule "left end: the quadratic with the slope of its interior end when its second coefficient
+  (s2 - m) / h is negative, else the secant; right end: the quadratic when (m - s) / h is positive, else the secant"
+  matches all 40 to 1e-9 (and the 12 of experiment 3c). Decreasing splines are inverted through y -> -y.
+
 ## 4. medpolish and line (rest133-medpolish-line.R, -medpolish-trace.R, -line-candidates.R)
 
 1. **medpolish** on the help page's deaths: overall 8, row effects 6 -1 0 2 -8, column effects 0 -1 0, residuals as the
