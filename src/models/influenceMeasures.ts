@@ -173,7 +173,9 @@ function dfbetasOf(b: InfluenceBase): number[][] {
   const { s, ratio } = sigmaRatios(b);
   return g.map((row, i) => {
     const hi = b.h[i]!;
-    if (!(hi < 1)) return row.map(() => 0);
+    // 0 for a row of leverage 1 (D0893); NaN without residual degrees of freedom, where s and every sigma(i) are 0 / 0,
+    // as R (1.34.0, experiments/check134-X3-log.md)
+    if (!(hi < 1)) return row.map(() => (b.fixed || b.d > 0 ? 0 : NaN));
     // r / sigma(i) in units of s (sigma(i) 1 for a known dispersion)
     const f = b.fixed ? b.r[i]! / (1 - hi) : b.r[i]! / s / ratio[i]! / (1 - hi);
     // dfbeta_j / sqrt(c_jj) with the coefficient's scale 1/sqrt(c_jj) of the scaled fit (coefScale cancels)

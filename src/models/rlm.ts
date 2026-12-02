@@ -446,7 +446,8 @@ function covarianceScale(residuals: readonly number[], scale: number, weights: r
  const kappa = 1 + (p / n) * varianceD / (meanD * meanD);
  let score2 = 0;
  for (let i = 0; i < u.length; i++) score2 += q[i]! * psiScore(model.psi, u[i]! / scale, model) ** 2;
- const stddev = scale * kappa * Math.sqrt(score2 / (n - p)) / meanD;
+ // no residual degrees of freedom: R's NA (score2 / 0 would give Inf; 1.34.0, experiments/check134-X3-log.md)
+ const stddev = n > p ? scale * kappa * Math.sqrt(score2 / (n - p)) / meanD : Number.NaN;
  const designWeights = weights;
  const covUnscaled = chol2inv(chol(crossProduct(model.x, designWeights)));
  return { stddev, covUnscaled };

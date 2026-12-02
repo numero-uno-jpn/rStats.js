@@ -147,7 +147,8 @@ export function metainc(e1: readonly number[], t1: readonly number[], e2: readon
 
 /**
  * Meta-analysis of correlations (meta's `metacor()`): sm "ZCOR" (Fisher's z, variance 1/(n - 3), default) or "COR"
- * (variance (1 - r^2)^2 / (n - 1)).
+ * (variance (1 - r^2)^2 / (n - 1)). With "ZCOR" a correlation of 1 or -1 is a RangeError: its Fisher z is infinite
+ * (R pools it to an infinite estimate).
  * Equivalent to `meta::metacor()` in R.
  *
  * @category Meta-analysis
@@ -157,6 +158,9 @@ export function metacor(cor: readonly number[], n: readonly number[], options: M
   sameLength("metacor", cor, n); const sm = options.sm ?? "ZCOR";
   check(cor.every((r) => Number.isFinite(r) && r >= -1 && r <= 1), "metacor: cor must lie in [-1, 1]");
   check(n.every((x) => Number.isFinite(x) && x > (sm === "ZCOR" ? 3 : 1)), `metacor: n must exceed ${sm === "ZCOR" ? 3 : 1}`);
+  // a correlation of +-1 has an infinite Fisher z: R pools it to +-Inf, the pooling here would leave it out silently
+  // (1.34.0, experiments/check134-X3-log.md)
+  check(sm !== "ZCOR" || cor.every((r) => Math.abs(r) < 1), "metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")");
   return reported("metacor", pool(cor.map((r) => (sm === "ZCOR" ? Math.atanh(r) : r)), cor.map((r, i) => (sm === "ZCOR" ? 1 / Math.sqrt(n[i]! - 3) : (1 - r * r) / Math.sqrt(n[i]! - 1))), options));
 }
 

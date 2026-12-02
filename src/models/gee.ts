@@ -400,6 +400,9 @@ function pairMoments(
       z.n++;
       sums.set(lag, z);
     }
+    // no pairs (clusters of one): no information on alpha, 0 as geepack (and as exchangeable above); the search below
+    // would stop at its first point (1.34.0, experiments/check134-X3-log.md)
+    if (sums.size === 0) return [0];
     let best = 0, bestLoss = Infinity;
     for (let t = -0.99; t <= 0.9900001; t += 0.002) {
       let loss = 0;

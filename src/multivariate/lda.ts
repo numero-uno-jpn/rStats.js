@@ -237,6 +237,8 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
   const be = eigen(whitened, { symmetric: true });
   const max = Math.max(0, ...be.values);
   const keepRoots = be.values.map((v, i) => v > max * tol ? i : -1).filter((i) => i >= 0).slice(0, g - 1);
+  // no discriminant direction: R's error (1.34.0, experiments/check134-X3-log.md)
+  if (keepRoots.length === 0) throw new Error("group means are numerically identical");
   const scaleFactor = Math.sqrt(Math.max(0, n - g));
   const scalingNorm = mul(metric.inverseSqrt, be.vectors!.map((r) => keepRoots.map((j) => r[j]!))).map((r) => r.map((v) => v * scaleFactor));
   const scaling = scalingNorm.map((r, i) => r.map((v) => v / spread[i]! / scale[i]!));

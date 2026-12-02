@@ -44,7 +44,10 @@ function loessAt(y: readonly number[], rw: readonly number[], at: readonly numbe
       let v = r <= 0.001 * h ? 1 : r > 0.999 * h ? 0 : (1 - (r / h) ** 3) ** 3;
       v *= rw[j - 1]!; w.push(v); sw += v;
     }
-    if (!(sw > 0)) return NaN;
+    // every weight of the window 0 (robustness weights of 0 over a whole cycle-subseries): the value of the nearest
+    // point, as R's stl (found by experiment: experiments/degenerate134-probe1.R, a constant series with one spike;
+    // 1.34.0, experiments/check134-X3-log.md; it was NaN)
+    if (!(sw > 0)) return y[Math.min(n, Math.max(1, Math.round(x))) - 1]!;
     for (let k = 0; k < w.length; k++) w[k]! /= sw;
     if (degree === 1) {
       let a = 0; for (let k = 0; k < w.length; k++) a += w[k]! * (left + k);

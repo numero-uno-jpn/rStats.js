@@ -420,6 +420,10 @@ export function betareg(formula: string, data: DataFrame, options: BetaregOption
   // the scale of a covariate (1e+-300) or on a large common value (1e15 + small differences); the coefficients, their
   // covariance and the bias follow exactly (R fails from 1e150 and from a common value of 1e8: log 28)
   if (weights.filter((w) => w > 0).length < k) throw new RangeError("fewer observations than coefficients");
+  // a constant response (on the rows of positive weight) is fitted exactly by the mean and its precision is infinite:
+  // no estimate (R fails in summary with "missing value where TRUE/FALSE needed"; 1.34.0, experiments/check134-X3-log.md)
+  const yUsed = y.filter((_, i) => weights[i]! > 0);
+  if (yUsed.every((v) => v === yUsed[0])) throw new Error("the response is constant: the precision has no finite estimate");
   const sx = scaleColumns(x), sz = scaleColumns(z);
   const model: BetaregModel = {
     meanRhs: parsed.rhs, precisionRhs: parsedZ?.rhs, factorLevels, contrasts,

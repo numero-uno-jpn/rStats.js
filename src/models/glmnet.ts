@@ -436,6 +436,8 @@ const GROUPED_ENFORCED = "Option grouped=FALSE enforced in cv.glmnet, since < 3 
 
 /** glmnet's warning on a binomial or multinomial class with fewer than 8 observations (R's text, with its two spaces) */
 const FEW_IN_CLASS = "one multinomial or binomial class has fewer than 8  observations; dangerous ground";
+/** glmnet's error on a binomial or multinomial class with 1 or 0 observations (R's text) */
+const ONE_IN_CLASS = "one multinomial or binomial class has 1 or 0 observations; not allowed";
 
 function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], options: GlmnetOptions = {}): GlmnetScalarResult {
   const n = y.length, p = x[0]?.length ?? 0;
@@ -447,6 +449,13 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   if (family === "binomial" && y.some(v => v < 0 || v > 1)) throw new RangeError("binomial y must be in [0, 1]");
   if (family === "poisson" && y.some(v => v < 0)) throw new RangeError("poisson y must be non-negative");
   if (family === "gaussian" && y.every(v => v === y[0])) throw new RangeError("y is constant");
+  // R's error for a class of 1 or 0 observations (counts), and all-zero counts, where R's poisson path fails to converge
+  // and returns an empty model: no finite intercept (1.34.0, experiments/check134-X3-log.md)
+  if (family === "binomial" && y.every(v => v === 0 || v === 1)) {
+    const ones = y.filter(v => v === 1).length;
+    if (Math.min(ones, n - ones) <= 1) throw new Error(ONE_IN_CLASS);
+  }
+  if (family === "poisson" && y.every(v => v === 0)) throw new Error("poisson y is all 0: the intercept has no finite estimate");
   const intercept = options.intercept ?? true;
   const weights = options.weights ? Array.from(options.weights) : new Array<number>(n).fill(1);
   const offset = options.offset ? Array.from(options.offset) : new Array<number>(n).fill(0);
@@ -778,6 +787,7 @@ function glmnetMultinomial(
   if (classes.length < 2) throw new RangeError("multinomial y must contain at least two classes");
   const classIndex = new Map(classes.map((value, index) => [value, index]));
   const y = labels.map(value => classIndex.get(value)!);
+  if (classes.some((_, k) => y.filter(v => v === k).length <= 1)) throw new Error(ONE_IN_CLASS);
   const kCount = classes.length, alpha = options.alpha ?? 1, grouped = multiType === "grouped";
   if (!(alpha >= 0 && alpha <= 1)) throw new RangeError("alpha must be in [0, 1]");
   if (options.offset?.some(v => v !== 0)) throw new RangeError("multinomial offsets must be class-specific and are not supported");

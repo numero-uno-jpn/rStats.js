@@ -647,7 +647,7 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   const designNames = d.colNames.slice(d.terms.intercept ? 1 : 0);
   const dropped = designNames.filter((_, j) => !kept.includes(j));
   const rankWarnings = dropped.length > 0
-    ? [`design appears to be rank-deficient, so dropping some coefs: ${dropped.join(", ")}`] : [];
+    ? ["design appears to be rank-deficient, so dropping some coefs"] : [];
   if (rankWarnings.length > 0 && options.start !== undefined) {
     throw new RangeError("start cannot be given for a rank-deficient design; remove the aliased columns");
   }

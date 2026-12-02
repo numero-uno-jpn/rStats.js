@@ -143,6 +143,11 @@ export function propTest(
 
   // ---- Pearson's chi-squared on the k x 2 table of successes and failures ----
   const pooled = pooledProportion(xs, ns);
+  // no successes or no failures in any group: the expected counts of a column are 0 and the statistic is 0 / 0 (R:
+  // NaN), an error as propTrendTest's (#319; 1.34.0, experiments/check134-X3-log.md)
+  if (p === undefined && (pooled === 0 || pooled === 1)) {
+    throw new Error("all proportions are 0 or all are 1: the test of equal proportions is not defined");
+  }
   // R's expected counts n p and n (1 - p) of the table, checked whatever the correction
   const small = ns.some((v, i) => {
     const pi = p?.[i] ?? pooled;

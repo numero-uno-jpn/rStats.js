@@ -245,6 +245,9 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
   const method = options.method ?? "yule-walker"; const xs = x.map(Number); const n = xs.length;
   const demean = options.demean ?? true; const useAic = options.aic ?? true;
   const xMean = demean ? xs.reduce((a, b) => a + b, 0) / n : 0; const z = xs.map((v) => v - xMean);
+  // R's error for Yule-Walker and Burg on a series without variance (the autocovariances are 0 / 0; 1.34.0,
+  // experiments/check134-X3-log.md)
+  if ((method === "yule-walker" || method === "burg") && z.every((v) => v === 0)) throw new Error("zero-variance series");
   const orderMax = Math.min(options.orderMax ?? Math.floor(Math.min(n - 1, 10 * Math.log10(n))), method === "mle" ? 12 : Infinity, n - 1);
   const pickOrder = (aic: number[]): number => { if (!useAic) return orderMax; let b = 0; for (let k = 1; k < aic.length; k++) if (aic[k]! < aic[b]!) b = k; return b; };
   const rel = (a: number[]): number[] => { const m = Math.min(...a); return a.map((v) => v - m); };

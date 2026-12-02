@@ -334,7 +334,9 @@ export function survdiff(
     }
   }
   const pvalue = df === 0 ? NaN : pchisq(chisq, df, { lowerTail: false });
-  return { n, groups: labels, obs: observed, exp: expected, var: V, chisq, df, pvalue, pValue: pvalue, warnings: [] };
+  // no events at all: R's p-value is NaN with its warning (1.34.0, experiments/check134-X3-log.md)
+  const warnings = used.length === 0 ? ["NaNs produced"] : [];
+  return reported("survdiff", { n, groups: labels, obs: observed, exp: expected, var: V, chisq, df, pvalue, pValue: pvalue, warnings });
 }
 
 /**

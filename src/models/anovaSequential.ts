@@ -182,7 +182,9 @@ function sequentialTable(fit: LmFormulaResult): AnovaTable {
   const rms = rss / rdf;
   const back = (v: number): number => ldexp(v, 2 * k);
   const table = rows.map(({ df, ss }) => {
-    const f = ss / df / rms;
+    // no residual degrees of freedom: the residual mean square is 0 / 0 and F is NaN, as R's (the rounding residue of
+    // the double-double sums of squares would give F = 0; 1.34.0, experiments/check134-X3-log.md)
+    const f = rdf === 0 ? NaN : ss / df / rms;
     return [df, back(ss), back(ss / df), f, upperF(f, df, rdf)];
   });
   table.push([rdf, back(rss), rdf === 0 ? NaN : back(rms), NaN, NaN]);

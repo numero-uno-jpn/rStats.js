@@ -805,7 +805,8 @@ describe("numerical edge cases (found 2026-11-20)", () => {
       const fit = polr("y ~ x + k", { y: ys, x: xs, k: extra }, { levels });
       expect(Object.keys(fit.coefficients)).toEqual(["x"]);
       expect(fit.coefficients.x).toBeCloseTo(base.coefficients.x!, 8);
-      expect(fit.warnings).toContain("design appears to be rank-deficient, so dropping some coefs: k");
+      // R's text, without the names (experiments/degenerate134-models2.json, polr.const_x)
+      expect(fit.warnings).toContain("design appears to be rank-deficient, so dropping some coefs");
       type Probs = { values: (number | null)[][] };
       const probs = polrPredict(fit, { type: "probs", newdata: { x: [-1, 2], k: [3, 3] } }) as Probs;
       const baseProbs = polrPredict(base, { type: "probs", newdata: { x: [-1, 2] } }) as Probs;

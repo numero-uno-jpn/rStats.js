@@ -311,6 +311,9 @@ export function kpssStatistic(x: readonly number[], type: "level" | "trend", lag
  */
 export function kpssPValue(stat: number, type: "level" | "trend"): number {
   const T = KPSS_TABLE[type];
+  // a statistic that is NaN (a series fitted exactly) has no p-value, as R's approx (it fell through to 0.01; 1.34.0,
+  // experiments/check134-X3-log.md)
+  if (Number.isNaN(stat)) return NaN;
   if (stat <= T[0]!) return 0.1;
   if (stat >= T[3]!) return 0.01;
   for (let i = 0; i < 3; i++) if (stat <= T[i + 1]!) return KPSS_P[i]! + ((KPSS_P[i + 1]! - KPSS_P[i]!) * (stat - T[i]!)) / (T[i + 1]! - T[i]!);

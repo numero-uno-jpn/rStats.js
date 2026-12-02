@@ -247,7 +247,11 @@ export function princomp(x: MatrixInput | null, options: PrincompOptions = {}): 
   let scale = new Array<number>(p).fill(1);
   if (options.cor === true) {
     scale = cv.map((r, i) => Math.sqrt(r[i]!));
-    if (scale.some((s) => !(s > 0))) throw new RangeError("cannot use 'cor = TRUE' with a constant variable");
+    // a column of equal values (its variance from the data can be rounding residue rather than 0; 1.34.0,
+    // experiments/check134-X3-log.md)
+    const constant = options.covmat === undefined && rows !== undefined && rows.length > 0 &&
+      rows[0]!.some((v, j) => rows.every((r) => r[j] === v));
+    if (constant || scale.some((s) => !(s > 0))) throw new RangeError("cannot use 'cor = TRUE' with a constant variable");
     cv = cov2cor(cv);
   }
   const e = eigen(cv, { symmetric: true });
