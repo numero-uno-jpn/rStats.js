@@ -75,7 +75,7 @@ describe("meta: scale", () => {
 
 describe("meta: invalid input", () => {
   const throws: [string, () => unknown, RegExp][] = [
-    ["NaN TE", () => metagen([NaN, 1], [1, 1]), /finite/], ["negative se", () => metagen([1, 2], [-1, 1]), /positive/], ["lengths", () => metagen([1, 2], [1]), /same length/],
+    ["NaN TE", () => metagen([NaN, 1], [1, 1]), /finite/], ["negative se", () => metagen([1, 2], [-1, 1]), /non-negative/], ["lengths", () => metagen([1, 2], [1]), /same length/],
     ["unknown option", () => metagen([1, 2], [1, 1], { foo: 1 } as never), /unknown option/], ["metabin events > n", () => metabin([5], [3], [1], [3]), /0\.\.n/],
     ["metaprop events > n", () => metaprop([5], [3]), /0\.\.n/], ["metaprop n = 0", () => metaprop([0], [0]), /n must be finite and positive/], ["metainc negative time", () => metainc([1], [-5], [1], [5]), /time/],
     ["metacont negative sd", () => metacont([10], [1], [-1], [10], [1], [1]), /sd/], ["metacor r > 1", () => metacor([1.2], [20]), /cor/], ["metacor n <= 3", () => metacor([0.2], [3]), /exceed/],

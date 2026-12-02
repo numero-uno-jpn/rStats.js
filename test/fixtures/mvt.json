@@ -2,7 +2,7 @@
  "function": "mvt",
  "r_version": "R version 4.6.2 (2026-10-29)",
  "arch": "aarch64",
- "generated": "2026-12-01T20:55:43+0000",
+ "generated": "2026-12-02T06:25:42+0000",
  "mvtnorm": "1.4.2",
  "pmvnorm": [
   {
@@ -805,6 +805,58 @@
    "referenceMethod": "exact2"
   },
   {
+   "name": "2d sigma upper",
+   "p": "0.90000000000000002",
+   "tail": "upper.tail",
+   "sigma": [
+    ["4", "1"],
+    ["1", "1"]
+   ],
+   "r": {
+    "quantile": "-2.5870266033615543",
+    "fQuantile": "-1.3735767589034831e-06",
+    "seed": 1
+   },
+   "reference": "-2.5869671973659587",
+   "referenceProbability": "0.90000000000000002",
+   "referenceMethod": "exact2"
+  },
+  {
+   "name": "2d sigma lower 0.2",
+   "p": "0.20000000000000001",
+   "tail": "lower.tail",
+   "sigma": [
+    ["0.25", "-0.29999999999999999"],
+    ["-0.29999999999999999", "9"]
+   ],
+   "r": {
+    "quantile": "-0.039299630408348205",
+    "fQuantile": "-1.0549510782331684e-05",
+    "seed": 1
+   },
+   "reference": "-0.039183763796807256",
+   "referenceProbability": "0.19999999999999998",
+   "referenceMethod": "exact2"
+  },
+  {
+   "name": "3d sigma lower",
+   "p": "0.94999999999999996",
+   "tail": "lower.tail",
+   "sigma": [
+    ["4", "1", "1.7999999999999998"],
+    ["1", "1", "-0.60000000000000009"],
+    ["1.7999999999999998", "-0.60000000000000009", "9"]
+   ],
+   "r": {
+    "quantile": "5.0716184637724941",
+    "fQuantile": "1.5788726177579093e-06",
+    "seed": 1
+   },
+   "reference": "5.0714817373170691",
+   "referenceProbability": "0.94999999999999996",
+   "referenceMethod": "tvpack"
+  },
+  {
    "name": "4d equicorrelated both",
    "p": "0.94999999999999996",
    "tail": "both.tails",
@@ -953,6 +1005,61 @@
    "reference": "2.9086437847666287",
    "referenceProbability": "0.9000000000000018",
    "referenceMethod": "exact2"
+  },
+  {
+   "name": "2d df 8 sigma both",
+   "p": "0.90000000000000002",
+   "tail": "both.tails",
+   "df": "8",
+   "sigma": [
+    ["4", "1"],
+    ["1", "1"]
+   ],
+   "r": {
+    "quantile": "3.7489563799337957",
+    "fQuantile": "-2.5140850157256978e-07",
+    "seed": 1
+   },
+   "reference": "3.7490948869484808",
+   "referenceProbability": "0.89999999999999925",
+   "referenceMethod": "exact2"
+  },
+  {
+   "name": "2d df 5 sigma upper",
+   "p": "0.94999999999999996",
+   "tail": "upper.tail",
+   "df": "5",
+   "sigma": [
+    ["4", "1"],
+    ["1", "1"]
+   ],
+   "r": {
+    "quantile": "-4.0916034396059295",
+    "fQuantile": "-7.068857954539709e-08",
+    "seed": 1
+   },
+   "reference": "-4.0915882414288687",
+   "referenceProbability": "0.94999999999999996",
+   "referenceMethod": "exact2"
+  },
+  {
+   "name": "3d df 5 sigma lower",
+   "p": "0.90000000000000002",
+   "tail": "lower.tail",
+   "df": "5",
+   "sigma": [
+    ["4", "1", "1.7999999999999998"],
+    ["1", "1", "-0.60000000000000009"],
+    ["1.7999999999999998", "-0.60000000000000009", "9"]
+   ],
+   "r": {
+    "quantile": "4.9292941588497712",
+    "fQuantile": "-2.5831069000448181e-06",
+    "seed": 1
+   },
+   "reference": "4.9340008016396304",
+   "referenceProbability": "0.90000000000000002",
+   "referenceMethod": "tvpack"
   },
   {
    "name": "4d df 10 equicorrelated both",

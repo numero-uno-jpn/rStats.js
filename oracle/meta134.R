@@ -4,7 +4,9 @@
 # prediction interval), the order of its note after "NaNs produced", subgroups with such a study (also alone in its
 # subgroup, and metabin's double-zero study), metacum and metainf (one row per study), trimfill, metabias and metareg
 # on such fits with their notes, trimfill's warning for fewer than three studies, and ROM / MLN with a mean of 0
-# (which R counts in k).
+# (which R counts in k). From experiments/check134-meta2-log.md: metacum and metainf on metabin fits by MH and Peto and
+# a metainc fit by MH, metagen with a seTE of 0, the seTE of metamean's sd of 0 and of ROM's negative ratio, and the
+# prediction interval of one study.
 library(jsonlite)
 suppressPackageStartupMessages({ library(meta) })
 # REML to the maximum, as rStats.js (oracle/meta.R): metafor's threshold through meta's documented `control`
@@ -77,4 +79,37 @@ for (tm in c("REML", "DL")) for (ci in c("classic", "HK")) {
   zero[[paste("MLN without", tm, ci)]] <- grab(pick(metamean(n1[-1], m1[-1], s1[-1], sm = "MLN", method.tau = tm, method.random.ci = ci, prediction = TRUE, control = ctl)))
 }
 out$zero <- zero
+# 6. (experiments/check134-meta2-log.md) metacum and metainf on metabin fits by MH and Peto and a metainc fit by MH:
+# each step is the fit of the same method to the studies of the step (data A without zeros, B the data above with
+# its double-zero study); metacum's own method.tau over the fit's
+A <- list(e1 = c(12, 8, 20, 5, 30, 9), n1 = c(100, 80, 150, 60, 200, 90), e2 = c(18, 10, 28, 9, 41, 8), n2 = c(100, 85, 150, 55, 210, 95))
+B <- list(e1 = e1, n1 = en1, e2 = e2, n2 = en2)
+seqm <- function(m) list(metacum = pc(metacum(m)), metacum_random = pc(metacum(m, pooled = "random")),
+                         metainf = pc(metainf(m)), metainf_random = pc(metainf(m, pooled = "random")))
+mh <- list()
+for (dn in c("A", "B")) {
+  D <- list(A = A, B = B)[[dn]]
+  for (cfg in list(c("MH", "OR"), c("MH", "RR"), c("MH", "RD"), c("Peto", "OR"))) for (tm in c("REML", "DL"))
+    mh[[paste(dn, cfg[1], cfg[2], tm)]] <- seqm(suppressWarnings(metabin(D$e1, D$n1, D$e2, D$n2, method = cfg[1], sm = cfg[2], method.tau = tm, control = ctl)))
+}
+mh[["inc MH IRR DL"]] <- seqm(metainc(c(10, 4, 15, 7, 22), c(1000, 500, 1200, 900, 2000), c(14, 9, 13, 12, 30), c(1100, 480, 1000, 950, 2100), method = "MH", method.tau = "DL"))
+mh[["A MH OR REML, metacum DL"]] <- list(metacum_random = pc(metacum(metabin(A$e1, A$n1, A$e2, A$n2, method = "MH", sm = "OR", control = ctl), pooled = "random", method.tau = "DL")))
+out$mh <- mh
+# 7. metagen with a seTE of 0, metamean with an sd of 0 (its seTE), ROM with a negative ratio of means (its seTE), and
+# one study with weight (the prediction interval NA)
+te <- c(0.3, 0.5, 0.1, 0.4, 0.25)
+nm <- c(20, 30, 25, 12, 40); mm <- c(5, 6, 5.5, 7, 6.2); sm0 <- c(1, 0, 1.2, 0.8, 1.3)
+out$na <- list(
+  metagen_se0 = grab(pick(metagen(te, c(0.1, 0, 0.15, 0.12, 0.3), prediction = TRUE, control = ctl))),
+  metagen_se0_two = grab(pick(metagen(te, c(0, 0.2, 0.15, 0, 0.3), prediction = TRUE, control = ctl))),
+  metagen_se0_hk = grab(pick(metagen(te, c(0.1, 0, 0.15, 0.12, 0.3), method.tau = "DL", method.random.ci = "HK", prediction = TRUE))),
+  metamean_sd0 = grab(pick(metamean(nm, mm, sm0, prediction = TRUE, control = ctl))),
+  metamean_sd0_mln = grab(pick(metamean(nm, mm, sm0, sm = "MLN", prediction = TRUE, control = ctl))),
+  rom_negative2 = grab(pick(metacont(n1, m1, s1, n2, replace(m2, 4, -6), s2, sm = "ROM", prediction = TRUE, control = ctl))),
+  rom_both_negative = grab(pick(metacont(n1, replace(m1, 2, -6), s1, n2, replace(m2, 2, -5), s2, sm = "ROM", prediction = TRUE, control = ctl))),
+  one = grab(pick(metagen(0.3, 0.1, prediction = TRUE))),
+  one_hk = grab(pick(metagen(0.3, 0.1, prediction = TRUE, method.random.ci = "HK"))),
+  one_se0 = grab(pick(metagen(c(0.3, 0.5), c(0.1, 0), prediction = TRUE))),
+  one_bin = grab(pick(metabin(c(5, 0, 0), c(50, 40, 30), c(8, 0, 0), c(50, 40, 30), prediction = TRUE))),
+  one_bin_dl = grab(pick(metabin(c(5, 0, 0), c(50, 40, 30), c(8, 0, 0), c(50, 40, 30), method.tau = "DL", prediction = TRUE))))
 writeLines(toJSON(out, digits = I(17), auto_unbox = TRUE, null = "null", na = "null", pretty = FALSE), file.path("/out", "meta134.json"))

@@ -63,7 +63,8 @@ describe("control charts: degenerate data and boundaries", () => {
     expect(() => processCapability(qcc(bal, { type: "xbar" }), [4])).toThrow("[LSL, USL]");
   });
   it("runs, nsigmas 0, labels, decision interval at the boundary", () => {
-    expect(qcc(x1.slice(0, 6), { type: "xbar.one", runLength: 1 }).violations.violatingRuns).toEqual([1, 2, 3, 4, 5, 6]);
+    // every point is a run of length 1: those above the center (4, 5) first, then those below, as qcc (1.34.0)
+    expect(qcc(x1.slice(0, 6), { type: "xbar.one", runLength: 1 }).violations.violatingRuns).toEqual([4, 5, 1, 2, 3, 6]);
     const z = qcc(x1.slice(0, 6), { type: "xbar.one", nsigmas: 0 });
     expect(z.limits.lcl[0]).toBe(z.limits.ucl[0]);
     expect(qcc(x1.slice(0, 3), { type: "xbar.one", labels: ["a", "b", "c"] }).labels).toEqual(["a", "b", "c"]);

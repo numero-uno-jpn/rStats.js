@@ -162,6 +162,10 @@ qmvnorm_cases <- list(
   quant_case("2d rho 0.5 lower 0.1", 0.1, "lower.tail", "exact2", corr = R2(0.5)),
   quant_case("2d sigma lower", 0.95, "lower.tail", "exact2", sigma = matrix(c(4, 0, 0, 1), 2)),
   quant_case("2d sigma both", 0.9, "both.tails", "exact2", sigma = matrix(c(4, 1, 1, 1), 2)),
+  # (1.34.0: every tail with sigma, and three dimensions; experiments/check134-fix-log.md)
+  quant_case("2d sigma upper", 0.9, "upper.tail", "exact2", sigma = matrix(c(4, 1, 1, 1), 2)),
+  quant_case("2d sigma lower 0.2", 0.2, "lower.tail", "exact2", sigma = matrix(c(0.25, -0.3, -0.3, 9), 2)),
+  quant_case("3d sigma lower", 0.95, "lower.tail", "tvpack", sigma = S3),
   quant_case("4d equicorrelated both", 0.95, "both.tails", "equicorr", corr = equi(4, 0.5)),
   quant_case("6d equicorrelated lower 0.99", 0.99, "lower.tail", "equicorr", corr = equi(6, 0.3)),
   quant_case("3d equicorrelated upper 0.8", 0.8, "upper.tail", "equicorr", corr = equi(3, 0.7))
@@ -173,6 +177,9 @@ qmvt_cases <- list(
   quant_case("2d df 5 upper", 0.95, "upper.tail", "exact2", df = 5, corr = R2(0.5)),
   quant_case("2d df 3 rho -0.5 both 0.99", 0.99, "both.tails", "exact2", df = 3, corr = R2(-0.5)),
   quant_case("2d df 8 sigma lower", 0.9, "lower.tail", "exact2", df = 8, sigma = matrix(c(4, 0, 0, 1), 2)),
+  quant_case("2d df 8 sigma both", 0.9, "both.tails", "exact2", df = 8, sigma = matrix(c(4, 1, 1, 1), 2)),
+  quant_case("2d df 5 sigma upper", 0.95, "upper.tail", "exact2", df = 5, sigma = matrix(c(4, 1, 1, 1), 2)),
+  quant_case("3d df 5 sigma lower", 0.9, "lower.tail", "tvpack", df = 5, sigma = S3),
   quant_case("4d df 10 equicorrelated both", 0.95, "both.tails", "equicorr", df = 10, corr = equi(4, 0.5)),
   quant_case("3d df 6 equicorrelated lower", 0.9, "lower.tail", "equicorr", df = 6, corr = equi(3, 0.5)),
   quant_case("2d df 12.5 both (fractional)", 0.95, "both.tails", "equicorr", df = 12.5, corr = R2(0.5))

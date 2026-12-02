@@ -90,13 +90,16 @@ export interface MetaResult {
   "pval.random": number;
   /** Degrees of freedom of the random interval (k - 1 with Hartung-Knapp, else null). */
   "df.random": number | null;
-  /** The standard error of the prediction interval, sqrt(tau2 + seTE.random^2) with the classic standard error. */
+  /**
+   * The standard error of the prediction interval, sqrt(tau2 + seTE.random^2) with the classic standard error (NaN
+   * with one study, R's NA; before 1.34.0 a number).
+   */
   "seTE.predict": number;
   /** The lower bound of the prediction interval (at `levelPredict`). */
   "lower.predict": number;
   /** The upper bound of the prediction interval (at `levelPredict`). */
   "upper.predict": number;
-  /** Degrees of freedom of the prediction interval (k - 1). */
+  /** Degrees of freedom of the prediction interval (k - 1; NaN with one study, R's NA; before 1.34.0 0). */
   "df.predict": number;
   /** Cochran's Q statistic of heterogeneity. */
   Q: number;
@@ -222,9 +225,9 @@ export function genqInterval(y: readonly number[], v: readonly number[], a: read
 export function heterogeneityIntervals(Q: number, k: number, level: number): {
   /** H, the square root of Q / (k - 1), at least 1 (NaN with one study). */
   H: number;
-  /** The lower bound of the H interval (NaN unless k > 2). */
+  /** The lower bound of the H interval (NaN with one study, and with two studies unless Q > 2). */
   lH: number;
-  /** The upper bound of the H interval (NaN unless k > 2). */
+  /** The upper bound of the H interval (NaN with one study, and with two studies unless Q > 2). */
   uH: number;
   /** I2 as a proportion, (Q - (k - 1)) / Q, at least 0 (NaN with one study). */
   I2: number;
@@ -237,7 +240,9 @@ export function heterogeneityIntervals(Q: number, k: number, level: number): {
   // meta reports H at least 1 (Q below its degrees of freedom: H = 1)
   const H = k > 1 ? Math.max(1, Math.sqrt(Q / dfQ)) : NaN; const I2 = k > 1 ? Math.max(0, (Q - dfQ) / Q) : NaN;
   let lH = NaN, uH = NaN;
-  if (k > 2) {
+  // Higgins and Thompson's first standard error of log H (Q > k) holds for two studies too, as meta's
+  // (experiments/check134-fix-log.md, 1b); the second (Q <= k) needs k > 2
+  if (k > 2 || (k === 2 && Q > k)) {
     const seLog = Q > k ? (0.5 * (Math.log(Q) - Math.log(dfQ))) / (Math.sqrt(2 * Q) - Math.sqrt(2 * k - 3)) : Math.sqrt((1 / (2 * (k - 2))) * (1 - 1 / (3 * (k - 2) ** 2)));
     const zl = qnorm(0.5 + level / 2) as number; const c = Math.log(Math.max(H, 1));
     lH = Math.max(1, Math.exp(c - zl * seLog)); uH = Math.max(1, Math.exp(c + zl * seLog));
@@ -313,7 +318,8 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
   const statC = teC / seC;
   // prediction interval ("V"): t(k - 1) with sqrt(tau2 + seTE.random^2)
   // (with the classic seTE.random also under Hartung-Knapp, log 96)
-  const sePred = Math.sqrt(tau2 + 1 / swr); const dfPred = k - 1;
+  // with one study none of it (R's NA: experiments/check134-meta2-log.md, e; before 1.34.0 seTE.predict and df 0)
+  const sePred = k > 1 ? Math.sqrt(tau2 + 1 / swr) : NaN; const dfPred = k > 1 ? k - 1 : NaN;
   const tp = dfPred > 0 ? qt1(0.5 + levelPredict / 2, dfPred, true, false) : NaN;
   // tau2 interval
   let lt = NaN, ut = NaN;
@@ -345,17 +351,31 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
  * Generic inverse-variance meta-analysis (meta's `metagen()`): study estimates TE with standard errors seTE; the
  * common effect, the random effect with tau2 by `methodTau` (default REML) and a classic or Hartung-Knapp interval,
  * the prediction interval (t on k - 1), Q, tau2's interval (QP, or J for DL), H and I2 with Higgins and Thompson's
- * intervals.
+ * intervals. A study with a seTE of 0 gets no weight, as in meta: its seTE is NaN (R's NA), it is left out of the
+ * pooled values and of k, and R's warning "Zero values in seTE replaced by NAs." is returned in `warnings` (before
+ * 1.34.0 a seTE of 0 was an error).
  * Equivalent to `meta::metagen()` in R.
  *
+ * @throws RangeError for inputs of different lengths or none, a TE that is not finite, a seTE that is not finite or is
+ *   negative, or every seTE 0.
  * @category Meta-analysis
  */
 export function metagen(TE: readonly number[], seTE: readonly number[], options: MetaCommonOptions = {}): MetaResult {
   checkOptions(options, METAGEN_KEYS, "metagen"); // generated: option-keys.mjs
   if (TE.length !== seTE.length) throw new RangeError("metagen: TE and seTE must have the same length");
   if (TE.length === 0) throw new RangeError("metagen: no studies");
-  const ok = TE.map((t, i) => Number.isFinite(t) && Number.isFinite(seTE[i]!) && seTE[i]! > 0);
-  if (ok.some((b) => !b)) throw new RangeError("metagen: TE must be finite and seTE finite and positive");
-  // (meta's metagen gives no warning of its own: experiments/check134-C-log.md, 1)
-  return reported("metagen", metaCore(TE, seTE, options));
+  const ok = TE.map((t, i) => Number.isFinite(t) && Number.isFinite(seTE[i]!) && seTE[i]! >= 0);
+  if (ok.some((b) => !b)) throw new RangeError("metagen: TE must be finite and seTE finite and non-negative");
+  // (meta's metagen gives no warning of its own but this one: experiments/check134-C-log.md, 1)
+  if (!seTE.includes(0)) return reported("metagen", metaCore(TE, seTE, options));
+  // a seTE of 0: R's NA, no weight (experiments/check134-meta2-log.md, b); none left is an error, as metacont's
+  // and metamean's sd of 0 everywhere
+  const idx = seTE.map((s, i) => (s > 0 ? i : -1)).filter((i) => i >= 0);
+  if (idx.length === 0) throw new RangeError("meta: no study with a finite estimate and standard error");
+  const core = metaCore(idx.map((i) => TE[i]!), idx.map((i) => seTE[i]!), options);
+  const spread = (v: readonly number[]): number[] => { const o = new Array<number>(TE.length).fill(0); idx.forEach((i, j) => { o[i] = v[j]!; }); return o; };
+  return reported("metagen", {
+    ...core, TE: TE.slice(), seTE: seTE.map((s) => (s > 0 ? s : NaN)), k: idx.length,
+    "w.common": spread(core["w.common"]), "w.random": spread(core["w.random"]), warnings: ["Zero values in seTE replaced by NAs."],
+  });
 }

@@ -37,40 +37,32 @@ describe("genqInterval against metafor's GENQ interval (confint of rma(method = 
   });
 });
 
-/**
- * A bug (reported in briefs/check-2026-12/B-done.ja.md): with two studies and Q > k, Higgins and Thompson's standard
- * error of log H is defined and meta gives the H and I2 intervals, but rStats.js gives NaN for every k <= 2. The case
- * checks that the bounds are still NaN, so that the test fails once the bug is fixed and the case joins the comparison.
- */
-const knownWrongHet = (c: Record<string, any>): boolean => num(c.k) === 2 && num(c.Q) > 2;
-
+// With two studies and Q > k, Higgins and Thompson's standard error of log H is defined and meta gives the intervals;
+// with Q <= k it gives NA (before 1.34.0 rStats.js gave NaN for every k <= 2: experiments/check134-fix-log.md, 1b)
 describe("heterogeneityIntervals against meta's metagen (level.hetstat; H, I2 and their intervals)", () => {
   it.each(rows("heterogeneityIntervals").map((c, i) => [i, c] as const))("case %i", (_i, c) => {
     const r = heterogeneityIntervals(num(c.Q), num(c.k), num(c.level));
-    if (knownWrongHet(c)) {
-      expect([r.lH, r.uH, r.lI2, r.uI2].every(Number.isNaN)).toBe(true);
-      expect(close(r.H, num(c.H), 1e-13) && close(r.I2, num(c.I2), 1e-13)).toBe(true);
-      return;
-    }
     for (const [key, rkey] of [["H", "H"], ["lH", "lH"], ["uH", "uH"], ["I2", "I2"], ["lI2", "lI2"], ["uI2", "uI2"]] as const) {
       expect(close(r[key], num(c[rkey]), 1e-13), `${key}: ${r[key]} vs ${c[rkey]}`).toBe(true);
     }
   });
+  it("has two-study cases with Q above and below k", () => {
+    const two = rows("heterogeneityIntervals").filter((c) => num(c.k) === 2);
+    expect(two.some((c) => num(c.Q) > 2) && two.some((c) => num(c.Q) <= 2)).toBe(true);
+  });
 });
 
+// The violating runs in qcc's order: the runs above the center first, then those below (before 1.34.0 in time order:
+// experiments/check134-fix-log.md, 1d)
 describe("shewhartRules against qcc's shewhart.rules", () => {
   it.each(rows("shewhartRules").map((c, i) => [i, c] as const))("case %i", (_i, c) => {
     const center = nums(c.center);
     const r = shewhartRules(nums(c.statistics), center.length === 1 ? center[0]! : center, { lcl: nums(c.lcl), ucl: nums(c.ucl) }, { runLength: c.runLength });
     expect(r.beyondLimits).toEqual(c.beyondLimits);
-    // A known difference (reported in briefs/check-2026-12/B-done.ja.md): qcc lists the runs above the center first,
-    // then those below (as beyond.limits); rStats.js lists them in time order. The same points
-    const sorted = (a: number[]): number[] => [...a].sort((x, y) => x - y);
-    expect(sorted(r.violatingRuns)).toEqual(sorted(c.violatingRuns));
-    const stats = nums(c.statistics);
-    const side = (i: number): number => Math.sign(stats[i - 1]! - (center.length === 1 ? center[0]! : center[i - 1]!));
-    const qccOrder = [...r.violatingRuns.filter((i) => side(i) > 0), ...r.violatingRuns.filter((i) => side(i) < 0)];
-    expect(qccOrder).toEqual(c.violatingRuns);
+    expect(r.violatingRuns).toEqual(c.violatingRuns);
+  });
+  it("has a case with runs on both sides of the center, out of time order", () => {
+    expect(rows("shewhartRules").some((c) => c.violatingRuns.some((v: number, i: number) => i > 0 && v < c.violatingRuns[i - 1]))).toBe(true);
   });
 });
 
@@ -99,25 +91,37 @@ describe("kpssStatistic and kpssPValue against tseries' kpss.test", () => {
   });
 });
 
+/**
+ * A multiple root (to working precision) counts with the modulus of its centre, as R's polyroot finds it (before
+ * 1.34.0 rStats.js lost half the digits at a double root: experiments/check134-fix-log.md, 1c). Known differences,
+ * where R is less accurate: next to a double root R's polyroot returns roots that are not conjugate (so not those of a
+ * real polynomial) and about 4e-8 off the double root ("multiple"; rStats.js gives its centre), and for two real roots
+ * 1e-6 apart R is 2.5e-9 off the exact root of the double coefficients ("exact", Rmpfr; rStats.js 2.7e-10).
+ */
 describe("minRootModulus against min(Mod(polyroot(c(1, coefficients))))", () => {
-  // A known difference (reported in briefs/check-2026-12/B-done.ja.md): the eigenvalues of the companion matrix, without
-  // the polishing of polyroot, lose half the digits at a double root: (1 - 0.9 z)^2 gives 1.11111109621 for 1/0.9
-  // (relative 1.3e-8). R's polyroot is accurate there. Only for stationarity checks, where 1e-8 does not matter
-  const doubleRoot = (c: Record<string, any>): boolean => c.c.length === 2 && num(c.c[1]) > 0 && Math.abs(num(c.c[0]) ** 2 - 4 * num(c.c[1])) < 1e-12;
   it.each(rows("minRootModulus").map((c) => [c.c.join(", "), c] as const))("c = %s", (_n, c) => {
-    const tol = doubleRoot(c) ? 1e-7 : 1e-12;
-    expect(close(minRootModulus(nums(c.c)), num(c.modulus), tol), `${minRootModulus(nums(c.c))} vs ${c.modulus}`).toBe(true);
+    const v = minRootModulus(nums(c.c));
+    const r = num(c.modulus);
+    if (close(v, r, 1e-12)) return;
+    if (c.multiple !== undefined && !close(r, num(c.multiple), 1e-12)) {
+      expect(close(v, num(c.multiple), 1e-14), `${v} vs the multiple root ${c.multiple}`).toBe(true);
+      expect(close(r, num(c.multiple), 1e-9)).toBe(false);
+      return;
+    }
+    if (c.exact !== undefined && !close(r, num(c.exact), 1e-12)) {
+      const e = num(c.exact);
+      expect(Math.abs(v - e), `${v} vs exact ${c.exact}, R ${c.modulus}`).toBeLessThan(Math.abs(r - e) / 5);
+      return;
+    }
+    expect.fail(`${v} vs ${c.modulus}`);
   });
 });
 
+// R's critical value is d - exp(a + b log m + c log^2 m), its frequency rounded half to even; before 1.34.0 rStats.js
+// interpolated its table linearly in log m (up to 1.2e-3 off: experiments/check134-fix-log.md, 1a)
 describe("ocsbCritical against forecast's ocsb.test", () => {
-  // A known difference (reported in briefs/check-2026-12/B-done.ja.md): the table holds R's values for m = 2..400, 500,
-  // 730, 1000 and 8766 (exact there); between them rStats.js interpolates linearly in log m and beyond 8766 keeps the
-  // last value, where R's critical value is a smooth function of m: up to 1.2e-3 off (m = 2000)
-  const TABLE = new Set([...Array.from({ length: 399 }, (_, i) => i + 2), 500, 730, 1000, 8766]);
-  it.each(rows("ocsbCritical").map((c) => [num(c.m), c] as const))("m = %i", (m, c) => {
-    const tol = TABLE.has(m) ? 1e-14 : 2e-3;
-    expect(close(ocsbCritical(m), num(c.critical), tol), `${ocsbCritical(m)} vs ${c.critical}`).toBe(true);
+  it.each(rows("ocsbCritical").map((c) => [num(c.m), c] as const))("m = %s", (m, c) => {
+    expect(close(ocsbCritical(m), num(c.critical), 1e-15), `${ocsbCritical(m)} vs ${c.critical}`).toBe(true);
   });
 });
 

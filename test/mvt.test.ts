@@ -8,8 +8,8 @@
 // (1e-6 by default) estimated as 3.5 standard errors over its shifts; the tests allow twice the larger of `abseps` and
 // the returned error estimate (the estimate is a statistical one: in one case it is 0.7 times the actual error), and
 // for R's randomised values R's own error estimate on top. The quantiles are compared with the root of the reference
-// probability within 1e-4 relative to max(1, |c|) (the TSDoc: "within about 1e-4"), and with R's within 3e-3 (R
-// solves to ptol = 1e-3 in the probability with probabilities of absolute error 1e-3).
+// probability within 1e-4 relative to max(1, |c|) (the TSDoc: "within about 1e-4"), and with R's within 3e-3 relative
+// to max(1, |c|) (R solves to ptol = 1e-3 in the probability with probabilities of absolute error 1e-3).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { pmvnorm, pmvt, qmvnorm, qmvt } from "../src/entries/distributions.js";
@@ -84,32 +84,22 @@ describe.each(["pmvnorm", "pmvt"] as const)("%s against R and high-precision ref
   });
 });
 
-/**
- * Cases where rStats.js is wrong (reported in briefs/check-2026-12/B-done.ja.md): with `sigma`, qmvnorm and qmvt
- * standardise the matrix and return the quantile of the correlation, without the standard deviations, where R returns
- * the common c of the original scale. These cases check that the result is still that of the correlation, so that the
- * test fails once the bug is fixed and the cases join the comparison.
- */
-const knownWrong = (c: QuantCase): boolean => c.sigma !== undefined;
-
+// With `sigma`, the quantile is common to the coordinates on their own scales, as R's (before 1.34.0 the standard
+// deviations were ignored: experiments/check134-fix-log.md). The sigma cases cover every tail, the normal and the t.
 describe.each(["qmvnorm", "qmvt"] as const)("%s against R and high-precision references", (fn) => {
-  const quantile = (c: QuantCase, m: { corr?: Matrix; sigma?: Matrix }): number => {
-    const options = { ...matrixOption(m), tail: c.tail };
-    return fn === "qmvnorm" ? qmvnorm(num(c.p), options) : qmvt(num(c.p), num(c.df!), options);
-  };
   it.each(F[fn].map((c) => [c.name, c] as const))("%s", (_name, c) => {
-    const q = quantile(c, c);
+    const options = { ...matrixOption(c), tail: c.tail };
+    const q = fn === "qmvnorm" ? qmvnorm(num(c.p), options) : qmvt(num(c.p), num(c.df!), options);
     const ref = num(c.reference);
-    if (knownWrong(c)) {
-      const s = mat(c.sigma!);
-      const corr = s.map((row, i) => row.map((v, j) => v / Math.sqrt(s[i]![i]! * s[j]![j]!)));
-      expect(q).toBe(quantile(c, { corr: corr.map((row) => row.map(String)) }));
-      expect(Math.abs(q - ref)).toBeGreaterThan(0.1);
-      return;
-    }
     expect(Math.abs(q - ref), `reference (${c.referenceMethod})`).toBeLessThanOrEqual(1e-4 * Math.max(1, Math.abs(ref)));
     if ("message" in c.r) expect(knownRefusal(c, c.r.message), c.r.message).toBeDefined();
-    else expect(Math.abs(q - num(c.r.quantile)), "R").toBeLessThanOrEqual(3e-3);
+    // (relative to max(1, |c|): R's c is off by its probability error over dP/dc, which is smaller on a larger scale;
+    // R's qmvt for the 3d sigma case is 9.5e-4 relative from the reference)
+    else expect(Math.abs(q - num(c.r.quantile)), "R").toBeLessThanOrEqual(3e-3 * Math.max(1, Math.abs(ref)));
+  });
+  it("has cases with sigma for every tail", () => {
+    const tails = new Set(F[fn].filter((c) => c.sigma !== undefined).map((c) => c.tail));
+    expect([...tails].sort()).toEqual(["both.tails", "lower.tail", "upper.tail"]);
   });
 });
 

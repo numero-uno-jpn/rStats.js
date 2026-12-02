@@ -50,7 +50,11 @@ cases$heterogeneityIntervals <- list(
   het(c(0.1, 0.9), c(0.1, 0.2), 0.95),
   het(c(0.3, 0.1), c(0.1, 0.2), 0.95),
   het(c(0.1, 0.9, 0.3), c(0.3, 0.2, 0.25), 0.95),
-  het(c(0.5, 0.1, -0.3, 0.8, 0.2, 0.6, -0.1, 0.4, 0.9, 0.0, 0.3, 0.7), rep(0.1, 12), 0.8)
+  het(c(0.5, 0.1, -0.3, 0.8, 0.2, 0.6, -0.1, 0.4, 0.9, 0.0, 0.3, 0.7), rep(0.1, 12), 0.8),
+  # (1.34.0) two studies with Q below, at and above k = 2 (experiments/check134-fix-log.md, 1b)
+  het(c(0, 1), c(1, 1), 0.95), het(c(0, 1.5), c(1, 0.5), 0.95), het(c(0, 2), c(1, 1), 0.95),
+  het(c(0, 2.0001), c(1, 1), 0.95), het(c(0, 2.1), c(1, 1), 0.95), het(c(0, 3), c(1, 1), 0.8),
+  het(c(0, 10), c(1, 1), 0.99)
 )
 
 # shewhartRules: the chart's statistics, center and limits from qcc, and shewhart.rules with the given limits and
@@ -66,10 +70,13 @@ set.seed(3); d2 <- c(5, 8, 3, 9, 12, 4, 7, 6, 10, 5, 2, 11, 8, 9, 3); n2 <- c(50
 q2 <- qcc(d2, sizes = n2, type = "p", plot = FALSE)
 x3 <- c(1, 2, 3, 2, 1, 2, 3, 4, 5, 4, 5, 6, 5, 4, 3, 2, 1, 0, -1, 0, -1, -2, -1, 0)
 q3 <- qcc(x3, type = "xbar.one", plot = FALSE)
+# (1.34.0) runs above, below and above the center again, and one point beyond the limits
+x4 <- c(5, rep(6, 7), 5, rep(4, 8), 5, rep(6, 7), 20, 5)
+q4 <- qcc(x4, type = "xbar.one", center = 5, std.dev = 2, plot = FALSE)
 cases$shewhartRules <- list(
   rules(q1), rules(q1, run.length = 3), rules(q1, limits = matrix(c(-1, 1), 1, 2), run.length = 5),
   rules(q2), rules(q2, run.length = 2), rules(q3, run.length = 4), rules(q3, run.length = 1),
-  rules(q3, limits = matrix(c(-0.5, 4.5), 1, 2), run.length = 6)
+  rules(q3, limits = matrix(c(-0.5, 4.5), 1, 2), run.length = 6), rules(q4), rules(q4, run.length = 4)
 )
 
 # easterSunday: forecast's easter() of monthly series, with and without Easter Monday
@@ -107,9 +114,47 @@ cases$minRootModulus <- lapply(coefs, function(cf) {
   k <- length(cf); while (k > 0 && cf[k] == 0) k <- k - 1
   list(c = v17(cf), modulus = s17(if (k == 0) Inf else min(Mod(polyroot(c(1, cf[seq_len(k)]))))))
 })
+# (1.34.0) multiple and close roots (experiments/check134-fix-log.md, 1c), each with the smallest modulus of the
+# multiple root it was built from ("multiple", where there is one) and, for the quadratics, the exact smallest modulus
+# of the polynomial with these double coefficients ("exact", Rmpfr with 256 bits)
+pmul <- function(a, b) {
+  out <- numeric(length(a) + length(b) - 1)
+  for (i in seq_along(a)) for (j in seq_along(b)) out[i + j - 1] <- out[i + j - 1] + a[i] * b[j]
+  out
+}
+exact2 <- function(cf) {
+  b <- Rmpfr::mpfr(cf[1], 256); a <- Rmpfr::mpfr(cf[2], 256); d <- b * b - 4 * a
+  if (d < 0) return(as.numeric(sqrt(1 / a)))
+  r <- c((-b - sqrt(d)) / (2 * a), (-b + sqrt(d)) / (2 * a))
+  as.numeric(min(abs(r)))
+}
+mr <- function(p, multiple = NULL) {
+  cf <- p[-1]
+  out <- list(c = v17(cf), modulus = s17(min(Mod(polyroot(p)))))
+  if (!is.null(multiple)) out$multiple <- s17(multiple)
+  if (length(cf) == 2) out$exact <- s17(exact2(cf))
+  out
+}
+q09 <- c(1, -1.8, 0.81); q05 <- c(1, -1, 0.25)
+cases$minRootModulus <- c(cases$minRootModulus, list(
+  mr(c(1, -2 / 1.1, 1 / 1.21), 1.1),
+  mr(q05, 2), mr(c(1, 1.4, 0.49), 1 / 0.7), mr(c(1, -1.2, 0.36), 1 / 0.6),
+  mr(pmul(q05, c(1, 0.3)), 2),
+  mr(pmul(q09, c(1, -0.9)), 1 / 0.9),
+  mr(pmul(q09, c(1, -0.5)), 1 / 0.9),
+  mr(pmul(pmul(q09, c(1, 0.5)), c(1, -0.3, 0.6)), 1 / 0.9),
+  mr(pmul(c(1, -1.2, 0.72), c(1, -1.2, 0.72)), sqrt(1 / 0.72)),
+  mr(pmul(q05, q05), 2),
+  mr(c(1, -(0.9 + 0.9000001), 0.9 * 0.9000001)),
+  mr(c(1, -(0.9 + 0.900001), 0.9 * 0.900001)),
+  mr(c(1, -(0.9 + 0.9001), 0.9 * 0.9001)),
+  mr(c(1, -1.8, 0.8100001)), mr(c(1, -1.8, 0.8099999))
+))
 
 # ocsbCritical: ocsb.test's critical value by the frequency (the series only has to be long enough)
-ms <- c(2:13, 24, 52, 100, 365, 399, 400, 401, 450, 500, 600, 730, 1000, 2000, 8766, 10000)
+ms <- c(2:13, 24, 52, 100, 365, 399, 400, 401, 450, 500, 600, 730, 1000, 2000, 8766, 10000,
+  # (1.34.0) between and beyond R's points, and non-integer frequencies (experiments/check134-fix-log.md, 1a)
+  402, 499, 501, 731, 999, 1001, 1500, 3000, 5000, 8765, 8767, 20000, 50000, 2.5, 7.5, 52.18, 365.25)
 cases$ocsbCritical <- lapply(ms, function(m) {
   set.seed(m)
   o <- ocsb.test(ts(rnorm(3 * m + 40), frequency = m))

@@ -281,6 +281,9 @@ function waldDiagonal(theta: number[], w: number[], X: number[][]): number {
 
 /** A GLM fit by rStats.js's glm (R's glm.fit): coefficients, their covariance, the deviance and log-likelihood. */
 function glmFit(X: number[][], y: number[], w: number[], offset: number[], family: "binomial" | "poisson") {
+  // (its warnings are not rmaGlmm's: R's rma.glmm gave none from its glm fits on the inputs where these fits warn, and
+  // they come from the tighter epsilon and maxit used here and from rStats.js's own warning on separation;
+  // experiments/check134-meta2-log.md, 2)
   const f = unreported(() => glm(X, y, { family, weights: w, offset, intercept: false, epsilon: 1e-12, maxit: 200 }));
   const s = unreported(() => glmSummary(f));
   return { coef: f.coefficients, cov: s.covUnscaled, deviance: f.deviance, logLik: -f.aic / 2 + f.rank, rank: f.rank };

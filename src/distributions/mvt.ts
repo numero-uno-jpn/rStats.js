@@ -423,16 +423,19 @@ export interface QmvtOptions extends MvtOptions {
 /**
  * The equicoordinate quantile: the Illinois rule between a bracket (`bracket`, or found by doubling), on the
  * probability with a fixed number of points (that of the first evaluation reaching `abseps`), so that it is a smooth
- * deterministic function of c.
+ * deterministic function of c. With standard deviations `sd` (of a covariance), the common c is on the original
+ * scale: the limits of coordinate i are ±c / sd_i on the correlation.
  */
-export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly (readonly number[])[], tail: QmvtOptions["tail"], abseps = 1e-5, maxpts?: number, bracket?: [number, number]): number {
+export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly (readonly number[])[], tail: QmvtOptions["tail"], abseps = 1e-5, maxpts?: number, bracket?: [number, number], sd?: readonly number[]): number {
   if (!(prob > 0 && prob < 1)) throw new RangeError(`${fn}: 'p' must be between 0 and 1`);
   const k = corr.length;
   const mode = tail ?? "both.tails";
   const R = corr.map((row) => [...row]);
+  // (with a correlation, sd is absent and the limits are ±c itself: the same bits as before 1.34.0)
+  const scaled = (v: number): number[] => (sd === undefined ? new Array<number>(k).fill(v) : sd.map((s) => v / s));
   const P = (q: number, eps: number, n?: number): { value: number; n: number } => {
-    const lower = new Array<number>(k).fill(mode === "upper.tail" ? q : mode === "both.tails" ? -q : -Infinity);
-    const upper = new Array<number>(k).fill(mode === "lower.tail" || mode === "both.tails" ? q : Infinity);
+    const lower = scaled(mode === "upper.tail" ? q : mode === "both.tails" ? -q : -Infinity);
+    const upper = scaled(mode === "lower.tail" || mode === "both.tails" ? q : Infinity);
     return n === undefined ? mvtProbabilityN({ lower, upper, corr: R }, df, eps, maxpts) : mvtProbabilityN({ lower, upper, corr: R }, df, 0, n);
   };
   // upper.tail: P(T ≥ c) decreases in c
@@ -520,8 +523,11 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
 
 /**
  * The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by
- * `tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. Deterministic, see {@link pmvt}; the probabilities are computed
- * to `abseps` (default 1e-5 here, R's 1e-3), which puts c within about 1e-4. Equivalent to `mvtnorm::qmvt()` in R.
+ * `tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. With `sigma` instead of `corr`, c is common to the coordinates on
+ * their own scales (the limits ±c of every coordinate of T with scale matrix `sigma`), as mvtnorm's
+ * `qmvt(p, tail, df, sigma = )` (before 1.34.0 the standard deviations were ignored). Deterministic, see
+ * {@link pmvt}; the probabilities are computed to `abseps` (default 1e-5 here, R's 1e-3), which puts c within about
+ * 1e-4. Equivalent to `mvtnorm::qmvt()` in R.
  *
  * @example
  * ```ts
@@ -536,7 +542,7 @@ export function qmvt(p: number, df: number, options: QmvtOptions = {}): number {
   const m = options.corr ?? options.sigma;
   if (m === undefined) throw new RangeError("qmvt: give 'corr' or 'sigma'");
   const prob = standardise("qmvt", new Array<number>(m.length).fill(-1), new Array<number>(m.length).fill(1), options);
-  return mvtQuantile("qmvt", p, df, prob.corr, options.tail, options.abseps, options.maxpts);
+  return mvtQuantile("qmvt", p, df, prob.corr, options.tail, options.abseps, options.maxpts, undefined, sdsOf(options));
 }
 
 /**
@@ -554,7 +560,12 @@ export function qmvnorm(p: number, options: QmvtOptions = {}): number {
   const m = options.corr ?? options.sigma;
   if (m === undefined) throw new RangeError("qmvnorm: give 'corr' or 'sigma'");
   const prob = standardise("qmvnorm", new Array<number>(m.length).fill(-1), new Array<number>(m.length).fill(1), options);
-  return mvtQuantile("qmvnorm", p, Infinity, prob.corr, options.tail, options.abseps, options.maxpts);
+  return mvtQuantile("qmvnorm", p, Infinity, prob.corr, options.tail, options.abseps, options.maxpts, undefined, sdsOf(options));
+}
+
+/** The standard deviations of `sigma` (checked by standardise), undefined for a correlation */
+function sdsOf(options: MvtOptions): number[] | undefined {
+  return options.sigma?.map((row, i) => Math.sqrt(row[i]!));
 }
 
 // ---------------------------------------------------------------------------------------------------------------

@@ -1,13 +1,15 @@
 // Studies without weight in the meta functions against R (test/fixtures/meta134.json from oracle/meta134.R; the
 // experiments in experiments/check134-meta-log.md): metacont with a standard deviation of 0 (no weight, R's note),
 // subgroups, metacum and metainf with one row per study, the notes of trimfill, metabias and metareg, trimfill's error
-// with fewer than three studies, and ROM / MLN with a mean of 0 (left out here, counted in R's k).
+// with fewer than three studies, and ROM / MLN with a mean of 0 (left out here, counted in R's k); from
+// experiments/check134-meta2-log.md, metacum and metainf on MH and Peto fits, metagen's seTE of 0, the seTE NaN of
+// metamean's sd of 0 and ROM's negative ratio, and the prediction interval of one study.
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setWarningHandler, type WarningHandler } from "../src/index.js";
 import { metagen, type MetaResult } from "../src/meta/metagen.js";
 import { metabin } from "../src/meta/metabin.js";
-import { metacont, metamean } from "../src/meta/metaother.js";
+import { metacont, metainc, metamean } from "../src/meta/metaother.js";
 import { metabias, metacum, metainf, metareg, metaSubgroup, trimfill } from "../src/meta/metaextra.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -55,11 +57,9 @@ describe("metacont with an sd of 0: no weight, as meta (experiments/check134-met
       else if (a === "one") x1 = [0, 0, 0, 0, 1.3];
       else Object.assign(options, { methodTau: a, methodRandomCi: b });
       const m = metacont(n1, mm1, x1, n2, m2, x2, options);
-      // (not compared: the seTE of ROM's study with a negative ratio, NA in R, and the prediction interval of one
-      // study, NA in R: as before 1.34.0, see the report briefs/check-2026-12/meta-done.ja.md)
-      const skip = a === "negative" ? ["seTE"] : a === "one" ? ["seTE.predict", "df.predict"] : [];
-      bad.push(...diffs(m as unknown as Record<string, unknown>, r, 1e-8, skip).map((d) => `${key} ${d}`));
-      if (a === "negative") expect(diffs({ seTE: [m.seTE[0], ...m.seTE.slice(2)] }, { seTE: [(r.seTE as number[])[0], ...(r.seTE as number[]).slice(2)] }, 1e-8)).toEqual([]);
+      // (also the seTE of ROM's study with a negative ratio and the prediction interval of one study, NA in R: from
+      // 1.34.0 NaN here, experiments/check134-meta2-log.md, d and e)
+      bad.push(...diffs(m as unknown as Record<string, unknown>, r, 1e-8).map((d) => `${key} ${d}`));
       expect(m.warnings, key).toEqual(r.warnings);
     }
     expect(bad).toEqual([]);
@@ -105,7 +105,7 @@ describe("metacum and metainf: one row per study, as meta", () => {
     mid: () => metacont(n1, m1, set(s1, [2], 0), n2, m2, s2, { methodTau: "DL" }),
     last: () => metacont(n1, m1, set(s1, [4], 0), n2, m2, s2, { methodTau: "DL" }),
     two: () => metacont(n1, m1, set(s1, [1, 3], 0), n2, m2, s2, { methodTau: "DL" }),
-    // (inverse variance: rStats.js's metacum and metainf pool TE and seTE by inverse variance whatever the method)
+    // (inverse variance; MH and Peto in the next describe)
     bin: () => metabin(e1, en1, e2, en2, { methodTau: "DL", method: "Inverse" }),
   };
   it("a study without weight first, in the middle, last, two of them, and metabin's double zero", () => {
@@ -119,6 +119,80 @@ describe("metacum and metainf: one row per study, as meta", () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe("metacum and metainf pool each step with the fit's method (experiments/check134-meta2-log.md, a)", () => {
+  const A = { e1: [12, 8, 20, 5, 30, 9], n1: [100, 80, 150, 60, 200, 90], e2: [18, 10, 28, 9, 41, 8], n2: [100, 85, 150, 55, 210, 95] };
+  const B = { e1, n1: en1, e2, n2: en2 };
+  const check = (key: string, m: MetaResult, r: Record<string, Record<string, unknown>>, options: Parameters<typeof metacum>[1] = {}): string[] => {
+    const got: Record<string, () => ReturnType<typeof metacum>> = {
+      metacum: () => metacum(m, options), metacum_random: () => metacum(m, { ...options, pooled: "random" }),
+      metainf: () => metainf(m, options), metainf_random: () => metainf(m, { ...options, pooled: "random" }),
+    };
+    return Object.keys(r).flatMap((f) => diffs(got[f]!() as unknown as Record<string, unknown>, r[f]!, 1e-8).map((d) => `${key} ${f} ${d}`));
+  };
+  it("metabin by MH (OR, RR, RD) and Peto, REML and DL, with and without a double-zero study; metainc by MH", () => {
+    const bad: string[] = [];
+    for (const [dn, D] of [["A", A], ["B", B]] as const) {
+      for (const [method, sm] of [["MH", "OR"], ["MH", "RR"], ["MH", "RD"], ["Peto", "OR"]] as const) for (const methodTau of ["REML", "DL"] as const) {
+        const key = `${dn} ${method} ${sm} ${methodTau}`;
+        bad.push(...check(key, metabin(D.e1, D.n1, D.e2, D.n2, { method, sm, methodTau }), fx.mh[key]));
+      }
+    }
+    bad.push(...check("inc", metainc([10, 4, 15, 7, 22], [1000, 500, 1200, 900, 2000], [14, 9, 13, 12, 30], [1100, 480, 1000, 950, 2100], { method: "MH", methodTau: "DL" }), fx.mh["inc MH IRR DL"]));
+    bad.push(...check("override", metabin(A.e1, A.n1, A.e2, A.n2, { method: "MH", sm: "OR" }), fx.mh["A MH OR REML, metacum DL"], { methodTau: "DL" }));
+    expect(bad).toEqual([]);
+  });
+  it("the steps differ from inverse-variance pooling of the study values (the fix), and the refits warn nothing", () => {
+    const m = metabin(B.e1, B.n1, B.e2, B.n2, { methodTau: "DL" });
+    const iv = metabin(B.e1, B.n1, B.e2, B.n2, { methodTau: "DL", method: "Inverse" });
+    expect(Math.abs(metacum(m).TE[4]! - m["TE.common"])).toBeLessThan(1e-12);
+    expect(Math.abs(metacum(m).TE[4]! - metacum(iv).TE[4]!)).toBeGreaterThan(1e-3);
+    const peto = metabin([5, 0, 3], [50, 40, 30], [8, 2, 1], [50, 40, 30], { method: "Peto", sm: "OR", allstudies: true });
+    expect(peto.warnings).toHaveLength(1);
+    const handler = vi.fn<WarningHandler>();
+    setWarningHandler(handler);
+    expect(metacum(peto).warnings).toEqual(peto.warnings);
+    expect(handler.mock.calls).toEqual([]);
+  });
+});
+
+describe("studies without weight and one study (experiments/check134-meta2-log.md, b-e)", () => {
+  const te = [0.3, 0.5, 0.1, 0.4, 0.25];
+  const nm = [20, 30, 25, 12, 40], mm = [5, 6, 5.5, 7, 6.2], sm0 = [1, 0, 1.2, 0.8, 1.3];
+  const fits: Record<string, () => MetaResult> = {
+    metagen_se0: () => metagen(te, [0.1, 0, 0.15, 0.12, 0.3]),
+    metagen_se0_two: () => metagen(te, [0, 0.2, 0.15, 0, 0.3]),
+    metagen_se0_hk: () => metagen(te, [0.1, 0, 0.15, 0.12, 0.3], { methodTau: "DL", methodRandomCi: "HK" }),
+    metamean_sd0: () => metamean(nm, mm, sm0),
+    metamean_sd0_mln: () => metamean(nm, mm, sm0, { sm: "MLN" }),
+    rom_negative2: () => metacont(n1, m1, s1, n2, set(m2, [3], -6), s2, { sm: "ROM" }),
+    rom_both_negative: () => metacont(n1, set(m1, [1], -6), s1, n2, set(m2, [1], -5), s2, { sm: "ROM" }),
+    one: () => metagen([0.3], [0.1]),
+    one_hk: () => metagen([0.3], [0.1], { methodRandomCi: "HK" }),
+    one_se0: () => metagen([0.3, 0.5], [0.1, 0]),
+    one_bin: () => metabin([5, 0, 0], [50, 40, 30], [8, 0, 0], [50, 40, 30]),
+    one_bin_dl: () => metabin([5, 0, 0], [50, 40, 30], [8, 0, 0], [50, 40, 30], { methodTau: "DL" }),
+  };
+  it("every output against R: seTE NaN (R's NA) and weight 0 for the study, the prediction interval NaN with one study", () => {
+    const bad: string[] = [];
+    for (const [key, make] of Object.entries(fits)) {
+      const m = make(); const r = fx.na[key];
+      bad.push(...diffs(m as unknown as Record<string, unknown>, r, 1e-8).map((d) => `${key} ${d}`));
+      expect(m.warnings, key).toEqual(r.warnings);
+    }
+    expect(bad).toEqual([]);
+    const one = fits.one!();
+    expect([one["seTE.predict"], one["df.predict"], one["lower.predict"], one["upper.predict"]].every(Number.isNaN)).toBe(true);
+  });
+  it("metagen: the warning goes to the handler under metagen; every seTE 0 is an error (R: k = 0), as metacont", () => {
+    const handler = vi.fn<WarningHandler>();
+    setWarningHandler(handler);
+    metagen(te, [0.1, 0, 0.15, 0.12, 0.3]);
+    expect(handler.mock.calls).toEqual([["Zero values in seTE replaced by NAs.", "metagen"]]);
+    expect(() => metagen([0.3, 0.5], [0, 0])).toThrow(/no study/);
+    expect(() => metagen([0.3, 0.5], [0.1, -0.1])).toThrow(/finite and non-negative/);
   });
 });
 
@@ -181,5 +255,15 @@ describe("ROM and MLN with a mean of 0: left out (R counts the study in k; exper
       }
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe("metamean MLN with a negative mean", () => {
+  it("gives that study's TE and seTE as NaN (R's NA), not a negative standard error", () => {
+    const r = metamean([10, 12, 15], [2, -1, 3], [1, 1, 1], { sm: "MLN" });
+    expect(Number.isNaN(r.TE[1]!)).toBe(true);
+    expect(Number.isNaN(r.seTE[1]!)).toBe(true);
+    expect(r.seTE.filter((s) => s < 0)).toEqual([]);
+    expect(r.warnings).toContain("NaNs produced");
   });
 });

@@ -134,7 +134,11 @@ export interface MediateResult {
   robustSE: boolean;
   /** Whether the outcome model has an interaction of the treatment and the mediator (R's `INT`). */
   INT: boolean;
-  /** R's warnings. */
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the two models (before 1.34.0
+   * left out), then mediate's own (`'robustSE' is ignored for nonparametric bootstrap`, sandwich's warnings of the HC3
+   * covariances, the rank deficiency of a bootstrap refit).
+   */
   warnings: string[];
 }
 
@@ -481,8 +485,10 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
     tau: summarise(tau, est[4]!), n0: summarise(n0, est[5]!), n1: summarise(n1, est[6]!), dAvg: summarise(dAvg, est[7]!),
     zAvg: summarise(zAvg, est[8]!), nAvg: summarise(nAvg, est[9]!),
     treatValue: t1, controlValue: t0, nobs: n, sims, boot, bootCiType: ciType, confLevel: level, robustSE: robust && !boot, INT,
-    warnings,
-  });
+    // the models' warnings first (kept, not passed again: they were passed when the models were fitted), as the
+    // other causal functions (1.34.0)
+    warnings: [...new Set([...(modelM.warnings ?? []), ...(modelY.warnings ?? []), ...warnings])],
+  }, modelM, modelY);
 }
 
 /** Refits a prepared model on a resample with its own options (warnings of the refits are not reported, as R's are only printed) */
