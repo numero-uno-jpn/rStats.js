@@ -1,5 +1,6 @@
 // Linear discriminant analysis using weighted between-class moments and the pooled within-class metric.
 
+import { zeros, mul } from "../internal/denseHelpers.js";
 import { eigen } from "../linalg/eigen.js";
 import { qr } from "../linalg/qr.js";
 import { fromMat, toMatOrColumn, type VectorOrMatrix } from "../linalg/matrix.js";
@@ -124,15 +125,9 @@ export interface LdaCVResult {
   warnings: string[];
 }
 
-function zeros(r: number, c: number): number[][] { return Array.from({ length: r }, () => new Array<number>(c).fill(0)); }
 function cross(a: number[][]): number[][] {
   const out = zeros(a[0]?.length ?? 0, a[0]?.length ?? 0);
   for (const row of a) for (let i = 0; i < row.length; i++) for (let j = 0; j < row.length; j++) out[i]![j]! += row[i]! * row[j]!;
-  return out;
-}
-function mul(a: number[][], b: number[][]): number[][] {
-  const out = zeros(a.length, b[0]?.length ?? 0);
-  for (let i = 0; i < a.length; i++) for (let k = 0; k < (a[0]?.length ?? 0); k++) for (let j = 0; j < (b[0]?.length ?? 0); j++) out[i]![j]! += a[i]![k]! * b[k]![j]!;
   return out;
 }
 function inverseFromEigen(a: number[][], tol: number): { inverse: number[][]; inverseSqrt: number[][]; rank: number; values: number[]; vectors: number[][] } {

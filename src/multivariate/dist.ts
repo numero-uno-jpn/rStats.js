@@ -115,12 +115,10 @@ function pairDistance(a: readonly number[], b: readonly number[], method: DistMe
   let binaryUnion = 0;
   let binaryDifferent = 0;
   let binaryObserved = 0;
-  let binaryWarning = false;
   for (let j = 0; j < a.length; j++) {
     const x = a[j]!, y = b[j]!;
     if (method === "binary") {
       if (!Number.isFinite(x) || !Number.isFinite(y)) {
-        if (x === Infinity || x === -Infinity || y === Infinity || y === -Infinity) binaryWarning = true;
         continue;
       }
       binaryObserved++;

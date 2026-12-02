@@ -392,7 +392,6 @@ export function fitFrailty(
   } else {
     // REML (gaussian): θ = (b'b + tr(V_bb)) / q at the fixed point (log 5.5)
     const g = (lt: number): number => {
-      const th = Math.exp(lt);
       const r = at(lt);
       const vd = inverseDiagonal(r.factor);
       let s = 0;
@@ -410,17 +409,6 @@ export function fitFrailty(
   unconverged = false;
   const fit = inner(theta);
   const warnings: string[] = unconverged ? ["the Newton-Raphson iterations did not converge: a coefficient may be infinite"] : [];
-  function fixedDf(r: Inner): number[] {
-    // var2 = H⁻¹ I H⁻¹ (I unpenalized), df_j = var2_jj / var_jj for the fixed coefficients
-    const idx = Array.from({ length: p }, (_, j) => q + j);
-    const cols = idx.map((j) => {
-      const e = new Float64Array(m);
-      e[j] = 1;
-      return solveStructured(r.factor, e);
-    });
-    const v2 = var2Of(r, cols);
-    return idx.map((j, a) => v2[a]![a]! / cols[a]![j]!);
-  }
   function var2Of(r: Inner, cols: Float64Array[]): number[][] {
     // (H⁻¹ I H⁻¹)_ab = c_a' I c_b with c the columns of H⁻¹
     const mult = (c: Float64Array): Float64Array => {

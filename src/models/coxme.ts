@@ -27,7 +27,6 @@
 import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pchisq } from "../distributions/chisq.js";
 import type { CoxphFormulaResult } from "./coxph.js";
-import type { GroupLabel } from "../htest/groups.js";
 import { formatR } from "../htest/core/simulate.js";
 import { Warnings, reported, unreported } from "../internal/warnings.js";
 import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
@@ -759,8 +758,6 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const startOf = (sds: readonly number[]): number[] => {
       const th = theta.slice();
       freeTerms.forEach((t, a) => {
-        const term = terms[t]!;
-        const k = term.grouped ? term.variables.length : 1;
         const spec = vinit?.[t] ?? [sds[a]! * sds[a]!];
         thetaFromSpec(spec, t).forEach((v, j) => (th[thetaOffset[t]! + j] = v));
       });

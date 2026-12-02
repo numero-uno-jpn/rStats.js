@@ -1,5 +1,6 @@
 // Canonical correlation from the cross-product matrices and their symmetric whitening decompositions.
 
+import { mul } from "../internal/denseHelpers.js";
 import { reported } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import { svd } from "../linalg/svd.js";
@@ -60,11 +61,6 @@ export interface CancorResult {
 function cross(a: number[][], b: number[][] = a): number[][] {
   const out = Array.from({ length: a[0]?.length ?? 0 }, () => new Array<number>(b[0]?.length ?? 0).fill(0));
   for (let i = 0; i < a.length; i++) for (let j = 0; j < a[i]!.length; j++) for (let k = 0; k < (b[0]?.length ?? 0); k++) out[j]![k]! += a[i]![j]! * b[i]![k]!;
-  return out;
-}
-function mul(a: number[][], b: number[][]): number[][] {
-  const out = Array.from({ length: a.length }, () => new Array<number>(b[0]?.length ?? 0).fill(0));
-  for (let i = 0; i < a.length; i++) for (let k = 0; k < (a[0]?.length ?? 0); k++) for (let j = 0; j < (b[0]?.length ?? 0); j++) out[i]![j]! += a[i]![k]! * b[k]![j]!;
   return out;
 }
 function inverseSqrt(a: number[][], tol: number): number[][] {

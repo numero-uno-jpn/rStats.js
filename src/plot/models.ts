@@ -140,7 +140,7 @@ export function lmDiagnosticsData(
     extreme: extC.has(i),
   }] : []));
   const p = fit.rank;
-  const hmax = Math.max(0, ...h.filter((v, i) => ok[i]));
+  const hmax = Math.max(0, ...h.filter((_, i) => ok[i]));
   const cookContours = (options.cookLevels ?? [0.5, 1]).flatMap((level) =>
     [1, -1].flatMap((side) =>
       Array.from({ length: 100 }, (_, j) => {

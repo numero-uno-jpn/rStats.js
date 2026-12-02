@@ -619,7 +619,7 @@ const betaPrefactor = (x: number, a: number, b: number): number => dbeta(x, a, b
 
 const INCBET: Entry[] = [
   {
-    where: "special/incbet.ts:154, :779",
+    where: "special/incbet.ts:154, :778",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "prefactor x^a (1-x)^b / B(a, b) > 2.2e-305",
     methods: "exponent in double-double, one exp at the end | product on the linear scale",
@@ -634,7 +634,7 @@ const INCBET: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:269, :650",
+    where: "special/incbet.ts:268, :649",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "max(a, b) >= 2^52, or a >= 2^20 with a + 200002 not exact (the steps a + 1, a + 2, ... cross into a binade where a's last bit does not fit)",
     methods: "continued fraction with double coefficients (loop inlined) | with double-double coefficients",
@@ -664,7 +664,7 @@ const INCBET: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:754",
+    where: "special/incbet.ts:753",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "b x <= 1 && x <= 0.95 (series in the frame)",
     methods: "continued fraction / complement of the other frame's series | power series",
@@ -675,7 +675,7 @@ const INCBET: Entry[] = [
     ],
   },
   {
-    where: "special/incbet.ts:763, :765",
+    where: "special/incbet.ts:762, :764",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "x <= a/(a + b), as 1 - x >= b/(a + b) above x = 1/2 (continued fraction in this frame)",
     methods: "1 - (continued fraction of the other frame) | continued fraction",
@@ -686,7 +686,7 @@ const INCBET: Entry[] = [
     ],
   },
   {
-    where: "special/incbet.ts:773",
+    where: "special/incbet.ts:772",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "x (a + b - 2) - (a - 1) < 0",
     methods: "continued fraction #2 | #1",
@@ -694,7 +694,7 @@ const INCBET: Entry[] = [
     cases: () => pPairs("pbeta(x, 5, 8)", pb(5, 8), flipPoint((x) => x * (5 + 8 - 2) - (5 - 1) < 0, 0.3, 0.38)),
   },
   {
-    where: "special/incbet.ts:914, :915",
+    where: "special/incbet.ts:913, :914",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "x < DBL_MIN or 1 - x < DBL_MIN",
     methods: "series / continued fraction | the series with x^a / (a B(a, b)) in logs (betaIncTinyX)",
@@ -705,7 +705,7 @@ const INCBET: Entry[] = [
     ],
   },
   {
-    where: "special/incbet.ts:944",
+    where: "special/incbet.ts:943",
     anchors: ["a >= TEMME_MIN_M && b >= TEMME_MIN_M"],
     fns: "pbeta",
     skip: "only a shortcut: m = ab/(a + b) < min(a, b), so Temme's m >= 25 (incbetTemme.ts:193) already implies a, b >= 25",
@@ -714,7 +714,7 @@ const INCBET: Entry[] = [
     point: "-",
   },
   {
-    where: "special/incbet.ts:934",
+    where: "special/incbet.ts:933",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "max(a, b) >= 15 && min(a, b) <= 40 (or x rounding to 1 in the large frame, see below)",
     methods: "continued fraction | expansion for large a (incbetLargeA.ts) where it applies",
@@ -725,7 +725,7 @@ const INCBET: Entry[] = [
     ],
   },
   {
-    where: "special/incbet.ts:958, :1005",
+    where: "special/incbet.ts:957, :1004",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition:
       "a |log x| > 32 v (v from the other frame's series) && the large-a expansion applies, or x below the mean and below " +
@@ -740,7 +740,7 @@ const INCBET: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:977",
+    where: "special/incbet.ts:976",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "series in this frame with value v > 1/2, and the series applies in the other frame",
     methods: "v | 1 - (the other frame's series)",
@@ -751,7 +751,7 @@ const INCBET: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:995",
+    where: "special/incbet.ts:994",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "series in the other frame only, its value o < 1/2",
     methods: "complement of the other frame's series (pseriesComplement) | 1 - o",
@@ -759,7 +759,7 @@ const INCBET: Entry[] = [
     cases: () => pPairs("pbeta(x, 1, 0.1)", pb(1, 0.1), around(flipPoint((x) => Math.pow(1 - x, 0.1) < 0.5, 0.99, 0.9999)[0], 8)),
   },
   {
-    where: "special/incbet.ts:970",
+    where: "special/incbet.ts:969",
     fns: "pbeta, pt, pf, pbinom, pnbinom (log)",
     condition: "log wanted && v < 1e-290",
     methods: "log of the linear value | recomputed in logs",
@@ -1029,7 +1029,7 @@ const LOADER: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:103, :361",
+    where: "special/loader.ts:103, :359",
     fns: "every density, pgamma, pbeta",
     condition: "|x - M| < 0.1 (x + M) in bd0(x, M)",
     methods: "x log(x/M) + M - x | series in v = (x - M)/(x + M)",
@@ -1043,7 +1043,7 @@ const LOADER: Entry[] = [
     },
   },
   {
-    where: "special/loader.ts:198",
+    where: "special/loader.ts:197",
     fns: "every density, pgamma, pbeta",
     condition: "|x v^3| <= 0.12 in the bd0 series",
     methods: "series tail in double-double | in double",
@@ -1054,7 +1054,7 @@ const LOADER: Entry[] = [
     },
   },
   {
-    where: "special/loader.ts:354, :377",
+    where: "special/loader.ts:352, :375",
     fns: "every density, pgamma, pbeta",
     condition: "1e-290 < x/M < 1e290 && max(x, M) < 1e300",
     methods: "log x - log M | log of the double-double quotient",
@@ -1065,7 +1065,7 @@ const LOADER: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:481, :491",
+    where: "special/loader.ts:479, :489",
     fns: "dbinom, dgeom, dnbinom, pgeom, dhyper",
     condition: "x = 0 with p < 0.1 (n - x = 0 with q < 0.1)",
     methods: "n log q in double-double | -bd0(n, nq) - np",
@@ -1077,7 +1077,7 @@ const LOADER: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:546",
+    where: "special/loader.ts:544",
     fns: "dpois, dgamma (shape < 1), pgamma",
     condition: "x <= λ DBL_MIN",
     methods: "Loader's form | e^-λ",
@@ -1088,7 +1088,7 @@ const LOADER: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:547",
+    where: "special/loader.ts:545",
     fns: "dpois, dgamma, pgamma",
     condition: "λ < x DBL_MIN",
     methods: "Loader's form | -λ + x log λ - lgamma1p(x)",
@@ -1108,7 +1108,7 @@ function reflection(x: number): string | undefined {
 
 const GAMMA_FN: Entry[] = [
   {
-    where: "special/gamma.ts:85",
+    where: "special/gamma.ts:63",
     fns: "gamma (and lbeta, beta, the start of qgamma)",
     condition: "|x| > 33",
     methods: "recurrence and rational approximation | Stirling form in double-double (reflection for x < 0)",
@@ -1126,7 +1126,7 @@ const GAMMA_FN: Entry[] = [
     ],
   },
   {
-    where: "special/gamma.ts:107, :112",
+    where: "special/gamma.ts:85, :90",
     fns: "gamma",
     condition: "|x| < 1e-9 during the reduction",
     methods: "recurrence and rational approximation | 1 / ((1 + γ x) x)",
@@ -1134,7 +1134,7 @@ const GAMMA_FN: Entry[] = [
     cases: () => [pair("gamma(x)", (x) => gamma(x), down(1e-9)), pair("gamma(x)", (x) => gamma(x), up(-1e-9))],
   },
   {
-    where: "special/gamma.ts:151",
+    where: "special/gamma.ts:129",
     fns: "lgamma (and every function using it)",
     condition: "x < -34",
     methods: "direct | reflection",
@@ -1142,7 +1142,7 @@ const GAMMA_FN: Entry[] = [
     cases: () => [{ kind: "check", label: "reflection at -34 ± 0.3", run: () => reflection(-34.3) ?? reflection(-33.7) }],
   },
   {
-    where: "special/gamma.ts:169, :195",
+    where: "special/gamma.ts:147, :173",
     fns: "lgamma",
     condition: "x < 13; x >= 1000",
     methods: "recurrence and rational approximation | Stirling series | Stirling with three terms",
@@ -1150,7 +1150,7 @@ const GAMMA_FN: Entry[] = [
     cases: () => [pair("lgamma(x)", (x) => lgamma(x), down(13)), pair("lgamma(x)", (x) => lgamma(x), down(1000))],
   },
   {
-    where: "special/gamma.ts:143",
+    where: "special/gamma.ts:121",
     fns: "lgamma",
     condition: "x > 1e8",
     methods: "with the 1/(12x) correction | without",
@@ -1158,7 +1158,7 @@ const GAMMA_FN: Entry[] = [
     cases: () => [pair("lgamma(x)", (x) => lgamma(x), up(1e8))],
   },
   {
-    where: "special/gamma.ts:220",
+    where: "special/gamma.ts:198",
     fns: "lgamma",
     condition: "|x - 1| <= 0.2, |x - 2| <= 0.2",
     methods: "lgammaSign | lgamma1p(x - 1) or lgamma1p(x - 2) + log1p(x - 2)",
@@ -1172,7 +1172,7 @@ const GAMMA_FN: Entry[] = [
       ].map(([c, lo, hi]) => pair("lgamma(x)", (x) => lgamma(x), flipPoint((x) => Math.abs(x - c!) <= 0.2, lo!, hi!))),
   },
   {
-    where: "special/gamma.ts:260",
+    where: "special/gamma.ts:238",
     fns: "lgamma1p (and pgamma, pbeta, the start of qbeta through it)",
     condition: "|x| <= 0.2, |x - 1| <= 0.2",
     methods: "lgamma(x + 1) | log(x) + Taylor series of lgamma1p(x - 1) | Taylor series",
@@ -1184,15 +1184,6 @@ const GAMMA_FN: Entry[] = [
         [1, 0.7, 0.9],
         [1, 1.1, 1.3],
       ].map(([c, lo, hi]) => pair("lgamma1p(x)", (x) => lgamma1p(x), flipPoint((x) => Math.abs(x - c!) <= 0.2, lo!, hi!))),
-  },
-  {
-    where: "special/gamma.ts:58",
-    anchors: ["x > MAXSTIR"],
-    fns: "-",
-    skip: "dead code: stirfXsf (and MAXSTIR) is never called",
-    condition: "x > MAXSTIR",
-    methods: "-",
-    point: "-",
   },
 ];
 
@@ -3345,7 +3336,7 @@ const GAMMA_ENDS: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:387; special/igam.ts:289",
+    where: "special/loader.ts:385; special/igam.ts:289",
     fns: "pgamma, pchisq, ppois, dgamma (and the other users of the deviance)",
     condition: "x < 1e299 in the deviance x log(x/M) + M - x with M below 1e-250; a > 1e299 for Temme's expansion",
     methods: "double-double product | the same scaled by 2^-64 (exact); series | Temme's expansion",
@@ -3354,7 +3345,7 @@ const GAMMA_ENDS: Entry[] = [
       [1e-260, 1e-300].flatMap((x) => pPairs(`pgamma(${x}, shape)`, pgShape(x), up(1e299), { tails: TAILS.slice(2) })),
   },
   {
-    where: "special/loader.ts:560",
+    where: "special/loader.ts:558",
     fns: "dgamma, dchisq, dpois, dinvgamma (linear scale)",
     condition: "x > 2e307 in Loader's density (2 pi x overflows from 2.9e307)",
     methods: "exp(-E) / sqrt(2 pi x) | exp(-E) / sqrt(pi x / 8) / 4",
@@ -3377,7 +3368,7 @@ const GAMMA_ENDS: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:551",
+    where: "special/loader.ts:549",
     fns: "dgamma, dchisq, dpois (log scale)",
     condition: "lgamma1p(x) overflows (x above 2.5e305) where λ < x 2^-1022",
     methods: "-λ + x log λ - lgamma1p(x) | -Infinity",
@@ -3422,7 +3413,7 @@ const GAMMA_ENDS: Entry[] = [
 
 const BETA_F_ENDS: Entry[] = [
   {
-    where: "special/incbet.ts:657, :662",
+    where: "special/incbet.ts:656, :661",
     fns: "pbeta, pf, pbinom, pnbinom (the continued fraction for max(a, b) > 1e150)",
     condition: "a divisor above 1e299 (the frame's first shape and the steps from it)",
     methods: "ddDiv, ddMul | the same with the operands scaled by 2^±64",
@@ -3430,7 +3421,7 @@ const BETA_F_ENDS: Entry[] = [
     cases: () => pPairs("pbeta(1e-236, 9220.5, b)", (b, t) => pbeta(1e-236, 9220.5, b, t), up(1e299)),
   },
   {
-    where: "special/incbet.ts:658, :663",
+    where: "special/incbet.ts:657, :662",
     fns: "pbeta, pf, pbinom, pnbinom (the continued fraction for max(a, b) > 1e150)",
     condition: "a quotient (a + b)/(a + 1), or an operand of a product, above 1e299",
     methods: "ddDiv, ddMul | the same with the operands scaled by 2^±64",
@@ -3451,7 +3442,7 @@ const BETA_F_ENDS: Entry[] = [
     point: "-",
   },
   {
-    where: "special/incbet.ts:946",
+    where: "special/incbet.ts:945",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "series in this frame only, its value v > 1/2, and the complement of the series passes the cancellation check",
     methods: "v | 1 - (pseriesComplement)",
@@ -3462,7 +3453,7 @@ const BETA_F_ENDS: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:909, :910",
+    where: "special/incbet.ts:908, :909",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "a < 1e-300 with b > 1e-280 (b < 1e-300 with a > 1e-280)",
     methods: "the series and continued fractions | the tail of the order of the shape at 1e-300, scaled",
@@ -3620,7 +3611,7 @@ const BETA_F_ENDS: Entry[] = [
     },
   },
   {
-    where: "special/loader.ts:527; special/incbetPrefactor.ts:63, :104; distributions/beta.ts:40; distributions/nbeta.ts:802",
+    where: "special/loader.ts:525; special/incbetPrefactor.ts:63, :104; distributions/beta.ts:40; distributions/nbeta.ts:802",
     fns: "pbeta, dbeta, pf, qf (with ncp), and the other users of the binomial exponent",
     condition: "a deviance, or b log(1 - x), beyond the doubles; q m overflowing in the Chernoff bounds of the noncentral F",
     methods: "double-double sums | [Infinity, 0] (the log -Infinity, the value 0); (q m)/n | q (m/n)",
@@ -3928,7 +3919,7 @@ const EXTREME: Entry[] = [
     cases: () => [pair("dpois(9.9e298, λ, log)", (l) => dpois(9.9e298, l, { log: true }), up(1e299))],
   },
   {
-    where: "special/loader.ts:407, :410",
+    where: "special/loader.ts:405, :408",
     fns: "dbinom, dbeta, df, pbeta, pf, pnbinom",
     condition: "n > 1e299 (n scaled in the product n p); n p >= 1e-290",
     methods: "bd0(x, n p) | n p scaled by 2^-64 and back; x (log x - log n - log p) + n p - x | bd0(x, n p)",
@@ -3939,7 +3930,7 @@ const EXTREME: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:444",
+    where: "special/loader.ts:442",
     anchors: ["e[0] > 2000"],
     fns: "dpois, dgamma, dbinom, dbeta",
     condition: "e > 2000 (linear scale)",
@@ -3948,7 +3939,7 @@ const EXTREME: Entry[] = [
     skip: "both sides are 0 (e^-2000 underflows); the guard only keeps 1 - e_low, with e_low half an ulp of e, from giving -0",
   },
   {
-    where: "special/loader.ts:440",
+    where: "special/loader.ts:438",
     fns: "dnbinom, dbinom, dbeta at x = 0 or n - x = 0",
     condition: "n > 1e299 (the products n p, n q and n log p, n log q)",
     methods: "double-double product | the same with n scaled by 2^-64 and back",
@@ -3959,7 +3950,7 @@ const EXTREME: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:477",
+    where: "special/loader.ts:475",
     anchors: ["l[0] < -2000"],
     fns: "dnbinom, dbinom, dbeta at x = 0 or n - x = 0",
     condition: "log probability < -2000 (linear scale)",
@@ -3968,7 +3959,7 @@ const EXTREME: Entry[] = [
     skip: "both sides are 0 (e^-2000 underflows); the guard only keeps 1 + l_low, with l_low up to half an ulp of l, from giving -0",
   },
   {
-    where: "special/incbet.ts:652",
+    where: "special/incbet.ts:651",
     fns: "pbeta, pf, pbinom, pnbinom",
     condition: "max(a, b) > 1e150 (continued fraction)",
     methods: "partial numerators as products over products | quotients first",
@@ -3996,7 +3987,7 @@ const EXTREME: Entry[] = [
       pPairs("pnbinom(1e16, 5, prob)", (p, t) => pnbinom(1e16, 5, { prob: p, ...t }), flipPoint((p) => p < 1e-15, 5e-16, 2e-15)),
   },
   {
-    where: "special/incbet.ts:962, special/incbetLargeA.ts:130, :226",
+    where: "special/incbet.ts:961, special/incbetLargeA.ts:130, :226",
     anchors: ["Math.min(a, b) < 1e-8 * Math.max(a, b)", "u0 > U_MAX", "small >= 1e-290"],
     fns: "pbeta, pf, pnbinom",
     condition: "x rounds to 1 in the frame of the large parameter (b up to 1e4, b < 1e-8 a): the expansion also for b > 40, u > 500, and on the log scale below 1e-290",
@@ -4674,7 +4665,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     point: "-",
   },
   {
-    where: "special/incbet.ts:854, :865",
+    where: "special/incbet.ts:853, :864",
     fns: "pbeta, pf, pbinom, pnbinom (x or 1 - x below 2^-1022)",
     condition: "a log x overflows to -Infinity; e < -746 (the exponent of the series' prefactor)",
     methods: "the series | the limits 0 and 1; r e^e (1 + e_lo) | 0 (e^-746 rounds to 0 as the product did)",
@@ -4707,7 +4698,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     ],
   },
   {
-    where: "special/gamma.ts:168",
+    where: "special/gamma.ts:146",
     fns: "lgamma, lbeta, and everything taking log Γ of a tiny argument",
     condition: "0 < |x| < 1e-300",
     methods: "the product of 1/x and the series | -log|x|",

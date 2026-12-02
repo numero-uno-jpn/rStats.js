@@ -1,6 +1,7 @@
 // Multivariate analysis of variance from sequential model projections and generalized roots.
 // Formulas, QR, and eigendecompositions use rStats.js' own model and linear-algebra layers.
 
+import { zeros, mul } from "../internal/denseHelpers.js";
 import { pf1 } from "../distributions/f.js";
 import { eigen } from "../linalg/eigen.js";
 import { qr, qrCoef, qrFitted, qrResid } from "../linalg/qr.js";
@@ -103,15 +104,9 @@ export interface ManovaSummary {
   warnings: string[];
 }
 
-function zeros(r: number, c: number): number[][] { return Array.from({ length: r }, () => new Array<number>(c).fill(0)); }
 function cross(a: number[][], b: number[][] = a): number[][] {
   const out = zeros(a[0]?.length ?? 0, b[0]?.length ?? 0);
   for (const [i, row] of a.entries()) for (const [j, v] of row.entries()) for (let k = 0; k < out[j]!.length; k++) out[j]![k]! += v * b[i]![k]!;
-  return out;
-}
-function mul(a: number[][], b: number[][]): number[][] {
-  const out = zeros(a.length, b[0]?.length ?? 0);
-  for (let i = 0; i < a.length; i++) for (let k = 0; k < (a[0]?.length ?? 0); k++) for (let j = 0; j < (b[0]?.length ?? 0); j++) out[i]![j]! += a[i]![k]! * b[k]![j]!;
   return out;
 }
 function scaleRows(a: number[][], scales: readonly number[]): number[][] {

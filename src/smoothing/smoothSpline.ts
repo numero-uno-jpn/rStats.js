@@ -16,6 +16,7 @@
 // - spar is found by Brent's minimiser of the criterion (GCV, CV, or 3 + (df - target)^2) on [low, high] with
 //   tol1 = eps |x| + tol / 3; R returns the best spar and its criterion but the fit, lambda, df, leverages and the other
 //   criteria of the *last* point evaluated (reproduced, Choice 3).
+import { cholSolve } from "../internal/denseHelpers.js";
 import { bsplineValues } from "../models/formulaExpr.js";
 import { localMin } from "../optim/localmin.js";
 import { IQR } from "../descriptive/quantile.js";
@@ -172,22 +173,6 @@ function cholesky(A: number[][]): number[][] | null {
     }
   }
   return L;
-}
-
-function cholSolve(L: number[][], b: number[]): number[] {
-  const n = L.length;
-  const z = b.slice();
-  for (let i = 0; i < n; i++) {
-    let s = z[i]!;
-    for (let k = 0; k < i; k++) s -= L[i]![k]! * z[k]!;
-    z[i] = s / L[i]![i]!;
-  }
-  for (let i = n - 1; i >= 0; i--) {
-    let s = z[i]!;
-    for (let k = i + 1; k < n; k++) s -= L[k]![i]! * z[k]!;
-    z[i] = s / L[i]![i]!;
-  }
-  return z;
 }
 
 /**

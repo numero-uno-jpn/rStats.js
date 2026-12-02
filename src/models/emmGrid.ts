@@ -6,6 +6,7 @@
 // Written for rStats.js (no ported code) from oracle/emmeans-behaviour.md (log 0-6) and emmeans' documentation
 // (ref_grid, emmeans; R. V. Lenth, emmeans: Estimated Marginal Means, aka Least-Squares Means).
 
+import { median } from "../internal/denseHelpers.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
 import { ldexp } from "../internal/summary.js";
 import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
@@ -825,12 +826,6 @@ function gridVariables(rhs: FormulaNode): { name: string; factorCall: boolean }[
   walk(rhs);
   return out;
 }
-
-const median = (x: number[]): number => {
-  const s = [...x].sort((a, b) => a - b);
-  const n = s.length;
-  return n % 2 === 1 ? s[(n - 1) / 2]! : (s[n / 2 - 1]! + s[n / 2]!) / 2;
-};
 
 /** The mean with a correction pass (accurate for values with a large common part) */
 export function accurateMean(x: readonly number[]): number {

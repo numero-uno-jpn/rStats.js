@@ -2,6 +2,7 @@
 // predict and residuals. Behaviour: oracle/tobit-betareg-loglin-behaviour.md (clean room: from betareg's
 // documentation, the papers it cites and the output of R; no source of R or of a package was read). Written for
 // rStats.js.
+import { dot } from "../internal/denseHelpers.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { dbeta1, pbeta1, qbeta1 } from "../distributions/beta.js";
 import { digamma, trigamma, psigamma } from "../special/psigamma.js";
@@ -342,7 +343,6 @@ function blockDiagonal(a: number[][], b: number[][]): number[][] {
   return Array.from({ length: p + q }, (_, i) => Array.from({ length: p + q }, (_, j) =>
     i < p && j < p ? a[i]![j]! : i >= p && j >= p ? b[i - p]![j - p]! : 0));
 }
-const dot = (a: number[], b: number[]) => a.reduce((s, v, j) => s + v * b[j]!, 0);
 
 /** Splits "y ~ x | z" at its top-level bar. */
 function splitBar(formula: string): [string, string | undefined] {

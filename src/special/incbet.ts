@@ -231,7 +231,6 @@ function sDiv(ah: number, al: number, bh: number, bl: number): void {
   const e49 = u47 - (s48 - s41);
   const w50 = e49 + e46;
   const s51 = s48 + w50;
-  const e52 = w50 - (s51 - s48);
   const q53 = s51 / bh;
   const s54 = q1 + q27;
   const e55 = q27 - (s54 - q1);
@@ -750,7 +749,7 @@ function scaled(p: DD, s: number): DD {
 }
 
 /** Whether the series can be used in frame (a, b, x) */
-function pseriesOk(a: number, b: number, x: number): boolean {
+function pseriesOk(_a: number, b: number, x: number): boolean {
   return b * x <= 1 && x <= 0.95;
 }
 

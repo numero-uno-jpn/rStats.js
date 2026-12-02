@@ -16,6 +16,7 @@
 // A row with leverage 1 (it alone determines a coefficient): dfbeta and dfbetas 0, sigma(i) = s (leaving it out
 // removes a coefficient too), and NaN for the rest. With one residual degree of freedom, sigma(i) has no value (0 / 0:
 // R gives NaN or Inf as rounding falls) and the measures that need it are NaN (Choice 1 of oracle/core129-behaviour.md).
+import { median } from "../internal/denseHelpers.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
 import { ldexp } from "../internal/summary.js";
 import { qrQy, type QR } from "../linalg/qr.js";
@@ -51,12 +52,6 @@ interface InfluenceBase {
   /** 2^k: dfbeta's scale (a glm fitted to the response scaled by 2^-k) */
   coefScale: number;
   coefNames: string[];
-}
-
-function median(v: number[]): number {
-  const s = v.slice().sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length === 0 ? NaN : s.length % 2 === 1 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 }
 
 /** The leverages from the rows of Q (the first `rank` columns) */

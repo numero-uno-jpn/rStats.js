@@ -166,7 +166,6 @@ export function bd0dd(x: number, M: DD): DD {
     const e75 = u73 - (s74 - s67);
     const w76 = e75 + e72;
     const s77 = s74 + w76;
-    const e78 = w76 - (s77 - s74);
     const q79 = s77 / s25;
     const s80 = q27 + q53;
     const e81 = q53 - (s80 - q27);
@@ -314,7 +313,6 @@ export function bd0dd(x: number, M: DD): DD {
       const e198 = u196 - (s197 - s190);
       const w199 = e198 + e195;
       const s200 = s197 + w199;
-      const e201 = w199 - (s200 - s197);
       const q202 = s200 / dv;
       const s203 = q150 + q176;
       const e204 = q176 - (s203 - q150);

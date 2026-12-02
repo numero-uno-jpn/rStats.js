@@ -22,7 +22,7 @@ import { unifIndex } from "../random/rng.js";
 import { formatR } from "./core/simulate.js";
 import { matchChoice } from "./power.js";
 import {
-  auc, aucOf, aucSpecOf, coordinateAt, curveOf, ratioToDouble, rocData, rocFromResponse, specAucOf, twiceUOf, type AucOptions, type AucSpec,
+  auc, aucSpecOf, coordinateAt, curveOf, ratioToDouble, rocData, rocFromResponse, specAucOf, twiceUOf, type AucOptions, type AucSpec,
   type RocDirection, type RocOptions, type RocResponseValue, type RocResult,
 } from "./roc.js";
 import { checkConfLevel, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";

@@ -238,7 +238,6 @@ export function ddDiv(a: DD, b: DD): DD {
   const e49 = u47 - (s48 - s41);
   const w50 = e49 + e46;
   const s51 = s48 + w50;
-  const e52 = w50 - (s51 - s48);
   const q53 = s51 / b[0];
   const s54 = q1 + q27;
   const e55 = q27 - (s54 - q1);
@@ -317,7 +316,6 @@ export function ddDivNum(a: DD, b: number): DD {
   const e49 = u47 - (s48 - s41);
   const w50 = e49 + e46;
   const s51 = s48 + w50;
-  const e52 = w50 - (s51 - s48);
   const q53 = s51 / b;
   const s54 = q1 + q27;
   const e55 = q27 - (s54 - q1);
@@ -572,7 +570,6 @@ export function ddLog(x: DD): DD {
   const e75 = u73 - (s74 - s67);
   const w76 = e75 + e72;
   const s77 = s74 + w76;
-  const e78 = w76 - (s77 - s74);
   const q79 = s77 / s25;
   const s80 = q27 + q53;
   const e81 = q53 - (s80 - q27);

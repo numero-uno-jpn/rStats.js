@@ -2,6 +2,7 @@
 // Derived independently from Huber (1981), Hampel et al. (1986), and the selected
 // equations in oracle/rlm-behaviour.md; no MASS or R implementation was used.
 
+import { median } from "../internal/denseHelpers.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { pnorm } from "../distributions/normal.js";
 import { qr, qrCoef } from "../linalg/qr.js";
@@ -314,13 +315,6 @@ export interface RlmVcovResult {
  values: number[][];
  /** Warnings produced while computing the covariance. */
  warnings: string[];
-}
-
-function median(values: readonly number[]): number {
- if (values.length === 0) return NaN;
- const sorted = Array.from(values).sort((a, b) => a - b);
- const m = Math.floor(sorted.length / 2);
- return sorted.length % 2 ? sorted[m]! : (sorted[m - 1]! + sorted[m]!) / 2;
 }
 
 function weightedMedian(values: readonly number[], weights: readonly number[]): number {

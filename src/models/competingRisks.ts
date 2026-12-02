@@ -6,6 +6,7 @@
 // subdistribution of a competing risk", JASA 94, 496-509; Kalbfleisch and Prentice (1980).
 // Kaplan-Meier censoring estimates are delegated to the verified survfit implementation.
 
+import { zeros } from "../internal/denseHelpers.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { factorLabels, compareLabels, type GroupLabel } from "../htest/groups.js";
@@ -515,9 +516,6 @@ interface CrrState {
   zByTime: number[][][];
 }
 
-function zeros(n: number, m = n): number[][] {
-  return Array.from({ length: n }, () => new Array<number>(m).fill(0));
-}
 function addOuter(target: number[][], x: readonly number[], y: readonly number[], scale: number): void {
   for (let i = 0; i < x.length; i++) for (let j = 0; j < y.length; j++) target[i]![j]! += scale * x[i]! * y[j]!;
 }

@@ -154,7 +154,6 @@ function substitute(expr: NlsExpr, replacements: Map<string, NlsExpr>): NlsExpr 
 }
 
 const num = (value: number): NlsExpr => ({ type: "number", value });
-const variable = (name: string): NlsExpr => ({ type: "variable", name });
 const binary = (op: "+" | "-" | "*" | "/" | "^", left: NlsExpr, right: NlsExpr): NlsExpr => ({ type: "binary", op, left, right });
 const call = (name: string, ...args: NlsExpr[]): NlsExpr => ({ type: "call", name, args });
 

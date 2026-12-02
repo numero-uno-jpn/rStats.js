@@ -7,6 +7,7 @@
 // the QR decomposition of src/linalg/qr.ts with R's limited pivoting and the tolerance min(1e-7, epsilon / 1000), so
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
+import { median } from "../internal/denseHelpers.js";
 import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pt1 } from "../distributions/t.js";
 import { pnorm } from "../distributions/normal.js";
@@ -678,7 +679,6 @@ function glmMatrix(x: MatrixInput | Sample, y: Sample | MatrixInput, options: Gl
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("the offset must be finite");
   const nx = xr.length > 0 ? xr[0]!.length : 0;
   const columnNames = part?.columnNames ?? [...(intercept ? ["(Intercept)"] : []), ...Array.from({ length: nx }, (_, j) => `x${j + 1}`)];
-  const p = columnNames.length;
   const familySpec: GlmFamilySpec =
     typeof options.family === "object" ? { ...options.family } : { family: options.family ?? "gaussian" };
   if (options.link !== undefined) familySpec.link = options.link;
@@ -1220,12 +1220,6 @@ export function glmQrRows(fit: GlmResult): number[] {
     if (w > 0) out.push(r);
   });
   return out;
-}
-
-function median(v: number[]): number {
-  const s = v.slice().sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length % 2 === 1 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 }
 
 /**

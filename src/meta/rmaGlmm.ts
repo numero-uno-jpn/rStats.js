@@ -502,7 +502,7 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   // equal effects: Newton on the concave log-likelihood (gradient and Hessian from the conditional mean and variance)
   const newtonEE = (Xm: number[][]): { beta: number[]; cov: number[][]; ll: number } => {
     const q = Xm[0]!.length;
-    let b = new Array<number>(q).fill(0), llv = -Infinity;
+    let b = new Array<number>(q).fill(0);
     const evalAt = (bb: number[]) => {
       let l = 0; const g = new Array<number>(q).fill(0), H = Array.from({ length: q }, () => new Array<number>(q).fill(0));
       for (let i = 0; i < k; i++) {
@@ -515,7 +515,6 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
     };
     for (let it = 0; it < 500; it++) {
       const e = evalAt(b);
-      llv = e.l;
       let step: number[];
       try { const Hi = invert(e.H.map((r) => r.map((v) => -v))); step = Hi.map((r) => r.reduce((s, v, j) => s + v * e.g[j]!, 0)); }
       catch { step = e.g.map((v) => v * 1e-3); }

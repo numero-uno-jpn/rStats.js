@@ -294,7 +294,7 @@ function initialStates(y0: readonly number[], spec: EtsSpec): { l: number; b: nu
  * [0, 1], no admissibility check.
  */
 export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>> = {}, fixedInit?: { l: number; b?: number; s?: number[] }, optCrit: "lik" | "mse" = "lik", bounds: "usual" | "simple" = "usual", start?: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>>): FitOut | null {
-  const { trend, season, m } = spec; const n = y.length;
+  const { trend, season, m } = spec;
   const names: string[] = [];
   if (fixed.alpha === undefined) names.push("alpha");
   if (trend !== "N" && fixed.beta === undefined) names.push("beta");

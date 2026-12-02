@@ -12,6 +12,7 @@
 //   original data, and a last original-data draw that gives the point estimates
 // - The same values as R under the same setSeed (the symmetric square root does not depend on eigenvector signs)
 
+import { dot } from "../internal/denseHelpers.js";
 import { lm, type LmFormulaResult } from "../models/lm.js";
 import { glm, familyOf, type GlmFormulaResult } from "../models/glm.js";
 import { fitOptions } from "../models/fitOptions.js";
@@ -198,12 +199,6 @@ function rowsWith(p: Prepared, set: ReadonlyMap<number, number | readonly number
   });
   return p.d.rowsOf(vars, n);
 }
-
-const dot = (row: readonly number[], b: readonly number[]): number => {
-  let s = 0;
-  for (let k = 0; k < row.length; k++) s += row[k]! * b[k]!;
-  return s;
-};
 
 /**
  * Rows of normals filled by row, times the symmetric square root of V, plus mu: R's parameter draws. A covariance whose

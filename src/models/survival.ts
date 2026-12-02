@@ -595,8 +595,6 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
       nRisk = totalWeight;
       nUnweighted = rows.length;
     }
-    const events:number[]=[];
-    const curveEvents:{t:number;n:number;d:number;S:number;H:number;A?:number}[]=[];
     const eventRows:{t:number;d:number;n:number;e:number;S:number}[]=[];
     const subjectRows = id === undefined ? undefined : new Map<number, typeof rows>();
     if (subjectRows) for (const row of rows) {

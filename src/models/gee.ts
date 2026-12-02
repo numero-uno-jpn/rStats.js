@@ -2,6 +2,7 @@
 // Halekoh, Højsgaard and Yan (2006), and the public-output specification in oracle/gee-behaviour.md.
 // No geepack or R implementation code is used.
 
+import { zeros, dot } from "../internal/denseHelpers.js";
 import { pnorm } from "../distributions/normal.js";
 import { pchisq } from "../distributions/chisq.js";
 import { reported, Warnings, withWarnings, unreported } from "../internal/warnings.js";
@@ -263,10 +264,6 @@ export interface GeeAnovaResult {
   warnings: string[];
 }
 
-function zeros(n: number, m: number): number[][] {
-  return Array.from({ length: n }, () => new Array<number>(m).fill(0));
-}
-
 function identity(n: number): number[][] {
   const a = zeros(n, n);
   for (let i = 0; i < n; i++) a[i]![i] = 1;
@@ -311,11 +308,6 @@ function inverse(input: readonly (readonly number[])[]): number[][] {
     }
   }
   return a.map((row, i) => row.slice(n).map((value, j) => value / scale[i]! / scale[j]!));
-}
-function dot(a: readonly number[], b: readonly number[]): number {
-  let s = 0;
-  for (let i = 0; i < a.length; i++) s += a[i]! * b[i]!;
-  return s;
 }
 
 function solve(a: readonly (readonly number[])[], b: readonly number[]): number[] {

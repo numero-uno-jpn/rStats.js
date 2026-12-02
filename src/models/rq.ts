@@ -2,6 +2,7 @@
 // and the primal-dual interior-point method of Portnoy and Koenker (1997).
 // This implementation is independently derived from those published equations and public numerical output.
 
+import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
 import { qr, qrCoef } from "../linalg/qr.js";
 import { parseFormula } from "./formula.js";
@@ -114,12 +115,6 @@ function solveLinear(a: number[][], b: number[]): number[] {
     }
   }
   return m.map((row) => row[n]!);
-}
-
-function dot(a: readonly number[], b: readonly number[]): number {
-  let s = 0;
-  for (let i = 0; i < a.length; i++) s += a[i]! * b[i]!;
-  return s;
 }
 
 function cholesky(a: readonly number[][]): number[][] {
@@ -612,7 +607,7 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
   if (d.y === undefined) throw new TypeError("the formula must have a numeric response");
   const weights = d.frame.weights ?? new Array<number>(d.y.length).fill(1);
   if (weights.some((v) => !Number.isFinite(v) || v < 0)) throw new RangeError("weights must be non-negative and finite");
-  const kept = d.y.map((v, i) => i).filter((i) => weights[i]! > 0);
+  const kept = d.y.map((_, i) => i).filter((i) => weights[i]! > 0);
   if (kept.length < d.x[0]!.length) throw new RangeError("singular design matrix");
   const x = kept.map((i) => d.x[i]!);
   const y = kept.map((i) => d.y![i]!);

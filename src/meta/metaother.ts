@@ -2,6 +2,7 @@
 // behaviour specification oracle/tsmeta-behaviour.md with the details found in experiments/tsmeta120-log.md (items
 // 66-67, 69, 98). No R or package source was read.
 
+import { dot } from "../internal/denseHelpers.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { qt1 } from "../distributions/t.js";
@@ -278,7 +279,6 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
   });
 }
 
-const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((s, x, i) => s + x * b[i]!, 0);
 /** Solves A x = b for a symmetric positive definite A (Cholesky). */
 function solveSym(A: readonly (readonly number[])[], b: readonly number[]): number[] {
   const n = b.length; const L = Array.from({ length: n }, () => new Array<number>(n).fill(0));

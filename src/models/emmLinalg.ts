@@ -3,10 +3,12 @@
 //
 // Written for rStats.js (no ported code).
 
+import { dot, zeros } from "../internal/denseHelpers.js";
+
 /** A matrix as an array of rows */
 export type Mat = number[][];
 
-export const zeros = (r: number, c: number): Mat => Array.from({ length: r }, () => new Array<number>(c).fill(0));
+export { zeros };
 
 export const identity = (n: number): Mat => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
 
@@ -57,7 +59,7 @@ export function crossMul(a: readonly (readonly number[])[], b: readonly (readonl
 
 export const mulVec = (a: readonly (readonly number[])[], x: readonly number[]): number[] => a.map((row) => row.reduce((s, v, j) => s + v * x[j]!, 0));
 
-export const dot = (x: readonly number[], y: readonly number[]): number => x.reduce((s, v, i) => s + v * y[i]!, 0);
+export { dot };
 
 export const add = (a: Mat, b: readonly (readonly number[])[], f = 1): Mat => a.map((row, i) => row.map((v, j) => v + f * b[i]![j]!));
 

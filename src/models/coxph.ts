@@ -17,6 +17,9 @@
 // chapters 4 (score residuals, Efron's weighting of tied deaths) and 7 (dfbeta residuals, clustering, the robust score
 // test).
 
+import { cholSolveLdl as cholSolve } from "../internal/denseHelpers.js";
+
+export { cholSolve };
 import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pchisq } from "../distributions/chisq.js";
 import { qnorm } from "../distributions/normal.js";
@@ -662,25 +665,6 @@ export function cholFactor(m: number[][], tol: number): number {
 }
 
 /** Solves M y = b with the factor of {@link cholFactor} (0 for the dropped pivots) */
-export function cholSolve(m: readonly number[][], b: readonly number[]): number[] {
-  const p = m.length;
-  const y = b.slice();
-  for (let i = 0; i < p; i++) {
-    let v = y[i]!;
-    for (let j = 0; j < i; j++) v -= y[j]! * m[i]![j]!;
-    y[i] = v;
-  }
-  for (let i = p - 1; i >= 0; i--) {
-    if (m[i]![i] === 0) {
-      y[i] = 0;
-      continue;
-    }
-    let v = y[i]! / m[i]![i]!;
-    for (let j = i + 1; j < p; j++) v -= y[j]! * m[j]![i]!;
-    y[i] = v;
-  }
-  return y;
-}
 
 /** The (generalised) inverse from the factor of {@link cholFactor}, in place; returns the full symmetric matrix */
 export function cholInverse(m: number[][]): number[][] {

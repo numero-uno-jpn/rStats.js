@@ -800,7 +800,6 @@ function glmnetMultinomial(
   const initialA = classWeight.map(v => Math.log(Math.max(v / n, 1e-15)));
   let center = 0; for (const v of initialA) center += v; center /= kCount;
   const aNull = intercept ? initialA.map(v => v - center) : new Array<number>(kCount).fill(0);
-  const nullEta = xs.map(() => aNull.slice());
   const nullDev = 2 * multinomialObjective(xs, y, w, aNull, xs[0]!.map(() => new Array<number>(kCount).fill(0)), 0, alpha, penalty, grouped);
   const gradient = Array.from({ length: p }, () => new Array<number>(kCount).fill(0));
   let nullDenominator = 0; for (const v of aNull) nullDenominator += Math.exp(v);

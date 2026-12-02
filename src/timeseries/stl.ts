@@ -3,6 +3,7 @@
 // (stl: items 19-27, from Cleveland, Cleveland, McRae and Terpenning 1990; supsmu: items 48-49, from Friedman 1984;
 // mstl, nsdiffs, ocsb: items 39-42, 47). No R or package source was read.
 
+import { median } from "../internal/denseHelpers.js";
 import { lm, type LmResult } from "../models/lm.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { OCSB_CRITICAL, OCSB_M } from "./ocsbCritical.js";
@@ -81,11 +82,6 @@ function movAvg(x: readonly number[], len: number): number[] {
   for (let i = 0; i < x.length; i++) { s += x[i]!; if (i >= len) s -= x[i - len]!; if (i >= len - 1) out.push(s / len); }
   return out;
 }
-
-const median = (v: readonly number[]): number => {
-  const s = v.slice().sort((a, b) => a - b); const m = s.length >> 1;
-  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
-};
 
 /**
  * Options of {@link stl}.

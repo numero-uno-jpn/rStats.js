@@ -13,6 +13,7 @@
 // that the summary, the contrasts and the ANOVA tables of the same fit share them (and the Hessian's warnings are the
 // same in every result).
 
+import { dot } from "../internal/denseHelpers.js";
 import { pf1 } from "../distributions/f.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { eigen } from "../linalg/eigen.js";
@@ -175,7 +176,6 @@ const quadraticForm = (l: readonly number[], m: readonly (readonly number[])[]):
   }
   return s;
 };
-const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((s, v, i) => s + v * b[i]!, 0);
 
 /** The one-dimensional test of a contrast l (internal) */
 export interface TRow {

@@ -133,15 +133,28 @@ export interface Rmst2Result {
   };
 }
 
-interface Row { time: number; status: number; arm: number; x: number[]; index: number }
-interface Curve { estimate: number; se: number }
-function pTwoSided(z: number): number { return 2 * pnorm(-Math.abs(z)); }
-function interval(estimate: number, se: number, z: number): [number,number] { return [estimate-z*se,estimate+z*se]; }
+interface Row {
+  time: number;
+  status: number;
+  arm: number;
+  x: number[];
+  index: number;
+}
+interface Curve {
+  estimate: number;
+  se: number;
+}
+function pTwoSided(z: number): number {
+  return 2 * pnorm(-Math.abs(z));
+}
+function interval(estimate: number, se: number, z: number): [number, number] {
+  return [estimate - z * se, estimate + z * se];
+}
 function estimate(estimate: number, standardError: number, z: number): RmstEstimate {
-  return {estimate,se:standardError,confInt:interval(estimate,standardError,z)};
+  return { estimate, se: standardError, confInt: interval(estimate, standardError, z) };
 }
 function contrast(estimate: number, se: number, z: number, test: number): RmstContrast {
-  return {estimate,confInt:interval(estimate,se,z),pValue:pTwoSided(test)};
+  return { estimate, confInt: interval(estimate, se, z), pValue: pTwoSided(test) };
 }
 
 /**
@@ -149,10 +162,17 @@ function contrast(estimate: number, se: number, z: number, test: number): RmstCo
  * The complementary area is accumulated from survfit's returned step curve to avoid tau - RMST cancellation.
  */
 function armCurve(rows: Row[], tau: number): { rmst: Curve; rmtl: Curve } {
-  const fit = unreported(() => survfit(rows.map(r => r.time), rows.map(r => r.status), { rmean: tau }));
+  const fit = unreported(() =>
+    survfit(
+      rows.map((r) => r.time),
+      rows.map((r) => r.status),
+      { rmean: tau },
+    ),
+  );
   const rmst = fit.rmean[0]!;
   const se = fit.seRmean[0]!;
-  let previous = 0, survival = 1;
+  let previous = 0,
+    survival = 1;
   const lostArea = wideSum();
   for (let i = 0; i < fit.time.length && fit.time[i]! < tau; i++) {
     const t = fit.time[i]!;
@@ -165,19 +185,27 @@ function armCurve(rows: Row[], tau: number): { rmst: Curve; rmtl: Curve } {
   return { rmst: { estimate: rmst, se }, rmtl: { estimate: rmtl, se } };
 }
 
-function tableContrast(a: Curve,b: Curve,which:"difference"|"ratio"|"rmtlRatio",z:number):RmstContrast {
-  if(which==="difference"){
-    const d=a.estimate-b.estimate,se=Math.hypot(a.se,b.se);
-    return contrast(d,se,z,d/se);
+function tableContrast(a: Curve, b: Curve, which: "difference" | "ratio" | "rmtlRatio", z: number): RmstContrast {
+  if (which === "difference") {
+    const d = a.estimate - b.estimate,
+      se = Math.hypot(a.se, b.se);
+    return contrast(d, se, z, d / se);
   }
-  const x=a.estimate,y=b.estimate;
-  if(x===0||y===0){
-    const value=x===0?(y===0?NaN:0):Infinity;
-    return {estimate:value,confInt:[NaN,NaN],pValue:NaN};
+  const x = a.estimate,
+    y = b.estimate;
+  if (x === 0 || y === 0) {
+    const value = x === 0 ? (y === 0 ? NaN : 0) : Infinity;
+    return { estimate: value, confInt: [NaN, NaN], pValue: NaN };
   }
-  if(!(x>0&&y>0)) return {estimate:NaN,confInt:[NaN,NaN],pValue:NaN};
-  const ratio=x/y,logRatio=Math.log(ratio),se=Math.hypot(a.se/x,b.se/y);
-  return {estimate:ratio,confInt:[Math.exp(logRatio-z*se),Math.exp(logRatio+z*se)],pValue:pTwoSided(logRatio/se)};
+  if (!(x > 0 && y > 0)) return { estimate: NaN, confInt: [NaN, NaN], pValue: NaN };
+  const ratio = x / y,
+    logRatio = Math.log(ratio),
+    se = Math.hypot(a.se / x, b.se / y);
+  return {
+    estimate: ratio,
+    confInt: [Math.exp(logRatio - z * se), Math.exp(logRatio + z * se)],
+    pValue: pTwoSided(logRatio / se),
+  };
 }
 
 /**
@@ -186,12 +214,14 @@ function tableContrast(a: Curve,b: Curve,which:"difference"|"ratio"|"rmtlRatio",
 function censorWeights(rows: Row[]): number[] {
   const weights = new Array<number>(rows.length).fill(0);
   for (const arm of [0, 1]) {
-    const indices = rows.flatMap((r, i) => r.arm === arm ? [i] : []);
-    const fit = unreported(() => survfit(
-      indices.map(i => rows[i]!.time),
-      indices.map(i => rows[i]!.status === 0 ? 1 : 0),
-      { rmean: "none" },
-    ));
+    const indices = rows.flatMap((r, i) => (r.arm === arm ? [i] : []));
+    const fit = unreported(() =>
+      survfit(
+        indices.map((i) => rows[i]!.time),
+        indices.map((i) => (rows[i]!.status === 0 ? 1 : 0)),
+        { rmean: "none" },
+      ),
+    );
     for (const i of indices) {
       const row = rows[i]!;
       if (row.status === 0) continue;
@@ -216,7 +246,7 @@ function adjustedFit(
   names: string[],
   zCrit: number,
 ): { coef: number[]; cov: number[][]; table: RmstCoefficientTable } {
-  const rawPredictors = rows.map(r => [r.arm, ...r.x]);
+  const rawPredictors = rows.map((r) => [r.arm, ...r.x]);
   // Keep ordinary columns unchanged; only extreme magnitudes are divided by an exact power of two.
   // The fit and sandwich are computed in these equivalent coordinates, then mapped back below.
   const columnScales = rawPredictors[0]!.map((_, j) => {
@@ -225,33 +255,35 @@ function adjustedFit(
     const exponent = Math.floor(Math.log2(magnitude));
     return exponent > 500 || exponent < -500 ? 2 ** exponent : 1;
   });
-  const predictors = rawPredictors.map(row => row.map((v, j) => v / columnScales[j]!));
+  const predictors = rawPredictors.map((row) => row.map((v, j) => v / columnScales[j]!));
   const Z = rows.map((_, i) => [1, ...predictors[i]!]);
   const parameterScales = [1, ...columnScales];
   const w = censorWeights(rows);
-  const fit = unreported(() => logLink
-    ? glm(predictors, y, { family: "poisson", weights: w })
-    : lm(predictors, y, { weights: w }));
+  const fit = unreported(() =>
+    logLink ? glm(predictors, y, { family: "poisson", weights: w }) : lm(predictors, y, { weights: w }),
+  );
   if (logLink && !(fit as ReturnType<typeof glm>).converged) {
     throw new Error("the adjusted RMST Poisson model did not converge");
   }
   const scaledCoef = fit.coefficients;
   const coef = scaledCoef.map((v, j) => v / parameterScales[j]!);
   const mu = fit.fittedValues;
-  if (coef.some(v => !Number.isFinite(v)) || mu.some(v => !Number.isFinite(v))) {
+  if (coef.some((v) => !Number.isFinite(v)) || mu.some((v) => !Number.isFinite(v))) {
     throw new Error("the adjusted RMST model is singular or has non-finite fitted values");
   }
 
-  const eps = Z.map((row, i) => row.map(v => w[i]! * v * (y[i]! - mu[i]!)));
-  const eta = eps.map(row => row.slice());
+  const eps = Z.map((row, i) => row.map((v) => w[i]! * v * (y[i]! - mu[i]!)));
+  const eta = eps.map((row) => row.slice());
   // B's extra influence term for the separately estimated censoring distribution, arm by arm.
   for (const arm of [0, 1]) {
-    const indices = rows.flatMap((r, i) => r.arm === arm ? [i] : []);
-    const censorFit = unreported(() => survfit(
-      indices.map(i => rows[i]!.time),
-      indices.map(i => rows[i]!.status === 0 ? 1 : 0),
-      { rmean: "none" },
-    ));
+    const indices = rows.flatMap((r, i) => (r.arm === arm ? [i] : []));
+    const censorFit = unreported(() =>
+      survfit(
+        indices.map((i) => rows[i]!.time),
+        indices.map((i) => (rows[i]!.status === 0 ? 1 : 0)),
+        { rmean: "none" },
+      ),
+    );
     for (let k = 0; k < censorFit.time.length; k++) {
       const u = censorFit.time[k]!;
       const dC = censorFit.nEvent[k]!;
@@ -277,7 +309,7 @@ function adjustedFit(
   }
 
   // A = sum Z_i Z_i' g_i (unweighted), B = sum eta_i eta_i'.
-  const derivativeRows = Z.map((row, i) => row.map(v => v * Math.sqrt(logLink ? mu[i]! : 1)));
+  const derivativeRows = Z.map((row, i) => row.map((v) => v * Math.sqrt(logLink ? mu[i]! : 1)));
   const A = crossprod(derivativeRows);
   const B = crossprod(eta);
   const Ainv = solve(A);
@@ -288,9 +320,7 @@ function adjustedFit(
   const pValue = z.map(pTwoSided);
   const lower = coef.map((v, i) => v - zCrit * se[i]!);
   const upper = coef.map((v, i) => v + zCrit * se[i]!);
-  const confInt: [number[], number[]] = logLink
-    ? [lower.map(Math.exp), upper.map(Math.exp)]
-    : [lower, upper];
+  const confInt: [number[], number[]] = logLink ? [lower.map(Math.exp), upper.map(Math.exp)] : [lower, upper];
   return {
     coef,
     cov,
@@ -323,146 +353,231 @@ function adjustedFit(
  * ```
  * @category Survival analysis
  */
-export function rmst2(time: readonly number[], status: readonly number[], arm: readonly (number|boolean)[], options: Rmst2Options = {}): Rmst2Result {
+export function rmst2(
+  time: readonly number[],
+  status: readonly number[],
+  arm: readonly (number | boolean)[],
+  options: Rmst2Options = {},
+): Rmst2Result {
   checkOptions(options, RMST2_KEYS, "rmst2"); // generated: option-keys.mjs
-  if(time.length!==status.length||time.length!==arm.length) throw new RangeError("'time', 'status' and 'arm' must have the same length");
-  if(options.tau!==undefined&&typeof options.tau!=="number") throw new TypeError("'tau' must be a number");
-  if(options.confLevel!==undefined&&typeof options.confLevel!=="number") throw new TypeError("'confLevel' must be a number");
-  if(options.covariateNames!==undefined&&!Array.isArray(options.covariateNames)) throw new TypeError("'covariateNames' must be an array of strings");
-  const confLevel=options.confLevel??0.95;
-  if(!(confLevel>0&&confLevel<1)) throw new RangeError("'confLevel' must be between 0 and 1");
+  if (time.length !== status.length || time.length !== arm.length)
+    throw new RangeError("'time', 'status' and 'arm' must have the same length");
+  if (options.tau !== undefined && typeof options.tau !== "number") throw new TypeError("'tau' must be a number");
+  if (options.confLevel !== undefined && typeof options.confLevel !== "number")
+    throw new TypeError("'confLevel' must be a number");
+  if (options.covariateNames !== undefined && !Array.isArray(options.covariateNames))
+    throw new TypeError("'covariateNames' must be an array of strings");
+  const confLevel = options.confLevel ?? 0.95;
+  if (!(confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be between 0 and 1");
   // Normalize very large follow-up times by an exact power of two before integration.
   // This keeps the RMST/RMTL ratios and their Wald statistics scale-invariant while
   // avoiding loss of low-order bits in long interval sums.
-  const maxTimeMagnitude=time.reduce((m,t)=>Number.isFinite(t)?Math.max(m,Math.abs(t)):m,0);
-  const proposedTimeScale=maxTimeMagnitude>2**500?2**Math.floor(Math.log2(maxTimeMagnitude)):1;
-  const scalePreservesInputs=time.every(t=>!Number.isFinite(t)||t===0||t/proposedTimeScale!==0)&&
-    (options.tau===undefined||options.tau===0||options.tau/proposedTimeScale!==0);
-  const timeScale=scalePreservesInputs?proposedTimeScale:1;
-  const toWorkingTime=(t:number)=>t/timeScale;
-  const raw=Array.from(status);
+  const maxTimeMagnitude = time.reduce((m, t) => (Number.isFinite(t) ? Math.max(m, Math.abs(t)) : m), 0);
+  const proposedTimeScale = maxTimeMagnitude > 2 ** 500 ? 2 ** Math.floor(Math.log2(maxTimeMagnitude)) : 1;
+  const scalePreservesInputs =
+    time.every((t) => !Number.isFinite(t) || t === 0 || t / proposedTimeScale !== 0) &&
+    (options.tau === undefined || options.tau === 0 || options.tau / proposedTimeScale !== 0);
+  const timeScale = scalePreservesInputs ? proposedTimeScale : 1;
+  const toWorkingTime = (t: number) => t / timeScale;
+  const raw = Array.from(status);
   // Surv objects are constructed within each arm. A 1/2-coded arm can therefore coexist with a 0/1-coded arm;
   // in a 1/2-coded arm, zero is an invalid status and is omitted (while it remains part of the raw tau rule).
-  const status12Arms=new Set<number>();
-  for(let i=0;i<raw.length;i++){
-    const a=arm[i]===true?1:arm[i]===false?0:arm[i];
-    if((a===0||a===1)&&raw[i]===2) status12Arms.add(a);
+  const status12Arms = new Set<number>();
+  for (let i = 0; i < raw.length; i++) {
+    const a = arm[i] === true ? 1 : arm[i] === false ? 0 : arm[i];
+    if ((a === 0 || a === 1) && raw[i] === 2) status12Arms.add(a);
   }
-  const firstCovariate=options.covariates?.[0];
-  const vectorCovariate=options.covariates!==undefined&&typeof firstCovariate==="number";
-  if(options.covariates!==undefined&&options.covariates.length>0&&!vectorCovariate&&!Array.isArray(firstCovariate)) {
+  const firstCovariate = options.covariates?.[0];
+  const vectorCovariate = options.covariates !== undefined && typeof firstCovariate === "number";
+  if (
+    options.covariates !== undefined &&
+    options.covariates.length > 0 &&
+    !vectorCovariate &&
+    !Array.isArray(firstCovariate)
+  ) {
     throw new TypeError("'covariates' must be a numeric vector or a matrix of numeric rows");
   }
-  const X=options.covariates===undefined?undefined:(vectorCovariate
-    ? (options.covariates as readonly number[]).map(v=>[v])
-    : (options.covariates as readonly (readonly number[])[]).map(r=>Array.from(r)));
-  if(X&&X.length!==time.length) throw new RangeError("'covariates' must have one row per observation");
-  if(X&&X.some(row=>row.length!==X[0]!.length)) throw new RangeError("'covariates' must have the same number of columns in every row");
-  if(X&&X.some(row=>row.some(v=>typeof v!=="number"))) throw new TypeError("'covariates' must contain numeric values");
-  if(X&&X.some(row=>row.some(v=>!Number.isFinite(v)&&!Number.isNaN(v)))) throw new RangeError("'covariates' must be finite");
-  const rows:Row[]=[];
-  const tauCandidates:Row[]=[];
-  const extraArmTimes:number[]=[];
-  const warnings:string[]=[];
-  for(let i=0;i<time.length;i++){
-    if(time[i]==null||Number.isNaN(time[i]!)||raw[i]==null||Number.isNaN(raw[i]!)||
-       arm[i]==null||Number.isNaN(arm[i] as number)) {
+  const X =
+    options.covariates === undefined
+      ? undefined
+      : vectorCovariate
+        ? (options.covariates as readonly number[]).map((v) => [v])
+        : (options.covariates as readonly (readonly number[])[]).map((r) => Array.from(r));
+  if (X && X.length !== time.length) throw new RangeError("'covariates' must have one row per observation");
+  if (X && X.some((row) => row.length !== X[0]!.length))
+    throw new RangeError("'covariates' must have the same number of columns in every row");
+  if (X && X.some((row) => row.some((v) => typeof v !== "number")))
+    throw new TypeError("'covariates' must contain numeric values");
+  if (X && X.some((row) => row.some((v) => !Number.isFinite(v) && !Number.isNaN(v))))
+    throw new RangeError("'covariates' must be finite");
+  const rows: Row[] = [];
+  const tauCandidates: Row[] = [];
+  const extraArmTimes: number[] = [];
+  const warnings: string[] = [];
+  for (let i = 0; i < time.length; i++) {
+    if (
+      time[i] == null ||
+      Number.isNaN(time[i]!) ||
+      raw[i] == null ||
+      Number.isNaN(raw[i]!) ||
+      arm[i] == null ||
+      Number.isNaN(arm[i] as number)
+    ) {
       throw new Error("missing value where TRUE/FALSE needed");
     }
-    if(typeof time[i]!=="number") throw new TypeError("'time' must contain numbers");
-    if(!Number.isFinite(time[i])) throw new RangeError("'time' must be finite");
-    if(typeof arm[i]!=="number"&&typeof arm[i]!=="boolean") throw new TypeError("'arm' must contain numbers or booleans");
-    const a=arm[i]===true?1:arm[i]===false?0:arm[i];
+    if (typeof time[i] !== "number") throw new TypeError("'time' must contain numbers");
+    if (!Number.isFinite(time[i])) throw new RangeError("'time' must be finite");
+    if (typeof arm[i] !== "number" && typeof arm[i] !== "boolean")
+      throw new TypeError("'arm' must contain numbers or booleans");
+    const a = arm[i] === true ? 1 : arm[i] === false ? 0 : arm[i];
     // Additional arm levels are ignored only when their observations lie beyond tau,
     // where they cannot contribute to either restricted curve.
-    if(a!==0&&a!==1){extraArmTimes.push(toWorkingTime(time[i]!));continue;}
-    if(typeof raw[i]!=="number") throw new TypeError("'status' must contain numbers");
-    const rawD=raw[i]!;
-    // The default-tau rule uses the original 0/1 status convention, independently of
-    // the per-arm Surv coding used for the Kaplan-Meier curves below.
-    const tauStatus=rawD===1?1:0;
-    const x=X?X[i]!:[]; 
-    if(x.some(v=>!Number.isFinite(v))) continue;
-    tauCandidates.push({time:toWorkingTime(time[i]!),status:tauStatus,arm:a as number,x,index:i});
-    let d=rawD;
-    if(status12Arms.has(a as number)){
-      if(rawD===2)d=1;
-      else if(rawD===1)d=0;
-      else {
-        if(!warnings.includes("Invalid status value, converted to NA")) warnings.push("Invalid status value, converted to NA");
-        continue;
-      }
-    } else if(d!==0&&d!==1){
-      if(!warnings.includes("Invalid status value, converted to NA")) warnings.push("Invalid status value, converted to NA");
+    if (a !== 0 && a !== 1) {
+      extraArmTimes.push(toWorkingTime(time[i]!));
       continue;
     }
-    rows.push({time:toWorkingTime(time[i]!),status:d,arm:a as number,x,index:i});
+    if (typeof raw[i] !== "number") throw new TypeError("'status' must contain numbers");
+    const rawD = raw[i]!;
+    // The default-tau rule uses the original 0/1 status convention, independently of
+    // the per-arm Surv coding used for the Kaplan-Meier curves below.
+    const tauStatus = rawD === 1 ? 1 : 0;
+    const x = X ? X[i]! : [];
+    if (x.some((v) => !Number.isFinite(v))) continue;
+    tauCandidates.push({ time: toWorkingTime(time[i]!), status: tauStatus, arm: a as number, x, index: i });
+    let d = rawD;
+    if (status12Arms.has(a as number)) {
+      if (rawD === 2) d = 1;
+      else if (rawD === 1) d = 0;
+      else {
+        if (!warnings.includes("Invalid status value, converted to NA"))
+          warnings.push("Invalid status value, converted to NA");
+        continue;
+      }
+    } else if (d !== 0 && d !== 1) {
+      if (!warnings.includes("Invalid status value, converted to NA"))
+        warnings.push("Invalid status value, converted to NA");
+      continue;
+    }
+    rows.push({ time: toWorkingTime(time[i]!), status: d, arm: a as number, x, index: i });
   }
-  if(tauCandidates.some(r=>r.time<0)) throw new Error("negative follow-up times are not supported");
-  if(!rows.some(r=>r.arm===0)||!rows.some(r=>r.arm===1)) throw new Error("both arms 0 and 1 are required");
-  const maxima=[0,1].map(a=>Math.max(...tauCandidates.filter(r=>r.arm===a).map(r=>r.time)));
-  const censored=[0,1].map(a=>{const m=maxima[a]!;return tauCandidates.some(r=>r.arm===a&&r.time===m&&r.status===0);});
-  const tauMax=censored.some(Boolean)?Math.min(...maxima.filter((_,i)=>censored[i])):Math.max(...maxima);
-  const tauDefault=options.tau===undefined;
-  const tau=options.tau===undefined?tauMax:toWorkingTime(options.tau);
-  const tauOutput=options.tau===undefined?tau*timeScale:options.tau;
-  if(extraArmTimes.some(t=>t<=tau)) throw new RangeError("'arm' must contain only 0 and 1 through tau");
-  if(!(tau>0)) throw new RangeError("'tau' must be greater than zero");
-  if(tau>tauMax) throw new RangeError(`'tau' must be at most ${tauMax*timeScale}: the minimum of the largest times allowed by both arms`);
-  if(tau<Math.min(...tauCandidates.map(r=>r.time))) throw new RangeError("'tau' must not be below the first observed time");
-  const a2=(1-confLevel)/2, z=a2<1e-8?qnorm(a2,{lowerTail:false}):qnorm(1-a2);
-  const arm1Rows=rows.filter(r=>r.arm===1),arm0Rows=rows.filter(r=>r.arm===0);
-  const c1Working=armCurve(arm1Rows,tau),c0Working=armCurve(arm0Rows,tau);
-  const scaleCurve=(curve:Curve):Curve=>({estimate:curve.estimate*timeScale,se:curve.se*timeScale});
-  const c1={rmst:scaleCurve(c1Working.rmst),rmtl:scaleCurve(c1Working.rmtl)};
-  const c0={rmst:scaleCurve(c0Working.rmst),rmtl:scaleCurve(c0Working.rmtl)};
-  const arm1Rmst=estimate(c1.rmst.estimate,c1.rmst.se,z),arm0Rmst=estimate(c0.rmst.estimate,c0.rmst.se,z);
-  const arm1Rmtl:RmstEstimate={estimate:c1.rmtl.estimate,se:c1.rmtl.se,
-    confInt:[tauOutput-arm1Rmst.confInt[1],tauOutput-arm1Rmst.confInt[0]]};
-  const arm0Rmtl:RmstEstimate={estimate:c0.rmtl.estimate,se:c0.rmtl.se,
-    confInt:[tauOutput-arm0Rmst.confInt[1],tauOutput-arm0Rmst.confInt[0]]};
-  const difference=tableContrast(c1.rmst,c0.rmst,"difference",z);
-  const ratio=tableContrast(c1.rmst,c0.rmst,"ratio",z);
-  const rmtlRatio=tableContrast(c1.rmtl,c0.rmtl,"rmtlRatio",z);
-  const result:Rmst2Result={tau:tauOutput,tauDefault,confLevel,arm1:{rmst:arm1Rmst,rmtl:arm1Rmtl},
-    arm0:{rmst:arm0Rmst,rmtl:arm0Rmtl},difference,ratio,rmtlRatio,warnings};
-  if(X){
-    const names=options.covariateNames===undefined
-      ? (vectorCovariate?["covariates"]:Array.from({length:X[0]!.length},()=>""))
-      : Array.from(options.covariateNames);
-    if(names.some(name=>typeof name!=="string")) throw new TypeError("'covariateNames' must contain strings");
-    if(names.length!==X[0]!.length) throw new RangeError("'covariateNames' must have one name per covariate column");
-    const adjustedRows=rows.map(r=>({...r,time:Math.min(r.time,tau),status:r.time>=tau?1:r.status}));
-    const yRmst=adjustedRows.map(r=>r.time),yRmtl=adjustedRows.map(r=>tau-r.time);
-    const fD=adjustedFit(adjustedRows,tau,yRmst,false,names,z);
-    const noRmst=!(c1.rmst.estimate>0&&c0.rmst.estimate>0),noRmtl=!(c1.rmtl.estimate>0&&c0.rmtl.estimate>0);
-    const fR=noRmst?undefined:adjustedFit(adjustedRows,tau,yRmst,true,names,z);
-    const fL=noRmtl?undefined:adjustedFit(adjustedRows,tau,yRmtl,true,names,z);
-    const get=(f:ReturnType<typeof adjustedFit>,log:boolean):RmstContrast=>{
-      const b=f.coef[1]!,se=Math.sqrt(Math.max(0,f.cov[1]![1]!));
-      return log?{estimate:Math.exp(b),confInt:[Math.exp(b-z*se),Math.exp(b+z*se)],pValue:pTwoSided(b/se)}:
-        {estimate:b*timeScale,confInt:[(b-z*se)*timeScale,(b+z*se)*timeScale],pValue:pTwoSided(b/se)};
+  if (tauCandidates.some((r) => r.time < 0)) throw new Error("negative follow-up times are not supported");
+  if (!rows.some((r) => r.arm === 0) || !rows.some((r) => r.arm === 1))
+    throw new Error("both arms 0 and 1 are required");
+  const maxima = [0, 1].map((a) => Math.max(...tauCandidates.filter((r) => r.arm === a).map((r) => r.time)));
+  const censored = [0, 1].map((a) => {
+    const m = maxima[a]!;
+    return tauCandidates.some((r) => r.arm === a && r.time === m && r.status === 0);
+  });
+  const tauMax = censored.some(Boolean) ? Math.min(...maxima.filter((_, i) => censored[i])) : Math.max(...maxima);
+  const tauDefault = options.tau === undefined;
+  const tau = options.tau === undefined ? tauMax : toWorkingTime(options.tau);
+  const tauOutput = options.tau === undefined ? tau * timeScale : options.tau;
+  if (extraArmTimes.some((t) => t <= tau)) throw new RangeError("'arm' must contain only 0 and 1 through tau");
+  if (!(tau > 0)) throw new RangeError("'tau' must be greater than zero");
+  if (tau > tauMax)
+    throw new RangeError(
+      `'tau' must be at most ${tauMax * timeScale}: the minimum of the largest times allowed by both arms`,
+    );
+  if (tau < Math.min(...tauCandidates.map((r) => r.time)))
+    throw new RangeError("'tau' must not be below the first observed time");
+  const a2 = (1 - confLevel) / 2,
+    z = a2 < 1e-8 ? qnorm(a2, { lowerTail: false }) : qnorm(1 - a2);
+  const arm1Rows = rows.filter((r) => r.arm === 1),
+    arm0Rows = rows.filter((r) => r.arm === 0);
+  const c1Working = armCurve(arm1Rows, tau),
+    c0Working = armCurve(arm0Rows, tau);
+  const scaleCurve = (curve: Curve): Curve => ({ estimate: curve.estimate * timeScale, se: curve.se * timeScale });
+  const c1 = { rmst: scaleCurve(c1Working.rmst), rmtl: scaleCurve(c1Working.rmtl) };
+  const c0 = { rmst: scaleCurve(c0Working.rmst), rmtl: scaleCurve(c0Working.rmtl) };
+  const arm1Rmst = estimate(c1.rmst.estimate, c1.rmst.se, z),
+    arm0Rmst = estimate(c0.rmst.estimate, c0.rmst.se, z);
+  const arm1Rmtl: RmstEstimate = {
+    estimate: c1.rmtl.estimate,
+    se: c1.rmtl.se,
+    confInt: [tauOutput - arm1Rmst.confInt[1], tauOutput - arm1Rmst.confInt[0]],
+  };
+  const arm0Rmtl: RmstEstimate = {
+    estimate: c0.rmtl.estimate,
+    se: c0.rmtl.se,
+    confInt: [tauOutput - arm0Rmst.confInt[1], tauOutput - arm0Rmst.confInt[0]],
+  };
+  const difference = tableContrast(c1.rmst, c0.rmst, "difference", z);
+  const ratio = tableContrast(c1.rmst, c0.rmst, "ratio", z);
+  const rmtlRatio = tableContrast(c1.rmtl, c0.rmtl, "rmtlRatio", z);
+  const result: Rmst2Result = {
+    tau: tauOutput,
+    tauDefault,
+    confLevel,
+    arm1: { rmst: arm1Rmst, rmtl: arm1Rmtl },
+    arm0: { rmst: arm0Rmst, rmtl: arm0Rmtl },
+    difference,
+    ratio,
+    rmtlRatio,
+    warnings,
+  };
+  if (X) {
+    const names =
+      options.covariateNames === undefined
+        ? vectorCovariate
+          ? ["covariates"]
+          : Array.from({ length: X[0]!.length }, () => "")
+        : Array.from(options.covariateNames);
+    if (names.some((name) => typeof name !== "string")) throw new TypeError("'covariateNames' must contain strings");
+    if (names.length !== X[0]!.length) throw new RangeError("'covariateNames' must have one name per covariate column");
+    const adjustedRows = rows.map((r) => ({ ...r, time: Math.min(r.time, tau), status: r.time >= tau ? 1 : r.status }));
+    const yRmst = adjustedRows.map((r) => r.time),
+      yRmtl = adjustedRows.map((r) => tau - r.time);
+    const fD = adjustedFit(adjustedRows, tau, yRmst, false, names, z);
+    const noRmst = !(c1.rmst.estimate > 0 && c0.rmst.estimate > 0),
+      noRmtl = !(c1.rmtl.estimate > 0 && c0.rmtl.estimate > 0);
+    const fR = noRmst ? undefined : adjustedFit(adjustedRows, tau, yRmst, true, names, z);
+    const fL = noRmtl ? undefined : adjustedFit(adjustedRows, tau, yRmtl, true, names, z);
+    const get = (f: ReturnType<typeof adjustedFit>, log: boolean): RmstContrast => {
+      const b = f.coef[1]!,
+        se = Math.sqrt(Math.max(0, f.cov[1]![1]!));
+      return log
+        ? { estimate: Math.exp(b), confInt: [Math.exp(b - z * se), Math.exp(b + z * se)], pValue: pTwoSided(b / se) }
+        : {
+            estimate: b * timeScale,
+            confInt: [(b - z * se) * timeScale, (b + z * se) * timeScale],
+            pValue: pTwoSided(b / se),
+          };
     };
-    const scaleLinearTable=(table:RmstCoefficientTable):RmstCoefficientTable=>({
-      ...table,estimate:table.estimate.map(v=>v*timeScale),se:table.se.map(v=>v*timeScale),
-      confInt:[table.confInt[0].map(v=>v*timeScale),table.confInt[1].map(v=>v*timeScale)],
+    const scaleLinearTable = (table: RmstCoefficientTable): RmstCoefficientTable => ({
+      ...table,
+      estimate: table.estimate.map((v) => v * timeScale),
+      se: table.se.map((v) => v * timeScale),
+      confInt: [table.confInt[0].map((v) => v * timeScale), table.confInt[1].map((v) => v * timeScale)],
     });
-    const restoreLogIntercept=(table:RmstCoefficientTable):RmstCoefficientTable=>({
-      ...table,estimate:table.estimate.map((v,i)=>i===0?v+Math.log(timeScale):v),
-      confInt:[table.confInt[0].map((v,i)=>i===0?v+Math.log(timeScale):v),
-        table.confInt[1].map((v,i)=>i===0?v+Math.log(timeScale):v)],
+    const restoreLogIntercept = (table: RmstCoefficientTable): RmstCoefficientTable => ({
+      ...table,
+      estimate: table.estimate.map((v, i) => (i === 0 ? v + Math.log(timeScale) : v)),
+      confInt: [
+        table.confInt[0].map((v, i) => (i === 0 ? v + Math.log(timeScale) : v)),
+        table.confInt[1].map((v, i) => (i === 0 ? v + Math.log(timeScale) : v)),
+      ],
     });
-    const unavailable:RmstCoefficientTable={names:["intercept","arm",...names],
-      estimate:Array(fD.coef.length).fill(NaN),se:Array(fD.coef.length).fill(NaN),
-      z:Array(fD.coef.length).fill(NaN),pValue:Array(fD.coef.length).fill(NaN),
-      confInt:[Array(fD.coef.length).fill(NaN),Array(fD.coef.length).fill(NaN)]};
-    const undefinedRatio:RmstContrast={estimate:NaN,confInt:[NaN,NaN],pValue:NaN};
-    result.adjusted={difference:get(fD,false),ratio:noRmst?undefinedRatio:get(fR!,true),
-      rmtlRatio:noRmtl?undefinedRatio:get(fL!,true)};
-    result.coefficients={difference:scaleLinearTable(fD.table),
-      ratio:fR?restoreLogIntercept(fR.table):unavailable,
-      rmtlRatio:fL?restoreLogIntercept(fL.table):unavailable};
-    delete result.arm1;delete result.arm0;
+    const unavailable: RmstCoefficientTable = {
+      names: ["intercept", "arm", ...names],
+      estimate: Array(fD.coef.length).fill(NaN),
+      se: Array(fD.coef.length).fill(NaN),
+      z: Array(fD.coef.length).fill(NaN),
+      pValue: Array(fD.coef.length).fill(NaN),
+      confInt: [Array(fD.coef.length).fill(NaN), Array(fD.coef.length).fill(NaN)],
+    };
+    const undefinedRatio: RmstContrast = { estimate: NaN, confInt: [NaN, NaN], pValue: NaN };
+    result.adjusted = {
+      difference: get(fD, false),
+      ratio: noRmst ? undefinedRatio : get(fR!, true),
+      rmtlRatio: noRmtl ? undefinedRatio : get(fL!, true),
+    };
+    result.coefficients = {
+      difference: scaleLinearTable(fD.table),
+      ratio: fR ? restoreLogIntercept(fR.table) : unavailable,
+      rmtlRatio: fL ? restoreLogIntercept(fL.table) : unavailable,
+    };
+    delete result.arm1;
+    delete result.arm0;
   }
-  return reported("rmst2",result);
+  return reported("rmst2", result);
 }

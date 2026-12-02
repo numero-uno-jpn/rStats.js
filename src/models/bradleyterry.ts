@@ -4,6 +4,7 @@
 // likelihood of the working linear mixed model. Behaviour: oracle/qcc-bt-behaviour.md (clean room: from the packages'
 // documentation, the papers they cite and the output of R; no source of R or of a package was read). Written for
 // rStats.js.
+import { zeros, dot, cholSolve } from "../internal/denseHelpers.js";
 import { pnorm, dnorm } from "../distributions/normal.js";
 import { glm, glmSummary } from "./glm.js";
 import { unirootCore } from "../numerics/integrate.js";
@@ -113,7 +114,6 @@ const LINKS: Record<"logit" | "probit" | "cauchit", Link> = {
 
 // small dense linear algebra (symmetric positive definite systems of the size of the players or coefficients)
 type M = number[][];
-const zeros = (r: number, c: number): M => Array.from({ length: r }, () => new Array<number>(c).fill(0));
 function cholesky(A: M): M {
   const n = A.length, L = zeros(n, n);
   for (let j = 0; j < n; j++) {
@@ -129,19 +129,12 @@ function cholesky(A: M): M {
   }
   return L;
 }
-function cholSolve(L: M, b: readonly number[]): number[] {
-  const n = L.length, y = new Array<number>(n);
-  for (let i = 0; i < n; i++) { let s = b[i]!; for (let k = 0; k < i; k++) s -= L[i]![k]! * y[k]!; y[i] = s / L[i]![i]!; }
-  for (let i = n - 1; i >= 0; i--) { let s = y[i]!; for (let k = i + 1; k < n; k++) s -= L[k]![i]! * y[k]!; y[i] = s / L[i]![i]!; }
-  return y;
-}
 const cols = (B: M): number[][] => (B.length === 0 ? [] : B[0]!.map((_, j) => B.map((r) => r[j]!)));
 const solveM = (L: M, B: M): M => cols(cols(B).map((c) => cholSolve(L, c)));
 const mul = (A: M, B: M): M => A.map((r) => (B[0] ?? []).map((_, j) => r.reduce((s, v, k) => s + v * B[k]![j]!, 0)));
 const tr = (A: M): M => cols(A);
 const sub = (A: M, B: M): M => A.map((r, i) => r.map((v, j) => v - B[i]![j]!));
 const mv = (A: M, v: readonly number[]): number[] => A.map((r) => r.reduce((s, a, k) => s + a * v[k]!, 0));
-const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((s, v, i) => s + v * b[i]!, 0);
 const inverseSpd = (A: M): M => solveM(cholesky(A), A.map((_, i) => A.map((__, j) => (i === j ? 1 : 0))));
 
 /** The model, parsed */

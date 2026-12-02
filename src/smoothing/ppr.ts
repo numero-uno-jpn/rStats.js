@@ -14,6 +14,7 @@
 //   coefficients only, 2 and 3 the directions too (the same for one response, as R's help page says);
 // - then the term with the smallest |beta| is removed, one at a time, down to nterms, refitting after each removal;
 //   gofn holds the weighted residual sum of squares for each number of terms (0 below nterms), gof that of nterms.
+import { dot } from "../internal/denseHelpers.js";
 import { supsmu } from "../timeseries/stl.js";
 import { smoothSpline, predictSmoothSpline } from "./smoothSpline.js";
 import { parseFormula } from "../models/formula.js";
@@ -91,7 +92,6 @@ export interface PprResult {
 
 interface Term { alpha: number[]; f: number[]; beta: number; edf: number }
 
-const dot = (a: readonly number[], b: readonly number[]): number => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]! * b[i]!; return s; };
 const normalize = (a: number[]): number[] => { const s = Math.sqrt(dot(a, a)); return s > 0 ? a.map((v) => v / s) : a; };
 
 /** Solves a small symmetric system (with a tiny ridge for safety); null when singular */

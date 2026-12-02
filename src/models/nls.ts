@@ -8,7 +8,6 @@ import { reported } from "../internal/warnings.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
 import {
-  differentiateNls,
   evaluateNlsExpression,
   evaluateNlsWithGradient,
   parseNlsFormula,
@@ -513,7 +512,6 @@ function fitCore(
   lower: number[], upper: number[], control: Required<NlsControl>,
 ): { values: number[]; fitted: number[]; residuals: number[]; jacobian: number[][]; objective: number; iterations: number; converged: boolean; failureReason?: string; linear?: number } {
   let values = [...start];
-  const warnings: string[] = [];
   let current = algorithm === "plinear"
     ? evaluateProfiled(expr, rows, y, weights, names, values)
     : evaluate(expr, rows, y, weights, names, values, algorithm);
@@ -916,7 +914,6 @@ interface ProfilePoint {
 function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, initial: number[]): ProfilePoint {
   const nonlinearNames = fit.parameterNames.filter(name => name !== ".lin");
   const nuisanceIndices = nonlinearNames.map((_, i) => i).filter(i => i !== fixedIndex);
-  const nuisanceNames = nuisanceIndices.map(i => nonlinearNames[i]!);
   let nuisance = [...initial];
   const parameters = (): number[] => {
     const full = nonlinearNames.map(name => fit.coefficients[name]!);
