@@ -196,11 +196,19 @@ function card(entry) {
       relErr,
     ),
   );
+  // why the tolerance is looser than 1e-8 (every such example has one; test/demo.test.ts checks it)
+  const tolNote = ex.tolNote ? h("p", { class: "tol-note", "data-testid": "tol-note" }) : null;
+  const noteText = () => ex.tolNote?.[getLang()] ?? ex.tolNote?.en ?? "";
+  if (tolNote) {
+    tolNote.textContent = noteText();
+    el.append(tolNote);
+  }
   const update = () => {
     el.className = `example-card status-${entry.status}`;
     head.lastChild.replaceWith(badge(entry));
     jsValue.textContent = jsShown(entry);
     relErr.textContent = errShown(entry);
+    if (tolNote) tolNote.textContent = noteText();
   };
   return { el, update };
 }

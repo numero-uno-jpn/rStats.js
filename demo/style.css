@@ -1404,3 +1404,10 @@ tr.status-fail th {
   font-size: 0.875rem;
   white-space: pre;
 }
+
+/* why an example's tolerance is looser than 1e-8 */
+.tol-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
