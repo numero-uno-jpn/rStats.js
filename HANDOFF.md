@@ -1,5 +1,28 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 53 の終わりの状態 (2026-12-02 夜): 1.34.0 は公開の確認待ち
+
+**作業ブランチ `dev/docs-check`** (main `8d478365` から、手元だけ、push していない)。1.34.0 = repo 全体の点検の結果
+(文書と TSDoc の点検、TypeDoc の警告 0、すべての export を R か参照値と照合 (台帳 `test/comparisons.json`)、退化した入力の照合
+(約 1,700 件、`test/degenerate134*-*.test.ts`)、すべての結果に R の警告、見つかった不具合の修正、デモの [実行] ボタンとフォームと
+全関数の例、Actions の節約)。計画と決定は `briefs/check-2026-12.ja.md`、組ごとの報告は `briefs/check-2026-12/*-done.ja.md`、
+R の実験の記録は `experiments/check134-*-log.md` (Issue へのコメントはまだしていない: 1.34.0 の Issue がない)。
+- 版は 1.34.0 に上げ済み (package.json・lock、demo の VERSION、README・ROADMAP の状態、CDN の URL、大きさの表)。CHANGELOG は
+  `## Unreleased` のまま (公開の日付で見出しにする)。
+- 最後の確認 (2026-12-02 20:xx): 型検査、全体のテスト 789 ファイル・8042 件 (34 skip)、`npm run test:browser` (デモ 1507/1507)、
+  TypeDoc 警告 0、差異の check (1001 項目)、訳 (9656 件、未訳・stale 0)、デモの例の整合、option-keys の変更なし、experiments の
+  clean-room の検査すべて通過。
+- **ユーザーの判断待ち 2 点:** `clm` の `maxIter` の数え方を R に合わせるか (R の maxIter = m は rStats.js の m + 1。勧めは合わせる)、
+  `ties = "ordered"` で並んでいない x を今のままエラーにするか (R は行き当たった値を返す。勧めはエラーのまま)。決まったら
+  差異の DB に記録する (final-done.ja.md の P2 の前半と P9)。
+- **R への報告の候補:** D0989 (`qbeta(0.25, 0, 0, lower.tail = FALSE)` が 0、正しくは 1。R 本体)、D0990 (PMCMRplus の 2 群)、
+  D0962 (meta の ROM・MLN の平均 0)、D0968 (stats4 の profile の which)、D0972 (tsoutliers)。送るのはユーザー。
+- **公開の手順 (ユーザーの確認の後):** CHANGELOG の見出しに日付 → main に squash の 1 コミット → push (CI) → タグ v1.34.0 と
+  `archive/docs-check` → Release → npm の承認 (ユーザー) → 公開後の確認 (jsDelivr、Pages の英日、公開中のデモ) → 1.34.0 の Issue を
+  作り実験の記録をコメント → HANDOFF。新しい `r-experiments.yml` と clean-room の検査は main に入るまで古い方が動くので、
+  `work/**` のブランチは push しない。
+- 公開中の README の表の崩れ (Mixed models の行) は 1.34.0 の公開で直る。
+
 ## セッション 53 (2026-12-02): repo 全体の包括的なチェック、その 1 (文書)
 
 ユーザーの指示「まず文書に矛盾がないか、最新の状態を反映しているか、読みやすく構成されているか、問題点を見つけて自律的に
