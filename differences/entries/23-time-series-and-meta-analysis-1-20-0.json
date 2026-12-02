@@ -962,6 +962,242 @@
       ]
     },
     {
+      "id": "D0996",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`runsTest` of a series with one value** is an error (the test needs two values); R's runs.test of a factor with an unused second level returns NaN.",
+        "ja": "- **1 種類の値だけの系列の `runsTest`** はエラーです (検定には 2 種類の値が要ります)。R の runs.test は使われない第 2 水準のある factor で NaN を返します。"
+      },
+      "functions": [
+        "runsTest"
+      ],
+      "rFunctions": [
+        "tseries::runs.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-ts2.R",
+        "experiments/degenerate134c-ts2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-ts2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:tseries",
+        "topic:degenerate",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ],
+        "remove": [
+          "topic:large"
+        ]
+      }
+    },
+    {
+      "id": "D0995",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`boxCoxLambda` of a constant series with `method: \"loglik\"`**: the residual sums of squares are rounding residue, so the maximum on the grid is an accident (R −0.6, rStats.js −0.8).",
+        "ja": "- **定数の系列の `boxCoxLambda` (`method: \"loglik\"`)**: 残差平方和は丸めの残りなので、格子上の最大は偶然です (R は −0.6、rStats.js は −0.8)。"
+      },
+      "functions": [
+        "boxCoxLambda"
+      ],
+      "rFunctions": [
+        "forecast::BoxCox.lambda"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-ts2.R",
+        "experiments/degenerate134c-ts2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-ts2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D0994",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`arima0` of ARIMA(0, 1, 0) without a mean** (no parameter to estimate): R fails (\"all parameters were fixed\"); rStats.js returns the fit (sigma2 and the log-likelihood), as `arima`.",
+        "ja": "- **平均なしの ARIMA(0, 1, 0) の `arima0`** (推定する母数がない): R は失敗します (\"all parameters were fixed\")。rStats.js は `arima` と同じく fit (sigma2 と対数尤度) を返します。"
+      },
+      "functions": [
+        "arima0"
+      ],
+      "rFunctions": [
+        "arima0"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-ts2.R",
+        "experiments/degenerate134c-ts2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-ts2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
+      "id": "D0980",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`holtWinters` on a series it fits exactly** (a constant, or a line with `gamma: false`): the SSE is 0 for every smoothing parameter; R's L-BFGS-B fails and keeps its start 0.3 with the warning \"optimization difficulties: ERROR: ABNORMAL_TERMINATION_IN_LNSRCH\", rStats.js returns a minimiser without a warning.",
+        "ja": "- **厳密に当てはまる系列の `holtWinters`** (定数、または `gamma: false` で直線): SSE はどの平滑化定数でも 0 です。R の L-BFGS-B は失敗して初期値 0.3 のまま警告 \"optimization difficulties: ERROR: ABNORMAL_TERMINATION_IN_LNSRCH\" を出し、rStats.js は警告なしで最小点の 1 つを返します。"
+      },
+      "functions": [
+        "holtWinters"
+      ],
+      "rFunctions": [
+        "HoltWinters"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134-ts.R",
+        "experiments/degenerate134-ts.json",
+        "experiments/check134-X3-log.md",
+        "test/degenerate134-ts.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0972",
       "kind": "item",
       "section": {
@@ -1043,8 +1279,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `netmeta`: a network without heterogeneity degrees of freedom reports tau2 as NaN (R's NA); missing TE / seTE and\n  seTE <= 0 are errors (R drops those comparisons with a warning).",
-        "ja": "- `netmeta`: 異質性の自由度のない網では tau2 を NaN とします (R の NA)。TE・seTE の欠損と seTE ≤ 0 はエラーです\n  (R はその比較を警告付きで除きます)。"
+        "en": "- `netmeta`: a network without heterogeneity degrees of freedom reports tau2 as NaN (R's NA). A comparison with a missing\n  TE or seTE or with a seTE of 0 is left out with netmeta's warning, as R (an error before 1.34.0); a negative seTE or an\n  infinite TE is an error here.",
+        "ja": "- `netmeta`: 異質性の自由度のない網では tau2 を NaN とします (R の NA)。TE・seTE の欠損した比較と seTE が 0 の比較は、R と\n  同じく netmeta の警告付きで除きます (1.34.0 より前はエラー)。負の seTE と無限大の TE はエラーです。"
       },
       "functions": [
         "netmeta"
@@ -1061,13 +1297,19 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/degenerate134b-netmeta.R",
+        "experiments/degenerate134b-netmeta.json",
+        "experiments/check134-X3b-log.md",
+        "test/degenerate134b-netmeta.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: missing TE/seTE and seTE 0 are left out with netmeta's warning, as R (X3b)"
       },
       "notes": "",
       "tags": [

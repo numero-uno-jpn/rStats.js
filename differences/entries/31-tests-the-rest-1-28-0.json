@@ -282,11 +282,14 @@
       },
       "version": "1.28.0",
       "text": {
-        "en": "- **pROC**: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and\n  ciAuc's `median` is pROC's middle value (the median of the replicates; `estimate` stays the curve's AUC).\n  **Obuchowski's variance includes the A-B covariance term** (the delta method's f² V(A) + g² V(B) + 2 f g Cov(A, B)\n  with pROC's binormal fit lm(qnorm(sp) ~ qnorm(se))). pROC's var leaves the term out while its cov keeps the cross\n  terms, so that pROC's cov(r, r) ≠ var(r); rStats.js's varRoc equals covRoc of the curve with itself (pROC's cov(r, r))\n  and is about 10 % below pROC's var (0.004872 against 0.005466 in experiment 8); the powers of powerRocTest with\n  Obuchowski's variances (parameter lists, `method: \"obuchowski\"`) change accordingly (0.5826 against pROC's 0.4304 in\n  experiment 9). For a corrected partial AUC Obuchowski's variance is scaled by the correction (pROC returns the\n  uncorrected one). powerRocTest of partial curves uses the bootstrap by default, as pROC's help says (pROC stops with\n  \"DeLong method is not supported for partial AUC\"); its AUC is solved to full precision (R's uniroot: about 1e−4); a\n  significance level outside (0, 1) and a negative variance of the difference are errors (R: 1.68, NaN); a perfect\n  curve gives the limit, power 1 (R: NaN).",
-        "ja": "- **pROC**: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median`\n  は pROC の中央の値 (反復の中央値) です (`estimate` は曲線の AUC のまま)。**Obuchowski の分散には A-B の共分散の項を\n  入れます** (pROC の二正規の当てはめ lm(qnorm(sp) ~ qnorm(se)) でのデルタ法の f² V(A) + g² V(B) + 2 f g Cov(A, B))。pROC の var\n  はこの項を落とし、cov は交差項を含むので、pROC では cov(r, r) ≠ var(r) です。rStats.js の varRoc は曲線自身との covRoc\n  (pROC の cov(r, r)) と等しく、pROC の var より約 10 % 小さくなります (実験 8 で 0.004872 と 0.005466)。Obuchowski の分散を\n  使う powerRocTest (パラメータのリスト、`method: \"obuchowski\"`) の検出力もそれに応じて変わります (実験 9 で pROC の 0.4304\n  に対して 0.5826)。補正した部分 AUC の Obuchowski の分散は補正の分だけ尺度を変えます (pROC は補正前の\n  値を返します)。部分 AUC の powerRocTest は、pROC のヘルプの記述どおり既定でブートストラップを使います (pROC は \"DeLong\n  method is not supported for partial AUC\" で止まる)。AUC は完全な精度まで解きます (R の uniroot は約 1e−4)。(0, 1) の外の\n  有意水準と負になる差の分散はエラーです (R は 1.68、NaN)。完全な曲線では極限の検出力 1 を返します (R は NaN)。"
+        "en": "- **pROC**: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and\n  ciAuc's `median` is pROC's middle value (the median of the replicates; `estimate` stays the curve's AUC).\n  **Obuchowski's variance includes the A-B covariance term** (the delta method's f² V(A) + g² V(B) + 2 f g Cov(A, B)\n  with pROC's binormal fit lm(qnorm(sp) ~ qnorm(se))). pROC's var leaves the term out while its cov keeps the cross\n  terms, so that pROC's cov(r, r) ≠ var(r); rStats.js's varRoc equals covRoc of the curve with itself (pROC's cov(r, r))\n  and is about 10 % below pROC's var (0.004872 against 0.005466 in experiment 8); the powers of powerRocTest with\n  Obuchowski's variances (parameter lists, `method: \"obuchowski\"`) change accordingly (0.5826 against pROC's 0.4304 in\n  experiment 9). For a corrected partial AUC Obuchowski's variance is scaled by the correction (pROC returns the\n  uncorrected one). powerRocTest of partial curves uses the bootstrap by default, as pROC's help says (pROC stops with\n  \"DeLong method is not supported for partial AUC\"); its AUC is solved to full precision (R's uniroot: about 1e−4); a\n  significance level outside (0, 1) and a negative variance of the difference are errors (R: 1.68, NaN); a perfect\n  curve (a variance of 0 under the alternative) is an error since 1.34.0 (D0992).",
+        "ja": "- **pROC**: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median`\n  は pROC の中央の値 (反復の中央値) です (`estimate` は曲線の AUC のまま)。**Obuchowski の分散には A-B の共分散の項を\n  入れます** (pROC の二正規の当てはめ lm(qnorm(sp) ~ qnorm(se)) でのデルタ法の f² V(A) + g² V(B) + 2 f g Cov(A, B))。pROC の var\n  はこの項を落とし、cov は交差項を含むので、pROC では cov(r, r) ≠ var(r) です。rStats.js の varRoc は曲線自身との covRoc\n  (pROC の cov(r, r)) と等しく、pROC の var より約 10 % 小さくなります (実験 8 で 0.004872 と 0.005466)。Obuchowski の分散を\n  使う powerRocTest (パラメータのリスト、`method: \"obuchowski\"`) の検出力もそれに応じて変わります (実験 9 で pROC の 0.4304\n  に対して 0.5826)。補正した部分 AUC の Obuchowski の分散は補正の分だけ尺度を変えます (pROC は補正前の\n  値を返します)。部分 AUC の powerRocTest は、pROC のヘルプの記述どおり既定でブートストラップを使います (pROC は \"DeLong\n  method is not supported for partial AUC\" で止まる)。AUC は完全な精度まで解きます (R の uniroot は約 1e−4)。(0, 1) の外の\n  有意水準と負になる差の分散はエラーです (R は 1.68、NaN)。完全な曲線 (対立仮説の下の分散が 0) は 1.34.0 からエラーです (D0992)。"
       },
       "functions": [
-        "median"
+        "ciAuc",
+        "covRoc",
+        "powerRocTest",
+        "varRoc"
       ],
       "rFunctions": [],
       "links": {
@@ -307,8 +310,8 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "note": "the bullet also states design choices of 1.28.0's pROC functions (median, partial AUCs, power)"
+        "date": "2026-12-02",
+        "note": "1.34.0 check: a perfect curve in powerRocTest is now an error (D0992); functions given explicitly"
       },
       "notes": "",
       "tagEdits": {
@@ -326,6 +329,62 @@
         "topic:degenerate",
         "topic:random",
         "topic:scale",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D0992",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`powerRocTest` with a variance of 0 under the alternative** (an AUC of 0 or 1, a perfect curve; one curve, two curves or parameters) is a RangeError (\"the variance under the alternative is 0 (an AUC of 0 or 1): the power and the sample size are not defined\"); pROC's power.roc.test gives NaN (0 / 0). Before 1.34.0 rStats.js returned the limits (power 1).",
+        "ja": "- **対立仮説の下の分散が 0 の `powerRocTest`** (AUC 0 か 1、完全な曲線。1 曲線・2 曲線・パラメータのどの形でも) は RangeError です (\"the variance under the alternative is 0 (an AUC of 0 or 1): the power and the sample size are not defined\")。pROC の power.roc.test は NaN (0 / 0) を返します。1.34.0 より前の rStats.js は極限 (検出力 1) を返していました。"
+      },
+      "functions": [
+        "powerRocTest"
+      ],
+      "rFunctions": [
+        "pROC::power.roc.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-htest2.R",
+        "experiments/degenerate134c-htest2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-htest2.test.ts",
+        "experiments/check134-final-log.md",
+        "test/tests128.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:degenerate",
         "topic:validation"
       ]
     },
@@ -382,6 +441,125 @@
         "pkg:pROC",
         "topic:intervals"
       ]
+    },
+    {
+      "id": "D0991",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`manyOneUTest` with all values tied**: the U statistics are NaN; R's single-step adjustment (pmvnorm) fails on the NaN limits (\"'lower' not specified or contains NA\"), rStats.js returns NaN, as the other rank comparisons do.",
+        "ja": "- **すべて同順位の `manyOneUTest`**: U 統計量は NaN です。R の single-step の調整 (pmvnorm) は NaN の限界で失敗し (\"'lower' not specified or contains NA\")、rStats.js はほかの順位の比較と同じく NaN を返します。"
+      },
+      "functions": [
+        "manyOneUTest"
+      ],
+      "rFunctions": [
+        "PMCMRplus::manyOneUTest"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-htest2.R",
+        "experiments/degenerate134c-htest2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-htest2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:degenerate",
+        "topic:ties"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
+      "id": "D0990",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`dunnettTest` and `williamsTest` with two groups** (one comparison): PMCMRplus fails with \"subscript out of bounds\"; rStats.js gives the single comparison.",
+        "ja": "- **2 群 (比較 1 つ) の `dunnettTest` と `williamsTest`**: PMCMRplus は \"subscript out of bounds\" で失敗します。rStats.js はその 1 つの比較を返します。"
+      },
+      "functions": [
+        "dunnettTest",
+        "williamsTest"
+      ],
+      "rFunctions": [
+        "PMCMRplus::dunnettTest",
+        "PMCMRplus::williamsTest"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from R's output only: an internal indexing error with two groups (one comparison)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-htest2.R",
+        "experiments/degenerate134c-htest2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-htest2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
     }
   ]
 }

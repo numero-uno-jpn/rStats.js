@@ -105,6 +105,67 @@
       ]
     },
     {
+      "id": "D0997",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`splineDesign` with all knots equal** is a RangeError (\"the knots are all equal: there is no interval on which the B-splines are defined\"); R returns rows with the first function 1 and the others 0.",
+        "ja": "- **節点がすべて等しい `splineDesign`** は RangeError です (\"the knots are all equal: there is no interval on which the B-splines are defined\")。R は最初の関数が 1、ほかが 0 の行を返します。"
+      },
+      "functions": [
+        "splineDesign"
+      ],
+      "rFunctions": [
+        "splines::splineDesign"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-smooth.R",
+        "experiments/degenerate134c-smooth.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-smooth.test.ts",
+        "experiments/check134-final-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:splines",
+        "topic:degenerate",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:interface",
+          "topic:intervals"
+        ]
+      }
+    },
+    {
       "id": "D0937",
       "kind": "item",
       "section": {
@@ -612,6 +673,61 @@
         "area:hypothesis-tests",
         "pkg:base-r",
         "topic:convergence"
+      ]
+    },
+    {
+      "id": "D0993",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **free1way on separated groups** (or one observation per group): the estimate is infinite, and R and rStats.js stop at arbitrary large values (47.6 and 50.1 in the test case; R with \"NA/NaN function evaluation\", rStats.js with its own warning). With two observations R's Hessian is singular and it fails (\"system is exactly singular\").",
+        "ja": "- **分離した群 (または各群 1 観測) の free1way**: 推定値は無限大で、R も rStats.js も任意の大きな値で止まります (試験のケースで 47.6 と 50.1。R は \"NA/NaN function evaluation\"、rStats.js は独自の警告)。2 観測では R の Hessian が特異になり失敗します (\"system is exactly singular\")。"
+      },
+      "functions": [
+        "free1way"
+      ],
+      "rFunctions": [
+        "free1way::free1way"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-htest2.R",
+        "experiments/degenerate134c-htest2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-htest2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:free1way",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output"
       ]
     },
     {

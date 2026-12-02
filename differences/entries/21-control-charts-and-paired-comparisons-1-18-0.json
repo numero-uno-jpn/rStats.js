@@ -146,6 +146,66 @@
       ]
     },
     {
+      "id": "D0981",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`processCapability`'s Cpm with a standard deviation of 0 and the centre on target**: rStats.js gives (USL − LSL) / (6 · 0) = Inf; R's form of the formula gives 0 / 0 = NaN.",
+        "ja": "- **標準偏差 0 で中心が目標に一致するときの `processCapability` の Cpm**: rStats.js は (USL − LSL) / (6 · 0) = Inf、R の式の形では 0 / 0 = NaN になります。"
+      },
+      "functions": [
+        "processCapability"
+      ],
+      "rFunctions": [
+        "qcc::process.capability"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134-descriptive.R",
+        "experiments/degenerate134-descriptive.json",
+        "experiments/check134-X3-log.md",
+        "test/degenerate134-descriptive.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
       "id": "D0778",
       "kind": "item",
       "section": {

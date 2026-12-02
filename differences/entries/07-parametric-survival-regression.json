@@ -424,6 +424,64 @@
         "area:survival-analysis",
         "topic:convergence"
       ]
+    },
+    {
+      "id": "D0987",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **An unbounded likelihood** (one uncensored observation in `tobit` or `survreg`, the others censored on one side): both warn \"Ran out of iterations and did not converge\"; R runs its 30 iterations, rStats.js stops where no Newton step can be formed, so the estimates (where each stops) differ.",
+        "ja": "- **上に有界でない尤度** (`tobit`・`survreg` で非打ち切りが 1 つ、ほかは片側の打ち切り): どちらも \"Ran out of iterations and did not converge\" と警告します。R は 30 回反復し、rStats.js は Newton の一歩が作れない所で止まるので、推定値 (止まった所) は違います。"
+      },
+      "functions": [
+        "survreg",
+        "tobit"
+      ],
+      "rFunctions": [
+        "survival::survreg",
+        "AER::tobit"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134b-models.R",
+        "experiments/degenerate134b-models.json",
+        "experiments/check134-X3b-log.md",
+        "test/degenerate134b-models.test.ts",
+        "test/degenerate134-models2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "area:survival-analysis",
+        "pkg:AER",
+        "pkg:survival",
+        "topic:convergence"
+      ]
     }
   ]
 }

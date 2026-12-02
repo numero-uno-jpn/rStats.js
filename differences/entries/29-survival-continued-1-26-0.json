@@ -61,10 +61,14 @@
       },
       "version": "1.26.0",
       "text": {
-        "en": "- **A variance at the boundary is 0**: the IPL is computed in u = Λ⁻¹b, defined at a variance of 0 (the model without\n  the term), where R's search stops at a small positive value (4e−4 on a data set whose maximum is at 0); a correlated\n  block can reach a correlation of ±1.",
-        "ja": "- **境界の分散は 0 です。** IPL を u = Λ⁻¹b で計算するので分散 0 (その項のないモデル) でも定義され、R の探索が小さな\n  正の値 (最大が 0 のデータで 4e−4) で止まるところを 0 にします。相関のあるブロックは相関 ±1 に達しえます。"
+        "en": "- **A variance at the boundary is 0**: the IPL is computed in u = Λ⁻¹b, defined at a variance of 0 (the model without\n  the term), where R's search stops at a small positive value (4e−4 on a data set whose maximum is at 0); a correlated\n  block can reach a correlation of ±1. In the 1.34.0 check (a between-group variance at its boundary) rStats.js's maximum is at a\n  variance of 0, with the log-likelihood of the coxph fit (−15.46991); R stops at a small positive variance with\n  −15.47098, and the predictions and likelihood-ratio statistics (`coxmePredict`, `coxmeAnova`) differ by that.",
+        "ja": "- **境界の分散は 0 です。** IPL を u = Λ⁻¹b で計算するので分散 0 (その項のないモデル) でも定義され、R の探索が小さな\n  正の値 (最大が 0 のデータで 4e−4) で止まるところを 0 にします。相関のあるブロックは相関 ±1 に達しえます。1.34.0 の照合 (群間分散が境界にある例) では、rStats.js の最大は分散 0 で coxph の fit の\n  対数尤度 (−15.46991)、R は小さな正の分散で −15.47098 で止まり、予測と尤度比の統計量 (`coxmePredict`・`coxmeAnova`) もその分\n  違います。"
       },
-      "functions": [],
+      "functions": [
+        "coxme",
+        "coxmePredict",
+        "coxmeAnova"
+      ],
       "rFunctions": [],
       "links": {
         "paths": [],
@@ -77,13 +81,19 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/degenerate134b-followups.R",
+        "experiments/degenerate134b-followups.json",
+        "experiments/check134-X3b-log.md",
+        "test/degenerate134b-followups.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: the boundary example of X3b added (coxmePredict, coxmeAnova)"
       },
       "notes": "",
       "tags": [
@@ -91,7 +101,15 @@
         "pkg:base-r",
         "topic:convergence",
         "topic:degenerate"
-      ]
+      ],
+      "tagEdits": {
+        "add": [
+          "area:survival-analysis"
+        ],
+        "remove": [
+          "area:mixed-models"
+        ]
+      }
     },
     {
       "id": "D0866",
