@@ -18,7 +18,7 @@ rStats.js に関心を持っていただきありがとうございます。こ�
 
 ## R との照合の仕組み
 
-すべての関数を R の出力と比べています。関数を 1 つ追加するには、次の 3 つのファイルを追加します。
+すべての関数を R の出力と比べています。関数を 1 つ追加するには、次の 3 つのファイルと台帳の項目を追加します。
 
 1. `oracle/<name>.R`: 入力のグリッド (典型的な値、p = 1e-300 のような裾、境界、NaN/Inf、
    巨大なパラメータ) を作り、R の結果を `test/fixtures/<name>.json` に書き出す。1 ケースにつき
@@ -27,6 +27,13 @@ rStats.js に関心を持っていただきありがとうございます。こ�
    (`src/index.ts` はメインの入口の分野 (distributions・tests・linalg・descriptive・numerics・special) を再 export
    します。mixed・regression・multivariate・timeseries・smoothing・causal・plot・emmeans はサブパスからだけ export します)。
 3. `test/<name>.test.ts`: フィクスチャに対して実装を実行し、相対誤差を確かめる。
+4. R との照合の台帳 `test/comparisons.json` の項目: 関数の名前に、試験ファイルとそれが読むフィクスチャ
+   (`test/fixtures/<name>.json`、`<name>.mpmath.json`、または `test/helpers/experimentFixture.ts` を通して読む
+   `<group>.json#<実験名>`。試験のために関数を呼ぶ補助が test/helpers にあるときは `via` にその名前) を対応させる。
+   R に相当するもののない関数は理由を添えて `exempt` に、照合をまだ書いていない関数は `pending` に置く。
+   `test/comparisons.test.ts` は、項目のない export、export されていない名前の項目、関数を使わない・フィクスチャの名前の
+   出てこない試験ファイルを挙げた項目があると失敗し、`pending` が空でない間も失敗する。描画用のデータや部品の関数は、
+   その関数自身の出力を R の値と比べる試験があるときだけ照合ありとする (照合済みの関数の上に作られているだけでは足りない)。
 
 フィクスチャを生成し直すには、Docker 上の R が必要です。
 

@@ -16,7 +16,7 @@ The test suite needs neither R nor network access: the expected values from R ar
 
 ## How results are checked against R
 
-Every function is compared with R output. Adding a function means adding three files:
+Every function is compared with R output. Adding a function means adding three files and a ledger entry:
 
 1. `oracle/<name>.R` — builds a grid of inputs (typical values, tails such as p = 1e-300,
    boundaries, NaN/Inf, huge parameters) and writes R's results to `test/fixtures/<name>.json`,
@@ -26,6 +26,14 @@ Every function is compared with R output. Adding a function means adding three f
    numerics and special; mixed, regression, multivariate, timeseries, smoothing, causal, plot and emmeans are subpath
    exports only).
 3. `test/<name>.test.ts` — runs the implementation on the fixture and checks the relative error.
+4. An entry in `test/comparisons.json`, the ledger of comparisons with R: the function's name with the test file
+   and the fixture it reads (`test/fixtures/<name>.json`, `<name>.mpmath.json`, or `<group>.json#<experiment>` read
+   through `test/helpers/experimentFixture.ts`; `via` names a test helper that calls the function for the test).
+   A function with no counterpart in R goes under `exempt` with the reason; one whose comparison is still to be
+   written goes under `pending`. `test/comparisons.test.ts` fails when an export has no entry, when an entry names a
+   function that is not exported, when a named test file does not use the function or does not name the fixture,
+   and while `pending` is not empty. A plot-data or helper function counts as compared only when a test compares its
+   own output with R's values (being built on a compared function is not enough).
 
 Regenerating fixtures requires R in Docker:
 
