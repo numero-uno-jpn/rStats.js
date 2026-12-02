@@ -9,11 +9,74 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+The results of a check of the whole repository: every export compared with R or a reference, R's warnings in every
+result, degenerate inputs as R treats them, a demo that runs any code, and GitHub Actions that run less.
+
 ### Added
 
+- **R's warnings in every test, model and fit result** (`warnings`, R's text, each once, in R's order) and passed to the
+  handler once under the called function's name: `lm` from a matrix, the meta package's functions, the time series fits
+  and tests (`arima`, `arima0`, `ar`, `ets`, `stl`, `holtWinters`, the tseries tests, the forecasting methods), the
+  multivariate fits (`cancor`, `princomp`, `sammon`, `isoMDS`, `ca`, `mjca`, `manova`), the summaries of fits
+  (`multinomSummary`, `betaregSummary`, `tobitSummary`, `geeVcov`, ...), the causal functions, emmeans and its
+  summaries, the timeROC family, `glmnet` and `cvGlmnet`, `uniroot`, `mleSummary`, `rqAnova` and others; R's own texts
+  where R warns under the same condition (tseries' "p-value smaller than printed p-value", arima's fixed AR parameters,
+  Match's group sizes, glmnet's small classes, uniroot's non-convergence, ...).
+- camelCase aliases beside R's names: `ranktest`'s `pValue`, `factanal`'s `statistic`, `df` and `pValue`, the `statistic`
+  of `cuminc`'s tests.
 - Types that public signatures already used are now exported (type only): `EtsError`, `EtsTrend`, `EtsSeason` (`/timeseries`),
   `MleParams` (`/regression`, the former internal `Params` of `mle`), `SurvregTable` (`/tests`), `FnValue` (`/numerics`)
   and `SmirnovAlternative` (`/distributions`).
+- **Demo:** a [Run] button on every JavaScript code block opens the code in an editable box, runs it in a worker that can
+  be stopped, and shows the result as R prints it, as tables or as a JSON tree; forms for survival, meta-analysis,
+  multivariate analysis, time series, smoothing, models, causal inference, nls, rlm, clm and forecasting; a smoothing
+  tab; figures for every plot-data function; every export in an example compared with R (459 examples), with the
+  reason for every tolerance looser than 1e-8 shown on its card.
+
+### Changed
+
+- An unknown option is a RangeError also in `geeSummary`, `rlmSummary` and `rlmVcov`, which ignored it (CONTRIBUTING's
+  rule; a fix, released as such).
+- As R's meta package: a study with a standard deviation of 0 in `metacont` (and a standard error of 0 in `metagen`, with
+  meta's warnings) gets no weight and is left out of the pooled estimates and k, instead of a weight from the other
+  group's sd (which underestimated its standard error); `trimfill` throws for fewer than three studies (it returned a
+  meaningless result for two); `metacum` and `metainf` give one row per study (a study without weight repeats the row
+  before it, or the overall fit) and pool fits of the Mantel-Haenszel and Peto methods with their own method instead of
+  inverse variance; `metaSubgroup` keeps a subgroup without weighted studies.
+- `mediate`, `simSlopes`, `johnsonNeyman`, `moderatedMediation`, `sammon`, `isoMDS`, `geeAnova`, `coxmeAnova` and
+  `regtest` include the warnings of the fits and computations they use; `clogit`, `ppr`, `pacf` and `survfit` with a
+  Cox fit pass their warnings under their own name, and the functions that never passed them now do.
+
+### Fixed
+
+- `qmvnorm` and `qmvt` used the correlations of `sigma` and ignored its standard deviations.
+- The intervals of H and I² for two studies (`heterogeneityIntervals`, `metagen` and the functions built on it) were
+  always NaN; they are given when Q > k, as meta.
+- The standard error of a study whose effect is not defined is NaN (R's NA), not a number: `metamean` with an sd of 0 or
+  (MLN) a negative mean, `metacont`'s ROM with a negative ratio; the prediction interval of one weighted study is NaN.
+- `metabin` with Mantel-Haenszel and DerSimonian-Laird gave a NaN random-effects estimate for one weighted study.
+- `qnbinom` near the largest double returned NaN or Infinity where the answer is finite.
+- `shewhartRules` lists the violating runs in qcc's order; `ocsbCritical` follows R beyond its table (it was up to
+  1.2e-3 off); `minRootModulus` is accurate at multiple roots (it lost half the digits).
+
+### Tests
+
+- Every export is compared with R or a high-precision reference, and a ledger (`test/comparisons.json`) with a test
+  keeps it so; new comparisons for the multivariate normal and t, the self-starting models, the helpers that were tested
+  only through others, and the plot data; R's values that lived only in `experiments/` moved to oracles that regenerate
+  them; the generator of four metafor fixtures restored.
+- Timing checks scale with the machine and retry, so a loaded runner does not fail them; a missing fixture fails
+  instead of skipping the comparison; known differences that no longer apply fail; loose tolerances tightened or
+  explained.
+
+### Internal
+
+- GitHub Actions: CI skips changes that no test reads and cancels superseded runs; the release reuses CI's result for
+  the tagged commit; Pages builds only when the site changes, not after a failed release, without the test fixtures.
+- The clean-room check of R experiments has no false positives on a script's own variables, refuses more ways to reach
+  a function's code, and runs in seconds; `r-experiments.yml` checks only the scripts a push changes.
+- `survreg`, `metaAnalysis`, `rmst2`, `sammon`, `ca` and `mjca` formatted like the rest of the code; unused code removed;
+  identical internal helpers shared. No result changes.
 
 ### Documentation
 
