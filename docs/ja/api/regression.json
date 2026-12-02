@@ -745,9 +745,9 @@
     "ja": "リンクです。既定は `\"logit\"` (比例オッズモデル) です。"
   },
   "ClmOptions.maxIter#summary": {
-    "hash": "36dac299eed0",
-    "en": "Maximum Newton iterations. Default 200. A fit stopped by it with max|gradient| above 1e-6 has R's code -1 and\nwarning; R's `clm.control(maxIter = m)` stops where `m + 1` does here (experiments/check134-final-clm.R).",
-    "ja": "Newton 法の反復の最大回数です。既定は 200 です。これで止まり、max|gradient| が 1e-6 を超える当てはめは、R と同じコード -1 と警告を持ちます。R の `clm.control(maxIter = m)` は、ここでの `m + 1` と同じところで止まります (experiments/check134-final-clm.R)。"
+    "hash": "bc6ae36ad46d",
+    "en": "Maximum Newton iterations, counted as R's `clm.control(maxIter)` (experiments/check134-final-clm.R). Default 199\n(the same fit as before 1.34.0); 0 evaluates the model at `start` without a step. A fit stopped by it with\nmax|gradient| above 1e-6 has R's code -1 and warning.",
+    "ja": "Newton 法の最大の反復回数です。R の `clm.control(maxIter)` と同じ数え方です (experiments/check134-final-clm.R)。既定は 199 (1.34.0 より前と同じ当てはめ)。0 にすると反復せずに `start` で評価します。この上限で止まり max|gradient| が 1e-6 を超える当てはめは、R と同じ code -1 と警告になります。"
   },
   "ClmOptions.nominal#summary": {
     "hash": "6d93ca855f94",

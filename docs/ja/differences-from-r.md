@@ -1501,7 +1501,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0912 | 1.31.0 | nlm・nlminb: R の経路ではなく最適点 | R の反復の数と境目の符号 (1・2・3) は再現できません。推定値は R の停止の許容 (nlm で約1e-6、nlminb で 1e-8) まで R と一致し、符号とメッセージは種類で一致します。nlminb は PORT の代わりに境界つきの準ニュートン法(L-BFGS-B、ヘッセ行列があれば射影したニュートンの段) を使います。緩い `steptol` や小さい `ndigit` で nlm が最適点の前に止まるときは、両者は同じ終了コードで違う点に止まります(Rosenbrock 関数を (-1.2, 1) から `steptol` 0.01 で: R は (1.449, 2.100)、rStats.js は (-1.029, 1.068)、コード 2)。 | R: R 本体 |
 | D0916 | 1.31.0 | nlm のヘッセ行列 | R と同じく刻み (10^-ndigit)^(1/3) max(\|x_i\|, typsize_i) の前進の 2 階差分ですが、R が符号つきの x_i をとるところで \|x_i\| をとります (R の刻みは負の座標で typsize になる)。 | R: R 本体 |
 | D0918 | 1.31.0 | polyroot | Jenkins と Traub の方法の代わりにコンパニオン行列の固有値 (変数を 2 の冪で尺度合わせし、ニュートン法で仕上げる):同じ根を絶対値、次に偏角の順に返します (R の順はその方法のもので、おおよそ絶対値の順)。複素数の係数は受け付けません。 | R: R 本体 |
-| D0998 | 1.34.0 | `approx`・`spline`・`splinefun` の `ties: "ordered"` | `approx` は同順位の x とその前後で R と同じ値を返します。`spline` と `splinefun` では同順位の x はエラーです (R はすべての点で NaN か Inf)。R のリストの形 `ties = list("ordered", f)` は提供しません (`ties` は文字列か関数)。 | R: R 本体 |
+| D0998 | 1.34.0 | `approx`・`spline`・`splinefun` の `ties: "ordered"` | `approx` は同順位の x とその前後で R と同じ値を返します。x が並んでいなければエラーです (R は並んでいるとみなし、探索で行き当たった値を返します)。`spline` と `splinefun` では同順位の x はエラーです (R はすべての点で NaN か Inf)。R のリストの形 `ties = list("ordered", f)` は提供しません (`ties` は文字列か関数)。 | R: R 本体 |
 
 <a id="design-choice-formulas"></a>
 

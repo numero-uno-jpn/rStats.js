@@ -28,7 +28,7 @@ against R and are not a priority.
 
 ## Status
 
-1.34.0 (2026-12-02): a check of the whole repository (every function compared with R or a reference, also on degenerate
+1.34.0 (2026-12-03): a check of the whole repository (every function compared with R or a reference, also on degenerate
 inputs; R's warnings in every result; a demo that runs any code). Before it, the ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
 the seven of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0 and 1.24.0, ordinal
 models in 1.25.0, survival continued in 1.26.0, meta-analysis continued in 1.27.0, the rest of the tests in 1.28.0)

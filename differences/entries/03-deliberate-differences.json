@@ -10113,8 +10113,8 @@
       },
       "version": "1.34.0",
       "text": {
-        "en": "- **`ties: \"ordered\"` in `approx`, `spline` and `splinefun`**: `approx` takes R's values at and around tied x; in `spline` and `splinefun` tied x are an error (R gives NaN or Inf everywhere). R's list form `ties = list(\"ordered\", f)` is not provided (`ties` is a string or a function).",
-        "ja": "- **`approx`・`spline`・`splinefun` の `ties: \"ordered\"`**: `approx` は同順位の x とその前後で R と同じ値を返します。`spline` と `splinefun` では同順位の x はエラーです (R はすべての点で NaN か Inf)。R のリストの形 `ties = list(\"ordered\", f)` は提供しません (`ties` は文字列か関数)。"
+        "en": "- **`ties: \"ordered\"` in `approx`, `spline` and `splinefun`**: `approx` takes R's values at and around tied x; x out of order is an error (R assumes the order and returns what its search finds); in `spline` and `splinefun` tied x are an error (R gives NaN or Inf everywhere). R's list form `ties = list(\"ordered\", f)` is not provided (`ties` is a string or a function).",
+        "ja": "- **`approx`・`spline`・`splinefun` の `ties: \"ordered\"`**: `approx` は同順位の x とその前後で R と同じ値を返します。x が並んでいなければエラーです (R は並んでいるとみなし、探索で行き当たった値を返します)。`spline` と `splinefun` では同順位の x はエラーです (R はすべての点で NaN か Inf)。R のリストの形 `ties = list(\"ordered\", f)` は提供しません (`ties` は文字列か関数)。"
       },
       "functions": [
         "approx",
@@ -10148,7 +10148,7 @@
         "status": "reviewed",
         "by": "claude",
         "date": "2026-12-02",
-        "note": "from the 1.34.0 check"
+        "note": "from the 1.34.0 check; x out of order kept an error (owner decision 2026-12-03)"
       },
       "notes": "",
       "tags": [

@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.34.0 - 2026-12-03
 
 The results of a check of the whole repository: every export compared with R or a reference, R's warnings in every
 result, degenerate inputs as R treats them, a demo that runs any code, and GitHub Actions that run less.
@@ -55,6 +55,8 @@ result, degenerate inputs as R treats them, a demo that runs any code, and GitHu
   the pwr functions solved at power = significance level, `ma`, `fourier` and `naInterp` where R refuses them, and an
   unknown `ties` in `approx`, `spline` and `splinefun` (it was taken as "mean").
 - `glmnet` fits a constant column with a coefficient of 0, as R (it threw).
+- `clm`'s `maxIter` counts as R's `clm.control(maxIter)` (one step fewer than before for a given number); the default
+  fit is unchanged, and `maxIter: 0` still evaluates the model at `start`.
 - `balTab` treats every two-valued covariate as binary, as cobalt; `match` with `M` above the size of the other group
   uses that size, as Matching.
 

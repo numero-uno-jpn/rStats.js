@@ -1,6 +1,6 @@
 // clm stopped by its iteration limit, against R (1.34.0, final; experiments/check134-final-clm.R,
 // experiments/check134-final-log.md): R's code -1, its message with max|grad| and its warning; R's
-// clm.control(maxIter = m) stops where maxIter m + 1 does here.
+// clm.control(maxIter = m) and clm's maxIter m stop at the same place (counted as R's since 1.34.0).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { clm } from "../src/entries/regression.js";
@@ -13,7 +13,7 @@ describe("clm at the iteration limit", () => {
   for (const m of [1, 2, 3]) {
     it(`R's maxIter ${m}`, () => {
       const r = R[`maxIter${m}`];
-      const f = clm("y ~ x", D, { maxIter: m + 1 });
+      const f = clm("y ~ x", D, { maxIter: m });
       expect(f.convergence.code).toBe(-1);
       expect(f.convergence.message).toBe(r.value.messages);
       expect(f.warnings).toEqual(r.warnings);

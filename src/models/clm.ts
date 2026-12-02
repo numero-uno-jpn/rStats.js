@@ -61,8 +61,9 @@ export interface ClmOptions {
   /** Explicit level orders (the response's too: the order of its categories). */
   levels?: Record<string, readonly string[]>;
   /**
-   * Maximum Newton iterations. Default 200. A fit stopped by it with max|gradient| above 1e-6 has R's code -1 and
-   * warning; R's `clm.control(maxIter = m)` stops where `m + 1` does here (experiments/check134-final-clm.R).
+   * Maximum Newton iterations, counted as R's `clm.control(maxIter)` (experiments/check134-final-clm.R). Default 199
+   * (the same fit as before 1.34.0); 0 evaluates the model at `start` without a step. A fit stopped by it with
+   * max|gradient| above 1e-6 has R's code -1 and warning.
    */
   maxIter?: number;
 }
@@ -333,6 +334,11 @@ function startAlpha(y: readonly number[], w: readonly number[], J: number, tJac:
 
 const levelLabel = (v: unknown): string => (typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v));
 
+/** The Newton steps for a `maxIter` counted as R's clm.control does: R's `maxIter = m` stops where m + 1 steps of
+ * newtonFit do (experiments/check134-final-clm.R); 0 still evaluates at the start without a step, and the default keeps
+ * the 200 steps of the versions before 1.34.0 */
+const newtonSteps = (maxIter: number | undefined): number => (maxIter === undefined ? 200 : maxIter === 0 ? 0 : maxIter + 1);
+
 /**
  * Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,
  * loglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.
@@ -504,10 +510,10 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   if (options.start === undefined && (sizes.pS > 0 || link === "cauchit")) {
     // as R: start from the fit without the scale part (and with the probit link for cauchit)
     const pre: ClmProblem = { ...problem, link: link === "cauchit" ? "probit" : link, S: S.map(() => []), scaleOffset };
-    const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: options.maxIter ?? 200 });
+    const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: newtonSteps(options.maxIter) });
     start = [...pr.psi, ...new Array<number>(sizes.pS).fill(0)];
   }
-  const fit = newtonFit(evaluate, start, { maxIter: options.maxIter ?? 200 });
+  const fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter) });
   if (!Number.isFinite(fit.evaluation.value)) throw new Error("the fit failed: a fitted probability is 0");
 
   const est = toR(fit.psi);
