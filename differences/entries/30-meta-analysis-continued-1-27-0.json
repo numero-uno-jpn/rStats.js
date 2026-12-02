@@ -267,6 +267,66 @@
       ]
     },
     {
+      "id": "D0965",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **As R: `rmaGlmm` does not return the warnings of its inner glm fits** (the equal-effects and saturated models), as metafor's rma.glmm gives none (46 combinations of data, models and methods checked). The inner glm would warn (\"fitted probabilities numerically 0 or 1 occurred\", and rStats.js's own warning on separated data) because of the tighter convergence settings used for precise values, which make R's glm give the first too; with its default settings R's glm gives none. The warnings of the glmer fits and of escalc are returned.",
+        "ja": "- **R と同じく、`rmaGlmm` は内部の glm の当てはめ (等効果・飽和モデル) の警告を返しません**。metafor の rma.glmm も出しません (データ・モデル・方法の 46 通りで確認)。内部の glm は、精度のための厳しい収束の設定のために警告しうる (\"fitted probabilities numerically 0 or 1 occurred\" と、分離したデータへの rStats.js 独自の警告) もので、同じ設定なら R の glm も前者を出しますが、既定の設定の R の glm は出しません。glmer の当てはめと escalc の警告は返します。"
+      },
+      "functions": [
+        "rmaGlmm"
+      ],
+      "rFunctions": [
+        "metafor::rma.glmm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check134-meta2-b.R",
+        "experiments/check134-meta2-c.R",
+        "experiments/check134-meta2-d.R",
+        "experiments/check134-meta2-log.md",
+        "test/resultWarnings134c.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:convergence",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:validation"
+        ]
+      }
+    },
+    {
       "id": "D0880",
       "kind": "item",
       "section": {
@@ -482,6 +542,63 @@
       "tags": [
         "area:meta-analysis"
       ]
+    },
+    {
+      "id": "D0971",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- Not offered: `regtest`'s `retFit` with `model: \"lm\"` (R returns the lm fit); with `model: \"rma\"` it returns the rma fit, as R.",
+        "ja": "- 提供しないもの: `model: \"lm\"` での `regtest` の `retFit` (R は lm の当てはめを返します)。`model: \"rma\"` では R と同じく rma の当てはめを返します。"
+      },
+      "functions": [
+        "regtest"
+      ],
+      "rFunctions": [
+        "metafor::regtest"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/options134.R",
+        "test/options134.test.ts",
+        "experiments/check134-X2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:interface"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface"
+        ]
+      }
     }
   ]
 }

@@ -567,8 +567,8 @@
       },
       "version": "1.21.0",
       "text": {
-        "en": "- In meta and netmeta, `level` sets only the study intervals; the pooled intervals use `level.ma` and the prediction\n  interval `level.predict`, both 0.95 by default whatever `level` is. 1.20.0's `metagen` (and the functions built on\n  it), the Mantel-Haenszel and Peto estimates of `metabin` and `metainc`, `metapropGlmm` and `netmeta` took `level`\n  as their default; from 1.21.0 they default to 0.95 as R (`netmeta` gains `levelMa`). The heterogeneity intervals\n  (I², H) still use `level` (not checked against R).",
-        "ja": "- meta と netmeta では、`level` は研究ごとの区間だけを設定します。統合区間には `level.ma`、予測区間には `level.predict` を使い、どちらも `level` の値にかかわらず既定は 0.95 です。1.20.0 では、`metagen` (およびそれを基にする関数)、`metabin` と `metainc` の Mantel-Haenszel 推定値と Peto 推定値、`metapropGlmm`、`netmeta` が `level` を既定値としていました。1.21.0 からは R と同じく 0.95 を既定値とします (`netmeta` には `levelMa` を追加しました)。異質性区間 (I²、H) は引き続き `level` を使います (R との照合はしていません)。"
+        "en": "- In meta and netmeta, `level` sets only the study intervals; the pooled intervals use `level.ma` and the prediction\n  interval `level.predict`, both 0.95 by default whatever `level` is. 1.20.0's `metagen` (and the functions built on\n  it), the Mantel-Haenszel and Peto estimates of `metabin` and `metainc`, `metapropGlmm` and `netmeta` took `level`\n  as their default; from 1.21.0 they default to 0.95 as R (`netmeta` gains `levelMa`). The heterogeneity intervals\n  (I², H) use `levelHetstat` from 1.27.0 (D0882).",
+        "ja": "- meta と netmeta では、`level` は研究ごとの区間だけを設定します。統合区間には `level.ma`、予測区間には `level.predict` を使い、どちらも `level` の値にかかわらず既定は 0.95 です。1.20.0 では、`metagen` (およびそれを基にする関数)、`metabin` と `metainc` の Mantel-Haenszel 推定値と Peto 推定値、`metapropGlmm`、`netmeta` が `level` を既定値としていました。1.21.0 からは R と同じく 0.95 を既定値とします (`netmeta` には `levelMa` を追加しました)。異質性区間 (I²、H) は 1.27.0 から `levelHetstat` を使います (D0882)。"
       },
       "functions": [
         "metabin",
@@ -594,16 +594,16 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: the outdated sentence on the heterogeneity intervals replaced (they are compared with R in test/helpers134.test.ts)"
       },
       "notes": "",
       "tags": [
         "area:meta-analysis",
         "pkg:meta",
         "pkg:netmeta",
-        "topic:intervals",
-        "topic:validation"
+        "topic:intervals"
       ]
     },
     {

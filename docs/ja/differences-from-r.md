@@ -20,12 +20,12 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (55)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (255)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (136)
-- [意図的な違い](#design-choice) (430)
-- [R に合わせた挙動](#matched) (44)
-- [対応していないもの](#unsupported) (24)
+- [R の誤り](#r-bug) (58)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (258)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (141)
+- [意図的な違い](#design-choice) (442)
+- [R に合わせた挙動](#matched) (45)
+- [対応していないもの](#unsupported) (25)
 - [補足](#note) (4)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -113,6 +113,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0101 |  | 重み 0 の行がある gaussian `glm` の `AIC` | **R:** Inf。family の `aic` がその行の重みの log(0) を取り、n にも数える<br>**rStats.js:** その行は尤度に入れない (すべての family)。その行を除いた当てはめの AIC と同じ (重み 1, 1, 1, 0 で 5.84) | R の誤り: 確定; 報告: R022 |
 | D0102 |  | 残差自由度のない `residuals(glm, "deviance")` | **R:** すべての行で 0。収束していない当てはめでも 0 (deviance 0.34 で残差 0)<br>**rStats.js:** 各行の寄与から計算する。二乗和が deviance になる (収束した飽和モデルでは丸めの残り) | R: R 本体; R の誤り: 確定; 報告: R023 |
 
+<a id="r-bug-regression"></a>
+
+### 回帰
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0968 | 1.34.0 | stats4 の `profile(fit, which = "名前")` | は "subscript out of bounds" で失敗します (番号だけが通ります)。`mleProfile` は番号のほか名前も受け付けます。 | R: stats4; R の誤り: 疑い |
+
 <a id="r-bug-survival-analysis"></a>
 
 ### 生存時間解析
@@ -121,6 +129,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 |---|---|---|---|---|
 | D0631 |  | `id` のある区切りの時刻と survival 3.8-12 より前の版 | 計数過程データで `id` を指定したとき、同じ被験者の次の行が始まる時刻で終わる行は、打ち切りでも曲線の時刻でもありません。survival 3.8-12 (R 4.6.2) と同じです。それより前の版は、その時刻をイベントも打ち切りもない行として残すことがありました (R 4.5.2 の survival 3.8.3 では各層の最初の区切りの時刻)。survival の NEWS は、曲線は変わらない小さな誤りとしています。 | R: survival; R の誤り: 確定 |
 | D0866 | 1.26.0 | coxme の疎な近似は既定で R と同じです | (`sparse: [50, 0.02]`)。50 水準以上の最初のランダム項で、行の 2 % 以下の水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は R の近似の値になります (rats の 100 腹: 分散1.3174、厳密には 1.3530)。`sparse: false` で厳密な Laplace 近似です。1 つだけ違いが残ります: 疎な水準を持つ相関のある最初の項 (切片と傾き) の罰則付き df (R 60.0852、rStats.js 60.2998)。R の分散行列と罰則から R の中で同じトレースを計算すると 60.2998 で全桁一致するので、この場合の R の df は R 自身の分散行列から出ていません (密な当てはめと疎な切片では一致)。coxme のソースを外部で調べた結果も、疎な表現でのトレースの計算のバグと判断しています。rStats.js はトレースの値のままです (それに伴い R の罰則付きの p 値・AIC・BIC も違います)。IPL・vcov・係数は一致します。 | R: coxme; R の誤り: 確定; 報告: R004 |
+
+<a id="r-bug-meta-analysis"></a>
+
+### メタ分析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0962 | 1.34.0 | 平均 0 の研究がある `sm: "ROM"` の `metacont` と `sm: "MLN"` の `metamean` | meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と tau2 はその研究を除くのに、予測区間の自由度 (k - 1)、Hartung-Knapp の自由度と尺度 (k - 1 で割る)、部分群の df.Q.w は数え、trimfill は止まります ("NA/NaN/Inf in foreign function call")。rStats.js はその研究を k に数えない (k が 1 少ない) ので、予測区間と Hartung-Knapp の区間はその研究を除いたメタ分析のものになります (Q・tau2・併合値は R と同じ)。 | R: meta; R の誤り: 疑い |
 
 <a id="r-bug-estimated-marginal-means"></a>
 
@@ -140,14 +156,15 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0800 | 1.20.0 | `stl` | `stl` の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 | R の誤り: 確定; 報告: R002 |
 | D0801 | 1.20.0 | `forecastEts` | `forecastEts`: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。`ets` の減衰傾向の amse も同じです。 | R の誤り: 確定; 報告: R008, R044 |
 | D0803 | 1.20.0 | `autoArima` | `autoArima` の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの近傍を飛ばします)。 | R の誤り: 確定; 報告: R013 |
-| D0804 | 1.20.0 | `ocsbTest` | `ndiffs(test = "pp")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。ラグの選び方を指定した `ocsbTest` は 0..maxlag を比べ、選んだラグを使います (forecast は 1 つ少ないラグを報告し使います)。 | R: forecast; R の誤り: 確定; 報告: R006, R007 |
-| D0805 | 1.20.0 | `croston` | `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。`hw(initial = "simple")` の区間は模型の beta を使います。季節調整のある `thetaf` は区間の端を季節に戻し、残差はy − 当てはめ値です。 | R の誤り: 確定; 報告: R009, R040, R041, R042 |
+| D0804 | 1.20.0 | `ocsbTest` | `ndiffs(test = "pp")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。ラグの選び方を指定した `ocsbTest` は 0..maxlag を比べ、選んだラグを使います (forecast は 1 つ少ないラグを報告し使います)。そのため`nsdiffs(test = "ocsb", maxD = 2)` は R より 1 回多く差分を取ることがあります (1.34.0 の点検の例で 2 対 1。rStats.js はラグ 3、R はラグ 2)。 | R: forecast; R の誤り: 確定; 報告: R006, R007 |
+| D0805 | 1.20.0 | `croston` | `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。`holt(initial = "simple")` と `hw(initial = "simple")` の区間は模型の beta を使います (R は Holt-Winters の beta* を ets の分散に入れます)。季節調整のある `thetaf` は区間の端を季節に戻し、残差はy − 当てはめ値です。 | R の誤り: 確定; 報告: R009, R040, R041, R042 |
 | D0807 | 1.20.0 | `meanf` | 欠損のある `meanf`: 区間に観測値の数を使います (R は長さを使います)。 | R: R 本体; R の誤り: 確定; 報告: R014 |
 | D0923 | 1.32.0 | nextn | R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を返します (nextn(91, c(2, 6)) は 128。96 = 6 x 2^4 のほうが小さい)。rStats.js は負や整数でない n と 2 未満の因数を誤りにし、最小の積を返します。 | R の誤り: 疑い; 報告: R053 |
 | D0924 | 1.32.0 | convolve の "filter" | R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 とy が x より長いときに空のベクトルを返します。rStats.js は m <= n なら常に中央の n - m + 1 個を返し、m > n は誤りです。和は直接計算します (正確な 0 は 0 のまま。R の値は fft を通るので約 1e-15 の誤差)。複素数の入力は含めません。 | R: R 本体; R の誤り: 疑い; 報告: R054 |
 | D0929 | 1.32.0 | 欠測のある structTS | R の `loglik` は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます(欠測 3 個の Nile: -642.118、ガウスの値は -625.528)。rStats.js はガウスの対数尤度を返します (当てはめた分散は同じ: 目的関数は R のもの)。欠測がなければ両者は等しくなります。 | R: R 本体; R の誤り: 疑い; 報告: R055 |
 | D0931 | 1.32.0 | Kalman の関数と makeArima | R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMAは非定常な AR 部分に負や無限の Pn を与え、知らない SSinit を無視する)。rStats.js: nit は -1 か 0、T・Z・V・a・P・Pn の形を確かめ、makeArima は非定常な AR 部分と知らない ssInit を誤りにします (2 つの SSinit はここでは同じ Pn)。 | R の誤り: 疑い; 報告: R056 |
 | D0933 | 1.32.0 | armaAcf と acf2Ar | R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUEで lag.max = 0 だと R が異常終了します。acf2AR は正定値でない列も受け付けます (意味のない係数)。rStats.js: 非定常な AR 部分は誤り、lagMax 0 で [1] と空の pacf、偏自己相関の絶対値が 1 に達したら誤り。armaToMa は R と同じく確かめません。 | R の誤り: 疑い; 報告: R057, R058 |
+| D0972 | 1.34.0 | 隣り合う外れ値のある季節系列での `tsoutliers` と `tsclean` | forecast の 1 回目は文書の規則どおりではありません。USAccDeaths の 10・40・41 月を 1.6・0.5・0.55 倍すると `iterate = 1` で 10・40 だけを返します (41 の残差は R 自身の robust な mstl と supsmu で -3950 で、柵 -1223 をはるかに越えます)。3 つ並ぶと何も返しません。rStats.js は規則どおりです (`iterate: 1` で 10・40・41。2・3 では両者とも 10・40・41)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) の 3e-3 の差も同じ原因と思われます。 | R: forecast; R の誤り: 調査中 |
 
 <a id="r-bug-smoothing"></a>
 
@@ -249,6 +266,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0372 |  | `qcauchy(p, 3, Inf)` | **R:** すべての p で NaN。ただし `dcauchy`・`pcauchy` は極限の値 0 と 0.5 を返す<br>**rStats.js:** 中央値より下・中央値・上で -Inf、3、Inf。`qnorm`・`qlogis` と同じ |  |
 | D0382 |  | `survdiff(Surv(c(1, 1), c(1, 1)) ~ c("A", "B"))` など、分散行列が特異になるデータ | **R:** "system is exactly singular"<br>**rStats.js:** 一般化逆行列を使い、自由度は rank(V) (結果の `df`)。群について情報がない (rank 0) ときは chisq 0、df 0、p NaN | 生存時間解析 |
 | D0388 |  | `poisson.test(c(1, MAX), T = c(1e-12, MAX))` (MAX は最大の double。T2 / T1 が溢れ、二項の限界が非正規化数の場合の区間) | **R:** [0, 5.571643e12] (R の `qbeta(0.025, 1, MAX)` が 0)<br>**rStats.js:** [2.5317807984e10, 5.571643390939e12]。T2 / T1 が溢れるときは (p / (1 - p)) (T2 / T1) をオッズ、T1、T2 の仮数で計算する (Issue #482)。下側の二項の限界が非正規化数なので、下端は厳密な 2.53178079842899e10 と相対 1.5e-14 ほど違う | 検定; R: R 本体 |
+| D0949 | 1.34.0 | 整数でない df の `pmvt` と `qmvt` | mvtnorm の `pmvt`・`qmvt` は整数の `df` しか受け付けません ("'df' is not an integer")。rStats.js は任意の df > 0 で χ 分布について積分します (df 5.5・7.3 で、R の `integrate()` で計算した積分と 3.2e-7 以内)。 | R: mvtnorm |
+| D0961 | 1.34.0 | `qnbinom(0.5, 7.3e306, prob = 0.04)`、`qnbinom(0.5, 5e306, prob = 0.04)`、`qnbinom(0.5, 1e308, mu = 1e308)` (分位点が最大の double の近く。R では size + 分位点 がそれより小さい場合も) | **R:** NaN<br>**rStats.js:** 1.7520000000000002e308、1.2000000000000001e308、1e308。平均以上で最小の double (標準偏差は平均の 2^-479 未満)。size + 分位点 が溢れるところでは pnbinom が NaN なので、size / 4 の分位点の 4 倍を使う (\|log p\| が 1e100 を超えるところでは log p / 4)。Infinity になるのは、平均が double を超える場合だけ | R: R 本体 |
 
 <a id="r-fails-random-numbers"></a>
 
@@ -452,6 +471,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0767 | 1.17.0 |  | 当てはめでは列を中心化して 2 の冪で割り、係数・共分散・バイアスを厳密に戻します。共変量を 1e±150 や 1e±300 倍しても、1e8 の共通の値を足しても、尺度をそろえた当てはめと同じになります (R は "missing value where TRUE/FALSE needed" や "non-finite value supplied by optim" で止まります)。R の精度の初期値が正にならないとき (重みの和が係数の数より小さい、応答が 0 や 1 に近い) は、応答のモーメントから始めて R と同じ当てはめに達します。観測数が係数の数より少ないとエラーです (R は "missing value where TRUE/FALSE needed")。 | R: R 本体 |
 | D0763 | 1.18.0 |  | `tobit` と `survreg` は、共通の大きな値を持つ共変量 (x + 1e8) も R と同じく当てはめます (Cholesky の許容誤差で切片と共線と判定されたときは、共変量を中心化して当てはめ直します。以前は NaN でした)。共変量が 1e±300 程度でも標準誤差と`tobitSummary` の Wald 検定は正確です (R は係数が別名になる、または反復が収束しないと報告します)。 |  |
 | D0770 | 1.18.0 |  | `betaregSummary`・`betaregConfint` の標準誤差は尺度を合わせた共分散から求めるので、共変量が 1e±300 程度でも正確です(R は "missing value where TRUE/FALSE needed" で止まります)。応答が 1e-300 ならエラーです (R は "NaNs produced" で NaN)。 | R: R 本体 |
+| D0953 | 1.34.0 | 入力 0 での `SSweibull` の勾配 | `pwr` についての微分は極限の 0 です。R は NaN (0 · log 0) を返します。 | R: R 本体 |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -666,6 +686,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0155 |  | `pgeom(2^54, 1e-14, lower.tail = FALSE)` (2^53 を超え、x + 1 が丸めでずれる) | **R:** 0x1.13bd80f2f26d7p-260 (丸めた x + 1 を指数にした q^(x + 1))<br>**rStats.js:** 0x1.13bd80f2f26d2p-260 (q^x q。正しく丸めた値は ...d1p-260。Issue #327) |  |
 | D0199 |  | `pf(5.43e-319, 1.04, 206159)` (非正規化数の x) | **R:** 1.0014e-166<br>**rStats.js:** 7.3742e-167 |  |
 | D0205 |  | `qcauchy(1e-320, 0, 1e-300)` | **R:** 不正確 (πp が非正規化数)<br>**rStats.js:** scale/p/π として計算した正しい値 |  |
+| D0973 |  | p が 1 に極めて近い離散分布の分位点 | `qpois(0.999999999999999, 1e5)` のように 1 − p が 1e-12 より小さい呼び出しでは、R は 1 に近い分布関数の値どうしを比べるため、1 − (小さい値) の丸めによって答えが数単位ずれます。rStats.js は反対側の裾の小さな確率どうしを比べるので、この影響を受けません (`qbinom`、`qpois`、`qnbinom`、`qsignrank`、`qwilcox`)。 | R: R 本体 |
+| D0950 | 1.34.0 | 高精度の参照値と比べた `pmvnorm`・`pmvt`・`qmvnorm`・`qmvt` | (mvtnorm 自身の 2 次元の正確な値、TVPACK、Miwa、等相関の行列の積分、特異な行列の閉じた式。`oracle/mvt.R`): rStats.js の決定的な格子法 (D0837。既定の `abseps` は 1e-6、分位点は 1e-5) は確率で 3.1e-6 以内、分位点で相対 4.4e-5 以内です。mvtnorm の乱数による積分 (abseps 1e-3、分位点は ptol 1e-3 で解く) は最大 3.3e-4 と 2.7e-3 ずれます。どのケースでも rStats.js の方が参照値に近いです。 | R: mvtnorm |
 
 <a id="r-inaccurate-special-functions"></a>
 
@@ -720,7 +742,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0110 |  | rho ≈ ±1 での Spearman の t 近似 | **R:** n = 10 の完全相関で p = 1e-62 (0 であるべき)<br>**rStats.js:** 0 |  |
 | D0111 |  | r × c 表の Fisher の正確検定 | **R:** FEXACT の丸め誤差が相対で 1e-11 程度 (`workspace` を変えると値が 2e-13 変わる)<br>**rStats.js:** 厳密な全列挙と一致 |  |
 | D0112 |  | `var.test`・`ansari.test`・`mood.test`・lawstat の `brunner.munzel.test` の上側の裾 | **R:** 1 − P の形で求めるので、小さな p 値は相対精度を失う (`var.test` は p = 4e-58 で 0 を返す)<br>**rStats.js:** 裾を直接計算 | R: lawstat |
-| D0113 |  | `ansari.test` の正確な p 値 | **R:** 確率の和に丸め誤差が残り、小さな p 値で相対 1e-8 程度までずれる (m = 60、n = 70 で 8.8e-9)<br>**rStats.js:** 部分集合の厳密な数え上げと一致 | R: Exact |
+| D0113 |  | `ansari.test` の正確な p 値 | **R:** 確率の和に丸め誤差が残り、小さな p 値で相対 1e-8 程度までずれる (m = 60、n = 70 で 8.8e-9)<br>**rStats.js:** 部分集合の厳密な数え上げと一致 | R: R 本体 |
 | D0114 |  | `ks.test` の漸近的な両側 p 値 | **R:** Kolmogorov の極限分布の級数を許容値 1e-6 で打ち切る (最大 1e-5 ずれる)<br>**rStats.js:** `scipy.special.kolmogorov` と一致 |  |
 | D0116 |  | 2 標本の `ks.test` で 0 になる統計量 | **R:** 1/m と −1/n の累積和の丸めの残り (±1e-16、負のこともある)<br>**rStats.js:** 0 |  |
 | D0117 |  | `fligner.test`・`prop.test` で 0 になる統計量 | **R:** 丸めの残り (1e-31)<br>**rStats.js:** 0 |  |
@@ -801,6 +823,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0786 | 1.18.0 | `qvcalc` | `qvcalc` は分散の対数の最小二乗を収束まで解きます。R の最適化は 1e-8 ほど手前で止まります。 | R: qvcalc |
+| D0954 | 1.34.0 | 下の裾の奥での `SSlogis` の勾配 | `xmid`・`scal` についての微分は真の小さな値です (試験のケースで入力 -1000 のとき -2.7e-290)。R は 0 を返します ((1 + exp(t))² が t > 354 で溢れるため)。 | R: R 本体 |
 
 <a id="r-inaccurate-survival-analysis"></a>
 
@@ -829,6 +852,15 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0802 | 1.20.0 | `ets` | `hw(seasonal = "multiplicative")` と `ets` は最適点まで最適化します (R の最適化はより悪い点で止まることがあり、そのとき rStats.js の対数尤度の方が高く、短い系列では予測が数 % 違うことがあります)。 | R: R 本体 |
+| D0955 | 1.34.0 | 他の根の隣に二重根がある `minRootModulus` | R の `polyroot` はそのような二重根を共役でない 2 根として 3e-8〜4e-8 ずらして返します (二重根 2 に対し `min(Mod(polyroot(c(1, -0.7, -0.05, 0.075))))` は 1.99999991)。rStats.js は重根の中心の絶対値を返します。1e-6 離れた 2 実根では、R は厳密な根から 2.5e-9、rStats.js は 7e-11 です。ほかの根が近くにない二重根は R と一致します (どちらも中心を返します)。 | 数値計算; R: R 本体 |
+
+<a id="r-inaccurate-numerical-methods"></a>
+
+### 数値計算
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0956 | 1.34.0 | 重根での `polyroot` | R の `polyroot` は複素の 2 重・3 重根を 7e-9〜3e-8 割り (`polyroot(c(4, -8, 8, -4, 1))` は 1 + i の二重根に 0.99999998 + 1.00000004i と 1.00000002 + 0.99999996i)、他の根の隣の重根を共役でない 2 根として 1e-8〜1e-7 ずらして返し、根 1 と 1.000001 を持つ 3 次式では虚部を持って 5.6e-8 ずれます。rStats.js は (係数の丸めの範囲で) 重根を同じ値の組で返し、作りの根から 2e-15 以内です。実の重根は R の中心と一致し (2e-10)、他の根に近くない根は D0918 の方法のビットのままです。 | R: R 本体 |
 
 <a id="design-choice"></a>
 
@@ -875,6 +907,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0479 |  | `dwilcox`・`pwilcox`・`qwilcox` | は、mn が 2^53 を超えると NaN です。統計量は 0..mn の整数をとり、そこでは整数がすべてはdouble で表せません (上の `phyper` と同じ)。表は、項が 1 つでも min(m, n) 回の段で作るので、`dwilcox(0, 1e12, 1e12)` は50 分ほどかかるところでした。判定は厳密な積で行います。m = 3、n = 3002399751580331 (mn = 2^53 + 1 で、double では 2^53 に丸まる) も NaN です。同じく **`dsignrank`・`psignrank`・`qsignrank`** は、n(n + 1)/2 が 2^53 を超える n ≥ 2^27 で NaN です (R の `psignrank(5, 134217733)` は 2 分で終わらなかった)。 |  |
 | D0897 | 1.29.0 | qsmirnov の p = 0 と p = 1 | は台の最小値と最大値 (0 と 1) を返します。R は片側の統計量の 0 で -1、1 で警告つきの Inf を返します。 | R: R 本体 |
 | D0900 | 1.29.0 | pbirthday と qbirthday | は、3 人以上の一致では既定で R の近似 (ヘルプにない式を R の出力から特定: 1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1)))))) を、`exact: true` で正確な確率を返します (ヘルプにある 4 人と10 人の正確な値 187 と 1181)。 | R: R 本体 |
+| D0951 | 1.34.0 | `qmvnorm` と `qmvt` の `tail` の既定 | は "both.tails" です。mvtnorm の既定は "lower.tail" です。互換性のために残しています (変えると既存の呼び出しの結果が変わります)。R の既定にするには `tail: "lower.tail"` を渡します。 | R: mvtnorm |
+| D0952 | 1.34.0 | `pmvnorm`・`pmvt`・`qmvnorm`・`qmvt` の `maxpts` | はランダムシフト 1 つあたりの最大点数です (12 シフト。既定は約 83,000 で総数 1e6)。mvtnorm の `maxpts` は関数値の総数の上限です (既定 25,000)。同じ数なら rStats.js の予算は 12 倍です。 | R: mvtnorm |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -987,6 +1021,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0941 | 1.33.0 | free1way | 係数・対数尤度・共分散と Permutation・Wald・LRT・Rao の統計量は R と一致します (経験尤度へのニュートン法。事象と同時刻の打ち切りは事象の前: R の出力のとおり)。小数の重みも動きます (R は "NA/NaN gradient evaluation" で失敗)。分離は警告で知らせます (R は巨大な有限の推定値)。無限大の応答は明確な誤りです (R: "'breaks' are not unique")。モンテカルロの p 値 (B > 0) はrStats.js の乱数を独自の方法で使います: 同じ種でも R の値とは違います。 | R: R 本体 |
 | D0942 | 1.33.0 | mu が 0 でない free1way | 並べ替えの統計量はオフセット mu つきの帰無モデルの残差のものです。R のものは違います (規則は R の出力から見つからなかった: 候補 6 つ)。free1wayConfint の並べ替えの区間も同様に違います。mu = 0 (既定) の並べ替え検定は R と一致します(logit リンクで Wilcoxon・Kruskal-Wallis・Friedman・McNemar・Mantel-Haenszel の検定)。 | R: R 本体 |
 | D0948 | 1.33.0 | free1way の MPL_Jeffreys | は、すべての母数について l + 0.5 c log det I を最大化します (R の出力から特定。vcov も R と同じく罰則つきの推定値で)。度数の少ない区分があると、2 つの段が重なる方向で罰則つきの尤度が平ら (c = 1) か上に有界でなく (c > 1)なり、R の推定値は最適化が止まった所です。そこでは rStats.js の値は違います (警告を出すか、有界でなければ失敗する)。よく定まる場合 (c < 1、または UCBAdmissions のように度数の大きい表) は一致し、rStats.js の罰則つきの logLik の方が R よりわずかに高くなります。 | R: R 本体 |
+| D0966 | 1.34.0 | 自由度が残らない `pearsonTest` | (`nClasses: 3` と `adjust`) はエラーにします (自由度のない検定は定義されません)。nortest の pearson.test は自由度 0 のカイ二乗から p = 0 を返します (試験のケースで統計量 0.4)。 | R: nortest |
 
 <a id="design-choice-multiple-comparisons"></a>
 
@@ -1134,6 +1169,10 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0863 | 1.25.0 | emmeans | latent・linear.predictor・cum.prob・exc.prob・prob・mean.class・scale の各モードは、clm で R と 1e−11 で一致します (尺度モデル、clmm、polr では R の当てはめの精度まで)。名義効果があるとき、latent の平均は名義の計画行列のグリッド平均を使います (wine のデータでの R の値。R は規則を文書にしていません)。 | R: emmeans |
 | D0919 | 1.31.0 | getInitial | は自己開始モデルの最小二乗の当てはめを返します (R の初期値はそれと約 1e-7 で一致し、SSfol のものは収束していない始点)。R の初期値の手順が失敗するノイズのないデータも当てはめます。 | R: R 本体 |
 | D0920 | 1.31.0 | mle の confint | 既定ではプロファイル尤度の正確な根です。R はプロファイルの格子を補間します (z のスプラインを線形に逆に引く):滑らかな尤度で根から相対 1e-4、境界に近い二項の限界で 87% ずれます。`method: "spline"` で R の補間。プロファイルが届かない側だけ NaN (R は両側で NA)。 | R: stats4 |
+| D0958 | 1.34.0 | `typeMeasure: "auc"` の `cvGlmnet` | は、fold の平均が 10 以上でも 10 未満の fold や 1 類だけの fold があると deviance に替えます。R の cv.glmnet はそのとき AUC のままです (替えるのは平均が 10 未満のときだけで、警告を出します。1.34.0 からは rStats.js も同じ)。そのような fold での R の AUC (重み付きの集計) は再現できず、経路の長さも違った (R は 45・52 本、rStats.js は 58・61 本) ので、deviance に替える扱いを残しています。どの尺度を使ったかは結果の `name` で分かります。 | R: glmnet |
+| D0959 | 1.34.0 | `maxit` 以内に収束しない lambda での `glmnet` | は経路を最後まで計算し、各 lambda の収束を `converged` に記録します。R の glmnet はその lambda で経路を打ち切って警告します ("Convergence for kth lambda value not reached after maxit=... iterations; solutions for larger lambdas returned")。条件が起きないので、この警告は出しません。 | R: glmnet |
+| D0960 | 1.34.0 | 分散が負のときの `mleConfint` | (共分散の対角が負) は R の警告 "NaNs produced" を付けて限界 NaN を返します。R の confint は警告のあとエラーで止まります。 | R: stats4 |
+| D0969 | 1.34.0 | `mleProfile` の `maxsteps` | 各側に `del` 標準誤差の歩幅で最大 `maxsteps` 歩です。R は各側の最初の 1 歩だけその歩幅で、その後は小さい歩幅で続けます (maxsteps 2・del 0.5 で R は 13 点、rStats.js は 5 点)。既定の格子 (100 歩以内に zmax に届く) は同じです。 | R: stats4 |
 
 <a id="design-choice-mixed-models"></a>
 
@@ -1216,7 +1255,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0657 |  | 1 件のイベントしかない分離状態の `survreg` 当てはめ | 反復を続けると情報行列が特異に近づき、個々の係数は反復経路に依存します。そのため該当 fixture では、R の係数との単純な一致ではなく、対数尤度と解析的 score を検証します。 |  |
 | D0735 | 1.13.0 | `coxph` | 1e-200 付近の重みでは R の `coxph` の係数が NA になります。rStats.js は尺度を変える前の重みと同じ係数と曲線を保ち、標準誤差も有限です。 | R: R 本体 |
 | D0736 | 1.13.0 | `coxph` | 曲線は共変量の尺度を誤差なくそろえた当てはめから求めます。そのため 1e±300 付近の共変量 (R の `coxph` は `infinite argument in coxph.wtest` で止まります) でも尺度を変える前の曲線になり、大きな共通の値 (1e15 + 小さな差) を持つ共変量でも桁を失いません (R の曲線は 6.6e-3、標準誤差は相対 0.43 ずれました)。時点は `coxph` の `timefix` と同じくまとめます (R の `aeqSurv`。絶対の許容 1.5e-8 があるので、1e-300 付近の時点は R と同じく 1 つになります)。 | R: R 本体 |
-| D0787 | 1.19.0 |  | 時点は与えたとおりに使います。R は時点が 1 つのとき 0 を足します (そこは NA)。 |  |
+| D0787 | 1.19.0 | `seSpPPVNPV` | 時点は与えたとおりに使います。R は時点が 1 つのとき 0 を足します (そこは NA)。`iid: true` の `seSpPPVNPV` は症例のない時点について R の警告 ("no non-missing arguments to max; returning -Inf"、"NAs introduced by coercion to integer range") を出します。時点が 1 つのときも出します (R は足した時点 0 で警告します。rStats.js は 0 の値を返しません)。 | R: timeROC |
 | D0788 | 1.19.0 | `confint` | iid 表現 (したがって標準誤差・`confint`・`compare`) は時刻の同点を正しく扱います。同点がなければ R と同じです。同点があると R は時刻ごとの跳びと位置ごとの補償子を混ぜ、同点の中のデータの順に依ります (例では標準誤差が 1e-5〜1e-3 ほど違います)。この形は無限小のジャックナイフで確かめました。定義 (ii) の iid は報告する AUC_2 を中心にします (R は N / (F (1 − F))が中心で、t ちょうどに事象があると違います)。`seSpPPVNPV` の Sp2 は対照の重みの合計で割ります (R は 1 − F。t に事象がなければ同じです)。 | R: R 本体 |
 | D0789 | 1.19.0 | `confint` | `confint` の限界は丸めません (R はパーセントを小数 2 桁に丸めます)。同じ `setSeed` なら同時信頼帯は R と同じです (競合リスクの 2 つの定義で同じ乱数を使うのも R と同じです)。 |  |
 | D0790 | 1.19.0 |  | `compare(adjusted = TRUE)`: 調整した p 値 P(max \|Z\| >= \|z\|) を、決まった方法で正の項の和 (\|Z\| が初めて限界に達する時点で分ける) として計算するので、小さな p 値も相対精度を保ちます (1e-88 やそれ以下まで)。時点が 3 つまでは丸めの誤差まで、4 つからは相対誤差 1e-6 ほどまでです。R は mvtnorm の既定の絶対許容誤差 1e-3 で 1 − P を乱数で積分します (例では R の値が3e-6〜3e-5 ずれていました。小さな p 値は引き算で失われます)。 | R: mvtnorm, timeROC |
@@ -1244,7 +1283,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0669 |  | 0 に近い対数の比 (`escalc` の `"RR"`・`"OR"`) | 2 群の比率の差が 1e-12 程度以下のとき、R の対数リスク比・対数オッズ比は 0 に丸められます (正確な対数オッズ比が約 -1e-12 の所で 0 など)。rStats.js は、交差積の差を(2 の冪で尺度を揃えた double-double の演算で) 正確に保ち、0 でない値を返します。 | R: R 本体 |
 | D0809 | 1.20.0 | `netmeta` | `netmeta` とその関数は TE と seTE を 1e-300 倍から 1e300 倍しても同変です (R は 1e±10 から特異な連立方程式で失敗します)。メタ分析の関数も同じです (`confintRma` の Q-profile の端は、1.20.0 より前は単位から離れた尺度で誤っていました)。`rma`・`metareg` は、どの尺度の説明変数も、大きな共通の値を含む説明変数も受け付けます。 | R: meta, netmeta |
 | D0815 | 1.20.0 | `netmeta` | `netmeta`: 異質性の自由度のない網では tau2 を NaN とします (R の NA)。TE・seTE の欠損と seTE ≤ 0 はエラーです(R はその比較を警告付きで除きます)。 | R: netmeta |
-| D0828 | 1.21.0 | `metagen` | meta と netmeta では、`level` は研究ごとの区間だけを設定します。統合区間には `level.ma`、予測区間には `level.predict` を使い、どちらも `level` の値にかかわらず既定は 0.95 です。1.20.0 では、`metagen` (およびそれを基にする関数)、`metabin` と `metainc` の Mantel-Haenszel 推定値と Peto 推定値、`metapropGlmm`、`netmeta` が `level` を既定値としていました。1.21.0 からは R と同じく 0.95 を既定値とします (`netmeta` には `levelMa` を追加しました)。異質性区間 (I²、H) は引き続き `level` を使います (R との照合はしていません)。 | R: meta, netmeta |
+| D0828 | 1.21.0 | `metagen` | meta と netmeta では、`level` は研究ごとの区間だけを設定します。統合区間には `level.ma`、予測区間には `level.predict` を使い、どちらも `level` の値にかかわらず既定は 0.95 です。1.20.0 では、`metagen` (およびそれを基にする関数)、`metabin` と `metainc` の Mantel-Haenszel 推定値と Peto 推定値、`metapropGlmm`、`netmeta` が `level` を既定値としていました。1.21.0 からは R と同じく 0.95 を既定値とします (`netmeta` には `levelMa` を追加しました)。異質性区間 (I²、H) は 1.27.0 から `levelHetstat` を使います (D0882)。 | R: meta, netmeta |
 | D0876 | 1.27.0 | rma.glmm の CM.EL の異質性の Wald 検定は厳密な値です | 各表の条件付き最尤推定値と厳密な分散による Wald 統計量(dat.bcg で 163.089。R 自身が BiasedUrn のモーメントから計算しても同じ値)。R の QE.Wld (既定の最適化で 268.59、bobyqaで 160.17) は飽和モデルの数値的な当てはめに依存します。最初のセルが範囲の端にある表 (推定値が ±∞) の寄与は 0 です。 |  |
 | D0877 | 1.27.0 | rma.glmm の UM.RS で `cor: true` | のとき、変量効果の相関を AIC・BIC・AICc のパラメータに数えます (R は数えず、AICが 2 小さい)。 |  |
 | D0878 | 1.27.0 | rma.glmm の当てはめの統計量は R のものです | UM.FS・CM.AL・CM.EL (IRR)・PLO・IRLN の glmer の当てはめでは、metaforは変量効果の条件付き最頻値でのデータの対数尤度 (飽和モデルの対数尤度から glmer の deviance の半分を引いたもの)、UM.RSでは lme4 の logLik (nAGQ > 1 では飽和モデルの定数を除く) を報告します。当てはめが最大化する周辺対数尤度ではありませんが、互換性のため R の値を返します。 | R: lme4, metafor |
@@ -1253,6 +1292,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0881 | 1.27.0 | ranktest | は同順位がなければ、推定値が 50 以上でも cor.test の厳密な p 値を返します (R と同じ)。 |  |
 | D0882 | 1.27.0 | meta の異質性の区間 | (tau2・tau・H・I2) は R の level.hetstat と同じく `levelHetstat` (既定 0.95) を使い、`level` (研究ごとの区間だけを決める) は使いません (1.20.0〜1.26.0 は `level` を使っていました)。 | R: meta |
 | D0883 | 1.27.0 | `mods` に式を渡した rma | は切片を式から決めます (`"~ x - 1"` は切片なし、metafor と同じ。1.27.0 より前は切片を足していました)。 | R: metafor |
+| D0963 | 1.34.0 | 重みのある研究が 3 未満の `trimfill` | は RangeError にします ("trimfill: minimal number of three studies for trim-and-fill method")。meta の trimfill は "Minimal number of three studies for trim-and-fill method" と警告して NULL を返します。 | R: meta |
+| D0964 | 1.34.0 | どの研究にも重みがないメタ分析 | (`metacont`・`metamean` で sd がすべて 0、`metagen` で seTE がすべて 0、推定値がすべて NA) はエラーにします ("meta: no study with a finite estimate and standard error")。meta は k = 0 ですべて NA を返します。 | R: meta |
+| D0967 | 1.34.0 | `netleague` の既定 | は `bracket: "("`・`separator: " to "` ("est (lower to upper)") です。netmeta の既定は "[" と "; " (meta の設定) です。それらを渡せば文字列は R と同じです。 | R: meta, netmeta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -1365,6 +1407,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0928 | 1.32.0 | cpgram と tsdiag | は R の図が描く数値を返します (累積ピリオドグラムとその帯。標準化残差、帯つきの自己相関、fitdf 0 の Ljung-Boxの p 値)。描画はしません。cpgram は 4 個以上の値が要ります (それ未満で R は "subscript out of bounds" で失敗)。 | R: R 本体 |
 | D0930 | 1.32.0 | structTS | R の目的関数・始点・最適化 (L-BFGS-B) をそのまま使い、分散は相対約 1e-6 で一致します (R は相対 1e7 eps で止まる)。ただし収束の符号は違うことがあります (log10(UKgas) の "trend": ここでは 52、R は 0、分散は同じ)。R と違い、`init` と `fixed` は分散ごとに 1 つの値が要り、始点は正、一定の系列は明確な誤りです (R: "L-BFGS-B needs finite values of 'fn'")。複数の系列 (mts) は含めません。 | R: R 本体 |
 | D0932 | 1.32.0 | arimaSim | R の乱数の流れをそのまま使います (助走の分を先に、次にイノベーション。`setSeed` の後の値は R の `set.seed` の後と同じ)。R と違い、n より短い `innov` (R は NA で埋める)、知らないモデルの項目 (R は `list(phi = 0.5)` で白色雑音を模擬)、整数でない n (R は切り捨て) は誤りです。 | R: R 本体 |
+| D0957 | 1.34.0 | 最初の観測に欠測がある `ets` | は警告しません。forecast の ets は、初期状態に使う最初の 10 個の観測に欠測があると "1 missing value deleted" と警告します。rStats.js は初期状態のために欠測を補間する (D0812) ので、R の条件が起きません。 | R: forecast |
+| D0970 | 1.34.0 | 季節が "N" の 3 文字でない `etsModel` の `stlm` | ("MAdN" など) はエラーです。R は非季節でなければならないと警告し、3 文字目を置き換えて当てはめます ("MAdN" は ETS(M,A,N))。 | R: forecast |
 
 <a id="design-choice-smoothing"></a>
 
@@ -1426,7 +1470,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0443 |  | "Richardson" 法の `grad`・`jacobian`・`hessian` | は、r > 512 で刻みを作る前に "'r' must be at most 512" を投げます(`jacobian` は x での関数の値だけを計算済み)。r = 513 からは外挿の係数 4^512 が溢れて結果はすべて NaN になり (numDerivも同じ)、外挿の O(r^2) の手数は巨大な r では終わりません。512 までは値を変えていません (r = 20 ほどから精度が落ち、既定の `d` では最小の刻みが x の ulp の半分を下回る r = 41 から意味のない値になるのも numDeriv と同じ。Issue #123)。 | R: numDeriv |
 | D0448 |  | `optim` の `maxit` には上限を置きません | (R と同じく 2147483647 までの整数)。時間は maxit 回の `fn` の評価に比例します (SANN は必ず maxit 回評価し、軽い `fn` でも 2^31 で 20 分ほど。ほかの方法は収束すると止まる)。`integrate` の`subdivisions`、`uniroot` の `maxiter` と同じく、時間の大半は呼び出し側の関数です。 |  |
-| D0912 | 1.31.0 | nlm・nlminb: R の経路ではなく最適点 | R の反復の数と境目の符号 (1・2・3) は再現できません。推定値は R の停止の許容 (nlm で約1e-6、nlminb で 1e-8) まで R と一致し、符号とメッセージは種類で一致します。nlminb は PORT の代わりに境界つきの準ニュートン法(L-BFGS-B、ヘッセ行列があれば射影したニュートンの段) を使います。 | R: R 本体 |
+| D0912 | 1.31.0 | nlm・nlminb: R の経路ではなく最適点 | R の反復の数と境目の符号 (1・2・3) は再現できません。推定値は R の停止の許容 (nlm で約1e-6、nlminb で 1e-8) まで R と一致し、符号とメッセージは種類で一致します。nlminb は PORT の代わりに境界つきの準ニュートン法(L-BFGS-B、ヘッセ行列があれば射影したニュートンの段) を使います。緩い `steptol` や小さい `ndigit` で nlm が最適点の前に止まるときは、両者は同じ終了コードで違う点に止まります(Rosenbrock 関数を (-1.2, 1) から `steptol` 0.01 で: R は (1.449, 2.100)、rStats.js は (-1.029, 1.068)、コード 2)。 | R: R 本体 |
 | D0916 | 1.31.0 | nlm のヘッセ行列 | R と同じく刻み (10^-ndigit)^(1/3) max(\|x_i\|, typsize_i) の前進の 2 階差分ですが、R が符号つきの x_i をとるところで \|x_i\| をとります (R の刻みは負の座標で typsize になる)。 | R: R 本体 |
 | D0918 | 1.31.0 | polyroot | Jenkins と Traub の方法の代わりにコンパニオン行列の固有値 (変数を 2 の冪で尺度合わせし、ニュートン法で仕上げる):同じ根を絶対値、次に偏角の順に返します (R の順はその方法のもので、おおよそ絶対値の順)。複素数の係数は受け付けません。 | R: R 本体 |
 
@@ -1540,6 +1584,14 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0797 | 1.19.0 |  | R と同じく: 与えた閾値は並べ替え、閾値が 2 つ以上なら最後の点は (0, 0) です。TP と FP は 1 で抑えず、AUC は閾値の順の台形則です。 |  |
 
+<a id="matched-meta-analysis"></a>
+
+### メタ分析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D0965 | 1.34.0 | R と同じく、`rmaGlmm` は内部の glm の当てはめ (等効果・飽和モデル) の警告を返しません | metafor の rma.glmm も出しません (データ・モデル・方法の 46 通りで確認)。内部の glm は、精度のための厳しい収束の設定のために警告しうる ("fitted probabilities numerically 0 or 1 occurred" と、分離したデータへの rStats.js 独自の警告) もので、同じ設定なら R の glm も前者を出しますが、既定の設定の R の glm は出しません。glmer の当てはめと escalc の警告は返します。 | R: metafor |
+
 <a id="matched-time-series"></a>
 
 ### 時系列
@@ -1571,7 +1623,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0608 |  | 関数は数を受け取る普通の JS の関数 | (`integrate`・`optimize`・`uniroot`)、または配列を受け取る関数 (`grad`・`jacobian`・`hessian`) です。R の `...` にあたる追加の引数はクロージャで渡します。`ode` の `func(t, y, parms)` は導関数を配列で返し (deSolve の `list(dy)`)、結果は行 `[t, y1, y2, ...]`の配列です。 | R: deSolve |
 | D0609 |  | 関数の値が R と同じなら、結果も末尾のビットまで R と一致します | R と JS で関数の値が末尾のビットで違うとき (R の `sum` は long double で足す。`exp`・`log`・`sin`・`cos` は別のライブラリ)、`integrate` の誤差の見積もりは数 % まで、平らな最適点は 1e-14 程度、数値微分は相対 1e-9 まで動きます (差分商は関数の丸めを \|f\| / h 倍にする)。 | 記述統計; R: R 本体 |
-| D0610 |  | `uniroot` | は区間を広げなかったとき `initIt` を NaN (R の NA) で返し、`maxiter` に達しても警告しません (そのとき `iter` は R と同じく `maxiter`)。 |  |
+| D0610 |  | `uniroot` | は区間を広げなかったとき `initIt` を NaN (R の NA) で返します。`maxiter` に達したときはR と同じく `iter` が `maxiter` で、`warnings` に R の `_NOT_ converged in N iterations` が入ります (1.34.0 より前は警告しませんでした)。 | R: R 本体 |
 | D0611 |  | `optimize` | は、R と同じく、関数の値の NaN と +Inf を最大の double、-Inf を最小の double として探します。R の警告 ("NA/NaN replaced by maximum positive value" など) は出しません。`objective` はその点の関数の値そのものです (R と同じく NaN や -Inf)。 | R: R 本体 |
 
 <a id="matched-formulas"></a>
@@ -1670,6 +1722,7 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0816 | 1.20.0 | `netmeasures` | 図。`netmeasures` の平均経路長と最小並列性 (直接のエビデンスの割合だけを返します)。`supsmu` は同じ x を別の点として扱います (R は重複のない x を返します)。 | 平滑化; R: R 本体 |
 | D0884 | 1.27.0 |  | 提供しないもの: rma.mv の既知の相関行列 (`R`、`Rscale`)、空間・CAR・GEN の構造、`sparse`、`cvvc`。robust のclubSandwich (CR2)。vcalc の群との `time2` と `rvars`。rma.glmm の試験的な尺度 (RR・RD・PLN・PR) とほかの当てはめのパッケージ。rma.mh・rma.peto の leave1out と cumul。図そのもの。 |  |
+| D0971 | 1.34.0 | `regtest` | 提供しないもの: `model: "lm"` での `regtest` の `retFit` (R は lm の当てはめを返します)。`model: "rma"` では R と同じく rma の当てはめを返します。 | R: metafor |
 
 <a id="unsupported-estimated-marginal-means"></a>
 
@@ -1772,7 +1825,6 @@ rStats.js にない R の機能。
 |---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | テストケースが R と一致しないときは、Rmpfr (256〜1300 ビット) または gmp (厳密な有理数) で計算した高精度の参照値と比べます。rStats.js が参照値と一致すれば、そのケースは「R より正確」として合格します。 |
 | R が不正確で、rStats.js のほうが真値に近い場合 › 特殊関数 | これらの比較に使う値は Rmpfr ではなく mpmath (100〜800 桁) で計算しています。 |
-| R が不正確で、rStats.js のほうが真値に近い場合 › p が 1 に極めて近い離散分布の分位点 | `qpois(0.999999999999999, 1e5)` のように 1 − p が 1e-12 より小さい呼び出しでは、R は 1 に近い分布関数の値どうしを比べるため、1 − (小さい値) の丸めによって答えが数単位ずれます。rStats.js は反対側の裾の小さな確率どうしを比べるので、この影響を受けません。 |
 | R が不正確で、rStats.js のほうが真値に近い場合 › R にない分布 | R 側の参照は extraDistr (invgamma・kumar・pareto・triang・laplace)、R のベータ分布の関数 (arcsine)、R で書いた閉じた形 (`distSummary`) です。rStats.js の値は mpmath の 50 桁の値と一致します (`scripts/mpmath/extradist.py`、`scripts/mpmath/distsummary.py`)。 |
 | 意図的な違い › 分布 | 離散分布の分布関数は、P[X ≤ q] を q 以下の最大の整数 k の P[X ≤ k] とします。整数からmin(1e-7, 1e-9 max(1, \|q\|)) 以内の q はその整数とみなします (計算で作った 2.9999999999999996 は 3)。q < 100 では、これは`dpois`・`dgeom`・`dnbinom`・`dhyper`・`dwilcox`・`dsignrank` が x を整数かどうか判定する規則と同じです。q ≥ 100 では幅をR と同じ 1e-7 にとどめ、1000 − 5e-7 のような q を整数とみなしません (`ppois(1000 - 5e-7, 1000)` は R と同じく P[X ≤ 999])。それ以外の q はfloor(q) です。R は floor の前に 1e-7 を足すため、分布関数が整数の 1e-7 手前で段を上がり、密度関数と食い違います。変わるのは整数から 1e-7 以内の q だけです (R 4.5 の `psignrank` は q + 1e-7 を最も近い整数に丸めたため、小数部分が 0.5 以上のすべての q が変わりました。Issue #145・#146。R 4.6 は floor です)。以前の版では `pbinom` のfloor(q + 1e-7) を R と同じ処理として残しましたが、正しい値と密度関数との一致のためにこの判断を改めました。 |
 | 意図的な違い › 分布 | 非常に平坦な `qnbinom` のケース (size = 1e-10、p = 1 − 1e-10 など) では、p の丸め幅に数十個の整数が含まれるため、答えが R と数十ずれることがあります。どちらの答えも、分布関数が p から 16ε 以内にあることを確認しています。 |

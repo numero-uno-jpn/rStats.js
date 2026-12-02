@@ -17,8 +17,8 @@
       },
       "version": "1.31.0",
       "text": {
-        "en": "- **nlm, nlminb: the optimum, not R's path**: R's iterations and borderline codes (1, 2 or 3) cannot be reproduced; the\n  estimates agree with R's to R's stopping tolerance (nlm about 1e-6, nlminb 1e-8) and the codes and messages by their kind.\n  nlminb uses a bound-constrained quasi-Newton method (L-BFGS-B, projected Newton steps with a hessian) instead of PORT's.",
-        "ja": "- **nlm・nlminb: R の経路ではなく最適点**: R の反復の数と境目の符号 (1・2・3) は再現できません。推定値は R の停止の許容 (nlm で約\n  1e-6、nlminb で 1e-8) まで R と一致し、符号とメッセージは種類で一致します。nlminb は PORT の代わりに境界つきの準ニュートン法\n  (L-BFGS-B、ヘッセ行列があれば射影したニュートンの段) を使います。"
+        "en": "- **nlm, nlminb: the optimum, not R's path**: R's iterations and borderline codes (1, 2 or 3) cannot be reproduced; the\n  estimates agree with R's to R's stopping tolerance (nlm about 1e-6, nlminb 1e-8) and the codes and messages by their kind.\n  nlminb uses a bound-constrained quasi-Newton method (L-BFGS-B, projected Newton steps with a hessian) instead of PORT's.\n  Where a loose `steptol` or a small `ndigit` stops nlm before the optimum, both stop with the same code at different points\n  (`steptol` 0.01 on Rosenbrock's function from (-1.2, 1): R at (1.449, 2.100), rStats.js at (-1.029, 1.068), code 2).",
+        "ja": "- **nlm・nlminb: R の経路ではなく最適点**: R の反復の数と境目の符号 (1・2・3) は再現できません。推定値は R の停止の許容 (nlm で約\n  1e-6、nlminb で 1e-8) まで R と一致し、符号とメッセージは種類で一致します。nlminb は PORT の代わりに境界つきの準ニュートン法\n  (L-BFGS-B、ヘッセ行列があれば射影したニュートンの段) を使います。\n  緩い `steptol` や小さい `ndigit` で nlm が最適点の前に止まるときは、両者は同じ終了コードで違う点に止まります\n  (Rosenbrock 関数を (-1.2, 1) から `steptol` 0.01 で: R は (1.449, 2.100)、rStats.js は (-1.029, 1.068)、コード 2)。"
       },
       "functions": [
         "nlm",
@@ -40,13 +40,16 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/optim131-log.md"
+        "experiments/optim131-log.md",
+        "oracle/options134.R",
+        "test/options134.test.ts"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-01"
+        "date": "2026-12-02",
+        "note": "1.34.0 check: steptol and ndigit compared with R"
       },
       "notes": "",
       "tags": [
@@ -362,6 +365,112 @@
       ]
     },
     {
+      "id": "D0956",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`polyroot` at multiple roots**: R's `polyroot` splits a complex double or triple root by 7e-9 to 3e-8 (`polyroot(c(4, -8, 8, -4, 1))` gives 0.99999998 + 1.00000004i and 1.00000002 + 0.99999996i for 1 + i twice), returns a multiple root next to other roots as two roots that are not conjugate, 1e-8 to 1e-7 off, and for the roots 1 and 1.000001 of a cubic is 5.6e-8 off, with imaginary parts. rStats.js returns a multiple root (to the rounding of the coefficients) as equal copies of it, within 2e-15 of the roots the polynomial was built from; real multiple roots agree with R's centres (2e-10), and roots that are not close to others keep the bits of D0918's method.",
+        "ja": "- **重根での `polyroot`**: R の `polyroot` は複素の 2 重・3 重根を 7e-9〜3e-8 割り (`polyroot(c(4, -8, 8, -4, 1))` は 1 + i の二重根に 0.99999998 + 1.00000004i と 1.00000002 + 0.99999996i)、他の根の隣の重根を共役でない 2 根として 1e-8〜1e-7 ずらして返し、根 1 と 1.000001 を持つ 3 次式では虚部を持って 5.6e-8 ずれます。rStats.js は (係数の丸めの範囲で) 重根を同じ値の組で返し、作りの根から 2e-15 以内です。実の重根は R の中心と一致し (2e-10)、他の根に近くない根は D0918 の方法のビットのままです。"
+      },
+      "functions": [
+        "polyroot"
+      ],
+      "rFunctions": [
+        "polyroot"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/polyroot134.R",
+        "test/polyroot134.test.ts",
+        "experiments/check134-X2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D0955",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`minRootModulus` at a double root next to other roots**: R's `polyroot` returns such a double root as two roots that are not conjugate, 3e-8 to 4e-8 off (`min(Mod(polyroot(c(1, -0.7, -0.05, 0.075))))` is 1.99999991 for the double root 2); rStats.js gives the modulus of the multiple root's centre. For two real roots 1e-6 apart R is 2.5e-9 from the exact root, rStats.js 7e-11. A double root alone agrees with R (both give its centre).",
+        "ja": "- **他の根の隣に二重根がある `minRootModulus`**: R の `polyroot` はそのような二重根を共役でない 2 根として 3e-8〜4e-8 ずらして返します (二重根 2 に対し `min(Mod(polyroot(c(1, -0.7, -0.05, 0.075))))` は 1.99999991)。rStats.js は重根の中心の絶対値を返します。1e-6 離れた 2 実根では、R は厳密な根から 2.5e-9、rStats.js は 7e-11 です。ほかの根が近くにない二重根は R と一致します (どちらも中心を返します)。"
+      },
+      "functions": [
+        "minRootModulus",
+        "polyroot"
+      ],
+      "rFunctions": [
+        "polyroot"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/helpers134.R",
+        "test/helpers134.test.ts",
+        "experiments/check134-fix-1.R",
+        "experiments/check134-fix-1.json",
+        "experiments/check134-fix-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "area:time-series",
+        "pkg:base-r"
+      ]
+    },
+    {
       "id": "D0919",
       "kind": "item",
       "section": {
@@ -411,6 +520,117 @@
       ]
     },
     {
+      "id": "D0954",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`SSlogis`'s gradient far in the lower tail**: the derivatives in `xmid` and `scal` are the tiny true values (-2.7e-290 at an input of -1000 in the test case); R's are 0, as (1 + exp(t))² overflows beyond t = 354.",
+        "ja": "- **下の裾の奥での `SSlogis` の勾配**: `xmid`・`scal` についての微分は真の小さな値です (試験のケースで入力 -1000 のとき -2.7e-290)。R は 0 を返します ((1 + exp(t))² が t > 354 で溢れるため)。"
+      },
+      "functions": [
+        "SSlogis"
+      ],
+      "rFunctions": [
+        "SSlogis"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/helpers134.R",
+        "test/helpers134.test.ts",
+        "experiments/check134-B-helpers1.R",
+        "experiments/check134-B-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D0953",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`SSweibull`'s gradient at an input of 0**: the derivative in `pwr` is its limit 0; R's is NaN (0 · log 0).",
+        "ja": "- **入力 0 での `SSweibull` の勾配**: `pwr` についての微分は極限の 0 です。R は NaN (0 · log 0) を返します。"
+      },
+      "functions": [
+        "SSweibull"
+      ],
+      "rFunctions": [
+        "SSweibull"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/helpers134.R",
+        "test/helpers134.test.ts",
+        "experiments/check134-B-helpers1.R",
+        "experiments/check134-B-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r"
+      ],
+      "tagEdits": {
+        "remove": [
+          "pkg:pwr"
+        ]
+      }
+    },
+    {
       "id": "D0920",
       "kind": "item",
       "section": {
@@ -457,6 +677,173 @@
         "area:regression",
         "pkg:stats4",
         "topic:intervals"
+      ]
+    },
+    {
+      "id": "D0969",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`mleProfile`'s `maxsteps`**: up to `maxsteps` steps of `del` standard errors on each side; R takes its first step on each side as that and then continues with smaller steps (13 points against rStats.js's 5 with maxsteps 2 and del 0.5). The default grid (zmax reached within 100 steps) is the same.",
+        "ja": "- **`mleProfile` の `maxsteps`**: 各側に `del` 標準誤差の歩幅で最大 `maxsteps` 歩です。R は各側の最初の 1 歩だけその歩幅で、その後は小さい歩幅で続けます (maxsteps 2・del 0.5 で R は 13 点、rStats.js は 5 点)。既定の格子 (100 歩以内に zmax に届く) は同じです。"
+      },
+      "functions": [
+        "mleProfile"
+      ],
+      "rFunctions": [
+        "stats4::profile"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/options134.R",
+        "test/options134.test.ts",
+        "experiments/check134-X2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:stats4",
+        "topic:interface"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface"
+        ]
+      }
+    },
+    {
+      "id": "D0968",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **stats4's `profile(fit, which = \"name\")`** fails with \"subscript out of bounds\" (only numbers work); `mleProfile` takes names as well as numbers.",
+        "ja": "- **stats4 の `profile(fit, which = \"名前\")`** は \"subscript out of bounds\" で失敗します (番号だけが通ります)。`mleProfile` は番号のほか名前も受け付けます。"
+      },
+      "functions": [
+        "mleProfile"
+      ],
+      "rFunctions": [
+        "stats4::profile"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from R's output only: which given by name fails with an internal indexing error"
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/options134.R",
+        "test/options134.test.ts",
+        "experiments/check134-X2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:stats4",
+        "topic:interface"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface"
+        ]
+      }
+    },
+    {
+      "id": "D0960",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`mleConfint` with a negative variance** (a negative diagonal of the covariance) returns NaN limits with R's warning \"NaNs produced\"; R's confint stops with an error after its warnings.",
+        "ja": "- **分散が負のときの `mleConfint`** (共分散の対角が負) は R の警告 \"NaNs produced\" を付けて限界 NaN を返します。R の confint は警告のあとエラーで止まります。"
+      },
+      "functions": [
+        "mleConfint"
+      ],
+      "rFunctions": [
+        "stats4::confint"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check134-C2-misc.R",
+        "experiments/check134-C2-misc.json",
+        "experiments/check134-C2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:stats4",
+        "topic:intervals",
+        "topic:output"
       ]
     },
     {

@@ -1741,8 +1741,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`uniroot`** returns `initIt` as NaN when the interval was not extended (R's NA) and does not\n  warn when `maxiter` is reached (`iter` is then `maxiter`, as in R).",
-        "ja": "- **`uniroot`** は区間を広げなかったとき `initIt` を NaN (R の NA) で返し、`maxiter` に達しても\n  警告しません (そのとき `iter` は R と同じく `maxiter`)。"
+        "en": "- **`uniroot`** returns `initIt` as NaN when the interval was not extended (R's NA). When `maxiter` is reached, `iter` is\n  `maxiter` and `warnings` has R's `_NOT_ converged in N iterations`, as in R (before 1.34.0 rStats.js did not warn).",
+        "ja": "- **`uniroot`** は区間を広げなかったとき `initIt` を NaN (R の NA) で返します。`maxiter` に達したときは\n  R と同じく `iter` が `maxiter` で、`warnings` に R の `_NOT_ converged in N iterations` が入ります (1.34.0 より前は警告しませんでした)。"
       },
       "functions": [
         "uniroot"
@@ -1759,20 +1759,30 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/check134-C2-misc.R",
+        "experiments/check134-C2-misc3.R"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: uniroot now gives R's warning"
       },
       "notes": "",
       "tags": [
         "area:numerical-methods",
+        "pkg:base-r",
         "topic:convergence",
-        "topic:intervals"
-      ]
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:intervals"
+        ]
+      }
     },
     {
       "id": "D0611",
