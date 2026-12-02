@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1001 件 (箇条書き 598、表の行 403)、報告 62 件。
+項目 1001 件 (箇条書き 598、表の行 403)、報告 66 件。
 
 ## 分類ごと
 
@@ -21,10 +21,10 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 934 | 該当しない |
-| `suspected` | 21 | 疑い |
+| `suspected` | 22 | 疑い |
 | `confirmed` | 38 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
-| `undecided` | 2 | 調査中 |
+| `undecided` | 1 | 調査中 |
 
 ## 確認
 
@@ -272,7 +272,7 @@
 | R033 | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0): order = 0 silently returns the identity matrix instead of an error or | 文案あり |  | 2026-11-30 | D0286 |
 | R034 | R (base) | qr.solve of a LAPACK QR: A LAPACK QR always reports rank min | 取り下げ |  | 2026-11-30 | D0289 |
 | R035 | R (stats) | mauchly.test with one tested dimension: With one tested dimension W = 1 and p = 1 whatever the data | 取り下げ |  | 2026-11-30 | D0346 |
-| R036 | R (stats) | pbeta with a shape 0 or Inf: The point masses are checked before q <= 0 | 文案あり |  | 2026-11-30 | D0359 |
+| R036 | R (stats) | pbeta and qbeta with a shape 0 or Inf: the point masses are checked before q <= 0, and qbeta(lower.tail = FALSE) at shapes 0, 0 gives the lower tail | 文案あり |  | 2026-11-30 | D0359, D0989 |
 | R037 | R (stats) | integrate over reversed infinite ranges: integrate | 文案あり |  | 2026-11-30 | D0374 |
 | R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | 文案あり |  | 2026-11-30 | D0658, D0660, D0661 |
 | R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | 文案あり |  | 2026-11-30 | D0663 |
@@ -299,6 +299,10 @@
 | R060 | R (splines) | interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails | 文案あり |  |  | D0937 |
 | R061 | R (splines) | backSpline of a decreasing interpolation spline returns a meaningless inverse | 文案あり |  |  | D0938 |
 | R062 | R (stats) | free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts) | 文案あり |  |  | D0943 |
+| R063 | PMCMRplus | dunnettTest and williamsTest fail with two groups | 文案あり |  |  | D0990 |
+| R064 | meta | ROM and MLN with a mean of 0: the study is left out of Q and tau2 but counted in k | 文案あり |  |  | D0962 |
+| R065 | R (stats4) | profile() of an mle fit fails for which given by name | 文案あり |  |  | D0968 |
+| R066 | forecast | tsoutliers: the first pass is not monotone with adjacent outliers | 文案あり |  |  | D0972 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -328,7 +332,7 @@
 | D0286 | 確定 | expm | R033 | expm の expm(matrix(c(0, 0, 1, 0), 2), method = "Pade", order = 0) ("Taylor"、"PadeO"、"TaylorO" も) — 単位行列 (正しくは … |
 | D0359 | 確定 |  | R036 | pbeta(-1, 0, 2)、pbeta(-1, 0, 0) (形状が無限大のときも) — 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる — 0 |
 | D0374 | 確定 |  | R037 | integrate(f, 0, -Inf)、integrate(f, Inf, 1)、integrate(f, Inf, -Inf)、integrate(f, Inf, Inf) — (0, Inf)、(-Inf … |
-| D0989 | 疑い | base-r |  | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
+| D0989 | 疑い | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
 | D0631 | 確定 | survival |  | id のある区切りの時刻と survival 3.8-12 より前の版: 計数過程データで id を指定したとき、同じ被験者の次の行が始まる時刻で終わる行は、打ち切りでも曲線の時刻でもありません。survival … |
 | D0658 | 確定 | epiR | R038 | 同等性の検出力 (epiSsequb・epiSsequc): epiR の検出力は負になることがあり (epi.ssequc(0.3, 0.3, sigma = 0.25, delta = 0.05, n = 40) … |
@@ -342,12 +346,12 @@
 | D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
 | D0805 | 確定 |  | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
 | D0807 | 確定 | base-r | R014 | 欠損のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
-| D0972 | 調査中 | forecast |  | 隣り合う外れ値のある季節系列での tsoutliers と tsclean: forecast の 1 回目は文書の規則どおりではありません。USAccDeaths の 10・40・41 月を 1.6・0.5・0.55 … |
-| D0962 | 疑い | meta |  | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
+| D0972 | 疑い | forecast | R066 | 隣り合う外れ値のある季節系列での tsoutliers と tsclean: forecast の 1 回目は文書の規則どおりではありません。USAccDeaths の 10・40・41 月を 1.6・0.5・0.55 … |
+| D0962 | 疑い | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D0890 | 確定 | pROC | R005 | pROC: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の median は pROC の中央の値 (反復の中央値) です … |
-| D0990 | 疑い | PMCMRplus |  | 2 群 (比較 1 つ) の dunnettTest と williamsTest: PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 … |
+| D0990 | 疑い | PMCMRplus | R063 | 2 群 (比較 1 つ) の dunnettTest と williamsTest: PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 … |
 | D0893 | 疑い | base-r | R045 | てこ比が 1 の行 (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた sqrt(d / (d - 1)) s … |
 | D0898 | 疑い |  | R046 | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
 | D0904 | 疑い | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
@@ -356,7 +360,7 @@
 | D0913 | 疑い | base-r | R050 | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
 | D0915 | 疑い |  | R051 | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
 | D0917 | 疑い |  | R052 | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
-| D0968 | 疑い | stats4 |  | stats4 の profile(fit, which = "名前") は "subscript out of bounds" で失敗します (番号だけが通ります)。mleProfile は番号のほか名前も受け付けます。 |
+| D0968 | 疑い | stats4 | R065 | stats4 の profile(fit, which = "名前") は "subscript out of bounds" で失敗します (番号だけが通ります)。mleProfile は番号のほか名前も受け付けます。 |
 | D0923 | 疑い |  | R053 | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
 | D0924 | 疑い | base-r | R054 | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
 | D0929 | 疑い | base-r | R055 | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
@@ -393,7 +397,7 @@
 - R031 draft: decide whether to send (R (base): merge on several keys: The keys of several columns are pasted with "\r")
 - R032 draft: decide whether to send (R (stats): quade.test with a missing value: A block with a missing value is dropped but still counted in b)
 - R033 draft: decide whether to send (expm: expm(method = "Pade" | "Taylor" | ..., order = 0): order = 0 silently returns the identity matrix instead of an error or)
-- R036 draft: decide whether to send (R (stats): pbeta with a shape 0 or Inf: The point masses are checked before q <= 0)
+- R036 draft: decide whether to send (R (stats): pbeta and qbeta with a shape 0 or Inf: the point masses are checked before q <= 0, and qbeta(lower.tail = FALSE) at shapes 0, 0 gives the lower tail)
 - R037 draft: decide whether to send (R (stats): integrate over reversed infinite ranges: integrate)
 - R038 draft: decide whether to send (epiR: epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs)
 - R039 draft: decide whether to send (exact2x2: power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power)
@@ -419,10 +423,9 @@
 - R060 draft: decide whether to send (R (splines): interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails)
 - R061 draft: decide whether to send (R (splines): backSpline of a decreasing interpolation spline returns a meaningless inverse)
 - R062 draft: decide whether to send (R (stats): free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts))
+- R063 draft: decide whether to send (PMCMRplus: dunnettTest and williamsTest fail with two groups)
+- R064 draft: decide whether to send (meta: ROM and MLN with a mean of 0: the study is left out of Q and tau2 but counted in k)
+- R065 draft: decide whether to send (R (stats4): profile() of an mle fit fails for which given by name)
+- R066 draft: decide whether to send (forecast: tsoutliers: the first pass is not monotone with adjacent outliers)
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
-- D0989 r-bug (suspected) without a report: - **`qbeta(p, 0, 0, lower.tail = FALSE)`** (Beta(0, 0): mass 1/2 at 0 and at 1):
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
-- D0972 r-bug (undecided) without a report: - **`tsoutliers` and `tsclean` with adjacent outliers in a seasonal series**: fo
-- D0962 r-bug (suspected) without a report: - **`metacont` with `sm: "ROM"` and `metamean` with `sm: "MLN"` at a mean of 0**
-- D0990 r-bug (suspected) without a report: - **`dunnettTest` and `williamsTest` with two groups** (one comparison): PMCMRpl
-- D0968 r-bug (suspected) without a report: - **stats4's `profile(fit, which = "name")`** fails with "subscript out of bound

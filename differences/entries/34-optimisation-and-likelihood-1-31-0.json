@@ -773,7 +773,9 @@
         "verdict": "suspected",
         "basis": "from R's output only: which given by name fails with an internal indexing error"
       },
-      "reports": [],
+      "reports": [
+        "R065"
+      ],
       "evidence": [
         "oracle/options134.R",
         "test/options134.test.ts",

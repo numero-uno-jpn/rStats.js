@@ -1787,9 +1787,9 @@
   },
   {
     "id": "R036",
-    "title": "pbeta with a shape 0 or Inf: The point masses are checked before q <= 0",
+    "title": "pbeta and qbeta with a shape 0 or Inf: the point masses are checked before q <= 0, and qbeta(lower.tail = FALSE) at shapes 0, 0 gives the lower tail",
     "package": "R (stats)",
-    "component": "pbeta with a shape 0 or Inf",
+    "component": "pbeta and qbeta with a shape 0 or Inf",
     "channel": "r-bugzilla",
     "url": null,
     "status": "draft",
@@ -1803,37 +1803,40 @@
     },
     "drafts": [],
     "reproductions": [
-      "experiments/rdevel579.R"
+      "experiments/rdevel579.R",
+      "experiments/degenerate134c-dist.R"
     ],
     "entries": [
-      "D0359"
+      "D0359",
+      "D0989"
     ],
-    "summary": "The point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 (and pbeta(-1, 0, 0) is 0.5): the distribution function is positive left of its support",
+    "summary": "The point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 (and pbeta(-1, 0, 0) is 0.5): the distribution function is positive left of its support. And qbeta(0.25, 0, 0, lower.tail = FALSE) is 0, the lower-tail quantile; it should be 1",
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R). D0989 (qbeta's upper tail at shapes 0, 0, found in the 1.34.0 check from R's output only, not reviewed from the source) added on 2026-12-03.",
     "bugReport": {
-      "title": "pbeta(q, 0, b) is positive for q < 0: the point masses are checked before q <= 0",
+      "title": "pbeta and qbeta with shape parameters 0 or Inf: pbeta(q, 0, b) is positive for q < 0, and qbeta(p, 0, 0, lower.tail = FALSE) is the lower-tail quantile",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
-      "body": "`pbeta(-1, 0, 2)` is 1 and `pbeta(-1, 0, 0)` is 0.5: the distribution function is positive left of the support [0, 1]. For shape parameters 0 or Inf the distribution is a point mass at 0 or 1 (or two), but a q below 0 is below every point of the support.",
+      "body": "Two problems in the limiting cases of the beta distribution's shape parameters.\n\n1. `pbeta(-1, 0, 2)` is 1 and `pbeta(-1, 0, 0)` is 0.5: the distribution function is positive left of the support [0, 1]. For shape parameters 0 or Inf the distribution is a point mass at 0 or 1 (or two), but a q below 0 is below every point of the support.\n\n2. Beta(0, 0) puts mass 1/2 at 0 and 1/2 at 1. `qbeta(0.25, 0, 0, lower.tail = FALSE)` should equal `qbeta(0.75, 0, 0)`, which is 1, but it is 0, the lower-tail quantile `qbeta(0.25, 0, 0)`. With shapes close to 0 (1e-8) the upper-tail quantile is close to 1, as expected.",
       "environment": [
         "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
       ],
-      "analysis": "The limiting cases a = 0, b = 0 or infinite shapes are handled before the check q <= 0, so their value at the point masses is returned also for q < 0.",
-      "suggestion": "Test q <= 0 and q >= 1 before the limiting cases of the shapes.",
+      "analysis": "1. The limiting cases a = 0, b = 0 or infinite shapes are handled before the check q <= 0, so their value at the point masses is returned also for q < 0.\n\n2. (From the output only.) At shapes 0, 0 the answer does not depend on lower.tail, as if the two-point case were answered before lower.tail is applied.",
+      "suggestion": "1. Test q <= 0 and q >= 1 before the limiting cases of the shapes. 2. Apply lower.tail (p -> 1 - p) before answering the two-point case.",
       "severity": "low",
       "evidence": [
         "experiments/issue579-log.md",
-        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276518374"
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276518374",
+        "experiments/check134-X3c-log.md"
       ],
       "reproduction": {
-        "code": "pbeta(-1, 0, 2)\npbeta(-1, 0, 0)\npbeta(-1, 2, 2)",
-        "observed": "> pbeta(-1, 0, 2)\n[1] 1\n> pbeta(-1, 0, 0)\n[1] 0.5\n> pbeta(-1, 2, 2)\n[1] 0",
-        "expected": "0 for every q < 0 (and 1 for every q >= 1), whatever the shapes.",
+        "code": "pbeta(-1, 0, 2)\npbeta(-1, 0, 0)\npbeta(-1, 2, 2)\nqbeta(0.25, 0, 0, lower.tail = FALSE)\nqbeta(0.75, 0, 0)\nqbeta(0.25, 0, 0)\nqbeta(0.25, 1e-8, 1e-8, lower.tail = FALSE)",
+        "observed": "> pbeta(-1, 0, 2)\n[1] 1\n> pbeta(-1, 0, 0)\n[1] 0.5\n> pbeta(-1, 2, 2)\n[1] 0\n> qbeta(0.25, 0, 0, lower.tail = FALSE)\n[1] 0\n> qbeta(0.75, 0, 0)\n[1] 1\n> qbeta(0.25, 0, 0)\n[1] 0\n> qbeta(0.25, 1e-8, 1e-8, lower.tail = FALSE)\n[1] 1",
+        "expected": "1. 0 for every q < 0 (and 1 for every q >= 1), whatever the shapes. 2. qbeta(p, 0, 0, lower.tail = FALSE) = qbeta(1 - p, 0, 0): 1 for p < 1/2, 0 for p > 1/2.",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "script": "experiments/repro/R036.R",
-        "observedDevel": "> pbeta(-1, 0, 2)\n[1] 1\n> pbeta(-1, 0, 0)\n[1] 0.5\n> pbeta(-1, 2, 2)\n[1] 0",
+        "observedDevel": "> pbeta(-1, 0, 2)\n[1] 1\n> pbeta(-1, 0, 0)\n[1] 0.5\n> pbeta(-1, 2, 2)\n[1] 0\n> qbeta(0.25, 0, 0, lower.tail = FALSE)\n[1] 0\n> qbeta(0.75, 0, 0)\n[1] 1\n> qbeta(0.25, 0, 0)\n[1] 0\n> qbeta(0.25, 1e-8, 1e-8, lower.tail = FALSE)\n[1] 1",
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
@@ -3202,6 +3205,223 @@
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
+    }
+  },
+  {
+    "id": "R063",
+    "title": "dunnettTest and williamsTest fail with two groups",
+    "package": "PMCMRplus",
+    "component": "dunnettTest, williamsTest (two groups)",
+    "channel": "email",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-03",
+      "drafted": "2026-12-03",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/degenerate134c-htest2.R"
+    ],
+    "entries": [
+      "D0990"
+    ],
+    "summary": "With two groups (one comparison) dunnettTest and williamsTest stop with \"subscript out of bounds\" instead of giving the single comparison",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "versions": {
+        "PMCMRplus": "1.9.12"
+      },
+      "title": "dunnettTest() and williamsTest() fail with two groups (\"subscript out of bounds\")",
+      "to": "e-mail: the maintainer of PMCMRplus (Thorsten Pohlert, address in DESCRIPTION)",
+      "body": "With two groups (a control and one treatment) dunnettTest() and williamsTest() stop with \"subscript out of bounds\". With one comparison both tests are well defined: Dunnett's statistic is the pooled two-sample t statistic with N - 2 df (and the many-to-one adjustment of a single comparison is none), and Williams' statistic for one dose level is the same t, compared one-sided. The same data with a third group work.",
+      "reproduction": {
+        "code": "library(PMCMRplus)\nx <- c(1.2, 2.5, 3.1, 4.4, 6.1, 7.3, 5.2, 8.8)\ng <- factor(rep(c(\"a\", \"b\"), each = 4))\ndunnettTest(x, g)\nwilliamsTest(x, g)\nt.test(x[g == \"b\"], x[g == \"a\"], var.equal = TRUE)\nx3 <- c(x, 2.0, 3.3, 4.1, 5.0)\ng3 <- factor(rep(c(\"a\", \"b\", \"c\"), each = 4))\ndunnettTest(x3, g3)",
+        "observed": "> library(PMCMRplus)\n> x <- c(1.2, 2.5, 3.1, 4.4, 6.1, 7.3, 5.2, 8.8)\n> g <- factor(rep(c(\"a\", \"b\"), each = 4))\n> dunnettTest(x, g)\nError: subscript out of bounds\n> williamsTest(x, g)\nError: subscript out of bounds\n> t.test(x[g == \"b\"], x[g == \"a\"], var.equal = TRUE)\n\n\tTwo Sample t-test\n\ndata:  x[g == \"b\"] and x[g == \"a\"]\nt = 3.954, df = 6, p-value = 0.007503\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n 1.543657 6.556343\nsample estimates:\nmean of x mean of y \n     6.85      2.80 \n\n> x3 <- c(x, 2.0, 3.3, 4.1, 5.0)\n> g3 <- factor(rep(c(\"a\", \"b\", \"c\"), each = 4))\n> dunnettTest(x3, g3)\n  a     \nb 0.0048\nc 0.6725",
+        "expected": "dunnettTest(x, g): the single comparison b - a with t = 3.954 (the pooled t of t.test, 6 df) and p = 0.0075 (two-sided; with one comparison there is nothing to adjust). williamsTest(x, g): the same statistic, one-sided, with its critical value.",
+        "script": "experiments/repro/R063.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "From the output only: the error looks like an index into a table of more than one comparison (or a matrix of one row dropped to a vector) when there is only one.",
+      "suggestion": "Handle k = 1 (two groups), or stop with an explicit message that at least three groups are needed if that is intended (the help page does not say so).",
+      "severity": "low",
+      "evidence": [
+        "experiments/degenerate134c-htest2.R",
+        "experiments/check134-X3c-log.md"
+      ]
+    }
+  },
+  {
+    "id": "R064",
+    "title": "ROM and MLN with a mean of 0: the study is left out of Q and tau2 but counted in k",
+    "package": "meta",
+    "component": "metacont(sm = \"ROM\"), metamean(sm = \"MLN\") with a mean of 0",
+    "channel": "github",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-03",
+      "drafted": "2026-12-03",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/check134-meta1.R"
+    ],
+    "entries": [
+      "D0962"
+    ],
+    "summary": "A study with a mean of 0 gets TE -Inf and weight 0; Q's df and tau2 leave it out, but the prediction interval's df, Hartung-Knapp's df and scale and the subgroups' df.Q.w count it, and trimfill fails",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "versions": {
+        "meta": "8.5.0"
+      },
+      "title": "metacont(sm = \"ROM\") / metamean(sm = \"MLN\") with a mean of 0: the study is left out of Q and tau2 but counted in k for the prediction interval and Hartung-Knapp",
+      "to": "GitHub issues: https://github.com/guido-s/meta/issues",
+      "body": "A study with a mean of 0 gets TE = -Inf, seTE = Inf and weight 0, without a warning. Q, its df and tau2 leave the study out (they equal the meta-analysis without it), but k still counts it: the prediction interval uses k - 1 = 4 df, and with method.random.ci = \"HK\" the df and the scale of the Hartung-Knapp variance divide by k - 1 = 4, so both intervals are narrower than those of the meta-analysis without the study (seTE.random 0.0379 against 0.0437, lower prediction limit -0.0956 against -0.1293), although the study contributes no information. trimfill() on the object fails.",
+      "reproduction": {
+        "code": "library(meta)\nn1 <- c(20, 30, 25, 3, 40)\nm1 <- c(0, 6, 5.5, 7, 6.2)\ns1 <- c(1, 1.5, 1.2, 0.8, 1.3)\nn2 <- c(20, 30, 25, 3, 40)\nm2 <- c(4.5, 5, 5.4, 6, 5.1)\ns2 <- c(1.1, 1.4, 1, 0.9, 1.2)\nm <- metacont(n1, m1, s1, n2, m2, s2, sm = \"ROM\", method.random.ci = \"HK\", prediction = TRUE)\nm0 <- metacont(n1[-1], m1[-1], s1[-1], n2[-1], m2[-1], s2[-1], sm = \"ROM\", method.random.ci = \"HK\", prediction = TRUE)\nc(TE1 = m$TE[1], w1 = m$w.random[1], k = m$k, df.Q = m$df.Q, df.random = m$df.random, df.predict = m$df.predict, tau2 = m$tau2)\nc(k = m0$k, df.Q = m0$df.Q, df.random = m0$df.random, df.predict = m0$df.predict, tau2 = m0$tau2)\nc(with = m$seTE.random, without = m0$seTE.random)\nc(with = m$lower.predict, without = m0$lower.predict)\ntrimfill(m)",
+        "observed": "> library(meta)\n> n1 <- c(20, 30, 25, 3, 40)\n> m1 <- c(0, 6, 5.5, 7, 6.2)\n> s1 <- c(1, 1.5, 1.2, 0.8, 1.3)\n> n2 <- c(20, 30, 25, 3, 40)\n> m2 <- c(4.5, 5, 5.4, 6, 5.1)\n> s2 <- c(1.1, 1.4, 1, 0.9, 1.2)\n> m <- metacont(n1, m1, s1, n2, m2, s2, sm = \"ROM\", method.random.ci = \"HK\", prediction = TRUE)\n> m0 <- metacont(n1[-1], m1[-1], s1[-1], n2[-1], m2[-1], s2[-1], sm = \"ROM\", method.random.ci = \"HK\", prediction = TRUE)\n> c(TE1 = m$TE[1], w1 = m$w.random[1], k = m$k, df.Q = m$df.Q, df.random = m$df.random, df.predict = m$df.predict, tau2 = m$tau2)\n        TE1          w1           k        df.Q   df.random  df.predict \n       -Inf 0.000000000 5.000000000 3.000000000 4.000000000 4.000000000 \n       tau2 \n0.004602667 \n> c(k = m0$k, df.Q = m0$df.Q, df.random = m0$df.random, df.predict = m0$df.predict, tau2 = m0$tau2)\n          k        df.Q   df.random  df.predict        tau2 \n4.000000000 3.000000000 3.000000000 3.000000000 0.004602667 \n> c(with = m$seTE.random, without = m0$seTE.random)\n      with    without \n0.03787277 0.04373171 \n> c(with = m$lower.predict, without = m0$lower.predict)\n       with     without \n-0.09563256 -0.12934382 \n> trimfill(m)\nError: NA/NaN/Inf in foreign function call (arg 1)",
+        "expected": "The study with weight 0 counted nowhere: k = 4 with df.random = 3 and df.predict = 3, and the same seTE.random and prediction interval as m0 (or at least a warning that the study is excluded); trimfill() on the remaining studies.",
+        "script": "experiments/repro/R064.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "From the output only: the study is dropped from the sums (Q, tau2, the pooled estimates) by its zero weight, but k is the number of studies given, and k - 1 is used as the df of the prediction interval and of Hartung-Knapp. The same with metamean(sm = \"MLN\") and a mean of 0, and with method.tau = \"DL\".",
+      "suggestion": "Treat a study with a non-finite TE like one with a missing TE (excluded from k, with the note meta gives for those), or count only the studies with positive weight in the df.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/check134-meta1.R",
+        "experiments/check134-meta-log.md"
+      ]
+    }
+  },
+  {
+    "id": "R065",
+    "title": "profile() of an mle fit fails for which given by name",
+    "package": "R (stats4)",
+    "component": "profile(<mle>, which = \"name\")",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-03",
+      "drafted": "2026-12-03",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "oracle/options134.R"
+    ],
+    "entries": [
+      "D0968"
+    ],
+    "summary": "profile(fit, which = \"xhalf\") stops with \"subscript out of bounds\" (only numbers work), while confint(fit, parm = \"xhalf\") accepts the name",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "versions": {},
+      "title": "stats4: profile() of an mle fit fails for 'which' given by name (\"subscript out of bounds\")",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "For a fit of stats4::mle(), profile(fit, which = \"xhalf\") stops with \"subscript out of bounds\", while profile(fit, which = 2) works. confint(fit, parm = \"xhalf\") accepts the name. The help page says only \"Optionally select subset of parameters to profile\"; names are the natural way to select parameters (as in confint), and if only indices are meant, the error should say so.",
+      "reproduction": {
+        "code": "library(stats4)\nec50 <- data.frame(x = 0:10, y = c(26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8))\nnll <- function(ymax = 15, xhalf = 6) if (ymax > 0 && xhalf > 0) -sum(dpois(ec50$y, lambda = ymax / (1 + ec50$x / xhalf), log = TRUE)) else NA\nfit <- mle(nll)\nnames(coef(fit))\nnames(profile(fit, which = 2)@profile)\nprofile(fit, which = \"xhalf\")\nconfint(fit, parm = \"xhalf\")",
+        "observed": "> library(stats4)\n> ec50 <- data.frame(x = 0:10, y = c(26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8))\n> nll <- function(ymax = 15, xhalf = 6) if (ymax > 0 && xhalf > 0) -sum(dpois(ec50$y, lambda = ymax / (1 + ec50$x / xhalf), log = TRUE)) else NA\n> fit <- mle(nll)\n> names(coef(fit))\n[1] \"ymax\"  \"xhalf\"\n> names(profile(fit, which = 2)@profile)\n[1] \"xhalf\"\n> profile(fit, which = \"xhalf\")\nError: subscript out of bounds\n> confint(fit, parm = \"xhalf\")\nProfiling...\n   2.5 %   97.5 % \n1.661551 6.479181 ",
+        "expected": "profile(fit, which = \"xhalf\") the same as profile(fit, which = 2) (or an error saying that which must be numeric).",
+        "script": "experiments/repro/R065.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> library(stats4)\n> ec50 <- data.frame(x = 0:10, y = c(26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8))\n> nll <- function(ymax = 15, xhalf = 6) if (ymax > 0 && xhalf > 0) -sum(dpois(ec50$y, lambda = ymax / (1 + ec50$x / xhalf), log = TRUE)) else NA\n> fit <- mle(nll)\n> names(coef(fit))\n[1] \"ymax\"  \"xhalf\"\n> names(profile(fit, which = 2)@profile)\n[1] \"xhalf\"\n> profile(fit, which = \"xhalf\")\nError: subscript out of bounds\n> confint(fit, parm = \"xhalf\")\nProfiling...\n   2.5 %   97.5 % \n1.661551 6.479181 ",
+        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2 and rocker/r-devel)"
+      ],
+      "analysis": "From the output only: which is used as an index into a list of parameter names without being matched to the names first.",
+      "suggestion": "Match a character which against names(coef(fitted)) (as confint's parm is) before profiling.",
+      "severity": "low",
+      "evidence": [
+        "experiments/check134-X2-log.md",
+        "oracle/options134.R"
+      ]
+    }
+  },
+  {
+    "id": "R066",
+    "title": "tsoutliers: the first pass is not monotone with adjacent outliers",
+    "package": "forecast",
+    "component": "tsoutliers (seasonal series, adjacent outliers)",
+    "channel": "github",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-03",
+      "drafted": "2026-12-03",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/check135-tsoutliers-probe5.R",
+      "experiments/check134-X2-probe4.R"
+    ],
+    "entries": [
+      "D0972"
+    ],
+    "summary": "On USAccDeaths with months 10, 40 and 41 scaled, making month 41 less extreme (factor 0.575 to 0.6) stops month 40 (factor 0.5, unchanged, residual about three times beyond the fence) from being flagged; without month 10 it is flagged throughout",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "versions": {
+        "forecast": "9.0.2"
+      },
+      "title": "tsoutliers(): an outlier is flagged or not depending on how far its neighbour is scaled (seasonal series)",
+      "to": "GitHub issues: https://github.com/robjhyndman/forecast/issues",
+      "body": "On USAccDeaths with month 10 multiplied by 1.6, month 40 by 0.5 and month 41 by a factor f, tsoutliers(x, iterate = 1) flags 10, 40 and 41 for f = 0.5, 10 and 40 for f = 0.525 to 0.575, only 10 for f = 0.6 to 0.675, and 10 and 40 again for f >= 0.7. Month 40 is the same in every series and its remainder (robust mstl, seasadj, supsmu: about -3800) is about three times beyond the lower fence of 3 IQRs (about -1180), yet it is not flagged for f = 0.6 to 0.675. Without the change to month 10 the same sweep gives the result of that rule at every f (40 and 41 down to f = 0.9). The default iterate = 2 can hide this, because the second pass sees the series with the first pass's replacements.",
+      "reproduction": {
+        "code": "library(forecast)\nmk <- function(f) { v <- as.numeric(USAccDeaths); v[c(10, 40, 41)] <- v[c(10, 40, 41)] * c(1.6, 0.5, f); ts(v, frequency = 12) }\nsapply(c(0.5, 0.55, 0.6, 0.65, 0.7), function(f) paste(tsoutliers(mk(f), iterate = 1)$index, collapse = \" \"))\nmk2 <- function(f) { v <- as.numeric(USAccDeaths); v[c(40, 41)] <- v[c(40, 41)] * c(0.5, f); ts(v, frequency = 12) }\nsapply(c(0.5, 0.55, 0.6, 0.65, 0.7), function(f) paste(tsoutliers(mk2(f), iterate = 1)$index, collapse = \" \"))\nrem <- function(x) { a <- as.numeric(seasadj(mstl(x, robust = TRUE))); a - supsmu(seq_along(a), a)$y }\nr <- rem(mk(0.6))\nq <- quantile(r, c(0.25, 0.75))\nc(r40 = r[40], r41 = r[41], lower.fence = unname(q[1] - 3 * diff(q)))",
+        "observed": "> library(forecast)\n> mk <- function(f) { v <- as.numeric(USAccDeaths); v[c(10, 40, 41)] <- v[c(10, 40, 41)] * c(1.6, 0.5, f); ts(v, frequency = 12) }\n> sapply(c(0.5, 0.55, 0.6, 0.65, 0.7), function(f) paste(tsoutliers(mk(f), iterate = 1)$index, collapse = \" \"))\n[1] \"10 40 41\" \"10 40\"    \"10\"       \"10\"       \"10 40\"   \n> mk2 <- function(f) { v <- as.numeric(USAccDeaths); v[c(40, 41)] <- v[c(40, 41)] * c(0.5, f); ts(v, frequency = 12) }\n> sapply(c(0.5, 0.55, 0.6, 0.65, 0.7), function(f) paste(tsoutliers(mk2(f), iterate = 1)$index, collapse = \" \"))\n[1] \"40 41\" \"40 41\" \"40 41\" \"40 41\" \"40 41\"\n> rem <- function(x) { a <- as.numeric(seasadj(mstl(x, robust = TRUE))); a - supsmu(seq_along(a), a)$y }\n> r <- rem(mk(0.6))\n> q <- quantile(r, c(0.25, 0.75))\n> c(r40 = r[40], r41 = r[41], lower.fence = unname(q[1] - 3 * diff(q)))\n        r40         r41 lower.fence \n  -3804.550   -3532.293   -1181.884 ",
+        "expected": "Month 40 flagged in every series of the first sweep (as in the second sweep, and as for f = 0.525 to 0.575 and f >= 0.7), since it does not change and stays far beyond the fence.",
+        "script": "experiments/repro/R066.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "From the output only (the remainders and fences come from the exported mstl, seasadj and supsmu; the rule is the one that reproduces tsoutliers' result in the second sweep at every f). The flags of the first pass are not monotone in f, and an unchanged point far beyond the fence is dropped when another outlier (month 10) is present.",
+      "suggestion": "",
+      "severity": "medium",
+      "evidence": [
+        "experiments/check135-tsoutliers-probe5.R",
+        "experiments/check134-X2-log.md"
+      ]
     }
   }
 ]

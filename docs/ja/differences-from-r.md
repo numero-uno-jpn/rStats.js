@@ -46,7 +46,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0220 |  | `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | **R:** 5000<br>**rStats.js:** 617 (定義どおり) | R の誤り: 確定; 報告: R028 |
 | D0359 |  | `pbeta(-1, 0, 2)`、`pbeta(-1, 0, 0)` (形状が無限大のときも) | **R:** 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる<br>**rStats.js:** 0 | R の誤り: 確定; 報告: R036 |
 | D0898 | 1.29.0 | psmirnov の log.p | rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、「computation of exact probability failed, returning Monte Carlo approximation」と警告して、ベクトル全体を乱数による近似(B = 2000、種で変わる) に置き換えます (log(0) を失敗とみなすため)。 | R の誤り: 疑い; 報告: R046 |
-| D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js は上側の分位点を返します (p = 0.25 で 1、p > 1/2 で 0)。 | R: R 本体; R の誤り: 疑い |
+| D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js は上側の分位点を返します (p = 0.25 で 1、p > 1/2 で 0)。 | R: R 本体; R の誤り: 疑い; 報告: R036 |
 
 <a id="r-bug-data-frames"></a>
 
@@ -82,7 +82,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0990 | 1.34.0 | 2 群 (比較 1 つ) の `dunnettTest` と `williamsTest` | PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 つの比較を返します。 | R: PMCMRplus; R の誤り: 疑い |
+| D0990 | 1.34.0 | 2 群 (比較 1 つ) の `dunnettTest` と `williamsTest` | PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 つの比較を返します。 | R: PMCMRplus; R の誤り: 疑い; 報告: R063 |
 
 <a id="r-bug-effect-sizes-and-power"></a>
 
@@ -128,7 +128,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0968 | 1.34.0 | stats4 の `profile(fit, which = "名前")` | は "subscript out of bounds" で失敗します (番号だけが通ります)。`mleProfile` は番号のほか名前も受け付けます。 | R: stats4; R の誤り: 疑い |
+| D0968 | 1.34.0 | stats4 の `profile(fit, which = "名前")` | は "subscript out of bounds" で失敗します (番号だけが通ります)。`mleProfile` は番号のほか名前も受け付けます。 | R: stats4; R の誤り: 疑い; 報告: R065 |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -145,7 +145,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0962 | 1.34.0 | 平均 0 の研究がある `sm: "ROM"` の `metacont` と `sm: "MLN"` の `metamean` | meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と tau2 はその研究を除くのに、予測区間の自由度 (k - 1)、Hartung-Knapp の自由度と尺度 (k - 1 で割る)、部分群の df.Q.w は数え、trimfill は止まります ("NA/NaN/Inf in foreign function call")。rStats.js はその研究を k に数えない (k が 1 少ない) ので、予測区間と Hartung-Knapp の区間はその研究を除いたメタ分析のものになります (Q・tau2・併合値は R と同じ)。 | R: meta; R の誤り: 疑い |
+| D0962 | 1.34.0 | 平均 0 の研究がある `sm: "ROM"` の `metacont` と `sm: "MLN"` の `metamean` | meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と tau2 はその研究を除くのに、予測区間の自由度 (k - 1)、Hartung-Knapp の自由度と尺度 (k - 1 で割る)、部分群の df.Q.w は数え、trimfill は止まります ("NA/NaN/Inf in foreign function call")。rStats.js はその研究を k に数えない (k が 1 少ない) ので、予測区間と Hartung-Knapp の区間はその研究を除いたメタ分析のものになります (Q・tau2・併合値は R と同じ)。 | R: meta; R の誤り: 疑い; 報告: R064 |
 
 <a id="r-bug-estimated-marginal-means"></a>
 
@@ -173,7 +173,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0929 | 1.32.0 | 欠測のある structTS | R の `loglik` は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます(欠測 3 個の Nile: -642.118、ガウスの値は -625.528)。rStats.js はガウスの対数尤度を返します (当てはめた分散は同じ: 目的関数は R のもの)。欠測がなければ両者は等しくなります。 | R: R 本体; R の誤り: 疑い; 報告: R055 |
 | D0931 | 1.32.0 | Kalman の関数と makeArima | R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMAは非定常な AR 部分に負や無限の Pn を与え、知らない SSinit を無視する)。rStats.js: nit は -1 か 0、T・Z・V・a・P・Pn の形を確かめ、makeArima は非定常な AR 部分と知らない ssInit を誤りにします (2 つの SSinit はここでは同じ Pn)。 | R の誤り: 疑い; 報告: R056 |
 | D0933 | 1.32.0 | armaAcf と acf2Ar | R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUEで lag.max = 0 だと R が異常終了します。acf2AR は正定値でない列も受け付けます (意味のない係数)。rStats.js: 非定常な AR 部分は誤り、lagMax 0 で [1] と空の pacf、偏自己相関の絶対値が 1 に達したら誤り。armaToMa は R と同じく確かめません。 | R の誤り: 疑い; 報告: R057, R058 |
-| D0972 | 1.34.0 | 隣り合う外れ値のある季節系列での `tsoutliers` と `tsclean` | forecast の 1 回目は文書の規則どおりではありません。USAccDeaths の 10・40・41 月を 1.6・0.5・0.55 倍すると `iterate = 1` で 10・40 だけを返します (41 の残差は R 自身の robust な mstl と supsmu で -3950 で、柵 -1223 をはるかに越えます)。3 つ並ぶと何も返しません。rStats.js は規則どおりです (`iterate: 1` で 10・40・41。2・3 では両者とも 10・40・41)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) の 3e-3 の差も同じ原因と思われます。 | R: forecast; R の誤り: 調査中 |
+| D0972 | 1.34.0 | 隣り合う外れ値のある季節系列での `tsoutliers` と `tsclean` | forecast の 1 回目は文書の規則どおりではありません。USAccDeaths の 10・40・41 月を 1.6・0.5・0.55 倍すると `iterate = 1` で 10・40 だけを返します (41 の残差は R 自身の robust な mstl と supsmu で -3950 で、柵 -1223 をはるかに越えます)。3 つ並ぶと何も返しません。rStats.js は規則どおりです (`iterate: 1` で 10・40・41。2・3 では両者とも 10・40・41)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) の 3e-3 の差も同じ原因と思われます。 | R: forecast; R の誤り: 疑い; 報告: R066 |
 
 <a id="r-bug-smoothing"></a>
 

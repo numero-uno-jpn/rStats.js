@@ -535,7 +535,9 @@
         "verdict": "suspected",
         "basis": "from R's output only: an internal indexing error with two groups (one comparison)"
       },
-      "reports": [],
+      "reports": [
+        "R063"
+      ],
       "evidence": [
         "experiments/degenerate134c-htest2.R",
         "experiments/degenerate134c-htest2.json",

@@ -1230,10 +1230,12 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "from R's output only: the first pass misses a remainder far beyond the fence that R's own mstl and supsmu give; not settled without reading forecast's source"
+        "verdict": "suspected",
+        "basis": "from R's output only: with months 10, 40 and 41 scaled, month 40 (unchanged, its remainder about three times beyond the fence) is flagged or not depending on how far month 41 is scaled (not monotone); without month 10 R matches the documented rule at every factor (experiments/check135-tsoutliers-probe5.R)"
       },
-      "reports": [],
+      "reports": [
+        "R066"
+      ],
       "evidence": [
         "experiments/check134-X2-probe3.R",
         "experiments/check134-X2-probe3.json",
@@ -1241,7 +1243,9 @@
         "experiments/check134-X2-probe4.json",
         "experiments/check134-X2-log.md",
         "oracle/options134.R",
-        "test/options134.test.ts"
+        "test/options134.test.ts",
+        "experiments/check135-tsoutliers-probe5.R",
+        "experiments/check135-tsoutliers-probe5.json"
       ],
       "followUp": [],
       "review": {
@@ -1550,7 +1554,9 @@
         "verdict": "suspected",
         "basis": "from R's output only: the same study is left out of Q's df and tau2 but counted in the df of the prediction and Hartung-Knapp intervals (experiments/check134-meta1.R)"
       },
-      "reports": [],
+      "reports": [
+        "R064"
+      ],
       "evidence": [
         "experiments/check134-meta1.R",
         "experiments/check134-meta1.json",

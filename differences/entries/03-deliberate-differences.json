@@ -1794,7 +1794,9 @@
         "verdict": "suspected",
         "basis": "from R's output only: for shapes 0, 0 the upper-tail quantile is the lower-tail one"
       },
-      "reports": [],
+      "reports": [
+        "R036"
+      ],
       "evidence": [
         "experiments/degenerate134c-dist.R",
         "experiments/degenerate134c-dist.json",

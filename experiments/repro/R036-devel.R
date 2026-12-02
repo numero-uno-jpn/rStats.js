@@ -14,8 +14,12 @@ out$R036 <- local({
   steps_of_repro[[1]] <- run1(pbeta(-1, 0, 2))
   steps_of_repro[[2]] <- run1(pbeta(-1, 0, 0))
   steps_of_repro[[3]] <- run1(pbeta(-1, 2, 2))
+  steps_of_repro[[4]] <- run1(qbeta(0.25, 0, 0, lower.tail = FALSE))
+  steps_of_repro[[5]] <- run1(qbeta(0.75, 0, 0))
+  steps_of_repro[[6]] <- run1(qbeta(0.25, 0, 0))
+  steps_of_repro[[7]] <- run1(qbeta(0.25, 1e-8, 1e-8, lower.tail = FALSE))
   steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme", "urca", "tseries", "PMCMRplus", "meta")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))
