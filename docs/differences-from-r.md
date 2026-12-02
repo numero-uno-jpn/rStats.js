@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (58)
 - [Where R fails and rStats.js returns a value](#r-fails) (258)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (141)
-- [Deliberate differences](#design-choice) (442)
+- [Deliberate differences](#design-choice) (443)
 - [Behaviour matched to R](#matched) (45)
 - [Not supported](#unsupported) (25)
 - [Notes](#note) (4)
@@ -1269,6 +1269,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0870 | 1.26.0 | tt | is computed as R does (the data split at every event time, the covariate transformed at each split's stop) and agrees to 1e−15; the linear predictors are in the order of the rows, then the event times (R's own order differs). A tt function returning NaN or ±Infinity is an error. | R: base R |
 | D0872 | 1.26.0 | emmeans on Cox fits | uses the variance in units (covariates of 1e±300 give the same means and standard errors; the variance itself is outside the doubles there). A factor whose levels read as numbers is labelled with its name in contrasts (`ecog0 - ecog1`), as R, for every model. | R: emmeans |
 | D0873 | 1.26.0 | Standard errors | of coxme and frailty fits come from the scaled variance (covariates of 1e±300: exact standard errors; `vcov` itself underflows or overflows there, as coxph's). | R: coxme |
+| D0974 | 1.34.0 | `survregPredict`'s default `type` | rStats.js predicts the linear predictor (`"lp"`) when no `type` is given; R's `predict.survreg` predicts the response (`type = "response"`). Changing the default would change the result of existing code, so it is kept; pass `type: "response"` for R's default (1.34.0). | R: base R |
 
 <a id="design-choice-meta-analysis"></a>
 

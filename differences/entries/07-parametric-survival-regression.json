@@ -334,6 +334,53 @@
       ]
     },
     {
+      "id": "D0974",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`survregPredict`'s default `type`:** rStats.js predicts the linear predictor (`\"lp\"`) when no `type` is given;\n  R's `predict.survreg` predicts the response (`type = \"response\"`). Changing the default would change the result of\n  existing code, so it is kept; pass `type: \"response\"` for R's default (1.34.0).",
+        "ja": "- **`survregPredict` の既定の `type`:** rStats.js は `type` を省くと線形予測子 (`\"lp\"`) を返す。R の `predict.survreg` の\n  既定は応答 (`type = \"response\"`)。既定を変えると既存のコードの結果が変わるので残す。R の既定と同じにするには\n  `type: \"response\"` を渡す (1.34.0)。"
+      },
+      "functions": [
+        "survregPredict"
+      ],
+      "rFunctions": [
+        "predict.survreg"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check (X3, owner decision: keep the default)"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r"
+      ]
+    },
+    {
       "id": "D0657",
       "kind": "item",
       "section": {

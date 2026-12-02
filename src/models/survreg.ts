@@ -191,7 +191,11 @@ export interface SurvregResult {
  * @category Survival analysis
  */
 export interface SurvregPredictOptions {
-  /** `"lp"` (default, also `"linear"` and `"link"`): the linear predictor; `"response"`: the predicted time; `"quantile"`: quantiles of the time; `"uquantile"`: quantiles on the model's scale. */
+  /**
+   * `"lp"` (default, also `"linear"` and `"link"`): the linear predictor; `"response"`: the predicted time; `"quantile"`:
+   * quantiles of the time; `"uquantile"`: quantiles on the model's scale. R's default is `"response"`; rStats.js keeps
+   * `"lp"` so that existing code does not change (see the differences from R).
+   */
   type?: "lp" | "linear" | "link" | "response" | "quantile" | "uquantile";
   /** The probabilities of the quantile types. Default `[0.1, 0.9]`. */
   p?: number | readonly number[];

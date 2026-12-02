@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-973 entries (570 list items, 403 table rows) and 62 reports.
+974 entries (571 list items, 403 table rows) and 62 reports.
 
 ## By class
 
@@ -11,7 +11,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-inaccurate` | 141 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 258 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 58 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 442 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `design-choice` | 443 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 45 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 25 | a feature of R that rStats.js does not offer |
 | `note` | 4 | background or context, not a difference by itself |
@@ -20,7 +20,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 908 | not a question of a bug in R |
+| `n/a` | 909 | not a question of a bug in R |
 | `suspected` | 19 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 38 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-973 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+974 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -40,7 +40,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Behaviour matched to R | 37 |  |  |  |  | 37 |  |  |
 | Not supported | 27 |  |  | 1 | 15 |  | 11 |  |
 | Competing risks | 11 |  |  |  | 11 |  |  |  |
-| Parametric survival regression | 8 |  |  |  | 8 |  |  |  |
+| Parametric survival regression | 9 |  |  |  | 9 |  |  |  |
 | Sample size and power for trial designs | 8 |  |  | 4 | 4 |  |  |  |
 | Meta-analysis | 5 | 1 |  |  | 4 |  |  |  |
 | Mixed models: confint and simulate | 5 |  | 1 |  | 4 |  |  |  |
@@ -91,7 +91,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Model selection (`model-selection`) | 8 |  |  |  | 6 | 1 | 1 |  |
 | Regression (`regression`) | 66 | 4 | 8 | 1 | 49 | 3 | 1 |  |
 | Mixed models (`mixed-models`) | 42 |  | 6 |  | 34 |  | 2 |  |
-| Survival analysis (`survival-analysis`) | 75 | 2 | 15 | 2 | 53 | 1 | 2 |  |
+| Survival analysis (`survival-analysis`) | 76 | 2 | 15 | 2 | 54 | 1 | 2 |  |
 | Meta-analysis (`meta-analysis`) | 28 | 4 | 1 | 1 | 18 | 1 | 3 |  |
 | Estimated marginal means (`estimated-marginal-means`) | 16 |  | 2 | 1 | 12 |  | 1 |  |
 | Causal inference (`causal-inference`) | 35 |  | 3 |  | 31 |  | 1 |  |
@@ -110,7 +110,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 279 | 26 | 64 | 14 | 159 | 10 | 5 | 1 |
+| `base-r` | 280 | 26 | 64 | 14 | 160 | 10 | 5 | 1 |
 | `lme4` | 28 | 1 | 2 |  | 24 |  | 1 |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
 | `epiR` | 13 | 5 |  | 4 | 4 |  |  |  |
@@ -227,7 +227,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.31.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |
 | 1.32.0 | 14 |  | 1 | 5 | 7 |  | 1 |  |
 | 1.33.0 | 13 | 1 | 1 | 3 | 7 |  | 1 |  |
-| 1.34.0 | 24 | 4 | 3 | 3 | 12 | 1 | 1 |  |
+| 1.34.0 | 25 | 4 | 3 | 3 | 13 | 1 | 1 |  |
 
 ## Reports to R and package authors
 
