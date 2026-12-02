@@ -24,6 +24,8 @@ result, degenerate inputs as R treats them, a demo that runs any code, and GitHu
   Match's group sizes, glmnet's small classes, uniroot's non-convergence, ...).
 - camelCase aliases beside R's names: `ranktest`'s `pValue`, `factanal`'s `statistic`, `df` and `pValue`, the `statistic`
   of `cuminc`'s tests.
+- `ties = "ordered"` in `approx`, `spline` and `splinefun`; `regtest`'s option `ni` (the sample sizes for the predictor
+  `"ninv"`).
 - Types that public signatures already used are now exported (type only): `EtsError`, `EtsTrend`, `EtsSeason` (`/timeseries`),
   `MleParams` (`/regression`, the former internal `Params` of `mle`), `SurvregTable` (`/tests`), `FnValue` (`/numerics`)
   and `SmirnovAlternative` (`/distributions`).
@@ -46,6 +48,15 @@ result, degenerate inputs as R treats them, a demo that runs any code, and GitHu
 - `mediate`, `simSlopes`, `johnsonNeyman`, `moderatedMediation`, `sammon`, `isoMDS`, `geeAnova`, `coxmeAnova` and
   `regtest` include the warnings of the fits and computations they use; `clogit`, `ppr`, `pacf` and `survfit` with a
   Cox fit pass their warnings under their own name, and the functions that never passed them now do.
+- Input without a defined result is an error, as CONTRIBUTING's first rule says (R returns NaN, a limit or an
+  arbitrary value there): `propTest` with no successes or no failures in any group, `metacor` with a correlation of 1,
+  `betareg` with a constant response, `glmnet` with a group of one row or Poisson counts that are all 0, `lmer` with an
+  unbounded REML criterion, `splineDesign` with all knots equal, `powerRocTest` at an AUC of 0 or 1, an effect size of
+  the pwr functions solved at power = significance level, `ma`, `fourier` and `naInterp` where R refuses them, and an
+  unknown `ties` in `approx`, `spline` and `splinefun` (it was taken as "mean").
+- `glmnet` fits a constant column with a coefficient of 0, as R (it threw).
+- `balTab` treats every two-valued covariate as binary, as cobalt; `match` with `M` above the size of the other group
+  uses that size, as Matching.
 
 ### Fixed
 
@@ -58,6 +69,20 @@ result, degenerate inputs as R treats them, a demo that runs any code, and GitHu
 - `qnbinom` near the largest double returned NaN or Infinity where the answer is finite.
 - `shewhartRules` lists the violating runs in qcc's order; `ocsbCritical` follows R beyond its table (it was up to
   1.2e-3 off); `minRootModulus` is accurate at multiple roots (it lost half the digits).
+- `polyroot` gives a multiple root as one value repeated; a double root was split into two nearby real roots.
+- `regtest` uses the method and test of the rma fit it is given (it always used REML and z), and its `"ninv"` predictor
+  and `model: "lm"` were wrong; `forecastEts`'s simulated intervals use R's quantile type; `dummyCoef` with `useNa`
+  leaves only the aliased cells NA (whole interaction terms were NA).
+- `glm`'s working residuals lost their digits for fitted values near 1; `clm` could end at the optimum with NaN standard
+  errors on ordinary data; `survreg` and `tobit` took a failed Newton step for convergence; `proj` and `modelTables` of
+  a saturated `aov` gave the rows in reverse order.
+- Degenerate inputs as R treats them (found by comparing about 1,700 such cases with R): `anova` and the dfbetas of a
+  fit without residual degrees of freedom, `rlm`'s standard errors with n = p, `geeglm`'s AR-1 correlation with
+  single-row clusters, `kpssTest` on a constant series (it rejected stationarity), `moodTest` with every value tied,
+  `rma` (DL) with one study, `ar` on a series of zero variance, `stl`'s robust fit of a series with one outlier, `schur`
+  and `eigen` of a zero matrix, `boxCoxLambda` of short series, `nlminb` started at a stationary point, the RR of
+  `pairwise` with every patient an event, `netmeta`'s comparisons with a standard error of 0; R's warnings in `polr`,
+  `clm`, `survdiff`, `covRoc` and `trimWeights` where R warns.
 
 ### Tests
 
@@ -68,6 +93,9 @@ result, degenerate inputs as R treats them, a demo that runs any code, and GitHu
 - Timing checks scale with the machine and retry, so a loaded runner does not fail them; a missing fixture fails
   instead of skipping the comparison; known differences that no longer apply fail; loose tolerances tightened or
   explained.
+- Degenerate inputs (zero variances, constant data, one or two observations, groups, studies or clusters, separation,
+  ties everywhere) compared with R for every area (`test/degenerate134*-*.test.ts`), and every option that no test had
+  compared with R (`test/options134.test.ts`).
 
 ### Internal
 
