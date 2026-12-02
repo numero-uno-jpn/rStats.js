@@ -11,6 +11,7 @@ import { chol, chol2inv } from "../linalg/chol.js";
 import { ldexp } from "../internal/summary.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { uniroot } from "../internal/uniroot.js";
+import { formatDigits } from "../htest/core/simulate.js";
 import type { Sample } from "../htest/types.js";
 import { dotColumns, parseFormula, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { exprVariables } from "./formulaExpr.js";
@@ -59,7 +60,10 @@ export interface ClmOptions {
   contrasts?: Record<string, DesignContrast>;
   /** Explicit level orders (the response's too: the order of its categories). */
   levels?: Record<string, readonly string[]>;
-  /** Maximum Newton iterations. Default 200. */
+  /**
+   * Maximum Newton iterations. Default 200. A fit stopped by it with max|gradient| above 1e-6 has R's code -1 and
+   * warning; R's `clm.control(maxIter = m)` stops where `m + 1` does here (experiments/check134-final-clm.R).
+   */
   maxIter?: number;
 }
 
@@ -522,7 +526,8 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     const neg = H.length;
     code = -2; message = `Model failed to converge: degenerate Hessian with ${neg > 0 ? "negative" : ""} eigenvalues`;
   } else if (fit.status !== 0 && !singular) {
-    code = -1; message = "Model failed to converge with max|grad| above the tolerance";
+    // R's message, with max|grad| as R's format(digits = 6) (experiments/check134-final-clm.R)
+    code = -1; message = `Model failed to converge with max|grad| = ${formatDigits(gradient.reduce((m, v) => Math.max(m, Math.abs(v)), 0), 6)} (tol = 1e-06)`;
   } else if (singular) {
     code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined";
   }
@@ -563,6 +568,9 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     const rr = eigenRange(HR);
     condH = rr.max / rr.min;
   }
+  // R's warning of a fit stopped by the iteration limit (1.34.0, experiments/check134-final-clm.R; the code -1 had
+  // none). Where no step decreased the objective R's algorithm message is not known: the code's message alone
+  if (code === -1) warnings.push(`(-1) ${message}${fit.status === 1 ? " \nIn addition: iteration limit reached" : ""}`);
   if (code === 1) warnings.push(relativeNotMet
     ? "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met"
     : "(1) Hessian is numerically singular: parameters are not uniquely determined");

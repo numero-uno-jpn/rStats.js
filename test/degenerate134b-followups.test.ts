@@ -158,8 +158,6 @@ const KNOWN: Record<string, string> = {
   "clmm.mixed":
     "the between-group variance at its bound 0: R's summary has no standard errors (its Hessian is not positive definite there), rStats.js gives those of the fixed part with the variance left out, with its warning (D0861)",
   "clmm.mixed_vcov": "the variance at its bound 0: R cannot compute vcov, rStats.js leaves the variance parameter out with a warning (D0861)",
-  "aov.rep_one_level":
-    "a factor of one level: R counts its replications (4), rStats.js's replications builds the design and refuses it (\"contrasts can be applied only to factors with 2 or more levels\") (reported, X3b)",
 };
 
 describe("follow-up functions on degenerate data against R (experiments/degenerate134b-followups.R)", () => {

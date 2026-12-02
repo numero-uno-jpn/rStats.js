@@ -531,7 +531,13 @@ export function pairwise(data: { treat: readonly string[]; studlab: readonly str
       else {
         const t = anyEdge ? incr : 0; const x1 = data.event![i]! + t, x2 = data.event![j]! + t;
         if (sm === "OR") { const m1 = data.n[i]! + 2 * t, m2 = data.n[j]! + 2 * t; te = Math.log(x1 / (m1 - x1)) - Math.log(x2 / (m2 - x2)); se = Math.sqrt(1 / x1 + 1 / (m1 - x1) + 1 / x2 + 1 / (m2 - x2)); }
-        else if (sm === "RR") { const m1 = data.n[i]! + t, m2 = data.n[j]! + t; te = Math.log(x1 / m1) - Math.log(x2 / m2); se = Math.sqrt(1 / x1 - 1 / m1 + 1 / x2 - 1 / m2); }
+        else if (sm === "RR") {
+          const m1 = data.n[i]! + t, m2 = data.n[j]! + t; te = Math.log(x1 / m1) - Math.log(x2 / m2);
+          // both arms with only events: R's variance is 1/e - 1/(n + incr) per arm (the event counts not incremented;
+          // 1/x - 1/m would be 0), found from designed probes (sizes 5, 10, 20, incr 0.5 and 0.1; 1.34.0,
+          // experiments/check134-final-pairwise-rr.R); otherwise 1/x - 1/m (an arm with only events then adds 0, as R)
+          se = ei === data.n[i] && ej === data.n[j] ? Math.sqrt(1 / ei! - 1 / m1 + 1 / ej! - 1 / m2) : Math.sqrt(1 / x1 - 1 / m1 + 1 / x2 - 1 / m2);
+        }
         else { const m1 = data.n[i]! + 2 * t, m2 = data.n[j]! + 2 * t; te = data.event![i]! / data.n[i]! - data.event![j]! / data.n[j]!; se = Math.sqrt((x1 * (m1 - x1)) / m1 ** 3 + (x2 * (m2 - x2)) / m2 ** 3); }
       }
       out.TE.push(te); out.seTE.push(se); out.treat1.push(data.treat[i]!); out.treat2.push(data.treat[j]!); out.studlab.push(s);

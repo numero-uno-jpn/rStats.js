@@ -74,10 +74,9 @@ add("pairwise.all_both", () => pwv({ ...P, event: [20, 20] }, "RR"));
 add("pairwise.zero_rd", () => pwv({ ...P, event: [0, 0] }, "RD"));
 add("pairwise.sd0", () => pwv({ ...P, mean: [5, 4], sd: [0, 0] }, "MD"));
 
-const KNOWN: Record<string, string> = {
-  "pairwise.all_both":
-    "a risk ratio of two arms with only events: R's standard error 0.0494 (its correction of the all-event arms, not found from the output of one case), rStats.js 0 (reported, X3b)",
-};
+// (pairwise.all_both, a risk ratio of two arms with only events, agrees since 1.34.0 final:
+// experiments/check134-final-pairwise-rr.R and test/pairwiseRr134.test.ts)
+const KNOWN: Record<string, string> = {};
 
 describe("netmeta on degenerate networks against R (experiments/degenerate134b-netmeta.R)", () => {
   it("every call: R's values and warnings, an error where R errors, the listed differences", () => {

@@ -549,9 +549,10 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     expect(dots.warnings).toEqual([R5.p2dots.warnings]);
     expect(() => powerRocTest({ A1: 1, B1: 1 } as never, { ncontrols: 60, ncases: 50 })).toThrow(R5.p2missing.error);
     expect(() => powerRocTest(r1, r2, { partialAuc: [1, 0.8], correct: true })).toThrow(R5.pow_spc.error);
-    // R: a level of 1.68 and "AUC could not be solved"; here errors; a perfect curve: power 1 (R: NaN)
+    // R: a level of 1.68 and "AUC could not be solved"; here errors; a perfect curve: an error (R: NaN; 1.34.0, the
+    // variance under the alternative is 0)
     expect(() => powerRocTest({ auc: 0.6, ncontrols: 30, ncases: 25, sigLevel: null, power: 0.99 })).toThrow(/no significance level/);
     expect(() => powerRocTest({ ncontrols: 3, ncases: 2, power: 0.99 })).toThrow(/AUC could not be solved/);
-    expect(powerRocTest(roc({ controls: [1, 2, 3], cases: [4, 5, 6] })).power).toBe(1);
+    expect(() => powerRocTest(roc({ controls: [1, 2, 3], cases: [4, 5, 6] }))).toThrow(/variance under the alternative is 0/);
   });
 });

@@ -347,7 +347,9 @@ const LMER_UNSUPPORTED = ["weights", "offset", "subset", "naAction", "na.action"
  * The covariance parameters θ are the lower triangles of the relative covariance factors of the terms; the estimate
  * is the exact minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically
  * differ in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.
- * The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
+ * Where the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and
+ * the residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that
+ * depends on the case). The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
  *
  * The functions that take the fit ({@link lmerSummary}, {@link lmerAnova}, {@link lmerContest} and the others) need
  * the object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the

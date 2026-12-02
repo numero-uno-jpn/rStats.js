@@ -114,7 +114,7 @@ add("ppr.five_obs", () => pp(ppr(X2.slice(0, 5), X2.slice(0, 5).map((r) => r[0]!
 const D0902 = "loess's statistics are exact (D0902): R's default approximates one.delta and two.delta, 3% off at n = 8 (the fitted values agree)";
 const D0946 = "ppr's search is rStats.js's own (D0946): both fit (the fitted values agree), the projection's scale and the direction along a constant column differ";
 const known: Record<string, string> = {
-  "sdesign.all_knots_equal": "knots all equal leave no interval, and the basis is not defined there: R gives the first function 1, rStats.js 0 for all (proposed difference)",
+  "sdesign.all_knots_equal": "knots all equal leave no interval, and the basis is not defined there: R gives the first function 1, rStats.js throws (design rule 1, the owner's decision of 2026-12-02; proposed difference)",
   "loess.degree0": D0902,
   "loess.symmetric_const": D0902,
   "loess.symmetric_line": D0902,

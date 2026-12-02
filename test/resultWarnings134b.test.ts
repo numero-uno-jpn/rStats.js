@@ -174,18 +174,52 @@ describe("mle methods: the square root of a negative variance (experiments/check
   });
 });
 
-describe("rqAnova: its covariance's warnings, as summary.rq's (experiments/check134-C2-misc2.json)", () => {
+describe("rqAnova: its covariance's warnings, as summary.rq's (experiments/check134-C2-misc2.json, check134-final-rq.json)", () => {
+  const r = C2("misc2");
+  const f = JSON.parse(readFileSync(new URL("../experiments/check134-final-rq.json", import.meta.url), "utf8")) as Record<string, any>;
+  const YR = [1.2, 1.9, 3.2, 3.8, 5.1, 6.3, 6.8, 8.4, 9.1, 9.7];
+  const dat = (n: number) => {
+    const x = Array.from({ length: n }, (_, i) => i + 1);
+    return { y: YR.slice(0, n), x, z: x.map((v) => (v * 7) % 5) };
+  };
   it("keeps the fits' warnings, adds its own and passes them once under its name", () => {
-    const dn = { x: Array.from({ length: 20 }, (_, i) => i + 1), y: [1, 3, 2, 5, 4, 6, 8, 7, 9, 12, 10, 11, 14, 13, 15, 17, 16, 18, 20, 19] };
-    const h = rq("y ~ x", dn, { tau: [0.1, 0.5, 0.9] });
+    const h = rq("y ~ x", dat(6), { tau: [0.2, 0.5] });
+    expect(h.warnings).toEqual(f.n6_t20_50.fit.warnings);
     const own = rqSummary(h, { se: "nid" }).warnings.filter((w) => w.endsWith("non-positive fis"));
-    expect(own.length).toBeGreaterThan(0);
-    expect(rqAnova(h).warnings).toEqual([...h.warnings, ...own]);
+    expect(own).toEqual(f.n6_t20_50.summary.warnings);
+    expect(rqAnova(h).warnings).toEqual([...h.warnings, ...f.n6_t20_50.anova.warnings]);
+    expect((rqAnova(h) as { statistic: number }).statistic).toBeCloseTo(f.n6_t20_50.anova.value[2], 10);
     expect(handled(() => rqAnova(h))).toEqual(own.map((w) => `rqAnova: ${w}`));
-    expect(handled(() => rqAnova(h, false))).toEqual(own.map((w) => `rqAnova: ${w}`));
+    expect(handled(() => rqAnova(h, false))).toEqual(f.n6_t20_50.anova_sep.warnings.map((w: string) => `rqAnova: ${w}`));
+    // nested: the fits' "Solution may be nonunique", then the covariance's count (the F of n = 6 is at another vertex
+    // of the nonunique refit, so only the warnings are compared there)
+    for (const [nm, n] of [["n7_t50", 7], ["n6_t50", 6], ["n10_t30", 10]] as const) {
+      const d = dat(n), tau = nm === "n10_t30" ? 0.3 : 0.5;
+      const big = rq("y ~ x + z", d, { tau }), small = rq("y ~ x", d, { tau });
+      expect([big.warnings, small.warnings]).toEqual([f[`nested_${nm}`].fit_warnings.big, f[`nested_${nm}`].fit_warnings.small]);
+      const a = rqAnova(big, small) as { statistic: number; warnings: string[] };
+      expect(a.warnings).toEqual(f[`nested_${nm}`].anova.warnings);
+      if (nm !== "n6_t50") expect(a.statistic).toBeCloseTo(f[`nested_${nm}`].anova.value[2], 10);
+    }
     const dq = { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], z: [2, 1, 4, 3, 6, 5, 8, 7, 10, 9, 12, 11],
       y: [1.2, 2.1, 2.9, 4.3, 5.1, 5.8, 7.4, 8.0, 8.8, 10.4, 11.1, 11.8] };
-    expect(rqAnova(rq("y ~ x + z", dq), rq("y ~ x", dq)).warnings).toEqual([]);
+    const [dqBig, dqSmall] = [rq("y ~ x + z", dq), rq("y ~ x", dq)];
+    expect([dqBig.warnings, dqSmall.warnings]).toEqual([f.dq_fits.big.warnings, f.dq_fits.small.warnings]);
+    expect(rqAnova(dqBig, dqSmall).warnings).toEqual([...f.dq_fits.big.warnings, ...r.anova_nested.warnings]);
+    expect(handled(() => rqAnova(dqBig, dqSmall))).toEqual([]);
+  });
+  it("stops where R's covariance is singular (R: \"singular matrix in 'backsolve'\" after its warning)", () => {
+    expect(r.anova_n20.error).toMatch(/singular matrix/);
+    expect(r.summary_n20.error).toMatch(/singular matrix/);
+    const dn = { x: Array.from({ length: 20 }, (_, i) => i + 1), y: [1, 3, 2, 5, 4, 6, 8, 7, 9, 12, 10, 11, 14, 13, 15, 17, 16, 18, 20, 19] };
+    const h = rq("y ~ x", dn, { tau: [0.1, 0.5, 0.9] });
+    expect(() => rqSummary(h, { se: "nid" })).toThrow(/singular covariance matrix/);
+    expect(() => rqAnova(h)).toThrow(/singular covariance matrix/);
+    expect(() => rqAnova(h, false)).toThrow(/singular covariance matrix/);
+    expect(r.summary_ties_taus.error).toMatch(/singular matrix/);
+    const gq = rq("y ~ x", { x: [1, 1, 2, 2, 3, 3, 4, 4], y: [1, 2, 2, 3, 3, 4, 4, 5] }, { tau: [0.25, 0.5] });
+    expect(() => rqSummary(gq, { se: "nid" })).toThrow(/singular covariance matrix/);
+    expect(() => rqAnova(gq)).toThrow(/singular covariance matrix/);
   });
 });
 
@@ -206,8 +240,9 @@ describe("functions that did not pass their warnings to the handler", () => {
     expect(handled(() => modelTables(aov("y ~ g", d) as never, d, { se: true }))).toEqual(["modelTables: Design is unbalanced - use se.contrast() for se's"]);
     expect(handled(() => replications("y ~ a + x", { y: [1, 2, 3, 4], a: ["p", "p", "q", "q"], x: [1, 2, 3, 4] })))
       .toEqual(["replications: non-factors ignored: x"]);
-    const h = rq("y ~ x", { x: Array.from({ length: 20 }, (_, i) => i + 1), y: [1, 3, 2, 5, 4, 6, 8, 7, 9, 12, 10, 11, 14, 13, 15, 17, 16, 18, 20, 19] }, { tau: [0.1, 0.5, 0.9] });
+    const h = rq("y ~ x", { x: [1, 2, 3, 4, 5, 6], y: [1.2, 1.9, 3.2, 3.8, 5.1, 6.3] }, { tau: [0.2, 0.5] });
     const s = rqSummary(h, { se: "nid" });
+    expect(s.warnings).toEqual(["2 non-positive fis"]);
     expect(handled(() => rqSummary(h, { se: "nid" }))).toEqual(s.warnings.map((w) => `rqSummary: ${w}`));
   });
   it("clogit, survfit and pacf pass their own warnings under their names, not those of the functions they call", () => {

@@ -99,8 +99,8 @@ export interface SplineDesignOptions {
  * splineDesign([1, 2, 3, 4, 5, 6, 7, 8, 9], [4, 5]); // [[0.16667, 0.66667, 0.16667, 0, 0], [0, 0.16667, 0.66667, 0.16667, 0]]
  * ```
  *
- * @throws RangeError for missing values, too few knots, an invalid ord or derivs, or x outside the inner knots without
- *   outerOk.
+ * @throws RangeError for missing values, too few knots, knots all equal (no interval: the B-splines are not defined;
+ *   R returns a row), an invalid ord or derivs, or x outside the inner knots without outerOk.
  * @category Smoothing
  */
 export function splineDesign(knots: readonly number[], x: readonly number[], options: SplineDesignOptions = {}): number[][] {
@@ -111,6 +111,9 @@ export function splineDesign(knots: readonly number[], x: readonly number[], opt
   if (t.some((v) => Number.isNaN(v)) || x.some((v) => Number.isNaN(v))) throw new RangeError("missing values in 'knots' or 'x'");
   if (!Number.isInteger(ord) || ord < 1 || ord > nk) throw new RangeError("'ord' must be positive integer, at most the number of knots");
   if (nk < 2 * ord - 1) throw new RangeError(`need at least 2*ord -1 (=${2 * ord - 1}) knots`);
+  // knots all equal leave no interval, and the B-splines are not defined there (design rule 1; R returns the first
+  // function 1 and the others 0 at that point, 1.34.0, experiments/degenerate134c-smooth.R)
+  if (t[0] === t[nk - 1]) throw new RangeError("the knots are all equal: there is no interval on which the B-splines are defined");
   const d0 = options.derivs ?? 0;
   const derivs = typeof d0 === "number" ? [d0] : Array.from(d0);
   if (derivs.length === 0 || derivs.length > Math.max(x.length, 1)) throw new RangeError("length of 'derivs' is larger than length of 'x'");

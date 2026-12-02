@@ -117,7 +117,7 @@ add("approx.two_rule2", () => ap(approx([1, 2], [3, 5], { xout: [0, 1.5, 3], rul
 add("approx.one_linear", () => ap(approx([1], [3], { xout: [1] })));
 add("approx.one_constant", () => ap(approx([1], [3], { xout: [0, 1, 2], method: "constant", rule: 2 })));
 add("approx.dup_mean", () => ap(approx([1, 1, 2], [2, 4, 6], { xout: [1, 1.5, 2] })));
-add("approx.dup_ordered", () => ap(approx([1, 1, 2], [2, 4, 6], { xout: [1, 1.5, 2], ties: "ordered" as never })));
+add("approx.dup_ordered", () => ap(approx([1, 1, 2], [2, 4, 6], { xout: [1, 1.5, 2], ties: "ordered" })));
 add("approx.all_equal", () => ap(approx([1, 1, 1], [2, 4, 6], { xout: [1] })));
 add("approx.all_equal_constant", () => ap(approx([1, 1, 1], [2, 4, 6], { xout: [0, 1, 2], method: "constant", rule: 2 })));
 add("approx.const_y", () => ap(approx([1, 2, 3, 4], [2, 2, 2, 2], { xout: [1.5, 3.5] })));
@@ -278,7 +278,6 @@ add("decomp.lu_singular3", () => lud(S3));
 const known: Record<string, string> = {
   "integrate.both_inf_same": "between equal infinite limits the integral is 0 (src/numerics/integrate.ts); R integrates over (-Inf, Inf) and fails (D0374)",
   "nlminb.at_min": "a start at the minimum of a quadratic: R's PORT ends with 'function evaluation limit reached without convergence (9)'; rStats.js converges at the start (5) (D0915; proposed addition)",
-  "approx.dup_ordered": "ties = 'ordered' (keep tied x as given) is not implemented: a RangeError (it was taken as 'mean'; proposed difference)",
   "eigen.zero_vectors": "the eigenvectors of a repeated eigenvalue are not unique: rStats.js's basis of the zero matrix is the identity, R's LAPACK gives (0, 1) and (-1, 0) (D0569: EISPACK's algorithms, values agree)",
 };
 

@@ -35,6 +35,9 @@ const ALLOWED_PACKAGES = new Set([
   "stats4",
   // the reference packages of the reports to package authors (issue #579; differences/reports.json)
   "Exact", "dunn.test", "nortest", "psych", "expm",
+  // pwr (the power calculations of src/htest/pwr.ts; in the oracle image since its oracle/pwr.R), allowed in the
+  // experiments for the degenerate inputs of 1.34.0 (the owner's decision of 2026-12-02)
+  "pwr",
 ]);
 
 /**
@@ -46,6 +49,9 @@ const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly", "boschloo"]);
 
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [
+  // pwr (1.34.0): its exported functions
+  "ES.h", "ES.w1", "ES.w2", "cohen.ES", "plot.power.htest", "pwr.2p.test", "pwr.2p2n.test", "pwr.anova.test",
+  "pwr.chisq.test", "pwr.f2.test", "pwr.norm.test", "pwr.p.test", "pwr.r.test", "pwr.t.test", "pwr.t2n.test",
   // BiasedUrn (the noncentral hypergeometric distributions, rma.glmm's CM.EL, 1.27.0): its exported functions
   "dFNCHypergeo", "dMFNCHypergeo", "dMWNCHypergeo", "dWNCHypergeo", "maxHypergeo", "maxMHypergeo", "meanFNCHypergeo",
   "meanMFNCHypergeo", "meanMWNCHypergeo", "meanWNCHypergeo", "minHypergeo", "minMHypergeo", "modeFNCHypergeo",

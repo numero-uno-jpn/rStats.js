@@ -1,0 +1,38 @@
+# oracle-platform: amd64
+# R's values of the experiments of 1.34.0 final (pwr's power calculations on degenerate data:
+# experiments/check134-final-log.md) for test/fixtures/degenerate134d.json, read by test/degenerate134d-pwr.test.ts
+# through test/helpers/degenerate.ts.
+# As oracle/rest133.R: each experiment is copied unchanged to oracle/_<name>.R (checked with
+# scripts/r-experiment-check.mjs as the experiments) and run here as it was run then (x86_64 R 4.6.2, LANGUAGE=en), each
+# in a process of its own; its output, one JSON document, goes into the fixture unchanged under "experiments". Every
+# call of an experiment records R's value (numbers as "%.17g" strings, "NA", "NaN", "Inf"), its warnings, or its error.
+NAMES <- c("degenerate134d-pwr")
+rscript <- file.path(R.home("bin"), "Rscript")
+parts <- character(0)
+for (nm in NAMES) {
+  txt <- system2(rscript, file.path("/oracle", paste0("_", nm, ".R")), stdout = TRUE, env = "LANGUAGE=en")
+  if (!is.null(attr(txt, "status"))) stop(nm, ": exit status ", attr(txt, "status"))
+  docs <- trimws(unlist(strsplit(paste(txt, collapse = "\n"), "\n")))
+  docs <- docs[docs != ""]
+  if (length(docs) != 1) stop(nm, ": ", length(docs), " documents (one JSON document expected)")
+  parts <- c(parts, sprintf("    %s: %s", as.character(jsonlite::toJSON(nm, auto_unbox = TRUE)), docs))
+  cat(sprintf("%s: 1 document\n", nm))
+}
+pk <- c("jsonlite", "pwr")
+packages <- vapply(pk, function(p) as.character(packageVersion(p)), "")
+tj <- function(x) jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA)
+lines <- c(
+  "{",
+  sprintf('  "function": %s,', tj("degenerate134d")),
+  sprintf('  "r_version": %s,', tj(R.version.string)),
+  sprintf('  "arch": %s,', tj(R.version$arch)),
+  sprintf('  "packages": %s,', tj(as.list(packages))),
+  sprintf('  "generated": %s,', tj(format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"))),
+  sprintf('  "sources": %s,', tj(as.list(setNames(paste0("experiments/", NAMES, ".R"), NAMES)))),
+  '  "experiments": {',
+  paste0(parts, c(rep(",", length(parts) - 1), "")),
+  "  }",
+  "}"
+)
+writeLines(lines, "/out/degenerate134d.json")
+cat(sprintf("degenerate134d: %d experiments -> /out/degenerate134d.json (%s)\n", length(NAMES), R.version.string))

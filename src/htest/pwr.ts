@@ -212,6 +212,18 @@ function esInterval(alt: Alternative, two: [number, number]): [number, number] {
   return alt === "two.sided" ? two : alt === "less" ? [-10, 5] : [-5, 10];
 }
 
+/**
+ * The effect size for a power, by uniroot on [lower, upper], for the tests whose power at an effect of 0 is the level
+ * (the two-sided normal tests, the chi-squared test). A power at or below the level is reached only at an effect of 0,
+ * outside the interval, where the power is flat: the rounding of the power near the lower end made uniroot return
+ * that end (1e-10) as the root; pwr's power there is a few ulps above the level and its uniroot stops with
+ * "f() values at end points not of opposite sign", as here (1.34.0, experiments/degenerate134d-pwr.R)
+ */
+function solveEffect(f: (x: number) => number, lower: number, upper: number, power: number, sigLevel: number, twoSided: boolean): number {
+  if (twoSided && power <= sigLevel) throw new RangeError("f() values at end points not of opposite sign");
+  return solveFor(f, lower, upper);
+}
+
 /** The power of a t test with nu degrees of freedom and noncentrality ncp, by pwr's rejection regions */
 function tPower(nu: number, ncp: number, sig: number, alt: Alternative): number {
   if (alt === "less") return ptNcp(qt(sig, nu) as number, nu, ncp, true);
@@ -466,7 +478,7 @@ function normalTest(
   if (isUnknown(power)) power = powerOf(es!, n!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(es)) es = solveFor((x) => powerOf(x, n!, sigLevel!) - target, ...esInterval(alt, [esLower, 10]));
+    if (isUnknown(es)) es = solveEffect((x) => powerOf(x, n!, sigLevel!) - target, ...esInterval(alt, [esLower, 10]), target, sigLevel!, alt === "two.sided");
     else if (isUnknown(n)) n = solveFor((x) => powerOf(es!, x, sigLevel!) - target, nLower, 1e9);
     else sigLevel = solveFor((x) => powerOf(es!, n!, x) - target, 1e-10, 1 - 1e-10);
   }
@@ -661,7 +673,7 @@ export function pwr2p2nTest(options: Pwr2p2nTestOptions = {}): Pwr2p2nTestResult
   if (isUnknown(power)) power = powerOf(h!, n1!, n2!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(h)) h = solveFor((x) => powerOf(x, n1!, n2!, sigLevel!) - target, ...esInterval(alt, [1e-10, 10]));
+    if (isUnknown(h)) h = solveEffect((x) => powerOf(x, n1!, n2!, sigLevel!) - target, ...esInterval(alt, [1e-10, 10]), target, sigLevel!, alt === "two.sided");
     else if (isUnknown(n1)) n1 = solveFor((x) => powerOf(h!, x, n2!, sigLevel!) - target, 2 + 1e-10, 1e9);
     else if (isUnknown(n2)) n2 = solveFor((x) => powerOf(h!, n1!, x, sigLevel!) - target, 2 + 1e-10, 1e9);
     else sigLevel = solveFor((x) => powerOf(h!, n1!, n2!, x) - target, 1e-10, 1 - 1e-10);
@@ -843,7 +855,7 @@ export function pwrChisqTest(options: PwrChisqTestOptions): PwrChisqTestResult {
   if (isUnknown(power)) power = powerOf(w!, N!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(w)) w = solveFor((x) => powerOf(x, N!, sigLevel!) - target, 1e-10, 1e9);
+    if (isUnknown(w)) w = solveEffect((x) => powerOf(x, N!, sigLevel!) - target, 1e-10, 1e9, target, sigLevel!, true);
     else if (isUnknown(N)) N = solveFor((x) => powerOf(w!, x, sigLevel!) - target, 1 + 1e-10, 1e9);
     else sigLevel = solveFor((x) => powerOf(w!, N!, x) - target, 1e-10, 1 - 1e-10);
   }

@@ -13,9 +13,9 @@
 // results there are not what the help page describes: Decisions 1).
 import { qrQty, qrQy } from "../linalg/qr.js";
 import { design, type Design } from "./modelMatrix.js";
-import { parseFormula } from "./formula.js";
+import { parseFormula, termsOf } from "./formula.js";
 import type { LmFormulaResult } from "./lm.js";
-import type { DataFrame, FrameVariable } from "./modelFrame.js";
+import { modelFrame, type DataFrame, type FrameVariable } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
 import type { AovStrataFit } from "./aovStrata.js";
 import { strataProjections, strataSeContrast, strataSigma, strataState, type StrataState } from "./aovStrataTables.js";
@@ -470,7 +470,14 @@ export interface ReplicationsResult {
  * @category Linear models and ANOVA
  */
 export function replications(formula: string, data: DataFrame): ReplicationsResult {
-  const d = design(parseFormula(formula), data, { dropUnusedLevels: true });
+  const parsed = parseFormula(formula);
+  // the terms and the model frame only: a factor of one level has its count, as R (the model matrix's contrasts
+  // refused it; 1.34.0, experiments/degenerate134b-followups.R). A formula with calls (log(x)) goes through design,
+  // which evaluates them
+  const t0 = termsOf(parsed, Object.keys(data));
+  const d = t0.variables.every((v) => Object.hasOwn(data, v))
+    ? { terms: t0, frame: modelFrame(data, t0.variables, { dropUnusedLevels: true }) }
+    : design(parsed, data, { dropUnusedLevels: true });
   const t = d.terms;
   // (a response repeated on the right is a term here, as R's: a numeric one is ignored with the warning)
   const terms = t.terms.map((vars, j) => ({ vars, label: t.termLabels[j]! }));
