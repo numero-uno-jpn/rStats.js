@@ -91,9 +91,9 @@ export interface NetmetaResult {
   "lower.random": TreatmentMatrix;
   /** The upper bounds of the random-effects intervals (at `levelMa`). */
   "upper.random": TreatmentMatrix;
-  /** The lower bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal). */
+  /** The lower bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal; NaN when df.Q is below 2). */
   "lower.predict": TreatmentMatrix;
-  /** The upper bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal). */
+  /** The upper bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal; NaN when df.Q is below 2). */
   "upper.predict": TreatmentMatrix;
   /** The direct (pairwise) common-effect estimates (NaN without direct evidence). */
   "TE.direct.common": TreatmentMatrix;
@@ -185,6 +185,14 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
   checkOptions(options, NETMETA_KEYS, "netmeta"); // generated: option-keys.mjs
   const m = TE.length;
   if (![seTE, treat1, treat2, studlab].every((x) => x.length === m)) throw new RangeError("netmeta: the inputs must have the same length");
+  // a comparison with TE or seTE missing (NaN) or seTE 0 is left out with netmeta's warning (it was an error; 1.34.0,
+  // experiments/check134-X3b-log.md)
+  const left = Array.from({ length: m }, (_, i) => i).filter((i) => Number.isNaN(TE[i]!) || Number.isNaN(seTE[i]!) || seTE[i] === 0);
+  if (left.length > 0) {
+    const keep = (x: readonly (number | string)[]) => x.filter((_, i) => !left.includes(i));
+    const r = unreported(() => netmeta(keep(TE) as number[], keep(seTE) as number[], keep(treat1) as string[], keep(treat2) as string[], keep(studlab) as string[], options));
+    return reported("netmeta", { ...r, warnings: ["Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.", ...r.warnings] });
+  }
   for (let i = 0; i < m; i++) {
     if (!(Number.isFinite(TE[i]!) && seTE[i]! > 0)) throw new RangeError("netmeta: TE must be finite and seTE positive");
     if (treat1[i] === treat2[i]) throw new RangeError("netmeta: treat1 and treat2 must differ");
@@ -224,7 +232,9 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
   const z = qnorm(0.5 + levelMa / 2) as number; const levelPredict = options.levelPredict ?? 0.95;
   const te = (f: Fit) => (i: number, j: number): number => f.theta[i]! - f.theta[j]!;
   const se = (f: Fit) => (i: number, j: number): number => (i === j ? 0 : Math.sqrt(Math.max(0, f.Lp[i]![i]! + f.Lp[j]![j]! - 2 * f.Lp[i]![j]!)));
-  const tp = dfQ > 0 ? qt1(0.5 + levelPredict / 2, dfQ, true, false) : NaN;
+  // (no prediction interval with df.Q below 2, the diagonal NaN too, as netmeta: a tree, two studies of one comparison,
+  // a single loop gave limits from t on 1 df; 1.34.0, experiments/check134-X3b-log.md)
+  const tp = dfQ >= 2 ? qt1(0.5 + levelPredict / 2, dfQ, true, false) : NaN;
   const direct = (add: number): { te: TreatmentMatrix; se: TreatmentMatrix } => {
     const T = matOf(trts, () => NaN), S = matOf(trts, () => NaN);
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
@@ -252,7 +262,7 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
     trts, studlab: [...studlab], treat1: [...treat1], treat2: [...treat2], TE: [...TE], seTE: [...seTE], k, n, m,
     "TE.common": matOf(trts, tC), "seTE.common": matOf(trts, sC), "lower.common": matOf(trts, (i, j) => tC(i, j) - z * sC(i, j)), "upper.common": matOf(trts, (i, j) => tC(i, j) + z * sC(i, j)),
     "TE.random": matOf(trts, tR), "seTE.random": matOf(trts, sR), "lower.random": matOf(trts, (i, j) => tR(i, j) - z * sR(i, j)), "upper.random": matOf(trts, (i, j) => tR(i, j) + z * sR(i, j)),
-    "lower.predict": matOf(trts, (i, j) => (i === j ? 0 : tR(i, j) - tp * Math.sqrt(sR(i, j) ** 2 + tau2))), "upper.predict": matOf(trts, (i, j) => (i === j ? 0 : tR(i, j) + tp * Math.sqrt(sR(i, j) ** 2 + tau2))),
+    "lower.predict": matOf(trts, (i, j) => (i === j && !Number.isNaN(tp) ? 0 : tR(i, j) - tp * Math.sqrt(sR(i, j) ** 2 + tau2))), "upper.predict": matOf(trts, (i, j) => (i === j && !Number.isNaN(tp) ? 0 : tR(i, j) + tp * Math.sqrt(sR(i, j) ** 2 + tau2))),
     "TE.direct.common": dC.te, "seTE.direct.common": dC.se, "TE.direct.random": dR.te, "seTE.direct.random": dR.se,
     // without heterogeneity degrees of freedom (a star of single studies) tau2 is not estimable: NaN as R's NA, the
     // random-effects results those of tau2 = 0 (log 109)
@@ -511,7 +521,13 @@ export function pairwise(data: { treat: readonly string[]; studlab: readonly str
     const anyEdge = data.event ? idx.some((i) => data.event![i] === 0 || data.event![i] === data.n[i]) : false;
     for (let a = 0; a < idx.length; a++) for (let b = a + 1; b < idx.length; b++) {
       const i = idx[a]!, j = idx[b]!; let te: number, se: number;
-      if (sm === "MD") { te = data.mean![i]! - data.mean![j]!; se = Math.sqrt(data.sd![i]! ** 2 / data.n[i]! + data.sd![j]! ** 2 / data.n[j]!); }
+      // (as R: a mean difference of standard deviations 0 has no standard error; an odds ratio of two arms without
+      // events, or with only events, and a risk ratio of two arms without events have no estimate; 1.34.0,
+      // experiments/check134-X3b-log.md)
+      const ei = data.event?.[i], ej = data.event?.[j];
+      if (sm === "MD") { te = data.mean![i]! - data.mean![j]!; se = Math.sqrt(data.sd![i]! ** 2 / data.n[i]! + data.sd![j]! ** 2 / data.n[j]!); if (se === 0) se = NaN; }
+      else if ((sm === "OR" || sm === "RR") && ei === 0 && ej === 0) { te = NaN; se = NaN; }
+      else if (sm === "OR" && ei === data.n[i] && ej === data.n[j]) { te = NaN; se = NaN; }
       else {
         const t = anyEdge ? incr : 0; const x1 = data.event![i]! + t, x2 = data.event![j]! + t;
         if (sm === "OR") { const m1 = data.n[i]! + 2 * t, m2 = data.n[j]! + 2 * t; te = Math.log(x1 / (m1 - x1)) - Math.log(x2 / (m2 - x2)); se = Math.sqrt(1 / x1 + 1 / (m1 - x1) + 1 / x2 + 1 / (m2 - x2)); }

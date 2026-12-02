@@ -219,8 +219,6 @@ const KNOWN: Record<string, string> = {
   "glm.sep.influence": SEP,
   "glm.sep.predict": SEP,
   "glm.sep.confint": "R's limits on separated data are artifacts of its grid; rStats.js NaN (D0470)",
-  "glm.quasi.influence":
-    "the working residual of a row fitted at 1 - 1e-18: rStats.js's y - mu cancels (34.6, the truth 1 / mu = 1), R's clamped mu gives 1 (reported, X3)",
   "glm.quasi.confint": "R's limits on separated data are artifacts of its grid; rStats.js NaN (D0470)",
   "glm.all1.confint": "R fails (its spline has too few points); rStats.js NaN for limits that do not exist (D0470)",
   "glm.pois0.confint": "R fails to refit; rStats.js NaN (D0470)",

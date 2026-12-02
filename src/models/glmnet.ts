@@ -438,6 +438,8 @@ const GROUPED_ENFORCED = "Option grouped=FALSE enforced in cv.glmnet, since < 3 
 const FEW_IN_CLASS = "one multinomial or binomial class has fewer than 8  observations; dangerous ground";
 /** glmnet's error on a binomial or multinomial class with 1 or 0 observations (R's text) */
 const ONE_IN_CLASS = "one multinomial or binomial class has 1 or 0 observations; not allowed";
+/** glmnet's error when every column is constant (R's text, without its "from glmnet C++ code (error code 7777)") */
+const ALL_CONSTANT = "All used predictors have zero variance";
 
 function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], options: GlmnetOptions = {}): GlmnetScalarResult {
   const n = y.length, p = x[0]?.length ?? 0;
@@ -466,13 +468,17 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   if (penalty.some(v => !(v >= 0) || !Number.isFinite(v)) || sum(penalty) <= 0) throw new RangeError("invalid penalty.factor");
   const pf = penalty.map(v => v * p / sum(penalty));
   const xMean = Array.from({ length: p }, (_, j) => intercept ? mean(x.map(r => r[j]!), w) : 0);
+  // A constant column (of weighted variance 0) is left out of the fit with the coefficient 0, as R's glmnet; when every
+  // column is constant, R's error (1.34.0, experiments/check134-X3b-log.md)
+  const constant = Array.from({ length: p }, (_, j) => x.every(r => r[j] === x[0]![j]));
   const xScale = Array.from({ length: p }, (_, j) => {
     let v = 0; for (let i = 0; i < n; i++) v += w[i]! * (x[i]![j]! - xMean[j]!) ** 2;
     const s = Math.sqrt(v / n);
-    if (!(s > 0)) throw new RangeError("x contains a constant column");
-    return options.standardize === false ? 1 : s;
+    if (!(s > 0)) constant[j] = true;
+    return options.standardize === false || constant[j] ? 1 : s;
   });
-  const xs = x.map(r => r.map((v, j) => (v - xMean[j]!) / xScale[j]!));
+  if (constant.every(Boolean)) throw new RangeError(ALL_CONSTANT);
+  const xs = x.map(r => r.map((v, j) => constant[j] ? 0 : (v - xMean[j]!) / xScale[j]!));
   const lower = normalizeVector(options.lowerLimits, p, -Infinity);
   const upper = normalizeVector(options.upperLimits, p, Infinity);
   for (let j = 0; j < p; j++) {
@@ -799,13 +805,16 @@ function glmnetMultinomial(
   if (penaltyRaw.some(v => !(v >= 0) || !Number.isFinite(v)) || sum(penaltyRaw) <= 0) throw new RangeError("invalid penalty.factor");
   const penalty = penaltyRaw.map(v => v * p / sum(penaltyRaw));
   const xMean = Array.from({ length: p }, (_, j) => intercept ? mean(x.map(row => row[j]!), w) : 0);
+  // a constant column has the coefficient 0, as in glmnetScalar
+  const constant = Array.from({ length: p }, (_, j) => x.every(r => r[j] === x[0]![j]));
   const xScale = Array.from({ length: p }, (_, j) => {
     let v = 0; for (let i = 0; i < n; i++) v += w[i]! * (x[i]![j]! - xMean[j]!) ** 2;
     const scale = Math.sqrt(v / n);
-    if (!(scale > 0)) throw new RangeError("x contains a constant column");
-    return options.standardize === false ? 1 : scale;
+    if (!(scale > 0)) constant[j] = true;
+    return options.standardize === false || constant[j] ? 1 : scale;
   });
-  const xs = x.map(row => row.map((v, j) => (v - xMean[j]!) / xScale[j]!));
+  if (constant.every(Boolean)) throw new RangeError(ALL_CONSTANT);
+  const xs = x.map(row => row.map((v, j) => constant[j] ? 0 : (v - xMean[j]!) / xScale[j]!));
   const classWeight = classes.map((_, k) => y.reduce((v, cls, i) => v + (cls === k ? w[i]! : 0), 0));
   const initialA = classWeight.map(v => Math.log(Math.max(v / n, 1e-15)));
   let center = 0; for (const v of initialA) center += v; center /= kCount;

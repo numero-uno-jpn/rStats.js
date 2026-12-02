@@ -207,6 +207,8 @@ const EXACT_FIT_ERROR =
   "lmer: the response is fitted exactly by the fixed effects (a constant response, for example), so the residual variance is 0";
 
 const OPTIMISATION_FAILED = "lmer: the minimisation of the criterion over theta did not converge";
+const UNBOUNDED_ERROR =
+  "lmer: the criterion decreases without bound as theta grows (the response is fitted exactly by the fixed and random effects, so the residual variance tends to 0)";
 
 /**
  * The columns of the blocks T_k as lists of θ indices, the diagonal element first: changing the sign of a column
@@ -482,6 +484,24 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   const xScaled = xScale.some((e) => e !== 0);
   const sScaled: MixedModelStructure = xScaled ? { ...sResponse, x: sResponse.x.map((row) => row.map((v, k) => ldexp(v, -xScale[k]!))) } : sResponse;
   const theta = minimiseCriterionScaled(sScaled, reml, criterion);
+  // A response fitted exactly by the fixed and the random effects (each group's points on lines of a common slope, say):
+  // the criterion tends to -Infinity as theta grows and sigma to 0, so there is no estimate. lme4 moves towards it
+  // and stops with a convergence warning (which depends on the case); the minimiser here could stop at theta 0 without
+  // one. An error, as for a response fitted exactly by the fixed effects (design rule 1; 1.34.0,
+  // experiments/check134-X3b-log.md): the criterion at the diagonal elements of theta 1e8 below the one found
+  const criterionAt = (t: readonly number[]): number => {
+    const e = profiledDeviance(sScaled, t, reml);
+    return reml ? e.logDetL + e.logDetRX + (n - p) * Math.log(e.prss) : e.logDetL + n * Math.log(e.prss);
+  };
+  const thetaLarge = theta.map((_, j) => (s.lower[j] === 0 ? 1e8 : 0));
+  let large = Infinity;
+  try {
+    large = criterionAt(thetaLarge);
+  } catch {
+    // (the penalised least-squares matrix not positive definite in double at that theta: no evidence)
+  }
+  const found = criterionAt(theta);
+  if (large < found - 1e-6 * Math.max(1, Math.abs(found))) throw new Error(UNBOUNDED_ERROR);
 
   const r = profiledDeviance(sScaled, theta, reml, { rxInverse: true });
   const up = (v: number): number => ldexp(v, ky);

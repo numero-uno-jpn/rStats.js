@@ -479,7 +479,7 @@ function fitBr(
 function fitOne(
   x: readonly number[][], y: readonly number[], weights: readonly number[], tau: number,
   method: RqMethod, maxit: number, eps: number,
-): { beta: number[]; fitted: number[]; residuals: number[]; rho: number; converged: boolean; iterations: number } {
+): { beta: number[]; fitted: number[]; residuals: number[]; rho: number; converged: boolean; iterations: number; nonunique: boolean } {
   const n = y.length;
   const p = x[0]!.length;
   if (n === 0 || p === 0) throw new RangeError("the design matrix must have at least one column and one row");
@@ -570,7 +570,38 @@ function fitOne(
   const residuals = y.map((v, i) => v - fitted[i]!);
   let rho = 0;
   for (let i = 0; i < n; i++) rho += weights[i]! * residuals[i]! * (tau - (residuals[i]! < 0 ? 1 : 0));
-  return { beta, fitted, residuals, rho, converged: true, iterations };
+  const nonunique = method === "br" && dualAtBound(normalizedX, normalizedY, normalizedBeta, tau);
+  return { beta, fitted, residuals, rho, converged: true, iterations, nonunique };
+}
+
+/**
+ * Whether the solution of the simplex (method "br") is not the only one, R's warning "Solution may be nonunique":
+ * at a solution with exactly p zero residuals (a vertex), the dual values a of those rows, from X'a = (1 - tau) X'1
+ * with a = 1 on the positive residuals and 0 on the negative ones, lie in [0, 1]; the solution is unique when they lie
+ * strictly inside (Koenker 2005, section 2.2) and not when one is at 0 or 1. Found to agree with R's warning on the
+ * cases of experiments/degenerate134b-models.R (an even number of points at the median, a line through three points
+ * below tau = 1/3); a solution with more than p zero residuals (ties, an exact fit) is not flagged, as R did not
+ * there (1.34.0, experiments/check134-X3b-log.md)
+ */
+function dualAtBound(x: readonly number[][], y: readonly number[], beta: readonly number[], tau: number): boolean {
+  const n = y.length, p = beta.length;
+  const residual = y.map((v, i) => v - dot(x[i]!, beta));
+  const scale = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
+  const zero = residual.flatMap((r, i) => (Math.abs(r) <= 1e-10 * scale ? [i] : []));
+  if (zero.length !== p) return false;
+  const rhs = new Array<number>(p).fill(0);
+  for (let i = 0; i < n; i++) {
+    const a = residual[i]! > 0 && !zero.includes(i) ? 1 : 0;
+    for (let j = 0; j < p; j++) rhs[j]! += x[i]![j]! * ((1 - tau) - a);
+  }
+  let dual: number[];
+  try {
+    // X_Z' a_Z = rhs
+    dual = solveLinear(Array.from({ length: p }, (_, j) => zero.map((i) => x[i]![j]!)), rhs);
+  } catch {
+    return false;
+  }
+  return dual.some((a) => Math.abs(a) <= 1e-8 || Math.abs(1 - a) <= 1e-8);
 }
 
 /**
@@ -623,6 +654,7 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
   const model: RqModel = { formula, x, y, weights: w, rows: kept.map((i) => d.frame.rows[i]!), columnNames: d.colNames, tau: tauValues, method };
   const warnings = [...d.warnings];
   if (fits.some((fit) => !fit.converged)) warnings.push("quantile regression did not converge within the iteration limit");
+  if (fits.some((fit) => fit.nonunique)) warnings.push(NONUNIQUE);
   const fittedValues = tauValues.length === 1 ? fits[0]!.fitted : fits.map((fit) => fit.fitted);
   const residuals = tauValues.length === 1 ? fits[0]!.residuals : fits.map((fit) => fit.residuals);
   const rho = tauValues.length === 1 ? fits[0]!.rho : fits.map((fit) => fit.rho);
@@ -757,14 +789,23 @@ function rqBandwidth(n: number, tau: number, level: number): number {
   const phi = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
   return Math.cbrt((1.5 * phi * phi * critical * critical) / (n * (2 * z * z + 1)));
 }
+/** R's warning of a simplex solution that may not be unique (see dualAtBound) */
+const NONUNIQUE = "Solution may be nonunique";
 function rqBread(model: RqModel, tau: number, level: number, warnings?: string[]): number[][] {
-  const h = rqBandwidth(model.y.length, tau, level);
+  // the bandwidth halved until tau - h and tau + h are in (0, 1), as R (found from its covariance's Hinv: for n = 3
+  // and tau = 0.5 or 0.3, R's sparsities are those of h / 2 for the Hall-Sheather and the Bofinger bandwidths;
+  // experiments/degenerate134b-models.R). Elsewhere h itself, as before (1.34.0, experiments/check134-X3b-log.md)
+  let h = rqBandwidth(model.y.length, tau, level);
+  while (tau - h <= 0 || tau + h >= 1) h /= 2;
   let responseScale = 0;
   for (const value of model.y) responseScale = Math.max(responseScale, Math.abs(value));
   const yScale = responseScale > 0 ? responseScale : 1;
   const normalizedY = model.y.map((value) => value / yScale);
-  const minus = fitOne(model.x, normalizedY, model.weights, tau - h, model.method, 500, 1e-12).beta;
-  const plus = fitOne(model.x, normalizedY, model.weights, tau + h, model.method, 500, 1e-12).beta;
+  const minusFit = fitOne(model.x, normalizedY, model.weights, tau - h, model.method, 500, 1e-12);
+  const plusFit = fitOne(model.x, normalizedY, model.weights, tau + h, model.method, 500, 1e-12);
+  // (R's refits at tau -+ h give their own warning)
+  if (minusFit.nonunique || plusFit.nonunique) warnings?.push(NONUNIQUE);
+  const minus = minusFit.beta, plus = plusFit.beta;
   const p = model.columnNames.length;
   const bread = Array.from({ length: p }, () => new Array<number>(p).fill(0));
   const extremeScale = responseScale > 1e8 || (responseScale > 0 && responseScale < 1e-8);

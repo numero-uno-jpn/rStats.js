@@ -589,7 +589,12 @@ function fitCore(
     best = cur.ll,
     iter = 0,
     warn = false,
-    converged = false;
+    converged = false,
+    // no Newton step from the last accepted point (the information matrix neither positive definite nor invertible
+    // from the scores: an unbounded likelihood, e.g. a tobit fit with one uncensored observation): not converged, as R
+    // (which runs out of iterations there); it was reported converged at the next iteration, the trial being the point
+    // itself (1.34.0, experiments/check134-X3b-log.md)
+    stalled = false;
   let initial: { e: ReturnType<typeof evaluate>; delta: number[] };
   try {
     initial = stepAt(b);
@@ -617,6 +622,7 @@ function fitCore(
     };
   }
   for (let it = 1; it <= maxiter; it++) {
+    if (stalled) break;
     const next = evaluate(trial, true);
     if (Number.isFinite(next.ll) && Math.abs(1 - best / next.ll) <= tol) {
       b.splice(0, b.length, ...trial);
@@ -644,6 +650,7 @@ function fitCore(
         trial = b.map((x, j) => x + nstep.delta[j]!);
       } catch {
         trial = b.slice();
+        stalled = true;
       }
     } else {
       // survreg returns the next full trial if it improves, but keeps the likelihood at the last accepted point
@@ -655,7 +662,7 @@ function fitCore(
       } catch {}
     }
   }
-  if (iter === maxiter && maxiter >= 2 && !converged) warn = true;
+  if ((iter === maxiter && maxiter >= 2 && !converged) || stalled) warn = true;
   const final = evaluate(b, true),
     f = factorAt(final),
     V = cholInverse(f.factor),

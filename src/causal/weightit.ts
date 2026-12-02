@@ -444,6 +444,8 @@ function trimmed(w: readonly number[], rows: readonly number[], at: number, lowe
 
 /** R's warning when `at` counts as many weights as there are units to trim */
 const tooMany = (n: number): string => `\`at\` must be less than ${n}, the number of units. Weights will not be trimmed.`;
+/** WeightIt's warning when the weights to trim are all equal (R's text) */
+const ALL_SAME = "Weights are all the same and will not be trimmed.";
 
 /**
  * Trims (winsorises) extreme weights: those above a quantile, and with `lower` those below the opposite one, are set to
@@ -464,12 +466,17 @@ export function trimWeights(w: WeightitResult | readonly number[], options: Trim
   if (Array.isArray(w) || ArrayBuffer.isView(w)) {
     const v = Array.from(w as readonly number[]);
     if (options.treat !== undefined && options.treat.length !== v.length) throw new RangeError("'treat' must have the length of 'w'");
+    // (R's warning for weights all equal, which are returned as they are; 1.34.0, experiments/check134-X3b-log.md)
+    if (v.length > 0 && v.every((x) => x === v[0])) { reportWarnings("trimWeights", [ALL_SAME]); return v; }
     const out = trimmed(v, v.map((_, i) => i), at, lower);
     if (out === null) { reportWarnings("trimWeights", [tooMany(v.length)]); return v; }
     return out;
   }
   const fit = w as WeightitResult;
   const rows = fit.treat.flatMap((t, i) => (fit.focal === null || t !== fit.focal ? [i] : []));
+  if (rows.length > 0 && rows.every((i) => fit.weights[i] === fit.weights[rows[0]!])) {
+    return reported("trimWeights", { ...fit, weights: fit.weights.slice(), warnings: [ALL_SAME] });
+  }
   const out = trimmed(fit.weights, rows, at, lower);
   if (out === null) return reported("trimWeights", { ...fit, weights: fit.weights.slice(), warnings: [tooMany(rows.length)] });
   return { ...fit, weights: out, warnings: fit.warnings.slice() };

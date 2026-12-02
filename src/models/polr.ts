@@ -8,6 +8,7 @@ import { qcauchy } from "../distributions/cauchy.js";
 import { pchisq } from "../distributions/chisq.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { optim } from "../optim/optim.js";
+import { glm } from "./glm.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
 import { attachFormulaInfo, formulaModelInfo, predictionState, setFormulaState } from "./formulaPredict.js";
@@ -595,6 +596,28 @@ function offsetFormula(formula: string): { formula: string; column?: string } {
 }
 
 /**
+ * The warning of R's starting values: without `start`, R's polr starts from a logistic regression (glm.fit) of the
+ * response beyond its first floor(k / 2) levels against the columns (found from R's output: the data separated at that
+ * split alone, and only there, give glm.fit's warnings; experiments/degenerate134b-models.R). The fit here does not use
+ * those values, but where that regression converges with fitted probabilities of 0 or 1 R warns, and so does polr
+ * (separated data, whose coefficients have no finite maximum). Where it does not converge R fails ("attempt to find
+ * suitable starting values failed") and polr fits without a warning (1.34.0, experiments/check134-X3b-log.md)
+ */
+function startWarnings(
+  x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[], offset: readonly number[], k: number, given: boolean,
+): string[] {
+  const probabilities = "glm.fit: fitted probabilities numerically 0 or 1 occurred";
+  if (given || k < 3) return [];
+  const q1 = Math.floor(k / 2);
+  try {
+    const f = unreported(() => glm(x.map((r) => Array.from(r)), y.map((c) => (c >= q1 ? 1 : 0)), { family: "binomial", weights: Array.from(weights), offset: Array.from(offset) }));
+    return f.converged && f.warnings.includes(probabilities) ? [probabilities] : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
  * Fit a cumulative-link ordinal regression. Equivalent to R's `MASS::polr()`.
  *
  * @param formula A formula such as `"rating ~ treatment + age"`.
@@ -716,7 +739,7 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   const logLik = -polished.value;
   const edf = p + k - 1;
   const nobs = weights.reduce((a, b) => a + b, 0);
-  const warnings = [...d.warnings, ...rankWarnings, ...fit.warnings];
+  const warnings = [...d.warnings, ...rankWarnings, ...startWarnings(x, y, weights, offset, k, options.start !== undefined), ...fit.warnings];
   const factorLevels: Record<string, readonly string[]> = {};
   for (let i = 1; i < d.terms.variables.length; i++) {
     const variable = d.frame.variables[i];

@@ -20,7 +20,7 @@ import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
 import { lmerHypotheses, type FixedEffectsDescription, type HypothesisType } from "./lmerHypotheses.js";
 import {
-  CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
+  CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
   linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, thresholdStructure,
   type ClmLink, type ClmProblem, type ClmThreshold,
 } from "./clmCore.js";
@@ -506,6 +506,13 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   const fit = newtonFit(evaluate, start, { maxIter: options.maxIter ?? 200 });
   if (!Number.isFinite(fit.evaluation.value)) throw new Error("the fit failed: a fitted probability is 0");
 
+  const est = toR(fit.psi);
+  // the gradient of the log-likelihood in R's parameters: g_R = −2^e M⁻ᵀ g_ψ (weights scaled back)
+  const gPsi = fit.evaluation.gradient.map((v) => -ldexp(v, wExp));
+  const gR = gPsi.slice();
+  // (M⁻ᵀ: the beta entries lose the intercept rows' share)
+  for (let r = 0; r < sizes.pX; r++) for (let q = 0; q < a; q++) gR[sizes.nA + r] = gR[sizes.nA + r]! - M[q]![sizes.nA + r]! * gR[q]!;
+  const gradient = gR.map((v, i) => ldexp(v, exps[i]!));
   const H = fit.evaluation.hessian;
   const { min: eMin, max: eMax } = eigenRange(H);
   let code = 0, message = "successful convergence";
@@ -519,6 +526,22 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   } else if (singular) {
     code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined";
   }
+  // Not converged by the iterations' own criterion (steps of 1e-10 relative), but with the gradient below R's absolute
+  // criterion (gradTol 1e-6): R's relative criterion (relTol 1e-6) on the Newton step decides. Met: converged, as R
+  // (the steps had been halved at the maximum, where the likelihood no longer changes in double; the code was -1 and
+  // the standard errors NaN). Not met: separated data, whose estimates grow without bound; R stops at its absolute
+  // criterion with code 1 and the warning naming both criteria, and so does clm here, with its own estimates (1.34.0,
+  // experiments/check134-X3b-log.md)
+  let relativeNotMet = false;
+  if (code === -1 && gradient.every((v) => Math.abs(v) < 1e-6)) {
+    const step = cholSolve(H, fit.evaluation.gradient);
+    if (step !== undefined && step.every((v, j) => Math.abs(v) <= 1e-6 * Math.max(1, Math.abs(fit.psi[j]!)))) {
+      code = 0; message = "successful convergence";
+    } else {
+      code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined";
+      relativeNotMet = true;
+    }
+  }
   if (code === 0) {
     try { vInternal = chol2inv(chol(H)).map((r) => r.map((v) => ldexp(v, -wExp))); } catch { code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined"; }
   }
@@ -527,13 +550,6 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     for (let x = 0; x < P; x++) { if (ri[x] === 0) continue; for (let z = 0; z < P; z++) s += ri[x]! * vInternal[x]![z]! * rj[z]!; }
     return s;
   }));
-  const est = toR(fit.psi);
-  // the gradient of the log-likelihood in R's parameters: g_R = −2^e M⁻ᵀ g_ψ (weights scaled back)
-  const gPsi = fit.evaluation.gradient.map((v) => -ldexp(v, wExp));
-  const gR = gPsi.slice();
-  // (M⁻ᵀ: the beta entries lose the intercept rows' share)
-  for (let r = 0; r < sizes.pX; r++) for (let q = 0; q < a; q++) gR[sizes.nA + r] = gR[sizes.nA + r]! - M[q]![sizes.nA + r]! * gR[q]!;
-  const gradient = gR.map((v, i) => ldexp(v, exps[i]!));
   // the condition number in R's parameters (H_R = 2^e M⁻ᵀ H M⁻¹ 2^e)
   let condH = NaN;
   {
@@ -547,7 +563,9 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     const rr = eigenRange(HR);
     condH = rr.max / rr.min;
   }
-  if (code === 1) warnings.push("(1) Hessian is numerically singular: parameters are not uniquely determined");
+  if (code === 1) warnings.push(relativeNotMet
+    ? "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met"
+    : "(1) Hessian is numerically singular: parameters are not uniquely determined");
 
   // R's coefficients with the aliased ones NaN
   const alphaFull = alphaNamesAll.map(() => NaN), betaFull = xNamesAll.map(() => NaN), zetaFull = sNamesAll.map(() => NaN);

@@ -271,6 +271,11 @@ export function SSweibull(input: number | readonly number[], Asym: number, Drop:
  */
 export function getInitial(formula: string, data: DataFrame): Record<string, number> {
   if (!/\bSS[A-Za-z]+\s*\(/.test(formula)) throw new RangeError("getInitial: the formula needs a self-starting model (SSlogis, SSmicmen, ...)");
+  // a constant response: the shape of the curve is not identified (R's SSlogis stops: "0 (non-NA) cases"; the fit
+  // here returned an arbitrary midpoint, -674); an error (design rule 1; 1.34.0, experiments/check134-X3b-log.md)
+  const lhs = /^\s*([A-Za-z.][A-Za-z0-9._]*)\s*~/.exec(formula)?.[1];
+  const yv = lhs === undefined ? undefined : (data[lhs] as readonly unknown[] | undefined);
+  if (yv !== undefined && yv.length > 1 && yv.every((v) => v === yv[0])) throw new RangeError("getInitial: the response is constant: the parameters of the curve are not identified");
   const scaled = unitScale(formula, data);
   if (scaled !== undefined) {
     const fit = nls(formula, scaled.data);

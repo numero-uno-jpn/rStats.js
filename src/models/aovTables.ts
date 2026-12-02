@@ -140,7 +140,14 @@ export function proj(fit: LmFormulaResult | AovStrataFit, options: ProjOptions =
   const rank = qr.rank;
   const rows = qrRows(fit);
   const m = rows.length;
-  const eff = fit.effects;
+  // Without residual degrees of freedom the fit's effects (R's: its last row of the QR has no reflection) are not those
+  // of qrQty with this decomposition (the last one had the opposite sign, and the columns of a saturated one-way fit
+  // came out in reverse order); there Q'y from the decomposition itself (1.34.0, experiments/check134-X3b-log.md).
+  // Elsewhere the fit's effects, as before
+  const swq = fit.weights?.map((w) => Math.sqrt(w));
+  const eff = m === rank && !/\boffset\s*\(/.test(fit.formula)
+    ? qrQty(qr, rows.map((r) => fit.y[r]! * (swq?.[r] ?? 1)))
+    : fit.effects;
   const groups: { name: string; idx: number[] }[] = [];
   if (options.onedf === true) {
     for (let j = 0; j < rank; j++) groups.push({ name: fit.coefNames[qr.pivot[j]!]!, idx: [j] });
@@ -148,7 +155,8 @@ export function proj(fit: LmFormulaResult | AovStrataFit, options: ProjOptions =
     const terms = [...new Set(Array.from({ length: rank }, (_, j) => fit.assign[qr.pivot[j]!]!))].sort((a, b) => a - b);
     for (const t of terms) groups.push({ name: t === 0 ? "(Intercept)" : fit.termLabels[t - 1]!, idx: Array.from({ length: rank }, (_, j) => j).filter((j) => fit.assign[qr.pivot[j]!] === t) });
   }
-  groups.push({ name: "Residuals", idx: Array.from({ length: m - rank }, (_, k) => rank + k) });
+  // (no Residuals column without residual degrees of freedom, as R)
+  if (m > rank) groups.push({ name: "Residuals", idx: Array.from({ length: m - rank }, (_, k) => rank + k) });
   const cols = groups.map((g) => {
     const e = new Array<number>(m).fill(0);
     for (const j of g.idx) e[j] = eff[j]!;
@@ -419,6 +427,9 @@ export function seContrast(fit: LmFormulaResult | AovStrataFit, contrast: readon
     const out = strataSeContrast(stateOf(fit), cols);
     return isList ? out[0]! : out;
   }
+  // (R's error without residual degrees of freedom; it returned rounding residue or NaN; 1.34.0,
+  // experiments/check134-X3b-log.md)
+  if (!(fit.dfResidual > 0)) throw new RangeError("no degrees of freedom for residuals");
   const sigma = Math.sqrt(fit.rss / fit.dfResidual);
   const rows = qrRows(fit);
   const rank = fit.qr.rank;

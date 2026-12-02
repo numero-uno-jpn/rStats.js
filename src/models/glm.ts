@@ -312,6 +312,19 @@ function workingResidual(fam: Family, y: number, mu: number, me: number): number
 }
 
 /**
+ * The working residual reported with a fit: as {@link workingResidual}, except for a row fitted within 2^-26 of 1 by a
+ * binomial link, where y - mu = (y - 1) + (1 - mu) takes 1 - mu from the link's complement (y - mu cancelled: a row at
+ * mu = 1 - 1e-18 gave 34.6 for the true 1 / mu = 1, 1.34.0 X3b). Elsewhere the same bits as before; the iterations
+ * keep y - mu (their fits are unchanged)
+ */
+function reportedWorkingResidual(fam: Family, y: number, mu: number, eta: number, me: number): number {
+  if (fam.linkinvComplement !== undefined && mu > 0.5 && 1 - mu < 2 ** -26 && Math.abs(me) >= MIN_NORMAL) {
+    return (y - 1 + fam.linkinvComplement(eta)) / me;
+  }
+  return workingResidual(fam, y, mu, me);
+}
+
+/**
  * The Pearson residual (y - mu) sqrt(w) / sqrt(V(mu)); where V is outside the normal range or the result is not finite,
  * as ((y - mu)/h) sqrt(w)/h with h = mu^(p/4) from V = mu^p
  */
@@ -357,7 +370,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         qr: undefined,
         used: w.map((v) => v > 0),
         workingWeights: ww,
-        workingResiduals: y.map((v, i) => workingResidual(fam, v, mu[i]!, me[i]!)),
+        workingResiduals: y.map((v, i) => reportedWorkingResidual(fam, v, mu[i]!, eta[i]!, me[i]!)),
       };
     }
 
@@ -525,7 +538,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       qr: q,
       used,
       workingWeights: sqrtW.map((s) => s * s),
-      workingResiduals: y.map((v, i) => workingResidual(fam, v, mu[i]!, me[i]!)),
+      workingResiduals: y.map((v, i) => reportedWorkingResidual(fam, v, mu[i]!, eta[i]!, me[i]!)),
     };
   });
 }

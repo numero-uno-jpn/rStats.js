@@ -22,7 +22,10 @@ export type MatchEstimand = "ATT" | "ATE" | "ATC";
 export interface MatchOptions {
   /** The estimand (default `"ATT"`): the treated units are matched (ATT), the controls (ATC), or both (ATE). */
   estimand?: MatchEstimand;
-  /** The number of matches for each matched unit (default 1), a positive integer. */
+  /**
+   * The number of matches for each matched unit (default 1), a positive integer; above the size of the group the units
+   * are matched from, that size (as R).
+   */
   M?: number;
   /**
    * The caliper in standard deviations of `x` (the SD with divisor n over all units, as R's `ecaliper`): a match
@@ -104,11 +107,11 @@ export interface MatchResult {
  */
 export function match(tr: readonly (number | boolean)[], x: readonly number[], options: MatchOptions = {}): MatchResult {
   checkOptions(options, MATCH_KEYS, "match"); // generated: option-keys.mjs
-  const { estimand = "ATT", M = 1, caliper } = options;
+  const { estimand = "ATT", M: requestedM = 1, caliper } = options;
   const n = tr.length;
   if (x.length !== n) throw new RangeError("length(Tr) != nrow(X)");
   if (estimand !== "ATT" && estimand !== "ATE" && estimand !== "ATC") throw new RangeError(`invalid 'estimand': ${String(estimand)}`);
-  if (!Number.isInteger(M) || M < 1) throw new RangeError("'M' must be a positive integer");
+  if (!Number.isInteger(requestedM) || requestedM < 1) throw new RangeError("'M' must be a positive integer");
   if (caliper !== undefined && !(caliper > 0 && Number.isFinite(caliper))) throw new RangeError("'caliper' must be a positive number");
   const treated: boolean[] = [];
   for (let i = 0; i < n; i++) {
@@ -122,6 +125,11 @@ export function match(tr: readonly (number | boolean)[], x: readonly number[], o
   if (!treated.includes(true) || !treated.includes(false)) {
     throw new RangeError("Treatment indicator ('Tr') must contain both treatment and control observations");
   }
+  // M above the size of the group the units are matched from is that size, as R (M = 3, 4 or 5 with 2, 3 or 4
+  // controls: the first treated unit takes them all with the weights 1/2, 1/3, 1/4; it gave no match;
+  // experiments/degenerate134b-causal.R). ATE: the smaller group (an assumption, not observed in R)
+  const nT = treated.filter(Boolean).length, nC = n - nT;
+  const M = Math.min(requestedM, estimand === "ATT" ? nC : estimand === "ATC" ? nT : Math.min(nT, nC));
   // distances and the caliper in units of 2^e, the power of 2 of the largest |x|: exact (the ties stay ties), and
   // neither overflowing for |x| near 1e308 nor underflowing for |x| near 1e-300
   let top = 0;

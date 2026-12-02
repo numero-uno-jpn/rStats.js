@@ -190,11 +190,11 @@ add("loglm.zero_margin", () => llv("~ A + B", [10, 4, 0, 0, 3, 9]));
 add("loglm.saturated", () => llv("~ A * B", [10, 4, 2, 6, 3, 9]));
 
 const SEP_NO_WARNING =
-  "complete separation (no maximum): the coefficients are where the optimisers stop; R warns (polr: glm.fit's start, clm: a singular Hessian), rStats.js gives no warning (reported, X3)";
+  "complete separation (no maximum): the coefficients are where the optimisers stop; R's warnings are given since X3b (polr: glm.fit's start, clm: the singular Hessian), the coefficients still differ (D0104)";
 const SEP = "complete separation (no maximum): the coefficients are where the optimisers stop (D0743 for multinom; D0104)";
 const KNOWN: Record<string, string> = {
   "rlm.n3": "three points, Huber: neither converges (R's maxit 20, rStats.js's 1000 with acc 1e-10); the coefficients differ",
-  "rq.n3_nid": "three points, a non-unique solution: R warns \"Solution may be nonunique\", rStats.js does not, and the nid sparsity differs by a factor of 2 (reported, X3)",
+  "rq.n3_nid": "three points: the nid refit at tau - h is non-unique (both warn); R's and rStats.js's simplex stop at different vertices, so the intercept's standard error differs (X3b)",
   "nls.exact": "zero-residual data: R's relative-offset criterion fails (\"number of iterations exceeded\"), rStats.js returns the exact parameters (proposed entry, X3)",
   "polr.ordinary": "R fails to find starting values on separated data, rStats.js returns (no maximum; see polr.sep)",
   "clm.ordinary": SEP_NO_WARNING,
@@ -208,10 +208,9 @@ const KNOWN: Record<string, string> = {
   "gee.one_cluster_ex": "one cluster, exchangeable: alpha = -1/(n - 1) makes the working correlation singular; R's sandwich is 0, rStats.js throws (design rule 1; proposed entry, X3)",
   "gee.const_y": "a constant response: scale 0, R's standard errors NaN, rStats.js throws (design rule 1; proposed entry, X3)",
   "gee.binom_sep": "separated binomial data: no maximum, the coefficients are where the iterations stop (D0104)",
-  "glmnet.const_col": "a constant column: R gives it coefficient 0, rStats.js throws (reported, X3)",
   "glmnet.binom_sep": "lambda 0.01 on separated data with two nearly collinear columns: a flat direction, R's coordinate descent stops at thresh (1e-3 apart)",
   "glmnet.pois0": "all-zero counts: R fails to converge and returns an empty model with two warnings, rStats.js throws (design rule 1; proposed entry, X3)",
-  "tobit.one": "one uncensored observation: the likelihood is unbounded (scale to 0); R warns that it did not converge, rStats.js stops at iteration 7 without a warning (reported, X3)",
+  "tobit.one": "one uncensored observation: the likelihood is unbounded (scale to 0); both warn that the fit did not converge, R after its 30 iterations, rStats.js where no Newton step is left (iteration 6): the estimates differ (X3b)",
   "tukey.equal": "all values equal: R's p-values come from rounding residue, rStats.js NaN (0 / 0) (D0119)",
   "tukey.two_rows": "no residual degrees of freedom: R NaN with \"NaNs produced\", rStats.js throws (design rule 1)",
 };
