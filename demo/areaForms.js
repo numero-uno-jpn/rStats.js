@@ -1,4 +1,4 @@
-// Forms for the area tabs (survival, meta-analysis, multivariate, time series, smoothing, models): the most used
+// Forms for the area tabs (survival, meta-analysis, multivariate, time series, causal inference, smoothing, models): the most used
 // functions of each area run on the user's own data, with the equivalent R and JavaScript code for the inputs and the
 // result as a table and as raw JSON. A section is a list of function specs; the engine below draws the inputs of the
 // chosen function and recomputes as they change (the style of the forms of the other tabs).
@@ -111,13 +111,13 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
       if (i.kind === "check") {
         flush();
         const box = checkbox(null, { checked: i.def, testid: `${key}-${i.key}`, onChange: update });
-        box.el.querySelector("span").textContent = i.label;
-        delete box.el.querySelector("span").dataset.i18n;
+        box.el.querySelector("span").dataset.i18n = `forms.lbl.${i.label}`;
+        box.el.querySelector("span").textContent = t(`forms.lbl.${i.label}`);
         controls[i.key] = box.input;
         rows.push(h("div", { class: "checks" }, box.el));
         continue;
       }
-      const f = field(null, c, { labelText: i.label, hintKey: i.hint });
+      const f = field(`forms.lbl.${i.label}`, c, { hintKey: i.hint });
       if (i.kind === "num" || i.kind === "int" || i.kind === "select") pair.push(f);
       else {
         flush();
@@ -190,9 +190,22 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
 
 // ---------- result views ----------
 
-const cell = (x) => (typeof x === "number" ? fmt(x) : x == null ? "" : String(x));
-const tab = (heads, rows, id) => table(heads, rows.map((r) => r.map(cell)), { testid: id, className: "data-table compact" });
-const kv = (pairs) => h("p", { class: "mono forms-kv" }, pairs.filter(([, v]) => v !== undefined).map(([k, v]) => `${k} = ${cell(v)}`).join(", "));
+/** A number as R prints it: 7 significant digits (the code and the JSON keep every digit) */
+function sig(x) {
+  if (Number.isNaN(x) || !Number.isFinite(x)) return String(x);
+  if (x === 0) return "0";
+  if (Math.abs(x) < 1e-4 || Math.abs(x) >= 1e15) return String(Number(x.toExponential(6)));
+  return String(Number(x.toPrecision(7)));
+}
+/** A word of a result (heading, label) in the language of the page; words without a translation stay as they are */
+const w = (s) => {
+  const key = `forms.w.${s}`;
+  const v = t(key);
+  return v === key ? s : v;
+};
+const cell = (x) => (typeof x === "number" ? sig(x) : x == null ? "" : w(String(x)));
+const tab = (heads, rows, id) => table(heads.map(w), rows.map((r) => r.map(cell)), { testid: id, className: "data-table compact" });
+const kv = (pairs) => h("p", { class: "mono forms-kv" }, pairs.filter(([, v]) => v !== undefined).map(([k, v]) => `${w(k)} = ${cell(v)}`).join(", "));
 const wrap = (...nodes) => h("div", {}, ...nodes);
 const warn = (r) => (r.warnings?.length ? h("div", { class: "notice", role: "status", text: r.warnings.join(" / ") }) : null);
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -210,6 +223,10 @@ const XS = "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12";
 const YS = "2.1, 4.2, 3.4, 6.1, 8.3, 7.2, 10.4, 12.1, 11.3, 14.2, 13.8, 17.1";
 const EFFECTS = "0.12, 0.31, -0.24, 0.52, 0.09, 0.40";
 const SES = "0.10, 0.15, 0.20, 0.12, 0.18, 0.14";
+
+const CSV_MM = "conc,rate\n0.02,76\n0.06,97\n0.11,123\n0.22,159\n0.56,191\n1.1,207";
+const CSV_RLM = "x,y\n1,2.2\n2,3.8\n3,6.1\n4,7.9\n5,10.2\n6,11.8\n7,14.1\n8,15.9\n9,18.2\n10,19.8\n11,22.1\n12,40";
+const CSV_MATCH = "treat,score,age\n1,0.31,52\n0,-0.42,40\n1,1.25,61\n0,0.97,58\n0,-1.6,33\n1,0.05,47\n0,0.28,50\n0,-0.21,45\n1,0.66,39\n0,0.6,55\n0,0.9,60\n1,0.4,49";
 
 const SURVIVAL = [
   {
@@ -258,7 +275,7 @@ const SURVIVAL = [
           f.coefNames.map((n, i) => [n, f.coefficients[i], Math.exp(f.coefficients[i]), f.stdError[i], f.zValue[i], f.pValue[i]]),
           "forms-coxph-table",
         ),
-        kv([["n", f.n], ["events", f.nevent], ["loglik (null, fitted)", `${fmt(f.loglik[0])}, ${fmt(f.loglik[1])}`]]),
+        kv([["n", f.n], ["events", f.nevent], ["loglik (null, fitted)", `${sig(f.loglik[0])}, ${sig(f.loglik[1])}`]]),
       ),
   },
   {
@@ -315,7 +332,7 @@ const META = [
     view: (f) =>
       wrap(
         warn(f),
-        tab(["", "estimate", "se", "zval", "pval", "ci.lb", "ci.ub"], [["intrcpt", ...[f.beta, f.se, f.zval, f.pval, f["ci.lb"], f["ci.ub"]].map((v) => (Array.isArray(v) || ArrayBuffer.isView(v) ? v[0] : v))]], "forms-rma-table"),
+        tab(["", "estimate", "se", "zval", "pval", "ci.lb", "ci.ub"], [["intrcpt", ...[f.beta, f.se, f.zval, f.pval, f["ci.lb"], f["ci.ub"]].map((v) => (v?.rows ? v.rows[0][0] : Array.isArray(v) || ArrayBuffer.isView(v) ? v[0] : v))]], "forms-rma-table"),
         kv([["k", f.k], ["tau2", f.tau2], ["I2", f.I2], ["H2", f.H2], ["QE", f.QE], ["p(QE)", f.QEp]]),
       ),
   },
@@ -432,7 +449,73 @@ const TIMESERIES = [
         kv([["95% limit", acf.clim]]),
       ),
   },
+  {
+    id: "autoArima",
+    fns: ["autoArima", "forecast"],
+    inputs: [
+      { key: "x", label: "x (the series)", kind: "vec", def: SERIES },
+      { key: "ic", label: "ic (criterion)", kind: "select", def: "aicc", options: ["aicc", "aic", "bic"] },
+      { key: "stepwise", label: "stepwise search", kind: "check", def: true },
+      { key: "h", label: "h (forecasts)", kind: "int", def: 3 },
+    ],
+    run: (l, d) => {
+      if (d.h < 1) throw new RangeError(t("forms.hRange"));
+      const fit = l.autoArima(d.x, { ic: d.ic, stepwise: d.stepwise });
+      return { fit, fc: l.forecast(fit, { h: d.h }) };
+    },
+    code: (d) => ({
+      js: `const fit = autoArima(x, { ic: ${jsStr(d.ic)}${d.stepwise ? "" : ", stepwise: false"} });\nfit.arma; // fit.coef, fit.sigma2, fit.aicc\nforecast(fit, { h: ${d.h} });`,
+      r: `library(forecast)\nfit <- auto.arima(x, ic = ${rStr(d.ic)}${d.stepwise ? "" : ", stepwise = FALSE"})\nfit\nforecast(fit, h = ${d.h})`,
+    }),
+    view: ({ fit, fc }) => {
+      const [p, q, P, Q, m, dd, D] = fit.arma;
+      const lv = fc.level ?? [];
+      return wrap(
+        warn(fit),
+        kv([["model", `ARIMA(${p},${dd},${q})${m > 1 ? `(${P},${D},${Q})[${m}]` : ""}${fit.drift ? w(" with drift") : ""}`], ["sigma^2", fit.sigma2], ["log likelihood", fit.loglik], ["aic", fit.aic], ["aicc", fit.aicc], ["bic", fit.bic]]),
+        fit.coef.length ? tab(["", "coef"], Array.from(fit.coefNames, (n, i) => [n, fit.coef[i]]), "forms-autoarima-table") : null,
+        tab(["step", "mean", ...lv.flatMap((v) => [`Lo ${v}`, `Hi ${v}`])], Array.from(fc.mean, (m1, i) => [`${i + 1}`, m1, ...lv.flatMap((_, j) => [fc.lower[i][j], fc.upper[i][j]])]), "forms-autoarima-fc"),
+      );
+    },
+  },
 ];
+
+const CAUSAL = [
+  {
+    id: "match",
+    fns: ["match", "matchWeights", "balTab", "setSeed"],
+    inputs: [
+      { key: "data", label: "data (CSV: treat is 1 or 0, score is matched on, the other columns are checked for balance)", kind: "csv", def: CSV_MATCH, rows: 8 },
+      { key: "estimand", label: "estimand", kind: "select", def: "ATT", options: ["ATT", "ATE", "ATC"] },
+      { key: "caliper", label: "caliper (SD of score, 0 = none)", kind: "num", def: 0 },
+      { key: "seed", label: "seed (ties)", kind: "int", def: 1234 },
+    ],
+    run: (l, d) => {
+      if (!d.data.treat || !d.data.score) throw new RangeError(t("forms.noColumn", d.data.treat ? "score" : "treat"));
+      const covs = Object.fromEntries(Object.entries(d.data).filter(([k, v]) => k !== "treat" && typeof v[0] === "number"));
+      l.setSeed(d.seed);
+      const m = l.match(d.data.treat, d.data.score, matchOpts(d));
+      return { m, weights: l.matchWeights(m), bal: l.balTab(d.data.treat, covs, { match: m }) };
+    },
+    code: (d) => ({
+      rPre: ["library(Matching)", "library(cobalt)"],
+      js: `setSeed(${d.seed});\nconst m = match(data.treat, data.score${matchOptsJs(d)});\nm.indexTreated; // m.indexControl, m.weights\nconst covs = Object.fromEntries(Object.entries(data).filter(([k]) => k !== "treat"));\nbalTab(data.treat, covs, { match: m });`,
+      r: `set.seed(${d.seed})\nm <- Match(Tr = data$treat, X = data$score${d.estimand === "ATT" ? "" : `, estimand = ${rStr(d.estimand)}`}${d.caliper > 0 ? `, caliper = ${rNum(d.caliper)}` : ""}, replace = FALSE, ties = FALSE)\nm$index.treated; m$index.control\nbal.tab(m, treat ~ score + age, data = data)`,
+    }),
+    view: ({ m, weights, bal }) =>
+      wrap(
+        warn(m),
+        tab(["pair", "treated (row)", "control (row)", "weight"], range(m.indexTreated.length).map((i) => [`${i + 1}`, m.indexTreated[i], m.indexControl[i], m.weights[i]]), "forms-match-pairs"),
+        kv([["estimand", m.estimand], ["matched units", m.wnobs], ["dropped", m.ndrops], ["ecaliper", m.ecaliper ?? undefined]]),
+        tab(["", "type", "Diff.Un", "Diff.Adj", "V.Ratio.Un", "V.Ratio.Adj"], bal.rows.map((n, i) => [n, bal.type[i], bal.diffUn[i], bal.diffAdj[i], bal.vRatioUn[i], bal.vRatioAdj[i]]), "forms-match-bal"),
+        tab(["", "control", "treated"], bal.observations.rows.map((n, i) => [n, bal.observations.control[i], bal.observations.treated[i]]), "forms-match-obs"),
+        kv([["row weights", `[${Array.from(weights).map(sig).join(", ")}]`]]),
+      ),
+  },
+];
+
+const matchOpts = (d) => ({ estimand: d.estimand, ...(d.caliper > 0 ? { caliper: d.caliper } : {}) });
+const matchOptsJs = (d) => (d.estimand === "ATT" && !(d.caliper > 0) ? "" : `, { ${[d.estimand === "ATT" ? null : `estimand: ${jsStr(d.estimand)}`, d.caliper > 0 ? `caliper: ${jsNum(d.caliper)}` : null].filter(Boolean).join(", ")} }`);
 
 const SMOOTHING = [
   {
@@ -569,6 +652,89 @@ const MODELS = [
         kv([["residual deviance", f.deviance], ["AIC", f.aic]]),
       ),
   },
+  {
+    id: "nls",
+    fns: ["nls", "nlsSummary", "nlsPredict"],
+    inputs: [
+      { key: "data", label: "data (CSV with a header)", kind: "csv", def: CSV_MM, rows: 7 },
+      { key: "formula", label: "formula (a self-starting model needs no start)", kind: "text", def: "rate ~ SSmicmen(conc, Vm, K)" },
+      { key: "xout", label: "predict at the first predictor", kind: "vec", def: "0.1, 0.5" },
+    ],
+    run: (l, d) => {
+      const fit = l.nls(d.formula, d.data);
+      const xname = Object.keys(d.data)[0];
+      return { fit, summary: l.nlsSummary(fit), pred: l.nlsPredict(fit, { newdata: { [xname]: d.xout } }), xname };
+    },
+    code: (d) => {
+      const x = Object.keys(d.data)[0];
+      return {
+        js: `const fit = nls(${jsStr(d.formula)}, data);\nnlsSummary(fit);\nnlsPredict(fit, { newdata: { ${x}: ${jsArr(d.xout)} } });`,
+        r: `fit <- nls(${d.formula}, data = data)\nsummary(fit)\npredict(fit, newdata = data.frame(${x} = ${rVec(d.xout)}))`,
+      };
+    },
+    view: ({ fit, summary, pred, xname }, d) =>
+      wrap(
+        warn(fit),
+        tab(["", ...summary.coefficients.cols], summary.coefficients.rows.map((n, i) => [n, ...summary.coefficients.values[i]]), "forms-nls-table"),
+        kv([["residual standard error", summary.sigma], ["df", summary.df[1]], ["deviance", fit.deviance], ["converged", fit.converged]]),
+        tab([xname, "predicted"], d.xout.map((x, i) => [x, pred[i]]), "forms-nls-pred"),
+      ),
+  },
+  {
+    id: "rlm",
+    fns: ["rlm", "rlmSummary"],
+    inputs: [
+      { key: "data", label: "data (CSV with a header)", kind: "csv", def: CSV_RLM, rows: 8 },
+      { key: "formula", label: "formula (rlm)", kind: "text", def: "y ~ x" },
+      { key: "method", label: "method", kind: "select", def: "M", options: ["M", "MM"] },
+    ],
+    run: (l, d) => {
+      const fit = l.rlm(d.formula, d.data, { method: d.method });
+      return { fit, summary: l.rlmSummary(fit) };
+    },
+    code: (d) => ({
+      rPre: ["library(MASS)"],
+      js: `const fit = rlm(${jsStr(d.formula)}, data${d.method === "M" ? "" : `, { method: ${jsStr(d.method)} }`});\nrlmSummary(fit);\nfit.robustWeights;`,
+      r: `fit <- rlm(${d.formula}, data = data${d.method === "M" ? "" : `, method = ${rStr(d.method)}`})\nsummary(fit)\nfit$w`,
+    }),
+    view: ({ fit, summary }) =>
+      wrap(
+        warn(fit),
+        tab(["", ...summary.columns], summary.rows.map((n, i) => [n, ...summary.values[i]]), "forms-rlm-table"),
+        kv([["scale", fit.scale], ["converged", fit.converged], ["iterations", fit.iterations]]),
+        tab(["obs", "weight"], Array.from(fit.robustWeights, (w, i) => [`${i + 1}`, w]), "forms-rlm-weights"),
+      ),
+  },
+  {
+    id: "clm",
+    fns: ["clm", "clmSummary"],
+    inputs: [
+      { key: "data", label: "data (CSV with a header)", kind: "csv", def: CSV_ORD, rows: 8 },
+      { key: "formula", label: "formula (clm)", kind: "text", def: "y ~ x" },
+      { key: "levels", label: "levels of y, in order", kind: "strs", def: "low mid high", nodecl: true },
+      { key: "link", label: "link", kind: "select", def: "logit", options: ["logit", "probit", "cloglog", "loglog", "cauchit"] },
+    ],
+    run: (l, d) => {
+      const ykey = d.formula.split("~")[0].trim();
+      if (!d.data[ykey]) throw new RangeError(t("forms.noColumn", ykey));
+      const fit = l.clm(d.formula, d.data, { levels: { [ykey]: d.levels }, link: d.link });
+      return { fit, summary: l.clmSummary(fit) };
+    },
+    code: (d) => {
+      const y = d.formula.split("~")[0].trim();
+      return {
+        rPre: ["library(ordinal)"],
+        js: `const fit = clm(${jsStr(d.formula)}, data, { levels: { ${y}: ${strArr(d.levels)} }${d.link === "logit" ? "" : `, link: ${jsStr(d.link)}`} });\nclmSummary(fit);`,
+        r: `data$${y} <- factor(data$${y}, levels = ${rStrVec(d.levels)}, ordered = TRUE)\nfit <- clm(${d.formula}, data = data${d.link === "logit" ? "" : `, link = ${rStr(d.link)}`})\nsummary(fit)`,
+      };
+    },
+    view: ({ fit, summary }) =>
+      wrap(
+        warn(fit),
+        tab(["", ...summary.columns], summary.rows.map((n, i) => [n, ...summary.values[i]]), "forms-clm-table"),
+        kv([["log-likelihood", fit.logLik], ["AIC", fit.aic], ["n", fit.nobs], ["convergence", fit.convergence?.message]]),
+      ),
+  },
 ];
 
 /** A table of emmSummary()'s result: columns and one array per column */
@@ -584,6 +750,7 @@ export function createAreaForms(ctx, area) {
     meta: [META, "forms.meta.title", "forms.meta.intro"],
     multivariate: [MULTIVARIATE, "forms.multivariate.title", "forms.multivariate.intro"],
     timeseries: [TIMESERIES, "forms.timeseries.title", "forms.timeseries.intro"],
+    causal: [CAUSAL, "forms.causal.title", "forms.causal.intro"],
     smoothing: [SMOOTHING, "forms.smoothing.title", "forms.smoothing.intro"],
     models: [MODELS, "forms.models.title", "forms.models.intro"],
   };
