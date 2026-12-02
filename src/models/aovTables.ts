@@ -642,7 +642,9 @@ export function dummyCoef(fit: LmFormulaResult, data: DataFrame, options: DummyC
       let rest = c;
       return levels.map((l) => { const s = l[rest % l.length]!; rest = Math.floor(rest / l.length); return s; }).join(":");
     });
-    out[lab] = { names: ncell === 1 && fac.length === 0 ? [lab] : names, values: X.map((row) => cols.reduce((s, j) => s + row[j]! * coef[j]!, 0)) };
+    // a column that is 0 in a cell adds nothing there, also where its coefficient is aliased and useNa makes it NaN
+    // (R's dummy.coef: NA only in the cells that use the aliased coefficient; before 1.34.0 the whole term was NaN)
+    out[lab] = { names: ncell === 1 && fac.length === 0 ? [lab] : names, values: X.map((row) => cols.reduce((s, j) => (row[j] === 0 ? s : s + row[j]! * coef[j]!), 0)) };
   });
   return out;
 }

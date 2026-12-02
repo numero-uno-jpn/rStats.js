@@ -8,6 +8,7 @@ import { reported, unreported } from "../internal/warnings.js";
 import { qnorm } from "../distributions/normal.js";
 import { rnorm } from "../random/continuous.js";
 import { setSeed } from "../random/rng.js";
+import { quantile } from "../descriptive/quantile.js";
 import { boxCox, invBoxCox } from "./forecastArima.js";
 import { powerOfTwoScale, shiftReference } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -690,7 +691,8 @@ export interface EtsForecast {
 /**
  * Point forecasts and prediction intervals from an {@link ets} fit (forecast's `forecast.ets()`): the analytic
  * variances of classes 1 and 2, the exact moments of class 3 (MNM, MAM, MAdM), and simulation otherwise (npaths
- * paths with rStats.js's R-compatible generator, seeded by `seed`). Two departures from R's forecast.ets (the
+ * paths with rStats.js's R-compatible generator, seeded by `seed`: the same draws as R after `set.seed(seed)`, and
+ * the intervals the type 8 quantiles of the paths, as forecast). Two departures from R's forecast.ets (the
  * model's formulas are used): damped class 3 forecasts use l + phi b at h = 1, and ANA / MNA put the seasonal term
  * of c_j at j mod m = 0.
  * Equivalent to `forecast::forecast()` in R.
@@ -783,7 +785,9 @@ function forecastEtsScaled(fit: EtsResult, options: { h?: number; level?: readon
       const eps = rnorm(h, { sd }); const yy = simulatePath(spec, par, last, eps);
       for (let k = 0; k < h; k++) sims[k]!.push(yy[k]!);
     }
-    const quant = (v: number[], pr: number): number => { const s = v.slice().sort((a, b) => a - b); const idx = (s.length - 1) * pr; const lo = Math.floor(idx); return s[lo]! + (s[Math.min(lo + 1, s.length - 1)]! - s[lo]!) * (idx - lo); };
+    // forecast takes the type 8 quantiles of the paths (median-unbiased; before 1.34.0 rStats.js took type 7, off by
+    // the simulation's own error: experiments/check134-X2-log.md, 3)
+    const quant = (v: number[], pr: number): number => quantile(v, pr, { type: 8 });
     lower = sims.map((v) => level.map((l) => quant(v, 0.5 - l / 200)));
     upper = sims.map((v) => level.map((l) => quant(v, 0.5 + l / 200)));
   }

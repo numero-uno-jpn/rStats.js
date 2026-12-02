@@ -6,14 +6,20 @@
 // stay in range), then a few Newton steps on the polynomial for each root (kept where they reduce |p|). The roots are
 // sorted by increasing modulus, then by argument (R's order is its algorithm's, roughly by increasing modulus: tests
 // compare sets). Roots at zero (zero constant terms) come first and exactly 0; trailing zero coefficients are dropped
-// (as R). Multiple roots are found as accurately as the problem allows (about eps^(1/m) for multiplicity m, as R).
+// (as R). The eigenvalues of an m-fold root spread around it by about eps^(1/m) (half the digits for a double root);
+// where eigenvalues lie close together, a group that is an m-fold root of a polynomial within rounding of p is
+// returned as m copies of that root (multipleRoots below), as R's polyroot returns the centre of a double, triple or
+// eight-fold root (experiments/check134-X2-log.md). Roots that are not close to others keep the eigenvalue and Newton
+// path (and their bits).
 // The choice of the companion matrix over Jenkins-Traub: oracle/optim131-behaviour.md, Decisions 9.
 import { eigen } from "../linalg/eigen.js";
 
 /**
  * The (complex) roots of the polynomial z[0] + z[1] x + ... + z[n] x^n. Equivalent to R's `polyroot()`. Returns the real
  * and imaginary parts, sorted by increasing modulus (R returns its algorithm's order, roughly the same); roots of a
- * zero constant term are exact zeros, trailing zero coefficients are dropped.
+ * zero constant term are exact zeros, trailing zero coefficients are dropped. A multiple root (to the rounding of the
+ * coefficients) comes as equal copies, as R gives its centre: `polyroot([1, -1.8, 0.81])` is 1/0.9 twice, and two
+ * roots closer than about 2e-7 of their size are such a double root.
  *
  * @example
  * ```ts
@@ -53,7 +59,8 @@ export function polyroot(z: readonly number[]): {
   const C = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (j === n - 1 ? -c[i]! : i === j + 1 ? 1 : 0)));
   const ev = eigen(C, { symmetric: false, onlyValues: true });
   const wr = ev.values, wi = ev.valuesIm ?? new Array<number>(n).fill(0);
-  const roots = wr.map((r, k) => polish(c, r, wi[k]!)).map(([r, i]) => [scale2(r, e), scale2(i, e)] as const);
+  const multiple = multipleRoots(c, wr, wi);
+  const roots = wr.map((r, k) => multiple.get(k) ?? polish(c, r, wi[k]!)).map(([r, i]) => [scale2(r, e), scale2(i, e)] as const);
   roots.sort((u, v) => Math.hypot(u[0], u[1]) - Math.hypot(v[0], v[1]) || Math.atan2(u[1], u[0]) - Math.atan2(v[1], v[0]));
   for (const [r, i] of roots) { re.push(r); im.push(i); }
   return { re, im };
@@ -94,4 +101,91 @@ function polish(c: readonly number[], r0: number, i0: number): [number, number] 
     [pr, pi, dr, di] = q;
   }
   return [r, i];
+}
+
+/** Eigenvalues closer than this (relative to the larger modulus) are tested as one multiple root: an 8-fold root's
+ *  eigenvalues spread by about eps^(1/8) = 1.1e-2 of its modulus, neighbours on that circle 0.77 of that apart */
+const CLUSTER = 0.05;
+
+/**
+ * The multiple roots among the eigenvalues (wr, wi) of the monic polynomial c (increasing powers): index -> root.
+ * Eigenvalues within CLUSTER of each other (single linkage) form a group; within a group, m eigenvalues (all of them,
+ * then fewer, those nearest the group's centroid) are taken as one m-fold root when, at the root w of the (m - 1)-th
+ * derivative found by Newton's method from their centroid, the Taylor coefficients c^(j)(w) / j! for j < m - 1 are
+ * below the rounding error of evaluating them (4 (n + 1) eps times the same with the coefficients' and w's absolute
+ * values): a polynomial within that rounding of c has an m-fold root at w (the backward-error view of a multiple root,
+ * as minRootModulus in src/timeseries/arima.ts). Each of the m eigenvalues is then replaced by w. Two simple roots
+ * closer than about sqrt(eps) of their size are such a double root (R's polyroot merges them as well); roots 1e-6
+ * apart are not. Eigenvalues not taken stay as they are (polished by Newton's method), so a polynomial without close
+ * roots keeps its bits. Written for rStats.js (Taylor coefficients by repeated synthetic division).
+ */
+function multipleRoots(c: readonly number[], wr: readonly number[], wi: readonly number[]): Map<number, [number, number]> {
+  const out = new Map<number, [number, number]>();
+  const n = wr.length;
+  const mod = wr.map((r, k) => Math.hypot(r, wi[k]!));
+  const dist = (j: number, k: number): number => Math.hypot(wr[j]! - wr[k]!, wi[j]! - wi[k]!);
+  // the groups, by single linkage
+  const group = Array.from({ length: n }, (_, k) => k);
+  const find = (k: number): number => (group[k] === k ? k : (group[k] = find(group[k]!)));
+  for (let j = 0; j < n; j++) for (let k = j + 1; k < n; k++) {
+    if (dist(j, k) <= CLUSTER * Math.max(mod[j]!, mod[k]!)) group[find(j)] = find(k);
+  }
+  const groups = new Map<number, number[]>();
+  for (let k = 0; k < n; k++) groups.set(find(k), [...(groups.get(find(k)) ?? []), k]);
+  const tol = 4 * (n + 1) * Number.EPSILON;
+  const absC = c.map(Math.abs);
+  for (let rest of groups.values()) {
+    while (rest.length >= 2) {
+      let found: number[] | undefined;
+      for (let mult = rest.length; mult >= 2 && found === undefined; mult--) {
+        const gr = rest.reduce((s, j) => s + wr[j]!, 0) / rest.length, gi = rest.reduce((s, j) => s + wi[j]!, 0) / rest.length;
+        const members = rest.slice().sort((x, y) => Math.hypot(wr[x]! - gr, wi[x]! - gi) - Math.hypot(wr[y]! - gr, wi[y]! - gi)).slice(0, mult);
+        const w = multipleAt(c, absC, members.map((j) => wr[j]!), members.map((j) => wi[j]!), tol);
+        if (w !== undefined) {
+          members.forEach((j) => out.set(j, w));
+          found = members;
+        }
+      }
+      if (found === undefined) break;
+      rest = rest.filter((j) => !found.includes(j));
+    }
+  }
+  return out;
+}
+
+/** The m-fold root (m = the number of eigenvalues given) that they stand for, or undefined if there is none */
+function multipleAt(c: readonly number[], absC: readonly number[], re: readonly number[], im: readonly number[], tol: number): [number, number] | undefined {
+  const m = re.length;
+  let wr = re.reduce((s, v) => s + v, 0) / m, wi = im.reduce((s, v) => s + v, 0) / m;
+  // Newton's method on the (m - 1)-th derivative: T_{m-1}(w) / (m T_m(w)), the Taylor coefficients at w
+  for (let it = 0; it < 50; it++) {
+    const T = taylor(c, wr, wi, m);
+    const [nr, ni] = T[m - 1]!, dr = m * T[m]![0], di = m * T[m]![1];
+    const den = dr * dr + di * di;
+    if (!(den > 0)) break;
+    const sr = (nr * dr + ni * di) / den, si = (ni * dr - nr * di) / den;
+    wr -= sr; wi -= si;
+    if (Math.hypot(sr, si) <= 4 * Number.EPSILON * Math.hypot(wr, wi)) break;
+  }
+  if (!Number.isFinite(wr) || !Number.isFinite(wi)) return undefined;
+  const T = taylor(c, wr, wi, m - 2);
+  const S = taylor(absC, Math.hypot(wr, wi), 0, m - 2);
+  return T.every(([tr, ti], j) => Math.hypot(tr, ti) <= tol * S[j]![0]) ? [wr, wi] : undefined;
+}
+
+/** The Taylor coefficients P^(j)(z) / j!, j = 0..J, of the polynomial a (increasing powers) at z = zr + i zi */
+function taylor(a: readonly number[], zr: number, zi: number, J: number): [number, number][] {
+  const n = a.length - 1;
+  const br = a.slice(), bi = new Array<number>(n + 1).fill(0);
+  const out: [number, number][] = [];
+  for (let j = 0; j <= J && j <= n; j++) {
+    // divide b (degree n - j, coefficients j..n) by (z - zr - i zi): the remainder is the j-th coefficient
+    for (let i = n - 1; i >= j; i--) {
+      const r = br[i]! + br[i + 1]! * zr - bi[i + 1]! * zi, s = bi[i]! + br[i + 1]! * zi + bi[i + 1]! * zr;
+      br[i] = r; bi[i] = s;
+    }
+    out.push([br[j]!, bi[j]!]);
+  }
+  for (let j = out.length; j <= J; j++) out.push([0, 0]);
+  return out;
 }
