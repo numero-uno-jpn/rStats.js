@@ -115,6 +115,8 @@ export function ma(x: readonly number[], order: number, options: { centre?: bool
   if (order % 2 === 1) w = new Array<number>(order).fill(1 / order);
   else if (centre) w = [0.5, ...new Array<number>(order - 1).fill(1), 0.5].map((v) => v / order);
   else w = new Array<number>(order).fill(1 / order);
+  // (a filter longer than the series is R's error; it gave all NaN)
+  if (w.length > n) throw new RangeError("'filter' is longer than time series");
   const half = Math.floor(w.length / 2); const off = order % 2 === 0 && !centre ? order / 2 - 1 : half;
   return Array.from({ length: n }, (_, i) => {
     let s = 0;
@@ -138,6 +140,8 @@ export function fourier(options: { frequency: number; K: number; n: number; h?: 
 } {
   checkOptions(options, FOURIER_KEYS, "fourier"); // generated: option-keys.mjs
   const m = options.frequency; const t0 = options.h !== undefined ? options.n : 0; const len = options.h ?? options.n;
+  // R's error (K above m / 2 gave terms that repeat lower frequencies)
+  if (options.K > m / 2) throw new RangeError("K must be not be greater than period/2");
   const names: string[] = [], columns: number[][] = [];
   for (let k = 1; k <= options.K; k++) {
     const t = Array.from({ length: len }, (_, i) => t0 + i + 1);
@@ -542,6 +546,8 @@ export function naInterp(x: readonly number[], options: { frequency?: number } =
   x = tsInput(x, "naInterp", { missing: "allow" });
   const m = options.frequency ?? 1; const n = x.length; const obs = x.filter((v) => !Number.isNaN(v)).length;
   if (!x.some((v) => Number.isNaN(v))) return x.slice();
+  // R's error (one value was spread over the series)
+  if (obs < 2) throw new RangeError("need at least two non-NA values to interpolate");
   if (m <= 1 || obs <= 2 * m) return approxRule2(x);
   const K = Math.min(5, Math.floor(m / 2)); const deg = Math.min(6, Math.floor(n / 10));
   const four = fourier({ frequency: m, K, n }).columns;

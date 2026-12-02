@@ -266,6 +266,8 @@ export function covRoc(roc1: RocResult, roc2: RocResult, options: VarRocOptions 
     return reported("covRoc", { value: 0, method, warnings: w.list });
   }
   const [r1, r2] = pairs;
+  // R's warning, as roc.test's for two perfect curves (it was missing; 1.34.0 X3c, experiments/degenerate134c-htest2.R)
+  if (isPerfect(r1) && isPerfect(r2)) w.add("cov() of two ROC curves with AUC == 1 is always 0 and can be misleading.");
   const n = r1.controls.length;
   const m = r1.cases.length;
   let value: number;

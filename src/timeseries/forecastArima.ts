@@ -69,6 +69,9 @@ export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero
   // missing values keep their positions (the groups and the trend as R's, log 107); the series divided by a power
   // of two (exact; lambda does not depend on the scale)
   const xa = standardise(tsInput(x, "boxCoxLambda", { missing: "allow", minLength: 2 }));
+  // a series of at most two periods: R's lambda 1 by both methods (experiments/degenerate134c-probe2.txt: n <= 2m for
+  // m = 1, 2, 4; rStats.js searched with one group and gave 1.99992, or a log-likelihood of a perfect fit)
+  if (xa.length <= 2 * m) return 1;
   if ((options.method ?? "guerrero") === "guerrero") {
     // groups of length max(2, m) taken from the end, the coefficient of variation of sd / mean^(1 - lambda) (log 29-30)
     const len = Math.max(2, m); const ng = Math.floor(xa.length / len); const tail = xa.slice(xa.length - ng * len);

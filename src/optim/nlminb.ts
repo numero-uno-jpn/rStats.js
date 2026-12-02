@@ -237,7 +237,11 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
   if (unbounded) { convergence = 1; message = "singular convergence (7)"; }
   else if (absTol > 0 && obj <= absTol) message = "absolute function convergence (6)";
   else if (r.task.startsWith("CONVERGENCE") || r.task === "NEW_X" && iterations < iterMax && nf < evalMax) {
-    const relOk = lastRel <= relTol * 10, xOk = lastStep <= xTol * 10;
+    // a start that is already stationary (no iteration: a constant objective, a minimum, a box of one point) has
+    // neither moved nor changed the objective: R's "both X-convergence and relative convergence (5)" (it was "X-
+    // convergence (3)"; for a start at the minimum of a quadratic R's PORT ends with the evaluation limit, (9))
+    const still = iterations === 0;
+    const relOk = still || lastRel <= relTol * 10, xOk = still || lastStep <= xTol * 10;
     message = relOk && xOk ? "both X-convergence and relative convergence (5)" : relOk ? "relative convergence (4)" : "X-convergence (3)";
   } else if (nf >= evalMax) { convergence = 1; message = "function evaluation limit reached without convergence (9)"; }
   else if (iterations >= iterMax) { convergence = 1; message = "iteration limit reached without convergence (10)"; }

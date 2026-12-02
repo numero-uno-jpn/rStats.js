@@ -526,7 +526,9 @@ export function hqr2(Hm: Mat, Vm: Mat, d: Float64Array, e: Float64Array, schurOn
     while (l > low) {
       s = Math.abs(H[at(l - 1, l - 1)]!) + Math.abs(H[at(l, l)]!);
       if (s === 0) s = norm;
-      if (Math.abs(H[at(l, l - 1)]!) < eps * s) break;
+      // (an exact 0 always deflates: with norm 0, the zero matrix, the strict test never held, and the shifts gave
+      // NaN for 2 x 2 (schur) or no convergence for 3 x 3 (eigen with symmetric: false, schur); R gives 0s)
+      if (Math.abs(H[at(l, l - 1)]!) < eps * s || H[at(l, l - 1)] === 0) break;
       l--;
     }
     if (l === n) {

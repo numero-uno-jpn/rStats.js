@@ -41,6 +41,8 @@ export type Ties = "mean" | "min" | "max" | ((v: number[]) => number);
  */
 function regularize(x: Sample, y: Sample, ties: Ties = "mean"): { x: number[]; y: number[] } {
   if (x.length !== y.length) throw new RangeError("'x' and 'y' lengths differ");
+  // (another string, R's "ordered" included, was taken as "mean" without a sign)
+  if (typeof ties !== "function" && ties !== "mean" && ties !== "min" && ties !== "max") throw new RangeError(`'ties' must be "mean", "min", "max" or a function`);
   const idx: number[] = [];
   for (let i = 0; i < x.length; i++) if (!Number.isNaN(x[i]!) && !Number.isNaN(y[i]!)) idx.push(i);
   idx.sort((a, b) => x[a]! - x[b]!); // stable
