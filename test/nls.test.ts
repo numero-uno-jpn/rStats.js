@@ -463,6 +463,7 @@ describe("long data columns", () => {
     const rate = conc.map((c, i) => 210 * c / (0.06 + c) + Math.sin(i));
     const fit = nls("rate ~ SSmicmen(conc, Vm, K)", dataFrame({ rate, conc }));
     expect(fit.converged).toBe(true);
+    // (not a comparison with R: the data are 210 c / (0.06 + c) plus a sine of amplitude 1, so Vm is 210 within the noise)
     expect(fit.coefficients.Vm).toBeCloseTo(210, 0);
   });
 });

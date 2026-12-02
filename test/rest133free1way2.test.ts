@@ -1,5 +1,7 @@
 // 1.33.0: free1way's nbins and MPL_Jeffreys against R (experiments/rest133-free1way-nbins*.json, -options.json;
 // session 52: the bins are R's type-7 quantiles at k / (nbins + 1); the penalty 0.5 c log det I of all the parameters).
+//
+// Tolerances: free1way's estimates where R's optimiser stops, 2e-6 to 2e-5 off (observed), compared to 1e-4.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { free1way, free1wayConfint, free1waySummary } from "../src/entries/tests.js";

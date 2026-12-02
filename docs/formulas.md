@@ -1,5 +1,7 @@
 # Model formulas
 
+English | [日本語](ja/formulas.md)
+
 From 1.22.0 the model formulas of rStats.js take R's common calls, so that the formulas of R scripts can be ported as
 they are written: transformations, `I()`, polynomials, splines, `scale()`, `factor()`, `offset()`, the dot, transformed
 responses, and `Surv()` with `strata()` and `cluster()` for survival models. Predictions on new data reuse what the
@@ -22,7 +24,7 @@ predict(fit, { x: [5, 16] }).fit;    // the fitted polynomial at x = 5 and 16
 | In a formula | Meaning |
 | --- | --- |
 | `log(x)`, `log(x, base = 2)`, `log2(x)`, `log10(x)`, `log1p(x)`, `exp(x)`, `expm1(x)`, `sqrt(x)`, `abs(x)` | the transformed column |
-| `I(x^2)`, `I(x * z)`, `I(x > 6)`, `I((x - 10) * (x > 10))` | arithmetic (`+ - * / ^ %% %/%`), comparisons, `& | !` |
+| `I(x^2)`, `I(x * z)`, `I(x > 6)`, `I((x - 10) * (x > 10))` | arithmetic (`+ - * / ^ %% %/%`), comparisons, `& \| !` |
 | `poly(x, 2)`, `poly(x, 3, raw = TRUE)`, `poly(x, z, degree = 2)` | orthogonal (or raw) polynomials |
 | `ns(x, df = 3)`, `ns(x, knots = c(10, 15))`, `bs(x, df = 5, degree = 2)` | natural and B-splines (`df`, `knots`, `degree`, `intercept`, `Boundary.knots`) |
 | `scale(x)`, `scale(x, center = FALSE)` | centred and scaled |

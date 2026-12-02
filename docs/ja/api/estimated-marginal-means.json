@@ -159,6 +159,11 @@
     "en": "The variables of the grid, in order (the first varies fastest), with their levels.",
     "ja": "グリッドの変数を、水準とともに順に並べたものです (最初の変数が最も速く変わります)。"
   },
+  "EmmGrid.warnings#summary": {
+    "hash": "e0bff26e9cfd",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit the grid comes from.\nemmeans gives none of its own in the situations rStats.js reproduces (its notes are messages, in `notes`;\nexperiments/check134-C2-log.md).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): グリッドの元になった当てはめの警告です。rStats.js が再現する状況では、emmeans 自身の警告はありません (注記は警告ではなくメッセージで、`notes` にあります。experiments/check134-C2-log.md)。"
+  },
   "EmmGrid.weights#summary": {
     "hash": "321c2a65bc9e",
     "en": "The frequencies of each row in the data (R's `.wgt.`).",
@@ -183,6 +188,11 @@
     "hash": "58286deeeab8",
     "en": "R's annotations (averaging, confidence level, adjustments, scales).",
     "ja": "R の注記です (平均化、信頼水準、調整、尺度)。"
+  },
+  "EmmSummary.warnings#summary": {
+    "hash": "6b75e5b46af8",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the grid (the fit's).\nThe summaries give none of their own (experiments/emmeans123-*.json, emmeans124-*.json, check134-C2-log.md).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): グリッド (当てはめ) の警告です。要約自身の警告はありません (experiments/emmeans123-*.json、emmeans124-*.json、check134-C2-log.md)。"
   },
   "EmmSummaryOptions#summary": {
     "hash": "0d0ab78248e7",
@@ -314,6 +324,11 @@
     "en": "The degrees of freedom (Infinity for z tests)",
     "ja": "自由度です (z 検定では Infinity)。"
   },
+  "EmmprepObject.emmprep#summary": {
+    "hash": "fc6fea3c83f7",
+    "en": "Marks the object as prepared for `emmeans` (always `true`).",
+    "ja": "オブジェクトが `emmeans` 用に準備済みであることを示します (常に `true`)。"
+  },
   "EmmprepObject.fit#summary": {
     "hash": "d625dd9b831e",
     "en": "The fit (rma, rmaMv or rmaGlmm, its moderators a formula)",
@@ -328,6 +343,16 @@
     "hash": "fdf3dd3bf901",
     "en": "The back-transformation of the measure (\"log\" for ratios, \"logit\" for PLO), or none",
     "ja": "逆変換です (比では \"log\"、PLO では \"logit\"。変換しない場合もあります)。"
+  },
+  "EmmprepObject.vb#summary": {
+    "hash": "97264c871d9b",
+    "en": "The covariance matrix of `beta`.",
+    "ja": "`beta` の共分散行列です。"
+  },
+  "EmmprepObject.warnings#summary": {
+    "hash": "e443e059a5ea",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the meta-analysis. emmprep\ngives none of its own (experiments/meta127-misc1.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): メタ分析の警告です。emmprep 自身の警告はありません (experiments/meta127-misc1.json)。"
   },
   "EmmprepOptions#summary": {
     "hash": "67d9fc6b35c6",
@@ -408,6 +433,11 @@
     "hash": "de13b93f9120",
     "en": "The adjusted covariance of the fixed effects (R's vcovAdj), one row per fixed effect",
     "ja": "固定効果の調整済みの共分散です (R の vcovAdj)。固定効果ごとに 1 行あります。"
+  },
+  "KenwardRoger.warnings#summary": {
+    "hash": "df1f77bfe8e7",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of its\nREML refit (an ML fit). pbkrtest gives none of its own here (experiments/emmeans123-lmer.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて REML での当てはめ直し (ML の当てはめ) の警告です。ここでは pbkrtest 自身の警告はありません (experiments/emmeans123-lmer.json)。"
   },
   "LmerDfMethod#summary": {
     "hash": "606b762c8ef5",
@@ -525,9 +555,9 @@
     "ja": "方法、または名前で指定する係数です (`by` の群の平均ごとに 1 つ)。"
   },
   "contrast#@param options": {
-    "hash": "499b37cdb9e9",
-    "en": "`by`, `adjust`, `ref`, `reverse`, `interaction`, `simple`.",
-    "ja": "`by`、`adjust`、`ref`、`reverse`、`interaction`、`simple`。"
+    "hash": "4124bccb987c",
+    "en": "`by`, `adjust`, `ref`, `reverse`, `interaction`, `simple`, `exclude`, `include`.",
+    "ja": "`by`、`adjust`、`ref`、`reverse`、`interaction`、`simple`、`exclude`、`include`。"
   },
   "contrast#@returns": {
     "hash": "1cfe118ca637",
@@ -575,9 +605,9 @@
     "ja": "⟦code1⟧"
   },
   "emmeans#@param object": {
-    "hash": "4b681441ddae",
-    "en": "A fitted model (lm, aov, glm, lmer, glmer from a formula) or a grid ({@link refGrid}, an earlier result).",
-    "ja": "当てはめたモデル (式から作った lm、aov、glm、lmer、glmer) またはグリッド ({@link refGrid}、以前の結果)。"
+    "hash": "4a2940166ecf",
+    "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or\n  coxme), the result of {@link emmprep}, or a grid ({@link refGrid}, an earlier result).",
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme)、{@link emmprep} の結果、またはグリッド ({@link refGrid}、以前の結果)。"
   },
   "emmeans#@param options": {
     "hash": "b08827d833e4",
@@ -630,9 +660,9 @@
     "ja": "⟦code1⟧"
   },
   "emtrends#@param fit": {
-    "hash": "f1c37e730a36",
-    "en": "A fitted model (lm, aov, glm, lmer, glmer from a formula).",
-    "ja": "当てはめたモデル (式から作った lm、aov、glm、lmer、glmer)。"
+    "hash": "e8679cd11584",
+    "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\n  the result of {@link emmprep}.",
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme) または {@link emmprep} の結果。"
   },
   "emtrends#@param options": {
     "hash": "f3665517a325",
@@ -655,9 +685,9 @@
     "ja": "線形の傾きの推定周辺平均です。数値変数に関する線形予測子の傾きを、参照グリッドの予測値の差分商で求め、{@link emmeans} と同じく平均します。R の `emtrends(fit, specs, var)` と同じです。傾きを比較するには {@link pairs} または {@link contrast} を使います。R の `emmeans::emtrends()` と同等です。"
   },
   "jointTests#@param fit": {
-    "hash": "0f504c7801d1",
-    "en": "A fitted model (lm, aov, glm, lmer, glmer from a formula) or a grid.",
-    "ja": "当てはめたモデル (式から作った lm、aov、glm、lmer、glmer) またはグリッド。"
+    "hash": "c5f8aa1d1071",
+    "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme),\n  the result of {@link emmprep}, or a grid.",
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme)、{@link emmprep} の結果、またはグリッド。"
   },
   "jointTests#@param options": {
     "hash": "701d494f4386",
@@ -710,14 +740,14 @@
     "ja": "⟦code1⟧"
   },
   "refGrid#@param fit": {
-    "hash": "43c0afc34f41",
-    "en": "An lm, aov, glm, lmer or glmer fit from a formula (the object returned, not a copy).",
-    "ja": "式から当てはめた lm、aov、glm、lmer、glmer (返されたオブジェクトで、コピーではない)。"
+    "hash": "8443c31ddbe2",
+    "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\n  the result of {@link emmprep} (the object returned, not a copy).",
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme) または {@link emmprep} の結果 (返されたオブジェクトで、コピーではない)。"
   },
   "refGrid#@param options": {
-    "hash": "0f978e6ad9db",
-    "en": "`at`, `covReduce`, `covKeep`, `nuisance`, `wtNuis`, `offset`, `lmerDf`, `df`, `type`, `regrid`.",
-    "ja": "`at`、`covReduce`、`covKeep`、`nuisance`、`wtNuis`、`offset`、`lmerDf`、`df`、`type`、`regrid`。"
+    "hash": "6b3f381548e4",
+    "en": "See {@link RefGridOptions}.",
+    "ja": "{@link RefGridOptions} を参照してください。"
   },
   "refGrid#@returns": {
     "hash": "66445fd2c749",

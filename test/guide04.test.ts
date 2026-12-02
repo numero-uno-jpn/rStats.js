@@ -1,5 +1,8 @@
 // The examples of the analysis guide's fourth chapter (docs/guide/04-survival.md and its Japanese version, 1.26.0)
 // against R (test/fixtures/guide04.json from oracle/guide04.R): every number the chapter shows.
+//
+// Tolerances: the Cox fits converge fully on both sides (1e-10 and below); coxme's REML iteration in R stops 2e-5 short,
+// so its values are compared to 1e-4 (observed 5e-6 to 2e-5).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { coxph, coxZph, survdiff, survfit, survSplit, tmerge } from "../src/entries/tests.js";
@@ -47,7 +50,8 @@ describe("analysis guide 4: survival, continued", () => {
     const e = emmeans(fit, "~ ecog");
     close(emmSummary(e, { type: "response" }).data.response as number[], r.emm.map((x: any) => x.response), 1e-12);
     close(emmSummary(pairs(e), { type: "response" }).data.ratio as number[], r.emmPairs.map((x: any) => x.ratio), 1e-12);
-    close(emmSummary(pairs(e), { type: "response" }).data["p.value"] as number[], r.emmPairs.map((x: any) => x["p.value"]), 1e-6);
+    // (the Tukey p values: 8.6e-13 observed; 1e-6 before)
+    close(emmSummary(pairs(e), { type: "response" }).data["p.value"] as number[], r.emmPairs.map((x: any) => x["p.value"]), 1e-10);
   });
   it("3. effects that change over time: cox.zph, tt and survSplit", () => {
     const v = D.veteran;
@@ -78,7 +82,8 @@ describe("analysis guide 4: survival, continued", () => {
     close(fm.varCorr[0]!.variance, [r.coxme.varcorr], 1e-4);
     close(fm.loglik, r.coxme.loglik, 1e-6);
     const a = coxmeAnova(coxph("Surv(time, status) ~ rx", rats), fm);
-    close([a.rows[1]!.chisq], [r.anova.Chisq[1]], 1e-5);
+    // (the likelihood is flat at the optimum, so R's early stop hardly moves the statistic: 8.5e-12 observed; 1e-5 before)
+    close([a.rows[1]!.chisq], [r.anova.Chisq[1]], 1e-9);
   });
   it("5. a time-dependent covariate with tmerge", () => {
     const base = { id: [1, 2, 3, 4], futime: [10, 20, 15, 8], status: [1, 0, 1, 0] };

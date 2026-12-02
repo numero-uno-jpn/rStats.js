@@ -3,13 +3,14 @@
 // fraction or the recurrence); inside them the values are unchanged.
 import { describe, expect, it } from "vitest";
 import { besselI, besselJ, besselK, besselY } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const scaled = { exponScaled: true };
 
+// A rejection comes before the continued fraction or the recurrence and takes well under 1 ms; the loops it replaces
+// took 20 s or more. The limit of 500 ms is a guard between the two (test/helpers/timing.ts).
 const quick = (f: () => unknown, message: string) => {
-  const t = performance.now();
-  expect(f).toThrow(message);
-  expect(performance.now() - t).toBeLessThan(100);
+  expectWithin(500, () => expect(f).toThrow(message), message);
 };
 
 describe("review 47 (revision)", () => {
@@ -29,11 +30,12 @@ describe("review 47 (revision)", () => {
   });
 
   it("I and K beyond 2^28 steps take Debye's expansion at once (issue 492)", () => {
-    const t = performance.now();
-    expect(besselI(3e9, 3e8, scaled)).toBe(0);
-    expect(besselI(3e9, -3e8 - 0.25, scaled)).toBe(0);
-    expect(besselK(3e9, 3e8, scaled)).toBe(Infinity);
-    expect(performance.now() - t).toBeLessThan(100);
+    // (well under 1 ms; the recurrences take seconds)
+    expectWithin(500, () => {
+      expect(besselI(3e9, 3e8, scaled)).toBe(0);
+      expect(besselI(3e9, -3e8 - 0.25, scaled)).toBe(0);
+      expect(besselK(3e9, 3e8, scaled)).toBe(Infinity);
+    }, "Debye");
   });
 
   it("keeps the results decided by the bounds on the log", () => {

@@ -16,6 +16,7 @@
 // A row with leverage 1 (it alone determines a coefficient): dfbeta and dfbetas 0, sigma(i) = s (leaving it out
 // removes a coefficient too), and NaN for the rest. With one residual degree of freedom, sigma(i) has no value (0 / 0:
 // R gives NaN or Inf as rounding falls) and the measures that need it are NaN (Choice 1 of oracle/core129-behaviour.md).
+import { median } from "../internal/denseHelpers.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
 import { ldexp } from "../internal/summary.js";
 import { qrQy, type QR } from "../linalg/qr.js";
@@ -51,12 +52,6 @@ interface InfluenceBase {
   /** 2^k: dfbeta's scale (a glm fitted to the response scaled by 2^-k) */
   coefScale: number;
   coefNames: string[];
-}
-
-function median(v: number[]): number {
-  const s = v.slice().sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length === 0 ? NaN : s.length % 2 === 1 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 }
 
 /** The leverages from the rows of Q (the first `rank` columns) */
@@ -178,7 +173,9 @@ function dfbetasOf(b: InfluenceBase): number[][] {
   const { s, ratio } = sigmaRatios(b);
   return g.map((row, i) => {
     const hi = b.h[i]!;
-    if (!(hi < 1)) return row.map(() => 0);
+    // 0 for a row of leverage 1 (D0893); NaN without residual degrees of freedom, where s and every sigma(i) are 0 / 0,
+    // as R (1.34.0, experiments/check134-X3-log.md)
+    if (!(hi < 1)) return row.map(() => (b.fixed || b.d > 0 ? 0 : NaN));
     // r / sigma(i) in units of s (sigma(i) 1 for a known dispersion)
     const f = b.fixed ? b.r[i]! / (1 - hi) : b.r[i]! / s / ratio[i]! / (1 - hi);
     // dfbeta_j / sqrt(c_jj) with the coefficient's scale 1/sqrt(c_jj) of the scaled fit (coefScale cancels)
@@ -344,10 +341,15 @@ export interface InfluenceMeasures {
    * value is NaN (R: NA).
    */
   isInfluential: {
+    /** Flags of `dfbetas`, one row per observation, columns as in `dfbetas`. */
     dfbetas: boolean[][];
+    /** Flags of `dffit`, one per observation; `null` where the value is NaN. */
     dffit: (boolean | null)[];
+    /** Flags of `covRatio`, one per observation; `null` where the value is NaN. */
     covRatio: (boolean | null)[];
+    /** Flags of `cookD`, one per observation; `null` where the value is NaN. */
     cookD: (boolean | null)[];
+    /** Flags of `hat`, one per observation. */
     hat: boolean[];
   };
 }

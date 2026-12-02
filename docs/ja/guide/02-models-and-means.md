@@ -1,5 +1,9 @@
 # 分析の手引き 2: モデルと推定周辺平均
 
+[English](../../guide/02-models-and-means.md) | 日本語
+
+> この文書は [英語版](../../guide/02-models-and-means.md) の訳です。内容が食い違うときは英語版が正です。
+
 モデルを当てはめたあとの問いは、たいてい平均についてです: ほかの因子や共変量で調整した各群の平均、比較の数で補正した群の
 差、ロジスティックやポアソンのモデルなら確率や率の尺度での同じもの。R では emmeans パッケージが答え、rStats.js では
 `@numero-uno-jpn/rstats/emmeans` に同じ関数があります。データは R の `ToothGrowth`、`mtcars` の 3 列 (`mpg`・`cyl`・`wt`)、
@@ -180,3 +184,7 @@ jointTests(fit5).data["model term"];                          // ["route", "rout
   違い、R の値は p が小さくなりすぎることがあります)。正しくない `exclude`/`include` の値はエラーです (R は無視します)。
 
 全体は [R との違い](../differences-from-r.md#design-choice-estimated-marginal-means) を見てください。
+
+---
+
+前: [1. 群の比較](01-comparing-groups.md) · [目次](README.md) · 次: [3. 順序のある応答](03-ordinal-responses.md)

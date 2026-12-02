@@ -15,6 +15,7 @@
 // a treatment contrast leaves R's value unchanged), then sigma_s |w|^2 / |P_s w| in the last stratum where its projection
 // P_s w is not zero (R uses that stratum even where most of the contrast's information lies in an earlier one: B:C with
 // efficiency 3/4 between blocks and 1/4 within takes the within stratum's sigma).
+import { dot } from "../internal/denseHelpers.js";
 import { qr, qrQty, qrQy } from "../linalg/qr.js";
 import type { Design } from "./modelMatrix.js";
 
@@ -51,12 +52,6 @@ export interface StratumProjection {
   coefNames: string[];
   coefProj: number[][];
 }
-
-const dot = (a: readonly number[], b: readonly number[]): number => {
-  let s = 0;
-  for (let i = 0; i < a.length; i++) s += a[i]! * b[i]!;
-  return s;
-};
 
 /** The projector onto a stratum applied to v */
 function project(st: StrataState, s: number, v: readonly number[]): number[] {

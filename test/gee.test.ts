@@ -87,7 +87,7 @@ describe("generalized estimating equations", () => {
   it("rejects jackknife standard-error methods not included in 1.8.0", () => {
     for (const method of ["jack", "j1s", "fij"] as const) {
       expect(() => geeglm("y ~ x", data, { id: "id", "std.err": method as never }))
-        .toThrow(`std.err = "${method}" is not supported yet; use "san.se"`);
+        .toThrow(`std.err = "${method}" is not supported; use "san.se"`);
     }
   });
 
@@ -174,8 +174,10 @@ describe("generalized estimating equations", () => {
   it("returns the six QIC statistics", () => {
     const fit = geeglm("y ~ x", data, { id: "id" });
     const qic = geeQIC(fit);
-    expect(Object.keys(qic)).toEqual(["QIC", "QICu", "Q", "CIC", "params", "QICC"]);
-    expect(Object.values(qic).every(Number.isFinite)).toBe(true);
+    expect(Object.keys(qic)).toEqual(["QIC", "QICu", "Q", "CIC", "params", "QICC", "warnings"]);
+    const { warnings, ...statistics } = qic;
+    expect(warnings).toEqual(fit.warnings);
+    expect(Object.values(statistics).every(Number.isFinite)).toBe(true);
   });
 
 

@@ -3,7 +3,7 @@
 // Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier.
 // xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md.
 
-import { EULER, LOGPI, LS2PI, MACHEP, MAXGAM, SQRT2PI } from "./constants.js";
+import { EULER, LOGPI, LS2PI, MACHEP, MAXGAM } from "./constants.js";
 import { p1evl, polevl } from "./polevl.js";
 import { ddAdd, ddLog, ddMulNum } from "./dd.js";
 
@@ -17,13 +17,6 @@ const GAMMA_Q = [
   1.18139785222060435552e-2, 3.58236398605498653373e-2, -2.34591795718243348568e-1,
   7.14304917030273074085e-2, 1.00000000000000000320e0,
 ];
-/* Stirling's formula for the Gamma function, valid for 33 <= x <= 172 */
-const GAMMA_STIR = [
-  7.87311395793093628397e-4, -2.29549961613378126380e-4, -2.68132617805781232825e-3,
-  3.47222221605458667310e-3, 8.33333333333482257126e-2,
-];
-const MAXSTIR = 143.01608;
-
 /** sin(pi x). Does not lose accuracy to the rounding of pi x even for large x */
 export function sinpi(x: number): number {
   let s = 1;
@@ -48,21 +41,6 @@ function stirf(x: number): number {
   const n = x - 1;
   const e = ddAdd(ddMulNum(ddLog([n, 0]), n), [-n + stirlerrForGamma(n), 0]);
   return Math.sqrt(2 * Math.PI * n) * Math.exp(e[0]) * (1 + e[1]);
-}
-
-function stirfXsf(x: number): number {
-  if (x >= MAXGAM) return Infinity;
-  let w = 1 / x;
-  w = 1 + w * polevl(w, GAMMA_STIR);
-  let y = Math.exp(x);
-  if (x > MAXSTIR) {
-    /* Avoid overflow in pow() */
-    const v = Math.pow(x, 0.5 * x - 0.25);
-    y = v * (v / y);
-  } else {
-    y = Math.pow(x, x - 0.5) / y;
-  }
-  return SQRT2PI * y * w;
 }
 
 /**

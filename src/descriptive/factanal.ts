@@ -77,10 +77,16 @@ export interface FactanalResult {
   rotmat?: number[][];
   /** The likelihood-ratio statistic (NaN without n.obs or with no degrees of freedom) */
   STATISTIC: number;
+  /** Alias of `STATISTIC`: the same value. */
+  statistic: number;
   /** Degrees of freedom of the statistic, ((p - factors)^2 - (p + factors)) / 2. */
   dof: number;
+  /** Alias of `dof`: the same value. */
+  df: number;
   /** Its upper chi-squared tail probability (NaN as STATISTIC) */
   PVAL: number;
+  /** Alias of `PVAL`: the same value. */
+  pValue: number;
   /** Whether the optimisation converged. */
   converged: boolean;
   /** The minimised criterion */
@@ -279,8 +285,11 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
     uniquenesses: psi,
     loadings: L,
     STATISTIC,
+    statistic: STATISTIC,
     dof,
+    df: dof,
     PVAL,
+    pValue: PVAL,
     converged: true,
     objective: fit.value,
     counts: fit.counts,

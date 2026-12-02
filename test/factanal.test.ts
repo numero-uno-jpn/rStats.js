@@ -54,6 +54,8 @@ describe("factanal against R", () => {
       check("STATISTIC", r.STATISTIC, num(e.STATISTIC as string));
       check("dof", r.dof, num(e.dof as string));
       check("PVAL", r.PVAL, num(e.PVAL as string));
+      // the camelCase aliases
+      expect([r.statistic, r.df, r.pValue]).toEqual([r.STATISTIC, r.dof, r.PVAL]);
       expect(r.converged).toBe(e.converged);
       expect(failures).toEqual([]);
     });

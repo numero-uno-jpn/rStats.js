@@ -61,7 +61,7 @@ export function emmprep(fit: RmaResult | RmaMvResult | RmaGlmmResult, options: E
   }
   measure = options.measure ?? measure;
   const transform = measure === undefined ? undefined : LOG_MEASURES.has(measure) ? "log" : measure === "PLO" ? "logit" : undefined;
-  const out: EmmprepObject = { emmprep: true, fit, beta, vb, df: options.df ?? df, sigma: options.sigma ?? sigma };
+  const out: EmmprepObject = { emmprep: true, fit, beta, vb, df: options.df ?? df, sigma: options.sigma ?? sigma, warnings: fit.warnings.slice() };
   if (transform !== undefined) out.transform = transform;
   return out;
 }

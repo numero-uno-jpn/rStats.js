@@ -1,0 +1,159 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "forecast": "9.0.2",
+  "tseries": "0.10.63",
+  "res": {
+    "kpss_const": {
+      "statistic": "NaN",
+      "p": "NaN",
+      "parameter": 3,
+      "warnings": ["essentially perfect fit: test may be unreliable"]
+    },
+    "kpssT_const": {
+      "statistic": "NaN",
+      "p": "NaN",
+      "parameter": 3,
+      "warnings": ["essentially perfect fit: test may be unreliable"]
+    },
+    "kpss_const0": {
+      "statistic": "NaN",
+      "p": "NaN",
+      "parameter": 3,
+      "warnings": []
+    },
+    "kpssT_line": {
+      "statistic": 0.123318448234077,
+      "p": 0.0920028736405985,
+      "parameter": 3,
+      "warnings": ["essentially perfect fit: test may be unreliable"]
+    },
+    "kpssT_line_noise": {
+      "statistic": 0.0273630566300729,
+      "p": 0.1,
+      "parameter": 3,
+      "warnings": ["p-value greater than printed p-value"]
+    },
+    "kpssT_line_noise2": {
+      "statistic": 0.027362748406921,
+      "p": 0.1,
+      "parameter": 3,
+      "warnings": ["p-value greater than printed p-value"]
+    },
+    "kpss_line": {
+      "statistic": 1.60037329697917,
+      "p": 0.01,
+      "parameter": 3,
+      "warnings": ["p-value smaller than printed p-value"]
+    },
+    "adf_line": {
+      "statistic": "NaN",
+      "p": "NaN",
+      "parameter": 3,
+      "warnings": ["essentially perfect fit: summary may be unreliable"]
+    },
+    "adf_const": {
+      "statistic": "NaN",
+      "p": "NaN",
+      "parameter": 3,
+      "warnings": []
+    },
+    "arima_fixed_css": {
+      "value": [0.5, 0.176205226200986, 2.41214652932738],
+      "warnings": ["some AR parameters were fixed: setting transform.pars = FALSE"]
+    },
+    "arima_fixed_ml": {
+      "value": [0.5, 0.166070878717577, 2.41139551555832],
+      "warnings": ["some AR parameters were fixed: setting transform.pars = FALSE"]
+    },
+    "arima_fixed_ma": {
+      "value": [0.450882076950106, 0.2, 2.41007435977503],
+      "warnings": []
+    },
+    "arima_fixed_mean": {
+      "value": [0.451985778908031, 0.198282316016774, 2.4],
+      "warnings": []
+    },
+    "arima_fixed_sar": {
+      "value": [0.579870871527151, 0.1, 2.41858445594552],
+      "warnings": ["some AR parameters were fixed: setting transform.pars = FALSE"]
+    },
+    "ets52_ZZZ": {
+      "value": "ETS(A,N,N)",
+      "warnings": ["I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts."]
+    },
+    "ets52_ANN": {
+      "value": "ETS(A,N,N)",
+      "warnings": []
+    },
+    "ets52_AAN": {
+      "value": "ETS(A,Ad,N)",
+      "warnings": []
+    },
+    "ets52_ZZN": {
+      "value": "ETS(A,N,N)",
+      "warnings": []
+    },
+    "ets52_ANA": {
+      "error": "Frequency too high",
+      "warnings": []
+    },
+    "ets52_hw": {
+      "error": "Frequency too high",
+      "warnings": []
+    },
+    "ets25": {
+      "value": "ETS(A,N,N)",
+      "warnings": ["I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts."]
+    },
+    "ets24": {
+      "value": "ETS(M,N,M)",
+      "warnings": []
+    },
+    "ets_na1": {
+      "method": "ETS(A,A,N)",
+      "n": 98,
+      "nobs": {},
+      "loglik": -195.385002128229,
+      "warnings": ["1 missing value deleted"]
+    },
+    "ets_na2": {
+      "method": "ETS(A,A,N)",
+      "n": 98,
+      "nobs": {},
+      "loglik": -195.382468516077,
+      "warnings": ["1 missing value deleted"]
+    },
+    "ets_na_start": {
+      "method": "ETS(A,A,N)",
+      "n": 98,
+      "nobs": {},
+      "loglik": -193.377609698568,
+      "warnings": ["1 missing value deleted"]
+    },
+    "ets_na_end": {
+      "method": "ETS(A,N,N)",
+      "n": 98,
+      "nobs": {},
+      "loglik": -195.334402423871,
+      "warnings": []
+    },
+    "ets_na_two_end": {
+      "method": "ETS(A,N,N)",
+      "n": 98,
+      "nobs": {},
+      "loglik": -195.027445704765,
+      "warnings": []
+    },
+    "ets_na_three": {
+      "method": "ETS(A,A,N)",
+      "n": 98,
+      "nobs": {},
+      "loglik": -195.887489550184,
+      "warnings": ["1 missing value deleted"]
+    },
+    "ets_na_ANN": {
+      "error": "No model able to be fitted",
+      "warnings": []
+    }
+  }
+}

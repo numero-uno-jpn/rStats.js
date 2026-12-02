@@ -5,6 +5,7 @@
 // (experiments/core129-log.md, section 3). princomp uses the covariance with divisor n (the maximum-likelihood
 // estimate), as its help page says; the eigenvectors' signs are not defined, and rStats.js orients each column so
 // that its largest absolute element is positive (Choice 4 of oracle/core129-behaviour.md; R's signs come from LAPACK).
+import { reported } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { solve } from "../linalg/solve.js";
@@ -193,6 +194,8 @@ export interface PrincompResult {
   nObs: number;
   /** The scores (rows x components), when there are data and `scores` is not false. */
   scores?: number[][];
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 /** Each column of the eigenvectors with its largest absolute element positive (Choice 4) */
@@ -244,16 +247,21 @@ export function princomp(x: MatrixInput | null, options: PrincompOptions = {}): 
   let scale = new Array<number>(p).fill(1);
   if (options.cor === true) {
     scale = cv.map((r, i) => Math.sqrt(r[i]!));
-    if (scale.some((s) => !(s > 0))) throw new RangeError("cannot use 'cor = TRUE' with a constant variable");
+    // a column of equal values (its variance from the data can be rounding residue rather than 0; 1.34.0,
+    // experiments/check134-X3-log.md)
+    const constant = options.covmat === undefined && rows !== undefined && rows.length > 0 &&
+      rows[0]!.some((v, j) => rows.every((r) => r[j] === v));
+    if (constant || scale.some((s) => !(s > 0))) throw new RangeError("cannot use 'cor = TRUE' with a constant variable");
     cv = cov2cor(cv);
   }
   const e = eigen(cv, { symmetric: true });
   if (e.values.some((v) => v < -10 * Number.EPSILON * Math.abs(e.values[0]!))) throw new RangeError("covariance matrix is not non-negative definite");
   const sdev = e.values.map((v) => Math.sqrt(Math.max(v, 0)));
   const loadings = orient(e.vectors!);
-  const out: PrincompResult = { sdev, loadings, center, scale, nObs };
+  // (R's princomp gave no warning on the data of experiments/check134-C-log.md, 5)
+  const out: PrincompResult = { sdev, loadings, center, scale, nObs, warnings: [] };
   if (rows !== undefined && options.scores !== false && options.covmat === undefined) out.scores = princompScores(out, rows);
-  return out;
+  return reported("princomp", out);
 }
 
 function princompScores(fit: PrincompResult, rows: number[][]): number[][] {
@@ -293,12 +301,21 @@ export function princompPredict(fit: PrincompResult, newdata: MatrixInput | Samp
  *
  * @category Multivariate analysis
  */
-export function princompSummary(fit: PrincompResult): { sdev: number[]; proportion: number[]; cumulative: number[] } {
+export function princompSummary(fit: PrincompResult): {
+  /** The standard deviations of the components. */
+  sdev: number[];
+  /** The proportion of the total variance of each component. */
+  proportion: number[];
+  /** The running sum of `proportion`. */
+  cumulative: number[];
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
+} {
   const v = fit.sdev.map((s) => s * s);
   const total = v.reduce((a, b) => a + b, 0);
   const proportion = v.map((x) => x / total);
   let acc = 0;
-  return { sdev: fit.sdev.slice(), proportion, cumulative: proportion.map((x) => (acc += x)) };
+  return reported("princompSummary", { sdev: fit.sdev.slice(), proportion, cumulative: proportion.map((x) => (acc += x)), warnings: (fit.warnings ?? []).slice() }, fit);
 }
 
 /**
@@ -324,7 +341,12 @@ export interface VarimaxOptions {
  *
  * @category Multivariate analysis
  */
-export function varimax(x: MatrixInput, options: VarimaxOptions = {}): { loadings: number[][]; rotmat: number[][] } {
+export function varimax(x: MatrixInput, options: VarimaxOptions = {}): {
+  /** The rotated loadings (variables x factors). */
+  loadings: number[][];
+  /** The rotation matrix (factors x factors). */
+  rotmat: number[][];
+} {
   checkOptions(options, VARIMAX_KEYS, "varimax"); // generated: option-keys.mjs
   const L = x.map((r) => Array.from(r));
   const k = L[0]?.length ?? 0;
@@ -355,7 +377,12 @@ export interface PromaxOptions {
  *
  * @category Multivariate analysis
  */
-export function promax(x: MatrixInput, options: PromaxOptions = {}): { loadings: number[][]; rotmat: number[][] } {
+export function promax(x: MatrixInput, options: PromaxOptions = {}): {
+  /** The rotated loadings (variables x factors). */
+  loadings: number[][];
+  /** The rotation matrix (factors x factors). */
+  rotmat: number[][];
+} {
   checkOptions(options, PROMAX_KEYS, "promax"); // generated: option-keys.mjs
   const L = x.map((r) => Array.from(r));
   const k = L[0]?.length ?? 0;

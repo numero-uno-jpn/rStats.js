@@ -1,8 +1,6 @@
 // Audit of the quantile functions beyond the R fixture grids: random parameters and probabilities (including far
 // tails and log p), against true quantiles from mpmath (scripts/mpmath/audit_q.py writes
 // test/fixtures/auditq_<name>.mpmath.json). Discrete quantiles must agree exactly
-import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { qbeta, qbinom, qgamma, qnorm, qpois, qt } from "../src/index.js";
 import { bool, num } from "./helpers/fixture.js";
 import { referenceSuite } from "./helpers/mpmath.js";
@@ -19,7 +17,5 @@ const audits: Record<string, [number, (a: Args) => number]> = {
   qbinom: [0, (a) => qbinom(num(a.p), num(a.size), num(a.prob), tail(a))],
 };
 
-for (const [name, [tolerance, call]] of Object.entries(audits)) {
-  const path = fileURLToPath(new URL(`./fixtures/auditq_${name}.mpmath.json`, import.meta.url));
-  if (existsSync(path)) referenceSuite({ name: `auditq_${name}`, tolerance, call });
-}
+// (every fixture is committed: a missing one fails here instead of leaving its audit out)
+for (const [name, [tolerance, call]] of Object.entries(audits)) referenceSuite({ name: `auditq_${name}`, tolerance, call });

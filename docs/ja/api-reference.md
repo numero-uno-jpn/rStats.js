@@ -1,6 +1,8 @@
 # rStats.js API リファレンス
 
-rStats.js は、R の数値計算の中心を JavaScript に提供します。確率分布、R の `set.seed()` と一致する乱数、記述統計、仮説検定、線形モデル、一般化線形モデル、順序・多項・ロバスト・非線形回帰、(一般化) 線形混合モデルと頑健な共分散、生存時間解析、試験デザインの標本サイズと検出力、メタアナリシスとメタ回帰、診断の精度と測定法の比較、線形代数、数値計算です。関数の名前と結果は R に従い、関数は R と比べてテストしています (相対誤差で、分布は 1e-14、検定とモデルは 1e-12 まで。[精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html) を参照)。R と比べる代わりに、R 自身が不正確な場合や R にその関数がない場合は、高精度の参照値と比べています。
+[English](https://numero-uno-jpn.github.io/rStats.js/api/) | 日本語
+
+rStats.js は、R の数値計算の中心を JavaScript に提供します。確率分布、R の `set.seed()` と一致する乱数、記述統計、仮説検定、線形モデル、一般化線形モデル、順序・多項・ロバスト・非線形回帰と頑健な共分散、(一般化) 線形混合モデル、推定周辺平均、生存時間解析、試験デザインの標本サイズと検出力、メタ分析とメタ回帰、診断の精度と測定法の比較、多変量解析、時系列、平滑化とスプライン、因果推論、描画用のデータ、最適化、線形代数、数値計算です。関数の名前と結果は R に従い、関数は R と比べてテストしています (相対誤差で、分布は 1e-14、検定とモデルは 1e-12 まで。[精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html) を参照)。R と比べる代わりに、R 自身が不正確な場合や R にその関数がない場合は、高精度の参照値と比べています。
 
 このリファレンスでは、すべての関数について、そのオプション、結果、使用例を載せています (使用例はテストで実行しています)。関数は、メニューで分野ごとにまとめてあります。
 
@@ -12,7 +14,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [分析の手引き 1: 群の比較](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/01-comparing-groups.html): t 検定から分散分析、共変量による調整までを、R と rStats.js を並べて示します。
 - [分析の手引き 2: モデルと推定周辺平均](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html): 調整した平均、対比とその調整、ロジスティックモデルの応答の尺度、混合モデルを示します。
 - [分析の手引き 3: 順序のある応答](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/03-ordinal-responses.html): 比例オッズモデル、その仮定、カテゴリの確率、審査員の変量効果を示します。
-- [分析の手引き 4: 生存時間解析の続き](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/04-survival.html): リスク表、ハザード比、時間で変わる効果、クラスタのある生存データ (frailty、coxme)、tmerge を示します。
+- [分析の手引き 4: 生存時間解析](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/04-survival.html): リスク表、ハザード比、時間で変わる効果、クラスタのある生存データ (frailty、coxme)、tmerge を示します。
 - [分析の手引き 5: メタ分析](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/05-meta-analysis.html): 効果量、Mantel-Haenszel と Peto、二項-正規モデル、moderators、多層と多変量のモデル、出版バイアスを示します。
 - [分析の手引き 6: 順位検定の後の事後検定、一致度と診断精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/06-posthoc-agreement-diagnosis.html): Kruskal-Wallis と Friedman の後の Conover・Nemenyi・Dunn、Williams の用量反応の検定、Scheffé の対比、Kendall の W と Bland-Altman、ROC 曲線の比較と研究の計画、管理図を示します。
 - [分析の手引き 7: 影響の診断、分割表、主成分と 2 つの分布](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/07-influence-tables-components.html): lm と glm の影響の診断、xtabs と割合 (Simpson のパラドックス)、主成分と回転、Mahalanobis の距離と重み付きの共分散、同順位のある 2 標本の Smirnov 分布、誕生日問題を示します。
@@ -38,6 +40,8 @@ import { lmer, glmer } from "@numero-uno-jpn/rstats/mixed";        // 混合モ�
 import { polr, rlm, nls } from "@numero-uno-jpn/rstats/regression"; // 回帰: この分野からだけ
 import { hclust, manova } from "@numero-uno-jpn/rstats/multivariate"; // 多変量解析: この分野からだけ
 import { arima, forecast } from "@numero-uno-jpn/rstats/timeseries"; // 時系列: この分野からだけ
+import { loess, ns } from "@numero-uno-jpn/rstats/smoothing";        // 平滑化とスプライン: この分野からだけ
+import { emmeans, pairs } from "@numero-uno-jpn/rstats/emmeans";     // 推定周辺平均: この分野からだけ
 import { match, weightit } from "@numero-uno-jpn/rstats/causal";     // 因果推論: この分野からだけ
 import { survPlotData } from "@numero-uno-jpn/rstats/plot";         // 描画用のデータ: この分野からだけ
 import { rq, rqSummary, rqPredict, rqPredictInterval, rqAnova } from "@numero-uno-jpn/rstats/regression";
@@ -52,7 +56,7 @@ import { glmnet, glmnetCoef, glmnetPredict, cvGlmnet } from "@numero-uno-jpn/rst
 メソッドはそれぞれ `rqSummary` / `rqPredictInterval`、`geeSummary` / `geeVcov` / `geeQIC`、
 `glmnetCoef` / `glmnetPredict` / `cvGlmnet` です。
 
-バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.22.0/dist/rstats.js` が、混合モデル・回帰・多変量解析・時系列・因果推論・描画用データ以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、因果推論は `dist/causal.js`、描画用データは `dist/plot.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
+バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.0/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
 
 ## 規約
 
@@ -74,7 +78,7 @@ R の名前が JavaScript の予約語である場合や、一般的すぎてそ
 | `blandAltman` | BlandAltmanLeh の `bland.altman.stats` |
 | `diagnosticTests` | epiR の `epi.tests` |
 
-`lm` 以外のモデルのメソッド (R で当てはめに対して使う `summary`、`predict`、`anova` など) は、名前の前にモデルの名前が付きます: `glmSummary`、`glmPredict`、`lmerSummary`、`lmerAnova`、`glmerSummary`、`glmerPredict`、`coxZph`、`survregPredict`、`survregResiduals`、`confintRma`、`predictRma`、`confintLmer`、`confintGlmer`、`simulateLmer`、`simulateGlmer`。例外は `predictCrr` (R の `predict.crr`) です。モデルの名前が付かないメソッド (`predict`、`confint`、`anova`) は `lm` のものです。`rma` のメソッドは `confintRma` と `predictRma` です。
+`lm` 以外のモデルのメソッド (R で当てはめに対して使う `summary`、`predict`、`anova` など) には、モデルの名前が付きます。多くは前に付き (`glmSummary`、`glmPredict`、`lmerSummary`、`lmerAnova`、`glmerSummary`、`glmerPredict`、`coxmeAnova`、`survregPredict`、`pprPredict` など)、一部は R のメソッドの書き方に合わせて後ろに付きます (`predict.crr` に対する `predictCrr`、`confint.rma` と `predict.rma` に対する `confintRma` と `predictRma`、`predictLoess`、`anovaLoess`、`predictSmoothSpline`、`predictArima`、`confintLmer`、`confintGlmer`、`simulateLmer`、`simulateGlmer`)。モデルの名前が付かないメソッド (`predict`、`confint`、`anova`) は `lm` のものです。すべての対応は [rStats.js の R の関数](https://numero-uno-jpn.github.io/rStats.js/docs/ja/r-functions.html) にあります。
 
 ### 引数
 
@@ -147,6 +151,86 @@ extractAIC(full); // [edf, AIC]
 R と同じく、使う行が変わる動き (欠損値) はエラーで止まります。`stepAIC` は同じ探索で、経路の `df` だけが違います (正の値)。
 glm の表の AIC は R の値です (Gamma と inverse.gaussian では分散を通した近似で、探索もそれに従います)。
 
+## 推定周辺平均
+
+R の emmeans と同じ推定周辺平均 (最小二乗平均)、多重性を調整した対比、傾き、同時検定は、別の入口 `/emmeans` にあります。
+式から当てはめた lm・aov・glm・manova (多変量応答)・lmer・glmer を受け付けます。lmer の自由度は Kenward-Roger (pbkrtest と同じ
+調整した共分散つき)・Satterthwaite・漸近から選べます:
+
+```ts
+import { lm, glm } from "@numero-uno-jpn/rstats";
+import { emmeans, pairs, contrast, emmSummary, emmConfint, jointTests, regrid } from "@numero-uno-jpn/rstats/emmeans";
+
+const emm = emmeans(lm("y ~ dose * supp", data), "dose");  // supp について平均 (等しい重み)
+emmSummary(emm);                                         // emmean, SE, df, lower.CL, upper.CL
+emmSummary(pairs(emm));                                  // 対比較 (Tukey で調整)
+emmSummary(contrast(emm, "trt.vs.ctrl"), { adjust: "mvt" });
+jointTests(lm("y ~ dose * supp", data));                 // 各項の III 型のような F 検定
+const lr = emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group");
+emmSummary(pairs(lr), { type: "response" });             // オッズ比
+emmSummary(pairs(regrid(lr)));                           // 確率の差
+```
+
+同等性・非劣性・非優越性の検定は `delta` で (`side` 0 は TOST)、入れ子の因子は自動で見つけるか `nesting` で与え、対比の方法は
+`exclude` か `include` を受け付けます:
+
+```ts
+emmTest(pairs(emm), { delta: 0.5 });                       // ±0.5 の範囲の同等性 (左側の p 値)
+emmTest(pairs(emm), { delta: 0.5, side: "noninferiority" });
+const cows = lm("resp ~ route + drug", data);              // drug は route に入れ子 (自動で見つける)
+emmSummary(emmeans(cows, "route"));                        // route ごとに drug を平均
+emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // route の中での対比較
+emmSummary(pairs(emm, { exclude: ["placebo"] }));          // ほかの水準だけ
+```
+
+要約は `{ columns, data, messages }` で、列名と注記は R と同じです。多変量正規・t の確率と分位点 (`pmvnorm`・`pmvt`・
+`qmvnorm`・`qmvt`、mvtnorm のもの) は `/distributions` に、交互作用プロットのデータ (`emmipData`) と平均と区間のデータ
+(`emmPlotData`) は `/plot` にあります。[分析の手引き 2](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html)
+を見てください。
+
+## 順序のあるモデル
+
+累積リンクモデル (R の ordinal の `clm`) は `/regression` に、その混合モデル版 `clmm` は `/mixed` にあります。リンクは
+logit・probit・cloglog・loglog・cauchit、閾値の構造は flexible・symmetric・symmetric2・equidistant、名義効果 (部分比例
+オッズ) と尺度効果も使えます:
+
+```ts
+import { clm, clmSummary, clmConfint, clmAnova, clmNominalTest, clmScaleTest, clmPredict } from "@numero-uno-jpn/rstats/regression";
+import { clmm, clmmSummary, clmmPredict } from "@numero-uno-jpn/rstats/mixed";
+
+const levels = { rating: ["1", "2", "3", "4", "5"] };
+const fit = clm("rating ~ temp + contact", wine, { levels });     // 比例オッズモデル
+clmSummary(fit);                                                  // 閾値と係数、z と p
+clmConfint(fit);                                                  // プロファイル尤度 (厳密な根)
+clmNominalTest(fit); clmScaleTest(fit);                           // 比例オッズの仮定の尤度比検定
+clm("rating ~ temp", wine, { levels, nominal: "~ contact", scale: "~ temp", link: "probit", threshold: "equidistant" });
+clmAnova(fit, { type: "III" });                                   // Wald の表。尤度比検定は clmAnova(fit0, fit)
+clmPredict(fit, { newdata, type: "prob", seFit: true, interval: true });
+const mm = clmm("rating ~ temp + contact + (1 | judge)", wine, { levels, nAGQ: 10 });
+mm.varCorr; mm.ranef; clmmSummary(mm); clmmPredict(mm, { newdata });
+```
+
+当てはめは最適解まで反復し (R はその手前で止まります)、外側の閾値は ±∞ (R は ±1e5)、1e±300 の共変量や大きな共通の値でも
+同じ当てはめになります。emmeans は clm・clmm・polr の当てはめを `mode` (`"latent"`・`"linear.predictor"`・`"cum.prob"`・
+`"exc.prob"`・`"prob"`・`"mean.class"`・`"scale"`) と `rescale` で受け付け、`/plot` の `ordinalProbData` は確率の曲線を
+返します。[分析の手引き 3](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/03-ordinal-responses.html) を見てください。
+
+## 多項ロジスティック回帰
+
+`multinom` とその関数は `/regression` にあり、`polr` と同じく式とデータフレームで与えます。
+
+```ts
+import { multinom, multinomSummary, multinomConfint, multinomPredict, multinomAnova } from "@numero-uno-jpn/rstats/regression";
+
+const fit = multinom("smoke ~ sex + age + exercise", data, { levels: { smoke: ["Never", "Occas", "Regul", "Heavy"] } });
+const s = multinomSummary(fit); // 係数・標準誤差・Wald の z と p・オッズ比・擬似 R²
+multinomConfint(fit, { level: 0.95 }); // Wald 信頼区間
+multinomPredict(fit, { type: "class" }); // 同点は R の max.col と同じ (setSeed で R と同じクラス)
+multinomAnova(multinom("smoke ~ sex", data), fit); // 尤度比検定
+```
+
+`multinom` は `nnet::multinom(y ~ ..., data, weights, decay, Hess = TRUE)` に従います。応答の最初の水準を基準カテゴリとする基準カテゴリロジットです。係数は厳密な最尤推定値です (Newton 法)。R の BFGS は既定ではそこから 1e-5 程度手前で止まります。標準誤差は −log L の Hessian から求めます。`weights` はケース重みで、`decay` は全係数の 2 乗和の decay 倍を加えます (nnet と同じく、逸脱度と AIC には含み、標準誤差には含みません)。擬似 R² (McFadden・Cox-Snell・Nagelkerke) には、同じ行での切片だけのモデルを使います。
+
 ## Tobit 回帰・ベータ回帰・対数線形モデル
 
 `tobit`・`betareg`・`loglin`・`loglm` は `/regression` にあります:
@@ -173,21 +257,115 @@ loglmAnova(loglm("~ Hair + Eye + Sex", table), loglm("~ (Hair + Eye + Sex)^2", t
 `eps = 0.1` も) をそのまま繰り返します。`loglm` は表か、式の左辺に度数を置いたデータフレームを受けます。ガンマ回帰は Gamma 族の
 `glm` です。
 
-## 多項ロジスティック回帰
+## 一対比較
 
-`multinom` とその関数は `/regression` にあり、`polr` と同じく式とデータフレームで与えます。
+Bradley-Terry モデルと準分散は `/regression` にあります:
 
 ```ts
-import { multinom, multinomSummary, multinomConfint, multinomPredict, multinomAnova } from "@numero-uno-jpn/rstats/regression";
+import { btm, btAbilities, countsToBinomial, qvcalc, worstErrors } from "@numero-uno-jpn/rstats/regression";
 
-const fit = multinom("smoke ~ sex + age + exercise", data, { levels: { smoke: ["Never", "Occas", "Regul", "Heavy"] } });
-const s = multinomSummary(fit); // 係数・標準誤差・Wald の z と p・オッズ比・擬似 R²
-multinomConfint(fit, { level: 0.95 }); // Wald 信頼区間
-multinomPredict(fit, { type: "class" }); // 同点は R の max.col と同じ (setSeed で R と同じクラス)
-multinomAnova(multinom("smoke ~ sex", data), fit); // 尤度比検定
+const f = btm(contests, { outcome: ["win1", "win2"], player1: "player1", player2: "player2", refcat: "A" });
+btAbilities(f);                       // 対象ごとの能力と標準誤差 (基準は 0)
+qvcalc(btAbilities(f));               // 基準に依らない準標準誤差
+btm(contests, { outcome: ["win1", "win2"], player1: "home", player2: "away", formula: "~ .. + at.home",
+  contestCovariates: { "at.home": ["home1", "home2"] } });
+btm(contests, { outcome: "won", player1: "p1", player2: "p2", formula: "~ x[..] + (1 | ..)", predictors });
 ```
 
-`multinom` は `nnet::multinom(y ~ ..., data, weights, decay, Hess = TRUE)` に従います。応答の最初の水準を基準カテゴリとする基準カテゴリロジットです。係数は厳密な最尤推定値です (Newton 法)。R の BFGS は既定ではそこから 1e-5 程度手前で止まります。標準誤差は −log L の Hessian から求めます。`weights` はケース重みで、`decay` は全係数の 2 乗和の decay 倍を加えます (nnet と同じく、逸脱度と AIC には含み、標準誤差には含みません)。擬似 R² (McFadden・Cox-Snell・Nagelkerke) には、同じ行での切片だけのモデルを使います。
+`btm` は `BradleyTerry2::BTm` に合わせています。対象の共変量がなければ、2 つの対象の +1 / -1 の計画行列への二項 glm です。
+対象の共変量と `(1 | ..)` があれば、能力は `x_j' beta + e_j` (対象の変量効果つき) で、作業用モデルの REML 尤度を σ が最大に
+する固定点まで PQL で当てはめます (BTm は許容誤差で止まり、そこから 1e-7 ほど手前です)。`countsToBinomial` は勝敗の表
+(行が勝者) を対象の組に直します。
+
+## 生存時間解析
+
+変量効果つきの Cox モデル (R の coxme の `coxme`) は `/mixed` にあります。frailty 項と tt 項は `coxph` の式で、
+`survSplit`・`tmerge` は `/tests` にあります:
+
+```ts
+import { coxph, survfit, survSplit, tmerge, tmergeCounts } from "@numero-uno-jpn/rstats/tests";
+import { coxme, coxmeAnova, coxmePredict } from "@numero-uno-jpn/rstats/mixed";
+import { survTableData, coxphForestData } from "@numero-uno-jpn/rstats/plot";
+
+const fit = coxme("Surv(time, status) ~ rx + (1 | litter)", rats);   // IPL を分散について最大化
+fit.varCorr; fit.ranef; fit.vcov; fit.integrated;                    // VarCorr、ranef、vcov、表示の検定
+coxme("Surv(y, uncens) ~ trt + (1 | center/trt)", eortc);            // 入れ子。(1 + x | g) は相関のある傾き
+coxmeAnova(coxph("Surv(time, status) ~ rx", rats), fit);             // 尤度比 (anova(coxph, coxme) と同じ)
+coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // gamma frailty (em): theta、df、I-likelihood
+coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
+survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
+survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // リスク表
+```
+
+coxme の分散は最適解まで求め (R の optim はその手前で止まる)、境界の分散は 0 です。50 水準以上のグループには R の疎な
+近似が既定です (`sparse: false` で厳密)。emmeans は coxph と coxme の当てはめを受け付けます (対数ハザード比、
+`type: "response"` でハザード比)。[分析の手引き 4](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/04-survival.html)
+を見てください。
+
+## 時間依存 ROC
+
+打ち切りのある事象時間の時間依存 ROC 曲線は `/tests` にあります (timeROC と survivalROC のパッケージに合わせています):
+
+```ts
+import { timeROC, timeROCConfint, timeROCCompare, seSpPPVNPV, survivalROC } from "@numero-uno-jpn/rstats/tests";
+import { setSeed } from "@numero-uno-jpn/rstats/distributions";
+
+const f = timeROC(time, status, marker, { times: [365, 730, 1095], iid: true }); // AUC・TP・FP と標準誤差
+f.competingRisks ? f.auc1 : f.auc;              // status に他の事象があれば定義 (i) と (ii)
+setSeed(1); timeROCConfint(f);                  // 点ごとの信頼区間と同時信頼帯 (パーセント)
+timeROCCompare(f, timeROC(time, status, marker2, { times: [365, 730, 1095], iid: true }), { adjusted: true });
+timeROC(time, status, marker, { times: [365], weighting: "cox", otherMarkers: covariates }); // または "aalen"
+seSpPPVNPV(2.5, time, status, marker, { times: [365], iid: true }); // marker > 2.5 の感度・特異度・的中率
+survivalROC(time, status, marker, { predictTime: 365 });              // Heagerty らの Kaplan-Meier 推定量
+```
+
+`timeROC` は `timeROC::timeROC` に合わせています。事例は原因の事象が T < t の人、対照は T > t の人 (競合リスクの定義 (ii)
+では t より前に他の事象があった人も) です。重みは打ち切りの Kaplan-Meier (または打ち切りの Cox・Aalen モデル) による
+打ち切りの逆確率で、マーカーの同点は 1/2 に数えます。iid 表現から標準誤差、`confint` の同時信頼帯 (乗数ブートストラップ。
+同じ種なら R と同じ乱数)、`compare` の検定を求めます。時刻に同点があるときの iid は同点を正しく扱う形で、R とは少し
+違います (R との違いを参照)。
+
+## メタ分析 (meta と netmeta)
+
+meta パッケージの関数とネットワークメタ分析は、metafor の `rma`・`escalc` と同じ `/tests` にあります。
+
+```ts
+import { metagen, metabin, metacont, metaprop, metabias, trimfill, metareg, netmeta, netrank, netsplit, netleague }
+  from "@numero-uno-jpn/rstats/tests";
+
+const m = metagen(TE, seTE);                             // 共通効果と変量効果 (REML)、tau2 とその区間
+metabin(e1, n1, e2, n2, { sm: "OR", method: "MH" });     // metacont、metainc、metacor、metamean、metarate、metaprop も
+metabias(m); trimfill(m); metareg(m, latitude.map((v) => [v]));
+const n = netmeta(TE, seTE, treat1, treat2, studlab, { referenceGroup: "placebo" });
+netrank(n);                                              // P スコア
+netsplit(n); netleague(n, { digits: 2 });                // 直接と間接のエビデンス、リーグ表
+```
+
+`metagen` とその仲間は meta の既定に従います (REML、tau2 の Q-profile 区間、Higgins と Thompson の区間付きの H と
+I2)。推定値は TE と seTE の尺度によらず正確です。`netmeta` は多群の研究を含む Rücker (2012) の頻度論のグラフ理論の
+模型です。連結でない網は受け付けません (`netconnection` を参照)。
+
+## metafor のほかのモデルによるメタ分析 (rma.mh・rma.peto・rma.glmm・rma.mv)
+
+```ts
+import { rmaMh, rmaPeto, rmaGlmm, rmaMv, vcalc, robustRma, confintRmaMv, profileRmaMv, predictRmaMv, ranktest }
+  from "@numero-uno-jpn/rstats/tests";
+import { emmeans, emmprep, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
+import { labbePlotData, baujatPlotData, forestPlotData } from "@numero-uno-jpn/rstats/plot";
+
+rmaMh({ measure: "OR", ai, bi, ci, di });                    // Mantel-Haenszel (RR・RD・IRR・IRD も)、CMH と Tarone
+rmaPeto({ ai, bi, ci, di });                                 // Peto のオッズ比
+rmaGlmm({ measure: "OR", ai, bi, ci, di, model: "CM.EL" });  // UM.FS (既定)・UM.RS・CM.AL・CM.EL。IRR・PLO・IRLN
+const V = vcalc(vi, { cluster: study, obs: outcome, rho: 0.5 }).V;
+const f = rmaMv(yi, V, { mods: "~ outcome - 1", random: "~ outcome | study", struct: "UN", data });
+rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // 多層
+confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
+ranktest(yi, { vi });
+emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+```
+
+`rmaMv` と `rmaGlmm` は最適点まで最大化します (R はその手前で止まる)。`rmaMv` の変量効果は `~ 1 | id` の項 (入れ子も) と、
+CS・HCS・UN・ID・DIAG・AR・HAR の構造をもつ最大 2 つの `~ inner | outer` の項で、ML か REML、どの成分も固定できます。
 
 ## 管理図
 
@@ -214,48 +392,26 @@ medianChart(values, groups);                             // Me-R 管理図、JIS
 `violations` は管理限界の外の点 (上側、次に下側) と、中心線の片側に 7 点 (`runLength`) 続く連の点です。qcc と同じく、群の
 大きさが 25 を超えると xbar の既定は RMSDF になります。NA の統計量は管理外れの一覧に入れません。
 
-## 一対比較
+## 影響の診断、計画された実験の表、free1way
 
-Bradley-Terry モデルと準分散は `/regression` にあります:
-
-```ts
-import { btm, btAbilities, countsToBinomial, qvcalc, worstErrors } from "@numero-uno-jpn/rstats/regression";
-
-const f = btm(contests, { outcome: ["win1", "win2"], player1: "player1", player2: "player2", refcat: "A" });
-btAbilities(f);                       // 対象ごとの能力と標準誤差 (基準は 0)
-qvcalc(btAbilities(f));               // 基準に依らない準標準誤差
-btm(contests, { outcome: ["win1", "win2"], player1: "home", player2: "away", formula: "~ .. + at.home",
-  contestCovariates: { "at.home": ["home1", "home2"] } });
-btm(contests, { outcome: "won", player1: "p1", player2: "p2", formula: "~ x[..] + (1 | ..)", predictors });
-```
-
-`btm` は `BradleyTerry2::BTm` に合わせています。対象の共変量がなければ、2 つの対象の +1 / -1 の計画行列への二項 glm です。
-対象の共変量と `(1 | ..)` があれば、能力は `x_j' beta + e_j` (対象の変量効果つき) で、作業用モデルの REML 尤度を σ が最大に
-する固定点まで PQL で当てはめます (BTm は許容誤差で止まり、そこから 1e-7 ほど手前です)。`countsToBinomial` は勝敗の表
-(行が勝者) を対象の組に直します。
-
-## 時間依存 ROC
-
-打ち切りのある事象時間の時間依存 ROC 曲線は `/tests` にあります (timeROC と survivalROC のパッケージに合わせています):
+`lm` と `glm` の影響の診断 (1.29.0) と R 4.6 の `free1way` (1.33.0) は `/tests`、分割表は `/descriptive`、`aov` の補助は
+`/regression` にあります:
 
 ```ts
-import { timeROC, timeROCConfint, timeROCCompare, seSpPPVNPV, survivalROC } from "@numero-uno-jpn/rstats/tests";
-import { setSeed } from "@numero-uno-jpn/rstats/distributions";
+import { lmInfluenceMeasures, glmInfluenceMeasures, aov, free1way, free1waySummary, rfree1way, powerFree1wayTest }
+  from "@numero-uno-jpn/rstats/tests";
+import { xtabs, ftable, propTable } from "@numero-uno-jpn/rstats/descriptive";
+import { modelTables, seContrast } from "@numero-uno-jpn/rstats/regression";
 
-const f = timeROC(time, status, marker, { times: [365, 730, 1095], iid: true }); // AUC・TP・FP と標準誤差
-f.competingRisks ? f.auc1 : f.auc;              // status に他の事象があれば定義 (i) と (ii)
-setSeed(1); timeROCConfint(f);                  // 点ごとの信頼区間と同時信頼帯 (パーセント)
-timeROCCompare(f, timeROC(time, status, marker2, { times: [365, 730, 1095], iid: true }), { adjusted: true });
-timeROC(time, status, marker, { times: [365], weighting: "cox", otherMarkers: covariates }); // または "aalen"
-seSpPPVNPV(2.5, time, status, marker, { times: [365], iid: true }); // marker > 2.5 の感度・特異度・的中率
-survivalROC(time, status, marker, { predictTime: 365 });              // Heagerty らの Kaplan-Meier 推定量
+lmInfluenceMeasures(fit);                                     // dfbetas、dffit、cov.r、cook.d、hat と印
+xtabs("breaks ~ wool + tension", wb); propTable(ga, 1);       // 表と割合。ftable は平らにする
+const fitE = aov("yield ~ N * P * K + Error(block)", npk);
+modelTables(fitE, npk, { type: "means", se: true });          // model.tables。誤差層があっても
+free1waySummary(free1way(y, g));                              // セミパラメトリックな一元配置の 4 つの検定
 ```
 
-`timeROC` は `timeROC::timeROC` に合わせています。事例は原因の事象が T < t の人、対照は T > t の人 (競合リスクの定義 (ii)
-では t より前に他の事象があった人も) です。重みは打ち切りの Kaplan-Meier (または打ち切りの Cox・Aalen モデル) による
-打ち切りの逆確率で、マーカーの同点は 1/2 に数えます。iid 表現から標準誤差、`confint` の同時信頼帯 (乗数ブートストラップ。
-同じ種なら R と同じ乱数)、`compare` の検定を求めます。時刻に同点があるときの iid は同点を正しく扱う形で、R とは少し
-違います (R との違いを参照)。
+[分析の手引き 7](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/07-influence-tables-components.html) と
+[11](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/11-splines-anova-free1way.html) を見てください。
 
 ## 多変量解析
 
@@ -328,136 +484,69 @@ adfTest(y); kpssTest(y);                                 // tseries の単位根
 `autoArima` は次数を制限します)。R が最適化を早く止めるところでは rStats.js はさらに最適化するので、`ets` と `hw` は
 R より高い尤度に着くことがあります (R との違いを参照)。
 
-## メタ分析 (meta と netmeta)
+## スペクトルと状態空間モデル
 
-meta パッケージの関数とネットワークメタ分析は、metafor の `rma`・`escalc` と同じ `/tests` にあります。
-
-```ts
-import { metagen, metabin, metacont, metaprop, metabias, trimfill, metareg, netmeta, netrank, netsplit, netleague }
-  from "@numero-uno-jpn/rstats/tests";
-
-const m = metagen(TE, seTE);                             // 共通効果と変量効果 (REML)、tau2 とその区間
-metabin(e1, n1, e2, n2, { sm: "OR", method: "MH" });     // metacont、metainc、metacor、metamean、metarate、metaprop も
-metabias(m); trimfill(m); metareg(m, latitude.map((v) => [v]));
-const n = netmeta(TE, seTE, treat1, treat2, studlab, { referenceGroup: "placebo" });
-netrank(n);                                              // P スコア
-netsplit(n); netleague(n, { digits: 2 });                // 直接と間接のエビデンス、リーグ表
-```
-
-`metagen` とその仲間は meta の既定に従います (REML、tau2 の Q-profile 区間、Higgins と Thompson の区間付きの H と
-I2)。推定値は TE と seTE の尺度によらず正確です。`netmeta` は多群の研究を含む Rücker (2012) の頻度論のグラフ理論の
-模型です。連結でない網は受け付けません (`netconnection` を参照)。
-
-## メタ分析の続き (metafor の rma.mh・rma.peto・rma.glmm・rma.mv。1.27.0)
+stats のスペクトル解析、ARMA の道具、構造時系列モデルも `/timeseries` にあります (1.32.0):
 
 ```ts
-import { rmaMh, rmaPeto, rmaGlmm, rmaMv, vcalc, robustRma, confintRmaMv, profileRmaMv, predictRmaMv, ranktest }
-  from "@numero-uno-jpn/rstats/tests";
-import { emmeans, emmprep, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
-import { labbePlotData, baujatPlotData, forestPlotData } from "@numero-uno-jpn/rstats/plot";
+import { specPgram, spectrum, cpgram, armaAcf, armaToMa, arimaSim, structTS, tsSmooth, kalmanForecast, boxTest }
+  from "@numero-uno-jpn/rstats/timeseries";
 
-rmaMh({ measure: "OR", ai, bi, ci, di });                    // Mantel-Haenszel (RR・RD・IRR・IRD も)、CMH と Tarone
-rmaPeto({ ai, bi, ci, di });                                 // Peto のオッズ比
-rmaGlmm({ measure: "OR", ai, bi, ci, di, model: "CM.EL" });  // UM.FS (既定)・UM.RS・CM.AL・CM.EL。IRR・PLO・IRLN
-const V = vcalc(vi, { cluster: study, obs: outcome, rho: 0.5 }).V;
-const f = rmaMv(yi, V, { mods: "~ outcome - 1", random: "~ outcome | study", struct: "UN", data });
-rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // 多層
-confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
-ranktest(yi, { vi });
-emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+specPgram(ld, { spans: [3, 3], frequency: 12 });   // spec.pgram の平滑化したピリオドグラム
+spectrum(ld, { method: "ar", frequency: 12 });     // AR のスペクトル (spec.ar)
+cpgram(lh);                                        // 累積ピリオドグラムとその帯
+armaAcf([1.5, -0.75], [], { lagMax: 8 });          // ARMAacf。armaToMa は psi の重み
+arimaSim({ ar: [1.5, -0.75] }, 6);                 // 同じ setSeed の後なら R と同じ乱数
+const fit = structTS(nile, { type: "level" });     // StructTS: ローカルレベルモデル
+tsSmooth(fit).level; kalmanForecast(3, fit.model);
+boxTest(fit.residuals, { lag: 10, type: "Ljung-Box" });
 ```
 
-`rmaMv` と `rmaGlmm` は最適点まで最大化します (R はその手前で止まる)。`rmaMv` の変量効果は `~ 1 | id` の項 (入れ子も) と、
-CS・HCS・UN・ID・DIAG・AR・HAR の構造をもつ最大 2 つの `~ inner | outer` の項で、ML か REML、どの成分も固定できます。
+[分析の手引き 10](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/10-spectra-state-space.html) を見てください。
 
-## 順序のあるモデル
+## 平滑化とスプライン
 
-累積リンクモデル (R の ordinal の `clm`) は `/regression` に、その混合モデル版 `clmm` は `/mixed` にあります。リンクは
-logit・probit・cloglog・loglog・cauchit、閾値の構造は flexible・symmetric・symmetric2・equidistant、名義効果 (部分比例
-オッズ) と尺度効果も使えます:
+stats の平滑化、splines パッケージ、射影追跡回帰は `/smoothing` にあります (1.30.0 と 1.33.0):
 
 ```ts
-import { clm, clmSummary, clmConfint, clmAnova, clmNominalTest, clmScaleTest, clmPredict } from "@numero-uno-jpn/rstats/regression";
-import { clmm, clmmSummary, clmmPredict } from "@numero-uno-jpn/rstats/mixed";
+import { loess, predictLoess, anovaLoess, smoothSpline, predictSmoothSpline, runmed, tukeySmooth, ksmooth, supsmu,
+  isoreg, ns, interpSpline, predictSpline, backSpline, ppr } from "@numero-uno-jpn/rstats/smoothing";
 
-const levels = { rating: ["1", "2", "3", "4", "5"] };
-const fit = clm("rating ~ temp + contact", wine, { levels });     // 比例オッズモデル
-clmSummary(fit);                                                  // 閾値と係数、z と p
-clmConfint(fit);                                                  // プロファイル尤度 (厳密な根)
-clmNominalTest(fit); clmScaleTest(fit);                           // 比例オッズの仮定の尤度比検定
-clm("rating ~ temp", wine, { levels, nominal: "~ contact", scale: "~ temp", link: "probit", threshold: "equidistant" });
-clmAnova(fit, { type: "III" });                                   // Wald の表。尤度比検定は clmAnova(fit0, fit)
-clmPredict(fit, { newdata, type: "prob", seFit: true, interval: true });
-const mm = clmm("rating ~ temp + contact + (1 | judge)", wine, { levels, nAGQ: 10 });
-mm.varCorr; mm.ranef; clmmSummary(mm); clmmPredict(mm, { newdata });
+const lo = loess("dist ~ speed", cars);                      // R と同じ補間面、正確な統計量
+predictLoess(lo, [5, 10, 15, 20, 25, 30], { se: true });
+anovaLoess(loess("dist ~ speed", cars, { degree: 1 }), lo);
+const ss = smoothSpline(speed, dist);                        // GCV で。R と同じく { df: 10 } や { spar } も
+predictSmoothSpline(ss, [5, 15, 25], { deriv: 1 });
+runmed(nile, 7); tukeySmooth(nile); ksmooth(speed, dist, { kernel: "normal", bandwidth: 5 });
+supsmu(speed, dist, { span: 0.3 }); isoreg(speed, dist);
+ns(women.height, { df: 3 }).knots;                           // ns() の基底。bs() も同じ
+predictSpline(backSpline(interpSpline(women.height, women.weight)), [120, 150]);
+ppr(xx, yy, { nterms: 2, maxTerms: 3 });                     // 射影追跡回帰
 ```
 
-当てはめは最適解まで反復し (R はその手前で止まります)、外側の閾値は ±∞ (R は ±1e5)、1e±300 の共変量や大きな共通の値でも
-同じ当てはめになります。emmeans は clm・clmm・polr の当てはめを `mode` (`"latent"`・`"linear.predictor"`・`"cum.prob"`・
-`"exc.prob"`・`"prob"`・`"mean.class"`・`"scale"`) と `rescale` で受け付け、`/plot` の `ordinalProbData` は確率の曲線を
-返します。[分析の手引き 3](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/03-ordinal-responses.html) を見てください。
+`ns()` と `bs()` はどの式の中でも使え、予測は safe prediction です。
+[分析の手引き 8](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/08-smoothing.html) と
+[11](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/11-splines-anova-free1way.html) を見てください。
 
-## 生存時間解析の続き
+## 最適化と尤度
 
-変量効果つきの Cox モデル (R の coxme の `coxme`) は `/mixed` にあります。frailty 項と tt 項は `coxph` の式で、
-`survSplit`・`tmerge` は `/tests` にあります:
+stats の汎用の最小化はメインの入口の `optim` の隣に、`stats4::mle` と `nls` の自己開始モデルは `/regression` にあります
+(1.31.0):
 
 ```ts
-import { coxph, survfit, survSplit, tmerge, tmergeCounts } from "@numero-uno-jpn/rstats/tests";
-import { coxme, coxmeAnova, coxmePredict } from "@numero-uno-jpn/rstats/mixed";
-import { survTableData, coxphForestData } from "@numero-uno-jpn/rstats/plot";
+import { nlm, nlminb, constrOptim, polyroot } from "@numero-uno-jpn/rstats/numerics";
+import { mle, mleSummary, mleConfint, getInitial, nls } from "@numero-uno-jpn/rstats/regression";
 
-const fit = coxme("Surv(time, status) ~ rx + (1 | litter)", rats);   // IPL を分散について最大化
-fit.varCorr; fit.ranef; fit.vcov; fit.integrated;                    // VarCorr、ranef、vcov、表示の検定
-coxme("Surv(y, uncens) ~ trt + (1 | center/trt)", eortc);            // 入れ子。(1 + x | g) は相関のある傾き
-coxmeAnova(coxph("Surv(time, status) ~ rx", rats), fit);             // 尤度比 (anova(coxph, coxme) と同じ)
-coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // gamma frailty (em): theta、df、I-likelihood
-coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
-survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
-survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // リスク表
+nlm((q) => nll(q.map(Math.exp)), [0, 0], { hessian: true });  // minimum、estimate、gradient、hessian、code
+nlminb([1, 1], nll, { lower: [1e-8, 1e-8] });                  // PORT: 範囲の制約、scale
+constrOptim([2, -1, -1], fQP, ui, [-8, 2, 0], { grad: gQP });  // ui theta - ci >= 0
+const fit = mle(LL, { start: { ymax: 15, xhalf: 6 } });        // LL は母数のオブジェクトを受け取る
+mleSummary(fit); mleConfint(fit);                              // プロファイルによる区間 (厳密な根)
+getInitial("rate ~ SSmicmen(conc, Vm, K)", treated);           // nls() も start なしで
+polyroot([1, -1.5, 0.75]);                                     // { re, im }
 ```
 
-coxme の分散は最適解まで求め (R の optim はその手前で止まる)、境界の分散は 0 です。50 水準以上のグループには R の疎な
-近似が既定です (`sparse: false` で厳密)。emmeans は coxph と coxme の当てはめを受け付けます (対数ハザード比、
-`type: "response"` でハザード比)。[分析の手引き 4](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/04-survival.html)
-を見てください。
-
-## 推定周辺平均
-
-R の emmeans と同じ推定周辺平均 (最小二乗平均)、多重性を調整した対比、傾き、同時検定は、別の入口 `/emmeans` にあります。
-式から当てはめた lm・aov・glm・manova (多変量応答)・lmer・glmer を受け付けます。lmer の自由度は Kenward-Roger (pbkrtest と同じ
-調整した共分散つき)・Satterthwaite・漸近から選べます:
-
-```ts
-import { lm, glm } from "@numero-uno-jpn/rstats";
-import { emmeans, pairs, contrast, emmSummary, emmConfint, jointTests, regrid } from "@numero-uno-jpn/rstats/emmeans";
-
-const emm = emmeans(lm("y ~ dose * supp", data), "dose");  // supp について平均 (等しい重み)
-emmSummary(emm);                                         // emmean, SE, df, lower.CL, upper.CL
-emmSummary(pairs(emm));                                  // 対比較 (Tukey で調整)
-emmSummary(contrast(emm, "trt.vs.ctrl"), { adjust: "mvt" });
-jointTests(lm("y ~ dose * supp", data));                 // 各項の III 型のような F 検定
-const lr = emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group");
-emmSummary(pairs(lr), { type: "response" });             // オッズ比
-emmSummary(pairs(regrid(lr)));                           // 確率の差
-```
-
-同等性・非劣性・非優越性の検定は `delta` で (`side` 0 は TOST)、入れ子の因子は自動で見つけるか `nesting` で与え、対比の方法は
-`exclude` か `include` を受け付けます:
-
-```ts
-emmTest(pairs(emm), { delta: 0.5 });                       // ±0.5 の範囲の同等性 (左側の p 値)
-emmTest(pairs(emm), { delta: 0.5, side: "noninferiority" });
-const cows = lm("resp ~ route + drug", data);              // drug は route に入れ子 (自動で見つける)
-emmSummary(emmeans(cows, "route"));                        // route ごとに drug を平均
-emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // route の中での対比較
-emmSummary(pairs(emm, { exclude: ["placebo"] }));          // ほかの水準だけ
-```
-
-要約は `{ columns, data, messages }` で、列名と注記は R と同じです。多変量正規・t の確率と分位点 (`pmvnorm`・`pmvt`・
-`qmvnorm`・`qmvt`、mvtnorm のもの) は `/distributions` に、交互作用プロットのデータ (`emmipData`) と平均と区間のデータ
-(`emmPlotData`) は `/plot` にあります。[分析の手引き 2](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html)
-を見てください。
+[分析の手引き 9](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/09-optimisation.html) を見てください。
 
 ## 描画用のデータ
 

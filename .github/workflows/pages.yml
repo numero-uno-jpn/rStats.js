@@ -8,10 +8,25 @@ name: Pages
 # release is not used (the hash differs), so that page stays English until main is released. Last,
 # scripts/link-r-functions.mjs links the rStats.js names of the r-functions tables to those API pages, only for the
 # functions that exist in the released API.
+# Actions minutes: a push to main runs this only if it changes something the site is made of (documents, demo, the
+# translations, the two scripts above, _config.yml); the repository's _config.yml excludes the large directories (test
+# fixtures, experiments' output, sources) from Jekyll; and a failed Release does not republish (its tag may not be on npm).
 # Requires Settings → Pages → Source: GitHub Actions.
 on:
   push:
     branches: [main]
+    paths:
+      - "*.md"
+      - llms.txt
+      - _config.yml
+      - docs/**
+      - demo/**
+      - differences/*.md
+      - oracle/*.md
+      - experiments/*-log.md
+      - scripts/typedoc-ja-plugin.mjs
+      - scripts/link-r-functions.mjs
+      - .github/workflows/pages.yml
   workflow_run:
     workflows: [Release]
     types: [completed]
@@ -28,6 +43,8 @@ concurrency:
 
 jobs:
   build:
+    # not after a failed (or cancelled) Release; pushes and manual runs always build
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

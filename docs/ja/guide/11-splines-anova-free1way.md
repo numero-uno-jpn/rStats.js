@@ -1,6 +1,10 @@
 # 分析の手引き 11: スプライン、分散分析の表、free1way、抵抗性のある方法
 
-rStats.js が R から移す統計の最後の部分です。splines パッケージ (モデルの基底と補間スプライン)、計画された実験の表
+[English](../../guide/11-splines-anova-free1way.md) | 日本語
+
+> この文書は [英語版](../../guide/11-splines-anova-free1way.md) の訳です。内容が食い違うときは英語版が正です。
+
+R 本体の統計のうち、ほかの章で扱わないものです。splines パッケージ (モデルの基底と補間スプライン)、計画された実験の表
 (`model.tables`・`se.contrast`、誤差層があっても)、R 4.6 の `free1way` (順位による検定をモデルとして扱い、計画のための
 データと検出力もある)、Tukey の抵抗性のある方法 (`medpolish`・`line`)、射影追跡回帰 (`ppr`) です。rStats.js では
 `@numero-uno-jpn/rstats/smoothing`・`/regression`・`/tests`・`/descriptive` にあります。データは R の `women`・`npk`・`cars`、
@@ -124,3 +128,7 @@ f.gof;     // 0.035 (R: 0.0351)
 ppr は y を説明変数の線形結合の滑らかな関数の和で表し、その方向を自分で探します。rStats.js は Friedman の SMART を自前の
 平滑化で組み立てています。R は SMART の Fortran を実行し、その結果はデータの順序や同順位で変わるので、両者は大まかにしか
 一致しません (ここでは 1 % ほど)。
+
+---
+
+前: [10. スペクトルと状態空間モデル](10-spectra-state-space.md) · [目次](README.md)

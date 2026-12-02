@@ -16,15 +16,24 @@ The test suite needs neither R nor network access: the expected values from R ar
 
 ## How results are checked against R
 
-Every function is compared with R output. Adding a function means adding three files:
+Every function is compared with R output. Adding a function means adding three files and a ledger entry:
 
 1. `oracle/<name>.R` — builds a grid of inputs (typical values, tails such as p = 1e-300,
    boundaries, NaN/Inf, huge parameters) and writes R's results to `test/fixtures/<name>.json`,
    one case per line, with numbers printed as `%.17g` strings.
 2. The implementation in `src/`, exported from its area's `src/entries/<area>.ts` (the subpath
    export; `src/index.ts` re-exports the areas of the main entry point: distributions, tests, linalg, descriptive,
-   numerics and special; mixed, regression, multivariate, timeseries, causal and plot are subpath exports only).
+   numerics and special; mixed, regression, multivariate, timeseries, smoothing, causal, plot and emmeans are subpath
+   exports only).
 3. `test/<name>.test.ts` — runs the implementation on the fixture and checks the relative error.
+4. An entry in `test/comparisons.json`, the ledger of comparisons with R: the function's name with the test file
+   and the fixture it reads (`test/fixtures/<name>.json`, `<name>.mpmath.json`, or `<group>.json#<experiment>` read
+   through `test/helpers/experimentFixture.ts`; `via` names a test helper that calls the function for the test).
+   A function with no counterpart in R goes under `exempt` with the reason; one whose comparison is still to be
+   written goes under `pending`. `test/comparisons.test.ts` fails when an export has no entry, when an entry names a
+   function that is not exported, when a named test file does not use the function or does not name the fixture,
+   and while `pending` is not empty. A plot-data or helper function counts as compared only when a test compares its
+   own output with R's values (being built on a compared function is not enough).
 
 Regenerating fixtures requires R in Docker:
 
@@ -193,10 +202,15 @@ rStats.js is MIT licensed. To keep it that way:
 1. Add demo examples for the exports listed in `NOT_IN_DEMO_YET` (`test/demo.test.ts`) and empty
    the list (this needs `npm run demo:r`). Update `version` in `package.json`, the date in
    `CHANGELOG.md`, `VERSION` in `demo/app.js` (the tag the demo loads from jsDelivr), the Status and the CDN URL
-   in `README.md` and `README.ja.md` and the CDN URL in `docs/api-reference.md` and `docs/ja/api-reference.md`,
-   commit, then tag and push:
+   in `README.md` and `README.ja.md`, the CDN URL in `docs/api-reference.md` and `docs/ja/api-reference.md` and the
+   CDN URLs (`rstats@X.Y.Z`) in `docs/plotting.md` and `docs/ja/plotting.md`, the
+   Status in `ROADMAP.md` and `ROADMAP.ja.md`, and the size tables in `README.md`, `README.ja.md` and
+   `docs/performance.md` (`npm run size`). Update the Japanese API translations (`node scripts/api-ja-extract.mjs`,
+   then translate the entries marked `stale`; see `docs/ja/api/TRANSLATING.md`) and check the database of differences
+   (`node scripts/differences.mjs check`). Commit, then tag and push:
    `git tag vX.Y.Z && git push origin vX.Y.Z`.
-2. `.github/workflows/release.yml` runs the tests, builds, and moves the tag to a commit that also
+2. `.github/workflows/release.yml` builds (and runs the typecheck and the tests, unless CI already passed on the
+   tagged commit; see the comment in the workflow), and moves the tag to a commit that also
    contains `dist/`. (After the workflow has run, `git fetch --tags --force` updates your local tag.) The main branch
    never contains `dist/`. jsDelivr serves the build from npm (`cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@X.Y.Z/`);
    its GitHub route (`cdn.jsdelivr.net/gh/...`) does not serve the tags from 0.12.0 on, since the repository exceeds

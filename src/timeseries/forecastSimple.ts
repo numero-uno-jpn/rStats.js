@@ -5,6 +5,7 @@
 import { qnorm } from "../distributions/normal.js";
 import { qt } from "../distributions/t.js";
 import { lm } from "../models/lm.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { ets, etsFixedInitial, forecastEts, type EtsResult, type EtsSpec } from "./ets.js";
 import { decompose } from "./statsTs.js";
 import { mstl } from "./stl.js";
@@ -31,10 +32,24 @@ const TSLM_KEYS = ["frequency", "trend", "season"] as const;
  * @category Time series
  */
 export interface SimpleForecast {
-  mean: number[]; lower: number[][]; upper: number[][]; level: number[];
-  fitted: number[]; residuals: number[]; method: string;
+  /** The point forecasts. */
+  mean: number[];
+  /** The lower limits: one row per horizon, one column per level. */
+  lower: number[][];
+  /** The upper limits: one row per horizon, one column per level. */
+  upper: number[][];
+  /** The confidence levels of the intervals, in percent. */
+  level: number[];
+  /** The in-sample one-step fitted values. */
+  fitted: number[];
+  /** The residuals: the series minus the fitted values. */
+  residuals: number[];
+  /** The name of the method. */
+  method: string;
   /** The ets model behind ses / holt / hw / stlf. */
   model?: EtsResult;
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the ets fit behind it. */
+  warnings: string[];
 }
 
 const meanOf = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0) / v.length;
@@ -57,7 +72,7 @@ export function meanf(y: readonly number[], options: { h?: number; level?: reado
   const c = powerOfTwoScale(x); const mu = meanOf(x); const s = c * sdOf(x.map((v) => v / c)) * Math.sqrt(1 + 1 / n);
   const mean = new Array<number>(h).fill(mu);
   const iv = intervals(mean, new Array<number>(h).fill(s), level, (l) => qt(0.5 + l / 200, n - 1) as number);
-  return { mean, ...iv, level, fitted: y.map(() => mu), residuals: y.map((v) => v - mu), method: "Mean" };
+  return reported("meanf", { mean, ...iv, level, fitted: y.map(() => mu), residuals: y.map((v) => v - mu), method: "Mean", warnings: [] });
 }
 
 /**
@@ -90,8 +105,8 @@ export function rwf(y: readonly number[], options: { h?: number; drift?: boolean
     if (lag > 1) return sigma * Math.sqrt(Math.floor((k - 1) / lag) + 1);
     return drift ? sigma * Math.sqrt(k * (1 + k / steps.length)) : sigma * Math.sqrt(k);
   });
-  return { mean, ...intervals(mean, se, level, zq), level, fitted, residuals,
-    method: lag > 1 ? "Seasonal naive method" : drift ? "Random walk with drift" : "Random walk" };
+  return reported("rwf", { mean, ...intervals(mean, se, level, zq), level, fitted, residuals,
+    method: lag > 1 ? "Seasonal naive method" : drift ? "Random walk with drift" : "Random walk", warnings: [] });
 }
 
 /**
@@ -101,7 +116,7 @@ export function rwf(y: readonly number[], options: { h?: number; drift?: boolean
  */
 export function naive(y: readonly number[], options: { h?: number; level?: readonly number[] } = {}): SimpleForecast {
   checkOptions(options, NAIVE_KEYS, "naive"); // generated: option-keys.mjs
-  return { ...rwf(y, options), method: "Naive method" };
+  return reported("naive", { ...unreported(() => rwf(y, options)), method: "Naive method" });
 }
 
 /**
@@ -111,7 +126,7 @@ export function naive(y: readonly number[], options: { h?: number; level?: reado
  */
 export function snaive(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
   checkOptions(options, SNAIVE_KEYS, "snaive"); // generated: option-keys.mjs
-  return rwf(y, { h: options.h ?? 2 * options.frequency, lag: options.frequency, ...(options.level ? { level: options.level } : {}) });
+  return reported("snaive", unreported(() => rwf(y, { h: options.h ?? 2 * options.frequency, lag: options.frequency, ...(options.level ? { level: options.level } : {}) })));
 }
 
 function fromEts(fit: EtsResult, h: number, level: number[], method: string, simple = false): SimpleForecast {
@@ -122,7 +137,7 @@ function fromEts(fit: EtsResult, h: number, level: number[], method: string, sim
   // as R's: the model's innovations (relative for multiplicative errors) for an ets fit, y - fitted with
   // initial = "simple" (log 91)
   const residuals = simple ? fit.x.map((v, i) => v - fit.fitted[i]!) : fit.residuals.slice();
-  return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, fitted: fit.fitted, residuals, method, model: fit };
+  return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, fitted: fit.fitted, residuals, method, model: fit, warnings: fit.warnings.slice() };
 }
 
 /**
@@ -137,9 +152,9 @@ export function ses(y: readonly number[], options: { h?: number; level?: readonl
   const h = options.h ?? 10; const level = [...(options.level ?? [80, 95])];
   const fixed = options.alpha !== undefined ? { alpha: options.alpha } : {};
   const fit = options.initial === "simple"
-    ? etsFixedInitial(y, { error: "A", trend: "N", damped: false, season: "N", m: 1 }, { l: y[0]! }, fixed, "mse", "simple")
-    : ets(y, { model: "ANN", ...fixed });
-  return fromEts(fit, h, level, "Simple exponential smoothing", options.initial === "simple");
+    ? unreported(() => etsFixedInitial(y, { error: "A", trend: "N", damped: false, season: "N", m: 1 }, { l: y[0]! }, fixed, "mse", "simple"))
+    : unreported(() => ets(y, { model: "ANN", ...fixed }));
+  return reported("ses", fromEts(fit, h, level, "Simple exponential smoothing", options.initial === "simple"));
 }
 
 /**
@@ -155,10 +170,10 @@ export function holt(y: readonly number[], options: { h?: number; level?: readon
   const damped = options.damped ?? false; const expo = options.exponential ?? false;
   const spec: EtsSpec = { error: expo ? "M" : "A", trend: expo ? "M" : "A", damped, season: "N", m: 1 };
   const fit = options.initial === "simple"
-    ? etsFixedInitial(y, spec, expo ? { l: y[0]!, b: y[1]! / y[0]! } : { l: y[0]!, b: y[1]! - y[0]! }, {}, "mse", "simple")
-    : ets(y, { model: expo ? "MMN" : "AAN", damped });
+    ? unreported(() => etsFixedInitial(y, spec, expo ? { l: y[0]!, b: y[1]! / y[0]! } : { l: y[0]!, b: y[1]! - y[0]! }, {}, "mse", "simple"))
+    : unreported(() => ets(y, { model: expo ? "MMN" : "AAN", damped }));
   const method = damped ? (expo ? "Damped Holt's method with exponential trend" : "Damped Holt's method") : expo ? "Holt's method with exponential trend" : "Holt's method";
-  return fromEts(fit, h, level, method, options.initial === "simple");
+  return reported("holt", fromEts(fit, h, level, method, options.initial === "simple"));
 }
 
 /**
@@ -180,10 +195,10 @@ export function hw(y: readonly number[], options: { frequency: number; h?: numbe
     const l = meanOf(y.slice(0, m)); const b = (meanOf(y.slice(m, 2 * m)) - l) / m;
     // s1 = the most recent (period m), ..., sm = period 1
     const s = y.slice(0, m).map((v) => (mult ? v / l : v - l)).reverse();
-    fit = etsFixedInitial(y, spec, { l, b, s }, {}, "mse", "simple");
-  } else fit = ets(y, { frequency: m, model: mult ? "MAM" : "AAA", damped });
+    fit = unreported(() => etsFixedInitial(y, spec, { l, b, s }, {}, "mse", "simple"));
+  } else fit = unreported(() => ets(y, { frequency: m, model: mult ? "MAM" : "AAA", damped }));
   const method = `${damped ? "Damped " : ""}Holt-Winters' ${mult ? "multiplicative" : "additive"} method`;
-  return fromEts(fit, h, level, method, options.initial === "simple");
+  return reported("hw", fromEts(fit, h, level, method, options.initial === "simple"));
 }
 
 /** The lag-k autocorrelations (mean removed, over n). */
@@ -215,17 +230,17 @@ export function thetaf(y: readonly number[], options: { frequency?: number; h?: 
     seasonal = stat > crit;
   }
   let adj = y.slice(); let sidx: number[] = [];
-  if (seasonal) { const d = decompose(y, { frequency: m, type: "multiplicative" }); sidx = d.figure; adj = y.map((v, i) => v / sidx[i % m]!); }
-  const fit = ets(adj, { model: "ANN", optCrit: "mse" }); const alpha = fit.par.alpha;
+  if (seasonal) { const d = unreported(() => decompose(y, { frequency: m, type: "multiplicative" })); sidx = d.figure; adj = y.map((v, i) => v / sidx[i % m]!); }
+  const fit = unreported(() => ets(adj, { model: "ANN", optCrit: "mse" })); const alpha = fit.par.alpha;
   const fc = forecastEts(fit, { h, level });
-  const b = lm(adj.map((_, t) => [t + 1]), adj, {}).coefficients[1]!;
+  const b = unreported(() => lm(adj.map((_, t) => [t + 1]), adj, {})).coefficients[1]!;
   const add = Array.from({ length: h }, (_, i) => (b / 2) * (i + 1 - 1 + 1 / alpha - (1 - alpha) ** n / alpha));
   const seasonOf = (k: number): number => (seasonal ? sidx[(n + k) % m]! : 1);
   const mean = fc.mean.map((v, i) => (v + add[i]!) * seasonOf(i));
   const lower = fc.lower.map((row, i) => row.map((v) => (v + add[i]!) * seasonOf(i)));
   const upper = fc.upper.map((row, i) => row.map((v) => (v + add[i]!) * seasonOf(i)));
   const fitted = fit.fitted.map((v, i) => v * (seasonal ? sidx[i % m]! : 1));
-  return { mean, lower, upper, level, fitted, residuals: y.map((v, i) => v - fitted[i]!), method: "Theta" };
+  return reported("thetaf", { mean, lower, upper, level, fitted, residuals: y.map((v, i) => v - fitted[i]!), method: "Theta", warnings: fit.warnings.slice() });
 }
 
 /**
@@ -238,7 +253,16 @@ export function thetaf(y: readonly number[], options: { frequency?: number; h?: 
  *
  * @category Time series
  */
-export function croston(y: readonly number[], options: { h?: number; alpha?: number; type?: "croston" | "sba" | "sbj" } = {}): { mean: number[]; fitted: number[]; method: string } {
+export function croston(y: readonly number[], options: { h?: number; alpha?: number; type?: "croston" | "sba" | "sbj" } = {}): {
+  /** The point forecast, the same value for every horizon. */
+  mean: number[];
+  /** The in-sample fitted values (NaN at the first time). */
+  fitted: number[];
+  /** The name of the method. */
+  method: string;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
+} {
   checkOptions(options, CROSTON_KEYS, "croston"); // generated: option-keys.mjs
   const h = options.h ?? 10; const alpha = options.alpha ?? 0.1; const type = options.type ?? "croston";
   const k = type === "croston" ? 1 : type === "sba" ? 1 - alpha / 2 : 1 - alpha / (2 - alpha);
@@ -256,7 +280,7 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
     }
   }
   const f = Number.isNaN(z) ? 0 : (k * z) / p;
-  return { mean: new Array<number>(h).fill(f), fitted, method: "Croston's method" };
+  return reported("croston", { mean: new Array<number>(h).fill(f), fitted, method: "Croston's method", warnings: [] });
 }
 
 /**
@@ -269,15 +293,15 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
 export function stlf(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
   checkOptions(options, STLF_KEYS, "stlf"); // generated: option-keys.mjs
   const m = options.frequency; const h = options.h ?? 2 * m; const level = [...(options.level ?? [80, 95])];
-  const d = mstl(y, { frequency: m }); const seas = d.seasonal ?? new Array<number>(y.length).fill(0);
+  const d = unreported(() => mstl(y, { frequency: m })); const seas = d.seasonal ?? new Array<number>(y.length).fill(0);
   const adj = y.map((v, i) => v - seas[i]!);
-  const fit = ets(adj, { model: "ZZN" }); const fc = forecastEts(fit, { h, level });
+  const fit = unreported(() => ets(adj, { model: "ZZN" })); const fc = forecastEts(fit, { h, level });
   // without a seasonal component (fewer than two periods: mstl's trend only) the forecasts are not reseasonalised
   const n = y.length; const lastCycle = seas.slice(n - m);
   const sAt = (i: number): number => (d.seasonal ? lastCycle[i % m]! : 0);
   const fitted = fit.fitted.map((v, i) => v + seas[i]!);
-  return { mean: fc.mean.map((v, i) => v + sAt(i)), lower: fc.lower.map((r, i) => r.map((v) => v + sAt(i))), upper: fc.upper.map((r, i) => r.map((v) => v + sAt(i))),
-    level, fitted, residuals: y.map((v, i) => v - fitted[i]!), method: `STL +  ${fit.method}`, model: fit };
+  return reported("stlf", { mean: fc.mean.map((v, i) => v + sAt(i)), lower: fc.lower.map((r, i) => r.map((v) => v + sAt(i))), upper: fc.upper.map((r, i) => r.map((v) => v + sAt(i))),
+    level, fitted, residuals: y.map((v, i) => v - fitted[i]!), method: `STL +  ${fit.method}`, model: fit, warnings: [...new Set([...d.warnings, ...fit.warnings])] });
 }
 
 /**
@@ -286,9 +310,27 @@ export function stlf(y: readonly number[], options: { frequency: number; h?: num
  * @category Time series
  */
 export interface TslmResult {
-  coefficients: number[]; coefficientNames: string[]; fitted: number[]; residuals: number[];
+  /** The regression coefficients. */
+  coefficients: number[];
+  /** The names of the coefficients: "(Intercept)", "trend", "season2", ... */
+  coefficientNames: string[];
+  /** The fitted values. */
+  fitted: number[];
+  /** The residuals. */
+  residuals: number[];
   /** Forecasts with t intervals from the regression. */
-  forecast: (h: number, level?: readonly number[]) => { mean: number[]; lower: number[][]; upper: number[][]; level: number[] };
+  forecast: (h: number, level?: readonly number[]) => {
+    /** The point forecasts. */
+    mean: number[];
+    /** The lower limits: one row per horizon, one column per level. */
+    lower: number[][];
+    /** The upper limits: one row per horizon, one column per level. */
+    upper: number[][];
+    /** The confidence levels, in percent. */
+    level: number[];
+  };
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the regression. */
+  warnings: string[];
 }
 
 /**
@@ -306,7 +348,7 @@ export function tslm(y: readonly number[], options: { frequency?: number; trend?
   // fitted to (y - r) / c (r a large common value, c a power of two; exact) and mapped back: the sums of squares stay in
   // range at 1e+-300 and the seasonal coefficients keep their digits at y + 1e15 (log 110)
   const r0 = shiftReference(y); const c0 = powerOfTwoScale(y.map((v) => v - r0));
-  const n = y.length; const X = y.map((_, t) => row(t)); const fs = lm(X, y.map((v) => (v - r0) / c0), {});
+  const n = y.length; const X = y.map((_, t) => row(t)); const fs = unreported(() => lm(X, y.map((v) => (v - r0) / c0), {}));
   const f = { coefficients: fs.coefficients.map((b, j) => b * c0 + (j === 0 ? r0 : 0)), fittedValues: fs.fittedValues.map((v) => v * c0 + r0),
     residuals: fs.residuals.map((v) => v * c0) };
   const names = ["(Intercept)", ...(useT ? ["trend"] : []), ...(useS ? Array.from({ length: m - 1 }, (_, k) => `season${k + 2}`) : [])];
@@ -314,7 +356,7 @@ export function tslm(y: readonly number[], options: { frequency?: number; trend?
   // (X'X)^{-1} for the prediction variances
   const A = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => Xf.reduce((s, r) => s + r[i]! * r[j]!, 0)));
   const inv = invert(A); const s2 = fs.residuals.reduce((a, v) => (Number.isNaN(v) ? a : a + v * v), 0) / (n - k);
-  return {
+  return reported("tslm", {
     coefficients: f.coefficients, coefficientNames: names, fitted: f.fittedValues, residuals: f.residuals,
     forecast: (h, lev = [80, 95]) => {
       const rows = Array.from({ length: h }, (_, i) => [1, ...row(n + i)]);
@@ -323,7 +365,8 @@ export function tslm(y: readonly number[], options: { frequency?: number; trend?
       const level = [...lev];
       return { mean, ...intervals(mean, se, level, (l) => qt(0.5 + l / 200, n - k) as number), level };
     },
-  };
+    warnings: fs.warnings.slice(),
+  });
 }
 
 function invert(A: number[][]): number[][] {

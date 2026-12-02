@@ -6,11 +6,12 @@
 // subdistribution of a competing risk", JASA 94, 496-509; Kalbfleisch and Prentice (1980).
 // Kaplan-Meier censoring estimates are delegated to the verified survfit implementation.
 
+import { zeros } from "../internal/denseHelpers.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { factorLabels, compareLabels, type GroupLabel } from "../htest/groups.js";
 import { levelText } from "../internal/levels.js";
-import { reported, Warnings } from "../internal/warnings.js";
+import { reported, Warnings, unreported } from "../internal/warnings.js";
 import { sum } from "../internal/summary.js";
 import { solve } from "../linalg/solve.js";
 import { survfit } from "./survival.js";
@@ -27,11 +28,17 @@ const CRR_KEYS = /* @__PURE__ */ new Set([
  * @category Survival analysis
  */
 export interface CumincCurve {
+  /** The curve's name: the group label and the cause, separated by a space. */
   name: string;
+  /** The group label. */
   group: string;
+  /** The cause (event code) of the curve. */
   cause: string;
+  /** The times of the step-function corners, starting at 0. */
   time: number[];
+  /** The estimated cumulative incidence at each corner. */
   est: number[];
+  /** The estimated variance of `est` at each corner. */
   var: number[];
 }
 
@@ -39,9 +46,15 @@ export interface CumincCurve {
  * @category Survival analysis
  */
 export interface CumincTest {
+  /** The cause (event code) tested. */
   cause: string;
+  /** The chi-squared statistic (NaN if the covariance is singular). */
   stat: number;
+  /** Alias of `stat`: the same value. */
+  statistic: number;
+  /** The degrees of freedom, the number of groups less one. */
   df: number;
+  /** The upper-tail p-value of `stat`. */
   pValue: number;
 }
 
@@ -63,8 +76,11 @@ export interface CumincOptions {
  * @category Survival analysis
  */
 export interface CumincResult {
+  /** One curve for each group and cause. */
   curves: CumincCurve[];
+  /** Gray's test for each cause; present only when there are two or more groups. */
   tests?: CumincTest[];
+  /** Warnings raised by the fit. */
   warnings: string[];
 }
 
@@ -72,10 +88,19 @@ export interface CumincResult {
  * @category Survival analysis
  */
 export interface TimepointsResult {
+  /** The names of the curves, one per row of `est` and `var`. */
   curveNames: string[];
+  /** The requested times, sorted, without repeats or missing values. */
   times: number[];
+  /** The estimated cumulative incidence, one row per curve and one column per time (NaN outside the curve's range). */
   est: number[][];
+  /** The estimated variance of `est`, laid out the same way. */
   var: number[][];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the cuminc result.
+   * timepoints gives none of its own (experiments/check134-C2-misc.json).
+   */
+  warnings: string[];
 }
 
 interface CompetingRow {
@@ -186,7 +211,7 @@ export function cuminc(
       // genuinely distinct small times are not collapsed (cuminc itself is scale invariant).
       const timeScale = maxTime > 0 && maxTime < 1
         ? 2 ** Math.min(1023, Math.ceil(-Math.log2(maxTime))) : 1;
-      const km = survfit(rr.map((r) => r.time * timeScale), rr.map((r) => (r.status === cencodeValue ? 0 : 1)));
+      const km = unreported(() => survfit(rr.map((r) => r.time * timeScale), rr.map((r) => (r.status === cencodeValue ? 0 : 1))));
       const times = [0];
       const ests = [0];
       const vars = [0];
@@ -348,7 +373,7 @@ function grayTests(rows: readonly CompetingRow[], groups: readonly GroupLabel[],
     } catch {
       statistic = NaN; pValue = NaN;
     }
-    out.push({ cause: levelText(cause), stat: statistic, df, pValue });
+    out.push({ cause: levelText(cause), stat: statistic, statistic, df, pValue });
   }
   return out;
 }
@@ -383,7 +408,7 @@ export function timepoints(fit: CumincResult, times: readonly number[]): Timepoi
     }
     est.push(erow); variance.push(vrow);
   }
-  return { curveNames: fit.curves.map((c) => c.name), times: ts, est, var: variance };
+  return reported("timepoints", { curveNames: fit.curves.map((c) => c.name), times: ts, est, var: variance, warnings: fit.warnings.slice() }, fit);
 }
 
 /** Time-dependent covariate transformation for {@link crr}.
@@ -421,29 +446,58 @@ export interface CrrOptions {
  * @category Survival analysis
  */
 export interface CrrResult {
+  /** The estimated coefficients (log subdistribution hazard ratios), baseline covariates first. */
   coefficients: number[];
+  /** The coefficient names. */
   names: string[];
+  /** The sandwich variance matrix of the coefficients (zeros when `variance` is false). */
   var: number[][];
+  /** The standard errors; absent when `variance` is false. */
   se?: number[];
+  /** The Wald statistics, coefficient / se; absent when `variance` is false. */
   z?: number[];
+  /** The two-sided normal p-values of `z`; absent when `variance` is false. */
   pValue?: number[];
+  /** The lower confidence limits of the exponentiated coefficients; absent when `variance` is false. */
   lower?: number[];
+  /** The upper confidence limits of the exponentiated coefficients; absent when `variance` is false. */
   upper?: number[];
+  /** The exponentiated coefficients (subdistribution hazard ratios); absent when `variance` is false. */
   expCoef?: number[];
+  /** The log pseudo-likelihood at the estimate. */
   loglik: number;
+  /** The log pseudo-likelihood with all coefficients zero. */
   loglikNull: number;
-  logtest: { statistic: number; df: number };
+  /** The likelihood-ratio test of all coefficients being zero. */
+  logtest: {
+    /** Twice the difference of `loglik` and `loglikNull`. */
+    statistic: number;
+    /** The degrees of freedom, the number of coefficients. */
+    df: number;
+  };
+  /** The score vector at the estimate. */
   score: number[];
+  /** The information matrix at the estimate (NaN when `variance` is false). */
   inf: number[][];
+  /** The inverse of `inf` (NaN when `variance` is false). */
   invinf: number[][];
+  /** Whether the Newton iterations met the convergence tolerance. */
   converged: boolean;
+  /** The number of Newton iterations used. */
   iterations: number;
+  /** The number of observations used. */
   n: number;
+  /** The number of observations dropped for missing values. */
   nMissing: number;
+  /** The unique failure times of the modelled cause, sorted. */
   uftime: number[];
+  /** The baseline subdistribution hazard increment at each time in `uftime`. */
   bfitj: number[];
+  /** The score contribution at each time in `uftime` (one row per time, one column per coefficient); `null` when `variance` is false. */
   res: number[][] | null;
+  /** The time functions of `cov2` evaluated at `uftime`, one row per time (`[[0]]` without `cov2`). */
   tfs: number[][];
+  /** Warnings raised by the fit. */
   warnings: string[];
   /** Number of baseline and time-varying covariates. */
   covariateDimensions: [number, number];
@@ -462,9 +516,6 @@ interface CrrState {
   zByTime: number[][][];
 }
 
-function zeros(n: number, m = n): number[][] {
-  return Array.from({ length: n }, () => new Array<number>(m).fill(0));
-}
 function addOuter(target: number[][], x: readonly number[], y: readonly number[], scale: number): void {
   for (let i = 0; i < x.length; i++) for (let j = 0; j < y.length; j++) target[i]![j]! += scale * x[i]! * y[j]!;
 }
@@ -547,7 +598,7 @@ export function crr(
   const maxAbsTime = t.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   const timeScale = maxAbsTime > 0 && maxAbsTime < 1
     ? 2 ** Math.min(1023, Math.ceil(-Math.log2(maxAbsTime))) : 1;
-  const censorFit = survfit(t.map((v) => v * timeScale), s.map((v) => (v === cencodeValue ? 1 : 0)));
+  const censorFit = unreported(() => survfit(t.map((v) => v * timeScale), s.map((v) => (v === cencodeValue ? 1 : 0))));
   const censorBefore = (u: number): number => {
     const scaledU = u * timeScale;
     let g = 1;

@@ -300,6 +300,60 @@
       ]
     },
     {
+      "id": "D0982",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **loess with a constant x**: R's local fits are singular (NaN, with warnings); rStats.js's pseudoinverse gives the mean of y. With fewer points than the span needs (four points at the default span) the fit is R's, but R's loess warnings (a span too small, the pseudoinverse used) are not given.",
+        "ja": "- **x が定数の loess**: R の局所当てはめは特異になり NaN と警告を返します。rStats.js は擬似逆行列で y の平均を返します。スパンに比べて点が少ないとき (既定のスパンで 4 点) の当てはめは R と同じですが、R の loess の警告 (スパンが小さすぎる、擬似逆行列を使った) は出しません。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [
+        "loess"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134-mvsmooth.R",
+        "experiments/degenerate134-mvsmooth.json",
+        "experiments/check134-X3-log.md",
+        "test/degenerate134-mvsmooth.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0907",
       "kind": "item",
       "section": {
@@ -466,8 +520,8 @@
       },
       "version": "1.30.0",
       "text": {
-        "en": "- **Errors where R's behaviour is an accident**: ksmooth with x and y of different lengths (R reads beyond y), ksmooth with\n  a decreasing range.x (R: NA everywhere), smooth.spline with lambda = 0 or beyond 1e10; smoothEnds on fewer than three\n  values returns them (R: internal errors).",
-        "ja": "- **R の偶然の振る舞いの箇所は誤りに**: 長さの違う x と y の ksmooth (R は y の先を読む)、減少する range.x の ksmooth (R はすべて\n  NA)、lambda = 0 または 1e10 を超える smooth.spline。3 個未満の値の smoothEnds はその値を返します (R は内部の誤り)。"
+        "en": "- **Errors where R's behaviour is an accident**: ksmooth with x and y of different lengths (R reads beyond y), ksmooth with\n  a decreasing range.x (R: NA everywhere), smooth.spline with lambda = 0 or beyond 1e10; smoothEnds on fewer than three\n  values returns them (R: internal errors). smoothEnds with k larger than the series: R's windows are accidents (an error for k ≥ 2n + 1,\n  odd values otherwise); rStats.js takes the largest odd k ≤ n, as runmed (1.34.0 check).",
+        "ja": "- **R の偶然の振る舞いの箇所は誤りに**: 長さの違う x と y の ksmooth (R は y の先を読む)、減少する range.x の ksmooth (R はすべて\n  NA)、lambda = 0 または 1e10 を超える smooth.spline。3 個未満の値の smoothEnds はその値を返します (R は内部の誤り)。系列より長い k の smoothEnds: R の窓は偶然です\n  (k ≥ 2n + 1 でエラー、それ以外は不規則な値)。rStats.js は runmed と同じく n 以下で最大の奇数を k に使います (1.34.0 の照合)。"
       },
       "functions": [
         "ksmooth",
@@ -487,13 +541,20 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/smooth130-log.md"
+        "experiments/smooth130-log.md",
+        "experiments/degenerate134-probe1.R",
+        "experiments/degenerate134-probe1.json",
+        "experiments/degenerate134-mvsmooth.R",
+        "experiments/degenerate134-mvsmooth.json",
+        "experiments/check134-X3-log.md",
+        "test/degenerate134-mvsmooth.test.ts"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-01"
+        "date": "2026-12-02",
+        "note": "1.34.0 check: smoothEnds with k beyond the series added (X3)"
       },
       "notes": "",
       "tags": [

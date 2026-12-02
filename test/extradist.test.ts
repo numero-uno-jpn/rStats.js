@@ -111,8 +111,10 @@ function differenceFrom(name: string, back?: (a: Args, x: number) => number) {
   };
 }
 
+// The densities of the triangular and Laplace distributions agree with extraDistr in every case (no known difference)
+const exactDensity = new Set(["triang", "laplace"]);
 for (const [name, d, p, back] of suites) {
-  fixtureSuite({ name: `d${name}`, tolerance: 1e-14, density: true, call: d, knownDifference: differenceFrom(`d${name}`) });
+  fixtureSuite({ name: `d${name}`, tolerance: 1e-14, density: true, call: d, ...(exactDensity.has(name) ? {} : { knownDifference: differenceFrom(`d${name}`) }) });
   fixtureSuite({ name: `p${name}`, tolerance: 1e-14, call: p, knownDifference: differenceFrom(`p${name}`) });
   fixtureSuite({ name: `q${name}`, tolerance: 1e-14, call: quantile[name]!, backward: back, knownDifference: differenceFrom(`q${name}`, back) });
   referenceSuite({ name: `d${name}`, tolerance: 1e-14, call: d });

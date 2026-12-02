@@ -1,11 +1,11 @@
 // 1.29.0: multivariate basics against R (experiments/core129-multivariate.json, core129-log.md 3)
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { cov } from "../src/descriptive/cov.js";
 import { solve } from "../src/linalg/solve.js";
 import { cov2cor, covWt, mahalanobis, princomp, princompPredict, princompSummary, promax, varimax } from "../src/multivariate/princomp.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const R = JSON.parse(readFileSync(new URL("../experiments/core129-multivariate.json", import.meta.url), "utf8"));
+const R = experimentR("core129-multivariate");
 const close = (got: number[] | number[][], want: unknown, tol = 1e-12): void => {
   const g = (got as unknown[]).flat() as number[];
   const w = (Array.isArray(want) ? want : [want]).flat() as number[];

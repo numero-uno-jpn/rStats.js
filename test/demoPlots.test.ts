@@ -9,10 +9,11 @@ import * as multivariate from "../src/entries/multivariate.js";
 import * as timeseries from "../src/entries/timeseries.js";
 import * as causal from "../src/entries/causal.js";
 import * as plot from "../src/entries/plot.js";
+import * as emm from "../src/entries/emmeans.js";
 // @ts-expect-error: the demo's plain ES module has no types
 import { FIGURES, exampleInput, runChecks } from "../demo/plotFigures.js";
 
-const L = { ...main, ...mixed, ...regression, ...multivariate, ...timeseries, ...causal, ...plot };
+const L = { ...main, ...mixed, ...regression, ...multivariate, ...timeseries, ...causal, ...plot, ...emm };
 const data = JSON.parse(readFileSync(new URL("../demo/plot-data.json", import.meta.url), "utf8"));
 
 describe("demo plots against R", () => {

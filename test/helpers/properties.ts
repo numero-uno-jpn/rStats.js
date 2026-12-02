@@ -485,7 +485,7 @@ export interface Violation {
 export interface RunOptions {
   /** Called with the text of every call before it is made (the fuzz script's watchdog) */
   onCall?: (call: string) => void;
-  /** A call taking longer is a violation (default 1000 ms) */
+  /** A call taking longer, also when it is timed twice more, is a violation (default 1000 ms) */
   timeLimitMs?: number;
   /** Calls not to make (known to hang); the point or quantile that needs one is skipped */
   exclude?: (kind: Kind, x: number, pr: Params, flags: Flags) => boolean;
@@ -575,7 +575,7 @@ interface Point {
 // - density (discrete): p(x) - p(x - 1) on the smaller tail equals d(x) within 1e-12 d + 2 acc p (on the log scale
 //   below 1e-290, with the error of log p amplified by the cancellation)
 // - range: 0 <= p <= 1, log p <= 0, d >= 0 (a probability mass also <= 1), q within the support; NaN is a violation
-// - time: a call over 1 s (RunOptions.timeLimitMs)
+// - time: a call over 1 s (RunOptions.timeLimitMs) three times in a row
 // - order: bitwise equal results when a call is made again: every 11th call at the end of the family, and the calls of
 //   each parameter set's three smallest points after the rest of the set
 const TOL_LOG = 1e-13;
@@ -636,8 +636,16 @@ export class FamilyRunner {
       this.report("throws", text, String(e), pr, x);
       throw new Abort();
     }
-    const ms = performance.now() - t0;
-    if (ms > (this.options.timeLimitMs ?? 1000)) this.report("time", text, `${ms.toFixed(0)} ms`, pr, x);
+    // A call over the limit is timed twice more, and is a violation only when every time is over the limit: a pause of
+    // the machine (garbage collection, other test workers, another process) is not one
+    const limit = this.options.timeLimitMs ?? 1000;
+    const times = [performance.now() - t0];
+    while (times.length < 3 && Math.min(...times) > limit) {
+      const t1 = performance.now();
+      f(x, ...fam.positional.map((k) => pr[k]), opts);
+      times.push(performance.now() - t1);
+    }
+    if (Math.min(...times) > limit) this.report("time", text, `${times.map((t) => t.toFixed(0)).join(", ")} ms`, pr, x);
     // Every 11th call is evaluated again at the end (checkOrder)
     if (++this.calls % 11 === 0 && this.recorded.length < 500) this.recorded.push({ kind, x, pr, flags, value });
     this.captured?.push({ kind, x, pr, flags, value });

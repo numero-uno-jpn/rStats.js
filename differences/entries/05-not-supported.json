@@ -302,6 +302,67 @@
       ]
     },
     {
+      "id": "D1000",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- `lmer` with a response nearly fitted by the random effects (within-group differences of 0.001, a finite maximum at theta about 1826): rStats.js's minimiser fails (\"did not converge\"); lme4 returns the estimate with \"unable to evaluate scaled gradient\" and a degenerate-Hessian warning.",
+        "ja": "- 変量効果でほぼ当てはまる応答 (群内の差が 0.001、θ ≈ 1826 に有限の最大点) の `lmer`: rStats.js の最小化は失敗します (\"did not converge\")。lme4 は \"unable to evaluate scaled gradient\" と退化した Hessian の警告付きで推定値を返します。"
+      },
+      "functions": [
+        "lmer"
+      ],
+      "rFunctions": [
+        "lme4::lmer"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134b-models.R",
+        "experiments/degenerate134b-models.json",
+        "experiments/check134-X3b-log.md",
+        "test/degenerate134b-models.test.ts",
+        "experiments/check134-final-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:random"
+        ]
+      }
+    },
+    {
       "id": "D0618",
       "kind": "item",
       "section": {

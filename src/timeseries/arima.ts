@@ -12,6 +12,7 @@
 // controlled by that prior) are left out of the likelihood. The innovations variance is concentrated out.
 
 import { optim, optimHess } from "../optim/optim.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import { powerOfTwoScale } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -77,11 +78,15 @@ export interface ArimaOptions {
  * @category Time series
  */
 export interface ArimaStateModel {
+  /** The coefficients of the autoregressive part (including the seasonal one, expanded). */
   phi: number[];
+  /** The coefficients of the moving-average part (including the seasonal one, expanded). */
   theta: number[];
+  /** The coefficients of the lags 1.. of the differencing, (1 - B)^d (1 - B^s)^D. */
   delta: number[];
   /** Filtered state and covariance at the end of the series (in units of sigma2). */
   a: number[];
+  /** The covariance of the state (in units of sigma2). */
   P: number[][];
 }
 
@@ -125,6 +130,8 @@ export interface ArimaResult {
   xreg: number[][];
   /** Whether a mean was included. */
   includeMean: boolean;
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -175,7 +182,10 @@ function arToPacf(aIn: readonly number[]): number[] {
 }
 
 /**
- * The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). Not an R function.
+ * The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). As R's
+ * `min(Mod(polyroot(c(1, c))))`, a multiple root (to working precision) counts with the modulus of its centre, which
+ * is accurate where the computed roots of a double root spread by about 1e-8; two roots closer than about 1e-7 count
+ * as one, as in R. Not an R function.
  *
  * @category Time series
  */
@@ -188,9 +198,94 @@ export function minRootModulus(c: readonly number[]): number {
   const coef = [1, ...c.slice(0, k - 1)];
   for (let i = 0; i < k; i++) M[i]![k - 1] = -coef[i]! / lead;
   const e = eigen(M, { onlyValues: true }) as { values: number[]; valuesIm?: number[] };
+  const re = e.values.slice(0, k), im = re.map((_, i) => e.valuesIm?.[i] ?? 0);
+  let m = Infinity, i0 = 0;
+  for (let i = 0; i < k; i++) { const r = Math.hypot(re[i]!, im[i]!); if (r < m) { m = r; i0 = i; } }
+  return clusterModulus([1, ...c.slice(0, k)], re, im, i0, m) ?? m;
+}
+
+/**
+ * The smallest modulus where the smallest root has neighbours within 1e-3 of its modulus, undefined otherwise (the
+ * eigenvalues stand).
+ * The eigenvalues of an m-fold root spread around it by about eps^(1/m) of its size (half the digits for a double
+ * root), while the root of the (m - 1)-th derivative near them is simple and accurate. The roots within 1e-3 of the
+ * smallest one are candidates; m of them (the nearest, from the most down to two) are taken as one m-fold root when, at
+ * the root c of the (m - 1)-th derivative found by Newton's method from their centroid, the Taylor coefficients
+ * P^(j)(c) / j! for j < m - 1 are below the rounding error of evaluating them (4 (n + 1) eps times the same with the
+ * coefficients' and c's absolute values): a polynomial within that rounding of P has an m-fold root at c. Then |c|
+ * stands for the m roots (and for their conjugates). R's polyroot does the same in effect: the centre of a double or
+ * triple root, two real roots 1e-7 apart as one double root at their midpoint, roots 1e-6 apart as two
+ * (experiments/check134-fix-log.md, 1c). Without a multiple root, the candidates are polished by Newton's method.
+ * Written for rStats.js (the multiplicity test is the backward-error view of a multiple root, Taylor coefficients by
+ * repeated synthetic division).
+ */
+function clusterModulus(a: readonly number[], re: readonly number[], im: readonly number[], i0: number, m0: number): number | undefined {
+  const n = a.length - 1;
+  const dist = (j: number): number => Math.hypot(re[j]! - re[i0]!, im[j]! - im[i0]!);
+  const near = re.map((_, j) => j).filter((j) => dist(j) <= 1e-3 * m0).sort((x, y) => dist(x) - dist(y));
+  if (near.length < 2) return undefined;
+  const tol = 4 * (n + 1) * Number.EPSILON;
+  const absA = a.map(Math.abs);
+  for (let mult = near.length; mult >= 2; mult--) {
+    const members = near.slice(0, mult);
+    let cr = members.reduce((s, j) => s + re[j]!, 0) / mult, ci = members.reduce((s, j) => s + im[j]!, 0) / mult;
+    // Newton's method on the (m - 1)-th derivative: T_{m-1}(c) / (m T_m(c)), the Taylor coefficients at c
+    for (let it = 0; it < 50; it++) {
+      const T = taylor(a, cr, ci, mult);
+      const [nr, ni] = T[mult - 1]!, dr = mult * T[mult]![0], di = mult * T[mult]![1];
+      const den = dr * dr + di * di;
+      if (!(den > 0)) break;
+      const sr = (nr * dr + ni * di) / den, si = (ni * dr - nr * di) / den;
+      cr -= sr; ci -= si;
+      if (Math.hypot(sr, si) <= 4 * Number.EPSILON * Math.hypot(cr, ci)) break;
+    }
+    if (!Number.isFinite(cr) || !Number.isFinite(ci)) continue;
+    const T = taylor(a, cr, ci, mult - 2);
+    const S = taylor(absA, Math.hypot(cr, ci), 0, mult - 2);
+    if (!T.every(([tr, ti], j) => Math.hypot(tr, ti) <= tol * S[j]![0])) continue;
+    // the other roots, without the conjugate of a complex multiple root (the same root of the real polynomial)
+    const rad = 2 * Math.max(...members.map((j) => Math.hypot(re[j]! - cr, im[j]! - ci)));
+    const conjugate = (j: number): boolean => Math.abs(ci) > rad && Math.hypot(re[j]! - cr, im[j]! + ci) <= rad;
+    let m = Math.hypot(cr, ci);
+    for (let j = 0; j < re.length; j++) if (!members.includes(j) && !conjugate(j)) m = Math.min(m, Math.hypot(re[j]!, im[j]!));
+    return m;
+  }
+  // no multiple root: close but distinct roots, whose eigenvalues lose digits to their neighbours (about eps / their
+  // distance); Newton's method on P from each, kept while |P| decreases
   let m = Infinity;
-  for (let i = 0; i < k; i++) m = Math.min(m, Math.hypot(e.values[i]!, e.valuesIm?.[i] ?? 0));
+  for (let j = 0; j < re.length; j++) {
+    if (!near.includes(j)) { m = Math.min(m, Math.hypot(re[j]!, im[j]!)); continue; }
+    let zr = re[j]!, zi = im[j]!, [pr, pi] = taylor(a, zr, zi, 0)[0]!;
+    for (let it = 0; it < 10; it++) {
+      const T = taylor(a, zr, zi, 1);
+      const [nr, ni] = T[0]!, [dr, di] = T[1]!;
+      const den = dr * dr + di * di;
+      if (!(den > 0)) break;
+      const xr = zr - (nr * dr + ni * di) / den, xi = zi - (ni * dr - nr * di) / den;
+      const [qr, qi] = taylor(a, xr, xi, 0)[0]!;
+      if (!(Math.hypot(qr, qi) < Math.hypot(pr, pi))) break;
+      zr = xr; zi = xi; pr = qr; pi = qi;
+    }
+    m = Math.min(m, Math.hypot(zr, zi));
+  }
   return m;
+}
+
+/** The Taylor coefficients P^(j)(z) / j!, j = 0..J, of P(z) = sum a_i z^i at z = zr + i zi (repeated synthetic division) */
+function taylor(a: readonly number[], zr: number, zi: number, J: number): [number, number][] {
+  const n = a.length - 1;
+  const br = a.slice(), bi = new Array<number>(n + 1).fill(0);
+  const out: [number, number][] = [];
+  for (let j = 0; j <= J && j <= n; j++) {
+    // divide b (degree n - j, coefficients j..n) by (z - zr - i zi): the remainder is the j-th coefficient
+    for (let i = n - 1; i >= j; i--) {
+      const r = br[i]! + br[i + 1]! * zr - bi[i + 1]! * zi, s = bi[i]! + br[i + 1]! * zi + bi[i + 1]! * zr;
+      br[i] = r; bi[i] = s;
+    }
+    out.push([br[j]!, bi[j]!]);
+  }
+  for (let j = out.length; j <= J; j++) out.push([0, 0]);
+  return out;
 }
 
 /** The MA polynomial made invertible by reflecting roots inside the unit circle (R's "converted to invertible"). */
@@ -439,12 +534,12 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   // the fit of x / c for a power of two c (exact), mapped back (log 104). Not at ordinary scales, where the fit is
   // R's: the kappa prior is absolute (the fits at 1e+-150 equal the unit-scale fit to 1e-7, as R's).
   const c = powerOfTwoScale(x);
-  if (Math.abs(Math.log2(c)) <= 200) return arimaFit(x, options);
+  if (Math.abs(Math.log2(c)) <= 200) return reported("arima", arimaFit(x, options));
   const narma0 = (options.order?.[0] ?? 0) + (options.order?.[2] ?? 0) + (() => { const { P, Q } = normalizeSeasonal(options); return P + Q; })();
   const regScale = (v: readonly number[] | undefined): number[] | undefined => v?.map((u, i) => (i >= narma0 ? u / c : u));
   const fs = arimaFit(x.map((v) => v / c), { ...options,
     ...(options.fixed ? { fixed: regScale(options.fixed)! } : {}), ...(options.init ? { init: regScale(options.init)! } : {}) });
-  return unscaleArima(fs, c, x);
+  return reported("arima", unscaleArima(fs, c, x));
 }
 
 const ARIMA_SCALED = new WeakMap<object, { fit: ArimaResult; c: number }>();
@@ -489,6 +584,13 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const kappa = options.kappa ?? 1e6;
   let transformPars = (options.transformPars ?? true) && method !== "CSS";
   if (transformPars && mask.slice(0, p).some((m) => !m) || transformPars && mask.slice(p + q, p + q + P).some((m) => !m)) transformPars = false;
+  // R's warnings (experiments/check134-C-log.md, 4): fixed AR or seasonal AR coefficients with transform.pars (also
+  // for CSS, where it is not used), and a convergence code of the optimiser other than 0 (rStats.js iterates BFGS to
+  // the optimum, where R's single run can stop with code 1)
+  const warnings: string[] = [];
+  if ((options.transformPars ?? true) && (mask.slice(0, p).some((m) => !m) || mask.slice(p + q, p + q + P).some((m) => !m))) {
+    warnings.push("some AR parameters were fixed: setting transform.pars = FALSE");
+  }
   const nCondCss = d + D * s + Math.max(options.nCond ?? 0, p + P * s) - (options.nCond !== undefined ? 0 : 0);
   const nCond = Math.max(options.nCond ?? 0, d + D * s + p + P * s);
   void nCondCss;
@@ -553,7 +655,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     let cur = start.slice(); let code = 0; let last = fn(cur);
     // BFGS to near the optimum (a stricter reltol runs to maxit on the objective's rounding noise), then Newton below
     for (let round = 0; round < 2; round++) {
-      const r = optim(cur, (v) => { const f = fn(v); return Number.isFinite(f) ? f : 1e300; }, { method: "BFGS", control: { reltol: 1e-12, maxit: 500 } });
+      const r = unreported(() => optim(cur, (v) => { const f = fn(v); return Number.isFinite(f) ? f : 1e300; }, { method: "BFGS", control: { reltol: 1e-12, maxit: 500 } }));
       code = r.convergence; const improved = last - r.value; cur = r.par; last = r.value;
       if (!(improved > 1e-15 * Math.max(1, Math.abs(last)))) break;
     }
@@ -649,7 +751,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     const u0 = freeOf(useTrans ? toTransformed(coefNat) : coefNat);
     const g = (u: number[]): number => scale * objective(useTrans ? toNatural(full(u)) : full(u));
     let H: number[][];
-    if ((options.hessian ?? "R") === "R") H = optimHess(u0, g);
+    if ((options.hessian ?? "R") === "R") H = unreported(() => optimHess(u0, g));
     else H = convergedHessian(g, u0);
     const Hinv = invertSymmetric(H);
     if (useTrans) {
@@ -670,8 +772,9 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   }
   const npar = nFree + 1;
   const aic = method === "CSS" ? NaN : -2 * loglik + 2 * npar;
+  if (code !== 0) warnings.push(`possible convergence problem: optim gave code = ${code}`);
   return { coef: coefNat, coefNames, sigma2, varCoef, loglik, aic, arma: [p, q, P, Q, s, d, D], residuals: resid, method,
-    nCond: method === "CSS" ? nCond : 0, nobs, code, mask, model, x, xreg: xreg0, includeMean };
+    nCond: method === "CSS" ? nCond : 0, nobs, code, mask, model, x, xreg: xreg0, includeMean, warnings };
 }
 
 function solveSymmetric(A: number[][], b: number[]): number[] {
@@ -716,7 +819,17 @@ function convergedGradient(f: (u: number[]) => number, u0: readonly number[]): n
  *
  * @category Time series
  */
-export interface PredictArimaResult { pred: number[]; se: number[]; }
+export interface PredictArimaResult {
+  /** The point predictions. */
+  pred: number[];
+  /** Their standard errors. */
+  se: number[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts
+   * give none of their own (experiments/check134-C-log.md, 3).
+   */
+  warnings: string[];
+}
 
 /**
  * Forecasts from an {@link arima} fit by the Kalman filter (the exact predictor from the finite past). Equivalent to
@@ -730,7 +843,7 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: 
   const sc = ARIMA_SCALED.get(fit);
   if (sc) {
     const r = predictArima(sc.fit, nAhead, { ...options, ...(options.sigma2 !== undefined ? { sigma2: options.sigma2 / sc.c / sc.c } : {}) });
-    return { pred: r.pred.map((v) => v * sc.c), se: r.se.map((v) => v * sc.c) };
+    return { pred: r.pred.map((v) => v * sc.c), se: r.se.map((v) => v * sc.c), warnings: fit.warnings.slice() };
   }
   const { phi, theta, delta } = fit.model; let a = fit.model.a.slice(); let P = fit.model.P.map((r) => r.slice());
   const p = phi.length, q = theta.length; const r = Math.max(p, q + 1); const nd = delta.length; const rd = r + nd;
@@ -760,5 +873,5 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: 
     for (let c = 0; c < newx.length; c++) m += reg[k++]! * Number(newx[c]![h]!);
     pred.push(m); se.push(Math.sqrt(sigma2 * F));
   }
-  return { pred, se };
+  return { pred, se, warnings: fit.warnings.slice() };
 }

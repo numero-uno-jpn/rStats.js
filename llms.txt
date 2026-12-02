@@ -1,28 +1,33 @@
 # rStats.js
 
 > R-compatible statistics for JavaScript and TypeScript: distributions, random numbers that match
-> R's `set.seed()`, descriptive statistics, hypothesis tests, `lm`, `glm`, lme4's `lmer` and `glmer`, regression models
-> (ordinal, multinomial, robust, nonlinear, quantile, GEE, penalized, tobit, beta), survival analysis, trial-design
-> sample-size and power calculations, meta-analysis (metafor, meta, netmeta), multivariate analysis, time series
-> (stats, forecast, tseries), causal inference (matching, weighting, mediation), control charts, plot data, special
-> functions, numerical methods and linear algebra, with R's function names, defaults and numerical results.
+> R's `set.seed()`, descriptive statistics, hypothesis tests, `lm`, `glm`, lme4's `lmer` and `glmer`, estimated
+> marginal means (emmeans), regression models (ordinal, multinomial, robust, nonlinear, quantile, GEE, penalized,
+> tobit, beta), survival analysis, trial-design sample-size and power calculations, meta-analysis (metafor, meta,
+> netmeta), multivariate analysis, time series (stats, forecast, tseries; spectra and state-space models), smoothing
+> and splines, causal inference (matching, weighting, mediation), control charts, plot data, optimisation and
+> likelihood, special functions and linear algebra, with R's function names, defaults and numerical results.
 > Every function is tested against R 4.6.2. ESM only, no dependencies, runs in browsers, Node.js,
 > Deno and Bun.
 
 Install with `npm install @numero-uno-jpn/rstats`. All functions are named exports:
 `import { pnorm, tTest } from "@numero-uno-jpn/rstats"`, or `import * as rs from
 "@numero-uno-jpn/rstats"` and call `rs.tTest(x, y)`. The main entry point holds the areas `/distributions`, `/tests`,
-`/linalg`, `/descriptive`, `/numerics` and `/special`, each also a subpath export. Six areas are only subpath exports,
-not in the main entry point:
-- `/mixed`: `lmer`, `glmer` and their methods;
+`/linalg`, `/descriptive`, `/numerics` and `/special`, each also a subpath export. Eight areas are only subpath
+exports, not in the main entry point:
+- `/mixed`: `lmer`, `glmer`, `clmm`, `coxme` and their methods;
 - `/regression`: `polr`, `rlm`, `nls`, `rq`, `geeglm`, `glmnet`, `multinom`, `tobit`, `betareg`, `loglin`, `loglm`, `btm`,
-  `qvcalc` and their methods;
-- `/multivariate`: `dist`, `asDist`, `hclust`, `cutree`, `kmeans`, `cmdscale`, `manova`, `lda`, `cancor`, `ca`, `mjca`,
-  `sammon`, `isoMDS` and their methods;
+  `qvcalc`, `clm`, `mle`, `getInitial` and the self-starting models (`SSlogis`, ...), the ANOVA helpers (`proj`,
+  `modelTables`, `seContrast`, `replications`, `alias`, `dummyCoef`), `line` and their methods;
+- `/emmeans`: `emmeans`, `refGrid`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`, the summaries,
+  `kenwardRoger` and `emmprep`;
+- `/multivariate`: `mahalanobis`, `covWt`, `cov2cor`, `princomp`, `varimax`, `promax`, `dist`, `asDist`, `hclust`,
+  `cutree`, `kmeans`, `cmdscale`, `manova`, `lda`, `cancor`, `ca`, `mjca`, `sammon`, `isoMDS` and their methods;
 - `/timeseries`: `acf`, `pacf`, `ccf`, `arima`, `autoArima`, `ets`, `forecast`, `holtWinters`, `stl`, the simple
-  forecasting methods and tseries' tests;
-- `/smoothing`: `loess`, `smoothSpline`, `supsmu`, `lowess`, `runmed`, `tukeySmooth` (R's `smooth`), `ksmooth`, `isoreg` and
-  their methods (1.30.0);
+  forecasting methods and tseries' tests; spectra (`fft`, `specPgram`, `spectrum`, `cpgram`, kernels), the ARMA tools
+  and state-space models (`structTS`, the Kalman functions, `tsSmooth`);
+- `/smoothing`: `loess`, `smoothSpline`, `supsmu`, `lowess`, `runmed`, `tukeySmooth` (R's `smooth`), `ksmooth`, `isoreg`,
+  the splines package (`bs`, `ns`, `splineDesign`, `interpSpline`, `backSpline`, ...) and `ppr`, with their methods;
 - `/causal`: `match`, `weightit`, `balTab`, `mediate`, `simSlopes` and the other matching, weighting, mediation and
   moderation functions;
 - `/plot`: the values R's plots draw, as rows for any plotting library (`survPlotData`, `forestPlotData`, ...).
@@ -39,6 +44,8 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `.Random.seed` → `getRandomSeed()` / `setRandomSeed(seed)`, `qr.Q` → `qrQ` (likewise `qrR`,
   `qrCoef`, `qrResid`, ...). Functions from other packages keep their own names (`zTest` from
   BSDA, `brunnerMunzelTest` from lawstat, `ginv` from MASS, `grad` and `hessian` from numDeriv).
+  [docs/r-functions.md](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/r-functions.md) lists the
+  rStats.js name of every R function.
 - Required arguments are positional; optional ones go in one options object with camelCase keys:
   `pt(q, df, lower.tail = FALSE, log.p = TRUE)` → `pt(q, df, { lowerTail: false, logP: true })`,
   `t.test(x, y, var.equal = TRUE, conf.level = 0.99)` →
@@ -55,98 +62,23 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   values with a parallel array of group labels (`kruskalTest(x, g)`). The first argument of the
   d/p/q functions may be a number or an array (the result has the same shape); distribution
   parameters are scalars and are not recycled as vectors.
-- Models: `lm` and `aov` take an R formula string and a data frame given as an object of columns:
-  `lm("y ~ A * B + x", { y, A, B, x })`, `aov("y ~ W + Error(id/W)", data)`; string columns are
-  factors (levels sorted by code point unless `levels: { A: [...] }`), `contrasts: { A: "contr.sum" }`
-  sets the coding. From 1.22.0 formulas take R's calls: `log(x)`, `sqrt(x)`, `I(x^2)`, `poly(x, 2)`,
-  `ns(x, df = 3)`, `bs(x)`, `scale(x)`, `factor(g)`, `offset(log(t))`, `log(y) ~ .`; `predict(fit, newdata)` (a data
-  frame) reuses the fitted bases (safe prediction); coefficient names are R's (`poly(x, 2)1`). Tables (`anova(fit)`, `Anova(fit, { type: 3 })` for car's `Anova`, `aovSummary(fit)`)
-  are `{ colNames, rowNames, table }` with R's names. afex's `aov_ez(id, dv, data, between, within)`
-  is `aovEz(data, { id, dv, between, within })`. `lm(x, y)` also takes a matrix, and `glm(x, y, {
-  family })` takes a matrix (array of rows) or a vector of predictors (no formula); the intercept
-  is added unless `intercept: false`. A binomial response can be rows of `[successes, failures]`,
-  like `cbind(s, f)` in R.
-- Mixed models: lme4's `lmer(y ~ x + (x | subject), data = d, REML = FALSE)` →
-  `lmer("y ~ x + (x | subject)", d, { REML: false })` from `@numero-uno-jpn/rstats/mixed`, with `(1 | a/b)`,
-  `(1 | a:b)`, `(x || g)` and crossed terms. The result has the fields `fixef`, `coefTable` (`{ estimate, stdError,
-  tValue }`), `vcov`, `sigma`, `varCorr` (one `{ group, columns, sd, corr }` per term, as
-  `VarCorr`), `ranef` (one `{ group, levels, columns, values }` per grouping factor), `fitted`, `residuals`,
-  `logLik`, `AIC`, `BIC`, `deviance`, `REMLcrit`, `theta` and `singular`. The estimates are the exact optimum, so
-  the variance components differ from lme4's in the 5th to 9th significant digit.
-- lmerTest: `summary(fit)` of `lmerTest::lmer` → `lmerSummary(fit)` (`{ names, estimate, stdError, df, tValue,
-  pValue }`, Satterthwaite's df); `contest(fit, L)` → `lmerContest(fit, L, { joint, rhs, level })`;
-  `anova(fit, type = "II")` → `lmerAnova(fit, { type: "II" })` (`{ terms, sumSq, meanSq, numDF, denDF, F, pValue }`,
-  Type III by default); lme4's `anova(m1, m2)` → `lmerAnova([m1, m2], { names })` (likelihood-ratio tests; REML fits
-  are refitted by ML). Pass the object `lmer` returned (not a copy). Kenward-Roger is not available.
-- Trial-design sample size and power: epiR's parallel-trial `epi.ss*` functions → `epiSsequb`, `epiSsequc`, `epiSsninfb`, `epiSsninfc`, `epiSssupb` and `epiSssupc`; exact paired McNemar power → `powerPaired2x2`; survival sample size and power → `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi` and `numDEpi`; Simon's two-stage design → `ph2simon`.
-- Meta-analysis: `metafor::escalc` → `escalc`, `rma.uni` → `rma`, `confint.rma` → `confintRma`, `predict.rma` → `predictRma`, and `regtest` → `regtest`. `rma` accepts effect sizes and sampling variances or an `escalc` result; moderators may be supplied as a numeric matrix.
-- metafor's other models (1.27.0): `rma.mh` → `rmaMh({ measure, ai, bi, ci, di })` (or x1i, t1i, x2i, t2i), `rma.peto` →
-  `rmaPeto`, `rma.glmm` → `rmaGlmm({ measure, ..., model })`, `rma.mv` → `rmaMv(yi, V, { random: "~ 1 | a/b", mods, data,
-  struct })` with `profileRmaMv`, `confintRmaMv`, `predictRmaMv`, `robust` → `robustRma(fit, cluster)`, `vcalc` →
-  `vcalc(vi, { cluster, obs, rho })`, `ranktest`, `emmprep` (in `/emmeans`), `labbe`/`baujat` → `labbePlotData`/
-  `baujatPlotData` (in `/plot`). Fixed components are arrays with `null` for estimated ones.
-- meta and netmeta (in the main entry point): `metagen(TE, seTE)`, `metabin(e1, n1, e2, n2, { sm: "OR", method: "MH" })`,
-  `metacont`, `metainc`, `metacor`, `metamean`, `metarate`, `metaprop` (inverse variance; `metapropGlmm` for the GLMM),
-  `metabias`, `trimfill`, `metareg`, `metainf`, `metacum`, `baujat`, `metaSubgroup`; `netmeta(TE, seTE, treat1, treat2,
-  studlab, { referenceGroup })`, `pairwise`, `netrank`, `netsplit`, `netleague`, `netcomb`, `discomb`. R's argument
-  names become camelCase (`method.tau` → `methodTau`, `method.random.ci` → `methodRandomCi`, `level.ma` → `levelMa`).
-  REML iterates to the maximum (R's default stops short; R's values with `control = list(threshold = 1e-14)`).
-- Ordinal logistic regression: MASS's `polr(y ~ x, data = d, method = "logistic")` → `polr("y ~ x", d, { method: "logistic" })` from `@numero-uno-jpn/rstats/regression`; use `polrSummary(fit)`, `polrVcov(fit)`, `polrPredict(fit, { type: "probs" })`, `polrConfint(fit)` and `polrAnova(fit1, fit2)`. The five links are `logistic`, `probit`, `cloglog`, `loglog` and `cauchit`.
-- Robust linear regression: MASS's `rlm(y ~ x, data = d)` → `rlm("y ~ x", d)`; use `rlmSummary(fit)`, `rlmVcov(fit)` and `psiHuber`, `psiHampel`, `psiBisquare`. `method: "MM"` uses a deterministic S-estimator start; `init: "lts"` is deterministic too.
-- Nonlinear least squares: stats' `nls(y ~ Vm * x / (K + x), data = d, start = list(Vm = 200, K = 0.05))` → `nls("y ~ Vm * x / (K + x)", d, { start: { Vm: 200, K: 0.05 } })`; use `nlsSummary`, `nlsVcov`, `nlsPredict`, `nlsConfint` and `nlsAnova`. Algorithms are the default Gauss-Newton, `plinear` and `port`; 10 self-starting models are also available.
-- Cluster analysis: `stats::dist(x)` → `dist(x)`; `stats::hclust(d, method = "average")` → `hclust(d, { method: "average" })`; `stats::cutree(tree, k = 3)` → `cutree(tree, { k: 3 })`; `stats::kmeans(x, centers)` → `kmeans(x, centers)` with fixed center rows for reproducible starts.
-- Classical multidimensional scaling: `stats::as.dist(m)` → `asDist(m)`; `stats::cmdscale(d, k = 2)` → `cmdscale(d, { k: 2 })`. The result includes coordinates, all eigenvalues and goodness-of-fit.
-- Multivariate analysis: `stats::manova(cbind(y1, y2) ~ group, data = d)` → `manova("cbind(y1, y2) ~ group", d)` and `summary(fit)` → `manovaSummary(fit)`; `MASS::lda(x, grouping)` → `lda(x, grouping)`, then `predict(fit, newdata)` → `ldaPredict(fit, { newdata })`; `stats::cancor(x, y)` → `cancor(x, y)`. Import these functions from `@numero-uno-jpn/rstats/multivariate`; the area is separate from the main entry point.
-- Quantile regression: quantreg's `rq(y ~ x, data = d, tau = 0.5)` → `rq("y ~ x", d, { tau: 0.5 })` from `/regression`; use `rqSummary(fit, { se: "rank" })`, `rqPredict(fit, newdata)`, `rqPredictInterval(fit, newdata, { interval: "confidence", type: "direct" })` and `rqAnova(fit)`. The supported summary methods are `"rank"` and `"nid"`.
-- Generalized estimating equations: geepack's `geeglm(y ~ x, id = id, data = d, corstr = "exchangeable")` → `geeglm("y ~ x", d, { id: "id", corstr: "exchangeable" })`; use `geeSummary(fit)`, `geeVcov(fit)`, `geePredict(fit, { newdata })`, `geeAnova(fit)` and `geeQIC(fit)`. The supported standard-error method is `std.err: "san.se"`.
-- Penalized regression: glmnet's `glmnet(x, y, family = "gaussian", alpha = 1)` → `glmnet(x, y, { family: "gaussian", alpha: 1 })` from `/regression`; use `glmnetCoef(fit, fit.lambda[0])`, `glmnetPredict(fit, x, { s: fit.lambda[0] })` and `cvGlmnet(x, y, { foldid })`. Cross-validation requires explicit fixed `foldid`; families include Gaussian, binomial, Poisson and multinomial.
-- Generalized linear mixed models: lme4's `glmer(y ~ x + (1 | g), data = d, family = poisson, nAGQ = 1)` →
-  `glmer("y ~ x + (1 | g)", d, { family: "poisson", nAGQ: 1 })` (families binomial, poisson, Gamma, inverse.gaussian,
-  gaussian with a link other than identity; `nAGQ` 2 to 100 for one scalar term, binomial and poisson only; a binomial
-  response may be `cbind(successes, failures)` on the left-hand side). `summary(fit)` → `glmerSummary(fit)`;
-  `anova(fit)` → `glmerAnova(fit)`, `anova(m1, m2)` → `glmerAnova([m1, m2], { names })` (glmer, lmer and glm fits);
-  `predict(fit, newdata, re.form, type, se.fit)` → `glmerPredict(fit, { newdata, reForm, type, seFit })` and
-  `lmerPredict(fit, ...)`. `confint(fit)` → `confintLmer(fit)` or `confintGlmer(fit)` (profile likelihood by default;
-  `method: "Wald"` for Wald intervals); `simulate(fit, nsim, seed)` → `simulateLmer(fit, { nsim, seed })` or
-  `simulateGlmer(fit, { nsim, seed })`. Pass the original fit object (not a copy). For `nAGQ > 1` the log-likelihood is the
-  true one (R leaves out a constant).
-- More regression models in `/regression`: nnet's `multinom(y ~ x, d)` → `multinom("y ~ x", d)`, AER's `tobit` →
-  `tobit`, betareg's `betareg` → `betareg`, `loglin` / MASS's `loglm` → `loglin` / `loglm`, BradleyTerry2's `BTm` →
-  `btm`, qvcalc's `qvcalc` → `qvcalc`; each with `...Summary`, `...Predict`, `...Confint` and similar methods.
-  Stepwise selection (`step`, MASS's `stepAIC`, `drop1`, `add1`, `extractAIC`) is in the main entry point.
-- Causal inference in `/causal`: Matching's `Match(Y, Tr, X)` → `match(tr, x, { estimand })`, cobalt's `bal.tab` →
-  `balTab`, WeightIt's `weightit` → `weightit(tr, covariates, { method, estimand })`, mediation's `mediate(model.m,
-  model.y, treat, mediator)` → `mediate(m, y, data, { treat, mediator })`, interactions' `sim_slopes` → `simSlopes`.
-  The weighted analyses are in the main entry point: survey's `svyglm` → `svyglm`, `survfit(coxph)` → `survfitCoxph`;
-  survival's `clogit` → `clogit`.
-- Control charts (main entry point): qcc's `qcc(data, type = "xbar")` → `qcc(data, { type: "xbar" })`, `cusum`,
-  `ewma`, `mqcc`, `ocCurves`, `processCapability`, `paretoChart`, and the median chart `medianChart`.
-- Time-dependent ROC (main entry point): timeROC's `timeROC(T, delta, marker, cause, times)` → `timeROC(time, delta,
-  marker, { cause, times })`, `confint` → `timeROCConfint`, `compare` → `timeROCCompare`, `SeSpPPVNPV` → `seSpPPVNPV`;
-  survivalROC → `survivalROC`.
-- Time series in `/timeseries`: a series is a plain array, its period is the option `frequency` (R's `ts(x,
-  frequency = 12)`). stats' `arima(x, order = c(1, 0, 0))` → `arima(x, { order: [1, 0, 0] })`, forecast's
-  `auto.arima(x)` → `autoArima(x, { frequency })`, `ets` → `ets`, `forecast(fit, h = 12)` → `forecast(fit, { h: 12 })`
-  (also `meanf`, `naive`, `snaive`, `rwf`, `ses`, `holt`, `hw`, `thetaf`, `croston`, `stlf`), `stats::filter` →
-  `tsFilter`, `Box.test` → `boxTest`, `HoltWinters` → `holtWinters`; tseries' `adf.test` → `adfTest`, `kpss.test` →
-  `kpssTest`, `pp.test` → `ppTest`.
-- Plot data in `/plot`: R draws plots; rStats.js returns what they draw as `{ layers, meta }`, each layer an array of
-  rows (Observable Plot, Vega-Lite and ECharts take rows; `fromRows` turns a layer into columns for Plotly):
-  `survPlotData(survfit(...))` (Kaplan-Meier steps from (0, 1), censoring marks, bands, risk table), `forestPlotData`,
-  `funnelPlotData`, `rocPlotData`, `qqPlotData`, `densityPlotData`, `boxplotData`, `lmDiagnosticsData` (plot.lm's
-  panels), `dendrogramData`, `biplotData`, `forecastPlotData` and others. The statistics behind them are in the main
-  entry point: `density`, `qqnorm`, `qqline`, `ppoints`, `boxplotStats` (`boxplot.stats`), `lowess`, and lm's
-  `hatvalues` → `lmHatvalues` (also `lmRstandard`, `lmRstudent`, `lmCooksDistance`).
+- Data frames are objects of columns (`null` or `NaN` for NA); `fromRows(rows)` converts an array of row objects
+  (`[{ age: 30, score: 5 }, ...]`) and `toRows(d)` converts back. Tests take formulas like R's:
+  `t.test(y ~ g, data = d)` → `tTest("y ~ g", d)`, `friedman.test(y ~ w | b, d)` → `friedmanTest("y ~ w | b", d)`,
+  `cor.test(~ x + y, d)` → `corTest("~ x + y", d)`. `na.omit(d)` → `naOmit(d)`, `complete.cases(d)` →
+  `completeCases(d)`, `subset(d, age >= 20, select = c(y, g))` → `subset(d, (r) => r.age >= 20, { select: ["y",
+  "g"] })`, `tapply(x, g, mean)` → `tapply(x, g, mean)` (`{ dim, dimnames, values }`), `split(x, g)` → a `Map`,
+  `aggregate(y ~ g + sex, d, mean)` → `aggregate("y ~ g + sex", d, mean)`, `merge(a, b, by = "id", all.x = TRUE)`
+  → `merge(a, b, { by: "id", allX: true })`, `rbind(d1, d2)` → `rbind(d1, d2)`. tidyr's `pivot_longer(d, cols =
+  c(t1, t2), names_to = "time", values_to = "score")` → `pivotLonger(d, { cols: ["t1", "t2"], namesTo: "time",
+  valuesTo: "score" })`, `pivot_wider(d, names_from = time, values_from = score)` → `pivotWider(d, { namesFrom:
+  "time", valuesFrom: "score" })`. Contingency tables: `xtabs(~ a + b, d)` → `xtabs("~ a + b", d)`, `ftable`,
+  `addmargins`, `prop.table(t, 1)` → `propTable(t, 1)`, `margin.table` → `marginTable`.
 - Indices are 0-based where R returns indices: `sampleInt(n)` returns `0..n-1` (R's
   `sample.int(n) - 1` from the same random stream), and the pivots of `qr` and `chol`.
-- Contingency tables and proportions: DescTools' `BinomCI(x, n, method = "wilson")` → `binomCI(x, n, { method:
-  "wilson" })` (also `BinomDiffCI` → `binomDiffCI(x1, n1, x2, n2, ...)`, `BinomRatioCI` → `binomRatioCI`, `GTest` →
-  `gTest`, `StuartMaxwellTest` → `stuartMaxwellTest`, `GoodmanKruskalGamma` → `goodmanKruskalGamma`), epitools'
-  `oddsratio(m)` → `oddsRatio(m)`, exact2x2's `fisher.exact(m, midp = TRUE)` → `fisherTest(m, { midp: true })`,
-  Exact's `exact.test(m, method = "boschloo")` → `boschlooTest(m)`, coin's `lbl_test(table)` → `lblTest(table)`,
-  equivalence's `tost(x, y, epsilon = 1)` → `tost(x, y, { epsilon: 1 })`; the 'N − 1' chi-squared test is
-  `chisqTest(m, { nMinus1: true })` and `binomDiffEquivalenceTest(x1, n1, x2, n2, { margin })` is the score TOST of
-  two proportions. Where these packages' root searches are inexact, rStats.js returns the true roots.
+- Random numbers: after `setSeed(42)`, `rnorm`, `runif`, `sample` and the other `r*` functions
+  give the same numbers as R after `set.seed(42)`. `RNGkind` supports Mersenne-Twister (R's
+  default) and L'Ecuyer-CMRG.
 - R's warnings: every test, model and fit returns them in its result (`warnings: string[]`, R's text, each distinct
   warning once, `[]` when there are none). Nothing is printed by default. `setWarningHandler((message, source) =>
   console.warn(source + ": " + message))` prints each warning of a call once, as R does (`source` is the function
@@ -158,23 +90,73 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   distribution functions (d/p/q/r) return NaN for invalid parameters, as R. A computation that would allocate more
   than 2^24 values in one array or run for more than about 10 seconds (large exact tests, huge simulations) throws a
   RangeError before it starts; for exact tests the message suggests `exact: false`.
-- Power calculations take one options object and solve for the quantity given as `null`:
-  `power.t.test(delta = 0.5, power = 0.8)` → `powerTTest({ delta: 0.5, power: 0.8 })`, pwr's
-  `pwr.anova.test(k = 3, f = 0.25, power = 0.8)` → `pwrAnovaTest({ k: 3, f: 0.25, power: 0.8 })`
-  (`sig.level` → `sigLevel`). effectsize's `cohens_d(x, y)` → `cohensD(x, y)` (`{ name, value, ciLow, ciHigh }`),
-  `eta_squared(model)` → `etaSquared(anova(fit))` or `etaSquared(Anova(fit, { type: 3 }))`.
-- Estimated marginal means (1.23.0) are in `@numero-uno-jpn/rstats/emmeans`: `emmeans(fit, ~ A | B)` →
+
+## Models
+
+- Linear models: `lm` and `aov` take an R formula string and a data frame given as an object of columns:
+  `lm("y ~ A * B + x", { y, A, B, x })`, `aov("y ~ W + Error(id/W)", data)`; string columns are
+  factors (levels sorted by code point unless `levels: { A: [...] }`), `contrasts: { A: "contr.sum" }`
+  sets the coding. Formulas take R's calls: `log(x)`, `sqrt(x)`, `I(x^2)`, `poly(x, 2)`,
+  `ns(x, df = 3)`, `bs(x)`, `scale(x)`, `factor(g)`, `offset(log(t))`, `log(y) ~ .`; `predict(fit, newdata)` (a data
+  frame) reuses the fitted bases (safe prediction); coefficient names are R's (`poly(x, 2)1`). Tables (`anova(fit)`,
+  `Anova(fit, { type: 3 })` for car's `Anova`, `aovSummary(fit)`) are `{ colNames, rowNames, table }` with R's names.
+  afex's `aov_ez(id, dv, data, between, within)` is `aovEz(data, { id, dv, between, within })`. `lm(x, y)` also takes
+  a matrix, and `glm(x, y, { family })` takes a matrix (array of rows) or a vector of predictors (no formula); the
+  intercept is added unless `intercept: false`. A binomial response can be rows of `[successes, failures]`, like
+  `cbind(s, f)` in R.
+- Influence diagnostics: `influence.measures(fit)` → `lmInfluenceMeasures(fit)` or `glmInfluenceMeasures(fit)`,
+  `lm.influence` → `lmInfluence`, `dfbeta`, `dfbetas`, `dffits`, `covratio` → `lmDfbeta`, `lmDfbetas`, `lmDffits`,
+  `lmCovratio` (and the `glm...` forms, with `glmRstudent`); `hatvalues` → `lmHatvalues` (also `lmRstandard`,
+  `lmRstudent`, `lmCooksDistance`).
+- The helpers of the analysis of variance (in `/regression`): `model.tables(fit, "means", se = TRUE)` →
+  `modelTables(fit, data, { type: "means", se: true })`, `se.contrast(fit, list(...))` → `seContrast(fit, [...])`
+  (both also for fits with `Error()` strata), `proj`, `replications`, `alias`, `dummy.coef` → `dummyCoef`.
+- Robust standard errors of `lm` and `glm` fits: sandwich's `vcovHC(fit, type = "HC0")` → `vcovHC(fit, { type:
+  "HC0" })` (HC3 by default), `vcovCL(fit, cluster = ~ id)` → `vcovCL(fit, { cluster: d.id })` (one label per input
+  row; several clustering dimensions as an array of label arrays); both return `{ vcov, names, warnings }`. lmtest's
+  `coeftest(fit, vcov. = vcovHC(fit, type = "HC0"))` → `coeftest(fit, { vcov: vcovHC(fit, { type: "HC0" }) })` (`vcov`
+  is a matrix, such a result or a function of the fit) and `coefci(fit, parm, level, vcov.)` → `coefci(fit, { parm,
+  level, vcov })` (`parm` 0-based); a glm gets z tests, as lmtest. A modified Poisson regression is `glm(x, y, {
+  family: "poisson" })` of a 0/1 outcome with `coefci(fit, { vcov: vcovHC(fit, { type: "HC0" }) })`, exponentiated.
+- Stepwise selection (`step`, MASS's `stepAIC`, `drop1`, `add1`, `extractAIC`) is in the main entry point.
+- Estimated marginal means are in `@numero-uno-jpn/rstats/emmeans`: `emmeans(fit, ~ A | B)` →
   `emmeans(fit, "~ A | B")`, `pairs(emm)` → `pairs(emm)`, `contrast(emm, "trt.vs.ctrl", ref = 2)` →
   `contrast(emm, "trt.vs.ctrl", { ref: 2 })`; `summary(x, adjust = "bonferroni", type = "response")` →
   `emmSummary(x, { adjust: "bonferroni", type: "response" })` (`confint` → `emmConfint`, `test(x, joint = TRUE)` →
   `emmTest(x, { joint: true })`), which returns `{ columns, data, messages }` with R's column names (`emmean`, `SE`,
   `df`, `lower.CL`, `p.value`, `prob`, `odds.ratio`, ...); `joint_tests` → `jointTests`, `emtrends(fit, ~ A, var = "x")`
   → `emtrends(fit, "A", { var: "x" })`, `lmer.df = "satterthwaite"` → `lmerDf: "satterthwaite"` (Kenward-Roger by
-  default), `cov.reduce` → `covReduce`, `cov.keep` → `covKeep`. From 1.24.0: `test(x, delta = 0.5, side = "noninferiority")` →
+  default), `cov.reduce` → `covReduce`, `cov.keep` → `covKeep`. `test(x, delta = 0.5, side = "noninferiority")` →
   `emmTest(x, { delta: 0.5, side: "noninferiority" })` (equivalence by default, TOST), `nesting = "drug %in% route"` →
   `nesting: "drug %in% route"` (or `{ drug: "route" }`; detected otherwise), `pairs(emm, exclude = 2)` →
-  `pairs(emm, { exclude: [2] })` (positions or labels; `include` likewise).
-- Ordinal models (1.25.0): ordinal's `clm(rating ~ temp + contact, scale = ~ temp, nominal = ~ contact, data = wine,
+  `pairs(emm, { exclude: [2] })` (positions or labels; `include` likewise). emmeans takes lm, aov, glm, manova, lmer,
+  glmer, clm, clmm, polr, coxph and coxme fits, and metafor's through `emmprep`.
+- Mixed models: lme4's `lmer(y ~ x + (x | subject), data = d, REML = FALSE)` →
+  `lmer("y ~ x + (x | subject)", d, { REML: false })` from `@numero-uno-jpn/rstats/mixed`, with `(1 | a/b)`,
+  `(1 | a:b)`, `(x || g)` and crossed terms. The result has the fields `fixef`, `coefTable` (`{ estimate, stdError,
+  tValue }`), `vcov`, `sigma`, `varCorr` (one `{ group, columns, sd, corr }` per term, as
+  `VarCorr`), `ranef` (one `{ group, levels, columns, values }` per grouping factor), `fitted`, `residuals`,
+  `logLik`, `AIC`, `BIC`, `deviance`, `REMLcrit`, `theta` and `singular`. The estimates are the exact optimum, so
+  the variance components differ from lme4's in the 5th to 9th significant digit.
+- lmerTest: `summary(fit)` of `lmerTest::lmer` → `lmerSummary(fit)` (`{ names, estimate, stdError, df, tValue,
+  pValue }`, Satterthwaite's df); `contest(fit, L)` → `lmerContest(fit, L, { joint, rhs, level })`;
+  `anova(fit, type = "II")` → `lmerAnova(fit, { type: "II" })` (`{ terms, sumSq, meanSq, numDF, denDF, F, pValue }`,
+  Type III by default); lme4's `anova(m1, m2)` → `lmerAnova([m1, m2], { names })` (likelihood-ratio tests; REML fits
+  are refitted by ML). Pass the object `lmer` returned (not a copy). These tests use Satterthwaite's df only;
+  pbkrtest's Kenward-Roger df and adjusted covariance are `kenwardRoger(fit)` in `/emmeans` (and emmeans' default for
+  lmer fits).
+- Generalized linear mixed models: lme4's `glmer(y ~ x + (1 | g), data = d, family = poisson, nAGQ = 1)` →
+  `glmer("y ~ x + (1 | g)", d, { family: "poisson", nAGQ: 1 })` (families binomial, poisson, Gamma, inverse.gaussian,
+  gaussian with a link other than identity; `nAGQ` 2 to 100 for one scalar term, binomial and poisson only; a binomial
+  response may be `cbind(successes, failures)` on the left-hand side). `summary(fit)` → `glmerSummary(fit)`;
+  `anova(fit)` → `glmerAnova(fit)`, `anova(m1, m2)` → `glmerAnova([m1, m2], { names })` (glmer, lmer and glm fits);
+  `predict(fit, newdata, re.form, type, se.fit)` → `glmerPredict(fit, { newdata, reForm, type, seFit })` and
+  `lmerPredict(fit, ...)`. `confint(fit)` → `confintLmer(fit)` or `confintGlmer(fit)` (profile likelihood by default;
+  `method: "Wald"` for Wald intervals); `simulate(fit, nsim, seed)` → `simulateLmer(fit, { nsim, seed })` or
+  `simulateGlmer(fit, { nsim, seed })`. Pass the original fit object (not a copy). For `nAGQ > 1` the log-likelihood is the
+  true one (R leaves out a constant).
+- Ordinal logistic regression: MASS's `polr(y ~ x, data = d, method = "logistic")` → `polr("y ~ x", d, { method: "logistic" })` from `@numero-uno-jpn/rstats/regression`; use `polrSummary(fit)`, `polrVcov(fit)`, `polrPredict(fit, { type: "probs" })`, `polrConfint(fit)` and `polrAnova(fit1, fit2)`. The five links are `logistic`, `probit`, `cloglog`, `loglog` and `cauchit`.
+- Cumulative link models: ordinal's `clm(rating ~ temp + contact, scale = ~ temp, nominal = ~ contact, data = wine,
   link = "probit", threshold = "equidistant")` → `clm("rating ~ temp + contact", wine, { scale: "~ temp", nominal:
   "~ contact", link: "probit", threshold: "equidistant", levels: { rating: ["1", "2", "3", "4", "5"] } })` from
   `/regression` (`summary` → `clmSummary`, `confint` → `clmConfint`, `anova` → `clmAnova`, `nominal_test` →
@@ -183,7 +165,36 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `clmm("rating ~ temp + (1 | judge)", wine, { nAGQ: 10 })` from `/mixed` (`VarCorr`/`ranef`/`condVar` → the fit's
   `varCorr`/`ranef`); emmeans' `emmeans(fit, ~ rating | temp, mode = "prob")` → `emmeans(fit, "rating", { by:
   "temp", mode: "prob" })` (also for polr fits).
-- Survival, continued (1.26.0): coxme's `coxme(Surv(time, status) ~ rx + (1 | litter), data = rats, vfixed = 0.5)` →
+- Robust linear regression: MASS's `rlm(y ~ x, data = d)` → `rlm("y ~ x", d)`; use `rlmSummary(fit)`, `rlmVcov(fit)` and `psiHuber`, `psiHampel`, `psiBisquare`. `method: "MM"` uses a deterministic S-estimator start; `init: "lts"` is deterministic too.
+- Nonlinear least squares: stats' `nls(y ~ Vm * x / (K + x), data = d, start = list(Vm = 200, K = 0.05))` → `nls("y ~ Vm * x / (K + x)", d, { start: { Vm: 200, K: 0.05 } })`; use `nlsSummary`, `nlsVcov`, `nlsPredict`, `nlsConfint` and `nlsAnova`. Algorithms are the default Gauss-Newton, `plinear` and `port`. The 10 self-starting models need no start: `nls("rate ~ SSmicmen(conc, Vm, K)", d)`, `getInitial("rate ~ SSmicmen(conc, Vm, K)", d)`.
+- Quantile regression: quantreg's `rq(y ~ x, data = d, tau = 0.5)` → `rq("y ~ x", d, { tau: 0.5 })` from `/regression`; use `rqSummary(fit, { se: "rank" })`, `rqPredict(fit, newdata)`, `rqPredictInterval(fit, newdata, { interval: "confidence", type: "direct" })` and `rqAnova(fit)`. The supported summary methods are `"rank"` and `"nid"`.
+- Generalized estimating equations: geepack's `geeglm(y ~ x, id = id, data = d, corstr = "exchangeable")` → `geeglm("y ~ x", d, { id: "id", corstr: "exchangeable" })`; use `geeSummary(fit)`, `geeVcov(fit)`, `geePredict(fit, { newdata })`, `geeAnova(fit)` and `geeQIC(fit)`. The supported standard-error method is `std.err: "san.se"`.
+- Penalized regression: glmnet's `glmnet(x, y, family = "gaussian", alpha = 1)` → `glmnet(x, y, { family: "gaussian", alpha: 1 })` from `/regression`; use `glmnetCoef(fit, fit.lambda[0])`, `glmnetPredict(fit, x, { s: fit.lambda[0] })` and `cvGlmnet(x, y, { foldid })`. Cross-validation requires explicit fixed `foldid`; families include Gaussian, binomial, Poisson and multinomial.
+- More regression models in `/regression`: nnet's `multinom(y ~ x, d)` → `multinom("y ~ x", d)`, AER's `tobit` →
+  `tobit`, betareg's `betareg` → `betareg`, `loglin` / MASS's `loglm` → `loglin` / `loglm`, BradleyTerry2's `BTm` →
+  `btm`, qvcalc's `qvcalc` → `qvcalc`; each with `...Summary`, `...Predict`, `...Confint` and similar methods.
+- Likelihood (in `/regression`): `stats4::mle(minuslogl, start = list(a = 1, b = 2))` → `mle(nll, { start: { a: 1, b: 2
+  } })`, where `nll` takes an object of the parameters; `summary` → `mleSummary`, `profile` → `mleProfile`,
+  `confint` → `mleConfint` (the exact roots of the profile; `{ method: "spline" }` for R's interpolation).
+
+## Survival analysis
+
+- Cox regression takes a formula: `coxph(Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id),
+  data = d, ties = "breslow")` → `coxph("Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id)", d, { ties:
+  "breslow" })`; likewise `survfit("Surv(time, status) ~ g", d)`, `survreg("Surv(time, status) ~ x + strata(s)", d)`,
+  `survfit(coxFit, { newdata })`, `coxZph(coxFit)`. Or the covariates as a matrix (array of rows):
+  `coxph(time, status, x, { ties: "breslow", weights: w })`, with `strata` as labels. survival's `coxph(..., cluster =
+  id)` → `coxph(time, status, x, { cluster: id })` (also `robust: true`): `var` is then the robust variance and `se`
+  stays R's `se(coef)`.
+- `survfit(time, status, { group, stype, ctype, weights, robust, rmean, confType, start, id })`
+  supports Kaplan-Meier and cumulative-hazard estimates, integer case weights, robust standard errors, restricted
+  means and counting-process data; `rmst2(time, status, arm, options)` gives unadjusted and covariate-adjusted
+  RMST/RMTL contrasts. `coxph(time, status, x, { start, id })` accepts counting-process data and
+  `coxZph(fit, options)` tests proportional hazards. `cuminc(time, status, options)` and
+  `timepoints(fit, times)` give cumulative-incidence curves and Gray tests; `crr(time, status, cov1, options)`
+  and `predictCrr` fit and predict Fine-Gray regression. `survreg`, `survregPredict` and
+  `survregResiduals` fit and inspect parametric accelerated-failure-time models.
+- coxme's `coxme(Surv(time, status) ~ rx + (1 | litter), data = rats, vfixed = 0.5)` →
   `coxme("Surv(time, status) ~ rx + (1 | litter)", rats, { vfixed: [0.5] })` from `/mixed` (`fixef` → `coefficients`,
   `ranef`/`VarCorr`/`vcov` → the fit's `ranef`/`varCorr`/`vcov`, `anova(fit0, fit)` → `coxmeAnova(fit0, fit)`,
   `predict(fit, type = "risk")` → `coxmePredict(fit, "risk")`; a correlated term's vfixed as R's c(v1, r21, v2);
@@ -195,52 +206,113 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   ops: { v: { type: "tdc", time: "day", value: "v" } } })` (`attr(x, "tcount")` → `tmergeCounts(x)`); survminer's
   risk table and ggforest → `survTableData(km, { times })`, `coxphForestData(fit)` from `/plot`; emmeans works on
   coxph and coxme fits.
-- Cox regression takes a formula (1.22.0): `coxph(Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id),
-  data = d, ties = "breslow")` → `coxph("Surv(time, status) ~ x1 + factor(g) + strata(s) + cluster(id)", d, { ties:
-  "breslow" })`; likewise `survfit("Surv(time, status) ~ g", d)`, `survreg("Surv(time, status) ~ x + strata(s)", d)`,
-  `survfit(coxFit, { newdata })`, `coxZph(coxFit)`. Or the covariates as a matrix (array of rows):
-  `coxph(time, status, x, { ties: "breslow", weights: w })`, with `strata` as labels.
-  psych's `omega(m, nfactors = 3)` → `omega(x, { nfactors: 3 })` (`omega(null, { covmat: R })` for a correlation
-  matrix).
-- Robust standard errors of `lm` and `glm` fits: sandwich's `vcovHC(fit, type = "HC0")` → `vcovHC(fit, { type:
-  "HC0" })` (HC3 by default), `vcovCL(fit, cluster = ~ id)` → `vcovCL(fit, { cluster: d.id })` (one label per input
-  row; several clustering dimensions as an array of label arrays); both return `{ vcov, names, warnings }`. lmtest's
-  `coeftest(fit, vcov. = vcovHC(fit, type = "HC0"))` → `coeftest(fit, { vcov: vcovHC(fit, { type: "HC0" }) })` (`vcov`
-  is a matrix, such a result or a function of the fit) and `coefci(fit, parm, level, vcov.)` → `coefci(fit, { parm,
-  level, vcov })` (`parm` 0-based); a glm gets z tests, as lmtest. A modified Poisson regression is `glm(x, y, {
-  family: "poisson" })` of a 0/1 outcome with `coefci(fit, { vcov: vcovHC(fit, { type: "HC0" }) })`, exponentiated.
-  survival's `coxph(..., cluster = id)` → `coxph(time, status, x, { cluster: id })` (also `robust: true`): `var` is
-  then the robust variance and `se` stays R's `se(coef)`.
+- Time-dependent ROC (main entry point): timeROC's `timeROC(T, delta, marker, cause, times)` → `timeROC(time, delta,
+  marker, { cause, times })`, `confint` → `timeROCConfint`, `compare` → `timeROCCompare`, `SeSpPPVNPV` → `seSpPPVNPV`;
+  survivalROC → `survivalROC`.
+
+## Tests, power and agreement
+
+- Contingency tables and proportions: DescTools' `BinomCI(x, n, method = "wilson")` → `binomCI(x, n, { method:
+  "wilson" })` (also `BinomDiffCI` → `binomDiffCI(x1, n1, x2, n2, ...)`, `BinomRatioCI` → `binomRatioCI`, `GTest` →
+  `gTest`, `StuartMaxwellTest` → `stuartMaxwellTest`, `GoodmanKruskalGamma` → `goodmanKruskalGamma`), epitools'
+  `oddsratio(m)` → `oddsRatio(m)`, exact2x2's `fisher.exact(m, midp = TRUE)` → `fisherTest(m, { midp: true })`,
+  Exact's `exact.test(m, method = "boschloo")` → `boschlooTest(m)`, coin's `lbl_test(table)` → `lblTest(table)`,
+  equivalence's `tost(x, y, epsilon = 1)` → `tost(x, y, { epsilon: 1 })`; the 'N − 1' chi-squared test is
+  `chisqTest(m, { nMinus1: true })` and `binomDiffEquivalenceTest(x1, n1, x2, n2, { margin })` is the score TOST of
+  two proportions. Where these packages' root searches are inexact, rStats.js returns the true roots.
+- Post-hoc tests after rank tests (PMCMRplus): `kwAllPairsConoverTest(x, g, { pAdjustMethod: "holm" })`,
+  `kwAllPairsNemenyiTest`, `kwAllPairsDunnTest`, `frdAllPairsConoverTest(y)` and `frdAllPairsNemenyiTest(y)` (y a
+  matrix of blocks by treatments), `williamsTest(x, g)`, `shirleyWilliamsTest`, `scheffeTest`, `dscfAllPairsTest`
+  (Steel-Dwass), `dunnettTest`, `gamesHowellTest`; DescTools' `ScheffeTest(x, g, contrasts)` → `scheffePostHoc(x, g,
+  { contrasts })`; irr's `kendall(m, correct = TRUE)` → `kendallW(m, { correct: true })`.
+- R 4.6's semiparametric one-way layout: `free1way.test(y ~ g)` → `free1way(y, g)` with `free1waySummary` (its four
+  tests) and `free1wayConfint`; `rfree1way(n, delta, alloc_ratio)` → `rfree1way(n, { delta, allocRatio })` (R's draws
+  after the same seed), `power.free1way.test` → `powerFree1wayTest`.
+- Power calculations take one options object and solve for the quantity given as `null`:
+  `power.t.test(delta = 0.5, power = 0.8)` → `powerTTest({ delta: 0.5, power: 0.8 })`, pwr's
+  `pwr.anova.test(k = 3, f = 0.25, power = 0.8)` → `pwrAnovaTest({ k: 3, f: 0.25, power: 0.8 })`
+  (`sig.level` → `sigLevel`). effectsize's `cohens_d(x, y)` → `cohensD(x, y)` (`{ name, value, ciLow, ciHigh }`),
+  `eta_squared(model)` → `etaSquared(anova(fit))` or `etaSquared(Anova(fit, { type: 3 }))`.
+- Trial-design sample size and power: epiR's parallel-trial `epi.ss*` functions → `epiSsequb`, `epiSsequc`, `epiSsninfb`, `epiSsninfc`, `epiSssupb` and `epiSssupc`; exact paired McNemar power → `powerPaired2x2`; survival sample size and power → `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi` and `numDEpi`; Simon's two-stage design → `ph2simon`.
 - Diagnostic accuracy and agreement: pROC's `roc(response, predictor)` → `roc(response, predictor)` (also `roc("y ~
   x", d)` and `roc({ controls, cases })`), `auc(r, partial.auc = c(1, 0.8))` → `auc(r, { partialAuc: [1, 0.8] })`,
   `ci.auc(r)` → `ciAuc(r)` (DeLong; `{ method: "bootstrap" }`), `roc.test(r1, r2)` → `rocTest(r1, r2)`, `coords(r,
-  "best")` → `coords(r, "best")` (column arrays); epiR's `epi.tests(tab)` → `diagnosticTests(tab)`; BlandAltmanLeh's
+  "best")` → `coords(r, "best")` (column arrays), `var(r)` → `varRoc(r)`, `cov(r1, r2)` → `covRoc(r1, r2)`,
+  `power.roc.test` → `powerRocTest`; epiR's `epi.tests(tab)` → `diagnosticTests(tab)`; BlandAltmanLeh's
   `bland.altman.stats(x, y)` → `blandAltman(x, y)`; mcr's `mcreg(x, y, method.reg = "PaBa")` → `mcreg(x, y, {
-  methodReg: "PaBa" })`; psych's `ICC(m)` → `ICC(m)` (irr's `icc` is a separate function); TOSTER's `t_TOST(x, y, eqb =
-  0.5)` → `tTOST(x, y, { eqb: 0.5 })` and `tsum_TOST(m1, sd1, n1, m2, sd2, n2, eqb = 0.5)` → `tsumTOST({ m1, sd1, n1,
-  m2, sd2, n2 }, { eqb: 0.5 })`.
-- Data frames are objects of columns (`null` or `NaN` for NA); `fromRows(rows)` converts an array of row objects
-  (`[{ age: 30, score: 5 }, ...]`) and `toRows(d)` converts back. Tests take formulas like R's:
-  `t.test(y ~ g, data = d)` → `tTest("y ~ g", d)`, `friedman.test(y ~ w | b, d)` → `friedmanTest("y ~ w | b", d)`,
-  `cor.test(~ x + y, d)` → `corTest("~ x + y", d)`. `na.omit(d)` → `naOmit(d)`, `complete.cases(d)` →
-  `completeCases(d)`, `subset(d, age >= 20, select = c(y, g))` → `subset(d, (r) => r.age >= 20, { select: ["y",
-  "g"] })`, `tapply(x, g, mean)` → `tapply(x, g, mean)` (`{ dim, dimnames, values }`), `split(x, g)` → a `Map`,
-  `aggregate(y ~ g + sex, d, mean)` → `aggregate("y ~ g + sex", d, mean)`, `merge(a, b, by = "id", all.x = TRUE)`
-  → `merge(a, b, { by: "id", allX: true })`, `rbind(d1, d2)` → `rbind(d1, d2)`. tidyr's `pivot_longer(d, cols =
-  c(t1, t2), names_to = "time", values_to = "score")` → `pivotLonger(d, { cols: ["t1", "t2"], namesTo: "time",
-  valuesTo: "score" })`, `pivot_wider(d, names_from = time, values_from = score)` → `pivotWider(d, { namesFrom:
-  "time", valuesFrom: "score" })`.
-- Survival analysis: `survfit(time, status, { group, stype, ctype, weights, robust, rmean, confType, start, id })`
-  supports Kaplan-Meier and cumulative-hazard estimates, integer case weights, robust standard errors, restricted
-  means and counting-process data; `rmst2(time, status, arm, options)` gives unadjusted and covariate-adjusted
-  RMST/RMTL contrasts. `coxph(time, status, x, { start, id })` accepts counting-process data and
-  `coxZph(fit, options)` tests proportional hazards. `cuminc(time, status, options)` and
-  `timepoints(fit, times)` give cumulative-incidence curves and Gray tests; `crr(time, status, cov1, options)`
-  and `predictCrr` fit and predict Fine-Gray regression. `survreg`, `survregPredict` and
-  `survregResiduals` fit and inspect parametric accelerated-failure-time models.
-- Random numbers: after `setSeed(42)`, `rnorm`, `runif`, `sample` and the other `r*` functions
-  give the same numbers as R after `set.seed(42)`. `RNGkind` supports Mersenne-Twister (R's
-  default) and L'Ecuyer-CMRG.
+  methodReg: "PaBa" })`; psych's `ICC(m)` → `ICC(m)` (irr's `icc` is a separate function); psych's `omega(m,
+  nfactors = 3)` → `omega(x, { nfactors: 3 })` (`omega(null, { covmat: R })` for a correlation matrix); TOSTER's
+  `t_TOST(x, y, eqb = 0.5)` → `tTOST(x, y, { eqb: 0.5 })` and `tsum_TOST(m1, sd1, n1, m2, sd2, n2, eqb = 0.5)` →
+  `tsumTOST({ m1, sd1, n1, m2, sd2, n2 }, { eqb: 0.5 })`.
+- Control charts (main entry point): qcc's `qcc(data, type = "xbar")` → `qcc(data, { type: "xbar" })`, `cusum`,
+  `ewma`, `mqcc`, `ocCurves`, `processCapability`, `paretoChart`, and the median chart `medianChart`.
+
+## Meta-analysis
+
+- metafor: `escalc` → `escalc`, `rma.uni` → `rma`, `confint.rma` → `confintRma`, `predict.rma` → `predictRma`, and
+  `regtest` → `regtest`. `rma` accepts effect sizes and sampling variances or an `escalc` result; moderators may be
+  supplied as a numeric matrix. `rma.mh` → `rmaMh({ measure, ai, bi, ci, di })` (or x1i, t1i, x2i, t2i), `rma.peto` →
+  `rmaPeto`, `rma.glmm` → `rmaGlmm({ measure, ..., model })`, `rma.mv` → `rmaMv(yi, V, { random: "~ 1 | a/b", mods, data,
+  struct })` with `profileRmaMv`, `confintRmaMv`, `predictRmaMv`, `robust` → `robustRma(fit, cluster)`, `vcalc` →
+  `vcalc(vi, { cluster, obs, rho })`, `ranktest`, `emmprep` (in `/emmeans`), `labbe`/`baujat` → `labbePlotData`/
+  `baujatPlotData` (in `/plot`). Fixed components are arrays with `null` for estimated ones.
+- meta and netmeta (in the main entry point): `metagen(TE, seTE)`, `metabin(e1, n1, e2, n2, { sm: "OR", method: "MH" })`,
+  `metacont`, `metainc`, `metacor`, `metamean`, `metarate`, `metaprop` (inverse variance; `metapropGlmm` for the GLMM),
+  `metabias`, `trimfill`, `metareg`, `metainf`, `metacum`, `baujat`, `metaSubgroup`; `netmeta(TE, seTE, treat1, treat2,
+  studlab, { referenceGroup })`, `pairwise`, `netrank`, `netsplit`, `netleague`, `netcomb`, `discomb`. R's argument
+  names become camelCase (`method.tau` → `methodTau`, `method.random.ci` → `methodRandomCi`, `level.ma` → `levelMa`).
+  REML iterates to the maximum (R's default stops short; R's values with `control = list(threshold = 1e-14)`).
+
+## Multivariate analysis, causal inference
+
+- Multivariate analysis (in `/multivariate`): `stats::manova(cbind(y1, y2) ~ group, data = d)` → `manova("cbind(y1, y2) ~ group", d)` and `summary(fit)` → `manovaSummary(fit)`; `MASS::lda(x, grouping)` → `lda(x, grouping)`, then `predict(fit, newdata)` → `ldaPredict(fit, { newdata })`; `stats::cancor(x, y)` → `cancor(x, y)`; `princomp(x)` → `princomp(x)` with `princompSummary` and `princompPredict`, `varimax`, `promax`, `mahalanobis(x, center, cov)`, `cov.wt(x, wt, cor = TRUE)` → `covWt(x, { wt, cor: true })`.
+- Cluster analysis: `stats::dist(x)` → `dist(x)`; `stats::hclust(d, method = "average")` → `hclust(d, { method: "average" })`; `stats::cutree(tree, k = 3)` → `cutree(tree, { k: 3 })`; `stats::kmeans(x, centers)` → `kmeans(x, centers)` with fixed center rows for reproducible starts.
+- Classical multidimensional scaling: `stats::as.dist(m)` → `asDist(m)`; `stats::cmdscale(d, k = 2)` → `cmdscale(d, { k: 2 })`. The result includes coordinates, all eigenvalues and goodness-of-fit.
+- Causal inference in `/causal`: Matching's `Match(Y, Tr, X)` → `match(tr, x, { estimand })`, cobalt's `bal.tab` →
+  `balTab`, WeightIt's `weightit` → `weightit(tr, covariates, { method, estimand })`, mediation's `mediate(model.m,
+  model.y, treat, mediator)` → `mediate(m, y, data, { treat, mediator })`, interactions' `sim_slopes` → `simSlopes`.
+  The weighted analyses are in the main entry point: survey's `svyglm` → `svyglm`, `survfit(coxph)` → `survfitCoxph`;
+  survival's `clogit` → `clogit`.
+
+## Time series, smoothing, optimisation
+
+- Time series in `/timeseries`: a series is a plain array, its period is the option `frequency` (R's `ts(x,
+  frequency = 12)`). stats' `arima(x, order = c(1, 0, 0))` → `arima(x, { order: [1, 0, 0] })`, forecast's
+  `auto.arima(x)` → `autoArima(x, { frequency })`, `ets` → `ets`, `forecast(fit, h = 12)` → `forecast(fit, { h: 12 })`
+  (also `meanf`, `naive`, `snaive`, `rwf`, `ses`, `holt`, `hw`, `thetaf`, `croston`, `stlf`), `stats::filter` →
+  `tsFilter`, `Box.test` → `boxTest`, `HoltWinters` → `holtWinters`; tseries' `adf.test` → `adfTest`, `kpss.test` →
+  `kpssTest`, `pp.test` → `ppTest`.
+- Spectra and state-space models in `/timeseries`: `spec.pgram(x, spans = c(3, 3))` → `specPgram(x, { spans: [3, 3],
+  frequency })`, `spectrum(x, method = "ar")` → `spectrum(x, { method: "ar" })`, `cpgram`, `fft`, `mvfft`, `convolve`,
+  `kernel` and `kernapply`; `ARMAacf` → `armaAcf`, `ARMAtoMA` → `armaToMa`, `acf2AR` → `acf2Ar`, `arima.sim` →
+  `arimaSim` (R's stream); `StructTS(x, type = "level")` → `structTS(x, { type: "level" })`, `tsSmooth`,
+  `KalmanForecast(n, mod)` → `kalmanForecast(n, fit.model)` (also `kalmanLike`, `kalmanRun`, `kalmanSmooth`,
+  `makeArima`).
+- Smoothing in `/smoothing`: `loess(dist ~ speed, cars)` → `loess("dist ~ speed", cars)` with `predictLoess(fit,
+  newdata, { se: true })` and `anovaLoess(fit1, fit2)`, `scatter.smooth`'s curve `loess.smooth` → `loessSmooth`;
+  `smooth.spline(x, y, df = 10)` → `smoothSpline(x, y, { df: 10 })` with `predictSmoothSpline(fit, x, { deriv })`;
+  `supsmu`, `ksmooth`, `runmed(x, k)` → `runmed(x, k)`, `smooth` → `tukeySmooth`, `isoreg`, `lowess`; projection
+  pursuit regression `ppr(x, y, nterms = 2)` → `ppr(x, y, { nterms: 2 })` with `pprPredict`.
+- Splines in `/smoothing` (the splines package): `bs(x, df = 5)` → `bs(x, { df: 5 })`, `ns`, `predict(basis, newx)`
+  → `predictBasis`, `splineDesign`, `interpSpline(x, y)` → `interpSpline(x, y)` with `predictSpline(fit, x)`,
+  `backSpline`, `periodicSpline`, `polySpline`, `splineKnots`, `splineOrder`. In a formula, `ns()` and `bs()` work as
+  in R.
+- Optimisation (main entry point): `optim`, `optimize`, `uniroot`, `integrate`, and `nlm(f, p, hessian = TRUE)` →
+  `nlm(f, p, { hessian: true })`, `nlminb(start, objective, lower = 0)` → `nlminb(start, objective, { lower: [0] })`,
+  `constrOptim(theta, f, grad, ui, ci)` → `constrOptim(theta, f, ui, ci, { grad })`, `polyroot(z)` → `polyroot(z)`
+  (the real and imaginary parts of the roots as two arrays, `{ re, im }`).
+
+## Plot data
+
+- Plot data in `/plot`: R draws plots; rStats.js returns what they draw as `{ layers, meta }`, each layer an array of
+  rows (Observable Plot, Vega-Lite and ECharts take rows; `fromRows` turns a layer into columns for Plotly):
+  `survPlotData(survfit(...))` (Kaplan-Meier steps from (0, 1), censoring marks, bands, risk table), `cumincPlotData`,
+  `forestPlotData`, `funnelPlotData`, `netgraphData`, `rocPlotData`, `qqPlotData`, `densityPlotData`, `boxplotData`,
+  `ecdfPlotData`, `histPlotData`, `lmDiagnosticsData` (plot.lm's panels), `coefPlotData`, `predictionBandData`,
+  `acfPlotData`, `forecastPlotData`, `dendrogramData`, `biplotData`, `emmipData` and `emmPlotData` (emmeans),
+  `ordinalProbData`, `survTableData`, `coxphForestData`, `labbePlotData`, `baujatPlotData`, `blandAltmanPlotData`,
+  `qccPlotData`, `cusumPlotData`, `ewmaPlotData`. The statistics behind them are in the main entry point: `density`,
+  `qqnorm`, `qqline`, `ppoints`, `boxplotStats` (`boxplot.stats`), `lowess`, and lm's `hatvalues` → `lmHatvalues`.
 
 ## Examples
 
@@ -262,38 +334,6 @@ const fit = glm([1, 2, 3, 4, 5, 6], [[1, 19], [4, 16], [9, 11], [13, 7], [18, 2]
 fit.coefficients;        // ≈ [-3.77413, 1.14807]
 glmSummary(fit).pValue;  // ≈ [5.357e-8, 3.579e-9]
 ```
-
-## Docs
-
-- [README](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/README.md): install, examples, the full list of functions by area
-- [Differences from R](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/differences-from-r.md): every known difference from R, function by function
-- [Accuracy](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/accuracy.md): how results are checked against R and high-precision references
-- [API reference](https://numero-uno-jpn.github.io/rStats.js/api/): every function with its options, results and an example
-- [R functions](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/r-functions.md): the R function each rStats.js function corresponds to
-- [Guide for JavaScript developers](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide-for-js-developers.md): data frames, missing values, factors, formulas and a worked analysis
-- [Migrating from jStat](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/migrating-from-jstat.md): the replacement for every jStat function
-- [Model formulas](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/formulas.md): R's calls in a formula (log, poly, ns, bs, scale, factor, offset, Surv, strata, cluster), safe prediction, R code and its rStats.js form
-- [Analysis guide 1: comparing groups](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/01-comparing-groups.md): t-test, ANOVA and covariate adjustment with R and rStats.js side by side
-- [Analysis guide 2: models and estimated marginal means](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/02-models-and-means.md): emmeans, contrasts and their adjustments, rates and odds ratios, Kenward-Roger for mixed models
-- [Analysis guide 3: ordinal responses](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/03-ordinal-responses.md): the proportional odds model, its assumption, category probabilities, judges as random effects
-- [Analysis guide 4: survival, continued](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/04-survival.md): the risk table, hazard ratios, effects that change over time (cox.zph, tt, survSplit), frailty terms and coxme, tmerge
-- [Analysis guide 5: meta-analysis](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/05-meta-analysis.md): effect sizes and the random-effects model, Mantel-Haenszel and Peto, the binomial-normal model, moderators and emmprep, three-level and multivariate models, publication bias
-- [Analysis guide 6: post-hoc tests, agreement and diagnostic accuracy](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/06-posthoc-agreement-diagnosis.md): Conover, Nemenyi and Dunn after Kruskal-Wallis and Friedman tests, Williams's and Shirley-Williams's dose-response tests, Scheffé's contrasts, Kendall's W, Bland-Altman, partial AUCs, roc.test's specificity test, var, cov and power.roc.test, control charts
-- [Analysis guide 7: influence, contingency tables, principal components and two distributions](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/07-influence-tables-components.md): influence.measures for lm and glm, xtabs, ftable, addmargins and prop.table (Simpson's paradox in UCBAdmissions), princomp with varimax and promax, Mahalanobis distances and cov.wt, psmirnov with ties, the birthday problem, rWishart
-- [Analysis guide 8: smoothing](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/08-smoothing.md): loess with its predictions, anova and exact statistics, smoothing splines by GCV or df with derivatives, running medians and Tukey's smoothers, ksmooth, supsmu with a fixed span, isotonic regression
-- [Analysis guide 9: optimisation and likelihood](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/09-optimisation.md): a likelihood by nlm (log scale, hessian) and nlminb (bounds, scale), constrOptim, stats4::mle with profile intervals, getInitial and the self-starting models, polyroot
-- [Analysis guide 10: spectra and state-space models](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/10-spectra-state-space.md): spec.pgram and AR spectra, fft, cpgram, ARMAacf, ARMAtoMA, acf2AR, arima.sim, StructTS with tsSmooth, KalmanForecast and the Ljung-Box test of its residuals
-- [Analysis guide 11: splines, ANOVA tables, free1way and resistant methods](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/11-splines-anova-free1way.md): ns in lm and its prediction, interpSpline and backSpline, model.tables and se.contrast of npk also with Error(block), rfree1way, free1way as a Wilcoxon test, power.free1way.test, medpolish, line, ppr
-- [Plotting the results](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js
-
-## Optional
-
-- [Performance](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/performance.md): speed and bundle sizes
-- [Roadmap](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/ROADMAP.md): the scope, what has been done and what is left out
-- [Changelog](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/CHANGELOG.md)
-- [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R
-
-## Time series, multivariate analysis and plot data
 
 Autocorrelation and partial autocorrelation are in the separate `/timeseries` entry point:
 
@@ -358,3 +398,34 @@ import { survPlotData } from "@numero-uno-jpn/rstats/plot";
 const km = survPlotData(survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]));
 km.layers.steps;  // [{ x: 0, y: 1, ymin: 1, ymax: 1, group: "all" }, ...]: draw as steps after each point
 ```
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/README.md): install, examples, the full list of functions by area
+- [Differences from R](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/differences-from-r.md): every known difference from R, function by function
+- [Accuracy](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/accuracy.md): how results are checked against R and high-precision references
+- [API reference](https://numero-uno-jpn.github.io/rStats.js/api/): every function with its options, results and an example
+- [R functions](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/r-functions.md): the R function each rStats.js function corresponds to
+- [Guide for JavaScript developers](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide-for-js-developers.md): data frames, missing values, factors, formulas and a worked analysis
+- [Migrating from jStat](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/migrating-from-jstat.md): the replacement for every jStat function
+- [Model formulas](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/formulas.md): R's calls in a formula (log, poly, ns, bs, scale, factor, offset, Surv, strata, cluster), safe prediction, R code and its rStats.js form
+- [Analysis guide](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/README.md): the contents of its 11 chapters, which follow
+- [Analysis guide 1: comparing groups](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/01-comparing-groups.md): t-test, ANOVA and covariate adjustment with R and rStats.js side by side
+- [Analysis guide 2: models and estimated marginal means](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/02-models-and-means.md): emmeans, contrasts and their adjustments, rates and odds ratios, Kenward-Roger for mixed models
+- [Analysis guide 3: ordinal responses](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/03-ordinal-responses.md): the proportional odds model, its assumption, category probabilities, judges as random effects
+- [Analysis guide 4: survival analysis](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/04-survival.md): the risk table, hazard ratios, effects that change over time (cox.zph, tt, survSplit), frailty terms and coxme, tmerge
+- [Analysis guide 5: meta-analysis](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/05-meta-analysis.md): effect sizes and the random-effects model, Mantel-Haenszel and Peto, the binomial-normal model, moderators and emmprep, three-level and multivariate models, publication bias
+- [Analysis guide 6: post-hoc tests, agreement and diagnostic accuracy](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/06-posthoc-agreement-diagnosis.md): Conover, Nemenyi and Dunn after Kruskal-Wallis and Friedman tests, Williams's and Shirley-Williams's dose-response tests, Scheffé's contrasts, Kendall's W, Bland-Altman, partial AUCs, roc.test's specificity test, var, cov and power.roc.test, control charts
+- [Analysis guide 7: influence, contingency tables, principal components and two distributions](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/07-influence-tables-components.md): influence.measures for lm and glm, xtabs, ftable, addmargins and prop.table (Simpson's paradox in UCBAdmissions), princomp with varimax and promax, Mahalanobis distances and cov.wt, psmirnov with ties, the birthday problem, rWishart
+- [Analysis guide 8: smoothing](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/08-smoothing.md): loess with its predictions, anova and exact statistics, smoothing splines by GCV or df with derivatives, running medians and Tukey's smoothers, ksmooth, supsmu with a fixed span, isotonic regression
+- [Analysis guide 9: optimisation and likelihood](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/09-optimisation.md): a likelihood by nlm (log scale, hessian) and nlminb (bounds, scale), constrOptim, stats4::mle with profile intervals, getInitial and the self-starting models, polyroot
+- [Analysis guide 10: spectra and state-space models](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/10-spectra-state-space.md): spec.pgram and AR spectra, fft, cpgram, ARMAacf, ARMAtoMA, acf2AR, arima.sim, StructTS with tsSmooth, KalmanForecast and the Ljung-Box test of its residuals
+- [Analysis guide 11: splines, ANOVA tables, free1way and resistant methods](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/guide/11-splines-anova-free1way.md): ns in lm and its prediction, interpSpline and backSpline, model.tables and se.contrast of npk also with Error(block), rfree1way, free1way as a Wilcoxon test, power.free1way.test, medpolish, line, ppr
+- [Plotting the results](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js
+
+## Optional
+
+- [Performance](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/docs/performance.md): speed and bundle sizes
+- [Roadmap](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/ROADMAP.md): the scope, what has been done and what is left out
+- [Changelog](https://raw.githubusercontent.com/numero-uno-jpn/rStats.js/main/CHANGELOG.md)
+- [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R

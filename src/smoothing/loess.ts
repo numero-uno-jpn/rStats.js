@@ -489,7 +489,16 @@ export interface PredictLoessOptions {
  *
  * @category Smoothing
  */
-export function predictLoess(fit: LoessResult, newdata: readonly number[] | readonly (readonly number[])[], options: PredictLoessOptions = {}): { fit: number[]; se?: number[]; residualScale?: number; df?: number } {
+export function predictLoess(fit: LoessResult, newdata: readonly number[] | readonly (readonly number[])[], options: PredictLoessOptions = {}): {
+  /** The predicted values. */
+  fit: number[];
+  /** The standard errors of the predictions (with `se`). */
+  se?: number[];
+  /** The residual scale s (with `se`). */
+  residualScale?: number;
+  /** The degrees of freedom one.delta^2 / two.delta (with `se`). */
+  df?: number;
+} {
   checkOptions(options, PREDICT_LOESS_KEYS, "predictLoess"); // generated: option-keys.mjs
   const st = STATE.get(fit);
   if (st === undefined) throw new RangeError("predictLoess: not a loess fit");
@@ -530,6 +539,11 @@ export interface AnovaLoessResult {
   fValue: number[];
   /** The p-values. */
   pValue: number[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fits. anova.loess gives
+   * none of its own (experiments/check134-C2-misc.json).
+   */
+  warnings: string[];
 }
 
 /**
@@ -560,7 +574,7 @@ export function anovaLoess(...fits: LoessResult[]): AnovaLoessResult {
     fValue.push(F);
     pValue.push(pf(F, d1, d2, { lowerTail: false }) as number);
   }
-  return { enp: fits.map((f) => f.enp), rss, fValue, pValue };
+  return reported("anovaLoess", { enp: fits.map((f) => f.enp), rss, fValue, pValue, warnings: [...new Set(fits.flatMap((f) => f.warnings))] }, ...fits);
 }
 
 /**
@@ -590,7 +604,12 @@ export interface LoessSmoothOptions {
  *
  * @category Smoothing
  */
-export function loessSmooth(x: readonly number[], y: readonly number[], options: LoessSmoothOptions = {}): { x: number[]; y: number[] } {
+export function loessSmooth(x: readonly number[], y: readonly number[], options: LoessSmoothOptions = {}): {
+  /** The evaluation points, evenly spaced over the range of x. */
+  x: number[];
+  /** The fitted loess values at them. */
+  y: number[];
+} {
   checkOptions(options, LOESS_SMOOTH_KEYS, "loessSmooth"); // generated: option-keys.mjs
   const fit = loess(x, y, { span: options.span ?? 2 / 3, degree: options.degree ?? 1, family: options.family ?? "symmetric" });
   const m = options.evaluation ?? 50;

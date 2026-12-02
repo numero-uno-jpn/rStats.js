@@ -1,5 +1,9 @@
 # モデル式
 
+[English](../formulas.md) | 日本語
+
+> この文書は [英語版](../formulas.md) の訳です。内容が食い違うときは英語版が正です。
+
 1.22.0 から、rStats.js のモデル式は R でよく使う関数の呼び出しを受け付けます。R のスクリプトの式を書いたまま移せます: 変換、
 `I()`、多項式、スプライン、`scale()`、`factor()`、`offset()`、ドット (`.`)、変換した応答、生存時間モデルの `Surv()` と
 `strata()`・`cluster()`。新しいデータでの予測では、関数が当てはめたデータから学んだ値を使い回します (R の safe prediction)。
@@ -21,7 +25,7 @@ predict(fit, { x: [5, 16] }).fit;    // x = 5 と 16 での当てはめた多項
 | 式の中 | 意味 |
 | --- | --- |
 | `log(x)`、`log(x, base = 2)`、`log2(x)`、`log10(x)`、`log1p(x)`、`exp(x)`、`expm1(x)`、`sqrt(x)`、`abs(x)` | 変換した列 |
-| `I(x^2)`、`I(x * z)`、`I(x > 6)`、`I((x - 10) * (x > 10))` | 算術 (`+ - * / ^ %% %/%`)、比較、`& | !` |
+| `I(x^2)`、`I(x * z)`、`I(x > 6)`、`I((x - 10) * (x > 10))` | 算術 (`+ - * / ^ %% %/%`)、比較、`& \| !` |
 | `poly(x, 2)`、`poly(x, 3, raw = TRUE)`、`poly(x, z, degree = 2)` | 直交多項式 (または素の累乗) |
 | `ns(x, df = 3)`、`ns(x, knots = c(10, 15))`、`bs(x, df = 5, degree = 2)` | 自然スプラインと B スプライン (`df`・`knots`・`degree`・`intercept`・`Boundary.knots`) |
 | `scale(x)`、`scale(x, center = FALSE)` | 中心化と尺度化 |

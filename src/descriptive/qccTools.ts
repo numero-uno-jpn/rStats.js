@@ -444,6 +444,8 @@ export interface QccOverdispersionTestResult {
   df: number;
   /** 1 - pchisq(statistic, df) (qcc rounds it to 5 significant digits; this is the full value). */
   pValue: number;
+  /** R's warnings: always an empty array (qcc.overdispersion.test gives none; experiments/check134-C2-misc.json). */
+  warnings: string[];
 }
 
 /**
@@ -472,7 +474,7 @@ export function qccOverdispersionTest(x: readonly number[], options: QccOverdisp
     theory = meanOf(size) * p * (1 - p);
   } else theory = m;
   const ratio = v / theory * s, statistic = ratio * (k - 1);
-  return { type, ratio, statistic, df: k - 1, pValue: pchisq(statistic, k - 1, { lowerTail: false }) };
+  return { type, ratio, statistic, df: k - 1, pValue: pchisq(statistic, k - 1, { lowerTail: false }), warnings: [] };
 }
 
 /**

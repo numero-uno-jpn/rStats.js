@@ -117,6 +117,8 @@ describe("Grubbs type 10", () => {
     const original = grubbsTest(samples.x2);
     const shifted8 = grubbsTest(samples.x2.map((v) => v + 1e8));
     const shifted12 = grubbsTest(samples.x2.map((v) => v + 1e12));
+    // (not a comparison with R: data of order 1 shifted by 1e8 and 1e12 lose 8 and 12 of their digits, so the statistic
+    // keeps about 6 and 3)
     expect(shifted8.statistic[0]).toBeCloseTo(original.statistic[0], 6);
     expect(shifted12.statistic[0]).toBeCloseTo(original.statistic[0], 3);
     expect(shifted12.pValue).toBeCloseTo(original.pValue, 3);

@@ -1,17 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { choose, factorial, lchoose, lfactorial } from "../src/index.js";
-import { hasFixture, num } from "./helpers/fixture.js";
+import { num } from "./helpers/fixture.js";
 import { referenceSuite } from "./helpers/mpmath.js";
 import { fixtureSuite } from "./helpers/suite.js";
 
 // R fixtures from oracle/choose.R (npm run oracle -- choose). Where R is inaccurate, the cases pass by the mpmath
 // values in <name>.ref.json
-if (hasFixture("choose")) {
-  fixtureSuite({ name: "choose", tolerance: 1e-14, call: (a) => choose(num(a.n), num(a.k)) });
-  fixtureSuite({ name: "lchoose", tolerance: 1e-14, call: (a) => lchoose(num(a.n), num(a.k)) });
-  fixtureSuite({ name: "factorial", tolerance: 1e-14, call: (a) => factorial(num(a.x)) });
-  fixtureSuite({ name: "lfactorial", tolerance: 1e-14, call: (a) => lfactorial(num(a.x)) });
-}
+fixtureSuite({ name: "choose", tolerance: 1e-14, call: (a) => choose(num(a.n), num(a.k)) });
+fixtureSuite({ name: "lchoose", tolerance: 1e-14, call: (a) => lchoose(num(a.n), num(a.k)) });
+fixtureSuite({ name: "factorial", tolerance: 1e-14, call: (a) => factorial(num(a.x)) });
+fixtureSuite({ name: "lfactorial", tolerance: 1e-14, call: (a) => lfactorial(num(a.x)) });
 
 // The mpmath values are the mathematical function, without R's rounding of n near an integer
 const exact = { rCompatible: false };

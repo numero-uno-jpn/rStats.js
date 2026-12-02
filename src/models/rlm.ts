@@ -2,6 +2,7 @@
 // Derived independently from Huber (1981), Hampel et al. (1986), and the selected
 // equations in oracle/rlm-behaviour.md; no MASS or R implementation was used.
 
+import { median } from "../internal/denseHelpers.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { pnorm } from "../distributions/normal.js";
 import { qr, qrCoef } from "../linalg/qr.js";
@@ -15,6 +16,8 @@ import { checkOptions } from "../internal/checkOptions.js";
 const RLM_KEYS = /* @__PURE__ */ new Set([
   "method", "psi", "scaleEst", "init", "weights", "wtMethod", "k", "a", "b", "c", "k2", "maxit", "acc",
 ]);
+const RLM_SUMMARY_KEYS = [] as const;
+const RLM_VCOV_KEYS = [] as const;
 const PSI_HUBER_KEYS = ["deriv", "k"] as const;
 const PSI_HAMPEL_KEYS = ["deriv", "a", "b", "c"] as const;
 const PSI_BISQUARE_KEYS = ["deriv", "c"] as const;
@@ -314,13 +317,6 @@ export interface RlmVcovResult {
  warnings: string[];
 }
 
-function median(values: readonly number[]): number {
- if (values.length === 0) return NaN;
- const sorted = Array.from(values).sort((a, b) => a - b);
- const m = Math.floor(sorted.length / 2);
- return sorted.length % 2 ? sorted[m]! : (sorted[m - 1]! + sorted[m]!) / 2;
-}
-
 function weightedMedian(values: readonly number[], weights: readonly number[]): number {
  const pairs = values.map((value, i) => ({ value, weight: weights[i]! })).filter((p) => p.weight > 0);
  pairs.sort((a, b) => a.value - b.value);
@@ -450,7 +446,8 @@ function covarianceScale(residuals: readonly number[], scale: number, weights: r
  const kappa = 1 + (p / n) * varianceD / (meanD * meanD);
  let score2 = 0;
  for (let i = 0; i < u.length; i++) score2 += q[i]! * psiScore(model.psi, u[i]! / scale, model) ** 2;
- const stddev = scale * kappa * Math.sqrt(score2 / (n - p)) / meanD;
+ // no residual degrees of freedom: R's NA (score2 / 0 would give Inf; 1.34.0, experiments/check134-X3-log.md)
+ const stddev = n > p ? scale * kappa * Math.sqrt(score2 / (n - p)) / meanD : Number.NaN;
  const designWeights = weights;
  const covUnscaled = chol2inv(chol(crossProduct(model.x, designWeights)));
  return { stddev, covUnscaled };
@@ -917,6 +914,7 @@ export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}):
 * @category Regression
 */
 export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}): RlmSummaryResult {
+  checkOptions(options, RLM_SUMMARY_KEYS, "rlmSummary"); // generated: option-keys.mjs
  const rows = fit.model.columnNames;
  const values = rows.map((_, i) => {
    const se = Math.sqrt(fit.covariance[i]![i]!);
@@ -939,6 +937,7 @@ export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}):
 * @category Regression
 */
 export function rlmVcov(fit: RlmResult, options: Record<string, never> = {}): RlmVcovResult {
+  checkOptions(options, RLM_VCOV_KEYS, "rlmVcov"); // generated: option-keys.mjs
  return reported("rlmVcov", {
    rows: fit.model.columnNames, columns: fit.model.columnNames,
    values: fit.covariance, warnings: fit.warnings,

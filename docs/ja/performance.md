@@ -141,30 +141,36 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `pnorm` | 3.1 KB | 1.6 KB |
 | `setSeed`、`rnorm` | 4.0 KB | 2.0 KB |
 | `solve` / `svd` / `eigen` | 5.6 / 5.2 / 12.7 KB | 2.4 / 2.4 / 5.1 KB |
-| `wilcoxTest` | 46.7 KB | 18.9 KB |
-| `fisherTest` | 62.8 KB | 27.9 KB |
-| `tTest` | 70.9 KB | 31.0 KB |
-| `qbeta` | 98.4 KB | 43.9 KB |
-| `pt`、`qt` | 89.7 KB | 40.4 KB |
-| `glm`、`glmSummary` / `glm` とすべてのメソッド | 85.2 / 122.3 KB | 35.1 / 51.4 KB |
-| すべて (`/mixed` と `/regression` を除く) | 860.9 KB | 322.2 KB |
-| `@numero-uno-jpn/rstats/distributions` (全体) | 241.8 KB | 95.6 KB |
-| `@numero-uno-jpn/rstats/tests` (全体) | 687.9 KB | 262.4 KB |
+| `wilcoxTest` | 67.8 KB | 26.3 KB |
+| `fisherTest` | 62.8 KB | 28.0 KB |
+| `tTest` | 91.8 KB | 38.4 KB |
+| `qbeta` | 98.3 KB | 43.8 KB |
+| `pt`、`qt` | 89.6 KB | 40.3 KB |
+| `glm`、`glmSummary` / `glm` とすべてのメソッド | 123.6 / 162.9 KB | 48.7 / 65.8 KB |
+| メインの入口のすべて | 1247.4 KB | 464.8 KB |
+| `@numero-uno-jpn/rstats/distributions` (全体) | 261.2 KB | 103.0 KB |
+| `@numero-uno-jpn/rstats/tests` (全体) | 1016.7 KB | 383.3 KB |
 | `@numero-uno-jpn/rstats/linalg` (全体) | 65.6 KB | 24.1 KB |
-| `@numero-uno-jpn/rstats/descriptive` (全体) | 58.8 KB | 21.7 KB |
-| `@numero-uno-jpn/rstats/numerics` (全体) | 64.7 KB | 26.3 KB |
-| `@numero-uno-jpn/rstats/special` (全体) | 67.6 KB | 30.4 KB |
-| `@numero-uno-jpn/rstats/mixed`: `lmer` だけ / lmerTest の検定も | 50.1 / 164.6 KB | 19.4 / 70.0 KB |
-| `@numero-uno-jpn/rstats/mixed`: `glmer` だけ / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 116.9 / 160.4 KB | 47.2 / 66.1 KB |
-| `@numero-uno-jpn/rstats/mixed` (全体) | 250.2 KB | 101.5 KB |
-| `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 60.7 / 120.3 KB | 24.6 / 52.4 KB |
-| `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 38.0 / 38.4 KB | 14.6 / 14.7 KB |
-| `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 21.4 / 107.4 KB | 7.9 / 45.7 KB |
-| `@numero-uno-jpn/rstats/regression` (全体) | 201.6 KB | 83.6 KB |
+| `@numero-uno-jpn/rstats/descriptive` (全体) | 224.6 KB | 91.2 KB |
+| `@numero-uno-jpn/rstats/numerics` (全体) | 91.6 KB | 36.6 KB |
+| `@numero-uno-jpn/rstats/special` (全体) | 67.5 KB | 30.4 KB |
+| `@numero-uno-jpn/rstats/mixed`: `lmer` だけ / lmerTest の検定も | 72.4 / 186.8 KB | 27.2 / 77.6 KB |
+| `@numero-uno-jpn/rstats/mixed`: `glmer` だけ / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 138.9 / 183.7 KB | 54.9 / 74.1 KB |
+| `@numero-uno-jpn/rstats/mixed` (全体) | 375.5 KB | 148.5 KB |
+| `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 141.6 / 180.4 KB | 56.3 / 73.4 KB |
+| `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 59.6 / 60.1 KB | 22.2 / 22.4 KB |
+| `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 22.0 / 107.9 KB | 8.1 / 45.8 KB |
+| `@numero-uno-jpn/rstats/regression` (全体) | 522.6 KB | 198.6 KB |
+| `@numero-uno-jpn/rstats/multivariate` (全体) | 205.7 KB | 80.5 KB |
+| `@numero-uno-jpn/rstats/timeseries` (全体) | 360.1 KB | 146.2 KB |
+| `@numero-uno-jpn/rstats/smoothing` (全体) | 167.4 KB | 71.1 KB |
+| `@numero-uno-jpn/rstats/causal` (全体) | 242.0 KB | 97.1 KB |
+| `@numero-uno-jpn/rstats/plot` (全体) | 401.0 KB | 156.1 KB |
+| `@numero-uno-jpn/rstats/emmeans` (全体) | 290.8 KB | 115.1 KB |
 
 サブパスの行は、その分野だけをバンドルした大きさです。CDN 向けの分野ごとのファイル (`dist/<area>.js`) は分野の間でコードを
-`dist/chunks/` で共有するため、そこから 1 分野を読み込むと転送量はこれより多くなります。chunk を含めて gzip で 39 KB
-(`special`) から 288 KB (`tests`) です。`pt` が大きいのは、非心 t と double-double の部品が一緒に入るためです。formula 版の
+`dist/chunks/` で共有するため、そこから 1 分野を読み込むと転送量はこれより多くなります。chunk を含めて gzip で 38 KB
+(`special`) から 429 KB (`tests`) です。`pt` が大きいのは、非心 t と double-double の部品が一緒に入るためです。formula 版の
 ある検定には、formula とモデルフレームのコードが入ります。
 
 ## 上限
@@ -206,7 +212,7 @@ Apple M1 (Mac mini)、Node.js 24、`tsc` によるビルド、2026-10-26 (版 0.
 (`scripts/bench.mjs`) で、1 回ずつ呼び出し、5 回の実行の最小値です。入力はライブラリ自身の `setSeed`/`runif` で生成するので、
 どのビルドにも同じ入力が渡ります。線形代数は、20 回 (n = 300 では 3 回) の呼び出しの平均の、5 回の実行の最小値です。R 4.5.2
 (arm64) は同じマシンのコンテナで、同じ種類の入力を R 自身の乱数で作って測りました。バンドルサイズは
-2026-11-16 に 1.4.0 のコードで測りました (Node.js 24。サイズはマシンによりません)。混合モデルは 2026-10-27 (0.12.0 のコード。`lmer` と `lmerSummary` の当てはめは 0.15.0 のコードで測り直しました) に測りました。混合モデルの lme4 2.0.6 も同じコンテナです。
+2026-12-02 に 1.33.0 のコードで測りました (Node.js 24。サイズはマシンによりません)。混合モデルは 2026-10-27 (0.12.0 のコード。`lmer` と `lmerSummary` の当てはめは 0.15.0 のコードで測り直しました) に測りました。混合モデルの lme4 2.0.6 も同じコンテナです。
 
 ## 参考情報
 

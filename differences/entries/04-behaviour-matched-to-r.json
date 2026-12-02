@@ -271,8 +271,8 @@
       },
       "version": null,
       "text": {
-        "en": "- `ptukey` returns NaN for nmeans < 2, df < 2 or nranges < 1; non-integer nmeans and nranges are\n  accepted.",
-        "ja": "- `ptukey` は nmeans < 2、df < 2、nranges < 1 で NaN を返します。整数でない nmeans と nranges は\n  受け付けます。"
+        "en": "- `ptukey` returns NaN for nmeans < 2, df < 2 or nranges < 1; non-integer nmeans and nranges are\n  accepted. With nmeans < 2, R returns 0 (1 for the upper tail, -Inf on the log scale) at q <= 0 before it\n  checks nmeans; rStats.js is NaN at every q (1.34.0 check).",
+        "ja": "- `ptukey` は nmeans < 2、df < 2、nranges < 1 で NaN を返します。整数でない nmeans と nranges は\n  受け付けます。nmeans < 2 で R は nmeans を確かめる前に q <= 0 で 0 (上側は 1、対数では -Inf) を\n  返します。rStats.js はどの q でも NaN です (1.34.0 の照合)。"
       },
       "functions": [
         "ptukey"
@@ -289,18 +289,30 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/degenerate134c-dist.R",
+        "experiments/degenerate134c-dist.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-dist.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: R's 0 at q <= 0 for nmeans < 2 added (X3c)"
       },
       "notes": "",
       "tags": [
-        "area:distributions"
-      ]
+        "area:distributions",
+        "pkg:base-r"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:tail"
+        ]
+      }
     },
     {
       "id": "D0581",
@@ -1741,8 +1753,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`uniroot`** returns `initIt` as NaN when the interval was not extended (R's NA) and does not\n  warn when `maxiter` is reached (`iter` is then `maxiter`, as in R).",
-        "ja": "- **`uniroot`** は区間を広げなかったとき `initIt` を NaN (R の NA) で返し、`maxiter` に達しても\n  警告しません (そのとき `iter` は R と同じく `maxiter`)。"
+        "en": "- **`uniroot`** returns `initIt` as NaN when the interval was not extended (R's NA). When `maxiter` is reached, `iter` is\n  `maxiter` and `warnings` has R's `_NOT_ converged in N iterations`, as in R (before 1.34.0 rStats.js did not warn).",
+        "ja": "- **`uniroot`** は区間を広げなかったとき `initIt` を NaN (R の NA) で返します。`maxiter` に達したときは\n  R と同じく `iter` が `maxiter` で、`warnings` に R の `_NOT_ converged in N iterations` が入ります (1.34.0 より前は警告しませんでした)。"
       },
       "functions": [
         "uniroot"
@@ -1759,20 +1771,30 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/check134-C2-misc.R",
+        "experiments/check134-C2-misc3.R"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: uniroot now gives R's warning"
       },
       "notes": "",
       "tags": [
         "area:numerical-methods",
+        "pkg:base-r",
         "topic:convergence",
-        "topic:intervals"
-      ]
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:intervals"
+        ]
+      }
     },
     {
       "id": "D0611",

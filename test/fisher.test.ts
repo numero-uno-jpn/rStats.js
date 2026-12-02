@@ -1,6 +1,7 @@
 import { fisherTest, runif, setSeed } from "../src/index.js";
 import { describe, expect, it } from "vitest";
 import { arg, defined, htestSuite } from "./helpers/htest.js";
+import { expectWithin } from "./helpers/timing.js";
 
 htestSuite({
   name: "fisherTest",
@@ -123,10 +124,9 @@ describe("fisherTest r×c internal consistency", () => {
     expect(fisherTest([[1, 2, 0], [3, 4, 0]]).pValue).toBeCloseTo(p2, 14);
   });
   it("finishes in reasonable time on a table too large for R's default workspace", () => {
-    const t0 = Date.now();
-    const p = fisherTest([[10, 15, 12, 8, 20], [14, 9, 11, 16, 10], [8, 12, 15, 10, 9]]).pValue;
+    // (about 1.5 s; the limit is a guard, test/helpers/timing.ts)
+    const p = expectWithin(20_000, () => fisherTest([[10, 15, 12, 8, 20], [14, 9, 11, 16, 10], [8, 12, 15, 10, 9]]).pValue, "3 x 5");
     // R (workspace = 2e8) gives 0.202372672067
     expect(p).toBeCloseTo(0.2023726720670, 10);
-    expect(Date.now() - t0).toBeLessThan(20_000);
   });
 });

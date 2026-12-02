@@ -31,7 +31,7 @@ describe("numeric labels with the same text are one level", () => {
     expect(TukeyHSD(y, g)).toEqual(TukeyHSD(y, same));
   });
 
-  it("in the pairwise tests", () => {
+  it("in the pairwise tests (one level per text)", () => {
     expect(pairwiseTTest(y, g)).toEqual(pairwiseTTest(y, same));
   });
 
@@ -90,7 +90,7 @@ describe("numeric levels are written as R writes them", () => {
   const y = [3.1, 2.4, 5.6, 4.4, 6.1, 1.9, 7.3, 5.2, 4.8];
   const g = [1 / 3, 1 / 3, 1 / 3, 1e15, 1e15, 1e15, 2, 2, 2];
 
-  it("in the pairwise tests", () => {
+  it("in the pairwise tests (written as R writes them)", () => {
     const r = pairwiseTTest(y, g);
     expect(r.rowNames).toEqual(["2", "1e+15"]);
     expect(r.colNames).toEqual(["0.333333333333333", "2"]);

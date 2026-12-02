@@ -1,5 +1,7 @@
 # Analysis guide 3: ordinal responses
 
+English | [日本語](../ja/guide/03-ordinal-responses.md)
+
 Ratings, grades and Likert items are ordered categories: "more bitter" is above "bitter", but the steps between them
 need not be equal. A cumulative link model treats such a response as a continuous latent variable cut at unknown
 thresholds; the proportional odds model is the logit version. R fits it with the ordinal package (`clm`, and `clmm`
@@ -131,3 +133,7 @@ or at their conditional modes.
   with the response in `newdata`, documented in R, fail there; cumulative-probability intervals are on the logit
   scale as those of the probabilities.
 - [Differences from R](../differences-from-r.md#design-choice-regression) lists the rest.
+
+---
+
+Previous: [2. Models and estimated marginal means](02-models-and-means.md) · [Contents](README.md) · Next: [4. Survival analysis](04-survival.md)

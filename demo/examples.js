@@ -5,7 +5,7 @@ import { getLang, t } from "./i18n.js";
 import { codeBlock, fmt, fmtRelErr, fmtValue, h, select, setChildren, checkbox } from "./util.js";
 import { makeRunner } from "./exampleEval.js";
 
-export const TABS = ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "causal", "linalg", "numerics", "plots"];
+export const TABS = ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots"];
 
 /** Parses one of R's "%.17g" strings. */
 export function parseR(s) {
@@ -157,7 +157,8 @@ export function evaluateAll(ctx) {
   return ctx.evaluated;
 }
 
-const title = (ex) => ex.title?.[getLang()] ?? ex.title?.en ?? ex.id;
+/** An example's title in the current language; a version number "(1.27.0)" is history, not a name, and is left out */
+const title = (ex) => (ex.title?.[getLang()] ?? ex.title?.en ?? ex.id).replace(/\s*\(1\.\d{1,2}\.\d\)/g, "");
 
 function badge(entry) {
   return h("span", { class: `badge badge-${entry.status}`, "data-testid": "example-status", i18n: `cmp.${entry.status}` });
@@ -195,13 +196,32 @@ function card(entry) {
       relErr,
     ),
   );
+  // why the tolerance is looser than 1e-8 (every such example has one; test/demo.test.ts checks it)
+  const tolNote = ex.tolNote ? h("p", { class: "tol-note", "data-testid": "tol-note" }) : null;
+  const noteText = () => ex.tolNote?.[getLang()] ?? ex.tolNote?.en ?? "";
+  if (tolNote) {
+    tolNote.textContent = noteText();
+    el.append(tolNote);
+  }
   const update = () => {
     el.className = `example-card status-${entry.status}`;
     head.lastChild.replaceWith(badge(entry));
     jsValue.textContent = jsShown(entry);
     relErr.textContent = errShown(entry);
+    if (tolNote) tolNote.textContent = noteText();
   };
   return { el, update };
+}
+
+/** The code of an example without its string literals (so that a formula's "bs(x)" is not a call) */
+const codeOnly = (js) => js.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
+
+/** Whether an example is shown on a tab: its own, and on the smoothing tab also those that call a smoothing function */
+function inTab(ctx, ex, tab) {
+  if (ex.tab === tab) return true;
+  if (tab !== "smoothing" || !ctx.smoothingNames?.size) return false;
+  const code = codeOnly(ex.js);
+  return [...ctx.smoothingNames].some((n) => new RegExp(`(?<![.\\w])${n}\\(`).test(code));
 }
 
 /** The examples section shown at the bottom of a tab. */
@@ -225,7 +245,7 @@ export function exampleSection(ctx, tab) {
       count.textContent = "";
       return;
     }
-    const list = evaluateAll(ctx).filter((e) => e.ex.tab === tab);
+    const list = evaluateAll(ctx).filter((e) => inTab(ctx, e.ex, tab));
     count.textContent = `(${list.length})`;
     cards = new Map(list.map((e) => [e, card(e)]));
     setChildren(body, list.length ? [...cards.values()].map((c) => c.el) : h("p", { class: "notice", i18n: "examples.none" }));

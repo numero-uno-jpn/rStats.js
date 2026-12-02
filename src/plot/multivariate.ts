@@ -52,7 +52,18 @@ export function dendrogramData(fit: HclustFit, options: DendrogramDataOptions = 
     leafPos[obs - 1] = k + 1;
   });
   const nodeX: number[] = [];
-  const segments: { x1: number; y1: number; x2: number; y2: number; merge: number }[] = [];
+  const segments: {
+    /** The x position of the line's first end. */
+    x1: number;
+    /** The height of the line's first end. */
+    y1: number;
+    /** The x position of the line's second end. */
+    x2: number;
+    /** The height of the line's second end. */
+    y2: number;
+    /** The row of the merge the line belongs to, 1-based. */
+    merge: number;
+  }[] = [];
   const leafTop = new Array<number>(n).fill(0);
   const xOf = (m: number): number => (m < 0 ? leafPos[-m - 1]! : nodeX[m - 1]!);
   fit.merge.forEach(([a, b], j) => {
@@ -70,9 +81,42 @@ export function dendrogramData(fit: HclustFit, options: DendrogramDataOptions = 
     segments.push({ x1: xa, y1: h, x2: xb, y2: h, merge: j + 1 });
   });
   const labels = fit.labels ?? Array.from({ length: n }, (_, i) => String(i + 1));
-  const leaves = fit.order.map((obs) => ({ x: leafPos[obs - 1]!, y: leafTop[obs - 1]!, label: labels[obs - 1]!, index: obs }));
-  const nodes = nodeX.map((x, j) => ({ x, y: heights[j]!, merge: j + 1 }));
-  return { layers: { segments, leaves, nodes }, meta: { yLabel: "Height", method: fit.method } };
+  const leaves = fit.order.map((obs) => ({
+    /** The leaf's x position (its place in the clustering's order, from 1). */
+    x: leafPos[obs - 1]!,
+    /** The height of the end of the leaf's line (it hangs below its merge by `hang`; 0 with a negative `hang`). */
+    y: leafTop[obs - 1]!,
+    /** The observation's label, or its index as a string. */
+    label: labels[obs - 1]!,
+    /** The observation, 1-based. */
+    index: obs,
+  }));
+  const nodes = nodeX.map((x, j) => ({
+    /** The merge's x position, centred over the two clusters it joins. */
+    x,
+    /** The merge's height. */
+    y: heights[j]!,
+    /** The row of the merge, 1-based. */
+    merge: j + 1,
+  }));
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** The lines of the tree. */
+      segments,
+      /** The leaves, in the clustering's order. */
+      leaves,
+      /** The merges, one per row of the fit's merge matrix. */
+      nodes,
+    },
+    /** Labels and settings of the clustering. */
+    meta: {
+      /** The y axis label. */
+      yLabel: "Height",
+      /** The agglomeration method of the fit. */
+      method: fit.method,
+    },
+  };
 }
 
 /**
@@ -121,12 +165,36 @@ export function biplotData(
     l = scale !== 0 ? l ** scale : 1;
     return pc ? l / Math.sqrt(n) : l;
   });
-  const observations = fit.x.map((row, i) => ({ x: row[c1 - 1]! / lam[0]!, y: row[c2 - 1]! / lam[1]!, index: i + 1 }));
+  const observations = fit.x.map((row, i) => ({
+    /** The observation's score on the first chosen component, scaled. */
+    x: row[c1 - 1]! / lam[0]!,
+    /** The observation's score on the second chosen component, scaled. */
+    y: row[c2 - 1]! / lam[1]!,
+    /** The observation, 1-based. */
+    index: i + 1,
+  }));
   const variables = fit.rotation.map((row, j) => ({
-    x: row[c1 - 1]! * lam[0]!, y: row[c2 - 1]! * lam[1]!, variable: options.variableNames?.[j] ?? String(j + 1),
+    /** The variable's loading on the first chosen component, scaled. */
+    x: row[c1 - 1]! * lam[0]!,
+    /** The variable's loading on the second chosen component, scaled. */
+    y: row[c2 - 1]! * lam[1]!,
+    /** The variable's name if given by `variableNames`, else its 1-based index as a string. */
+    variable: options.variableNames?.[j] ?? String(j + 1),
   }));
   return {
-    layers: { observations, variables },
-    meta: { xLabel: `PC${c1}`, yLabel: `PC${c2}` },
+    /** The data layers to draw. */
+    layers: {
+      /** The observations' scores, one row per observation. */
+      observations,
+      /** The variables' loadings, one row per variable. */
+      variables,
+    },
+    /** Labels for the axes. */
+    meta: {
+      /** The x axis label: the first chosen component. */
+      xLabel: `PC${c1}`,
+      /** The y axis label: the second chosen component. */
+      yLabel: `PC${c2}`,
+    },
   };
 }

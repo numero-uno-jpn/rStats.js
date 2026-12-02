@@ -1,11 +1,11 @@
 // 1.32.0: kernel, kernelValue, dfKernel, bandwidthKernel, kernapply against R (experiments/ts132-kernel.json,
 // ts132-kernel2.json, ts132-log.md 2; Decisions 5 and 6).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bandwidthKernel, dfKernel, kernapply, kernel, kernelCoefficients, kernelValue } from "../src/timeseries/kernel.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const R = JSON.parse(readFileSync(new URL("../experiments/ts132-kernel.json", import.meta.url), "utf8"));
-const R2 = JSON.parse(readFileSync(new URL("../experiments/ts132-kernel2.json", import.meta.url), "utf8"));
+const R = experimentR("ts132-kernel");
+const R2 = experimentR("ts132-kernel2");
 const arr = (v: unknown): number[] => (Array.isArray(v) ? v : [v]).map((t) => (t === "NA" || t === "NaN" ? NaN : (t as number)));
 const close = (a: number[], b: unknown, tol = 1e-13): void => {
   const e = arr(b);

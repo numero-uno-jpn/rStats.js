@@ -3,6 +3,7 @@
 // source was read.
 
 import { optim } from "../optim/optim.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { optimize } from "../numerics/integrate.js";
 import { qnorm } from "../distributions/normal.js";
 import { decompose } from "./statsTs.js";
@@ -22,14 +23,24 @@ const PREDICT_HOLT_WINTERS_KEYS = ["nAhead", "predictionInterval", "level"] as c
  * @category Time series
  */
 export interface HoltWintersOptions {
+  /** The seasonal period. Default 1 (no seasonal component). */
   frequency?: number;
   /** Given, or estimated when undefined; `false` for beta / gamma leaves that component out. */
   alpha?: number;
+  /** The trend smoothing parameter, or `false` for no trend. Estimated when undefined. */
   beta?: number | false;
+  /** The seasonal smoothing parameter, or `false` for no seasonal component. Estimated when undefined. */
   gamma?: number | false;
+  /** The kind of seasonal component. Default `"additive"`. */
   seasonal?: "additive" | "multiplicative";
+  /** The number of periods at the start used for the start values. Default 2. */
   startPeriods?: number;
-  lStart?: number; bStart?: number; sStart?: readonly number[];
+  /** The start value of the level. */
+  lStart?: number;
+  /** The start value of the trend. */
+  bStart?: number;
+  /** The start values of the seasonal component, one per position in the period. */
+  sStart?: readonly number[];
 }
 
 /**
@@ -38,18 +49,30 @@ export interface HoltWintersOptions {
  * @category Time series
  */
 export interface HoltWintersResult {
-  alpha: number; beta: number | false; gamma: number | false;
+  /** The level smoothing parameter. */
+  alpha: number;
+  /** The trend smoothing parameter, or `false` when there is no trend. */
+  beta: number | false;
+  /** The seasonal smoothing parameter, or `false` when there is no seasonal component. */
+  gamma: number | false;
   /** a, b, s1..sf (R's coefficients). */
   coefficients: number[];
+  /** The names of the coefficients: "a", "b" (with a trend), "s1", "s2", ... */
   coefficientNames: string[];
+  /** The sum of squared one-step prediction errors. */
   SSE: number;
   /** One-step fitted values from the first fitted time (R's fitted xhat). */
   fitted: number[];
   /** The time index (0-based) of the first fitted value. */
   start: number;
+  /** The kind of seasonal component. */
   seasonal: "additive" | "multiplicative";
+  /** The seasonal period. */
   frequency: number;
+  /** The series. */
   x: number[];
+  /** R's warnings, each once, in R's order (an empty array when there are none). */
+  warnings: string[];
 }
 
 /**
@@ -72,8 +95,8 @@ export function holtWinters(x: readonly number[], options: HoltWintersOptions = 
     ...(options.sStart ? { sStart: add ? options.sStart.map((v) => v / c) : options.sStart } : {}),
   });
   const hasB = r.beta !== false; const nb = hasB ? 2 : 1;
-  return { ...r, coefficients: r.coefficients.map((v, i) => (i < nb || add ? v * c : v)), SSE: r.SSE * c * c,
-    fitted: r.fitted.map((v) => v * c), x: xs };
+  return reported("holtWinters", { ...r, coefficients: r.coefficients.map((v, i) => (i < nb || add ? v * c : v)), SSE: r.SSE * c * c,
+    fitted: r.fitted.map((v) => v * c), x: xs });
 }
 
 function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): HoltWintersResult {
@@ -84,7 +107,7 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
   if (useGamma) {
     // decompose of the first startPeriods periods; l and b = intercept and slope of lm(trend ~ 1..k) (log 12)
     const sp = options.startPeriods ?? 2;
-    const d = decompose(xs.slice(0, sp * f), { frequency: f, type: seasonal });
+    const d = unreported(() => decompose(xs.slice(0, sp * f), { frequency: f, type: seasonal }));
     const tr = d.trend.filter((v) => !Number.isNaN(v)); const k = tr.length;
     const tm = (k + 1) / 2; const ym = tr.reduce((a, b) => a + b, 0) / k;
     let sxy = 0, sxx = 0; tr.forEach((v, i) => { sxy += (i + 1 - tm) * (v - ym); sxx += (i + 1 - tm) ** 2; });
@@ -121,8 +144,8 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
     // times USAccDeaths, R's HoltWinters 40% at 1e-150; log 104): such an SSE is divided by a power of two near it.
     const sse0 = run(...set(start)).sse;
     const fnscale = sse0 > 0 && sse0 < 1 ? 2 ** Math.round(Math.log2(sse0)) : 1;
-    let r = optim(start, (u) => run(...set(u)).sse, { method: "L-BFGS-B", lower: 0, upper: 1, control: { fnscale } });
-    for (let k = 0; k < 5; k++) { const r2 = optim(r.par, (u) => run(...set(u)).sse, { method: "L-BFGS-B", lower: 0, upper: 1, control: { factr: 1, fnscale } }); const better = r2.value < r.value; r = better ? r2 : r; if (!better) break; }
+    let r = unreported(() => optim(start, (u) => run(...set(u)).sse, { method: "L-BFGS-B", lower: 0, upper: 1, control: { fnscale } }));
+    for (let k = 0; k < 5; k++) { const r2 = unreported(() => optim(r.par, (u) => run(...set(u)).sse, { method: "L-BFGS-B", lower: 0, upper: 1, control: { factr: 1, fnscale } })); const better = r2.value < r.value; r = better ? r2 : r; if (!better) break; }
     [al, be, ga] = set(r.par);
   }
   const fin = run(al, be, ga);
@@ -132,7 +155,8 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
   const coefficients = [fin.level, ...(useBeta ? [fin.trend] : []), ...seasonOut];
   const coefficientNames = ["a", ...(useBeta ? ["b"] : []), ...seasonOut.map((_, i) => `s${i + 1}`)];
   return { alpha: al, beta: useBeta ? be : false, gamma: useGamma ? ga : false, coefficients, coefficientNames, SSE: fin.sse, fitted: fin.fitted,
-    start: startT, seasonal, frequency: f, x: xs.slice() };
+    // (R's HoltWinters gave no warning on the series of experiments/check134-C-log.md, 3)
+    start: startT, seasonal, frequency: f, x: xs.slice(), warnings: [] };
 }
 
 /**
@@ -145,7 +169,14 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
  *
  * @category Time series
  */
-export function predictHoltWinters(fit: HoltWintersResult, options: { nAhead?: number; predictionInterval?: boolean; level?: number } = {}): { fit: number[]; upr?: number[]; lwr?: number[] } {
+export function predictHoltWinters(fit: HoltWintersResult, options: { nAhead?: number; predictionInterval?: boolean; level?: number } = {}): {
+  /** The point predictions. */
+  fit: number[];
+  /** The upper limits of the prediction intervals (with `predictionInterval`). */
+  upr?: number[];
+  /** The lower limits of the prediction intervals (with `predictionInterval`). */
+  lwr?: number[];
+} {
   checkOptions(options, PREDICT_HOLT_WINTERS_KEYS, "predictHoltWinters"); // generated: option-keys.mjs
   const h = options.nAhead ?? 1; const f = fit.frequency;
   const hasB = fit.beta !== false; const hasS = fit.gamma !== false;

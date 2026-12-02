@@ -28,11 +28,39 @@ export interface RobustRmaOptions {
  * @category Meta-analysis
  */
 export interface RobustRmaResult {
-  names: string[]; beta: number[]; se: number[]; zval: number[]; pval: number[]; "ci.lb": number[]; "ci.ub": number[]; vb: number[][];
-  /** The omnibus F test of the coefficients in btt, with (m, n - p) degrees of freedom. */
-  QM: number; QMp: number; QMdf: [number, number]; ddf: number[];
-  /** Number of clusters, and the number of estimates per cluster (smallest and largest). */
-  n: number; "cluster.sizes": [number, number]; adjust: boolean; level: number;
+  /** The names of the coefficients. */
+  names: string[];
+  /** The coefficient estimates. */
+  beta: number[];
+  /** The cluster-robust standard errors of the coefficients. */
+  se: number[];
+  /** The test statistics of the coefficients (beta / se; compared with a t distribution on ddf degrees of freedom). */
+  zval: number[];
+  /** The two-sided p-values of the coefficient tests. */
+  pval: number[];
+  /** The lower bounds of the confidence intervals of the coefficients. */
+  "ci.lb": number[];
+  /** The upper bounds of the confidence intervals of the coefficients. */
+  "ci.ub": number[];
+  /** The cluster-robust variance-covariance matrix of the coefficients. */
+  vb: number[][];
+  /** The omnibus F test statistic of the coefficients in btt. */
+  QM: number;
+  /** The p-value of the omnibus F test. */
+  QMp: number;
+  /** The degrees of freedom of the omnibus F test: (m, n - p). */
+  QMdf: [number, number];
+  /** The degrees of freedom of the t tests of the coefficients (n - p for each). */
+  ddf: number[];
+  /** Number of clusters. */
+  n: number;
+  /** The number of estimates per cluster (smallest and largest). */
+  "cluster.sizes": [number, number];
+  /** Whether the sandwich was multiplied by n / (n - p). */
+  adjust: boolean;
+  /** The confidence level in percent. */
+  level: number;
+  /** The warnings of the call. */
   warnings: string[];
 }
 
@@ -178,7 +206,29 @@ export interface PredictRmaMvOptions {
  * @returns For each prediction the value, its standard error, the confidence and the prediction interval.
  * @category Meta-analysis
  */
-export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}): { pred: number[]; se: number[]; "ci.lb": number[]; "ci.ub": number[]; "pi.lb": number[]; "pi.ub": number[]; "tau2.level": (string | null)[]; "gamma2.level": (string | null)[] } {
+export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}): {
+  /** The predicted values. */
+  pred: number[];
+  /** The standard errors of the predicted values. */
+  se: number[];
+  /** The lower bounds of the confidence intervals. */
+  "ci.lb": number[];
+  /** The upper bounds of the confidence intervals. */
+  "ci.ub": number[];
+  /** The lower bounds of the prediction intervals. */
+  "pi.lb": number[];
+  /** The upper bounds of the prediction intervals. */
+  "pi.ub": number[];
+  /** The inner level whose tau^2 entered each prediction interval (null when there is no level). */
+  "tau2.level": (string | null)[];
+  /** The inner level whose gamma^2 entered each prediction interval (null when there is no level). */
+  "gamma2.level": (string | null)[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit. metafor gives none
+   * of its own here (experiments/check134-C2-rma.json).
+   */
+  warnings: string[];
+} {
   checkOptions(options, PREDICT_RMA_MV_KEYS, "predictRmaMv"); // generated: option-keys.mjs
   const m = rmaMvModel(fit);
   const level = options.level ?? fit.level;
@@ -210,7 +260,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     if (!(idx >= 0 && idx < levels.length)) throw new RangeError(`Unknown level '${g}'.`);
     return [vals[vals.length === 1 ? 0 : idx]!, levels[idx]!];
   };
-  const out = { pred: [] as number[], se: [] as number[], "ci.lb": [] as number[], "ci.ub": [] as number[], "pi.lb": [] as number[], "pi.ub": [] as number[], "tau2.level": [] as (string | null)[], "gamma2.level": [] as (string | null)[] };
+  const out = { pred: [] as number[], se: [] as number[], "ci.lb": [] as number[], "ci.ub": [] as number[], "pi.lb": [] as number[], "pi.ub": [] as number[], "tau2.level": [] as (string | null)[], "gamma2.level": [] as (string | null)[], warnings: fit.warnings.slice() };
   rows.forEach((r, i) => {
     const pred = r.reduce((s, x, j) => s + x * beta[j]!, 0);
     let v = 0; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) v += r[a]! * vb[a]![b]! * r[b]!;

@@ -7,6 +7,130 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.34.0 - 2026-12-03
+
+The results of a check of the whole repository: every export compared with R or a reference, R's warnings in every
+result, degenerate inputs as R treats them, a demo that runs any code, and GitHub Actions that run less.
+
+### Added
+
+- **R's warnings in every test, model and fit result** (`warnings`, R's text, each once, in R's order) and passed to the
+  handler once under the called function's name: `lm` from a matrix, the meta package's functions, the time series fits
+  and tests (`arima`, `arima0`, `ar`, `ets`, `stl`, `holtWinters`, the tseries tests, the forecasting methods), the
+  multivariate fits (`cancor`, `princomp`, `sammon`, `isoMDS`, `ca`, `mjca`, `manova`), the summaries of fits
+  (`multinomSummary`, `betaregSummary`, `tobitSummary`, `geeVcov`, ...), the causal functions, emmeans and its
+  summaries, the timeROC family, `glmnet` and `cvGlmnet`, `uniroot`, `mleSummary`, `rqAnova` and others; R's own texts
+  where R warns under the same condition (tseries' "p-value smaller than printed p-value", arima's fixed AR parameters,
+  Match's group sizes, glmnet's small classes, uniroot's non-convergence, ...).
+- camelCase aliases beside R's names: `ranktest`'s `pValue`, `factanal`'s `statistic`, `df` and `pValue`, the `statistic`
+  of `cuminc`'s tests.
+- `ties = "ordered"` in `approx`, `spline` and `splinefun`; `regtest`'s option `ni` (the sample sizes for the predictor
+  `"ninv"`).
+- Types that public signatures already used are now exported (type only): `EtsError`, `EtsTrend`, `EtsSeason` (`/timeseries`),
+  `MleParams` (`/regression`, the former internal `Params` of `mle`), `SurvregTable` (`/tests`), `FnValue` (`/numerics`)
+  and `SmirnovAlternative` (`/distributions`).
+- **Demo:** a [Run] button on every JavaScript code block opens the code in an editable box, runs it in a worker that can
+  be stopped, and shows the result as R prints it, as tables or as a JSON tree; forms for survival, meta-analysis,
+  multivariate analysis, time series, smoothing, models, causal inference, nls, rlm, clm and forecasting; a smoothing
+  tab; figures for every plot-data function; every export in an example compared with R (459 examples), with the
+  reason for every tolerance looser than 1e-8 shown on its card.
+
+### Changed
+
+- An unknown option is a RangeError also in `geeSummary`, `rlmSummary` and `rlmVcov`, which ignored it (CONTRIBUTING's
+  rule; a fix, released as such).
+- As R's meta package: a study with a standard deviation of 0 in `metacont` (and a standard error of 0 in `metagen`, with
+  meta's warnings) gets no weight and is left out of the pooled estimates and k, instead of a weight from the other
+  group's sd (which underestimated its standard error); `trimfill` throws for fewer than three studies (it returned a
+  meaningless result for two); `metacum` and `metainf` give one row per study (a study without weight repeats the row
+  before it, or the overall fit) and pool fits of the Mantel-Haenszel and Peto methods with their own method instead of
+  inverse variance; `metaSubgroup` keeps a subgroup without weighted studies.
+- `mediate`, `simSlopes`, `johnsonNeyman`, `moderatedMediation`, `sammon`, `isoMDS`, `geeAnova`, `coxmeAnova` and
+  `regtest` include the warnings of the fits and computations they use; `clogit`, `ppr`, `pacf` and `survfit` with a
+  Cox fit pass their warnings under their own name, and the functions that never passed them now do.
+- Input without a defined result is an error, as CONTRIBUTING's first rule says (R returns NaN, a limit or an
+  arbitrary value there): `propTest` with no successes or no failures in any group, `metacor` with a correlation of 1,
+  `betareg` with a constant response, `glmnet` with a group of one row or Poisson counts that are all 0, `lmer` with an
+  unbounded REML criterion, `splineDesign` with all knots equal, `powerRocTest` at an AUC of 0 or 1, an effect size of
+  the pwr functions solved at power = significance level, `ma`, `fourier` and `naInterp` where R refuses them, and an
+  unknown `ties` in `approx`, `spline` and `splinefun` (it was taken as "mean").
+- `glmnet` fits a constant column with a coefficient of 0, as R (it threw).
+- `clm`'s `maxIter` counts as R's `clm.control(maxIter)` (one step fewer than before for a given number); the default
+  fit is unchanged, and `maxIter: 0` still evaluates the model at `start`.
+- `balTab` treats every two-valued covariate as binary, as cobalt; `match` with `M` above the size of the other group
+  uses that size, as Matching.
+
+### Fixed
+
+- `qmvnorm` and `qmvt` used the correlations of `sigma` and ignored its standard deviations.
+- The intervals of H and I² for two studies (`heterogeneityIntervals`, `metagen` and the functions built on it) were
+  always NaN; they are given when Q > k, as meta.
+- The standard error of a study whose effect is not defined is NaN (R's NA), not a number: `metamean` with an sd of 0 or
+  (MLN) a negative mean, `metacont`'s ROM with a negative ratio; the prediction interval of one weighted study is NaN.
+- `metabin` with Mantel-Haenszel and DerSimonian-Laird gave a NaN random-effects estimate for one weighted study.
+- `qnbinom` near the largest double returned NaN or Infinity where the answer is finite.
+- `shewhartRules` lists the violating runs in qcc's order; `ocsbCritical` follows R beyond its table (it was up to
+  1.2e-3 off); `minRootModulus` is accurate at multiple roots (it lost half the digits).
+- `polyroot` gives a multiple root as one value repeated; a double root was split into two nearby real roots.
+- `regtest` uses the method and test of the rma fit it is given (it always used REML and z), and its `"ninv"` predictor
+  and `model: "lm"` were wrong; `forecastEts`'s simulated intervals use R's quantile type; `dummyCoef` with `useNa`
+  leaves only the aliased cells NA (whole interaction terms were NA).
+- `glm`'s working residuals lost their digits for fitted values near 1; `clm` could end at the optimum with NaN standard
+  errors on ordinary data; `survreg` and `tobit` took a failed Newton step for convergence; `proj` and `modelTables` of
+  a saturated `aov` gave the rows in reverse order.
+- Degenerate inputs as R treats them (found by comparing about 1,700 such cases with R): `anova` and the dfbetas of a
+  fit without residual degrees of freedom, `rlm`'s standard errors with n = p, `geeglm`'s AR-1 correlation with
+  single-row clusters, `kpssTest` on a constant series (it rejected stationarity), `moodTest` with every value tied,
+  `rma` (DL) with one study, `ar` on a series of zero variance, `stl`'s robust fit of a series with one outlier, `schur`
+  and `eigen` of a zero matrix, `boxCoxLambda` of short series, `nlminb` started at a stationary point, the RR of
+  `pairwise` with every patient an event, `netmeta`'s comparisons with a standard error of 0; R's warnings in `polr`,
+  `clm`, `survdiff`, `covRoc` and `trimWeights` where R warns.
+
+### Tests
+
+- Every export is compared with R or a high-precision reference, and a ledger (`test/comparisons.json`) with a test
+  keeps it so; new comparisons for the multivariate normal and t, the self-starting models, the helpers that were tested
+  only through others, and the plot data; R's values that lived only in `experiments/` moved to oracles that regenerate
+  them; the generator of four metafor fixtures restored.
+- Timing checks scale with the machine and retry, so a loaded runner does not fail them; a missing fixture fails
+  instead of skipping the comparison; known differences that no longer apply fail; loose tolerances tightened or
+  explained.
+- Degenerate inputs (zero variances, constant data, one or two observations, groups, studies or clusters, separation,
+  ties everywhere) compared with R for every area (`test/degenerate134*-*.test.ts`), and every option that no test had
+  compared with R (`test/options134.test.ts`).
+
+### Internal
+
+- GitHub Actions: CI skips changes that no test reads and cancels superseded runs; the release reuses CI's result for
+  the tagged commit; Pages builds only when the site changes, not after a failed release, without the test fixtures.
+- The clean-room check of R experiments has no false positives on a script's own variables, refuses more ways to reach
+  a function's code, and runs in seconds; `r-experiments.yml` checks only the scripts a push changes.
+- `survreg`, `metaAnalysis`, `rmst2`, `sammon`, `ca` and `mjca` formatted like the rest of the code; unused code removed;
+  identical internal helpers shared. No result changes.
+
+### Documentation
+
+- **A check of every document against 1.33.0.** The README's function table is split into the main entry point and
+  the subpath areas (a row that a line break had cut in two is whole again; functions that were missing are added),
+  with a Documentation section; the sizes of `dist/rstats.js` (461 KB gzipped, not 401) and of the area bundles are
+  right in the README, the roadmap and `docs/performance.md` (whose table was 1.4.0's).
+- The roadmap's table of what is done covers 1.29.0 to 1.33.0; `llms.txt` is ordered by subject and names the eight
+  subpath areas and the functions of 1.28.0 to 1.33.0 (and `kenwardRoger` in `/emmeans` instead of "Kenward-Roger is
+  not available"); the API reference's front page has sections for the areas of 1.28.0 to 1.33.0, ordered by subject,
+  and the CDN URL of the current version.
+- The analysis guide has a contents page, language links and links between its chapters; chapter 4 is "Survival
+  analysis". Every document links to its translation.
+- `docs/plotting.md` describes the plot data added after 1.21.0, and its CDN example no longer mixes `dist/rstats.js`
+  with the area bundles.
+- Doc comments: defaults as the code has them (`polr`'s `maxit` and `reltol`, `nlm`'s `fscale`, the multivariate t's
+  `abseps`, `nlminb`'s controls without effect), the fits that emmeans' functions take, `rma`'s parameter names.
+- Every public member has a doc comment (TypeDoc reports no warnings): fields that shared one comment have their own, and the
+  fields of nested result objects are described. `free1wayConfint`'s `test` default is `"Wald"` for a fit penalised by
+  Jeffreys's prior; the defaults of `line`'s `iter` and `alias`'s `complete` and `partial` are written down.
+- Error messages no longer name a version or say "yet": `Grubbs type N is not supported (type 10 only)`, and `rq`, `gee`
+  and `modelTables` messages that said "not supported yet" or "not yet implemented".
+- Two table cells that GitHub split at a `|` inside code are escaped.
+
 ## 1.33.0 - 2026-12-02
 
 ### Added

@@ -25,9 +25,9 @@
     "ja": "外挿規則です (1: NaN、2: 端の値)。両側に共通で指定するか、`[left, right]` の組で指定します。既定: `1` です。1 と 2 以外の値はエラーです (R では 1 以外のすべての値が 2 として扱われます)。"
   },
   "ApproxOptions.ties#summary": {
-    "hash": "4ecca5411162",
-    "en": "How to merge equal x values. Default `\"mean\"`.",
-    "ja": "同じ x の値のまとめ方です。既定: `\"mean\"` です。"
+    "hash": "cd7dc5423815",
+    "en": "How to merge equal x values, or `\"ordered\"` to keep them (sorted x; see {@link Ties}). Default `\"mean\"`.",
+    "ja": "等しい x の値のまとめ方です。`\"ordered\"` を指定するとまとめずに残します (x は整列済み。{@link Ties} を参照)。既定: `\"mean\"` です。"
   },
   "ApproxOptions.xout#summary": {
     "hash": "60c846bd2915",
@@ -129,6 +129,11 @@
     "en": "Coordinates with |x| below this get the step `eps`. Default `sqrt(2.220446e-16 / 7e-7)`.",
     "ja": "|x| がこの値より小さい座標には、ステップ `eps` を使います。既定: `sqrt(2.220446e-16 / 7e-7)` です。"
   },
+  "FnValue#summary": {
+    "hash": "7b714036ff37",
+    "en": "What the objective function of {@link nlm} returns: the value, or the value with its `gradient`.",
+    "ja": "{@link nlm} の目的関数が返すものです: 値、または値と `gradient` です。"
+  },
   "IntegrateOptions#summary": {
     "hash": "d6ac0f9f1aa4",
     "en": "Options for {@link integrate}.",
@@ -190,9 +195,9 @@
     "ja": "{@link nlm} のオプション"
   },
   "NlmOptions.fscale#summary": {
-    "hash": "5ef1c3b99e63",
-    "en": "The typical size of f at the minimum. Default `1`.",
-    "ja": "最小点における f の典型的な大きさです。既定は `1` です。"
+    "hash": "f2f4f61cd05d",
+    "en": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
+    "ja": "最小点における f の典型的な大きさです。既定は 1、または開始点の |f| がそれより小さければその値です (R: 1)。"
   },
   "NlmOptions.gradtol#summary": {
     "hash": "b1ac272fbe7d",
@@ -270,9 +275,9 @@
     "ja": "R の警告"
   },
   "NlminbControl#summary": {
-    "hash": "137ab69b2f53",
-    "en": "The control of {@link nlminb} (R's `control`; the last six are accepted without effect on rStats.js's method).",
-    "ja": "{@link nlminb} の制御です (R の `control`。最後の 6 つは受け付けますが、rStats.js の方法には影響しません)。"
+    "hash": "1bbff0a60e87",
+    "en": "The control of {@link nlminb} (R's `control`; the last seven are accepted without effect on rStats.js's method).",
+    "ja": "{@link nlminb} の制御です (R の `control`。最後の 7 つは受け付けますが、rStats.js の方法には影響しません)。"
   },
   "NlminbControl.absTol#summary": {
     "hash": "243326d437a5",
@@ -645,9 +650,9 @@
     "ja": "`xmin` から `xmax` までの等間隔の点の数です。既定: `3 * x.length` です。"
   },
   "SplineOptions.ties#summary": {
-    "hash": "4ecca5411162",
-    "en": "How to merge equal x values. Default `\"mean\"`.",
-    "ja": "同じ x の値のまとめ方です。既定: `\"mean\"` です。"
+    "hash": "1699096149b9",
+    "en": "How to merge equal x values, or `\"ordered\"` for sorted, distinct x (see {@link Ties}). Default `\"mean\"`.",
+    "ja": "等しい x の値のまとめ方です。`\"ordered\"` を指定すると、整列済みで重複のない x として扱います ({@link Ties} を参照)。既定: `\"mean\"` です。"
   },
   "SplineOptions.xmax#summary": {
     "hash": "62430cd02424",
@@ -675,14 +680,14 @@
     "ja": "`\"fmm\"` (既定)、`\"natural\"`、`\"periodic\"`、`\"monoH.FC\"`、または `\"hyman\"` です。"
   },
   "SplinefunOptions.ties#summary": {
-    "hash": "4ecca5411162",
-    "en": "How to merge equal x values. Default `\"mean\"`.",
-    "ja": "同じ x の値のまとめ方です。既定: `\"mean\"` です。"
+    "hash": "1699096149b9",
+    "en": "How to merge equal x values, or `\"ordered\"` for sorted, distinct x (see {@link Ties}). Default `\"mean\"`.",
+    "ja": "等しい x の値のまとめ方です。`\"ordered\"` を指定すると、整列済みで重複のない x として扱います ({@link Ties} を参照)。既定: `\"mean\"` です。"
   },
   "Ties#summary": {
-    "hash": "6326ae5457dc",
-    "en": "How equal `x` values are merged before interpolating (R's `ties`): `\"mean\"`, `\"min\"` or `\"max\"` of their `y`, or a\nfunction of their `y` values.",
-    "ja": "補間の前に、等しい `x` の値のまとめ方です (R の `ties`)。`\"mean\"`、`\"min\"`、または `\"max\"` は、対応する `y` の平均、最小値、最大値です。または、対応する `y` の値の\n関数です。"
+    "hash": "f36f36ae84e7",
+    "en": "How equal `x` values are merged before interpolating (R's `ties`): `\"mean\"`, `\"min\"` or `\"max\"` of their `y`, or a\nfunction of their `y` values; or `\"ordered\"`: the x values are already sorted, and equal ones are kept, not merged\n(as R). With `\"ordered\"`, x out of order is an error (R assumes the order and returns what its search finds there),\nand so are tied x in {@link spline} and {@link splinefun}, where the spline is not defined (R returns NaN).",
+    "ja": "補間の前に、等しい `x` の値のまとめ方です (R の `ties`)。`\"mean\"`、`\"min\"`、または `\"max\"` は、対応する `y` の平均、最小値、最大値です。または、対応する `y` の値の関数です。あるいは `\"ordered\"` で、x はすでに整列済みとして、等しい値をまとめずに残します (R と同じ)。`\"ordered\"` で x の順序が乱れているときはエラーです (R は順序を仮定し、探索が見つけたものを返します)。{@link spline} と {@link splinefun} で x に同じ値があるときもエラーです。そこではスプラインが定義されません (R は NaN を返します)。"
   },
   "UnirootOptions#summary": {
     "hash": "ed8f9dadcd7e",
@@ -743,6 +748,11 @@
     "hash": "b35dffd6759d",
     "en": "The root found.",
     "ja": "見つかった根です。"
+  },
+  "UnirootResult.warnings#summary": {
+    "hash": "d9bf20da935f",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): `\"_NOT_ converged in maxiter\niterations\"` when Brent's method used its `maxiter` iterations (those extending the interval not counted, as R).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): Brent 法が `maxiter` 回の反復を使い切ったときの `\"_NOT_ converged in maxiter\niterations\"` です (区間を広げる反復は、R と同じく数えません)。"
   },
   "approx#@example": {
     "hash": "f2167be5edf2",
@@ -935,9 +945,19 @@
     "ja": "係数が欠けている場合や無限大の場合 (\"invalid polynomial coefficient\") は RangeError です。"
   },
   "polyroot#summary": {
-    "hash": "1d823936a977",
-    "en": "The (complex) roots of the polynomial z[0] + z[1] x + ... + z[n] x^n. Equivalent to R's `polyroot()`. Returns the real\nand imaginary parts, sorted by increasing modulus (R returns its algorithm's order, roughly the same); roots of a\nzero constant term are exact zeros, trailing zero coefficients are dropped.",
-    "ja": "多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根です。R の `polyroot()` と同等です。実部と虚部を、絶対値の小さい順に並べて返します (R はアルゴリズム固有の順序で返しますが、おおよそ同じです)。定数項が 0 の場合の根は厳密な 0 になり、末尾の 0 の係数は取り除かれます。"
+    "hash": "c82413535f52",
+    "en": "The (complex) roots of the polynomial z[0] + z[1] x + ... + z[n] x^n. Equivalent to R's `polyroot()`. Returns the real\nand imaginary parts, sorted by increasing modulus (R returns its algorithm's order, roughly the same); roots of a\nzero constant term are exact zeros, trailing zero coefficients are dropped. A multiple root (to the rounding of the\ncoefficients) comes as equal copies, as R gives its centre: `polyroot([1, -1.8, 0.81])` is 1/0.9 twice, and two\nroots closer than about 2e-7 of their size are such a double root.",
+    "ja": "多項式 z[0] + z[1] x + ... + z[n] x^n の (複素数の) 根です。R の `polyroot()` と同等です。実部と虚部を、絶対値の小さい順に並べて返します (R はアルゴリズム固有の順序で返しますが、おおよそ同じです)。定数項が 0 の場合の根は厳密な 0 になり、末尾の 0 の係数は取り除かれます。重根 (係数の丸めの範囲で) は、R が重心を返すのと同じく、等しい値のコピーとして返ります: `polyroot([1, -1.8, 0.81])` は 1/0.9 が 2 つで、大きさの約 2e-7 より近い 2 つの根は、そのような重根として扱います。"
+  },
+  "polyroot.im#summary": {
+    "hash": "938342a3cbb4",
+    "en": "The imaginary parts of the roots.",
+    "ja": "根の虚部です。"
+  },
+  "polyroot.re#summary": {
+    "hash": "a86aaa08c430",
+    "en": "The real parts of the roots.",
+    "ja": "根の実部です。"
   },
   "spline#@example": {
     "hash": "f2167be5edf2",

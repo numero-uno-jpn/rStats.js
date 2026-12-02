@@ -59,6 +59,7 @@ import {
   qweibull,
 } from "../src/index.js";
 import { nextDown } from "./helpers/float.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const rel = (a: number, b: number): number => (a === b ? 0 : Math.abs(a - b) / Math.abs(b));
 
@@ -322,10 +323,8 @@ describe("pt, dt and qt with a huge df", () => {
   it("qt is qnorm (R 4.5.2: qt(1.31e-295, 7.19e301, lower.tail = FALSE) = 36.727901113286414; 36.72783758590317 before)", () => {
     expect(qt(1.31e-295, 7.19e301, { lowerTail: false })).toBe(36.727901113286414);
     expect(pt(36.727901113286414, 7.19e301, { lowerTail: false })).toBe(pnorm(36.727901113286414, { lowerTail: false }));
-    // (took about 1 s)
-    const start = performance.now();
-    expect(qt(1.68e-35, 7.19e301)).toBe(qnorm(1.68e-35));
-    expect(performance.now() - start).toBeLessThan(50);
+    // (took about 1 s; well under 1 ms now: the limit is a guard between the two, test/helpers/timing.ts)
+    expect(expectWithin(200, () => qt(1.68e-35, 7.19e301), "qt")).toBe(qnorm(1.68e-35));
     // Far out the tail is not the normal: t = sqrt(df expm1(-2 log p / df))
     const q = -qt(-1e300, 1e308, { logP: true });
     expect(rel(q, Math.sqrt(1e308 * Math.expm1(2e-8)))).toBeLessThan(1e-15);
@@ -515,12 +514,8 @@ describe("gamma, chisq and invgamma with a subnormal parameter", () => {
 });
 
 describe("beta, F, noncentral F and Tukey at huge and subnormal parameters", () => {
-  /** The call's value and its time in ms */
-  const timed = (f: () => number): [number, number] => {
-    const start = performance.now();
-    const v = f();
-    return [v, performance.now() - start];
-  };
+  // The calls that did not return (or took 800 ms) are timed: well under 1 ms to a few ms now, against limits that are
+  // guards between that and the failure (test/helpers/timing.ts)
 
   it("pbeta far above the mass at a shape of 2.6e301 (NaN: the splitting of the continued fraction's divisors overflowed)", () => {
     const [x, a, b] = [1.4897613331026733e-236, 9220.54059054371, 2.5608778622012845e301];
@@ -556,16 +551,13 @@ describe("beta, F, noncentral F and Tukey at huge and subnormal parameters", () 
 
   it("qbeta at a mean of 3.6e-298 (0 after 800 ms; R 4.5.2: 3.0783547683664219e-298, 2.7961046762139912e-298)", () => {
     const [a, b] = [9220.54059054371, 2.5608778622012845e301];
-    const [q, ms] = timed(() => qbeta(5.865506627317276e-49, a, b));
+    const q = expectWithin(200, () => qbeta(5.865506627317276e-49, a, b), "qbeta");
     expect(rel(q, 3.0783547683664219e-298)).toBeLessThan(1e-14);
-    expect(ms).toBeLessThan(100);
     expect(rel(qbeta(-275.4002018147623, a, b, { logP: true }), 2.7961046762139912e-298)).toBeLessThan(1e-14);
   });
 
   it("qbeta(8.7e-285, 1.3e304, 5.9) is 1 (did not return; R 4.5.2 does not converge): 1 - x is about 5e-302", () => {
-    const [q, ms] = timed(() => qbeta(8.695245994573303e-285, 1.326518545361005e304, 5.890954242396564));
-    expect(q).toBe(1);
-    expect(ms).toBeLessThan(100);
+    expect(expectWithin(1000, () => qbeta(8.695245994573303e-285, 1.326518545361005e304, 5.890954242396564), "qbeta")).toBe(1);
   });
 
   it("pbeta's upper tail beside a lower tail of 1.4e-305 is 1 (1 - 5.5e-14; R 4.5.2: 1 and 1.4255049416209152e-305)", () => {
@@ -604,9 +596,8 @@ describe("beta, F, noncentral F and Tukey at huge and subnormal parameters", () 
 
   it("qf at a df2 of 6e302 is the χ² limit (did not return; R 4.5.2: 4.6113445353195029e-287)", () => {
     // mpmath: the quantile of χ²_m / m, 4.6113445353197333e-287
-    const [q, ms] = timed(() => qf(1.8948181757135773e-13, 0.08851774263240042, 6.009378697059168e302));
+    const q = expectWithin(1000, () => qf(1.8948181757135773e-13, 0.08851774263240042, 6.009378697059168e302), "qf");
     expect(rel(q, 4.6113445353197333e-287)).toBeLessThan(1e-14);
-    expect(ms).toBeLessThan(100);
   });
 
   it("pf and qf with df2 = Inf where q df1 is below the normal range (0; R 4.5.2 gives 0 too)", () => {
@@ -617,24 +608,21 @@ describe("beta, F, noncentral F and Tukey at huge and subnormal parameters", () 
 
   it("noncentral qf beyond the doubles is Infinity (did not return; R 4.5.2: Inf)", () => {
     // A subnormal df1 and λ = 1.7e243: F lies beyond the doubles but for the point mass e^(-λ/2) at 0
-    const [q, ms] = timed(() => qf(5.390320876058269e-11, 3.69345607573e-313, 1249.223519976018, { ncp: 1.676553834669942e243 }));
-    expect(q).toBe(Infinity);
-    expect(ms).toBeLessThan(100);
+    expect(expectWithin(1000, () => qf(5.390320876058269e-11, 3.69345607573e-313, 1249.223519976018, { ncp: 1.676553834669942e243 }), "qf")).toBe(Infinity);
   });
 
   it("noncentral qf at a df2 of 1.1e264 is the noncentral χ² limit (did not return; R 4.5.2: Inf)", () => {
     const [m, n, ncp] = [1.052878110723803, 1.1413991322004876e264, 1.6535148456194238e262];
-    const [q, ms] = timed(() => qf(-385.7634988957127, m, n, { ncp, logP: true }));
+    const q = expectWithin(1000, () => qf(-385.7634988957127, m, n, { ncp, logP: true }), "qf");
     // (log W has a spread of 1.3e-132 there)
     expect(q).toBe(qchisq(-385.7634988957127, m, { ncp, logP: true }) / m);
-    expect(ms).toBeLessThan(100);
   });
 
   it("qtukey and ptukey where 1 - W underflows with nranges = 2 (did not return; R 4.5.2: NaN, and -Inf on the log scale)", () => {
     const o = { nranges: 2, lowerTail: false };
-    const [q, ms] = timed(() => qtukey(1.5199556825410626e-287, 3, 46673457704.69311, o));
+    // (about 300 ms: the limit was 500 ms before, which a loaded machine reached)
+    const q = expectWithin(3000, () => qtukey(1.5199556825410626e-287, 3, 46673457704.69311, o), "qtukey");
     expect(rel(ptukey(q, 3, 46673457704.69311, o), 1.5199556825410626e-287)).toBeLessThan(1e-13);
-    expect(ms).toBeLessThan(500);
     // log(1 - (1 - Wc)^2) is log 2 + log Wc to the double (-Infinity before)
     expect(ptukey(54.5, 3, Infinity, { ...o, logP: true })).toBe(Math.LN2 + ptukey(54.5, 3, Infinity, { lowerTail: false, logP: true }));
     // mpmath: log(1 - W) = -745.34197838962728 for k = 3 (with nranges = 2: -744.64883120906734)

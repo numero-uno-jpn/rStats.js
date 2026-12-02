@@ -14,6 +14,7 @@ import {
 import { pmvnorm, pmvt, qmvnorm, qmvt } from "../src/entries/distributions.js";
 import { emmipData, emmPlotData } from "../src/entries/plot.js";
 import { pnorm, ptukey, qtukey } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const o = JSON.parse(readFileSync(new URL("./fixtures/emmeans123edge.json", import.meta.url), "utf8")) as Record<string, any>;
 const num = (v: unknown): number => (v === null || v === "NA" ? NaN : v === "Inf" ? Infinity : v === "-Inf" ? -Infinity : Number(v));
@@ -265,14 +266,25 @@ describe("degenerate inputs and errors", () => {
     expect(s.data.emmean).toEqual([1, 2, 4]);
     for (const v of s.data.SE as number[]) expect(Number.isNaN(v) || v === 0).toBe(true);
   });
-  it("all means of a by group non-estimable: NaN rows, the other group adjusted alone", () => {
+  it("all contrasts of a by group non-estimable (only g1 left in h2): NaN rows, the other group adjusted alone", () => {
     const keep = G.map((g, i) => !(g === "g3" && H[i] === "h2") && !(g === "g2" && H[i] === "h2"));
     const dr = Object.fromEntries(Object.entries(d).map(([kk, v]) => [kk, (v as unknown[]).filter((_, i) => keep[i])])) as typeof d;
     const s = emmSummary(pairs(emmeans(lm("y ~ G * H", dr), "~ G | H")));
-    const h2 = (s.data.H as string[]).map((h, i) => (h === "h2" ? i : -1)).filter((i) => i >= 0);
-    for (const i of h2) if ((s.data.contrast![i] as string).includes("g1") && !(s.data.contrast![i] as string).includes("g2") && !(s.data.contrast![i] as string).includes("g3")) expect(true).toBe(true);
-    expect((s.data["p.value"] as number[]).some((p) => Number.isNaN(p))).toBe(true);
-    expect((s.data["p.value"] as number[]).some((p) => p >= 0 && p <= 1)).toBe(true);
+    const [est, t, df, p] = (["estimate", "t.ratio", "df", "p.value"] as const).map((c) => s.data[c] as number[]);
+    const by = s.data.H as string[];
+    expect(by.filter((h) => h === "h1")).toHaveLength(3);
+    expect(by.filter((h) => h === "h2")).toHaveLength(3);
+    by.forEach((h, i) => {
+      if (h === "h2") {
+        // every contrast of h2 involves g2 or g3
+        expect(est![i], s.data.contrast![i] as string).toBeNaN();
+        expect(p![i], s.data.contrast![i] as string).toBeNaN();
+      } else {
+        // Tukey's adjustment for the three means of h1 alone (the NaN rows of h2 do not enlarge the family)
+        const tukey = ptukey(Math.abs(t![i]!) * Math.SQRT2, 3, df![i]!, { lowerTail: false });
+        expect(Math.abs(p![i]! - tukey), s.data.contrast![i] as string).toBeLessThan(1e-12);
+      }
+    });
   });
   it("identical contrasts (correlation 1): mvt gives the unadjusted p value", () => {
     const s = emmSummary(contrast(emmeans(f, "G"), { a: [1, -1, 0], b: [1, -1, 0] }), { adjust: "mvt" });
@@ -358,18 +370,15 @@ describe("back-transformations at the ends of the scales; sizes", () => {
     const pw = emmSummary(pairs(e));
     expect(pw.data.contrast!.length).toBe(435);
     for (const p of pw.data["p.value"] as number[]) expect(p >= 0 && p <= 1).toBe(true);
-    const t0 = Date.now();
-    const dx = emmSummary(contrast(e, "trt.vs.ctrl"));
-    expect(Date.now() - t0).toBeLessThan(5000);
+    // (about 1 s and 0.3 s; the limits are guards, test/helpers/timing.ts)
+    const dx = expectWithin(20000, () => emmSummary(contrast(e, "trt.vs.ctrl")), "dunnettx");
     for (const p of dx.data["p.value"] as number[]) expect(p >= 0 && p <= 1).toBe(true);
     const n = 1200;
     const S = Array.from({ length: n }, (_, i) => `s${i % 60}`);
     const A = Array.from({ length: n }, (_, i) => `a${i % 3}`);
     const xx = Array.from({ length: n }, (_, i) => Math.cos(i));
     const yy = Array.from({ length: n }, (_, i) => Math.sin(i * 1.7) + (i % 3) + (i % 60) * 0.05);
-    const t1 = Date.now();
-    const s = emmSummary(emmeans(lmer("y ~ A + x + (1 | S)", { S, A, x: xx, y: yy }), "A"));
-    expect(Date.now() - t1).toBeLessThan(10000);
+    const s = expectWithin(10000, () => emmSummary(emmeans(lmer("y ~ A + x + (1 | S)", { S, A, x: xx, y: yy }), "A")), "KR");
     for (const v of s.data.df as number[]) expect(v > 0 && Number.isFinite(v)).toBe(true);
   });
 });

@@ -2,6 +2,7 @@
 // with the exact doubles (mantissa and exponent passed as strings: R on Windows does not round 1e308 correctly).
 import { describe, expect, it } from "vitest";
 import { besselI, besselJ, besselK, besselY } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const scaled = { exponScaled: true };
 const rel = (a: number, b: number): number => Math.abs(a / b - 1);
@@ -26,13 +27,14 @@ describe("review 52", () => {
   });
 
   it("results far out of range return at once (found while fixing SPEC-007)", () => {
-    // e^y was applied in steps of 700: |y| / 700 turns, and none ended at y = -2e308
-    const t0 = performance.now();
-    expect(besselI(1e12, 0)).toBe(Infinity);
-    expect(besselK(1e12, 0)).toBe(0);
-    expect(besselI(1e300, 2)).toBe(Infinity);
-    expect(besselI(1e12, -0.3, scaled)).toBe(besselI(1e12, 0.3, scaled));
-    expect(performance.now() - t0).toBeLessThan(200);
+    // e^y was applied in steps of 700: |y| / 700 turns, and none ended at y = -2e308; well under 1 ms now (the limit
+    // is a guard, test/helpers/timing.ts)
+    expectWithin(1000, () => {
+      expect(besselI(1e12, 0)).toBe(Infinity);
+      expect(besselK(1e12, 0)).toBe(0);
+      expect(besselI(1e300, 2)).toBe(Infinity);
+      expect(besselI(1e12, -0.3, scaled)).toBe(besselI(1e12, 0.3, scaled));
+    }, "far out of range");
     // within range as before
     expect(besselI(700, 0)).toBe(1.5295933476718727e302);
   });

@@ -4,6 +4,7 @@ import { diffStatistic, oddsRatioStatistic, ratioStatistic } from "../src/htest/
 import { arg, defined, htestSuite, loadHTestFixture, type HTestCase } from "./helpers/htest.js";
 import { num, relativeError } from "./helpers/fixture.js";
 import { OddsRatioDistribution, twoSidedPValue, twoSidedPValueUnimodal } from "../src/htest/fisherTest.js";
+import { expectWithin } from "./helpers/timing.js";
 
 type Sub = { expected: HTestCase["expected"]; reason: string } | undefined;
 
@@ -273,16 +274,13 @@ describe("binomDiffCI, binomRatioCI and oddsRatio: roots and boundaries", () => 
   it("computes the closed-form odds ratio methods without the exact interval, within the time limit (audit 3)", () => {
     // wald took 12.2 s and midp 22.1 s here (fisherTest's interval was always computed); counts above 2^31 - 1 threw
     // fisherTest's error for every method
-    let t0 = performance.now();
-    const w = oddsRatio([[8e6, 8e6], [8e6, 8e6 + 7]], { method: "wald" });
-    expect(performance.now() - t0).toBeLessThan(2000);
+    // (20 ms and 5 ms now: the limits are guards between that and the time now, test/helpers/timing.ts)
+    const w = expectWithin(2000, () => oddsRatio([[8e6, 8e6], [8e6, 8e6 + 7]], { method: "wald" }), "wald");
     expect(w.estimate).toBe((8e6 * (8e6 + 7)) / (8e6 * 8e6));
     // the support has 16000001 values: above the limit of the exact methods (2^23, about 6 s)
     expect(() => oddsRatio([[8e6, 8e6], [8e6, 8e6 + 7]])).toThrow(/more than 2\^23/);
     expect(() => oddsRatio([[8e6, 8e6], [8e6, 8e6 + 7]], { method: "fisher" })).toThrow(/more than 2\^23/);
-    t0 = performance.now();
-    const s = oddsRatio([[1e9, 2e9], [3e9, 4e9]], { method: "score" });
-    expect(performance.now() - t0).toBeLessThan(2000);
+    const s = expectWithin(2000, () => oddsRatio([[1e9, 2e9], [3e9, 4e9]], { method: "score" }), "score");
     expect(s.estimate).toBe((1e9 * 4e9) / (2e9 * 3e9));
     expect(s.pValue).toEqual({ midp: 0, fisher: 0, chiSquare: 0 });
     expect(() => oddsRatio([[3e9, 0], [0, 5]], { method: "fisher" })).toThrow(/2\^31 - 1/);

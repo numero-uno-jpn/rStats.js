@@ -1,5 +1,7 @@
 # Analysis guide 6: post-hoc tests after rank tests, agreement and diagnostic accuracy
 
+English | [日本語](../ja/guide/06-posthoc-agreement-diagnosis.md)
+
 A rank test says that groups differ; the next question is which ones. A dose-response study asks from which dose on
 the effect appears. Raters and instruments are compared for agreement, and diagnostic markers for their accuracy,
 before a study is planned. R answers these with PMCMRplus, DescTools, irr, BlandAltmanLeh, pROC and qcc; rStats.js
@@ -178,3 +180,7 @@ ewma(d.slice(0, 25), { newdata: d.slice(25) }).violations;  // 37, 38, 39, 40
 The process went out of control near the end of the new data. `qccPlotData(q)` gives the points with their status
 (in control, beyond the limits, violating run), the center and the limits, and where the new data start;
 `cusumPlotData` and `ewmaPlotData` do the same for the other two charts.
+
+---
+
+Previous: [5. Meta-analysis](05-meta-analysis.md) · [Contents](README.md) · Next: [7. Influence, contingency tables, principal components and two distributions](07-influence-tables-components.md)

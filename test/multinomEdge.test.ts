@@ -1,8 +1,13 @@
 // Edge cases of multinom (1.14.0): R's answers in experiments/multinom114-edge.json; where R breaks down (covariates
 // near 1e+-150 or 1e+-300, a large common offset, weights near 1e+-200) rStats.js is checked for invariance instead.
+//
+// Tolerances: nnet's optimiser stops on a relative change of 1e-8 of the deviance (multinom's default reltol), so R's
+// coefficients are 1e-9 to 1e-6 from the optimum (observed up to 1.3e-6) and are compared to 1e-6 to 1e-5; the deviances,
+// flat at the optimum, to 1e-12.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { multinom } from "../src/entries/regression.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const edge = JSON.parse(readFileSync(new URL("../experiments/multinom114-edge.json", import.meta.url), "utf8")) as Record<string, any>;
 const d = edge.data;
@@ -71,9 +76,8 @@ describe("multinom: weights, columns and levels", () => {
     expect(rel(m.deviance, edge.many.fit.value.deviance)).toBeLessThan(1e-12);
   });
   it("fits 20000 rows quickly, with R's answer", () => {
-    const t0 = performance.now();
-    const f = multinom("y ~ u1 + u2", { y: edge.big.y, u1: edge.big.u1, u2: edge.big.u2 });
-    expect((performance.now() - t0) / 1000).toBeLessThan(5);
+    // (about 0.2 s; the limit is a guard, test/helpers/timing.ts)
+    const f = expectWithin(5000, () => multinom("y ~ u1 + u2", { y: edge.big.y, u1: edge.big.u1, u2: edge.big.u2 }), "20000 rows");
     expect(rel(f.deviance, edge.big.fit.deviance)).toBeLessThan(1e-12);
     rows(edge.big.fit.coef, 2, 3).forEach((row, k) => row.forEach((v, j) => expect(rel(f.coefficients[k]![j]!, v)).toBeLessThan(1e-6)));
   });
@@ -141,9 +145,8 @@ describe("multinom: weights of zero, separation, many coefficients", () => {
   it("fits ten levels with twenty predictors (180 coefficients) quickly, with R's answer", () => {
     const data: Record<string, any> = { y: e2.many.y };
     e2.many.X.forEach((c: number[], j: number) => { data[`v${j + 1}`] = c; });
-    const t0 = performance.now();
-    const f = multinom(`y ~ ${e2.many.X.map((_: unknown, j: number) => `v${j + 1}`).join(" + ")}`, data);
-    expect((performance.now() - t0) / 1000).toBeLessThan(10);
+    // (about 1 to 2 s depending on the load; the limit is a guard, test/helpers/timing.ts)
+    const f = expectWithin(30000, () => multinom(`y ~ ${e2.many.X.map((_: unknown, j: number) => `v${j + 1}`).join(" + ")}`, data), "180 coefficients");
     expect(rel(f.deviance, e2.many.fit.deviance)).toBeLessThan(1e-12);
     rows(e2.many.fit.coef, 9, 21).forEach((row, c) => row.forEach((v, j) => expect(rel(f.coefficients[c]![j]!, v)).toBeLessThan(1e-6)));
   });

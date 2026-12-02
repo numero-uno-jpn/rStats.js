@@ -2,6 +2,7 @@
 // Halekoh, Højsgaard and Yan (2006), and the public-output specification in oracle/gee-behaviour.md.
 // No geepack or R implementation code is used.
 
+import { zeros, dot } from "../internal/denseHelpers.js";
 import { pnorm } from "../distributions/normal.js";
 import { pchisq } from "../distributions/chisq.js";
 import { reported, Warnings, withWarnings, unreported } from "../internal/warnings.js";
@@ -21,6 +22,7 @@ const GEEGLM_KEYS = /* @__PURE__ */ new Set([
 ]);
 const GEEGLM_FAMILY_KEYS = ["family", "link", "variance"] as const;
 const GEEGLM_FAMILY_LINK_KEYS = ["power"] as const;
+const GEE_SUMMARY_KEYS = [] as const;
 const GEE_VCOV_KEYS = ["type"] as const;
 const GEE_PREDICT_KEYS = ["newdata", "type", "newoffset"] as const;
 const GEE_ANOVA_KEYS = ["test"] as const;
@@ -229,6 +231,8 @@ export interface GeeVcovResult {
   columns: string[];
   /** Numeric values in the returned summary table. */
   values: number[][];
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
 }
 
 /** Prediction options for a GEE fit.
@@ -253,10 +257,11 @@ export interface GeeAnovaResult {
   columns: ["Df", "X2", "Pr(>Chi)"];
   /** Numeric values in the returned summary table. */
   values: number[][];
-}
-
-function zeros(n: number, m: number): number[][] {
-  return Array.from({ length: n }, () => new Array<number>(m).fill(0));
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the refits of the smaller
+   * models of a sequential table.
+   */
+  warnings: string[];
 }
 
 function identity(n: number): number[][] {
@@ -303,11 +308,6 @@ function inverse(input: readonly (readonly number[])[]): number[][] {
     }
   }
   return a.map((row, i) => row.slice(n).map((value, j) => value / scale[i]! / scale[j]!));
-}
-function dot(a: readonly number[], b: readonly number[]): number {
-  let s = 0;
-  for (let i = 0; i < a.length; i++) s += a[i]! * b[i]!;
-  return s;
 }
 
 function solve(a: readonly (readonly number[])[], b: readonly number[]): number[] {
@@ -400,6 +400,9 @@ function pairMoments(
       z.n++;
       sums.set(lag, z);
     }
+    // no pairs (clusters of one): no information on alpha, 0 as geepack (and as exchangeable above); the search below
+    // would stop at its first point (1.34.0, experiments/check134-X3-log.md)
+    if (sums.size === 0) return [0];
     let best = 0, bestLoss = Infinity;
     for (let t = -0.99; t <= 0.9900001; t += 0.002) {
       let loss = 0;
@@ -543,6 +546,8 @@ export interface GeeQICResult {
   params: number;
   /** Finite-sample corrected QIC. */
   QICC: number;
+  /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. */
+  warnings: string[];
 }
 
 /**
@@ -560,7 +565,7 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   if (!["independence", "exchangeable", "ar1", "unstructured", "userdefined", "fixed"].includes(corstr)) throw new RangeError("unknown working correlation");
   const requestedStdErr = options["std.err"] as string | undefined;
   if (requestedStdErr !== undefined && requestedStdErr !== "san.se")
-    throw new RangeError(`std.err = "${requestedStdErr}" is not supported yet; use "san.se"`);
+    throw new RangeError(`std.err = "${requestedStdErr}" is not supported; use "san.se"`);
   const stdErr: GeeStdErr = requestedStdErr ?? "san.se";
   const epsilon = options.epsilon ?? 1e-4, maxit = options.maxit ?? 25;
   if (!(epsilon > 0) || !Number.isFinite(epsilon) || !Number.isInteger(maxit) || maxit < 1) throw new RangeError("invalid convergence controls");
@@ -722,7 +727,7 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
 export function geeVcov(fit: GeeResult, options: GeeVcovOptions = {}): GeeVcovResult {
   checkOptions(options, GEE_VCOV_KEYS, "geeVcov"); // generated: option-keys.mjs
   const a = options.type === "naive" ? fit.modelCovariance : fit.covariance;
-  return { rows: fit.columnNames, columns: fit.columnNames, values: a.map((r) => r.slice()) };
+  return reported("geeVcov", { rows: fit.columnNames, columns: fit.columnNames, values: a.map((r) => r.slice()), warnings: fit.warnings.slice() }, fit);
 }
 
 /**
@@ -731,6 +736,7 @@ export function geeVcov(fit: GeeResult, options: GeeVcovOptions = {}): GeeVcovRe
  * @category Regression
  */
 export function geeSummary(fit: GeeResult, options: Record<string, never> = {}): GeeSummaryResult {
+  checkOptions(options, GEE_SUMMARY_KEYS, "geeSummary"); // generated: option-keys.mjs
   const values = fit.coefficients.map((estimate, i) => {
     const se = Math.sqrt(fit.covariance[i]![i]!);
     const z = estimate / se;
@@ -843,18 +849,20 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
     return reported("geeAnova", { rows: ["Model"], columns: ["Df", "X2", "Pr(>Chi)"] as ["Df", "X2", "Pr(>Chi)"],
       values: [[test.df, test.statistic, test.p]], warnings: [] }, fit);
   }
-  const rows: string[] = [], values: number[][] = [];
+  // (the warnings of the refits of the smaller models, as R's anova refits them)
+  const rows: string[] = [], values: number[][] = [], refitWarnings = new Warnings();
   for (let j = 0; j < labels.length; j++) {
     const prefix = labels.slice(0, j + 1);
     const rhs = (fit.model.intercept ? "" : "0 + ") + prefix.join(" + ");
     const formula = fit.model.responseVariable + " ~ " + rhs;
-    const prefixFit = j === labels.length - 1 ? fit : refitForAnova(fit, formula);
+    const prefixFit = j === labels.length - 1 ? fit : unreported(() => refitForAnova(fit, formula));
+    if (prefixFit !== fit) for (const w of prefixFit.warnings) refitWarnings.add(w);
     const indices = prefixFit.model.termAssign.map((a, i) => a === j + 1 ? i : -1).filter((i) => i >= 0);
     const test = waldBlock(prefixFit, indices);
     rows.push(labels[j]!);
     values.push([test.df, test.statistic, test.p]);
   }
-  return reported("geeAnova", { rows, columns: ["Df", "X2", "Pr(>Chi)"] as ["Df", "X2", "Pr(>Chi)"], values, warnings: [] }, fit);
+  return reported("geeAnova", { rows, columns: ["Df", "X2", "Pr(>Chi)"] as ["Df", "X2", "Pr(>Chi)"], values, warnings: refitWarnings.list }, fit);
 }
 
 /**
@@ -884,6 +892,6 @@ export function geeQIC(fit: GeeResult): GeeQICResult {
   const k = new Set(fit.clusterIds.map((v) => String(v))).size;
   // The finite-sample correction counts both mean-model and estimated working-correlation parameters.
   const totalParams = p + fit.alpha.length;
-  return { QIC: qic, QICu: qicu, Q: q, CIC: cic, params: p, QICC: k > totalParams + 1
-    ? qic + 2 * totalParams * (totalParams + 1) / (k - totalParams - 1) : NaN };
+  return reported("geeQIC", { QIC: qic, QICu: qicu, Q: q, CIC: cic, params: p, QICC: k > totalParams + 1
+    ? qic + 2 * totalParams * (totalParams + 1) / (k - totalParams - 1) : NaN, warnings: fit.warnings.slice() }, fit);
 }

@@ -25,9 +25,11 @@ describe("analysis guide 9: optimisation and likelihood", () => {
     // score equation log(a) - digamma(a) = log(mean) - mean(log x)), rStats.js's 1.4e-7
     close(a.estimate, r.nlm.est, 3e-5);
     close(a.estimate.map(Math.exp), [4.717079726541279, 0.13521522557653132], 1e-6);
+    // (the chapter's standard errors, printed to 5 digits)
     close(solve(a.hessian!).map((row, i) => Math.sqrt(row[i]!)), [0.16323, 0.17224], 1e-3);
     close([a.minimum], [r.nlm.min], 1e-10);
     expect(a.code).toBe(r.nlm.code);
+    // (R's Hessian from nlm's finite differences at its own estimate: 1.2e-4 observed)
     close(a.hessian!.flat(), r.nlm.hess, 1e-3);
     const b = nlminb([1, 1], nll, { lower: [1e-8, 1e-8] });
     // within about 1e-7 of the exact optimum, as R's (the stopping point moves with the last digits of Math.log and

@@ -1,5 +1,7 @@
 # Analysis guide 10: spectra and state-space models
 
+English | [日本語](../ja/guide/10-spectra-state-space.md)
+
 A time series can be described by the cycles in it (its spectrum) or by a model of how it evolves (ARMA processes,
 state-space models). R has both in stats: `spec.pgram`, `spectrum`, `cpgram` and `fft` for spectra; `ARMAacf`,
 `ARMAtoMA`, `acf2AR` and `arima.sim` for ARMA processes; `StructTS`, `tsSmooth` and the Kalman functions for
@@ -105,3 +107,7 @@ uses all the data and puts the drop where it happened. The forecast of a local l
 by the level's variance each year. `structTS` fits the series in its own units, so a series in other units (scaled by
 1e−100, or shifted by 1e8) gives the same variances, scaled; `makeArima`, `kalmanLike`, `kalmanRun`, `kalmanSmooth`
 and `kalmanForecast` work on any state-space model.
+
+---
+
+Previous: [9. Optimisation and likelihood](09-optimisation.md) · [Contents](README.md) · Next: [11. Splines, ANOVA tables, free1way and resistant methods](11-splines-anova-free1way.md)

@@ -1,5 +1,7 @@
 # Analysis guide 2: models and estimated marginal means
 
+English | [日本語](../ja/guide/02-models-and-means.md)
+
 After a model is fitted, the questions are usually about means: the mean of each group adjusted for the other
 factors and covariates, the differences between groups with a correction for the number of comparisons, and the same
 on the scale of probabilities or rates for a logistic or Poisson model. R answers them with the emmeans package;
@@ -194,3 +196,7 @@ of drug tests the differences among the drugs within the routes (3 df).
   `exclude`/`include` values are errors (R ignores them).
 
 See [differences from R](../differences-from-r.md#design-choice-estimated-marginal-means) for the full list.
+
+---
+
+Previous: [1. Comparing groups](01-comparing-groups.md) · [Contents](README.md) · Next: [3. Ordinal responses](03-ordinal-responses.md)

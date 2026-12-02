@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { qcc, cusum, ewma, type QccStdDevMethod } from "../src/descriptive/qcc.js";
 import { processCapability, mqcc, medianChart, ocCurves, paretoChart, qccGroups, qccOverdispersionTest } from "../src/descriptive/qccTools.js";
 import { btm, btAbilities, qvcalc, worstErrors } from "../src/models/bradleyterry.js";
+import { expectWithin } from "./helpers/timing.js";
 
 // Edge cases of 1.18.0 (control charts, Bradley-Terry): scales, degenerate data, boundaries and errors.
 const fq = JSON.parse(readFileSync(new URL("./fixtures/qcc.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -47,7 +48,7 @@ describe("control charts: degenerate data and boundaries", () => {
     expect(q.stdDev).toBeNaN();
     expect(q.warnings).toContain("NaNs produced");
   });
-  it("errors", () => {
+  it("control chart errors", () => {
     expect(() => qcc([[1, 2], [null, null], [3, 5]], { type: "xbar" })).toThrow("group sizes must be larger than one");
     expect(() => qcc([1, 2], { type: "p", sizes: [10] })).toThrow("one value per group");
     expect(() => qcc([1, 2], { type: "p" })).toThrow("sizes");
@@ -62,7 +63,8 @@ describe("control charts: degenerate data and boundaries", () => {
     expect(() => processCapability(qcc(bal, { type: "xbar" }), [4])).toThrow("[LSL, USL]");
   });
   it("runs, nsigmas 0, labels, decision interval at the boundary", () => {
-    expect(qcc(x1.slice(0, 6), { type: "xbar.one", runLength: 1 }).violations.violatingRuns).toEqual([1, 2, 3, 4, 5, 6]);
+    // every point is a run of length 1: those above the center (4, 5) first, then those below, as qcc (1.34.0)
+    expect(qcc(x1.slice(0, 6), { type: "xbar.one", runLength: 1 }).violations.violatingRuns).toEqual([4, 5, 1, 2, 3, 6]);
     const z = qcc(x1.slice(0, 6), { type: "xbar.one", nsigmas: 0 });
     expect(z.limits.lcl[0]).toBe(z.limits.ucl[0]);
     expect(qcc(x1.slice(0, 3), { type: "xbar.one", labels: ["a", "b", "c"] }).labels).toEqual(["a", "b", "c"]);
@@ -125,7 +127,7 @@ describe("Bradley-Terry: edge cases", () => {
       expect(rel(p.sigma!, p0.sigma!)).toBeLessThan(1e-12);
     }
   });
-  it("errors", () => {
+  it("Bradley-Terry errors", () => {
     expect(() => btm(D.agg, { ...base, refcat: "Z" })).toThrow("refcat");
     expect(() => btm(D.agg, { ...base, formula: "~ log(x)" })).toThrow("unsupported term");
     expect(() => btm(D.cov3, { ...base, formula: "~ x[..] + (1 | ..)" })).toThrow("predictors");
@@ -201,9 +203,8 @@ describe("third pass: overflow, underflow and size", () => {
       if (a === b) continue;
       c.p1.push(L[a]!); c.p2.push(L[b]!); c.w1.push(1 + (k % 5)); c.w2.push(1 + ((k * 3) % 4));
     }
-    const t0 = performance.now();
-    const big = btm(c, { outcome: ["w1", "w2"], player1: "p1", player2: "p2", levels: L, formula: "~ x[..] + (1 | ..)", predictors: { x: L.map((_, i) => Math.sin(i)) } });
-    expect(performance.now() - t0).toBeLessThan(5000);
+    // (about 1 s; the limit is a guard, test/helpers/timing.ts)
+    const big = expectWithin(20000, () => btm(c, { outcome: ["w1", "w2"], player1: "p1", player2: "p2", levels: L, formula: "~ x[..] + (1 | ..)", predictors: { x: L.map((_, i) => Math.sin(i)) } }), "btm");
     expect(big.sigma).toBeGreaterThan(0);
   });
   it("PQL that falls back to sigma = 0 on separation keeps the glm's warnings", () => {

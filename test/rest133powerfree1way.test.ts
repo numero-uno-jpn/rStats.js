@@ -2,7 +2,7 @@
 // simulated approximation within its noise) against R (experiments/rest133-rfree1way.json, rest133-power-free1way*.json;
 // session 52).
 import { describe, expect, it } from "vitest";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { powerFree1wayTest, rfree1way } from "../src/entries/tests.js";
 import { setSeed } from "../src/entries/distributions.js";
 
@@ -39,6 +39,8 @@ describe("rfree1way: R's draws", () => {
 describe("powerFree1wayTest: the exact expected information (R: simulated, within about 1 %)", () => {
   const near = (a: number, b: number, tol: number): void => expect(Math.abs(a / b - 1), `${a} vs ${b}`).toBeLessThan(tol);
   it("two groups 1:2, one- and two-sided, sig.level, mu; three groups", () => {
+    // R's power is a simulation, so each of its values carries its Monte Carlo error: the tolerances follow the size of
+    // R's run (0.3 % for the long run of R.power, 1.5 to 3 % for the default runs)
     near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power, R.power.power, 0.003);
     near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power, P.p1_4.power, 0.015);
     near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2, alternative: "greater" }).power, P.p1_4_greater.power, 0.015);
@@ -59,11 +61,9 @@ describe("powerFree1wayTest: the exact expected information (R: simulated, withi
     expect(() => powerFree1wayTest(null, { delta: 1 })).toThrow();
     expect(() => powerFree1wayTest(10, { delta: [0.5, 1], alternative: "greater" })).toThrow(/one shift/);
   });
-  it("with many simulations R approaches the exact value (when the long R run is recorded)", () => {
-    if (!existsSync(new URL("../experiments/rest133-power-free1way3.json", import.meta.url))) return;
-    const s = readFileSync(new URL("../experiments/rest133-power-free1way3.json", import.meta.url), "utf8");
-    if (s.trim() === "") return;
-    const L = JSON.parse(s);
+  // (the long R run is committed: a missing or empty file fails here instead of leaving the comparison out)
+  it("with many simulations R approaches the exact value", () => {
+    const L = JSON.parse(readFileSync(new URL("../experiments/rest133-power-free1way3.json", import.meta.url), "utf8"));
     // nsim = 3000: within 0.1 % for every design
     near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power, L.base.power, 0.001);
     near(powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2, alternative: "greater" }).power, L.greater.power, 0.001);

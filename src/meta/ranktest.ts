@@ -27,8 +27,11 @@ export interface RanktestResult {
   tau: number;
   /** Its p-value (exact when there are no ties, else the normal approximation). */
   pval: number;
+  /** Alias of `pval`: the same value. */
+  pValue: number;
   /** Whether the p-value is exact. */
   exact: boolean;
+  /** The warnings of the call (always empty here: the normal-approximation warning for ties is suppressed). */
   warnings: string[];
 }
 
@@ -71,5 +74,5 @@ export function ranktest(x: readonly number[] | RmaResult, options: RanktestOpti
   // exact whenever cor.test can (no ties), whatever k (experiment 5: k = 60 has the exact p)
   const ct = unreported(() => corTest(z, v, { method: "kendall", exact: true }));
   // with ties the normal approximation, without cor.test's warning (R's ranktest gives none: experiment 5)
-  return reported("ranktest", { tau: ct.estimate, pval: ct.pValue, exact: ct.statisticName === "T", warnings: [] }, ct);
+  return reported("ranktest", { tau: ct.estimate, pval: ct.pValue, pValue: ct.pValue, exact: ct.statisticName === "T", warnings: [] }, ct);
 }

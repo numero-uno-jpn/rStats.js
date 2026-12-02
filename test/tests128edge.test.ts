@@ -8,6 +8,7 @@ import {
   varRoc, williamsTest,
 } from "../src/entries/tests.js";
 import { setSeed } from "../src/entries/distributions.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const g3 = ["a", "a", "a", "b", "b", "b", "b", "c", "c", "c"];
 const x3 = [1.1, 2.3, 0.7, 3.1, 4.2, 2.8, 3.9, 5.5, 6.1, 4.8];
@@ -84,10 +85,9 @@ describe("large designs", () => {
     const N = 200000;
     const x = Array.from({ length: N }, (_, i) => Math.sin(i * 0.37) + (i % 5) * 0.01);
     const g = x.map((_, i) => String(i % 5));
-    const t0 = performance.now();
-    const r = kwAllPairsConoverTest(x, g);
+    // (about 0.6 s; the limit is a guard against a quadratic pass over the pairs of 200000 values, test/helpers/timing.ts)
+    const r = expectWithin(10000, () => kwAllPairsConoverTest(x, g), "kwAllPairsConoverTest");
     expect(r.pValue.flat().filter((v) => !Number.isNaN(v)).every((p) => p >= 0 && p <= 1)).toBe(true);
-    expect(performance.now() - t0).toBeLessThan(5000);
     // the exact multivariate t takes about 1 s per comparison on finite df (docs/performance.md): six groups here
     const g6 = Array.from({ length: 60 }, (_, i) => String(i % 6));
     const x6 = g6.map((_, i) => Math.cos(i * 0.71));

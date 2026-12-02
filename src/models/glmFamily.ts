@@ -87,6 +87,11 @@ export interface LinkFunctions {
    * and residuals in that form where the direct one overflows or underflows (see irls in glm.ts)
    */
   muPower?: { c: number; a: number };
+  /**
+   * 1 - g^-1(eta) without the cancellation of 1 - mu (the binomial links): the working residuals of rows fitted near 1
+   * (see glm.ts, reportedWorkingResidual)
+   */
+  linkinvComplement?(eta: number): number;
 }
 
 /** A family resolved to its functions (the counterpart of R's family object). */
@@ -193,7 +198,8 @@ function namedLink(name: GlmLinkName): LinkFunctions {
       return {
         name,
         link: logit,
-        // R's C code clamps |eta| > 30 to the values at eps, a jump (1 - 9.4e-14 at 30, 1 - 2.2e-16 just beyond) that
+        // R's binomial()$linkinv returns the values at eps beyond |eta| = 30 (observed in its output): a jump
+        // (1 - 9.4e-14 at 30, 1 - 2.2e-16 just beyond) that
         // kept fits from their solution. Beyond 30 the exact values (as R's formula within), down to the least double
         // and up to the largest double below 1: mu is never 0 or 1, so the variance stays positive
         linkinv: (e) => {
@@ -210,6 +216,7 @@ function namedLink(name: GlmLinkName): LinkFunctions {
           return t / ((1 + t) * (1 + t));
         },
         etaOk: anyEta,
+        linkinvComplement: (e) => 1 / (1 + Math.exp(e)),
       };
     // probit, cauchit and cloglog: R clamps eta (or mu) to the values at eps and the derivative to eps (Phi(-10) =
     // 7.6e-24 was 2.2e-16); here the exact values, kept within (0, 1) by the least double and the largest double
@@ -221,6 +228,7 @@ function namedLink(name: GlmLinkName): LinkFunctions {
         linkinv: (e) => inUnit(pnorm(e)),
         muEta: (e) => Math.max(dnorm(e), Number.MIN_VALUE),
         etaOk: anyEta,
+        linkinvComplement: (e) => pnorm(-e),
       };
     case "cauchit":
       return {
@@ -229,6 +237,7 @@ function namedLink(name: GlmLinkName): LinkFunctions {
         linkinv: (e) => inUnit(pcauchy1(e, 0, 1, true, false)),
         muEta: (e) => Math.max(dcauchy1(e, 0, 1, false), Number.MIN_VALUE),
         etaOk: anyEta,
+        linkinvComplement: (e) => pcauchy1(e, 0, 1, false, false),
       };
     case "cloglog":
       return {
@@ -241,6 +250,7 @@ function namedLink(name: GlmLinkName): LinkFunctions {
           return Math.max(Math.exp(t) * Math.exp(-Math.exp(t)), Number.MIN_VALUE);
         },
         etaOk: anyEta,
+        linkinvComplement: (e) => Math.exp(-Math.exp(e)),
       };
     default:
       throw new RangeError(`unknown link "${String(name)}"`);

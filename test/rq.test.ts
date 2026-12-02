@@ -296,9 +296,9 @@ describe("quantile regression", () => {
     expect(summary.covariance![2]).toHaveLength(2);
     const singleFit = rq("y ~ x", data, { tau: 0.5 });
     for (const se of ["iid", "ker", "boot"] as const)
-      expect(() => rqSummary(singleFit, { se: se as never })).toThrow(`se = "${se}" is not supported yet; use "rank" or "nid"`);
+      expect(() => rqSummary(singleFit, { se: se as never })).toThrow(`se = "${se}" is not supported; use "rank" or "nid"`);
     expect(() => rqSummary(singleFit, { se: "rank", iid: false } as never))
-      .toThrow('se = "rank", iid = false is not supported yet; omit iid or use se = "nid"');
+      .toThrow('se = "rank", iid = false is not supported; omit iid or use se = "nid"');
   });
 
   it("computes a Wald test for equality of slopes across quantiles", () => {

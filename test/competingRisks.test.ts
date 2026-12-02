@@ -162,6 +162,7 @@ describe("competing risks", () => {
           if (got === undefined) { mismatches.push(`#${index} tests[${j}]: missing`); return; }
           equal(mismatches, index, `tests[${j}].cause`, got.cause, expected.cause);
           compare(mismatches, index, `tests[${j}].df`, got.df, expected.df);
+          if (!Object.is(got.statistic, got.stat)) mismatches.push(`#${index} tests[${j}]: statistic is not the alias of stat`);
           if (known.includes("gray-singular-covariance")) {
             if (!Number.isNaN(got.stat) || !Number.isNaN(got.pValue)) {
               mismatches.push(`#${index} tests[${j}]: singular contrast must return NaN statistic and p-value`);

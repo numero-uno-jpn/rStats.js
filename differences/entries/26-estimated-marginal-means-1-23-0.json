@@ -109,6 +109,253 @@
       ]
     },
     {
+      "id": "D0952",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`maxpts` of `pmvnorm`, `pmvt`, `qmvnorm` and `qmvt`** is the largest number of points per random shift (12 shifts; the default about 83,000, 1e6 in all); mvtnorm's `maxpts` is the largest number of function values in all (default 25,000). The same number gives rStats.js 12 times the budget.",
+        "ja": "- **`pmvnorm`・`pmvt`・`qmvnorm`・`qmvt` の `maxpts`** はランダムシフト 1 つあたりの最大点数です (12 シフト。既定は約 83,000 で総数 1e6)。mvtnorm の `maxpts` は関数値の総数の上限です (既定 25,000)。同じ数なら rStats.js の予算は 12 倍です。"
+      },
+      "functions": [
+        "pmvnorm",
+        "pmvt",
+        "qmvnorm",
+        "qmvt"
+      ],
+      "rFunctions": [
+        "mvtnorm::pmvnorm",
+        "mvtnorm::pmvt",
+        "mvtnorm::qmvnorm",
+        "mvtnorm::qmvt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/options134.R",
+        "test/options134.test.ts",
+        "experiments/check134-X2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:mvtnorm",
+        "topic:interface",
+        "topic:random"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface"
+        ]
+      }
+    },
+    {
+      "id": "D0951",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **The default `tail` of `qmvnorm` and `qmvt`** is \"both.tails\"; mvtnorm's is \"lower.tail\". Kept for compatibility (changing it would change the results of existing calls); pass `tail: \"lower.tail\"` for R's default.",
+        "ja": "- **`qmvnorm` と `qmvt` の `tail` の既定**は \"both.tails\" です。mvtnorm の既定は \"lower.tail\" です。互換性のために残しています (変えると既存の呼び出しの結果が変わります)。R の既定にするには `tail: \"lower.tail\"` を渡します。"
+      },
+      "functions": [
+        "qmvnorm",
+        "qmvt"
+      ],
+      "rFunctions": [
+        "mvtnorm::qmvnorm",
+        "mvtnorm::qmvt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/mvt.test.ts",
+        "experiments/check134-B-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:mvtnorm",
+        "topic:interface"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface"
+        ],
+        "remove": [
+          "topic:tail"
+        ]
+      }
+    },
+    {
+      "id": "D0950",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`pmvnorm`, `pmvt`, `qmvnorm` and `qmvt` against high-precision references** (mvtnorm's exact bivariate values, TVPACK, Miwa, integrals for equicorrelated matrices, closed forms for singular ones; `oracle/mvt.R`): rStats.js's deterministic lattice rule (D0837; default `abseps` 1e-6, 1e-5 for the quantiles) is within 3.1e-6 for the probabilities and 4.4e-5 relative for the quantiles; mvtnorm's randomised integration (abseps 1e-3, its quantiles solved to ptol 1e-3) is off by up to 3.3e-4 and 2.7e-3. rStats.js is the closer in every case.",
+        "ja": "- **高精度の参照値と比べた `pmvnorm`・`pmvt`・`qmvnorm`・`qmvt`** (mvtnorm 自身の 2 次元の正確な値、TVPACK、Miwa、等相関の行列の積分、特異な行列の閉じた式。`oracle/mvt.R`): rStats.js の決定的な格子法 (D0837。既定の `abseps` は 1e-6、分位点は 1e-5) は確率で 3.1e-6 以内、分位点で相対 4.4e-5 以内です。mvtnorm の乱数による積分 (abseps 1e-3、分位点は ptol 1e-3 で解く) は最大 3.3e-4 と 2.7e-3 ずれます。どのケースでも rStats.js の方が参照値に近いです。"
+      },
+      "functions": [
+        "pmvnorm",
+        "pmvt",
+        "qmvnorm",
+        "qmvt"
+      ],
+      "rFunctions": [
+        "mvtnorm::pmvnorm",
+        "mvtnorm::pmvt",
+        "mvtnorm::qmvnorm",
+        "mvtnorm::qmvt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/mvt.R",
+        "test/mvt.test.ts",
+        "experiments/check134-B-mvt1.R",
+        "experiments/check134-B-log.md",
+        "experiments/check134-fix-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:mvtnorm",
+        "topic:degenerate",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D0949",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`pmvt` and `qmvt` with a non-integer df**: mvtnorm's `pmvt` and `qmvt` take an integer `df` only (\"'df' is not an integer\"); rStats.js integrates over the chi distribution for any df > 0 (df 5.5 and 7.3: within 3.2e-7 of the integrals computed with R's `integrate()`).",
+        "ja": "- **整数でない df の `pmvt` と `qmvt`**: mvtnorm の `pmvt`・`qmvt` は整数の `df` しか受け付けません (\"'df' is not an integer\")。rStats.js は任意の df > 0 で χ 分布について積分します (df 5.5・7.3 で、R の `integrate()` で計算した積分と 3.2e-7 以内)。"
+      },
+      "functions": [
+        "pmvt",
+        "qmvt"
+      ],
+      "rFunctions": [
+        "mvtnorm::pmvt",
+        "mvtnorm::qmvt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check134-B-mvt1.R",
+        "experiments/check134-B-mvt1.json",
+        "experiments/check134-B-log.md",
+        "oracle/mvt.R",
+        "test/mvt.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:mvtnorm",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:validation"
+        ]
+      }
+    },
+    {
       "id": "D0838",
       "kind": "item",
       "section": {

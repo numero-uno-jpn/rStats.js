@@ -95,7 +95,10 @@ export interface QccOptions {
 export interface QccViolations {
   /** The points above the upper limit, in order, then those below the lower limit (as qcc). */
   beyondLimits: number[];
-  /** The points that are the `runLength`-th or a later point of a run strictly on one side of the center. */
+  /**
+   * The points that are the `runLength`-th or a later point of a run strictly on one side of the center: those above
+   * the center first, then those below, each in order (as qcc).
+   */
   violatingRuns: number[];
 }
 
@@ -392,8 +395,9 @@ function limitsAt(type: QccType, center: number | number[], sd: number | number[
 
 /**
  * The points out of control of charted statistics: those beyond the limits and those in long runs on one side of the
- * center. The limits are one pair for all points or one per point. An NA statistic is left out of both lists (qcc puts
- * NA into them) and ends a run.
+ * center. The limits are one pair for all points or one per point. Each list has the points above (the upper limit,
+ * the center) first and then those below, each in time order, as qcc. An NA statistic is left out of both lists (qcc
+ * puts NA into them) and ends a run.
  *
  * Equivalent to `qcc::shewhart.rules()` in R.
  * @category Descriptive statistics
@@ -409,7 +413,7 @@ export function shewhartRules(
   const runLength = options.runLength ?? 7;
   const lim = (i: number): [number, number] =>
     limits.lcl.length === 1 ? [limits.lcl[0]!, limits.ucl[0]!] : [limits.lcl[i]!, limits.ucl[i]!];
-  const above: number[] = [], below: number[] = [], runs: number[] = [];
+  const above: number[] = [], below: number[] = [], runsAbove: number[] = [], runsBelow: number[] = [];
   let side = 0, length = 0;
   statistics.forEach((v, i) => {
     const [l, u] = lim(i);
@@ -419,9 +423,11 @@ export function shewhartRules(
     const s = Number.isNaN(v) ? 0 : Math.sign(v - c);
     if (s !== 0 && s === side) length++;
     else { side = s; length = s === 0 ? 0 : 1; }
-    if (length >= runLength) runs.push(i + 1);
+    if (length >= runLength) (s > 0 ? runsAbove : runsBelow).push(i + 1);
   });
-  return { beyondLimits: [...above, ...below], violatingRuns: runs };
+  // both lists as qcc's: the points above (the center) first, then those below, each in time order
+  // (experiments/check134-fix-log.md, 1d)
+  return { beyondLimits: [...above, ...below], violatingRuns: [...runsAbove, ...runsBelow] };
 }
 
 const GEOM_WARNING = "The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.";

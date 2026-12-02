@@ -1,5 +1,7 @@
 # Analysis guide 5: meta-analysis
 
+English | [日本語](../ja/guide/05-meta-analysis.md)
+
 A meta-analysis pools the results of several studies: what the effect is on average, how much it varies between
 studies, what explains the variation, and whether the studies that were published give a biased picture. R answers
 these with metafor (`escalc`, `rma`, `rma.mh`, `rma.peto`, `rma.glmm`, `rma.mv`, `robust`, `vcalc`, `ranktest`,
@@ -139,3 +141,7 @@ regtest(f);   // Egger's test z = -0.80333, p = 0.42178
 
 Neither test points to asymmetry of the funnel plot here; with 13 trials they have little power, and the heterogeneity
 (section 1) is the more important finding.
+
+---
+
+Previous: [4. Survival analysis](04-survival.md) · [Contents](README.md) · Next: [6. Post-hoc tests after rank tests, agreement and diagnostic accuracy](06-posthoc-agreement-diagnosis.md)

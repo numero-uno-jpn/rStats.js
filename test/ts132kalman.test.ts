@@ -1,10 +1,10 @@
 // 1.32.0: makeArima and the Kalman functions against R (experiments/ts132-kalman5.json, ts132-kalman7.json,
 // ts132-log.md 7; Decisions 14-15).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { kalmanForecast, kalmanLike, kalmanRun, kalmanSmooth, makeArima, type StateSpaceModel } from "../src/timeseries/kalman.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const load = (f: string): any => JSON.parse(readFileSync(new URL(`../experiments/${f}.json`, import.meta.url), "utf8"));
+const load = (f: string): any => experimentR(f);
 const K5 = load("ts132-kalman5"), K7 = load("ts132-kalman7");
 const close = (a: number[], b0: unknown, tol = 1e-13, what = ""): void => {
   const b = [b0].flat() as number[];

@@ -270,11 +270,12 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `ndiffs(test = \"pp\")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current one);\n  `ocsbTest` with a lag method compares the lags 0..maxlag and uses the chosen one (forecast reports and uses one lag\n  less).",
-        "ja": "- `ndiffs(test = \"pp\")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。\n  ラグの選び方を指定した `ocsbTest` は 0..maxlag を比べ、選んだラグを使います (forecast は 1 つ少ないラグを報告し使います)。"
+        "en": "- `ndiffs(test = \"pp\")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current one);\n  `ocsbTest` with a lag method compares the lags 0..maxlag and uses the chosen one (forecast reports and uses one lag\n  less), so `nsdiffs(test = \"ocsb\", maxD = 2)` can difference once more than R (2 against 1 in the 1.34.0 check, with the\n  lag 3 chosen where R uses 2).",
+        "ja": "- `ndiffs(test = \"pp\")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。\n  ラグの選び方を指定した `ocsbTest` は 0..maxlag を比べ、選んだラグを使います (forecast は 1 つ少ないラグを報告し使います)。そのため\n  `nsdiffs(test = \"ocsb\", maxD = 2)` は R より 1 回多く差分を取ることがあります (1.34.0 の点検の例で 2 対 1。rStats.js はラグ 3、R はラグ 2)。"
       },
       "functions": [
         "ndiffs",
+        "nsdiffs",
         "ocsbTest"
       ],
       "rFunctions": [],
@@ -292,13 +293,16 @@
         "R006",
         "R007"
       ],
-      "evidence": [],
+      "evidence": [
+        "oracle/options134.R",
+        "test/options134.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "note": ""
+        "date": "2026-12-02",
+        "note": "1.34.0 check: the consequence for nsdiffs added"
       },
       "notes": "",
       "tags": [
@@ -321,12 +325,13 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives\n  each quarter its share; `hw(initial = \"simple\")`'s intervals use the model's beta; `thetaf` with a seasonal\n  adjustment reseasonalises the interval bounds and gives the residuals y - fitted.",
-        "ja": "- `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。\n  `hw(initial = \"simple\")` の区間は模型の beta を使います。季節調整のある `thetaf` は区間の端を季節に戻し、残差は\n  y − 当てはめ値です。"
+        "en": "- `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives\n  each quarter its share; `holt(initial = \"simple\")`'s and `hw(initial = \"simple\")`'s intervals use the model's beta (R puts Holt-Winters' beta* into the ets variance); `thetaf` with a seasonal\n  adjustment reseasonalises the interval bounds and gives the residuals y - fitted.",
+        "ja": "- `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。\n  `holt(initial = \"simple\")` と `hw(initial = \"simple\")` の区間は模型の beta を使います (R は Holt-Winters の beta* を ets の分散に入れます)。季節調整のある `thetaf` は区間の端を季節に戻し、残差は\n  y − 当てはめ値です。"
       },
       "functions": [
         "croston",
         "easter",
+        "holt",
         "hw",
         "thetaf"
       ],
@@ -348,16 +353,17 @@
         "R042"
       ],
       "evidence": [
-        "experiments/issue579-round3.md"
+        "experiments/issue579-round3.md",
+        "experiments/check134-F2-log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "note": ""
+        "date": "2026-12-02",
+        "note": "1.34.0 check: holt added beside hw"
       },
-      "notes": "",
+      "notes": "holt added in the 1.34.0 check (demo examples, experiments/check134-F2-log.md): the same symptom as hw (95% upper limit 6.5e-3 off for Nile's first 40 years, h = 2, the means within 5e-7); that its cause is the same as hw's was presumed from the output, not confirmed.",
       "tags": [
         "area:time-series",
         "topic:dates-calendar",
@@ -745,6 +751,61 @@
       ]
     },
     {
+      "id": "D0957",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`ets` with missing values among the first observations** gives no warning; forecast's ets warns \"1 missing value deleted\" when one of the first 10 observations, which it uses for the initial states, is missing. rStats.js interpolates the missing values for the initial states (D0812), so R's condition does not arise.",
+        "ja": "- **最初の観測に欠測がある `ets`** は警告しません。forecast の ets は、初期状態に使う最初の 10 個の観測に欠測があると \"1 missing value deleted\" と警告します。rStats.js は初期状態のために欠測を補間する (D0812) ので、R の条件が起きません。"
+      },
+      "functions": [
+        "ets"
+      ],
+      "rFunctions": [
+        "forecast::ets"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check134-C-ts.R",
+        "experiments/check134-C-ts2.R",
+        "experiments/check134-C-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0813",
       "kind": "item",
       "section": {
@@ -793,6 +854,60 @@
         "pkg:base-r",
         "topic:convergence",
         "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D0970",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`stlm` with an `etsModel` that is not three letters with \"N\" as the season** (such as \"MAdN\") is an error; R warns that the model must be non-seasonal, replaces the third character and fits the result (\"MAdN\" gives ETS(M,A,N)).",
+        "ja": "- **季節が \"N\" の 3 文字でない `etsModel` の `stlm`** (\"MAdN\" など) はエラーです。R は非季節でなければならないと警告し、3 文字目を置き換えて当てはめます (\"MAdN\" は ETS(M,A,N))。"
+      },
+      "functions": [
+        "stlm"
+      ],
+      "rFunctions": [
+        "forecast::stlm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/options134.R",
+        "test/options134.test.ts",
+        "experiments/check134-X2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:validation"
       ]
     },
     {
@@ -847,6 +962,309 @@
       ]
     },
     {
+      "id": "D0996",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`runsTest` of a series with one value** is an error (the test needs two values); R's runs.test of a factor with an unused second level returns NaN.",
+        "ja": "- **1 種類の値だけの系列の `runsTest`** はエラーです (検定には 2 種類の値が要ります)。R の runs.test は使われない第 2 水準のある factor で NaN を返します。"
+      },
+      "functions": [
+        "runsTest"
+      ],
+      "rFunctions": [
+        "tseries::runs.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-ts2.R",
+        "experiments/degenerate134c-ts2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-ts2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:tseries",
+        "topic:degenerate",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ],
+        "remove": [
+          "topic:large"
+        ]
+      }
+    },
+    {
+      "id": "D0995",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`boxCoxLambda` of a constant series with `method: \"loglik\"`**: the residual sums of squares are rounding residue, so the maximum on the grid is an accident (R −0.6, rStats.js −0.8).",
+        "ja": "- **定数の系列の `boxCoxLambda` (`method: \"loglik\"`)**: 残差平方和は丸めの残りなので、格子上の最大は偶然です (R は −0.6、rStats.js は −0.8)。"
+      },
+      "functions": [
+        "boxCoxLambda"
+      ],
+      "rFunctions": [
+        "forecast::BoxCox.lambda"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-ts2.R",
+        "experiments/degenerate134c-ts2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-ts2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D0994",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`arima0` of ARIMA(0, 1, 0) without a mean** (no parameter to estimate): R fails (\"all parameters were fixed\"); rStats.js returns the fit (sigma2 and the log-likelihood), as `arima`.",
+        "ja": "- **平均なしの ARIMA(0, 1, 0) の `arima0`** (推定する母数がない): R は失敗します (\"all parameters were fixed\")。rStats.js は `arima` と同じく fit (sigma2 と対数尤度) を返します。"
+      },
+      "functions": [
+        "arima0"
+      ],
+      "rFunctions": [
+        "arima0"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134c-ts2.R",
+        "experiments/degenerate134c-ts2.json",
+        "experiments/check134-X3c-log.md",
+        "test/degenerate134c-ts2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
+      "id": "D0980",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`holtWinters` on a series it fits exactly** (a constant, or a line with `gamma: false`): the SSE is 0 for every smoothing parameter; R's L-BFGS-B fails and keeps its start 0.3 with the warning \"optimization difficulties: ERROR: ABNORMAL_TERMINATION_IN_LNSRCH\", rStats.js returns a minimiser without a warning.",
+        "ja": "- **厳密に当てはまる系列の `holtWinters`** (定数、または `gamma: false` で直線): SSE はどの平滑化定数でも 0 です。R の L-BFGS-B は失敗して初期値 0.3 のまま警告 \"optimization difficulties: ERROR: ABNORMAL_TERMINATION_IN_LNSRCH\" を出し、rStats.js は警告なしで最小点の 1 つを返します。"
+      },
+      "functions": [
+        "holtWinters"
+      ],
+      "rFunctions": [
+        "HoltWinters"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134-ts.R",
+        "experiments/degenerate134-ts.json",
+        "experiments/check134-X3-log.md",
+        "test/degenerate134-ts.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D0972",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`tsoutliers` and `tsclean` with adjacent outliers in a seasonal series**: forecast's first pass does not follow its documented rule: USAccDeaths with months 10, 40 and 41 scaled by 1.6, 0.5 and 0.55 gives 10 and 40 with `iterate = 1`, although the remainder of 41 (-3950, from R's own robust mstl and supsmu) is far beyond the fence (-1223); three adjacent outliers give none. rStats.js applies the rule (10, 40 and 41 with `iterate: 1`; with 2 and 3 both give 10, 40 and 41). The 3e-3 difference of `tsclean` on the same series with missing values (`replaceMissing: false`) seems to have the same cause.",
+        "ja": "- **隣り合う外れ値のある季節系列での `tsoutliers` と `tsclean`**: forecast の 1 回目は文書の規則どおりではありません。USAccDeaths の 10・40・41 月を 1.6・0.5・0.55 倍すると `iterate = 1` で 10・40 だけを返します (41 の残差は R 自身の robust な mstl と supsmu で -3950 で、柵 -1223 をはるかに越えます)。3 つ並ぶと何も返しません。rStats.js は規則どおりです (`iterate: 1` で 10・40・41。2・3 では両者とも 10・40・41)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) の 3e-3 の差も同じ原因と思われます。"
+      },
+      "functions": [
+        "tsoutliers",
+        "tsclean"
+      ],
+      "rFunctions": [
+        "forecast::tsoutliers",
+        "forecast::tsclean"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "undecided",
+        "basis": "from R's output only: the first pass misses a remainder far beyond the fence that R's own mstl and supsmu give; not settled without reading forecast's source"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check134-X2-probe3.R",
+        "experiments/check134-X2-probe3.json",
+        "experiments/check134-X2-probe4.R",
+        "experiments/check134-X2-probe4.json",
+        "experiments/check134-X2-log.md",
+        "oracle/options134.R",
+        "test/options134.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:missing"
+      ],
+      "tagEdits": {
+        "remove": [
+          "pkg:outliers",
+          "topic:convergence",
+          "topic:scale"
+        ]
+      }
+    },
+    {
       "id": "D0815",
       "kind": "item",
       "section": {
@@ -861,8 +1279,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `netmeta`: a network without heterogeneity degrees of freedom reports tau2 as NaN (R's NA); missing TE / seTE and\n  seTE <= 0 are errors (R drops those comparisons with a warning).",
-        "ja": "- `netmeta`: 異質性の自由度のない網では tau2 を NaN とします (R の NA)。TE・seTE の欠損と seTE ≤ 0 はエラーです\n  (R はその比較を警告付きで除きます)。"
+        "en": "- `netmeta`: a network without heterogeneity degrees of freedom reports tau2 as NaN (R's NA). A comparison with a missing\n  TE or seTE or with a seTE of 0 is left out with netmeta's warning, as R (an error before 1.34.0); a negative seTE or an\n  infinite TE is an error here.",
+        "ja": "- `netmeta`: 異質性の自由度のない網では tau2 を NaN とします (R の NA)。TE・seTE の欠損した比較と seTE が 0 の比較は、R と\n  同じく netmeta の警告付きで除きます (1.34.0 より前はエラー)。負の seTE と無限大の TE はエラーです。"
       },
       "functions": [
         "netmeta"
@@ -879,13 +1297,19 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/degenerate134b-netmeta.R",
+        "experiments/degenerate134b-netmeta.json",
+        "experiments/check134-X3b-log.md",
+        "test/degenerate134b-netmeta.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: missing TE/seTE and seTE 0 are left out with netmeta's warning, as R (X3b)"
       },
       "notes": "",
       "tags": [
@@ -895,6 +1319,267 @@
         "topic:output",
         "topic:validation"
       ]
+    },
+    {
+      "id": "D0967",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`netleague`'s defaults** are `bracket: \"(\"` and `separator: \" to \"` (\"est (lower to upper)\"); netmeta's are \"[\" and \"; \" (meta's settings). Given these, the strings are R's.",
+        "ja": "- **`netleague` の既定**は `bracket: \"(\"`・`separator: \" to \"` (\"est (lower to upper)\") です。netmeta の既定は \"[\" と \"; \" (meta の設定) です。それらを渡せば文字列は R と同じです。"
+      },
+      "functions": [
+        "netleague"
+      ],
+      "rFunctions": [
+        "netmeta::netleague"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/options134.R",
+        "test/options134.test.ts",
+        "experiments/check134-X2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:netmeta",
+        "topic:interface",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface",
+          "topic:output"
+        ]
+      }
+    },
+    {
+      "id": "D0964",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **A meta-analysis in which no study has weight** (every sd 0 in `metacont` or `metamean`, every seTE 0 in `metagen`, every estimate NA) is an error (\"meta: no study with a finite estimate and standard error\"); meta returns k = 0 with NA everywhere.",
+        "ja": "- **どの研究にも重みがないメタ分析** (`metacont`・`metamean` で sd がすべて 0、`metagen` で seTE がすべて 0、推定値がすべて NA) はエラーにします (\"meta: no study with a finite estimate and standard error\")。meta は k = 0 ですべて NA を返します。"
+      },
+      "functions": [
+        "metacont",
+        "metagen",
+        "metamean"
+      ],
+      "rFunctions": [
+        "meta::metacont",
+        "meta::metagen",
+        "meta::metamean"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check134-meta1.R",
+        "experiments/check134-meta-log.md",
+        "experiments/check134-meta2-log.md",
+        "test/meta134.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:degenerate",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ],
+        "remove": [
+          "topic:weights"
+        ]
+      }
+    },
+    {
+      "id": "D0963",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`trimfill` with fewer than three studies with weight** throws a RangeError (\"trimfill: minimal number of three studies for trim-and-fill method\"); meta's trimfill warns \"Minimal number of three studies for trim-and-fill method\" and returns NULL.",
+        "ja": "- **重みのある研究が 3 未満の `trimfill`** は RangeError にします (\"trimfill: minimal number of three studies for trim-and-fill method\")。meta の trimfill は \"Minimal number of three studies for trim-and-fill method\" と警告して NULL を返します。"
+      },
+      "functions": [
+        "trimfill"
+      ],
+      "rFunctions": [
+        "meta::trimfill"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check134-meta2.R",
+        "experiments/check134-meta3.R",
+        "experiments/check134-meta-log.md",
+        "test/meta134.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:degenerate",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ],
+        "remove": [
+          "topic:weights"
+        ]
+      }
+    },
+    {
+      "id": "D0962",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **`metacont` with `sm: \"ROM\"` and `metamean` with `sm: \"MLN\"` at a mean of 0**: meta gives the study TE -Inf and no weight but counts it in k: Q's df and tau2 leave it out, while the prediction interval's df (k - 1), Hartung-Knapp's df and scale (divided by k - 1) and the subgroups' df.Q.w count it, and trimfill fails (\"NA/NaN/Inf in foreign function call\"). rStats.js leaves the study out of k (k one less), so its prediction and Hartung-Knapp intervals are those of the meta-analysis without the study (Q, tau2 and the pooled estimates are R's).",
+        "ja": "- **平均 0 の研究がある `sm: \"ROM\"` の `metacont` と `sm: \"MLN\"` の `metamean`**: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と tau2 はその研究を除くのに、予測区間の自由度 (k - 1)、Hartung-Knapp の自由度と尺度 (k - 1 で割る)、部分群の df.Q.w は数え、trimfill は止まります (\"NA/NaN/Inf in foreign function call\")。rStats.js はその研究を k に数えない (k が 1 少ない) ので、予測区間と Hartung-Knapp の区間はその研究を除いたメタ分析のものになります (Q・tau2・併合値は R と同じ)。"
+      },
+      "functions": [
+        "metacont",
+        "metamean"
+      ],
+      "rFunctions": [
+        "meta::metacont",
+        "meta::metamean"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from R's output only: the same study is left out of Q's df and tau2 but counted in the df of the prediction and Hartung-Knapp intervals (experiments/check134-meta1.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check134-meta1.R",
+        "experiments/check134-meta1.json",
+        "experiments/check134-meta-log.md",
+        "oracle/meta134.R",
+        "test/meta134.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:degenerate",
+        "topic:intervals"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ],
+        "remove": [
+          "topic:weights"
+        ]
+      }
     },
     {
       "id": "D0816",

@@ -23,8 +23,9 @@ export interface OrdinalProbDataOptions {
   at?: Record<string, number | string | boolean>;
   /** Number of points along a covariate. Default 101. */
   n?: number;
-  /** The range of the covariate. Default: the data's range. */
+  /** The start of the range of the covariate. Default: the data's minimum. */
   from?: number;
+  /** The end of the range of the covariate. Default: the data's maximum. */
   to?: number;
   /** `"prob"` (default): P(Y = j); `"cum.prob"`: P(Y ≤ j). */
   type?: "prob" | "cum.prob";
@@ -39,10 +40,15 @@ export interface OrdinalProbDataOptions {
  */
 export interface OrdinalProbRow {
   [key: string]: number | string | boolean;
+  /** The value of the variable: a number along a covariate, the level's name for a factor. */
   x: number | string;
+  /** The response category's name. */
   category: string;
+  /** The probability of the category (or the cumulative probability with `type: "cum.prob"`). */
   prob: number;
+  /** The lower limit of the confidence band (NaN where there is none). */
   lower: number;
+  /** The upper limit of the confidence band (NaN where there is none). */
   upper: number;
 }
 
@@ -137,5 +143,20 @@ export function ordinalProbData(fit: ClmResult | ClmmResult | PolrResult, variab
     if (type === "cum.prob") probs = probs.map((r) => { let s = 0; return r.map((v) => (s += v)); });
     push(f.model.responseLevels, probs);
   }
-  return { layers: { curves: rowsOut }, meta: { xLabel: variable, yLabel: type === "prob" ? "Probability" : "Cumulative probability", level } };
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One row per value of the variable and category ({@link OrdinalProbRow}). */
+      curves: rowsOut,
+    },
+    /** Labels and settings of the curves. */
+    meta: {
+      /** The x axis label: the variable's name. */
+      xLabel: variable,
+      /** The y axis label, which depends on `type`. */
+      yLabel: type === "prob" ? "Probability" : "Cumulative probability",
+      /** The confidence level of the bands (used for clm fits only). */
+      level,
+    },
+  };
 }

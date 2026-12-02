@@ -18,6 +18,7 @@ describe("nlm", () => {
     expect(q.code).toBe(1);
     expect(near(q.hessian!.flat(), R.quad2_hess.value.hessian.flat(), 1e-6)).toBe(true);
     const r = nlm(fr, [-1.2, 1], { hessian: true });
+    // (nlm stops on its gradient tolerance, gradtol 1e-6: the two estimates agree to about that)
     expect(near(r.estimate, R.rosen.value.estimate, 1e-5)).toBe(true);
     expect([1, 2]).toContain(r.code);
     // R's forward-difference hessian at its estimate (802.2368 where the exact one is 801.9968): the same rule here
@@ -33,6 +34,7 @@ describe("nlm", () => {
     expect(near(nlm((x) => 1e-8 * quad(x), [10, 10]).estimate, [1, 2], 1e-5)).toBe(true);
     expect(R.scale_1e_8.value.estimate[0]).toBeGreaterThan(9);
     const sh = nlm((x) => (x[0]! - 1e8 - 1) ** 2 + (x[1]! - 1e8 - 2) ** 2, [1e8 + 10, 1e8 + 10]).estimate;
+    // (1e-3 absolute at 1e8 is 1e-11 relative: the rounding of x near 1e8 and nlm's gradient tolerance)
     expect(Math.abs(sh[0]! - 1e8 - 1)).toBeLessThan(1e-3);
     expect(near(nlm((x) => 1e8 * quad(x), [10, 10]).estimate, [1, 2], 1e-6)).toBe(true);
   });

@@ -43,7 +43,12 @@ function topN(score: readonly number[], n: number): Set<number> {
 }
 
 /** lowess of the finite pairs, as panel.smooth (rows `x`, `y`) */
-function smooth(x: readonly number[], y: readonly number[], f: number): { x: number; y: number }[] {
+function smooth(x: readonly number[], y: readonly number[], f: number): {
+  /** The x value of the smooth. */
+  x: number;
+  /** The smoothed y value. */
+  y: number;
+}[] {
   const keep = x.map((_, i) => i).filter((i) => Number.isFinite(x[i]!) && Number.isFinite(y[i]!));
   if (keep.length === 0) return [];
   const s = lowess(keep.map((i) => x[i]!), keep.map((i) => y[i]!), { f, iter: 3 });
@@ -89,36 +94,95 @@ export function lmDiagnosticsData(
   const extR = topN(rs.map(Math.abs), idN);
   const extC = topN(cooks, idN);
   const ok = rs.map(Number.isFinite);
-  const residualsFitted = fitted.map((x, i) => ({ x, y: res[i]!, index: index[i]!, extreme: ext1.has(i) }));
+  const residualsFitted = fitted.map((x, i) => ({
+    /** The fitted value. */
+    x,
+    /** The (weighted) residual. */
+    y: res[i]!,
+    /** The row of the fit. */
+    index: index[i]!,
+    /** Whether the point is one of the `idN` most extreme (by absolute residual). */
+    extreme: ext1.has(i),
+  }));
   // an exact fit (or every leverage 1) leaves no standardized residual: those panels are then empty
   const q = ok.some(Boolean) ? qqnorm(rs.map((v) => (Number.isFinite(v) ? v : NaN))).x : rs.map(() => NaN);
-  const qq = rs.flatMap((v, i) => (ok[i] ? [{ x: q[i]!, y: v, index: index[i]!, extreme: extR.has(i) }] : []));
+  const qq = rs.flatMap((v, i) => (ok[i] ? [{
+    /** The theoretical normal quantile. */
+    x: q[i]!,
+    /** The standardized residual. */
+    y: v,
+    /** The row of the fit. */
+    index: index[i]!,
+    /** Whether the point is one of the `idN` most extreme (by absolute standardized residual). */
+    extreme: extR.has(i),
+  }] : []));
   const sl = rs.map((v) => Math.sqrt(Math.abs(v)));
-  const scaleLocation = fitted.flatMap((x, i) => (ok[i] ? [{ x, y: sl[i]!, index: index[i]!, extreme: extR.has(i) }] : []));
-  const leverage = h.flatMap((x, i) => (ok[i] ? [{ x, y: rs[i]!, cooks: cooks[i]!, index: index[i]!, extreme: extC.has(i) }] : []));
+  const scaleLocation = fitted.flatMap((x, i) => (ok[i] ? [{
+    /** The fitted value. */
+    x,
+    /** The square root of the absolute standardized residual. */
+    y: sl[i]!,
+    /** The row of the fit. */
+    index: index[i]!,
+    /** Whether the point is one of the `idN` most extreme (by absolute standardized residual). */
+    extreme: extR.has(i),
+  }] : []));
+  const leverage = h.flatMap((x, i) => (ok[i] ? [{
+    /** The leverage (hat value). */
+    x,
+    /** The standardized residual. */
+    y: rs[i]!,
+    /** Cook's distance. */
+    cooks: cooks[i]!,
+    /** The row of the fit. */
+    index: index[i]!,
+    /** Whether the point is one of the `idN` with the largest Cook's distance. */
+    extreme: extC.has(i),
+  }] : []));
   const p = fit.rank;
-  const hmax = Math.max(0, ...h.filter((v, i) => ok[i]));
+  const hmax = Math.max(0, ...h.filter((_, i) => ok[i]));
   const cookContours = (options.cookLevels ?? [0.5, 1]).flatMap((level) =>
     [1, -1].flatMap((side) =>
       Array.from({ length: 100 }, (_, j) => {
         const x = (hmax * (j + 1)) / 100;
-        return { level, side, x, y: side * Math.sqrt((level * p * (1 - x)) / x) };
+        return {
+          /** The Cook's distance level of the contour. */
+          level,
+          /** The side of the contour: `1` for the upper curve, `-1` for the lower. */
+          side,
+          /** The leverage. */
+          x,
+          /** The standardized residual at which Cook's distance equals `level`. */
+          y: side * Math.sqrt((level * p * (1 - x)) / x),
+        };
       }),
     ),
   );
   return {
+    /** The data layers, one or two per panel. */
     layers: {
+      /** Residuals against fitted values: points (`x`, `y`, `index`, `extreme`). */
       residualsFitted,
+      /** The lowess smooth of the residuals against fitted values (`x`, `y`). */
       residualsFittedSmooth: smooth(fitted, res, span),
+      /** The normal Q-Q plot of the standardized residuals: points (`x`, `y`, `index`, `extreme`). */
       qq,
+      /** The scale-location plot: points (`x`, `y`, `index`, `extreme`). */
       scaleLocation,
+      /** The lowess smooth of the scale-location plot (`x`, `y`). */
       scaleLocationSmooth: smooth(fitted.filter((_, i) => ok[i]), sl.filter((_, i) => ok[i]), span),
+      /** Standardized residuals against leverage: points (`x`, `y`, `cooks`, `index`, `extreme`). */
       leverage,
+      /** The lowess smooth of the standardized residuals against leverage (`x`, `y`). */
       leverageSmooth: smooth(h.filter((_, i) => ok[i]), rs.filter((_, i) => ok[i]), span),
+      /** The curves of constant Cook's distance, 100 points per level and side (`level`, `side`, `x`, `y`). */
       cookContours,
     },
+    /** Titles and the rank of the fit. */
     meta: {
+      /** The titles of the four panels, in the order of the layers. */
       titles: ["Residuals vs Fitted", "Q-Q Residuals", "Scale-Location", "Residuals vs Leverage"],
+      /** The rank of the fit (its number of non-aliased coefficients). */
       rank: p,
     },
   };
@@ -146,9 +210,29 @@ export function coefPlotData(
   const names = fit.coefNames ?? fit.coefficients.map((_, i) => (fit.intercept ? (i === 0 ? "(Intercept)" : `x${i}`) : `x${i + 1}`));
   const keep = fit.coefficients.map((_, i) => i).filter((i) => (options.intercept ?? true) || names[i] !== "(Intercept)");
   const coefficients = keep.map((i, j) => ({
-    term: names[i]!, estimate: fit.coefficients[i]!, lower: ci.lower[i]!, upper: ci.upper[i]!, y: keep.length - j,
+    /** The coefficient's name. */
+    term: names[i]!,
+    /** The estimated coefficient. */
+    estimate: fit.coefficients[i]!,
+    /** The lower confidence limit. */
+    lower: ci.lower[i]!,
+    /** The upper confidence limit. */
+    upper: ci.upper[i]!,
+    /** The vertical position, counted from the top: the number of coefficients down to 1. */
+    y: keep.length - j,
   }));
-  return { layers: { coefficients }, meta: { xLabel: "Estimate" } };
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One row per coefficient. */
+      coefficients,
+    },
+    /** Labels for the axes. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "Estimate",
+    },
+  };
 }
 
 /**
@@ -173,9 +257,31 @@ export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample,
   const p = predict(fit, newdata, { interval: "prediction", level });
   const xs = Array.from(newdata as ArrayLike<number | readonly number[]>, (r) => (typeof r === "number" ? r : r[0]!));
   const band = xs.map((x, i) => ({
-    x, fit: c.fit[i]!, confLower: c.lwr![i]!, confUpper: c.upr![i]!, predLower: p.lwr![i]!, predUpper: p.upr![i]!,
+    /** The value of the first predictor. */
+    x,
+    /** The fitted value. */
+    fit: c.fit[i]!,
+    /** The lower limit of the confidence interval for the mean. */
+    confLower: c.lwr![i]!,
+    /** The upper limit of the confidence interval for the mean. */
+    confUpper: c.upr![i]!,
+    /** The lower limit of the prediction interval for a new observation. */
+    predLower: p.lwr![i]!,
+    /** The upper limit of the prediction interval for a new observation. */
+    predUpper: p.upr![i]!,
   }));
-  return { layers: { band }, meta: { level } };
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One row per new predictor value. */
+      band,
+    },
+    /** Settings of the bands. */
+    meta: {
+      /** The confidence level of both intervals. */
+      level,
+    },
+  };
 }
 
 /**
@@ -193,9 +299,38 @@ export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample,
  * @category Plot data
  */
 export function acfPlotData(a: AcfResult) {
-  const bars = a.lag.map((lag, i) => ({ lag, acf: a.acf[i]! }));
-  const band = a.lag.map((lag) => ({ lag, lower: -a.clim, upper: a.clim }));
-  return { layers: { bars, band }, meta: { xLabel: "Lag", yLabel: a.type === "partial" ? "Partial ACF" : "ACF", clim: a.clim } };
+  const bars = a.lag.map((lag, i) => ({
+    /** The lag. */
+    lag,
+    /** The autocorrelation at the lag. */
+    acf: a.acf[i]!,
+  }));
+  const band = a.lag.map((lag) => ({
+    /** The lag. */
+    lag,
+    /** The lower limit of the band, minus the half-width. */
+    lower: -a.clim,
+    /** The upper limit of the band, the half-width. */
+    upper: a.clim,
+  }));
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One bar per lag. */
+      bars,
+      /** The band at each lag. */
+      band,
+    },
+    /** Labels for the axes and the band's half-width. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "Lag",
+      /** The y axis label. */
+      yLabel: a.type === "partial" ? "Partial ACF" : "ACF",
+      /** The half-width of the band. */
+      clim: a.clim,
+    },
+  };
 }
 
 /**
@@ -240,11 +375,40 @@ export function forecastPlotData(
   const n = y.length;
   const levels = fc.level.map((lv, j) => [lv, j] as const).sort((a, b) => b[0] - a[0]);
   return {
+    /** The data layers to draw. */
     layers: {
-      history: y.map((v, i) => ({ x: t(i), y: v })),
-      mean: fc.mean.map((v, h) => ({ x: t(n + h), y: v })),
-      intervals: levels.flatMap(([level, j]) => fc.mean.map((_, h) => ({ x: t(n + h), level, lower: fc.lower[h]![j]!, upper: fc.upper[h]![j]! }))),
+      /** The observed series, one row per observation. */
+      history: y.map((v, i) => ({
+        /** The time of the observation. */
+        x: t(i),
+        /** The observed value. */
+        y: v,
+      })),
+      /** The point forecasts, one row per step ahead. */
+      mean: fc.mean.map((v, h) => ({
+        /** The time of the forecast. */
+        x: t(n + h),
+        /** The point forecast. */
+        y: v,
+      })),
+      /** The prediction intervals: one row per level (widest first) and step ahead. */
+      intervals: levels.flatMap(([level, j]) => fc.mean.map((_, h) => ({
+        /** The time of the forecast. */
+        x: t(n + h),
+        /** The confidence level of the interval. */
+        level,
+        /** The lower limit of the interval. */
+        lower: fc.lower[h]![j]!,
+        /** The upper limit of the interval. */
+        upper: fc.upper[h]![j]!,
+      }))),
     },
-    meta: { title: `Forecasts from ${fc.method}`, levels: fc.level },
+    /** The title and the interval levels. */
+    meta: {
+      /** The plot title. */
+      title: `Forecasts from ${fc.method}`,
+      /** The levels of the prediction intervals, as given by the forecast. */
+      levels: fc.level,
+    },
   };
 }

@@ -1,15 +1,12 @@
 // 1.33.0: proj, modelTables and seContrast of aov fits with Error() strata against R (experiments/rest133-modeltables*.json,
 // rest133-proj-alias.json, rest133-secontrast-strata*.json; the rules in src/models/aovStrataTables.ts, session 52).
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
 import { aov } from "../src/entries/tests.js";
 import { modelTables, proj, seContrast, type ProjStrataResult } from "../src/entries/regression.js";
 import type { AovStrataFit } from "../src/models/aovStrata.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const load = (name: string): Record<string, any> => {
-  const s = readFileSync(new URL(`../experiments/${name}.json`, import.meta.url), "utf8");
-  try { return JSON.parse(s); } catch { return JSON.parse(s.split("\n")[0]!); }
-};
+const load = (name: string): Record<string, any> => experimentR(name);
 const MT = load("rest133-modeltables"), MT2 = load("rest133-modeltables2"), MT3 = load("rest133-modeltables3"), PA = load("rest133-proj-alias");
 const S1 = load("rest133-secontrast-strata"), S2 = load("rest133-secontrast-strata2");
 const npk = load("rest133-npk").npk as Record<string, (string | number)[]>;
@@ -41,7 +38,7 @@ describe("Error(block) on npk", () => {
       else mm.tables[lab]!.values.forEach((v, i) => close(v, t.values[i]));
     }
     expect(mm.se).toBeUndefined();
-    expect(mm.warnings).toContain("SEs for type 'means' are not yet implemented");
+    expect(mm.warnings).toContain("SEs for type 'means' are not implemented");
   });
 });
 

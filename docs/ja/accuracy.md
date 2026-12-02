@@ -45,6 +45,7 @@ rStats.js が意図して R と異なるケースは、テストファイルで�
 | 混合モデル (`lmer`) | 厳密な最適点の参照値に対して、`logLik`、`AIC`、`BIC`、`deviance`、`REMLcrit` は 1e-12。θ、固定効果とその共分散と標準誤差、σ、`VarCorr`、`ranef`、当てはめ値と残差は、それぞれの最大の絶対値の 1e-9 (観測した最大は 1.2e-12。境界のすぐ内側の平らな最適点)。参照値で 0 の θ の要素はちょうど 0。lme4 に対しては、基準の値が lme4 より大きくないことだけ。与えた θ での逸脱度は 1e-12 |
 | 線形代数 | 1e-14 (`crossprod`、`norm`、`backsolve`、`chol`、`qr`、`svd` による 2-ノルム、行列演算、`seq`、`lu`) または 1e-13 (`solve`、`determinant`、`rcond`、`svd`、`kappa`、`ginv`、`eigen`)。結果のノルムに対する相対値で測る。`prcomp` は 1e-12。ピボット、ランク、行列式の符号は完全一致 |
 | 数値計算 | 1e-15 (`approx`)、1e-14 (`integrate`、`optimize`、`uniroot`、`barylag`、`hermiteInterp`、`ode`、および絶対誤差の下限 1e-12 付きの `grad`、`jacobian`、`hessian`)、1e-13 (`spline`、`splinefun`、`splinefunH`) |
+| ほかのモデルと分野 (`glm` と回帰のモデル、`glmer`、生存時間解析、メタ分析、多変量解析、時系列、平滑化、推定周辺平均など) | テストのファイルごとに理由とともに設定: R が同じ閉じた式を計算するか最後まで収束する場合はおおむね 1e-10〜1e-14。R の最適化が rStats.js の求める最適点の手前で止まる場合は緩く、その違いは [differences-from-r.md](differences-from-r.md) に記録 |
 
 許容誤差は分野ごとに実測をもとに決めました。R または参照値に対して観測された最大の誤差は、許容誤差をわずかに下回っています。
 

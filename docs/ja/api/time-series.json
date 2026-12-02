@@ -4,6 +4,46 @@
     "en": "One row of {@link accuracy}.",
     "ja": "{@link accuracy} の 1 行です。"
   },
+  "AccuracyRow.ACF1#summary": {
+    "hash": "bf8c131d8b8b",
+    "en": "The lag-1 autocorrelation of the errors.",
+    "ja": "誤差のラグ 1 の自己相関です。"
+  },
+  "AccuracyRow.MAE#summary": {
+    "hash": "ba8ba3ecb3dc",
+    "en": "The mean absolute error.",
+    "ja": "平均絶対誤差です。"
+  },
+  "AccuracyRow.MAPE#summary": {
+    "hash": "601d2ac75c10",
+    "en": "The mean absolute percentage error.",
+    "ja": "平均絶対パーセント誤差です。"
+  },
+  "AccuracyRow.MASE#summary": {
+    "hash": "2bbc20901b9c",
+    "en": "The mean absolute scaled error: MAE over the training data's mean |y_t - y_{t-m}|.",
+    "ja": "平均絶対尺度化誤差です: MAE を訓練データの平均 |y_t - y_{t-m}| で割った値です。"
+  },
+  "AccuracyRow.ME#summary": {
+    "hash": "db36c23ea3f5",
+    "en": "The mean error.",
+    "ja": "平均誤差です。"
+  },
+  "AccuracyRow.MPE#summary": {
+    "hash": "eab6452fdf06",
+    "en": "The mean percentage error.",
+    "ja": "平均パーセント誤差です。"
+  },
+  "AccuracyRow.RMSE#summary": {
+    "hash": "1f2f87771078",
+    "en": "The root mean squared error.",
+    "ja": "二乗平均平方根誤差です。"
+  },
+  "AccuracyRow.TheilU#summary": {
+    "hash": "7f05f5a1bd9e",
+    "en": "Theil's U (only for the test set).",
+    "ja": "Theil の U です (テストセットのみ)。"
+  },
   "AcfNaAction#summary": {
     "hash": "d16b6c246da1",
     "en": "Policy for missing observations in a time series.",
@@ -69,6 +109,11 @@
     "en": "Kind of statistic returned.",
     "ja": "返された統計量の種類です。"
   },
+  "AcfResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "AcfType#summary": {
     "hash": "75aabc2c9d7f",
     "en": "Kind of autocorrelation statistic returned by acf().",
@@ -84,6 +129,46 @@
     "en": "aic minus its minimum, for orders 0..orderMax.",
     "ja": "次数 0..orderMax における aic の最小値との差です。"
   },
+  "ArResult.ar#summary": {
+    "hash": "535ab83e59bb",
+    "en": "The coefficients of the autoregression, of length `order`.",
+    "ja": "自己回帰の係数です。長さは `order` です。"
+  },
+  "ArResult.method#summary": {
+    "hash": "b32877a99123",
+    "en": "The name of the fitting method.",
+    "ja": "当てはめ方法の名前です。"
+  },
+  "ArResult.order#summary": {
+    "hash": "b05cc41b03fc",
+    "en": "The chosen order.",
+    "ja": "選ばれた次数です。"
+  },
+  "ArResult.orderMax#summary": {
+    "hash": "5295bfa3e9d5",
+    "en": "The largest order considered.",
+    "ja": "検討した最大の次数です。"
+  },
+  "ArResult.partialacf#summary": {
+    "hash": "0350fce2da09",
+    "en": "The partial autocorrelations (Yule-Walker and Burg only).",
+    "ja": "偏自己相関です (Yule-Walker 法と Burg 法のみ)。"
+  },
+  "ArResult.residuals#summary": {
+    "hash": "ecdaf5b6a06c",
+    "en": "The residuals (NaN for the first `order` values).",
+    "ja": "残差です (最初の `order` 個の値は NaN)。"
+  },
+  "ArResult.varPred#summary": {
+    "hash": "9b4823ec0dfd",
+    "en": "The estimated variance of the prediction error (the innovations).",
+    "ja": "予測誤差 (イノベーション) の推定分散です。"
+  },
+  "ArResult.warnings#summary": {
+    "hash": "4caa8950a93a",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): for \"mle\", those of the arima0 fits\nof the orders.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): \"mle\" では、各次数の arima0 の当てはめの警告です。"
+  },
   "ArResult.x#summary": {
     "hash": "eafb076ea6b8",
     "en": "The series (for predictions).",
@@ -93,6 +178,11 @@
     "hash": "9afddd0f3be7",
     "en": "ar.ols's intercept (of the demeaned series).",
     "ja": "平均を差し引いた系列に対する ar.ols の切片です。"
+  },
+  "ArResult.xMean#summary": {
+    "hash": "dc0a04dd35ec",
+    "en": "The mean subtracted from the series (0 without `demean`).",
+    "ja": "系列から差し引いた平均です (`demean` を指定しない場合は 0)。"
   },
   "ArimaOptions#summary": {
     "hash": "508d2e1c33cf",
@@ -244,6 +334,11 @@
     "en": "The variance matrix of the free coefficients (rows and columns as `coefNames` of the free ones).",
     "ja": "自由な係数の分散行列です (行と列は、自由な係数に対応する `coefNames` の順です)。"
   },
+  "ArimaResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "ArimaResult.x#summary": {
     "hash": "7b0494086b21",
     "en": "The series (as given).",
@@ -324,10 +419,30 @@
     "en": "The state space model behind a fit, for forecasting.",
     "ja": "当てはめの背後にある、予測に使用する状態空間モデルです。"
   },
+  "ArimaStateModel.P#summary": {
+    "hash": "de8bb388d41b",
+    "en": "The covariance of the state (in units of sigma2).",
+    "ja": "状態の共分散です (sigma2 を単位とします)。"
+  },
   "ArimaStateModel.a#summary": {
     "hash": "cd348a8c55fa",
     "en": "Filtered state and covariance at the end of the series (in units of sigma2).",
     "ja": "系列末尾におけるフィルタ済み状態と共分散です (sigma2 単位)。"
+  },
+  "ArimaStateModel.delta#summary": {
+    "hash": "0608e2a0a0da",
+    "en": "The coefficients of the lags 1.. of the differencing, (1 - B)^d (1 - B^s)^D.",
+    "ja": "差分のラグ 1.. の係数です。(1 - B)^d (1 - B^s)^D の展開に当たります。"
+  },
+  "ArimaStateModel.phi#summary": {
+    "hash": "c4d7c30ba252",
+    "en": "The coefficients of the autoregressive part (including the seasonal one, expanded).",
+    "ja": "自己回帰部の係数です (季節部分も展開して含みます)。"
+  },
+  "ArimaStateModel.theta#summary": {
+    "hash": "1d28520d288f",
+    "en": "The coefficients of the moving-average part (including the seasonal one, expanded).",
+    "ja": "移動平均部の係数です (季節部分も展開して含みます)。"
   },
   "ArmaAcfOptions#summary": {
     "hash": "ba2d59ecd966",
@@ -349,25 +464,185 @@
     "en": "Options of {@link autoArima}.",
     "ja": "{@link autoArima} のオプションです。"
   },
+  "AutoArimaOptions.D#summary": {
+    "hash": "57a62aabee64",
+    "en": "The order of seasonal differencing. Default: chosen by a seasonal test.",
+    "ja": "季節差分の次数です。既定: 季節性の検定で選びます。"
+  },
+  "AutoArimaOptions.allowdrift#summary": {
+    "hash": "afcd1448b77d",
+    "en": "Allow models with a drift term. Default `true`.",
+    "ja": "ドリフト項を持つモデルを許可します。既定は `true`。"
+  },
+  "AutoArimaOptions.allowmean#summary": {
+    "hash": "5d30712918ba",
+    "en": "Allow models with a mean. Default `true`.",
+    "ja": "平均を持つモデルを許可します。既定は `true`。"
+  },
+  "AutoArimaOptions.alpha#summary": {
+    "hash": "08b277ab86f6",
+    "en": "The significance level of the unit-root test. Default 0.05.",
+    "ja": "単位根検定の有意水準です。既定は 0.05。"
+  },
   "AutoArimaOptions.approximation#summary": {
     "hash": "f0f4deacb79e",
     "en": "Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it.",
     "ja": "CSS による当てはめでモデルを順位付けします (既定: n > 150 または frequency > 12)。その後、最良のモデルを近似なしで再当てはめします。"
+  },
+  "AutoArimaOptions.biasadj#summary": {
+    "hash": "600decf871b9",
+    "en": "Adjust the back-transformed values for bias (with `lambda`). Default `false`.",
+    "ja": "(`lambda` を使う場合に) 逆変換した値のバイアスを調整します。既定は `false`。"
+  },
+  "AutoArimaOptions.d#summary": {
+    "hash": "9411d9d86861",
+    "en": "The order of non-seasonal differencing. Default: chosen by a unit-root test.",
+    "ja": "季節でない差分の次数です。既定: 単位根検定で選びます。"
+  },
+  "AutoArimaOptions.frequency#summary": {
+    "hash": "1a8e7bb316a3",
+    "en": "The seasonal period. Default 1.",
+    "ja": "季節の周期です。既定は 1。"
+  },
+  "AutoArimaOptions.ic#summary": {
+    "hash": "e9908a107f91",
+    "en": "The information criterion used to choose the model. Default `\"aicc\"`.",
+    "ja": "モデルの選択に使う情報量規準です。既定は `\"aicc\"`。"
+  },
+  "AutoArimaOptions.lambda#summary": {
+    "hash": "1fd4c8572fba",
+    "en": "A Box-Cox lambda, or \"auto\" to choose it. Default: no transformation.",
+    "ja": "Box-Cox の lambda です。\"auto\" を指定すると自動で選びます。既定: 変換なし。"
+  },
+  "AutoArimaOptions.maxD#summary": {
+    "hash": "b9cf0299ed0e",
+    "en": "The largest order of non-seasonal differencing. Default 2.",
+    "ja": "季節でない差分の最大の次数です。既定は 2。"
+  },
+  "AutoArimaOptions.maxOrder#summary": {
+    "hash": "91cb7ef4ffb5",
+    "en": "The largest p + q + P + Q of the models tried. Default 5.",
+    "ja": "試すモデルの p + q + P + Q の最大値です。既定は 5。"
+  },
+  "AutoArimaOptions.maxP#summary": {
+    "hash": "776bfdaffff6",
+    "en": "The largest non-seasonal AR order p. Default 5.",
+    "ja": "季節でない AR 次数 p の最大値です。既定は 5。"
+  },
+  "AutoArimaOptions.maxQ#summary": {
+    "hash": "989df38a768f",
+    "en": "The largest non-seasonal MA order q. Default 5.",
+    "ja": "季節でない MA 次数 q の最大値です。既定は 5。"
+  },
+  "AutoArimaOptions.maxSeasonalD#summary": {
+    "hash": "f136f68fc753",
+    "en": "The largest order of seasonal differencing. Default 1.",
+    "ja": "季節差分の最大の次数です。既定は 1。"
+  },
+  "AutoArimaOptions.maxSeasonalP#summary": {
+    "hash": "16324cd899fa",
+    "en": "The largest seasonal AR order P. Default 2.",
+    "ja": "季節の AR 次数 P の最大値です。既定は 2。"
+  },
+  "AutoArimaOptions.maxSeasonalQ#summary": {
+    "hash": "21ec8522331a",
+    "en": "The largest seasonal MA order Q. Default 2.",
+    "ja": "季節の MA 次数 Q の最大値です。既定は 2。"
+  },
+  "AutoArimaOptions.nmodels#summary": {
+    "hash": "5da7dcab9963",
+    "en": "The largest number of models fitted in the stepwise search. Default 94.",
+    "ja": "ステップワイズ探索で当てはめるモデル数の最大値です。既定は 94。"
+  },
+  "AutoArimaOptions.seasonal#summary": {
+    "hash": "c782f867055b",
+    "en": "Allow seasonal models (needs a frequency above 1). Default `true`.",
+    "ja": "季節モデルを許可します (frequency が 1 より大きい必要があります)。既定は `true`。"
+  },
+  "AutoArimaOptions.seasonalTest#summary": {
+    "hash": "821d32efe16e",
+    "en": "The test used to choose `D`. Default `\"seas\"`.",
+    "ja": "`D` を選ぶのに使う検定です。既定は `\"seas\"`。"
+  },
+  "AutoArimaOptions.startP#summary": {
+    "hash": "7fa93e6240ed",
+    "en": "The p of the model where the stepwise search starts. Default 2.",
+    "ja": "ステップワイズ探索を始めるモデルの p です。既定は 2。"
+  },
+  "AutoArimaOptions.startQ#summary": {
+    "hash": "36c23c66d189",
+    "en": "The q of the model where the stepwise search starts. Default 2.",
+    "ja": "ステップワイズ探索を始めるモデルの q です。既定は 2。"
+  },
+  "AutoArimaOptions.startSeasonalP#summary": {
+    "hash": "70a136c92f8e",
+    "en": "The P of the model where the stepwise search starts. Default 1.",
+    "ja": "ステップワイズ探索を始めるモデルの P です。既定は 1。"
+  },
+  "AutoArimaOptions.startSeasonalQ#summary": {
+    "hash": "b248ac1f910c",
+    "en": "The Q of the model where the stepwise search starts. Default 1.",
+    "ja": "ステップワイズ探索を始めるモデルの Q です。既定は 1。"
+  },
+  "AutoArimaOptions.stationary#summary": {
+    "hash": "6a364da2a532",
+    "en": "Restrict the search to stationary models (no differencing). Default `false`.",
+    "ja": "探索を定常なモデル (差分なし) に限ります。既定は `false`。"
+  },
+  "AutoArimaOptions.stepwise#summary": {
+    "hash": "0521c6c92888",
+    "en": "Search stepwise rather than over all models. Default `true`.",
+    "ja": "すべてのモデルではなく、ステップワイズで探索します。既定は `true`。"
+  },
+  "AutoArimaOptions.test#summary": {
+    "hash": "cea414eb9a79",
+    "en": "The unit-root test used to choose `d`. Default `\"kpss\"`.",
+    "ja": "`d` を選ぶのに使う単位根検定です。既定は `\"kpss\"`。"
+  },
+  "AutoArimaOptions.xreg#summary": {
+    "hash": "7af00b0be0b2",
+    "en": "The external regressors, one array per column.",
+    "ja": "外部の回帰変数です。1 列ごとに 1 つの配列で指定します。"
+  },
+  "AutoArimaOptions.xregNames#summary": {
+    "hash": "6bc87c243a62",
+    "en": "The names of the regressors.",
+    "ja": "回帰変数の名前です。"
   },
   "AutoArimaResult#summary": {
     "hash": "e09f2f86bd28",
     "en": "Result of {@link autoArima}: the chosen model's fit and the search.",
     "ja": "{@link autoArima} の結果です。選択されたモデルの当てはめと探索結果を含みます。"
   },
+  "AutoArimaResult.trace#summary": {
+    "hash": "05bd18d4d823",
+    "en": "The models tried, with their criterion values.",
+    "ja": "試したモデルと、その規準の値です。"
+  },
   "AutoArimaTraceEntry#summary": {
     "hash": "09f272b1731b",
     "en": "One model of the search (forecast's trace).",
     "ja": "探索対象となった 1 つのモデルです (forecast の trace)。"
   },
+  "AutoArimaTraceEntry.constant#summary": {
+    "hash": "705c1eee067e",
+    "en": "Whether the model has a constant (a mean, or a drift with differencing).",
+    "ja": "モデルが定数を持つかどうかです (平均、または差分がある場合はドリフト)。"
+  },
   "AutoArimaTraceEntry.ic#summary": {
     "hash": "c7f2810c59d5",
     "en": "The criterion (Infinity for a rejected or failed fit; the CSS fit's value with approximation).",
     "ja": "情報量規準です (棄却または当てはめに失敗した場合は Infinity。近似を使った場合は CSS 当てはめの値)。"
+  },
+  "AutoArimaTraceEntry.order#summary": {
+    "hash": "4c5e7f4a2750",
+    "en": "The non-seasonal order (p, d, q).",
+    "ja": "季節でない次数 (p, d, q) です。"
+  },
+  "AutoArimaTraceEntry.seasonal#summary": {
+    "hash": "6aff47609a17",
+    "en": "The seasonal order (P, D, Q).",
+    "ja": "季節の次数 (P, D, Q) です。"
   },
   "CcfOptions#summary": {
     "hash": "5c727c2ac872",
@@ -474,55 +749,340 @@
     "en": "Result of {@link decompose}.",
     "ja": "{@link decompose} の結果です。"
   },
+  "DecomposeResult.figure#summary": {
+    "hash": "afbcba7f55e7",
+    "en": "The seasonal figure: one value per position in the cycle.",
+    "ja": "季節図です: 周期内の位置ごとに 1 つの値です。"
+  },
+  "DecomposeResult.random#summary": {
+    "hash": "514f642ac9f0",
+    "en": "The remainder after removing the trend and the seasonal component.",
+    "ja": "トレンドと季節成分を除いた残りです。"
+  },
+  "DecomposeResult.seasonal#summary": {
+    "hash": "50e2a17d7f5b",
+    "en": "The seasonal component, the figure repeated over the series.",
+    "ja": "季節成分です。季節図を系列全体にわたって繰り返したものです。"
+  },
+  "DecomposeResult.trend#summary": {
+    "hash": "76e3d89bcf56",
+    "en": "The trend, a moving average (NaN where the filter does not fit).",
+    "ja": "トレンドです。移動平均で求めます (フィルタが当てはまらない位置は NaN)。"
+  },
+  "DecomposeResult.type#summary": {
+    "hash": "f9866aa74217",
+    "en": "The kind of decomposition.",
+    "ja": "分解の種類です。"
+  },
+  "DecomposeResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "DecomposeResult.x#summary": {
+    "hash": "b1286bce580e",
+    "en": "The series.",
+    "ja": "系列です。"
+  },
+  "EtsError#summary": {
+    "hash": "f822872046d7",
+    "en": "Error type of an ETS model: additive (\"A\") or multiplicative (\"M\").",
+    "ja": "ETS モデルの誤差の型です: 加法的 (\"A\") または乗法的 (\"M\")。"
+  },
   "EtsForecast#summary": {
     "hash": "8f302be63a94",
     "en": "Result of {@link forecastEts}.",
     "ja": "{@link forecastEts} の結果です。"
+  },
+  "EtsForecast.level#summary": {
+    "hash": "b94347f9f338",
+    "en": "The confidence levels of the intervals, in percent.",
+    "ja": "区間の信頼水準です (パーセント)。"
+  },
+  "EtsForecast.lower#summary": {
+    "hash": "6759701a433c",
+    "en": "The lower limits: one row per horizon, one column per level.",
+    "ja": "下側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "EtsForecast.mean#summary": {
+    "hash": "9c3e39381611",
+    "en": "The point forecasts.",
+    "ja": "点予測です。"
+  },
+  "EtsForecast.method#summary": {
+    "hash": "c9ddc1e7984f",
+    "en": "The name of the model, for example \"ETS(M,Ad,M)\".",
+    "ja": "モデルの名前です。例: \"ETS(M,Ad,M)\"。"
+  },
+  "EtsForecast.upper#summary": {
+    "hash": "f920ca4dc7af",
+    "en": "The upper limits: one row per horizon, one column per level.",
+    "ja": "上側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "EtsForecast.variance#summary": {
+    "hash": "97dd84f1bacc",
+    "en": "The forecast variances, one per horizon (when they are analytic).",
+    "ja": "予測分散です。予測期間ごとに 1 つです (解析的に求められる場合)。"
+  },
+  "EtsForecast.warnings#summary": {
+    "hash": "56466ee8c6b2",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts\ngive none of their own (experiments/check134-C-log.md, 3).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。予測自身の警告はありません (experiments/check134-C-log.md、3)。"
   },
   "EtsOptions#summary": {
     "hash": "c746b078779f",
     "en": "Options of {@link ets}.",
     "ja": "{@link ets} のオプションです。"
   },
+  "EtsOptions.additiveOnly#summary": {
+    "hash": "3e3588c2a80d",
+    "en": "Consider only additive models when a letter is \"Z\". Default `false`.",
+    "ja": "文字が \"Z\" のとき、加法的なモデルだけを検討します。既定は `false`。"
+  },
+  "EtsOptions.allowMultiplicativeTrend#summary": {
+    "hash": "bfbd270800a0",
+    "en": "Consider a multiplicative trend when the trend letter is \"Z\". Default `false`.",
+    "ja": "トレンドの文字が \"Z\" のとき、乗法的なトレンドを検討します。既定は `false`。"
+  },
+  "EtsOptions.alpha#summary": {
+    "hash": "e4dd02ef97ba",
+    "en": "A fixed value of the level smoothing parameter. Estimated when undefined.",
+    "ja": "水準の平滑化パラメータの固定値です。undefined の場合は推定します。"
+  },
+  "EtsOptions.beta#summary": {
+    "hash": "4d8063fa9ce1",
+    "en": "A fixed value of the trend smoothing parameter. Estimated when undefined.",
+    "ja": "トレンドの平滑化パラメータの固定値です。undefined の場合は推定します。"
+  },
+  "EtsOptions.biasadj#summary": {
+    "hash": "600decf871b9",
+    "en": "Adjust the back-transformed values for bias (with `lambda`). Default `false`.",
+    "ja": "(`lambda` を使う場合に) 逆変換した値のバイアスを調整します。既定は `false`。"
+  },
   "EtsOptions.damped#summary": {
     "hash": "c77ad77ece24",
     "en": "true / false, or undefined to try both when the trend is chosen.",
     "ja": "true / false、または trend が選択されたときに両方を試す場合は undefined です。"
+  },
+  "EtsOptions.frequency#summary": {
+    "hash": "1a8e7bb316a3",
+    "en": "The seasonal period. Default 1.",
+    "ja": "季節の周期です。既定は 1。"
+  },
+  "EtsOptions.gamma#summary": {
+    "hash": "c60d800f6d98",
+    "en": "A fixed value of the seasonal smoothing parameter. Estimated when undefined.",
+    "ja": "季節の平滑化パラメータの固定値です。undefined の場合は推定します。"
+  },
+  "EtsOptions.ic#summary": {
+    "hash": "d9bd9bf762dd",
+    "en": "The information criterion used to choose among models. Default `\"aicc\"`.",
+    "ja": "モデルの選択に使う情報量規準です。既定は `\"aicc\"`。"
+  },
+  "EtsOptions.lambda#summary": {
+    "hash": "7cc021e295d5",
+    "en": "A Box-Cox lambda. Default: no transformation.",
+    "ja": "Box-Cox の lambda です。既定: 変換なし。"
   },
   "EtsOptions.model#summary": {
     "hash": "668a1ac0aa4b",
     "en": "Three letters (error, trend, season) of A, M, N and Z (chosen); default \"ZZZ\".",
     "ja": "誤差、トレンド、季節成分を表す 3 文字です。各文字は A、M、N、Z (選択) のいずれかで、既定は \"ZZZ\" です。"
   },
+  "EtsOptions.nmse#summary": {
+    "hash": "1347c0764744",
+    "en": "The number of horizons averaged in `amse`. Default 3.",
+    "ja": "`amse` で平均する予測期間の数です。既定は 3。"
+  },
   "EtsOptions.optCrit#summary": {
     "hash": "a22f88d2b5a7",
     "en": "The estimation criterion: the likelihood (default) or the mean squared one-step error.",
     "ja": "推定規準です。尤度 (既定) または 1 期先誤差の平均二乗です。"
+  },
+  "EtsOptions.phi#summary": {
+    "hash": "37e84639ae4e",
+    "en": "A fixed value of the damping parameter. Estimated when undefined.",
+    "ja": "減衰パラメータの固定値です。undefined の場合は推定します。"
+  },
+  "EtsOptions.restrict#summary": {
+    "hash": "ec44c7262000",
+    "en": "Skip the models with a multiplicative component and additive errors, and the M,M,A combination. Default `true`.",
+    "ja": "乗法的な成分と加法的な誤差を持つモデル、および M,M,A の組み合わせを除外します。既定は `true`。"
   },
   "EtsParameters#summary": {
     "hash": "1ac0d1e297f7",
     "en": "Parameters and initial states in R's order: alpha, beta, gamma, phi, l, b, s0 .. s_{m-2} (s0 the most recent).",
     "ja": "R と同じ順序のパラメータと初期状態です: alpha、beta、gamma、phi、l、b、s0 .. s_{m-2} (s0 が最も新しい値)。"
   },
+  "EtsParameters.alpha#summary": {
+    "hash": "33b05db6751d",
+    "en": "The level smoothing parameter.",
+    "ja": "水準の平滑化パラメータです。"
+  },
+  "EtsParameters.b#summary": {
+    "hash": "0c5515fccac7",
+    "en": "The initial trend (with a trend).",
+    "ja": "初期のトレンドです (トレンドがある場合)。"
+  },
+  "EtsParameters.beta#summary": {
+    "hash": "3e21c4d40178",
+    "en": "The trend smoothing parameter (with a trend).",
+    "ja": "トレンドの平滑化パラメータです (トレンドがある場合)。"
+  },
+  "EtsParameters.gamma#summary": {
+    "hash": "129bcd55bc21",
+    "en": "The seasonal smoothing parameter (with a seasonal component).",
+    "ja": "季節の平滑化パラメータです (季節成分がある場合)。"
+  },
+  "EtsParameters.l#summary": {
+    "hash": "04997b1cf7eb",
+    "en": "The initial level.",
+    "ja": "初期の水準です。"
+  },
+  "EtsParameters.phi#summary": {
+    "hash": "5ff10e32e800",
+    "en": "The damping parameter (with a damped trend).",
+    "ja": "減衰パラメータです (減衰トレンドの場合)。"
+  },
+  "EtsParameters.s#summary": {
+    "hash": "424c3a78a410",
+    "en": "The initial seasonal states (with a seasonal component), the most recent first.",
+    "ja": "初期の季節状態です (季節成分がある場合)。最新のものが先頭です。"
+  },
   "EtsResult#summary": {
     "hash": "538848637568",
     "en": "Result of {@link ets}.",
     "ja": "{@link ets} の結果です。"
+  },
+  "EtsResult.aic#summary": {
+    "hash": "6db3676658f4",
+    "en": "Akaike's information criterion.",
+    "ja": "赤池情報量規準です。"
+  },
+  "EtsResult.aicc#summary": {
+    "hash": "94c3b4f03538",
+    "en": "The corrected Akaike criterion.",
+    "ja": "補正した赤池情報量規準です。"
+  },
+  "EtsResult.amse#summary": {
+    "hash": "3caa20095e8d",
+    "en": "The average over horizons 1..nmse of the mean squared h-step error.",
+    "ja": "予測期間 1..nmse にわたる、h ステップ誤差の平均二乗の平均です。"
+  },
+  "EtsResult.biasadj#summary": {
+    "hash": "80abf9d7ff86",
+    "en": "Whether the back-transformation was bias-adjusted.",
+    "ja": "逆変換でバイアスを調整したかどうかです。"
+  },
+  "EtsResult.bic#summary": {
+    "hash": "a28dfb0a8852",
+    "en": "The Bayesian information criterion.",
+    "ja": "ベイズ情報量規準です。"
+  },
+  "EtsResult.fitted#summary": {
+    "hash": "6a3d51379620",
+    "en": "The one-step fitted values on the original scale.",
+    "ja": "元の尺度での 1 ステップ先の当てはめ値です。"
+  },
+  "EtsResult.lambda#summary": {
+    "hash": "3d7376114c71",
+    "en": "The Box-Cox lambda used, or null for none.",
+    "ja": "使った Box-Cox の lambda です。使わなかった場合は null です。"
+  },
+  "EtsResult.loglik#summary": {
+    "hash": "581881deeaf0",
+    "en": "The log-likelihood (NaN for the simple fits of very short series).",
+    "ja": "対数尤度です (非常に短い系列の単純な当てはめでは NaN)。"
   },
   "EtsResult.method#summary": {
     "hash": "2e0853a13717",
     "en": "\"ETS(M,Ad,M)\" etc.",
     "ja": "\"ETS(M,Ad,M)\" などです。"
   },
+  "EtsResult.mse#summary": {
+    "hash": "6a6bd523237b",
+    "en": "The mean squared one-step error.",
+    "ja": "1 ステップ先の誤差の平均二乗です。"
+  },
   "EtsResult.nParams#summary": {
     "hash": "a1237bba174f",
     "en": "Number of estimated parameters (smoothing parameters and initial states).",
     "ja": "推定したパラメータ (平滑化パラメータと初期状態) の数です。"
   },
+  "EtsResult.par#summary": {
+    "hash": "9f5156e94971",
+    "en": "The estimated parameters and initial states.",
+    "ja": "推定したパラメータと初期状態です。"
+  },
+  "EtsResult.residuals#summary": {
+    "hash": "5338447a2d4c",
+    "en": "The one-step errors (relative errors with multiplicative errors).",
+    "ja": "1 ステップ先の誤差です (誤差が乗法的な場合は相対誤差)。"
+  },
+  "EtsResult.sigma2#summary": {
+    "hash": "a03ea0c771da",
+    "en": "The variance of the errors: the sum of squared errors over (n - nParams).",
+    "ja": "誤差の分散です: 誤差の二乗和を (n - nParams) で割った値です。"
+  },
+  "EtsResult.spec#summary": {
+    "hash": "1e6ebb1f7517",
+    "en": "The model that was fitted.",
+    "ja": "当てはめたモデルです。"
+  },
+  "EtsResult.states#summary": {
+    "hash": "e417e069c514",
+    "en": "The states: one row per time 0..n, with the level, the trend (if any) and the seasonal states.",
+    "ja": "状態です: 時点 0..n ごとに 1 行で、水準、トレンド (ある場合)、季節状態を含みます。"
+  },
+  "EtsResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "EtsResult.x#summary": {
+    "hash": "b1286bce580e",
+    "en": "The series.",
+    "ja": "系列です。"
+  },
+  "EtsSeason#summary": {
+    "hash": "8d5d4c62c457",
+    "en": "Seasonal type of an ETS model: none (\"N\"), additive (\"A\") or multiplicative (\"M\").",
+    "ja": "ETS モデルの季節の型です: なし (\"N\")、加法的 (\"A\")、乗法的 (\"M\")。"
+  },
   "EtsSpec#summary": {
     "hash": "5af51a4a68b6",
     "en": "A fully specified ETS model.",
     "ja": "完全に指定された ETS モデルです。"
+  },
+  "EtsSpec.damped#summary": {
+    "hash": "944ee4ea79d8",
+    "en": "Whether the trend is damped.",
+    "ja": "トレンドを減衰させるかどうかです。"
+  },
+  "EtsSpec.error#summary": {
+    "hash": "271c56d785ac",
+    "en": "The type of the error.",
+    "ja": "誤差の型です。"
+  },
+  "EtsSpec.m#summary": {
+    "hash": "2e2c30f91edd",
+    "en": "The seasonal period (1 without a seasonal component).",
+    "ja": "季節の周期です (季節成分がない場合は 1)。"
+  },
+  "EtsSpec.season#summary": {
+    "hash": "ca67f47bbe2c",
+    "en": "The type of the seasonal component.",
+    "ja": "季節成分の型です。"
+  },
+  "EtsSpec.trend#summary": {
+    "hash": "f588f0bdac8f",
+    "en": "The type of the trend.",
+    "ja": "トレンドの型です。"
+  },
+  "EtsTrend#summary": {
+    "hash": "a4f63163ac36",
+    "en": "Trend type of an ETS model: none (\"N\"), additive (\"A\") or multiplicative (\"M\").",
+    "ja": "ETS モデルのトレンドの型です: なし (\"N\")、加法的 (\"A\")、乗法的 (\"M\")。"
   },
   "FftOptions#summary": {
     "hash": "65915e755f33",
@@ -539,15 +1099,80 @@
     "en": "Options of {@link forecastArima}.",
     "ja": "{@link forecastArima} のオプションです。"
   },
+  "ForecastArimaOptions.biasadj#summary": {
+    "hash": "6dc1433fe5d4",
+    "en": "Adjust the back-transformed forecasts for bias (with `lambda`). Default `false`.",
+    "ja": "(`lambda` を使う場合に) 逆変換した予測値のバイアスを調整します。既定は `false`。"
+  },
+  "ForecastArimaOptions.frequency#summary": {
+    "hash": "1a8e7bb316a3",
+    "en": "The seasonal period. Default 1.",
+    "ja": "季節の周期です。既定は 1。"
+  },
+  "ForecastArimaOptions.includeConstant#summary": {
+    "hash": "7864477d9a47",
+    "en": "Include a constant: a mean without differencing, a drift with one difference; `false` drops both.",
+    "ja": "定数を含めます: 差分がなければ平均、差分が 1 回ならドリフトです。`false` にするとどちらも除きます。"
+  },
+  "ForecastArimaOptions.includeDrift#summary": {
+    "hash": "494c97f66c7c",
+    "en": "Include a drift term (with one order of differencing). Default `false`.",
+    "ja": "ドリフト項を含めます (差分が 1 次のとき)。既定は `false`。"
+  },
+  "ForecastArimaOptions.includeMean#summary": {
+    "hash": "aab9e640b95d",
+    "en": "Include a mean (only without differencing). Default `true`.",
+    "ja": "平均を含めます (差分がない場合のみ)。既定は `true`。"
+  },
   "ForecastArimaOptions.lambda#summary": {
     "hash": "ac71b5347280",
     "en": "A Box-Cox lambda, or \"auto\" for {@link boxCoxLambda}.",
     "ja": "Box-Cox の lambda、または {@link boxCoxLambda} を使う場合は \"auto\" です。"
   },
+  "ForecastArimaOptions.method#summary": {
+    "hash": "384eb8583ec1",
+    "en": "The fitting method. Default `\"CSS-ML\"`.",
+    "ja": "当てはめ方法です。既定は `\"CSS-ML\"`。"
+  },
+  "ForecastArimaOptions.order#summary": {
+    "hash": "009ee7b7cfdc",
+    "en": "The non-seasonal order (p, d, q). Default (0, 0, 0).",
+    "ja": "季節でない次数 (p, d, q) です。既定は (0, 0, 0)。"
+  },
+  "ForecastArimaOptions.seasonal#summary": {
+    "hash": "f8cee233db66",
+    "en": "The seasonal order (P, D, Q). Default (0, 0, 0).",
+    "ja": "季節の次数 (P, D, Q) です。既定は (0, 0, 0)。"
+  },
+  "ForecastArimaOptions.xreg#summary": {
+    "hash": "7af00b0be0b2",
+    "en": "The external regressors, one array per column.",
+    "ja": "外部の回帰変数です。1 列ごとに 1 つの配列で指定します。"
+  },
+  "ForecastArimaOptions.xregNames#summary": {
+    "hash": "5c59dfe63ed3",
+    "en": "The names of the regressors. Default \"xreg\" or \"xreg1\", \"xreg2\", ...",
+    "ja": "回帰変数の名前です。既定は \"xreg\"、または \"xreg1\", \"xreg2\", ... です。"
+  },
   "ForecastArimaResult#summary": {
     "hash": "17484522c848",
     "en": "Result of {@link forecastArima}: stats' fit plus forecast's quantities.",
     "ja": "{@link forecastArima} の結果です。stats の当てはめに forecast の数量を加えたものです。"
+  },
+  "ForecastArimaResult.aicc#summary": {
+    "hash": "94c3b4f03538",
+    "en": "The corrected Akaike criterion.",
+    "ja": "補正した赤池情報量規準です。"
+  },
+  "ForecastArimaResult.biasadj#summary": {
+    "hash": "80abf9d7ff86",
+    "en": "Whether the back-transformation was bias-adjusted.",
+    "ja": "逆変換でバイアスを調整したかどうかです。"
+  },
+  "ForecastArimaResult.bic#summary": {
+    "hash": "a28dfb0a8852",
+    "en": "The Bayesian information criterion.",
+    "ja": "ベイズ情報量規準です。"
   },
   "ForecastArimaResult.drift#summary": {
     "hash": "be12634968a4",
@@ -558,6 +1183,11 @@
     "hash": "d88b13d51913",
     "en": "Fitted values on the original scale.",
     "ja": "元の尺度での当てはめ値です。"
+  },
+  "ForecastArimaResult.lambda#summary": {
+    "hash": "3d7376114c71",
+    "en": "The Box-Cox lambda used, or null for none.",
+    "ja": "使った Box-Cox の lambda です。使わなかった場合は null です。"
   },
   "ForecastArimaResult.series#summary": {
     "hash": "0685e62397d3",
@@ -579,15 +1209,75 @@
     "en": "A forecast of {@link forecast}.",
     "ja": "{@link forecast} の予測値です。"
   },
+  "ForecastOutput.level#summary": {
+    "hash": "b94347f9f338",
+    "en": "The confidence levels of the intervals, in percent.",
+    "ja": "区間の信頼水準です (パーセント)。"
+  },
+  "ForecastOutput.lower#summary": {
+    "hash": "6759701a433c",
+    "en": "The lower limits: one row per horizon, one column per level.",
+    "ja": "下側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "ForecastOutput.mean#summary": {
+    "hash": "9c3e39381611",
+    "en": "The point forecasts.",
+    "ja": "点予測です。"
+  },
+  "ForecastOutput.method#summary": {
+    "hash": "38570236cfde",
+    "en": "The name of the model.",
+    "ja": "モデルの名前です。"
+  },
+  "ForecastOutput.upper#summary": {
+    "hash": "f920ca4dc7af",
+    "en": "The upper limits: one row per horizon, one column per level.",
+    "ja": "上側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "ForecastOutput.warnings#summary": {
+    "hash": "fa7dc1e4231b",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit given, or of the one\nmade from a series (ets's or stlm's). The forecasts give none of their own (experiments/check134-C-log.md, 3).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 与えられた当てはめ、または系列から作った当てはめ (ets または stlm の当てはめ) の警告です。予測自身の警告はありません (experiments/check134-C-log.md、3)。"
+  },
   "ForecastResult#summary": {
     "hash": "94ab4e3bb211",
     "en": "Result of {@link forecast}.",
     "ja": "{@link forecast} の結果です。"
   },
+  "ForecastResult.level#summary": {
+    "hash": "b94347f9f338",
+    "en": "The confidence levels of the intervals, in percent.",
+    "ja": "区間の信頼水準です (パーセント)。"
+  },
+  "ForecastResult.lower#summary": {
+    "hash": "6759701a433c",
+    "en": "The lower limits: one row per horizon, one column per level.",
+    "ja": "下側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "ForecastResult.mean#summary": {
+    "hash": "9c3e39381611",
+    "en": "The point forecasts.",
+    "ja": "点予測です。"
+  },
+  "ForecastResult.method#summary": {
+    "hash": "38570236cfde",
+    "en": "The name of the model.",
+    "ja": "モデルの名前です。"
+  },
   "ForecastResult.se#summary": {
     "hash": "e42870824942",
     "en": "Forecast standard errors on the transformed scale (where analytic).",
     "ja": "予測標準誤差です。解析的に求められる場合は変換後の尺度で示します。"
+  },
+  "ForecastResult.upper#summary": {
+    "hash": "f920ca4dc7af",
+    "en": "The upper limits: one row per horizon, one column per level.",
+    "ja": "上側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "ForecastResult.warnings#summary": {
+    "hash": "56466ee8c6b2",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts\ngive none of their own (experiments/check134-C-log.md, 3).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。予測自身の警告はありません (experiments/check134-C-log.md、3)。"
   },
   "HoltWintersOptions#summary": {
     "hash": "51158bffce52",
@@ -599,10 +1289,70 @@
     "en": "Given, or estimated when undefined; `false` for beta / gamma leaves that component out.",
     "ja": "指定された値です。undefined の場合は推定されます。beta / gamma に `false` を指定すると、その成分を含めません。"
   },
+  "HoltWintersOptions.bStart#summary": {
+    "hash": "5a9dabd3269e",
+    "en": "The start value of the trend.",
+    "ja": "トレンドの開始値です。"
+  },
+  "HoltWintersOptions.beta#summary": {
+    "hash": "77abb541c42c",
+    "en": "The trend smoothing parameter, or `false` for no trend. Estimated when undefined.",
+    "ja": "トレンドの平滑化パラメータです。トレンドなしの場合は `false` です。undefined の場合は推定します。"
+  },
+  "HoltWintersOptions.frequency#summary": {
+    "hash": "6b851a0ec7be",
+    "en": "The seasonal period. Default 1 (no seasonal component).",
+    "ja": "季節の周期です。既定は 1 (季節成分なし)。"
+  },
+  "HoltWintersOptions.gamma#summary": {
+    "hash": "fc20e4e380b9",
+    "en": "The seasonal smoothing parameter, or `false` for no seasonal component. Estimated when undefined.",
+    "ja": "季節の平滑化パラメータです。季節成分なしの場合は `false` です。undefined の場合は推定します。"
+  },
+  "HoltWintersOptions.lStart#summary": {
+    "hash": "6b295798fda0",
+    "en": "The start value of the level.",
+    "ja": "水準の開始値です。"
+  },
+  "HoltWintersOptions.sStart#summary": {
+    "hash": "f86bdadcf162",
+    "en": "The start values of the seasonal component, one per position in the period.",
+    "ja": "季節成分の開始値です。周期内の位置ごとに 1 つです。"
+  },
+  "HoltWintersOptions.seasonal#summary": {
+    "hash": "21b1f8d1a552",
+    "en": "The kind of seasonal component. Default `\"additive\"`.",
+    "ja": "季節成分の種類です。既定は `\"additive\"`。"
+  },
+  "HoltWintersOptions.startPeriods#summary": {
+    "hash": "4a6c28b3d437",
+    "en": "The number of periods at the start used for the start values. Default 2.",
+    "ja": "開始値の計算に使う、先頭の周期の数です。既定は 2。"
+  },
   "HoltWintersResult#summary": {
     "hash": "fc19ee893b0b",
     "en": "Result of {@link holtWinters}.",
     "ja": "{@link holtWinters} の結果です。"
+  },
+  "HoltWintersResult.SSE#summary": {
+    "hash": "a443e594e35a",
+    "en": "The sum of squared one-step prediction errors.",
+    "ja": "1 ステップ先の予測誤差の二乗和です。"
+  },
+  "HoltWintersResult.alpha#summary": {
+    "hash": "33b05db6751d",
+    "en": "The level smoothing parameter.",
+    "ja": "水準の平滑化パラメータです。"
+  },
+  "HoltWintersResult.beta#summary": {
+    "hash": "3ad431c6d15f",
+    "en": "The trend smoothing parameter, or `false` when there is no trend.",
+    "ja": "トレンドの平滑化パラメータです。トレンドがない場合は `false` です。"
+  },
+  "HoltWintersResult.coefficientNames#summary": {
+    "hash": "5f6ebaf56ab8",
+    "en": "The names of the coefficients: \"a\", \"b\" (with a trend), \"s1\", \"s2\", ...",
+    "ja": "係数の名前です: \"a\"、\"b\" (トレンドがある場合)、\"s1\"、\"s2\"、..."
   },
   "HoltWintersResult.coefficients#summary": {
     "hash": "43c5cd47cc1a",
@@ -614,10 +1364,35 @@
     "en": "One-step fitted values from the first fitted time (R's fitted xhat).",
     "ja": "最初の当てはめ時点からの 1 期先当てはめ値です (R の fitted xhat)。"
   },
+  "HoltWintersResult.frequency#summary": {
+    "hash": "17055abd6d1a",
+    "en": "The seasonal period.",
+    "ja": "季節の周期です。"
+  },
+  "HoltWintersResult.gamma#summary": {
+    "hash": "36ce06338b57",
+    "en": "The seasonal smoothing parameter, or `false` when there is no seasonal component.",
+    "ja": "季節の平滑化パラメータです。季節成分がない場合は `false` です。"
+  },
+  "HoltWintersResult.seasonal#summary": {
+    "hash": "a8c35600bfd3",
+    "en": "The kind of seasonal component.",
+    "ja": "季節成分の種類です。"
+  },
   "HoltWintersResult.start#summary": {
     "hash": "95df6205d43a",
     "en": "The time index (0-based) of the first fitted value.",
     "ja": "最初の当てはめ値の時点インデックスです (0 始まり)。"
+  },
+  "HoltWintersResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "HoltWintersResult.x#summary": {
+    "hash": "b1286bce580e",
+    "en": "The series.",
+    "ja": "系列です。"
   },
   "KalmanForecastResult#summary": {
     "hash": "a40aba2fa8de",
@@ -784,10 +1559,35 @@
     "en": "Result of {@link mstl}.",
     "ja": "{@link mstl} の結果です。"
   },
+  "MstlResult.data#summary": {
+    "hash": "75b7f665682b",
+    "en": "The series (missing values kept).",
+    "ja": "系列です (欠測値は保持します)。"
+  },
+  "MstlResult.frequency#summary": {
+    "hash": "0a777dec6b43",
+    "en": "The seasonal period used (1 by default).",
+    "ja": "使った季節の周期です (既定は 1)。"
+  },
+  "MstlResult.remainder#summary": {
+    "hash": "203b957d9e95",
+    "en": "The remainder: the series minus the trend and seasonal components (NaN where the series is missing).",
+    "ja": "残りです: 系列からトレンド成分と季節成分を引いたものです (系列が欠測の位置は NaN)。"
+  },
   "MstlResult.seasonal#summary": {
     "hash": "f7a0494b99f6",
     "en": "The seasonal component (absent for a non-seasonal series).",
     "ja": "季節成分です (非季節系列では存在しません)。"
+  },
+  "MstlResult.trend#summary": {
+    "hash": "d02a0d9def6d",
+    "en": "The trend component.",
+    "ja": "トレンド成分です。"
+  },
+  "MstlResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "PacfOptions#summary": {
     "hash": "d6327edae629",
@@ -809,15 +1609,70 @@
     "en": "Result of {@link predictArima}.",
     "ja": "{@link predictArima} の結果です。"
   },
+  "PredictArimaResult.pred#summary": {
+    "hash": "c12753f91a02",
+    "en": "The point predictions.",
+    "ja": "点予測です。"
+  },
+  "PredictArimaResult.se#summary": {
+    "hash": "82ea709fd1e8",
+    "en": "Their standard errors.",
+    "ja": "その標準誤差です。"
+  },
+  "PredictArimaResult.warnings#summary": {
+    "hash": "56466ee8c6b2",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts\ngive none of their own (experiments/check134-C-log.md, 3).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。予測自身の警告はありません (experiments/check134-C-log.md、3)。"
+  },
   "SimpleForecast#summary": {
     "hash": "65d19e4c93f0",
     "en": "A forecast with intervals and the in-sample fit.",
     "ja": "予測区間と標本内の当てはめを含む予測値です。"
   },
+  "SimpleForecast.fitted#summary": {
+    "hash": "c87887805cba",
+    "en": "The in-sample one-step fitted values.",
+    "ja": "標本内の 1 ステップ先の当てはめ値です。"
+  },
+  "SimpleForecast.level#summary": {
+    "hash": "b94347f9f338",
+    "en": "The confidence levels of the intervals, in percent.",
+    "ja": "区間の信頼水準です (パーセント)。"
+  },
+  "SimpleForecast.lower#summary": {
+    "hash": "6759701a433c",
+    "en": "The lower limits: one row per horizon, one column per level.",
+    "ja": "下側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "SimpleForecast.mean#summary": {
+    "hash": "9c3e39381611",
+    "en": "The point forecasts.",
+    "ja": "点予測です。"
+  },
+  "SimpleForecast.method#summary": {
+    "hash": "bd45d78ab074",
+    "en": "The name of the method.",
+    "ja": "手法の名前です。"
+  },
   "SimpleForecast.model#summary": {
     "hash": "6803eee078b8",
     "en": "The ets model behind ses / holt / hw / stlf.",
     "ja": "ses / holt / hw / stlf の背後にある ets モデルです。"
+  },
+  "SimpleForecast.residuals#summary": {
+    "hash": "f0e5a259520d",
+    "en": "The residuals: the series minus the fitted values.",
+    "ja": "残差です: 系列から当てはめ値を引いたものです。"
+  },
+  "SimpleForecast.upper#summary": {
+    "hash": "f920ca4dc7af",
+    "en": "The upper limits: one row per horizon, one column per level.",
+    "ja": "上側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "SimpleForecast.warnings#summary": {
+    "hash": "32bbd265149c",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the ets fit behind it.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): その元になった ets の当てはめの警告です。"
   },
   "SpecArOptions#summary": {
     "hash": "fda55aa56094",
@@ -868,6 +1723,11 @@
     "hash": "fb1a20976cbf",
     "en": "The spectral density of the fitted autoregression.",
     "ja": "当てはめた自己回帰のスペクトル密度です。"
+  },
+  "SpecArResult.warnings#summary": {
+    "hash": "987de9e33e6f",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the {@link ar} fit (made\nhere or given). spec.ar gives none of its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): {@link ar} の当てはめ (ここで作ったもの、または与えられたもの) の警告です。spec.ar 自身の警告はありません (experiments/check134-C2-misc.json)。"
   },
   "SpecNaAction#summary": {
     "hash": "e22adf2e7552",
@@ -999,6 +1859,11 @@
     "en": "The taper used.",
     "ja": "使ったテーパーです。"
   },
+  "SpecResult.warnings#summary": {
+    "hash": "dbe7921b5e47",
+    "en": "R's warnings: always an empty array (spec.pgram gives none; experiments/check134-C2-misc.json, check134-C-ts.json).",
+    "ja": "R の警告です。常に空の配列です (spec.pgram は警告を出しません。experiments/check134-C2-misc.json、check134-C-ts.json)。"
+  },
   "SpectrumOptions#summary": {
     "hash": "46c6effe6d64",
     "en": "Options for {@link spectrum}: those of {@link specPgram}, or with `method: \"ar\"` those of {@link specAr}.",
@@ -1089,15 +1954,110 @@
     "en": "The seasonal period (R's frequency).",
     "ja": "季節周期です (R の frequency)。"
   },
+  "StlOptions.inner#summary": {
+    "hash": "d3480d6d25ce",
+    "en": "The number of inner (loess) iterations. Default 1 with `robust`, otherwise 2.",
+    "ja": "内側の (loess の) 反復の回数です。既定は `robust` の場合 1、それ以外は 2。"
+  },
+  "StlOptions.lDegree#summary": {
+    "hash": "bec2f9f70129",
+    "en": "The degree of the low-pass loess. Default: `tDegree`.",
+    "ja": "低域通過 loess の次数です。既定: `tDegree`。"
+  },
+  "StlOptions.lJump#summary": {
+    "hash": "f968ee121db9",
+    "en": "The step of the low-pass loess. Default: a tenth of its span, rounded up.",
+    "ja": "低域通過 loess のステップです。既定: そのスパンの 10 分の 1 を切り上げた値です。"
+  },
+  "StlOptions.lWindow#summary": {
+    "hash": "b43765076a81",
+    "en": "The span of the low-pass loess (made odd). Default: the period.",
+    "ja": "低域通過 loess のスパンです (奇数にします)。既定: 周期です。"
+  },
+  "StlOptions.outer#summary": {
+    "hash": "cc30f4a55b4d",
+    "en": "The number of outer (robustness) iterations. Default 15 with `robust`, otherwise 0.",
+    "ja": "外側の (頑健化の) 反復の回数です。既定は `robust` の場合 15、それ以外は 0。"
+  },
+  "StlOptions.robust#summary": {
+    "hash": "ba2e39f56788",
+    "en": "Use robustness iterations. Default `false`.",
+    "ja": "頑健化の反復を使います。既定は `false`。"
+  },
+  "StlOptions.sDegree#summary": {
+    "hash": "263406eb6ba1",
+    "en": "The degree of the seasonal loess. Default 0 (and 0 with a periodic `sWindow`).",
+    "ja": "季節 loess の次数です。既定は 0 (`sWindow` が periodic の場合も 0)。"
+  },
+  "StlOptions.sJump#summary": {
+    "hash": "e670c3249563",
+    "en": "The step between the points where the seasonal loess is evaluated (the rest are interpolated). Default: a tenth of `sWindow`, rounded up.",
+    "ja": "季節 loess を評価する点の間隔です (残りは補間します)。既定: `sWindow` の 10 分の 1 を切り上げた値です。"
+  },
   "StlOptions.sWindow#summary": {
     "hash": "57cf05e90c26",
     "en": "The seasonal loess span (odd, >= 7 recommended) or \"periodic\".",
     "ja": "季節成分の loess の幅です (奇数。7 以上を推奨)。または \"periodic\" です。"
   },
+  "StlOptions.tDegree#summary": {
+    "hash": "30b5e7a3ff3f",
+    "en": "The degree of the trend loess. Default 1.",
+    "ja": "トレンド loess の次数です。既定は 1。"
+  },
+  "StlOptions.tJump#summary": {
+    "hash": "194ed709aebe",
+    "en": "The step of the trend loess. Default: a tenth of its span, rounded up.",
+    "ja": "トレンド loess のステップです。既定: そのスパンの 10 分の 1 を切り上げた値です。"
+  },
+  "StlOptions.tWindow#summary": {
+    "hash": "3290be4598dd",
+    "en": "The span of the trend loess (made odd). Default: from the period and `sWindow`.",
+    "ja": "トレンド loess のスパンです (奇数にします)。既定: 周期と `sWindow` から決めます。"
+  },
   "StlResult#summary": {
     "hash": "b43c29ec8750",
     "en": "Result of {@link stl}.",
     "ja": "{@link stl} の結果です。"
+  },
+  "StlResult.deg#summary": {
+    "hash": "18590f5951f7",
+    "en": "The degrees (s, t, l) used.",
+    "ja": "使った次数 (s, t, l) です。"
+  },
+  "StlResult.inner#summary": {
+    "hash": "1b75948472f6",
+    "en": "The number of inner iterations used.",
+    "ja": "使った内側の反復の回数です。"
+  },
+  "StlResult.jump#summary": {
+    "hash": "f78b12542083",
+    "en": "The jumps (s, t, l) used.",
+    "ja": "使ったジャンプ幅 (s, t, l) です。"
+  },
+  "StlResult.outer#summary": {
+    "hash": "4ccf4f82c721",
+    "en": "The number of outer iterations used.",
+    "ja": "使った外側の反復の回数です。"
+  },
+  "StlResult.remainder#summary": {
+    "hash": "5793c994a210",
+    "en": "The remainder: the series minus the seasonal and trend components.",
+    "ja": "残りです: 系列から季節成分とトレンド成分を引いたものです。"
+  },
+  "StlResult.seasonal#summary": {
+    "hash": "61c68cb30b38",
+    "en": "The seasonal component.",
+    "ja": "季節成分です。"
+  },
+  "StlResult.trend#summary": {
+    "hash": "d02a0d9def6d",
+    "en": "The trend component.",
+    "ja": "トレンド成分です。"
+  },
+  "StlResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "StlResult.weights#summary": {
     "hash": "225ae66312b2",
@@ -1119,20 +2079,50 @@
     "en": "The seasonally adjusted series (transformed scale).",
     "ja": "季節調整済み系列です (変換後の尺度)。"
   },
+  "StlmResult.biasadj#summary": {
+    "hash": "80abf9d7ff86",
+    "en": "Whether the back-transformation was bias-adjusted.",
+    "ja": "逆変換でバイアスを調整したかどうかです。"
+  },
   "StlmResult.fitted#summary": {
     "hash": "3f1e978a5c4c",
     "en": "The in-sample fit on the original scale.",
     "ja": "元の尺度での標本内当てはめです。"
+  },
+  "StlmResult.frequency#summary": {
+    "hash": "17055abd6d1a",
+    "en": "The seasonal period.",
+    "ja": "季節の周期です。"
+  },
+  "StlmResult.kind#summary": {
+    "hash": "d6743c88d7ad",
+    "en": "The kind of result, always `\"stlm\"`.",
+    "ja": "結果の種類です。常に `\"stlm\"` です。"
+  },
+  "StlmResult.lambda#summary": {
+    "hash": "3d7376114c71",
+    "en": "The Box-Cox lambda used, or null for none.",
+    "ja": "使った Box-Cox の lambda です。使わなかった場合は null です。"
   },
   "StlmResult.model#summary": {
     "hash": "60b25cfe2c5f",
     "en": "The model of the seasonally adjusted series.",
     "ja": "季節調整済み系列のモデルです。"
   },
+  "StlmResult.residuals#summary": {
+    "hash": "ddeaebd2274e",
+    "en": "The residuals of the in-sample fit.",
+    "ja": "標本内の当てはめの残差です。"
+  },
   "StlmResult.stl#summary": {
     "hash": "efd1d3dbc471",
     "en": "The decomposition of the (Box-Cox transformed) series.",
     "ja": "(Box-Cox 変換後の) 系列の分解結果です。"
+  },
+  "StlmResult.warnings#summary": {
+    "hash": "6dae684547d6",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the decomposition and the model.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 分解とモデルの警告です。"
   },
   "StructTSOptions#summary": {
     "hash": "228a55ff4654",
@@ -1249,25 +2239,110 @@
     "en": "The standardised residuals.",
     "ja": "標準化した残差です。"
   },
+  "TsdiagResult.warnings#summary": {
+    "hash": "4910aaf8eb08",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. tsdiag gives none\nof its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。tsdiag 自身の警告はありません (experiments/check134-C2-misc.json)。"
+  },
   "TseriesTest#summary": {
     "hash": "befd027eee3e",
     "en": "A test result of the tseries functions.",
     "ja": "tseries の関数による検定結果です。"
+  },
+  "TseriesTest.method#summary": {
+    "hash": "ed62e6826bbb",
+    "en": "The name of the test.",
+    "ja": "検定の名前です。"
+  },
+  "TseriesTest.pValue#summary": {
+    "hash": "ec3f29bb0e73",
+    "en": "The p-value.",
+    "ja": "p 値です。"
+  },
+  "TseriesTest.parameter#summary": {
+    "hash": "b5492c6dde31",
+    "en": "The parameter of the test: a lag order, or the degrees of freedom (two for an F test; empty for the runs test).",
+    "ja": "検定のパラメータです: ラグの次数、または自由度です (F 検定では 2 つ。連の検定では空)。"
+  },
+  "TseriesTest.statistic#summary": {
+    "hash": "03d51b6d398a",
+    "en": "The test statistic.",
+    "ja": "検定統計量です。"
+  },
+  "TseriesTest.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "TslmResult#summary": {
     "hash": "5e9435c2bada",
     "en": "Result of {@link tslm}.",
     "ja": "{@link tslm} の結果です。"
   },
+  "TslmResult.coefficientNames#summary": {
+    "hash": "1d1a6cdaf569",
+    "en": "The names of the coefficients: \"(Intercept)\", \"trend\", \"season2\", ...",
+    "ja": "係数の名前です: \"(Intercept)\"、\"trend\"、\"season2\"、..."
+  },
+  "TslmResult.coefficients#summary": {
+    "hash": "68edf65f2a32",
+    "en": "The regression coefficients.",
+    "ja": "回帰係数です。"
+  },
+  "TslmResult.fitted#summary": {
+    "hash": "d51ceddfde28",
+    "en": "The fitted values.",
+    "ja": "当てはめ値です。"
+  },
   "TslmResult.forecast#summary": {
     "hash": "e659c72d8a45",
     "en": "Forecasts with t intervals from the regression.",
     "ja": "回帰から得られる t 分布に基づく区間を伴う予測値です。"
   },
+  "TslmResult.forecast.level#summary": {
+    "hash": "9ffac0494abf",
+    "en": "The confidence levels, in percent.",
+    "ja": "信頼水準です (パーセント)。"
+  },
+  "TslmResult.forecast.lower#summary": {
+    "hash": "6759701a433c",
+    "en": "The lower limits: one row per horizon, one column per level.",
+    "ja": "下側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "TslmResult.forecast.mean#summary": {
+    "hash": "9c3e39381611",
+    "en": "The point forecasts.",
+    "ja": "点予測です。"
+  },
+  "TslmResult.forecast.upper#summary": {
+    "hash": "f920ca4dc7af",
+    "en": "The upper limits: one row per horizon, one column per level.",
+    "ja": "上側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "TslmResult.residuals#summary": {
+    "hash": "bea9dd9d65b3",
+    "en": "The residuals.",
+    "ja": "残差です。"
+  },
+  "TslmResult.warnings#summary": {
+    "hash": "834772707a88",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the regression.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 回帰の警告です。"
+  },
   "accuracy#summary": {
     "hash": "1940f4c836ef",
     "en": "Accuracy measures (forecast's `accuracy()`): ME, RMSE, MAE, MPE, MAPE, MASE (scaled by the training data's mean\n|y_t - y_{t-m}|), ACF1 of the errors; for a test set also Theil's U.\nEquivalent to `forecast::accuracy()` in R.",
     "ja": "予測精度の指標です (forecast の `accuracy()`): ME、RMSE、MAE、MPE、MAPE、MASE (訓練データの平均 |y_t - y_{t-m}| で尺度化)、誤差の ACF1 です。テストセットがある場合は Theil の U も含みます。\nR の `forecast::accuracy()` と同等です。"
+  },
+  "accuracy.test#summary": {
+    "hash": "11878d294056",
+    "en": "The measures on the test set (when `test` is given).",
+    "ja": "テストセットでの指標です (`test` を指定した場合)。"
+  },
+  "accuracy.training#summary": {
+    "hash": "4a6ca6c08ade",
+    "en": "The measures on the training data.",
+    "ja": "訓練データでの指標です。"
   },
   "acf#summary": {
     "hash": "8950bb5836c9",
@@ -1399,6 +2474,31 @@
     "en": "Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by\nn), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.\nEquivalent to R's `Box.test()`.",
     "ja": "ホワイトノイズに対する Box-Pierce 検定または Ljung-Box 検定です (stats の `Box.test()`): r_k は自己相関 (平均を除き、n で除算)、Q = n sum r_k^2 または n (n + 2) sum r_k^2 / (n - k) です。自由度 lag - fitdf のカイ二乗分布を使用します。\nR の `Box.test()` と同等です。"
   },
+  "boxTest.method#summary": {
+    "hash": "ed62e6826bbb",
+    "en": "The name of the test.",
+    "ja": "検定の名前です。"
+  },
+  "boxTest.pValue#summary": {
+    "hash": "ec3f29bb0e73",
+    "en": "The p-value.",
+    "ja": "p 値です。"
+  },
+  "boxTest.parameter#summary": {
+    "hash": "642aa3dac5da",
+    "en": "The degrees of freedom of the chi-squared distribution (lag - fitdf).",
+    "ja": "カイ二乗分布の自由度です (lag - fitdf)。"
+  },
+  "boxTest.statistic#summary": {
+    "hash": "564d78079720",
+    "en": "The test statistic Q.",
+    "ja": "検定統計量 Q です。"
+  },
+  "boxTest.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "ccf#summary": {
     "hash": "54ffa675f482",
     "en": "Computes cross-correlation or cross-covariance of two equal-length series. Lag k pairs x[t+k] with y[t].\nEquivalent to R's `stats::ccf()`.",
@@ -1408,6 +2508,31 @@
     "hash": "d56d20d0bd24",
     "en": "The Ljung-Box test of a model's residuals (forecast's `checkresiduals()`, without the plots): lag = min(2m, n/5) for\nseasonal data or min(10, n/5), at least df + 3, df = the number of ARMA coefficients (0 for plain residuals).\nEquivalent to `forecast::checkresiduals()` in R.",
     "ja": "モデルの残差に対する Ljung-Box 検定です (forecast の `checkresiduals()`。プロットなし)。季節データでは lag = min(2m, n/5)、それ以外では min(10, n/5) とし、少なくとも df + 3 とします。df は ARMA 係数の数です (通常の残差では 0)。\nR の `forecast::checkresiduals()` と同等です。"
+  },
+  "checkresiduals.lag#summary": {
+    "hash": "ba3a711c9a80",
+    "en": "The lag used.",
+    "ja": "使ったラグです。"
+  },
+  "checkresiduals.pValue#summary": {
+    "hash": "ec3f29bb0e73",
+    "en": "The p-value.",
+    "ja": "p 値です。"
+  },
+  "checkresiduals.parameter#summary": {
+    "hash": "4e2a12653912",
+    "en": "The degrees of freedom (lag - df).",
+    "ja": "自由度です (lag - df)。"
+  },
+  "checkresiduals.statistic#summary": {
+    "hash": "aec6c602f582",
+    "en": "The Ljung-Box statistic.",
+    "ja": "Ljung-Box 統計量です。"
+  },
+  "checkresiduals.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "convolve#@example": {
     "hash": "f2167be5edf2",
@@ -1444,10 +2569,55 @@
     "en": "Croston's method for intermittent demand (forecast's `croston()`): SES with alpha on the non-zero demands and on the\nintervals between them (counted from time 0), each started at its first value; forecast k z / p with k = 1 (croston),\n1 - alpha/2 (sba) or 1 - alpha/(2 - alpha) (sbj). No intervals. Departs from R when the last observation is a\ndemand: R's forecast is the state before it (the last fitted value, the last observation unused; log 91), rStats.js\nforecasts from the state after it.\nEquivalent to `forecast::croston()` in R.",
     "ja": "間欠需要に対する Croston 法です (forecast の `croston()`): 非ゼロ需要と需要間隔 (時点 0 から数えます) にそれぞれ alpha を用いた SES を適用し、各系列は最初の値から開始します。予測値は k z / p で、k = 1 (croston)、1 - alpha/2 (sba)、または 1 - alpha/(2 - alpha) (sbj) です。区間はありません。最後の観測値が需要の場合は R と異なります。R の予測はその観測値の前の状態 (最後の当てはめ値であり、最後の観測値は未使用。log 91) ですが、rStats.js はその観測値の後の状態から予測します。\nR の `forecast::croston()` と同等です。"
   },
+  "croston.fitted#summary": {
+    "hash": "76c08a973fd6",
+    "en": "The in-sample fitted values (NaN at the first time).",
+    "ja": "標本内の当てはめ値です (最初の時点は NaN)。"
+  },
+  "croston.mean#summary": {
+    "hash": "c7ef921fd136",
+    "en": "The point forecast, the same value for every horizon.",
+    "ja": "点予測です。どの予測期間でも同じ値です。"
+  },
+  "croston.method#summary": {
+    "hash": "bd45d78ab074",
+    "en": "The name of the method.",
+    "ja": "手法の名前です。"
+  },
+  "croston.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "cvLm#summary": {
     "hash": "0a9ebf22d239",
     "en": "Cross-validation and information criteria of a linear model (forecast's `CV()`): CV = mean((e / (1 - h_ii))^2), AIC =\nn log(SSE/n) + 2(k + 2), AICc, BIC, adjusted R^2 (k = the number of predictors).\nEquivalent to `forecast::CV()` in R.",
     "ja": "線形モデルの交差検証と情報量規準です (forecast の `CV()`): CV = mean((e / (1 - h_ii))^2)、AIC = n log(SSE/n) + 2(k + 2)、AICc、BIC、調整済み R^2 です (k は説明変数の数)。\nR の `forecast::CV()` と同等です。"
+  },
+  "cvLm.AIC#summary": {
+    "hash": "6db3676658f4",
+    "en": "Akaike's information criterion.",
+    "ja": "赤池情報量規準です。"
+  },
+  "cvLm.AICc#summary": {
+    "hash": "94c3b4f03538",
+    "en": "The corrected Akaike criterion.",
+    "ja": "補正した赤池情報量規準です。"
+  },
+  "cvLm.AdjR2#summary": {
+    "hash": "21400e070f3f",
+    "en": "The adjusted R^2.",
+    "ja": "自由度調整済みの R^2 です。"
+  },
+  "cvLm.BIC#summary": {
+    "hash": "a28dfb0a8852",
+    "en": "The Bayesian information criterion.",
+    "ja": "ベイズ情報量規準です。"
+  },
+  "cvLm.CV#summary": {
+    "hash": "83744cce6559",
+    "en": "The cross-validation statistic: the mean of the squared leave-one-out errors.",
+    "ja": "クロスバリデーションの統計量です: 1 個抜き (leave-one-out) 誤差の二乗の平均です。"
   },
   "decompose#summary": {
     "hash": "f709008c8efd",
@@ -1473,6 +2643,26 @@
     "hash": "43bd9fce5c99",
     "en": "The Diebold-Mariano test with the Harvey-Leybourne-Newbold correction (forecast's `dm.test()`): d = |e1|^power -\n|e2|^power, its variance from the autocovariances up to h - 1 (over n), t(n - 1).\nEquivalent to `forecast::dm.test()` in R.",
     "ja": "Harvey-Leybourne-Newbold 補正を伴う Diebold-Mariano 検定です (forecast の `dm.test()`): d = |e1|^power - |e2|^power とし、その分散は n で除した h - 1 までの自己共分散から求めます。t(n - 1) を使用します。\nR の `forecast::dm.test()` と同等です。"
+  },
+  "dmTest.pValue#summary": {
+    "hash": "ec3f29bb0e73",
+    "en": "The p-value.",
+    "ja": "p 値です。"
+  },
+  "dmTest.parameter#summary": {
+    "hash": "96ef09586692",
+    "en": "The degrees of freedom of the t distribution (n - 1).",
+    "ja": "t 分布の自由度です (n - 1)。"
+  },
+  "dmTest.statistic#summary": {
+    "hash": "03d51b6d398a",
+    "en": "The test statistic.",
+    "ja": "検定統計量です。"
+  },
+  "dmTest.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "easter#summary": {
     "hash": "c90ee5aef50f",
@@ -1515,9 +2705,9 @@
     "ja": "forecast の `Arima()` と同様に ARIMA モデルを当てはめます。Box-Cox 変換した系列に stats の arima を適用し、ドリフト、forecast のイノベーション分散、AICc、BIC を含みます。\nR の `forecast::Arima()` と同等です。"
   },
   "forecastEts#summary": {
-    "hash": "17d3708463a7",
-    "en": "Point forecasts and prediction intervals from an {@link ets} fit (forecast's `forecast.ets()`): the analytic\nvariances of classes 1 and 2, the exact moments of class 3 (MNM, MAM, MAdM), and simulation otherwise (npaths\npaths with rStats.js's R-compatible generator, seeded by `seed`). Two departures from R's forecast.ets (the\nmodel's formulas are used): damped class 3 forecasts use l + phi b at h = 1, and ANA / MNA put the seasonal term\nof c_j at j mod m = 0.\nEquivalent to `forecast::forecast()` in R.",
-    "ja": "{@link ets} の当てはめから点予測と予測区間を求めます (forecast の `forecast.ets()`): クラス 1 と 2 では解析的な分散、クラス 3 (MNM、MAM、MAdM) では正確なモーメント、それ以外ではシミュレーションを使用します (npaths 個の経路を rStats.js の R 互換乱数生成器で生成し、`seed` で初期化します)。R の forecast.ets とは 2 点で異なります (モデルの式を使用します): 減衰したクラス 3 の予測では h = 1 において l + phi b を使用し、ANA / MNA では c_j の季節項を j mod m = 0 に配置します。\nR の `forecast::forecast()` と同等です。"
+    "hash": "31403a087f8f",
+    "en": "Point forecasts and prediction intervals from an {@link ets} fit (forecast's `forecast.ets()`): the analytic\nvariances of classes 1 and 2, the exact moments of class 3 (MNM, MAM, MAdM), and simulation otherwise (npaths\npaths with rStats.js's R-compatible generator, seeded by `seed`: the same draws as R after `set.seed(seed)`, and\nthe intervals the type 8 quantiles of the paths, as forecast). Two departures from R's forecast.ets (the\nmodel's formulas are used): damped class 3 forecasts use l + phi b at h = 1, and ANA / MNA put the seasonal term\nof c_j at j mod m = 0.\nEquivalent to `forecast::forecast()` in R.",
+    "ja": "{@link ets} の当てはめから点予測と予測区間を求めます (forecast の `forecast.ets()`): クラス 1 と 2 では解析的な分散、クラス 3 (MNM、MAM、MAdM) では正確なモーメント、それ以外ではシミュレーションを使用します (npaths 個の経路を rStats.js の R 互換乱数生成器で生成し、`seed` で初期化します。`set.seed(seed)` の後の R と同じ乱数で、区間は forecast と同じく経路のタイプ 8 の分位点です)。R の forecast.ets とは 2 点で異なります (モデルの式を使用します): 減衰したクラス 3 の予測では h = 1 において l + phi b を使用し、ANA / MNA では c_j の季節項を j mod m = 0 に配置します。\nR の `forecast::forecast()` と同等です。"
   },
   "forecastFromArima#summary": {
     "hash": "042399093972",
@@ -1533,6 +2723,16 @@
     "hash": "ae14c047c615",
     "en": "Fourier terms (forecast's `fourier()`): S_k = sin(2 pi k t / m), C_k = cos(2 pi k t / m) for k = 1..K, t = 1..n (or\nn + 1..n + h), the sine dropped at k = m / 2; columns named \"S1-12\", \"C1-12\", ...\nEquivalent to `forecast::fourier()` in R.",
     "ja": "Fourier 項です (forecast の `fourier()`): k = 1..K、t = 1..n (または n + 1..n + h) に対して S_k = sin(2 pi k t / m)、C_k = cos(2 pi k t / m) です。k = m / 2 では正弦項を除きます。列名は \"S1-12\"、\"C1-12\"、... です。\nR の `forecast::fourier()` と同等です。"
+  },
+  "fourier.columns#summary": {
+    "hash": "da1bbf1cfa21",
+    "en": "The columns, one array of values per name.",
+    "ja": "列です。名前ごとに値の配列が 1 つあります。"
+  },
+  "fourier.names#summary": {
+    "hash": "077bd62bc3a3",
+    "en": "The column names, \"S1-12\", \"C1-12\", ...",
+    "ja": "列の名前です。\"S1-12\"、\"C1-12\"、..."
   },
   "holt#summary": {
     "hash": "a3d37164e2a3",
@@ -1740,9 +2940,9 @@
     "ja": "平均による予測です (forecast の `meanf()`): 区間は mean +- qt(level, n - 1) sd(y) sqrt(1 + 1/n) です。\nR の `forecast::meanf()` と同等です。"
   },
   "minRootModulus#summary": {
-    "hash": "f1b115bb4708",
-    "en": "The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). Not an R function.",
-    "ja": "1 + c_1 z + ... + c_k z^k の根の絶対値の最小値です (定数の場合は Infinity)。R の関数ではありません。"
+    "hash": "244b7d0a919d",
+    "en": "The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). As R's\n`min(Mod(polyroot(c(1, c))))`, a multiple root (to working precision) counts with the modulus of its centre, which\nis accurate where the computed roots of a double root spread by about 1e-8; two roots closer than about 1e-7 count\nas one, as in R. Not an R function.",
+    "ja": "1 + c_1 z + ... + c_k z^k の根の絶対値の最小値です (定数の場合は Infinity)。R の `min(Mod(polyroot(c(1, c))))` と同じく、重根 (作業精度の範囲で) は重心の絶対値で数えます。2 重根について計算された根が約 1e-8 ばらつくところでも、これは正確です。約 1e-7 より近い 2 つの根は、R と同じく 1 つとして数えます。R の関数ではありません。"
   },
   "monthdays#summary": {
     "hash": "918336d6d17c",
@@ -1805,14 +3005,34 @@
     "ja": "季節差分の回数です。mstl の季節強度 max(0, 1 - var(remainder) / var(seasonal + remainder)) が 0.64 を超える場合 (検定 \"seas\") は 1、そうでなければ OCSB 検定で決めます。\nR の `forecast::nsdiffs()` と同等です。"
   },
   "ocsbCritical#summary": {
-    "hash": "a1fe80573c36",
-    "en": "The 5% critical value of the OCSB test for period m (the table read off R; log m interpolation beyond 400). Not an R function.",
-    "ja": "周期 m に対する OCSB 検定の 5% 臨界値です (R の表から読み取った値。400 を超える場合は m について補間します。log m)。R の関数ではありません。"
+    "hash": "a60a71d0e9ea",
+    "en": "The 5% critical value of the OCSB test for period m. As forecast's `ocsb.test`, a smooth function of log m,\nd - exp(a + b log m + c log^2 m), which tends to d = -1.652202 for large m (R's own values at m = 2..400, 500, 730,\n1000 and 8766); a non-integer m is rounded half to even first. Not an R function.",
+    "ja": "周期 m に対する OCSB 検定の 5% 臨界値です。forecast の `ocsb.test` と同じく、log m の滑らかな関数 d - exp(a + b log m + c log^2 m) で、m が大きいとき d = -1.652202 に近づきます (R 自身の値は m = 2..400、500、730、1000、8766 の場合)。整数でない m は、先に偶数への丸め (四捨五入で .5 は偶数側) をします。R の関数ではありません。"
   },
   "ocsbTest#summary": {
     "hash": "a51449be18e0",
     "en": "The Osborn-Chui-Smith-Birchenhall test for a seasonal unit root: with w = Delta_m Delta_1 y and L lags, the AR(L)\ncoefficients a of w by least squares (no mean), then the regression of w_t on w_{t-1..L} and the two auxiliary\nseries filtered by a, (1 - a(B)) Delta_m y_{t-1} and (1 - a(B)) Delta_1 y_{t-m}, without a constant; the statistic\nis the t value of the second (log 41, 80). Equivalent to `forecast::ocsb.test()` in R. With `lagMethod` \"fixed\" (the\ndefault) L = `maxlag` (R's default 0). With \"AIC\", \"BIC\" or \"AICc\" the lags 0..maxlag are compared on a common\nsample (the rows of maxlag lags, the prefilter too) by the lm criterion with k = coefficients + 1 (AICc = AIC +\n2k(k + 1) / (n - k - 1), forecast's help), and the chosen L is used. **This departs from R:** forecast 9.0.2 compares\nL = 1..maxlag that way but reports and uses one lag fewer than the chosen L (log 89-90, an off-by-one; the user's\ndecision 2026-11-27 is not to imitate it). Candidates with a perfect fit (and for AICc, n <= k + 1) are skipped.",
     "ja": "季節単位根に対する Osborn-Chui-Smith-Birchenhall 検定です。w = Delta_m Delta_1 y とし、w の AR(L) 係数 a を最小二乗法で求めます (平均なし)。次に w_t を w_{t-1..L} および a でフィルタした 2 つの補助系列 (1 - a(B)) Delta_m y_{t-1}、(1 - a(B)) Delta_1 y_{t-m} に回帰します (定数項なし)。検定統計量は 2 番目の t 値です (log 41、80)。R の `forecast::ocsb.test()` と同等です。`lagMethod` が \"fixed\" (既定) の場合、L = `maxlag` (R の既定は 0) です。\"AIC\"、\"BIC\"、\"AICc\" の場合、0..maxlag のラグを共通の標本 (maxlag 個のラグを持つ行。事前フィルタも含む) で比較し、係数 + 1 を k とする lm の規準を使います (AICc = AIC + 2k(k + 1) / (n - k - 1)、forecast のヘルプ)。選択した L を使用します。**R との違い:** forecast 9.0.2 は L = 1..maxlag を同じ方法で比較しますが、選択された L より 1 つ少ないラグを報告して使用します (log 89-90、1 つずれる問題。ユーザーの 2026-11-27 の決定では、これを模倣しません)。完全に当てはまる候補 (AICc では n <= k + 1 の候補も) は除外します。"
+  },
+  "ocsbTest.critical#summary": {
+    "hash": "7bd33acfd001",
+    "en": "The critical value for the period.",
+    "ja": "周期に対する臨界値です。"
+  },
+  "ocsbTest.lagOrder#summary": {
+    "hash": "78cc13c42959",
+    "en": "The number of lags used.",
+    "ja": "使ったラグの数です。"
+  },
+  "ocsbTest.statistic#summary": {
+    "hash": "03d51b6d398a",
+    "en": "The test statistic.",
+    "ja": "検定統計量です。"
+  },
+  "ocsbTest.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "pacf#summary": {
     "hash": "e893717b8428",
@@ -1834,6 +3054,16 @@
     "en": "Predictions from an {@link ar} fit (stats' `predict.ar`): the AR recursion about the mean, se = sqrt(var.pred cumsum(psi^2)). Equivalent to R's `predict()`.",
     "ja": "{@link ar} の当てはめから予測します (stats の `predict.ar`): 平均からの偏差について AR の再帰計算を行い、se = sqrt(var.pred cumsum(psi^2)) です。\nR の `predict()` と同等です。"
   },
+  "predictAr.pred#summary": {
+    "hash": "c12753f91a02",
+    "en": "The point predictions.",
+    "ja": "点予測です。"
+  },
+  "predictAr.se#summary": {
+    "hash": "82ea709fd1e8",
+    "en": "Their standard errors.",
+    "ja": "その標準誤差です。"
+  },
   "predictArima#summary": {
     "hash": "f773b9017b88",
     "en": "Forecasts from an {@link arima} fit by the Kalman filter (the exact predictor from the finite past). Equivalent to\nR's `predict.Arima()`.",
@@ -1843,6 +3073,21 @@
     "hash": "de8ff5c5ff61",
     "en": "Predictions from a {@link holtWinters} fit with intervals (stats' `predict.HoltWinters()`): additive and\nnon-seasonal models var(residuals) (1 + sum_{j<h} psi_j^2), psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f\n= 0]; multiplicative models var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 with cyclic seasonal indices\n(R reads the seasonal factors at fixed positions of its coefficient vector instead: R bug 19369; equal for h < f with\na trend).\nEquivalent to R's `predict()`.",
     "ja": "{@link holtWinters} の当てはめから区間を伴う予測値を求めます (stats の `predict.HoltWinters()`): 加法モデルと非季節モデルでは var(residuals) (1 + sum_{j<h} psi_j^2)、psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f = 0] です。乗法モデルでは var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 とし、季節インデックスは循環します (R は代わりに係数ベクトル内の固定位置から季節因子を読み取ります。R bug 19369。トレンドがある場合、h < f では一致します)。\nR の `predict()` と同等です。"
+  },
+  "predictHoltWinters.fit#summary": {
+    "hash": "c12753f91a02",
+    "en": "The point predictions.",
+    "ja": "点予測です。"
+  },
+  "predictHoltWinters.lwr#summary": {
+    "hash": "1e38323d1888",
+    "en": "The lower limits of the prediction intervals (with `predictionInterval`).",
+    "ja": "予測区間の下側の限界です (`predictionInterval` を指定した場合)。"
+  },
+  "predictHoltWinters.upr#summary": {
+    "hash": "d5f96605be60",
+    "en": "The upper limits of the prediction intervals (with `predictionInterval`).",
+    "ja": "予測区間の上側の限界です (`predictionInterval` を指定した場合)。"
   },
   "remainder#summary": {
     "hash": "ca2e66a5bb7f",
@@ -2028,6 +3273,16 @@
     "hash": "eee787c7d03e",
     "en": "Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu (or x\nminus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes\n(default 2), the union of the flags.\nEquivalent to `forecast::tsoutliers()` in R.",
     "ja": "外れ値とその置換値です (forecast の `tsoutliers()`): seasadj(ロバストな mstl) の残差から supsmu を差し引いた値 (または x から supsmu を差し引いた値) を求め、[Q1 - 3 IQR, Q3 + 3 IQR] の範囲外の点を検出します。検出点を除いて na.interp で置換します。`iterate` 回 (既定 2 回) の反復で得られたフラグの和集合を返します。\nR の `forecast::tsoutliers()` と同等です。"
+  },
+  "tsoutliers.index#summary": {
+    "hash": "7a6277499f33",
+    "en": "The 0-based positions of the outliers, increasing.",
+    "ja": "外れ値の 0 始まりの位置です。昇順です。"
+  },
+  "tsoutliers.replacements#summary": {
+    "hash": "77cbd3c1a85b",
+    "en": "The values that replace them, in the same order.",
+    "ja": "それを置き換える値です。同じ順序です。"
   },
   "whiteTest#summary": {
     "hash": "7199da67dba0",

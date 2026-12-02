@@ -1,5 +1,4 @@
 // 1.29.0: the influence diagnostics of lm and glm against R 4.6 (experiments/core129-influence.json, core129-log.md 1, 7)
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { lm } from "../src/models/lm.js";
 import { glm } from "../src/models/glm.js";
@@ -7,8 +6,9 @@ import {
   glmCovratio, glmDfbeta, glmDfbetas, glmDffits, glmInfluence, glmInfluenceMeasures, glmRstudent,
   lmCovratio, lmDfbeta, lmDfbetas, lmDffits, lmInfluence, lmInfluenceMeasures, type InfluenceMeasures, type LmInfluence,
 } from "../src/models/influenceMeasures.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const R = JSON.parse(readFileSync(new URL("../experiments/core129-influence.json", import.meta.url), "utf8"));
+const R = experimentR("core129-influence");
 
 /** R's matrices come as rows (jsonlite) */
 function close(got: number[] | number[][], want: unknown, tol: number): void {

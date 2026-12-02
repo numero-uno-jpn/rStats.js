@@ -86,7 +86,7 @@ describe("tost", () => {
     expect(tost(x, y, { varEqual: true }).method).toBe(" Two Sample TOST");
   });
 
-  it("gives the documented example", () => {
+  it("gives the documented example of tost", () => {
     const r = tost(x, y, { epsilon: 0.5 });
     expect(r.pValue).toBe(0.029694342816029128);
     expect(r.confInt).toEqual([-0.36394177233776226, 0.4306084390044287]);
@@ -109,7 +109,7 @@ describe("tost", () => {
     expect(relativeError((r.confInt[1] - r.confInt[0]) / (2 * r.seDiff), 69.695043237859712896)).toBeLessThan(1e-14);
   });
 
-  it("rejects input without a defined result (choice 16)", () => {
+  it("tost rejects input without a defined result (choice 16)", () => {
     for (const epsilon of [0, -1, NaN, Infinity]) expect(() => tost(x, y, { epsilon })).toThrow(RangeError);
     for (const confLevel of [0, 0.5, 0.3, 1, 1.5, NaN]) expect(() => tost(x, y, { confLevel })).toThrow(RangeError);
     for (const alpha of [0, 0.5, 0.7, -0.1, NaN]) expect(() => tost(x, y, { alpha })).toThrow(RangeError);
@@ -232,7 +232,7 @@ describe("binomDiffEquivalenceTest", () => {
     }
     expect(checked).toBeGreaterThan(100000);
     expect(boundary).toBeGreaterThan(10000);
-  });
+  }, 600_000);
 
   it("agrees with published numbers", () => {
     // Newcombe (Statistics in Medicine 17, 1998, Table II, example (a)): 56/70 - 48/80, the Miettinen-Nurminen 95%
@@ -253,7 +253,7 @@ describe("binomDiffEquivalenceTest", () => {
     expect(Math.abs(((20 * q1 - 44) * q1 + 25) * q1 - 3)).toBeLessThanOrEqual(1e-14);
   });
 
-  it("gives the documented example", () => {
+  it("gives the documented example of binomDiffEquivalenceTest", () => {
     const r = binomDiffEquivalenceTest(80, 100, 78, 100, { margin: 0.15 });
     // (mpmath, 250 digits: 0.0018937433499954866863 and 0.01289972536167584567; worked from the failures since
     // p1 + p2 > 1, the values were 0.0018937433499954838 and 0.012899725361675855 before)
@@ -295,7 +295,7 @@ describe("binomDiffEquivalenceTest", () => {
     expect(s.statistic.every(Number.isFinite)).toBe(true);
   });
 
-  it("rejects input without a defined result (choice 16)", () => {
+  it("binomDiffEquivalenceTest rejects input without a defined result (choice 16)", () => {
     const f = (o: object, c: [number, number, number, number] = [5, 10, 4, 10]) => () => binomDiffEquivalenceTest(...c, o as never);
     expect(f({})).toThrow(TypeError);
     for (const margin of [0, 1, -0.1, 1.5, NaN]) expect(f({ margin })).toThrow(RangeError);

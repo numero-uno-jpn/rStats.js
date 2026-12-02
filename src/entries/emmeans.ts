@@ -1,7 +1,7 @@
 // Estimated marginal means and contrasts (rStats.js/emmeans, from 1.23.0): reference grids, marginal means, contrasts
-// and their multiplicity adjustments, trends, joint tests and the response scale of lm, aov, glm, manova, lmer and
-// glmer fits, as R's emmeans (with pbkrtest's Kenward-Roger df for lmer fits). Not in dist/rstats.js, as the other
-// areas from 1.7.0 on.
+// and their multiplicity adjustments, trends, joint tests and the response scale of lm, aov, glm, manova, lmer,
+// glmer, clm, clmm, polr, coxph and coxme fits and of metafor's fits (emmprep), as R's emmeans (with pbkrtest's
+// Kenward-Roger df for lmer fits). Not in dist/rstats.js, as the other areas from 1.7.0 on.
 
 export {
   refGrid,

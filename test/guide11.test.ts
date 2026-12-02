@@ -55,6 +55,7 @@ describe("analysis guide 11: splines, ANOVA tables, free1way and resistant metho
     close([free1waySummary(fw, { test: "Permutation" }).test!.pValue], [r.fw.perm], 1e-8);
     close([wilcoxTest(x.y.slice(0, 15) as number[], x.y.slice(15) as number[], { exact: false, correct: false }).pValue], [r.fw.wilcox], 1e-8);
     close(free1wayConfint(fw, { test: "Wald" })[0]!, r.fw.wald, 1e-5);
+    // (R's power is a simulation: 5.7e-4 observed)
     close([powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power], [r.power], 1e-3);
     expect(powerFree1wayTest(null, { delta: Math.log(3), power: 0.8 }).n).toBe(r.powerN);
   });
@@ -71,6 +72,7 @@ describe("analysis guide 11: splines, ANOVA tables, free1way and resistant metho
     const yy = xx.map(([a, b]) => (a! + b!) ** 2 + 0.5 * Math.sin(3 * (a! - b!)));
     const f = ppr(xx, yy, { nterms: 2, maxTerms: 3 });
     close([f.yb, f.ys], [r.ppr.yb, r.ppr.ys], 1e-12);
+    // (SMART's fit depends on the order of its steps: 1.2e-2 observed)
     close([f.gof], [r.ppr.gof], 0.03);
     // the directions up to sign and order: (1, 1) / sqrt 2 and (1, -1) / sqrt 2
     const dirs = [0, 1].map((k) => [f.alpha[0]![k]!, f.alpha[1]![k]!]).map(([a, b]) => Math.abs(a! * b!) / (a! * a! + b! * b!));

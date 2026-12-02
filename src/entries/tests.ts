@@ -443,7 +443,7 @@ export {
   type CrrResult,
 } from "../models/competingRisks.js";
 
-export { survreg, survregPredict, survregResiduals, type SurvregDistribution, type SurvregType, type SurvregControl, type SurvregOptions, type SurvregFormulaOptions, type SurvregResult, type SurvregPredictOptions, type SurvregPredictionResult, type SurvregResidualsOptions } from "../models/survreg.js";
+export { survreg, survregPredict, survregResiduals, type SurvregDistribution, type SurvregType, type SurvregControl, type SurvregOptions, type SurvregFormulaOptions, type SurvregResult, type SurvregPredictOptions, type SurvregPredictionResult, type SurvregResidualsOptions, type SurvregTable } from "../models/survreg.js";
 
 export {
   epiSsequb,

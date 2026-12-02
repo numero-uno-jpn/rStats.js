@@ -84,7 +84,8 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
  * product of each factor's marginal frequencies), "cells" (the cell frequencies of each mean), "flat" (the cells with
  * data equally) or a vector, one weight per combination averaged over. Equivalent to `emmeans::emmeans()` in R.
  *
- * @param object A fitted model (lm, aov, glm, lmer, glmer from a formula) or a grid ({@link refGrid}, an earlier result).
+ * @param object A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or
+ *   coxme), the result of {@link emmprep}, or a grid ({@link refGrid}, an earlier result).
  * @param specs The variables of the means.
  * @param options `by`, `weights` and, for a fitted model, the options of {@link refGrid}.
  * @returns The grid of the means.
@@ -532,7 +533,7 @@ function rowLabel(g: EmmGrid, primary: readonly string[], r: number): string {
  *
  * @param grid A grid from {@link emmeans} (or any grid).
  * @param method The method, or coefficients by name (one per mean of a `by` group).
- * @param options `by`, `adjust`, `ref`, `reverse`, `interaction`, `simple`.
+ * @param options `by`, `adjust`, `ref`, `reverse`, `interaction`, `simple`, `exclude`, `include`.
  * @returns The grid of the contrasts.
  *
  * @example
@@ -748,6 +749,11 @@ export interface EmmSummary {
   data: Record<string, (number | string)[]>;
   /** R's annotations (averaging, confidence level, adjustments, scales). */
   messages: string[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the grid (the fit's).
+   * The summaries give none of their own (experiments/emmeans123-*.json, emmeans124-*.json, check134-C2-log.md).
+   */
+  warnings: string[];
 }
 
 const P_ADJUST = ["holm", "hochberg", "hommel", "BH", "BY", "fdr", "bonferroni", "none"];
@@ -1120,7 +1126,7 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     if (tSide !== 0) messages.push(`P values are ${tSide === 1 ? "right" : "left"}-tailed`);
     if (back) messages.push(`Tests are performed on the ${tran!.name} scale`);
   }
-  return { columns, data, messages };
+  return { columns, data, messages, warnings: grid.warnings.slice() };
 }
 
 function adjustMessage(what: string, method: string, fam: number | string, m: number, rank: number | string, noun: string): string {
@@ -1183,7 +1189,7 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
     if (notes.includes("d")) messages.push("d: df1 reduced due to linear dependence");
     if (notes.includes("nonEst")) messages.push("nonEst: not estimable");
   }
-  return { columns, data, messages };
+  return { columns, data, messages, warnings: grid.warnings.slice() };
 }
 
 /** The joint Wald test of some rows of a grid */
@@ -1250,7 +1256,8 @@ export interface JointTestsOptions extends RefGridOptions {
  * estimated marginal means of the reference grid (covariates at their mean ± 1, so that their terms are tested),
  * as R's `joint_tests(fit)`. With only factors and equal weights these are type III tests. Equivalent to `emmeans::joint_tests()` in R.
  *
- * @param fit A fitted model (lm, aov, glm, lmer, glmer from a formula) or a grid.
+ * @param fit A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme),
+ *   the result of {@link emmprep}, or a grid.
  * @param options `by` and the options of {@link refGrid}.
  * @returns The table: model term, df1, df2, F.ratio (Chisq), p.value.
  *
@@ -1326,7 +1333,7 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   data["p.value"] = res.map((r) => r.p);
   if (anyE) data.note = res.map((r) => (r.note.includes("e") ? "e" : ""));
   // (rows ordered by the terms, then the by groups, as R: log 6.2)
-  return { columns, data, messages: anyE ? ["e: df1 reduced due to non-estimability"] : [] };
+  return { columns, data, messages: anyE ? ["e: df1 reduced due to non-estimability"] : [], warnings: g.warnings.slice() };
 }
 
 /**
@@ -1528,7 +1535,8 @@ function exprSlope(e: Expr, name: string, x: number, h: number): number {
  * by difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's
  * `emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes. Equivalent to `emmeans::emtrends()` in R.
  *
- * @param fit A fitted model (lm, aov, glm, lmer, glmer from a formula).
+ * @param fit A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or
+ *   the result of {@link emmprep}.
  * @param specs The variables over which the trends are given (as in {@link emmeans}).
  * @param options `var` (required), `deltaVar`, `maxDegree` and the options of {@link emmeans}.
  * @returns The grid of the trends (estimate name `<var>.trend`).

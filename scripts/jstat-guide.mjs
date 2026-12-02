@@ -115,7 +115,7 @@ const rows = {
   distribution: [],
   linearalgebra: [
     ["jStat.add", "`add(a, b)`", "Element-wise with R's recycling (a scalar, a vector or a matrix of the same shape).", "R の再利用規則による要素ごとの演算です (スカラー、ベクトル、同じ形の行列)。"],
-    ["jStat.subtract", "`subtract(a, b)`", "jStat turns NaN results into 0 (`value - arg || 0`).", "jStat は NaN の結果を 0 にします (`value - arg || 0`)。"],
+    ["jStat.subtract", "`subtract(a, b)`", "jStat turns NaN results into 0 (`value - arg \\|\\| 0`).", "jStat は NaN の結果を 0 にします (`value - arg \\|\\| 0`)。"],
     ["jStat.divide", "`divide(a, b)`", "Element-wise. jStat's `divide` by a matrix multiplies by its inverse: `matMul(a, solve(b))`.", "要素ごとです。jStat の行列による `divide` は逆行列を掛けます: `matMul(a, solve(b))`。"],
     ["jStat.multiply", "`matMul(a, b)`", "jStat's `multiply` is the matrix product for two matrices and element-wise for a scalar; rStats.js has `matMul` (R's `%*%`) and element-wise `multiply`.", "jStat の `multiply` は行列どうしなら行列の積、スカラーなら要素ごとです。rStats.js では `matMul` (R の `%*%`) と要素ごとの `multiply` に分かれます。"],
     ["jStat.outer", "`outer(x, y)`", "", ""],

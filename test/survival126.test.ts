@@ -2,6 +2,10 @@
 // shrinkage terms, strata, ties, weights, counting-process data, the sparse approximation, anova, predict)
 // (test/fixtures/survival126.json from oracle/survival126.R; the behaviour in experiments/survival126-log.md and
 // oracle/survival126-behaviour.md).
+//
+// Tolerances: R's coxme with estimated variances is compared with its fits refitted at a tight reltol (the "Tight" cases:
+// 1e-4 to 1e-7, observed 5e-11 to 6e-7), the fits at fixed variances to the stopping of R's inner Newton (a relative
+// change of 1e-8 of the PPL), and frailty's θ where R's outer search stops near its target (1e-3 for df, 1e-2 for the AIC).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { coxme, coxmeAnova, coxmePredict } from "../src/entries/mixed.js";
@@ -128,6 +132,8 @@ describe("coxme with estimated variances against R's tight fits (experiments 1-3
   it("a variance at the boundary: 0 (R stops at a small positive value)", () => {
     const d = columns(C3.nullData);
     const f = coxme("Surv(time, status) ~ x + (1 | g)", d);
+    // (R's coxme, even with BFGS at reltol 1e-13, stops at a small positive variance where the maximum is at 0: its
+    // variance and coefficient are compared to 1e-3)
     check(f, C3.nullTight, 1e-3);
   });
 });
@@ -213,7 +219,8 @@ describe("coxph with a frailty term (experiment 5)", () => {
     }
     const gd = coxph("Surv(time, status) ~ rx + frailty(litter, df = 10)", r);
     expect(gd.frailty!.df).toBeCloseTo(10, 9);
-    expect(Math.abs(gd.frailty!.theta / F1.gammaDf.theta - 1)).toBeLessThan(1e-3);
+    // (R stops its search for θ near the target: 2.4e-5 observed for df (1e-3 before), 4.2e-3 for the AIC)
+    expect(Math.abs(gd.frailty!.theta / F1.gammaDf.theta - 1)).toBeLessThan(3e-4);
     const ga = coxph('Surv(time, status) ~ rx + frailty(litter, method = "aic")', r);
     expect(Math.abs(ga.frailty!.theta / F1.gammaAic.theta - 1)).toBeLessThan(1e-2);
     // (the AIC criterion PL − df of the term is at its maximum: not below its value at R's last θ)

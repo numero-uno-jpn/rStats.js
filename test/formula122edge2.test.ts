@@ -160,6 +160,8 @@ describe("E, F, G. survival at extreme scales, near factor levels, a missing res
     const na = (col: any[]): any[] => col.map((v, i) => (i === 0 || i === 6 ? null : v));
     const dm = { ...e, y: na(e.y!), cnt: na(e.cnt!), ord: na(e.ord!) } as DataFrame;
     expect(maxRel(glm("cnt ~ poly(x, 2) + z", dm, { family: "poisson" }).coefficients, fx.G.glm.value)).toBeLessThan(1e-9);
+    // (multinom: nnet's optimiser stops early (relative change 1e-8 of the deviance), so its coefficients are a few 1e-4 from
+    // the optimum)
     expect(maxRel(multinom("factor(ord) ~ ns(x, df = 2) + z", dm).coefficients, fx.G.multinom.value)).toBeLessThan(5e-3);
     expect(maxRel(Object.values(rq("y ~ bs(x, df = 4) + z", dm).coefficients), fx.G.rq.value)).toBeLessThan(1e-9);
     expect(maxRel(lmer("y ~ poly(x, 2) + z + (1 | id)", dm).fixef, fx.G.lmer.value)).toBeLessThan(1e-7);

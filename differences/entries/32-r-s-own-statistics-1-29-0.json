@@ -64,12 +64,14 @@
       },
       "version": "1.29.0",
       "text": {
-        "en": "- **A row with leverage 1** (a factor level with one observation): its sigma(i) is s in rStats.js. R gives\n  sqrt(d / (d - 1)) s, the deletion formula with a residual of 0; but leaving the row out removes its coefficient too and\n  leaves the residual sum of squares and degrees of freedom unchanged, so the residual standard deviation without it is s\n  (the help page's definition). The other measures are R's (dfbeta and dfbetas 0; dffits, covratio, rstudent and Cook's\n  distance NaN, their flags `null` for R's NA).",
-        "ja": "- **てこ比が 1 の行** (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた\n  sqrt(d / (d - 1)) s を返しますが、その行を除くと係数も 1 つ消え、残差平方和も自由度も変わらないので、除いた残差標準偏差は\n  s です (ヘルプの定義)。ほかの測度は R と同じです (dfbeta・dfbetas は 0、dffits・covratio・rstudent・Cook の距離は NaN、\n  印は R の NA の代わりに `null`)。"
+        "en": "- **A row with leverage 1** (a factor level with one observation): its sigma(i) is s in rStats.js. R gives\n  sqrt(d / (d - 1)) s, the deletion formula with a residual of 0; but leaving the row out removes its coefficient too and\n  leaves the residual sum of squares and degrees of freedom unchanged, so the residual standard deviation without it is s\n  (the help page's definition). The other measures are R's (dfbeta and dfbetas 0, or dfbetas NaN without residual degrees of freedom (1.34.0); dffits, covratio, rstudent and Cook's\n  distance NaN, their flags `null` for R's NA).",
+        "ja": "- **てこ比が 1 の行** (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた\n  sqrt(d / (d - 1)) s を返しますが、その行を除くと係数も 1 つ消え、残差平方和も自由度も変わらないので、除いた残差標準偏差は\n  s です (ヘルプの定義)。ほかの測度は R と同じです (dfbeta・dfbetas は 0 (残差自由度がなければ dfbetas は NaN。1.34.0)、dffits・covratio・rstudent・Cook の距離は NaN、\n  印は R の NA の代わりに `null`)。"
       },
       "functions": [
         "lmInfluence",
-        "glmInfluence"
+        "glmInfluence",
+        "lmDfbetas",
+        "glmDfbetas"
       ],
       "rFunctions": [
         "lm.influence()"
@@ -88,13 +90,18 @@
         "R045"
       ],
       "evidence": [
-        "experiments/core129-log.md"
+        "experiments/core129-log.md",
+        "experiments/degenerate134-lmglm.R",
+        "experiments/degenerate134-lmglm.json",
+        "experiments/check134-X3-log.md",
+        "test/degenerate134-models.test.ts"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-01"
+        "date": "2026-12-02",
+        "note": "1.34.0 check: dfbetas NaN without residual degrees of freedom (X3)"
       },
       "notes": "",
       "tags": [

@@ -1,0 +1,37 @@
+# Analysis guide
+
+English | [日本語](../ja/guide/README.md)
+
+Common analyses written in R and in rStats.js side by side, on R's example data sets. Every number shown is R's
+(R 4.6.2 and the packages of the oracle image), and the tests check that rStats.js gives the same
+(`test/guide01.test.ts` to `test/guide11.test.ts`). Readers new to R's way of writing an analysis may start with the
+[guide for JavaScript developers](../guide-for-js-developers.md).
+
+1. [Comparing groups](01-comparing-groups.md): the t-test, the analysis of variance and the adjustment for a
+   covariate.
+2. [Models and estimated marginal means](02-models-and-means.md): adjusted means, contrasts and their adjustments,
+   rates and odds ratios, Kenward-Roger for mixed models.
+3. [Ordinal responses](03-ordinal-responses.md): the proportional odds model, its assumption, the probabilities of
+   the categories, judges as random effects.
+4. [Survival analysis](04-survival.md): the risk table, hazard ratios, effects that change over time (`cox.zph`,
+   `tt()`, `survSplit`), frailty terms and coxme, `tmerge`.
+5. [Meta-analysis](05-meta-analysis.md): effect sizes and the random-effects model, Mantel-Haenszel and Peto, the
+   binomial-normal model, moderators, three-level and multivariate models, publication bias.
+6. [Post-hoc tests after rank tests, agreement and diagnostic accuracy](06-posthoc-agreement-diagnosis.md):
+   Conover, Nemenyi and Dunn, Williams's dose-response tests, Scheffé's contrasts, Kendall's W, Bland-Altman, ROC
+   curves compared and planned, control charts.
+7. [Influence, contingency tables, principal components and two distributions](07-influence-tables-components.md):
+   influence measures of lm and glm, `xtabs` and proportions, principal components with rotations, Mahalanobis
+   distances, the two-sample Smirnov distribution with ties, the birthday problem.
+8. [Smoothing](08-smoothing.md): loess, smoothing splines, running medians and Tukey's smoothers, kernel regression,
+   the super smoother, isotonic regression.
+9. [Optimisation and likelihood](09-optimisation.md): `nlm`, `nlminb` and `constrOptim`, `mle` with its profile
+   intervals, self-starting nonlinear models, `polyroot`.
+10. [Spectra and state-space models](10-spectra-state-space.md): periodograms and AR spectra, the cumulative
+    periodogram, ARMA tools, structural time series and the Kalman filter.
+11. [Splines, ANOVA tables, free1way and resistant methods](11-splines-anova-free1way.md): natural splines in models
+    and interpolating splines, `model.tables` and `se.contrast` with error strata, `free1way` with its data and power,
+    `medpolish` and Tukey's line, projection pursuit regression.
+
+See also [model formulas](../formulas.md), [plotting the results](../plotting.md) and the
+[differences from R](../differences-from-r.md).

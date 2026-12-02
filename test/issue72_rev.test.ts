@@ -2,6 +2,7 @@
 // Only the rejection beyond the limit is run (it comes before any computation); the orders inside it keep their values.
 import { describe, expect, it } from "vitest";
 import { expm } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const METHODS = ["Taylor", "TaylorO", "Pade", "PadeO"] as const;
 const square = (n: number) =>
@@ -17,11 +18,10 @@ describe("issue 72 (revision)", () => {
     ] as const) {
       const A = square(n);
       for (const method of METHODS) {
-        const t = performance.now();
-        expect(() => expm(A, { method, order }), `${method} ${n} ${order}`).toThrow(
+        // (well under 1 ms; the products it rejects would take minutes; the limit is a guard, test/helpers/timing.ts)
+        expectWithin(500, () => expect(() => expm(A, { method, order }), `${method} ${n} ${order}`).toThrow(
           `order = ${order} is too large for a ${n} x ${n} matrix: order * (n^3 + 64) must be at most 2^31`,
-        );
-        expect(performance.now() - t).toBeLessThan(100);
+        ), `${method} ${n} ${order}`);
       }
     }
   });

@@ -1,10 +1,44 @@
 name: CI
 
 # The fixtures (test/fixtures/*.json) are committed to the repository, so CI does not need R
+#
+# Actions minutes: a run is skipped when a push or pull request changes only files that neither the build nor a test
+# reads (the hand-over notes, the briefs, the experiment logs and scripts' text output, the review logs, the roadmap,
+# the Japanese API translations). The list is explicit on purpose: the tests DO read docs/*.md (formulas, plotting,
+# the guides, r-functions, differences-from-r), the README, CHANGELOG, differences/ and experiments/*.json, so those
+# are not ignored. A newer push to the same ref cancels the run still in progress.
+# (A skipped run leaves no CI result for that commit; release.yml then runs the tests itself.)
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - HANDOFF.md
+      - ROADMAP.md
+      - ROADMAP.ja.md
+      - briefs/**
+      - experiments/**/*.md
+      - experiments/**/*.txt
+      - experiments/**/*.R
+      - docs/review-logs/**
+      - docs/ja/api/**
   pull_request:
+    paths-ignore:
+      - HANDOFF.md
+      - ROADMAP.md
+      - ROADMAP.ja.md
+      - briefs/**
+      - experiments/**/*.md
+      - experiments/**/*.txt
+      - experiments/**/*.R
+      - docs/review-logs/**
+      - docs/ja/api/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:

@@ -18,11 +18,13 @@ import * as lib from "../src/index.js";
 
 interface Example {
   id: string;
-  tab: "distributions" | "descriptive" | "special" | "random" | "tests" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "causal" | "linalg" | "numerics" | "plots";
+  tab: "distributions" | "descriptive" | "special" | "random" | "tests" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "smoothing" | "causal" | "linalg" | "numerics" | "plots";
   title: { en: string; ja: string };
   js: string;
   r: string;
   tol?: number;
+  /** Why the tolerance is looser than 1e-8 (required then, and only then) */
+  tolNote?: { en: string; ja: string };
 }
 
 const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -37,9 +39,10 @@ const names = Object.keys(scope);
 
 /**
  * Exports added since the last release. The public demo loads the released build from jsDelivr, so their examples
- * (with R results from `npm run demo:r`) are added when the next version is tagged; until then they are listed here
+ * (with R results from `npm run demo:r`) are added when the next version is tagged; until then they are listed here.
+ * A name may stay here only while it is new: it must appear in CHANGELOG.md's Unreleased section and in no released one
  */
-const NOT_IN_DEMO_YET: string[] = ["caCoord", "mjca", "isoMDS"];
+const NOT_IN_DEMO_YET: string[] = [];
 
 /**
  * Exports that have no demo example: they return no value to compare with R's (an example evaluates to numbers).
@@ -81,6 +84,22 @@ describe("demo examples", () => {
     expect([...new Set(exported)].sort()).toEqual([...names].sort());
     const used = new Set(examples.flatMap((e) => e.js.match(/[A-Za-z_$][\w$]*/g) ?? []));
     expect(exported.filter((n) => !used.has(n) && !NOT_IN_DEMO_YET.includes(n) && !NO_VALUE.includes(n))).toEqual([]);
+    // the exceptions are exports, and NOT_IN_DEMO_YET is not a place to park an example that was never written
+    for (const n of [...NOT_IN_DEMO_YET, ...NO_VALUE]) expect(names, n).toContain(n);
+    const changelog = readFileSync(path("CHANGELOG.md"), "utf8");
+    const released = changelog.indexOf("\n## ", changelog.indexOf("## Unreleased") + 1);
+    const unreleased = changelog.slice(changelog.indexOf("## Unreleased"), released);
+    for (const n of NOT_IN_DEMO_YET) {
+      expect(unreleased, `${n} is not new in CHANGELOG.md's Unreleased section`).toMatch(new RegExp(`\\b${n}\\b`));
+      expect(changelog.slice(released), `${n} was already released: add its demo example`).not.toMatch(new RegExp(`\\b${n}\\b`));
+    }
+  });
+
+  it("a tolerance looser than 1e-8 has a written reason (tolNote), and only such a tolerance", () => {
+    for (const e of examples) {
+      const loose = (e.tol ?? 1e-12) > 1e-8;
+      expect(Boolean(e.tolNote?.en && e.tolNote?.ja), `${e.id}: tol ${e.tol}`).toBe(loose);
+    }
   });
 
   for (const e of examples) {

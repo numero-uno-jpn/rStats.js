@@ -99,6 +99,11 @@
     "en": "Upper limits.",
     "ja": "上限です。"
   },
+  "BetaregConfintResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "BetaregLink#summary": {
     "hash": "b4df9c9f8e1d",
     "en": "Links of the mean in {@link betareg}.",
@@ -409,6 +414,11 @@
     "en": "The estimator.",
     "ja": "推定法です。"
   },
+  "BetaregSummaryResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "BetaregType#summary": {
     "hash": "fae24cca30a0",
     "en": "Estimators of {@link betareg}: maximum likelihood, bias-corrected, bias-reduced.",
@@ -443,6 +453,11 @@
     "hash": "b141d1e00c86",
     "en": "The covariance matrix of the abilities (a zero row for the reference).",
     "ja": "能力の共分散行列です (基準の行は 0)。"
+  },
+  "BtAbilitiesResult.warnings#summary": {
+    "hash": "01f0d3a46288",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. BTabilities gives\nnone of its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。BTabilities 自身の警告はありません (experiments/check134-C2-misc.json)。"
   },
   "BtmOptions#summary": {
     "hash": "7e91bd092764",
@@ -639,10 +654,25 @@
     "en": "One fit: Df, Chisq, Pr(>Chisq); several: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq).",
     "ja": "当てはめが 1 つの場合: Df、Chisq、Pr(>Chisq)。複数の場合: no.par、AIC、logLik、LR.stat、df、Pr(>Chisq)。"
   },
+  "ClmAnovaResult.heading#summary": {
+    "hash": "d6c156a7bb5d",
+    "en": "The heading lines of the table.",
+    "ja": "表の見出しの行です。"
+  },
+  "ClmAnovaResult.rows#summary": {
+    "hash": "cfa5c1f48b8a",
+    "en": "The terms (one fit) or the model labels (several fits).",
+    "ja": "項です (当てはめが 1 つの場合)、またはモデルのラベルです (当てはめが複数の場合)。"
+  },
   "ClmAnovaResult.values#summary": {
     "hash": "771f3d8e049c",
     "en": "The table (NaN where R prints NA).",
     "ja": "表です (R が NA と表示する箇所は NaN です)。"
+  },
+  "ClmAnovaResult.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
   },
   "ClmConfintOptions#summary": {
     "hash": "26b2e8a35e67",
@@ -668,6 +698,26 @@
     "hash": "1df1acc40363",
     "en": "Confidence intervals of a cumulative link model.",
     "ja": "累積リンクモデルの信頼区間です。"
+  },
+  "ClmConfintResult.columns#summary": {
+    "hash": "bdf317345d98",
+    "en": "The column labels (the lower and upper limits, as percentages).",
+    "ja": "列のラベルです (下限と上限で、パーセントで表します)。"
+  },
+  "ClmConfintResult.rows#summary": {
+    "hash": "d58f25987315",
+    "en": "The coefficient names.",
+    "ja": "係数の名前です。"
+  },
+  "ClmConfintResult.values#summary": {
+    "hash": "0dfe7fc4a8fc",
+    "en": "The limits, one row per coefficient.",
+    "ja": "限界値です。係数ごとに 1 行です。"
+  },
+  "ClmConfintResult.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
   },
   "ClmLink#summary": {
     "hash": "e82c7c9deaa8",
@@ -695,9 +745,9 @@
     "ja": "リンクです。既定は `\"logit\"` (比例オッズモデル) です。"
   },
   "ClmOptions.maxIter#summary": {
-    "hash": "1bbf8233f4a3",
-    "en": "Maximum Newton iterations. Default 200.",
-    "ja": "Newton 法の反復の最大回数です。既定は 200 です。"
+    "hash": "bc6ae36ad46d",
+    "en": "Maximum Newton iterations, counted as R's `clm.control(maxIter)` (experiments/check134-final-clm.R). Default 199\n(the same fit as before 1.34.0); 0 evaluates the model at `start` without a step. A fit stopped by it with\nmax|gradient| above 1e-6 has R's code -1 and warning.",
+    "ja": "Newton 法の最大の反復回数です。R の `clm.control(maxIter)` と同じ数え方です (experiments/check134-final-clm.R)。既定は 199 (1.34.0 より前と同じ当てはめ)。0 にすると反復せずに `start` で評価します。この上限で止まり max|gradient| が 1e-6 を超える当てはめは、R と同じ code -1 と警告になります。"
   },
   "ClmOptions.nominal#summary": {
     "hash": "6d93ca855f94",
@@ -760,19 +810,89 @@
     "ja": "累積リンクモデルの予測です: R のリストです。当てはめた行と、応答変数を含む新しいデータではベクトル、\n応答変数を含まない新しいデータでは行列 (行 × カテゴリ) です。"
   },
   "ClmPredictResult.cprob1#summary": {
-    "hash": "31d45c8df97d",
-    "en": "`cum.prob`: P(Y ≤ j) and P(Y ≤ j − 1).",
-    "ja": "`cum.prob`: P(Y ≤ j) と P(Y ≤ j − 1) です。"
+    "hash": "484482caf3a7",
+    "en": "`cum.prob`: P(Y ≤ j).",
+    "ja": "`cum.prob`: P(Y ≤ j) です。"
+  },
+  "ClmPredictResult.cprob2#summary": {
+    "hash": "57fd43b57acf",
+    "en": "`cum.prob`: P(Y ≤ j − 1).",
+    "ja": "`cum.prob`: P(Y ≤ j − 1) です。"
   },
   "ClmPredictResult.eta1#summary": {
-    "hash": "33217520ee39",
-    "en": "`linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories).",
-    "ja": "`linear.predictor`: η_j と η_{j−1} です (外側のカテゴリでは ±Infinity になります)。"
+    "hash": "e989cdc1c2b2",
+    "en": "`linear.predictor`: η_j (±Infinity at the outer categories).",
+    "ja": "`linear.predictor`: η_j です (外側のカテゴリでは ±Infinity になります)。"
+  },
+  "ClmPredictResult.eta2#summary": {
+    "hash": "17557465e969",
+    "en": "`linear.predictor`: η_{j−1} (±Infinity at the outer categories).",
+    "ja": "`linear.predictor`: η_{j−1} です (外側のカテゴリでは ±Infinity になります)。"
   },
   "ClmPredictResult.fit#summary": {
     "hash": "cc2982a24548",
     "en": "`prob`: the probabilities; `class`: the most likely categories.",
     "ja": "`prob`: 確率です。`class`: 最も確からしいカテゴリです。"
+  },
+  "ClmPredictResult.lwr#summary": {
+    "hash": "f3824c60f246",
+    "en": "`prob`: the lower confidence limits of `fit`, when `interval` is asked.",
+    "ja": "`prob`: `fit` の信頼下限です。`interval` を指定した場合にあります。"
+  },
+  "ClmPredictResult.lwr1#summary": {
+    "hash": "f4a96888c349",
+    "en": "`cum.prob` or `linear.predictor`: the lower confidence limits of `cprob1` or `eta1`, when `interval` is asked.",
+    "ja": "`cum.prob` または `linear.predictor`: `cprob1` または `eta1` の信頼下限です。`interval` を指定した場合にあります。"
+  },
+  "ClmPredictResult.lwr2#summary": {
+    "hash": "b9b97da103e7",
+    "en": "`cum.prob` or `linear.predictor`: the lower confidence limits of `cprob2` or `eta2`, when `interval` is asked.",
+    "ja": "`cum.prob` または `linear.predictor`: `cprob2` または `eta2` の信頼下限です。`interval` を指定した場合にあります。"
+  },
+  "ClmPredictResult.seCprob1#summary": {
+    "hash": "7a50463a3d30",
+    "en": "`cum.prob`: the standard errors of `cprob1`, when `seFit` is asked.",
+    "ja": "`cum.prob`: `cprob1` の標準誤差です。`seFit` を指定した場合にあります。"
+  },
+  "ClmPredictResult.seCprob2#summary": {
+    "hash": "c79b8fac7079",
+    "en": "`cum.prob`: the standard errors of `cprob2`, when `seFit` is asked.",
+    "ja": "`cum.prob`: `cprob2` の標準誤差です。`seFit` を指定した場合にあります。"
+  },
+  "ClmPredictResult.seEta1#summary": {
+    "hash": "70b1938b6e29",
+    "en": "`linear.predictor`: the standard errors of `eta1`, when `seFit` is asked.",
+    "ja": "`linear.predictor`: `eta1` の標準誤差です。`seFit` を指定した場合にあります。"
+  },
+  "ClmPredictResult.seEta2#summary": {
+    "hash": "a1adeaea6fa8",
+    "en": "`linear.predictor`: the standard errors of `eta2`, when `seFit` is asked.",
+    "ja": "`linear.predictor`: `eta2` の標準誤差です。`seFit` を指定した場合にあります。"
+  },
+  "ClmPredictResult.seFit#summary": {
+    "hash": "ae3c84872f51",
+    "en": "`prob`: the standard errors of `fit`, when `seFit` is asked.",
+    "ja": "`prob`: `fit` の標準誤差です。`seFit` を指定した場合にあります。"
+  },
+  "ClmPredictResult.upr#summary": {
+    "hash": "b960d80dce95",
+    "en": "`prob`: the upper confidence limits of `fit`, when `interval` is asked.",
+    "ja": "`prob`: `fit` の信頼上限です。`interval` を指定した場合にあります。"
+  },
+  "ClmPredictResult.upr1#summary": {
+    "hash": "51e8ff8aa4fd",
+    "en": "`cum.prob` or `linear.predictor`: the upper confidence limits of `cprob1` or `eta1`, when `interval` is asked.",
+    "ja": "`cum.prob` または `linear.predictor`: `cprob1` または `eta1` の信頼上限です。`interval` を指定した場合にあります。"
+  },
+  "ClmPredictResult.upr2#summary": {
+    "hash": "d36a340a25c0",
+    "en": "`cum.prob` or `linear.predictor`: the upper confidence limits of `cprob2` or `eta2`, when `interval` is asked.",
+    "ja": "`cum.prob` または `linear.predictor`: `cprob2` または `eta2` の信頼上限です。`interval` を指定した場合にあります。"
+  },
+  "ClmPredictResult.warnings#summary": {
+    "hash": "7e5df64eb16d",
+    "en": "Warnings raised by the prediction.",
+    "ja": "予測で出た警告です。"
   },
   "ClmResult#summary": {
     "hash": "1c2c3394b434",
@@ -784,10 +904,50 @@
     "en": "The thresholds for each combination of the levels of the factors of `nominal` (numeric variables at 0): R's `Theta`.",
     "ja": "`nominal` の因子の水準の組み合わせごとの閾値です (数値の変数は 0 とします)。R の `Theta` です。"
   },
+  "ClmResult.Theta.columns#summary": {
+    "hash": "e072df3a1f8c",
+    "en": "The names of the thresholds.",
+    "ja": "閾値の名前です。"
+  },
+  "ClmResult.Theta.factors#summary": {
+    "hash": "b34252bbfa85",
+    "en": "The names of the factors of `nominal`.",
+    "ja": "`nominal` の因子の名前です。"
+  },
+  "ClmResult.Theta.rows#summary": {
+    "hash": "26b451f62d26",
+    "en": "The level of each factor of `nominal` for each combination (one array of levels per row of `values`).",
+    "ja": "各組み合わせでの、`nominal` の各因子の水準です (`values` の行ごとに水準の配列が 1 つ)。"
+  },
+  "ClmResult.Theta.values#summary": {
+    "hash": "ff65a46c8f16",
+    "en": "The thresholds: one row per combination, one column per threshold.",
+    "ja": "閾値です。組み合わせごとに 1 行、閾値ごとに 1 列です。"
+  },
+  "ClmResult.aic#summary": {
+    "hash": "c4e47665476e",
+    "en": "Akaike's information criterion, -2 logLik + 2 edf.",
+    "ja": "赤池情報量規準です。-2 logLik + 2 edf。"
+  },
   "ClmResult.aliased#summary": {
     "hash": "65da836b8243",
     "en": "Which coefficients are aliased (not estimable from the model matrices).",
     "ja": "どの係数が縮退しているか (モデル行列から推定できないもの) です。"
+  },
+  "ClmResult.aliased.alpha#summary": {
+    "hash": "ef282d453079",
+    "en": "Flags for the threshold parameters.",
+    "ja": "閾値のパラメータのフラグです。"
+  },
+  "ClmResult.aliased.beta#summary": {
+    "hash": "0cf2c6871ccc",
+    "en": "Flags for the location coefficients.",
+    "ja": "位置の係数のフラグです。"
+  },
+  "ClmResult.aliased.zeta#summary": {
+    "hash": "7f47ee73c6c4",
+    "en": "Flags for the scale coefficients.",
+    "ja": "尺度の係数のフラグです。"
   },
   "ClmResult.alpha#summary": {
     "hash": "e500b8afa410",
@@ -799,10 +959,30 @@
     "en": "With nominal effects, the threshold parameters by row of the nominal model matrix (R's `alpha.mat`).",
     "ja": "名義効果がある場合の、名義のモデル行列の行ごとの閾値のパラメータです (R の `alpha.mat`)。"
   },
+  "ClmResult.alphaMat.columns#summary": {
+    "hash": "e072df3a1f8c",
+    "en": "The names of the thresholds.",
+    "ja": "閾値の名前です。"
+  },
+  "ClmResult.alphaMat.rows#summary": {
+    "hash": "74e965098264",
+    "en": "The names of the columns of the nominal model matrix.",
+    "ja": "名義のモデル行列の列の名前です。"
+  },
+  "ClmResult.alphaMat.values#summary": {
+    "hash": "9f8502e7a434",
+    "en": "The threshold parameters: one row per row of `rows`, one column per threshold.",
+    "ja": "閾値のパラメータです。`rows` の行ごとに 1 行、閾値ごとに 1 列です。"
+  },
   "ClmResult.beta#summary": {
     "hash": "a9640db10476",
     "en": "The location coefficients (aliased ones NaN).",
     "ja": "位置の係数です (縮退したものは NaN)。"
+  },
+  "ClmResult.bic#summary": {
+    "hash": "b387241a4a4f",
+    "en": "The Bayesian information criterion, -2 logLik + log(nobs) edf.",
+    "ja": "ベイズ情報量規準です。-2 logLik + log(nobs) edf。"
   },
   "ClmResult.coefNames#summary": {
     "hash": "7f801004dbf2",
@@ -824,6 +1004,16 @@
     "en": "R's convergence code (0 success; 1 the Hessian singular; −1, −2, −3 failures) and its message.",
     "ja": "R の収束コードです (0 は成功、1 はヘッセ行列が特異、−1、−2、−3 は失敗) とそのメッセージです。"
   },
+  "ClmResult.convergence.code#summary": {
+    "hash": "6e0bfacef561",
+    "en": "The code: 0 success, 1 the Hessian singular, -1, -2, -3 failures.",
+    "ja": "コードです: 0 は成功、1 はヘッセ行列が特異、-1、-2、-3 は失敗を表します。"
+  },
+  "ClmResult.convergence.message#summary": {
+    "hash": "07210f742609",
+    "en": "The message belonging to the code.",
+    "ja": "コードに対応するメッセージです。"
+  },
   "ClmResult.edf#summary": {
     "hash": "7659f8bf3b6c",
     "en": "The number of estimated parameters.",
@@ -843,6 +1033,11 @@
     "hash": "1a1a3ee6b206",
     "en": "The gradient of the log-likelihood at the estimates (R's order, aliased left out).",
     "ja": "推定値における対数尤度の勾配です (R の順序。縮退したものは除きます)。"
+  },
+  "ClmResult.link#summary": {
+    "hash": "d45910a1a2f7",
+    "en": "The link used.",
+    "ja": "使ったリンクです。"
   },
   "ClmResult.logLik#summary": {
     "hash": "ab092b5da805",
@@ -889,6 +1084,16 @@
     "en": "The Jacobian of the threshold structure (R's `tJac`): rows the thresholds, columns the threshold parameters.",
     "ja": "閾値の構造のヤコビ行列です (R の `tJac`): 行は閾値、列は閾値のパラメータです。"
   },
+  "ClmResult.threshold#summary": {
+    "hash": "e5f4516ea7a2",
+    "en": "The structure of the thresholds used.",
+    "ja": "使った閾値の構造です。"
+  },
+  "ClmResult.warnings#summary": {
+    "hash": "6306d5ed6acd",
+    "en": "Warnings raised by the fit.",
+    "ja": "当てはめで出た警告です。"
+  },
   "ClmResult.yLevels#summary": {
     "hash": "4b177b91ad39",
     "en": "The categories used (levels with positive weight), in order (R's `y.levels`).",
@@ -904,20 +1109,60 @@
     "en": "Table of the coefficients of a cumulative link model.",
     "ja": "累積リンクモデルの係数の表です。"
   },
+  "ClmSummaryResult.columns#summary": {
+    "hash": "ef9e1f9a5acc",
+    "en": "The column labels.",
+    "ja": "列のラベルです。"
+  },
   "ClmSummaryResult.convergence#summary": {
     "hash": "1b4883b088c9",
     "en": "R's convergence code and message.",
     "ja": "R の収束コードとメッセージです。"
+  },
+  "ClmSummaryResult.convergence.code#summary": {
+    "hash": "c803b5cb9208",
+    "en": "The code, as in {@link ClmResult}.",
+    "ja": "コードです。{@link ClmResult} と同じです。"
+  },
+  "ClmSummaryResult.convergence.message#summary": {
+    "hash": "07210f742609",
+    "en": "The message belonging to the code.",
+    "ja": "コードに対応するメッセージです。"
   },
   "ClmSummaryResult.parts#summary": {
     "hash": "01b399083b4a",
     "en": "The number of thresholds (the first rows), the location and the scale rows.",
     "ja": "閾値の数 (最初の行)、位置の行、尺度の行です。"
   },
+  "ClmSummaryResult.parts.alpha#summary": {
+    "hash": "463f32d4b41d",
+    "en": "The number of threshold rows.",
+    "ja": "閾値の行の数です。"
+  },
+  "ClmSummaryResult.parts.beta#summary": {
+    "hash": "32bdd58f3059",
+    "en": "The number of location rows.",
+    "ja": "位置の行の数です。"
+  },
+  "ClmSummaryResult.parts.zeta#summary": {
+    "hash": "185c4c6408f5",
+    "en": "The number of scale rows.",
+    "ja": "尺度の行の数です。"
+  },
   "ClmSummaryResult.rows#summary": {
     "hash": "fde12463f37f",
     "en": "Coefficient names (R's order: alpha, beta, zeta; aliased rows included, NaN).",
     "ja": "係数の名前です (R の順序: alpha、beta、zeta。縮退した行を含み、NaN です)。"
+  },
+  "ClmSummaryResult.values#summary": {
+    "hash": "a8f035688df3",
+    "en": "The table, one row per name in `rows`, columns as in `columns`; NaN for aliased coefficients.",
+    "ja": "表です。`rows` の名前ごとに 1 行で、列は `columns` のとおりです。縮退した係数は NaN です。"
+  },
+  "ClmSummaryResult.warnings#summary": {
+    "hash": "2e4e2557329d",
+    "en": "Warnings of the fit.",
+    "ja": "当てはめの警告です。"
   },
   "ClmTestOptions#summary": {
     "hash": "bec34d3de889",
@@ -934,6 +1179,31 @@
     "en": "Likelihood-ratio tests of terms added to the nominal or scale part of a cumulative link model.",
     "ja": "累積リンクモデルの名義部分または尺度部分に加えた項の尤度比検定です。"
   },
+  "ClmTestResult.columns#summary": {
+    "hash": "ef9e1f9a5acc",
+    "en": "The column labels.",
+    "ja": "列のラベルです。"
+  },
+  "ClmTestResult.heading#summary": {
+    "hash": "d6c156a7bb5d",
+    "en": "The heading lines of the table.",
+    "ja": "表の見出しの行です。"
+  },
+  "ClmTestResult.rows#summary": {
+    "hash": "cad7f6fcdcc9",
+    "en": "`\"<none>\"` (the fit as it is), then each term tested.",
+    "ja": "`\"<none>\"` (そのままの当てはめ)、続いて検定した各項です。"
+  },
+  "ClmTestResult.values#summary": {
+    "hash": "6ccc61cceeee",
+    "en": "The table, one row per entry of `rows`, columns as in `columns`.",
+    "ja": "表です。`rows` の要素ごとに 1 行で、列は `columns` のとおりです。"
+  },
+  "ClmTestResult.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
+  },
   "ClmThreshold#summary": {
     "hash": "aa4e175b286f",
     "en": "The structure of the thresholds of a cumulative link model",
@@ -943,6 +1213,26 @@
     "hash": "601e487c6ab2",
     "en": "Covariance matrix of the estimated coefficients of a cumulative link model (aliased ones left out).",
     "ja": "累積リンクモデルの推定係数の共分散行列です (縮退したものは除きます)。"
+  },
+  "ClmVcovResult.columns#summary": {
+    "hash": "089a0b8ab92f",
+    "en": "The same names (the columns).",
+    "ja": "同じ名前です (列)。"
+  },
+  "ClmVcovResult.rows#summary": {
+    "hash": "10481bef0a49",
+    "en": "The names of the estimated coefficients (the rows).",
+    "ja": "推定した係数の名前です (行)。"
+  },
+  "ClmVcovResult.values#summary": {
+    "hash": "61bae0072b89",
+    "en": "The covariance matrix.",
+    "ja": "共分散行列です。"
+  },
+  "ClmVcovResult.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
   },
   "CountsToBinomialResult#summary": {
     "hash": "5415c262ba3b",
@@ -1060,9 +1350,9 @@
     "ja": "各ペナルティ値における 0 でない係数の数です。"
   },
   "CvGlmnetResult.warnings#summary": {
-    "hash": "1caf53387317",
-    "en": "Warnings generated during cross-validation.",
-    "ja": "交差検証中に生成された警告です。"
+    "hash": "ba2547abd704",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit and of the folds'\nfits (a class of fewer than 8 observations), then cv.glmnet's: the change of `typeMeasure` from \"auc\" to\n\"deviance\" when the folds have fewer than 10 observations on average, and `grouped` set to false when they have\nfewer than 3. With a mean of 10 or more, a fold under 10 observations or with one class also changes \"auc\" to\n\"deviance\" (`name` says so), without a warning; R computes the AUC there.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめと各フォールドの当てはめの警告 (観測が 8 件未満のクラス)、続いて cv.glmnet の警告です: フォールドの観測数が平均で 10 件未満のときの `typeMeasure` の \"auc\" から \"deviance\" への変更と、3 件未満のときの `grouped` の false への変更です。平均が 10 件以上でも、観測が 10 件未満、またはクラスが 1 つのフォールドがあると \"auc\" が \"deviance\" に変わります (`name` に示されます)。このときは警告が付きません。R はそこで AUC を計算します。"
   },
   "DesignContrast#summary": {
     "hash": "a60d441d2578",
@@ -1098,6 +1388,11 @@
     "hash": "7d50f6066cab",
     "en": "Numeric values in the returned summary table.",
     "ja": "返される要約表の数値です。"
+  },
+  "GeeAnovaResult.warnings#summary": {
+    "hash": "aebdfa664e09",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the refits of the smaller\nmodels of a sequential table.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 逐次表のより小さいモデルの当てはめ直しの警告です。"
   },
   "GeeCorrelation#summary": {
     "hash": "ef1074e288d2",
@@ -1233,6 +1528,11 @@
     "hash": "ed1461276f1e",
     "en": "Number of fitted mean-model parameters.",
     "ja": "当てはめた平均モデルのパラメータ数です。"
+  },
+  "GeeQICResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "GeeResult#summary": {
     "hash": "9cf246ddf17f",
@@ -1544,6 +1844,11 @@
     "en": "Numeric values in the returned summary table.",
     "ja": "返される要約表の数値です。"
   },
+  "GeeVcovResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "GlmnetFamily#summary": {
     "hash": "05e10f41a731",
     "en": "Family used for the penalized generalized linear model.",
@@ -1668,6 +1973,11 @@
     "hash": "f3ed81131f8b",
     "en": "Null-model deviance for the fitted family.",
     "ja": "当てはめた分布族に対する帰無モデルの逸脱度です。"
+  },
+  "GlmnetMultinomialResult.warnings#summary": {
+    "hash": "3616592204e4",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): glmnet's warning on a binomial or\nmultinomial class with fewer than 8 observations. R's warning on a lambda whose fit did not converge (R then\nreturns the path up to it) is not given: rStats.js keeps the whole path and marks each lambda in `converged`.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): glmnet の警告(観測が 8 件未満の二項または多項のクラスについて)。当てはめが収束しなかった lambda についての R の警告 (R はそこまでのパスを返します) はありません: rStats.js はパス全体を保ち、各 lambda を `converged` に印します。"
   },
   "GlmnetOptions#summary": {
     "hash": "2b42dbdadac6",
@@ -1904,6 +2214,11 @@
     "en": "Null-model deviance for the fitted family.",
     "ja": "当てはめた分布族に対する帰無モデルの逸脱度です。"
   },
+  "GlmnetScalarResult.warnings#summary": {
+    "hash": "3616592204e4",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): glmnet's warning on a binomial or\nmultinomial class with fewer than 8 observations. R's warning on a lambda whose fit did not converge (R then\nreturns the path up to it) is not given: rStats.js keeps the whole path and marks each lambda in `converged`.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): glmnet の警告(観測が 8 件未満の二項または多項のクラスについて)。当てはめが収束しなかった lambda についての R の警告 (R はそこまでのパスを返します) はありません: rStats.js はパス全体を保ち、各 lambda を `converged` に印します。"
+  },
   "LineResult#summary": {
     "hash": "4709507fbacd",
     "en": "Result of {@link line}.",
@@ -2038,6 +2353,11 @@
     "hash": "0a28d318ced3",
     "en": "\"Model 1\", ..., \"Saturated\".",
     "ja": "\"Model 1\"、...、\"Saturated\" です。"
+  },
+  "LoglmAnovaResult.warnings#summary": {
+    "hash": "804fa33da261",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 各当てはめの警告です。"
   },
   "LoglmFrequencies#summary": {
     "hash": "19358386f24e",
@@ -2249,6 +2569,11 @@
     "en": "Upper bounds of free parameters (then L-BFGS-B).",
     "ja": "自由なパラメータの上限です (指定すると L-BFGS-B になります)。"
   },
+  "MleParams#summary": {
+    "hash": "1286b2afba25",
+    "en": "Named parameter values (parameter name to value), as in `start`, `fixed`, `lower`, `upper` and the fitted `coef`.",
+    "ja": "名前つきのパラメータの値です (パラメータ名から値へ)。`start`、`fixed`、`lower`、`upper`、当てはめた `coef` と同じ形です。"
+  },
   "MleProfile#summary": {
     "hash": "3942b23895e6",
     "en": "The profile of one parameter: z and the parameters' values at each grid point, in increasing order of the parameter.",
@@ -2339,6 +2664,11 @@
     "en": "`\"1 vs 2\"`, ... (`\"\"` for the first).",
     "ja": "`\"1 vs 2\"`、... です (最初の行は `\"\"`)。"
   },
+  "MultinomAnovaResult.warnings#summary": {
+    "hash": "804fa33da261",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 各当てはめの警告です。"
+  },
   "MultinomConfintOptions#summary": {
     "hash": "50068a446114",
     "en": "Options for {@link multinomConfint}.",
@@ -2368,6 +2698,11 @@
     "hash": "0767bbeb571a",
     "en": "Upper limits.",
     "ja": "上限です。"
+  },
+  "MultinomConfintResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "MultinomModel#summary": {
     "hash": "b2eb62bd376f",
@@ -2614,6 +2949,11 @@
     "en": "Standard errors.",
     "ja": "標準誤差です。"
   },
+  "MultinomSummaryResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "MultinomSummaryResult.zValue#summary": {
     "hash": "2e14337b38c0",
     "en": "Wald z statistics, coefficient / standard error (R's `Wald.ratios`).",
@@ -2633,6 +2973,11 @@
     "hash": "0c54e5d90eba",
     "en": "The variance matrix (array of rows).",
     "ja": "分散行列です (行の配列)。"
+  },
+  "MultinomVcovResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "NestedTable#summary": {
     "hash": "e11501090a3f",
@@ -2984,6 +3329,26 @@
     "en": "A clm or clmm fit's likelihood summary, for the likelihood-ratio table",
     "ja": "尤度比の表のための、clm または clmm の当てはめの尤度の要約です"
   },
+  "OrdinalLikelihoodFit.edf#summary": {
+    "hash": "7659f8bf3b6c",
+    "en": "The number of estimated parameters.",
+    "ja": "推定したパラメータの数です。"
+  },
+  "OrdinalLikelihoodFit.formula#summary": {
+    "hash": "9c4ae1311bf0",
+    "en": "The model's formula.",
+    "ja": "モデルの式です。"
+  },
+  "OrdinalLikelihoodFit.logLik#summary": {
+    "hash": "ab092b5da805",
+    "en": "The maximised log-likelihood.",
+    "ja": "最大化した対数尤度です。"
+  },
+  "OrdinalLikelihoodFit.nobs#summary": {
+    "hash": "78c5c6391665",
+    "en": "The sum of the weights.",
+    "ja": "重みの和です。"
+  },
   "PolrAnovaResult#summary": {
     "hash": "ace099e9fd64",
     "en": "Result table from sequential likelihood-ratio comparisons of nested ordinal-regression fits.",
@@ -3200,9 +3565,9 @@
     "ja": "応答変数と説明変数の水準の明示的な指定です。"
   },
   "PolrOptions.maxit#summary": {
-    "hash": "a2971c5e1e9a",
-    "en": "Maximum optimisation iterations. Default `1000`.",
-    "ja": "最適化の最大反復回数です。既定は `1000` です。"
+    "hash": "0454a219c076",
+    "en": "Maximum optimisation iterations. Default `2000`.",
+    "ja": "最適化の最大反復回数です。既定は `2000` です。"
   },
   "PolrOptions.method#summary": {
     "hash": "aab36f9c6edf",
@@ -3215,9 +3580,9 @@
     "ja": "線形予測子に加えるオフセットです。"
   },
   "PolrOptions.reltol#summary": {
-    "hash": "5a17ad04a3b5",
-    "en": "Relative optimisation tolerance. Default `1e-12`.",
-    "ja": "相対最適化許容誤差です。既定は `1e-12` です。"
+    "hash": "4cdbfe050c0a",
+    "en": "Relative optimisation tolerance. Default `1e-15`.",
+    "ja": "相対最適化許容誤差です。既定は `1e-15` です。"
   },
   "PolrOptions.start#summary": {
     "hash": "f964aa8c8009",
@@ -3463,6 +3828,11 @@
     "hash": "82ea709fd1e8",
     "en": "Their standard errors.",
     "ja": "その標準誤差です。"
+  },
+  "QvcalcResult.warnings#summary": {
+    "hash": "1830f8197421",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the {@link btAbilities}\nresult given. qvcalc gives none of its own.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 与えられた {@link btAbilities} の結果の警告です。qvcalc 自身の警告はありません。"
   },
   "RlmModel#summary": {
     "hash": "17e1a6df096a",
@@ -4070,9 +4440,9 @@
     "ja": "係数の推定共分散行列 (または複数の行列) です。"
   },
   "RqSummaryOptions.iid#summary": {
-    "hash": "33273aba3708",
-    "en": "The iid form of the rank test (R's `iid`). Only `true` (the default) is supported in 1.8.0.",
-    "ja": "順位検定の iid 形式です (R の `iid`)。1.8.0 では `true` (既定) のみサポートされます。"
+    "hash": "4b4d397aae30",
+    "en": "The iid form of the rank test (R's `iid`). Only `true` (the default) is supported.",
+    "ja": "順位検定の iid 形式です (R の `iid`)。`true` (既定) のみサポートされます。"
   },
   "RqSummaryOptions.level#summary": {
     "hash": "b45aec5d34bf",
@@ -4138,6 +4508,11 @@
     "hash": "fe3a44d72b2e",
     "en": "Joint Wald statistic for the tested slope restrictions across quantiles.",
     "ja": "複数の分位点にわたる検定対象の傾きの制約に対する同時 Wald 統計量です。"
+  },
+  "RqWaldResult.warnings#summary": {
+    "hash": "5af4bbcacb03",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits, then anova.rq's\n\"n non-positive fis\" (experiments/check134-C2-misc2.json; R then stops where its covariance is singular).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 各当てはめの警告、続いて anova.rq の \"n non-positive fis\" です (experiments/check134-C2-misc2.json。R は共分散が特異な場合にそこで止まります)。"
   },
   "SSasymp#@example": {
     "hash": "f2167be5edf2",
@@ -4408,6 +4783,11 @@
     "hash": "e04c52de19ac",
     "en": "Wald test of the coefficients other than the intercept: `b' V⁻¹ b`, on the number of coefficients minus 1 degrees\nof freedom (as R; without an intercept R tests all coefficients on one degree of freedom too few). `null` for the\nintercept-only model.",
     "ja": "切片以外の係数の Wald 検定です: `b' V⁻¹ b` で、自由度は係数の数 − 1 です (R と同じ。切片がないとき R は自由度を 1 つ少なく検定します)。切片のみのモデルでは `null` です。"
+  },
+  "TobitSummaryResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "TobitSummaryResult.z#summary": {
     "hash": "cb055788100a",
@@ -4874,6 +5254,26 @@
     "en": "Profile-likelihood confidence intervals of the free parameters of an mle fit. Equivalent to `stats4::confint()` in\nR. With the exact roots of the profile likelihood by default (R interpolates its profile grid: `method:\n\"spline\"` gives R's values; R's are about 1e-4 relative off the roots on smooth likelihoods, more near a bound). NaN\nwhere the profile does not reach the level (R: NA).",
     "ja": "mle の当てはめにおける、自由なパラメータのプロファイル尤度による信頼区間です。R の `stats4::confint()` と同等です。既定では、プロファイル尤度の厳密な根を用います (R はプロファイルの格子を補間します。`method: \"spline\"` で R の値になります。R の値は、滑らかな尤度では根から相対で約 1e-4 ずれ、境界の近くではさらにずれます)。プロファイルが水準に達しない場合は NaN です (R: NA)。"
   },
+  "mleConfint.lower#summary": {
+    "hash": "edaaa1355547",
+    "en": "The lower limits, in the order of `names`.",
+    "ja": "下限です。`names` の順です。"
+  },
+  "mleConfint.names#summary": {
+    "hash": "050911913961",
+    "en": "The names of the parameters with an interval.",
+    "ja": "区間を持つパラメータの名前です。"
+  },
+  "mleConfint.upper#summary": {
+    "hash": "01beeff16e99",
+    "en": "The upper limits, in the order of `names`.",
+    "ja": "上限です。`names` の順です。"
+  },
+  "mleConfint.warnings#summary": {
+    "hash": "5c792ef5afbc",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then `\"NaNs\nproduced\"` when a variance is negative (R then stops with an error; the limits here are NaN).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて、分散が負のときの `\"NaNs\nproduced\"` です (R はそのときエラーで止まります。ここでは限界が NaN になります)。"
+  },
   "mleProfile#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -4893,6 +5293,31 @@
     "hash": "17f66c7b15b3",
     "en": "The coefficient table of an mle fit: estimates and standard errors of the free parameters, and -2 logLik. Equivalent\nto `stats4::summary()` in R. For an mle fit.",
     "ja": "mle の当てはめの係数表です。自由なパラメータの推定値と標準誤差、および -2 logLik を返します。R の `stats4::summary()` と同等です。mle の当てはめに対して使います。"
+  },
+  "mleSummary.estimate#summary": {
+    "hash": "10d8c81f418b",
+    "en": "The estimates of the free parameters.",
+    "ja": "自由なパラメータの推定値です。"
+  },
+  "mleSummary.m2logL#summary": {
+    "hash": "f4bdcb9436c5",
+    "en": "Minus twice the log-likelihood at the estimate.",
+    "ja": "推定値での対数尤度の -2 倍です。"
+  },
+  "mleSummary.names#summary": {
+    "hash": "e9836337136d",
+    "en": "The names of the free parameters.",
+    "ja": "自由なパラメータの名前です。"
+  },
+  "mleSummary.stdError#summary": {
+    "hash": "b047e70dd167",
+    "en": "The standard errors, the square roots of the diagonal of the covariance matrix.",
+    "ja": "標準誤差です。共分散行列の対角の平方根です。"
+  },
+  "mleSummary.warnings#summary": {
+    "hash": "65cda5d8cd68",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then `\"NaNs\nproduced\"` when a variance is negative (its standard error is NaN; experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて、分散が負のときの `\"NaNs\nproduced\"` です (標準誤差は NaN になります。experiments/check134-C2-misc.json)。"
   },
   "multinom#@example": {
     "hash": "f2167be5edf2",

@@ -2,6 +2,10 @@
 // components, profile, confint, robust, predict, vcalc), rma.glmm (UM.FS, UM.RS, CM.AL, CM.EL; IRR, PLO, IRLN),
 // ranktest, labbe, baujat, forest weights, emmprep and meta's level.hetstat (test/fixtures/meta127.json from
 // oracle/meta127.R; the behaviour in experiments/meta127-log.md and oracle/meta127-behaviour.md).
+//
+// Tolerances: rma.mv's REML and ML (nlminb) and rma.glmm's likelihoods stop near the optimum, 1e-8 to 4e-5 from it in
+// the estimates (observed), so those comparisons allow 5e-6 to 2e-3 (the profiles, intervals and tests follow the fit);
+// the closed forms (rma.mh, rma.peto, vcalc, ranktest) are compared to 1e-12 or below.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
@@ -293,6 +297,7 @@ describe("ranktest, labbe, baujat, weights, emmprep, level.hetstat (experiment 5
     for (const [k, y, v] of [["rank", C.yi, C.vi], ["rankTies", O.tieData.yi, O.tieData.vi], ["rankBig", O.bigData.yi, O.bigData.vi]] as const) {
       const r = ranktest(y, { vi: v });
       expect(rel([r.tau, r.pval], [O[k].tau, O[k].pval], 1e-300), k).toBeLessThan(1e-12);
+      expect(r.pValue, k).toBe(r.pval);
     }
     const s = ranktest(C.yi, { sei: (C.vi as number[]).map(Math.sqrt) });
     expect(rel(s.pval, O.rankSei.pval)).toBeLessThan(1e-12);

@@ -1,0 +1,7 @@
+zero guerrero 1 
+zero loglik 1 
+neg guerrero 1 
+zero guerrero lower 0.5 1 
+zero guerrero lower -0.5 1 
+zero guerrero upper 1.5 1 
+positive guerrero 1 

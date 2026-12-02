@@ -1,5 +1,9 @@
 # 分析の手引き 9: 最適化と尤度
 
+[English](../../guide/09-optimisation.md) | 日本語
+
+> この文書は [英語版](../../guide/09-optimisation.md) の訳です。内容が食い違うときは英語版が正です。
+
 既成の関数に合うモデルがないときは、分析を「最小化する関数」として書きます。負の対数尤度、二乗和、制約つきの基準
 などです。R の stats には汎用の最小化 (`optim` のほかに `nlm`・`nlminb`・`constrOptim`)、尤度とそのプロファイルのための
 `stats4::mle`、`nls` の初期値を自分で見つける自己開始モデルがあります。rStats.js では `@numero-uno-jpn/rstats/numerics` と
@@ -124,3 +128,7 @@ r.re.map((v, i) => Math.hypot(v, r.im[i]));  // 1.1547、1.1547: 単位円の外
 
 複素数の組の根は、自己相関が減衰しながら振動することを意味します。rStats.js は根を絶対値、次に偏角の順に並べて返します
 (R の順はそのアルゴリズムのもので、おおよそ絶対値の順)。
+
+---
+
+前: [8. 平滑化](08-smoothing.md) · [目次](README.md) · 次: [10. スペクトルと状態空間モデル](10-spectra-state-space.md)

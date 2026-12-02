@@ -1,9 +1,9 @@
 // 1.30.0: runmed and smoothEnds against R (experiments/smooth130-runmed*.json, smooth130-log.md 1)
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { runmed, smoothEnds, type RunmedOptions } from "../src/smoothing/runmed.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const read = (f: string): any => JSON.parse(readFileSync(new URL(`../experiments/${f}.json`, import.meta.url), "utf8"));
+const read = (f: string): any => experimentR(f);
 const R = read("smooth130-runmed");
 const R2 = read("smooth130-runmed2");
 const num = (v: unknown): number => (v === "NA" || v === "NaN" ? NaN : v === "Inf" ? Infinity : v === "-Inf" ? -Infinity : (v as number));

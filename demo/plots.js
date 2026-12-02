@@ -1,5 +1,5 @@
 // Plots tab (from 1.21.0): the plot data of rStats.js/plot drawn with Observable Plot or Plotly.js (loaded from
-// jsDelivr when the tab is first shown; demo/plotLibs.js), for 16 figures (demo/plotFigures.js) on R's example data
+// jsDelivr when the tab is first shown; demo/plotLibs.js), for 27 figures (demo/plotFigures.js) on R's example data
 // (demo/plot-data.json) or the user's CSV, with the values compared with R, the rows of each layer (with JSON and
 // CSV downloads) and the code that draws the same figure.
 
@@ -60,8 +60,8 @@ export function createPlotsTab(ctx) {
   const checksEl = h("div", { "data-testid": "plots-checks" });
   const extraEl = h("div", { "data-testid": "plots-extra" });
   const rowsEl = h("div", { "data-testid": "plots-rows" });
-  const codeObs = codeBlock("js", "plots.observable", "plots-code-observable");
-  const codePly = codeBlock("js", "plots.plotly", "plots-code-plotly");
+  const codeObs = codeBlock("js", "plots.observable", "plots-code-observable", { run: false });
+  const codePly = codeBlock("js", "plots.plotly", "plots-code-plotly", { run: false });
   const titleEl = h("h2", { class: "card-title", "data-testid": "plots-title" });
   const fnsEl = h("p", { class: "hint", "data-testid": "plots-fns" });
 
@@ -69,18 +69,18 @@ export function createPlotsTab(ctx) {
   const libButtons = ["observable", "plotly"].map((v) =>
     h("button", { type: "button", class: "seg-btn", "data-value": v, "data-testid": `plots-lib-${v}`, text: v === "observable" ? "Observable Plot" : "Plotly.js",
       on: { click: () => { library = v; render(); } } }));
-  const datasetSelect = h("select", { "data-testid": "plots-dataset", on: { change: (e) => { dataset = e.target.value; render(); } } });
-  const csvArea = h("textarea", { "data-testid": "plots-csv", rows: 6, class: "csv-input", spellcheck: "false",
+  const datasetSelect = h("select", { id: "plots-dataset-select", "data-testid": "plots-dataset", on: { change: (e) => { dataset = e.target.value; render(); } } });
+  const csvArea = h("textarea", { id: "plots-csv-input", "data-testid": "plots-csv", rows: 6, class: "csv-input", spellcheck: "false",
     on: { input: (e) => { csvText = e.target.value; render(); } } });
   const csvHint = h("p", { class: "hint", "data-testid": "plots-csv-columns" });
-  const csvBox = h("div", { class: "field field-wide" }, h("label", { i18n: "plots.csvLabel" }), csvHint, csvArea);
-  const layerSelect = h("select", { "data-testid": "plots-layer", on: { change: (e) => { layer = e.target.value; renderRows(); } } });
+  const csvBox = h("div", { class: "field field-wide" }, h("label", { for: "plots-csv-input", i18n: "plots.csvLabel" }), csvHint, csvArea);
+  const layerSelect = h("select", { id: "plots-layer-select", "data-testid": "plots-layer", on: { change: (e) => { layer = e.target.value; renderRows(); } } });
   const dlJson = h("button", { type: "button", class: "btn btn-small", "data-testid": "plots-download-json", text: "JSON",
     on: { click: () => current && download(`${fig.id}-${layer}.json`, JSON.stringify(current.pd.layers[layer], null, 2), "application/json") } });
   const dlCsv = h("button", { type: "button", class: "btn btn-small", "data-testid": "plots-download-csv", text: "CSV",
     on: { click: () => current && download(`${fig.id}-${layer}.csv`, toCsv(current.pd.layers[layer]), "text/csv") } });
 
-  const nav = h("nav", { class: "plot-nav", "aria-label": "figures" },
+  const nav = h("nav", { class: "plot-nav", i18nAttr: { "aria-label": "plots.figures" } },
     Object.entries(SECTIONS).map(([sid, name]) => h("div", { class: "plot-nav-section" },
       h("h3", { class: "sub-heading", text: name.en, dataset: { sectionEn: name.en, sectionJa: name.ja } }),
       FIGURES.filter((f) => f.section === sid).map((f) => h("button", { type: "button", class: "plot-nav-btn", "data-testid": `plots-fig-${f.id}`, "data-id": f.id,
@@ -185,17 +185,19 @@ export function createPlotsTab(ctx) {
 
   function renderChecks() {
     if (dataset === CSV) {
-      setChildren(checksEl, h("p", { class: "hint", i18n: "plots.noChecks" }));
+      setChildren(checksEl, h("p", { class: "hint", i18n: fig.selfChecks ? "plots.noSelfChecks" : "plots.noChecks" }));
       return;
     }
     const checks = runChecks(lib, fig, current.pd, current.input, data, dataset);
     const allOk = checks.every((c) => c.ok);
+    const self = checks.length > 0 && checks.every((c) => c.self);
     setChildren(checksEl,
-      h("h4", { class: "sub-heading", i18n: "plots.checks" }),
+      h("h4", { class: "sub-heading", i18n: self ? "plots.checksSelf" : "plots.checks" }),
+      self ? h("p", { class: "hint", i18n: "plots.selfHint" }) : null,
       h("p", { class: allOk ? "hint ok" : "hint ng", "data-testid": "plots-checks-summary", "data-ok": String(allOk), "data-count": String(checks.length),
-        text: t(allOk ? "plots.checksOk" : "plots.checksNg", checks.filter((c) => c.ok).length, checks.length) }),
+        text: t(allOk ? (self ? "plots.selfOk" : "plots.checksOk") : "plots.checksNg", checks.filter((c) => c.ok).length, checks.length) }),
       h("div", { class: "table-wrap" }, h("table", { class: "data-table compact" },
-        h("thead", {}, h("tr", {}, [t("plots.value"), "rStats.js", "R", t("plots.relDiff"), ""].map((x) => h("th", { text: x })))),
+        h("thead", {}, h("tr", {}, [t("plots.value"), "rStats.js", self ? t("plots.reference") : "R", t("plots.relDiff"), ""].map((x) => h("th", { text: x })))),
         h("tbody", {}, checks.map((c) => h("tr", { class: c.ok ? "status-ok" : "status-fail", "data-testid": "plots-check-row" },
           h("th", { scope: "row", text: labelIn(c.label, getLang()) }),
           h("td", { text: c.js.slice(0, 4).map(fmtNum).join(", ") + (c.js.length > 4 ? ", …" : "") }),
@@ -223,7 +225,7 @@ export function createPlotsTab(ctx) {
     const rows = current.pd.layers[layer] ?? [];
     const cols = rows.length ? Object.keys(rows[0]) : [];
     setChildren(rowsEl,
-      h("div", { class: "rows-head" }, h("label", { i18n: "plots.layer" }), layerSelect, h("span", { class: "hint", i18n: "plots.download" }), dlJson, dlCsv),
+      h("div", { class: "rows-head" }, h("label", { for: "plots-layer-select", i18n: "plots.layer" }), layerSelect, h("span", { class: "hint", i18n: "plots.download" }), dlJson, dlCsv),
       h("div", { class: "table-wrap rows-wrap" }, h("table", { class: "data-table compact", "data-testid": "plots-rows-table" },
         h("thead", {}, h("tr", {}, cols.map((c) => h("th", { text: c })))),
         h("tbody", {}, rows.slice(0, MAX_ROWS).map((r) => h("tr", {}, cols.map((c) => h("td", { text: fmtNum(r[c]) }))))))),
@@ -238,8 +240,8 @@ export function createPlotsTab(ctx) {
   }
 
   const controls = h("div", { class: "plot-controls" },
-    h("div", { class: "field" }, h("label", { i18n: "plots.library" }), h("div", { class: "segmented", role: "group" }, libButtons)),
-    h("div", { class: "field" }, h("label", { i18n: "plots.data" }), datasetSelect),
+    h("div", { class: "field" }, h("label", { id: "plots-library-label", i18n: "plots.library" }), h("div", { class: "segmented", role: "group", "aria-labelledby": "plots-library-label" }, libButtons)),
+    h("div", { class: "field" }, h("label", { for: "plots-dataset-select", i18n: "plots.data" }), datasetSelect),
     csvBox);
   const el = h("div", { class: "tab-body plots-tab" },
     h("div", { class: "card plots-intro" }, h("h2", { class: "card-title", i18n: "tab.plots" }), h("p", { class: "hint", i18n: "plots.intro" })),
@@ -261,7 +263,7 @@ export function createPlotsTab(ctx) {
       obs.disconnect();
       start();
     }
-  }).observe(figureEl);
+  }, { rootMargin: "1500px 0px" }).observe(figureEl); // a margin: the tab opened while the page is scrolled down still starts
   fetch("plot-data.json")
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`plot-data.json: ${r.status}`))))
     .then((j) => {

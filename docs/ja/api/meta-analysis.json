@@ -14,10 +14,35 @@
     "en": "Result of {@link confintRmaMv}: one row per component.",
     "ja": "{@link confintRmaMv} の結果です。成分ごとに 1 行です。"
   },
+  "ConfintRmaMvResult.level#summary": {
+    "hash": "7d48464a3864",
+    "en": "The confidence level in percent.",
+    "ja": "百分率で表した信頼水準です。"
+  },
+  "ConfintRmaMvResult.random#summary": {
+    "hash": "cb8ab159e4f4",
+    "en": "One row per component.",
+    "ja": "成分ごとに 1 行です。"
+  },
+  "ConfintRmaMvResult.warnings#summary": {
+    "hash": "3c744d187f71",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. metafor gives none\nof its own here (experiments/check134-C2-rma.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。ここでは metafor 自身の警告はありません (experiments/check134-C2-rma.json)。"
+  },
   "ConfintRmaOptions#summary": {
     "hash": "fc926b39caf9",
     "en": "Options for {@link confintRma}.",
     "ja": "{@link confintRma} のオプションです。"
+  },
+  "ConfintRmaOptions.level#summary": {
+    "hash": "b6d8cc74ab30",
+    "en": "Confidence level in percent (default: the fit's).",
+    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。"
+  },
+  "ConfintRmaOptions.type#summary": {
+    "hash": "a69908df212d",
+    "en": "The interval: \"QP\" (from the Q-profile, default) or \"PL\" (profile likelihood).",
+    "ja": "区間の種類です: \"QP\" (Q プロファイル、既定) または \"PL\" (プロファイル尤度)。"
   },
   "DecompDesignResult#summary": {
     "hash": "8ed44ad10eb6",
@@ -29,6 +54,51 @@
     "en": "Total, within designs, between designs.",
     "ja": "全体、デザイン内、デザイン間の Q です。"
   },
+  "DecompDesignResult.Q.decomp.Q#summary": {
+    "hash": "8582563e67ba",
+    "en": "The Q values (total, within designs, between designs).",
+    "ja": "Q の値です (全体、デザイン内、デザイン間)。"
+  },
+  "DecompDesignResult.Q.decomp.df#summary": {
+    "hash": "e20dc27afdd4",
+    "en": "The degrees of freedom of those Q values.",
+    "ja": "それらの Q の自由度です。"
+  },
+  "DecompDesignResult.Q.decomp.pval#summary": {
+    "hash": "d16f55939d37",
+    "en": "The p-values of those Q values (NaN without degrees of freedom).",
+    "ja": "それらの Q の p 値です (自由度がない場合は NaN)。"
+  },
+  "DecompDesignResult.Q.het.design#summary": {
+    "hash": "a0498ef0daa4",
+    "en": "Q within each design.",
+    "ja": "各デザイン内の Q です。"
+  },
+  "DecompDesignResult.Q.het.design.Q#summary": {
+    "hash": "243bd1b8670e",
+    "en": "The Q of each design.",
+    "ja": "各デザインの Q です。"
+  },
+  "DecompDesignResult.Q.het.design.design#summary": {
+    "hash": "8c149ccd5835",
+    "en": "The design names (treatments sorted and joined by \":\").",
+    "ja": "デザイン名です (治療を並べ替えて \":\" で連結したもの)。"
+  },
+  "DecompDesignResult.Q.het.design.df#summary": {
+    "hash": "adcdadbaed89",
+    "en": "The degrees of freedom of each design's Q.",
+    "ja": "各デザインの Q の自由度です。"
+  },
+  "DecompDesignResult.Q.het.design.pval#summary": {
+    "hash": "8596f013364b",
+    "en": "The p-value of each design's Q (NaN without degrees of freedom).",
+    "ja": "各デザインの Q の p 値です (自由度がない場合は NaN)。"
+  },
+  "DecompDesignResult.warnings#summary": {
+    "hash": "3ce5c7f39a6a",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. netmeta gives none\nof its own here (experiments/check134-C-net.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。ここでは netmeta 自身の警告はありません (experiments/check134-C-net.json)。"
+  },
   "EscalcMeasure#summary": {
     "hash": "217969ab9278",
     "en": "Effect-size measure supported by {@link escalc}: from 2x2 tables RR, OR, RD and PETO (Peto's log odds ratio), from\nevent counts and person-times IRR and IRD, from single groups PLO (log odds of a proportion) and IRLN (log incidence\nrate), and MD, SMD and ZCOR.",
@@ -39,20 +109,140 @@
     "en": "Options for {@link escalc}.",
     "ja": "{@link escalc} のオプションです。"
   },
+  "EscalcOptions.add#summary": {
+    "hash": "53c03d8e674b",
+    "en": "The amount added to the cells of the tables (default 1/2).",
+    "ja": "表のセルに加える量です (既定 1/2)。"
+  },
+  "EscalcOptions.ai#summary": {
+    "hash": "77846abed479",
+    "en": "The 2x2 tables (RR, OR, RD, PETO): events of group 1.",
+    "ja": "2x2 表 (RR、OR、RD、PETO): 群 1 のイベント数です。"
+  },
+  "EscalcOptions.bi#summary": {
+    "hash": "df178d7c4fbc",
+    "en": "The 2x2 tables: non-events of group 1.",
+    "ja": "2x2 表: 群 1 の非イベント数です。"
+  },
+  "EscalcOptions.ci#summary": {
+    "hash": "1c667d192cfa",
+    "en": "The 2x2 tables: events of group 2.",
+    "ja": "2x2 表: 群 2 のイベント数です。"
+  },
+  "EscalcOptions.di#summary": {
+    "hash": "c7c330896ae8",
+    "en": "The 2x2 tables: non-events of group 2.",
+    "ja": "2x2 表: 群 2 の非イベント数です。"
+  },
+  "EscalcOptions.drop00#summary": {
+    "hash": "2e5c5539726b",
+    "en": "Drop the tables with no events (or only events) in both groups (default true).",
+    "ja": "両群ともイベントがない (またはすべてイベントである) 表を除きます (既定 true)。"
+  },
+  "EscalcOptions.m1i#summary": {
+    "hash": "66cef41a8c20",
+    "en": "The means of group 1 (MD, SMD).",
+    "ja": "群 1 の平均です (MD、SMD)。"
+  },
+  "EscalcOptions.m2i#summary": {
+    "hash": "8a91d9a79f90",
+    "en": "The means of group 2 (MD, SMD).",
+    "ja": "群 2 の平均です (MD、SMD)。"
+  },
+  "EscalcOptions.mi#summary": {
+    "hash": "6f9295488b4d",
+    "en": "Non-events of single groups (PLO; or give `ni`, the group sizes).",
+    "ja": "1 群の非イベント数です (PLO。または群の大きさ `ni` を与えます)。"
+  },
+  "EscalcOptions.n1i#summary": {
+    "hash": "c6549ae7c31f",
+    "en": "The sizes of group 1 (MD, SMD).",
+    "ja": "群 1 の大きさです (MD、SMD)。"
+  },
+  "EscalcOptions.n2i#summary": {
+    "hash": "0e1ec71119b8",
+    "en": "The sizes of group 2 (MD, SMD).",
+    "ja": "群 2 の大きさです (MD、SMD)。"
+  },
+  "EscalcOptions.ni#summary": {
+    "hash": "59990bd31ed7",
+    "en": "The sample sizes (ZCOR), or the group sizes of single groups (PLO; an alternative to `mi`).",
+    "ja": "標本サイズです (ZCOR)、または 1 群の群の大きさです (PLO。`mi` の代わり)。"
+  },
+  "EscalcOptions.ri#summary": {
+    "hash": "7ed54c0f3f81",
+    "en": "The correlations (ZCOR).",
+    "ja": "相関係数です (ZCOR)。"
+  },
+  "EscalcOptions.sd1i#summary": {
+    "hash": "e88d04e2d493",
+    "en": "The standard deviations of group 1 (MD, SMD).",
+    "ja": "群 1 の標準偏差です (MD、SMD)。"
+  },
+  "EscalcOptions.sd2i#summary": {
+    "hash": "e80eebb33a26",
+    "en": "The standard deviations of group 2 (MD, SMD).",
+    "ja": "群 2 の標準偏差です (MD、SMD)。"
+  },
+  "EscalcOptions.t1i#summary": {
+    "hash": "8da9f49415e0",
+    "en": "Person-times of group 1 (IRR, IRD).",
+    "ja": "群 1 の人時です (IRR、IRD)。"
+  },
+  "EscalcOptions.t2i#summary": {
+    "hash": "9be1327382dd",
+    "en": "Person-times of group 2 (IRR, IRD).",
+    "ja": "群 2 の人時です (IRR、IRD)。"
+  },
+  "EscalcOptions.ti#summary": {
+    "hash": "e7e84e3d154c",
+    "en": "Person-times of single groups (IRLN).",
+    "ja": "1 群の人時です (IRLN)。"
+  },
+  "EscalcOptions.to#summary": {
+    "hash": "8aef902b2cc7",
+    "en": "When `add` is added: to the tables with a zero cell, to all, to all if any has one, or never (default \"only0\").",
+    "ja": "`add` を加える対象です: ゼロセルのある表のみ、すべての表、いずれかにゼロセルがあればすべての表、またはなし (既定 \"only0\")。"
+  },
   "EscalcOptions.x1i#summary": {
-    "hash": "ff62ca4f7c0b",
-    "en": "Events and person-times of the two groups (IRR, IRD).",
-    "ja": "2 群のイベント数と人時です (IRR、IRD)。"
+    "hash": "f629e76fe1c1",
+    "en": "Events of group 1 (IRR, IRD).",
+    "ja": "群 1 のイベント数です (IRR、IRD)。"
+  },
+  "EscalcOptions.x2i#summary": {
+    "hash": "b1293a3e0136",
+    "en": "Events of group 2 (IRR, IRD).",
+    "ja": "群 2 のイベント数です (IRR、IRD)。"
   },
   "EscalcOptions.xi#summary": {
-    "hash": "27d4194de2b2",
-    "en": "Events, non-events (or `ni`, the group sizes) and person-times of single groups (PLO, IRLN).",
-    "ja": "1 群のイベント数、非イベント数 (または群の大きさ `ni`) と人時です (PLO、IRLN)。"
+    "hash": "74976b910a79",
+    "en": "Events of single groups (PLO, IRLN).",
+    "ja": "1 群のイベント数です (PLO、IRLN)。"
   },
   "EscalcResult#summary": {
     "hash": "615a9b017f28",
     "en": "Study-level estimates returned by {@link escalc}.",
     "ja": "{@link escalc} が返す研究ごとの推定値です。"
+  },
+  "EscalcResult.measure#summary": {
+    "hash": "dad4a3c0a301",
+    "en": "The measure that was computed.",
+    "ja": "計算した尺度です。"
+  },
+  "EscalcResult.vi#summary": {
+    "hash": "2f32d0e0f7c2",
+    "en": "The sampling variances of the estimates.",
+    "ja": "推定値の標本分散です。"
+  },
+  "EscalcResult.warnings#summary": {
+    "hash": "124e2d244a98",
+    "en": "The warnings of the call.",
+    "ja": "呼び出しの警告です。"
+  },
+  "EscalcResult.yi#summary": {
+    "hash": "d6c76b7fee9b",
+    "en": "The study estimates (on the log scale for ratio measures).",
+    "ja": "研究の推定値です (比の尺度では対数尺度)。"
   },
   "MetaCommonOptions#summary": {
     "hash": "b8216c7fd8fb",
@@ -95,9 +285,49 @@
     "ja": "tau2 の区間です: \"QP\" (Q プロファイル)、\"J\" (Jackson)、または \"BJ\" (Biggerstaff-Jackson)。既定は DL の場合 \"J\"、それ以外は \"QP\" です。"
   },
   "MetaInfluenceResult#summary": {
-    "hash": "82d0115568a4",
-    "en": "Leave-one-out or cumulative estimates of {@link metainf} / {@link metacum}.",
-    "ja": "{@link metainf} / {@link metacum} の 1 件除外または累積推定値です。"
+    "hash": "77ca741811bf",
+    "en": "Leave-one-out or cumulative estimates of {@link metainf} / {@link metacum}: one step per study, as in meta (from\n1.34.0 also for a study without weight, which before was left out).",
+    "ja": "{@link metainf} / {@link metacum} の 1 件除外または累積推定値です。meta と同じく、研究ごとに 1 ステップです (1.34.0 からは、重みのない研究でも同様です。それまでは除かれていました)。"
+  },
+  "MetaInfluenceResult.I2#summary": {
+    "hash": "30c244b10e25",
+    "en": "I2 of each step, as a proportion.",
+    "ja": "各ステップの I2 です (割合)。"
+  },
+  "MetaInfluenceResult.TE#summary": {
+    "hash": "1837f8227ea2",
+    "en": "The pooled estimate of each step.",
+    "ja": "各ステップの統合推定値です。"
+  },
+  "MetaInfluenceResult.lower#summary": {
+    "hash": "7f9f7039c003",
+    "en": "The lower bound of the pooled interval of each step.",
+    "ja": "各ステップの統合区間の下限です。"
+  },
+  "MetaInfluenceResult.pval#summary": {
+    "hash": "2dd101d63ae6",
+    "en": "The p-value of the pooled effect of each step.",
+    "ja": "各ステップの統合効果の p 値です。"
+  },
+  "MetaInfluenceResult.seTE#summary": {
+    "hash": "4623eee90ac8",
+    "en": "The standard error of the pooled estimate of each step.",
+    "ja": "各ステップの統合推定値の標準誤差です。"
+  },
+  "MetaInfluenceResult.tau2#summary": {
+    "hash": "cfed0c210587",
+    "en": "The between-study variance of each step (NaN with one study).",
+    "ja": "各ステップの研究間分散です (研究が 1 件の場合は NaN)。"
+  },
+  "MetaInfluenceResult.upper#summary": {
+    "hash": "0bba9ae4a9c0",
+    "en": "The upper bound of the pooled interval of each step.",
+    "ja": "各ステップの統合区間の上限です。"
+  },
+  "MetaInfluenceResult.warnings#summary": {
+    "hash": "43da142b3187",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the meta-analysis given.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 与えられたメタ分析の警告です。"
   },
   "MetaMethod#summary": {
     "hash": "506131fd9efa",
@@ -109,25 +339,315 @@
     "en": "The result of {@link metagen} (R's element names).",
     "ja": "{@link metagen} の結果です (R の要素名)。"
   },
+  "MetaResult.H#summary": {
+    "hash": "890473738fa0",
+    "en": "Higgins and Thompson's H, at least 1 (NaN with one study).",
+    "ja": "Higgins と Thompson の H です。1 以上です (研究が 1 件の場合は NaN)。"
+  },
+  "MetaResult.I2#summary": {
+    "hash": "dc1dfbddcc65",
+    "en": "Higgins and Thompson's I2 as a proportion in [0, 1] (NaN with one study).",
+    "ja": "Higgins と Thompson の I2 です。[0, 1] の割合です (研究が 1 件の場合は NaN)。"
+  },
+  "MetaResult.Q#summary": {
+    "hash": "babefd03e66b",
+    "en": "Cochran's Q statistic of heterogeneity.",
+    "ja": "異質性に関する Cochran の Q 統計量です。"
+  },
+  "MetaResult.TE#summary": {
+    "hash": "56235eea9d8a",
+    "en": "The study effect estimates, as given.",
+    "ja": "研究の効果推定値です (入力のまま)。"
+  },
+  "MetaResult.TE.common#summary": {
+    "hash": "3ab2575a7358",
+    "en": "The common-effect pooled estimate (inverse variance).",
+    "ja": "共通効果の統合推定値です (逆分散法)。"
+  },
+  "MetaResult.TE.random#summary": {
+    "hash": "92bd6feee88d",
+    "en": "The random-effects pooled estimate.",
+    "ja": "変量効果の統合推定値です。"
+  },
+  "MetaResult.df.Q#summary": {
+    "hash": "e2e5e2959cdc",
+    "en": "Degrees of freedom of Q (k - 1).",
+    "ja": "Q の自由度です (k - 1)。"
+  },
+  "MetaResult.df.predict#summary": {
+    "hash": "bc5ddb3f365b",
+    "en": "Degrees of freedom of the prediction interval (k - 1; NaN with one study, R's NA; before 1.34.0 0).",
+    "ja": "予測区間の自由度です (k - 1。研究が 1 件のときは NaN で、R の NA に当たります。1.34.0 より前は 0 でした)。"
+  },
   "MetaResult.df.random#summary": {
     "hash": "f8fd7786d790",
     "en": "Degrees of freedom of the random interval (k - 1 with Hartung-Knapp, else null).",
     "ja": "変量効果の区間の自由度です (Hartung-Knapp の場合は k - 1、それ以外は null)。"
+  },
+  "MetaResult.k#summary": {
+    "hash": "f67e2bcee260",
+    "en": "The number of studies.",
+    "ja": "研究数です。"
+  },
+  "MetaResult.lower.H#summary": {
+    "hash": "5b88bfa31bef",
+    "en": "The lower bound of the H interval (at `levelHetstat`).",
+    "ja": "H の区間の下限です (`levelHetstat` での値)。"
+  },
+  "MetaResult.lower.I2#summary": {
+    "hash": "c43adbb0cf4d",
+    "en": "The lower bound of the I2 interval (at `levelHetstat`).",
+    "ja": "I2 の区間の下限です (`levelHetstat` での値)。"
+  },
+  "MetaResult.lower.common#summary": {
+    "hash": "15b0b7770c7b",
+    "en": "The lower bound of the common-effect interval (at `levelMa`).",
+    "ja": "共通効果の区間の下限です (`levelMa` での値)。"
+  },
+  "MetaResult.lower.predict#summary": {
+    "hash": "dd0f3d7bf1f3",
+    "en": "The lower bound of the prediction interval (at `levelPredict`).",
+    "ja": "予測区間の下限です (`levelPredict` での値)。"
+  },
+  "MetaResult.lower.random#summary": {
+    "hash": "45708208e745",
+    "en": "The lower bound of the random-effects interval (at `levelMa`).",
+    "ja": "変量効果の区間の下限です (`levelMa` での値)。"
+  },
+  "MetaResult.lower.tau#summary": {
+    "hash": "858d71ccb690",
+    "en": "The lower bound of the tau interval, sqrt of the tau2 bound.",
+    "ja": "tau の区間の下限です。tau2 の下限の平方根です。"
+  },
+  "MetaResult.lower.tau2#summary": {
+    "hash": "11d5b012f81e",
+    "en": "The lower bound of the tau2 interval.",
+    "ja": "tau2 の区間の下限です。"
+  },
+  "MetaResult.methodRandomCi#summary": {
+    "hash": "5dde6ae558c8",
+    "en": "The random-effects interval method used.",
+    "ja": "用いた変量効果の区間の手法です。"
+  },
+  "MetaResult.methodTau#summary": {
+    "hash": "b085cc75382f",
+    "en": "The tau2 estimator used.",
+    "ja": "用いた tau2 の推定量です。"
+  },
+  "MetaResult.methodTauCi#summary": {
+    "hash": "6da70f524cc6",
+    "en": "The tau2 interval method used.",
+    "ja": "用いた tau2 の区間の手法です。"
+  },
+  "MetaResult.pval.Q#summary": {
+    "hash": "7ffa8372d21b",
+    "en": "The p-value of Q (upper tail of chi-square; NaN with one study).",
+    "ja": "Q の p 値です (カイ二乗分布の上側確率。研究が 1 件の場合は NaN)。"
+  },
+  "MetaResult.pval.common#summary": {
+    "hash": "8f350e94d647",
+    "en": "The two-sided p-value of the common effect.",
+    "ja": "共通効果の両側 p 値です。"
+  },
+  "MetaResult.pval.random#summary": {
+    "hash": "f494f7b31054",
+    "en": "The two-sided p-value of the random effect (normal, or t with Hartung-Knapp).",
+    "ja": "変量効果の両側 p 値です (正規分布、または Hartung-Knapp では t 分布)。"
+  },
+  "MetaResult.seTE#summary": {
+    "hash": "cd6d88d3b4ec",
+    "en": "The study standard errors, as given.",
+    "ja": "研究の標準誤差です (入力のまま)。"
+  },
+  "MetaResult.seTE.common#summary": {
+    "hash": "0b0f6486c1b0",
+    "en": "The standard error of the common-effect estimate.",
+    "ja": "共通効果推定値の標準誤差です。"
+  },
+  "MetaResult.seTE.predict#summary": {
+    "hash": "64b5a7df827c",
+    "en": "The standard error of the prediction interval, sqrt(tau2 + seTE.random^2) with the classic standard error (NaN\nwith one study, R's NA; before 1.34.0 a number).",
+    "ja": "予測区間の標準誤差です。従来の標準誤差を用いた sqrt(tau2 + seTE.random^2) です (研究が 1 件のときは NaN で、R の NA に当たります。1.34.0 より前は数値でした)。"
+  },
+  "MetaResult.seTE.random#summary": {
+    "hash": "bb33aca07c13",
+    "en": "The standard error of the random-effects estimate (the Hartung-Knapp one with `methodRandomCi` \"HK\").",
+    "ja": "変量効果推定値の標準誤差です (`methodRandomCi` が \"HK\" の場合は Hartung-Knapp のもの)。"
+  },
+  "MetaResult.statistic.common#summary": {
+    "hash": "89ff2e12e0a9",
+    "en": "The z statistic of the common effect (estimate / standard error).",
+    "ja": "共通効果の z 統計量です (推定値 / 標準誤差)。"
+  },
+  "MetaResult.statistic.random#summary": {
+    "hash": "5b03e49b6c7e",
+    "en": "The test statistic of the random effect (z, or t with Hartung-Knapp).",
+    "ja": "変量効果の検定統計量です (z、または Hartung-Knapp では t)。"
+  },
+  "MetaResult.tau#summary": {
+    "hash": "f3a4372f1d7e",
+    "en": "The between-study standard deviation, sqrt(tau2).",
+    "ja": "研究間の標準偏差です。sqrt(tau2) です。"
+  },
+  "MetaResult.tau2#summary": {
+    "hash": "45d352ca3c61",
+    "en": "The between-study variance (NaN with one study).",
+    "ja": "研究間分散です (研究が 1 件の場合は NaN)。"
+  },
+  "MetaResult.upper.H#summary": {
+    "hash": "df4ad045cd56",
+    "en": "The upper bound of the H interval (at `levelHetstat`).",
+    "ja": "H の区間の上限です (`levelHetstat` での値)。"
+  },
+  "MetaResult.upper.I2#summary": {
+    "hash": "84fd9a4754a7",
+    "en": "The upper bound of the I2 interval (at `levelHetstat`).",
+    "ja": "I2 の区間の上限です (`levelHetstat` での値)。"
+  },
+  "MetaResult.upper.common#summary": {
+    "hash": "579c9ae6523d",
+    "en": "The upper bound of the common-effect interval (at `levelMa`).",
+    "ja": "共通効果の区間の上限です (`levelMa` での値)。"
+  },
+  "MetaResult.upper.predict#summary": {
+    "hash": "ae6f8a27def9",
+    "en": "The upper bound of the prediction interval (at `levelPredict`).",
+    "ja": "予測区間の上限です (`levelPredict` での値)。"
+  },
+  "MetaResult.upper.random#summary": {
+    "hash": "81bfabd227fa",
+    "en": "The upper bound of the random-effects interval (at `levelMa`).",
+    "ja": "変量効果の区間の上限です (`levelMa` での値)。"
+  },
+  "MetaResult.upper.tau#summary": {
+    "hash": "5da44c0a575b",
+    "en": "The upper bound of the tau interval, sqrt of the tau2 bound.",
+    "ja": "tau の区間の上限です。tau2 の上限の平方根です。"
+  },
+  "MetaResult.upper.tau2#summary": {
+    "hash": "cc6b961ab3ed",
+    "en": "The upper bound of the tau2 interval.",
+    "ja": "tau2 の区間の上限です。"
+  },
+  "MetaResult.w.common#summary": {
+    "hash": "fd241a67ccfb",
+    "en": "The common-effect weights, 1 / seTE^2.",
+    "ja": "共通効果の重みです。1 / seTE^2 です。"
+  },
+  "MetaResult.w.random#summary": {
+    "hash": "e8ef4c71b033",
+    "en": "The random-effects weights, 1 / (seTE^2 + tau2).",
+    "ja": "変量効果の重みです。1 / (seTE^2 + tau2) です。"
+  },
+  "MetaResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "MetaSubgroupResult#summary": {
     "hash": "46c0902476eb",
     "en": "The result of {@link metaSubgroup}.",
     "ja": "{@link metaSubgroup} の結果です。"
   },
+  "MetaSubgroupResult.Q.b.common#summary": {
+    "hash": "0aeb7e121c19",
+    "en": "Q between subgroups, from the common-effect subgroup estimates.",
+    "ja": "サブグループ間の Q です。共通効果のサブグループ推定値から求めます。"
+  },
+  "MetaSubgroupResult.Q.b.random#summary": {
+    "hash": "2297abe53b7a",
+    "en": "Q between subgroups, from the random-effects subgroup estimates.",
+    "ja": "サブグループ間の Q です。変量効果のサブグループ推定値から求めます。"
+  },
+  "MetaSubgroupResult.Q.w#summary": {
+    "hash": "9eb869aa975a",
+    "en": "Q within each subgroup.",
+    "ja": "各サブグループ内の Q です。"
+  },
+  "MetaSubgroupResult.Q.w.common#summary": {
+    "hash": "1f53b74016d4",
+    "en": "The within-subgroup Q summed over the subgroups.",
+    "ja": "サブグループ内の Q をサブグループにわたって合計したものです。"
+  },
   "MetaSubgroupResult.Q.w.random#summary": {
     "hash": "f58302b0d4be",
     "en": "With `tauCommon`: equal to Q.w.common (as meta); otherwise absent.",
     "ja": "`tauCommon` を指定した場合は Q.w.common と等しくなります (meta と同じ)。それ以外の場合は存在しません。"
   },
+  "MetaSubgroupResult.TE.common.w#summary": {
+    "hash": "19458b00ca1e",
+    "en": "The common-effect estimate of each subgroup.",
+    "ja": "各サブグループの共通効果推定値です。"
+  },
+  "MetaSubgroupResult.TE.random#summary": {
+    "hash": "a810772e9874",
+    "en": "The overall random-effects estimate (of `overall`).",
+    "ja": "全体の変量効果推定値です (`overall` のもの)。"
+  },
+  "MetaSubgroupResult.TE.random.w#summary": {
+    "hash": "d5f6e930f51e",
+    "en": "The random-effects estimate of each subgroup.",
+    "ja": "各サブグループの変量効果推定値です。"
+  },
+  "MetaSubgroupResult.df.Q.b#summary": {
+    "hash": "3b02b713e4b6",
+    "en": "Degrees of freedom of Q between subgroups (the number of subgroups with studies - 1).",
+    "ja": "サブグループ間の Q の自由度です (研究のあるサブグループ数 - 1)。"
+  },
+  "MetaSubgroupResult.df.Q.w#summary": {
+    "hash": "6b0a388852e9",
+    "en": "Degrees of freedom of Q within subgroups (the sum of k - 1 over the subgroups with studies).",
+    "ja": "サブグループ内の Q の自由度です (研究のあるサブグループにわたる k - 1 の合計)。"
+  },
+  "MetaSubgroupResult.k.w#summary": {
+    "hash": "d98e7133675a",
+    "en": "The number of studies in each subgroup.",
+    "ja": "各サブグループの研究数です。"
+  },
+  "MetaSubgroupResult.levels#summary": {
+    "hash": "4b0f32f090d2",
+    "en": "The subgroup labels, in order of first appearance. A subgroup whose studies all have no weight (an NA estimate or\nstandard error) is kept with k.w 0 and NaN values, as in meta (before 1.34.0 it was left out).",
+    "ja": "サブグループのラベルです。最初に現れた順に並べます。研究がすべて重みを持たない (推定値または標準誤差が NA の) サブグループは、meta と同じく k.w が 0、値が NaN のまま残ります (1.34.0 より前は除かれていました)。"
+  },
+  "MetaSubgroupResult.pval.Q.b.common#summary": {
+    "hash": "3e42e9a53fee",
+    "en": "The p-value of `Q.b.common` (upper tail of chi-square).",
+    "ja": "`Q.b.common` の p 値です (カイ二乗分布の上側確率)。"
+  },
+  "MetaSubgroupResult.pval.Q.b.random#summary": {
+    "hash": "2b201e335d71",
+    "en": "The p-value of `Q.b.random` (upper tail of chi-square).",
+    "ja": "`Q.b.random` の p 値です (カイ二乗分布の上側確率)。"
+  },
+  "MetaSubgroupResult.seTE.common.w#summary": {
+    "hash": "6260c7422037",
+    "en": "The standard error of the common-effect estimate of each subgroup.",
+    "ja": "各サブグループの共通効果推定値の標準誤差です。"
+  },
+  "MetaSubgroupResult.seTE.random#summary": {
+    "hash": "97c519a9ac41",
+    "en": "The standard error of the overall random-effects estimate (of `overall`).",
+    "ja": "全体の変量効果推定値の標準誤差です (`overall` のもの)。"
+  },
+  "MetaSubgroupResult.seTE.random.w#summary": {
+    "hash": "99b7a9a34648",
+    "en": "The standard error of the random-effects estimate of each subgroup.",
+    "ja": "各サブグループの変量効果推定値の標準誤差です。"
+  },
   "MetaSubgroupResult.tau2#summary": {
-    "hash": "7d0f7b7b799f",
-    "en": "The overall tau2 and random effect (of `overall`).",
-    "ja": "全体の tau2 と変量効果です (`overall` の値)。"
+    "hash": "0c4cbc54d01b",
+    "en": "The overall tau2 (of `overall`).",
+    "ja": "全体の tau2 です (`overall` のもの)。"
+  },
+  "MetaSubgroupResult.tau2.w#summary": {
+    "hash": "d5b6c6786839",
+    "en": "The between-study variance of each subgroup (the common one with `tauCommon`).",
+    "ja": "各サブグループの研究間分散です (`tauCommon` を指定した場合は共通の値)。"
+  },
+  "MetaSubgroupResult.warnings#summary": {
+    "hash": "545ed73f481a",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of `overall` and of the fits of\nthe subgroups.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): `overall` の警告と、各サブグループの当てはめの警告です。"
   },
   "MetaTauMethod#summary": {
     "hash": "3aa9353b58af",
@@ -143,6 +663,36 @@
     "hash": "6dd483f8ac94",
     "en": "A test for funnel plot asymmetry from {@link metabias}.",
     "ja": "{@link metabias} によるファンネルプロットの非対称性の検定結果です。"
+  },
+  "MetabiasResult.df#summary": {
+    "hash": "d8cca9af7e0b",
+    "en": "Degrees of freedom of the test (null for \"Begg\").",
+    "ja": "検定の自由度です (\"Begg\" では null)。"
+  },
+  "MetabiasResult.estimate#summary": {
+    "hash": "a4ff20f8fc9b",
+    "en": "The coefficient and its standard error (\"Begg\": Kendall's S and its standard deviation).",
+    "ja": "係数とその標準誤差です (\"Begg\" では Kendall の S とその標準偏差)。"
+  },
+  "MetabiasResult.method#summary": {
+    "hash": "ed62e6826bbb",
+    "en": "The name of the test.",
+    "ja": "検定の名称です。"
+  },
+  "MetabiasResult.pValue#summary": {
+    "hash": "a838844353b6",
+    "en": "The two-sided p-value.",
+    "ja": "両側 p 値です。"
+  },
+  "MetabiasResult.statistic#summary": {
+    "hash": "f5104140b6cb",
+    "en": "The test statistic (t, or z for \"Begg\" and \"Thompson\").",
+    "ja": "検定統計量です (t。\"Begg\" と \"Thompson\" では z)。"
+  },
+  "MetabiasResult.warnings#summary": {
+    "hash": "12a5d508c3f1",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the meta-analysis given, then\n\"n observation(s) dropped due to missing values\" when it has n studies without weight.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 与えられたメタ分析の警告、続いて、重みのない研究が n 件あるときの \"n observation(s) dropped due to missing values\" です。"
   },
   "MetabinOptions#summary": {
     "hash": "5a633fa4dda6",
@@ -194,25 +744,370 @@
     "en": "A moderator matrix with optional column and row names.",
     "ja": "任意の列名と行名を指定できるモデレーター行列です。"
   },
+  "ModeratorMatrix.colNames#summary": {
+    "hash": "f9306047df11",
+    "en": "The names of the columns (null: none).",
+    "ja": "列の名前です (null: なし)。"
+  },
+  "ModeratorMatrix.columns#summary": {
+    "hash": "83902a7178e9",
+    "en": "The matrix as an array of columns.",
+    "ja": "列の配列として表した行列です。"
+  },
+  "ModeratorMatrix.dim#summary": {
+    "hash": "4fa755fe7646",
+    "en": "The dimensions: [number of rows, number of columns].",
+    "ja": "次元です: [行数, 列数]。"
+  },
+  "ModeratorMatrix.rowNames#summary": {
+    "hash": "7d24c73c180c",
+    "en": "The names of the rows (null: none).",
+    "ja": "行の名前です (null: なし)。"
+  },
+  "ModeratorMatrix.rows#summary": {
+    "hash": "08882b72aad2",
+    "en": "The matrix as an array of rows.",
+    "ja": "行の配列として表した行列です。"
+  },
   "NetcombResult#summary": {
     "hash": "7ba6aff0feef",
     "en": "The result of {@link netcomb} / {@link discomb}.",
     "ja": "{@link netcomb} / {@link discomb} の結果です。"
+  },
+  "NetcombResult.Comb.common#summary": {
+    "hash": "4c39435e8ccd",
+    "en": "The common-effect estimate of each treatment, the sum of its components.",
+    "ja": "各治療の共通効果推定値です。その成分の和です。"
+  },
+  "NetcombResult.Comb.random#summary": {
+    "hash": "1876eb360e4a",
+    "en": "The random-effects estimate of each treatment, the sum of its components.",
+    "ja": "各治療の変量効果推定値です。その成分の和です。"
+  },
+  "NetcombResult.Comp.common#summary": {
+    "hash": "3de618b3a4b5",
+    "en": "The common-effect estimate of each component.",
+    "ja": "各成分の共通効果推定値です。"
+  },
+  "NetcombResult.Comp.random#summary": {
+    "hash": "bf12a9bebd72",
+    "en": "The random-effects estimate of each component.",
+    "ja": "各成分の変量効果推定値です。"
+  },
+  "NetcombResult.Q.additive#summary": {
+    "hash": "ae0160397ff0",
+    "en": "Q of the additive model (weighted residual sum of squares).",
+    "ja": "加法モデルの Q です (重み付き残差平方和)。"
+  },
+  "NetcombResult.comps#summary": {
+    "hash": "fd18f3150634",
+    "en": "The component names (without the `inactive` one), sorted.",
+    "ja": "成分名です (`inactive` のものを除く)。並べ替えてあります。"
+  },
+  "NetcombResult.df.Q.additive#summary": {
+    "hash": "80e0ae33678d",
+    "en": "Degrees of freedom of the additive Q (comparisons minus the rank of the design matrix).",
+    "ja": "加法モデルの Q の自由度です (比較の数 - デザイン行列の階数)。"
+  },
+  "NetcombResult.seComb.common#summary": {
+    "hash": "aee9e82fe44e",
+    "en": "The standard error of each common-effect treatment estimate.",
+    "ja": "各治療の共通効果推定値の標準誤差です。"
+  },
+  "NetcombResult.seComb.random#summary": {
+    "hash": "8a8570d3a104",
+    "en": "The standard error of each random-effects treatment estimate.",
+    "ja": "各治療の変量効果推定値の標準誤差です。"
+  },
+  "NetcombResult.seComp.common#summary": {
+    "hash": "97a698a66cac",
+    "en": "The standard error of each common-effect component estimate.",
+    "ja": "各成分の共通効果推定値の標準誤差です。"
+  },
+  "NetcombResult.seComp.random#summary": {
+    "hash": "3338caf8ec04",
+    "en": "The standard error of each random-effects component estimate.",
+    "ja": "各成分の変量効果推定値の標準誤差です。"
+  },
+  "NetcombResult.tau2#summary": {
+    "hash": "6354f25319c1",
+    "en": "The between-study variance.",
+    "ja": "研究間分散です。"
+  },
+  "NetcombResult.trts#summary": {
+    "hash": "7cc8280d1a3b",
+    "en": "The treatment (combination) names, sorted.",
+    "ja": "治療 (の組み合わせ) の名前です。並べ替えてあります。"
+  },
+  "NetcombResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "NetmetaResult#summary": {
     "hash": "b4bc0a45b159",
     "en": "The result of {@link netmeta} (R's element names).",
     "ja": "{@link netmeta} の結果です (R の要素名)。"
   },
+  "NetmetaResult.I2#summary": {
+    "hash": "be68d3168c12",
+    "en": "I2 as a proportion, from Q and its degrees of freedom.",
+    "ja": "Q と その自由度から求めた I2 です (割合)。"
+  },
+  "NetmetaResult.Q#summary": {
+    "hash": "677e905e7156",
+    "en": "The total Q statistic of the common-effect model.",
+    "ja": "共通効果モデルの Q 統計量の合計です。"
+  },
+  "NetmetaResult.Q.heterogeneity#summary": {
+    "hash": "cb950162fc90",
+    "en": "Q within designs.",
+    "ja": "デザイン内の Q です。"
+  },
+  "NetmetaResult.Q.inconsistency#summary": {
+    "hash": "6d10f6399dd7",
+    "en": "Q between designs (total Q minus the within-design Q).",
+    "ja": "デザイン間の Q です (Q の合計 - デザイン内の Q)。"
+  },
+  "NetmetaResult.TE#summary": {
+    "hash": "31cc64405096",
+    "en": "The contrast estimates (treat1 versus treat2), as given.",
+    "ja": "対比の推定値です (treat1 対 treat2。入力のまま)。"
+  },
+  "NetmetaResult.TE.common#summary": {
+    "hash": "c88653faee93",
+    "en": "The common-effect network estimates (row treatment versus column treatment).",
+    "ja": "共通効果のネットワーク推定値です (行の治療 対 列の治療)。"
+  },
+  "NetmetaResult.TE.direct.common#summary": {
+    "hash": "04d9873ed46f",
+    "en": "The direct (pairwise) common-effect estimates (NaN without direct evidence).",
+    "ja": "直接 (対比較) の共通効果推定値です (直接エビデンスがない場合は NaN)。"
+  },
+  "NetmetaResult.TE.direct.random#summary": {
+    "hash": "748efaa26da6",
+    "en": "The direct (pairwise) random-effects estimates (NaN without direct evidence).",
+    "ja": "直接 (対比較) の変量効果推定値です (直接エビデンスがない場合は NaN)。"
+  },
+  "NetmetaResult.TE.random#summary": {
+    "hash": "34129e903d6e",
+    "en": "The random-effects network estimates (row treatment versus column treatment).",
+    "ja": "変量効果のネットワーク推定値です (行の治療 対 列の治療)。"
+  },
+  "NetmetaResult.df.Q#summary": {
+    "hash": "9e7f534022cf",
+    "en": "Degrees of freedom of Q.",
+    "ja": "Q の自由度です。"
+  },
+  "NetmetaResult.df.Q.heterogeneity#summary": {
+    "hash": "586dffe53323",
+    "en": "Degrees of freedom of the within-design Q.",
+    "ja": "デザイン内の Q の自由度です。"
+  },
+  "NetmetaResult.df.Q.inconsistency#summary": {
+    "hash": "5b7f7e5f686f",
+    "en": "Degrees of freedom of the between-design Q.",
+    "ja": "デザイン間の Q の自由度です。"
+  },
+  "NetmetaResult.k#summary": {
+    "hash": "f67e2bcee260",
+    "en": "The number of studies.",
+    "ja": "研究数です。"
+  },
+  "NetmetaResult.level#summary": {
+    "hash": "6c7a44f0eb00",
+    "en": "The confidence level of the network intervals (`levelMa`, default 0.95).",
+    "ja": "ネットワーク区間の信頼水準です (`levelMa`、既定 0.95)。"
+  },
+  "NetmetaResult.lower.I2#summary": {
+    "hash": "3f1f1fbb14c5",
+    "en": "The lower bound of the I2 interval (at `level`).",
+    "ja": "I2 の区間の下限です (`level` での値)。"
+  },
+  "NetmetaResult.lower.common#summary": {
+    "hash": "10976fa51fe0",
+    "en": "The lower bounds of the common-effect intervals (at `levelMa`).",
+    "ja": "共通効果の区間の下限です (`levelMa` での値)。"
+  },
+  "NetmetaResult.lower.predict#summary": {
+    "hash": "707972d91604",
+    "en": "The lower bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal; NaN when df.Q is below 2).",
+    "ja": "予測区間の下限です (`levelPredict` での値。対角は 0。df.Q が 2 未満のときは NaN)。"
+  },
+  "NetmetaResult.lower.random#summary": {
+    "hash": "0515d8ca4c95",
+    "en": "The lower bounds of the random-effects intervals (at `levelMa`).",
+    "ja": "変量効果の区間の下限です (`levelMa` での値)。"
+  },
+  "NetmetaResult.m#summary": {
+    "hash": "a915202b72dc",
+    "en": "The number of contrasts (pairwise comparisons) in the data.",
+    "ja": "データ中の対比 (対比較) の数です。"
+  },
+  "NetmetaResult.n#summary": {
+    "hash": "a9c1325ba439",
+    "en": "The number of treatments.",
+    "ja": "治療の数です。"
+  },
+  "NetmetaResult.pval.Q#summary": {
+    "hash": "7cd4ae29f102",
+    "en": "The p-value of Q (upper tail of chi-square; NaN without degrees of freedom).",
+    "ja": "Q の p 値です (カイ二乗分布の上側確率。自由度がない場合は NaN)。"
+  },
+  "NetmetaResult.referenceGroup#summary": {
+    "hash": "85b1d588e7b0",
+    "en": "The reference treatment, or null when none was given.",
+    "ja": "参照治療です。指定がなければ null です。"
+  },
+  "NetmetaResult.seTE#summary": {
+    "hash": "105dbd7d08f9",
+    "en": "The standard errors of the contrasts, as given.",
+    "ja": "対比の標準誤差です (入力のまま)。"
+  },
+  "NetmetaResult.seTE.common#summary": {
+    "hash": "a50a643f527c",
+    "en": "The standard errors of the common-effect network estimates.",
+    "ja": "共通効果のネットワーク推定値の標準誤差です。"
+  },
+  "NetmetaResult.seTE.direct.common#summary": {
+    "hash": "f92f2f36bcbb",
+    "en": "The standard errors of the direct common-effect estimates.",
+    "ja": "直接の共通効果推定値の標準誤差です。"
+  },
+  "NetmetaResult.seTE.direct.random#summary": {
+    "hash": "96883afcb671",
+    "en": "The standard errors of the direct random-effects estimates.",
+    "ja": "直接の変量効果推定値の標準誤差です。"
+  },
+  "NetmetaResult.seTE.random#summary": {
+    "hash": "9093103594f4",
+    "en": "The standard errors of the random-effects network estimates.",
+    "ja": "変量効果のネットワーク推定値の標準誤差です。"
+  },
+  "NetmetaResult.studlab#summary": {
+    "hash": "3356264a7a9a",
+    "en": "The study label of each contrast, as given.",
+    "ja": "各対比の研究ラベルです (入力のまま)。"
+  },
+  "NetmetaResult.tau2#summary": {
+    "hash": "cc53497783e7",
+    "en": "The between-study variance (NaN when it cannot be estimated).",
+    "ja": "研究間分散です (推定できない場合は NaN)。"
+  },
+  "NetmetaResult.treat1#summary": {
+    "hash": "297685d075cb",
+    "en": "The first treatment of each contrast, as given.",
+    "ja": "各対比の 1 番目の治療です (入力のまま)。"
+  },
+  "NetmetaResult.treat2#summary": {
+    "hash": "1b8d2c48a470",
+    "en": "The second treatment of each contrast, as given.",
+    "ja": "各対比の 2 番目の治療です (入力のまま)。"
+  },
+  "NetmetaResult.trts#summary": {
+    "hash": "2fc7e386690a",
+    "en": "The treatment names, sorted.",
+    "ja": "治療名です。並べ替えてあります。"
+  },
+  "NetmetaResult.upper.I2#summary": {
+    "hash": "d98c2e85d375",
+    "en": "The upper bound of the I2 interval (at `level`).",
+    "ja": "I2 の区間の上限です (`level` での値)。"
+  },
+  "NetmetaResult.upper.common#summary": {
+    "hash": "1eee826c44e5",
+    "en": "The upper bounds of the common-effect intervals (at `levelMa`).",
+    "ja": "共通効果の区間の上限です (`levelMa` での値)。"
+  },
+  "NetmetaResult.upper.predict#summary": {
+    "hash": "b21163078e3b",
+    "en": "The upper bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal; NaN when df.Q is below 2).",
+    "ja": "予測区間の上限です (`levelPredict` での値。対角は 0。df.Q が 2 未満のときは NaN)。"
+  },
+  "NetmetaResult.upper.random#summary": {
+    "hash": "7d4c279405ec",
+    "en": "The upper bounds of the random-effects intervals (at `levelMa`).",
+    "ja": "変量効果の区間の上限です (`levelMa` での値)。"
+  },
+  "NetmetaResult.w.common#summary": {
+    "hash": "91c4c377c8f6",
+    "en": "The common-effect weight of each contrast.",
+    "ja": "各対比の共通効果の重みです。"
+  },
+  "NetmetaResult.w.random#summary": {
+    "hash": "e62da844b920",
+    "en": "The random-effects weight of each contrast.",
+    "ja": "各対比の変量効果の重みです。"
+  },
+  "NetmetaResult.warnings#summary": {
+    "hash": "52016fb04c29",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none), among them netmeta's warning for the\ncomparisons with a missing TE or seTE or a seTE of 0, which are left out as netmeta does.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。TE か seTE が欠測、または seTE が 0 の比較は netmeta と同じく除かれ、netmeta の警告もここに入ります。"
+  },
   "NetsplitPart#summary": {
     "hash": "4a22ec8f7200",
     "en": "One column of {@link netsplit}.",
     "ja": "{@link netsplit} の 1 列です。"
   },
+  "NetsplitPart.TE#summary": {
+    "hash": "5dcb0222d129",
+    "en": "The estimate of each comparison.",
+    "ja": "各比較の推定値です。"
+  },
+  "NetsplitPart.comparison#summary": {
+    "hash": "1fbc305b754f",
+    "en": "The comparison labels, \"treatment:treatment\".",
+    "ja": "比較のラベルです。\"治療:治療\" の形です。"
+  },
+  "NetsplitPart.lower#summary": {
+    "hash": "41944a13a9ff",
+    "en": "The lower bound of each interval (at the fit's `level`).",
+    "ja": "各区間の下限です (当てはめの `level` での値)。"
+  },
+  "NetsplitPart.p#summary": {
+    "hash": "18693f7bcb9b",
+    "en": "The two-sided p-value of each z.",
+    "ja": "各 z の両側 p 値です。"
+  },
+  "NetsplitPart.seTE#summary": {
+    "hash": "2e38671c95b5",
+    "en": "The standard error of each estimate.",
+    "ja": "各推定値の標準誤差です。"
+  },
+  "NetsplitPart.upper#summary": {
+    "hash": "44747363ab50",
+    "en": "The upper bound of each interval (at the fit's `level`).",
+    "ja": "各区間の上限です (当てはめの `level` での値)。"
+  },
+  "NetsplitPart.z#summary": {
+    "hash": "489c51061068",
+    "en": "The z statistic of each estimate (estimate / standard error).",
+    "ja": "各推定値の z 統計量です (推定値 / 標準誤差)。"
+  },
   "NumericMatrix#summary": {
     "hash": "ec7b1dc6baa3",
     "en": "A numeric matrix with its dimensions and dimnames.",
     "ja": "次元と次元名を持つ数値行列です。"
+  },
+  "NumericMatrix.colNames#summary": {
+    "hash": "f9306047df11",
+    "en": "The names of the columns (null: none).",
+    "ja": "列の名前です (null: なし)。"
+  },
+  "NumericMatrix.dim#summary": {
+    "hash": "4fa755fe7646",
+    "en": "The dimensions: [number of rows, number of columns].",
+    "ja": "次元です: [行数, 列数]。"
+  },
+  "NumericMatrix.rowNames#summary": {
+    "hash": "7d24c73c180c",
+    "en": "The names of the rows (null: none).",
+    "ja": "行の名前です (null: なし)。"
+  },
+  "NumericMatrix.rows#summary": {
+    "hash": "08882b72aad2",
+    "en": "The matrix as an array of rows.",
+    "ja": "行の配列として表した行列です。"
   },
   "PredictRmaMvOptions#summary": {
     "hash": "1b5f502594f1",
@@ -249,6 +1144,21 @@
     "en": "Options for {@link predictRma}.",
     "ja": "{@link predictRma} のオプションです。"
   },
+  "PredictRmaOptions.level#summary": {
+    "hash": "b6d8cc74ab30",
+    "en": "Confidence level in percent (default: the fit's).",
+    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。"
+  },
+  "PredictRmaOptions.newmods#summary": {
+    "hash": "84a75b74624b",
+    "en": "The moderator values to predict at (one row per prediction, without the intercept column).",
+    "ja": "予測するモデレーターの値です (予測ごとに 1 行。切片の列は含めません)。"
+  },
+  "PredictRmaOptions.predtype#summary": {
+    "hash": "1a967330d311",
+    "en": "The prediction interval: \"default\" or \"riley\" (a t critical value on k - p - 1 degrees of freedom).",
+    "ja": "予測区間です: \"default\" または \"riley\" (自由度 k - p - 1 の t 分布の臨界値)。"
+  },
   "ProfileRmaMvOptions#summary": {
     "hash": "76129f3180de",
     "en": "Options for {@link profileRmaMv}.",
@@ -268,6 +1178,41 @@
     "hash": "17febb5ff558",
     "en": "Result of {@link profileRmaMv}.",
     "ja": "{@link profileRmaMv} の結果です。"
+  },
+  "ProfileRmaMvResult.component#summary": {
+    "hash": "fbaf849ca9c8",
+    "en": "The kind of component profiled.",
+    "ja": "プロファイルした成分の種類です。"
+  },
+  "ProfileRmaMvResult.estimate#summary": {
+    "hash": "c69108b6bf09",
+    "en": "The estimate of the component in the fit.",
+    "ja": "当てはめにおける成分の推定値です。"
+  },
+  "ProfileRmaMvResult.index#summary": {
+    "hash": "769e3b508227",
+    "en": "The 1-based number of the component.",
+    "ja": "成分の番号です (1 始まり)。"
+  },
+  "ProfileRmaMvResult.ll#summary": {
+    "hash": "a433d7640e07",
+    "en": "The maximised (restricted) log-likelihood at each value of x (NaN where the refit failed).",
+    "ja": "x の各値における最大化した (制限付き) 対数尤度です (再当てはめに失敗した場合は NaN)。"
+  },
+  "ProfileRmaMvResult.llMax#summary": {
+    "hash": "bec12697d90c",
+    "en": "The (restricted) log-likelihood of the fit, the maximum.",
+    "ja": "当てはめの (制限付き) 対数尤度です。最大値です。"
+  },
+  "ProfileRmaMvResult.warnings#summary": {
+    "hash": "3c744d187f71",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. metafor gives none\nof its own here (experiments/check134-C2-rma.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。ここでは metafor 自身の警告はありません (experiments/check134-C2-rma.json)。"
+  },
+  "ProfileRmaMvResult.x#summary": {
+    "hash": "e6f08ff40a2b",
+    "en": "The values of the component at which the likelihood was evaluated.",
+    "ja": "尤度を評価した成分の値です。"
   },
   "RanktestOptions#summary": {
     "hash": "bb3795ab7ef2",
@@ -294,6 +1239,11 @@
     "en": "Whether the p-value is exact.",
     "ja": "p 値が正確かどうかです。"
   },
+  "RanktestResult.pValue#summary": {
+    "hash": "88c4466d2fe6",
+    "en": "Alias of `pval`: the same value.",
+    "ja": "`pval` の別名です (同じ値です)。"
+  },
   "RanktestResult.pval#summary": {
     "hash": "9ab88232b512",
     "en": "Its p-value (exact when there are no ties, else the normal approximation).",
@@ -304,15 +1254,75 @@
     "en": "Kendall's tau between the standardized deviations and the variances.",
     "ja": "標準化した偏差と分散の間の Kendall の tau です。"
   },
+  "RanktestResult.warnings#summary": {
+    "hash": "2173da1d1e85",
+    "en": "The warnings of the call (always empty here: the normal-approximation warning for ties is suppressed).",
+    "ja": "呼び出しの警告です (ここでは常に空です。同順位に対する正規近似の警告は出しません)。"
+  },
   "RegtestOptions#summary": {
     "hash": "032dfd32f0b7",
     "en": "Options for {@link regtest}.",
     "ja": "{@link regtest} のオプションです。"
   },
+  "RegtestOptions.level#summary": {
+    "hash": "d7ccc6cf3e15",
+    "en": "Confidence level in percent (default 95).",
+    "ja": "百分率で表した信頼水準です (既定 95)。"
+  },
+  "RegtestOptions.model#summary": {
+    "hash": "c427e11beacc",
+    "en": "The regression model: \"rma\" (default, a meta-regression) or \"lm\" (a weighted linear regression).",
+    "ja": "回帰モデルです: \"rma\" (既定。メタ回帰) または \"lm\" (重み付き線形回帰)。"
+  },
+  "RegtestOptions.ni#summary": {
+    "hash": "6982ef606429",
+    "en": "The sample sizes of the studies, for the predictor \"ninv\" (as metafor's `ni`).",
+    "ja": "研究の標本サイズです。予測変数 \"ninv\" に使います (metafor の `ni` と同じ)。"
+  },
+  "RegtestOptions.predictor#summary": {
+    "hash": "29df52426f24",
+    "en": "The predictor: the standard error \"sei\" (default), the variance \"vi\" or \"ninv\" (the inverse of `ni`).",
+    "ja": "予測変数です: 標準誤差 \"sei\" (既定)、分散 \"vi\"、または \"ninv\" (`ni` の逆数)。"
+  },
+  "RegtestOptions.retFit#summary": {
+    "hash": "a09f5e05a111",
+    "en": "Return the fitted meta-regression (model \"rma\") in the result's `fit`.",
+    "ja": "当てはめたメタ回帰 (モデル \"rma\") を結果の `fit` に返します。"
+  },
   "RmaControl#summary": {
     "hash": "b949b3d5a48c",
     "en": "Iteration controls for {@link rma}.",
     "ja": "{@link rma} の反復計算の制御オプションです。"
+  },
+  "RmaControl.maxiter#summary": {
+    "hash": "82a28cc5e878",
+    "en": "The maximum number of iterations (default 100).",
+    "ja": "反復回数の上限です (既定 100)。"
+  },
+  "RmaControl.stepadj#summary": {
+    "hash": "431c6a870384",
+    "en": "The multiplier of each Fisher scoring step (default 1).",
+    "ja": "各 Fisher スコアリングのステップにかける倍率です (既定 1)。"
+  },
+  "RmaControl.tau2Init#summary": {
+    "hash": "35e3b566568c",
+    "en": "The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate).",
+    "ja": "反復推定量 (ML、REML) における tau^2 の初期値です (既定は Hedges 推定量)。"
+  },
+  "RmaControl.tau2Max#summary": {
+    "hash": "6b0085206068",
+    "en": "The upper end of the root search for tau^2 of the EB and PM estimators.",
+    "ja": "EB 推定量と PM 推定量の tau^2 の求根探索の上端です。"
+  },
+  "RmaControl.threshold#summary": {
+    "hash": "e27fcfdd7f95",
+    "en": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5).",
+    "ja": "収束の閾値です: tau^2 の変化がこれより小さくなると反復を止めます (既定 1e-5)。"
+  },
+  "RmaControl.tol#summary": {
+    "hash": "121d21900569",
+    "en": "The relative tolerance of the root search of the PM estimator (default 1e-14).",
+    "ja": "PM 推定量の求根探索の相対許容誤差です (既定 1e-14)。"
   },
   "RmaCorrectionTo#summary": {
     "hash": "b53761557181",
@@ -324,10 +1334,60 @@
     "en": "Fit statistics of an equal-effects model (the ML column of metafor's fit.stats).",
     "ja": "等効果モデルの当てはめの統計量です (metafor の fit.stats の ML の列)。"
   },
+  "RmaFitStats.AIC#summary": {
+    "hash": "6db3676658f4",
+    "en": "Akaike's information criterion.",
+    "ja": "赤池情報量規準です。"
+  },
+  "RmaFitStats.AICc#summary": {
+    "hash": "fcc71022d4a8",
+    "en": "The small-sample corrected AIC.",
+    "ja": "小標本補正を施した AIC です。"
+  },
+  "RmaFitStats.BIC#summary": {
+    "hash": "a28dfb0a8852",
+    "en": "The Bayesian information criterion.",
+    "ja": "ベイズ情報量規準です。"
+  },
+  "RmaFitStats.dev#summary": {
+    "hash": "a65f3a3249d4",
+    "en": "The deviance (the heterogeneity statistic Q).",
+    "ja": "逸脱度です (異質性の統計量 Q)。"
+  },
+  "RmaFitStats.ll#summary": {
+    "hash": "c92aef2dcd69",
+    "en": "The log-likelihood.",
+    "ja": "対数尤度です。"
+  },
   "RmaGlmmFitStats#summary": {
     "hash": "101b37124bfd",
     "en": "Fit statistics of {@link rmaGlmm}.",
     "ja": "{@link rmaGlmm} の当てはめの統計量です。"
+  },
+  "RmaGlmmFitStats.AIC#summary": {
+    "hash": "6db3676658f4",
+    "en": "Akaike's information criterion.",
+    "ja": "赤池情報量規準です。"
+  },
+  "RmaGlmmFitStats.AICc#summary": {
+    "hash": "fcc71022d4a8",
+    "en": "The small-sample corrected AIC.",
+    "ja": "小標本補正を施した AIC です。"
+  },
+  "RmaGlmmFitStats.BIC#summary": {
+    "hash": "a28dfb0a8852",
+    "en": "The Bayesian information criterion.",
+    "ja": "ベイズ情報量規準です。"
+  },
+  "RmaGlmmFitStats.dev#summary": {
+    "hash": "51f503d97c2a",
+    "en": "The deviance (against the saturated model).",
+    "ja": "逸脱度です (飽和モデルに対するもの)。"
+  },
+  "RmaGlmmFitStats.ll#summary": {
+    "hash": "c92aef2dcd69",
+    "en": "The log-likelihood.",
+    "ja": "対数尤度です。"
   },
   "RmaGlmmMeasure#summary": {
     "hash": "3087dd004f9a",
@@ -350,9 +1410,24 @@
     "ja": "研究ごとの推定値 (yi、vi。図と I2 に使います) の補正です。escalc と同じです。"
   },
   "RmaGlmmOptions.ai#summary": {
-    "hash": "3eae80a22dcf",
-    "en": "2x2 tables (OR): ai, bi, ci, di, or ai, ci with n1i, n2i.",
-    "ja": "2x2 表 (OR) です: ai、bi、ci、di、または n1i と n2i を伴う ai、ci です。"
+    "hash": "2f2b132f35d4",
+    "en": "2x2 tables (OR): events of group 1 (with bi, ci, di, or with ci, n1i, n2i).",
+    "ja": "2x2 表 (OR): 群 1 のイベント数です (bi、ci、di とともに、または ci、n1i、n2i とともに与えます)。"
+  },
+  "RmaGlmmOptions.bi#summary": {
+    "hash": "52ebac5062a1",
+    "en": "Non-events of group 1 (OR; or give n1i instead).",
+    "ja": "群 1 の非イベント数です (OR。代わりに n1i を与えることもできます)。"
+  },
+  "RmaGlmmOptions.btt#summary": {
+    "hash": "e58d7d8d3761",
+    "en": "The 1-based positions of the coefficients of the omnibus test (default: all but the intercept).",
+    "ja": "オムニバス検定の係数の位置です (1 始まり。既定は切片以外のすべて)。"
+  },
+  "RmaGlmmOptions.ci#summary": {
+    "hash": "7d444e81767b",
+    "en": "Events of group 2 (OR).",
+    "ja": "群 2 のイベント数です (OR)。"
   },
   "RmaGlmmOptions.coding#summary": {
     "hash": "cb1ac5722cd2",
@@ -364,10 +1439,45 @@
     "en": "UM.RS: correlated random study and group effects (default false).",
     "ja": "UM.RS で、ランダムな研究効果と群効果の相関を許すかどうかです (既定 false)。"
   },
+  "RmaGlmmOptions.data#summary": {
+    "hash": "34d54dbbc163",
+    "en": "The data frame that the formula of `mods` refers to.",
+    "ja": "`mods` の式が参照するデータフレームです。"
+  },
+  "RmaGlmmOptions.di#summary": {
+    "hash": "32e0b32302ad",
+    "en": "Non-events of group 2 (OR; or give n2i instead).",
+    "ja": "群 2 の非イベント数です (OR。代わりに n2i を与えることもできます)。"
+  },
+  "RmaGlmmOptions.drop00#summary": {
+    "hash": "d6ecf79dd628",
+    "en": "Drop the tables with no events (or only events) in both groups (OR, IRR; default true).",
+    "ja": "両群ともイベントがない (またはすべてイベントである) 表を除きます (OR、IRR。既定 true)。"
+  },
+  "RmaGlmmOptions.intercept#summary": {
+    "hash": "2da69bb79e73",
+    "en": "Whether the model has an intercept (default true).",
+    "ja": "モデルに切片を含めるかどうかです (既定 true)。"
+  },
+  "RmaGlmmOptions.level#summary": {
+    "hash": "d7ccc6cf3e15",
+    "en": "Confidence level in percent (default 95).",
+    "ja": "百分率で表した信頼水準です (既定 95)。"
+  },
+  "RmaGlmmOptions.measure#summary": {
+    "hash": "3e9df8f0c664",
+    "en": "The effect-size measure; it decides which of the data arguments are used.",
+    "ja": "効果量の尺度です。どのデータ引数を使うかは、これで決まります。"
+  },
   "RmaGlmmOptions.method#summary": {
     "hash": "241d86068de5",
     "en": "\"ML\" (random effects, default) or \"EE\" (equal effects).",
     "ja": "\"ML\" (変量効果、既定) または \"EE\" (等効果) です。"
+  },
+  "RmaGlmmOptions.mi#summary": {
+    "hash": "74d050f3e53f",
+    "en": "Single groups: the non-events (PLO; or give ni instead).",
+    "ja": "1 群: 非イベント数です (PLO。代わりに ni を与えることもできます)。"
   },
   "RmaGlmmOptions.model#summary": {
     "hash": "fbd5f0940269",
@@ -379,35 +1489,235 @@
     "en": "Moderators: a one-sided formula (with `data`), a vector or a matrix.",
     "ja": "モデレーター: 片側の式 (`data` とともに)、ベクトル、または行列です。"
   },
+  "RmaGlmmOptions.n1i#summary": {
+    "hash": "35fe27c63a46",
+    "en": "The sizes of group 1 (OR; an alternative to bi).",
+    "ja": "群 1 の大きさです (OR。bi の代わり)。"
+  },
+  "RmaGlmmOptions.n2i#summary": {
+    "hash": "e4dee56d902a",
+    "en": "The sizes of group 2 (OR; an alternative to di).",
+    "ja": "群 2 の大きさです (OR。di の代わり)。"
+  },
   "RmaGlmmOptions.nAGQ#summary": {
     "hash": "e61b33b33732",
     "en": "Points of the adaptive Gauss-Hermite quadrature (default 7; 1 is the Laplace approximation; UM.RS with ML uses 1).",
     "ja": "適応的 Gauss-Hermite 求積の点の数です (既定 7。1 は Laplace 近似で、ML の UM.RS では 1 を使います)。"
   },
+  "RmaGlmmOptions.ni#summary": {
+    "hash": "40f6298fb13f",
+    "en": "Single groups: the sizes (PLO; an alternative to mi).",
+    "ja": "1 群: 群の大きさです (PLO。mi の代わり)。"
+  },
+  "RmaGlmmOptions.t1i#summary": {
+    "hash": "1fa84b58d172",
+    "en": "Person-times of group 1 (IRR).",
+    "ja": "群 1 の人時です (IRR)。"
+  },
+  "RmaGlmmOptions.t2i#summary": {
+    "hash": "03385a1a2e41",
+    "en": "Person-times of group 2 (IRR).",
+    "ja": "群 2 の人時です (IRR)。"
+  },
+  "RmaGlmmOptions.test#summary": {
+    "hash": "6356e50e1857",
+    "en": "The tests and intervals of the coefficients: \"z\" (normal) or \"t\" (default \"z\").",
+    "ja": "係数の検定と区間です: \"z\" (正規分布) または \"t\" (既定 \"z\")。"
+  },
+  "RmaGlmmOptions.ti#summary": {
+    "hash": "f6e59b843a3b",
+    "en": "Single groups: the person-times (IRLN).",
+    "ja": "1 群: 人時です (IRLN)。"
+  },
+  "RmaGlmmOptions.to#summary": {
+    "hash": "19dd1fae65f7",
+    "en": "When `add` is added to the cells (default \"only0\").",
+    "ja": "`add` をセルに加えるときです (既定 \"only0\")。"
+  },
   "RmaGlmmOptions.x1i#summary": {
-    "hash": "272e17658fa7",
-    "en": "Event counts and person-times of two groups (IRR).",
-    "ja": "2 群のイベント数と人時です (IRR)。"
+    "hash": "d154dc737b0f",
+    "en": "Event counts of group 1 (IRR).",
+    "ja": "群 1 のイベント数です (IRR)。"
+  },
+  "RmaGlmmOptions.x2i#summary": {
+    "hash": "0335df4a9da1",
+    "en": "Event counts of group 2 (IRR).",
+    "ja": "群 2 のイベント数です (IRR)。"
   },
   "RmaGlmmOptions.xi#summary": {
-    "hash": "2580a8bd7a9f",
-    "en": "Single groups: events xi with non-events mi or sizes ni (PLO), or with person-times ti (IRLN).",
-    "ja": "1 群のイベント数 xi と非イベント数 mi またはサイズ ni (PLO)、または人時 ti (IRLN) です。"
+    "hash": "ee9d417c4b72",
+    "en": "Single groups: the events (PLO, IRLN).",
+    "ja": "1 群: イベント数です (PLO、IRLN)。"
   },
   "RmaGlmmResult#summary": {
     "hash": "c6997962809b",
     "en": "Result of {@link rmaGlmm}.",
     "ja": "{@link rmaGlmm} の結果です。"
   },
+  "RmaGlmmResult.H2#summary": {
+    "hash": "47a7ef8dfda5",
+    "en": "The H^2 statistic (1 for equal effects).",
+    "ja": "H^2 統計量です (等効果では 1)。"
+  },
+  "RmaGlmmResult.I2#summary": {
+    "hash": "f56e0cae7406",
+    "en": "The I^2 statistic in percent (0 for equal effects).",
+    "ja": "I^2 統計量です。百分率です (等効果では 0)。"
+  },
+  "RmaGlmmResult.QE.LRT#summary": {
+    "hash": "acd28716f4f4",
+    "en": "The likelihood-ratio test of (residual) heterogeneity (saturated model against equal effects).",
+    "ja": "(残差) 異質性の尤度比検定です (飽和モデルと等効果モデルの比較)。"
+  },
   "RmaGlmmResult.QE.Wld#summary": {
-    "hash": "21c435913b81",
-    "en": "The Wald-type and likelihood-ratio tests of (residual) heterogeneity (saturated against equal effects).",
-    "ja": "(残差) 異質性の Wald 型および尤度比検定です (飽和モデルと等効果モデルの比較)。"
+    "hash": "7c21ec36de70",
+    "en": "The Wald-type test of (residual) heterogeneity (saturated model against the fit).",
+    "ja": "(残差) 異質性の Wald 型検定です (飽和モデルと当てはめたモデルの比較)。"
+  },
+  "RmaGlmmResult.QEdf#summary": {
+    "hash": "d35331b6e90b",
+    "en": "The degrees of freedom of the heterogeneity tests (k - p).",
+    "ja": "異質性の検定の自由度です (k - p)。"
+  },
+  "RmaGlmmResult.QEp.LRT#summary": {
+    "hash": "30f67f4fb1a1",
+    "en": "The p-value of the likelihood-ratio test of heterogeneity.",
+    "ja": "異質性の尤度比検定の p 値です。"
+  },
+  "RmaGlmmResult.QEp.Wld#summary": {
+    "hash": "f321adbe13f8",
+    "en": "The p-value of the Wald-type test of heterogeneity.",
+    "ja": "異質性の Wald 型検定の p 値です。"
+  },
+  "RmaGlmmResult.QM#summary": {
+    "hash": "3145e174dc3d",
+    "en": "The omnibus test of the coefficients in btt (an F statistic when test is \"t\").",
+    "ja": "btt の係数に対するオムニバス検定です (test が \"t\" の場合は F 統計量)。"
+  },
+  "RmaGlmmResult.QMdf#summary": {
+    "hash": "939e225111e2",
+    "en": "The degrees of freedom of the omnibus test: (m, df), with df NaN when test is \"z\".",
+    "ja": "オムニバス検定の自由度です: (m, df)。test が \"z\" の場合 df は NaN です。"
+  },
+  "RmaGlmmResult.QMp#summary": {
+    "hash": "046164050e5d",
+    "en": "The p-value of the omnibus test.",
+    "ja": "オムニバス検定の p 値です。"
+  },
+  "RmaGlmmResult.beta#summary": {
+    "hash": "c345ceb802be",
+    "en": "The coefficient estimates.",
+    "ja": "係数の推定値です。"
+  },
+  "RmaGlmmResult.btt#summary": {
+    "hash": "f9f86bde47e5",
+    "en": "The 1-based positions of the coefficients tested by the omnibus test.",
+    "ja": "オムニバス検定で検定した係数の位置です (1 始まり)。"
+  },
+  "RmaGlmmResult.ci.lb#summary": {
+    "hash": "5667cb13c498",
+    "en": "The lower bounds of the confidence intervals of the coefficients.",
+    "ja": "係数の信頼区間の下限です。"
+  },
+  "RmaGlmmResult.ci.ub#summary": {
+    "hash": "672572a5dec3",
+    "en": "The upper bounds of the confidence intervals of the coefficients.",
+    "ja": "係数の信頼区間の上限です。"
+  },
+  "RmaGlmmResult.fit.stats#summary": {
+    "hash": "15e0d80696c8",
+    "en": "The fit statistics.",
+    "ja": "当てはめの統計量です。"
+  },
+  "RmaGlmmResult.k#summary": {
+    "hash": "b1d636961fa0",
+    "en": "The number of tables given.",
+    "ja": "与えた表の数です。"
+  },
+  "RmaGlmmResult.level#summary": {
+    "hash": "7d48464a3864",
+    "en": "The confidence level in percent.",
+    "ja": "百分率で表した信頼水準です。"
+  },
+  "RmaGlmmResult.measure#summary": {
+    "hash": "84f075916b79",
+    "en": "The effect-size measure.",
+    "ja": "効果量の尺度です。"
+  },
+  "RmaGlmmResult.method#summary": {
+    "hash": "6e0aeb46a188",
+    "en": "\"ML\" (random effects) or \"EE\" (equal effects).",
+    "ja": "\"ML\" (変量効果) または \"EE\" (等効果) です。"
+  },
+  "RmaGlmmResult.model#summary": {
+    "hash": "43fc52590c0b",
+    "en": "The method that produced the fit.",
+    "ja": "当てはめを行った手法です。"
+  },
+  "RmaGlmmResult.names#summary": {
+    "hash": "0476ae228ebb",
+    "en": "The names of the coefficients.",
+    "ja": "係数の名前です。"
+  },
+  "RmaGlmmResult.p#summary": {
+    "hash": "4180207362a1",
+    "en": "The number of coefficients.",
+    "ja": "係数の数です。"
+  },
+  "RmaGlmmResult.pval#summary": {
+    "hash": "84480d6c475a",
+    "en": "The two-sided p-values of the coefficient tests.",
+    "ja": "係数の検定の両側 p 値です。"
+  },
+  "RmaGlmmResult.se#summary": {
+    "hash": "2564cd9a14e8",
+    "en": "The standard errors of the coefficients.",
+    "ja": "係数の標準誤差です。"
+  },
+  "RmaGlmmResult.sigma2#summary": {
+    "hash": "02d222d231da",
+    "en": "For UM.RS, the variance of the study effects.",
+    "ja": "UM.RS では、研究効果の分散です。"
   },
   "RmaGlmmResult.tau2#summary": {
-    "hash": "a370db50ab77",
-    "en": "The (residual) heterogeneity and, for UM.RS, the variance of the study effects.",
-    "ja": "(残差) 異質性と、UM.RS では研究効果の分散です。"
+    "hash": "50750bcb989d",
+    "en": "The (residual) heterogeneity: the variance of the random effects (0 for equal effects).",
+    "ja": "(残差) 異質性です: 変量効果の分散です (等効果では 0)。"
+  },
+  "RmaGlmmResult.test#summary": {
+    "hash": "95469032b7a0",
+    "en": "The kind of test of the coefficients.",
+    "ja": "係数の検定の種類です。"
+  },
+  "RmaGlmmResult.type#summary": {
+    "hash": "1712d5320d7f",
+    "en": "The model type.",
+    "ja": "モデルの種類です。"
+  },
+  "RmaGlmmResult.vb#summary": {
+    "hash": "f3bdaeeaea80",
+    "en": "The variance-covariance matrix of the coefficients.",
+    "ja": "係数の分散共分散行列です。"
+  },
+  "RmaGlmmResult.vi#summary": {
+    "hash": "e435243006dc",
+    "en": "The variances of the study estimates.",
+    "ja": "研究の推定値の分散です。"
+  },
+  "RmaGlmmResult.warnings#summary": {
+    "hash": "124e2d244a98",
+    "en": "The warnings of the call.",
+    "ja": "呼び出しの警告です。"
+  },
+  "RmaGlmmResult.yi#summary": {
+    "hash": "4a143b50adf5",
+    "en": "The finite study estimates (of the tables kept; for the plots and I^2).",
+    "ja": "有限値の研究の推定値です (残した表のもの。プロットと I^2 に用います)。"
+  },
+  "RmaGlmmResult.zval#summary": {
+    "hash": "3ab164c17746",
+    "en": "The test statistics of the coefficients.",
+    "ja": "係数の検定統計量です。"
   },
   "RmaMhMeasure#summary": {
     "hash": "e3ccb3541ad7",
@@ -424,60 +1734,270 @@
     "en": "The continuity correction of the Cochran-Mantel-Haenszel test (OR) and of the Mantel-Haenszel test (IRR). Default true.",
     "ja": "Cochran-Mantel-Haenszel 検定 (OR) と Mantel-Haenszel 検定 (IRR) の連続性補正です。既定は true です。"
   },
+  "RmaMhOptions.measure#summary": {
+    "hash": "327f0f43e4d4",
+    "en": "The effect-size measure (default \"OR\").",
+    "ja": "効果量の尺度です (既定 \"OR\")。"
+  },
+  "RmaMhOptions.t1i#summary": {
+    "hash": "9d51a68b0951",
+    "en": "The person-times of group 1 (IRR, IRD).",
+    "ja": "群 1 の人時です (IRR、IRD)。"
+  },
+  "RmaMhOptions.t2i#summary": {
+    "hash": "510e15868a77",
+    "en": "The person-times of group 2 (IRR, IRD).",
+    "ja": "群 2 の人時です (IRR、IRD)。"
+  },
   "RmaMhOptions.x1i#summary": {
-    "hash": "ff62ca4f7c0b",
-    "en": "Events and person-times of the two groups (IRR, IRD).",
-    "ja": "2 群のイベント数と人時です (IRR、IRD)。"
+    "hash": "b5b57bcc86a0",
+    "en": "The events of group 1 (IRR, IRD).",
+    "ja": "群 1 のイベント数です (IRR、IRD)。"
+  },
+  "RmaMhOptions.x2i#summary": {
+    "hash": "2b97d49b4ca8",
+    "en": "The events of group 2 (IRR, IRD).",
+    "ja": "群 2 のイベント数です (IRR、IRD)。"
   },
   "RmaMhResult#summary": {
     "hash": "dbe92a51a650",
     "en": "Result of {@link rmaMh} and {@link rmaPeto}.",
     "ja": "{@link rmaMh} と {@link rmaPeto} の結果です。"
   },
+  "RmaMhResult.BD#summary": {
+    "hash": "5d3b173bb5d9",
+    "en": "The Breslow-Day statistic (OR).",
+    "ja": "Breslow-Day 統計量です (OR)。"
+  },
+  "RmaMhResult.BDp#summary": {
+    "hash": "a9a99b4fcf31",
+    "en": "The p-value of the Breslow-Day test.",
+    "ja": "Breslow-Day 検定の p 値です。"
+  },
   "RmaMhResult.CO#summary": {
     "hash": "1867edfa0dc0",
     "en": "Cochran's statistic (OR: the CMH statistic with the variances' N^3 denominator).",
     "ja": "Cochran の統計量です (OR では、分散の N^3 を分母とする CMH 統計量)。"
+  },
+  "RmaMhResult.COp#summary": {
+    "hash": "4bf1455d84f2",
+    "en": "The p-value of Cochran's statistic.",
+    "ja": "Cochran の統計量の p 値です。"
+  },
+  "RmaMhResult.H2#summary": {
+    "hash": "7d6c4dc72cba",
+    "en": "The H^2 statistic (QE divided by its degrees of freedom).",
+    "ja": "H^2 統計量です (QE を自由度で割ったもの)。"
+  },
+  "RmaMhResult.I2#summary": {
+    "hash": "ea308cbe0016",
+    "en": "The I^2 statistic in percent.",
+    "ja": "I^2 統計量です。百分率です。"
   },
   "RmaMhResult.MH#summary": {
     "hash": "a7c82531bac2",
     "en": "Cochran-Mantel-Haenszel (OR, with the continuity correction when `correct`) or Mantel-Haenszel (IRR) test.",
     "ja": "Cochran-Mantel-Haenszel 検定 (OR。`correct` のとき連続性補正あり) または Mantel-Haenszel 検定 (IRR) です。"
   },
+  "RmaMhResult.MHp#summary": {
+    "hash": "9decf8a13a61",
+    "en": "The p-value of the MH test.",
+    "ja": "MH 検定の p 値です。"
+  },
   "RmaMhResult.QE#summary": {
     "hash": "f9a9dfc9e922",
     "en": "The test of heterogeneity: Cochran's Q about the pooled estimate (Peto: about the sums of O - E).",
     "ja": "異質性の検定です。統合推定値についての Cochran の Q です (Peto では O - E の和についての Q)。"
   },
+  "RmaMhResult.QEp#summary": {
+    "hash": "a2c8b88f1163",
+    "en": "The p-value of the heterogeneity test.",
+    "ja": "異質性の検定の p 値です。"
+  },
   "RmaMhResult.TA#summary": {
-    "hash": "519ec29bf0a9",
-    "en": "Tarone's test of heterogeneity and the Breslow-Day statistic (OR).",
-    "ja": "異質性の Tarone の検定と Breslow-Day 統計量 (OR) です。"
+    "hash": "6acdd3f14d3e",
+    "en": "Tarone's test of heterogeneity (OR).",
+    "ja": "異質性に関する Tarone の検定です (OR)。"
+  },
+  "RmaMhResult.TAp#summary": {
+    "hash": "12c9004d8a2f",
+    "en": "The p-value of Tarone's test.",
+    "ja": "Tarone の検定の p 値です。"
+  },
+  "RmaMhResult.add#summary": {
+    "hash": "b49f35318074",
+    "en": "The amounts added to the cells (for the study estimates, then the method).",
+    "ja": "セルに加えた量です (研究の推定値、次に手法のもの)。"
   },
   "RmaMhResult.beta#summary": {
-    "hash": "e8f0a8dc245b",
-    "en": "The pooled estimate (log scale for OR, RR, IRR and PETO), its standard error, z, p and interval.",
-    "ja": "統合推定値 (OR、RR、IRR、PETO では対数尺度)、その標準誤差、z、p 値、区間です。"
+    "hash": "7ae4185a884c",
+    "en": "The pooled estimate (log scale for OR, RR, IRR and PETO).",
+    "ja": "統合推定値です (OR、RR、IRR、PETO では対数尺度)。"
+  },
+  "RmaMhResult.ci.lb#summary": {
+    "hash": "7da73a83ee36",
+    "en": "The lower bound of the confidence interval of the pooled estimate.",
+    "ja": "統合推定値の信頼区間の下限です。"
+  },
+  "RmaMhResult.ci.ub#summary": {
+    "hash": "1abba886c327",
+    "en": "The upper bound of the confidence interval of the pooled estimate.",
+    "ja": "統合推定値の信頼区間の上限です。"
+  },
+  "RmaMhResult.correct#summary": {
+    "hash": "447ef4260b6f",
+    "en": "Whether the continuity correction of the MH test was used.",
+    "ja": "MH 検定で連続性補正を用いたかどうかです。"
+  },
+  "RmaMhResult.drop00#summary": {
+    "hash": "80ef0dff718a",
+    "en": "Whether tables with no events (or only events) in both groups were dropped (for the study estimates, then the method).",
+    "ja": "両群ともイベントがない (またはすべてイベントである) 表を除いたかどうかです (研究の推定値、次に手法のもの)。"
+  },
+  "RmaMhResult.fit.stats#summary": {
+    "hash": "e4c9b42bc209",
+    "en": "The fit statistics of the equal-effects model.",
+    "ja": "等効果モデルの当てはめの統計量です。"
   },
   "RmaMhResult.k#summary": {
-    "hash": "23854f606bf7",
-    "en": "Number of tables used by the method, and of finite study estimates.",
-    "ja": "手法に使われた表の数と、有限な研究の推定値の数です。"
+    "hash": "b4c8b10fe2c4",
+    "en": "Number of tables used by the method.",
+    "ja": "手法で用いた表の数です。"
+  },
+  "RmaMhResult.k.all#summary": {
+    "hash": "b1d636961fa0",
+    "en": "The number of tables given.",
+    "ja": "与えた表の数です。"
+  },
+  "RmaMhResult.k.yi#summary": {
+    "hash": "323084e13dee",
+    "en": "The number of finite study estimates.",
+    "ja": "有限な研究の推定値の数です。"
+  },
+  "RmaMhResult.level#summary": {
+    "hash": "7d48464a3864",
+    "en": "The confidence level in percent.",
+    "ja": "百分率で表した信頼水準です。"
+  },
+  "RmaMhResult.measure#summary": {
+    "hash": "84f075916b79",
+    "en": "The effect-size measure.",
+    "ja": "効果量の尺度です。"
+  },
+  "RmaMhResult.model#summary": {
+    "hash": "43fc52590c0b",
+    "en": "The method that produced the fit.",
+    "ja": "当てはめを行った手法です。"
+  },
+  "RmaMhResult.pval#summary": {
+    "hash": "fb559772ea9d",
+    "en": "The two-sided p-value of the pooled estimate.",
+    "ja": "統合推定値の両側 p 値です。"
+  },
+  "RmaMhResult.se#summary": {
+    "hash": "8ab2c66e1f27",
+    "en": "The standard error of the pooled estimate.",
+    "ja": "統合推定値の標準誤差です。"
+  },
+  "RmaMhResult.slab#summary": {
+    "hash": "13e33a48eb71",
+    "en": "The study labels.",
+    "ja": "研究のラベルです。"
+  },
+  "RmaMhResult.to#summary": {
+    "hash": "65d8b261fb24",
+    "en": "When `add` was added (for the study estimates, then the method).",
+    "ja": "`add` を加えたときです (研究の推定値、次に手法のもの)。"
+  },
+  "RmaMhResult.vi#summary": {
+    "hash": "dd39ac2eb4f3",
+    "en": "The variances of the finite study estimates.",
+    "ja": "有限な研究の推定値の分散です。"
+  },
+  "RmaMhResult.vi.f#summary": {
+    "hash": "57a7eef4f3c0",
+    "en": "The variances of the study estimates of all the tables (NaN where not finite).",
+    "ja": "すべての表の研究の推定値の分散です (有限でないものは NaN)。"
+  },
+  "RmaMhResult.warnings#summary": {
+    "hash": "124e2d244a98",
+    "en": "The warnings of the call.",
+    "ja": "呼び出しの警告です。"
   },
   "RmaMhResult.yi#summary": {
-    "hash": "c96367d108bd",
-    "en": "The finite study estimates and variances (of the tables kept), and all of them (NaN where not finite).",
-    "ja": "有限な研究の推定値と分散 (残した表のもの)、およびそのすべて (有限でないものは NaN) です。"
+    "hash": "3ba9d65b9e93",
+    "en": "The finite study estimates (of the tables kept).",
+    "ja": "有限な研究の推定値です (残した表のもの)。"
+  },
+  "RmaMhResult.yi.f#summary": {
+    "hash": "9197bdbe40ae",
+    "en": "The study estimates of all the tables (NaN where not finite).",
+    "ja": "すべての表の研究の推定値です (有限でないものは NaN)。"
+  },
+  "RmaMhResult.zval#summary": {
+    "hash": "67796fe898ad",
+    "en": "The z statistic of the pooled estimate.",
+    "ja": "統合推定値の z 統計量です。"
   },
   "RmaMvComponent#summary": {
     "hash": "ae7f3adcc3a6",
     "en": "Which component of an {@link rmaMv} fit: its kind and its 1-based number.",
     "ja": "{@link rmaMv} の当てはめのどの成分かです。その種類と 1 始まりの番号を持ちます。"
   },
+  "RmaMvComponent.gamma2#summary": {
+    "hash": "4559f1fa3319",
+    "en": "The number of a gamma^2 component.",
+    "ja": "gamma^2 成分の番号です。"
+  },
+  "RmaMvComponent.phi#summary": {
+    "hash": "82561d854477",
+    "en": "The number of a phi component.",
+    "ja": "phi 成分の番号です。"
+  },
+  "RmaMvComponent.rho#summary": {
+    "hash": "c8f612efc271",
+    "en": "The number of a rho component.",
+    "ja": "rho 成分の番号です。"
+  },
+  "RmaMvComponent.sigma2#summary": {
+    "hash": "840fc2b93cf3",
+    "en": "The number of a sigma^2 component.",
+    "ja": "sigma^2 成分の番号です。"
+  },
+  "RmaMvComponent.tau2#summary": {
+    "hash": "dba69f3e174d",
+    "en": "The number of a tau^2 component.",
+    "ja": "tau^2 成分の番号です。"
+  },
   "RmaMvFitStats#summary": {
     "hash": "c9854815fc04",
     "en": "Fit statistics of {@link rmaMv}: log-likelihood, deviance, AIC, BIC and AICc.",
     "ja": "{@link rmaMv} の当てはめの統計量です: 対数尤度、逸脱度、AIC、BIC、AICc。"
+  },
+  "RmaMvFitStats.AIC#summary": {
+    "hash": "6db3676658f4",
+    "en": "Akaike's information criterion.",
+    "ja": "赤池情報量規準です。"
+  },
+  "RmaMvFitStats.AICc#summary": {
+    "hash": "fcc71022d4a8",
+    "en": "The small-sample corrected AIC.",
+    "ja": "小標本補正を施した AIC です。"
+  },
+  "RmaMvFitStats.BIC#summary": {
+    "hash": "a28dfb0a8852",
+    "en": "The Bayesian information criterion.",
+    "ja": "ベイズ情報量規準です。"
+  },
+  "RmaMvFitStats.dev#summary": {
+    "hash": "af7a21b64c28",
+    "en": "The deviance.",
+    "ja": "逸脱度です。"
+  },
+  "RmaMvFitStats.ll#summary": {
+    "hash": "c92aef2dcd69",
+    "en": "The log-likelihood.",
+    "ja": "対数尤度です。"
   },
   "RmaMvOptions#summary": {
     "hash": "117836714f28",
@@ -493,6 +2013,36 @@
     "hash": "e77ce26d229d",
     "en": "Iteration controls.",
     "ja": "反復計算の制御です。"
+  },
+  "RmaMvOptions.control.gamma2Init#summary": {
+    "hash": "31307a647024",
+    "en": "The starting values of the gamma^2 components.",
+    "ja": "gamma^2 成分の初期値です。"
+  },
+  "RmaMvOptions.control.maxiter#summary": {
+    "hash": "5449fdb204a9",
+    "en": "The maximum number of optimiser iterations (default 1000).",
+    "ja": "オプティマイザーの反復回数の上限です (既定 1000)。"
+  },
+  "RmaMvOptions.control.phiInit#summary": {
+    "hash": "f555d453459a",
+    "en": "The starting values of the phi components.",
+    "ja": "phi 成分の初期値です。"
+  },
+  "RmaMvOptions.control.rhoInit#summary": {
+    "hash": "943d05f5a8d4",
+    "en": "The starting values of the rho components.",
+    "ja": "rho 成分の初期値です。"
+  },
+  "RmaMvOptions.control.sigma2Init#summary": {
+    "hash": "695d544b03f4",
+    "en": "The starting values of the sigma^2 components.",
+    "ja": "sigma^2 成分の初期値です。"
+  },
+  "RmaMvOptions.control.tau2Init#summary": {
+    "hash": "b2598aa521f3",
+    "en": "The starting values of the tau^2 components.",
+    "ja": "tau^2 成分の初期値です。"
   },
   "RmaMvOptions.data#summary": {
     "hash": "f654eb3efa5a",
@@ -528,6 +2078,11 @@
     "hash": "357c635e3397",
     "en": "Moderators: a one-sided formula (with `data`), a vector or a matrix, as {@link rma}.",
     "ja": "モデレーター: 片側の式 (`data` とともに)、ベクトル、または行列です。{@link rma} と同じです。"
+  },
+  "RmaMvOptions.phi#summary": {
+    "hash": "0f54c4226ed3",
+    "en": "As tau2 and rho, for the second inner | outer term (its correlations).",
+    "ja": "tau2 と rho と同様で、2 つ目の内側 | 外側の項に対するものです (その相関)。"
   },
   "RmaMvOptions.random#summary": {
     "hash": "cf440b8bcae8",
@@ -570,39 +2125,244 @@
     "ja": "{@link rmaMv} の結果です。"
   },
   "RmaMvResult.QE#summary": {
-    "hash": "3235b3f9d5bf",
-    "en": "The test of (residual) heterogeneity (with V only) and the omnibus test of the coefficients in btt.",
-    "ja": "(残差) 異質性の検定 (V のみの場合) と、btt の係数の総合検定です。"
+    "hash": "e386c0323e9e",
+    "en": "The test of (residual) heterogeneity (with V only).",
+    "ja": "(残差) 異質性の検定です (V のみの場合)。"
+  },
+  "RmaMvResult.QEp#summary": {
+    "hash": "d624b9265ff2",
+    "en": "The p-value of the test of (residual) heterogeneity.",
+    "ja": "(残差) 異質性の検定の p 値です。"
+  },
+  "RmaMvResult.QM#summary": {
+    "hash": "3145e174dc3d",
+    "en": "The omnibus test of the coefficients in btt (an F statistic when test is \"t\").",
+    "ja": "btt の係数に対するオムニバス検定です (test が \"t\" の場合は F 統計量)。"
+  },
+  "RmaMvResult.QMdf#summary": {
+    "hash": "939e225111e2",
+    "en": "The degrees of freedom of the omnibus test: (m, df), with df NaN when test is \"z\".",
+    "ja": "オムニバス検定の自由度です: (m, df)。test が \"z\" の場合 df は NaN です。"
+  },
+  "RmaMvResult.QMp#summary": {
+    "hash": "046164050e5d",
+    "en": "The p-value of the omnibus test.",
+    "ja": "オムニバス検定の p 値です。"
+  },
+  "RmaMvResult.beta#summary": {
+    "hash": "c345ceb802be",
+    "en": "The coefficient estimates.",
+    "ja": "係数の推定値です。"
+  },
+  "RmaMvResult.btt#summary": {
+    "hash": "f9f86bde47e5",
+    "en": "The 1-based positions of the coefficients tested by the omnibus test.",
+    "ja": "オムニバス検定で検定した係数の位置です (1 始まり)。"
+  },
+  "RmaMvResult.ci.lb#summary": {
+    "hash": "5667cb13c498",
+    "en": "The lower bounds of the confidence intervals of the coefficients.",
+    "ja": "係数の信頼区間の下限です。"
+  },
+  "RmaMvResult.ci.ub#summary": {
+    "hash": "672572a5dec3",
+    "en": "The upper bounds of the confidence intervals of the coefficients.",
+    "ja": "係数の信頼区間の上限です。"
+  },
+  "RmaMvResult.ddf#summary": {
+    "hash": "5c9645c0a301",
+    "en": "The degrees of freedom of the tests of the coefficients (NaN when test is \"z\").",
+    "ja": "係数の検定の自由度です (test が \"z\" の場合は NaN)。"
+  },
+  "RmaMvResult.fit.stats#summary": {
+    "hash": "67604946d887",
+    "en": "The fit statistics under ML and under REML.",
+    "ja": "ML と REML の当てはめの統計量です。"
+  },
+  "RmaMvResult.fit.stats.ML#summary": {
+    "hash": "f90ba1b260ff",
+    "en": "The statistics of the ML likelihood.",
+    "ja": "ML 尤度の統計量です。"
+  },
+  "RmaMvResult.fit.stats.REML#summary": {
+    "hash": "1acf0e540766",
+    "en": "The statistics of the REML likelihood.",
+    "ja": "REML 尤度の統計量です。"
   },
   "RmaMvResult.fixed#summary": {
     "hash": "538399132ca7",
     "en": "Which components were fixed (given, or fixed to 0 for a single-level factor).",
     "ja": "固定された成分です (与えたもの、または水準が 1 つの因子で 0 に固定したもの)。"
   },
+  "RmaMvResult.fixed.gamma2#summary": {
+    "hash": "7b8cdd33c6be",
+    "en": "Which gamma^2 components were fixed.",
+    "ja": "固定した gamma^2 成分です。"
+  },
+  "RmaMvResult.fixed.phi#summary": {
+    "hash": "86adb669ac40",
+    "en": "Which phi components were fixed.",
+    "ja": "固定した phi 成分です。"
+  },
+  "RmaMvResult.fixed.rho#summary": {
+    "hash": "617955305d08",
+    "en": "Which rho components were fixed.",
+    "ja": "固定した rho 成分です。"
+  },
+  "RmaMvResult.fixed.sigma2#summary": {
+    "hash": "aab74ee5eb31",
+    "en": "Which sigma^2 components were fixed.",
+    "ja": "固定した sigma^2 成分です。"
+  },
+  "RmaMvResult.fixed.tau2#summary": {
+    "hash": "32309924d281",
+    "en": "Which tau^2 components were fixed.",
+    "ja": "固定した tau^2 成分です。"
+  },
+  "RmaMvResult.g.levels#summary": {
+    "hash": "51def2a57247",
+    "en": "The inner levels of the first inner | outer term.",
+    "ja": "1 つ目の内側 | 外側の項の内側の水準です。"
+  },
   "RmaMvResult.g.names#summary": {
-    "hash": "7b89d61acbf4",
-    "en": "The outer and inner factors and the inner levels of the inner | outer terms.",
-    "ja": "内側 | 外側の項の外側と内側の因子、および内側の水準です。"
+    "hash": "fe19df19daca",
+    "en": "The names of the inner and outer factor of the first inner | outer term.",
+    "ja": "1 つ目の内側 | 外側の項の内側と外側の因子の名前です。"
+  },
+  "RmaMvResult.g.nlevels#summary": {
+    "hash": "598847b15c4d",
+    "en": "The number of inner levels and of outer levels of the first inner | outer term (empty when there is none).",
+    "ja": "1 つ目の内側 | 外側の項の内側の水準数と外側の水準数です (ない場合は空)。"
+  },
+  "RmaMvResult.gamma2#summary": {
+    "hash": "9ebfc6b7190f",
+    "en": "The gamma^2 components of the second inner | outer term (empty when the model has none).",
+    "ja": "2 つ目の内側 | 外側の項の gamma^2 成分です (モデルにない場合は空)。"
+  },
+  "RmaMvResult.h.levels#summary": {
+    "hash": "5564189826f1",
+    "en": "The inner levels of the second inner | outer term.",
+    "ja": "2 つ目の内側 | 外側の項の内側の水準です。"
+  },
+  "RmaMvResult.h.names#summary": {
+    "hash": "25be997b4335",
+    "en": "The names of the inner and outer factor of the second inner | outer term.",
+    "ja": "2 つ目の内側 | 外側の項の内側と外側の因子の名前です。"
+  },
+  "RmaMvResult.h.nlevels#summary": {
+    "hash": "fc53ca7a1b23",
+    "en": "The number of inner levels and of outer levels of the second inner | outer term (empty when there is none).",
+    "ja": "2 つ目の内側 | 外側の項の内側の水準数と外側の水準数です (ない場合は空)。"
   },
   "RmaMvResult.iterations#summary": {
     "hash": "c513477d30ae",
     "en": "The optimiser's iterations.",
     "ja": "最適化の反復回数です。"
   },
+  "RmaMvResult.k#summary": {
+    "hash": "764964fa96e0",
+    "en": "The number of estimates.",
+    "ja": "推定値の数です。"
+  },
+  "RmaMvResult.level#summary": {
+    "hash": "7d48464a3864",
+    "en": "The confidence level in percent.",
+    "ja": "百分率で表した信頼水準です。"
+  },
+  "RmaMvResult.method#summary": {
+    "hash": "4205c42695dc",
+    "en": "The estimation method.",
+    "ja": "推定方法です。"
+  },
+  "RmaMvResult.model#summary": {
+    "hash": "43fc52590c0b",
+    "en": "The method that produced the fit.",
+    "ja": "当てはめを行った手法です。"
+  },
   "RmaMvResult.names#summary": {
-    "hash": "8b36571b1fe8",
-    "en": "Coefficients with their names, standard errors, tests and intervals, and their covariance matrix.",
-    "ja": "名前付きの係数、その標準誤差、検定と区間、および共分散行列です。"
+    "hash": "0476ae228ebb",
+    "en": "The names of the coefficients.",
+    "ja": "係数の名前です。"
+  },
+  "RmaMvResult.p#summary": {
+    "hash": "4180207362a1",
+    "en": "The number of coefficients.",
+    "ja": "係数の数です。"
+  },
+  "RmaMvResult.phi#summary": {
+    "hash": "2990a036630d",
+    "en": "The correlations of the second inner | outer term (empty when the model has none).",
+    "ja": "2 つ目の内側 | 外側の項の相関です (モデルにない場合は空)。"
+  },
+  "RmaMvResult.pval#summary": {
+    "hash": "84480d6c475a",
+    "en": "The two-sided p-values of the coefficient tests.",
+    "ja": "係数の検定の両側 p 値です。"
+  },
+  "RmaMvResult.rho#summary": {
+    "hash": "6e7baf502328",
+    "en": "The correlations of the first inner | outer term (empty when the model has none).",
+    "ja": "1 つ目の内側 | 外側の項の相関です (モデルにない場合は空)。"
+  },
+  "RmaMvResult.s.names#summary": {
+    "hash": "5c5922efcede",
+    "en": "The names of the sigma^2 terms.",
+    "ja": "sigma^2 の項の名前です。"
   },
   "RmaMvResult.s.nlevels#summary": {
-    "hash": "6e81e54a2158",
-    "en": "The levels of the sigma^2 terms, and the names of the terms.",
-    "ja": "sigma^2 の項の水準と、項の名前です。"
+    "hash": "c4cdba4804f9",
+    "en": "The number of levels of each sigma^2 term.",
+    "ja": "sigma^2 の各項の水準数です。"
+  },
+  "RmaMvResult.se#summary": {
+    "hash": "2564cd9a14e8",
+    "en": "The standard errors of the coefficients.",
+    "ja": "係数の標準誤差です。"
   },
   "RmaMvResult.sigma2#summary": {
-    "hash": "170730c6f01b",
-    "en": "The variance and correlation components (empty when the model has none of the kind).",
-    "ja": "分散と相関の成分です (その種類を持たないモデルでは空です)。"
+    "hash": "7e2a1c3cffa9",
+    "en": "The sigma^2 components (empty when the model has none).",
+    "ja": "sigma^2 成分です (モデルにない場合は空)。"
+  },
+  "RmaMvResult.slab#summary": {
+    "hash": "13e33a48eb71",
+    "en": "The study labels.",
+    "ja": "研究のラベルです。"
+  },
+  "RmaMvResult.struct#summary": {
+    "hash": "145ad839694d",
+    "en": "The structure of each inner | outer term.",
+    "ja": "各内側 | 外側の項の構造です。"
+  },
+  "RmaMvResult.tau2#summary": {
+    "hash": "07050a3d3255",
+    "en": "The tau^2 components of the first inner | outer term (empty when the model has none).",
+    "ja": "1 つ目の内側 | 外側の項の tau^2 成分です (モデルにない場合は空)。"
+  },
+  "RmaMvResult.test#summary": {
+    "hash": "95469032b7a0",
+    "en": "The kind of test of the coefficients.",
+    "ja": "係数の検定の種類です。"
+  },
+  "RmaMvResult.vb#summary": {
+    "hash": "f3bdaeeaea80",
+    "en": "The variance-covariance matrix of the coefficients.",
+    "ja": "係数の分散共分散行列です。"
+  },
+  "RmaMvResult.warnings#summary": {
+    "hash": "124e2d244a98",
+    "en": "The warnings of the call.",
+    "ja": "呼び出しの警告です。"
+  },
+  "RmaMvResult.yi#summary": {
+    "hash": "25b22d0dc0c9",
+    "en": "The estimates.",
+    "ja": "推定値です。"
+  },
+  "RmaMvResult.zval#summary": {
+    "hash": "3ab164c17746",
+    "en": "The test statistics of the coefficients.",
+    "ja": "係数の検定統計量です。"
   },
   "RmaMvStruct#summary": {
     "hash": "28f5665405b6",
@@ -614,6 +2374,41 @@
     "en": "Options for {@link rma}.",
     "ja": "{@link rma} のオプションです。"
   },
+  "RmaOptions.control#summary": {
+    "hash": "e77ce26d229d",
+    "en": "Iteration controls.",
+    "ja": "反復の制御です。"
+  },
+  "RmaOptions.data#summary": {
+    "hash": "34d54dbbc163",
+    "en": "The data frame that the formula of `mods` refers to.",
+    "ja": "`mods` の式が参照するデータフレームです。"
+  },
+  "RmaOptions.intercept#summary": {
+    "hash": "2da69bb79e73",
+    "en": "Whether the model has an intercept (default true).",
+    "ja": "モデルに切片を含めるかどうかです (既定 true)。"
+  },
+  "RmaOptions.level#summary": {
+    "hash": "d7ccc6cf3e15",
+    "en": "Confidence level in percent (default 95).",
+    "ja": "百分率で表した信頼水準です (既定 95)。"
+  },
+  "RmaOptions.method#summary": {
+    "hash": "34746b1bf052",
+    "en": "The estimator of tau^2 (default \"REML\").",
+    "ja": "tau^2 の推定量です (既定 \"REML\")。"
+  },
+  "RmaOptions.mods#summary": {
+    "hash": "c01bbfcd32ea",
+    "en": "Moderators: a one-sided formula (with `data`), a vector or a matrix.",
+    "ja": "モデレーターです: (`data` とともに) 片側の式、ベクトル、または行列です。"
+  },
+  "RmaOptions.test#summary": {
+    "hash": "bedc59edba49",
+    "en": "The tests and intervals of the coefficients: \"z\", \"t\" or \"knha\" (default \"z\").",
+    "ja": "係数の検定と区間です: \"z\"、\"t\"、または \"knha\" (既定 \"z\")。"
+  },
   "RmaPetoOptions#summary": {
     "hash": "7a3991e8fac8",
     "en": "Options for {@link rmaPeto}.",
@@ -623,6 +2418,146 @@
     "hash": "8465338f2c1c",
     "en": "Fitted meta-analysis model returned by {@link rma}.",
     "ja": "{@link rma} が返すメタアナリシスの当てはめ結果です。"
+  },
+  "RmaResult.H2#summary": {
+    "hash": "db83d6a69b31",
+    "en": "The H^2 statistic.",
+    "ja": "H^2 統計量です。"
+  },
+  "RmaResult.I2#summary": {
+    "hash": "ea308cbe0016",
+    "en": "The I^2 statistic in percent.",
+    "ja": "I^2 統計量です。百分率です。"
+  },
+  "RmaResult.QE#summary": {
+    "hash": "79214af0a710",
+    "en": "The test statistic of (residual) heterogeneity.",
+    "ja": "(残差) 異質性の検定統計量です。"
+  },
+  "RmaResult.QEp#summary": {
+    "hash": "d624b9265ff2",
+    "en": "The p-value of the test of (residual) heterogeneity.",
+    "ja": "(残差) 異質性の検定の p 値です。"
+  },
+  "RmaResult.QM#summary": {
+    "hash": "87fd20dbd532",
+    "en": "The omnibus test statistic of the moderator coefficients.",
+    "ja": "モデレーターの係数に対するオムニバス検定統計量です。"
+  },
+  "RmaResult.QMp#summary": {
+    "hash": "046164050e5d",
+    "en": "The p-value of the omnibus test.",
+    "ja": "オムニバス検定の p 値です。"
+  },
+  "RmaResult.R2#summary": {
+    "hash": "08c1b3ea432a",
+    "en": "The percentage of heterogeneity explained by the moderators (null without moderators).",
+    "ja": "モデレーターで説明される異質性の割合 (%) です (モデレーターがない場合は null)。"
+  },
+  "RmaResult.beta#summary": {
+    "hash": "29f24ab0577f",
+    "en": "The coefficient estimates, as a column matrix.",
+    "ja": "列行列として表した係数の推定値です。"
+  },
+  "RmaResult.ci.lb#summary": {
+    "hash": "5667cb13c498",
+    "en": "The lower bounds of the confidence intervals of the coefficients.",
+    "ja": "係数の信頼区間の下限です。"
+  },
+  "RmaResult.ci.ub#summary": {
+    "hash": "672572a5dec3",
+    "en": "The upper bounds of the confidence intervals of the coefficients.",
+    "ja": "係数の信頼区間の上限です。"
+  },
+  "RmaResult.covariance#summary": {
+    "hash": "0de57fb637e8",
+    "en": "The variance-covariance matrix of the coefficients (scaled for the Knapp-Hartung test).",
+    "ja": "係数の分散共分散行列です (Knapp-Hartung 検定ではスケールを調整したもの)。"
+  },
+  "RmaResult.intercept#summary": {
+    "hash": "175bfd0e95f8",
+    "en": "Whether the model has an intercept.",
+    "ja": "モデルに切片があるかどうかです。"
+  },
+  "RmaResult.k#summary": {
+    "hash": "764964fa96e0",
+    "en": "The number of estimates.",
+    "ja": "推定値の数です。"
+  },
+  "RmaResult.level#summary": {
+    "hash": "7d48464a3864",
+    "en": "The confidence level in percent.",
+    "ja": "百分率で表した信頼水準です。"
+  },
+  "RmaResult.m#summary": {
+    "hash": "77b8e4b96403",
+    "en": "The number of coefficients tested by the omnibus test.",
+    "ja": "オムニバス検定で検定した係数の数です。"
+  },
+  "RmaResult.method#summary": {
+    "hash": "265f01889695",
+    "en": "The estimator of tau^2.",
+    "ja": "tau^2 の推定量です。"
+  },
+  "RmaResult.mods#summary": {
+    "hash": "59c2a6560ca3",
+    "en": "The model matrix (one row per estimate, with the intercept column when there is one).",
+    "ja": "モデル行列です (推定値ごとに 1 行。切片がある場合は切片の列を含みます)。"
+  },
+  "RmaResult.p#summary": {
+    "hash": "4180207362a1",
+    "en": "The number of coefficients.",
+    "ja": "係数の数です。"
+  },
+  "RmaResult.pval#summary": {
+    "hash": "84480d6c475a",
+    "en": "The two-sided p-values of the coefficient tests.",
+    "ja": "係数の検定の両側 p 値です。"
+  },
+  "RmaResult.se#summary": {
+    "hash": "39ed035509f9",
+    "en": "The standard errors of the coefficients (a number when there is one coefficient).",
+    "ja": "係数の標準誤差です (係数が 1 つの場合は数値)。"
+  },
+  "RmaResult.se.tau2#summary": {
+    "hash": "3bb313fe4faa",
+    "en": "The standard error of tau2 (NaN for equal effects).",
+    "ja": "tau2 の標準誤差です (等効果では NaN)。"
+  },
+  "RmaResult.tau2#summary": {
+    "hash": "8ea51ac02d4f",
+    "en": "The estimate of the between-study variance (0 for equal effects).",
+    "ja": "研究間分散の推定値です (等効果では 0)。"
+  },
+  "RmaResult.tau2Null#summary": {
+    "hash": "6bcc3c1765f8",
+    "en": "The estimate of tau^2 of the model without moderators.",
+    "ja": "モデレーターのないモデルの tau^2 の推定値です。"
+  },
+  "RmaResult.test#summary": {
+    "hash": "95469032b7a0",
+    "en": "The kind of test of the coefficients.",
+    "ja": "係数の検定の種類です。"
+  },
+  "RmaResult.vi#summary": {
+    "hash": "acbeca81cc74",
+    "en": "The sampling variances.",
+    "ja": "標本分散です。"
+  },
+  "RmaResult.warnings#summary": {
+    "hash": "124e2d244a98",
+    "en": "The warnings of the call.",
+    "ja": "呼び出しの警告です。"
+  },
+  "RmaResult.yi#summary": {
+    "hash": "3e34be753f9e",
+    "en": "The study estimates.",
+    "ja": "研究の推定値です。"
+  },
+  "RmaResult.zval#summary": {
+    "hash": "3ab164c17746",
+    "en": "The test statistics of the coefficients.",
+    "ja": "係数の検定統計量です。"
   },
   "RmaTableOptions#summary": {
     "hash": "46679e1f86e9",
@@ -635,9 +2570,24 @@
     "ja": "セルに加える量です: 1 つの値 (研究の推定値のみ)、または 2 つの値 (推定値、次に手法)。既定は 1/2 です。"
   },
   "RmaTableOptions.ai#summary": {
-    "hash": "40472e8022c2",
-    "en": "The 2x2 tables: events and non-events of group 1 (ai, bi) and group 2 (ci, di); or ai, ci with n1i, n2i.",
-    "ja": "2x2 表です: 群 1 のイベント数と非イベント数 (ai、bi)、群 2 のもの (ci、di)。または n1i と n2i を伴う ai、ci です。"
+    "hash": "d9a2c9382a19",
+    "en": "The 2x2 tables: events of group 1 (with bi, ci, di; or with ci, n1i, n2i).",
+    "ja": "2x2 表: 群 1 のイベント数です (bi、ci、di とともに、または ci、n1i、n2i とともに与えます)。"
+  },
+  "RmaTableOptions.bi#summary": {
+    "hash": "6a0b0fd19f02",
+    "en": "Non-events of group 1 (or give n1i instead).",
+    "ja": "群 1 の非イベント数です (代わりに n1i を与えることもできます)。"
+  },
+  "RmaTableOptions.ci#summary": {
+    "hash": "e6fcb4cdcce5",
+    "en": "Events of group 2.",
+    "ja": "群 2 のイベント数です。"
+  },
+  "RmaTableOptions.di#summary": {
+    "hash": "ab9e1d2258dd",
+    "en": "Non-events of group 2 (or give n2i instead).",
+    "ja": "群 2 の非イベント数です (代わりに n2i を与えることもできます)。"
   },
   "RmaTableOptions.drop00#summary": {
     "hash": "2ba468274408",
@@ -648,6 +2598,16 @@
     "hash": "d7ccc6cf3e15",
     "en": "Confidence level in percent (default 95).",
     "ja": "百分率で表した信頼水準です (既定 95)。"
+  },
+  "RmaTableOptions.n1i#summary": {
+    "hash": "bc33cbb9ae34",
+    "en": "The sizes of group 1 (an alternative to bi).",
+    "ja": "群 1 の大きさです (bi の代わり)。"
+  },
+  "RmaTableOptions.n2i#summary": {
+    "hash": "344d6bcd8272",
+    "en": "The sizes of group 2 (an alternative to di).",
+    "ja": "群 2 の大きさです (di の代わり)。"
   },
   "RmaTableOptions.slab#summary": {
     "hash": "3717cf4bb88d",
@@ -675,24 +2635,149 @@
     "ja": "{@link robustRma} の結果です。"
   },
   "RobustRmaResult.QM#summary": {
-    "hash": "0b3833536ce4",
-    "en": "The omnibus F test of the coefficients in btt, with (m, n - p) degrees of freedom.",
-    "ja": "btt の係数の F 検定 (総合検定) です。自由度は (m, n - p) です。"
+    "hash": "f1ca87583f67",
+    "en": "The omnibus F test statistic of the coefficients in btt.",
+    "ja": "btt の係数に対するオムニバス F 検定統計量です。"
+  },
+  "RobustRmaResult.QMdf#summary": {
+    "hash": "af6c131d2c7f",
+    "en": "The degrees of freedom of the omnibus F test: (m, n - p).",
+    "ja": "オムニバス F 検定の自由度です: (m, n - p)。"
+  },
+  "RobustRmaResult.QMp#summary": {
+    "hash": "5549e89e4058",
+    "en": "The p-value of the omnibus F test.",
+    "ja": "オムニバス F 検定の p 値です。"
+  },
+  "RobustRmaResult.adjust#summary": {
+    "hash": "0d1cd5450a1e",
+    "en": "Whether the sandwich was multiplied by n / (n - p).",
+    "ja": "サンドイッチに n / (n - p) を掛けたかどうかです。"
+  },
+  "RobustRmaResult.beta#summary": {
+    "hash": "c345ceb802be",
+    "en": "The coefficient estimates.",
+    "ja": "係数の推定値です。"
+  },
+  "RobustRmaResult.ci.lb#summary": {
+    "hash": "5667cb13c498",
+    "en": "The lower bounds of the confidence intervals of the coefficients.",
+    "ja": "係数の信頼区間の下限です。"
+  },
+  "RobustRmaResult.ci.ub#summary": {
+    "hash": "672572a5dec3",
+    "en": "The upper bounds of the confidence intervals of the coefficients.",
+    "ja": "係数の信頼区間の上限です。"
+  },
+  "RobustRmaResult.cluster.sizes#summary": {
+    "hash": "312fb7dc8e8c",
+    "en": "The number of estimates per cluster (smallest and largest).",
+    "ja": "クラスタごとの推定値の数です (最小と最大)。"
+  },
+  "RobustRmaResult.ddf#summary": {
+    "hash": "ebd4da429c62",
+    "en": "The degrees of freedom of the t tests of the coefficients (n - p for each).",
+    "ja": "係数の t 検定の自由度です (いずれも n - p)。"
+  },
+  "RobustRmaResult.level#summary": {
+    "hash": "7d48464a3864",
+    "en": "The confidence level in percent.",
+    "ja": "百分率で表した信頼水準です。"
   },
   "RobustRmaResult.n#summary": {
-    "hash": "27f0f933a9f6",
-    "en": "Number of clusters, and the number of estimates per cluster (smallest and largest).",
-    "ja": "クラスタ数と、クラスタごとの推定値の数 (最小と最大) です。"
+    "hash": "36878ae2a8f0",
+    "en": "Number of clusters.",
+    "ja": "クラスタ数です。"
+  },
+  "RobustRmaResult.names#summary": {
+    "hash": "0476ae228ebb",
+    "en": "The names of the coefficients.",
+    "ja": "係数の名前です。"
+  },
+  "RobustRmaResult.pval#summary": {
+    "hash": "84480d6c475a",
+    "en": "The two-sided p-values of the coefficient tests.",
+    "ja": "係数の検定の両側 p 値です。"
+  },
+  "RobustRmaResult.se#summary": {
+    "hash": "4a1f90dcd1f4",
+    "en": "The cluster-robust standard errors of the coefficients.",
+    "ja": "係数のクラスタに頑健な標準誤差です。"
+  },
+  "RobustRmaResult.vb#summary": {
+    "hash": "1b764c7f75d3",
+    "en": "The cluster-robust variance-covariance matrix of the coefficients.",
+    "ja": "係数のクラスタに頑健な分散共分散行列です。"
+  },
+  "RobustRmaResult.warnings#summary": {
+    "hash": "124e2d244a98",
+    "en": "The warnings of the call.",
+    "ja": "呼び出しの警告です。"
+  },
+  "RobustRmaResult.zval#summary": {
+    "hash": "0a3bdda448f2",
+    "en": "The test statistics of the coefficients (beta / se; compared with a t distribution on ddf degrees of freedom).",
+    "ja": "係数の検定統計量です (beta / se。自由度 ddf の t 分布と比較します)。"
   },
   "TreatmentMatrix#summary": {
     "hash": "856ca10cbfb0",
     "en": "A matrix with treatment names.",
     "ja": "治療名を持つ行列です。"
   },
+  "TreatmentMatrix.cols#summary": {
+    "hash": "3f04b2adcee4",
+    "en": "The column treatment names.",
+    "ja": "列の治療名です。"
+  },
+  "TreatmentMatrix.rows#summary": {
+    "hash": "937d0122d899",
+    "en": "The row treatment names.",
+    "ja": "行の治療名です。"
+  },
+  "TreatmentMatrix.values#summary": {
+    "hash": "078316b0ab23",
+    "en": "The values: `values[i][j]` belongs to row treatment i and column treatment j.",
+    "ja": "値です: `values[i][j]` は行の治療 i と列の治療 j に対応します。"
+  },
   "TrimfillResult#summary": {
     "hash": "23cf23473a10",
     "en": "The result of {@link trimfill}.",
     "ja": "{@link trimfill} の結果です。"
+  },
+  "TrimfillResult.TE#summary": {
+    "hash": "aa2205e4c5ef",
+    "en": "The study estimates: the originals followed by the filled ones.",
+    "ja": "研究の推定値です: 元の研究に補完した研究が続きます。"
+  },
+  "TrimfillResult.filled#summary": {
+    "hash": "d47170d68481",
+    "en": "True for each filled (added) study.",
+    "ja": "補完した (追加した) 研究には true です。"
+  },
+  "TrimfillResult.k0#summary": {
+    "hash": "50be1e74b7cc",
+    "en": "The estimated number of missing studies.",
+    "ja": "欠けている研究数の推定値です。"
+  },
+  "TrimfillResult.meta#summary": {
+    "hash": "a2a0035b8583",
+    "en": "The meta-analysis of the augmented data.",
+    "ja": "補完したデータのメタ分析です。"
+  },
+  "TrimfillResult.seTE#summary": {
+    "hash": "1f0390c5d5b6",
+    "en": "The study standard errors: the originals followed by the filled ones.",
+    "ja": "研究の標準誤差です: 元の研究に補完した研究が続きます。"
+  },
+  "TrimfillResult.side#summary": {
+    "hash": "04176434d3ab",
+    "en": "The side on which studies were filled.",
+    "ja": "研究を補完した側です。"
+  },
+  "TrimfillResult.warnings#summary": {
+    "hash": "364a6cb71c59",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the meta-analysis given, then\n\"n observation(s) dropped due to missing values\" when it has n studies without weight. (R's warning for fewer than\nthree studies, where it returns NULL, is an error here.)",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 与えられたメタ分析の警告、続いて、重みのない研究が n 件あるときの \"n observation(s) dropped due to missing values\" です。(研究が 3 件未満のときの R の警告は、R は NULL を返しますが、ここではエラーです。)"
   },
   "VcalcOptions#summary": {
     "hash": "16c654aac151",
@@ -710,9 +2795,14 @@
     "ja": "推定値ごとのクラスタです (例: 研究)。"
   },
   "VcalcOptions.grp1#summary": {
-    "hash": "92709c0cdeda",
-    "en": "The groups of the two conditions of contrast-type estimates, and their sizes (or inverse-variance weights).",
-    "ja": "対比型の推定値の 2 つの条件の群と、その大きさ (または逆分散の重み) です。"
+    "hash": "197f471f46a8",
+    "en": "The group of the first condition of contrast-type estimates (needs grp2).",
+    "ja": "対比型の推定値の 1 つ目の条件の群です (grp2 が必要です)。"
+  },
+  "VcalcOptions.grp2#summary": {
+    "hash": "a0de350ffd6f",
+    "en": "The group of the second condition of contrast-type estimates (needs grp1).",
+    "ja": "対比型の推定値の 2 つ目の条件の群です (grp1 が必要です)。"
   },
   "VcalcOptions.obs#summary": {
     "hash": "56e1fa1a4e61",
@@ -744,20 +2834,105 @@
     "en": "Different types of constructs (needs rho; with obs, rho is [within, between]).",
     "ja": "構成概念の異なる型です (rho が必要。obs とともに使うと rho は [within, between])。"
   },
+  "VcalcOptions.w1#summary": {
+    "hash": "b0872617bf4f",
+    "en": "The size (or inverse-variance weight) of the first condition's group; default 1 for every estimate.",
+    "ja": "1 つ目の条件の群の大きさ (または逆分散の重み) です。既定は、どの推定値も 1 です。"
+  },
+  "VcalcOptions.w2#summary": {
+    "hash": "ffe8cc1aff29",
+    "en": "The size (or inverse-variance weight) of the second condition's group; default 1 for every estimate.",
+    "ja": "2 つ目の条件の群の大きさ (または逆分散の重み) です。既定は、どの推定値も 1 です。"
+  },
   "VcalcResult#summary": {
     "hash": "7d71824133c5",
     "en": "Result of {@link vcalc}: the k x k matrix (rows) and R's warnings.",
     "ja": "{@link vcalc} の結果です: k x k 行列 (行) と R の警告です。"
+  },
+  "VcalcResult.V#summary": {
+    "hash": "d7b8c7fc2073",
+    "en": "The k x k variance-covariance matrix as an array of rows.",
+    "ja": "行の配列として表した k x k の分散共分散行列です。"
+  },
+  "VcalcResult.warnings#summary": {
+    "hash": "be5b3555d353",
+    "en": "Warnings for clusters whose block is not positive definite.",
+    "ja": "ブロックが正定値でないクラスタに対する警告です。"
   },
   "baujat#summary": {
     "hash": "606ffb0aac92",
     "en": "The coordinates of Baujat's plot (meta's `baujat()`): x = each study's contribution to Q, w (TE - TE.common)^2;\ny = its influence on the common estimate, (TE.common - TE.common without it)^2 / seTE.common without it^2.\nEquivalent to `meta::baujat()` in R.",
     "ja": "Baujat プロットの座標です (meta の `baujat()`): x は各研究の Q への寄与 w (TE - TE.common)^2、y は共通効果推定値への影響 (その研究を除いた TE.common と TE.common の差)^2 / (その研究を除いた seTE.common)^2 です。\nR の `meta::baujat()` と同等です。"
   },
+  "baujat.x#summary": {
+    "hash": "af03843ba1ab",
+    "en": "Each study's contribution to Q.",
+    "ja": "各研究の Q への寄与です。"
+  },
+  "baujat.y#summary": {
+    "hash": "71478f650348",
+    "en": "Each study's influence on the common estimate.",
+    "ja": "各研究の共通効果推定値への影響です。"
+  },
   "confintRma#summary": {
     "hash": "4af2851177f3",
     "en": "Computes heterogeneity confidence intervals. Equivalent to `metafor::confint.rma()` in R.",
     "ja": "異質性の信頼区間を計算します。R の `metafor::confint.rma()` と同等です。"
+  },
+  "confintRma.ci.null#summary": {
+    "hash": "4b343e628438",
+    "en": "A fixed flag, always false here.",
+    "ja": "固定のフラグです。ここでは常に false です。"
+  },
+  "confintRma.digits#summary": {
+    "hash": "b14bbb7552f6",
+    "en": "Fixed display settings: the number of digits for each kind of output.",
+    "ja": "固定の表示設定です: 出力の種類ごとの桁数です。"
+  },
+  "confintRma.lb.sign#summary": {
+    "hash": "d6d866fb87b7",
+    "en": "A fixed display setting for the sign of the lower bound, always the empty string.",
+    "ja": "下限の符号に関する固定の表示設定です。常に空文字列です。"
+  },
+  "confintRma.random#summary": {
+    "hash": "36eb805ad061",
+    "en": "The estimates and intervals of tau^2, tau, I^2 (%) and H^2, as a 4 x 3 matrix with names.",
+    "ja": "tau^2、tau、I^2 (%)、H^2 の推定値と区間です。名前付きの 4 x 3 行列です。"
+  },
+  "confintRma.random.colNames#summary": {
+    "hash": "7794574d64c0",
+    "en": "The names of the columns: estimate, ci.lb, ci.ub.",
+    "ja": "列の名前です: estimate、ci.lb、ci.ub。"
+  },
+  "confintRma.random.dim#summary": {
+    "hash": "8f8830a7d3fd",
+    "en": "The dimensions [4, 3].",
+    "ja": "次元です [4, 3]。"
+  },
+  "confintRma.random.rowNames#summary": {
+    "hash": "67fa3d66b48e",
+    "en": "The names of the rows: tau^2, tau, I^2(%) and H^2.",
+    "ja": "行の名前です: tau^2、tau、I^2(%)、H^2。"
+  },
+  "confintRma.random.rows#summary": {
+    "hash": "2b64d84f7776",
+    "en": "The rows of the matrix, in the order of rowNames.",
+    "ja": "行列の行です。rowNames の順です。"
+  },
+  "confintRma.tau2.min#summary": {
+    "hash": "6ca0562092de",
+    "en": "A fixed setting for the smallest tau^2, always \"0\".",
+    "ja": "tau^2 の最小値に関する固定の設定です。常に \"0\" です。"
+  },
+  "confintRma.ub.sign#summary": {
+    "hash": "7b0125c84ef0",
+    "en": "A fixed display setting for the sign of the upper bound, always the empty string.",
+    "ja": "上限の符号に関する固定の表示設定です。常に空文字列です。"
+  },
+  "confintRma.warnings#summary": {
+    "hash": "acd0a081414d",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. confint gives none of its own (experiments/check134-C2-rma.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。confint 自身の警告はありません (experiments/check134-C2-rma.json)。"
   },
   "confintRmaMv#@param fit": {
     "hash": "0be399dcc06f",
@@ -819,6 +2994,36 @@
     "en": "H and I2 with Higgins and Thompson's (2002) intervals (H at least 1, as meta). Not an R function.",
     "ja": "H と I2 に対する Higgins と Thompson (2002) の区間です (H は少なくとも 1。meta と同じ)。R の関数ではありません。"
   },
+  "heterogeneityIntervals.H#summary": {
+    "hash": "bfee28144df1",
+    "en": "H, the square root of Q / (k - 1), at least 1 (NaN with one study).",
+    "ja": "H です。Q / (k - 1) の平方根で、1 以上です (研究が 1 件の場合は NaN)。"
+  },
+  "heterogeneityIntervals.I2#summary": {
+    "hash": "85c2aeb0647b",
+    "en": "I2 as a proportion, (Q - (k - 1)) / Q, at least 0 (NaN with one study).",
+    "ja": "I2 です。割合で、(Q - (k - 1)) / Q、0 以上です (研究が 1 件の場合は NaN)。"
+  },
+  "heterogeneityIntervals.lH#summary": {
+    "hash": "dc82aae0414e",
+    "en": "The lower bound of the H interval (NaN with one study, and with two studies unless Q > 2).",
+    "ja": "H の区間の下限です (研究が 1 件のときは NaN。2 件のときは Q > 2 でなければ NaN)。"
+  },
+  "heterogeneityIntervals.lI2#summary": {
+    "hash": "047e17d942de",
+    "en": "The lower bound of the I2 interval, from the H bound.",
+    "ja": "I2 の区間の下限です。H の下限から求めます。"
+  },
+  "heterogeneityIntervals.uH#summary": {
+    "hash": "13f5687bdec6",
+    "en": "The upper bound of the H interval (NaN with one study, and with two studies unless Q > 2).",
+    "ja": "H の区間の上限です (研究が 1 件のときは NaN。2 件のときは Q > 2 でなければ NaN)。"
+  },
+  "heterogeneityIntervals.uI2#summary": {
+    "hash": "83898b1a9966",
+    "en": "The upper bound of the I2 interval, from the H bound.",
+    "ja": "I2 の区間の上限です。H の上限から求めます。"
+  },
   "metaSubgroup#summary": {
     "hash": "bd4535abd63f",
     "en": "Subgroup analysis (meta's `subgroup` argument): `refit(rows)` fits the same meta-analysis to the given study rows\n(for example `(r) => metabin(pick(e1, r), ...)`). Within each subgroup the common and random effects; Q.b = Q of the\nsubgroup estimates with weights 1/se^2 (common and random), Q.w = the within-subgroup Q. With `tauCommon`, one tau2\nfor all subgroups: that of the meta-regression on the subgroup (rma with the subgroup as a factor); the overall\nestimates stay those of `overall`.\nNot an R function. R: the `subgroup` argument of meta's functions.",
@@ -830,44 +3035,49 @@
     "ja": "ファンネルプロットの非対称性を検定します (meta の `metabias()`): \"Egger\" (連続アウトカムの既定。TE/seTE を 1/seTE に回帰した切片を、自由度 k - 2 の t 分布で検定)、\"Begg\" (標準化偏差と分散の Kendall の S。連続性補正なし)、\"Thompson\" (Thompson-Sharp: seTE に対する REML メタ回帰。その z 値の p 値は自由度 k - 2 の t 分布で求めます)、\"Harbord\" (二値アウトカム: Z = O - E、V は超幾何分散として lm(Z/sqrt(V) ~ sqrt(V)))、\"Peters\" (二値アウトカム: 重み 1/(1/(a + c) + 1/(b + d)) を用いた lm(TE ~ 1/N)) です。Harbord と Peters には 2 x 2 の度数 (`counts`) が必要です。\nR の `meta::metabias()` と同等です。"
   },
   "metabin#summary": {
-    "hash": "fce2893e9ed5",
-    "en": "Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. The common effect by\nMantel-Haenszel (OR with the Robins-Breslow-Greenland variance; RR and RD with Greenland and Robins'), Peto's\n(O - E) / V or the inverse variance; the random effect and heterogeneity as {@link metagen} on the study values.\nStudies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR and RR.\nEquivalent to `meta::metabin()` in R.",
-    "ja": "二値アウトカムのメタ分析です (meta の `metabin()`): 総数 n1 / n2 に対するイベント数 e1 / e2 です。Mantel-Haenszel 法による共通効果 (OR は Robins-Breslow-Greenland の分散、RR と RD は Greenland と Robins の分散)、Peto の (O - E) / V、または逆分散法で推定します。変量効果と異質性は、研究ごとの値に {@link metagen} を適用して求めます。ゼロセルのある研究には `incr` (0.5) を加えます。両群ともイベントがない、または全例がイベントである研究は OR と RR から除外します。\nR の `meta::metabin()` と同等です。"
+    "hash": "db58d56c2e25",
+    "en": "Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. The common effect by\nMantel-Haenszel (OR with the Robins-Breslow-Greenland variance; RR and RD with Greenland and Robins'), Peto's\n(O - E) / V or the inverse variance; the random effect and heterogeneity as {@link metagen} on the study values.\nStudies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR and RR.\n{@link metacum} and {@link metainf} pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.\nEquivalent to `meta::metabin()` in R.",
+    "ja": "二値アウトカムのメタ分析です (meta の `metabin()`): 総数 n1 / n2 に対するイベント数 e1 / e2 です。Mantel-Haenszel 法による共通効果 (OR は Robins-Breslow-Greenland の分散、RR と RD は Greenland と Robins の分散)、Peto の (O - E) / V、または逆分散法で推定します。変量効果と異質性は、研究ごとの値に {@link metagen} を適用して求めます。ゼロセルのある研究には `incr` (0.5) を加えます。両群ともイベントがない、または全例がイベントである研究は OR と RR から除外します。{@link metacum} と {@link metainf} は、meta と同じく、Mantel-Haenszel 法または Peto 法による当てはめの各ステップを、その方法で統合します。\nR の `meta::metabin()` と同等です。"
   },
   "metacont#summary": {
-    "hash": "dd84eae8dea8",
-    "en": "Meta-analysis of continuous outcomes (meta's `metacont()`): sm \"MD\" (default), \"SMD\" (Hedges' g with the exact J;\nvariance 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2, log 69) or \"ROM\" (log ratio of means).\nEquivalent to `meta::metacont()` in R.",
-    "ja": "連続アウトカムのメタ分析です (meta の `metacont()`): sm は \"MD\" (既定)、\"SMD\" (正確な J を用いた Hedges の g。分散は 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2。log 69)、または \"ROM\" (平均の対数比) です。\nR の `meta::metacont()` と同等です。"
+    "hash": "d61bb5b610a4",
+    "en": "Meta-analysis of continuous outcomes (meta's `metacont()`): sm \"MD\" (default), \"SMD\" (Hedges' g with the exact J;\nvariance 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2, log 69) or \"ROM\" (log ratio of means).\nA study with a standard deviation of 0 in either group gets no weight, as in meta: its seTE is NaN (R's NA; its TE\ntoo with \"SMD\"), it is left out of the pooled values and of k, and R's note \"Note, studies with non-positive values\nfor sd.e or sd.c get no weight in meta-analysis.\" is returned in `warnings` (before 1.34.0 its standard error was\nformed from the other group's sd and the study was pooled). With \"ROM\", a study whose means have opposite signs\nhas TE and seTE NaN (R's NA, with R's warning \"NaNs produced\"; before 1.34.0 its seTE was a number) and no weight.\nEquivalent to `meta::metacont()` in R.",
+    "ja": "連続アウトカムのメタ分析です (meta の `metacont()`): sm は \"MD\" (既定)、\"SMD\" (正確な J を用いた Hedges の g。分散は 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2。log 69)、または \"ROM\" (平均の対数比) です。\nどちらかの群で標準偏差が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA。\"SMD\" では TE も) になり、統合値と k から除かれ、R の注記 \"Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.\" が `warnings` に返ります (1.34.0 より前は、標準誤差をもう一方の群の sd から求め、その研究を統合していました)。\"ROM\" では、平均の符号が逆の研究は TE と seTE が NaN (R の NA で、R の警告 \"NaNs produced\" が付く。1.34.0 より前は seTE が数値でした) になり、重みが付きません。\nR の `meta::metacont()` と同等です。"
   },
   "metacor#summary": {
-    "hash": "b08cb6df4fca",
-    "en": "Meta-analysis of correlations (meta's `metacor()`): sm \"ZCOR\" (Fisher's z, variance 1/(n - 3), default) or \"COR\"\n(variance (1 - r^2)^2 / (n - 1)).\nEquivalent to `meta::metacor()` in R.",
-    "ja": "相関のメタ分析です (meta の `metacor()`): sm は \"ZCOR\" (Fisher の z、分散 1/(n - 3)、既定)、または \"COR\" (分散 (1 - r^2)^2 / (n - 1)) です。\nR の `meta::metacor()` と同等です。"
+    "hash": "6a5a6b8e12cc",
+    "en": "Meta-analysis of correlations (meta's `metacor()`): sm \"ZCOR\" (Fisher's z, variance 1/(n - 3), default) or \"COR\"\n(variance (1 - r^2)^2 / (n - 1)). With \"ZCOR\" a correlation of 1 or -1 is a RangeError: its Fisher z is infinite\n(R pools it to an infinite estimate).\nEquivalent to `meta::metacor()` in R.",
+    "ja": "相関のメタ分析です (meta の `metacor()`): sm は \"ZCOR\" (Fisher の z、分散 1/(n - 3)、既定)、または \"COR\" (分散 (1 - r^2)^2 / (n - 1)) です。\"ZCOR\" では、相関が 1 または -1 のときは RangeError です。その Fisher の z が無限大になるためです (R は無限大の推定値に統合します)。\nR の `meta::metacor()` と同等です。"
   },
   "metacum#summary": {
-    "hash": "054b7fe8c8ff",
-    "en": "Cumulative meta-analysis (meta's `metacum()`): the pooled estimate of the first 1, 2, ... studies; `pooled` \"common\"\n(default) or \"random\".\nEquivalent to `meta::metacum()` in R.",
-    "ja": "累積メタ分析です (meta の `metacum()`): 最初の 1、2、... 件の研究を統合した推定値を求めます。`pooled` は \"common\" (既定) または \"random\" です。\nR の `meta::metacum()` と同等です。"
+    "hash": "1fb5efddf36b",
+    "en": "Cumulative meta-analysis (meta's `metacum()`): the pooled estimate of the first 1, 2, ... studies; `pooled` \"common\"\n(default) or \"random\". One step per study as in meta: adding a study without weight (an NA estimate or standard\nerror) repeats the step before, NaN when no study with weight comes before it. Each step is pooled with the method\nof `m`, as meta: a {@link metabin} fit by Mantel-Haenszel or Peto and a {@link metainc} fit by Mantel-Haenszel are\nrefitted on the studies of the step (before 1.34.0 every step was pooled by the inverse variance).\nEquivalent to `meta::metacum()` in R.",
+    "ja": "累積メタ分析です (meta の `metacum()`): 最初の 1、2、... 件の研究を統合した推定値を求めます。`pooled` は \"common\" (既定) または \"random\" です。meta と同じく、研究ごとに 1 ステップです。重みのない (推定値または標準誤差が NA の) 研究を加えると、その前のステップを繰り返します。それより前に重みのある研究がなければ NaN です。各ステップは、meta と同じく `m` の方法で統合します: Mantel-Haenszel 法または Peto 法による {@link metabin} の当てはめと、Mantel-Haenszel 法による {@link metainc} の当てはめは、そのステップの研究で当てはめ直します (1.34.0 より前は、すべてのステップが逆分散法で統合されていました)。\nR の `meta::metacum()` と同等です。"
+  },
+  "metagen#@throws": {
+    "hash": "73ebf8c3dc73",
+    "en": "RangeError for inputs of different lengths or none, a TE that is not finite, a seTE that is not finite or is\n  negative, or every seTE 0.",
+    "ja": "長さが異なる入力、または空の入力、有限でない TE、有限でない、または負の seTE、あるいはすべての seTE が 0 のときは RangeError です。"
   },
   "metagen#summary": {
-    "hash": "a1f922823669",
-    "en": "Generic inverse-variance meta-analysis (meta's `metagen()`): study estimates TE with standard errors seTE; the\ncommon effect, the random effect with tau2 by `methodTau` (default REML) and a classic or Hartung-Knapp interval,\nthe prediction interval (t on k - 1), Q, tau2's interval (QP, or J for DL), H and I2 with Higgins and Thompson's\nintervals.\nEquivalent to `meta::metagen()` in R.",
-    "ja": "一般逆分散法によるメタ分析です (meta の `metagen()`): 研究ごとの推定値 TE と標準誤差 seTE を入力し、共通効果、`methodTau` (既定 REML) による tau2 を用いた変量効果、古典的区間または Hartung-Knapp 区間、予測区間 (自由度 k - 1 の t 分布)、Q、tau2 の区間 (QP、または DL の場合は J)、H、Higgins と Thompson の区間を伴う I2 を求めます。\nR の `meta::metagen()` と同等です。"
+    "hash": "9ade96002c49",
+    "en": "Generic inverse-variance meta-analysis (meta's `metagen()`): study estimates TE with standard errors seTE; the\ncommon effect, the random effect with tau2 by `methodTau` (default REML) and a classic or Hartung-Knapp interval,\nthe prediction interval (t on k - 1), Q, tau2's interval (QP, or J for DL), H and I2 with Higgins and Thompson's\nintervals. A study with a seTE of 0 gets no weight, as in meta: its seTE is NaN (R's NA), it is left out of the\npooled values and of k, and R's warning \"Zero values in seTE replaced by NAs.\" is returned in `warnings` (before\n1.34.0 a seTE of 0 was an error).\nEquivalent to `meta::metagen()` in R.",
+    "ja": "一般逆分散法によるメタ分析です (meta の `metagen()`): 研究ごとの推定値 TE と標準誤差 seTE を入力し、共通効果、`methodTau` (既定 REML) による tau2 を用いた変量効果、古典的区間または Hartung-Knapp 区間、予測区間 (自由度 k - 1 の t 分布)、Q、tau2 の区間 (QP、または DL の場合は J)、H、Higgins と Thompson の区間を伴う I2 を求めます。seTE が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA) になり、統合値と k から除かれ、R の警告 \"Zero values in seTE replaced by NAs.\" が `warnings` に返ります (1.34.0 より前は、seTE が 0 だとエラーでした)。\nR の `meta::metagen()` と同等です。"
   },
   "metainc#summary": {
-    "hash": "0be1bd2048b4",
-    "en": "Meta-analysis of incidence rates (meta's `metainc()`): events e1 / e2 in person-times t1 / t2; sm \"IRR\" (default) or\n\"IRD\"; method \"MH\" (default; Greenland and Robins 1985, no increments) or \"Inverse\". Studies with a zero get 0.5 added\nto the events for the study values (log 67).\nEquivalent to `meta::metainc()` in R.",
-    "ja": "発生率のメタ分析です (meta の `metainc()`): 人時間 t1 / t2 に対するイベント数 e1 / e2 を入力します。sm は \"IRR\" (既定) または \"IRD\"、method は \"MH\" (既定。Greenland と Robins 1985、補正値なし) または \"Inverse\" です。研究ごとの値では、イベント数が 0 の場合に 0.5 を加えます (log 67)。\nR の `meta::metainc()` と同等です。"
+    "hash": "4e0774eb788b",
+    "en": "Meta-analysis of incidence rates (meta's `metainc()`): events e1 / e2 in person-times t1 / t2; sm \"IRR\" (default) or\n\"IRD\"; method \"MH\" (default; Greenland and Robins 1985, no increments) or \"Inverse\". Studies with a zero get 0.5 added\nto the events for the study values (log 67). {@link metacum} and {@link metainf} pool the steps of an MH fit with MH,\nas meta.\nEquivalent to `meta::metainc()` in R.",
+    "ja": "発生率のメタ分析です (meta の `metainc()`): 人時間 t1 / t2 に対するイベント数 e1 / e2 を入力します。sm は \"IRR\" (既定) または \"IRD\"、method は \"MH\" (既定。Greenland と Robins 1985、補正値なし) または \"Inverse\" です。研究ごとの値では、イベント数が 0 の場合に 0.5 を加えます (log 67)。{@link metacum} と {@link metainf} は、meta と同じく、MH 法による当てはめの各ステップを MH 法で統合します。\nR の `meta::metainc()` と同等です。"
   },
   "metainf#summary": {
-    "hash": "feb79c11355c",
-    "en": "Leave-one-out meta-analysis (meta's `metainf()`): the pooled estimate without each study in turn; `pooled` \"common\"\n(default) or \"random\".\nEquivalent to `meta::metainf()` in R.",
-    "ja": "1 件除外メタ分析です (meta の `metainf()`): 各研究を順に 1 件ずつ除いた統合推定値を求めます。`pooled` は \"common\" (既定) または \"random\" です。\nR の `meta::metainf()` と同等です。"
+    "hash": "b7a04714b36e",
+    "en": "Leave-one-out meta-analysis (meta's `metainf()`): the pooled estimate without each study in turn; `pooled` \"common\"\n(default) or \"random\". One step per study as in meta: omitting a study without weight (an NA estimate or standard\nerror) gives the full fit. Each step is pooled with the method of `m`, as meta: a {@link metabin} fit by\nMantel-Haenszel or Peto and a {@link metainc} fit by Mantel-Haenszel are refitted on the studies of the step (before\n1.34.0 every step was pooled by the inverse variance).\nEquivalent to `meta::metainf()` in R.",
+    "ja": "1 件除外メタ分析です (meta の `metainf()`): 各研究を順に 1 件ずつ除いた統合推定値を求めます。`pooled` は \"common\" (既定) または \"random\" です。meta と同じく、研究ごとに 1 ステップです。重みのない (推定値または標準誤差が NA の) 研究を除くと、全体の当てはめになります。各ステップは、meta と同じく `m` の方法で統合します: Mantel-Haenszel 法または Peto 法による {@link metabin} の当てはめと、Mantel-Haenszel 法による {@link metainc} の当てはめは、そのステップの研究で当てはめ直します (1.34.0 より前は、すべてのステップが逆分散法で統合されていました)。\nR の `meta::metainf()` と同等です。"
   },
   "metamean#summary": {
-    "hash": "640af0300cd1",
-    "en": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)).\nEquivalent to `meta::metamean()` in R.",
-    "ja": "単一平均のメタ分析です (meta の `metamean()`): sm は \"MRAW\" (既定。分散 sd^2/n) または \"MLN\" (対数平均。分散 sd^2 / (n mean^2)) です。\nR の `meta::metamean()` と同等です。"
+    "hash": "c9c02460ade8",
+    "en": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`.\nEquivalent to `meta::metamean()` in R.",
+    "ja": "単一平均のメタ分析です (meta の `metamean()`): sm は \"MRAW\" (既定。分散 sd^2/n) または \"MLN\" (対数平均。分散 sd^2 / (n mean^2)) です。標準偏差が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA。1.34.0 より前は 0 でした) になり、統合値と k から除かれ、R の注記 \"Studies with non-positive standard deviation get no weight in meta-analysis.\" が `warnings` に返ります。\nR の `meta::metamean()` と同等です。"
   },
   "metaprop#summary": {
     "hash": "165465ea64a9",
@@ -885,9 +3095,9 @@
     "ja": "単一発生率のメタ分析です (meta の `metarate()`): sm は \"IRLN\" (対数発生率、既定)、\"IR\"、\"IRS\" (平方根)、または \"IRFT\" (Freeman-Tukey) です。IR と IRLN では、イベント数が 0 の場合に 0.5 を加えます。\nR の `meta::metarate()` と同等です。"
   },
   "metareg#summary": {
-    "hash": "7d896ca2fc6c",
-    "en": "Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies\nwith finite values. `mods` has one row per study (all studies, as given to the meta function).\nEquivalent to `meta::metareg()` in R.",
-    "ja": "メタ回帰です (meta の `metareg()`): 有限値を持つ研究に対して、rma(TE, seTE^2, mods, method = メタ分析の tau2 推定方法) を当てはめます。`mods` は研究ごとに 1 行を持ち、メタ分析関数に渡されたすべての研究を含みます。\nR の `meta::metareg()` と同等です。"
+    "hash": "e87d81c9b27d",
+    "en": "Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies\nwith finite values. `mods` has one row per study (all studies, as given to the meta function). Studies without\nweight are left out with metafor's note \"n study / studies with NAs omitted from model fitting.\" in `warnings`.\nEquivalent to `meta::metareg()` in R.",
+    "ja": "メタ回帰です (meta の `metareg()`): 有限値を持つ研究に対して、rma(TE, seTE^2, mods, method = メタ分析の tau2 推定方法) を当てはめます。`mods` は研究ごとに 1 行を持ち、メタ分析関数に渡されたすべての研究を含みます。重みのない研究は除かれ、metafor の注記 \"n study / studies with NAs omitted from model fitting.\" が `warnings` に入ります。\nR の `meta::metareg()` と同等です。"
   },
   "netcomb#summary": {
     "hash": "611b32cfd73f",
@@ -899,6 +3109,36 @@
     "en": "The connected components of a network (netmeta's `netconnection()`): the number of subnets, the numbers of\nstudies k, treatments n and comparisons, and the distance matrix (shortest path lengths; Infinity between subnets).\nEquivalent to `netmeta::netconnection()` in R.",
     "ja": "ネットワークの連結成分です (netmeta の `netconnection()`): サブネットの数、研究数 k、治療数 n、比較数、および距離行列 (最短経路長。サブネット間は Infinity) を返します。\nR の `netmeta::netconnection()` と同等です。"
   },
+  "netconnection.D#summary": {
+    "hash": "d44f18a35b60",
+    "en": "The distance matrix: shortest path lengths between treatments (Infinity between subnets).",
+    "ja": "距離行列です: 治療間の最短経路長です (サブネット間は Infinity)。"
+  },
+  "netconnection.k#summary": {
+    "hash": "f67e2bcee260",
+    "en": "The number of studies.",
+    "ja": "研究数です。"
+  },
+  "netconnection.m#summary": {
+    "hash": "31bbefeab30a",
+    "en": "The number of comparisons (contrasts).",
+    "ja": "比較 (対比) の数です。"
+  },
+  "netconnection.n#summary": {
+    "hash": "a9c1325ba439",
+    "en": "The number of treatments.",
+    "ja": "治療の数です。"
+  },
+  "netconnection.n.subnets#summary": {
+    "hash": "9ff56415c095",
+    "en": "The number of connected subnetworks.",
+    "ja": "連結したサブネットワークの数です。"
+  },
+  "netconnection.subnet#summary": {
+    "hash": "4557b4649047",
+    "en": "The subnet number (from 1) of each treatment.",
+    "ja": "各治療のサブネット番号です (1 から)。"
+  },
   "netleague#summary": {
     "hash": "27dd1d70e5d5",
     "en": "The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network\nestimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct\nestimates (TE[i][j]; \".\" where there is none); \"est (lower to upper)\" with `digits` decimals, the bounds of a table\npadded to a common width.\nEquivalent to `netmeta::netleague()` in R.",
@@ -908,6 +3148,16 @@
     "hash": "637de985ace7",
     "en": "Network measures (netmeta's `netmeasures()`): the direct evidence proportion of each comparison, v_network / v_direct\n(0 without direct evidence), for the random-effects model (default, as netmeta when the fit has one) or the\ncommon-effect model. netmeta's mean path length and minimal parallelism are not provided (log 101: not reproduced).\nEquivalent to `netmeta::netmeasures()` in R.",
     "ja": "ネットワーク指標です (netmeta の `netmeasures()`): 各比較の直接エビデンス割合 v_network / v_direct (直接エビデンスがない場合は 0) を求めます。変量効果モデル (既定。netmeta と同じく、当てはめに変量効果モデルがある場合) または共通効果モデルを使用します。netmeta の平均経路長と最小並列性は提供しません (log 101: 再現していません)。\nR の `netmeta::netmeasures()` と同等です。"
+  },
+  "netmeasures.proportion#summary": {
+    "hash": "1556f76dadd4",
+    "en": "The direct evidence proportion of each comparison \"treatment:treatment\" (0 without direct evidence).",
+    "ja": "各比較 \"治療:治療\" の直接エビデンス割合です (直接エビデンスがない場合は 0)。"
+  },
+  "netmeasures.warnings#summary": {
+    "hash": "3ce5c7f39a6a",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. netmeta gives none\nof its own here (experiments/check134-C-net.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。ここでは netmeta 自身の警告はありません (experiments/check134-C-net.json)。"
   },
   "netmeta#summary": {
     "hash": "f8c3edfa4903",
@@ -939,10 +3189,70 @@
     "en": "Contrasts from arm-level data (netmeta's `pairwise()`): every pair of arms of each study (treat1 the earlier arm).\nBinary outcomes (`event`, `n`; sm \"OR\", \"RR\" or \"RD\"): all arms of a study get 0.5 when any arm has 0 or n events\n(log 74); continuous (`mean`, `sd`, `n`; sm \"MD\").\nEquivalent to `netmeta::pairwise()` in R.",
     "ja": "アーム単位のデータから対比を作成します (netmeta の `pairwise()`): 各研究のアームのすべてのペアを作ります (treat1 は先に指定されたアーム)。二値アウトカム (`event`、`n`。sm は \"OR\"、\"RR\"、または \"RD\") では、いずれかのアームでイベント数が 0 または n の場合、研究のすべてのアームに 0.5 を加えます (log 74)。連続アウトカム (`mean`、`sd`、`n`) では sm は \"MD\" です。\nR の `netmeta::pairwise()` と同等です。"
   },
+  "pairwise.TE#summary": {
+    "hash": "819fa6fcd871",
+    "en": "The contrast estimates (treat1 versus treat2): log odds ratio, log risk ratio, risk difference or mean difference.",
+    "ja": "対比の推定値です (treat1 対 treat2): 対数オッズ比、対数リスク比、リスク差、または平均差です。"
+  },
+  "pairwise.seTE#summary": {
+    "hash": "4627f8ca9f4a",
+    "en": "The standard errors of the contrasts.",
+    "ja": "対比の標準誤差です。"
+  },
+  "pairwise.studlab#summary": {
+    "hash": "ae2474ca6c6c",
+    "en": "The study label of each contrast.",
+    "ja": "各対比の研究ラベルです。"
+  },
+  "pairwise.treat1#summary": {
+    "hash": "93cbe2706cee",
+    "en": "The first treatment of each contrast.",
+    "ja": "各対比の 1 番目の治療です。"
+  },
+  "pairwise.treat2#summary": {
+    "hash": "21e9a16bbb9d",
+    "en": "The second treatment of each contrast.",
+    "ja": "各対比の 2 番目の治療です。"
+  },
   "predictRma#summary": {
     "hash": "0d7cd5a86e03",
     "en": "Predicts the mean effect and its prediction interval at moderator values. Equivalent to `metafor::predict.rma()` in R.",
     "ja": "モデレーターの値における平均効果と予測区間を予測します。R の `metafor::predict.rma()` と同等です。"
+  },
+  "predictRma.ci.lb#summary": {
+    "hash": "7e8bde5ca266",
+    "en": "The lower bounds of the confidence intervals.",
+    "ja": "信頼区間の下限です。"
+  },
+  "predictRma.ci.ub#summary": {
+    "hash": "27258be47d88",
+    "en": "The upper bounds of the confidence intervals.",
+    "ja": "信頼区間の上限です。"
+  },
+  "predictRma.pi.lb#summary": {
+    "hash": "d874fed636a7",
+    "en": "The lower bounds of the prediction intervals.",
+    "ja": "予測区間の下限です。"
+  },
+  "predictRma.pi.ub#summary": {
+    "hash": "797f4b8fb891",
+    "en": "The upper bounds of the prediction intervals.",
+    "ja": "予測区間の上限です。"
+  },
+  "predictRma.pred#summary": {
+    "hash": "99f15fd39d08",
+    "en": "The predicted values.",
+    "ja": "予測値です。"
+  },
+  "predictRma.se#summary": {
+    "hash": "5a92dc0f2ffe",
+    "en": "The standard errors of the predicted values.",
+    "ja": "予測値の標準誤差です。"
+  },
+  "predictRma.warnings#summary": {
+    "hash": "3bc6bb43e5e3",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. predict gives none of its own (experiments/check134-C2-rma.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。predict 自身の警告はありません (experiments/check134-C2-rma.json)。"
   },
   "predictRmaMv#@param fit": {
     "hash": "0be399dcc06f",
@@ -963,6 +3273,51 @@
     "hash": "33c7a3fd775f",
     "en": "Predicted values of an {@link rmaMv} fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.\nThe prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or\nof the only one).",
     "ja": "{@link rmaMv} の当てはめの予測値を、信頼区間と予測区間とともに返します。R の `metafor::predict.rma()` と同等です。予測区間には、与えた内側の水準 (または唯一の水準) の sigma^2 成分の和と tau^2 (gamma^2) を加えます。"
+  },
+  "predictRmaMv.ci.lb#summary": {
+    "hash": "7e8bde5ca266",
+    "en": "The lower bounds of the confidence intervals.",
+    "ja": "信頼区間の下限です。"
+  },
+  "predictRmaMv.ci.ub#summary": {
+    "hash": "27258be47d88",
+    "en": "The upper bounds of the confidence intervals.",
+    "ja": "信頼区間の上限です。"
+  },
+  "predictRmaMv.gamma2.level#summary": {
+    "hash": "af1e3cce9773",
+    "en": "The inner level whose gamma^2 entered each prediction interval (null when there is no level).",
+    "ja": "各予測区間に gamma^2 を用いた内側の水準です (水準がない場合は null)。"
+  },
+  "predictRmaMv.pi.lb#summary": {
+    "hash": "d874fed636a7",
+    "en": "The lower bounds of the prediction intervals.",
+    "ja": "予測区間の下限です。"
+  },
+  "predictRmaMv.pi.ub#summary": {
+    "hash": "797f4b8fb891",
+    "en": "The upper bounds of the prediction intervals.",
+    "ja": "予測区間の上限です。"
+  },
+  "predictRmaMv.pred#summary": {
+    "hash": "99f15fd39d08",
+    "en": "The predicted values.",
+    "ja": "予測値です。"
+  },
+  "predictRmaMv.se#summary": {
+    "hash": "5a92dc0f2ffe",
+    "en": "The standard errors of the predicted values.",
+    "ja": "予測値の標準誤差です。"
+  },
+  "predictRmaMv.tau2.level#summary": {
+    "hash": "8e72c18c5e6c",
+    "en": "The inner level whose tau^2 entered each prediction interval (null when there is no level).",
+    "ja": "各予測区間に tau^2 を用いた内側の水準です (水準がない場合は null)。"
+  },
+  "predictRmaMv.warnings#summary": {
+    "hash": "3c744d187f71",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. metafor gives none\nof its own here (experiments/check134-C2-rma.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。ここでは metafor 自身の警告はありません (experiments/check134-C2-rma.json)。"
   },
   "profileRmaMv#@param fit": {
     "hash": "0be399dcc06f",
@@ -1013,6 +3368,66 @@
     "hash": "4b289b248883",
     "en": "Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.",
     "ja": "回帰モデルを用いてファンネルプロットの非対称性を検定します。R の `metafor::regtest()` と同等です。"
+  },
+  "regtest.ci.lb#summary": {
+    "hash": "99805a9d30ea",
+    "en": "The lower bound of the confidence interval of est.",
+    "ja": "est の信頼区間の下限です。"
+  },
+  "regtest.ci.ub#summary": {
+    "hash": "51209de5c86a",
+    "en": "The upper bound of the confidence interval of est.",
+    "ja": "est の信頼区間の上限です。"
+  },
+  "regtest.dfs#summary": {
+    "hash": "169550eb7de7",
+    "en": "The degrees of freedom of the test (NaN for model \"rma\" with the z test).",
+    "ja": "検定の自由度です (モデル \"rma\" で z 検定のときは NaN)。"
+  },
+  "regtest.est#summary": {
+    "hash": "bb608d38c93d",
+    "en": "The estimated effect at predictor value 0.",
+    "ja": "予測変数の値が 0 のときの推定効果です。"
+  },
+  "regtest.fit#summary": {
+    "hash": "05793ef6e09d",
+    "en": "The fitted meta-regression (model \"rma\" with retFit).",
+    "ja": "当てはめたメタ回帰です (retFit を指定したモデル \"rma\")。"
+  },
+  "regtest.model#summary": {
+    "hash": "fecd9334a432",
+    "en": "The regression model used.",
+    "ja": "用いた回帰モデルです。"
+  },
+  "regtest.predictor#summary": {
+    "hash": "eeabba241df4",
+    "en": "The predictor used.",
+    "ja": "用いた予測変数です。"
+  },
+  "regtest.pval#summary": {
+    "hash": "bb87115be6fe",
+    "en": "The p-value of the asymmetry test.",
+    "ja": "非対称性の検定の p 値です。"
+  },
+  "regtest.warnings#summary": {
+    "hash": "124e2d244a98",
+    "en": "The warnings of the call.",
+    "ja": "呼び出しの警告です。"
+  },
+  "regtest.zval#summary": {
+    "hash": "5029d89eb4cf",
+    "en": "The test statistic of the asymmetry test (the predictor's coefficient for \"rma\", the intercept for \"lm\").",
+    "ja": "非対称性の検定の検定統計量です (\"rma\" では予測変数の係数、\"lm\" では切片)。"
+  },
+  "rma#@param maybeOptions": {
+    "hash": "7affeeff1add",
+    "en": "Estimator, moderators, inference and iteration controls (when the variances are given).",
+    "ja": "推定量、調整変数、推測、反復の制御 (分散を渡したとき)。"
+  },
+  "rma#@param viOrOptions": {
+    "hash": "4a1a769cf759",
+    "en": "Sampling variances, or the options when yi is an escalc result.",
+    "ja": "標本分散。yi が escalc の結果のときはオプション。"
   },
   "rma#@param yi": {
     "hash": "ad68ae864008",
@@ -1149,10 +3564,15 @@
     "en": "Cluster-robust tests and confidence intervals of the coefficients of an {@link rma} or {@link rmaMv} fit (the\nsandwich estimator, CR1 by default). Equivalent to `metafor::robust()` in R. The clubSandwich option (CR2) is not offered.",
     "ja": "{@link rma} または {@link rmaMv} の当てはめの係数について、クラスタロバストな検定と信頼区間を求めます (サンドイッチ推定量。既定は CR1)。R の `metafor::robust()` と同等です。clubSandwich のオプション (CR2) は提供していません。"
   },
+  "trimfill#@throws": {
+    "hash": "cc66de476f76",
+    "en": "RangeError with fewer than three studies with weight (R warns \"Minimal number of three studies for\n  trim-and-fill method\" and returns NULL; before 1.34.0 rStats.js gave a result for two studies).",
+    "ja": "重みのある研究が 3 件未満のときは RangeError です (R は \"Minimal number of three studies for trim-and-fill method\" と警告して NULL を返します。1.34.0 より前の rStats.js は、2 件の研究でも結果を返していました)。"
+  },
   "trimfill#summary": {
-    "hash": "5a35847ca18c",
-    "en": "Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated\n(trim the k0 most extreme studies on one side, re-estimate, re-rank), the side opposite to the asymmetry (the sign of\nthe Egger-type regression of TE on seTE); the k0 mirrored studies 2 theta - TE added, then the meta-analysis of the\naugmented data (random effect with the given tau2 method, default REML).\nEquivalent to `meta::trimfill()` in R.",
-    "ja": "Duval と Tweedie の trim-and-fill 法です (meta の `trimfill()`): 共通効果モデルで L0 推定量を反復計算します (一方の側で最も極端な k0 件の研究を除き、再推定して再順位付けします)。非対称性と反対側を選びます (TE を seTE に回帰する Egger 型回帰の符号で判断)。鏡像となる k0 件の研究 2 theta - TE を追加し、拡張データにメタ分析を適用します (既定 REML の指定された tau2 推定方法による変量効果)。\nR の `meta::trimfill()` と同等です。"
+    "hash": "c5d6f448e845",
+    "en": "Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated\n(trim the k0 most extreme studies on one side, re-estimate, re-rank), the side opposite to the asymmetry (the sign of\nthe Egger-type regression of TE on seTE); the k0 mirrored studies 2 theta - TE added, then the meta-analysis of the\naugmented data (random effect with the given tau2 method, default REML). Studies without weight (an NA estimate or\nstandard error) are left out, with R's note in `warnings`.\nEquivalent to `meta::trimfill()` in R.",
+    "ja": "Duval と Tweedie の trim-and-fill 法です (meta の `trimfill()`): 共通効果モデルで L0 推定量を反復計算します (一方の側で最も極端な k0 件の研究を除き、再推定して再順位付けします)。非対称性と反対側を選びます (TE を seTE に回帰する Egger 型回帰の符号で判断)。鏡像となる k0 件の研究 2 theta - TE を追加し、拡張データにメタ分析を適用します (既定 REML の指定された tau2 推定方法による変量効果)。重みのない (推定値または標準誤差が NA の) 研究は除かれ、R の注記が `warnings` に入ります。\nR の `meta::trimfill()` と同等です。"
   },
   "vcalc#@example": {
     "hash": "f2167be5edf2",

@@ -15,6 +15,7 @@ import { polrVcov, type PolrResult } from "./polr.js";
 import { linkCdf, linkLogCdf, linkLogDensity, type ClmLink } from "./clmCore.js";
 import { nullBasisOf } from "./emmGrid.js";
 import { dot } from "./emmLinalg.js";
+import { unreported } from "../internal/warnings.js";
 
 /**
  * The non-estimability test of new rows of a full location design (intercept included) whose columns `aliased` were
@@ -194,7 +195,7 @@ export function ordinalParts(fit: object): {
       const ne = nonEstimableBy(tr.x, tr.names.map((nm) => nm !== "(Intercept)" && !m.columnNames.includes(nm)), (nd) => fullRows(nd).x);
       if (ne !== undefined) info.nonEstimable = ne;
     }
-    const v = polrVcov(pf);
+    const v = unreported(() => polrVcov(pf));
     const data = atRows(polrData(pf), m.rows);
     return {
       info, bhat: [...Object.values(pf.coefficients), ...Object.values(pf.zeta)], coefNames: v.rows.slice(), cov: v.values, covExp: v.rows.map(() => 0),

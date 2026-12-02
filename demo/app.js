@@ -1,8 +1,9 @@
-// rStats.js demo: loads the library (jsDelivr by default, ../dist/rstats.js with ?src=local), mixed models, regression
-// multivariate analysis and time series, which are separate area bundles, and builds the tabs.
+// rStats.js demo: loads the library (jsDelivr by default, ../dist/rstats.js with ?src=local) and the area bundles that
+// are separate files (mixed, regression, multivariate, timeseries, smoothing, causal, plot, emmeans), and builds the tabs.
 
 import { applyI18n, getLang, initLang, setLang, t } from "./i18n.js";
-import { h, setChildren, storage } from "./util.js";
+import { h, setChildren, setCodeRunner, storage } from "./util.js";
+import { createRunModal } from "./runModal.js";
 import { createDistributionsTab } from "./distributions.js";
 import { createSpecialTab } from "./special.js";
 import { createRandomTab } from "./random.js";
@@ -16,7 +17,7 @@ import { createCompareTab } from "./examples.js";
 import { mergeLib } from "./exampleEval.js";
 
 /** The release whose build is loaded from jsDelivr. */
-const VERSION = "v1.33.0";
+const VERSION = "v1.34.0";
 // jsDelivr's npm route: its GitHub route (cdn.jsdelivr.net/gh/...) does not serve release tags from v0.12.0 on, since
 // the repository with its test fixtures exceeds its size limit of 50 MB
 const CDN_DIST = `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@${VERSION.slice(1)}/dist/`;
@@ -48,10 +49,13 @@ const emmeansUrl = `${distUrl}emmeans.js`;
  */
 const areaRandomUrl = `${distUrl}distributions.js`;
 
-const ALL_TABS = ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "causal", "linalg", "numerics", "plots", "compare"];
-/** Tabs that need functions newer than some builds: shown only when the loaded build has them */
-/** (the area tabs need their area files, which builds before 1.7.0 to 1.21.0 lack) */
-const NEEDS = { descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", causal: "match" };
+const ALL_TABS = ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"];
+/**
+ * Tabs that need functions newer than some builds: shown only when the loaded build has them (the area tabs need
+ * their area files, which older builds lack: mixed and regression from 1.7.0, timeseries from 1.11.0, causal from
+ * 1.12.0, plot from 1.21.0, smoothing from 1.30.0)
+ */
+const NEEDS = { descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", smoothing: "loess", causal: "match" };
 let TAB_IDS = ALL_TABS;
 
 const statusEl = document.getElementById("status");
@@ -167,6 +171,7 @@ function buildTabs(ctx) {
     meta: (c) => createAreaTab(c, "meta"),
     multivariate: (c) => createAreaTab(c, "multivariate"),
     timeseries: (c) => createAreaTab(c, "timeseries"),
+    smoothing: (c) => createAreaTab(c, "smoothing"),
     causal: (c) => createAreaTab(c, "causal"),
     compare: createCompareTab,
   };
@@ -276,6 +281,8 @@ async function start() {
     examples: Array.isArray(examplesFile?.examples) ? examplesFile.examples : null,
     rResults: rResults?.results ? rResults : null,
     refreshers: [],
+    // the functions only the smoothing area has: the smoothing tab shows the examples that call them
+    smoothingNames,
     importLine: (names) => {
       const unique = [...new Set(names)];
       const fromMixed = unique.filter((n) => mixedNames.has(n));
@@ -301,6 +308,8 @@ async function start() {
       ].join("\n");
     },
   };
+  const runModal = createRunModal(ctx);
+  setCodeRunner((code, button) => runModal.open(code, button));
   buildTabs(ctx);
   state = { phase: "ready", count: Object.keys(ctx.lib).length };
   renderStatus();

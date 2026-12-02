@@ -12,6 +12,7 @@
 // values (R multiplies the first part by n / N, Decisions 11); lengths of `init` and `fixed` and their values are
 // checked; a constant series is a clear error.
 import { optim, type OptimControl } from "../optim/optim.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { kalmanRun, kalmanSmooth, type StateSpaceModel } from "./kalman.js";
 import { acf } from "./acf.js";
 import { boxTest } from "./statsTs.js";
@@ -188,7 +189,7 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   };
   const start = init.filter((_, i) => free[i]).map((v) => v / vx);
   const nf = start.length;
-  const opt = optim(start, objective, { method: "L-BFGS-B", lower: new Array<number>(nf).fill(0), upper: new Array<number>(nf).fill(Infinity), ...(options.optimControl !== undefined ? { control: options.optimControl } : {}) });
+  const opt = unreported(() => optim(start, objective, { method: "L-BFGS-B", lower: new Array<number>(nf).fill(0), upper: new Array<number>(nf).fill(Infinity), ...(options.optimControl !== undefined ? { control: options.optimControl } : {}) }));
   const variances = full(opt.par);
   const modelZ = modelOf(type, f, variances, a0, P0);
   const [S1, S2, N] = pieces(y, modelZ);
@@ -198,7 +199,7 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   stateNames.forEach((nm, j) => (fitted[nm] = run.states.map((r) => r[j]! * sc + (j === 0 ? shift : 0))));
   const warnings = opt.convergence === 0 ? [] : [`possible convergence problem: 'optim' gave code = ${opt.convergence} and message '${opt.message ?? ""}'`];
   const logS = N * Math.log(sc);
-  return {
+  return reported("structTS", {
     coef: Object.fromEntries(names.map((nm, i) => [nm, variances[i]! * sc * sc])),
     loglik: -0.5 * (S1 + S2) - 0.5 * N * Math.log(2 * Math.PI) - logS,
     loglik0: -0.5 * (S1 + S2) + n * Math.log(2 * Math.PI) - logS,
@@ -210,7 +211,7 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
     data: Array.from(x),
     type,
     warnings,
-  };
+  });
 }
 
 /**
@@ -259,6 +260,11 @@ export interface TsdiagResult {
   acfBand: number;
   /** The Ljung-Box p-values at lags 1..gofLag (fitdf 0, as R). */
   pValues: number[];
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit. tsdiag gives none
+   * of its own (experiments/check134-C2-misc.json).
+   */
+  warnings: string[];
 }
 
 /**
@@ -279,11 +285,12 @@ export function tsdiag(fit: StructTSResult | ArimaResult, options: { gofLag?: nu
   const gofLag = options.gofLag ?? 10;
   const rs = "model0" in fit ? fit.residuals : (fit as ArimaResult).residuals.map((v) => v / Math.sqrt((fit as ArimaResult).sigma2));
   const ok = rs.filter((v) => !Number.isNaN(v));
-  const a = acf(rs, { naAction: "pass" });
-  return {
+  const a = unreported(() => acf(rs, { naAction: "pass" }));
+  return reported("tsdiag", {
     stdResiduals: rs,
     acf: a.acf,
     acfBand: qnorm(0.975) / Math.sqrt(ok.length),
-    pValues: Array.from({ length: gofLag }, (_, i) => boxTest(rs, { lag: i + 1, type: "Ljung-Box", fitdf: 0 }).pValue),
-  };
+    pValues: Array.from({ length: gofLag }, (_, i) => unreported(() => boxTest(rs, { lag: i + 1, type: "Ljung-Box", fitdf: 0 })).pValue),
+    warnings: fit.warnings.slice(),
+  }, fit);
 }

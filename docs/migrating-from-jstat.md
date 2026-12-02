@@ -295,7 +295,7 @@ The distributions have d/p/q/r functions with R's names (`dnorm`, `pnorm`, `qnor
 | jStat | rStats.js | Notes |
 |---|---|---|
 | `jStat.add` | `add(a, b)` | Element-wise with R's recycling (a scalar, a vector or a matrix of the same shape). |
-| `jStat.subtract` | `subtract(a, b)` | jStat turns NaN results into 0 (`value - arg || 0`). |
+| `jStat.subtract` | `subtract(a, b)` | jStat turns NaN results into 0 (`value - arg \|\| 0`). |
 | `jStat.divide` | `divide(a, b)` | Element-wise. jStat's `divide` by a matrix multiplies by its inverse: `matMul(a, solve(b))`. |
 | `jStat.multiply` | `matMul(a, b)` | jStat's `multiply` is the matrix product for two matrices and element-wise for a scalar; rStats.js has `matMul` (R's `%*%`) and element-wise `multiply`. |
 | `jStat.outer` | `outer(x, y)` |  |

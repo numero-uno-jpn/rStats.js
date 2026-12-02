@@ -15,8 +15,9 @@ describe("issue #236", () => {
     expect(s.sd).toBe(1.4142135623730953e154);
     expect(s.skewness).toBe(2.1213203435596425e-154);
     expect(s.kurtosis).toBe(6.499999999999999e-308);
-    // the median is beyond 2^53: NaN, as qnbinom
-    expect(s.median).toBeNaN();
+    // qnbinom(0.5): the mean, a double here (P[X <= 1e308] is 1/2 within 1e-150; NaN before the check of 2026-12, when
+    // the search needed pnbinom where size + y overflows)
+    expect(s.median).toBe(1e308);
   });
 
   it("agrees with the parameters divided by a power of 2", () => {

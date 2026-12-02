@@ -7,6 +7,7 @@ import {
 import { pbvnorm } from "../src/distributions/bvnorm.js";
 import { pnorm } from "../src/distributions/normal.js";
 import { setSeed } from "../src/random/rng.js";
+import { expectWithin } from "./helpers/timing.js";
 
 // The comprehensive edge pass of 1.19.0 (every published function on every axis): scales 1e±150 and 1e±300 of the
 // marker and of the times, a common value 1e8, mixed scales, degenerate data, NA, large n, and R's values from
@@ -272,18 +273,20 @@ describe("large n", () => {
     const C = M.map(() => -2 * Math.log(u()));
     const T = T0.map((t, i) => Math.min(t, C[i]!));
     const D = T0.map((t, i) => (t <= C[i]! ? 1 : 0));
-    const t0 = performance.now();
-    const f = timeROC(T, D, M, { times: [0.3, 0.6, 1], iid: true });
-    timeROC(T, D, M, { times: [0.3, 0.6, 1], weighting: "cox" });
-    timeROC(T, D, M, { times: [0.3, 0.6, 1], weighting: "aalen" });
-    seSpPPVNPV(0.5, T, D, M, { times: [0.3, 0.6, 1], iid: true });
-    survivalROC(T, D, M, { predictTime: 0.6 });
-    timeROCConfint(f, { nSim: 500 });
-    expect(performance.now() - t0).toBeLessThan(15000);
+    // (about 2 s; the limit is a guard, test/helpers/timing.ts; a single try, as the resampling draws random numbers)
+    const f = expectWithin(30000, () => {
+      const fit = timeROC(T, D, M, { times: [0.3, 0.6, 1], iid: true });
+      timeROC(T, D, M, { times: [0.3, 0.6, 1], weighting: "cox" });
+      timeROC(T, D, M, { times: [0.3, 0.6, 1], weighting: "aalen" });
+      seSpPPVNPV(0.5, T, D, M, { times: [0.3, 0.6, 1], iid: true });
+      survivalROC(T, D, M, { predictTime: 0.6 });
+      timeROCConfint(fit, { nSim: 500 });
+      return fit;
+    }, "n = 5000", { tries: 1 });
     if (f.competingRisks) throw new Error("unexpected");
     expect(f.auc.every((v) => v > 0.5 && v < 0.7)).toBe(true);
     expect(f.inference!.sd.every((v) => v > 0 && v < 0.05)).toBe(true);
-  }, 60000);
+  }, 300_000);
 });
 
 // The checks added before the release (the user's question about the remaining axes, 2026-11-26)
@@ -357,7 +360,7 @@ describe("the remaining axes", () => {
     }
     const E = Array.from({ length: 3 }, (_, i) => Array.from({ length: 3 }, (_, j) => (i === j ? 1 : 0.5)));
     for (const b of [1, 3, 5, 7]) expect(Math.abs(pmaxAbsExceed(b, E) / equi(b, 3) - 1), `b ${b}`).toBeLessThan(1e-10);
-  });
+  }, 600_000);
 
   it("small adjusted p-values keep their relative accuracy (four and six times)", () => {
     for (const d of [4, 6]) {
@@ -376,5 +379,5 @@ describe("the remaining axes", () => {
     expect(near(1 - 1e-6) - one).toBeLessThan(1e-3);
     // bivariate: pbvnorm itself
     expect(Math.abs(pmaxAbsExceed(1.5, [[1, 1], [1, 1]]) - one)).toBeLessThan(1e-12);
-  });
+  }, 600_000);
 });

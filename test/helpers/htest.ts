@@ -100,11 +100,15 @@ export interface HTestSpec {
    * relative error (e.g. confidence limits compared relative to the standard error). NaN matches NaN only.
    */
   scale?: Record<string, (c: HTestCase) => number[]>;
-  /** Cases that intentionally differ from R. Those for which this returns a reason are excluded, and counts and reasons are printed (also documented in docs/differences-from-r.md). */
+  /**
+   * Cases that intentionally differ from R. Those for which this returns a reason are excluded, and counts and reasons
+   * are printed (also documented in docs/differences-from-r.md). The suite fails when it excludes no case.
+   */
   knownDifference?: (args: HTestCase["args"], field: string, expected: number, actual: number) => string | undefined;
   /**
    * Replaces the expected values of cases on which rStats.js deliberately does not reproduce R's result (e.g. an R
-   * error caused by a bug): returns the case to compare with instead, and a reason that is printed with the count.
+   * error caused by a bug): returns the case to compare with instead, and a reason that is printed with the count. The
+   * suite fails when it replaces no case.
    */
   substitute?: (c: HTestCase, cases: HTestCase[]) => { expected: HTestCase["expected"]; reason: string } | undefined;
 }
@@ -131,6 +135,8 @@ export function htestSuite(spec: HTestSpec): void {
       const reasons = new Map<string, number>();
       const moreAccurate = new Set<number>();
       let errors = 0;
+      let substituted = 0;
+      let known = 0;
       // Per-value error of numeric fields against the closer of R and the reference value (for precision comparison)
       const allErrors: number[] = [];
       const t0 = performance.now();
@@ -141,6 +147,7 @@ export function htestSuite(spec: HTestSpec): void {
           // (the reference values stay: they are of the same arguments)
           c = { ...c0, expected: sub.expected };
           reasons.set(sub.reason, (reasons.get(sub.reason) ?? 0) + 1);
+          substituted++;
         }
         let actual: Record<string, unknown>;
         try {
@@ -169,8 +176,10 @@ export function htestSuite(spec: HTestSpec): void {
           if (e.length !== a.length) {
             // a known difference may also change the length (e.g. R's NA and NaN counted apart)
             const r = spec.knownDifference?.(c.args, field, NaN, NaN);
-            if (r !== undefined) reasons.set(r, (reasons.get(r) ?? 0) + 1);
-            else mismatches.push({ index, field, expected: exp, actual: act });
+            if (r !== undefined) {
+              reasons.set(r, (reasons.get(r) ?? 0) + 1);
+              known++;
+            } else mismatches.push({ index, field, expected: exp, actual: act });
             continue;
           }
           const tol = spec.fieldTolerance?.[field] ?? spec.tolerance;
@@ -207,6 +216,7 @@ export function htestSuite(spec: HTestSpec): void {
             const r = spec.knownDifference?.(c.args, field, ev, av);
             if (r !== undefined) {
               reasons.set(r, (reasons.get(r) ?? 0) + 1);
+              known++;
               return;
             }
             mismatches.push({ index, field, expected: ev, actual: av, relError: err });
@@ -243,6 +253,13 @@ export function htestSuite(spec: HTestSpec): void {
         return;
       }
       expect(mismatches.length, `${mismatches.length} mismatch(es)\n${shown.join("\n")}`).toBe(0);
+      // A known difference or a substitute that no case needs any more fails, so that a reason that no longer applies
+      // (R changed, or rStats.js was fixed) is removed
+      const unused = [
+        spec.knownDifference !== undefined && known === 0 ? "knownDifference" : undefined,
+        spec.substitute !== undefined && substituted === 0 ? "substitute" : undefined,
+      ].filter((u) => u !== undefined);
+      expect(unused, `${spec.name}: known differences that no case needs`).toEqual([]);
     });
   });
 }

@@ -537,7 +537,9 @@ export function moodTest(x: Sample | string, y: Sample | DataFrame, options: Moo
   for (const v of a) ss += (v - abar) ** 2;
   const E = m * abar;
   const V = ((m * n) / (N * (N - 1))) * ss;
-  const zstat = (T - E) / Math.sqrt(V);
+  // all values tied: every score is the same and the variance is 0, Z is 0 / 0 (R's NaN); the scores' rounding would
+  // give a residue (Z = 5.06 for nine equal values; 1.34.0, experiments/check134-X3-log.md)
+  const zstat = a.every((v) => v === a[0]) ? NaN : (T - E) / Math.sqrt(V);
   const pValue =
     alternative === "less"
       ? pnorm(zstat)

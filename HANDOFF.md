@@ -1,9 +1,107 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 53 の終わりの状態 (2026-12-02 夜): 1.34.0 は公開の確認待ち
+
+**作業ブランチ `dev/docs-check`** (main `8d478365` から、手元だけ、push していない)。1.34.0 = repo 全体の点検の結果
+(文書と TSDoc の点検、TypeDoc の警告 0、すべての export を R か参照値と照合 (台帳 `test/comparisons.json`)、退化した入力の照合
+(約 1,700 件、`test/degenerate134*-*.test.ts`)、すべての結果に R の警告、見つかった不具合の修正、デモの [実行] ボタンとフォームと
+全関数の例、Actions の節約)。計画と決定は `briefs/check-2026-12.ja.md`、組ごとの報告は `briefs/check-2026-12/*-done.ja.md`、
+R の実験の記録は `experiments/check134-*-log.md` (Issue へのコメントはまだしていない: 1.34.0 の Issue がない)。
+- 版は 1.34.0 に上げ済み (package.json・lock、demo の VERSION、README・ROADMAP の状態、CDN の URL、大きさの表)。CHANGELOG は
+  `## Unreleased` のまま (公開の日付で見出しにする)。
+- 最後の確認 (2026-12-02 20:xx): 型検査、全体のテスト 789 ファイル・8042 件 (34 skip)、`npm run test:browser` (デモ 1507/1507)、
+  TypeDoc 警告 0、差異の check (1001 項目)、訳 (9656 件、未訳・stale 0)、デモの例の整合、option-keys の変更なし、experiments の
+  clean-room の検査すべて通過。
+- **ユーザーの判断待ち 2 点:** `clm` の `maxIter` の数え方を R に合わせるか (R の maxIter = m は rStats.js の m + 1。勧めは合わせる)、
+  `ties = "ordered"` で並んでいない x を今のままエラーにするか (R は行き当たった値を返す。勧めはエラーのまま)。決まったら
+  差異の DB に記録する (final-done.ja.md の P2 の前半と P9)。
+- **R への報告の候補:** D0989 (`qbeta(0.25, 0, 0, lower.tail = FALSE)` が 0、正しくは 1。R 本体)、D0990 (PMCMRplus の 2 群)、
+  D0962 (meta の ROM・MLN の平均 0)、D0968 (stats4 の profile の which)、D0972 (tsoutliers)。送るのはユーザー。
+- **公開の手順 (ユーザーの確認の後):** CHANGELOG の見出しに日付 → main に squash の 1 コミット → push (CI) → タグ v1.34.0 と
+  `archive/docs-check` → Release → npm の承認 (ユーザー) → 公開後の確認 (jsDelivr、Pages の英日、公開中のデモ) → 1.34.0 の Issue を
+  作り実験の記録をコメント → HANDOFF。新しい `r-experiments.yml` と clean-room の検査は main に入るまで古い方が動くので、
+  `work/**` のブランチは push しない。
+- 公開中の README の表の崩れ (Mixed models の行) は 1.34.0 の公開で直る。
+
+## セッション 53 (2026-12-02): repo 全体の包括的なチェック、その 1 (文書)
+
+ユーザーの指示「まず文書に矛盾がないか、最新の状態を反映しているか、読みやすく構成されているか、問題点を見つけて自律的に
+修正まで」。最初の質問への答え: 範囲は利用者向けの文書 + src の TSDoc (HANDOFF の整理と briefs/・review-logs/・experiments/
+は対象外)、作業ブランチでコミットして push しない、大きな組み替えまで実施してよい。
+
+**作業ブランチ `dev/docs-check`** (main `8d478365` から、手元だけ、push していない)。コミットは文書のまとまりごと:
+- README 英日: 機能表をメインの入口とサブパス専用の分野の 2 つの表に分けた (「混合モデル」の行が途中の改行で 2 つに
+  切れて GitHub で崩れていたのを直した、版の注記 (1.3x.0) を外した、表になかった `emmipData`・`emmPlotData`・`specAr`・
+  `cvLm`・`nknotsSmspl` を足し、`pmvt` などを分布の行へ)。文書の一覧を「Documentation」の節に。`dist/rstats.js` は gzip で
+  461 KB (401 と書いていた)、分野のバンドルの転送量は 38〜427 KB (357 と書いていた)、nls 8.1 KB。デモの説明 (タブの実際)、
+  版の番号の節の 0.x の段落を短く、日本語版の重複した 2 文を削除、「メタアナリシス」を「メタ分析」に統一 (r-functions.json も)。
+- 分析の手引き: 目次 `docs/guide/README.md` と `docs/ja/guide/README.md` を新設、各章に言語の切り替え・日本語版の「訳です」の
+  注記・前後の章と目次へのリンク。第 4 章の題を「生存時間解析の続き」→「生存時間解析」(英日、API の表紙、llms.txt も)。
+  第 11 章の書き出し (「最後の部分」) を単独で読める文に。
+- 言語の切り替えのなかった文書 (formulas・guide-for-js-developers・plotting・r-functions (scripts/r-index.mjs で生成)・
+  API の表紙) に付けた。
+- ROADMAP 英日: 完了表に 1.29〜1.33 の内容 (平滑化の行を新設、時系列・多変量・回帰・数値計算などに追記)。「次の予定」は
+  済んだ計画の列挙だったので「まだ決めていない」+ 済んだ計画の要約 1 段落に。大きさの節に `dist/smoothing.js` と 461 KB。
+- CONTRIBUTING 英日: サブパス専用の分野に smoothing と emmeans、リリース手順に ROADMAP の状態・大きさの表・日本語 API の訳
+  (api-ja-extract)・差異の check を追加。
+- docs/performance.md 英日: 大きさの表が 1.4.0 (2026-11-16) のままだったので 1.33.0 で測り直した (全分野の行も)。
+  `scripts/size.mjs` に抜けていた smoothing を足した。
+- docs/plotting.md 英日: 1.21.0 より後の描画関数 (emmip・ordinal・survTable・coxphForest・labbe・baujat・Bland-Altman・
+  qcc・cusum・ewma) の節を新設。CDN の例が `dist/rstats.js` と `dist/plot.js` を混ぜていた (README の注意に反する) → 
+  `dist/tests.js` + `dist/plot.js`、版も 1.21.0 → 1.33.0。
+- llms.txt: 分野ごとに並べ直した (Models / Survival / Tests / Meta / Multivariate・causal / Time series・smoothing・
+  optimisation / Plot data / Examples / Docs / Optional。Optional を最後に)。サブパス専用は「6 つ」→ 8 つ (emmeans が
+  抜けていた)。lmerTest の項の「Kenward-Roger is not available」は誤り → `/emmeans` の `kenwardRoger`。1.28〜1.33 の関数
+  (影響診断、分割表、ANOVA の補助、mle、self-start、free1way、PMCMRplus の続き、スペクトル・状態空間、平滑化・スプライン、
+  最適化) を追加。omega が Cox の項に紛れていたのを移した。
+- API の表紙 (`docs/api-reference.md` 英日): 節を版の順から分野の順に並べ替え、新しい節 4 つ (影響の診断と free1way、
+  スペクトルと状態空間、平滑化とスプライン、最適化と尤度。例は手引きの試験済みの呼び出し)。CDN の URL が 1.22.0 のまま
+  だった → 1.33.0 と全部の分野のバンドル。メソッドの名前の段落が「接頭辞、例外は predictCrr だけ」と事実に反していた
+  (confintRma・predictLoess など後置が多数) → 書き直し。
+- docs/accuracy.md 英日: 許容誤差の表に、後から足した分野 (glm 以降のモデル、生存、メタ、多変量、時系列、平滑化、emmeans)
+  の行を追加 (テストのファイルごとに設定、おおむね 1e-10〜1e-14、R の最適化が手前で止まる所は緩く差異に記録)。
+- 表のセルが code の中の `|` で割れていた 2 か所 (formulas の論理演算子、jStat の subtract。後者は scripts/jstat-guide.mjs)。
+- 差異 DB の D0402: 日本語のリンク `#仮説検定-1` が表への組み直しで消えた見出しを指していた → `#design-choice-...` に (英も)。
+- package.json の description に推定周辺平均・多変量・平滑化を追加。CHANGELOG に「Unreleased / Documentation」の節。
+- **TSDoc** (エージェント 1 体、R・GPL のソースは読ませていない): 20 か所を修正 (コードと違う既定値: polr の maxit 2000・
+  reltol 1e-15、nlm の fscale、MvtOptions.abseps、nlminb の効かない control は 7 つ。emmeans の関数が受け取る当てはめの
+  一覧と contrast の exclude/include、rma の @param 名、GlmResult.family/link、ppr のフィールド、Grubbs と rq の「1.9.0 では」
+  などの版の言及)。日本語訳 23 件を私が訳した (stale 0)。報告の全文は残していない (要点は下)。
+- 確認: 文書の試験 (differences・rIndexDoc・formulasDoc・guide・plotting・guide01〜11) 通過、リンクとアンカーの検査、表の
+  列数の検査。全体のテストの結果は下の「確認」。
+
+**保留にしていた 4 項目は済んだ** (ユーザーの指示で Sonnet のエージェントに直させた、コミット `15aec34f`): TypeDoc の警告
+1492 → 0 (すべての export した型と、名前のない結果のオブジェクトのフィールドに 1 つずつ説明)、型の export 7 件 (EtsError・
+EtsTrend・EtsSeason・MleParams (内部の Params を改名)・SurvregTable・FnValue・SmirnovAlternative)、エラーの文言の古い版と
+「yet」を削除 (試験 3 つも)、free1wayConfint・line・alias の既定値の説明、日本語 API の訳 (9554 件、未訳・stale 0)。報告は
+`briefs/fix-deferred-1.33.ja.md` (コードから判断できなかった説明の一覧つき)。私の確認: HEAD とビルドを比べて、変わったのは
+エラーの文言と型の export だけ (`rocPlotData` の `best` のキーの順が変わっていたのは元に戻した)。型検査、全体のテスト
+753 ファイル・7177 件、TypeDoc の警告 0、訳の結果のフィールドの誤訳 5 件を直した。**注意**: このエージェントは自分で
+さらにサブエージェントを起こしていた (同時 4 体の指示を超えた可能性。依頼文で禁じていなかった)。
+用語集に足す候補 (エージェントが選んだ訳): layers → 層、rug → ラグ、futility → 無効、イノベーション、情報量規準。
+
+**Docker のイメージを整理した (2026-12-02、colima の Docker 領域が満杯になった件で cloud-r-docker 側から相談、ユーザーの指示):**
+rstats-rdevel-amd64・rocker/r-devel・node:24・rstats-experiments:4.6.2 を削除 (95% → 84%)。残したのは rstats-oracle:4.6.2 と
+rstats-oracle-amd64:4.6.2 (fixture と R の実験に必須)。**R-devel のイメージはもうない**: R の誤りの疑いを報告する前の確認
+(`node scripts/differences.mjs report repro`) は、`docker build --pull --platform linux/amd64 -f oracle/Dockerfile.rdevel -t
+rstats-rdevel-amd64 oracle` で作り直してから流す (R-devel は日々変わるので作り直すほうが正しい。約 8GB、使い終わったら消す)
+か、`--no-devel` を付ける。rstats-experiments は `oracle/Dockerfile.experiments` から作り直せる (r-experiments.yml の手元の再現用)。
+colima の Docker 領域は cloud-r と共有 (40GB、60GB に拡張予定): 一時的なイメージはセッションの終わりに消す。
+
+**repo 全体の点検の一覧 (直していない)**: `briefs/check-2026-12.ja.md` (目次と優先順) と `briefs/check-2026-12/` (src・テスト・デモ・
+scripts/CI の 4 つの報告の全文)。ユーザーの決定: まず一覧だけ、互換性を壊すものは報告だけ。**決定 (2026-12-02): すべて直して 1.34.0 に。組 A〜F の分担と順序は
+`briefs/check-2026-12.ja.md` の末尾「決定と計画」。**
+
+- ほかに未決のもの: accuracy.md の許容誤差の表は、後から足した分野を 1 行にまとめただけ (分野ごとの実際の値は書いていない)。
+  手元のブランチ dev/core-1.29 … dev/rest-1.33 は残したまま (消すならユーザーに確認)。
+
+**次:** ユーザーに dev/docs-check を確かめてもらい、main へ squash (push・Pages は Actions を使うので、次の作業とまとめるか
+ユーザーと決める)。包括的なチェックの続き (コード・テスト・デモなど) の範囲もユーザーと決める。
+
 ## セッション 52 で最初にやること (2026-12-01、セッション 51 の終わりに書いた)
 
-**この HANDOFF は作業ブランチ `dev/rest-1.33` のもの** (main の HANDOFF は古い)。新しいセッションでは最初に
-`git checkout dev/rest-1.33` してからこの節を読む。作業ツリーはきれい (未コミットの変更なし)。Mac mini だけで作業。
+(この節はセッション 51 の終わりに作業ブランチ `dev/rest-1.33` で書いたもの。1.33.0 まで main に入ったので、いまは main の
+HANDOFF が最新。)
 
 ### セッション 52 の進み具合 (2026-12-01)
 

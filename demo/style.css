@@ -728,6 +728,13 @@ thead th {
 .copy-status:not(:empty) + .copy-btn {
   margin-left: 0;
 }
+.run-btn {
+  margin-left: auto;
+}
+.copy-status:not(:empty) + .run-btn,
+.run-btn + .copy-btn {
+  margin-left: 0;
+}
 /* formatted code (codeFormat.js): kept as laid out, scrolled sideways where a line is wider than the block */
 .code-block pre {
   white-space: pre;
@@ -1185,4 +1192,222 @@ tr.status-fail th {
 }
 .area-intro code {
   font: 13px var(--mono);
+}
+
+/* ---------- the [Run] modal (runModal.js, resultView.js) ---------- */
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.run-dialog {
+  width: min(960px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  overflow: auto;
+}
+.run-dialog::backdrop {
+  background: rgba(10, 14, 20, 0.6);
+}
+.run-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+.run-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.run-head h2 {
+  margin: 0;
+}
+.run-close {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.run-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.run-code {
+  min-height: 160px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+}
+.run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.run-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.run-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.run-error {
+  margin: 0;
+}
+.run-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.run-panel {
+  min-width: 0;
+  padding-top: 8px;
+}
+.run-panel[hidden] {
+  display: none;
+}
+.run-htest,
+.run-console {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow: auto;
+  white-space: pre;
+}
+.run-warnings ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+.run-sub {
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+}
+.run-kv {
+  display: grid;
+  grid-template-columns: minmax(80px, max-content) minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.run-kv dt {
+  color: var(--muted);
+}
+.run-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.run-more {
+  margin-top: 8px;
+}
+.run-more summary {
+  cursor: pointer;
+  min-height: 32px;
+}
+.json-tree {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow: auto;
+  max-height: 55vh;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+.json-kids {
+  margin-left: 18px;
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+.json-row,
+.json-node > summary {
+  overflow-wrap: anywhere;
+}
+.json-node > summary {
+  cursor: pointer;
+}
+.json-key {
+  color: var(--hl-function);
+}
+.json-label,
+.json-count {
+  color: var(--muted);
+}
+.json-num {
+  color: var(--hl-number);
+}
+.json-str {
+  color: var(--hl-string);
+}
+.json-lit {
+  color: var(--hl-literal);
+}
+.json-more {
+  margin: 4px 0;
+}
+@media (max-width: 560px) {
+  .run-dialog {
+    width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .run-box {
+    padding: 12px;
+  }
+}
+
+/* ---------- the forms of the area tabs (areaForms.js) ---------- */
+
+.forms-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.forms-kv {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.forms-section textarea.mono {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  white-space: pre;
+}
+
+/* why an example's tolerance is looser than 1e-8 */
+.tol-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }

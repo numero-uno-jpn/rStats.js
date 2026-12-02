@@ -1,8 +1,6 @@
 // Audit of the distribution functions beyond the R fixture grids: random parameters over wide ranges, checked
 // against mpmath (scripts/mpmath/audit.py writes test/fixtures/audit_<name>.mpmath.json; the *_large fixtures are
 // written by scripts/mpmath/largebeta.py and the *_smallb fixtures by scripts/mpmath/smallb.py)
-import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import {
   dbeta, dbinom, dgamma, dnbinom, dpois, dt, pbeta, pbinom, pchisq, pf, pgamma, phyper, pnbinom, pnorm, ppois, pt,
 } from "../src/index.js";
@@ -40,7 +38,5 @@ const audits: Record<string, (a: Args) => number> = {
   pnbeta: (a) => pbeta(num(a.q), num(a.shape1), num(a.shape2), { ncp: num(a.ncp), ...tail(a) }),
 };
 
-for (const [name, call] of Object.entries(audits)) {
-  const path = fileURLToPath(new URL(`./fixtures/audit_${name}.mpmath.json`, import.meta.url));
-  if (existsSync(path)) referenceSuite({ name: `audit_${name}`, tolerance: 1e-14, call });
-}
+// (every fixture is committed: a missing one fails here instead of leaving its audit out)
+for (const [name, call] of Object.entries(audits)) referenceSuite({ name: `audit_${name}`, tolerance: 1e-14, call });

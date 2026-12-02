@@ -7,6 +7,7 @@
 //
 // Written for rStats.js (no ported code); moved from src/models/lmer.ts without changing lmer's computation.
 
+import { dot } from "../internal/denseHelpers.js";
 import { ldexp, norm2 } from "../internal/summary.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 
@@ -168,7 +169,6 @@ export function symmetricEigen(a0: readonly (readonly number[])[]): { values: nu
 
 // without overflow of the squares (src/internal/summary.ts)
 const norm = norm2;
-const dot = (x: readonly number[], y: readonly number[]): number => x.reduce((sum, v, i) => sum + v * y[i]!, 0);
 
 /**
  * The step p that minimises g'p + p'Hp/2 subject to ‖p‖ ≤ radius (H = V diag(λ) V'), and whether it is the Newton

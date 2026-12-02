@@ -1,12 +1,12 @@
 // 1.32.0: fft, mvfft, nextn, convolve against R (experiments/ts132-fft.json, ts132-log.md 1; Decisions 1-4 of
 // oracle/ts132-behaviour.md) and against a direct DFT with exactly reduced angles (lengths with large prime factors).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { convolve, fft, mvfft, nextn } from "../src/timeseries/fft.js";
 import { rnorm } from "../src/random/continuous.js";
 import { setSeed } from "../src/random/rng.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const R = JSON.parse(readFileSync(new URL("../experiments/ts132-fft.json", import.meta.url), "utf8"));
+const R = experimentR("ts132-fft");
 const num = (v: unknown): number => (v === "Inf" ? Infinity : v === "-Inf" ? -Infinity : v === "NA" || v === "NaN" ? NaN : (v as number));
 const close = (a: number[], b0: unknown, tol = 1e-13): void => {
   const b = Array.isArray(b0) ? b0 : [b0];

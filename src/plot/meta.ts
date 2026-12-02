@@ -64,8 +64,46 @@ function percentWeights(w: readonly number[], se: readonly number[], tau: number
 /** The diamond of a pooled estimate as a closed polygon around row y */
 function diamond(label: string, y: number, est: number, lo: number, hi: number, half = 0.35) {
   return [
-    { x: lo, y, group: label }, { x: est, y: y + half, group: label }, { x: hi, y, group: label },
-    { x: est, y: y - half, group: label }, { x: lo, y, group: label },
+    {
+      /** The x position of the polygon vertex. */
+      x: lo,
+      /** The y position of the polygon vertex. */
+      y,
+      /** The label of the pooled estimate the polygon belongs to. */
+      group: label,
+    },
+    {
+      /** The x position of the polygon vertex. */
+      x: est,
+      /** The y position of the polygon vertex. */
+      y: y + half,
+      /** The label of the pooled estimate the polygon belongs to. */
+      group: label,
+    },
+    {
+      /** The x position of the polygon vertex. */
+      x: hi,
+      /** The y position of the polygon vertex. */
+      y,
+      /** The label of the pooled estimate the polygon belongs to. */
+      group: label,
+    },
+    {
+      /** The x position of the polygon vertex. */
+      x: est,
+      /** The y position of the polygon vertex. */
+      y: y - half,
+      /** The label of the pooled estimate the polygon belongs to. */
+      group: label,
+    },
+    {
+      /** The x position of the polygon vertex. */
+      x: lo,
+      /** The y position of the polygon vertex. */
+      y,
+      /** The label of the pooled estimate the polygon belongs to. */
+      group: label,
+    },
   ];
 }
 
@@ -113,9 +151,37 @@ export function forestPlotData(
   const pct = percentWeights(w, se, rma ? Math.sqrt(fit.tau2) : showRandom ? fit.tau : 0);
   const studies = te.map((t, i) => {
     const [a, b] = [tf(t - zq * se[i]!), tf(t + zq * se[i]!)];
-    return { label: labels[i]!, y: k - i, estimate: tf(t), lower: Math.min(a, b), upper: Math.max(a, b), se: se[i]!, weight: pct[i]! };
+    return {
+      /** The study label. */
+      label: labels[i]!,
+      /** The row of the study (k for the top row, down to 1). */
+      y: k - i,
+      /** The study estimate (transformed when `transform` is given). */
+      estimate: tf(t),
+      /** The lower limit of the study interval (at `level`). */
+      lower: Math.min(a, b),
+      /** The upper limit of the study interval (at `level`). */
+      upper: Math.max(a, b),
+      /** The standard error of the study estimate (on the original scale). */
+      se: se[i]!,
+      /** The weight of the study in percent. */
+      weight: pct[i]!,
+    };
   });
-  const pooled: { label: string; y: number; estimate: number; lower: number; upper: number; type: string }[] = [];
+  const pooled: {
+    /** The row label of the pooled estimate. */
+    label: string;
+    /** The row of the pooled estimate (-1 and down, below the studies). */
+    y: number;
+    /** The pooled estimate (transformed when `transform` is given). */
+    estimate: number;
+    /** The lower limit of the pooled interval. */
+    lower: number;
+    /** The upper limit of the pooled interval. */
+    upper: number;
+    /** Which pooled estimate: "common", "random" or "prediction". */
+    type: string;
+  }[] = [];
   const add = (label: string, type: string, est: number, lo: number, hi: number) => {
     const [a, b] = [tf(lo), tf(hi)];
     pooled.push({ label, y: -pooled.length - 1, estimate: tf(est), lower: Math.min(a, b), upper: Math.max(a, b), type });
@@ -128,9 +194,43 @@ export function forestPlotData(
   }
   const diamonds = pooled.filter((p) => p.type !== "prediction").flatMap((p) => diamond(p.label, p.y, p.estimate, p.lower, p.upper));
   const meta = rma
-    ? { tau2: fit.tau2, I2: fit.I2, Q: fit.QE, pvalQ: fit.QEp, xLabel: "Estimate" }
-    : { tau2: fit.tau2, I2: fit.I2, Q: fit.Q, pvalQ: fit["pval.Q"], xLabel: "Estimate" };
-  return { layers: { studies, pooled, diamonds }, meta };
+    ? {
+      /** The between-study variance. */
+      tau2: fit.tau2,
+      /** I2 of the fit. */
+      I2: fit.I2,
+      /** The Q statistic of heterogeneity. */
+      Q: fit.QE,
+      /** The p-value of Q. */
+      pvalQ: fit.QEp,
+      /** The suggested x axis label. */
+      xLabel: "Estimate",
+    }
+    : {
+      /** The between-study variance. */
+      tau2: fit.tau2,
+      /** I2 of the fit. */
+      I2: fit.I2,
+      /** The Q statistic of heterogeneity. */
+      Q: fit.Q,
+      /** The p-value of Q. */
+      pvalQ: fit["pval.Q"],
+      /** The suggested x axis label. */
+      xLabel: "Estimate",
+    };
+  return {
+    /** The layers to draw. */
+    layers: {
+      /** One row per study. */
+      studies,
+      /** The pooled estimates, one row each below the studies. */
+      pooled,
+      /** The diamonds of the pooled estimates (not the prediction interval), as closed polygons. */
+      diamonds,
+    },
+    /** Summary values for annotations. */
+    meta,
+  };
 }
 
 /**
@@ -188,20 +288,67 @@ export function funnelPlotData(
   if (!(Number.isInteger(n) && n >= 2)) throw new RangeError("'n' must be an integer of at least 2");
   const maxSe = Math.max(...se.filter(Number.isFinite));
   const grid = Array.from({ length: n }, (_, i) => (maxSe * i) / (n - 1));
-  const region = grid.map((s) => ({ y: s, xmin: ref - zq * s, xmax: ref + zq * s }));
+  const region = grid.map((s) => ({
+    /** The standard error at this point of the outline. */
+    y: s,
+    /** The left edge of the region, reference - z * se. */
+    xmin: ref - zq * s,
+    /** The right edge of the region, reference + z * se. */
+    xmax: ref + zq * s,
+  }));
   const centre = options.contourCentre ?? 0;
   const contours = (options.contours ?? []).flatMap((lv) => {
     const zc = z(lv);
-    return grid.map((s) => ({ level: lv, y: s, xmin: centre - zc * s, xmax: centre + zc * s }));
+    return grid.map((s) => ({
+      /** The level of the contour. */
+      level: lv,
+      /** The standard error at this point of the contour. */
+      y: s,
+      /** The left edge of the contour, centre - z * se. */
+      xmin: centre - zc * s,
+      /** The right edge of the contour, centre + z * se. */
+      xmax: centre + zc * s,
+    }));
   });
   return {
+    /** The layers to draw. */
     layers: {
-      studies: te.map((t, i) => ({ x: t, y: se[i]! })),
+      /** The study points. */
+      studies: te.map((t, i) => ({
+        /** The study estimate. */
+        x: t,
+        /** The standard error of the study. */
+        y: se[i]!,
+      })),
+      /** The pseudo confidence region, one row per standard error of the grid. */
       region,
-      reference: [{ x: ref, y: 0 }, { x: ref, y: maxSe }],
+      /** The two end points of the vertical reference line. */
+      reference: [
+        {
+          /** The x position of the reference line. */
+          x: ref,
+          /** The standard error at the end point (0 at the top). */
+          y: 0,
+        },
+        {
+          /** The x position of the reference line. */
+          x: ref,
+          /** The standard error at the end point (the largest standard error). */
+          y: maxSe,
+        },
+      ],
+      /** The contour lines of the contour-enhanced plot (empty without `contours`). */
       contours,
     },
-    meta: { xLabel: "Estimate", yLabel: "Standard error", reference: ref },
+    /** Summary values for annotations. */
+    meta: {
+      /** The suggested x axis label. */
+      xLabel: "Estimate",
+      /** The suggested y axis label. */
+      yLabel: "Standard error",
+      /** The centre of the region (the reference line's x). */
+      reference: ref,
+    },
   };
 }
 
@@ -211,9 +358,13 @@ export function funnelPlotData(
  * @category Plot data
  */
 export interface NetgraphInput {
+  /** The treatment names, in the order they are placed on the circle. */
   trts: readonly string[];
+  /** The study label of each contrast. */
   studlab: readonly string[];
+  /** The first treatment of each contrast. */
   treat1: readonly string[];
+  /** The second treatment of each contrast. */
   treat2: readonly string[];
 }
 
@@ -238,7 +389,12 @@ export function netgraphData(fit: NetgraphInput) {
   const k = fit.trts.length;
   const pos = new Map(fit.trts.map((t, i) => {
     const a = Math.PI / 2 - (2 * Math.PI * i) / k;
-    return [t, { x: Math.cos(a), y: Math.sin(a) }] as const;
+    return [t, {
+      /** The x position of the treatment on the unit circle. */
+      x: Math.cos(a),
+      /** The y position of the treatment on the unit circle. */
+      y: Math.sin(a),
+    }] as const;
   }));
   const pairs = new Map<string, { from: string; to: string; studies: Set<string> }>();
   fit.treat1.forEach((a, i) => {
@@ -251,11 +407,40 @@ export function netgraphData(fit: NetgraphInput) {
   });
   const edges = [...pairs.values()].map((e) => {
     const p = pos.get(e.from)!, q = pos.get(e.to)!;
-    return { from: e.from, to: e.to, x1: p.x, y1: p.y, x2: q.x, y2: q.y, studies: e.studies.size };
+    return {
+      /** The first treatment of the edge (earlier in `trts`). */
+      from: e.from,
+      /** The second treatment of the edge (later in `trts`). */
+      to: e.to,
+      /** The x position of the first treatment. */
+      x1: p.x,
+      /** The y position of the first treatment. */
+      y1: p.y,
+      /** The x position of the second treatment. */
+      x2: q.x,
+      /** The y position of the second treatment. */
+      y2: q.y,
+      /** The number of studies that compare the two treatments. */
+      studies: e.studies.size,
+    };
   });
   return {
-    layers: { nodes: fit.trts.map((t) => ({ label: t, ...pos.get(t)! })), edges },
-    meta: { treatments: k },
+    /** The layers to draw. */
+    layers: {
+      /** One node per treatment on the unit circle. */
+      nodes: fit.trts.map((t) => ({
+        /** The treatment name. */
+        label: t,
+        ...pos.get(t)!,
+      })),
+      /** One edge per pair of treatments compared directly. */
+      edges,
+    },
+    /** Summary values for annotations. */
+    meta: {
+      /** The number of treatments. */
+      treatments: k,
+    },
   };
 }
 
@@ -311,12 +496,67 @@ export function labbePlotData(fit: RmaMhResult, options: LabbePlotDataOptions = 
   const ok = pts.filter((q) => Number.isFinite(q.x1) && Number.isFinite(q.x2) && Number.isFinite(q.w));
   const wmin = Math.min(...ok.map((q) => q.w)), wmax = Math.max(...ok.map((q) => q.w));
   const size = (w: number): number => (wmax > wmin ? plim[0] + ((plim[1] - plim[0]) * (w - wmin)) / (wmax - wmin) : (plim[0] + plim[1]) / 2);
-  const studies = ok.map((q) => ({ x: flip ? q.x1 : q.x2, y: flip ? q.x2 : q.x1, size: size(q.w), id: q.id, label: q.label }));
+  const studies = ok.map((q) => ({
+    /** The outcome of the x-axis group (group 2 unless `flip`). */
+    x: flip ? q.x1 : q.x2,
+    /** The outcome of the y-axis group (group 1 unless `flip`). */
+    y: flip ? q.x2 : q.x1,
+    /** The point size, from the study's inverse standard error scaled to `plim`. */
+    size: size(q.w),
+    /** The number of the study (from 1, in the order of the fit). */
+    id: q.id,
+    /** The study label. */
+    label: q.label,
+  }));
   const lo = Math.min(...studies.flatMap((s2) => [s2.x, s2.y])), hi = Math.max(...studies.flatMap((s2) => [s2.x, s2.y]));
   const b = flip ? -fit.beta : fit.beta;
   return {
-    layers: { studies, identity: [{ x: lo, y: lo }, { x: hi, y: hi }], pooled: [{ x: lo, y: lo + b }, { x: hi, y: hi + b }] },
-    meta: { measure: m, estimate: fit.beta, xLabel: flip ? "Group 1" : "Group 2", yLabel: flip ? "Group 2" : "Group 1" },
+    /** The layers to draw. */
+    layers: {
+      /** The study points. */
+      studies,
+      /** The identity line (y = x), as two points. */
+      identity: [
+        {
+          /** The x position of the end point. */
+          x: lo,
+          /** The y position of the end point. */
+          y: lo,
+        },
+        {
+          /** The x position of the end point. */
+          x: hi,
+          /** The y position of the end point. */
+          y: hi,
+        },
+      ],
+      /** The line of the pooled effect (y = x + estimate), as two points. */
+      pooled: [
+        {
+          /** The x position of the end point. */
+          x: lo,
+          /** The y position of the end point. */
+          y: lo + b,
+        },
+        {
+          /** The x position of the end point. */
+          x: hi,
+          /** The y position of the end point. */
+          y: hi + b,
+        },
+      ],
+    },
+    /** Summary values for annotations. */
+    meta: {
+      /** The effect measure of the fit. */
+      measure: m,
+      /** The pooled estimate of the fit. */
+      estimate: fit.beta,
+      /** The suggested x axis label. */
+      xLabel: flip ? "Group 1" : "Group 2",
+      /** The suggested y axis label. */
+      yLabel: flip ? "Group 2" : "Group 1",
+    },
   };
 }
 
@@ -337,7 +577,16 @@ export function baujatPlotData(fit: RmaMhResult | RmaResult) {
   const t = rmaTablesOf(fit);
   if (t === undefined) throw new TypeError("baujatPlotData: the fit must come from rmaMh or rmaPeto");
   const yi = fit["yi.f"], vi = fit["vi.f"];
-  const studies: { x: number; y: number; id: number; label: string }[] = [];
+  const studies: {
+    /** The study's contribution to Q. */
+    x: number;
+    /** The study's influence on the pooled estimate. */
+    y: number;
+    /** The number of the study (from 1). */
+    id: number;
+    /** The study label. */
+    label: string;
+  }[] = [];
   for (let i = 0; i < yi.length; i++) {
     if (!Number.isFinite(yi[i]!)) continue;
     const drop = (v: number[]): number[] => v.filter((_, j) => j !== i);
@@ -348,7 +597,20 @@ export function baujatPlotData(fit: RmaMhResult | RmaResult) {
     const g = unreported(() => (fit.model === "rma.mh" ? rmaMh(clean) : rmaPeto(clean)));
     studies.push({ x: (yi[i]! - fit.beta) ** 2 / vi[i]!, y: (fit.beta - g.beta) ** 2 / g.se ** 2, id: i + 1, label: fit.slab[i] ?? String(i + 1) });
   }
-  return { layers: { studies }, meta: { xLabel: "Squared Pearson Residual", yLabel: "Influence on Overall Result" } };
+  return {
+    /** The layers to draw. */
+    layers: {
+      /** One point per study. */
+      studies,
+    },
+    /** Summary values for annotations. */
+    meta: {
+      /** The suggested x axis label. */
+      xLabel: "Squared Pearson Residual",
+      /** The suggested y axis label. */
+      yLabel: "Influence on Overall Result",
+    },
+  };
 }
 
 /** Baujat's values for an rma fit (refitted without each study with the same method). */
@@ -362,10 +624,32 @@ function baujatRma(fit: RmaResult) {
     const bb = g.beta.rows.map((r) => r[0]!), xi = X[i]!;
     const pr = xi.reduce((s2, v, j) => s2 + v * bb[j]!, 0);
     let vv = 0; for (let a = 0; a < xi.length; a++) for (let c = 0; c < xi.length; c++) vv += xi[a]! * g.covariance[a]![c]! * xi[c]!;
-    return { x: (y - yhat[i]!) ** 2 / (fit.vi[i]! + fit.tau2), y: (yhat[i]! - pr) ** 2 / vv, id: i + 1, label: String(i + 1) };
+    return {
+      /** The squared Pearson residual of the study. */
+      x: (y - yhat[i]!) ** 2 / (fit.vi[i]! + fit.tau2),
+      /** The study's influence on the fitted value. */
+      y: (yhat[i]! - pr) ** 2 / vv,
+      /** The number of the study (from 1). */
+      id: i + 1,
+      /** The study label (its number). */
+      label: String(i + 1),
+    };
   });
   void k;
-  return { layers: { studies }, meta: { xLabel: "Squared Pearson Residual", yLabel: "Influence on Fitted Value" } };
+  return {
+    /** The layers to draw. */
+    layers: {
+      /** One point per study. */
+      studies,
+    },
+    /** Summary values for annotations. */
+    meta: {
+      /** The suggested x axis label. */
+      xLabel: "Squared Pearson Residual",
+      /** The suggested y axis label. */
+      yLabel: "Influence on Fitted Value",
+    },
+  };
 }
 
 /**
@@ -416,13 +700,84 @@ function forestMetafor(fit: RmaMhResult | RmaMvResult | RmaGlmmResult, options: 
   const total = w.reduce((s2, v) => s2 + v, 0);
   const studies = te.map((t, i) => {
     const [a, b] = [tf(t - zq * se[i]!), tf(t + zq * se[i]!)];
-    return { label: labels[i]!, y: k - i, estimate: tf(t), lower: Math.min(a, b), upper: Math.max(a, b), se: se[i]!, weight: (100 * w[i]!) / total };
+    return {
+      /** The study label. */
+      label: labels[i]!,
+      /** The row of the study (k for the top row, down to 1). */
+      y: k - i,
+      /** The study estimate (transformed when `transform` is given). */
+      estimate: tf(t),
+      /** The lower limit of the study interval (at `level`). */
+      lower: Math.min(a, b),
+      /** The upper limit of the study interval (at `level`). */
+      upper: Math.max(a, b),
+      /** The standard error of the study estimate (on the original scale). */
+      se: se[i]!,
+      /** The weight of the study in percent. */
+      weight: (100 * w[i]!) / total,
+    };
   });
   const [a, b] = [tf(lo), tf(hi)];
-  const pooled = [{ label, y: -1, estimate: tf(est), lower: Math.min(a, b), upper: Math.max(a, b), type: fit.model === "rma.mh" || fit.model === "rma.peto" || (fit.model === "rma.glmm" && fit.method === "EE") ? "common" : "random" }];
+  const pooled = [{
+    /** The row label of the pooled estimate. */
+    label,
+    /** The row of the pooled estimate. */
+    y: -1,
+    /** The pooled estimate (transformed when `transform` is given). */
+    estimate: tf(est),
+    /** The lower limit of the pooled interval. */
+    lower: Math.min(a, b),
+    /** The upper limit of the pooled interval. */
+    upper: Math.max(a, b),
+    /** Which pooled estimate: "common" for rma.mh, rma.peto and an equal-effects rma.glmm, else "random". */
+    type: fit.model === "rma.mh" || fit.model === "rma.peto" || (fit.model === "rma.glmm" && fit.method === "EE") ? "common" : "random",
+  }];
   const diamonds = pooled.flatMap((p) => diamond(p.label, p.y, p.estimate, p.lower, p.upper));
-  const meta = fit.model === "rma.mv" ? { Q: fit.QE, pvalQ: fit.QEp, xLabel: "Estimate" } : fit.model === "rma.glmm" ? { tau2: fit.tau2, I2: fit.I2, Q: fit["QE.LRT"], pvalQ: fit["QEp.LRT"], xLabel: "Estimate" } : { I2: fit.I2, Q: fit.QE, pvalQ: fit.QEp, xLabel: "Estimate" };
-  return { layers: { studies, pooled, diamonds }, meta };
+  const meta = fit.model === "rma.mv"
+    ? {
+      /** The Q statistic of heterogeneity. */
+      Q: fit.QE,
+      /** The p-value of Q. */
+      pvalQ: fit.QEp,
+      /** The suggested x axis label. */
+      xLabel: "Estimate",
+    }
+    : fit.model === "rma.glmm"
+      ? {
+        /** The between-study variance. */
+        tau2: fit.tau2,
+        /** I2 of the fit. */
+        I2: fit.I2,
+        /** The likelihood ratio test statistic of heterogeneity. */
+        Q: fit["QE.LRT"],
+        /** The p-value of the likelihood ratio test of heterogeneity. */
+        pvalQ: fit["QEp.LRT"],
+        /** The suggested x axis label. */
+        xLabel: "Estimate",
+      }
+      : {
+        /** I2 of the fit. */
+        I2: fit.I2,
+        /** The Q statistic of heterogeneity. */
+        Q: fit.QE,
+        /** The p-value of Q. */
+        pvalQ: fit.QEp,
+        /** The suggested x axis label. */
+        xLabel: "Estimate",
+      };
+  return {
+    /** The layers to draw. */
+    layers: {
+      /** One row per study. */
+      studies,
+      /** The pooled estimate, one row below the studies. */
+      pooled,
+      /** The diamond of the pooled estimate, as a closed polygon. */
+      diamonds,
+    },
+    /** Summary values for annotations. */
+    meta,
+  };
 }
 
 function invertRows(A: number[][]): number[][] {

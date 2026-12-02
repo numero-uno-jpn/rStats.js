@@ -2714,6 +2714,73 @@
       ]
     },
     {
+      "id": "D0973",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Discrete quantiles with p extremely close to 1"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "p が 1 に極めて近い離散分布の分位点"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Discrete quantiles with p extremely close to 1**: for calls such as `qpois(0.999999999999999, 1e5)`, where 1 − p is below 1e-12, R compares distribution-function values close to 1, and the rounding of 1 − (small value) shifts the answer by a few units. rStats.js compares the small probabilities of the opposite tail and is not affected (`qbinom`, `qpois`, `qnbinom`, `qsignrank`, `qwilcox`).",
+        "ja": "- **p が 1 に極めて近い離散分布の分位点**: `qpois(0.999999999999999, 1e5)` のように 1 − p が 1e-12 より小さい呼び出しでは、R は 1 に近い分布関数の値どうしを比べるため、1 − (小さい値) の丸めによって答えが数単位ずれます。rStats.js は反対側の裾の小さな確率どうしを比べるので、この影響を受けません (`qbinom`、`qpois`、`qnbinom`、`qsignrank`、`qwilcox`)。"
+      },
+      "functions": [
+        "qbinom",
+        "qnbinom",
+        "qpois",
+        "qsignrank",
+        "qwilcox"
+      ],
+      "rFunctions": [
+        "qbinom",
+        "qnbinom",
+        "qpois",
+        "qsignrank",
+        "qwilcox"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/nbinom.test.ts",
+        "test/rank.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:tail"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:scale"
+        ]
+      }
+    },
+    {
       "id": "D0058",
       "kind": "row",
       "section": {
@@ -5552,8 +5619,12 @@
         "en": "| Exact `ansari.test` p-values | R's sums of probabilities carry rounding of up to 1e-8 relative in small p-values (8.8e-9 for m = 60, n = 70) | agree with exact subset counts |",
         "ja": "| `ansari.test` の正確な p 値 | 確率の和に丸め誤差が残り、小さな p 値で相対 1e-8 程度までずれる (m = 60、n = 70 で 8.8e-9) | 部分集合の厳密な数え上げと一致 |"
       },
-      "functions": [],
-      "rFunctions": [],
+      "functions": [
+        "ansariTest"
+      ],
+      "rFunctions": [
+        "ansari.test"
+      ],
       "links": {
         "paths": [],
         "urls": []
@@ -5570,15 +5641,21 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: the functions named (the entry of htest-basic's knownDifference)"
       },
       "notes": "",
       "tags": [
         "area:hypothesis-tests",
-        "pkg:Exact",
+        "pkg:base-r",
         "topic:p-values"
-      ]
+      ],
+      "tagEdits": {
+        "remove": [
+          "pkg:Exact"
+        ]
+      }
     },
     {
       "id": "D0114",

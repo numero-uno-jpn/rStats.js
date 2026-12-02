@@ -36,6 +36,7 @@ import {
   wilcoxTest,
 } from "../src/index.js";
 import { lmer } from "../src/entries/mixed.js";
+import { geeglm, geeSummary, rlm, rlmSummary, rlmVcov } from "../src/entries/regression.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -178,6 +179,17 @@ describe("unknown keys of an options object", () => {
     expect(() => distSummary("f", { df1: 3, df2: 5, ncp: 1 })).toThrow(unknown("distSummary", "ncp"));
     expect(() => distSummary("beta", { shape1: 2, shape2: 3, ncp: 1 })).toThrow(unknown("distSummary", "ncp"));
     expect(distSummary("chisq", { df: 3 }).mean).toBe(3);
+  });
+
+  it("are all unknown where the options type takes no key (Record<string, never>)", () => {
+    const d = { y: [1.1, 2.3, 2.9, 4.2, 5.1, 5.8, 7.2, 7.9], x: [1, 2, 3, 4, 5, 6, 7, 8], id: [1, 1, 2, 2, 3, 3, 4, 4] };
+    const r = rlm("y ~ x", d);
+    expect(() => rlmSummary(r, { correlation: true } as never)).toThrow(new RangeError("unknown option 'correlation' for rlmSummary (known: )"));
+    expect(() => rlmVcov(r, { foo: 1 } as never)).toThrow(unknown("rlmVcov", "foo"));
+    expect(rlmVcov(r, {}).rows).toEqual(["(Intercept)", "x"]);
+    const g = geeglm("y ~ x", d, { id: "id" });
+    expect(() => geeSummary(g, { foo: 1 } as never)).toThrow(unknown("geeSummary", "foo"));
+    expect(geeSummary(g).rows).toEqual(["(Intercept)", "x"]);
   });
 
   it("are a RangeError in lmer too, after its Error for R's arguments it does not support", () => {

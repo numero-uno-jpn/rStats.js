@@ -19,10 +19,12 @@
       },
       "version": "1.19.0",
       "text": {
-        "en": "- The times are used as given: R adds the time 0 to a single time (with NA there).",
-        "ja": "- 時点は与えたとおりに使います。R は時点が 1 つのとき 0 を足します (そこは NA)。"
+        "en": "- The times are used as given: R adds the time 0 to a single time (with NA there). With `iid: true`, `seSpPPVNPV` gives R's warnings for a time without cases (\"no non-missing arguments to max; returning -Inf\", \"NAs introduced by coercion to integer range\"), also for a single time, where R gives them at the added time 0 (rStats.js gives no values at 0).",
+        "ja": "- 時点は与えたとおりに使います。R は時点が 1 つのとき 0 を足します (そこは NA)。`iid: true` の `seSpPPVNPV` は症例のない時点について R の警告 (\"no non-missing arguments to max; returning -Inf\"、\"NAs introduced by coercion to integer range\") を出します。時点が 1 つのときも出します (R は足した時点 0 で警告します。rStats.js は 0 の値を返しません)。"
       },
-      "functions": [],
+      "functions": [
+        "seSpPPVNPV"
+      ],
       "rFunctions": [],
       "links": {
         "paths": [],
@@ -35,18 +37,35 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/check134-C2-roc.R",
+        "experiments/check134-C2-roc2.R",
+        "experiments/check134-C2-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: seSpPPVNPV's warnings"
       },
       "notes": "",
       "tags": [
-        "area:survival-analysis"
-      ]
+        "area:survival-analysis",
+        "pkg:timeROC",
+        "topic:interface",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:timeROC"
+        ],
+        "remove": [
+          "pkg:base-r",
+          "topic:missing"
+        ]
+      }
     },
     {
       "id": "D0788",

@@ -65,10 +65,12 @@
       },
       "version": "1.12.0",
       "text": {
-        "en": "- Without ties the pairs, `index.dropped`, `ndrops`, `wnobs`, `ecaliper` and the random numbers used are R's (every case of the fixtures). With two candidates at the same distance the choice and the random number used are R's too (the second candidate when u < 0.5). With three or more, R's rule could not be found from its output; rStats.js takes the candidate at index floor(k (1 − u)) among the k remaining for each pick, so the pairs and the later random numbers differ from R's. `tieSizes` lists the candidate sets drawn from.",
-        "ja": "- 同点が無ければ、組、`index.dropped`、`ndrops`、`wnobs`、`ecaliper`、使った乱数は R と同じです (fixture の全 case)。同じ距離の候補が 2 つなら、選び方と使う乱数も R と同じです (`u < 0.5` なら 2 番目の候補)。3 つ以上のときの R の規則は、R の出力から突き止められませんでした。rStats.js は 1 個選ぶごとに、残りの `k` 個のうち添字 `floor(k (1 − u))` の候補を取ります。そのため組とその後の乱数は R と違います。乱数で選んだ候補の集合は `tieSizes` に出ます。"
+        "en": "- Without ties the pairs, `index.dropped`, `ndrops`, `wnobs`, `ecaliper` and the random numbers used are R's (every case of the fixtures). With two candidates at the same distance the choice and the random number used are R's too (the second candidate when u < 0.5). With three or more, R's rule could not be found from its output; rStats.js takes the candidate at index floor(k (1 − u)) among the k remaining for each pick, so the pairs and the later random numbers differ from R's. `tieSizes` lists the candidate sets drawn from. A constant score (all distances 0, every candidate tied) is such a case (1.34.0 check).",
+        "ja": "- 同点が無ければ、組、`index.dropped`、`ndrops`、`wnobs`、`ecaliper`、使った乱数は R と同じです (fixture の全 case)。同じ距離の候補が 2 つなら、選び方と使う乱数も R と同じです (`u < 0.5` なら 2 番目の候補)。3 つ以上のときの R の規則は、R の出力から突き止められませんでした。rStats.js は 1 個選ぶごとに、残りの `k` 個のうち添字 `floor(k (1 − u))` の候補を取ります。そのため組とその後の乱数は R と違います。乱数で選んだ候補の集合は `tieSizes` に出ます。定数のスコア (距離がすべて 0 で、候補がすべて同点) もその場合です (1.34.0 の照合)。"
       },
-      "functions": [],
+      "functions": [
+        "match"
+      ],
       "rFunctions": [],
       "links": {
         "paths": [],
@@ -81,19 +83,27 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/degenerate134b-causal.R",
+        "experiments/degenerate134b-causal.json",
+        "experiments/check134-X3b-log.md",
+        "test/degenerate134b-causal.test.ts",
+        "experiments/check134-final-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-02",
+        "file": "differences/review/2026-11-30-claude.txt",
+        "note": "1.34.0 check: a constant score as a case of large tie sets (X3b, final)"
       },
       "notes": "",
       "tags": [
         "area:causal-inference",
         "pkg:base-r",
         "topic:cancellation",
+        "topic:degenerate",
         "topic:large",
         "topic:random",
         "topic:ties"

@@ -239,7 +239,7 @@ describe("lmer: a response fitted exactly by the fixed effects (section 4)", () 
     }
   });
 
-  it("comes after the errors of the formula and the data", () => {
+  it("comes after the errors of the formula and the data (exact fit)", () => {
     expect(() => lmer("y ~ 1", { y: g.map(() => 5), g })).toThrow("No random effects terms specified in formula");
     expect(() => lmer("y ~ 1 + (1 | g)", { y: [5, 5, 5], g: ["a", "a", "a"] })).toThrow("grouping factors must have > 1 sampled level");
   });
@@ -276,7 +276,7 @@ describe("lmer: a random-effects term without columns (section 6)", () => {
     expect(() => lmer("y ~ x + (1 | h) + (0 | g) + (-1 || g)", data)).toThrow(error("0 | g"));
   });
 
-  it("comes after the errors of the formula and the data", () => {
+  it("comes after the errors of the formula and the data (term without columns)", () => {
     expect(() => lmer("y ~ x + (0 | g) + (1 | missing)", data)).toThrow(/missing/);
   });
 

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { lm, glm, setSeed } from "../src/index.js";
 import { sobelTest, mediationMonteCarlo, moderatedMediation, johnsonNeyman } from "../src/entries/causal.js";
 import { tobit, tobitSummary, betareg, betaregConfint, betaregSummary, betaregPredict, loglm } from "../src/entries/regression.js";
+import { expectWithin } from "./helpers/timing.js";
 
 // The third edge-case pass over 1.16.0 and 1.17.0 (done in 1.18.0; experiments/qccbt118-log.md 22, 23): overflow,
 // underflow and cancellation at scales 1e+-150 to 1e+-300, against R where R computes (experiments/qccbt118-old-extreme.R).
@@ -98,8 +99,7 @@ describe("1.17.0: tobit, betareg, loglm", () => {
   });
   it("tobit fits 1e5 rows within seconds", () => {
     const n = 100000, x = Array.from({ length: n }, (_, i) => Math.sin(i)), y = x.map((v, i) => Math.max(0, 0.5 + v + Math.cos(3 * i)));
-    const t0 = performance.now();
-    expect(tobit("y ~ x", { y, x }).coefficients.every(Number.isFinite)).toBe(true);
-    expect(performance.now() - t0).toBeLessThan(10000);
+    // (about 1 to 3 s depending on the load; the limit is a guard against quadratic work, test/helpers/timing.ts)
+    expect(expectWithin(30000, () => tobit("y ~ x", { y, x }), "tobit").coefficients.every(Number.isFinite)).toBe(true);
   });
 });

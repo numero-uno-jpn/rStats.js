@@ -26,7 +26,7 @@ export interface NlmOptions {
   hessian?: boolean;
   /** The typical size of each parameter. Default `1`. */
   typsize?: number | readonly number[];
-  /** The typical size of f at the minimum. Default `1`. */
+  /** The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1). */
   fscale?: number;
   /** The number of significant digits of f. Default `12`. */
   ndigit?: number;
@@ -62,7 +62,19 @@ export interface NlmResult {
   warnings: string[];
 }
 
-type FnValue = number | { value: number; gradient?: readonly number[] };
+/**
+ * What the objective function of {@link nlm} returns: the value, or the value with its `gradient`.
+ *
+ * @category Numerical methods
+ */
+export type FnValue =
+  | number
+  | {
+      /** The value of the function. */
+      value: number;
+      /** The analytic gradient at the point, one element per parameter. Optional. */
+      gradient?: readonly number[];
+    };
 
 /**
  * Minimises a function by a quasi-Newton method with a line search. Equivalent to R's `nlm()`. f returns a number, or

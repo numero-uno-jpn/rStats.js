@@ -451,6 +451,64 @@
       ]
     },
     {
+      "id": "D1001",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.34.0",
+      "text": {
+        "en": "- **clmm on separated data**: R's clmm gives clm's warning (the Hessian numerically singular, the relative criterion not met) and no vcov; rStats.js's clmm returns where its iterations stop, without a warning (both estimates are arbitrary large values).",
+        "ja": "- **分離したデータの clmm**: R の clmm は clm と同じ警告 (Hessian が数値的に特異、相対基準を満たさない) を出し vcov を返しません。rStats.js の clmm は反復の止まった所を警告なしで返します (どちらの推定値も任意の大きな値)。"
+      },
+      "functions": [
+        "clmm",
+        "clmmSummary",
+        "clmmVcov"
+      ],
+      "rFunctions": [
+        "ordinal::clmm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/degenerate134b-followups.R",
+        "experiments/degenerate134b-followups.json",
+        "experiments/check134-X3b-log.md",
+        "test/degenerate134b-followups.test.ts",
+        "experiments/check134-final-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-02",
+        "note": "from the 1.34.0 check"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0862",
       "kind": "item",
       "section": {

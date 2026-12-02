@@ -1,5 +1,9 @@
 # 分析の手引き 8: 平滑化
 
+[English](../../guide/08-smoothing.md) | 日本語
+
+> この文書は [英語版](../../guide/08-smoothing.md) の訳です。内容が食い違うときは英語版が正です。
+
 散布図には、形のモデルを仮定せずにデータに沿う曲線が欲しいことがよくあります。停止距離が速度とともにどう伸びるか、
 系列の水準がどこで変わるか、といった場合です。R の stats にはいくつもの平滑化 (`loess`・`smooth.spline`・`supsmu`・
 `ksmooth`・`runmed`・`smooth`・`isoreg`) があり、rStats.js では `@numero-uno-jpn/rstats/smoothing` にあります。データは R の
@@ -110,3 +114,7 @@ ir.iKnots;  // 2、4、6、15、19、31、43、45、50: 各段の終わり
 rStats.js と違います (規則が見つかっていない。上のように固定の span なら R と同じ)。x に同順位があるときは固定の span を
 使ってください。`isoreg` は、減ることのない最小二乗の階段関数を、プール隣接違反者法で当てはめます。停止距離が速度とともに
 増えることだけを仮定した場合の当てはめです。
+
+---
+
+前: [7. 影響の診断、分割表、主成分と 2 つの分布](07-influence-tables-components.md) · [目次](README.md) · 次: [9. 最適化と尤度](09-optimisation.md)

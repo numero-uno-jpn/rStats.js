@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dmultinom } from "../src/index.js";
-import { bool, hasFixture, num } from "./helpers/fixture.js";
+import { bool, num } from "./helpers/fixture.js";
 import { referenceSuite } from "./helpers/mpmath.js";
 import { fixtureSuite } from "./helpers/suite.js";
 
@@ -11,7 +11,7 @@ const call = (a: Record<string, unknown>) =>
 
 // R fixture from oracle/multinom.R (npm run oracle -- multinom). R sums lgamma values, which loses digits for
 // large counts; those cases pass by the mpmath values in dmultinom.ref.json
-if (hasFixture("dmultinom")) fixtureSuite({ name: "dmultinom", tolerance: 1e-14, density: true, call });
+fixtureSuite({ name: "dmultinom", tolerance: 1e-14, density: true, call });
 
 referenceSuite({ name: "dmultinom", tolerance: 1e-14, call });
 

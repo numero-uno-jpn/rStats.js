@@ -68,7 +68,8 @@ const refDifference = (name: string) => {
 };
 
 fixtureSuite({ name: "erfinv", tolerance: 1e-14, call: (a) => erfinv(num(a.y)), knownDifference: refDifference("erfinv") });
-fixtureSuite({ name: "erfcinv", tolerance: 1e-14, call: (a) => erfcinv(num(a.y)), knownDifference: refDifference("erfcinv") });
+// (pracma's erfcinv agrees with every value: no known difference)
+fixtureSuite({ name: "erfcinv", tolerance: 1e-14, call: (a) => erfcinv(num(a.y)) });
 referenceSuite({ name: "erfinv", tolerance: 1e-15, call: (a) => erfinv(num(a.y)) });
 referenceSuite({ name: "erfcinv", tolerance: 1e-15, call: (a) => erfcinv(num(a.y)) });
 fixtureSuite({ name: "perm", tolerance: 1e-15, call: (a) => perm(num(a.n), num(a.k)) });

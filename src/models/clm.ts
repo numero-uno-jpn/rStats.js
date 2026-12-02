@@ -11,6 +11,7 @@ import { chol, chol2inv } from "../linalg/chol.js";
 import { ldexp } from "../internal/summary.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { uniroot } from "../internal/uniroot.js";
+import { formatDigits } from "../htest/core/simulate.js";
 import type { Sample } from "../htest/types.js";
 import { dotColumns, parseFormula, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { exprVariables } from "./formulaExpr.js";
@@ -20,7 +21,7 @@ import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
 import { lmerHypotheses, type FixedEffectsDescription, type HypothesisType } from "./lmerHypotheses.js";
 import {
-  CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
+  CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
   linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, thresholdStructure,
   type ClmLink, type ClmProblem, type ClmThreshold,
 } from "./clmCore.js";
@@ -59,7 +60,11 @@ export interface ClmOptions {
   contrasts?: Record<string, DesignContrast>;
   /** Explicit level orders (the response's too: the order of its categories). */
   levels?: Record<string, readonly string[]>;
-  /** Maximum Newton iterations. Default 200. */
+  /**
+   * Maximum Newton iterations, counted as R's `clm.control(maxIter)` (experiments/check134-final-clm.R). Default 199
+   * (the same fit as before 1.34.0); 0 evaluates the model at `start` without a step. A fit stopped by it with
+   * max|gradient| above 1e-6 has R's code -1 and warning.
+   */
   maxIter?: number;
 }
 
@@ -75,7 +80,9 @@ export interface ClmResult {
   scale?: string;
   /** The nominal formula, if any. */
   nominal?: string;
+  /** The link used. */
   link: ClmLink;
+  /** The structure of the thresholds used. */
   threshold: ClmThreshold;
   /** The coefficients c(alpha, beta, zeta) as R's `coef()` (aliased ones NaN); names may repeat between beta and zeta. */
   coefficients: number[];
@@ -88,13 +95,36 @@ export interface ClmResult {
   /** The scale coefficients (aliased ones NaN). */
   zeta: Record<string, number>;
   /** Which coefficients are aliased (not estimable from the model matrices). */
-  aliased: { alpha: boolean[]; beta: boolean[]; zeta: boolean[] };
+  aliased: {
+    /** Flags for the threshold parameters. */
+    alpha: boolean[];
+    /** Flags for the location coefficients. */
+    beta: boolean[];
+    /** Flags for the scale coefficients. */
+    zeta: boolean[];
+  };
   /** The Jacobian of the threshold structure (R's `tJac`): rows the thresholds, columns the threshold parameters. */
   tJac: number[][];
   /** The thresholds for each combination of the levels of the factors of `nominal` (numeric variables at 0): R's `Theta`. */
-  Theta: { rows: string[][]; columns: string[]; factors: string[]; values: number[][] };
+  Theta: {
+    /** The level of each factor of `nominal` for each combination (one array of levels per row of `values`). */
+    rows: string[][];
+    /** The names of the thresholds. */
+    columns: string[];
+    /** The names of the factors of `nominal`. */
+    factors: string[];
+    /** The thresholds: one row per combination, one column per threshold. */
+    values: number[][];
+  };
   /** With nominal effects, the threshold parameters by row of the nominal model matrix (R's `alpha.mat`). */
-  alphaMat?: { rows: string[]; columns: string[]; values: number[][] };
+  alphaMat?: {
+    /** The names of the columns of the nominal model matrix. */
+    rows: string[];
+    /** The names of the thresholds. */
+    columns: string[];
+    /** The threshold parameters: one row per row of `rows`, one column per threshold. */
+    values: number[][];
+  };
   /** The categories used (levels with positive weight), in order (R's `y.levels`). */
   yLevels: string[];
   /** The maximised log-likelihood. */
@@ -105,7 +135,9 @@ export interface ClmResult {
   nobs: number;
   /** The number of rows used (R's `n`). */
   n: number;
+  /** Akaike's information criterion, -2 logLik + 2 edf. */
   aic: number;
+  /** The Bayesian information criterion, -2 logLik + log(nobs) edf. */
   bic: number;
   /** The fitted probabilities of the observed categories. */
   fittedValues: number[];
@@ -118,9 +150,15 @@ export interface ClmResult {
   /** Newton iterations and step halvings. */
   niter: [number, number];
   /** R's convergence code (0 success; 1 the Hessian singular; −1, −2, −3 failures) and its message. */
-  convergence: { code: number; message: string };
+  convergence: {
+    /** The code: 0 success, 1 the Hessian singular, -1, -2, -3 failures. */
+    code: number;
+    /** The message belonging to the code. */
+    message: string;
+  };
   /** 0-based indices of the rows of `data` used. */
   rows: number[];
+  /** Warnings raised by the fit. */
   warnings: string[];
 }
 
@@ -296,6 +334,11 @@ function startAlpha(y: readonly number[], w: readonly number[], J: number, tJac:
 
 const levelLabel = (v: unknown): string => (typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v));
 
+/** The Newton steps for a `maxIter` counted as R's clm.control does: R's `maxIter = m` stops where m + 1 steps of
+ * newtonFit do (experiments/check134-final-clm.R); 0 still evaluates at the start without a step, and the default keeps
+ * the 200 steps of the versions before 1.34.0 */
+const newtonSteps = (maxIter: number | undefined): number => (maxIter === undefined ? 200 : maxIter === 0 ? 0 : maxIter + 1);
+
 /**
  * Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,
  * loglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.
@@ -467,12 +510,19 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   if (options.start === undefined && (sizes.pS > 0 || link === "cauchit")) {
     // as R: start from the fit without the scale part (and with the probit link for cauchit)
     const pre: ClmProblem = { ...problem, link: link === "cauchit" ? "probit" : link, S: S.map(() => []), scaleOffset };
-    const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: options.maxIter ?? 200 });
+    const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: newtonSteps(options.maxIter) });
     start = [...pr.psi, ...new Array<number>(sizes.pS).fill(0)];
   }
-  const fit = newtonFit(evaluate, start, { maxIter: options.maxIter ?? 200 });
+  const fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter) });
   if (!Number.isFinite(fit.evaluation.value)) throw new Error("the fit failed: a fitted probability is 0");
 
+  const est = toR(fit.psi);
+  // the gradient of the log-likelihood in R's parameters: g_R = −2^e M⁻ᵀ g_ψ (weights scaled back)
+  const gPsi = fit.evaluation.gradient.map((v) => -ldexp(v, wExp));
+  const gR = gPsi.slice();
+  // (M⁻ᵀ: the beta entries lose the intercept rows' share)
+  for (let r = 0; r < sizes.pX; r++) for (let q = 0; q < a; q++) gR[sizes.nA + r] = gR[sizes.nA + r]! - M[q]![sizes.nA + r]! * gR[q]!;
+  const gradient = gR.map((v, i) => ldexp(v, exps[i]!));
   const H = fit.evaluation.hessian;
   const { min: eMin, max: eMax } = eigenRange(H);
   let code = 0, message = "successful convergence";
@@ -482,9 +532,26 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     const neg = H.length;
     code = -2; message = `Model failed to converge: degenerate Hessian with ${neg > 0 ? "negative" : ""} eigenvalues`;
   } else if (fit.status !== 0 && !singular) {
-    code = -1; message = "Model failed to converge with max|grad| above the tolerance";
+    // R's message, with max|grad| as R's format(digits = 6) (experiments/check134-final-clm.R)
+    code = -1; message = `Model failed to converge with max|grad| = ${formatDigits(gradient.reduce((m, v) => Math.max(m, Math.abs(v)), 0), 6)} (tol = 1e-06)`;
   } else if (singular) {
     code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined";
+  }
+  // Not converged by the iterations' own criterion (steps of 1e-10 relative), but with the gradient below R's absolute
+  // criterion (gradTol 1e-6): R's relative criterion (relTol 1e-6) on the Newton step decides. Met: converged, as R
+  // (the steps had been halved at the maximum, where the likelihood no longer changes in double; the code was -1 and
+  // the standard errors NaN). Not met: separated data, whose estimates grow without bound; R stops at its absolute
+  // criterion with code 1 and the warning naming both criteria, and so does clm here, with its own estimates (1.34.0,
+  // experiments/check134-X3b-log.md)
+  let relativeNotMet = false;
+  if (code === -1 && gradient.every((v) => Math.abs(v) < 1e-6)) {
+    const step = cholSolve(H, fit.evaluation.gradient);
+    if (step !== undefined && step.every((v, j) => Math.abs(v) <= 1e-6 * Math.max(1, Math.abs(fit.psi[j]!)))) {
+      code = 0; message = "successful convergence";
+    } else {
+      code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined";
+      relativeNotMet = true;
+    }
   }
   if (code === 0) {
     try { vInternal = chol2inv(chol(H)).map((r) => r.map((v) => ldexp(v, -wExp))); } catch { code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined"; }
@@ -494,13 +561,6 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     for (let x = 0; x < P; x++) { if (ri[x] === 0) continue; for (let z = 0; z < P; z++) s += ri[x]! * vInternal[x]![z]! * rj[z]!; }
     return s;
   }));
-  const est = toR(fit.psi);
-  // the gradient of the log-likelihood in R's parameters: g_R = −2^e M⁻ᵀ g_ψ (weights scaled back)
-  const gPsi = fit.evaluation.gradient.map((v) => -ldexp(v, wExp));
-  const gR = gPsi.slice();
-  // (M⁻ᵀ: the beta entries lose the intercept rows' share)
-  for (let r = 0; r < sizes.pX; r++) for (let q = 0; q < a; q++) gR[sizes.nA + r] = gR[sizes.nA + r]! - M[q]![sizes.nA + r]! * gR[q]!;
-  const gradient = gR.map((v, i) => ldexp(v, exps[i]!));
   // the condition number in R's parameters (H_R = 2^e M⁻ᵀ H M⁻¹ 2^e)
   let condH = NaN;
   {
@@ -514,7 +574,12 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     const rr = eigenRange(HR);
     condH = rr.max / rr.min;
   }
-  if (code === 1) warnings.push("(1) Hessian is numerically singular: parameters are not uniquely determined");
+  // R's warning of a fit stopped by the iteration limit (1.34.0, experiments/check134-final-clm.R; the code -1 had
+  // none). Where no step decreased the objective R's algorithm message is not known: the code's message alone
+  if (code === -1) warnings.push(`(-1) ${message}${fit.status === 1 ? " \nIn addition: iteration limit reached" : ""}`);
+  if (code === 1) warnings.push(relativeNotMet
+    ? "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met"
+    : "(1) Hessian is numerically singular: parameters are not uniquely determined");
 
   // R's coefficients with the aliased ones NaN
   const alphaFull = alphaNamesAll.map(() => NaN), betaFull = xNamesAll.map(() => NaN), zetaFull = sNamesAll.map(() => NaN);
@@ -641,12 +706,27 @@ function standardErrors(s: ClmState): number[] {
 export interface ClmSummaryResult {
   /** Coefficient names (R's order: alpha, beta, zeta; aliased rows included, NaN). */
   rows: string[];
+  /** The column labels. */
   columns: ["Estimate", "Std. Error", "z value", "Pr(>|z|)"];
+  /** The table, one row per name in `rows`, columns as in `columns`; NaN for aliased coefficients. */
   values: number[][];
   /** The number of thresholds (the first rows), the location and the scale rows. */
-  parts: { alpha: number; beta: number; zeta: number };
+  parts: {
+    /** The number of threshold rows. */
+    alpha: number;
+    /** The number of location rows. */
+    beta: number;
+    /** The number of scale rows. */
+    zeta: number;
+  };
   /** R's convergence code and message. */
-  convergence: { code: number; message: string };
+  convergence: {
+    /** The code, as in {@link ClmResult}. */
+    code: number;
+    /** The message belonging to the code. */
+    message: string;
+  };
+  /** Warnings of the fit. */
   warnings: string[];
 }
 
@@ -689,9 +769,13 @@ export function clmSummary(fit: ClmResult): ClmSummaryResult {
  * @category Regression
  */
 export interface ClmVcovResult {
+  /** The names of the estimated coefficients (the rows). */
   rows: string[];
+  /** The same names (the columns). */
   columns: string[];
+  /** The covariance matrix. */
   values: number[][];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 
@@ -744,23 +828,37 @@ export interface ClmPredictOptions {
 export interface ClmPredictResult {
   /** `prob`: the probabilities; `class`: the most likely categories. */
   fit?: number[] | number[][] | (string | null)[];
+  /** `prob`: the standard errors of `fit`, when `seFit` is asked. */
   seFit?: number[] | number[][];
+  /** `prob`: the lower confidence limits of `fit`, when `interval` is asked. */
   lwr?: number[] | number[][];
+  /** `prob`: the upper confidence limits of `fit`, when `interval` is asked. */
   upr?: number[] | number[][];
-  /** `cum.prob`: P(Y ≤ j) and P(Y ≤ j − 1). */
+  /** `cum.prob`: P(Y ≤ j). */
   cprob1?: number[] | number[][];
+  /** `cum.prob`: P(Y ≤ j − 1). */
   cprob2?: number[] | number[][];
+  /** `cum.prob`: the standard errors of `cprob1`, when `seFit` is asked. */
   seCprob1?: number[] | number[][];
+  /** `cum.prob`: the standard errors of `cprob2`, when `seFit` is asked. */
   seCprob2?: number[] | number[][];
-  /** `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). */
+  /** `linear.predictor`: η_j (±Infinity at the outer categories). */
   eta1?: number[] | number[][];
+  /** `linear.predictor`: η_{j−1} (±Infinity at the outer categories). */
   eta2?: number[] | number[][];
+  /** `linear.predictor`: the standard errors of `eta1`, when `seFit` is asked. */
   seEta1?: number[] | number[][];
+  /** `linear.predictor`: the standard errors of `eta2`, when `seFit` is asked. */
   seEta2?: number[] | number[][];
+  /** `cum.prob` or `linear.predictor`: the lower confidence limits of `cprob1` or `eta1`, when `interval` is asked. */
   lwr1?: number[] | number[][];
+  /** `cum.prob` or `linear.predictor`: the lower confidence limits of `cprob2` or `eta2`, when `interval` is asked. */
   lwr2?: number[] | number[][];
+  /** `cum.prob` or `linear.predictor`: the upper confidence limits of `cprob1` or `eta1`, when `interval` is asked. */
   upr1?: number[] | number[][];
+  /** `cum.prob` or `linear.predictor`: the upper confidence limits of `cprob2` or `eta2`, when `interval` is asked. */
   upr2?: number[] | number[][];
+  /** Warnings raised by the prediction. */
   warnings: string[];
 }
 
@@ -957,12 +1055,15 @@ export interface ClmAnovaOptions {
  * @category Regression
  */
 export interface ClmAnovaResult {
+  /** The terms (one fit) or the model labels (several fits). */
   rows: string[];
   /** One fit: Df, Chisq, Pr(>Chisq); several: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq). */
   columns: string[];
   /** The table (NaN where R prints NA). */
   values: number[][];
+  /** The heading lines of the table. */
   heading: string[];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 
@@ -972,9 +1073,13 @@ export interface ClmAnovaResult {
  * @category Regression
  */
 export interface OrdinalLikelihoodFit {
+  /** The maximised log-likelihood. */
   logLik: number;
+  /** The number of estimated parameters. */
   edf: number;
+  /** The sum of the weights. */
   nobs: number;
+  /** The model's formula. */
   formula: string;
 }
 
@@ -1105,9 +1210,13 @@ export interface ClmConfintOptions {
  * @category Regression
  */
 export interface ClmConfintResult {
+  /** The coefficient names. */
   rows: string[];
+  /** The column labels (the lower and upper limits, as percentages). */
   columns: string[];
+  /** The limits, one row per coefficient. */
   values: number[][];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 
@@ -1223,10 +1332,15 @@ export interface ClmTestOptions {
  * @category Regression
  */
 export interface ClmTestResult {
+  /** `"<none>"` (the fit as it is), then each term tested. */
   rows: string[];
+  /** The column labels. */
   columns: ["Df", "logLik", "AIC", "LRT", "Pr(>Chi)"];
+  /** The table, one row per entry of `rows`, columns as in `columns`. */
   values: number[][];
+  /** The heading lines of the table. */
   heading: string[];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 

@@ -1,5 +1,7 @@
 # Analysis guide 1: comparing groups
 
+English | [日本語](../ja/guide/01-comparing-groups.md)
+
 From the t-test to the analysis of variance and the adjustment for a covariate, with R and rStats.js side by side.
 The data are two of R's example data sets: `ToothGrowth` (tooth length `len` of 60 guinea pigs by supplement `supp`,
 "OJ" or "VC", and dose `dose`, 0.5, 1 or 2 mg/day) and four columns of `mtcars` (fuel consumption `mpg`, transmission
@@ -133,3 +135,7 @@ predict(fit3, { am: [0, 1], wt: [3, 3] }).fit.map(Math.exp); // [20.747, 18.892]
 
 The prediction uses the orthogonal polynomials of the fitted weights (R's safe prediction), not of the two new rows.
 See [Model formulas](../formulas.md) for what a formula may contain.
+
+---
+
+[Contents](README.md) · Next: [2. Models and estimated marginal means](02-models-and-means.md)

@@ -1,5 +1,9 @@
 # 分析の手引き 10: スペクトルと状態空間モデル
 
+[English](../../guide/10-spectra-state-space.md) | 日本語
+
+> この文書は [英語版](../../guide/10-spectra-state-space.md) の訳です。内容が食い違うときは英語版が正です。
+
 時系列は、含まれる周期 (スペクトル) で記述することも、時間とともにどう変わるかのモデル (ARMA 過程、状態空間モデル) で
 記述することもできます。R の stats にはその両方があります。スペクトルには `spec.pgram`・`spectrum`・`cpgram`・`fft`、ARMA
 過程には `ARMAacf`・`ARMAtoMA`・`acf2AR`・`arima.sim`、状態空間モデルには `StructTS`・`tsSmooth` とカルマンの関数です。
@@ -102,3 +106,7 @@ boxTest(fit.residuals, { lag: 10, type: "Ljung-Box" });  // 13.38、p = 0.20: �
 低下を起きた所に置きます。ローカルレベルの予測は平らで、分散は毎年水準の分散だけ増えます。`structTS` は系列をその単位の
 まま当てはめるので、単位の違う系列 (1e−100 倍や 1e8 のずらし) でも、(尺度を合わせて) 同じ分散になります。`makeArima`・
 `kalmanLike`・`kalmanRun`・`kalmanSmooth`・`kalmanForecast` は、任意の状態空間モデルに使えます。
+
+---
+
+前: [9. 最適化と尤度](09-optimisation.md) · [目次](README.md) · 次: [11. スプライン、分散分析の表、free1way、抵抗性のある方法](11-splines-anova-free1way.md)

@@ -1,6 +1,6 @@
 // Wald and likelihood-profile confidence intervals for mixed-model fits.
 import { qnorm } from "../distributions/normal.js";
-import { reportWarnings } from "../internal/warnings.js";
+import { reportWarnings, unreported } from "../internal/warnings.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { glmerDeviance } from "./glmerDeviance.js";
 import { lmer, lmerInternals, logicalOption, type LmerResult } from "./lmer.js";
@@ -496,7 +496,7 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
   // lme4 profiles a REML fit on the ML criterion, centred at the ML estimates. Refit with the same
   // captured data and model options so the profile coordinates and the likelihood maximum use one fit.
   const profileFit = method === "profile" && fit.REML
-    ? lmer(fit.formula, internals.snapshot, { ...internals.options, REML: false })
+    ? unreported(() => lmer(fit.formula, internals.snapshot, { ...internals.options, REML: false }))
     : fit;
   const profileInternals = lmerInternals(profileFit);
   const s = profileInternals.structure;

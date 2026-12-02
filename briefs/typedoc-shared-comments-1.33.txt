@@ -1,0 +1,519 @@
+src/timeseries/stl.ts:99 StlOptions.sDegree  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:100 StlOptions.tWindow  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:101 StlOptions.tDegree  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:102 StlOptions.lWindow  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:103 StlOptions.lDegree  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:104 StlOptions.sJump  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:105 StlOptions.tJump  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:106 StlOptions.lJump  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:107 StlOptions.robust  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:108 StlOptions.inner  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:109 StlOptions.outer  <- The seasonal loess span (odd, >= 7 recommended) or "periodic". /
+src/timeseries/stl.ts:119 StlResult.trend  <- Result of {@link stl}.  @category Time series / export interface StlResult {
+src/timeseries/stl.ts:120 StlResult.remainder  <- Result of {@link stl}.  @category Time series / export interface StlResult {
+src/timeseries/stl.ts:125 StlResult.deg  <- The windows (s, t, l), degrees, jumps and iteration counts used. /
+src/timeseries/stl.ts:126 StlResult.jump  <- The windows (s, t, l), degrees, jumps and iteration counts used. /
+src/timeseries/stl.ts:127 StlResult.inner  <- The windows (s, t, l), degrees, jumps and iteration counts used. /
+src/timeseries/stl.ts:128 StlResult.outer  <- The windows (s, t, l), degrees, jumps and iteration counts used. /
+src/timeseries/stl.ts:389 MstlResult.trend  <- Result of {@link mstl}.  @category Time series / export interface MstlResult {
+src/timeseries/stl.ts:392 MstlResult.remainder  <- The seasonal component (absent for a non-seasonal series). /
+src/timeseries/stl.ts:393 MstlResult.frequency  <- The seasonal component (absent for a non-seasonal series). /
+src/timeseries/arima.ts:81 ArimaStateModel.theta  <- The state space model behind a fit, for forecasting.  @category Time series / export interface ArimaStateModel {
+src/timeseries/arima.ts:82 ArimaStateModel.delta  <- The state space model behind a fit, for forecasting.  @category Time series / export interface ArimaStateModel {
+src/timeseries/arima.ts:85 ArimaStateModel.P  <- Filtered state and covariance at the end of the series (in units of sigma2). /
+src/timeseries/ets.ts:363 EtsOptions.alpha  <- true / false, or undefined to try both when the trend is chosen. /
+src/timeseries/ets.ts:364 EtsOptions.additiveOnly  <- true / false, or undefined to try both when the trend is chosen. /
+src/timeseries/ets.ts:365 EtsOptions.allowMultiplicativeTrend  <- true / false, or undefined to try both when the trend is chosen. /
+src/timeseries/ets.ts:366 EtsOptions.restrict  <- true / false, or undefined to try both when the trend is chosen. /
+src/timeseries/ets.ts:367 EtsOptions.ic  <- true / false, or undefined to try both when the trend is chosen. /
+src/timeseries/ets.ts:368 EtsOptions.lambda  <- true / false, or undefined to try both when the trend is chosen. /
+src/timeseries/ets.ts:369 EtsOptions.biasadj  <- true / false, or undefined to try both when the trend is chosen. /
+src/timeseries/ets.ts:370 EtsOptions.nmse  <- true / false, or undefined to try both when the trend is chosen. /
+src/timeseries/ets.ts:384 EtsResult.par  <- "ETS(M,Ad,M)" etc. /
+src/timeseries/ets.ts:387 EtsResult.loglik  <- Number of estimated parameters (smoothing parameters and initial states). /
+src/timeseries/ets.ts:388 EtsResult.sigma2  <- Number of estimated parameters (smoothing parameters and initial states). /
+src/timeseries/ets.ts:389 EtsResult.fitted  <- Number of estimated parameters (smoothing parameters and initial states). /
+src/timeseries/ets.ts:390 EtsResult.states  <- Number of estimated parameters (smoothing parameters and initial states). /
+src/timeseries/ets.ts:391 EtsResult.x  <- Number of estimated parameters (smoothing parameters and initial states). /
+src/timeseries/ets.ts:392 EtsResult.lambda  <- Number of estimated parameters (smoothing parameters and initial states). /
+src/timeseries/ets.ts:393 EtsResult.biasadj  <- Number of estimated parameters (smoothing parameters and initial states). /
+src/timeseries/forecastSimple.ts:35 SimpleForecast.fitted  <- A forecast with intervals and the in-sample fit.  @category Time series / export interface SimpleForecast {
+src/timeseries/autoArima.ts:26 AutoArimaOptions.d  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:27 AutoArimaOptions.D  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:28 AutoArimaOptions.maxP  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:29 AutoArimaOptions.maxQ  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:30 AutoArimaOptions.maxSeasonalP  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:31 AutoArimaOptions.maxSeasonalQ  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:32 AutoArimaOptions.maxOrder  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:33 AutoArimaOptions.maxD  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:34 AutoArimaOptions.maxSeasonalD  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:35 AutoArimaOptions.startP  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:36 AutoArimaOptions.startQ  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:37 AutoArimaOptions.startSeasonalP  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:38 AutoArimaOptions.startSeasonalQ  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:39 AutoArimaOptions.stationary  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:40 AutoArimaOptions.seasonal  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:41 AutoArimaOptions.ic  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:42 AutoArimaOptions.stepwise  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:43 AutoArimaOptions.nmodels  <- Options of {@link autoArima}.  @category Time series / export interface AutoArimaOptions {
+src/timeseries/autoArima.ts:46 AutoArimaOptions.allowdrift  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:47 AutoArimaOptions.allowmean  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:48 AutoArimaOptions.lambda  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:49 AutoArimaOptions.biasadj  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:50 AutoArimaOptions.test  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:51 AutoArimaOptions.seasonalTest  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:52 AutoArimaOptions.alpha  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:53 AutoArimaOptions.xreg  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:54 AutoArimaOptions.xregNames  <- Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. /
+src/timeseries/autoArima.ts:64 AutoArimaTraceEntry.seasonal  <- One model of the search (forecast's trace).  @category Time series / export interface AutoArimaTraceEntry {
+src/timeseries/autoArima.ts:65 AutoArimaTraceEntry.constant  <- One model of the search (forecast's trace).  @category Time series / export interface AutoArimaTraceEntry {
+src/timeseries/statsTs.ts:162 ArResult.ar  <- Result of {@link ar}.  @category Time series / export interface ArResult {
+src/timeseries/statsTs.ts:163 ArResult.varPred  <- Result of {@link ar}.  @category Time series / export interface ArResult {
+src/timeseries/statsTs.ts:164 ArResult.xMean  <- Result of {@link ar}.  @category Time series / export interface ArResult {
+src/timeseries/statsTs.ts:169 ArResult.partialacf  <- aic minus its minimum, for orders 0..orderMax. /
+src/timeseries/statsTs.ts:170 ArResult.residuals  <- aic minus its minimum, for orders 0..orderMax. /
+src/timeseries/statsTs.ts:171 ArResult.method  <- aic minus its minimum, for orders 0..orderMax. /
+src/timeseries/statsTs.ts:172 ArResult.orderMax  <- aic minus its minimum, for orders 0..orderMax. /
+src/timeseries/forecastDispatch.ts:36 StlmResult.residuals  <- The in-sample fit on the original scale. /
+src/timeseries/forecastDispatch.ts:37 StlmResult.frequency  <- The in-sample fit on the original scale. /
+src/timeseries/forecastDispatch.ts:38 StlmResult.lambda  <- The in-sample fit on the original scale. /
+src/timeseries/forecastDispatch.ts:39 StlmResult.biasadj  <- The in-sample fit on the original scale. /
+src/timeseries/holtWinters.ts:28 HoltWintersOptions.beta  <- Given, or estimated when undefined; `false` for beta / gamma leaves that component out. /
+src/timeseries/holtWinters.ts:29 HoltWintersOptions.gamma  <- Given, or estimated when undefined; `false` for beta / gamma leaves that component out. /
+src/timeseries/holtWinters.ts:30 HoltWintersOptions.seasonal  <- Given, or estimated when undefined; `false` for beta / gamma leaves that component out. /
+src/timeseries/holtWinters.ts:31 HoltWintersOptions.startPeriods  <- Given, or estimated when undefined; `false` for beta / gamma leaves that component out. /
+src/timeseries/holtWinters.ts:32 HoltWintersOptions.lStart  <- Given, or estimated when undefined; `false` for beta / gamma leaves that component out. /
+src/timeseries/holtWinters.ts:44 HoltWintersResult.coefficientNames  <- a, b, s1..sf (R's coefficients). /
+src/timeseries/holtWinters.ts:45 HoltWintersResult.SSE  <- a, b, s1..sf (R's coefficients). /
+src/timeseries/holtWinters.ts:50 HoltWintersResult.seasonal  <- The time index (0-based) of the first fitted value. /
+src/timeseries/holtWinters.ts:51 HoltWintersResult.frequency  <- The time index (0-based) of the first fitted value. /
+src/timeseries/holtWinters.ts:52 HoltWintersResult.x  <- The time index (0-based) of the first fitted value. /
+src/timeseries/forecastArima.ts:117 ForecastArimaOptions.seasonal  <- Options of {@link forecastArima}.  @category Time series / export interface ForecastArimaOptions {
+src/timeseries/forecastArima.ts:118 ForecastArimaOptions.frequency  <- Options of {@link forecastArima}.  @category Time series / export interface ForecastArimaOptions {
+src/timeseries/forecastArima.ts:119 ForecastArimaOptions.xreg  <- Options of {@link forecastArima}.  @category Time series / export interface ForecastArimaOptions {
+src/timeseries/forecastArima.ts:120 ForecastArimaOptions.xregNames  <- Options of {@link forecastArima}.  @category Time series / export interface ForecastArimaOptions {
+src/timeseries/forecastArima.ts:121 ForecastArimaOptions.includeMean  <- Options of {@link forecastArima}.  @category Time series / export interface ForecastArimaOptions {
+src/timeseries/forecastArima.ts:122 ForecastArimaOptions.includeDrift  <- Options of {@link forecastArima}.  @category Time series / export interface ForecastArimaOptions {
+src/timeseries/forecastArima.ts:123 ForecastArimaOptions.includeConstant  <- Options of {@link forecastArima}.  @category Time series / export interface ForecastArimaOptions {
+src/timeseries/forecastArima.ts:126 ForecastArimaOptions.biasadj  <- A Box-Cox lambda, or "auto" for {@link boxCoxLambda}. /
+src/timeseries/forecastArima.ts:127 ForecastArimaOptions.method  <- A Box-Cox lambda, or "auto" for {@link boxCoxLambda}. /
+src/timeseries/forecastArima.ts:140 ForecastArimaResult.aicc  <- stats' MLE of the innovations variance. /
+src/timeseries/forecastArima.ts:141 ForecastArimaResult.bic  <- stats' MLE of the innovations variance. /
+src/timeseries/forecastArima.ts:142 ForecastArimaResult.lambda  <- stats' MLE of the innovations variance. /
+src/timeseries/forecastArima.ts:143 ForecastArimaResult.biasadj  <- stats' MLE of the innovations variance. /
+src/timeseries/forecastArima.ts:212 ForecastResult.lower  <- Result of {@link forecast}.  @category Time series / export interface ForecastResult {
+src/timeseries/forecastArima.ts:213 ForecastResult.upper  <- Result of {@link forecast}.  @category Time series / export interface ForecastResult {
+src/timeseries/forecastArima.ts:214 ForecastResult.level  <- Result of {@link forecast}.  @category Time series / export interface ForecastResult {
+src/timeseries/forecastArima.ts:215 ForecastResult.method  <- Result of {@link forecast}.  @category Time series / export interface ForecastResult {
+src/linalg/matrix.ts:26 Mat.ncol  <- Column-major matrix. Element (i, j) is data[i + j nrow] / export interface Mat {
+src/linalg/matrix.ts:27 Mat.data  <- Column-major matrix. Element (i, j) is data[i + j nrow] / export interface Mat {
+src/plot/meta.ts:215 NetgraphInput.studlab  <- The comparisons netgraph needs from a {@link netmeta} fit.  @category Plot data / export interface NetgraphInput {
+src/plot/meta.ts:216 NetgraphInput.treat1  <- The comparisons netgraph needs from a {@link netmeta} fit.  @category Plot data / export interface NetgraphInput {
+src/plot/meta.ts:217 NetgraphInput.treat2  <- The comparisons netgraph needs from a {@link netmeta} fit.  @category Plot data / export interface NetgraphInput {
+src/plot/ordinal.ts:28 OrdinalProbDataOptions.to  <- The range of the covariate. Default: the data's range. /
+src/plot/ordinal.ts:43 OrdinalProbRow.category  <- One row of the curves: the value of the variable, the category and its probability (with a band for clm).  @category Plot data / e
+src/plot/ordinal.ts:44 OrdinalProbRow.prob  <- One row of the curves: the value of the variable, the category and its probability (with a band for clm).  @category Plot data / e
+src/plot/ordinal.ts:45 OrdinalProbRow.lower  <- One row of the curves: the value of the variable, the category and its probability (with a band for clm).  @category Plot data / e
+src/plot/ordinal.ts:46 OrdinalProbRow.upper  <- One row of the curves: the value of the variable, the category and its probability (with a band for clm).  @category Plot data / e
+src/plot/survival.ts:45 SurvStepRow.ymax  <- The lower and upper confidence limits (NaN where there are none). /
+src/integrate/quadpack.ts:20 QuadResult.abserr  <- Result of dqagse / dqagie / export interface QuadResult {
+src/meta/rmaGlmm.ts:47 RmaGlmmOptions.n1i  <- 2x2 tables (OR): ai, bi, ci, di, or ai, ci with n1i, n2i. /
+src/meta/rmaGlmm.ts:54 RmaGlmmOptions.data  <- Moderators: a one-sided formula (with `data`), a vector or a matrix. /
+src/meta/rmaGlmm.ts:55 RmaGlmmOptions.intercept  <- Moderators: a one-sided formula (with `data`), a vector or a matrix. /
+src/meta/rmaGlmm.ts:64 RmaGlmmOptions.test  <- UM.RS: correlated random study and group effects (default false). /
+src/meta/rmaGlmm.ts:65 RmaGlmmOptions.level  <- UM.RS: correlated random study and group effects (default false). /
+src/meta/rmaGlmm.ts:66 RmaGlmmOptions.btt  <- UM.RS: correlated random study and group effects (default false). /
+src/meta/rmaGlmm.ts:82 RmaGlmmResult.names  <- Result of {@link rmaGlmm}. @category Meta-analysis / export interface RmaGlmmResult {
+src/meta/rmaGlmm.ts:88 RmaGlmmResult.I2  <- The Wald-type and likelihood-ratio tests of (residual) heterogeneity (saturated against equal effects). /
+src/meta/rmaGlmm.ts:89 RmaGlmmResult.k  <- The Wald-type and likelihood-ratio tests of (residual) heterogeneity (saturated against equal effects). /
+src/meta/rmaGlmm.ts:92 RmaGlmmResult.warnings  <- The Wald-type and likelihood-ratio tests of (residual) heterogeneity (saturated against equal effects). /
+src/meta/ranktest.ts:32 RanktestResult.warnings  <- Whether the p-value is exact. /
+src/meta/rmaMv.ts:66 RmaMvOptions.phi  <- As tau2 and rho, for the second inner | outer term. /
+src/meta/rmaMv.ts:97 RmaMvResult.k  <- The test of (residual) heterogeneity (with V only) and the omnibus test of the coefficients in btt. /
+src/meta/rmaMv.ts:101 RmaMvResult.yi  <- The optimiser's iterations. /
+src/meta/rmaMv.ts:102 RmaMvResult.warnings  <- The optimiser's iterations. /
+src/meta/rmaMv.ts:117 RmaMvModel.y  <- the data as given (for refits) /
+src/meta/rmaMv.ts:118 RmaMvModel.sigma2Terms  <- the data as given (for refits) /
+src/meta/vcalc.ts:32 VcalcOptions.w1  <- The groups of the two conditions of contrast-type estimates, and their sizes (or inverse-variance weights). /
+src/meta/netmeta.ts:53 NetmetaResult.k  <- The result of {@link netmeta} (R's element names).  @category Meta-analysis / export interface NetmetaResult {
+src/meta/netmeta.ts:373 NetcombResult.trts  <- The result of {@link netcomb} / {@link discomb}.  @category Meta-analysis / export interface NetcombResult {
+src/meta/rmaMvProfile.ts:114 ConfintRmaMvResult.level  <- Result of {@link confintRmaMv}: one row per component. @category Meta-analysis / export interface ConfintRmaMvResult {
+src/meta/rmaRobust.ts:36 RobustRmaResult.warnings  <- Number of clusters, and the number of estimates per cluster (smallest and largest). /
+src/meta/rmaMh.ts:46 RmaTableOptions.n1i  <- The 2x2 tables: events and non-events of group 1 (ai, bi) and group 2 (ci, di); or ai, ci with n1i, n2i. /
+src/meta/rmaMh.ts:83 RmaMhResult.measure  <- Result of {@link rmaMh} and {@link rmaPeto}. @category Meta-analysis / export interface RmaMhResult {
+src/meta/rmaMh.ts:100 RmaMhResult.warnings  <- The finite study estimates and variances (of the tables kept), and all of them (NaN where not finite). /
+src/meta/metagen.ts:67 MetaResult.tau2  <- Degrees of freedom of the random interval (k - 1 with Hartung-Knapp, else null). /
+src/meta/metagen.ts:68 MetaResult.H  <- Degrees of freedom of the random interval (k - 1 with Hartung-Knapp, else null). /
+src/models/modelMatrix.ts:157 Design.frame  <- A model matrix with what the fits need. / export interface Design {
+src/models/modelMatrix.ts:160 Design.colNames  <- The model matrix (array of rows) /
+src/models/modelMatrix.ts:161 Design.assign  <- The model matrix (array of rows) /
+src/models/modelMatrix.ts:164 Design.warnings  <- The response's values (rows kept), if the formula has one /
+src/models/modelMatrix.ts:182 DesignOptions.weights  <- A contrast per factor, as {@link ModelMatrixOptions.contrasts} (`contr.poly` too) /
+src/models/modelMatrix.ts:183 DesignOptions.dropUnusedLevels  <- A contrast per factor, as {@link ModelMatrixOptions.contrasts} (`contr.poly` too) /
+src/models/modelMatrix.ts:210 EvaluatedCalls.matrices  <- A data frame with the values of the calls of a formula added as columns (and matrices), as R's model.frame / export interface Eval
+src/models/modelMatrix.ts:211 EvaluatedCalls.levels  <- A data frame with the values of the calls of a formula added as columns (and matrices), as R's model.frame / export interface Eval
+src/models/modelMatrix.ts:212 EvaluatedCalls.state  <- A data frame with the values of the calls of a formula added as columns (and matrices), as R's model.frame / export interface Eval
+src/models/modelMatrix.ts:213 EvaluatedCalls.warnings  <- A data frame with the values of the calls of a formula added as columns (and matrices), as R's model.frame / export interface Eval
+src/models/mixedStructure.ts:60 SparseColumn.values  <- A sparse column: the rows (0-based, increasing) of its nonzero entries and their values. / export interface SparseColumn {
+src/models/mixedStructure.ts:66 CovarianceFactorEntry.col  <- An entry of Λ_θ (0-based row and column), which holds θ[theta]. / export interface CovarianceFactorEntry {
+src/models/mixedStructure.ts:67 CovarianceFactorEntry.theta  <- An entry of Λ_θ (0-based row and column), which holds θ[theta]. / export interface CovarianceFactorEntry {
+src/models/lmerAnova.ts:209 ComparedModel.link  <- The family and link (lmer: gaussian, identity) /
+src/models/scaledTables.ts:9 ScaledTable.rowNames  <- A table with the columns of the returned one, its sums of squares in the units of the fit / export interface ScaledTable {
+src/models/scaledTables.ts:10 ScaledTable.table  <- A table with the columns of the returned one, its sums of squares in the units of the fit / export interface ScaledTable {
+src/models/competingRisks.ts:31 CumincCurve.group  <- A cumulative-incidence curve, represented by its step-function corners. @category Survival analysis / export interface CumincCurve
+src/models/competingRisks.ts:32 CumincCurve.cause  <- A cumulative-incidence curve, represented by its step-function corners. @category Survival analysis / export interface CumincCurve
+src/models/competingRisks.ts:33 CumincCurve.time  <- A cumulative-incidence curve, represented by its step-function corners. @category Survival analysis / export interface CumincCurve
+src/models/competingRisks.ts:34 CumincCurve.est  <- A cumulative-incidence curve, represented by its step-function corners. @category Survival analysis / export interface CumincCurve
+src/models/competingRisks.ts:35 CumincCurve.var  <- A cumulative-incidence curve, represented by its step-function corners. @category Survival analysis / export interface CumincCurve
+src/models/competingRisks.ts:43 CumincTest.stat  <- One cause's Gray test across the groups. @category Survival analysis / export interface CumincTest {
+src/models/competingRisks.ts:44 CumincTest.df  <- One cause's Gray test across the groups. @category Survival analysis / export interface CumincTest {
+src/models/competingRisks.ts:45 CumincTest.pValue  <- One cause's Gray test across the groups. @category Survival analysis / export interface CumincTest {
+src/models/competingRisks.ts:67 CumincResult.tests  <- Result of {@link cuminc}. @category Survival analysis / export interface CumincResult {
+src/models/competingRisks.ts:68 CumincResult.warnings  <- Result of {@link cuminc}. @category Survival analysis / export interface CumincResult {
+src/models/competingRisks.ts:76 TimepointsResult.times  <- Result of {@link timepoints}. @category Survival analysis / export interface TimepointsResult {
+src/models/competingRisks.ts:77 TimepointsResult.est  <- Result of {@link timepoints}. @category Survival analysis / export interface TimepointsResult {
+src/models/competingRisks.ts:78 TimepointsResult.var  <- Result of {@link timepoints}. @category Survival analysis / export interface TimepointsResult {
+src/models/competingRisks.ts:425 CrrResult.names  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:426 CrrResult.var  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:427 CrrResult.se  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:428 CrrResult.z  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:429 CrrResult.pValue  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:430 CrrResult.lower  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:431 CrrResult.upper  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:432 CrrResult.expCoef  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:433 CrrResult.loglik  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:434 CrrResult.loglikNull  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:435 CrrResult.logtest  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:436 CrrResult.score  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:437 CrrResult.inf  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:438 CrrResult.invinf  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:439 CrrResult.converged  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:440 CrrResult.iterations  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:441 CrrResult.n  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:442 CrrResult.nMissing  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:443 CrrResult.uftime  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:444 CrrResult.bfitj  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:445 CrrResult.res  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:446 CrrResult.tfs  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/competingRisks.ts:447 CrrResult.warnings  <- Fine-Gray regression fit. @category Survival analysis / export interface CrrResult {
+src/models/nlsFormula.ts:13 ParsedNlsFormula.responseExpression  <- / Nonlinear model formula parser, expression evaluator, and symbolic derivatives. // Independently derived from elementary calculu
+src/models/nlsFormula.ts:14 ParsedNlsFormula.expression  <- / Nonlinear model formula parser, expression evaluator, and symbolic derivatives. // Independently derived from elementary calculu
+src/models/penalizedCox.ts:19 SparseRow.vals  <- A sparse row of Z: the columns (0-based, among the q random coefficients) and their values / export interface SparseRow {
+src/models/penalizedCox.ts:28 PenalizedCoxData.event  <- Start times of counting-process data /
+src/models/penalizedCox.ts:29 PenalizedCoxData.weight  <- Start times of counting-process data /
+src/models/penalizedCox.ts:42 PenalizedCoxData.efron  <- Number of fixed coefficients /
+src/models/survreg.ts:48 SurvregOptions.offset  <- Options for {@link survreg}. @category Survival analysis / export interface SurvregOptions {
+src/models/survreg.ts:49 SurvregOptions.scale  <- Options for {@link survreg}. @category Survival analysis / export interface SurvregOptions {
+src/models/survreg.ts:54 SurvregOptions.control  <- R's name for `df`: the degrees of freedom of the t distribution (give one of the two). /
+src/models/survreg.ts:55 SurvregOptions.intercept  <- R's name for `df`: the degrees of freedom of the t distribution (give one of the two). /
+src/models/survreg.ts:151 SurvregPredictOptions.p  <- Prediction options for {@link survregPredict}. @category Survival analysis / export interface SurvregPredictOptions {
+src/models/survreg.ts:152 SurvregPredictOptions.newOffset  <- Prediction options for {@link survregPredict}. @category Survival analysis / export interface SurvregPredictOptions {
+src/models/clmm.ts:50 ClmmOptions.contrasts  <- Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries). 
+src/models/clmm.ts:51 ClmmOptions.levels  <- Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries). 
+src/models/clmm.ts:80 ClmmRanef.levels  <- The conditional modes of the random effects of one grouping factor (R's `ranef()` entry) and their conditional variances (R's `con
+src/models/clmm.ts:81 ClmmRanef.columns  <- The conditional modes of the random effects of one grouping factor (R's `ranef()` entry) and their conditional variances (R's `con
+src/models/clmm.ts:95 ClmmResult.link  <- A fitted cumulative link mixed model: R's `clmm` object.  @category Mixed models / export interface ClmmResult {
+src/models/clmm.ts:96 ClmmResult.threshold  <- A fitted cumulative link mixed model: R's `clmm` object.  @category Mixed models / export interface ClmmResult {
+src/models/clmm.ts:97 ClmmResult.nAGQ  <- A fitted cumulative link mixed model: R's `clmm` object.  @category Mixed models / export interface ClmmResult {
+src/models/clmm.ts:100 ClmmResult.coefNames  <- c(alpha, beta) (R's `coef()` without tau). /
+src/models/clmm.ts:101 ClmmResult.alpha  <- c(alpha, beta) (R's `coef()` without tau). /
+src/models/clmm.ts:102 ClmmResult.beta  <- c(alpha, beta) (R's `coef()` without tau). /
+src/models/clmm.ts:107 ClmmResult.varCorr  <- The standard deviations of the random effects, by term. /
+src/models/clmm.ts:108 ClmmResult.ranef  <- The standard deviations of the random effects, by term. /
+src/models/clmm.ts:109 ClmmResult.tJac  <- The standard deviations of the random effects, by term. /
+src/models/clmm.ts:110 ClmmResult.yLevels  <- The standard deviations of the random effects, by term. /
+src/models/clmm.ts:111 ClmmResult.logLik  <- The standard deviations of the random effects, by term. /
+src/models/clmm.ts:114 ClmmResult.nobs  <- Number of parameters: alpha, beta and the variance parameters. /
+src/models/clmm.ts:115 ClmmResult.n  <- Number of parameters: alpha, beta and the variance parameters. /
+src/models/clmm.ts:116 ClmmResult.aic  <- Number of parameters: alpha, beta and the variance parameters. /
+src/models/clmm.ts:117 ClmmResult.bic  <- Number of parameters: alpha, beta and the variance parameters. /
+src/models/clmm.ts:122 ClmmResult.maxGradient  <- The gradient of the log-likelihood at the estimates (numerical, R's parameters). /
+src/models/clmm.ts:123 ClmmResult.condH  <- The gradient of the log-likelihood at the estimates (numerical, R's parameters). /
+src/models/clmm.ts:126 ClmmResult.rows  <- 0: converged; 1: the Hessian is singular or not positive definite (a variance at 0 or not identified). /
+src/models/clmm.ts:127 ClmmResult.warnings  <- 0: converged; 1: the Hessian is singular or not positive definite (a variance at 0 or not identified). /
+src/models/clmm.ts:669 ClmmSummaryResult.columns  <- Table of the coefficients of a cumulative link mixed model.  @category Mixed models / export interface ClmmSummaryResult {
+src/models/clmm.ts:670 ClmmSummaryResult.values  <- Table of the coefficients of a cumulative link mixed model.  @category Mixed models / export interface ClmmSummaryResult {
+src/models/clmm.ts:671 ClmmSummaryResult.varCorr  <- Table of the coefficients of a cumulative link mixed model.  @category Mixed models / export interface ClmmSummaryResult {
+src/models/clmm.ts:672 ClmmSummaryResult.warnings  <- Table of the coefficients of a cumulative link mixed model.  @category Mixed models / export interface ClmmSummaryResult {
+src/models/clmm.ts:709 ClmmVcovResult.columns  <- Covariance of the estimates of a cumulative link mixed model, the variance parameters (`ST1`, ...) in R's parameterisation include
+src/models/clmm.ts:710 ClmmVcovResult.values  <- Covariance of the estimates of a cumulative link mixed model, the variance parameters (`ST1`, ...) in R's parameterisation include
+src/models/clmm.ts:711 ClmmVcovResult.warnings  <- Covariance of the estimates of a cumulative link mixed model, the variance parameters (`ST1`, ...) in R's parameterisation include
+src/models/clmm.ts:756 ClmmPredictResult.columns  <- Predictions of a cumulative link mixed model: one row per row of the data, one column per category (for `class`, the most likely c
+src/models/clmm.ts:759 ClmmPredictResult.warnings  <- prob: P(Y = j); cum.prob: P(Y ≤ j); linear.predictor: θ_j − η (Infinity for the last category); class: one column. /
+src/models/mixedMinimiser.ts:72 MinimiserProblem.diagonal  <- The Hessian on the elements `set` at x (optional; default: central differences of `evaluate`'s gradient with the settings' steps).
+src/models/mixedMinimiser.ts:73 MinimiserProblem.columns  <- The Hessian on the elements `set` at x (optional; default: central differences of `evaluate`'s gradient with the settings' steps).
+src/models/mixedMinimiser.ts:74 MinimiserProblem.settings  <- The Hessian on the elements `set` at x (optional; default: central differences of `evaluate`'s gradient with the settings' steps).
+src/models/mixedMinimiser.ts:95 MinimiserResult.f  <- The result of a local minimisation: the point, its criterion and whether it converged / export interface MinimiserResult {
+src/models/lm.ts:293 LmCore.rssScaled  <- k when the response was fitted scaled by 2^-k, and the residual sum of squares of that scaled fit /
+src/models/mixedDeviance.ts:101 SparseSystem.p  <- What does not depend on θ: the cross-products, Z by rows, the groups of columns and the pattern of the factor / export interface S
+src/models/mixedDeviance.ts:102 SparseSystem.q  <- What does not depend on θ: the cross-products, Z by rows, the groups of columns and the pattern of the factor / export interface S
+src/models/mixedDeviance.ts:111 SparseSystem.termTheta  <- For each term: nc, and the index into θ of each element of T_k (nc × nc, column-major; −1 above the diagonal) /
+src/models/mixedDeviance.ts:118 SparseSystem.blockRow  <- Z'Z by blocks, lower part: the blocks of column group h are blockStart[h] .. blockStart[h + 1] − 1, the diagonal block first, then
+src/models/mixedDeviance.ts:119 SparseSystem.blockValueStart  <- Z'Z by blocks, lower part: the blocks of column group h are blockStart[h] .. blockStart[h + 1] − 1, the diagonal block first, then
+src/models/mixedDeviance.ts:120 SparseSystem.zz  <- Z'Z by blocks, lower part: the blocks of column group h are blockStart[h] .. blockStart[h + 1] − 1, the diagonal block first, then
+src/models/mixedDeviance.ts:129 SparseSystem.rowCols  <- The nonzero entries of Z by rows: the columns and the values of row i are at rowStart[i] .. rowStart[i + 1] − 1 /
+src/models/mixedDeviance.ts:130 SparseSystem.rowValues  <- The nonzero entries of Z by rows: the columns and the values of row i are at rowStart[i] .. rowStart[i + 1] − 1 /
+src/models/mixedDeviance.ts:133 SparseSystem.colRows  <- The pattern of L by columns: the rows of column j at colStart[j] .. colStart[j + 1] − 1, the diagonal first /
+src/models/mixedDeviance.ts:136 SparseSystem.rowListCol  <- The entries L[j, k], k < j, of row j: their columns k (increasing) and positions in colRows, at rowListStart[j] .. /
+src/models/mixedDeviance.ts:137 SparseSystem.rowListPos  <- The entries L[j, k], k < j, of row j: their columns k (increasing) and positions in colRows, at rowListStart[j] .. /
+src/models/mixedDeviance.ts:669 PlsState.t  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:670 PlsState.l  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:671 PlsState.cx  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:672 PlsState.rx  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:673 PlsState.ws  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:674 PlsState.xResiduals  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:675 PlsState.res  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:676 PlsState.uv  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:677 PlsState.beta  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/mixedDeviance.ts:678 PlsState.b  <- The state of the penalised least-squares solution at a given θ (internal): the system of the structure, the blocks T_k, the sparse
+src/models/clmCore.ts:152 CategoryTerms.ru  <- The terms of the derivatives of log P, P = F(η_u) − F(η_l): r = f(η)/P and g = f'(η)/P at both ends (0 at an infinite end), so tha
+src/models/clmCore.ts:153 CategoryTerms.rl  <- The terms of the derivatives of log P, P = F(η_u) − F(η_l): r = f(η)/P and g = f'(η)/P at both ends (0 at an infinite end), so tha
+src/models/clmCore.ts:154 CategoryTerms.gu  <- The terms of the derivatives of log P, P = F(η_u) − F(η_l): r = f(η)/P and g = f'(η)/P at both ends (0 at an infinite end), so tha
+src/models/clmCore.ts:155 CategoryTerms.gl  <- The terms of the derivatives of log P, P = F(η_u) − F(η_l): r = f(η)/P and g = f'(η)/P at both ends (0 at an infinite end), so tha
+src/models/clmCore.ts:266 ClmProblem.offset  <- The scale model matrix, without an intercept /
+src/models/clmCore.ts:267 ClmProblem.scaleOffset  <- The scale model matrix, without an intercept /
+src/models/clmCore.ts:268 ClmProblem.weights  <- The scale model matrix, without an intercept /
+src/models/clmCore.ts:274 ClmEvaluation.gradient  <- The negative log-likelihood (Infinity where a probability is 0) /
+src/models/clmCore.ts:275 ClmEvaluation.hessian  <- The negative log-likelihood (Infinity where a probability is 0) /
+src/models/clmCore.ts:382 NewtonResult.evaluation  <- The extreme eigenvalues of a symmetric matrix / export function eigenRange(H: readonly (readonly number[])[]): { min: number; max:
+src/models/mixedDerivatives.ts:62 VarparDerivatives.prssGradient  <- The derivatives of Φ (the log determinants) and of r² in θ, and r² /
+src/models/mixedDerivatives.ts:63 VarparDerivatives.prss  <- The derivatives of Φ (the log determinants) and of r² in θ, and r² /
+src/models/metaAnalysis.ts:55 EscalcOptions.m1i  <- Options for {@link escalc}. @category Meta-analysis / export interface EscalcOptions {
+src/models/metaAnalysis.ts:56 EscalcOptions.m2i  <- Options for {@link escalc}. @category Meta-analysis / export interface EscalcOptions {
+src/models/metaAnalysis.ts:57 EscalcOptions.ri  <- Options for {@link escalc}. @category Meta-analysis / export interface EscalcOptions {
+src/models/metaAnalysis.ts:62 EscalcOptions.add  <- Events, non-events (or `ni`, the group sizes) and person-times of single groups (PLO, IRLN). /
+src/models/metaAnalysis.ts:79 ModeratorMatrix.columns  <- A moderator matrix with optional column and row names. @category Meta-analysis / export interface ModeratorMatrix extends Record<s
+src/models/metaAnalysis.ts:80 ModeratorMatrix.dim  <- A moderator matrix with optional column and row names. @category Meta-analysis / export interface ModeratorMatrix extends Record<s
+src/models/metaAnalysis.ts:81 ModeratorMatrix.rowNames  <- A moderator matrix with optional column and row names. @category Meta-analysis / export interface ModeratorMatrix extends Record<s
+src/models/metaAnalysis.ts:82 ModeratorMatrix.colNames  <- A moderator matrix with optional column and row names. @category Meta-analysis / export interface ModeratorMatrix extends Record<s
+src/models/metaAnalysis.ts:89 RmaOptions.mods  <- Options for {@link rma}. @category Meta-analysis / export interface RmaOptions {
+src/models/metaAnalysis.ts:90 RmaOptions.data  <- Options for {@link rma}. @category Meta-analysis / export interface RmaOptions {
+src/models/metaAnalysis.ts:91 RmaOptions.intercept  <- Options for {@link rma}. @category Meta-analysis / export interface RmaOptions {
+src/models/metaAnalysis.ts:92 RmaOptions.test  <- Options for {@link rma}. @category Meta-analysis / export interface RmaOptions {
+src/models/metaAnalysis.ts:93 RmaOptions.level  <- Options for {@link rma}. @category Meta-analysis / export interface RmaOptions {
+src/models/metaAnalysis.ts:94 RmaOptions.control  <- Options for {@link rma}. @category Meta-analysis / export interface RmaOptions {
+src/models/metaAnalysis.ts:101 NumericMatrix.rowNames  <- A numeric matrix with its dimensions and dimnames. @category Meta-analysis / export interface NumericMatrix extends Record<string,
+src/models/metaAnalysis.ts:102 NumericMatrix.colNames  <- A numeric matrix with its dimensions and dimnames. @category Meta-analysis / export interface NumericMatrix extends Record<string,
+src/models/metaAnalysis.ts:103 NumericMatrix.rows  <- A numeric matrix with its dimensions and dimnames. @category Meta-analysis / export interface NumericMatrix extends Record<string,
+src/models/metaAnalysis.ts:112 RmaResult.R2  <- Fitted meta-analysis model returned by {@link rma}. @category Meta-analysis / export interface RmaResult {
+src/models/metaAnalysis.ts:113 RmaResult.yi  <- Fitted meta-analysis model returned by {@link rma}. @category Meta-analysis / export interface RmaResult {
+src/models/metaAnalysis.ts:114 RmaResult.level  <- Fitted meta-analysis model returned by {@link rma}. @category Meta-analysis / export interface RmaResult {
+src/models/emmOrdinal.ts:46 OrdinalRows.n  <- The rows of the three model matrices of new data in R's coefficients (kept columns only) / export interface OrdinalRows {
+src/models/emmOrdinal.ts:47 OrdinalRows.s  <- The rows of the three model matrices of new data in R's coefficients (kept columns only) / export interface OrdinalRows {
+src/models/emmOrdinal.ts:48 OrdinalRows.offset  <- The rows of the three model matrices of new data in R's coefficients (kept columns only) / export interface OrdinalRows {
+src/models/emmOrdinal.ts:49 OrdinalRows.sOffset  <- The rows of the three model matrices of new data in R's coefficients (kept columns only) / export interface OrdinalRows {
+src/models/emmOrdinal.ts:55 OrdinalInfo.link  <- What the grid needs from an ordinal fit / export interface OrdinalInfo {
+src/models/emmOrdinal.ts:60 OrdinalInfo.categories  <- The response's name and its categories /
+src/models/emmOrdinal.ts:63 OrdinalInfo.a  <- The threshold structure (rows thresholds) and the number of its parameters /
+src/models/emmOrdinal.ts:66 OrdinalInfo.betaAt  <- Positions in the coefficient vector of alpha (set c, parameter q), beta (r) and zeta (t) /
+src/models/emmOrdinal.ts:67 OrdinalInfo.zetaAt  <- Positions in the coefficient vector of alpha (set c, parameter q), beta (r) and zeta (t) /
+src/models/emmOrdinal.ts:68 OrdinalInfo.nN  <- Positions in the coefficient vector of alpha (set c, parameter q), beta (r) and zeta (t) /
+src/models/emmOrdinal.ts:69 OrdinalInfo.pX  <- Positions in the coefficient vector of alpha (set c, parameter q), beta (r) and zeta (t) /
+src/models/emmOrdinal.ts:70 OrdinalInfo.pS  <- Positions in the coefficient vector of alpha (set c, parameter q), beta (r) and zeta (t) /
+src/models/clm.ts:78 ClmResult.link  <- The nominal formula, if any. /
+src/models/clm.ts:79 ClmResult.threshold  <- The nominal formula, if any. /
+src/models/clm.ts:108 ClmResult.aic  <- The number of rows used (R's `n`). /
+src/models/clm.ts:109 ClmResult.bic  <- The number of rows used (R's `n`). /
+src/models/clm.ts:124 ClmResult.warnings  <- 0-based indices of the rows of `data` used. /
+src/models/clm.ts:644 ClmSummaryResult.columns  <- Coefficient names (R's order: alpha, beta, zeta; aliased rows included, NaN). /
+src/models/clm.ts:645 ClmSummaryResult.values  <- Coefficient names (R's order: alpha, beta, zeta; aliased rows included, NaN). /
+src/models/clm.ts:650 ClmSummaryResult.warnings  <- R's convergence code and message. /
+src/models/clm.ts:693 ClmVcovResult.columns  <- Covariance matrix of the estimated coefficients of a cumulative link model (aliased ones left out).  @category Regression / export
+src/models/clm.ts:694 ClmVcovResult.values  <- Covariance matrix of the estimated coefficients of a cumulative link model (aliased ones left out).  @category Regression / export
+src/models/clm.ts:695 ClmVcovResult.warnings  <- Covariance matrix of the estimated coefficients of a cumulative link model (aliased ones left out).  @category Regression / export
+src/models/clm.ts:747 ClmPredictResult.seFit  <- `prob`: the probabilities; `class`: the most likely categories. /
+src/models/clm.ts:748 ClmPredictResult.lwr  <- `prob`: the probabilities; `class`: the most likely categories. /
+src/models/clm.ts:749 ClmPredictResult.upr  <- `prob`: the probabilities; `class`: the most likely categories. /
+src/models/clm.ts:752 ClmPredictResult.cprob2  <- `cum.prob`: P(Y ≤ j) and P(Y ≤ j − 1). /
+src/models/clm.ts:753 ClmPredictResult.seCprob1  <- `cum.prob`: P(Y ≤ j) and P(Y ≤ j − 1). /
+src/models/clm.ts:754 ClmPredictResult.seCprob2  <- `cum.prob`: P(Y ≤ j) and P(Y ≤ j − 1). /
+src/models/clm.ts:757 ClmPredictResult.eta2  <- `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). /
+src/models/clm.ts:758 ClmPredictResult.seEta1  <- `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). /
+src/models/clm.ts:759 ClmPredictResult.seEta2  <- `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). /
+src/models/clm.ts:760 ClmPredictResult.lwr1  <- `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). /
+src/models/clm.ts:761 ClmPredictResult.lwr2  <- `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). /
+src/models/clm.ts:762 ClmPredictResult.upr1  <- `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). /
+src/models/clm.ts:763 ClmPredictResult.upr2  <- `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). /
+src/models/clm.ts:764 ClmPredictResult.warnings  <- `linear.predictor`: η_j and η_{j−1} (±Infinity at the outer categories). /
+src/models/clm.ts:965 ClmAnovaResult.heading  <- The table (NaN where R prints NA). /
+src/models/clm.ts:966 ClmAnovaResult.warnings  <- The table (NaN where R prints NA). /
+src/models/clm.ts:976 OrdinalLikelihoodFit.edf  <- A clm or clmm fit's likelihood summary, for the likelihood-ratio table  @category Regression / export interface OrdinalLikelihoodF
+src/models/clm.ts:977 OrdinalLikelihoodFit.nobs  <- A clm or clmm fit's likelihood summary, for the likelihood-ratio table  @category Regression / export interface OrdinalLikelihoodF
+src/models/clm.ts:978 OrdinalLikelihoodFit.formula  <- A clm or clmm fit's likelihood summary, for the likelihood-ratio table  @category Regression / export interface OrdinalLikelihoodF
+src/models/clm.ts:1109 ClmConfintResult.columns  <- Confidence intervals of a cumulative link model.  @category Regression / export interface ClmConfintResult {
+src/models/clm.ts:1110 ClmConfintResult.values  <- Confidence intervals of a cumulative link model.  @category Regression / export interface ClmConfintResult {
+src/models/clm.ts:1111 ClmConfintResult.warnings  <- Confidence intervals of a cumulative link model.  @category Regression / export interface ClmConfintResult {
+src/models/clm.ts:1227 ClmTestResult.columns  <- Likelihood-ratio tests of terms added to the nominal or scale part of a cumulative link model.  @category Regression / export inte
+src/models/clm.ts:1228 ClmTestResult.values  <- Likelihood-ratio tests of terms added to the nominal or scale part of a cumulative link model.  @category Regression / export inte
+src/models/clm.ts:1229 ClmTestResult.heading  <- Likelihood-ratio tests of terms added to the nominal or scale part of a cumulative link model.  @category Regression / export inte
+src/models/clm.ts:1230 ClmTestResult.warnings  <- Likelihood-ratio tests of terms added to the nominal or scale part of a cumulative link model.  @category Regression / export inte
+src/models/emmGrid.ts:72 EmmModel.covExp  <- The covariance is V_ab = sd² 2^(−e_a − e_b) cov_ab with e = `covExp` (the scale kept apart, so that the squares of extreme scales 
+src/models/emmGrid.ts:73 EmmModel.sd  <- The covariance is V_ab = sd² 2^(−e_a − e_b) cov_ab with e = `covExp` (the scale kept apart, so that the squares of extreme scales 
+src/models/emmGrid.ts:92 EmmModel.responseTransform  <- The link (glm, glmer) and the response transformation, outermost last /
+src/models/emmGrid.ts:99 EmmModel.fn  <- The residual SD (for lm and lmer), else NaN /
+src/models/survivalFormula.ts:199 SurvFrameOptions.contrasts  <- Options of the formula frame / export interface SurvFrameOptions {
+src/models/survivalFormula.ts:211 SurvFrame.time  <- A survival formula read into arrays (rows with a missing value dropped) / export interface SurvFrame {
+src/models/survivalFormula.ts:212 SurvFrame.status  <- A survival formula read into arrays (rows with a missing value dropped) / export interface SurvFrame {
+src/models/survivalFormula.ts:213 SurvFrame.start  <- A survival formula read into arrays (rows with a missing value dropped) / export interface SurvFrame {
+src/models/survivalFormula.ts:216 SurvFrame.intercept  <- The model matrix without the intercept column (and whether the formula has an intercept) /
+src/models/survivalFormula.ts:217 SurvFrame.colNames  <- The model matrix without the intercept column (and whether the formula has an intercept) /
+src/models/survivalFormula.ts:220 SurvFrame.termLabels  <- The term of each column (1-based, as R's assign) /
+src/models/survivalFormula.ts:231 SurvFrame.weights  <- The strata() terms crossed into one call (for new data) /
+src/models/survivalFormula.ts:232 SurvFrame.design  <- The strata() terms crossed into one call (for new data) /
+src/models/survivalFormula.ts:237 SurvFrame.data  <- The right-hand side of the model matrix (dot expanded), for predictions /
+src/models/survivalFormula.ts:409 SurvFormulaInfo.termLabels  <- What the formula fits of survival keep (not enumerable) / export interface SurvFormulaInfo {
+src/models/survivalFormula.ts:410 SurvFormulaInfo.assign  <- What the formula fits of survival keep (not enumerable) / export interface SurvFormulaInfo {
+src/models/survivalFormula.ts:411 SurvFormulaInfo.strataNames  <- What the formula fits of survival keep (not enumerable) / export interface SurvFormulaInfo {
+src/models/survivalFormula.ts:412 SurvFormulaInfo.strataCall  <- What the formula fits of survival keep (not enumerable) / export interface SurvFormulaInfo {
+src/models/glmerDeviance.ts:405 GaussHermiteRule.weights  <- A Gauss-Hermite rule for the standard normal density: nodes in increasing order and their weights (sum 1). / export interface Gaus
+src/models/sandwich.ts:238 ScaledVcov.exp  <- A covariance in units of powers of 2: V_ab = mant_ab 2^(exp_a + exp_b). Kept by the matrix returned (whose entries are those value
+src/models/lmerTest.ts:46 LmerSatterthwaite.hessian  <- The Satterthwaite quantities of a fit (internal): the variance parameters varpar = (θ, σ), the Hessian H of the deviance in them w
+src/models/lmerTest.ts:47 LmerSatterthwaite.hessianEigenvalues  <- The Satterthwaite quantities of a fit (internal): the variance parameters varpar = (θ, σ), the Hessian H of the deviance in them w
+src/models/lmerTest.ts:48 LmerSatterthwaite.vcovVarpar  <- The Satterthwaite quantities of a fit (internal): the variance parameters varpar = (θ, σ), the Hessian H of the deviance in them w
+src/models/lmerTest.ts:49 LmerSatterthwaite.beta  <- The Satterthwaite quantities of a fit (internal): the variance parameters varpar = (θ, σ), the Hessian H of the deviance in them w
+src/models/lmerTest.ts:50 LmerSatterthwaite.sigma  <- The Satterthwaite quantities of a fit (internal): the variance parameters varpar = (θ, σ), the Hessian H of the deviance in them w
+src/models/lmerTest.ts:51 LmerSatterthwaite.vcov  <- The Satterthwaite quantities of a fit (internal): the variance parameters varpar = (θ, σ), the Hessian H of the deviance in them w
+src/models/lmerTest.ts:52 LmerSatterthwaite.jacobian  <- The Satterthwaite quantities of a fit (internal): the variance parameters varpar = (θ, σ), the Hessian H of the deviance in them w
+src/models/lmerTest.ts:53 LmerSatterthwaite.warnings  <- The Satterthwaite quantities of a fit (internal): the variance parameters varpar = (θ, σ), the Hessian H of the deviance in them w
+src/models/lmerTest.ts:183 TRow.stdError  <- The one-dimensional test of a contrast l (internal) / export interface TRow {
+src/models/lmerTest.ts:184 TRow.df  <- The one-dimensional test of a contrast l (internal) / export interface TRow {
+src/models/lmerTest.ts:185 TRow.tValue  <- The one-dimensional test of a contrast l (internal) / export interface TRow {
+src/models/lmerTest.ts:186 TRow.pValue  <- The one-dimensional test of a contrast l (internal) / export interface TRow {
+src/models/lmerTest.ts:216 LmerFRow.meanSq  <- One row of an F table (internal): lmerTest's `Sum Sq`, `Mean Sq`, `NumDF`, `DenDF`, `F value`, `Pr(>F)` / export interface LmerFRo
+src/models/lmerTest.ts:217 LmerFRow.numDF  <- One row of an F table (internal): lmerTest's `Sum Sq`, `Mean Sq`, `NumDF`, `DenDF`, `F value`, `Pr(>F)` / export interface LmerFRo
+src/models/lmerTest.ts:218 LmerFRow.denDF  <- One row of an F table (internal): lmerTest's `Sum Sq`, `Mean Sq`, `NumDF`, `DenDF`, `F value`, `Pr(>F)` / export interface LmerFRo
+src/models/lmerTest.ts:219 LmerFRow.F  <- One row of an F table (internal): lmerTest's `Sum Sq`, `Mean Sq`, `NumDF`, `DenDF`, `F value`, `Pr(>F)` / export interface LmerFRo
+src/models/lmerTest.ts:220 LmerFRow.pValue  <- One row of an F table (internal): lmerTest's `Sum Sq`, `Mean Sq`, `NumDF`, `DenDF`, `F value`, `Pr(>F)` / export interface LmerFRo
+src/models/formulaPredict.ts:19 FormulaModelInfo.intercept  <- The right-hand side with `.` expanded (and without the parts the fit handles itself) /
+src/models/formulaPredict.ts:20 FormulaModelInfo.state  <- The right-hand side with `.` expanded (and without the parts the fit handles itself) /
+src/models/formulaPredict.ts:23 FormulaModelInfo.contrasts  <- The levels of the factors of the fit (plain columns and calls) /
+src/models/formulaPredict.ts:24 FormulaModelInfo.colNames  <- The levels of the factors of the fit (plain columns and calls) /
+src/models/glmerGradient.ts:134 RowWeights.dww  <- The weights of the rows at η, μ: W, dW/dη, Ŵ and the score s / export interface RowWeights {
+src/models/glmerGradient.ts:135 RowWeights.observed  <- The weights of the rows at η, μ: W, dW/dη, Ŵ and the score s / export interface RowWeights {
+src/models/glmerGradient.ts:136 RowWeights.score  <- The weights of the rows at η, μ: W, dW/dη, Ŵ and the score s / export interface RowWeights {
+src/models/glmerGradient.ts:215 LaplaceState.sys  <- What the Laplace gradient needs from the evaluation at the mode / export interface LaplaceState {
+src/models/glmerGradient.ts:220 LaplaceState.u  <- The factor of A = Λ'Z'WZΛ + I at the mode /
+src/models/glmerGradient.ts:221 LaplaceState.eta  <- The factor of A = Λ'Z'WZΛ + I at the mode /
+src/models/glmerGradient.ts:222 LaplaceState.mu  <- The factor of A = Λ'Z'WZΛ + I at the mode /
+src/models/formulaExpr.ts:225 PolyCoefs.norm2  <- poly()'s coefficients: R's alpha and norm2, here of the recurrence on (x − center) / scale (the orthonormal basis does not change 
+src/models/formulaExpr.ts:226 PolyCoefs.center  <- poly()'s coefficients: R's alpha and norm2, here of the recurrence on (x − center) / scale (the orthonormal basis does not change 
+src/models/formulaExpr.ts:227 PolyCoefs.scale  <- poly()'s coefficients: R's alpha and norm2, here of the recurrence on (x − center) / scale (the orthonormal basis does not change 
+src/models/formulaExpr.ts:251 EvalContext.warnings  <- Whether `state` comes from a fit (prediction: reuse, and new factor levels are an error) /
+src/models/survival.ts:135 SurvfitResult.upper  <- Lower and upper pointwise confidence limits. /
+src/models/survival.ts:138 SurvfitResult.stdChaz  <- Cumulative hazard and its standard error. /
+src/models/survival.ts:147 SurvfitResult.nMax  <- Summary-table record count, maximum risk set, starting risk set and weighted event total. /
+src/models/survival.ts:148 SurvfitResult.nStart  <- Summary-table record count, maximum risk set, starting risk set and weighted event total. /
+src/models/survival.ts:149 SurvfitResult.events  <- Summary-table record count, maximum risk set, starting risk set and weighted event total. /
+src/models/survival.ts:152 SurvfitResult.seRmean  <- Restricted mean survival time and its standard error per stratum (NaN when rmean is "none"). /
+src/models/survival.ts:155 SurvfitResult.medianRows  <- Per stratum: median, lower median limit, upper median limit. /
+src/models/rmst2.ts:73 RmstCoefficientTable.se  <- Model coefficients (log-scale coefficients for ratio models). /
+src/models/rmst2.ts:74 RmstCoefficientTable.z  <- Model coefficients (log-scale coefficients for ratio models). /
+src/models/rmst2.ts:75 RmstCoefficientTable.pValue  <- Model coefficients (log-scale coefficients for ratio models). /
+src/models/rmst2.ts:95 Rmst2Result.arm0  <- Unadjusted per-arm estimates; omitted when covariate adjustment is requested. /
+src/models/rmst2.ts:98 Rmst2Result.ratio  <- Unadjusted between-arm contrasts. /
+src/models/rmst2.ts:99 Rmst2Result.rmtlRatio  <- Unadjusted between-arm contrasts. /
+src/models/frailty.ts:40 FrailtySpec.distribution  <- A frailty term as written / export interface FrailtySpec {
+src/models/frailty.ts:41 FrailtySpec.method  <- A frailty term as written / export interface FrailtySpec {
+src/models/frailty.ts:42 FrailtySpec.theta  <- A frailty term as written / export interface FrailtySpec {
+src/models/frailty.ts:43 FrailtySpec.df  <- A frailty term as written / export interface FrailtySpec {
+src/models/frailty.ts:46 FrailtySpec.eps  <- true, false, or the number of levels above which the sparse computation is used /
+src/models/frailty.ts:166 FrailtyFitResult.loglik  <- Standard errors of the fixed coefficients (from the scaled variance) /
+src/models/frailty.ts:167 FrailtyFitResult.linearPredictors  <- Standard errors of the fixed coefficients (from the scaled variance) /
+src/models/frailty.ts:168 FrailtyFitResult.means  <- Standard errors of the fixed coefficients (from the scaled variance) /
+src/models/frailty.ts:169 FrailtyFitResult.n  <- Standard errors of the fixed coefficients (from the scaled variance) /
+src/models/frailty.ts:170 FrailtyFitResult.nevent  <- Standard errors of the fixed coefficients (from the scaled variance) /
+src/models/frailty.ts:171 FrailtyFitResult.frailty  <- Standard errors of the fixed coefficients (from the scaled variance) /
+src/models/frailty.ts:174 FrailtyFitResult.warnings  <- The likelihood-ratio test 2 (PL − null) on the total df /
+src/models/aovStrataTables.ts:27 StrataState.assign  <- The treatment design (rows), its columns' terms (0 the intercept) and labels. /
+src/models/aovStrataTables.ts:28 StrataState.termLabels  <- The treatment design (rows), its columns' terms (0 the intercept) and labels. /
+src/models/aovStrataTables.ts:29 StrataState.colNames  <- The treatment design (rows), its columns' terms (0 the intercept) and labels. /
+src/models/aovStrataTables.ts:46 StratumProjection.termDf  <- The projection of each term (observations), and its df. /
+src/models/aovStrataTables.ts:49 StratumProjection.dfResidual  <- The stratum's residuals (observations) and their df. /
+src/models/aovStrataTables.ts:52 StratumProjection.coefProj  <- The coefficients' names (in the order of the pivoted fit, the first `rank`) and each one's projection. /
+src/models/glm.ts:238 IrlsFit.eta  <- Result of the iterations / export interface IrlsFit {
+src/models/glm.ts:239 IrlsFit.mu  <- Result of the iterations / export interface IrlsFit {
+src/models/glm.ts:240 IrlsFit.deviance  <- Result of the iterations / export interface IrlsFit {
+src/models/glm.ts:241 IrlsFit.iter  <- Result of the iterations / export interface IrlsFit {
+src/models/glm.ts:242 IrlsFit.converged  <- Result of the iterations / export interface IrlsFit {
+src/models/glm.ts:243 IrlsFit.boundary  <- Result of the iterations / export interface IrlsFit {
+src/models/glm.ts:244 IrlsFit.rank  <- Result of the iterations / export interface IrlsFit {
+src/models/glm.ts:245 IrlsFit.qr  <- Result of the iterations / export interface IrlsFit {
+src/models/glm.ts:248 IrlsFit.workingWeights  <- Rows used in the last least squares step /
+src/models/glm.ts:249 IrlsFit.workingResiduals  <- Rows used in the last least squares step /
+src/models/glmFamily.ts:535 PreparedResponse.weights  <- The response after the family has read it, with the prior weights, the starting means and the binomial sizes / export interface Pr
+src/models/glmFamily.ts:536 PreparedResponse.mustart  <- The response after the family has read it, with the prior weights, the starting means and the binomial sizes / export interface Pr
+src/models/coxph.ts:122 CoxphZphData.start  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:123 CoxphZphData.status  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:124 CoxphZphData.weights  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:125 CoxphZphData.strata  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:126 CoxphZphData.x  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:127 CoxphZphData.sortedToInput  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:128 CoxphZphData.sortedTime  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:129 CoxphZphData.sortedStart  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:130 CoxphZphData.sortedEvent  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:131 CoxphZphData.sortedWeight  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:132 CoxphZphData.sortedX  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:133 CoxphZphData.stratumIndex  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:134 CoxphZphData.stratumEnd  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:135 CoxphZphData.betaScaled  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:136 CoxphZphData.inverseCovariateScale  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:137 CoxphZphData.weightExp  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/models/coxph.ts:138 CoxphZphData.ties  <- Processed coxph data retained privately for coxZph; all row arrays are in the fit's used-input order unless named sorted.  @intern
+src/htest/chisqTest.ts:108 ChisqTestFactorsResult.expected  <- Result of {@link chisqTest} with two factor vectors: also the levels that label the rows and columns.  @category Hypothesis tests 
+src/htest/chisqTest.ts:109 ChisqTestFactorsResult.residuals  <- Result of {@link chisqTest} with two factor vectors: also the levels that label the rows and columns.  @category Hypothesis tests 
+src/htest/chisqTest.ts:110 ChisqTestFactorsResult.stdres  <- Result of {@link chisqTest} with two factor vectors: also the levels that label the rows and columns.  @category Hypothesis tests 
+src/htest/chisqTest.ts:111 ChisqTestFactorsResult.ftResiduals  <- Result of {@link chisqTest} with two factor vectors: also the levels that label the rows and columns.  @category Hypothesis tests 
+src/htest/aov.ts:104 OnewayTable.sumSq  <- The one-way ANOVA table from groups (for leveneTest) / export interface OnewayTable {
+src/htest/aov.ts:105 OnewayTable.meanSq  <- The one-way ANOVA table from groups (for leveneTest) / export interface OnewayTable {
+src/htest/aov.ts:106 OnewayTable.fValue  <- The one-way ANOVA table from groups (for leveneTest) / export interface OnewayTable {
+src/htest/aov.ts:107 OnewayTable.pValue  <- The one-way ANOVA table from groups (for leveneTest) / export interface OnewayTable {
+src/htest/pairwise.ts:195 PairwiseWilcoxTestOptions.g  <- Pairwise Wilcoxon rank sum (or signed rank, with `paired`) tests between groups, with adjusted p-values. Equivalent to R's `pairwi
+src/htest/pairwise.ts:196 PairwiseWilcoxTestOptions.options  <- Pairwise Wilcoxon rank sum (or signed rank, with `paired`) tests between groups, with adjusted p-values. Equivalent to R's `pairwi
+src/htest/multipleComparisons.ts:115 Layout.groups  <- Options of Steel's many-to-one rank test (`manyOneUTest`).  @category Multiple comparisons / export type ManyOneUTestOptions = KwM
+src/htest/multipleComparisons.ts:116 Layout.n  <- Options of Steel's many-to-one rank test (`manyOneUTest`).  @category Multiple comparisons / export type ManyOneUTestOptions = KwM
+src/htest/multipleComparisons.ts:117 Layout.N  <- Options of Steel's many-to-one rank test (`manyOneUTest`).  @category Multiple comparisons / export type ManyOneUTestOptions = KwM
+src/htest/multipleComparisons.ts:118 Layout.k  <- Options of Steel's many-to-one rank test (`manyOneUTest`).  @category Multiple comparisons / export type ManyOneUTestOptions = KwM
+src/htest/poissonTest.ts:45 PoissonTestResult.confInt  <- Time base (one sample) or expected first count under the null hypothesis (two samples). /
+src/htest/poissonTest.ts:46 PoissonTestResult.confLevel  <- Time base (one sample) or expected first count under the null hypothesis (two samples). /
+src/htest/poissonTest.ts:49 PoissonTestResult.nullValue  <- Event rate (one sample) or rate ratio (two samples). /
+src/htest/varTest.ts:46 VarTestResult.confInt  <- Names of `parameter`: `["num df", "denom df"]`. /
+src/htest/varTest.ts:47 VarTestResult.confLevel  <- Names of `parameter`: `["num df", "denom df"]`. /
+src/htest/varTest.ts:50 VarTestResult.nullValue  <- Ratio of the sample variances. /
+src/htest/sampleSize.ts:66 EpiResult.nTreat  <- Sample-size and power result for an epiR parallel-trial design. @category Effect sizes and power / export interface EpiResult {
+src/htest/sampleSize.ts:67 EpiResult.nControl  <- Sample-size and power result for an epiR parallel-trial design. @category Effect sizes and power / export interface EpiResult {
+src/htest/sampleSize.ts:68 EpiResult.nTotalUnrounded  <- Sample-size and power result for an epiR parallel-trial design. @category Effect sizes and power / export interface EpiResult {
+src/htest/sampleSize.ts:69 EpiResult.nTreatUnrounded  <- Sample-size and power result for an epiR parallel-trial design. @category Effect sizes and power / export interface EpiResult {
+src/htest/sampleSize.ts:70 EpiResult.nControlUnrounded  <- Sample-size and power result for an epiR parallel-trial design. @category Effect sizes and power / export interface EpiResult {
+src/htest/sampleSize.ts:71 EpiResult.power  <- Sample-size and power result for an epiR parallel-trial design. @category Effect sizes and power / export interface EpiResult {
+src/htest/sampleSize.ts:72 EpiResult.delta  <- Sample-size and power result for an epiR parallel-trial design. @category Effect sizes and power / export interface EpiResult {
+src/htest/sampleSize.ts:73 EpiResult.warnings  <- Sample-size and power result for an epiR parallel-trial design. @category Effect sizes and power / export interface EpiResult {
+src/htest/sampleSize.ts:295 PowerPaired2x2Options.alternative  <- Options for the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Options 
+src/htest/sampleSize.ts:296 PowerPaired2x2Options.strict  <- Options for the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Options 
+src/htest/sampleSize.ts:297 PowerPaired2x2Options.nullOddsRatio  <- Options for the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Options 
+src/htest/sampleSize.ts:300 PowerPaired2x2Options.tsmethod  <- Probability budget omitted from the extreme tails of the discordant-pair count. Default 1e-6; zero uses all counts. /
+src/htest/sampleSize.ts:307 PowerPaired2x2Result.npairs  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/sampleSize.ts:308 PowerPaired2x2Result.pb  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/sampleSize.ts:309 PowerPaired2x2Result.pc  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/sampleSize.ts:310 PowerPaired2x2Result.sigLevel  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/sampleSize.ts:311 PowerPaired2x2Result.alternative  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/sampleSize.ts:312 PowerPaired2x2Result.nullOddsRatio  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/sampleSize.ts:313 PowerPaired2x2Result.note  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/sampleSize.ts:314 PowerPaired2x2Result.method  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/sampleSize.ts:315 PowerPaired2x2Result.warnings  <- Result of the exact paired McNemar power calculation. @category Effect sizes and power / export interface PowerPaired2x2Result {
+src/htest/groups.ts:38 LabelledGroups.groups  <- Groups with their labels: the sorted labels (x, g form) or the 1-based positions in the list (list form) / export interface Labell
+src/htest/timeROC.ts:182 Data.time  <- @internal / export interface Data {
+src/htest/timeROC.ts:183 Data.delta  <- @internal / export interface Data {
+src/htest/timeROC.ts:184 Data.marker  <- @internal / export interface Data {
+src/htest/timeROC.ts:309 Total.inf  <- @internal / export interface Total {
+src/htest/binomCI.ts:99 IntervalLevel.alpha  <- The two-sided level actually used: confLevel, or 1 - 2(1 - confLevel) for one side /
+src/htest/binomCI.ts:100 IntervalLevel.kappa  <- The two-sided level actually used: confLevel, or 1 - 2(1 - confLevel) for one side /
+src/htest/roc.ts:684 AucSpec.hi  <- A partial-AUC specification (pROC's partial.auc, partial.auc.focus and partial.auc.correct), limits sorted / export interface AucS
+src/htest/roc.ts:685 AucSpec.focus  <- A partial-AUC specification (pROC's partial.auc, partial.auc.focus and partial.auc.correct), limits sorted / export interface AucS
+src/htest/roc.ts:686 AucSpec.correct  <- A partial-AUC specification (pROC's partial.auc, partial.auc.focus and partial.auc.correct), limits sorted / export interface AucS
+src/htest/binomTest.ts:44 BinomTestResult.confLevel  <- Clopper-Pearson interval for the probability of success. /
+src/htest/binomTest.ts:47 BinomTestResult.nullValue  <- Observed proportion of successes. /
+src/special/besselSeries.ts:55 LogBounds.hi  <- Bounds lo <= log y <= hi, with the sum of the sizes of the terms they were formed from (for the rounding margin) / export interfac
+src/special/besselSeries.ts:56 LogBounds.size  <- Bounds lo <= log y <= hi, with the sum of the sizes of the terms they were formed from (for the rounding margin) / export interfac
+src/descriptive/xtabs.ts:47 TableInput.dim  <- A table given to the table functions: names and levels may be left out (then "", and "1", "2", ...).  @category Descriptive statis
+src/descriptive/xtabs.ts:48 TableInput.names  <- A table given to the table functions: names and levels may be left out (then "", and "1", "2", ...).  @category Descriptive statis
+src/descriptive/xtabs.ts:49 TableInput.levels  <- A table given to the table functions: names and levels may be left out (then "", and "1", "2", ...).  @category Descriptive statis

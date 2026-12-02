@@ -214,6 +214,51 @@
     "en": "Sample-size and power result for an epiR parallel-trial design.",
     "ja": "epiR の並行群間試験デザインにおける標本サイズと検出力の結果です。"
   },
+  "EpiResult.delta#summary": {
+    "hash": "9ef6539cc44c",
+    "en": "The margin used; absent for the equality test, which has none.",
+    "ja": "使ったマージンです。等価性の検定にはマージンがないため、その場合はありません。"
+  },
+  "EpiResult.nControl#summary": {
+    "hash": "53337e103bf3",
+    "en": "Control-group size (rounded up unless `nfractional` is true).",
+    "ja": "対照群の大きさです (`nfractional` が true でなければ切り上げます)。"
+  },
+  "EpiResult.nControlUnrounded#summary": {
+    "hash": "38c08c66168e",
+    "en": "Control-group size before rounding.",
+    "ja": "丸める前の対照群の大きさです。"
+  },
+  "EpiResult.nTotal#summary": {
+    "hash": "a00e7b67af39",
+    "en": "Total sample size, `nTreat + nControl`.",
+    "ja": "全体の標本サイズです。`nTreat + nControl` です。"
+  },
+  "EpiResult.nTotalUnrounded#summary": {
+    "hash": "59d67a426a3f",
+    "en": "Total sample size before rounding.",
+    "ja": "丸める前の全体の標本サイズです。"
+  },
+  "EpiResult.nTreat#summary": {
+    "hash": "ac0587434d09",
+    "en": "Treatment-group size (rounded up unless `nfractional` is true).",
+    "ja": "処置群の大きさです (`nfractional` が true でなければ切り上げます)。"
+  },
+  "EpiResult.nTreatUnrounded#summary": {
+    "hash": "bb995de2eb0f",
+    "en": "Treatment-group size before rounding.",
+    "ja": "丸める前の処置群の大きさです。"
+  },
+  "EpiResult.power#summary": {
+    "hash": "c8065126c11f",
+    "en": "The target power when solving for sample size, otherwise the power reached with the given `n`.",
+    "ja": "標本サイズを解く場合は目標の検出力、そうでなければ与えた `n` で達成される検出力です。"
+  },
+  "EpiResult.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
+  },
   "EtaSquaredOptions#summary": {
     "hash": "dc3534b8cbee",
     "en": "Options for {@link etaSquared}.",
@@ -314,15 +359,90 @@
     "en": "Options for the exact paired McNemar power calculation.",
     "ja": "対応のある 2 × 2 表の正確な McNemar 検定の検出力計算に使うオプションです。"
   },
+  "PowerPaired2x2Options.alternative#summary": {
+    "hash": "04489b922537",
+    "en": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
+  },
   "PowerPaired2x2Options.errbound#summary": {
     "hash": "eb8a5aeedfa6",
     "en": "Probability budget omitted from the extreme tails of the discordant-pair count. Default 1e-6; zero uses all counts.",
     "ja": "不一致の組の数の極端な裾で省略する確率の上限です。既定値は 1e-6 です。0 の場合はすべての数を計算します。"
   },
+  "PowerPaired2x2Options.nullOddsRatio#summary": {
+    "hash": "f62acdd73ade",
+    "en": "The odds ratio of the discordant pairs under the null hypothesis. Default `1`.",
+    "ja": "帰無仮説での不一致ペアのオッズ比です。既定は `1` です。"
+  },
+  "PowerPaired2x2Options.sigLevel#summary": {
+    "hash": "e27084cbbc46",
+    "en": "The significance level. Default `0.05`.",
+    "ja": "有意水準です。既定は `0.05` です。"
+  },
+  "PowerPaired2x2Options.strict#summary": {
+    "hash": "57032e4a98e2",
+    "en": "For a two-sided test: also count rejections in the wrong direction. Default `false`.",
+    "ja": "両側検定の場合に、誤った向きの棄却も数えます。既定は `false` です。"
+  },
+  "PowerPaired2x2Options.tsmethod#summary": {
+    "hash": "c2965611d402",
+    "en": "The way the two-sided p-value is formed: `\"central\"` (default), `\"minlike\"` or `\"blaker\"`.",
+    "ja": "両側 p 値の作り方です: `\"central\"` (既定)、`\"minlike\"`、または `\"blaker\"` です。"
+  },
   "PowerPaired2x2Result#summary": {
     "hash": "c05c06766e8d",
     "en": "Result of the exact paired McNemar power calculation.",
     "ja": "対応のある 2 × 2 表の正確な McNemar 検定の検出力計算の結果です。"
+  },
+  "PowerPaired2x2Result.alternative#summary": {
+    "hash": "e45b4bc85e25",
+    "en": "The alternative used.",
+    "ja": "使った対立仮説です。"
+  },
+  "PowerPaired2x2Result.method#summary": {
+    "hash": "bf930b7e94cf",
+    "en": "The title of the method, including the `tsmethod` where it matters.",
+    "ja": "方法の表題です。`tsmethod` が関係する場合はそれも含みます。"
+  },
+  "PowerPaired2x2Result.note#summary": {
+    "hash": "211be5151296",
+    "en": "A note giving the `errbound` used.",
+    "ja": "使った `errbound` を示す注記です。"
+  },
+  "PowerPaired2x2Result.npairs#summary": {
+    "hash": "f800a96d64c2",
+    "en": "The number of pairs.",
+    "ja": "ペアの数です。"
+  },
+  "PowerPaired2x2Result.nullOddsRatio#summary": {
+    "hash": "30265891b10d",
+    "en": "The odds ratio of the discordant pairs under the null hypothesis.",
+    "ja": "帰無仮説での不一致ペアのオッズ比です。"
+  },
+  "PowerPaired2x2Result.pb#summary": {
+    "hash": "d23d074be2d0",
+    "en": "The probability of a discordant pair with control 0 and treatment 1.",
+    "ja": "対照が 0 で処置が 1 の不一致ペアの確率です。"
+  },
+  "PowerPaired2x2Result.pc#summary": {
+    "hash": "e47f4bebe55d",
+    "en": "The probability of a discordant pair with control 1 and treatment 0.",
+    "ja": "対照が 1 で処置が 0 の不一致ペアの確率です。"
+  },
+  "PowerPaired2x2Result.power#summary": {
+    "hash": "1c5742fa6444",
+    "en": "The exact power.",
+    "ja": "正確な検出力です。"
+  },
+  "PowerPaired2x2Result.sigLevel#summary": {
+    "hash": "88f9ae54e281",
+    "en": "The significance level used.",
+    "ja": "使った有意水準です。"
+  },
+  "PowerPaired2x2Result.warnings#summary": {
+    "hash": "0493a16c5b54",
+    "en": "Warnings raised by the calculation.",
+    "ja": "計算で出た警告です。"
   },
   "PowerPropTestOptions#summary": {
     "hash": "f51b85eea165",
@@ -1204,25 +1324,135 @@
     "en": "Result of a Freedman clinical-trial sample-size calculation.",
     "ja": "Freedman 法による臨床試験の標本サイズ計算の結果です。"
   },
+  "SSizeCTResult.nC#summary": {
+    "hash": "e28428db5735",
+    "en": "Control-group sample size (rounded up).",
+    "ja": "対照群の標本サイズです (切り上げ)。"
+  },
+  "SSizeCTResult.nE#summary": {
+    "hash": "07b9d844aabe",
+    "en": "Experimental-group sample size (rounded up).",
+    "ja": "実験群の標本サイズです (切り上げ)。"
+  },
+  "SSizeCTResult.warnings#summary": {
+    "hash": "5974cc37cb5f",
+    "en": "R's warnings: always an empty array (ssizeCT gives none; experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。常に空の配列です (ssizeCT は警告を出しません。experiments/check134-C2-misc.json)。"
+  },
   "SimonDesign#summary": {
     "hash": "80f3c30bc481",
     "en": "A selected Simon design and its interval of q values.",
     "ja": "選択された Simon のデザインと q の区間です。"
+  },
+  "SimonDesign.qHi#summary": {
+    "hash": "9e5db433efc0",
+    "en": "The upper end of the interval of weights q for which this design is the best.",
+    "ja": "この計画が最良になる重み q の区間の上端です。"
+  },
+  "SimonDesign.qLo#summary": {
+    "hash": "9131941be1d1",
+    "en": "The lower end of the interval of weights q for which this design is the best.",
+    "ja": "この計画が最良になる重み q の区間の下端です。"
   },
   "SimonDesignResult#summary": {
     "hash": "3a328cc5ef2b",
     "en": "Candidate designs and selected minimax, optimal and admissible Simon designs.",
     "ja": "候補デザインと、選択されたミニマックス、最適、許容可能な Simon のデザインです。"
   },
+  "SimonDesignResult.admissible#summary": {
+    "hash": "dc2d2164e675",
+    "en": "The admissible designs, from the minimax to the optimal one.",
+    "ja": "許容される計画です。ミニマックス計画から最適計画までです。"
+  },
+  "SimonDesignResult.alpha#summary": {
+    "hash": "c6e6111b9fb1",
+    "en": "The maximum type-I error allowed (`ep1`).",
+    "ja": "許される第 1 種の誤りの最大値です (`ep1`)。"
+  },
+  "SimonDesignResult.beta#summary": {
+    "hash": "3f57261bb05b",
+    "en": "The maximum type-II error allowed (`ep2`).",
+    "ja": "許される第 2 種の誤りの最大値です (`ep2`)。"
+  },
+  "SimonDesignResult.minimax#summary": {
+    "hash": "5a1c7c6956d3",
+    "en": "The design with the smallest total sample size.",
+    "ja": "全体の標本サイズが最小の計画です。"
+  },
+  "SimonDesignResult.nmax#summary": {
+    "hash": "2c02946165b4",
+    "en": "The maximum total sample size searched.",
+    "ja": "探索した全体の標本サイズの最大値です。"
+  },
+  "SimonDesignResult.optimal#summary": {
+    "hash": "f6d2d2d96a37",
+    "en": "The design with the smallest expected sample size under `pu`.",
+    "ja": "`pu` のもとでの期待標本サイズが最小の計画です。"
+  },
+  "SimonDesignResult.out#summary": {
+    "hash": "518f20c8450e",
+    "en": "For each total size n, the candidate design with the smallest expected sample size.",
+    "ja": "全体のサイズ n ごとの、期待標本サイズが最小の候補計画です。"
+  },
+  "SimonDesignResult.pa#summary": {
+    "hash": "bb1a9e0ed9fe",
+    "en": "The desirable response rate.",
+    "ja": "望ましい奏効率です。"
+  },
+  "SimonDesignResult.pu#summary": {
+    "hash": "59adefa0f6f4",
+    "en": "The unacceptable response rate.",
+    "ja": "受け入れられない奏効率です。"
+  },
+  "SimonDesignResult.warnings#summary": {
+    "hash": "ddafe3766679",
+    "en": "Warnings raised by the search.",
+    "ja": "探索で出た警告です。"
+  },
   "SimonRow#summary": {
     "hash": "f1682dff4852",
     "en": "A feasible two-stage Simon candidate.",
     "ja": "実行可能な Simon の 2 段階デザインの候補です。"
   },
+  "SimonRow.enP0#summary": {
+    "hash": "21c7ae7994e9",
+    "en": "The expected sample size when the response rate is `pu`.",
+    "ja": "奏効率が `pu` のときの期待標本サイズです。"
+  },
+  "SimonRow.n#summary": {
+    "hash": "c1c4408136ab",
+    "en": "The total number of patients (both stages).",
+    "ja": "患者の総数です (両方の段階)。"
+  },
+  "SimonRow.n1#summary": {
+    "hash": "76c2bf6bf88d",
+    "en": "The number of patients in stage 1.",
+    "ja": "第 1 段階の患者数です。"
+  },
+  "SimonRow.petP0#summary": {
+    "hash": "86a6f83c5a3e",
+    "en": "The probability of stopping early (after stage 1) when the response rate is `pu`.",
+    "ja": "奏効率が `pu` のときに早期に (第 1 段階の後で) 中止する確率です。"
+  },
+  "SimonRow.r#summary": {
+    "hash": "63ba3ab0a7b7",
+    "en": "Final cutoff: the drug is rejected if at most this many responses are seen in all `n` patients.",
+    "ja": "最終の基準値です。全 `n` 人で奏効がこの数以下なら、薬を棄却します。"
+  },
+  "SimonRow.r1#summary": {
+    "hash": "907ad4d30dae",
+    "en": "Stage 1: the trial stops for futility if at most this many responses are seen.",
+    "ja": "第 1 段階です。奏効がこの数以下なら、無効として試験を中止します。"
+  },
   "SurvivalOptions#summary": {
     "hash": "97356d331fc1",
     "en": "Significance-level options for survival sample-size calculations.",
     "ja": "生存時間の標本サイズ計算で使う有意水準のオプションです。"
+  },
+  "SurvivalOptions.alpha#summary": {
+    "hash": "cde76e8bfd7d",
+    "en": "The significance level (two-sided). Default `0.05`.",
+    "ja": "有意水準です (両側)。既定は `0.05` です。"
   },
   "cohenES(0)#@example": {
     "hash": "f2167be5edf2",

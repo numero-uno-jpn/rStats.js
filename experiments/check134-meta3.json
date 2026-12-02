@@ -1,0 +1,47 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "meta": "8.5.0",
+  "res": {
+    "metareg_two": {
+      "k": 3,
+      "beta": [0.100925595238095, 0.155758928571429],
+      "warnings": ["2 studies with NAs omitted from model fitting."]
+    },
+    "metareg_none": {
+      "k": 5,
+      "warnings": []
+    },
+    "bias_cont_Egger": {
+      "stat": -0.0488125844655443,
+      "warnings": ["1 observation(s) dropped due to missing values"]
+    },
+    "bias_cont_Begg": {
+      "stat": -0.679366220486757,
+      "warnings": ["1 observation(s) dropped due to missing values"]
+    },
+    "bias_cont_Thompson": {
+      "stat": -0.0192493007040122,
+      "warnings": ["1 observation(s) dropped due to missing values"]
+    },
+    "bias_bin_Egger": {
+      "stat": 1.02242135183849,
+      "warnings": ["1 observation(s) dropped due to missing values"]
+    },
+    "bias_bin_Begg": {
+      "stat": 0.679366220486757,
+      "warnings": ["1 observation(s) dropped due to missing values"]
+    },
+    "bias_bin_Thompson": {
+      "stat": 0.839437866272496,
+      "warnings": ["1 observation(s) dropped due to missing values"]
+    },
+    "bias_bin_Harbord": {
+      "stat": 0.987691629961771,
+      "warnings": ["1 observation(s) dropped due to missing values"]
+    },
+    "bias_bin_Peters": {
+      "stat": 0.139882039560595,
+      "warnings": ["1 observation(s) dropped due to missing values"]
+    }
+  }
+}

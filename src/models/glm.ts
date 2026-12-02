@@ -7,6 +7,7 @@
 // the QR decomposition of src/linalg/qr.ts with R's limited pivoting and the tolerance min(1e-7, epsilon / 1000), so
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
+import { median } from "../internal/denseHelpers.js";
 import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pt1 } from "../distributions/t.js";
 import { pnorm } from "../distributions/normal.js";
@@ -199,9 +200,9 @@ export interface GlmResult {
   weights: number[];
   /** Working residuals. */
   residuals: number[];
-  /** The family's name and the link's name (`"mu^0.333"` for a power link). */
+  /** The family's name. */
   family: GlmFamilyName;
-  /** The link's name, such as `"logit"`. */
+  /** The link's name, such as `"logit"` (`"mu^0.333"` for a power link). */
   link: string;
   /** R's warnings, each once, in order of first appearance. */
   warnings: string[];
@@ -311,6 +312,19 @@ function workingResidual(fam: Family, y: number, mu: number, me: number): number
 }
 
 /**
+ * The working residual reported with a fit: as {@link workingResidual}, except for a row fitted within 2^-26 of 1 by a
+ * binomial link, where y - mu = (y - 1) + (1 - mu) takes 1 - mu from the link's complement (y - mu cancelled: a row at
+ * mu = 1 - 1e-18 gave 34.6 for the true 1 / mu = 1, 1.34.0 X3b). Elsewhere the same bits as before; the iterations
+ * keep y - mu (their fits are unchanged)
+ */
+function reportedWorkingResidual(fam: Family, y: number, mu: number, eta: number, me: number): number {
+  if (fam.linkinvComplement !== undefined && mu > 0.5 && 1 - mu < 2 ** -26 && Math.abs(me) >= MIN_NORMAL) {
+    return (y - 1 + fam.linkinvComplement(eta)) / me;
+  }
+  return workingResidual(fam, y, mu, me);
+}
+
+/**
  * The Pearson residual (y - mu) sqrt(w) / sqrt(V(mu)); where V is outside the normal range or the result is not finite,
  * as ((y - mu)/h) sqrt(w)/h with h = mu^(p/4) from V = mu^p
  */
@@ -356,7 +370,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         qr: undefined,
         used: w.map((v) => v > 0),
         workingWeights: ww,
-        workingResiduals: y.map((v, i) => workingResidual(fam, v, mu[i]!, me[i]!)),
+        workingResiduals: y.map((v, i) => reportedWorkingResidual(fam, v, mu[i]!, eta[i]!, me[i]!)),
       };
     }
 
@@ -524,7 +538,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       qr: q,
       used,
       workingWeights: sqrtW.map((s) => s * s),
-      workingResiduals: y.map((v, i) => workingResidual(fam, v, mu[i]!, me[i]!)),
+      workingResiduals: y.map((v, i) => reportedWorkingResidual(fam, v, mu[i]!, eta[i]!, me[i]!)),
     };
   });
 }
@@ -678,7 +692,6 @@ function glmMatrix(x: MatrixInput | Sample, y: Sample | MatrixInput, options: Gl
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("the offset must be finite");
   const nx = xr.length > 0 ? xr[0]!.length : 0;
   const columnNames = part?.columnNames ?? [...(intercept ? ["(Intercept)"] : []), ...Array.from({ length: nx }, (_, j) => `x${j + 1}`)];
-  const p = columnNames.length;
   const familySpec: GlmFamilySpec =
     typeof options.family === "object" ? { ...options.family } : { family: options.family ?? "gaussian" };
   if (options.link !== undefined) familySpec.link = options.link;
@@ -1220,12 +1233,6 @@ export function glmQrRows(fit: GlmResult): number[] {
     if (w > 0) out.push(r);
   });
   return out;
-}
-
-function median(v: number[]): number {
-  const s = v.slice().sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length % 2 === 1 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 }
 
 /**

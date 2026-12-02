@@ -175,7 +175,8 @@ function survfitCoxphFit(fit: CoxphFormulaResult, options: SurvfitCoxphFitOption
     const pm = predictionMatrix(info, options.newdata);
     out.newdata = pm.x.map((r) => (info.intercept ? r.slice(1) : r));
   }
-  return survfitCoxphArrays(frame.time, frame.status, frame.x, out);
+  // the given fit's warnings were passed when it was fitted
+  return reported("survfitCoxph", unreported(() => survfitCoxphArrays(frame.time, frame.status, frame.x, out)), fit);
 }
 
 function survfitCoxphArrays(time: readonly number[], status: readonly number[], x: readonly (readonly number[])[],

@@ -12,6 +12,12 @@
 //   - loads or uses (pkg::) a package outside ALLOWED_PACKAGES.
 // The check is strict on purpose (a false positive is fixed by rewriting the script) and is not a proof: a person
 // still reviews what the scripts do. Comments are ignored; string literals are checked separately.
+// A word that is also the name of a function is not a reference to it when the script itself made it a variable: a
+// name the script assigns (`mt <- ...`, `for (ns in ...)`) or takes as a parameter (`function(auc)`) is the script's
+// own object from there to the end of its scope, as long as the assignment does not use the name on its right-hand side
+// (`line <- line` would still be a reference). A call (`name(`) is never exempt. A string that names a function is
+// refused only on a line that could resolve a name given as a string (do.call, sapply and the like); the functions
+// that turn a string into a function object or reach an environment are themselves forbidden (FORBIDDEN_NAMES).
 // Exit status 1 with one line per violation ("file:line: message"), 0 when every script passes.
 // Written for rStats.js (no ported code).
 
@@ -29,6 +35,9 @@ const ALLOWED_PACKAGES = new Set([
   "stats4",
   // the reference packages of the reports to package authors (issue #579; differences/reports.json)
   "Exact", "dunn.test", "nortest", "psych", "expm",
+  // pwr (the power calculations of src/htest/pwr.ts; in the oracle image since its oracle/pwr.R), allowed in the
+  // experiments for the degenerate inputs of 1.34.0 (the owner's decision of 2026-12-02)
+  "pwr",
 ]);
 
 /**
@@ -40,6 +49,9 @@ const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly", "boschloo"]);
 
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [
+  // pwr (1.34.0): its exported functions
+  "ES.h", "ES.w1", "ES.w2", "cohen.ES", "plot.power.htest", "pwr.2p.test", "pwr.2p2n.test", "pwr.anova.test",
+  "pwr.chisq.test", "pwr.f2.test", "pwr.norm.test", "pwr.p.test", "pwr.r.test", "pwr.t.test", "pwr.t2n.test",
   // BiasedUrn (the noncentral hypergeometric distributions, rma.glmm's CM.EL, 1.27.0): its exported functions
   "dFNCHypergeo", "dMFNCHypergeo", "dMWNCHypergeo", "dWNCHypergeo", "maxHypergeo", "maxMHypergeo", "meanFNCHypergeo",
   "meanMFNCHypergeo", "meanMWNCHypergeo", "meanWNCHypergeo", "minHypergeo", "minMHypergeo", "modeFNCHypergeo",
@@ -806,6 +818,10 @@ const FORBIDDEN_NAMES = [
   "scan", "download.file", "list.files", "file.show", "Sys.setenv", "setwd", "assignInNamespace",
   "fixInNamespace", "attach", "eapply", "as.list.environment", "lsf.str", "ls.str", "install.packages",
   "update.packages",
+  // a name that is assigned can be removed again (rm(step) makes `step` the function), and these turn a string into
+  // a function object or reach the environments that hold the packages' functions
+  "rm", "remove", "getExportedValue", "getFunction", "findFunction", "as.environment", "pos.to.env", "topenv",
+  "parent.env", "parent.frame", "as.function", "dynGet", "search", "list2env", "env.profile",
   // lme4: the deviance functions it builds are closures whose bodies print, and the reference-class objects in a
   // fit's resp and pp slots print their methods' code
   "devFunOnly", "mkLmerDevfun", "mkGlmerDevfun", "devfun2", "updateGlmerDevfun", "glmerLaplaceHandle",
@@ -841,12 +857,158 @@ function scan(line) {
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const word = (name) => new RegExp(`(?<![A-Za-z0-9._$@])${escape(name)}(?![A-Za-z0-9._])`);
 
+/** Functions that take a name given as a string and call it or look it up (a line without one cannot resolve a string) */
+const STRING_RESOLVERS = /(?<![A-Za-z0-9._$@])(do\.call|Reduce|Filter|Map|Position|Find|mapply|sapply|lapply|vapply|rapply|outer|apply|tapply|Negate|Vectorize|Recall|Compose|identity|invisible|with|within|local|call|as\.call|is\.function|is\.primitive)(?![A-Za-z0-9._])/;
+
+/**
+ * Whether the text before an identifier ends inside the right-hand side of a formula: after a `~` with no `;` or `,`
+ * between that is not inside a bracket opened after the `~`, and with no bracket closed that was opened before it.
+ */
+function inFormula(before) {
+  const tilde = before.lastIndexOf("~");
+  if (tilde < 0) return false;
+  let depth = 0;
+  for (const c of before.slice(tilde + 1)) {
+    if (c === "(" || c === "[" || c === "{") depth++;
+    else if (c === ")" || c === "]" || c === "}") { if (--depth < 0) return false; }
+    else if ((c === "," || c === ";") && depth === 0) return false;
+  }
+  return true;
+}
+
+/**
+ * Replaces, in the code lines of a script, the identifiers that are the script's own variables by "u" characters of the
+ * same length, so that the checks below do not take them for the reference packages' functions or for base's. An
+ * identifier is the script's own from the line where the script assigns it (`name <-`, `name <<-`, `name =` outside
+ * parentheses, `for (name in`) or takes it as a parameter (`function(name)`), to the closing of the bracket it was
+ * assigned in (a parameter: of the function, or of the enclosing call when the body has no braces; at the top level of
+ * the file: of that line). An assignment whose right-hand side (on the line) names the same identifier is not one
+ * (`step <- step`), nor is `name$x <-`. A name followed by `(` is a call and stays. The scopes are found by counting
+ * brackets, which is an approximation, and the check is not a proof.
+ */
+function maskUserNames(codeLines) {
+  const top = { kind: "file", bound: new Set(), lineBound: new Set() };
+  const scopes = [top];
+  const isBound = (name) => scopes.some((sc) => sc.bound.has(name) || (sc.lineBound?.has(name) ?? false));
+  const out = [];
+  let pendingFor = false; // after `for (`: the next identifier is the loop variable
+  let params = null; // collecting the parameters of `function(`: { depth, names }
+  let afterParams = null; // the parameters just collected, waiting for the first token of the body
+  for (const line of codeLines) {
+    const chars = line.split("");
+    const tokens = [...line.matchAll(/[A-Za-z0-9._]+|<<-|<-|==|=|\(|\)|\{|\}|\[|\]|,|\$|@|::/g)];
+    for (let k = 0; k < tokens.length; k++) {
+      const m = tokens[k];
+      const t = m[0];
+      const after = line.slice(m.index + t.length); // the rest of the line, to look at what follows the token
+      const prev = k > 0 ? tokens[k - 1][0] : "";
+      if (afterParams) {
+        // the body of a function: braces keep the parameters to themselves, an expression shares the enclosing scope
+        if (t === "{") {
+          scopes.push({ kind: "{", bound: new Set(afterParams) });
+          afterParams = null;
+          continue;
+        }
+        const enclosing = scopes[scopes.length - 1];
+        for (const name of afterParams) (enclosing.kind === "file" ? enclosing.lineBound : enclosing.bound).add(name);
+        afterParams = null;
+      }
+      if (t === "(" || t === "[" || t === "{") {
+        if (t === "(" && prev === "function") params = { depth: scopes.length + 1, names: [] };
+        if (t === "(" && prev === "for") pendingFor = true;
+        scopes.push({ kind: t, bound: new Set() });
+        continue;
+      }
+      if (t === ")" || t === "]" || t === "}") {
+        if (scopes.length > 1) scopes.pop();
+        if (params && scopes.length < params.depth) { afterParams = params.names; params = null; }
+        continue;
+      }
+      if (!/^[A-Za-z.][A-Za-z0-9._]*$/.test(t)) continue;
+      const before = m.index > 0 ? line[m.index - 1] : "";
+      const own = before !== "$" && before !== "@" && before !== ":" && !/^\s*::/.test(after);
+      if (!own) continue;
+      if (params && scopes.length === params.depth && (prev === "(" || prev === ",")) {
+        params.names.push(t);
+        for (let j = 0; j < t.length; j++) chars[m.index + j] = "u";
+        continue;
+      }
+      if (pendingFor) {
+        pendingFor = false;
+        if (/^\s+in\b/.test(after)) {
+          (scopes[scopes.length - 2].kind === "file" ? top.bound : scopes[scopes.length - 2].bound).add(t);
+          for (let j = 0; j < t.length; j++) chars[m.index + j] = "u";
+          continue;
+        }
+      }
+      const kind = scopes[scopes.length - 1].kind;
+      // `<-` inside a call (capture.output(fit <- ...)) assigns in the frame around it; `=` there is an argument
+      const op = /^\s*(<<-|<-|=(?!=))/.exec(after);
+      const assigns = op && (op[1] !== "=" || kind === "file" || kind === "{");
+      if (assigns) {
+        // the right-hand side of this assignment: to the end of the statement on the line
+        const rest = after.slice(op[0].length).split(";")[0];
+        if (!new RegExp(`(?<![A-Za-z0-9._$@])${escape(t)}(?![A-Za-z0-9._])`).test(rest)) {
+          let target = scopes.length - 1;
+          while (scopes[target].kind === "(" || scopes[target].kind === "[") target--;
+          (scopes[target].kind === "file" ? top.bound : scopes[target].bound).add(t);
+          for (let j = 0; j < t.length; j++) chars[m.index + j] = "u";
+          continue;
+        }
+      }
+      // a variable of a formula (`density ~ conc`) is looked up in the data, it is not evaluated as a function
+      if (/^\s*~/.test(after) || inFormula(line.slice(0, m.index))) {
+        for (let j = 0; j < t.length; j++) chars[m.index + j] = "u";
+        continue;
+      }
+      if (/^\s*\(/.test(after)) continue; // a call is never the script's own variable
+      if (isBound(t)) for (let j = 0; j < t.length; j++) chars[m.index + j] = "u";
+    }
+    top.lineBound.clear();
+    out.push(chars.join(""));
+  }
+  return out;
+}
+
+const REFERENCE_SET = new Set(REFERENCE_FUNCTIONS);
+const IDENTIFIER = /^[A-Za-z.][A-Za-z0-9._]*$/;
+const ODD_REFERENCE_FUNCTIONS = [...REFERENCE_SET].filter((name) => !IDENTIFIER.test(name));
+
+/**
+ * The reference functions that a line of code names without calling them. A name counts when it is a whole identifier
+ * (not part of a longer one, not after `$` or `@`: fit$cuminc is an element), is not followed by `(`, and is not an
+ * argument name (`name =`; `==` is a comparison and still counts). `pkg::name` counts as `name`. The identifiers are
+ * found by one scan of the line and looked up in a set: the list holds about 4500 names, and a regular expression for
+ * each of them on every line made a check of the experiments take minutes.
+ */
+function referredTo(callCode) {
+  const found = new Set();
+  for (const m of callCode.matchAll(/[A-Za-z0-9._]+/g)) {
+    if (!REFERENCE_SET.has(m[0])) continue;
+    const before = m.index > 0 ? callCode[m.index - 1] : "";
+    if (before === "$" || before === "@") continue;
+    const after = callCode.slice(m.index + m[0].length);
+    if (/^\s*\(/.test(after) || /^\s*=(?!=)/.test(after)) continue;
+    found.add(m[0]);
+  }
+  for (const name of ODD_REFERENCE_FUNCTIONS) {
+    const re = new RegExp(
+      `(?<![A-Za-z0-9._$@])(?:[A-Za-z][A-Za-z0-9.]*::)?${escape(name)}(?![A-Za-z0-9._])(?!\\s*\\()(?!\\s*=(?!=))`);
+    if (re.test(callCode)) found.add(name);
+  }
+  return found;
+}
+
 function check(file) {
   const problems = [];
   const lines = readFileSync(file, "utf8").split(/\r?\n/);
+  const scanned = lines.map(scan);
+  const masked = maskUserNames(scanned.map((x) => x.code));
   lines.forEach((line, index) => {
     const at = `${file}:${index + 1}`;
-    const { code, strings } = scan(line);
+    const { code: plainCode, strings } = scanned[index];
+    const code = plainCode;
+    const ownCode = masked[index]; // the same line with the script's own variables blanked out
     if (code.includes(":::")) problems.push(`${at}: ':::' reaches unexported objects`);
     for (const m of code.matchAll(/([A-Za-z][A-Za-z0-9.]*)\s*::(?!:)/g)) {
       if (!ALLOWED_PACKAGES.has(m[1])) problems.push(`${at}: package '${m[1]}' is not allowed`);
@@ -857,7 +1019,7 @@ function check(file) {
     }
     // A package named like one of its functions (exact2x2): its name in library(), require() and pkg:: is not a
     // reference to the function
-    const refCode = code
+    const refCode = ownCode
       .replace(/\b(library|require)\s*\(\s*[A-Za-z][A-Za-z0-9.]*\s*\)/g, (m) => m.replace(/\(.*\)/, "()"))
       .replace(/([A-Za-z][A-Za-z0-9.]*)\s*::(?!:)/g, (m, pkg) => (ALLOWED_PACKAGES.has(pkg) ? "" : m));
     if (/@\s*(resp|pp)\b/.test(code)) {
@@ -870,17 +1032,15 @@ function check(file) {
     }
     if (COMPILED.test(code)) problems.push(`${at}: calling compiled code directly is not allowed`);
     // auto.arima's argument `trace = TRUE` (it prints the models tried) is an argument name, not base's trace()
-    const forbidCode = code.replace(/(?<![A-Za-z0-9._$@])trace\s*=(?!=)/g, "tracearg =");
+    const forbidCode = ownCode.replace(/(?<![A-Za-z0-9._$@])trace\s*=(?!=)/g, "tracearg =");
     for (const name of FORBIDDEN_NAMES) {
       if (word(name).test(forbidCode)) problems.push(`${at}: '${name}' is not allowed`);
     }
-    const callCode = refCode.replace(PSI_ARGUMENT, "psi = ");
-    for (const name of REFERENCE_FUNCTIONS) {
-      // fit$cuminc-style element names and argument names (summary(fit, se = "nid")) are fine; a reference
-      // package's function that is not called is not
-      const re = new RegExp(
-        `(?<![A-Za-z0-9._$@])(?:[A-Za-z][A-Za-z0-9.]*::)?${escape(name)}(?![A-Za-z0-9._])(?!\\s*\\()(?!\\s*=(?!=))`);
-      if (re.test(callCode)) problems.push(`${at}: '${name}' must be called, not referred to (that would print its source)`);
+    // do.call(fun, args) calls fun: the function is named, not printed
+    const callCode = refCode.replace(PSI_ARGUMENT, "psi = ")
+      .replace(/(\bdo\.call\s*\(\s*(?:[A-Za-z][A-Za-z0-9.]*::)?[A-Za-z0-9._]+)(?=\s*,)/g, "$1 (");
+    for (const name of referredTo(callCode)) {
+      problems.push(`${at}: '${name}' must be called, not referred to (that would print its source)`);
     }
     for (const s of strings) {
       const t = s.trim();
@@ -890,7 +1050,11 @@ function check(file) {
       // emmeans' contrast methods are given by name (contrast(emm, "pairwise"), interaction = "poly"); the same
       // words are functions of meta and stats, but the string alone reaches no code (that needs get or match.fun)
       if (EMMEANS_METHOD_NAMES.has(t)) continue;
-      if (REFERENCE_FUNCTIONS.includes(t) || FORBIDDEN_NAMES.includes(t) || t.includes("::")) {
+      // Naming a function in a string is only a way to reach it when something resolves the string: a line without
+      // do.call, sapply and the like cannot (a label, a method name, a column name). A forbidden name or a "pkg::name"
+      // is refused wherever it stands.
+      if (FORBIDDEN_NAMES.includes(t) || t.includes("::") ||
+          (REFERENCE_FUNCTIONS.includes(t) && STRING_RESOLVERS.test(plainCode))) {
         problems.push(`${at}: the string "${t}" names a function; call functions directly`);
       }
     }

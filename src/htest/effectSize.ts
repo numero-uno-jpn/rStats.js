@@ -16,7 +16,6 @@ import type { AovStrataFit } from "../models/aovStrata.js";
 import type { LmFormulaResult } from "../models/lm.js";
 import { scaledTables } from "../models/scaledTables.js";
 import { unirootCore as uniroot } from "../numerics/integrate.js";
-import { lgamma } from "../special/gamma.js";
 import { lgammaDiff } from "../special/lgammaDiff.js";
 import { matchChoice } from "./power.js";
 import type { Alternative, Sample } from "./types.js";

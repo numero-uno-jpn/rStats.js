@@ -17,12 +17,12 @@ import { quantile } from "../descriptive/quantile.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1 } from "../distributions/t.js";
 import { variance } from "../internal/summary.js";
-import { reported, Warnings } from "../internal/warnings.js";
+import { reported, Warnings, unreported } from "../internal/warnings.js";
 import { unifIndex } from "../random/rng.js";
 import { formatR } from "./core/simulate.js";
 import { matchChoice } from "./power.js";
 import {
-  auc, aucOf, aucSpecOf, coordinateAt, curveOf, ratioToDouble, rocData, rocFromResponse, specAucOf, twiceUOf, type AucOptions, type AucSpec,
+  auc, aucSpecOf, coordinateAt, curveOf, ratioToDouble, rocData, rocFromResponse, specAucOf, twiceUOf, type AucOptions, type AucSpec,
   type RocDirection, type RocOptions, type RocResponseValue, type RocResult,
 } from "./roc.js";
 import { checkConfLevel, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
@@ -284,7 +284,7 @@ export function ciAuc(curve: RocResult, options: CiAucOptions = {}): CiAucResult
   if (aucs.length === 0) throw new Error("no bootstrap replicate had both controls and cases");
   const q = quantile(aucs, [alpha / 2, 0.5, 1 - alpha / 2]);
   return reported("ciAuc", {
-    estimate: spec === null ? curve.auc : auc(curve, aucOptionsOf(spec)).auc,
+    estimate: spec === null ? curve.auc : unreported(() => auc(curve, aucOptionsOf(spec))).auc,
     median: q[1]!,
     confInt: [q[0]!, q[2]!],
     confLevel,
@@ -498,7 +498,7 @@ export function rocTest(
   if (paired) [r1, r2] = pairs!;
   const common = {
     alternative,
-    estimate: (spec === null ? [r1.auc, r2.auc] : [auc(r1, aucOptionsOf(spec)).auc, auc(r2, aucOptionsOf(spec)).auc]) as [number, number],
+    estimate: (spec === null ? [r1.auc, r2.auc] : [unreported(() => auc(r1, aucOptionsOf(spec))).auc, unreported(() => auc(r2, aucOptionsOf(spec))).auc]) as [number, number],
     estimateNames: ["AUC of roc1", "AUC of roc2"] as [string, string],
     nullValue: 0,
     nullValueName: "difference in AUC",

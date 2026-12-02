@@ -192,8 +192,18 @@ export async function copyText(text) {
   }
 }
 
-/** A code block with a language label and a copy button. Returns { el, set(code) }. */
-export function codeBlock(lang, labelKey, testid) {
+let codeRunner = null;
+
+/** Registers the function behind the [Run] buttons of JavaScript code blocks: fn(code, buttonElement) (runModal.js) */
+export function setCodeRunner(fn) {
+  codeRunner = fn;
+}
+
+/**
+ * A code block with a language label and a copy button, and for JavaScript a [Run] button (unless run is false: the code
+ * of the plots needs the page's DOM). Returns { el, set(code) }.
+ */
+export function codeBlock(lang, labelKey, testid, { run = true } = {}) {
   const code = h("code", { class: `lang-${lang}` });
   const status = h("span", { class: "copy-status", "aria-live": "polite" });
   const button = h("button", {
@@ -209,11 +219,21 @@ export function codeBlock(lang, labelKey, testid) {
       },
     },
   });
+  const runButton =
+    lang === "js" && run
+      ? h("button", {
+          type: "button",
+          class: "btn btn-small run-btn",
+          i18n: "run.open",
+          "data-testid": testid ? `${testid}-run` : "code-run",
+          on: { click: (e) => codeRunner?.(code.textContent, e.currentTarget) },
+        })
+      : null;
   const pre = h("pre", { tabindex: "0" }, code);
   const el = h(
     "div",
     { class: "code-block", "data-testid": testid },
-    h("div", { class: "code-head" }, h("span", { class: "code-lang", i18n: labelKey }), status, button),
+    h("div", { class: "code-head" }, h("span", { class: "code-lang", i18n: labelKey }), status, runButton, button),
     pre,
   );
   // the code is shown at once as it is, then replaced by its formatted and highlighted form (codeFormat.js) for the

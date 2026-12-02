@@ -29,20 +29,33 @@ const SPLINEFUN_KEYS = ["method", "ties"] as const;
 
 /**
  * How equal `x` values are merged before interpolating (R's `ties`): `"mean"`, `"min"` or `"max"` of their `y`, or a
- * function of their `y` values.
+ * function of their `y` values; or `"ordered"`: the x values are already sorted, and equal ones are kept, not merged
+ * (as R). With `"ordered"`, x out of order is an error (R assumes the order and returns what its search finds there),
+ * and so are tied x in {@link spline} and {@link splinefun}, where the spline is not defined (R returns NaN).
  *
  * @category Numerical methods
  */
-export type Ties = "mean" | "min" | "max" | ((v: number[]) => number);
+export type Ties = "mean" | "min" | "max" | "ordered" | ((v: number[]) => number);
 
 /**
  * The data as R uses it for interpolation: pairs with a NaN dropped, sorted by x, and each run of equal x merged into
- * one point whose y is `ties` of the run's y values (a single point keeps its y).
+ * one point whose y is `ties` of the run's y values (a single point keeps its y). With `"ordered"` the pairs are kept
+ * in their order, tied x included (R's help: the x values are assumed to be already ordered, and ties are kept),
+ * and x out of order is an error (1.34.0, experiments/check134-final-ties.R).
  */
 function regularize(x: Sample, y: Sample, ties: Ties = "mean"): { x: number[]; y: number[] } {
   if (x.length !== y.length) throw new RangeError("'x' and 'y' lengths differ");
+  // (another string was taken as "mean" without a sign)
+  if (typeof ties !== "function" && ties !== "mean" && ties !== "min" && ties !== "max" && ties !== "ordered") {
+    throw new RangeError(`'ties' must be "mean", "min", "max", "ordered" or a function`);
+  }
   const idx: number[] = [];
   for (let i = 0; i < x.length; i++) if (!Number.isNaN(x[i]!) && !Number.isNaN(y[i]!)) idx.push(i);
+  if (ties === "ordered") {
+    const xs = idx.map((i) => x[i]!);
+    if (xs.some((v, k) => k > 0 && v < xs[k - 1]!)) throw new RangeError(`'x' must be sorted (non-decreasing) with ties = "ordered"`);
+    return { x: xs, y: idx.map((i) => y[i]!) };
+  }
   idx.sort((a, b) => x[a]! - x[b]!); // stable
   const merge =
     typeof ties === "function" ? ties
@@ -112,6 +125,31 @@ function stepAt(Y: readonly number[], i: number, f: number): number {
 }
 
 /**
+ * approx at v on sorted knots that may repeat (ties = "ordered"): bisection for the last i with X[i] <= v and j = i + 1,
+ * then y_j where v = X[j], else y_i where v = X[i], else the interpolation on [X[i], X[j]]. At a run of tied knots this
+ * takes the y of the run's last point at the knot, of its first point from the left and of its last point to the
+ * right, which is what R returns (experiments/check134-final-ties.R: approx(c(1, 2, 2, 3, 4), c(1, 5, 3, 4, 6),
+ * ties = "ordered") is 3 at 2, 3 at 1.5 and 3.5 at 2.5)
+ */
+function orderedAt(X: readonly number[], Y: readonly number[], v: number, yleft: number, yright: number, method: "linear" | "constant", f: number): number {
+  const n = X.length;
+  if (Number.isNaN(v)) return NaN;
+  if (v < X[0]!) return yleft;
+  if (v > X[n - 1]!) return yright;
+  if (n === 1) return Y[0]!;
+  let i = 0;
+  let j = n - 1;
+  while (i < j - 1) {
+    const mid = (i + j) >> 1;
+    if (v < X[mid]!) j = mid;
+    else i = mid;
+  }
+  if (v === X[j]) return Y[j]!;
+  if (v === X[i]) return Y[i]!;
+  return method === "linear" ? linearAt(X, Y, i, v) : stepAt(Y, i, f);
+}
+
+/**
  * Options for {@link approx}.
  *
  * @category Numerical methods
@@ -137,7 +175,7 @@ export interface ApproxOptions {
   rule?: number | readonly [number, number];
   /** For `"constant"`: the step value is (1 - f) y_left + f y_right, with f in [0, 1] (else an error, as in R). Default `0`. */
   f?: number;
-  /** How to merge equal x values. Default `"mean"`. */
+  /** How to merge equal x values, or `"ordered"` to keep them (sorted x; see {@link Ties}). Default `"mean"`. */
   ties?: Ties;
 }
 
@@ -207,6 +245,7 @@ export function approx(
   }
   const X = pts.x;
   const Y = pts.y;
+  if (ties === "ordered") return { x: xout, y: xout.map((v) => orderedAt(X, Y, v, yleft, yright, method, f)) };
   // k = number of knots <= v (NaN for NaN): 0 left of the data, nx at or right of the last knot. The regularized knots
   // are strictly increasing, so v is a knot exactly when it equals X[k - 1].
   const counts = findInterval(xout, X);
@@ -435,6 +474,7 @@ function cubicSpline(x: Sample, y: Sample, method: SplineMethod, ties: Ties): Cu
   const pts = regularize(x, y, ties);
   const n = pts.x.length;
   if (n === 0) throw new RangeError("zero non-NA points");
+  checkOrderedKnots(pts.x, ties);
   if (method === "periodic" && pts.y[n - 1] !== pts.y[0]) pts.y[n - 1] = pts.y[0]!;
   if (method === "hyman") checkMonotone(pts.y);
   const coef =
@@ -444,6 +484,16 @@ function cubicSpline(x: Sample, y: Sample, method: SplineMethod, ties: Ties): Cu
     : method === "hyman" ? hymanCoef(pts.x, pts.y)
     : (() => { throw new RangeError(`invalid spline method '${String(method)}'`); })();
   return { method, ...pts, ...coef };
+}
+
+/**
+ * Tied knots kept by ties = "ordered": the spline is not defined there (R's coefficients divide by the zero spacing
+ * and it returns NaN or Inf everywhere; experiments/check134-final-ties.R), an error (design rule 1)
+ */
+function checkOrderedKnots(x: readonly number[], ties: Ties): void {
+  if (ties === "ordered" && x.some((v, k) => k > 0 && v === x[k - 1])) {
+    throw new RangeError(`tied 'x' values kept by ties = "ordered": the spline is not defined at a repeated knot`);
+  }
 }
 
 function checkMonotone(y: readonly number[]): void {
@@ -521,7 +571,7 @@ export interface SplineOptions {
   xmax?: number;
   /** Points to interpolate at (then `n`, `xmin` and `xmax` are not used). */
   xout?: Sample;
-  /** How to merge equal x values. Default `"mean"`. */
+  /** How to merge equal x values, or `"ordered"` for sorted, distinct x (see {@link Ties}). Default `"mean"`. */
   ties?: Ties;
 }
 
@@ -573,7 +623,7 @@ export function spline(
 export interface SplinefunOptions {
   /** `"fmm"` (default), `"natural"`, `"periodic"`, `"monoH.FC"` or `"hyman"`. */
   method?: SplineMethod | "monoH.FC";
-  /** How to merge equal x values. Default `"mean"`. */
+  /** How to merge equal x values, or `"ordered"` for sorted, distinct x (see {@link Ties}). Default `"mean"`. */
   ties?: Ties;
 }
 
@@ -629,6 +679,7 @@ function splinefunOrder(x: Sample, y: Sample, options: SplinefunOptions): (xq: S
   if (method === "monoH.FC") {
     let pts = regularize(x, y, ties);
     if (pts.x.length === 0) throw new RangeError("zero non-NA points");
+    checkOrderedKnots(pts.x, ties);
     const k = knotScale(pts.x);
     if (k !== 0) pts = regularize(Array.from(x, (v) => ldexp(v, -k)), y, ties);
     // the slopes in units of 1 / 2^k

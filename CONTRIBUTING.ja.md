@@ -18,15 +18,22 @@ rStats.js に関心を持っていただきありがとうございます。こ�
 
 ## R との照合の仕組み
 
-すべての関数を R の出力と比べています。関数を 1 つ追加するには、次の 3 つのファイルを追加します。
+すべての関数を R の出力と比べています。関数を 1 つ追加するには、次の 3 つのファイルと台帳の項目を追加します。
 
 1. `oracle/<name>.R`: 入力のグリッド (典型的な値、p = 1e-300 のような裾、境界、NaN/Inf、
    巨大なパラメータ) を作り、R の結果を `test/fixtures/<name>.json` に書き出す。1 ケースにつき
    1 行で、数値は `%.17g` で書式化した文字列にする。
 2. `src/` に置く実装。その分野の `src/entries/<area>.ts` (サブパスの export) から export する
    (`src/index.ts` はメインの入口の分野 (distributions・tests・linalg・descriptive・numerics・special) を再 export
-   します。mixed・regression・multivariate・timeseries・causal・plot はサブパスからだけ export します)。
+   します。mixed・regression・multivariate・timeseries・smoothing・causal・plot・emmeans はサブパスからだけ export します)。
 3. `test/<name>.test.ts`: フィクスチャに対して実装を実行し、相対誤差を確かめる。
+4. R との照合の台帳 `test/comparisons.json` の項目: 関数の名前に、試験ファイルとそれが読むフィクスチャ
+   (`test/fixtures/<name>.json`、`<name>.mpmath.json`、または `test/helpers/experimentFixture.ts` を通して読む
+   `<group>.json#<実験名>`。試験のために関数を呼ぶ補助が test/helpers にあるときは `via` にその名前) を対応させる。
+   R に相当するもののない関数は理由を添えて `exempt` に、照合をまだ書いていない関数は `pending` に置く。
+   `test/comparisons.test.ts` は、項目のない export、export されていない名前の項目、関数を使わない・フィクスチャの名前の
+   出てこない試験ファイルを挙げた項目があると失敗し、`pending` が空でない間も失敗する。描画用のデータや部品の関数は、
+   その関数自身の出力を R の値と比べる試験があるときだけ照合ありとする (照合済みの関数の上に作られているだけでは足りない)。
 
 フィクスチャを生成し直すには、Docker 上の R が必要です。
 
@@ -192,9 +199,13 @@ rStats.js は MIT ライセンスです。それを保つために、次のこ�
 1. `NOT_IN_DEMO_YET` (`test/demo.test.ts`) に挙げた export のデモ例を追加して、このリストを空に
    します (`npm run demo:r` が必要)。`package.json` の `version`、`CHANGELOG.md` の日付、`demo/app.js` の `VERSION` (デモが
    jsDelivr から読み込むタグ)、`README.md` と `README.ja.md` の状態と CDN の URL、`docs/api-reference.md` と
-   `docs/ja/api-reference.md` の CDN の URL を更新してコミットし、タグを付けて push します:
+   `docs/ja/api-reference.md` の CDN の URL、`docs/plotting.md` と `docs/ja/plotting.md` の CDN の URL (`rstats@X.Y.Z`)、`ROADMAP.md` と `ROADMAP.ja.md` の状態、`README.md`・`README.ja.md`・
+   `docs/performance.md` の大きさの表 (`npm run size`) を更新します。日本語の API の訳を更新し
+   (`node scripts/api-ja-extract.mjs` の後、`stale` の項目を訳し直す。`docs/ja/api/TRANSLATING.md` を参照)、差異の
+   データベースを確かめます (`node scripts/differences.mjs check`)。コミットし、タグを付けて push します:
    `git tag vX.Y.Z && git push origin vX.Y.Z`。
-2. `.github/workflows/release.yml` がテストを実行してビルドし、`dist/` も含むコミットへタグを
+2. `.github/workflows/release.yml` がビルドし (型検査とテストは、タグを付けたコミットで CI が成功していれば省きます。
+   ワークフローのコメントを参照)、`dist/` も含むコミットへタグを
    移します (ワークフローが終わったら、`git fetch --tags --force` でローカルのタグを更新してください)。main
    ブランチには `dist/` を一切含めません。jsDelivr は npm からビルドを配信します
    (`cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@X.Y.Z/`)。GitHub の経路 (`cdn.jsdelivr.net/gh/...`) は、リポジトリが

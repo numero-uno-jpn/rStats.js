@@ -1,4 +1,8 @@
-# 分析の手引き 4: 生存時間解析の続き
+# 分析の手引き 4: 生存時間解析
+
+[English](../../guide/04-survival.md) | 日本語
+
+> この文書は [英語版](../../guide/04-survival.md) の訳です。内容が食い違うときは英語版が正です。
 
 事象までの時間のデータには独特の問いがあります。各時点でまだリスクのある患者はどれだけか、共変量の効果は時間とともに
 弱まるか、患者が群 (同腹の個体、施設、家族) をなすときはどうするか。R では survival (`survfit`、`coxph`、`cox.zph`、
@@ -144,3 +148,7 @@ dose, 0))` です。結果は `coxph("Surv(tstart, tstop, death) ~ dose", t2)` �
 
 参考: [R との違い](../differences-from-r.md#design-choice-survival-analysis) と
 [oracle/survival126-behaviour.md](../../../oracle/survival126-behaviour.md)。
+
+---
+
+前: [3. 順序のある応答](03-ordinal-responses.md) · [目次](README.md) · 次: [5. メタ分析](05-meta-analysis.md)

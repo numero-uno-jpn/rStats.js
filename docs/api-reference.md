@@ -1,9 +1,13 @@
 # rStats.js API reference
 
+English | [日本語](https://numero-uno-jpn.github.io/rStats.js/ja/api/)
+
 rStats.js gives JavaScript the numerical core of R: probability distributions, random numbers that match R's
-`set.seed()`, descriptive statistics, hypothesis tests, linear, generalized linear, ordinal, multinomial, robust and nonlinear regression, and (generalized) linear mixed models with
-robust covariances, survival analysis, trial-design sample-size and power calculations, meta-analysis and meta-regression,
-diagnostic accuracy and method comparison, linear algebra and numerical methods. Function names and results follow R, and the functions are tested
+`set.seed()`, descriptive statistics, hypothesis tests, linear, generalized linear, ordinal, multinomial, robust and
+nonlinear regression with robust covariances, (generalized) linear mixed models, estimated marginal means, survival
+analysis, trial-design sample-size and power calculations, meta-analysis and meta-regression, diagnostic accuracy and
+method comparison, multivariate analysis, time series, smoothing and splines, causal inference, plot data,
+optimisation, linear algebra and numerical methods. Function names and results follow R, and the functions are tested
 against R (to a relative 1e-14 for distributions and 1e-12 for tests and models; see
 [accuracy](https://numero-uno-jpn.github.io/rStats.js/docs/accuracy.html)) or against high-precision references
 (where R itself is inaccurate, or has no such function).
@@ -25,7 +29,7 @@ The functions are grouped by subject in the menu.
   adjusted means, contrasts and their adjustments, the response scale of logistic models and mixed models.
 - [Analysis guide 3: ordinal responses](https://numero-uno-jpn.github.io/rStats.js/docs/guide/03-ordinal-responses.html):
   the proportional odds model, its assumption, the probabilities of the categories and random effects of judges.
-- [Analysis guide 4: survival, continued](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html):
+- [Analysis guide 4: survival analysis](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html):
   the risk table, hazard ratios, effects that change over time, clustered survival data (frailty, coxme) and tmerge.
 - [Analysis guide 5: meta-analysis](https://numero-uno-jpn.github.io/rStats.js/docs/guide/05-meta-analysis.html):
   effect sizes, Mantel-Haenszel and Peto, the binomial-normal model, moderators, multilevel and multivariate models,
@@ -66,6 +70,8 @@ import { lmer, glmer } from "@numero-uno-jpn/rstats/mixed";        // mixed mode
 import { polr, rlm, nls } from "@numero-uno-jpn/rstats/regression"; // regression: only from this area
 import { hclust, manova } from "@numero-uno-jpn/rstats/multivariate"; // multivariate analysis: only from this area
 import { arima, forecast } from "@numero-uno-jpn/rstats/timeseries"; // time series: only from this area
+import { loess, ns } from "@numero-uno-jpn/rstats/smoothing";        // smoothing and splines: only from this area
+import { emmeans, pairs } from "@numero-uno-jpn/rstats/emmeans";     // estimated marginal means: only from this area
 import { match, weightit } from "@numero-uno-jpn/rstats/causal";     // causal inference: only from this area
 import { survPlotData } from "@numero-uno-jpn/rstats/plot";         // plot data: only from this area
 import { rq, rqSummary, rqPredict, rqPredictInterval, rqAnova } from "@numero-uno-jpn/rstats/regression";
@@ -79,10 +85,10 @@ penalized regression (`glmnet`). For example, `rq("y ~ x", data, { tau: 0.5 })` 
 `glmnet(x, y, { family: "gaussian", alpha: 1 })` fits a lasso path. Use `rqSummary` / `rqPredictInterval`,
 `geeSummary` / `geeVcov` / `geeQIC`, and `glmnetCoef` / `glmnetPredict` / `cvGlmnet` for their methods.
 
-Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.22.0/dist/rstats.js` is one ES module with
-every function except mixed models, regression, multivariate analysis, time series, causal inference and plot data,
-which are in `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/causal.js` and
-`dist/plot.js`. Keep a version in the URL (an exact one, or a
+Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.0/dist/rstats.js` is one ES module with
+every function except mixed models, regression, estimated marginal means, multivariate analysis, time series,
+smoothing, causal inference and plot data, which are in `dist/mixed.js`, `dist/regression.js`, `dist/emmeans.js`,
+`dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js` and `dist/plot.js`. Keep a version in the URL (an exact one, or a
 major version such as `@1` from 1.0.0 on): a URL without one follows every new release, breaking changes included.
 Use either `dist/rstats.js` or the per-area bundles (`dist/tests.js`, `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, ...) on one page: mixing them
 loads the common code twice, with two random number states.
@@ -109,11 +115,13 @@ Where R's name is a reserved word of JavaScript or too general to export, the na
 | `blandAltman` | BlandAltmanLeh's `bland.altman.stats` |
 | `diagnosticTests` | epiR's `epi.tests` |
 
-The methods of the models other than `lm` (R's `summary`, `predict`, `anova`, ... of a fit) carry the model's name in
-front: `glmSummary`, `glmPredict`, `lmerSummary`, `lmerAnova`, `glmerSummary`, `glmerPredict`, `coxZph`,
-`survregPredict`, `survregResiduals`, `confintRma`, `predictRma`, `confintLmer`, `confintGlmer`, `simulateLmer` and
-`simulateGlmer`. The exception is `predictCrr` (R's `predict.crr`). The methods without a prefix (`predict`, `confint`,
-`anova`) are those of `lm`. `rma`'s methods are `confintRma` and `predictRma`.
+The methods of the models other than `lm` (R's `summary`, `predict`, `anova`, ... of a fit) carry the model's name,
+most in front (`glmSummary`, `glmPredict`, `lmerSummary`, `lmerAnova`, `glmerSummary`, `glmerPredict`, `coxmeAnova`,
+`survregPredict`, `pprPredict`, ...), some after the method's name, as R's method is written (`predictCrr` for
+`predict.crr`, `confintRma` and `predictRma` for `confint.rma` and `predict.rma`, `predictLoess`, `anovaLoess`,
+`predictSmoothSpline`, `predictArima`, `confintLmer`, `confintGlmer`, `simulateLmer`, `simulateGlmer`). The methods
+without a model's name (`predict`, `confint`, `anova`) are those of `lm`. The [R functions in
+rStats.js](https://numero-uno-jpn.github.io/rStats.js/docs/r-functions.html) lists every one.
 
 ### Arguments
 
@@ -204,6 +212,72 @@ strictly, aliased terms are removed first, and as in R a move that changes the r
 search with an error. `stepAIC` is the same search; only its path's `df` differs (positive). For glm the tables'
 AIC is R's (for Gamma and inverse.gaussian an approximation through the dispersion, which also guides the search).
 
+## Estimated marginal means
+
+Estimated marginal means (least-squares means), their contrasts with multiplicity adjustments, trends and joint
+tests, as R's emmeans, are in the separate `/emmeans` entry point. They take lm, aov, glm, manova (multivariate
+responses), lmer and glmer fits from a formula; for lmer fits the degrees of freedom are Kenward-Roger's (with the
+adjusted covariance, pbkrtest's), Satterthwaite's or asymptotic:
+
+```ts
+import { lm, glm } from "@numero-uno-jpn/rstats";
+import { emmeans, pairs, contrast, emmSummary, emmConfint, jointTests, regrid } from "@numero-uno-jpn/rstats/emmeans";
+
+const emm = emmeans(lm("y ~ dose * supp", data), "dose");  // averaged over supp (equal weights)
+emmSummary(emm);                                         // emmean, SE, df, lower.CL, upper.CL
+emmSummary(pairs(emm));                                  // pairwise differences, Tukey-adjusted
+emmSummary(contrast(emm, "trt.vs.ctrl"), { adjust: "mvt" });
+jointTests(lm("y ~ dose * supp", data));                 // type III-like F tests of each term
+const lr = emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group");
+emmSummary(pairs(lr), { type: "response" });             // odds ratios
+emmSummary(pairs(regrid(lr)));                           // differences of probabilities
+```
+
+Equivalence, non-inferiority and non-superiority tests take `delta` (TOST for `side` 0), nested factors are detected
+or given with `nesting`, and the contrast methods take `exclude` or `include`:
+
+```ts
+emmTest(pairs(emm), { delta: 0.5 });                       // equivalence within ±0.5 (left-tailed p values)
+emmTest(pairs(emm), { delta: 0.5, side: "noninferiority" });
+const cows = lm("resp ~ route + drug", data);              // drug nested in route: detected
+emmSummary(emmeans(cows, "route"));                        // the drugs averaged within each route
+emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // pairs within each route
+emmSummary(pairs(emm, { exclude: ["placebo"] }));          // the other levels only
+```
+
+Summaries are `{ columns, data, messages }` with R's column names and R's annotations. The multivariate normal and t
+probabilities and quantiles (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, mvtnorm's) are in `/distributions`, and the data
+of interaction plots (`emmipData`) and of the means with their intervals (`emmPlotData`) in `/plot`. See the
+[analysis guide 2](https://numero-uno-jpn.github.io/rStats.js/docs/guide/02-models-and-means.html).
+
+## Ordinal models
+
+Cumulative link models, R's ordinal `clm`, are in `/regression` and the mixed version `clmm` in `/mixed`. The links
+logit, probit, cloglog, loglog and cauchit, the threshold structures flexible, symmetric, symmetric2 and equidistant,
+nominal effects (partial proportional odds) and scale effects:
+
+```ts
+import { clm, clmSummary, clmConfint, clmAnova, clmNominalTest, clmScaleTest, clmPredict } from "@numero-uno-jpn/rstats/regression";
+import { clmm, clmmSummary, clmmPredict } from "@numero-uno-jpn/rstats/mixed";
+
+const levels = { rating: ["1", "2", "3", "4", "5"] };
+const fit = clm("rating ~ temp + contact", wine, { levels });     // the proportional odds model
+clmSummary(fit);                                                  // thresholds and coefficients, z and p
+clmConfint(fit);                                                  // profile likelihood (exact roots)
+clmNominalTest(fit); clmScaleTest(fit);                           // LR tests of the proportional odds assumption
+clm("rating ~ temp", wine, { levels, nominal: "~ contact", scale: "~ temp", link: "probit", threshold: "equidistant" });
+clmAnova(fit, { type: "III" });                                   // Wald tables; clmAnova(fit0, fit) for LR tests
+clmPredict(fit, { newdata, type: "prob", seFit: true, interval: true });
+const mm = clmm("rating ~ temp + contact + (1 | judge)", wine, { levels, nAGQ: 10 });
+mm.varCorr; mm.ranef; clmmSummary(mm); clmmPredict(mm, { newdata });
+```
+
+The fits are iterated to the optimum (R stops earlier), the outer thresholds are ±∞ (R: ±1e5), and the fits are the
+same for covariates of 1e±300 and large common values. emmeans takes clm, clmm and polr fits with `mode` (`"latent"`,
+`"linear.predictor"`, `"cum.prob"`, `"exc.prob"`, `"prob"`, `"mean.class"`, `"scale"`) and `rescale`, and
+`ordinalProbData` in `/plot` gives the probability curves. See the
+[analysis guide 3](https://numero-uno-jpn.github.io/rStats.js/docs/guide/03-ordinal-responses.html).
+
 ## Multinomial logistic regression
 
 `multinom` and its methods are in `/regression`, with a formula and a data frame like `polr`:
@@ -251,6 +325,117 @@ distribution). `loglin` repeats R's iterative proportional fitting (with R's loo
 a table or a data frame with the frequencies on the left of the formula. Gamma regression is `glm` with the Gamma
 family.
 
+## Paired comparisons
+
+Bradley-Terry models and quasi variances are in `/regression`:
+
+```ts
+import { btm, btAbilities, countsToBinomial, qvcalc, worstErrors } from "@numero-uno-jpn/rstats/regression";
+
+const f = btm(contests, { outcome: ["win1", "win2"], player1: "player1", player2: "player2", refcat: "A" });
+btAbilities(f);                       // ability and s.e. of each player (0 for the reference)
+qvcalc(btAbilities(f));               // quasi standard errors, free of the reference
+btm(contests, { outcome: ["win1", "win2"], player1: "home", player2: "away", formula: "~ .. + at.home",
+  contestCovariates: { "at.home": ["home1", "home2"] } });
+btm(contests, { outcome: "won", player1: "p1", player2: "p2", formula: "~ x[..] + (1 | ..)", predictors });
+```
+
+`btm` follows `BradleyTerry2::BTm`: without player covariates it is the binomial glm on the +1 / -1 design of the two
+players; with player covariates and `(1 | ..)` the abilities are `x_j' beta + e_j` with random player effects, fitted
+by PQL to the fixed point where sigma maximizes the REML likelihood of the working model (BTm stops at its tolerance,
+about 1e-7 from it). `countsToBinomial` turns a table of wins (rows winners) into pairs.
+
+## Survival analysis
+
+Cox models with random effects, R's coxme `coxme`, are in `/mixed`; frailty and tt terms are in `coxph`'s formula, and
+`survSplit`, `tmerge` in `/tests`:
+
+```ts
+import { coxph, survfit, survSplit, tmerge, tmergeCounts } from "@numero-uno-jpn/rstats/tests";
+import { coxme, coxmeAnova, coxmePredict } from "@numero-uno-jpn/rstats/mixed";
+import { survTableData, coxphForestData } from "@numero-uno-jpn/rstats/plot";
+
+const fit = coxme("Surv(time, status) ~ rx + (1 | litter)", rats);   // the IPL maximised over the variance
+fit.varCorr; fit.ranef; fit.vcov; fit.integrated;                    // VarCorr, ranef, vcov, the printout's tests
+coxme("Surv(y, uncens) ~ trt + (1 | center/trt)", eortc);            // nested; (1 + x | g) correlated slopes
+coxmeAnova(coxph("Surv(time, status) ~ rx", rats), fit);             // likelihood ratio, as anova(coxph, coxme)
+coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // the gamma frailty (em): theta, df, I-likelihood
+coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
+survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
+survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // the risk table
+```
+
+coxme's variances are found to the optimum (R's optim stops earlier), a variance at the boundary is 0, and R's sparse
+approximation for groupings of 50 levels or more is the default (`sparse: false` for the exact one). emmeans takes
+coxph and coxme fits (log hazard ratios; hazard ratios with `type: "response"`). See the
+[analysis guide 4](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html).
+
+## Time-dependent ROC
+
+Time-dependent ROC curves for censored event times are in `/tests`, after the timeROC and survivalROC packages:
+
+```ts
+import { timeROC, timeROCConfint, timeROCCompare, seSpPPVNPV, survivalROC } from "@numero-uno-jpn/rstats/tests";
+import { setSeed } from "@numero-uno-jpn/rstats/distributions";
+
+const f = timeROC(time, status, marker, { times: [365, 730, 1095], iid: true }); // AUC, TP, FP and their s.e.
+f.competingRisks ? f.auc1 : f.auc;              // with other events in status: definitions (i) and (ii)
+setSeed(1); timeROCConfint(f);                  // pointwise intervals and the simultaneous band (percent)
+timeROCCompare(f, timeROC(time, status, marker2, { times: [365, 730, 1095], iid: true }), { adjusted: true });
+timeROC(time, status, marker, { times: [365], weighting: "cox", otherMarkers: covariates }); // or "aalen"
+seSpPPVNPV(2.5, time, status, marker, { times: [365], iid: true }); // Se, Sp, PPV, NPV of marker > 2.5
+survivalROC(time, status, marker, { predictTime: 365 });              // Heagerty's Kaplan-Meier estimator
+```
+
+`timeROC` follows `timeROC::timeROC`: the cases are T < t with the cause, the controls T > t (and, for competing risks
+definition (ii), the subjects with another event before t); the weights are the inverse probability of censoring from
+the Kaplan-Meier of the censoring (or a Cox or Aalen model of it); ties in the marker count 1/2. The iid representation
+gives the standard errors, `confint`'s band (multiplier bootstrap, R's draws with the same seed) and `compare`'s tests.
+With tied times the iid is the tie-correct form, which differs slightly from R's (see the differences from R).
+
+## Meta-analysis (meta and netmeta)
+
+The meta package's functions and network meta-analysis are in `/tests`, beside metafor's `rma` and `escalc`:
+
+```ts
+import { metagen, metabin, metacont, metaprop, metabias, trimfill, metareg, netmeta, netrank, netsplit, netleague }
+  from "@numero-uno-jpn/rstats/tests";
+
+const m = metagen(TE, seTE);                             // common and random effects (REML), tau2 with its interval
+metabin(e1, n1, e2, n2, { sm: "OR", method: "MH" });     // also metacont, metainc, metacor, metamean, metarate, metaprop
+metabias(m); trimfill(m); metareg(m, latitude.map((v) => [v]));
+const n = netmeta(TE, seTE, treat1, treat2, studlab, { referenceGroup: "placebo" });
+netrank(n);                                              // P-scores
+netsplit(n); netleague(n, { digits: 2 });                // direct and indirect evidence, the league table
+```
+
+`metagen` and its relatives follow meta's defaults (REML, the Q-profile interval for tau2, H and I2 with Higgins and
+Thompson's intervals); the estimates are exact at any scale of TE and seTE. `netmeta` is the frequentist graph-theoretical
+model of Rücker (2012) with multi-arm studies; disconnected networks are refused (see `netconnection`).
+
+## Meta-analysis with metafor's other models (rma.mh, rma.peto, rma.glmm, rma.mv)
+
+```ts
+import { rmaMh, rmaPeto, rmaGlmm, rmaMv, vcalc, robustRma, confintRmaMv, profileRmaMv, predictRmaMv, ranktest }
+  from "@numero-uno-jpn/rstats/tests";
+import { emmeans, emmprep, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
+import { labbePlotData, baujatPlotData, forestPlotData } from "@numero-uno-jpn/rstats/plot";
+
+rmaMh({ measure: "OR", ai, bi, ci, di });                    // Mantel-Haenszel (also RR, RD, IRR, IRD), CMH and Tarone
+rmaPeto({ ai, bi, ci, di });                                 // Peto's odds ratio
+rmaGlmm({ measure: "OR", ai, bi, ci, di, model: "CM.EL" });  // UM.FS (default), UM.RS, CM.AL, CM.EL; IRR, PLO, IRLN
+const V = vcalc(vi, { cluster: study, obs: outcome, rho: 0.5 }).V;
+const f = rmaMv(yi, V, { mods: "~ outcome - 1", random: "~ outcome | study", struct: "UN", data });
+rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // multilevel
+confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
+ranktest(yi, { vi });
+emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+```
+
+`rmaMv` and `rmaGlmm` maximise to the optimum (R stops near it); `rmaMv`'s random effects are `~ 1 | id` terms (also
+nested) and up to two `~ inner | outer` terms with the structures CS, HCS, UN, ID, DIAG, AR and HAR, with ML or REML and
+any component fixed.
+
 ## Control charts
 
 The control charts of the qcc package are in `/descriptive` (values only; no plots):
@@ -277,48 +462,26 @@ binomial, Poisson and geometric models, and `violations` lists the points beyond
 those of runs of 7 (`runLength`) on one side of the center. As qcc, groups larger than 25 switch the xbar default to
 RMSDF; NA statistics are left out of the violations.
 
-## Paired comparisons
+## Influence, tables of designed experiments and free1way
 
-Bradley-Terry models and quasi variances are in `/regression`:
-
-```ts
-import { btm, btAbilities, countsToBinomial, qvcalc, worstErrors } from "@numero-uno-jpn/rstats/regression";
-
-const f = btm(contests, { outcome: ["win1", "win2"], player1: "player1", player2: "player2", refcat: "A" });
-btAbilities(f);                       // ability and s.e. of each player (0 for the reference)
-qvcalc(btAbilities(f));               // quasi standard errors, free of the reference
-btm(contests, { outcome: ["win1", "win2"], player1: "home", player2: "away", formula: "~ .. + at.home",
-  contestCovariates: { "at.home": ["home1", "home2"] } });
-btm(contests, { outcome: "won", player1: "p1", player2: "p2", formula: "~ x[..] + (1 | ..)", predictors });
-```
-
-`btm` follows `BradleyTerry2::BTm`: without player covariates it is the binomial glm on the +1 / -1 design of the two
-players; with player covariates and `(1 | ..)` the abilities are `x_j' beta + e_j` with random player effects, fitted
-by PQL to the fixed point where sigma maximizes the REML likelihood of the working model (BTm stops at its tolerance,
-about 1e-7 from it). `countsToBinomial` turns a table of wins (rows winners) into pairs.
-
-## Time-dependent ROC
-
-Time-dependent ROC curves for censored event times are in `/tests`, after the timeROC and survivalROC packages:
+The influence diagnostics of `lm` and `glm` (1.29.0) and R 4.6's `free1way` (1.33.0) are in `/tests`, the
+contingency tables in `/descriptive` and the helpers of `aov` in `/regression`:
 
 ```ts
-import { timeROC, timeROCConfint, timeROCCompare, seSpPPVNPV, survivalROC } from "@numero-uno-jpn/rstats/tests";
-import { setSeed } from "@numero-uno-jpn/rstats/distributions";
+import { lmInfluenceMeasures, glmInfluenceMeasures, aov, free1way, free1waySummary, rfree1way, powerFree1wayTest }
+  from "@numero-uno-jpn/rstats/tests";
+import { xtabs, ftable, propTable } from "@numero-uno-jpn/rstats/descriptive";
+import { modelTables, seContrast } from "@numero-uno-jpn/rstats/regression";
 
-const f = timeROC(time, status, marker, { times: [365, 730, 1095], iid: true }); // AUC, TP, FP and their s.e.
-f.competingRisks ? f.auc1 : f.auc;              // with other events in status: definitions (i) and (ii)
-setSeed(1); timeROCConfint(f);                  // pointwise intervals and the simultaneous band (percent)
-timeROCCompare(f, timeROC(time, status, marker2, { times: [365, 730, 1095], iid: true }), { adjusted: true });
-timeROC(time, status, marker, { times: [365], weighting: "cox", otherMarkers: covariates }); // or "aalen"
-seSpPPVNPV(2.5, time, status, marker, { times: [365], iid: true }); // Se, Sp, PPV, NPV of marker > 2.5
-survivalROC(time, status, marker, { predictTime: 365 });              // Heagerty's Kaplan-Meier estimator
+lmInfluenceMeasures(fit);                                     // dfbetas, dffit, cov.r, cook.d, hat and the flags
+xtabs("breaks ~ wool + tension", wb); propTable(ga, 1);       // tables and proportions; ftable flattens
+const fitE = aov("yield ~ N * P * K + Error(block)", npk);
+modelTables(fitE, npk, { type: "means", se: true });          // model.tables, also with error strata
+free1waySummary(free1way(y, g));                              // the semiparametric one-way layout's four tests
 ```
 
-`timeROC` follows `timeROC::timeROC`: the cases are T < t with the cause, the controls T > t (and, for competing risks
-definition (ii), the subjects with another event before t); the weights are the inverse probability of censoring from
-the Kaplan-Meier of the censoring (or a Cox or Aalen model of it); ties in the marker count 1/2. The iid representation
-gives the standard errors, `confint`'s band (multiplier bootstrap, R's draws with the same seed) and `compare`'s tests.
-With tied times the iid is the tie-correct form, which differs slightly from R's (see the differences from R).
+See the [analysis guide 7](https://numero-uno-jpn.github.io/rStats.js/docs/guide/07-influence-tables-components.html)
+and [11](https://numero-uno-jpn.github.io/rStats.js/docs/guide/11-splines-anova-free1way.html).
 
 ## Multivariate analysis
 
@@ -392,139 +555,70 @@ and fits small models without a likelihood when there are few values; `autoArima
 its optimiser early, rStats.js optimises further, so `ets` and `hw` can reach a higher likelihood than R (see the
 differences from R).
 
-## Meta-analysis (meta and netmeta)
+## Spectra and state-space models
 
-The meta package's functions and network meta-analysis are in `/tests`, beside metafor's `rma` and `escalc`:
-
-```ts
-import { metagen, metabin, metacont, metaprop, metabias, trimfill, metareg, netmeta, netrank, netsplit, netleague }
-  from "@numero-uno-jpn/rstats/tests";
-
-const m = metagen(TE, seTE);                             // common and random effects (REML), tau2 with its interval
-metabin(e1, n1, e2, n2, { sm: "OR", method: "MH" });     // also metacont, metainc, metacor, metamean, metarate, metaprop
-metabias(m); trimfill(m); metareg(m, latitude.map((v) => [v]));
-const n = netmeta(TE, seTE, treat1, treat2, studlab, { referenceGroup: "placebo" });
-netrank(n);                                              // P-scores
-netsplit(n); netleague(n, { digits: 2 });                // direct and indirect evidence, the league table
-```
-
-`metagen` and its relatives follow meta's defaults (REML, the Q-profile interval for tau2, H and I2 with Higgins and
-Thompson's intervals); the estimates are exact at any scale of TE and seTE. `netmeta` is the frequentist graph-theoretical
-model of Rücker (2012) with multi-arm studies; disconnected networks are refused (see `netconnection`).
-
-## Meta-analysis, continued (metafor's rma.mh, rma.peto, rma.glmm, rma.mv; 1.27.0)
+Spectral analysis, the ARMA tools and structural time series models of stats are in `/timeseries` too (1.32.0):
 
 ```ts
-import { rmaMh, rmaPeto, rmaGlmm, rmaMv, vcalc, robustRma, confintRmaMv, profileRmaMv, predictRmaMv, ranktest }
-  from "@numero-uno-jpn/rstats/tests";
-import { emmeans, emmprep, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
-import { labbePlotData, baujatPlotData, forestPlotData } from "@numero-uno-jpn/rstats/plot";
+import { specPgram, spectrum, cpgram, armaAcf, armaToMa, arimaSim, structTS, tsSmooth, kalmanForecast, boxTest }
+  from "@numero-uno-jpn/rstats/timeseries";
 
-rmaMh({ measure: "OR", ai, bi, ci, di });                    // Mantel-Haenszel (also RR, RD, IRR, IRD), CMH and Tarone
-rmaPeto({ ai, bi, ci, di });                                 // Peto's odds ratio
-rmaGlmm({ measure: "OR", ai, bi, ci, di, model: "CM.EL" });  // UM.FS (default), UM.RS, CM.AL, CM.EL; IRR, PLO, IRLN
-const V = vcalc(vi, { cluster: study, obs: outcome, rho: 0.5 }).V;
-const f = rmaMv(yi, V, { mods: "~ outcome - 1", random: "~ outcome | study", struct: "UN", data });
-rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // multilevel
-confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
-ranktest(yi, { vi });
-emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+specPgram(ld, { spans: [3, 3], frequency: 12 });   // the smoothed periodogram of spec.pgram
+spectrum(ld, { method: "ar", frequency: 12 });     // the AR spectrum (spec.ar)
+cpgram(lh);                                        // the cumulative periodogram with its band
+armaAcf([1.5, -0.75], [], { lagMax: 8 });          // ARMAacf; armaToMa gives the psi weights
+arimaSim({ ar: [1.5, -0.75] }, 6);                 // R's draws after the same setSeed
+const fit = structTS(nile, { type: "level" });     // StructTS: the local level model
+tsSmooth(fit).level; kalmanForecast(3, fit.model);
+boxTest(fit.residuals, { lag: 10, type: "Ljung-Box" });
 ```
 
-`rmaMv` and `rmaGlmm` maximise to the optimum (R stops near it); `rmaMv`'s random effects are `~ 1 | id` terms (also
-nested) and up to two `~ inner | outer` terms with the structures CS, HCS, UN, ID, DIAG, AR and HAR, with ML or REML and
-any component fixed.
+See the [analysis guide 10](https://numero-uno-jpn.github.io/rStats.js/docs/guide/10-spectra-state-space.html).
 
-## Ordinal models
+## Smoothing and splines
 
-Cumulative link models, R's ordinal `clm`, are in `/regression` and the mixed version `clmm` in `/mixed`. The links
-logit, probit, cloglog, loglog and cauchit, the threshold structures flexible, symmetric, symmetric2 and equidistant,
-nominal effects (partial proportional odds) and scale effects:
+The smoothers of stats, the splines package and projection pursuit regression are in `/smoothing` (1.30.0 and
+1.33.0):
 
 ```ts
-import { clm, clmSummary, clmConfint, clmAnova, clmNominalTest, clmScaleTest, clmPredict } from "@numero-uno-jpn/rstats/regression";
-import { clmm, clmmSummary, clmmPredict } from "@numero-uno-jpn/rstats/mixed";
+import { loess, predictLoess, anovaLoess, smoothSpline, predictSmoothSpline, runmed, tukeySmooth, ksmooth, supsmu,
+  isoreg, ns, interpSpline, predictSpline, backSpline, ppr } from "@numero-uno-jpn/rstats/smoothing";
 
-const levels = { rating: ["1", "2", "3", "4", "5"] };
-const fit = clm("rating ~ temp + contact", wine, { levels });     // the proportional odds model
-clmSummary(fit);                                                  // thresholds and coefficients, z and p
-clmConfint(fit);                                                  // profile likelihood (exact roots)
-clmNominalTest(fit); clmScaleTest(fit);                           // LR tests of the proportional odds assumption
-clm("rating ~ temp", wine, { levels, nominal: "~ contact", scale: "~ temp", link: "probit", threshold: "equidistant" });
-clmAnova(fit, { type: "III" });                                   // Wald tables; clmAnova(fit0, fit) for LR tests
-clmPredict(fit, { newdata, type: "prob", seFit: true, interval: true });
-const mm = clmm("rating ~ temp + contact + (1 | judge)", wine, { levels, nAGQ: 10 });
-mm.varCorr; mm.ranef; clmmSummary(mm); clmmPredict(mm, { newdata });
+const lo = loess("dist ~ speed", cars);                      // R's interpolated surface, exact statistics
+predictLoess(lo, [5, 10, 15, 20, 25, 30], { se: true });
+anovaLoess(loess("dist ~ speed", cars, { degree: 1 }), lo);
+const ss = smoothSpline(speed, dist);                        // by GCV; { df: 10 } or { spar } as R
+predictSmoothSpline(ss, [5, 15, 25], { deriv: 1 });
+runmed(nile, 7); tukeySmooth(nile); ksmooth(speed, dist, { kernel: "normal", bandwidth: 5 });
+supsmu(speed, dist, { span: 0.3 }); isoreg(speed, dist);
+ns(women.height, { df: 3 }).knots;                           // the basis of ns(); bs() likewise
+predictSpline(backSpline(interpSpline(women.height, women.weight)), [120, 150]);
+ppr(xx, yy, { nterms: 2, maxTerms: 3 });                     // projection pursuit regression
 ```
 
-The fits are iterated to the optimum (R stops earlier), the outer thresholds are ±∞ (R: ±1e5), and the fits are the
-same for covariates of 1e±300 and large common values. emmeans takes clm, clmm and polr fits with `mode` (`"latent"`,
-`"linear.predictor"`, `"cum.prob"`, `"exc.prob"`, `"prob"`, `"mean.class"`, `"scale"`) and `rescale`, and
-`ordinalProbData` in `/plot` gives the probability curves. See the
-[analysis guide 3](https://numero-uno-jpn.github.io/rStats.js/docs/guide/03-ordinal-responses.html).
+`ns()` and `bs()` also work in every formula, with safe prediction. See the
+[analysis guide 8](https://numero-uno-jpn.github.io/rStats.js/docs/guide/08-smoothing.html) and
+[11](https://numero-uno-jpn.github.io/rStats.js/docs/guide/11-splines-anova-free1way.html).
 
-## Survival, continued
+## Optimisation and likelihood
 
-Cox models with random effects, R's coxme `coxme`, are in `/mixed`; frailty and tt terms are in `coxph`'s formula, and
-`survSplit`, `tmerge` in `/tests`:
+The general minimisers of stats are in the main entry point beside `optim`; `stats4::mle` and the self-starting
+models of `nls` are in `/regression` (1.31.0):
 
 ```ts
-import { coxph, survfit, survSplit, tmerge, tmergeCounts } from "@numero-uno-jpn/rstats/tests";
-import { coxme, coxmeAnova, coxmePredict } from "@numero-uno-jpn/rstats/mixed";
-import { survTableData, coxphForestData } from "@numero-uno-jpn/rstats/plot";
+import { nlm, nlminb, constrOptim, polyroot } from "@numero-uno-jpn/rstats/numerics";
+import { mle, mleSummary, mleConfint, getInitial, nls } from "@numero-uno-jpn/rstats/regression";
 
-const fit = coxme("Surv(time, status) ~ rx + (1 | litter)", rats);   // the IPL maximised over the variance
-fit.varCorr; fit.ranef; fit.vcov; fit.integrated;                    // VarCorr, ranef, vcov, the printout's tests
-coxme("Surv(y, uncens) ~ trt + (1 | center/trt)", eortc);            // nested; (1 + x | g) correlated slopes
-coxmeAnova(coxph("Surv(time, status) ~ rx", rats), fit);             // likelihood ratio, as anova(coxph, coxme)
-coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // the gamma frailty (em): theta, df, I-likelihood
-coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
-survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
-survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // the risk table
+nlm((q) => nll(q.map(Math.exp)), [0, 0], { hessian: true });  // minimum, estimate, gradient, hessian, code
+nlminb([1, 1], nll, { lower: [1e-8, 1e-8] });                  // PORT: bounds, scale
+constrOptim([2, -1, -1], fQP, ui, [-8, 2, 0], { grad: gQP });  // ui theta - ci >= 0
+const fit = mle(LL, { start: { ymax: 15, xhalf: 6 } });        // LL takes an object of the parameters
+mleSummary(fit); mleConfint(fit);                              // profile intervals (the exact roots)
+getInitial("rate ~ SSmicmen(conc, Vm, K)", treated);           // and nls() with no start
+polyroot([1, -1.5, 0.75]);                                     // { re, im }
 ```
 
-coxme's variances are found to the optimum (R's optim stops earlier), a variance at the boundary is 0, and R's sparse
-approximation for groupings of 50 levels or more is the default (`sparse: false` for the exact one). emmeans takes
-coxph and coxme fits (log hazard ratios; hazard ratios with `type: "response"`). See the
-[analysis guide 4](https://numero-uno-jpn.github.io/rStats.js/docs/guide/04-survival.html).
-
-## Estimated marginal means
-
-Estimated marginal means (least-squares means), their contrasts with multiplicity adjustments, trends and joint
-tests, as R's emmeans, are in the separate `/emmeans` entry point. They take lm, aov, glm, manova (multivariate
-responses), lmer and glmer fits from a formula; for lmer fits the degrees of freedom are Kenward-Roger's (with the
-adjusted covariance, pbkrtest's), Satterthwaite's or asymptotic:
-
-```ts
-import { lm, glm } from "@numero-uno-jpn/rstats";
-import { emmeans, pairs, contrast, emmSummary, emmConfint, jointTests, regrid } from "@numero-uno-jpn/rstats/emmeans";
-
-const emm = emmeans(lm("y ~ dose * supp", data), "dose");  // averaged over supp (equal weights)
-emmSummary(emm);                                         // emmean, SE, df, lower.CL, upper.CL
-emmSummary(pairs(emm));                                  // pairwise differences, Tukey-adjusted
-emmSummary(contrast(emm, "trt.vs.ctrl"), { adjust: "mvt" });
-jointTests(lm("y ~ dose * supp", data));                 // type III-like F tests of each term
-const lr = emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group");
-emmSummary(pairs(lr), { type: "response" });             // odds ratios
-emmSummary(pairs(regrid(lr)));                           // differences of probabilities
-```
-
-Equivalence, non-inferiority and non-superiority tests take `delta` (TOST for `side` 0), nested factors are detected
-or given with `nesting`, and the contrast methods take `exclude` or `include`:
-
-```ts
-emmTest(pairs(emm), { delta: 0.5 });                       // equivalence within ±0.5 (left-tailed p values)
-emmTest(pairs(emm), { delta: 0.5, side: "noninferiority" });
-const cows = lm("resp ~ route + drug", data);              // drug nested in route: detected
-emmSummary(emmeans(cows, "route"));                        // the drugs averaged within each route
-emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // pairs within each route
-emmSummary(pairs(emm, { exclude: ["placebo"] }));          // the other levels only
-```
-
-Summaries are `{ columns, data, messages }` with R's column names and R's annotations. The multivariate normal and t
-probabilities and quantiles (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, mvtnorm's) are in `/distributions`, and the data
-of interaction plots (`emmipData`) and of the means with their intervals (`emmPlotData`) in `/plot`. See the
-[analysis guide 2](https://numero-uno-jpn.github.io/rStats.js/docs/guide/02-models-and-means.html).
+See the [analysis guide 9](https://numero-uno-jpn.github.io/rStats.js/docs/guide/09-optimisation.html).
 
 ## Plot data
 
@@ -618,4 +712,3 @@ distribution in 3 or more (where LAPACK's eigenvector signs are not reproduced).
 From npm all the entry points share one random number generator. From the CDN, `dist/causal.js` shares the generator of
 the per-area bundles: seed it with `setSeed` from `dist/distributions.js` (`dist/rstats.js` has a generator of its
 own). Fits from `lm` and `glm` of any bundle are accepted.
-

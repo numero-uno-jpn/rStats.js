@@ -1,5 +1,9 @@
 # 分析の手引き 5: メタ分析
 
+[English](../../guide/05-meta-analysis.md) | 日本語
+
+> この文書は [英語版](../../guide/05-meta-analysis.md) の訳です。内容が食い違うときは英語版が正です。
+
 メタ分析は複数の研究の結果をまとめます: 平均すると効果はどれくらいか、研究の間でどれだけばらつくか、何がばらつきを説明
 するか、出版された研究が偏った姿を見せていないか。R は metafor (`escalc`、`rma`、`rma.mh`、`rma.peto`、`rma.glmm`、
 `rma.mv`、`robust`、`vcalc`、`ranktest`、`regtest`) と emmeans でこれに答えます。rStats.js では同じものが
@@ -138,3 +142,7 @@ regtest(f);   // Egger の検定 z = -0.80333、p = 0.42178
 
 どちらの検定もここではファンネルプロットの非対称を示しません。13 の試験では検出力が低く、異質性 (第 1 節) の方が重要な
 所見です。
+
+---
+
+前: [4. 生存時間解析](04-survival.md) · [目次](README.md) · 次: [6. 順位検定の後の事後検定、一致度と診断精度](06-posthoc-agreement-diagnosis.md)

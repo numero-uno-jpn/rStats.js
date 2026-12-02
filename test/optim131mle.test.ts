@@ -1,11 +1,11 @@
 // 1.31.0: stats4::mle against R (experiments/optim131-mle1..4.json, optim131-log.md 6): estimates and vcov to optim's
 // stopping, the profile grid and z, confint by R's interpolation (method "spline") and the exact roots (the default).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { mle, mleConfint, mleProfile, mleSummary } from "../src/models/mle.js";
 import { lgamma } from "../src/special/gamma.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const read = (f: string): any => JSON.parse(readFileSync(new URL(`../experiments/${f}.json`, import.meta.url), "utf8"));
+const read = (f: string): any => experimentR(f);
 const M1 = read("optim131-mle1"), M2 = read("optim131-mle2"), M3 = read("optim131-mle3");
 const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ys = [26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8];
 const dpoisLog = (y: number, l: number): number => y * Math.log(l) - l - lgamma(y + 1);
@@ -33,6 +33,7 @@ describe("mle", () => {
     expect(rel(f.coef.ymax!, r.coef.ymax)).toBeLessThan(1e-5);
     expect(rel(f.coef.xhalf!, r.coef.xhalf)).toBeLessThan(1e-5);
     expect(rel(f.logLik, r.logLik)).toBeLessThan(1e-9);
+    // (R's vcov inverts optim's finite-difference Hessian; the same differences here agree to 4e-8)
     r.vcov.flat().forEach((v: number, i: number) => expect(rel(f.vcov.flat()[i]!, v), `vcov ${i}`).toBeLessThan(1e-3));
   });
   it("fixed parameters and errors", () => {

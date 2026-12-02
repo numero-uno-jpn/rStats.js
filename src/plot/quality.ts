@@ -27,20 +27,57 @@ import type { CusumResult, EwmaResult, QccResult } from "../descriptive/qcc.js";
  * @category Plot data
  */
 export function blandAltmanPlotData(fit: BlandAltmanResult) {
-  const points = fit.means.map((m, i) => ({ x: m, y: fit.diffs[i]! }));
+  const points = fit.means.map((m, i) => ({
+    /** The mean of the pair. */
+    x: m,
+    /** The difference of the pair. */
+    y: fit.diffs[i]!,
+  }));
   const lines = [
-    { y: fit.lowerLimit, kind: "lower limit" },
+    {
+      /** The height of the horizontal line. */
+      y: fit.lowerLimit,
+      /** Which line: `"lower limit"`, `"mean difference"` or `"upper limit"`. */
+      kind: "lower limit",
+    },
     { y: fit.meanDiff, kind: "mean difference" },
     { y: fit.upperLimit, kind: "upper limit" },
   ];
   const intervals = [
-    { kind: "lower limit", lower: fit.lowerLimitConfInt[0], upper: fit.lowerLimitConfInt[1] },
+    {
+      /** Which line the interval belongs to, as in `lines`. */
+      kind: "lower limit",
+      /** The lower end of the confidence interval. */
+      lower: fit.lowerLimitConfInt[0],
+      /** The upper end of the confidence interval. */
+      upper: fit.lowerLimitConfInt[1],
+    },
     { kind: "mean difference", lower: fit.meanDiffConfInt[0], upper: fit.meanDiffConfInt[1] },
     { kind: "upper limit", lower: fit.upperLimitConfInt[0], upper: fit.upperLimitConfInt[1] },
   ];
   return {
-    layers: { points, lines, intervals },
-    meta: { xLabel: "mean of measurements", yLabel: "difference", n: fit.n, confLevel: fit.confLevel, two: fit.two },
+    /** The data layers to draw. */
+    layers: {
+      /** One point per pair (mean, difference). */
+      points,
+      /** The lower limit, the mean difference and the upper limit as horizontal lines. */
+      lines,
+      /** The confidence intervals of the three lines. */
+      intervals,
+    },
+    /** Labels and settings of the fit. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "mean of measurements",
+      /** The y axis label. */
+      yLabel: "difference",
+      /** The number of complete pairs. */
+      n: fit.n,
+      /** The level of the confidence intervals. */
+      confLevel: fit.confLevel,
+      /** The multiple of the standard deviation in the limits of agreement. */
+      two: fit.two,
+    },
   };
 }
 
@@ -75,31 +112,57 @@ export function qccPlotData(fit: QccResult) {
   const runs = new Set(fit.violations.violatingRuns);
   const at = <T>(v: T | readonly T[], i: number): T => (Array.isArray(v) ? (v as readonly T[])[Math.min(i, (v as readonly T[]).length - 1)]! : (v as T));
   const points = stats.map((y, i) => ({
+    /** The group's 1-based index over the calibration data and then the new data. */
     x: i + 1,
+    /** The group statistic. */
     y,
+    /** The group's label, or its index as a string. */
     label: fit.labels?.[i] ?? String(i + 1),
+    /** `"calibration"` or `"new"`. */
     phase: i < nCal ? "calibration" : "new",
+    /** The group size. */
     size: sizes[i]!,
+    /** `"beyond limits"`, `"violating run"` or `"in control"`. */
     status: statusOf(i + 1, beyond, runs),
   }));
   const one = fit.limits.lcl.length === 1;
   const limits = stats.map((_, i) => ({
+    /** The group's 1-based index. */
     x: i + 1,
+    /** The center line at the group. */
     center: at(fit.center, i),
+    /** The lower control limit at the group. */
     lcl: fit.limits.lcl[one ? 0 : i]!,
+    /** The upper control limit at the group. */
     ucl: fit.limits.ucl[one ? 0 : i]!,
   }));
   return {
-    layers: { points, limits },
+    /** The data layers to draw. */
+    layers: {
+      /** One point per group, calibration data first. */
+      points,
+      /** The center line and control limits, one row per group. */
+      limits,
+    },
+    /** Labels and settings of the chart. */
     meta: {
+      /** The chart title. */
       title: `${fit.type} chart`,
+      /** The x axis label. */
       xLabel: "Group",
+      /** The y axis label. */
       yLabel: "Group summary statistics",
+      /** The index of the last calibration group. */
       calibrationEnd: nCal,
+      /** The number of standard deviations of the limits, or `null` for probability limits. */
       nsigmas: fit.nsigmas,
+      /** The level of probability limits, or `null`. */
       confidenceLevel: fit.confidenceLevel,
+      /** The process standard deviation (one per group for an np chart with unequal sizes). */
       stdDev: fit.stdDev,
+      /** The number of points beyond the limits. */
       beyondLimits: fit.violations.beyondLimits.length,
+      /** The number of points in violating runs. */
       violatingRuns: fit.violations.violatingRuns.length,
     },
   };
@@ -126,20 +189,51 @@ export function cusumPlotData(fit: CusumResult) {
   const up = new Set(fit.violations.upper);
   const lo = new Set(fit.violations.lower);
   const sums = [
-    ...fit.pos.map((y, i) => ({ x: i + 1, y, side: "upper", phase: i < nCal ? "calibration" : "new", violation: up.has(i + 1) })),
+    ...fit.pos.map((y, i) => ({
+      /** The group's 1-based index. */
+      x: i + 1,
+      /** The cumulative sum, in standard errors. */
+      y,
+      /** `"upper"` or `"lower"`. */
+      side: "upper",
+      /** `"calibration"` or `"new"`. */
+      phase: i < nCal ? "calibration" : "new",
+      /** Whether the sum crosses its decision boundary. */
+      violation: up.has(i + 1),
+    })),
     ...fit.neg.map((y, i) => ({ x: i + 1, y, side: "lower", phase: i < nCal ? "calibration" : "new", violation: lo.has(i + 1) })),
   ];
   const h = fit.decisionInterval;
   return {
-    layers: { sums, boundaries: [{ y: h, side: "upper" }, { y: -h, side: "lower" }] },
+    /** The data layers to draw. */
+    layers: {
+      /** The upper sums and then the lower sums, one row per group. */
+      sums,
+      /** The decision boundaries h and -h. */
+      boundaries: [{
+        /** The height of the boundary. */
+        y: h,
+        /** `"upper"` or `"lower"`. */
+        side: "upper",
+      }, { y: -h, side: "lower" }],
+    },
+    /** Labels and settings of the chart. */
     meta: {
+      /** The chart title. */
       title: "CUSUM chart",
+      /** The x axis label. */
       xLabel: "Group",
+      /** The y axis label. */
       yLabel: "Cumulative sum",
+      /** The index of the last calibration group. */
       calibrationEnd: nCal,
+      /** The target. */
       center: fit.center,
+      /** The process standard deviation. */
       stdDev: fit.stdDev,
+      /** The decision interval, in standard errors. */
       decisionInterval: h,
+      /** The shift to detect, in standard errors. */
       seShift: fit.seShift,
     },
   };
@@ -166,17 +260,54 @@ export function ewmaPlotData(fit: EwmaResult) {
   const nCal = fit.statistics.length;
   const stats = [...fit.statistics, ...fit.newstatistics];
   const bad = new Set(fit.violations);
-  const points = stats.map((y, i) => ({ x: i + 1, y, phase: i < nCal ? "calibration" : "new" }));
-  const smooth = fit.y.map((y, i) => ({ x: i + 1, y, lcl: fit.limits.lcl[i]!, ucl: fit.limits.ucl[i]!, violation: bad.has(i + 1) }));
+  const points = stats.map((y, i) => ({
+    /** The group's 1-based index. */
+    x: i + 1,
+    /** The group statistic. */
+    y,
+    /** `"calibration"` or `"new"`. */
+    phase: i < nCal ? "calibration" : "new",
+  }));
+  const smooth = fit.y.map((y, i) => ({
+    /** The group's 1-based index. */
+    x: i + 1,
+    /** The exponentially weighted moving average. */
+    y,
+    /** The lower control limit at the group. */
+    lcl: fit.limits.lcl[i]!,
+    /** The upper control limit at the group. */
+    ucl: fit.limits.ucl[i]!,
+    /** Whether the smoothed value is outside its limits. */
+    violation: bad.has(i + 1),
+  }));
   return {
-    layers: { points, smooth, center: [{ y: fit.center }] },
+    /** The data layers to draw. */
+    layers: {
+      /** The group statistics, calibration data first. */
+      points,
+      /** The smoothed values with their limits, one row per group. */
+      smooth,
+      /** The center line: a single row. */
+      center: [{
+        /** The height of the center line. */
+        y: fit.center,
+      }],
+    },
+    /** Labels and settings of the chart. */
     meta: {
+      /** The chart title. */
       title: "EWMA chart",
+      /** The x axis label. */
       xLabel: "Group",
+      /** The y axis label. */
       yLabel: "Group summary statistics",
+      /** The index of the last calibration group. */
       calibrationEnd: nCal,
+      /** The smoothing parameter. */
       lambda: fit.lambda,
+      /** The number of standard deviations of the limits. */
       nsigmas: fit.nsigmas,
+      /** The process standard deviation. */
       stdDev: fit.stdDev,
     },
   };

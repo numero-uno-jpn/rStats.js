@@ -55,7 +55,22 @@ function parseIp(formula: string): { trace: string[]; x: string[]; by: string[] 
  *
  * @category Plot data
  */
-export function emmipData(object: object, formula: string, options: EmmipDataOptions = {}): { layers: { lines: PlotRow[] }; meta: { xLabel: string; yLabel: string; trace: string } } {
+export function emmipData(object: object, formula: string, options: EmmipDataOptions = {}): {
+  /** The data layers to draw. */
+  layers: {
+    /** One row per combination of the variables. */
+    lines: PlotRow[];
+  };
+  /** Labels for the axes and the trace. */
+  meta: {
+    /** The x axis label: the x variables joined by `:`. */
+    xLabel: string;
+    /** The y axis label, which depends on `type`. */
+    yLabel: string;
+    /** The trace variables joined by `:` (empty without a trace). */
+    trace: string;
+  };
+} {
   checkOptions(options, EMMIP_DATA_KEYS, "emmipData"); // generated: option-keys.mjs
   const { CIs, level, ...rest } = options;
   const lv = levelCheck(level ?? 0.95);
@@ -113,7 +128,18 @@ export interface EmmPlotDataOptions {
  *
  * @category Plot data
  */
-export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): { layers: { means: PlotRow[] }; meta: { xLabel: string } } {
+export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): {
+  /** The data layers to draw. */
+  layers: {
+    /** One row per mean. */
+    means: PlotRow[];
+  };
+  /** Labels for the axes. */
+  meta: {
+    /** The x axis label: the name of the estimate's column. */
+    xLabel: string;
+  };
+} {
   checkOptions(options, EMM_PLOT_DATA_KEYS, "emmPlotData"); // generated: option-keys.mjs
   if (!isEmmGrid(grid)) throw new TypeError("emmPlotData: the first argument must be a grid from emmeans");
   const s = emmConfint(grid, { level: levelCheck(options.level ?? 0.95), ...(options.type === undefined ? {} : { type: options.type }), adjust: options.adjust ?? "none" });

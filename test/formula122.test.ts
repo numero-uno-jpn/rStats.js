@@ -2,6 +2,10 @@
 // and transformed responses in lm, glm and the other formula entry points, with predictions on new data (R's safe
 // prediction), and the Surv() formulas of coxph, survfit, survreg and coxZph (test/fixtures/formula122.json from
 // oracle/formula122.R; the behaviour in experiments/formula122-log.md).
+//
+// Tolerances: the closed forms and the fits that converge fully (lm, glm, rq, coxph) to 1e-7 or better; the fits
+// that stop where R's optimiser stops (multinom's nnet, polr's optim, rlm's iteration, glmer) to 1e-4 (5e-4 for
+// multinom's coefficients; observed 2e-6 to 5e-5).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
@@ -146,7 +150,9 @@ describe("the other formula entry points", () => {
   it("multinom and its predictions", () => {
     const fit = multinom("factor(ord) ~ log(x) + scale(z)", data);
     expect(fit.columnNames).toEqual(r.multinom.value.names);
-    expect(maxRel(fit.coefficients, r.multinom.value.coef)).toBeLessThan(1e-3);
+    // nnet's optimiser (BFGS, stopping on a relative change of 1e-8 of the deviance) leaves the coefficients about 5e-5 from
+    // the optimum and the probabilities 1e-5 (observed; 1e-3 for the coefficients before)
+    expect(maxRel(fit.coefficients, r.multinom.value.coef)).toBeLessThan(5e-4);
     expect(maxRel(multinomPredict(fit, { newdata, type: "probs" }), r.multinom.value.probs)).toBeLessThan(1e-4);
   });
   it("polr and its predictions", () => {

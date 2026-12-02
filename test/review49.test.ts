@@ -1,6 +1,7 @@
 // External review of linalg and numerics (review_fix_log_20261031_49.md).
 import { describe, expect, it } from "vitest";
 import { backsolve, determinant, forwardsolve, grad, hessian, matMul, optimize, prcomp, scale, sd, solve } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
 describe("review 49", () => {
   const D = [[1e-308, 0], [0, 1e-308]];
@@ -45,10 +46,9 @@ describe("review 49", () => {
   });
 
   it("NUM-001: optimize where lower + upper overflows", () => {
-    // the midpoint 0.5 (a + b) was Infinity and the search did not end (R too)
-    const t0 = performance.now();
-    const r = optimize((x) => (x / 1e308 - 1.05) ** 2, 1e308, 1.1e308, { tol: 1e-8 });
-    expect(performance.now() - t0).toBeLessThan(500);
+    // the midpoint 0.5 (a + b) was Infinity and the search did not end (R too); about 1 ms now (the limit is a guard,
+    // test/helpers/timing.ts)
+    const r = expectWithin(1000, () => optimize((x) => (x / 1e308 - 1.05) ** 2, 1e308, 1.1e308, { tol: 1e-8 }), "optimize");
     expect(Math.abs(r.optimum / 1.05e308 - 1)).toBeLessThan(1e-7);
   });
 

@@ -8,6 +8,7 @@ import { getInitial, mle, mleSummary } from "../src/entries/regression.js";
 import * as M from "../src/models/selfStart.js";
 import { setSeed } from "../src/random/rng.js";
 import { rnorm } from "../src/random/continuous.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const R1 = JSON.parse(readFileSync(new URL("../experiments/optim131-edge.json", import.meta.url), "utf8"));
 const R2 = JSON.parse(readFileSync(new URL("../experiments/optim131-edge2.json", import.meta.url), "utf8"));
@@ -171,9 +172,8 @@ describe("polyroot at the ends", () => {
   it("degree 200: the roots of unity to 1e-15 within a second", () => {
     const z = new Array<number>(201).fill(0);
     z[0] = -1; z[200] = 1;
-    const t0 = Date.now();
-    const r = polyroot(z);
-    expect(Date.now() - t0).toBeLessThan(5000);
+    // (about 0.5 s; the limit is a guard, test/helpers/timing.ts)
+    const r = expectWithin(5000, () => polyroot(z), "polyroot 200");
     expect(Math.max(...r.re.map((v, i) => Math.abs(Math.hypot(v, r.im[i]!) - 1)))).toBeLessThan(1e-15);
   });
 });

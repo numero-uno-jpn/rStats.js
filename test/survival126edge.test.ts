@@ -9,6 +9,7 @@ import { coxph, survfit, survSplit, tmerge } from "../src/entries/tests.js";
 import { survTableData } from "../src/entries/plot.js";
 import { emmeans, emmSummary } from "../src/entries/emmeans.js";
 import { dropSparse, evaluatePenalizedCox, type PenalizedCoxData } from "../src/models/penalizedCox.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const D = JSON.parse(readFileSync(new URL("./fixtures/survival126.json", import.meta.url), "utf8")).data as Record<string, any>;
 const rats = D.rats;
@@ -72,11 +73,10 @@ describe("coxme at the edges", () => {
     const be = Array.from({ length: 2000 }, () => rnd() - 0.5);
     const time = x.map((v, i) => -Math.log(rnd()) / Math.exp(0.5 * v + 0.5 * be[g[i]!]!));
     const status = x.map(() => (rnd() < 0.8 ? 1 : 0));
-    const t0 = Date.now();
-    const f = coxme("Surv(time, status) ~ x + (1 | g)", { time, status, x, g }, { vfixed: [0.1] });
-    expect(Date.now() - t0).toBeLessThan(10000);
+    // (about 1 to 2.5 s depending on the load; the limit is a guard, test/helpers/timing.ts)
+    const f = expectWithin(30000, () => coxme("Surv(time, status) ~ x + (1 | g)", { time, status, x, g }, { vfixed: [0.1] }), "coxme");
     expect(Number.isFinite(f.loglik[1])).toBe(true);
-  }, 60000);
+  }, 300_000);
 });
 
 describe("the lazy sums of the sparse coefficients equal the dense information with the elements dropped", () => {

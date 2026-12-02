@@ -26,7 +26,7 @@
 // A parameter or nested property is not an options object, and goes to the excluded list with its reason, when its
 // type is (each member of a union on its own):
 //   indexSignature  an object with an index signature: Record<string, ...>, DataFrame, contrasts; the keys are the
-//                   user's data
+//                   user's data (but Record<string, never> is an options object that takes no key)
 //   array           an array, a tuple or ArrayLike (Sample, Counts, number[][])
 //   typedArray      Float64Array and the other typed arrays, ArrayBuffer, DataView
 //   function        anything callable (callbacks, SplineFunction)
@@ -34,7 +34,8 @@
 //   result          a result of the library given back to it (a fitted model, a test result): an interface or alias
 //                   whose name ends in Result, Fit, Summary, Table or Grid (EmmGrid) or is QR (qr's decomposition), or a parameter
 //                   named fit, object or model
-//   anyOrUnknown    any, unknown or object: no keys to check
+//   anyOrUnknown    any, unknown or object: no keys to check (but an interface of the library without members, such as
+//                   GlmerSummaryOptions, is an options object that takes no key)
 //   typeParameter   a type parameter whose constraint has no object with fixed keys
 // Parameters whose types are only primitives (number, string, boolean, literals) are counted but not listed. Of the
 // nested properties, only those of the kinds indexSignature, result, builtin and anyOrUnknown are listed (arrays,
@@ -120,8 +121,11 @@ function classifyMember(m, paramName, aliasName) {
   if (sym?.name === "ArrayLike") return { kind: "excluded", reason: "array", name: sym.name };
   if (sym && TYPED_ARRAY.test(sym.name)) return { kind: "excluded", reason: "typedArray", name: sym.name };
   if (checker.getSignaturesOfType(m, SignatureKind.Call).length > 0) return { kind: "excluded", reason: "function", name };
-  if (checker.getIndexInfosOfType(m).length > 0) {
+  const indexInfos = checker.getIndexInfosOfType(m);
+  if (indexInfos.length > 0) {
     const fixed = checker.getPropertiesOfType(m).map((p) => p.name).filter((k) => !k.startsWith("__@"));
+    // Record<string, never>: an options object that takes no key (every key is unknown)
+    if (fixed.length === 0 && indexInfos.every((i) => i.valueType.flags & TypeFlags.Never)) return { kind: "object", type: m, name };
     return { kind: "excluded", reason: "indexSignature", name, ...(fixed.length ? { fixedKeys: fixed } : {}) };
   }
   if (sym && !sym.name.startsWith("__") && sym.declarations?.length && sym.declarations.every((d) => isLibPath(d.path))) {
@@ -129,6 +133,10 @@ function classifyMember(m, paramName, aliasName) {
   }
   if ((name && RESULT_NAME.test(name)) || RESULT_PARAM.has(paramName)) return { kind: "excluded", reason: "result", name };
   const props = checker.getPropertiesOfType(m).filter((p) => !p.name.startsWith("__@"));
+  // An options interface of the library without keys (interface GlmerSummaryOptions {}): no key is known
+  if (props.length === 0 && sym && !sym.name.startsWith("__") && sym.declarations?.length && sym.declarations.every((d) => !isLibPath(d.path))) {
+    return { kind: "object", type: m, name };
+  }
   if (props.length === 0) return { kind: "excluded", reason: "anyOrUnknown", name: name ?? typeText(m) };
   return { kind: "object", type: m, name };
 }

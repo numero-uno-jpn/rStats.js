@@ -8,6 +8,7 @@
 import { describe, expect, it } from "vitest";
 import { glm } from "../src/models/glm.js";
 import { glmer, type GlmerResult } from "../src/models/glmer.js";
+import { expectWithin } from "./helpers/timing.js";
 
 const base = {
   y: [2, 3, 6, 7, 8, 1, 0, 3, 2, 5, 4, 6, 9, 8, 13, 0, 2, 1, 4, 3],
@@ -70,16 +71,15 @@ describe("glmer at the edges of its input (audit findings)", () => {
   it("A2: binomial prior weights 2^-10 and 2^-20 (a deviance flat in β at θ = 0) give R's fit at once", () => {
     const coef = glm(base.x.map((v) => [v]), yb, { family: "binomial" }).coefficients;
     for (const w of [2 ** -10, 2 ** -20]) {
-      const started = performance.now();
-      const r = glmer("y ~ x + (1 | g)", { ...base, y: yb }, { ...B, weights: base.y.map(() => w) });
-      expect(performance.now() - started).toBeLessThan(5000);
+      // (about 15 ms; the limit is a guard against the search running to its cap, test/helpers/timing.ts)
+      const r = expectWithin(5000, () => glmer("y ~ x + (1 | g)", { ...base, y: yb }, { ...B, weights: base.y.map(() => w) }), `weights ${w}`);
       expect(r.theta).toEqual([0]);
       expect(r.logLik === 0).toBe(true);
       expectVector(r.fixef, coef, 1e-9, "fixef");
     }
   });
 
-  it("A3: ten fixed effects with 4000 rows fit in seconds (5-point differences took minutes)", { timeout: 60000 }, () => {
+  it("A3: ten fixed effects with 4000 rows fit in seconds (5-point differences took minutes)", { timeout: 300_000 }, () => {
     // (the audit's seeded generator)
     let state = 9;
     const unif = (): number => {
@@ -107,9 +107,8 @@ describe("glmer at the edges of its input (audit findings)", () => {
       d.y!.push(k);
     }
     for (let j = 1; j <= 8; j++) d[`z${j}`] = d.x!.map((_, i) => Math.sin(i * j));
-    const started = performance.now();
-    const r = glmer("y ~ x + z1 + z2 + z3 + z4 + z5 + z6 + z7 + z8 + (1 | g)", d as Record<string, number[]>, P);
-    expect(performance.now() - started).toBeLessThan(30000);
+    // (about 4 s; the limit is a guard against the minutes of the 5-point differences, test/helpers/timing.ts)
+    const r = expectWithin(60000, () => glmer("y ~ x + z1 + z2 + z3 + z4 + z5 + z6 + z7 + z8 + (1 | g)", d as Record<string, number[]>, P), "ten fixed effects");
     expect(r.fixef).toHaveLength(10);
     expect(r.vcovFrom).toBe("hessian");
   });

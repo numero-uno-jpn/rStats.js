@@ -31,7 +31,8 @@ export interface FixtureSpec {
   backward?: (args: FixtureCase["args"], x: number) => number;
   /**
    * Cases that intentionally differ from R. Mismatching cases for which this returns a reason are excluded,
-   * and the counts and reasons are printed. Reasons are also documented in docs/differences-from-r.md.
+   * and the counts and reasons are printed. Reasons are also documented in docs/differences-from-r.md. The suite fails
+   * when it excludes no case (a reason that no longer applies is removed).
    */
   knownDifference?: (args: FixtureCase["args"], expected: number, actual: number) => string | undefined;
   /**
@@ -157,6 +158,9 @@ export function fixtureSuite(spec: FixtureSpec): void {
         return;
       }
       expect(mismatches, formatMismatches(mismatches)).toHaveLength(0);
+      // A known difference that no case needs any more fails, so that a reason that no longer applies (R changed, or
+      // rStats.js was fixed) is removed
+      if (spec.knownDifference !== undefined) expect(reasons.size, `${spec.name}: knownDifference excludes no case`).toBeGreaterThan(0);
     });
   });
 }

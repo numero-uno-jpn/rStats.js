@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   beta,
@@ -78,7 +79,8 @@ import { flipPoint, nextDown, nextUp, ulpsFrom } from "./helpers/float.js";
 
 // Method-switching thresholds of the distribution functions and the special functions they are built on.
 //
-// Each entry names a condition in the code (file:line at the time of writing) that switches between two methods, and
+// Each entry names a condition in the code (file:line at the time of writing; where the entry has `anchors`, a piece of
+// the code on each line, which the table's test checks) that switches between two methods, and
 // checks it through the public API:
 // - continuity: the values at the two adjacent doubles that straddle the boundary (or, for a condition on a derived
 //   quantity, the closest pair of inputs on either side) agree to 1e-13 relative, allowing for the change of the
@@ -147,8 +149,13 @@ interface CheckCase {
 type Case = PairCase | ExtrapCase | SweepCase | CheckCase;
 
 interface Entry {
-  /** file:line in src (as of the last change to the file) */
+  /** file:line in src (as of the last change to the file); further lines as ", :line" (or "; :line"), other files as ", file:line" */
   where: string;
+  /**
+   * A piece of the code on each line of `where`, in the same order; the table's test checks it, so that a line number
+   * left behind by a change of the file fails instead of pointing at other code
+   */
+  anchors?: string[];
   /** Public functions affected */
   fns: string;
   condition: string;
@@ -522,6 +529,7 @@ const IGAMI: Entry[] = [
   },
   {
     where: "special/igami.ts:108",
+    anchors: ["Math.abs(1 - w / a) < 1e-6"],
     fns: "qgamma, qchisq",
     skip:
       "no effect: |1 - w/a| < 1e-6 holds only for p > 1/2 (w is about a + s sqrt(a) - 1/3 with s the normal point), where " +
@@ -611,7 +619,7 @@ const betaPrefactor = (x: number, a: number, b: number): number => dbeta(x, a, b
 
 const INCBET: Entry[] = [
   {
-    where: "special/incbet.ts:154, :779",
+    where: "special/incbet.ts:154, :778",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "prefactor x^a (1-x)^b / B(a, b) > 2.2e-305",
     methods: "exponent in double-double, one exp at the end | product on the linear scale",
@@ -626,7 +634,7 @@ const INCBET: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:269, :650",
+    where: "special/incbet.ts:268, :649",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "max(a, b) >= 2^52, or a >= 2^20 with a + 200002 not exact (the steps a + 1, a + 2, ... cross into a binade where a's last bit does not fit)",
     methods: "continued fraction with double coefficients (loop inlined) | with double-double coefficients",
@@ -656,7 +664,7 @@ const INCBET: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:754",
+    where: "special/incbet.ts:753",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "b x <= 1 && x <= 0.95 (series in the frame)",
     methods: "continued fraction / complement of the other frame's series | power series",
@@ -667,7 +675,7 @@ const INCBET: Entry[] = [
     ],
   },
   {
-    where: "special/incbet.ts:763, :765",
+    where: "special/incbet.ts:762, :764",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "x <= a/(a + b), as 1 - x >= b/(a + b) above x = 1/2 (continued fraction in this frame)",
     methods: "1 - (continued fraction of the other frame) | continued fraction",
@@ -678,7 +686,7 @@ const INCBET: Entry[] = [
     ],
   },
   {
-    where: "special/incbet.ts:773",
+    where: "special/incbet.ts:772",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "x (a + b - 2) - (a - 1) < 0",
     methods: "continued fraction #2 | #1",
@@ -686,7 +694,7 @@ const INCBET: Entry[] = [
     cases: () => pPairs("pbeta(x, 5, 8)", pb(5, 8), flipPoint((x) => x * (5 + 8 - 2) - (5 - 1) < 0, 0.3, 0.38)),
   },
   {
-    where: "special/incbet.ts:914, :915",
+    where: "special/incbet.ts:913, :914",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "x < DBL_MIN or 1 - x < DBL_MIN",
     methods: "series / continued fraction | the series with x^a / (a B(a, b)) in logs (betaIncTinyX)",
@@ -697,15 +705,16 @@ const INCBET: Entry[] = [
     ],
   },
   {
-    where: "special/incbet.ts:919",
+    where: "special/incbet.ts:943",
+    anchors: ["a >= TEMME_MIN_M && b >= TEMME_MIN_M"],
     fns: "pbeta",
-    skip: "only a shortcut: m = ab/(a + b) < min(a, b), so Temme's m >= 25 (incbetTemme.ts:187) already implies a, b >= 25",
+    skip: "only a shortcut: m = ab/(a + b) < min(a, b), so Temme's m >= 25 (incbetTemme.ts:193) already implies a, b >= 25",
     condition: "a >= 25 && b >= 25",
     methods: "-",
     point: "-",
   },
   {
-    where: "special/incbet.ts:934",
+    where: "special/incbet.ts:933",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "max(a, b) >= 15 && min(a, b) <= 40 (or x rounding to 1 in the large frame, see below)",
     methods: "continued fraction | expansion for large a (incbetLargeA.ts) where it applies",
@@ -716,7 +725,7 @@ const INCBET: Entry[] = [
     ],
   },
   {
-    where: "special/incbet.ts:958, :1005",
+    where: "special/incbet.ts:957, :1004",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition:
       "a |log x| > 32 v (v from the other frame's series) && the large-a expansion applies, or x below the mean and below " +
@@ -731,7 +740,7 @@ const INCBET: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:977",
+    where: "special/incbet.ts:976",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "series in this frame with value v > 1/2, and the series applies in the other frame",
     methods: "v | 1 - (the other frame's series)",
@@ -742,7 +751,7 @@ const INCBET: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:995",
+    where: "special/incbet.ts:994",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "series in the other frame only, its value o < 1/2",
     methods: "complement of the other frame's series (pseriesComplement) | 1 - o",
@@ -750,7 +759,7 @@ const INCBET: Entry[] = [
     cases: () => pPairs("pbeta(x, 1, 0.1)", pb(1, 0.1), around(flipPoint((x) => Math.pow(1 - x, 0.1) < 0.5, 0.99, 0.9999)[0], 8)),
   },
   {
-    where: "special/incbet.ts:970",
+    where: "special/incbet.ts:969",
     fns: "pbeta, pt, pf, pbinom, pnbinom (log)",
     condition: "log wanted && v < 1e-290",
     methods: "log of the linear value | recomputed in logs",
@@ -811,7 +820,8 @@ const temmeX = (a: number, b: number, lim: number): number =>
 
 const TEMME: Entry[] = [
   {
-    where: "special/incbetTemme.ts:187",
+    where: "special/incbetTemme.ts:193",
+    anchors: ["m >= TEMME_MIN_M"],
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "m = ab/(a + b) >= 25 (and a + b finite)",
     methods: "continued fraction / large-a expansion | Temme's expansion",
@@ -819,7 +829,8 @@ const TEMME: Entry[] = [
     cases: () => pPairs("pbeta(0.25, a, 100)", (a, t) => pbeta(0.25, a, 100, t), flipPoint((a) => (a * 100) / (a + 100) >= 25, 30, 40)),
   },
   {
-    where: "special/incbetTemme.ts:193",
+    where: "special/incbetTemme.ts:199",
+    anchors: ["Math.abs(x - p) > 2 * pq"],
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "|x - p| > 2pq (cheap filter before τ)",
     methods: "Temme's expansion if |τ| <= 1 | not used",
@@ -909,6 +920,7 @@ const LARGE_A: Entry[] = [
   },
   {
     where: "special/incbetLargeA.ts:226",
+    anchors: ["small >= 1e-290"],
     fns: "pbeta",
     skip:
       "unreachable except where x rounds to 1 (then the log form, see the extreme-parameter entries below): the H side " +
@@ -963,6 +975,7 @@ const BETA_FN: Entry[] = [
   },
   {
     where: "special/beta.ts:61, :122",
+    anchors: ["a > ASYMP_FACTOR", "a > ASYMP_FACTOR"],
     fns: "beta, lbeta",
     skip: "unreachable: reached only for max(a, b) <= 15, but needs a > 1e6 (lbetaAsymp); likewise MAXGAM (171) at :65, :119",
     condition: "a > 1e6 max(|b|, 1)",
@@ -1016,7 +1029,7 @@ const LOADER: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:103, :361",
+    where: "special/loader.ts:103, :359",
     fns: "every density, pgamma, pbeta",
     condition: "|x - M| < 0.1 (x + M) in bd0(x, M)",
     methods: "x log(x/M) + M - x | series in v = (x - M)/(x + M)",
@@ -1030,7 +1043,7 @@ const LOADER: Entry[] = [
     },
   },
   {
-    where: "special/loader.ts:198",
+    where: "special/loader.ts:197",
     fns: "every density, pgamma, pbeta",
     condition: "|x v^3| <= 0.12 in the bd0 series",
     methods: "series tail in double-double | in double",
@@ -1041,7 +1054,7 @@ const LOADER: Entry[] = [
     },
   },
   {
-    where: "special/loader.ts:354, :377",
+    where: "special/loader.ts:352, :375",
     fns: "every density, pgamma, pbeta",
     condition: "1e-290 < x/M < 1e290 && max(x, M) < 1e300",
     methods: "log x - log M | log of the double-double quotient",
@@ -1052,7 +1065,7 @@ const LOADER: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:481, :491",
+    where: "special/loader.ts:479, :489",
     fns: "dbinom, dgeom, dnbinom, pgeom, dhyper",
     condition: "x = 0 with p < 0.1 (n - x = 0 with q < 0.1)",
     methods: "n log q in double-double | -bd0(n, nq) - np",
@@ -1064,7 +1077,7 @@ const LOADER: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:546",
+    where: "special/loader.ts:544",
     fns: "dpois, dgamma (shape < 1), pgamma",
     condition: "x <= λ DBL_MIN",
     methods: "Loader's form | e^-λ",
@@ -1075,7 +1088,7 @@ const LOADER: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:547",
+    where: "special/loader.ts:545",
     fns: "dpois, dgamma, pgamma",
     condition: "λ < x DBL_MIN",
     methods: "Loader's form | -λ + x log λ - lgamma1p(x)",
@@ -1095,7 +1108,7 @@ function reflection(x: number): string | undefined {
 
 const GAMMA_FN: Entry[] = [
   {
-    where: "special/gamma.ts:85",
+    where: "special/gamma.ts:63",
     fns: "gamma (and lbeta, beta, the start of qgamma)",
     condition: "|x| > 33",
     methods: "recurrence and rational approximation | Stirling form in double-double (reflection for x < 0)",
@@ -1113,7 +1126,7 @@ const GAMMA_FN: Entry[] = [
     ],
   },
   {
-    where: "special/gamma.ts:107, :112",
+    where: "special/gamma.ts:85, :90",
     fns: "gamma",
     condition: "|x| < 1e-9 during the reduction",
     methods: "recurrence and rational approximation | 1 / ((1 + γ x) x)",
@@ -1121,7 +1134,7 @@ const GAMMA_FN: Entry[] = [
     cases: () => [pair("gamma(x)", (x) => gamma(x), down(1e-9)), pair("gamma(x)", (x) => gamma(x), up(-1e-9))],
   },
   {
-    where: "special/gamma.ts:151",
+    where: "special/gamma.ts:129",
     fns: "lgamma (and every function using it)",
     condition: "x < -34",
     methods: "direct | reflection",
@@ -1129,7 +1142,7 @@ const GAMMA_FN: Entry[] = [
     cases: () => [{ kind: "check", label: "reflection at -34 ± 0.3", run: () => reflection(-34.3) ?? reflection(-33.7) }],
   },
   {
-    where: "special/gamma.ts:169, :195",
+    where: "special/gamma.ts:147, :173",
     fns: "lgamma",
     condition: "x < 13; x >= 1000",
     methods: "recurrence and rational approximation | Stirling series | Stirling with three terms",
@@ -1137,7 +1150,7 @@ const GAMMA_FN: Entry[] = [
     cases: () => [pair("lgamma(x)", (x) => lgamma(x), down(13)), pair("lgamma(x)", (x) => lgamma(x), down(1000))],
   },
   {
-    where: "special/gamma.ts:143",
+    where: "special/gamma.ts:121",
     fns: "lgamma",
     condition: "x > 1e8",
     methods: "with the 1/(12x) correction | without",
@@ -1145,7 +1158,7 @@ const GAMMA_FN: Entry[] = [
     cases: () => [pair("lgamma(x)", (x) => lgamma(x), up(1e8))],
   },
   {
-    where: "special/gamma.ts:220",
+    where: "special/gamma.ts:198",
     fns: "lgamma",
     condition: "|x - 1| <= 0.2, |x - 2| <= 0.2",
     methods: "lgammaSign | lgamma1p(x - 1) or lgamma1p(x - 2) + log1p(x - 2)",
@@ -1159,7 +1172,7 @@ const GAMMA_FN: Entry[] = [
       ].map(([c, lo, hi]) => pair("lgamma(x)", (x) => lgamma(x), flipPoint((x) => Math.abs(x - c!) <= 0.2, lo!, hi!))),
   },
   {
-    where: "special/gamma.ts:260",
+    where: "special/gamma.ts:238",
     fns: "lgamma1p (and pgamma, pbeta, the start of qbeta through it)",
     condition: "|x| <= 0.2, |x - 1| <= 0.2",
     methods: "lgamma(x + 1) | log(x) + Taylor series of lgamma1p(x - 1) | Taylor series",
@@ -1171,14 +1184,6 @@ const GAMMA_FN: Entry[] = [
         [1, 0.7, 0.9],
         [1, 1.1, 1.3],
       ].map(([c, lo, hi]) => pair("lgamma1p(x)", (x) => lgamma1p(x), flipPoint((x) => Math.abs(x - c!) <= 0.2, lo!, hi!))),
-  },
-  {
-    where: "special/gamma.ts:52",
-    fns: "-",
-    skip: "dead code: stirfXsf (and MAXSTIR) is never called",
-    condition: "x > MAXSTIR",
-    methods: "-",
-    point: "-",
   },
 ];
 
@@ -1908,7 +1913,8 @@ const NBETA: Entry[] = [
     },
   },
   {
-    where: "distributions/nbeta.ts:308, :296",
+    where: "distributions/nbeta.ts:316, :304",
+    anchors: ["lowerP <= 0.5", "t < 1e-300"],
     fns: "pbeta, dbeta, pf, df with ncp (methods for extreme parameters)",
     skip:
       "the distribution function of W: the smaller of P(b, t) and Q(b, t) (P below 1/2) taken from gammaInc and the other " +
@@ -1995,7 +2001,8 @@ const NBETA: Entry[] = [
     cases: () => dPairs("dbeta(4.975e-3, 2, b, ncp 1e8)", (b, log) => dbeta(4.975e-3, 2, b, { ncp: 1e8, log }), flipPoint((b) => b > 1e10, 0.9e10, 1.1e10)),
   },
   {
-    where: "distributions/nbeta.ts:284, :285, :296",
+    where: "distributions/nbeta.ts:292, :293, :304",
+    anchors: ["b < 1e-10", "t > 1e300 * b", "t < 1e-300"],
     fns: "pbeta, dbeta, pf, df with ncp (integral, gamma expansion)",
     skip:
       "the density and the distribution function of W for a tiny b, at t beyond 1e300 b or below 1e-300: closed forms " +
@@ -2006,7 +2013,8 @@ const NBETA: Entry[] = [
     point: "-",
   },
   {
-    where: "distributions/nbeta.ts:514, :551",
+    where: "distributions/nbeta.ts:522, :559",
+    anchors: ["Math.abs(lm) > 1e18", "leftSlope > 0.5"],
     fns: "pbeta, dbeta, pf, df with ncp (integral)",
     skip:
       "stopping rules of the integral: the log of the mode alone where its rounding exceeds the log of any integral of " +
@@ -2016,9 +2024,10 @@ const NBETA: Entry[] = [
     point: "-",
   },
   {
-    where: "distributions/nbeta.ts:667, :868",
+    where: "distributions/nbeta.ts:682, :917",
+    anchors: ["relativeSpread(a, b, ncp) < 1e-10", "relativeSpread(m / 2, n / 2, ncp) < 1e-10"],
     fns: "qbeta, qf with ncp",
-    skip: "as distributions/nchisq.ts:658 (the quantile of a spread below 1e-10, by a search over the doubles)",
+    skip: "as distributions/nchisq.ts:677 (the quantile of a spread below 1e-10, by a search over the doubles)",
     condition: "relative spread of Y and W < 1e-10",
     methods: "-",
     point: "-",
@@ -2094,6 +2103,7 @@ const NBETA: Entry[] = [
   },
   {
     where: "internal/poissonMixture.ts:455",
+    anchors: ["j - J >= LONG_WALK"],
     fns: "pchisq, pbeta, pf with ncp (upper tail)",
     skip:
       "the restart happens when the terms of the upper sum are still growing 3000 steps after the start, which depends " +
@@ -2136,6 +2146,7 @@ const NBETA: Entry[] = [
   },
   {
     where: "internal/poissonMixture.ts:170, :384",
+    anchors: ["to - from >= 3", "i < 3000"],
     fns: "pchisq, pbeta, pf with ncp",
     skip:
       "exponents three or more units apart (the shifted mantissa is then 0 as it would be after the three steps), and the " +
@@ -2339,6 +2350,7 @@ const INTERNAL: Entry[] = [
   },
   {
     where: "internal/invert.ts:105",
+    anchors: ["ratio >= 0.5 && ratio <= 2"],
     fns: "q* with a log-density derivative",
     skip: "a per-iteration choice between the Halley and Newton steps; it changes the path, not the converged root (checked by every quantile entry)",
     condition: "Halley/Newton step ratio in [0.5, 2]",
@@ -2665,7 +2677,8 @@ const NCHISQ: Entry[] = [
     cases: () => pPairs("pchisq(0.3, 3, ncp)", (l, t) => pchisq(0.3, 3, { ncp: l, ...t }), flipPoint((l) => l / 2 > 1e8, 1.9e8, 2.1e8)),
   },
   {
-    where: "distributions/nchisq.ts:600",
+    where: "distributions/nchisq.ts:618",
+    anchors: ["s <= 0.25"],
     fns: "pchisq with ncp",
     skip:
       "decides only whether a tail is below the double range (Chernoff bound); the two forms are the same bound, " +
@@ -2675,7 +2688,8 @@ const NCHISQ: Entry[] = [
     point: "-",
   },
   {
-    where: "distributions/nchisq.ts:626",
+    where: "distributions/nchisq.ts:644",
+    anchors: ["r <= 1e-15"],
     fns: "qchisq, qbeta, qf with ncp",
     skip:
       "acceptance of the Newton iteration's quantile: within 1e-15 of the target log p, or within 1e-9 and the quantile " +
@@ -2685,7 +2699,8 @@ const NCHISQ: Entry[] = [
     point: "-",
   },
   {
-    where: "distributions/nchisq.ts:652",
+    where: "distributions/nchisq.ts:670",
+    anchors: ["nu > 1e5"],
     fns: "qchisq with ncp",
     skip: "only the starting value of the Newton iteration (Wilson and Hilferty's cube root of Patnaik's χ² for ν > 1e5)",
     condition: "ν > 1e5",
@@ -2693,7 +2708,8 @@ const NCHISQ: Entry[] = [
     point: "-",
   },
   {
-    where: "distributions/nchisq.ts:658",
+    where: "distributions/nchisq.ts:677",
+    anchors: ["< 1e-10 * (df + ncp)"],
     fns: "qchisq with ncp",
     condition: "relative spread sqrt(2(k + 2λ))/(k + λ) < 1e-10",
     methods: "Newton iteration | search over the doubles around the start (narrowQuantile)",
@@ -2718,7 +2734,8 @@ const NCHISQ: Entry[] = [
     ],
   },
   {
-    where: "distributions/nchisq.ts:506",
+    where: "distributions/nchisq.ts:524, :545",
+    anchors: ["Math.abs(v) < 700", "Math.abs(v) < 700"],
     fns: "pbeta, pf with ncp (the integral of nbeta.ts)",
     skip: "x0 e^v formed from the logs only where e^v over- or underflows on its own: the same x",
     condition: "|v| < 700",
@@ -2899,7 +2916,8 @@ const NT: Entry[] = [
     cases: () => pPairs("pt(t, 2e-20, ncp 7)", ptn(2e-20, 7), around(1e10 * 17 * Math.sqrt(1 + 1e-20), 8)),
   },
   {
-    where: "distributions/nt.ts:115, :119, :128, :139, :254, :275, :292",
+    where: "distributions/nt.ts:143, :299; :154; :134, :293; :283, :334",
+    anchors: ["x > X_TINY", "x > X_TINY", "lp > -1e-10", "w < 700", "w[0] < 700", "lv > -700", "lv < -700"],
     fns: "pt, dt, qt with ncp",
     skip:
       "per node of the integrals: x = a e^w below 1e-300 in formula B (P(a, x) from log x, and log Q from log a where " +
@@ -3045,6 +3063,7 @@ const NT: Entry[] = [
   },
   {
     where: "distributions/nt.ts:828",
+    anchors: ["lLam > 690"],
     fns: "pt, dt with ncp",
     condition: "integrateShifted: log |t δ| > 690 for t δ < 0",
     methods: "trapezoidal sum of the ratio | Laplace transform of the density of S near 0",
@@ -3055,6 +3074,7 @@ const NT: Entry[] = [
   },
   {
     where: "distributions/nt.ts:414",
+    anchors: ["!Number.isNaN(sharp.w)"],
     fns: "pt, dt, qt with ncp",
     condition: "laplaceWide's neglected terms above 1e-17 |log| at a sharp peak (L'' <= -1e5)",
     methods: "laplaceWide | trapezoidal sum with the logs in double-double",
@@ -3065,6 +3085,7 @@ const NT: Entry[] = [
   },
   {
     where: "distributions/nt.ts:193, :306, :624; :801; :807",
+    anchors: ["w > 700", "w[0] > 700", "w < 700", "x > 40", "z1 < -5 && delta > 5"],
     fns: "pt, dt, qt with ncp",
     condition: "w > 700 (a e^w from its log); x > 40 in log |e^x - 1|; y - δ < -5 and δ > 5 in logPhiRatio",
     methods: "direct | the same quantity in another form",
@@ -3075,6 +3096,7 @@ const NT: Entry[] = [
   },
   {
     where: "distributions/nt.ts:615; :976",
+    anchors: ["lg2 > 1100", "Number.isFinite(r)"],
     fns: "pt, dt, qt with ncp",
     condition: "laplaceWide: log2 of t S beyond 1100; nearZero: the product not finite",
     methods: "- | the bracket shrinks; the same comparison by logs",
@@ -3244,15 +3266,40 @@ const T_ENDS: Entry[] = [
       }),
   },
   {
-    where: "distributions/nt.ts:716",
+    where: "distributions/nt.ts:1089",
+    anchors: ["Number.MIN_VALUE"],
     fns: "pt, dt, qt with ncp",
-    skip: "a single point, not a boundary: at df = 5e-324, whose half rounds to 0, df = 1e-323 is used",
     condition: "df = 5e-324",
-    methods: "-",
-    point: "-",
+    methods: "df | 2 df (a single point, not a boundary: the half of 5e-324 rounds to 0)",
+    point: "df = 5e-324: every value is the one at df = 1e-323",
+    cases: () => [
+      {
+        kind: "check",
+        label: "pt, dt and qt at df = 5e-324 equal those at 1e-323",
+        run: () => {
+          const bad: string[] = [];
+          for (const ncp of [0.5, -1, 3]) {
+            for (const x of [-2, 0.5, 3, 1e5]) {
+              for (const t of TAILS) {
+                const [a, b] = [pt(x, 5e-324, { ncp, ...t }), pt(x, 1e-323, { ncp, ...t })];
+                if (!Object.is(a, b)) bad.push(`pt(${x}, ncp ${ncp}, ${tailName(t)}): ${a} vs ${b}`);
+              }
+              const [a, b] = [dt(x, 5e-324, { ncp }), dt(x, 1e-323, { ncp })];
+              if (!Object.is(a, b)) bad.push(`dt(${x}, ncp ${ncp}): ${a} vs ${b}`);
+            }
+            for (const p of [0.1, 0.5, 0.9]) {
+              const [a, b] = [qt(p, 5e-324, { ncp }), qt(p, 1e-323, { ncp })];
+              if (!Object.is(a, b)) bad.push(`qt(${p}, ncp ${ncp}): ${a} vs ${b}`);
+            }
+          }
+          return bad.length === 0 ? undefined : bad.join("; ");
+        },
+      },
+    ],
   },
   {
-    where: "distributions/t.ts:137, :159, :237",
+    where: "distributions/t.ts:143, :165, :243",
+    anchors: ["t === Infinity", "t === Infinity", "Number.isFinite(x0)"],
     fns: "qt",
     skip: "the limit at t = Infinity for steps of the solver, and the normal point as the start where the Cornish-Fisher terms overflow: the same quantile",
     condition: "t = Infinity; Cornish-Fisher start not finite",
@@ -3289,7 +3336,7 @@ const GAMMA_ENDS: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:387; special/igam.ts:289",
+    where: "special/loader.ts:385; special/igam.ts:289",
     fns: "pgamma, pchisq, ppois, dgamma (and the other users of the deviance)",
     condition: "x < 1e299 in the deviance x log(x/M) + M - x with M below 1e-250; a > 1e299 for Temme's expansion",
     methods: "double-double product | the same scaled by 2^-64 (exact); series | Temme's expansion",
@@ -3298,7 +3345,7 @@ const GAMMA_ENDS: Entry[] = [
       [1e-260, 1e-300].flatMap((x) => pPairs(`pgamma(${x}, shape)`, pgShape(x), up(1e299), { tails: TAILS.slice(2) })),
   },
   {
-    where: "special/loader.ts:560",
+    where: "special/loader.ts:558",
     fns: "dgamma, dchisq, dpois, dinvgamma (linear scale)",
     condition: "x > 2e307 in Loader's density (2 pi x overflows from 2.9e307)",
     methods: "exp(-E) / sqrt(2 pi x) | exp(-E) / sqrt(pi x / 8) / 4",
@@ -3321,7 +3368,7 @@ const GAMMA_ENDS: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:551",
+    where: "special/loader.ts:549",
     fns: "dgamma, dchisq, dpois (log scale)",
     condition: "lgamma1p(x) overflows (x above 2.5e305) where λ < x 2^-1022",
     methods: "-λ + x log λ - lgamma1p(x) | -Infinity",
@@ -3366,7 +3413,7 @@ const GAMMA_ENDS: Entry[] = [
 
 const BETA_F_ENDS: Entry[] = [
   {
-    where: "special/incbet.ts:657, :662",
+    where: "special/incbet.ts:656, :661",
     fns: "pbeta, pf, pbinom, pnbinom (the continued fraction for max(a, b) > 1e150)",
     condition: "a divisor above 1e299 (the frame's first shape and the steps from it)",
     methods: "ddDiv, ddMul | the same with the operands scaled by 2^±64",
@@ -3374,7 +3421,7 @@ const BETA_F_ENDS: Entry[] = [
     cases: () => pPairs("pbeta(1e-236, 9220.5, b)", (b, t) => pbeta(1e-236, 9220.5, b, t), up(1e299)),
   },
   {
-    where: "special/incbet.ts:658, :663",
+    where: "special/incbet.ts:657, :662",
     fns: "pbeta, pf, pbinom, pnbinom (the continued fraction for max(a, b) > 1e150)",
     condition: "a quotient (a + b)/(a + 1), or an operand of a product, above 1e299",
     methods: "ddDiv, ddMul | the same with the operands scaled by 2^±64",
@@ -3384,6 +3431,7 @@ const BETA_F_ENDS: Entry[] = [
   },
   {
     where: "special/incbet.ts:75",
+    anchors: ["e[0] > -700"],
     fns: "pbeta, pf, pbinom, pnbinom",
     skip:
       "not reachable as a boundary: the prefactor is below the normal range through c (the smaller shape, or the series " +
@@ -3394,7 +3442,7 @@ const BETA_F_ENDS: Entry[] = [
     point: "-",
   },
   {
-    where: "special/incbet.ts:946",
+    where: "special/incbet.ts:945",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "series in this frame only, its value v > 1/2, and the complement of the series passes the cancellation check",
     methods: "v | 1 - (pseriesComplement)",
@@ -3405,7 +3453,7 @@ const BETA_F_ENDS: Entry[] = [
     },
   },
   {
-    where: "special/incbet.ts:909, :910",
+    where: "special/incbet.ts:908, :909",
     fns: "pbeta, pt, pf, pbinom, pnbinom",
     condition: "a < 1e-300 with b > 1e-280 (b < 1e-300 with a > 1e-280)",
     methods: "the series and continued fractions | the tail of the order of the shape at 1e-300, scaled",
@@ -3563,7 +3611,7 @@ const BETA_F_ENDS: Entry[] = [
     },
   },
   {
-    where: "special/loader.ts:527; special/incbetPrefactor.ts:63, :104; distributions/beta.ts:40; distributions/nbeta.ts:802",
+    where: "special/loader.ts:525; special/incbetPrefactor.ts:63, :104; distributions/beta.ts:40; distributions/nbeta.ts:802",
     fns: "pbeta, dbeta, pf, qf (with ncp), and the other users of the binomial exponent",
     condition: "a deviance, or b log(1 - x), beyond the doubles; q m overflowing in the Chernoff bounds of the noncentral F",
     methods: "double-double sums | [Infinity, 0] (the log -Infinity, the value 0); (q m)/n | q (m/n)",
@@ -3846,7 +3894,8 @@ const EXTREME: Entry[] = [
     },
   },
   {
-    where: "special/igam.ts:306",
+    where: "special/igam.ts:431",
+    anchors: ["e[0] > 2000"],
     fns: "pgamma, pchisq, ppois",
     condition: "bd0(a, x) > 2000 (the smaller tail by Temme's form)",
     methods: "e^-E B | 0",
@@ -3870,7 +3919,7 @@ const EXTREME: Entry[] = [
     cases: () => [pair("dpois(9.9e298, λ, log)", (l) => dpois(9.9e298, l, { log: true }), up(1e299))],
   },
   {
-    where: "special/loader.ts:407, :410",
+    where: "special/loader.ts:405, :408",
     fns: "dbinom, dbeta, df, pbeta, pf, pnbinom",
     condition: "n > 1e299 (n scaled in the product n p); n p >= 1e-290",
     methods: "bd0(x, n p) | n p scaled by 2^-64 and back; x (log x - log n - log p) + n p - x | bd0(x, n p)",
@@ -3881,7 +3930,8 @@ const EXTREME: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:428",
+    where: "special/loader.ts:442",
+    anchors: ["e[0] > 2000"],
     fns: "dpois, dgamma, dbinom, dbeta",
     condition: "e > 2000 (linear scale)",
     methods: "exp(700 - e) (1 - e_low) exp(-700) | 0",
@@ -3889,7 +3939,7 @@ const EXTREME: Entry[] = [
     skip: "both sides are 0 (e^-2000 underflows); the guard only keeps 1 - e_low, with e_low half an ulp of e, from giving -0",
   },
   {
-    where: "special/loader.ts:440",
+    where: "special/loader.ts:438",
     fns: "dnbinom, dbinom, dbeta at x = 0 or n - x = 0",
     condition: "n > 1e299 (the products n p, n q and n log p, n log q)",
     methods: "double-double product | the same with n scaled by 2^-64 and back",
@@ -3900,7 +3950,8 @@ const EXTREME: Entry[] = [
     ],
   },
   {
-    where: "special/loader.ts:448",
+    where: "special/loader.ts:475",
+    anchors: ["l[0] < -2000"],
     fns: "dnbinom, dbinom, dbeta at x = 0 or n - x = 0",
     condition: "log probability < -2000 (linear scale)",
     methods: "exp(l) (1 + l_low) | 0",
@@ -3908,7 +3959,7 @@ const EXTREME: Entry[] = [
     skip: "both sides are 0 (e^-2000 underflows); the guard only keeps 1 + l_low, with l_low up to half an ulp of l, from giving -0",
   },
   {
-    where: "special/incbet.ts:652",
+    where: "special/incbet.ts:651",
     fns: "pbeta, pf, pbinom, pnbinom",
     condition: "max(a, b) > 1e150 (continued fraction)",
     methods: "partial numerators as products over products | quotients first",
@@ -3936,7 +3987,8 @@ const EXTREME: Entry[] = [
       pPairs("pnbinom(1e16, 5, prob)", (p, t) => pnbinom(1e16, 5, { prob: p, ...t }), flipPoint((p) => p < 1e-15, 5e-16, 2e-15)),
   },
   {
-    where: "special/incbet.ts:934, special/incbetLargeA.ts:130, :226",
+    where: "special/incbet.ts:961, special/incbetLargeA.ts:130, :226",
+    anchors: ["Math.min(a, b) < 1e-8 * Math.max(a, b)", "u0 > U_MAX", "small >= 1e-290"],
     fns: "pbeta, pf, pnbinom",
     condition: "x rounds to 1 in the frame of the large parameter (b up to 1e4, b < 1e-8 a): the expansion also for b > 40, u > 500, and on the log scale below 1e-290",
     methods: "continued fraction (NaN there) | expansion",
@@ -3954,7 +4006,8 @@ const EXTREME: Entry[] = [
     cases: () => dPairs("dbeta(x, 2, 3)", (x, log) => dbeta(x, 2, 3, { log }), flipPoint((x) => 5 * x < DBL_MIN, 4e-309, 5e-309)),
   },
   {
-    where: "distributions/beta.ts:215",
+    where: "distributions/beta.ts:235",
+    anchors: ["b > 1e10 && b > 1e10 * a"],
     fns: "qbeta",
     condition: "b > 1e10 && b > 1e10 a (left half)",
     methods: "starting value from the tails or A&S 26.5.22 | qgamma(p, a) / b",
@@ -3962,12 +4015,47 @@ const EXTREME: Entry[] = [
     skip: "a starting value: the search ends at the same quantile",
   },
   {
-    where: "distributions/negbinomial.ts:137",
+    where: "distributions/negbinomial.ts:218, :260, :261",
+    anchors: ["y0 === Infinity", "QUARTER_MIN_SIZE", "QUARTER_DEEP_LOG"],
     fns: "qnbinom",
-    condition: "starting value beyond the doubles (prob < 0.05)",
-    methods: "integer search | Infinity",
-    point: "-",
-    skip: "the quantile itself is beyond the largest double there",
+    condition:
+      "starting value beyond the doubles (prob < 0.05); no finite answer with size >= 2^960; |log p| > 1e100 there",
+    methods: "integer search | Infinity; the search | 4 times the quantile for size / 4; p | log p / 4",
+    point:
+      "prob = 0.04 and size around 1.8e308 / 24, where the median (the mean size (1 - prob)/prob = 24 size, with a " +
+      "relative spread below 1e-150) passes the largest double; log p = -1e100 at size 7.3e306",
+    cases: () => [
+      {
+        kind: "check",
+        label: "log p on both sides of -1e100 where size + quantile overflows",
+        run: () => {
+          // the double above the mean on both sides (1.5e50 standard deviations are far below the spacing of the doubles)
+          const bad: string[] = [];
+          for (const lowerTail of [true, false]) {
+            const q = (lp: number) => qnbinom(lp, 7.3e306, { prob: 0.04, lowerTail, logP: true });
+            const qs = [q(-1e100 * (1 + 2 ** -52)), q(-1e100)];
+            if (qs[0] !== qs[1] || qs[0] !== 1.7520000000000002e308) bad.push(`lowerTail ${lowerTail}: ${qs.join(", ")}`);
+          }
+          return bad.length === 0 ? undefined : bad.join("; ");
+        },
+      },
+      {
+        kind: "check",
+        label: "Infinity exactly where the median passes the largest double",
+        run: () => {
+          const bad: string[] = [];
+          for (const size of [5e306, 7e306, 7.2e306, 7.3e306, 7.4e306, 7.48e306, 7.5e306, 7.6e306]) {
+            const median = 24 * size;
+            for (const lowerTail of [true, false]) {
+              const q = qnbinom(0.5, size, { prob: 0.04, lowerTail });
+              const ok = median > Number.MAX_VALUE ? q === Infinity : Math.abs(q / median - 1) < 4 * Number.EPSILON;
+              if (!ok) bad.push(`qnbinom(0.5, ${size}, prob 0.04${lowerTail ? "" : ", upper"}) = ${q}, median ${median}`);
+            }
+          }
+          return bad.length === 0 ? undefined : bad.join("; ");
+        },
+      },
+    ],
   },
   {
     where: "distributions/tukey.ts:726, :776",
@@ -3978,7 +4066,8 @@ const EXTREME: Entry[] = [
     cases: () => pPairs("ptukey(1, 5, df)", (df, t) => ptukey(1, 5, df, t), flipPoint((df) => 16 < 1e-17 * df, 1e18, 1e19)),
   },
   {
-    where: "distributions/tukey.ts:511",
+    where: "distributions/tukey.ts:520",
+    anchors: ["EPS * Math.abs(M) > 1"],
     fns: "ptukey, qtukey",
     condition: "ε |M| > 1 (log outer integral)",
     methods: "M + log ∫ exp(lf - M) | M",
@@ -3988,7 +4077,8 @@ const EXTREME: Entry[] = [
       "q above about 1e8",
   },
   {
-    where: "distributions/tukey.ts:150, :169, :943; internal/discrete.ts:65, :93; internal/invert.ts:145",
+    where: "distributions/tukey.ts:166, :174, :951; internal/discrete.ts:65, :92; internal/invert.ts:145",
+    anchors: ["p.error <= noise", "count >= MAX_PIECES", "i < 200", "Number.EPSILON", "good === Infinity", "Math.abs(r) > 1e-9"],
     fns: "ptukey, qtukey, qpois, qbinom, qnbinom, every continuous quantile",
     condition:
       "integrals: error at the noise level of the integrand, or 256 intervals; searches: first step the spacing of the " +
@@ -4150,12 +4240,32 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/t.ts:220",
+    where: "distributions/t.ts:226",
+    anchors: ["lx0 > 709.79"],
     fns: "qt",
     condition: "log t0 > 709.79, or > 709.77 with the tail at the largest double above the target",
     methods: "Newton | ±Infinity",
-    point: "-",
-    skip: "the quantile passes the largest double there: Infinity on one side by definition",
+    point: "the tail at the largest double, p0 = P[T > 1.8e308], times 1 ∓ 1e-9 at df = 0.001, 0.1, 0.5",
+    cases: () => [
+      {
+        kind: "check",
+        label: "±Infinity below the tail at the largest double, finite above it",
+        run: () => {
+          const bad: string[] = [];
+          for (const df of [0.001, 0.1, 0.5]) {
+            const p0 = pt(Number.MAX_VALUE, df, { lowerTail: false });
+            for (const lowerTail of [true, false]) {
+              const sign = lowerTail ? -1 : 1;
+              const beyond = qt(p0 * (1 - 1e-9), df, { lowerTail });
+              const inside = qt(p0 * (1 + 1e-9), df, { lowerTail });
+              if (beyond !== sign * Infinity) bad.push(`qt(p0 (1 - 1e-9), ${df}, ${lowerTail}) = ${beyond}`);
+              if (!(Number.isFinite(inside) && sign * inside > 1e308)) bad.push(`qt(p0 (1 + 1e-9), ${df}, ${lowerTail}) = ${inside}`);
+            }
+          }
+          return bad.length === 0 ? undefined : bad.join("; ");
+        },
+      },
+    ],
   },
   {
     where: "distributions/t.ts:138, :159",
@@ -4218,7 +4328,8 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("dlnorm(x)", (x) => dlnorm(x), around(flipPoint((x) => Math.exp(-(Math.log(x) ** 2) / 2) >= DBL_MIN, 4e-17, 6e-17)[0]))],
   },
   {
-    where: "distributions/lognormal.ts:126",
+    where: "distributions/lognormal.ts:139",
+    anchors: ["eh === 0"],
     fns: "dlnorm",
     condition: "exp(-z^2/2) underflows to 0",
     methods: "as above | 0",
@@ -4273,7 +4384,8 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/weibull.ts:46",
+    where: "distributions/weibull.ts:52",
+    anchors: ["s < 1e300 && Number.isFinite(p)"],
     fns: "dweibull, pweibull",
     condition: "shape < 1e300 and the product finite",
     methods: "the double product | shape log u in double-double",
@@ -4283,7 +4395,8 @@ const SUBNORMAL: Entry[] = [
       "or beyond 1e284, and t is 1, 0 or Infinity on both sides",
   },
   {
-    where: "distributions/weibull.ts:85",
+    where: "distributions/weibull.ts:99",
+    anchors: ["e[0] < -2500"],
     fns: "dweibull",
     condition: "E < -2500",
     methods: "the forms below | 0",
@@ -4542,6 +4655,7 @@ const LOG_DBL_MIN = -1022 * Math.LN2;
 const SUBNORMAL_PARTS: Entry[] = [
   {
     where: "internal/invert.ts:54, :67",
+    anchors: ["F / linearTarget < Infinity", "F / linearTarget < Infinity"],
     fns: "quantiles solved by invertContinuous (qgamma, qbeta, qf, ...)",
     skip:
       "a switch of the residual inside the search (F / p overflows only at points far from the root, where the residual is " +
@@ -4551,7 +4665,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     point: "-",
   },
   {
-    where: "special/incbet.ts:854, :865",
+    where: "special/incbet.ts:853, :864",
     fns: "pbeta, pf, pbinom, pnbinom (x or 1 - x below 2^-1022)",
     condition: "a log x overflows to -Infinity; e < -746 (the exponent of the series' prefactor)",
     methods: "the series | the limits 0 and 1; r e^e (1 + e_lo) | 0 (e^-746 rounds to 0 as the product did)",
@@ -4584,7 +4698,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     ],
   },
   {
-    where: "special/gamma.ts:168",
+    where: "special/gamma.ts:146",
     fns: "lgamma, lbeta, and everything taking log Γ of a tiny argument",
     condition: "0 < |x| < 1e-300",
     methods: "the product of 1/x and the series | -log|x|",
@@ -4614,7 +4728,8 @@ const SUBNORMAL_PARTS: Entry[] = [
     },
   },
   {
-    where: "distributions/nbeta.ts:860",
+    where: "distributions/nbeta.ts:909",
+    anchors: ["!central && inCentralRange(n)"],
     fns: "qf with ncp",
     skip: "the starting value of the search (the df1 = Inf limit out of the mixture's range), not the answer",
     condition: "not the mixture method and df2 in the central range",
@@ -4821,6 +4936,26 @@ describe("method-switching thresholds", () => {
     expect(new Set(wheres).size).toBe(wheres.length);
     for (const e of ENTRIES) expect(e.skip !== undefined || e.cases !== undefined, e.where).toBe(true);
     for (const h of HANGS) expect(wheres, h.call).toContain(h.entry);
+    // Each anchor is on its line of `where`
+    const lines = new Map<string, string[]>();
+    const misplaced: string[] = [];
+    for (const e of ENTRIES) {
+      if (e.anchors === undefined) continue;
+      let file = "";
+      const locations = e.where.split(/[,;]\s*/).map((part) => {
+        const m = /^([\w/]+\.ts)?:(\d+)$/.exec(part.trim());
+        if (m === null) throw new Error(`${e.where}: cannot read "${part}"`);
+        file = m[1] ?? file;
+        return { file, line: Number(m[2]) };
+      });
+      expect(locations.length, e.where).toBe(e.anchors.length);
+      locations.forEach(({ file, line }, i) => {
+        if (!lines.has(file)) lines.set(file, readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8").split("\n"));
+        const text = lines.get(file)![line - 1] ?? "";
+        if (!text.includes(e.anchors![i]!)) misplaced.push(`${file}:${line} has no "${e.anchors![i]}": ${text.trim()}`);
+      });
+    }
+    expect(misplaced, "anchors not on their lines").toEqual([]);
     const unused = KNOWN.filter((k) => !used.has(k)).map((k) => `${k.entry} / ${k.check}`);
     const skipped = ENTRIES.filter((e) => e.skip !== undefined).length;
     console.log(

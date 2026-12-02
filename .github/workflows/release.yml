@@ -1,8 +1,14 @@
 name: Release
 
-# Pushing a tag v* runs the tests, builds, and moves the tag to a commit that also contains the
-# build output (dist/, which is not on main), so that jsDelivr can serve the tag from GitHub:
-#   https://cdn.jsdelivr.net/gh/numero-uno-jpn/rStats.js@vX.Y.Z/dist/rstats.js
+# Pushing a tag v* builds, and moves the tag to a commit that also contains the build output (dist/, which is
+# not on main), so that the tag (and a clone or the GitHub archive of it) holds the build that npm gets. jsDelivr does
+# NOT serve it from there: its GitHub route (cdn.jsdelivr.net/gh/...) does not serve tags from 0.12.0 on, because the
+# repository exceeds its size limit; the CDN URLs use its npm route (cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@X.Y.Z/).
+# Typecheck and tests: the flow is "push to main, CI green, tag the same commit", so CI has already run them on this
+# very commit (Node 22 and 24). To save Actions minutes the "CI result" step looks that run up and skips the typecheck
+# and the tests when both Node jobs of the CI run for the tagged commit succeeded. If there is no such run (CI skipped
+# the commit through its paths-ignore, the tag points to a commit CI never saw) or one failed or is still running,
+# the tests run here as before. The tag-matches-package.json check and the build always run.
 # It then stages the version on npm through npm's trusted publishing (OIDC, no token): the package's
 # settings on npmjs.com name this repository and this workflow file as its trusted publisher, allowed
 # only to stage. The version goes public when a maintainer approves it (with two-factor authentication).
@@ -13,6 +19,7 @@ on:
 
 permissions:
   contents: write # to push the tag with the build output
+  checks: read # to look up the CI result of the tagged commit
   id-token: write # for npm trusted publishing and provenance
 
 jobs:
@@ -26,8 +33,19 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+      - name: CI result of the tagged commit
+        id: ci
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ok=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" \
+            --jq '[.check_runs[] | select(.name | test("^test \\(")) | select(.conclusion == "success")] | length' || echo 0)
+          echo "Successful CI test jobs for $GITHUB_SHA: $ok"
+          if [ "$ok" -ge 2 ]; then echo "skip_tests=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.ci.outputs.skip_tests != 'true'
+        run: npm run typecheck
+      - if: steps.ci.outputs.skip_tests != 'true'
+        run: npm test
       - name: Check that the tag matches package.json
         run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
       - run: npm run build

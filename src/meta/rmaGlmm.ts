@@ -16,7 +16,7 @@ import { buildDesign, escalc, withFormula, type ModeratorMatrix } from "../model
 import type { DataFrame } from "../models/modelFrame.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { optim } from "../optim/optim.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
 import { logDensity, logIntegrated, tableMargins, type TableMargins } from "./noncentralHypergeometric.js";
 import type { RmaCorrectionTo } from "./rmaMh.js";
@@ -41,17 +41,41 @@ export type RmaGlmmMeasure = "OR" | "IRR" | "PLO" | "IRLN";
  * @category Meta-analysis
  */
 export interface RmaGlmmOptions {
+  /** The effect-size measure; it decides which of the data arguments are used. */
   measure: RmaGlmmMeasure;
-  /** 2x2 tables (OR): ai, bi, ci, di, or ai, ci with n1i, n2i. */
-  ai?: readonly number[]; bi?: readonly number[]; ci?: readonly number[]; di?: readonly number[];
-  n1i?: readonly number[]; n2i?: readonly number[];
-  /** Event counts and person-times of two groups (IRR). */
-  x1i?: readonly number[]; t1i?: readonly number[]; x2i?: readonly number[]; t2i?: readonly number[];
-  /** Single groups: events xi with non-events mi or sizes ni (PLO), or with person-times ti (IRLN). */
-  xi?: readonly number[]; mi?: readonly number[]; ni?: readonly number[]; ti?: readonly number[];
+  /** 2x2 tables (OR): events of group 1 (with bi, ci, di, or with ci, n1i, n2i). */
+  ai?: readonly number[];
+  /** Non-events of group 1 (OR; or give n1i instead). */
+  bi?: readonly number[];
+  /** Events of group 2 (OR). */
+  ci?: readonly number[];
+  /** Non-events of group 2 (OR; or give n2i instead). */
+  di?: readonly number[];
+  /** The sizes of group 1 (OR; an alternative to bi). */
+  n1i?: readonly number[];
+  /** The sizes of group 2 (OR; an alternative to di). */
+  n2i?: readonly number[];
+  /** Event counts of group 1 (IRR). */
+  x1i?: readonly number[];
+  /** Person-times of group 1 (IRR). */
+  t1i?: readonly number[];
+  /** Event counts of group 2 (IRR). */
+  x2i?: readonly number[];
+  /** Person-times of group 2 (IRR). */
+  t2i?: readonly number[];
+  /** Single groups: the events (PLO, IRLN). */
+  xi?: readonly number[];
+  /** Single groups: the non-events (PLO; or give ni instead). */
+  mi?: readonly number[];
+  /** Single groups: the sizes (PLO; an alternative to mi). */
+  ni?: readonly number[];
+  /** Single groups: the person-times (IRLN). */
+  ti?: readonly number[];
   /** Moderators: a one-sided formula (with `data`), a vector or a matrix. */
   mods?: MatrixInput | readonly number[] | string | ModeratorMatrix;
+  /** The data frame that the formula of `mods` refers to. */
   data?: DataFrame;
+  /** Whether the model has an intercept (default true). */
   intercept?: boolean;
   /** The model type for OR and IRR (default "UM.FS"). */
   model?: RmaGlmmModel;
@@ -61,34 +85,106 @@ export interface RmaGlmmOptions {
   coding?: number;
   /** UM.RS: correlated random study and group effects (default false). */
   cor?: boolean;
+  /** The tests and intervals of the coefficients: "z" (normal) or "t" (default "z"). */
   test?: "z" | "t";
+  /** Confidence level in percent (default 95). */
   level?: number;
+  /** The 1-based positions of the coefficients of the omnibus test (default: all but the intercept). */
   btt?: readonly number[];
   /** Points of the adaptive Gauss-Hermite quadrature (default 7; 1 is the Laplace approximation; UM.RS with ML uses 1). */
   nAGQ?: number;
   /** The correction of the study estimates (yi, vi; the plots and I2), as escalc. */
-  add?: number; to?: RmaCorrectionTo; drop00?: boolean;
+  add?: number;
+  /** When `add` is added to the cells (default "only0"). */
+  to?: RmaCorrectionTo;
+  /** Drop the tables with no events (or only events) in both groups (OR, IRR; default true). */
+  drop00?: boolean;
 }
 
 /** Fit statistics of {@link rmaGlmm}.
  * @category Meta-analysis
  */
-export interface RmaGlmmFitStats { ll: number; dev: number; AIC: number; BIC: number; AICc: number; }
+export interface RmaGlmmFitStats {
+  /** The log-likelihood. */
+  ll: number;
+  /** The deviance (against the saturated model). */
+  dev: number;
+  /** Akaike's information criterion. */
+  AIC: number;
+  /** The Bayesian information criterion. */
+  BIC: number;
+  /** The small-sample corrected AIC. */
+  AICc: number;
+}
 /** Result of {@link rmaGlmm}.
  * @category Meta-analysis
  */
 export interface RmaGlmmResult {
-  model: "rma.glmm"; type: RmaGlmmModel; measure: RmaGlmmMeasure; method: "ML" | "EE";
-  names: string[]; beta: number[]; se: number[]; zval: number[]; pval: number[]; "ci.lb": number[]; "ci.ub": number[]; vb: number[][];
-  /** The (residual) heterogeneity and, for UM.RS, the variance of the study effects. */
-  tau2: number; sigma2: number;
-  /** The Wald-type and likelihood-ratio tests of (residual) heterogeneity (saturated against equal effects). */
-  "QE.Wld": number; "QEp.Wld": number; "QE.LRT": number; "QEp.LRT": number; QEdf: number;
-  QM: number; QMp: number; QMdf: [number, number]; btt: number[];
-  I2: number; H2: number;
-  k: number; p: number; test: "z" | "t"; level: number;
+  /** The method that produced the fit. */
+  model: "rma.glmm";
+  /** The model type. */
+  type: RmaGlmmModel;
+  /** The effect-size measure. */
+  measure: RmaGlmmMeasure;
+  /** "ML" (random effects) or "EE" (equal effects). */
+  method: "ML" | "EE";
+  /** The names of the coefficients. */
+  names: string[];
+  /** The coefficient estimates. */
+  beta: number[];
+  /** The standard errors of the coefficients. */
+  se: number[];
+  /** The test statistics of the coefficients. */
+  zval: number[];
+  /** The two-sided p-values of the coefficient tests. */
+  pval: number[];
+  /** The lower bounds of the confidence intervals of the coefficients. */
+  "ci.lb": number[];
+  /** The upper bounds of the confidence intervals of the coefficients. */
+  "ci.ub": number[];
+  /** The variance-covariance matrix of the coefficients. */
+  vb: number[][];
+  /** The (residual) heterogeneity: the variance of the random effects (0 for equal effects). */
+  tau2: number;
+  /** For UM.RS, the variance of the study effects. */
+  sigma2: number;
+  /** The Wald-type test of (residual) heterogeneity (saturated model against the fit). */
+  "QE.Wld": number;
+  /** The p-value of the Wald-type test of heterogeneity. */
+  "QEp.Wld": number;
+  /** The likelihood-ratio test of (residual) heterogeneity (saturated model against equal effects). */
+  "QE.LRT": number;
+  /** The p-value of the likelihood-ratio test of heterogeneity. */
+  "QEp.LRT": number;
+  /** The degrees of freedom of the heterogeneity tests (k - p). */
+  QEdf: number;
+  /** The omnibus test of the coefficients in btt (an F statistic when test is "t"). */
+  QM: number;
+  /** The p-value of the omnibus test. */
+  QMp: number;
+  /** The degrees of freedom of the omnibus test: (m, df), with df NaN when test is "z". */
+  QMdf: [number, number];
+  /** The 1-based positions of the coefficients tested by the omnibus test. */
+  btt: number[];
+  /** The I^2 statistic in percent (0 for equal effects). */
+  I2: number;
+  /** The H^2 statistic (1 for equal effects). */
+  H2: number;
+  /** The number of tables given. */
+  k: number;
+  /** The number of coefficients. */
+  p: number;
+  /** The kind of test of the coefficients. */
+  test: "z" | "t";
+  /** The confidence level in percent. */
+  level: number;
+  /** The fit statistics. */
   "fit.stats": RmaGlmmFitStats;
-  yi: number[]; vi: number[];
+  /** The finite study estimates (of the tables kept; for the plots and I^2). */
+  yi: number[];
+  /** The variances of the study estimates. */
+  vi: number[];
+  /** The warnings of the call. */
   warnings: string[];
 }
 
@@ -123,10 +219,10 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
   const k = a.length;
   if ([b, ...(c.length ? [c, d] : [])].some((z) => z.length !== k)) throw new RangeError("variable lengths differ");
   for (let i = 0; i < k; i++) for (const v of [a[i]!, b[i]!, ...(c.length ? [c[i]!, d[i]!] : [])]) if (!(v >= 0) || !Number.isFinite(v)) throw new RangeError("One or more counts or times are negative or missing.");
-  const esc = o.measure === "OR" ? escalc("OR", { ai: a, bi: b, ci: c, di: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true })
-    : o.measure === "IRR" ? escalc("IRR", { x1i: a, t1i: b, x2i: c, t2i: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true })
-      : o.measure === "PLO" ? escalc("PLO", { xi: a, mi: b, add: o.add ?? 0.5, to: o.to ?? "only0" })
-        : escalc("IRLN", { xi: a, ti: b, add: o.add ?? 0.5, to: o.to ?? "only0" });
+  const esc = o.measure === "OR" ? unreported(() => escalc("OR", { ai: a, bi: b, ci: c, di: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))
+    : o.measure === "IRR" ? unreported(() => escalc("IRR", { x1i: a, t1i: b, x2i: c, t2i: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))
+      : o.measure === "PLO" ? unreported(() => escalc("PLO", { xi: a, mi: b, add: o.add ?? 0.5, to: o.to ?? "only0" }))
+        : unreported(() => escalc("IRLN", { xi: a, ti: b, add: o.add ?? 0.5, to: o.to ?? "only0" }));
   for (const w of esc.warnings) warnings.push(w);
   const info = buildDesign(k, o.mods, o.intercept ?? true, o.data);
   for (const w of info.warnings) warnings.push(w);
@@ -185,8 +281,11 @@ function waldDiagonal(theta: number[], w: number[], X: number[][]): number {
 
 /** A GLM fit by rStats.js's glm (R's glm.fit): coefficients, their covariance, the deviance and log-likelihood. */
 function glmFit(X: number[][], y: number[], w: number[], offset: number[], family: "binomial" | "poisson") {
-  const f = glm(X, y, { family, weights: w, offset, intercept: false, epsilon: 1e-12, maxit: 200 });
-  const s = glmSummary(f);
+  // (its warnings are not rmaGlmm's: R's rma.glmm gave none from its glm fits on the inputs where these fits warn, and
+  // they come from the tighter epsilon and maxit used here and from rStats.js's own warning on separation;
+  // experiments/check134-meta2-log.md, 2)
+  const f = unreported(() => glm(X, y, { family, weights: w, offset, intercept: false, epsilon: 1e-12, maxit: 200 }));
+  const s = unreported(() => glmSummary(f));
   return { coef: f.coefficients, cov: s.covUnscaled, deviance: f.deviance, logLik: -f.aic / 2 + f.rank, rank: f.rank };
 }
 
@@ -290,7 +389,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       } else {
         const fx = [...studyCols, ...xcols].join(" + ");
         const data: DataFrame = rows as unknown as DataFrame;
-        const fit = glmer(`y ~ 0 + ${fx} + (0 + gc | study)`, data, { family, weights: family === "binomial" ? "w" : undefined, offset: family === "poisson" ? "off" : undefined, nAGQ } as Parameters<typeof glmer>[2]);
+        const fit = unreported(() => glmer(`y ~ 0 + ${fx} + (0 + gc | study)`, data, { family, weights: family === "binomial" ? "w" : undefined, offset: family === "poisson" ? "off" : undefined, nAGQ } as Parameters<typeof glmer>[2]));
         const ix = fit.fixefNames.map((nm, j) => [nm, j] as const).filter(([nm]) => xcols.includes(nm)).map(([, j]) => j);
         beta = ix.map((j) => fit.fixef[j]!); vb = ix.map((a) => ix.map((b) => fit.vcov[a]![b]!));
         // metafor's log-likelihood of these fits is that of the data given the conditional modes (the saturated
@@ -308,8 +407,8 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       const q = method === "ML" ? 1 : nAGQ;
       if (method === "ML" && nAGQ > 1) warnings.push("Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.");
       const gd: DataFrame = { ...data, ...Object.fromEntries(studyCols.map((sc, j) => [`g${j + 1}`, (rows[sc] as number[]).map((v, r) => v * G[r]!)])) };
-      const satFit = glmer(`y ~ 1 + ${studyCols.map((_, j) => `g${j + 1}`).join(" + ")} + (1 | study)`, gd, opts(q));
-      const eeFit = glmer(`y ~ 1 + ${fx} + (1 | study)`, data, opts(q));
+      const satFit = unreported(() => glmer(`y ~ 1 + ${studyCols.map((_, j) => `g${j + 1}`).join(" + ")} + (1 | study)`, gd, opts(q)));
+      const eeFit = unreported(() => glmer(`y ~ 1 + ${fx} + (1 | study)`, data, opts(q)));
       // R's logLik of a glmer fit with nAGQ > 1 leaves out the saturated model's constant (lme4), which metafor reports
       const full = glmFit(satX, y, w, off, family).logLik;
       const rl = (f: { logLik: number }): number => (q > 1 ? f.logLik - full : f.logLik);
@@ -322,7 +421,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
         sigma2 = eeFit.varCorr[0]!.sd[0]! ** 2; ll = llEE; nPar = 1 + p + 1;
       } else {
         const re = options.cor ? "(1 + gc | study)" : "(1 | study) + (0 + gc | study)";
-        const fit = glmer(`y ~ 1 + ${fx} + ${re}`, data, opts(1));
+        const fit = unreported(() => glmer(`y ~ 1 + ${fx} + ${re}`, data, opts(1)));
         const ix = fit.fixefNames.map((nm, j) => [nm, j] as const).filter(([nm]) => xcols.includes(nm)).map(([, j]) => j);
         beta = ix.map((j) => fit.fixef[j]!); vb = ix.map((a) => ix.map((b2) => fit.vcov[a]![b2]!));
         if (options.cor) { sigma2 = fit.varCorr[0]!.sd[0]! ** 2; tau2 = fit.varCorr[0]!.sd[1]! ** 2; }
@@ -349,7 +448,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       const xcols = names.map((_, j) => `x${j + 1}`);
       const data: Record<string, (number | string)[]> = { y, w, off, study: Array.from({ length: k }, (_, i) => `s${i + 1}`) };
       xcols.forEach((c, j) => { data[c] = X.map((r) => r[j]!); });
-      const fit = glmer(`y ~ 0 + ${xcols.join(" + ")} + (1 | study)`, data as unknown as DataFrame, { family, ...(family === "binomial" ? { weights: "w" } : {}), offset: "off", nAGQ } as Parameters<typeof glmer>[2]);
+      const fit = unreported(() => glmer(`y ~ 0 + ${xcols.join(" + ")} + (1 | study)`, data as unknown as DataFrame, { family, ...(family === "binomial" ? { weights: "w" } : {}), offset: "off", nAGQ } as Parameters<typeof glmer>[2]));
       beta = fit.fixef; vb = fit.vcov; tau2 = fit.varCorr[0]!.sd[0]! ** 2; devGiven = fit.deviance; ll = llSat - fit.deviance / 2; nPar = p + 1;
       for (const m of fit.warnings) warnings.push(m);
     }
@@ -406,7 +505,7 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   // equal effects: Newton on the concave log-likelihood (gradient and Hessian from the conditional mean and variance)
   const newtonEE = (Xm: number[][]): { beta: number[]; cov: number[][]; ll: number } => {
     const q = Xm[0]!.length;
-    let b = new Array<number>(q).fill(0), llv = -Infinity;
+    let b = new Array<number>(q).fill(0);
     const evalAt = (bb: number[]) => {
       let l = 0; const g = new Array<number>(q).fill(0), H = Array.from({ length: q }, () => new Array<number>(q).fill(0));
       for (let i = 0; i < k; i++) {
@@ -419,7 +518,6 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
     };
     for (let it = 0; it < 500; it++) {
       const e = evalAt(b);
-      llv = e.l;
       let step: number[];
       try { const Hi = invert(e.H.map((r) => r.map((v) => -v))); step = Hi.map((r) => r.reduce((s, v, j) => s + v * e.g[j]!, 0)); }
       catch { step = e.g.map((v) => v * 1e-3); }
@@ -461,7 +559,7 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
     return -s;
   };
   const start = [...ee.beta, 0.3];
-  const o = optim(start, negll, { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } });
+  const o = unreported(() => optim(start, negll, { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } }));
   let par = o.par.slice();
   // compare with tau = 0 (the boundary)
   const atZero = [...ee.beta, 0];

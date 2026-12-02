@@ -9,7 +9,7 @@
 import { pnorm } from "../distributions/normal.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { ldexp } from "../internal/summary.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { optim } from "../optim/optim.js";
 import type { Sample } from "../htest/types.js";
 import { parseFormula, splitBarTerms } from "./formula.js";
@@ -47,7 +47,9 @@ export interface ClmmOptions {
   nAGQ?: number;
   /** Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries). */
   start?: Sample;
+  /** Contrasts for factors of the fixed effects. */
   contrasts?: Record<string, DesignContrast>;
+  /** Explicit level orders (the response's too: the order of its categories). */
   levels?: Record<string, readonly string[]>;
 }
 
@@ -76,8 +78,11 @@ export interface ClmmVarCorr {
  * @category Mixed models
  */
 export interface ClmmRanef {
+  /** The grouping factor. */
   group: string;
+  /** The levels of the grouping factor, one per row of `values`. */
   levels: string[];
+  /** The columns of the term (`"(Intercept)"`, ...). */
   columns: string[];
   /** One row per level. */
   values: number[][];
@@ -91,39 +96,64 @@ export interface ClmmRanef {
  * @category Mixed models
  */
 export interface ClmmResult {
+  /** The formula. */
   formula: string;
+  /** The link used. */
   link: ClmLink;
+  /** The structure of the thresholds used. */
   threshold: ClmThreshold;
+  /** The number of quadrature points asked for (1: the Laplace approximation). */
   nAGQ: number;
   /** c(alpha, beta) (R's `coef()` without tau). */
   coefficients: number[];
+  /** The names of `coefficients`: the thresholds, then the location coefficients. */
   coefNames: string[];
+  /** The threshold parameters, by name. */
   alpha: Record<string, number>;
+  /** The location coefficients, by name. */
   beta: Record<string, number>;
   /** The variance parameters as R optimises them (`ST` in R's vcov): log standard deviation for one scalar term, else the entries of the Cholesky factors (diagonals, then the entries below). */
   tau: number[];
   /** The standard deviations of the random effects, by term. */
   stDev: number[];
+  /** The variance and correlation of each random-effects term. */
   varCorr: ClmmVarCorr[];
+  /** The conditional modes of the random effects, one entry per grouping factor. */
   ranef: ClmmRanef[];
+  /** The Jacobian of the threshold structure: rows the thresholds, columns the threshold parameters. */
   tJac: number[][];
+  /** The categories used, in order. */
   yLevels: string[];
+  /** The maximised log-likelihood. */
   logLik: number;
   /** Number of parameters: alpha, beta and the variance parameters. */
   edf: number;
+  /** The sum of the weights. */
   nobs: number;
+  /** The number of rows used. */
   n: number;
+  /** Akaike's information criterion, -2 logLik + 2 edf. */
   aic: number;
+  /** The Bayesian information criterion, -2 logLik + log(nobs) edf. */
   bic: number;
   /** The fitted probabilities of the observed categories, the random effects at their conditional modes. */
   fittedValues: number[];
   /** The gradient of the log-likelihood at the estimates (numerical, R's parameters). */
   gradient: number[];
+  /** max |gradient|. */
   maxGradient: number;
+  /** The condition number of the Hessian (largest over smallest eigenvalue). */
   condH: number;
   /** 0: converged; 1: the Hessian is singular or not positive definite (a variance at 0 or not identified). */
-  convergence: { code: number; message: string };
+  convergence: {
+    /** The code: 0 converged, 1 the Hessian singular or not positive definite. */
+    code: number;
+    /** The message belonging to the code. */
+    message: string;
+  };
+  /** 0-based indices of the rows of `data` used. */
   rows: number[];
+  /** Warnings raised by the fit. */
   warnings: string[];
 }
 
@@ -521,7 +551,7 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
       return (negLogLik(up, false) - negLogLik(dn, false)) / (up[j]! - dn[j]!);
     });
   };
-  const o1 = optim(start, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } });
+  const o1 = unreported(() => optim(start, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } }));
   let psi = o1.par;
   // Newton steps on a numerical Hessian, the parameters at a bound held there
   const atBound = (x: readonly number[]): boolean[] => x.map((v, j) => lower[j] === 0 && v <= 1e-8);
@@ -665,10 +695,15 @@ function stateOf(fit: ClmmResult, fn: string): ClmmState {
  * @category Mixed models
  */
 export interface ClmmSummaryResult {
+  /** The coefficient names: the thresholds, then the location coefficients. */
   rows: string[];
+  /** The column labels. */
   columns: ["Estimate", "Std. Error", "z value", "Pr(>|z|)"];
+  /** The table, one row per name in `rows`, columns as in `columns`. */
   values: number[][];
+  /** The variance and correlation of each random-effects term. */
   varCorr: ClmmVarCorr[];
+  /** Warnings of the fit. */
   warnings: string[];
 }
 
@@ -705,9 +740,13 @@ export function clmmSummary(fit: ClmmResult): ClmmSummaryResult {
  * @category Mixed models
  */
 export interface ClmmVcovResult {
+  /** The names of the parameters (the rows). */
   rows: string[];
+  /** The same names (the columns). */
   columns: string[];
+  /** The covariance matrix. */
   values: number[][];
+  /** Warnings raised by the calculation. */
   warnings: string[];
 }
 
@@ -752,10 +791,13 @@ export interface ClmmPredictOptions {
  * @category Mixed models
  */
 export interface ClmmPredictResult {
+  /** The number of rows predicted. */
   rows: number;
+  /** The categories (one column each), or `["class"]` for the type `class`. */
   columns: string[];
   /** prob: P(Y = j); cum.prob: P(Y ≤ j); linear.predictor: θ_j − η (Infinity for the last category); class: one column. */
   values: (number | string | null)[][];
+  /** Warnings raised by the prediction. */
   warnings: string[];
 }
 

@@ -285,5 +285,5 @@ describe("regression 1.8.0: scale, weight, order, and edge-input audit", () => {
       console.log(`[regression18-edge] glmnet ${family}, n=${rows}, p=${columns}: ${elapsed} ms, coordinate passes=${fit.npasses}`);
       expect(fit.beta.flat().every(Number.isFinite)).toBe(true);
     }
-  });
+  }, 600_000);
 });

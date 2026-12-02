@@ -2,11 +2,12 @@
 // Only the rejections are run beyond the bound (they come before the table); inside it the values are unchanged.
 import { describe, expect, it } from "vitest";
 import { dwilcox, pwilcox, qwilcox, wilcoxTest } from "../src/index.js";
+import { expectWithin } from "./helpers/timing.js";
 
+// A rejection comes before the table and takes well under 1 ms; the tables it replaces took 5 s to 20 minutes. The
+// limit of 500 ms is a guard between the two (test/helpers/timing.ts).
 const quick = (f: () => unknown, message: string) => {
-  const t = performance.now();
-  expect(f).toThrow(message);
-  expect(performance.now() - t).toBeLessThan(100);
+  expectWithin(500, () => expect(f).toThrow(message), message);
 };
 
 describe("review 45 (revision)", () => {

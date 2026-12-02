@@ -345,7 +345,6 @@ const ROW_ZERO = 1e-8;
 function typeIII(desc: FixedEffectsDescription): LmerHypotheses {
   const treatment = Object.values(desc.contrasts).every((c) => c === "contr.treatment");
   const xt = treatment ? { x: desc.x, colNames: desc.colNames, assign: desc.assign } : treatmentModelMatrix(desc);
-  const pt = xt.colNames.length;
   const rd = fullDummyMatrix(desc);
   const gInverse = ginv(xt.x);
   // rows: the columns of rdX; columns: the columns of X_t

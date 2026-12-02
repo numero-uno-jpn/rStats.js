@@ -22,7 +22,7 @@
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { variance } from "../internal/summary.js";
 import { uniroot } from "../internal/uniroot.js";
-import { reported, Warnings } from "../internal/warnings.js";
+import { reported, Warnings, unreported } from "../internal/warnings.js";
 import { cor } from "./cor.js";
 import { matchChoice } from "./power.js";
 import { aucSpecOf, specAucOf, type AucSpec, type RocResult } from "./roc.js";
@@ -266,6 +266,8 @@ export function covRoc(roc1: RocResult, roc2: RocResult, options: VarRocOptions 
     return reported("covRoc", { value: 0, method, warnings: w.list });
   }
   const [r1, r2] = pairs;
+  // R's warning, as roc.test's for two perfect curves (it was missing; 1.34.0 X3c, experiments/degenerate134c-htest2.R)
+  if (isPerfect(r1) && isPerfect(r2)) w.add("cov() of two ROC curves with AUC == 1 is always 0 and can be misleading.");
   const n = r1.controls.length;
   const m = r1.cases.length;
   let value: number;
@@ -455,12 +457,12 @@ function solve(
   const d = Math.abs(delta);
   // (V0 = 2 V1 - 2 C12 can come out negative for extreme parameters: pROC's NaN, an error here)
   if (V0(1) < 0 || VA(1) < 0) throw new RangeError("the variance of the difference is negative for these parameters");
+  // VA = 0 (an AUC of 0 or 1): the power is a step in n and the sample size not defined (pROC's 0 / 0 = NaN); an
+  // error (design rule 1, the owner's decision of 2026-12-02, experiments/degenerate134c-htest2.R)
+  if (VA(1) === 0) throw new RangeError("the variance under the alternative is 0 (an AUC of 0 or 1): the power and the sample size are not defined");
   if (target === "power") {
-    const va = VA(ncases);
     const num = Math.sqrt(ncases) * d - zOf(sig) * Math.sqrt(V0(ncases));
-    // VA = 0 (an AUC of 0 or 1): the limit, 1 above the critical value and 0 below
-    const p = va === 0 ? (num > 0 ? 1 : num < 0 ? 0 : 0.5) : pnorm(num / Math.sqrt(va));
-    return { ncases, sig, power: p };
+    return { ncases, sig, power: pnorm(num / Math.sqrt(VA(ncases))) };
   }
   if (target === "n") {
     const n = ((zOf(sig) * Math.sqrt(V0(1)) + qnorm(power) * Math.sqrt(VA(1))) / d) ** 2;
@@ -487,7 +489,8 @@ function checkProb(v: number, name: string): void {
  * - two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).
  *
  * Exactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed. The AUC is solved to full
- * precision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it).
+ * precision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance
+ * of 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).
  *
  * @example
  * ```ts
@@ -619,10 +622,10 @@ function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warn
   const vo: VarRocOptions = {};
   for (const k of ["method", "partialAuc", "focus", "bootN", "bootStratified"] as const) if (o[k] !== undefined) (vo as Record<string, unknown>)[k] = o[k];
   const spec = aucSpecOf(vo);
-  const est = (r: RocResult): number => (spec === null ? r.auc : auc(r, aucOptionsOf(spec)).auc);
-  const v1 = varRoc(r1, vo);
-  const v2 = varRoc(r2, vo);
-  const cv = covRoc(r1, r2, vo);
+  const est = (r: RocResult): number => (spec === null ? r.auc : unreported(() => auc(r, aucOptionsOf(spec))).auc);
+  const v1 = unreported(() => varRoc(r1, vo));
+  const v2 = unreported(() => varRoc(r2, vo));
+  const cv = unreported(() => covRoc(r1, r2, vo));
   for (const m of [...v1.warnings, ...v2.warnings, ...cv.warnings]) w.add(m);
   const ncases = r1.cases.length;
   const ncontrols = r1.controls.length;

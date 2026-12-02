@@ -1,13 +1,13 @@
 // 1.33.0: proj, modelTables, seContrast, replications, alias, dummyCoef against R (experiments/rest133-modeltables.json,
 // rest133-proj-alias.json, rest133-log.md 1-2; Decisions 1-5).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { alias, dummyCoef, modelTables, proj, replications, seContrast } from "../src/models/aovTables.js";
 import { lm, type LmFormulaResult } from "../src/models/lm.js";
 import { aov } from "../src/htest/aov.js";
 import type { ContrastName } from "../src/models/modelMatrix.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
-const load = (f: string): any => JSON.parse(readFileSync(new URL(`../experiments/${f}.json`, import.meta.url), "utf8"));
+const load = (f: string): any => experimentR(f);
 const MT = load("rest133-modeltables"), PA = load("rest133-proj-alias"), NPK = load("rest133-npk").npk;
 const close = (a: number[], b0: unknown, tol = 1e-12, what = ""): void => {
   const b = [b0].flat() as number[];
@@ -48,6 +48,7 @@ describe("modelTables", () => {
     tab(m, MT.npk_means_se, "means");
     expect(m.grandMean).toBeCloseTo(54.875, 12);
     const e = modelTables(fit, npk, { se: true });
+    // (the standard errors as R prints them in model.tables, rounded to 3 decimals)
     expect(e.se!.N).toBeCloseTo(1.134, 3);
     expect(e.se!.block).toBeCloseTo(1.965, 3);
     expect(m.se!.N).toBeCloseTo(1.604, 3);

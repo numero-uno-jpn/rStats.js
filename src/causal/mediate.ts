@@ -12,6 +12,7 @@
 //   original data, and a last original-data draw that gives the point estimates
 // - The same values as R under the same setSeed (the symmetric square root does not depend on eigenvector signs)
 
+import { dot } from "../internal/denseHelpers.js";
 import { lm, type LmFormulaResult } from "../models/lm.js";
 import { glm, familyOf, type GlmFormulaResult } from "../models/glm.js";
 import { fitOptions } from "../models/fitOptions.js";
@@ -133,7 +134,11 @@ export interface MediateResult {
   robustSE: boolean;
   /** Whether the outcome model has an interaction of the treatment and the mediator (R's `INT`). */
   INT: boolean;
-  /** R's warnings. */
+  /**
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the two models (before 1.34.0
+   * left out), then mediate's own (`'robustSE' is ignored for nonparametric bootstrap`, sandwich's warnings of the HC3
+   * covariances, the rank deficiency of a bootstrap refit).
+   */
   warnings: string[];
 }
 
@@ -198,12 +203,6 @@ function rowsWith(p: Prepared, set: ReadonlyMap<number, number | readonly number
   });
   return p.d.rowsOf(vars, n);
 }
-
-const dot = (row: readonly number[], b: readonly number[]): number => {
-  let s = 0;
-  for (let k = 0; k < row.length; k++) s += row[k]! * b[k]!;
-  return s;
-};
 
 /**
  * Rows of normals filled by row, times the symmetric square root of V, plus mu: R's parameter draws. A covariance whose
@@ -405,8 +404,14 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
   let draws: Effects[];
   let point: Effects | undefined;
   if (!boot) {
-    const vm = robust ? vcovHC(modelM, { type: "HC3" }).vcov : modelCovariance(modelM).vcov;
-    const vy = robust ? vcovHC(modelY, { type: "HC3" }).vcov : modelCovariance(modelY).vcov;
+    // (sandwich's warnings of the HC3 covariances are mediate's, as R's mediate calls vcovHC)
+    const hcOf = (fit: MediationModel): number[][] => {
+      const hc = unreported(() => vcovHC(fit, { type: "HC3" }));
+      for (const w of hc.warnings) if (!warnings.includes(w)) warnings.push(w);
+      return hc.vcov;
+    };
+    const vm = robust ? hcOf(modelM) : modelCovariance(modelM).vcov;
+    const vy = robust ? hcOf(modelY) : modelCovariance(modelY).vcov;
     const A = drawParameters(m.coef, vm, sims, "mediator"), B = drawParameters(y.coef, vy, sims, "outcome");
     const x1 = mediatorRows(ctx, t1), x0 = mediatorRows(ctx, t0);
     // the mediator for all simulations at once, a sims x n matrix filled by column
@@ -480,8 +485,10 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
     tau: summarise(tau, est[4]!), n0: summarise(n0, est[5]!), n1: summarise(n1, est[6]!), dAvg: summarise(dAvg, est[7]!),
     zAvg: summarise(zAvg, est[8]!), nAvg: summarise(nAvg, est[9]!),
     treatValue: t1, controlValue: t0, nobs: n, sims, boot, bootCiType: ciType, confLevel: level, robustSE: robust && !boot, INT,
-    warnings,
-  });
+    // the models' warnings first (kept, not passed again: they were passed when the models were fitted), as the
+    // other causal functions (1.34.0)
+    warnings: [...new Set([...(modelM.warnings ?? []), ...(modelY.warnings ?? []), ...warnings])],
+  }, modelM, modelY);
 }
 
 /** Refits a prepared model on a resample with its own options (warnings of the refits are not reported, as R's are only printed) */

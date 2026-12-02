@@ -40,8 +40,9 @@ export interface SurvStepRow {
   x: number;
   /** The curve's value from this time on. */
   y: number;
-  /** The lower and upper confidence limits (NaN where there are none). */
+  /** The lower confidence limit (NaN where there is none). */
   ymin: number;
+  /** The upper confidence limit (NaN where there is none). */
   ymax: number;
   /** The stratum's label. */
   group: string;
@@ -108,8 +109,24 @@ export function survPlotData(
   }
   const yLabel = { surv: "Survival probability", event: "Cumulative incidence", cumhaz: "Cumulative hazard", cloglog: "log(-log(S))" }[fun];
   return {
-    layers: { steps, censor, riskTable: risk },
-    meta: { xLabel: fun === "cloglog" ? "log(time)" : "Time", yLabel, groups },
+    /** The data layers to draw. */
+    layers: {
+      /** The step-function rows ({@link SurvStepRow}), grouped by stratum. */
+      steps,
+      /** The censoring marks: one row per time with censored cases (`x`, `y` on the curve, `group`, `n` censored). */
+      censor,
+      /** The risk table: one row per stratum and risk time (`x`, `group`, `nRisk`). */
+      riskTable: risk,
+    },
+    /** Labels for the axes and the stratum names. */
+    meta: {
+      /** The x axis label. */
+      xLabel: fun === "cloglog" ? "log(time)" : "Time",
+      /** The y axis label, which depends on `fun`. */
+      yLabel,
+      /** The stratum labels, in order of first appearance. */
+      groups,
+    },
   };
 }
 
@@ -130,9 +147,35 @@ export function survPlotData(
  */
 export function cumincPlotData(fit: CumincResult) {
   const steps = fit.curves.flatMap((c) =>
-    c.time.map((t, i) => ({ x: t, y: c.est[i]!, se: Math.sqrt(c.var[i]!), group: c.name, cause: c.cause, stratum: c.group })),
+    c.time.map((t, i) => ({
+      /** The time. */
+      x: t,
+      /** The estimated cumulative incidence at this time. */
+      y: c.est[i]!,
+      /** The standard error: the square root of the estimate's variance. */
+      se: Math.sqrt(c.var[i]!),
+      /** The curve's name. */
+      group: c.name,
+      /** The cause (event type) of the curve. */
+      cause: c.cause,
+      /** The group (stratum) of the curve. */
+      stratum: c.group,
+    })),
   );
-  return { layers: { steps }, meta: { xLabel: "Time", yLabel: "Cumulative incidence" } };
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One row per curve and time (`x`, `y`, `se`, `group`, `cause`, `stratum`). */
+      steps,
+    },
+    /** Labels for the axes. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "Time",
+      /** The y axis label. */
+      yLabel: "Cumulative incidence",
+    },
+  };
 }
 
 /**
@@ -154,18 +197,55 @@ export function cumincPlotData(fit: CumincResult) {
  */
 export function rocPlotData(fit: RocResult) {
   const curve = fit.thresholds.map((th, i) => ({
-    x: 1 - fit.specificities[i]!, y: fit.sensitivities[i]!, specificity: fit.specificities[i]!, threshold: th,
+    /** The false positive rate, 1 - specificity. */
+    x: 1 - fit.specificities[i]!,
+    /** The sensitivity (true positive rate). */
+    y: fit.sensitivities[i]!,
+    /** The specificity at this threshold. */
+    specificity: fit.specificities[i]!,
+    /** The cut-off value of the predictor at this point. */
+    threshold: th,
   }));
   curve.sort((a, b) => a.x - b.x || a.y - b.y);
   let best = curve[0];
   for (const r of curve) if (best === undefined || r.y - r.x > best.y - best.x) best = r;
   return {
+    /** The data layers to draw. */
     layers: {
+      /** The ROC curve points, ordered by `x` then `y`. */
       curve,
-      diagonal: [{ x: 0, y: 0 }, { x: 1, y: 1 }],
-      best: best === undefined ? [] : [{ ...best, youden: best.y - best.x }],
+      /** The chance diagonal: the two end points (0, 0) and (1, 1). */
+      diagonal: [{
+        /** The false positive rate of the point. */
+        x: 0,
+        /** The sensitivity of the point. */
+        y: 0,
+      }, { x: 1, y: 1 }],
+      /** The point of the largest Youden index (empty if there are no points). */
+      best: best === undefined ? [] : [{
+        /** The false positive rate, 1 - specificity. */
+        x: best.x,
+        /** The sensitivity. */
+        y: best.y,
+        /** The specificity. */
+        specificity: best.specificity,
+        /** The cut-off value of the predictor at this point. */
+        threshold: best.threshold,
+        /** The Youden index, sensitivity + specificity - 1. */
+        youden: best.y - best.x,
+      }],
     },
-    meta: { xLabel: "1 - Specificity", yLabel: "Sensitivity", auc: fit.auc, direction: fit.direction },
+    /** Labels for the axes and summaries of the fit. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "1 - Specificity",
+      /** The y axis label. */
+      yLabel: "Sensitivity",
+      /** The area under the curve. */
+      auc: fit.auc,
+      /** The direction used by the fit (`"<"` or `">"`). */
+      direction: fit.direction,
+    },
   };
 }
 
@@ -249,7 +329,22 @@ export function survTableData(fit: SurvfitResult, options: SurvTableDataOptions 
       prev = t;
     }
   }
-  return { layers: { rows }, meta: { xLabel: "Time", groups, times } };
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One row per stratum and time. */
+      rows,
+    },
+    /** Labels and the table's settings. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "Time",
+      /** The stratum labels, in order of first appearance. */
+      groups,
+      /** The times of the table, sorted. */
+      times,
+    },
+  };
 }
 
 /**
@@ -300,5 +395,22 @@ export function coxphForestData(fit: CoxphFormulaResult) {
       });
     } else for (const j of cols) rows.push(row(j, cols.length === 1 ? "" : fit.coefNames[j]!.slice(label.length), nAll));
   });
-  return { layers: { rows }, meta: { xLabel: "Hazard ratio", log: true, nevent: fit.nevent, n: fit.n } };
+  return {
+    /** The data layers to draw. */
+    layers: {
+      /** One row per coefficient, plus one per reference level of a factor. */
+      rows,
+    },
+    /** Labels and counts of the fit. */
+    meta: {
+      /** The x axis label. */
+      xLabel: "Hazard ratio",
+      /** Always `true`: the hazard ratio axis is meant to be drawn on a log scale. */
+      log: true,
+      /** The number of events in the fit. */
+      nevent: fit.nevent,
+      /** The number of rows used in the fit. */
+      n: fit.n,
+    },
+  };
 }
