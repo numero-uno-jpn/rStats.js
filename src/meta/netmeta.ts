@@ -134,8 +134,8 @@ export interface NetmetaResult {
   /** The confidence level of the network intervals (`levelMa`, default 0.95). */
   level: number;
   /**
-   * R's warnings, each once, in R's order (an empty array when there are none). (netmeta's warning for a missing TE
-   * or a zero seTE, whose comparison it leaves out, is not given: such an input is an error here.)
+   * R's warnings, each once, in R's order (an empty array when there are none), among them netmeta's warning for the
+   * comparisons with a missing TE or seTE or a seTE of 0, which are left out as netmeta does.
    */
   warnings: string[];
 }

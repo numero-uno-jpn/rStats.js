@@ -1040,9 +1040,9 @@
     "ja": "各対比の変量効果の重みです。"
   },
   "NetmetaResult.warnings#summary": {
-    "hash": "69ea0e08f862",
-    "en": "R's warnings, each once, in R's order (an empty array when there are none). (netmeta's warning for a missing TE\nor a zero seTE, whose comparison it leaves out, is not given: such an input is an error here.)",
-    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。(netmeta は TE が欠測、または seTE が 0 の比較を除いて警告を出しますが、その警告はありません。ここではそのような入力はエラーになります。)"
+    "hash": "52016fb04c29",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none), among them netmeta's warning for the\ncomparisons with a missing TE or seTE or a seTE of 0, which are left out as netmeta does.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。TE か seTE が欠測、または seTE が 0 の比較は netmeta と同じく除かれ、netmeta の警告もここに入ります。"
   },
   "NetsplitPart#summary": {
     "hash": "4a22ec8f7200",
