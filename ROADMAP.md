@@ -28,7 +28,8 @@ against R and are not a priority.
 
 ## Status
 
-1.33.0 (2026-12-02). The ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
+1.34.0 (2026-12-02): a check of the whole repository (every function compared with R or a reference, also on degenerate
+inputs; R's warnings in every result; a demo that runs any code). Before it, the ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
 the seven of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0 and 1.24.0, ordinal
 models in 1.25.0, survival continued in 1.26.0, meta-analysis continued in 1.27.0, the rest of the tests in 1.28.0)
 are done, and so are the five versions of the plan of 2026-12-01 (R's own statistics, small and much used, in 1.29.0;
@@ -67,11 +68,8 @@ list of functions is in the [README](README.md#what-is-included), the R function
 
 ## Next
 
-**1.34.0: the results of a check of the whole repository** (decided 2026-12-02): every function compared with R or a
-reference (the multivariate normal and t among them), R's values kept only in experiments moved to oracles, timing
-checks that do not depend on the machine's load, R's warnings in every model and test result, an unknown option a
-RangeError everywhere, the demo covering every function, and GitHub Actions that run less. Each version's scope is
-settled with the user before it starts (the functions, the options, the Choices).
+Not decided yet. Each version's scope is settled with the user before it starts (the functions, the options, the
+Choices).
 
 The plans done so far: the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0); the plan of
 2026-11-29 (formulas, estimated marginal means, ordinal models, survival, meta-analysis and the rest of the tests,
@@ -132,7 +130,7 @@ them nothing. For CDN use there is one file per area (`dist/distributions.js`, `
 `dist/descriptive.js`, `dist/numerics.js`, `dist/special.js`, `dist/mixed.js`, `dist/regression.js`,
 `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js`), built with
 esbuild's code splitting so that shared code is not duplicated, and `dist/rstats.js` with the main entry point's areas
-(distributions, tests, linalg, descriptive, numerics, special; 461 KB gzipped). The mixed models stay out of the
+(distributions, tests, linalg, descriptive, numerics, special; 464 KB gzipped). The mixed models stay out of the
 single-file bundle because they are large (decided 2026-11-05), and so do the areas added from 1.7.0 on (regression,
 multivariate, timeseries, smoothing, causal, plot, emmeans), which are subpath exports only. Every area is a subpath export of the
 package (`@numero-uno-jpn/rstats/linalg`, ...). `npm run size` reports the sizes.

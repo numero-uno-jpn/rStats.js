@@ -28,7 +28,8 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.33.0 (2026-12-02)。2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
+1.34.0 (2026-12-02): repo 全体の点検 (すべての関数を R か参照値と、退化した入力でも照合、すべての結果に R の警告、どのコードも
+実行できるデモ)。それまでに、2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
 計画の 7 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析、1.27.0 のメタ分析の続き、1.28.0 の検定の残り) と、2026-12-01 の計画の 5 つの版 (R 本体の統計の小さくてよく使うもの、1.29.0。平滑化、1.30.0。最適化と尤度、1.31.0。時系列、1.32.0。残り、1.33.0) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
 rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)、R との既知の違いは
 [docs/ja/differences-from-r.md](docs/ja/differences-from-r.md) にあります。
@@ -63,9 +64,7 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 
 ## 次の予定
 
-**1.34.0: repo 全体の点検の結果** (2026-12-02 に決定): すべての関数を R か参照値と照合 (多変量正規と t も)、実験にしかない R の値を
-oracle に移す、機械の負荷に左右されない時間の判定、すべてのモデルと検定の結果に R の警告、どこでも未知のオプションは RangeError、
-デモですべての関数、GitHub Actions の実行を減らす。各版の範囲 (関数、オプション、Choices) は、始める前にユーザーと決めます。
+まだ決めていません。各版の範囲 (関数、オプション、Choices) は、始める前にユーザーと決めます。
 
 これまでに済んだ計画: 2026-11-24 の計画 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0)。2026-11-29 の計画 (式、
 推定周辺平均、順序のあるモデル、生存時間解析、メタ分析、検定の残り、1.22.0〜1.28.0。[分析の手引き](docs/ja/guide/README.md)
@@ -118,7 +117,7 @@ Marsaglia-Multicarry、Super-Duper、Knuth-TAOCP) と正規乱数の種類 (Kind
 `dist/descriptive.js`、`dist/numerics.js`、`dist/special.js`、`dist/mixed.js`、`dist/regression.js`、
 `dist/multivariate.js`、`dist/timeseries.js`、`dist/smoothing.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js`) を esbuild のコード
 分割で作り (共通のコードは重複しない)、メインの入口の分野 (distributions・tests・linalg・descriptive・numerics・special) を
-含む `dist/rstats.js` (gzip で 461 KB) も残しています。混合モデルは大きいので全部入りのファイルに含めず (2026-11-05 に決定)、
+含む `dist/rstats.js` (gzip で 464 KB) も残しています。混合モデルは大きいので全部入りのファイルに含めず (2026-11-05 に決定)、
 1.7.0 以降に足した分野 (regression・multivariate・timeseries・smoothing・causal・plot・emmeans) もサブパスからだけ import します。
 すべての分野はパッケージのサブパスとして import できます (`@numero-uno-jpn/rstats/linalg` など)。大きさは `npm run size`
 で確かめられます。
