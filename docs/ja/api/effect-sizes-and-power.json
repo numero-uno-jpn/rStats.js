@@ -1334,6 +1334,11 @@
     "en": "Experimental-group sample size (rounded up).",
     "ja": "実験群の標本サイズです (切り上げ)。"
   },
+  "SSizeCTResult.warnings#summary": {
+    "hash": "5974cc37cb5f",
+    "en": "R's warnings: always an empty array (ssizeCT gives none; experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。常に空の配列です (ssizeCT は警告を出しません。experiments/check134-C2-misc.json)。"
+  },
   "SimonDesign#summary": {
     "hash": "80f3c30bc481",
     "en": "A selected Simon design and its interval of q values.",

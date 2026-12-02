@@ -109,6 +109,11 @@
     "en": "Kind of statistic returned.",
     "ja": "返された統計量の種類です。"
   },
+  "AcfResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "AcfType#summary": {
     "hash": "75aabc2c9d7f",
     "en": "Kind of autocorrelation statistic returned by acf().",
@@ -158,6 +163,11 @@
     "hash": "9b4823ec0dfd",
     "en": "The estimated variance of the prediction error (the innovations).",
     "ja": "予測誤差 (イノベーション) の推定分散です。"
+  },
+  "ArResult.warnings#summary": {
+    "hash": "4caa8950a93a",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): for \"mle\", those of the arima0 fits\nof the orders.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): \"mle\" では、各次数の arima0 の当てはめの警告です。"
   },
   "ArResult.x#summary": {
     "hash": "eafb076ea6b8",
@@ -323,6 +333,11 @@
     "hash": "b525faf4057e",
     "en": "The variance matrix of the free coefficients (rows and columns as `coefNames` of the free ones).",
     "ja": "自由な係数の分散行列です (行と列は、自由な係数に対応する `coefNames` の順です)。"
+  },
+  "ArimaResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "ArimaResult.x#summary": {
     "hash": "7b0494086b21",
@@ -759,6 +774,11 @@
     "en": "The kind of decomposition.",
     "ja": "分解の種類です。"
   },
+  "DecomposeResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "DecomposeResult.x#summary": {
     "hash": "b1286bce580e",
     "en": "The series.",
@@ -803,6 +823,11 @@
     "hash": "97dd84f1bacc",
     "en": "The forecast variances, one per horizon (when they are analytic).",
     "ja": "予測分散です。予測期間ごとに 1 つです (解析的に求められる場合)。"
+  },
+  "EtsForecast.warnings#summary": {
+    "hash": "56466ee8c6b2",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts\ngive none of their own (experiments/check134-C-log.md, 3).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。予測自身の警告はありません (experiments/check134-C-log.md、3)。"
   },
   "EtsOptions#summary": {
     "hash": "c746b078779f",
@@ -1009,6 +1034,11 @@
     "en": "The states: one row per time 0..n, with the level, the trend (if any) and the seasonal states.",
     "ja": "状態です: 時点 0..n ごとに 1 行で、水準、トレンド (ある場合)、季節状態を含みます。"
   },
+  "EtsResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "EtsResult.x#summary": {
     "hash": "b1286bce580e",
     "en": "The series.",
@@ -1204,6 +1234,11 @@
     "en": "The upper limits: one row per horizon, one column per level.",
     "ja": "上側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
   },
+  "ForecastOutput.warnings#summary": {
+    "hash": "fa7dc1e4231b",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit given, or of the one\nmade from a series (ets's or stlm's). The forecasts give none of their own (experiments/check134-C-log.md, 3).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 与えられた当てはめ、または系列から作った当てはめ (ets または stlm の当てはめ) の警告です。予測自身の警告はありません (experiments/check134-C-log.md、3)。"
+  },
   "ForecastResult#summary": {
     "hash": "94ab4e3bb211",
     "en": "Result of {@link forecast}.",
@@ -1238,6 +1273,11 @@
     "hash": "f920ca4dc7af",
     "en": "The upper limits: one row per horizon, one column per level.",
     "ja": "上側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "ForecastResult.warnings#summary": {
+    "hash": "56466ee8c6b2",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts\ngive none of their own (experiments/check134-C-log.md, 3).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。予測自身の警告はありません (experiments/check134-C-log.md、3)。"
   },
   "HoltWintersOptions#summary": {
     "hash": "51158bffce52",
@@ -1343,6 +1383,11 @@
     "hash": "95df6205d43a",
     "en": "The time index (0-based) of the first fitted value.",
     "ja": "最初の当てはめ値の時点インデックスです (0 始まり)。"
+  },
+  "HoltWintersResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "HoltWintersResult.x#summary": {
     "hash": "b1286bce580e",
@@ -1539,6 +1584,11 @@
     "en": "The trend component.",
     "ja": "トレンド成分です。"
   },
+  "MstlResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "PacfOptions#summary": {
     "hash": "d6327edae629",
     "en": "Options for partial autocorrelation. Equivalent to the arguments of R's stats::pacf().",
@@ -1568,6 +1618,11 @@
     "hash": "82ea709fd1e8",
     "en": "Their standard errors.",
     "ja": "その標準誤差です。"
+  },
+  "PredictArimaResult.warnings#summary": {
+    "hash": "56466ee8c6b2",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. The forecasts\ngive none of their own (experiments/check134-C-log.md, 3).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。予測自身の警告はありません (experiments/check134-C-log.md、3)。"
   },
   "SimpleForecast#summary": {
     "hash": "65d19e4c93f0",
@@ -1613,6 +1668,11 @@
     "hash": "f920ca4dc7af",
     "en": "The upper limits: one row per horizon, one column per level.",
     "ja": "上側の限界です: 予測期間ごとに 1 行、水準ごとに 1 列です。"
+  },
+  "SimpleForecast.warnings#summary": {
+    "hash": "32bbd265149c",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the ets fit behind it.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): その元になった ets の当てはめの警告です。"
   },
   "SpecArOptions#summary": {
     "hash": "fda55aa56094",
@@ -1663,6 +1723,11 @@
     "hash": "fb1a20976cbf",
     "en": "The spectral density of the fitted autoregression.",
     "ja": "当てはめた自己回帰のスペクトル密度です。"
+  },
+  "SpecArResult.warnings#summary": {
+    "hash": "987de9e33e6f",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the {@link ar} fit (made\nhere or given). spec.ar gives none of its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): {@link ar} の当てはめ (ここで作ったもの、または与えられたもの) の警告です。spec.ar 自身の警告はありません (experiments/check134-C2-misc.json)。"
   },
   "SpecNaAction#summary": {
     "hash": "e22adf2e7552",
@@ -1793,6 +1858,11 @@
     "hash": "d31221b0c1e0",
     "en": "The taper used.",
     "ja": "使ったテーパーです。"
+  },
+  "SpecResult.warnings#summary": {
+    "hash": "dbe7921b5e47",
+    "en": "R's warnings: always an empty array (spec.pgram gives none; experiments/check134-C2-misc.json, check134-C-ts.json).",
+    "ja": "R の警告です。常に空の配列です (spec.pgram は警告を出しません。experiments/check134-C2-misc.json、check134-C-ts.json)。"
   },
   "SpectrumOptions#summary": {
     "hash": "46c6effe6d64",
@@ -1984,6 +2054,11 @@
     "en": "The trend component.",
     "ja": "トレンド成分です。"
   },
+  "StlResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "StlResult.weights#summary": {
     "hash": "225ae66312b2",
     "en": "The robustness weights of the last pass (all 1 without robustness iterations).",
@@ -2043,6 +2118,11 @@
     "hash": "efd1d3dbc471",
     "en": "The decomposition of the (Box-Cox transformed) series.",
     "ja": "(Box-Cox 変換後の) 系列の分解結果です。"
+  },
+  "StlmResult.warnings#summary": {
+    "hash": "6dae684547d6",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the decomposition and the model.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 分解とモデルの警告です。"
   },
   "StructTSOptions#summary": {
     "hash": "228a55ff4654",
@@ -2159,6 +2239,11 @@
     "en": "The standardised residuals.",
     "ja": "標準化した残差です。"
   },
+  "TsdiagResult.warnings#summary": {
+    "hash": "4910aaf8eb08",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. tsdiag gives none\nof its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。tsdiag 自身の警告はありません (experiments/check134-C2-misc.json)。"
+  },
   "TseriesTest#summary": {
     "hash": "befd027eee3e",
     "en": "A test result of the tseries functions.",
@@ -2183,6 +2268,11 @@
     "hash": "03d51b6d398a",
     "en": "The test statistic.",
     "ja": "検定統計量です。"
+  },
+  "TseriesTest.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "TslmResult#summary": {
     "hash": "5e9435c2bada",
@@ -2233,6 +2323,11 @@
     "hash": "bea9dd9d65b3",
     "en": "The residuals.",
     "ja": "残差です。"
+  },
+  "TslmResult.warnings#summary": {
+    "hash": "834772707a88",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the regression.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 回帰の警告です。"
   },
   "accuracy#summary": {
     "hash": "1940f4c836ef",
@@ -2399,6 +2494,11 @@
     "en": "The test statistic Q.",
     "ja": "検定統計量 Q です。"
   },
+  "boxTest.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "ccf#summary": {
     "hash": "54ffa675f482",
     "en": "Computes cross-correlation or cross-covariance of two equal-length series. Lag k pairs x[t+k] with y[t].\nEquivalent to R's `stats::ccf()`.",
@@ -2428,6 +2528,11 @@
     "hash": "aec6c602f582",
     "en": "The Ljung-Box statistic.",
     "ja": "Ljung-Box 統計量です。"
+  },
+  "checkresiduals.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "convolve#@example": {
     "hash": "f2167be5edf2",
@@ -2478,6 +2583,11 @@
     "hash": "bd45d78ab074",
     "en": "The name of the method.",
     "ja": "手法の名前です。"
+  },
+  "croston.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "cvLm#summary": {
     "hash": "0a9ebf22d239",
@@ -2549,6 +2659,11 @@
     "en": "The test statistic.",
     "ja": "検定統計量です。"
   },
+  "dmTest.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "easter#summary": {
     "hash": "c90ee5aef50f",
     "en": "The Easter holidays in each month or quarter (forecast's `easter()`): the share of Good Friday .. Easter Sunday (..\nMonday with `easterMon`) falling in the period, rounded to two decimals (as R). Departs from R for quarterly data\nwith `easterMon` when the holidays span two quarters: R's shares are shifted there (it warns about a replacement\nlength; log 91), rStats.js gives each quarter its share.\nEquivalent to `forecast::easter()` in R.",
@@ -2590,9 +2705,9 @@
     "ja": "forecast の `Arima()` と同様に ARIMA モデルを当てはめます。Box-Cox 変換した系列に stats の arima を適用し、ドリフト、forecast のイノベーション分散、AICc、BIC を含みます。\nR の `forecast::Arima()` と同等です。"
   },
   "forecastEts#summary": {
-    "hash": "17d3708463a7",
-    "en": "Point forecasts and prediction intervals from an {@link ets} fit (forecast's `forecast.ets()`): the analytic\nvariances of classes 1 and 2, the exact moments of class 3 (MNM, MAM, MAdM), and simulation otherwise (npaths\npaths with rStats.js's R-compatible generator, seeded by `seed`). Two departures from R's forecast.ets (the\nmodel's formulas are used): damped class 3 forecasts use l + phi b at h = 1, and ANA / MNA put the seasonal term\nof c_j at j mod m = 0.\nEquivalent to `forecast::forecast()` in R.",
-    "ja": "{@link ets} の当てはめから点予測と予測区間を求めます (forecast の `forecast.ets()`): クラス 1 と 2 では解析的な分散、クラス 3 (MNM、MAM、MAdM) では正確なモーメント、それ以外ではシミュレーションを使用します (npaths 個の経路を rStats.js の R 互換乱数生成器で生成し、`seed` で初期化します)。R の forecast.ets とは 2 点で異なります (モデルの式を使用します): 減衰したクラス 3 の予測では h = 1 において l + phi b を使用し、ANA / MNA では c_j の季節項を j mod m = 0 に配置します。\nR の `forecast::forecast()` と同等です。"
+    "hash": "31403a087f8f",
+    "en": "Point forecasts and prediction intervals from an {@link ets} fit (forecast's `forecast.ets()`): the analytic\nvariances of classes 1 and 2, the exact moments of class 3 (MNM, MAM, MAdM), and simulation otherwise (npaths\npaths with rStats.js's R-compatible generator, seeded by `seed`: the same draws as R after `set.seed(seed)`, and\nthe intervals the type 8 quantiles of the paths, as forecast). Two departures from R's forecast.ets (the\nmodel's formulas are used): damped class 3 forecasts use l + phi b at h = 1, and ANA / MNA put the seasonal term\nof c_j at j mod m = 0.\nEquivalent to `forecast::forecast()` in R.",
+    "ja": "{@link ets} の当てはめから点予測と予測区間を求めます (forecast の `forecast.ets()`): クラス 1 と 2 では解析的な分散、クラス 3 (MNM、MAM、MAdM) では正確なモーメント、それ以外ではシミュレーションを使用します (npaths 個の経路を rStats.js の R 互換乱数生成器で生成し、`seed` で初期化します。`set.seed(seed)` の後の R と同じ乱数で、区間は forecast と同じく経路のタイプ 8 の分位点です)。R の forecast.ets とは 2 点で異なります (モデルの式を使用します): 減衰したクラス 3 の予測では h = 1 において l + phi b を使用し、ANA / MNA では c_j の季節項を j mod m = 0 に配置します。\nR の `forecast::forecast()` と同等です。"
   },
   "forecastFromArima#summary": {
     "hash": "042399093972",
@@ -2825,9 +2940,9 @@
     "ja": "平均による予測です (forecast の `meanf()`): 区間は mean +- qt(level, n - 1) sd(y) sqrt(1 + 1/n) です。\nR の `forecast::meanf()` と同等です。"
   },
   "minRootModulus#summary": {
-    "hash": "f1b115bb4708",
-    "en": "The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). Not an R function.",
-    "ja": "1 + c_1 z + ... + c_k z^k の根の絶対値の最小値です (定数の場合は Infinity)。R の関数ではありません。"
+    "hash": "244b7d0a919d",
+    "en": "The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). As R's\n`min(Mod(polyroot(c(1, c))))`, a multiple root (to working precision) counts with the modulus of its centre, which\nis accurate where the computed roots of a double root spread by about 1e-8; two roots closer than about 1e-7 count\nas one, as in R. Not an R function.",
+    "ja": "1 + c_1 z + ... + c_k z^k の根の絶対値の最小値です (定数の場合は Infinity)。R の `min(Mod(polyroot(c(1, c))))` と同じく、重根 (作業精度の範囲で) は重心の絶対値で数えます。2 重根について計算された根が約 1e-8 ばらつくところでも、これは正確です。約 1e-7 より近い 2 つの根は、R と同じく 1 つとして数えます。R の関数ではありません。"
   },
   "monthdays#summary": {
     "hash": "918336d6d17c",
@@ -2890,9 +3005,9 @@
     "ja": "季節差分の回数です。mstl の季節強度 max(0, 1 - var(remainder) / var(seasonal + remainder)) が 0.64 を超える場合 (検定 \"seas\") は 1、そうでなければ OCSB 検定で決めます。\nR の `forecast::nsdiffs()` と同等です。"
   },
   "ocsbCritical#summary": {
-    "hash": "a1fe80573c36",
-    "en": "The 5% critical value of the OCSB test for period m (the table read off R; log m interpolation beyond 400). Not an R function.",
-    "ja": "周期 m に対する OCSB 検定の 5% 臨界値です (R の表から読み取った値。400 を超える場合は m について補間します。log m)。R の関数ではありません。"
+    "hash": "a60a71d0e9ea",
+    "en": "The 5% critical value of the OCSB test for period m. As forecast's `ocsb.test`, a smooth function of log m,\nd - exp(a + b log m + c log^2 m), which tends to d = -1.652202 for large m (R's own values at m = 2..400, 500, 730,\n1000 and 8766); a non-integer m is rounded half to even first. Not an R function.",
+    "ja": "周期 m に対する OCSB 検定の 5% 臨界値です。forecast の `ocsb.test` と同じく、log m の滑らかな関数 d - exp(a + b log m + c log^2 m) で、m が大きいとき d = -1.652202 に近づきます (R 自身の値は m = 2..400、500、730、1000、8766 の場合)。整数でない m は、先に偶数への丸め (四捨五入で .5 は偶数側) をします。R の関数ではありません。"
   },
   "ocsbTest#summary": {
     "hash": "a51449be18e0",
@@ -2913,6 +3028,11 @@
     "hash": "03d51b6d398a",
     "en": "The test statistic.",
     "ja": "検定統計量です。"
+  },
+  "ocsbTest.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "pacf#summary": {
     "hash": "e893717b8428",

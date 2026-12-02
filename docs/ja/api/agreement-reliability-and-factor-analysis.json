@@ -209,6 +209,11 @@
     "en": "optim's counts of function and gradient evaluations",
     "ja": "optim の、関数と勾配の評価回数です。"
   },
+  "FactanalResult.df#summary": {
+    "hash": "8e0fe0a686ef",
+    "en": "Alias of `dof`: the same value.",
+    "ja": "`dof` の別名です (同じ値です)。"
+  },
   "FactanalResult.dof#summary": {
     "hash": "3ab964b061c0",
     "en": "Degrees of freedom of the statistic, ((p - factors)^2 - (p + factors)) / 2.",
@@ -224,6 +229,11 @@
     "en": "The minimised criterion",
     "ja": "最小化された基準です。"
   },
+  "FactanalResult.pValue#summary": {
+    "hash": "8194ff6a68dd",
+    "en": "Alias of `PVAL`: the same value.",
+    "ja": "`PVAL` の別名です (同じ値です)。"
+  },
   "FactanalResult.rotmat#summary": {
     "hash": "f883e771a92f",
     "en": "The rotation matrix (absent for `rotation: \"none\"` and for one factor)",
@@ -233,6 +243,11 @@
     "hash": "8d923a82acfa",
     "en": "The factor scores (with `scores` other than `\"none\"`): one row per observation, one column per factor",
     "ja": "因子得点です (`scores` が `\"none\"` 以外の場合): 観測値ごとに 1 行、因子ごとに 1 列です。"
+  },
+  "FactanalResult.statistic#summary": {
+    "hash": "f5463694f092",
+    "en": "Alias of `STATISTIC`: the same value.",
+    "ja": "`STATISTIC` の別名です (同じ値です)。"
   },
   "FactanalResult.uniquenesses#summary": {
     "hash": "0b8dcbbd3623",

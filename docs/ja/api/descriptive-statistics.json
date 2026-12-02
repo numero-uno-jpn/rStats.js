@@ -1324,6 +1324,11 @@
     "en": "The distribution tested.",
     "ja": "検定した分布です。"
   },
+  "QccOverdispersionTestResult.warnings#summary": {
+    "hash": "ff8cd8f1bfc1",
+    "en": "R's warnings: always an empty array (qcc.overdispersion.test gives none; experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。常に空の配列です (qcc.overdispersion.test は警告を出しません。experiments/check134-C2-misc.json)。"
+  },
   "QccResult#summary": {
     "hash": "65c932084b16",
     "en": "Result of {@link qcc}.",
@@ -1440,9 +1445,9 @@
     "ja": "上側の管理限界を超える点を順に、続いて下側の管理限界を下回る点を並べたものです (qcc と同じ)。"
   },
   "QccViolations.violatingRuns#summary": {
-    "hash": "f9da5dfb10be",
-    "en": "The points that are the `runLength`-th or a later point of a run strictly on one side of the center.",
-    "ja": "中心線の片側に厳密に続く連の、`runLength` 番目またはそれ以降の点です。"
+    "hash": "5b80e3f892ba",
+    "en": "The points that are the `runLength`-th or a later point of a run strictly on one side of the center: those above\nthe center first, then those below, each in order (as qcc).",
+    "ja": "中心線の片側に厳密に続く連の、`runLength` 番目またはそれ以降の点です。中心線より上の点を先に、続いて下の点を、それぞれ順に並べます (qcc と同じ)。"
   },
   "QqlineOptions#summary": {
     "hash": "b0a930121db2",
@@ -2255,9 +2260,9 @@
     "ja": "標本標準偏差 (分母は n - 1)。R の `sd()` と同等です。"
   },
   "shewhartRules#summary": {
-    "hash": "138679455340",
-    "en": "The points out of control of charted statistics: those beyond the limits and those in long runs on one side of the\ncenter. The limits are one pair for all points or one per point. An NA statistic is left out of both lists (qcc puts\nNA into them) and ends a run.\n\nEquivalent to `qcc::shewhart.rules()` in R.",
-    "ja": "描いた統計量の管理外れの点です: 管理限界を超える点と、中心線の片側の長い連にある点です。管理限界は、すべての点で 1 組、または点ごとに 1 組です。NA の統計量は両方の一覧から除かれ (qcc は NA を入れます)、連を終わらせます。\n\nR の `qcc::shewhart.rules()` と同等です。"
+    "hash": "59fca8151f98",
+    "en": "The points out of control of charted statistics: those beyond the limits and those in long runs on one side of the\ncenter. The limits are one pair for all points or one per point. Each list has the points above (the upper limit,\nthe center) first and then those below, each in time order, as qcc. An NA statistic is left out of both lists (qcc\nputs NA into them) and ends a run.\n\nEquivalent to `qcc::shewhart.rules()` in R.",
+    "ja": "描いた統計量の管理外れの点です: 管理限界を超える点と、中心線の片側の長い連にある点です。管理限界は、すべての点で 1 組、または点ごとに 1 組です。各一覧は、上側 (上側管理限界、中心線) の点を先に、続いて下側の点を、それぞれ時間順に並べます (qcc と同じ)。NA の統計量は両方の一覧から除かれ (qcc は NA を入れます)、連を終わらせます。\n\nR の `qcc::shewhart.rules()` と同等です。"
   },
   "skewness#@example": {
     "hash": "f2167be5edf2",

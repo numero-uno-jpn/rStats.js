@@ -75,9 +75,9 @@
     "ja": "共変量の名前です (傾向スコアのある weightit の結果では最初が `\"prop.score\"`。文字列の共変量は水準ごとに行 `name_level` を作り、水準が 2 つのときは 2 番目の水準の 1 行だけです)。"
   },
   "BalTabResult.type#summary": {
-    "hash": "6d0a87a7113b",
-    "en": "`\"Distance\"` (the propensity score), `\"Contin.\"` or `\"Binary\"` (two distinct values, 0 and 1).",
-    "ja": "`\"Distance\"` (傾向スコア)、`\"Contin.\"` または `\"Binary\"` (0 と 1 の 2 つの値だけを取るもの) です。"
+    "hash": "5abaf10d9f4c",
+    "en": "`\"Distance\"` (the propensity score), `\"Contin.\"` or `\"Binary\"` (two distinct values: 0 and 1, or any two, taken as the indicator of the larger, as cobalt).",
+    "ja": "`\"Distance\"` (傾向スコア)、`\"Contin.\"` または `\"Binary\"` (2 つの異なる値: 0 と 1、または任意の 2 値で、大きい方を指示変数とします。cobalt と同じ) です。"
   },
   "BalTabResult.vRatioAdj#summary": {
     "hash": "fa5c503e5557",
@@ -88,6 +88,11 @@
     "hash": "a4cd74dc14d9",
     "en": "Variance ratio treated / control before matching (NaN for binary covariates).",
     "ja": "マッチング前の分散比 (処置群 / 対照群) です (2 値の共変量では NaN)。"
+  },
+  "BalTabResult.warnings#summary": {
+    "hash": "31246a98142c",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of `match` or `weightit`.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): `match` または `weightit` の警告です。"
   },
   "CovariateColumn#summary": {
     "hash": "9c10ec15690d",
@@ -154,6 +159,11 @@
     "en": "The observed range of the moderator.",
     "ja": "調整変数の観測範囲です。"
   },
+  "JohnsonNeymanResult.warnings#summary": {
+    "hash": "5e9aa550fb6e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of the\nHC3 covariance with `robust` (sandwich's warning for hat values close to 1). johnson_neyman gives none of its own\n(experiments/check134-C2-causal.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて `robust` を指定したときの HC3 共分散の警告です (ハット値が 1 に近いときの sandwich の警告)。johnson_neyman 自身の警告はありません (experiments/check134-C2-causal.json)。"
+  },
   "MatchEstimand#summary": {
     "hash": "5b0b04c34709",
     "en": "The population the matching estimates for: the treated (ATT), everyone (ATE) or the controls (ATC).",
@@ -165,9 +175,9 @@
     "ja": "{@link match} のオプションです。Matching パッケージの `Match()` を `ties = FALSE`、`replace = FALSE` で呼ぶときの引数に相当します。"
   },
   "MatchOptions.M#summary": {
-    "hash": "739ec2e92994",
-    "en": "The number of matches for each matched unit (default 1), a positive integer.",
-    "ja": "マッチさせる側の各単位に付ける相手の数です (既定は 1)。正の整数です。"
+    "hash": "1a90cae11e8b",
+    "en": "The number of matches for each matched unit (default 1), a positive integer; above the size of the group the units\nare matched from, that size (as R).",
+    "ja": "マッチさせる側の各単位に付ける相手の数です (既定は 1)。正の整数です。相手を選ぶ群の大きさを超える値は、その大きさになります (R と同じ)。"
   },
   "MatchOptions.caliper#summary": {
     "hash": "a3ee50a98376",
@@ -235,9 +245,9 @@
     "ja": "相手を乱数で選んだ候補の集合 (必要な数より多い候補が同じ距離にあるもの) の大きさを、引いた順に並べたものです。同点が無ければ空で、そのとき組は R と同じです。大きさが 2 の集合だけなら、組と使った乱数も R と同じです。それより大きい集合は rStats.js 独自の規則で選びます ({@link match} を参照)。"
   },
   "MatchResult.warnings#summary": {
-    "hash": "1121b64a0f7e",
-    "en": "Warnings (R's, e.g. when no unit could be matched).",
-    "ja": "警告です (R のもの。たとえば、どの単位もマッチしなかったとき)。"
+    "hash": "a7de21025e16",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): Match's warning that the group to be\nmatched is the larger one (ATT with more treated than controls, ATE with groups of different sizes, ATC with more\ncontrols than treated), and that no unit could be matched.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): Match の警告で、マッチさせる群のほうが大きい場合 (処置群が対照群より多い ATT、群の大きさが異なる ATE、対照群が処置群より多い ATC)、およびどの単位もマッチしなかった場合のものです。"
   },
   "MatchResult.weights#summary": {
     "hash": "ddd813269ec4",
@@ -415,9 +425,9 @@
     "ja": "使った処置条件の値です。"
   },
   "MediateResult.warnings#summary": {
-    "hash": "3db2080f70ed",
-    "en": "R's warnings.",
-    "ja": "R の警告です。"
+    "hash": "97468a0675bb",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the two models (before 1.34.0\nleft out), then mediate's own (`'robustSE' is ignored for nonparametric bootstrap`, sandwich's warnings of the HC3\ncovariances, the rank deficiency of a bootstrap refit).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 2 つのモデルの警告 (1.34.0 より前は含まれていませんでした)、続いて mediate 自身の警告です (`'robustSE' is ignored for nonparametric bootstrap`、HC3 共分散についての sandwich の警告、ブートストラップの当てはめ直しでの階数落ち)。"
   },
   "MediateResult.z0#summary": {
     "hash": "6aad430d3bff",
@@ -478,6 +488,11 @@
     "hash": "d8155399668e",
     "en": "The total effect a b + c'.",
     "ja": "総効果 a b + c' です。"
+  },
+  "MediationMonteCarloResult.warnings#summary": {
+    "hash": "b47f332e1f3a",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the two models.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 2 つのモデルの警告です。"
   },
   "ModeratedMediationOptions#summary": {
     "hash": "a207cee73f06",
@@ -609,6 +624,11 @@
     "en": "The moderator's low value.",
     "ja": "調整変数の低い値です。"
   },
+  "ModeratedMediationResult.warnings#summary": {
+    "hash": "31c1e994d3d1",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the two models, then with\n`method: \"mediate\"` those of the two {@link mediate} runs, with `\"monteCarlo\"` and `robustSE` those of the HC3\ncovariances (sandwich's warning for hat values close to 1).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 2 つのモデルの警告、続いて `method: \"mediate\"` では 2 回の {@link mediate} の実行の警告、`\"monteCarlo\"` と `robustSE` では HC3 共分散の警告です (ハット値が 1 に近いときの sandwich の警告)。"
+  },
   "ModerationModel#summary": {
     "hash": "255a02995934",
     "en": "A model for {@link simSlopes} and {@link johnsonNeyman}: a formula fit of {@link lm} or {@link glm}.",
@@ -724,6 +744,11 @@
     "en": "The moderator's values.",
     "ja": "調整変数の値です。"
   },
+  "SimSlopesResult.warnings#summary": {
+    "hash": "ffae9103586d",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of the\nHC3 covariance with `robust`. sim_slopes gives none of its own (experiments/check134-C2-causal.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて `robust` を指定したときの HC3 共分散の警告です。sim_slopes 自身の警告はありません (experiments/check134-C2-causal.json)。"
+  },
   "SobelTestOptions#summary": {
     "hash": "27245a52e1c3",
     "en": "Options for {@link sobelTest} and {@link mediationMonteCarlo}.",
@@ -778,6 +803,11 @@
     "hash": "57902b08075a",
     "en": "Its standard error sqrt(b² sa² + a² sb²).",
     "ja": "その標準誤差 sqrt(b² sa² + a² sb²) です。"
+  },
+  "SobelTestResult.warnings#summary": {
+    "hash": "b47f332e1f3a",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the two models.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 2 つのモデルの警告です。"
   },
   "SobelTestResult.z#summary": {
     "hash": "5c0965c2506f",
@@ -893,6 +923,11 @@
     "hash": "dbc770cd9c9c",
     "en": "The treated group's summary.",
     "ja": "処置群の要約です。"
+  },
+  "WeightSummaryResult.warnings#summary": {
+    "hash": "9180e573b2ab",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the weightit result.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): weightit の結果の警告です。"
   },
   "WeightitEstimand#summary": {
     "hash": "b675670c0793",

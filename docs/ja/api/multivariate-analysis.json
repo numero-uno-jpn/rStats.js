@@ -139,6 +139,11 @@
     "en": "Singular values of the standardized residual matrix.",
     "ja": "標準化残差行列の特異値です。"
   },
+  "CaFit.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "CaInputTable#summary": {
     "hash": "e4e8bf7684af",
     "en": "A contingency table with optional row and column labels.",
@@ -219,6 +224,11 @@
     "en": "Eigenvalues, percentages of inertia and cumulative percentages.",
     "ja": "固有値、慣性の割合、および累積割合です。"
   },
+  "CaSummary.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "CancorOptions#summary": {
     "hash": "29a1c46366a1",
     "en": "Options for canonical correlation.",
@@ -258,6 +268,11 @@
     "hash": "4b7ebf6a878f",
     "en": "Canonical correlations, ordered from largest to smallest.",
     "ja": "大きい順に並べた正準相関係数。"
+  },
+  "CancorResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "CancorResult.xcenter#summary": {
     "hash": "f517edef26d5",
@@ -644,6 +659,11 @@
     "en": "Initial, periodic and final stress values.",
     "ja": "初期、定期、および最終のストレス値です。"
   },
+  "IsoMDSResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "IsoMDSTrace#summary": {
     "hash": "6d401b66b91d",
     "en": "One recorded isoMDS stress value.",
@@ -778,6 +798,11 @@
     "hash": "7ee188ca957c",
     "en": "Leave-one-out posterior class probabilities, with classes in columns.",
     "ja": "一つ抜きによるクラスの事後確率。列はクラスに対応します。"
+  },
+  "LdaCVResult.warnings#summary": {
+    "hash": "7f7d513b3556",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit to all the data.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 全データへの当てはめの警告です。"
   },
   "LdaFit#summary": {
     "hash": "6595a5b088e5",
@@ -1059,6 +1084,11 @@
     "en": "Roy largest-root F approximation is an upper bound.",
     "ja": "Roy の最大根に対する F 近似は上界です。"
   },
+  "ManovaSummary.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "ManovaSummaryOptions#summary": {
     "hash": "1509a153aab4",
     "en": "Options for MANOVA summary tables.",
@@ -1269,6 +1299,11 @@
     "en": "Singular values or adjusted eigenvalue roots, according to lambda.",
     "ja": "lambda に応じた特異値または調整済み固有値平方根です。"
   },
+  "MjcaFit.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "MjcaInputTable#summary": {
     "hash": "ab86f36278d2",
     "en": "A categorical data frame for multiple correspondence analysis.",
@@ -1414,6 +1449,11 @@
     "en": "The standard deviations of the components (the square roots of the eigenvalues).",
     "ja": "各成分の標準偏差です (固有値の平方根)。"
   },
+  "PrincompResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "PromaxOptions#summary": {
     "hash": "7a06965228f7",
     "en": "Options for {@link promax}.",
@@ -1513,6 +1553,11 @@
     "hash": "ffeadddab445",
     "en": "Initial, periodic and final stress values with the stopping reason.",
     "ja": "停止理由を含む初期、定期、および最終のストレス値です。"
+  },
+  "SammonResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
   "SammonTrace#summary": {
     "hash": "3ed234e8db97",
@@ -1828,6 +1873,11 @@
     "hash": "881500e14858",
     "en": "The standard deviations of the components.",
     "ja": "各成分の標準偏差です。"
+  },
+  "princompSummary.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "promax#@example": {
     "hash": "f2167be5edf2",

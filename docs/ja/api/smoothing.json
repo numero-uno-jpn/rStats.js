@@ -24,6 +24,11 @@
     "en": "The residual sums of squares.",
     "ja": "残差平方和です。"
   },
+  "AnovaLoessResult.warnings#summary": {
+    "hash": "74977d8c54fd",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits. anova.loess gives\nnone of its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 各当てはめの警告です。anova.loess 自身の警告はありません (experiments/check134-C2-misc.json)。"
+  },
   "BSpline#summary": {
     "hash": "16f2b439655c",
     "en": "A spline in B-spline form (R's nbSpline or pbSpline).",
@@ -1250,9 +1255,9 @@
     "ja": "⟦code1⟧"
   },
   "splineDesign#@throws": {
-    "hash": "3989f5d88096",
-    "en": "RangeError for missing values, too few knots, an invalid ord or derivs, or x outside the inner knots without\n  outerOk.",
-    "ja": "欠測値、結び目の不足、不正な ord や derivs があるとき、または outerOk なしで x が内側の結び目の外にあるときは RangeError です。"
+    "hash": "8377bcdccb4e",
+    "en": "RangeError for missing values, too few knots, knots all equal (no interval: the B-splines are not defined;\n  R returns a row), an invalid ord or derivs, or x outside the inner knots without outerOk.",
+    "ja": "欠測値、結び目の不足、すべて等しい結び目 (区間がなく、B スプラインが定義されません。R は 1 行を返します)、不正な ord や derivs があるとき、または outerOk なしで x が内側の結び目の外にあるときは RangeError です。"
   },
   "splineDesign#summary": {
     "hash": "02166d37273e",

@@ -99,6 +99,11 @@
     "en": "Upper limits.",
     "ja": "上限です。"
   },
+  "BetaregConfintResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "BetaregLink#summary": {
     "hash": "b4df9c9f8e1d",
     "en": "Links of the mean in {@link betareg}.",
@@ -409,6 +414,11 @@
     "en": "The estimator.",
     "ja": "推定法です。"
   },
+  "BetaregSummaryResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "BetaregType#summary": {
     "hash": "fae24cca30a0",
     "en": "Estimators of {@link betareg}: maximum likelihood, bias-corrected, bias-reduced.",
@@ -443,6 +453,11 @@
     "hash": "b141d1e00c86",
     "en": "The covariance matrix of the abilities (a zero row for the reference).",
     "ja": "能力の共分散行列です (基準の行は 0)。"
+  },
+  "BtAbilitiesResult.warnings#summary": {
+    "hash": "01f0d3a46288",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. BTabilities gives\nnone of its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。BTabilities 自身の警告はありません (experiments/check134-C2-misc.json)。"
   },
   "BtmOptions#summary": {
     "hash": "7e91bd092764",
@@ -730,9 +745,9 @@
     "ja": "リンクです。既定は `\"logit\"` (比例オッズモデル) です。"
   },
   "ClmOptions.maxIter#summary": {
-    "hash": "1bbf8233f4a3",
-    "en": "Maximum Newton iterations. Default 200.",
-    "ja": "Newton 法の反復の最大回数です。既定は 200 です。"
+    "hash": "36dac299eed0",
+    "en": "Maximum Newton iterations. Default 200. A fit stopped by it with max|gradient| above 1e-6 has R's code -1 and\nwarning; R's `clm.control(maxIter = m)` stops where `m + 1` does here (experiments/check134-final-clm.R).",
+    "ja": "Newton 法の反復の最大回数です。既定は 200 です。これで止まり、max|gradient| が 1e-6 を超える当てはめは、R と同じコード -1 と警告を持ちます。R の `clm.control(maxIter = m)` は、ここでの `m + 1` と同じところで止まります (experiments/check134-final-clm.R)。"
   },
   "ClmOptions.nominal#summary": {
     "hash": "6d93ca855f94",
@@ -1335,9 +1350,9 @@
     "ja": "各ペナルティ値における 0 でない係数の数です。"
   },
   "CvGlmnetResult.warnings#summary": {
-    "hash": "1caf53387317",
-    "en": "Warnings generated during cross-validation.",
-    "ja": "交差検証中に生成された警告です。"
+    "hash": "ba2547abd704",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit and of the folds'\nfits (a class of fewer than 8 observations), then cv.glmnet's: the change of `typeMeasure` from \"auc\" to\n\"deviance\" when the folds have fewer than 10 observations on average, and `grouped` set to false when they have\nfewer than 3. With a mean of 10 or more, a fold under 10 observations or with one class also changes \"auc\" to\n\"deviance\" (`name` says so), without a warning; R computes the AUC there.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめと各フォールドの当てはめの警告 (観測が 8 件未満のクラス)、続いて cv.glmnet の警告です: フォールドの観測数が平均で 10 件未満のときの `typeMeasure` の \"auc\" から \"deviance\" への変更と、3 件未満のときの `grouped` の false への変更です。平均が 10 件以上でも、観測が 10 件未満、またはクラスが 1 つのフォールドがあると \"auc\" が \"deviance\" に変わります (`name` に示されます)。このときは警告が付きません。R はそこで AUC を計算します。"
   },
   "DesignContrast#summary": {
     "hash": "a60d441d2578",
@@ -1373,6 +1388,11 @@
     "hash": "7d50f6066cab",
     "en": "Numeric values in the returned summary table.",
     "ja": "返される要約表の数値です。"
+  },
+  "GeeAnovaResult.warnings#summary": {
+    "hash": "aebdfa664e09",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the refits of the smaller\nmodels of a sequential table.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 逐次表のより小さいモデルの当てはめ直しの警告です。"
   },
   "GeeCorrelation#summary": {
     "hash": "ef1074e288d2",
@@ -1508,6 +1528,11 @@
     "hash": "ed1461276f1e",
     "en": "Number of fitted mean-model parameters.",
     "ja": "当てはめた平均モデルのパラメータ数です。"
+  },
+  "GeeQICResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "GeeResult#summary": {
     "hash": "9cf246ddf17f",
@@ -1819,6 +1844,11 @@
     "en": "Numeric values in the returned summary table.",
     "ja": "返される要約表の数値です。"
   },
+  "GeeVcovResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "GlmnetFamily#summary": {
     "hash": "05e10f41a731",
     "en": "Family used for the penalized generalized linear model.",
@@ -1943,6 +1973,11 @@
     "hash": "f3ed81131f8b",
     "en": "Null-model deviance for the fitted family.",
     "ja": "当てはめた分布族に対する帰無モデルの逸脱度です。"
+  },
+  "GlmnetMultinomialResult.warnings#summary": {
+    "hash": "3616592204e4",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): glmnet's warning on a binomial or\nmultinomial class with fewer than 8 observations. R's warning on a lambda whose fit did not converge (R then\nreturns the path up to it) is not given: rStats.js keeps the whole path and marks each lambda in `converged`.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): glmnet の警告(観測が 8 件未満の二項または多項のクラスについて)。当てはめが収束しなかった lambda についての R の警告 (R はそこまでのパスを返します) はありません: rStats.js はパス全体を保ち、各 lambda を `converged` に印します。"
   },
   "GlmnetOptions#summary": {
     "hash": "2b42dbdadac6",
@@ -2179,6 +2214,11 @@
     "en": "Null-model deviance for the fitted family.",
     "ja": "当てはめた分布族に対する帰無モデルの逸脱度です。"
   },
+  "GlmnetScalarResult.warnings#summary": {
+    "hash": "3616592204e4",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): glmnet's warning on a binomial or\nmultinomial class with fewer than 8 observations. R's warning on a lambda whose fit did not converge (R then\nreturns the path up to it) is not given: rStats.js keeps the whole path and marks each lambda in `converged`.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): glmnet の警告(観測が 8 件未満の二項または多項のクラスについて)。当てはめが収束しなかった lambda についての R の警告 (R はそこまでのパスを返します) はありません: rStats.js はパス全体を保ち、各 lambda を `converged` に印します。"
+  },
   "LineResult#summary": {
     "hash": "4709507fbacd",
     "en": "Result of {@link line}.",
@@ -2313,6 +2353,11 @@
     "hash": "0a28d318ced3",
     "en": "\"Model 1\", ..., \"Saturated\".",
     "ja": "\"Model 1\"、...、\"Saturated\" です。"
+  },
+  "LoglmAnovaResult.warnings#summary": {
+    "hash": "804fa33da261",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 各当てはめの警告です。"
   },
   "LoglmFrequencies#summary": {
     "hash": "19358386f24e",
@@ -2619,6 +2664,11 @@
     "en": "`\"1 vs 2\"`, ... (`\"\"` for the first).",
     "ja": "`\"1 vs 2\"`、... です (最初の行は `\"\"`)。"
   },
+  "MultinomAnovaResult.warnings#summary": {
+    "hash": "804fa33da261",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 各当てはめの警告です。"
+  },
   "MultinomConfintOptions#summary": {
     "hash": "50068a446114",
     "en": "Options for {@link multinomConfint}.",
@@ -2648,6 +2698,11 @@
     "hash": "0767bbeb571a",
     "en": "Upper limits.",
     "ja": "上限です。"
+  },
+  "MultinomConfintResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "MultinomModel#summary": {
     "hash": "b2eb62bd376f",
@@ -2894,6 +2949,11 @@
     "en": "Standard errors.",
     "ja": "標準誤差です。"
   },
+  "MultinomSummaryResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "MultinomSummaryResult.zValue#summary": {
     "hash": "2e14337b38c0",
     "en": "Wald z statistics, coefficient / standard error (R's `Wald.ratios`).",
@@ -2913,6 +2973,11 @@
     "hash": "0c54e5d90eba",
     "en": "The variance matrix (array of rows).",
     "ja": "分散行列です (行の配列)。"
+  },
+  "MultinomVcovResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "NestedTable#summary": {
     "hash": "e11501090a3f",
@@ -3764,6 +3829,11 @@
     "en": "Their standard errors.",
     "ja": "その標準誤差です。"
   },
+  "QvcalcResult.warnings#summary": {
+    "hash": "1830f8197421",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the {@link btAbilities}\nresult given. qvcalc gives none of its own.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 与えられた {@link btAbilities} の結果の警告です。qvcalc 自身の警告はありません。"
+  },
   "RlmModel#summary": {
     "hash": "17e1a6df096a",
     "en": "Data and settings retained by an M fit.",
@@ -4439,6 +4509,11 @@
     "en": "Joint Wald statistic for the tested slope restrictions across quantiles.",
     "ja": "複数の分位点にわたる検定対象の傾きの制約に対する同時 Wald 統計量です。"
   },
+  "RqWaldResult.warnings#summary": {
+    "hash": "5af4bbcacb03",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits, then anova.rq's\n\"n non-positive fis\" (experiments/check134-C2-misc2.json; R then stops where its covariance is singular).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 各当てはめの警告、続いて anova.rq の \"n non-positive fis\" です (experiments/check134-C2-misc2.json。R は共分散が特異な場合にそこで止まります)。"
+  },
   "SSasymp#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -4708,6 +4783,11 @@
     "hash": "e04c52de19ac",
     "en": "Wald test of the coefficients other than the intercept: `b' V⁻¹ b`, on the number of coefficients minus 1 degrees\nof freedom (as R; without an intercept R tests all coefficients on one degree of freedom too few). `null` for the\nintercept-only model.",
     "ja": "切片以外の係数の Wald 検定です: `b' V⁻¹ b` で、自由度は係数の数 − 1 です (R と同じ。切片がないとき R は自由度を 1 つ少なく検定します)。切片のみのモデルでは `null` です。"
+  },
+  "TobitSummaryResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "TobitSummaryResult.z#summary": {
     "hash": "cb055788100a",
@@ -5189,6 +5269,11 @@
     "en": "The upper limits, in the order of `names`.",
     "ja": "上限です。`names` の順です。"
   },
+  "mleConfint.warnings#summary": {
+    "hash": "5c792ef5afbc",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then `\"NaNs\nproduced\"` when a variance is negative (R then stops with an error; the limits here are NaN).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて、分散が負のときの `\"NaNs\nproduced\"` です (R はそのときエラーで止まります。ここでは限界が NaN になります)。"
+  },
   "mleProfile#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -5228,6 +5313,11 @@
     "hash": "b047e70dd167",
     "en": "The standard errors, the square roots of the diagonal of the covariance matrix.",
     "ja": "標準誤差です。共分散行列の対角の平方根です。"
+  },
+  "mleSummary.warnings#summary": {
+    "hash": "65cda5d8cd68",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then `\"NaNs\nproduced\"` when a variance is negative (its standard error is NaN; experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて、分散が負のときの `\"NaNs\nproduced\"` です (標準誤差は NaN になります。experiments/check134-C2-misc.json)。"
   },
   "multinom#@example": {
     "hash": "f2167be5edf2",

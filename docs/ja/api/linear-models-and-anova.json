@@ -739,6 +739,11 @@
     "en": "Residual standard error.",
     "ja": "残差の標準誤差です。"
   },
+  "LmResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
   "LmResult.weights#summary": {
     "hash": "06990e2f90dd",
     "en": "The weights of the rows used, if any.",

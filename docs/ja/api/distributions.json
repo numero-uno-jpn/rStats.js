@@ -2445,9 +2445,9 @@
     "ja": "⟦code1⟧"
   },
   "qmvt#summary": {
-    "hash": "d4ca2fe95a5e",
-    "en": "The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by\n`tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. Deterministic, see {@link pmvt}; the probabilities are computed\nto `abseps` (default 1e-5 here, R's 1e-3), which puts c within about 1e-4. Equivalent to `mvtnorm::qmvt()` in R.",
-    "ja": "多変量 t 分布の等座標の分位点です: `tail` により、P(−c ≤ T ≤ c) = p となる c (または片側版) です。mvtnorm の `qmvt(p, tail, df, corr)` と同じです。決定的です ({@link pmvt} を参照)。確率は `abseps` (ここでの既定は 1e-5、R は 1e-3) まで計算するので、c の誤差はおよそ 1e-4 以内です。R の `mvtnorm::qmvt()` と同等です。"
+    "hash": "493b497e059e",
+    "en": "The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by\n`tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. With `sigma` instead of `corr`, c is common to the coordinates on\ntheir own scales (the limits ±c of every coordinate of T with scale matrix `sigma`), as mvtnorm's\n`qmvt(p, tail, df, sigma = )` (before 1.34.0 the standard deviations were ignored). Deterministic, see\n{@link pmvt}; the probabilities are computed to `abseps` (default 1e-5 here, R's 1e-3), which puts c within about\n1e-4. Equivalent to `mvtnorm::qmvt()` in R.",
+    "ja": "多変量 t 分布の等座標の分位点です: `tail` により、P(−c ≤ T ≤ c) = p となる c (または片側版) です。mvtnorm の `qmvt(p, tail, df, corr)` と同じです。`corr` の代わりに `sigma` を指定すると、c は各座標の尺度での共通の値になります (尺度行列 `sigma` を持つ T のすべての座標の限界 ±c)。mvtnorm の `qmvt(p, tail, df, sigma = )` と同じです (1.34.0 より前は標準偏差が無視されていました)。決定的です ({@link pmvt} を参照)。確率は `abseps` (ここでの既定は 1e-5、R は 1e-3) まで計算するので、c の誤差はおよそ 1e-4 以内です。R の `mvtnorm::qmvt()` と同等です。"
   },
   "qnbinom#@example": {
     "hash": "f2167be5edf2",

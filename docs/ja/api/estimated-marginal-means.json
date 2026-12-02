@@ -159,6 +159,11 @@
     "en": "The variables of the grid, in order (the first varies fastest), with their levels.",
     "ja": "グリッドの変数を、水準とともに順に並べたものです (最初の変数が最も速く変わります)。"
   },
+  "EmmGrid.warnings#summary": {
+    "hash": "e0bff26e9cfd",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit the grid comes from.\nemmeans gives none of its own in the situations rStats.js reproduces (its notes are messages, in `notes`;\nexperiments/check134-C2-log.md).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): グリッドの元になった当てはめの警告です。rStats.js が再現する状況では、emmeans 自身の警告はありません (注記は警告ではなくメッセージで、`notes` にあります。experiments/check134-C2-log.md)。"
+  },
   "EmmGrid.weights#summary": {
     "hash": "321c2a65bc9e",
     "en": "The frequencies of each row in the data (R's `.wgt.`).",
@@ -183,6 +188,11 @@
     "hash": "58286deeeab8",
     "en": "R's annotations (averaging, confidence level, adjustments, scales).",
     "ja": "R の注記です (平均化、信頼水準、調整、尺度)。"
+  },
+  "EmmSummary.warnings#summary": {
+    "hash": "6b75e5b46af8",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the grid (the fit's).\nThe summaries give none of their own (experiments/emmeans123-*.json, emmeans124-*.json, check134-C2-log.md).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): グリッド (当てはめ) の警告です。要約自身の警告はありません (experiments/emmeans123-*.json、emmeans124-*.json、check134-C2-log.md)。"
   },
   "EmmSummaryOptions#summary": {
     "hash": "0d0ab78248e7",
@@ -339,6 +349,11 @@
     "en": "The covariance matrix of `beta`.",
     "ja": "`beta` の共分散行列です。"
   },
+  "EmmprepObject.warnings#summary": {
+    "hash": "e443e059a5ea",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the meta-analysis. emmprep\ngives none of its own (experiments/meta127-misc1.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): メタ分析の警告です。emmprep 自身の警告はありません (experiments/meta127-misc1.json)。"
+  },
   "EmmprepOptions#summary": {
     "hash": "67d9fc6b35c6",
     "en": "Options for {@link emmprep}.",
@@ -418,6 +433,11 @@
     "hash": "de13b93f9120",
     "en": "The adjusted covariance of the fixed effects (R's vcovAdj), one row per fixed effect",
     "ja": "固定効果の調整済みの共分散です (R の vcovAdj)。固定効果ごとに 1 行あります。"
+  },
+  "KenwardRoger.warnings#summary": {
+    "hash": "df1f77bfe8e7",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of its\nREML refit (an ML fit). pbkrtest gives none of its own here (experiments/emmeans123-lmer.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて REML での当てはめ直し (ML の当てはめ) の警告です。ここでは pbkrtest 自身の警告はありません (experiments/emmeans123-lmer.json)。"
   },
   "LmerDfMethod#summary": {
     "hash": "606b762c8ef5",

@@ -939,6 +939,11 @@
     "en": "The chi-squared statistic (NaN if the covariance is singular).",
     "ja": "カイ二乗統計量です (共分散が特異な場合は NaN)。"
   },
+  "CumincTest.statistic#summary": {
+    "hash": "7f40d8b233b1",
+    "en": "Alias of `stat`: the same value.",
+    "ja": "`stat` の別名です (同じ値です)。"
+  },
   "Rmst2Options#summary": {
     "hash": "cb0470476362",
     "en": "Options for {@link rmst2}.",
@@ -1303,6 +1308,11 @@
     "hash": "8702213017b1",
     "en": "Sensitivity (true positive rate) per time.",
     "ja": "時点ごとの感度 (真陽性率) です。"
+  },
+  "SeSpPPVNPVResult.warnings#summary": {
+    "hash": "727197ce410b",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none). With `iid`, R's \"no non-missing\narguments to max; returning -Inf\" and \"NAs introduced by coercion to integer range\" when an evaluation time has no\ncase, or when there is a single time (R adds the time 0, which has none; experiments/check134-C2-roc2.json); the\nresults here are those of the times given.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): `iid` を指定したとき、評価時点に症例がない場合、または時点が 1 つだけの場合 (R は症例のない時点 0 を加えます。experiments/check134-C2-roc2.json) の、R の \"no non-missing arguments to max; returning -Inf\" と \"NAs introduced by coercion to integer range\" です。ここでの結果は、指定した時点のものです。"
   },
   "SeSpPPVNPVResult.weights#summary": {
     "hash": "76484e76a389",
@@ -1879,6 +1889,11 @@
     "en": "True positive rate at each threshold.",
     "ja": "各閾値での真陽性率です。"
   },
+  "SurvivalROCResult.warnings#summary": {
+    "hash": "93c9fa9dddda",
+    "en": "R's warnings: always an empty array (survivalROC gives none; experiments/tdroc119-edge.json, check134-C2-roc.json).",
+    "ja": "R の警告です。常に空の配列です (survivalROC は警告を出しません。experiments/tdroc119-edge.json、check134-C2-roc.json)。"
+  },
   "SurvregControl#summary": {
     "hash": "97d1278405d7",
     "en": "Iteration controls for {@link survreg}.",
@@ -2025,9 +2040,9 @@
     "ja": "予測の標準誤差も返します。既定は `false` です。"
   },
   "SurvregPredictOptions.type#summary": {
-    "hash": "6844ff572ae4",
-    "en": "`\"lp\"` (default, also `\"linear\"` and `\"link\"`): the linear predictor; `\"response\"`: the predicted time; `\"quantile\"`: quantiles of the time; `\"uquantile\"`: quantiles on the model's scale.",
-    "ja": "`\"lp\"` (既定。`\"linear\"` と `\"link\"` も同じ): 線形予測子、`\"response\"`: 予測された時間、`\"quantile\"`: 時間の分位点、`\"uquantile\"`: モデルの尺度での分位点です。"
+    "hash": "7e19d47c3609",
+    "en": "`\"lp\"` (default, also `\"linear\"` and `\"link\"`): the linear predictor; `\"response\"`: the predicted time; `\"quantile\"`:\nquantiles of the time; `\"uquantile\"`: quantiles on the model's scale. R's default is `\"response\"`; rStats.js keeps\n`\"lp\"` so that existing code does not change (see the differences from R).",
+    "ja": "`\"lp\"` (既定。`\"linear\"` と `\"link\"` も同じ): 線形予測子、`\"response\"`: 予測された時間、`\"quantile\"`: 時間の分位点、`\"uquantile\"`: モデルの尺度での分位点です。R の既定は `\"response\"` ですが、rStats.js は既存のコードが変わらないように `\"lp\"` を保ちます (R との違いを参照)。"
   },
   "SurvregPredictionResult#summary": {
     "hash": "95469183ba09",
@@ -2344,6 +2359,11 @@
     "en": "Upper pointwise confidence limit per time.",
     "ja": "時点ごとの点ごとの信頼限界の上限です。"
   },
+  "TimeROCAucCurveResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
+  },
   "TimeROCAucDiffResult#summary": {
     "hash": "4e2eeb39c1d0",
     "en": "Result of {@link timeROCAucDiff}.",
@@ -2368,6 +2388,11 @@
     "hash": "f32951cbef0e",
     "en": "Upper pointwise confidence limit of the difference.",
     "ja": "差の点ごとの信頼限界の上限です。"
+  },
+  "TimeROCAucDiffResult.warnings#summary": {
+    "hash": "9e48c5540f1c",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the two fits.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 2 つの当てはめの警告です。"
   },
   "TimeROCCompareOptions#summary": {
     "hash": "e49a8accc067",
@@ -2403,6 +2428,11 @@
     "hash": "7df557ce0f55",
     "en": "The evaluation times.",
     "ja": "評価時点です。"
+  },
+  "TimeROCCompareResult.warnings#summary": {
+    "hash": "9e48c5540f1c",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the two fits.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 2 つの当てはめの警告です。"
   },
   "TimeROCComparison#summary": {
     "hash": "1d60e1ff9998",
@@ -2509,6 +2539,11 @@
     "en": "True positive rates per time, one per distinct marker value from the largest (\"marker > value\") and a last 1.",
     "ja": "時点ごとの真陽性率です。マーカーの異なる値ごとに 1 つ (最大の値から、「マーカー > 値」)、最後に 1 が加わります。"
   },
+  "TimeROCCompetingResult.warnings#summary": {
+    "hash": "ca3a06f3a723",
+    "en": "R's warnings: always an empty array (timeROC gives none; experiments/tdroc119-edge.json, check134-C2-roc.json).",
+    "ja": "R の警告です。常に空の配列です (timeROC は警告を出しません。experiments/tdroc119-edge.json、check134-C2-roc.json)。"
+  },
   "TimeROCCompetingResult.weights#summary": {
     "hash": "76484e76a389",
     "en": "The censoring weights.",
@@ -2558,6 +2593,11 @@
     "hash": "7df557ce0f55",
     "en": "The evaluation times.",
     "ja": "評価時点です。"
+  },
+  "TimeROCConfintResult.warnings#summary": {
+    "hash": "9da54cbed06e",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。"
   },
   "TimeROCInterval#summary": {
     "hash": "a26499ec3c9e",
@@ -2684,6 +2724,11 @@
     "en": "True positive rates per time, one per distinct marker value from the largest (\"marker > value\") and a last 1.",
     "ja": "時点ごとの真陽性率です。マーカーの異なる値ごとに 1 つ (最大の値から、「マーカー > 値」)、最後に 1 が加わります。"
   },
+  "TimeROCSingleResult.warnings#summary": {
+    "hash": "ca3a06f3a723",
+    "en": "R's warnings: always an empty array (timeROC gives none; experiments/tdroc119-edge.json, check134-C2-roc.json).",
+    "ja": "R の警告です。常に空の配列です (timeROC は警告を出しません。experiments/tdroc119-edge.json、check134-C2-roc.json)。"
+  },
   "TimeROCSingleResult.weights#summary": {
     "hash": "76484e76a389",
     "en": "The censoring weights.",
@@ -2753,6 +2798,11 @@
     "hash": "2ddba65aeab3",
     "en": "The estimated variance of `est`, laid out the same way.",
     "ja": "`est` の推定分散です。同じ形に並びます。"
+  },
+  "TimepointsResult.warnings#summary": {
+    "hash": "8a393281572b",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the cuminc result.\ntimepoints gives none of its own (experiments/check134-C2-misc.json).",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): cuminc の結果の警告です。timepoints 自身の警告はありません (experiments/check134-C2-misc.json)。"
   },
   "TmergeMatchType#summary": {
     "hash": "8b2038b293ef",
