@@ -570,8 +570,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`fisherTest`:** the odds-ratio estimate and interval reproduce R's `uniroot` behaviour,\n  including its error: the value at ψ = 1 decides whether to search ψ ∈ [0, 1] or 1/ψ ∈ [ε, 1]\n  with Brent's method (tolerance ε^0.25), so results can be up to 0.7% from the true root (the\n  upper limit for the tea-tasting table is 621.93 in both R and rStats.js; the true root is\n  626.24). The two-sided p-value sums tables with probability up to 1 + 1e-7 times the observed\n  one. Non-integer counts are rounded half to even. A 2 × 2 table with a zero margin gives p = 1,\n  estimate 0, interval [0, Inf]. For r × c tables `alternative` is not checked and is returned as\n  given. No `statistic` is returned.",
-        "ja": "- **`fisherTest`:** オッズ比の推定値と区間は、R の `uniroot` の動作をその誤差も含めて再現します。\n  ψ = 1 での値によって、ψ ∈ [0, 1] と 1/ψ ∈ [ε, 1] のどちらを Brent 法 (許容誤差 ε^0.25) で探索するか\n  が決まるため、結果は真の根から最大 0.7% ずれます (紅茶の味見の表の上限は R でも rStats.js でも\n  621.93 で、真の根は 626.24 です)。両側 p 値は、観測された表の確率の 1 + 1e-7 倍以下の確率をもつ表を\n  合計します。整数でない度数は偶数丸めします。周辺度数に 0 がある 2 × 2 表では p = 1、推定値 0、\n  区間 [0, Inf] になります。r × c 表では `alternative` をチェックせず、与えられたまま返します。\n  `statistic` は返しません。"
+        "en": "- **`fisherTest`:** the odds-ratio estimate and interval are the roots of their defining\n  equations to the precision of the doubles (since review 58). R stops its search on ψ ∈ [0, 1]\n  or 1/ψ ∈ [ε, 1] within the absolute tolerance ε^0.25, so its values can be far from the roots\n  (the 95% upper limit for the tea-tasting table is 621.93 in R, the root 626.24; D0061). The two-sided p-value sums tables with probability up to 1 + 1e-7 times the observed\n  one. Non-integer counts are rounded half to even. A 2 × 2 table with a zero margin gives p = 1,\n  estimate 0, interval [0, Inf]. For r × c tables `alternative` is not checked and is returned as\n  given. No `statistic` is returned.",
+        "ja": "- **`fisherTest`:** オッズ比の推定値と区間は、定義の方程式の根を倍精度の精度で求めたものです\n  (review 58 以降)。R は ψ ∈ [0, 1] または 1/ψ ∈ [ε, 1] の探索を絶対許容誤差 ε^0.25 で止めるため、\n  根から大きくずれることがあります (紅茶の味見の表の 95% 上限は R で 621.93、根は 626.24。D0061)。両側 p 値は、観測された表の確率の 1 + 1e-7 倍以下の確率をもつ表を\n  合計します。整数でない度数は偶数丸めします。周辺度数に 0 がある 2 × 2 表では p = 1、推定値 0、\n  区間 [0, Inf] になります。r × c 表では `alternative` をチェックせず、与えられたまま返します。\n  `statistic` は返しません。"
       },
       "functions": [
         "fisherTest",
@@ -597,7 +597,7 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": "Corrected on 2026-12-03 (1.35.0 fuzz, experiments/check135-fuzz-log.md 1): the text still described the behaviour before review 58.",
       "tags": [
         "area:hypothesis-tests",
         "area:numerical-methods",

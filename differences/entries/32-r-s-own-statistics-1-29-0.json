@@ -359,6 +359,55 @@
       ]
     },
     {
+      "id": "D1003",
+      "kind": "item",
+      "section": {
+        "en": [
+          "R's own statistics, small and much used (1.29.0)"
+        ],
+        "ja": [
+          "R 本体の統計 (小さくてよく使うもの) (1.29.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m + n)) q = 2.4 on (Kolmogorov's limit is 2.0e-5 there, 3.0e-8 at z = 3), while `ks.test`'s asymptotic p-values follow the limit at the same z; below z = 2.2 R's upper tail is right. rStats.js gives the limit.",
+        "ja": "- **psmirnov(exact = FALSE, lower.tail = FALSE)**: R は z = √(m n / (m + n)) q が 2.4 以上で 0 を返します (Kolmogorov の極限は z = 2.4 で 2.0e-5、z = 3 で 3.0e-8)。同じ z で `ks.test` の漸近 p 値は極限どおりで、z = 2.2 以下では R の上側確率も正しい値です。rStats.js は極限を返します。"
+      },
+      "functions": [
+        "psmirnov"
+      ],
+      "rFunctions": [
+        "psmirnov"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from R's output only: the upper tail of the limit is 0 where the limit is 2e-5 and less, though ks.test's asymptotic p-value is right at the same z (experiments/check135-ks-probe2.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-ks-probe2.R",
+        "experiments/check135-fuzz-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:p-values",
+        "topic:tail"
+      ]
+    },
+    {
       "id": "D0899",
       "kind": "item",
       "section": {

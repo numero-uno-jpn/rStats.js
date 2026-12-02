@@ -4201,6 +4201,57 @@
       ]
     },
     {
+      "id": "D1004",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "| `ks.test(x, \"pnorm\", ..., alternative = \"less\" or \"greater\")` (one sample, exact) when the statistic is a rounding residue just above 0 (1e-17 to 1e-120: F(x) equal to i / n up to rounding) | p-value NaN | 1 (the probability that D⁺ or D⁻ is at least about 0) |",
+        "ja": "| 統計量が 0 のすぐ上の丸めの残り (1e-17〜1e-120。F(x) が丸めを除いて i / n に等しい) のときの `ks.test(x, \"pnorm\", ..., alternative = \"less\" または \"greater\")` (1 標本、正確) | p 値が NaN | 1 (D⁺ または D⁻ がほぼ 0 以上である確率) |"
+      },
+      "functions": [
+        "ksTest"
+      ],
+      "rFunctions": [
+        "ks.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz135-htest.R",
+        "experiments/check135-fuzz-log.md",
+        "test/fuzz135-htest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D0086",
       "kind": "row",
       "section": {
@@ -5656,6 +5707,63 @@
           "pkg:Exact"
         ]
       }
+    },
+    {
+      "id": "D1002",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "| Asymptotic Kolmogorov-Smirnov p-values (`ks.test(exact = FALSE)`, one and two samples, and the default for large samples; `psmirnov(exact = FALSE)`) where z = √n D (two samples: n = m n / (m + n)) is just below 1 | up to 1.1e-4 relative from Kolmogorov's limiting distribution (z = 0.99; 3.7e-5 at 0.95, 7.9e-6 at 0.9, 1.7e-7 at 0.8, below 1e-9 under 0.7; exact again from z = 1) | the limit, its series summed until the terms vanish (both textbook series agree to 1e-16) |",
+        "ja": "| Kolmogorov-Smirnov の漸近 p 値 (`ks.test(exact = FALSE)` の 1 標本と 2 標本、大きな標本での既定、`psmirnov(exact = FALSE)`) で z = √n D (2 標本では n = m n / (m + n)) が 1 のすぐ下のとき | Kolmogorov の極限分布から相対 1.1e-4 までずれる (z = 0.99。0.95 で 3.7e-5、0.9 で 7.9e-6、0.8 で 1.7e-7、0.7 未満で 1e-9 未満。z = 1 からは正確) | 極限分布 (級数を項が消えるまで足す。教科書の 2 つの級数は 1e-16 まで一致) |"
+      },
+      "functions": [
+        "psmirnov",
+        "ksTest"
+      ],
+      "rFunctions": [
+        "ks.test",
+        "psmirnov"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "section",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-ks-probe1.R",
+        "experiments/check135-ks-probe2.R",
+        "experiments/check135-fuzz-log.md",
+        "test/fuzz135-htest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:large",
+        "topic:p-values",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D0114",

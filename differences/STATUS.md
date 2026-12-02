@@ -2,15 +2,15 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1001 entries (598 list items, 403 table rows) and 66 reports.
+1004 entries (599 list items, 405 table rows) and 66 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 142 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 263 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 60 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-inaccurate` | 143 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-fails` | 264 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-bug` | 61 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 456 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 45 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 26 | a feature of R that rStats.js does not offer |
@@ -20,21 +20,21 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 934 | not a question of a bug in R |
-| `suspected` | 22 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 936 | not a question of a bug in R |
+| `suspected` | 23 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 38 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1001 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1001 reviewed, 3 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Where R is inaccurate and rStats.js is closer to the truth | 152 | 120 | 18 | 12 | 1 |  |  | 1 |
+| Where R is inaccurate and rStats.js is closer to the truth | 154 | 121 | 19 | 12 | 1 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 245 | 8 | 218 | 11 | 8 |  |  |  |
 | Deliberate differences | 195 | 1 | 3 | 2 | 186 |  |  | 3 |
 | Behaviour matched to R | 37 |  |  |  |  | 37 |  |  |
@@ -65,7 +65,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Survival, continued (1.26.0) | 10 | 1 | 2 | 1 | 6 |  |  |  |
 | Meta-analysis, continued (1.27.0) | 13 | 1 | 1 |  | 8 | 1 | 2 |  |
 | Tests, the rest (1.28.0) | 10 | 1 | 1 | 2 | 5 |  | 1 |  |
-| R's own statistics, small and much used (1.29.0) | 9 |  |  | 2 | 5 |  | 1 | 1 |
+| R's own statistics, small and much used (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | Smoothing (1.30.0) | 12 |  |  | 3 | 7 |  | 1 | 1 |
 | Optimisation and likelihood (1.31.0) | 17 | 3 | 2 | 4 | 7 |  | 1 |  |
 | Spectra, kernels and state-space models (1.32.0) | 14 |  | 1 | 5 | 7 |  | 1 |  |
@@ -77,12 +77,12 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 
 | Area | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Distributions (`distributions`) | 169 | 59 | 57 | 5 | 39 | 7 | 1 | 1 |
+| Distributions (`distributions`) | 171 | 60 | 57 | 6 | 39 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 38 |  | 14 |  | 22 |  | 2 |  |
 | Special functions (`special-functions`) | 29 | 8 | 16 |  | 1 | 4 |  |  |
 | Descriptive statistics (`descriptive-statistics`) | 37 | 4 | 13 |  | 17 | 3 |  |  |
 | Data frames (`data-frames`) | 11 |  |  | 1 | 8 |  | 2 |  |
-| Hypothesis tests (`hypothesis-tests`) | 140 | 35 | 37 | 13 | 44 | 9 | 1 | 1 |
+| Hypothesis tests (`hypothesis-tests`) | 142 | 36 | 38 | 13 | 44 | 9 | 1 | 1 |
 | Multiple comparisons (`multiple-comparisons`) | 23 | 4 | 4 | 1 | 12 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 30 | 3 | 15 | 4 | 8 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 21 | 5 | 4 | 2 | 9 |  | 1 |  |
@@ -110,7 +110,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 291 | 26 | 67 | 15 | 166 | 11 | 5 | 1 |
+| `base-r` | 294 | 27 | 68 | 16 | 166 | 11 | 5 | 1 |
 | `lme4` | 31 | 1 | 2 |  | 26 |  | 2 |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
 | `epiR` | 14 | 5 |  | 4 | 5 |  |  |  |
@@ -181,7 +181,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 
 | Topic | Entries | Meaning | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|---|
-| `tail` | 80 | extreme tails and tiny probabilities | 37 | 21 | 5 | 17 |  |  |  |
+| `tail` | 81 | extreme tails and tiny probabilities | 37 | 21 | 6 | 17 |  |  |  |
 | `cancellation` | 59 | digits lost by subtraction or near-equal values | 25 | 12 |  | 18 | 3 |  | 1 |
 | `overflow` | 245 | overflow and underflow beyond the double range | 28 | 161 |  | 55 | 1 |  |  |
 | `scale` | 122 | invariance under the units: data scaled by powers of ten or two, a large common value | 7 | 73 | 1 | 41 |  |  |  |
@@ -193,12 +193,12 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `convergence` | 138 | iterations and optimisers: where they stop, maxima, starting values | 23 | 24 | 8 | 66 | 9 | 3 | 5 |
 | `random` | 76 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 5 | 8 | 4 | 53 | 1 | 5 |  |
 | `exact` | 45 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
-| `large` | 46 | large sizes: performance, memory, limits on sizes | 5 | 9 | 2 | 29 | 1 |  |  |
+| `large` | 47 | large sizes: performance, memory, limits on sizes | 6 | 9 | 2 | 29 | 1 |  |  |
 | `interface` | 54 | the interface: names, arguments, options, the shape of results |  | 1 | 2 | 45 | 4 | 2 |  |
 | `output` | 125 | messages, warnings, printing and labels | 1 | 25 | 5 | 83 | 7 | 2 | 2 |
 | `intervals` | 80 | confidence and prediction intervals | 4 | 13 | 11 | 43 | 5 | 4 |  |
-| `p-values` | 83 | p-values and test statistics | 17 | 11 | 7 | 42 | 6 |  |  |
-| `r-version` | 43 | depends on the version of R or of the package | 11 | 9 | 8 | 10 | 4 |  | 1 |
+| `p-values` | 86 | p-values and test statistics | 18 | 12 | 8 | 42 | 6 |  |  |
+| `r-version` | 44 | depends on the version of R or of the package | 12 | 9 | 8 | 10 | 4 |  | 1 |
 | `platform` | 7 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
 | `weights` | 98 | weights (case, frequency, sampling) | 4 | 24 | 3 | 58 | 4 | 3 | 2 |
@@ -232,6 +232,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.32.0 | 14 |  | 1 | 5 | 7 |  | 1 |  |
 | 1.33.0 | 13 | 1 | 1 | 3 | 7 |  | 1 |  |
 | 1.34.0 | 52 | 5 | 8 | 5 | 26 | 1 | 2 | 5 |
+| 1.35.0 | 3 | 1 | 1 | 1 |  |  |  |  |
 
 ## Reports to R and package authors
 
@@ -354,6 +355,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0990 | suspected | PMCMRplus | R063 | dunnettTest and williamsTest with two groups (one comparison): PMCMRplus fails with "subscript out of … |
 | D0893 | suspected | base-r | R045 | A row with leverage 1 (a factor level with one observation): its sigma(i) is s in rStats.js. R gives sqrt(d / … |
 | D0898 | suspected |  | R046 | psmirnov with log.p: rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the … |
+| D1003 | suspected | base-r |  | psmirnov(exact = FALSE, lower.tail = FALSE): R gives 0 from z = √(m n / (m + n)) q = 2.4 on (Kolmogorov's … |
 | D0904 | suspected | base-r | R047 | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
 | D0907 | suspected | base-r | R048 | smooth (tukeySmooth): R's flag of a changed S step is wrong in some cases and then skips the stages after it … |
 | D0908 | suspected |  | R049 | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
@@ -429,3 +431,4 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R066 draft: decide whether to send (forecast: tsoutliers: the first pass is not monotone with adjacent outliers)
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
+- D1003 r-bug (suspected) without a report: - **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m
