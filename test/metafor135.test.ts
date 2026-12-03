@@ -374,17 +374,17 @@ describe("rma.glmm: the experimental measures RR, RD, PLN and PR; escalc's PLN a
       expect(f.warnings).toEqual([r.warnings].flat());
     }
   });
-  it("R's errors; and the identity link with ML (not fitted by rStats.js's glmer: R's lme4 fits RD UM.FS and PR with a warning)", () => {
+  it("R's errors; and the identity link with ML (R's lme4 fits RD UM.FS and PR with a warning)", () => {
     for (const md of ["CM.EL", "CM.AL"] as const) for (const m of ["RR", "RD"] as const) {
       expect(() => rmaGlmm({ measure: m, ...tb, model: md })).toThrow(G1[`${m}${md}`].error);
     }
     for (const m of ["PAS", "IR"]) expect(G1[m].error).toBe("Unknown 'measure' specified.");
     expect(() => rmaGlmm({ measure: "PAS" as never, xi, ni })).toThrow("Unknown 'measure' specified.");
     expect(G2["RDUM.RSML"].error).toContain("Cannot fit ML model");
-    // RD UM.FS ML and PR ML: R fits (its Hessian warning); rStats.js's glmer stops (BUG-metafor-1, remaining)
+    // RD UM.FS ML and PR ML: R fits (its Hessian warning); so does rStats.js's glmer since 1.35.0's fix of
+    // BUG-metafor-1, to another estimate: R's logLik of its glmer fit is -Inf there (test/fixes135.test.ts)
     expect(G2["RDUM.FSML"].error).toBeUndefined();
-    expect(() => rmaGlmm({ measure: "RD", ...tb })).toThrow("did not converge");
-    expect(() => rmaGlmm({ measure: "PR", xi, ni })).toThrow("did not converge");
+    for (const f of [rmaGlmm({ measure: "RD", ...tb }), rmaGlmm({ measure: "PR", xi, ni })]) expect(Number.isFinite(f.beta[0]!)).toBe(true);
   });
   it("escalc's PLN and PR with the corrections for 0 and n", () => {
     for (const m of ["PLN", "PR"] as const) for (const [suf, o] of [["", {}], ["all", { to: "all" }], ["none", { to: "none" }], ["if0all", { to: "if0all", add: 0.25 }], ["mi", null]] as const) {

@@ -237,6 +237,11 @@ export interface GlmerInternals {
   rxtrx: number[][];
   /** The random effects b̂ = Λ_θ̂ û at the conditional mode, in the order of the columns of Z (a copy) */
   b: number[];
+  /**
+   * The spherical conditional mode û (a copy; the same for the scaled columns of Z): the start of the penalised IRLS
+   * where u = 0 is outside the family's range (glmerDeviance's `uStart`)
+   */
+  u: number[];
   /** The linear predictor η̂ at the mode, one per row used (a copy) */
   eta: number[];
   /** The fitted means μ̂ (lme4's inverse link), one per row used (a copy) */
@@ -547,19 +552,33 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     };
     const thetaStart = startTheta === undefined ? initialTheta : toScaled(startTheta);
     // (non-integer counts with nAGQ > 1: d₀ is infinite everywhere, so the start, as R's first phase ends there)
-    const theta0 = nonIntegerCount !== undefined ? thetaStart : minimiseWithRestarts(problemOf(d0, nTheta), thetaStart, blocks, { bestOnFailure: nAGQ >= 1 }).theta;
+    // (1.35.0, BUG-mixed-1: where d₀ cannot be evaluated even at the start, as for a refit of a Gamma fit with the
+    // inverse link, whose joint PIRLS from the starting means gives negative means, and fixed effects are given for
+    // nAGQ ≥ 1, d₁ starts from them at the start of θ, as lme4's refit does)
+    const fromGiven = nAGQ >= 1 && startFixef !== undefined && nonIntegerCount === undefined && safely(() => d0(thetaStart)) === undefined;
+    const theta0 = nonIntegerCount !== undefined || fromGiven ? thetaStart : minimiseWithRestarts(problemOf(d0, nTheta), thetaStart, blocks, { bestOnFailure: nAGQ >= 1 }).theta;
 
     let thetaScaled = theta0;
     let betaScaled: number[] | undefined;
     let vcovHessian: (() => number[][] | undefined) | undefined;
+    /** The start of the conditional mode where u = 0 is outside the family's range (glmerDeviance's uStart) */
+    let uStart: number[] | undefined;
+    /** Whether the joint mode of d₀ at θ₀ ended on separated data (glmerDeviance's `separated`) */
+    let separatedStart = false;
     if (nAGQ >= 1) {
       // β' = β_s + R⁻¹ z, R the Cholesky factor of R_X'R_X / φ of the joint mode at θ₀ (φ the dispersion of the aic
       // term, Σ d_i / Σ w, which sets the curvature of the deviance in β; not lme4's sigma², which includes ‖u‖²): z
       // is β' in the metric of its approximate covariance, so that one step and one tolerance suit every element,
       // whatever the scales and the correlations of the predictors (shifting x by 2000 made the intercept and the
       // slope correlated by −1 and the minimisation crawl)
-      const r0 = glmerDeviance(sc, theta0, undefined, 0, { rx: true });
-      const betaStart = startFixef?.map((b, k) => ldexp(b, xExponents[k]!)) ?? r0.beta;
+      // (fromGiven: the same metric from the Laplace mode at the given fixed effects)
+      const givenBeta = startFixef?.map((b, k) => ldexp(b, xExponents[k]!));
+      const r0 = fromGiven ? glmerDeviance(sc, theta0, givenBeta, 1, { rx: true }) : glmerDeviance(sc, theta0, undefined, 0, { rx: true });
+      const betaStart = givenBeta ?? r0.beta;
+      // the mode of d₀ at θ₀ is the start of the iterations to the mode of d₁ where u = 0 is outside the family's
+      // range (the identity link of the binomial: rma.glmm's RD and PR; 1.35.0, BUG-metafor-1)
+      uStart = r0.u;
+      separatedStart = r0.separated;
       const phi = s.family.family === "binomial" || s.family.family === "poisson" ? 1 : r0.devResid / s.weights.reduce((a, b) => a + b, 0);
       const rFactor = metricFactor(r0.rxtrx!, phi);
       const betaOf = (x: readonly number[]): number[] => {
@@ -570,7 +589,8 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       // d₁(θ, β), or the AGQ deviance D_K(θ, β) for nAGQ = K > 1, with the gradient in z = R (β' − β_s)
       const d1 = (x: readonly number[]): { deviance: number; gradient: number[] } => {
         const theta = x.slice(0, nTheta);
-        const r = nAGQ === 1 ? glmerDeviance(sc, theta, betaOf(x), 1, { gradient: true }) : glmerAgqDeviance(sc, theta, betaOf(x), nAGQ, { gradient: true });
+        const o = { gradient: true, ...(uStart === undefined ? {} : { uStart }) };
+        const r = nAGQ === 1 ? glmerDeviance(sc, theta, betaOf(x), 1, o) : glmerAgqDeviance(sc, theta, betaOf(x), nAGQ, o);
         const g = r.gradient!;
         const gz = Float64Array.from(g.slice(nTheta));
         forwardSolve(rFactor, p, gz);
@@ -622,7 +642,9 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     // the fit at the estimate (on the scaled structure; β, b and R_X'R_X back in the given units)
     const theta = fromScaled(thetaScaled).map((v) => (v === 0 ? 0 : v));
     const r =
-      nAGQ > 1 ? glmerAgqDeviance(sc, thetaScaled, betaScaled!, nAGQ, { rx: true }) : glmerDeviance(sc, thetaScaled, betaScaled, nAGQ === 0 ? 0 : 1, { rx: true });
+      nAGQ > 1
+        ? glmerAgqDeviance(sc, thetaScaled, betaScaled!, nAGQ, { rx: true, ...(uStart === undefined ? {} : { uStart }) })
+        : glmerDeviance(sc, thetaScaled, betaScaled, nAGQ === 0 ? 0 : 1, { rx: true, ...(uStart === undefined ? {} : { uStart }) });
     const fixef = r.beta.map((b, k) => ldexp(b, -xExponents[k]!));
     const bFit = r.b.map((v, j) => ldexp(v, -exponents.z[j]!));
     const fam = s.family;
@@ -655,11 +677,14 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     for (const m of s.warnings) warnings.add(m);
     for (const m of r.warnings) warnings.add(m);
     // Separated data (a level of a factor with every response 0, say): the deviance decreases as a fixed effect goes to
-    // ±Infinity, so there is no finite estimate, and the minimisation ends where the means are 0 or 1 to double
-    // precision (fixed effects of −1e151 with NaN standard errors for the probit link). A warning, as glm's (D0104;
-    // lme4 gives none and stops at a finite point with huge standard errors; 1.34.1, BUG-emmixed-14)
+    // ±Infinity, so there is no finite estimate: the minimisation ends where the deviance stops changing (before
+    // 1.35.0, the probit link went on to fixed effects of −1e151 with NaN standard errors, and logit and cloglog
+    // failed). A warning, as glm's (D0104; lme4 gives none and stops at a finite point with huge standard errors;
+    // 1.34.1, BUG-emmixed-14)
     const boundaryMean = fam.family === "binomial" ? mu.some((m, i) => w[i]! > 0 && (m === 0 || m === 1)) : fam.family === "poisson" ? mu.some((m, i) => w[i]! > 0 && m === 0) : false;
-    if (boundaryMean || fixef.some((b) => !Number.isFinite(b))) warnings.add(SEPARATION_WARNING);
+    // (1.35.0: also where the penalised IRLS of d₀ stopped on separated data, at θ₀ or, for nAGQ = 0, at the estimate:
+    // the means are then about 1e-13 from 0 or 1, not exactly)
+    if (boundaryMean || fixef.some((b) => !Number.isFinite(b)) || separatedStart || r.separated) warnings.add(SEPARATION_WARNING);
 
     // vcov in the units of β' (then each entry times 2^(−f_a − f_b), the standard errors 2^(−f_k) times the root of the
     // diagonal: an entry may overflow where the standard error does not)
@@ -759,6 +784,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       beta: [...fixef],
       rxtrx,
       b: [...bFit],
+      u: [...r.u],
       eta: [...eta],
       mu: [...mu],
       sigma,
