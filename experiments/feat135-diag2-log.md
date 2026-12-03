@@ -34,3 +34,34 @@ confirmation pending).
    resamples' SEs of exact 2-point resamples (R ~1e-15, rStats.js 0: compared relative to the global SE) and the
    PBequi/TS fields rStats.js does not have (xmean = x0, the resamples' analytical SEs). The existing `mcreg`
    fixture's PaBaLarge cases (made in 1.4.0) now match as well.
+
+## 2026-12-03 TOSTER: log_TOST, wilcox_TOST, boot_t_TOST
+
+7. `feat135-diag2-help3.R` (`.txt`): help of log_TOST, wilcox_TOST, boot_t_TOST, boot_log_TOST, ses_calc, rbs. The
+   help of rbs: "-1 indicating that all values of the second sample are smaller than the first sample" (the opposite
+   of its two-sample output, below).
+8. `feat135-diag2-toster1.R` (`.txt`, amd64): every element of the results of log_TOST (two, var.equal, paired, MET,
+   one sample: error, null), wilcox_TOST (two, paired, one, one with mu, odds, logodds: error, cstat, MET) and
+   boot_t_TOST (three designs, R = 20). Candidates matched by hand: log_TOST = t_TOST of the logs, null only in the
+   t-test row; wilcox rb two-sample = 2W/(n1 n2) − 1 and its Fisher-z interval with sqrt((n1 + n2 + 1)/(3 n1 n2))
+   (−0.21596, 0.62321 to all digits); the paired interval with the signed-rank SE matched once rb was negated (TOSTER's
+   paired rb is −0.5556 where (T+ − T−)/S = 0.5556).
+9. `oracle/tosterextra.R` → `tosterExtra` (50 cases). The zeros case: rb = ∓30/55, i.e. the zeros take mid-ranks
+   among all 10 and count for neither sum (not dropped: that gives 22/36). The paired case with mu = 1: rb = −0.25
+   only with the differences y − x − mu (x − y − mu gives −0.633, x − y gives −0.3); one sample with mu: −1, i.e. −x
+   without mu. Two samples with mu: 2W(mu)/(n1 n2) − 1 (x − mu against y). The bounds are not shifted by mu (the
+   bound statistics equal those of mu = 0). First comparison of rStats.js: all 50 cases at 1e-12 at once (with the
+   chosen differences recomputed).
+10. `feat135-diag2-toster2.R`, `toster3.R` (`.txt`, amd64): boot_t_TOST's resamples. Per-replicate `sample(x)`
+    then `sample(y)`: no; null-shifted (Efron and Tibshirani 16.2): no; paired `sample(x − y)` per replicate: yes
+    (to 3e-17: TOSTER's mean differs in the last bit); one sample: `matrix(sample(x, nB, TRUE), nrow = B)` row means
+    (the stream position after the call: 97 = 8 × 12 + 1). Two samples: the same matrices for x then y (288 uniforms
+    consumed: 96 for n = 8, about 192 for the rejection sampling of n = 9).
+11. `feat135-diag2-toster4.R` (`.txt`, amd64): full results for stud/basic/perc, B = 19 and 50, three designs, and
+    var.equal, MET, mu. The replicates were rebuilt in JavaScript with rStats.js's generator (two samples 2e-15,
+    paired exact). The Raw SE is sd(raw). The p-values (multiples of 1/B) against candidates: the studentized
+    (d* − d̄)/se* counts (as Efron and Tibshirani's) match two samples at B = 19 (10, 1, 1) but give 3 for the upper
+    test at B = 50 where R has 2, and 6 for the paired two-sided test where R has 2; (d* − d̄)/se (the observed SE)
+    matches one sample and the paired lower/upper tests but not the paired two-sided ones (4 or 8 for R's 2 and 4).
+    Stopped here: boot_t_TOST is left for later (the resamples and SE are known; the p-values and the stud interval
+    are not).

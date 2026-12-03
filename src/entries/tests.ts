@@ -56,6 +56,15 @@ export {
   type TsumTOSTStatistics,
 } from "../htest/tTOST.js";
 export {
+  logTOST,
+  wilcoxTOST,
+  type LogTOSTOptions,
+  type LogTOSTResult,
+  type WilcoxTOSTOptions,
+  type WilcoxTOSTResult,
+  type WilcoxTOSTTest,
+} from "../htest/tostExtra.js";
+export {
   boschlooTest,
   type BoschlooTestOptions,
   type BoschlooTestResult,

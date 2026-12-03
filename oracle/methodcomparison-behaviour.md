@@ -671,3 +671,54 @@ recommended (the owner's confirmation pending).
    power of 2 (the angles' mean is not equivariant under separate scaling); least squares scales x and y separately.
 7. **Fields mcr has and rStats.js not**: PBequi/TS's `xmean` (`x0`) and the resamples' analytical SEs (NaN in
    rStats.js), WLinReg's `@weight` (1/x², not returned).
+
+## 4.6 (1.35.0) TOSTER's log_TOST, wilcox_TOST and boot_t_TOST
+
+Written from TOSTER's help pages (`log_TOST`, `wilcox_TOST`, `boot_t_TOST`, `boot_log_TOST`, `ses_calc`, `rbs`) and
+its output only (no R or package code; the vignette "robustTOST" that the help pages refer to was not read). Fixture
+`tosterExtra` (`oracle/tosterextra.R`, 50 cases); experiments `feat135-diag2-toster1.R` to `toster4.R`.
+
+### What the output shows
+
+- **log_TOST**: t_TOST of log(x) and log(y) with the bounds log(low), log(high); `eqb` of one value e gives (min(e,
+  1/e), max(e, 1/e)), of two values their order; e = 1 is accepted (both bounds 1), e ≤ 0 is the error `Equivalence
+  bounds must be a positive value`. The "t-test" row tests log(`null`): t = (d − log null)/se; the bound tests, the
+  estimate and the 1 − 2α interval do not depend on `null`. effsize rows "log(Means Ratio)" (estimate, SE, interval)
+  and "Means Ratio" (exp of the estimate and interval, SE NA). method "Log-transformed " + t.test's. Notes:
+  `Equivalence interval does not include 1.` and the MET note. One sample: the error `One sample tests not supported
+  at this time.`; a negative value: `Negative values detected. Values must be on ratio scale (true zero).`; a 0 or an
+  NA: `missing value where TRUE/FALSE needed` (TOSTER fails).
+- **wilcox_TOST**: three `wilcox.test` calls with the normal approximation and continuity correction even without
+  ties (method "... with continuity correction"): two-sided at `mu`, "greater" at low, "less" at high (EQU; MET
+  reversed). The bounds are **not** shifted by `mu`. effsize: the Hodges-Lehmann estimate and 1 − 2α interval of
+  wilcox.test (label "Median of Differences" for two or paired samples, "pseudomedian" for one), not minus `mu`;
+  then the SES: rb (label "Rank-Biserial Correlation"), "odds" ("WMW Odds"), "cstat" ("Concordance"); "logodds"
+  fails (`'row.names' should specify one of the variables`). Two samples: rb = 2W/(n1 n2) − 1 with W the statistic of
+  x − mu against y; interval tanh(atanh(rb) ∓ z_{1−α} sqrt((n1 + n2 + 1)/(3 n1 n2))). Signed ranks: rb is
+  (T+ − T−)/(n(n + 1)/2) of **y − x − mu** (paired) or of **−x** (one sample: `mu` ignored), with the mid-ranks of the
+  absolute differences among all n including zeros (a zero takes a rank and counts for neither sum); interval with
+  the SE sqrt(n(n + 1)(2n + 1)/6)/(n(n + 1)/2). cstat = (rb + 1)/2, odds = c/(1 − c). Matched on 50 cases.
+- **boot_t_TOST** (not implemented, see the log): the resamples are, per call, `matrix(sample(x, n1 B, TRUE), nrow =
+  B)` then the same for y (two samples), the same for x alone (one sample), and per replicate `sample(x − y, TRUE)`
+  (paired); `boot$raw` are the replicates' mean differences (matched to 2e-15), the Raw SE is `sd(raw)`, and the
+  percentile-type limits come from the boot package's `norm.inter` (its warning `extreme order statistics used as
+  endpoints` shows). The p-values are counts over B (multiples of 1/B), but no candidate (Efron and Tibshirani's
+  studentized statistic, the raw distribution over the observed SE, one- or two-sided counts) matched all designs.
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **New functions** `logTOST(x, y, options)` and `wilcoxTOST(x, y?, options)` in `/tests` (TOSTER's
+   `log_TOST`, `wilcox_TOST`); `tTOST` unchanged. Options in camelCase (`eqb`, `hypothesis`, `paired`, `varEqual`,
+   `alpha`, `null`; `lowEqbound`, `highEqbound`, `ses`, `mu`); TOSTER's notes as warnings; alpha in (0, 0.5) (as
+   tTOST, decision 23).
+2. **logTOST input**: zeros and negative values are RangeErrors (TOSTER fails on zeros with an unrelated message);
+   NaN dropped (TOSTER fails); one sample a TypeError (as TOSTER, which has none).
+3. **wilcoxTOST and `mu`**: as tTOST's addendum of 2026-11-09 (mu applied consistently): the bound tests at mu + low
+   and mu + high, the location estimate and interval minus mu, the SES of x − mu (or x − y − mu). With mu = 0 equal
+   to TOSTER. (Alternative: TOSTER's rule, unshifted bounds; not recommended for consistency with tTOST.)
+4. **Sign of the signed-rank SES**: positive where x exceeds y (or mu), as TOSTER's two-sample rb and its definition
+   of the concordance ("the probability that an observation from group 1 exceeds one from group 2"). TOSTER's
+   signed-rank rb is the opposite (of y − x − mu, or of −x). Recommended: rStats.js's convention, documented.
+   Zeros keep their rank (as TOSTER).
+5. **"logodds"**: offered (the log of the odds and its interval; TOSTER fails).
+6. **boot_t_TOST**: left for later (the p-values could not be reconstructed from the output; see the log).
