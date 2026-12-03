@@ -62,6 +62,8 @@
     "biplotData": [{ "test": "test/plot.test.ts", "fixture": "test/fixtures/plotdata.json" }],
     "bizdays": [{ "test": "test/forecastSimple.test.ts", "fixture": "test/fixtures/forecastSimple.json" }],
     "blandAltman": [{ "test": "test/blandAltman.test.ts", "fixture": "test/fixtures/blandAltman.json" }],
+    "blandAltmanRegression": [{ "test": "test/loaMore.test.ts", "fixture": "test/fixtures/loaMore.json" }],
+    "blandAltmanRepeated": [{ "test": "test/loaMore.test.ts", "fixture": "test/fixtures/loaMore.json" }],
     "blandAltmanPlotData": [{ "test": "test/compare134.test.ts", "fixture": "test/fixtures/blandAltman.json" }],
     "boschlooTest": [{ "test": "test/boschloo.test.ts", "fixture": "test/fixtures/boschloo.json" }],
     "boxCox": [{ "test": "test/forecastArima.test.ts", "fixture": "test/fixtures/forecastArima.json" }],

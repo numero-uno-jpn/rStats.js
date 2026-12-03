@@ -1,4 +1,19 @@
 {
+  "AgreementLine#summary": {
+    "hash": "75aa7a9e8038",
+    "en": "A straight line `intercept + slope A` of the mean A of a pair.",
+    "ja": "対の平均 A の直線 `intercept + slope A` です。"
+  },
+  "AgreementLine.intercept#summary": {
+    "hash": "c4b30da3c184",
+    "en": "The value at A = 0.",
+    "ja": "A = 0 での値です。"
+  },
+  "AgreementLine.slope#summary": {
+    "hash": "ae9b47aebb81",
+    "en": "The change per unit of A.",
+    "ja": "A の 1 単位あたりの変化です。"
+  },
   "BlandAltmanCiMethod#summary": {
     "hash": "571a34b1c2df",
     "en": "Interval of the limits of agreement in {@link blandAltman}.",
@@ -28,6 +43,196 @@
     "hash": "4c7b5a54ed72",
     "en": "The multiple of the standard deviation of the differences in the limits of agreement, positive. Default `1.96`.",
     "ja": "一致限界に用いる差の標準偏差の倍数で、正の値です。既定は `1.96` です。"
+  },
+  "BlandAltmanRegressionOptions#summary": {
+    "hash": "36645133bc1d",
+    "en": "Options for {@link blandAltmanRegression}.",
+    "ja": "{@link blandAltmanRegression} のオプションです。"
+  },
+  "BlandAltmanRegressionOptions.mode#summary": {
+    "hash": "2a667c605c4f",
+    "en": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
+    "ja": "差 `x - y` なら `1` (既定)、`y - x` なら `2` です。"
+  },
+  "BlandAltmanRegressionOptions.two#summary": {
+    "hash": "8424b5a3f8b1",
+    "en": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
+    "ja": "一致限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
+  },
+  "BlandAltmanRegressionResult#summary": {
+    "hash": "6cba242424ed",
+    "en": "Result of {@link blandAltmanRegression}.",
+    "ja": "{@link blandAltmanRegression} の結果です。"
+  },
+  "BlandAltmanRegressionResult.absResidual#summary": {
+    "hash": "278bc267575e",
+    "en": "The least-squares line of the absolute residuals of `bias` on the means.",
+    "ja": "`bias` の残差の絶対値の、平均への最小二乗の直線です。"
+  },
+  "BlandAltmanRegressionResult.bias#summary": {
+    "hash": "95a66813b035",
+    "en": "The least-squares line of the differences on the means (the bias as a function of the mean).",
+    "ja": "差の平均への最小二乗の直線です (平均の関数としての偏り)。"
+  },
+  "BlandAltmanRegressionResult.diffs#summary": {
+    "hash": "5844d98d79fd",
+    "en": "The difference of each complete pair, `x - y` (mode 1) or `y - x` (mode 2).",
+    "ja": "完全な各対の差で、`x - y` (mode 1) または `y - x` (mode 2) です。"
+  },
+  "BlandAltmanRegressionResult.fitted#summary": {
+    "hash": "05711dc8b861",
+    "en": "The bias at each pair's mean.",
+    "ja": "各対の平均での偏りです。"
+  },
+  "BlandAltmanRegressionResult.lower#summary": {
+    "hash": "f4cdfb8c63b6",
+    "en": "The lower limit `bias - two sd` as a line.",
+    "ja": "下側の限界 `bias - two sd` の直線です。"
+  },
+  "BlandAltmanRegressionResult.lowerLimit#summary": {
+    "hash": "0491127c2a6e",
+    "en": "The lower limit at each pair's mean.",
+    "ja": "各対の平均での下側の限界です。"
+  },
+  "BlandAltmanRegressionResult.means#summary": {
+    "hash": "3fa90df2d97a",
+    "en": "The mean of each complete pair, `(x + y)/2`.",
+    "ja": "完全な各対の平均 `(x + y)/2` です。"
+  },
+  "BlandAltmanRegressionResult.n#summary": {
+    "hash": "e5e7811ffb0e",
+    "en": "Number of complete pairs.",
+    "ja": "完全な対の数です。"
+  },
+  "BlandAltmanRegressionResult.sd#summary": {
+    "hash": "ab5a743f62a9",
+    "en": "The standard deviation of the differences as a function of the mean, `sqrt(π/2)` times `absResidual`.",
+    "ja": "平均の関数としての差の標準偏差で、`absResidual` の `sqrt(π/2)` 倍です。"
+  },
+  "BlandAltmanRegressionResult.two#summary": {
+    "hash": "a6915a46ef7f",
+    "en": "`two`.",
+    "ja": "`two` です。"
+  },
+  "BlandAltmanRegressionResult.upper#summary": {
+    "hash": "1351c21b038a",
+    "en": "The upper limit `bias + two sd` as a line.",
+    "ja": "上側の限界 `bias + two sd` の直線です。"
+  },
+  "BlandAltmanRegressionResult.upperLimit#summary": {
+    "hash": "ada337dee084",
+    "en": "The upper limit at each pair's mean.",
+    "ja": "各対の平均での上側の限界です。"
+  },
+  "BlandAltmanRegressionResult.warnings#summary": {
+    "hash": "72c1c9291b18",
+    "en": "Warnings (a standard deviation that is not positive within the range of the means).",
+    "ja": "警告です (平均の範囲で標準偏差が正でない場合)。"
+  },
+  "BlandAltmanRepeatedOptions#summary": {
+    "hash": "f40de082cf53",
+    "en": "Options for {@link blandAltmanRepeated}.",
+    "ja": "{@link blandAltmanRepeated} のオプションです。"
+  },
+  "BlandAltmanRepeatedOptions.mode#summary": {
+    "hash": "2a667c605c4f",
+    "en": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
+    "ja": "差 `x - y` なら `1` (既定)、`y - x` なら `2` です。"
+  },
+  "BlandAltmanRepeatedOptions.trueValue#summary": {
+    "hash": "8b11684d9ef0",
+    "en": "`\"varying\"` (the default): the true value changes between a subject's occasions, and `x[i]`, `y[i]` are a pair\nmeasured on one occasion of subject `subject[i]`; `\"constant\"`: the true value is the same on all of a subject's\noccasions, and the replicates of the two methods are not paired (`x` belongs to `subject`, `y` to `ySubject`).",
+    "ja": "`\"varying\"` (既定): 真の値が被験者の測定機会ごとに変わり、`x[i]`、`y[i]` は被験者 `subject[i]` の\n1 つの機会に測った対です。`\"constant\"`: 真の値が被験者のすべての機会で同じで、2 つの方法の\n反復は対になっていません (`x` は `subject`、`y` は `ySubject` に属します)。"
+  },
+  "BlandAltmanRepeatedOptions.two#summary": {
+    "hash": "8424b5a3f8b1",
+    "en": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
+    "ja": "一致限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
+  },
+  "BlandAltmanRepeatedOptions.ySubject#summary": {
+    "hash": "e2f5d47fa755",
+    "en": "`\"constant\"`: the subject of each value of `y` (default: `subject`, when `y` has the length of `x`).",
+    "ja": "`\"constant\"`: `y` の各値の被験者です (既定は、`y` が `x` と同じ長さのとき `subject`)。"
+  },
+  "BlandAltmanRepeatedResult#summary": {
+    "hash": "f4d051642434",
+    "en": "Result of {@link blandAltmanRepeated}.",
+    "ja": "{@link blandAltmanRepeated} の結果です。"
+  },
+  "BlandAltmanRepeatedResult.components#summary": {
+    "hash": "87c8b3d3ca10",
+    "en": "The variance components: between and within subjects (`\"varying\"`: of the differences, σ²_b set to 0 where the\nanalysis of variance gives a negative value); `\"constant\"`: the variance of the subjects' mean differences and the\nwithin-subject variances of x and y.",
+    "ja": "分散成分です: 被験者間と被験者内 (`\"varying\"`: 差のもの。分散分析が負の値を与える場合は σ²_b を\n0 とします)。`\"constant\"`: 被験者の平均の差の分散と、\nx と y の被験者内分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.between#summary": {
+    "hash": "9bc3c3bf24c0",
+    "en": "`\"varying\"`: the between-subject variance of the differences.",
+    "ja": "`\"varying\"`: 差の被験者間分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.meanDiffs#summary": {
+    "hash": "95c8ddb2810f",
+    "en": "`\"constant\"`: the variance of the subjects' differences of means.",
+    "ja": "`\"constant\"`: 被験者の平均の差の分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.within#summary": {
+    "hash": "7fcb3499dec8",
+    "en": "`\"varying\"`: the within-subject variance of the differences.",
+    "ja": "`\"varying\"`: 差の被験者内分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.withinX#summary": {
+    "hash": "89c5ef17319d",
+    "en": "`\"constant\"`: the within-subject variance of x.",
+    "ja": "`\"constant\"`: x の被験者内分散です。"
+  },
+  "BlandAltmanRepeatedResult.components.withinY#summary": {
+    "hash": "97aa7d79e5aa",
+    "en": "`\"constant\"`: the within-subject variance of y.",
+    "ja": "`\"constant\"`: y の被験者内分散です。"
+  },
+  "BlandAltmanRepeatedResult.lowerLimit#summary": {
+    "hash": "4b1f8d915dff",
+    "en": "Lower limit of agreement `meanDiff - two sd`.",
+    "ja": "下側の一致限界 `meanDiff - two sd` です。"
+  },
+  "BlandAltmanRepeatedResult.meanDiff#summary": {
+    "hash": "7b002d23de9c",
+    "en": "The mean difference: of all the pairs (`\"varying\"`), or of the subjects' differences of means (`\"constant\"`).",
+    "ja": "平均の差です: すべての対の平均 (`\"varying\"`)、または被験者の平均の差の平均 (`\"constant\"`)。"
+  },
+  "BlandAltmanRepeatedResult.n#summary": {
+    "hash": "b508797f160b",
+    "en": "Number of pairs (`\"varying\"`) or of measurements by x and by y (`\"constant\"`).",
+    "ja": "対の数 (`\"varying\"`)、または x と y の測定の数 (`\"constant\"`) です。"
+  },
+  "BlandAltmanRepeatedResult.sd#summary": {
+    "hash": "0b40e63f7579",
+    "en": "The standard deviation of a difference of single measurements.",
+    "ja": "1 回ずつの測定の差の標準偏差です。"
+  },
+  "BlandAltmanRepeatedResult.subjects#summary": {
+    "hash": "b7cbc9372f71",
+    "en": "Number of subjects (with at least one measurement by each method).",
+    "ja": "被験者の数です (それぞれの方法で少なくとも 1 回測定されたもの)。"
+  },
+  "BlandAltmanRepeatedResult.trueValue#summary": {
+    "hash": "c5fefdac6b32",
+    "en": "`\"varying\"` or `\"constant\"`.",
+    "ja": "`\"varying\"` または `\"constant\"` です。"
+  },
+  "BlandAltmanRepeatedResult.two#summary": {
+    "hash": "a6915a46ef7f",
+    "en": "`two`.",
+    "ja": "`two` です。"
+  },
+  "BlandAltmanRepeatedResult.upperLimit#summary": {
+    "hash": "857cf7e9752c",
+    "en": "Upper limit of agreement `meanDiff + two sd`.",
+    "ja": "上側の一致限界 `meanDiff + two sd` です。"
+  },
+  "BlandAltmanRepeatedResult.warnings#summary": {
+    "hash": "b40b286d0e90",
+    "en": "Warnings (a negative between-subject variance set to 0).",
+    "ja": "警告です (負の被験者間分散を 0 にした場合)。"
   },
   "BlandAltmanResult#summary": {
     "hash": "071b2acafae3",
@@ -1093,6 +1298,81 @@
     "hash": "ee00bd96c402",
     "en": "Bland-Altman analysis of two methods of measurement: the mean difference, the limits of agreement and their\nconfidence intervals. Equivalent to `BlandAltmanLeh::bland.altman.stats()` in R.\n\nWith d the differences of the complete pairs (pairs with `NaN` in either sample are dropped), d̄ their mean and s\ntheir standard deviation, the limits of agreement are `d̄ ± two s`. The mean difference has the t interval `d̄ ± t\ns/sqrt(n)` with t quantiles on n - 1 degrees of freedom. The interval of each limit is, by default, BlandAltmanLeh's\n`limit ± t sqrt(3 s²/n)` (Bland and Altman 1986); `ciMethod: \"exact\"` gives the exact interval (Carkeet 2015):\n`d̄ + s q/sqrt(n)` for the upper limit with q the quantiles (1 ∓ confLevel)/2 of the noncentral t distribution with\nn - 1 degrees of freedom and noncentrality `two sqrt(n)`, and its mirror image for the lower limit.\n\nUnlike R, fewer than 2 complete pairs, infinite values and a level outside [0, 1] are errors (R gives NA or NaN\nlimits); `confLevel` 0 gives intervals of width 0 and 1 infinite ones, as R. Identical methods (s = 0) give every\nlimit and interval equal to d̄.",
     "ja": "2 つの測定法の Bland-Altman 分析です: 差の平均、一致限界、およびそれらの\n信頼区間。R の `BlandAltmanLeh::bland.altman.stats()` と同等です。\n\nd を完全な対 (どちらかの標本が `NaN` の対は除かれます) の差、d̄ をその平均、s をその標準偏差とすると、\n一致限界は `d̄ ± two s` です。差の平均は、`d̄ ± t\ns/sqrt(n)` の t 区間を持ち、t 分位点は自由度 n - 1 です。各限界の区間は、既定では BlandAltmanLeh の\n`limit ± t sqrt(3 s²/n)` (Bland と Altman (1986)) です。`ciMethod: \"exact\"` では厳密な区間 (Carkeet (2015)) になります:\n上限は `d̄ + s q/sqrt(n)` で、q は自由度 n - 1、非心度 `two sqrt(n)` の非心 t 分布の (1 ∓ confLevel)/2 分位点です。\n下限はその鏡像です。\n\nR と異なり、完全な対が 2 未満、無限大の値、[0, 1] の範囲外の水準はエラーです\n(R では NA または NaN の限界になります)。`confLevel` が 0 のときは幅 0 の区間、1 のときは無限大の区間になります (R と同じ)。\n同一の方法 (s = 0) では、すべての限界と区間が d̄ に等しくなります。"
+  },
+  "blandAltmanRegression#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "blandAltmanRegression#@param options": {
+    "hash": "e8ff130858c8",
+    "en": "See {@link BlandAltmanRegressionOptions}.",
+    "ja": "{@link BlandAltmanRegressionOptions} を参照してください。"
+  },
+  "blandAltmanRegression#@param x": {
+    "hash": "687ed0faaf4b",
+    "en": "Measurements by the first method.",
+    "ja": "1 つ目の方法による測定値です。"
+  },
+  "blandAltmanRegression#@param y": {
+    "hash": "b779c0b08b91",
+    "en": "Measurements by the second method, paired with `x`.",
+    "ja": "2 つ目の方法による測定値で、`x` と対になります。"
+  },
+  "blandAltmanRegression#@returns": {
+    "hash": "0dbb4a20417e",
+    "en": "See {@link BlandAltmanRegressionResult}.",
+    "ja": "{@link BlandAltmanRegressionResult} を参照してください。"
+  },
+  "blandAltmanRegression#@throws": {
+    "hash": "e0a83ba9974f",
+    "en": "TypeError if `x` and `y` differ in length or are not numeric; RangeError for infinite values, fewer than 3\n  complete pairs, means that are all equal, or an invalid option.",
+    "ja": "`x` と `y` の長さが異なる場合または数値でない場合は TypeError です。無限大の値、完全な対が 3 未満、\n  平均がすべて等しい場合、または無効なオプションの場合は RangeError です。"
+  },
+  "blandAltmanRegression#summary": {
+    "hash": "f8699d13b247",
+    "en": "Regression-based limits of agreement (Bland and Altman 1999, section 3.2): the bias and the standard deviation of\nthe differences as linear functions of the magnitude (the mean of the pair). There is no R function for it in the\npackages rStats.js follows; the values are those of R's `lm` used as the paper describes.\n\nThe differences D are regressed on the means A by least squares, D = b0 + b1 A (the bias), and the absolute\nresiduals of that fit on A, |R| = c0 + c1 A. Since the mean absolute deviation of a normal variable is σ sqrt(2/π),\nthe standard deviation of the differences at A is sqrt(π/2)(c0 + c1 A), and the limits of agreement are b0 + b1 A ±\n`two` sqrt(π/2)(c0 + c1 A). Pairs with a missing value are dropped. The paper gives no confidence interval of these\nlimits. Where the standard deviation line is not positive at some of the observed means (the limits cross there),\na warning is given.",
+    "ja": "回帰に基づく一致限界です (Bland と Altman 1999、3.2 節): 偏りと差の標準偏差を、\n大きさ (対の平均) の一次関数とします。rStats.js が対応する\nパッケージにはこれを行う R の関数がありません。値は、論文のとおりに使った R の `lm` のものです。\n\n差 D を平均 A に最小二乗で回帰し、D = b0 + b1 A (偏り) とします。そのあてはめの残差の絶対値を A に回帰し、\n|R| = c0 + c1 A とします。正規変数の平均絶対偏差は σ sqrt(2/π) なので、\nA での差の標準偏差は sqrt(π/2)(c0 + c1 A) で、一致限界は b0 + b1 A ±\n`two` sqrt(π/2)(c0 + c1 A) です。欠測値のある対は除きます。論文はこれらの\n限界の信頼区間を与えていません。観測された平均のどこかで標準偏差の直線が正でない場合 (そこで限界が交差します)、\n警告を出します。"
+  },
+  "blandAltmanRepeated#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "blandAltmanRepeated#@param options": {
+    "hash": "f68e74d807ea",
+    "en": "See {@link BlandAltmanRepeatedOptions}.",
+    "ja": "{@link BlandAltmanRepeatedOptions} を参照してください。"
+  },
+  "blandAltmanRepeated#@param subject": {
+    "hash": "7e8a00c14949",
+    "en": "The subject of each value of `x` (and of `y` unless `ySubject` is given).",
+    "ja": "`x` の各値の被験者です (`ySubject` を指定しないときは `y` のものも)。"
+  },
+  "blandAltmanRepeated#@param x": {
+    "hash": "687ed0faaf4b",
+    "en": "Measurements by the first method.",
+    "ja": "1 つ目の方法による測定値です。"
+  },
+  "blandAltmanRepeated#@param y": {
+    "hash": "331a44873ab6",
+    "en": "Measurements by the second method (`\"varying\"`: paired with `x`).",
+    "ja": "2 つ目の方法による測定値です (`\"varying\"`: `x` と対になります)。"
+  },
+  "blandAltmanRepeated#@returns": {
+    "hash": "6817a9bdb20b",
+    "en": "See {@link BlandAltmanRepeatedResult}.",
+    "ja": "{@link BlandAltmanRepeatedResult} を参照してください。"
+  },
+  "blandAltmanRepeated#@throws": {
+    "hash": "97806c72b7ed",
+    "en": "TypeError for arrays of different lengths or values that are not numbers; RangeError for infinite values,\n  fewer than 2 subjects, no subject with replicates (`\"varying\"`: no within-subject variance), or an invalid option.",
+    "ja": "配列の長さが異なる場合や値が数値でない場合は TypeError です。無限大の値、\n  被験者が 2 未満、反復のある被験者がいない場合 (`\"varying\"`: 被験者内分散がない)、または無効なオプションの場合は RangeError です。"
+  },
+  "blandAltmanRepeated#summary": {
+    "hash": "8f924c1b110a",
+    "en": "Limits of agreement from repeated measurements per subject (Bland and Altman 1999, section 5, and 2007). There is\nno R function for it in the packages rStats.js follows; the values are those of R's `aov` used as the papers\ndescribe.\n\n- **`\"varying\"`** (the default): each subject is measured on several occasions, on each by both methods, and the\n  true value may change between occasions. The differences of the pairs are analysed by a one-way analysis of\n  variance by subject: the within-subject variance σ²_w = MSW, the between-subject variance σ²_b = (MSB − MSW)/m0\n  with m0 = (N² − Σ m_i²)/((n − 1)N) (m_i pairs of subject i, N in all, n subjects), set to 0 with a warning where it\n  is negative; the standard deviation of a difference is sqrt(σ²_b + σ²_w) and the mean difference that of all\n  the pairs.\n- **`\"constant\"`**: the true value of a subject does not change, and the replicates of the two methods are not\n  paired (their numbers may differ). The mean difference is the mean of the subjects' differences of means d̄_i;\n  the variance of a difference of single measurements is var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw, with s²_xw, s²_yw the within-subject mean squares of x and y and m_xi, m_yi their numbers of replicates\n  (a method without replicates contributes 0; without any, these are the ordinary limits of the subjects).\n\nThe limits are the mean difference ± `two` times the standard deviation. Values with a missing measurement are\ndropped (`\"varying\"`: the pair). The papers give approximate intervals for these limits; they are not computed here.",
+    "ja": "被験者ごとの反復測定からの一致限界です (Bland と Altman 1999、5 節、および 2007)。rStats.js が\n対応するパッケージにはこれを行う R の関数がありません。値は、論文のとおりに使った R の `aov` の\nものです。\n\n- **`\"varying\"`** (既定): 各被験者をいくつかの機会に、各機会に両方の方法で測り、\n  真の値は機会の間で変わってよいものとします。対の差を被験者による一元配置の分散\n  分析で分析します: 被験者内分散 σ²_w = MSW、被験者間分散 σ²_b = (MSB − MSW)/m0\n  で、m0 = (N² − Σ m_i²)/((n − 1)N) です (m_i は被験者 i の対の数、N は全体、n は被験者の数)。負の場合は警告とともに 0 にします。\n  差の標準偏差は sqrt(σ²_b + σ²_w) で、平均の差はすべての\n  対の平均です。\n- **`\"constant\"`**: 被験者の真の値は変わらず、2 つの方法の反復は\n  対になっていません (数が異なってもかまいません)。平均の差は被験者の平均の差 d̄_i の平均です。\n  1 回ずつの測定の差の分散は var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw で、s²_xw、s²_yw は x と y の被験者内平均平方、m_xi、m_yi はその反復の数です\n  (反復のない方法は 0 を加えます。どちらにも反復がなければ、被験者の通常の限界です)。\n\n限界は、平均の差 ± `two` 倍の標準偏差です。欠測した測定値は\n除きます (`\"varying\"`: その対)。論文はこれらの限界の近似的な区間を与えていますが、ここでは計算しません。"
   },
   "cronbachAlpha#@example": {
     "hash": "f2167be5edf2",

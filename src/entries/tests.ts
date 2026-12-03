@@ -416,6 +416,15 @@ export {
   type BlandAltmanResult,
 } from "../htest/blandAltman.js";
 export {
+  blandAltmanRegression,
+  blandAltmanRepeated,
+  type AgreementLine,
+  type BlandAltmanRegressionOptions,
+  type BlandAltmanRegressionResult,
+  type BlandAltmanRepeatedOptions,
+  type BlandAltmanRepeatedResult,
+} from "../htest/blandAltmanMore.js";
+export {
   mcreg,
   type McregMethod,
   type McregCiMethod,

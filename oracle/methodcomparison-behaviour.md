@@ -748,3 +748,26 @@ bobyqa at `rhoend = 1e-14` it is about 1e-7 accurate (the complete case: 2.55555
    unbalanced sequential table with the balanced degrees of freedom with `missing = FALSE`, "not a meaningful
    analysis" above).
 5. **New field `variances`** (psych's `lme`: subject, rater, residual) on the REML path, complete data included.
+
+## 1.3 (1.35.0) Regression-based and repeated-measures limits of agreement
+
+No R package of the reference image implements them (SimplyAgree, MethComp, blandr are not installed; decision 3).
+Implemented from the papers (Bland and Altman 1999, sections 3.2 and 5; Bland and Altman 2007) and checked against the
+same formulas evaluated with R's `lm` and `aov` (fixture `loaMore`, `oracle/loamore.R`, 16 cases; 1e-12), with lme4's
+REML components of the differences recorded for comparison (equal to the ANOVA ones for balanced data).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **API**: two new functions in `/tests`: `blandAltmanRegression(x, y, { two, mode })` (the bias line, the line of
+   the absolute residuals, the SD line `sqrt(π/2)` times it, the limit lines, and the limits at each pair's mean)
+   and `blandAltmanRepeated(x, y, subject, { trueValue, ySubject, two, mode })` (`"varying"`: pairs per occasion;
+   `"constant"`: unpaired replicates, `ySubject` for y). `blandAltman` unchanged.
+2. **Variance estimator of the repeated design**: the papers' one-way ANOVA (method of moments), not REML (which is
+   what lme4 or SimplyAgree's mixed-model limits would give; equal for balanced data with a positive between
+   variance). A negative between variance is set to 0 with a warning (the papers' advice).
+3. **Mean difference** (`"varying"`): the mean of all pairs (each pair weighted equally), as the papers; the
+   `"constant"` design uses the mean of the subjects' differences of means.
+4. **No confidence intervals** for these limits (the 1999 paper gives none for the regression-based limits; Zou's
+   2013 MOVER intervals for the repeated design are left for later).
+5. **`"constant"` without replicates**: allowed; the limits reduce to the ordinary ones of the subjects (a method with
+   no replicates contributes 0). `"varying"` without any replicate is an error (no within-subject variance).

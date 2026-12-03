@@ -76,3 +76,11 @@ confirmation pending).
     central-difference gradient with that step had a truncation error of the size of the gradient itself. With the
     gradient from a step 100 times smaller (and the curvature from the larger): 2e-10. All 12 cases: criterion not
     above R's, components within 1.7e-7 of the tight fit, the six rows within 1.6e-3 of psych.
+
+## 2026-12-03 Regression-based and repeated-measures limits of agreement
+
+14. No reference package: implemented from Bland and Altman (1999, 2007) and checked against the same formulas with R's
+    lm and aov (`oracle/loamore.R` → `loaMore`, 16 cases). First comparison: all at 1e-12. The edge check at 2^±1000
+    gave NaN (the sums of squares overflow); the data are now scaled by one power of 2 first. lme4's REML components
+    of the differences are in the fixture: equal to the ANOVA ones for the balanced case (`bal`), different for the
+    unbalanced ones (as expected), 0 for the case with MSB < MSW.
