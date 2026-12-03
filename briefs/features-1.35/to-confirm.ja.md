@@ -19,7 +19,7 @@
 | A4 | **TOSTER の boot_t_TOST** | 統合の後に、外部の読み手の答えを R の出力で確かめて `bootTTOST` として実装した (再標本・反復値・区間・t 検定は TOSTER と同じ、p 値は Efron-Tibshirani の統計量で TOSTER と違う)。Choices は E4 の 6〜11、報告は A15 | (以前の選択肢: 見送り、または TOSTER の p 値を名乗らない独自の関数) | E4 を参照 |
 | A5 | **emmPlotData の列の既存の違い** (1.23.0 から): df Inf でも区間の列が lower.CL・upper.CL (R は asymp.LCL・asymp.UCL)、type "response" の SE が逆変換した SE (R の plot のデータは線形予測子の SE) | 直していない。差異 DB の D1049 に記録 | R に合わせて直す | 直すと既存の利用者の列名と SE の値が変わる (互換性の変化。CHANGELOG の Changed に書く) |
 | A6 | **反復測定の一致限界の信頼区間 (Zou 2013 の MOVER)** | 実装した (I8) | — | — |
-| A7 | **mcr の PBequi・TS の解析的な区間** | 外部の読み手の答え (experiments/papers135-chatgpt-answer.md の項目 1) を土台に、エージェントが R の出力で細部を詰めている | — | 結果で E2 の mcr 2・mcr 7 を書き直す |
+| A7 | **mcr の PBequi・TS の解析的な区間** | 実装した (I15) | — | — |
 | A8 | **TOSTER の vignette "robustTOST" を読んだこと** | diag3 のエージェントが依頼文で伝えられた許可により本文だけ読んだ (R/ や関数本体は読んでいない) | (方針の確認だけ) | クリーンルームの記録としての確認 |
 | A9 | **R の誤りの疑い (r-bug、suspected) の報告** | 報告していない。候補: D0644 (cmprsk crr の cengroup の分散)、D1051 (lme4 の boot の θσ)、D1053 (lme4 simulate の newdata の試行回数)、D1064 (metafor の GEN 1 列の AIC)、D1067 (pROC の対応のない Venkatraman の割合)、D1068 (pROC ci.coords の omit)、D1069 (mcr PaBaLarge の未定義の区間)、D1076 (powerSurvEpi のパイロットの最初の時間)、D0663 への追記 (exact2x2 の errbound 0、既存の報告 R039 と同じ不具合の別の現れの可能性)。TOSTER の符号 (D1072) は design-choice にした | どれを報告するか選び、`report new` で下書き (送るのはユーザーが別 LLM で) | 報告するなら差異 DB の reports と STATUS が増える |
 | A10 | **NEW-diag2-4 の分類** (wilcoxTOST の mu と符号) | design-choice (D1072)。TOSTER の対応あり・1 標本の rb の符号は R の誤りの可能性もある | r-bug (suspected) に分けて報告候補にする | 分類と STATUS の数が変わる |
@@ -117,7 +117,7 @@
 | # | 決めた内容 | 推奨の理由 | 別の選択肢 | 影響 |
 |---|---|---|---|---|
 | mcr 1 | 5 つの方法をすべて `mcreg` に。`nBins` 既定 1e6、上限 1e8 | mcr と同じ | 別の関数 | なし |
-| mcr 2 | PBequi・TS の解析的区間は出さない (既定はジャックナイフ、ブートストラップ t も拒む) | 式が手に入らない (A7) | 近似の式で出す | 区間の既定 |
+| mcr 2 | (I15 で置き換え) PBequi・TS の解析的区間を出し既定に | — | — | — |
 | mcr 3 | PaBaLarge の区間が定義されない所は ±Inf と警告 | mcr は意味のない値 (D1069) | mcr と同じ | なし |
 | mcr 4 | WLinReg は 0 をエラー (負は受け付ける) | mcr と同じ | なし | なし |
 | mcr 5 | PaBaLarge は nBins ≤ 2^24 なら数えるだけ | 速さ | なし | なし |
@@ -217,10 +217,11 @@
 | I12 | lmer の jointTests の (confounded) の df2: 推定できる部分の基底を R と同じ Householder の補空間に (6.29 → R の 6.52、D1047 を書き直し)。丸めは模倣しない (emmeans の Choice 35) | R と 2 桁で一致 |
 | I13 | jointTests の効果を R の規則に (y ~ A:x で A・x・A:x)。共変量の入れ子 (2 値以上の共変量を項の規則で入れ子に) と、proportional・outer の重みを入れ子の中で数える (Choice 33・36) | 14 の表と R が一致 |
 | I14 | 反事実の SE と事前の重み (D1046): 答えの規則は R と一部しか合わず、デルタ法の SE のまま (Choice 34) | 未解明 |
+| I15 | mcreg の PBequi・TS の解析的な区間 (Dufey 2020 を mcr と同じく)。両方の係数を出し、2 つの既定の区間を解析的に (重みつき Deming 以外はすべて解析的が既定)。`xmean` と再標本の解析的な SE も返す。入れ子でない bootstrap-t は拒む (mcrfix の Choices 1〜8、methodcomparison-behaviour.md の「1.35.0 (mcrfix)」) | 同順位の曖昧でない 59 件が mcr と 1e-15。x の同順位のある TS・小数の多くの同順位などは違い (D1086) |
+| I16 | mcr の既定の Theil-Sen (methodlarge = TRUE) が傾きの中央値を外す: R の誤りと確定 (D1087、mcr の methodlarge = FALSE と比べて)。報告の候補 (A9 と同じく推奨は送らない) | 実験 feat135-mcrfix1 |
 
 
-依頼 4 の項目 5〜7 は I9〜I11、項目 8 は I7。項目 1〜4 は I12〜I14。依頼 5 の項目 1 (mcr の PBequi・TS の
-解析的な区間) は未照合: 答えに順序統計量の順位などの細部がなく、R の出力で詰める作業が要る。
+依頼 4 の項目 5〜7 は I9〜I11、項目 8 は I7。項目 1〜4 は I12〜I14。依頼 5 の項目 1 は I15・I16、項目 2 は I8。
 
 ## H. 1.34.1 側の変更 (dev/check-1.35、コミット 9d6c7281。c1d7b468 でこの枝に取り込み済み)
 

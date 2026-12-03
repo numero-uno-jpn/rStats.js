@@ -6214,8 +6214,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`mcreg`** (mcr's `mcreg`) is one function with the options in camelCase and `confLevel` (= 1 - mcr's `alpha`); the\n  result has `intercept` and `slope` as `{ estimate, se, confInt }` (mcr's `@para`), `xmean`, `weights` (`@weight`),\n  `jackknife` (`@B0jack`, `@B1jack`), `bootstrap` (`@B0`, `@B1`, `@sigmaB0`, `@sigmaB1`, `@glob.sigma`, `@nsamples`) and,\n  for Passing-Bablok, `cusum` with mcr's `calcCUSUM` statistic (`nPos`, `nNeg`, `maxCusum`; not the path). The\n  default interval is `\"analytical\"` (`\"jackknife\"` for weighted Deming), not mcr's random bootstrap with 999\n  resamples; the bootstrap with `rngSeed` gives mcr's resamples for the same `rng.seed` (R's stream), and without it\n  draws from the current stream. Every method of mcr (from 1.35.0 also `LinReg`, `WLinReg`, `PaBaLarge` with `nBins`, `PBequi` and `TS`); for `PBequi` and `TS` the point estimates are mcr's but mcr's analytical interval (from Dufey's 2020 variance estimates) is not offered, so their default interval is the jackknife and the bootstrap-t interval is refused, and mcr's \"center of gravity\" (@xmean) and its resamples' analytical standard errors are not returned. No names of the methods or samples. Passing-Bablok's slope at an odd position\n  is dy/dx itself (mcr: tan(atan(dy/dx)), a few ulps off, 0.99999999999999989 for 1); for a slope of exactly 1 this\n  can change the CUSUM, where mcr's residuals of the points on the line are tiny positive numbers and here 0 (6\n  points above the line and a maximum of 0 in mcr, 1 and 0 here, for x = 1..6, y = 1..5, 6.5). Where Passing-Bablok's\n  interval is not defined (too few points, always for n <= 4) the limits are -Inf and Inf as in mcr, with a warning\n  (mcr gives none). Data with a Deming covariance of 0 are an error (mcr: NaN), and so are 2 or fewer pairs, constant\n  x or y, infinite values, a negative value for Passing-Bablok and a value that is not positive for weighted Deming\n  (mcr's restrictions, with rStats.js's messages). The 1e-12 tie rule of Passing-Bablok is applied to the data\n  scaled by a power of 2 (the same ties; mcr's rule overflows near the largest doubles). Weighted Deming stops as mcr\n  (an absolute threshold, `iterMax`, the warning \"no konvergence after ... iterations\" with mcr's spelling), so it\n  is not exactly invariant to the units of the data.",
-        "ja": "- **`mcreg`** (mcr の `mcreg`) は 1 つの関数で、オプションは camelCase、`alpha` の代わりに `confLevel` (= 1 - mcr の\n  `alpha`) です。結果は `intercept` と `slope` を `{ estimate, se, confInt }` (mcr の `@para`) として持ち、`xmean`、\n  `weights` (`@weight`)、`jackknife` (`@B0jack`、`@B1jack`)、`bootstrap` (`@B0`、`@B1`、`@sigmaB0`、`@sigmaB1`、\n  `@glob.sigma`、`@nsamples`)、Passing-Bablok では mcr の `calcCUSUM` の統計量を `cusum` (`nPos`、`nNeg`、`maxCusum`。\n  累積和の列は返さない) として持ちます。既定の区間は mcr の 999 個の再標本による乱数のブートストラップではなく\n  `\"analytical\"` (重みつき Deming では `\"jackknife\"`) です。`rngSeed` を与えたブートストラップは、同じ `rng.seed` の\n  mcr と同じ再標本 (R の乱数列) になり、与えなければ現在の乱数列から引きます。mcr のすべての方法があります (1.35.0 から `LinReg`、`WLinReg`、`nBins` つきの `PaBaLarge`、`PBequi`、`TS` も)。`PBequi` と `TS` の点推定値は mcr と同じですが、mcr の解析的な区間 (Dufey 2020 の分散の推定による) は提供しないため、既定の区間はジャックナイフで、ブートストラップ t 区間は拒み、mcr の「重心」(@xmean) と再標本の解析的な標準誤差は返しません。測定法や標本の名前はありません。Passing-Bablok の奇数位置の傾きは dy/dx そのものです (mcr は tan(atan(dy/dx)) で数 ulp ずれ、1 が\n  0.99999999999999989 になる)。傾きがちょうど 1 のとき、これで CUSUM が変わることがあります。mcr では直線上の点の残差が\n  ごく小さい正の数になり、ここでは 0 です (x = 1..6、y = 1..5, 6.5 で、直線より上の点が mcr では 6 個で最大値 0、ここでは\n  1 個で 0)。Passing-Bablok の区間が定まらないとき (点が少ない。n <= 4 では常に) は mcr と同じく限界を -Inf と Inf に\n  し、警告を出します (mcr は出さない)。Deming の共分散が 0 のデータはエラーです (mcr は NaN)。組が 2 以下、x か y が\n  一定、無限大の値、Passing-Bablok での負の値、重みつき Deming での正でない値もエラーです (mcr の制限を rStats.js の\n  メッセージで)。Passing-Bablok の 1e-12 の同順位の規則は 2 の冪で正規化したデータに適用します (同順位は同じ。mcr の\n  規則は最大の倍精度数の近くでオーバーフローする)。重みつき Deming は mcr と同じく止めます (絶対的な閾値、`iterMax`、\n  mcr の綴りのままの警告 \"no konvergence after ... iterations\")。そのため、データの単位に対して厳密には不変では\n  ありません。"
+        "en": "- **`mcreg`** (mcr's `mcreg`) is one function with the options in camelCase and `confLevel` (= 1 - mcr's `alpha`); the\n  result has `intercept` and `slope` as `{ estimate, se, confInt }` (mcr's `@para`), `xmean`, `weights` (`@weight`),\n  `jackknife` (`@B0jack`, `@B1jack`), `bootstrap` (`@B0`, `@B1`, `@sigmaB0`, `@sigmaB1`, `@glob.sigma`, `@nsamples`) and,\n  for Passing-Bablok, `cusum` with mcr's `calcCUSUM` statistic (`nPos`, `nNeg`, `maxCusum`; not the path). The\n  default interval is `\"analytical\"` (`\"jackknife\"` for weighted Deming), not mcr's random bootstrap with 999\n  resamples; the bootstrap with `rngSeed` gives mcr's resamples for the same `rng.seed` (R's stream), and without it\n  draws from the current stream. Every method of mcr (from 1.35.0 also `LinReg`, `WLinReg`, `PaBaLarge` with `nBins`, `PBequi` and `TS`); `PBequi` and `TS` also have mcr's analytical interval (Dufey 2020), the default; `xmean` is mcr's \"center of gravity\" (@xmean, the x of least variance) and the resamples' `sigmaIntercept`, `sigmaSlope` their analytical standard errors; the bootstrap-t interval needs nested resamples. No names of the methods or samples. Passing-Bablok's slope at an odd position\n  is dy/dx itself (mcr: tan(atan(dy/dx)), a few ulps off, 0.99999999999999989 for 1); for a slope of exactly 1 this\n  can change the CUSUM, where mcr's residuals of the points on the line are tiny positive numbers and here 0 (6\n  points above the line and a maximum of 0 in mcr, 1 and 0 here, for x = 1..6, y = 1..5, 6.5). Where Passing-Bablok's\n  interval is not defined (too few points, always for n <= 4) the limits are -Inf and Inf as in mcr, with a warning\n  (mcr gives none). Data with a Deming covariance of 0 are an error (mcr: NaN), and so are 2 or fewer pairs, constant\n  x or y, infinite values, a negative value for Passing-Bablok and a value that is not positive for weighted Deming\n  (mcr's restrictions, with rStats.js's messages). The 1e-12 tie rule of Passing-Bablok is applied to the data\n  scaled by a power of 2 (the same ties; mcr's rule overflows near the largest doubles). Weighted Deming stops as mcr\n  (an absolute threshold, `iterMax`, the warning \"no konvergence after ... iterations\" with mcr's spelling), so it\n  is not exactly invariant to the units of the data.",
+        "ja": "- **`mcreg`** (mcr の `mcreg`) は 1 つの関数で、オプションは camelCase、`alpha` の代わりに `confLevel` (= 1 - mcr の\n  `alpha`) です。結果は `intercept` と `slope` を `{ estimate, se, confInt }` (mcr の `@para`) として持ち、`xmean`、\n  `weights` (`@weight`)、`jackknife` (`@B0jack`、`@B1jack`)、`bootstrap` (`@B0`、`@B1`、`@sigmaB0`、`@sigmaB1`、\n  `@glob.sigma`、`@nsamples`)、Passing-Bablok では mcr の `calcCUSUM` の統計量を `cusum` (`nPos`、`nNeg`、`maxCusum`。\n  累積和の列は返さない) として持ちます。既定の区間は mcr の 999 個の再標本による乱数のブートストラップではなく\n  `\"analytical\"` (重みつき Deming では `\"jackknife\"`) です。`rngSeed` を与えたブートストラップは、同じ `rng.seed` の\n  mcr と同じ再標本 (R の乱数列) になり、与えなければ現在の乱数列から引きます。mcr のすべての方法があります (1.35.0 から `LinReg`、`WLinReg`、`nBins` つきの `PaBaLarge`、`PBequi`、`TS` も)。`PBequi` と `TS` は mcr の解析的な区間 (Dufey 2020) も持ち、既定の区間です。`xmean` は mcr の「重心」(@xmean、分散が最小になる x)、再標本の `sigmaIntercept`・`sigmaSlope` は解析的な標準誤差です。ブートストラップ t 区間は入れ子の再標本のときだけです。測定法や標本の名前はありません。Passing-Bablok の奇数位置の傾きは dy/dx そのものです (mcr は tan(atan(dy/dx)) で数 ulp ずれ、1 が\n  0.99999999999999989 になる)。傾きがちょうど 1 のとき、これで CUSUM が変わることがあります。mcr では直線上の点の残差が\n  ごく小さい正の数になり、ここでは 0 です (x = 1..6、y = 1..5, 6.5 で、直線より上の点が mcr では 6 個で最大値 0、ここでは\n  1 個で 0)。Passing-Bablok の区間が定まらないとき (点が少ない。n <= 4 では常に) は mcr と同じく限界を -Inf と Inf に\n  し、警告を出します (mcr は出さない)。Deming の共分散が 0 のデータはエラーです (mcr は NaN)。組が 2 以下、x か y が\n  一定、無限大の値、Passing-Bablok での負の値、重みつき Deming での正でない値もエラーです (mcr の制限を rStats.js の\n  メッセージで)。Passing-Bablok の 1e-12 の同順位の規則は 2 の冪で正規化したデータに適用します (同順位は同じ。mcr の\n  規則は最大の倍精度数の近くでオーバーフローする)。重みつき Deming は mcr と同じく止めます (絶対的な閾値、`iterMax`、\n  mcr の綴りのままの警告 \"no konvergence after ... iterations\")。そのため、データの単位に対して厳密には不変では\n  ありません。"
       },
       "functions": [
         "cusum",
@@ -6257,6 +6257,104 @@
         "topic:scale",
         "topic:ties",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1087",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **mcreg with \"TS\" and slopes in the thousands:** mcr's default quasilinear algorithm (methodlarge = TRUE) can miss the median of the pairwise slopes: with y × 1000 on 20 points it returns tan of the mean angle of the 94th and 95th of 190 slopes (1147.116) instead of the 95th and 96th (1158.043, which methodlarge = FALSE also gives). rStats.js gives the median.",
+        "ja": "- **傾きが数千の大きさの \"TS\" の mcreg:** mcr の既定の準線形のアルゴリズム (methodlarge = TRUE) は、2 点間の傾きの中央値を外すことがあります。20 点で y を 1000 倍すると、190 個の傾きの 95 番目と 96 番目 (1158.043。methodlarge =FALSE もこれ) ではなく 94 番目と 95 番目の平均角の tan (1147.116) を返します。rStats.js は中央値を返します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R's output: mcr's two Theil-Sen algorithms disagree (methodlarge FALSE gives the median of the 190 pairwise slopes, TRUE the mean angle of the 94th and 95th); experiments/feat135-mcrfix1.json, r20big"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-mcrfix-log.md",
+        "test/fixtures/mcregEqui.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:mcr"
+      ]
+    },
+    {
+      "id": "D1086",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **mcreg with \"PBequi\" and \"TS\", analytical interval** (mcr's Dufey 2020 standard errors): the same values as mcr where the ties are unambiguous. Where mcr's slope SE is 0 (both ends of the interval at one slope, as with 4 or 5 points or an exact line), an end is a vertical pair (mcr: tan(π/2) = 1.6e16 as a slope) or the intercept's SE is NaN, rStats.js gives SE NaN and the limits -Inf and Inf with a warning. Theil-Sen with ties in x counts those pairs as concordant (mcr does so in most but not all cases), and with many tied slopes in decimals rStats.js treats ties exactly where mcr's rounding sees some of them only. The resamples' SEs with repeated points agree only in part, so the bootstrap-t interval without nested resamples is refused.",
+        "ja": "- **\"PBequi\" と \"TS\" の mcreg の解析的な区間** (mcr の Dufey 2020 による標準誤差): 同順位が曖昧でない所ではmcr と同じ値です。mcr の傾きの SE が 0 になる所 (区間の両端が同じ傾き。4 点や 5 点、ちょうど 1 直線のデータ)、端が垂直の対の所 (mcr は tan(π/2) = 1.6e16 を傾きとする)、切片の SE が NaN の所では、rStats.js は SE を NaN、限界を-Inf と Inf にして警告を出します。x に同順位のある Theil-Sen ではその対を一致対と数え (mcr も多くの場合そうするが、すべてではない)、小数で同じ傾きが多いデータでは同順位を厳密に扱います (mcr の丸めはその一部しか見ない)。重複点を含む再標本の SE は一部しか合わないため、入れ子でない bootstrap-t 区間は拒みます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-mcrfix-log.md",
+        "test/fixtures/mcregEqui.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:mcr",
+        "topic:intervals",
+        "topic:output",
+        "topic:random",
+        "topic:ties"
       ]
     },
     {

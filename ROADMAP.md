@@ -102,10 +102,8 @@ out and why. The main ones:
 - **Survival**: the martingale, deviance, Schoenfeld and partial residuals through `coxphResiduals` (the score and
   dfbeta residuals are in 1.35.0); `scale` of the curves of a Cox fit.
 - **Diagnostic accuracy and agreement**: pROC's `ci.thresholds`, `ci.se`, `ci.sp`, the inputs sensitivity and
-  specificity of `coords` and `ci.coords`, smoothing by `fitdistr` or `logcondens`; the analytical intervals of mcr's
-  PBequi and TS (Dufey 2020's variance estimates, which neither the help nor the available papers give); TOSTER's
-  `boot_log_TOST` (not started; `boot_t_TOST` is `bootTTOST` in 1.35.0); confidence intervals of the repeated-measures
-  limits of agreement (Zou 2013: the paper is not at hand and no R package of the reference set has them).
+  specificity of `coords` and `ci.coords`, smoothing by `fitdistr` or `logcondens`; TOSTER's `boot_log_TOST` (not started;
+  `boot_t_TOST` is `bootTTOST` in 1.35.0).
 
 ## Out of scope
 

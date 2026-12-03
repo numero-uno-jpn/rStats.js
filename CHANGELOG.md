@@ -122,6 +122,10 @@ published formulas computed in R); the differences from R are entries of the dat
     simple random sampling (epiR's `epi.sssimpleestb`, `epi.sssimpleestc`).
 - `blandAltmanRepeated`: Zou's (2013) MOVER intervals of the limits (`lowerLimitConfInt`, `upperLimitConfInt`, option
   `confLevel`), for the "constant" design and for the "varying" one with Zou's estimates (option `method: "zou"`).
+- `mcreg`: the analytical intervals of equivariant Passing-Bablok and Theil-Sen (`methodReg` "PBequi", "TS"), Dufey's
+  (2020) standard errors as mcr computes them (now the default `methodCi` for these two); `xmean` is mcr's point of least
+  variance and the bootstrap's resample SEs are the analytical ones. Undefined intervals (too few distinct slopes) are
+  -Inf to Inf with a warning; Theil-Sen with tied x and decimal data with many ties can differ from mcr (rounding).
 
 ### Changed
 

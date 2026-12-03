@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1085 件 (箇条書き 643、表の行 442)、報告 67 件。
+項目 1087 件 (箇条書き 645、表の行 442)、報告 67 件。
 
 ## 分類ごと
 
@@ -10,8 +10,8 @@
 |---|---|---|
 | `r-inaccurate` | 172 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 286 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 71 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 471 | rStats.js の設計上の選択 |
+| `r-bug` | 72 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 472 | rStats.js の設計上の選択 |
 | `matched` | 47 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 28 | rStats.js にない R の機能 |
 | `note` | 10 | 背景の説明 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1006 | 該当しない |
+| `n/a` | 1007 | 該当しない |
 | `suspected` | 30 | 疑い |
-| `confirmed` | 42 | 確定 |
+| `confirmed` | 43 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1085 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1087 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 173 | 139 | 19 | 13 | 1 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 203 | 2 | 4 | 4 | 190 |  |  | 3 |
+| 意図的な違い | 205 | 2 | 4 | 5 | 191 |  |  | 3 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 |  |  | 1 | 15 |  | 12 |  |
 | 競合リスク | 11 |  |  | 1 | 10 |  |  |  |
@@ -82,7 +82,7 @@
 | 特殊関数 (`special-functions`) | 29 | 8 | 16 |  | 1 | 4 |  |  |
 | 記述統計 (`descriptive-statistics`) | 39 | 5 | 14 |  | 17 | 3 |  |  |
 | データフレーム (`data-frames`) | 11 |  |  | 1 | 8 |  | 2 |  |
-| 検定 (`hypothesis-tests`) | 147 | 36 | 38 | 16 | 46 | 9 | 1 | 1 |
+| 検定 (`hypothesis-tests`) | 149 | 36 | 38 | 17 | 47 | 9 | 1 | 1 |
 | 多重比較 (`multiple-comparisons`) | 23 | 4 | 4 | 1 | 12 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 36 | 7 | 15 | 5 | 9 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 24 | 6 | 4 | 3 | 10 |  | 1 |  |
@@ -140,6 +140,7 @@
 | `coxme` | 5 |  | 1 | 1 | 3 |  |  |  |
 | `expm` | 5 |  | 3 | 1 | 1 |  |  |  |
 | `irr` | 5 | 2 | 1 |  | 2 |  |  |  |
+| `mcr` | 5 | 1 |  | 2 | 2 |  |  |  |
 | `numDeriv` | 5 |  | 2 |  | 2 |  | 1 |  |
 | `pracma` | 5 | 1 | 4 |  |  |  |  |  |
 | `qcc` | 5 |  | 1 |  | 4 |  |  |  |
@@ -153,7 +154,6 @@
 | `deSolve` | 3 |  | 1 |  |  | 1 | 1 |  |
 | `e1071` | 3 | 1 | 2 |  |  |  |  |  |
 | `glmnet` | 3 |  |  |  | 3 |  |  |  |
-| `mcr` | 3 | 1 |  | 1 | 1 |  |  |  |
 | `polycor` | 3 | 1 | 2 |  |  |  |  |  |
 | `cobalt` | 2 |  |  |  | 2 |  |  |  |
 | `coin` | 2 | 1 |  |  | 1 |  |  |  |
@@ -187,18 +187,18 @@
 | `cancellation` | 62 | 引き算や近い値による桁落ち | 27 | 12 |  | 18 | 3 |  | 2 |
 | `overflow` | 251 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 30 | 164 |  | 56 | 1 |  |  |
 | `scale` | 135 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 11 | 82 | 1 | 41 |  |  |  |
-| `ties` | 51 | 同順位 | 2 | 7 | 6 | 27 | 5 | 3 | 1 |
+| `ties` | 52 | 同順位 | 2 | 7 | 6 | 28 | 5 | 3 | 1 |
 | `degenerate` | 154 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 13 | 34 | 10 | 84 | 9 | 1 | 3 |
 | `missing` | 61 | 欠測値 (データの NA・NaN) | 1 | 14 | 4 | 36 | 3 | 2 | 1 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 150 | 入力の検査: 一方でエラー、他方で通るもの | 4 | 17 | 10 | 109 | 9 | 1 |  |
 | `convergence` | 160 | 反復と最適化: 止まる所、最大点、初期値 | 33 | 30 | 9 | 71 | 9 | 3 | 5 |
-| `random` | 90 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 8 | 10 | 8 | 57 | 2 | 5 |  |
+| `random` | 91 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 8 | 10 | 8 | 58 | 2 | 5 |  |
 | `exact` | 45 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
 | `large` | 49 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 9 | 2 | 29 | 1 |  |  |
 | `interface` | 61 | 入出力: 名前、引数、オプション、結果の形 | 1 | 5 | 2 | 47 | 4 | 2 |  |
-| `output` | 139 | メッセージ、警告、表示、ラベル | 4 | 28 | 8 | 88 | 7 | 2 | 2 |
-| `intervals` | 98 | 信頼区間と予測区間 | 8 | 19 | 15 | 45 | 6 | 5 |  |
+| `output` | 140 | メッセージ、警告、表示、ラベル | 4 | 28 | 8 | 89 | 7 | 2 | 2 |
+| `intervals` | 99 | 信頼区間と予測区間 | 8 | 19 | 15 | 46 | 6 | 5 |  |
 | `p-values` | 89 | p 値と検定統計量 | 18 | 13 | 9 | 43 | 6 |  |  |
 | `r-version` | 48 | R やパッケージの版による | 15 | 9 | 8 | 11 | 4 |  | 1 |
 | `platform` | 7 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  |  | 6 | 1 |  |  |
@@ -235,7 +235,7 @@
 | 1.33.0 | 13 | 1 | 1 | 3 | 7 |  | 1 |  |
 | 1.34.0 | 52 | 5 | 9 | 3 | 26 | 1 | 2 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
-| 1.35.0 | 45 | 14 | 8 | 9 | 14 |  |  |  |
+| 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -342,6 +342,7 @@
 | D1014 | 疑い | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE)) の頑健なスコア検定 — 初期値でのスコア残差に offset を含めない (1.34.1 … |
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
 | D1082 | 疑い | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
+| D1087 | 確定 | mcr |  | 傾きが数千の大きさの "TS" の mcreg: mcr の既定の準線形のアルゴリズム (methodlarge = TRUE) は、2 点間の傾きの中央値を外すことがあります。20 点で y を 1000 … |
 | D1069 | 疑い | mcr |  | 点の少ない "PaBaLarge" の mcreg (1.35.0): Passing-Bablok の順位区間が定義されない所で、mcr の階級版は数え上げの外を読み、意味のない限界を返します (4 点で、傾き … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
 | D0631 | 確定 | survival |  | id のある区切りの時刻と survival 3.8-12 より前の版: 計数過程データで id を指定したとき、同じ被験者の次の行が始まる時刻で終わる行は、打ち切りでも曲線の時刻でもありません。survival … |
@@ -448,6 +449,7 @@
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
+- D1087 r-bug (confirmed) without a report: - **mcreg with "TS" and slopes in the thousands:** mcr's default quasilinear alg
 - D1069 r-bug (suspected) without a report: - **mcreg with "PaBaLarge" and too few points** (1.35.0): where Passing-Bablok's
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
 - D0644 r-bug (suspected) without a report: - **crr with cengroup, the variance** (1.35.0; before it `cengroup` was refused)

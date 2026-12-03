@@ -92,9 +92,8 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 - **生存時間解析**: `coxphResiduals` のマルチンゲール・逸脱度・Schoenfeld・partial の残差 (スコア残差と dfbeta 残差は
   1.35.0)。Cox の当てはめの曲線の `scale`。
 - **診断の精度と一致**: pROC の `ci.thresholds`・`ci.se`・`ci.sp`、`coords`・`ci.coords` の input sensitivity/specificity、
-  `fitdistr`・`logcondens` による平滑化。mcr の PBequi・TS の解析的な区間 (Dufey 2020 の分散の推定。ヘルプにも手に入る論文にも
-  ない)。TOSTER の `boot_log_TOST` (未着手。`boot_t_TOST` は 1.35.0 の `bootTTOST`)。反復測定の
-  一致限界の信頼区間 (Zou 2013: 論文が手元になく、参照の R パッケージにもない)。
+  `fitdistr`・`logcondens` による平滑化。TOSTER の `boot_log_TOST` (未着手。`boot_t_TOST` は 1.35.0 の
+  `bootTTOST`)。
 
 ## 対象外
 
