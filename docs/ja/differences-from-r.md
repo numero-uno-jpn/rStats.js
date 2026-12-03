@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (70)
+- [R の誤り](#r-bug) (71)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (285)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (171)
-- [意図的な違い](#design-choice) (471)
+- [意図的な違い](#design-choice) (472)
 - [R に合わせた挙動](#matched) (46)
 - [対応していないもの](#unsupported) (28)
 - [補足](#note) (10)
@@ -78,6 +78,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0943 | 1.33.0 | R の free1way と options(contrasts) | Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752対 1.504)。係数とほかの統計量は変わりません。検定統計量が群の符号化に左右されるべきではありません。rStats.js には全体の対比の設定がありません。 | R: R 本体; R の誤り: 疑い; 報告: R062 |
 | D1067 | 1.35.0 | roc.test の対応のない Venkatraman の検定 | (`method: "venkatraman"` の `rocTest`、1.35.0): pROC は症例の割合を (m₁ + m₂)/(N₁ + N₂) でなく (m₁ + m₂)/(2 N₁) でまとめるため、大きさの違う曲線ではどちらを先に渡すかで統計量が変わります (ある 1 組の 2 つの順で 0.1920 と 0.1639。正しい割合ではどちらも 0.1866)。rStats.js は (m₁ + m₂)/(N₁ + N₂) を使います。N₁ = N₂ なら pROC と同じ値です。 | R: pROC; R の誤り: 疑い |
 | D1068 | 1.35.0 | 最良の閾値での ci.coords | (`ciCoords`、1.35.0): best.policy = "omit" で pROC は反復の列をずらします (警告 "'drop' argument will be ignored"、特異度の区間 [0.5, 1, 8])。rStats.js はヘルプのとおりその反復を除き、警告 "NA value(s) produced during bootstrap were ignored." を返します。最良の閾値の同順位は coords と同じく厳密に見つけるため、pROC の丸めた基準が同順位を見落とす反復では別の閾値になることがあります ("random" のある件で下限 −0.31 に対して −0.229)。層別しない反復で対照か症例がないものは同じ警告で除きます (pROC は ci.auc と同じく停止します)。 | R: pROC; R の誤り: 疑い |
+| D1082 | 1.35.0 | `bootTTOST` | (TOSTER の `boot_t_TOST`、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム 16.2。TOSTER の vignette が引くもの)。TOSTER 0.8.6 は各再標本の分散を、その再標本の平均ではなく帰無仮説へずらした平均 (2 標本では x̄* − x̄ + z̄、1 標本と対では x̄* − x̄) のまわりで取るため、どの再標本の分散にも n(x̄ − z̄)²/(n − 1) または n x̄²/(n − 1) が加わります: p 値が 1 標本や対の位置に依存し (0 から遠いと再標本の統計量が 0 へ縮む: 平均 5.5 の 1 標本で限界 5 と 6 なら、試した 4 つの seed のどれでも両方の限界の p 値が 0。同じデータを −5.5 ずらし限界を −0.5 と 0.5 にすると、seed 12、R = 50 で下側の限界の p 値は 0.02)、2 標本では観測の差に依存します。再標本 (TOSTER と同じ方法で抽出し、同じ seed で同じもの)、反復値、区間、t 検定は TOSTER と同じで、違うのは p 値だけです。 | R: TOSTER; R の誤り: 疑い; 報告: R067 |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -1114,6 +1115,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0979 | 1.34.0 | 結果が定義されない退化したデータはエラーにします | (R は NaN・Inf か、反復の止まった点を返す場合でも。1.34.0 の退化データの照合で見つけたもの。それまでのものは D0401): 観測のない応答水準のある `polr` (その切断点が識別されない。R は fit を返す)、1 クラスターで exchangeable の作業相関の `geeglm` (特異。R のサンドイッチは 0) と応答が定数の `geeglm` (R は標準誤差 NaN)、計数がすべて 0 の Poisson の `glmnet` (R は収束せず、警告付きで空のモデルを返す)、応答が定数の `betareg` (R は要約で失敗)、分離したデータの `glmer`、どの群も成功 0 か成功だけの `propTest` (R は NaN。`propTrendTest` と同じ)、変量効果の推定法で推定値の分散 (sampling variance) が 0 の研究がある `rma` (metafor は REML と HE を警告付きで当てはめる)、事象のない、または事象だけの `metapropGlmm`、相関 ±1 (ZCOR。R は Inf に併合) か n = 3 の研究がある `metacor`、群内の併合分散 0 か残差自由度 0 の `scheffeTest`・`williamsTest` (`tukeyTest`・`dunnettTest` と同じ。R は Inf と p 0、または NaN)、対照か症例が 2 未満の DeLong の分散・区間・共分散 (`varRoc`・`ciAuc`・`covRoc`。pROC は NA)、`sigma` = 0 の `epiSssupc` (epiR は n = 0)、応答が定数の `getInitial` (どの自己開始モデルでも。R の SSlogis も止まる。形が識別できない)。 | 効果量・検出力・標本サイズ, メタ分析, 混合モデル, 多重比較, 回帰; R: MASS, PMCMRplus, R 本体, betareg, epiR, geepack, glmnet, lme4, meta, metafor, pROC |
 | D0992 | 1.34.0 | 対立仮説の下の分散が 0 の `powerRocTest` | (AUC 0 か 1、完全な曲線。1 曲線・2 曲線・パラメータのどの形でも) は RangeError です ("the variance under the alternative is 0 (an AUC of 0 or 1): the power and the sample size are not defined")。pROC の power.roc.test は NaN (0 / 0) を返します。1.34.0 より前の rStats.js は極限 (検出力 1) を返していました。 | R: pROC |
 | D1072 | 1.35.0 | `wilcoxTOST` | (TOSTER の wilcox_TOST、1.35.0): mu は tTOST と同じく適用します (限界の検定は mu + low と mu + high、位置は mu を引いたもの。TOSTER は low と high そのものを検定します)。符号付き順位の効果量は x - y - mu (または x - mu) のもので、TOSTER の 2 標本の順位双列相関と一致確率の定義と同じく、x が y を上回るとき正です。TOSTER の対応ありの rb は y - x - mu の、1 標本の rb は mu なしの -x のものです (逆符号: x - y の符号付き順位で 0.556 の所が -0.556)。"logodds" を提供します (TOSTER は "'row.names' should specify one of the variables" で失敗します)。**`logTOST`** は 0 を拒み (TOSTER: "missing value where TRUE/FALSE needed")、NaN を除きます (TOSTER は失敗します)。 | R: TOSTER |
+| D1083 | 1.35.0 | `bootTTOST` | (TOSTER の `boot_t_TOST`、1.35.0): tTOST と同じく `mu` はどこでも効果から引きます (TOSTER は差そのものに対して限界を検定し、差に mu を足したものの SMD を与えます)。`glass` と `rmCorrection` は標準化した差に適用します (TOSTER の boot_t_TOST は受け取って無視します: ラベルも "Hedges's g(av)" と "Hedges's g(z)" のまま)。統計量が求まらない反復 (0/0) は警告を出して p 値から除きます (TOSTER では t 検定が止まります)。R は 2 や 3 でもよい (TOSTER はデータによって失敗します)。p 値の統計量は D1082。 | R: TOSTER |
 
 <a id="design-choice-multiple-comparisons"></a>
 

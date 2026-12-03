@@ -5856,6 +5856,130 @@
       ]
     },
     {
+      "id": "D1082",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`bootTTOST`** (TOSTER's `boot_t_TOST`, 1.35.0) studentizes each resample by its own standard error (Efron and Tibshirani 1993, algorithm 16.2, which TOSTER's vignette cites). TOSTER 0.8.6 takes each resample's variance about its mean moved to the null (x̄* − x̄ + z̄ for two samples, x̄* − x̄ for one sample and pairs) instead of about its own mean, which adds n(x̄ − z̄)²/(n − 1) or n x̄²/(n − 1) to every resample's variance: its p-values depend on the location of one sample or of pairs (far from 0 the resampled statistic shrinks toward 0: for one sample of mean 5.5 with the bounds 5 and 6 both bound p-values are 0 for each of the 4 seeds tried; the same data moved by −5.5 with the bounds −0.5 and 0.5 give 0.02 for the lower bound at seed 12, R = 50) and on the observed difference of two samples. The resamples (drawn as TOSTER, the same for the same seed), the replicates, the intervals and the t tests are TOSTER's; only the p-values differ.",
+        "ja": "- **`bootTTOST`** (TOSTER の `boot_t_TOST`、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム 16.2。TOSTER の vignette が引くもの)。TOSTER 0.8.6 は各再標本の分散を、その再標本の平均ではなく帰無仮説へずらした平均 (2 標本では x̄* − x̄ + z̄、1 標本と対では x̄* − x̄) のまわりで取るため、どの再標本の分散にも n(x̄ − z̄)²/(n − 1) または n x̄²/(n − 1) が加わります: p 値が 1 標本や対の位置に依存し (0 から遠いと再標本の統計量が 0 へ縮む: 平均 5.5 の 1 標本で限界 5 と 6 なら、試した 4 つの seed のどれでも両方の限界の p 値が 0。同じデータを −5.5 ずらし限界を −0.5 と 0.5 にすると、seed 12、R = 50 で下側の限界の p 値は 0.02)、2 標本では観測の差に依存します。再標本 (TOSTER と同じ方法で抽出し、同じ seed で同じもの)、反復値、区間、t 検定は TOSTER と同じで、違うのは p 値だけです。"
+      },
+      "functions": [
+        "bootTTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "TOSTER's p-values are reproduced in 180 of 180 two-sample, 59 of 59 paired and 58 of 58 one-sample calls and in the oracle's 53 cases (the two-sided one only where mu is not 0) by the statistic whose resample variance is about the null-shifted mean; moving one sample and its bounds by a constant changes TOSTER's p-values (oracle x8, x8 + 10, x8 - 5.5, seed 12), which a studentized statistic cannot do (experiments/feat135-boottost-log.md 1, 3, 7). The mechanism also from an outside reading of the source (experiments/feat135-boottost-chatgpt-answer.md); the judgement that it is an error is ours"
+      },
+      "reports": [
+        "R067"
+      ],
+      "evidence": [
+        "oracle/boottost.R",
+        "experiments/feat135-boottost-log.md",
+        "experiments/feat135-boottost-chatgpt-answer.md",
+        "test/bootTTOST.test.ts",
+        "test/bootTTOSTEdge.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35b.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:intervals",
+        "topic:p-values",
+        "topic:random"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1083",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`bootTTOST`** (TOSTER's `boot_t_TOST`, 1.35.0): as tTOST, `mu` is subtracted from the effect everywhere (TOSTER tests the bounds on the difference itself and gives the SMD of the difference plus mu); `glass` and `rmCorrection` apply to the standardised difference (TOSTER's boot_t_TOST accepts and ignores them: its labels stay \"Hedges's g(av)\" and \"Hedges's g(z)\"); a replicate with no statistic (0/0) is left out of the p-values with a warning (TOSTER's t test stops); R may be 2 or 3 (TOSTER fails for some data). The p-values' statistic: D1082.",
+        "ja": "- **`bootTTOST`** (TOSTER の `boot_t_TOST`、1.35.0): tTOST と同じく `mu` はどこでも効果から引きます (TOSTER は差そのものに対して限界を検定し、差に mu を足したものの SMD を与えます)。`glass` と `rmCorrection` は標準化した差に適用します (TOSTER の boot_t_TOST は受け取って無視します: ラベルも \"Hedges's g(av)\" と \"Hedges's g(z)\" のまま)。統計量が求まらない反復 (0/0) は警告を出して p 値から除きます (TOSTER では t 検定が止まります)。R は 2 や 3 でもよい (TOSTER はデータによって失敗します)。p 値の統計量は D1082。"
+      },
+      "functions": [
+        "bootTTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/boottost.R",
+        "experiments/feat135-boottost-log.md",
+        "experiments/feat135-boottost-chatgpt-answer.md",
+        "test/bootTTOST.test.ts",
+        "test/bootTTOSTEdge.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35b.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:degenerate",
+        "topic:output",
+        "topic:p-values"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
       "id": "D0500",
       "kind": "item",
       "section": {

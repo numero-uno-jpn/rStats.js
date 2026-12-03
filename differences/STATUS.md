@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1081 entries (641 list items, 440 table rows) and 66 reports.
+1083 entries (643 list items, 440 table rows) and 67 reports.
 
 ## By class
 
@@ -10,8 +10,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 171 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 285 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 70 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 471 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `r-bug` | 71 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 472 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 46 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 28 | a feature of R that rStats.js does not offer |
 | `note` | 10 | background or context, not a difference by itself |
@@ -20,15 +20,15 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1003 | not a question of a bug in R |
-| `suspected` | 30 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 1004 | not a question of a bug in R |
+| `suspected` | 31 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 41 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1081 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1083 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 172 | 138 | 19 | 13 | 1 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 261 | 8 | 231 | 13 | 9 |  |  |  |
-| Deliberate differences | 201 | 2 | 4 | 3 | 189 |  |  | 3 |
+| Deliberate differences | 203 | 2 | 4 | 4 | 190 |  |  | 3 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 |  |  | 1 | 15 |  | 12 |  |
 | Competing risks | 11 |  |  | 1 | 10 |  |  |  |
@@ -82,7 +82,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Special functions (`special-functions`) | 29 | 8 | 16 |  | 1 | 4 |  |  |
 | Descriptive statistics (`descriptive-statistics`) | 39 | 5 | 14 |  | 17 | 3 |  |  |
 | Data frames (`data-frames`) | 11 |  |  | 1 | 8 |  | 2 |  |
-| Hypothesis tests (`hypothesis-tests`) | 145 | 36 | 38 | 15 | 45 | 9 | 1 | 1 |
+| Hypothesis tests (`hypothesis-tests`) | 147 | 36 | 38 | 16 | 46 | 9 | 1 | 1 |
 | Multiple comparisons (`multiple-comparisons`) | 23 | 4 | 4 | 1 | 12 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 36 | 7 | 15 | 5 | 9 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 24 | 6 | 4 | 3 | 10 |  | 1 |  |
@@ -132,6 +132,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `effectsize` | 7 | 1 | 4 |  | 2 |  |  |  |
 | `Exact` | 7 | 2 |  | 1 | 1 | 3 |  |  |
 | `MASS` | 7 | 1 | 2 |  | 4 |  |  |  |
+| `TOSTER` | 7 | 1 | 1 | 1 | 4 |  |  |  |
 | `afex` | 6 |  | 3 |  | 3 |  |  |  |
 | `extraDistr` | 6 | 1 | 4 |  | 1 |  |  |  |
 | `forecast` | 6 |  |  | 1 | 3 |  |  | 2 |
@@ -142,7 +143,6 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `numDeriv` | 5 |  | 2 |  | 2 |  | 1 |  |
 | `pracma` | 5 | 1 | 4 |  |  |  |  |  |
 | `qcc` | 5 |  | 1 |  | 4 |  |  |  |
-| `TOSTER` | 5 | 1 | 1 |  | 3 |  |  |  |
 | `cmprsk` | 4 |  |  | 1 | 3 |  |  |  |
 | `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
@@ -188,18 +188,18 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 251 | overflow and underflow beyond the double range | 30 | 164 |  | 56 | 1 |  |  |
 | `scale` | 133 | invariance under the units: data scaled by powers of ten or two, a large common value | 10 | 81 | 1 | 41 |  |  |  |
 | `ties` | 51 | ties and tied ranks | 2 | 7 | 6 | 27 | 5 | 3 | 1 |
-| `degenerate` | 150 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 13 | 33 | 10 | 81 | 9 | 1 | 3 |
+| `degenerate` | 151 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 13 | 33 | 10 | 82 | 9 | 1 | 3 |
 | `missing` | 61 | missing values (NA, NaN in data) | 1 | 14 | 4 | 36 | 3 | 2 | 1 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 149 | checking of the input: what is an error in one and accepted in the other | 3 | 16 | 10 | 110 | 9 | 1 |  |
 | `convergence` | 161 | iterations and optimisers: where they stop, maxima, starting values | 33 | 30 | 9 | 72 | 9 | 3 | 5 |
-| `random` | 86 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 7 | 9 | 7 | 57 | 1 | 5 |  |
+| `random` | 87 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 7 | 9 | 8 | 57 | 1 | 5 |  |
 | `exact` | 45 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
 | `large` | 49 | large sizes: performance, memory, limits on sizes | 8 | 9 | 2 | 29 | 1 |  |  |
 | `interface` | 61 | the interface: names, arguments, options, the shape of results | 1 | 5 | 2 | 47 | 4 | 2 |  |
-| `output` | 139 | messages, warnings, printing and labels | 4 | 28 | 8 | 88 | 7 | 2 | 2 |
-| `intervals` | 97 | confidence and prediction intervals | 8 | 19 | 14 | 45 | 6 | 5 |  |
-| `p-values` | 87 | p-values and test statistics | 18 | 13 | 8 | 42 | 6 |  |  |
+| `output` | 140 | messages, warnings, printing and labels | 4 | 28 | 8 | 89 | 7 | 2 | 2 |
+| `intervals` | 98 | confidence and prediction intervals | 8 | 19 | 15 | 45 | 6 | 5 |  |
+| `p-values` | 89 | p-values and test statistics | 18 | 13 | 9 | 43 | 6 |  |  |
 | `r-version` | 49 | depends on the version of R or of the package | 15 | 9 | 8 | 12 | 4 |  | 1 |
 | `platform` | 7 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
@@ -235,7 +235,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.33.0 | 13 | 1 | 1 | 3 | 7 |  | 1 |  |
 | 1.34.0 | 52 | 5 | 9 | 3 | 26 | 1 | 2 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
-| 1.35.0 | 41 | 13 | 7 | 8 | 13 |  |  |  |
+| 1.35.0 | 43 | 13 | 7 | 9 | 14 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -307,6 +307,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R064 | meta | ROM and MLN with a mean of 0: the study is left out of Q and tau2 but counted in k | draft |  |  | D0962 |
 | R065 | R (stats4) | stats4: profile() of an mle fit with 'which' given by name fails with "subscript out of bounds" (a request: accept names, as confint does, or give a clear error) | draft |  |  | D0968 |
 | R066 | forecast | tsoutliers: the first pass is not monotone with adjacent outliers | withdrawn |  |  |  |
+| R067 | TOSTER | boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location) | candidate |  |  | D1082 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -340,6 +341,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1010 | suspected | survival |  | coxph(Surv(t, s) ~ x1 + x2) with x2 constant (or without information in the risk sets) when the fit runs out … |
 | D1014 | suspected | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))'s robust score test — without the offset in … |
 | D0989 | confirmed | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for … |
+| D1082 | suspected | TOSTER | R067 | bootTTOST (TOSTER's boot_t_TOST, 1.35.0) studentizes each resample by its own standard error (Efron and … |
 | D1069 | suspected | mcr |  | mcreg with "PaBaLarge" and too few points (1.35.0): where Passing-Bablok's rank interval is not defined … |
 | D0574 | suspected |  | R011 | Third derivative of a cubic Hermite spline (splinefunH, and splinefun with method: "monoH.FC", deriv = 3) … |
 | D0631 | confirmed | survival |  | Split points with id and survival before 3.8-12: with counting-process data and id, a row that ends where the … |
@@ -441,6 +443,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R063 draft: decide whether to send (PMCMRplus: dunnettTest and williamsTest fail with two groups)
 - R064 draft: decide whether to send (meta: ROM and MLN with a mean of 0: the study is left out of Q and tau2 but counted in k)
 - R065 draft: decide whether to send (R (stats4): stats4: profile() of an mle fit with 'which' given by name fails with "subscript out of bounds" (a request: accept names, as confint does, or give a clear error))
+- R067 candidate: decide whether to send (TOSTER: boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location))
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (suspected) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 

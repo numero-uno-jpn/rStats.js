@@ -53,6 +53,14 @@ a draft exists; not sent
 | [R064](R064.md) | meta | metacont(sm = "ROM"), metamean(sm = "MLN") with a mean of 0 | GitHub issues: https://github.com/guido-s/meta/issues |  | D0962 |
 | [R065](R065.md) | R (stats4) | profile(<mle>, which = "name") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0968 |
 
+## candidate (1)
+
+worth reporting; nothing drafted or decided yet
+
+| Report | Package | Component | Send to | Submitted | Entries |
+|---|---|---|---|---|---|
+| [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
+
 ## sent (5)
 
 sent; no answer yet
