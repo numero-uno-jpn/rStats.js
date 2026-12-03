@@ -120,6 +120,8 @@ published formulas computed in R); the differences from R are entries of the dat
     power, `powerPaired2x2`).
   - `epiSssimpleestb`, `epiSssimpleestc`: sample sizes to estimate a proportion (with an imperfect test) or a mean by
     simple random sampling (epiR's `epi.sssimpleestb`, `epi.sssimpleestc`).
+- `blandAltmanRepeated`: Zou's (2013) MOVER intervals of the limits (`lowerLimitConfInt`, `upperLimitConfInt`, option
+  `confLevel`), for the "constant" design and for the "varying" one with Zou's estimates (option `method: "zou"`).
 
 ### Changed
 

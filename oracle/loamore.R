@@ -16,6 +16,11 @@ source("/oracle/_htest.R")
 #               with a positive between variance)
 #               constant: meanDiff (mean of the subjects' differences of means), meanDiffs (their variance),
 #               withinX, withinY (aov residual mean squares), the factors 1 - mean(1/m), sd, limits
+#               (1.35.0, later) Zou's (2013) MOVER intervals of the limits, lowerCI and upperCI: for "constant", and
+#               for "varying" with method "zou" (whose estimates are Zou's: the mean of the subjects' mean
+#               differences and var(dbar) + (1 - mean(1/m)) MSW); each variance component's chi-squared interval
+#               with its df (n - 1, N - n), combined by MOVER (Zou 2013, Stat Methods Med Res 22: 630-642, as an
+#               outside reader described the paper: experiments/papers135-chatgpt-answer.md)
 
 suppressPackageStartupMessages(library(lme4))
 
@@ -55,7 +60,24 @@ add(fn = "repeated", trueValue = "constant", x = xd, y = yd, subject = sx, ySubj
 add(fn = "repeated", trueValue = "constant", x = xd, y = yd, subject = sx, ySubject = sy, mode = 2)
 add(fn = "repeated", trueValue = "constant", x = xc, y = yc, subject = bal)
 add(fn = "repeated", trueValue = "constant", x = xd, y = round(lv + 1 + rnorm(12, 0, 5), 1), subject = sx, ySubject = 1:12)
+# (1.35.0, later) Zou's estimates and MOVER intervals: unbalanced and balanced pairs, a level and two, mode 2
+add(fn = "repeated", x = xa, y = ya, subject = subj, method = "zou")
+add(fn = "repeated", x = xb, y = yb, subject = s20, method = "zou")
+add(fn = "repeated", x = xb, y = yb, subject = s20, method = "zou", confLevel = 0.9, two = 2, mode = 2)
+add(fn = "repeated", x = xc, y = yc, subject = bal, method = "zou")
+add(fn = "repeated", x = xn, y = yn, subject = sn, method = "zou")
+add(fn = "repeated", trueValue = "constant", x = xd, y = yd, subject = sx, ySubject = sy, confLevel = 0.8)
 
+# Zou's MOVER (two: the multiple of the SD; conf: the level; terms: list of c(value, df), the first var(dbar))
+mover <- function(md, terms, n, two, conf) {
+  al <- 1 - conf; v <- sapply(terms, `[`, 1); df <- sapply(terms, `[`, 2); T <- sum(v); keep <- df > 0
+  l <- (df * v / qchisq(1 - al / 2, df))[keep]; u <- (df * v / qchisq(al / 2, df))[keep]
+  LT <- max(0, T - sqrt(sum((v[keep] - l)^2))); UT <- T + sqrt(sum((u - v[keep])^2))
+  z <- qnorm(1 - al / 2); mt <- z^2 * v[1] / n
+  EL <- sqrt(mt + two^2 * (sqrt(UT) - sqrt(T))^2); ER <- sqrt(mt + two^2 * (sqrt(T) - sqrt(LT))^2)
+  lo <- md - two * sqrt(T); hi <- md + two * sqrt(T)
+  list(lowerCI = I(num2str(c(lo - EL, lo + ER))), upperCI = I(num2str(c(hi - ER, hi + EL))))
+}
 regression <- function(a) {
   two <- if (is.null(a$two)) 1.96 else a$two; mode <- if (is.null(a$mode)) 1 else a$mode
   ok <- !is.na(a$x) & !is.na(a$y)
@@ -78,6 +100,14 @@ repeated <- function(a) {
     tab <- summary(aov(d ~ s))[[1]]
     msb <- tab[1, "Mean Sq"]; msw <- tab[2, "Mean Sq"]
     m <- as.vector(table(s)); N <- sum(m); n <- length(m)
+    if (identical(a$method, "zou")) {
+      dbar <- tapply(d, s, mean); f <- 1 - mean(1 / m); md <- mean(dbar); sdv <- sqrt(var(dbar) + f * msw)
+      conf <- if (is.null(a$confLevel)) 0.95 else a$confLevel
+      return(c(list(meanDiff = num2str(md), within = num2str(msw), meanDiffs = num2str(var(dbar)), sd = num2str(sdv),
+                    lowerLimit = num2str(md - two * sdv), upperLimit = num2str(md + two * sdv),
+                    subjects = num2str(n), n = num2str(N)),
+               mover(md, list(c(var(dbar), n - 1), c(f * msw, N - n)), n, two, conf)))
+    }
     m0 <- (N^2 - sum(m^2)) / ((n - 1) * N)
     between <- (msb - msw) / m0
     sdv <- sqrt(max(between, 0) + msw); md <- mean(d)
@@ -95,9 +125,11 @@ repeated <- function(a) {
   wmy <- if (length(a$y) > nlevels(sy)) summary(aov(a$y ~ sy))[[1]][2, "Mean Sq"] else 0
   fx <- 1 - mean(1 / as.vector(table(sx))); fy <- 1 - mean(1 / as.vector(table(sy)))
   sdv <- sqrt(var(dbar) + fx * wmx + fy * wmy); md <- mean(dbar)
-  list(meanDiff = num2str(md), meanDiffs = num2str(var(dbar)), withinX = num2str(wmx), withinY = num2str(wmy),
+  conf <- if (is.null(a$confLevel)) 0.95 else a$confLevel; n <- nlevels(sx)
+  c(list(meanDiff = num2str(md), meanDiffs = num2str(var(dbar)), withinX = num2str(wmx), withinY = num2str(wmy),
        fx = num2str(fx), fy = num2str(fy), sd = num2str(sdv), lowerLimit = num2str(md - two * sdv),
-       upperLimit = num2str(md + two * sdv), subjects = num2str(nlevels(sx)))
+       upperLimit = num2str(md + two * sdv), subjects = num2str(nlevels(sx))),
+    mover(md, list(c(var(dbar), n - 1), c(fx * wmx, length(a$x) - n), c(fy * wmy, length(a$y) - n)), n, two, conf))
 }
 
 write_htest_fixture("loaMore", cases, function(a) if (a$fn == "regression") regression(a) else repeated(a))

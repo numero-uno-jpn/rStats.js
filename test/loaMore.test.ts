@@ -42,13 +42,26 @@ describe("blandAltmanRegression and blandAltmanRepeated", () => {
         ...o,
         ...(trueValue === undefined ? {} : { trueValue }),
         ...(a.ySubject === undefined ? {} : { ySubject: arg.vec(a.ySubject)! }),
+        ...(a.method === undefined ? {} : { method: arg.str(a.method)! }),
+        ...(a.confLevel === undefined ? {} : { confLevel: arg.num(a.confLevel)! }),
       });
       const scale = Math.abs(num(e.sd as string));
       check(`#${index} meanDiff`, r.meanDiff, num(e.meanDiff as string), scale);
       check(`#${index} sd`, r.sd, num(e.sd as string), 0);
       check(`#${index} lower`, r.lowerLimit, num(e.lowerLimit as string), scale);
       check(`#${index} upper`, r.upperLimit, num(e.upperLimit as string), scale);
-      if (r.trueValue === "varying") {
+      // Zou's (2013) MOVER intervals of the limits ("constant", and "varying" with method "zou")
+      if (e.lowerCI === undefined) {
+        expect(r.lowerLimitConfInt).toBeNull();
+        expect(r.upperLimitConfInt).toBeNull();
+      } else {
+        (e.lowerCI as string[]).forEach((v, i) => check(`#${index} lowerCI ${i}`, r.lowerLimitConfInt![i]!, num(v), scale));
+        (e.upperCI as string[]).forEach((v, i) => check(`#${index} upperCI ${i}`, r.upperLimitConfInt![i]!, num(v), scale));
+      }
+      if (r.method === "zou") {
+        check(`#${index} within`, r.components.within!, num(e.within as string), 0);
+        expect(r.n).toBe(num(e.n as string));
+      } else if (r.trueValue === "varying") {
         const between = num(e.between as string);
         check(`#${index} within`, r.components.within!, num(e.within as string), 0);
         if (between < 0) {
@@ -115,6 +128,37 @@ describe("blandAltmanRegression and blandAltmanRepeated", () => {
     expect(() => blandAltmanRepeated(xa, ya, subj.slice(1))).toThrow(TypeError);
     expect(() => blandAltmanRepeated(xa, ya, subj, { trueValue: "x" })).toThrow(RangeError);
     expect(() => blandAltmanRepeated(xa, ya, subj, { ySubject: subj })).toThrow(TypeError);
+    // Zou's estimates (1.35.0): equal to the analysis of variance's with the same number of pairs per subject (and a
+    // positive between variance); the intervals in units, the mode's mirror, the level's order, invalid options
+    const bal = [1, 1, 2, 2, 3, 3, 4, 4];
+    const xb = [5.2, 5.6, 7.9, 8.4, 6.1, 6.9, 9.2, 9.0];
+    const yb = [4.0, 4.9, 7.6, 8.0, 6.3, 6.1, 8.0, 8.3];
+    const an = blandAltmanRepeated(xb, yb, bal);
+    const zo = blandAltmanRepeated(xb, yb, bal, { method: "zou" });
+    expect(an.components.between).toBeGreaterThan(0);
+    expect(rel(zo.meanDiff, an.meanDiff)).toBeLessThan(1e-14);
+    expect(rel(zo.sd, an.sd)).toBeLessThan(1e-14);
+    expect(an.lowerLimitConfInt).toBeNull();
+    const zr = blandAltmanRepeated(xa, ya, subj, { method: "zou" });
+    for (const c of [2 ** -900, 2 ** 900]) {
+      const r = blandAltmanRepeated(xa.map((v) => v * c), ya.map((v) => v * c), subj, { method: "zou" });
+      [0, 1].forEach((i) => {
+        expect(rel(r.lowerLimitConfInt![i]!, zr.lowerLimitConfInt![i]! * c)).toBeLessThan(1e-14);
+        expect(rel(r.upperLimitConfInt![i]!, zr.upperLimitConfInt![i]! * c)).toBeLessThan(1e-14);
+      });
+    }
+    const zm = blandAltmanRepeated(xa, ya, subj, { method: "zou", mode: 2 });
+    expect(rel(zm.lowerLimitConfInt![0]!, -zr.upperLimitConfInt![1]!)).toBeLessThan(1e-14);
+    const z9 = blandAltmanRepeated(xa, ya, subj, { method: "zou", confLevel: 0.9 });
+    expect(z9.lowerLimitConfInt![0]!).toBeGreaterThan(zr.lowerLimitConfInt![0]!);
+    expect(z9.upperLimitConfInt![1]!).toBeLessThan(zr.upperLimitConfInt![1]!);
+    expect(zr.lowerLimitConfInt![0]!).toBeLessThan(zr.lowerLimit);
+    expect(zr.lowerLimitConfInt![1]!).toBeGreaterThan(zr.lowerLimit);
+    expect(() => blandAltmanRepeated(xa, ya, subj, { method: "reml" })).toThrow(RangeError);
+    for (const confLevel of [0, 1, -0.5, Number.NaN]) expect(() => blandAltmanRepeated(xa, ya, subj, { confLevel })).toThrow(RangeError);
+    // a method without replicates ("constant") leaves its component out of the interval (df 0)
+    const c1 = blandAltmanRepeated(xa, ya.slice(0, 4), subj, { trueValue: "constant", ySubject: [1, 2, 3, 4] });
+    expect(c1.lowerLimitConfInt!.every(Number.isFinite)).toBe(true);
     // large data
     const n = 20000;
     const sub = Array.from({ length: n }, (_, i) => i % 500);

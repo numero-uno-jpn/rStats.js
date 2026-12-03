@@ -811,7 +811,12 @@ REML components of the differences recorded for comparison (equal to the ANOVA o
    variance). A negative between variance is set to 0 with a warning (the papers' advice).
 3. **Mean difference** (`"varying"`): the mean of all pairs (each pair weighted equally), as the papers; the
    `"constant"` design uses the mean of the subjects' differences of means.
-4. **No confidence intervals** for these limits (the 1999 paper gives none for the regression-based limits; Zou's
-   2013 MOVER intervals for the repeated design are left for later).
+4. **No confidence intervals** for the regression-based limits (the 1999 paper gives none). For the repeated design,
+   Zou's (2013) MOVER intervals (added later in 1.35.0, from an outside reader's account of the paper checked on its
+   examples, `experiments/papers135-chatgpt-answer.md`; the owner chose this on 2026-12-03): with `"constant"` always
+   (its estimates are Zou's), with `"varying"` only under the new option `method: "zou"`, whose estimates are Zou's
+   (the mean of the subjects' mean differences, var(d̄_i) + (1 − mean(1/m_i)) MSW); the default `"anova"` keeps the
+   papers' estimates without intervals. Option `confLevel` (default 0.95); the mean's term uses the normal quantile of
+   the level (the paper's examples have 1.96 for both it and the limits' multiple). Fixture loaMore: 22 cases.
 5. **`"constant"` without replicates**: allowed; the limits reduce to the ordinary ones of the subjects (a method with
    no replicates contributes 0). `"varying"` without any replicate is an error (no within-subject variance).

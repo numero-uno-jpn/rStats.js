@@ -207,9 +207,12 @@
 | I4 | 切片のない rma の QE を R は y を中心化して作る: R の誤りと確定 (D1025 を confirmed) | 中心化した値が R の 0.2368 と一致。**metafor への報告の候補** (送るか: ユーザー) |
 | I5 | GENQ・GENQM で R がずれる理由 (Farebrother 法の精度と異常終了を見ない) を D1055・D1056 に | rStats.js は変えない |
 | I6 | CR2 の突き合わせ (計算は変えない)。sandwich の重みつき HC2 は作業モデルの下で不偏でない別の推定量 (D1058 を書き直し) | 論文の恒等式の試験を追加 |
+| I7 | supsmu: 同じ x を y の順に並べる (R と同じ)。span を固定した同じ x の多いデータ (faithful・quakes・airquality) が R と一致 (D0909 の一部が解決、"cv" は未解明のまま) | 実データの照合の 4 件 |
+| I8 | blandAltmanRepeated に Zou (2013) の MOVER の区間 (`confLevel`、`lowerLimitConfInt`・`upperLimitConfInt`)。"varying" は新しいオプション `method: "zou"` (Zou の推定) のときだけ (**ユーザーが 2026-12-03 に選択**) | 論文の例 (表 1・2) を小数 2 桁で再現、R の qchisq で論文の式を計算した値と 1e-12 |
 
-依頼 4 (emmeans・pbkrtest・lme4・supsmu、experiments/emmixed135-chatgpt-request.md) と依頼 5 (論文の式、
-papers135-chatgpt-request.md) は答え待ち。
+
+依頼 4 (experiments/emmixed135-chatgpt-answer.md) の項目 1〜7 はエージェントが照合中。依頼 5 の項目 1 (mcr の PBequi・TS の
+解析的な区間) は未照合: 答えに順序統計量の順位などの細部がなく、R の出力で詰める作業が要る。
 
 ## H. 1.34.1 側の変更 (dev/check-1.35、コミット 9d6c7281。c1d7b468 でこの枝に取り込み済み)
 

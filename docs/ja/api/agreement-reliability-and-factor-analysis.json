@@ -134,6 +134,16 @@
     "en": "Options for {@link blandAltmanRepeated}.",
     "ja": "{@link blandAltmanRepeated} のオプションです。"
   },
+  "BlandAltmanRepeatedOptions.confLevel#summary": {
+    "hash": "652db55177cb",
+    "en": "Level of the intervals of the limits (Zou 2013), in (0, 1). Default `0.95`.",
+    "ja": "限界の区間 (Zou 2013) の信頼水準で、(0, 1) の数です。既定は `0.95` です。"
+  },
+  "BlandAltmanRepeatedOptions.method#summary": {
+    "hash": "b4d48b30c4bc",
+    "en": "`\"varying\"`: the estimates. `\"anova\"` (the default): Bland and Altman (1999, 2007), the mean of all the pairs and the\nvariance components of the one-way analysis of variance, without intervals of the limits; `\"zou\"`: Zou (2013), the\nmean of the subjects' mean differences and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w, with MOVER intervals of\nthe limits. The two agree when every subject has the same number of pairs. `\"constant\"`: the estimates of both are\nthe same, and the intervals are given with either.",
+    "ja": "`\"varying\"` の推定です。`\"anova\"` (既定): Bland と Altman (1999、2007) の、すべての対の平均と一元配置分散分析の分散成分で、限界の区間は出しません。`\"zou\"`: Zou (2013) の、被験者の平均の差の平均と分散 var(d̄_i) + (1 − mean(1/m_i)) s²_w で、限界の MOVER の区間を出します。すべての被験者の対の数が同じなら 2 つは一致します。`\"constant\"`: どちらでも推定は同じで、区間を出します。"
+  },
   "BlandAltmanRepeatedOptions.mode#summary": {
     "hash": "2a667c605c4f",
     "en": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
@@ -189,15 +199,30 @@
     "en": "`\"constant\"`: the within-subject variance of y.",
     "ja": "`\"constant\"`: y の被験者内分散です。"
   },
+  "BlandAltmanRepeatedResult.confLevel#summary": {
+    "hash": "d51f25890da4",
+    "en": "The level of the intervals.",
+    "ja": "区間の信頼水準です。"
+  },
   "BlandAltmanRepeatedResult.lowerLimit#summary": {
     "hash": "4b1f8d915dff",
     "en": "Lower limit of agreement `meanDiff - two sd`.",
     "ja": "下側の一致限界 `meanDiff - two sd` です。"
   },
+  "BlandAltmanRepeatedResult.lowerLimitConfInt#summary": {
+    "hash": "466f1f6f2238",
+    "en": "Zou's (2013) MOVER interval of the lower limit (`\"constant\"`, and `\"varying\"` with `method` `\"zou\"`; `null`\notherwise).",
+    "ja": "下の限界の Zou (2013) の MOVER の区間です (`\"constant\"` と、`method` が `\"zou\"` の `\"varying\"`。それ以外は `null`)。"
+  },
   "BlandAltmanRepeatedResult.meanDiff#summary": {
     "hash": "7b002d23de9c",
     "en": "The mean difference: of all the pairs (`\"varying\"`), or of the subjects' differences of means (`\"constant\"`).",
     "ja": "平均の差です: すべての対の平均 (`\"varying\"`)、または被験者の平均の差の平均 (`\"constant\"`)。"
+  },
+  "BlandAltmanRepeatedResult.method#summary": {
+    "hash": "409886050ae0",
+    "en": "The estimates of `\"varying\"`: `\"anova\"` or `\"zou\"` (`\"constant\"`: the option as given, default `\"anova\"`).",
+    "ja": "`\"varying\"` の推定: `\"anova\"` か `\"zou\"` (`\"constant\"`: 与えたオプションのまま、既定は `\"anova\"`)。"
   },
   "BlandAltmanRepeatedResult.n#summary": {
     "hash": "b508797f160b",
@@ -228,6 +253,11 @@
     "hash": "857cf7e9752c",
     "en": "Upper limit of agreement `meanDiff + two sd`.",
     "ja": "上側の一致限界 `meanDiff + two sd` です。"
+  },
+  "BlandAltmanRepeatedResult.upperLimitConfInt#summary": {
+    "hash": "a57c874260bf",
+    "en": "The interval of the upper limit, as `lowerLimitConfInt`.",
+    "ja": "上の限界の区間で、`lowerLimitConfInt` と同じです。"
   },
   "BlandAltmanRepeatedResult.warnings#summary": {
     "hash": "b40b286d0e90",
@@ -1370,9 +1400,9 @@
     "ja": "配列の長さが異なる場合や値が数値でない場合は TypeError です。無限大の値、\n  被験者が 2 未満、反復のある被験者がいない場合 (`\"varying\"`: 被験者内分散がない)、または無効なオプションの場合は RangeError です。"
   },
   "blandAltmanRepeated#summary": {
-    "hash": "8f2a834d153c",
-    "en": "Limits of agreement from repeated measurements per subject (Bland and Altman 1999, section 5, and 2007). Not an R\nfunction. The packages rStats.js follows have none; the values are those of R's aov used as the papers describe.\n\n- **`\"varying\"`** (the default): each subject is measured on several occasions, on each by both methods, and the\n  true value may change between occasions. The differences of the pairs are analysed by a one-way analysis of\n  variance by subject: the within-subject variance σ²_w = MSW, the between-subject variance σ²_b = (MSB − MSW)/m0\n  with m0 = (N² − Σ m_i²)/((n − 1)N) (m_i pairs of subject i, N in all, n subjects), set to 0 with a warning where it\n  is negative; the standard deviation of a difference is sqrt(σ²_b + σ²_w) and the mean difference that of all\n  the pairs.\n- **`\"constant\"`**: the true value of a subject does not change, and the replicates of the two methods are not\n  paired (their numbers may differ). The mean difference is the mean of the subjects' differences of means d̄_i;\n  the variance of a difference of single measurements is var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw, with s²_xw, s²_yw the within-subject mean squares of x and y and m_xi, m_yi their numbers of replicates\n  (a method without replicates contributes 0; without any, these are the ordinary limits of the subjects).\n\nThe limits are the mean difference ± `two` times the standard deviation. Values with a missing measurement are\ndropped (`\"varying\"`: the pair). The papers give approximate intervals for these limits; they are not computed here.",
-    "ja": "被験者ごとの反復測定からの一致限界です (Bland と Altman 1999、5 節、および 2007)。R の\n関数ではありません。rStats.js が対応するパッケージにはありません。値は、論文のとおりに使った R の aov の\nものです。\n\n- **`\"varying\"`** (既定): 各被験者をいくつかの機会に、各機会に両方の方法で測り、\n  真の値は機会の間で変わってよいものとします。対の差を被験者による一元配置の分散\n  分析で分析します: 被験者内分散 σ²_w = MSW、被験者間分散 σ²_b = (MSB − MSW)/m0\n  で、m0 = (N² − Σ m_i²)/((n − 1)N) です (m_i は被験者 i の対の数、N は全体、n は被験者の数)。負の場合は警告とともに 0 にします。\n  差の標準偏差は sqrt(σ²_b + σ²_w) で、平均の差はすべての\n  対の平均です。\n- **`\"constant\"`**: 被験者の真の値は変わらず、2 つの方法の反復は\n  対になっていません (数が異なってもかまいません)。平均の差は被験者の平均の差 d̄_i の平均です。\n  1 回ずつの測定の差の分散は var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw で、s²_xw、s²_yw は x と y の被験者内平均平方、m_xi、m_yi はその反復の数です\n  (反復のない方法は 0 を加えます。どちらにも反復がなければ、被験者の通常の限界です)。\n\n限界は、平均の差 ± `two` 倍の標準偏差です。欠測した測定値は\n除きます (`\"varying\"`: その対)。論文はこれらの限界の近似的な区間を与えていますが、ここでは計算しません。"
+    "hash": "8d4120cbc62f",
+    "en": "Limits of agreement from repeated measurements per subject (Bland and Altman 1999, section 5, and 2007). Not an R\nfunction. The packages rStats.js follows have none; the values are those of R's aov used as the papers describe.\n\n- **`\"varying\"`** (the default): each subject is measured on several occasions, on each by both methods, and the\n  true value may change between occasions. The differences of the pairs are analysed by a one-way analysis of\n  variance by subject: the within-subject variance σ²_w = MSW, the between-subject variance σ²_b = (MSB − MSW)/m0\n  with m0 = (N² − Σ m_i²)/((n − 1)N) (m_i pairs of subject i, N in all, n subjects), set to 0 with a warning where it\n  is negative; the standard deviation of a difference is sqrt(σ²_b + σ²_w) and the mean difference that of all\n  the pairs.\n- **`\"constant\"`**: the true value of a subject does not change, and the replicates of the two methods are not\n  paired (their numbers may differ). The mean difference is the mean of the subjects' differences of means d̄_i;\n  the variance of a difference of single measurements is var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw, with s²_xw, s²_yw the within-subject mean squares of x and y and m_xi, m_yi their numbers of replicates\n  (a method without replicates contributes 0; without any, these are the ordinary limits of the subjects).\n\nThe limits are the mean difference ± `two` times the standard deviation. Values with a missing measurement are\ndropped (`\"varying\"`: the pair). With `method` `\"zou\"` (`\"varying\"`) the estimates are Zou's (2013): the mean of the\nsubjects' mean differences d̄_i and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w the within-subject mean\nsquare of the differences), equal to the above when every subject has the same number of pairs.\n\nIntervals of the limits (`\"constant\"`, and `\"varying\"` with `\"zou\"`) are Zou's (2013) MOVER: the variance components\nget the chi-squared intervals of their degrees of freedom (n − 1 for var(d̄_i), N − n for a within-subject mean\nsquare of N values), combined into an interval [L, U] of their sum T; with z the normal quantile of `confLevel`,\nthe lower limit's interval is [lower − E₁, lower + E₂] and the upper's [upper − E₂, upper + E₁], E₁ =\nsqrt(z² var(d̄_i)/n + two² (√U − √T)²), E₂ = sqrt(z² var(d̄_i)/n + two² (√T − √L)²). They reproduce the paper's\nexamples (Tables 1 and 2) to its two decimals.",
+    "ja": "被験者ごとの反復測定からの一致限界です (Bland と Altman 1999、5 節、および 2007)。R の\n関数ではありません。rStats.js が対応するパッケージにはありません。値は、論文のとおりに使った R の aov の\nものです。\n\n- **`\"varying\"`** (既定): 各被験者をいくつかの機会に、各機会に両方の方法で測り、\n  真の値は機会の間で変わってよいものとします。対の差を被験者による一元配置の分散\n  分析で分析します: 被験者内分散 σ²_w = MSW、被験者間分散 σ²_b = (MSB − MSW)/m0\n  で、m0 = (N² − Σ m_i²)/((n − 1)N) です (m_i は被験者 i の対の数、N は全体、n は被験者の数)。負の場合は警告とともに 0 にします。\n  差の標準偏差は sqrt(σ²_b + σ²_w) で、平均の差はすべての\n  対の平均です。\n- **`\"constant\"`**: 被験者の真の値は変わらず、2 つの方法の反復は\n  対になっていません (数が異なってもかまいません)。平均の差は被験者の平均の差 d̄_i の平均です。\n  1 回ずつの測定の差の分散は var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw で、s²_xw、s²_yw は x と y の被験者内平均平方、m_xi、m_yi はその反復の数です\n  (反復のない方法は 0 を加えます。どちらにも反復がなければ、被験者の通常の限界です)。\n\n限界は、平均の差 ± `two` 倍の標準偏差です。欠測した測定値は\n除きます (`\"varying\"`: その対)。`method` が `\"zou\"` のとき (`\"varying\"`) の推定は Zou (2013) のもので、被験者の平均の差 d̄_i の平均と分散 var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w は差の被験者内平均平方) です。すべての被験者の対の数が同じなら上と一致します。\n\n限界の区間 (`\"constant\"` と、`\"zou\"` の `\"varying\"`) は Zou (2013) の MOVER です: 分散成分ごとに自由度 (var(d̄_i) は n − 1、N 個の値の被験者内平均平方は N − n) のカイ二乗の区間を作り、それらの和 T の区間 [L, U] にまとめます。z を `confLevel` の正規分位点として、下の限界の区間は [lower − E₁, lower + E₂]、上の限界の区間は [upper − E₂, upper + E₁] で、E₁ = sqrt(z² var(d̄_i)/n + two² (√U − √T)²)、E₂ = sqrt(z² var(d̄_i)/n + two² (√T − √L)²) です。論文の例 (表 1・2) を小数 2 桁で再現します。"
   },
   "cronbachAlpha#@example": {
     "hash": "f2167be5edf2",

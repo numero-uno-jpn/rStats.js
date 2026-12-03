@@ -188,7 +188,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 251 | overflow and underflow beyond the double range | 30 | 164 |  | 56 | 1 |  |  |
 | `scale` | 133 | invariance under the units: data scaled by powers of ten or two, a large common value | 10 | 81 | 1 | 41 |  |  |  |
 | `ties` | 51 | ties and tied ranks | 2 | 7 | 6 | 27 | 5 | 3 | 1 |
-| `degenerate` | 151 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 13 | 33 | 10 | 82 | 9 | 1 | 3 |
+| `degenerate` | 152 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 13 | 33 | 10 | 83 | 9 | 1 | 3 |
 | `missing` | 61 | missing values (NA, NaN in data) | 1 | 14 | 4 | 36 | 3 | 2 | 1 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 148 | checking of the input: what is an error in one and accepted in the other | 3 | 16 | 10 | 109 | 9 | 1 |  |

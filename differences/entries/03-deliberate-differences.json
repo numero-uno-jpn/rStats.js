@@ -6334,8 +6334,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "- **`blandAltmanRegression`, `blandAltmanRepeated`** (1.35.0): no R package in the reference set implements them (SimplyAgree, MethComp and blandr are not used); they follow Bland and Altman (1999, 2007) and are checked against the same formulas with R's lm and aov. The repeated-measures variances are the papers' one-way analysis of variance (not REML), a negative between-subject variance is set to 0 with a warning, and no confidence intervals of the limits are given.",
-        "ja": "- **`blandAltmanRegression`、`blandAltmanRepeated`** (1.35.0): 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし、限界の信頼区間は出しません。"
+        "en": "- **`blandAltmanRegression`, `blandAltmanRepeated`** (1.35.0): no R package in the reference set implements them (SimplyAgree, MethComp and blandr are not used); they follow Bland and Altman (1999, 2007) and are checked against the same formulas with R's lm and aov. The repeated-measures variances are the papers' one-way analysis of variance (not REML), a negative between-subject variance is set to 0 with a warning; the intervals of the limits are Zou's (2013) MOVER intervals (the \"constant\" design, and the \"varying\" one with Zou's estimates, `method: \"zou\"`), checked against the paper's formulas with R's qchisq and reproducing its examples to two decimals (an outside reader's account of the paper, experiments/papers135-chatgpt-answer.md).",
+        "ja": "- **`blandAltmanRegression`、`blandAltmanRepeated`** (1.35.0): 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし。限界の区間は Zou (2013) の MOVER の区間で (`\"constant\"` と、Zou の推定 `method: \"zou\"` の `\"varying\"`)、R の qchisq で論文の式を計算した値と照合し、論文の例を小数 2 桁で再現します (論文についての外部の読み手の説明、experiments/papers135-chatgpt-answer.md)。"
       },
       "functions": [
         "blandAltmanRegression",
@@ -6356,7 +6356,8 @@
       "evidence": [
         "oracle/loamore.R",
         "experiments/feat135-diag2-log.md",
-        "test/loaMore.test.ts"
+        "test/loaMore.test.ts",
+        "experiments/papers135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
@@ -6369,6 +6370,7 @@
       "tags": [
         "area:agreement-reliability-and-factor-analysis",
         "pkg:base-r",
+        "topic:degenerate",
         "topic:intervals",
         "topic:output",
         "topic:validation"
