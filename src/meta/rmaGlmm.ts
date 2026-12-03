@@ -34,7 +34,8 @@ const RMA_GLMM_KEYS = /* @__PURE__ */ new Set([
  * @category Meta-analysis
  */
 export type RmaGlmmModel = "UM.FS" | "UM.RS" | "CM.EL" | "CM.AL";
-/** Effect-size measure of {@link rmaGlmm}.
+/** Effect-size measure of {@link rmaGlmm}. RR and RD (2x2 tables; UM.FS and UM.RS) and PLN and PR (single groups) are
+ * metafor's experimental measures, the binomial models with the log and the identity link (1.35.0; with R's warning).
  * @category Meta-analysis
  */
 export type RmaGlmmMeasure = "OR" | "IRR" | "PLO" | "IRLN" | "RR" | "RD" | "PLN" | "PR";
@@ -45,17 +46,17 @@ export type RmaGlmmMeasure = "OR" | "IRR" | "PLO" | "IRLN" | "RR" | "RD" | "PLN"
 export interface RmaGlmmOptions {
   /** The effect-size measure; it decides which of the data arguments are used. */
   measure: RmaGlmmMeasure;
-  /** 2x2 tables (OR): events of group 1 (with bi, ci, di, or with ci, n1i, n2i). */
+  /** 2x2 tables (OR, RR, RD): events of group 1 (with bi, ci, di, or with ci, n1i, n2i). */
   ai?: readonly number[];
-  /** Non-events of group 1 (OR; or give n1i instead). */
+  /** Non-events of group 1 (OR, RR, RD; or give n1i instead). */
   bi?: readonly number[];
-  /** Events of group 2 (OR). */
+  /** Events of group 2 (OR, RR, RD). */
   ci?: readonly number[];
-  /** Non-events of group 2 (OR; or give n2i instead). */
+  /** Non-events of group 2 (OR, RR, RD; or give n2i instead). */
   di?: readonly number[];
-  /** The sizes of group 1 (OR; an alternative to bi). */
+  /** The sizes of group 1 (OR, RR, RD; an alternative to bi). */
   n1i?: readonly number[];
-  /** The sizes of group 2 (OR; an alternative to di). */
+  /** The sizes of group 2 (OR, RR, RD; an alternative to di). */
   n2i?: readonly number[];
   /** Event counts of group 1 (IRR). */
   x1i?: readonly number[];
@@ -65,11 +66,11 @@ export interface RmaGlmmOptions {
   x2i?: readonly number[];
   /** Person-times of group 2 (IRR). */
   t2i?: readonly number[];
-  /** Single groups: the events (PLO, IRLN). */
+  /** Single groups: the events (PLO, PLN, PR, IRLN). */
   xi?: readonly number[];
-  /** Single groups: the non-events (PLO; or give ni instead). */
+  /** Single groups: the non-events (PLO, PLN, PR; or give ni instead). */
   mi?: readonly number[];
-  /** Single groups: the sizes (PLO; an alternative to mi). */
+  /** Single groups: the sizes (PLO, PLN, PR; an alternative to mi). */
   ni?: readonly number[];
   /** Single groups: the person-times (IRLN). */
   ti?: readonly number[];
