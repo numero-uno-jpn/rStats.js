@@ -70,13 +70,13 @@
 |---|---|---|---|---|
 | 13 | `weights` はどの推定量でも係数に効く。NaN はエラー、0 は残す、全部 0 はエラー | R と同じ (NaN の扱いだけ yi・vi に合わせる) | NaN の研究を除く (R と同じ) | NaN を含む入力がエラーになる (D1057) |
 | 14 | PMM・GENQM は根まで解く | PM と同じ (D0666)。R の uniroot は 6e−5 ずれる | R と同じ許容 | tau2 の下の桁 |
-| 15 | PMM の se.tau2 は rStats.js のデルタ法 | PM と同じ (D0667)。R の式は不明 (8 % 違う) | R の式を探し続ける | se.tau2 の値 |
+| 15 | PMM の se.tau2 は metafor と同じ式 (EB・PM と共通、外部の読み手の説明を R で確かめた、D0667 は解決) | R と一致 | — | se.tau2 の値 |
 | 16 | GENQ の区間の端は厳密な根 | R は最大 1e−3 (乱数で 6e−3) ずれる。Imhof 積分で確認 (D1055) | なし | なし |
 | 17 | R の Q_a の分布が崩れる所でも方程式を解く | R の 0・空の区間は誤り (D1056) | R と同じ 0 | その入力での値 |
 | 18 | confint の type "GENQ" は GENQ・GENQM の当てはめだけ | R のエラー文と同じ | 他の推定量でも許す | なし |
 | 19 | vcalc の rvars で同じクラスタの行が連続しないときはエラー | R は別のクラスタの行を組にする (ヘルプは連続を求める) | R と同じ | エラーになる入力 |
 | 20 | vcalc の重み 1e200 付近の修正 | 修正 | なし | なし |
-| 21 | robust の clubSandwich は rStats.js が計算 (Pustejovsky and Tipton 2018 の CR2) | clubSandwich がイメージにない (A1) | 出さない | D1058 |
+| 21 | robust の clubSandwich は rStats.js が計算 (Pustejovsky and Tipton 2018 の CR2) | clubSandwich がイメージにない (A1)。外部の読み手が説明した clubSandwich の手順と論文の式に照らして一致を確認 (cr2-done.ja.md) | 出さない | D1058 |
 | 22 | rma.glmm の RR・RD・PLN・PR は R の試験的な尺度として警告つきで出す | R と同じ | 出さない | なし |
 | 23 | PLN の割合 1、PR の割合 0 か 1 の EE は R と同じく検定と逸脱度を NA | R と同じ | なし | なし |
 | 24 | confint の type "HT" は未提供 | 範囲外 | 実装 | ROADMAP に残した |
@@ -194,6 +194,22 @@
 | G4 | デモの例は 13 件 (新しい関数 21 個と主な新しいオプション)。R が手計算になるもの (一致限界、ssizePaired2x2、powerStratify) は題に R の計算の仕方を書いた | 既存の例 (equivalence-tost) の書き方 | R と照合しない例を作らない |
 | G5 | 2 回目の統合: bootTTOST の差異 DB の案 (報告の 8 節、1 項目) を内容で 2 項目に分けた。D1082 (TOSTER の統計量、r-bug、verdict suspected) と D1083 (mu・glass・rmCorrection・0/0・R の design-choice) | 分類は内容で決める規則 (README の differences)。verdict は、手順は外部の読み手の答えと R の出力で確かめたが、誤りという判断は私たちのもので、読み手や作者が認めたものではないので confirmed にしない | 1 項目のまま r-bug に、または verdict confirmed に |
 | G6 | デモの例 `tost-boot`: p 値は TOSTER と違うので、R 側では同じ種で同じ再標本を引き直し、各再標本自身の SE でスチューデント化した統計量から p 値を手計算して比べる (区間・SE・t は TOSTER の値と比べる)。R = 499 | 例の R が TOSTER の p 値を出すと一致しない。手計算は oracle の `own.et` と同じ式 | p 値を例から外す | なし |
+
+## I. 外部の読み手 (ChatGPT) の答えから直したもの (dev/metafix-1.35、df55be75 でこの枝に取り込み済み)
+
+答えは experiments/meta135-chatgpt-answer.md・metafor135-chatgpt-answer.md。どれも R の出力で確かめてから使った。
+
+| # | 内容 | 確かめ方 |
+|---|---|---|
+| I1 | rma の EB・PM・PMM の se.tau2 を metafor の式に (D0667 が解決、1.5.0 から未解明だった) | colditz の例と乱数の照合の全件が R と一致 |
+| I2 | metabias の Harbord を sm RR では対数リスク比のスコアに (metabin の結果に sm を足した) | 依頼の例と乱数の照合の全件が R と一致 |
+| I3 | EE・FE の moderators つきの R2 を重みつき回帰の調整済み決定係数に (0 だった) | 乱数の照合の 3 件が 1e-14 で一致、既知の違いを外して全件一致 |
+| I4 | 切片のない rma の QE を R は y を中心化して作る: R の誤りと確定 (D1025 を confirmed) | 中心化した値が R の 0.2368 と一致。**metafor への報告の候補** (送るか: ユーザー) |
+| I5 | GENQ・GENQM で R がずれる理由 (Farebrother 法の精度と異常終了を見ない) を D1055・D1056 に | rStats.js は変えない |
+| I6 | CR2 の突き合わせ (計算は変えない)。sandwich の重みつき HC2 は作業モデルの下で不偏でない別の推定量 (D1058 を書き直し) | 論文の恒等式の試験を追加 |
+
+依頼 4 (emmeans・pbkrtest・lme4・supsmu、experiments/emmixed135-chatgpt-request.md) と依頼 5 (論文の式、
+papers135-chatgpt-request.md) は答え待ち。
 
 ## H. 1.34.1 側の変更 (dev/check-1.35、コミット 9d6c7281。c1d7b468 でこの枝に取り込み済み)
 
