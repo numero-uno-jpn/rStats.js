@@ -1281,3 +1281,21 @@ the largest, `seFit` 1e-8 (σ̂ and C are first order in θ̂); NaN where the re
 Against `expected`: print the largest differences (lme4's estimates); `reference.lme4SeDiffers` (per call with
 `seFit`) is true where lme4's se.fit differs by more than 1e-3 (relative) from the formula above evaluated at lme4's
 own estimates: lme4's two errors, where the test should not compare with lme4.
+
+## 1.35.0: the identity link of the binomial with nodes outside [0, 1] (the rest of BUG-metafor-1, mixfix)
+
+From the outside reader's answer (experiments/emmixed135-chatgpt-answer.md, item 7) checked against R's output
+(experiments/feat135-mixfix-agq1.R, log experiments/feat135-mixfix-log.md; test/mixfix135.test.ts): lme4 does not clip
+the probabilities. On designed data (6 groups, 2 rows of 20 trials, `y ~ 1 + (1 | g)`, nAGQ 7) R's logLik at fixed
+(θ, β) is −Inf exactly where rStats.js finds a node whose probability is outside [0, 1] (4 points of 6), and −D_K / 2,
+rStats.js's AGQ deviance, to 1e-11 elsewhere (2 points). R's nAGQ = 7 fits there and on rma.glmm's PR data have exactly
+the estimates of its nAGQ = 0 fits (to the last bit), logLik −Inf and no warning: its optimiser does not move from the
+first phase. rStats.js gives a node outside [0, 1] likelihood 0 (1.35.0 fixes, Choice 1): the integrand of the
+marginal likelihood is 0 where a probability leaves [0, 1] (the binomial probability is 0 or undefined there), so the
+node adds nothing, and the sum over the nodes stays positive (the mode's node is inside). R's −Inf is not the model's
+likelihood (the observed data have positive probability under the model wherever the integrand is positive near the
+mode; a log-likelihood of −Inf would say they are impossible) but a consequence of one node's log density entering the
+whole sum, and it depends on the rule: more nodes reach further out. Kept as it is (R's error not imitated).
+
+Choice (1.35.0, decided as recommended: 推奨どおりに決めた (ユーザーの確認待ち)): keep the likelihood-0 nodes and the
+optimum of that criterion (recommended); alternatives: R's −Inf log-likelihood with the nAGQ = 0 estimates; an error.

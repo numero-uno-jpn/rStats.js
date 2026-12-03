@@ -850,9 +850,9 @@
     "ja": "調整済みの共分散、W、および自由度の関数。"
   },
   "kenwardRoger#summary": {
-    "hash": "5adea0660f83",
-    "en": "The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcovAdj`), the\ncovariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which\nemmeans uses for lmer fits by default. An ML fit is refitted by REML for the variance parameters, its own\ncovariance kept in the df (as pbkrtest). V is n × n: the cost grows as n² times the number of random effects.\nEquivalent to `pbkrtest::vcovAdj()` and `pbkrtest::get_Lb_ddf()` in R.",
-    "ja": "lmer の当てはめに対する Kenward-Roger 近似です: 固定効果の調整済みの共分散 (`vcovAdj`)、分散パラメータの共分散 (`W`)、仮説 L β = 0 の分母の自由度 (`ddf(L)`)。emmeans は既定で lmer の当てはめにこれを使います。ML の当てはめは、分散パラメータについて REML で当てはめ直し、自由度の計算には元の共分散を残します (pbkrtest と同じ)。V は n × n であり、計算量は n² に変量効果の数を掛けた分だけ増えます。R の `pbkrtest::vcovAdj()` および `pbkrtest::get_Lb_ddf()` と同等です。"
+    "hash": "dd28534edc85",
+    "en": "The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcovAdj`), the\ncovariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which\nemmeans uses for lmer fits by default. An ML fit is refitted by REML for the variance parameters, its own\ncovariance kept in the df (as pbkrtest). V is n × n: the cost grows as n² times the number of random effects.\nThe values do not depend on the units of the data. pbkrtest's do where the information of the variance parameters\nis nearly singular in the units of the data (a random slope of a covariate near 1e-4 or 1000, say): it then takes a\ngeneralised inverse (its smallest absolute eigenvalue at most 1e-10), which drops that variance, or fails (\"system\nis computationally singular\"); rStats.js's values are R's with the covariate in units near 1.\nEquivalent to `pbkrtest::vcovAdj()` and `pbkrtest::get_Lb_ddf()` in R.",
+    "ja": "lmer の当てはめに対する Kenward-Roger 近似です: 固定効果の調整済みの共分散 (`vcovAdj`)、分散パラメータの共分散 (`W`)、仮説 L β = 0 の分母の自由度 (`ddf(L)`)。emmeans は既定で lmer の当てはめにこれを使います。ML の当てはめは、分散パラメータについて REML で当てはめ直し、自由度の計算には元の共分散を残します (pbkrtest と同じ)。V は n × n であり、計算量は n² に変量効果の数を掛けた分だけ増えます。値はデータの単位に依りません。pbkrtest の値は、分散パラメータの情報行列がデータの単位でほぼ特異なとき (たとえば 1e-4 や 1000 付近の共変量の変量傾き) に単位に依ります。そのとき pbkrtest は一般化逆行列を使い (固有値の絶対値の最小が 1e-10 以下のとき)、その分散を落とすか、失敗します (\"system is computationally singular\")。rStats.js の値は、共変量を 1 に近い単位にしたときの R の値です。R の `pbkrtest::vcovAdj()` および `pbkrtest::get_Lb_ddf()` と同等です。"
   },
   "pairs#@example": {
     "hash": "f2167be5edf2",
