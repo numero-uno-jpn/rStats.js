@@ -902,7 +902,8 @@ export interface RefGridOptions {
    * Nested factors (R's `nesting`): "B %in% A", "C %in% (A*B)" (several separated by commas, or an array), a record
    * `{ B: "A", C: ["A", "B"] }`, or null for none. Default: detected from the data (a factor whose every level occurs
    * with a single level of another) and from the terms (in an interaction, a factor without a main effect is nested
-   * in the term's factors that have one).
+   * in the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as
+   * R: `y ~ A + A:x` with x at two values has x %in% A).
    */
   nesting?: string | readonly string[] | Readonly<Record<string, string | readonly string[]>> | null;
   /**
@@ -1158,13 +1159,17 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
 
   // the nesting (given, or detected: log124 2, 2b)
   const factorNames = gvars.filter((v) => v.factor === true).map((v) => v.name);
+  // (covariates with two values or more in the grid count as factors in the terms' rule, as R: y ~ A + B + A:x with x
+  // at two values has x %in% A; 1.35.0, NEW-emmixed-6 and the joint tests of y ~ A:x, feat135-emmfix log 1.3)
+  const covNames = gvars.filter((v) => v.factor !== true && v.numeric && v.levels.length > 1).map((v) => v.name);
   const nestGiven = options.nesting !== undefined;
-  const nesting = options.nesting === null ? {} : nestGiven ? parseNesting(fn, options.nesting!, gvars.map((v) => v.name)) : detectNesting(model, data, factorNames);
+  const nesting = options.nesting === null ? {} : nestGiven ? parseNesting(fn, options.nesting!, gvars.map((v) => v.name)) : detectNesting(model, data, factorNames, gvars.map((v) => v.name).filter((n) => factorNames.includes(n) || covNames.includes(n)));
   for (const nm of nuisance) {
     if (Object.hasOwn(nesting, nm) || Object.values(nesting).some((gs) => gs.includes(nm))) throw new RangeError(`${fn}: nuisance '${nm}' cannot be a nested or a grouping factor`);
   }
   // the combinations of each nested factor with its grouping factors that occur in the data
-  const nestSets = Object.entries(nesting).map(([n, gs]) => {
+  // (a covariate's values are the grid's, not the data's: every combination of a nest with a covariate is kept)
+  const nestSets = Object.entries(nesting).filter(([n, gs]) => ![n, ...gs].some((x) => covNames.includes(x))).map(([n, gs]) => {
     const vs = [n, ...gs];
     const set = new Set<string>();
     const nD = Object.values(data)[0]?.length ?? 0;
@@ -1364,10 +1369,11 @@ function parseNesting(fn: string, given: string | readonly string[] | Readonly<R
 /**
  * The nesting found in a model (log124 2b.5-2b.6): from the data, a factor A is nested in B when every level of A in
  * the data occurs with a single level of B (B with two levels or more; of two relabelings, the first in the second
- * only); from the terms, the factors of an interaction without a main effect are nested in the term's factors that
+ * only); from the terms, the variables `termVars` (the factors, and the covariates with two values or more in the grid:
+ * 1.35.0, feat135-emmfix log 1.3) of an interaction without a main effect are nested in the term's variables that
  * have one.
  */
-function detectNesting(m: EmmModel, data: DataFrame, factors: readonly string[]): Record<string, string[]> {
+function detectNesting(m: EmmModel, data: DataFrame, factors: readonly string[], termVars: readonly string[] = factors): Record<string, string[]> {
   const nest: Record<string, Set<string>> = {};
   const nD = Object.values(data)[0]?.length ?? 0;
   const col = (x: string): string[] => Array.from({ length: nD }, (_, i) => String(data[x]![i]));
@@ -1383,14 +1389,14 @@ function detectNesting(m: EmmModel, data: DataFrame, factors: readonly string[])
   }
   const mains = new Set(m.terms.filter((t) => t.variables.length === 1).map((t) => t.variables[0]!));
   for (const t of m.terms) {
-    const fv = t.variables.filter((v) => factors.includes(v));
+    const fv = t.variables.filter((v) => termVars.includes(v));
     if (fv.length < 2) continue;
     const present = fv.filter((v) => mains.has(v));
     const absent = fv.filter((v) => !mains.has(v));
     if (present.length === 0 || absent.length === 0) continue;
     for (const a of absent) for (const b of present) (nest[a] ??= new Set()).add(b);
   }
-  return orderedNesting(nest, factors);
+  return orderedNesting(nest, termVars);
 }
 
 /** The link and the response transformation as one (a response transformation of a glm applies after its link) */

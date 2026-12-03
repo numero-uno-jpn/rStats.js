@@ -335,9 +335,10 @@ back-transformed (`lcmpl` = h(η − L), `rcmpl` = h(η + R)); `int.adjust` chan
     G-computation the documentation defines; for lm/lmer it equals the proportional-weights means, checked); a
     covariate is allowed (its reduced value); `weights` given to emmeans are ignored on a counterfactual grid (as R,
     documented); with prior weights the estimates are R's and the SEs the delta-method SEs of those estimates (R's are
-    not, NEW-emmeans-2).
+    not, NEW-emmeans-2; the outside reader's rule was checked and does not give R's SEs: Choice 34).
 30. **(confounded)** from the unrounded F values (Choice 8; R's from its rounded ones: up to about 2e−3 in F); df2 that
-    of the joint test of all the contrasts (lmer: R's differs, NEW-emmeans-3); shown by default (showconf true), as R.
+    of the joint test of all the consecutive contrasts of the grid, its estimable part made as R's (Choice 35; R's df2
+    rounded to 2 decimals, not imitated); shown by default (showconf true), as R.
     Where R fails (two empty cells, scales 1e−300, three factors with three empty cells) rStats.js gives the tests.
 31. **Comparison arrows: implemented by R's rule found from its outputs** (推奨どおりに決めた (ユーザーの確認待ち); replaces "not implemented"; two more
     designed experiments, feat135-arrows-log.md, found the weights and the targets). emmPlotData's options
@@ -368,7 +369,8 @@ back-transformed (`lcmpl` = h(η − L), `rcmpl` = h(η + R)); `int.adjust` chan
   (R NaN).
 - Counterfactuals: lmer allowed (R fails); SEs with prior weights (NEW-emmeans-2); scales (R's SEs NaN for a response
   × 1e300).
-- (confounded): unrounded F; lmer df2 (NEW-emmeans-3); computed where R fails.
+- (confounded): unrounded F; df2 unrounded (R: 2 decimals); computed where R fails. With several non-estimable
+  directions the df2 of a term can differ slightly from R's (Choice 35).
 - multLevs with multName and with a model variable's name: errors (Choice 28).
 
 # Implementation (2026-12-03)
@@ -379,3 +381,77 @@ back-transformed (`lcmpl` = h(η − L), `rcmpl` = h(η + R)); `int.adjust` chan
 - `src/models/emmeans.ts`: the bias adjustment of the summaries and of regrid (`biasOf`), two-sided specs
   (`twoSidedSpecs`, the overloads), the counterfactual grid (`counterfactualGrid`) and its averaging in emmeans, the
   (confounded) rows of jointTests, the estimable part without rounding residues, the terms of a multivariate response.
+
+# 1.35.0, emmfix: the four unresolved items against the outside reader's answer (2026-12-03)
+
+The answer (experiments/emmixed135-chatgpt-answer.md, items 1-4: the outside reader read emmeans' source and wrote the
+rules in words and formulas; the clean room kept: I read only the answer, R's outputs and help pages) was checked
+against R in five experiments (`experiments/feat135-emmfix-1.R` to `-5.R`, the help pages in `-help.R` and
+`-help2.R`; the record `experiments/feat135-emmfix-log.md`, with the candidates that failed). The fixture
+`test/fixtures/emmeans135.json` holds them as `emmfix1` to `emmfix5` (oracle copies `oracle/_emmeans135-emmfix*.R`).
+
+## What R does
+
+- **Nesting of covariates** (log 1.3, 2.3): the terms' rule of the nesting detection (an interaction's variables
+  without a main effect are nested in those with one) counts a covariate with two values or more in the grid as a
+  factor: `y ~ A + B + A:x` with x at two values has "x %in% A" (R's note), `y ~ x + A:x` "A %in% x"; with x at one
+  value, or `y ~ A:x` (no main effect), none. The grid keeps every combination (the covariate's values are the
+  grid's, not the data's).
+- **Weights within nests** (NEW-emmixed-6, log 1.2): with x %in% A the means of A with `weights = "proportional"`
+  (and "outer") have each level's own frequencies of B (the cells' weights), x equally weighted: the frequencies of the
+  combinations averaged over are counted within each level of the grouping factor, not summed over it. The means of B
+  (A and x averaged over) have A's marginal frequencies. With `y ~ A + B + B:x` (x %in% B) the means of A have B's
+  marginal frequencies. The answer's rule ("the two values of x equally weighted, the levels of the factors in
+  proportion to the data's frequencies") holds for x, but the frequencies are those within the nest.
+- **The effects of joint_tests** (log 1.1, 2.2, 3.1): every set of the grid's variables (two values or more, not `by`)
+  within some model term, by their number of variables, then in the grid's order (`y ~ A:x` tests A, x, A:x;
+  `y ~ A:x + B` A, x, B, A:x; `y ~ A:x:B` all seven; `y ~ x:z` x, z, x:z); a nested variable is tested with its
+  grouping factors and the effect placed by that size (C %in% (A*B): A, B, A:B, A:B:C; the hierarchy city in state in
+  country with trt and x: country, trt, x, country:state, country:state:city). The covariates at x̄ ± 1 (any symmetric
+  interval gives the same F); `cov.reduce = symmint(0)` drops A of `y ~ A:x` (its contrasts are 0 at 0). This is the
+  answer's item 3 (the variables of an interaction tested alone too, the covariate at x̄ ± 1), completed by the nesting
+  above: with a main effect the nested variable is not tested alone (`y ~ A + B + A:x`: A, B, A:x with 3 df).
+- **The (confounded) df2** (NEW-emmeans-3, log 2.1): R's df2 is that of its joint test of all the consecutive
+  contrasts of the grid (6.52 = test(contrast(rg, "consec"), joint = TRUE)), as the answer says; pairs give 6.12 and
+  eff 6.73 (the df depends on the basis: the smallest df of the rows of est.fcns, log 5.5 of 1.23.0). The est.fcns of
+  a set of rows with non-estimable ones are the Gram-Schmidt basis of the rows c'L, the c's the columns of the complete
+  Q of the Householder QR of M = L N (N the null basis) after its first rank(M) columns: the consec rows c2, c3, c4, c1
+  for one empty cell (rStats.js took the projections of the unit vectors: c1, c2, c3, c4, df 6.29). Reproduced for
+  consec, pairs and eff (signs aside) and two fits (at the boundary and not). With three non-estimable directions
+  (ubds) R's null basis is that of an SVD (the help page of nonest.basis), another basis of the null space than
+  rStats.js's, and the df2 of the term A:B:C differs (67.02 against 67.07; with R's null basis the construction gives
+  R's rows); the other rows agree.
+- **Counterfactuals with prior weights** (NEW-emmeans-2, log 2.4): the answer's gradient (aᵢ = wᵢ h'(ηᵢ) /
+  (Σ_G w / |G|), L_G = Σ aᵢ Xᵢ / |G|: the prior-weighted mean of the gradients) gives R's SEs only for the rows of the
+  first counterfactual level of glm fits (poisson, binomial), not for the others, and for no row of an lm. Without the
+  1/|G| the SEs are |G| times larger. R's estimates are the unweighted means (as found before). Not explained; not
+  implemented.
+
+# Choices of 1.35.0, emmfix (decided by me as recommended, 2026-12-03: 推奨どおりに決めた (ユーザーの確認待ち))
+
+33. **Nesting of covariates and the weights within nests**: as R (above), for refGrid/emmeans/jointTests and every
+    function built on the grid (R's note in the grid's messages; `nesting: null` turns the detection off as before).
+    `proportional` and `outer` count the frequencies within the levels of the kept grouping factors of a nested
+    variable averaged over (with nested factors `proportional` is unchanged; `outer` with nested factors now also takes
+    the margins within the nests, as R: experiment 5, C %in% A with B crossed). jointTests' `by` is allowed when no `by` variable is nested
+    or groups a nested one (`y ~ A + B + A:x` by B, as R); otherwise an error as before (R: rows of NA). A covariate
+    kept with `cov.keep` and nested keeps the combinations of the data (not checked against R). (Alternative: no
+    nesting of covariates; R's means differ as in NEW-emmixed-6.)
+34. **Counterfactual SEs with prior weights**: unchanged (the delta-method SE of the estimate). The answer's rule was
+    checked and gives R's SEs for one block of rows only; R's SEs are not those of its estimates. (Alternative:
+    imitate an unexplained rule.)
+35. **The estimable part of a set of rows**: the c's from the Householder QR of M (LINPACK's conventions), as R; with
+    several non-estimable directions the null basis is rStats.js's (R's comes from an SVD, not reproduced), so a joint
+    test's df2 for lmer fits can differ slightly (0.05 in the example). R's rounding of df2 (2 decimals) and F (3
+    decimals) is not imitated.
+36. **The effects of jointTests**: R's rule (above). The 1.34.1 rule (a factor of a term whose complement is not a term
+    tested by its levels, BUG-emmixed-9) is replaced by the nesting of covariates, which gives the same tests in the
+    cases it was made for (fuzz cases 339, 342, 345, 346, 358 and probe 1).
+
+## Implementation (emmfix)
+
+- `src/models/emmGrid.ts`: the covariates with two values or more in the terms' rule of `detectNesting`; no data
+  combinations for a nest with a covariate.
+- `src/models/emmeans.ts`: the weights within nests (`averageStage`), the effects of `jointTests` (every set within a
+  term, ordered), `by` with nesting, `nestedTermTest` per `by` group, `estimablePart` from the QR.
+- `src/models/emmLinalg.ts`: `householderComplement`.

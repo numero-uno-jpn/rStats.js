@@ -141,13 +141,14 @@ describe("joint tests (BUG-emmixed-9, 16)", () => {
   it("a covariate in an interaction without its main effect: every slope (BUG-emmixed-9)", () => {
     for (const i of [339, 342, 345, 346, 358]) agrees(i, { tol: 5.0001e-4 });
   });
-  // (y ~ A:x, without main effects, is not here: R tests A, x and A:x (2, 1 and 2 df), rStats.js A:x with 3 df; not
-  // settled, briefs/check-1.35/fix-emmixed-done.ja.md)
-  it("probe 1: the terms of y ~ x + A:x, y ~ B + A:B, y ~ A + B + A:x", () => {
+  // (y ~ A:x, without main effects: R tests A, x and A:x (2, 1 and 2 df); rStats.js tested A:x with 3 df until 1.35.0,
+  // which tests every set of variables within a term and nests covariates as R: feat135-emmfix log 1.1)
+  it("probe 1: the terms of y ~ x + A:x, y ~ B + A:B, y ~ A + B + A:x, y ~ A:x", () => {
     const j = PROBE.joint as Any;
     const d = { y: nums(j.data.y), x: nums(j.data.x), A: j.data.A as string[], B: j.data.B as string[] };
-    for (const [key, formula] of [["xAx", "y ~ x + A:x"], ["BAB", "y ~ B + A:B"], ["ABAx", "y ~ A + B + A:x"]] as const) {
+    for (const [key, formula] of [["xAx", "y ~ x + A:x"], ["BAB", "y ~ B + A:B"], ["ABAx", "y ~ A + B + A:x"], ["Ax", "y ~ A:x"]] as const) {
       const s = jointTests(lm(formula, d));
+      expect(s.data["model term"], key).toEqual(j[key].term);
       expect(s.data.df1, key).toEqual(nums(j[key].df1));
       (s.data["F.ratio"] as number[]).forEach((f, k) => expect(Math.abs(f - nums(j[key].F)[k]!), `${key} F ${k}`).toBeLessThan(5.0001e-4));
     }

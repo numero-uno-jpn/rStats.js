@@ -11,7 +11,7 @@ import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQu
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
 import { NO_NULL, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
-import { dot, rowBasis, symInverse } from "./emmLinalg.js";
+import { dot, householderComplement, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 import { formatDigits } from "../htest/core/simulate.js";
 import { reported } from "../internal/warnings.js";
@@ -132,7 +132,9 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
  *
  * Weights: "equal" (default), "proportional" (the frequencies of the combinations averaged over), "outer" (the
  * product of each factor's marginal frequencies), "cells" (the cell frequencies of each mean), "flat" (the cells with
- * data equally) or a vector, one weight per combination averaged over. On a counterfactual grid (the option
+ * data equally) or a vector, one weight per combination averaged over. A variable nested in the means' variables (a
+ * covariate at two values or more of `y ~ A + B + A:x`) is averaged within each of their levels: the frequencies of
+ * "proportional" and "outer" are those within the levels, as R. On a counterfactual grid (the option
  * `counterfactuals`) the weights are always the cells' and the counterfactual variables outside `specs` are kept at
  * their actual levels, as R. Equivalent to `emmeans::emmeans()` in R.
  *
@@ -317,31 +319,55 @@ function averageStage(fn: string, g: EmmGrid, keep: readonly string[], w: EmmWei
   const present = (t: number, o: number): number => (rowOf[t]![o]! >= 0 ? 1 : 0);
   const W: number[][] = Array.from({ length: nT }, (_, t) => Array.from({ length: nO }, (_, o) => present(t, o)));
   if (typeof w === "string") {
+    // (a variable averaged over that is nested in kept ones is a different variable within each combination of those:
+    // the frequencies are summed, and the margins taken, within those combinations: x at two values nested in A
+    // (y ~ A + B + A:x), the means of A have each level's own frequencies of B with "proportional" and "outer", as R;
+    // 1.35.0, NEW-emmixed-6, feat135-emmfix log 1.2. With nested factors the proportional sums are the same)
+    const nest = g.nesting ?? {};
+    const groupVars = tvars.filter((tv) => ovars.some((ov) => (nest[ov.name] ?? []).includes(tv.name)));
+    const groupOfRow = (r: number): string => groupVars.map((v) => String(g.grid[v.name]![r])).join("\u0000");
+    const groupOf = (t: number): string => {
+      const r = rowOf[t]!.find((x) => x >= 0);
+      return r === undefined ? "" : groupOfRow(r);
+    };
     if (w === "proportional") {
-      const marg = new Array<number>(nO).fill(0);
-      for (let t = 0; t < nT; t++) for (let o = 0; o < nO; o++) marg[o]! += cell[t]![o]!;
-      for (let t = 0; t < nT; t++) W[t] = marg.map((m, o) => m * present(t, o));
+      // (the frequencies of the combinations averaged over, summed over the kept variables)
+      const margs = new Map<string, number[]>();
+      for (let t = 0; t < nT; t++) {
+        const k = groupOf(t);
+        const marg = margs.get(k) ?? margs.set(k, new Array<number>(nO).fill(0)).get(k)!;
+        for (let o = 0; o < nO; o++) marg[o]! += cell[t]![o]!;
+      }
+      for (let t = 0; t < nT; t++) W[t] = margs.get(groupOf(t))!.map((m, o) => m * present(t, o));
     } else if (w === "outer") {
       // each averaged variable's marginal frequencies, multiplied
-      const margs = ovars.map((v) => {
-        const m = new Array<number>(v.levels.length).fill(0);
-        g.linfct.forEach((_, r) => {
-          m[v.levels.indexOf(g.grid[v.name]![r]!)]! += ldexp(g.weights[r]!, wShift);
+      const prodOf = new Map<string, number[]>();
+      const prodFor = (key: string): number[] => {
+        const margs = ovars.map((v) => {
+          const m = new Array<number>(v.levels.length).fill(0);
+          g.linfct.forEach((_, r) => {
+            if (groupVars.length > 0 && groupOfRow(r) !== key) return;
+            m[v.levels.indexOf(g.grid[v.name]![r]!)]! += ldexp(g.weights[r]!, wShift);
+          });
+          // (each margin by the power of two of its largest: the product of several margins stays in range)
+          const top = Math.max(...m);
+          return top > 0 ? m.map((x) => ldexp(x, -Math.floor(Math.log2(top)))) : m;
         });
-        // (each margin by the power of two of its largest: the product of several margins stays in range)
-        const top = Math.max(...m);
-        return top > 0 ? m.map((x) => ldexp(x, -Math.floor(Math.log2(top)))) : m;
-      });
-      const prod = Array.from({ length: nO }, (_, o) => {
-        let k = o;
-        let x = 1;
-        ovars.forEach((v, j) => {
-          x *= margs[j]![k % v.levels.length]!;
-          k = Math.floor(k / v.levels.length);
+        return Array.from({ length: nO }, (_, o) => {
+          let k = o;
+          let x = 1;
+          ovars.forEach((v, j) => {
+            x *= margs[j]![k % v.levels.length]!;
+            k = Math.floor(k / v.levels.length);
+          });
+          return x;
         });
-        return x;
-      });
-      for (let t = 0; t < nT; t++) W[t] = prod.map((m, o) => m * present(t, o));
+      };
+      for (let t = 0; t < nT; t++) {
+        const key = groupOf(t);
+        const prod = prodOf.get(key) ?? prodOf.set(key, prodFor(key)).get(key)!;
+        W[t] = prod.map((m, o) => m * present(t, o));
+      }
     } else if (w === "cells") {
       for (let t = 0; t < nT; t++) W[t] = [...cell[t]!];
     } else if (w === "flat") {
@@ -1426,7 +1452,8 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
 
 /**
  * The estimable part of the span of some rows of a grid: the combinations c'L of the rows (finite ones) with
- * (c'L / scale) · n = 0 for every vector n of the null basis, as an orthonormal basis of the c's applied to the rows
+ * (c'L / scale) · n = 0 for every vector n of the null basis: the c's the orthonormal basis of the complement of M's
+ * columns (M the rows' products with the null vectors) of its Householder QR, applied to the rows
  */
 function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][]; off: number[] } {
   const rows = rowsGiven.filter((r) => g.linfct[r]!.every(Number.isFinite));
@@ -1440,21 +1467,11 @@ function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][
       return Math.abs(v) > 1e-8 * size ? v : 0;
     });
   });
-  const colM = rowBasis(nb.map((_, k) => M.map((row) => row[k]!))).basis;
-  const projected = rows.map((_, i) => {
-    let v: number[] = rows.map((__, j) => (i === j ? 1 : 0));
-    for (let pass = 0; pass < 2; pass++) {
-      for (const q of colM) {
-        const c = dot(v, q);
-        v = v.map((x, j) => x - c * q[j]!);
-      }
-    }
-    return v;
-  });
-  // (the projections are of unit vectors: one of norm below 1e-8 is a rounding residue of a vector in M's column
-  // space, which rowBasis would normalise to a direction; 1.35.0, the joint test of a term with no estimable contrast
-  // in a model with two empty cells had the full df: log135 3.4)
-  const C = rowBasis(projected.filter((v) => Math.hypot(...v) > 1e-8)).basis;
+  // (the c's: the complement of M's columns from its Householder QR, as R: the basis decides the df of a joint test
+  // of an lmer fit, R's "(confounded)" df2 6.52 where the projections of the unit vectors gave 6.29; 1.35.0,
+  // NEW-emmeans-3, feat135-emmfix log 2.1. The QR's complement is exactly orthogonal to M's columns: no rounding
+  // residue of a vector in their span is left to be normalised to a direction, log135 3.4)
+  const C = householderComplement(M);
   const p = g.linfct[0]?.length ?? 0;
   const L = C.map((c) => {
     const l = new Array<number>(p).fill(0);
@@ -1476,7 +1493,10 @@ function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][
  * @category Estimated marginal means
  */
 export interface JointTestsOptions extends RefGridOptions {
-  /** `by` variables: separate tables for each of their combinations. */
+  /**
+   * `by` variables: separate tables for each of their combinations. With nesting, a `by` variable may not be nested
+   * or group a nested variable.
+   */
   by?: string | readonly string[];
   /**
    * Add the row "(confounded)" where the terms' tests do not account for every estimable contrast of the grid (empty
@@ -1488,7 +1508,9 @@ export interface JointTestsOptions extends RefGridOptions {
 /**
  * Joint tests of the terms of a model: for each term, the joint test of its (interaction) contrasts among the
  * estimated marginal means of the reference grid (covariates at their mean ± 1, so that their terms are tested),
- * as R's `joint_tests(fit)`. With only factors and equal weights these are type III tests. Equivalent to `emmeans::joint_tests()` in R.
+ * as R's `joint_tests(fit)`. Every set of the grid's variables within a term is tested (`y ~ A:x` tests A, x and
+ * A:x), by the number of variables, then in the grid's order; a nested variable with its grouping factors (x %in% A of
+ * `y ~ A + B + A:x`: A, B and A:x). With only factors and equal weights these are type III tests. Equivalent to `emmeans::joint_tests()` in R.
  *
  * @param fit A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme),
  *   the result of {@link emmprep}, or a grid.
@@ -1514,8 +1536,11 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
     g = buildGrid(fn, fit, { ...options, covReduce });
   }
   const multi = g.variables.filter((v) => v.levels.length > 1).map((v) => v.name);
+  // (`by` with nesting: only `by` variables outside the nesting (neither nested nor grouping), as x %in% A of
+  // y ~ A + B + A:x with by = "B" (1.35.0, R's tests); with a nested or grouping `by` variable R gives only
+  // "(confounded)" rows of NA (log124 3.3, its help: "flaky"), rStats.js an error)
   const nest = g.nesting ?? {};
-  if (Object.keys(nest).length > 0 && by.length > 0) throw new RangeError(`${fn}: 'by' is not supported with nested factors`);
+  if (by.some((b) => nest[b] !== undefined || Object.values(nest).some((gs) => gs.includes(b)))) throw new RangeError(`${fn}: 'by' is not supported with nested factors (a 'by' variable is nested or groups a nested one)`);
   const names = g.variables.map((v) => v.name);
   // a term with a nested factor: with its grouping factors (log124 2b.3)
   const closure = (vs: readonly string[]): string[] => {
@@ -1523,27 +1548,41 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
     for (const v of vs) for (const x of nest[v] ?? []) out.add(x);
     return names.filter((n) => out.has(n));
   };
-  // the terms by their sets of grid variables (several terms of one set tested together), in the model's order
-  const seen = new Map<string, string[]>();
-  /** The variables of the model term of each set of grid variables (its covariates and `by` variables too) */
-  const termOfVars = new Map<string[], readonly string[]>();
-  // (a multivariate response: the terms of (model terms) * M1 * M2 ... for its factors M (one, or those of multLevs),
-  // ordered by their number of variables, as R's terms of such a formula: log 6.4, log135 3.5; 1.35.0, the order of
-  // G * H with one factor was G, H, G:H, rep.meas, ... and is G, H, rep.meas, G:H, ...)
+  // the effects tested: every set of the grid's variables (two values or more, not `by`) within a model term, by their
+  // number of variables, then in the grid's order (R's combinations: y ~ A:x tests A, x and A:x, y ~ A:x + B tests A,
+  // x, B, A:x; 1.35.0, feat135-emmfix log 1.1 and 2.2. 1.34.1 tested the model's terms only, a factor of a term without
+  // its complement as a term by its levels, BUG-emmixed-9). A nested variable is tested with its grouping factors
+  // (log124 2b.3): with x %in% A (y ~ A + B + A:x, x at two values) the effect x is A:x
+  // (a multivariate response: the terms of (model terms) * M1 * M2 ... for its factors M (one, or those of multLevs):
+  // log 6.4, log135 3.5)
   const multNames = (g.multVars ?? []).filter((m) => g.variables.some((v) => v.name === m));
   let terms = g.model.terms;
   for (const m of multNames) terms = [...terms, { label: m, variables: [m] }, ...terms.map((t) => ({ label: `${t.label}:${m}`, variables: [...t.variables, m] }))];
-  if (multNames.length > 0) terms = terms.map((t, i) => ({ t, i })).sort((a, b) => a.t.variables.length - b.t.variables.length || a.i - b.i).map((x) => x.t);
+  const testable = names.filter((n) => multi.includes(n) && !by.includes(n));
+  const sets = new Map<string, number[]>();
   for (const t of terms) {
-    const vars = g.variables.map((v) => v.name).filter((n) => t.variables.includes(n) && !by.includes(n));
-    if (vars.length === 0 || !vars.every((v) => multi.includes(v))) continue;
-    if (t.variables.some((v) => !g.variables.some((x) => x.name === v))) continue;
-    const ordered = vars.some((v) => nest[v] !== undefined) ? closure(vars) : t.variables.filter((v) => vars.includes(v));
-    const key = [...ordered].sort().join(":");
-    if (!seen.has(key)) {
-      seen.set(key, ordered);
-      termOfVars.set(ordered, t.variables);
+    if (t.variables.some((v) => !names.includes(v))) continue;
+    const idx = testable.map((n, i) => (t.variables.includes(n) ? i : -1)).filter((i) => i >= 0);
+    for (let mask = 1; mask < 1 << idx.length; mask++) {
+      const sub = idx.filter((_, j) => (mask >> j) & 1);
+      sets.set(sub.join(","), sub);
     }
+  }
+  const lex = (a: number[], b: number[]): number => {
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! - b[i]!;
+    return 0;
+  };
+  // (an effect with a nested variable is placed by the number of its variables with their grouping factors, as R:
+  // A, B, A:B, A:B:C for C %in% (A*B), log124 2b.3)
+  const closed = [...sets.values()].map((sub) => {
+    const vars = sub.map((i) => testable[i]!);
+    const ordered = vars.some((v) => nest[v] !== undefined) ? closure(vars) : vars;
+    return { ordered, idx: ordered.map((v) => names.indexOf(v)) };
+  });
+  const seen = new Map<string, string[]>();
+  for (const { ordered } of closed.sort((a, b) => a.idx.length - b.idx.length || lex(a.idx, b.idx))) {
+    const key = [...ordered].sort().join(":");
+    if (!seen.has(key)) seen.set(key, ordered);
   }
   const labels: string[] = [];
   const res: { df1: number; df2: number; F: number; p: number; note: string; key: Record<string, GridValue> }[] = [];
@@ -1556,23 +1595,16 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   };
   for (const vars of seen.values()) {
     if (vars.some((v) => nest[v] !== undefined)) {
-      const t = nestedTermTest(g, vars, nest);
-      if (t.df1 === 0) continue;
-      labels.push(vars.join(":"));
-      res.push({ ...t, key: {} });
-      addTested({}, t.tested);
+      for (const { key, test: t } of nestedTermTest(g, vars, nest, by)) {
+        if (t.df1 === 0) continue;
+        labels.push(vars.join(":"));
+        res.push({ ...t, key });
+        addTested(key, t.tested);
+      }
       continue;
     }
     const emm = emmeans(g, vars, { by });
-    // (a factor of the term whose complement in the term (the term without it) is not a term of the model: its levels
-    // themselves (identity), not their differences, as R: the term A:x of y ~ A + B + A:x holds every slope, df1 the
-    // number of levels of A; 1.34.1, BUG-emmixed-9: the differences of the slopes only. Covariates keep their
-    // differences, and at least one variable does)
-    const full = termOfVars.get(vars) ?? vars;
-    const hasTerm = (vs: readonly string[]): boolean => vs.length === 0 || terms.some((t) => t.variables.length === vs.length && vs.every((v) => t.variables.includes(v)));
-    const methods: ContrastMethod[] = vars.map((v) => ((g.factorVars ?? []).includes(v) && !hasTerm(full.filter((x) => x !== v)) ? "identity" : "consec"));
-    if (!methods.includes("consec")) methods.fill("consec");
-    const con = vars.length === 1 ? contrast(emm, "consec", { by }) : contrast(emm, "eff", { by, interaction: methods });
+    const con = vars.length === 1 ? contrast(emm, "consec", { by }) : contrast(emm, "eff", { by, interaction: vars.map((): ContrastMethod => "consec") });
     for (const grp of byGroups(con, by)) {
       const t = jointTestOf(con, grp.rows, undefined, g.df, true);
       if (t.df1 === 0) continue;
@@ -1632,8 +1664,13 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
  * The joint test of a term with nested factors N (grouping factors G, other factors X): within each combination of
  * G, the consecutive contrasts of the combinations of N that occur, times the consecutive interaction contrasts of X
  */
-function nestedTermTest(g: EmmGrid, vars: readonly string[], nest: Record<string, string[]>): ReturnType<typeof jointTestOf> {
-  const emm = emmeans(g, vars);
+function nestedTermTest(g: EmmGrid, vars: readonly string[], nest: Record<string, string[]>, by: readonly string[]): { key: Record<string, GridValue>; test: ReturnType<typeof jointTestOf> }[] {
+  const emm = emmeans(g, vars, { by });
+  return byGroups(emm, by).map((bg) => ({ key: bg.key, test: nestedTermTestIn(g, emm, new Set(bg.rows), vars, nest) }));
+}
+
+/** nestedTermTest within the rows of one `by` group of the means */
+function nestedTermTestIn(g: EmmGrid, emm: EmmGrid, inGroup: ReadonlySet<number>, vars: readonly string[], nest: Record<string, string[]>): ReturnType<typeof jointTestOf> {
   // N: the nested factors of the term that group no other of them (city, not state, in a hierarchy)
   const nestedVars = vars.filter((v) => nest[v] !== undefined);
   const Nset = nestedVars.filter((v) => !nestedVars.some((w) => w !== v && nest[w]!.includes(v)));
@@ -1643,7 +1680,8 @@ function nestedTermTest(g: EmmGrid, vars: readonly string[], nest: Record<string
   const L: number[][] = [];
   const off: number[] = [];
   const consec = (k: number): number[][] => Array.from({ length: k - 1 }, (_, i) => Array.from({ length: k }, (_, j) => (j === i + 1 ? 1 : j === i ? -1 : 0)));
-  for (const grp of byGroups(emm, G)) {
+  for (const grp0 of byGroups(emm, G)) {
+    const grp = { ...grp0, rows: grp0.rows.filter((r) => inGroup.has(r)) };
     const nKey = (r: number): string => Nset.map((v) => String(emm.grid[v]![r])).join("\u0000");
     const nCombos = [...new Set(grp.rows.map(nKey))];
     if (nCombos.length < 2) continue;
