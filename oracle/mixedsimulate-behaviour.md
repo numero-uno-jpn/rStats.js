@@ -22,7 +22,7 @@ The API is intended for fitted models returned by rStats.js:
 - `simulateLmer(fit, options?)`
 - `simulateGlmer(fit, options?)`
 
-The supported options are `nsim`, `seed`, `useU`, and `reForm` (camelCase spellings of R's `nsim`, `seed`, `use.u`, and `re.form`). The following are excluded: `newdata`, `newparams`, and `allow.new.levels`.
+The supported options are `nsim`, `seed`, `useU`, and `reForm` (camelCase spellings of R's `nsim`, `seed`, `use.u`, and `re.form`), and since 1.35.0 `newdata`, `newparams` and `allowNewLevels` (see "1.35.0" below).
 
 For observation (i), a generalised linear mixed model has linear predictor
 
@@ -202,7 +202,8 @@ Decided by the user on 2026-11-17.
    Options `nsim`, `seed`, `useU` and `reForm` (`null`, `NA` and `~0`, or a formula selecting whole random-effects
    terms). No `newdata`, `newparams` or `allow.new.levels`. Families: gaussian (identity and the tested log link),
    binomial (0/1, `cbind`, proportion with weights), poisson and Gamma. `inverse.gaussian` throws a clear
-   "not supported" error (R needs statmod; deferred).
+   "not supported" error (R needs statmod; deferred). (1.35.0 adds newdata, newparams, allowNewLevels and the
+   inverse Gaussian responses: see "1.35.0".)
 2. **Output shape.** An array of arrays: `sims[j][i]` is simulation `j + 1` of observation `i`, with `names`
    (`sim_1`, `sim_2`, ...) as R's columns. For a `cbind` binomial response each value is the pair
    `[successes, failures]`, as R's two-column matrix.
@@ -223,3 +224,57 @@ Decided by the user on 2026-11-17.
 
 For a fit with two or more random-effects terms and a partial `re.form`, rStats.js generates new effects for every unselected term using that term's own covariance factor (its own `theta` block), including correlated-slope blocks. lme4 2.0-6 instead uses the preceding term's `theta` block for an unselected term. This is an intentional mathematical choice made by the user on 2026-11-18. The number and order of random draws remain the same as R.
 
+
+
+## 1.35.0: newdata, newparams, allow.new.levels and inverse Gaussian responses
+
+Evidence: lme4 2.0-6's public help of `simulate.merMod` (`experiments/feat135-mixed-help.R`) and public outputs:
+every simulation reconstructed from `set.seed`, `rnorm`/`rbinom`/`rpois` and public quantities (`predict` with
+`newdata`/`newparams`, `ranef`, `getME(, "theta")`) in `experiments/feat135-mixed-sim1.R` and `sim2.R`. No lme4 source.
+
+Observed:
+
+- **newparams** (`theta`, `beta`, `sigma`): new effects are σ_new Λ(θ_new) z (lmer; Λ(θ_new) z for glmer), the fixed
+  part X β_new, the residual sd σ_new. A term that is conditioned on (`re.form = NULL`, `use.u = TRUE`) keeps the
+  spherical conditional modes u of the fit: b = Λ(θ_new) Λ(θ̂)⁻¹ b̂ (lmer: matches `predict(newparams, re.form = NULL)`
+  to 4e-14; the fitted b̂ itself or the modes recomputed at the new parameters do not; glmer: θ_new/θ̂ times b̂).
+  A part left out takes the fit's value with the warning "some parameters not specified in setParams()" (lmer needs
+  theta, beta and sigma; glmer theta and beta: a Gamma fit without sigma gives no warning). Errors: "length mismatch in
+  theta (2 != 3)", "length mismatch in beta (1 != 2)", and for binomial and Poisson fits with sigma "params should be
+  specifed as a list with elements from {'beta', 'theta', 'par'}" (R's spelling).
+- **newdata**: the fixed part and the terms' columns as `predict` builds them. New effects are drawn for the levels
+  present in newdata only (not the fit's other levels), per replicate term by term in θ's order, the levels sorted as a
+  factor's (Penicillin: plates a, e, m, zz and samples B, D, E, F sorted; the order of appearance does not match).
+  A conditioned term uses the fitted modes of its levels and 0 for a new level. A new level (or a missing grouping
+  value) is R's error "new levels detected in newdata: 999" (or "NAs are not allowed in prediction data for grouping
+  variables unless allow.new.levels is TRUE") unless `allow.new.levels = TRUE`, also with `re.form = NA`; with it a
+  missing grouping value adds 0. newdata without rows is R's error "Invalid grouping factor specification, Batch".
+- **Binomial sizes with newdata (NEW-mixed-4, an R error):** lme4 takes the numbers of trials of a `cbind()` response
+  from the fit, not from newdata: with newdata of the fit's 56 rows and every size + 5 the simulated rows add up to the
+  fit's sizes; with 9 rows R recycles the fit's 56 sizes with the warnings "longer object length is not a multiple of
+  shorter object length" and returns pairs that are not of newdata's sizes.
+
+Not verified against R: **inverse Gaussian responses.** lme4 calls statmod's rinvgauss, which is not installed in
+the oracle image nor among the reference packages (`scripts/r-experiment-check.mjs`; SuppDists, installed, is not
+allowed either). R itself has no inverse Gaussian generator.
+
+## Decisions for the user (1.35.0)
+
+Decided as recommended while the user was away (推奨どおりに決めた (ユーザーの確認待ち)).
+
+1. **newparams.** `{ theta, beta, sigma }` as R's list (not R's alias `par` for theta), with R's warning and errors.
+   Conditioned terms keep the spherical modes (R's). Recommended and done.
+2. **newdata and allowNewLevels.** As observed above; the rows and the offset as `lmerPredict`/`glmerPredict` build
+   them (an offset given to glmer as an array is not applied to newdata, as in glmerPredict without `newoffset`; R's
+   simulate has no newoffset). Recommended and done.
+3. **Binomial sizes with newdata (NEW-mixed-4).** Options: (a) newdata's: the sum of the two `cbind()` columns, the
+   weights' column when the fit's weights were a column name, otherwise 1; (b) R's: the fit's, recycled. Recommended
+   and done: (a) (R's result is not a simulation of newdata's rows).
+4. **The inverse Gaussian generator.** Options: (a) Michael, Schucany & Haas (1976), the standard generator of the literature, with the n normals of a call
+   first and then the n uniforms; (b) one normal and one uniform per variate; (c) keep the error. Recommended and done:
+   (a) — for one variate (a) and (b) coincide; the order for several is a vectorised R generator's. Not verified
+   against statmod: adding statmod to the oracle image (and to the allowed packages) would let the stream be checked
+   (the user's decision). The dispersion is σ²/w (the prior weights divide it); NaN for a mean outside the link's
+   domain (a new effect can make η negative under 1/mu^2). The generator is internal (no public `rinvgauss`: rStats.js
+   has no inverse Gaussian distribution functions; a public one with d/p/q is left for later).
+5. **The result.** `MixedSimulations` gains `warnings` (R's warning of newparams). Recommended and done.

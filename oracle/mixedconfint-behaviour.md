@@ -22,7 +22,7 @@ The API is intended for fits returned by rStats.js `lmer` and `glmer`:
 - `confintLmer(fit, options?)`
 - `confintGlmer(fit, options?)`
 
-The supported methods are `"profile"` (default) and `"Wald"`. Parametric bootstrap (`"boot"`) is out of scope. The profile table itself is not a public result.
+The supported methods are `"profile"` (default) and `"Wald"`, and since 1.35.0 `"boot"` (see "1.35.0" below). The profile table itself is not a public result.
 
 Let ψ denote one scalar parameter of interest and λ all nuisance parameters. Let ℓ(ψ,λ) be the log likelihood (or the fitted likelihood criterion where a restricted likelihood is used). Define the profile log likelihood
 
@@ -141,7 +141,8 @@ Decided by the user on 2026-11-17.
 1. **Functions and scope.** `confintLmer(fit, options)` and `confintGlmer(fit, options)`, exported from `/mixed`;
    `method: "profile"` (the default, as lme4's) and `method: "Wald"`. No `"boot"`. The profile intervals of `glmer`
    are for `nAGQ = 1` fits only; other `nAGQ` values throw before any work (R fails for `nAGQ = 0` and is not
-   followed for `nAGQ > 1`). Wald intervals are for any fit.
+   followed for `nAGQ > 1`). Wald intervals are for any fit. (1.35.0 adds `"boot"` and the profiles of `nAGQ > 1` fits: see
+   "1.35.0".)
 2. **Output shape.** `{ names, lower, upper }`, like `confint` (lm) and `glmConfint`: `names` are R's row names in
    R's order, `lower` and `upper` the two columns. Missing endpoints are `NaN` (R's `NA`), never invented finite
    limits; the warnings R gives go to the result's warnings as elsewhere in rStats.js (item 5 of the decisions).
@@ -160,3 +161,92 @@ Decided by the user on 2026-11-17.
    ζ = ±1.95996 at the Pastes Gamma intercept's endpoints). The rows and the numbering for `parm` are R's
    (Wald and profile both have `.sigma`); the `.sigma` interval itself is NaN in both, with a warning for the
    profile (R's Wald gives NA; a profile of the dispersion is left for later).
+
+## 1.35.0: profiles of nAGQ > 1 fits, the parametric bootstrap
+
+Evidence: lme4 2.0-6's public help (`bootMer`, `confint.merMod`, `profile-methods`, and `boot.ci`/`norm.ci` of boot,
+which `confint(method = "boot")` uses; `experiments/feat135-mixed-help.R`, `help2.R`), Davison & Hinkley (1997,
+*Bootstrap Methods and Their Application*, chapter 5) and the public outputs of the experiments listed in
+`experiments/feat135-mixed-log.md`. No lme4 or boot source was read.
+
+### Profiles of glmer fits with nAGQ > 1
+
+R profiles these fits (the fixture's `cbpp-nagq-greater-one` call succeeded); rStats.js now does too, on the AGQ
+deviance D_K(θ, β) that the fit minimised (`glmerAgqDeviance`). nAGQ = 0 stays an error (R: "theta size mismatch").
+The oracle `oracle/mixedprofileagq.R` records R's default profile (no `maxpts`) for cbpp (nAGQ 1, 5, 25), a Poisson
+fit (nAGQ 7) and a Bernoulli fit (nAGQ 3). R's endpoints are interpolated in its profile table and are off by up to
+1.7e-4 relative (also for nAGQ = 1): offset refits in R with a tight bobyqa give ζ = 1.96019 at R's period2 upper
+endpoint of cbpp and −1.960003 / 1.959937 at R's x endpoints of the Bernoulli fit, against ζ within 1e-6 of ±1.959964
+at rStats.js's (`experiments/feat135-mixed-agq-probe1.txt`, `probe2.txt`); rStats.js's endpoints also give ζ = ±z to
+1e-8 by its own offset refits (`test/mixedProfileAgq.test.ts`). (R's offset refits of a Laplace fit are themselves off
+by 1.5e-5 in ζ: lme4's Laplace deviance is not evaluated at the exact mode, D0555; probe3.)
+
+The glmer profiles (every nAGQ ≥ 1) now minimise the nuisance parameters with the analytic gradient of the deviance
+(`src/models/glmerGradient.ts`, and the AGQ deviance's) instead of finite differences, and the fixed effects in units
+of their standard errors: the cbpp profile takes 2.7 s instead of 29 s (nAGQ 1) and 4.4 s instead of 42 s (nAGQ 5), and
+a predictor in units of 1e150 or 1e-150 no longer makes the variance's profile NaN.
+
+### The parametric bootstrap (bootMer, confint with method "boot")
+
+Observed (`experiments/feat135-mixed-boot1.R`, x86_64 R):
+
+- `bootMer(fit, FUN, nsim, seed)` is `simulate(fit, nsim, seed)` followed by `refit(fit, y)` of each simulated column:
+  the replicates and the RNG state after the call are identical.
+- `confint(method = "boot")` passes `seed` (and the other arguments of bootMer) through `...`; its statistic is, in the
+  order of the rows, the standard deviations and correlations of each term, sigma (lmer), then the fixed effects.
+- The intervals are boot.ci's: `"perc"` is Davison & Hinkley's eq. (5.8), the order statistic (R + 1)α, interpolated on
+  the normal quantile scale between the neighbouring order statistics when (R + 1)α is not an integer; `"basic"` is
+  2 t0 minus those quantiles (reversed); `"norm"` is t0 − bias ± z sd(t*) with bias mean(t*) − t0 and sd with R − 1.
+  All three reproduce R's intervals from R's own replicates to 1e-13 (`test/mixedBoot.test.ts`).
+- R's warning "extreme order statistics used as endpoints" is given when the smallest or the largest replicate is used
+  alone: (R + 1)α below 1 or at least R (R = 10, 20 at the 95% level), and also (R + 1)α exactly 1 or R (R = 39); not
+  for an interpolation between the first and the second (R = 50).
+- A level beyond 1 gives R's values: the extreme replicates, NA beyond the largest, "NaNs produced" (qnorm of α < 0).
+  Fewer than two replicates give NA without a warning (`experiments/feat135-mixed-edge1.txt`).
+- A refit that fails is a row of NA with bootMer's warning "some bootstrap runs failed (k/nsim)"; the intervals use the
+  other replicates.
+- lme4's refit starts from the fit's estimates and does not run glmer's initial PIRLS at θ = 1: R's glmer from scratch
+  fails ("PIRLS loop resulted in NaN value") on Gamma responses that refit fits (`experiments/feat135-mixed-gamma-probe1.txt`,
+  `probe2.txt`). rStats.js's refits do the same (`glmerFrom`, internal).
+
+The oracle `oracle/mixedboot.R` fits with bobyqa and `rhoend = 1e-12` (refit keeps the fit's control) so that lme4's
+refits end near the exact optima rStats.js's are; the test simulates from R's estimates, so that the responses are
+R's, and compares the replicates: lmer and nAGQ > 1 within 4e-7 relative, Laplace glmer within 1e-3 (lme4's Laplace
+optimum is off by 3e-4 already for the original data, D0555). A replicate of another random stream would differ by tens
+of percent.
+
+Differences from lme4 found (proposed for the differences database; `briefs/features-1.35/mixed-done.ja.md`):
+
+- NEW-mixed-1 (R inaccurate): R's profile endpoints are interpolated (up to 1.7e-4 relative).
+- NEW-mixed-2 (R's error): for glmer families with a dispersion (Gamma, inverse.gaussian, gaussian), lme4's default
+  bootstrap statistic multiplies the random-effect standard deviations by sigma (θσ; R's interval of `.sig01` is that of
+  θσ, checked from R's own replicates), though VarCorr and simulate use θ (b = Λ_θ u, u ~ N(0, I)). rStats.js uses θ,
+  varCorr's.
+- NEW-mixed-3 (R fails): a refit lme4 fails (a Gamma replicate, "some bootstrap runs failed (1/5)") is fitted by rStats.js.
+
+## Decisions for the user (1.35.0)
+
+Decided as recommended while the user was away (推奨どおりに決めた (ユーザーの確認待ち)).
+
+1. **nAGQ > 1 profiles.** Options: (a) profile the AGQ deviance the fit minimised, as R; (b) keep the restriction.
+   Recommended and done: (a).
+2. **The functions of the bootstrap.** Options: (a) `bootMerLmer(fit, statistic, options)` and `bootMerGlmer`, the
+   statistic a JavaScript function of a fit (R's `FUN`) returning an array or an object of numbers, the result
+   `{ t0, t, names, failures, failureMessages, messages, warnings }`; (b) only confint's intervals. Recommended and
+   done: (a), with confint's `method: "boot"`.
+3. **bootMer's options.** `nsim` (default 1, as R's), `seed`, `useU`, `reForm` (as simulate). Not offered: `type =
+   "semiparametric"` (lme4: "only partially implemented", "experimental"), `parallel`, `ncpus`, `cl`, `.progress`,
+   `PBargs`, `verbose`. Recommended and done.
+4. **confint's bootstrap options.** `nsim` (default 500, as R's), `bootType` (`"perc"` default, `"basic"`, `"norm"`;
+   R's help: `"stud"` and `"bca"` are unavailable), `seed`. Not offered: `FUN` (use bootMer), `boot.scale = "vcov"`,
+   bootMer's other arguments through `...` (`use.u`, `re.form`, `type`). Recommended and done.
+5. **The standard deviations of families with a dispersion (NEW-mixed-2).** Options: (a) θ, varCorr's and simulate's;
+   (b) R's θσ. Recommended and done: (a).
+6. **Refits.** As lme4's refit: from the fit's estimates, without glmer's initial PIRLS (a glmer from scratch would fail
+   where R's refit does not). The refit is an exact optimum (D0542, D0555). Recommended and done.
+7. **The refits' messages and warnings.** R prints them with counts ("4 message(s): boundary (singular) fit: ...") as
+   messages; bootMer's result keeps them in `messages` and `warnings` (with counts), confint's result only bootMer's
+   warning of failed refits and the intervals' warnings. Recommended and done.
+8. **The dispersion's own profile interval** (the `.sigma` row of Gamma, inverse.gaussian and gaussian glmer fits,
+   NaN since 2026-11-18) is not done: lme4's Laplace criterion for these families holds the dispersion at 1 in the
+   penalised IRLS, so a likelihood profile of the dispersion needs a criterion of its own (the user's decision).

@@ -219,9 +219,10 @@ function bootstrap<F extends { messages: string[]; warnings: string[] }>(
  * {@link simulateLmer}, R's random stream), the model refitted to each, and the statistic of every refit.
  * Equivalent to R's `lme4::bootMer()`.
  *
- * The bootstrap is R's `type = "parametric"`. The statistic is a JavaScript function of a fit (R's `FUN`); it may return an array or an object of numbers. A
- * replicate whose refit or statistic throws is a row of NaN, counted in `failures`. The refits are exact optima (as
- * {@link lmer}'s), so the rows differ from R's by lme4's optimisation tolerance.
+ * The bootstrap is R's `type = "parametric"`. The statistic is a JavaScript function of a fit (R's `FUN`); it may
+ * return an array or an object of numbers. A replicate whose refit or statistic throws is a row of NaN, counted in
+ * `failures`. The refits are exact optima (as {@link lmer}'s), so the rows differ from R's by lme4's optimisation
+ * tolerance.
  *
  * @param fit A fit returned by {@link lmer}.
  * @param statistic The statistic of a fit (R's `FUN`).

@@ -637,6 +637,10 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
 /**
  * Confidence intervals for a linear mixed-model fit. Equivalent to `lme4::confint.merMod()` in R.
  *
+ * With `method: "boot"` the intervals are those of the parametric bootstrap (as {@link bootMerLmer}: `nsim` responses
+ * simulated with R's random stream and refitted), by Davison & Hinkley's percentile, basic or normal interval
+ * (`bootType`).
+ *
  * @category Mixed models
  */
 export function confintLmer(fit: LmerResult, options: MixedConfintOptions = {}): MixedConfintResult {
@@ -646,6 +650,10 @@ export function confintLmer(fit: LmerResult, options: MixedConfintOptions = {}):
 
 /**
  * Confidence intervals for a generalized linear mixed-model fit. Equivalent to R's `lme4::confint.merMod()`.
+ *
+ * The profile intervals are those of the deviance the fit minimised: the Laplace approximation (`nAGQ = 1`) or the
+ * adaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method: "boot"` they are
+ * those of the parametric bootstrap (as {@link bootMerGlmer}).
  *
  * @category Mixed models
  */
