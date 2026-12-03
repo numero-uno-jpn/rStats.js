@@ -7,9 +7,9 @@
 // tolerance of the root; rStats.js solves to 1e-14).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { confintRma, escalc, predictRma, regtest, rma, rmaGlmm, robustRma, vcalc, type RmaResult } from "../src/entries/tests.js";
+import { confintRma, escalc, predictRma, regtest, rma, rmaGlmm, rmaMv, robustRma, vcalc, type RmaResult } from "../src/entries/tests.js";
 import { baujatPlotData, forestPlotData } from "../src/entries/plot.js";
-import { pt, qchisq } from "../src/index.js";
+import { lm, pt, qchisq, vcovCL } from "../src/index.js";
 import { genqParts, genqRoots, pWeightedChisq } from "../src/meta/genq.js";
 import { symmetricEigen } from "../src/random/mvrnorm.js";
 
@@ -320,6 +320,112 @@ describe("robust with clubSandwich: CR2, Satterthwaite and HTZ (experiments 6 an
     const g = robustRma(rma(y, y.map(() => 0.04), { method: "EE", mods: [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1] }), cl4, { clubSandwich: true });
     expect(Math.abs(g.ddf[1]! - 2)).toBeLessThan(1e-12);
     expect(Math.abs(g.ddf[0]! - 1)).toBeLessThan(1e-12);
+  });
+});
+
+describe("CR2 against clubSandwich's procedure as an outside reader described it (experiments/feat135-cr2-log.md)", () => {
+  // clubSandwich is in no image. The reader's account (experiments/metafor135-chatgpt-answer.md, item 5) and the paper
+  // (Pustejovsky and Tipton 2018, eqs. 6-8, 11 and 13) are checked by an independent implementation of the reader's
+  // A_j and by identities: the CR2 matrix is exactly unbiased under the working model (criterion 6), and the degrees
+  // of freedom are the normal-theory moments of the quadratic forms d'V d, recovered from robustRma itself by
+  // polarisation (V is a quadratic form in y that ignores X beta). R's values: experiment cr2x1 (experiments/feat135-cr2-1.R).
+  const E = fx.cr2x1, cl: number[] = E.cl, x: number[] = E.x, y: number[] = E.y, U = E.uneq, Eq = E.eq;
+  const v: number[] = U.v, N = y.length, cs = { clubSandwich: true };
+  const mm = (A: number[][], B: number[][]): number[][] => A.map((r) => B[0]!.map((_, j) => r.reduce((s, z, l) => s + z * B[l]![j]!, 0)));
+  const tr = (A: number[][]): number[][] => A[0]!.map((_, j) => A.map((r) => r[j]!));
+  /** S^pw of a symmetric positive semi-definite S (pw < 0: of its Moore-Penrose inverse); the eigenvectors are columns */
+  const sympow = (S: number[][], pw: number): number[][] => {
+    const { values, vectors } = symmetricEigen(S), top = Math.max(...values);
+    return S.map((_, a) => S.map((_, b) => values.reduce((s, l, q) => s + vectors[a]![q]! * (l > 1e-12 * top ? l ** pw : 0) * vectors[b]![q]!, 0)));
+  };
+  const unit = (k: number, s = 1): number[] => y.map((_, i) => (i === k ? s : 0));
+  it("the reader's A_j (Theta_j = diag(v_i + tau2) = L_j L_j', G_j = L_j (I - H_jj) Theta_j L_j', A_j = L_j' G_j^(-1/2) L_j) is rStats.js's", () => {
+    for (const method of ["EE", "REML"] as const) {
+      const f = rma(y, v, { mods: x, method }), th = v.map((z) => z + f.tau2), w = th.map((z) => 1 / z);
+      const X = x.map((t) => [1, t]);
+      const M = sympow(mm(tr(X), X.map((r, i) => r.map((z) => z * w[i]!))), -1);
+      const b = mm(M, mm(tr(X), y.map((t, i) => [t * w[i]!])));
+      const e = y.map((t, i) => t - X[i]![0]! * b[0]![0]! - X[i]![1]! * b[1]![0]!);
+      const V = [[0, 0], [0, 0]];
+      for (const c of new Set(cl)) {
+        const rows = cl.flatMap((z, i) => (z === c ? [i] : []));
+        const diag = (g: (i: number) => number) => rows.map((i) => rows.map((j) => (i === j ? g(i) : 0)));
+        const L = diag((i) => Math.sqrt(th[i]!)), Th = diag((i) => th[i]!);
+        const IH = rows.map((i) => rows.map((j) => (i === j ? 1 : 0) - mm([X[i]!], M)[0]!.reduce((s, z, a) => s + z * X[j]![a]!, 0) * w[j]!));
+        const A = mm(mm(tr(L), sympow(mm(mm(mm(L, IH), Th), tr(L)), -0.5)), L);
+        const u = mm(M, mm(tr(rows.map((i) => X[i]!.map((z) => z * w[i]!))), mm(A, rows.map((i) => [e[i]!]))));
+        for (let a = 0; a < 2; a++) for (let d = 0; d < 2; d++) V[a]![d]! += u[a]![0]! * u[d]![0]!;
+      }
+      expect(rel(robustRma(f, cl, cs).vb.flat(), V.flat()), method).toBeLessThan(1e-13);
+    }
+  });
+  it("unbiased under the working model, as criterion (6) requires; sandwich's HC2 of the weighted lm is not", () => {
+    // E[V] = sum_k V(sqrt(v_k) e_k) = (X'WX)^-1 = the fit's vb (inverse-variance weights)
+    const sum = (fit: (yy: number[]) => Parameters<typeof robustRma>[0], vv: number[]) => {
+      const S = [0, 0, 0, 0];
+      for (let k = 0; k < N; k++) robustRma(fit(unit(k, Math.sqrt(vv[k]!))), cl, cs).vb.flat().forEach((z, i) => (S[i]! += z));
+      return S;
+    };
+    expect(rel(sum((yy) => rma(yy, v, { mods: x, method: "EE" }), v), U.target)).toBeLessThan(1e-12);
+    expect(rel(sum((yy) => rma(yy, Eq.v, { mods: x, method: "EE" }), Eq.v), Eq.target)).toBeLessThan(1e-12);
+    // sandwich's vcovCL(type = "HC2") is rStats.js's CR2 where the variances are equal within the clusters, and is then
+    // unbiased; with unequal variances its expectation misses (X'WX)^-1 (1.5e-4) and its value differs from CR2 (1.1 %)
+    expect(rel(robustRma(rma(y, Eq.v, { mods: x, method: "EE" }), cl, cs).vb.flat(), Eq.value)).toBeLessThan(1e-12);
+    expect(rel(arr(Eq.expected), Eq.target)).toBeLessThan(1e-13);
+    expect(rel(arr(U.expected), U.target)).toBeGreaterThan(1e-4);
+    expect(rel(robustRma(rma(y, v, { mods: x, method: "EE" }), cl, cs).vb.flat(), U.value)).toBeGreaterThan(5e-3);
+    // unbiasedness does not pick A_j alone: rStats.js's vcovCL HC2 (the whitened model's symmetric adjustment, D0525)
+    // is unbiased too and 0.44 % from this CR2; the reader's symmetric A_j (the test above) is robust's
+    const cl2 = (yy: number[]) => vcovCL(lm(x.map((t) => [t]), yy, { weights: v.map((z) => 1 / z) }), { cluster: cl, type: "HC2" }).vcov.flat();
+    const S2 = [0, 0, 0, 0];
+    for (let k = 0; k < N; k++) cl2(unit(k, Math.sqrt(v[k]!))).forEach((z, i) => (S2[i]! += z));
+    expect(rel(S2, U.target)).toBeLessThan(1e-12);
+    expect(rel(cl2(y), robustRma(rma(y, v, { mods: x, method: "EE" }), cl, cs).vb.flat())).toBeGreaterThan(1e-3);
+    // user weights (not inverse-variance): E[V] = M X'W Theta W X M, M = (X'WX)^-1, from the full rows of I - H
+    const uw = v.map((_, i) => 1 + (i % 4)), X = x.map((t) => [1, t]);
+    const M = sympow(mm(tr(X), X.map((r, i) => r.map((z) => z * uw[i]!))), -1);
+    const XWTWX = mm(tr(X), X.map((r, i) => r.map((z) => z * uw[i]! * uw[i]! * v[i]!)));
+    expect(rel(sum((yy) => rma(yy, v, { mods: x, method: "EE", weights: uw }), v), mm(mm(M, XWTWX), M).flat())).toBeLessThan(1e-12);
+  });
+  it("rma.mv's non-diagonal working model: unbiased with the upper Cholesky factor D_j (Phi_j = D_j'D_j, eqs. 7-8)", () => {
+    // Phi = diag(v) + sigma2 Z Z' (sigma2 fixed, so that the fit does not depend on y); E[V] = sum_k V(F e_k), F F' = Phi
+    const s2 = 0.02, data = { cl };
+    const fit = (yy: number[]) => rmaMv(yy, v, { mods: x, random: "~ 1 | cl", data, sigma2: s2 });
+    const Phi = v.map((vi, i) => v.map((_, j) => (i === j ? vi : 0) + (cl[i] === cl[j] ? s2 : 0)));
+    const F = Phi.map(() => new Array<number>(N).fill(0));
+    for (let j = 0; j < N; j++) for (let i = j; i < N; i++) {
+      let s = Phi[i]![j]!;
+      for (let q = 0; q < j; q++) s -= F[i]![q]! * F[j]![q]!;
+      F[i]![j] = i === j ? Math.sqrt(s) : s / F[j]![j]!;
+    }
+    const S = [0, 0, 0, 0];
+    for (let k = 0; k < N; k++) robustRma(fit(F.map((r) => r[k]!)), cl, cs).vb.flat().forEach((z, i) => (S[i]! += z));
+    expect(rel(S, fit(y).vb.flat())).toBeLessThan(1e-11);
+  });
+  it("Satterthwaite's nu (eq. 11) and the HTZ eta (eq. 13): the normal-theory moments of the quadratic forms", () => {
+    // two slopes (x and a second covariate), inverse-variance weights; V(y)_ab = y'Q_ab y, Q_ab by polarisation
+    const z = y.map((_, i) => (i * 7) % 5), mods = { rows: x.map((t, i) => [t, z[i]!]) };
+    const vb = (yy: number[]) => robustRma(rma(yy, v, { mods, method: "EE" }), cl, cs).vb;
+    const one = y.map((_, k) => vb(unit(k)));
+    const Q = [1, 2].map((a) => [1, 2].map((b) => v.map((_, k) => v.map((_, l) => (k === l ? one[k]![a]![b]! : 0)))));
+    for (let k = 0; k < N; k++) for (let l = k + 1; l < N; l++) {
+      const p = vb(y.map((_, i) => (i === k || i === l ? 1 : 0)));
+      for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) Q[a]![b]![k]![l] = Q[a]![b]![l]![k] = (p[a + 1]![b + 1]! - one[k]![a + 1]![b + 1]! - one[l]![a + 1]![b + 1]!) / 2;
+    }
+    // E[y'Qy] = tr(Q Phi), Var(y'Qy) = 2 tr(Q Phi Q Phi), Phi = diag(v)
+    const mean = (q: number[][]) => q.reduce((s, r, k) => s + r[k]! * v[k]!, 0);
+    const vr = (q: number[][]) => 2 * q.reduce((s, r, k) => s + r.reduce((t, c, l) => t + c * c * v[k]! * v[l]!, 0), 0);
+    const r = robustRma(rma(y, v, { mods, method: "EE" }), cl, cs);
+    for (const a of [0, 1]) expect(rel(r.ddf[a + 1]!, (2 * mean(Q[a]![a]!) ** 2) / vr(Q[a]![a]!))).toBeLessThan(1e-10);
+    // eta: Omega = G^(-1/2) C V C' G^(-1/2), G = E[C V C'], total variance matched with that of W_q(eta, I/eta)
+    const G = [0, 1].map((a) => [0, 1].map((b) => mean(Q[a]![b]!))), Gh = sympow(G, -0.5);
+    let total = 0;
+    for (let s = 0; s < 2; s++) for (let t = 0; t < 2; t++) {
+      const qt = v.map((_, k) => v.map((_, l) => [0, 1].reduce((acc, a) => acc + [0, 1].reduce((bcc, b) => bcc + Gh[s]![a]! * Q[a]![b]![k]![l]! * Gh[b]![t]!, 0), 0)));
+      total += vr(qt);
+    }
+    expect(r.QMdf[0]).toBe(2);
+    expect(rel(r.QMdf[1], 6 / total - 1)).toBeLessThan(1e-10);
   });
 });
 

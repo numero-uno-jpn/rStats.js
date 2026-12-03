@@ -3,7 +3,9 @@
 // description (Hedges, Tipton and Johnson 2010; Cameron and Miller 2015) and experiments/meta127-log.md (experiment 3).
 // 1.35.0: the CR2 estimator with Satterthwaite degrees of freedom and the HTZ test (metafor's clubSandwich = TRUE),
 // from Bell and McCaffrey (2002), Pustejovsky and Tipton (2018) and Tipton and Pustejovsky (2015)
-// (experiments/feat135-metafor-log.md, experiment 6; the clubSandwich package is not in the oracle image).
+// (experiments/feat135-metafor-log.md, experiment 6; the clubSandwich package is not in the oracle image). Checked
+// against an outside reader's account of clubSandwich 0.7.0's procedure (experiments/metafor135-chatgpt-answer.md,
+// item 5) and the paper's identities: the same A_j, Satterthwaite and HTZ (experiments/feat135-cr2-log.md).
 // No R or package source was read.
 
 import { pchisq } from "../distributions/chisq.js";
@@ -214,6 +216,14 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
  * (Omega = sum_j G_j'Phi G_j) and the Wishart's total variance matched: eta = q (q + 1) / sum_st sum_ij
  * [(g_is'Phi g_js)(g_it'Phi g_jt) + (g_is'Phi g_jt)(g_it'Phi g_js)], the total variance of a Wishart
  * W_q(eta, I / eta), (q^2 + q) / eta, matched (Zhang's approximation of the HTZ test; for q = 1 Satterthwaite's nu).
+ * These are the paper's eqs. 7-8, 11 and 13 (its G, the working model's variance of the contrasts, is Omega because the
+ * CR2 matrix is unbiased under the working model). The reader's account of clubSandwich (experiments/feat135-cr2-log.md)
+ * writes rma's A_j as L_j' G_j^(-1/2) L_j with G_j = L_j (I - H_jj) Theta_j L_j' and Theta_j = diag(v_i + tau2) = L_j L_j',
+ * the same matrix for a diagonal Theta_j ((I - H)_j Phi (I - H)_j' = (I - H_jj) Theta_j with inverse-variance
+ * weights); with a non-diagonal one it meets the criterion only with Theta_j = L_j' L_j, the paper's D_j. sandwich's
+ * vcovCL(type = "HC2") of the weighted lm is another estimator: equal where the variances are equal within each
+ * cluster, not unbiased under the working model where they are not. rStats.js's vcovCL HC2 (the whitened model's
+ * symmetric adjustment) is another unbiased solution of the criterion, not symmetric in this form and not this one.
  */
 function cr2Parts(X: number[][], XtW0: number[][], C0: number[][], Phi: (i: number, j: number) => number, clusters: number[][], e0: number[]) {
   const N = X.length, p = C0.length;

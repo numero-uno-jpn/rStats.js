@@ -51,10 +51,17 @@ push・tag・Issue はしていない。差異 DB・CHANGELOG・README・ROADMAP
 - 18 confint(type = "GENQ") は GENQ・GENQM の当てはめだけ (R のエラー文)。
 - 19 vcalc の rvars で同じクラスタの行が連続しないときはエラー (R は別のクラスタの行を組にした値を返す)。
 - 20 vcalc の重み 1e200 付近の修正 (上)。
-- 21 robust の clubSandwich は rStats.js が計算する (clubSandwich はイメージになく照合できない)。Pustejovsky and
-  Tipton (2018) の CR2 (D_j'D_j = Φ_jj)。クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich の
-  vcovCL(type = "HC2") (白色化したモデルの Bell–McCaffrey) と 1e-15 で一致、分散が違うと 3 % 違う
-  (clubSandwich がどちらかは未確認)。Satterthwaite と HTZ は論文の式で、閉じた形 (均衡なら J − 1) で確認。
+- 21 robust の clubSandwich は rStats.js が計算する (clubSandwich はどのイメージにもなく出力とは照合できない)。Pustejovsky
+  and Tipton (2018) の CR2 (式 7-8、D_j'D_j = Φ_jj)、Satterthwaite (式 11)、HTZ (式 12-13)。外部の読み手による
+  clubSandwich 0.7.0 の手順の説明 (experiments/metafor135-chatgpt-answer.md の項目 5) と突き合わせ済み
+  (experiments/feat135-cr2-log.md、cr2-done.ja.md): rma の A_j は同じ (独立に書いた説明どおりの式と 6.7e-16)、
+  rma.mv の非対角の Θ_j では説明の「Θ_j = L_j L_j'」を論文の L_j'L_j と読む形だけが基準を満たす。作業モデルの下で
+  厳密に不偏、df は二次形式の正規理論のモーメントと一致 (試験)。sandwich の vcovCL(type = "HC2") とはクラスタ内の
+  分散が等しい所と 1 推定値のクラスタで 1e-15 で一致し、分散が違う所の差 (例で行列 1.1 %) は sandwich の重み付き
+  HC2 が作業モデルの下で不偏でない別の推定量だから (rStats.js の誤りではない)。rStats.js 自身の vcovCL の HC2
+  (D0525、白色化したモデルの対称な調整) も不偏な別の解で、例でこの CR2 と 0.44 % 違う (説明と論文の対称な A_j は
+  robust の方)。残る違いの可能性は固有値の切り捨て
+  (説明は「1e-12 以下」、rStats.js は最大値の 1e-12 倍)。
 - 22 rma.glmm の RR・RD・PLN・PR は R の試験的な尺度として R の警告つきで出す。RD・PR の ML は rStats.js の glmer
   が収束しない (identity リンク。R の lme4 はヘッセ行列の警告つきで当てはめる): 残り。
 - 23 PLN の割合 1、PR の割合 0 か 1 の EE: R と同じく "Cannot fit saturated model" の警告で検定と逸脱度を NA。
@@ -78,6 +85,7 @@ est4,vcalc1,cr2help,cr1,cr2,glmm1,glmm2,glmm3}.R` (→ `.json`。help と cr2hel
   NA の警告、正定値でない警告) が 1e-15、エラー文 5 つが R と同じ。
 - **CR2**: sandwich の HC2 と 1e-15 (上の条件の所)、CR1 は R の robust と 1e-9。df と HTZ は R の参照がない
   (clubSandwich 不在) ので閉じた形と恒等式 (q = 1 の HTZ = Satterthwaite の t²) で確認。
+  (追記) clubSandwich の手順の説明・論文の恒等式との突き合わせは cr2-done.ja.md。
 - **rma.glmm**: RR UM.FS ML は R の glmer が収束しなかった (max|grad| 0.0046 の警告) ので 5e-4、coding 1 (R が
   収束) 5e-5、UM.RS 2e-4 (se 1e-2: 既存の OR と同じ lme4 の vcov の差)、EE は glm の収束 (1e-6)、PLN 1e-4、
   検定 1e-13、yi・vi 1e-12。escalc の PLN・PR は to の 4 通りと mi で 1e-14。

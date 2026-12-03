@@ -33,3 +33,6 @@ CompQuadForm と Farebrother 法、公開の引数名と戻り値の名前が出
   (重みなしでは合わない)。rStats.js に入れ、照合の EE・FE の R2 は全件一致。
 - 3・4: R の不正確さの説明として差異 DB (D1055・D1056) に書き足す。rStats.js の値は変えない。
 - 5: 未照合 (clubSandwich が oracle のイメージにない)。rStats.js の CR2 の実装と突き合わせるのは別の作業。
+- 5 (追記、同日): rStats.js の CR2 と数式の上で突き合わせた (`experiments/feat135-cr2-log.md`)。rma の A_j・Satterthwaite・
+  HTZ は論文の式 7-8・11・13 と同じで、説明どおりに独立に書いた式と 6.7e-16。「Θ_j = L_j L_j'」は非対角の Θ_j では
+  L_j'L_j (論文の上三角の D_j) と読まないと基準を満たさない。計算は変えない。
