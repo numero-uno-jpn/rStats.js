@@ -2379,6 +2379,81 @@
     "en": "A sample: an array of numbers.",
     "ja": "標本: 数値の配列です。"
   },
+  "SmoothRocOptions#summary": {
+    "hash": "d8a764a4aa14",
+    "en": "Options for {@link smoothRoc}.",
+    "ja": "{@link smoothRoc} のオプションです。"
+  },
+  "SmoothRocOptions.adjust#summary": {
+    "hash": "46c9f6a4208f",
+    "en": "`\"density\"`: the bandwidth is multiplied by `adjust` (R's density). Default `1`.",
+    "ja": "`\"density\"`: バンド幅に `adjust` を掛けます (R の density)。既定は `1`。"
+  },
+  "SmoothRocOptions.bw#summary": {
+    "hash": "895147462dd4",
+    "en": "`\"density\"`: the bandwidth, a positive number or the rule `\"nrd0\"` (default) or `\"nrd\"`, applied to all the\nobservations together (as pROC).",
+    "ja": "`\"density\"`: バンド幅です。正の数、または規則 `\"nrd0\"` (既定) か `\"nrd\"` で、すべての観測値をまとめて\n当てはめます (pROC と同じ)。"
+  },
+  "SmoothRocOptions.kernel#summary": {
+    "hash": "4d22bb83462e",
+    "en": "`\"density\"`: the kernel of R's density (default `\"gaussian\"`).",
+    "ja": "`\"density\"`: R の density のカーネルです (既定は `\"gaussian\"`)。"
+  },
+  "SmoothRocOptions.method#summary": {
+    "hash": "6a3778573a67",
+    "en": "`\"binormal\"` (default) or `\"density\"`; abbreviations are accepted.",
+    "ja": "`\"binormal\"` (既定) または `\"density\"` です。省略形も受け付けます。"
+  },
+  "SmoothRocOptions.n#summary": {
+    "hash": "1085b770f37d",
+    "en": "The number of points of the smoothed curve (besides its two ends). Default `512`.",
+    "ja": "平滑化した曲線の点の数です (両端を除く)。既定は `512`。"
+  },
+  "SmoothRocResult#summary": {
+    "hash": "ec220acc10c7",
+    "en": "Result of {@link smoothRoc}.",
+    "ja": "{@link smoothRoc} の結果です。"
+  },
+  "SmoothRocResult.auc#summary": {
+    "hash": "6bed1e08019f",
+    "en": "The area under the smoothed curve: binormal Φ(a/√(1 + b²)), density the trapezoidal area of the smoothed points\n(as pROC).",
+    "ja": "平滑化した曲線の下の面積です。二正規では Φ(a/√(1 + b²))、密度では平滑化した点の台形の面積です\n(pROC と同じ)。"
+  },
+  "SmoothRocResult.bw#summary": {
+    "hash": "b1a4a0aa0db7",
+    "en": "`\"density\"`: the bandwidth used (before `adjust`).",
+    "ja": "`\"density\"`: 使ったバンド幅です (`adjust` を掛ける前)。"
+  },
+  "SmoothRocResult.coefficients#summary": {
+    "hash": "4303baaea71e",
+    "en": "`\"binormal\"`: the intercept a and slope b of the line qnorm(sp) = a + b qnorm(se) fitted to the curve's points.",
+    "ja": "`\"binormal\"`: 曲線の点に当てはめた直線 qnorm(sp) = a + b qnorm(se) の切片 a と傾き b です。"
+  },
+  "SmoothRocResult.direction#summary": {
+    "hash": "f9cec0a582eb",
+    "en": "The direction of the curve smoothed.",
+    "ja": "平滑化した曲線の向きです。"
+  },
+  "SmoothRocResult.method#summary": {
+    "hash": "1f16839a9091",
+    "en": "The method, in full.",
+    "ja": "方法です (省略しない形)。"
+  },
+  "SmoothRocResult.sensitivities#summary": {
+    "hash": "a0a8abad3663",
+    "en": "The smoothed sensitivities, from 1 to 0 (as pROC stores them: by increasing specificity).",
+    "ja": "平滑化した感度で、1 から 0 の順です (pROC と同じく特異度の昇順)。"
+  },
+  "SmoothRocResult.specificities#summary": {
+    "hash": "ea3399834cac",
+    "en": "The smoothed specificities, from 0 to 1.",
+    "ja": "平滑化した特異度で、0 から 1 の順です。"
+  },
+  "SmoothRocResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ、R の順に並べます (警告がない場合は空の配列)。"
+  },
   "StuartMaxwellTestResult#summary": {
     "hash": "f465b59de963",
     "en": "Result of {@link stuartMaxwellTest}. Has no `alternative`, as DescTools' `StuartMaxwellTest` returns none.",
@@ -4523,6 +4598,31 @@
     "hash": "5ddf5d6366f6",
     "en": "Shapiro-Wilk test of normality. Equivalent to R's `shapiro.test()`. `NaN` values are dropped; the sample size must\nbe between 3 and 5000.",
     "ja": "Shapiro-Wilk の正規性検定です。R の `shapiro.test()` と同等です。`NaN` の値は除かれます。\n標本サイズは 3 以上 5000 以下である必要があります。"
+  },
+  "smoothRoc#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "smoothRoc#@param curve": {
+    "hash": "74c7a1d9b158",
+    "en": "A curve from {@link roc}.",
+    "ja": "{@link roc} の曲線です。"
+  },
+  "smoothRoc#@param options": {
+    "hash": "163ff0615a8c",
+    "en": "See {@link SmoothRocOptions}.",
+    "ja": "{@link SmoothRocOptions} を参照してください。"
+  },
+  "smoothRoc#@throws": {
+    "hash": "086bfb43ab76",
+    "en": "Error `ROC curve not smoothable (not enough points).` (pROC's) for a binormal fit with fewer than two\npoints inside the unit square; RangeError for an `n` below 2 or not an integer, or an invalid bandwidth.",
+    "ja": "感度と特異度がともに 0 と 1 の間にある点が 2 つ未満の二正規の当てはめでは Error `ROC curve not smoothable (not enough points).` (pROC のもの)。\n`n` が 2 未満か整数でないとき、またはバンド幅が不正なときは RangeError。"
+  },
+  "smoothRoc#summary": {
+    "hash": "720130b28ed0",
+    "en": "A smoothed ROC curve: binormal or by kernel densities. Equivalent to `pROC::smooth()` in R.\n\n`\"binormal\"` fits the straight line qnorm(sp) = a + b qnorm(se) by least squares to the curve's points whose\nsensitivity and specificity are both strictly between 0 and 1 (at least two are needed), and gives the curve se =\nΦ(z), sp = Φ(a + b z) at z = qnorm of `n` equally spaced values from 0 to 1, with the area Φ(a/√(1 + b²)).\n`\"density\"` estimates the densities of the controls and of the cases with R's density on a common grid of `n`\npoints from the smallest value minus three (adjusted) bandwidths to the largest plus three (the bandwidth from all\nthe observations), and cumulates them from the top: se = the share of the cases' density at or above each grid point,\nsp = 1 − the controls' (for direction `\">\"` from the bottom); the area is that of the trapezoids. Both curves start\nat (se, sp) = (1, 0) and end at (0, 1).",
+    "ja": "平滑化した ROC 曲線です。二正規、またはカーネル密度によります。R の `pROC::smooth()` と同等です。\n\n`\"binormal\"` は、感度と特異度がともに 0 と 1 の間にある曲線の点に、最小二乗法で直線 qnorm(sp) = a + b qnorm(se) を\n当てはめ (2 点以上が必要)、0 から 1 までの等間隔の `n` 個の値の qnorm を z として、曲線 se = Φ(z)、sp = Φ(a + b z) を\n与えます。面積は Φ(a/√(1 + b²)) です。\n`\"density\"` は、対照と症例の密度を R の density で共通の `n` 点の格子の上で推定し\n(格子は最小値からバンド幅 (`adjust` を掛けたもの) の 3 倍下から、最大値の 3 倍上まで。バンド幅はすべての\n観測値から)、上から累積します。se は各格子点以上にある症例の密度の割合、\nsp は 1 − 対照のその割合です (方向 `\">\"` では下から)。面積は台形の面積です。どちらの曲線も\n(se, sp) = (1, 0) から始まり (0, 1) で終わります。"
   },
   "stuartMaxwellTest#@example": {
     "hash": "f2167be5edf2",

@@ -712,6 +712,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `nortest::sf.test()` | `sfTest` | Shapiro-Francia test for normality. |
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk test of normality. |
 | `PMCMRplus::shirleyWilliamsTest()` | `shirleyWilliamsTest` | Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by Williams (1986). |
+| `pROC::smooth()` | `smoothRoc` | A smoothed ROC curve: binormal or by kernel densities. |
 | `powerSurvEpi::ssizeCT.default()` | `ssizeCT` | Freedman clinical-trial sample size. |
 | `powerSurvEpi::ssizeEpi.default()` | `ssizeEpi` | Schoenfeld/Latouche total sample size. |
 | `step()` | `step` | Stepwise selection of the terms of a linear or generalized linear model by AIC. |

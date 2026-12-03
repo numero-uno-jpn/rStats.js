@@ -1,7 +1,7 @@
 // 1.35.0 pROC additions, edge cases (oracle/roc-behaviour.md, section "1.35.0"): Venkatraman's tests under
 // monotone transformations of the predictors, constant predictors, ties, small and large samples, errors.
 import { describe, expect, it } from "vitest";
-import { multiclassRoc, roc, rocTest, setSeed } from "../src/index.js";
+import { multiclassRoc, roc, rocTest, setSeed, smoothRoc } from "../src/index.js";
 
 const y = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1];
 const x1 = [0.1, 0.4, 0.35, 0.8, 0.2, 0.5, 0.9, 0.6, 0.7, 1.2, 0.3, 0.45, 0.95, 0.15, 1.1, 0.65];
@@ -88,5 +88,41 @@ describe("multiclassRoc: edge cases", () => {
     const r = multiclassRoc(y, v);
     expect(performance.now() - t0).toBeLessThan(2000);
     expect(r.pairs.length).toBe(190);
+  });
+});
+
+describe("smoothRoc: edge cases", () => {
+  const r = roc({ controls: [1, 2, 2, 3, 5, 7, 0.5, 4], cases: [2, 4, 5, 5, 8, 9, 10, 6] });
+  it("binormal: invariant to monotone transformations; density: to scaling by powers of 2 and shifts", () => {
+    const b = smoothRoc(r);
+    for (const f of [(v: number) => v * 1e300, (v: number) => v * 1e-300, Math.log]) {
+      const t = smoothRoc(roc({ controls: r.controls.map(f), cases: r.cases.map(f) }));
+      expect(t.auc).toBe(b.auc);
+    }
+    const d = smoothRoc(r, { method: "density" });
+    for (const k of [2 ** 900, 2 ** -900]) {
+      const t = smoothRoc(roc({ controls: r.controls.map((v) => v * k), cases: r.cases.map((v) => v * k) }), { method: "density" });
+      expect(Math.abs(t.auc - d.auc)).toBeLessThan(1e-14);
+    }
+    const s = smoothRoc(roc({ controls: r.controls.map((v) => v + 1e6), cases: r.cases.map((v) => v + 1e6) }), { method: "density" });
+    expect(Math.abs(s.auc - d.auc)).toBeLessThan(1e-9);
+  });
+  it("n = 2, a perfect curve, errors", () => {
+    expect(smoothRoc(r, { n: 2 }).sensitivities.length).toBe(4);
+    expect(smoothRoc(r, { method: "density", n: 2 }).sensitivities.length).toBe(4);
+    expect(() => smoothRoc(roc({ controls: [1, 2, 3], cases: [4, 5, 6] }))).toThrow("not enough points");
+    expect(smoothRoc(roc({ controls: [1, 2, 3], cases: [4, 5, 6] }), { method: "density" }).auc).toBeGreaterThan(0.9);
+    expect(() => smoothRoc(r, { n: 1 })).toThrow(RangeError);
+    expect(() => smoothRoc(r, { method: "density", bw: -1 })).toThrow(RangeError);
+    expect(() => smoothRoc(r, { bw: 1 })).toThrow(/density/);
+  });
+  it("5000 observations, n = 4096, within 2 s", () => {
+    let seed = 9;
+    const u = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const big = roc({ controls: Array.from({ length: 2500 }, () => u()), cases: Array.from({ length: 2500 }, () => u() + 0.3) });
+    const t0 = performance.now();
+    smoothRoc(big, { n: 4096 });
+    smoothRoc(big, { method: "density", n: 4096 });
+    expect(performance.now() - t0).toBeLessThan(2000);
   });
 });

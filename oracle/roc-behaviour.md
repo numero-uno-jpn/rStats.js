@@ -586,3 +586,30 @@ combine the two intervals and have no stated coverage; documented); the estimate
 limits as se + (sp − 1) (epiR's (se + sp) − 1 rounds to an absolute 2^-52, which is 1e-10 relative at a Youden index
 of 5.6e-7). Where rStats.js's limits of se or sp differ from epiR's (Jeffreys' 0 and 1 at the ends, Clopper-Pearson
 computed directly), so do these.
+
+## 1.35.0: smoothing (`smooth`)
+
+Section 8 confirmed and completed (`experiments/feat135-diag-smooth1.R`, `smooth2.R`, `.txt`; fixture `smoothRoc`,
+22 cases):
+
+- **binormal**: lm(qnorm(sp) ~ qnorm(se)) over the points with both deviates finite (fewer than two: `ROC curve not
+  smoothable (not enough points).`); the n points z = qnorm(seq(0, 1, 1/(n − 1))) give se = pnorm(z), sp = pnorm(a + b
+  z), stored by increasing sp with (se, sp) = (1, 0) first and (0, 1) last (n + 2 points; with the z = ±Inf ends the
+  first two and the last two points repeat). The AUC is the closed form pnorm(a/sqrt(1 + b²)) (not the trapezoids of
+  the points: 0.66463527 against 0.66463525). Direction ">" smooths the curve as stored (the same coefficients for
+  negated data).
+- **density**: bw = bw.nrd0 (or the rule or number given) of all the observations; the grid of n points from
+  min − 3·adjust·bw to max + 3·adjust·bw (the adjusted bandwidth: an `adjust = 2` case fixed this); `density()` of the
+  controls and of the cases on it (bw, adjust, kernel passed on); se_i = the cases' density summed from point i to the
+  top over its total, sp_i = 1 − the controls' likewise (1e-16; the cumulative sums divided by the totals from the
+  bottom missed by 0.006, as did the Riemann sums); (1, 0) first and (0, 1) last; the AUC the trapezoids of the
+  points. Direction ">" mirrors (the same AUC for negated data).
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): `smoothRoc(curve, { method, n, bw, adjust, kernel })` (decision 12's
+`smooth` now supported) with methods "binormal" and "density" (bandwidth rules "nrd0" and "nrd" as rStats.js's
+density; "ucv", "bcv" and "SJ" are not in rStats.js's density); result `{ sensitivities, specificities, auc, method,
+direction, coefficients (binormal), bw (density), warnings }`. Not offered: "fitdistr" (MASS's fitdistr: a later
+addition with rStats.js's fitdistr), "logcondens" (the logcondens package is not in the oracle), densities given
+directly, and the use of smoothed curves in `ciAuc`/`rocTest` (pROC's bootstrap of smoothed curves).

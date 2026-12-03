@@ -63,3 +63,14 @@ output of public functions and papers only (no source of R or of the packages).
 16. epiR's youden and nndx rows of the existing fixture `epiTests`: rStats.js's values differ only where its se/sp
     limits differ (Jeffreys' ends, Clopper-Pearson computed directly) and by epiR's (se + sp) − 1 rounding (absolute
     2^-52; rStats.js: se + (sp − 1)).
+
+## 2026-12-03 pROC: smoothing
+
+17. `feat135-diag-smooth1.R` (`.txt`): binormal: lm over the finite points, n + 2 points, AUC = pnorm(a/sqrt(1 + b²))
+    exactly (the trapezoids of the points differ at 2e-8). Density: the candidate "cumulative sums over the totals,
+    from the bottom" missed by 0.01.
+18. `feat135-diag-smooth2.R` (`.txt`): density candidates: Riemann sums (0.006 off), cumulative from the bottom
+    (0.006), cumulative excluding the point (2e-16), from the top (1e-16): se_i and sp_i from the sums at or above
+    each grid point. The AUC equals the trapezoids.
+19. `oracle/smoothroc.R` → `smoothRoc` (22 cases). First run: all but `adjust = 2` matched; the grid is three
+    *adjusted* bandwidths beyond the data.

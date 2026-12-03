@@ -712,6 +712,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `nortest::sf.test()` | `sfTest` | Shapiro-Francia の正規性検定 |
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk の正規性検定 |
 | `PMCMRplus::shirleyWilliamsTest()` | `shirleyWilliamsTest` | Williams の傾向検定の Shirley によるノンパラメトリック版 (Williams 1986 の用量ごとの再順位付け) |
+| `pROC::smooth()` | `smoothRoc` | 平滑化した ROC 曲線 (二正規、カーネル密度) |
 | `powerSurvEpi::ssizeCT.default()` | `ssizeCT` | Freedman の方法による臨床試験の標本サイズ |
 | `powerSurvEpi::ssizeEpi.default()` | `ssizeEpi` | Schoenfeld・Latouche の方法による全体の標本サイズ |
 | `step()` | `step` | AIC による線形・一般化線形モデルの項の段階的選択 |
