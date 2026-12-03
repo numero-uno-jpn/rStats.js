@@ -213,7 +213,7 @@
     "emmConfint": [{ "test": "test/emmeans123.test.ts", "fixture": "test/fixtures/emmeans123.json" }, { "test": "test/emmeans135.test.ts", "fixture": "test/fixtures/emmeans135.json" }],
     "emmeans": [{ "test": "test/guide03.test.ts", "fixture": "test/fixtures/guide03.json" }, { "test": "test/emmeans135.test.ts", "fixture": "test/fixtures/emmeans135.json" }],
     "emmipData": [{ "test": "test/emmeans123edge.test.ts", "fixture": "test/fixtures/emmeans123edge.json" }],
-    "emmPlotData": [{ "test": "test/emmeans123edge.test.ts", "fixture": "test/fixtures/emmeans123edge.json" }],
+    "emmPlotData": [{ "test": "test/emmeans123edge.test.ts", "fixture": "test/fixtures/emmeans123edge.json" }, { "test": "test/arrows135.test.ts", "fixture": "test/fixtures/arrows135.json" }, { "test": "test/arrows135.test.ts", "fixture": "test/fixtures/emmeans135.json" }],
     "emmprep": [{ "test": "test/meta127.test.ts", "fixture": "test/fixtures/meta127.json" }],
     "emmSummary": [{ "test": "test/guide03.test.ts", "fixture": "test/fixtures/guide03.json" }, { "test": "test/emmeans135.test.ts", "fixture": "test/fixtures/emmeans135.json" }],
     "emmTest": [{ "test": "test/guide02.test.ts", "fixture": "test/fixtures/guide02.json" }, { "test": "test/emmeans135.test.ts", "fixture": "test/fixtures/emmeans135.json" }],

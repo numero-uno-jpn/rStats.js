@@ -140,7 +140,8 @@ Plot.plot({
 ## 周辺平均、順序のあるモデル、生存表、メタ分析、管理図
 
 - `emmipData(fit, "trace ~ x")`: 推定周辺平均の交互作用の図 (`emmeans::emmip`)。trace の水準ごとに 1 本の線です。
-  `emmPlotData(emmeans(...))`: 周辺平均とその信頼区間 (`plot(emm)`)。
+  `emmPlotData(emmeans(...))`: 周辺平均とその信頼区間 (`plot(emm)`)。`comparisons: true` では比較の矢印の先端
+  (`lcmpl`、`rcmpl`。`plot(emm, comparisons = TRUE)`) も返します。
 - `ordinalProbData(fit, variable)`: clm・clmm・polr の当てはめの、1 つの変数に沿ったカテゴリの確率。clm では信頼帯も
   返します。
 - `survTableData(survfit(...), { times })`: 生存曲線の下に置く survminer の表 (リスク集合の大きさ、累積の事象数と打ち切り数)。
