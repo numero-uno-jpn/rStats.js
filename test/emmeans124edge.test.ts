@@ -209,8 +209,10 @@ describe("nesting with scales and a hierarchy", () => {
   };
   it("joint tests of a three-level hierarchy: each nested term within its nests", () => {
     const j = jointTests(lm("yy ~ country + state + city + trt + x", d3));
-    expect(j.data["model term"]).toEqual(["country", "country:state", "country:state:city", "trt", "x"]);
-    expect(j.data.df1).toEqual([1, 2, 4, 1, 1]);
+    // (R's order: the effects by their number of variables with the grouping factors, then in the grid's order;
+    // experiments/feat135-emmfix-3.json, h3_joint, 1.35.0. 1.24.0 ordered them by the model's terms)
+    expect(j.data["model term"]).toEqual(["country", "trt", "x", "country:state", "country:state:city"]);
+    expect(j.data.df1).toEqual([1, 1, 1, 2, 4]);
   });
   // (the response and the covariate scaled separately: both at once would make the slope 1e±600)
   for (const [sc, xs] of [[1e300, 1], [1e-300, 1], [1, 1e300], [1, 1e-300]] as const) {
@@ -228,7 +230,10 @@ describe("nesting with scales and a hierarchy", () => {
       (pb.data["t.ratio"] as number[]).forEach((v, i) => expect(relErr(v, pa.data["t.ratio"]![i] as number)).toBeLessThan(1e-10));
       const ja = jointTests(f0);
       const jb = jointTests(f1);
-      (jb.data["F.ratio"] as number[]).forEach((v, i) => expect(relErr(v, ja.data["F.ratio"]![i] as number)).toBeLessThan(1e-9));
+      // (by term: with x × 1e300 its points x̄ ± 1 are one number and x has no test, before 1.35.0 too)
+      const fOf = (j: typeof ja, t: string): number => (j.data["F.ratio"] as number[])[(j.data["model term"] as string[]).indexOf(t)]!;
+      for (const t of jb.data["model term"] as string[]) expect(relErr(fOf(jb, t), fOf(ja, t))).toBeLessThan(1e-9);
+      expect((jb.data["model term"] as string[]).length).toBe(xs === 1e300 ? 4 : 5);
     });
   }
 });

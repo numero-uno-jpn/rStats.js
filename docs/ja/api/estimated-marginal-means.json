@@ -460,9 +460,9 @@
     "ja": "{@link jointTests} のオプション。"
   },
   "JointTestsOptions.by#summary": {
-    "hash": "4abb1cd15d6f",
-    "en": "`by` variables: separate tables for each of their combinations.",
-    "ja": "`by` の変数です: 組み合わせごとに別々の表を作ります。"
+    "hash": "c1cfa9b5d3fe",
+    "en": "`by` variables: separate tables for each of their combinations. With nesting, a `by` variable may not be nested\nor group a nested variable.",
+    "ja": "`by` の変数です: 組み合わせごとに別々の表を作ります。入れ子があるとき、`by` の変数は入れ子の因子にも、入れ子の因子のグループの因子にもできません。"
   },
   "JointTestsOptions.showconf#summary": {
     "hash": "7bddf72be44e",
@@ -565,9 +565,9 @@
     "ja": "多変量の応答の成分を表す因子の名前です (R の `mult.names`)。既定は \"rep.meas\"。"
   },
   "RefGridOptions.nesting#summary": {
-    "hash": "6ca5b3988974",
-    "en": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one).",
-    "ja": "入れ子の因子 (R の `nesting`): \"B %in% A\"、\"C %in% (A*B)\" (複数はカンマで区切るか配列で)、レコード\n`{ B: \"A\", C: [\"A\", \"B\"] }`、または入れ子なしの null。既定はデータ (どの水準も別の因子の 1 つの水準とだけ現れる因子)\nと項 (交互作用の中で主効果のない因子は、その項の主効果のある因子に入れ子) から見つけます。"
+    "hash": "82033ab6c130",
+    "en": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+    "ja": "入れ子の因子 (R の `nesting`): \"B %in% A\"、\"C %in% (A*B)\" (複数はカンマで区切るか配列で)、レコード\n`{ B: \"A\", C: [\"A\", \"B\"] }`、または入れ子なしの null。既定はデータ (どの水準も別の因子の 1 つの水準とだけ現れる因子)\nと項 (交互作用の中で主効果のない因子は、その項の主効果のある因子に入れ子。R と同じく、グリッドで 2 つ以上の値をとる共変量もここでは因子として扱います:\nx が 2 つの値をとる `y ~ A + A:x` では x %in% A) から見つけます。"
   },
   "RefGridOptions.nuisance#summary": {
     "hash": "3162954ee364",
@@ -715,9 +715,9 @@
     "ja": "平均のグリッドです。"
   },
   "emmeans(0)#summary": {
-    "hash": "9d0c124848bd",
-    "en": "Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs` (and\n`by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or\na formula `\"~ A\"`, `\"~ A * B\"`, `\"~ A | B\"` (B the `by` variable), `\"~ 1\"` (the overall mean). The summaries\n({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and\n{@link pairs} compare them. A two-sided formula `\"pairwise ~ A\"` (any method of {@link contrast} on the left) gives\nthe means and their contrasts together ({@link EmmList}, R's emm_list).\n\nWeights: \"equal\" (default), \"proportional\" (the frequencies of the combinations averaged over), \"outer\" (the\nproduct of each factor's marginal frequencies), \"cells\" (the cell frequencies of each mean), \"flat\" (the cells with\ndata equally) or a vector, one weight per combination averaged over. On a counterfactual grid (the option\n`counterfactuals`) the weights are always the cells' and the counterfactual variables outside `specs` are kept at\ntheir actual levels, as R. Equivalent to `emmeans::emmeans()` in R.",
-    "ja": "推定周辺平均: 参照グリッドの予測値を、`specs` (および\n`by`) に含まれない変数について平均したものです。R の `emmeans(fit, specs, by = by, weights = weights)` と同じです。`specs` は変数名、変数名の配列、または\n式 `\"~ A\"`、`\"~ A * B\"`、`\"~ A | B\"` (B は `by` の変数)、`\"~ 1\"` (全体の平均) です。要約\n({@link emmSummary}) は、平均を標準誤差、自由度、信頼区間とともに返します。{@link contrast} と\n{@link pairs} で比較します。両辺の式 `\"pairwise ~ A\"` (左辺は {@link contrast} の任意の method) では、\n平均とその対比を合わせて返します ({@link EmmList}、R の emm_list)。\n\n重み: \"equal\" (既定)、\"proportional\" (平均をとる組み合わせの度数)、\"outer\" (各因子の周辺度数の\n積)、\"cells\" (各平均のセルの度数)、\"flat\" (データのあるセルを\n等しい重みで扱う)、またはベクトル (平均をとる組み合わせごとに 1 つの重み)。反事実のグリッド (オプション\n`counterfactuals`) では、R と同じく、重みは常にセルの度数で、`specs` に含まれない反事実の変数は\n実際の水準に保ちます。R の `emmeans::emmeans()` と同等です。"
+    "hash": "5139a895b59c",
+    "en": "Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs` (and\n`by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or\na formula `\"~ A\"`, `\"~ A * B\"`, `\"~ A | B\"` (B the `by` variable), `\"~ 1\"` (the overall mean). The summaries\n({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and\n{@link pairs} compare them. A two-sided formula `\"pairwise ~ A\"` (any method of {@link contrast} on the left) gives\nthe means and their contrasts together ({@link EmmList}, R's emm_list).\n\nWeights: \"equal\" (default), \"proportional\" (the frequencies of the combinations averaged over), \"outer\" (the\nproduct of each factor's marginal frequencies), \"cells\" (the cell frequencies of each mean), \"flat\" (the cells with\ndata equally) or a vector, one weight per combination averaged over. A variable nested in the means' variables (a\ncovariate at two values or more of `y ~ A + B + A:x`) is averaged within each of their levels: the frequencies of\n\"proportional\" and \"outer\" are those within the levels, as R. On a counterfactual grid (the option\n`counterfactuals`) the weights are always the cells' and the counterfactual variables outside `specs` are kept at\ntheir actual levels, as R. Equivalent to `emmeans::emmeans()` in R.",
+    "ja": "推定周辺平均: 参照グリッドの予測値を、`specs` (および\n`by`) に含まれない変数について平均したものです。R の `emmeans(fit, specs, by = by, weights = weights)` と同じです。`specs` は変数名、変数名の配列、または\n式 `\"~ A\"`、`\"~ A * B\"`、`\"~ A | B\"` (B は `by` の変数)、`\"~ 1\"` (全体の平均) です。要約\n({@link emmSummary}) は、平均を標準誤差、自由度、信頼区間とともに返します。{@link contrast} と\n{@link pairs} で比較します。両辺の式 `\"pairwise ~ A\"` (左辺は {@link contrast} の任意の method) では、\n平均とその対比を合わせて返します ({@link EmmList}、R の emm_list)。\n\n重み: \"equal\" (既定)、\"proportional\" (平均をとる組み合わせの度数)、\"outer\" (各因子の周辺度数の\n積)、\"cells\" (各平均のセルの度数)、\"flat\" (データのあるセルを\n等しい重みで扱う)、またはベクトル (平均をとる組み合わせごとに 1 つの重み)。平均の変数に入れ子の変数 (`y ~ A + B + A:x` で 2 つ以上の値をとる共変量) は、\n平均の変数の水準ごとに平均します: R と同じく、\"proportional\" と \"outer\" の度数はその水準の中の度数です。反事実のグリッド (オプション\n`counterfactuals`) では、R と同じく、重みは常にセルの度数で、`specs` に含まれない反事実の変数は\n実際の水準に保ちます。R の `emmeans::emmeans()` と同等です。"
   },
   "emmeans(1)#@example": {
     "hash": "f2167be5edf2",
@@ -830,9 +830,9 @@
     "ja": "表です: モデルの項、df1、df2、F.ratio (Chisq)、p.value。"
   },
   "jointTests#summary": {
-    "hash": "93acc1f3d705",
-    "en": "Joint tests of the terms of a model: for each term, the joint test of its (interaction) contrasts among the\nestimated marginal means of the reference grid (covariates at their mean ± 1, so that their terms are tested),\nas R's `joint_tests(fit)`. With only factors and equal weights these are type III tests. Equivalent to `emmeans::joint_tests()` in R.",
-    "ja": "モデルの項の同時検定です。各項について、参照グリッドの推定周辺平均の間の、その (交互作用の) 対比の同時検定を行います (共変量は平均 ± 1 の値をとり、その項も検定されるようにします)。R の `joint_tests(fit)` と同じです。因子だけで重みが等しい場合、これらは Type III の検定になります。R の `emmeans::joint_tests()` と同等です。"
+    "hash": "c0f3e216fafe",
+    "en": "Joint tests of the terms of a model: for each term, the joint test of its (interaction) contrasts among the\nestimated marginal means of the reference grid (covariates at their mean ± 1, so that their terms are tested),\nas R's `joint_tests(fit)`. Every set of the grid's variables within a term is tested (`y ~ A:x` tests A, x and\nA:x), by the number of variables, then in the grid's order; a nested variable with its grouping factors (x %in% A of\n`y ~ A + B + A:x`: A, B and A:x). With only factors and equal weights these are type III tests. Equivalent to `emmeans::joint_tests()` in R.",
+    "ja": "モデルの項の同時検定です。各項について、参照グリッドの推定周辺平均の間の、その (交互作用の) 対比の同時検定を行います (共変量は平均 ± 1 の値をとり、その項も検定されるようにします)。R の `joint_tests(fit)` と同じです。項に含まれるグリッドの変数の組はすべて検定し (`y ~ A:x` では A、x、A:x)、変数の数の順、次にグリッドの順に並べます。入れ子の変数はそのグループの因子と合わせて検定します (`y ~ A + B + A:x` の x %in% A では A、B、A:x)。因子だけで重みが等しい場合、これらは Type III の検定になります。R の `emmeans::joint_tests()` と同等です。"
   },
   "kenwardRoger#@example": {
     "hash": "f2167be5edf2",

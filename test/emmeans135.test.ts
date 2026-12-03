@@ -9,6 +9,7 @@ import { glmer, lmer } from "../src/entries/mixed.js";
 import { manova } from "../src/entries/multivariate.js";
 import {
   contrast, emmConfint, emmeans, emmSummary, emmTest, emtrends, jointTests, pairs, regrid, refGrid, type EmmSummary,
+  type JointTestsOptions,
 } from "../src/entries/emmeans.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/emmeans135.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -530,5 +531,148 @@ describe("the edges (log135 4)", () => {
     const jt = jointTests(fm, { by: "U", multLevs: { T: ["A", "B"], U: ["a", "b"] } });
     expectTable(jt, o.mlm_joint_by, 1e-12, { skip: ["F.ratio"], pTol: 1e-12 });
     expectTable(emmSummary(emmeans(fm, "~ 1", { multLevs: { T: ["A", "B"], U: ["a", "b"] } })), o.mlm_overall, 1e-12, { messages: true });
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// emmfix (1.35.0): the four unresolved items checked against the outside reader's answer (experiments/feat135-emmfix-log.md;
+// the R values of experiments/feat135-emmfix-1.R to -4.R, in the fixture as emmfix1 to emmfix4, column-wise "%.17g")
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Any = any;
+
+describe("emmfix: joint tests, nested covariates, the (confounded) df2 of lmer, counterfactual weights", () => {
+  const x1 = fx.emmfix1 as Any;
+  const x2 = fx.emmfix2 as Any;
+  const x3 = fx.emmfix3 as Any;
+  const nn = (v: unknown): number[] => ([v].flat() as unknown[]).map(num);
+  const d4 = { y: nn(x1.d4.y), x: nn(x1.d4.x), A: x1.d4.A as string[], B: x1.d4.B as string[], z: nn(x1.d4.z) };
+  /** A table of jointTests against R's (column-wise): terms, by levels and df1 exactly, F to R's 3 decimals, p relatively */
+  const expectJoint = (s: EmmSummary, r: Any, key: string): void => {
+    expect(r.error, key).toBeUndefined();
+    const t = (r.value?.table ?? r.value) as Any;
+    expect(s.data["model term"], key).toEqual(t["model term"]);
+    if (t.B !== undefined) expect(s.data.B, key).toEqual(t.B);
+    expect(s.data.df1, key).toEqual(nn(t.df1));
+    (s.data["F.ratio"] as number[]).forEach((f, i) => expect(Math.abs(f - nn(t["F.ratio"])[i]!), `${key} F ${i}`).toBeLessThan(5.0001e-4));
+    (s.data["p.value"] as number[]).forEach((p, i) => expect(Math.abs(p / nn(t["p.value"])[i]! - 1), `${key} p ${i}`).toBeLessThan(2e-3));
+  };
+  it("every set of variables within a term is tested, by size, in the grid's order (y ~ A:x tests A, x, A:x; log 1.1, 2.2, 3.1)", () => {
+    const mean = (x: number[]): number => x.reduce((a, b) => a + b, 0) / x.length;
+    const cases: [string, string, Any, JointTestsOptions][] = [
+      ["ax", "y ~ A:x", x1.ax, {}], ["ax_sym0", "y ~ A:x", x1.ax_sym0, { covReduce: () => [-1, 1] }],
+      ["ax_three", "y ~ A:x", x1.ax_three, { covReduce: (x) => [mean(x) - 1, mean(x), mean(x) + 1] }],
+      ["ax_delta2", "y ~ A:x", x1.ax_delta2, { covReduce: (x) => [mean(x) - 2, mean(x) + 2] }],
+      ["bax", "y ~ B + A:x", x1.bax, {}], ["ab", "y ~ A:B", x1.ab, {}], ["xz", "y ~ x:z", x1.xz, {}], ["axb", "y ~ A:x:B", x1.axb, {}],
+      ["axb_order", "y ~ A:x + B", x2.axb_order, {}], ["ab_x", "y ~ A + A:x", x2.ab_x, {}], ["xax", "y ~ x + A:x", x2.xax, {}],
+      ["bab", "y ~ B + A:B", x2.bab, {}], ["abax", "y ~ A + B + A:x", x3.abax, {}], ["abax_byB", "y ~ A + B + A:x", x3.abax_byB, { by: "B" }],
+    ];
+    for (const [key, formula, r, opts] of cases) expectJoint(jointTests(lm(formula, d4), opts), r, key);
+  });
+  it("a hierarchy found in the data: the nested effects after the single variables (log 3.1)", () => {
+    const country = [...Array(12).fill("C1"), ...Array(12).fill("C2")] as string[];
+    const state = ["S1", "S2", "S3", "S4"].flatMap((v) => Array(6).fill(v)) as string[];
+    const city = ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"].flatMap((v) => Array(3).fill(v)) as string[];
+    const trt = Array.from({ length: 24 }, (_, i) => ["x", "y", "x", "y", "x", "y"][i % 6]!);
+    const x = [1.2, 0.4, 2.2, 1.9, 0.8, 1.5, 2.7, 1.1, 0.3, 2.0, 1.6, 0.9, 1.4, 2.5, 0.7, 1.8, 1.0, 2.3, 0.5, 1.7, 2.1, 1.3, 0.6, 2.4];
+    const yy = [5.1, 6.3, 6.9, 7.4, 6.2, 7.0, 8.8, 7.3, 6.1, 8.7, 8.9, 8.0, 9.5, 11.2, 8.6, 10.4, 9.1, 10.9, 7.7, 8.1, 9.9, 8.4, 7.2, 10.1];
+    const h = { country, state, city, trt, x, yy };
+    expectJoint(jointTests(lm("yy ~ country + state + city + trt + x", h)), x3.h3_joint, "h3");
+    expectJoint(jointTests(lm("yy ~ trt + x + country + state + city", h)), x3.h3_joint2, "h3 reordered");
+  });
+  it("a covariate at two values or more in an interaction without its main effect is nested (x %in% A; log 1.3, 2.3)", () => {
+    for (const [key, formula, at] of [["n_xax", "y ~ x + A:x", [1, 3]], ["n_aax", "y ~ A + A:x", [1, 3]], ["n_ax", "y ~ A:x", [1, 3]], ["n_aax1", "y ~ A + A:x", [2]], ["n_aaxb", "y ~ A * B + A:x", [1, 3]]] as const) {
+      const r = x2[key].value as Any;
+      const rg = refGrid(lm(formula, d4), { at: { x: [...at] } });
+      const nest = (r.nesting ?? {}) as Record<string, string>;
+      expect(rg.nesting ?? {}, key).toEqual(Object.fromEntries(Object.entries(nest).map(([k, v]) => [k, [v].flat()])));
+      expect(rg.linfct.length, key).toBe(r.grid.A.length);
+      for (const [spec, ref] of [["A", r.emmA], ["x", r.emmX]] as const) {
+        const s = emmSummary(emmeans(rg, spec));
+        expect(s.columns.slice(0, s.columns.indexOf("emmean")), `${key} ${spec}`).toEqual(Object.keys(ref.table).slice(0, Object.keys(ref.table).indexOf("emmean")));
+        (s.data.emmean as number[]).forEach((v, i) => expect(Math.abs(v - nn(ref.table.emmean)[i]!), `${key} ${spec} ${i}`).toBeLessThan(1e-10));
+        (s.data.SE as number[]).forEach((v, i) => expect(Math.abs(v - nn(ref.table.SE)[i]!), `${key} ${spec} SE ${i}`).toBeLessThan(1e-10));
+        expect(s.messages, `${key} ${spec}`).toEqual([ref.mesg].flat());
+      }
+      expect(emmSummary(pairs(emmeans(rg, "A"))).data.contrast, key).toEqual(r.pairsA.table.contrast);
+    }
+    expect(refGrid(lm("y ~ A + A:x", d4), { at: { x: [1, 3] } }).messages).toEqual(["NOTE: A nesting structure was detected in the fitted model:\n    x %in% A"]);
+  });
+  it("proportional and outer weights with a nested covariate: the frequencies within the nests (NEW-emmixed-6; log 1.2)", () => {
+    const d25 = { y: [14.693, 9.842, 12.122, 14.917, 17.571, 16.379, 8.588, 8.988], A: ["a2", "a1", "a1", "a1", "a3", "a2", "a3", "a1"], B: ["b2", "b1", "b2", "b2", "b2", "b1", "b1", "b2"], x: [5.668, 6.613, 4.174, 2.578, 5.257, 3.742, 3.72, 8.288] };
+    const cases = [["p_ax2", "y ~ A + B + A:x", [4.174, 5.668], "A"], ["p_ax3", "y ~ A + B + A:x", [3, 4, 5], "A"], ["p_ax1", "y ~ A + B + A:x", [4.174], "A"], ["p_ax2_B", "y ~ A + B + A:x", [4.174, 5.668], "B"], ["p_xax2", "y ~ A + B + x + A:x", [4.174, 5.668], "A"], ["p_bx2", "y ~ A + B + B:x", [4.174, 5.668], "A"], ["p_add2", "y ~ A + B + x", [4.174, 5.668], "A"], ["p_abx2", "y ~ A * B + A:x", [4.174, 5.668], "A"]] as const;
+    for (const [key, formula, at, spec] of cases) {
+      const r = x1[key].value as Any;
+      const fit = lm(formula, d25);
+      for (const [w, ref] of [["proportional", r.emm], ["outer", r.outer], ["cells", r.cells], ["equal", r.equal], ["flat", r.flat]] as const) {
+        const s = emmSummary(emmeans(fit, spec, { weights: w, at: { x: [...at] } }));
+        for (const c of ["emmean", "SE"]) {
+          (s.data[c] as number[]).forEach((v, i) => {
+            const e = nn(ref.table[c])[i]!;
+            if (Number.isNaN(e)) expect(v, `${key} ${w} ${c} ${i}`).toBeNaN();
+            else expect(Math.abs(v - e), `${key} ${w} ${c} ${i}`).toBeLessThan(1e-10);
+          });
+        }
+        expect(s.messages, `${key} ${w}`).toEqual([ref.mesg].flat());
+      }
+    }
+  });
+  it("outer and proportional weights with a nested factor: the margins within the nests (log 5.1)", () => {
+    const r = fx.emmfix5 as Any;
+    const f = lm("y ~ A + C + B", { A: r.data.A, B: r.data.B, C: r.data.C, y: nn(r.data.y) });
+    for (const spec of ["A", "B"]) {
+      for (const w of ["outer", "proportional", "cells", "equal"] as const) {
+        const s = emmSummary(emmeans(f, spec, { weights: w }));
+        for (const c of ["emmean", "SE"]) (s.data[c] as number[]).forEach((v, i) => expect(Math.abs(v - nn(r[`${spec}_${w}`][c])[i]!), `${spec} ${w} ${c} ${i}`).toBeLessThan(1e-12));
+      }
+    }
+  });
+  it("the (confounded) df2 of an lmer fit: the joint test of all the consecutive contrasts, its estimable part from the QR (NEW-emmeans-3; log 2.1)", () => {
+    const dd = x1.data as Any;
+    const G = dd.G as string[];
+    const H = dd.H as string[];
+    const keep = G.map((g, i) => !(g === "g3" && H[i] === "h2"));
+    const sel = <T,>(a: readonly T[]): T[] => a.filter((_, i) => keep[i]);
+    const S = dd.S as string[];
+    for (const [key, y, all] of [["all_lmer", sel(nn(dd.y)), false], ["all_lmer3", nn(x2.all_lmer3_ys), false], ["all_lmer_full", nn(dd.y).map((v, i) => v + 3 * [0.8, -0.5, 1.1, -0.9, 0.3, -0.6][Number(S[i]!.slice(1)) - 1]!), true]] as const) {
+      const f = lmer("ys ~ G * H + (1 | S)", all ? { G, H, S, ys: y } : { G: sel(G), H: sel(H), S: sel(S), ys: y });
+      const r = x2[key].value as Any;
+      const s = jointTests(f);
+      expect(s.data["model term"], key).toEqual(r.jt["model term"]);
+      expect(s.data.df1, key).toEqual(nn(r.jt.df1));
+      // (R rounds df2 to 2 decimals: not imitated)
+      (s.data.df2 as number[]).forEach((v, i) => expect(Math.abs(v - nn(r.jt.df2)[i]!), `${key} df2 ${i}`).toBeLessThanOrEqual(0.005));
+      expect(Math.abs((s.data.df2 as number[]).at(-1)! - nn(r.consec.table.df2)[0]!), `${key} df2 of all the contrasts`).toBeLessThanOrEqual(0.005);
+    }
+    // (three non-estimable directions, ubds with a random intercept: R's df2 is the smallest df of an orthonormal basis
+    // made from its null basis, the SVD of R of the model matrix's QR; rStats.js's null basis is another basis of the
+    // same space, so a term whose estimable part depends on it (A:B:C) has another df2: 67.07 against R's 67.02)
+    const u = x3.ub_data as Any;
+    const m = lmer("ys ~ A * B * C + (1 | S)", { ys: nn(u.ys), A: u.A, B: u.B, C: u.C, S: u.S });
+    const j = jointTests(m);
+    const ru = x3.ub_joint.value.table as Any;
+    expect(j.data["model term"]).toEqual(ru["model term"]);
+    expect(j.data.df1).toEqual(nn(ru.df1));
+    (j.data.df2 as number[]).forEach((v, i) => expect(Math.abs(v - nn(ru.df2)[i]!), `ub df2 ${i}`).toBeLessThanOrEqual(ru["model term"][i] === "A:B:C" ? 0.06 : 0.005));
+  });
+  it("counterfactuals with prior weights: R's estimates (its SEs are not explained: NEW-emmeans-2, log 2.4)", () => {
+    const dd = x1.data as Any;
+    const d = { G: dd.G as string[], H: dd.H as string[], z: nn(dd.z), y: nn(dd.y), cnt: nn(dd.cnt) };
+    const w = nn(dd.w);
+    for (const [key, f] of [
+      ["cf_pois_w", glm("cnt ~ G + H", d, { family: "poisson", weights: w })],
+      ["cf_pois_w3", glm("cnt ~ G + H", d, { family: "poisson", weights: w.map((v) => v / 3) })],
+      ["cf_pois_w0", glm("cnt ~ G + H", d, { family: "poisson", weights: nn(dd.w0) })],
+      ["cf_lm_w", lm("y ~ G + H + z", d, { weights: w })],
+      ["cf_pois_now", glm("cnt ~ G + H", d, { family: "poisson" })],
+    ] as const) {
+      const r = x2[key].value as Any;
+      const s = emmSummary(refGrid(f, { counterfactuals: "G" }));
+      const est = s.columns.find((c) => !["actual_G", "G"].includes(c))!;
+      expect(s.data.G, key).toEqual(r.grid.table.G);
+      (s.data[est] as number[]).forEach((v, i) => expect(Math.abs(v - nn(r.grid.table[est])[i]!) / nn(r.grid.table[est])[i]!, `${key} ${i}`).toBeLessThan(1e-8));
+      // (without prior weights the SEs are R's)
+      if (key === "cf_pois_now") (s.data.SE as number[]).forEach((v, i) => expect(Math.abs(v / nn(r.grid.table.SE)[i]! - 1), `${key} SE ${i}`).toBeLessThan(1e-8));
+    }
   });
 });
