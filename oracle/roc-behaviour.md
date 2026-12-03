@@ -549,3 +549,40 @@ Decided as recommended (ユーザーの確認待ち): decision 9 changes to **bo
 3. The predictors as they are (pROC's ranks) with pROC's warning for different directions (recommended: R's
    behaviour is a defined and warned choice, not a numerical error; the alternative would orient each predictor by its
    curve's direction and compare the curves as drawn).
+
+## 1.35.0: the multi-class AUC (`multiclass.roc`)
+
+pROC 1.19.1's help and output (`experiments/feat135-diag-multiclass1.R`, `multiclass2.R`, `.txt`; fixture
+`multiclassRoc`, 23 cases):
+
+- **One predictor**: one `roc` per pair of levels (all pairs in the order of `levels`: first with second, first with
+  third, ...; the pair's first level the controls), each with its own direction ("auto": the median rule, so a pair
+  can have an AUC below 0.5: 0.36 in a probe; or the given direction), and the multi-class AUC is the mean of the
+  pairs' AUCs. A class of one observation is used. `levels` with a class absent from the response: roc's error "No
+  case observation."; one level: "'response' must have at least two levels". NA rows dropped.
+- **Scores per class** (a matrix with columns named by the classes): direction ">" by default ("auto" is the error
+  `'direction="auto"' not available for multivariate multiclass.roc`); for each pair (i, j), A(i|j) = P(score_i of a
+  member of i > score_i of a member of j) + ties/2 and A(j|i), and the AUC is the mean over the pairs of
+  (A(i|j) + A(j|i))/2 (Hand and Till 2001; checked to 1e-16); "<" gives the complement. Classes without a column:
+  warning `You did not provide decision values for the following classes: c.`; columns that are not among the levels:
+  warning `The following classes were not found in 'response': d.`; both dropped; the classes compared are the
+  matching columns **in the columns' order**; no column matching: `The column names of 'predictor' could not be
+  matched to the levels of 'response'.`
+- The kept curves have no AUC unless asked (auc = FALSE in the pairwise roc calls); `percent` scales the AUC.
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): `multiclassRoc(response, predictor, { levels, direction })` (decision 12's
+"multiclass ROC" now supported) with the scores as an object of columns named by the classes; result `{ auc, levels,
+pairs: [{ levels, auc, curves }], multivariate, warnings }`. Not offered: `percent`, the formula form, and roc's
+other options in the pairs (partial AUC: pROC passes them on; a later addition).
+
+## 1.35.0: Youden's index and the number needed to diagnose in `diagnosticTests`
+
+epiR's "youden" and "nndx" rows (section 9; fixture `epiTests`, already holding them): Youden's index se + sp − 1
+with the limits se_l + sp_l − 1 and se_u + sp_u − 1, the smaller first, and the NND 1/(se + sp − 1) with the
+reciprocals. Decided as recommended (ユーザーの確認待ち): add both (`youden`, `nnd`) with epiR's limits (which
+combine the two intervals and have no stated coverage; documented); the estimate from the counts rounded once, the
+limits as se + (sp − 1) (epiR's (se + sp) − 1 rounds to an absolute 2^-52, which is 1e-10 relative at a Youden index
+of 5.6e-7). Where rStats.js's limits of se or sp differ from epiR's (Jeffreys' 0 and 1 at the ends, Clopper-Pearson
+computed directly), so do these.

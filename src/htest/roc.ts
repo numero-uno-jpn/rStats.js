@@ -132,7 +132,7 @@ export function rocData(r: RocResult): RocData | undefined {
 const DIRECTIONS = ["auto", "<", ">"] as const;
 
 /** The label of a response value, as R's as.character (null for a missing value) */
-function labelOf(v: RocResponseValue | undefined): string | null {
+export function labelOf(v: RocResponseValue | undefined): string | null {
   if (v === null || v === undefined) return null;
   if (typeof v === "number") return Number.isNaN(v) ? null : formatR(v);
   if (typeof v === "boolean") return v ? "TRUE" : "FALSE";
@@ -141,7 +141,7 @@ function labelOf(v: RocResponseValue | undefined): string | null {
 }
 
 /** The sorted levels of a response (R's factor levels): numbers numerically, strings by code point, false first */
-function sortedLevels(response: readonly RocResponseValue[]): string[] {
+export function sortedLevels(response: readonly RocResponseValue[]): string[] {
   const present = response.filter((v) => labelOf(v) !== null) as (number | string | boolean)[];
   const kinds = new Set(present.map((v) => typeof v));
   if (kinds.size > 1) throw new TypeError("the response mixes values of different types");

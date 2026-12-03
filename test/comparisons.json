@@ -446,6 +446,7 @@
     "moodTest": [{ "test": "test/htest-basic.test.ts", "fixture": "test/fixtures/moodTest.json" }],
     "mqcc": [{ "test": "test/qcc.test.ts", "fixture": "test/fixtures/qcc.json" }],
     "mstl": [{ "test": "test/stl.test.ts", "fixture": "test/fixtures/stl.json" }],
+    "multiclassRoc": [{ "test": "test/multiclassRoc.test.ts", "fixture": "test/fixtures/multiclassRoc.json" }],
     "multinom": [{ "test": "test/formula122edge2.test.ts", "fixture": "test/fixtures/formula122edge2.json" }],
     "multinomAnova": [{ "test": "test/multinomreg.test.ts", "fixture": "test/fixtures/multinomreg.json" }],
     "multinomConfint": [{ "test": "test/multinomreg.test.ts", "fixture": "test/fixtures/multinomreg.json" }],

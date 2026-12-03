@@ -563,7 +563,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `epiR::epi.ssninfc()` | `epiSsninfc` | Non-inferiority sample size or power for two means. |
 | `epiR::epi.sssupb()` | `epiSssupb` | Superiority sample size or power for two proportions. |
 | `epiR::epi.sssupc()` | `epiSssupc` | Superiority sample size or power for two means. |
-| `epiR::epi.tests()` | `diagnosticTests` | Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio and the true and apparent prevalence of a binary test, each with a confidence interval, from its 2 × 2 table. |
+| `epiR::epi.tests()` | `diagnosticTests` | Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio, the true and apparent prevalence, Youden's index and the number needed to diagnose of a binary test, each with a confidence interval, from its 2 × 2 table. |
 | `effectsize::epsilon_squared()` | `epsilonSquared` | Epsilon squared of the terms of an analysis-of-variance table, also of repeated-measures designs. |
 | `pwr::ES.h()` | `esH` | Effect size h of two proportions. |
 | `pwr::ES.w1()` | `esW1` | Effect size w of a goodness-of-fit test, `sqrt(sum((p1 - p0)^2 / p0))`. |
@@ -630,6 +630,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `meta::metareg()` | `metareg` | Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies with finite values. |
 | `model.matrix()` | `modelMatrix` | The model matrix of a formula on a data frame, with the attributes of R's `terms()`. |
 | `mood.test()` | `moodTest` | Mood's two-sample test of scale. |
+| `pROC::multiclass.roc()` | `multiclassRoc` | The multi-class area under the ROC curve of Hand and Till (2001). |
 | `netmeta::netcomb()` | `netcomb` | `discomb` for a fitted network (netmeta's `netcomb()`). |
 | `netmeta::netconnection()` | `netconnection` | The connected components of a network (netmeta's `netconnection()`): the number of subnets, the numbers of studies k, treatments n and comparisons, and the distance matrix. |
 | `netmeta::netleague()` | `netleague` | The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network estimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct estimates; "est" with `digits` decimals, the bounds of a table padded to a common width. |
@@ -699,7 +700,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `metafor::rma.uni()` | `rma` | Fits an equal-effects or random-effects meta-analysis, including meta-regression. |
 | `survRM2::rmst2()` | `rmst2` | Restricted mean survival time, restricted mean time lost, and their between-arm contrasts. |
 | `metafor::robust()` | `robustRma` | Cluster-robust tests and confidence intervals of the coefficients of an `rma` or `rmaMv` fit. |
-| `pROC::roc.test()` | `rocTest` | Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap. |
+| `pROC::roc.test()` | `rocTest` | Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap, or the difference of the curves by Venkatraman's permutation test. |
 | `pROC::roc()` | `roc` | The ROC curve of a numeric predictor of a binary response. |
 | `rstandard()` | `glmRstandard` | Standardized Pearson or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit. |
 | `rstandard()` | `lmRstandard` | The standardized residuals of a linear model, one per row of non-zero weight. |

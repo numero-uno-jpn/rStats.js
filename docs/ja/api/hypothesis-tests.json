@@ -879,6 +879,11 @@
     "en": "The method of the proportions' intervals, in full.",
     "ja": "比率の区間の方法を省略せずに示します。"
   },
+  "DiagnosticTestsResult.nnd#summary": {
+    "hash": "573a1e8fc1cd",
+    "en": "The number needed to diagnose 1/(se + sp − 1) (epiR's \"nndx\"), with the reciprocals of Youden's limits, the\nsmaller first.",
+    "ja": "診断に必要な人数 1/(se + sp − 1) です (epiR の \"nndx\")。限界は Youden 指数の限界の逆数で、\n小さい方が先です。"
+  },
   "DiagnosticTestsResult.npv#summary": {
     "hash": "5ea1133338e4",
     "en": "Negative predictive value d/(c + d).",
@@ -918,6 +923,11 @@
     "hash": "f41315c05954",
     "en": "R's warnings, each once, in R's order (an empty array when there are none).",
     "ja": "R の警告を、R と同じ順序で 1 回ずつ示します (ない場合は空の配列)。"
+  },
+  "DiagnosticTestsResult.youden#summary": {
+    "hash": "03aac67bed4d",
+    "en": "Youden's index se + sp − 1 (epiR's \"youden\"), with epiR's limits: those of the sensitivity and the specificity\ncombined (se_l + sp_l − 1 and se_u + sp_u − 1, the smaller first; no stated coverage).",
+    "ja": "Youden 指数 se + sp − 1 です (epiR の \"youden\")。限界は epiR のもので、感度と特異度の限界を\n組み合わせたもの (se_l + sp_l − 1 と se_u + sp_u − 1、小さい方が先。被覆確率は示されていません) です。"
   },
   "Factor#summary": {
     "hash": "9967160d547d",
@@ -1653,6 +1663,71 @@
     "hash": "f6f27d3b58dd",
     "en": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`.",
     "ja": "対立仮説 (曖昧さのない省略形も受け付けます)。既定は `\"two.sided\"`。"
+  },
+  "MulticlassRocOptions#summary": {
+    "hash": "5e261a8aa27e",
+    "en": "Options for {@link multiclassRoc}.",
+    "ja": "{@link multiclassRoc} のオプションです。"
+  },
+  "MulticlassRocOptions.direction#summary": {
+    "hash": "3de3df3956ac",
+    "en": "One predictor: `\"auto\"` (default; each pair's direction by pROC's median rule), `\"<\"` or `\">\"`. Scores per class:\n`\">\"` (default; a class's own score is higher for its members) or `\"<\"`.",
+    "ja": "説明変数が 1 つの場合: `\"auto\"` (既定。各組の向きを pROC の中央値の規則で決めます)、`\"<\"`、`\">\"`。クラスごとのスコアの場合:\n`\">\"` (既定。クラス自身のスコアがそのクラスの観測値で高い) または `\"<\"`。"
+  },
+  "MulticlassRocOptions.levels#summary": {
+    "hash": "76941718d74c",
+    "en": "The classes compared (at least two), in their order: default all the response's levels, sorted as {@link roc}\nsorts them. With scores per class, the classes are those with a column, in the columns' order (a class without\nscores and a column that is not a class are left out with pROC's warnings).",
+    "ja": "比べるクラス (2 つ以上) で、この順に扱います。既定は応答のすべての水準で、{@link roc} と同じ順に\n並べます。クラスごとのスコアの場合、比べるクラスは列のあるクラスで、列の順です (スコアのない\nクラスと、クラスでない列は、pROC の警告とともに除きます)。"
+  },
+  "MulticlassRocPair#summary": {
+    "hash": "77c9e5eb7ad5",
+    "en": "A pair of classes of {@link multiclassRoc}.",
+    "ja": "{@link multiclassRoc} のクラスの組です。"
+  },
+  "MulticlassRocPair.auc#summary": {
+    "hash": "be7c226a5fd2",
+    "en": "The pair's AUC: of its curve (one predictor), or the mean of the two one-sided AUCs (scores per class).",
+    "ja": "組の AUC です。その曲線の AUC (説明変数が 1 つの場合) か、2 つの片側の AUC の平均 (クラスごとのスコアの場合) です。"
+  },
+  "MulticlassRocPair.curves#summary": {
+    "hash": "bb3e3bb9e5dc",
+    "en": "One predictor: the curve of the pair (controls the first class). Scores per class: the curves of the first\nclass's score and of the second's, each with the class whose score it is as the controls.",
+    "ja": "説明変数が 1 つの場合: 組の曲線 (対照は最初のクラス)。クラスごとのスコアの場合: 最初の\nクラスのスコアの曲線と 2 番目のクラスのスコアの曲線で、それぞれスコアの持ち主のクラスを対照とします。"
+  },
+  "MulticlassRocPair.levels#summary": {
+    "hash": "618cfb6e8bf4",
+    "en": "The two classes, in the order of `levels`.",
+    "ja": "2 つのクラスで、`levels` の順です。"
+  },
+  "MulticlassRocResult#summary": {
+    "hash": "dc50a741c654",
+    "en": "Result of {@link multiclassRoc}.",
+    "ja": "{@link multiclassRoc} の結果です。"
+  },
+  "MulticlassRocResult.auc#summary": {
+    "hash": "1672186cf402",
+    "en": "The multi-class AUC: the mean of the pairs' AUCs.",
+    "ja": "多クラスの AUC です。組の AUC の平均です。"
+  },
+  "MulticlassRocResult.levels#summary": {
+    "hash": "25c665c3a488",
+    "en": "The classes compared.",
+    "ja": "比べたクラスです。"
+  },
+  "MulticlassRocResult.multivariate#summary": {
+    "hash": "2207cd0cceef",
+    "en": "Whether the predictor was a score per class.",
+    "ja": "説明変数がクラスごとのスコアだったかどうかです。"
+  },
+  "MulticlassRocResult.pairs#summary": {
+    "hash": "27dc619762b6",
+    "en": "Every pair of classes, in the order of `levels` (first with second, first with third, ...).",
+    "ja": "すべてのクラスの組で、`levels` の順です (1 番目と 2 番目、1 番目と 3 番目、...)。"
+  },
+  "MulticlassRocResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ、R の順に並べます (警告がない場合は空の配列)。"
   },
   "NormalityTestResult#summary": {
     "hash": "a7d34529ac89",
@@ -3460,9 +3535,9 @@
     "ja": "度数の 2 × 2 の分割表です (2 行の配列)。"
   },
   "diagnosticTests#summary": {
-    "hash": "62b5d4923639",
-    "en": "Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio and the true and\napparent prevalence of a binary test, each with a confidence interval, from its 2 × 2 table. Equivalent to\n`epiR::epi.tests()` in R.\n\nThe table is epiR's: rows test positive and negative, columns disease present and absent, `[[a, b], [c, d]]` with\na the true positives, b the false positives, c the false negatives and d the true negatives. The proportions'\nintervals are those of {@link binomCI}: `\"exact\"` is Clopper-Pearson's, computed directly (epiR computes it as 1 −\nqbeta(...), which loses digits for small limits); `\"jeffreys\"` gives 0 and 1 at the ends, as binomCI (epiR the\nbeta quantiles). The likelihood ratios have the log interval (Simel, Samsa and Matchar 1991) and the odds ratio\nWoolf's. Zero cells give infinite ratios and NaN limits, as epiR; a zero row or column total is an error.",
-    "ja": "2 × 2 の分割表から求めた、感度、特異度、的中率、尤度比、精度、診断オッズ比、真の有病率と\n見かけの有病率です。いずれも信頼区間付きです。\nR の `epiR::epi.tests()` と同等です。\n\n分割表は epiR のものです。行は検査陽性と検査陰性、列は疾患あり、疾患なしで、`[[a, b], [c, d]]` は\na は真陽性、b は偽陽性、c は偽陰性、d は真陰性です。割合の区間は\n{@link binomCI} のものです。`\"exact\"` は Clopper-Pearson の区間で、直接計算します (epiR は 1 −\nqbeta(...) として計算するため、小さい限界で桁が落ちます)。`\"jeffreys\"` では、両端が 0 と 1 になります\n(binomCI と同じ。epiR はベータ分位点を求めます)。尤度比は対数区間 (Simel, Samsa and Matchar 1991)、オッズ比は\nWoolf の区間です。0 のセルは、epiR と同じく無限大の比と NaN の限界になります。行和または列和が 0 の場合はエラーです。"
+    "hash": "11637860fa47",
+    "en": "Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio, the true and\napparent prevalence, Youden's index and the number needed to diagnose of a binary test, each with a confidence\ninterval, from its 2 × 2 table. Equivalent to\n`epiR::epi.tests()` in R.\n\nThe table is epiR's: rows test positive and negative, columns disease present and absent, `[[a, b], [c, d]]` with\na the true positives, b the false positives, c the false negatives and d the true negatives. The proportions'\nintervals are those of {@link binomCI}: `\"exact\"` is Clopper-Pearson's, computed directly (epiR computes it as 1 −\nqbeta(...), which loses digits for small limits); `\"jeffreys\"` gives 0 and 1 at the ends, as binomCI (epiR the\nbeta quantiles). The likelihood ratios have the log interval (Simel, Samsa and Matchar 1991) and the odds ratio\nWoolf's. Zero cells give infinite ratios and NaN limits, as epiR; a zero row or column total is an error.",
+    "ja": "2 × 2 の分割表から求めた、感度、特異度、的中率、尤度比、精度、診断オッズ比、真の有病率と\n見かけの有病率、Youden 指数、診断に必要な人数です。いずれも信頼区間付きです。\nR の `epiR::epi.tests()` と同等です。\n\n分割表は epiR のものです。行は検査陽性と検査陰性、列は疾患あり、疾患なしで、`[[a, b], [c, d]]` は\na は真陽性、b は偽陽性、c は偽陰性、d は真陰性です。割合の区間は\n{@link binomCI} のものです。`\"exact\"` は Clopper-Pearson の区間で、直接計算します (epiR は 1 −\nqbeta(...) として計算するため、小さい限界で桁が落ちます)。`\"jeffreys\"` では、両端が 0 と 1 になります\n(binomCI と同じ。epiR はベータ分位点を求めます)。尤度比は対数区間 (Simel, Samsa and Matchar 1991)、オッズ比は\nWoolf の区間です。0 のセルは、epiR と同じく無限大の比と NaN の限界になります。行和または列和が 0 の場合はエラーです。"
   },
   "fisherTest#@example": {
     "hash": "f2167be5edf2",
@@ -3903,6 +3978,36 @@
     "hash": "2c6cb773522c",
     "en": "Mood's test from a formula and a data frame. As R's `mood.test(formula, data)`: `\"y ~ g\"` compares the\ntwo levels of `g` (the first level is `x`). Only the variables of the formula count: the rows where one of them is\nmissing are dropped.",
     "ja": "式とデータフレームから行う Mood の検定です。\nR の `mood.test(formula, data)` と同じく、`\"y ~ g\"` は `g` の 2 つの水準を比較します (最初の水準が `x`)。\n式の変数だけが対象になり、いずれかが欠測している行は除かれます。"
+  },
+  "multiclassRoc#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "multiclassRoc#@param options": {
+    "hash": "4e18afb56087",
+    "en": "See {@link MulticlassRocOptions}.",
+    "ja": "{@link MulticlassRocOptions} を参照してください。"
+  },
+  "multiclassRoc#@param predictor": {
+    "hash": "141bd3d20539",
+    "en": "One predictor, or the scores of the classes as an object of columns named by the classes.",
+    "ja": "1 つの説明変数、またはクラスの名前の列からなるオブジェクトとしてのクラスごとのスコアです。"
+  },
+  "multiclassRoc#@param response": {
+    "hash": "4b028a33287f",
+    "en": "The class of each observation (numbers, strings or booleans; `null` or `NaN` for a missing one).",
+    "ja": "各観測値のクラスです (数値、文字列、真偽値。欠測は `null` または `NaN`)。"
+  },
+  "multiclassRoc#@throws": {
+    "hash": "4aca440e61ee",
+    "en": "RangeError with fewer than two classes or score columns none of which is a class; roc's Error for a class\nof `levels` without observations (one predictor).",
+    "ja": "クラスが 2 つ未満のとき、またはスコアの列がどれもクラスでないときは RangeError。説明変数が 1 つで `levels` のクラスに観測値が\nないときは roc の Error。"
+  },
+  "multiclassRoc#summary": {
+    "hash": "86888a1951bf",
+    "en": "The multi-class area under the ROC curve of Hand and Till (2001). Equivalent to `pROC::multiclass.roc()` in R.\n\nWith one predictor, every pair of classes gives a ROC curve (the first class of the pair the controls), with its own\ndirection by pROC's median rule unless `direction` is given, and the multi-class AUC is the mean of their AUCs. With a\nscore per class (an object of columns named by the classes, such as predicted probabilities), each pair (i, j) gives\nA(i|j), the probability that the score of class i is higher for a member of i than for a member of j (ties half),\nand A(j|i), and the multi-class AUC is the mean over the pairs of (A(i|j) + A(j|i))/2 (direction `\"<\"`: of the\ncomplements). Observations with a missing class or predictor are dropped.",
+    "ja": "Hand and Till (2001) の多クラスの ROC 曲線下面積です。R の `pROC::multiclass.roc()` と同等です。\n\n説明変数が 1 つの場合、クラスの各組から ROC 曲線を作り (組の最初のクラスが対照)、`direction` を指定しない限り各曲線の\n向きは pROC の中央値の規則で決め、多クラスの AUC はそれらの AUC の平均です。\nクラスごとのスコア (クラスの名前の列からなるオブジェクト。予測確率など) の場合、各組 (i, j) から、\nクラス i のスコアが i の観測値で j の観測値より高い確率 A(i|j) (同順位は半分) と A(j|i) を求め、\n多クラスの AUC は組についての (A(i|j) + A(j|i))/2 の平均です (方向 `\"<\"` では補数の平均)。\nクラスまたは説明変数が欠測の観測値は除きます。"
   },
   "oddsRatio#@example": {
     "hash": "f2167be5edf2",

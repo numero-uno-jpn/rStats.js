@@ -47,3 +47,19 @@ output of public functions and papers only (no source of R or of the packages).
     `feat135-diag-venk1.R` (`.txt`): curve 2's automatic direction was ">"; forcing "<" on both gave the same
     statistic: pROC ranks the raw predictors. With raw predictors the script's reference reproduces pROC exactly
     (refCheck 0) and rStats.js matches all 17 cases (unequal unpaired sizes against the reference).
+
+## 2026-12-03 pROC: multi-class AUC; epiR: Youden's index
+
+12. `feat135-diag-help2.R` (`.txt`): the help pages of smooth, multiclass.roc, ci.coords and ci.thresholds.
+13. `feat135-diag-multiclass1.R` (`.txt`): multiclass.roc's pairs (order, levels, directions), NA, errors and
+    warnings, univariate and multivariate. The kept curves carry no AUC.
+14. `feat135-diag-multiclass2.R` (`.txt`): candidates from Hand and Till: univariate, the mean of max(A, 1 − A) over
+    the pairs matched on the first data but not on a designed one where the median rule picks the direction with AUC
+    0.36: pROC averages each pair's AUC with its own (median-rule) direction. Multivariate: the mean over pairs of
+    (A(i|j) + A(j|i))/2 matched to 1e-16, also with ties; "<" gives the complement.
+15. `oracle/multiclassroc.R` → `multiclassRoc` (23 cases). First run: the multivariate classes come in the columns'
+    order, and the warnings are "no decision values" for classes without a column and "not found in 'response'" for
+    columns that are not among the levels (not, as guessed, for classes absent from the response); fixed.
+16. epiR's youden and nndx rows of the existing fixture `epiTests`: rStats.js's values differ only where its se/sp
+    limits differ (Jeffreys' ends, Clopper-Pearson computed directly) and by epiR's (se + sp) − 1 rounding (absolute
+    2^-52; rStats.js: se + (sp − 1)).

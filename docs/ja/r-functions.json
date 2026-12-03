@@ -31,6 +31,7 @@
   "metapropGlmm": "ランダム切片ロジスティックモデルによる単一割合のメタ分析",
   "metarate": "単一発生率のメタ分析",
   "metareg": "メタ回帰",
+  "multiclassRoc": "Hand and Till の多クラスの AUC (1 つの説明変数、またはクラスごとのスコア)",
   "netcomb": "ネットワークの成分メタ分析",
   "netconnection": "ネットワークの連結成分",
   "netleague": "ネットワークのリーグテーブル",

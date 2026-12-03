@@ -349,6 +349,7 @@ export {
   type CoordsOptions,
   type CoordsResult,
 } from "../htest/roc.js";
+export { multiclassRoc, type MulticlassRocOptions, type MulticlassRocPair, type MulticlassRocResult } from "../htest/multiclassRoc.js";
 export {
   ciAuc,
   rocTest,

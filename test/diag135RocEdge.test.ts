@@ -1,7 +1,7 @@
 // 1.35.0 pROC additions, edge cases (oracle/roc-behaviour.md, section "1.35.0"): Venkatraman's tests under
 // monotone transformations of the predictors, constant predictors, ties, small and large samples, errors.
 import { describe, expect, it } from "vitest";
-import { roc, rocTest, setSeed } from "../src/index.js";
+import { multiclassRoc, roc, rocTest, setSeed } from "../src/index.js";
 
 const y = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1];
 const x1 = [0.1, 0.4, 0.35, 0.8, 0.2, 0.5, 0.9, 0.6, 0.7, 1.2, 0.3, 0.45, 0.95, 0.15, 1.1, 0.65];
@@ -56,5 +56,37 @@ describe("Venkatraman's tests: edge cases", () => {
     const t = rocTest(yy, a, b, { method: "venkatraman", bootN: 500 });
     expect(performance.now() - t0).toBeLessThan(3000);
     expect(t.pValue).toBeLessThan(0.05);
+  });
+});
+
+describe("multiclassRoc: edge cases", () => {
+  const cls = ["a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c"];
+  const x = [0.1, 0.5, 0.9, 0.3, 0.4, 1.2, 0.2, 0.8, 0.7, 0.6, 0.45, 1.0];
+  it("monotone transformations of the predictor and relabelled classes", () => {
+    const base = multiclassRoc(cls, x).auc;
+    for (const f of [(v: number) => v * 1e300, (v: number) => v * 1e-300, (v: number) => v + 1e15 * 0, Math.exp]) expect(multiclassRoc(cls, x.map(f)).auc).toBe(base);
+    expect(multiclassRoc(cls.map((c) => ({ a: 3, b: 1, c: 2 })[c]!), x, { levels: [3, 1, 2] }).auc).toBe(base);
+    expect(multiclassRoc(cls, x, { direction: "<" }).auc + multiclassRoc(cls, x, { direction: ">" }).auc).toBeCloseTo(1, 15);
+  });
+  it("scores: every score equal gives 0.5; ties count half", () => {
+    const flat = { a: x.map(() => 0.3), b: x.map(() => 0.3), c: x.map(() => 0.3) };
+    expect(multiclassRoc(cls, flat).auc).toBe(0.5);
+  });
+  it("errors: one class, a missing class in levels, direction auto with scores", () => {
+    expect(() => multiclassRoc(["a", "a", "a"], [1, 2, 3])).toThrow(/two levels/);
+    expect(() => multiclassRoc(cls, x, { levels: ["a", "z"] })).toThrow("No case observation.");
+    expect(() => multiclassRoc(cls, { a: x, b: x, c: x }, { direction: "auto" })).toThrow(/auto/);
+    expect(() => multiclassRoc(cls, x.slice(1))).toThrow(TypeError);
+  });
+  it("20 classes of 100 observations within 2 s", () => {
+    const n = 2000;
+    const y = Array.from({ length: n }, (_, i) => `k${i % 20}`);
+    let seed = 3;
+    const u = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const v = y.map((_, i) => (i % 20) / 10 + u());
+    const t0 = performance.now();
+    const r = multiclassRoc(y, v);
+    expect(performance.now() - t0).toBeLessThan(2000);
+    expect(r.pairs.length).toBe(190);
   });
 });
