@@ -391,3 +391,56 @@ In particular: coxph gains the options start and id (nId in the result), countin
 rows with start >= stop are a RangeError; coxZph(fit) with the fit's data kept in CoxphResult; transforms km, rank,
 identity, log and a function, computed scaled; terms option without singledf; degenerate cases are errors; survfit
 accepts start and id, survdiff does not; score/dfbeta residuals stay internal; tolerance 1e-12.
+
+## 1.35.0: the score and dfbeta residuals (`residuals(fit, type = "score" | "dfbeta" | "dfbetas")`)
+
+Found from survival 3.8-12's help page of `residuals.coxph` and the output of the public functions
+(`experiments/feat135-diag-surv1.R`, `.txt`; fixture `coxphResid`, `oracle/coxphresid.R`, 64 cases).
+
+- `residuals(fit, type, collapse = FALSE, weighted = (type %in% c("dfbeta", "dfbetas")))`. One row per row of the data
+  used (na.omit; na.exclude would pad with NA), one column per coefficient (a vector for a single covariate).
+- **score**: each observation's contribution to the score vector at the final coefficients (Efron's or Breslow's
+  handling of ties, within strata, (start, stop] risk sets): the residuals already used internally for the robust
+  variance (section B; robust-behaviour.md 5.2). Unweighted by default; `weighted = TRUE` multiplies by the case weight
+  (checked exactly). An aliased (NA) coefficient keeps its column of score residuals (R gives the column's values).
+- **dfbeta** = w · s · V, V the **model-based** variance (`naive.var` of a robust fit, `var` otherwise; checked to 0
+  against `fit$var` (robust) which differs by 47%). `weighted = FALSE` drops w. A NaN coefficient's column is 0.
+- **dfbetas** = dfbeta / sqrt(diag(V)) with the same model-based V (also for robust fits: 0.29 away from the robust
+  one). An aliased column and a fit without events give NaN (0/0).
+- **collapse**: `TRUE` sums over the fit's cluster (or the id of a counting fit); a vector (one per row used; a
+  vector of the data's length is R's error "Wrong length for 'collapse'" when rows were dropped) sums over its values.
+  The rows of the result are in **sorted order of the labels** (numerically for numbers, levels for a factor), not
+  in the order the help page says ("the order in which the unique values are encountered"; cluster 22, 13, 1, ...
+  gives 1, 2, ..., 22). The cross-product of the dfbeta residuals collapsed over the clusters is the robust `var`
+  (checked to 0).
+- No events: score and dfbeta residuals 0, dfbetas NaN. `init` with `iter.max = 0`: the residuals at `init`.
+- A frailty fit gives residuals of the fixed coefficients with its own (penalized) variance; a fit with `tt()` terms
+  fails ("subscript out of bounds").
+
+### Decisions for the user (1.35.0)
+
+All decided as recommended (ユーザーの確認待ち).
+
+1. **API**: `coxphResiduals(fit, { type, weighted, collapse })` (as `survregResiduals`), `type` required: R's default
+   type is "martingale", which rStats.js does not offer yet (the martingale, deviance, Schoenfeld, scaledsch and
+   partial residuals are left for later; recommended: add them in one go, with "martingale" then the default).
+   Result: always an array of rows (also for one covariate, where R returns a vector).
+2. **Fits**: matrix and formula fits of `coxph`; a fit with a frailty or `tt()` term is a RangeError (R's frailty
+   residuals use the penalized fit; `tt()` fails in R).
+3. **collapse**: `true` (the fit's `cluster`, or the `id` of a counting-process matrix fit; an error without one), or
+   one label per row of the data **or** per row used (R accepts only the latter; the former is what a JavaScript
+   caller has, and the two lengths differ exactly when rows were dropped). Rows in R's sorted order (cluster() labels
+   in the factor's level order). Missing labels are an error (rowsum would make an NA group).
+4. **Computation**: the fit is redone with the residuals asked for (the fit's estimates are deterministic, so the
+   same coefficients); weighted dfbeta through the fit's scaled product (weights up to 1e±200 exact), unweighted
+   dfbeta as s V directly.
+
+### Edge checks (1.35.0)
+
+`test/diag135SurvivalEdge.test.ts`: the matrix and formula forms agree; covariates × 2^±500 and 1e±150 (score
+residuals scale with x, dfbeta inversely, dfbetas unchanged, 1e-12); a common value 1e6 added (1e-8); weights ×
+1e±200 at the same coefficients (score unchanged, weighted score and dfbeta scaled, dfbetas × sqrt(k)); collapse over
+clusters reproduces the robust variance; missing rows; no events; a constant (aliased) covariate; 5000 rows in well
+under 2 s. Found: coxph's fit with weights × 1e200 stops one iteration earlier than with the original weights (3
+instead of 4; coefficients 1e-8 apart; R fails there with "infinite argument in coxph.wtest", and with × 1e-200 gives
+NA coefficients) — BUG-diag-2 in the report, not changed here.

@@ -19,6 +19,7 @@ import { pt1 } from "../distributions/t.js";
 import { variance } from "../internal/summary.js";
 import { reported, Warnings, unreported } from "../internal/warnings.js";
 import { unifIndex } from "../random/rng.js";
+import { venkatramanPaired, venkatramanUnpaired } from "./rocVenkatraman.js";
 import { formatR } from "./core/simulate.js";
 import { matchChoice } from "./power.js";
 import {
@@ -303,11 +304,11 @@ export function ciAuc(curve: RocResult, options: CiAucOptions = {}): CiAucResult
  */
 export interface RocTestOptions {
   /**
-   * `"delong"` (default), `"bootstrap"` (the default with a partial AUC), `"specificity"` (the sensitivities at a
-   * specificity) or `"sensitivity"` (the specificities at a sensitivity), both by the bootstrap (Pepe et al. 2009);
-   * abbreviations are accepted.
+   * `"delong"` (default), `"bootstrap"` (the default with a partial AUC), `"venkatraman"` (the permutation test of
+   * the whole curves, two-sided only), `"specificity"` (the sensitivities at a specificity) or `"sensitivity"` (the
+   * specificities at a sensitivity), both by the bootstrap (Pepe et al. 2009); abbreviations are accepted.
    */
-  method?: "delong" | "bootstrap" | "specificity" | "sensitivity" | (string & {});
+  method?: "delong" | "bootstrap" | "venkatraman" | "specificity" | "sensitivity" | (string & {});
   /** The specificity, in [0, 1], of `method` `"specificity"`. */
   specificity?: number;
   /** The sensitivity, in [0, 1], of `method` `"sensitivity"`. */
@@ -327,7 +328,7 @@ export interface RocTestOptions {
   paired?: boolean;
   /** Confidence level of the interval of the paired DeLong test, in [0, 1]. Default `0.95`. */
   confLevel?: number;
-  /** Number of bootstrap replicates. Default `2000`. */
+  /** Number of bootstrap replicates (Venkatraman's test: of permutations). Default `2000`. */
   bootN?: number;
   /** Resample the controls and the cases separately (default `true`), or all observations together. */
   bootStratified?: boolean;
@@ -390,7 +391,8 @@ function normalP(z: number, alternative: Alternative): number {
 }
 
 /**
- * Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap. Equivalent to
+ * Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap, or the difference of
+ * the curves by Venkatraman's permutation test. Equivalent to
  * `pROC::roc.test()` in R.
  *
  * Curves from the same response are paired, as pROC pairs them (identical responses; where a predictor is missing,
@@ -398,7 +400,12 @@ function normalP(z: number, alternative: Alternative): number {
  * placements' covariances (DeLong, DeLong and Clarke-Pearson 1988), Z = 0 when both are 0, and the interval θ₁ − θ₂ ∓
  * zσ. Unpaired DeLong: D = (θ₁ − θ₂)/√(S₁ + S₂) on pROC's Welch-Satterthwaite degrees of freedom (when both variances
  * are 0, D = 0 with p-value 1 if the AUCs are equal, and the degrees of freedom are NaN). Bootstrap: D = (AUC₁ −
- * AUC₂)/sd of the resampled differences, with R's random stream. DeLong's method needs at least two controls and two
+ * AUC₂)/sd of the resampled differences, with R's random stream. Venkatraman's tests compare the whole curves
+ * (Venkatraman and Begg 1996 for paired curves: E = Σ_k |errors of predictor 2 − errors of predictor 1| at every rank
+ * cut; Venkatraman 2000 for unpaired ones: the area between the curves of misclassification rates), with `bootN`
+ * permutations drawn as pROC draws them (statistic E, p-value the share of permutations with E* ≥ E; the estimate
+ * stays the AUCs). The unpaired test pools the proportion of cases as (m₁ + m₂)/(N₁ + N₂) (pROC: (m₁ + m₂)/(2 N₁)).
+ * DeLong's method needs at least two controls and two
  * cases in each curve, as does the stratified bootstrap. The method is DeLong's unless given (pROC switches to the
  * bootstrap silently for curves of different directions; here DeLong's test gives pROC's warning).
  *
@@ -473,7 +480,13 @@ export function rocTest(
   const alternative = matchAlternative(options.alternative);
   const spec = aucSpecOf(options);
   const method =
-    options.method === undefined && spec !== null ? "bootstrap" : matchChoice(options.method, ["delong", "bootstrap", "specificity", "sensitivity"] as const);
+    options.method === undefined && spec !== null
+      ? "bootstrap"
+      : matchChoice(options.method, ["delong", "bootstrap", "venkatraman", "specificity", "sensitivity"] as const);
+  if (method === "venkatraman") {
+    if (spec !== null) throw new Error("Partial AUC is not supported for Venkatraman's test.");
+    if (alternative !== "two.sided") throw new Error("Only two-sided tests are available for Venkatraman.");
+  }
   if (spec !== null && method === "delong") throw new Error('DeLong\'s test is not supported for partial AUC. Use method="bootstrap" instead.');
   const coordinate = method === "specificity" || method === "sensitivity" ? method : null;
   let at = NaN;
@@ -574,6 +587,32 @@ export function rocTest(
   // bootstrap
   const bootN = options.bootN ?? 2000;
   checkBootN(bootN);
+  if (method === "venkatraman") {
+    if (r1.direction !== r2.direction) w.add("Venkatraman's test should not be applied to ROC curves with different directions.");
+    let result: { statistic: number; exceed: number };
+    if (paired) {
+      const o1 = observations(r1);
+      const o2 = observations(r2);
+      result = venkatramanPaired(o1.values, o2.values, o1.isCase, bootN);
+    } else {
+      const o1 = observations(r1);
+      const o2 = observations(r2);
+      // the pooled proportion of cases (pROC divides by twice the first curve's size: NEW-diag-2)
+      const mp = (r1.cases.length + r2.cases.length) / (o1.values.length + o2.values.length);
+      result = venkatramanUnpaired(o1.values, o1.isCase, o2.values, o2.isCase, bootN, mp);
+    }
+    return reported("rocTest", {
+      method: `Venkatraman's test for two ${paired ? "paired" : "unpaired"} ROC curves`,
+      statistic: result.statistic,
+      statisticName: "E",
+      parameter: bootN,
+      parameterName: "boot.n",
+      pValue: result.exceed / bootN,
+      ...common,
+      nullValueName: "difference in at least one ROC operating point",
+      warnings: w.list,
+    });
+  }
   const stratified = options.bootStratified ?? true;
   const diffs: number[] = [];
   let failed = 0;

@@ -93,9 +93,9 @@ const CUMINC_KNOWN_DIFFERENCES = new Map<number, readonly string[]>([
 ]);
 const CRR_KNOWN_DIFFERENCES = new Map<number, readonly string[]>([
   [21, ["tiny-time-scale-invariance"]],
-  [32, ["cengroup-variance-not-supported"]],
-  [33, ["cengroup-variance-not-supported"]],
-  [34, ["cengroup-variance-not-supported"]],
+  [32, ["cengroup-variance-differs"]],
+  [33, ["cengroup-variance-differs"]],
+  [34, ["cengroup-variance-differs"]],
   [37, ["subset-not-supported"]],
 ]);
 // Cases whose R values are not the converged fit to 1e-12, with the tolerance the fit is compared at
@@ -280,8 +280,10 @@ describe("competing risks", () => {
     crrFixture.cases.forEach((c, index) => {
       const a = c.args, e = c.expected;
       const known = CRR_KNOWN_DIFFERENCES.get(index) ?? [];
-      // cengroup variance is deliberately unsupported; subset is intentionally not part of the API.
-      if (known.some((v) => ["cengroup-variance-not-supported", "subset-not-supported", "tiny-time-scale-invariance"].includes(v))) return;
+      // subset is intentionally not part of the API. With cengroup (1.35.0) the variance and what is derived from it
+      // differ from cmprsk's (NEW-diag-1; compared with the reference in test/crrCengroup.test.ts), the rest is R's
+      if (known.some((v) => ["subset-not-supported", "tiny-time-scale-invariance"].includes(v))) return;
+      const varianceDiffers = known.includes("cengroup-variance-differs");
       const character = a.fstatusType === "character";
       const time = vector(a.ftime);
       const status = (a.fstatus as unknown[]).map((x) => code(x, character));
@@ -306,6 +308,7 @@ describe("competing risks", () => {
         ...(a.variance === undefined ? {} : { variance: a.variance as boolean }),
         ...(a.confLevel === undefined ? {} : { confLevel: number(a.confLevel) }),
         ...(e.coefNames === undefined ? {} : { names: e.coefNames as string[] }),
+        ...(a.cengroup === undefined ? {} : { cengroup: labels(a.cengroup) as GroupLabel[] }),
       };
       if (e.error !== undefined) {
         let thrown = false;
@@ -322,7 +325,7 @@ describe("competing risks", () => {
       compare(mismatches, index, "loglik", got.loglik, e.loglik, tol);
       compare(mismatches, index, "loglikNull", got.loglikNull, e.loglikNull, tol);
       compare(mismatches, index, "inf", got.inf, e.inf, tol);
-      compare(mismatches, index, "var", got.var, e.var, tol);
+      if (!varianceDiffers) compare(mismatches, index, "var", got.var, e.var, tol);
       compare(mismatches, index, "invinf", got.invinf, e.invinf, tol);
       equal(mismatches, index, "converged", got.converged, e.converged);
       compare(mismatches, index, "n", got.n, e.n, tol);
@@ -338,12 +341,12 @@ describe("competing risks", () => {
         else compareResiduals(mismatches, index, got.res, e.res, tol);
       }
       compare(mismatches, index, "tfs", got.tfs, e.tfs, tol);
-      if (e.se !== undefined) compare(mismatches, index, "se", got.se, e.se, tol);
-      if (e.z !== undefined) compare(mismatches, index, "z", got.z, e.z, tol);
-      if (e.pValue !== undefined) compare(mismatches, index, "pValue", got.pValue, e.pValue, tol);
+      if (e.se !== undefined && !varianceDiffers) compare(mismatches, index, "se", got.se, e.se, tol);
+      if (e.z !== undefined && !varianceDiffers) compare(mismatches, index, "z", got.z, e.z, tol);
+      if (e.pValue !== undefined && !varianceDiffers) compare(mismatches, index, "pValue", got.pValue, e.pValue, tol);
       if (e.expCoef !== undefined) compare(mismatches, index, "expCoef", got.expCoef, e.expCoef, tol);
-      if (e.lower !== undefined) compare(mismatches, index, "lower", got.lower, e.lower, tol);
-      if (e.upper !== undefined) compare(mismatches, index, "upper", got.upper, e.upper, tol);
+      if (e.lower !== undefined && !varianceDiffers) compare(mismatches, index, "lower", got.lower, e.lower, tol);
+      if (e.upper !== undefined && !varianceDiffers) compare(mismatches, index, "upper", got.upper, e.upper, tol);
       if (e.logtest !== undefined) {
         // logtest = 2 (loglik - loglikNull) is a difference of log likelihoods (about -499 for cases 5 and 19, where
         // it is 0.55): its rounding is that of the log likelihoods, so its error is measured against 2 (|l| + |l0|)
@@ -385,11 +388,11 @@ describe("competing risks", () => {
     expect(mismatches).toEqual([]);
   });
 
-  it("rejects invalid inputs and unsupported censoring groups", () => {
+  it("rejects invalid inputs and censoring groups of the wrong length", () => {
     expect(() => cuminc([1, 2], [1, 0], { unknown: true } as never)).toThrow(RangeError);
     expect(() => cuminc([-1, 2], [1, 0])).toThrow(RangeError);
     expect(cuminc([1, 2, 3], [1, 0, 1], { rho: NaN }).tests).toBeUndefined();
-    expect(() => crr([1, 2], [1, 0], [[1], [2]], { cengroup: [1, 1] } as never)).toThrow(RangeError);
+    expect(() => crr([1, 2], [1, 0], [[1], [2]], { cengroup: [1] })).toThrow(RangeError);
     expect(() => crr([-3, -2, -1, 0, 1, 2, 3, 4], [1, 0, 2, 1, 0, 2, 1, 0],
       [[0], [1], [2], [3], [4], [5], [6], [7]])).not.toThrow();
     expect(() => crr([1, 2], [1, 0], [[1], [2]], { maxiter: -1 })).toThrow(RangeError);

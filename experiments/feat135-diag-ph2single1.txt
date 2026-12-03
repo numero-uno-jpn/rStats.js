@@ -1,0 +1,83 @@
+ph2single               package:clinfun                R Documentation
+
+_E_x_a_c_t _s_i_n_g_l_e _s_t_a_g_e _P_h_a_s_e _I_I _d_e_s_i_g_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Calculates the exact one stage Phase II design
+
+_U_s_a_g_e:
+
+     ph2single(pu,pa,ep1,ep2,nsoln=5)
+     
+_A_r_g_u_m_e_n_t_s:
+
+      pu: unacceptable response rate
+
+      pa: response rate that is desirable
+
+     ep1: threshold for the probability of declaring drug desirable
+          under p0
+
+     ep2: threshold for the probability of rejecting the drug under p1
+
+   nsoln: number of designs with given alpha and beta
+
+_V_a_l_u_e:
+
+     ph2single returns a data frame with variables: n, r, and the Type
+     I and Type II errors. Treatment desirable if >r responses seen.
+
+
+   n  r       Type I error      Type II error
+1 36 10 0.0889127815387635 0.0903631695863906
+2 39 11 0.0742261518583016 0.0882175478894659
+3 40 11 0.0875052359220064 0.0709494920975151
+4 42 12 0.0621070797357941 0.0859548371305205
+5 43 12 0.0733213425441678 0.0695489932277679
+[1] "data.frame"
+            n             r  Type I error Type II error 
+    "numeric"     "numeric"     "numeric"     "numeric" 
+    n  r       Type I error      Type II error
+1  36 10 0.0889127815387635 0.0903631695863906
+2  39 11 0.0742261518583016 0.0882175478894659
+3  40 11 0.0875052359220064 0.0709494920975151
+4  42 12 0.0621070797357941 0.0859548371305205
+5  43 12 0.0733213425441678 0.0695489932277679
+6  44 12 0.0857655567573310 0.0558950973345093
+7  45 12 0.0994541923918104 0.0446306332225708
+8  45 13 0.0520704536570737 0.0836230089946653
+9  46 13 0.0615472014040210 0.0680260586858273
+10 47 13 0.0721152110127379 0.0549813366093451
+[1] "data.frame"
+            n             r  Type I error Type II error 
+    "numeric"     "numeric"     "numeric"     "numeric" 
+   n r       Type I error     Type II error
+1 16 2 0.0429378534857727 0.197111049899831
+2 21 3 0.0188806334082002 0.191682143864455
+3 22 3 0.0221824774303842 0.162392478039578
+4 23 3 0.0258145058547865 0.136956715612712
+5 24 3 0.0297824969084460 0.115018370519540
+[1] "data.frame"
+            n             r  Type I error Type II error 
+    "numeric"     "numeric"     "numeric"     "numeric" 
+   n  r       Type I error      Type II error
+1 45 32 0.0446306332225708 0.0994541923918100
+2 48 34 0.0441618906517918 0.0838021863447305
+3 49 35 0.0352590322638624 0.0966244678518313
+[1] "data.frame"
+            n             r  Type I error Type II error 
+    "numeric"     "numeric"     "numeric"     "numeric" 
+      [,1] [,2]               [,3]               [,4]
+ [1,]   36   10 0.0889127815387635 0.0903631695863906
+ [2,]   39   11 0.0742261518583017 0.0882175478894659
+ [3,]   40   11 0.0875052359220065 0.0709494920975151
+ [4,]   42   12 0.0621070797357941 0.0859548371305205
+ [5,]   43   12 0.0733213425441678 0.0695489932277679
+ [6,]   44   12 0.0857655567573309 0.0558950973345093
+ [7,]   45   12 0.0994541923918104 0.0446306332225708
+ [8,]   45   13 0.0520704536570737 0.0836230089946653
+ [9,]   46   13 0.0615472014040210 0.0680260586858273
+[10,]   47   13 0.0721152110127379 0.0549813366093451
+[11,]   47   14 0.0366368930406167 0.0987743321518217
+[12,]   48   13 0.0838021863447308 0.0441618906517918

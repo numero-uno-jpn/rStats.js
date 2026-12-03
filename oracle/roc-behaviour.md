@@ -521,3 +521,127 @@ Decided by the user on 2026-11-09. Binding; they override the recommendations ab
   "exact" computed with qbeta directly (the `reference`), "wilson" and "jeffreys" via binomCI where the formulas
   agree, LR by the log method; zero cells as epiR (Inf/NaN limits, documented); an option `prevalence` giving
   PPV/NPV at an external prevalence (estimate only). No Youden/NND intervals.
+
+## 1.35.0: Venkatraman's tests
+
+Section 6.3 confirmed and implemented (fixtures `rocTestBoot`, cases 2-3, 6-7, 10-11, and `rocVenkatraman`, 17 cases,
+`oracle/rocvenkatraman.R`; probe `experiments/feat135-diag-venk1.R`):
+
+- The algorithm of 6.3 reproduces pROC exactly (statistic, the permutation count and the random stream after the
+  call), paired and unpaired, with the observations in their order (c(controls, cases) for curves given as controls
+  and cases) and `rank(ties.method = "first")`.
+- **pROC ranks the predictors as they are, whatever the curves' directions** (with direction ">" forced on both, or
+  "<" on both, the statistic is the same; with different directions it warns `Venkatraman's test should not be applied
+  to ROC curves with different directions.` and the statistic compares one curve with the mirror image of the other).
+  With equal directions the raw and the oriented ranks give the same E.
+- The unpaired pooled proportion of cases is (m₁ + m₂)/(2 N₁) in pROC (Easy to get wrong 10): with N₁ ≠ N₂ the
+  statistic depends on which curve is first (0.1920 and 0.1639 for the two orders of one pair; the right proportion
+  gives 0.1866 for both). This script's own implementation of the unpaired test, with pROC's proportion, reproduces
+  pROC's values exactly (`refCheck` 0); with (m₁ + m₂)/(N₁ + N₂) it gives the reference.
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): decision 9 changes to **both tests supported**:
+1. `rocTest(..., { method: "venkatraman", bootN })` with pROC's draws (R's random stream); result: statistic E,
+   parameter boot.n, the p-value #(E* ≥ E)/bootN, pROC's null value name; the estimate keeps the two AUCs (pROC
+   reports none). Two-sided only and no partial AUC (pROC's errors).
+2. The unpaired pooled proportion (m₁ + m₂)/(N₁ + N₂), not pROC's (NEW-diag-2; equal to pROC's when N₁ = N₂).
+3. The predictors as they are (pROC's ranks) with pROC's warning for different directions (recommended: R's
+   behaviour is a defined and warned choice, not a numerical error; the alternative would orient each predictor by its
+   curve's direction and compare the curves as drawn).
+
+## 1.35.0: the multi-class AUC (`multiclass.roc`)
+
+pROC 1.19.1's help and output (`experiments/feat135-diag-multiclass1.R`, `multiclass2.R`, `.txt`; fixture
+`multiclassRoc`, 23 cases):
+
+- **One predictor**: one `roc` per pair of levels (all pairs in the order of `levels`: first with second, first with
+  third, ...; the pair's first level the controls), each with its own direction ("auto": the median rule, so a pair
+  can have an AUC below 0.5: 0.36 in a probe; or the given direction), and the multi-class AUC is the mean of the
+  pairs' AUCs. A class of one observation is used. `levels` with a class absent from the response: roc's error "No
+  case observation."; one level: "'response' must have at least two levels". NA rows dropped.
+- **Scores per class** (a matrix with columns named by the classes): direction ">" by default ("auto" is the error
+  `'direction="auto"' not available for multivariate multiclass.roc`); for each pair (i, j), A(i|j) = P(score_i of a
+  member of i > score_i of a member of j) + ties/2 and A(j|i), and the AUC is the mean over the pairs of
+  (A(i|j) + A(j|i))/2 (Hand and Till 2001; checked to 1e-16); "<" gives the complement. Classes without a column:
+  warning `You did not provide decision values for the following classes: c.`; columns that are not among the levels:
+  warning `The following classes were not found in 'response': d.`; both dropped; the classes compared are the
+  matching columns **in the columns' order**; no column matching: `The column names of 'predictor' could not be
+  matched to the levels of 'response'.`
+- The kept curves have no AUC unless asked (auc = FALSE in the pairwise roc calls); `percent` scales the AUC.
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): `multiclassRoc(response, predictor, { levels, direction })` (decision 12's
+"multiclass ROC" now supported) with the scores as an object of columns named by the classes; result `{ auc, levels,
+pairs: [{ levels, auc, curves }], multivariate, warnings }`. Not offered: `percent`, the formula form, and roc's
+other options in the pairs (partial AUC: pROC passes them on; a later addition).
+
+## 1.35.0: Youden's index and the number needed to diagnose in `diagnosticTests`
+
+epiR's "youden" and "nndx" rows (section 9; fixture `epiTests`, already holding them): Youden's index se + sp − 1
+with the limits se_l + sp_l − 1 and se_u + sp_u − 1, the smaller first, and the NND 1/(se + sp − 1) with the
+reciprocals. Decided as recommended (ユーザーの確認待ち): add both (`youden`, `nnd`) with epiR's limits (which
+combine the two intervals and have no stated coverage; documented); the estimate from the counts rounded once, the
+limits as se + (sp − 1) (epiR's (se + sp) − 1 rounds to an absolute 2^-52, which is 1e-10 relative at a Youden index
+of 5.6e-7). Where rStats.js's limits of se or sp differ from epiR's (Jeffreys' 0 and 1 at the ends, Clopper-Pearson
+computed directly), so do these.
+
+## 1.35.0: smoothing (`smooth`)
+
+Section 8 confirmed and completed (`experiments/feat135-diag-smooth1.R`, `smooth2.R`, `.txt`; fixture `smoothRoc`,
+22 cases):
+
+- **binormal**: lm(qnorm(sp) ~ qnorm(se)) over the points with both deviates finite (fewer than two: `ROC curve not
+  smoothable (not enough points).`); the n points z = qnorm(seq(0, 1, 1/(n − 1))) give se = pnorm(z), sp = pnorm(a + b
+  z), stored by increasing sp with (se, sp) = (1, 0) first and (0, 1) last (n + 2 points; with the z = ±Inf ends the
+  first two and the last two points repeat). The AUC is the closed form pnorm(a/sqrt(1 + b²)) (not the trapezoids of
+  the points: 0.66463527 against 0.66463525). Direction ">" smooths the curve as stored (the same coefficients for
+  negated data).
+- **density**: bw = bw.nrd0 (or the rule or number given) of all the observations; the grid of n points from
+  min − 3·adjust·bw to max + 3·adjust·bw (the adjusted bandwidth: an `adjust = 2` case fixed this); `density()` of the
+  controls and of the cases on it (bw, adjust, kernel passed on); se_i = the cases' density summed from point i to the
+  top over its total, sp_i = 1 − the controls' likewise (1e-16; the cumulative sums divided by the totals from the
+  bottom missed by 0.006, as did the Riemann sums); (1, 0) first and (0, 1) last; the AUC the trapezoids of the
+  points. Direction ">" mirrors (the same AUC for negated data).
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): `smoothRoc(curve, { method, n, bw, adjust, kernel })` (decision 12's
+`smooth` now supported) with methods "binormal" and "density" (bandwidth rules "nrd0" and "nrd" as rStats.js's
+density; "ucv", "bcv" and "SJ" are not in rStats.js's density); result `{ sensitivities, specificities, auc, method,
+direction, coefficients (binormal), bw (density), warnings }`. Not offered: "fitdistr" (MASS's fitdistr: a later
+addition with rStats.js's fitdistr), "logcondens" (the logcondens package is not in the oracle), densities given
+directly, and the use of smoothed curves in `ciAuc`/`rocTest` (pROC's bootstrap of smoothed curves).
+
+## 1.35.0: intervals of coordinates (`ci.coords`)
+
+pROC's help page and output (fixture `ciCoords`, 16 cases, `oracle/cicoords.R`):
+
+- `ci.coords(roc, x, input = "threshold", ret, best.method, best.weights, best.policy, conf.level, boot.n,
+  boot.stratified)`: the bootstrap of section 5 (stratified: `sample()` of the controls, then of the cases; not
+  stratified: an index of all the observations), the replicate's curve with the original direction, `coords` at the
+  thresholds (or the best threshold of the replicate), and the type-7 quantiles α/2, ½, 1 − α/2 of each coordinate
+  (NA removed). Reproduced exactly (the limits, and `next` after the call) at thresholds, stratified or not, and at
+  the best threshold where pROC finds the same ties.
+- `x = "best"` with several best thresholds: "stop" (default) is the error `More than one "best" threshold was found,
+  aborting. Change 'best.policy' to alter this behavior.`; "random" draws one row with `sample()` (one R_unif_index
+  draw); **"omit" is broken in pROC**: the replicates' rows misalign (the warning `'drop' argument will be ignored`,
+  a specificity interval [0.5, 1, 8] on an eight-point curve, thresholds mixed into the specificities).
+- pROC compares the best criterion with `==` on rounded sums (Easy to get wrong 5), so it can see one tie fewer than
+  the exact counts: in one fixture case ("random", 40 and 30 values) the interval differs (lower threshold −0.31
+  against −0.229) although the number of draws is the same.
+- A non-stratified replicate without controls or cases: pROC's error `missing value where TRUE/FALSE needed` (as
+  ci.auc).
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): `ciCoords(curve, x, { ret, bestMethod, bestWeights, bestPolicy,
+confLevel, bootN, bootStratified })` with input "threshold" only (thresholds or "best"; pROC's inputs "sensitivity",
+"specificity" and the other coordinates need coords with those inputs, which rStats.js's coords does not have yet);
+`ret` the columns of `coords` (rStats.js's names: `closestTopleft`, `lrPos`, `lrNeg`); the ties of "best" found
+exactly as in `coords` (decision 5; NEW-diag-3); "omit" leaves the replicate out with the warning `NA value(s)
+produced during bootstrap were ignored.` as pROC's help says (pROC's misaligned result not imitated); a
+non-stratified replicate without a class left out with that warning (as ciAuc; pROC stops). The reference of the
+fixture (this script's own bootstrap with exact counts, which reproduces pROC exactly where the ties agree: refCheck
+0) gives the right values for the "omit" and "random" cases. `ci.thresholds`, `ci.se` and `ci.sp` are not added.

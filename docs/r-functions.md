@@ -520,6 +520,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `lawstat::brunner.munzel.test()` | `brunnerMunzelTest` | Brunner-Munzel test that two samples have the relative effect P(X < Y) + P(X = Y)/2 = 1/2, without assuming equal variances or shapes. |
 | `chisq.test()` | `chisqTest` | Pearson's chi-squared test. |
 | `pROC::ci.auc()` | `ciAuc` | Confidence interval of the area under a ROC curve, by DeLong's method or the bootstrap. |
+| `pROC::ci.coords()` | `ciCoords` | Bootstrap confidence intervals of the coordinates of a ROC curve at given thresholds, or at the best threshold of each replicate. |
 | `survival::clogit()` | `clogit` | Conditional logistic regression for matched sets. |
 | `DescTools::CochranQTest()` | `cochranQTest` | Cochran's Q test for binary responses in an unreplicated complete block design. |
 | `lmtest::coefci()` | `coefci` | Confidence intervals of the coefficients of an `lm` or `glm` fit with a given covariance matrix. |
@@ -563,7 +564,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `epiR::epi.ssninfc()` | `epiSsninfc` | Non-inferiority sample size or power for two means. |
 | `epiR::epi.sssupb()` | `epiSssupb` | Superiority sample size or power for two proportions. |
 | `epiR::epi.sssupc()` | `epiSssupc` | Superiority sample size or power for two means. |
-| `epiR::epi.tests()` | `diagnosticTests` | Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio and the true and apparent prevalence of a binary test, each with a confidence interval, from its 2 × 2 table. |
+| `epiR::epi.tests()` | `diagnosticTests` | Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio, the true and apparent prevalence, Youden's index and the number needed to diagnose of a binary test, each with a confidence interval, from its 2 × 2 table. |
 | `effectsize::epsilon_squared()` | `epsilonSquared` | Epsilon squared of the terms of an analysis-of-variance table, also of repeated-measures designs. |
 | `pwr::ES.h()` | `esH` | Effect size h of two proportions. |
 | `pwr::ES.w1()` | `esW1` | Effect size w of a goodness-of-fit test, `sqrt(sum((p1 - p0)^2 / p0))`. |
@@ -630,6 +631,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `meta::metareg()` | `metareg` | Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies with finite values. |
 | `model.matrix()` | `modelMatrix` | The model matrix of a formula on a data frame, with the attributes of R's `terms()`. |
 | `mood.test()` | `moodTest` | Mood's two-sample test of scale. |
+| `pROC::multiclass.roc()` | `multiclassRoc` | The multi-class area under the ROC curve of Hand and Till (2001). |
 | `netmeta::netcomb()` | `netcomb` | `discomb` for a fitted network (netmeta's `netcomb()`). |
 | `netmeta::netconnection()` | `netconnection` | The connected components of a network (netmeta's `netconnection()`): the number of subnets, the numbers of studies k, treatments n and comparisons, and the distance matrix. |
 | `netmeta::netleague()` | `netleague` | The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network estimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct estimates; "est" with `digits` decimals, the bounds of a table padded to a common width. |
@@ -653,6 +655,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `nortest::pearson.test()` | `pearsonTest` | Pearson chi-square test for normality, with classes of equal probability under the fitted normal distribution. |
 | `outliers::pgrubbs()` | `pgrubbs` | Cumulative distribution of the type-10 Grubbs statistic. |
 | `clinfun::ph2simon()` | `ph2simon` | Enumerates Simon's two-stage Phase II designs. |
+| `clinfun::ph2single()` | `ph2single` | Exact single-stage phase II designs: the first `nsoln` pairs (n, r), by n and then r, whose exact binomial errors are within the limits, P(X > r \| n, pu) ≤ ep1 and P(X ≤ r \| n, pa) ≤ ep2. |
 | `timeROC::plotAUCcurve()` | `timeROCAucCurve` | The values that R's `plotAUCcurve` draws: the AUC over the times with the pointwise confidence interval and the simultaneous band of `timeROCConfint`. |
 | `poisson.test()` | `poissonTest` | Exact test of a Poisson rate, or comparison of two Poisson rates. |
 | `polycor::polychor()` | `polychor` | Polychoric correlation of two ordinal variables. |
@@ -688,6 +691,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `quade.test()` | `quadeTest` | Quade test for an unreplicated complete block design. |
 | `metafor::ranktest()` | `ranktest` | The rank correlation test of funnel plot asymmetry of Begg and Mazumdar. |
 | `metafor::regtest()` | `regtest` | Tests for funnel-plot asymmetry using a regression model. |
+| `residuals.coxph()` | `coxphResiduals` | The score, dfbeta or dfbetas residuals of a Cox fit. |
 | `residuals.survreg()` | `survregResiduals` | Residuals from a parametric survival regression fit. |
 | `residuals()` | `glmResiduals` | Residuals of a generalized linear model, one per row, for a `glm` fit. |
 | `rfree1way()` | `rfree1way` | Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or classes with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U. |
@@ -698,7 +702,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `metafor::rma.uni()` | `rma` | Fits an equal-effects or random-effects meta-analysis, including meta-regression. |
 | `survRM2::rmst2()` | `rmst2` | Restricted mean survival time, restricted mean time lost, and their between-arm contrasts. |
 | `metafor::robust()` | `robustRma` | Cluster-robust tests and confidence intervals of the coefficients of an `rma` or `rmaMv` fit. |
-| `pROC::roc.test()` | `rocTest` | Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap. |
+| `pROC::roc.test()` | `rocTest` | Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap, or the difference of the curves by Venkatraman's permutation test. |
 | `pROC::roc()` | `roc` | The ROC curve of a numeric predictor of a binary response. |
 | `rstandard()` | `glmRstandard` | Standardized Pearson or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit. |
 | `rstandard()` | `lmRstandard` | The standardized residuals of a linear model, one per row of non-zero weight. |
@@ -710,6 +714,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `nortest::sf.test()` | `sfTest` | Shapiro-Francia test for normality. |
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk test of normality. |
 | `PMCMRplus::shirleyWilliamsTest()` | `shirleyWilliamsTest` | Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by Williams (1986). |
+| `pROC::smooth()` | `smoothRoc` | A smoothed ROC curve: binormal or by kernel densities. |
 | `powerSurvEpi::ssizeCT.default()` | `ssizeCT` | Freedman clinical-trial sample size. |
 | `powerSurvEpi::ssizeEpi.default()` | `ssizeEpi` | Schoenfeld/Latouche total sample size. |
 | `step()` | `step` | Stepwise selection of the terms of a linear or generalized linear model by AIC. |

@@ -1,0 +1,16 @@
+tied failure times across groups: 2 
+ties 1 variant 0: max rel diff 0.000414
+ties 1 variant 1: max rel diff 3.33e-05
+ties 1 variant 2: max rel diff 1.95e-16
+tied failure times across groups: 0 
+ties 2 variant 0: max rel diff 0.00507
+ties 2 variant 1: max rel diff 0
+ties 2 variant 2: max rel diff 0
+tied failure times across groups: 4 
+ties 3 variant 0: max rel diff 0.000907
+ties 3 variant 1: max rel diff 0.00119
+ties 3 variant 2: max rel diff 0
+tied failure times across groups: 2 
+ties 4 variant 0: max rel diff 0.00537
+ties 4 variant 1: max rel diff 0.00135
+ties 4 variant 2: max rel diff 2.06e-16

@@ -520,6 +520,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `lawstat::brunner.munzel.test()` | `brunnerMunzelTest` | 2 標本の相対効果 P(X < Y) + P(X = Y)/2 が 1/2 であることについての Brunner-Munzel 検定 (等分散も分布の形が同じことも仮定しない) |
 | `chisq.test()` | `chisqTest` | Pearson のカイ二乗検定 |
 | `pROC::ci.auc()` | `ciAuc` | ROC 曲線の下の面積の信頼区間 (DeLong の方法またはブートストラップ) |
+| `pROC::ci.coords()` | `ciCoords` | ROC 曲線の座標 (閾値ごと、最良の閾値) のブートストラップ信頼区間 |
 | `survival::clogit()` | `clogit` | 条件付きロジスティック回帰 (マッチした組) |
 | `DescTools::CochranQTest()` | `cochranQTest` | 反復のない完全ブロック計画での 2 値応答に対する Cochran の Q 検定 |
 | `lmtest::coefci()` | `coefci` | 与えた共分散行列による `lm` または `glm` の当てはめの係数の信頼区間 |
@@ -630,6 +631,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `meta::metareg()` | `metareg` | メタ回帰 |
 | `model.matrix()` | `modelMatrix` | データフレームに対する式のモデル行列 (R の `terms()` の属性つき) |
 | `mood.test()` | `moodTest` | 尺度についての Mood の 2 標本検定 |
+| `pROC::multiclass.roc()` | `multiclassRoc` | Hand and Till の多クラスの AUC (1 つの説明変数、またはクラスごとのスコア) |
 | `netmeta::netcomb()` | `netcomb` | ネットワークの成分メタ分析 |
 | `netmeta::netconnection()` | `netconnection` | ネットワークの連結成分 |
 | `netmeta::netleague()` | `netleague` | ネットワークのリーグテーブル |
@@ -653,6 +655,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `nortest::pearson.test()` | `pearsonTest` | Pearson のカイ二乗正規性検定 (当てはめた正規分布のもとで等確率の階級による) |
 | `outliers::pgrubbs()` | `pgrubbs` | Grubbs の検定統計量の分布関数 (type 10) |
 | `clinfun::ph2simon()` | `ph2simon` | Simon の 2 段階第 II 相試験デザインの一覧 |
+| `clinfun::ph2single()` | `ph2single` | 正確な 1 段階の第 II 相試験のデザイン |
 | `timeROC::plotAUCcurve()` | `timeROCAucCurve` | R の plotAUCcurve が描く値: 時点ごとの AUC と信頼区間・同時信頼帯 |
 | `poisson.test()` | `poissonTest` | ポアソン率の正確検定、または 2 つのポアソン率の比較 |
 | `polycor::polychor()` | `polychor` | 2 つの順序変数のポリコリック相関 |
@@ -688,6 +691,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quade.test()` | `quadeTest` | 反復のない完全ブロック計画に対する Quade 検定 |
 | `metafor::ranktest()` | `ranktest` | ファンネルプロットの非対称の順位相関検定 (Begg と Mazumdar) |
 | `metafor::regtest()` | `regtest` | 回帰モデルによるファンネルプロットの非対称性の検定 |
+| `residuals.coxph()` | `coxphResiduals` | Cox モデルのスコア残差、dfbeta 残差、dfbetas 残差 (重み、クラスターごとの合計) |
 | `residuals.survreg()` | `survregResiduals` | パラメトリック生存時間回帰モデルの残差 (応答、deviance、working、dfbeta、影響度など) |
 | `residuals()` | `glmResiduals` | `glm` で当てはめた一般化線形モデルの残差 (1 行に 1 つ) |
 | `rfree1way()` | `rfree1way` | 半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。 |
@@ -710,6 +714,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `nortest::sf.test()` | `sfTest` | Shapiro-Francia の正規性検定 |
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk の正規性検定 |
 | `PMCMRplus::shirleyWilliamsTest()` | `shirleyWilliamsTest` | Williams の傾向検定の Shirley によるノンパラメトリック版 (Williams 1986 の用量ごとの再順位付け) |
+| `pROC::smooth()` | `smoothRoc` | 平滑化した ROC 曲線 (二正規、カーネル密度) |
 | `powerSurvEpi::ssizeCT.default()` | `ssizeCT` | Freedman の方法による臨床試験の標本サイズ |
 | `powerSurvEpi::ssizeEpi.default()` | `ssizeEpi` | Schoenfeld・Latouche の方法による全体の標本サイズ |
 | `step()` | `step` | AIC による線形・一般化線形モデルの項の段階的選択 |

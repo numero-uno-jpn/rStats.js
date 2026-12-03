@@ -293,6 +293,7 @@ export {
   type CoxphTest,
   type TimeTransform,
 } from "../models/coxph.js";
+export { coxphResiduals, type CoxphResidualType, type CoxphResidualsOptions } from "../models/coxphResiduals.js";
 // Frailty terms, survSplit and tmerge (1.26.0)
 export type { CoxphFrailty } from "../models/frailty.js";
 export {
@@ -348,6 +349,9 @@ export {
   type CoordsOptions,
   type CoordsResult,
 } from "../htest/roc.js";
+export { multiclassRoc, type MulticlassRocOptions, type MulticlassRocPair, type MulticlassRocResult } from "../htest/multiclassRoc.js";
+export { smoothRoc, type SmoothRocOptions, type SmoothRocResult } from "../htest/smoothRoc.js";
+export { ciCoords, type CiCoordsOptions, type CiCoordsResult, type CiCoordsRet } from "../htest/ciCoords.js";
 export {
   ciAuc,
   rocTest,
@@ -459,6 +463,10 @@ export {
   powerEpi,
   numDEpi,
   ph2simon,
+  ph2single,
+  type Ph2singleOptions,
+  type Ph2singleDesign,
+  type Ph2singleResult,
   type EpiOptions,
   type EpiResult,
   type PowerPaired2x2Options,

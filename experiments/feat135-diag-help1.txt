@@ -1,0 +1,567 @@
+residuals.coxph            package:survival            R Documentation
+
+_C_a_l_c_u_l_a_t_e _R_e_s_i_d_u_a_l_s _f_o_r _a '_c_o_x_p_h' _F_i_t
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Calculates martingale, deviance, score or Schoenfeld residuals for
+     a Cox proportional hazards model.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'coxph'
+     residuals(object,
+            type=c("martingale", "deviance", "score", "schoenfeld",
+                   "dfbeta", "dfbetas", "scaledsch","partial"),
+            collapse=FALSE, weighted= (type %in% c("dfbeta", "dfbetas")), 
+            na.action, ...)
+     ## S3 method for class 'coxphms'
+     residuals(object,
+            type=c("martingale", "score", "schoenfeld",
+                   "dfbeta", "dfbetas", "scaledsch"),
+            collapse=FALSE,  weighted= (type %in% c("dfbeta", "dfbetas")),
+            na.action, ...)
+     ## S3 method for class 'coxph.null'
+     residuals(object,
+            type=c("martingale", "deviance","score","schoenfeld"),
+            collapse=FALSE, weighted= FALSE, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+  object: an object inheriting from class ‘coxph’, representing a
+          fitted Cox regression model. Typically this is the output
+          from the ‘coxph’ function.
+
+    type: character string indicating the type of residual desired.
+          Possible values are ‘"martingale"’, ‘"deviance"’, ‘"score"’,
+          ‘"schoenfeld"’, "dfbeta"', ‘"dfbetas"’, ‘"scaledsch"’ and
+          ‘"partial"’. Only enough of the string to determine a unique
+          match is required.
+
+collapse: either a logical (TRUE/FALSE), or a vector indicating which
+          rows to collapse (sum) over.  In time-dependent models more
+          than one row data can pertain to a single individual or
+          group.
+
+weighted: if ‘TRUE’ and the model was fit with case weights, then the
+          weighted residuals are returned.
+
+na.action: optional override of the na.action used in the original fit,
+          see details below.
+     either ‘"na.omit"’ or ‘"na.exclude"’,
+
+     ...: other unused arguments
+
+_V_a_l_u_e:
+
+     a vector or matrix of residuals
+
+_D_e_t_a_i_l_s:
+
+     If ‘collapse=FALSE’ then the residuals will be a matrix with one
+     row for each row in the data in the same order as the data, or for
+     simple martingale residuals one element per row of the data.
+     Otherwise, the result will have a row for each unique value of the
+     collapsing vector, as provided by the ‘cluster’ or ‘id’ argument
+     in the ‘coxph’ call, or the ‘collapse’ argument itself. If the
+     collasping vector is a factor, the result will be in the order of
+     the levels of the factor, otherwise the order in which the unique
+     values are encountered.
+
+     The martingale residuals are a vector for each observation, or for
+     a multi-state model they will be a matrix with one row per
+     observation and one column per transition. If a particular
+     observation was not at risk for a given transition, that matrix
+     value will be zero. Deviance residuals are a transform of the
+     martingale residuals, one which has not proven to be useful. They
+     have not been defined for multistate models.
+
+     The score residual is each observation's contribution to the score
+     vector (first derivative of the log partial likelihood), and will
+     be a matrix with one row per observation and one column per
+     covariate. Two transformations of this are often more useful:
+     ‘dfbeta’ is the approximate change in the coefficient vector if
+     that observation were dropped, and ‘dfbetas’ is the approximate
+     change in the coefficients, scaled by the standard error for the
+     coefficients. For multi-state models the coefficient names are a
+     concatonation of the variable name and the transition, e.g.,
+     ‘male_1:2’; some variables might not be used for all transitions.
+     If a particular observation were not at risk for a 1:2 transition,
+     then the residual value for ‘male_1:2’ would be 0 for that
+     observation.
+
+     The Schoenfeld residuals have a row for each event time and a
+     column for each covariate. If the coxph model was stratified, the
+     resulting matrix will contain a ‘strata’ attribute showing which
+     stratum contributed each of the events, and the result will be
+     sorted by time within strata. For multistate models the matrix
+     will have the events for transition 1, then transition 2, etc. and
+     will also have a ‘transition’ attribute.  Different transitions
+     will have different event times, so an array form is not practical
+     for Schoenfeld residuals.
+
+     If the original data set had no rows removed due to missing
+     values, then the ‘na.action’ argument above is irrelvant. If their
+     were removed rows, then the ‘na.action’ element of the coxph
+     object will normally have a class of "na.omit" or "na.exclude". In
+     the former case the returned vector of residuals will of the same
+     length as the retained data, in the latter they will be the same
+     length as the original data frame, with NA inserted at the
+     appropriate points. The second form is useful if, for instance,
+     one wanted to plot the model residuals against a variable in the
+     data frame that was not in the model; the returned residuals will
+     then be the right length. For summaries of the residuals like
+     quantiles, the first form without NA is more useful. The
+     ‘na.action’ argument of this function allows one to override that
+     earlier choice.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     T. Therneau, P. Grambsch, and T. Fleming. "Martingale based
+     residuals for survival models", _Biometrika_, March 1990.
+
+_S_e_e _A_l_s_o:
+
+     ‘coxph’, ‘predict.coxph’
+
+_E_x_a_m_p_l_e_s:
+
+      fit <- coxph(Surv(start, stop, event) ~ (age + surgery)* transplant,
+                    data=heart)
+      mresid <- resid(fit, collapse=heart$id)
+     
+
+summary.survfit            package:survival            R Documentation
+
+_S_u_m_m_a_r_y _o_f _a _S_u_r_v_i_v_a_l _C_u_r_v_e
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Returns a list containing the survival curve, confidence limits
+     for the curve, and other information.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'survfit'
+     summary(object, times, censored=FALSE, scale=1,
+       extend=FALSE, rmean=getOption('survfit.rmean'), data.frame=FALSE, dosum, ...)
+       ## S3 method for class 'survfitms'
+     summary(object, times, censored=FALSE, scale=1,
+       extend=FALSE, rmean=getOption('survfit.rmean'), data.frame=FALSE, dosum, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+  object: the result of a call to the ‘survfit’ function.
+
+   times: vector of times; the returned matrix will contain 1 row for
+          each time.  The vector will be sorted into increasing order;
+          missing values are not allowed.  If ‘censored=T’, the default
+          ‘times’ vector contains all the unique times in ‘fit’,
+          otherwise the default ‘times’ vector uses only the event
+          (death) times.
+
+censored: logical value: should the censoring times be included in the
+          output?  This is ignored if the ‘times’ argument is present.
+
+   scale: numeric value to rescale the survival time, e.g., if the
+          input data to ‘survfit’ were in days, ‘scale = 365.25’ would
+          scale the output to years.
+
+  extend: logical value: if TRUE, prints information for all specified
+          ‘times’, even if there are no subjects left at the end of the
+          specified ‘times’.  This is only used if the ‘times’ argument
+          is present.
+
+   rmean: Show restricted mean: see ‘print.survfit’ for details
+
+data.frame: if TRUE, return the results as a data frame, rather than a
+          summary.survfit object
+
+   dosum: only applicable if ‘times’ is present, see details below
+
+     ...: for future methods
+
+_V_a_l_u_e:
+
+     if ‘data.frame = TRUE’, a data frame with columns of time, n.risk,
+     n.event, n.censor, surv, strata (if present) and, for
+     survfit.coxph, the relevant row of newdata.  Also std.err, upper
+     and lower if the curve had se.fit=TRUE.
+
+     if ‘data.frame = FALSE’, a list with the following components:
+
+    surv: the estimate of survival at time t+0.
+
+    time: the timepoints on the curve.
+
+  n.risk: the number of subjects at risk at time t-0 (but see the
+          comments on weights in the ‘survfit’ help file).
+
+ n.event: if the ‘times’ argument is missing, then this column is the
+          number of events that occurred at time t.  Otherwise, it is
+          the cumulative number of events that have occurred since the
+          last time listed until time t+0.
+
+n.entered: This is present only for counting process survival data. If
+          the ‘times’ argument is missing, this column is the number of
+          subjects that entered at time t.  Otherwise, it is the
+          cumulative number of subjects that have entered since the
+          last time listed until time t.
+
+n.exit.censored: if the ‘times’ argument is missing, this column is the
+          number of subjects that left without an event at time t.
+          Otherwise, it is the cumulative number of subjects that have
+          left without an event since the last time listed until time
+          t+0.  This is only present for counting process survival
+          data.
+
+ std.err: the standard error of the survival value.
+
+conf.int: level of confidence for the confidence intervals of survival.
+
+   lower: lower confidence limits for the curve.
+
+   upper: upper confidence limits for the curve.
+
+  strata: indicates stratification of curve estimation.  If ‘strata’ is
+          not ‘NULL’, there are multiple curves in the result and the
+          ‘surv’, ‘time’, ‘n.risk’, etc.  vectors will contain multiple
+          curves, pasted end to end.  The levels of ‘strata’ (a factor)
+          are the labels for the curves.
+
+    call: the statement used to create the ‘fit’ object.
+
+na.action: same as for ‘fit’, if present.
+
+   table: table of information that is returned from ‘print.survfit’
+          function.
+
+    type: type of data censoring.  Passed through from the fit object.
+
+_D_e_t_a_i_l_s:
+
+     This routine has two uses: printing out a survival curve at
+     specified time points (often yearly), or extracting the values at
+     specified time points for further processing. In the first case we
+     normally want ‘extend=FALSE’, i.e., don't print out data past the
+     end of the curve.  If the ‘times’ option only contains values
+     beyond the last point in the curve then there is nothing to print
+     and an error message will result. For the second usage we often
+     want ‘extend=TRUE’, so that the results will have a predictable
+     length. If ‘data.frame = TRUE’ then either might be desired. Be
+     aware, however, that these extended values will often be badly
+     biased; we are essentialy treating the final censored subjects as
+     immortal.
+
+     The underlying survival object will have a row for each unique
+     event or censoring time. When the ‘times’ argument contains values
+     not in the data, the routine can only use a best guess for the
+     number at risk, i.e., the number at risk at the next
+     event/censoring time. When the routine is called with counting
+     process data many users are confused by counts that appear too
+     large. For example, ‘Surv(c(0,0, 1, 5), c(2, 3, 8, 10), c(1, 0, 1,
+     0))’, which prints as ‘(0,2] (0, 3+] (1, 8] (5,10+]’. Do ‘survfit’
+     followed by ‘summary’ with a request for the values at time 0. The
+     ‘survfit’ object has entries only at times 2, 3, 8, and 10; there
+     are 3 subjects at risk at time 2, so that is what will be printed
+     for time 0.
+
+     For a printout at fixed times, for example yearly values for a
+     curve, the printed number of events will by default be the total
+     number of events that have occured since the prior line of
+     printout, and likewise for number of censored and number at entry,
+     ‘dosum = TRUE’. Alternately, the routine can return the number of
+     events/censors/entry at that time, ‘dosum=FALSE’. This feature was
+     added at the request of a user who essentially wanted to use the
+     ‘times’ argument as a subscript to pick off selected rows of the
+     output, e.g., to select survival values corresponding to the last
+     follow-up times of a new set of observations. The default for
+     ‘dosum’ is TRUE if the ‘times’ vector is strictly increasing and
+     FALSE otherwise.
+
+     For a survfitms object replace the ‘surv’ component with ‘pstate’.
+     Also, a data frame will not include the cumulative hazard nor its
+     standard error, since it has a different multiplicity: one column
+     per transition rather than one per state.
+
+_S_e_e _A_l_s_o:
+
+     ‘survfit’, ‘print.summary.survfit’
+
+_E_x_a_m_p_l_e_s:
+
+     summary( survfit( Surv(futime, fustat)~1, data=ovarian))
+     summary( survfit( Surv(futime, fustat)~rx, data=ovarian))
+     
+
+print.survfit             package:survival             R Documentation
+
+_P_r_i_n_t _a _S_h_o_r_t _S_u_m_m_a_r_y _o_f _a _S_u_r_v_i_v_a_l _C_u_r_v_e
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Print number of observations, number of events, the restricted
+     mean survival and its standard error, and the median survival with
+     confidence limits for the median.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'survfit'
+     print(x, scale=1, digits = max(options()$digits - 4,3),
+         print.rmean=getOption("survfit.print.rmean"),
+         rmean = getOption('survfit.rmean'),...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: the result of a call to the ‘survfit’ function.
+
+   scale: a numeric value to rescale the survival time, e.g., if the
+          input data to survfit were in days, ‘scale=365’ would scale
+          the printout to years.
+
+  digits: Number of digits to print
+
+print.rmean, rmean: Options for computation and display of the
+          restricted mean.
+
+     ...: for future results
+
+_D_e_t_a_i_l_s:
+
+     The mean and its variance are based on a truncated estimator.
+     That is, if the last observation(s) is not a death, then the
+     survival curve estimate does not go to zero and the mean is
+     undefined. There are four possible approaches to resolve this,
+     which are selected by the ‘rmean’ option. The first is to set the
+     upper limit to a constant, e.g.,‘rmean=365’. In this case the
+     reported mean would be the expected number of days, out of the
+     first 365, that would be experienced by each group.  This is
+     useful if interest focuses on a fixed period. Other options are
+     ‘"none"’ (no estimate), ‘"common"’ and ‘"individual"’. The
+     ‘"common"’ option uses the maximum time for all curves in the
+     object as a common upper limit for the auc calculation. For the
+     ‘"individual"’options the mean is computed as the area under each
+     curve, over the range from 0 to the maximum observed time for that
+     curve. Since the end point is random, values for different curves
+     are not comparable and the printed standard errors are an
+     underestimate as they do not take into account this random
+     variation.  This option is provided mainly for backwards
+     compatability, as this estimate was the default (only) one in
+     earlier releases of the code. Note that SAS (as of version 9.3)
+     uses the integral up to the last _event_ time of each individual
+     curve; we consider this the worst of the choices and do not
+     provide an option for that calculation.
+
+     The median and its confidence interval are defined by drawing a
+     horizontal line at 0.5 on the plot of the survival curve and its
+     confidence bands. If that line does not intersect the curve, then
+     the median is undefined. The intersection of the line with the
+     lower CI band defines the lower limit for the median's interval,
+     and similarly for the upper band.  If any of the intersections is
+     not a point then we use the center of the intersection interval,
+     e.g., if the survival curve were exactly equal to 0.5 over an
+     interval. When data is uncensored this agrees with the usual
+     definition of a median.
+
+_V_a_l_u_e:
+
+     x, with the invisible flag set to prevent printing.  (The default
+     for all print functions in R is to return the object passed to
+     them; print.survfit complies with this pattern.  If you want to
+     capture these printed results for further processing, see the
+     ‘table’ component of ‘summary.survfit’.)
+
+_S_i_d_e _E_f_f_e_c_t_s:
+
+     The number of observations, the number of events, the median
+     survival with its confidence interval, and optionally the
+     restricted mean survival (‘rmean’) and its standard error, are
+     printed. If there are multiple curves, there is one line of output
+     for each.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Miller, Rupert G., Jr. (1981).  _Survival Analysis._ New
+     York:Wiley, p 71.
+
+_S_e_e _A_l_s_o:
+
+     ‘summary.survfit’, ‘quantile.survfit’
+
+
+crr                   package:cmprsk                   R Documentation
+
+_C_o_m_p_e_t_i_n_g _R_i_s_k_s _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     regression modeling of subdistribution functions in competing
+     risks
+
+_U_s_a_g_e:
+
+     crr(ftime, fstatus, cov1, cov2, tf, cengroup, failcode=1, cencode=0,
+     subset, na.action=na.omit, gtol=1e-06, maxiter=10, init, variance=TRUE)
+     
+_A_r_g_u_m_e_n_t_s:
+
+   ftime: vector of failure/censoring times
+
+ fstatus: vector with a unique code for each failure type and a
+          separate code for censored observations
+
+    cov1: matrix (nobs x ncovs) of fixed covariates (either cov1, cov2,
+          or both are required)
+
+    cov2: matrix of covariates that will be multiplied by functions of
+          time; if used, often these covariates would also appear in
+          cov1 to give a prop hazards effect plus a time interaction
+
+      tf: functions of time.  A function that takes a vector of times
+          as an argument and returns a matrix whose jth column is the
+          value of the time function corresponding to the jth column of
+          cov2 evaluated at the input time vector.  At time ‘tk’, the
+          model includes the term ‘cov2[,j]*tf(tk)[,j]’ as a covariate.
+
+cengroup: vector with different values for each group with a distinct
+          censoring distribution (the censoring distribution is
+          estimated separately within these groups).  All data in one
+          group, if missing.
+
+failcode: code of fstatus that denotes the failure type of interest
+
+ cencode: code of fstatus that denotes censored observations
+
+  subset: a logical vector specifying a subset of cases to include in
+          the analysis
+
+na.action: a function specifying the action to take for any cases
+          missing any of ftime, fstatus, cov1, cov2, cengroup, or
+          subset.
+
+    gtol: iteration stops when a function of the gradient is ‘< gtol’
+
+ maxiter: maximum number of iterations in Newton algorithm (0 computes
+          scores and var at ‘init’, but performs no iterations)
+
+    init: initial values of regression parameters (default=all 0)
+
+variance: If ‘FALSE’, then suppresses computation of the variance
+          estimate and residuals
+
+_D_e_t_a_i_l_s:
+
+     Fits the 'proportional subdistribution hazards' regression model
+     described in Fine and Gray (1999).  This model directly assesses
+     the effect of covariates on the subdistribution of a particular
+     type of failure in a competing risks setting.  The method
+     implemented here is described in the paper as the weighted
+     estimating equation.
+
+     While the use of model formulas is not supported, the
+     ‘model.matrix’ function can be used to generate suitable matrices
+     of covariates from factors, eg
+     ‘model.matrix(~factor1+factor2)[,-1]’ will generate the variables
+     for the factor coding of the factors ‘factor1’ and ‘factor2’. The
+     final ‘[,-1]’ removes the constant term from the output of
+     ‘model.matrix’.
+
+     The basic model assumes the subdistribution with covariates z is a
+     constant shift on the complementary log log scale from a baseline
+     subdistribution function.  This can be generalized by including
+     interactions of z with functions of time to allow the magnitude of
+     the shift to change with follow-up time, through the cov2 and tfs
+     arguments.  For example, if z is a vector of covariate values, and
+     uft is a vector containing the unique failure times for failures
+     of the type of interest (sorted in ascending order), then the
+     coefficients a, b and c in the quadratic (in time) model
+     a*z+b*z*t+c*z*t*t can be fit by specifying ‘cov1=z’,
+     ‘cov2=cbind(z,z)’, ‘tf=function(uft) cbind(uft,uft*uft)’.
+
+     This function uses an estimate of the survivor function of the
+     censoring distribution to reweight contributions to the risk sets
+     for failures from competing causes.  In a generalization of the
+     methodology in the paper, the censoring distribution can be
+     estimated separately within strata defined by the cengroup
+     argument.  If the censoring distribution is different within
+     groups defined by covariates in the model, then validity of the
+     method requires using separate estimates of the censoring
+     distribution within those groups.
+
+     The residuals returned are analogous to the Schoenfeld residuals
+     in ordinary survival models.  Plotting the jth column of res
+     against the vector of unique failure times checks for lack of fit
+     over time in the corresponding covariate (column of cov1).
+
+     If ‘variance=FALSE’, then some of the functionality in
+     ‘summary.crr’ and ‘print.crr’ will be lost.  This option can be
+     useful in situations where crr is called repeatedly for point
+     estimates, but standard errors are not required, such as in some
+     approaches to stepwise model selection.
+
+_V_a_l_u_e:
+
+     Returns a list of class crr, with components
+
+   $coef: the estimated regression coefficients
+
+ $loglik: log pseudo-liklihood evaluated at ‘coef’
+
+  $score: derivitives of the log pseudo-likelihood evaluated at ‘coef’
+
+    $inf: -second derivatives of the log pseudo-likelihood
+
+    $var: estimated variance covariance matrix of coef
+
+    $res: matrix of residuals giving the contribution to each score
+          (columns) at each unique failure time (rows)
+
+ $uftime: vector of unique failure times
+
+  $bfitj: jumps in the Breslow-type estimate of the underlying
+          sub-distribution cumulative hazard (used by predict.crr())
+
+    $tfs: the tfs matrix (output of tf(), if used)
+
+$converged: TRUE if the iterative algorithm converged
+
+   $call: The call to crr
+
+      $n: The number of observations used in fitting the model
+
+$n.missing: The number of observations removed from the input data due
+          to missing values
+
+$loglik.null: The value of the log pseudo-likelihood when all the
+          coefficients are 0
+
+ $invinf: - inverse of second derivative matrix of the log
+          pseudo-likelihood
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Fine JP and Gray RJ (1999) A proportional hazards model for the
+     subdistribution of a competing risk.  JASA 94:496-509.
+
+_S_e_e _A_l_s_o:
+
+     ‘predict.crr’ ‘print.crr’ ‘plot.predict.crr’ ‘summary.crr’
+
+_E_x_a_m_p_l_e_s:
+
+     # simulated data to test 
+     set.seed(10)
+     ftime <- rexp(200)
+     fstatus <- sample(0:2,200,replace=TRUE)
+     cov <- matrix(runif(600),nrow=200)
+     dimnames(cov)[[2]] <- c('x1','x2','x3')
+     print(z <- crr(ftime,fstatus,cov))
+     summary(z)
+     z.p <- predict(z,rbind(c(.1,.5,.8),c(.1,.5,.2)))
+     plot(z.p,lty=1,color=2:3)
+     crr(ftime,fstatus,cov,failcode=2)
+     # quadratic in time for first cov
+     crr(ftime,fstatus,cov,cbind(cov[,1],cov[,1]),function(Uft) cbind(Uft,Uft^2))
+     #additional examples in test.R
+     
+

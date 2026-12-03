@@ -1,0 +1,108 @@
+Setting direction: controls < cases
+Setting direction: controls < cases
+Setting direction: controls < cases
+auc: 0.82075559268541731  class: multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: 
+  levels a b dir < auc  n 19 27 
+  levels a c dir < auc  n 19 14 
+  levels b c dir < auc  n 27 14 
+Setting direction: controls > cases
+Setting direction: controls > cases
+Setting direction: controls > cases
+auc: 0.82075559268541731  class: multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: 
+  levels a b dir > auc  n 19 27 
+  levels a c dir > auc  n 19 14 
+  levels b c dir > auc  n 27 14 
+Setting direction: controls > cases
+auc: 0.9285714285714286  class: multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 1 names: 
+  levels c a dir > auc  n 14 19 
+auc: 0.82075559268541731  class: multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: 
+  levels a b dir < auc  n 19 27 
+  levels a c dir < auc  n 19 14 
+  levels b c dir < auc  n 27 14 
+Setting direction: controls > cases
+Setting direction: controls > cases
+Setting direction: controls > cases
+auc: 0.82075559268541731  class: multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: 
+  levels c b dir > auc  n 14 27 
+  levels c a dir > auc  n 14 19 
+  levels b a dir > auc  n 27 19 
+Setting direction: controls < cases
+Setting direction: controls < cases
+Setting direction: controls < cases
+auc: 0.8179012345679012  class: multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: 
+  levels a b dir < auc  n 18 27 
+  levels a c dir < auc  n 18 13 
+  levels b c dir < auc  n 27 13 
+[1] "No case observation."
+[1] "'response' must have at least two levels"
+Setting direction: controls < cases
+Setting direction: controls < cases
+Setting direction: controls < cases
+Setting direction: controls < cases
+Setting direction: controls < cases
+Setting direction: controls > cases
+
+Call:
+multiclass.roc.default(response = c(y, "d"), predictor = c(x,     1))
+
+Data: c(x, 1) with 4 levels of c(y, "d"): a, b, c, d.
+Multi-class area under the curve: 0.774412884062
+auc: 0.78359092174881639  class: mv.multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: a/b a/c b/c 
+   a/b 1 levels 1 2 dir > auc  
+   a/b 2 levels 2 1 dir > auc  
+   a/c 1 levels 1 2 dir > auc  
+   a/c 2 levels 2 1 dir > auc  
+   b/c 1 levels 1 2 dir > auc  
+   b/c 2 levels 2 1 dir > auc  
+auc: 0.2164090782511835  class: mv.multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: a/b a/c b/c 
+   a/b 1 levels 1 2 dir < auc  
+   a/b 2 levels 2 1 dir < auc  
+   a/c 1 levels 1 2 dir < auc  
+   a/c 2 levels 2 1 dir < auc  
+   b/c 1 levels 1 2 dir < auc  
+   b/c 2 levels 2 1 dir < auc  
+auc: 0.78359092174881639  class: mv.multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: c/a c/b a/b 
+   c/a 1 levels 2 1 dir > auc  
+   c/a 2 levels 1 2 dir > auc  
+   c/b 1 levels 2 1 dir > auc  
+   c/b 2 levels 1 2 dir > auc  
+   a/b 1 levels 1 2 dir > auc  
+   a/b 2 levels 2 1 dir > auc  
+auc: 0.67293233082706772  class: mv.multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 1 names: a/c 
+   a/c 1 levels 1 2 dir > auc  
+   a/c 2 levels 2 1 Warning message:
+In multiclass_roc_multivariate(response, predictor, levels, percent,  :
+  The following classes were not found in 'response': b.
+dir > auc  
+[1] "'direction=\"auto\"' not available for multivariate multiclass.roc"
+[1] "You did not provide decision values for the following classes: c."
+[1] "The column names of 'predictor' could not be matched to the levels of 'response'."
+Setting direction: controls < cases
+Setting direction: controls < cases
+Setting direction: controls < cases
+auc: 0.09608535226956276  class: multiclass.roc 
+names(m): response predictor percent levels rocs auc call 
+rocs: 3 names: 
+  levels a b dir < auc  n 19 27 
+  levels a c dir < auc  n 19 14 
+  levels b c dir < auc  n 27 14 
