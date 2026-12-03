@@ -95,3 +95,66 @@ All eleven confirmed by the user on 2026-11-29, each as recommended.
 12. Not offered: rma.mv's R (known correlation matrices), the spatial and CAR structures, GEN, sparse; robust's
     clubSandwich (CR2); vcalc's time2 and rvars; rma.glmm's RR, RD, PLN, PR and the other packages; the plotting
     itself.
+
+## 1.35.0: the rest (experiments/feat135-metafor-log.md)
+
+rma's estimators PMM, GENQ and GENQM with user weights, vcalc's time2 and rvars, robust's clubSandwich (CR2) and
+rma.glmm's experimental measures RR, RD, PLN and PR (metafor 5.2.1; the fixture `test/fixtures/metafor135.json` from
+`oracle/metafor135.R`, the tests `test/metafor135.test.ts`).
+
+1. rma: `weights` (user-defined, any estimator): b = (X'AX)^-1 X'Ay with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1,
+   M = diag(vi + tau2); tau2 of the other estimators unchanged; QE, I², H² the inverse-variance ones; knha's factor the
+   inverse-variance Q(tau2)/(k − p). GENQ: tau2 = (Q_a − tr(P_a V)) / tr(P_a) truncated at 0, se.tau2 =
+   sqrt(2 tr(P_a M P_a M)) / tr(P_a); GENQM: P(Q_a ≤ q_obs | tau2) = 1/2 (Q_a a weighted sum of chi2_1 with the
+   eigenvalues of S^(1/2) P_a S^(1/2)), se.tau2 GENQ's at its estimate; PMM: Q(tau2) = qchisq(0.5, k − p). GENQ and
+   GENQM require weights (R's error).
+2. confint: type "GENQ" (default for GENQ and GENQM; R's error for other fits) the roots of P(Q_a ≤ q_obs) = 1 − α/2
+   and α/2 with moderators; PL of a weighted fit with the likelihood at the weighted coefficients.
+3. robust, the forest weights, baujat and regtest of a weighted fit use the weights.
+4. vcalc time2: conditions (group, time) with means of variance 1/w and covariance phi^|t − t'| / sqrt(w w') within a
+   group; the estimate the contrast of its two conditions; obs/type's rho multiplies. rvars: V_ab = r_ab sqrt(v_a v_b)
+   from the lower triangle given row by row (diagonal included).
+5. robust clubSandwich: CR2 (Pustejovsky and Tipton 2018), Satterthwaite df per coefficient, HTZ F on (m, η − m + 1).
+6. rma.glmm RR, RD (UM.FS, UM.RS) and PLN, PR: OR's and PLO's models with the binomial log and identity links, R's
+   warning that the measure is experimental; escalc's PLN and PR.
+
+### Choices of 1.35.0
+
+All **decided as recommended (awaiting the user's confirmation)**.
+
+13. **`weights` for every estimator, as R** (the coefficients weighted, tau2 unchanged except GENQ and GENQM). A NaN
+    weight is an error (as NaN in yi and vi; R omits the study), a weight 0 is kept (R's values are those without the
+    study), all weights 0 an error ("Model matrix is not full rank."; R: "singular matrix 'a' in solve").
+    Alternatives: weights only for GENQ and GENQM (not R's behaviour). Recommended: as R.
+14. **PMM and GENQM solved to the root** (relative 1e-14), as PM (D0666); R's uniroot stops at eps^0.25 (6e-5
+    relative in tau2 on bcg). Recommended: keep (control `tol` gives R's rule for PMM).
+15. **PMM's se.tau2 is rStats.js's delta method** (PM's, D0667: R's formula unknown; 8 % apart on bcg). Recommended:
+    keep and extend D0667 to PMM.
+16. **The GENQ interval's bounds are the exact roots**; R's differ by up to 1e-3 relative on bcg and 6e-3 on random
+    data, also with control tol 1e-13 (an independent Imhof integral confirms rStats.js's: NEW-metafor-1). Recommended:
+    keep.
+17. **GENQM where R's distribution of Q_a fails** (a weight 0 or 1e−9 beside positive ones; k = 200): R gives 0 and an
+    empty interval; rStats.js solves the equation (closed form with one df; P = 1/2 to 1e-12). NEW-metafor-3.
+    Recommended: keep.
+18. **confint(type = "GENQ") only for GENQ and GENQM fits** (R's error text). Recommended: as R.
+19. **vcalc rvars with the rows of a cluster not consecutive: an error** ("With 'rvars', the rows of each cluster must
+    be consecutive."); R pairs rows of different clusters (its help requires consecutive rows). Alternatives: use the
+    rows in data order within each cluster (well defined, but not R's). Recommended: the error.
+20. **vcalc's weights near 1e200** (time2 and the grp path of 1.27.0): the square roots taken apart (NaN before).
+    Recommended: keep (a fix of 1.27.0's path too).
+21. **robust's clubSandwich is computed by rStats.js** (the option's name is R's; the package is not in the oracle
+    image, so it is not compared with clubSandwich): the CR2 of Pustejovsky and Tipton (2018) with D_j'D_j = Phi_jj; it
+    equals sandwich's vcovCL(type = "HC2") (Bell and McCaffrey's adjustment of the whitened model) where the variances
+    are equal within each cluster and for clusters of one estimate, and differs (3 % in the example) otherwise;
+    Satterthwaite and HTZ from the papers, checked against their closed forms (balanced: J − 1). Alternatives: not
+    offering it until clubSandwich can be compared. Recommended: offer it, documented as not compared, and compare when
+    clubSandwich is added to the image.
+22. **rma.glmm's RR, RD, PLN and PR as R's experimental measures** (with R's warning; CM.EL and CM.AL R's error). RD and
+    PR with ML are not fitted by rStats.js's glmer (identity link; its error) where R's lme4 fits with a Hessian
+    warning: remaining. Recommended: offer the measures, the identity-link ML fits left as an error until glmer handles
+    them.
+23. **PLN's proportion 1 and PR's 0 or 1 in EE fits**: R's "Cannot fit saturated model" with the tests and the deviance
+    NA (as R). rStats.js's glm starts from the least squares of the link where the family's starting means give no
+    valid fit (R's glm fits these).
+24. Not offered (still): rma.mv's `R` (known correlation matrices), the spatial, CAR and GEN structures and `sparse`;
+    confint's type "HT".
