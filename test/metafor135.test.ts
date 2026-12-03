@@ -1,5 +1,5 @@
 // 1.35.0 against R's metafor 5.2.1 (R 4.6.2): the remaining parts of metafor: rma's estimators PMM, GENQ and GENQM
-// with user weights, ... (test/fixtures/metafor135.json from oracle/metafor135.R; the behaviour in
+// with user weights; vcalc's time2 and rvars (test/fixtures/metafor135.json from oracle/metafor135.R; the behaviour in
 // experiments/feat135-metafor-log.md and oracle/meta127-behaviour.md, "1.35.0").
 //
 // Tolerances: the closed forms (GENQ, the weighted coefficients, the sandwich) to 1e-12; the root searches (PMM,
@@ -7,7 +7,7 @@
 // tolerance of the root; rStats.js solves to 1e-14).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { confintRma, predictRma, regtest, rma, robustRma, type RmaResult } from "../src/entries/tests.js";
+import { confintRma, predictRma, regtest, rma, robustRma, vcalc, type RmaResult } from "../src/entries/tests.js";
 import { baujatPlotData, forestPlotData } from "../src/entries/plot.js";
 import { qchisq } from "../src/index.js";
 import { genqParts, genqRoots, pWeightedChisq } from "../src/meta/genq.js";
@@ -246,4 +246,43 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
     expect(g.tau2).toBeGreaterThan(0.04);
     expect(Math.abs(genqCdfAt(g, g.tau2) - 0.5)).toBeLessThan(1e-12);
   }, 20000);
+});
+
+describe("vcalc: time2 and rvars (experiment 5)", () => {
+  const E = fx.vcalc1, vi: number[] = E.vi, cl = [1, 1, 1, 2, 2, 2];
+  const same = (name: string, r: ReturnType<typeof vcalc>, tol = 1e-15): void => {
+    expect(E[name].value.error, name).toBeUndefined();
+    expect(rel(r.V.flat(), E[name].value, 1), name).toBeLessThan(tol);
+    expect(r.warnings, `${name} warnings`).toEqual([E[name].warnings].flat());
+  };
+  const ones = [1, 1, 1, 1, 1, 1];
+  it("time2: within- and between-subjects contrasts, weights, obs", () => {
+    same("within", vcalc(vi, { cluster: cl, grp1: ones, grp2: ones, time1: [2, 3, 4, 2, 3, 4], time2: ones, phi: 0.8 }));
+    same("withinW", vcalc(vi, { cluster: cl, grp1: ones, grp2: ones, time1: [2, 3, 4, 2, 3, 4], time2: ones, w1: [10, 20, 30, 10, 20, 30], w2: [15, 15, 15, 40, 40, 40], phi: 0.8 }));
+    same("chain", vcalc(vi, { cluster: cl, grp1: ones, grp2: ones, time1: [2, 3, 4, 2, 3, 4], time2: [1, 2, 3, 1, 2, 3], phi: 0.6 }));
+    same("between", vcalc(vi, { cluster: cl, grp1: [2, 3, 4, 2, 3, 4], grp2: ones, time1: ones, time2: ones, phi: 0.8 }));
+    same("betweenNoT", vcalc(vi, { cluster: cl, grp1: [2, 3, 4, 2, 3, 4], grp2: ones }));
+    same("mixed", vcalc(vi, { cluster: cl, grp1: [2, 2, 3, 2, 2, 1], grp2: [1, 1, 1, 1, 2, 1], time1: [2, 3, 2, 1, 2, 3], time2: [1, 1, 1, 1, 1, 2], w1: [10, 12, 14, 20, 22, 24], w2: [11, 13, 15, 21, 23, 25], phi: 0.7 }));
+    same("withObs", vcalc(vi, { cluster: cl, obs: [1, 2, 1, 1, 2, 3], rho: 0.5, grp1: ones, grp2: ones, time1: [2, 2, 3, 2, 2, 3], time2: ones, phi: 0.8 }));
+    expect(() => vcalc(vi, { cluster: cl, time1: [2, 3, 4, 2, 3, 4], time2: ones, phi: 0.8 })).toThrow(E.noGrp.value.error);
+    expect(() => vcalc(vi, { cluster: cl, grp1: ones, grp2: ones, time2: ones, phi: 0.8 })).toThrow(E.noT1.value.error);
+    expect(() => vcalc(vi, { cluster: cl, grp1: ones, grp2: ones, time1: [2, 3, 4, 2, 3, 4], time2: ones })).toThrow(E.noPhi.value.error);
+  });
+  it("rvars", () => {
+    const B = E.berkey;
+    same("rvBerkey", vcalc(B.v1i.map(() => 1), { cluster: B.author, rvars: [B.v1i, B.v2i] }));
+    const D = E.rvData, rv = [D.r1, D.r2, D.r3, D.r4];
+    same("rv", vcalc(D.vi, { cluster: D.study, rvars: rv }));
+    same("rvIgnored", vcalc(D.vi, { cluster: D.study, rvars: rv, obs: [1, 2, 1, 1, 2, 3, 4], rho: 0.1 }));
+    expect(() => vcalc(D.vi, { cluster: D.study, subgroup: [1, 1, 1, 1, 1, 2, 2], rvars: rv })).toThrow(E.rvSub.value.error);
+    expect(() => vcalc(D.vi, { cluster: D.study, rvars: rv.slice(0, 3) })).toThrow(E.rvShort.value.error);
+    const with7 = (c: number, r1: number, r2: number) => [D.r1.map((z: number, i: number) => (i === c ? r1 : z)), D.r2.map((z: number | null, i: number) => (i === c ? r2 : z)), D.r3, D.r4];
+    same("rvNotPD", vcalc(D.vi, { cluster: D.study, rvars: with7(6, 0.99, -0.9) }));
+    same("rvOut", vcalc(D.vi, { cluster: D.study, rvars: with7(1, 1.5, 1) }));
+    const na = vcalc(D.vi, { cluster: D.study, rvars: with7(1, NaN, 1) });
+    same("rvNA", na);
+    // rows of a cluster not consecutive: an error (R pairs rows of different clusters: rvOrder)
+    expect(() => vcalc([0.1, 0.3, 0.2, 0.1, 0.2, 0.3, 0.4], { cluster: [1, 2, 1, 3, 3, 3, 3], rvars: rv.map((c) => [c[0], c[2], c[1], ...c.slice(3)]) })).toThrow("must be consecutive");
+    expect(E.rvOrder.value[0][1]).toBeGreaterThan(0);
+  });
 });

@@ -8,7 +8,7 @@
 library(jsonlite)
 suppressPackageStartupMessages({ library(metafor) })
 fixture <- list(R = R.version.string, arch = R.version$arch, metafor = as.character(packageVersion("metafor")))
-NAMES <- c("est1", "est2", "est3", "est4")
+NAMES <- c("est1", "est2", "est3", "est4", "vcalc1")
 for (nm in NAMES) {
   assign("cat", function(...) invisible(NULL), envir = globalenv())
   sys.source(file.path("/oracle", paste0("_metafor135-", nm, ".R")), envir = globalenv())
