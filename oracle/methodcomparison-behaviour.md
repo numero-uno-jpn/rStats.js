@@ -642,12 +642,10 @@ recommended (the owner's confirmation pending).
 - **TS**: the median of `dy/dx` over the pairs not tied in x (leave-one-out fits show that the vertical pairs are not
   counted), the same even rule and intercept.
 - **The analytical interval of PBequi and TS** is `b ± qt(1 − α/2, n − 2) SE` with SEs from Dufey (2020) (`mc.PBequi`
-  lists `sez` "variance of intercept for fixed slope", `vartau`, `covtx`, `x0` "center of gravity", `taui`), which
-  are not in the help pages nor in the open paper (Raymaekers and Dufey 2022 give the slope interval by inverting
-  Kendall's τ with the Daniels-Kendall variance, but not the intercept's). The slope's half width came out as half
-  the difference of two order statistics of the slopes (positions 9 and 35 of 45 in one case), the intercept's not.
-  mcr also gives NaN for both in several small cases (n = 4, 5) and different values with `methodlarge = FALSE`.
-  `xmean` is that `x0`.
+  lists `sez` "variance of intercept for fixed slope", `vartau`, `covtx`, `x0` "center of gravity", `taui`). The
+  slope's half width came out as half the difference of two order statistics of the slopes (positions 9 and 35 of 45
+  in one case); the rest was worked out in 1.35.0 (mcrfix, below) from the paper (open access after all) and an
+  outside reader's account. `xmean` is the point of least variance x_w.
 - PBequi and TS fail inside mcr with 2 points left (`Mat::operator(): index out of bounds`: the jackknife of 3 points)
   and with a degenerate resample (`missing value where TRUE/FALSE needed`); tBoot without nesting fails (`missing
   values and NaN's not allowed`).
@@ -656,11 +654,9 @@ recommended (the owner's confirmation pending).
 
 1. **Scope**: all five methods in `mcreg` (`methodReg` "LinReg", "WLinReg", "PaBaLarge", "PBequi", "TS"; option
    `nBins` = mcr's `NBins`, default 1e6, at most 1e8). Recommended and done.
-2. **PBequi and TS analytical interval**: (a) leave it out (RangeError) and default to the jackknife, (b) reconstruct
-   it from the output, (c) mcr's interval with NaN where mcr gives NaN. Recommended (a): the formulas are not
-   published openly and cannot be checked; jackknife and bootstrap (quantile, Student, BCa, nested) are offered.
-   Bootstrap-t is refused for these two (it needs the analytical SE). The default `methodCi` is "jackknife" (as for
-   WDeming); mcr's help does not recommend the jackknife for Passing-Bablok, which the TSDoc repeats.
+2. **PBequi and TS analytical interval**: superseded by the mcrfix section below (choices mcrfix 1-8): the interval
+   is offered and is the default. (First decision, diag2: (a) leave it out and default to the jackknife, as the
+   formulas could not be checked then.)
 3. **PaBaLarge where the interval is not defined**: −Infinity and Infinity for all four limits with the warning of
    PaBa (mcr: arbitrary values). Recommended for consistency with PaBa.
 4. **WLinReg and zeros**: keep mcr's error for a 0 in x or y (y = 0 is harmless for the weights, but kept for
@@ -669,8 +665,68 @@ recommended (the owner's confirmation pending).
    nBins); without the PaBa limit of 5793 points in the first case. The fits' total of 2^27 slopes still applies.
 6. **PBequi, TS and the 1e-12 tie rule**: exact differences (as mcr's output shows). Their data are scaled by one
    power of 2 (the angles' mean is not equivariant under separate scaling); least squares scales x and y separately.
-7. **Fields mcr has and rStats.js not**: PBequi/TS's `xmean` (`x0`) and the resamples' analytical SEs (NaN in
-   rStats.js), WLinReg's `@weight` (1/x², not returned).
+7. **Fields mcr has and rStats.js not**: WLinReg's `@weight` (1/x², not returned). PBequi/TS's `xmean` (x_w) and the
+   resamples' analytical SEs are returned since mcrfix (choice mcrfix 6).
+
+### 1.35.0 (mcrfix): mcr's analytical intervals of PBequi and TS
+
+Written from Dufey F (2020), Derivation of Passing-Bablok regression from Kendall's tau, Int J Biostat 16(2):20190157
+(open access, CC BY 4.0; sections 3 and 4), an outside reader's account of mcr 1.3.3.1's steps in words and formulas
+(`experiments/papers135-chatgpt-answer.md`, item 1), mcr's help and its output only (no R or package code). The
+experiments in order are `experiments/feat135-mcrfix-log.md` (`feat135-mcrfix1.R` to `mcrfix3.R`); the fixture is
+`mcregEqui` (`oracle/mcregequi.R`, 100 cases, x86_64 R), and mcreg2's PBequi/TS analytical, bootstrap and nested cases
+are compared as well.
+
+What the output shows (U = y + m̂x and V = y − m̂x for PBequi, U = x for TS, a_ij = sign(ΔU) sign(ΔV), t_i = Σ_j a_ij,
+N = n(n − 1)/2, q = qt(0.975, n − 2), z₀ = 1.4):
+
+- The SEs do not depend on alpha: mcr computes them at 0.05 and uses alpha only in `b ± qt(1 − α/2, n − 2) SE`.
+- **Slope**: Var τ = max(1e-5, (4Σt_i² − 2n(n − 1))/(n(n − 1)(n − 2)(n − 3))) at m̂ (Cliff and Charlin's estimate at
+  τ = 0); C = q sqrt(Var τ) N; SE = (s_(kU) − s_(kL))/(2q) with s the sorted slopes (TS: dy/dx without the pairs tied in
+  x; PBequi: |dy/dx|, a vertical pair and a pair of repeated points as Inf), kL/U = round((M ∓ C)/2) clamped to
+  [1, M]. n = 3: Var τ = Inf, so the first and the last slope.
+- **Intercept**: σ_b = (r_(jU) − r_(jL))/(2z₀), r the sorted residuals, jL/U = round((n + 1)/2 ∓ z₀√n/2);
+  x0 = −[b(m̂ + z₀σ_m) − b(m̂ − z₀σ_m)]/(2z₀σ_m) with b(m) = median(y − mx); ρ = cov/(√n σ_τ), cov = 2[C(n₊,2)τ₊ −
+  C(n₋,2)τ₋]/N, τ± Kendall's τ_b of (U, V) among the points with positive (negative) residuals, residuals tied with the
+  median's in neither group, a pair at slope m̂ a tie in V with a = 0; ρ negated for PBequi with m̂ < 0 (mcr works on
+  −x); **x_w = x0 − (σ_b/σ_m)ρ = @xmean** (checked by shifting x: SE(b)² = A + σ_m²(x_w + c)², A = σ_b²(1 − ρ²), ρ not
+  clipped) and SE(b) = sqrt(max(0, σ_b²(1 − ρ²) + σ_m² x_w²)).
+- Where both ends of the slope's interval are one slope (n = 4, 5, an exact line): slope SE 0, interval [m̂, m̂],
+  intercept SE NaN (x0 is 0/0). An end at a vertical pair: mcr takes tan(π/2) = 1.6e16 as the slope (SE ~1e12).
+  τ_b of a group whose residuals are all tied: NaN (intercept SE NaN). A group of fewer than 2 points adds 0.
+- Ties: in data whose ties are exact in binary (eighths) the rules above hold. In decimals mcr's arithmetic sees
+  some exact ties and not others (one of two points at the median residual classed negative; three points on one
+  line); a pair at slope m̂ where m̂ is the tan of a mean angle (an even count) is not tied (tan(atan(1)) = 1 − 2⁻⁵³).
+- TS with ties in x: a pair tied in x fits a = +1 (concordant) in most cases (the slope of s10, xtie_up/down, two
+  pairs; ρ of s10, s20, s31, ties8) and a = 0 in others (the slope of s20; ρ of the one-pair designs); no single rule.
+- Resamples (bootstrap): PBequi's slope SEs agree in 97 of 99 resamples with repeated points counted as vertical in
+  the positions, the intercept's in 46; TS's in few. Nested bootstrap-t uses the global analytical SEs (agrees).
+- **mcr's quasilinear TS** (methodlarge = TRUE) misses the median when the slopes are in the thousands (y × 1000:
+  1147.116 instead of 1158.043 = methodlarge = FALSE; r50 with x/64, y × 64 likewise): a new finding (r-bug).
+- methodlarge = FALSE gives other SEs (not order statistics; up to 10%): not pursued.
+
+### Choices (mcrfix, 1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **Offer the analytical interval for PBequi and TS** (both coefficients) as mcr computes it, and make it the default
+   `methodCi` (as for the other methods with one). Alternatives: slope only (the intercept's depends on the least
+   documented steps), or keep the jackknife default. Recommended and done: both reproduce mcr exactly where the ties
+   are unambiguous (41 of the 100 fixture cases to 1e-15, 18 more where mcr's SE is 0 or NaN, and all of mcreg2's),
+   and one interval method for all methods but weighted Deming is easier to explain.
+2. **SEs independent of `confLevel`** (mcr's fixed 0.05 inside, z₀ = 1.4): kept as mcr (an SE is a property of the
+   estimator; only the limits use the level).
+3. **Undefined parts** (slope SE 0 or an end at a vertical pair, intercept τ_b undefined): SE NaN and the limits
+   −Infinity, Infinity with a warning, as for Passing-Bablok (mcr: SE 0 and a zero-width interval, or 1e12, or NaN).
+4. **Ties**: exact semantics (a pair whose slope is the estimate, within a relative 1e-12 where the estimate is one of
+   the slopes; exact where it is a tan of a mean angle), repeated points vertical in PBequi's positions. mcr's results
+   on decimal data with many ties are rounding-dependent and are not imitated.
+5. **TS with ties in x**: count such pairs as concordant (a = +1; mcr's behaviour in most cases tried). Alternative:
+   Kendall's 0 (the paper's sign), which agrees with mcr less often and drives Var τ to its floor in small data.
+   Recommended +1; the remaining differences are documented.
+6. **Fields**: `xmean` = x_w for PBequi/TS whatever `methodCi`; the bootstrap's `sigmaIntercept`/`sigmaSlope` = the
+   resamples' analytical SEs and `globalSigma` the global ones (mcr's @sigmaB0/1, @glob.sigma).
+7. **Bootstrap-t**: with nested resamples (as mcr, using the global analytical SEs); without nesting refused (mcr
+   computes it, but its resamples' SEs with repeated points are not reproducible).
+8. **mcr's quasilinear TS error**: rStats.js keeps the median (mcr's methodlarge = FALSE); to be reported (差異 DB).
 
 ## 4.6 (1.35.0) TOSTER's log_TOST, wilcox_TOST and boot_t_TOST
 

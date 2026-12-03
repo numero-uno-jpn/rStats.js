@@ -423,7 +423,8 @@
     "mcnemarTest": [{ "test": "test/htest-basic.test.ts", "fixture": "test/fixtures/mcnemarTest.json" }],
     "mcreg": [
       { "test": "test/mcreg.test.ts", "fixture": "test/fixtures/mcreg.json" },
-      { "test": "test/mcreg.test.ts", "fixture": "test/fixtures/mcreg2.json" }
+      { "test": "test/mcreg.test.ts", "fixture": "test/fixtures/mcreg2.json" },
+      { "test": "test/mcreg.test.ts", "fixture": "test/fixtures/mcregEqui.json" }
     ],
     "mean": [{ "test": "test/descriptive.test.ts", "fixture": "test/fixtures/mean.json" }],
     "meanAD": [{ "test": "test/descriptive.test.ts", "fixture": "test/fixtures/meanAD.json" }],
