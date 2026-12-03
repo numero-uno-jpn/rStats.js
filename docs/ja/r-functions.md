@@ -517,6 +517,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `DescTools::BinomDiffCI()` | `binomDiffCI` | 独立な 2 つの比率 x1/n1 と x2/n2 の差 p1 - p2 の信頼区間 |
 | `DescTools::BinomRatioCI()` | `binomRatioCI` | 独立な 2 つの比率 x1/n1 と x2/n2 の比 p1/p2 の信頼区間 |
 | `BlandAltmanLeh::bland.altman.stats()` | `blandAltman` | 2 つの測定法の Bland-Altman 分析: 差の平均、一致限界とそれらの信頼区間 |
+| `TOSTER::boot_t_TOST()` | `bootTTOST` | t 統計量のブートストラップによる同等性検定 (TOST) と最小効果検定 (1 標本、2 標本、対応のある標本) |
 | `lawstat::brunner.munzel.test()` | `brunnerMunzelTest` | 2 標本の相対効果 P(X < Y) + P(X = Y)/2 が 1/2 であることについての Brunner-Munzel 検定 (等分散も分布の形が同じことも仮定しない) |
 | `chisq.test()` | `chisqTest` | Pearson のカイ二乗検定 |
 | `pROC::ci.auc()` | `ciAuc` | ROC 曲線の下の面積の信頼区間 (DeLong の方法またはブートストラップ) |

@@ -42,7 +42,7 @@ const names = Object.keys(scope);
  * (with R results from `npm run demo:r`) are added when the next version is tagged; until then they are listed here.
  * A name may stay here only while it is new: it must appear in CHANGELOG.md's Unreleased section and in no released one
  */
-const NOT_IN_DEMO_YET: string[] = ["coxphResiduals", "multiclassRoc", "smoothRoc", "ciCoords", "ph2single", "logTOST", "wilcoxTOST", "blandAltmanRegression", "blandAltmanRepeated",
+const NOT_IN_DEMO_YET: string[] = ["coxphResiduals", "multiclassRoc", "smoothRoc", "ciCoords", "ph2single", "logTOST", "wilcoxTOST", "bootTTOST", "blandAltmanRegression", "blandAltmanRepeated",
   "gsdesignNormal", "gsdesignBinomial", "gsdesignSurvival", "powerEpiInt", "ssizeEpiInt", "powerStratify", "ssizeStratify", "ssizePaired2x2",
   "epiSssimpleestb", "epiSssimpleestc"];
 

@@ -865,6 +865,7 @@
   "pprPredict": "ppr の当てはめの予測。",
   "logTOST": "対数尺度での (幾何) 平均の比についての同等性検定 (TOST) と最小効果検定",
   "wilcoxTOST": "Wilcoxon-Mann-Whitney 検定による同等性検定 (TOST) と最小効果検定、順位に基づく効果量つき",
+  "bootTTOST": "t 統計量のブートストラップによる同等性検定 (TOST) と最小効果検定 (1 標本、2 標本、対応のある標本)",
   "blandAltmanRegression": "回帰に基づく一致限界 (偏りと標準偏差を測定の大きさの一次関数として)",
   "blandAltmanRepeated": "被験者ごとの反復測定からの一致限界",
   "gsdesignBinomial": "2 つの割合を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ)",

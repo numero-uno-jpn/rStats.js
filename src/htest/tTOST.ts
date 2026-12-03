@@ -171,14 +171,15 @@ const ZERO_NOTE = "Equivalence interval does not include zero.";
 const SMD_NOTE = "Warning: setting bound type to SMD produces biased results!";
 const MET_NOTE = "MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.";
 
-/** The moments the standardised difference is computed from, in the scaled units of the data */
-type Moments =
+/** The moments the standardised difference is computed from, in the scaled units of the data (internal; also bootTTOST's) */
+export type Moments =
   | { design: "one"; n: number; delta: number; s: number }
   | { design: "two"; n1: number; n2: number; delta: number; s1: number; s2: number }
   // oneMinusR = 1 − r, formed without cancellation where it can be (from the SD of the differences)
   | { design: "paired"; n: number; delta: number; s1: number; s2: number; sdif: number; oneMinusR: number };
 
-interface Settings {
+/** The settings of the standardised difference (internal; also bootTTOST's) */
+export interface Settings {
   alpha: number;
   biasCorrection: boolean;
   rmCorrection: boolean;
@@ -202,8 +203,8 @@ function ncpRoot(t: number, df: number, p: number, upperTail: boolean): number {
   }).root;
 }
 
-/** The standardised difference of section 4.3 of the behaviour file, from |delta|, with the sign restored at the end */
-function standardised(m: Moments, o: Settings): { label: string; denom: number; estimate: number; se: number; confInt: [number, number]; df: number; J: number } {
+/** The standardised difference of section 4.3 of the behaviour file, from |delta|, with the sign restored at the end (internal; also bootTTOST's) */
+export function standardised(m: Moments, o: Settings): { label: string; denom: number; estimate: number; se: number; confInt: [number, number]; df: number; J: number } {
   const { alpha, smdCi } = o;
   const ad = Math.abs(m.delta);
   const g2 = (J: number, g: number, df: number): number => (1 - (df - 2) / (df * J * J)) * g * g;
@@ -369,8 +370,8 @@ function boundsOf(options: TTOSTOptions): [number, number] {
   return b;
 }
 
-/** The options shared by tTOST and tsumTOST, checked in TOSTER's order */
-function settingsOf(options: TTOSTOptions): Settings & { hypothesis: "EQU" | "MET"; smdBounds: boolean; paired: boolean; mu: number } {
+/** The options shared by tTOST and tsumTOST (and bootTTOST), checked in TOSTER's order (internal) */
+export function settingsOf(options: TTOSTOptions): Settings & { hypothesis: "EQU" | "MET"; smdBounds: boolean; paired: boolean; mu: number } {
   const hypothesis = matchChoice(options.hypothesis, ["EQU", "MET"] as const);
   const smdBounds = matchChoice(options.eqboundType, ["raw", "SMD"] as const) === "SMD";
   const smdCi = matchChoice(options.smdCi, ["nct", "goulet", "t", "z"] as const);
