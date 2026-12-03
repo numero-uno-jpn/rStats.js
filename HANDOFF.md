@@ -45,8 +45,10 @@ mgcv は入っている。pscl・mmrm・glmmTMB・drc は入っていない) か
      "cv" と同じ x)、推定できない方向が 2 つ以上の lmer の df2 (R の零空間の基底)、mcr の TS の x の同順位。外部の読み手
      (ChatGPT) に依頼文を書き、答えは R で確かめる。
    - 確認に手元の Node 22 の全体の試験も入れる (`npx --yes node@22 node_modules/vitest/vitest.mjs run`。1.34.1 の CI の教訓)。
-   - 名前の案: 実験 `fuzz1351-*`、指示書 `briefs/check-1.35.1.ja.md`、作業ブランチ `dev/check-1.35.1`。fixture の大きさ
-     (fuzz135.json は 22MB) が増えるので、分野ごとのファイルに分けるかを最初に決める。
+   - **設計は `briefs/check-1.35.1.ja.md`** (ユーザーの指示「できるだけ token を使わず、たとえ時間がかかっても抜けなく完璧に」):
+     機械で数える網羅の一覧 (export × オプション × 列挙値 × 入力の軸、未照合 0 を試験にする)、R の共通の生成器、違いを種類に
+     まとめて代表 1 件だけを読む、各分野 3 つの種と「新しい種類が出なくなるまで」の終わりの条件、Node 22 と 24。**次のセッションは
+     この設計の 7 節から始める。** 作業ブランチ `dev/check-1.35.1`、実験 `fuzz1351-*`。
 1. **1.36.0 計数データの回帰**: MASS の `glm.nb` (θ の最尤推定、anova・summary・predict、emmeans の対応)、`negative.binomial(θ)`
    の族の glm、lme4 の `glmer.nb`。ゼロ過剰・ハードル (pscl) はイメージに足すかをユーザーと決める。
 2. **1.37.0 相関のある誤差と反復測定**: nlme の `gls` と `lme` (相関の構造 corCompSymm・corAR1・corSymm・corExp など、分散の
