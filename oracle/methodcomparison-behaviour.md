@@ -722,6 +722,13 @@ its output only (no R or package code; the vignette "robustTOST" that the help p
    Zeros keep their rank (as TOSTER).
 5. **"logodds"**: offered (the log of the odds and its interval; TOSTER fails).
 6. **boot_t_TOST**: left for later (the p-values could not be reconstructed from the output; see the log).
+   Second attempt (1.35.0 diag3, experiments/feat135-diag3-log.md 18-21), with the vignette "robustTOST" read (the
+   owner's permission relayed in the brief; its text only): the vignette's Efron-Tibshirani 16.2 statistic (resamples
+   of the null-shifted groups, studentized) gives the two-sample two-sided p (2 min of the counts) on every case, but
+   the bound tests' thresholds are slightly more extreme than the printed t (by 0.3-1% for two samples, 6-7% paired,
+   fixed across 60 seeds), and the one-sample statistic is not studentized that way. Still left out (recommended:
+   wait for a designed probe with few distinct replicates, or offer rStats.js's own percentile/studentized bootstrap
+   TOST without claiming TOSTER's p-values; the owner's decision).
 
 ## 3.4 (1.35.0) ICC with missing ratings
 

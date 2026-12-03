@@ -87,3 +87,35 @@ times. This time the neighbourhoods were read from designed inputs, then a candi
 17. ssizePaired2x2's first version also returned the smallest n from which the power stays above the target, scanning
     to nmax (9 s for nmax 2000): dropped; the TSDoc's saw-tooth example was replaced by one read from the powers (pb
     0.3, pc 0.6, n = 7 and 8), as pb 0.1, pc 0.3 is monotone up to n = 120.
+
+## 2026-12-03 TOSTER: boot_t_TOST (continued from experiments/feat135-diag2-log.md 10-11; left out again)
+
+The owner's instruction relayed in the brief allowed the text of TOSTER's vignettes (not R/ or function bodies).
+
+18. Read: the vignette "robustTOST" (TOSTER 0.8.6, its rendered HTML `doc/robustTOST.html` copied out of the image and
+    stripped to text in the job's temporary directory; the section "Bootstrap TOST"). It says: "the percentile
+    bootstrap solution outlined by Efron and Tibshirani (1993) (see chapter 16, page 220)", p-values from "the
+    studentized version of a test of mean differences", the two-sample algorithm: resample x* and y* from the
+    null-shifted x̃ and ỹ (each group's mean replaced by the overall mean z̄), t(z*b) = ((x̄* − x̄ − z̄) − (ȳ* − ȳ − z̄)) /
+    sqrt(sd_y*/n_y + sd_x*/n_x), p = #(t(z*b) ≥ t_sample) / B; one sample "the same process ... with the one sample
+    solution", paired "equivalent to the one sample solution" on the differences. Its sleep example (R = 499) prints
+    p = 1e+00 for one bound. No other vignette was read.
+19. With the replicates rebuilt as in diag2 (log 10-11), candidate rules on diag2's 21 blocks (experiments/
+    feat135-diag2-toster4.txt): the two-sample two-sided p = 2 min(#(t* ≥ t0), #(t* ≤ t0)) / B with the Welch-studentized
+    t* = (d* − d̄) / se* matches all two-sample blocks; the bound tests match 14 of 21 with t* against the printed t;
+    "sqrt(sd/n)" as written in the vignette, the observed SE, the bootstrap SE, the pooled SE and n-denominator variances
+    do not fit all blocks.
+20. `feat135-diag3-boot1.R` (`.txt`): R = 19 (R = 1 and 3 stop in R: "'partial' index 0 outside bounds"; a seed whose
+    resample is constant stops t.test and was skipped) over 60 seeds for two samples (eqb 1, 0.3, mu 0.5), paired and
+    one sample. From every seed's counts, the threshold the replicates' statistic is compared with (an interval common
+    to all seeds): two samples with the Welch-studentized t*: lower (0.8152, 0.8213] where the printed t is 0.8127,
+    upper (−1.3231, −1.2930] where it is −1.2892 (60 of 60 seeds consistent, so the threshold is fixed, slightly more
+    extreme than the printed t); paired: lower (1.6330, 1.6544] for the printed 1.5425, upper (−3.84, −2.4495] for
+    −2.3137 (a common scale: the bound statistics with an SE 6-7% below the printed 0.5187); one sample: no fixed
+    threshold for t* (the intervals are empty), while the raw d* − m̄ has one (lower (0.84, 0.86], upper (−1.20,
+    −1.12], m̄ − low 0.44, high − m̄ 0.56).
+21. Stopped: the two-sided p of two samples is identified; the bound tests' thresholds are shifted from the printed t by
+    an unidentified factor (0.3-1% for two samples, 6-7% paired), and the one-sample statistic is not studentized the
+    same way. boot_t_TOST stays out (the brief's priority 3; behaviour doc 4.6 Choice 6 unchanged). Next step if
+    resumed: designed data where the replicates take few distinct (d*, se*) values (n = 3 with two distinct values per
+    group), to read the statistic of each replicate from the counts.
