@@ -216,6 +216,8 @@ function profileAt(
   evaluate: (values: readonly number[], target: number, targetValue: number) => number,
   target: number,
   targetValue: number,
+  scales: readonly number[],
+  gradientOf?: (values: readonly number[]) => { f: number; g: number[] } | undefined,
 ): number {
   const free = parameters.map((p, i) => (
     i === target ||
@@ -224,16 +226,36 @@ function profileAt(
       ? -1
       : i
   )).filter((i) => i >= 0);
-  const start = free.map((i) => transform(parameters[i]!));
-  const valueAt = (x: readonly number[]): number => {
+  // A fixed effect is minimised in units of its standard error (the finite differences below use steps of about 1e-4,
+  // which for x in units of 1e150 or 1e-150 were far from the fixed effect's scale; 1.35.0)
+  const unit = (i: number): number => (parameters[i]!.kind === "beta" && scales[i]! > 0 && Number.isFinite(scales[i]!) ? scales[i]! : 1);
+  const start = free.map((i) => transform(parameters[i]!) / unit(i));
+  const valuesAt = (x: readonly number[]): number[] => {
     const values = parameters.map((p) => p.value);
-    free.forEach((i, j) => (values[i] = inverseTransform(parameters[i]!, x[j]!)));
+    free.forEach((i, j) => (values[i] = inverseTransform(parameters[i]!, x[j]! * unit(i))));
     values[target] = targetValue;
-    return evaluate(values, target, targetValue);
+    return values;
+  };
+  const valueAt = (x: readonly number[]): number => evaluate(valuesAt(x), target, targetValue);
+  /** d value / d x of a free parameter (the transforms above) */
+  const slope = (i: number, value: number): number => {
+    const p = parameters[i]!;
+    if (p.kind === "sd" || p.kind === "sigma") return value;
+    if (p.kind === "cor") return 1 - value * value;
+    return unit(i);
   };
   if (free.length === 0) return valueAt([]);
   const problem: MinimiserProblem = {
     evaluate: (x) => {
+      if (gradientOf !== undefined) {
+        // the analytic gradient of the deviance in the parameters (glmer, 1.35.0), by the chain rule in x; where it
+        // fails, the finite differences below
+        const values = valuesAt(x);
+        const r = gradientOf(values);
+        if (r !== undefined && Number.isFinite(r.f) && r.g.every(Number.isFinite)) {
+          return { f: r.f, g: free.map((i) => r.g[i]! * slope(i, values[i]!)) };
+        }
+      }
       const f = valueAt(x);
       const g = x.map((v, j) => {
         let h = (kind === "glmer" ? 1e-4 : 2e-5) * Math.max(1, Math.abs(v));
@@ -416,6 +438,7 @@ function profileIntervals(
   parameterScales: readonly number[],
   cache: IntervalCache,
   warnings: string[],
+  gradientOf?: (values: readonly number[]) => { f: number; g: number[] } | undefined,
 ): { lower: number[]; upper: number[] } {
   const z = qnorm((1 + level) / 2) as number;
   const lower = new Array<number>(parameters.length).fill(NaN);
@@ -437,7 +460,7 @@ function profileIntervals(
     const profile = (value: number): number => {
       const cached = pointCache.get(value);
       if (cached !== undefined) return cached;
-      const result = profileAt(kind, parameters, evaluate, index, value);
+      const result = profileAt(kind, parameters, evaluate, index, value, parameterScales, gradientOf);
       pointCache.set(value, result);
       return result;
     };
@@ -687,8 +710,47 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
     if (p.kind === "sd") return p.value > 0 ? p.value : 1;
     return 1;
   });
+  // The deviance with its analytic gradient (src/models/glmerGradient.ts, and the AGQ deviance's) in the parameters:
+  // in β directly, in the standard deviations and correlations through θ = the Cholesky factor (dθ/d(sd, cor) by
+  // central differences of that cheap map; exactly 1 for a term of one column). 1.35.0: the finite differences of the
+  // deviance made a profile 3 to 4 times slower
+  const nTheta = s.theta.length;
+  const gradientOf = (values: readonly number[]): { f: number; g: number[] } | undefined => {
+    const theta = thetaOf(s.terms, set.parameters, values, 1, false);
+    if (theta === undefined) return undefined;
+    const beta = set.parameters.filter((p) => p.kind === "beta").map((p) => values[set.parameters.indexOf(p)]!);
+    let r: { deviance: number; gradient?: number[] };
+    try {
+      r = fit.nAGQ > 1 ? glmerAgqDeviance(s, theta, beta, fit.nAGQ, { gradient: true }) : glmerDeviance(s, theta, beta, 1, { gradient: true });
+    } catch {
+      return undefined;
+    }
+    const g = r.gradient!;
+    const out = set.parameters.map((p, i) => {
+      if (p.kind === "beta") return g[nTheta + p.beta!]!;
+      const term = s.terms[p.term!]!;
+      if (term.columns.length === 1) return g[term.thetaOffset]!;
+      const h = 1e-7 * Math.max(1, Math.abs(values[i]!));
+      const at = (d: number): number[] | undefined => {
+        const v = values.slice();
+        v[i] = values[i]! + d;
+        return thetaOf(s.terms, set.parameters, v, 1, false);
+      };
+      const plus = at(h);
+      const minus = at(-h);
+      const centre = theta;
+      if (plus === undefined && minus === undefined) return NaN;
+      let sum = 0;
+      for (let k = 0; k < nTheta; k++) {
+        const d = plus !== undefined && minus !== undefined ? (plus[k]! - minus[k]!) / (2 * h) : plus !== undefined ? (plus[k]! - centre[k]!) / h : (centre[k]! - minus![k]!) / h;
+        sum += g[k]! * d;
+      }
+      return sum;
+    });
+    return { f: r.deviance, g: out };
+  };
   const profile = (): { lower: number[]; upper: number[] } =>
-    profileIntervals("glmer", set.parameters, evaluate, selected, level, parameterScales, new Map(), warnings);
+    profileIntervals("glmer", set.parameters, evaluate, selected, level, parameterScales, new Map(), warnings, gradientOf);
   const standardErrors = set.parameters.map((p) => (p.kind === "beta" ? fit.coefTable.stdError[p.beta!]! : NaN));
   const result = finish(set.parameters, names, selected, level, method, profile, standardErrors, warnings);
   if (withSigma !== undefined && selectedFull.includes(sigmaAt)) {

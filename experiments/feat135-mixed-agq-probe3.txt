@@ -1,0 +1,2 @@
+period2 upper: zeta(before) 1.959949112 zeta(after) 1.959946899 (target 1.959963985)
+(Intercept) upper: zeta(before) 1.959975248 zeta(after) 1.959973035

@@ -292,6 +292,8 @@ function newDataDesign(
   if (typeof newdata !== "object" || newdata === null || Array.isArray(newdata)) throw new TypeError("newdata must be a data frame (an object of columns)");
   const rows = mixedNewRows(fit, generalised, newdata);
   const n = rows.x.length;
+  // (R's error for newdata without rows: its grouping factors have no levels; experiments/feat135-mixed-edge1.txt)
+  if (n === 0) throw new RangeError(`Invalid grouping factor specification, ${s.groups[s.terms[0]!.group]!.name}`);
   const fixed = rows.x.map((row, i) => row.reduce((sum, v, k) => sum + v * beta[k]!, rows.offset[i]!));
   const terms = s.terms.map((term, ti): TermRows => {
     const fitLevels = new Map(s.groups[term.group]!.levels.map((l, j) => [l, j]));

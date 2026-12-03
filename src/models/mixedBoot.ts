@@ -72,7 +72,7 @@ function replicateCount(value: unknown): number {
   const n = value ?? 1;
   if (typeof n !== "number" || !Number.isFinite(n)) throw new TypeError("nsim must be a finite number");
   const k = Math.trunc(n);
-  if (k < 1) throw new RangeError("nsim must be a positive integer");
+  if (k < 1) throw new RangeError("(nsim <- as.integer(nsim[1])) > 0 is not TRUE");
   return k;
 }
 
@@ -310,7 +310,8 @@ export const EXTREME_ORDER_WARNING = "extreme order statistics used as endpoints
  */
 export function bootInterval(t0: number, replicates: readonly number[], level: number, type: MixedBootType, warnings: string[]): [number, number] {
   const t = replicates.filter((v) => Number.isFinite(v));
-  if (t.length === 0 || !Number.isFinite(t0)) return [NaN, NaN];
+  // (fewer than two replicates: R's intervals are NA, without a warning; experiments/feat135-mixed-edge1.txt)
+  if (t.length < 2 || !Number.isFinite(t0)) return [NaN, NaN];
   const alpha = (1 - level) / 2;
   if (type === "norm") {
     if (!(alpha >= 0 && alpha <= 1)) {

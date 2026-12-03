@@ -75,13 +75,16 @@ describe("confintGlmer: profile intervals with nAGQ > 1", () => {
   }
 });
 
-describe("confintGlmer: ζ at the nAGQ > 1 profile endpoints by offset refits", () => {
+describe("confintGlmer: ζ at the profile endpoints by offset refits", () => {
   // The fixed effect held at an endpoint by an offset, the other parameters refitted by glmer (another code path than
-  // the profile's minimisation): the likelihood-ratio root must be ±z.
+  // the profile's minimisation; both exact optima): the likelihood-ratio root must be ±z. (R's offset refits of the
+  // Laplace fit are off by 1.5e-5 in ζ at both rStats.js's endpoint and R's: lme4's Laplace deviance is not evaluated
+  // at the exact mode, D0555; experiments/feat135-mixed-agq-probe3.txt)
   const z = qnorm(0.975) as number;
   const cases: [string, string, (d: DataFrame) => number[], string][] = [
     ["bernoulli-agq3", "x", (d) => d.x as number[], "y ~ 1 + (1 | g)"],
     ["poisson-agq7", "x", (d) => d.x as number[], "y ~ 1 + (1 | g)"],
+    ["cbpp-laplace", "period2", (d) => (d.period as string[]).map((p) => (p === "2" ? 1 : 0)), "cbind(incidence, failures) ~ p3 + p4 + (1 | herd)"],
     ["cbpp-agq5", "period2", (d) => (d.period as string[]).map((p) => (p === "2" ? 1 : 0)), "cbind(incidence, failures) ~ p3 + p4 + (1 | herd)"],
   ];
   for (const [id, name, column, reduced] of cases) {
@@ -98,7 +101,7 @@ describe("confintGlmer: ζ at the nAGQ > 1 profile endpoints by offset refits", 
       for (const [endpoint, sign] of [[ci.lower[0]!, -1], [ci.upper[0]!, 1]] as const) {
         const held = glmer(reduced, data, { family: c.family, nAGQ: c.nAGQ, offset: col.map((v) => v * endpoint) });
         const zeta = Math.sign(endpoint - fit.fixef[at]!) * Math.sqrt(-2 * held.logLik + 2 * fit.logLik);
-        expect(Math.abs(zeta - sign * z)).toBeLessThan(1e-6);
+        expect(Math.abs(zeta - sign * z)).toBeLessThan(1e-8);
       }
     }, 120_000);
   }
