@@ -2210,9 +2210,9 @@
     "ja": "差 AUC₁ − AUC₂ の対立仮説です。既定は `\"two.sided\"`。"
   },
   "RocTestOptions.bootN#summary": {
-    "hash": "e439cc398d6e",
-    "en": "Number of bootstrap replicates. Default `2000`.",
-    "ja": "ブートストラップの反復回数。既定は `2000`。"
+    "hash": "8a17dfa33d9c",
+    "en": "Number of bootstrap replicates (Venkatraman's test: of permutations). Default `2000`.",
+    "ja": "ブートストラップの反復回数 (Venkatraman の検定では置換の回数)。既定は `2000`。"
   },
   "RocTestOptions.bootStratified#summary": {
     "hash": "f945f85cd9c2",
@@ -2245,9 +2245,9 @@
     "ja": "応答と 2 つの説明変数を指定する場合は、対照と症例の水準です ({@link RocOptions} を参照)。"
   },
   "RocTestOptions.method#summary": {
-    "hash": "4b15c8bfcf72",
-    "en": "`\"delong\"` (default), `\"bootstrap\"` (the default with a partial AUC), `\"specificity\"` (the sensitivities at a\nspecificity) or `\"sensitivity\"` (the specificities at a sensitivity), both by the bootstrap (Pepe et al. 2009);\nabbreviations are accepted.",
-    "ja": "`\"delong\"` (既定)、`\"bootstrap\"` (部分 AUC の場合の既定)、`\"specificity\"` (特異度における感度)、または `\"sensitivity\"` (感度における特異度) です。後の 2 つは、どちらもブートストラップによります (Pepe et al. 2009)。省略形も受け付けます。"
+    "hash": "784e4d79a754",
+    "en": "`\"delong\"` (default), `\"bootstrap\"` (the default with a partial AUC), `\"venkatraman\"` (the permutation test of\nthe whole curves, two-sided only), `\"specificity\"` (the sensitivities at a specificity) or `\"sensitivity\"` (the\nspecificities at a sensitivity), both by the bootstrap (Pepe et al. 2009); abbreviations are accepted.",
+    "ja": "`\"delong\"` (既定)、`\"bootstrap\"` (部分 AUC の場合の既定)、`\"venkatraman\"` (曲線全体の置換検定。両側のみ)、`\"specificity\"` (特異度における感度)、または `\"sensitivity\"` (感度における特異度) です。最後の 2 つは、どちらもブートストラップによります (Pepe et al. 2009)。省略形も受け付けます。"
   },
   "RocTestOptions.paired#summary": {
     "hash": "83225fa93193",
@@ -4345,9 +4345,9 @@
     "ja": "2 つ目の曲線です。"
   },
   "rocTest(0)#summary": {
-    "hash": "f6cf2b3d34e9",
-    "en": "Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap. Equivalent to\n`pROC::roc.test()` in R.\n\nCurves from the same response are paired, as pROC pairs them (identical responses; where a predictor is missing,\nboth curves are rebuilt on the observations where neither is). Paired DeLong: Z = (θ₁ − θ₂)/σ with σ² from the\nplacements' covariances (DeLong, DeLong and Clarke-Pearson 1988), Z = 0 when both are 0, and the interval θ₁ − θ₂ ∓\nzσ. Unpaired DeLong: D = (θ₁ − θ₂)/√(S₁ + S₂) on pROC's Welch-Satterthwaite degrees of freedom (when both variances\nare 0, D = 0 with p-value 1 if the AUCs are equal, and the degrees of freedom are NaN). Bootstrap: D = (AUC₁ −\nAUC₂)/sd of the resampled differences, with R's random stream. DeLong's method needs at least two controls and two\ncases in each curve, as does the stratified bootstrap. The method is DeLong's unless given (pROC switches to the\nbootstrap silently for curves of different directions; here DeLong's test gives pROC's warning).",
-    "ja": "DeLong の方法またはブートストラップで、2 つの ROC 曲線の下の面積の差を検定します。\nR の `pROC::roc.test()` と同等です。\n\n同じ応答から得た曲線は、pROC と同じく対応があるものとして扱います (応答が同一で、説明変数に欠測値がある場合は、\nどちらの曲線も、どちらの説明変数も欠測でない観測値から作り直します)。対応のある DeLong: Z = (θ₁ − θ₂)/σ で、\nσ² は placement の共分散 (DeLong, DeLong and Clarke-Pearson 1988) から求めます。両方が 0 のときは Z = 0 で、区間は θ₁ − θ₂ ∓\nzσ です。対応のない DeLong: D = (θ₁ − θ₂)/√(S₁ + S₂) で、自由度は pROC の Welch-Satterthwaite の自由度です (両方の分散が\n0 の場合、AUC が等しければ D = 0 で p 値は 1、自由度は NaN です)。ブートストラップ: D = (AUC₁ −\nAUC₂)/再標本化した差の標準偏差で、R の乱数ストリームを使います。DeLong の方法では、各曲線に対照と\n症例が 2 つ以上必要です。層別ブートストラップも同じです。方法は、指定がない限り DeLong です (pROC は、向きの異なる曲線では黙って\nブートストラップに切り替えます。ここでは DeLong の検定となり、pROC の警告が出ます)。"
+    "hash": "7728fc7eeb55",
+    "en": "Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap, or the difference of\nthe curves by Venkatraman's permutation test. Equivalent to\n`pROC::roc.test()` in R.\n\nCurves from the same response are paired, as pROC pairs them (identical responses; where a predictor is missing,\nboth curves are rebuilt on the observations where neither is). Paired DeLong: Z = (θ₁ − θ₂)/σ with σ² from the\nplacements' covariances (DeLong, DeLong and Clarke-Pearson 1988), Z = 0 when both are 0, and the interval θ₁ − θ₂ ∓\nzσ. Unpaired DeLong: D = (θ₁ − θ₂)/√(S₁ + S₂) on pROC's Welch-Satterthwaite degrees of freedom (when both variances\nare 0, D = 0 with p-value 1 if the AUCs are equal, and the degrees of freedom are NaN). Bootstrap: D = (AUC₁ −\nAUC₂)/sd of the resampled differences, with R's random stream. Venkatraman's tests compare the whole curves\n(Venkatraman and Begg 1996 for paired curves: E = Σ_k |errors of predictor 2 − errors of predictor 1| at every rank\ncut; Venkatraman 2000 for unpaired ones: the area between the curves of misclassification rates), with `bootN`\npermutations drawn as pROC draws them (statistic E, p-value the share of permutations with E* ≥ E; the estimate\nstays the AUCs). The unpaired test pools the proportion of cases as (m₁ + m₂)/(N₁ + N₂) (pROC: (m₁ + m₂)/(2 N₁)).\nDeLong's method needs at least two controls and two\ncases in each curve, as does the stratified bootstrap. The method is DeLong's unless given (pROC switches to the\nbootstrap silently for curves of different directions; here DeLong's test gives pROC's warning).",
+    "ja": "DeLong の方法またはブートストラップで 2 つの ROC 曲線の下の面積の差を、または Venkatraman の置換検定で曲線の差を検定します。\nR の `pROC::roc.test()` と同等です。\n\n同じ応答から得た曲線は、pROC と同じく対応があるものとして扱います (応答が同一で、説明変数に欠測値がある場合は、\nどちらの曲線も、どちらの説明変数も欠測でない観測値から作り直します)。対応のある DeLong: Z = (θ₁ − θ₂)/σ で、\nσ² は placement の共分散 (DeLong, DeLong and Clarke-Pearson 1988) から求めます。両方が 0 のときは Z = 0 で、区間は θ₁ − θ₂ ∓\nzσ です。対応のない DeLong: D = (θ₁ − θ₂)/√(S₁ + S₂) で、自由度は pROC の Welch-Satterthwaite の自由度です (両方の分散が\n0 の場合、AUC が等しければ D = 0 で p 値は 1、自由度は NaN です)。ブートストラップ: D = (AUC₁ −\nAUC₂)/再標本化した差の標準偏差で、R の乱数ストリームを使います。Venkatraman の検定は曲線全体を比べます\n(対応のある曲線には Venkatraman and Begg 1996: E = Σ_k |説明変数 2 の誤分類数 − 説明変数 1 の誤分類数| をすべての順位の区切りで、\n対応のない曲線には Venkatraman 2000: 誤分類率の曲線の間の面積)。`bootN` 回の置換は pROC と同じく引きます\n(統計量は E、p 値は E* ≥ E となる置換の割合。推定値は AUC のままです)。対応のない検定は症例の割合を (m₁ + m₂)/(N₁ + N₂) でまとめます (pROC: (m₁ + m₂)/(2 N₁))。\nDeLong の方法では、各曲線に対照と\n症例が 2 つ以上必要です。層別ブートストラップも同じです。方法は、指定がない限り DeLong です (pROC は、向きの異なる曲線では黙って\nブートストラップに切り替えます。ここでは DeLong の検定となり、pROC の警告が出ます)。"
   },
   "rocTest(1)#@param options": {
     "hash": "1cd76a84c12f",

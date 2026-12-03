@@ -36,3 +36,14 @@ output of public functions and papers only (no source of R or of the packages).
    "infinite argument in coxph.wtest"; × 1e-200: R gives NA coefficients); crr with a covariate × 1e-150 gives the
    coefficient 0 in R and in rStats.js (the right one is 1.289e150), two covariates × 1e150 a singular system in
    rStats.js.
+
+## 2026-12-03 pROC: Venkatraman's tests
+
+10. Implemented section 6.3 of roc-behaviour.md as written: the existing fixture `rocTestBoot` (cases 2-3, 6-7 paired;
+    10-11 unpaired) matched at once for the paired test (statistic, p-value, `next`); the unpaired one matched only
+    with pROC's pooled proportion (m₁ + m₂)/(2 N₁) (checked by switching the proportion).
+11. `oracle/rocvenkatraman.R` → `rocVenkatraman` (17 cases). First run: every unpaired case warned about different
+    directions and the script's own reference, which oriented the predictors by the directions, missed pROC by 0.24.
+    `feat135-diag-venk1.R` (`.txt`): curve 2's automatic direction was ">"; forcing "<" on both gave the same
+    statistic: pROC ranks the raw predictors. With raw predictors the script's reference reproduces pROC exactly
+    (refCheck 0) and rStats.js matches all 17 cases (unequal unpaired sizes against the reference).

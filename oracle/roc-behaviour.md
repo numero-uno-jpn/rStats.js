@@ -521,3 +521,31 @@ Decided by the user on 2026-11-09. Binding; they override the recommendations ab
   "exact" computed with qbeta directly (the `reference`), "wilson" and "jeffreys" via binomCI where the formulas
   agree, LR by the log method; zero cells as epiR (Inf/NaN limits, documented); an option `prevalence` giving
   PPV/NPV at an external prevalence (estimate only). No Youden/NND intervals.
+
+## 1.35.0: Venkatraman's tests
+
+Section 6.3 confirmed and implemented (fixtures `rocTestBoot`, cases 2-3, 6-7, 10-11, and `rocVenkatraman`, 17 cases,
+`oracle/rocvenkatraman.R`; probe `experiments/feat135-diag-venk1.R`):
+
+- The algorithm of 6.3 reproduces pROC exactly (statistic, the permutation count and the random stream after the
+  call), paired and unpaired, with the observations in their order (c(controls, cases) for curves given as controls
+  and cases) and `rank(ties.method = "first")`.
+- **pROC ranks the predictors as they are, whatever the curves' directions** (with direction ">" forced on both, or
+  "<" on both, the statistic is the same; with different directions it warns `Venkatraman's test should not be applied
+  to ROC curves with different directions.` and the statistic compares one curve with the mirror image of the other).
+  With equal directions the raw and the oriented ranks give the same E.
+- The unpaired pooled proportion of cases is (m₁ + m₂)/(2 N₁) in pROC (Easy to get wrong 10): with N₁ ≠ N₂ the
+  statistic depends on which curve is first (0.1920 and 0.1639 for the two orders of one pair; the right proportion
+  gives 0.1866 for both). This script's own implementation of the unpaired test, with pROC's proportion, reproduces
+  pROC's values exactly (`refCheck` 0); with (m₁ + m₂)/(N₁ + N₂) it gives the reference.
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): decision 9 changes to **both tests supported**:
+1. `rocTest(..., { method: "venkatraman", bootN })` with pROC's draws (R's random stream); result: statistic E,
+   parameter boot.n, the p-value #(E* ≥ E)/bootN, pROC's null value name; the estimate keeps the two AUCs (pROC
+   reports none). Two-sided only and no partial AUC (pROC's errors).
+2. The unpaired pooled proportion (m₁ + m₂)/(N₁ + N₂), not pROC's (NEW-diag-2; equal to pROC's when N₁ = N₂).
+3. The predictors as they are (pROC's ranks) with pROC's warning for different directions (recommended: R's
+   behaviour is a defined and warned choice, not a numerical error; the alternative would orient each predictor by its
+   curve's direction and compare the curves as drawn).
