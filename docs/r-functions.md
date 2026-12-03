@@ -517,6 +517,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `DescTools::BinomDiffCI()` | `binomDiffCI` | Confidence interval for the difference p1 - p2 of two independent proportions x1/n1 and x2/n2. |
 | `DescTools::BinomRatioCI()` | `binomRatioCI` | Confidence interval for the ratio p1/p2 of two independent proportions x1/n1 and x2/n2. |
 | `BlandAltmanLeh::bland.altman.stats()` | `blandAltman` | Bland-Altman analysis of two methods of measurement: the mean difference, the limits of agreement and their confidence intervals. |
+| `TOSTER::boot_t_TOST()` | `bootTTOST` | Two one-sided tests of equivalence, or minimal-effect tests, by the bootstrap of the t statistic, for one sample, two samples or paired samples, with bootstrap intervals of the raw effect and of the standardised mean difference. |
 | `lawstat::brunner.munzel.test()` | `brunnerMunzelTest` | Brunner-Munzel test that two samples have the relative effect P(X < Y) + P(X = Y)/2 = 1/2, without assuming equal variances or shapes. |
 | `chisq.test()` | `chisqTest` | Pearson's chi-squared test. |
 | `pROC::ci.auc()` | `ciAuc` | Confidence interval of the area under a ROC curve, by DeLong's method or the bootstrap. |

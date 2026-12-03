@@ -379,6 +379,211 @@
     "en": "Correlation of the two tests in the controls.",
     "ja": "対照での 2 つの検査の相関です。"
   },
+  "BootTTOSTOptions#summary": {
+    "hash": "ec17d3f0a573",
+    "en": "Options for {@link bootTTOST}: the bounds and t tests of {@link tTOST} (without `smdCi`) and the bootstrap's. The\nequivalence bounds are required: `eqb`, or `lowEqbound` and `highEqbound`.",
+    "ja": "{@link bootTTOST} のオプションです。{@link tTOST} の限界と t 検定のオプション (`smdCi` を除く) と、ブートストラップのオプションです。\n同等性の限界は必須です。`eqb`、または `lowEqbound` と `highEqbound` を指定します。"
+  },
+  "BootTTOSTOptions.R#summary": {
+    "hash": "25a05cab81ef",
+    "en": "The number of bootstrap replicates, an integer from 2 to 2^24. Default `1999`.",
+    "ja": "ブートストラップの反復の数です。2 から 2^24 の整数です。既定は `1999`。"
+  },
+  "BootTTOSTOptions.alpha#summary": {
+    "hash": "b8841684b6f7",
+    "en": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+    "ja": "各片側検定の有意水準です。(0, 0.5) の範囲で指定します。区間は 1 − 2 alpha の区間です。既定は `0.05`。"
+  },
+  "BootTTOSTOptions.biasCorrection#summary": {
+    "hash": "c1fecbb8d326",
+    "en": "Hedges' small-sample correction J of the standardised difference (g instead of d). Default `true`.",
+    "ja": "標準化した差に対する Hedges の小標本補正 J です (d ではなく g を使います)。既定は `true`。"
+  },
+  "BootTTOSTOptions.bootCi#summary": {
+    "hash": "48daae569a69",
+    "en": "The bootstrap interval of the raw effect and of the standardised difference: `\"stud\"` (default, studentized),\n`\"basic\"` or `\"perc\"` (percentile).",
+    "ja": "生の効果と標準化した差のブートストラップ区間です。`\"stud\"` (既定、スチューデント化)、\n`\"basic\"`、`\"perc\"` (パーセンタイル) のいずれかです。"
+  },
+  "BootTTOSTOptions.eqb#summary": {
+    "hash": "0ae4f54101b1",
+    "en": "The bounds: a number `e` for `(-|e|, |e|)`, or two numbers `[low, high]` (in either order).",
+    "ja": "同等性の限界です。数値 `e` なら `(-|e|, |e|)`、2 つの数値 `[low, high]` (順序は問いません) です。"
+  },
+  "BootTTOSTOptions.eqboundType#summary": {
+    "hash": "f973ada09cda",
+    "en": "`\"raw\"` (default): the bounds are in the units of the data; `\"SMD\"`: in units of the standardised difference.",
+    "ja": "`\"raw\"` (既定): 限界はデータの単位です。`\"SMD\"`: 限界は標準化した差の単位です。"
+  },
+  "BootTTOSTOptions.glass#summary": {
+    "hash": "48ec37b390a3",
+    "en": "`\"glass1\"` or `\"glass2\"`: Glass's delta, standardised by the SD of the first or second sample.",
+    "ja": "`\"glass1\"` または `\"glass2\"` (Glass の delta) です。1 つ目または 2 つ目の標本の標準偏差で標準化します。"
+  },
+  "BootTTOSTOptions.highEqbound#summary": {
+    "hash": "65011dec8c7b",
+    "en": "The upper bound (with `lowEqbound`, where `eqb` is not given).",
+    "ja": "上限の限界です (`eqb` を指定しないときに `lowEqbound` と組み合わせます)。"
+  },
+  "BootTTOSTOptions.hypothesis#summary": {
+    "hash": "626c1ad0dee4",
+    "en": "`\"EQU\"` (default): equivalence, the effect lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+    "ja": "`\"EQU\"` (既定): 同等性。効果が限界の内側にあります。`\"MET\"`: 最小効果。効果が限界の外側にあります。"
+  },
+  "BootTTOSTOptions.lowEqbound#summary": {
+    "hash": "724ccf79912f",
+    "en": "The lower bound (with `highEqbound`, where `eqb` is not given).",
+    "ja": "下限の限界です (`eqb` を指定しないときに `highEqbound` と組み合わせます)。"
+  },
+  "BootTTOSTOptions.mu#summary": {
+    "hash": "15ec83087d85",
+    "en": "The difference (or mean) of the two-sided test (the `tTest` row), subtracted from the effect. Default `0`.",
+    "ja": "両側検定 (`tTest` の行) の差 (または平均) です。効果から差し引かれます。既定は `0`。"
+  },
+  "BootTTOSTOptions.paired#summary": {
+    "hash": "739aa0cb30a4",
+    "en": "Paired samples (the pairs are resampled together). Default `false`.",
+    "ja": "対応のある標本です (対をまとめて再標本します)。既定は `false`。"
+  },
+  "BootTTOSTOptions.rmCorrection#summary": {
+    "hash": "cb2956aef540",
+    "en": "Paired samples: standardise by the SD of the differences over sqrt(2(1 − r)) (d_rm). Default `false`.",
+    "ja": "対応のある標本: 差の標準偏差を sqrt(2(1 − r)) で割って標準化します (d_rm)。既定は `false`。"
+  },
+  "BootTTOSTOptions.varEqual#summary": {
+    "hash": "d75b67936314",
+    "en": "Two samples: pooled variance (Student's t) instead of Welch's, in the observed and the resampled t. Default `false`.",
+    "ja": "2 標本の場合に、観測の t と再標本の t の両方で、Welch の代わりに併合分散を使います (Student の t)。既定は `false`。"
+  },
+  "BootTTOSTResult#summary": {
+    "hash": "bdcdc6756f9f",
+    "en": "Result of {@link bootTTOST}.",
+    "ja": "{@link bootTTOST} の結果です。"
+  },
+  "BootTTOSTResult.R#summary": {
+    "hash": "0193dfab0896",
+    "en": "The number of replicates.",
+    "ja": "反復の数です。"
+  },
+  "BootTTOSTResult.boot#summary": {
+    "hash": "4f58237c6fc2",
+    "en": "The bootstrap replicates of the raw effect and of the standardised difference.",
+    "ja": "生の効果と標準化した差のブートストラップの反復値です。"
+  },
+  "BootTTOSTResult.boot.raw#summary": {
+    "hash": "031030c872f7",
+    "en": "The difference minus `mu` of each resample.",
+    "ja": "各再標本の、差から `mu` を引いた値です。"
+  },
+  "BootTTOSTResult.boot.smd#summary": {
+    "hash": "53f6b0b6da43",
+    "en": "The standardised difference of each resample.",
+    "ja": "各再標本の標準化した差です。"
+  },
+  "BootTTOSTResult.bootCi#summary": {
+    "hash": "eeb1d469d0d7",
+    "en": "The interval type: `\"stud\"`, `\"basic\"` or `\"perc\"`.",
+    "ja": "区間の種類です。`\"stud\"`、`\"basic\"`、`\"perc\"` のいずれかです。"
+  },
+  "BootTTOSTResult.bounds#summary": {
+    "hash": "4d060699c3d0",
+    "en": "The bounds `[low, high]` in the units of the data (`raw`) and of the standardised difference (`smd`).",
+    "ja": "限界 `[low, high]` です。データの単位 (`raw`) と、標準化した差の単位 (`smd`) で示します。"
+  },
+  "BootTTOSTResult.bounds.raw#summary": {
+    "hash": "2951fbd1bf46",
+    "en": "`[low, high]` in the units of the data.",
+    "ja": "データの単位での `[low, high]` です。"
+  },
+  "BootTTOSTResult.bounds.smd#summary": {
+    "hash": "b2ad803fa384",
+    "en": "`[low, high]` in the units of the standardised difference.",
+    "ja": "標準化した差の単位での `[low, high]` です。"
+  },
+  "BootTTOSTResult.confLevel#summary": {
+    "hash": "2e608421c7db",
+    "en": "`1 - 2 alpha`.",
+    "ja": "`1 - 2 alpha`。"
+  },
+  "BootTTOSTResult.hypothesis#summary": {
+    "hash": "f50305eb87b5",
+    "en": "`\"EQU\"` or `\"MET\"`.",
+    "ja": "`\"EQU\"` または `\"MET\"` です。"
+  },
+  "BootTTOSTResult.lower#summary": {
+    "hash": "7cf247d87d97",
+    "en": "The test of the lower bound (alternative \"greater\" for EQU, \"less\" for MET): t, SE and df of the t test, bootstrap p-value.",
+    "ja": "下限の検定です (対立仮説は EQU では \"greater\"、MET では \"less\")。t 検定の t、標準誤差、自由度と、ブートストラップの p 値です。"
+  },
+  "BootTTOSTResult.method#summary": {
+    "hash": "954814c341e2",
+    "en": "`\"Bootstrapped \"` followed by the t test's method (`\"Bootstrapped Welch Two Sample t-test\"`, ...).",
+    "ja": "`\"Bootstrapped \"` に t 検定の方法を続けたものです (`\"Bootstrapped Welch Two Sample t-test\"` など)。"
+  },
+  "BootTTOSTResult.pValue#summary": {
+    "hash": "ff5626c196bb",
+    "en": "The p-value of the TOST: the larger (EQU) or the smaller (MET) of the p-values of `lower` and `upper`.",
+    "ja": "TOST の p 値です。`lower` と `upper` の p 値のうち、大きいほう (EQU) または小さいほう (MET) です。"
+  },
+  "BootTTOSTResult.raw#summary": {
+    "hash": "05f89c3bceb7",
+    "en": "The raw effect, the difference minus `mu`: estimate, bootstrap standard error and 1 − 2 alpha bootstrap interval.",
+    "ja": "生の効果 (差から `mu` を引いたもの) です。推定値、ブートストラップの標準誤差、1 − 2 alpha のブートストラップ区間を含みます。"
+  },
+  "BootTTOSTResult.raw.confInt#summary": {
+    "hash": "44b7f08fd81a",
+    "en": "Its 1 − 2 alpha bootstrap interval.",
+    "ja": "その 1 − 2 alpha のブートストラップ区間です。"
+  },
+  "BootTTOSTResult.raw.estimate#summary": {
+    "hash": "96d2121af2cf",
+    "en": "The difference minus `mu`.",
+    "ja": "差から `mu` を引いた値です。"
+  },
+  "BootTTOSTResult.raw.se#summary": {
+    "hash": "464fa8f5ad38",
+    "en": "The standard deviation of the replicates `boot.raw`.",
+    "ja": "反復値 `boot.raw` の標準偏差です。"
+  },
+  "BootTTOSTResult.smd#summary": {
+    "hash": "75f17d862b7e",
+    "en": "The standardised mean difference (as {@link tTOST}'s): label, estimate, bootstrap standard error and interval.",
+    "ja": "標準化平均差 ({@link tTOST} と同じもの) です。ラベル、推定値、ブートストラップの標準誤差と区間を含みます。"
+  },
+  "BootTTOSTResult.smd.confInt#summary": {
+    "hash": "44b7f08fd81a",
+    "en": "Its 1 − 2 alpha bootstrap interval.",
+    "ja": "その 1 − 2 alpha のブートストラップ区間です。"
+  },
+  "BootTTOSTResult.smd.estimate#summary": {
+    "hash": "890b654fcc31",
+    "en": "The estimate.",
+    "ja": "推定値です。"
+  },
+  "BootTTOSTResult.smd.label#summary": {
+    "hash": "dccda37dff3a",
+    "en": "The name of the standardised difference, such as `\"Hedges's g(av)\"`.",
+    "ja": "標準化した差の名前です。例: `\"Hedges's g(av)\"`。"
+  },
+  "BootTTOSTResult.smd.se#summary": {
+    "hash": "ac9ab8b74a0b",
+    "en": "The standard deviation of the replicates `boot.smd`.",
+    "ja": "反復値 `boot.smd` の標準偏差です。"
+  },
+  "BootTTOSTResult.tTest#summary": {
+    "hash": "6609b0f5381e",
+    "en": "The two-sided test against `mu`: the t statistic, standard error and df of the t test, the bootstrap p-value.",
+    "ja": "`mu` に対する両側検定です。t 検定の t 統計量、標準誤差、自由度と、ブートストラップの p 値です。"
+  },
+  "BootTTOSTResult.upper#summary": {
+    "hash": "9fae35a5b3c4",
+    "en": "The test of the upper bound (alternative \"less\" for EQU, \"greater\" for MET): t, SE and df of the t test, bootstrap p-value.",
+    "ja": "上限の検定です (対立仮説は EQU では \"less\"、MET では \"greater\")。t 検定の t、標準誤差、自由度と、ブートストラップの p 値です。"
+  },
+  "BootTTOSTResult.warnings#summary": {
+    "hash": "fe4417bb507f",
+    "en": "TOSTER's notes and the bootstrap's warnings.",
+    "ja": "TOSTER の注記と、ブートストラップの警告です。"
+  },
   "BoschlooTestOptions#summary": {
     "hash": "cf228dea224d",
     "en": "Options for {@link boschlooTest}.",
@@ -3743,6 +3948,41 @@
     "hash": "0959ea58883a",
     "en": "Exact test of a simple null hypothesis about the probability of success in Bernoulli trials. Equivalent to R's\n`binom.test()`.",
     "ja": "ベルヌーイ試行の成功確率についての単純帰無仮説の正確検定です。R の\n`binom.test()` と同等です。"
+  },
+  "bootTTOST#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "bootTTOST#@param options": {
+    "hash": "83c255393e3f",
+    "en": "See {@link BootTTOSTOptions}; the bounds are required.",
+    "ja": "{@link BootTTOSTOptions} を参照してください。同等性の限界は必須です。"
+  },
+  "bootTTOST#@param x": {
+    "hash": "a3fad0c745c2",
+    "en": "Sample (NaN values are dropped; for paired samples, the pairs with a NaN).",
+    "ja": "標本です (NaN の値は除かれます。対応のある標本では、NaN を含む対を除きます)。"
+  },
+  "bootTTOST#@param y": {
+    "hash": "fe248a4ae4ef",
+    "en": "Second sample (omit for one sample).",
+    "ja": "2 つ目の標本です (1 標本の場合は省略します)。"
+  },
+  "bootTTOST#@returns": {
+    "hash": "73f5ab3c726f",
+    "en": "See {@link BootTTOSTResult}.",
+    "ja": "{@link BootTTOSTResult} を参照してください。"
+  },
+  "bootTTOST#@throws": {
+    "hash": "87682846c499",
+    "en": "The errors of {@link tTOST}; RangeError for an `R` that is not an integer from 2 to 2^24 or an unknown\n  `bootCi`.",
+    "ja": "{@link tTOST} のエラー。2 から 2^24 の整数でない `R`、または未知の\n  `bootCi` の場合は RangeError。"
+  },
+  "bootTTOST#summary": {
+    "hash": "bde80a4b927d",
+    "en": "Two one-sided tests (TOST) of equivalence, or minimal-effect tests, by the bootstrap of the t statistic, for one\nsample, two samples or paired samples, with bootstrap intervals of the raw effect and of the standardised mean\ndifference. Equivalent to `TOSTER::boot_t_TOST()` in R.\n\nThe observed tests are those of {@link tTOST} (the effect is the difference minus `mu`; Welch's, pooled with\n`varEqual`, paired or one-sample t): t0 against `mu`, tL and tU against the bounds. The resamples are drawn as\nTOSTER does, so that the same seed gives the same resamples as R: R × n draws of each sample at once with the\nreplicate b taking the draws b, b + R, b + 2R, ... (one and two samples; the second sample after the first), or n\ndraws of the pairs per replicate (paired). Each resample is moved to the null as in Efron and Tibshirani's algorithm\n16.2 (each group's mean replaced by the mean of both groups; for one sample and pairs, the mean subtracted) and\nstudentized by its own standard error: T* = (d* − d) / se*. The p-values are proportions of the R replicates: of\nT* > tL and T* < tU (EQU; reversed for MET) and 2 min(#(T* ≤ t0), #(T* > t0)) / R for the two-sided test.\n\nThe intervals (1 − 2 alpha) of the raw effect and of the standardised difference (that of tTOST with the\nstandard error of its `\"z\"` interval) are studentized (`\"stud\"`: the quantiles of (θ* − θ)/se* by interpolation on\nthe normal scale, Davison and Hinkley 1997, eq. 5.8), basic (the same quantiles of θ*) or percentile (`\"perc\"`:\ntype-7 quantiles of θ*), as TOSTER; the standard errors are the standard deviations of the replicates.\n\nDifferences from TOSTER (oracle/methodcomparison-behaviour.md, section 4.6): TOSTER computes each resample's\nvariance about its mean moved to the null instead of about its own mean, so that its statistic depends on the\nlocation of the data (one sample and pairs) or on the observed difference (two samples); rStats.js studentizes each\nresample by its own standard error (Efron and Tibshirani; pooled where `varEqual`, as TOSTER). The p-values\ntherefore differ from TOSTER's; the resamples, replicates and intervals are the same. As tTOST, `mu` is subtracted\neverywhere (TOSTER tests the bounds on the difference itself and gives the two-sample SMD of the difference plus\nmu); `glass` and `rmCorrection` apply to the standardised difference as in\ntTOST (TOSTER's boot_t_TOST ignores them); a replicate with no statistic (0/0: resamples with no spread whose\ndifference is the observed one) is left out of the p-values with a warning (TOSTER's t test fails); TOSTER's notes\nare warnings. With `mu` 0 and neither `glass` nor `rmCorrection` only the first applies.",
+    "ja": "t 統計量のブートストラップによる、同等性の 2 つの片側検定 (TOST)、または最小効果検定です (1 標本、2 標本、\n対応のある標本)。生の効果と標準化平均差のブートストラップ区間も求めます。R の `TOSTER::boot_t_TOST()` と同等です。\n\n観測の検定は {@link tTOST} のものです (効果は差から `mu` を引いたもの。Welch の t、`varEqual` では併合分散の t、\n対応のある t、または 1 標本の t)。t0 は `mu` に対する t、tL と tU は限界に対する t です。再標本は TOSTER と同じ方法で\n抽出するので、同じシードからは R と同じ再標本が得られます。各標本から R × n 個を一度に抽出し、反復 b は\nb、b + R、b + 2R、... 番目の抽出値を取ります (1 標本と 2 標本。2 つ目の標本は 1 つ目の後)。対応のある標本では、反復ごとに\n対を n 個抽出します。各再標本は Efron と Tibshirani のアルゴリズム 16.2 のように帰無仮説へ移し (各群の平均を両群の平均に\n置き換えます。1 標本と対では平均を引きます)、それ自身の標準誤差でスチューデント化します: T* = (d* − d) / se*。p 値は R 個の\n反復のうちの割合です。T* > tL と T* < tU の割合 (EQU。MET では逆)、両側検定では 2 min(#(T* ≤ t0), #(T* > t0)) / R です。\n\n生の効果と標準化した差 (tTOST のもので、標準誤差はその `\"z\"` の区間のもの) の区間 (1 − 2 alpha) は、\nスチューデント化 (`\"stud\"`: (θ* − θ)/se* の分位点を正規スコアの上で補間したもの。Davison と Hinkley 1997、式 5.8)、\nbasic (θ* の同じ分位点)、またはパーセンタイル (`\"perc\"`: θ* の type 7 の分位点) で、TOSTER と同じです。標準誤差は反復値の\n標準偏差です。\n\nTOSTER との違い (oracle/methodcomparison-behaviour.md の 4.6 節): TOSTER は各再標本の分散を、その再標本自身の平均ではなく、\n帰無仮説へ移した平均のまわりで計算します。そのため TOSTER の統計量は、データの位置 (1 標本と対) または観測の差 (2 標本) に\n依存します。rStats.js は各再標本をそれ自身の標準誤差でスチューデント化します (Efron と Tibshirani。`varEqual` では\nTOSTER と同じく併合)。したがって p 値は TOSTER と異なります。再標本、反復値、区間は同じです。tTOST と同じく、`mu` は\nどこでも差し引かれます (TOSTER は差そのものに対して限界を検定し、2 標本の SMD には差に mu を足したものを使います)。\n`glass` と `rmCorrection` は、tTOST と同じく標準化した差に適用されます (TOSTER の boot_t_TOST はこれらを無視します)。\n統計量が求まらない反復 (0/0: ばらつきがなく、差が観測の差に等しい再標本) は、警告を出して p 値から除きます (TOSTER では\nt 検定が失敗します)。TOSTER の注記は警告になります。`mu` が 0 で、`glass` も `rmCorrection` も指定しない場合は、最初の違いだけが\n当てはまります。"
   },
   "boschlooTest#@example": {
     "hash": "f2167be5edf2",

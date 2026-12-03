@@ -855,6 +855,7 @@
     "tsumTOST": [{ "test": "test/tTOST.test.ts", "fixture": "test/fixtures/tTOST.json" }],
     "tTest": [{ "test": "test/ttest.test.ts", "fixture": "test/fixtures/tTest.json" }],
     "tTOST": [{ "test": "test/tTOST.test.ts", "fixture": "test/fixtures/tTOST.json" }],
+    "bootTTOST": [{ "test": "test/bootTTOST.test.ts", "fixture": "test/fixtures/bootTTOST.json" }],
     "logTOST": [{ "test": "test/tosterExtra.test.ts", "fixture": "test/fixtures/tosterExtra.json" }],
     "wilcoxTOST": [{ "test": "test/tosterExtra.test.ts", "fixture": "test/fixtures/tosterExtra.json" }],
     "TukeyHSD": [{ "test": "test/anova.test.ts", "fixture": "test/fixtures/TukeyHSD.json" }],

@@ -56,8 +56,11 @@ export {
   type TsumTOSTStatistics,
 } from "../htest/tTOST.js";
 export {
+  bootTTOST,
   logTOST,
   wilcoxTOST,
+  type BootTTOSTOptions,
+  type BootTTOSTResult,
   type LogTOSTOptions,
   type LogTOSTResult,
   type WilcoxTOSTOptions,

@@ -675,8 +675,10 @@ recommended (the owner's confirmation pending).
 ## 4.6 (1.35.0) TOSTER's log_TOST, wilcox_TOST and boot_t_TOST
 
 Written from TOSTER's help pages (`log_TOST`, `wilcox_TOST`, `boot_t_TOST`, `boot_log_TOST`, `ses_calc`, `rbs`) and
-its output only (no R or package code; the vignette "robustTOST" that the help pages refer to was not read). Fixture
-`tosterExtra` (`oracle/tosterextra.R`, 50 cases); experiments `feat135-diag2-toster1.R` to `toster4.R`.
+its output only (no R or package code; for boot_t_TOST also the text of the vignette "robustTOST", diag3, and the
+steps described in words by an outside reader of the source, checked against the output). Fixtures `tosterExtra`
+(`oracle/tosterextra.R`, 50 cases) and `bootTTOST` (`oracle/boottost.R`); experiments `feat135-diag2-toster1.R` to
+`toster4.R`, `feat135-diag3-boot1.R`, and experiments/feat135-boottost-log.md.
 
 ### What the output shows
 
@@ -698,12 +700,28 @@ its output only (no R or package code; the vignette "robustTOST" that the help p
   (T+ − T−)/(n(n + 1)/2) of **y − x − mu** (paired) or of **−x** (one sample: `mu` ignored), with the mid-ranks of the
   absolute differences among all n including zeros (a zero takes a rank and counts for neither sum); interval with
   the SE sqrt(n(n + 1)(2n + 1)/6)/(n(n + 1)/2). cstat = (rb + 1)/2, odds = c/(1 − c). Matched on 50 cases.
-- **boot_t_TOST** (not implemented, see the log): the resamples are, per call, `matrix(sample(x, n1 B, TRUE), nrow =
-  B)` then the same for y (two samples), the same for x alone (one sample), and per replicate `sample(x − y, TRUE)`
-  (paired); `boot$raw` are the replicates' mean differences (matched to 2e-15), the Raw SE is `sd(raw)`, and the
-  percentile-type limits come from the boot package's `norm.inter` (its warning `extreme order statistics used as
-  endpoints` shows). The p-values are counts over B (multiples of 1/B), but no candidate (Efron and Tibshirani's
-  studentized statistic, the raw distribution over the observed SE, one- or two-sided counts) matched all designs.
+- **boot_t_TOST** (implemented as `bootTTOST`; fixture `bootTTOST`, `oracle/boottost.R`; experiments/feat135-boottost-log.md).
+  The steps were described in words by an outside reader of TOSTER's source (experiments/feat135-boottost-chatgpt-answer.md;
+  the implementer read no code) and each was taken only after R's output agreed. The resamples are, per call,
+  `matrix(sample(x, n1 R, TRUE), nrow = R)` then the same for y (two samples), the same for x alone (one sample), and
+  n draws of the pairs per replicate (paired); `boot$raw` are the replicates' d* − mu, the Raw SE is `sd(boot$raw)`,
+  `boot$SMD` the resamples' standardised differences as t_TOST's with the SE of its `"z"` interval (of d* + mu, as
+  t_TOST). The TOST table's t, SE and df are t_TOST's. The p-values count the statistic T* against the observed t:
+  lower #(T* > tL)/R, upper #(T* < tU)/R (MET reversed), two-sided 2 min(#(T* ≤ t0), #(T* > t0))/R, denominator R, the
+  bounds not moved by mu, with **T* = (x̄c* − ȳc*)/sqrt(Σ(x* − x̄c*)²/((nx − 1)nx) + Σ(y* − ȳc*)²/((ny − 1)ny))**, x̄c* =
+  x̄* − x̄ + z̄ (z̄ the mean of both samples): the variance of each resample about its mean moved to the null, not about
+  its own mean (with var.equal the pooled form of these variances: the answer says Welch's, R disagrees at n 30 and
+  25). One sample and pairs: T* = M*/sqrt(Σ(z* − M*)²/((n − 1)n)), M* =
+  z̄* − z̄ (the answer's one-sample paragraph, the resample's own variance, does not match R; its paired form does).
+  Intervals at 1 − 2α: "stud" (θ − se q(1 − α), θ − se q(α), q the quantiles of (θ* − θ)/se* interpolated on the
+  normal scale, Davison and Hinkley 1997, eq. 5.8, with the extreme order statistic and boot's warning `extreme order
+  statistics used as endpoints` where the index floor((R + 1)p) is 0 or R), "basic" (2θ − q(1 − α), 2θ − q(α) of θ*),
+  "perc" (type-7 quantiles of θ* at α and 1 − α; the answer did not describe it); boot's warning also where (R + 1)α
+  is exactly 1 or R (R = 19 at α 0.05). `glass` and `rm_correction` are ignored (the SMD stays g(av) or g(z), its
+  bounds those of g); `eqbound_type = "SMD"` and `bias_correction` work as in t_TOST. The MET note appears whenever the
+  bounds of a MET test include 0 (two cases, where t_TOST's condition on the p-values does not hold). NA values are
+  dropped. R = 2 and 3 run with the diag2 data; R = 1 and 3 failed with the diag3 data (`'partial' index 0 outside
+  bounds`), and a resample with constant data stops t.test.
 
 ### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
 
@@ -721,14 +739,33 @@ its output only (no R or package code; the vignette "robustTOST" that the help p
    signed-rank rb is the opposite (of y − x − mu, or of −x). Recommended: rStats.js's convention, documented.
    Zeros keep their rank (as TOSTER).
 5. **"logodds"**: offered (the log of the odds and its interval; TOSTER fails).
-6. **boot_t_TOST**: left for later (the p-values could not be reconstructed from the output; see the log).
-   Second attempt (1.35.0 diag3, experiments/feat135-diag3-log.md 18-21), with the vignette "robustTOST" read (the
-   owner's permission relayed in the brief; its text only): the vignette's Efron-Tibshirani 16.2 statistic (resamples
-   of the null-shifted groups, studentized) gives the two-sample two-sided p (2 min of the counts) on every case, but
-   the bound tests' thresholds are slightly more extreme than the printed t (by 0.3-1% for two samples, 6-7% paired,
-   fixed across 60 seeds), and the one-sample statistic is not studentized that way. Still left out (recommended:
-   wait for a designed probe with few distinct replicates, or offer rStats.js's own percentile/studentized bootstrap
-   TOST without claiming TOSTER's p-values; the owner's decision).
+6. **boot_t_TOST** (first left out: diag2 and diag3; implemented after the outside reader's answer, see above):
+   `bootTTOST(x, y?, options)` in `/tests`, the options of tTOST without `smdCi` (`eqb`, `lowEqbound`, `highEqbound`,
+   `hypothesis`, `paired`, `varEqual`, `alpha`, `mu`, `eqboundType`, `biasCorrection`, `rmCorrection`, `glass`) and
+   `R` (default 1999, as TOSTER's name) and `bootCi` (`"stud"` default, `"basic"`, `"perc"`); the result has the shape
+   of tTOST's (the t, SE and df of the t tests with the bootstrap p-values; `raw` and `smd` with the bootstrap SE and
+   interval) and `boot` (`raw`, `smd`), `R`, `bootCi`.
+7. **The resampled statistic of the p-values**: (a) Efron and Tibshirani's studentized statistic (1993, algorithm 16.2,
+   which the vignette cites): each resample moved to the null and divided by its own standard error, T* = (d* − d)/se*,
+   with the pooled SE where `varEqual` (the same form as the observed t, and as TOSTER); (b) TOSTER's (above), which is not invariant to
+   the location of one sample or of pairs (adding c to the data and the bounds adds n(x̄ + c)²/(n − 1) to every
+   resample's variance: with the diag2 data, mean 5.5, bounds 5 and 6, the one-sample lower and upper p-values are 0 for each
+   of the oracle's 4 seeds where rStats.js's are 0 to 0.06)
+   and depends on the observed difference for two samples; (c) both, with an option. Recommended and done: (a), R's
+   error not imitated; TOSTER's statistic kept only as an internal choice of the core function for the tests against R
+   (not exported). The resamples, replicates, intervals and t tests are TOSTER's; only the p-values differ.
+8. **mu**: as tTOST (decisions 20-23): the bound tests of the difference minus mu, the raw replicates d* − mu (as
+   TOSTER), the SMD of d − mu (TOSTER: d + mu). With mu 0 equal to TOSTER apart from Choice 7.
+9. **Degenerate resamples**: a statistic of 0/0 (a resample with no spread whose difference equals the observed one)
+   is left out of the p-values (the denominator is the number of replicates with a statistic) with a warning; ±Infinity
+   (no spread, another difference) is counted; the quantiles of the intervals and the bootstrap SEs use the finite
+   replicates (as the answer's description of the normal-score quantile). TOSTER's t test stops on such a resample.
+10. **R** from 2 to 2^24 (TOSTER fails at 1 and, for some data, at 3); boot's warning `extreme order statistics used
+   as endpoints` as a warning (where R shows it); NaN values dropped (complete pairs) as tTOST and TOSTER; TOSTER's
+   notes as warnings, the MET note as TOSTER (whenever the bounds of a MET test include 0).
+11. **`glass` and `rmCorrection`**: TOSTER's boot_t_TOST accepts and ignores them. Recommended and done: applied to the
+   standardised difference and its replicates as in tTOST (the options exist in tTOST with the same meaning; ignoring
+   them silently would mislead). Alternative: refuse them.
 
 ## 3.4 (1.35.0) ICC with missing ratings
 
