@@ -1,0 +1,17 @@
+< > 0.7625 0.6106667 
+        E 
+0.1815048 
+[1] 0.02
+Warning message:
+In roc.test.roc(r1, r2, method = "venkatraman", boot.n = 150) :
+  Venkatraman's test should not be applied to ROC curves with different directions.
+        E 
+0.1815048 
+[1] -1.29 -0.48  0.97 -1.63 -1.96  0.08
+[1] 0 0 0 0 0 0
+[1] 0 1
+Warning message:
+In roc.test.roc(r3, r2, method = "venkatraman", boot.n = 150) :
+  Venkatraman's test should not be applied to ROC curves with different directions.
+        E 
+0.1815048 

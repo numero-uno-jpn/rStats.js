@@ -1,0 +1,307 @@
+survivalROC            package:survivalROC             R Documentation
+
+_T_i_m_e-_d_e_p_e_n_d_e_n_t _R_O_C _c_u_r_v_e _e_s_t_i_m_a_t_i_o_n _f_r_o_m _c_e_n_s_o_r_e_d _s_u_r_v_i_v_a_l _d_a_t_a
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function creates time-dependent ROC curve from censored
+     survival data using the Kaplan-Meier (KM) or Nearest Neighbor
+     Estimation (NNE) method of Heagerty, Lumley and Pepe, 2000
+
+_U_s_a_g_e:
+
+     survivalROC(Stime, status, marker, entry = NULL, predict.time, cut.values =
+     NULL, method = "NNE", lambda = NULL, span = NULL, window =
+     "symmetric")
+     
+_A_r_g_u_m_e_n_t_s:
+
+   Stime: Event time or censoring time for subjects
+
+  status: Indicator of status, 1 if death or event, 0 otherwise
+
+  marker: Predictor or marker value
+
+   entry: Entry time for the subjects
+
+predict.time: Time point of the ROC curve
+
+cut.values: marker values to use as a cut-off for calculation of
+          sensitivity and specificity
+
+  method: Method for fitting joint distribution of (marker,t), either
+          of KM or NNE, the default method is NNE
+
+  lambda: smoothing parameter for NNE
+
+    span: Span for the NNE, need either lambda or span for NNE
+
+  window: window for NNE, either of symmetric or asymmetric
+
+_D_e_t_a_i_l_s:
+
+     Suppose we have censored survival data along with a baseline
+     marker value and we want to see how well the marker predicts the
+     survival time for the subjects in the dataset. In particular,
+     suppose we have survival times in days and we want to see how well
+     the marker predicts the one-year survival (predict.time=365 days).
+     This function roc.KM.calc(), returns the unique marker values, TP
+     (True Positive), FP (False Positive), Kaplan-Meier survival
+     estimate corresponding to the time point of interest
+     (predict.time) and AUC (Area Under (ROC) Curve) at the time point
+     of interest.
+
+_V_a_l_u_e:
+
+     Returns a list of the following items:
+
+cut.values: unique marker values for calculation of TP and FP
+
+      TP: True Positive corresponding to the cut offs in marker
+
+      FP: False Positive corresponding to the cut offs in marker
+
+predict.time: time point of interest
+
+Survival: Kaplan-Meier survival estimate at predict.time
+
+     AUC: Area Under (ROC) Curve at time predict.time
+
+_A_u_t_h_o_r(_s):
+
+     Patrick J. Heagerty
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Heagerty, P.J., Lumley, T., Pepe, M. S. (2000) Time-dependent ROC
+     Curves for Censored Survival Data and a Diagnostic Marker
+     _Biometrics_, *56*, 337 - 344
+
+_E_x_a_m_p_l_e_s:
+
+     data(mayo)
+     nobs <- NROW(mayo)
+     cutoff <- 365
+       ## MAYOSCORE 4, METHOD = NNE
+       Mayo4.1= survivalROC(Stime=mayo$time,  
+         status=mayo$censor,      
+         marker = mayo$mayoscore4,     
+         predict.time = cutoff,span = 0.25*nobs^(-0.20) )
+       plot(Mayo4.1$FP, Mayo4.1$TP, type="l", xlim=c(0,1), ylim=c(0,1),   
+       xlab=paste( "FP", "\n", "AUC = ",round(Mayo4.1$AUC,3)), 
+       ylab="TP",main="Mayoscore 4, Method = NNE \n  Year = 1")
+       abline(0,1)
+     
+       ## MAYOSCORE 4, METHOD = KM
+       Mayo4.2= survivalROC(Stime=mayo$time,  
+         status=mayo$censor,      
+         marker = mayo$mayoscore4,     
+         predict.time =  cutoff, method="KM")
+       plot(Mayo4.2$FP, Mayo4.2$TP, type="l", xlim=c(0,1), ylim=c(0,1),   
+       xlab=paste( "FP", "\n", "AUC = ",round(Mayo4.2$AUC,3)), 
+       ylab="TP",main="Mayoscore 4, Method = KM \n Year = 1")
+       abline(0,1)
+     
+
+survivalROC.C           package:survivalROC            R Documentation
+
+_T_i_m_e-_d_e_p_e_n_d_e_n_t _R_O_C _c_u_r_v_e _e_s_t_i_m_a_t_i_o_n _f_r_o_m _c_e_n_s_o_r_e_d _s_u_r_v_i_v_a_l _d_a_t_a
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function creates time-dependent ROC curve from censored
+     survival data using the Nearest Neighbor Estimation (NNE) method
+     of Heagerty, Lumley and Pepe, 2000
+
+_U_s_a_g_e:
+
+     survivalROC.C(Stime,status,marker,predict.time,span)
+     
+_A_r_g_u_m_e_n_t_s:
+
+   Stime: Event time or censoring time for subjects
+
+  status: Indicator of status, 1 if death or event, 0 otherwise
+
+  marker: Predictor or marker value
+
+predict.time: Time point of the ROC curve
+
+    span: Span for the NNE
+
+_D_e_t_a_i_l_s:
+
+     Suppose we have censored survival data along with a baseline
+     marker value and we want to see how well the marker predicts the
+     survival time for the subjects in the dataset. In particular,
+     suppose we have survival times in days and we want to see how well
+     the marker predicts the one-year survival (PredictTime=365 days).
+     This function returns the unique marker values, sensitivity (True
+     positive or TP), (1-specificity) (False positive or FP) and
+     Kaplan-Meier survival estimate corresponding to the time point of
+     interest (PredictTime). The (FP,TP) values then can be used to
+     construct ROC curve at the time point of interest.
+
+_V_a_l_u_e:
+
+     Returns a list of the following items:
+
+cut.values: unique marker values for calculation of TP and FP
+
+      TP: TP corresponding to the cut off in marker
+
+      FP: FP corresponding to the cut off in marker
+
+predict.time: time point of interest
+
+Survival: Kaplan-Meier survival estimate at predict.time
+
+     AUC: Area Under (ROC) Curve at time predict.time
+
+_A_u_t_h_o_r(_s):
+
+     Patrick J. Heagerty
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Heagerty, P.J., Lumley, T., Pepe, M. S. (2000) Time-dependent ROC
+     Curves for Censored Survival Data and a Diagnostic Marker
+     _Biometrics_, *56*, 337 - 344
+
+_E_x_a_m_p_l_e_s:
+
+     data(mayo)
+     
+     nobs <- NROW(mayo)
+     cutoff <- 365
+     Staltscore4 <- NULL
+     Mayo.fit4 <- survivalROC.C( Stime = mayo$time,  
+           status = mayo$censor,      
+           marker = mayo$mayoscore4,     
+           predict.time = cutoff,      
+           span = 0.25*nobs^(-0.20))
+     Staltscore4 <- Mayo.fit4$Survival
+     plot(Mayo.fit4$FP, Mayo.fit4$TP, type = "l",
+     xlim = c(0,1), ylim = c(0,1),
+     xlab = paste( "FP \n AUC =",round(Mayo.fit4$AUC,3)),
+     ylab = "TP",main = "Year = 1" )
+     abline(0,1)
+     
+
+
+		Information on package ‘powerSurvEpi’
+
+Description:
+
+Package:            powerSurvEpi
+Version:            0.1.5
+Date:               2025-06-22
+Title:              Power and Sample Size Calculation for Survival
+                    Analysis of Epidemiological Studies
+Authors@R:          c(person(given = "Weiliang", family = "Qiu", role =
+                    c("aut", "cre"), email = "weiliang.qiu@gmail.com"),
+                    person(given = "Jorge", family = "Chavarro", role =
+                    "aut"), person(given = "Ross", family = "Lazarus",
+                    role = "aut"), person(given = "Bernard", family =
+                    "Rosner", role = "aut"), person(given = "Jing",
+                    family = "Ma", role = "aut"))
+Maintainer:         Weiliang Qiu <weiliang.qiu@gmail.com>
+Depends:            R (>= 3.6.0)
+Imports:            stats, survival, pracma
+Description:        Functions to calculate power and sample size for
+                    testing main effect or interaction effect in the
+                    survival analysis of epidemiological studies
+                    (non-randomized studies), taking into account the
+                    correlation between the covariate of the interest
+                    and other covariates. Some calculations also take
+                    into account the competing risks and stratified
+                    analysis.  This package also includes a set of
+                    functions to calculate power and sample size for
+                    testing main effect in the survival analysis of
+                    randomized clinical trials and conditional logistic
+                    regression for nested case-control study.
+License:            GPL (>= 2)
+NeedsCompilation:   no
+Packaged:           2025-06-22 20:20:07 UTC; weiliangqiu
+Repository:         RSPM
+Date/Publication:   2025-06-22 20:50:02 UTC
+Author:             Weiliang Qiu [aut, cre], Jorge Chavarro [aut], Ross
+                    Lazarus [aut], Bernard Rosner [aut], Jing Ma [aut]
+Encoding:           UTF-8
+Built:              R 4.6.0; ; 2026-04-24 20:48:24 UTC; unix
+
+Index:
+
+Oph                     Ophthalmology Data
+numDEpi                 Calculate Number of Deaths Required for Cox
+                        Proportional Hazards Regression with Two
+                        Covariates for Epidemiological Studies
+numDEpi.default         Calculate Number of Deaths Required for Cox
+                        Proportional Hazards Regression with Two
+                        Covariates for Epidemiological Studies
+power.stratify          Power Calculation for Survival Analysis with
+                        Binary Predictor and Exponential Survival
+                        Function
+powerCT                 Power Calculation in the Analysis of Survival
+                        Data for Clinical Trials
+powerCT.default         Power Calculation in the Analysis of Survival
+                        Data for Clinical Trials
+powerCT.default0        Power Calculation in the Analysis of Survival
+                        Data for Clinical Trials
+powerConLogistic.bin    Sample Size Calculation for Conditional
+                        Logistic Regression with Binary Covariate
+powerConLogistic.con    Sample Size Calculation for Conditional
+                        Logistic Regression with Continuous Covariate
+powerEpi                Power Calculation for Cox Proportional Hazards
+                        Regression with Two Covariates for
+                        Epidemiological Studies
+powerEpi.default        Power Calculation for Cox Proportional Hazards
+                        Regression with Two Covariates for
+                        Epidemiological Studies
+powerEpiCont            Power Calculation for Cox Proportional Hazards
+                        Regression with Nonbinary Covariates for
+                        Epidemiological Studies
+powerEpiCont.default    Power Calculation for Cox Proportional Hazards
+                        Regression with Nonbinary Covariates for
+                        Epidemiological Studies
+powerEpiInt             Power Calculation Testing Interaction Effect
+                        for Cox Proportional Hazards Regression with
+                        two covariates for Epidemiological Studies
+                        (Both covariates should be binary)
+powerEpiInt.default0    Power Calculation Testing Interaction Effect
+                        for Cox Proportional Hazards Regression
+powerEpiInt.default1    Power Calculation Testing Interaction Effect
+                        for Cox Proportional Hazards Regression
+powerEpiInt2            Power Calculation Testing Interaction Effect
+                        for Cox Proportional Hazards Regression
+powerWelchT             Power of Two-Sided Two Sample T Test With
+                        Unequal Variances And Unequal Sample Sizes
+ssize.stratify          Sample size calculation for Survival Analysis
+                        with Binary Predictor and Exponential Survival
+                        Function
+ssizeCT                 Sample Size Calculation in the Analysis of
+                        Survival Data for Clinical Trials
+ssizeCT.default         Sample Size Calculation in the Analysis of
+                        Survival Data for Clinical Trials
+ssizeEpi                Sample Size Calculation for Cox Proportional
+                        Hazards Regression
+ssizeEpi.default        Sample Size Calculation for Cox Proportional
+                        Hazards Regression
+ssizeEpiCont            Sample Size Calculation for Cox Proportional
+                        Hazards Regression with Nonbinary Covariates
+                        for Epidemiological Studies
+ssizeEpiCont.default    Sample Size Calculation for Cox Proportional
+                        Hazards Regression with Nonbinary Covariates
+                        for Epidemiological Studies
+ssizeEpiInt             Sample Size Calculation Testing Interaction
+                        Effect for Cox Proportional Hazards Regression
+ssizeEpiInt.default0    Sample Size Calculation Testing Interaction
+                        Effect for Cox Proportional Hazards Regression
+ssizeEpiInt.default1    Sample Size Calculation Testing Interaction
+                        Effect for Cox Proportional Hazards Regression
+ssizeEpiInt2            Sample Size Calculation Testing Interaction
+                        Effect for Cox Proportional Hazards Regression
+ssizeWelchT             Sample Size Calculation For Two-Sided Two
+                        Sample T Test With Unequal Variances And
+                        Unequal Sample Sizes
+

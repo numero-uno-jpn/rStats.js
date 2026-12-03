@@ -352,3 +352,46 @@ Stage **S1**: the profiled deviance (`profiledDeviance` without the gradient) sp
 time of one evaluation at these sizes. Stage **S2**: the gradient (selected inverse) and the fit; speeding up the
 optimisation itself (for example reusing the Hessian across accepted Newton steps) is allowed if lmerMore and
 lmerBoundary still pass.
+
+## 1.35.0: the unresolved cases NEW-emmixed-3 and NEW-emmixed-4 explained (mixfix)
+
+From the outside reader's answer (experiments/emmixed135-chatgpt-answer.md, items 5 and 6: words and formulas only)
+checked against R's output (experiments/feat135-mixfix-kr1.R and -slope1.R, log experiments/feat135-mixfix-log.md;
+test/mixfix135.test.ts with test/fixtures/mixfix135.json from oracle/mixfix135.R).
+
+- **NEW-emmixed-3 (pbkrtest's Kenward-Roger in the units of the data)**: pbkrtest forms the information I_E of the
+  variance parameters (Σ = Σ γ_r G_r, G_r in the units of the data) and takes W = 2 I_E⁻¹, or W = 2 I_E⁺ (MASS's ginv,
+  singular values above √eps of the largest) when the smallest absolute eigenvalue of I_E is at most 1e-10. The
+  threshold is absolute, so its values depend on the units: with a random slope of x near 1e-4 the slope's variance
+  is about 1e8 σ² and its information about 1e-15, the generalised inverse drops it, and the standard errors are 4%
+  and 2% lower (case 829). The rule applied to rStats.js's information at R's θ reproduces R's values to 1e-7 (case
+  829 with x × 1; cases 830 and 840 with x × 1e-6); R's values with x × 100, 1e4 and 1e6 are rStats.js's (which do not
+  change with the units) to 1e-7. With x near 1000 (cases 830, 840) the smallest eigenvalue is above 1e-10 and R's
+  solve stops ("system is computationally singular"): the reciprocal condition number it reports (2.15317e-18,
+  2.35712e-18) is the ratio of the extreme eigenvalues of I_E (to 1e-3). With x × 1e-3 there R's standard errors
+  differ from rStats.js's by 6e-4 (relative) with no switch and at R's own θ: not explained (x near 1 ± 1e-3 is
+  nearly collinear with the intercept; rStats.js's own values change by 2e-6 between the units).
+- **NEW-emmixed-4 (`y ~ B + (1 + B | S)`, B's second level in one group only)**: lme4 keeps the three elements of θ
+  (diagonal ones bounded below by 0, start 1 on the diagonal and 0 off it) and reports a singular fit. Once the
+  intercept's element is 0, the REML criterion does not depend on the slope's elements (R's fits started at 0.5, 1 and
+  2 end there with the same criterion, 50.5416704781007, and standard errors of Bb2 0.84, 1.23 and 2.19). rStats.js's
+  minimiser held the intercept's element at 0, then stepped along the Hessian's rounding noise (eigenvalues of 1e-12
+  taken for curvature by the relative tolerance) until its 500 iterations ("did not converge"). The ML fit was not
+  affected (its criterion is not flat there).
+
+### Choices (1.35.0, decided as recommended: 推奨どおりに決めた (ユーザーの確認待ち))
+
+1. **Kenward-Roger in the units of the data**: (a) keep rStats.js's standardised computation with the exact inverse
+   (values independent of the units; R's with the covariate in units near 1) and record R's dependence on the units —
+   recommended, adopted (R's rule is not imitated: it is an inaccuracy of R's, rule kept only in the test that explains
+   R's values); (b) imitate pbkrtest's threshold in the units of the data (R's values, but depending on the units and
+   with R's errors where its solve fails).
+2. **A criterion flat in the remaining elements of θ (lmer)**: (a) converged where every free element's gradient is
+   below 64 eps max(1, |criterion|) and every eigenvalue of the Hessian below that over the smallest difference step
+   (1e-6 max(1, max |θ|)): the flat elements stay where they are, at lme4's start — recommended, adopted (lme4's fit,
+   θ (0, 0, 1) to 1e-9, its standard errors and Satterthwaite's df to 1e-9; only the Hessian's warnings differ, D0550);
+   (b) an error saying the estimate is not unique (D0979-like), since the slope's variance and the standard error of
+   Bb2 depend on the start; (c) set the flat elements to 0. Only lmer's minimisation (not robust) has the test; glmer's
+   and coxme's, which have their own ends of a stalled minimisation, are unchanged. Every existing lmer and glmer test
+   gives the same results (a first version relative to |criterion| with 1e-8 stopped glmer with prior weights 2^30,
+   whose deviance is about 1e10, at its start, and changed an lmer error message: replaced by the rounding-level test).

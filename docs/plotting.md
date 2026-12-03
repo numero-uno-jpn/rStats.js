@@ -161,7 +161,8 @@ with the confidence band and the prediction band over `xs`.
 ## Means, ordinal models, survival tables, meta-analysis and control charts
 
 - `emmipData(fit, "trace ~ x")`: the interaction plot of estimated marginal means (`emmeans::emmip`), one line per
-  trace level; `emmPlotData(emmeans(...))`: the means with their confidence intervals (`plot(emm)`).
+  trace level; `emmPlotData(emmeans(...))`: the means with their confidence intervals (`plot(emm)`), and with
+  `comparisons: true` the ends of the comparison arrows (`lcmpl`, `rcmpl`; `plot(emm, comparisons = TRUE)`).
 - `ordinalProbData(fit, variable)`: the probabilities of the categories of a clm, clmm or polr fit along one variable,
   with confidence bands for clm.
 - `survTableData(survfit(...), { times })`: survminer's tables under a survival plot (number at risk, cumulative
@@ -175,8 +176,8 @@ with the confidence band and the prediction band over `xs`.
 
 ```html
 <script type="module">
-  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.1/dist/tests.js";
-  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.1/dist/plot.js";
+  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.35.0/dist/tests.js";
+  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.35.0/dist/plot.js";
   import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/+esm";
   const fit = R.survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]);
   const km = P.survPlotData(fit);

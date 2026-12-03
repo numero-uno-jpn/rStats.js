@@ -521,8 +521,8 @@
       },
       "version": "1.30.0",
       "text": {
-        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found). With tied x and the default span \"cv\" the result\n  differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their\n  rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and \"cv\" without\n  ties agree with R). With many tied x and a fixed span (faithful's eruptions, quakes' depth, airquality's Temp with span 0.3) R's fit also differs, up to 0.4 % in the middle of the data; without the ties (the first row of each x) the two agree to 3e-14. R's rule for the tied x was not found (1.34.1).",
-        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。同じ x があり、span が既定の \"cv\" のときは、結果が R と違います (cars で最大 8.5 %)。狭い帯 (span 0.05) の交差検証の\n  残差がそこで R と違い、その規則は見つかっていません (R の trace で分かる。中間と広い帯の残差、同じ x のある固定の span、\n  同じ x のない \"cv\" は R と同じ)。 同じ x が多く、span を固定したとき (faithful の eruptions、quakes の depth、airquality の Temp、span 0.3) も R の当てはめは違い、データの中ほどで最大 0.4 % ずれます。同じ x を除くと (各 x の最初の行) 3e-14 で一致します。同じ x での R の規則は見つかっていません (1.34.1)。"
+        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found). With tied x and the default span \"cv\" the result\n  differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their\n  rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and \"cv\" without\n  ties agree with R). With many tied x and a fixed span (faithful's eruptions, quakes' depth, airquality's Temp with span 0.3) rStats.js's fit differed up to 0.4 % in 1.34.1: R orders tied x by y (an outside reader's account, experiments/emmixed135-chatgpt-answer.md, item 8), rStats.js kept the input's order; since 1.35.0 it orders them by y too and these fits agree with R.",
+        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。同じ x があり、span が既定の \"cv\" のときは、結果が R と違います (cars で最大 8.5 %)。狭い帯 (span 0.05) の交差検証の\n  残差がそこで R と違い、その規則は見つかっていません (R の trace で分かる。中間と広い帯の残差、同じ x のある固定の span、\n  同じ x のない \"cv\" は R と同じ)。 同じ x が多く、span を固定したとき (faithful の eruptions、quakes の depth、airquality の Temp、span 0.3) は、1.34.1 では当てはめが最大 0.4 % ずれました。R は同じ x を y の順に並べ (外部の読み手の説明、experiments/emmixed135-chatgpt-answer.md の項目 8)、rStats.js は入力の順のままでした。1.35.0 から y の順に並べ、これらは R と一致します。"
       },
       "functions": [
         "supsmu"
@@ -544,7 +544,8 @@
       "evidence": [
         "experiments/smooth130-log.md",
         "experiments/smooth130-supsmu-cars.R",
-        "experiments/smooth130-supsmu-trace.R"
+        "experiments/smooth130-supsmu-trace.R",
+        "experiments/emmixed135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {

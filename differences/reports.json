@@ -3421,5 +3421,34 @@
         "experiments/check134-X2-log.md"
       ]
     }
+  },
+  {
+    "id": "R067",
+    "title": "boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location)",
+    "package": "TOSTER",
+    "component": "boot_t_TOST (the studentized resampled statistic)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-03",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "oracle/boottost.R"
+    ],
+    "entries": [
+      "D1082"
+    ],
+    "summary": "boot_t_TOST (TOSTER 0.8.6) studentizes each resample with its variance about the mean moved to the null (x̄* − x̄ + z̄ for two samples, x̄* − x̄ for one sample and pairs) instead of about its own mean, as Efron and Tibshirani's algorithm 16.2 (cited by the vignette) does. This adds n(x̄ − z̄)²/(n − 1) or n x̄²/(n − 1) to every resample's variance, so the p-values depend on the location of one sample or of pairs and on the observed difference of two samples. Smallest example: x8 = c(5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1), set.seed(12), R = 50, boot_ci = \"stud\": boot_t_TOST(x8, eqb = c(5, 6)) and boot_t_TOST(x8 + 10, eqb = c(15, 16)) give the lower bound's p-value 0, boot_t_TOST(x8 - 5.5, eqb = c(-0.5, 0.5)) gives 0.02 (the same data and bounds moved by a constant; the studentized statistic gives 0.02 for all three).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Candidate from the 1.35.0 work on bootTTOST (briefs/features-1.35/boottost-done.ja.md 2 and 8; experiments/feat135-boottost-log.md 1, 3, 5, 7). The mechanism was described by an outside reader of TOSTER's source (experiments/feat135-boottost-chatgpt-answer.md) and checked on R's output; that it is an error is our judgement (location invariance; the vignette's reference), not the reader's. No text drafted yet: the user decides whether to send it (another LLM writes the text); then report draft and report repro."
   }
 ]

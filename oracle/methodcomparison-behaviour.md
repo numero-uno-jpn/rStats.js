@@ -611,3 +611,268 @@ Decided by the user on 2026-11-09. Binding; they override the recommendations ab
   Δ − mu with [low, high], the raw estimate and interval and the SMD are those of Δ − mu for one, two and paired
   samples (this supersedes decision 20's partial fixes and TOSTER's Δ + mu in the two-sample SMD). With mu = 0 the
   results equal TOSTER's. Documented in docs/differences-from-r.md.
+
+## 1.35.0: the rest of mcr's methods (LinReg, WLinReg, PaBaLarge, PBequi, TS)
+
+Written from mcr's help pages (`mcreg`, `mc.linreg`, `mc.wlinreg`, `mc.PBequi`, `mc.paba.LargeData`, printed as
+text) and its output only: no R or package code was read for this section (the clean-room rule of 2026-11-09). The
+experiments and the candidates tried are in `experiments/feat135-diag2-log.md` (`feat135-diag2-mcr1.R`,
+`mcr2.R`); the fixture is `mcreg2` (`oracle/mcreg2.R`, 159 cases, x86_64 R). mcr and TOSTER were added to the
+packages the experiments may load (`scripts/r-experiment-check.mjs`) on 2026-12-03 while the owner was away, as
+recommended (the owner's confirmation pending).
+
+### 2.8 What the output shows
+
+- **LinReg**: least squares of y on x. SE of the slope `s/sqrt(Sxx)`, of the intercept `s sqrt(1/n + x̄²/Sxx)` with
+  `s² = RSS/(n − 2)`; the analytical interval is `b ± qt(1 − α/2, n − 2) se`; `xmean` = mean of x (matched to 1e-16).
+- **WLinReg**: the same with the weights `1/x²` (`@weight` shows them): weighted means, `Sxx = Σw(x − x̄w)²`, `s² =
+  Σw r²/(n − 2)`, se(b0) `s sqrt(1/Σw + x̄w²/Sxx)`; `xmean` = the weighted mean of x. A 0 in x **or y** is the error
+  `Weighted linear regression for zero values is not available.`; negative values are accepted.
+- Both: a resample with constant x gives the warning `Resampling LinReg regression: all x coordinates in subsample
+  identical - regression coefficients undetermined!` (`WLinReg` likewise) and is dropped (its slope is 0/0). The
+  resamples' `sigmaB0/1` are their analytical standard errors, `glob.sigma` the global ones; tBoot works without
+  nesting, as for Deming.
+- **PaBaLarge**: as section 2.5. Where the PaBa rule leaves an end undefined, mcr returns limits that are not
+  meaningful (n = 4: slope limits [−0.566, −0.340] around a slope of 0.991; n = 3: all ∓Inf).
+- **PBequi**: the slope is `sign(τ) median|dy/dx|` (τ Kendall's correlation; a pair tied in x and not in y counts as
+  an infinite |slope|, a repeated point is left out; matched on ties, repeated points, a negative correlation, τ = 0
+  and the leave-one-out fits of the jackknife); an even count takes `tan` of the mean angle (or the mean, "tangent").
+  The intercept is `median(y − b x)`. The 1e-12 tie rule of PaBa is not visible (the `near` case with x = 1 and 1 +
+  1e-13 matches exact differences).
+- **TS**: the median of `dy/dx` over the pairs not tied in x (leave-one-out fits show that the vertical pairs are not
+  counted), the same even rule and intercept.
+- **The analytical interval of PBequi and TS** is `b ± qt(1 − α/2, n − 2) SE` with SEs from Dufey (2020) (`mc.PBequi`
+  lists `sez` "variance of intercept for fixed slope", `vartau`, `covtx`, `x0` "center of gravity", `taui`). The
+  slope's half width came out as half the difference of two order statistics of the slopes (positions 9 and 35 of 45
+  in one case); the rest was worked out in 1.35.0 (mcrfix, below) from the paper (open access after all) and an
+  outside reader's account. `xmean` is the point of least variance x_w.
+- PBequi and TS fail inside mcr with 2 points left (`Mat::operator(): index out of bounds`: the jackknife of 3 points)
+  and with a degenerate resample (`missing value where TRUE/FALSE needed`); tBoot without nesting fails (`missing
+  values and NaN's not allowed`).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **Scope**: all five methods in `mcreg` (`methodReg` "LinReg", "WLinReg", "PaBaLarge", "PBequi", "TS"; option
+   `nBins` = mcr's `NBins`, default 1e6, at most 1e8). Recommended and done.
+2. **PBequi and TS analytical interval**: superseded by the mcrfix section below (choices mcrfix 1-8): the interval
+   is offered and is the default. (First decision, diag2: (a) leave it out and default to the jackknife, as the
+   formulas could not be checked then.)
+3. **PaBaLarge where the interval is not defined**: −Infinity and Infinity for all four limits with the warning of
+   PaBa (mcr: arbitrary values). Recommended for consistency with PaBa.
+4. **WLinReg and zeros**: keep mcr's error for a 0 in x or y (y = 0 is harmless for the weights, but kept for
+   comparability). Negative values accepted as mcr.
+5. **Memory of PaBaLarge**: counts in nBins + 1 classes (nBins ≤ 2^24) or the sorted classes of the slopes (larger
+   nBins); without the PaBa limit of 5793 points in the first case. The fits' total of 2^27 slopes still applies.
+6. **PBequi, TS and the 1e-12 tie rule**: exact differences (as mcr's output shows). Their data are scaled by one
+   power of 2 (the angles' mean is not equivariant under separate scaling); least squares scales x and y separately.
+7. **Fields mcr has and rStats.js not**: WLinReg's `@weight` (1/x², not returned). PBequi/TS's `xmean` (x_w) and the
+   resamples' analytical SEs are returned since mcrfix (choice mcrfix 6).
+
+### 1.35.0 (mcrfix): mcr's analytical intervals of PBequi and TS
+
+Written from Dufey F (2020), Derivation of Passing-Bablok regression from Kendall's tau, Int J Biostat 16(2):20190157
+(open access, CC BY 4.0; sections 3 and 4), an outside reader's account of mcr 1.3.3.1's steps in words and formulas
+(`experiments/papers135-chatgpt-answer.md`, item 1), mcr's help and its output only (no R or package code). The
+experiments in order are `experiments/feat135-mcrfix-log.md` (`feat135-mcrfix1.R` to `mcrfix3.R`); the fixture is
+`mcregEqui` (`oracle/mcregequi.R`, 100 cases, x86_64 R), and mcreg2's PBequi/TS analytical, bootstrap and nested cases
+are compared as well.
+
+What the output shows (U = y + m̂x and V = y − m̂x for PBequi, U = x for TS, a_ij = sign(ΔU) sign(ΔV), t_i = Σ_j a_ij,
+N = n(n − 1)/2, q = qt(0.975, n − 2), z₀ = 1.4):
+
+- The SEs do not depend on alpha: mcr computes them at 0.05 and uses alpha only in `b ± qt(1 − α/2, n − 2) SE`.
+- **Slope**: Var τ = max(1e-5, (4Σt_i² − 2n(n − 1))/(n(n − 1)(n − 2)(n − 3))) at m̂ (Cliff and Charlin's estimate at
+  τ = 0); C = q sqrt(Var τ) N; SE = (s_(kU) − s_(kL))/(2q) with s the sorted slopes (TS: dy/dx without the pairs tied in
+  x; PBequi: |dy/dx|, a vertical pair and a pair of repeated points as Inf), kL/U = round((M ∓ C)/2) clamped to
+  [1, M]. n = 3: Var τ = Inf, so the first and the last slope.
+- **Intercept**: σ_b = (r_(jU) − r_(jL))/(2z₀), r the sorted residuals, jL/U = round((n + 1)/2 ∓ z₀√n/2);
+  x0 = −[b(m̂ + z₀σ_m) − b(m̂ − z₀σ_m)]/(2z₀σ_m) with b(m) = median(y − mx); ρ = cov/(√n σ_τ), cov = 2[C(n₊,2)τ₊ −
+  C(n₋,2)τ₋]/N, τ± Kendall's τ_b of (U, V) among the points with positive (negative) residuals, residuals tied with the
+  median's in neither group, a pair at slope m̂ a tie in V with a = 0; ρ negated for PBequi with m̂ < 0 (mcr works on
+  −x); **x_w = x0 − (σ_b/σ_m)ρ = @xmean** (checked by shifting x: SE(b)² = A + σ_m²(x_w + c)², A = σ_b²(1 − ρ²), ρ not
+  clipped) and SE(b) = sqrt(max(0, σ_b²(1 − ρ²) + σ_m² x_w²)).
+- Where both ends of the slope's interval are one slope (n = 4, 5, an exact line): slope SE 0, interval [m̂, m̂],
+  intercept SE NaN (x0 is 0/0). An end at a vertical pair: mcr takes tan(π/2) = 1.6e16 as the slope (SE ~1e12).
+  τ_b of a group whose residuals are all tied: NaN (intercept SE NaN). A group of fewer than 2 points adds 0.
+- Ties: in data whose ties are exact in binary (eighths) the rules above hold. In decimals mcr's arithmetic sees
+  some exact ties and not others (one of two points at the median residual classed negative; three points on one
+  line); a pair at slope m̂ where m̂ is the tan of a mean angle (an even count) is not tied (tan(atan(1)) = 1 − 2⁻⁵³).
+- TS with ties in x: a pair tied in x fits a = +1 (concordant) in most cases (the slope of s10, xtie_up/down, two
+  pairs; ρ of s10, s20, s31, ties8) and a = 0 in others (the slope of s20; ρ of the one-pair designs); no single rule.
+- Resamples (bootstrap): PBequi's slope SEs agree in 97 of 99 resamples with repeated points counted as vertical in
+  the positions, the intercept's in 46; TS's in few. Nested bootstrap-t uses the global analytical SEs (agrees).
+- **mcr's quasilinear TS** (methodlarge = TRUE) misses the median when the slopes are in the thousands (y × 1000:
+  1147.116 instead of 1158.043 = methodlarge = FALSE; r50 with x/64, y × 64 likewise): a new finding (r-bug).
+- methodlarge = FALSE gives other SEs (not order statistics; up to 10%): not pursued.
+
+### Choices (mcrfix, 1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **Offer the analytical interval for PBequi and TS** (both coefficients) as mcr computes it, and make it the default
+   `methodCi` (as for the other methods with one). Alternatives: slope only (the intercept's depends on the least
+   documented steps), or keep the jackknife default. Recommended and done: both reproduce mcr exactly where the ties
+   are unambiguous (41 of the 100 fixture cases to 1e-15, 18 more where mcr's SE is 0 or NaN, and all of mcreg2's),
+   and one interval method for all methods but weighted Deming is easier to explain.
+2. **SEs independent of `confLevel`** (mcr's fixed 0.05 inside, z₀ = 1.4): kept as mcr (an SE is a property of the
+   estimator; only the limits use the level).
+3. **Undefined parts** (slope SE 0 or an end at a vertical pair, intercept τ_b undefined): SE NaN and the limits
+   −Infinity, Infinity with a warning, as for Passing-Bablok (mcr: SE 0 and a zero-width interval, or 1e12, or NaN).
+4. **Ties**: exact semantics (a pair whose slope is the estimate, within a relative 1e-12 where the estimate is one of
+   the slopes; exact where it is a tan of a mean angle), repeated points vertical in PBequi's positions. mcr's results
+   on decimal data with many ties are rounding-dependent and are not imitated.
+5. **TS with ties in x**: count such pairs as concordant (a = +1; mcr's behaviour in most cases tried). Alternative:
+   Kendall's 0 (the paper's sign), which agrees with mcr less often and drives Var τ to its floor in small data.
+   Recommended +1; the remaining differences are documented.
+6. **Fields**: `xmean` = x_w for PBequi/TS whatever `methodCi`; the bootstrap's `sigmaIntercept`/`sigmaSlope` = the
+   resamples' analytical SEs and `globalSigma` the global ones (mcr's @sigmaB0/1, @glob.sigma).
+7. **Bootstrap-t**: with nested resamples (as mcr, using the global analytical SEs); without nesting refused (mcr
+   computes it, but its resamples' SEs with repeated points are not reproducible).
+8. **mcr's quasilinear TS error**: rStats.js keeps the median (mcr's methodlarge = FALSE); to be reported (差異 DB).
+
+## 4.6 (1.35.0) TOSTER's log_TOST, wilcox_TOST and boot_t_TOST
+
+Written from TOSTER's help pages (`log_TOST`, `wilcox_TOST`, `boot_t_TOST`, `boot_log_TOST`, `ses_calc`, `rbs`) and
+its output only (no R or package code; for boot_t_TOST also the text of the vignette "robustTOST", diag3, and the
+steps described in words by an outside reader of the source, checked against the output). Fixtures `tosterExtra`
+(`oracle/tosterextra.R`, 50 cases) and `bootTTOST` (`oracle/boottost.R`); experiments `feat135-diag2-toster1.R` to
+`toster4.R`, `feat135-diag3-boot1.R`, and experiments/feat135-boottost-log.md.
+
+### What the output shows
+
+- **log_TOST**: t_TOST of log(x) and log(y) with the bounds log(low), log(high); `eqb` of one value e gives (min(e,
+  1/e), max(e, 1/e)), of two values their order; e = 1 is accepted (both bounds 1), e ≤ 0 is the error `Equivalence
+  bounds must be a positive value`. The "t-test" row tests log(`null`): t = (d − log null)/se; the bound tests, the
+  estimate and the 1 − 2α interval do not depend on `null`. effsize rows "log(Means Ratio)" (estimate, SE, interval)
+  and "Means Ratio" (exp of the estimate and interval, SE NA). method "Log-transformed " + t.test's. Notes:
+  `Equivalence interval does not include 1.` and the MET note. One sample: the error `One sample tests not supported
+  at this time.`; a negative value: `Negative values detected. Values must be on ratio scale (true zero).`; a 0 or an
+  NA: `missing value where TRUE/FALSE needed` (TOSTER fails).
+- **wilcox_TOST**: three `wilcox.test` calls with the normal approximation and continuity correction even without
+  ties (method "... with continuity correction"): two-sided at `mu`, "greater" at low, "less" at high (EQU; MET
+  reversed). The bounds are **not** shifted by `mu`. effsize: the Hodges-Lehmann estimate and 1 − 2α interval of
+  wilcox.test (label "Median of Differences" for two or paired samples, "pseudomedian" for one), not minus `mu`;
+  then the SES: rb (label "Rank-Biserial Correlation"), "odds" ("WMW Odds"), "cstat" ("Concordance"); "logodds"
+  fails (`'row.names' should specify one of the variables`). Two samples: rb = 2W/(n1 n2) − 1 with W the statistic of
+  x − mu against y; interval tanh(atanh(rb) ∓ z_{1−α} sqrt((n1 + n2 + 1)/(3 n1 n2))). Signed ranks: rb is
+  (T+ − T−)/(n(n + 1)/2) of **y − x − mu** (paired) or of **−x** (one sample: `mu` ignored), with the mid-ranks of the
+  absolute differences among all n including zeros (a zero takes a rank and counts for neither sum); interval with
+  the SE sqrt(n(n + 1)(2n + 1)/6)/(n(n + 1)/2). cstat = (rb + 1)/2, odds = c/(1 − c). Matched on 50 cases.
+- **boot_t_TOST** (implemented as `bootTTOST`; fixture `bootTTOST`, `oracle/boottost.R`; experiments/feat135-boottost-log.md).
+  The steps were described in words by an outside reader of TOSTER's source (experiments/feat135-boottost-chatgpt-answer.md;
+  the implementer read no code) and each was taken only after R's output agreed. The resamples are, per call,
+  `matrix(sample(x, n1 R, TRUE), nrow = R)` then the same for y (two samples), the same for x alone (one sample), and
+  n draws of the pairs per replicate (paired); `boot$raw` are the replicates' d* − mu, the Raw SE is `sd(boot$raw)`,
+  `boot$SMD` the resamples' standardised differences as t_TOST's with the SE of its `"z"` interval (of d* + mu, as
+  t_TOST). The TOST table's t, SE and df are t_TOST's. The p-values count the statistic T* against the observed t:
+  lower #(T* > tL)/R, upper #(T* < tU)/R (MET reversed), two-sided 2 min(#(T* ≤ t0), #(T* > t0))/R, denominator R, the
+  bounds not moved by mu, with **T* = (x̄c* − ȳc*)/sqrt(Σ(x* − x̄c*)²/((nx − 1)nx) + Σ(y* − ȳc*)²/((ny − 1)ny))**, x̄c* =
+  x̄* − x̄ + z̄ (z̄ the mean of both samples): the variance of each resample about its mean moved to the null, not about
+  its own mean (with var.equal the pooled form of these variances: the answer says Welch's, R disagrees at n 30 and
+  25). One sample and pairs: T* = M*/sqrt(Σ(z* − M*)²/((n − 1)n)), M* =
+  z̄* − z̄ (the answer's one-sample paragraph, the resample's own variance, does not match R; its paired form does).
+  Intervals at 1 − 2α: "stud" (θ − se q(1 − α), θ − se q(α), q the quantiles of (θ* − θ)/se* interpolated on the
+  normal scale, Davison and Hinkley 1997, eq. 5.8, with the extreme order statistic and boot's warning `extreme order
+  statistics used as endpoints` where the index floor((R + 1)p) is 0 or R), "basic" (2θ − q(1 − α), 2θ − q(α) of θ*),
+  "perc" (type-7 quantiles of θ* at α and 1 − α; the answer did not describe it); boot's warning also where (R + 1)α
+  is exactly 1 or R (R = 19 at α 0.05). `glass` and `rm_correction` are ignored (the SMD stays g(av) or g(z), its
+  bounds those of g); `eqbound_type = "SMD"` and `bias_correction` work as in t_TOST. The MET note appears whenever the
+  bounds of a MET test include 0 (two cases, where t_TOST's condition on the p-values does not hold). NA values are
+  dropped. R = 2 and 3 run with the diag2 data; R = 1 and 3 failed with the diag3 data (`'partial' index 0 outside
+  bounds`), and a resample with constant data stops t.test.
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **New functions** `logTOST(x, y, options)` and `wilcoxTOST(x, y?, options)` in `/tests` (TOSTER's
+   `log_TOST`, `wilcox_TOST`); `tTOST` unchanged. Options in camelCase (`eqb`, `hypothesis`, `paired`, `varEqual`,
+   `alpha`, `null`; `lowEqbound`, `highEqbound`, `ses`, `mu`); TOSTER's notes as warnings; alpha in (0, 0.5) (as
+   tTOST, decision 23).
+2. **logTOST input**: zeros and negative values are RangeErrors (TOSTER fails on zeros with an unrelated message);
+   NaN dropped (TOSTER fails); one sample a TypeError (as TOSTER, which has none).
+3. **wilcoxTOST and `mu`**: as tTOST's addendum of 2026-11-09 (mu applied consistently): the bound tests at mu + low
+   and mu + high, the location estimate and interval minus mu, the SES of x − mu (or x − y − mu). With mu = 0 equal
+   to TOSTER. (Alternative: TOSTER's rule, unshifted bounds; not recommended for consistency with tTOST.)
+4. **Sign of the signed-rank SES**: positive where x exceeds y (or mu), as TOSTER's two-sample rb and its definition
+   of the concordance ("the probability that an observation from group 1 exceeds one from group 2"). TOSTER's
+   signed-rank rb is the opposite (of y − x − mu, or of −x). Recommended: rStats.js's convention, documented.
+   Zeros keep their rank (as TOSTER).
+5. **"logodds"**: offered (the log of the odds and its interval; TOSTER fails).
+6. **boot_t_TOST** (first left out: diag2 and diag3; implemented after the outside reader's answer, see above):
+   `bootTTOST(x, y?, options)` in `/tests`, the options of tTOST without `smdCi` (`eqb`, `lowEqbound`, `highEqbound`,
+   `hypothesis`, `paired`, `varEqual`, `alpha`, `mu`, `eqboundType`, `biasCorrection`, `rmCorrection`, `glass`) and
+   `R` (default 1999, as TOSTER's name) and `bootCi` (`"stud"` default, `"basic"`, `"perc"`); the result has the shape
+   of tTOST's (the t, SE and df of the t tests with the bootstrap p-values; `raw` and `smd` with the bootstrap SE and
+   interval) and `boot` (`raw`, `smd`), `R`, `bootCi`.
+7. **The resampled statistic of the p-values**: (a) Efron and Tibshirani's studentized statistic (1993, algorithm 16.2,
+   which the vignette cites): each resample moved to the null and divided by its own standard error, T* = (d* − d)/se*,
+   with the pooled SE where `varEqual` (the same form as the observed t, and as TOSTER); (b) TOSTER's (above), which is not invariant to
+   the location of one sample or of pairs (adding c to the data and the bounds adds n(x̄ + c)²/(n − 1) to every
+   resample's variance: with the diag2 data, mean 5.5, bounds 5 and 6, the one-sample lower and upper p-values are 0 for each
+   of the oracle's 4 seeds where rStats.js's are 0 to 0.06)
+   and depends on the observed difference for two samples; (c) both, with an option. Recommended and done: (a), R's
+   error not imitated; TOSTER's statistic kept only as an internal choice of the core function for the tests against R
+   (not exported). The resamples, replicates, intervals and t tests are TOSTER's; only the p-values differ.
+8. **mu**: as tTOST (decisions 20-23): the bound tests of the difference minus mu, the raw replicates d* − mu (as
+   TOSTER), the SMD of d − mu (TOSTER: d + mu). With mu 0 equal to TOSTER apart from Choice 7.
+9. **Degenerate resamples**: a statistic of 0/0 (a resample with no spread whose difference equals the observed one)
+   is left out of the p-values (the denominator is the number of replicates with a statistic) with a warning; ±Infinity
+   (no spread, another difference) is counted; the quantiles of the intervals and the bootstrap SEs use the finite
+   replicates (as the answer's description of the normal-score quantile). TOSTER's t test stops on such a resample.
+10. **R** from 2 to 2^24 (TOSTER fails at 1 and, for some data, at 3); boot's warning `extreme order statistics used
+   as endpoints` as a warning (where R shows it); NaN values dropped (complete pairs) as tTOST and TOSTER; TOSTER's
+   notes as warnings, the MET note as TOSTER (whenever the bounds of a MET test include 0).
+11. **`glass` and `rmCorrection`**: TOSTER's boot_t_TOST accepts and ignores them. Recommended and done: applied to the
+   standardised difference and its replicates as in tTOST (the options exist in tTOST with the same meaning; ignoring
+   them silently would mislead). Alternative: refuse them.
+
+## 3.4 (1.35.0) ICC with missing ratings
+
+psych's lmer path with missing ratings (fixture `iccMissing`, `oracle/iccmissing.R`, 12 cases; from psych's and lme4's
+output only). psych fits `lmer(values ~ 1 + (1 | id) + (1 | items), na.action = na.omit)` by REML and forms the mean
+squares from the components with n = the number of rows of x (a subject with no rating counts: `n.obs` 7 for 6 rated
+subjects and an empty row) and the degrees of freedom of complete data. lme4's default fit is not accurate: up to 1e-3
+relative from the optimum (case `m4`, four missing ratings: rater variance 5.11697 against 5.12158); refitted with
+bobyqa at `rhoend = 1e-14` it is about 1e-7 accurate (the complete case: 2.5555554590756069 for 23/9).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **Where**: a small REML of the two-component crossed model inside `ICC` in `/tests` (the decision of 2026-11-05 keeps
+   the mixed models out of the full bundle; `lmer` is not used). Recommended (a) of the earlier list and done.
+2. **Algorithm**: the profiled REML criterion of Bates et al. (2015, eq. 42) in the relative standard deviations θ ≥ 0
+   of subjects and raters, the penalised system solved by eliminating the subjects' diagonal block (a (k + 1) × (k +
+   1) Cholesky per evaluation), minimised by nlminb from θ = (1, 1) and polished by Newton steps with finite
+   differences: about 1e-9 relative in the components (the complete data, whose closed form is known, agree to
+   2e-10).
+3. **Checks**: the REML criterion at rStats.js's components (by dense algebra in the test) is not above that of the
+   tight lme4 fit in all 12 cases; the components agree with it to 1.7e-7 of the total variance (its accuracy); psych's
+   six rows to 1.6e-3 (its optimiser).
+4. **`lmer: false` with missing ratings**: a RangeError (psych's ANOVA path fails with `missing = TRUE` and gives an
+   unbalanced sequential table with the balanced degrees of freedom with `missing = FALSE`, "not a meaningful
+   analysis" above).
+5. **New field `variances`** (psych's `lme`: subject, rater, residual) on the REML path, complete data included.
+
+## 1.3 (1.35.0) Regression-based and repeated-measures limits of agreement
+
+No R package of the reference image implements them (SimplyAgree, MethComp, blandr are not installed; decision 3).
+Implemented from the papers (Bland and Altman 1999, sections 3.2 and 5; Bland and Altman 2007) and checked against the
+same formulas evaluated with R's `lm` and `aov` (fixture `loaMore`, `oracle/loamore.R`, 16 cases; 1e-12), with lme4's
+REML components of the differences recorded for comparison (equal to the ANOVA ones for balanced data).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **API**: two new functions in `/tests`: `blandAltmanRegression(x, y, { two, mode })` (the bias line, the line of
+   the absolute residuals, the SD line `sqrt(π/2)` times it, the limit lines, and the limits at each pair's mean)
+   and `blandAltmanRepeated(x, y, subject, { trueValue, ySubject, two, mode })` (`"varying"`: pairs per occasion;
+   `"constant"`: unpaired replicates, `ySubject` for y). `blandAltman` unchanged.
+2. **Variance estimator of the repeated design**: the papers' one-way ANOVA (method of moments), not REML (which is
+   what lme4 or SimplyAgree's mixed-model limits would give; equal for balanced data with a positive between
+   variance). A negative between variance is set to 0 with a warning (the papers' advice).
+3. **Mean difference** (`"varying"`): the mean of all pairs (each pair weighted equally), as the papers; the
+   `"constant"` design uses the mean of the subjects' differences of means.
+4. **No confidence intervals** for the regression-based limits (the 1999 paper gives none). For the repeated design,
+   Zou's (2013) MOVER intervals (added later in 1.35.0, from an outside reader's account of the paper checked on its
+   examples, `experiments/papers135-chatgpt-answer.md`; the owner chose this on 2026-12-03): with `"constant"` always
+   (its estimates are Zou's), with `"varying"` only under the new option `method: "zou"`, whose estimates are Zou's
+   (the mean of the subjects' mean differences, var(d̄_i) + (1 − mean(1/m_i)) MSW); the default `"anova"` keeps the
+   papers' estimates without intervals. Option `confLevel` (default 0.95); the mean's term uses the normal quantile of
+   the level (the paper's examples have 1.96 for both it and the limits' multiple). Fixture loaMore: 22 cases.
+5. **`"constant"` without replicates**: allowed; the limits reduce to the ordinary ones of the subjects (a method with
+   no replicates contributes 0). `"varying"` without any replicate is an error (no within-subject variance).

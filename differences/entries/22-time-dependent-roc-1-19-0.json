@@ -486,10 +486,10 @@
           "`survivalROC`"
         ]
       },
-      "version": "1.19.0",
+      "version": "1.35.0",
       "text": {
-        "en": "- Only the Kaplan-Meier estimator (`method = \"KM\"`); R's default, the nearest-neighbour estimator, is not offered.",
-        "ja": "- Kaplan-Meier 推定量 (`method = \"KM\"`) だけです。R の既定の最近傍推定量はありません。"
+        "en": "- **survivalROC with method = \"NNE\"** (1.35.0; before it only the Kaplan-Meier estimator): the neighbourhoods are survivalROC's, read from its output (the symmetric window is symmetric on the marker's scale and narrows at the top; lambda's neighbours are those whose Gaussian weight does not underflow, |y − x| < 27.3 lambda); where no neighbourhood has an event by the prediction time, TP is NaN (R stops with \"missing value where TRUE/FALSE needed\"); a negative span, a lambda that is not positive and other windows are errors (R returns curves from a negative span and stops with unrelated messages on the others). Without span and lambda the method is \"KM\" (R's default NNE stops).",
+        "ja": "- **method = \"NNE\" の survivalROC** (1.35.0。それまでは Kaplan-Meier 推定量だけ): 近傍は survivalROC の出力から読んだものです (対称窓はマーカーの尺度で対称で、上端で狭まります。lambda の近傍は Gaussian の重みがアンダーフローしない対象者、|y − x| < 27.3 lambda です)。予測時点までにどの近傍にもイベントがないとき TP は NaN です (R は \"missing value where TRUE/FALSE needed\" で停止します)。負の span、正でない lambda、ほかの窓はエラーです (R は負の span から曲線を返し、ほかは無関係なメッセージで停止します)。span も lambda もなければ method は \"KM\" です (R の既定の NNE は停止します)。"
       },
       "functions": [],
       "rFunctions": [],
@@ -504,7 +504,12 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "oracle/survivalrocnne.R",
+        "experiments/feat135-diag3-nne1.R",
+        "experiments/feat135-diag3-log.md",
+        "test/survivalRocNne.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -515,7 +520,12 @@
       "notes": "",
       "tags": [
         "area:survival-analysis",
-        "pkg:base-r"
+        "pkg:survivalROC",
+        "topic:missing",
+        "topic:output",
+        "topic:overflow",
+        "topic:validation",
+        "topic:weights"
       ]
     },
     {

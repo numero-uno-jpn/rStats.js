@@ -375,12 +375,15 @@
       },
       "version": null,
       "text": {
-        "en": "- `glmer`: `subset`, `na.action` (rows with a missing value are always dropped), `control`, `mustart` and `etastart`\n  (`start` for theta and the fixed effects is available), the quasi families; `simulate`, `confint` and `profile`\n  (see [ROADMAP.md](../ROADMAP.md)). `nlmer` (see [ROADMAP.md](../ROADMAP.md)).",
-        "ja": "- `glmer`: `subset`、`na.action` (欠測値のある行は常に除きます)、`control`、`mustart`、`etastart` (θ と固定効果の\n  `start` は使えます)、quasi 族。`simulate`、`confint`、`profile` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。\n  `nlmer` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。"
+        "en": "- `glmer`: `subset`, `na.action` (rows with a missing value are always dropped), `control`, `mustart` and `etastart`\n  (`start` for theta and the fixed effects is available), the quasi families; the profile of the dispersion of Gamma, inverse Gaussian and gaussian fits (D0674; `simulate`, `confint` and `profile` are `simulateGlmer`, `confintGlmer` and `bootMerGlmer`). `nlmer` (see [ROADMAP.md](../ROADMAP.md)).",
+        "ja": "- `glmer`: `subset`、`na.action` (欠測値のある行は常に除きます)、`control`、`mustart`、`etastart` (θ と固定効果の\n  `start` は使えます)、quasi 族。Gamma・逆ガウス・gaussian の当てはめの分散パラメータのプロファイル (D0674。`simulate`・`confint`・`profile` は `simulateGlmer`・`confintGlmer`・`bootMerGlmer` にあります)。\n  `nlmer` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。"
       },
       "functions": [
+        "bootMerGlmer",
         "confint",
+        "confintGlmer",
         "glmer",
+        "simulateGlmer",
         "subset"
       ],
       "rFunctions": [],
@@ -520,13 +523,16 @@
       },
       "version": null,
       "text": {
-        "en": "- `coxph`: `ties = \"exact\"`, residuals (the score and dfbeta residuals behind the robust variance are not exported); concordance. (Counting-process data, `tt()` terms and, from 1.34.1, the formula's `offset()` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.)",
-        "ja": "- `coxph`: `ties = \"exact\"`、残差 (頑健分散の元になるスコア残差と dfbeta 残差は公開していません)、concordance。 (計数過程のデータ、`tt()` の項、1.34.1 からは式の `offset()` に対応しています。`offset()` 項のある当てはめへの `survfitCoxph` と、`offset()` と frailty・`tt()` 項の組み合わせはエラーです。曲線には各プロファイルの offset が要るためです。)"
+        "en": "- `coxph`: `ties = \"exact\"`, the martingale, deviance, Schoenfeld and partial residuals (the score, dfbeta and dfbetas residuals are `coxphResiduals`, from 1.35.0); concordance. (Counting-process data, `tt()` terms and, from 1.34.1, the formula's `offset()` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.)",
+        "ja": "- `coxph`: `ties = \"exact\"`、マルチンゲール・逸脱度・Schoenfeld・partial の残差 (スコア・dfbeta・dfbetas の残差は 1.35.0 から `coxphResiduals` にあります)、concordance。 (計数過程のデータ、`tt()` の項、1.34.1 からは式の `offset()` に対応しています。`offset()` 項のある当てはめへの `survfitCoxph` と、`offset()` と frailty・`tt()` 項の組み合わせはエラーです。曲線には各プロファイルの offset が要るためです。)"
       },
       "functions": [
-        "coxph"
+        "coxph",
+        "coxphResiduals",
+        "survfitCoxph"
       ],
       "rFunctions": [
+        "offset",
         "tt"
       ],
       "links": {

@@ -56,6 +56,18 @@ export {
   type TsumTOSTStatistics,
 } from "../htest/tTOST.js";
 export {
+  bootTTOST,
+  logTOST,
+  wilcoxTOST,
+  type BootTTOSTOptions,
+  type BootTTOSTResult,
+  type LogTOSTOptions,
+  type LogTOSTResult,
+  type WilcoxTOSTOptions,
+  type WilcoxTOSTResult,
+  type WilcoxTOSTTest,
+} from "../htest/tostExtra.js";
+export {
   boschlooTest,
   type BoschlooTestOptions,
   type BoschlooTestResult,
@@ -293,6 +305,7 @@ export {
   type CoxphTest,
   type TimeTransform,
 } from "../models/coxph.js";
+export { coxphResiduals, type CoxphResidualType, type CoxphResidualsOptions } from "../models/coxphResiduals.js";
 // Frailty terms, survSplit and tmerge (1.26.0)
 export type { CoxphFrailty } from "../models/frailty.js";
 export {
@@ -348,6 +361,9 @@ export {
   type CoordsOptions,
   type CoordsResult,
 } from "../htest/roc.js";
+export { multiclassRoc, type MulticlassRocOptions, type MulticlassRocPair, type MulticlassRocResult } from "../htest/multiclassRoc.js";
+export { smoothRoc, type SmoothRocOptions, type SmoothRocResult } from "../htest/smoothRoc.js";
+export { ciCoords, type CiCoordsOptions, type CiCoordsResult, type CiCoordsRet } from "../htest/ciCoords.js";
 export {
   ciAuc,
   rocTest,
@@ -402,6 +418,15 @@ export {
   type BlandAltmanOptions,
   type BlandAltmanResult,
 } from "../htest/blandAltman.js";
+export {
+  blandAltmanRegression,
+  blandAltmanRepeated,
+  type AgreementLine,
+  type BlandAltmanRegressionOptions,
+  type BlandAltmanRegressionResult,
+  type BlandAltmanRepeatedOptions,
+  type BlandAltmanRepeatedResult,
+} from "../htest/blandAltmanMore.js";
 export {
   mcreg,
   type McregMethod,
@@ -459,6 +484,10 @@ export {
   powerEpi,
   numDEpi,
   ph2simon,
+  ph2single,
+  type Ph2singleOptions,
+  type Ph2singleDesign,
+  type Ph2singleResult,
   type EpiOptions,
   type EpiResult,
   type PowerPaired2x2Options,
@@ -468,7 +497,46 @@ export {
   type SimonRow,
   type SimonDesign,
   type SimonDesignResult,
+  type CTPilot,
+  type CTPilotLambdaRow,
+  type CTPilotEventRow,
+  type CTPilotEstimates,
+  type PowerCTPilotResult,
+  type SSizeCTPilotResult,
+  type EpiPilot,
+  type EpiPilotEstimates,
+  type PowerEpiPilotResult,
+  type SSizeEpiPilotResult,
+  type NumDEpiPilotResult,
 } from "../htest/sampleSize.js";
+export {
+  powerEpiInt,
+  ssizeEpiInt,
+  powerStratify,
+  ssizeStratify,
+  ssizePaired2x2,
+  epiSssimpleestb,
+  epiSssimpleestc,
+  type EpiIntCovariates,
+  type EpiIntOptions,
+  type EpiIntPilot,
+  type PowerEpiIntResult,
+  type SsizeEpiIntResult,
+  type StratifyOptions,
+  type SsizePaired2x2Options,
+  type SsizePaired2x2Result,
+  type EpiSssimpleestbOptions,
+  type EpiSssimpleestcOptions,
+} from "../htest/sampleSizeExtra.js";
+export {
+  gsdesignBinomial,
+  gsdesignNormal,
+  gsdesignSurvival,
+  type GsdesignBinomialOptions,
+  type GsdesignNormalOptions,
+  type GsdesignOptions,
+  type GsdesignResult,
+} from "../htest/gsdesign.js";
 
 export {
   escalc, rma, confintRma, predictRma, regtest,
@@ -482,7 +550,8 @@ export { tamhaneT2Test, type TamhaneT2Options } from "../htest/multipleCompariso
 
 export { grubbsTest, pgrubbs, qgrubbs, type GrubbsTestOptions, type GrubbsTestResult } from "../htest/grubbs.js";
 
-export { metagen, pWeightedChisq, genqInterval, heterogeneityIntervals, type MetaCommonOptions, type MetaResult, type MetaTauMethod } from "../meta/metagen.js";
+export { metagen, heterogeneityIntervals, type MetaCommonOptions, type MetaResult, type MetaTauMethod } from "../meta/metagen.js";
+export { pWeightedChisq, genqInterval } from "../meta/genq.js";
 export { metabin, type MetabinOptions } from "../meta/metabin.js";
 export { metacont, metainc, metacor, metamean, metarate, metaprop, metapropGlmm, type MetaNullEffectOptions, type MetapropGlmmResult } from "../meta/metaother.js";
 export { metaSubgroup, metabias, metareg, metainf, metacum, baujat, trimfill, type MetaSubgroupResult, type MetabiasResult, type MetaInfluenceResult, type TrimfillResult } from "../meta/metaextra.js";
@@ -496,7 +565,7 @@ export {
   type RmaCorrectionTo, type RmaFitStats,
 } from "../meta/rmaMh.js";
 export { rmaGlmm, type RmaGlmmOptions, type RmaGlmmResult, type RmaGlmmModel, type RmaGlmmMeasure, type RmaGlmmFitStats } from "../meta/rmaGlmm.js";
-export { rmaMv, type RmaMvOptions, type RmaMvResult, type RmaMvStruct, type RmaMvFitStats } from "../meta/rmaMv.js";
+export { rmaMv, type RmaMvOptions, type RmaMvResult, type RmaMvStruct, type RmaMvFitStats, type RmaMvNamedMatrix, type RmaMvDist } from "../meta/rmaMv.js";
 export { robustRma, predictRmaMv, type RobustRmaOptions, type RobustRmaResult, type PredictRmaMvOptions } from "../meta/rmaRobust.js";
 export {
   profileRmaMv, confintRmaMv, type RmaMvComponent, type ProfileRmaMvOptions, type ProfileRmaMvResult,

@@ -69,6 +69,11 @@
     "en": "The variables averaged over.",
     "ja": "平均をとった変数です。"
   },
+  "EmmGrid.biasAdjust#summary": {
+    "hash": "1d10c96a20e4",
+    "en": "Whether the summaries adjust back-transformed estimates for bias by default (the `biasAdjust` given).",
+    "ja": "要約が既定で逆変換した推定値の偏りを補正するかどうかです (与えた `biasAdjust`)。"
+  },
   "EmmGrid.by#summary": {
     "hash": "561eb0ce0034",
     "en": "The `by` variables.",
@@ -149,6 +154,11 @@
     "en": "The offset of each row (R's `.offset.`).",
     "ja": "各行のオフセットです (R の `.offset.`)。"
   },
+  "EmmGrid.sigma#summary": {
+    "hash": "942003420ff5",
+    "en": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids).",
+    "ja": "逆変換した推定値の偏りの補正に使う誤差の SD です (R の `misc$sigma`): lm、lmer、gaussian の glm の当てはめでは残差の SD、\nまたは与えた `sigma`。無いときは NaN です (他の分布族、対比、regrid したグリッド)。"
+  },
   "EmmGrid.tran#summary": {
     "hash": "de9e1991802a",
     "en": "The transformation of the estimates (undefined: none).",
@@ -168,6 +178,21 @@
     "hash": "321c2a65bc9e",
     "en": "The frequencies of each row in the data (R's `.wgt.`).",
     "ja": "データにおける各行の度数です (R の `.wgt.`)。"
+  },
+  "EmmList#summary": {
+    "hash": "ec9981c4a267",
+    "en": "The result of {@link emmeans} with a two-sided formula `\"method ~ specs\"` (R's emm_list): the means and their\ncontrasts by the method.",
+    "ja": "両辺の式 `\"method ~ specs\"` を与えたときの {@link emmeans} の結果です (R の emm_list): 平均と、その method による\n対比です。"
+  },
+  "EmmList.contrasts#summary": {
+    "hash": "d7e917262e37",
+    "en": "Their contrasts (`contrast(emmeans, method)`).",
+    "ja": "平均の対比です (`contrast(emmeans, method)`)。"
+  },
+  "EmmList.emmeans#summary": {
+    "hash": "8aba80be979a",
+    "en": "The estimated marginal means.",
+    "ja": "推定周辺平均です。"
   },
   "EmmSummary#summary": {
     "hash": "7b58de2e3a14",
@@ -203,6 +228,11 @@
     "hash": "f0bffc54e026",
     "en": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr.",
     "ja": "多重性の調整です: tukey、scheffe、sidak、bonferroni、dunnettx、mvt、none、holm、hochberg、hommel、BH、BY、fdr。"
+  },
+  "EmmSummaryOptions.biasAdjust#summary": {
+    "hash": "5721ce2017bd",
+    "en": "Adjust back-transformed estimates (`type: \"response\"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h\nthe inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits the same function of the\nlimits on the linear-predictor scale (the tests are unchanged). σ is `sigma`, else the grid's (the fit's residual\nSD for lm, lmer and gaussian glm fits); without a valid σ the adjustment is skipped with R's warning. Default: the\ngrid's `biasAdjust`, else false.",
+    "ja": "逆変換した推定値 (`type: \"response\"`) の偏りを補正します (R の `bias.adjust`): h を逆変換として h(η) + h''(η) σ²/2、\nその SE は |h'(η) + h'''(η) σ²/2| × SE、区間の限界は線形予測子の尺度の限界に同じ関数を適用したものです (検定は\n変わりません)。σ は `sigma`、なければグリッドのもの (lm、lmer、gaussian の glm の当てはめでは残差の\nSD) です。有効な σ が無いときは、R の警告を出して補正しません。既定はグリッドの `biasAdjust`、なければ false です。"
   },
   "EmmSummaryOptions.by#summary": {
     "hash": "af6f7f46f41d",
@@ -243,6 +273,11 @@
     "hash": "0a888a77d64a",
     "en": "-1 (left-tailed: \"<\", \"-\", \"left\", \"nonsuperiority\"), 0 (two-sided: 2, \"=\", \"!=\", \"two-sided\", \"both\",\n\"equivalence\") or 1 (right-tailed: \">\", \"+\", \"right\", \"noninferiority\"). Default 0.",
     "ja": "-1 (左側: \"<\"、\"-\"、\"left\"、\"nonsuperiority\")、0 (両側: 2、\"=\"、\"!=\"、\"two-sided\"、\"both\"、\n\"equivalence\")、1 (右側: \">\"、\"+\"、\"right\"、\"noninferiority\")。既定は 0。"
+  },
+  "EmmSummaryOptions.sigma#summary": {
+    "hash": "0024b34a2bca",
+    "en": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
+    "ja": "偏りの補正に使う誤差の SD σ です。1 つの値、または行ごとの値 (繰り返して使います) です。"
   },
   "EmmSummaryOptions.type#summary": {
     "hash": "1806a6846e88",
@@ -298,6 +333,11 @@
     "hash": "dbb08f69acaa",
     "en": "Options of {@link emmeans}: those of {@link refGrid} (when given a fit) and the averaging.",
     "ja": "{@link emmeans} のオプションです: 当てはめが与えられた場合は {@link refGrid} のオプションと、平均化のオプション。"
+  },
+  "EmmeansOptions.adjust#summary": {
+    "hash": "f18e4d76d680",
+    "en": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans).",
+    "ja": "要約の既定の多重性の調整です: 両辺の式 (`\"pairwise ~ A\"`) では対比の、それ以外では平均の調整です\n(R の emmeans に与えた `adjust` と同じ)。"
   },
   "EmmeansOptions.by#summary": {
     "hash": "2e86765d67e2",
@@ -374,6 +414,21 @@
     "en": "sqrt(tau^2) for the prediction intervals and the bias adjustment (default: the fit's, when it has one tau^2).",
     "ja": "予測区間とバイアス補正に使う sqrt(tau^2) です (既定: tau^2 を 1 つ持つ当てはめのもの)。"
   },
+  "EmtrendsList#summary": {
+    "hash": "ea5527917aa6",
+    "en": "The result of {@link emtrends} with a two-sided formula `\"method ~ specs\"` (R's emm_list): the trends and their\ncontrasts by the method.",
+    "ja": "両辺の式 `\"method ~ specs\"` を与えたときの {@link emtrends} の結果です (R の emm_list): 傾きと、その method による\n対比です。"
+  },
+  "EmtrendsList.contrasts#summary": {
+    "hash": "9454cf22db28",
+    "en": "Their contrasts (`contrast(emtrends, method)`).",
+    "ja": "傾きの対比です (`contrast(emtrends, method)`)。"
+  },
+  "EmtrendsList.emtrends#summary": {
+    "hash": "1bcb8af8965b",
+    "en": "The trends.",
+    "ja": "傾きです。"
+  },
   "EmtrendsOptions#summary": {
     "hash": "63526bb204e3",
     "en": "Options of {@link emtrends}.",
@@ -405,9 +460,14 @@
     "ja": "{@link jointTests} のオプション。"
   },
   "JointTestsOptions.by#summary": {
-    "hash": "4abb1cd15d6f",
-    "en": "`by` variables: separate tables for each of their combinations.",
-    "ja": "`by` の変数です: 組み合わせごとに別々の表を作ります。"
+    "hash": "c1cfa9b5d3fe",
+    "en": "`by` variables: separate tables for each of their combinations. With nesting, a `by` variable may not be nested\nor group a nested variable.",
+    "ja": "`by` の変数です: 組み合わせごとに別々の表を作ります。入れ子があるとき、`by` の変数は入れ子の因子にも、入れ子の因子のグループの因子にもできません。"
+  },
+  "JointTestsOptions.showconf#summary": {
+    "hash": "7bddf72be44e",
+    "en": "Add the row \"(confounded)\" where the terms' tests do not account for every estimable contrast of the grid (empty\ncells): the joint test of the rest (R's `showconf`). Default true.",
+    "ja": "項の検定がグリッドの推定できる対比をすべて説明しない場合 (空のセル)、行 \"(confounded)\" を加えます: 残りの部分の同時検定です\n(R の `showconf`)。既定は true です。"
   },
   "KenwardRoger#summary": {
     "hash": "169273a5e5d5",
@@ -459,6 +519,16 @@
     "en": "Values of variables: factor levels or covariate values (R's `at`).",
     "ja": "変数の値です: 因子の水準または共変量の値 (R の `at`)。"
   },
+  "RefGridOptions.biasAdjust#summary": {
+    "hash": "51e2c41438b7",
+    "en": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+    "ja": "要約で、逆変換した推定値の偏りを既定で補正します (R の `bias.adjust`: 要約の\nオプション `biasAdjust`)。`regrid` を与えたときは、regrid した推定値の偏りを補正します。"
+  },
+  "RefGridOptions.counterfactuals#summary": {
+    "hash": "4c4c33f53eeb",
+    "en": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+    "ja": "反事実の変数です (R の `counterfactuals`、G 計算): グリッドは、その水準の組み合わせと、そのうち因子であるものの実際の水準\n(\"actual_A\") の組み合わせごとに、その実際の水準をもつ観測値の、応答の尺度での予測値の平均をもちます。各観測値の変数は\nその組み合わせに置き換え、他の変数は観測された値のままです。"
+  },
   "RefGridOptions.covKeep#summary": {
     "hash": "6b82a29798b2",
     "en": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
@@ -484,15 +554,20 @@
     "en": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
     "ja": "順序のあるモデル (clm、clmm、polr) の当てはめです。グリッドの尺度は、`\"latent\"` (既定)、`\"linear.predictor\"`、`\"cum.prob\"`、\n`\"exc.prob\"`、`\"prob\"`、`\"mean.class\"`、または `\"scale\"` (尺度モデルを持つ clm の場合) です。他のあてはめには使いません。"
   },
+  "RefGridOptions.multLevs#summary": {
+    "hash": "164f6bfa1453",
+    "en": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+    "ja": "多変量の応答 (manova の当てはめ) の因子です。1 つの因子の代わりに使います (R の `mult.levs`): 各名前と\nその水準で、その組み合わせ (最初のものが最も速く変わる) が応答の 1 列ずつに対応します。`multName` とは併用できません。"
+  },
   "RefGridOptions.multName#summary": {
     "hash": "9eeb1c4afe81",
     "en": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
     "ja": "多変量の応答の成分を表す因子の名前です (R の `mult.names`)。既定は \"rep.meas\"。"
   },
   "RefGridOptions.nesting#summary": {
-    "hash": "6ca5b3988974",
-    "en": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one).",
-    "ja": "入れ子の因子 (R の `nesting`): \"B %in% A\"、\"C %in% (A*B)\" (複数はカンマで区切るか配列で)、レコード\n`{ B: \"A\", C: [\"A\", \"B\"] }`、または入れ子なしの null。既定はデータ (どの水準も別の因子の 1 つの水準とだけ現れる因子)\nと項 (交互作用の中で主効果のない因子は、その項の主効果のある因子に入れ子) から見つけます。"
+    "hash": "82033ab6c130",
+    "en": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+    "ja": "入れ子の因子 (R の `nesting`): \"B %in% A\"、\"C %in% (A*B)\" (複数はカンマで区切るか配列で)、レコード\n`{ B: \"A\", C: [\"A\", \"B\"] }`、または入れ子なしの null。既定はデータ (どの水準も別の因子の 1 つの水準とだけ現れる因子)\nと項 (交互作用の中で主効果のない因子は、その項の主効果のある因子に入れ子。R と同じく、グリッドで 2 つ以上の値をとる共変量もここでは因子として扱います:\nx が 2 つの値をとる `y ~ A + A:x` では x %in% A) から見つけます。"
   },
   "RefGridOptions.nuisance#summary": {
     "hash": "3162954ee364",
@@ -514,6 +589,11 @@
     "en": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
     "ja": "順序のあるモデルで mode が `\"latent\"` の場合です: 潜在変数の値に `rescale[1]` を掛け、`rescale[0]` を足したものです。既定は [0, 1] です。"
   },
+  "RefGridOptions.sigma#summary": {
+    "hash": "b147741310e5",
+    "en": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+    "ja": "逆変換した推定値の偏りの補正に使う誤差の SD です (R の `sigma`)。当てはめの残差の SD の代わりに使います\n(lm、lmer、gaussian の glm の当てはめ。他の当てはめにはありません)。"
+  },
   "RefGridOptions.type#summary": {
     "hash": "9f32ee029555",
     "en": "\"response\" makes summaries back-transform by default (R's `type`).",
@@ -528,6 +608,16 @@
     "hash": "a1715c76e65e",
     "en": "Options of {@link regrid}.",
     "ja": "{@link regrid} のオプション。"
+  },
+  "RegridOptions.biasAdjust#summary": {
+    "hash": "23b918cadb77",
+    "en": "Bias-adjust the back-transformed estimates (R's `bias.adjust`): h(η) + h''(η) σ²/2 and its derivative, before any\nnew scale. Default false.",
+    "ja": "逆変換した推定値の偏りを補正します (R の `bias.adjust`): h(η) + h''(η) σ²/2 とその導関数を、新しい尺度に移す\n前に使います。既定は false です。"
+  },
+  "RegridOptions.sigma#summary": {
+    "hash": "e362894d6426",
+    "en": "The error SD σ of the bias adjustment (default the grid's), one value or one per row.",
+    "ja": "偏りの補正に使う誤差の SD σ です (既定はグリッドのもの)。1 つの値、または行ごとの値です。"
   },
   "RegridOptions.transform#summary": {
     "hash": "26d2debc625c",
@@ -599,35 +689,55 @@
     "en": "Tests of a grid's rows (as {@link emmSummary} with `infer: [false, true]`), or with `joint: true` the joint Wald\ntest of each `by` group (linearly dependent rows reduced), as R's `test(emm, joint = TRUE)`: F with df2 (the\nresidual df; for lmer the smallest df of an orthonormal basis of the rows, as emmeans), or chi-square when the df\nare infinite. Equivalent to `emmeans::test.emmGrid()` in R.",
     "ja": "グリッドの行の検定です ({@link emmSummary} で `infer: [false, true]` を指定した場合と同じ)。`joint: true` のときは、各 `by` の群の同時 Wald 検定です (線形従属な行は縮約します)。R の `test(emm, joint = TRUE)` と同じく、F 検定で、分母の自由度 df2 は残差の自由度です (lmer の場合は emmeans と同じく、行の正規直交基底の自由度の最小値)。自由度が無限大の場合はカイ二乗検定になります。R の `emmeans::test.emmGrid()` と同等です。"
   },
-  "emmeans#@example": {
+  "emmeans(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
-  "emmeans#@param object": {
+  "emmeans(0)#@param object": {
     "hash": "4a2940166ecf",
     "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or\n  coxme), the result of {@link emmprep}, or a grid ({@link refGrid}, an earlier result).",
-    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme)、{@link emmprep} の結果、またはグリッド ({@link refGrid}、以前の結果)。"
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、\n  coxme)、{@link emmprep} の結果、またはグリッド ({@link refGrid}、以前の結果)。"
   },
-  "emmeans#@param options": {
+  "emmeans(0)#@param options": {
     "hash": "b08827d833e4",
     "en": "`by`, `weights` and, for a fitted model, the options of {@link refGrid}.",
     "ja": "`by`、`weights`、および当てはめたモデルの場合は {@link refGrid} のオプション。"
   },
-  "emmeans#@param specs": {
+  "emmeans(0)#@param specs": {
     "hash": "5f189cdcb13d",
     "en": "The variables of the means.",
     "ja": "平均の変数です。"
   },
-  "emmeans#@returns": {
+  "emmeans(0)#@returns": {
     "hash": "f944c36be15a",
     "en": "The grid of the means.",
     "ja": "平均のグリッドです。"
   },
-  "emmeans#summary": {
-    "hash": "1d6f50873d97",
-    "en": "Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs` (and\n`by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or\na formula `\"~ A\"`, `\"~ A * B\"`, `\"~ A | B\"` (B the `by` variable), `\"~ 1\"` (the overall mean). The summaries\n({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and\n{@link pairs} compare them.\n\nWeights: \"equal\" (default), \"proportional\" (the frequencies of the combinations averaged over), \"outer\" (the\nproduct of each factor's marginal frequencies), \"cells\" (the cell frequencies of each mean), \"flat\" (the cells with\ndata equally) or a vector, one weight per combination averaged over. Equivalent to `emmeans::emmeans()` in R.",
-    "ja": "推定周辺平均: 参照グリッドの予測値を、`specs` (および `by`) に含まれない変数について平均したものです。R の `emmeans(fit, specs, by = by, weights = weights)` と同じです。`specs` は変数名、変数名の配列、または式 `\"~ A\"`、`\"~ A * B\"`、`\"~ A | B\"` (B は `by` の変数)、`\"~ 1\"` (全体の平均) です。要約 ({@link emmSummary}) は、平均を標準誤差、自由度、信頼区間とともに返します。{@link contrast} と {@link pairs} で比較します。\n\n重み: \"equal\" (既定)、\"proportional\" (平均をとる組み合わせの度数)、\"outer\" (各因子の周辺度数の積)、\"cells\" (各平均のセルの度数)、\"flat\" (データのあるセルを等しい重みで扱う)、またはベクトル (平均をとる組み合わせごとに 1 つの重み)。R の `emmeans::emmeans()` と同等です。"
+  "emmeans(0)#summary": {
+    "hash": "5139a895b59c",
+    "en": "Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs` (and\n`by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or\na formula `\"~ A\"`, `\"~ A * B\"`, `\"~ A | B\"` (B the `by` variable), `\"~ 1\"` (the overall mean). The summaries\n({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and\n{@link pairs} compare them. A two-sided formula `\"pairwise ~ A\"` (any method of {@link contrast} on the left) gives\nthe means and their contrasts together ({@link EmmList}, R's emm_list).\n\nWeights: \"equal\" (default), \"proportional\" (the frequencies of the combinations averaged over), \"outer\" (the\nproduct of each factor's marginal frequencies), \"cells\" (the cell frequencies of each mean), \"flat\" (the cells with\ndata equally) or a vector, one weight per combination averaged over. A variable nested in the means' variables (a\ncovariate at two values or more of `y ~ A + B + A:x`) is averaged within each of their levels: the frequencies of\n\"proportional\" and \"outer\" are those within the levels, as R. On a counterfactual grid (the option\n`counterfactuals`) the weights are always the cells' and the counterfactual variables outside `specs` are kept at\ntheir actual levels, as R. Equivalent to `emmeans::emmeans()` in R.",
+    "ja": "推定周辺平均: 参照グリッドの予測値を、`specs` (および\n`by`) に含まれない変数について平均したものです。R の `emmeans(fit, specs, by = by, weights = weights)` と同じです。`specs` は変数名、変数名の配列、または\n式 `\"~ A\"`、`\"~ A * B\"`、`\"~ A | B\"` (B は `by` の変数)、`\"~ 1\"` (全体の平均) です。要約\n({@link emmSummary}) は、平均を標準誤差、自由度、信頼区間とともに返します。{@link contrast} と\n{@link pairs} で比較します。両辺の式 `\"pairwise ~ A\"` (左辺は {@link contrast} の任意の method) では、\n平均とその対比を合わせて返します ({@link EmmList}、R の emm_list)。\n\n重み: \"equal\" (既定)、\"proportional\" (平均をとる組み合わせの度数)、\"outer\" (各因子の周辺度数の\n積)、\"cells\" (各平均のセルの度数)、\"flat\" (データのあるセルを\n等しい重みで扱う)、またはベクトル (平均をとる組み合わせごとに 1 つの重み)。平均の変数に入れ子の変数 (`y ~ A + B + A:x` で 2 つ以上の値をとる共変量) は、\n平均の変数の水準ごとに平均します: R と同じく、\"proportional\" と \"outer\" の度数はその水準の中の度数です。反事実のグリッド (オプション\n`counterfactuals`) では、R と同じく、重みは常にセルの度数で、`specs` に含まれない反事実の変数は\n実際の水準に保ちます。R の `emmeans::emmeans()` と同等です。"
+  },
+  "emmeans(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "emmeans(1)#summary": {
+    "hash": "6df8c8780afd",
+    "en": "Estimated marginal means and their contrasts, with a two-sided formula `\"method ~ specs\"` or `\"method ~ specs | by\"`\n(R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the\nmethod on the left; `adjust` is the contrasts' default adjustment.",
+    "ja": "推定周辺平均とその対比です。両辺の式 `\"method ~ specs\"` または `\"method ~ specs | by\"` で与えます\n(R の `emmeans(fit, pairwise ~ A)`): 右辺の {@link emmeans} と、左辺の method による平均の {@link contrast} です。\n`adjust` は対比の既定の調整です。"
+  },
+  "emmeans(2)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "emmeans(2)#summary": {
+    "hash": "fcbf89dcf3b0",
+    "en": "Estimated marginal means of the variables named in `specs` (see the first form).",
+    "ja": "`specs` に名前を挙げた変数の推定周辺平均です (最初の形を参照)。"
   },
   "emmprep#@example": {
     "hash": "f2167be5edf2",
@@ -654,35 +764,55 @@
     "en": "Prepares an {@link rma}, {@link rmaMv} or {@link rmaGlmm} fit with a formula of moderators for {@link emmeans} (and\nthe other functions of reference grids). Equivalent to `metafor::emmprep()` in R. It wraps emmeans' qdrg.",
     "ja": "{@link rma}、{@link rmaMv}、または {@link rmaGlmm} の当てはめを、モデレーターの片側の式とともに {@link emmeans} (および参照グリッドを使う他の関数) 用に準備します。R の `metafor::emmprep()` と同等です。emmeans の qdrg を包みます。"
   },
-  "emtrends#@example": {
+  "emtrends(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
-  "emtrends#@param fit": {
+  "emtrends(0)#@param fit": {
     "hash": "e8679cd11584",
     "en": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\n  the result of {@link emmprep}.",
-    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme) または {@link emmprep} の結果。"
+    "ja": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme) または\n  {@link emmprep} の結果。"
   },
-  "emtrends#@param options": {
+  "emtrends(0)#@param options": {
     "hash": "f3665517a325",
     "en": "`var` (required), `deltaVar`, `maxDegree` and the options of {@link emmeans}.",
     "ja": "`var` (必須)、`deltaVar`、`maxDegree`、および {@link emmeans} のオプション。"
   },
-  "emtrends#@param specs": {
+  "emtrends(0)#@param specs": {
     "hash": "18b724f96057",
     "en": "The variables over which the trends are given (as in {@link emmeans}).",
     "ja": "傾きを求める変数です ({@link emmeans} と同じ)。"
   },
-  "emtrends#@returns": {
+  "emtrends(0)#@returns": {
     "hash": "21f28a8d5ced",
     "en": "The grid of the trends (estimate name `<var>.trend`).",
     "ja": "傾きのグリッドです (推定値の名前は `<var>.trend`)。"
   },
-  "emtrends#summary": {
-    "hash": "eef02935459e",
-    "en": "Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable,\nby difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's\n`emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes. Equivalent to `emmeans::emtrends()` in R.",
-    "ja": "線形の傾きの推定周辺平均です。数値変数に関する線形予測子の傾きを、参照グリッドの予測値の差分商で求め、{@link emmeans} と同じく平均します。R の `emtrends(fit, specs, var)` と同じです。傾きを比較するには {@link pairs} または {@link contrast} を使います。R の `emmeans::emtrends()` と同等です。"
+  "emtrends(0)#summary": {
+    "hash": "3284018b77cf",
+    "en": "Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable,\nby difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's\n`emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula\n`\"pairwise ~ A\"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.",
+    "ja": "線形の傾きの推定周辺平均です。数値変数に関する線形予測子の傾きを、\n参照グリッドの予測値の差分商で求め、{@link emmeans} と同じく平均します。R の\n`emtrends(fit, specs, var)` と同じです。傾きを比較するには {@link pairs} または {@link contrast} を使います。両辺の式\n`\"pairwise ~ A\"` では、傾きとその対比を合わせて返します ({@link EmtrendsList})。R の `emmeans::emtrends()` と同等です。"
+  },
+  "emtrends(1)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "emtrends(1)#summary": {
+    "hash": "1c684f8331a3",
+    "en": "Trends and their contrasts, with a two-sided formula `\"method ~ specs\"` (R's `emtrends(fit, pairwise ~ A, var)`):\n{@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is\nthe contrasts' default adjustment.",
+    "ja": "傾きとその対比です。両辺の式 `\"method ~ specs\"` で与えます (R の `emtrends(fit, pairwise ~ A, var)`):\n右辺の {@link emtrends} と、左辺の method による傾きの {@link contrast} です。`adjust` は\n対比の既定の調整です。"
+  },
+  "emtrends(2)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "emtrends(2)#summary": {
+    "hash": "a1e0850fba6e",
+    "en": "Trends over the variables named in `specs` (see the first form).",
+    "ja": "`specs` に名前を挙げた変数についての傾きです (最初の形を参照)。"
   },
   "jointTests#@param fit": {
     "hash": "c5f8aa1d1071",
@@ -700,9 +830,9 @@
     "ja": "表です: モデルの項、df1、df2、F.ratio (Chisq)、p.value。"
   },
   "jointTests#summary": {
-    "hash": "93acc1f3d705",
-    "en": "Joint tests of the terms of a model: for each term, the joint test of its (interaction) contrasts among the\nestimated marginal means of the reference grid (covariates at their mean ± 1, so that their terms are tested),\nas R's `joint_tests(fit)`. With only factors and equal weights these are type III tests. Equivalent to `emmeans::joint_tests()` in R.",
-    "ja": "モデルの項の同時検定です。各項について、参照グリッドの推定周辺平均の間の、その (交互作用の) 対比の同時検定を行います (共変量は平均 ± 1 の値をとり、その項も検定されるようにします)。R の `joint_tests(fit)` と同じです。因子だけで重みが等しい場合、これらは Type III の検定になります。R の `emmeans::joint_tests()` と同等です。"
+    "hash": "c0f3e216fafe",
+    "en": "Joint tests of the terms of a model: for each term, the joint test of its (interaction) contrasts among the\nestimated marginal means of the reference grid (covariates at their mean ± 1, so that their terms are tested),\nas R's `joint_tests(fit)`. Every set of the grid's variables within a term is tested (`y ~ A:x` tests A, x and\nA:x), by the number of variables, then in the grid's order; a nested variable with its grouping factors (x %in% A of\n`y ~ A + B + A:x`: A, B and A:x). With only factors and equal weights these are type III tests. Equivalent to `emmeans::joint_tests()` in R.",
+    "ja": "モデルの項の同時検定です。各項について、参照グリッドの推定周辺平均の間の、その (交互作用の) 対比の同時検定を行います (共変量は平均 ± 1 の値をとり、その項も検定されるようにします)。R の `joint_tests(fit)` と同じです。項に含まれるグリッドの変数の組はすべて検定し (`y ~ A:x` では A、x、A:x)、変数の数の順、次にグリッドの順に並べます。入れ子の変数はそのグループの因子と合わせて検定します (`y ~ A + B + A:x` の x %in% A では A、B、A:x)。因子だけで重みが等しい場合、これらは Type III の検定になります。R の `emmeans::joint_tests()` と同等です。"
   },
   "kenwardRoger#@example": {
     "hash": "f2167be5edf2",
@@ -720,9 +850,9 @@
     "ja": "調整済みの共分散、W、および自由度の関数。"
   },
   "kenwardRoger#summary": {
-    "hash": "5adea0660f83",
-    "en": "The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcovAdj`), the\ncovariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which\nemmeans uses for lmer fits by default. An ML fit is refitted by REML for the variance parameters, its own\ncovariance kept in the df (as pbkrtest). V is n × n: the cost grows as n² times the number of random effects.\nEquivalent to `pbkrtest::vcovAdj()` and `pbkrtest::get_Lb_ddf()` in R.",
-    "ja": "lmer の当てはめに対する Kenward-Roger 近似です: 固定効果の調整済みの共分散 (`vcovAdj`)、分散パラメータの共分散 (`W`)、仮説 L β = 0 の分母の自由度 (`ddf(L)`)。emmeans は既定で lmer の当てはめにこれを使います。ML の当てはめは、分散パラメータについて REML で当てはめ直し、自由度の計算には元の共分散を残します (pbkrtest と同じ)。V は n × n であり、計算量は n² に変量効果の数を掛けた分だけ増えます。R の `pbkrtest::vcovAdj()` および `pbkrtest::get_Lb_ddf()` と同等です。"
+    "hash": "dd28534edc85",
+    "en": "The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcovAdj`), the\ncovariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which\nemmeans uses for lmer fits by default. An ML fit is refitted by REML for the variance parameters, its own\ncovariance kept in the df (as pbkrtest). V is n × n: the cost grows as n² times the number of random effects.\nThe values do not depend on the units of the data. pbkrtest's do where the information of the variance parameters\nis nearly singular in the units of the data (a random slope of a covariate near 1e-4 or 1000, say): it then takes a\ngeneralised inverse (its smallest absolute eigenvalue at most 1e-10), which drops that variance, or fails (\"system\nis computationally singular\"); rStats.js's values are R's with the covariate in units near 1.\nEquivalent to `pbkrtest::vcovAdj()` and `pbkrtest::get_Lb_ddf()` in R.",
+    "ja": "lmer の当てはめに対する Kenward-Roger 近似です: 固定効果の調整済みの共分散 (`vcovAdj`)、分散パラメータの共分散 (`W`)、仮説 L β = 0 の分母の自由度 (`ddf(L)`)。emmeans は既定で lmer の当てはめにこれを使います。ML の当てはめは、分散パラメータについて REML で当てはめ直し、自由度の計算には元の共分散を残します (pbkrtest と同じ)。V は n × n であり、計算量は n² に変量効果の数を掛けた分だけ増えます。値はデータの単位に依りません。pbkrtest の値は、分散パラメータの情報行列がデータの単位でほぼ特異なとき (たとえば 1e-4 や 1000 付近の共変量の変量傾き) に単位に依ります。そのとき pbkrtest は一般化逆行列を使い (固有値の絶対値の最小が 1e-10 以下のとき)、その分散を落とすか、失敗します (\"system is computationally singular\")。rStats.js の値は、共変量を 1 に近い単位にしたときの R の値です。R の `pbkrtest::vcovAdj()` および `pbkrtest::get_Lb_ddf()` と同等です。"
   },
   "pairs#@example": {
     "hash": "f2167be5edf2",

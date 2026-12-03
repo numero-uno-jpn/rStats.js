@@ -379,7 +379,7 @@ const jsNaN = (c: FuzzCase): boolean => {
   return rNums(c, est).some((v, i) => Number.isFinite(v) && Number.isNaN(js[i]!));
 };
 const MIXED_THETA = "D0542: the same criterion (to 1e-8 relative), theta 1e-7 to 1e-5 (relative) apart: the criterion is flat at the optimum and lme4's optimiser stops short of it even with the tighter stopping rules, so what depends on theta (standard errors, df, intervals, the conditional modes) differs at that size";
-const KR_UNITS = "NEW-emmixed-3 (unresolved): the Kenward-Roger standard errors and df of emmeans for a model with a random slope of a covariate in small units (x near 1e-4, theta near 1e4): 4% from rStats.js's at the same criterion (pbkrtest works in the units of the data, cf. D0181, D0182)";
+const KR_UNITS = "NEW-emmixed-3 (explained, 1.35.0): the Kenward-Roger standard errors and df of emmeans for a model with a random slope of a covariate in small units (x near 1e-4, theta near 1e4): pbkrtest inverts the information of the variance parameters in the units of the data and takes a generalised inverse (dropping the slope's variance) where its smallest absolute eigenvalue is at most 1e-10, an absolute threshold; R's values with x in units of 1 are rStats.js's, and its values here are reproduced by that rule (test/mixfix135.test.ts)";
 const PREDICT_SE = "D0565: the standard errors of predictions of a model with nested or crossed grouping factors: rStats.js's are from the conditional covariance of the random and fixed effects; lme4's (experimental) se.fit is wrong there";
 const PROFILE = "D0672: the profile limits: rStats.js's are the roots of the signed root of the profiled deviance, R interpolates a spline through its grid of profile points (here up to 9e-4 relative)";
 const GLMER_AGQ = "D0557, D0555: glmer with nAGQ > 1: logLik, AIC and BIC are those of the true log-likelihood in rStats.js (lme4's quadrature deviance leaves out a constant); the standard errors are lme4's finite-difference Hessian's";
@@ -395,20 +395,18 @@ const glmerM2ll = (c: FuzzCase): number => {
   try { return -2 * fitGlmer(c.input, c.opts).logLik; } catch { return NaN; }
 };
 const SATT = "D0550: lmerTest's Satterthwaite df from numerical derivatives at lme4's optimum (here theta within 1e-7): the df differ in the 6th significant digit (the p-values with them)";
-const NEW_SLOPE1 = "NEW-emmixed-4 (unresolved): lmer(y ~ B + (1 + B | S)) where B's second level occurs in one group only: rStats.js fails (\"the minimisation of the criterion over theta did not converge\"), lme4 returns theta (0, 0, 1) with lmerTest's eigenvalue warnings (the criterion is flat in the slope's direction; the ML fit of rStats.js ends at theta 0)";
-const NEW_PROP = "NEW-emmixed-6 (unresolved): weights = \"proportional\" with a covariate given several values in `at` that is in an interaction with the factor of the means (y ~ A + B + A:x, at x = 2 values): R's means are those with each level's own frequencies (as \"cells\"), rStats.js's those with the marginal frequencies; with x at its mean, at one value, or without the interaction R's are the marginal ones too (probe 2)";
-const JOINT_CONF = "D0843: jointTests of a model with an empty cell (y ~ A * B, A * B * C): R adds a row \"(confounded)\" (not offered); the other rows, the estimable part of each term (note \"e\"), are R's (1.34.1, BUG-emmixed-16; case 350, x near 1000, also D0839: R takes A's means as estimable)";
+const SLOPE1_HESSIAN = "D0550 (1.35.0, NEW-emmixed-4 explained): lmer(y ~ B + (1 + B | S)) where B's second level occurs in one group only, whose REML criterion does not depend on the slope's elements once the intercept's is 0: rStats.js's fit is lme4's (theta (0, 0, 1), the values and Satterthwaite's df; test/mixfix135.test.ts), the Hessian's warnings differ (lmerTest's finite differences give an eigenvalue -1.2e-4 where the criterion is flat, rStats.js's exact Hessian two near 0)";
+const JOINT_CONF = "D1047: jointTests of a model with an empty cell (y ~ A * B, A * B * C): R computes its row \"(confounded)\" (rStats.js's from 1.35.0) from F values rounded to 3 decimals (its lmer df2, that of the joint test of all the consecutive contrasts, is rStats.js's from 1.35.0: feat135-emmfix log 2.1); the other rows, the estimable part of each term (note \"e\"), are R's (1.34.1, BUG-emmixed-16; case 350, x near 1000, also D0839: R takes A's means as estimable)";
 const NEW_JOINT_FAIL = "D1043: R's joint_tests fails (\"numbers of columns of arguments do not match\") for y ~ A * B with an empty cell; rStats.js gives an empty table (cf. BUG-emmixed-16)";
 const NEW_NEG_INV = "D1040: a Gamma fit with the inverse link whose linear predictor is negative in cells without data: R back-transforms those cells to Inf (as if the predictor were 0) and its regrid (the option of emmeans) gives NaN for every row of the grid, so the means are NaN with finite standard errors (experiments/check135-fixemmixed-probe1.json, neg); rStats.js gives 1 / eta and the means";
 const NEW_DEGREE_NOISE = "D1041: emtrends with max.degree above the degree of the model in the variable: rStats.js's trends of the higher degrees are exactly 0 with standard error 0 (t ratio NaN), R's are rounding noise (estimates of 1e-24 with standard errors of 1e-23) with t ratios and p-values of that noise (experiments/check135-fixemmixed-probe1.json, deg)";
-const NEW_KR_FAIL = "D1033: pbkrtest's Kenward-Roger fails (\"system is computationally singular\", from forceSymmetric) for a fit lme4 did not finish (max|grad| 0.52, x in small units, theta near 0 for x); rStats.js gives the tests";
+const NEW_KR_FAIL = "D1033: pbkrtest's Kenward-Roger fails (\"system is computationally singular\", from forceSymmetric) for a fit lme4 did not finish (max|grad| 0.52, x in small units, theta near 0 for x), and for emmeans of fits with a random slope of x near 1000 (1.35.0: the information of the variance parameters in the units of the data, whose ratio of extreme eigenvalues is the reciprocal condition number R reports, 2e-18; test/mixfix135.test.ts); rStats.js gives the tests";
 const KNOWN: KnownFuzz[] = [
   { fn: "joint_tests", when: rError(/numbers of columns of arguments do not match/), reason: NEW_JOINT_FAIL },
   ...["joint_tests", "joint_tests.lmer"].map((fn) => ({ fn, when: (c: FuzzCase) => rStrs(c, "model term").includes("(confounded)"), reason: JOINT_CONF })),
-  { fn: "joint_tests.lmer", when: rError(/computationally singular/), reason: NEW_KR_FAIL },
-  { fn: "emmeans.lm", when: (c) => c.opts.weights === "proportional" && Object.values((c.opts.at ?? {}) as Record<string, unknown>).some((v) => [v].flat().length > 1) && /A:x|A \* x/.test(c.input.formula), reason: NEW_PROP },
+  ...["joint_tests.lmer", "emmeans.lmer"].map((fn) => ({ fn, when: rError(/computationally singular/), reason: NEW_KR_FAIL })),
   ...["summary.lmerModLmerTest", "anova.lmerModLmerTest"].map((fn) => ({ fn, when: onlyIn("df", "Pr(>|t|)", "DenDF", "Pr(>F)"), reason: SATT })),
-  { fn: "summary.lmerModLmerTest", when: (c) => differing(c).has("throws") && c.input.formula === "y ~ B + (1 + B | S)", reason: NEW_SLOPE1 },
+  { fn: "summary.lmerModLmerTest", when: (c) => c.input.formula === "y ~ B + (1 + B | S)" && onlyIn("warnings")(c), reason: SLOPE1_HESSIAN },
   { fn: "glmer", when: rError(/Downdated VtV|PIRLS|pwrssUpdate/), reason: GLMER_PIRLS },
   { fn: "emmeans.glmer", when: rError(/Downdated VtV|PIRLS|pwrssUpdate/), reason: GLMER_PIRLS },
   { fn: "glmer", when: (c) => (c.opts.nAGQ ?? 1) > 1, reason: GLMER_AGQ },
@@ -416,7 +414,7 @@ const KNOWN: KnownFuzz[] = [
   { fn: "emmeans.glmer", when: (c) => { const r = -2 * (rNums(c, "logLik")[0] ?? NaN); return glmerM2ll({ ...c, opts: { family: c.opts.family, link: c.opts.link } }) <= r + 1e-8 * Math.abs(r); }, reason: GLMER_OPT },
   { fn: "predict.merMod", when: (c) => onlyIn("se")(c) && /\/|\(1 \| I\)/.test(c.input.formula), reason: PREDICT_SE },
   { fn: "confint.merMod", when: (c) => c.opts.method === "profile" && onlyIn("lower", "upper", "theta")(c), reason: PROFILE },
-  { fn: "emmeans.lmer", when: (c) => xScaled(c) && thetaGap(c) < 1e-5, reason: KR_UNITS },
+  { fn: "emmeans.lmer", when: (c) => /\(0 \+ x \| S\)/.test(c.input.formula) && Math.max(...nums(c.input.data.x).map(Math.abs)) < 1e-2 && thetaGap(c) < 1e-5, reason: KR_UNITS },
   { fn: "emmeans.lm", when: rWarns(/'mvt' adjustment not available|diag\(V\) had non-positive/), reason: NEW_MVT },
   { fn: "emmeans.glm", when: glmIter, reason: GLM_ITER },
   ...["emmeans.lm", "emtrends"].map((fn) => ({ fn, when: (c: FuzzCase) => xScaled(c) && jsNaN(c), reason: NONEST })),
@@ -432,7 +430,7 @@ const KNOWN: KnownFuzz[] = [
   // mixed models
   ...["lmer", "summary.lmerModLmerTest", "anova.lmerModLmerTest", "anova.merMod", "confint.merMod", "predict.merMod", "joint_tests.lmer"].map((fn) => ({ fn, when: jsBetter, reason: MIXED_BETTER })),
   ...["lmer", "summary.lmerModLmerTest", "anova.lmerModLmerTest", "anova.merMod", "confint.merMod", "emmeans.lmer", "joint_tests.lmer"].map((fn) => ({ fn, when: boundary, reason: MIXED_BOUNDARY })),
-  ...["lmer", "summary.lmerModLmerTest", "anova.lmerModLmerTest", "anova.merMod", "confint.merMod", "contrast.lmer", "joint_tests.lmer"].map((fn) => ({ fn, when: (c: FuzzCase) => !jsWorse(c) && (c.fn === "anova.merMod" ? Math.max(thetaGap(c, "0"), thetaGap(c, "1")) : thetaGap(c)) > 1e-7, reason: MIXED_THETA })),
+  ...["lmer", "summary.lmerModLmerTest", "anova.lmerModLmerTest", "anova.merMod", "confint.merMod", "emmeans.lmer", "contrast.lmer", "joint_tests.lmer"].map((fn) => ({ fn, when: (c: FuzzCase) => !jsWorse(c) && (c.fn === "anova.merMod" ? Math.max(thetaGap(c, "0"), thetaGap(c, "1")) : thetaGap(c)) > 1e-7, reason: MIXED_THETA })),
 ];
 
 describe("emmeans and the mixed models on random data, formulas and options (fuzz135-emmixed)", () => {

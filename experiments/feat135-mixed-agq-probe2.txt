@@ -1,0 +1,3 @@
+nAGQ 1 period2 upper: zeta(R) 1.960189115  zeta(rStats.js) 1.959949112 (target 1.959963985)
+nAGQ 25 period2 upper: zeta(R) 1.959963641  zeta(rStats.js) 1.959963985 (target 1.959963985)
+nAGQ 5 period2 upper: zeta(R) 1.959963829  zeta(rStats.js) 1.959963966 (target 1.959963985)

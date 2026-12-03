@@ -259,11 +259,12 @@
       },
       "version": null,
       "text": {
-        "en": "- **`powerPaired2x2` with `errbound = 0`:** exact2x2's value is not the exact power (for `pb = 0.5`, `pc = 0.3`,\n  `npairs = 40` it is 0.2266969, 6.4e-7 below the exact 0.2266975378, which a rational computation confirms).\n  rStats.js computes it exactly. A positive `errbound` leaves out the tails of the number of discordant pairs, as in\n  exact2x2, and rStats.js's value is within `errbound` of R's.",
-        "ja": "- **`errbound = 0` の `powerPaired2x2`:** exact2x2 の値は正確な検出力ではありません (`pb = 0.5`、`pc = 0.3`、\n  `npairs = 40` で 0.2266969。有理数の計算で確かめた正確な値 0.2266975378 より 6.4e-7 小さい)。rStats.js は正確に\n  計算します。正の `errbound` では exact2x2 と同じく不一致の対の数の両端を省き、rStats.js の値は R の値と `errbound`\n  以内で一致します。"
+        "en": "- **`powerPaired2x2` with `errbound = 0`:** exact2x2's value is not the exact power (for `pb = 0.5`, `pc = 0.3`,\n  `npairs = 40` it is 0.2266969, 6.4e-7 below the exact 0.2266975378, which a rational computation confirms).\n  rStats.js computes it exactly. A positive `errbound` leaves out the tails of the number of discordant pairs, as in\n  exact2x2, and rStats.js's value is within `errbound` of R's. With pb > pc the errbound = 0 value is far from the exact power (pb = 0.3, pc = 0.1: 0 at npairs = 6, 0.0422 at 17, where the exact power, R's value with pb and pc swapped and R's errbound = 1e-12 give 0.000729 and 0.12935; found in 1.35.0, `ssizePaired2x2`).",
+        "ja": "- **`errbound = 0` の `powerPaired2x2`:** exact2x2 の値は正確な検出力ではありません (`pb = 0.5`、`pc = 0.3`、\n  `npairs = 40` で 0.2266969。有理数の計算で確かめた正確な値 0.2266975378 より 6.4e-7 小さい)。rStats.js は正確に\n  計算します。正の `errbound` では exact2x2 と同じく不一致の対の数の両端を省き、rStats.js の値は R の値と `errbound`\n  以内で一致します。 pb > pc では errbound = 0 の値は正確な検出力から大きく外れます (pb = 0.3、pc = 0.1 で npairs = 6 のとき 0、17 のとき 0.0422。正確な検出力、pb と pc を入れ替えた R の値、R の errbound = 1e-12 はいずれも 0.000729 と 0.12935。1.35.0 の `ssizePaired2x2` で確認)。"
       },
       "functions": [
-        "powerPaired2x2"
+        "powerPaired2x2",
+        "ssizePaired2x2"
       ],
       "rFunctions": [],
       "links": {
@@ -280,7 +281,9 @@
         "R039"
       ],
       "evidence": [
-        "experiments/issue579-log.md"
+        "experiments/issue579-log.md",
+        "experiments/feat135-diag3-mcnemar1.R",
+        "test/ssPaired2x2.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -295,6 +298,317 @@
         "pkg:exact2x2",
         "topic:exact",
         "topic:tail"
+      ]
+    },
+    {
+      "id": "D1073",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`ph2single`** (clinfun's ph2single, 1.35.0): the type I error is the binomial upper tail (clinfun's 1 − pbinom loses digits below 1e-4); inputs without a design (pu ≥ pa, ep1 = 0), for which clinfun does not return, are errors.",
+        "ja": "- **`ph2single`** (clinfun の ph2single、1.35.0): 第 1 種の過誤は二項分布の上側確率です (clinfun の 1 − pbinom は 1e-4 より下で桁を落とします)。clinfun が返らない、デザインのない入力 (pu ≥ pa、ep1 = 0) はエラーです。"
+      },
+      "functions": [
+        "ph2single"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/ph2single.R",
+        "experiments/feat135-diag-ph2single1.R",
+        "experiments/feat135-diag-log.md",
+        "test/ph2single.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:clinfun",
+        "topic:cancellation",
+        "topic:tail",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1074",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **clinfun's gsdesign.normal, .binomial, .survival** (`gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`, 1.35.0): the roots are found to uniroot's default tolerance (about 1e-4) and, from three looks, the crossing probabilities by mvtnorm's randomised pmvnorm (tolerance 1e-5): the boundaries of two looks are about 1e-6 off (the type I error at clinfun's constant is 0.0499997), the sample sizes 2e-5 to 4e-4, and with three or more looks the values change between runs in the fourth digit. rStats.js computes the crossing probabilities by recursive numerical integration (about 1e-10) and the roots to 1e-13.",
+        "ja": "- **clinfun の gsdesign.normal・.binomial・.survival** (`gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival`、1.35.0): 根は uniroot の既定の許容 (約 1e-4) で、3 回以上の解析では交差確率を mvtnorm のランダム化された pmvnorm (許容 1e-5) で求めます。2 回の解析の境界は約 1e-6 ずれ (clinfun の定数での第 1 種の過誤は 0.0499997)、標本サイズは 2e-5 〜 4e-4 ずれ、3 回以上では実行ごとに 4 桁目が変わります。rStats.js は交差確率を再帰的な数値積分 (約 1e-10) で、根を 1e-13 まで求めます。"
+      },
+      "functions": [
+        "gsdesignBinomial",
+        "gsdesignNormal",
+        "gsdesignSurvival"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/gsdesign.R",
+        "experiments/feat135-diag2-gsd2.R",
+        "experiments/feat135-diag2-log.md",
+        "test/gsdesign.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:clinfun",
+        "pkg:mvtnorm",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1075",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **power.stratify** (`powerStratify`, 1.35.0): powerSurvEpi finds the power by optim on (ssize.stratify(power) − n)², which is flat where the rounded-up size equals n: it returns a point of that plateau (0.900399 for n = 146, where the formula gives 0.901213) and stops at its bounds 0.001 or 0.999 when the plateau is far from its start (n = 50 and 5000 of the fixture). rStats.js's powerStratify solves the formula exactly.",
+        "ja": "- **power.stratify** (`powerStratify`、1.35.0): powerSurvEpi は (ssize.stratify(power) − n)² を optim で最小化して検出力を求めますが、切り上げた標本サイズが n になる所で目的関数は平らです。そのため台地の 1 点を返し (n = 146 で式の 0.901213 に対して 0.900399)、台地が開始点から遠いと探索範囲の端 0.001 か 0.999 で止まります (fixture の n = 50 と 5000)。rStats.js の powerStratify は式を厳密に解きます。"
+      },
+      "functions": [
+        "powerStratify"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/powersurvepi2.R",
+        "experiments/feat135-diag3-power1.R",
+        "experiments/feat135-diag3-log.md",
+        "test/powerSurvEpi2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:powerSurvEpi",
+        "topic:convergence"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1076",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **powerCT and ssizeCT with pilot data** (1.35.0): powerSurvEpi's lambda at the control group's first time counts the censorings at that time as failures ((d_1 + c_1) / n_1; at every later time d_i / n_i, as Rosner's definition), so pC and pE differ when a control is censored at the first time (0.5 instead of 0.25 for one event and one censoring among four). rStats.js uses d_1 / n_1; the other rows, delta and the event table are R's.",
+        "ja": "- **パイロットデータの powerCT と ssizeCT** (1.35.0): powerSurvEpi は対照群の最初の時間の lambda で、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / n_1。以降の時間は Rosner の定義どおり d_i / n_i)。そのため、対照が最初の時間に打ち切られると pC と pE が違います (4 人中イベント 1・打ち切り 1 で 0.25 でなく 0.5)。rStats.js は d_1 / n_1 を使い、ほかの行、delta、イベント表は R と同じです。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the first time's failure probability is (d1 + c1) / n1 where every later one is d / n (Rosner's definition): 0.5 instead of 0.25 for one event and one censoring among four (experiments/feat135-diag3-pilotct1)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-diag3-pilotct1.R",
+        "experiments/feat135-diag3-log.md",
+        "test/powerSurvEpi2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:powerSurvEpi"
+      ]
+    },
+    {
+      "id": "D1077",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`epiSssimpleestc`** (epiR's epi.sssimpleestc, 1.35.0): with N, epiR uses Levy and Lemeshow's z² N σ² / (z² σ² + (N − 1) ε²) (not the help's n / (1 + n / N)), as rStats.js; without N it uses the same formula with N = 10^7 (34.5730133 where z² σ² / ε² = 34.5731294), and rStats.js the infinite population (3e-6 relative; the same rounded sizes in the fixture).",
+        "ja": "- **`epiSssimpleestc`** (epiR の epi.sssimpleestc、1.35.0): N があるとき epiR は Levy と Lemeshow の z² N σ² / (z² σ² + (N − 1) ε²) を使い (ヘルプの n / (1 + n / N) ではない)、rStats.js も同じです。N がないとき epiR は同じ式に N = 10^7 を入れ (z² σ² / ε² = 34.5731294 に対して 34.5730133)、rStats.js は無限母集団の式を使います (相対 3e-6。fixture では丸めた値は同じ)。"
+      },
+      "functions": [
+        "epiSssimpleestc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/episimpleest.R",
+        "experiments/feat135-diag3-log.md",
+        "test/epiSimpleest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
+    },
+    {
+      "id": "D1078",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`ssizePaired2x2`** (1.35.0) is not an R function (exact2x2 has only the power, `powerPaired2x2`): the first n whose exact power reaches the target; the power is not monotone in n (pb 0.3, pc 0.6: 0.0607 at n = 7 and 0.0523 at 8), so a larger n can fall below the target again.",
+        "ja": "- **`ssizePaired2x2`** (1.35.0) は R の関数ではありません (exact2x2 には検出力 `powerPaired2x2` しかありません)。正確な検出力が目標に届く最初の n です。検出力は n について単調ではないため (pb 0.3、pc 0.6 で n = 7 が 0.0607、8 が 0.0523)、それより大きな n で目標を下回ることがあります。"
+      },
+      "functions": [
+        "powerPaired2x2",
+        "ssizePaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/sspaired2x2.R",
+        "experiments/feat135-diag3-mcnemar1.R",
+        "test/ssPaired2x2.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2"
       ]
     },
     {

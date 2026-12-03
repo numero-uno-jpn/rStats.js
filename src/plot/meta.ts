@@ -146,7 +146,8 @@ export function forestPlotData(
   let w: number[];
   if (rma) {
     if (fit.p !== 1 || !fit.intercept) throw new RangeError("forestPlotData: a meta-regression has no single pooled estimate");
-    w = fit.vi.map((v) => 1 / (v + fit.tau2));
+    // the user's weights of a weighted fit (metafor's weights(); 1.35.0)
+    w = fit.weights ?? fit.vi.map((v) => 1 / (v + fit.tau2));
   } else w = showRandom ? fit["w.random"] : fit["w.common"];
   const pct = percentWeights(w, se, rma ? Math.sqrt(fit.tau2) : showRandom ? fit.tau : 0);
   const studies = te.map((t, i) => {
@@ -620,7 +621,7 @@ function baujatRma(fit: RmaResult) {
   const k = fit.yi.length;
   const studies = fit.yi.map((y, i) => {
     const keep = <T>(v: readonly T[]): T[] => v.filter((_, j) => j !== i);
-    const g = unreported(() => rma(keep(fit.yi), keep(fit.vi), { method: fit.method, mods: { rows: keep(X) }, intercept: false, test: fit.test }));
+    const g = unreported(() => rma(keep(fit.yi), keep(fit.vi), { method: fit.method, mods: { rows: keep(X) }, intercept: false, test: fit.test, ...(fit.weights ? { weights: keep(fit.weights) } : {}) }));
     const bb = g.beta.rows.map((r) => r[0]!), xi = X[i]!;
     const pr = xi.reduce((s2, v, j) => s2 + v * bb[j]!, 0);
     let vv = 0; for (let a = 0; a < xi.length; a++) for (let c = 0; c < xi.length; c++) vv += xi[a]! * g.covariance[a]![c]! * xi[c]!;

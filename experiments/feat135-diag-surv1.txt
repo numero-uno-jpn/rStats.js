@@ -1,0 +1,153 @@
+n : ratio 1 
+time : ratio 2 
+n.risk : ratio 1 
+n.event : ratio 1 NaN 
+n.censor : ratio NaN 1 
+surv : ratio 1 NaN 
+std.err : ratio 1 NaN 
+cumhaz : ratio 1 
+std.chaz : ratio 1 
+conf.int : ratio 1 
+lower : ratio 1 NA 
+upper : ratio 1 NA 
+t0 : ratio NaN 
+table : ratio 1 1 1 1 2 2 2 2 NA 
+rmean.endtime : ratio 2 
+    records n.max n.start events  rmean         se(rmean) median 0.95LCL
+g=a       6     6       6      4 2.2500 0.552770798392567   2.25       1
+g=b       6     6       6      5 2.5625 0.419909257723883   2.50       2
+    0.95UCL
+g=a      NA
+g=b      NA
+    records n.max n.start events            rmean         se(rmean) median
+g=a       6     6       6      4 1.75000000000000 0.328083661417159   2.25
+g=b       6     6       6      5 2.14583333333333 0.227821176421170   2.50
+    0.95LCL 0.95UCL
+g=a       1      NA
+g=b       2      NA
+    records n.max n.start events            rmean         se(rmean) median
+g=a       6     6       6      4 3.50000000000000 0.656167322834318    4.5
+g=b       6     6       6      5 4.29166666666667 0.455642352842340    5.0
+    0.95LCL 0.95UCL
+g=a       2      NA
+g=b       4      NA
+[1] 1 2 1 2
+Call: survfit(formula = Surv(time, status) ~ g, data = small)
+
+    n events rmean*     se(rmean) median 0.95LCL 0.95UCL
+g=a 6      4 2.2500 0.55277079839   2.25       1      NA
+g=b 6      5 2.5625 0.41990925772   2.50       2      NA
+    * restricted mean with upper limit =  4 
+coxph time : ratio 2 
+coxph table : ratio 1 2 NA 
+coxph rmean.endtime : ratio 2 
+           records              n.max            n.start             events 
+12.000000000000000 12.000000000000000 12.000000000000000  9.000000000000000 
+             rmean          se(rmean)             median            0.95LCL 
+ 2.402743911827588  0.359090566284921  2.500000000000000  1.500000000000000 
+           0.95UCL 
+                NA 
+    records n.max n.start events rmean se(rmean) median 0.95LCL 0.95UCL
+g=a       6     6       6      4   NaN       NaN    Inf     Inf      NA
+g=b       6     6       6      5   NaN       NaN    Inf     Inf      NA
+    records n.max n.start events rmean se(rmean) median 0.95LCL 0.95UCL
+g=a       6     6       6      4    -7         0   -4.5      -2      NA
+g=b       6     6       6      5    -8         0   -5.0      -4      NA
+[1] "missing value where TRUE/FALSE needed"
+    records n.max n.start events rmean se(rmean) median 0.95LCL 0.95UCL
+g=a       6     6       6      4     0         0      0       0      NA
+g=b       6     6       6      5     0         0      0       0      NA
+[1] "the condition has length > 1"
+Warning message:
+In x$time/scale :
+  longer object length is not a multiple of shorter object length
+dfbeta = score %*% var: 0 
+dfbetas = dfbeta / se: 1.11022302462516e-16 
+[[1]]
+ [1] "1"  "2"  "3"  "4"  "5"  "6"  "7"  "8"  "9"  "10" "11" "12" "13" "14" "15"
+[16] "16" "17" "18" "19" "20" "21" "22" "23" "24" "25" "26" "27" "28" "29" "30"
+
+[[2]]
+[1] "x1" "x2"
+
+[1] "matrix" "array" 
+[1] 30  2
+score weighted = w * score: 0 
+var used for dfbeta (naive): 0  (robust var): 0.471086279644488 
+dfbeta weighted=FALSE = score %*% naive.var: 0 
+dfbetas w: / sqrt(diag naive): 5.55111512312578e-17  / sqrt(diag var): 0.290287147569759 
+is fw robust: TRUE 
+[1] 30  2
+[1] 30  2
+[1] 10  2
+collapse=TRUE = rowsum: 0 
+var = crossprod(collapsed dfbeta): 0 
+dfbeta cluster uses naive var: 0 
+dfbetas cluster / sqrt(diag naive): 1.11022302462516e-16 
+[1] 10  2
+ [1] "1"  "2"  "3"  "4"  "5"  "6"  "7"  "8"  "9"  "10"
+[1] "Wrong length for 'collapse'"
+ [1] "10" "9"  "8"  "7"  "6"  "5"  "4"  "3"  "2"  "1" 
+[1] "numeric"
+                 1                  2                  3                  4 
+-0.231342672090747  0.074010171621248 -0.815254465189165 -0.782373286401220 
+                 5                  6 
+ 1.307531553647672 -0.939744496111630 
+NULL
+                    1                     2                     3 
+-8.33535457170567e-18  2.19550937993435e-01 -3.13307959401559e-17 
+                    4                     5                     6 
+-6.02133155115796e-01  1.49204695360321e-01  1.01617516274329e-01 
+                    7                     8 
+-2.97545670057555e-01  4.29305675611372e-01 
+                 1                  2                  3                  4 
+ 0.219550937993435 -0.602133155115796  0.149204695360321 -0.195928153783227 
+                 5 
+ 0.429305675611372 
+                    1                     2                     3 
+-6.89193979949685e-18  1.81531791426143e-01 -2.59053118415440e-17 
+                    4                     5                     6 
+-4.97863098760773e-01  1.23367250832519e-01  8.40206374800627e-02 
+                    7                     8 
+-2.46020349584000e-01  3.54963768660707e-01 
+                    1                     2                     3 
+-7.57936421579385e-18  1.99638360750729e-01 -2.84891916184633e-17 
+                    4                     5                     6 
+-5.47521578088527e-01  1.35672300333953e-01  9.24011282209787e-02 
+                    7                     8 
+-2.70559216743332e-01  3.90369005586309e-01 
+[1] 29  2
+[1] 30  2
+                  x1                 x2
+1 -0.157985314811210 -0.248130754603804
+2 -0.188096270437468  0.227978410733511
+3                 NA                 NA
+4 -0.683666682958135 -0.278894681817675
+                x1                 x3                 x2 
+-0.207789573146507                 NA -0.790770717284550 
+                  [,1] [,2]                [,3]
+1 -0.00779904232934396    0 -0.0542079094346762
+2 -0.00282969032314431    0  0.0522812823998170
+3 -0.02948659003948931    0 -0.0673065431506629
+                 [,1] [,2]               [,3]
+1 -0.0399415103886851  NaN -0.111223831210672
+2 -0.0144917927953004  NaN  0.107270776345324
+3 -0.1510107129381652  NaN -0.138099618170746
+                  x1                 x3                 x2
+1 -0.132668755337295 -0.265337510674590 -0.221291687391204
+2 -0.148225343503353 -0.296450687006707  0.227826853408113
+3 -0.693070149036950 -1.386140298073900 -0.247215663104743
+                  x1                 x2
+1 -0.134146834601479 -0.225552609048547
+2 -0.146884727563904  0.220893870975493
+3 -0.696452827791429 -0.251648237706925
+ [1] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                  1                   2                   3 
+-0.1509060226178153 -0.0140371533290907 -0.7742439711208312 
+                    1                     2                     3 
+-0.006908044958507133 -0.000642580624713709 -0.035442668679310729 
+[1] "subscript out of bounds"
+                  x1                 x2
+1 -0.540157240400856 -0.334408435294118
+2 -0.752726165294197  0.252979783240573
+3 -1.177208061613139 -0.384273558191368

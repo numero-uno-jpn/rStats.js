@@ -329,9 +329,9 @@ describe("survivalROC (KM) against R", () => {
     });
   }
 
-  it("NNE is not offered", () => {
+  it("NNE needs span or lambda (1.35.0; its values in test/survivalRocNne.test.ts)", () => {
     const d = data.smooth!;
-    expect(() => survivalROC(d.T, d.delta, d.marker, { predictTime: 5, method: "NNE" as "KM" })).toThrow(/NNE/);
+    expect(() => survivalROC(d.T, d.delta, d.marker, { predictTime: 5, method: "NNE" })).toThrow(/span' or 'lambda/);
   });
 });
 

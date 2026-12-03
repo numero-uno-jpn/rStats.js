@@ -242,3 +242,216 @@ except that `nesting` given together with a grid (ignored before) is now an erro
     duplicates count once (R's family is inconsistent); fewer than two levels left (one for identity): an error (R:
     NA rows); with poly or with interaction contrasts: an error (R ignores them, or gives NA rows).
 21. **Interval columns when no df is finite** (all NaN; kept, the user): asymp.LCL/asymp.UCL as R (log124 2.8).
+
+# 1.35.0: bias.adjust, two-sided specs, mult.levs, counterfactuals, (confounded) (the rest of ROADMAP's list)
+
+Scope (the plan of 2026-12-03, session 54): the items of ROADMAP's "決めて含めていないもの" for emmeans: `bias.adjust`
+(and `sigma`), counterfactuals, two-sided specs, `mult.levs`, the `(confounded)` rows of joint_tests and the comparison
+arrows of `plot(emm, comparisons = TRUE)`. R 4.6.2 public-call results (x86_64) in `experiments/feat135-emmeans-*.R`,
+every attempt in `experiments/feat135-emmeans-log.md` (cited as "log135 n"). No R or package source was consulted;
+the help pages and the CRAN vignettes (xplanations, transformations, messy-data) were read as documentation.
+
+## What R does
+
+**bias.adjust (log135 0.1, 1, 2.3, 4.2).** With `type = "response"` and a transformation h (the inverse link and/or
+response transformation): estimate h(η) + h''(η) σ²/2, SE |h'(η) + h'''(η) σ²/2| × SE, the interval limits that
+function of the link-scale limits (all rows swapped when the first row's come out decreasing), the null column the
+function at the null; tests unchanged; the annotation "Bias adjustment applied based on sigma = 0.095538" last
+("(various values)" for a vector, recycled over the rows with R's recycling warning). σ: given to the summary, else
+the grid's: sigma(fit) for lm, lmer and gaussian glm fits (also with a log link), else none; given to ref_grid/emmeans
+it is used for any family. No valid σ (none, negative, NA): "Bias adjustment skipped: No valid 'sigma' provided\n(And
+perhaps bias.adjust should NOT be used; see ? summary.emmGrid)" and no adjustment. Contrasts and regridded grids have
+no σ. `regrid(bias.adjust = TRUE)` regrids the adjusted values (also before a new scale); ref_grid's `regrid` with
+`bias.adjust` the same. R differentiates numerically (1e−9 relative off the closed forms; its adjustment vanishes for
+η of 1e75 and more under sqrt).
+
+**Two-sided specs (log135 0.2, 2.1, 4.5).** `method ~ specs | by` gives the list (emmeans, contrasts) (emtrends:
+emtrends, contrasts) with `contrast(means, method)`; `adjust` given to emmeans goes to the contrasts (one-sided: to the
+means); an unknown method is an error.
+
+**mult.levs (log135 0.3, 2.2).** The factors of a multivariate response after the model's variables, the combinations
+in expand.grid order (the first fastest) one per response; `.wgt.` the frequencies of the model's factors; a wrong
+total: an error; with mult.names R renames the first factor (its help page says it ignores mult.levs); joint_tests: the
+terms of (model terms) × M1 × M2 … ordered by degree (one factor too: G, H, rep.meas, G:H, …).
+
+**Counterfactuals (log135 0.4, 3.1-3.6, 4.3).** The grid `actual_A …, A …` (the actual factors first, then the
+counterfactual variables, the first fastest), each row the mean over the observations with those actual levels of
+h(x_i(c) β), x_i(c) the observation's row with the counterfactual variables set to c, on the response scale (no
+transformation left); `.wgt.` the summed prior weights of each actual group (with prior weights R's means are the
+unweighted means within each group). emmeans: cells weights whatever is given; a counterfactual variable outside the
+specs is kept at its actual level (rows with A != actual_A left out); the note on interactions for the variables
+averaged over the observations; `at` on a counterfactual factor restricts its actual levels too. A covariate: its
+reduced value, no actual factor. lmer: R fails.
+
+**(confounded) (log135 0.5, 3.6, 4.4).** Per by group, F = (r_all F_all − r_terms F_terms) / (r_all − r_terms) with
+F_all the joint test of all the estimable contrasts of the grid and F_terms that of the terms' rows together, when
+r_all > r_terms; R computes it from its F values rounded to 3 decimals; `showconf = FALSE` drops it. Two or more empty
+cells in some models: R fails ("numbers of columns of arguments do not match").
+
+**Comparison arrows (log135 0.6, 3.7; experiments/feat135-arrows-log.md, "arrows" 1-4).** Found from R's outputs
+(emmeans documents only the aim and "an ad hoc weighted regression"). Within each by group, with the means sorted,
+e_ij the margin of error of the pairwise comparison (the CI half-width of `pairs()` with plot's `adjust`, default
+tukey, at level 1 − `alpha`, on the linear-predictor scale) and d_ij = m_j − m_i: the arrows minimize
+Σ_{i<j} w(d_ij/e_ij) (R_i + L_j − e_ij)² + Σ_i [(L_i − T_i)² + (R_i − T_i)²], T_i = min_j e_ij / 2 (over every other
+mean of the group), with w(x) = [x · max(3, 13 − 20 (x − 1)²)]² (so w(0) = 0: tied means do not count). Then an
+arrow whose tip passes the lowest (highest) mean is set to the end of the range widened by 2% of the range at that
+end (not merely cut there). The left arrows of the means tied with the lowest and the right arrows of those tied with
+the highest are NA (also for means differing by 5e−16). Only the d_ij and e_ij matter (not the individual SEs, not
+the order of the levels); there is no special case for equal e (it is the limit). Each pair whose arrows contradict
+the comparison (significant d > e with R_i + L_j ≥ d, or not significant with R_i + L_j < d) gives the warning
+`Comparison discrepancy in group "g", A - B:\n    Target overlap = t, overlap on graph = o`, t = (e − d)/e and
+o = (R_i + L_j − d)/(R_i + L_j) rounded to 4 decimals, A the level earlier in the grid; a negative arrow stops with
+`Aborted -- Some comparison arrows have negative length!\n(in group "g")`. With `type = "response"` the ends are
+back-transformed (`lcmpl` = h(η − L), `rcmpl` = h(η + R)); `int.adjust` changes only the intervals. Reproduced to
+1e−13 on every case of the three experiments.
+
+# Choices of 1.35.0 (decided by me as recommended, 2026-12-03: 推奨どおりに決めた (ユーザーの確認待ち))
+
+22. **Names**: `biasAdjust` and `sigma` (emmSummary/emmConfint/emmTest, refGrid/emmeans/emtrends, regrid), `multLevs`,
+    `counterfactuals`, jointTests' `showconf`, emmeans' and emtrends' `adjust`; the types `EmmList` and `EmtrendsList`.
+    A two-sided formula is a string ("pairwise ~ A"): the overloads of emmeans and emtrends return the list for string
+    literals with a "~" after a name (a `string` variable is typed as a grid: the runtime value is the list). R's
+    `contr` argument is not offered (R recommends against it; the formula does the same).
+23. **Closed-form derivatives** h'' and h''' for every named link and response transformation (and their compositions;
+    central differences of dμ/dη only for power links and ordinal links), not R's numerical ones: R's values differ by
+    about 1e−9 relative (up to 5e−6 in the SE of the inverse link at 0.1) and its adjustment is lost at large η
+    (NEW-emmeans-1). (Alternative: imitate a numerical derivative whose step is not documented.)
+24. **Limits of a bias-adjusted function**: as R, all rows swapped when the first row's limits are decreasing (one
+    case, σ = 3 on a logit, where the function is not monotone). One-sided intervals: the infinite limit is ±Inf (R's
+    numerical derivative at Inf gives NaN).
+25. **sigma**: the fit's for lm, lmer and gaussian glm fits, none otherwise (glmer included: the vignette's advice is a
+    total SD from VarCorr, which the user gives); a sigma given to refGrid/emmeans is used for every family (as R does,
+    not as its help page says); contrasts and regridded grids have none (R's warning when a bias adjustment is asked).
+    A vector σ is recycled over the rows with R's warning when the rows are not a multiple of its length.
+26. **regrid's biasAdjust**: an option of regrid (default false, not the grid's), and refGrid's `regrid` option uses
+    refGrid's `biasAdjust`, as R.
+27. **adjust** in emmeans/emtrends options: the contrasts' with a two-sided formula, the means' otherwise (R's
+    documented rule); not in emmipData's options.
+28. **multLevs with multName**: an error (R renames the first factor, contrary to its help page); a name of a model
+    variable: an error (R: an empty grid); duplicate levels: an error; for non-multivariate fits: an error. The order of
+    jointTests' terms of a multivariate response follows R (a fix of 1.23.0 for models with interactions).
+29. **counterfactuals**: an error for ordinal and multivariate fits and with nuisance, nesting or regrid (R: not
+    supported or "no guarantees"); lmer and glmer fits are allowed (R fails for lmer: its value is the
+    G-computation the documentation defines; for lm/lmer it equals the proportional-weights means, checked); a
+    covariate is allowed (its reduced value); `weights` given to emmeans are ignored on a counterfactual grid (as R,
+    documented); with prior weights the estimates are R's and the SEs the delta-method SEs of those estimates (R's are
+    not, NEW-emmeans-2; the outside reader's rule was checked and does not give R's SEs: Choice 34).
+30. **(confounded)** from the unrounded F values (Choice 8; R's from its rounded ones: up to about 2e−3 in F); df2 that
+    of the joint test of all the consecutive contrasts of the grid, its estimable part made as R's (Choice 35; R's df2
+    rounded to 2 decimals, not imitated); shown by default (showconf true), as R.
+    Where R fails (two empty cells, scales 1e−300, three factors with three empty cells) rStats.js gives the tests.
+31. **Comparison arrows: implemented by R's rule found from its outputs** (推奨どおりに決めた (ユーザーの確認待ち); replaces "not implemented"; two more
+    designed experiments, feat135-arrows-log.md, found the weights and the targets). emmPlotData's options
+    `comparisons` (default false), `comparisonAdjust` (R's `adjust` of plot; default tukey; a new name because
+    emmPlotData's `adjust` already is R's `int.adjust`) and `alpha` (default 0.05); the columns `lcmpl` and `rcmpl`
+    (NaN for R's NA); R's warnings in `meta.warnings` (a new field, an empty array otherwise) with R's text; a negative
+    arrow throws R's message. (Alternatives: no arrows; arrows of a documented method of our own, which would not be
+    R's.)
+32. **Details of the arrows not fixed by R's outputs** (decided as recommended): (a) a mean is tied with the lowest
+    (highest) when it differs by at most 1e−12 × max(|lowest|, |highest|, range) (R's own tolerance is not known; it
+    treats 5e−16 as a tie); (b) d/e is capped at 1e4 in the weight (w ≤ 9e8) so that the normal equations stay well
+    conditioned (R's arrows were seen up to d/e = 20; above the cap the comparison is a constraint met to about 1e−9
+    and the arrows change by about that much); (c) a group with a mean or margin that is not a finite number, or a
+    margin 0 (a non-estimable mean, a perfect fit), gets no arrows (NaN) instead of an error (R not checked);
+    (d) with `type: "response"` the ends are the inverse link of the ends on the linear-predictor scale, not swapped
+    for a decreasing inverse (R checked only for the log link); (e) the check counts a comparison as significant when
+    d > e (the vignette's rule), so pairs with d = e to rounding may or may not warn, as in R.
+
+# Departures from R (1.35.0)
+
+- Comparison arrows: the weight's d/e capped at 1e4 (Choice 32b); the tie tolerance of the missing arrows (32a); no
+  arrows instead of an error for non-finite means or margins (32c). Unchanged since 1.23.0 and seen again with the
+  arrows: emmPlotData names the limits `lower.CL`/`upper.CL` also for df Inf (R: `asymp.LCL`/`asymp.UCL`), and with
+  `type: "response"` its `SE` is the back-transformed one (R's plot data keep the linear predictor's SE).
+
+- Bias adjustment: closed-form derivatives (Choice 23); R's adjustment lost for sqrt at η ≥ 1e75; R's log
+  back-transformation floors at 2.2e−16 (the values of a response × 1e−150 are all 2.2e−16 in R); one-sided limits Inf
+  (R NaN).
+- Counterfactuals: lmer allowed (R fails); SEs with prior weights (NEW-emmeans-2); scales (R's SEs NaN for a response
+  × 1e300).
+- (confounded): unrounded F; df2 unrounded (R: 2 decimals); computed where R fails. With several non-estimable
+  directions the df2 of a term can differ slightly from R's (Choice 35).
+- multLevs with multName and with a model variable's name: errors (Choice 28).
+
+# Implementation (2026-12-03)
+
+- `src/models/emmGrid.ts`: the transformations' second and third derivatives (`transformDerivatives`, `linkDerivatives`,
+  the chain rule for a link with a response transformation), the grid's `sigma`, `biasAdjust`, `multVars` and
+  `counterfactuals`, `multLevs` and the call of the counterfactual grid in buildGrid.
+- `src/models/emmeans.ts`: the bias adjustment of the summaries and of regrid (`biasOf`), two-sided specs
+  (`twoSidedSpecs`, the overloads), the counterfactual grid (`counterfactualGrid`) and its averaging in emmeans, the
+  (confounded) rows of jointTests, the estimable part without rounding residues, the terms of a multivariate response.
+
+# 1.35.0, emmfix: the four unresolved items against the outside reader's answer (2026-12-03)
+
+The answer (experiments/emmixed135-chatgpt-answer.md, items 1-4: the outside reader read emmeans' source and wrote the
+rules in words and formulas; the clean room kept: I read only the answer, R's outputs and help pages) was checked
+against R in five experiments (`experiments/feat135-emmfix-1.R` to `-5.R`, the help pages in `-help.R` and
+`-help2.R`; the record `experiments/feat135-emmfix-log.md`, with the candidates that failed). The fixture
+`test/fixtures/emmeans135.json` holds them as `emmfix1` to `emmfix5` (oracle copies `oracle/_emmeans135-emmfix*.R`).
+
+## What R does
+
+- **Nesting of covariates** (log 1.3, 2.3): the terms' rule of the nesting detection (an interaction's variables
+  without a main effect are nested in those with one) counts a covariate with two values or more in the grid as a
+  factor: `y ~ A + B + A:x` with x at two values has "x %in% A" (R's note), `y ~ x + A:x` "A %in% x"; with x at one
+  value, or `y ~ A:x` (no main effect), none. The grid keeps every combination (the covariate's values are the
+  grid's, not the data's).
+- **Weights within nests** (NEW-emmixed-6, log 1.2): with x %in% A the means of A with `weights = "proportional"`
+  (and "outer") have each level's own frequencies of B (the cells' weights), x equally weighted: the frequencies of the
+  combinations averaged over are counted within each level of the grouping factor, not summed over it. The means of B
+  (A and x averaged over) have A's marginal frequencies. With `y ~ A + B + B:x` (x %in% B) the means of A have B's
+  marginal frequencies. The answer's rule ("the two values of x equally weighted, the levels of the factors in
+  proportion to the data's frequencies") holds for x, but the frequencies are those within the nest.
+- **The effects of joint_tests** (log 1.1, 2.2, 3.1): every set of the grid's variables (two values or more, not `by`)
+  within some model term, by their number of variables, then in the grid's order (`y ~ A:x` tests A, x, A:x;
+  `y ~ A:x + B` A, x, B, A:x; `y ~ A:x:B` all seven; `y ~ x:z` x, z, x:z); a nested variable is tested with its
+  grouping factors and the effect placed by that size (C %in% (A*B): A, B, A:B, A:B:C; the hierarchy city in state in
+  country with trt and x: country, trt, x, country:state, country:state:city). The covariates at x̄ ± 1 (any symmetric
+  interval gives the same F); `cov.reduce = symmint(0)` drops A of `y ~ A:x` (its contrasts are 0 at 0). This is the
+  answer's item 3 (the variables of an interaction tested alone too, the covariate at x̄ ± 1), completed by the nesting
+  above: with a main effect the nested variable is not tested alone (`y ~ A + B + A:x`: A, B, A:x with 3 df).
+- **The (confounded) df2** (NEW-emmeans-3, log 2.1): R's df2 is that of its joint test of all the consecutive
+  contrasts of the grid (6.52 = test(contrast(rg, "consec"), joint = TRUE)), as the answer says; pairs give 6.12 and
+  eff 6.73 (the df depends on the basis: the smallest df of the rows of est.fcns, log 5.5 of 1.23.0). The est.fcns of
+  a set of rows with non-estimable ones are the Gram-Schmidt basis of the rows c'L, the c's the columns of the complete
+  Q of the Householder QR of M = L N (N the null basis) after its first rank(M) columns: the consec rows c2, c3, c4, c1
+  for one empty cell (rStats.js took the projections of the unit vectors: c1, c2, c3, c4, df 6.29). Reproduced for
+  consec, pairs and eff (signs aside) and two fits (at the boundary and not). With three non-estimable directions
+  (ubds) R's null basis is that of an SVD (the help page of nonest.basis), another basis of the null space than
+  rStats.js's, and the df2 of the term A:B:C differs (67.02 against 67.07; with R's null basis the construction gives
+  R's rows); the other rows agree.
+- **Counterfactuals with prior weights** (NEW-emmeans-2, log 2.4): the answer's gradient (aᵢ = wᵢ h'(ηᵢ) /
+  (Σ_G w / |G|), L_G = Σ aᵢ Xᵢ / |G|: the prior-weighted mean of the gradients) gives R's SEs only for the rows of the
+  first counterfactual level of glm fits (poisson, binomial), not for the others, and for no row of an lm. Without the
+  1/|G| the SEs are |G| times larger. R's estimates are the unweighted means (as found before). Not explained; not
+  implemented.
+
+# Choices of 1.35.0, emmfix (decided by me as recommended, 2026-12-03: 推奨どおりに決めた (ユーザーの確認待ち))
+
+33. **Nesting of covariates and the weights within nests**: as R (above), for refGrid/emmeans/jointTests and every
+    function built on the grid (R's note in the grid's messages; `nesting: null` turns the detection off as before).
+    `proportional` and `outer` count the frequencies within the levels of the kept grouping factors of a nested
+    variable averaged over (with nested factors `proportional` is unchanged; `outer` with nested factors now also takes
+    the margins within the nests, as R: experiment 5, C %in% A with B crossed). jointTests' `by` is allowed when no `by` variable is nested
+    or groups a nested one (`y ~ A + B + A:x` by B, as R); otherwise an error as before (R: rows of NA). A covariate
+    kept with `cov.keep` and nested keeps the combinations of the data (not checked against R). (Alternative: no
+    nesting of covariates; R's means differ as in NEW-emmixed-6.)
+34. **Counterfactual SEs with prior weights**: unchanged (the delta-method SE of the estimate). The answer's rule was
+    checked and gives R's SEs for one block of rows only; R's SEs are not those of its estimates. (Alternative:
+    imitate an unexplained rule.)
+35. **The estimable part of a set of rows**: the c's from the Householder QR of M (LINPACK's conventions), as R; with
+    several non-estimable directions the null basis is rStats.js's (R's comes from an SVD, not reproduced), so a joint
+    test's df2 for lmer fits can differ slightly (0.05 in the example). R's rounding of df2 (2 decimals) and F (3
+    decimals) is not imitated.
+36. **The effects of jointTests**: R's rule (above). The 1.34.1 rule (a factor of a term whose complement is not a term
+    tested by its levels, BUG-emmixed-9) is replaced by the nesting of covariates, which gives the same tests in the
+    cases it was made for (fuzz cases 339, 342, 345, 346, 358 and probe 1).
+
+## Implementation (emmfix)
+
+- `src/models/emmGrid.ts`: the covariates with two values or more in the terms' rule of `detectNesting`; no data
+  combinations for a nest with a covariate.
+- `src/models/emmeans.ts`: the weights within nests (`averageStage`), the effects of `jointTests` (every set within a
+  term, ordered), `by` with nesting, `nestedTermTest` per `by` group, `estimablePart` from the QR.
+- `src/models/emmLinalg.ts`: `householderComplement`.

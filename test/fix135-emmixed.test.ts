@@ -141,28 +141,30 @@ describe("joint tests (BUG-emmixed-9, 16)", () => {
   it("a covariate in an interaction without its main effect: every slope (BUG-emmixed-9)", () => {
     for (const i of [339, 342, 345, 346, 358]) agrees(i, { tol: 5.0001e-4 });
   });
-  // (y ~ A:x, without main effects, is not here: R tests A, x and A:x (2, 1 and 2 df), rStats.js A:x with 3 df; not
-  // settled, briefs/check-1.35/fix-emmixed-done.ja.md)
-  it("probe 1: the terms of y ~ x + A:x, y ~ B + A:B, y ~ A + B + A:x", () => {
+  // (y ~ A:x, without main effects: R tests A, x and A:x (2, 1 and 2 df); rStats.js tested A:x with 3 df until 1.35.0,
+  // which tests every set of variables within a term and nests covariates as R: feat135-emmfix log 1.1)
+  it("probe 1: the terms of y ~ x + A:x, y ~ B + A:B, y ~ A + B + A:x, y ~ A:x", () => {
     const j = PROBE.joint as Any;
     const d = { y: nums(j.data.y), x: nums(j.data.x), A: j.data.A as string[], B: j.data.B as string[] };
-    for (const [key, formula] of [["xAx", "y ~ x + A:x"], ["BAB", "y ~ B + A:B"], ["ABAx", "y ~ A + B + A:x"]] as const) {
+    for (const [key, formula] of [["xAx", "y ~ x + A:x"], ["BAB", "y ~ B + A:B"], ["ABAx", "y ~ A + B + A:x"], ["Ax", "y ~ A:x"]] as const) {
       const s = jointTests(lm(formula, d));
+      expect(s.data["model term"], key).toEqual(j[key].term);
       expect(s.data.df1, key).toEqual(nums(j[key].df1));
       (s.data["F.ratio"] as number[]).forEach((f, k) => expect(Math.abs(f - nums(j[key].F)[k]!), `${key} F ${k}`).toBeLessThan(5.0001e-4));
     }
   });
-  it("an empty cell: the estimable part of each term, note e, as R's rows but its \"(confounded)\" (BUG-emmixed-16)", () => {
+  it("an empty cell: the estimable part of each term, note e, and R's \"(confounded)\" (BUG-emmixed-16; the row from 1.35.0)", () => {
     for (const i of [353, 896]) {
       const r = FUZZ[i]!.r.value as Any;
       const k = (r["model term"] as string[]).indexOf("(confounded)");
-      const keep = (v: unknown): unknown[] => ([v].flat() as unknown[]).filter((_, j) => j !== k);
+      const all = (v: unknown): unknown[] => [v].flat() as unknown[];
       const s = call(i);
-      expect(s["model term"]).toEqual(keep(r["model term"]));
-      expect(s.df1).toEqual(keep(r.df1).map(rNumber));
-      expect(s.note).toEqual(keep(r.note));
-      (s["F.ratio"] as number[]).forEach((f, j) => expect(Math.abs(f - rNumber(keep(r["F.ratio"])[j])), `F ${j}`).toBeLessThan(5.0001e-4));
-      (s["p.value"] as number[]).forEach((p, j) => expect(Math.abs(p - rNumber(keep(r["p.value"])[j])) / rNumber(keep(r["p.value"])[j]), `p ${j}`).toBeLessThan(2e-3));
+      expect(s["model term"]).toEqual(all(r["model term"]));
+      expect(s.df1).toEqual(all(r.df1).map(rNumber));
+      expect(s.note).toEqual(all(r.note));
+      // (R computes the confounded F from its rounded F values: log135 3.4)
+      (s["F.ratio"] as number[]).forEach((f, j) => expect(Math.abs(f - rNumber(all(r["F.ratio"])[j])), `F ${j}`).toBeLessThan(j === k ? 2e-3 : 5.0001e-4));
+      (s["p.value"] as number[]).forEach((p, j) => expect(Math.abs(p - rNumber(all(r["p.value"])[j])) / rNumber(all(r["p.value"])[j]), `p ${j}`).toBeLessThan(2e-3));
     }
   });
 });

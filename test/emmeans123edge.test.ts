@@ -79,12 +79,13 @@ describe("R's behaviour on the edges (experiment 7)", () => {
     expectTable(emmSummary(pairs(emmeans(fr, "~ G * H"))), o.rd_pairs, 1e-12, { messages: true, pTol: 1e-9 });
     expectTable(emmSummary(emmeans(fr, "~ H | G")), o.rd_H, 1e-12);
     const jt = jointTests(fr);
-    // ((confounded) rows are not computed: oracle/emmeans-behaviour.md, Choice 9)
-    expect(jt.data["model term"]).toEqual(["G", "G:H"]);
-    expect(jt.data.note).toEqual(["e", "e"]);
-    o.rd_jt.value.slice(0, 2).forEach((r: any, i: number) => {
+    // (the (confounded) row from 1.35.0: R computes it from its rounded F values, log135 3.4)
+    expect(jt.data["model term"]).toEqual(["G", "G:H", "(confounded)"]);
+    expect(jt.data.note).toEqual(["e", "e", ""]);
+    o.rd_jt.value.forEach((r: any, i: number) => {
       expect(jt.data.df1![i]).toBe(r.df1);
-      expect(Math.abs(Number(jt.data["p.value"]![i]) - r["p.value"])).toBeLessThan(1e-12);
+      expect(Math.abs(Number(jt.data["p.value"]![i]) - r["p.value"])).toBeLessThan(i < 2 ? 1e-12 : 1e-3);
+      expect(Math.abs(Number(jt.data["F.ratio"]![i]) - r["F.ratio"])).toBeLessThan(i < 2 ? 5e-4 : 2e-3);
     });
   });
   it("a factor of one level: lm's error, as R", () => {

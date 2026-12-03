@@ -17,8 +17,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **EB and PM estimates of `tau2`:** rStats.js solves the documented estimating equation\n  `Q(tau2) = k - p` to near double precision. R's EB estimator uses Fisher scoring and stops when\n  the change in `tau2` is below `1e-5`; R's PM estimator uses `uniroot` with its default\n  absolute tolerance `eps^0.25`. On the Colditz fixture, the high-precision root is\n  `0.31806845220502395618`; R reports `0.31806851577130507` for EB and\n  `0.31809371186301522` for PM. These are stopping differences, not different estimators.",
-        "ja": "- **EB と PM の `tau2` の推定値:** rStats.js は、推定方程式 `Q(tau2) = k - p` を倍精度に近い精度まで解きます。R の EB\n  は Fisher スコアリングで `tau2` の変化が `1e-5` 未満になったところで止め、PM は `uniroot` の既定の絶対許容誤差\n  `eps^0.25` で止めます。Colditz の例では、高い精度で求めた根が `0.31806845220502395618` で、R は EB で\n  `0.31806851577130507`、PM で `0.31809371186301522` を返します。推定量の違いではなく、反復の止め方の違いです。"
+        "en": "- **EB and PM estimates of `tau2`:** rStats.js solves the documented estimating equation\n  `Q(tau2) = k - p` to near double precision. R's EB estimator uses Fisher scoring and stops when\n  the change in `tau2` is below `1e-5`; R's PM estimator uses `uniroot` with its default\n  absolute tolerance `eps^0.25`. On the Colditz fixture, the high-precision root is\n  `0.31806845220502395618`; R reports `0.31806851577130507` for EB and\n  `0.31809371186301522` for PM. These are stopping differences, not different estimators. PMM (1.35.0) as PM: its root solved to 1e-14 (R's uniroot eps^0.25: 6e-5 relative on dat.bcg).",
+        "ja": "- **EB と PM の `tau2` の推定値:** rStats.js は、推定方程式 `Q(tau2) = k - p` を倍精度に近い精度まで解きます。R の EB\n  は Fisher スコアリングで `tau2` の変化が `1e-5` 未満になったところで止め、PM は `uniroot` の既定の絶対許容誤差\n  `eps^0.25` で止めます。Colditz の例では、高い精度で求めた根が `0.31806845220502395618` で、R は EB で\n  `0.31806851577130507`、PM で `0.31809371186301522` を返します。推定量の違いではなく、反復の止め方の違いです。 PMM (1.35.0) も PM と同じです: 根は 1e-14 まで解きます (R の uniroot の eps^0.25 では dat.bcg で相対 6e-5)。"
       },
       "functions": [
         "uniroot"
@@ -35,7 +35,9 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/feat135-metafor-est1.R"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -54,6 +56,7 @@
       },
       "tags": [
         "area:meta-analysis",
+        "pkg:base-r",
         "topic:convergence"
       ]
     },
@@ -70,8 +73,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **EB/PM `se.tau2` (known difference):** rStats.js uses the first-order Q-profile delta-method\n  approximation\n  `sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)`, evaluated at the converged root.\n  The Colditz fixture gives `0.17691603426976156`. R's public-API fixture gives\n  `0.17366305545243807` (EB) and `0.17367414982800913` (PM), about 1.9% smaller.\n  The R help documents the `se.tau2` field but does not specify its EB/PM formula. Three\n  candidate approximations were checked on the Colditz fixture: the Q-profile delta method above\n  (`0.17691603426976156`), the ML Fisher-information approximation\n  `sqrt(2 / sum(w_i^2))` (`0.16065820987037540`), and the REML Fisher-information approximation\n  `sqrt(2 / (sum(w_i^2) - 2*sum(w_i^3)/sum(w_i) + (sum(w_i^2)/sum(w_i))^2))`\n  (`0.16857655354986841`). None reproduces R's values. The Sidik–Jonkman 2019 paper discusses\n  M-estimation variance estimators for EB/PM, but the available help and single fixture do not\n  identify which approximation produced metafor's result. This remains a labelled known\n  difference, not a convergence tolerance; the test checks the rStats.js formula strictly\n  rather than widening its tolerance to R. On the random inputs of 1.34.1's checks the two differ by up to 36 times (PM: rStats.js 0.555, R 0.0153; 0.160 against 0.00056); R's formula is still unknown.",
-        "ja": "- **EB と PM の `se.tau2` (既知の違い):** rStats.js は、収束した根で評価した Q-profile のデルタ法の一次近似\n  `sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)` を使います。Colditz の例で `0.17691603426976156` です。R は\n  EB で `0.17366305545243807`、PM で `0.17367414982800913` を返し、約 1.9% 小さい値です。R のヘルプには、EB と PM の\n  `se.tau2` の式が書かれていません。試した 3 つの近似 (上の Q-profile のデルタ法、ML の Fisher 情報\n  `sqrt(2 / sum(w_i^2))` で `0.16065820987037540`、REML の Fisher 情報で `0.16857655354986841`) は、どれも R の値に\n  一致しません。許容誤差を広げて R に合わせるのではなく、既知の違いとして記録し、テストは rStats.js の式を厳密に\n  確かめています。 1.34.1 の乱数の入力での照合では最大 36 倍違いました (PM: rStats.js 0.555、R 0.0153。0.160 対 0.00056)。R の式は依然として分かりません。"
+        "en": "- **EB, PM and PMM `se.tau2`:** metafor's sqrt(2) k / (Σ wᵢ · sqrt(k − p)) with wᵢ = 1 / (vᵢ + τ²) at the estimate, k the studies in the fit and p the coefficients (since 1.35.0; before, rStats.js gave a first-order Q-profile delta method, up to 36 times R's value on random data). The values differ from R's only through τ², which R's EB and PM stop short of the root (D0666).",
+        "ja": "- **EB・PM・PMM の `se.tau2`:** metafor と同じく、推定値での wᵢ = 1 / (vᵢ + τ²) から sqrt(2) k / (Σ wᵢ · sqrt(k − p)) (k は当てはめに入った研究の数、p は係数の数) です (1.35.0 から。それまでの rStats.js は Q-profile の一次のデルタ法で、乱数のデータでは R の値の最大 36 倍でした)。R との違いは τ² の違いだけで、R の EB と PM は根の手前で止まります (D0666)。"
       },
       "functions": [],
       "rFunctions": [
@@ -81,14 +84,18 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
-      "classSource": "default",
+      "classification": "matched",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/feat135-metafor-est1.R",
+        "experiments/meta135-chatgpt-answer.md",
+        "test/metaAnalysis.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -96,15 +103,11 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-meta-log.md, check135-fixmeta-log.md).",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-meta-log.md, check135-fixmeta-log.md). Rewritten on 2026-12-03 (1.35.0): the formula from an outside reader's account of metafor 5.2-1 (experiments/meta135-chatgpt-answer.md), checked on R's values (test/fixtures/metaRma.json, metafor135.json) to 5e-16.",
       "tags": [
         "area:meta-analysis",
         "pkg:metafor",
-        "topic:convergence",
-        "topic:output",
-        "topic:r-version",
-        "topic:random",
-        "topic:validation"
+        "topic:random"
       ]
     },
     {

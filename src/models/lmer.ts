@@ -35,6 +35,11 @@
 // within 0.75 to 1/0.75 of the predicted one and at most half the previous Newton step: the model is still good there,
 // and its 2m evaluations of the gradient are saved while the convergence stays fast.
 //
+// A criterion flat in every free element, to the accuracy of the gradient and of the Hessian (the gradient below
+// 64 eps max(1, |criterion|), the Hessian's eigenvalues below that over its smallest difference step), is converged
+// there: the elements on which it does not depend stay where they are (1.35.0; a Hessian of rounding noise otherwise
+// had steps along its noise until the limit of iterations).
+//
 // At convergence, diagonal elements below 1e-4 max(1, max |θ|) are set to exactly 0 and held there while the others
 // converge again; an element held at 0 is released if the derivative there is not 0 (to rounding), or if the Hessian
 // of all the elements has a direction of negative curvature that moves it (then θ is moved a little along it).
@@ -360,6 +365,8 @@ const LMER_UNSUPPORTED = ["weights", "offset", "subset", "naAction", "na.action"
  * The covariance parameters θ are the lower triangles of the relative covariance factors of the terms; the estimate
  * is the exact minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically
  * differ in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.
+ * Elements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group
+ * only, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.
  * Where the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and
  * the residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that
  * depends on the case). The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.

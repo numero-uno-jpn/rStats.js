@@ -1,0 +1,78 @@
+{
+  "R": "R version 4.6.2 (2026-10-29)",
+  "arch": "x86_64",
+  "lme4": "2.0.6",
+  "lmerTest": "3.2.1",
+  "remlDefault": {
+    "theta": ["0", "0", "1"],
+    "REMLcrit": ["50.541670478100748"],
+    "deviance": ["51.843083706176721"],
+    "fixef": ["5.9333999999999998", "0.26393333333333369"],
+    "se": ["0.26914779293994673", "1.233390134277607"],
+    "df": ["15.999999999486079", "15.999999999354158"],
+    "singular": true,
+    "sigma": ["1.0424049197248959"],
+    "warnings": ["Model failed to converge with 1 negative eigenvalue: -1.2e-04", "Model may not have converged with 1 eigenvalue close to zero: -1.1e-10"],
+    "messages": ["boundary (singular) fit: see help('isSingular')"]
+  },
+  "remlTight": {
+    "theta": ["0", "0", "1"],
+    "REMLcrit": ["50.541670478100748"],
+    "deviance": ["51.843083706176721"],
+    "fixef": ["5.9333999999999998", "0.26393333333333369"],
+    "se": ["0.26914779293994673", "1.233390134277607"],
+    "df": ["15.999999999486079", "15.999999999354158"],
+    "singular": true,
+    "sigma": ["1.0424049197248959"],
+    "warnings": ["Model failed to converge with 1 negative eigenvalue: -1.2e-04", "Model may not have converged with 1 eigenvalue close to zero: -1.1e-10"],
+    "messages": ["boundary (singular) fit: see help('isSingular')"]
+  },
+  "mlDefault": {
+    "theta": ["0", "5.872997075246035e-11", "0"],
+    "REMLcrit": ["50.541670478100748"],
+    "deviance": ["50.456789345056833"],
+    "fixef": ["5.9334000000000016", "0.26393333333333113"],
+    "se": ["0.25375497270563885", "0.62157020282268771"],
+    "df": ["17.999999999789459", "17.999999999863029"],
+    "singular": true,
+    "sigma": ["0.98278878330625685"],
+    "warnings": [],
+    "messages": ["boundary (singular) fit: see help('isSingular')"]
+  },
+  "mlTight": {
+    "theta": ["0", "4.510143937859764e-11", "4.2596987155674305e-11"],
+    "REMLcrit": ["50.541670478100748"],
+    "deviance": ["50.456789345056833"],
+    "fixef": ["5.9334000000000016", "0.26393333333333113"],
+    "se": ["0.25375497270563885", "0.62157020282268771"],
+    "df": ["17.999999999789459", "17.999999999863029"],
+    "singular": true,
+    "sigma": ["0.98278878330625685"],
+    "warnings": [],
+    "messages": ["boundary (singular) fit: see help('isSingular')"]
+  },
+  "remlStart0.5": {
+    "theta": ["0", "0", "0.5"],
+    "REMLcrit": ["50.541670478100748"],
+    "deviance": ["51.016405132992254"],
+    "fixef": ["5.9334000000000007", "0.26393333333333197"],
+    "se": ["0.26914779293994678", "0.8404137140916571"],
+    "df": ["15.999999999486079", "15.999999999348963"],
+    "singular": true,
+    "sigma": ["1.0424049197248959"],
+    "warnings": ["Model failed to converge with 1 negative eigenvalue: -1.2e-04", "Model may not have converged with 1 eigenvalue close to zero: -3.7e-10"],
+    "messages": ["boundary (singular) fit: see help('isSingular')"]
+  },
+  "remlStart2": {
+    "theta": ["0", "6.1675713208478327e-06", "1.9999881926974254"],
+    "REMLcrit": ["50.541670478100741"],
+    "deviance": ["53.021727803451398"],
+    "fixef": ["5.9334000000000007", "0.26393333333335184"],
+    "se": ["0.26914779293994678", "2.1865552711714478"],
+    "df": ["15.999999997441883", "1.5099691632264799e-08"],
+    "singular": true,
+    "sigma": ["1.0424049197248959"],
+    "warnings": ["Model failed to converge with 1 negative eigenvalue: -9.5e-08"],
+    "messages": ["boundary (singular) fit: see help('isSingular')"]
+  }
+}

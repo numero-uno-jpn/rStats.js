@@ -7,6 +7,195 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.35.0 - 2026-12-03
+
+1.35.0: the parts of four areas that the earlier versions left out by decision (ROADMAP's "Left out by decision"):
+estimated marginal means, mixed models, metafor, and diagnostic accuracy, survival and power. 22 new functions and
+new options of existing ones, each compared with R (or, where no R package in the reference set has it, with the
+published formulas computed in R); the differences from R are entries of the database of differences (D1044 on).
+
+### Added
+
+- **Estimated marginal means** (`/emmeans`):
+  - `emmSummary`, `emmConfint`, `emmTest`: `biasAdjust` and `sigma`, the bias-adjusted back-transformation (R's
+    `bias.adjust`, with the exact second and third derivatives of the inverse link); `refGrid`, `emmeans` and
+    `emtrends` take `sigma` and `biasAdjust` as defaults for their summaries, and `regrid` has `biasAdjust` and `sigma`.
+    The grid's `sigma` is the residual standard deviation of lm, lmer and gaussian glm fits.
+  - `emmeans` and `emtrends` take a two-sided formula (`"pairwise ~ A"`, `"trt.vs.ctrl ~ A | B"`) and return the means
+    (trends) with their contrasts (`EmmList`, `EmtrendsList`, R's emm_list); their `adjust` option sets the default
+    adjustment of the contrasts (or of the means for a one-sided formula).
+  - `refGrid` and the functions built on it: `multLevs`, the factors of a multivariate response (R's `mult.levs`), and
+    `counterfactuals`, G-computation grids with `actual_` factors (R's `counterfactuals`; also for lmer and glmer fits).
+  - `jointTests`: the "(confounded)" rows of models with empty cells (`showconf`, default true, as R).
+  - `emmPlotData`: the comparison arrows of R's `plot(emm, comparisons = TRUE)` (`comparisons`, `comparisonAdjust` for
+    R's `adjust`, `alpha`): the columns `lcmpl` and `rcmpl`, R's discrepancy warnings in `meta.warnings` (a new field)
+    and R's error for a negative arrow. emmeans documents only an "ad hoc weighted regression"; the rule (the weights,
+    the targets, the 2% limits) was found from R's outputs and reproduces R's arrows to 1e-13 (about 1e-9 with tukey).
+- **Mixed models** (`/mixed`):
+  - `bootMerLmer` and `bootMerGlmer`: the parametric bootstrap of a mixed-model fit (lme4's `bootMer`): `nsim`
+    responses simulated with R's random stream (as `simulateLmer`/`simulateGlmer`, with `seed`, `useU` and `reForm`),
+    the model refitted to each from the fit's estimates (as lme4's `refit`), and a statistic of every refit given as a
+    JavaScript function; failed refits are rows of NaN with R's warning.
+  - `confintLmer` and `confintGlmer`: `method: "boot"`, the bootstrap intervals of lme4's `confint(method = "boot")`
+    (`nsim`, default 500; `bootType` `"perc"`, `"basic"` or `"norm"`, with boot.ci's warnings; `seed`).
+  - `confintGlmer`: profile intervals of fits with `nAGQ > 1`, on the adaptive Gauss-Hermite deviance (an error
+    before).
+  - `simulateLmer` and `simulateGlmer`: `newdata`, `newparams` (`theta`, `beta`, `sigma`) and `allowNewLevels`, as
+    lme4's `simulate` (new effects for newdata's levels in R's order and random stream; conditioned terms keep the
+    spherical modes); the result has `warnings`. For a binomial `cbind()` response the numbers of trials are newdata's
+    (lme4 uses the fit's).
+  - `simulateGlmer` simulates the inverse.gaussian family (Michael, Schucany and Haas's generator; lme4 needs statmod,
+    which the reference image lacks, so these responses are not compared with R).
+- **Meta-analysis** (metafor):
+  - `rma`: the estimators `"PMM"` (median-unbiased Paule-Mandel), `"GENQ"` (generalized Q-statistic) and `"GENQM"`
+    (its median-unbiased version), and user-defined `weights` for every estimator (weighted coefficients with the
+    sandwich covariance; metafor's `weights`); the fit's `weights`. `confintRma`: type `"GENQ"`, the generalized Q
+    interval (the default for GENQ and GENQM fits), and profile-likelihood intervals of weighted fits. `robustRma`,
+    `forestPlotData`, `baujatPlotData`, `regtest` and `predictRma` use a fit's weights.
+  - `rmaMv`: known correlation matrices of `~ 1 | id` terms (`R`, with `Rscale` "cor", "none", "cor0", "cov0":
+    phylogenetic and genetic correlations), the structures `"CAR"` (continuous-time autoregressive), `"SPEXP"`,
+    `"SPGAU"`, `"SPLIN"`, `"SPRAT"`, `"SPSPH"` (spatial, with `dist` "euclidean", "maximum", "manhattan" or a distance
+    matrix; the range fitted from several starts) and `"GEN"` (random slopes of an inner formula), and `sparse`
+    (accepted; the same results). `profileRmaMv` and `confintRmaMv` follow the bounds of these components;
+    `predictRmaMv` has no prediction interval for GEN fits (as metafor). New types `RmaMvNamedMatrix`, `RmaMvDist`.
+  - `vcalc`: `time2` (contrasts between time points, within and between subjects) and `rvars` (the clusters'
+    correlation matrices row by row).
+  - `robustRma`: `clubSandwich`, the CR2 estimator with Satterthwaite degrees of freedom and the HTZ test (computed by
+    rStats.js; the clubSandwich package is not in the reference image); the result's `vcov`.
+  - `rmaGlmm`: metafor's experimental measures `"RR"`, `"RD"` (UM.FS, UM.RS), `"PLN"` and `"PR"`; `escalc`: `"PLN"`
+    and `"PR"`.
+- **Survival analysis** (`/tests`):
+  - `coxphResiduals`: the score, dfbeta and dfbetas residuals of a coxph fit (survival's `residuals.coxph`), with
+    strata, weights (`weighted`), counting-process data and clusters; `collapse` sums them over the fit's clusters or
+    over given labels (the cross-product of the collapsed dfbeta residuals is the robust variance).
+  - `survfit`: `scale`, which divides the times, the restricted mean and its standard error and the medians, as
+    `summary.survfit(scale)`.
+  - `crr`: `cengroup`, censoring distributions estimated within groups (cmprsk's weights); the variance counts every
+    failure in each group's censoring term (cmprsk counts only the group's own; see the differences from R).
+  - `survivalROC`: the nearest-neighbour estimator (`method: "NNE"`, R's default) with `span` and both windows or
+    `lambda`; the method is "NNE" when `span` or `lambda` is given, "KM" otherwise (as before).
+- **Diagnostic accuracy and agreement** (`/tests`):
+  - `rocTest`: `method: "venkatraman"`, Venkatraman's permutation tests of the equality of two ROC curves, paired and
+    unpaired, with R's random stream (the unpaired test pools the proportion of cases over both curves; pROC divides by
+    twice the first curve's size).
+  - `multiclassRoc`: Hand and Till's multi-class AUC from one predictor or from scores per class (pROC's
+    `multiclass.roc`).
+  - `smoothRoc`: binormal and kernel-density smoothing of a ROC curve (pROC's `smooth`).
+  - `ciCoords`: bootstrap intervals of the coordinates of a ROC curve at given thresholds or at the best threshold
+    (pROC's `ci.coords`), with R's random stream.
+  - `diagnosticTests`: Youden's index and the number needed to diagnose, with epiR's limits.
+  - `mcreg`: the rest of mcr's methods, `methodReg` "LinReg" and "WLinReg" (least squares, weights 1/x²),
+    "PaBaLarge" (Passing-Bablok with binned angles, option `nBins`) and "PBequi" and "TS" (equivariant
+    Passing-Bablok, Theil-Sen; jackknife and bootstrap intervals, not mcr's analytical one).
+  - `ICC`: missing ratings on the REML path (psych's default), by a small REML of the crossed model; `variances` (the
+    subject, rater and residual variance components) in the result.
+  - `blandAltmanRegression` and `blandAltmanRepeated`: regression-based limits of agreement and limits from repeated
+    measurements (Bland and Altman 1999, 2007; no R package of the reference set has them, so they are checked
+    against the same formulas computed with R's lm and aov).
+- **Hypothesis tests** (`/tests`):
+  - `logTOST`: TOST of the ratio of means on the log scale (TOSTER's `log_TOST`).
+  - `wilcoxTOST`: TOST with Wilcoxon-Mann-Whitney tests, the Hodges-Lehmann estimate and the rank-biserial
+    correlation, concordance or WMW odds (TOSTER's `wilcox_TOST`; the signed-rank effect sizes are positive where x
+    exceeds y, see the differences from R).
+  - `bootTTOST`: TOSTER's `boot_t_TOST`, the bootstrap of the t statistic for equivalence and minimal-effect tests
+    (one, two and paired samples) with studentized, basic or percentile bootstrap intervals of the raw effect and the
+    standardised mean difference; the resamples are R's for the same seed. Its p-values studentize each resample by
+    its own standard error (Efron and Tibshirani's statistic), unlike TOSTER's, which takes each resample's variance
+    about the mean moved to the null and so depends on the location of the data (see the differences from R: the
+    resamples, replicates, intervals and t tests are TOSTER's, only the p-values differ).
+- **Power and sample size** (`/tests`):
+  - `ph2single`: exact single-stage phase II designs (clinfun's `ph2single`).
+  - `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`: group sequential designs with Wang-Tsiatis efficacy and
+    non-binding futility boundaries (clinfun's `gsdesign.*`), with crossing probabilities by recursive numerical
+    integration (clinfun's are randomised beyond two looks) and the drift.
+  - `powerCT`, `ssizeCT`, `powerEpi`, `ssizeEpi`, `numDEpi`: the pilot-data forms (powerSurvEpi's `powerCT`,
+    `ssizeCT`, `powerEpi`, `ssizeEpi`, `numDEpi`), a pilot data set as the first argument; the CT forms return the
+    life tables (the first time's failure probability as Rosner's definition; see the differences from R).
+  - `powerEpiInt`, `ssizeEpiInt`: power and sample size for an interaction of two binary covariates in a Cox model
+    (powerSurvEpi's `powerEpiInt.*`, `ssizeEpiInt.*`, `powerEpiInt2`, `ssizeEpiInt2`), the covariates given in R's
+    three forms.
+  - `powerStratify`, `ssizeStratify`: the stratified log-rank test (powerSurvEpi's `power.stratify`,
+    `ssize.stratify`; the power solved exactly).
+  - `ssizePaired2x2`: the smallest number of pairs whose exact McNemar test reaches a power (exact2x2 has only the
+    power, `powerPaired2x2`).
+  - `epiSssimpleestb`, `epiSssimpleestc`: sample sizes to estimate a proportion (with an imperfect test) or a mean by
+    simple random sampling (epiR's `epi.sssimpleestb`, `epi.sssimpleestc`).
+- `blandAltmanRepeated`: Zou's (2013) MOVER intervals of the limits (`lowerLimitConfInt`, `upperLimitConfInt`, option
+  `confLevel`), for the "constant" design and for the "varying" one with Zou's estimates (option `method: "zou"`).
+- `mcreg`: the analytical intervals of equivariant Passing-Bablok and Theil-Sen (`methodReg` "PBequi", "TS"), Dufey's
+  (2020) standard errors as mcr computes them (now the default `methodCi` for these two); `xmean` is mcr's point of least
+  variance and the bootstrap's resample SEs are the analytical ones. Undefined intervals (too few distinct slopes) are
+  -Inf to Inf with a warning; Theil-Sen with tied x and decimal data with many ties can differ from mcr (rounding).
+
+### Changed
+
+These change results that earlier versions returned (all in the direction of R's documented behaviour or of the
+correct value):
+
+- `jointTests` adds R's "(confounded)" rows by default where a model has empty cells (`showconf: false` leaves them
+  out, as before); the terms of a multivariate response with interactions are in R's order (G, H, rep.meas, G:H, ...;
+  rep.meas came after the interactions of G and H).
+- `rmaMv`: a missing value in a random term's variable (the `id` of `~ 1 | id`, an inner or outer variable) is
+  metafor's error; earlier versions took it as a level. `profileRmaMv` starts its refits inside the components'
+  bounds.
+- `glmer` on separated data: the logit and cloglog links fit (they failed with "pwrssUpdate did not converge"), the
+  probit link stops at a finite coefficient (it reached about −1e151), and the other coefficients have finite standard
+  errors (they were NaN), as lme4's; the separation warning is also given where the penalised IRLS stopped on
+  separated data.
+- `glmer` fits the identity link of the binomial where the fixed part alone gives probabilities outside [0, 1]; with
+  `nAGQ > 1` a quadrature node outside [0, 1] has likelihood 0. Fits that succeeded before are unchanged.
+- `confintGlmer`'s profiles minimise the nuisance parameters with the analytic gradient of the deviance and the fixed
+  effects in units of their standard errors: about ten times faster, the same intervals to their tolerance, and a
+  predictor in units of 1e±150 no longer makes an interval NaN.
+- `coxph` with weights of 2^64 or more or below 2^−64: the test of convergence is on the weights brought to [1, 2),
+  so the number of iterations and the coefficients (about 1e-8) can change; other weights are unchanged.
+- `crr` with a covariate column whose largest absolute value is below 2^−16 or 2^40 and above: fitted on the columns
+  scaled by powers of 2 (covariates × 1e−150 gave the coefficient 0, as R; × 1e16 and above ran out of iterations);
+  other columns give the same iterations and values bit for bit.
+- Errors that are now results: `crr` with `cengroup`, `rocTest` with `method: "venkatraman"`, `survfit` with `scale`,
+  `confintGlmer` of `nAGQ > 1` fits, `simulateGlmer` of the inverse.gaussian family, `ICC` with missing ratings
+  (with `lmer: false` they are still an error), `survivalROC` with `span` or `lambda`.
+- Types: `EmmGrid` has `sigma` (and `biasAdjust`); `emmeans` and `emtrends` are overloaded (a two-sided formula
+  returns `EmmList`/`EmtrendsList`), and so are `powerCT`, `ssizeCT`, `powerEpi`, `ssizeEpi` and `numDEpi` (the pilot
+  forms); `diagnosticTests`'s result has `youden` and `nnd`, `ICC`'s `variances`, `RmaResult` `weights`,
+  `RobustRmaResult` `vcov`, `emmPlotData`'s meta `warnings`.
+
+### Fixed
+- `rma`: the standard error of tau2 of the EB, PM and PMM estimators is metafor's sqrt(2) k / (sum w_i sqrt(k - p))
+  (it was a Q-profile delta method, up to 36 times R's value on random data); `R2` of equal-effects models (EE, FE) with
+  moderators is metafor's adjusted R-squared of the weighted regression of the estimates on the moderators (it was 0).
+- `metabias(method: "Harbord")` of a `metabin` fit with `sm: "RR"` uses the efficient score of the log risk ratio, as
+  meta (it used the odds ratio's score for every measure); `metabin`'s result has the new field `sm` for this.
+- `supsmu` orders tied x by y, as R (the order of the input before): with many tied x and a fixed span the fits were up
+  to 0.4 % off R's (faithful, quakes, airquality); they now agree.
+- `lmer`: a fit whose criterion does not depend on some elements of θ at the estimate (a random slope of a level that
+  occurs in one group only, once the intercept's element is 0) is returned with those elements at the start, as
+  lme4's, instead of the error "the minimisation of the criterion over theta did not converge".
+- `refGrid` and the functions built on it detect, as R, the nesting of a covariate with two values or more in the grid
+  in an interaction without its main effect (`y ~ A + B + A:x` with `at: { x: [..2 values] }` has x %in% A), and
+  `emmeans`' `"proportional"` and `"outer"` weights count the frequencies within the nests: the means of A had B's
+  marginal frequencies instead of each level's own (R's).
+- `jointTests` tests every set of the grid's variables within a term, ordered as R (`y ~ A:x` tests A, x and A:x; it
+  tested A:x with 3 df); `by` is allowed with nesting when no `by` variable is nested or groups a nested one.
+- The df2 of `jointTests`' "(confounded)" row and of terms with non-estimable contrasts for lmer fits: the estimable
+  part is made as R's (6.52 where it gave 6.29).
+- `jointTests` gave a term without estimable contrasts the full df in models with two or more empty cells (the
+  rounding residue of a projection was taken as a direction).
+- `emmeans` of `glm` fits: the standard errors with covariates of extreme scale (× 1e−300) are finite (the
+  covariance's column exponents kept apart, as for `lm`).
+- `bootMerGlmer` and `confintGlmer(method = "boot")`: refits of Gamma fits with the inverse link whose penalised IRLS
+  from the starting means fails start from the given fixed effects (as lme4's `refit`).
+- `vcalc`'s correlations of contrasts were NaN with weights near 1e200; its error for `time1` without `phi` is R's
+  text.
+
+### Documentation
+
+- The behaviour documents record the decisions of 1.35.0 (oracle/emmeans-behaviour.md Choices 22-32,
+  oracle/mixedconfint-behaviour.md and mixedsimulate-behaviour.md, oracle/meta127-behaviour.md Choices 13-34,
+  coxph2, survfit2, competing, roc, tdroc, samplesize and methodcomparison-behaviour.md), each experiment's trial and
+  error in `experiments/feat135-*-log.md`, and the Japanese API reference translates the new functions and options.
+- The demo has examples of the 22 new functions and of the main new options, compared with R.
+
 ## 1.34.1 - 2026-12-03
 
 Comparisons with R on random inputs with random combinations of options (`test/fuzz135-*.test.ts`, the experiments

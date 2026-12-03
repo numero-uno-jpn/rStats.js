@@ -79,6 +79,16 @@ export interface DiagnosticTestsResult {
   prevalence: DiagnosticMeasure;
   /** Apparent prevalence (a + b)/total (epiR's "ap"). */
   apparentPrevalence: DiagnosticMeasure;
+  /**
+   * Youden's index se + sp − 1 (epiR's "youden"), with epiR's limits: those of the sensitivity and the specificity
+   * combined (se_l + sp_l − 1 and se_u + sp_u − 1, the smaller first; no stated coverage).
+   */
+  youden: DiagnosticMeasure;
+  /**
+   * The number needed to diagnose 1/(se + sp − 1) (epiR's "nndx"), with the reciprocals of Youden's limits, the
+   * smaller first.
+   */
+  nnd: DiagnosticMeasure;
   /** The positive predictive value at the prevalence given in the options (absent without it). */
   ppvAtPrevalence?: number;
   /** The negative predictive value at the prevalence given in the options (absent without it). */
@@ -92,8 +102,9 @@ export interface DiagnosticTestsResult {
 }
 
 /**
- * Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio and the true and
- * apparent prevalence of a binary test, each with a confidence interval, from its 2 × 2 table. Equivalent to
+ * Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio, the true and
+ * apparent prevalence, Youden's index and the number needed to diagnose of a binary test, each with a confidence
+ * interval, from its 2 × 2 table. Equivalent to
  * `epiR::epi.tests()` in R.
  *
  * The table is epiR's: rows test positive and negative, columns disease present and absent, `[[a, b], [c, d]]` with
@@ -161,10 +172,22 @@ export function diagnosticTests(table: readonly (readonly number[])[], options: 
     diagnosticOR: logInterval((a * d) / (b * c), 1 / a + 1 / b + 1 / c + 1 / d),
     prevalence: prop(M1, total),
     apparentPrevalence: prop(N1, total),
+    youden: { estimate: NaN, confInt: [NaN, NaN] },
+    nnd: { estimate: NaN, confInt: [NaN, NaN] },
     method,
     confLevel,
     warnings: [],
   };
+  // Youden's index from the counts, rounded once: (a M0 + d M1 − M1 M0)/(M1 M0) (se + sp − 1 cancels near 0); its
+  // limits epiR's sums of the limits of se and sp, as se + (sp − 1) (exact for sp ≥ ½: epiR's (se + sp) − 1 loses the
+  // digits of a small se when sp is near 1)
+  const youden = ratioToDouble(BigInt(a) * BigInt(M0) + BigInt(d) * BigInt(M1) - BigInt(M1) * BigInt(M0), BigInt(M1) * BigInt(M0));
+  const [seL, seU] = result.sensitivity.confInt;
+  const [spL, spU] = result.specificity.confInt;
+  const ends = [seL + (spL - 1), seU + (spU - 1)];
+  result.youden = { estimate: youden, confInt: [Math.min(ends[0]!, ends[1]!), Math.max(ends[0]!, ends[1]!)] };
+  const inverse = ends.map((v) => 1 / v);
+  result.nnd = { estimate: 1 / youden, confInt: [Math.min(inverse[0]!, inverse[1]!), Math.max(inverse[0]!, inverse[1]!)] };
   if (options.prevalence !== undefined) {
     const p = options.prevalence;
     if (!(typeof p === "number" && p > 0 && p < 1)) throw new RangeError("'prevalence' must be a number in (0, 1)");

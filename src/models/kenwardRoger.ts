@@ -60,6 +60,10 @@ const CACHE = new WeakMap<LmerResult, KenwardRoger>();
  * covariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which
  * emmeans uses for lmer fits by default. An ML fit is refitted by REML for the variance parameters, its own
  * covariance kept in the df (as pbkrtest). V is n × n: the cost grows as n² times the number of random effects.
+ * The values do not depend on the units of the data. pbkrtest's do where the information of the variance parameters
+ * is nearly singular in the units of the data (a random slope of a covariate near 1e-4 or 1000, say): it then takes a
+ * generalised inverse (its smallest absolute eigenvalue at most 1e-10), which drops that variance, or fails ("system
+ * is computationally singular"); rStats.js's values are R's with the covariate in units near 1.
  * Equivalent to `pbkrtest::vcovAdj()` and `pbkrtest::get_Lb_ddf()` in R.
  *
  * @param fit The object returned by lmer (not a copy).
@@ -95,9 +99,17 @@ export function kenwardRoger(fit: LmerResult): KenwardRoger {
 /**
  * The Kenward-Roger quantities at θ and σ of a REML fit's structure; `phiForDf` replaces Φ in the df (an ML fit's
  * covariance, with P and W of its REML refit, as pbkrtest's get_Lb_ddf; log, implementation 1). Internal: the tests evaluate it at
- * lme4's optimum too.
+ * lme4's optimum too, and with `informationInverse` (W from the information ½ tr(Π G_i Π G_j) on the standardised
+ * scale and the factors σ_i / σ_i(standardised)) in place of its inverse: R's rule in the test that explains R's values
+ * where the information is nearly singular in the units of the data (1.35.0, NEW-emmixed-3; not used by the fits).
  */
-export function kenwardRogerAt(s: MixedModelStructure, theta: readonly number[], sigma: number, phiForDf?: readonly (readonly number[])[]): KenwardRoger {
+export function kenwardRogerAt(
+  s: MixedModelStructure,
+  theta: readonly number[],
+  sigma: number,
+  phiForDf?: readonly (readonly number[])[],
+  informationInverse?: (info: Mat, toReal: readonly number[]) => Mat,
+): KenwardRoger {
   const sigma2 = sigma * sigma;
   const n = s.x.length;
   const p = s.xColNames.length;
@@ -204,7 +216,7 @@ export function kenwardRogerAt(s: MixedModelStructure, theta: readonly number[],
       Q[j]![i] = transpose(qij);
     }
   }
-  const W = symInverse(info) ?? info.map((row) => row.map(() => NaN));
+  const W = informationInverse?.(info, params.map((pr) => pr.toReal)) ?? symInverse(info) ?? info.map((row) => row.map(() => NaN));
   // Λ = Σ W_ij (Q_ij − P_i Φ P_j)
   let Lam = zeros(p, p);
   const PPhi = P.map((pi) => mul(pi, phi));

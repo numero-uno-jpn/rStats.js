@@ -56,7 +56,7 @@ import { glmnet, glmnetCoef, glmnetPredict, cvGlmnet } from "@numero-uno-jpn/rst
 メソッドはそれぞれ `rqSummary` / `rqPredictInterval`、`geeSummary` / `geeVcov` / `geeQIC`、
 `glmnetCoef` / `glmnetPredict` / `cvGlmnet` です。
 
-バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.1/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
+バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.35.0/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
 
 ## 規約
 
@@ -125,7 +125,16 @@ R の名前が JavaScript の予約語である場合や、一般的すぎてそ
 
 ### 乱数
 
-`setSeed(42)` の後では、`rnorm`、`runif`、`sample` などは、R で `set.seed(42)` とした後と同じ数値を返します。
+`setSeed(42)` の後では、`rnorm`、`runif`、`sample` などは、R で `set.seed(42)` とした後と同じ数値を返します。再標本や並べ替えを
+する関数も同じです。同じ種の後なら、TOSTER のブートストラップの TOST (`bootTTOST`、1.35.0) は R と同じ再標本を引くので、反復値と
+区間は R と同じです (p 値は各再標本をそれ自身の標準誤差でスチューデント化するもので、TOSTER と違います。R との違いの D1082 を
+参照)。
+
+```ts
+setSeed(12);
+bootTTOST(x, y, { eqb: 0.5, R: 1999 });                 // set.seed(12) の後の boot_t_TOST(x, y, eqb = 0.5, R = 1999)
+bootTTOST(x, y, { paired: true, eqb: 0.5, bootCi: "perc" }); // "basic" も。既定は "stud"
+```
 
 
 ## 変数選択 (段階的なモデル選択)
@@ -181,6 +190,16 @@ const cows = lm("resp ~ route + drug", data);              // drug は route に
 emmSummary(emmeans(cows, "route"));                        // route ごとに drug を平均
 emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // route の中での対比較
 emmSummary(pairs(emm, { exclude: ["placebo"] }));          // ほかの水準だけ
+```
+
+1.35.0 から、偏りを補正した逆変換、両辺の式、`mult.levs`、反事実、joint tests の "(confounded)" の行、比較の矢印もあります:
+
+```ts
+const lg = emmeans(lm("log(y) ~ dose", data), "dose");
+emmSummary(lg, { type: "response", biasAdjust: true });     // h(η) + h''(η) σ²/2 (σ は残差の標準偏差)
+const both = emmeans(lm("y ~ dose * supp", data), "pairwise ~ dose | supp"); // { emmeans, contrasts }
+emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group", { counterfactuals: "group" }); // G 計算
+emmPlotData(emm, { comparisons: true });                    // 矢印 lcmpl・rcmpl (/plot)
 ```
 
 要約は `{ columns, data, messages }` で、列名と注記は R と同じです。多変量正規・t の確率と分位点 (`pmvnorm`・`pmvt`・
@@ -295,6 +314,9 @@ coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // gamma fra
 coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
 survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
 survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // リスク表
+coxphResiduals(coxph("Surv(time, status) ~ age + sex", lung), { type: "dfbeta" });      // "score"・"dfbetas" も
+survfit("Surv(time, status) ~ sex", lung, { scale: 365.25 });                         // 時間・中央値・rmean を年で
+crr(time, status, cov, { cengroup: centre });               // 群ごとの打ち切りの分布
 ```
 
 coxme の分散は最適解まで求め (R の optim はその手前で止まる)、境界の分散は 0 です。50 水準以上のグループには R の疎な
@@ -317,6 +339,7 @@ timeROCCompare(f, timeROC(time, status, marker2, { times: [365, 730, 1095], iid:
 timeROC(time, status, marker, { times: [365], weighting: "cox", otherMarkers: covariates }); // または "aalen"
 seSpPPVNPV(2.5, time, status, marker, { times: [365], iid: true }); // marker > 2.5 の感度・特異度・的中率
 survivalROC(time, status, marker, { predictTime: 365 });              // Heagerty らの Kaplan-Meier 推定量
+survivalROC(time, status, marker, { predictTime: 365, span: 0.25 });  // 最近傍推定量 (NNE)
 ```
 
 `timeROC` は `timeROC::timeROC` に合わせています。事例は原因の事象が T < t の人、対照は T > t の人 (競合リスクの定義 (ii)
@@ -362,10 +385,14 @@ rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // 多層
 confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
 ranktest(yi, { vi });
 emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+rma(yi, vi, { method: "GENQ", weights: n }); robustRma(f, study, { clubSandwich: true });   // 1.35.0
+rmaMv(yi, vi, { random: "~ 1 | species", R: { species: phylo }, data });                  // 既知の相関行列
+rmaMv(yi, vi, { random: "~ x + y | study", struct: "SPEXP", data });                      // 空間 (CAR・GEN も)
 ```
 
-`rmaMv` と `rmaGlmm` は最適点まで最大化します (R はその手前で止まる)。`rmaMv` の変量効果は `~ 1 | id` の項 (入れ子も) と、
-CS・HCS・UN・ID・DIAG・AR・HAR の構造をもつ最大 2 つの `~ inner | outer` の項で、ML か REML、どの成分も固定できます。
+`rmaMv` と `rmaGlmm` は最適点まで最大化します (R はその手前で止まる)。`rmaMv` の変量効果は `~ 1 | id` の項 (入れ子も、
+既知の相関行列 `R` つきも) と、CS・HCS・UN・ID・DIAG・AR・HAR・CAR、空間の SPEXP・SPGAU・SPLIN・SPRAT・SPSPH (`dist` つき)、
+GEN の構造をもつ最大 2 つの `~ inner | outer` の項で、ML か REML、どの成分も固定できます。
 
 ## 管理図
 

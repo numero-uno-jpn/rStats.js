@@ -749,17 +749,13 @@
           "分布"
         ]
       },
-      "version": "1.34.1",
+      "version": "1.35.0",
       "text": {
-        "en": "| glmer on separated data (a level of a factor with every response 0) | no warning; stops at a finite point (probit −6.3 with standard error 836, logit −28.7 with 6.4e5) | the warning \"glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)\", the fixed effect where the minimisation ended (−1e151 for probit, standard errors NaN); logit and cloglog fail (\"pwrssUpdate did not converge in (maxit) iterations\") |",
-        "ja": "| 分離したデータ (ある因子の水準で応答がすべて 0) の glmer | 警告なし。有限の点で止まる (probit −6.3、標準誤差 836。logit −28.7、6.4e5) | 警告 \"glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)\"、最小化の止まった所の固定効果 (probit で −1e151、標準誤差 NaN)。logit と cloglog は失敗する (\"pwrssUpdate did not converge in (maxit) iterations\") |"
+        "en": "| glmer on separated data (a level of a factor with every response 0) | no warning; stops at a finite point (probit −6.3 with standard error 836, logit −28.7 with 6.4e5) | the warning \"glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)\"; the fixed effect where the deviance stopped changing (−8.6, −38.2), the other coefficients and their standard errors as lme4's (1.35.0; in 1.34.1 the probit coefficient reached −1e151 with NaN standard errors and logit and cloglog failed) |",
+        "ja": "| 分離したデータ (ある因子の水準で応答がすべて 0) の glmer | 警告なし。有限の点で止まる (probit −6.3、標準誤差 836。logit −28.7、6.4e5) | 警告 \"glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)\"。固定効果は逸脱度が変わらなくなった所 (−8.6、−38.2)、他の係数とその標準誤差は lme4 と同じ (1.35.0。1.34.1 では probit の係数が −1e151 に達して標準誤差が NaN、logit と cloglog は失敗) |"
       },
-      "functions": [
-        "glmer"
-      ],
-      "rFunctions": [
-        "glmer"
-      ],
+      "functions": [],
+      "rFunctions": [],
       "links": {
         "paths": [],
         "urls": []
@@ -773,7 +769,10 @@
       "reports": [],
       "evidence": [
         "experiments/check135-fixemmixed-log.md",
-        "experiments/check135-fixemmixed-probe1.R"
+        "experiments/check135-fixemmixed-probe1.R",
+        "experiments/feat135-fixes-glmer3.R",
+        "experiments/feat135-fixes-log.md",
+        "test/fixes135.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -788,7 +787,15 @@
         "pkg:lme4",
         "topic:convergence",
         "topic:output"
-      ]
+      ],
+      "tagEdits": {
+        "add": [
+          "area:mixed-models"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      }
     },
     {
       "id": "D0405",
@@ -5596,8 +5603,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`ICC`** (psych's `ICC`) accepts complete data only (missing ratings are an error; psych's lmer path handles them).\n  Ratings that are all equal, or the same for every subject, are errors (psych: rounding noise such as ICC -8e-16);\n  fewer than 2 subjects or raters too. Where the residual mean square is exactly 0 (ratings that differ between\n  raters by constants) F is Infinity and p 0, and ICC3, ICC3k and their bounds are 1; `aov`'s warning `essentially\n  perfect fit for ‘1’: summary may be unreliable` is kept on the ANOVA path then. lme4's `boundary (singular) fit`\n  message is not a warning. The interval of ICC2k is psych's (ICC2's bounds transformed by Spearman-Brown), not that\n  of `icc` with `unit: \"average\"` (irr's, McGraw and Wong's formula): for the 6 × 4 data of Shrout and Fleiss [0.0711,\n  0.9272] against [0.0394, 0.9286]. Only the six rows and the mean squares are returned (no `stats` table, `lme` or\n  `summary`), and `check.keys` is not offered.",
-        "ja": "- **`ICC`** (psych の `ICC`) は欠測のないデータだけを受け付けます (欠測した評価はエラー。psych の lmer の経路では扱える)。\n  すべての評価が等しいデータ、どの被験者の評価も同じデータはエラーです (psych では ICC -8e-16 のような丸め誤差)。\n  被験者か評価者が 2 未満のときもエラーです。残差の平均平方がちょうど 0 のとき (評価者間の差が定数の評価) は F が\n  Infinity、p が 0 で、ICC3、ICC3k とその区間は 1 です。そのとき ANOVA の経路では `aov` の警告 `essentially perfect\n  fit for ‘1’: summary may be unreliable` を残します。lme4 の `boundary (singular) fit` のメッセージは警告にしません。\n  ICC2k の区間は psych のもの (ICC2 の区間を Spearman-Brown で変換) で、`icc` の `unit: \"average\"` のもの (irr の、\n  McGraw と Wong の式) ではありません: Shrout と Fleiss の 6 × 4 のデータで [0.0711, 0.9272] と [0.0394, 0.9286]。返す\n  のは 6 行と平均平方だけで (`stats` の表、`lme`、`summary` はない)、`check.keys` はありません。"
+        "en": "- **`ICC`** (psych's `ICC`) accepts missing ratings on the REML path (from 1.35.0, by a small REML of the crossed model: D1071); with `lmer: false` it needs complete data (psych's ANOVA path fails or gives a meaningless table). Ratings that are all equal, or the same for every subject, are errors (psych: rounding noise such as ICC -8e-16);\n  fewer than 2 subjects or raters too. Where the residual mean square is exactly 0 (ratings that differ between\n  raters by constants) F is Infinity and p 0, and ICC3, ICC3k and their bounds are 1; `aov`'s warning `essentially\n  perfect fit for ‘1’: summary may be unreliable` is kept on the ANOVA path then. lme4's `boundary (singular) fit`\n  message is not a warning. The interval of ICC2k is psych's (ICC2's bounds transformed by Spearman-Brown), not that\n  of `icc` with `unit: \"average\"` (irr's, McGraw and Wong's formula): for the 6 × 4 data of Shrout and Fleiss [0.0711,\n  0.9272] against [0.0394, 0.9286]. Only the six rows, the mean squares and (from 1.35.0) the variance components (`variances`, psych's `lme`) are returned (no `stats` table or\n  `summary`), and `check.keys` is not offered.",
+        "ja": "- **`ICC`** (psych の `ICC`) は REML の経路で欠測した評価を受け付けます (1.35.0 から。交差したモデルの小さな REML で: D1071)。`lmer: false` では欠測のないデータが必要です (psych の ANOVA の経路は失敗するか意味のない表を返す)。\n  すべての評価が等しいデータ、どの被験者の評価も同じデータはエラーです (psych では ICC -8e-16 のような丸め誤差)。\n  被験者か評価者が 2 未満のときもエラーです。残差の平均平方がちょうど 0 のとき (評価者間の差が定数の評価) は F が\n  Infinity、p が 0 で、ICC3、ICC3k とその区間は 1 です。そのとき ANOVA の経路では `aov` の警告 `essentially perfect\n  fit for ‘1’: summary may be unreliable` を残します。lme4 の `boundary (singular) fit` のメッセージは警告にしません。\n  ICC2k の区間は psych のもの (ICC2 の区間を Spearman-Brown で変換) で、`icc` の `unit: \"average\"` のもの (irr の、\n  McGraw と Wong の式) ではありません: Shrout と Fleiss の 6 × 4 のデータで [0.0711, 0.9272] と [0.0394, 0.9286]。返す\n  のは 6 行と平均平方、(1.35.0 から) 分散成分 (`variances`、psych の `lme`) だけで (`stats` の表、`summary` はない)、`check.keys` はありません。"
       },
       "functions": [
         "ICC",
@@ -5638,6 +5645,60 @@
         "topic:missing",
         "topic:output",
         "topic:validation"
+      ]
+    },
+    {
+      "id": "D1071",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **psych's ICC with missing ratings** (lmer = TRUE; `ICC`, 1.35.0): lme4's REML fit stops early, up to 1e-3 (relative) from the optimum (four missing ratings of the Shrout-Fleiss data: rater variance 5.11697 instead of 5.12158). rStats.js maximises the same REML criterion to about 1e-9; its criterion is not above that of lme4 refitted with a tight tolerance in any case of the fixture.",
+        "ja": "- **欠測した評定のある psych の ICC** (lmer = TRUE。`ICC`、1.35.0): lme4 の REML の当てはめは早く止まり、最適値から相対で最大 1e-3 ずれます (Shrout-Fleiss のデータに 4 つの欠測: 評定者の分散 5.12158 に対して 5.11697)。rStats.js は同じ REML 基準を約 1e-9 まで最大化します。その基準は、fixture のどの件でも、厳しい許容で当て直した lme4 のものより大きくありません。"
+      },
+      "functions": [
+        "ICC"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/iccmissing.R",
+        "experiments/feat135-diag2-log.md",
+        "test/iccMissing.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:lme4",
+        "pkg:psych",
+        "topic:convergence",
+        "topic:missing"
       ]
     },
     {
@@ -5741,6 +5802,184 @@
       ]
     },
     {
+      "id": "D1072",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`wilcoxTOST`** (TOSTER's wilcox_TOST, 1.35.0): mu is applied as in tTOST (bound tests at mu + low and mu + high, the location minus mu; TOSTER tests low and high themselves); the signed-rank effect sizes are those of x - y - mu (or x - mu), positive where x exceeds y, as TOSTER's two-sample rank-biserial correlation and its definition of the concordance. TOSTER's paired rb is that of y - x - mu and its one-sample rb that of -x without mu (the opposite sign: -0.556 where the signed ranks of x - y give 0.556). \"logodds\" is offered (TOSTER fails with \"'row.names' should specify one of the variables\"). **`logTOST`** refuses zeros (TOSTER: \"missing value where TRUE/FALSE needed\") and drops NaN (TOSTER fails).",
+        "ja": "- **`wilcoxTOST`** (TOSTER の wilcox_TOST、1.35.0): mu は tTOST と同じく適用します (限界の検定は mu + low と mu + high、位置は mu を引いたもの。TOSTER は low と high そのものを検定します)。符号付き順位の効果量は x - y - mu (または x - mu) のもので、TOSTER の 2 標本の順位双列相関と一致確率の定義と同じく、x が y を上回るとき正です。TOSTER の対応ありの rb は y - x - mu の、1 標本の rb は mu なしの -x のものです (逆符号: x - y の符号付き順位で 0.556 の所が -0.556)。\"logodds\" を提供します (TOSTER は \"'row.names' should specify one of the variables\" で失敗します)。**`logTOST`** は 0 を拒み (TOSTER: \"missing value where TRUE/FALSE needed\")、NaN を除きます (TOSTER は失敗します)。"
+      },
+      "functions": [
+        "logTOST",
+        "wilcoxTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/tosterextra.R",
+        "experiments/feat135-diag2-toster1.R",
+        "experiments/feat135-diag2-log.md",
+        "test/tosterExtra.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1082",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`bootTTOST`** (TOSTER's `boot_t_TOST`, 1.35.0) studentizes each resample by its own standard error (Efron and Tibshirani 1993, algorithm 16.2, which TOSTER's vignette cites). TOSTER 0.8.6 takes each resample's variance about its mean moved to the null (x̄* − x̄ + z̄ for two samples, x̄* − x̄ for one sample and pairs) instead of about its own mean, which adds n(x̄ − z̄)²/(n − 1) or n x̄²/(n − 1) to every resample's variance: its p-values depend on the location of one sample or of pairs (far from 0 the resampled statistic shrinks toward 0: for one sample of mean 5.5 with the bounds 5 and 6 both bound p-values are 0 for each of the 4 seeds tried; the same data moved by −5.5 with the bounds −0.5 and 0.5 give 0.02 for the lower bound at seed 12, R = 50) and on the observed difference of two samples. The resamples (drawn as TOSTER, the same for the same seed), the replicates, the intervals and the t tests are TOSTER's; only the p-values differ.",
+        "ja": "- **`bootTTOST`** (TOSTER の `boot_t_TOST`、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム 16.2。TOSTER の vignette が引くもの)。TOSTER 0.8.6 は各再標本の分散を、その再標本の平均ではなく帰無仮説へずらした平均 (2 標本では x̄* − x̄ + z̄、1 標本と対では x̄* − x̄) のまわりで取るため、どの再標本の分散にも n(x̄ − z̄)²/(n − 1) または n x̄²/(n − 1) が加わります: p 値が 1 標本や対の位置に依存し (0 から遠いと再標本の統計量が 0 へ縮む: 平均 5.5 の 1 標本で限界 5 と 6 なら、試した 4 つの seed のどれでも両方の限界の p 値が 0。同じデータを −5.5 ずらし限界を −0.5 と 0.5 にすると、seed 12、R = 50 で下側の限界の p 値は 0.02)、2 標本では観測の差に依存します。再標本 (TOSTER と同じ方法で抽出し、同じ seed で同じもの)、反復値、区間、t 検定は TOSTER と同じで、違うのは p 値だけです。"
+      },
+      "functions": [
+        "bootTTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "TOSTER's p-values are reproduced in 180 of 180 two-sample, 59 of 59 paired and 58 of 58 one-sample calls and in the oracle's 53 cases (the two-sided one only where mu is not 0) by the statistic whose resample variance is about the null-shifted mean; moving one sample and its bounds by a constant changes TOSTER's p-values (oracle x8, x8 + 10, x8 - 5.5, seed 12), which a studentized statistic cannot do (experiments/feat135-boottost-log.md 1, 3, 7). The mechanism also from an outside reading of the source (experiments/feat135-boottost-chatgpt-answer.md); the judgement that it is an error is ours"
+      },
+      "reports": [
+        "R067"
+      ],
+      "evidence": [
+        "oracle/boottost.R",
+        "experiments/feat135-boottost-log.md",
+        "experiments/feat135-boottost-chatgpt-answer.md",
+        "test/bootTTOST.test.ts",
+        "test/bootTTOSTEdge.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35b.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:intervals",
+        "topic:p-values",
+        "topic:random"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1083",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`bootTTOST`** (TOSTER's `boot_t_TOST`, 1.35.0): as tTOST, `mu` is subtracted from the effect everywhere (TOSTER tests the bounds on the difference itself and gives the SMD of the difference plus mu); `glass` and `rmCorrection` apply to the standardised difference (TOSTER's boot_t_TOST accepts and ignores them: its labels stay \"Hedges's g(av)\" and \"Hedges's g(z)\"); a replicate with no statistic (0/0) is left out of the p-values with a warning (TOSTER's t test stops); R may be 2 or 3 (TOSTER fails for some data). The p-values' statistic: D1082.",
+        "ja": "- **`bootTTOST`** (TOSTER の `boot_t_TOST`、1.35.0): tTOST と同じく `mu` はどこでも効果から引きます (TOSTER は差そのものに対して限界を検定し、差に mu を足したものの SMD を与えます)。`glass` と `rmCorrection` は標準化した差に適用します (TOSTER の boot_t_TOST は受け取って無視します: ラベルも \"Hedges's g(av)\" と \"Hedges's g(z)\" のまま)。統計量が求まらない反復 (0/0) は警告を出して p 値から除きます (TOSTER では t 検定が止まります)。R は 2 や 3 でもよい (TOSTER はデータによって失敗します)。p 値の統計量は D1082。"
+      },
+      "functions": [
+        "bootTTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/boottost.R",
+        "experiments/feat135-boottost-log.md",
+        "experiments/feat135-boottost-chatgpt-answer.md",
+        "test/bootTTOST.test.ts",
+        "test/bootTTOSTEdge.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35b.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:degenerate",
+        "topic:output",
+        "topic:p-values"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
       "id": "D0500",
       "kind": "item",
       "section": {
@@ -5805,8 +6044,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`roc`, `auc`, `ciAuc`, `rocTest` and `coords`** (pROC): the curve, its AUC (U/(mn) from the counts, rounded\n  once; pROC's trapezoid sum differs by an ulp), DeLong's interval and tests and the bootstrap (R's random stream:\n  after `setSeed` the same draws and values as pROC) agree with pROC within 1e-13 relative. Differences:\n  - An infinite predictor value is an error (pROC: NaN with a warning), as are missing values with `naRm: false`\n    (pROC: NA). A curve of the `{ controls, cases }` form is never treated as paired with another curve (it has no\n    response to compare).\n  - DeLong's interval and tests need at least two controls and two cases (pROC: NA, NaN or the R error \"missing value\n    where TRUE/FALSE needed\"). The unpaired DeLong test of two curves whose variances are both 0 gives D = 0 and\n    p-value 1 (one-sided 0.5) for equal AUCs (pROC: NaN); its degrees of freedom are NaN. At `confLevel` 1 `ciAuc`\n    gives [0, 1] as pROC, also when the variance is 0.\n  - `rocTest` uses DeLong's test unless `method` is given (pROC switches to the bootstrap silently for curves of\n    different directions), and checks `confLevel` also then (pROC: NaN limits). Venkatraman's test, the sensitivity\n    and specificity tests, smoothing, `percent` and the `ci.coords` family are not offered.\n  - `ciAuc` with the bootstrap returns the curve's AUC as `estimate` and the interval (pROC's middle value is the\n    median of the bootstrap AUCs). A stratified bootstrap needs at least two controls and two cases (pROC resamples a\n    single value x ≥ 1 from 1, ..., x); a non-stratified resample without controls is dropped with the warning of one\n    without cases (pROC stops with \"missing value where TRUE/FALSE needed\"). With `rocTest`, the count in \"<k> NA\n    value(s) produced during bootstrap were ignored.\" is that of the dropped replicates.\n  - `auc` with `partialAuc`: limits outside [0, 1] are an error (pROC: NA), as is McClish's correction below the\n    diagonal (pROC: NA with the warning \"Partial AUC correction not defined for ROC curves below the diagonal.\").\n    The correction is computed exactly from the counts of the points and rounded once, so a curve on the diagonal\n    gives 0.5 rather than counting as below it, and limits near 0 keep their digits (pROC's rounded areas can differ\n    in the last bits, or by more for limits near 0).\n  - `coords`: all columns from the integer counts (see above); `\"best\"` returns every row tied exactly; the cost in\n    `bestWeights` must be positive (pROC does not check it); `youden` is pROC's se + r·sp, not se + sp − 1. The\n    columns are camelCase (`lrPos`, `lrNeg`, `closestTopleft`).",
-        "ja": "- **`roc`、`auc`、`ciAuc`、`rocTest`、`coords`** (pROC): 曲線、その AUC (計数からの U/(mn) を 1 回だけ丸めたもの。\n  pROC の台形の和とは 1 ulp 違う)、DeLong の区間と検定、ブートストラップ (R の乱数列: `setSeed` のあとは pROC と同じ\n  抽出と値) は pROC と相対 1e-13 以内で一致します。違い:\n  - 予測変数の無限大の値はエラーです (pROC は警告つきで NaN)。`naRm: false` での欠測値もエラーです (pROC は NA)。\n    `{ controls, cases }` の形の曲線は、ほかの曲線と対応があるとはみなしません (比べる応答がない)。\n  - DeLong の区間と検定には対照と症例が 2 つ以上ずつ必要です (pROC は NA、NaN、または R のエラー \"missing value\n    where TRUE/FALSE needed\")。分散がどちらも 0 の 2 曲線の対応のない DeLong 検定は、AUC が等しければ D = 0、p 値 1\n    (片側 0.5) を返します (pROC は NaN)。自由度は NaN です。`confLevel` が 1 のとき `ciAuc` は分散が 0 でも pROC と\n    同じく [0, 1] を返します。\n  - `rocTest` は `method` を与えなければ DeLong の検定を使い (pROC は向きの違う曲線では黙ってブートストラップに切り\n    替える)、そのときも `confLevel` を確かめます (pROC は NaN の区間)。Venkatraman の検定、感度・特異度の検定、平滑\n    化、`percent`、`ci.coords` などはありません。\n  - ブートストラップの `ciAuc` は `estimate` に曲線の AUC を、区間とともに返します (pROC の 3 つの値の中央は\n    ブートストラップの AUC の中央値)。層別のブートストラップには対照と症例が 2 つ以上ずつ必要です (pROC は 1 つの値\n    x ≥ 1 を 1, ..., x から抽出し直す)。層別しないブートストラップで対照のない標本は、症例のない標本と同じ警告で捨て\n    ます (pROC は \"missing value where TRUE/FALSE needed\" で止まる)。`rocTest` の \"<k> NA value(s) produced during\n    bootstrap were ignored.\" の数は捨てた反復の数です。\n  - `partialAuc` を与えた `auc`: [0, 1] の外の端はエラーです (pROC は NA)。対角線より下での McClish の補正もエラーです\n    (pROC は警告 \"Partial AUC correction not defined for ROC curves below the diagonal.\" つきで NA)。補正は点の計数から\n    厳密に求めて 1 回だけ丸めるので、対角線上の曲線は下とはみなされず 0.5 になり、0 に近い端でも桁を失いません (丸めた\n    面積を使う pROC とは最後の桁で、0 に近い端ではそれ以上に違うことがあります)。\n  - `coords`: すべての列を整数の計数から求めます (上を参照)。`\"best\"` は厳密に同点の行をすべて返します。\n    `bestWeights` のコストは正でなければなりません (pROC は確かめない)。`youden` は pROC の se + r·sp で、\n    se + sp − 1 ではありません。列名は camelCase です (`lrPos`、`lrNeg`、`closestTopleft`)。"
+        "en": "- **`roc`, `auc`, `ciAuc`, `rocTest` and `coords`** (pROC): the curve, its AUC (U/(mn) from the counts, rounded\n  once; pROC's trapezoid sum differs by an ulp), DeLong's interval and tests and the bootstrap (R's random stream:\n  after `setSeed` the same draws and values as pROC) agree with pROC within 1e-13 relative. Differences:\n  - An infinite predictor value is an error (pROC: NaN with a warning), as are missing values with `naRm: false`\n    (pROC: NA). A curve of the `{ controls, cases }` form is never treated as paired with another curve (it has no\n    response to compare).\n  - DeLong's interval and tests need at least two controls and two cases (pROC: NA, NaN or the R error \"missing value\n    where TRUE/FALSE needed\"). The unpaired DeLong test of two curves whose variances are both 0 gives D = 0 and\n    p-value 1 (one-sided 0.5) for equal AUCs (pROC: NaN); its degrees of freedom are NaN. At `confLevel` 1 `ciAuc`\n    gives [0, 1] as pROC, also when the variance is 0.\n  - `rocTest` uses DeLong's test unless `method` is given (pROC switches to the bootstrap silently for curves of\n    different directions), and checks `confLevel` also then (pROC: NaN limits). `percent`, `ci.se`, `ci.sp` and\n    `ci.thresholds` are not offered (the sensitivity and specificity tests are from 1.28.0; Venkatraman's test, smoothing and `ci.coords` from 1.35.0: D1067, D1068).\n  - `ciAuc` with the bootstrap returns the curve's AUC as `estimate` and the interval (pROC's middle value is the\n    median of the bootstrap AUCs). A stratified bootstrap needs at least two controls and two cases (pROC resamples a\n    single value x ≥ 1 from 1, ..., x); a non-stratified resample without controls is dropped with the warning of one\n    without cases (pROC stops with \"missing value where TRUE/FALSE needed\"). With `rocTest`, the count in \"<k> NA\n    value(s) produced during bootstrap were ignored.\" is that of the dropped replicates.\n  - `auc` with `partialAuc`: limits outside [0, 1] are an error (pROC: NA), as is McClish's correction below the\n    diagonal (pROC: NA with the warning \"Partial AUC correction not defined for ROC curves below the diagonal.\").\n    The correction is computed exactly from the counts of the points and rounded once, so a curve on the diagonal\n    gives 0.5 rather than counting as below it, and limits near 0 keep their digits (pROC's rounded areas can differ\n    in the last bits, or by more for limits near 0).\n  - `coords`: all columns from the integer counts (see above); `\"best\"` returns every row tied exactly; the cost in\n    `bestWeights` must be positive (pROC does not check it); `youden` is pROC's se + r·sp, not se + sp − 1. The\n    columns are camelCase (`lrPos`, `lrNeg`, `closestTopleft`).",
+        "ja": "- **`roc`、`auc`、`ciAuc`、`rocTest`、`coords`** (pROC): 曲線、その AUC (計数からの U/(mn) を 1 回だけ丸めたもの。\n  pROC の台形の和とは 1 ulp 違う)、DeLong の区間と検定、ブートストラップ (R の乱数列: `setSeed` のあとは pROC と同じ\n  抽出と値) は pROC と相対 1e-13 以内で一致します。違い:\n  - 予測変数の無限大の値はエラーです (pROC は警告つきで NaN)。`naRm: false` での欠測値もエラーです (pROC は NA)。\n    `{ controls, cases }` の形の曲線は、ほかの曲線と対応があるとはみなしません (比べる応答がない)。\n  - DeLong の区間と検定には対照と症例が 2 つ以上ずつ必要です (pROC は NA、NaN、または R のエラー \"missing value\n    where TRUE/FALSE needed\")。分散がどちらも 0 の 2 曲線の対応のない DeLong 検定は、AUC が等しければ D = 0、p 値 1\n    (片側 0.5) を返します (pROC は NaN)。自由度は NaN です。`confLevel` が 1 のとき `ciAuc` は分散が 0 でも pROC と\n    同じく [0, 1] を返します。\n  - `rocTest` は `method` を与えなければ DeLong の検定を使い (pROC は向きの違う曲線では黙ってブートストラップに切り\n    替える)、そのときも `confLevel` を確かめます (pROC は NaN の区間)。`percent`、`ci.se`、`ci.sp`、\n    `ci.thresholds` はありません (感度・特異度の検定は 1.28.0、Venkatraman の検定・平滑化・`ci.coords` は 1.35.0 から: D1067、D1068)。\n  - ブートストラップの `ciAuc` は `estimate` に曲線の AUC を、区間とともに返します (pROC の 3 つの値の中央は\n    ブートストラップの AUC の中央値)。層別のブートストラップには対照と症例が 2 つ以上ずつ必要です (pROC は 1 つの値\n    x ≥ 1 を 1, ..., x から抽出し直す)。層別しないブートストラップで対照のない標本は、症例のない標本と同じ警告で捨て\n    ます (pROC は \"missing value where TRUE/FALSE needed\" で止まる)。`rocTest` の \"<k> NA value(s) produced during\n    bootstrap were ignored.\" の数は捨てた反復の数です。\n  - `partialAuc` を与えた `auc`: [0, 1] の外の端はエラーです (pROC は NA)。対角線より下での McClish の補正もエラーです\n    (pROC は警告 \"Partial AUC correction not defined for ROC curves below the diagonal.\" つきで NA)。補正は点の計数から\n    厳密に求めて 1 回だけ丸めるので、対角線上の曲線は下とはみなされず 0.5 になり、0 に近い端でも桁を失いません (丸めた\n    面積を使う pROC とは最後の桁で、0 に近い端ではそれ以上に違うことがあります)。\n  - `coords`: すべての列を整数の計数から求めます (上を参照)。`\"best\"` は厳密に同点の行をすべて返します。\n    `bestWeights` のコストは正でなければなりません (pROC は確かめない)。`youden` は pROC の se + r·sp で、\n    se + sp − 1 ではありません。列名は camelCase です (`lrPos`、`lrNeg`、`closestTopleft`)。"
       },
       "functions": [
         "auc",
@@ -5868,8 +6107,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`diagnosticTests`** (epiR's `epi.tests`) returns sensitivity, specificity, the predictive values, the likelihood\n  ratios, accuracy, the diagnostic odds ratio and the two prevalences with their intervals, not Youden's index, the\n  number needed to diagnose or epiR's `p.*` rows. Methods `\"exact\"` (epiR's \"exact\" and \"clopper-pearson\", computed\n  directly), `\"wilson\"` and `\"jeffreys\"`; Jeffreys' interval is binomCI's, 0 at x = 0 and 1 at x = n (epiR: the beta\n  quantiles there). epiR's `\"agresti\"` (which changes the estimates) is not offered. A zero row or column total, non-\n  integer counts and a level outside (0, 1) are errors (epiR: NaN, the counts used, NaN limits); zero cells give\n  infinite ratios and NaN limits as epiR. The option `prevalence` adds the predictive values at that prevalence.",
-        "ja": "- **`diagnosticTests`** (epiR の `epi.tests`) は感度、特異度、予測値、尤度比、正診率、診断オッズ比、2 つの有病率を\n  区間つきで返し、Youden 指数、NND、epiR の `p.*` の行は返しません。方法は `\"exact\"` (epiR の \"exact\" と\n  \"clopper-pearson\" を直接計算)、`\"wilson\"`、`\"jeffreys\"` です。Jeffreys の区間は binomCI のもので、x = 0 で 0、\n  x = n で 1 です (epiR はそこでもベータ分布の分位点)。推定値を変える epiR の `\"agresti\"` はありません。行または列の\n  合計が 0、整数でない計数、(0, 1) の外の水準はエラーです (epiR は NaN、計数をそのまま使う、NaN の区間)。0 のセルは\n  epiR と同じく無限大の比と NaN の区間になります。オプション `prevalence` で、その有病率での予測値も返します。"
+        "en": "- **`diagnosticTests`** (epiR's `epi.tests`) returns sensitivity, specificity, the predictive values, the likelihood\n  ratios, accuracy, the diagnostic odds ratio and the two prevalences with their intervals, and (from 1.35.0) Youden's index and the number needed to diagnose with epiR's limits (sums of the limits of se and sp, computed as se + (sp − 1), where epiR's (se + sp) − 1 rounds to an absolute 2^-52); not epiR's `p.*` rows. Methods `\"exact\"` (epiR's \"exact\" and \"clopper-pearson\", computed\n  directly), `\"wilson\"` and `\"jeffreys\"`; Jeffreys' interval is binomCI's, 0 at x = 0 and 1 at x = n (epiR: the beta\n  quantiles there). epiR's `\"agresti\"` (which changes the estimates) is not offered. A zero row or column total, non-\n  integer counts and a level outside (0, 1) are errors (epiR: NaN, the counts used, NaN limits); zero cells give\n  infinite ratios and NaN limits as epiR. The option `prevalence` adds the predictive values at that prevalence.",
+        "ja": "- **`diagnosticTests`** (epiR の `epi.tests`) は感度、特異度、予測値、尤度比、正診率、診断オッズ比、2 つの有病率を\n  区間つきで返し、(1.35.0 から) Youden 指数と NND も epiR の限界 (se と sp の限界の和。se + (sp − 1) で計算し、epiR の (se + sp) − 1 は絶対 2^-52 に丸まる) とともに返します。epiR の `p.*` の行は返しません。方法は `\"exact\"` (epiR の \"exact\" と\n  \"clopper-pearson\" を直接計算)、`\"wilson\"`、`\"jeffreys\"` です。Jeffreys の区間は binomCI のもので、x = 0 で 0、\n  x = n で 1 です (epiR はそこでもベータ分布の分位点)。推定値を変える epiR の `\"agresti\"` はありません。行または列の\n  合計が 0、整数でない計数、(0, 1) の外の水準はエラーです (epiR は NaN、計数をそのまま使う、NaN の区間)。0 のセルは\n  epiR と同じく無限大の比と NaN の区間になります。オプション `prevalence` で、その有病率での予測値も返します。"
       },
       "functions": [
         "diagnosticTests"
@@ -5975,8 +6214,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`mcreg`** (mcr's `mcreg`) is one function with the options in camelCase and `confLevel` (= 1 - mcr's `alpha`); the\n  result has `intercept` and `slope` as `{ estimate, se, confInt }` (mcr's `@para`), `xmean`, `weights` (`@weight`),\n  `jackknife` (`@B0jack`, `@B1jack`), `bootstrap` (`@B0`, `@B1`, `@sigmaB0`, `@sigmaB1`, `@glob.sigma`, `@nsamples`) and,\n  for Passing-Bablok, `cusum` with mcr's `calcCUSUM` statistic (`nPos`, `nNeg`, `maxCusum`; not the path). The\n  default interval is `\"analytical\"` (`\"jackknife\"` for weighted Deming), not mcr's random bootstrap with 999\n  resamples; the bootstrap with `rngSeed` gives mcr's resamples for the same `rng.seed` (R's stream), and without it\n  draws from the current stream. Only Deming, weighted Deming and Passing-Bablok: no `PaBaLarge` (and `NBins`),\n  `LinReg`, `WLinReg`, `PBequi` or `TS`; no names of the methods or samples. Passing-Bablok's slope at an odd position\n  is dy/dx itself (mcr: tan(atan(dy/dx)), a few ulps off, 0.99999999999999989 for 1); for a slope of exactly 1 this\n  can change the CUSUM, where mcr's residuals of the points on the line are tiny positive numbers and here 0 (6\n  points above the line and a maximum of 0 in mcr, 1 and 0 here, for x = 1..6, y = 1..5, 6.5). Where Passing-Bablok's\n  interval is not defined (too few points, always for n <= 4) the limits are -Inf and Inf as in mcr, with a warning\n  (mcr gives none). Data with a Deming covariance of 0 are an error (mcr: NaN), and so are 2 or fewer pairs, constant\n  x or y, infinite values, a negative value for Passing-Bablok and a value that is not positive for weighted Deming\n  (mcr's restrictions, with rStats.js's messages). The 1e-12 tie rule of Passing-Bablok is applied to the data\n  scaled by a power of 2 (the same ties; mcr's rule overflows near the largest doubles). Weighted Deming stops as mcr\n  (an absolute threshold, `iterMax`, the warning \"no konvergence after ... iterations\" with mcr's spelling), so it\n  is not exactly invariant to the units of the data.",
-        "ja": "- **`mcreg`** (mcr の `mcreg`) は 1 つの関数で、オプションは camelCase、`alpha` の代わりに `confLevel` (= 1 - mcr の\n  `alpha`) です。結果は `intercept` と `slope` を `{ estimate, se, confInt }` (mcr の `@para`) として持ち、`xmean`、\n  `weights` (`@weight`)、`jackknife` (`@B0jack`、`@B1jack`)、`bootstrap` (`@B0`、`@B1`、`@sigmaB0`、`@sigmaB1`、\n  `@glob.sigma`、`@nsamples`)、Passing-Bablok では mcr の `calcCUSUM` の統計量を `cusum` (`nPos`、`nNeg`、`maxCusum`。\n  累積和の列は返さない) として持ちます。既定の区間は mcr の 999 個の再標本による乱数のブートストラップではなく\n  `\"analytical\"` (重みつき Deming では `\"jackknife\"`) です。`rngSeed` を与えたブートストラップは、同じ `rng.seed` の\n  mcr と同じ再標本 (R の乱数列) になり、与えなければ現在の乱数列から引きます。Deming、重みつき Deming、\n  Passing-Bablok だけで、`PaBaLarge` (と `NBins`)、`LinReg`、`WLinReg`、`PBequi`、`TS` はなく、測定法や標本の名前も\n  ありません。Passing-Bablok の奇数位置の傾きは dy/dx そのものです (mcr は tan(atan(dy/dx)) で数 ulp ずれ、1 が\n  0.99999999999999989 になる)。傾きがちょうど 1 のとき、これで CUSUM が変わることがあります。mcr では直線上の点の残差が\n  ごく小さい正の数になり、ここでは 0 です (x = 1..6、y = 1..5, 6.5 で、直線より上の点が mcr では 6 個で最大値 0、ここでは\n  1 個で 0)。Passing-Bablok の区間が定まらないとき (点が少ない。n <= 4 では常に) は mcr と同じく限界を -Inf と Inf に\n  し、警告を出します (mcr は出さない)。Deming の共分散が 0 のデータはエラーです (mcr は NaN)。組が 2 以下、x か y が\n  一定、無限大の値、Passing-Bablok での負の値、重みつき Deming での正でない値もエラーです (mcr の制限を rStats.js の\n  メッセージで)。Passing-Bablok の 1e-12 の同順位の規則は 2 の冪で正規化したデータに適用します (同順位は同じ。mcr の\n  規則は最大の倍精度数の近くでオーバーフローする)。重みつき Deming は mcr と同じく止めます (絶対的な閾値、`iterMax`、\n  mcr の綴りのままの警告 \"no konvergence after ... iterations\")。そのため、データの単位に対して厳密には不変では\n  ありません。"
+        "en": "- **`mcreg`** (mcr's `mcreg`) is one function with the options in camelCase and `confLevel` (= 1 - mcr's `alpha`); the\n  result has `intercept` and `slope` as `{ estimate, se, confInt }` (mcr's `@para`), `xmean`, `weights` (`@weight`),\n  `jackknife` (`@B0jack`, `@B1jack`), `bootstrap` (`@B0`, `@B1`, `@sigmaB0`, `@sigmaB1`, `@glob.sigma`, `@nsamples`) and,\n  for Passing-Bablok, `cusum` with mcr's `calcCUSUM` statistic (`nPos`, `nNeg`, `maxCusum`; not the path). The\n  default interval is `\"analytical\"` (`\"jackknife\"` for weighted Deming), not mcr's random bootstrap with 999\n  resamples; the bootstrap with `rngSeed` gives mcr's resamples for the same `rng.seed` (R's stream), and without it\n  draws from the current stream. Every method of mcr (from 1.35.0 also `LinReg`, `WLinReg`, `PaBaLarge` with `nBins`, `PBequi` and `TS`); `PBequi` and `TS` also have mcr's analytical interval (Dufey 2020), the default; `xmean` is mcr's \"center of gravity\" (@xmean, the x of least variance) and the resamples' `sigmaIntercept`, `sigmaSlope` their analytical standard errors; the bootstrap-t interval needs nested resamples. No names of the methods or samples. Passing-Bablok's slope at an odd position\n  is dy/dx itself (mcr: tan(atan(dy/dx)), a few ulps off, 0.99999999999999989 for 1); for a slope of exactly 1 this\n  can change the CUSUM, where mcr's residuals of the points on the line are tiny positive numbers and here 0 (6\n  points above the line and a maximum of 0 in mcr, 1 and 0 here, for x = 1..6, y = 1..5, 6.5). Where Passing-Bablok's\n  interval is not defined (too few points, always for n <= 4) the limits are -Inf and Inf as in mcr, with a warning\n  (mcr gives none). Data with a Deming covariance of 0 are an error (mcr: NaN), and so are 2 or fewer pairs, constant\n  x or y, infinite values, a negative value for Passing-Bablok and a value that is not positive for weighted Deming\n  (mcr's restrictions, with rStats.js's messages). The 1e-12 tie rule of Passing-Bablok is applied to the data\n  scaled by a power of 2 (the same ties; mcr's rule overflows near the largest doubles). Weighted Deming stops as mcr\n  (an absolute threshold, `iterMax`, the warning \"no konvergence after ... iterations\" with mcr's spelling), so it\n  is not exactly invariant to the units of the data.",
+        "ja": "- **`mcreg`** (mcr の `mcreg`) は 1 つの関数で、オプションは camelCase、`alpha` の代わりに `confLevel` (= 1 - mcr の\n  `alpha`) です。結果は `intercept` と `slope` を `{ estimate, se, confInt }` (mcr の `@para`) として持ち、`xmean`、\n  `weights` (`@weight`)、`jackknife` (`@B0jack`、`@B1jack`)、`bootstrap` (`@B0`、`@B1`、`@sigmaB0`、`@sigmaB1`、\n  `@glob.sigma`、`@nsamples`)、Passing-Bablok では mcr の `calcCUSUM` の統計量を `cusum` (`nPos`、`nNeg`、`maxCusum`。\n  累積和の列は返さない) として持ちます。既定の区間は mcr の 999 個の再標本による乱数のブートストラップではなく\n  `\"analytical\"` (重みつき Deming では `\"jackknife\"`) です。`rngSeed` を与えたブートストラップは、同じ `rng.seed` の\n  mcr と同じ再標本 (R の乱数列) になり、与えなければ現在の乱数列から引きます。mcr のすべての方法があります (1.35.0 から `LinReg`、`WLinReg`、`nBins` つきの `PaBaLarge`、`PBequi`、`TS` も)。`PBequi` と `TS` は mcr の解析的な区間 (Dufey 2020) も持ち、既定の区間です。`xmean` は mcr の「重心」(@xmean、分散が最小になる x)、再標本の `sigmaIntercept`・`sigmaSlope` は解析的な標準誤差です。ブートストラップ t 区間は入れ子の再標本のときだけです。測定法や標本の名前はありません。Passing-Bablok の奇数位置の傾きは dy/dx そのものです (mcr は tan(atan(dy/dx)) で数 ulp ずれ、1 が\n  0.99999999999999989 になる)。傾きがちょうど 1 のとき、これで CUSUM が変わることがあります。mcr では直線上の点の残差が\n  ごく小さい正の数になり、ここでは 0 です (x = 1..6、y = 1..5, 6.5 で、直線より上の点が mcr では 6 個で最大値 0、ここでは\n  1 個で 0)。Passing-Bablok の区間が定まらないとき (点が少ない。n <= 4 では常に) は mcr と同じく限界を -Inf と Inf に\n  し、警告を出します (mcr は出さない)。Deming の共分散が 0 のデータはエラーです (mcr は NaN)。組が 2 以下、x か y が\n  一定、無限大の値、Passing-Bablok での負の値、重みつき Deming での正でない値もエラーです (mcr の制限を rStats.js の\n  メッセージで)。Passing-Bablok の 1e-12 の同順位の規則は 2 の冪で正規化したデータに適用します (同順位は同じ。mcr の\n  規則は最大の倍精度数の近くでオーバーフローする)。重みつき Deming は mcr と同じく止めます (絶対的な閾値、`iterMax`、\n  mcr の綴りのままの警告 \"no konvergence after ... iterations\")。そのため、データの単位に対して厳密には不変では\n  ありません。"
       },
       "functions": [
         "cusum",
@@ -6018,6 +6257,221 @@
         "topic:scale",
         "topic:ties",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1087",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **mcreg with \"TS\" and slopes in the thousands:** mcr's default quasilinear algorithm (methodlarge = TRUE) can miss the median of the pairwise slopes: with y × 1000 on 20 points it returns tan of the mean angle of the 94th and 95th of 190 slopes (1147.116) instead of the 95th and 96th (1158.043, which methodlarge = FALSE also gives). rStats.js gives the median.",
+        "ja": "- **傾きが数千の大きさの \"TS\" の mcreg:** mcr の既定の準線形のアルゴリズム (methodlarge = TRUE) は、2 点間の傾きの中央値を外すことがあります。20 点で y を 1000 倍すると、190 個の傾きの 95 番目と 96 番目 (1158.043。methodlarge =FALSE もこれ) ではなく 94 番目と 95 番目の平均角の tan (1147.116) を返します。rStats.js は中央値を返します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R's output: mcr's two Theil-Sen algorithms disagree (methodlarge FALSE gives the median of the 190 pairwise slopes, TRUE the mean angle of the 94th and 95th); experiments/feat135-mcrfix1.json, r20big"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-mcrfix-log.md",
+        "test/fixtures/mcregEqui.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:mcr"
+      ]
+    },
+    {
+      "id": "D1086",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **mcreg with \"PBequi\" and \"TS\", analytical interval** (mcr's Dufey 2020 standard errors): the same values as mcr where the ties are unambiguous. Where mcr's slope SE is 0 (both ends of the interval at one slope, as with 4 or 5 points or an exact line), an end is a vertical pair (mcr: tan(π/2) = 1.6e16 as a slope) or the intercept's SE is NaN, rStats.js gives SE NaN and the limits -Inf and Inf with a warning. Theil-Sen with ties in x counts those pairs as concordant (mcr does so in most but not all cases), and with many tied slopes in decimals rStats.js treats ties exactly where mcr's rounding sees some of them only. The resamples' SEs with repeated points agree only in part, so the bootstrap-t interval without nested resamples is refused.",
+        "ja": "- **\"PBequi\" と \"TS\" の mcreg の解析的な区間** (mcr の Dufey 2020 による標準誤差): 同順位が曖昧でない所ではmcr と同じ値です。mcr の傾きの SE が 0 になる所 (区間の両端が同じ傾き。4 点や 5 点、ちょうど 1 直線のデータ)、端が垂直の対の所 (mcr は tan(π/2) = 1.6e16 を傾きとする)、切片の SE が NaN の所では、rStats.js は SE を NaN、限界を-Inf と Inf にして警告を出します。x に同順位のある Theil-Sen ではその対を一致対と数え (mcr も多くの場合そうするが、すべてではない)、小数で同じ傾きが多いデータでは同順位を厳密に扱います (mcr の丸めはその一部しか見ない)。重複点を含む再標本の SE は一部しか合わないため、入れ子でない bootstrap-t 区間は拒みます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-mcrfix-log.md",
+        "test/fixtures/mcregEqui.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:mcr",
+        "topic:intervals",
+        "topic:output",
+        "topic:random",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1069",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **mcreg with \"PaBaLarge\" and too few points** (1.35.0): where Passing-Bablok's rank interval is not defined, mcr's binned version reads past its counts and returns arbitrary limits (4 points: a slope interval [-0.566, -0.340] around a slope of 0.991); rStats.js returns -Inf and Inf with a warning, as for \"PaBa\".",
+        "ja": "- **点の少ない \"PaBaLarge\" の mcreg** (1.35.0): Passing-Bablok の順位区間が定義されない所で、mcr の階級版は数え上げの外を読み、意味のない限界を返します (4 点で、傾き 0.991 に対して傾きの区間 [-0.566, -0.340])。rStats.js は \"PaBa\" と同じく -Inf と Inf を警告とともに返します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "with 4 points mcr's PaBaLarge gives a slope interval [-0.566, -0.340] that does not contain its estimate 0.991"
+      },
+      "reports": [],
+      "evidence": [
+        "test/fixtures/mcreg2.json",
+        "experiments/feat135-diag2-mcr2.R",
+        "experiments/feat135-diag2-log.md",
+        "test/mcreg.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:mcr",
+        "topic:intervals",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:agreement-reliability-and-factor-analysis"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      }
+    },
+    {
+      "id": "D1070",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`blandAltmanRegression`, `blandAltmanRepeated`** (1.35.0): no R package in the reference set implements them (SimplyAgree, MethComp and blandr are not used); they follow Bland and Altman (1999, 2007) and are checked against the same formulas with R's lm and aov. The repeated-measures variances are the papers' one-way analysis of variance (not REML), a negative between-subject variance is set to 0 with a warning; the intervals of the limits are Zou's (2013) MOVER intervals (the \"constant\" design, and the \"varying\" one with Zou's estimates, `method: \"zou\"`), checked against the paper's formulas with R's qchisq and reproducing its examples to two decimals (an outside reader's account of the paper, experiments/papers135-chatgpt-answer.md).",
+        "ja": "- **`blandAltmanRegression`、`blandAltmanRepeated`** (1.35.0): 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし。限界の区間は Zou (2013) の MOVER の区間で (`\"constant\"` と、Zou の推定 `method: \"zou\"` の `\"varying\"`)、R の qchisq で論文の式を計算した値と照合し、論文の例を小数 2 桁で再現します (論文についての外部の読み手の説明、experiments/papers135-chatgpt-answer.md)。"
+      },
+      "functions": [
+        "blandAltmanRegression",
+        "blandAltmanRepeated"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/loamore.R",
+        "experiments/feat135-diag2-log.md",
+        "test/loaMore.test.ts",
+        "experiments/papers135-chatgpt-answer.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:output",
+        "topic:validation"
       ]
     },
     {
@@ -8967,8 +9421,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **lmerTest's tests** (`lmerSummary`, `lmerContest`, `lmerAnova`) use exact (analytic) derivatives of the deviance\n  and of the covariance of the fixed effects at the exact optimum; lmerTest differentiates numerically at lme4's\n  approximate optimum. The Satterthwaite degrees of freedom therefore differ from lmerTest's in about the 4th to\n  8th significant digit (agreeing to about 1e-13 with references computed in 128-bit arithmetic), and the p-values\n  correspondingly. The Hessian's warnings (`Model failed to converge with ...`, `Model may not have converged\n  with ...`) are decided from the exact Hessian and returned in each result's `warnings`, not emitted when the\n  model is fitted. Only Satterthwaite's method is available (not Kenward-Roger's, nor `ddf = \"lme4\"` in\n  `lmerAnova`); `ranova`, `ls_means`, `difflsmeans` and `step` are not implemented.",
-        "ja": "- **lmerTest の検定** (`lmerSummary`、`lmerContest`、`lmerAnova`) は、厳密な最適点で、逸脱度と固定効果の共分散の\n  厳密な (解析的な) 導関数を使います。lmerTest は lme4 の近似の最適点で数値微分します。そのため Satterthwaite\n  の自由度は lmerTest と有効数字 4〜8 桁目で違い (128 ビットで計算した参照値とは 1e-13 程度で一致します)、\n  p 値もそれに応じて違います。ヘッセ行列の警告 (`Model failed to converge with ...`、`Model may not have\n  converged with ...`) は厳密なヘッセ行列から判定し、当てはめのときではなく、各結果の `warnings` に返します。\n  方法は Satterthwaite だけです (Kenward-Roger と、`lmerAnova` の `ddf = \"lme4\"` はありません)。`ranova`、\n  `ls_means`、`difflsmeans`、`step` は実装していません。"
+        "en": "- **lmerTest's tests** (`lmerSummary`, `lmerContest`, `lmerAnova`) use exact (analytic) derivatives of the deviance\n  and of the covariance of the fixed effects at the exact optimum; lmerTest differentiates numerically at lme4's\n  approximate optimum. The Satterthwaite degrees of freedom therefore differ from lmerTest's in about the 4th to\n  8th significant digit (agreeing to about 1e-13 with references computed in 128-bit arithmetic), and the p-values\n  correspondingly. The Hessian's warnings (`Model failed to converge with ...`, `Model may not have converged\n  with ...`) are decided from the exact Hessian and returned in each result's `warnings`, not emitted when the\n  model is fitted. Only Satterthwaite's method is available (not Kenward-Roger's, nor `ddf = \"lme4\"` in\n  `lmerAnova`); `ranova`, `ls_means`, `difflsmeans` and `step` are not implemented. Where the criterion is flat in some elements of θ (a random slope of a level in one group only), lmerTest's finite differences give a negative eigenvalue (−1.2e-4) that the exact Hessian does not (1.35.0).",
+        "ja": "- **lmerTest の検定** (`lmerSummary`、`lmerContest`、`lmerAnova`) は、厳密な最適点で、逸脱度と固定効果の共分散の\n  厳密な (解析的な) 導関数を使います。lmerTest は lme4 の近似の最適点で数値微分します。そのため Satterthwaite\n  の自由度は lmerTest と有効数字 4〜8 桁目で違い (128 ビットで計算した参照値とは 1e-13 程度で一致します)、\n  p 値もそれに応じて違います。ヘッセ行列の警告 (`Model failed to converge with ...`、`Model may not have\n  converged with ...`) は厳密なヘッセ行列から判定し、当てはめのときではなく、各結果の `warnings` に返します。\n  方法は Satterthwaite だけです (Kenward-Roger と、`lmerAnova` の `ddf = \"lme4\"` はありません)。`ranova`、\n  `ls_means`、`difflsmeans`、`step` は実装していません。 θ の一部の要素で基準が平らなとき (1 つの群にしかない水準の変量傾き)、lmerTest の数値微分は負の固有値 (−1.2e-4) を出しますが、厳密なヘッセ行列は出しません (1.35.0)。"
       },
       "functions": [
         "lmerAnova",
@@ -9003,8 +9457,10 @@
         "pkg:lme4",
         "pkg:lmerTest",
         "topic:convergence",
+        "topic:degenerate",
         "topic:output",
-        "topic:p-values"
+        "topic:p-values",
+        "topic:random"
       ]
     },
     {

@@ -355,3 +355,40 @@ Decided by the user on 2026-11-09. Binding. Every numbered decision above is tak
   p-value as the exact upper tail (a singular variance gives NaN for that cause); unrounded p-values; no cengroup for
   now; negative times are an error; rStats.js's own messages; non-convergence only through the converged flag; crr
   computed scale-invariantly; predict yes, plots no.
+
+## 1.35.0: `crr` with `cengroup`
+
+The variance of section 2.6 was determined (`experiments/feat135-diag-cengroup1.R` to `cengroup4.R`, `.txt`; written
+from Fine and Gray 1999 and the output of `crr`; fixture `crrCengroup`, `oracle/crrcengroup.R`):
+
+- R's variance is the sandwich invinf · Σ_i (η_i + ψ_i)(η_i + ψ_i)' · invinf with η_i as without groups and ψ_i, for
+  i in censoring group g, = Σ_v q_g(v)/Y_g(v) (dN^c_i(v) − Y_i(v) dΛ^c_g(v)): the group's own risk set Y_g, censoring
+  hazard and martingales, and q_g(v) = Σ over the group's competing events i with T_i < v and the failure times
+  u ≥ v of (Z_i(u) − Z̄(u)) · (the risk factor of i at u) · **d_g(u), the number of the group's own failures at u**.
+  Reconstructed to 4e-16 on 9 cases (random data with 2 and 3 groups, ties across groups, a group of one failure).
+- The first probes (8 combinations of grouped or pooled q, π and hazard) all failed by 0.01% to 1% exactly when the
+  groups' times interleave; with groups whose times do not interleave the natural per-group formula matched. A group of
+  a single failure inside the other group's times isolated the difference: the failure's risk-set mean depends on the
+  other group's censoring curve, which cmprsk leaves out. Ties of failure times across groups separated "the group's
+  failure times" (wrong, 3e-5 to 1e-3) from "the group's failure counts" (exact).
+- **The linearisation counts every failure**: the score is Σ over failures (Z_f − Z̄(u_f)), and Z̄(u) depends on the
+  censoring curve of group g through the weights of g's competing events, whatever the group of the failure at u. So
+  q_g(v) should use d(u), all failures (the ungrouped formula restricted to the group's competing events, risk set and
+  martingales). With one group the two are the same, which is why the ungrouped crr is right.
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち):
+
+1. **`cengroup`** is supported (decision 8 above changes from (a) an Error): the coefficients, log pseudo-likelihoods,
+   score, information, residuals and baseline hazard as cmprsk (1e-12), the censoring weights of each group with
+   cmprsk's rule of 0 after the group's last time (section 2.6).
+2. **The variance**: the correct linearisation (all failures in q_g; differs from cmprsk by 0.03% to 1.5% in the
+   fixture's cases) rather than cmprsk's (NEW-diag-1, design rule 2: R's error not imitated). Where the groups' times
+   do not interleave, and with one group, the two agree, and rStats.js returns R's variance.
+3. Labels as cuminc's groups (numbers as R's factor); a missing label drops the row (as R's na.omit, counted in
+   `nMissing`); a `cengroup` of the wrong length is a RangeError.
+
+Found in the edge checks (not changed): `crr` with a covariate × 1e-150 gives a coefficient 0 instead of 1.29e150,
+as R does (`experiments/feat135-diag-surv2.txt`), and two covariates × 1e150 give a singular system: crr is not
+invariant to the scale of the covariates (BUG-diag-1 in the report; with or without cengroup).

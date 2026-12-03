@@ -307,9 +307,8 @@ export interface SupsmuOptions {
 
 /**
  * Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`. The
- * result has the unique x; at tied x the fit of the observations is averaged (as R in the middle and at the end of the
- * data, not always at its start). With tied x and the span `"cv"` the result differs from R's (R's cross-validation
- * with ties was not found): give a fixed span for such data.
+ * result has the unique x; tied x are ordered by y (as R) and their fits averaged. With tied x and the span `"cv"` the
+ * result differs from R's (R's cross-validation with ties was not found): give a fixed span for such data.
  *
  * @example
  * ```ts
@@ -333,7 +332,10 @@ export function supsmu(x: readonly number[], y: readonly number[], options: Sups
   const periodic = options.periodic === true;
   if (periodic && x.some((v) => Number.isFinite(v) && (v < 0 || v > 1))) throw new RangeError("'x' must be between 0 and 1 for periodic smooth");
   if (options.wt !== undefined || periodic) return supsmuGeneral(x, y, wAll, span0, options.bass ?? 0, periodic);
-  const ord = x.map((_, i) => i).filter((i) => Number.isFinite(x[i]!) && Number.isFinite(y[i]!)).sort((a, b) => x[a]! - x[b]!);
+  // tied x are ordered by y, as R (1.35.0, from an outside reader's account checked on R's fits: the running lines' windows
+  // count observations, so the order within a tie decides which of them a window holds; ordered by the input before,
+  // up to 0.4 % off with a fixed span, D0909)
+  const ord = x.map((_, i) => i).filter((i) => Number.isFinite(x[i]!) && Number.isFinite(y[i]!)).sort((a, b) => x[a]! - x[b]! || y[a]! - y[b]!);
   const xs0 = ord.map((i) => x[i]!), ys = ord.map((i) => y[i]!);
   return uniqueX(xs0, supsmuSorted(xs0, ys, span0, options.bass ?? 0));
 }
@@ -350,7 +352,7 @@ function uniqueX(xs: readonly number[], fit: readonly number[]): { x: number[]; 
 
 /** supsmu with weights or periodic x: the same steps with runLineGeneral */
 function supsmuGeneral(x: readonly number[], y: readonly number[], w: readonly number[], span: number | "cv", bass: number, periodic: boolean): { x: number[]; y: number[] } {
-  const ord = x.map((_, i) => i).filter((i) => Number.isFinite(x[i]!) && Number.isFinite(y[i]!) && Number.isFinite(w[i]!)).sort((a, b) => x[a]! - x[b]!);
+  const ord = x.map((_, i) => i).filter((i) => Number.isFinite(x[i]!) && Number.isFinite(y[i]!) && Number.isFinite(w[i]!)).sort((a, b) => x[a]! - x[b]! || y[a]! - y[b]!);
   const xs = ord.map((i) => x[i]!), ys = ord.map((i) => y[i]!), ws = ord.map((i) => w[i]!);
   const run = (v: readonly number[], s: number, cv: boolean): { fit: number[]; res: number[] } => runLineGeneral(xs, v, ws, s, cv, periodic);
   if (typeof span === "number") return uniqueX(xs, run(ys, span, false).fit);

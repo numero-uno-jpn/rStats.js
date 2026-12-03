@@ -385,11 +385,27 @@ for (let ci = 0; ci < fixture.cases.length; ci++) {
           setRandomSeed(Int32Array.from(actualPostState));
         }
         const mismatches: string[] = [];
+        if (c.id === "glmer-inverse-gaussian") {
+          // R fails after drawing the random effects (statmod is not installed in the oracle); rStats.js simulates the
+          // responses with its own inverse Gaussian generator (1.35.0; test/mixedInvGauss.test.ts). The random effects
+          // are R's stream: the state after nsim × (levels of every term) standard normals is R's state at its error.
+          expect(call.result.error).toMatch(/statmod/);
+          expect(error).toBeUndefined();
+          const g = glmerInternals(fit as ReturnType<typeof glmer>).structure;
+          const draws = (options.nsim ?? 1) * g.terms.reduce((sum, t) => sum + g.groups[t.group]!.levels.length * t.columns.length, 0);
+          setRandomSeed(stateOf(call.rngBefore)!);
+          if (typeof options.seed === "number") setSeed(options.seed);
+          for (let d = 0; d < draws; d++) rnorm1(0, 1);
+          expect(Array.from(getRandomSeed()), "the state after the random effects").toEqual(stateOf(call.rngAfter) === null ? [] : Array.from(stateOf(call.rngAfter)!));
+          expect(got!.length).toBe(options.nsim ?? 1);
+          // (a new random effect can make η negative, outside the domain of the 1/mu^2 link: the mean and the variate are
+          // NaN there, as R's generators give NaN for an invalid parameter)
+          for (const sim of got!) expect((sim as number[]).filter((v) => !(v > 0) && !Number.isNaN(v))).toEqual([]);
+          return;
+        }
         if (call.result.error !== undefined) {
-          const expectedError = c.id === "glmer-inverse-gaussian"
-            ? /inverse.gaussian is not supported/
-            : call.result.error;
-          if (expectedError instanceof RegExp ? !expectedError.test(error ?? "") : error !== expectedError) {
+          const expectedError = call.result.error;
+          if (error !== expectedError) {
             mismatches.push(`${where}: expected error ${String(expectedError)}, got ${error ?? "a result"}`);
           }
         } else if (error !== undefined || got === undefined) {

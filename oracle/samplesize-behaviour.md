@@ -429,3 +429,116 @@ Decided by the user on 2026-11-16 (the Decisions above; binding for stage 2).
 6. **Simon.** `ph2simon` returns the candidate table (one row per total $n$, R's six columns) and the minimax, optimal
    and admissible designs as structured fields (what R's `print` shows), not formatted text. R's "Optimal sample size
    too close to nmax" goes in `warnings`; "No feasible solution found" and `nmax > 1000` throw, as in R.
+
+## 1.35.0: `ph2single`
+
+clinfun's help page and output (`experiments/feat135-diag-ph2single1.R`, `.txt`; fixture `ph2single`, 9 cases):
+`ph2single(pu, pa, ep1, ep2, nsoln = 5)` returns a data frame (n, r, "Type I error", "Type II error") of the first
+`nsoln` pairs, by n and then r, with P(X > r | n, pu) ≤ ep1 and P(X ≤ r | n, pa) ≤ ep2 (X binomial; the treatment
+is desirable if more than r respond). A candidate written from that description reproduced R's first 12 designs.
+R's type I error is 1 − pbinom (1 ulp off at 0.07; 4e-13 relative at 9e-5). For inputs without designs R does not
+return: pu above pa and ep1 = 0 each ran beyond two to three minutes and were stopped (probes removed from the
+script; the case pu = 0.2, pa = 0.21 was then not run in the probe, the fixture has pu = 0.3, pa = 0.35 at n = 549).
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): `ph2single(pu, pa, ep1, ep2, { nsoln, nmax })` (decision 7's deferral
+lifted for this function): the designs as an array of `{ n, r, typeIError, typeIIError }`; the type I error the
+binomial upper tail (R's 1 − pbinom not imitated); `pu ≥ pa` and errors outside (0, 1) are RangeErrors (R hangs or
+is undefined); the search stops at `nmax` (default 5000; an Error without a design, a warning with fewer than
+`nsoln`). Group-sequential designs (clinfun's gsdesign.*) and post-design inference remain deferred.
+
+## 1.35.0: clinfun's group sequential designs (`gsdesign.normal`, `gsdesign.binomial`, `gsdesign.survival`)
+
+From clinfun's help page (`gsdesign`) and its output only (no R or package code; `experiments/feat135-diag2-gsd1.R`,
+`gsd2.R`, log items 15-17). Fixture `gsdesign` (`oracle/gsdesign.R`, 26 cases, with a reference refitted with mvtnorm's
+deterministic Miwa algorithm through "...").
+
+What the output shows (each matched by rStats.js's implementation):
+
+- Efficacy boundary on the z scale `C t_k^(-delta.eb)` (help: delta.eb 0 Pocock, 0.5 O'Brien-Fleming), C such that the
+  null crossing probability is sig.level (two-sided: both sides, i.e. twice the upper first-exit probability). Checked
+  against the published constants (Pocock 2.178, 2.289, 2.361, 2.413; O'Brien-Fleming 1.977, 2.004, 2.024, 2.040 for
+  2 to 5 looks).
+- Futility boundary (non-binding; the efficacy boundary does not change) `θ sqrt(t_k) − (θ − b_K) t_k^(-delta.fb)`,
+  equal to the efficacy boundary at the last look (Pampallona and Tsiatis); found from clinfun's three-look output
+  (0.726, 1.465, 2.023 reproduced by hand to 1e-5). Two-sided it is on |Z|, and a bound at or below 0 is shown as -Inf.
+- The drift θ gives the power for crossing the upper boundary (the fixed design's θ is z_{α/2} + z_β exactly: the
+  lower boundary's power is not counted).
+- Sample sizes (totals of both arms; the help says "per arm" but the numbers are totals): normal θ² sd² (1 + 1/r)(1 +
+  r)/δ²; binomial with the control arm θ² v/Δ², v = pC qC + pE qE/r or the pooled p̄q̄(1 + 1/r) with p̄ = (pC + r pE)/(1 +
+  r), and Fleiss-Tytun-Ury's correction n/4 (1 + sqrt(1 + 2(r + 1)/(r n Δ)))² (the help's formula is r = 1); survival
+  events (1 + r)² θ²/(r log(HR)²).
+- Accuracy of clinfun: its roots have a tolerance of about 1e-4 (two-look boundaries 1e-6 off, sample sizes 2e-5 to 4e-4
+  off; rStats.js's α and power are exact to 1e-12 by an independent integral), and from three looks the randomised
+  pmvnorm (tol 1e-5) makes the values change between runs in the fourth digit (the same call twice: 3.1790 and 3.1811).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **API**: `gsdesignNormal(ifrac, delta, { sd, r, sigLevel, power, deltaEb, deltaFb, alternative })`,
+   `gsdesignBinomial(ifrac, pC, pE, { ..., pooledVariance, CPS })`, `gsdesignSurvival(ifrac, hazRatio, {...})` in
+   `/tests`, returning `efficacyBoundary`, `futilityBoundary`, `drift` (new), and `sampleSize` (total) or `numEvents`.
+   `tol` and pmvnorm's "..." are not offered (the probabilities are computed by recursive integration, deterministic).
+2. **Accuracy**: exact roots (1e-13) and crossing probabilities (about 1e-10; Jennison and Turnbull ch. 19's recursion
+   with composite Gauss-Legendre rules) instead of clinfun's: results differ from clinfun by up to 4e-4 (two looks) and
+   3e-3 (three or more, where clinfun is random); a documented difference (r-inaccurate).
+3. **Two-sided futility bounds at or below 0**: -Infinity as clinfun.
+
+## 1.35.0: powerSurvEpi's interaction, stratified and pilot-data forms; a McNemar sample-size search; epiR's simple estimation
+
+Reference basis: the help pages of powerSurvEpi 0.1.5 (`powerEpiInt.default0`, `.default1`, `powerEpiInt2`,
+`ssizeEpiInt.*`, `power.stratify`, `ssize.stratify`, `powerCT`, `ssizeCT`, `powerEpi`, `ssizeEpi`, `numDEpi`), epiR
+(`epi.sssimpleestb`, `epi.sssimpleestc`, and for the families left out `epi.sscompb`, `epi.sscompc`, `epi.sscohortc`,
+`epi.sscc`, `epi.ssxsectn`; experiments/feat135-diag3-help2.R) and exact2x2 (`powerPaired2x2`), their public outputs
+(experiments/feat135-diag3-power1.R, pilotct1.R, mcnemar1.R; log experiments/feat135-diag3-log.md 11-17) and the papers
+the helps cite (Schmoor, Sauerbrei and Schumacher 2000; Palta and Amini 1985; Rosner 2006 section 14.12; Latouche et al.
+2004; Humphry, Cameron and Gunn 2004; Levy and Lemeshow 1999). No source.
+
+**Interaction** (`powerEpiInt`, `ssizeEpiInt`): power Φ(−z_{1−α/2} + √(n [log θ]² ψ / F)), n = ⌈(z_{1−α/2} + z_power)² F
+/ ([log θ]² ψ)⌉, F = G / (p (1 − p)(1 − ρ²)) (`.default0`, and `*Int2` with p, q, p0, p1, ρ², G from the counts as the
+help) or Σ 1/p_ij (`.default1`); the two F are equal for one table (`*Int2`'s power equals `.default1`'s with the
+counts' proportions, 0.824357411 in the help's example). R to 1e-15.
+
+**Stratified** (`powerStratify`, `ssizeStratify`): n = ⌈(z_{1−α} + z_power)² / μ²⌉ with the help's V_s (one-sided z_{1−α}:
+146 in the help's example; the two-sided z gives 179). R's `power.stratify` minimises (ssize(power) − n)² by optim over
+[power.low, power.upp]: the rounded-up size makes the objective flat on a plateau, so R returns a point of it (0.900399
+for n = 146, where the formula's power is 0.901213) and, from its start 0.8, stops at a bound when the plateau is far
+(n = 50: 0.001 with objective 23; n = 5000: 0.999 with objective 4710).
+
+**Pilot forms** (`powerCT`, `ssizeCT`, `powerEpi`, `ssizeEpi`, `numDEpi` with a pilot data set as the first argument,
+overloads as decided in 2026-11-16's API choice 4): the CT life table is the control group's at its distinct times:
+mat.event (events, censorings, survivors, at risk), lambda_i = d_i / n_i, RRlambda = RR lambda (not from the
+experimental group's data, as the help notes), delta_i = c_i / (n_i − d_i), A, B, C the products over the earlier
+rows, D = lambda A C, E = RRlambda B C, pC = Σ D, pE = Σ E (Oph: R's tables to 1e-14, pC 0.489010989, pE 0.370722796).
+**R's lambda at the first time is (d_1 + c_1) / n_1** (designed inputs, pilotct1: 0.5 for one event and one censoring
+in four, 0.6 for one event and two censorings in five; later times d_i / n_i; Oph has no censoring at its first time).
+The Epi forms: p = mean(x1), ρ² = cor(x1, x2)² (Pearson), ψ = mean(failureFlag); numDEpi has no failureFlag (R:
+"unused argument").
+
+**McNemar** (`ssizePaired2x2`): exact2x2 has no sample-size function. The smallest n with powerPaired2x2 ≥ the target,
+by n = 1, 2, ...; R's power sequences in the fixture give the same n. **R's powerPaired2x2 with errbound = 0 and pb > pc
+is wrong** (pb 0.3, pc 0.1: 0 at n = 6, 0.000374 at n = 10, 0.0422 at n = 17, where errbound = 1e-6, errbound = 1e-12
+and the mirror pb 0.1, pc 0.3 with errbound = 0 all give 0.000729, 0.0270700, 0.1293543; experiments/
+feat135-diag3-mcnemar1.R); rStats.js's powerPaired2x2 is right there.
+
+**epiR simple estimation** (`epiSssimpleestb`, `epiSssimpleestc`): b as Humphry et al. with the correction n / (1 + n / N);
+c as Levy and Lemeshow with N: z² N σ² / (z² σ² + (N − 1) ε²) (the help shows n / (1 + n / N), which is b's), and
+**without N R uses N = 10^7** in the same formula (34.5730133 where z² σ² / ε² = 34.5731294; matched to 1e-14 with N =
+1e7).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. epiR's other families: `epi.sssimpleestb` and `epi.sssimpleestc` (estimation: one formula each, no modes). Left out
+   for now: `epi.sscompb`/`epi.sscompc` (their outputs show reversed allocation in compb: n.treat = total / (1 + r)
+   against the help's r = treat / control, and in compc's finite-population case a correction per group with r
+   ignored in the split and the design effect not applied; each needs its own Choices), `epi.sscohortc`, `epi.sscc`,
+   `epi.ssxsectn` and the cluster, stratified, diagnostic and surveillance families (three modes each).
+2. Interaction: two functions `powerEpiInt`/`ssizeEpiInt` taking R's three covariate forms as a discriminated object
+   (alternative: six functions named after R's methods). The counts form returns R's derived quantities in `pilot`.
+3. Stratified: the exact solution of the formula (R's optim plateau and bound failures documented, not imitated).
+4. Pilot CT: lambda_1 = d_1 / n_1 (Rosner's definition) where R counts the first time's censorings as failures; a
+   difference to report (NEW-diag3-3 below).
+5. Pilot Epi: a constant x1 or x2 is an error (R: NA results).
+6. McNemar: `ssizePaired2x2` returns the first n reaching the target (the power saw-tooths: with pb 0.3, pc 0.6 the
+   powers at n = 7 and 8 are 0.0607 and 0.0523), `nmax` default 2000 (an error beyond).
+7. epiSssimpleestc without N: the infinite-population formula (R's N = 10^7 substitute documented; 3e-6 relative).

@@ -224,6 +224,8 @@ export interface SurvFrame {
   strata?: { codes: number[]; names: string[] };
   /** Cluster label per row used */
   cluster?: string[];
+  /** The cluster labels in R's factor order (the order of coxphResiduals' collapsed rows) */
+  clusterLevels?: string[];
   /** The frailty() term: its call, label, and the level of each row used */
   frailty?: { call: Call; label: string; levels: string[]; codes: number[] };
   /** The strata() terms crossed into one call (for new data) */
@@ -269,12 +271,14 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     strataValue_ = strataValue(all, data, n);
     extra[SYN.strata] = strataValue_.codes.map((c) => (c < 0 ? null : String(c)));
   }
+  let clusterLevels: string[] | undefined;
   if (cluster.length > 0) {
     const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[] };
     const a = cluster[0]!.args;
     if (a.length !== 1) throw new RangeError("cluster() takes one variable");
     const { levels, codes } = levelsOf(evalExpr(a[0]!.value, ctx));
     extra[SYN.cluster] = codes.map((c) => (c < 0 ? null : levels[c]!));
+    clusterLevels = levels;
   }
   let frailtyLevels: { levels: string[]; codes: number[] } | undefined;
   if (frailty.length > 0) {
@@ -356,7 +360,10 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     const re = new Map(used.map((c, i) => [c, i]));
     out.strata = { codes: codes.map((c) => re.get(c)!), names: used.map((c) => strataValue_!.levels[c]!) };
   }
-  if (cluster.length > 0) out.cluster = labels(SYN.cluster);
+  if (cluster.length > 0) {
+    out.cluster = labels(SYN.cluster);
+    out.clusterLevels = clusterLevels!;
+  }
   if (frailtyLevels !== undefined) {
     const codes = labels(SYN.frailty).map(Number);
     const used = [...new Set(codes)].sort((a, b) => a - b);

@@ -85,7 +85,7 @@ penalized regression (`glmnet`). For example, `rq("y ~ x", data, { tau: 0.5 })` 
 `glmnet(x, y, { family: "gaussian", alpha: 1 })` fits a lasso path. Use `rqSummary` / `rqPredictInterval`,
 `geeSummary` / `geeVcov` / `geeQIC`, and `glmnetCoef` / `glmnetPredict` / `cvGlmnet` for their methods.
 
-Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.1/dist/rstats.js` is one ES module with
+Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.35.0/dist/rstats.js` is one ES module with
 every function except mixed models, regression, estimated marginal means, multivariate analysis, time series,
 smoothing, causal inference and plot data, which are in `dist/mixed.js`, `dist/regression.js`, `dist/emmeans.js`,
 `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js` and `dist/plot.js`. Keep a version in the URL (an exact one, or a
@@ -185,7 +185,16 @@ rStats.js](https://numero-uno-jpn.github.io/rStats.js/docs/r-functions.html) lis
 
 ### Random numbers
 
-After `setSeed(42)`, `rnorm`, `runif`, `sample` and the others give R's numbers after `set.seed(42)`.
+After `setSeed(42)`, `rnorm`, `runif`, `sample` and the others give R's numbers after `set.seed(42)`. So do the
+functions that resample or permute: after the same seed, TOSTER's bootstrap TOST (`bootTTOST`, 1.35.0) draws R's
+resamples, so its replicates and intervals are R's (its p-values studentize each resample by its own standard error,
+unlike TOSTER's: see the differences from R, D1082).
+
+```ts
+setSeed(12);
+bootTTOST(x, y, { eqb: 0.5, R: 1999 });                 // boot_t_TOST(x, y, eqb = 0.5, R = 1999) after set.seed(12)
+bootTTOST(x, y, { paired: true, eqb: 0.5, bootCi: "perc" }); // also "basic"; the default "stud"
+```
 
 
 ## Stepwise model selection
@@ -243,6 +252,17 @@ const cows = lm("resp ~ route + drug", data);              // drug nested in rou
 emmSummary(emmeans(cows, "route"));                        // the drugs averaged within each route
 emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // pairs within each route
 emmSummary(pairs(emm, { exclude: ["placebo"] }));          // the other levels only
+```
+
+From 1.35.0 the bias-adjusted back-transformation, two-sided formulas, `mult.levs`, counterfactuals, the
+"(confounded)" rows of joint tests and the comparison arrows are there too:
+
+```ts
+const lg = emmeans(lm("log(y) ~ dose", data), "dose");
+emmSummary(lg, { type: "response", biasAdjust: true });     // h(η) + h''(η) σ²/2, σ the residual sd
+const both = emmeans(lm("y ~ dose * supp", data), "pairwise ~ dose | supp"); // { emmeans, contrasts }
+emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group", { counterfactuals: "group" }); // G-computation
+emmPlotData(emm, { comparisons: true });                    // the arrows lcmpl, rcmpl (in /plot)
 ```
 
 Summaries are `{ columns, data, messages }` with R's column names and R's annotations. The multivariate normal and t
@@ -363,6 +383,9 @@ coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // the gamma
 coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
 survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
 survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // the risk table
+coxphResiduals(coxph("Surv(time, status) ~ age + sex", lung), { type: "dfbeta" });      // also "score", "dfbetas"
+survfit("Surv(time, status) ~ sex", lung, { scale: 365.25 });                         // times, medians, rmean in years
+crr(time, status, cov, { cengroup: centre });               // censoring distributions within groups
 ```
 
 coxme's variances are found to the optimum (R's optim stops earlier), a variance at the boundary is 0, and R's sparse
@@ -385,6 +408,7 @@ timeROCCompare(f, timeROC(time, status, marker2, { times: [365, 730, 1095], iid:
 timeROC(time, status, marker, { times: [365], weighting: "cox", otherMarkers: covariates }); // or "aalen"
 seSpPPVNPV(2.5, time, status, marker, { times: [365], iid: true }); // Se, Sp, PPV, NPV of marker > 2.5
 survivalROC(time, status, marker, { predictTime: 365 });              // Heagerty's Kaplan-Meier estimator
+survivalROC(time, status, marker, { predictTime: 365, span: 0.25 });  // the nearest-neighbour estimator (NNE)
 ```
 
 `timeROC` follows `timeROC::timeROC`: the cases are T < t with the cause, the controls T > t (and, for competing risks
@@ -430,11 +454,15 @@ rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // multilevel
 confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
 ranktest(yi, { vi });
 emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+rma(yi, vi, { method: "GENQ", weights: n }); robustRma(f, study, { clubSandwich: true });   // 1.35.0
+rmaMv(yi, vi, { random: "~ 1 | species", R: { species: phylo }, data });                  // a known correlation matrix
+rmaMv(yi, vi, { random: "~ x + y | study", struct: "SPEXP", data });                      // spatial (also CAR, GEN)
 ```
 
 `rmaMv` and `rmaGlmm` maximise to the optimum (R stops near it); `rmaMv`'s random effects are `~ 1 | id` terms (also
-nested) and up to two `~ inner | outer` terms with the structures CS, HCS, UN, ID, DIAG, AR and HAR, with ML or REML and
-any component fixed.
+nested, also with a known correlation matrix `R`) and up to two `~ inner | outer` terms with the structures CS, HCS, UN,
+ID, DIAG, AR, HAR, CAR, the spatial SPEXP, SPGAU, SPLIN, SPRAT and SPSPH (with `dist`) and GEN, with ML or REML and any
+component fixed.
 
 ## Control charts
 

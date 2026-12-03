@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { venkatramanUnpaired } from "../src/htest/rocVenkatraman.js";
 import { ciAuc, roc, rocTest, runif, setSeed } from "../src/index.js";
 import { arg, htestSuite, type HTestCase } from "./helpers/htest.js";
 import { makeRoc, strOrNull } from "./helpers/roc.js";
@@ -95,7 +97,6 @@ describe("rocTest", () => {
 
   it("rejects input without a defined test", () => {
     expect(() => rocTest(y, x1, x2, { confLevel: 1.5 })).toThrow(RangeError);
-    expect(() => rocTest(y, x1, x2, { method: "venkatraman" })).toThrow(RangeError);
     expect(() => rocTest(y, x1, x2.slice(1))).toThrow(TypeError);
     expect(() => rocTest(roc(y, x1), roc(y, x2), { direction: "<" })).toThrow(RangeError);
     // @ts-expect-error unknown option
@@ -145,6 +146,8 @@ htestSuite({
     setSeed(arg.num(a.seed)!);
     const t = rocTest(r1, r2, options(a));
     const next = runif(1)[0]!;
+    // (Venkatraman's test has only boot.n; it reports no estimate, rStats.js keeps the AUCs)
+    if (t.statisticName === "E") return { ...t, parameter: [t.parameter], parameterName: [t.parameterName], next };
     return {
       ...t,
       parameter: [t.parameter, t.bootStratified ? 1 : 0],
@@ -153,10 +156,52 @@ htestSuite({
     };
   },
   tolerance: 1e-13,
-  substitute: (c) =>
-    strOrNull(c.args.method) === "venkatraman"
-      ? { expected: { error: "venkatraman" }, reason: "Venkatraman's test is not implemented (rStats.js's choice)" }
-      : undefined,
+  // the unpaired Venkatraman cases of unequal sizes: pROC's pooled proportion of cases (D1067); their statistic
+  // and p-value are checked with pROC's proportion below, the right ones in rocVenkatraman's reference
+  substitute: (c) => {
+    if (strOrNull(c.args.method) !== "venkatraman" || c.args.controls1 === undefined) return undefined;
+    const { statistic: _s, pValue: _p, ...rest } = c.expected;
+    return { expected: rest, reason: "pROC's pooled proportion of cases (m1 + m2)/(2 N1) (D1067)" };
+  },
+});
+
+// Venkatraman's tests (1.35.0; oracle/rocvenkatraman.R): the statistic, the permutation p-value and the random
+// stream (next) as pROC's; the unpaired test with N1 != N2 against the reference (the right pooled proportion of
+// cases, (m1 + m2)/(N1 + N2): D1067), and with pROC's proportion against R's values (below)
+htestSuite({
+  name: "rocVenkatraman",
+  call: (a) => {
+    const [r1, r2] = curves(a);
+    setSeed(arg.num(a.seed)!);
+    const t = rocTest(r1, r2, { method: "venkatraman", ...options(a) });
+    return { ...t, next: runif(1)[0]! };
+  },
+  tolerance: 1e-13,
+});
+
+describe("Venkatraman's unpaired test with pROC's pooled proportion", () => {
+  it("reproduces R's statistic, p-value and random stream", () => {
+    const read = (name: string): HTestCase[] =>
+      (JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), "utf8")) as { cases: HTestCase[] }).cases;
+    let checked = 0;
+    for (const c of [...read("rocVenkatraman"), ...read("rocTestBoot")]) {
+      const a = c.args;
+      if (a.controls1 === undefined || c.expected.statisticName !== "E") continue;
+      const [r1, r2] = curves(a);
+      const v1 = [...r1.controls, ...r1.cases];
+      const v2 = [...r2.controls, ...r2.cases];
+      const k1 = v1.map((_, i) => i >= r1.controls.length);
+      const k2 = v2.map((_, i) => i >= r2.controls.length);
+      const bootN = arg.num(a.bootN)!;
+      setSeed(arg.num(a.seed)!);
+      const t = venkatramanUnpaired(v1, k1, v2, k2, bootN, (r1.cases.length + r2.cases.length) / (2 * v1.length));
+      expect(runif(1)[0]).toBe(Number(c.expected.next));
+      expect(Math.abs(t.statistic - Number(c.expected.statistic))).toBeLessThan(1e-15);
+      expect(t.exceed / bootN).toBeCloseTo(Number(c.expected.pValue), 14);
+      checked++;
+    }
+    expect(checked).toBe(10);
+  });
 });
 
 describe("bootstrap", () => {

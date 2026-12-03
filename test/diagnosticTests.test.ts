@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { binomCI, diagnosticTests, type DiagnosticMeasure } from "../src/index.js";
 import { arg, htestSuite, type HTestCase } from "./helpers/htest.js";
@@ -14,7 +15,17 @@ const ROWS: Record<string, string> = {
   "pv.neg": "npv",
   "lr.pos": "lrPos",
   "lr.neg": "lrNeg",
+  youden: "youden",
+  nndx: "nnd",
 };
+
+/** The fields with a reference value of each epiTests case, by its arguments */
+const EPI_REFERENCES = new Map(
+  (JSON.parse(readFileSync(new URL("./fixtures/epiTests.json", import.meta.url), "utf8")) as { cases: HTestCase[] }).cases.map((c) => [
+    JSON.stringify(c.args),
+    new Set(Object.keys(c.reference ?? {})),
+  ]),
+);
 
 function call(a: HTestCase["args"]): object {
   const method = arg.str(a.method);
@@ -45,7 +56,7 @@ htestSuite({
     const method = arg.str(a.method);
     const level = arg.num(a.confLevel);
     const t = arg.mat(a.table)!.flat();
-    const { nndx: _n, youden: _y, "p.rout": _1, "p.rin": _2, "p.tpdn": _3, "p.tndp": _4, "p.dntp": _5, "p.dptn": _6, ...rest } = c.expected;
+    const { "p.rout": _1, "p.rin": _2, "p.tpdn": _3, "p.tndp": _4, "p.dntp": _5, "p.dptn": _6, ...rest } = c.expected;
     if (method === "agresti") return { expected: { error: "method" }, reason: "epiR's 'agresti' (adjusted estimates) is not offered" };
     if (level !== undefined && !(level > 0 && level < 1)) return { expected: { error: "level" }, reason: "a level outside (0, 1) is an error (epiR: NaN or [0, 1])" };
     if (t.some((v) => !Number.isInteger(v))) return { expected: { error: "counts" }, reason: "non-integer counts are an error (epiR: used)" };
@@ -54,16 +65,30 @@ htestSuite({
     }
     if (method === "exa") {
       const exact = cases.find((d) => arg.str(d.args.method) === "exact" && JSON.stringify(d.args.table) === JSON.stringify(a.table) && d.args.confLevel === undefined)!;
-      const { nndx: _a, youden: _b, "p.rout": _c, "p.rin": _d, "p.tpdn": _e, "p.tndp": _f, "p.dntp": _g, "p.dptn": _h, ...ex } = exact.expected;
+      const { "p.rout": _c, "p.rin": _d, "p.tpdn": _e, "p.tndp": _f, "p.dntp": _g, "p.dptn": _h, ...ex } = exact.expected;
       return { expected: ex, reason: "abbreviations of the method are accepted (epiR: an error)" };
     }
     if (c.expected.error !== undefined) return undefined;
-    return { expected: rest, reason: "Youden's index, the NND and epiR's p.* rows are not returned" };
+    return { expected: rest, reason: "epiR's p.* rows are not returned" };
   },
   // Jeffreys' interval as binomCI's: 0 at x = 0 and 1 at x = n (Brown, Cai and DasGupta's modification); epiR the
   // beta quantiles there
   knownDifference: (a, field, e, v) => {
     const [[, B], [, D]] = arg.mat(a.table)! as [[number, number], [number, number]];
+    // Youden's index and the NND (1.35.0) combine the limits of se and sp: where those differ from epiR's (Jeffreys'
+    // ends, Clopper-Pearson computed directly: the cases above), so do these; elsewhere epiR's (se + sp) − 1 rounds
+    // to an absolute 2^-52 (rStats.js: se + (sp − 1))
+    if (field === "youden" || field === "nndx") {
+      const yv = field === "youden" ? v : 1 / v;
+      const ye = field === "youden" ? e : 1 / e;
+      if (Math.abs(yv - ye) <= 4.5e-16) return "epiR's (se + sp) − 1 rounds to an absolute 2^-52";
+      const xn = proportionCounts(a);
+      const atEnd = (k: string): boolean => xn[k]![0] === 0 || xn[k]![0] === xn[k]![1];
+      if (arg.str(a.method) === "jeffreys" && (atEnd("se") || atEnd("sp"))) return "from Jeffreys' limits of se and sp at x = 0 or n (binomCI's 0 and 1)";
+      const ref = EPI_REFERENCES.get(JSON.stringify(a));
+      if (ref?.has("se") === true || ref?.has("sp") === true) return "from the limits of se and sp computed directly (epiR's 1 - qbeta cancels)";
+      return undefined;
+    }
     // epiR's 1 - d/M0 keeps 6 fewer digits at b/M0 = 5e-6; here b/M0 (the estimate is exact, checked below)
     if (field === "lr.pos" && B / (B + D) < 1e-4 && Math.abs(v - e) <= 1e-10 * Math.abs(e)) {
       return "LR+ from b/M0 where epiR's 1 - sp cancels";

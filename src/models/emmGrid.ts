@@ -12,7 +12,7 @@ import { ldexp } from "../internal/summary.js";
 import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
 import { exprVariables, type Expr } from "./formulaExpr.js";
 import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
-import { familyOf, glmSummary, type GlmResult } from "./glm.js";
+import { familyOf, glmSummary, scaledView, type GlmResult } from "./glm.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { kenwardRoger } from "./kenwardRoger.js";
 import { qrWeightExponent, type LmFormulaResult } from "./lm.js";
@@ -56,6 +56,10 @@ export interface EmmTransform {
   logitInv?: (eta: number) => number;
   /** @internal its derivative */
   dLogitInv?: (eta: number) => number;
+  /** @internal d²μ/dη² (the bias adjustment of the back-transformation, 1.35.0); numerical when not given */
+  d2?: (eta: number) => number;
+  /** @internal d³μ/dη³ (the standard error of a bias-adjusted estimate) */
+  d3?: (eta: number) => number;
 }
 
 /** What emmeans needs from a fitted model */
@@ -95,7 +99,7 @@ export interface EmmModel {
   invLabel: string;
   /** The model's terms (labels and variables), for joint_tests */
   terms: { label: string; variables: string[] }[];
-  /** The residual SD (for lm and lmer), else NaN */
+  /** The residual SD (lm, lmer, gaussian glm; the bias adjustment's default sigma), else NaN */
   sigma: number;
   fn: string;
   /** A multivariate response (manova fits): the names of the responses; the coefficients are stacked by response */
@@ -372,21 +376,21 @@ function responseTransformOf(e: Expr | undefined): EmmTransform | undefined {
   switch (name) {
     case "log":
       if (args.length > 1) return undefined;
-      return { name: c === 0 ? "log" : shifted("log"), linkinv: (x) => Math.exp(x) - c, muEta: (x) => Math.exp(x), ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+      return { name: c === 0 ? "log" : shifted("log"), linkinv: (x) => Math.exp(x) - c, muEta: (x) => Math.exp(x), d2: Math.exp, d3: Math.exp, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
     case "log2":
-      return { name: c === 0 ? "log2" : shifted("log2"), linkinv: (x) => 2 ** x - c, muEta: (x) => Math.LN2 * 2 ** x, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+      return { name: c === 0 ? "log2" : shifted("log2"), linkinv: (x) => 2 ** x - c, muEta: (x) => Math.LN2 * 2 ** x, d2: (x) => Math.LN2 ** 2 * 2 ** x, d3: (x) => Math.LN2 ** 3 * 2 ** x, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
     case "log10":
-      return { name: c === 0 ? "log10" : shifted("log10"), linkinv: (x) => 10 ** x - c, muEta: (x) => Math.LN10 * 10 ** x, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+      return { name: c === 0 ? "log10" : shifted("log10"), linkinv: (x) => 10 ** x - c, muEta: (x) => Math.LN10 * 10 ** x, d2: (x) => Math.LN10 ** 2 * 10 ** x, d3: (x) => Math.LN10 ** 3 * 10 ** x, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
     case "log1p":
       if (c !== 0) return undefined;
-      return { name: "log1p", linkinv: (x) => Math.expm1(x), muEta: (x) => Math.exp(x) };
+      return { name: "log1p", linkinv: (x) => Math.expm1(x), muEta: (x) => Math.exp(x), d2: Math.exp, d3: Math.exp };
     case "sqrt":
-      return { name: c === 0 ? "sqrt" : shifted("sqrt"), linkinv: (x) => x * x - c, muEta: (x) => 2 * x };
+      return { name: c === 0 ? "sqrt" : shifted("sqrt"), linkinv: (x) => x * x - c, muEta: (x) => 2 * x, d2: () => 2, d3: () => 0 };
     case "exp":
       if (c !== 0) return undefined;
-      return { name: "exp", linkinv: (x) => Math.log(x), muEta: (x) => 1 / x };
+      return { name: "exp", linkinv: (x) => Math.log(x), muEta: (x) => 1 / x, d2: (x) => -1 / (x * x), d3: (x) => 2 / (x * x * x) };
     case "I":
-      return { name: "identity", linkinv: (x) => x, muEta: () => 1 };
+      return { name: "identity", linkinv: (x) => x, muEta: () => 1, d2: () => 0, d3: () => 0 };
     default:
       return undefined;
   }
@@ -410,8 +414,50 @@ function linkTransform(name: string, linkinv: (eta: number) => number, muEta: (e
     t.dLogitInv = () => 1;
   }
   if (name === "inverse" || name === "1/mu^2") t.decreasing = true;
+  const d = LINK_DERIVATIVES[name];
+  if (d !== undefined) {
+    t.d2 = d[0];
+    t.d3 = d[1];
+  }
   return t;
 }
+
+const dnorm01 = (x: number): number => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+/** logistic(η) and 1 − logistic(η) without cancellation */
+const logistic2 = (e: number): [number, number] => {
+  const q = Math.exp(-Math.abs(e));
+  return e >= 0 ? [1 / (1 + q), q / (1 + q)] : [q / (1 + q), 1 / (1 + q)];
+};
+
+/** The derivatives of a named link's inverse (regrid's new scales) */
+export function linkDerivatives(name: string): { d2: (e: number) => number; d3: (e: number) => number } {
+  const d = LINK_DERIVATIVES[name]!;
+  return { d2: d[0], d3: d[1] };
+}
+
+/** The second and third derivatives of the inverse links (the bias adjustment, 1.35.0) */
+const LINK_DERIVATIVES: Record<string, [(e: number) => number, (e: number) => number]> = {
+  log: [Math.exp, Math.exp],
+  logit: [
+    (e) => {
+      const [p, q] = logistic2(e);
+      return p * q * (q - p);
+    },
+    (e) => {
+      const [p, q] = logistic2(e);
+      return p * q * (1 - 6 * p * q);
+    },
+  ],
+  probit: [(e) => -e * dnorm01(e), (e) => (e * e - 1) * dnorm01(e)],
+  cauchit: [(e) => (-2 * e) / (Math.PI * (1 + e * e) ** 2), (e) => (6 * e * e - 2) / (Math.PI * (1 + e * e) ** 3)],
+  cloglog: [
+    (e) => Math.exp(e - Math.exp(e)) * (1 - Math.exp(e)),
+    (e) => Math.exp(e - Math.exp(e)) * ((1 - Math.exp(e)) ** 2 - Math.exp(e)),
+  ],
+  inverse: [(e) => 2 / (e * e * e), (e) => -6 / (e * e * e * e)],
+  "1/mu^2": [(e) => 0.75 * e ** -2.5, (e) => -1.875 * e ** -3.5],
+  sqrt: [() => 2, () => 0],
+};
 
 function labelOfFamily(family: string): string {
   if (family === "binomial" || family === "quasibinomial") return "prob";
@@ -518,11 +564,12 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
   const p = fit.coefficients.length;
   const aliased = fit.coefficients.map((b) => Number.isNaN(b));
   const sum = unreported(() => glmSummary(fit));
-  const piv = fit.qr === undefined ? [] : fit.qr.pivot.slice(0, fit.rank);
-  const cov = Array.from({ length: p }, () => new Array<number>(p).fill(0));
-  piv.forEach((a, i) => piv.forEach((b, j) => {
-    cov[a]![b] = sum.covUnscaled[i]![j]!;
-  }));
+  // the unscaled covariance with its column exponents kept apart, as lm's (1.35.0, BUG-emmeans-1: summary's
+  // covUnscaled, the entries times 2^(−e_a − e_b), overflowed for a covariate times 1e−300, so that the standard
+  // errors were NaN or Infinity); from the decomposition of the fit that summary uses (scaledView: the same columns,
+  // a response divided by a power of 2, whose scale is in summary's dispersion)
+  const scaled = scaledView(fit).fit;
+  const { cov, covExp } = scaled.qr === undefined ? { cov: Array.from({ length: p }, () => new Array<number>(p).fill(0)), covExp: new Array<number>(p).fill(0) } : unscaledFromQR(scaled.qr.qr, scaled.qr.pivot, scaled.rank, p, 0);
   const sd = Math.sqrt(sum.dispersion);
   const fam = familyOf(fit);
   const { responseExpr } = parsedRhs((fit as GlmResult & { formula: string }).formula, false, true);
@@ -550,7 +597,7 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
     bhat: fit.coefficients.map((b) => (Number.isNaN(b) ? 0 : b)),
     coefNames: fit.model.columnNames,
     cov,
-    covExp: new Array<number>(p).fill(0),
+    covExp,
     sd,
     nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.model.x, aliased) : NO_NULL,
     data,
@@ -559,12 +606,13 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
     rowsOf: (nd) => predictionMatrix(info, nd),
     staticOffset,
     df: (rows) => rows.map(() => df),
-    covFor: () => ({ cov, sd, covExp: new Array<number>(p).fill(0) }),
+    covFor: () => ({ cov, sd, covExp }),
     ...(link === undefined ? {} : { link }),
     ...(rt === undefined ? {} : { responseTransform: rt }),
     invLabel: labelOfFamily(fit.family),
     terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)),
-    sigma: NaN,
+    // (R's sigma(fit) for the gaussian family, the bias adjustment's default; NA for the others, as R: log135 1.6)
+    sigma: fit.family === "gaussian" ? sd : NaN,
   };
 }
 
@@ -580,7 +628,7 @@ import { unreported } from "../internal/warnings.js";
 import { checkOptions } from "../internal/checkOptions.js";
 const REF_GRID_KEYS = /* @__PURE__ */ new Set([
   "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid", "multName", "mode",
-  "rescale", "nesting",
+  "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
 ]);
 // Generated by `node scripts/option-keys.mjs --write` (end)
 
@@ -788,6 +836,21 @@ export interface EmmGrid {
   nesting?: Record<string, string[]>;
   /** @internal The family of each row for tukey (the number of means of its by group, contrasts of uneven groups) */
   rowFam?: number[];
+  /**
+   * The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,
+   * lmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded
+   * grids).
+   */
+  sigma: number;
+  /** Whether the summaries adjust back-transformed estimates for bias by default (the `biasAdjust` given). */
+  biasAdjust?: boolean;
+  /**
+   * @internal Counterfactual grids (1.35.0): the counterfactual variables (each with its "actual_" factor when it is a
+   * factor) and the model's variables averaged over the observations (for R's note on interactions)
+   */
+  counterfactuals?: { vars: string[]; actual: Record<string, string>; averaged: string[] };
+  /** @internal The factors of a multivariate response (rep.meas, or those of multLevs) */
+  multVars?: string[];
 }
 
 /**
@@ -839,9 +902,32 @@ export interface RefGridOptions {
    * Nested factors (R's `nesting`): "B %in% A", "C %in% (A*B)" (several separated by commas, or an array), a record
    * `{ B: "A", C: ["A", "B"] }`, or null for none. Default: detected from the data (a factor whose every level occurs
    * with a single level of another) and from the terms (in an interaction, a factor without a main effect is nested
-   * in the term's factors that have one).
+   * in the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as
+   * R: `y ~ A + A:x` with x at two values has x %in% A).
    */
   nesting?: string | readonly string[] | Readonly<Record<string, string | readonly string[]>> | null;
+  /**
+   * The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD
+   * (lm, lmer and gaussian glm fits; the other fits have none).
+   */
+  sigma?: number;
+  /**
+   * Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'
+   * option `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.
+   */
+  biasAdjust?: boolean;
+  /**
+   * The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name
+   * with its levels, the combinations (the first fastest) one per response. Not with `multName`.
+   */
+  multLevs?: Readonly<Record<string, readonly GridValue[]>>;
+  /**
+   * Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their
+   * levels and of the actual levels of the factors among them ("actual_A"), the mean response-scale prediction of
+   * the observations with those actual levels, each observation's variables set to the combination; the other
+   * variables keep their observed values.
+   */
+  counterfactuals?: string | readonly string[];
 }
 
 /**
@@ -946,7 +1032,18 @@ export function refGrid(fit: object, options: RefGridOptions = {}): EmmGrid {
  * an import cycle between the two modules, which changed the order in which the type checker resolves their option
  * types)
  */
-export const gridHooks: { regrid?: (g: EmmGrid, transform: RegridTransform) => EmmGrid } = {};
+export const gridHooks: {
+  regrid?: (g: EmmGrid, transform: RegridTransform, biasAdjust?: boolean) => EmmGrid;
+  counterfactuals?: (fn: string, model: EmmModel, vars: CounterfactualVar[], gridNames: readonly string[], options: RefGridOptions, warnings: string[]) => EmmGrid;
+} = {};
+
+/** A counterfactual variable: its levels in the grid, whether its column is numeric, its actual levels (factors) */
+export interface CounterfactualVar {
+  name: string;
+  levels: GridValue[];
+  numeric: boolean;
+  actual?: GridValue[];
+}
 
 /** The `warnings` of the fit a grid is made from (none when it has no such array) */
 function fitWarnings(fit: object): string[] {
@@ -1007,10 +1104,27 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     const how = options.covReduce === undefined ? "mean" : typeof options.covReduce === "object" ? (options.covReduce[v.name] ?? "mean") : options.covReduce;
     gvars.push({ name: v.name, levels: reduce(v.name, values, how), counted: false, numeric: true });
   }
+  // the factor(s) of a multivariate response: one (multName), or the dimensions of multLevs (1.35.0, log135 2.3)
+  let multVars: string[] | undefined;
   if (model.responses !== undefined) {
-    const nm = options.multName ?? "rep.meas";
-    gvars.push({ name: nm, levels: [...model.responses], counted: true, numeric: false });
-  }
+    if (options.multLevs !== undefined) {
+      if (options.multName !== undefined) throw new RangeError(`${fn}: give either 'multName' or 'multLevs', not both`);
+      const entries = Object.entries(options.multLevs);
+      if (entries.length === 0 || entries.some(([, lv]) => !Array.isArray(lv) || lv.length === 0)) throw new RangeError(`${fn}: 'multLevs' must name one or more factors, each with its levels`);
+      for (const [nm, lv] of entries) {
+        if (gvars.some((v) => v.name === nm)) throw new RangeError(`${fn}: the factor '${nm}' of 'multLevs' is a variable of the model`);
+        if (new Set(lv.map(String)).size !== lv.length) throw new RangeError(`${fn}: the levels of '${nm}' in 'multLevs' must be distinct`);
+      }
+      const total = entries.reduce((k, [, lv]) => k * lv.length, 1);
+      if (total !== model.responses.length) throw new RangeError(`${fn}: 'multLevs' has ${total} combinations of levels, the response ${model.responses.length} columns`);
+      for (const [nm, lv] of entries) gvars.push({ name: nm, levels: [...lv], counted: true, numeric: false });
+      multVars = entries.map(([nm]) => nm);
+    } else {
+      const nm = options.multName ?? "rep.meas";
+      gvars.push({ name: nm, levels: [...model.responses], counted: true, numeric: false });
+      multVars = [nm];
+    }
+  } else if (options.multLevs !== undefined) throw new RangeError(`${fn}: 'multLevs' is for multivariate responses (manova fits)`);
   if (pseudoName !== undefined) {
     const all = pseudoName === "cut" ? ord!.cuts : ord!.categories;
     const given = at[pseudoName];
@@ -1024,16 +1138,38 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     const g = gvars.find((v) => v.name === nm);
     if (g === undefined || !g.counted) throw new RangeError(`${fn}: nuisance '${nm}' must be a factor of the model`);
   }
+  // counterfactuals (G-computation, 1.35.0): a grid of the observations' mean predictions (log135 3)
+  if (options.counterfactuals !== undefined) {
+    const cfNames = typeof options.counterfactuals === "string" ? [options.counterfactuals] : [...options.counterfactuals];
+    if (cfNames.length === 0) throw new RangeError(`${fn}: 'counterfactuals' names no variable`);
+    if (ord !== undefined || model.responses !== undefined) throw new RangeError(`${fn}: 'counterfactuals' is not supported for ordinal and multivariate fits`);
+    if (nuisance.length > 0 || (options.nesting !== undefined && options.nesting !== null) || options.regrid !== undefined) throw new RangeError(`${fn}: 'counterfactuals' cannot be combined with 'nuisance', 'nesting' or 'regrid'`);
+    const cfVars = cfNames.map((nm) => {
+      const v = gvars.find((x) => x.name === nm);
+      if (v === undefined) throw new RangeError(`${fn}: counterfactual '${nm}' is not a variable of the model`);
+      // (a factor or a kept covariate has an "actual_" factor of the same levels: those of `at` leave the other
+      // observations out, as R: log135 4.5)
+      return { name: nm, levels: v.levels, numeric: v.numeric, ...(v.counted ? { actual: v.levels } : {}) };
+    });
+    if (gridHooks.counterfactuals === undefined) throw new Error(`${fn}: 'counterfactuals' needs src/models/emmeans.ts`);
+    const g = gridHooks.counterfactuals(fn, model, cfVars, gvars.map((v) => v.name), options, fitWarnings(fit));
+    if (options.df !== undefined) g.df = options.df;
+    return g;
+  }
 
   // the nesting (given, or detected: log124 2, 2b)
   const factorNames = gvars.filter((v) => v.factor === true).map((v) => v.name);
+  // (covariates with two values or more in the grid count as factors in the terms' rule, as R: y ~ A + B + A:x with x
+  // at two values has x %in% A; 1.35.0, NEW-emmixed-6 and the joint tests of y ~ A:x, feat135-emmfix log 1.3)
+  const covNames = gvars.filter((v) => v.factor !== true && v.numeric && v.levels.length > 1).map((v) => v.name);
   const nestGiven = options.nesting !== undefined;
-  const nesting = options.nesting === null ? {} : nestGiven ? parseNesting(fn, options.nesting!, gvars.map((v) => v.name)) : detectNesting(model, data, factorNames);
+  const nesting = options.nesting === null ? {} : nestGiven ? parseNesting(fn, options.nesting!, gvars.map((v) => v.name)) : detectNesting(model, data, factorNames, gvars.map((v) => v.name).filter((n) => factorNames.includes(n) || covNames.includes(n)));
   for (const nm of nuisance) {
     if (Object.hasOwn(nesting, nm) || Object.values(nesting).some((gs) => gs.includes(nm))) throw new RangeError(`${fn}: nuisance '${nm}' cannot be a nested or a grouping factor`);
   }
   // the combinations of each nested factor with its grouping factors that occur in the data
-  const nestSets = Object.entries(nesting).map(([n, gs]) => {
+  // (a covariate's values are the grid's, not the data's: every combination of a nest with a covariate is kept)
+  const nestSets = Object.entries(nesting).filter(([n, gs]) => ![n, ...gs].some((x) => covNames.includes(x))).map(([n, gs]) => {
     const vs = [n, ...gs];
     const set = new Set<string>();
     const nD = Object.values(data)[0]?.length ?? 0;
@@ -1061,9 +1197,8 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   }
   const nRows = codes.length;
   // the frequencies of the counted variables' combinations
-  const multName = model.responses === undefined ? undefined : (options.multName ?? "rep.meas");
-  const excluded = multName ?? pseudoName;
-  const counted = gvars.map((v, j) => (v.counted && v.name !== excluded ? j : -1)).filter((j) => j >= 0);
+  const excludedNames = multVars ?? (pseudoName === undefined ? [] : [pseudoName]);
+  const counted = gvars.map((v, j) => (v.counted && !excludedNames.includes(v.name) ? j : -1)).filter((j) => j >= 0);
   const freq = new Map<string, number>();
   const nData = Object.values(data)[0]?.length ?? 0;
   for (let i = 0; i < nData; i++) {
@@ -1075,7 +1210,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   }
   const weights = codes.map((c) => freq.get(counted.map((j) => String(gvars[j]!.levels[c[j]!])).join("\u0000")) ?? 0);
   // the model matrix of the rows
-  const newdata: DataFrame = Object.fromEntries(gvars.filter((v) => v.name !== excluded).map((v) => {
+  const newdata: DataFrame = Object.fromEntries(gvars.filter((v) => !excludedNames.includes(v.name)).map((v) => {
     const col = grid[v.name]!;
     if (v.numeric) return [v.name, col.map(Number)];
     const orig = data[v.name]!;
@@ -1083,13 +1218,19 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     return [v.name, isBool ? col.map((x) => x === "TRUE") : col.map(String)];
   }));
   let { x, offset: rowOffset } = ord === undefined ? model.rowsOf(newdata) : { x: [] as number[][], offset: new Array<number>(nRows).fill(0) };
-  if (multName !== undefined) {
-    // the row of response j: the model-matrix row in the j-th block of the stacked coefficients
+  if (multVars !== undefined) {
+    // the row of response j: the model-matrix row in the j-th block of the stacked coefficients (j the combination of
+    // the multivariate factors' levels, the first fastest)
     const k = model.responses!.length;
     const p0 = x[0]?.length ?? 0;
-    const resp = grid[multName]!;
+    const mv = multVars.map((nm) => gvars.find((v) => v.name === nm)!);
     x = x.map((row, r) => {
-      const j = model.responses!.indexOf(resp[r] as string);
+      let j = 0;
+      let mult = 1;
+      for (const v of mv) {
+        j += v.levels.indexOf(grid[v.name]![r]!) * mult;
+        mult *= v.levels.length;
+      }
       const out = new Array<number>(k * p0).fill(0);
       row.forEach((v, a) => {
         out[j * p0 + a] = v;
@@ -1130,6 +1271,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     ...model.covFor(options.lmerDf),
     nullBasis: model.nullBasis,
     regridded: false,
+    sigma: options.sigma ?? model.sigma,
     // (R does not list the ordinal pseudo-factor when `at` leaves it one level, log 7)
     factorVars: gvars.filter((v) => v.counted && !(v.name === pseudoName && v.levels.length === 1)).map((v) => v.name),
   };
@@ -1148,12 +1290,14 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   }
   if (options.df !== undefined) g.df = options.df;
   if (options.type !== undefined) g.type = options.type;
+  if (options.biasAdjust !== undefined) g.biasAdjust = options.biasAdjust;
+  if (multVars !== undefined) g.multVars = multVars;
   if (nuisance.length > 0) g = averageOut(g, nuisance, options.wtNuis ?? "equal");
   // (`regrid`: the grid's predictions back-transformed before any averaging, as R; 1.34.1, BUG-emmixed-1: it was
   // accepted and ignored)
   if (options.regrid !== undefined) {
     if (gridHooks.regrid === undefined) throw new Error(`${fn}: 'regrid' needs src/models/emmeans.ts`);
-    g = gridHooks.regrid(g, options.regrid);
+    g = gridHooks.regrid(g, options.regrid, options.biasAdjust);
   }
   return g;
 }
@@ -1186,7 +1330,7 @@ function ordinalGrid(g: EmmGrid, ord: OrdinalInfo, mode: OrdinalMode, r: ReturnT
 }
 
 /** A data value as the grid's level text (booleans as R's TRUE and FALSE) */
-const keyText = (val: unknown): string => (typeof val === "boolean" ? (val ? "TRUE" : "FALSE") : String(val));
+export const keyText = (val: unknown): string => (typeof val === "boolean" ? (val ? "TRUE" : "FALSE") : String(val));
 
 /** R's text of a nesting: "state %in% country, city %in% (country*state)" */
 export function nestingText(nest: Readonly<Record<string, readonly string[]>>): string {
@@ -1225,10 +1369,11 @@ function parseNesting(fn: string, given: string | readonly string[] | Readonly<R
 /**
  * The nesting found in a model (log124 2b.5-2b.6): from the data, a factor A is nested in B when every level of A in
  * the data occurs with a single level of B (B with two levels or more; of two relabelings, the first in the second
- * only); from the terms, the factors of an interaction without a main effect are nested in the term's factors that
+ * only); from the terms, the variables `termVars` (the factors, and the covariates with two values or more in the grid:
+ * 1.35.0, feat135-emmfix log 1.3) of an interaction without a main effect are nested in the term's variables that
  * have one.
  */
-function detectNesting(m: EmmModel, data: DataFrame, factors: readonly string[]): Record<string, string[]> {
+function detectNesting(m: EmmModel, data: DataFrame, factors: readonly string[], termVars: readonly string[] = factors): Record<string, string[]> {
   const nest: Record<string, Set<string>> = {};
   const nD = Object.values(data)[0]?.length ?? 0;
   const col = (x: string): string[] => Array.from({ length: nD }, (_, i) => String(data[x]![i]));
@@ -1244,29 +1389,61 @@ function detectNesting(m: EmmModel, data: DataFrame, factors: readonly string[])
   }
   const mains = new Set(m.terms.filter((t) => t.variables.length === 1).map((t) => t.variables[0]!));
   for (const t of m.terms) {
-    const fv = t.variables.filter((v) => factors.includes(v));
+    const fv = t.variables.filter((v) => termVars.includes(v));
     if (fv.length < 2) continue;
     const present = fv.filter((v) => mains.has(v));
     const absent = fv.filter((v) => !mains.has(v));
     if (present.length === 0 || absent.length === 0) continue;
     for (const a of absent) for (const b of present) (nest[a] ??= new Set()).add(b);
   }
-  return orderedNesting(nest, factors);
+  return orderedNesting(nest, termVars);
 }
 
 /** The link and the response transformation as one (a response transformation of a glm applies after its link) */
-function combinedTransform(m: EmmModel): EmmTransform | undefined {
+export function combinedTransform(m: EmmModel): EmmTransform | undefined {
   if (m.link !== undefined && m.responseTransform !== undefined) {
     const a = m.link;
     const b = m.responseTransform;
+    const [a2, a3] = transformDerivatives(a);
+    const [b2, b3] = transformDerivatives(b);
     return {
       name: a.name,
       linkinv: (e) => b.linkinv(a.linkinv(e)),
       muEta: (e) => b.muEta(a.linkinv(e)) * a.muEta(e),
+      // (the chain rule: h = b ∘ a, h'' = b''(a) a'² + b'(a) a'', h''' = b''' a'³ + 3 b'' a' a'' + b' a''')
+      d2: (e) => {
+        const u = a.linkinv(e);
+        const a1 = a.muEta(e);
+        return b2(u) * a1 * a1 + b.muEta(u) * a2(e);
+      },
+      d3: (e) => {
+        const u = a.linkinv(e);
+        const a1 = a.muEta(e);
+        return b3(u) * a1 ** 3 + 3 * b2(u) * a1 * a2(e) + b.muEta(u) * a3(e);
+      },
       ...(a.decreasing === undefined ? {} : { decreasing: a.decreasing }),
     };
   }
   return m.link ?? m.responseTransform;
+}
+
+/**
+ * The second and third derivatives of a transformation's inverse (the bias adjustment of the back-transformation,
+ * 1.35.0): the closed forms where the transformation has them, else central differences of dμ/dη (power links, the
+ * ordinal links)
+ */
+export function transformDerivatives(t: EmmTransform): [(eta: number) => number, (eta: number) => number] {
+  if (t.d2 !== undefined && t.d3 !== undefined) return [t.d2, t.d3];
+  const step = (e: number): number => 1e-4 * Math.max(1, Math.abs(e));
+  const d2 = (e: number): number => {
+    const h = step(e);
+    return (t.muEta(e + h) - t.muEta(e - h)) / (2 * h);
+  };
+  const d3 = (e: number): number => {
+    const h = 10 * step(e);
+    return (t.muEta(e + h) - 2 * t.muEta(e) + t.muEta(e - h)) / (h * h);
+  };
+  return [d2, d3];
 }
 
 /** Averages a grid over some of its variables (the nuisance factors) and drops them */

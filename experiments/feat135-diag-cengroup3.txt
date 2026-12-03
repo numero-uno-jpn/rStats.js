@@ -1,0 +1,21 @@
+one failure at 3.5 variant 0: max rel diff 2.71e-05
+one failure at 3.5 variant 1: max rel diff 3.44e-16
+one failure at 3.5 variant 2: max rel diff 3.44e-16
+one failure at 6.5 variant 0: max rel diff 0.000378
+one failure at 6.5 variant 1: max rel diff 2.98e-16
+one failure at 6.5 variant 2: max rel diff 2.98e-16
+one failure at 9.5 variant 0: max rel diff 0.000398
+one failure at 9.5 variant 1: max rel diff 1.54e-16
+one failure at 9.5 variant 2: max rel diff 1.54e-16
+random 1 variant 0: max rel diff 0.00153
+random 1 variant 1: max rel diff 1.82e-16
+random 1 variant 2: max rel diff 1.82e-16
+random 2 variant 0: max rel diff 0.00671
+random 2 variant 1: max rel diff 2.19e-16
+random 2 variant 2: max rel diff 2.19e-16
+random 3 variant 0: max rel diff 0.00748
+random 3 variant 1: max rel diff 2.57e-16
+random 3 variant 2: max rel diff 2.57e-16
+random 4 variant 0: max rel diff 0.000869
+random 4 variant 1: max rel diff 7.41e-16
+random 4 variant 2: max rel diff 7.41e-16

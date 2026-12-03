@@ -389,3 +389,21 @@ In particular: survfit gains the options ctype, stype, weights, robust and rmean
 throw for now (as coxph did before its robust variance); rmst2's p-values are the accurate 2 pnorm(-|z|), not R's
 1 - pchisq; where R is wrong (robust stype 2 limits, overflow at large times) the reference values are returned and
 the difference is documented.
+
+## 1.35.0: scale
+
+`summary(fit, scale = s)` and `print(fit, scale = s)` (survival 3.8-12; `experiments/feat135-diag-surv1.R`): divide
+the times (`time`), the table's rmean, se(rmean), median and its limits, and the rmean end time by s; the counts, the
+curve, its standard error and limits, the cumulative hazard and its standard error are unchanged. A numeric `rmean`
+is in the units of the data (rmean = 5, scale = 2: the area up to 5, divided by 2: 1.75). The same for the curves of a
+coxph fit. R accepts scale 0 (Inf, NaN), negative values (negative times) and fails on NA ("missing value where
+TRUE/FALSE needed"); a vector is recycled with a warning.
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): decision 6 above changes to **an option `scale`** of `survfit` (matrix
+and formula forms), because rStats.js's result is the fit and summary together: it divides `time`, `rmean`, `seRmean`,
+`median` and the table's columns from rmean on (R's summary(fit, censored = TRUE, scale) rows and table), leaving the
+counts, curves and hazards. A scale that is not a positive finite number is a RangeError (design rule 1; R's 0 and
+negative scales give meaningless times). Not added to `survfitCoxph` (the curves of a Cox fit; a later addition if
+wanted: `time`, `median` and `at`).

@@ -21,7 +21,10 @@
 // weights of the means before its last update (so that its deviance is off by up to about 1e-5), the iteration goes
 // on to the exact mode: until the Fisher step is below 1e-13 (relative to the largest element of u and β, at least
 // 1), or stops shrinking once below 1e-10 (rounding); the weights, the factor and the aic term are then those at the
-// mode. Every evaluation starts from the same point, whatever was evaluated before: u = 0 for nAGQ = 1; for
+// mode. Every evaluation starts from the same point, whatever was evaluated before: u = 0 for nAGQ = 1 (or, where the
+// means at u = 0 are outside the family's range so that pdev is not finite there, the caller's `uStart`: with the
+// identity link of the binomial or the inverse link of Gamma the fixed part alone may give a probability above 1 or a
+// negative mean; 1.35.0, BUG-metafor-1); for
 // nAGQ = 0, the first step is lme4's first PIRLS step from the family's starting means (η0 = o + g(μ0)), or, where
 // the iteration from there fails (an offset far from the data: lme4 fails too), glm.fit's (η0 = g(μ0)). A step that
 // makes pdev NaN or larger is halved (up to 20 times, towards the previous iterate; the first step of nAGQ = 0, which
@@ -78,6 +81,11 @@ export interface GlmerDeviance {
   aic: number;
   /** The number of PIRLS iterations. */
   iterations: number;
+  /**
+   * nAGQ = 0: whether the iteration ended on separated data, where pdev decreases towards a limit as the linear
+   * predictor of some rows goes to ±Infinity (no finite mode; the point is where pdev stopped changing).
+   */
+  separated: boolean;
   /** R's warnings of the evaluation (poisson's non-integer counts). */
   warnings: string[];
   /**
@@ -102,6 +110,8 @@ const STEP_TOLERANCE = 1e-13;
 const ROUNDING_STEP = 1e-10;
 /** A step that does not shrink and predicts a decrease of pdev below this (relative) means rounding too */
 const FLAT_DECREASE = 1e-13;
+/** A step at the level of rounding of pdev that moves η by this or more means separated data (see iterate) */
+const SEPARATION_ETA_STEP = 0.01;
 /**
  * lme4's tolPwrss, here relative: an increase of pdev larger than this times pdev after the halvings is an error.
  * (lme4's is absolute, which made the rounding of a pdev of 1e10, prior weights 2^30, an error: the deviance scales
@@ -120,14 +130,15 @@ const TOL_PWRSS = 1e-7;
  * @param nAGQ 1: the deviance is a function of (θ, β), the mode is found for u; 0: a function of θ, the mode is found
  *   for u and β jointly.
  * @param options `rx`: also return R_X'R_X at the mode (for the covariance of the fixed effects); `gradient`: also
- *   return the gradient of the deviance.
+ *   return the gradient of the deviance; `uStart` (nAGQ = 1): the start of the iteration where pdev is not finite at
+ *   u = 0 (a mode found before, of the length of u).
  */
 export function glmerDeviance(
   structure: GlmerStructure,
   theta: readonly number[],
   beta: readonly number[] | undefined,
   nAGQ: 0 | 1 = 1,
-  options: { rx?: boolean; gradient?: boolean } = {},
+  options: { rx?: boolean; gradient?: boolean; uStart?: readonly number[] } = {},
 ): GlmerDeviance {
   if (nAGQ !== 0 && nAGQ !== 1) throw new RangeError("nAGQ must be 0 or 1 here");
   if (theta.length !== structure.theta.length) throw new RangeError(`theta must have length ${structure.theta.length}, not ${theta.length}`);
@@ -249,6 +260,13 @@ export function glmerDeviance(
       return m;
     };
     const fixedBeta = Float64Array.from(beta ?? new Array<number>(p).fill(0));
+    /** The change of the linear predictor by a step (δu, δβ) */
+    const etaChange = (du: Float64Array, db: Float64Array): Float64Array => {
+      const d = zTimes(sys, lambdaTimes(sys, t, du));
+      for (let i = 0; i < n; i++) for (let k = 0; k < p; k++) d[i]! += x[i]![k]! * db[k]!;
+      return d;
+    };
+    let separated = false;
 
     /**
      * The iteration to the mode from its starting point: u = 0 (nAGQ = 1); for nAGQ = 0, η0 = o + g(μ0) (lme4's), or
@@ -262,7 +280,14 @@ export function glmerDeviance(
         const eta = Float64Array.from(structure.mustart, (m, i) => (withOffset ? offset[i]! : 0) + fam.linkfun(m));
         const mu = eta.map((e) => fam.linkinv(e));
         cur = { u: new Float64Array(q), beta: new Float64Array(p), eta, mu, devResid: NaN, pdev: Infinity };
-      } else cur = pointAt(new Float64Array(q), fixedBeta);
+      } else {
+        cur = pointAt(new Float64Array(q), fixedBeta);
+        const uStart = options.uStart;
+        if (!Number.isFinite(cur.pdev) && uStart !== undefined && uStart.length === q && uStart.every(Number.isFinite)) {
+          const other = pointAt(Float64Array.from(uStart), fixedBeta);
+          if (Number.isFinite(other.pdev)) cur = other;
+        }
+      }
 
       let prevSize = Infinity;
       let l: Float64Array | undefined;
@@ -296,15 +321,25 @@ export function glmerDeviance(
           const size = Math.max(infNorm(du) / Math.max(1, infNorm(cur.u)), joint ? infNorm(db) / Math.max(1, infNorm(cur.beta)) : 0);
           // the mode: the step is negligible, or has stopped shrinking at the level of rounding
           if (size <= STEP_TOLERANCE || (size < ROUNDING_STEP && size >= prevSize)) break;
-          if (size >= prevSize) {
-            // a step that has stopped shrinking above that level, along a direction in which pdev is flat (nearly
-            // collinear columns of X: the steps wander along it, by the rounding of the solve, while pdev does not
-            // change): the mode is reached where the decrease of pdev that the step predicts, g'δ, is at the
-            // level of rounding of pdev (only here: the steps of an ordinary iteration shrink to the tolerance)
-            let decrease = 0;
-            for (let i = 0; i < q; i++) decrease += gu[i]! * du[i]!;
-            for (let k = 0; k < p; k++) decrease += gb[k]! * db[k]!;
-            if (decrease <= FLAT_DECREASE * Math.abs(cur.pdev)) break;
+          let decrease = 0;
+          for (let i = 0; i < q; i++) decrease += gu[i]! * du[i]!;
+          for (let k = 0; k < p; k++) decrease += gb[k]! * db[k]!;
+          const flat = decrease <= FLAT_DECREASE * Math.abs(cur.pdev);
+          // a step that has stopped shrinking above that level, along a direction in which pdev is flat (nearly
+          // collinear columns of X: the steps wander along it, by the rounding of the solve, while pdev does not
+          // change): the mode is reached where the decrease of pdev that the step predicts, g'δ, is at the
+          // level of rounding of pdev (only here: the steps of an ordinary iteration shrink to the tolerance)
+          if (flat && size >= prevSize) break;
+          // Separated data (nAGQ = 0: a level of a factor whose responses are all 0): pdev decreases towards a limit
+          // as a fixed effect goes to −∞, and the steps go on moving the linear predictor of those rows by about 1
+          // (logit) while the means approach 0, so that the relative step shrinks only as 1/k. The mode is reached,
+          // to the precision of pdev, where the decrease predicted is at its level of rounding while the step still
+          // moves the linear predictor by 0.01 or more (an ordinary iteration with so small a decrease moves η by
+          // about 1e-6 at most). 1.35.0, BUG-emmixed-14 (before: "pwrssUpdate did not converge" for logit and
+          // cloglog; lme4 stops at its tolerance of pdev, 1e-7)
+          if (flat && joint && infNorm(etaChange(du, db)) >= SEPARATION_ETA_STEP) {
+            separated = true;
+            break;
           }
           prevSize = size;
         }
@@ -388,6 +423,7 @@ export function glmerDeviance(
       ldL2,
       aic,
       iterations,
+      separated,
       warnings: warnings.list,
       ...(rxtrx === undefined ? {} : { rxtrx }),
       ...(gradient === undefined ? {} : { gradient }),
@@ -406,6 +442,16 @@ export interface GaussHermiteRule {
 }
 
 const ruleCache = new Map<number, GaussHermiteRule>();
+
+/**
+ * The deviance residual at a node of the quadrature: +Infinity where the node's mean is outside the family's range
+ * (the identity link of the binomial: a probability below 0 or above 1 has likelihood 0, so the node adds nothing to
+ * the integral; R's deviance residual is NaN there. 1.35.0, BUG-metafor-1)
+ */
+function nodeDevResid(fam: GlmerStructure["family"], y: number, mu: number, w: number): number {
+  const d = fam.devResid(y, mu, w);
+  return Number.isNaN(d) ? Infinity : d;
+}
 
 /**
  * The orthonormal Hermite polynomials h_j = He_j / √(j!) at x for j = 0..K by their recurrence
@@ -502,18 +548,19 @@ export interface GlmerAgqDeviance extends GlmerDeviance {
  * @param theta θ (one value).
  * @param beta The fixed effects.
  * @param nAGQ The number of points K (2 to 100).
- * @param options `rx`: also return R_X'R_X at the mode; `gradient`: also the gradient in (θ, β).
+ * @param options `rx`: also return R_X'R_X at the mode; `gradient`: also the gradient in (θ, β); `uStart`: as
+ *   {@link glmerDeviance}'s.
  */
 export function glmerAgqDeviance(
   structure: GlmerStructure,
   theta: readonly number[],
   beta: readonly number[],
   nAGQ: number,
-  options: { rx?: boolean; gradient?: boolean } = {},
+  options: { rx?: boolean; gradient?: boolean; uStart?: readonly number[] } = {},
 ): GlmerAgqDeviance {
   if (structure.terms.length !== 1 || structure.terms[0]!.columns.length !== 1) throw new RangeError("AGQ only defined for a single scalar random-effects term");
   const rule = gaussHermiteRule(nAGQ);
-  const mode = glmerDeviance(structure, theta, beta, 1, { ...(options.rx === true ? { rx: true } : {}) });
+  const mode = glmerDeviance(structure, theta, beta, 1, { ...(options.rx === true ? { rx: true } : {}), ...(options.uStart === undefined ? {} : { uStart: options.uStart }) });
   const fam = structure.family;
   const { y, weights: w } = structure;
   const th = theta[0]!;
@@ -545,7 +592,7 @@ export function glmerAgqDeviance(
         delta = t * (2 * uj + t);
         col.rows.forEach((i, m) => {
           if (c[m] === 0) return;
-          delta += fam.devResid(y[i]!, fam.linkinv(mode.eta[i]! + c[m]! * t), w[i]!) - d0[m]!;
+          delta += nodeDevResid(fam, y[i]!, fam.linkinv(mode.eta[i]! + c[m]! * t), w[i]!) - d0[m]!;
         });
       }
       sum += Math.exp(logWeights[k]! - delta / 2);
@@ -606,7 +653,7 @@ function gradientOfLevel(
       if (w[i] === 0) return;
       const e = eta[i]! + c[m]! * t;
       const mu = fam.linkinv(e);
-      if (c[m] !== 0 && z !== 0) delta += fam.devResid(y[i]!, mu, w[i]!) - d0[m]!;
+      if (c[m] !== 0 && z !== 0) delta += nodeDevResid(fam, y[i]!, mu, w[i]!) - d0[m]!;
       const s = workingScore(fam, w[i]!, y[i]!, fam.muEta(e), mu);
       sk[m] = s;
       sc += s * c[m]!;
@@ -624,6 +671,8 @@ function gradientOfLevel(
   let slopeMean = 0;
   rule.nodes.forEach((z, k) => {
     pi[k]! /= total;
+    // (a node of weight 0, outside the family's range: nodeDevResid, adds nothing, also where its scores are NaN)
+    if (pi[k] === 0) return;
     kappa += (pi[k]! * slope[k]! * z) / (2 * l2 * lv);
     slopeMean += pi[k]! * slope[k]!;
   });
@@ -639,6 +688,7 @@ function gradientOfLevel(
     let sMean = 0;
     let svMean = 0;
     rule.nodes.forEach((z, k) => {
+      if (pi[k] === 0) return;
       const s = scores[k]![m]!;
       sMean += pi[k]! * s;
       svMean += pi[k]! * s * (u + z / lv);
