@@ -208,13 +208,18 @@ function upperCrossing(t: readonly number[], b: readonly number[], cont: readonl
   return total;
 }
 
-/** The continuation regions of the looks before the last (two-sided: |z| between the futility and efficacy bounds) */
+/**
+ * The continuation regions of the looks before the last: between the futility and efficacy bounds. Two-sided, the
+ * paths below the lower efficacy bound -b_k stop too, and a futility bound above 0 is on z itself (a path below it
+ * stops, however far below 0), as clinfun's designs reach their power that way and not with a bound on |z|
+ * (experiments/check1351-power-gsd1.R and -gsd2.R, 1.35.1); a bound at or below 0 does not stop (clinfun shows it as
+ * -Inf, and its designs with such bounds are those without them)
+ */
 function regions(b: readonly number[], f: readonly number[] | undefined, twoSided: boolean): [number, number][][] {
   return b.slice(0, -1).map((bk, k) => {
     const fk = f?.[k];
-    if (!twoSided) return [[fk ?? -Infinity, bk]];
-    if (fk === undefined || fk <= 0) return [[-bk, bk]];
-    return fk >= bk ? [] : [[-bk, -fk], [fk, bk]];
+    const lo = twoSided ? (fk !== undefined && fk > 0 ? fk : -bk) : (fk ?? -Infinity);
+    return lo >= bk ? [] : [[lo, bk]];
   });
 }
 
@@ -277,7 +282,7 @@ function design(
   const fut = futOf(drift);
   if (fut !== undefined) {
     fut[K - 1] = b[K - 1]!;
-    // two-sided, the futility boundary is on |Z|: a bound at or below 0 never stops (clinfun shows -Inf)
+    // two-sided, a futility bound at or below 0 never stops (clinfun shows -Inf)
     if (twoSided) for (let k = 0; k < K; k++) if (fut[k]! <= 0) fut[k] = -Infinity;
   }
   return {
@@ -308,13 +313,15 @@ const strip = (d: ReturnType<typeof design>): Omit<GsdesignResult, "sampleSize" 
  * The efficacy boundary on the z scale is C t_k^(-deltaEb) (Wang and Tsiatis's family: `deltaEb` 0 is Pocock's, 0.5
  * O'Brien and Fleming's), with C such that the probability of crossing it under the null hypothesis is `sigLevel`
  * (both sides for `"two.sided"`). With `deltaFb`, a non-binding futility boundary θ sqrt(t_k) − C_f t_k^(-deltaFb)
- * (Pampallona and Tsiatis), meeting the efficacy boundary at the last look, is added (two-sided: on |Z|); it does not
- * change the efficacy boundary. The drift θ (the mean of the last statistic under the alternative) gives `power` for
+ * (Pampallona and Tsiatis), meeting the efficacy boundary at the last look, is added (on Z itself, also two-sided: a
+ * statistic below a positive bound stops, however far below 0, as clinfun; on |Z| before 1.35.1); it does not change
+ * the efficacy boundary. The drift θ (the mean of the last statistic under the alternative) gives `power` for
  * crossing the upper boundary while continuing between the boundaries, and the total sample size of both arms is
  * θ² sd² (1 + 1/r)(1 + r)/delta². The crossing probabilities are computed by recursive numerical integration (to about
  * 1e-10) and the roots to 1e-13; clinfun's roots have a tolerance of about 1e-4 (its values differ from these by up to
  * 4e-4) and, from three looks, its randomised pmvnorm (tolerance 1e-5) makes them vary between runs in the fourth
- * digit. Two-sided, a futility bound at or below 0 (on |Z|) never stops and is shown as -Infinity, as clinfun.
+ * digit (relative differences up to 5e-3 with three or four looks at a level of 0.01). Two-sided, a futility bound at or
+ * below 0 never stops and is shown as -Infinity, as clinfun.
  *
  * @param ifrac The information fractions of the looks, increasing in (0, 1], the last 1 (`[1]`: a fixed design).
  * @param delta The difference of the means under the alternative, not 0.

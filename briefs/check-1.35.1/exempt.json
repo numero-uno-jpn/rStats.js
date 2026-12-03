@@ -10,7 +10,23 @@
     "  axes       [{ \"fn\": export, \"axis\": axis (scripts/fuzz-coverage.mjs AXES), \"reason\": ... }]"
   ],
   "functions": [],
-  "options": [],
+  "options": [
+    {
+      "fn": "ph2single",
+      "key": "nmax",
+      "reason": "rStats.js's own limit of the search: clinfun's ph2single(pu, pa, ep1, ep2, nsoln = 5) has no such argument (its help page, experiments/feat135-diag-ph2single1.txt) and does not return where no design exists"
+    }
+  ],
   "values": [],
-  "axes": []
+  "axes": [],
+  "combos": [
+    {
+      "fn": "ph2single",
+      "levels": {
+        "nmax": "*",
+        "nsoln": "*"
+      },
+      "reason": "nmax is rStats.js's own (exempt above): its pairs with nsoln have nothing in R to compare with"
+    }
+  ]
 }

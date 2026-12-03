@@ -111,7 +111,7 @@ export interface LogTOSTResult {
   method: string;
   /** `"EQU"` or `"MET"`. */
   hypothesis: "EQU" | "MET";
-  /** TOSTER's notes, as warnings. */
+  /** TOSTER's notes and R's warnings of the call, as warnings. */
   warnings: string[];
 }
 
@@ -190,7 +190,15 @@ export function logTOST(x: Sample, y: Sample, options: LogTOSTOptions = {}): Log
   const { se, df } = r.tTest;
   const t0 = (r.raw.estimate - ln) / se;
   const tTest: TTOSTTest = { t: t0, se, df, pValue: 2 * pt1(-Math.abs(t0), df, true, false) };
-  const warnings = r.warnings.map((w) => (w === "Equivalence interval does not include zero." ? "Equivalence interval does not include 1." : w));
+  // the MET note compares the bound tests with the test of `null` (as TOSTER; tTOST's own is of the log ratio 0)
+  const metNote = "MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.";
+  const warnings = r.warnings
+    .map((w) => (w === "Equivalence interval does not include zero." ? "Equivalence interval does not include 1." : w))
+    .filter((w) => w !== metNote);
+  if (options.hypothesis === "MET" && lb[0] <= 0 && lb[1] >= 0 && r.pValue <= tTest.pValue) warnings.push(metNote);
+  // TOSTER's paired log_TOST warns as R's cor() where x or y is constant (experiments/check1351-toster-sd1.R)
+  const constant = (v: readonly number[]): boolean => v.length > 0 && v.every((u) => u === v[0]);
+  if (paired && (constant(xs) || constant(ys))) warnings.push("the standard deviation is zero");
   return reported("logTOST", {
     tTest,
     lower: r.lower,
@@ -296,7 +304,7 @@ export interface WilcoxTOSTResult {
   method: string;
   /** `"EQU"` or `"MET"`. */
   hypothesis: "EQU" | "MET";
-  /** TOSTER's notes, as warnings. */
+  /** TOSTER's notes and R's warnings of the call, as warnings. */
   warnings: string[];
 }
 
@@ -458,6 +466,8 @@ export function wilcoxTOST(x: Sample, y?: Sample, options: WilcoxTOSTOptions = {
   const toC = (r: number): number => (r + 1) / 2;
   const toOdds = (r: number): number => toC(r) / (1 - toC(r));
   const conv = sesType === "rb" ? (r: number) => r : sesType === "cstat" ? toC : sesType === "odds" ? toOdds : (r: number) => Math.log(toOdds(r));
+  // the warnings of R's wilcox.test for the location's interval ("requested conf.level not achievable", ...), as TOSTER
+  for (const w of nhst.warnings) if (!warnings.includes(w)) warnings.push(w);
   const est = nhst.estimate as number;
   const ci = nhst.confInt!;
   return reported("wilcoxTOST", {

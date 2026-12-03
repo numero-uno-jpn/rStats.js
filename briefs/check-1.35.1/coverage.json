@@ -28,20 +28,28 @@
   {
    "experiment": "fuzz135-survival",
    "cases": 1910
+  },
+  {
+   "experiment": "fuzz1351-tests-power",
+   "cases": 653
+  },
+  {
+   "experiment": "fuzz1351-tests-toster",
+   "cases": 139
   }
  ],
  "totals": {
   "functions": 805,
-  "uncoveredFunctions": 593,
-  "keys": 2883,
-  "uncoveredKeys": 2333,
+  "uncoveredFunctions": 581,
+  "keys": 2882,
+  "uncoveredKeys": 2258,
   "values": 1895,
-  "uncoveredValues": 1454,
-  "pairs": 669140,
-  "uncoveredPairs": 598891,
-  "triples": 232283,
-  "uncoveredTriples": 218911,
-  "axisGaps": 8645,
+  "uncoveredValues": 1436,
+  "pairs": 658233,
+  "uncoveredPairs": 585192,
+  "triples": 232643,
+  "uncoveredTriples": 218682,
+  "axisGaps": 8630,
   "functionsWithAxisGaps": 805
  },
  "areas": {
@@ -215,16 +223,16 @@
   },
   "tests": {
    "functions": 261,
-   "uncoveredFunctions": 183,
-   "keys": 1135,
-   "uncoveredKeys": 885,
+   "uncoveredFunctions": 171,
+   "keys": 1134,
+   "uncoveredKeys": 810,
    "values": 1007,
-   "uncoveredValues": 664,
-   "pairs": 254876,
-   "uncoveredPairs": 219170,
-   "triples": 82855,
-   "uncoveredTriples": 74444,
-   "axisGaps": 2778,
+   "uncoveredValues": 646,
+   "pairs": 243969,
+   "uncoveredPairs": 205471,
+   "triples": 83215,
+   "uncoveredTriples": 74215,
+   "axisGaps": 2763,
    "functionsWithAxisGaps": 261
   },
   "timeseries": {
@@ -263,28 +271,19 @@
  },
  "unmatchedOptions": {},
  "unmatchedValues": {
-  "coxph: coxph/ties=exact": 70
+  "coxph: coxph/ties=exact": 70,
+  "gsdesign.normal: gsdesignNormal/alternative=x": 5,
+  "gsdesign.binomial: gsdesignBinomial/alternative=x": 5,
+  "gsdesign.survival: gsdesignSurvival/alternative=x": 5,
+  "log_TOST: logTOST/hypothesis=x": 3,
+  "wilcox_TOST: wilcoxTOST/hypothesis=x": 3,
+  "wilcox_TOST: wilcoxTOST/ses=x": 3
  },
  "unmatchedLevels": {
   "coxph: ties=\"exact\"": 70
  },
  "exemptReached": [],
- "factorFiles": [
-  "briefs/check-1.35.1/factors/causal.json",
-  "briefs/check-1.35.1/factors/emmeans.json",
-  "briefs/check-1.35.1/factors/multivariate.json",
-  "briefs/check-1.35.1/factors/plot.json",
-  "briefs/check-1.35.1/factors/regression.json",
-  "briefs/check-1.35.1/factors/smoothing.json",
-  "briefs/check-1.35.1/factors/timeseries.json",
-  "briefs/check-1.35.1/factors/special.json",
-  "briefs/check-1.35.1/factors/distributions.json",
-  "briefs/check-1.35.1/factors/tests.json",
-  "briefs/check-1.35.1/factors/linalg.json",
-  "briefs/check-1.35.1/factors/descriptive.json",
-  "briefs/check-1.35.1/factors/numerics.json",
-  "briefs/check-1.35.1/factors/mixed.json"
- ],
+ "factorFiles": [],
  "problems": [],
  "uncovered": {
   "functions": [
@@ -652,8 +651,6 @@
    "epiSsequc",
    "epiSsninfb",
    "epiSsninfc",
-   "epiSssimpleestb",
-   "epiSssimpleestc",
    "epiSssupb",
    "epiSssupc",
    "epsilonSquared",
@@ -676,9 +673,6 @@
    "glmInfluenceMeasures",
    "goodmanKruskalGamma",
    "grubbsTest",
-   "gsdesignBinomial",
-   "gsdesignNormal",
-   "gsdesignSurvival",
    "gTest",
    "hedgesG",
    "icc",
@@ -698,7 +692,6 @@
    "lmDfbeta",
    "lmInfluence",
    "lmInfluenceMeasures",
-   "logTOST",
    "manyOneUTest",
    "mauchlyTest",
    "mcreg",
@@ -725,18 +718,15 @@
    "pearsonTest",
    "pgrubbs",
    "ph2simon",
-   "ph2single",
    "polychor",
    "polyserial",
    "powerAnovaTest",
    "powerCT",
    "powerEpi",
-   "powerEpiInt",
    "powerFree1wayTest",
    "powerPaired2x2",
    "powerPropTest",
    "powerRocTest",
-   "powerStratify",
    "powerTTest",
    "predictCrr",
    "predictRmaMv",
@@ -768,8 +758,6 @@
    "smoothRoc",
    "ssizeCT",
    "ssizeEpi",
-   "ssizeEpiInt",
-   "ssizeStratify",
    "step",
    "stepAIC",
    "stuartMaxwellTest",
@@ -791,7 +779,6 @@
    "vcalc",
    "vcovCL",
    "vcovHC",
-   "wilcoxTOST",
    "williamsTest",
    "zTest",
    "accuracy",
@@ -5581,14 +5568,6 @@
    ],
    [
     "coxph",
-    "start"
-   ],
-   [
-    "coxph",
-    "id"
-   ],
-   [
-    "coxph",
     "strata"
    ],
    [
@@ -5842,46 +5821,6 @@
    [
     "epiSsninfc",
     "sidedTest"
-   ],
-   [
-    "epiSssimpleestb",
-    "N"
-   ],
-   [
-    "epiSssimpleestb",
-    "error"
-   ],
-   [
-    "epiSssimpleestb",
-    "se"
-   ],
-   [
-    "epiSssimpleestb",
-    "sp"
-   ],
-   [
-    "epiSssimpleestb",
-    "nfractional"
-   ],
-   [
-    "epiSssimpleestb",
-    "confLevel"
-   ],
-   [
-    "epiSssimpleestc",
-    "N"
-   ],
-   [
-    "epiSssimpleestc",
-    "error"
-   ],
-   [
-    "epiSssimpleestc",
-    "nfractional"
-   ],
-   [
-    "epiSssimpleestc",
-    "confLevel"
    ],
    [
     "epiSssupb",
@@ -6152,90 +6091,6 @@
     "twoSided"
    ],
    [
-    "gsdesignBinomial",
-    "pooledVariance"
-   ],
-   [
-    "gsdesignBinomial",
-    "CPS"
-   ],
-   [
-    "gsdesignBinomial",
-    "r"
-   ],
-   [
-    "gsdesignBinomial",
-    "sigLevel"
-   ],
-   [
-    "gsdesignBinomial",
-    "power"
-   ],
-   [
-    "gsdesignBinomial",
-    "deltaEb"
-   ],
-   [
-    "gsdesignBinomial",
-    "deltaFb"
-   ],
-   [
-    "gsdesignBinomial",
-    "alternative"
-   ],
-   [
-    "gsdesignNormal",
-    "sd"
-   ],
-   [
-    "gsdesignNormal",
-    "r"
-   ],
-   [
-    "gsdesignNormal",
-    "sigLevel"
-   ],
-   [
-    "gsdesignNormal",
-    "power"
-   ],
-   [
-    "gsdesignNormal",
-    "deltaEb"
-   ],
-   [
-    "gsdesignNormal",
-    "deltaFb"
-   ],
-   [
-    "gsdesignNormal",
-    "alternative"
-   ],
-   [
-    "gsdesignSurvival",
-    "r"
-   ],
-   [
-    "gsdesignSurvival",
-    "sigLevel"
-   ],
-   [
-    "gsdesignSurvival",
-    "power"
-   ],
-   [
-    "gsdesignSurvival",
-    "deltaEb"
-   ],
-   [
-    "gsdesignSurvival",
-    "deltaFb"
-   ],
-   [
-    "gsdesignSurvival",
-    "alternative"
-   ],
-   [
     "gTest",
     "correct"
    ],
@@ -6382,30 +6237,6 @@
    [
     "lm",
     "intercept"
-   ],
-   [
-    "logTOST",
-    "eqb"
-   ],
-   [
-    "logTOST",
-    "hypothesis"
-   ],
-   [
-    "logTOST",
-    "paired"
-   ],
-   [
-    "logTOST",
-    "varEqual"
-   ],
-   [
-    "logTOST",
-    "alpha"
-   ],
-   [
-    "logTOST",
-    "null"
    ],
    [
     "manyOneUTest",
@@ -6776,14 +6607,6 @@
     "nmax"
    ],
    [
-    "ph2single",
-    "nsoln"
-   ],
-   [
-    "ph2single",
-    "nmax"
-   ],
-   [
     "polychor",
     "ML"
    ],
@@ -6853,54 +6676,6 @@
    ],
    [
     "powerEpi",
-    "alpha"
-   ],
-   [
-    "powerEpiInt",
-    "p"
-   ],
-   [
-    "powerEpiInt",
-    "G"
-   ],
-   [
-    "powerEpiInt",
-    "rho2"
-   ],
-   [
-    "powerEpiInt",
-    "p00"
-   ],
-   [
-    "powerEpiInt",
-    "p01"
-   ],
-   [
-    "powerEpiInt",
-    "p10"
-   ],
-   [
-    "powerEpiInt",
-    "p11"
-   ],
-   [
-    "powerEpiInt",
-    "mya"
-   ],
-   [
-    "powerEpiInt",
-    "myb"
-   ],
-   [
-    "powerEpiInt",
-    "myc"
-   ],
-   [
-    "powerEpiInt",
-    "myd"
-   ],
-   [
-    "powerEpiInt",
     "alpha"
    ],
    [
@@ -7094,10 +6869,6 @@
    [
     "powerRocTest",
     "FPR22"
-   ],
-   [
-    "powerStratify",
-    "alpha"
    ],
    [
     "powerTTest",
@@ -7900,58 +7671,6 @@
     "alpha"
    ],
    [
-    "ssizeEpiInt",
-    "p"
-   ],
-   [
-    "ssizeEpiInt",
-    "G"
-   ],
-   [
-    "ssizeEpiInt",
-    "rho2"
-   ],
-   [
-    "ssizeEpiInt",
-    "p00"
-   ],
-   [
-    "ssizeEpiInt",
-    "p01"
-   ],
-   [
-    "ssizeEpiInt",
-    "p10"
-   ],
-   [
-    "ssizeEpiInt",
-    "p11"
-   ],
-   [
-    "ssizeEpiInt",
-    "mya"
-   ],
-   [
-    "ssizeEpiInt",
-    "myb"
-   ],
-   [
-    "ssizeEpiInt",
-    "myc"
-   ],
-   [
-    "ssizeEpiInt",
-    "myd"
-   ],
-   [
-    "ssizeEpiInt",
-    "alpha"
-   ],
-   [
-    "ssizeStratify",
-    "alpha"
-   ],
-   [
     "step",
     "scope"
    ],
@@ -8021,19 +7740,11 @@
    ],
    [
     "survfit",
-    "start"
-   ],
-   [
-    "survfit",
     "scale"
    ],
    [
     "survfitCoxph",
     "times"
-   ],
-   [
-    "survfitCoxph",
-    "ties"
    ],
    [
     "survfitCoxph",
@@ -8633,35 +8344,11 @@
    ],
    [
     "wilcoxTOST",
-    "eqb"
-   ],
-   [
-    "wilcoxTOST",
     "lowEqbound"
    ],
    [
     "wilcoxTOST",
     "highEqbound"
-   ],
-   [
-    "wilcoxTOST",
-    "hypothesis"
-   ],
-   [
-    "wilcoxTOST",
-    "paired"
-   ],
-   [
-    "wilcoxTOST",
-    "ses"
-   ],
-   [
-    "wilcoxTOST",
-    "alpha"
-   ],
-   [
-    "wilcoxTOST",
-    "mu"
    ],
    [
     "williamsTest",
@@ -14153,26 +13840,6 @@
     "2"
    ],
    [
-    "epiSssimpleestb",
-    "error",
-    "absolute"
-   ],
-   [
-    "epiSssimpleestb",
-    "error",
-    "relative"
-   ],
-   [
-    "epiSssimpleestc",
-    "error",
-    "absolute"
-   ],
-   [
-    "epiSssimpleestc",
-    "error",
-    "relative"
-   ],
-   [
     "epiSssupb",
     "type",
     "equality"
@@ -14533,36 +14200,6 @@
     "20"
    ],
    [
-    "gsdesignBinomial",
-    "alternative",
-    "one.sided"
-   ],
-   [
-    "gsdesignBinomial",
-    "alternative",
-    "two.sided"
-   ],
-   [
-    "gsdesignNormal",
-    "alternative",
-    "one.sided"
-   ],
-   [
-    "gsdesignNormal",
-    "alternative",
-    "two.sided"
-   ],
-   [
-    "gsdesignSurvival",
-    "alternative",
-    "one.sided"
-   ],
-   [
-    "gsdesignSurvival",
-    "alternative",
-    "two.sided"
-   ],
-   [
     "gTest",
     "correct",
     "none"
@@ -14901,16 +14538,6 @@
     "leveneTest",
     "center",
     "median"
-   ],
-   [
-    "logTOST",
-    "hypothesis",
-    "EQU"
-   ],
-   [
-    "logTOST",
-    "hypothesis",
-    "MET"
    ],
    [
     "manyOneUTest",
@@ -16786,36 +16413,6 @@
     "wilcoxTest",
     "correct",
     "3"
-   ],
-   [
-    "wilcoxTOST",
-    "hypothesis",
-    "EQU"
-   ],
-   [
-    "wilcoxTOST",
-    "hypothesis",
-    "MET"
-   ],
-   [
-    "wilcoxTOST",
-    "ses",
-    "cstat"
-   ],
-   [
-    "wilcoxTOST",
-    "ses",
-    "logodds"
-   ],
-   [
-    "wilcoxTOST",
-    "ses",
-    "odds"
-   ],
-   [
-    "wilcoxTOST",
-    "ses",
-    "rb"
    ],
    [
     "williamsTest",
@@ -19428,8 +19025,8 @@
     "7674d3653240"
    ],
    "coxph": [
-    2197,
-    "f7ae584fb8bc"
+    2110,
+    "255ed14fdbc5"
    ],
    "coxphResiduals": [
     568,
@@ -19498,14 +19095,6 @@
    "epiSsninfc": [
     1367,
     "8ce08973c66f"
-   ],
-   "epiSssimpleestb": [
-    1122,
-    "7c707b07511c"
-   ],
-   "epiSssimpleestc": [
-    707,
-    "04ed5a82591b"
    ],
    "epiSssupb": [
     1367,
@@ -19663,18 +19252,6 @@
     537,
     "86ddbda4ac07"
    ],
-   "gsdesignBinomial": [
-    1583,
-    "54fb0e2e283b"
-   ],
-   "gsdesignNormal": [
-    1522,
-    "f8dbd91d4811"
-   ],
-   "gsdesignSurvival": [
-    1262,
-    "0556182d3b63"
-   ],
    "gTest": [
     535,
     "61c142720efc"
@@ -19792,8 +19369,8 @@
     "9d25e0ca5718"
    ],
    "logTOST": [
-    1166,
-    "5564fb0ae9b1"
+    283,
+    "dcaa691b2a2e"
    ],
    "mantelhaenTest": [
     298,
@@ -19971,10 +19548,6 @@
     330,
     "49eadd783618"
    ],
-   "ph2single": [
-    529,
-    "092ad05f3916"
-   ],
    "poissonTest": [
     481,
     "be9d32fb92bd"
@@ -20000,8 +19573,8 @@
     "40940138f2b3"
    ],
    "powerEpiInt": [
-    3354,
-    "59e0e34882c6"
+    1324,
+    "c2615d3237c3"
    ],
    "powerFree1wayTest": [
     2513,
@@ -20018,10 +19591,6 @@
    "powerRocTest": [
     8694,
     "665f6a77805c"
-   ],
-   "powerStratify": [
-    330,
-    "49eadd783618"
    ],
    "powerTTest": [
     1873,
@@ -20188,12 +19757,8 @@
     "40940138f2b3"
    ],
    "ssizeEpiInt": [
-    3354,
-    "59e0e34882c6"
-   ],
-   "ssizeStratify": [
-    330,
-    "49eadd783618"
+    1324,
+    "c2615d3237c3"
    ],
    "step": [
     1031,
@@ -20212,12 +19777,12 @@
     "31a6f398febd"
    ],
    "survfit": [
-    1580,
-    "62cbdefe7783"
+    1540,
+    "73bf49ad990e"
    ],
    "survfitCoxph": [
-    2351,
-    "4245cfdb2ce3"
+    2271,
+    "7d4f2a6b4989"
    ],
    "survivalROC": [
     1032,
@@ -20324,8 +19889,8 @@
     "27d2e2dcd894"
    ],
    "wilcoxTOST": [
-    1862,
-    "bf2fdf73a427"
+    698,
+    "4c4c22dcd7e3"
    ],
    "williamsTest": [
     286,
@@ -21050,8 +20615,8 @@
     "875c107b4f39"
    ],
    "coxph": [
-    919,
-    "f8db56efaa28"
+    753,
+    "258c639ab53a"
    ],
    "cuminc": [
     140,
@@ -21170,8 +20735,8 @@
     "6510bb832c6e"
    ],
    "survfit": [
-    1213,
-    "a5ea3bce096b"
+    1210,
+    "567b8925c068"
    ],
    "survivalROC": [
     925,
@@ -21192,6 +20757,10 @@
    "tsumTOST": [
     4533,
     "71182c3c49ba"
+   ],
+   "tTest": [
+    178,
+    "448bebf93d31"
    ],
    "tTOST": [
     3028,
@@ -21218,8 +20787,8 @@
     "34f9e197891b"
    ],
    "wilcoxTOST": [
-    1325,
-    "a7dad03b1ec5"
+    1087,
+    "cad35e2ad715"
    ],
    "zTest": [
     925,
@@ -46235,7 +45804,7 @@
    "via": 0,
    "keys": {
     "type": 92,
-    "level": 100
+    "level": 136
    },
    "values": {
     "type=GENQ": 0,
@@ -46523,8 +46092,8 @@
     "control.tolerChol": 0,
     "control.tolerInf": 0,
     "control.timefix": 0,
-    "start": 0,
-    "id": 0,
+    "start": 60,
+    "id": 60,
     "strata": 0,
     "nocenter": 0,
     "cluster": 0
@@ -46567,11 +46136,11 @@
    "groups": 1,
    "pairs": {
     "total": 3246,
-    "uncovered": 2197
+    "uncovered": 2110
    },
    "triples": {
     "total": 1212,
-    "uncovered": 919
+    "uncovered": 753
    }
   },
   "coxphResiduals": {
@@ -47507,19 +47076,19 @@
    "r": [
     "epiR::epi.sssimpleestb"
    ],
-   "direct": 0,
+   "direct": 81,
    "via": 0,
    "keys": {
-    "N": 0,
-    "error": 0,
-    "se": 0,
-    "sp": 0,
-    "nfractional": 0,
-    "confLevel": 0
+    "N": 57,
+    "error": 55,
+    "se": 52,
+    "sp": 54,
+    "nfractional": 53,
+    "confLevel": 60
    },
    "values": {
-    "error=absolute": 0,
-    "error=relative": 0
+    "error=absolute": 28,
+    "error=relative": 27
    },
    "axes": {
     "na": 0,
@@ -47533,7 +47102,7 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 0
+    "optionsCombined": 81
    },
    "axisGaps": [
     "na",
@@ -47546,14 +47115,13 @@
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier",
-    "optionsCombined"
+    "outlier"
    ],
-   "factors": 18,
+   "factors": 6,
    "groups": 0,
    "pairs": {
-    "total": 1122,
-    "uncovered": 1122
+    "total": 150,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,
@@ -47565,17 +47133,17 @@
    "r": [
     "epiR::epi.sssimpleestc"
    ],
-   "direct": 0,
+   "direct": 64,
    "via": 0,
    "keys": {
-    "N": 0,
-    "error": 0,
-    "nfractional": 0,
-    "confLevel": 0
+    "N": 42,
+    "error": 43,
+    "nfractional": 42,
+    "confLevel": 48
    },
    "values": {
-    "error=absolute": 0,
-    "error=relative": 0
+    "error=absolute": 22,
+    "error=relative": 21
    },
    "axes": {
     "na": 0,
@@ -47589,7 +47157,7 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 0
+    "optionsCombined": 59
    },
    "axisGaps": [
     "na",
@@ -47602,14 +47170,13 @@
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier",
-    "optionsCombined"
+    "outlier"
    ],
-   "factors": 16,
+   "factors": 4,
    "groups": 0,
    "pairs": {
-    "total": 707,
-    "uncovered": 707
+    "total": 63,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,
@@ -49679,21 +49246,21 @@
    "r": [
     "clinfun::gsdesign.binomial"
    ],
-   "direct": 0,
+   "direct": 105,
    "via": 0,
    "keys": {
-    "pooledVariance": 0,
-    "CPS": 0,
-    "r": 0,
-    "sigLevel": 0,
-    "power": 0,
-    "deltaEb": 0,
-    "deltaFb": 0,
-    "alternative": 0
+    "pooledVariance": 68,
+    "CPS": 68,
+    "r": 66,
+    "sigLevel": 70,
+    "power": 69,
+    "deltaEb": 76,
+    "deltaFb": 67,
+    "alternative": 70
    },
    "values": {
-    "alternative=one.sided": 0,
-    "alternative=two.sided": 0
+    "alternative=one.sided": 33,
+    "alternative=two.sided": 32
    },
    "axes": {
     "na": 0,
@@ -49707,7 +49274,7 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 0
+    "optionsCombined": 100
    },
    "axisGaps": [
     "na",
@@ -49720,14 +49287,13 @@
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier",
-    "optionsCombined"
+    "outlier"
    ],
-   "factors": 20,
+   "factors": 8,
    "groups": 0,
    "pairs": {
-    "total": 1583,
-    "uncovered": 1583
+    "total": 273,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,
@@ -49739,20 +49305,20 @@
    "r": [
     "clinfun::gsdesign.normal"
    ],
-   "direct": 0,
+   "direct": 106,
    "via": 0,
    "keys": {
-    "sd": 0,
-    "r": 0,
-    "sigLevel": 0,
-    "power": 0,
-    "deltaEb": 0,
-    "deltaFb": 0,
-    "alternative": 0
+    "sd": 69,
+    "r": 67,
+    "sigLevel": 65,
+    "power": 71,
+    "deltaEb": 76,
+    "deltaFb": 65,
+    "alternative": 72
    },
    "values": {
-    "alternative=one.sided": 0,
-    "alternative=two.sided": 0
+    "alternative=one.sided": 30,
+    "alternative=two.sided": 37
    },
    "axes": {
     "na": 0,
@@ -49766,7 +49332,7 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 0
+    "optionsCombined": 100
    },
    "axisGaps": [
     "na",
@@ -49779,14 +49345,13 @@
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier",
-    "optionsCombined"
+    "outlier"
    ],
-   "factors": 19,
+   "factors": 7,
    "groups": 0,
    "pairs": {
-    "total": 1522,
-    "uncovered": 1522
+    "total": 207,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,
@@ -49798,19 +49363,19 @@
    "r": [
     "clinfun::gsdesign.survival"
    ],
-   "direct": 0,
+   "direct": 102,
    "via": 0,
    "keys": {
-    "r": 0,
-    "sigLevel": 0,
-    "power": 0,
-    "deltaEb": 0,
-    "deltaFb": 0,
-    "alternative": 0
+    "r": 66,
+    "sigLevel": 65,
+    "power": 64,
+    "deltaEb": 73,
+    "deltaFb": 64,
+    "alternative": 72
    },
    "values": {
-    "alternative=one.sided": 0,
-    "alternative=two.sided": 0
+    "alternative=one.sided": 36,
+    "alternative=two.sided": 31
    },
    "axes": {
     "na": 0,
@@ -49824,7 +49389,7 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 0
+    "optionsCombined": 95
    },
    "axisGaps": [
     "na",
@@ -49837,14 +49402,13 @@
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier",
-    "optionsCombined"
+    "outlier"
    ],
-   "factors": 18,
+   "factors": 6,
    "groups": 0,
    "pairs": {
-    "total": 1262,
-    "uncovered": 1262
+    "total": 150,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,
@@ -51343,53 +50907,48 @@
    "r": [
     "TOSTER::log_TOST"
    ],
-   "direct": 0,
+   "direct": 58,
    "via": 0,
    "keys": {
-    "eqb": 0,
-    "hypothesis": 0,
-    "paired": 0,
-    "varEqual": 0,
-    "alpha": 0,
-    "null": 0
+    "eqb": 42,
+    "hypothesis": 36,
+    "paired": 34,
+    "varEqual": 34,
+    "alpha": 33,
+    "null": 33
    },
    "values": {
-    "hypothesis=EQU": 0,
-    "hypothesis=MET": 0
+    "hypothesis=EQU": 17,
+    "hypothesis=MET": 16
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
+    "na": 27,
+    "ties": 25,
     "constant": 0,
     "single": 0,
-    "smallN": 0,
+    "smallN": 22,
     "largeN": 0,
     "scaleHuge": 0,
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "outlier": 20,
+    "optionsCombined": 52
    },
    "axisGaps": [
-    "na",
-    "ties",
     "constant",
     "single",
-    "smallN",
     "largeN",
     "scaleHuge",
     "scaleTiny",
     "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "offset"
    ],
    "factors": 18,
    "groups": 0,
    "pairs": {
-    "total": 1166,
-    "uncovered": 1166
+    "total": 869,
+    "uncovered": 283
    },
    "triples": {
     "total": 0,
@@ -53936,11 +53495,10 @@
    "r": [
     "clinfun::ph2single"
    ],
-   "direct": 0,
+   "direct": 15,
    "via": 0,
    "keys": {
-    "nsoln": 0,
-    "nmax": 0
+    "nsoln": 10
    },
    "values": {},
    "axes": {
@@ -53971,11 +53529,11 @@
     "outlier",
     "optionsCombined"
    ],
-   "factors": 14,
+   "factors": 2,
    "groups": 0,
    "pairs": {
-    "total": 529,
-    "uncovered": 529
+    "total": 0,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,
@@ -54307,21 +53865,21 @@
     "powerSurvEpi::powerEpiInt.default1",
     "powerSurvEpi::powerEpiInt2"
    ],
-   "direct": 0,
+   "direct": 45,
    "via": 0,
    "keys": {
-    "p": 0,
-    "G": 0,
-    "rho2": 0,
-    "p00": 0,
-    "p01": 0,
-    "p10": 0,
-    "p11": 0,
-    "mya": 0,
-    "myb": 0,
-    "myc": 0,
-    "myd": 0,
-    "alpha": 0
+    "p": 15,
+    "G": 15,
+    "rho2": 15,
+    "p00": 15,
+    "p01": 15,
+    "p10": 15,
+    "p11": 15,
+    "mya": 15,
+    "myb": 15,
+    "myc": 15,
+    "myd": 15,
+    "alpha": 30
    },
    "values": {},
    "axes": {
@@ -54352,11 +53910,11 @@
     "outlier",
     "optionsCombined"
    ],
-   "factors": 24,
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 3354,
-    "uncovered": 3354
+    "total": 1540,
+    "uncovered": 1324
    },
    "triples": {
     "total": 0,
@@ -54637,10 +54195,10 @@
    "r": [
     "powerSurvEpi::power.stratify"
    ],
-   "direct": 0,
+   "direct": 45,
    "via": 0,
    "keys": {
-    "alpha": 0
+    "alpha": 30
    },
    "values": {},
    "axes": {
@@ -54669,11 +54227,11 @@
     "offset",
     "outlier"
    ],
-   "factors": 12,
+   "factors": 1,
    "groups": 0,
    "pairs": {
-    "total": 330,
-    "uncovered": 330
+    "total": 0,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,
@@ -54848,7 +54406,7 @@
    "keys": {
     "newmods": 51,
     "predtype": 106,
-    "level": 94
+    "level": 130
    },
    "values": {
     "predtype=default": 0,
@@ -57091,21 +56649,21 @@
     "powerSurvEpi::ssizeEpiInt.default1",
     "powerSurvEpi::ssizeEpiInt2"
    ],
-   "direct": 0,
+   "direct": 45,
    "via": 0,
    "keys": {
-    "p": 0,
-    "G": 0,
-    "rho2": 0,
-    "p00": 0,
-    "p01": 0,
-    "p10": 0,
-    "p11": 0,
-    "mya": 0,
-    "myb": 0,
-    "myc": 0,
-    "myd": 0,
-    "alpha": 0
+    "p": 15,
+    "G": 15,
+    "rho2": 15,
+    "p00": 15,
+    "p01": 15,
+    "p10": 15,
+    "p11": 15,
+    "mya": 15,
+    "myb": 15,
+    "myc": 15,
+    "myd": 15,
+    "alpha": 30
    },
    "values": {},
    "axes": {
@@ -57136,11 +56694,11 @@
     "outlier",
     "optionsCombined"
    ],
-   "factors": 24,
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 3354,
-    "uncovered": 3354
+    "total": 1540,
+    "uncovered": 1324
    },
    "triples": {
     "total": 0,
@@ -57152,10 +56710,10 @@
    "r": [
     "powerSurvEpi::ssize.stratify"
    ],
-   "direct": 0,
+   "direct": 45,
    "via": 0,
    "keys": {
-    "alpha": 0
+    "alpha": 30
    },
    "values": {},
    "axes": {
@@ -57184,11 +56742,11 @@
     "offset",
     "outlier"
    ],
-   "factors": 12,
+   "factors": 1,
    "groups": 0,
    "pairs": {
-    "total": 330,
-    "uncovered": 330
+    "total": 0,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,
@@ -57418,8 +56976,8 @@
     "confInt": 213,
     "times": 0,
     "group": 0,
-    "start": 0,
-    "id": 80,
+    "start": 80,
+    "id": 160,
     "weights": 380,
     "ctype": 231,
     "stype": 180,
@@ -57474,11 +57032,11 @@
    "groups": 1,
    "pairs": {
     "total": 2900,
-    "uncovered": 1580
+    "uncovered": 1540
    },
    "triples": {
     "total": 1890,
-    "uncovered": 1213
+    "uncovered": 1210
    }
   },
   "survfitCoxph": {
@@ -57493,7 +57051,7 @@
     "confType": 97,
     "confInt": 82,
     "times": 0,
-    "ties": 0,
+    "ties": 84,
     "weights": 150,
     "init": 0,
     "control": 0,
@@ -57546,7 +57104,7 @@
    "groups": 0,
    "pairs": {
     "total": 3152,
-    "uncovered": 2351
+    "uncovered": 2271
    },
    "triples": {
     "total": 0,
@@ -58585,14 +58143,14 @@
     "pow2"
    ],
    "factors": 17,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
-    "total": 863,
+    "total": 862,
     "uncovered": 288
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 560,
+    "uncovered": 178
    }
   },
   "tTOST": {
@@ -59110,7 +58668,7 @@
    "factors": 20,
    "groups": 1,
    "pairs": {
-    "total": 1579,
+    "total": 1578,
     "uncovered": 762
    },
    "triples": {
@@ -59123,63 +58681,58 @@
    "r": [
     "TOSTER::wilcox_TOST"
    ],
-   "direct": 0,
+   "direct": 81,
    "via": 0,
    "keys": {
-    "eqb": 0,
+    "eqb": 72,
     "lowEqbound": 0,
     "highEqbound": 0,
-    "hypothesis": 0,
-    "paired": 0,
-    "ses": 0,
-    "alpha": 0,
-    "mu": 0
+    "hypothesis": 53,
+    "paired": 50,
+    "ses": 61,
+    "alpha": 48,
+    "mu": 53
    },
    "values": {
-    "hypothesis=EQU": 0,
-    "hypothesis=MET": 0,
-    "ses=cstat": 0,
-    "ses=logodds": 0,
-    "ses=odds": 0,
-    "ses=rb": 0
+    "hypothesis=EQU": 24,
+    "hypothesis=MET": 26,
+    "ses=cstat": 14,
+    "ses=logodds": 14,
+    "ses=odds": 15,
+    "ses=rb": 15
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
+    "na": 32,
+    "ties": 37,
     "constant": 0,
     "single": 0,
-    "smallN": 0,
+    "smallN": 28,
     "largeN": 0,
     "scaleHuge": 0,
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "outlier": 36,
+    "optionsCombined": 72
    },
    "axisGaps": [
-    "na",
-    "ties",
     "constant",
     "single",
-    "smallN",
     "largeN",
     "scaleHuge",
     "scaleTiny",
     "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "offset"
    ],
    "factors": 20,
    "groups": 1,
    "pairs": {
-    "total": 1862,
-    "uncovered": 1862
+    "total": 1424,
+    "uncovered": 698
    },
    "triples": {
-    "total": 1325,
-    "uncovered": 1325
+    "total": 1125,
+    "uncovered": 1087
    }
   },
   "williamsTest": {

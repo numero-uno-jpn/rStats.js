@@ -1,0 +1,4 @@
+case 23 R              theta 2.826024  n/theta^2 22.222222  power 0.8000038  typeI(two-sided, no futility) 0.1000000
+case 23 rStats.js      theta 2.669701  n/theta^2 22.222222  power 0.7489477  typeI(two-sided, no futility) 0.1000000
+case 55 R              theta 3.397510  n/theta^2 64.893447  power 0.8002012  typeI(two-sided, no futility) 0.0499988
+case 55 rStats.js      theta 3.264954  n/theta^2 64.893447  power 0.7575226  typeI(two-sided, no futility) 0.0500069

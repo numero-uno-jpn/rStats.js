@@ -16,6 +16,7 @@
 // summary is what a person reads. FUZZ_CASES_FILE=<file> reads the cases from that file instead (the candidates of
 // scripts/fuzz-shrink.mjs). Neither changes what passes or fails.
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { expect } from "vitest";
 import { setWarningHandler } from "../../src/index.js";
 import { compareCall, rNumber, type CompareOptions, type Fields, type RCall } from "./degenerate.js";
@@ -35,6 +36,8 @@ export interface FuzzCase {
   factors?: Record<string, string>;
   /** The seed set before the case was made (fuzz1351). */
   seed?: number;
+  /** The seed of the covering array the case is a row of (fuzz1351, scripts/fuzz-array.mjs). */
+  set?: number;
 }
 
 /** The rStats.js call of a case and how to compare it. */
@@ -100,16 +103,41 @@ function mapR(r: RCall, map: Record<string, (v: number) => number>): RCall {
 /** Experiments read from their own output with no oracle copy: the sample of experiments/fuzz1351-lib.R. */
 const NO_ORACLE = new Set(["fuzz1351-smoke"]);
 
+/** The area of a fuzz1351 experiment: the word after "fuzz1351-" ("fuzz1351-tests-power" is in tests) */
+export const fuzz1351Area = (experiment: string): string => experiment.slice("fuzz1351-".length).split("-")[0]!;
+
+const areas = new Map<string, Record<string, unknown>>();
 /**
- * The cases of an experiment, from test/fixtures/fuzz135.json; with FUZZ_FROM_EXPERIMENTS=1 from the experiment's own
- * output experiments/<name>.json (while an experiment is written, before oracle/fuzz135.R has put it in the fixture).
+ * The output of a fuzz1351 experiment from the file of its area, test/fixtures/fuzz1351/<area>.json (or .json.gz,
+ * read with zlib), written by oracle/fuzz1351.R
+ */
+function fuzz1351R(experiment: string): unknown {
+  const area = fuzz1351Area(experiment);
+  let fixture = areas.get(area);
+  if (fixture === undefined) {
+    const base = new URL(`../fixtures/fuzz1351/${area}.json`, import.meta.url);
+    const gz = new URL(`../fixtures/fuzz1351/${area}.json.gz`, import.meta.url);
+    const text = existsSync(base) ? readFileSync(base, "utf8") : gunzipSync(readFileSync(gz)).toString("utf8");
+    fixture = (JSON.parse(text) as { experiments: Record<string, unknown> }).experiments;
+    areas.set(area, fixture);
+  }
+  if (!(experiment in fixture)) throw new Error(`experiment ${experiment} is not in test/fixtures/fuzz1351/${area}.json (oracle/fuzz1351.R)`);
+  return fixture[experiment];
+}
+
+/**
+ * The cases of an experiment, from test/fixtures/fuzz135.json (fuzz1351: test/fixtures/fuzz1351/<area>.json); with
+ * FUZZ_FROM_EXPERIMENTS=1 from the experiment's own output experiments/<name>.json (while an experiment is written,
+ * before the oracle has put it in the fixture).
  */
 export const fuzzCases = (experiment: string): FuzzCase[] =>
   (process.env.FUZZ_CASES_FILE
     ? (JSON.parse(readFileSync(process.env.FUZZ_CASES_FILE, "utf8")) as { cases: FuzzCase[] })
     : process.env.FUZZ_FROM_EXPERIMENTS || NO_ORACLE.has(experiment)
       ? (JSON.parse(readFileSync(new URL(`../../experiments/${experiment}.json`, import.meta.url), "utf8")) as { cases: FuzzCase[] })
-      : (experimentR(experiment) as { cases: FuzzCase[] })
+      : experiment.startsWith("fuzz1351-")
+        ? (fuzz1351R(experiment) as { cases: FuzzCase[] })
+        : (experimentR(experiment) as { cases: FuzzCase[] })
   ).cases;
 
 /** One kind of difference of the summary (FUZZ_SUMMARY): its cases, whether known, and its smallest case. */
@@ -130,6 +158,8 @@ export interface FuzzKind {
   reason?: string;
   /** The indices of the cases (at most 1000). */
   indices: number[];
+  /** The seeds of the arrays its cases are rows of (fuzz1351), in the order they first show. */
+  sets: number[];
   /** The case with the smallest input (as JSON), with its differences. */
   example: { index: number; input: FuzzCase["input"]; opts: FuzzCase["opts"]; axes?: string[] | undefined; factors?: Record<string, string> | undefined; seed?: number | undefined; diffs: string[] };
 }
@@ -170,7 +200,11 @@ function writeSummary(experiment: string, kinds: Map<string, FuzzKind>, total: n
       : target;
   const list = [...kinds.values()].sort((a, b) => Number(a.known === a.count) - Number(b.known === b.count) || b.count - a.count);
   const lines = list.map((k) => `${k.count}${k.known === k.count ? " known" : k.known > 0 ? ` (${k.known} known)` : " NEW"}  ${k.fn}  ${k.fields.join(",")}  ${k.size}  R ${k.r}`);
-  writeFileSync(path, JSON.stringify({ experiment, cases: total, kinds: list.length, lines, list }, null, 1));
+  // per array seed (in increasing order) the kinds that first show there: the last seed added should bring none
+  // (briefs/check-1.35.1.ja.md section 5)
+  const seeds = [...new Set(list.flatMap((k) => k.sets))].sort((a, b) => a - b);
+  const newBySet = Object.fromEntries(seeds.map((s) => [s, list.filter((k) => k.sets.length > 0 && Math.min(...k.sets) === s).length]));
+  writeFileSync(path, JSON.stringify({ experiment, cases: total, kinds: list.length, newBySet, lines, list }, null, 1));
 }
 
 /** A short label of a case for the failure messages. */
@@ -186,6 +220,9 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
   const src = (path: string): string => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
   if (!process.env.FUZZ_CASES_FILE && !NO_ORACLE.has(experiment)) {
     expect(src(`oracle/_${experiment}.R`), `oracle/_${experiment}.R is not a copy of experiments/${experiment}.R`).toBe(src(`experiments/${experiment}.R`));
+    if (experiment.startsWith("fuzz1351-")) {
+      expect(src("oracle/_fuzz1351-lib.R"), "oracle/_fuzz1351-lib.R is not a copy of experiments/fuzz1351-lib.R").toBe(src("experiments/fuzz1351-lib.R"));
+    }
   }
   setWarningHandler(() => undefined);
   const counts: Record<string, number> = {};
@@ -212,7 +249,7 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
         const example = { index: i, input: c.input, opts: c.opts, axes: c.axes, factors: c.factors, seed: c.seed, diffs: bad.slice(0, 5) };
         const prev = kinds.get(kind.key);
         if (prev === undefined) {
-          kinds.set(kind.key, { fn: c.fn, fields: kind.fields, size: kind.size, r: kind.r, count: 1, known: k === undefined ? 0 : 1, ...(k ? { reason: k.reason } : {}), indices: [i], example });
+          kinds.set(kind.key, { fn: c.fn, fields: kind.fields, size: kind.size, r: kind.r, count: 1, known: k === undefined ? 0 : 1, ...(k ? { reason: k.reason } : {}), indices: [i], sets: c.set === undefined ? [] : [c.set], example });
         } else {
           prev.count++;
           if (k !== undefined) {
@@ -220,6 +257,7 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
             prev.reason ??= k.reason;
           }
           if (prev.indices.length < 1000) prev.indices.push(i);
+          if (c.set !== undefined && !prev.sets.includes(c.set)) prev.sets.push(c.set);
           if (size < JSON.stringify(prev.example.input).length) prev.example = example;
         }
       }

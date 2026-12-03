@@ -171,7 +171,7 @@ function experiments({ fromExperiments = false, extra = [] } = {}) {
   if (existsSync(dir)) for (const f of readdirSync(dir).sort()) if (/\.json(\.gz)?$/.test(f)) group(`${dir}/${f}`);
   if (fromExperiments) {
     for (const f of readdirSync(`${root}experiments`).sort()) {
-      if (/^fuzz1351-.*\.json$/.test(f) && f !== "fuzz1351-smoke.json") add(f.replace(/\.json$/, ""), readJson(`${root}experiments/${f}`));
+      if (/^fuzz1351-.*\.json$/.test(f) && !/^fuzz1351-smoke/.test(f) && !/-shrink\d+\.json$/.test(f)) add(f.replace(/\.json$/, ""), readJson(`${root}experiments/${f}`));
     }
   }
   for (const p of extra) add(p.replace(/^.*\//, "").replace(/\.json(\.gz)?$/, ""), readJson(p.startsWith("/") ? p : `${root}${p}`));
@@ -216,6 +216,9 @@ function readFactors(fns, problems, write) {
     }
     entry.groups = groups;
     if (old.groupsEdited) entry.groupsEdited = true;
+    // the combinations R refuses (a person's, kept): not required, and no row of an array has one (scripts/fuzz-array.mjs)
+    if (old.forbidden !== undefined) entry.forbidden = old.forbidden;
+    f.forbidden = old.forbidden ?? [];
     if (!write && file.old !== undefined && file.old[f.name] === undefined) problems.push(`${FACTORS}/${f.area}.json has no ${f.name} (run --write-factors)`);
     f.groups = groups;
     f.tuples = factorTuples(f.factors, groups);
@@ -233,6 +236,7 @@ function readFactors(fns, problems, write) {
         ...(e.axesEdited ? ['"axesEdited": true'] : []),
         `"groups": ${JSON.stringify(e.groups)}`,
         ...(e.groupsEdited ? ['"groupsEdited": true'] : []),
+        ...(e.forbidden ? [`"forbidden": ${JSON.stringify(e.forbidden)}`] : []),
       ];
       return `    ${JSON.stringify(name)}: {\n      ${extra.join(",\n      ")},\n      "factors": {${fs.length ? `\n  ${fs.join(",\n  ")}\n      ` : ""}}\n    }`;
     });
@@ -280,9 +284,11 @@ function readExempt(fns, problems) {
     if (!fns.get(item.fn)?.axes.includes(item.axis)) problems.push(`exempt.json axes: ${item.axis} does not apply to ${item.fn}`);
     out.axes.set(`${item.fn} ${item.axis}`, item.reason);
   }
-  // a combination of levels ("*": any level of that factor) left out of the pairs and triples that contain it
-  for (const item of ex.combos ?? []) {
-    needReason("combos", item);
+  // a combination of levels ("*": any level of that factor) left out of the pairs and triples that contain it; the
+  // forbidden combinations of the factors files (R refuses them) are such items too
+  const forbidden = [...fns.values()].flatMap((f) => (f.forbidden ?? []).map((x) => ({ fn: f.name, levels: x.levels, reason: x.reason, from: "forbidden" })));
+  for (const item of [...(ex.combos ?? []), ...forbidden]) {
+    needReason(item.from ?? "combos", item);
     const f = fns.get(item.fn);
     const want = Object.entries(item.levels ?? {}).map(([name, level]) => {
       const i = f?.factors.findIndex((x) => x.name === name) ?? -1;
@@ -457,12 +463,14 @@ export function coverage(options = {}) {
         }
         hit(exp, key, value, valueMap);
       }
-      // the input's names that are keys of the export (data given in the options object)
+      // the input's names that are keys of the export (data given in the options object), also one level down (an
+      // argument given as an object of keys: powerEpiInt's covariates)
       const f = fns.get(t.export);
-      for (const k of Object.keys(c.input ?? {})) {
+      const inputs = Object.entries(c.input ?? {}).flatMap(([k, v]) => [[k, v], ...(isPlainObject(v) ? Object.entries(v) : [])]);
+      for (const [k, v] of inputs) {
         if (f.keys.includes(camel(k)) && !(k in (c.opts ?? {}))) {
           inc(count.keys, `${t.export} ${camel(k)}`);
-          given[camel(k)] = c.input[k];
+          given[camel(k)] = v;
         }
       }
       const axes = Array.isArray(c.axes) ? c.axes : inferAxes(c);

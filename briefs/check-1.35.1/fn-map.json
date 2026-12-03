@@ -21,6 +21,8 @@
   },
   "functions": {
     "var": { "export": "variance" },
+    "powerEpiInt": { "export": "powerEpiInt" },
+    "ssizeEpiInt": { "export": "ssizeEpiInt" },
     "rank": { "export": "rank", "options": { "na.last": { "to": "naLast", "values": { "true": "last", "false": "first" } } } },
     "cov": { "export": "cov" },
     "cov.matrix": { "export": "cov" },

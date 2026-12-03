@@ -1,6 +1,7 @@
 // The sample of experiments/fuzz1351-lib.R (1.35.1, briefs/check-1.35.1.ja.md section 3): t.test and wilcox.test on
-// the rows of a covering array of their options and four input axes (experiments/fuzz1351-smoke.R), read from the
-// experiment's output (no fixture: it shows that the parts work and is the example of scripts/fuzz-shrink.mjs).
+// the rows of the covering arrays of their options and four input axes (experiments/fuzz1351-smoke.R, the arrays made
+// by scripts/fuzz-array.mjs), read from the experiment's output (no fixture: it shows that the parts work and is the
+// example of scripts/fuzz-shrink.mjs).
 import { describe, expect, it } from "vitest";
 import { tTest, wilcoxTest } from "../src/entries/tests.js";
 import { checkFuzz, nums, type FuzzCall, type KnownFuzz } from "./helpers/fuzz.js";
@@ -23,17 +24,11 @@ const CALLS: Record<string, FuzzCall> = {
   "wilcox.test": { call: (i, o) => ht(wilcoxTest(nums(i.x), nums(i.y), o)) },
 };
 
-// The kind found by this sample, shrunk by scripts/fuzz-shrink.mjs (case 80: experiments/fuzz1351-smoke-shrink80.R) to
-// the factors paired, confInt, @ties and @smallN: d = x - y = (2, 2, -6), so with ties and n = 3 the normal
-// approximation cannot reach the level; R gives the interval (-6, Inf), the smallest Walsh average and Inf, rStats.js
-// (-Inf, Inf). Not investigated in P0 (to be sorted out in P4 as section 4 says).
-const KNOWN: KnownFuzz[] = [
-  {
-    fn: "wilcox.test",
-    when: (c) => c.factors?.paired === "true" && c.factors.confInt === "true" && c.factors["@ties"] === "yes" && c.factors["@smallN"] === "yes",
-    reason: "NEW-smoke-1: paired, conf.int, ties and n <= 5: R's lower limit is the smallest Walsh average where rStats.js gives -Inf",
-  },
-];
+// P0's array of this sample (made in R then) had the case x = (12, 8, 4), y = (10, 6, 10), paired, conf.int, two.sided:
+// d = x - y = (2, 2, -6) has ties, so R 4.6 takes the exact conditional interval, whose lower end R puts where
+// P(V > v) <= alpha' (a strict tail) and so never at -Inf: R (-6, Inf), rStats.js (-Inf, Inf). That is D0078 (an
+// error of R, already in the database of differences); the arrays of scripts/fuzz-array.mjs do not make that case.
+const KNOWN: KnownFuzz[] = [];
 
 describe("fuzz1351-smoke: t.test and wilcox.test on a covering array", () => {
   it("matches R on every case", () => {

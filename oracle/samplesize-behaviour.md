@@ -462,7 +462,10 @@ What the output shows (each matched by rStats.js's implementation):
   2 to 5 looks).
 - Futility boundary (non-binding; the efficacy boundary does not change) `θ sqrt(t_k) − (θ − b_K) t_k^(-delta.fb)`,
   equal to the efficacy boundary at the last look (Pampallona and Tsiatis); found from clinfun's three-look output
-  (0.726, 1.465, 2.023 reproduced by hand to 1e-5). Two-sided it is on |Z|, and a bound at or below 0 is shown as -Inf.
+  (0.726, 1.465, 2.023 reproduced by hand to 1e-5). Two-sided, a bound above 0 is on Z itself (a statistic below it
+  stops, however far below 0: clinfun's designs reach their power with that rule and not with a bound on |Z|, which
+  1.35.0 took; experiments/check1351-power-gsd1.R and -gsd2.R, 1.35.1), and a bound at or below 0 does not stop and is
+  shown as -Inf.
 - The drift θ gives the power for crossing the upper boundary (the fixed design's θ is z_{α/2} + z_β exactly: the
   lower boundary's power is not counted).
 - Sample sizes (totals of both arms; the help says "per arm" but the numbers are totals): normal θ² sd² (1 + 1/r)(1 +
