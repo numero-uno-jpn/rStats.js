@@ -224,7 +224,9 @@ R 4.6.2、lme4 2.0-6、Matrix 1.7-6。乱数の実験と oracle は x86_64 の R
 - `node scripts/api-ja-extract.mjs`: 未訳 0・stale 0 (mixed-models.json の新しい 39 項目と更新 3 項目を訳した)。
 - `node scripts/option-keys.mjs --write`: 生成ブロックは手書きと一致 (変更 0)。
 - `docs/r-functions.md`・`docs/ja/r-functions.md` を再生成 (日本語の説明は `docs/ja/r-functions.json` に追加)。
-- 全体の `npx vitest run`: (下のコミットの一覧のあとに結果を追記)
+- 全体の `npx vitest run`: 805 ファイル中 804 通過、8181 試験通過・34 skip。落ちるのは `test/demo.test.ts` の
+  「`bootMerLmer` is not new in CHANGELOG.md's Unreleased section」の 1 件だけ (NOT_IN_DEMO_YET に足した新しい export が
+  CHANGELOG にまだ無いため。CHANGELOG は変えない指示なので統合で通る)。
 
 ## 10. コミットの一覧 (dev/mixed-1.35)
 
@@ -233,4 +235,6 @@ R 4.6.2、lme4 2.0-6、Matrix 1.7-6。乱数の実験と oracle は x86_64 の R
 176b58b5 1.35.0 mixed: simulateGlmer for the inverse.gaussian family (Michael, Schucany & Haas's generator; normals then uniforms, not verified against statmod, which the oracle lacks)
 f819e045 1.35.0 mixed: simulateLmer and simulateGlmer with newdata, newparams and allowNewLevels (R's random stream, checked against lme4 2.0-6; binomial sizes from newdata)
 c81e5618 1.35.0 mixed: edge cases (R's NA for fewer than two replicates, R's errors for nsim 0 and newdata without rows); glmer profiles minimise with the analytic gradient and the fixed effects in units of their standard errors (10 times faster; a predictor in units of 1e150 no longer fails)
+bc1cdbb5 1.35.0 mixed: the behaviour documents' 1.35.0 sections and Choices (decided as recommended, awaiting the user), the record of the experiments, the TSDoc of confint's new methods, the Japanese API translations, the report
+(この報告の追記のコミット)
 ```
