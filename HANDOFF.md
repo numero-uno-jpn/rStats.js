@@ -45,6 +45,11 @@ API なし。作業中の名前 fuzz135・check135・dev/check-1.35 はそのま
   4 分野がそろったら統合: CHANGELOG は新しい「## Unreleased」に 1.35.0、1.34.1 の節は版の見出しへ (demo.test が Unreleased の
   節で新しい export を探す)。各分野の報告に差異 DB・CHANGELOG・README・ROADMAP の英日の案がある。作業ツリーの node_modules は
   本体への symlink で git の追跡外に見えるので `git add -A` をしない。
+- 続き (離席中): metafor の rma.mv の構造 (R・空間・CAR・GEN・sparse、gcd 以外) が完了し、統合 dev/features-1.35 に emmeans・混合・
+  metafor (2 回)・診断 (生存・診断の精度・ph2single) を merge 済み (`533182d5`)。動いているもの: 診断の続き (mcr・TOSTER を
+  ALLOWED_PACKAGES に足して実装 (推奨どおり、ユーザーの確認待ち)、欠測 ICC を /tests の小さな REML で、一致限界を論文の式で、
+  検出力の残り; 作業ツリー wt/diag) と、残った誤りの修正 (glmer の頑健さ BUG-mixed-1・BUG-metafor-1・BUG-14、BUG-emmeans-1、
+  BUG-diag-2; 作業ツリー wt/fixes、dev/fixes-1.35)。終わったら統合し、差異 DB・CHANGELOG・README・ROADMAP・デモの例を書く。
 - 分野ごとの指示書 `briefs/check-1.35.ja.md`。エージェントの報告は `briefs/check-1.35/<area>-done.ja.md`。
   - 動いている (2026-12-03): models (lm/glm、種 135002)、survival (種 135003)。
   - 次: meta (135004)、descriptive + distributions (135005)、その後 emmeans/混合 (135006)、実データ (135007)。
