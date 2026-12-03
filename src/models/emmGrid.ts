@@ -848,6 +848,8 @@ export interface EmmGrid {
    * factor) and the model's variables averaged over the observations (for R's note on interactions)
    */
   counterfactuals?: { vars: string[]; actual: Record<string, string>; averaged: string[] };
+  /** @internal The factors of a multivariate response (rep.meas, or those of multLevs) */
+  multVars?: string[];
 }
 
 /**
@@ -1254,6 +1256,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   if (options.df !== undefined) g.df = options.df;
   if (options.type !== undefined) g.type = options.type;
   if (options.biasAdjust !== undefined) g.biasAdjust = options.biasAdjust;
+  if (multVars !== undefined) g.multVars = multVars;
   if (nuisance.length > 0) g = averageOut(g, nuisance, options.wtNuis ?? "equal");
   // (`regrid`: the grid's predictions back-transformed before any averaging, as R; 1.34.1, BUG-emmixed-1: it was
   // accepted and ignored)

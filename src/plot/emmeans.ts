@@ -21,7 +21,7 @@ const EMM_PLOT_DATA_KEYS = ["level", "type", "adjust"] as const;
  *
  * @category Plot data
  */
-export interface EmmipDataOptions extends EmmeansOptions {
+export interface EmmipDataOptions extends Omit<EmmeansOptions, "adjust"> {
   /** Add the confidence limits `LCL` and `UCL`. Default false. */
   CIs?: boolean;
   /** The confidence level. Default 0.95. */

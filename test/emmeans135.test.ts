@@ -6,8 +6,9 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { glm, lm } from "../src/index.js";
 import { glmer, lmer } from "../src/entries/mixed.js";
+import { manova } from "../src/entries/multivariate.js";
 import {
-  contrast, emmConfint, emmeans, emmSummary, emmTest, regrid, refGrid, type EmmSummary,
+  contrast, emmConfint, emmeans, emmSummary, emmTest, emtrends, jointTests, pairs, regrid, refGrid, type EmmSummary,
 } from "../src/entries/emmeans.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/emmeans135.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -167,5 +168,109 @@ describe("bias.adjust and sigma (log135 1)", () => {
     expectTable(emmSummary(m2, { type: "response", biasAdjust: true }), o.glmer_bias_nosigma, 1e-4, { messages: true });
     expect(emmSummary(m2, { type: "response", biasAdjust: true }).warnings).toContain([o.glmer_bias_nosigma.warnings].flat()[0]);
     expectTable(emmSummary(m2, { type: "response", biasAdjust: true, sigma: 1.1 }), o.glmer_bias, 1e-4, { messages: true });
+  });
+});
+
+describe("two-sided specs (log135 2.1)", () => {
+  const o = fx.specs;
+  const f1 = lm("y ~ G * H + z", d);
+  /** R's emm_list: the names and each element's table */
+  const expectList = (l: Record<string, any>, ref: any, tol = 1e-12, pTol = 1e-14): void => {
+    expect(ref.error).toBeUndefined();
+    expect(Object.keys(l)).toEqual(ref.value.names);
+    for (const name of ref.value.names) expectTable(emmSummary(l[name]), { value: ref.value.items[name] }, tol, { pTol, messages: true, columns: true });
+  };
+  it("pairwise, revpairwise with by, trt.vs.ctrl, poly, eff, consec (mvt), dunnett, mean_chg, identity, del.eff, trt.vs.ctrlk", () => {
+    // (tukey: R's ptukey to about 1e-9)
+    expectList(emmeans(f1, "pairwise ~ G"), o.pairwise, 1e-12, 1e-9);
+    expectList(emmeans(f1, "revpairwise ~ G | H"), o.revpairwise_by, 1e-12, 1e-9);
+    expectList(emmeans(f1, "poly ~ G"), o.poly);
+    expectList(emmeans(f1, "eff ~ G"), o.eff);
+    expectList(emmeans(f1, "identity ~ G"), o.identity);
+    expectList(emmeans(f1, "del.eff ~ G"), o.del_eff);
+    // (dunnettx: exact here, R's approximation, Choice 5; mvt: R's Monte Carlo, Choice 4)
+    expectList(emmeans(f1, "trt.vs.ctrl ~ G | H"), o.trt_by, 1e-12, 0.02);
+    expectList(emmeans(f1, "dunnett ~ G"), o.dunnett, 1e-12, 0.02);
+    expectList(emmeans(f1, "trt.vs.ctrlk ~ G"), o.trt_ctrlk, 1e-12, 0.02);
+    expectList(emmeans(f1, "consec ~ G * H"), o.consec_two, 1e-12, 3e-3);
+    expectList(emmeans(f1, "mean_chg ~ G"), o.mean_chg, 1e-12, 3e-3);
+  });
+  it("adjust and by given as options; the overall mean; the means' adjust", () => {
+    expectList(emmeans(f1, "pairwise ~ G", { adjust: "sidak" }), o.pairwise_adjust);
+    expectList(emmeans(f1, "pairwise ~ G", { by: "H" }), o.pairwise_by_arg, 1e-12, 1e-9);
+    const one = emmeans(f1, "pairwise ~ 1");
+    expectTable(emmSummary(one.emmeans), { value: o.pairwise_one.value.items.emmeans }, 1e-12, { messages: true });
+    expect(o.pairwise_one.value.items.contrasts.table[0].contrast).toBe("(nothing)");
+    expect(one.contrasts.linfct.length).toBe(0);
+  });
+  it("emtrends, glm with type response; an unknown method", () => {
+    const t = emtrends(f1, "pairwise ~ G", { var: "z" });
+    expect(Object.keys(t)).toEqual(o.trend.value.names);
+    expectTable(emmSummary(t.emtrends), { value: o.trend.value.items.emtrends }, 1e-9, { messages: true });
+    expectList(emmeans(glm("cnt ~ G + H", d, { family: "poisson" }), "pairwise ~ G", { type: "response" }), o.glm_pairs_resp, 1e-9, 1e-9);
+    expectList(emmeans(glm("cnt ~ G + H", d, { family: "poisson" }), "pairwise ~ G"), o.glm_pairs, 1e-9, 1e-9);
+    expect(o.unknown.error).toMatch(/nosuchmethod/);
+    expect(() => emmeans(f1, "nosuchmethod ~ G" as any)).toThrow(/nosuchmethod/);
+  });
+});
+
+describe("multLevs (log135 2.2)", () => {
+  const o = fx.specs;
+  const fm = manova("cbind(y, y2, y3, y4) ~ G", d);
+  const ml = { T: ["A", "B"], U: ["a", "b"] };
+  it("the grid: the factors after the model's, the first fastest, the frequencies of G", () => {
+    const rg = refGrid(fm, { multLevs: ml });
+    const ref = o.mlm_rg_grid.value as any[];
+    for (const c of ["G", "T", "U"]) expect(rg.grid[c]).toEqual(ref.map((r) => r[c]));
+    expect(rg.weights).toEqual(ref.map((r) => r[".wgt."]));
+    expectTable(emmSummary(rg, { infer: [false, false] }), o.mlm_rg, 1e-12);
+  });
+  it("means, by, contrasts, interaction contrasts, joint tests", () => {
+    expectTable(emmSummary(emmeans(fm, "T", { multLevs: ml })), o.mlm_T, 1e-12, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(fm, "~ T | U", { multLevs: ml })), o.mlm_T_U, 1e-12, { messages: true });
+    expectTable(emmSummary(emmeans(fm, "~ G * T", { multLevs: ml })), o.mlm_G_T, 1e-12, { messages: true });
+    expectTable(emmSummary(pairs(emmeans(fm, "~ T | U * G", { multLevs: ml }))), o.mlm_pairs, 1e-12, { pTol: 1e-14 });
+    expectTable(emmSummary(contrast(emmeans(fm, "~ T * U", { multLevs: ml }), "eff", { interaction: "consec" })), o.mlm_int, 1e-12, { pTol: 1e-14, messages: true });
+    // (R's joint_tests rounds F to three decimals, Choice 8)
+    const jt = jointTests(fm, { multLevs: ml });
+    expectTable(jt, o.mlm_joint, 1e-12, { skip: ["F.ratio"], pTol: 1e-12 });
+    (o.mlm_joint.value.table as any[]).forEach((r, i) => expect(Math.abs((jt.data["F.ratio"]![i] as number) - r["F.ratio"])).toBeLessThan(5e-4));
+  });
+  it("one factor renames the levels; three factors; numeric levels", () => {
+    expectTable(emmSummary(emmeans(fm, "~ time | G", { multLevs: { time: ["t1", "t2", "t3", "t4"] } })), o.mlm_one, 1e-12, { messages: true });
+    const fm6 = manova("cbind(y, y2, y3, y4, cnt, z) ~ G", d);
+    expectTable(emmSummary(emmeans(fm6, "~ T | U * V", { multLevs: { T: ["A", "B"], U: ["a", "b", "c"], V: ["v"] } })), o.mlm3, 1e-12, { messages: true });
+    const rg3 = refGrid(fm6, { multLevs: { T: ["A", "B"], U: ["a", "b", "c"] } });
+    expect(rg3.grid.U).toEqual((o.mlm3_rg.value as any[]).map((r) => r.U));
+    expect(refGrid(fm, { multLevs: { T: [1, 2], U: [3, 4] } }).grid.T).toEqual((o.mlm_numeric.value as any[]).map((r) => r.T));
+  });
+  it("errors: a wrong number of levels (R's error), with multName (R renames the first factor), a model variable's name (R: an empty grid)", () => {
+    expect(o.mlm_wrong.error).toMatch(/different length/);
+    expect(() => refGrid(fm, { multLevs: { T: ["A", "B"], U: ["a", "b", "c"] } })).toThrow(/multLevs/);
+    expect(() => refGrid(fm, { multLevs: { T: ["A", "B", "C"] } })).toThrow(/multLevs/);
+    expect((o.mlm_with_names.value as any[])[0].resp).toBe("A");
+    expect(() => refGrid(fm, { multLevs: ml, multName: "resp" })).toThrow(/multName/);
+    expect(o.mlm_dup.value).toEqual([]);
+    expect(() => refGrid(fm, { multLevs: { G: ["A", "B"], U: ["a", "b"] } })).toThrow(/variable of the model/);
+    expect(() => refGrid(lm("y ~ G", d), { multLevs: ml })).toThrow(/multivariate/);
+  });
+  it("jointTests of a multivariate response: the terms ordered by degree (fix of 1.23.0)", () => {
+    const jt = jointTests(manova("cbind(y, y2) ~ G * H", d));
+    expect(jt.data["model term"]).toEqual(fx.cf.mlm_joint_order.value.map((r: any) => r["model term"]));
+    expectTable(jt, fx.cf.mlm_joint_order, 1e-12, { skip: ["F.ratio"], pTol: 1e-12 });
+  });
+});
+
+describe("sigma given to the grid; kept or not (log135 2.3)", () => {
+  const o = fx.specs;
+  const f3 = lm("log(y) ~ G + H + z", d);
+  it("refGrid's sigma; pairs and regrid drop it (R's warning); poisson's sigma given; emtrends has no transformation", () => {
+    expectTable(emmSummary(emmeans(f3, "G", { sigma: 0.5 }), { type: "response", biasAdjust: true }), o.rg_sigma, NUM_DERIV, { messages: true });
+    expectTable(emmSummary(pairs(emmeans(f3, "G", { sigma: 0.5 })), { type: "response", biasAdjust: true }), o.rg_sigma_pairs, 1e-12, { pTol: 1e-9, messages: true, warnings: true });
+    expectTable(emmSummary(pairs(emmeans(f3, "G", { type: "response", biasAdjust: true }))), o.rg_bias_pairs, 1e-12, { pTol: 1e-9, messages: true, warnings: true });
+    expectTable(emmSummary(regrid(emmeans(f3, "G"), { transform: "log" }), { type: "response", biasAdjust: true }), o.rg_bias_regrid_log, 1e-12, { messages: true, warnings: true });
+    expectTable(emmSummary(regrid(emmeans(f3, "G"), { biasAdjust: true }), { type: "response", biasAdjust: true }), o.rg_bias_regrid_twice, NUM_DERIV, { messages: true, warnings: true });
+    expectTable(emmSummary(emmeans(glm("cnt ~ G + H", d, { family: "poisson" }), "G", { sigma: 0.5 }), { type: "response", biasAdjust: true }), o.rg_sigma_pois, NUM_DERIV, { messages: true });
+    expectTable(emmSummary(emtrends(f3, "G", { var: "z" }), { type: "response", biasAdjust: true }), o.rg_bias_emtrends, 1e-9, { messages: true, warnings: true });
   });
 });

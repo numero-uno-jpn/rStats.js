@@ -25,6 +25,8 @@ export {
   emmTest,
   type EmmWeights,
   type EmmeansOptions,
+  type EmmList,
+  type EmtrendsList,
   type ContrastMethod,
   type ContrastOptions,
   type EmmSummaryOptions,

@@ -36,6 +36,53 @@ export interface EmmeansOptions extends RefGridOptions {
   by?: string | readonly string[];
   /** The weights of the averaging. Default "equal". */
   weights?: EmmWeights;
+  /**
+   * The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula
+   * (`"pairwise ~ A"`), else of the means (as R's `adjust` given to emmeans).
+   */
+  adjust?: string;
+}
+
+/**
+ * The result of {@link emmeans} with a two-sided formula `"method ~ specs"` (R's emm_list): the means and their
+ * contrasts by the method.
+ *
+ * @category Estimated marginal means
+ */
+export interface EmmList {
+  /** The estimated marginal means. */
+  emmeans: EmmGrid;
+  /** Their contrasts (`contrast(emmeans, method)`). */
+  contrasts: EmmGrid;
+}
+
+/**
+ * The result of {@link emtrends} with a two-sided formula `"method ~ specs"` (R's emm_list): the trends and their
+ * contrasts by the method.
+ *
+ * @category Estimated marginal means
+ */
+export interface EmtrendsList {
+  /** The trends. */
+  emtrends: EmmGrid;
+  /** Their contrasts (`contrast(emtrends, method)`). */
+  contrasts: EmmGrid;
+}
+
+const CONTRAST_METHODS: readonly ContrastMethod[] = ["pairwise", "revpairwise", "trt.vs.ctrl", "trt.vs.ctrl1", "trt.vs.ctrlk", "dunnett", "consec", "poly", "eff", "del.eff", "mean_chg", "identity"];
+
+/**
+ * The contrast method of a two-sided formula "method ~ specs" (log135 2.1) and its right-hand side, or undefined for
+ * one-sided specs
+ */
+function twoSidedSpecs(fn: string, specs: string | readonly string[]): { method: ContrastMethod; rhs: string } | undefined {
+  if (typeof specs !== "string") return undefined;
+  const k = specs.indexOf("~");
+  if (k < 0) return undefined;
+  const lhs = specs.slice(0, k).trim();
+  if (lhs === "") return undefined;
+  if (!(CONTRAST_METHODS as readonly string[]).includes(lhs)) throw new RangeError(`${fn}: unknown contrast method '${lhs}' on the left of the formula (${CONTRAST_METHODS.join(", ")})`);
+  return { method: lhs as ContrastMethod, rhs: specs.slice(k) };
 }
 
 /** Parses specs: "A", "~ A", "~ A * B | C", ["A", "B"], "~ 1" */
@@ -43,7 +90,7 @@ function parseSpecs(fn: string, specs: string | readonly string[]): { specs: str
   if (Array.isArray(specs)) return { specs: [...specs], by: [] };
   let s = (specs as string).trim();
   if (s.startsWith("~")) s = s.slice(1).trim();
-  else if (s.includes("~")) throw new RangeError(`${fn}: two-sided specs are not supported; use contrast() on the result`);
+  else if (s.includes("~")) throw new RangeError(`${fn}: a two-sided formula is not allowed here`);
   const [left, right] = s.split("|");
   const names = (t: string | undefined): string[] => (t === undefined ? [] : t.split(/[*:+]/).map((x) => x.trim()).filter((x) => x !== "" && x !== "1"));
   return { specs: names(left), by: names(right) };
@@ -79,11 +126,14 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
  * `by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or
  * a formula `"~ A"`, `"~ A * B"`, `"~ A | B"` (B the `by` variable), `"~ 1"` (the overall mean). The summaries
  * ({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and
- * {@link pairs} compare them.
+ * {@link pairs} compare them. A two-sided formula `"pairwise ~ A"` (any method of {@link contrast} on the left) gives
+ * the means and their contrasts together ({@link EmmList}, R's emm_list).
  *
  * Weights: "equal" (default), "proportional" (the frequencies of the combinations averaged over), "outer" (the
  * product of each factor's marginal frequencies), "cells" (the cell frequencies of each mean), "flat" (the cells with
- * data equally) or a vector, one weight per combination averaged over. Equivalent to `emmeans::emmeans()` in R.
+ * data equally) or a vector, one weight per combination averaged over. On a counterfactual grid (the option
+ * `counterfactuals`) the weights are always the cells' and the counterfactual variables outside `specs` are kept at
+ * their actual levels, as R. Equivalent to `emmeans::emmeans()` in R.
  *
  * @param object A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or
  *   coxme), the result of {@link emmprep}, or a grid ({@link refGrid}, an earlier result).
@@ -100,9 +150,45 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
  *
  * @category Estimated marginal means
  */
-export function emmeans(object: object, specs: string | readonly string[], options: EmmeansOptions = {}): EmmGrid {
+export function emmeans(object: object, specs: `~${string}` | readonly string[], options?: EmmeansOptions): EmmGrid;
+/**
+ * Estimated marginal means and their contrasts, with a two-sided formula `"method ~ specs"` or `"method ~ specs | by"`
+ * (R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the
+ * method on the left; `adjust` is the contrasts' default adjustment.
+ *
+ * @example
+ * ```ts
+ * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
+ * const { emmeans: means, contrasts } = emmeans(lm("y ~ g", d), "pairwise ~ g");
+ * emmSummary(contrasts).data.contrast; // ["a - b", "a - c", "b - c"]
+ * ```
+ */
+export function emmeans(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList;
+/**
+ * Estimated marginal means of the variables named in `specs` (see the first form).
+ *
+ * @example
+ * ```ts
+ * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
+ * emmSummary(emmeans(lm("y ~ g", d), "g")).data.emmean; // [6, 7.5, 10.5]
+ * ```
+ */
+export function emmeans(object: object, specs: string | readonly string[], options?: EmmeansOptions): EmmGrid;
+export function emmeans(object: object, specs: string | readonly string[], options: EmmeansOptions = {}): EmmGrid | EmmList {
   checkOptions(options, EMMEANS_KEYS, "emmeans"); // generated: option-keys.mjs
   const fn = "emmeans";
+  const two = twoSidedSpecs(fn, specs);
+  if (two !== undefined) {
+    const { adjust, ...rest } = options;
+    const means = emmeansOf(fn, object, two.rhs, rest);
+    return { emmeans: means, contrasts: contrast(means, two.method, adjust === undefined ? {} : { adjust }) };
+  }
+  const out = emmeansOf(fn, object, specs, options);
+  return options.adjust === undefined ? out : { ...out, adjust: options.adjust };
+}
+
+/** emmeans with one-sided specs */
+function emmeansOf(fn: string, object: object, specs: string | readonly string[], options: EmmeansOptions): EmmGrid {
   // (the nesting of a grid is fixed when it is built from the fit: given with a grid it would be ignored, Choice 17)
   if (isEmmGrid(object) && options.nesting !== undefined) throw new RangeError(`${fn}: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid`);
   const g = isEmmGrid(object) ? object : buildGrid(fn, object, options);
@@ -116,15 +202,26 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   // (a nested factor carries its grouping factors along, after specs and by; log124 2.4)
   for (let i = 0; i < target.length; i++) for (const gr of nest[target[i]!] ?? []) if (!target.includes(gr)) target.push(gr);
   const overall = target.length === 0;
-  const w = options.weights ?? "equal";
+  const cf = g.counterfactuals;
+  // (a counterfactual grid: cells weights whatever is given, as R's documentation; log135 3.1)
+  const w = cf !== undefined ? "cells" : options.weights ?? "equal";
   if (nested && typeof w !== "string") throw new RangeError(`${fn}: a vector of weights is not supported with nested factors`);
   const ovars = g.variables.filter((v) => !target.includes(v.name));
   // the averaging: in one stage, or with nesting in stages (log124 2.6, 2b.1): first the factors averaged over that
   // group no other averaged factor, then their grouping factors, ...
   let cur = g;
+  if (cf !== undefined) {
+    // the counterfactual variables outside the means stay at their actual levels: the rows where a counterfactual
+    // variable not among the means differs from its "actual_" factor are left out (R's documentation; log135 3.2)
+    const pairsOut = Object.entries(cf.actual).filter(([v, a]) => !target.includes(v) && g.grid[v] !== undefined && g.grid[a] !== undefined);
+    if (pairsOut.length > 0) {
+      const keep = g.linfct.map((_, r) => r).filter((r) => pairsOut.every(([v, a]) => String(g.grid[v]![r]) === String(g.grid[a]![r])));
+      cur = subsetRows(g, keep);
+    }
+  }
   const order: string[] = [];
   if (!nested) {
-    cur = averageStage(fn, g, target, w);
+    cur = averageStage(fn, cur, target, w);
     order.push(...ovars.map((v) => v.name));
   } else {
     let remaining = ovars.map((v) => v.name);
@@ -142,7 +239,9 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   // R's message: a variable averaged over that interacts with one of the means' variables
   const averaged = ovars.filter((v) => g.variables.length > 0 && v.levels.length > 1).map((v) => v.name);
   const messages: string[] = [];
-  if (!g.regridded && averaged.some((a) => g.model.terms.some((t) => t.variables.includes(a) && t.variables.some((x) => target.includes(x))))) {
+  // (a counterfactual grid: the model's variables averaged over the observations too; log135 3.3)
+  if (cf !== undefined) averaged.push(...cf.averaged);
+  if ((!g.regridded || cf !== undefined) && averaged.some((a) => g.model.terms.some((t) => t.variables.includes(a) && t.variables.some((x) => target.includes(x))))) {
     messages.push("NOTE: Results may be misleading due to involvement in interactions");
   }
   // the variables averaged over that have more than one value: factors, and covariates given several values in `at`
@@ -171,6 +270,17 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   else result.nesting = keptNest;
   delete result.rowFam;
   return result;
+}
+
+/** Some rows of a grid */
+function subsetRows(g: EmmGrid, rows: readonly number[]): EmmGrid {
+  return {
+    ...g,
+    grid: Object.fromEntries(Object.entries(g.grid).map(([n, c]) => [n, rows.map((r) => c[r]!)])),
+    weights: rows.map((r) => g.weights[r]!),
+    offset: rows.map((r) => g.offset[r]!),
+    linfct: rows.map((r) => g.linfct[r]!),
+  };
 }
 
 /** The entries of a nesting whose factor and grouping factors are all among some variables */
@@ -1402,9 +1512,13 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   const seen = new Map<string, string[]>();
   /** The variables of the model term of each set of grid variables (its covariates and `by` variables too) */
   const termOfVars = new Map<string[], readonly string[]>();
-  const mult = g.model.responses === undefined ? undefined : g.variables[g.variables.length - 1]!.name;
-  // (a multivariate response: its factor and its interactions with each term, after the terms, log 6.4)
-  const terms = mult === undefined ? g.model.terms : [...g.model.terms, { label: mult, variables: [mult] }, ...g.model.terms.map((t) => ({ label: `${t.label}:${mult}`, variables: [...t.variables, mult] }))];
+  // (a multivariate response: the terms of (model terms) * M1 * M2 ... for its factors M (one, or those of multLevs),
+  // ordered by their number of variables, as R's terms of such a formula: log 6.4, log135 3.5; 1.35.0, the order of
+  // G * H with one factor was G, H, G:H, rep.meas, ... and is G, H, rep.meas, G:H, ...)
+  const multNames = (g.multVars ?? []).filter((m) => g.variables.some((v) => v.name === m));
+  let terms = g.model.terms;
+  for (const m of multNames) terms = [...terms, { label: m, variables: [m] }, ...terms.map((t) => ({ label: `${t.label}:${m}`, variables: [...t.variables, m] }))];
+  if (multNames.length > 0) terms = terms.map((t, i) => ({ t, i })).sort((a, b) => a.t.variables.length - b.t.variables.length || a.i - b.i).map((x) => x.t);
   for (const t of terms) {
     const vars = g.variables.map((v) => v.name).filter((n) => t.variables.includes(n) && !by.includes(n));
     if (vars.length === 0 || !vars.every((v) => multi.includes(v))) continue;
@@ -1643,15 +1757,15 @@ import { evalExpr, parseExpr, exprVariables, type Expr } from "./formulaExpr.js"
 // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
 import { checkOptions } from "../internal/checkOptions.js";
 const EMMEANS_KEYS = /* @__PURE__ */ new Set([
-  "by", "weights", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid",
-  "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
+  "by", "weights", "adjust", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
+  "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
 ]);
 const CONTRAST_KEYS = ["by", "adjust", "ref", "reverse", "interaction", "simple", "exclude", "include"] as const;
 const PAIRS_KEYS = ["by", "adjust", "ref", "reverse", "simple", "exclude", "include"] as const;
 const EMTRENDS_KEYS = /* @__PURE__ */ new Set([
   "var", "deltaVar", "maxDegree", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
   "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals", "by",
-  "weights",
+  "weights", "adjust",
 ]);
 const JOINT_TESTS_KEYS = /* @__PURE__ */ new Set([
   "by", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid", "multName",
@@ -1682,7 +1796,8 @@ function exprSlope(e: Expr, name: string, x: number, h: number): number {
 /**
  * Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable,
  * by difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's
- * `emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes. Equivalent to `emmeans::emtrends()` in R.
+ * `emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula
+ * `"pairwise ~ A"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.
  *
  * @param fit A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or
  *   the result of {@link emmprep}.
@@ -1698,9 +1813,44 @@ function exprSlope(e: Expr, name: string, x: number, h: number): number {
  *
  * @category Estimated marginal means
  */
-export function emtrends(fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid {
+export function emtrends(fit: object, specs: `~${string}` | readonly string[], options: EmtrendsOptions): EmmGrid;
+/**
+ * Trends and their contrasts, with a two-sided formula `"method ~ specs"` (R's `emtrends(fit, pairwise ~ A, var)`):
+ * {@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is
+ * the contrasts' default adjustment.
+ *
+ * @example
+ * ```ts
+ * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
+ * emmSummary(emtrends(lm("y ~ g * x", d), "pairwise ~ g", { var: "x" }).contrasts).data.estimate; // [-2]
+ * ```
+ */
+export function emtrends(fit: object, specs: `${string}~${string}`, options: EmtrendsOptions): EmtrendsList;
+/**
+ * Trends over the variables named in `specs` (see the first form).
+ *
+ * @example
+ * ```ts
+ * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
+ * emmSummary(emtrends(lm("y ~ g * x", d), "g", { var: "x" })).data["x.trend"]; // [1, 3]
+ * ```
+ */
+export function emtrends(fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid;
+export function emtrends(fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid | EmtrendsList {
   checkOptions(options, EMTRENDS_KEYS, "emtrends"); // generated: option-keys.mjs
   const fn = "emtrends";
+  const two = twoSidedSpecs(fn, specs);
+  if (two !== undefined) {
+    const { adjust, ...rest } = options;
+    const trends = emtrendsOf(fn, fit, two.rhs, rest);
+    return { emtrends: trends, contrasts: contrast(trends, two.method, adjust === undefined ? {} : { adjust }) };
+  }
+  const out = emtrendsOf(fn, fit, specs, options);
+  return options.adjust === undefined ? out : { ...out, adjust: options.adjust };
+}
+
+/** emtrends with one-sided specs */
+function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid {
   if (isEmmGrid(fit)) throw new TypeError(`${fn}: the first argument must be a fitted model (not a grid)`);
   if (typeof options?.var !== "string") throw new TypeError(`${fn}: 'var' (the variable of the trends) is required`);
   const varExpr = parseExpr(options.var);
@@ -1708,7 +1858,7 @@ export function emtrends(fit: object, specs: string | readonly string[], options
   if (vars.length !== 1) throw new RangeError(`${fn}: 'var' must involve exactly one variable`);
   const name = vars[0]!;
   const isPlain = varExpr.t === "name";
-  const { regrid: rg, ...rest } = options;
+  const { regrid: rg, adjust: _adjust, ...rest } = options;
   // (a variable kept as a factor stays one: the trend at each of its values, averaged; log 7.12)
   const g0 = gridOf(fn, fit, rest);
   const v0 = g0.variables.find((v) => v.name === name);
