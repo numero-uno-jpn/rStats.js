@@ -197,7 +197,8 @@ export interface GlmerResult {
   messages: string[];
   /**
    * R's warnings (predictors on very different scales, the response, the fallback of vcov), and rStats.js's warning of
-   * separated data (fitted means of 0 or 1 to double precision: no finite estimates), which lme4 does not give.
+   * separated data (fitted means at 0 or 1 to the precision of the deviance: no finite estimates), which lme4 does not
+   * give.
    */
   warnings: string[];
 }

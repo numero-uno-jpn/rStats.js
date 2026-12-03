@@ -915,9 +915,9 @@
     "ja": "`vcov` の計算方法です。`\"hessian\"` は、(θ, β) における逸脱度のヘッセ行列の逆行列の、\n固定効果のブロックの 2 倍です (nAGQ = 1 で、当てはめが特異でなく、nObs < 10000 かつ\nパラメータが 20 未満の場合の R の既定)。`\"RX\"` は、条件付きモードにおける罰則付き IRLS の σ² (R_X'R_X)⁻¹ です。"
   },
   "GlmerResult.warnings#summary": {
-    "hash": "9312af64f3d2",
-    "en": "R's warnings (predictors on very different scales, the response, the fallback of vcov), and rStats.js's warning of\nseparated data (fitted means of 0 or 1 to double precision: no finite estimates), which lme4 does not give.",
-    "ja": "R の警告です (説明変数の尺度が大きく異なること、応答変数、vcov の代替計算)。それに加えて、分離したデータについての rStats.js の警告です\n(倍精度で 0 または 1 の当てはめ平均: 有限の推定値がない)。lme4 はこの警告を出しません。"
+    "hash": "46e065fa6d42",
+    "en": "R's warnings (predictors on very different scales, the response, the fallback of vcov), and rStats.js's warning of\nseparated data (fitted means at 0 or 1 to the precision of the deviance: no finite estimates), which lme4 does not\ngive.",
+    "ja": "R の警告です (説明変数の尺度が大きく異なること、応答変数、vcov の代替計算)。それに加えて、分離したデータについての rStats.js の警告です\n(逸脱度の精度で 0 または 1 にある当てはめ平均: 有限の推定値がない)。lme4 はこの警告を\n出しません。"
   },
   "GlmerResult.workingResiduals#summary": {
     "hash": "25ecf52704fd",
