@@ -288,9 +288,22 @@ F_all the joint test of all the estimable contrasts of the grid and F_terms that
 r_all > r_terms; R computes it from its F values rounded to 3 decimals; `showconf = FALSE` drops it. Two or more empty
 cells in some models: R fails ("numbers of columns of arguments do not match").
 
-**Comparison arrows (log135 0.6, 3.7).** R's "ad hoc weighted regression" leaves residuals R_i + L_j − e_ij also where
-the documented system has an exact solution, and for well-separated non-significant means its arrows follow the means
-rather than e: not explained (not implemented, Choice 31).
+**Comparison arrows (log135 0.6, 3.7; experiments/feat135-arrows-log.md, "arrows" 1-4).** Found from R's outputs
+(emmeans documents only the aim and "an ad hoc weighted regression"). Within each by group, with the means sorted,
+e_ij the margin of error of the pairwise comparison (the CI half-width of `pairs()` with plot's `adjust`, default
+tukey, at level 1 − `alpha`, on the linear-predictor scale) and d_ij = m_j − m_i: the arrows minimize
+Σ_{i<j} w(d_ij/e_ij) (R_i + L_j − e_ij)² + Σ_i [(L_i − T_i)² + (R_i − T_i)²], T_i = min_j e_ij / 2 (over every other
+mean of the group), with w(x) = [x · max(3, 13 − 20 (x − 1)²)]² (so w(0) = 0: tied means do not count). Then an
+arrow whose tip passes the lowest (highest) mean is set to the end of the range widened by 2% of the range at that
+end (not merely cut there). The left arrows of the means tied with the lowest and the right arrows of those tied with
+the highest are NA (also for means differing by 5e−16). Only the d_ij and e_ij matter (not the individual SEs, not
+the order of the levels); there is no special case for equal e (it is the limit). Each pair whose arrows contradict
+the comparison (significant d > e with R_i + L_j ≥ d, or not significant with R_i + L_j < d) gives the warning
+`Comparison discrepancy in group "g", A - B:\n    Target overlap = t, overlap on graph = o`, t = (e − d)/e and
+o = (R_i + L_j − d)/(R_i + L_j) rounded to 4 decimals, A the level earlier in the grid; a negative arrow stops with
+`Aborted -- Some comparison arrows have negative length!\n(in group "g")`. With `type = "response"` the ends are
+back-transformed (`lcmpl` = h(η − L), `rcmpl` = h(η + R)); `int.adjust` changes only the intervals. Reproduced to
+1e−13 on every case of the three experiments.
 
 # Choices of 1.35.0 (decided by me as recommended, 2026-12-03: 推奨どおりに決めた (ユーザーの確認待ち))
 
@@ -326,12 +339,29 @@ rather than e: not explained (not implemented, Choice 31).
 30. **(confounded)** from the unrounded F values (Choice 8; R's from its rounded ones: up to about 2e−3 in F); df2 that
     of the joint test of all the contrasts (lmer: R's differs, NEW-emmeans-3); shown by default (showconf true), as R.
     Where R fails (two empty cells, scales 1e−300, three factors with three empty cells) rStats.js gives the tests.
-31. **Comparison arrows: not implemented.** R's weights are undocumented ("ad hoc") and its arrows were not reproduced
-    by its documented system (log135 3.7); arrows of another method would not be R's, and emmPlotData's `adjust`
-    already means the intervals' adjustment (R's `int.adjust`), so R's `adjust` of the arrows needs another name. Left
-    for a later version (a proposal in briefs/features-1.35/emmeans-done.ja.md).
+31. **Comparison arrows: implemented by R's rule found from its outputs** (推奨どおりに決めた (ユーザーの確認待ち); replaces "not implemented"; two more
+    designed experiments, feat135-arrows-log.md, found the weights and the targets). emmPlotData's options
+    `comparisons` (default false), `comparisonAdjust` (R's `adjust` of plot; default tukey; a new name because
+    emmPlotData's `adjust` already is R's `int.adjust`) and `alpha` (default 0.05); the columns `lcmpl` and `rcmpl`
+    (NaN for R's NA); R's warnings in `meta.warnings` (a new field, an empty array otherwise) with R's text; a negative
+    arrow throws R's message. (Alternatives: no arrows; arrows of a documented method of our own, which would not be
+    R's.)
+32. **Details of the arrows not fixed by R's outputs** (decided as recommended): (a) a mean is tied with the lowest
+    (highest) when it differs by at most 1e−12 × max(|lowest|, |highest|, range) (R's own tolerance is not known; it
+    treats 5e−16 as a tie); (b) d/e is capped at 1e4 in the weight (w ≤ 9e8) so that the normal equations stay well
+    conditioned (R's arrows were seen up to d/e = 20; above the cap the comparison is a constraint met to about 1e−9
+    and the arrows change by about that much); (c) a group with a mean or margin that is not a finite number, or a
+    margin 0 (a non-estimable mean, a perfect fit), gets no arrows (NaN) instead of an error (R not checked);
+    (d) with `type: "response"` the ends are the inverse link of the ends on the linear-predictor scale, not swapped
+    for a decreasing inverse (R checked only for the log link); (e) the check counts a comparison as significant when
+    d > e (the vignette's rule), so pairs with d = e to rounding may or may not warn, as in R.
 
 # Departures from R (1.35.0)
+
+- Comparison arrows: the weight's d/e capped at 1e4 (Choice 32b); the tie tolerance of the missing arrows (32a); no
+  arrows instead of an error for non-finite means or margins (32c). Unchanged since 1.23.0 and seen again with the
+  arrows: emmPlotData names the limits `lower.CL`/`upper.CL` also for df Inf (R: `asymp.LCL`/`asymp.UCL`), and with
+  `type: "response"` its `SE` is the back-transformed one (R's plot data keep the linear predictor's SE).
 
 - Bias adjustment: closed-form derivatives (Choice 23); R's adjustment lost for sqrt at η ≥ 1e75; R's log
   back-transformation floors at 2.2e−16 (the values of a response × 1e−150 are all 2.2e−16 in R); one-sided limits Inf
