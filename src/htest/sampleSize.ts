@@ -622,7 +622,6 @@ export function powerCT(nE: number, nC: number, pE: number, pC: number, RR: numb
  *   group: ["C", "C", "C", "C", "C", "E", "E", "E", "E", "E"] };
  * powerCT(pilot, 200, 200, 0.7).power;
  * ```
- * @category Effect sizes and power
  */
 export function powerCT(pilot: CTPilot, nE: number, nC: number, RR: number, options?: SurvivalOptions): PowerCTPilotResult;
 export function powerCT(a: number | CTPilot, b: number, c: number, d: number, e?: number | SurvivalOptions, f?: SurvivalOptions): number | PowerCTPilotResult {
@@ -676,7 +675,6 @@ export function ssizeCT(power: number, k: number, pE: number, pC: number, RR: nu
  *   group: ["C", "C", "C", "C", "C", "E", "E", "E", "E", "E"] };
  * ssizeCT(pilot, 0.8, 1, 0.7);
  * ```
- * @category Effect sizes and power
  */
 export function ssizeCT(pilot: CTPilot, power: number, k: number, RR: number, options?: SurvivalOptions): SSizeCTPilotResult;
 export function ssizeCT(a: number | CTPilot, b: number, c: number, d: number, e?: number | SurvivalOptions, f?: SurvivalOptions): SSizeCTResult | SSizeCTPilotResult {
@@ -814,7 +812,6 @@ export function powerEpi(n: number, theta: number, p: number, psi: number, rho2:
  * ```ts
  * powerEpi({ x1: [1, 1, 0, 0, 1, 0], x2: [1, 0, 0, 1, 1, 0], failureFlag: [1, 0, 1, 1, 0, 0] }, 139, 2);
  * ```
- * @category Effect sizes and power
  */
 export function powerEpi(pilot: EpiPilot, n: number, theta: number, options?: SurvivalOptions): PowerEpiPilotResult;
 export function powerEpi(a: number | EpiPilot, b: number, c: number, d?: number | SurvivalOptions, e?: number, f?: SurvivalOptions): number | PowerEpiPilotResult {
@@ -862,7 +859,6 @@ export function ssizeEpi(power: number, theta: number, p: number, psi: number, r
  * ```ts
  * ssizeEpi({ x1: [1, 1, 0, 0, 1, 0], x2: [1, 0, 0, 1, 1, 0], failureFlag: [1, 0, 1, 1, 0, 0] }, 0.8, 2);
  * ```
- * @category Effect sizes and power
  */
 export function ssizeEpi(pilot: EpiPilot, power: number, theta: number, options?: SurvivalOptions): SSizeEpiPilotResult;
 export function ssizeEpi(a: number | EpiPilot, b: number, c: number, d?: number | SurvivalOptions, e?: number, f?: SurvivalOptions): number | SSizeEpiPilotResult {
@@ -910,7 +906,6 @@ export function numDEpi(power: number, theta: number, p: number, rho2: number, o
  * ```ts
  * numDEpi({ x1: [1, 1, 0, 0, 1, 0], x2: [1, 0, 0, 1, 1, 0] }, 0.8, 2);
  * ```
- * @category Effect sizes and power
  */
 export function numDEpi(pilot: EpiPilot, power: number, theta: number, options?: SurvivalOptions): NumDEpiPilotResult;
 export function numDEpi(a: number | EpiPilot, b: number, c: number, d?: number | SurvivalOptions, e?: SurvivalOptions): number | NumDEpiPilotResult {

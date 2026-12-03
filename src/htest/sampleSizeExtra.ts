@@ -19,7 +19,7 @@ const SSIZE_EPI_INT_KEYS_4 = ["alpha"] as const;
 const POWER_STRATIFY_KEYS = ["alpha"] as const;
 const SSIZE_STRATIFY_KEYS = ["alpha"] as const;
 const SSIZE_PAIRED2X2_KEYS = [
-  "nmax", "sigLevel", "alternative", "strict", "nullOddsRatio", "errbound", "tsmethod",
+  "nullOddsRatio", "errbound", "nmax", "sigLevel", "alternative", "strict", "tsmethod",
 ] as const;
 const EPI_SSSIMPLEESTB_KEYS = ["N", "error", "se", "sp", "nfractional", "confLevel"] as const;
 const EPI_SSSIMPLEESTC_KEYS = ["N", "error", "nfractional", "confLevel"] as const;
@@ -51,9 +51,34 @@ function alphaOf(options: { alpha?: number }, name: string): number {
  * @category Effect sizes and power
  */
 export type EpiIntCovariates =
-  | { p: number; G: number; rho2: number }
-  | { p00: number; p01: number; p10: number; p11: number }
-  | { mya: number; myb: number; myc: number; myd: number };
+  | {
+      /** Pr(x1 = 1). */
+      p: number;
+      /** The factor G of Schmoor et al. (4 for independent covariates with Pr(x2 = 1) = 0.5). */
+      G: number;
+      /** The squared correlation of x1 and x2. */
+      rho2: number;
+    }
+  | {
+      /** Pr(x1 = 0, x2 = 0). */
+      p00: number;
+      /** Pr(x1 = 0, x2 = 1). */
+      p01: number;
+      /** Pr(x1 = 1, x2 = 0). */
+      p10: number;
+      /** Pr(x1 = 1, x2 = 1). */
+      p11: number;
+    }
+  | {
+      /** The pilot study's count with x1 = 0 and x2 = 0. */
+      mya: number;
+      /** The count with x1 = 0 and x2 = 1. */
+      myb: number;
+      /** The count with x1 = 1 and x2 = 0. */
+      myc: number;
+      /** The count with x1 = 1 and x2 = 1. */
+      myd: number;
+    };
 
 /**
  * Options for {@link powerEpiInt} and {@link ssizeEpiInt}.

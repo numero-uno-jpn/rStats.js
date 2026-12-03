@@ -124,8 +124,8 @@ describe("survivalROC (NNE): equivalences and degenerate inputs", () => {
     expect(e({ span: 0.2, window: "left" as "symmetric" })).toThrow(/'window'/);
     expect(e({ span: 0.2, other: 1 } as Partial<SurvivalROCOptions>)).toThrow(/other/);
   });
-  it("20000 subjects within 8 seconds", () => {
-    const N = 20000;
+  it("10000 subjects within 8 seconds (under a parallel test run; about 0.8 s alone)", () => {
+    const N = 10000;
     const t = Array.from({ length: N }, () => -Math.log(rnd()) * 10), d = t.map(() => (rnd() < 0.7 ? 1 : 0)), m = t.map(() => rnd());
     const t0 = performance.now();
     const r = survivalROC(t, d, m, { predictTime: 5, span: 0.05 });
