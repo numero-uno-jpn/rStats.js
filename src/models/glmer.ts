@@ -89,7 +89,9 @@ export interface GlmerOptions {
    * `(1 | g)` (otherwise R's errors `nAGQ > 1 is only available for models with a single, scalar random-effects
    * term` or `AGQ only defined for a single scalar random-effects term`), and the family must be binomial or
    * poisson: for Gamma, inverse.gaussian and gaussian it is a RangeError, since lme4 holds the dispersion at 1 there
-   * and its estimates are not maximum likelihood (R fits them).
+   * and its estimates are not maximum likelihood (R fits them). With the identity link of the binomial, a node of the
+   * quadrature whose probability is outside [0, 1] has likelihood 0 (it adds nothing to the integral); R's `logLik()`
+   * is then −Inf and its estimates are those of nAGQ = 0, without a warning.
    */
   nAGQ?: number;
   /**

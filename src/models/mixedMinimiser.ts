@@ -43,6 +43,11 @@ const NOISE_STEP = 1e-8;
 const INITIAL_RADIUS = 0.25;
 /** Eigenvalues of the Hessian below this times the largest are treated as 0 (the Hessian's own accuracy) */
 const EIGENVALUE_TOLERANCE = 1e-6;
+/**
+ * lmer: a gradient whose elements are all below this times eps max(1, |criterion|) is rounding noise (the analytic
+ * gradient's noise is about eps |criterion|); see the flat test in localMinimum's iterate
+ */
+const FLAT_GRADIENT = 64;
 /** Diagonal elements below this (relative to max(1, max |x|)) at convergence are candidates for the boundary */
 const BOUNDARY_CANDIDATE = 1e-4;
 /** The move along a direction of negative curvature that leaves the boundary (relative to max(1, max |x|)) */
@@ -306,6 +311,17 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
     // (a Hessian with NaN, from a criterion whose products overflowed, has no step: the minimisation's failure, not
     // the TypeError of an eigenvalue that is never the smallest)
     if (!eig.values.every(Number.isFinite)) fail();
+    // (lmer: a criterion flat in every free element, to the accuracy of the gradient and of the Hessian, is at a
+    // minimiser: a Hessian of rounding noise (the gradient's noise over the steps of the differences) has no direction
+    // of descent, and the relative tolerance below would take its noise for curvature and step along it until the
+    // limit. lmer(y ~ B + (1 + B | S)) with B's second level in one group only: once the intercept's element is 0, the
+    // REML criterion does not depend on the slope's elements; they stay where they are, the start of lme4 as well
+    // (1.35.0, NEW-emmixed-4). glmer has its own ends of a stalled minimisation (robust))
+    if (!robust) {
+      const noise = FLAT_GRADIENT * Number.EPSILON * Math.max(1, Math.abs(f));
+      const flat = noise / (settings.hessianStepFloor * scaleOf());
+      if (free.every((j) => Math.abs(g[j]!) <= noise) && eig.values.every((l) => Math.abs(l) <= flat)) return true;
+    }
     const zero = EIGENVALUE_TOLERANCE * maxOf(eig.values.map(Math.abs));
     const gFree = free.map((j) => g[j]!);
     const { step, newton } = trustRegionStep(gFree, eig, radius, zero, gradientTolerance());
