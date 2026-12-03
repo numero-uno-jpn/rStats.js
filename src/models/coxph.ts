@@ -1321,6 +1321,22 @@ export function fitCoxph(
   let inverse: number[][];
   let ranOut = false;
   let converged = iterMax === 0;
+  // Weights of 2^64 or more, or below 2^-64 (1.35.0, BUG-diag-2): R's test of convergence, the relative change of
+  // the log partial likelihood, is not invariant to the scale k of the weights, since L(k w) = k (L(w) − D log k) (D
+  // the deaths' weight): with weights times 1e200 the term D log k dominates and the iterations stopped one earlier, 1e-8
+  // from the fit of the weights as given (R fails there: "infinite argument in coxph.wtest", and gives NA below).
+  // There the test is on L(w') with w' = w / 2^cw (cw the exponent of the largest weight: the weights in [1, 2)),
+  // that is on L(w) + D cw log 2 (the ratio is the same): the Newton steps themselves do not depend on the scale of the
+  // weights, so the fit is that of the weights in [1, 2), whatever their scale (ordinary weights keep R's test).
+  const largestWeight = maxOf(w);
+  const extremeWeights = largestWeight >= WEIGHT_LIMIT || (largestWeight > 0 && largestWeight < 1 / WEIGHT_LIMIT);
+  const unitExp = extremeWeights ? Math.floor(Math.log2(largestWeight)) : 0;
+  let deathWeight = 0;
+  for (let r = 0; r < n; r++) if (data.event[r]) deathWeight += fitW[r]!;
+  // (the log likelihood of the test, L(w') in the units of the fit's weights fitW: those of 2^64 or more are already
+  // w / 2^cw, and ev.loglik is 2^-cw L(w) = L(w') − D' cw log 2 (logUnit); smaller ones are w, and L(w') 2^cw =
+  // ev.loglik + D cw log 2)
+  const criterion = (loglik: number): number => (extremeWeights ? loglik + deathWeight * (weightExp !== 0 ? weightExp : unitExp) * Math.LN2 : loglik);
   if (iterMax === 0 || !Number.isFinite(ev.loglik)) {
     inverse = cholInverse(factor);
   } else {
@@ -1336,7 +1352,7 @@ export function fitCoxph(
         Number.isFinite(ev.loglik) && ev.score.every(Number.isFinite) && ev.info.every((row) => row.every(Number.isFinite));
       // an unchanged log likelihood is converged too (both 0, as for coxph([1], [1], [[0]]), made the ratio 0/0 = NaN and
       // ran out of iterations, as R)
-      if (finite && (ev.loglik === best || Math.abs(1 - best / ev.loglik) <= eps)) {
+      if (finite && (ev.loglik === best || Math.abs(1 - criterion(best) / criterion(ev.loglik)) <= eps)) {
         converged = true;
         loglik[1] = ev.loglik;
         beta = next;

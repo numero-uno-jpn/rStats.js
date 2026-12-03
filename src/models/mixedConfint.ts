@@ -667,6 +667,9 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
   if (method === "profile" && fit.nAGQ === 0) throw new RangeError("profile intervals for glmer require nAGQ >= 1 (not available for nAGQ = 0)");
   const internals = glmerInternals(fit);
   const s = internals.structure;
+  // (the fit's mode starts the penalised IRLS where u = 0 is outside the family's range: the identity link of the
+  // binomial, 1.35.0)
+  const uStart = internals.u;
   const hasDispersion = s.family.family !== "binomial" && s.family.family !== "poisson";
   // The dispersion estimate is reported for Wald intervals, but its interval is a separate
   // profiling problem (kept out of this parameter set until that method is specified).
@@ -711,7 +714,7 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
     const beta = set.parameters.filter((p) => p.kind === "beta").map((p) => values[set.parameters.indexOf(p)]!);
     const targetParameter = set.parameters[target]!;
     if (targetParameter.kind === "beta") beta[targetParameter.beta!] = targetValue;
-    return fit.nAGQ > 1 ? glmerAgqDeviance(s, theta, beta, fit.nAGQ).deviance : glmerDeviance(s, theta, beta, 1).deviance;
+    return fit.nAGQ > 1 ? glmerAgqDeviance(s, theta, beta, fit.nAGQ, { uStart }).deviance : glmerDeviance(s, theta, beta, 1, { uStart }).deviance;
   };
   const parameterScales = set.parameters.map((p) => {
     if (p.kind === "beta") return fit.coefTable.stdError[p.beta!]!;
@@ -729,7 +732,7 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
     const beta = set.parameters.filter((p) => p.kind === "beta").map((p) => values[set.parameters.indexOf(p)]!);
     let r: { deviance: number; gradient?: number[] };
     try {
-      r = fit.nAGQ > 1 ? glmerAgqDeviance(s, theta, beta, fit.nAGQ, { gradient: true }) : glmerDeviance(s, theta, beta, 1, { gradient: true });
+      r = fit.nAGQ > 1 ? glmerAgqDeviance(s, theta, beta, fit.nAGQ, { gradient: true, uStart }) : glmerDeviance(s, theta, beta, 1, { gradient: true, uStart });
     } catch {
       return undefined;
     }

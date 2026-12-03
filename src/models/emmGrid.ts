@@ -12,7 +12,7 @@ import { ldexp } from "../internal/summary.js";
 import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
 import { exprVariables, type Expr } from "./formulaExpr.js";
 import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
-import { familyOf, glmSummary, type GlmResult } from "./glm.js";
+import { familyOf, glmSummary, scaledView, type GlmResult } from "./glm.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { kenwardRoger } from "./kenwardRoger.js";
 import { qrWeightExponent, type LmFormulaResult } from "./lm.js";
@@ -564,11 +564,12 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
   const p = fit.coefficients.length;
   const aliased = fit.coefficients.map((b) => Number.isNaN(b));
   const sum = unreported(() => glmSummary(fit));
-  const piv = fit.qr === undefined ? [] : fit.qr.pivot.slice(0, fit.rank);
-  const cov = Array.from({ length: p }, () => new Array<number>(p).fill(0));
-  piv.forEach((a, i) => piv.forEach((b, j) => {
-    cov[a]![b] = sum.covUnscaled[i]![j]!;
-  }));
+  // the unscaled covariance with its column exponents kept apart, as lm's (1.35.0, BUG-emmeans-1: summary's
+  // covUnscaled, the entries times 2^(−e_a − e_b), overflowed for a covariate times 1e−300, so that the standard
+  // errors were NaN or Infinity); from the decomposition of the fit that summary uses (scaledView: the same columns,
+  // a response divided by a power of 2, whose scale is in summary's dispersion)
+  const scaled = scaledView(fit).fit;
+  const { cov, covExp } = scaled.qr === undefined ? { cov: Array.from({ length: p }, () => new Array<number>(p).fill(0)), covExp: new Array<number>(p).fill(0) } : unscaledFromQR(scaled.qr.qr, scaled.qr.pivot, scaled.rank, p, 0);
   const sd = Math.sqrt(sum.dispersion);
   const fam = familyOf(fit);
   const { responseExpr } = parsedRhs((fit as GlmResult & { formula: string }).formula, false, true);
@@ -596,7 +597,7 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
     bhat: fit.coefficients.map((b) => (Number.isNaN(b) ? 0 : b)),
     coefNames: fit.model.columnNames,
     cov,
-    covExp: new Array<number>(p).fill(0),
+    covExp,
     sd,
     nullBasis: aliased.some(Boolean) ? nullBasisOf(fit.model.x, aliased) : NO_NULL,
     data,
@@ -605,7 +606,7 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
     rowsOf: (nd) => predictionMatrix(info, nd),
     staticOffset,
     df: (rows) => rows.map(() => df),
-    covFor: () => ({ cov, sd, covExp: new Array<number>(p).fill(0) }),
+    covFor: () => ({ cov, sd, covExp }),
     ...(link === undefined ? {} : { link }),
     ...(rt === undefined ? {} : { responseTransform: rt }),
     invLabel: labelOfFamily(fit.family),

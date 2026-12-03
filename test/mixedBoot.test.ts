@@ -120,13 +120,15 @@ function difference(a: number, e: number): number {
 
 /**
  * Known differences, by case and replicate (0-based), with their reasons. The Gamma case's 4th replicate: lme4's refit
- * fails (bootMer's "some bootstrap runs failed (1/5)"), rStats.js's fits (NEW-mixed-3). Its 5th: rStats.js's refit
- * fails ("the minimisation of the deviance did not converge", also from lme4's estimate as the start), lme4's fits
- * θ 0.1243 (BUG-mixed-1, experiments/feat135-mixed-log.md). Its intervals are then of other replicates: not compared
- * (the test of R's own replicates below covers them).
+ * fails (bootMer's "some bootstrap runs failed (1/5)"), rStats.js's fits (NEW-mixed-3), so rStats.js has no failure
+ * and not R's warning of it. Its 5th replicate, which rStats.js's refit failed to fit before 1.35.0's fix of
+ * BUG-mixed-1 (experiments/feat135-mixed-log.md, feat135-fixes-log.md), is compared. The intervals are then of other
+ * replicates: not compared (the test of R's own replicates below covers them).
  */
-const KNOWN_REPLICATES: Record<string, number[]> = { gamma: [3, 4] };
+const KNOWN_REPLICATES: Record<string, number[]> = { gamma: [3] };
 const KNOWN_INTERVALS = new Set(["gamma"]);
+/** The number of failed replicates where it is not R's (NEW-mixed-3), and R's warning of them that is then not given */
+const KNOWN_FAILURES: Record<string, { failures: number; warning: RegExp }> = { gamma: { failures: 0, warning: /^some bootstrap runs failed/ } };
 
 const DUMP = process.env.MIXED_BOOT_DUMP === "1";
 /**
@@ -156,14 +158,15 @@ describe("bootMerLmer, bootMerGlmer and confint(method = 'boot')", () => {
         const got = c.kind === "lmer"
           ? bootMerLmer(fit as LmerResult, stat, bootOptions(b.opts))
           : bootMerGlmer(fit as GlmerResult, stat, bootOptions(b.opts));
-        expect(got.failures).toBe(b.failures);
+        expect(got.failures).toBe(KNOWN_FAILURES[c.id]?.failures ?? b.failures);
         expect(got.t0).toEqual(b.t0!.map(num));
         b.t!.forEach((row, r) => KNOWN_REPLICATES[c.id]?.includes(r) || row.forEach((v, i) => check(`boot ${JSON.stringify(b.opts)} t[${r}][${i}]`, got.t[r]![i]!, num(v), tolerance)));
       }
       for (const ci of c.confints) {
         const got = c.kind === "lmer" ? confintLmer(fit as LmerResult, ciOptions(ci.opts)) : confintGlmer(fit as GlmerResult, ciOptions(ci.opts));
         expect(got.names).toEqual(ci.rowNames);
-        expect(got.warnings, JSON.stringify(ci.opts)).toEqual([...new Set(ci.warnings)]);
+        const known = KNOWN_FAILURES[c.id]?.warning;
+        expect(got.warnings, JSON.stringify(ci.opts)).toEqual([...new Set(ci.warnings)].filter((m) => known === undefined || !known.test(m)));
         if (KNOWN_INTERVALS.has(c.id)) continue;
         ci.lower!.forEach((v, i) => {
           check(`confint ${JSON.stringify(ci.opts)} ${ci.rowNames![i]} lower`, got.lower[i]!, num(v), tolerance);
