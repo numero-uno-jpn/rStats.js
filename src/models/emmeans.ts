@@ -10,11 +10,12 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQuantile } from "../distributions/mvt.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
-import { NO_NULL, buildGrid, gridHooks, isEmmGrid, linkDerivatives, transformDerivatives, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { NO_NULL, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 import { formatDigits } from "../htest/core/simulate.js";
 import { reported } from "../internal/warnings.js";
+import type { DataFrame } from "./modelFrame.js";
 
 // ---------------------------------------------------------------------------------------------------------------
 // emmeans
@@ -943,16 +944,7 @@ function scaledCovariance(g: Pick<EmmGrid, "cov" | "covExp" | "sd">, rows: reado
 /** The estimate, SE and df of each row (NaN for non-estimable rows) */
 export function rowInference(g: EmmGrid, dfFixed?: number): { est: number[]; se: number[]; df: number[]; nonEst: boolean[] } {
   const n = g.linfct.length;
-  const { basis, scales } = g.nullBasis;
-  const nonEst = g.linfct.map((l) => {
-    if (l.some((v) => Number.isNaN(v))) return true;
-    if (basis.length === 0) return false;
-    // (in the scaled columns: l / scale)
-    const ls = l.map((v, j) => v / scales[j]!);
-    const size = Math.max(...ls.map(Math.abs));
-    if (!(size > 0)) return false;
-    return basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
-  });
+  const nonEst = g.linfct.map((l) => notEstimable(g.nullBasis, l));
   const est = g.linfct.map((l, i) => (nonEst[i] ? NaN : dot(l, g.bhat) + (Number.isNaN(g.offset[i]!) ? 0 : g.offset[i]!)));
   const se = g.linfct.map((l, i) => {
     if (nonEst[i]) return NaN;
@@ -972,6 +964,18 @@ export function rowInference(g: EmmGrid, dfFixed?: number): { est: number[]; se:
     });
   } else df = g.model.df(g.linfct.map((l, i) => (nonEst[i] ? l.map(() => 0) : l)), g.lmerDf);
   return { est, se, df: df.map((d, i) => (nonEst[i] ? NaN : d)), nonEst };
+}
+
+/** Whether a linear function is not estimable (NaN, or not orthogonal to the null basis in the scaled columns) */
+function notEstimable(nullBasis: EmmGrid["nullBasis"], l: readonly number[]): boolean {
+  const { basis, scales } = nullBasis;
+  if (l.some((v) => Number.isNaN(v))) return true;
+  if (basis.length === 0) return false;
+  // (in the scaled columns: l / scale)
+  const ls = l.map((v, j) => v / scales[j]!);
+  const size = Math.max(...ls.map(Math.abs));
+  if (!(size > 0)) return false;
+  return basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
 }
 
 /** The two-sided p value of t with df, or one-sided by side */
@@ -1775,6 +1779,156 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
   }
   return out;
 }
+
+/**
+ * The counterfactual grid of refGrid's `counterfactuals` (G-computation; R's documentation of ref_grid and emmeans,
+ * vignette messy-data; log135 3): for each combination c of the counterfactual variables' levels and each combination
+ * a of the actual levels of those that are factors ("actual_A", first in the grid), the mean over the observations
+ * with actual levels a of h(x_i(c) β), x_i(c) observation i's model-matrix row with the counterfactual variables set
+ * to c and h the inverse of the link and the response transformation; its gradient J the mean of h'(η) x_i(c), the
+ * covariance J V J' (the grid is regridded: the response scale, no transformation left). The weights (`.wgt.`) are
+ * the observations' summed prior weights (lm's and glm's `weights`; their numbers without), each observation counted
+ * once in its group's mean, as R's estimates (log135 3.6; R's SEs with prior weights are not those of its estimates,
+ * NEW-emmeans-2).
+ */
+function counterfactualGrid(fn: string, model: EmmModel, vars: CounterfactualVar[], gridNames: readonly string[], options: RefGridOptions, warnings: string[]): EmmGrid {
+  const data = model.data;
+  const n = Object.values(data)[0]?.length ?? 0;
+  const tran = combinedTransform(model);
+  const cfCombos = vars.reduce((k, v) => k * v.levels.length, 1);
+  const actualVars = vars.filter((v) => v.actual !== undefined);
+  const nA = actualVars.reduce((k, v) => k * v.actual!.length, 1);
+  // each observation's actual combination (first fastest)
+  const actualOf = Array.from({ length: n }, (_, i) => {
+    let a = 0;
+    let mult = 1;
+    for (const v of actualVars) {
+      const k = v.actual!.findIndex((l) => String(l) === keyText(data[v.name]![i]));
+      if (k < 0) return -1;
+      a += k * mult;
+      mult *= v.actual!.length;
+    }
+    return a;
+  });
+  // the data repeated for every combination c, the counterfactual columns set to c
+  const cfValue = (v: CounterfactualVar, c: number): unknown => {
+    let k = c;
+    for (const u of vars) {
+      const j = k % u.levels.length;
+      if (u === v) {
+        const lv = u.levels[j]!;
+        const orig = data[u.name]!;
+        const isBool = !(orig instanceof Float64Array) && Array.from(orig as ArrayLike<unknown>).some((x) => typeof x === "boolean");
+        return u.numeric ? Number(lv) : isBool ? lv === "TRUE" : String(lv);
+      }
+      k = Math.floor(k / u.levels.length);
+    }
+    return undefined;
+  };
+  const newdata: DataFrame = Object.fromEntries(Object.entries(data).map(([name, col]) => {
+    const v = vars.find((u) => u.name === name);
+    const out: unknown[] = new Array(n * cfCombos);
+    for (let c = 0; c < cfCombos; c++) {
+      const val = v === undefined ? undefined : cfValue(v, c);
+      for (let i = 0; i < n; i++) out[c * n + i] = v === undefined ? (col as ArrayLike<unknown>)[i] : val;
+    }
+    return [name, out];
+  })) as DataFrame;
+  const { x, offset } = model.rowsOf(newdata);
+  const p = model.bhat.length;
+  const nRows = nA * cfCombos;
+  const values = new Array<number>(nRows).fill(NaN);
+  const J: number[][] = Array.from({ length: nRows }, () => new Array<number>(p).fill(0));
+  const nonEst = new Array<boolean>(nRows).fill(false);
+  const counts = new Array<number>(nA).fill(0);
+  const wsum = new Array<number>(nA).fill(0);
+  const wt = (i: number): number => model.rowWeights?.[i] ?? 1;
+  for (let i = 0; i < n; i++) {
+    if (actualOf[i]! < 0) continue;
+    counts[actualOf[i]!]! += 1;
+    wsum[actualOf[i]!]! += wt(i);
+  }
+  for (let c = 0; c < cfCombos; c++) {
+    const sum = new Array<number>(nA).fill(0);
+    for (let i = 0; i < n; i++) {
+      const a = actualOf[i]!;
+      if (a < 0) continue;
+      const r = a + nA * c;
+      const xi = x[c * n + i]!;
+      if (notEstimable(model.nullBasis, xi)) {
+        nonEst[r] = true;
+        continue;
+      }
+      const eta = dot(xi, model.bhat) + (options.offset ?? offset[c * n + i]! + model.staticOffset);
+      const mu = tran === undefined ? eta : tran.linkinv(eta);
+      const dmu = tran === undefined ? 1 : tran.muEta(eta);
+      sum[a]! += mu;
+      const Jr = J[r]!;
+      for (let j = 0; j < p; j++) Jr[j]! += dmu * xi[j]!;
+    }
+    for (let a = 0; a < nA; a++) {
+      const r = a + nA * c;
+      if (counts[a] === 0) nonEst[r] = true;
+      if (nonEst[r]) {
+        J[r]!.fill(0);
+        continue;
+      }
+      values[r] = sum[a]! / counts[a]!;
+      for (let j = 0; j < p; j++) J[r]![j]! /= counts[a]!;
+    }
+  }
+  const lmerDf = options.lmerDf ?? "kenward-roger";
+  const base = model.covFor(lmerDf);
+  const { cov, covExp } = scaledCovariance(base, J, J.map(() => 1));
+  const rowDf = model.df(J, lmerDf).map((d, r) => (nonEst[r] ? NaN : d));
+  // the grid's variables: the actual factors, then the counterfactual variables (log135 3.1)
+  const actualName = (v: CounterfactualVar): string => `actual_${v.name}`;
+  const gvars: { name: string; levels: GridValue[] }[] = [...actualVars.map((v) => ({ name: actualName(v), levels: v.actual! })), ...vars.map((v) => ({ name: v.name, levels: v.levels }))];
+  const grid: Record<string, GridValue[]> = Object.fromEntries(gvars.map((v) => [v.name, new Array<GridValue>(nRows)]));
+  for (let r = 0; r < nRows; r++) {
+    let k = r;
+    for (const v of gvars) {
+      grid[v.name]![r] = v.levels[k % v.levels.length]!;
+      k = Math.floor(k / v.levels.length);
+    }
+  }
+  return {
+    emmGrid: true,
+    variables: gvars,
+    grid,
+    weights: Array.from({ length: nRows }, (_, r) => wsum[r % nA]!),
+    offset: new Array<number>(nRows).fill(0),
+    linfct: Array.from({ length: nRows }, (_, i) => Array.from({ length: nRows }, (__, j) => (i === j ? (nonEst[i] ? NaN : 1) : 0))),
+    by: [],
+    estName: tran === undefined ? "prediction" : model.invLabel,
+    estType: "prediction",
+    adjust: "none",
+    famSize: nRows,
+    invLabel: model.invLabel,
+    avgdOver: [],
+    lmerDf,
+    level: 0.95,
+    notes: [],
+    warnings,
+    model,
+    bhat: values.map((v, r) => (nonEst[r] ? 0 : v)),
+    cov,
+    covExp,
+    sd: 1,
+    nullBasis: NO_NULL,
+    regridded: true,
+    rowDf,
+    sigma: NaN,
+    factorVars: [...actualVars.map(actualName), ...vars.filter((v) => v.actual !== undefined).map((v) => v.name)],
+    counterfactuals: {
+      vars: vars.map((v) => v.name),
+      actual: Object.fromEntries(actualVars.map((v) => [v.name, actualName(v)])),
+      averaged: gridNames.filter((nm) => !vars.some((v) => v.name === nm)),
+    },
+  };
+}
+
+gridHooks.counterfactuals = counterfactualGrid;
 
 // (buildGrid's `regrid` option: src/models/emmGrid.ts)
 gridHooks.regrid = (g, transform, biasAdjust) => regrid(g, { transform, ...(biasAdjust === undefined ? {} : { biasAdjust }) });

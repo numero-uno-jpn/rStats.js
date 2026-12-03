@@ -334,3 +334,66 @@ describe("the (confounded) rows of joint tests (log135 3.4)", () => {
     expect(df1.reduce((a, b) => a + b, 0)).toBe(3);
   });
 });
+
+describe("counterfactuals (log135 3.1-3.3)", () => {
+  const o = fx.cf;
+  const g1 = glm("yb ~ G + H + z", d, { family: "binomial" });
+  // (glm's estimates agree with R's to about 1e-9)
+  const T = 1e-8;
+  it("the grid: actual_G and G, the mean probability of each actual group, its SE; R's columns", () => {
+    const rg = refGrid(g1, { counterfactuals: "G" });
+    expect(rg.variables.map((v) => v.name)).toEqual(["actual_G", "G"]);
+    expect(rg.weights).toEqual((o.cf_rg_grid.value as any[]).map((r) => r[".wgt."]));
+    expectTable(emmSummary(rg, { infer: [false, false] }), o.cf_rg, T, { columns: true });
+  });
+  it("means over actual_G (cells weights whatever is given), pairs (differences of probabilities), by actual_G, actual_G only", () => {
+    expectTable(emmSummary(emmeans(g1, "G", { counterfactuals: "G" })), o.cf_emm, T, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(g1, "G", { counterfactuals: "G" }), { infer: true }), o.cf_emm_infer, T, { pTol: 1e-9, messages: true });
+    expectTable(emmSummary(emmeans(g1, "G", { counterfactuals: "G" }), { type: "link" }), o.cf_emm_link, T, { messages: true });
+    expectTable(emmSummary(emmeans(g1, "G", { counterfactuals: "G", weights: "equal" })), o.cf_emm_wts, T, { messages: true });
+    expectTable(emmSummary(pairs(emmeans(g1, "G", { counterfactuals: "G" })), { infer: true }), o.cf_pairs, T, { pTol: 1e-9, messages: true });
+    expectTable(emmSummary(emmeans(g1, "~ G | actual_G", { counterfactuals: "G" })), o.cf_actual, T, { messages: true });
+    expectTable(emmSummary(emmeans(g1, "actual_G", { counterfactuals: "G" })), o.cf_actual_only, T, { messages: true });
+    expectTable(emmSummary(emmeans(g1, "~ 1", { counterfactuals: "G" })), o.cf_one, T, { messages: true });
+    expectTable(emmSummary(emmeans(emmeans(g1, "~ G * actual_G", { counterfactuals: "G" }), "G")), o.cf_emm_of_emm, T, { messages: true });
+  });
+  it("two counterfactual factors: the others at their actual levels", () => {
+    expectTable(emmSummary(refGrid(g1, { counterfactuals: ["G", "H"] }), { infer: [false, false] }), o.cf_two_rg, T);
+    expectTable(emmSummary(emmeans(g1, "G", { counterfactuals: ["G", "H"] })), o.cf_two, T, { messages: true });
+    expectTable(emmSummary(emmeans(g1, "H", { counterfactuals: ["G", "H"] })), o.cf_two_H, T, { messages: true });
+    expectTable(emmSummary(emmeans(g1, "~ G * H", { counterfactuals: ["G", "H"] })), o.cf_two_GH, T, { messages: true });
+    expectTable(emmSummary(emmeans(g1, "~ G | H", { counterfactuals: ["G", "H"] })), o.cf_two_by, T, { messages: true });
+  });
+  it("a variable not in the grid: an error, as R; a covariate: its reduced value, no actual factor", () => {
+    expect(o.cf_other.error).toMatch(/No variable named H/);
+    expect(() => emmeans(g1, "H", { counterfactuals: "G" })).toThrow(/'H' is not a variable of the grid/);
+    expectTable(emmSummary(emmeans(g1, "z", { counterfactuals: "z" })), o.cf_cov, T, { messages: true });
+  });
+  it("lm (the same as proportional weights), a log response (the response scale), poisson; R's note on interactions", () => {
+    const l1 = lm("y ~ G + H + z", d);
+    expectTable(emmSummary(emmeans(l1, "G", { counterfactuals: "G" })), o.cf_lm, 1e-12, { messages: true, columns: true });
+    expectTable(emmSummary(emmeans(l1, "G", { weights: "proportional" })), o.cf_lm_prop, 1e-12, { messages: true });
+    expectTable(emmSummary(refGrid(l1, { counterfactuals: "G" }), { infer: [false, false] }), o.cf_lm_rg, 1e-12);
+    const l2 = lm("log(y) ~ G * H + z", d);
+    const e2 = emmeans(l2, "G", { counterfactuals: "G" });
+    expectTable(emmSummary(e2), o.cf_lmlog, 1e-12, { messages: true });
+    expect(e2.messages).toEqual([o.cf_lmlog.messages].flat().map((m: string) => m.trim()));
+    expectTable(emmSummary(pairs(e2)), o.cf_lmlog_pairs, 1e-12, { pTol: 1e-9, messages: true });
+    const e3 = emmeans(l2, "~ H | G", { counterfactuals: ["G", "H"] });
+    expectTable(emmSummary(e3), o.cf_lmlog_two, 1e-12, { messages: true });
+    expect(e3.messages).toEqual([]);
+    expectTable(emmSummary(emmeans(glm("cnt ~ G * H", d, { family: "poisson" }), "G", { counterfactuals: "G" })), o.cf_pois, T, { messages: true });
+  });
+  it("prior weights; missing values", () => {
+    const w = [1, 2, 1, 3, 1, 1, 2, 2, 1, 1, 3, 1, 2, 1, 1, 2, 1, 1];
+    // (prior weights: R's estimates are the unweighted means of each actual group weighted by the groups' summed
+    // weights (the grid's .wgt.), reproduced; its SEs are not the delta-method SEs of those estimates and were not
+    // explained by two candidates (log135 3.6): NEW-emmeans-2, rStats.js's SE is that of its estimate)
+    const sw = emmSummary(emmeans(glm("cnt ~ G + H", { ...d, w }, { family: "poisson", weights: "w" }), "G", { counterfactuals: "G" }));
+    expectTable(sw, o.cf_pois_w, T, { messages: true, skip: ["SE", "asymp.LCL", "asymp.UCL"] });
+    expect(Math.abs((sw.data.SE![0] as number) / o.cf_pois_w.value.table[0].SE - 1)).toBeLessThan(0.05);
+    const zn = z.map((v, i) => (i === 3 ? NaN : v));
+    const Hn = H.map((v, i) => (i === 8 ? null : v));
+    expectTable(emmSummary(emmeans(glm("yb ~ G + H + z", { ...d, z: zn, H: Hn } as any, { family: "binomial" }), "G", { counterfactuals: "G" })), o.cf_na, T, { messages: true });
+  });
+});

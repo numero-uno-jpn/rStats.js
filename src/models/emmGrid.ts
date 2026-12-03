@@ -1030,7 +1030,18 @@ export function refGrid(fit: object, options: RefGridOptions = {}): EmmGrid {
  * an import cycle between the two modules, which changed the order in which the type checker resolves their option
  * types)
  */
-export const gridHooks: { regrid?: (g: EmmGrid, transform: RegridTransform, biasAdjust?: boolean) => EmmGrid; counterfactuals?: (fn: string, g: EmmGrid, vars: readonly string[], levels: Record<string, GridValue[]>, options: RefGridOptions) => EmmGrid } = {};
+export const gridHooks: {
+  regrid?: (g: EmmGrid, transform: RegridTransform, biasAdjust?: boolean) => EmmGrid;
+  counterfactuals?: (fn: string, model: EmmModel, vars: CounterfactualVar[], gridNames: readonly string[], options: RefGridOptions, warnings: string[]) => EmmGrid;
+} = {};
+
+/** A counterfactual variable: its levels in the grid, whether its column is numeric, its actual levels (factors) */
+export interface CounterfactualVar {
+  name: string;
+  levels: GridValue[];
+  numeric: boolean;
+  actual?: GridValue[];
+}
 
 /** The `warnings` of the fit a grid is made from (none when it has no such array) */
 function fitWarnings(fit: object): string[] {
@@ -1124,6 +1135,24 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   for (const nm of nuisance) {
     const g = gvars.find((v) => v.name === nm);
     if (g === undefined || !g.counted) throw new RangeError(`${fn}: nuisance '${nm}' must be a factor of the model`);
+  }
+  // counterfactuals (G-computation, 1.35.0): a grid of the observations' mean predictions (log135 3)
+  if (options.counterfactuals !== undefined) {
+    const cfNames = typeof options.counterfactuals === "string" ? [options.counterfactuals] : [...options.counterfactuals];
+    if (cfNames.length === 0) throw new RangeError(`${fn}: 'counterfactuals' names no variable`);
+    if (ord !== undefined || model.responses !== undefined) throw new RangeError(`${fn}: 'counterfactuals' is not supported for ordinal and multivariate fits`);
+    if (nuisance.length > 0 || (options.nesting !== undefined && options.nesting !== null) || options.regrid !== undefined) throw new RangeError(`${fn}: 'counterfactuals' cannot be combined with 'nuisance', 'nesting' or 'regrid'`);
+    const cfVars = cfNames.map((nm) => {
+      const v = gvars.find((x) => x.name === nm);
+      if (v === undefined) throw new RangeError(`${fn}: counterfactual '${nm}' is not a variable of the model`);
+      // (a factor or a kept covariate has an "actual_" factor of all its levels in the data)
+      const actual = v.counted ? (v.numeric && v.factor !== true ? [...new Set(Array.from(data[nm] as ArrayLike<number>).filter((x) => x !== null && !Number.isNaN(x)))].sort((a, b) => a - b) : factorLevels(data, nm).map((l) => (v.numeric ? Number(l) : l))) : undefined;
+      return { name: nm, levels: v.levels, numeric: v.numeric, ...(actual === undefined ? {} : { actual }) };
+    });
+    if (gridHooks.counterfactuals === undefined) throw new Error(`${fn}: 'counterfactuals' needs src/models/emmeans.ts`);
+    const g = gridHooks.counterfactuals(fn, model, cfVars, gvars.map((v) => v.name), options, fitWarnings(fit));
+    if (options.df !== undefined) g.df = options.df;
+    return g;
   }
 
   // the nesting (given, or detected: log124 2, 2b)
@@ -1295,7 +1324,7 @@ function ordinalGrid(g: EmmGrid, ord: OrdinalInfo, mode: OrdinalMode, r: ReturnT
 }
 
 /** A data value as the grid's level text (booleans as R's TRUE and FALSE) */
-const keyText = (val: unknown): string => (typeof val === "boolean" ? (val ? "TRUE" : "FALSE") : String(val));
+export const keyText = (val: unknown): string => (typeof val === "boolean" ? (val ? "TRUE" : "FALSE") : String(val));
 
 /** R's text of a nesting: "state %in% country, city %in% (country*state)" */
 export function nestingText(nest: Readonly<Record<string, readonly string[]>>): string {
@@ -1364,7 +1393,7 @@ function detectNesting(m: EmmModel, data: DataFrame, factors: readonly string[])
 }
 
 /** The link and the response transformation as one (a response transformation of a glm applies after its link) */
-function combinedTransform(m: EmmModel): EmmTransform | undefined {
+export function combinedTransform(m: EmmModel): EmmTransform | undefined {
   if (m.link !== undefined && m.responseTransform !== undefined) {
     const a = m.link;
     const b = m.responseTransform;
