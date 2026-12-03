@@ -372,17 +372,21 @@ describe("forecast: ets's npaths, ndiffs' max.d, nsdiffs' max.D, stlm's etsmodel
       expect(r.index.map((i) => i + 1), k).toEqual(nums(t[k].index));
       expect(rel(r.replacements, t[k].replacements), k).toBeLessThan(1e-12);
     }
-    // knownDifference (unresolved): with two adjacent outliers in a monthly series R's first pass flags 10 and 40 but
-    // not 41, whose remainder (-3950) is far beyond the fence (-1223) in R's own robust mstl and supsmu as in
-    // rStats.js's; three adjacent outliers give none in R (experiments/check134-X2-log.md, 4). rStats.js flags 41 in the
-    // first pass; with iterate 2 and 3 both flag 10, 40 and 41
-    expect(nums(t.ol_it1.index)).toEqual([10, 40]);
-    expect(tsoutliers(nums(t.ol), { frequency: 12, iterate: 1 }).index.map((i) => i + 1)).toEqual([10, 40, 41]);
+    // two adjacent outliers in a monthly series: R's first pass flags 10 and 40, not 41, as its rule says (the series is
+    // seasonally adjusted only when the strength of seasonality is at least 0.6; here it is 0.43: 1.34.1,
+    // experiments/reports135-tsoutliers-probe6.R; before, rStats.js always adjusted and flagged 41, D0972)
+    const it1 = tsoutliers(nums(t.ol), { frequency: 12, iterate: 1 });
+    expect(it1.index.map((i) => i + 1)).toEqual(nums(t.ol_it1.index));
+    // the replacements (na.interp of the series without the flagged points) are 7e-8 and 8.3e-6 relative from R's here,
+    // though they agree to 1e-12 with 10, 40 and 41 flagged (ol_it3 above); unresolved (1.34.1)
+    expect(rel(it1.replacements, t.ol_it1.replacements)).toBeLessThan(1e-5);
     for (const [k, x, m, op] of [["clean_onna_norepl", t.onna, 1, { replaceMissing: false }], ["clean_onna_it1", t.onna, 1, { iterate: 1 }],
       ["clean_onna_it1_norepl", t.onna, 1, { iterate: 1, replaceMissing: false }]] as const) {
       expect(rel(tsclean(nums(x), { frequency: m, ...op }), t[k]), k).toBeLessThan(1e-12);
     }
-    // the same monthly series with missing values (knownDifference, as above): the missing values stay NaN as R's
+    // the same monthly series with missing values: the missing values stay NaN as R's; the other values are still
+    // 3.3e-3 relative from R's (knownDifference, unresolved: not the seasonal-strength rule, which 1.34.1 added and
+    // which settled the series without missing values)
     const c = tsclean(nums(t.olna), { frequency: 12, replaceMissing: false });
     expect(c.map(Number.isNaN)).toEqual(nums(t.clean_olna_norepl).map(Number.isNaN));
   });

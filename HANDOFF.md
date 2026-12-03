@@ -38,6 +38,23 @@ API なし。作業中の名前 fuzz135・check135・dev/check-1.35 はそのま
   `~/.claude/jobs/e76da9c2/tmp/wt/emmeans` (dev/emmeans-1.35) と `.../wt/mixed` (dev/mixed-1.35)、どちらも e0bd8b01 から。
   エージェント 2 体が実装中。報告は各作業ツリーの `briefs/features-1.35/<area>-done.ja.md`。統合のとき私が差異 DB・CHANGELOG・
   README・ROADMAP・デモの例を書く。その後 metafor と診断・生存・検出力の 2 分野。
+- 進み具合 (離席中): emmeans は dev/emmeans-1.35 `637f58b2` で 5/6 (比較の矢印は未実装、BUG-emmeans-1: glm の共変量 1e-300 で SE NaN)、
+  混合モデルは dev/mixed-1.35 `e5971b17` で 3.5/4 (分散パラメータのプロファイルと逆ガウス乱数の R 照合 (statmod) はユーザーの判断待ち、
+  BUG-mixed-1: Gamma 逆リンクの glmer の失敗)。統合のブランチ dev/features-1.35 (作業ツリー `.../wt/integ`、72812728 から) に
+  この 2 つを merge 済み (衝突なし)。metafor (dev/metafor-1.35) と診断・生存・検出力 (dev/diag-1.35) はエージェントが実装中。
+  4 分野がそろったら統合: CHANGELOG は新しい「## Unreleased」に 1.35.0、1.34.1 の節は版の見出しへ (demo.test が Unreleased の
+  節で新しい export を探す)。各分野の報告に差異 DB・CHANGELOG・README・ROADMAP の英日の案がある。作業ツリーの node_modules は
+  本体への symlink で git の追跡外に見えるので `git add -A` をしない。
+- 続き (離席中): metafor の rma.mv の構造 (R・空間・CAR・GEN・sparse、gcd 以外) が完了し、統合 dev/features-1.35 に emmeans・混合・
+  metafor (2 回)・診断 (生存・診断の精度・ph2single) を merge 済み (`533182d5`)。動いているもの: 診断の続き (mcr・TOSTER を
+  ALLOWED_PACKAGES に足して実装 (推奨どおり、ユーザーの確認待ち)、欠測 ICC を /tests の小さな REML で、一致限界を論文の式で、
+  検出力の残り; 作業ツリー wt/diag) と、残った誤りの修正 (glmer の頑健さ BUG-mixed-1・BUG-metafor-1・BUG-14、BUG-emmeans-1、
+  BUG-diag-2; 作業ツリー wt/fixes、dev/fixes-1.35)。終わったら統合し、差異 DB・CHANGELOG・README・ROADMAP・デモの例を書く。
+- **1.35.0 の実装はすべて統合 dev/features-1.35 にそろった** (`163c4ae9`、作業ツリー `~/.claude/jobs/e76da9c2/tmp/wt/integ`): emmeans 6/6
+  (比較の矢印は R の規則を出力から特定し 1e-13 で再現)、混合 3.5/4、metafor 5/5 (gcd 以外)、診断・生存・検出力の大部分、残った誤りの修正
+  (glmer の頑健さ・glm emmeans・coxph・crr)。新しい関数 21。見送り: boot_t_TOST、Zou 2013、epiR の compb/c など、powerEpiCont・
+  powerConLogistic、分散パラメータのプロファイル。統合の仕上げ (CHANGELOG・差異 DB・README・ROADMAP・デモの例・版 1.35.0・
+  確認・確認待ちの一覧 `briefs/features-1.35/to-confirm.ja.md`) をエージェントが作業中。
 - 分野ごとの指示書 `briefs/check-1.35.ja.md`。エージェントの報告は `briefs/check-1.35/<area>-done.ja.md`。
   - 動いている (2026-12-03): models (lm/glm、種 135002)、survival (種 135003)。
   - 次: meta (135004)、descriptive + distributions (135005)、その後 emmeans/混合 (135006)、実データ (135007)。
