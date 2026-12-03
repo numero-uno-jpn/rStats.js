@@ -50,6 +50,11 @@ API なし。作業中の名前 fuzz135・check135・dev/check-1.35 はそのま
   ALLOWED_PACKAGES に足して実装 (推奨どおり、ユーザーの確認待ち)、欠測 ICC を /tests の小さな REML で、一致限界を論文の式で、
   検出力の残り; 作業ツリー wt/diag) と、残った誤りの修正 (glmer の頑健さ BUG-mixed-1・BUG-metafor-1・BUG-14、BUG-emmeans-1、
   BUG-diag-2; 作業ツリー wt/fixes、dev/fixes-1.35)。終わったら統合し、差異 DB・CHANGELOG・README・ROADMAP・デモの例を書く。
+- **1.35.0 の実装はすべて統合 dev/features-1.35 にそろった** (`163c4ae9`、作業ツリー `~/.claude/jobs/e76da9c2/tmp/wt/integ`): emmeans 6/6
+  (比較の矢印は R の規則を出力から特定し 1e-13 で再現)、混合 3.5/4、metafor 5/5 (gcd 以外)、診断・生存・検出力の大部分、残った誤りの修正
+  (glmer の頑健さ・glm emmeans・coxph・crr)。新しい関数 21。見送り: boot_t_TOST、Zou 2013、epiR の compb/c など、powerEpiCont・
+  powerConLogistic、分散パラメータのプロファイル。統合の仕上げ (CHANGELOG・差異 DB・README・ROADMAP・デモの例・版 1.35.0・
+  確認・確認待ちの一覧 `briefs/features-1.35/to-confirm.ja.md`) をエージェントが作業中。
 - 分野ごとの指示書 `briefs/check-1.35.ja.md`。エージェントの報告は `briefs/check-1.35/<area>-done.ja.md`。
   - 動いている (2026-12-03): models (lm/glm、種 135002)、survival (種 135003)。
   - 次: meta (135004)、descriptive + distributions (135005)、その後 emmeans/混合 (135006)、実データ (135007)。
