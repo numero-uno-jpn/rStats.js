@@ -43,6 +43,7 @@
   "netsplit": "直接・間接エビデンスの分割",
   "ordinalProbData": "順序のあるモデルのカテゴリの確率を 1 つの変数 (共変量または因子) に沿って並べた描画用のデータ。ほかの変数は `at` の値に固定し、clm では信頼帯つき",
   "pairwise": "アーム単位データからの対比生成",
+  "ph2single": "正確な 1 段階の第 II 相試験のデザイン",
   "smoothRoc": "平滑化した ROC 曲線 (二正規、カーネル密度)",
   "trimfill": "Duval-Tweedie の trim-and-fill 法",
   "genqInterval": "tau2 の一般化 Q 区間",

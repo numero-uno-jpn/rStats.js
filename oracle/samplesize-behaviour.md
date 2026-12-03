@@ -429,3 +429,21 @@ Decided by the user on 2026-11-16 (the Decisions above; binding for stage 2).
 6. **Simon.** `ph2simon` returns the candidate table (one row per total $n$, R's six columns) and the minimax, optimal
    and admissible designs as structured fields (what R's `print` shows), not formatted text. R's "Optimal sample size
    too close to nmax" goes in `warnings`; "No feasible solution found" and `nmax > 1000` throw, as in R.
+
+## 1.35.0: `ph2single`
+
+clinfun's help page and output (`experiments/feat135-diag-ph2single1.R`, `.txt`; fixture `ph2single`, 9 cases):
+`ph2single(pu, pa, ep1, ep2, nsoln = 5)` returns a data frame (n, r, "Type I error", "Type II error") of the first
+`nsoln` pairs, by n and then r, with P(X > r | n, pu) ≤ ep1 and P(X ≤ r | n, pa) ≤ ep2 (X binomial; the treatment
+is desirable if more than r respond). A candidate written from that description reproduced R's first 12 designs.
+R's type I error is 1 − pbinom (1 ulp off at 0.07; 4e-13 relative at 9e-5). For inputs without designs R does not
+return: pu above pa and ep1 = 0 each ran beyond two to three minutes and were stopped (probes removed from the
+script; the case pu = 0.2, pa = 0.21 was then not run in the probe, the fixture has pu = 0.3, pa = 0.35 at n = 549).
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): `ph2single(pu, pa, ep1, ep2, { nsoln, nmax })` (decision 7's deferral
+lifted for this function): the designs as an array of `{ n, r, typeIError, typeIIError }`; the type I error the
+binomial upper tail (R's 1 − pbinom not imitated); `pu ≥ pa` and errors outside (0, 1) are RangeErrors (R hangs or
+is undefined); the search stops at `nmax` (default 5000; an Error without a design, a warning with fewer than
+`nsoln`). Group-sequential designs (clinfun's gsdesign.*) and post-design inference remain deferred.

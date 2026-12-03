@@ -655,6 +655,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `nortest::pearson.test()` | `pearsonTest` | Pearson chi-square test for normality, with classes of equal probability under the fitted normal distribution. |
 | `outliers::pgrubbs()` | `pgrubbs` | Cumulative distribution of the type-10 Grubbs statistic. |
 | `clinfun::ph2simon()` | `ph2simon` | Enumerates Simon's two-stage Phase II designs. |
+| `clinfun::ph2single()` | `ph2single` | Exact single-stage phase II designs: the first `nsoln` pairs (n, r), by n and then r, whose exact binomial errors are within the limits, P(X > r \| n, pu) ≤ ep1 and P(X ≤ r \| n, pa) ≤ ep2. |
 | `timeROC::plotAUCcurve()` | `timeROCAucCurve` | The values that R's `plotAUCcurve` draws: the AUC over the times with the pointwise confidence interval and the simultaneous band of `timeROCConfint`. |
 | `poisson.test()` | `poissonTest` | Exact test of a Poisson rate, or comparison of two Poisson rates. |
 | `polycor::polychor()` | `polychor` | Polychoric correlation of two ordinal variables. |

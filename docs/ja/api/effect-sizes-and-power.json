@@ -269,6 +269,81 @@
     "en": "Generalized eta squared: `true` (all factors manipulated) or the names of the observed factors. Default\n`false`.",
     "ja": "一般化イータ二乗: `true` (すべての因子が操作された場合) または観測された因子の名前。既定は\n`false`。"
   },
+  "Ph2singleDesign#summary": {
+    "hash": "d66f07acb9c4",
+    "en": "A design of {@link ph2single}.",
+    "ja": "{@link ph2single} のデザインです。"
+  },
+  "Ph2singleDesign.n#summary": {
+    "hash": "9d965a5a37fb",
+    "en": "The sample size.",
+    "ja": "サンプルサイズです。"
+  },
+  "Ph2singleDesign.r#summary": {
+    "hash": "01559f06ee16",
+    "en": "The cutoff: the treatment is desirable if more than `r` responses are seen.",
+    "ja": "閾値です。`r` を超える奏効が見られたら治療は望ましいとします。"
+  },
+  "Ph2singleDesign.typeIError#summary": {
+    "hash": "f7cad28df926",
+    "en": "The type I error P(X > r) at `pu`.",
+    "ja": "`pu` での第 1 種の過誤 P(X > r) です。"
+  },
+  "Ph2singleDesign.typeIIError#summary": {
+    "hash": "bcf6267102d2",
+    "en": "The type II error P(X ≤ r) at `pa`.",
+    "ja": "`pa` での第 2 種の過誤 P(X ≤ r) です。"
+  },
+  "Ph2singleOptions#summary": {
+    "hash": "31982fb7ce70",
+    "en": "Options for {@link ph2single}.",
+    "ja": "{@link ph2single} のオプションです。"
+  },
+  "Ph2singleOptions.nmax#summary": {
+    "hash": "1bf374d6e790",
+    "en": "The largest sample size searched. Default `5000`.",
+    "ja": "探索する最大のサンプルサイズです。既定は `5000`。"
+  },
+  "Ph2singleOptions.nsoln#summary": {
+    "hash": "f268d88b7086",
+    "en": "The number of designs (R's `nsoln`). Default `5`.",
+    "ja": "デザインの数です (R の `nsoln`)。既定は `5`。"
+  },
+  "Ph2singleResult#summary": {
+    "hash": "1fee3dd1c214",
+    "en": "Result of {@link ph2single}.",
+    "ja": "{@link ph2single} の結果です。"
+  },
+  "Ph2singleResult.alpha#summary": {
+    "hash": "7fa83e59a35b",
+    "en": "The largest type I error allowed (`ep1`).",
+    "ja": "許す第 1 種の過誤の最大値です (`ep1`)。"
+  },
+  "Ph2singleResult.beta#summary": {
+    "hash": "f029fa3b0a61",
+    "en": "The largest type II error allowed (`ep2`).",
+    "ja": "許す第 2 種の過誤の最大値です (`ep2`)。"
+  },
+  "Ph2singleResult.designs#summary": {
+    "hash": "f141e4df130f",
+    "en": "The designs, by sample size, then cutoff (R's data frame).",
+    "ja": "デザインで、サンプルサイズ、次に閾値の順です (R のデータフレーム)。"
+  },
+  "Ph2singleResult.pa#summary": {
+    "hash": "bb1a9e0ed9fe",
+    "en": "The desirable response rate.",
+    "ja": "望ましい奏効率です。"
+  },
+  "Ph2singleResult.pu#summary": {
+    "hash": "59adefa0f6f4",
+    "en": "The unacceptable response rate.",
+    "ja": "許容できない奏効率です。"
+  },
+  "Ph2singleResult.warnings#summary": {
+    "hash": "2ff46a3198b1",
+    "en": "R's warnings, each once (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ (警告がない場合は空の配列)。"
+  },
   "PowerAnovaTestOptions#summary": {
     "hash": "7191178b362b",
     "en": "Options for {@link powerAnovaTest}. The quantity given as `null` (or omitted, for those without a default) is solved for.",
@@ -1858,6 +1933,46 @@
     "hash": "242331dc4934",
     "en": "Enumerates Simon's two-stage Phase II designs. Equivalent to `clinfun::ph2simon()` in R.",
     "ja": "Simon の第 II 相 2 段階デザインを列挙します。R の `clinfun::ph2simon()` と同等です。"
+  },
+  "ph2single#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ph2single#@param ep1": {
+    "hash": "3ed61984038f",
+    "en": "The largest type I error, in (0, 1).",
+    "ja": "第 1 種の過誤の最大値で、(0, 1) の値です。"
+  },
+  "ph2single#@param ep2": {
+    "hash": "f53212d14689",
+    "en": "The largest type II error, in (0, 1).",
+    "ja": "第 2 種の過誤の最大値で、(0, 1) の値です。"
+  },
+  "ph2single#@param options": {
+    "hash": "62c225349e59",
+    "en": "See {@link Ph2singleOptions}.",
+    "ja": "{@link Ph2singleOptions} を参照してください。"
+  },
+  "ph2single#@param pa": {
+    "hash": "dbcd2b637194",
+    "en": "The desirable response rate, in (pu, 1].",
+    "ja": "望ましい奏効率で、(pu, 1] の値です。"
+  },
+  "ph2single#@param pu": {
+    "hash": "c8598a7828e8",
+    "en": "The unacceptable response rate, in [0, 1).",
+    "ja": "許容できない奏効率で、[0, 1) の値です。"
+  },
+  "ph2single#@throws": {
+    "hash": "23ebe4b7899e",
+    "en": "RangeError for rates or errors out of range, `pu ≥ pa`, an `nsoln` or `nmax` that is not a positive\ninteger; Error when no design has n ≤ nmax.",
+    "ja": "奏効率や過誤が範囲外のとき、`pu ≥ pa` のとき、`nsoln` や `nmax` が正の\n整数でないときは RangeError。n ≤ nmax のデザインがないときは Error。"
+  },
+  "ph2single#summary": {
+    "hash": "d42ea5147d71",
+    "en": "Exact single-stage phase II designs: the first `nsoln` pairs (n, r), by n and then r, whose exact binomial errors\nare within the limits, P(X > r | n, pu) ≤ ep1 and P(X ≤ r | n, pa) ≤ ep2 (the treatment is desirable if more than\nr of n respond). Equivalent to `clinfun::ph2single()` in R.\n\nThe type I error is the binomial upper tail itself (clinfun's 1 − pbinom loses digits below about 1e-4). clinfun\ndoes not return for inputs without designs (`pu ≥ pa`, `ep1` 0); here they are errors, and the search stops at\n`nmax`.",
+    "ja": "正確な 1 段階の第 II 相試験のデザインです。正確な二項分布の過誤が限度内に収まる (n, r) の組、\nP(X > r | n, pu) ≤ ep1 と P(X ≤ r | n, pa) ≤ ep2 を、n、次に r の順に最初の `nsoln` 個返します (n 人のうち r 人を超えて奏効すれば\n治療は望ましいとします)。R の `clinfun::ph2single()` と同等です。\n\n第 1 種の過誤は二項分布の上側確率そのものです (clinfun の 1 − pbinom は約 1e-4 より下で桁が落ちます)。clinfun\nはデザインのない入力 (`pu ≥ pa`、`ep1` が 0) では返りません。ここではエラーで、探索は\n`nmax` で止まります。"
   },
   "powerAnovaTest#@example": {
     "hash": "f2167be5edf2",

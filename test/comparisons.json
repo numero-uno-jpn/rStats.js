@@ -525,6 +525,7 @@
     "pgeom": [{ "test": "test/nbinom.test.ts", "fixture": "test/fixtures/pgeom.json" }],
     "pgrubbs": [{ "test": "test/grubbsTest.test.ts", "fixture": "test/fixtures/grubbs.json" }],
     "ph2simon": [{ "test": "test/sampleSize.test.ts", "fixture": "test/fixtures/samplesizeSimon.json" }],
+    "ph2single": [{ "test": "test/ph2single.test.ts", "fixture": "test/fixtures/ph2single.json" }],
     "phyper": [{ "test": "test/hyper.test.ts", "fixture": "test/fixtures/phyper.json" }],
     "pinvgamma": [{ "test": "test/extradist.test.ts", "fixture": "test/fixtures/pinvgamma.json" }],
     "pivotLonger": [{ "test": "test/pivot.test.ts", "fixture": "test/fixtures/pivot.json" }],

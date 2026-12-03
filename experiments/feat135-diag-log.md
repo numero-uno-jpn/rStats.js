@@ -84,3 +84,11 @@ output of public functions and papers only (no source of R or of the packages).
     way) broke the eight-point case: not the cause.
 21. Added to the oracle a reference: the same bootstrap in R with integer counts (exact ties), checked against
     pROC where the ties agree (refCheck 0); rStats.js matches it on all four "best" cases with omit or random.
+
+## 2026-12-03 clinfun: ph2single
+
+22. `feat135-diag-ph2single1.R` (`.txt`): help page; R's designs equal the candidate's (all (n, r) by n then r).
+    The first run hung at ph2single(0.4, 0.2, ...) (pu above pa; the container was stopped after two minutes), the
+    second at ph2single(0.2, 0.4, 0, 0.1) (ep1 = 0; stopped after three minutes); both calls were removed and noted
+    in the script.
+23. `oracle/ph2single.R` → `ph2single` (9 cases, with the reference type I error from the upper tail).

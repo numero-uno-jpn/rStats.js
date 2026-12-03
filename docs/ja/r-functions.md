@@ -655,6 +655,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `nortest::pearson.test()` | `pearsonTest` | Pearson のカイ二乗正規性検定 (当てはめた正規分布のもとで等確率の階級による) |
 | `outliers::pgrubbs()` | `pgrubbs` | Grubbs の検定統計量の分布関数 (type 10) |
 | `clinfun::ph2simon()` | `ph2simon` | Simon の 2 段階第 II 相試験デザインの一覧 |
+| `clinfun::ph2single()` | `ph2single` | 正確な 1 段階の第 II 相試験のデザイン |
 | `timeROC::plotAUCcurve()` | `timeROCAucCurve` | R の plotAUCcurve が描く値: 時点ごとの AUC と信頼区間・同時信頼帯 |
 | `poisson.test()` | `poissonTest` | ポアソン率の正確検定、または 2 つのポアソン率の比較 |
 | `polycor::polychor()` | `polychor` | 2 つの順序変数のポリコリック相関 |
