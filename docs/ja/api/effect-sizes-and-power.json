@@ -269,6 +269,131 @@
     "en": "Generalized eta squared: `true` (all factors manipulated) or the names of the observed factors. Default\n`false`.",
     "ja": "一般化イータ二乗: `true` (すべての因子が操作された場合) または観測された因子の名前。既定は\n`false`。"
   },
+  "GsdesignBinomialOptions#summary": {
+    "hash": "ff5598289c23",
+    "en": "Options of {@link gsdesignBinomial}.",
+    "ja": "{@link gsdesignBinomial} のオプションです。"
+  },
+  "GsdesignBinomialOptions.CPS#summary": {
+    "hash": "29ecfbcf600d",
+    "en": "Casagrande, Pike and Smith's continuity correction of the sample size. Default `true`.",
+    "ja": "標本サイズに Casagrande、Pike、Smith の連続修正を行います。既定は `true`。"
+  },
+  "GsdesignBinomialOptions.pooledVariance#summary": {
+    "hash": "8168339d7e24",
+    "en": "Standardise by the pooled variance p̄(1 − p̄)(1 + 1/r) instead of pC(1 − pC) + pE(1 − pE)/r. Default `false`.",
+    "ja": "pC(1 − pC) + pE(1 − pE)/r の代わりに、合併分散 p̄(1 − p̄)(1 + 1/r) で標準化します。既定は `false`。"
+  },
+  "GsdesignNormalOptions#summary": {
+    "hash": "1472d5339f2c",
+    "en": "Options of {@link gsdesignNormal}.",
+    "ja": "{@link gsdesignNormal} のオプションです。"
+  },
+  "GsdesignNormalOptions.sd#summary": {
+    "hash": "98a09d0d900d",
+    "en": "The standard deviation, positive. Default `1`.",
+    "ja": "標準偏差で、正の数です。既定は `1`。"
+  },
+  "GsdesignOptions#summary": {
+    "hash": "a9984f7309a1",
+    "en": "Options shared by {@link gsdesignNormal}, {@link gsdesignBinomial} and {@link gsdesignSurvival}.",
+    "ja": "{@link gsdesignNormal}、{@link gsdesignBinomial}、{@link gsdesignSurvival} に共通のオプションです。"
+  },
+  "GsdesignOptions.alternative#summary": {
+    "hash": "04489b922537",
+    "en": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
+  },
+  "GsdesignOptions.deltaEb#summary": {
+    "hash": "7e50bf225391",
+    "en": "The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default).",
+    "ja": "有効性の境界 C t^(-deltaEb) の指数です: `0` は Pocock、`0.5` は O'Brien-Fleming (既定) です。"
+  },
+  "GsdesignOptions.deltaFb#summary": {
+    "hash": "ed5ef62c8473",
+    "en": "The exponent of the futility boundary (Pocock 0 to O'Brien-Fleming 0.5); omitted: no futility boundary.",
+    "ja": "無益性の境界の指数です (Pocock の 0 から O'Brien-Fleming の 0.5)。省略すると無益性の境界はありません。"
+  },
+  "GsdesignOptions.power#summary": {
+    "hash": "105b2e24d21b",
+    "en": "The power, in (0, 1). Default `0.8`.",
+    "ja": "検出力で、(0, 1) の値です。既定は `0.8`。"
+  },
+  "GsdesignOptions.r#summary": {
+    "hash": "3cbbd5a9e8f6",
+    "en": "Allocation ratio: r experimental per 1 control, positive. Default `1`.",
+    "ja": "割り付けの比です: 対照 1 に対して実験群 r で、正の数です。既定は `1`。"
+  },
+  "GsdesignOptions.sigLevel#summary": {
+    "hash": "dbced1e017e8",
+    "en": "The significance level (type I error), in (0, 1). Default `0.05`.",
+    "ja": "有意水準 (第 1 種の過誤) で、(0, 1) の値です。既定は `0.05`。"
+  },
+  "GsdesignResult#summary": {
+    "hash": "4a2c1d355685",
+    "en": "Result of {@link gsdesignNormal}, {@link gsdesignBinomial} and {@link gsdesignSurvival}.",
+    "ja": "{@link gsdesignNormal}、{@link gsdesignBinomial}、{@link gsdesignSurvival} の結果です。"
+  },
+  "GsdesignResult.alternative#summary": {
+    "hash": "8e07981ddd6d",
+    "en": "`\"two.sided\"` or `\"one.sided\"`.",
+    "ja": "`\"two.sided\"` または `\"one.sided\"` です。"
+  },
+  "GsdesignResult.deltaEb#summary": {
+    "hash": "98c6e8e531c1",
+    "en": "The exponent of the efficacy boundary.",
+    "ja": "有効性の境界の指数です。"
+  },
+  "GsdesignResult.deltaFb#summary": {
+    "hash": "fa0d5ab65a22",
+    "en": "The exponent of the futility boundary (absent without one).",
+    "ja": "無益性の境界の指数です (境界がないときはありません)。"
+  },
+  "GsdesignResult.drift#summary": {
+    "hash": "2ca89488ce20",
+    "en": "The expected value θ of the statistic at the last look under the alternative (the drift).",
+    "ja": "対立仮説のもとでの最後の解析の統計量の期待値 θ (ドリフト) です。"
+  },
+  "GsdesignResult.efficacyBoundary#summary": {
+    "hash": "8693be25dce6",
+    "en": "The efficacy boundary on the z scale at each look (clinfun's `effbdry`): stop for efficacy when the statistic (its\nabsolute value, two-sided) reaches it.",
+    "ja": "各解析の z 尺度での有効性の境界です (clinfun の `effbdry`): 統計量 (両側では\nその絶対値) がこれに達したら有効性で中止します。"
+  },
+  "GsdesignResult.futilityBoundary#summary": {
+    "hash": "8fdf7e6d7012",
+    "en": "The futility boundary at each look (clinfun's `futbdry`; non-binding): stop for futility below it.",
+    "ja": "各解析の無益性の境界です (clinfun の `futbdry`。拘束力のないもの): これを下回ったら無益性で中止します。"
+  },
+  "GsdesignResult.ifrac#summary": {
+    "hash": "19d8c97e5e7b",
+    "en": "The information fractions of the looks.",
+    "ja": "各解析の情報分率です。"
+  },
+  "GsdesignResult.numEvents#summary": {
+    "hash": "b4b4378d0219",
+    "en": "Survival: the total number of events (clinfun's `num.events`).",
+    "ja": "生存時間: イベントの総数です (clinfun の `num.events`)。"
+  },
+  "GsdesignResult.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "GsdesignResult.sampleSize#summary": {
+    "hash": "b249d077c623",
+    "en": "Normal and binomial data: the total sample size of both arms (clinfun's `sample.size`).",
+    "ja": "正規データと二値データ: 両群の合計の標本サイズです (clinfun の `sample.size`)。"
+  },
+  "GsdesignResult.sigLevel#summary": {
+    "hash": "98c5a4421521",
+    "en": "The significance level.",
+    "ja": "有意水準です。"
+  },
+  "GsdesignResult.warnings#summary": {
+    "hash": "68a75becbd8c",
+    "en": "Warnings.",
+    "ja": "警告です。"
+  },
   "Ph2singleDesign#summary": {
     "hash": "d66f07acb9c4",
     "en": "A design of {@link ph2single}.",
@@ -1833,6 +1958,116 @@
     "hash": "d851f7203e21",
     "en": "Eta squared of the terms of an analysis-of-variance table (partial by default, or generalized), with confidence\nintervals from the noncentral F distribution. Equivalent to `effectsize::eta_squared()` in R. It takes a table of\n`anova()` or `Anova()`; a fit from `lm()` with a formula is replaced by its `anova()` table.\n\nRepeated measures: for a fit of `aov()` with an `Error()` term (or its {@link aovSummary}) each term is measured\nagainst the residual of its error stratum, the totals add up all strata, and the result has the stratum of each\nrow in `groups`; for a result of {@link aovEz}, the same from car's univariate tests (rows as afex's table).",
     "ja": "分散分析表の各項のイータ二乗です (既定は部分イータ二乗。一般化イータ二乗にもできます)。信頼区間は\n非心 F 分布から求めます。R の `effectsize::eta_squared()` と同等です。入力は `anova()` または\n`Anova()` の表です。式で与えた `lm()` の当てはめは、その `anova()` の表に置き換えられます。\n\n反復測定: `Error()` 項を含む `aov()` の当てはめ (またはその {@link aovSummary}) の場合、各項は\nその誤差層の残差に対して求められ、合計は全層を合わせたものになります。結果の `groups` には各行の\n層が入ります。{@link aovEz} の結果の場合は、car の一変量検定から同じ量を求めます (行は afex の表のとおりです)。"
+  },
+  "gsdesignBinomial#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "gsdesignBinomial#@param ifrac": {
+    "hash": "9d6a21ab273c",
+    "en": "The information fractions of the looks, increasing in (0, 1], the last 1.",
+    "ja": "各解析の情報分率で、(0, 1] で増加し、最後は 1 です。"
+  },
+  "gsdesignBinomial#@param options": {
+    "hash": "3fe988c3ac63",
+    "en": "See {@link GsdesignBinomialOptions}.",
+    "ja": "{@link GsdesignBinomialOptions} を参照してください。"
+  },
+  "gsdesignBinomial#@param pC": {
+    "hash": "9d88ab665f93",
+    "en": "The probability of success of the control (standard) therapy, in (0, 1).",
+    "ja": "対照 (標準) 治療の成功確率で、(0, 1) の値です。"
+  },
+  "gsdesignBinomial#@param pE": {
+    "hash": "9464191f65fa",
+    "en": "The probability of success of the experimental therapy, in (0, 1), not pC.",
+    "ja": "実験治療の成功確率で、(0, 1) の値です。pC と異なるものです。"
+  },
+  "gsdesignBinomial#@returns": {
+    "hash": "2679090bfe6b",
+    "en": "See {@link GsdesignResult}.",
+    "ja": "{@link GsdesignResult} を参照してください。"
+  },
+  "gsdesignBinomial#@throws": {
+    "hash": "a6c66ec49331",
+    "en": "TypeError if `ifrac` is not an array; RangeError for information fractions that do not increase to 1,\n  probabilities outside (0, 1) or equal, or an invalid option.",
+    "ja": "`ifrac` が配列でない場合は TypeError です。1 まで増加しない情報分率、\n  (0, 1) の外の確率や等しい確率、または無効なオプションの場合は RangeError です。"
+  },
+  "gsdesignBinomial#summary": {
+    "hash": "a20550f3f8a6",
+    "en": "Group sequential design for comparing two proportions, as {@link gsdesignNormal} with the variance of the difference\nof the proportions. Equivalent to `clinfun::gsdesign.binomial()` in R.\n\nThe control arm's size is θ² v/(pE − pC)² with v = pC(1 − pC) + pE(1 − pE)/r, or p̄(1 − p̄)(1 + 1/r) with the pooled\np̄ = (pC + r pE)/(1 + r) (`pooledVariance`); with `CPS` it is corrected as Casagrande, Pike and Smith (Fleiss, Tytun\nand Ury for r ≠ 1), n/4 (1 + sqrt(1 + 2(r + 1)/(r n |pE − pC|)))². The total of both arms is (1 + r) times it.",
+    "ja": "2 つの割合を比べる群逐次デザインで、割合の差の分散を使う {@link gsdesignNormal} です。\nR の `clinfun::gsdesign.binomial()` と同等です。\n\n対照群の大きさは θ² v/(pE − pC)² で、v = pC(1 − pC) + pE(1 − pE)/r、または合併の\np̄ = (pC + r pE)/(1 + r) による p̄(1 − p̄)(1 + 1/r) です (`pooledVariance`)。`CPS` では Casagrande、Pike、Smith\n(r ≠ 1 では Fleiss、Tytun、Ury) のとおり n/4 (1 + sqrt(1 + 2(r + 1)/(r n |pE − pC|)))² に修正します。両群の合計はその (1 + r) 倍です。"
+  },
+  "gsdesignNormal#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "gsdesignNormal#@param delta": {
+    "hash": "4749d958848a",
+    "en": "The difference of the means under the alternative, not 0.",
+    "ja": "対立仮説のもとでの平均の差で、0 でない値です。"
+  },
+  "gsdesignNormal#@param ifrac": {
+    "hash": "577b114b5835",
+    "en": "The information fractions of the looks, increasing in (0, 1], the last 1 (`[1]`: a fixed design).",
+    "ja": "各解析の情報分率で、(0, 1] で増加し、最後は 1 です (`[1]`: 固定デザイン)。"
+  },
+  "gsdesignNormal#@param options": {
+    "hash": "906c2ed5b264",
+    "en": "See {@link GsdesignNormalOptions}.",
+    "ja": "{@link GsdesignNormalOptions} を参照してください。"
+  },
+  "gsdesignNormal#@returns": {
+    "hash": "2679090bfe6b",
+    "en": "See {@link GsdesignResult}.",
+    "ja": "{@link GsdesignResult} を参照してください。"
+  },
+  "gsdesignNormal#@throws": {
+    "hash": "81d2f7a3a615",
+    "en": "TypeError if `ifrac` is not an array; RangeError for information fractions that do not increase to 1, a\n  `delta` of 0, or an invalid option.",
+    "ja": "`ifrac` が配列でない場合は TypeError です。1 まで増加しない情報分率、0 の\n  `delta`、または無効なオプションの場合は RangeError です。"
+  },
+  "gsdesignNormal#summary": {
+    "hash": "5c1e1feff35b",
+    "en": "Group sequential design for comparing two means: the efficacy boundaries (and optional futility boundaries) of the\nlooks at the information fractions `ifrac`, and the total sample size. Equivalent to `clinfun::gsdesign.normal()`\nin R.\n\nThe efficacy boundary on the z scale is C t_k^(-deltaEb) (Wang and Tsiatis's family: `deltaEb` 0 is Pocock's, 0.5\nO'Brien and Fleming's), with C such that the probability of crossing it under the null hypothesis is `sigLevel`\n(both sides for `\"two.sided\"`). With `deltaFb`, a non-binding futility boundary θ sqrt(t_k) − C_f t_k^(-deltaFb)\n(Pampallona and Tsiatis), meeting the efficacy boundary at the last look, is added (two-sided: on |Z|); it does not\nchange the efficacy boundary. The drift θ (the mean of the last statistic under the alternative) gives `power` for\ncrossing the upper boundary while continuing between the boundaries, and the total sample size of both arms is\nθ² sd² (1 + 1/r)(1 + r)/delta². The crossing probabilities are computed by recursive numerical integration (to about\n1e-10) and the roots to 1e-13; clinfun's roots have a tolerance of about 1e-4 (its values differ from these by up to\n4e-4) and, from three looks, its randomised pmvnorm (tolerance 1e-5) makes them vary between runs in the fourth\ndigit. Two-sided, a futility bound at or below 0 (on |Z|) never stops and is shown as -Infinity, as clinfun.",
+    "ja": "2 つの平均を比べる群逐次デザインです: 情報分率 `ifrac` の各解析の有効性の境界 (と、必要なら無益性の境界)、\nおよび合計の標本サイズです。R の `clinfun::gsdesign.normal()`\nと同等です。\n\nz 尺度の有効性の境界は C t_k^(-deltaEb) (Wang と Tsiatis の族: `deltaEb` が 0 なら Pocock、0.5 なら\nO'Brien と Fleming) で、C は帰無仮説のもとで境界を越える確率が `sigLevel` になるように決めます\n(`\"two.sided\"` では両側)。`deltaFb` では、拘束力のない無益性の境界 θ sqrt(t_k) − C_f t_k^(-deltaFb)\n(Pampallona と Tsiatis) を加えます。最後の解析で有効性の境界と一致します (両側では |Z| について)。これは\n有効性の境界を変えません。ドリフト θ (対立仮説のもとでの最後の統計量の平均) は、境界の間で続けながら上側の境界を\n越える確率が `power` になるように決め、両群の合計の標本サイズは\nθ² sd² (1 + 1/r)(1 + r)/delta² です。境界を越える確率は再帰的な数値積分で求め (約\n1e-10 まで)、根は 1e-13 まで求めます。clinfun の根の許容誤差は約 1e-4 で (その値はこれらと最大\n4e-4 違います)、3 回以上の解析ではランダム化された pmvnorm (許容誤差 1e-5) のため、実行ごとに 4 桁目で\n変わります。両側では、0 以下の無益性の境界 (|Z| について) は中止しないので、clinfun と同じく -Infinity と示します。"
+  },
+  "gsdesignSurvival#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "gsdesignSurvival#@param hazRatio": {
+    "hash": "0d2e473ea5e8",
+    "en": "The hazard ratio under the alternative, positive and not 1.",
+    "ja": "対立仮説のもとでのハザード比で、正で 1 でない値です。"
+  },
+  "gsdesignSurvival#@param ifrac": {
+    "hash": "12c172e63862",
+    "en": "The information fractions (fractions of the events) of the looks, increasing in (0, 1], the last 1.",
+    "ja": "各解析の情報分率 (イベントの割合) で、(0, 1] で増加し、最後は 1 です。"
+  },
+  "gsdesignSurvival#@param options": {
+    "hash": "796aea64fb66",
+    "en": "See {@link GsdesignOptions}.",
+    "ja": "{@link GsdesignOptions} を参照してください。"
+  },
+  "gsdesignSurvival#@returns": {
+    "hash": "2679090bfe6b",
+    "en": "See {@link GsdesignResult}.",
+    "ja": "{@link GsdesignResult} を参照してください。"
+  },
+  "gsdesignSurvival#@throws": {
+    "hash": "ed750b470d55",
+    "en": "TypeError if `ifrac` is not an array; RangeError for information fractions that do not increase to 1, a\n  hazard ratio that is not positive or is 1, or an invalid option.",
+    "ja": "`ifrac` が配列でない場合は TypeError です。1 まで増加しない情報分率、\n  正でないか 1 のハザード比、または無効なオプションの場合は RangeError です。"
+  },
+  "gsdesignSurvival#summary": {
+    "hash": "be033f3df0d0",
+    "en": "Group sequential design for comparing two survival curves by the log-rank test, as {@link gsdesignNormal} with\nSchoenfeld's number of events (1 + r)² θ²/(r log(HR)²). Equivalent to `clinfun::gsdesign.survival()` in R.",
+    "ja": "ログランク検定で 2 つの生存曲線を比べる群逐次デザインで、Schoenfeld のイベント数\n(1 + r)² θ²/(r log(HR)²) を使う {@link gsdesignNormal} です。R の `clinfun::gsdesign.survival()` と同等です。"
   },
   "hedgesG#@example": {
     "hash": "f2167be5edf2",

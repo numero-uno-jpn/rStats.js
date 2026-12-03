@@ -56,6 +56,15 @@ export {
   type TsumTOSTStatistics,
 } from "../htest/tTOST.js";
 export {
+  logTOST,
+  wilcoxTOST,
+  type LogTOSTOptions,
+  type LogTOSTResult,
+  type WilcoxTOSTOptions,
+  type WilcoxTOSTResult,
+  type WilcoxTOSTTest,
+} from "../htest/tostExtra.js";
+export {
   boschlooTest,
   type BoschlooTestOptions,
   type BoschlooTestResult,
@@ -407,6 +416,15 @@ export {
   type BlandAltmanResult,
 } from "../htest/blandAltman.js";
 export {
+  blandAltmanRegression,
+  blandAltmanRepeated,
+  type AgreementLine,
+  type BlandAltmanRegressionOptions,
+  type BlandAltmanRegressionResult,
+  type BlandAltmanRepeatedOptions,
+  type BlandAltmanRepeatedResult,
+} from "../htest/blandAltmanMore.js";
+export {
   mcreg,
   type McregMethod,
   type McregCiMethod,
@@ -477,6 +495,15 @@ export {
   type SimonDesign,
   type SimonDesignResult,
 } from "../htest/sampleSize.js";
+export {
+  gsdesignBinomial,
+  gsdesignNormal,
+  gsdesignSurvival,
+  type GsdesignBinomialOptions,
+  type GsdesignNormalOptions,
+  type GsdesignOptions,
+  type GsdesignResult,
+} from "../htest/gsdesign.js";
 
 export {
   escalc, rma, confintRma, predictRma, regtest,

@@ -586,6 +586,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `glm()` | `glm` | Fit a generalized linear model by iteratively reweighted least squares, from a formula and a data frame. |
 | `DescTools::GoodmanKruskalGamma()` | `goodmanKruskalGamma` | Goodman and Kruskal's gamma of a table of two ordered classifications, with its asymptotic standard error and a Wald confidence interval. |
 | `outliers::grubbs.test()` | `grubbsTest` | Grubbs' test for one outlier. |
+| `clinfun::gsdesign.binomial()` | `gsdesignBinomial` | Group sequential design for comparing two proportions, as `gsdesignNormal` with the variance of the difference of the proportions. |
+| `clinfun::gsdesign.normal()` | `gsdesignNormal` | Group sequential design for comparing two means: the efficacy boundaries of the looks at the information fractions `ifrac`, and the total sample size. |
+| `clinfun::gsdesign.survival()` | `gsdesignSurvival` | Group sequential design for comparing two survival curves by the log-rank test, as `gsdesignNormal` with Schoenfeld's number of events (1 + r)² θ²/(r log(HR)²). |
 | `DescTools::GTest()` | `gTest` | Log-likelihood ratio (G) test of independence in a contingency table, or of goodness of fit of counts to given probabilities. |
 | `hatvalues()` | `glmHatvalues` | Diagonal of the hat matrix of the last weighted least squares step, for the rows of non-zero prior weight, for a `glm` fit. |
 | `hatvalues()` | `lmHatvalues` | The leverages of a linear model, one per row of non-zero weight. |
@@ -611,11 +614,12 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `lm.influence()`, `influence()` | `glmInfluence` | The basic quantities of the influence diagnostics of a generalized linear model: the leverages, the change of the coefficients when each row is left out, the residual standard error without each row and the weighted working residuals, one entry per row of non-zero prior weight. |
 | `lm.influence()`, `influence()` | `lmInfluence` | The basic quantities of the influence diagnostics of a linear model: the leverages, the change of the coefficients when each row is left out, the residual standard error without each row and the weighted residuals, one entry per row of non-zero weight. |
 | `lm()` | `lm` | Fit a linear model from a formula. |
+| `TOSTER::log_TOST()` | `logTOST` | Two one-sided t tests of equivalence, or minimal-effect tests, for the ratio of the means of two samples or of paired samples, on the log scale. |
 | `mantelhaen.test()` | `mantelhaenTest` | Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per stratum. |
 | `PMCMRplus::manyOneUTest()` | `manyOneUTest` | Steel's many-to-one rank test in its normal approximation: the Mann-Whitney statistic of each group against the control, each pair ranked on its own, standardised with the tie-corrected variance. |
 | `mauchly.test()` | `mauchlyTest` | Mauchly's test of sphericity of the measurements of each subject, on the contrasts spanned by `M` and orthogonal to `X`. |
 | `mcnemar.test()` | `mcnemarTest` | McNemar's chi-squared test for symmetry of rows and columns in a square table of counts. |
-| `mcr::mcreg()` | `mcreg` | Method comparison regression of y on x. |
+| `mcr::mcreg()` | `mcreg` | Method comparison regression of y on x: least squares, Deming, weighted Deming, Passing-Bablok, equivariant Passing-Bablok or Theil-Sen regression with analytical, jackknife or bootstrap intervals. |
 | `meta::metabias()` | `metabias` | Tests for funnel plot asymmetry (meta's `metabias()`): "Egger", "Begg", "Thompson" (Thompson-Sharp: the REML meta-regression on seTE, its z with t(k - 2) p), "Harbord" (binary: lm(Z/sqrt(V) ~ sqrt(V)) with Z = O - E and V the hypergeometric variance) and "Peters" (binary: lm(TE ~ 1/N) with weights 1/(1/(a + c) + 1/(b + d))). |
 | `meta::metabin()` | `metabin` | Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. |
 | `meta::metacont()` | `metacont` | Meta-analysis of continuous outcomes (meta's `metacont()`): sm "MD", "SMD" (Hedges' g with the exact J; variance 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2, log 69) or "ROM". |
@@ -746,10 +750,13 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `metafor::vcalc()` | `vcalc` | The variance-covariance matrix of the sampling errors of dependent estimates from their variances and the structure of the dependence: clusters and subgroups, observations and types of constructs, time points, and contrasts sharing a condition, or from the clusters' correlation matrices. |
 | `sandwich::vcovCL()` | `vcovCL` | Clustered covariance matrix of the coefficients of an `lm` or `glm` fit. |
 | `sandwich::vcovHC()` | `vcovHC` | Heteroskedasticity-consistent covariance matrix of the coefficients of an `lm` or `glm` fit. |
+| `TOSTER::wilcox_TOST()` | `wilcoxTOST` | Two one-sided Wilcoxon-Mann-Whitney tests of equivalence, or minimal-effect tests, of a location shift or a centre of symmetry, with the Hodges-Lehmann estimate and a rank-based standardised effect size. |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon signed rank and rank sum tests. |
 | `PMCMRplus::williamsTest()` | `williamsTest` | Williams's step-down trend test of increasing dose levels against a zero-dose control, for normal data with a common variance. |
 | `BSDA::z.test()` | `zTest` | z test for the mean of one sample, or the difference of the means of two, with known standard deviations. |
 | (not in R) | `binomDiffEquivalenceTest` | Test of equivalence of two independent proportions x1/n1 and x2/n2 within a margin. |
+| (not in R) | `blandAltmanRegression` | Regression-based limits of agreement: the bias and the standard deviation of the differences as linear functions of the magnitude. |
+| (not in R) | `blandAltmanRepeated` | Limits of agreement from repeated measurements per subject. |
 | (not in R) | `genqInterval` | The generalised Q interval for tau2 with study weights a. |
 | (not in R) | `heterogeneityIntervals` | H and I2 with Higgins and Thompson's (2002) intervals. |
 | (not in R) | `metaSubgroup` | Subgroup analysis. |

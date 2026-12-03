@@ -1,0 +1,228 @@
+gsdesign                package:clinfun                R Documentation
+
+_G_r_o_u_p _S_e_q_u_e_n_t_i_a_l _D_e_s_i_g_n_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Functions to calculate sample size for group sequential designs
+
+_U_s_a_g_e:
+
+     gsdesign.binomial(ifrac, pC, pE, r = 1, sig.level = 0.05, power = 0.8,
+       delta.eb=0.5, delta.fb = NULL, alternative = c("two.sided",
+       "one.sided"), pooled.variance = FALSE, CPS = TRUE, tol=0.00001, ...) 
+     gsdesign.normal(ifrac, delta, sd = 1, r = 1, sig.level = 0.05,
+       power = 0.8, delta.eb = 0.5, delta.fb = NULL, alternative = 
+       c("two.sided", "one.sided"), tol=0.00001, ...)
+     gsdesign.survival(ifrac, haz.ratio, r = 1, sig.level = 0.05, 
+       power = 0.8, delta.eb = 0.5, delta.fb = NULL, alternative = 
+       c("two.sided", "one.sided"), tol=0.00001, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+   ifrac: information fraction or the ratio of current sample size or
+          number of events to the total sample size or number of
+          events.  This should be an increasing vector of numbers from
+          0 to 1 with the last one being 1.  If just 1 is given a fixed
+          sample design is derived.
+
+      pC: prob of success of the standard therapy (for binomial data)
+
+      pE: prob of success of the experimental therapy (for binomial
+          data)
+
+   delta: true difference in means (for normal data)
+
+      sd: standard deviation (for normal data)
+
+haz.ratio: hazard ratio (for survival comparison)
+
+       r: treatment allocation of r (default=1) experimental per 1
+          control.
+
+sig.level: significance level (type I error probability)
+
+   power: power of test (1 minus type II error probability)
+
+delta.eb: power for efficacy boundary in the Pocock (=0) to
+          O'Brien-Fleming (=0.5) family (default is 0.5)
+
+delta.fb: power for futility boundary in the Pocock (=0) to
+          O'Brien-Fleming (=0.5) family (default is NULL i.e. no
+          futility boundary is requested.)
+
+alternative: one- or two-sided test.
+
+pooled.variance: whether the test statistic is standardized by pooled
+          (2*pbar*(1-pbar)) or unpooled variance (pC*(1-pC) +
+          pE*(1-pE)).  Default is unpooled variance.
+
+     CPS: whether continuity correction is used for sample size
+          calculation as in Casagrande, Pike & Smith. Default is to use
+          it.
+
+     tol: tolerance level for multivariate normal probability
+          computation.
+
+     ...: additional options passed on the pmvnorm function.
+
+_D_e_t_a_i_l_s:
+
+     The futility boundary is not returned when delta.fb is not
+     specified i.e. stopping for futility is not requested.  The
+     futility boundary is non-binding.  That is the significance level
+     is not adjusted to account for early stopping for futility.  This
+     makes the test a bit conservative in that the true size is less
+     than the nominal level.
+
+     If the alternative is two-sided by default the futility boundary
+     will also be two-sided i.e. continuation region is wedge shaped.
+     However, if the goal is to show the superiority of the
+     experimental treatment then futility boundary should be one sided.
+     This can be achieved by deriving the boundaries for one-sided
+     alternative and significance level set at half of the value used
+     for two sided alternative. See the examples section for a
+     representative design for which the trial cannot be stopped at the
+     first look for futility.
+
+     The Casagrande-Pike-Smith type continuity correction is obtained
+     using the formula
+
+                       n*[1 + sqrt{1+4/(|pC-pE|*n)}]^2                  
+     
+     where n is the uncorrected sample size.
+
+_V_a_l_u_e:
+
+     a list with ifrac, sig.level, power, alternative, delta.eb,
+     delta.fb and:
+
+  efbdry: the critical value to use at the different looks. For
+          two-sided alternative the absolute test statistic should
+          exceed this.
+
+ futbdry: the critical value to use at the different looks. For
+          two-sided alternative the absolute test statistic should be
+          below this.
+
+sample.size: the sample size per arm for binomial/normal data.
+
+num.events: the total number of failures which should be converted to
+          number of subjects using censoring proportion.
+
+_E_x_a_m_p_l_e_s:
+
+       gsdesign.normal(1:4/4, 0.25, sig.level=0.05, alt="t", delta.fb=0.5)
+       gsdesign.normal(1:4/4, 0.25, sig.level=0.025, alt="o", delta.fb=0.5)
+     
+
+== binomial gsdesign 
+ifrac 0.5 1 
+sig.level 0.050000000000000003 
+power 0.80000000000000004 
+alternative two.sided 
+delta.eb 0.5 
+effbdry 2.796512258103018 1.9774327813759487 
+delta.fb  
+futbdry  
+pC 0.29999999999999999 
+pE 0.5 
+outcome binary 
+sample.size 201.43735115504148 
+r 1 
+== binomial r gsdesign 
+ifrac 0.33333333333333331 0.66666666666666663 1 
+sig.level 0.025000000000000001 
+power 0.80000000000000004 
+alternative one.sided 
+delta.eb 0.5 
+effbdry 3.4669848618581973 2.4515285060910368 2.0016646432701877 
+delta.fb  
+futbdry  
+pC 0.29999999999999999 
+pE 0.5 
+outcome binary 
+sample.size 222.22335044873466 
+r 2 
+== binomial pooled gsdesign 
+ifrac 0.5 1 
+sig.level 0.050000000000000003 
+power 0.80000000000000004 
+alternative two.sided 
+delta.eb 0.5 
+effbdry 2.796512258103018 1.9774327813759487 
+delta.fb  
+futbdry  
+pC 0.29999999999999999 
+pE 0.5 
+outcome binary 
+sample.size 209.36631616393586 
+r 1 
+== binomial delta.eb gsdesign 
+ifrac 0.5 0.75 1 
+sig.level 0.050000000000000003 
+power 0.80000000000000004 
+alternative two.sided 
+delta.eb 0.5 
+effbdry 2.8616354319291948 2.3365155460318245 2.0234818192008288 
+delta.fb 0.5 
+futbdry 0.72596150215295419 1.4646303152124338 2.0234818192008293 
+pC 0.29999999999999999 
+pE 0.5 
+outcome binary 
+sample.size 229.3747764516456 
+r 1 
+== normal gsdesign 
+ifrac 0.5 1 
+sig.level 0.050000000000000003 
+power 0.80000000000000004 
+alternative two.sided 
+delta.eb 0.5 
+effbdry 2.796512258103018 1.9774327813759487 
+delta.fb  
+futbdry  
+delta 0.5 
+sd 1 
+outcome normal 
+sample.size 126.56263194268624 
+r 1 
+== normal sd gsdesign 
+ifrac 0.25 0.5 0.75 1 
+sig.level 0.050000000000000003 
+power 0.90000000000000002 
+alternative two.sided 
+delta.eb 0 
+effbdry 2.3632070728270755 2.3632070728270755 2.3632070728270755 2.3632070728270755 
+delta.fb  
+futbdry  
+delta 1 
+sd 2 
+outcome normal 
+sample.size 199.13323885421289 
+r 1 
+== survival gsdesign 
+ifrac 0.5 1 
+sig.level 0.050000000000000003 
+power 0.80000000000000004 
+alternative two.sided 
+delta.eb 0.5 
+effbdry 2.796512258103018 1.9774327813759487 
+delta.fb  
+futbdry  
+haz.ratio 1.5 
+outcome survival 
+num.events 192.45913589465516 
+r 1 
+== survival r gsdesign 
+ifrac 0.40000000000000002 0.69999999999999996 1 
+sig.level 0.025000000000000001 
+power 0.80000000000000004 
+alternative one.sided 
+delta.eb 0.5 
+effbdry 3.1789923862758274 2.4030923639581778 2.0105713209930833 
+delta.fb  
+futbdry  
+haz.ratio 0.69999999999999996 
+outcome survival 
+num.events 282.97122034903356 
+r 2 
