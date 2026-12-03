@@ -1,5 +1,5 @@
 // 1.35.0 against R's metafor 5.2.1 (R 4.6.2): the remaining parts of metafor: rma's estimators PMM, GENQ and GENQM
-// with user weights; vcalc's time2 and rvars (test/fixtures/metafor135.json from oracle/metafor135.R; the behaviour in
+// with user weights; vcalc's time2 and rvars; robust's CR2 (test/fixtures/metafor135.json from oracle/metafor135.R; the behaviour in
 // experiments/feat135-metafor-log.md and oracle/meta127-behaviour.md, "1.35.0").
 //
 // Tolerances: the closed forms (GENQ, the weighted coefficients, the sandwich) to 1e-12; the root searches (PMM,
@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { confintRma, predictRma, regtest, rma, robustRma, vcalc, type RmaResult } from "../src/entries/tests.js";
 import { baujatPlotData, forestPlotData } from "../src/entries/plot.js";
-import { qchisq } from "../src/index.js";
+import { pt, qchisq } from "../src/index.js";
 import { genqParts, genqRoots, pWeightedChisq } from "../src/meta/genq.js";
 import { symmetricEigen } from "../src/random/mvrnorm.js";
 
@@ -284,5 +284,41 @@ describe("vcalc: time2 and rvars (experiment 5)", () => {
     // rows of a cluster not consecutive: an error (R pairs rows of different clusters: rvOrder)
     expect(() => vcalc([0.1, 0.3, 0.2, 0.1, 0.2, 0.3, 0.4], { cluster: [1, 2, 1, 3, 3, 3, 3], rvars: rv.map((c) => [c[0], c[2], c[1], ...c.slice(3)]) })).toThrow("must be consecutive");
     expect(E.rvOrder.value[0][1]).toBeGreaterThan(0);
+  });
+});
+
+describe("robust with clubSandwich: CR2, Satterthwaite and HTZ (experiments 6 and 7)", () => {
+  // clubSandwich is not in the oracle image (R's error: E6.bangertCS); the CR2 matrix is compared with sandwich's
+  // vcovCL(type = "HC2") with its default cluster adjustment, Bell and McCaffrey's estimator of the whitened model,
+  // which is Pustejovsky and Tipton's CR2 where the variances are equal within each cluster (and for clusters of one
+  // estimate). The degrees of freedom are checked against their closed forms.
+  const E6 = fx.cr1, E7 = fx.cr2, Bd = E6.bangert, Q = E6.eq;
+  it("the CR2 matrix against sandwich's HC2", () => {
+    expect(E6.bangertCS.value.error).toBe("Please install the 'clubSandwich' package to make use of its methods.");
+    const rb = robustRma(rma(Bd.yi, Bd.vi), Bd.id, { clubSandwich: true });
+    expect(rel(rb.vb.flat(), E7.hc2)).toBeLessThan(1e-12);
+    expect(rel(rb.vb.flat(), E7.clDefault)).toBeLessThan(1e-12);
+    expect(rb.vcov).toBe("CR2");
+    const re = robustRma(rma(Q.yi, Q.vi, { mods: Q.x, method: "EE" }), Q.cl, { clubSandwich: true });
+    expect(rel(re.vb.flat(), E7.eqDefault)).toBeLessThan(1e-12);
+    const ro = robustRma(rma(Q.yi, Q.vi.map(() => 1), { mods: Q.x, method: "EE" }), Q.cl, { clubSandwich: true });
+    expect(rel(ro.vb.flat(), E7.olsDefault)).toBeLessThan(1e-12);
+    // the CR1 of the same fits as R's robust
+    expect(rel(robustRma(rma(Q.yi, Q.vi, { mods: Q.x }), Q.cl).vb.flat(), E6.eqREML.value.cr1, 1e-300)).toBeLessThan(1e-9);
+  });
+  it("Satterthwaite's degrees of freedom and the HTZ test", () => {
+    // balanced clusters, equal variances, the mean: nu = J - 1 exactly (Bell and McCaffrey 2002)
+    const y = Q.yi.slice(0, 12), cl4 = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4];
+    const r = robustRma(rma(y, y.map(() => 0.04), { method: "EE" }), cl4, { clubSandwich: true });
+    expect(Math.abs(r.ddf[0]! - 3)).toBeLessThan(1e-12);
+    // one coefficient tested: the HTZ test is the squared t test on Satterthwaite's df
+    expect(r.QMdf[1]).toBeCloseTo(r.ddf[0]!, 12);
+    expect(rel(r.QM, r.zval[0]! ** 2)).toBeLessThan(1e-12);
+    const rl = robustRma(rma(Bd.yi, Bd.vi), Bd.id, { clubSandwich: true });
+    expect(rel(rl.pval[0]!, 2 * pt(-Math.abs(rl.zval[0]!), rl.ddf[0]!))).toBeLessThan(1e-12);
+    // a cluster-level two-group comparison, balanced: the slope's df (J0 - 1) + (J1 - 1) = 2
+    const g = robustRma(rma(y, y.map(() => 0.04), { method: "EE", mods: [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1] }), cl4, { clubSandwich: true });
+    expect(Math.abs(g.ddf[1]! - 2)).toBeLessThan(1e-12);
+    expect(Math.abs(g.ddf[0]! - 1)).toBeLessThan(1e-12);
   });
 });

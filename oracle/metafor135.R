@@ -6,9 +6,9 @@
 # experiments), run in the global environment (cleared between the copies) with its final cat() replaced, so that the
 # fixture holds exactly the values of the experiments.
 library(jsonlite)
-suppressPackageStartupMessages({ library(metafor) })
+suppressPackageStartupMessages({ library(metafor); library(sandwich) })
 fixture <- list(R = R.version.string, arch = R.version$arch, metafor = as.character(packageVersion("metafor")))
-NAMES <- c("est1", "est2", "est3", "est4", "vcalc1")
+NAMES <- c("est1", "est2", "est3", "est4", "vcalc1", "cr1", "cr2")
 for (nm in NAMES) {
   assign("cat", function(...) invisible(NULL), envir = globalenv())
   sys.source(file.path("/oracle", paste0("_metafor135-", nm, ".R")), envir = globalenv())
