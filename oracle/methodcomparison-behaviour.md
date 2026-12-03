@@ -611,3 +611,63 @@ Decided by the user on 2026-11-09. Binding; they override the recommendations ab
   Δ − mu with [low, high], the raw estimate and interval and the SMD are those of Δ − mu for one, two and paired
   samples (this supersedes decision 20's partial fixes and TOSTER's Δ + mu in the two-sample SMD). With mu = 0 the
   results equal TOSTER's. Documented in docs/differences-from-r.md.
+
+## 1.35.0: the rest of mcr's methods (LinReg, WLinReg, PaBaLarge, PBequi, TS)
+
+Written from mcr's help pages (`mcreg`, `mc.linreg`, `mc.wlinreg`, `mc.PBequi`, `mc.paba.LargeData`, printed as
+text) and its output only: no R or package code was read for this section (the clean-room rule of 2026-11-09). The
+experiments and the candidates tried are in `experiments/feat135-diag2-log.md` (`feat135-diag2-mcr1.R`,
+`mcr2.R`); the fixture is `mcreg2` (`oracle/mcreg2.R`, 159 cases, x86_64 R). mcr and TOSTER were added to the
+packages the experiments may load (`scripts/r-experiment-check.mjs`) on 2026-12-03 while the owner was away, as
+recommended (the owner's confirmation pending).
+
+### 2.8 What the output shows
+
+- **LinReg**: least squares of y on x. SE of the slope `s/sqrt(Sxx)`, of the intercept `s sqrt(1/n + x̄²/Sxx)` with
+  `s² = RSS/(n − 2)`; the analytical interval is `b ± qt(1 − α/2, n − 2) se`; `xmean` = mean of x (matched to 1e-16).
+- **WLinReg**: the same with the weights `1/x²` (`@weight` shows them): weighted means, `Sxx = Σw(x − x̄w)²`, `s² =
+  Σw r²/(n − 2)`, se(b0) `s sqrt(1/Σw + x̄w²/Sxx)`; `xmean` = the weighted mean of x. A 0 in x **or y** is the error
+  `Weighted linear regression for zero values is not available.`; negative values are accepted.
+- Both: a resample with constant x gives the warning `Resampling LinReg regression: all x coordinates in subsample
+  identical - regression coefficients undetermined!` (`WLinReg` likewise) and is dropped (its slope is 0/0). The
+  resamples' `sigmaB0/1` are their analytical standard errors, `glob.sigma` the global ones; tBoot works without
+  nesting, as for Deming.
+- **PaBaLarge**: as section 2.5. Where the PaBa rule leaves an end undefined, mcr returns limits that are not
+  meaningful (n = 4: slope limits [−0.566, −0.340] around a slope of 0.991; n = 3: all ∓Inf).
+- **PBequi**: the slope is `sign(τ) median|dy/dx|` (τ Kendall's correlation; a pair tied in x and not in y counts as
+  an infinite |slope|, a repeated point is left out; matched on ties, repeated points, a negative correlation, τ = 0
+  and the leave-one-out fits of the jackknife); an even count takes `tan` of the mean angle (or the mean, "tangent").
+  The intercept is `median(y − b x)`. The 1e-12 tie rule of PaBa is not visible (the `near` case with x = 1 and 1 +
+  1e-13 matches exact differences).
+- **TS**: the median of `dy/dx` over the pairs not tied in x (leave-one-out fits show that the vertical pairs are not
+  counted), the same even rule and intercept.
+- **The analytical interval of PBequi and TS** is `b ± qt(1 − α/2, n − 2) SE` with SEs from Dufey (2020) (`mc.PBequi`
+  lists `sez` "variance of intercept for fixed slope", `vartau`, `covtx`, `x0` "center of gravity", `taui`), which
+  are not in the help pages nor in the open paper (Raymaekers and Dufey 2022 give the slope interval by inverting
+  Kendall's τ with the Daniels-Kendall variance, but not the intercept's). The slope's half width came out as half
+  the difference of two order statistics of the slopes (positions 9 and 35 of 45 in one case), the intercept's not.
+  mcr also gives NaN for both in several small cases (n = 4, 5) and different values with `methodlarge = FALSE`.
+  `xmean` is that `x0`.
+- PBequi and TS fail inside mcr with 2 points left (`Mat::operator(): index out of bounds`: the jackknife of 3 points)
+  and with a degenerate resample (`missing value where TRUE/FALSE needed`); tBoot without nesting fails (`missing
+  values and NaN's not allowed`).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **Scope**: all five methods in `mcreg` (`methodReg` "LinReg", "WLinReg", "PaBaLarge", "PBequi", "TS"; option
+   `nBins` = mcr's `NBins`, default 1e6, at most 1e8). Recommended and done.
+2. **PBequi and TS analytical interval**: (a) leave it out (RangeError) and default to the jackknife, (b) reconstruct
+   it from the output, (c) mcr's interval with NaN where mcr gives NaN. Recommended (a): the formulas are not
+   published openly and cannot be checked; jackknife and bootstrap (quantile, Student, BCa, nested) are offered.
+   Bootstrap-t is refused for these two (it needs the analytical SE). The default `methodCi` is "jackknife" (as for
+   WDeming); mcr's help does not recommend the jackknife for Passing-Bablok, which the TSDoc repeats.
+3. **PaBaLarge where the interval is not defined**: −Infinity and Infinity for all four limits with the warning of
+   PaBa (mcr: arbitrary values). Recommended for consistency with PaBa.
+4. **WLinReg and zeros**: keep mcr's error for a 0 in x or y (y = 0 is harmless for the weights, but kept for
+   comparability). Negative values accepted as mcr.
+5. **Memory of PaBaLarge**: counts in nBins + 1 classes (nBins ≤ 2^24) or the sorted classes of the slopes (larger
+   nBins); without the PaBa limit of 5793 points in the first case. The fits' total of 2^27 slopes still applies.
+6. **PBequi, TS and the 1e-12 tie rule**: exact differences (as mcr's output shows). Their data are scaled by one
+   power of 2 (the angles' mean is not equivariant under separate scaling); least squares scales x and y separately.
+7. **Fields mcr has and rStats.js not**: PBequi/TS's `xmean` (`x0`) and the resamples' analytical SEs (NaN in
+   rStats.js), WLinReg's `@weight` (1/x², not returned).

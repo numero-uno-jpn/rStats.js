@@ -1,0 +1,345 @@
+
+		Information on package ‘mcr’
+
+Description:
+
+Package:            mcr
+Version:            1.3.3.1
+Date:               2023-10-04
+Title:              Method Comparison Regression
+Maintainer:         Sergej Potapov <sergej.potapov@roche.com>
+Authors@R:          c( person("Sergej", "Potapov", ,
+                    "sergej.potapov@roche.com", role = c("aut", "cre"),
+                    comment=c(ORCID="0009-0002-6251-0279")),
+                    person("Fabian", "Model", , , role = c("aut")),
+                    person("Andre", "Schuetzenmeister", ,
+                    "andre.schuetzenmeister@roche.com", role =
+                    c("aut"), comment=c(ORCID="0000-0002-2964-5502")),
+                    person("Ekaterina", "Manuilova", ,
+                    "ekaterina.manuilova@roche.com", role = c("aut")),
+                    person("Florian", "Dufey", ,
+                    "florian.dufey@roche.com", role = c("aut"), comment
+                    = c(ORCID = "0000-0001-6467-8556")),
+                    person("Jakob", "Raymaekers",
+                    ,"jakob.raymaekers@kuleuven.com", role = c("aut"),
+                    comment=c(ORCID="0000-0002-2093-3137")),
+                    person(given = "Venkatraman E.", family = "Seshan",
+                    role = c("ctb"), email = "seshanv@mskcc.org"),
+                    person("Roche", role = c("cph", "fnd")) )
+Copyright:          This package includes code from the 'clinfun'
+                    library owned by Ventatraman E. Seshan (ktau.r and
+                    ktau.f).
+Depends:            R (>= 3.0.0), parallel, robslopes
+Imports:            stats, graphics, grDevices, methods
+Description:        Regression methods to quantify the relation between
+                    two measurement methods are provided by this
+                    package. In particular it addresses regression
+                    problems with errors in both variables and without
+                    repeated measurements. It implements the CLSI
+                    recommendations (see J. A. Budd et al.  (2018,
+                    <https://clsi.org/standards/products/method-evaluation/documents/ep09/>)
+                    for analytical method comparison and bias
+                    estimation using patient samples.  Furthermore,
+                    algorithms for Theil-Sen and equivariant
+                    Passing-Bablok estimators are implemented, see F.
+                    Dufey (2020, <doi:10.1515/ijb-2019-0157>) and J.
+                    Raymaekers and F. Dufey (2022, <arXiv:2202:08060>).
+                    A comprehensive overview over the implemented
+                    methods and references can be found in the manual
+                    pages "mcr-package" and "mcreg".
+License:            GPL (>= 3)
+Collate:            "mcrMisc.r" "mcLinReg.r" "mcDeming.r" "mcWDeming.r"
+                    "mcPaBaLarge.r" "mcPaBa.r" "mcPBequi.r"
+                    "mcCalcCI.r" "mcCalcTstar.r" "mcBootstrap.r"
+                    "MCResultMethods.r" "MCResult.r"
+                    "MCResultAnalyticalMethods.r"
+                    "MCResultAnalytical.r" "MCResultJackknifeMethods.r"
+                    "MCResultJackknife.r" "MCResultResamplingMethods.r"
+                    "MCResultResampling.r" "MCResultBCaMethods.r"
+                    "MCResultBCa.r" "mcrInterface.r" "mcrCompareFit.r"
+                    "mcrIncludeLegend.r" "zzz.r" "ktau.r"
+RoxygenNote:        7.2.3
+LazyData:           true
+NeedsCompilation:   yes
+Packaged:           2024-09-18 10:24:17 UTC; ripley
+Author:             Sergej Potapov [aut, cre]
+                    (<https://orcid.org/0009-0002-6251-0279>), Fabian
+                    Model [aut], Andre Schuetzenmeister [aut]
+                    (<https://orcid.org/0000-0002-2964-5502>),
+                    Ekaterina Manuilova [aut], Florian Dufey [aut]
+                    (<https://orcid.org/0000-0001-6467-8556>), Jakob
+                    Raymaekers [aut]
+                    (<https://orcid.org/0000-0002-2093-3137>),
+                    Venkatraman E. Seshan [ctb], Roche [cph, fnd]
+Repository:         RSPM
+Date/Publication:   2024-09-23 11:15:43 UTC
+Encoding:           UTF-8
+Built:              R 4.6.0; aarch64-unknown-linux-gnu; 2026-04-24
+                    20:31:30 UTC; unix
+
+Index:
+
+MCResult-class          Class '"MCResult"'
+MCResult.calcBias       Systematical Bias Between Reference Method and
+                        Test Method
+MCResult.calcCUSUM      Calculate CUSUM Statistics According to Passing
+                        & Bablok (1983)
+MCResult.calcResponse   Calculate Response with Confidence Interval.
+MCResult.getCoefficients
+                        Get Regression Coefficients
+MCResult.getData        Get Data
+MCResult.getErrorRatio
+                        Get Error Ratio
+MCResult.getFitted      Get Fitted Values.
+MCResult.getRegmethod   Get Regression Method
+MCResult.getResiduals   Get Regression Residuals
+MCResult.getWeights     Get Weights of Data Points
+MCResult.initialize     MCResult Object Initialization
+MCResult.plot           Scatter Plot Method X vs. Method Y
+MCResult.plotBias       Plot Estimated Systematical Bias with
+                        Confidence Bounds
+MCResult.plotDifference
+                        Bland-Altman Plot
+MCResult.plotResiduals
+                        Plot Residuals of an MCResult Object
+MCResult.printSummary   Print Summary of a Regression Analysis
+MCResultAnalytical-class
+                        Class '"MCResultAnalytical"'
+MCResultAnalytical.calcResponse
+                        Caluculate Response
+MCResultAnalytical.initialize
+                        Initialize Method for 'MCResultAnalytical'
+                        Objects.
+MCResultAnalytical.printSummary
+                        Print Regression-Analysis Summary for Objects
+                        of class 'MCResultAnalytical'.
+MCResultBCa-class       Class '"MCResultBCa"'
+MCResultBCa.bootstrapSummary
+                        Compute Bootstrap-Summary for 'MCResultBCa'
+                        Objects.
+MCResultBCa.calcResponse
+                        Caluculate Response
+MCResultBCa.initialize
+                        Initialize Method for 'MCResultBCa' Objects.
+MCResultBCa.plotBootstrapCoefficients
+                        Plot distriblution of bootstrap coefficients
+MCResultBCa.plotBootstrapT
+                        Plot distriblution of bootstrap pivot T
+MCResultBCa.printSummary
+                        Print Regression-Analysis Summary for Objects
+                        of class 'MCResultBCa'.
+MCResultJackknife-class
+                        Class '"MCResultJackknife"'
+MCResultJackknife.calcResponse
+                        Caluculate Response
+MCResultJackknife.getJackknifeIntercept
+                        Get-Method for Jackknife-Intercept Value.
+MCResultJackknife.getJackknifeSlope
+                        Get-Method for Jackknife-Slope Value.
+MCResultJackknife.getJackknifeStatistics
+                        Jackknife Statistics
+MCResultJackknife.getRJIF
+                        Relative Jackknife Influence Function
+MCResultJackknife.initialize
+                        Initialize Method for 'MCResultJackknife'
+                        Objects.
+MCResultJackknife.plotwithRJIF
+                        Plotting the Relative Jackknife Influence
+                        Function
+MCResultJackknife.printSummary
+                        Print Regression-Analysis Summary for Objects
+                        of class 'MCResultJackknife'.
+MCResultResampling-class
+                        Class '"MCResultResampling"'
+MCResultResampling.bootstrapSummary
+                        Compute Bootstrap-Summary for
+                        'MCResultResampling' Objects.
+MCResultResampling.calcResponse
+                        Caluculate Response
+MCResultResampling.initialize
+                        Initialize Method for 'MCResultAnalytical'
+                        Objects.
+MCResultResampling.plotBootstrapCoefficients
+                        Plot distriblution of bootstrap coefficients
+MCResultResampling.plotBootstrapT
+                        Plot distriblution of bootstrap pivot T
+MCResultResampling.printSummary
+                        Print Regression-Analysis Summary for Objects
+                        of class 'MCResultResampling'.
+calcDiff                Calculate difference between two numeric
+                        vectors that gives exactly zero for very small
+                        relative differences.
+compareFit              Graphical Comparison of Regression Parameters
+                        and Associated Confidence Intervals
+creatinine              Comparison of blood and serum creatinine
+                        measurement
+includeLegend           Include Legend
+mc.PBequi               Equivariant Passing-Bablok Regression
+mc.analytical.ci        Analytical Confidence Interval
+mc.bootstrap            Resampling estimation of regression parameters
+                        and standard errors.
+mc.calc.Student         Student Method for Calculation of Resampling
+                        Confidence Intervals
+mc.calc.bca             Bias Corrected and Accelerated Resampling
+                        Confidence Interval
+mc.calc.quant           Quantile Calculation for BCa
+mc.calc.quantile        Quantile Method for Calculation of Resampling
+                        Confidence Intervals
+mc.calc.tboot           Bootstrap-t Method for Calculation of
+                        Resampling Confidence Intervals
+mc.calcAngleMat         Calculate Matrix of All Pair-wise Slope Angles
+mc.calcAngleMat.R       Calculate Matrix of All Pair-wise Slope Angles
+mc.calcLinnetCI         Jackknife Confidence Interval
+mc.calcTstar            Compute Resampling T-statistic.
+mc.deming               Calculate Unweighted Deming Regression and
+                        Estimate Standard Errors
+mc.linreg               Calculate ordinary linear Regression and
+                        Estimate Standard Errors
+mc.make.CIframe         Returns Results of Calculations in Matrix Form
+mc.paba                 Passing-Bablok Regression
+mc.paba.LargeData       Passing-Bablok Regression for Large Datasets
+mc.wdemingConstCV       Calculate Weighted Deming Regression
+mc.wlinreg              Calculate Weighted Ordinary Linear Regression
+                        and Estimate Standard Errors
+mcr-package             Method Comparison Regression
+mcreg                   Comparison of Two Measurement Methods Using
+                        Regression Analysis
+newMCResult             MCResult Object Constructor with Matrix in Wide
+                        Format as Input
+newMCResultAnalytical   MCResultAnalytical object constructor with
+                        matrix in wide format as input.
+newMCResultBCa          MCResultBCa object constructor with matrix in
+                        wide format as input.
+newMCResultJackknife    MCResultJackknife Object Constructor with
+                        Matrix in Wide Format as Input
+newMCResultResampling   MCResultResampling object constructor with
+                        matrix in wide format as input.
+
+
+		Information on package ‘TOSTER’
+
+Description:
+
+Package:                   TOSTER
+Version:                   0.8.6
+Title:                     Two One-Sided Tests (TOST) Equivalence
+                           Testing
+Description:               Two one-sided tests (TOST) procedure to test
+                           equivalence for t-tests, correlations,
+                           differences between proportions, and
+                           meta-analyses, including power analysis for
+                           t-tests and correlations. Allows you to
+                           specify equivalence bounds in raw scale
+                           units or in terms of effect sizes. See:
+                           Lakens (2017)
+                           <doi:10.1177/1948550617697177>.
+Authors@R:                 c( person(given = "Daniel",family =
+                           "Lakens", role = c("aut"), email =
+                           "D.Lakens@tue.nl"), person(given = "Aaron",
+                           family = "Caldwell", role = c("aut", "cre"),
+                           email = "arcaldwell49@gmail.com"))
+Maintainer:                Aaron Caldwell <arcaldwell49@gmail.com>
+URL:                       https://aaroncaldwell.us/TOSTERpkg/
+License:                   GPL-3
+Imports:                   stats, graphics, jmvcore (>= 0.9.6.4),
+                           ggplot2, ggdist, distributional, cowplot,
+                           tidyr, utils, R6, lifecycle
+Suggests:                  knitr, rmarkdown, broom, car, afex, testthat
+                           (>= 3.0.0), spelling
+VignetteBuilder:           knitr
+Encoding:                  UTF-8
+LazyData:                  true
+Config/testthat/edition:   3
+Depends:                   R (>= 3.5)
+RoxygenNote:               7.3.2
+Language:                  en-US
+NeedsCompilation:          no
+Packaged:                  2025-08-22 19:07:03 UTC; CaldwellAaron
+Author:                    Daniel Lakens [aut], Aaron Caldwell [aut,
+                           cre]
+Repository:                RSPM
+Date/Publication:          2025-08-22 19:30:02 UTC
+Built:                     R 4.6.0; ; 2026-04-24 21:47:42 UTC; unix
+
+Index:
+
+TOSTmeta                TOST function for meta-analysis
+TOSTnp-methods          Methods for TOSTnp objects
+TOSTone                 TOST function for a one-sample t-test (Cohen's
+                        d)
+TOSTpaired              TOST function for a dependent t-test (Cohen's
+                        dz)
+TOSTr                   TOST function for a correlations
+TOSTt-methods           Methods for TOSTt objects
+TOSTtwo                 TOST function for an independent t-test
+                        (Cohen's d)
+TOSTtwo.prop            TOST function for two proportions (raw scores)
+as_htest                Convert TOSTER Results to Class 'htest'
+boot_compare_cor        Comparing Correlations Between Independent
+                        Studies with Bootstrapping
+boot_compare_smd        Comparing Standardized Mean Differences (SMDs)
+                        Between Independent Studies with Bootstrapping
+boot_cor_test           Bootstrapped Correlation Coefficients
+boot_log_TOST           Bootstrapped TOST with Log Transformed t-tests
+boot_ses_calc           Bootstrapped Standardized Effect Size (SES)
+                        Calculation
+boot_smd_calc           Bootstrapped Standardized Mean Difference (SMD)
+                        Calculation
+boot_t_TOST             Bootstrapped TOST with t-tests
+boot_t_test             Bootstrapped t-test
+brunner_munzel          Brunner-Munzel Test
+compare_cor             Comparing Two Independent Correlation
+                        Coefficients
+compare_smd             Comparing Standardized Mean Differences (SMDs)
+                        Between Independent Studies
+corsum_test             Association/Correlation Test from Summary
+                        Statistics
+dataTOSTone             TOST One Sample T-Test
+dataTOSTpaired          TOST Paired Samples T-Test
+dataTOSTr               TOST Correlation
+dataTOSTtwo             TOST Independent Samples T-Test
+datatosttwoprop         TOST Two Proportions
+equ_anova               Equivalence Test for ANOVA Results
+equ_ftest               Equivalence Test using an F-test
+extract_r_paired        Extract Paired Correlation
+hawthorne               Data
+htest-helpers           Helper Functions for Working with 'htest'
+                        Objects
+log_TOST                TOST with log transformed t-tests
+plot_cor                Plot Correlation Coefficients
+plot_pes                Plot Partial Eta-Squared
+plot_smd                Plot Distribution of Standardized Mean
+                        Difference (SMD)
+powerTOSTone            Power One Sample t-test
+powerTOSTpaired         Power Paired Sample t-test
+powerTOSTtwo            Power Two Sample t-test
+power_eq_f              Power Analysis for F-test Equivalence Testing
+power_t_TOST            Power calculations for TOST with t-tests
+power_twoprop           TOST Power for Tests of Two Proportions
+power_z_cor             Power Calculations for Correlations
+rbs                     Non-parametric standardized effect sizes
+                        (replicates of ses_calc)
+ses_calc                Standardized Effect Size (SES) Calculation
+simple_htest            One, Two, and Paired Samples Hypothesis Tests
+                        with Extended Options
+smd_calc                Standardized Mean Difference (SMD) Calculation
+t_TOST                  Two One-Sided T-tests (TOST) for Equivalence
+                        Testing
+tsum_TOST               TOST with t-tests from Summary Statistics
+twoprop_test            Test of Proportions between 2 Independent
+                        Groups
+wilcox_TOST             TOST with Wilcoxon-Mann-Whitney tests
+z_cor_test              Test for Association/Correlation Between Paired
+                        Samples
+
+Further information is available in the following vignettes in
+directory ‘/usr/local/lib/R/site-library/TOSTER/doc’:
+
+IntroTOSTt: An Introduction to t_TOST (source, pdf)
+IntroductionToTOSTER: Introduction to Equivalence Testing with TOSTER
+        (source, pdf)
+SMD_calcs: Standardized Mean Differences (source, pdf)
+correlations: Correlations (source, pdf)
+robustTOST: Robust TOST Procedures (source, pdf)
+the_ftestTOSTER: Equivalence Testing for F-tests (source, pdf)
+

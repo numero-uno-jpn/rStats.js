@@ -4,6 +4,8 @@ import { num } from "./helpers/fixture.js";
 import { arg, loadHTestFixture, type HTestCase } from "./helpers/htest.js";
 
 const fixture = loadHTestFixture("mcreg");
+// the rest of mcr's methods (1.35.0): LinReg, WLinReg, PaBaLarge, PBequi, TS
+const fixture2 = loadHTestFixture("mcreg2");
 
 function options(a: HTestCase["args"]): McregOptions {
   const alpha = arg.num(a.alpha);
@@ -26,6 +28,7 @@ function options(a: HTestCase["args"]): McregOptions {
   set("iterMax", arg.num(a.iterMax));
   set("threshold", arg.num(a.threshold));
   set("naRm", arg.bool(a.naRm));
+  set("nBins", arg.num(a.NBins));
   return o;
 }
 
@@ -78,8 +81,14 @@ function expectedFields(e: Raw): Record<string, number[]> {
 
 /** Cases where rStats.js deliberately gives an error and mcr a result (design rule 1, choice 6) */
 function expectsError(c: HTestCase): string | undefined {
+  const reg = arg.str(c.args.methodReg);
+  const ci = arg.str(c.args.methodCi);
+  if ((reg === "PBequi" || reg === "TS") && ci === "analytical") return "no analytical interval for PBequi and TS (1.35.0)";
+  // mcr fails inside its own code (an index out of bounds with 2 points left, a missing value in a resample's
+  // standard error); rStats.js computes these (checked in test/mcreg2Edge.test.ts)
+  const err = c.expected.error as string | undefined;
+  if (err !== undefined && /index out of bounds|missing value where TRUE\/FALSE needed/.test(err)) return undefined;
   if (c.expected.error !== undefined && c.reference === undefined) return "mcr's error";
-  if (arg.str(c.args.methodReg) === "PaBaLarge") return "PaBaLarge is not offered (choice 6)";
   const p = (c.reference?.para ?? c.expected.para) as unknown as Raw | undefined;
   if (p !== undefined && (p.Slope as string[])[0] === "NaN") return "a Deming covariance of 0 is an error (mcr: NaN)";
   return undefined;
@@ -101,14 +110,19 @@ function errorOf(actual: number, expected: number, floor: number): number {
   return Math.abs(actual - expected) / Math.max(Math.abs(expected), floor);
 }
 
+/** Cases where mcr's PaBaLarge interval reads past its counts (rStats.js: -Inf and Inf with a warning, as PaBa) */
+const undefinedLarge = (c: HTestCase, r: McregResult): boolean =>
+  arg.str(c.args.methodReg) === "PaBaLarge" && r.methodCi === "analytical" && r.slope.confInt[0] === -Infinity;
+
 describe("mcreg", () => {
-  it(`matches mcr (${fixture.r_version})`, () => {
+  for (const fx of [fixture, fixture2])
+  it(`matches mcr (${fx === fixture ? "mcreg" : "mcreg2"}, ${fx.r_version})`, () => {
     const failures: string[] = [];
     const reasons = new Map<string, number>();
     const worst = new Map<string, number>();
     let errors = 0;
     let moreAccurate = 0;
-    fixture.cases.forEach((c, index) => {
+    fx.cases.forEach((c, index) => {
       const why = expectsError(c);
       if (why !== undefined) {
         if (why !== "mcr's error") reasons.set(why, (reasons.get(why) ?? 0) + 1);
@@ -127,10 +141,24 @@ describe("mcreg", () => {
         failures.push(`#${index}: ${String(e)}`);
         return;
       }
+      if (c.expected.error !== undefined && c.reference === undefined) {
+        reasons.set("mcr fails inside its code (PBequi and TS with 2 points left, or a degenerate resample)", (reasons.get("mcr fails inside its code (PBequi and TS with 2 points left, or a degenerate resample)") ?? 0) + 1);
+        return;
+      }
       const actual = fields(r);
       // where mcr fails (its check sd > 0 underflows), the reference only
       const failed = c.expected.error !== undefined;
       const exp = expectedFields((failed ? c.reference : c.expected) as unknown as Raw);
+      if (undefinedLarge(c, r) && exp.Slope![2] !== -Infinity) {
+        // mcr's limits there are arbitrary (bin 0 below, past the counts above)
+        for (const f of ["Intercept", "Slope"]) exp[f] = [exp[f]![0]!, exp[f]![1]!, -Infinity, Infinity];
+        reasons.set("PaBaLarge interval undefined (mcr reads past its counts): -Inf and Inf as PaBa", (reasons.get("PaBaLarge interval undefined (mcr reads past its counts): -Inf and Inf as PaBa") ?? 0) + 1);
+      }
+      const reg = arg.str(c.args.methodReg);
+      if (reg === "PBequi" || reg === "TS") {
+        // mcr's "center of gravity" and the analytical standard errors of its resamples, which rStats.js does not have
+        for (const f of ["xmean", "sigmaB0", "sigmaB1", "glob.sigma"]) delete exp[f];
+      }
       const scale = arg.num(c.args.scale);
       if (scale !== undefined && exp.nPos !== undefined) {
         // the reference has no CUSUM; mcr's at 2^1020 comes from its overflowing intercept. Scale invariance: the
@@ -145,10 +173,16 @@ describe("mcreg", () => {
       const ref = c.reference === undefined || failed ? undefined : expectedFields(c.reference as unknown as Raw);
       // the scale of the intercept's values: its interval's width (R's values near 0 are differences of terms that size)
       const ic = actual.Intercept!;
+      // the standard errors of the resamples: relative to the global one (a resample of 2 distinct points is an exact
+      // line, whose standard errors are 0 up to rounding: R ~1e-15, rStats.js 0 or ~1e-17)
+      const gs0 = exp["glob.sigma"];
+      const gs = gs0 !== undefined && gs0.every(Number.isFinite) ? gs0 : undefined;
       const floorOf = (field: string): number =>
-        field === "Intercept" || field === "B0" || field === "B0jack" || field === "sigmaB0"
-          ? Math.abs(ic[3]! - ic[2]!) || Math.abs(ic[0]!)
-          : 0;
+        field === "sigmaB1" && gs !== undefined
+          ? Math.abs(gs[1]!)
+          : field === "Intercept" || field === "B0" || field === "B0jack" || field === "sigmaB0"
+            ? Math.max(Math.abs(ic[3]! - ic[2]!) || Math.abs(ic[0]!), gs === undefined ? 0 : Math.abs(gs[0]!))
+            : 0;
       let usedRef = false;
       for (const [field, e] of Object.entries(exp)) {
         const a = actual[field];
@@ -186,7 +220,7 @@ describe("mcreg", () => {
       }
     });
     console.log(
-      `mcreg: ${fixture.cases.length} cases (${errors} errors), ${moreAccurate} closer to the reference than to R\n` +
+      `mcreg: ${fx.cases.length} cases (${errors} errors), ${moreAccurate} closer to the reference than to R\n` +
         `  max error: ${[...worst].map(([f, v]) => `${f} ${v.toExponential(1)}`).join(", ")}\n` +
         [...reasons].map(([r, n]) => `  ${n}: ${r}`).join("\n"),
     );
@@ -295,7 +329,13 @@ describe("mcreg", () => {
     expect(() => mcreg([1, 2, 3, 4, 5], [3, 1, 2, 1, 3], { methodReg: "Deming" })).toThrow(RangeError);
     for (const errorRatio of [0, -1, Infinity, NaN]) expect(() => mcreg(x, y, { methodReg: "Deming", errorRatio })).toThrow(RangeError);
     for (const confLevel of [0, 1, NaN]) expect(() => mcreg(x, y, { confLevel })).toThrow(RangeError);
-    expect(() => mcreg(x, y, { methodReg: "PaBaLarge" })).toThrow(RangeError);
+    expect(() => mcreg(x, y, { methodReg: "PaBaAlt" })).toThrow(RangeError);
+    for (const nBins of [0, 1.5, 1e8 + 1, NaN]) expect(() => mcreg(x, y, { methodReg: "PaBaLarge", nBins })).toThrow(RangeError);
+    expect(() => mcreg(x, y, { methodReg: "PBequi", methodCi: "analytical" })).toThrow(RangeError);
+    expect(() => mcreg(x, y, { methodReg: "TS", methodCi: "bootstrap", methodBootstrapCi: "tBoot" })).toThrow(RangeError);
+    expect(() => mcreg(x, y, { methodReg: "PBequi", methodCi: "nestedbootstrap", methodBootstrapCi: "tBoot" })).toThrow(RangeError);
+    expect(() => mcreg([0, ...x.slice(1)], y, { methodReg: "WLinReg" })).toThrow(RangeError);
+    expect(() => mcreg([-1, ...x.slice(1)], y, { methodReg: "PaBaLarge" })).toThrow(RangeError);
     expect(() => mcreg(x, y, { methodCi: "bootstrap", nsamples: 0 })).toThrow(RangeError);
     expect(() => mcreg(x, y, { methodCi: "bootstrap", nsamples: 2.5 })).toThrow(RangeError);
     expect(() => mcreg(x, y, { methodReg: "WDeming", threshold: -1 })).toThrow(RangeError);

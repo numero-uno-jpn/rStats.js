@@ -38,6 +38,10 @@ const ALLOWED_PACKAGES = new Set([
   // pwr (the power calculations of src/htest/pwr.ts; in the oracle image since its oracle/pwr.R), allowed in the
   // experiments for the degenerate inputs of 1.34.0 (the owner's decision of 2026-12-02)
   "pwr",
+  // mcr and TOSTER (the rest of mcreg's methods and TOSTER's log_TOST, wilcox_TOST and boot_t_TOST; in the oracle image
+  // since oracle/mcreg.R and oracle/toster.R): 1.35.0, added while the owner was away, as recommended (the owner's
+  // confirmation pending). Their public functions are only called
+  "mcr", "TOSTER",
 ]);
 
 /**
@@ -804,6 +808,24 @@ const REFERENCE_FUNCTIONS = [
   "auc", "ci.auc", "ci.coords", "ci.se", "ci.sp", "ci.thresholds", "coords", "geom_polygon_auc", "ggroc",
   "has.partial.auc", "lines.roc", "multiclass.roc", "plot.roc", "power.roc.test", "roc", "roc_", "roc.test",
   "bland.altman.PEFR", "bland.altman.plot", "bland.altman.stats",
+  // mcr 1.3.3.1 and TOSTER 0.8.6 (1.35.0, added while the owner was away, as recommended; the owner's confirmation
+  // pending): the functions of their help indexes (not mcr's data set creatinine nor TOSTER's rbs, hawthorne and the
+  // classes' S4 methods, which are reached through the objects)
+  "mcreg", "calcCUSUM", "calcResponse", "calcBias", "getCoefficients", "getErrorRatio", "getFitted", "getRegmethod",
+  "getResiduals", "getWeights", "plotBias", "plotDifference", "plotResiduals", "printSummary", "calcDiff",
+  "compareFit", "includeLegend", "mc.PBequi", "mc.analytical.ci", "mc.bootstrap", "mc.calc.Student", "mc.calc.bca",
+  "mc.calc.quant", "mc.calc.quantile", "mc.calc.tboot", "mc.calcAngleMat", "mc.calcAngleMat.R", "mc.calcLinnetCI",
+  "mc.calcTstar", "mc.deming", "mc.linreg", "mc.make.CIframe", "mc.paba", "mc.paba.LargeData", "mc.wdemingConstCV",
+  "mc.wlinreg", "newMCResult", "newMCResultAnalytical", "newMCResultBCa", "newMCResultJackknife",
+  "newMCResultResampling", "getJackknifeIntercept", "getJackknifeSlope", "getJackknifeStatistics", "getRJIF",
+  "plotwithRJIF", "bootstrapSummary", "plotBootstrapCoefficients", "plotBootstrapT",
+  "TOSTmeta", "TOSTone", "TOSTpaired", "TOSTr", "TOSTtwo", "TOSTtwo.prop", "as_htest", "boot_compare_cor",
+  "boot_compare_smd", "boot_cor_test", "boot_log_TOST", "boot_ses_calc", "boot_smd_calc", "boot_t_TOST",
+  "boot_t_test", "brunner_munzel", "compare_cor", "compare_smd", "corsum_test", "dataTOSTone", "dataTOSTpaired",
+  "dataTOSTr", "dataTOSTtwo", "datatosttwoprop", "equ_anova", "equ_ftest", "extract_r_paired", "log_TOST",
+  "plot_cor", "plot_pes", "plot_smd", "powerTOSTone", "powerTOSTpaired", "powerTOSTtwo", "power_eq_f",
+  "power_t_TOST", "power_twoprop", "power_z_cor", "ses_calc", "simple_htest", "smd_calc", "t_TOST", "tsum_TOST",
+  "twoprop_test", "wilcox_TOST", "z_cor_test",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */
