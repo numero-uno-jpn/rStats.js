@@ -157,11 +157,15 @@ default; `xmean` is mcr's "center of gravity" (@xmean, the x of least variance) 
   paper, an outside reader's account and mcr's output), the default methodCi for them; fixture mcregEqui; resamples'
   analytical SEs and xmean
 - fff811ed mcrfix: note on the outside reader's answer 5, item 1 checked against R
-- (この報告のコミット)
+- 55651d32 mcrfix: report
+- (デモの修正と報告の更新のコミット)
 
 ## 確認
 
 `npx tsc --noEmit -p tsconfig.json` 0、`npx --yes typedoc@0.28.20 --emit none` 警告 0、`node scripts/api-ja-extract.mjs`
 未訳 0・stale 0 (6 件を訳し直し)、`node scripts/option-keys.mjs --dry-run` 変更 0 (新しいオプション無し)、
 `node scripts/r-index.mjs` で docs/r-functions.md は変わらず、関係する試験 737 件と全体の `npx vitest run` は通過
-(Test Files  1 failed | 832 passed (833)、Tests  1 failed | 8891 passed | 34 skipped (8926))。
+(最初は 833 ファイル中 1 件失敗: デモの例 method-comparison-agreement の JS が TS の既定の区間
+(ジャックナイフ → 解析的) の変更を受けたため。R 側と同じ `methodCi: "jackknife"` を JS に明示して直し
+(`demo/examples.json` の 1 か所。examples.R・r-results.json は変わらず)、`test/demo.test.ts` 477 件通過。他の 832 ファイル、
+8891 件は通過)。
