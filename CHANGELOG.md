@@ -164,6 +164,9 @@ correct value):
   meta (it used the odds ratio's score for every measure); `metabin`'s result has the new field `sm` for this.
 - `supsmu` orders tied x by y, as R (the order of the input before): with many tied x and a fixed span the fits were up
   to 0.4 % off R's (faithful, quakes, airquality); they now agree.
+- `lmer`: a fit whose criterion does not depend on some elements of θ at the estimate (a random slope of a level that
+  occurs in one group only, once the intercept's element is 0) is returned with those elements at the start, as
+  lme4's, instead of the error "the minimisation of the criterion over theta did not converge".
 - `jointTests` gave a term without estimable contrasts the full df in models with two or more empty cells (the
   rounding residue of a projection was taken as a direction).
 - `emmeans` of `glm` fits: the standard errors with covariates of extreme scale (× 1e−300) are finite (the

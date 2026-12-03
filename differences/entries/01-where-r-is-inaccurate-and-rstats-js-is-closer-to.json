@@ -6222,8 +6222,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "| glmer with the identity link of the binomial and nAGQ > 1 (rma.glmm's RD and PR with ML, dat.bcg; 1.35.0) | estimates with the warning about the finite-difference Hessian, and logLik −Inf at them (RD −0.02494, PR 0.01632) | the optimum of the AGQ deviance in which a quadrature node whose probability is outside [0, 1] has likelihood 0 (RD −0.02454, PR 0.01738); its deviance at R's estimates is higher. The Laplace fits (nAGQ = 1) agree with R's to lme4's accuracy |",
-        "ja": "| 二項の identity リンクで nAGQ > 1 の glmer (dat.bcg の rma.glmm の RD・PR、ML。1.35.0) | 有限差分のヘッセ行列の警告つきの推定値で、その点の logLik は −Inf (RD −0.02494、PR 0.01632) | 確率が [0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度の最適値 (RD −0.02454、PR 0.01738)。R の推定値での逸脱度はこれより高い。ラプラス近似 (nAGQ = 1) の当てはめは lme4 の精度で R と一致 |"
+        "en": "| glmer with the identity link of the binomial and nAGQ > 1 (rma.glmm's RD and PR with ML, dat.bcg; 1.35.0) | estimates with the warning about the finite-difference Hessian, and logLik −Inf at them (RD −0.02494, PR 0.01632) R's estimates are those of nAGQ = 0 to the bit, without a warning; it does not clip the probabilities, and a node outside [0, 1] makes the whole log-likelihood −∞ (an outside reader's account, checked on designed data: experiments/feat135-mixfix-agq1.R). | the optimum of the AGQ deviance in which a quadrature node whose probability is outside [0, 1] has likelihood 0 (RD −0.02454, PR 0.01738); its deviance at R's estimates is higher. The Laplace fits (nAGQ = 1) agree with R's to lme4's accuracy  |",
+        "ja": "| 二項の identity リンクで nAGQ > 1 の glmer (dat.bcg の rma.glmm の RD・PR、ML。1.35.0) | 有限差分のヘッセ行列の警告つきの推定値で、その点の logLik は −Inf (RD −0.02494、PR 0.01632) R の推定値は nAGQ = 0 のものとビット単位で同じで、警告はありません。R は確率を切り詰めず、[0, 1] の外の節点が 1 つでもあると対数尤度全体が −∞ になります (外部の読み手の説明を設計したデータで確認: experiments/feat135-mixfix-agq1.R)。 | 確率が [0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度の最適値 (RD −0.02454、PR 0.01738)。R の推定値での逸脱度はこれより高い。ラプラス近似 (nAGQ = 1) の当てはめは lme4 の精度で R と一致  |"
       },
       "functions": [],
       "rFunctions": [],
@@ -6242,7 +6242,11 @@
         "experiments/feat135-fixes-glmer1.R",
         "experiments/feat135-fixes-glmer2.R",
         "experiments/feat135-fixes-log.md",
-        "test/fixes135.test.ts"
+        "test/fixes135.test.ts",
+        "experiments/feat135-mixfix-log.md",
+        "experiments/emmixed135-chatgpt-answer.md",
+        "test/mixfix135.test.ts",
+        "experiments/feat135-mixfix-agq1.R"
       ],
       "followUp": [],
       "review": {
@@ -6255,7 +6259,8 @@
       "tags": [
         "area:mixed-models",
         "pkg:lme4",
-        "topic:output"
+        "topic:output",
+        "topic:validation"
       ],
       "tagEdits": {
         "add": [
@@ -6266,6 +6271,58 @@
           "topic:r-version"
         ]
       }
+    },
+    {
+      "id": "D1084",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "| emmeans' Kenward-Roger (pbkrtest) on `lmer` fits with a random slope of a covariate in units near 1e-4 (1.35.0) | the inverse of the information of the variance parameters switches to a generalised inverse (MASS's ginv) where its smallest absolute eigenvalue is at most 1e-10, an absolute threshold in the units of the data: the slope's variance is dropped and the standard errors are 4 % lower | the inverse in any units; with the covariate in units near 1 R's values are rStats.js's (1e-7) |",
+        "ja": "| 1e-4 付近の単位の共変量の変量傾きを持つ `lmer` の当てはめの emmeans の Kenward-Roger (pbkrtest、1.35.0) | 分散パラメータの情報行列の固有値の絶対値の最小が 1e-10 以下だと、逆行列から一般化逆行列 (MASS の ginv) に切り替わる (データの単位での絶対の閾値)。傾きの分散が落ち、標準誤差が 4 % 小さい | どの単位でも逆行列。共変量を 1 に近い単位にした R の値は rStats.js の値 (1e-7) |"
+      },
+      "functions": [
+        "lmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-mixfix-log.md",
+        "experiments/emmixed135-chatgpt-answer.md",
+        "test/mixfix135.test.ts",
+        "experiments/feat135-mixfix-kr1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:MASS",
+        "pkg:emmeans",
+        "topic:random",
+        "topic:scale"
+      ]
     },
     {
       "id": "D1040",

@@ -7100,6 +7100,56 @@
       ]
     },
     {
+      "id": "D1085",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "| emmeans' Kenward-Roger (pbkrtest) on `lmer` fits with a random slope of a covariate near 1000 (1.35.0) | error \"system is computationally singular\": the information of the variance parameters is inverted in the units of the data, and the ratio of its extreme eigenvalues (2e-18) is below eps | the inverse in units where it is well conditioned |",
+        "ja": "| 1000 付近の共変量の変量傾きを持つ `lmer` の当てはめの emmeans の Kenward-Roger (pbkrtest、1.35.0) | エラー \"system is computationally singular\": 分散パラメータの情報行列をデータの単位で逆にし、両端の固有値の比 (2e-18) が eps 未満 | 条件のよい単位で逆行列 |"
+      },
+      "functions": [
+        "lmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-mixfix-log.md",
+        "experiments/emmixed135-chatgpt-answer.md",
+        "test/mixfix135.test.ts",
+        "experiments/feat135-mixfix-kr1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:random",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D1031",
       "kind": "row",
       "section": {

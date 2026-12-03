@@ -9323,8 +9323,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **lmerTest's tests** (`lmerSummary`, `lmerContest`, `lmerAnova`) use exact (analytic) derivatives of the deviance\n  and of the covariance of the fixed effects at the exact optimum; lmerTest differentiates numerically at lme4's\n  approximate optimum. The Satterthwaite degrees of freedom therefore differ from lmerTest's in about the 4th to\n  8th significant digit (agreeing to about 1e-13 with references computed in 128-bit arithmetic), and the p-values\n  correspondingly. The Hessian's warnings (`Model failed to converge with ...`, `Model may not have converged\n  with ...`) are decided from the exact Hessian and returned in each result's `warnings`, not emitted when the\n  model is fitted. Only Satterthwaite's method is available (not Kenward-Roger's, nor `ddf = \"lme4\"` in\n  `lmerAnova`); `ranova`, `ls_means`, `difflsmeans` and `step` are not implemented.",
-        "ja": "- **lmerTest の検定** (`lmerSummary`、`lmerContest`、`lmerAnova`) は、厳密な最適点で、逸脱度と固定効果の共分散の\n  厳密な (解析的な) 導関数を使います。lmerTest は lme4 の近似の最適点で数値微分します。そのため Satterthwaite\n  の自由度は lmerTest と有効数字 4〜8 桁目で違い (128 ビットで計算した参照値とは 1e-13 程度で一致します)、\n  p 値もそれに応じて違います。ヘッセ行列の警告 (`Model failed to converge with ...`、`Model may not have\n  converged with ...`) は厳密なヘッセ行列から判定し、当てはめのときではなく、各結果の `warnings` に返します。\n  方法は Satterthwaite だけです (Kenward-Roger と、`lmerAnova` の `ddf = \"lme4\"` はありません)。`ranova`、\n  `ls_means`、`difflsmeans`、`step` は実装していません。"
+        "en": "- **lmerTest's tests** (`lmerSummary`, `lmerContest`, `lmerAnova`) use exact (analytic) derivatives of the deviance\n  and of the covariance of the fixed effects at the exact optimum; lmerTest differentiates numerically at lme4's\n  approximate optimum. The Satterthwaite degrees of freedom therefore differ from lmerTest's in about the 4th to\n  8th significant digit (agreeing to about 1e-13 with references computed in 128-bit arithmetic), and the p-values\n  correspondingly. The Hessian's warnings (`Model failed to converge with ...`, `Model may not have converged\n  with ...`) are decided from the exact Hessian and returned in each result's `warnings`, not emitted when the\n  model is fitted. Only Satterthwaite's method is available (not Kenward-Roger's, nor `ddf = \"lme4\"` in\n  `lmerAnova`); `ranova`, `ls_means`, `difflsmeans` and `step` are not implemented. Where the criterion is flat in some elements of θ (a random slope of a level in one group only), lmerTest's finite differences give a negative eigenvalue (−1.2e-4) that the exact Hessian does not (1.35.0).",
+        "ja": "- **lmerTest の検定** (`lmerSummary`、`lmerContest`、`lmerAnova`) は、厳密な最適点で、逸脱度と固定効果の共分散の\n  厳密な (解析的な) 導関数を使います。lmerTest は lme4 の近似の最適点で数値微分します。そのため Satterthwaite\n  の自由度は lmerTest と有効数字 4〜8 桁目で違い (128 ビットで計算した参照値とは 1e-13 程度で一致します)、\n  p 値もそれに応じて違います。ヘッセ行列の警告 (`Model failed to converge with ...`、`Model may not have\n  converged with ...`) は厳密なヘッセ行列から判定し、当てはめのときではなく、各結果の `warnings` に返します。\n  方法は Satterthwaite だけです (Kenward-Roger と、`lmerAnova` の `ddf = \"lme4\"` はありません)。`ranova`、\n  `ls_means`、`difflsmeans`、`step` は実装していません。 θ の一部の要素で基準が平らなとき (1 つの群にしかない水準の変量傾き)、lmerTest の数値微分は負の固有値 (−1.2e-4) を出しますが、厳密なヘッセ行列は出しません (1.35.0)。"
       },
       "functions": [
         "lmerAnova",
@@ -9359,8 +9359,10 @@
         "pkg:lme4",
         "pkg:lmerTest",
         "topic:convergence",
+        "topic:degenerate",
         "topic:output",
-        "topic:p-values"
+        "topic:p-values",
+        "topic:random"
       ]
     },
     {

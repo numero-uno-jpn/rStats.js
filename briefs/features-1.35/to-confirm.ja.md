@@ -7,6 +7,8 @@
 
 確認の仕方の提案: 「別の選択肢」に変えたいものだけ番号で指示すれば足りる。何も言わなければ推奨どおりで公開する。
 
+**2026-12-03: ユーザーが「私の判断は、全て推奨通りです」と回答**。この一覧の A〜I はすべて「いまの状態 (推奨)」・「決めた内容」のとおりで確定 (報告の候補は送らない、イメージにパッケージは足さない、など)。
+
 ## A. ユーザーの判断が要る残りもの (先に見てほしいもの)
 
 | # | 内容 | いまの状態 (推奨) | 別の選択肢 | 影響 |
@@ -16,8 +18,8 @@
 | A3 | **分散パラメータ自体のプロファイル** (Gamma・逆ガウス・gaussian の glmer の `.sigma` の行) | 作っていない (NaN と警告のまま、D0674)。ROADMAP に理由つきで残した | (a) lme4 と同じ基準 (分散 1 固定のラプラス) の上で分散を局外にしない独自の基準を決めて実装、(b) 見送りのまま | 基準を決めない限り R とも論文とも照合できない。決めるならユーザーが基準を選ぶ |
 | A4 | **TOSTER の boot_t_TOST** | 統合の後に、外部の読み手の答えを R の出力で確かめて `bootTTOST` として実装した (再標本・反復値・区間・t 検定は TOSTER と同じ、p 値は Efron-Tibshirani の統計量で TOSTER と違う)。Choices は E4 の 6〜11、報告は A15 | (以前の選択肢: 見送り、または TOSTER の p 値を名乗らない独自の関数) | E4 を参照 |
 | A5 | **emmPlotData の列の既存の違い** (1.23.0 から): df Inf でも区間の列が lower.CL・upper.CL (R は asymp.LCL・asymp.UCL)、type "response" の SE が逆変換した SE (R の plot のデータは線形予測子の SE) | 直していない。差異 DB の D1049 に記録 | R に合わせて直す | 直すと既存の利用者の列名と SE の値が変わる (互換性の変化。CHANGELOG の Changed に書く) |
-| A6 | **反復測定の一致限界の信頼区間 (Zou 2013 の MOVER)** | 見送り (論文の本文が手元になく、参照の R パッケージもない) | 論文を入手して実装し、R では式を手計算で照合 | 入手できれば小さな追加 |
-| A7 | **mcr の PBequi・TS の解析的な区間** | 出さない (RangeError、既定はジャックナイフ)。Dufey (2020) の式が手に入らない | Dufey (2020) を入手して実装 | 入手できれば mcr と照合できる |
+| A6 | **反復測定の一致限界の信頼区間 (Zou 2013 の MOVER)** | 実装した (I8) | — | — |
+| A7 | **mcr の PBequi・TS の解析的な区間** | 外部の読み手の答え (experiments/papers135-chatgpt-answer.md の項目 1) を土台に、エージェントが R の出力で細部を詰めている | — | 結果で E2 の mcr 2・mcr 7 を書き直す |
 | A8 | **TOSTER の vignette "robustTOST" を読んだこと** | diag3 のエージェントが依頼文で伝えられた許可により本文だけ読んだ (R/ や関数本体は読んでいない) | (方針の確認だけ) | クリーンルームの記録としての確認 |
 | A9 | **R の誤りの疑い (r-bug、suspected) の報告** | 報告していない。候補: D0644 (cmprsk crr の cengroup の分散)、D1051 (lme4 の boot の θσ)、D1053 (lme4 simulate の newdata の試行回数)、D1064 (metafor の GEN 1 列の AIC)、D1067 (pROC の対応のない Venkatraman の割合)、D1068 (pROC ci.coords の omit)、D1069 (mcr PaBaLarge の未定義の区間)、D1076 (powerSurvEpi のパイロットの最初の時間)、D0663 への追記 (exact2x2 の errbound 0、既存の報告 R039 と同じ不具合の別の現れの可能性)。TOSTER の符号 (D1072) は design-choice にした | どれを報告するか選び、`report new` で下書き (送るのはユーザーが別 LLM で) | 報告するなら差異 DB の reports と STATUS が増える |
 | A10 | **NEW-diag2-4 の分類** (wilcoxTOST の mu と符号) | design-choice (D1072)。TOSTER の対応あり・1 標本の rb の符号は R の誤りの可能性もある | r-bug (suspected) に分けて報告候補にする | 分類と STATUS の数が変わる |
@@ -135,7 +137,7 @@
 | LoA 1 | 新規 `blandAltmanRegression`・`blandAltmanRepeated`、`blandAltman` は変えない | 論文の 2 つの方法 | `blandAltman` のオプションに | なし |
 | LoA 2 | 反復測定の分散は論文の一元配置分散分析 (REML ではない)。負は 0 と警告 | 論文どおり | REML (SimplyAgree など) | 不平衡なデータで値が違う |
 | LoA 3 | 平均の差は、変わる型ですべての対の平均、一定の型で被験者の平均の差の平均 | 論文どおり | なし | なし |
-| LoA 4 | 限界の信頼区間は出さない | A6 | A6 | A6 |
+| LoA 4 | 回帰型の限界の信頼区間は出さない。反復測定は Zou (2013) の区間 (I8) | 論文 | — | — |
 | LoA 5 | 一定の型で反復がなければ通常の限界、変わる型で反復がまったくなければエラー | 論文の帰着 | どちらもエラー | なし |
 | gsd 1 | 3 関数、標本サイズは両群の合計、`tol` と pmvnorm の引数は出さない、`drift` を返す | clinfun の出力どおり (ヘルプは "per arm") | なし | なし |
 | gsd 2 | 交差確率は再帰的数値積分 (1e−10)、根は 1e−13 | clinfun は 1e−4、3 回以上は乱数 (D1074) | clinfun と同じ | 4 桁目以降 |
@@ -209,9 +211,12 @@
 | I6 | CR2 の突き合わせ (計算は変えない)。sandwich の重みつき HC2 は作業モデルの下で不偏でない別の推定量 (D1058 を書き直し) | 論文の恒等式の試験を追加 |
 | I7 | supsmu: 同じ x を y の順に並べる (R と同じ)。span を固定した同じ x の多いデータ (faithful・quakes・airquality) が R と一致 (D0909 の一部が解決、"cv" は未解明のまま) | 実データの照合の 4 件 |
 | I8 | blandAltmanRepeated に Zou (2013) の MOVER の区間 (`confLevel`、`lowerLimitConfInt`・`upperLimitConfInt`)。"varying" は新しいオプション `method: "zou"` (Zou の推定) のときだけ (**ユーザーが 2026-12-03 に選択**) | 論文の例 (表 1・2) を小数 2 桁で再現、R の qchisq で論文の式を計算した値と 1e-12 |
+| I9 | lmer: θ の一部の要素で基準が平らな当てはめ (1 群にしかない水準の変量傾き) を、lme4 と同じく返す (以前は収束しないエラー) | R の基準・固定効果・SE・df と 1e-9 |
+| I10 | pbkrtest の KR はデータの単位の絶対の閾値 1e-10 で一般化逆行列に切り替わる: R の不正確さ (D1084、x ≈ 1000 の失敗は D1085)。rStats.js は変えない | 答えの規則で R の値を 1e-7 で再現 |
+| I11 | glmer の identity リンクの AGQ: R は範囲外の節点で logLik −Inf、推定値は nAGQ 0 と同じ (D1079 に追記)。rStats.js は変えない (F の 1) | 設計したデータで 6 点中 4 点が −Inf、範囲内は 6e-12 |
 
 
-依頼 4 (experiments/emmixed135-chatgpt-answer.md) の項目 1〜7 はエージェントが照合中。依頼 5 の項目 1 (mcr の PBequi・TS の
+依頼 4 の項目 5〜7 は I9〜I11、項目 8 は I7。項目 1〜4 (emmeans) はエージェントが照合中。依頼 5 の項目 1 (mcr の PBequi・TS の
 解析的な区間) は未照合: 答えに順序統計量の順位などの細部がなく、R の出力で詰める作業が要る。
 
 ## H. 1.34.1 側の変更 (dev/check-1.35、コミット 9d6c7281。c1d7b468 でこの枝に取り込み済み)

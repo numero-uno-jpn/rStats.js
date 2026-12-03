@@ -21,8 +21,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (71)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (285)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (171)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (286)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (172)
 - [意図的な違い](#design-choice) (471)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (28)
@@ -515,6 +515,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0225 |  | 極端な大きさの対比 (`c(0, 1e160)`、`c(0, 1e-200)`、`diag(2) * 1e160`) での lmerTest の `contest` | **R:** 標準誤差が Inf か 0、t が 0 か Inf、df と p が NaN。同時検定は "infinite or missing values in 'x'" か空の表<br>**rStats.js:** 対比そのものの検定 (L と rhs を 2 の冪で割る)。推定値と標準誤差は対比の単位 | R: lmerTest |
 | D0673 |  | R がプロファイルできない尺度 | 応答を 1e+100 倍すると R のプロファイルは失敗し ("profiling detected new, lower deviance")、1e-100 倍では警告を出して不正確な端を返します。rStats.js の端は、尺度 1 の端の尺度倍になります。 | R: R 本体 |
 | D1052 | 1.35.0 | ブートストラップの当てはめ直し | (`bootMerGlmer`、1.35.0): lme4 が失敗する当てはめ直し (Gamma の反復、"some bootstrap runs failed (1/5)") を rStats.js は当てはめることがあります (当てはめの推定値から始める厳密な最適値)。区間は R より 1 つ多い反復で求めます。 | R: lme4 |
+| D1085 | 1.35.0 | 1000 付近の共変量の変量傾きを持つ `lmer` の当てはめの emmeans の Kenward-Roger (pbkrtest、1.35.0) | **R:** エラー "system is computationally singular": 分散パラメータの情報行列をデータの単位で逆にし、両端の固有値の比 (2e-18) が eps 未満<br>**rStats.js:** 条件のよい単位で逆行列 | R: emmeans |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -894,7 +895,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D1050 | 1.35.0 | glmer の当てはめのプロファイル区間 | : R の端はプロファイル表の補間で、相対で最大 1.7e-4 ずれます (cbpp の nAGQ 1・5・25、nAGQ 7 の Poisson、nAGQ 3 の Bernoulli)。R の端での offset による当てはめ直しの ζ は 1.96019 (cbpp の period2、nAGQ 1)、−1.960003 / 1.959937 (Bernoulli の x) で、±1.959964 ではありません。rStats.js は ζ の根を 2e-10 まで求めます (自身の offset による当てはめ直しで ζ = ±z を 1e-8 で確認)。1.35.0 から nAGQ > 1 の当てはめのプロファイルも (AGQ の逸脱度で) 計算します。 | R: lme4 |
-| D1079 | 1.35.0 | 二項の identity リンクで nAGQ > 1 の glmer (dat.bcg の rma.glmm の RD・PR、ML。1.35.0) | **R:** 有限差分のヘッセ行列の警告つきの推定値で、その点の logLik は −Inf (RD −0.02494、PR 0.01632)<br>**rStats.js:** 確率が [0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度の最適値 (RD −0.02454、PR 0.01738)。R の推定値での逸脱度はこれより高い。ラプラス近似 (nAGQ = 1) の当てはめは lme4 の精度で R と一致 | R: lme4 |
+| D1079 | 1.35.0 | 二項の identity リンクで nAGQ > 1 の glmer (dat.bcg の rma.glmm の RD・PR、ML。1.35.0) | **R:** 有限差分のヘッセ行列の警告つきの推定値で、その点の logLik は −Inf (RD −0.02494、PR 0.01632) R の推定値は nAGQ = 0 のものとビット単位で同じで、警告はありません。R は確率を切り詰めず、[0, 1] の外の節点が 1 つでもあると対数尤度全体が −∞ になります (外部の読み手の説明を設計したデータで確認: experiments/feat135-mixfix-agq1.R)。<br>**rStats.js:** 確率が [0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度の最適値 (RD −0.02454、PR 0.01738)。R の推定値での逸脱度はこれより高い。ラプラス近似 (nAGQ = 1) の当てはめは lme4 の精度で R と一致 | R: lme4 |
+| D1084 | 1.35.0 | 1e-4 付近の単位の共変量の変量傾きを持つ `lmer` の当てはめの emmeans の Kenward-Roger (pbkrtest、1.35.0) | **R:** 分散パラメータの情報行列の固有値の絶対値の最小が 1e-10 以下だと、逆行列から一般化逆行列 (MASS の ginv) に切り替わる (データの単位での絶対の閾値)。傾きの分散が落ち、標準誤差が 4 % 小さい<br>**rStats.js:** どの単位でも逆行列。共変量を 1 に近い単位にした R の値は rStats.js の値 (1e-7) | R: MASS, emmeans |
 
 <a id="r-inaccurate-survival-analysis"></a>
 
@@ -1291,7 +1293,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0547 |  | options を確かめます | R の `lmer` にあって rStats.js が対応していない引数 (`weights`、`offset`、`subset`、`naAction`、`control`、`start` など) はエラーです。知らないキーもエラーです (ほかの関数と同じ RangeError。R のエラーは `unused argument (reml = FALSE)`)。lmerTest の `summary`、`contest`、`anova` は知らない引数を無視しますが (`summary` は警告つき)、`lmerSummary`、`lmerContest`、`lmerAnova` はエラーにします。真偽値の引数 (`REML`、`joint`、`confint`、`refit`) は、R と同じく真偽値と数 (0 は false) を受け付けますが、文字列は受け付けません (R は `"TRUE"`、`"F"` なども受け付けます)。 | データフレーム, 線形モデルと分散分析; R: lmerTest |
 | D0548 |  | 固定効果で完全に当てはまる応答 | (切片のあるモデルで応答が一定、または固定効果の数が観測の数と同じ) はエラーです。残差の分散が 0 で、推定値がありません。lme4 は丸め誤差の大きさの σ と +∞ に近い対数尤度を返します (固定効果の数が観測の数と同じときは失敗します)。 | R: lme4 |
 | D0549 |  | 列のない変量効果の項 | (<code>(0 &#124; g)</code>、<code>(0 &#124;&#124; g)</code>) は、専用の文言のエラーです。lme4 は内部の文言で失敗します。 | R: lme4 |
-| D0550 |  | lmerTest の検定 | (`lmerSummary`、`lmerContest`、`lmerAnova`) は、厳密な最適点で、逸脱度と固定効果の共分散の厳密な (解析的な) 導関数を使います。lmerTest は lme4 の近似の最適点で数値微分します。そのため Satterthwaiteの自由度は lmerTest と有効数字 4〜8 桁目で違い (128 ビットで計算した参照値とは 1e-13 程度で一致します)、p 値もそれに応じて違います。ヘッセ行列の警告 (`Model failed to converge with ...`、`Model may not have converged with ...`) は厳密なヘッセ行列から判定し、当てはめのときではなく、各結果の `warnings` に返します。方法は Satterthwaite だけです (Kenward-Roger と、`lmerAnova` の `ddf = "lme4"` はありません)。`ranova`、`ls_means`、`difflsmeans`、`step` は実装していません。 | モデル選択; R: lme4, lmerTest |
+| D0550 |  | lmerTest の検定 | (`lmerSummary`、`lmerContest`、`lmerAnova`) は、厳密な最適点で、逸脱度と固定効果の共分散の厳密な (解析的な) 導関数を使います。lmerTest は lme4 の近似の最適点で数値微分します。そのため Satterthwaiteの自由度は lmerTest と有効数字 4〜8 桁目で違い (128 ビットで計算した参照値とは 1e-13 程度で一致します)、p 値もそれに応じて違います。ヘッセ行列の警告 (`Model failed to converge with ...`、`Model may not have converged with ...`) は厳密なヘッセ行列から判定し、当てはめのときではなく、各結果の `warnings` に返します。方法は Satterthwaite だけです (Kenward-Roger と、`lmerAnova` の `ddf = "lme4"` はありません)。`ranova`、`ls_means`、`difflsmeans`、`step` は実装していません。 θ の一部の要素で基準が平らなとき (1 つの群にしかない水準の変量傾き)、lmerTest の数値微分は負の固有値 (−1.2e-4) を出しますが、厳密なヘッセ行列は出しません (1.35.0)。 | モデル選択; R: lme4, lmerTest |
 | D0551 |  | `lmerContest` の `joint: false` | は、L の行ごとの右辺 (`rhs: [1, 0, 2]`) を受け付け、各行をそれぞれの値に対して検定します。lmerTest はそこでエラーになります。 | R: lmerTest |
 | D0552 |  | `lmerContest` の NaN か無限大の L と rhs | はエラーです (lmerTest は L が無限大なら NaN の行、rhs が無限大なら F が Inf でp が 0、L が NaN なら NA の行、rhs が NaN なら t (F) と p が NA)。`level` は lmerTest と同じく 0 より大きく 1 より小さい値です。 | R: lmerTest |
 | D0553 |  | 当てはめどうしの比較 | (`lmerAnova([fit1, fit2])`): REML の当てはめは、最尤法の厳密な最適点へ当てはめ直します(lme4 の当てはめ直しはその手前で止まります)。どの当てはめも、同じデータのオブジェクトに対する `lmer` の結果でなければなりません。当てはめの間にそのオブジェクトの値を変えた場合もエラーです。`lmerAnova` の仮説と当てはめ直しは、R が当てはめ時のモデルフレームを使うのと同じく、当てはめ時のデータの複製から作ります。 | R: lme4 |
