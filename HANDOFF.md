@@ -30,6 +30,14 @@ API なし。作業中の名前 fuzz135・check135・dev/check-1.35 はそのま
 - **ユーザーの指示 (2026-12-03 夕方): 離席中は自律的に進め、判断が要る所は推奨の方法で。** push・タグ・npm・Issue・R への報告の
   送付はしない (戻ってから確認)。残った未解明: BUG-meta-24 (RR の Harbord)、glmer の分離 (logit・cloglog の失敗)、y ~ A:x の
   joint_tests、SJ の初期値の論文での確認、NEW-meta-3 (EE の R2)、NEW-emmixed-3/4/6、supsmu の同じ x (D0909)。
+- `c50e93cc` 人名の英字・推定値の誤差など。`e0bd8b01` **1.34.1 の公開の準備** (版・demo の VERSION・README/ROADMAP の状態・CDN の
+  URL・大きさの表 (rstats.js 468 KB、分野 38〜432 KB)、TypeDoc の警告 0)。CHANGELOG の見出しは公開の日に付ける。**公開は
+  ユーザーの確認待ち** (main に squash → push → CI → タグ v1.34.1 と archive/check-1.35 → Release → npm の承認 → 公開後の確認 →
+  Issue に記録)。
+- **1.35.0 の作業 (離席中に開始)**: 指示書 `briefs/features-1.35.ja.md` (このファイルはまだコミットしていない)。手元の作業ツリー
+  `~/.claude/jobs/e76da9c2/tmp/wt/emmeans` (dev/emmeans-1.35) と `.../wt/mixed` (dev/mixed-1.35)、どちらも e0bd8b01 から。
+  エージェント 2 体が実装中。報告は各作業ツリーの `briefs/features-1.35/<area>-done.ja.md`。統合のとき私が差異 DB・CHANGELOG・
+  README・ROADMAP・デモの例を書く。その後 metafor と診断・生存・検出力の 2 分野。
 - 分野ごとの指示書 `briefs/check-1.35.ja.md`。エージェントの報告は `briefs/check-1.35/<area>-done.ja.md`。
   - 動いている (2026-12-03): models (lm/glm、種 135002)、survival (種 135003)。
   - 次: meta (135004)、descriptive + distributions (135005)、その後 emmeans/混合 (135006)、実データ (135007)。
