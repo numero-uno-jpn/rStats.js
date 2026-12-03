@@ -87,6 +87,7 @@
     "chol2inv": [{ "test": "test/chol.test.ts", "fixture": "test/fixtures/chol2inv.json" }],
     "choose": [{ "test": "test/choose.test.ts", "fixture": "test/fixtures/choose.json" }],
     "ciAuc": [{ "test": "test/roc.test.ts", "fixture": "test/fixtures/ciAuc.json" }],
+    "ciCoords": [{ "test": "test/ciCoords.test.ts", "fixture": "test/fixtures/ciCoords.json" }],
     "clm": [{ "test": "test/ordinal125.test.ts", "fixture": "test/fixtures/ordinal125.json" }],
     "clmAnova": [{ "test": "test/guide03.test.ts", "fixture": "test/fixtures/guide03.json" }],
     "clmConfint": [{ "test": "test/guide03.test.ts", "fixture": "test/fixtures/guide03.json" }],

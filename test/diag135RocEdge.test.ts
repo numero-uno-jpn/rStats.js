@@ -1,7 +1,7 @@
 // 1.35.0 pROC additions, edge cases (oracle/roc-behaviour.md, section "1.35.0"): Venkatraman's tests under
 // monotone transformations of the predictors, constant predictors, ties, small and large samples, errors.
 import { describe, expect, it } from "vitest";
-import { multiclassRoc, roc, rocTest, setSeed, smoothRoc } from "../src/index.js";
+import { ciCoords, multiclassRoc, roc, rocTest, setSeed, smoothRoc } from "../src/index.js";
 
 const y = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1];
 const x1 = [0.1, 0.4, 0.35, 0.8, 0.2, 0.5, 0.9, 0.6, 0.7, 1.2, 0.3, 0.45, 0.95, 0.15, 1.1, 0.65];
@@ -124,5 +124,35 @@ describe("smoothRoc: edge cases", () => {
     smoothRoc(big, { n: 4096 });
     smoothRoc(big, { method: "density", n: 4096 });
     expect(performance.now() - t0).toBeLessThan(2000);
+  });
+});
+
+describe("ciCoords: edge cases", () => {
+  const r = roc({ controls: [1, 2, 2, 3, 5, 7, 4, 3, 0.5, 2.5], cases: [2, 4, 5, 5, 8, 9, 10, 6, 7.5, 3] });
+  it("monotone transformations give the same coordinates (thresholds transformed)", () => {
+    setSeed(2);
+    const a = ciCoords(r, [3.5, 4.5], { bootN: 100, ret: ["sensitivity", "specificity", "youden"] });
+    setSeed(2);
+    const b = ciCoords(roc({ controls: r.controls.map((v) => v * 1e300), cases: r.cases.map((v) => v * 1e300) }), [3.5e300, 4.5e300], { bootN: 100, ret: ["sensitivity", "specificity", "youden"] });
+    expect(b.ci.sensitivity).toEqual(a.ci.sensitivity);
+    expect(b.ci.youden).toEqual(a.ci.youden);
+  });
+  it("level 0 and 1, bootN 1, errors", () => {
+    setSeed(1);
+    const z = ciCoords(r, 4, { bootN: 1, confLevel: 1 });
+    expect(z.ci.sensitivity![0]![0]).toBe(z.ci.sensitivity![0]![2]);
+    expect(() => ciCoords(r, "all" as never)).toThrow(RangeError);
+    expect(() => ciCoords(r, 4, { ret: ["auc" as never] })).toThrow(RangeError);
+    expect(() => ciCoords(r, 4, { bestPolicy: "first" })).toThrow(RangeError);
+    expect(() => ciCoords(roc({ controls: [1], cases: [2, 3] }), 2)).toThrow(/2 controls/);
+  });
+  it("200 observations, 2000 replicates of the best threshold within 4 s", () => {
+    let seed = 4;
+    const u = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const big = roc({ controls: Array.from({ length: 100 }, () => Math.round(u() * 1000) / 1000), cases: Array.from({ length: 100 }, () => Math.round((u() + 0.4) * 1000) / 1000) });
+    const t0 = performance.now();
+    setSeed(1);
+    ciCoords(big, "best", { bestPolicy: "random" });
+    expect(performance.now() - t0).toBeLessThan(4000);
   });
 });

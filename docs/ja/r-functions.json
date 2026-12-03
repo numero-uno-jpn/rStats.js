@@ -3,6 +3,7 @@
   "#distributions": "確率分布と乱数",
   "#tests": "検定とモデル",
   "baujat": "Baujat プロットの座標",
+  "ciCoords": "ROC 曲線の座標 (閾値ごと、最良の閾値) のブートストラップ信頼区間",
   "clm": "累積リンクモデルの当てはめ: 比例オッズモデルと、logit・probit・cloglog・loglog・cauchit のリンク、構造のある閾値、名義効果、尺度効果による拡張",
   "clmAnova": "累積リンクモデルの逸脱度分析: 1 つの当てはめなら位置の項の Wald χ² 検定の I・II・III 型の表、複数なら母数の数の順の尤度比検定",
   "clmConfint": "累積リンクモデルの信頼区間: プロファイル尤度または Wald",

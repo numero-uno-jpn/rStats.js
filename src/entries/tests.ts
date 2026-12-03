@@ -351,6 +351,7 @@ export {
 } from "../htest/roc.js";
 export { multiclassRoc, type MulticlassRocOptions, type MulticlassRocPair, type MulticlassRocResult } from "../htest/multiclassRoc.js";
 export { smoothRoc, type SmoothRocOptions, type SmoothRocResult } from "../htest/smoothRoc.js";
+export { ciCoords, type CiCoordsOptions, type CiCoordsResult, type CiCoordsRet } from "../htest/ciCoords.js";
 export {
   ciAuc,
   rocTest,

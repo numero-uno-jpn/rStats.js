@@ -613,3 +613,35 @@ density; "ucv", "bcv" and "SJ" are not in rStats.js's density); result `{ sensit
 direction, coefficients (binormal), bw (density), warnings }`. Not offered: "fitdistr" (MASS's fitdistr: a later
 addition with rStats.js's fitdistr), "logcondens" (the logcondens package is not in the oracle), densities given
 directly, and the use of smoothed curves in `ciAuc`/`rocTest` (pROC's bootstrap of smoothed curves).
+
+## 1.35.0: intervals of coordinates (`ci.coords`)
+
+pROC's help page and output (fixture `ciCoords`, 16 cases, `oracle/cicoords.R`):
+
+- `ci.coords(roc, x, input = "threshold", ret, best.method, best.weights, best.policy, conf.level, boot.n,
+  boot.stratified)`: the bootstrap of section 5 (stratified: `sample()` of the controls, then of the cases; not
+  stratified: an index of all the observations), the replicate's curve with the original direction, `coords` at the
+  thresholds (or the best threshold of the replicate), and the type-7 quantiles α/2, ½, 1 − α/2 of each coordinate
+  (NA removed). Reproduced exactly (the limits, and `next` after the call) at thresholds, stratified or not, and at
+  the best threshold where pROC finds the same ties.
+- `x = "best"` with several best thresholds: "stop" (default) is the error `More than one "best" threshold was found,
+  aborting. Change 'best.policy' to alter this behavior.`; "random" draws one row with `sample()` (one R_unif_index
+  draw); **"omit" is broken in pROC**: the replicates' rows misalign (the warning `'drop' argument will be ignored`,
+  a specificity interval [0.5, 1, 8] on an eight-point curve, thresholds mixed into the specificities).
+- pROC compares the best criterion with `==` on rounded sums (Easy to get wrong 5), so it can see one tie fewer than
+  the exact counts: in one fixture case ("random", 40 and 30 values) the interval differs (lower threshold −0.31
+  against −0.229) although the number of draws is the same.
+- A non-stratified replicate without controls or cases: pROC's error `missing value where TRUE/FALSE needed` (as
+  ci.auc).
+
+### Decisions for the user (1.35.0)
+
+Decided as recommended (ユーザーの確認待ち): `ciCoords(curve, x, { ret, bestMethod, bestWeights, bestPolicy,
+confLevel, bootN, bootStratified })` with input "threshold" only (thresholds or "best"; pROC's inputs "sensitivity",
+"specificity" and the other coordinates need coords with those inputs, which rStats.js's coords does not have yet);
+`ret` the columns of `coords` (rStats.js's names: `closestTopleft`, `lrPos`, `lrNeg`); the ties of "best" found
+exactly as in `coords` (decision 5; NEW-diag-3); "omit" leaves the replicate out with the warning `NA value(s)
+produced during bootstrap were ignored.` as pROC's help says (pROC's misaligned result not imitated); a
+non-stratified replicate without a class left out with that warning (as ciAuc; pROC stops). The reference of the
+fixture (this script's own bootstrap with exact counts, which reproduces pROC exactly where the ties agree: refCheck
+0) gives the right values for the "omit" and "random" cases. `ci.thresholds`, `ci.se` and `ci.sp` are not added.

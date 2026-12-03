@@ -74,3 +74,13 @@ output of public functions and papers only (no source of R or of the packages).
     each grid point. The AUC equals the trapezoids.
 19. `oracle/smoothroc.R` → `smoothRoc` (22 cases). First run: all but `adjust = 2` matched; the grid is three
     *adjusted* bandwidths beyond the data.
+
+## 2026-12-03 pROC: intervals of coordinates
+
+20. `oracle/cicoords.R` → `ciCoords` (16 cases). First run: thresholds (stratified or not) and "best" with "random"
+    on the eight-point data matched at once (limits and `next`); "omit" gave R's misaligned replicates (specificities
+    up to 8, "'drop' argument will be ignored"); "random" on 40 + 30 values differed with the same number of draws:
+    pROC's rounded criterion misses a tie. Reversing the order of the tied rows (in case R listed them the other
+    way) broke the eight-point case: not the cause.
+21. Added to the oracle a reference: the same bootstrap in R with integer counts (exact ties), checked against
+    pROC where the ties agree (refCheck 0); rStats.js matches it on all four "best" cases with omit or random.

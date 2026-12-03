@@ -629,6 +629,91 @@
     "en": "R's warnings, each once, in R's order (an empty array when there are none).",
     "ja": "R の警告を、R と同じ順序で 1 回ずつ示します (ない場合は空の配列)。"
   },
+  "CiCoordsOptions#summary": {
+    "hash": "bf18a5213aae",
+    "en": "Options for {@link ciCoords}.",
+    "ja": "{@link ciCoords} のオプションです。"
+  },
+  "CiCoordsOptions.bestMethod#summary": {
+    "hash": "f9b00dca0439",
+    "en": "The criterion of `\"best\"`, as {@link coords}' `bestMethod`.",
+    "ja": "`\"best\"` の基準です。{@link coords} の `bestMethod` と同じです。"
+  },
+  "CiCoordsOptions.bestPolicy#summary": {
+    "hash": "e7f0f413bc41",
+    "en": "When a replicate has several best thresholds: `\"stop\"` (default; pROC's error), `\"omit\"` (the replicate is left\nout, with pROC's warning) or `\"random\"` (one of them drawn with R's random stream).",
+    "ja": "反復に最良の閾値が複数あるとき: `\"stop\"` (既定。pROC のエラー)、`\"omit\"` (その反復を除き、\npROC の警告を出す)、`\"random\"` (R の乱数ストリームでそのうち 1 つを引く)。"
+  },
+  "CiCoordsOptions.bestWeights#summary": {
+    "hash": "978eeb251ec8",
+    "en": "The weights of the criterion, as {@link coords}' `bestWeights`.",
+    "ja": "基準の重みです。{@link coords} の `bestWeights` と同じです。"
+  },
+  "CiCoordsOptions.bootN#summary": {
+    "hash": "e439cc398d6e",
+    "en": "Number of bootstrap replicates. Default `2000`.",
+    "ja": "ブートストラップの反復回数。既定は `2000`。"
+  },
+  "CiCoordsOptions.bootStratified#summary": {
+    "hash": "f945f85cd9c2",
+    "en": "Resample the controls and the cases separately (default `true`), or all observations together.",
+    "ja": "対照と症例を別々に再標本化するか (既定 `true`)、すべての観測値をまとめて再標本化するか。"
+  },
+  "CiCoordsOptions.confLevel#summary": {
+    "hash": "42d1ccaf5699",
+    "en": "Confidence level, in [0, 1]. Default `0.95`.",
+    "ja": "信頼水準で、[0, 1] の値です。既定は `0.95`。"
+  },
+  "CiCoordsOptions.ret#summary": {
+    "hash": "ef90884cd568",
+    "en": "The coordinates (columns of {@link coords}). Default `[\"threshold\", \"specificity\", \"sensitivity\"]` (as pROC).",
+    "ja": "座標 ({@link coords} の列) です。既定は `[\"threshold\", \"specificity\", \"sensitivity\"]` (pROC と同じ)。"
+  },
+  "CiCoordsResult#summary": {
+    "hash": "b4157a561e55",
+    "en": "Result of {@link ciCoords}.",
+    "ja": "{@link ciCoords} の結果です。"
+  },
+  "CiCoordsResult.bootN#summary": {
+    "hash": "0193dfab0896",
+    "en": "The number of replicates.",
+    "ja": "反復回数です。"
+  },
+  "CiCoordsResult.bootStratified#summary": {
+    "hash": "5efb7a8d795a",
+    "en": "Whether the bootstrap was stratified.",
+    "ja": "ブートストラップを層別にしたかどうかです。"
+  },
+  "CiCoordsResult.ci#summary": {
+    "hash": "e1a475d0f989",
+    "en": "For each coordinate, one row per threshold of `x` (one row for `\"best\"`): `[lower, median, upper]`, the\nquantiles α/2, ½ and 1 − α/2 of the replicates (type 7, missing replicates left out).",
+    "ja": "座標ごとに、`x` の閾値ごとに 1 行 (`\"best\"` では 1 行) の `[lower, median, upper]` です。\n反復の α/2、½、1 − α/2 の分位点です (タイプ 7。欠けた反復は除きます)。"
+  },
+  "CiCoordsResult.confLevel#summary": {
+    "hash": "b01d237f1ff5",
+    "en": "The confidence level.",
+    "ja": "信頼水準です。"
+  },
+  "CiCoordsResult.ret#summary": {
+    "hash": "60ead5ad68fe",
+    "en": "The coordinates, in the order of `ret`.",
+    "ja": "座標で、`ret` の順です。"
+  },
+  "CiCoordsResult.warnings#summary": {
+    "hash": "f41315c05954",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none).",
+    "ja": "R の警告です。それぞれ 1 回ずつ、R の順に並べます (警告がない場合は空の配列)。"
+  },
+  "CiCoordsResult.x#summary": {
+    "hash": "c61bf215c4db",
+    "en": "The thresholds given, or `\"best\"`.",
+    "ja": "与えた閾値、または `\"best\"` です。"
+  },
+  "CiCoordsRet#summary": {
+    "hash": "ac51adf92ec1",
+    "en": "A coordinate of {@link ciCoords}: a column of {@link coords}' result.",
+    "ja": "{@link ciCoords} の座標です。{@link coords} の結果の列です。"
+  },
   "CoordsOptions#summary": {
     "hash": "80ad8b7d8c23",
     "en": "Options for {@link coords}.",
@@ -3468,6 +3553,36 @@
     "hash": "e25bd670a155",
     "en": "Confidence interval of the area under a ROC curve, by DeLong's method or the bootstrap. Equivalent to\n`pROC::ci.auc()` in R.\n\nDeLong's interval is θ ∓ z√S (DeLong, DeLong and Clarke-Pearson 1988), clipped to [0, 1]; it needs at least two\ncontrols and two cases (pROC: NA). The bootstrap draws R's random stream as pROC does (`setSeed` gives R's values):\n`bootN` resamples of the controls then the cases (stratified, at least two of each) or of all observations, and\nthe type-7 quantiles α/2 and 1 − α/2 of their AUCs. A non-stratified resample without cases or without controls is\ndropped with pROC's warning (pROC stops at one without controls).",
     "ja": "DeLong の方法またはブートストラップによる、ROC 曲線の下の面積の信頼区間です。\nR の `pROC::ci.auc()` と同等です。\n\nDeLong の区間は θ ∓ z√S (DeLong, DeLong and Clarke-Pearson 1988) で、[0, 1] に切り詰めます。対照と症例が\nそれぞれ 2 つ以上必要です (pROC では NA)。ブートストラップは、pROC と同じく R の乱数ストリームを用います (`setSeed` では R と同じ値になります)。\n`bootN` 回の再標本化を、対照、次に症例について行います (層別、各群 2 つ以上)。または全観測値について行い、\nその AUC の type-7 の分位点 α/2 と 1 − α/2 を求めます。層別でない再標本で症例または対照がないものは、\npROC の警告とともに除かれます (pROC は対照がないものでは停止します)。"
+  },
+  "ciCoords#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ciCoords#@param curve": {
+    "hash": "74c7a1d9b158",
+    "en": "A curve from {@link roc}.",
+    "ja": "{@link roc} の曲線です。"
+  },
+  "ciCoords#@param options": {
+    "hash": "6f898499fb9b",
+    "en": "See {@link CiCoordsOptions}.",
+    "ja": "{@link CiCoordsOptions} を参照してください。"
+  },
+  "ciCoords#@param x": {
+    "hash": "670ac259e423",
+    "en": "Thresholds (a number or an array), or `\"best\"`.",
+    "ja": "閾値 (数または配列)、または `\"best\"` です。"
+  },
+  "ciCoords#@throws": {
+    "hash": "41d1f3c73067",
+    "en": "Error `More than one \"best\" threshold was found, aborting. ...` (pROC's) with `bestPolicy` `\"stop\"`, and\nfor fewer than two controls or cases in a stratified bootstrap; RangeError for an unknown coordinate, policy or\nlevel, or a `bootN` that is not a positive integer.",
+    "ja": "`bestPolicy` が `\"stop\"` のときは Error `More than one \"best\" threshold was found, aborting. ...` (pROC のもの)。\n層別のブートストラップで対照または症例が 2 つ未満のときも Error。未知の座標、方針、水準、\n正の整数でない `bootN` では RangeError。"
+  },
+  "ciCoords#summary": {
+    "hash": "9a7a6369025d",
+    "en": "Bootstrap confidence intervals of the coordinates of a ROC curve at given thresholds, or at the best threshold of\neach replicate. Equivalent to `pROC::ci.coords(roc, x, input = \"threshold\")` in R.\n\nEach of `bootN` replicates resamples the controls and then the cases (stratified, the default) or all the\nobservations (an index of all of them, as pROC; a replicate without controls or cases is left out with pROC's\nwarning, where pROC stops), with R's random stream; the curve of the replicate keeps the original direction. Its\ncoordinates are those of {@link coords} at the thresholds `x`, or at its best threshold (`x = \"best\"`: the\ninterval of the choice of the threshold itself; several best thresholds follow `bestPolicy`). The interval is the\npercentile interval of the replicates.",
+    "ja": "ROC 曲線の座標の、与えた閾値での、または各反復の最良の閾値でのブートストラップ信頼区間です。\nR の `pROC::ci.coords(roc, x, input = \"threshold\")` と同等です。\n\n`bootN` 回の反復は、それぞれ対照を、続いて症例を再標本化するか (層別、既定)、すべての\n観測値を再標本化します (pROC と同じく全体の添字。対照または症例のない反復は pROC の\n警告とともに除きます。pROC は停止します)。R の乱数ストリームを使い、反復の曲線は元の向きを保ちます。\n座標は、閾値 `x` での、または最良の閾値での {@link coords} の座標です (`x = \"best\"`: 閾値の選択そのものの\n区間。最良の閾値が複数ある場合は `bestPolicy` に従います)。区間は反復の\nパーセンタイル区間です。"
   },
   "cochranQTest#@example": {
     "hash": "f2167be5edf2",
