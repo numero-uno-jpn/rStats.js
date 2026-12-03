@@ -323,7 +323,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::tsCV()` | `tsCV` | Time series cross-validation (forecast's `tsCV()`): for each origin t the forecast errors of y_{t+1..t+h} from the fit to y_1..y_t, stored in row t. |
 | `tsdiag()` | `tsdiag` | The three panels of R's diagnostic plot of a time series fit, as numbers: the standardised residuals, their autocorrelations with the white-noise band, and the Ljung-Box p-values at lags 1..gofLag. |
 | `forecast::tslm()` | `tslm` | Linear regression on a trend (1..n) and seasonal dummies (forecast's `tslm(y ~ trend + season)`), the first season the baseline. |
-| `forecast::tsoutliers()` | `tsoutliers` | Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu, points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes, the union of the flags. |
+| `forecast::tsoutliers()` | `tsoutliers` | Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu where the strength of seasonality of the robust mstl is at least 0.6, points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes, the union of the flags. |
 | `tsSmooth()` | `tsSmooth` | The smoothed states of a structural model fit: level,,, from all observations. |
 | `tseries::white.test()` | `whiteTest` | White's neural network test for neglected nonlinearity (tseries' `white.test()`): q logistic hidden units with weights runif((lag + 1) q, -range/2, range/2), their principal components 2..qstar + 1, then the statistic as `terasvirtaTest`. |
 | (not in R) | `easterSunday` | Easter Sunday of year Y as [month, day]. |
