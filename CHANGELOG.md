@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.35.0 - 2026-12-03
 
 1.35.0: the parts of four areas that the earlier versions left out by decision (ROADMAP's "Left out by decision"):
 estimated marginal means, mixed models, metafor, and diagnostic accuracy, survival and power. 22 new functions and
@@ -196,7 +196,7 @@ correct value):
   error in `experiments/feat135-*-log.md`, and the Japanese API reference translates the new functions and options.
 - The demo has examples of the 22 new functions and of the main new options, compared with R.
 
-## 1.34.1 - unreleased
+## 1.34.1 - 2026-12-03
 
 Comparisons with R on random inputs with random combinations of options (`test/fuzz135-*.test.ts`, the experiments
 `experiments/fuzz135-*.R`), and the errors they found.
