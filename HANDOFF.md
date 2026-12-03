@@ -1,5 +1,51 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 54 の最後 (2026-12-03〜04): 1.34.1 と 1.35.0 を公開した。次の計画は案の段階
+
+**公開** (ユーザーの指示・承認のうえ):
+- **1.34.1**: main `06b1e7f8` (squash)。CI が Node 22 の 1 件 (実データの smooth.spline、quakes の depth: GCV の基準が平らで、
+  Node 22 と 24 の Math の最後の桁の違いで止まる所が変わる) で落ち、既知の違いに `optional` の印 (環境で出たり出なかったり
+  する違い、test/helpers/fuzz.ts) を足して `2b953da2`。タグ v1.34.1 (→ ビルドの入った `e396a4d1`)、`archive/check-1.35`、
+  npm 承認済み、公開後の確認済み。
+- **1.35.0**: main `96c736de` (統合ブランチ `1baaa6fa` のツリーそのもの。1.34.1 の squash と履歴がつながらないので merge では
+  なく commit-tree で作った)。タグ v1.35.0 (→ `386321eb`)、`archive/features-1.35`、npm 承認済み、公開後の確認済み (jsDelivr、
+  Pages の API 英日、公開中のデモを Chromium で)。
+- **事故と教訓**: main に新しい版を push すると Pages がデモを新しい版で作り直し、npm の承認までデモが壊れる (読めない版を
+  jsDelivr に取りに行く)。pages.yml は常に `ref: main` を取り出すので、古い実行の流し直しでは戻せない (2 回試して効かなかった)。
+  ユーザーの決定: 設定は変えず**手順で避ける** (main の push の後、なるべく早く承認する)。
+- 手元の作業ツリー 11 個と dev/*-1.35 のブランチ 12 本は消した (ユーザーの指示。中身は archive と main にある)。R-devel の
+  イメージも消し、colima のビルドのキャッシュに上限 20GB (`~/.colima/default/colima.yaml` の docker.builder.gc、ユーザーの指示)。
+
+**外部の読み手 (ChatGPT) の使い方が定着した**: 依頼文 `experiments/*-chatgpt-request.md`、答え `*-answer.md` (前書きに
+クリーンルームの点検と R での照合)。5 本で、D0667 (1.5.0 から未解明の se.tau2)、Harbord の RR、EE の R2、supsmu の同じ x、
+Zou の区間、mcr の PBequi・TS の区間、lmer の平らな基準、emmeans の 3 件が解けた。答えには誤りが混ざる (Harbord の分散、CR2 の
+転置、supsmu の「最初の値」、比例の重みの半分) ので、必ず R の出力で確かめる。
+
+**未解明で残したもの**: D1046 (反事実の SE と事前の重み: 答えの式も一部の行しか合わない)、D0909 の残り (supsmu の既定の span
+"cv" で同じ x)、推定できない方向が 2 つ以上の lmer の df2 (R の零空間の基底は SVD)、mcr の TS で x に同順位があるときの規則。
+
+**確認の一覧** (`briefs/features-1.35/to-confirm.ja.md`、archive/features-1.35 にある) は、ユーザーの回答「全て推奨通り」で確定。
+R への報告の候補 (A9・A15・I4・I16 など) は送らない。
+
+### 次の開発計画 (案、2026-12-04。ユーザーと決める)
+
+方針: 医学・生物学・心理学の研究でよく使い、rStats.js にまだない解析を、参照のイメージにあるパッケージ (MASS・nlme・boot・
+mgcv は入っている。pscl・mmrm・glmmTMB・drc は入っていない) から順に。各版は範囲と Choices を始める前にユーザーと決める。
+1.34.1 の照合の仕組み (乱数の入力・実データ) と外部の読み手を最初から使う。エージェントは同時に 2 体まで。
+
+1. **1.36.0 計数データの回帰**: MASS の `glm.nb` (θ の最尤推定、anova・summary・predict、emmeans の対応)、`negative.binomial(θ)`
+   の族の glm、lme4 の `glmer.nb`。ゼロ過剰・ハードル (pscl) はイメージに足すかをユーザーと決める。
+2. **1.37.0 相関のある誤差と反復測定**: nlme の `gls` と `lme` (相関の構造 corCompSymm・corAR1・corSymm・corExp など、分散の
+   関数 varIdent・varPower など、REML/ML、anova・intervals・predict、emmeans の gls・lme)。臨床試験の MMRM は gls の
+   corSymm + varIdent で書ける (mmrm パッケージはイメージにない)。大きいので 2 つに分けるかもしれない。
+3. **1.38.0 ブートストラップ**: boot パッケージの `boot` (通常・層別・重み、R と同じ乱数列) と `boot.ci` (normal・basic・
+   percentile・BCa・studentized)、`censboot`・`tsboot` は範囲を相談。
+4. **1.39.0 以降 一般化加法モデル**: mgcv の `gam` (s() の tp・cr、REML・GCV、族、summary・predict・描画用のデータ)。とても
+   大きいので、基本 → テンソル積・変量効果の基底 → gamm の順に分ける。
+5. **並行の小さな仕事** (どの版に入れてもよい): ROADMAP の残り (coxph のマルチンゲール・逸脱度・Schoenfeld 残差、pROC の
+   ci.se・ci.sp・ci.thresholds、epiR の残り)、未解明の 4 件、分析の手引きに 1.35.0 の機能の章 (emmeans の続き、メタ分析の続き、
+   方法の比較と一致)。
+
 ## セッション 54 (2026-12-03): 次の版の範囲を決め、R への報告の文案と 1.35.0 の照合を始めた
 
 **ユーザーの決定:** 次の版は (1) 乱数で作った入力とオプションの組み合わせで R と照合、(2) R とパッケージの実データで照合、
