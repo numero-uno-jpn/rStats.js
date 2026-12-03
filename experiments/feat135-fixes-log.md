@@ -92,3 +92,13 @@ cloglog at nAGQ 0 and 1, logit at nAGQ 5, poisson at nAGQ 0 and 1.
   and 1.2% apart.
 - The fixture: oracle/fixes135.R (copies oracle/_fixes135-glmer1..3.R) → test/fixtures/fixes135.json,
   test/fixes135.test.ts.
+
+## 2. BUG-emmeans-1: glm's covariance in emmeans
+
+- emmGrid's glmModel took summary's covUnscaled (the entries times 2^(−e_a − e_b) of chol2invColumns), with
+  covExp 0: for a covariate × 1e−300 the entries overflow, so the standard errors were not finite (R: Inf). Fixed as
+  lm's: unscaledFromQR on the decomposition of the fit summary uses (scaledView; the response's scale is in summary's
+  dispersion, which stays the sd), with its column exponents as covExp.
+- TS check (no R experiment: R's SEs are Inf there): a binomial fit `yb ~ G + zt` with z × 1, 1e−300, 1e300, 1e−150,
+  1e150: the emmeans, pairwise contrasts' and counterfactual SEs equal to 1e-15 relative; Gamma (log link) × 1e−300
+  as × 1. test/emmeans135.test.ts now checks those of 1e−300 against those of z (1e-12).

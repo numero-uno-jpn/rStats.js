@@ -448,11 +448,15 @@ describe("the edges (log135 4)", () => {
     (sy.data.SE as number[]).forEach((v, i) => expect(Math.abs(v / (fx.cf.cf_lm.value.table[i].SE * 1e300) - 1)).toBeLessThan(1e-12));
     const zt = z.map((v) => v * 1e-300);
     const sz = emmSummary(emmeans(glm("yb ~ G + zt", { ...d, zt }, { family: "binomial" }), "G", { counterfactuals: "G" }));
-    // (a glm covariate of 1e-300: the estimates as R's; the SEs not finite (R: Inf), as glm's ordinary means', whose
-    // covariance is not scaled by columns (lm's is): BUG-emmeans-1, not of the counterfactuals)
+    // (a glm covariate of 1e-300: the estimates as R's; R's SEs Inf. Since 1.35.0's fix of BUG-emmeans-1 (glm's
+    // covariance with its column exponents kept apart, as lm's) the SEs are those of z, the counterfactual ones and the
+    // ordinary means')
     expectTable(sz, o.cf_scale_z, 1e-8, { skip: ["SE", "df", "asymp.LCL", "asymp.UCL"], messages: true });
-    (sz.data.SE as number[]).forEach((v) => expect(Number.isFinite(v)).toBe(false));
-    (emmSummary(emmeans(glm("yb ~ G + zt", { ...d, zt }, { family: "binomial" }), "G")).data.SE as number[]).forEach((v) => expect(Number.isFinite(v)).toBe(false));
+    const sz1 = emmSummary(emmeans(glm("yb ~ G + z", d, { family: "binomial" }), "G", { counterfactuals: "G" }));
+    (sz.data.SE as number[]).forEach((v, i) => expect(Math.abs(v / (sz1.data.SE as number[])[i]! - 1)).toBeLessThan(1e-12));
+    const plain = (dd: Record<string, unknown>, cov: string): number[] => emmSummary(emmeans(glm(`yb ~ G + ${cov}`, dd as typeof d, { family: "binomial" }), "G")).data.SE as number[];
+    const plainZ = plain(d, "z");
+    plain({ ...d, zt }, "zt").forEach((v, i) => expect(Math.abs(v / plainZ[i]! - 1)).toBeLessThan(1e-12));
     const zc = z.map((v) => v + 1e15);
     expectTable(emmSummary(emmeans(glm("cnt ~ G + zc", { ...d, zc }, { family: "poisson" }), "G", { counterfactuals: "G" })), o.cf_common, 1e-6, { messages: true });
     const w0 = [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1];
