@@ -119,3 +119,18 @@ cloglog at nAGQ 0 and 1, logit at nAGQ 5, poisson at nAGQ 0 and 1.
 - Kept: for weights of 2^64 or more or below 2^-64, R's test on L(w / 2^cw) (cw the exponent of the largest weight),
   that is L(w) + D cw log 2 (in the units of the fit: ev.loglik + D' c log 2). Ordinary weights keep R's test. Result:
   every scale 4 iterations, coefficients within 7e-16 of × 1's; the survival tests unchanged.
+
+## 4. BUG-diag-1: crr and the scale of the covariates
+
+- TS probe (t = 1..10 and the covariate of experiments/feat135-diag-surv2.R, one and two covariates): × 1, 1e-3,
+  1e-4, 3e-5, 1e-5 the coefficient 1.2894628 in 4 iterations; × 3e-6 and below 0 in 0 iterations, "converged" (R
+  gives 0 at × 1e-150: feat135-diag-surv2.txt); × 1e3 to 1e14 5 iterations; × 1e16 and above maxiter (10), not
+  converged. Cause: R's test |u_j| max(|β_j|, 1) < gtol max(|loglik|, 1) in the units of the covariates: the score is
+  of the covariate's scale (it passes at β = 0 for tiny covariates), and for large ones its rounding keeps it from
+  passing; the information (products of two covariates) overflows near 1e154.
+- Fix: the fit on the columns divided by 2^ce (exact: the iterates are those of the original units bit for bit), the
+  outputs (coefficients, var, se, score, inf, invinf, res) scaled back, z from the scaled units. The test: R's in the
+  original units for columns from 2^-16 to below 2^40 (R's iterations kept: × 1e3 still 5), the scaled column's own
+  test outside (below 2^-16 that is the stricter |u_j| max(|β_j|, 1, 2^-ce_j)). Result: × 3e-6 to 1e-300 and × 1e14
+  to 1e300 all 4 iterations, the coefficient and z equal to × 1's to 1e-15. The crr tests (competingRisks, crrCengroup,
+  the audit) unchanged. No R experiment: R's values there are the failure itself (feat135-diag-surv2.txt).

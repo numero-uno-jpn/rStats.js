@@ -163,8 +163,16 @@ describe("crr cengroup: invariances", () => {
     expect(one.coefficients).toEqual(none.coefficients);
     expect(one.var).toEqual(none.var);
   });
+  it("covariates times 1e±150 and 1e±20 (BUG-diag-1, fixed in 1.35.0: R gives the coefficient 0 below about 3e-6)", () => {
+    for (const k of [1e150, 1e-150, 1e20, 1e-20]) {
+      const f = crr(t, s, x.map((r) => r.map((v) => v * k)), { cengroup: g });
+      expect(f.converged).toBe(true);
+      near([f.coefficients.map((c) => c * k)], [fit.coefficients], 1e-12);
+      near([f.se!.map((v) => v * k)], [fit.se!], 1e-12);
+      near([f.z!], [fit.z!], 1e-12);
+    }
+  });
   it("times times 2^±40", () => {
-    // (covariates times 1e±150 are not checked: crr itself, also without cengroup, is not invariant there: BUG-diag-1)
     for (const k of [2 ** 40, 2 ** -40]) {
       const f = crr(t.map((v) => v * k), s, x, { cengroup: g });
       near([f.coefficients], [fit.coefficients], 1e-10);
