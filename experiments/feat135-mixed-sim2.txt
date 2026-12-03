@@ -1,0 +1,10 @@
+a. predict(newparams, NULL) - fixed: H1 (Λ_new ũ_fit) 26.38495  H2 (modes at new params) 13.86642  H0 (fitted b) 19.50446 
+a. H3 (Λ_new Λ_fit^-1 b, no sigma) 3.552714e-14 
+a'. glmer: H1 (0.3 ũ) 1.94289e-16  H0 (fitted b) 0.5169658 
+a'. glmer simulate(newparams, NULL) = rbinom(predict(newparams, NULL)): TRUE 
+b. theta names: plate.(Intercept) sample.(Intercept)  newdata plates e a m a zz  samples F B E E D 
+b. sorted plate first 3.552714e-15 
+b. sorted sample first 3.819479 
+b. appearance plate first 5.921696 
+b. appearance sample first 7.928202 
+c. sizes from newdata: FALSE  from the fit: TRUE  row sums = fit sizes: TRUE 

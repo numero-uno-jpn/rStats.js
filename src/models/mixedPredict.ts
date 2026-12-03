@@ -17,7 +17,7 @@
 import { potf2 } from "../linalg/chol.js";
 import { checkDot, checkedDot } from "../linalg/dot.js";
 import { levelText } from "../internal/levels.js";
-import { Warnings, reported } from "../internal/warnings.js";
+import { Warnings, reported, unreported } from "../internal/warnings.js";
 import { deparseFormula, formulaCalls, offsetVariables, parseFormula, splitBarTerms, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { workingWeight, type GlmerFamily } from "./glmerFamily.js";
@@ -154,7 +154,7 @@ function columnOf(data: DataFrame, name: string): readonly (number | string | bo
 }
 
 /** A value as the label of a factor level (as the model frame forms them), or null if missing */
-function labelOf(x: number | string | boolean | null): string | null {
+export function labelOf(x: number | string | boolean | null): string | null {
   if (x === null || (typeof x === "number" && Number.isNaN(x))) return null;
   return typeof x === "boolean" ? (x ? "TRUE" : "FALSE") : levelText(x);
 }
@@ -166,6 +166,41 @@ function rType(x: unknown): string {
 
 /** A hook that receives the fixed-effects rows and the offset of a prediction (mixedFixedRows) */
 let capture: ((x: number[][], offset: number[], xFull: number[][], fullNames: string[]) => void) | undefined;
+
+/** The random part of new rows for simulation (mixedNewRows): per random-effects term of the structure */
+export interface MixedNewTermRows {
+  /** For each row, the values of the term's columns (the left-hand side model matrix built as the fit's) */
+  z: number[][];
+  /** For each row, the raw values of the grouping variables (null where missing) */
+  groupValues: (number | string | boolean | null)[][];
+}
+
+/** A hook that receives the random part of a prediction (mixedNewRows) */
+let captureRandom: ((terms: MixedNewTermRows[]) => void) | undefined;
+
+/**
+ * The rows of an lmer or glmer fit for new data, as the predictions build them: the fixed-effects rows and offset of
+ * {@link mixedFixedRows}, and for every random-effects term of the fit's structure (in its order) the rows of its
+ * columns and the values of its grouping variables. Internal: simulation with newdata (src/models/mixedSimulate.ts).
+ */
+export function mixedNewRows(fit: LmerResult | GlmerResult, generalised: boolean, newdata: DataFrame): { x: number[][]; offset: number[]; terms: MixedNewTermRows[] } {
+  let fixedPart: { x: number[][]; offset: number[] } | undefined;
+  let terms: MixedNewTermRows[] | undefined;
+  capture = (x, offset) => {
+    fixedPart = { x, offset };
+  };
+  captureRandom = (t) => {
+    terms = t;
+  };
+  try {
+    if (generalised) unreported(() => glmerPredict(fit as GlmerResult, { newdata, reForm: null, allowNewLevels: true }));
+    else unreported(() => lmerPredict(fit as LmerResult, { newdata, reForm: null, allowNewLevels: true }));
+  } finally {
+    capture = undefined;
+    captureRandom = undefined;
+  }
+  return { ...fixedPart!, terms: terms! };
+}
 
 /**
  * The rows of the fixed-effects model matrix of an lmer or glmer fit for new data, with their offset, built as the
@@ -349,6 +384,19 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
     });
     return { codes, newLevels };
   });
+  if (captureRandom !== undefined) {
+    // (per term of the structure: every selected term covers whole terms with reForm null)
+    const out: MixedNewTermRows[] = s.terms.map((st) => ({ z: Array.from({ length: nRows }, () => new Array<number>(st.columns.length).fill(0)), groupValues: [] }));
+    selected.forEach((t, k) => {
+      const cols = t.groupVariables.map((v) => fetch(v));
+      const values = Array.from({ length: nRows }, (_, i) => cols.map((c) => c[i]! as number | string | boolean | null));
+      t.columns.forEach(({ term, column }, j) => {
+        for (let i = 0; i < nRows; i++) out[term]!.z[i]![column] = zRows[k]![i]![j]!;
+        out[term]!.groupValues = values;
+      });
+    });
+    captureRandom(out);
+  }
   if (!allowNewLevels) {
     const first = levels.find((l) => l.newLevels.length > 0);
     if (first !== undefined) throw new RangeError(`new levels detected in newdata: ${shortList(first.newLevels.join(", "))}`);
@@ -450,7 +498,7 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
  * lme4's list of new levels: cut to its first 60 characters with everything from the last comma replaced by `, ...`
  * when longer (no `, ...` if those 60 characters have no comma)
  */
-function shortList(text: string): string {
+export function shortList(text: string): string {
   if (text.length <= 60) return text;
   const cut = text.slice(0, 60);
   const comma = cut.lastIndexOf(",");
