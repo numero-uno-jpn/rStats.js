@@ -79,6 +79,9 @@ export const messages = {
     "plots.noSelfChecks": "The comparison with rStats.js's other functions is shown for the example data only; choose an example data set to see it.",
     "plots.checksOk": "All {1} quantities match R ({0} of {1}).",
     "plots.checksNg": "{0} of {1} quantities match R.",
+    "plots.selfOk1": "The one quantity agrees (1 of 1).",
+    "plots.checksOk1": "The one quantity matches R (1 of 1).",
+    "plots.checksNg1": "The one quantity does not match R (0 of 1).",
     "plots.value": "Quantity",
     "plots.relDiff": "Largest relative error",
     "plots.match": "Match",
@@ -561,6 +564,9 @@ export const messages = {
     "plots.noSelfChecks": "rStats.js のほかの関数の結果との比較は、例のデータを選んだときに表示します。",
     "plots.checksOk": "{1} 項目すべてが R と一致しました ({0} / {1})。",
     "plots.checksNg": "{1} 項目のうち {0} 項目が R と一致しました。",
+    "plots.selfOk1": "1 項目が一致しました (1 / 1)。",
+    "plots.checksOk1": "1 項目が R と一致しました (1 / 1)。",
+    "plots.checksNg1": "1 項目が R と一致しませんでした (0 / 1)。",
     "plots.value": "比べた量",
     "plots.relDiff": "相対誤差 (最大)",
     "plots.match": "判定",
@@ -715,7 +721,7 @@ export const messages = {
     "plot.histCaption": "棒: 標本。線または点: 分布の密度または確率質量。",
     "plot.outside": "{0} 個の値は描画範囲の外にあります。",
 
-    "special.intro": "ガンマ関数・ベータ関数・二項係数・ポリガンマ関数・ベッセル関数・誤差関数です (スカラーの関数なので、デモではリストの各要素に適用しています)。erf・erfinv・gammainc・perm は R にないので、R のコードは同じ値になる式です。",
+    "special.intro": "ガンマ関数・ベータ関数・二項係数・ポリガンマ関数・Bessel 関数・誤差関数です (スカラーの関数なので、デモではリストの各要素に適用しています)。erf・erfinv・gammainc・perm は R にないので、R のコードは同じ値になる式です。",
     "label.commaSeparated": "(カンマ区切り)",
 
     "random.rfun": "乱数 (r* 関数)",

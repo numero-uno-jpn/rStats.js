@@ -20,6 +20,16 @@ API なし。作業中の名前 fuzz135・check135・dev/check-1.35 はそのま
   `FUZZ_FROM_EXPERIMENTS=1`・`FUZZ_DUMP=<dir>`)、`test/fuzz135-htest.test.ts`。新しい差異 D1002 (KS の漸近 p 値が z < 1 で
   最大 1.1e-4 ずれる)・D1003 (psmirnov の漸近の上側が z ≥ 2.4 で 0、r-bug suspected)・D1004 (片側の正確な KS が統計量 ≈ 0 で
   NaN)。D0586 の古い説明 (uniroot の誤差まで再現) を直した。記録 `experiments/check135-fuzz-log.md`。
+- `503867a0` 照合の残り 6 分野 (models・survival・meta・descdist・emmixed・realdata、計 15311 件、fixture `test/fixtures/fuzz135.json`
+  22MB は各実験の出力と同一) と見つかった誤りの修正 (lm/glm 7・生存 5・メタ 23・分布 5・emmeans/混合 15・実データ 2)、差異 DB
+  D1005〜D1043 と既存項目の直し・レビューの記録 `differences/review/2026-12-03-claude.txt`、デモの文言の見直し (案
+  `briefs/check-1.35/demo-wording-proposal.ja.md` をすべて反映)、vi の訳「標本分散」→「推定値の分散」。全体の試験 800 ファイル・
+  ブラウザ 1507/1507 通過。各分野の報告 `briefs/check-1.35/*-done.ja.md`。
+- その後 (セッション 54 の終わり): 人名のカタカナ (Cholesky・Bessel・Smirnov・Wishart・Kalman) を英字に (用語集の決まりも、
+  ユーザーの決定)、「標本誤差」→「推定値の誤差」、用語集の「ランダム効果」→「変量効果」、デモの 1 項目のときの文言。
+- **ユーザーの指示 (2026-12-03 夕方): 離席中は自律的に進め、判断が要る所は推奨の方法で。** push・タグ・npm・Issue・R への報告の
+  送付はしない (戻ってから確認)。残った未解明: BUG-meta-24 (RR の Harbord)、glmer の分離 (logit・cloglog の失敗)、y ~ A:x の
+  joint_tests、SJ の初期値の論文での確認、NEW-meta-3 (EE の R2)、NEW-emmixed-3/4/6、supsmu の同じ x (D0909)。
 - 分野ごとの指示書 `briefs/check-1.35.ja.md`。エージェントの報告は `briefs/check-1.35/<area>-done.ja.md`。
   - 動いている (2026-12-03): models (lm/glm、種 135002)、survival (種 135003)。
   - 次: meta (135004)、descriptive + distributions (135005)、その後 emmeans/混合 (135006)、実データ (135007)。

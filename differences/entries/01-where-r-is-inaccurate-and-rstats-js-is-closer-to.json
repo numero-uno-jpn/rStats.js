@@ -2915,7 +2915,7 @@
       "version": null,
       "text": {
         "en": "- **Bessel functions** for large x or order: R is off by 1e-13 to 1e-11 at many points and far off\n  at some (see D0228–D0241).",
-        "ja": "- **ベッセル関数**: x や次数が大きいと、R は多くの点で 1e-13〜1e-11 ずれ、大きく外れる点もあります\n  (D0228〜D0241)。"
+        "ja": "- ** Bessel 関数**: x や次数が大きいと、R は多くの点で 1e-13〜1e-11 ずれ、大きく外れる点もあります\n  (D0228〜D0241)。"
       },
       "functions": [],
       "rFunctions": [],

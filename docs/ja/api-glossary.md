@@ -74,7 +74,7 @@
 
 `docs/ja` では、人名に由来する検定名は英字のまま使われています (Welch、Fisher、Wilcoxon、Tukey、Kruskal、Pearson、Satterthwaite、Dunnett など)。一方、分布名は カタカナ で書かれています (ポアソン、ガンマ、ベータ、ワイブル、対数正規、逆ガウス など)。この表の訳語もこれに従います。
 
-分布名と同じく、数学で定着した人名由来の用語もカタカナにします (ヘッセ行列、ヤコビ行列、ベッセル関数)。それ以外の人名 (手法名、検定名、統計量名) は英字です。
+分布名と同じく、数学で定着した人名由来の用語のうち、ヘッセ行列とヤコビ行列はカタカナにします。それ以外の人名 (Cholesky 分解、Bessel 関数、Kalman フィルタ、Wishart 分布、Smirnov 統計量、手法名、検定名、統計量名) は英字です (2026-12-03、ユーザーの決定: デモの題をそろえるため)。
 
 ### 12. 語の揺れ
 
@@ -249,7 +249,7 @@
 | determinant | 行列式 | `docs/ja` で使用 |
 | inverse (matrix) | 逆行列 | `docs/ja` で使用 |
 | transpose | 転置 | `docs/ja` で使用 |
-| Cholesky decomposition | コレスキー分解 | `docs/ja` で使用 |
+| Cholesky decomposition | Cholesky 分解 | `docs/ja` で使用 |
 | singular value decomposition | 特異値分解 | `docs/ja` で使用 |
 | norm | ノルム | `docs/ja` で使用 |
 | tolerance | 許容誤差 | `docs/ja` で「許容」を使用 |
@@ -541,7 +541,7 @@
 | log-likelihood | 対数尤度 | `docs/ja` で使用 |
 | quartile | 四分位点 | 新規 |
 | treatment contrasts | 処理対比 | 新規 |
-| Cholesky factor | コレスキー因子 | 新規 |
+| Cholesky factor | Cholesky 因子 | 新規 |
 | joint F-test | 同時 F 検定 | 新規。行をまとめて検定する F 検定 |
 | quasi families | quasi 系の分布族 | 新規 |
 | rank of the hypothesis | 仮説のランク | 新規 |
@@ -558,7 +558,7 @@
 | Satterthwaite (degrees of freedom) | Satterthwaite の自由度 | 人名は英字 (規則 11) |
 | Henderson's equations | Henderson の方程式 | 人名は英字 (新規) |
 | Hessian | ヘッセ行列 | 既存の訳語で使用 |
-| Cholesky factor | コレスキー因子 | 新規。`コレスキー分解` の因子 |
+| Cholesky factor | Cholesky 因子 | 新規。`Cholesky 分解` の因子 |
 | saturated model | 飽和モデル | 新規 |
 | Wald sum of squares | Wald 平方和 | 新規。Wald は人名英字 |
 | sparse (computation) | 疎 | 新規。疎な行列の計算 |
@@ -743,15 +743,15 @@
 | barycentric form | 重心形式 | 新規 |
 | divided differences | 差分商 | 新規 |
 | node (of interpolation) | 節点 | 新規 |
-| Bessel function of the first kind | 第 1 種ベッセル関数 | `docs/ja` で使用 (`besselJ`)。ヘッセ行列と同じく定着した訳語なのでカタカナ |
-| Bessel function of the second kind | 第 2 種ベッセル関数 | `docs/ja` で使用 (`besselY`) |
-| modified Bessel function | 変形ベッセル関数 | `besselI` は「第 1 種変形」、`besselK` は「第 2 種変形」 |
+| Bessel function of the first kind | 第 1 種 Bessel 関数 | `docs/ja` で使用 (`besselJ`)。ヘッセ行列と同じく定着した訳語なのでカタカナ |
+| Bessel function of the second kind | 第 2 種 Bessel 関数 | `docs/ja` で使用 (`besselY`) |
+| modified Bessel function | 変形 Bessel 関数 | `besselI` は「第 1 種変形」、`besselK` は「第 2 種変形」 |
 | order (of a Bessel function) | 次数 | `docs/ja` で使用 |
 | Debye's uniform expansion | Debye の一様漸近展開 | `docs/ja` で使用。人名は英字 |
 | asymptotic expansion | 漸近展開 | `docs/ja` で使用 |
 | continued fraction | 連分数 | `docs/ja` で使用 |
 | recurrence (formula) | 漸化式 | `docs/ja` で使用 |
-| turning point | 転換点 | 新規。ベッセル関数で次数と引数が近い付近 |
+| turning point | 転換点 | 新規。Bessel 関数で次数と引数が近い付近 |
 | phase correction | 位相の補正 | `docs/ja` で使用 |
 | gamma function | ガンマ関数 | `docs/ja` で使用 |
 | beta function | ベータ関数 | `docs/ja` で使用 |
@@ -910,7 +910,7 @@
 | meta-regression | メタ回帰 | 新規 (1.5.0) |
 | moderator | モデレーター | 新規 (1.5.0)。メタ回帰の説明変数 (`mods`) |
 | prediction interval | 予測区間 | 新規 (1.5.0) |
-| random effects (model) | ランダム効果 (モデル) | 新規 (1.5.0)。「固定効果」と対 |
+| random effects (model) | 変量効果 (モデル) | 新規 (1.5.0)。「固定効果」と対 |
 | non-inferiority | 非劣性 | 新規 (1.5.0)。試験デザイン |
 | superiority | 優越性 | 新規 (1.5.0)。試験デザイン |
 | equality (`type: "equality"`) | 等値性 | 新規 (1.5.0)。epiR の `type`。「同等性」(equivalence) と区別 |
@@ -955,9 +955,9 @@
 | margin (of a table) / margins | 周辺 | 1.29.0。`addmargins`・`marginTable` |
 | squared Mahalanobis distance | Mahalanobis の平方距離 | 1.29.0 |
 | loadings | 負荷量 | 1.29.0。`princomp`・`varimax`・`promax` |
-| two-sample Smirnov statistic | 2 標本スミルノフ統計量 | 1.29.0。`psmirnov`・`qsmirnov`・`rsmirnov` |
+| two-sample Smirnov statistic | 2 標本 Smirnov 統計量 | 1.29.0。`psmirnov`・`qsmirnov`・`rsmirnov` |
 | coincidence (birthday problem) | 一致 (誕生日問題) | 1.29.0。`pbirthday`・`qbirthday` |
-| Wishart distribution | ウィシャート分布 | 1.29.0。`rWishart` |
+| Wishart distribution | Wishart 分布 | 1.29.0。`rWishart` |
 | local polynomial regression (loess) | 局所多項式回帰 | 1.30.0。`loess` |
 | span | スパン | 1.30.0。loess・runmed・supsmu の窓の大きさ |
 | k-d tree | k-d 木 | 1.30.0。loess の補間 |
@@ -979,7 +979,7 @@
 | periodogram / cumulative periodogram | ピリオドグラム / 累積ピリオドグラム | 1.32.0。`specPgram`・`cpgram` |
 | taper | テーパー | 1.32.0。`specTaper` |
 | (squared) coherency / phase | (2 乗) コヒーレンス / 位相 | 1.32.0。`specPgram` |
-| state-space model / Kalman filter | 状態空間モデル / カルマン・フィルタ | 1.32.0。`makeArima`・`kalmanLike` など |
+| state-space model / Kalman filter | 状態空間モデル / Kalman フィルタ | 1.32.0。`makeArima`・`kalmanLike` など |
 | local level model / basic structural model | ローカルレベルモデル / 基本構造モデル | 1.32.0。`structTS` |
 | B-spline basis / natural spline | B-スプラインの基底 / 自然スプライン | 1.33.0。`bs`・`ns` |
 | interpolation spline / periodic spline | 補間スプライン / 周期スプライン | 1.33.0。`interpSpline`・`periodicSpline` |

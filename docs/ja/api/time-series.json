@@ -2382,7 +2382,7 @@
   "arima#summary": {
     "hash": "f4e8eb03d083",
     "en": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.",
-    "ja": "正確な最尤法 (カルマンフィルタ) または条件付き平方和によって ARIMA モデルを当てはめます。R の `arima()` と同等です。推定値は最適点まで求めますが、R の最適化アルゴリズムではわずかに手前で停止する場合があります。"
+    "ja": "正確な最尤法 (Kalman フィルタ) または条件付き平方和によって ARIMA モデルを当てはめます。R の `arima()` と同等です。推定値は最適点まで求めますが、R の最適化アルゴリズムではわずかに手前で停止する場合があります。"
   },
   "arima0#summary": {
     "hash": "a93a74640487",
@@ -3067,7 +3067,7 @@
   "predictArima#summary": {
     "hash": "f773b9017b88",
     "en": "Forecasts from an {@link arima} fit by the Kalman filter (the exact predictor from the finite past). Equivalent to\nR's `predict.Arima()`.",
-    "ja": "{@link arima} の当てはめからカルマンフィルタで予測します (有限の過去データに基づく正確な予測値)。\nR の `predict.Arima()` と同等です。"
+    "ja": "{@link arima} の当てはめから Kalman フィルタで予測します (有限の過去データに基づく正確な予測値)。\nR の `predict.Arima()` と同等です。"
   },
   "predictHoltWinters#summary": {
     "hash": "de8ff5c5ff61",

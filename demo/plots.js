@@ -196,7 +196,7 @@ export function createPlotsTab(ctx) {
       h("h4", { class: self ? "sub-heading keep-case" : "sub-heading", i18n: self ? "plots.checksSelf" : "plots.checks" }),
       h("p", { class: "hint", i18n: self ? "plots.selfHint" : "plots.checksHint" }),
       h("p", { class: allOk ? "hint ok" : "hint ng", "data-testid": "plots-checks-summary", "data-ok": String(allOk), "data-count": String(checks.length),
-        text: t(allOk ? (self ? "plots.selfOk" : "plots.checksOk") : "plots.checksNg", checks.filter((c) => c.ok).length, checks.length) }),
+        text: t((allOk ? (self ? "plots.selfOk" : "plots.checksOk") : "plots.checksNg") + (checks.length === 1 ? "1" : ""), checks.filter((c) => c.ok).length, checks.length) }),
       h("div", { class: "table-wrap" }, h("table", { class: "data-table compact" },
         h("thead", {}, h("tr", {}, [t("plots.value"), "rStats.js", self ? t("plots.reference") : "R", t("plots.relDiff"), t("plots.match")].map((x) => h("th", { text: x })))),
         h("tbody", {}, checks.map((c) => h("tr", { class: c.ok ? "status-ok" : "status-fail", "data-testid": "plots-check-row" },

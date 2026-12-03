@@ -3502,7 +3502,7 @@
   "rmaMv#@param V": {
     "hash": "0dbddfe5f0b0",
     "en": "Their sampling variances, or the k x k covariance matrix of the sampling errors (rows).",
-    "ja": "推定値の分散、または標本誤差の k x k の共分散行列 (行) です。"
+    "ja": "推定値の分散、または推定値の誤差の k x k の共分散行列 (行) です。"
   },
   "rmaMv#@param options": {
     "hash": "e3e85f5bbc4b",
@@ -3607,6 +3607,6 @@
   "vcalc#summary": {
     "hash": "afec9910f6e4",
     "en": "The variance-covariance matrix of the sampling errors of dependent estimates (the V of {@link rmaMv}) from their\nvariances and the structure of the dependence: clusters and subgroups, observations and types of constructs\n(correlation rho), time points (autocorrelation phi), and contrasts sharing a condition (groups grp1, grp2 with the\nweights w1, w2). Equivalent to `metafor::vcalc()` in R. The arguments time2 and rvars are not offered.",
-    "ja": "従属する推定値の標本誤差の分散共分散行列 ({@link rmaMv} の V) を、その分散と従属の構造から求めます。構造には、クラスタと部分群、観測と構成概念の型 (相関 rho)、時点 (自己相関 phi)、条件を共有する対比 (群 grp1、grp2 と重み w1、w2) を含みます。R の `metafor::vcalc()` と同等です。引数 time2 と rvars は提供していません。"
+    "ja": "従属する推定値の推定値の誤差の分散共分散行列 ({@link rmaMv} の V) を、その分散と従属の構造から求めます。構造には、クラスタと部分群、観測と構成概念の型 (相関 rho)、時点 (自己相関 phi)、条件を共有する対比 (群 grp1、grp2 と重み w1、w2) を含みます。R の `metafor::vcalc()` と同等です。引数 time2 と rvars は提供していません。"
   }
 }

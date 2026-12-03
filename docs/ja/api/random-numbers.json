@@ -267,7 +267,7 @@
   "rWishart#summary": {
     "hash": "49dbc062200c",
     "en": "Random matrices from the Wishart distribution W_p(Sigma, df), the distribution of X'X for df rows X_i ~ N_p(0,\nSigma). Equivalent to R's `rWishart()`. The same draws after `setSeed`. Returns an array of n p x p matrices\n(R: a p x p x n array).",
-    "ja": "ウィシャート分布 W_p(Sigma, df) からの乱数行列です。df 行の X_i ~ N_p(0, Sigma) に対する X'X の分布です。R の `rWishart()` と同等です。`setSeed` の後は同じ値が得られます。p x p 行列を n 個並べた配列を返します (R では p x p x n の配列)。"
+    "ja": "Wishart 分布 W_p(Sigma, df) からの乱数行列です。df 行の X_i ~ N_p(0, Sigma) に対する X'X の分布です。R の `rWishart()` と同等です。`setSeed` の後は同じ値が得られます。p x p 行列を n 個並べた配列を返します (R では p x p x n の配列)。"
   },
   "rarcsine#@example": {
     "hash": "f2167be5edf2",
@@ -837,7 +837,7 @@
   "rsmirnov#summary": {
     "hash": "c701b9dcc47c",
     "en": "Random values of the two-sample Smirnov statistic under the null hypothesis (given the pooled data `z` with ties).\nEquivalent to R's `rsmirnov()`. The same draws as R after `setSeed`: each is a random 2 x G table with row sums\n(m, n) and column sums the numbers of each distinct value (R's `r2dtable`, Patefield's algorithm), the first row the\nfirst sample's counts (for `\"less\"`, the second row of the table with the rows swapped), found from R's output\n(experiments/core129-log.md, section 6).",
-    "ja": "帰無仮説のもとでの 2 標本スミルノフ統計量の乱数です (同順位は合わせたデータ `z` で与えます)。\nR の `rsmirnov()` と同等です。`setSeed` の後は R と同じ値を引きます: 1 回ごとに、行和が\n(m, n)、列和が各値の個数の 2 x G の乱数の表 (R の `r2dtable`、Patefield の方法) を作り、その 1 行目を\n1 つ目の標本の個数とします (`\"less\"` では行を入れ替えた表の 2 行目)。これは R の出力から見つけたものです\n(experiments/core129-log.md の 6 節)。"
+    "ja": "帰無仮説のもとでの 2 標本 Smirnov 統計量の乱数です (同順位は合わせたデータ `z` で与えます)。\nR の `rsmirnov()` と同等です。`setSeed` の後は R と同じ値を引きます: 1 回ごとに、行和が\n(m, n)、列和が各値の個数の 2 x G の乱数の表 (R の `r2dtable`、Patefield の方法) を作り、その 1 行目を\n1 つ目の標本の個数とします (`\"less\"` では行を入れ替えた表の 2 行目)。これは R の出力から見つけたものです\n(experiments/core129-log.md の 6 節)。"
   },
   "rt#@example": {
     "hash": "f2167be5edf2",

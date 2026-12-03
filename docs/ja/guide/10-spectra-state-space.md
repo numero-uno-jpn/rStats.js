@@ -6,7 +6,7 @@
 
 時系列は、含まれる周期 (スペクトル) で記述することも、時間とともにどう変わるかのモデル (ARMA 過程、状態空間モデル) で
 記述することもできます。R の stats にはその両方があります。スペクトルには `spec.pgram`・`spectrum`・`cpgram`・`fft`、ARMA
-過程には `ARMAacf`・`ARMAtoMA`・`acf2AR`・`arima.sim`、状態空間モデルには `StructTS`・`tsSmooth` とカルマンの関数です。
+過程には `ARMAacf`・`ARMAtoMA`・`acf2AR`・`arima.sim`、状態空間モデルには `StructTS`・`tsSmooth` と Kalman の関数です。
 rStats.js では `@numero-uno-jpn/rstats/timeseries` にあります。データは R の `ldeaths` (英国の肺疾患による月ごとの死亡数、
 1974〜1979 年)、`lh` (10 分ごとに測ったホルモン)、`Nile` (ナイル川の年間流量、1871〜1970 年) です。
 
@@ -81,7 +81,7 @@ arimaSim({ ar: [1.5, -0.75] }, 6);         // 1.767、2.936、2.676、1.346、0.
 偏自己相関はラグ 2 の後で 0 になります。`armaToMa` は 1 回のショックへの反応の移動平均 (ψ) の重みを返し、`arimaSim` は
 `setSeed` の後に R と同じ乱数の流れで過程を模擬します。
 
-## 4. ローカルレベルモデル: StructTS とカルマン・フィルタ
+## 4. ローカルレベルモデル: StructTS と Kalman フィルタ
 
 ナイル川の流量を、さまよう水準 (その歩みの分散) と雑音 (観測の分散) で表します。
 
