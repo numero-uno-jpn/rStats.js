@@ -191,7 +191,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `degenerate` | 154 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 13 | 34 | 10 | 84 | 9 | 1 | 3 |
 | `missing` | 61 | missing values (NA, NaN in data) | 1 | 14 | 4 | 36 | 3 | 2 | 1 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 149 | checking of the input: what is an error in one and accepted in the other | 4 | 16 | 10 | 109 | 9 | 1 |  |
+| `validation` | 150 | checking of the input: what is an error in one and accepted in the other | 4 | 17 | 10 | 109 | 9 | 1 |  |
 | `convergence` | 160 | iterations and optimisers: where they stop, maxima, starting values | 33 | 30 | 9 | 71 | 9 | 3 | 5 |
 | `random` | 90 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 8 | 10 | 8 | 57 | 2 | 5 |  |
 | `exact` | 45 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 11 | 3 |  |  |

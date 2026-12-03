@@ -167,6 +167,14 @@ correct value):
 - `lmer`: a fit whose criterion does not depend on some elements of θ at the estimate (a random slope of a level that
   occurs in one group only, once the intercept's element is 0) is returned with those elements at the start, as
   lme4's, instead of the error "the minimisation of the criterion over theta did not converge".
+- `refGrid` and the functions built on it detect, as R, the nesting of a covariate with two values or more in the grid
+  in an interaction without its main effect (`y ~ A + B + A:x` with `at: { x: [..2 values] }` has x %in% A), and
+  `emmeans`' `"proportional"` and `"outer"` weights count the frequencies within the nests: the means of A had B's
+  marginal frequencies instead of each level's own (R's).
+- `jointTests` tests every set of the grid's variables within a term, ordered as R (`y ~ A:x` tests A, x and A:x; it
+  tested A:x with 3 df); `by` is allowed with nesting when no `by` variable is nested or groups a nested one.
+- The df2 of `jointTests`' "(confounded)" row and of terms with non-estimable contrasts for lmer fits: the estimable
+  part is made as R's (6.52 where it gave 6.29).
 - `jointTests` gave a term without estimable contrasts the full df in models with two or more empty cells (the
   rounding residue of a projection was taken as a direction).
 - `emmeans` of `glm` fits: the standard errors with covariates of extreme scale (× 1e−300) are finite (the

@@ -761,8 +761,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "- **Counterfactuals** (`refGrid`'s `counterfactuals`, 1.35.0): the grid is the G-computation of R's documentation. rStats.js computes it for lmer fits too (R fails: \"argument \"options\" is missing\"), and at scales where R's SEs are not finite (a response × 1e300: NaN; a glm covariate × 1e−300: R's SEs Inf, rStats.js's those of the covariate as given). With prior weights the means are R's (the unweighted means of each actual group, the groups weighted by their summed weights) and the SEs the delta-method SEs of those means; R's SEs differ (by 1 % in the example), and the reason was not found.",
-        "ja": "- **反事実 (counterfactuals)** (`refGrid` の `counterfactuals`、1.35.0): グリッドは R の文書の G 計算です。rStats.js は lmer の当てはめでも計算し (R は失敗: \"argument \"options\" is missing\")、R の SE が有限でない尺度でも計算します (応答 × 1e300 で NaN。glm の共変量 × 1e−300 で R の SE は Inf、rStats.js は元の共変量と同じ)。事前の重みがあるとき、平均は R と同じ (各実際の群の重みなしの平均を、群の重みの和で重み付け) で、SE はその平均のデルタ法の SE です。R の SE は違い (例で 1 %)、理由はわかっていません。"
+        "en": "- **Counterfactuals** (`refGrid`'s `counterfactuals`, 1.35.0): the grid is the G-computation of R's documentation. rStats.js computes it for lmer fits too (R fails: \"argument \"options\" is missing\"), and at scales where R's SEs are not finite (a response × 1e300: NaN; a glm covariate × 1e−300: R's SEs Inf, rStats.js's those of the covariate as given). With prior weights the means are R's (the unweighted means of each actual group, the groups weighted by their summed weights) and the SEs the delta-method SEs of those means; R's SEs differ (by 1 % in the example), and the reason was not found. R's SEs were checked against a rule read from its source by an outside reader (the prior-weighted mean of the gradients): it gives R's SEs for the rows of the first counterfactual level of glm fits only.",
+        "ja": "- **反事実 (counterfactuals)** (`refGrid` の `counterfactuals`、1.35.0): グリッドは R の文書の G 計算です。rStats.js は lmer の当てはめでも計算し (R は失敗: \"argument \"options\" is missing\")、R の SE が有限でない尺度でも計算します (応答 × 1e300 で NaN。glm の共変量 × 1e−300 で R の SE は Inf、rStats.js は元の共変量と同じ)。事前の重みがあるとき、平均は R と同じ (各実際の群の重みなしの平均を、群の重みの和で重み付け) で、SE はその平均のデルタ法の SE です。R の SE は違い (例で 1 %)、理由はわかっていません。 外部の読み手が R のソースから読んだ規則 (事前の重みで重み付けた勾配の平均) と照合しましたが、R の SE と一致するのは glm の最初の反事実の水準の行だけでした。"
       },
       "functions": [
         "refGrid"
@@ -783,7 +783,9 @@
         "experiments/feat135-emmeans-cf.R",
         "experiments/feat135-emmeans-edge.R",
         "experiments/feat135-emmeans-log.md",
-        "test/emmeans135.test.ts"
+        "test/emmeans135.test.ts",
+        "experiments/feat135-emmfix-log.md",
+        "experiments/emmixed135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
@@ -800,6 +802,7 @@
         "topic:missing",
         "topic:overflow",
         "topic:scale",
+        "topic:validation",
         "topic:weights"
       ],
       "tagEdits": {
@@ -824,8 +827,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "- **(confounded) rows** (`jointTests`, 1.35.0): rStats.js computes the F of the \"(confounded)\" row from unrounded F values; R from its F values rounded to 3 decimals (differences up to about 2e−3). For lmer fits its df2 is that of the joint test of all the contrasts (R's differs: 6.52 against 6.29 in the example; not explained). Where R fails (\"numbers of columns of arguments do not match\": two or more empty cells in some models, a response × 1e−300) and where it gives NaN (× 1e300) rStats.js gives the tests.",
-        "ja": "- **(confounded) の行** (`jointTests`、1.35.0): rStats.js は \"(confounded)\" の行の F を丸めない F から計算します。R は 3 桁に丸めた F から計算します (差は最大 2e−3 程度)。lmer の当てはめでは df2 を全対比の同時検定のものにします (R は違います。例で 6.52 と 6.29。理由はわかっていません)。R が失敗する所 (\"numbers of columns of arguments do not match\": 一部のモデルで空のセルが 2 つ以上、応答 × 1e−300) と NaN を返す所 (× 1e300) でも、rStats.js は検定を返します。"
+        "en": "- **(confounded) rows** (`jointTests`, 1.35.0): rStats.js computes the F of the \"(confounded)\" row from unrounded F values; R from its F values rounded to 3 decimals (differences up to about 2e−3). Its df2 is, as R's, that of the joint test of the consecutive contrasts of the grid; R rounds df1 and df2 to 2 decimals. With several non-estimable directions the df2 of a term depends on the basis of the null space, which R takes from a singular-value decomposition and rStats.js does not reproduce (67.07 against R's 67.02 in an example). Where R fails (\"numbers of columns of arguments do not match\": two or more empty cells in some models, a response × 1e−300) and where it gives NaN (× 1e300) rStats.js gives the tests.",
+        "ja": "- **(confounded) の行** (`jointTests`、1.35.0): rStats.js は \"(confounded)\" の行の F を丸めない F から計算します。R は 3 桁に丸めた F から計算します (差は最大 2e−3 程度)。df2 は R と同じく、グリッドの隣接対比 (consec) の同時検定のものです。R は df1・df2 を小数 2 桁に丸めます。推定できない方向が 2 つ以上あるとき、項の df2 は零空間の基底によって変わり、R はそれを特異値分解から取るため rStats.js は再現しません (例で 67.07 と R の 67.02)。R が失敗する所 (\"numbers of columns of arguments do not match\": 一部のモデルで空のセルが 2 つ以上、応答 × 1e−300) と NaN を返す所 (× 1e300) でも、rStats.js は検定を返します。"
       },
       "functions": [
         "jointTests"
@@ -845,7 +848,9 @@
       "evidence": [
         "experiments/feat135-emmeans-edge.R",
         "experiments/feat135-emmeans-log.md",
-        "test/emmeans135.test.ts"
+        "test/emmeans135.test.ts",
+        "experiments/feat135-emmfix-log.md",
+        "experiments/emmixed135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
