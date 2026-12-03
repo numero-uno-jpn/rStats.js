@@ -43,7 +43,7 @@ describe("coxphResiduals: edge cases", () => {
     for (const type of ["score", "dfbeta", "dfbetas"] as const) near(coxphResiduals(f, { type }), coxphResiduals(fit, { type }), 1e-8);
   });
   it("weights times 1e±200: score unchanged, weighted score and dfbeta times the factor", () => {
-    // (at the same coefficients: the fit with weights times 1e200 stops one iteration earlier, 3 instead of 4, BUG-diag-2)
+    // (at the same coefficients; the fits themselves agree too since 1.35.0's fix of BUG-diag-2, in the next test)
     const base0 = coxph("Surv(time, status) ~ x + z", d, { weights: "w" });
     const at = { init: base0.coefficients, control: { iterMax: 0 } };
     const base = coxph("Surv(time, status) ~ x + z", d, { weights: "w", ...at });
@@ -56,6 +56,19 @@ describe("coxphResiduals: edge cases", () => {
       const ws = coxphResiduals(f, { type: "score", weighted: true });
       expect(ws.flat().every(Number.isFinite)).toBe(true);
       near(ws.map((r) => r.map((v) => v / k)), coxphResiduals(base, { type: "score", weighted: true }), 1e-12);
+    }
+  });
+  it("weights times 1e±30, 1e±100, 1e±200, 1e-300: the fit of the weights as given (BUG-diag-2)", () => {
+    // R's test of convergence is on the log partial likelihood, which is not invariant to the scale of the weights:
+    // with weights times 1e200 (R: "infinite argument in coxph.wtest") the iterations stopped after 3 instead of 4,
+    // 1e-8 from the coefficients of the weights as given; × 1e-200 (R: NA) too. Since 1.35.0 the test is on the
+    // weights brought to [1, 2) where they are 2^64 or more or below 2^-64
+    const base = coxph("Surv(time, status) ~ x + z", d, { weights: "w" });
+    expect(base.iter).toBe(4);
+    for (const k of [1e30, 1e-30, 1e100, 1e-100, 1e200, 1e-200, 1e-300]) {
+      const f = coxph("Surv(time, status) ~ x + z", { ...d, ws: d.w.map((v) => v * k) }, { weights: "ws" });
+      expect(f.iter, `${k}`).toBe(4);
+      f.coefficients.forEach((c, j) => expect(Math.abs(c / base.coefficients[j]! - 1), `${k} coefficient ${j}`).toBeLessThan(1e-14));
     }
   });
   it("collapse over the clusters sums the rows; their cross-product is the robust variance", () => {

@@ -102,3 +102,20 @@ cloglog at nAGQ 0 and 1, logit at nAGQ 5, poisson at nAGQ 0 and 1.
 - TS check (no R experiment: R's SEs are Inf there): a binomial fit `yb ~ G + zt` with z × 1, 1e−300, 1e300, 1e−150,
   1e150: the emmeans, pairwise contrasts' and counterfactual SEs equal to 1e-15 relative; Gamma (log link) × 1e−300
   as × 1. test/emmeans135.test.ts now checks those of 1e−300 against those of z (1e-12).
+
+## 3. BUG-diag-2: coxph's convergence with weights × 1e±200
+
+- The data of experiments/feat135-diag-surv2.R (12 rows, two covariates, non-integer weights). rStats.js before the
+  fix: weights × 1 and × 1e30, 1e−30 4 iterations; × 1e100, 1e200, 1e−100, 1e−200, 1e−300 3 iterations, coefficients
+  1.1e-8 and 2.0e-8 relative from × 1's. R: × 1 4 iterations, × 1e200 "infinite argument in coxph.wtest", × 1e−200
+  NA coefficients.
+- Cause: R's test |1 − L_old / L_new| ≤ eps on the log partial likelihood, with L(k w) = k (L(w) − D log k) (D the
+  deaths' weight): for k = 1e200 the constant D log k (460 D) dominates, so the relative change is smaller and the test
+  passes one iteration early. The Newton steps themselves are invariant (U and I both scale by k).
+- First attempt: the test on the weights brought to [1, 2) and, after it, full Newton steps to the maximum to rounding
+  (polish) for weights outside [2^-64, 2^64). The coefficients of × 1e±200 then equal to 2e-16, but
+  test/coxphRobustScale.test.ts (weights × 2^-1000, 2^600, 2^1015: equal to × 1's to 1e-14) failed by 3e-12: the
+  polished fits are more exact than the fit of the weights as given, which stops by R's test. Polish removed.
+- Kept: for weights of 2^64 or more or below 2^-64, R's test on L(w / 2^cw) (cw the exponent of the largest weight),
+  that is L(w) + D cw log 2 (in the units of the fit: ev.loglik + D' c log 2). Ordinary weights keep R's test. Result:
+  every scale 4 iterations, coefficients within 7e-16 of × 1's; the survival tests unchanged.
