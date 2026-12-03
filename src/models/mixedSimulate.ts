@@ -4,6 +4,7 @@ import { rnorm1 } from "../random/continuous.js";
 import { rbinom1 } from "../random/binomial.js";
 import { rpois1 } from "../random/poisson.js";
 import { rgamma1 } from "../random/gamma.js";
+import { rinvgaussVector } from "../random/invgauss.js";
 import { logicalOption, lmerInternals, type LmerResult } from "./lmer.js";
 import { glmerInternals, isGlmerFit, type GlmerResult } from "./glmer.js";
 import type { RandomEffectsTerm } from "./mixedStructure.js";
@@ -221,8 +222,6 @@ export function simulateGlmer(fit: GlmerResult, options: MixedSimulateOptions = 
   const fixedEta = conditionedAll ? internals.eta : internals.eta.map((v, i) => v - fittedRandom[i]!);
   const effects: number[][] = [];
   for (let j = 0; j < n; j++) effects.push(conditionedAll ? [] : newEffects(s.terms, internals.theta, s.groups, selected, selection.completeTerms, internals.b, 1));
-  // R draws all random effects before discovering that inverse-Gaussian response simulation needs statmod.
-  if (s.family.family === "inverse.gaussian") throw new Error("simulateGlmer: inverse.gaussian is not supported (R requires statmod)");
   const sims = [] as unknown as MixedSimulations;
   sims.names = [];
   for (let j = 0; j < n; j++) {
@@ -242,6 +241,11 @@ export function simulateGlmer(fit: GlmerResult, options: MixedSimulateOptions = 
       }
     } else if (s.family.family === "poisson") {
       sims.push(mu.map((m) => rpois1(m)));
+    } else if (s.family.family === "inverse.gaussian") {
+      // (lme4 calls statmod's rinvgauss, not available to the oracle: Michael, Schucany & Haas's generator with the
+      // dispersion σ²/w, src/random/invgauss.ts; oracle/mixedsimulate-behaviour.md, "1.35.0")
+      const phi = fit.sigma * fit.sigma;
+      sims.push(rinvgaussVector(mu, mu.map((_, i) => s.weights[i]! / phi)));
     } else if (s.family.family === "Gamma") {
       const shape = 1 / (fit.sigma * fit.sigma);
       sims.push(mu.map((m) => rgamma1(shape, m / shape)));
