@@ -1300,6 +1300,9 @@ function biasOf(t: EmmTransform, adjust: boolean, sigma: number | readonly numbe
     if (!warnings.includes(NO_SIGMA)) warnings.push(NO_SIGMA);
     return undefined;
   }
+  // (σ recycled over the rows: R's warning when the rows are not a multiple of its length, log135 4.2)
+  const RECYCLE = "longer object length is not a multiple of shorter object length";
+  if (n % sg.length !== 0 && !warnings.includes(RECYCLE)) warnings.push(RECYCLE);
   const [d2, d3] = transformDerivatives(t);
   const half = (i: number): number => (sg[i % sg.length]! ** 2) / 2;
   return {
@@ -1601,9 +1604,12 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
         const r = all.df1 - rTop;
         if (r < 1) continue;
         const F = (all.df1 * all.F - rTop * FTop) / r;
-        const p = all.df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, all.df2, false, false);
+        // (df2: that of the joint test of all the contrasts; for lmer fits R's differs, not explained by three
+        // candidates: NEW-emmeans-3, log135 4.6)
+        const df2 = all.df2;
+        const p = df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, df2, false, false);
         labels.push("(confounded)");
-        res.push({ df1: r, df2: all.df2, F, p, note: "", key: grp.key });
+        res.push({ df1: r, df2, F, p, note: "", key: grp.key });
       }
     }
   }

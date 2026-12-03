@@ -76,6 +76,8 @@ describe("the data", () => {
 // a few 1e-9 relative, its SEs by up to 5e-6 for the inverse link at 0.1 (log135 1.5); the sqrt transformation's,
 // a polynomial, are exact in R too)
 const NUM_DERIV = 1e-8;
+// (glm's estimates agree with R's to about 1e-9)
+const T8 = 1e-8;
 
 describe("bias.adjust and sigma (log135 1)", () => {
   const o = fx.bias;
@@ -395,5 +397,134 @@ describe("counterfactuals (log135 3.1-3.3)", () => {
     const zn = z.map((v, i) => (i === 3 ? NaN : v));
     const Hn = H.map((v, i) => (i === 8 ? null : v));
     expectTable(emmSummary(emmeans(glm("yb ~ G + H + z", { ...d, z: zn, H: Hn } as any, { family: "binomial" }), "G", { counterfactuals: "G" })), o.cf_na, T, { messages: true });
+  });
+});
+
+describe("the edges (log135 4)", () => {
+  const o = fx.edge;
+  it("adjust given to emmeans with one-sided specs: the means' adjustment", () => {
+    const f1 = lm("y ~ G * H + z", d);
+    expectTable(emmSummary(emmeans(f1, "~ G", { adjust: "sidak" })), o.adjust_means, 1e-12, { messages: true });
+    expectTable(emmSummary(emmeans(f1, "~ G", { adjust: "bonferroni" }), { infer: true }), o.adjust_means_infer, 1e-12, { pTol: 1e-14, messages: true });
+  });
+  it("bias adjustment at scales 1e±150, 1e±300: R's log back-transformation floors at 2.2e-16, rStats.js's does not", () => {
+    for (const sc of [150, 300, -150, -300]) {
+      const ys = y.map((v) => v * 10 ** sc);
+      const sLog = emmSummary(emmeans(lm("log(ys) ~ G + H", { ...d, ys }), "G"), { type: "response", biasAdjust: true });
+      const sSqrt = emmSummary(emmeans(lm("sqrt(ys) ~ G + H", { ...d, ys }), "G"), { type: "response", biasAdjust: true });
+      if (sc < 0) expectTable(sSqrt, o[`bias_sqrt_${sc}`], 1e-12, { messages: true });
+      else {
+        // (R's numerical h'' of the square is 0 at η of 1e75 and 1e150, cancellation: its adjustment is lost, the
+        // unadjusted values; rStats.js's adjustment is h'' = 2, the values of y scaled: NEW-emmeans-1)
+        const ref = o[`bias_sqrt_${sc}`].value.table as any[];
+        const base = emmSummary(emmeans(lm("sqrt(y) ~ G + H", d), "G"), { type: "response", biasAdjust: true });
+        const unadj = emmSummary(emmeans(lm("sqrt(ys) ~ G + H", { ...d, ys }), "G"), { type: "response" });
+        ref.forEach((r, i) => expect(Math.abs(r.response / (unadj.data.response![i] as number) - 1)).toBeLessThan(1e-12));
+        (sSqrt.data.response as number[]).forEach((v, i) => expect(Math.abs(v / ((base.data.response![i] as number) * 10 ** sc) - 1)).toBeLessThan(1e-12));
+      }
+      if (sc > 0) expectTable(sLog, o[`bias_log_${sc}`], 1e-8, { messages: true });
+      else {
+        // (R: 2.2e-16 for every value, its floor; rStats.js: the values at 10^sc, as those of 1e+150 scaled)
+        expect((o[`bias_log_${sc}`].value.table as any[]).every((r) => r.response === 2.220446049250313e-16)).toBe(true);
+        const ref = o.bias_log_150.value.table as any[];
+        (sLog.data.response as number[]).forEach((v, i) => expect(Math.abs(v / ((ref[i].response / 1e150) * 10 ** sc) - 1)).toBeLessThan(1e-8));
+      }
+    }
+  });
+  it("probabilities near 0 and 1, a huge sigma (Inf as R), a sigma vector shorter than the rows (R's warning)", () => {
+    const gb = glm("yb ~ G + z", d, { family: "binomial" });
+    expectTable(emmSummary(emmeans(gb, "G", { at: { z: [-30, 40] } }), { type: "response", biasAdjust: true, sigma: 0.5 }), o.bias_logit_far, 1e-7, { messages: true });
+    expectTable(emmSummary(emmeans(lm("log(y) ~ G + H", d), "G"), { type: "response", biasAdjust: true, sigma: 1e200 }), o.bias_sigma_huge, 1e-12, { messages: true });
+    const s = emmSummary(emmeans(lm("log(y) ~ G * H", d), "~ G * H"), { type: "response", biasAdjust: true, sigma: [0.1, 0.2, 0.3, 0.4] });
+    expectTable(s, o.bias_sigma_short, 1e-8, { messages: true });
+    expect(s.warnings).toEqual([...new Set([o.bias_sigma_short.warnings].flat())]);
+  });
+  it("counterfactuals: scales (R's SE NaN and Inf), a large common part, zero weights, separation", () => {
+    const yh = y.map((v) => v * 1e300);
+    const sy = emmSummary(emmeans(lm("yh ~ G + H + z", { ...d, yh }), "G", { counterfactuals: "G" }));
+    expectTable(sy, o.cf_scale_y, 1e-12, { skip: ["SE", "lower.CL", "upper.CL"], messages: true });
+    expect((o.cf_scale_y.value.table as any[]).map((r) => r.SE)).toEqual(["NaN", "NaN", "NaN"]);
+    // (the SEs of y × 1e300 are those of y × 1e300: experiment 3's cf_lm)
+    (sy.data.SE as number[]).forEach((v, i) => expect(Math.abs(v / (fx.cf.cf_lm.value.table[i].SE * 1e300) - 1)).toBeLessThan(1e-12));
+    const zt = z.map((v) => v * 1e-300);
+    const sz = emmSummary(emmeans(glm("yb ~ G + zt", { ...d, zt }, { family: "binomial" }), "G", { counterfactuals: "G" }));
+    // (a glm covariate of 1e-300: the estimates as R's; the SEs not finite (R: Inf), as glm's ordinary means', whose
+    // covariance is not scaled by columns (lm's is): BUG-emmeans-1, not of the counterfactuals)
+    expectTable(sz, o.cf_scale_z, 1e-8, { skip: ["SE", "df", "asymp.LCL", "asymp.UCL"], messages: true });
+    (sz.data.SE as number[]).forEach((v) => expect(Number.isFinite(v)).toBe(false));
+    (emmSummary(emmeans(glm("yb ~ G + zt", { ...d, zt }, { family: "binomial" }), "G")).data.SE as number[]).forEach((v) => expect(Number.isFinite(v)).toBe(false));
+    const zc = z.map((v) => v + 1e15);
+    expectTable(emmSummary(emmeans(glm("cnt ~ G + zc", { ...d, zc }, { family: "poisson" }), "G", { counterfactuals: "G" })), o.cf_common, 1e-6, { messages: true });
+    const w0 = [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1];
+    expectTable(emmSummary(emmeans(glm("cnt ~ G + H", { ...d, w0 }, { family: "poisson", weights: "w0" }), "G", { counterfactuals: "G" })), o.cf_w0, T8, { messages: true, skip: ["SE", "asymp.LCL", "asymp.UCL"] }); // (prior weights' SEs: NEW-emmeans-2)
+    const ysep = [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1];
+    const ss = emmSummary(emmeans(glm("ysep ~ G + z", { ...d, ysep }, { family: "binomial" }), "G", { counterfactuals: "G" }));
+    // (separation: glm's estimates diverge; the probabilities agree to their size, 1e-9 and 1 - 1e-9)
+    const r = o.cf_sep.value.table as any[];
+    (ss.data.prob as number[]).forEach((v, i) => expect(Math.abs(v - r[i].prob)).toBeLessThan(1e-6));
+  });
+  it("counterfactuals of an lmer fit (R fails: 'argument \"options\" is missing'); a kept covariate; at", () => {
+    expect(o.cf_lmer.error).toMatch(/options/);
+    const m1 = lmer("y ~ G + H + z + (1 | S)", d);
+    const s = emmSummary(emmeans(m1, "G", { counterfactuals: "G" }));
+    // (lm's G-computation means equal the proportional-weights means; lmer's too, with lmer's coefficients)
+    const p = emmSummary(emmeans(m1, "G", { weights: "proportional" }));
+    (s.data.emmean as number[]).forEach((v, i) => expect(Math.abs(v - (p.data.emmean![i] as number))).toBeLessThan(1e-10));
+    (s.data.SE as number[]).forEach((v, i) => expect(Math.abs(v - (p.data.SE![i] as number))).toBeLessThan(1e-10));
+    const gk = glm("yb ~ G + sx", { ...d, sx: H.map((h) => (h === "h1" ? 0 : 1)) }, { family: "binomial" });
+    expectTable(emmSummary(refGrid(gk, { counterfactuals: "sx" }), { infer: [false, false] }), o.cf_kept_rg, T8);
+    expectTable(emmSummary(emmeans(gk, "sx", { counterfactuals: "sx" })), o.cf_kept, T8, { messages: true });
+    expectTable(emmSummary(emmeans(glm("yb ~ G + z", d, { family: "binomial" }), "G", { counterfactuals: "G", at: { G: ["g1", "g3"] } })), o.cf_at, T8, { messages: true });
+  });
+  it("counterfactuals: 3000 observations, 30 levels (R 4.4 s)", () => {
+    const b = o.cf_big_data.value;
+    const t0 = performance.now();
+    const e = emmeans(glm("yy ~ Gb + xb", b, { family: "binomial" }), "Gb", { counterfactuals: "Gb" });
+    const s = emmSummary(e);
+    expect(performance.now() - t0).toBeLessThan(10000);
+    expectTable(s, o.cf_big, 1e-7, { messages: true });
+  });
+  it("(confounded): lmer (R's df2 of the rest), scales (R's NaN and error), three factors (R's error)", () => {
+    const keep = G.map((_, i) => i).filter((i) => !(G[i] === "g3" && H[i] === "h2"));
+    const d3 = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, keep.map((i) => (v as unknown[])[i])])) as any;
+    const jl = jointTests(lmer("y ~ G * H + (1 | S)", d3));
+    const rl = o.conf_lmer.value as any[];
+    expect(jl.data["model term"]).toEqual(rl.map((r) => r["model term"]));
+    expect(jl.data.df1).toEqual(rl.map((r) => r.df1));
+    // (R's df2 rounded to 2 decimals; the rest's df2 is R's 6.52, rStats.js's 6.29 (the joint test of all the
+    // contrasts): NEW-emmeans-3, not explained (log135 4.6))
+    rl.forEach((r, i) => expect(Math.abs((jl.data.df2![i] as number) - r.df2)).toBeLessThan(i < 2 ? 0.006 : 0.25));
+    expect(Math.abs((jl.data["F.ratio"]![2] as number) - rl[2]["F.ratio"])).toBeLessThan(2e-3);
+    const j1 = jointTests(lm("y ~ G * H", d3));
+    for (const sc of [1e300, 1e-300]) {
+      const yh = d3.y.map((v: number) => v * sc);
+      const js = jointTests(lm("yh ~ G * H", { ...d3, yh }));
+      expect(js.data.df1).toEqual(j1.data.df1);
+      (js.data["F.ratio"] as number[]).forEach((f, i) => expect(Math.abs(f / (j1.data["F.ratio"]![i] as number) - 1)).toBeLessThan(1e-9));
+    }
+    expect((o.conf_scale.value as any[]).every((r) => r["F.ratio"] === "NaN")).toBe(true);
+    expect(o.conf_scale_t.error).toMatch(/numbers of columns/);
+    expect(o.conf_three.error).toMatch(/numbers of columns/);
+    const c3 = o.conf_three_data.value;
+    const s3 = jointTests(lm("y ~ G * H * K", c3));
+    // (cells with data: 15 of 18, so 14 df among them in all)
+    expect((s3.data.df1 as number[]).reduce((a, b) => a + b, 0)).toBe(new Set(c3.G.map((g: string, i: number) => `${g}${c3.H[i]}${c3.K[i]}`)).size - 1);
+  });
+  it("two-sided specs with nesting and with ~ 1 | by; multLevs with by in jointTests; the overall mean", () => {
+    const route = ["injection", "injection", "injection", "injection", "injection", "oral", "oral", "oral", "oral", "oral", "oral", "oral", "oral", "oral", "topical", "topical", "topical"];
+    const drug = ["Bovineumab", "Bovineumab", "Bovineumab", "Charloisazepam", "Charloisazepam", "Angustatin", "Angustatin", "Angustatin", "Angustatin", "Herefordmycin", "Herefordmycin", "Mollycoddle", "Mollycoddle", "Mollycoddle", "Salvia", "Salvia", "Salvia"];
+    const resp = [34, 35, 34, 44, 43, 36, 33, 36, 32, 26, 25, 25, 24, 24, 30, 31, 29];
+    const l = emmeans(lm("resp ~ route + drug", { route, drug, resp }), "pairwise ~ drug | route");
+    expect(Object.keys(l)).toEqual(o.two_nest.value.names);
+    expectTable(emmSummary(l.emmeans), { value: o.two_nest.value.items.emmeans }, 1e-12, { messages: true });
+    // (R's "(nothing)" row of the nest of one drug is not given, as for pairs: 1.24.0)
+    const items = o.two_nest.value.items.contrasts;
+    expectTable(emmSummary(l.contrasts), { value: { ...items, table: (items.table as any[]).filter((r) => r.contrast !== "(nothing)") } }, 1e-12, { pTol: 1e-9, messages: true });
+    const l2 = emmeans(lm("y ~ G * H + z", d), "pairwise ~ 1 | H");
+    expectTable(emmSummary(l2.emmeans), { value: o.two_one_by.value.items.emmeans }, 1e-12, { messages: true });
+    const fm = manova("cbind(y, y2, y3, y4) ~ G", d);
+    const jt = jointTests(fm, { by: "U", multLevs: { T: ["A", "B"], U: ["a", "b"] } });
+    expectTable(jt, o.mlm_joint_by, 1e-12, { skip: ["F.ratio"], pTol: 1e-12 });
+    expectTable(emmSummary(emmeans(fm, "~ 1", { multLevs: { T: ["A", "B"], U: ["a", "b"] } })), o.mlm_overall, 1e-12, { messages: true });
   });
 });

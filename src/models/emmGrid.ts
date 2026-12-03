@@ -1145,9 +1145,9 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     const cfVars = cfNames.map((nm) => {
       const v = gvars.find((x) => x.name === nm);
       if (v === undefined) throw new RangeError(`${fn}: counterfactual '${nm}' is not a variable of the model`);
-      // (a factor or a kept covariate has an "actual_" factor of all its levels in the data)
-      const actual = v.counted ? (v.numeric && v.factor !== true ? [...new Set(Array.from(data[nm] as ArrayLike<number>).filter((x) => x !== null && !Number.isNaN(x)))].sort((a, b) => a - b) : factorLevels(data, nm).map((l) => (v.numeric ? Number(l) : l))) : undefined;
-      return { name: nm, levels: v.levels, numeric: v.numeric, ...(actual === undefined ? {} : { actual }) };
+      // (a factor or a kept covariate has an "actual_" factor of the same levels: those of `at` leave the other
+      // observations out, as R: log135 4.5)
+      return { name: nm, levels: v.levels, numeric: v.numeric, ...(v.counted ? { actual: v.levels } : {}) };
     });
     if (gridHooks.counterfactuals === undefined) throw new Error(`${fn}: 'counterfactuals' needs src/models/emmeans.ts`);
     const g = gridHooks.counterfactuals(fn, model, cfVars, gvars.map((v) => v.name), options, fitWarnings(fit));
