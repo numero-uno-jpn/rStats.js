@@ -84,3 +84,20 @@ confirmation pending).
     gave NaN (the sums of squares overflow); the data are now scaled by one power of 2 first. lme4's REML components
     of the differences are in the fixture: equal to the ANOVA ones for the balanced case (`bal`), different for the
     unbalanced ones (as expected), 0 for the case with MSB < MSW.
+
+## 2026-12-03 clinfun: group sequential designs
+
+15. `feat135-diag2-gsd1.R` (`.txt`): help page of gsdesign and eight outputs. By hand: the efficacy boundary C t^(-Δ)
+    (1.9774·sqrt(2) = 2.7965); the futility boundary θ sqrt(t) − C_f t^(-Δf) with C_f = θ − b_K (from three
+    looks: θ = 3.0203, C_f = 0.9968 reproduce 0.72596, 1.46463, 2.02348); the sample sizes are totals; CPS per arm with
+    4/(Δ n) for r = 1.
+16. `feat135-diag2-gsd2.R` (`.txt`): more forms with the default pmvnorm and with Miwa. The first run referred to the
+    functions by name (refused by the checker: they would print their source); rewritten with wrappers. Findings: the
+    same efficacy boundary with delta.fb 0.5 and 0 differs in the fourth digit (clinfun's root tolerance), Miwa and
+    the default differ from three looks, the default changes between runs (S3 r2: 3.1790 then 3.1811). Unpooled,
+    pooled (p̄q̄(1 + 1/r)) and Fleiss-Tytun-Ury's correction for r = 2 matched by hand.
+17. Implementation (recursive integration) and `oracle/gsdesign.R` → `gsdesign` (26 cases). rStats.js's two-look α is
+    0.05 to 1e-12 by an independent Simpson integral; clinfun's C for two looks gives 0.04999974 (its uniroot), its
+    sample sizes 2e-5 off, up to 4e-4 with futility; rStats.js's pmvnorm itself is 3e-8 to 2e-7 off here (lattice
+    rule), so it is used only as a loose check for three and four looks. The published Pocock and O'Brien-Fleming
+    constants (2 to 5 looks) agree to 3 decimals.

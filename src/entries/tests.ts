@@ -495,6 +495,15 @@ export {
   type SimonDesign,
   type SimonDesignResult,
 } from "../htest/sampleSize.js";
+export {
+  gsdesignBinomial,
+  gsdesignNormal,
+  gsdesignSurvival,
+  type GsdesignBinomialOptions,
+  type GsdesignNormalOptions,
+  type GsdesignOptions,
+  type GsdesignResult,
+} from "../htest/gsdesign.js";
 
 export {
   escalc, rma, confintRma, predictRma, regtest,

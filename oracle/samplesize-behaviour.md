@@ -447,3 +447,39 @@ lifted for this function): the designs as an array of `{ n, r, typeIError, typeI
 binomial upper tail (R's 1 − pbinom not imitated); `pu ≥ pa` and errors outside (0, 1) are RangeErrors (R hangs or
 is undefined); the search stops at `nmax` (default 5000; an Error without a design, a warning with fewer than
 `nsoln`). Group-sequential designs (clinfun's gsdesign.*) and post-design inference remain deferred.
+
+## 1.35.0: clinfun's group sequential designs (`gsdesign.normal`, `gsdesign.binomial`, `gsdesign.survival`)
+
+From clinfun's help page (`gsdesign`) and its output only (no R or package code; `experiments/feat135-diag2-gsd1.R`,
+`gsd2.R`, log items 15-17). Fixture `gsdesign` (`oracle/gsdesign.R`, 26 cases, with a reference refitted with mvtnorm's
+deterministic Miwa algorithm through "...").
+
+What the output shows (each matched by rStats.js's implementation):
+
+- Efficacy boundary on the z scale `C t_k^(-delta.eb)` (help: delta.eb 0 Pocock, 0.5 O'Brien-Fleming), C such that the
+  null crossing probability is sig.level (two-sided: both sides, i.e. twice the upper first-exit probability). Checked
+  against the published constants (Pocock 2.178, 2.289, 2.361, 2.413; O'Brien-Fleming 1.977, 2.004, 2.024, 2.040 for
+  2 to 5 looks).
+- Futility boundary (non-binding; the efficacy boundary does not change) `θ sqrt(t_k) − (θ − b_K) t_k^(-delta.fb)`,
+  equal to the efficacy boundary at the last look (Pampallona and Tsiatis); found from clinfun's three-look output
+  (0.726, 1.465, 2.023 reproduced by hand to 1e-5). Two-sided it is on |Z|, and a bound at or below 0 is shown as -Inf.
+- The drift θ gives the power for crossing the upper boundary (the fixed design's θ is z_{α/2} + z_β exactly: the
+  lower boundary's power is not counted).
+- Sample sizes (totals of both arms; the help says "per arm" but the numbers are totals): normal θ² sd² (1 + 1/r)(1 +
+  r)/δ²; binomial with the control arm θ² v/Δ², v = pC qC + pE qE/r or the pooled p̄q̄(1 + 1/r) with p̄ = (pC + r pE)/(1 +
+  r), and Fleiss-Tytun-Ury's correction n/4 (1 + sqrt(1 + 2(r + 1)/(r n Δ)))² (the help's formula is r = 1); survival
+  events (1 + r)² θ²/(r log(HR)²).
+- Accuracy of clinfun: its roots have a tolerance of about 1e-4 (two-look boundaries 1e-6 off, sample sizes 2e-5 to 4e-4
+  off; rStats.js's α and power are exact to 1e-12 by an independent integral), and from three looks the randomised
+  pmvnorm (tol 1e-5) makes the values change between runs in the fourth digit (the same call twice: 3.1790 and 3.1811).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **API**: `gsdesignNormal(ifrac, delta, { sd, r, sigLevel, power, deltaEb, deltaFb, alternative })`,
+   `gsdesignBinomial(ifrac, pC, pE, { ..., pooledVariance, CPS })`, `gsdesignSurvival(ifrac, hazRatio, {...})` in
+   `/tests`, returning `efficacyBoundary`, `futilityBoundary`, `drift` (new), and `sampleSize` (total) or `numEvents`.
+   `tol` and pmvnorm's "..." are not offered (the probabilities are computed by recursive integration, deterministic).
+2. **Accuracy**: exact roots (1e-13) and crossing probabilities (about 1e-10; Jennison and Turnbull ch. 19's recursion
+   with composite Gauss-Legendre rules) instead of clinfun's: results differ from clinfun by up to 4e-4 (two looks) and
+   3e-3 (three or more, where clinfun is random); a documented difference (r-inaccurate).
+3. **Two-sided futility bounds at or below 0**: -Infinity as clinfun.
