@@ -10,10 +10,12 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQuantile } from "../distributions/mvt.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
-import { NO_NULL, buildGrid, gridHooks, isEmmGrid, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { NO_NULL, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 import { formatDigits } from "../htest/core/simulate.js";
+import { reported } from "../internal/warnings.js";
+import type { DataFrame } from "./modelFrame.js";
 
 // ---------------------------------------------------------------------------------------------------------------
 // emmeans
@@ -35,6 +37,53 @@ export interface EmmeansOptions extends RefGridOptions {
   by?: string | readonly string[];
   /** The weights of the averaging. Default "equal". */
   weights?: EmmWeights;
+  /**
+   * The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula
+   * (`"pairwise ~ A"`), else of the means (as R's `adjust` given to emmeans).
+   */
+  adjust?: string;
+}
+
+/**
+ * The result of {@link emmeans} with a two-sided formula `"method ~ specs"` (R's emm_list): the means and their
+ * contrasts by the method.
+ *
+ * @category Estimated marginal means
+ */
+export interface EmmList {
+  /** The estimated marginal means. */
+  emmeans: EmmGrid;
+  /** Their contrasts (`contrast(emmeans, method)`). */
+  contrasts: EmmGrid;
+}
+
+/**
+ * The result of {@link emtrends} with a two-sided formula `"method ~ specs"` (R's emm_list): the trends and their
+ * contrasts by the method.
+ *
+ * @category Estimated marginal means
+ */
+export interface EmtrendsList {
+  /** The trends. */
+  emtrends: EmmGrid;
+  /** Their contrasts (`contrast(emtrends, method)`). */
+  contrasts: EmmGrid;
+}
+
+const CONTRAST_METHODS: readonly ContrastMethod[] = ["pairwise", "revpairwise", "trt.vs.ctrl", "trt.vs.ctrl1", "trt.vs.ctrlk", "dunnett", "consec", "poly", "eff", "del.eff", "mean_chg", "identity"];
+
+/**
+ * The contrast method of a two-sided formula "method ~ specs" (log135 2.1) and its right-hand side, or undefined for
+ * one-sided specs
+ */
+function twoSidedSpecs(fn: string, specs: string | readonly string[]): { method: ContrastMethod; rhs: string } | undefined {
+  if (typeof specs !== "string") return undefined;
+  const k = specs.indexOf("~");
+  if (k < 0) return undefined;
+  const lhs = specs.slice(0, k).trim();
+  if (lhs === "") return undefined;
+  if (!(CONTRAST_METHODS as readonly string[]).includes(lhs)) throw new RangeError(`${fn}: unknown contrast method '${lhs}' on the left of the formula (${CONTRAST_METHODS.join(", ")})`);
+  return { method: lhs as ContrastMethod, rhs: specs.slice(k) };
 }
 
 /** Parses specs: "A", "~ A", "~ A * B | C", ["A", "B"], "~ 1" */
@@ -42,7 +91,7 @@ function parseSpecs(fn: string, specs: string | readonly string[]): { specs: str
   if (Array.isArray(specs)) return { specs: [...specs], by: [] };
   let s = (specs as string).trim();
   if (s.startsWith("~")) s = s.slice(1).trim();
-  else if (s.includes("~")) throw new RangeError(`${fn}: two-sided specs are not supported; use contrast() on the result`);
+  else if (s.includes("~")) throw new RangeError(`${fn}: a two-sided formula is not allowed here`);
   const [left, right] = s.split("|");
   const names = (t: string | undefined): string[] => (t === undefined ? [] : t.split(/[*:+]/).map((x) => x.trim()).filter((x) => x !== "" && x !== "1"));
   return { specs: names(left), by: names(right) };
@@ -78,11 +127,14 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
  * `by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or
  * a formula `"~ A"`, `"~ A * B"`, `"~ A | B"` (B the `by` variable), `"~ 1"` (the overall mean). The summaries
  * ({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and
- * {@link pairs} compare them.
+ * {@link pairs} compare them. A two-sided formula `"pairwise ~ A"` (any method of {@link contrast} on the left) gives
+ * the means and their contrasts together ({@link EmmList}, R's emm_list).
  *
  * Weights: "equal" (default), "proportional" (the frequencies of the combinations averaged over), "outer" (the
  * product of each factor's marginal frequencies), "cells" (the cell frequencies of each mean), "flat" (the cells with
- * data equally) or a vector, one weight per combination averaged over. Equivalent to `emmeans::emmeans()` in R.
+ * data equally) or a vector, one weight per combination averaged over. On a counterfactual grid (the option
+ * `counterfactuals`) the weights are always the cells' and the counterfactual variables outside `specs` are kept at
+ * their actual levels, as R. Equivalent to `emmeans::emmeans()` in R.
  *
  * @param object A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or
  *   coxme), the result of {@link emmprep}, or a grid ({@link refGrid}, an earlier result).
@@ -99,9 +151,45 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
  *
  * @category Estimated marginal means
  */
-export function emmeans(object: object, specs: string | readonly string[], options: EmmeansOptions = {}): EmmGrid {
+export function emmeans(object: object, specs: `~${string}` | readonly string[], options?: EmmeansOptions): EmmGrid;
+/**
+ * Estimated marginal means and their contrasts, with a two-sided formula `"method ~ specs"` or `"method ~ specs | by"`
+ * (R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the
+ * method on the left; `adjust` is the contrasts' default adjustment.
+ *
+ * @example
+ * ```ts
+ * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
+ * const { emmeans: means, contrasts } = emmeans(lm("y ~ g", d), "pairwise ~ g");
+ * emmSummary(contrasts).data.contrast; // ["a - b", "a - c", "b - c"]
+ * ```
+ */
+export function emmeans(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList;
+/**
+ * Estimated marginal means of the variables named in `specs` (see the first form).
+ *
+ * @example
+ * ```ts
+ * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
+ * emmSummary(emmeans(lm("y ~ g", d), "g")).data.emmean; // [6, 7.5, 10.5]
+ * ```
+ */
+export function emmeans(object: object, specs: string | readonly string[], options?: EmmeansOptions): EmmGrid;
+export function emmeans(object: object, specs: string | readonly string[], options: EmmeansOptions = {}): EmmGrid | EmmList {
   checkOptions(options, EMMEANS_KEYS, "emmeans"); // generated: option-keys.mjs
   const fn = "emmeans";
+  const two = twoSidedSpecs(fn, specs);
+  if (two !== undefined) {
+    const { adjust, ...rest } = options;
+    const means = emmeansOf(fn, object, two.rhs, rest);
+    return { emmeans: means, contrasts: contrast(means, two.method, adjust === undefined ? {} : { adjust }) };
+  }
+  const out = emmeansOf(fn, object, specs, options);
+  return options.adjust === undefined ? out : { ...out, adjust: options.adjust };
+}
+
+/** emmeans with one-sided specs */
+function emmeansOf(fn: string, object: object, specs: string | readonly string[], options: EmmeansOptions): EmmGrid {
   // (the nesting of a grid is fixed when it is built from the fit: given with a grid it would be ignored, Choice 17)
   if (isEmmGrid(object) && options.nesting !== undefined) throw new RangeError(`${fn}: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid`);
   const g = isEmmGrid(object) ? object : buildGrid(fn, object, options);
@@ -115,15 +203,26 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   // (a nested factor carries its grouping factors along, after specs and by; log124 2.4)
   for (let i = 0; i < target.length; i++) for (const gr of nest[target[i]!] ?? []) if (!target.includes(gr)) target.push(gr);
   const overall = target.length === 0;
-  const w = options.weights ?? "equal";
+  const cf = g.counterfactuals;
+  // (a counterfactual grid: cells weights whatever is given, as R's documentation; log135 3.1)
+  const w = cf !== undefined ? "cells" : options.weights ?? "equal";
   if (nested && typeof w !== "string") throw new RangeError(`${fn}: a vector of weights is not supported with nested factors`);
   const ovars = g.variables.filter((v) => !target.includes(v.name));
   // the averaging: in one stage, or with nesting in stages (log124 2.6, 2b.1): first the factors averaged over that
   // group no other averaged factor, then their grouping factors, ...
   let cur = g;
+  if (cf !== undefined) {
+    // the counterfactual variables outside the means stay at their actual levels: the rows where a counterfactual
+    // variable not among the means differs from its "actual_" factor are left out (R's documentation; log135 3.2)
+    const pairsOut = Object.entries(cf.actual).filter(([v, a]) => !target.includes(v) && g.grid[v] !== undefined && g.grid[a] !== undefined);
+    if (pairsOut.length > 0) {
+      const keep = g.linfct.map((_, r) => r).filter((r) => pairsOut.every(([v, a]) => String(g.grid[v]![r]) === String(g.grid[a]![r])));
+      cur = subsetRows(g, keep);
+    }
+  }
   const order: string[] = [];
   if (!nested) {
-    cur = averageStage(fn, g, target, w);
+    cur = averageStage(fn, cur, target, w);
     order.push(...ovars.map((v) => v.name));
   } else {
     let remaining = ovars.map((v) => v.name);
@@ -141,7 +240,9 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   // R's message: a variable averaged over that interacts with one of the means' variables
   const averaged = ovars.filter((v) => g.variables.length > 0 && v.levels.length > 1).map((v) => v.name);
   const messages: string[] = [];
-  if (!g.regridded && averaged.some((a) => g.model.terms.some((t) => t.variables.includes(a) && t.variables.some((x) => target.includes(x))))) {
+  // (a counterfactual grid: the model's variables averaged over the observations too; log135 3.3)
+  if (cf !== undefined) averaged.push(...cf.averaged);
+  if ((!g.regridded || cf !== undefined) && averaged.some((a) => g.model.terms.some((t) => t.variables.includes(a) && t.variables.some((x) => target.includes(x))))) {
     messages.push("NOTE: Results may be misleading due to involvement in interactions");
   }
   // the variables averaged over that have more than one value: factors, and covariates given several values in `at`
@@ -170,6 +271,17 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   else result.nesting = keptNest;
   delete result.rowFam;
   return result;
+}
+
+/** Some rows of a grid */
+function subsetRows(g: EmmGrid, rows: readonly number[]): EmmGrid {
+  return {
+    ...g,
+    grid: Object.fromEntries(Object.entries(g.grid).map(([n, c]) => [n, rows.map((r) => c[r]!)])),
+    weights: rows.map((r) => g.weights[r]!),
+    offset: rows.map((r) => g.offset[r]!),
+    linfct: rows.map((r) => g.linfct[r]!),
+  };
 }
 
 /** The entries of a nesting whose factor and grouping factors are all among some variables */
@@ -486,8 +598,8 @@ export function polyCoefficients(k: number): { K: number[][]; names: string[] } 
 function contrastTransform(t: EmmTransform | undefined, sumsZero: boolean): { tran?: EmmTransform; invLabel?: string; stillOn?: string } {
   if (t === undefined) return {};
   if (!sumsZero) return { tran: t };
-  if (t.ratio === "odds.ratio") return { tran: { name: "log odds ratio", linkinv: Math.exp, muEta: Math.exp, ratio: "odds.ratio" }, invLabel: "odds.ratio" };
-  if (t.ratio === "ratio") return { tran: { name: t.name, linkinv: Math.exp, muEta: Math.exp, ratio: "ratio" }, invLabel: "ratio" };
+  if (t.ratio === "odds.ratio") return { tran: { name: "log odds ratio", linkinv: Math.exp, muEta: Math.exp, d2: Math.exp, d3: Math.exp, ratio: "odds.ratio" }, invLabel: "odds.ratio" };
+  if (t.ratio === "ratio") return { tran: { name: t.name, linkinv: Math.exp, muEta: Math.exp, d2: Math.exp, d3: Math.exp, ratio: "ratio" }, invLabel: "ratio" };
   return { stillOn: t.name };
 }
 
@@ -679,9 +791,12 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
     methDesc: desc,
     labelVars,
     messages: [],
+    // (contrasts have no sigma: a bias adjustment of their back-transformation needs one given, as R: log135 1.3)
+    sigma: NaN,
   } as EmmGrid;
   delete (result as Partial<EmmGrid>).tran;
   delete result.nesting;
+  delete result.counterfactuals;
   if (ct.tran !== undefined) result.tran = ct.tran;
   if (ct.invLabel !== undefined) result.invLabel = ct.invLabel;
   if (ct.stillOn !== undefined) result.stillOn = ct.stillOn;
@@ -741,6 +856,16 @@ export interface EmmSummaryOptions {
   df?: number;
   /** An adjustment across `by` groups of equal size: one of pAdjust's methods or "sidak". */
   crossAdjust?: string;
+  /**
+   * Adjust back-transformed estimates (`type: "response"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h
+   * the inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits the same function of the
+   * limits on the linear-predictor scale (the tests are unchanged). σ is `sigma`, else the grid's (the fit's residual
+   * SD for lm, lmer and gaussian glm fits); without a valid σ the adjustment is skipped with R's warning. Default: the
+   * grid's `biasAdjust`, else false.
+   */
+  biasAdjust?: boolean;
+  /** The error SD σ of the bias adjustment, one value or one per row (recycled). */
+  sigma?: number | readonly number[];
 }
 
 /**
@@ -819,16 +944,7 @@ function scaledCovariance(g: Pick<EmmGrid, "cov" | "covExp" | "sd">, rows: reado
 /** The estimate, SE and df of each row (NaN for non-estimable rows) */
 export function rowInference(g: EmmGrid, dfFixed?: number): { est: number[]; se: number[]; df: number[]; nonEst: boolean[] } {
   const n = g.linfct.length;
-  const { basis, scales } = g.nullBasis;
-  const nonEst = g.linfct.map((l) => {
-    if (l.some((v) => Number.isNaN(v))) return true;
-    if (basis.length === 0) return false;
-    // (in the scaled columns: l / scale)
-    const ls = l.map((v, j) => v / scales[j]!);
-    const size = Math.max(...ls.map(Math.abs));
-    if (!(size > 0)) return false;
-    return basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
-  });
+  const nonEst = g.linfct.map((l) => notEstimable(g.nullBasis, l));
   const est = g.linfct.map((l, i) => (nonEst[i] ? NaN : dot(l, g.bhat) + (Number.isNaN(g.offset[i]!) ? 0 : g.offset[i]!)));
   const se = g.linfct.map((l, i) => {
     if (nonEst[i]) return NaN;
@@ -848,6 +964,18 @@ export function rowInference(g: EmmGrid, dfFixed?: number): { est: number[]; se:
     });
   } else df = g.model.df(g.linfct.map((l, i) => (nonEst[i] ? l.map(() => 0) : l)), g.lmerDf);
   return { est, se, df: df.map((d, i) => (nonEst[i] ? NaN : d)), nonEst };
+}
+
+/** Whether a linear function is not estimable (NaN, or not orthogonal to the null basis in the scaled columns) */
+function notEstimable(nullBasis: EmmGrid["nullBasis"], l: readonly number[]): boolean {
+  const { basis, scales } = nullBasis;
+  if (l.some((v) => Number.isNaN(v))) return true;
+  if (basis.length === 0) return false;
+  // (in the scaled columns: l / scale)
+  const ls = l.map((v, j) => v / scales[j]!);
+  const size = Math.max(...ls.map(Math.abs));
+  if (!(size > 0)) return false;
+  return basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
 }
 
 /** The two-sided p value of t with df, or one-sided by side */
@@ -897,7 +1025,12 @@ const MVT_TINY = 1e-4;
  */
 export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmSummary {
   checkOptions(options, EMM_SUMMARY_KEYS, "emmSummary"); // generated: option-keys.mjs
-  const fn = "emmSummary";
+  // (the warnings it adds, the bias adjustment's, go to the handler; the grid's were passed by the fit)
+  return reported("emmSummary", summaryOf("emmSummary", grid, options), grid);
+}
+
+/** The summary of a grid (emmSummary, emmConfint, emmTest; `fn` names the caller in messages) */
+function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSummary {
   if (!isEmmGrid(grid)) throw new TypeError(`${fn}: the first argument must be a grid`);
   const defaultInfer: [boolean, boolean] = grid.estType === "prediction" ? [true, false] : [false, true];
   const infer: [boolean, boolean] = options.infer === undefined ? defaultInfer : typeof options.infer === "boolean" ? [options.infer, options.infer] : [options.infer[0], options.infer[1]];
@@ -917,6 +1050,9 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   const nulls = options.null === undefined ? new Array<number>(n).fill(0) : typeof options.null === "number" ? new Array<number>(n).fill(options.null) : Array.from({ length: n }, (_, i) => (options.null as readonly number[])[i % (options.null as readonly number[]).length]!);
   const tran = grid.tran;
   const back = type === "response" && tran !== undefined;
+  // the bias adjustment (log135 1): h(η) + h''(η) σ²/2, its SE by the derivative of that function
+  const warnings = grid.warnings.slice();
+  const bias = back ? biasOf(tran!, options.biasAdjust ?? grid.biasAdjust ?? false, options.sigma ?? grid.sigma, n, warnings) : undefined;
   // (no finite df: asymptotic columns, also when every df is NaN as R, log124 2.8)
   const asymp = df.every((d) => d === Infinity || Number.isNaN(d));
   const groups = byGroups(grid, by.filter((b) => grid.variables.some((v) => v.name === b)));
@@ -1094,16 +1230,20 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     data[v.name] = col;
   }
   const estCol = back ? grid.invLabel : grid.estName;
-  const backEst = (x: number): number => (back ? tran!.linkinv(x) : x);
+  const backEst = (x: number, i: number): number => (!back ? x : bias === undefined ? tran!.linkinv(x) : bias.value(x, i));
   data[estCol] = est.map(backEst);
-  data.SE = se.map((s, i) => (back ? s * Math.abs(tran!.muEta(est[i]!)) : s));
+  data.SE = se.map((s, i) => (!back ? s : s * Math.abs(bias === undefined ? tran!.muEta(est[i]!) : bias.slope(est[i]!, i))));
   data.df = df;
   columns.push(estCol, "SE", "df");
   if (infer[0]) {
     const [lo, hi] = asymp ? ["asymp.LCL", "asymp.UCL"] : ["lower.CL", "upper.CL"];
     let L = lower.map(backEst);
     let U = upper.map(backEst);
-    if (back && tran!.decreasing) [L, U] = [U, L];
+    // (decreasing inverses swap the limits; with a bias adjustment, every row's when the first row's back-transformed
+    // limits are in decreasing order, as R: log135 1.2, a logit with σ = 3, where the adjusted function is not
+    // monotone and R swaps all three rows, two of them into decreasing order)
+    const first = Array.from({ length: n }, (_, i) => i).find((i) => !Number.isNaN(L[i]!) && !Number.isNaN(U[i]!));
+    if (back && (bias === undefined ? tran!.decreasing === true : first !== undefined && L[first]! > U[first]!)) [L, U] = [U, L];
     data[lo] = L;
     data[hi] = U;
     columns.push(lo, hi);
@@ -1111,7 +1251,7 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   if (infer[1]) {
     // (on the response scale only where the back-transformed null is not 0, as R: not for the sqrt link; 1.34.1,
     // BUG-emmixed-10)
-    if (options.null !== undefined || (back && nulls.some((v) => backEst(v) !== 0))) {
+    if (options.null !== undefined || (back && nulls.some((v, i) => backEst(v, i) !== 0))) {
       data.null = nulls.map(backEst);
       columns.push("null");
     }
@@ -1141,7 +1281,35 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     if (tSide !== 0) messages.push(`P values are ${tSide === 1 ? "right" : "left"}-tailed`);
     if (back) messages.push(`Tests are performed on the ${tran!.name} scale`);
   }
-  return { columns, data, messages, warnings: grid.warnings.slice() };
+  // (last, as R: log135 1.1)
+  if (bias !== undefined) messages.push(`Bias adjustment applied based on sigma = ${bias.label}`);
+  return { columns, data, messages, warnings };
+}
+
+/** R's warning when the bias adjustment has no valid sigma (log135 1.1) */
+const NO_SIGMA = "Bias adjustment skipped: No valid 'sigma' provided\n(And perhaps bias.adjust should NOT be used; see ? summary.emmGrid)";
+
+/**
+ * The bias-adjusted back-transformation h(η) + h''(η) σ²/2 and its derivative for each row (σ recycled), or undefined
+ * when not asked for or when σ is not valid (non-negative numbers; R's warning added to `warnings`)
+ */
+function biasOf(t: EmmTransform, adjust: boolean, sigma: number | readonly number[], n: number, warnings: string[]): { value: (eta: number, i: number) => number; slope: (eta: number, i: number) => number; label: string } | undefined {
+  if (!adjust) return undefined;
+  const sg = typeof sigma === "number" ? [sigma] : [...sigma];
+  if (sg.length === 0 || !sg.every((v) => typeof v === "number" && v >= 0 && Number.isFinite(v))) {
+    if (!warnings.includes(NO_SIGMA)) warnings.push(NO_SIGMA);
+    return undefined;
+  }
+  // (σ recycled over the rows: R's warning when the rows are not a multiple of its length, log135 4.2)
+  const RECYCLE = "longer object length is not a multiple of shorter object length";
+  if (n % sg.length !== 0 && !warnings.includes(RECYCLE)) warnings.push(RECYCLE);
+  const [d2, d3] = transformDerivatives(t);
+  const half = (i: number): number => (sg[i % sg.length]! ** 2) / 2;
+  return {
+    value: (eta, i) => t.linkinv(eta) + half(i) * d2(eta),
+    slope: (eta, i) => t.muEta(eta) + half(i) * d3(eta),
+    label: sg.length > 1 ? "(various values)" : formatDigits(sg[0]!, 5),
+  };
 }
 
 function adjustMessage(what: string, method: string, fam: number | string, m: number | string, rank: number | string, noun: string): string {
@@ -1157,7 +1325,7 @@ function adjustMessage(what: string, method: string, fam: number | string, m: nu
  */
 export function emmConfint(grid: EmmGrid, options: Omit<EmmSummaryOptions, "infer"> = {}): EmmSummary {
   checkOptions(options, EMM_CONFINT_KEYS, "emmConfint"); // generated: option-keys.mjs
-  return emmSummary(grid, { ...options, infer: [true, false] });
+  return reported("emmConfint", summaryOf("emmConfint", grid, { ...options, infer: [true, false] }), grid);
 }
 
 /**
@@ -1181,7 +1349,7 @@ export interface EmmTestOptions extends Omit<EmmSummaryOptions, "infer"> {
 export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary {
   checkOptions(options, EMM_TEST_KEYS, "emmTest"); // generated: option-keys.mjs
   const { joint, ...rest } = options;
-  if (joint !== true) return emmSummary(grid, { ...rest, infer: [false, true] });
+  if (joint !== true) return reported("emmTest", summaryOf("emmTest", grid, { ...rest, infer: [false, true] }), grid);
   const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   const groups = byGroups(grid, by);
   const rows = groups.map((grp) => jointTestOf(grid, grp.rows, options.null, options.df));
@@ -1208,7 +1376,7 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
 }
 
 /** The joint Wald test of some rows of a grid */
-export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string } {
+export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string; tested?: number[][] } {
   const { nonEst } = rowInference(g, dfFixed);
   // (joint_tests: only the estimable contrasts, noted "e", log 7.5; test(joint): NaN, noted "nonEst")
   const someNonEst = rowsGiven.some((r) => nonEst[r]);
@@ -1253,7 +1421,7 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
     df2 = Math.min(...g.model.df(ortho, g.lmerDf));
   }
   const p = df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, df2, false, false);
-  return { df1: r, df2, F, p, note: `${reduced ? "d" : ""}${someNonEst ? "e" : ""}` };
+  return { df1: r, df2, F, p, note: `${reduced ? "d" : ""}${someNonEst ? "e" : ""}`, tested: Q };
 }
 
 /**
@@ -1283,7 +1451,10 @@ function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][
     }
     return v;
   });
-  const C = rowBasis(projected).basis;
+  // (the projections are of unit vectors: one of norm below 1e-8 is a rounding residue of a vector in M's column
+  // space, which rowBasis would normalise to a direction; 1.35.0, the joint test of a term with no estimable contrast
+  // in a model with two empty cells had the full df: log135 3.4)
+  const C = rowBasis(projected.filter((v) => Math.hypot(...v) > 1e-8)).basis;
   const p = g.linfct[0]?.length ?? 0;
   const L = C.map((c) => {
     const l = new Array<number>(p).fill(0);
@@ -1307,6 +1478,11 @@ function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][
 export interface JointTestsOptions extends RefGridOptions {
   /** `by` variables: separate tables for each of their combinations. */
   by?: string | readonly string[];
+  /**
+   * Add the row "(confounded)" where the terms' tests do not account for every estimable contrast of the grid (empty
+   * cells): the joint test of the rest (R's `showconf`). Default true.
+   */
+  showconf?: boolean;
 }
 
 /**
@@ -1351,9 +1527,13 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   const seen = new Map<string, string[]>();
   /** The variables of the model term of each set of grid variables (its covariates and `by` variables too) */
   const termOfVars = new Map<string[], readonly string[]>();
-  const mult = g.model.responses === undefined ? undefined : g.variables[g.variables.length - 1]!.name;
-  // (a multivariate response: its factor and its interactions with each term, after the terms, log 6.4)
-  const terms = mult === undefined ? g.model.terms : [...g.model.terms, { label: mult, variables: [mult] }, ...g.model.terms.map((t) => ({ label: `${t.label}:${mult}`, variables: [...t.variables, mult] }))];
+  // (a multivariate response: the terms of (model terms) * M1 * M2 ... for its factors M (one, or those of multLevs),
+  // ordered by their number of variables, as R's terms of such a formula: log 6.4, log135 3.5; 1.35.0, the order of
+  // G * H with one factor was G, H, G:H, rep.meas, ... and is G, H, rep.meas, G:H, ...)
+  const multNames = (g.multVars ?? []).filter((m) => g.variables.some((v) => v.name === m));
+  let terms = g.model.terms;
+  for (const m of multNames) terms = [...terms, { label: m, variables: [m] }, ...terms.map((t) => ({ label: `${t.label}:${m}`, variables: [...t.variables, m] }))];
+  if (multNames.length > 0) terms = terms.map((t, i) => ({ t, i })).sort((a, b) => a.t.variables.length - b.t.variables.length || a.i - b.i).map((x) => x.t);
   for (const t of terms) {
     const vars = g.variables.map((v) => v.name).filter((n) => t.variables.includes(n) && !by.includes(n));
     if (vars.length === 0 || !vars.every((v) => multi.includes(v))) continue;
@@ -1367,12 +1547,20 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   }
   const labels: string[] = [];
   const res: { df1: number; df2: number; F: number; p: number; note: string; key: Record<string, GridValue> }[] = [];
+  /** The rows tested for each by group (keyed by its levels), for the "(confounded)" row */
+  const testedIn = new Map<string, number[][]>();
+  const keyOf = (key: Record<string, GridValue>): string => by.map((b) => String(key[b])).join("\u0000");
+  const addTested = (key: Record<string, GridValue>, rows: number[][] | undefined): void => {
+    const k = keyOf(key);
+    testedIn.set(k, [...(testedIn.get(k) ?? []), ...(rows ?? [])]);
+  };
   for (const vars of seen.values()) {
     if (vars.some((v) => nest[v] !== undefined)) {
       const t = nestedTermTest(g, vars, nest);
       if (t.df1 === 0) continue;
       labels.push(vars.join(":"));
       res.push({ ...t, key: {} });
+      addTested({}, t.tested);
       continue;
     }
     const emm = emmeans(g, vars, { by });
@@ -1390,6 +1578,39 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
       if (t.df1 === 0) continue;
       labels.push(vars.join(":"));
       res.push({ ...t, key: grp.key });
+      addTested(grp.key, t.tested);
+    }
+  }
+  // "(confounded)" (log135 3.4, R's vignette xplanations): per by group, with F_all the joint test of all the estimable
+  // contrasts of the grid and F_terms that of the rows the terms tested together, the remaining r_all − r_terms > 0
+  // df have F = (r_all F_all − r_terms F_terms) / (r_all − r_terms). R computes it from its rounded F values (3
+  // decimals), rStats.js from the unrounded ones (Choice 8)
+  if (options.showconf ?? true) {
+    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n));
+    if (others.length > 0) {
+      const conAll = contrast(emmeans(g, others, { by }), "consec", { by });
+      for (const grp of byGroups(conAll, by)) {
+        const all = jointTestOf(conAll, grp.rows, undefined, g.df, true);
+        if (!(all.df1 > 0) || Number.isNaN(all.F)) continue;
+        const rows = testedIn.get(keyOf(grp.key)) ?? [];
+        let rTop = 0;
+        let FTop = 0;
+        if (rows.length > 0) {
+          const tg = { ...conAll, linfct: rows, offset: rows.map(() => 0), weights: rows.map(() => NaN), grid: {}, variables: [] } as EmmGrid;
+          const top = jointTestOf(tg, rows.map((_, i) => i), undefined, g.df, true);
+          rTop = top.df1;
+          FTop = top.F;
+        }
+        const r = all.df1 - rTop;
+        if (r < 1) continue;
+        const F = (all.df1 * all.F - rTop * FTop) / r;
+        // (df2: that of the joint test of all the contrasts; for lmer fits R's differs, not explained by three
+        // candidates: NEW-emmeans-3, log135 4.6)
+        const df2 = all.df2;
+        const p = df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, df2, false, false);
+        labels.push("(confounded)");
+        res.push({ df1: r, df2, F, p, note: "", key: grp.key });
+      }
     }
   }
   const anyChisq = res.some((r) => r.df2 === Infinity);
@@ -1472,14 +1693,21 @@ function nestedTermTest(g: EmmGrid, vars: readonly string[], nest: Record<string
 export interface RegridOptions {
   /** The new scale: "response" (default), "log", "logit", "probit", "cloglog", "sqrt" or "identity". */
   transform?: RegridTransform;
+  /**
+   * Bias-adjust the back-transformed estimates (R's `bias.adjust`): h(η) + h''(η) σ²/2 and its derivative, before any
+   * new scale. Default false.
+   */
+  biasAdjust?: boolean;
+  /** The error SD σ of the bias adjustment (default the grid's), one value or one per row. */
+  sigma?: number | readonly number[];
 }
 
 const NEW_SCALES: Record<Exclude<RegridTransform, "response" | "identity">, EmmTransform & { link: (mu: number) => number; dlink: (mu: number) => number }> = {
-  log: { name: "log", link: Math.log, dlink: (m) => 1 / m, linkinv: Math.exp, muEta: Math.exp, ratio: "ratio" },
-  logit: { name: "logit", link: (m) => Math.log(m / (1 - m)), dlink: (m) => 1 / (m * (1 - m)), linkinv: (e) => 1 / (1 + Math.exp(-e)), muEta: (e) => Math.exp(-Math.abs(e)) / (1 + Math.exp(-Math.abs(e))) ** 2, ratio: "odds.ratio" },
-  probit: { name: "probit", link: (m) => qnormStd(m), dlink: (m) => 1 / dnormStd(qnormStd(m)), linkinv: (e) => pnormStd(e), muEta: (e) => dnormStd(e) },
-  cloglog: { name: "cloglog", link: (m) => Math.log(-Math.log1p(-m)), dlink: (m) => -1 / ((1 - m) * Math.log1p(-m)), linkinv: (e) => -Math.expm1(-Math.exp(e)), muEta: (e) => Math.exp(e - Math.exp(e)) },
-  sqrt: { name: "sqrt", link: Math.sqrt, dlink: (m) => 0.5 / Math.sqrt(m), linkinv: (e) => e * e, muEta: (e) => 2 * e },
+  log: { name: "log", link: Math.log, dlink: (m) => 1 / m, linkinv: Math.exp, muEta: Math.exp, d2: Math.exp, d3: Math.exp, ratio: "ratio" },
+  logit: { name: "logit", link: (m) => Math.log(m / (1 - m)), dlink: (m) => 1 / (m * (1 - m)), linkinv: (e) => 1 / (1 + Math.exp(-e)), muEta: (e) => Math.exp(-Math.abs(e)) / (1 + Math.exp(-Math.abs(e))) ** 2, ...linkDerivatives("logit"), ratio: "odds.ratio" },
+  probit: { name: "probit", link: (m) => qnormStd(m), dlink: (m) => 1 / dnormStd(qnormStd(m)), linkinv: (e) => pnormStd(e), muEta: (e) => dnormStd(e), ...linkDerivatives("probit") },
+  cloglog: { name: "cloglog", link: (m) => Math.log(-Math.log1p(-m)), dlink: (m) => -1 / ((1 - m) * Math.log1p(-m)), linkinv: (e) => -Math.expm1(-Math.exp(e)), muEta: (e) => Math.exp(e - Math.exp(e)), ...linkDerivatives("cloglog") },
+  sqrt: { name: "sqrt", link: Math.sqrt, dlink: (m) => 0.5 / Math.sqrt(m), linkinv: (e) => e * e, muEta: (e) => 2 * e, d2: () => 2, d3: () => 0 },
 };
 
 import { pnorm1, qnorm1 } from "../distributions/normal.js";
@@ -1504,15 +1732,18 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
   const n = est.length;
   const t = grid.tran;
   let nonEst = nonEst0;
-  const mu = est.map((e) => (t === undefined ? e : t.linkinv(e)));
-  let D = est.map((e) => (t === undefined ? 1 : t.muEta(e)));
+  // (bias-adjusted with biasAdjust: log135 1.4; without a valid sigma R's warning and no adjustment)
+  const warnings = grid.warnings.slice();
+  const bias = t === undefined ? undefined : biasOf(t, options.biasAdjust ?? false, options.sigma ?? grid.sigma, n, warnings);
+  const mu = est.map((e, i) => (t === undefined ? e : bias === undefined ? t.linkinv(e) : bias.value(e, i)));
+  let D = est.map((e, i) => (t === undefined ? 1 : bias === undefined ? t.muEta(e) : bias.slope(e, i)));
   let bhat = mu;
   let tran: EmmTransform | undefined;
   if (transform !== "response" && transform !== "identity") {
     const s = NEW_SCALES[transform];
     if (s === undefined) throw new RangeError(`regrid: unknown transform '${String(transform)}'`);
     // (the stable forms of the grid's link where it has them: log of a probability of 1e−348, log 1 − 4e−18)
-    const direct = transform === "log" && t?.logInv !== undefined ? [t.logInv, t.dLogInv!] : transform === "logit" && t?.logitInv !== undefined ? [t.logitInv, t.dLogitInv!] : undefined;
+    const direct = bias !== undefined ? undefined : transform === "log" && t?.logInv !== undefined ? [t.logInv, t.dLogInv!] : transform === "logit" && t?.logitInv !== undefined ? [t.logitInv, t.dLogitInv!] : undefined;
     if (direct !== undefined) {
       bhat = est.map((e) => direct[0]!(e));
       D = est.map((e) => direct[1]!(e));
@@ -1520,7 +1751,7 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
       bhat = mu.map((m) => s.link(m));
       D = D.map((d, i) => d * s.dlink(mu[i]!));
     }
-    tran = { name: s.name, linkinv: s.linkinv, muEta: s.muEta, ...(s.ratio === undefined ? {} : { ratio: s.ratio }) };
+    tran = { name: s.name, linkinv: s.linkinv, muEta: s.muEta, d2: s.d2!, d3: s.d3!, ...(s.ratio === undefined ? {} : { ratio: s.ratio }) };
     // (a value outside the new scale's domain, the log of a negative mean of an inverse link: the row is NA, its
     // standard error and df too, as R)
     nonEst = nonEst.map((ne, i) => ne || !Number.isFinite(bhat[i]!) || !Number.isFinite(D[i]!));
@@ -1541,6 +1772,9 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
     rowDf: df,
     // (the back-transformed label where there was a transformation: prob; else the name stays, log 7.10)
     estName: grid.estType === "prediction" && t !== undefined ? grid.invLabel : grid.estName,
+    // (a regridded grid has no sigma, as R: log135 2.6)
+    sigma: NaN,
+    warnings,
   };
   delete (out as Partial<EmmGrid>).tran;
   delete (out as Partial<EmmGrid>).stillOn;
@@ -1552,8 +1786,158 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
   return out;
 }
 
+/**
+ * The counterfactual grid of refGrid's `counterfactuals` (G-computation; R's documentation of ref_grid and emmeans,
+ * vignette messy-data; log135 3): for each combination c of the counterfactual variables' levels and each combination
+ * a of the actual levels of those that are factors ("actual_A", first in the grid), the mean over the observations
+ * with actual levels a of h(x_i(c) β), x_i(c) observation i's model-matrix row with the counterfactual variables set
+ * to c and h the inverse of the link and the response transformation; its gradient J the mean of h'(η) x_i(c), the
+ * covariance J V J' (the grid is regridded: the response scale, no transformation left). The weights (`.wgt.`) are
+ * the observations' summed prior weights (lm's and glm's `weights`; their numbers without), each observation counted
+ * once in its group's mean, as R's estimates (log135 3.6; R's SEs with prior weights are not those of its estimates,
+ * NEW-emmeans-2).
+ */
+function counterfactualGrid(fn: string, model: EmmModel, vars: CounterfactualVar[], gridNames: readonly string[], options: RefGridOptions, warnings: string[]): EmmGrid {
+  const data = model.data;
+  const n = Object.values(data)[0]?.length ?? 0;
+  const tran = combinedTransform(model);
+  const cfCombos = vars.reduce((k, v) => k * v.levels.length, 1);
+  const actualVars = vars.filter((v) => v.actual !== undefined);
+  const nA = actualVars.reduce((k, v) => k * v.actual!.length, 1);
+  // each observation's actual combination (first fastest)
+  const actualOf = Array.from({ length: n }, (_, i) => {
+    let a = 0;
+    let mult = 1;
+    for (const v of actualVars) {
+      const k = v.actual!.findIndex((l) => String(l) === keyText(data[v.name]![i]));
+      if (k < 0) return -1;
+      a += k * mult;
+      mult *= v.actual!.length;
+    }
+    return a;
+  });
+  // the data repeated for every combination c, the counterfactual columns set to c
+  const cfValue = (v: CounterfactualVar, c: number): unknown => {
+    let k = c;
+    for (const u of vars) {
+      const j = k % u.levels.length;
+      if (u === v) {
+        const lv = u.levels[j]!;
+        const orig = data[u.name]!;
+        const isBool = !(orig instanceof Float64Array) && Array.from(orig as ArrayLike<unknown>).some((x) => typeof x === "boolean");
+        return u.numeric ? Number(lv) : isBool ? lv === "TRUE" : String(lv);
+      }
+      k = Math.floor(k / u.levels.length);
+    }
+    return undefined;
+  };
+  const newdata: DataFrame = Object.fromEntries(Object.entries(data).map(([name, col]) => {
+    const v = vars.find((u) => u.name === name);
+    const out: unknown[] = new Array(n * cfCombos);
+    for (let c = 0; c < cfCombos; c++) {
+      const val = v === undefined ? undefined : cfValue(v, c);
+      for (let i = 0; i < n; i++) out[c * n + i] = v === undefined ? (col as ArrayLike<unknown>)[i] : val;
+    }
+    return [name, out];
+  })) as DataFrame;
+  const { x, offset } = model.rowsOf(newdata);
+  const p = model.bhat.length;
+  const nRows = nA * cfCombos;
+  const values = new Array<number>(nRows).fill(NaN);
+  const J: number[][] = Array.from({ length: nRows }, () => new Array<number>(p).fill(0));
+  const nonEst = new Array<boolean>(nRows).fill(false);
+  const counts = new Array<number>(nA).fill(0);
+  const wsum = new Array<number>(nA).fill(0);
+  const wt = (i: number): number => model.rowWeights?.[i] ?? 1;
+  for (let i = 0; i < n; i++) {
+    if (actualOf[i]! < 0) continue;
+    counts[actualOf[i]!]! += 1;
+    wsum[actualOf[i]!]! += wt(i);
+  }
+  for (let c = 0; c < cfCombos; c++) {
+    const sum = new Array<number>(nA).fill(0);
+    for (let i = 0; i < n; i++) {
+      const a = actualOf[i]!;
+      if (a < 0) continue;
+      const r = a + nA * c;
+      const xi = x[c * n + i]!;
+      if (notEstimable(model.nullBasis, xi)) {
+        nonEst[r] = true;
+        continue;
+      }
+      const eta = dot(xi, model.bhat) + (options.offset ?? offset[c * n + i]! + model.staticOffset);
+      const mu = tran === undefined ? eta : tran.linkinv(eta);
+      const dmu = tran === undefined ? 1 : tran.muEta(eta);
+      sum[a]! += mu;
+      const Jr = J[r]!;
+      for (let j = 0; j < p; j++) Jr[j]! += dmu * xi[j]!;
+    }
+    for (let a = 0; a < nA; a++) {
+      const r = a + nA * c;
+      if (counts[a] === 0) nonEst[r] = true;
+      if (nonEst[r]) {
+        J[r]!.fill(0);
+        continue;
+      }
+      values[r] = sum[a]! / counts[a]!;
+      for (let j = 0; j < p; j++) J[r]![j]! /= counts[a]!;
+    }
+  }
+  const lmerDf = options.lmerDf ?? "kenward-roger";
+  const base = model.covFor(lmerDf);
+  const { cov, covExp } = scaledCovariance(base, J, J.map(() => 1));
+  const rowDf = model.df(J, lmerDf).map((d, r) => (nonEst[r] ? NaN : d));
+  // the grid's variables: the actual factors, then the counterfactual variables (log135 3.1)
+  const actualName = (v: CounterfactualVar): string => `actual_${v.name}`;
+  const gvars: { name: string; levels: GridValue[] }[] = [...actualVars.map((v) => ({ name: actualName(v), levels: v.actual! })), ...vars.map((v) => ({ name: v.name, levels: v.levels }))];
+  const grid: Record<string, GridValue[]> = Object.fromEntries(gvars.map((v) => [v.name, new Array<GridValue>(nRows)]));
+  for (let r = 0; r < nRows; r++) {
+    let k = r;
+    for (const v of gvars) {
+      grid[v.name]![r] = v.levels[k % v.levels.length]!;
+      k = Math.floor(k / v.levels.length);
+    }
+  }
+  return {
+    emmGrid: true,
+    variables: gvars,
+    grid,
+    weights: Array.from({ length: nRows }, (_, r) => wsum[r % nA]!),
+    offset: new Array<number>(nRows).fill(0),
+    linfct: Array.from({ length: nRows }, (_, i) => Array.from({ length: nRows }, (__, j) => (i === j ? (nonEst[i] ? NaN : 1) : 0))),
+    by: [],
+    estName: tran === undefined ? "prediction" : model.invLabel,
+    estType: "prediction",
+    adjust: "none",
+    famSize: nRows,
+    invLabel: model.invLabel,
+    avgdOver: [],
+    lmerDf,
+    level: 0.95,
+    notes: [],
+    warnings,
+    model,
+    bhat: values.map((v, r) => (nonEst[r] ? 0 : v)),
+    cov,
+    covExp,
+    sd: 1,
+    nullBasis: NO_NULL,
+    regridded: true,
+    rowDf,
+    sigma: NaN,
+    factorVars: [...actualVars.map(actualName), ...vars.filter((v) => v.actual !== undefined).map((v) => v.name)],
+    counterfactuals: {
+      vars: vars.map((v) => v.name),
+      actual: Object.fromEntries(actualVars.map((v) => [v.name, actualName(v)])),
+      averaged: gridNames.filter((nm) => !vars.some((v) => v.name === nm)),
+    },
+  };
+}
+
+gridHooks.counterfactuals = counterfactualGrid;
+
 // (buildGrid's `regrid` option: src/models/emmGrid.ts)
-gridHooks.regrid = (g, transform) => regrid(g, { transform });
+gridHooks.regrid = (g, transform, biasAdjust) => regrid(g, { transform, ...(biasAdjust === undefined ? {} : { biasAdjust }) });
 
 export type { EmmGrid, LmerDfMethod };
 
@@ -1579,28 +1963,29 @@ import { evalExpr, parseExpr, exprVariables, type Expr } from "./formulaExpr.js"
 // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
 import { checkOptions } from "../internal/checkOptions.js";
 const EMMEANS_KEYS = /* @__PURE__ */ new Set([
-  "by", "weights", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid",
-  "multName", "mode", "rescale", "nesting",
+  "by", "weights", "adjust", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
+  "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
 ]);
 const CONTRAST_KEYS = ["by", "adjust", "ref", "reverse", "interaction", "simple", "exclude", "include"] as const;
 const PAIRS_KEYS = ["by", "adjust", "ref", "reverse", "simple", "exclude", "include"] as const;
 const EMTRENDS_KEYS = /* @__PURE__ */ new Set([
   "var", "deltaVar", "maxDegree", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
-  "regrid", "multName", "mode", "rescale", "nesting", "by", "weights",
+  "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals", "by",
+  "weights", "adjust",
 ]);
 const JOINT_TESTS_KEYS = /* @__PURE__ */ new Set([
-  "by", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid", "multName",
-  "mode", "rescale", "nesting",
+  "by", "showconf", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid",
+  "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
 ]);
-const REGRID_KEYS = ["transform"] as const;
+const REGRID_KEYS = ["transform", "biasAdjust", "sigma"] as const;
 const EMM_SUMMARY_KEYS = /* @__PURE__ */ new Set([
-  "infer", "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust",
+  "infer", "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust", "biasAdjust", "sigma",
 ]);
 const EMM_CONFINT_KEYS = /* @__PURE__ */ new Set([
-  "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust",
+  "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust", "biasAdjust", "sigma",
 ]);
 const EMM_TEST_KEYS = /* @__PURE__ */ new Set([
-  "joint", "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust",
+  "joint", "level", "adjust", "by", "type", "null", "side", "delta", "df", "crossAdjust", "biasAdjust", "sigma",
 ]);
 // Generated by `node scripts/option-keys.mjs --write` (end)
 
@@ -1617,7 +2002,8 @@ function exprSlope(e: Expr, name: string, x: number, h: number): number {
 /**
  * Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable,
  * by difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's
- * `emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes. Equivalent to `emmeans::emtrends()` in R.
+ * `emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula
+ * `"pairwise ~ A"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.
  *
  * @param fit A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or
  *   the result of {@link emmprep}.
@@ -1633,9 +2019,44 @@ function exprSlope(e: Expr, name: string, x: number, h: number): number {
  *
  * @category Estimated marginal means
  */
-export function emtrends(fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid {
+export function emtrends(fit: object, specs: `~${string}` | readonly string[], options: EmtrendsOptions): EmmGrid;
+/**
+ * Trends and their contrasts, with a two-sided formula `"method ~ specs"` (R's `emtrends(fit, pairwise ~ A, var)`):
+ * {@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is
+ * the contrasts' default adjustment.
+ *
+ * @example
+ * ```ts
+ * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
+ * emmSummary(emtrends(lm("y ~ g * x", d), "pairwise ~ g", { var: "x" }).contrasts).data.estimate; // [-2]
+ * ```
+ */
+export function emtrends(fit: object, specs: `${string}~${string}`, options: EmtrendsOptions): EmtrendsList;
+/**
+ * Trends over the variables named in `specs` (see the first form).
+ *
+ * @example
+ * ```ts
+ * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
+ * emmSummary(emtrends(lm("y ~ g * x", d), "g", { var: "x" })).data["x.trend"]; // [1, 3]
+ * ```
+ */
+export function emtrends(fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid;
+export function emtrends(fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid | EmtrendsList {
   checkOptions(options, EMTRENDS_KEYS, "emtrends"); // generated: option-keys.mjs
   const fn = "emtrends";
+  const two = twoSidedSpecs(fn, specs);
+  if (two !== undefined) {
+    const { adjust, ...rest } = options;
+    const trends = emtrendsOf(fn, fit, two.rhs, rest);
+    return { emtrends: trends, contrasts: contrast(trends, two.method, adjust === undefined ? {} : { adjust }) };
+  }
+  const out = emtrendsOf(fn, fit, specs, options);
+  return options.adjust === undefined ? out : { ...out, adjust: options.adjust };
+}
+
+/** emtrends with one-sided specs */
+function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid {
   if (isEmmGrid(fit)) throw new TypeError(`${fn}: the first argument must be a fitted model (not a grid)`);
   if (typeof options?.var !== "string") throw new TypeError(`${fn}: 'var' (the variable of the trends) is required`);
   const varExpr = parseExpr(options.var);
@@ -1643,7 +2064,7 @@ export function emtrends(fit: object, specs: string | readonly string[], options
   if (vars.length !== 1) throw new RangeError(`${fn}: 'var' must involve exactly one variable`);
   const name = vars[0]!;
   const isPlain = varExpr.t === "name";
-  const { regrid: rg, ...rest } = options;
+  const { regrid: rg, adjust: _adjust, ...rest } = options;
   // (a variable kept as a factor stays one: the trend at each of its values, averaged; log 7.12)
   const g0 = gridOf(fn, fit, rest);
   const v0 = g0.variables.find((v) => v.name === name);
