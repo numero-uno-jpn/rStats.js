@@ -120,7 +120,7 @@ Marsaglia-Multicarry、Super-Duper、Knuth-TAOCP) と正規乱数の種類 (Kind
 `dist/descriptive.js`、`dist/numerics.js`、`dist/special.js`、`dist/mixed.js`、`dist/regression.js`、
 `dist/multivariate.js`、`dist/timeseries.js`、`dist/smoothing.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js`) を esbuild のコード
 分割で作り (共通のコードは重複しない)、メインの入口の分野 (distributions・tests・linalg・descriptive・numerics・special) を
-含む `dist/rstats.js` (gzip で 492 KB) も残しています。混合モデルは大きいので全部入りのファイルに含めず (2026-11-05 に決定)、
+含む `dist/rstats.js` (gzip で 495 KB) も残しています。混合モデルは大きいので全部入りのファイルに含めず (2026-11-05 に決定)、
 1.7.0 以降に足した分野 (regression・multivariate・timeseries・smoothing・causal・plot・emmeans) もサブパスからだけ import します。
 すべての分野はパッケージのサブパスとして import できます (`@numero-uno-jpn/rstats/linalg` など)。大きさは `npm run size`
 で確かめられます。
