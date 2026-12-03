@@ -274,3 +274,63 @@ describe("sigma given to the grid; kept or not (log135 2.3)", () => {
     expectTable(emmSummary(emtrends(f3, "G", { var: "z" }), { type: "response", biasAdjust: true }), o.rg_bias_emtrends, 1e-9, { messages: true, warnings: true });
   });
 });
+
+describe("the (confounded) rows of joint tests (log135 3.4)", () => {
+  const o = fx.cf;
+  const wbAll = JSON.parse(readFileSync(new URL("./fixtures/guide02.json", import.meta.url), "utf8")).warpbreaks as { breaks: number; wool: string; tension: string }[];
+  const wbRows = wbAll.filter((r) => !(r.wool === "B" && r.tension === "H"));
+  const wb = { breaks: wbRows.map((r) => r.breaks), wool: wbRows.map((r) => r.wool), tension: wbRows.map((r) => r.tension) };
+  const w1 = lm("breaks ~ wool * tension", wb);
+  /**
+   * R's joint_tests table: df, p and labels as R; F to R's rounding (3 decimals, Choice 8); the (confounded) F is
+   * computed by R from its rounded F values (log135 3.4), so it agrees to the rounding's effect only: |ΔF| ≤ (r_all +
+   * r_terms) 5e-4 / r_confounded, at most 2e-3 here, and its p value to 1e-3
+   */
+  const expectJoint = (s: EmmSummary, ref: any, confTol = 2e-3): void => {
+    expect(ref.error).toBeUndefined();
+    const rows = (ref.value.table ?? ref.value) as any[];
+    expect(s.data["model term"]).toEqual(rows.map((r) => r["model term"]));
+    rows.forEach((r, i) => {
+      for (const c of Object.keys(r)) {
+        if (c === "model term" || c === "note" || c === "p.value" || c === "F.ratio" || c === "Chisq") continue;
+        if (r[c] === "Inf") expect(s.data[c]![i]).toBe(Infinity);
+        else if (typeof r[c] === "number") expect(Math.abs(Number(s.data[c]![i]) - r[c]), `${c}[${i}]`).toBeLessThan(1e-9 * Math.max(1, Math.abs(r[c])));
+        else expect(String(s.data[c]![i])).toBe(String(r[c]));
+      }
+      const conf = r["model term"] === "(confounded)";
+      expect(Math.abs((s.data["F.ratio"]![i] as number) - r["F.ratio"]), `F[${i}]`).toBeLessThan(conf ? confTol : 5e-4);
+      expect(Math.abs((s.data["p.value"]![i] as number) - r["p.value"]), `p[${i}]`).toBeLessThan(conf ? 1e-3 : 1e-12);
+      if (!conf) expect(String(s.data.note?.[i] ?? "").trim()).toBe(String(r.note ?? "").trim());
+    });
+  };
+  it("warpbreaks without the cell B:H (R's vignette), showconf: false, by", () => {
+    expectJoint(jointTests(w1), o.conf_wb);
+    expect(jointTests(w1).messages).toEqual([o.conf_wb.value.mesg]);
+    expectJoint(jointTests(w1, { showconf: false }), o.conf_wb_noconf);
+    expectJoint(jointTests(w1, { by: "wool" }), o.conf_wb_by);
+    expectJoint(jointTests(w1, { by: "tension" }), o.conf_wb_by2);
+  });
+  it("ubds (R's example), by; a covariate; a glm (chi-square); an additive model (no row)", () => {
+    const u = o.conf_ubds_data.value;
+    const keep = u.y.map((_: number, i: number) => i + 1).filter((i: number) => !u.low3.includes(i)).map((i: number) => i - 1);
+    const ub = { y: keep.map((i: number) => u.y[i]), A: keep.map((i: number) => u.A[i]), B: keep.map((i: number) => u.B[i]), C: keep.map((i: number) => u.C[i]) };
+    const u1 = lm("y ~ A * B * C", ub);
+    expectJoint(jointTests(u1), o.conf_ubds);
+    expectJoint(jointTests(u1, { by: "C" }), o.conf_ubds_by);
+    const keepC = G.map((_, i) => i).filter((i) => !(G[i] === "g3" && H[i] === "h2"));
+    const dc = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, keepC.map((i) => (v as unknown[])[i])])) as any;
+    expectJoint(jointTests(lm("y ~ G * H + z", dc)), o.conf_cov);
+    expectJoint(jointTests(lm("y ~ G * H * z", dc)), o.conf_cov2);
+    expectJoint(jointTests(glm("cnt ~ G * H", dc, { family: "poisson" })), o.conf_glm, 5e-3);
+    expectJoint(jointTests(lm("y ~ G + H", dc)), o.conf_additive);
+  });
+  it("two empty cells: R fails, rStats.js tests the terms and the rest", () => {
+    expect(o.conf_two_empty.error).toMatch(/numbers of columns/);
+    const keepE = G.map((_, i) => i).filter((i) => !(G[i] === "g3" && H[i] === "h2") && !(G[i] === "g1" && H[i] === "h1"));
+    const de = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, keepE.map((i) => (v as unknown[])[i])])) as any;
+    const s = jointTests(lm("y ~ G * H", de));
+    // (4 cells with data: 3 df among them; G and H each 1 df estimable, the interaction none)
+    const df1 = s.data.df1 as number[];
+    expect(df1.reduce((a, b) => a + b, 0)).toBe(3);
+  });
+});

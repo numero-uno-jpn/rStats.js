@@ -152,17 +152,18 @@ describe("joint tests (BUG-emmixed-9, 16)", () => {
       (s.data["F.ratio"] as number[]).forEach((f, k) => expect(Math.abs(f - nums(j[key].F)[k]!), `${key} F ${k}`).toBeLessThan(5.0001e-4));
     }
   });
-  it("an empty cell: the estimable part of each term, note e, as R's rows but its \"(confounded)\" (BUG-emmixed-16)", () => {
+  it("an empty cell: the estimable part of each term, note e, and R's \"(confounded)\" (BUG-emmixed-16; the row from 1.35.0)", () => {
     for (const i of [353, 896]) {
       const r = FUZZ[i]!.r.value as Any;
       const k = (r["model term"] as string[]).indexOf("(confounded)");
-      const keep = (v: unknown): unknown[] => ([v].flat() as unknown[]).filter((_, j) => j !== k);
+      const all = (v: unknown): unknown[] => [v].flat() as unknown[];
       const s = call(i);
-      expect(s["model term"]).toEqual(keep(r["model term"]));
-      expect(s.df1).toEqual(keep(r.df1).map(rNumber));
-      expect(s.note).toEqual(keep(r.note));
-      (s["F.ratio"] as number[]).forEach((f, j) => expect(Math.abs(f - rNumber(keep(r["F.ratio"])[j])), `F ${j}`).toBeLessThan(5.0001e-4));
-      (s["p.value"] as number[]).forEach((p, j) => expect(Math.abs(p - rNumber(keep(r["p.value"])[j])) / rNumber(keep(r["p.value"])[j]), `p ${j}`).toBeLessThan(2e-3));
+      expect(s["model term"]).toEqual(all(r["model term"]));
+      expect(s.df1).toEqual(all(r.df1).map(rNumber));
+      expect(s.note).toEqual(all(r.note));
+      // (R computes the confounded F from its rounded F values: log135 3.4)
+      (s["F.ratio"] as number[]).forEach((f, j) => expect(Math.abs(f - rNumber(all(r["F.ratio"])[j])), `F ${j}`).toBeLessThan(j === k ? 2e-3 : 5.0001e-4));
+      (s["p.value"] as number[]).forEach((p, j) => expect(Math.abs(p - rNumber(all(r["p.value"])[j])) / rNumber(all(r["p.value"])[j]), `p ${j}`).toBeLessThan(2e-3));
     }
   });
 });

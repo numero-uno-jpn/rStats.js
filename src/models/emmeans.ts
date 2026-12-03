@@ -1369,7 +1369,7 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
 }
 
 /** The joint Wald test of some rows of a grid */
-export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string } {
+export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string; tested?: number[][] } {
   const { nonEst } = rowInference(g, dfFixed);
   // (joint_tests: only the estimable contrasts, noted "e", log 7.5; test(joint): NaN, noted "nonEst")
   const someNonEst = rowsGiven.some((r) => nonEst[r]);
@@ -1414,7 +1414,7 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
     df2 = Math.min(...g.model.df(ortho, g.lmerDf));
   }
   const p = df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, df2, false, false);
-  return { df1: r, df2, F, p, note: `${reduced ? "d" : ""}${someNonEst ? "e" : ""}` };
+  return { df1: r, df2, F, p, note: `${reduced ? "d" : ""}${someNonEst ? "e" : ""}`, tested: Q };
 }
 
 /**
@@ -1444,7 +1444,10 @@ function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][
     }
     return v;
   });
-  const C = rowBasis(projected).basis;
+  // (the projections are of unit vectors: one of norm below 1e-8 is a rounding residue of a vector in M's column
+  // space, which rowBasis would normalise to a direction; 1.35.0, the joint test of a term with no estimable contrast
+  // in a model with two empty cells had the full df: log135 3.4)
+  const C = rowBasis(projected.filter((v) => Math.hypot(...v) > 1e-8)).basis;
   const p = g.linfct[0]?.length ?? 0;
   const L = C.map((c) => {
     const l = new Array<number>(p).fill(0);
@@ -1468,6 +1471,11 @@ function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][
 export interface JointTestsOptions extends RefGridOptions {
   /** `by` variables: separate tables for each of their combinations. */
   by?: string | readonly string[];
+  /**
+   * Add the row "(confounded)" where the terms' tests do not account for every estimable contrast of the grid (empty
+   * cells): the joint test of the rest (R's `showconf`). Default true.
+   */
+  showconf?: boolean;
 }
 
 /**
@@ -1532,12 +1540,20 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   }
   const labels: string[] = [];
   const res: { df1: number; df2: number; F: number; p: number; note: string; key: Record<string, GridValue> }[] = [];
+  /** The rows tested for each by group (keyed by its levels), for the "(confounded)" row */
+  const testedIn = new Map<string, number[][]>();
+  const keyOf = (key: Record<string, GridValue>): string => by.map((b) => String(key[b])).join("\u0000");
+  const addTested = (key: Record<string, GridValue>, rows: number[][] | undefined): void => {
+    const k = keyOf(key);
+    testedIn.set(k, [...(testedIn.get(k) ?? []), ...(rows ?? [])]);
+  };
   for (const vars of seen.values()) {
     if (vars.some((v) => nest[v] !== undefined)) {
       const t = nestedTermTest(g, vars, nest);
       if (t.df1 === 0) continue;
       labels.push(vars.join(":"));
       res.push({ ...t, key: {} });
+      addTested({}, t.tested);
       continue;
     }
     const emm = emmeans(g, vars, { by });
@@ -1555,6 +1571,36 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
       if (t.df1 === 0) continue;
       labels.push(vars.join(":"));
       res.push({ ...t, key: grp.key });
+      addTested(grp.key, t.tested);
+    }
+  }
+  // "(confounded)" (log135 3.4, R's vignette xplanations): per by group, with F_all the joint test of all the estimable
+  // contrasts of the grid and F_terms that of the rows the terms tested together, the remaining r_all − r_terms > 0
+  // df have F = (r_all F_all − r_terms F_terms) / (r_all − r_terms). R computes it from its rounded F values (3
+  // decimals), rStats.js from the unrounded ones (Choice 8)
+  if (options.showconf ?? true) {
+    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n));
+    if (others.length > 0) {
+      const conAll = contrast(emmeans(g, others, { by }), "consec", { by });
+      for (const grp of byGroups(conAll, by)) {
+        const all = jointTestOf(conAll, grp.rows, undefined, g.df, true);
+        if (!(all.df1 > 0) || Number.isNaN(all.F)) continue;
+        const rows = testedIn.get(keyOf(grp.key)) ?? [];
+        let rTop = 0;
+        let FTop = 0;
+        if (rows.length > 0) {
+          const tg = { ...conAll, linfct: rows, offset: rows.map(() => 0), weights: rows.map(() => NaN), grid: {}, variables: [] } as EmmGrid;
+          const top = jointTestOf(tg, rows.map((_, i) => i), undefined, g.df, true);
+          rTop = top.df1;
+          FTop = top.F;
+        }
+        const r = all.df1 - rTop;
+        if (r < 1) continue;
+        const F = (all.df1 * all.F - rTop * FTop) / r;
+        const p = all.df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, all.df2, false, false);
+        labels.push("(confounded)");
+        res.push({ df1: r, df2: all.df2, F, p, note: "", key: grp.key });
+      }
     }
   }
   const anyChisq = res.some((r) => r.df2 === Infinity);
@@ -1768,8 +1814,8 @@ const EMTRENDS_KEYS = /* @__PURE__ */ new Set([
   "weights", "adjust",
 ]);
 const JOINT_TESTS_KEYS = /* @__PURE__ */ new Set([
-  "by", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid", "multName",
-  "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
+  "by", "showconf", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type", "regrid",
+  "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
 ]);
 const REGRID_KEYS = ["transform", "biasAdjust", "sigma"] as const;
 const EMM_SUMMARY_KEYS = /* @__PURE__ */ new Set([
