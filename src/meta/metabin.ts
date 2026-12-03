@@ -43,7 +43,9 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
  * Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. The common effect by
  * Mantel-Haenszel (OR with the Robins-Breslow-Greenland variance; RR and RD with Greenland and Robins'), Peto's
  * (O - E) / V or the inverse variance; the random effect and heterogeneity as {@link metagen} on the study values.
- * Studies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR and RR.
+ * Studies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR, and
+ * studies with no events in both groups for RR (before 1.34.1 also those with all events: R keeps them, with TE 0 and
+ * the standard error sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr))).
  * {@link metacum} and {@link metainf} pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.
  * Equivalent to `meta::metabin()` in R.
  *
@@ -58,14 +60,22 @@ export function metabin(e1: readonly number[], n1: readonly number[], e2: readon
   if (method === "Peto" && sm !== "OR") throw new RangeError("metabin: Peto's method is for sm = 'OR'");
   const a = e1.map(Number), c = e2.map(Number), b = a.map((x, i) => n1[i]! - x), d = c.map((x, i) => n2[i]! - x);
   const zeroCell = a.map((_, i) => a[i] === 0 || b[i] === 0 || c[i] === 0 || d[i] === 0);
-  const doubleZero = a.map((_, i) => (a[i] === 0 && c[i] === 0) || (b[i] === 0 && d[i] === 0));
+  // RR: only the studies without events in both groups (a study with all events in both is kept, as meta; 1.34.1,
+  // BUG-meta-18)
+  const doubleZero = a.map((_, i) => (a[i] === 0 && c[i] === 0) || (sm !== "RR" && b[i] === 0 && d[i] === 0));
+  const allEvents = a.map((_, i) => b[i] === 0 && d[i] === 0);
   const keep = a.map((_, i) => sm === "RD" || options.allstudies || !doubleZero[i]);
   const anyZero = zeroCell.some((z, i) => z && keep[i]);
   const inc = a.map((_, i) => (mi === "all" || (mi === "if0all" && anyZero) || zeroCell[i] ? incr : 0));
   // study values
   const TE = new Array<number>(K).fill(NaN), seTE = new Array<number>(K).fill(NaN);
   for (let i = 0; i < K; i++) {
-    if (!keep[i]) continue;
+    // a study left out has TE NaN, and seTE NaN, or Inf as R for OR by MH or the inverse variance (BUG-meta-19 of
+    // 1.34.1's fuzz135-meta; Peto without allstudies keeps R's NaN)
+    if (!keep[i]) {
+      if (sm === "OR" && method !== "Peto") seTE[i] = Infinity;
+      continue;
+    }
     const t = inc[i]!; const A = a[i]! + t, B = b[i]! + t, C = c[i]! + t, D = d[i]! + t;
     if (method === "Peto") {
       const N = n1[i]! + n2[i]!; const m1 = a[i]! + c[i]!;
@@ -74,7 +84,10 @@ export function metabin(e1: readonly number[], n1: readonly number[], e2: readon
     } else if (sm === "OR") { TE[i] = Math.log((A * D) / (B * C)); seTE[i] = Math.sqrt(1 / A + 1 / B + 1 / C + 1 / D); }
     else if (sm === "RR") {
       const N1 = n1[i]! + t, N2 = n2[i]! + t; // the increment added once to the group size (log 65)
-      TE[i] = Math.log(A / N1) - Math.log(C / N2); seTE[i] = Math.sqrt(1 / A - 1 / N1 + 1 / C - 1 / N2);
+      TE[i] = Math.log(A / N1) - Math.log(C / N2);
+      // all events in both groups: R's variance 1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr), the events without the
+      // increment (experiments/check135-meta-probe3.R and the fuzz cases; the formula below would give 0)
+      seTE[i] = allEvents[i] ? Math.sqrt(1 / n1[i]! - 1 / N1 + 1 / n2[i]! - 1 / N2) : Math.sqrt(1 / A - 1 / N1 + 1 / C - 1 / N2);
     } else {
       TE[i] = a[i]! / n1[i]! - c[i]! / n2[i]!; // the raw difference, the variance of the incremented cells
       seTE[i] = Math.sqrt((A * B) / (A + B) ** 3 + (C * D) / (C + D) ** 3);
@@ -128,11 +141,18 @@ export function metabin(e1: readonly number[], n1: readonly number[], e2: readon
       const sw = sum(wi); const tau2 = Math.max(0, (Q - df) / (sw - sum(wi.map((x) => x * x)) / sw));
       const re = metaCore(ti, idx.map((i) => seTE[i]!), { ...options, methodTau: "DL", fixedTau2: tau2, fixedQ: Q });
       Object.assign(res, pickRandom(re), { Q, "pval.Q": pchisq(Q, df, { lowerTail: false }) as number, "w.random": spread(re["w.random"]) });
+      // no interval for this tau2 (R's NA; 1.34.1, BUG-meta-20: the interval of the inverse-variance Q was given)
+      Object.assign(res, { "lower.tau2": NaN, "upper.tau2": NaN, "lower.tau": NaN, "upper.tau": NaN });
     }
   } else setCommon(core["TE.common"], core["seTE.common"], spread(core["w.common"]));
   // meta's note that Peto's method takes no increment, given when allstudies asks for one and a study has a zero cell
   // (experiments/check134-C-log.md, 2)
-  if (method === "Peto" && options.allstudies && zeroCell.some(Boolean)) res.warnings = ['Note, no continuity correction considered for method = "Peto".'];
+  const warnings: string[] = [];
+  // meta's warning on Q.Cochrane = TRUE given with another method or estimator (1.34.1, BUG-meta-17)
+  if (options.QCochrane === true && !(method === "MH" && (options.methodTau ?? "REML") === "DL"))
+    warnings.push("Argument 'Q.Cochrane' only considered for Mantel-Haenszel method in combination with DerSimonian-Laird estimator.");
+  if (method === "Peto" && options.allstudies && zeroCell.some(Boolean)) warnings.push('Note, no continuity correction considered for method = "Peto".');
+  res.warnings = warnings;
   // metacum and metainf pool the steps of an MH or Peto fit with its method (experiments/check134-meta2-log.md, a)
   if (method !== "Inverse") {
     const data = [e1, n1, e2, n2].map((v) => v.slice()); const own = { ...options };

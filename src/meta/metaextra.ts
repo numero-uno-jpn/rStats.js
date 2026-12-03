@@ -216,11 +216,14 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
     const wC = se.map((s) => 1 / (s * s)); const teC = sum(wC.map((w, j) => w * te[j]!)) / sum(wC); const vC = 1 / sum(wC);
     const z = te.map((t, j) => (t - teC) / Math.sqrt(se[j]! ** 2 - vC)); const v = se.map((s) => s * s);
     let S = 0; for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) S += Math.sign(z[i]! - z[j]!) * Math.sign(v[i]! - v[j]!);
-    const sd = Math.sqrt((k * (k - 1) * (2 * k + 5)) / 18); const st = S / sd;
+    // the variance of Kendall's S corrected for ties in either ranking (Kendall 1970), as meta (1.34.1, BUG-meta-22:
+    // without the correction n(n - 1)(2n + 5) / 18)
+    const sd = Math.sqrt(kendallVarianceS(z, v)); const st = S / sd;
     return { statistic: st, df: null, pValue: 2 * (pnorm(-Math.abs(st)) as number), estimate: [S, sd], method: "Rank correlation test of funnel plot asymmetry" };
   }
   if (method === "Thompson") {
-    const f = unreported(() => rma(te, se.map((s) => s * s), { method: "REML", mods: se.map((s) => [s]) }));
+    // the meta-regression by the meta-analysis's estimator of tau2, as meta (1.34.1, BUG-meta-21: always REML)
+    const f = unreported(() => rma(te, se.map((s) => s * s), { method: (m.methodTau ?? "REML") as MetaMethod, mods: se.map((s) => [s]) }));
     const b = (f.beta.rows as number[][])[1]![0]!; const sb = (f.se as number[])[1]!; const zv = b / sb;
     return { statistic: zv, df: k - 2, pValue: 2 * pt1(-Math.abs(zv), k - 2, true, false), estimate: [b, sb], method: "Linear regression test of funnel plot asymmetry (methods of moment)" };
   }
@@ -295,7 +298,8 @@ function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "rand
   const refit = META_REFITS.get(m); const weighted = new Set(finiteIdx(m));
   for (const all of subsets) {
     const rows = all.filter((i) => weighted.has(i));
-    const f = refit !== undefined && all.length > 0 ? refit(all, given) : metaCore(rows.map((i) => m.TE[i]!), rows.map((i) => m.seTE[i]!), opt);
+    // (without the tau2 interval, which the steps do not report: 1.34.1, BUG-meta-25, a metainf of 40 studies took 10 s)
+    const f = refit !== undefined && all.length > 0 ? refit(all, given) : metaCore(rows.map((i) => m.TE[i]!), rows.map((i) => m.seTE[i]!), { ...opt, noTauCi: true });
     const p = pooled === "common" ? "common" : "random";
     out.TE.push(f[`TE.${p}`]); out.seTE.push(f[`seTE.${p}`]); out.lower.push(f[`lower.${p}`]); out.upper.push(f[`upper.${p}`]); out.pval.push(f[`pval.${p}`]);
     out.tau2.push(rows.length > 1 ? f.tau2 : NaN); out.I2.push(f.I2);
@@ -437,6 +441,19 @@ export function trimfill(m: MetaResult, options: MetaCommonOptions & { side?: "l
   const TE = [...te0, ...filledY.map((v) => sgn * v)].map((v) => v * cs), seTE = [...se0, ...filledS].map((v) => v * cs);
   const meta = metaCore(TE, seTE, { methodTau: options.methodTau ?? m.methodTau, ...options });
   return reported("trimfill", { k0, side, TE, seTE, filled: TE.map((_, i) => i >= k), meta, warnings: [...(m.warnings ?? []), ...droppedNote(m)] }, m);
+}
+
+/** The variance of Kendall's S of x and y under independence, corrected for ties in x and in y. */
+function kendallVarianceS(x: readonly number[], y: readonly number[]): number {
+  const n = x.length;
+  const tieSums = (v: readonly number[]): [number, number, number] => {
+    const counts = new Map<number, number>(); for (const a of v) counts.set(a, (counts.get(a) ?? 0) + 1);
+    let a1 = 0, a2 = 0, a3 = 0;
+    for (const t of counts.values()) { a1 += t * (t - 1) * (2 * t + 5); a2 += t * (t - 1) * (t - 2); a3 += t * (t - 1); }
+    return [a1, a2, a3];
+  };
+  const [t1, t2, t3] = tieSums(x), [u1, u2, u3] = tieSums(y);
+  return (n * (n - 1) * (2 * n + 5) - t1 - u1) / 18 + (t2 * u2) / (9 * n * (n - 1) * (n - 2)) + (t3 * u3) / (2 * n * (n - 1));
 }
 
 /** Ranks with ties averaged. */

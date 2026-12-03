@@ -20,7 +20,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [分析の手引き 7: 影響の診断、分割表、主成分と 2 つの分布](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/07-influence-tables-components.html): lm と glm の影響の診断、xtabs と割合 (Simpson のパラドックス)、主成分と回転、Mahalanobis の距離と重み付きの共分散、同順位のある 2 標本の Smirnov 分布、誕生日問題を示します。
 - [分析の手引き 8: 平滑化](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/08-smoothing.html): loess、平滑化スプライン、移動中央値と Tukey の平滑化、カーネル回帰、スーパースムーザー、単調回帰を示します。
 - [分析の手引き 9: 最適化と尤度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/09-optimisation.html): nlm・nlminb・constrOptim、プロファイルによる区間つきの mle、自己開始の非線形モデル、polyroot を示します。
-- [分析の手引き 10: スペクトルと状態空間モデル](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/10-spectra-state-space.html): ピリオドグラムと AR のスペクトル、累積ピリオドグラム、ARMA の道具、構造時系列モデルとカルマン・フィルタを示します。
+- [分析の手引き 10: スペクトルと状態空間モデル](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/10-spectra-state-space.html): ピリオドグラムと AR のスペクトル、累積ピリオドグラム、ARMA の道具、構造時系列モデルと Kalman フィルタを示します。
 - [分析の手引き 11: スプライン、分散分析の表、free1way、抵抗性のある方法](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/11-splines-anova-free1way.html): モデルの中の自然スプラインと補間スプライン、誤差層もある model.tables と se.contrast、データと検出力もある free1way、medpolish と Tukey の直線、射影追跡回帰を示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
@@ -56,7 +56,7 @@ import { glmnet, glmnetCoef, glmnetPredict, cvGlmnet } from "@numero-uno-jpn/rst
 メソッドはそれぞれ `rqSummary` / `rqPredictInterval`、`geeSummary` / `geeVcov` / `geeQIC`、
 `glmnetCoef` / `glmnetPredict` / `cvGlmnet` です。
 
-バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.0/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
+バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.1/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
 
 ## 規約
 

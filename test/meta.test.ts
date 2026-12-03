@@ -20,8 +20,11 @@ export function diffFields(m: Record<string, unknown>, r: Record<string, unknown
     if (ev === null || skip.includes(f)) continue;
     const e = vec(ev); const av = m[f]; const a = Array.isArray(av) ? (av as number[]) : [av as number];
     if (a.length !== e.length) { bad.push(`${f}: length ${a.length} vs ${e.length}`); continue; }
+    // the fixture keeps R's NA and its ±Inf alike as null (jsonlite's na = "null"): either matches
+    const raw = Array.isArray(ev) ? ev : [ev];
     e.forEach((x, i) => {
       const y = a[i]!;
+      if (raw[i] === null && !Number.isFinite(y)) return;
       if (Number.isNaN(x) || Number.isNaN(y)) { if (Number.isNaN(x) !== Number.isNaN(y)) bad.push(`${f}[${i}]: ${y} vs ${x}`); return; }
       if (Math.abs(y - x) > tol * Math.max(1, Math.abs(x))) bad.push(`${f}[${i}]: ${y} vs ${x}`);
     });

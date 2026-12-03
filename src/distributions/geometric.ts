@@ -8,7 +8,7 @@
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { log1mExp } from "../internal/ddexp.js";
-import { countAtMost, nonInt } from "../internal/integer.js";
+import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
 import { FUZZ_LINEAR, FUZZ_LOG } from "../internal/discrete.js";
 import { dbinomRawDD } from "../special/loader.js";
 import { ddAdd, ddDiv, ddLog, ddMul, ddMulNum, twoSum, type DD } from "../special/dd.js";
@@ -49,7 +49,7 @@ export function dgeom1(x: number, prob: number, log: boolean): number {
   if (Number.isNaN(x) || Number.isNaN(prob)) return NaN;
   if (badProb(prob)) return NaN;
   if (nonInt(x) || x < 0 || !Number.isFinite(x)) return d0(log);
-  const n = Math.round(x);
+  const n = roundHalfEven(x);
   const { pd, qd } = probPair(prob);
   // q^n
   const qn = qPow(n, pd, qd, log);

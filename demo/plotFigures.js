@@ -60,7 +60,7 @@ export const FIGURES = [
   {
     id: "km", section: "survival", fns: ["survfit", "survPlotData"],
     title: { en: "Kaplan-Meier curves with a risk table", ja: "Kaplan-Meier 曲線とリスク表" },
-    datasets: { lung: "survival::lung (by sex)", aml: "survival::aml (by maintenance)" },
+    datasets: { lung: { en: "survival::lung (by sex)", ja: "survival::lung (性別ごと)" }, aml: { en: "survival::aml (by maintenance)", ja: "survival::aml (維持療法の有無ごと)" } },
     csv: { columns: ["time", "status", "group"], example: "time,status,group\n5,1,A\n8,0,A\n12,1,B\n15,1,B\n20,0,B" },
     fromCsv: (rows) => ({ time: rows.map((r) => num(r.time)), status: rows.map((r) => num(r.status)), group: rows.map((r) => String(r.group ?? "all")) }),
     compute: (L, d) => L.survPlotData(L.survfit(d.time, d.status, { group: d.group }), d.riskTimes ? { riskTimes: d.riskTimes } : {}),
@@ -104,7 +104,7 @@ export const FIGURES = [
   {
     id: "cuminc", section: "survival", fns: ["cuminc", "cumincPlotData"],
     title: { en: "Cumulative incidence with competing risks", ja: "競合リスクの累積発生" },
-    datasets: { crisk: "a seeded sample (two causes, two groups)" },
+    datasets: { crisk: { en: "a seeded sample (two causes, two groups)", ja: "乱数の種を固定した標本 (2 つの原因、2 群)" } },
     csv: { columns: ["time", "status (0 = censored, 1, 2, ... = cause)", "group"], example: "time,status,group\n2,1,A\n3,2,A\n5,0,A\n4,1,B\n6,1,B\n8,2,B" },
     fromCsv: (rows) => ({ time: rows.map((r) => num(r.time)), status: rows.map((r) => num(r.status)), group: rows.map((r) => String(r.group ?? "all")) }),
     compute: (L, d) => L.cumincPlotData(L.cuminc(d.time, d.status, { group: d.group })),
@@ -133,7 +133,7 @@ export const FIGURES = [
   {
     id: "roc", section: "survival", fns: ["roc", "rocPlotData"],
     title: { en: "ROC curve with the AUC and the best Youden point", ja: "ROC 曲線 (AUC と Youden 指数の最適点)" },
-    datasets: { aSAH: "pROC::aSAH (s100b)", aSAHwfns: "pROC::aSAH (wfns)" },
+    datasets: { aSAH: { en: "pROC::aSAH (s100b)", ja: "pROC::aSAH (s100b)" }, aSAHwfns: { en: "pROC::aSAH (wfns)", ja: "pROC::aSAH (wfns)" } },
     csv: { columns: ["outcome", "marker"], example: "outcome,marker\n0,0.1\n0,0.4\n1,0.35\n1,0.8\n0,0.2\n1,0.9" },
     fromCsv: (rows) => ({ outcome: rows.map((r) => String(r.outcome)), marker: rows.map((r) => num(r.marker)) }),
     compute: (L, d) => L.rocPlotData(L.roc(d.outcome, d.marker)),
@@ -168,7 +168,7 @@ export const FIGURES = [
   {
     id: "forest", section: "meta", fns: ["metagen", "forestPlotData"],
     title: { en: "Forest plot of a meta-analysis", ja: "メタ分析の forest plot" },
-    datasets: { bcg: "metafor::dat.bcg (log risk ratios)" },
+    datasets: { bcg: { en: "metafor::dat.bcg (log risk ratios)", ja: "metafor::dat.bcg (対数リスク比)" } },
     csv: { columns: ["TE", "seTE", "label"], example: "TE,seTE,label\n0.21,0.11,A\n0.52,0.21,B\n-0.08,0.16,C\n0.35,0.12,D" },
     fromCsv: (rows) => ({ TE: rows.map((r) => num(r.TE)), seTE: rows.map((r) => num(r.seTE)), labels: rows.map((r, i) => String(r.label ?? `Study ${i + 1}`)) }),
     compute: (L, d) => L.forestPlotData(L.metagen(d.TE, d.seTE), { labels: d.labels, prediction: true }),
@@ -221,7 +221,7 @@ export const FIGURES = [
   {
     id: "funnel", section: "meta", fns: ["metagen", "funnelPlotData"],
     title: { en: "Contour-enhanced funnel plot", ja: "等高線つき funnel plot" },
-    datasets: { bcg: "metafor::dat.bcg (log risk ratios)" },
+    datasets: { bcg: { en: "metafor::dat.bcg (log risk ratios)", ja: "metafor::dat.bcg (対数リスク比)" } },
     csv: { columns: ["TE", "seTE"], example: "TE,seTE\n0.21,0.11\n0.52,0.21\n-0.08,0.16\n0.35,0.12" },
     fromCsv: (rows) => ({ TE: rows.map((r) => num(r.TE)), seTE: rows.map((r) => num(r.seTE)) }),
     compute: (L, d) => L.funnelPlotData(L.metagen(d.TE, d.seTE), { contours: [0.9, 0.95, 0.99] }),
@@ -263,7 +263,7 @@ export const FIGURES = [
   {
     id: "netgraph", section: "meta", fns: ["netmeta", "netgraphData"],
     title: { en: "Network graph of a network meta-analysis", ja: "ネットワーク・メタアナリシスの網目図" },
-    datasets: { senn: "netmeta::Senn2013 (diabetes)" },
+    datasets: { senn: { en: "netmeta::Senn2013 (diabetes)", ja: "netmeta::Senn2013 (糖尿病)" } },
     csv: { columns: ["TE", "seTE", "treat1", "treat2", "studlab"], example: "TE,seTE,treat1,treat2,studlab\n0.3,0.1,A,B,s1\n0.5,0.2,A,C,s2\n0.2,0.15,B,C,s3\n0.4,0.2,A,B,s4" },
     fromCsv: (rows) => ({ TE: rows.map((r) => num(r.TE)), seTE: rows.map((r) => num(r.seTE)), treat1: rows.map((r) => String(r.treat1)), treat2: rows.map((r) => String(r.treat2)), studlab: rows.map((r) => String(r.studlab)) }),
     compute: (L, d) => L.netgraphData(L.netmeta(d.TE, d.seTE, d.treat1, d.treat2, d.studlab)),
@@ -298,7 +298,7 @@ export const FIGURES = [
   {
     id: "qq", section: "dist", fns: ["qqPlotData"],
     title: { en: "Normal Q-Q plot with qqline", ja: "正規 Q-Q プロットと qqline" },
-    datasets: { eruptions: "faithful$eruptions", precip: "precip" },
+    datasets: { eruptions: { en: "faithful$eruptions", ja: "faithful$eruptions" }, precip: { en: "precip", ja: "precip" } },
     csv: { columns: ["x"], example: "x\n3.1\n1.2\n5.5\n1.2\n9.0\n4.4" },
     fromCsv: (rows) => ({ x: rows.map((r) => num(r.x)) }),
     compute: (L, d) => L.qqPlotData(d.x),
@@ -323,7 +323,7 @@ export const FIGURES = [
   {
     id: "density", section: "dist", fns: ["densityPlotData", "histPlotData"],
     title: { en: "Histogram with a kernel density curve", ja: "ヒストグラムとカーネル密度曲線" },
-    datasets: { eruptions: "faithful$eruptions", precip: "precip" },
+    datasets: { eruptions: { en: "faithful$eruptions", ja: "faithful$eruptions" }, precip: { en: "precip", ja: "precip" } },
     csv: { columns: ["x"], example: "x\n3.1\n1.2\n5.5\n1.2\n9.0\n4.4" },
     fromCsv: (rows) => ({ x: rows.map((r) => num(r.x)) }),
     compute: (L, d) => {
@@ -361,7 +361,7 @@ export const FIGURES = [
   {
     id: "ecdf", section: "dist", fns: ["ecdfPlotData"],
     title: { en: "Empirical distribution function", ja: "経験分布関数" },
-    datasets: { eruptions: "faithful$eruptions", precip: "precip" },
+    datasets: { eruptions: { en: "faithful$eruptions", ja: "faithful$eruptions" }, precip: { en: "precip", ja: "precip" } },
     csv: { columns: ["x"], example: "x\n3.1\n1.2\n5.5\n1.2\n9.0\n4.4" },
     fromCsv: (rows) => ({ x: rows.map((r) => num(r.x)) }),
     compute: (L, d) => L.ecdfPlotData(d.x),
@@ -380,7 +380,7 @@ export const FIGURES = [
   {
     id: "boxplot", section: "dist", fns: ["boxplotData"],
     title: { en: "Box plots by group", ja: "群ごとの箱ひげ図" },
-    datasets: { sprays: "InsectSprays (count by spray)", mpgcyl: "mtcars (mpg by cylinders)" },
+    datasets: { sprays: { en: "InsectSprays (count by spray)", ja: "InsectSprays (殺虫剤ごとの数)" }, mpgcyl: { en: "mtcars (mpg by cylinders)", ja: "mtcars (気筒数ごとの mpg)" } },
     csv: { columns: ["value", "group"], example: "value,group\n1,a\n2,a\n3,a\n40,a\n2,b\n3,b\n5,b" },
     fromCsv: (rows) => ({ value: rows.map((r) => num(r.value)), group: rows.map((r) => String(r.group)) }),
     compute: (L, d) => {
@@ -418,7 +418,7 @@ export const FIGURES = [
   {
     id: "lmdiag", section: "models", fns: ["lm", "lmDiagnosticsData"],
     title: { en: "Regression diagnostics (plot.lm's four panels)", ja: "回帰の診断図 (plot.lm の 4 枚)" },
-    datasets: { mtcars: "mtcars (mpg ~ wt)", cars: "cars (dist ~ speed)" },
+    datasets: { mtcars: { en: "mtcars (mpg ~ wt)", ja: "mtcars (mpg ~ wt)" }, cars: { en: "cars (dist ~ speed)", ja: "cars (dist ~ speed)" } },
     csv: { columns: ["x", "y"], example: "x,y\n1,1.1\n2,1.9\n3,3.2\n4,3.9\n10,7\n6,5.5\n7,6.1" },
     fromCsv: (rows) => ({ x: rows.map((r) => num(r.x)), y: rows.map((r) => num(r.y)) }),
     compute: (L, d) => L.lmDiagnosticsData(L.lm(d.x, d.y)),
@@ -465,7 +465,7 @@ export const FIGURES = [
   {
     id: "band", section: "models", fns: ["lm", "predictionBandData", "coefPlotData"],
     title: { en: "Regression line with confidence and prediction bands", ja: "回帰直線と信頼帯・予測帯" },
-    datasets: { mtcars: "mtcars (mpg ~ wt)", cars: "cars (dist ~ speed)" },
+    datasets: { mtcars: { en: "mtcars (mpg ~ wt)", ja: "mtcars (mpg ~ wt)" }, cars: { en: "cars (dist ~ speed)", ja: "cars (dist ~ speed)" } },
     csv: { columns: ["x", "y"], example: "x,y\n1,1.1\n2,1.9\n3,3.2\n4,3.9\n5,5.1\n6,5.5\n7,6.1" },
     fromCsv: (rows) => ({ x: rows.map((r) => num(r.x)), y: rows.map((r) => num(r.y)) }),
     compute: (L, d) => {
@@ -518,7 +518,7 @@ export const FIGURES = [
   {
     id: "acf", section: "ts", fns: ["acf", "acfPlotData"],
     title: { en: "Autocorrelation with its white-noise band", ja: "自己相関と白色雑音の帯" },
-    datasets: { nile: "Nile (yearly flow)", usacc: "USAccDeaths (monthly)" },
+    datasets: { nile: { en: "Nile (yearly flow)", ja: "Nile (年ごとの流量)" }, usacc: { en: "USAccDeaths (monthly)", ja: "USAccDeaths (月ごと)" } },
     csv: { columns: ["y"], example: "y\n1\n3\n2\n5\n4\n6\n5\n8\n7\n9\n8\n10" },
     fromCsv: (rows) => ({ y: rows.map((r) => num(r.y)) }),
     compute: (L, d) => L.acfPlotData(L.acf(d.y)),
@@ -551,7 +551,7 @@ export const FIGURES = [
   {
     id: "forecast", section: "ts", fns: ["rwf", "snaive", "forecastPlotData"],
     title: { en: "Forecast fan with 80% and 95% intervals", ja: "予測の扇形 (80% と 95% の区間)" },
-    datasets: { nile: "Nile with a random walk with drift (rwf)", usacc: "USAccDeaths with the seasonal naive method (snaive)" },
+    datasets: { nile: { en: "Nile with a random walk with drift (rwf)", ja: "Nile、ドリフトつきランダムウォーク (rwf)" }, usacc: { en: "USAccDeaths with the seasonal naive method (snaive)", ja: "USAccDeaths、季節ナイーブ法 (snaive)" } },
     csv: { columns: ["y"], example: "y\n1\n3\n2\n5\n4\n6\n5\n8\n7\n9\n8\n10" },
     fromCsv: (rows) => ({ y: rows.map((r) => num(r.y)), start: 1, frequency: 1 }),
     compute: (L, d) => {
@@ -592,7 +592,7 @@ export const FIGURES = [
   {
     id: "dendrogram", section: "ts", fns: ["dist", "hclust", "dendrogramData"],
     title: { en: "Dendrogram of a hierarchical clustering", ja: "階層クラスタリングの樹形図" },
-    datasets: { usarrests: "USArrests (scaled, average linkage)" },
+    datasets: { usarrests: { en: "USArrests (scaled, average linkage)", ja: "USArrests (標準化、群平均法)" } },
     csv: { columns: ["label", "x1", "x2", "…"], example: "label,a,b\np,1,2\nq,2,3.5\nr,6,3\ns,7,6\nt,15,5.5" },
     fromCsv: (rows) => {
       const cols = Object.keys(rows[0] ?? {}).filter((k) => k !== "label");
@@ -627,7 +627,7 @@ export const FIGURES = [
   {
     id: "biplot", section: "ts", fns: ["prcomp", "biplotData"],
     title: { en: "Biplot of principal components", ja: "主成分のバイプロット" },
-    datasets: { usarrests: "USArrests (scaled)" },
+    datasets: { usarrests: { en: "USArrests (scaled)", ja: "USArrests (標準化)" } },
     csv: { columns: ["label", "x1", "x2", "…"], example: "label,a,b,c\np,1,2,0.5\nq,2,3.5,1.1\nr,6,3,0.2\ns,7,6,1.9\nt,15,5.5,0.7" },
     fromCsv: (rows) => {
       const cols = Object.keys(rows[0] ?? {}).filter((k) => k !== "label");
@@ -670,7 +670,7 @@ export const FIGURES = [
   {
     id: "survtable", section: "survival", fns: ["survfit", "survTableData"],
     title: { en: "Risk table under a survival curve", ja: "生存曲線の下のリスク表" },
-    datasets: { toy: "a small sample (two groups)" },
+    datasets: { toy: { en: "a small sample (two groups)", ja: "小さな標本 (2 群)" } },
     inline: { toy: { time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11, 15, 14, 13, 16], status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1], group: ["A", "A", "A", "A", "A", "A", "A", "A", "B", "B", "B", "B", "B", "B", "B", "B"], times: [0, 4, 8, 12, 16] } },
     csv: { columns: ["time", "status", "group"], example: "time,status,group\n5,1,A\n8,0,A\n12,1,B\n15,1,B\n20,0,B\n3,1,A\n9,1,B" },
     fromCsv: (rows) => ({ time: rows.map((r) => num(r.time)), status: rows.map((r) => num(r.status)), group: rows.map((r) => String(r.group ?? "all")), times: null }),
@@ -708,7 +708,7 @@ export const FIGURES = [
   {
     id: "coxforest", section: "survival", fns: ["coxph", "coxphForestData"],
     title: { en: "Forest plot of Cox hazard ratios", ja: "Cox のハザード比のフォレスト図" },
-    datasets: { toy: "a small sample (two covariates)" },
+    datasets: { toy: { en: "a small sample (two covariates)", ja: "小さな標本 (共変量 2 つ)" } },
     inline: { toy: { time: [5, 3, 8, 1, 9, 4, 7, 2, 6, 11, 10, 12, 14, 13, 16, 15], status: [1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1], x: [61, 70, 55, 74, 58, 66, 60, 72, 59, 52, 64, 50, 68, 57, 63, 71], z: [1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0] } },
     csv: { columns: ["time", "status", "x", "z"], example: "time,status,x,z\n5,1,61,1\n3,1,70,0\n8,0,55,1\n1,1,74,0\n9,0,58,0\n4,1,66,1\n7,1,60,1\n2,1,72,0\n6,0,59,1\n11,1,52,0" },
     fromCsv: (rows) => ({ time: rows.map((r) => num(r.time)), status: rows.map((r) => num(r.status)), x: rows.map((r) => num(r.x)), z: rows.map((r) => num(r.z)) }),
@@ -742,7 +742,7 @@ export const FIGURES = [
   {
     id: "labbe", section: "meta", fns: ["rmaMh", "labbePlotData"],
     title: { en: "L'Abbé plot (arm-level log odds)", ja: "L'Abbé プロット (群ごとの対数オッズ)" },
-    datasets: { bcg: "six trials (BCG-like counts)" },
+    datasets: { bcg: { en: "six trials (BCG-like counts)", ja: "6 つの試験 (BCG に似た計数)" } },
     inline: { bcg: { ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] } },
     csv: { columns: ["ai", "bi", "ci", "di"], example: "ai,bi,ci,di\n4,119,11,128\n6,300,29,274\n3,228,11,209\n62,13536,248,12619" },
     fromCsv: (rows) => ({ ai: rows.map((r) => num(r.ai)), bi: rows.map((r) => num(r.bi)), ci: rows.map((r) => num(r.ci)), di: rows.map((r) => num(r.di)) }),
@@ -771,7 +771,7 @@ export const FIGURES = [
   {
     id: "baujat", section: "meta", fns: ["rmaMh", "baujatPlotData"],
     title: { en: "Baujat plot (contribution to Q against influence)", ja: "Baujat プロット (Q への寄与と影響)" },
-    datasets: { bcg: "six trials (BCG-like counts)" },
+    datasets: { bcg: { en: "six trials (BCG-like counts)", ja: "6 つの試験 (BCG に似た計数)" } },
     inline: { bcg: { ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] } },
     csv: { columns: ["ai", "bi", "ci", "di"], example: "ai,bi,ci,di\n4,119,11,128\n6,300,29,274\n3,228,11,209\n62,13536,248,12619" },
     fromCsv: (rows) => ({ ai: rows.map((r) => num(r.ai)), bi: rows.map((r) => num(r.bi)), ci: rows.map((r) => num(r.ci)), di: rows.map((r) => num(r.di)) }),
@@ -800,7 +800,7 @@ export const FIGURES = [
   {
     id: "emmip", section: "models", fns: ["lm", "emmipData"],
     title: { en: "Interaction plot of estimated marginal means (emmip)", ja: "推定周辺平均の交互作用プロット (emmip)" },
-    datasets: { toy: "a two-factor sample (A, B)" },
+    datasets: { toy: { en: "a two-factor sample (A, B)", ja: "2 因子の標本 (A、B)" } },
     inline: { toy: { y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1], A: ["a1", "a1", "a1", "a1", "a2", "a2", "a2", "a2", "a3", "a3", "a3", "a3", "a1", "a2", "a2", "a3", "a3", "a3"], B: ["b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2", "b1", "b2"] } },
     csv: { columns: ["y", "A", "B"], example: "y,A,B\n5.1,a1,b1\n6.4,a1,b2\n6.9,a1,b1\n8.2,a1,b2\n7.4,a2,b1\n9.9,a2,b2\n5.8,a2,b1\n7.1,a2,b2\n9.3,a3,b1\n9.0,a3,b2\n11.2,a3,b1\n7.4,a3,b2" },
     fromCsv: (rows) => ({ y: rows.map((r) => num(r.y)), A: rows.map((r) => String(r.A)), B: rows.map((r) => String(r.B)) }),
@@ -832,7 +832,7 @@ export const FIGURES = [
   {
     id: "emmplot", section: "models", fns: ["lm", "emmeans", "emmPlotData"],
     title: { en: "Estimated marginal means with confidence intervals (plot.emmGrid)", ja: "推定周辺平均と信頼区間 (plot.emmGrid)" },
-    datasets: { toy: "three groups" },
+    datasets: { toy: { en: "three groups", ja: "3 群" } },
     inline: { toy: { y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4], g: ["a", "a", "a", "a", "b", "b", "b", "b", "c", "c", "c", "c"] } },
     csv: { columns: ["y", "g"], example: "y,g\n5.1,a\n6.4,a\n6.9,a\n7.4,b\n9.9,b\n5.8,b\n9.3,c\n9.0,c\n11.2,c" },
     fromCsv: (rows) => ({ y: rows.map((r) => num(r.y)), g: rows.map((r) => String(r.g)) }),
@@ -861,7 +861,7 @@ export const FIGURES = [
   {
     id: "ordinalprob", section: "models", fns: ["polr", "ordinalProbData"],
     title: { en: "Category probabilities of an ordinal model", ja: "順序モデルのカテゴリ確率" },
-    datasets: { toy: "three ordered categories (1, 2, 3) and a covariate" },
+    datasets: { toy: { en: "three ordered categories (1, 2, 3) and a covariate", ja: "順序のある 3 カテゴリ (1、2、3) と共変量" } },
     inline: { toy: { y: ["1", "1", "1", "2", "1", "2", "2", "3", "2", "3", "3", "1", "3", "2", "1", "3", "2", "3"], x: [1, 1.5, 0.5, 2, 2.5, 2.5, 3, 3.5, 3.5, 4, 5, 3, 4.5, 2.2, 1.2, 4.1, 3.1, 3.9] } },
     csv: { columns: ["y (ordered categories: 1, 2, 3, ...)", "x"], example: "y,x\n1,1\n1,1.5\n1,0.5\n2,2\n1,2.5\n2,2.5\n2,3\n3,3.5\n2,3.5\n3,4\n3,5\n1,3\n3,4.5\n2,2.2" },
     fromCsv: (rows) => ({ y: rows.map((r) => String(r.y)), x: rows.map((r) => num(r.x)) }),
@@ -891,7 +891,7 @@ export const FIGURES = [
   {
     id: "blandaltman", section: "quality", fns: ["blandAltman", "blandAltmanPlotData"],
     title: { en: "Bland-Altman plot", ja: "Bland-Altman プロット" },
-    datasets: { toy: "two measurement methods on ten subjects" },
+    datasets: { toy: { en: "two measurement methods on ten subjects", ja: "10 人の被験者を 2 つの方法で測定" } },
     inline: { toy: { x: [10.1, 12.3, 9.8, 15.2, 11.1, 13.4, 14.8, 9.9, 12.0, 16.3], y: [10.6, 12.0, 10.4, 15.9, 11.0, 14.1, 15.3, 10.3, 12.9, 16.8] } },
     csv: { columns: ["x (method 1)", "y (method 2)"], example: "x,y\n10.1,10.6\n12.3,12.0\n9.8,10.4\n15.2,15.9\n11.1,11.0\n13.4,14.1" },
     fromCsv: (rows) => ({ x: rows.map((r) => num(r.x)), y: rows.map((r) => num(r.y)) }),
@@ -919,7 +919,7 @@ export const FIGURES = [
 ];
 
 function qualityFigure(kind) {
-  const common = { section: "quality", datasets: { toy: "seven subgroups of three" }, inline: { toy: { rows: SUBGROUPS } }, csv: SUBGROUP_CSV, fromCsv: subgroupsFromCsv };
+  const common = { section: "quality", datasets: { toy: { en: "seven subgroups of three", ja: "大きさ 3 の群が 7 つ" } }, inline: { toy: { rows: SUBGROUPS } }, csv: SUBGROUP_CSV, fromCsv: subgroupsFromCsv };
   const setup = (d, call) => `const groups = ${js(d.rows)};\nconst chart = ${call};`;
   if (kind === "qcc") {
     return {
@@ -1144,6 +1144,7 @@ export const LABELS_JA = {
 
 /** A label in the current language */
 export function labelIn(text, lang) {
+  if (typeof text === "object") return text[lang] ?? text.en; // { en, ja } (the data sets' names)
   if (lang !== "ja") return text;
   if (LABELS_JA[text]) return LABELS_JA[text];
   const m = /^point forecasts \((.+)\)$/.exec(text);

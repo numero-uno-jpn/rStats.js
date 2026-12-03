@@ -1667,7 +1667,7 @@ const BETA_T_F: Entry[] = [
     cases: () => pPairs("pt(t, 2)", (v, t) => pt(v, 2, t), flipPoint((v) => 2 / (2 + v * v) > 1e-250, 1e125, 2e125)),
   },
   {
-    where: "distributions/t.ts:223",
+    where: "distributions/t.ts:225",
     fns: "qt",
     condition: "log p < -30 and t0^2 > e n (start value; the power law t0 only in its region t^2 >> n)",
     methods: "Cornish-Fisher | power law t0 = (n^(n/2) / (n B(n/2, 1/2) p))^(1/n)",
@@ -3298,7 +3298,7 @@ const T_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/t.ts:143, :165, :243",
+    where: "distributions/t.ts:143, :165, :245",
     anchors: ["t === Infinity", "t === Infinity", "Number.isFinite(x0)"],
     fns: "qt",
     skip: "the limit at t = Infinity for steps of the solver, and the normal point as the start where the Cornish-Fisher terms overflow: the same quantile",
@@ -4240,7 +4240,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/t.ts:226",
+    where: "distributions/t.ts:228",
     anchors: ["lx0 > 709.79"],
     fns: "qt",
     condition: "log t0 > 709.79, or > 709.77 with the tail at the largest double above the target",

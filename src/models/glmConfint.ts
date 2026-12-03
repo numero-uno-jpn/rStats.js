@@ -43,6 +43,31 @@ export interface GlmConfintOptions {
 const CONVERGED = { epsilon: 1e-300, maxit: 100, untilCoefficients: true };
 
 /**
+ * Where the coefficients do not settle in 100 iterations (nearly collinear columns: x1 and x3 = x1 + 1e-3 noise; a
+ * cloglog fit whose iterates keep moving by 1e-6 about its maximum, the deviance by 3e-11 relative), R's rule on the
+ * deviance with epsilon 1e-10 instead (R's own profile uses the fit's, 1e-8 by default): the deviance, stationary at
+ * the estimate, is then right to about 1e-10 relative, the likelihood ratio statistic with it; the score statistic of
+ * test = "Rao" to about 1e-5 (BUG-models-5 of 1.34.1: these gave NaN limits where R's are right)
+ */
+const DEVIANCE_RULE = { epsilon: 1e-10, maxit: 200, untilCoefficients: false };
+
+type RefitControl = Parameters<typeof refit>[3];
+
+/** A fit iterated to convergence (CONVERGED, else DEVIANCE_RULE), or undefined where neither converges or the fit fails */
+function convergedRefit(model: GlmResult["model"], cols: number[], warnings: Warnings, control: RefitControl): IrlsFit | undefined {
+  for (const rule of [CONVERGED, DEVIANCE_RULE]) {
+    try {
+      const fit = refit(model, cols, warnings, { ...control, ...rule }).fit;
+      if (fit.converged) return fit;
+    } catch {
+      // a fit without a valid start or with a singular step: no fit here (BUG-models-4 of 1.34.1: these threw out of
+      // glmConfint; D0470 promises NaN limits)
+    }
+  }
+  return undefined;
+}
+
+/**
  * Score statistic of residuals r with weights v regressed on the columns of x (rows of weight 0 left out): the
  * weighted sum of squares of r about its weighted mean (about 0 without intercept) minus the residual sum of squares.
  */
@@ -135,15 +160,18 @@ export function glmConfint(
   const model = fit.model;
   const cols = fit.coefficients.map((_, j) => j).filter((j) => !Number.isNaN(fit.coefficients[j]!));
   const warnings = new Warnings();
+  // the QR tolerance of the fit itself (R's min(1e-7, epsilon / 1000)) in every refit
+  const qrTol = Math.min(1e-7, model.epsilon / 1000);
   // the fit iterated until it has converged (columns found aliased left out)
-  const full = refit(model, cols, warnings, {
-    ...CONVERGED,
+  const fullFit = convergedRefit(model, cols, warnings, {
+    qrTol,
     start: model.start === undefined ? undefined : cols.map((j) => model.start![j]!),
   });
+  // the profile is that of the maximum likelihood fit: without a converged fit there is none (NaN limits)
+  if (fullFit === undefined) return { lower: parm.map(() => NaN), upper: parm.map(() => NaN) };
+  const full = { fit: fullFit };
   const B = new Array<number>(p).fill(NaN);
   cols.forEach((j, k) => (B[j] = full.fit.coefficients[k]!));
-  // the profile is that of the maximum likelihood fit: without a converged fit there is none (NaN limits)
-  if (!full.fit.converged) return { lower: parm.map(() => NaN), upper: parm.map(() => NaN) };
   // set when a restricted fit of the profile does not converge: its deviance is not the profile's, so the limit
   // being searched is NaN rather than a root of a wrong function
   let unconverged = false;
@@ -163,18 +191,27 @@ export function glmConfint(
   const xFull = model.x.map((r) => cols.map((j) => r[j]!));
   const eta0 = full.fit.eta;
 
+  // the coefficients of the last restricted fit of each coefficient's profile, a start where the fit's linear
+  // predictor is not one (a refit from it failed, BUG-models-4)
+  const lastFit = new Map<number, number[]>();
   const zStat = (j: number, b: number): number => {
     const others = cols.filter((c) => c !== j);
-    const restricted: IrlsFit = refit(model, others, new Warnings(), {
-      ...CONVERGED,
-      start: undefined,
-      etastart: eta0,
-      extraOffset: model.x.map((r) => r[j]! * b),
-    }).fit;
-    if (!restricted.converged) {
+    const extraOffset = model.x.map((r) => r[j]! * b);
+    const starts: RefitControl[] = [
+      { start: undefined, etastart: eta0 },
+      ...(lastFit.has(j) ? [{ start: lastFit.get(j)! }] : []),
+      { start: others.map((c) => B[c]!) },
+    ];
+    let restricted: IrlsFit | undefined;
+    for (const st of starts) {
+      restricted = convergedRefit(model, others, new Warnings(), { ...st, qrTol, extraOffset });
+      if (restricted !== undefined) break;
+    }
+    if (restricted === undefined) {
       unconverged = true;
       return NaN;
     }
+    lastFit.set(j, restricted.coefficients.map((v) => (Number.isNaN(v) ? 0 : v)));
     const stat =
       test === "LRT"
         ? restricted.deviance - full.fit.deviance
@@ -200,19 +237,37 @@ export function glmConfint(
     unconverged = false;
     let far = NaN;
     let zFar = NaN;
+    // the last point inside the cutoff (the estimate, z = 0, unless a refit failed on the way)
+    let near = B[j]!;
+    let zNear = 0;
+    let recovered = false;
     for (let e = 0; e <= 30; e++) {
-      const b = B[j]! + dir * 2 ** e * se[j]!;
-      const z = zStat(j, b);
+      let b = B[j]! + dir * 2 ** e * se[j]!;
+      let z = zStat(j, b);
+      // A refit that fails (no valid start, or no convergence) where the profile may still reach the cutoff closer in:
+      // halved back toward the last point inside (BUG-models-5 of 1.34.1: quasi identity with variance mu^2 has no
+      // valid fit 4 standard errors out, the cutoff being 3.5 out)
+      for (let h = 0; h < 40 && Number.isNaN(z) && b !== near; h++) {
+        unconverged = false;
+        recovered = true;
+        b = (b + near) / 2;
+        z = zStat(j, b);
+      }
+      if (Number.isNaN(z)) return NaN;
       if (Math.abs(z) >= Math.abs(c)) {
         far = b;
         zFar = z;
         break;
       }
+      if (recovered) {
+        near = b;
+        zNear = z;
+      }
     }
     if (Number.isNaN(far) || unconverged) return NaN;
     const f = (b: number) => (b === B[j] ? -c : zStat(j, b) - c);
-    const [lo, hi] = side === 0 ? [far, B[j]!] : [B[j]!, far];
-    const [fLo, fHi] = side === 0 ? [zFar - c, -c] : [-c, zFar - c];
+    const [lo, hi] = side === 0 ? [far, near] : [near, far];
+    const [fLo, fHi] = side === 0 ? [zFar - c, zNear - c] : [zNear - c, zFar - c];
     let root: number;
     try {
       root = uniroot(f, lo, hi, { tol: 1e-14 * se[j]!, maxIter: 500, fLower: fLo, fUpper: fHi });

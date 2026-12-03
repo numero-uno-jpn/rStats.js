@@ -385,8 +385,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `rma` and the meta functions: REML is iterated to its maximum (metafor stops at an absolute change of 1e-5, which\n  can leave a small positive tau2).",
-        "ja": "- `rma` とメタ分析の関数: REML を最大点まで反復します (metafor は変化が絶対値で 1e-5 を下回ると止まり、小さな正の\n  tau2 が残ることがあります)。"
+        "en": "- `rma` keeps metafor's stopping rule for REML and ML (Fisher scoring until tau2 changes by less than an absolute 1e-5, which can leave a small positive tau2 short of the maximum); the meta functions iterate to the maximum (D0829). From 1.34.1 a Fisher scoring step that would go below 0 goes to 0 where the likelihood decreases from 0 (the maximum on the boundary) and is halved otherwise (?rma.uni's step halving); before, it was clamped at 0, which could stop the iteration at 0 far from the maximum (r = 0.99 with n = 1000, sm \"COR\": tau2 0 where the maximum is 0.0275). Where R halves to a tiny positive tau2 and rStats.js stays at 0, the log-likelihood at 0 is the higher.",
+        "ja": "- `rma` は REML と ML で metafor の止め方を保ちます (tau2 の変化が絶対値で 1e-5 を下回るまでの Fisher scoring。最大の手前で小さな正の tau2 が残ることがあります)。メタ分析の関数は最大点まで反復します (D0829)。1.34.1 から、0 より下に行く Fisher scoring の一歩は、0 から尤度が下がる (最大が境界にある) なら 0 へ、そうでなければ半減します (?rma.uni の step halving)。それまでは 0 で切っていたため、最大から遠い 0 で止まることがありました (r = 0.99、n = 1000、sm \"COR\" で最大 0.0275 のところ tau2 0)。R が半減して小さな正の tau2 になり rStats.js が 0 に留まる所では、0 での対数尤度のほうが高くなっています。"
       },
       "functions": [
         "rma"
@@ -411,12 +411,13 @@
         "date": "2026-11-30",
         "note": "a stopping rule, not a wrong formula"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-meta-log.md, check135-fixmeta-log.md).",
       "tags": [
         "area:meta-analysis",
         "pkg:meta",
         "pkg:metafor",
-        "topic:convergence"
+        "topic:convergence",
+        "topic:large"
       ]
     },
     {
@@ -487,8 +488,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `ets`, `hw`, `holtWinters`, `thetaf` and the tests do not depend on the scale of the series; `arima`,\n  `forecastArima`, `autoArima` and `ar` give R's fits at ordinary scales and stay exact beyond 1e±60. From 1e-300 to\n  2^1000 the forecasts are equivariant and the statistics invariant. R's ets, hw and HoltWinters move by 2-40% at\n  1e-150 times a series, and most of R's fits and tests fail beyond 1e±150.",
-        "ja": "- `ets`・`hw`・`holtWinters`・`thetaf` と検定は系列の尺度によりません。`arima`・`forecastArima`・`autoArima`・`ar` は\n  ふつうの尺度で R と同じ当てはめを返し、1e±60 を超えても正確です。1e-300 から 2^1000 まで、予測は同変、統計量は\n  不変です。R の ets・hw・HoltWinters は系列を 1e-150 倍すると 2〜40% 動き、R の当てはめと検定の多くは 1e±150 を\n  超えると失敗します。"
+        "en": "- `ets`, `hw`, `holtWinters`, `thetaf` and the tests do not depend on the scale of the series; `arima`,\n  `forecastArima`, `autoArima` and `ar` give R's fits at ordinary scales (to R's optimiser tolerance: R's BFGS and its reltol 1e-8 can stop short of the maximum, D1034 and D1035) and stay exact beyond 1e±60. From 1e-300 to\n  2^1000 the forecasts are equivariant and the statistics invariant. R's ets, hw and HoltWinters move by 2-40% at\n  1e-150 times a series, and most of R's fits and tests fail beyond 1e±150.",
+        "ja": "- `ets`・`hw`・`holtWinters`・`thetaf` と検定は系列の尺度によりません。`arima`・`forecastArima`・`autoArima`・`ar` は\n  ふつうの尺度で R と同じ当てはめを返し (R の最適化の許容まで。R の BFGS と reltol 1e-8 は最大の手前で止まることがある。D1034・D1035)、1e±60 を超えても正確です。1e-300 から 2^1000 まで、予測は同変、統計量は\n  不変です。R の ets・hw・HoltWinters は系列を 1e-150 倍すると 2〜40% 動き、R の当てはめと検定の多くは 1e±150 を\n  超えると失敗します。"
       },
       "functions": [
         "ar",
@@ -520,10 +521,11 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-realdata-log.md).",
       "tags": [
         "area:time-series",
         "pkg:base-r",
+        "topic:convergence",
         "topic:overflow",
         "topic:scale"
       ]
@@ -1212,8 +1214,8 @@
       },
       "version": "1.34.0",
       "text": {
-        "en": "- **`tsoutliers` and `tsclean` with adjacent outliers in a seasonal series**: forecast's first pass does not follow its documented rule: USAccDeaths with months 10, 40 and 41 scaled by 1.6, 0.5 and 0.55 gives 10 and 40 with `iterate = 1`, although the remainder of 41 (-3950, from R's own robust mstl and supsmu) is far beyond the fence (-1223); three adjacent outliers give none. rStats.js applies the rule (10, 40 and 41 with `iterate: 1`; with 2 and 3 both give 10, 40 and 41). The 3e-3 difference of `tsclean` on the same series with missing values (`replaceMissing: false`) seems to have the same cause.",
-        "ja": "- **隣り合う外れ値のある季節系列での `tsoutliers` と `tsclean`**: forecast の 1 回目は文書の規則どおりではありません。USAccDeaths の 10・40・41 月を 1.6・0.5・0.55 倍すると `iterate = 1` で 10・40 だけを返します (41 の残差は R 自身の robust な mstl と supsmu で -3950 で、柵 -1223 をはるかに越えます)。3 つ並ぶと何も返しません。rStats.js は規則どおりです (`iterate: 1` で 10・40・41。2・3 では両者とも 10・40・41)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) の 3e-3 の差も同じ原因と思われます。"
+        "en": "- **`tsoutliers` and `tsclean` in seasonal series**: the series is seasonally adjusted only when the strength of seasonality of its robust MSTL, 1 − Var(remainder) / Var(data − trend), is at least 0.6, and smoothed as it is otherwise, as forecast does (from 1.34.1; before, rStats.js always adjusted and flagged points that R, rightly, does not: USAccDeaths with months 10, 40 and 41 scaled, where the strength is 0.41 to 0.50). Still unresolved: with months 10 and 40 flagged the replacements are 7e-8 and 8.3e-6 relative from R's (to 1e-12 with 10, 40 and 41), and `tsclean` of that series with missing values (`replaceMissing: false`) is 3.3e-3 relative from R's.",
+        "ja": "- **季節系列での `tsoutliers` と `tsclean`**: forecast と同じく、ロバストな MSTL の季節性の強さ 1 − Var(残差) / Var(データ − 傾向) が 0.6 以上のときだけ季節調整し、未満のときは系列をそのまま平滑化します (1.34.1 から。それまで rStats.js は常に季節調整し、R が正しく外れ値としない点まで外れ値としていました: USAccDeaths の 10・40・41 月を変えた系列では強さが 0.41〜0.50)。まだ分からないこと: 10 月と 40 月を外れ値としたときの置換値が R と相対 7e-8 と 8.3e-6 違います (10・40・41 月なら 1e-12 で一致)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) は R と相対 3.3e-3 違います。"
       },
       "functions": [
         "tsoutliers",
@@ -1227,11 +1229,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "note",
       "classSource": "manual",
       "bug": {
-        "verdict": "undecided",
-        "basis": "from R's output only: the first pass misses a remainder far beyond the fence that R's own mstl and supsmu give; not settled without reading forecast's source"
+        "verdict": "n/a",
+        "basis": ""
       },
       "reports": [],
       "evidence": [
@@ -1241,7 +1243,12 @@
         "experiments/check134-X2-probe4.json",
         "experiments/check134-X2-log.md",
         "oracle/options134.R",
-        "test/options134.test.ts"
+        "test/options134.test.ts",
+        "experiments/check135-tsoutliers-probe5.R",
+        "experiments/check135-tsoutliers-probe5.json",
+        "experiments/reports135-tsoutliers-probe6.R",
+        "experiments/reports135-tsoutliers-probe6.json",
+        "experiments/reports135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
@@ -1250,10 +1257,11 @@
         "date": "2026-12-02",
         "note": "from the 1.34.0 check"
       },
-      "notes": "",
+      "notes": " Rewritten on 2026-12-03 (1.34.1): an outside reader's account of tsoutliers (experiments/reports135-chatgpt-answer.md, item 5), checked on R's output (experiments/reports135-tsoutliers-probe6.R, 42 of 42 sweeps); the report R066 withdrawn.",
       "tags": [
         "area:time-series",
         "pkg:forecast",
+        "topic:cancellation",
         "topic:missing"
       ],
       "tagEdits": {
@@ -1547,16 +1555,19 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: the same study is left out of Q's df and tau2 but counted in the df of the prediction and Hartung-Knapp intervals (experiments/check134-meta1.R)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 3): meta 8.5.0 counts k from the studies whose TE and seTE are not missing, so the non-finite study is counted while its 0 x Inf terms drop out of the sums (Hartung-Knapp's scale divided by k - 1 = 4 instead of 3: the factor sqrt(3/4) = 0.866 seen); meta 9.0-0 (2026-11-13) leaves non-finite TE and seTE out of k (from the source, not run here); trimfill still keeps them"
       },
-      "reports": [],
+      "reports": [
+        "R064"
+      ],
       "evidence": [
         "experiments/check134-meta1.R",
         "experiments/check134-meta1.json",
         "experiments/check134-meta-log.md",
         "oracle/meta134.R",
-        "test/meta134.test.ts"
+        "test/meta134.test.ts",
+        "experiments/reports135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {

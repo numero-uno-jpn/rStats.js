@@ -247,7 +247,7 @@
   "CoxphControl.tolerChol#summary": {
     "hash": "8d04c173445d",
     "en": "Tolerance of the pivots of the Cholesky factorisation. Default 2^-39 (eps^0.75 for the machine eps 2^-52).",
-    "ja": "コレスキー分解のピボットに対する許容誤差。既定は 2^-39 (機械イプシロン 2^-52 に対する eps^0.75)。"
+    "ja": "Cholesky 分解のピボットに対する許容誤差。既定は 2^-39 (機械イプシロン 2^-52 に対する eps^0.75)。"
   },
   "CoxphControl.tolerInf#summary": {
     "hash": "3216272d8786",
@@ -1912,7 +1912,7 @@
   "SurvregControl.tolerChol#summary": {
     "hash": "fd35d2c29432",
     "en": "Tolerance for the Cholesky decomposition of the information matrix. Default `1e-10`.",
-    "ja": "情報行列のコレスキー分解の許容誤差です。既定は `1e-10` です。"
+    "ja": "情報行列の Cholesky 分解の許容誤差です。既定は `1e-10` です。"
   },
   "SurvregDistribution#summary": {
     "hash": "fcacba176a33",

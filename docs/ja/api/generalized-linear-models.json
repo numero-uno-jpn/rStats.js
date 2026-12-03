@@ -25,9 +25,9 @@
     "ja": "列名です (例: `\"Df\"`、`\"Deviance\"`、`\"Resid. Df\"`、`\"Resid. Dev\"`、`\"Pr(>Chi)\"`)。"
   },
   "GlmAnovaResult.rowNames#summary": {
-    "hash": "4056ce071587",
-    "en": "Row names: `\"NULL\"`, `\"x1\"`, ... for one fit; `\"1\"`, `\"2\"`, ... for a comparison.",
-    "ja": "行名です。1 つの当てはめでは `\"NULL\"`、`\"x1\"`、...、比較では `\"1\"`、`\"2\"`、... です。"
+    "hash": "85baa444b305",
+    "en": "Row names: `\"NULL\"` and the formula's term labels for one fit from a formula (`\"x1\"`, `\"x2\"`, ... for one from a\nmatrix: one row per column); `\"1\"`, `\"2\"`, ... for a comparison.",
+    "ja": "行名です。式からの 1 つの当てはめでは `\"NULL\"` と式の項のラベル (行列からの当てはめでは `\"x1\"`、`\"x2\"`、...: 列ごとに 1 行)、比較では `\"1\"`、`\"2\"`、... です。"
   },
   "GlmAnovaResult.table#summary": {
     "hash": "8038156e03d0",

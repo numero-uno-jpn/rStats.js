@@ -2382,7 +2382,7 @@
   "arima#summary": {
     "hash": "f4e8eb03d083",
     "en": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.",
-    "ja": "正確な最尤法 (カルマンフィルタ) または条件付き平方和によって ARIMA モデルを当てはめます。R の `arima()` と同等です。推定値は最適点まで求めますが、R の最適化アルゴリズムではわずかに手前で停止する場合があります。"
+    "ja": "正確な最尤法 (Kalman フィルタ) または条件付き平方和によって ARIMA モデルを当てはめます。R の `arima()` と同等です。推定値は最適点まで求めますが、R の最適化アルゴリズムではわずかに手前で停止する場合があります。"
   },
   "arima0#summary": {
     "hash": "a93a74640487",
@@ -3067,7 +3067,7 @@
   "predictArima#summary": {
     "hash": "f773b9017b88",
     "en": "Forecasts from an {@link arima} fit by the Kalman filter (the exact predictor from the finite past). Equivalent to\nR's `predict.Arima()`.",
-    "ja": "{@link arima} の当てはめからカルマンフィルタで予測します (有限の過去データに基づく正確な予測値)。\nR の `predict.Arima()` と同等です。"
+    "ja": "{@link arima} の当てはめから Kalman フィルタで予測します (有限の過去データに基づく正確な予測値)。\nR の `predict.Arima()` と同等です。"
   },
   "predictHoltWinters#summary": {
     "hash": "de8ff5c5ff61",
@@ -3270,9 +3270,9 @@
     "ja": "トレンド (1..n) と季節ダミー変数に対する線形回帰です (forecast の `tslm(y ~ trend + season)`)。最初の季節を基準とします。\nR の `forecast::tslm()` と同等です。"
   },
   "tsoutliers#summary": {
-    "hash": "eee787c7d03e",
-    "en": "Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu (or x\nminus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes\n(default 2), the union of the flags.\nEquivalent to `forecast::tsoutliers()` in R.",
-    "ja": "外れ値とその置換値です (forecast の `tsoutliers()`): seasadj(ロバストな mstl) の残差から supsmu を差し引いた値 (または x から supsmu を差し引いた値) を求め、[Q1 - 3 IQR, Q3 + 3 IQR] の範囲外の点を検出します。検出点を除いて na.interp で置換します。`iterate` 回 (既定 2 回) の反復で得られたフラグの和集合を返します。\nR の `forecast::tsoutliers()` と同等です。"
+    "hash": "a627365d10ae",
+    "en": "Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu where the\nstrength of seasonality of the robust mstl is at least 0.6 (else x minus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes\n(default 2), the union of the flags.\nEquivalent to `forecast::tsoutliers()` in R.",
+    "ja": "外れ値とその置換値です (forecast の `tsoutliers()`): ロバストな mstl の季節性の強さが 0.6 以上なら seasadj(ロバストな mstl) から supsmu を差し引いた残差 (0.6 未満なら x から supsmu を差し引いた値) を求め、[Q1 - 3 IQR, Q3 + 3 IQR] の範囲外の点を検出します。検出点を除いて na.interp で置換します。`iterate` 回 (既定 2 回) の反復で得られたフラグの和集合を返します。\nR の `forecast::tsoutliers()` と同等です。"
   },
   "tsoutliers.index#summary": {
     "hash": "7a6277499f33",

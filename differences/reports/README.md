@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (41)
+## draft (44)
 
 a draft exists; not sent
 
@@ -25,7 +25,7 @@ a draft exists; not sent
 | [R031](R031.md) | R (base) | merge on several keys | R Bugzilla (https://bugs.r-project.org), product R, component Language |  | D0261 |
 | [R032](R032.md) | R (stats) | quade.test with a missing value | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0280 |
 | [R033](R033.md) | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0) | e-mail: the maintainers of expm (expm-developers@lists.R-forge.R-project.org) |  | D0286 |
-| [R036](R036.md) | R (stats) | pbeta with a shape 0 or Inf | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0359 |
+| [R036](R036.md) | R (stats) | pbeta and qbeta with a shape 0 or Inf | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0359, D0989 |
 | [R037](R037.md) | R (stats) | integrate over reversed infinite ranges | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0374 |
 | [R038](R038.md) | epiR | epi.ssequb, epi.ssequc, epi.sssupb | e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION) |  | D0658, D0660, D0661 |
 | [R039](R039.md) | exact2x2 | power of the paired 2 x 2 test with errbound = 0 | e-mail: the maintainer of exact2x2 (Michael Fay, address in DESCRIPTION) |  | D0663 |
@@ -49,6 +49,9 @@ a draft exists; not sent
 | [R060](R060.md) | R (splines) | interpSpline (scale of x, period, ord) | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0937 |
 | [R061](R061.md) | R (splines) | backSpline of a decreasing spline | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0938 |
 | [R062](R062.md) | R (stats) | free1way (permutation statistic and options(contrasts)) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0943 |
+| [R063](R063.md) | PMCMRplus | dunnettTest, williamsTest (two groups) | e-mail: the maintainer of PMCMRplus (Thorsten Pohlert, address in DESCRIPTION) |  | D0990 |
+| [R064](R064.md) | meta | metacont(sm = "ROM"), metamean(sm = "MLN") with a mean of 0 | GitHub issues: https://github.com/guido-s/meta/issues |  | D0962 |
+| [R065](R065.md) | R (stats4) | profile(<mle>, which = "name") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0968 |
 
 ## sent (5)
 
@@ -81,7 +84,7 @@ fixed in R or the package (record the version)
 | [R008](R008.md) | forecast | forecast.ets: the damping of class 3 models (ETS(M,Ad,M)) |  | 2026-11-27 | D0801 |
 | [R044](R044.md) | forecast | forecast.ets: the seasonal variance term of ETS(A,N,A) and ETS(M,N,A) |  | 2026-11-27 | D0801 |
 
-## withdrawn (11)
+## withdrawn (12)
 
 not to be reported (decided against)
 
@@ -98,3 +101,4 @@ not to be reported (decided against)
 | [R034](R034.md) | R (base) | qr.solve of a LAPACK QR |  |  | D0289 |
 | [R035](R035.md) | R (stats) | mauchly.test with one tested dimension |  |  | D0346 |
 | [R040](R040.md) | forecast | easter(easter.mon = TRUE) |  |  | D0805 |
+| [R066](R066.md) | forecast | tsoutliers (seasonal series, adjacent outliers) | GitHub issues: https://github.com/robjhyndman/forecast/issues |  |  |

@@ -6,7 +6,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { dt, pt, qt } from "../distributions/t.js";
 import { solve } from "../linalg/solve.js";
 import { pchisq } from "../distributions/chisq.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
 import { formulaInfoOf, predictionMatrix } from "./formulaPredict.js";
@@ -525,6 +525,7 @@ function fitCore(
   maxiter: number,
   tol: number,
   tolerChol = 1e-10,
+  llShift = 0,
 ): {
   b: number[];
   ll: number;
@@ -579,10 +580,29 @@ function fitCore(
     const rank = cholFactor(f, tolerChol);
     return { factor: f, rank };
   };
+  // The columns of the design aliased with earlier ones (to the Cholesky tolerance of X'X). Where the information
+  // is not negative definite the step comes from the outer product of the scores B, which is singular whenever a
+  // column is aliased: B is then inverted on the other parameters, the aliased ones not moving (BUG-survival-5 of
+  // 1.34.1: inv(B) threw, the first step was 0 and the fit was reported converged at its start). Without aliased
+  // columns the step is as before
+  const aliased = new Set<number>();
+  if (p > 1) {
+    const g = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, c) => design.reduce((t, r) => t + r[a]! * r[c]!, 0)));
+    cholFactor(g, tolerChol);
+    for (let j = 0; j < p; j++) if (g[j]![j] === 0) aliased.add(j);
+  }
+  const kept = Array.from({ length: q }, (_, j) => j).filter((j) => !aliased.has(j));
+  const scoreStep = (e: ReturnType<typeof evaluate>): number[] => {
+    if (aliased.size === 0) return matVec(inv(e.B), e.u);
+    const sub = matVec(inv(kept.map((a) => kept.map((c) => e.B[a]![c]!))), kept.map((a) => e.u[a]!));
+    const delta = Array(q).fill(0);
+    kept.forEach((j, k) => (delta[j] = sub[k]!));
+    return delta;
+  };
   const stepAt = (v: number[]) => {
     const e = evaluate(v, true),
       f = factorAt(e);
-    const delta = f.rank >= 0 ? cholSolve(f.factor, e.u) : matVec(inv(e.B), e.u);
+    const delta = f.rank >= 0 ? cholSolve(f.factor, e.u) : scoreStep(e);
     return { e, delta };
   };
   let cur = evaluate(b, true),
@@ -624,7 +644,9 @@ function fitCore(
   for (let it = 1; it <= maxiter; it++) {
     if (stalled) break;
     const next = evaluate(trial, true);
-    if (Number.isFinite(next.ll) && Math.abs(1 - best / next.ll) <= tol) {
+    // (llShift: the log-likelihood of a response divided by 2^e differs from the response's by a constant, which is
+    // added back so that the relative change, and with it where the iterations stop, is that of the response itself)
+    if (Number.isFinite(next.ll) && Math.abs(1 - (best + llShift) / (next.ll + llShift)) <= tol) {
       b.splice(0, b.length, ...trial);
       cur = next;
       best = next.ll;
@@ -787,11 +809,111 @@ function survregFormula(formula: string, data: DataFrame, options: SurvregFormul
   return attachSurvInfo(fit, f);
 }
 
+/**
+ * The power of 2 of the spread of a location-scale response (the range of its finite values less the offset), or 0
+ * where it is within 2^+-10 or the distribution takes the log of the time
+ */
+function responseExponent(time: readonly number[], options: SurvregOptions): number {
+  const d = options.dist ?? "weibull";
+  if (!["gaussian", "logistic", "t", "extreme"].includes(d)) return 0;
+  let lo = Infinity,
+    hi = -Infinity;
+  const add = (v: number | undefined, i: number): void => {
+    const c = (v ?? NaN) - (options.offset?.[i] ?? 0);
+    if (!Number.isFinite(c)) return;
+    lo = Math.min(lo, c);
+    hi = Math.max(hi, c);
+  };
+  time.forEach((v, i) => add(v, i));
+  options.time2?.forEach((v, i) => add(v, i));
+  const range = hi - lo;
+  if (!(range > 0 && range < Infinity)) return 0;
+  const e = Math.floor(Math.log2(range));
+  return Math.abs(e) > RESPONSE_EXPONENT_LIMIT ? e : 0;
+}
+const RESPONSE_EXPONENT_LIMIT = 10;
+
+/**
+ * survreg of the arrays. A gaussian, logistic, t or extreme-value response whose spread is far from 1 (beyond 2^+-10)
+ * is fitted divided by a power of 2 near its spread and taken back exactly (BUG-survival-3 of 1.34.1): the information
+ * of the coefficients goes as 1 / scale^2 and that of the log scale does not, so with the scale near 5e4 the
+ * coefficients' Cholesky pivots fell below the tolerance relative to the log scale's (aliased, NaN), and near 1e-5 the
+ * log scale's did (no step for it: the iterations stopped early). The rule that stops the iterations is applied to the
+ * response's log-likelihood (the steps are the same in exact arithmetic), and responses of ordinary spread are fitted
+ * as they are, so that the iterations stay R's to the bit
+ */
 function survregArrays(
   time: readonly number[],
   event?: readonly (number | boolean)[],
   x: readonly (readonly number[])[] = [],
   options: SurvregOptions = {},
+): SurvregResult {
+  const e = responseExponent(time, options);
+  if (e === 0) return survregArraysAsIs(time, event, x, options);
+  const down = (v: number): number => ldexpWide(v, -e);
+  const scaledOptions: SurvregOptions = { ...options };
+  if (options.time2 !== undefined) scaledOptions.time2 = options.time2.map(down);
+  if (options.offset !== undefined) scaledOptions.offset = options.offset.map(down);
+  // a fixed scale (exponential and rayleigh take the log of the time and are not scaled here)
+  if (options.scale !== undefined && options.scale > 0) scaledOptions.scale = down(options.scale);
+  const p0 = x.length === 0 ? 0 : x[0]!.length;
+  const p = p0 + ((options.intercept ?? true) ? 1 : 0);
+  if (options.init !== undefined) scaledOptions.init = options.init.map((v, j) => (j < p ? down(v) : v - e * Math.LN2));
+  const inner = unreported(() => survregArraysAsIs(time.map(down), event, x, scaledOptions, e));
+  return reported("survreg", responseUnscaled(inner, e));
+}
+
+/** A survreg fit of the response divided by 2^e taken back to the response (exact but for the log scales and log-likelihoods) */
+function responseUnscaled(f: SurvregResult, e: number): SurvregResult {
+  const p = f.coefficients.length;
+  const up = (v: number): number => ldexpWide(v, e);
+  const ls = e * Math.LN2;
+  const isCoef = (j: number): boolean => j < p;
+  // the density of an exact observation is that of the scaled one divided by 2^e; censored probabilities are the same
+  let exact = 0;
+  f.status.forEach((s, i) => {
+    if (s === 1) exact += f.weights[i]!;
+  });
+  const value = f.value.map((v, j) => (isCoef(j) ? up(v) : v + ls));
+  const se = f.se.map((v, j) => (isCoef(j) ? up(v) : v));
+  // the coefficients' z and p do not change; a log scale's value moves by e log 2, so its z and p are recomputed
+  const z = f.z.map((v, j) => (isCoef(j) || Number.isNaN(v) ? v : value[j]! / se[j]!));
+  const pv = f.p.map((v, j) => (isCoef(j) || Number.isNaN(z[j]!) ? v : 2 * pnorm(-Math.abs(z[j]!))));
+  const out: SurvregResult = {
+    ...f,
+    coefficients: f.coefficients.map(up),
+    scale: f.scale.map(up),
+    table: { value, se, z, p: pv },
+    icoef: f.icoef.map((v, j) => (j === 0 ? up(v) : v + ls)),
+    var: f.var.map((row, a) => row.map((v, b) => ldexpWide(v, (isCoef(a) ? e : 0) + (isCoef(b) ? e : 0)))),
+    loglik: [f.loglik[0] - exact * ls, f.loglik[1] - exact * ls],
+    linearPredictors: f.linearPredictors.map(up),
+    score: f.score.map((v, j) => (isCoef(j) ? ldexpWide(v, -e) : v)),
+    value,
+    se,
+    z: z.slice(),
+    p: pv.slice(),
+    offset: f.offset.map(up),
+    y: f.y.map(up),
+    lower: f.lower.map(up),
+    upper: f.upper.map(up),
+  };
+  const state = survregNumericState.get(f);
+  if (state !== undefined) {
+    survregNumericState.set(out, {
+      V: state.V.map((row, a) => row.map((v, b) => ldexpWide(v, (isCoef(a) ? e : 0) + (isCoef(b) ? e : 0)))),
+      xExponent: state.xExponent.slice(),
+    });
+  }
+  return out;
+}
+
+function survregArraysAsIs(
+  time: readonly number[],
+  event?: readonly (number | boolean)[],
+  x: readonly (readonly number[])[] = [],
+  options: SurvregOptions = {},
+  responseExp = 0,
 ): SurvregResult {
   const type = options.type ?? "right",
     d = options.dist ?? "weibull",
@@ -1038,6 +1160,10 @@ function survregArrays(
   // The null fit supplies the full model's starting scales and loglik[1]. It is iterated to convergence
   // independently of the full-model maxiter; an intercept-only fit itself still uses the user's maxiter.
   const nullMaxiter = isNull ? maxiter : Math.max(maxiter, 1000);
+  // the response divided by 2^responseExp: the log-likelihood of the response is this fit's less the weighted number of
+  // exact observations times responseExp log 2
+  let llShift = 0;
+  if (responseExp !== 0) st.forEach((v, i) => (llShift -= v === 1 ? ww[i]! * responseExp * Math.LN2 : 0));
   const nullFit = fitCore(
     nullX,
     yy,
@@ -1055,6 +1181,7 @@ function survregArrays(
     nullMaxiter,
     tol,
     control.tolerChol ?? 1e-10,
+    llShift,
   );
   let start = base.slice();
   if (fixed === undefined) for (let s = 0; s < k; s++) start[p + s] = nullFit.b[1 + s]!;
@@ -1085,7 +1212,17 @@ function survregArrays(
   }
   let model = isNull
     ? nullFit
-    : fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, start, maxiter, tol, control.tolerChol ?? 1e-10);
+    : fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, start, maxiter, tol, control.tolerChol ?? 1e-10, llShift);
+  // A fit that ends below the intercept-only fit, a point of the same model, has failed (BUG-survival-5 of 1.34.1: with
+  // an aliased column on 3 observations the start's information was indefinite and the steps from the scores too short
+  // to get anywhere in 30 iterations; weibull ended at -296 against the null fit's -4.81): it is fitted again from the
+  // null fit (the intercept first, the other coefficients 0), and that fit kept if it converges higher. Fits that end
+  // above it are not touched, so that their iterations stay R's, nor fits stopped on purpose (maxiter 0 or 1)
+  if (!isNull && intercept && options.init === undefined && maxiter >= 2 && model.ll + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll) {
+    const fromNull = [nullFit.b[0]!, ...Array(p - 1).fill(0), ...(fixed === undefined ? nullFit.b.slice(1) : [])];
+    const again = fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, fromNull, maxiter, tol, control.tolerChol ?? 1e-10, llShift);
+    if (!again.warn && again.ll > model.ll) model = again;
+  }
   // A covariate with a large common value (x + 1e8) is collinear with the intercept to the Cholesky tolerance, though
   // R's survreg fits it (experiments/qccbt118-old-extreme.R): when a coefficient comes out aliased, fit again with the
   // covariates centred and take the intercept and the covariance back exactly (b0 = b0c - sum c_j b_j, V = T Vc T').
@@ -1112,6 +1249,7 @@ function survregArrays(
       maxiter,
       tol,
       control.tolerChol ?? 1e-10,
+      llShift,
     );
     if (!refit.z.slice(0, p).some(Number.isNaN)) {
       const q2 = refit.b.length,

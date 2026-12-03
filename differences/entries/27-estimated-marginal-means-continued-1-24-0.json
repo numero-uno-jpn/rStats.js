@@ -156,8 +156,8 @@
       },
       "version": "1.24.0",
       "text": {
-        "en": "- **Nesting: no \"(nothing)\" rows.** A nest of one level has no pairwise contrast; R adds a row \"(nothing)\" with NA and\n  notes the joint test \"e\", rStats.js leaves the row out. Proportional weights over a three-level hierarchy give the\n  staged frequencies (R stops: \"Nonconforming number of weights\"); a numeric vector of weights with nesting is an\n  error (R's check is against an unstated stage). `jointTests` with `by` and nesting is an error (R gives only\n  \"(confounded)\" rows with NA). The reference grid holds only the combinations in the nests (R keeps the others with\n  weight 0 and hides them).",
-        "ja": "- **入れ子: \"(nothing)\" の行は作りません。** 1 水準の入れ子には対比がありません。R は NA の \"(nothing)\" の行を足し、joint test に\n  \"e\" を付けます。rStats.js はその行を作りません。3 段の階層の proportional の重みは段ごとの度数になります (R は \"Nonconforming\n  number of weights\" で止まります)。入れ子のある数値の重みのベクトルはエラーです (R はどの段の数と比べるか示しません)。`by` と\n  入れ子のある `jointTests` はエラーです (R は NA の \"(confounded)\" の行だけを返します)。参照グリッドは入れ子の中の組み合わせだけを\n  持ちます (R はほかを重み 0 で持ち、表示しません)。"
+        "en": "- **Nesting: no \"(nothing)\" rows.** A nest of one level has no pairwise contrast; R adds a row \"(nothing)\" with NA and\n  notes the joint test \"e\", rStats.js leaves the row out. Proportional weights over a three-level hierarchy give the\n  staged frequencies (R stops: \"Nonconforming number of weights\"); a numeric vector of weights with nesting is an\n  error (R's check is against an unstated stage). `jointTests` with `by` and nesting is an error (R gives only\n  \"(confounded)\" rows with NA). The reference grid holds only the combinations in the nests (R keeps the others with\n  weight 0 and hides them). The same for the pairs of a regridded grid of a single mean: R gives a \"(nothing)\" row of NA with the note \"still on the <scale> scale\"; rStats.js gives no rows, with R's note (1.34.1).",
+        "ja": "- **入れ子: \"(nothing)\" の行は作りません。** 1 水準の入れ子には対比がありません。R は NA の \"(nothing)\" の行を足し、joint test に\n  \"e\" を付けます。rStats.js はその行を作りません。3 段の階層の proportional の重みは段ごとの度数になります (R は \"Nonconforming\n  number of weights\" で止まります)。入れ子のある数値の重みのベクトルはエラーです (R はどの段の数と比べるか示しません)。`by` と\n  入れ子のある `jointTests` はエラーです (R は NA の \"(confounded)\" の行だけを返します)。参照グリッドは入れ子の中の組み合わせだけを\n  持ちます (R はほかを重み 0 で持ち、表示しません)。 regrid した 1 つの平均の格子の pairs でも同じです: R は \"(nothing)\" の NA の行と「still on the <scale> scale」の注記を出し、rStats.js は行なしで注記は R と同じです (1.34.1)。"
       },
       "functions": [
         "jointTests"
@@ -182,7 +182,7 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-emmixed-log.md, check135-fixemmixed-log.md).",
       "tags": [
         "area:estimated-marginal-means",
         "pkg:base-r",
@@ -203,8 +203,8 @@
       },
       "version": "1.24.0",
       "text": {
-        "en": "- **Tukey p values below about 1e-4.** With small df R's ptukey can be 1 % off there (k 5, df 9: R 1.6482e-6,\n  rStats.js 1.6336e-6, equal to an independent integration of the studentized range).",
-        "ja": "- **1e-4 程度未満の Tukey の p 値。** df が小さいと R の ptukey はそこで 1 % ずれます (k 5、df 9 で R は 1.6482e-6、rStats.js は\n  1.6336e-6。スチューデント化された範囲の独立な積分と一致)。"
+        "en": "- **Tukey p values below about 1e-4.** With small df R's ptukey can be 1 % off there (k 5, df 9: R 1.6482e-6,\n  rStats.js 1.6336e-6, equal to an independent integration of the studentized range). In the 1.34.1 checks the error was larger: 3 times at df 2 (`ptukey(66.435, 20, 2, lower.tail = FALSE)`: R 0.001, a double integral 0.0032747), 4 % with 50 groups and nranges 2 (R 0.05, 0.0519998), 19 % at df 3 with 5 groups (R 0.001, 0.000837); rStats.js agrees with the integrals to 1e-14.",
+        "ja": "- **1e-4 程度未満の Tukey の p 値。** df が小さいと R の ptukey はそこで 1 % ずれます (k 5、df 9 で R は 1.6482e-6、rStats.js は\n  1.6336e-6。スチューデント化された範囲の独立な積分と一致)。 1.34.1 の照合ではさらに大きくずれました: df 2 で 3 倍 (`ptukey(66.435, 20, 2, lower.tail = FALSE)`: R 0.001、二重積分 0.0032747)、50 群・nranges 2 で 4 % (R 0.05、0.0519998)、df 3・5 群で 19 % (R 0.001、0.000837)。rStats.js は積分と 1e-14 まで一致します。"
       },
       "functions": [],
       "rFunctions": [],
@@ -227,12 +227,13 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-descdist-log.md).",
       "tags": [
         "area:estimated-marginal-means",
         "pkg:base-r",
         "topic:p-values",
-        "topic:r-version"
+        "topic:r-version",
+        "topic:tail"
       ]
     },
     {

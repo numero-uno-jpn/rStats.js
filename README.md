@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.34.0.** The goal is to cover the numerical core of R's
+Status: **1.34.1.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -317,21 +317,21 @@ removed. Approximate sizes after minification and gzip:
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
 | `wilcoxTest` / `fisherTest` / `tTest` | 26.3 / 28.0 / 38.4 KB |
 | `qbeta` / `pt` and `qt` | 43.8 / 40.3 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 48.7 / 65.8 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 27.2 / 77.6 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 54.9 / 74.1 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 56.3 / 22.2 / 8.1 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 29.7 / 66.5; 73.0 KB |
-| `coxme` with all its methods (from `/mixed`) | 57.0 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 32.7 / 70.1 / 107.1 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 48.9 / 66.4 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 27.4 / 77.8 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 55.1 / 74.4 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 56.5 / 22.3 / 8.1 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 29.8 / 66.6; 73.0 KB |
+| `coxme` with all its methods (from `/mixed`) | 57.1 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 32.8 / 70.1 / 107.5 KB |
 | the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 52.1 / 15.5 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 48.2 KB |
 | `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 43.4 / 4.2 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 16.5 / 24.8 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 4.2 / 15.1 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 3.8 / 56.8 KB |
-| everything in the main entry point (`dist/rstats.js`) | 464.8 KB |
-| everything in `/emmeans` | 115.1 KB |
+| everything in the main entry point (`dist/rstats.js`) | 467.8 KB |
+| everything in `/emmeans` | 116.6 KB |
 
 (`npm run size` measures these.)
 
@@ -344,11 +344,11 @@ the main entry point), and `/mixed` (`lmer`, `glmer` and their methods), `/regre
 
 Without a bundler, load the single-file build `dist/rstats.js` (one minified ES module with every
 function of the main entry point, that is, all but those of `/mixed`, `/regression`, `/multivariate`, `/timeseries`,
-`/smoothing`, `/causal`, `/plot` and `/emmeans`; 464 KB gzipped) from jsDelivr, which serves each npm release:
+`/smoothing`, `/causal`, `/plot` and `/emmeans`; 468 KB gzipped) from jsDelivr, which serves each npm release:
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.1/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
@@ -364,7 +364,7 @@ A page that needs only some areas can load the per-area bundles instead: `dist/d
 `dist/tests.js`, `dist/linalg.js`, `dist/descriptive.js`, `dist/numerics.js`, `dist/special.js`,
 `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js` and `dist/emmeans.js` export the same functions as the subpaths above, and share their common code through
 `dist/chunks/`, so loading two areas does not load that code twice. With its chunks, one area
-transfers 38 KB (`special`) to 429 KB (`tests`) gzipped.
+transfers 38 KB (`special`) to 432 KB (`tests`) gzipped.
 
 Use either `dist/rstats.js` or the per-area bundles on one page, not both: they are separate sets of modules, so a
 page that mixes them loads the common code twice and has two random number states (`setSeed` from one does not seed

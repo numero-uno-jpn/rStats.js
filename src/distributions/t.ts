@@ -204,7 +204,9 @@ export function qt1(p: number, df: number, lowerTail: boolean, logP: boolean): n
     const y = hugeDfTailQuantile(logTarget, df);
     return lower ? -y : y;
   }
-  if (logTarget === -Math.LN2 && linearTarget === 0.5) return 0;
+  // the median: with log p, -LN2 in doubles is the log of 0.5 + 1.2e-17, but R and qnorm answer 0 there (a solve of |t|
+  // with the sign of the smaller tail gave -4.9e-17, 1.34.1's fuzz135-descdist)
+  if (logTarget === -Math.LN2 && (linearTarget === undefined || linearTarget === 0.5)) return 0;
   if (df < TINY_DF) {
     // Invert P[T > t] = 1/2 - (n/2) asinh(t / sqrt(n)) (tinyDfDelta) for t: Infinity unless p is within about
     // 400 n of 1/2. (Through the general code below lbeta(n/2, 1/2) is Infinity at a subnormal n, and the solver stopped

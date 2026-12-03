@@ -72,9 +72,12 @@ export interface MetaResult {
   "lower.common": number;
   /** The upper bound of the common-effect interval (at `levelMa`). */
   "upper.common": number;
-  /** The z statistic of the common effect (estimate / standard error). */
+  /**
+   * The z statistic of the common effect, (estimate - null) / standard error with the null 0 (metaprop, metamean and
+   * metarate: their `nullEffect`, NaN by default, so NaN).
+   */
   "statistic.common": number;
-  /** The two-sided p-value of the common effect. */
+  /** The two-sided p-value of the common effect (NaN where the statistic is). */
   "pval.common": number;
   /** The random-effects pooled estimate. */
   "TE.random": number;
@@ -84,9 +87,9 @@ export interface MetaResult {
   "lower.random": number;
   /** The upper bound of the random-effects interval (at `levelMa`). */
   "upper.random": number;
-  /** The test statistic of the random effect (z, or t with Hartung-Knapp). */
+  /** The test statistic of the random effect (z, or t with Hartung-Knapp), against the null as `statistic.common`. */
   "statistic.random": number;
-  /** The two-sided p-value of the random effect (normal, or t with Hartung-Knapp). */
+  /** The two-sided p-value of the random effect (normal, or t with Hartung-Knapp; NaN where the statistic is). */
   "pval.random": number;
   /** Degrees of freedom of the random interval (k - 1 with Hartung-Knapp, else null). */
   "df.random": number | null;
@@ -164,7 +167,7 @@ export function pWeightedChisq(q0: number, lambda0: readonly number[]): number {
   const r = lam.length; const lmin = Math.min(...lam), lmax = Math.max(...lam);
   const beta = (2 * lmin * lmax) / (lmin + lmax); const rho = (lmax - lmin) / (lmax + lmin);
   const K = rho < 1e-12 ? 1 : Math.ceil(Math.log(1e-17) / Math.log(rho)) + 10;
-  if (K <= 20000) {
+  if (K <= 2000) {
     const x = q / beta; const gam = lam.map((l) => 1 - beta / l);
     const c: number[] = [Math.exp(0.5 * sum(lam.map((l) => Math.log(beta / l))))];
     const g: number[] = [0]; for (let m = 1; m <= K; m++) g.push(0.5 * sum(gam.map((gj) => gj ** m)));
@@ -203,15 +206,38 @@ export function genqInterval(y: readonly number[], v: readonly number[], a: read
   const cdf = (t2: number): number => {
     const s = v.map((vi) => Math.sqrt(vi + t2));
     const M = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => s[i]! * ((i === j ? a[i]! : 0) - (a[i]! * a[j]!) / sa) * s[j]!));
-    return pWeightedChisq(qObs, symmetricEigen(M).values.map((l) => Math.max(0, l)));
+    // M has rank k - 1 (its null vector is S^(-1/2) 1): the smallest eigenvalue, 0 up to rounding, is left out (1.34.1,
+    // BUG-meta-25: a rounding residue above the cut of pWeightedChisq made the weights look spread over 1e14 and the
+    // series or the integral slow)
+    const values = symmetricEigen(M).values.slice().sort((x, y) => y - x).slice(0, k - 1);
+    return pWeightedChisq(qObs, values.map((l) => Math.max(0, l)));
   };
   const alpha = 1 - level;
+  const c0 = cdf(0);
   const solve = (target: number): number => {
-    if (cdf(0) <= target) return 0;
+    if (c0 <= target) return 0;
     // the bracket and the stopping rule at the data's scale (relative), for study variances of any size
-    let hi = Math.max(...v); for (let i = 0; i < 2100 && cdf(hi) > target && Number.isFinite(hi); i++) hi *= 2;
-    let lo = 0;
-    for (let i = 0; i < 2200 && hi - lo > 1e-15 * hi; i++) { const mid = (lo + hi) / 2; if (mid === lo || mid === hi) break; if (cdf(mid) > target) lo = mid; else hi = mid; }
+    // (the cdf decreases in tau2)
+    let lo = 0, flo = c0 - target, hi = Math.max(...v), fhi = cdf(hi) - target;
+    for (let i = 0; i < 2100 && fhi > 0 && Number.isFinite(hi); i++) { lo = hi; flo = fhi; hi *= 2; fhi = cdf(hi) - target; }
+    if (!(fhi <= 0)) return NaN;
+    // regula falsi with the Illinois modification, a bisection step where it does not halve the bracket: about 10 to 20
+    // evaluations of the cdf instead of 50 bisections (1.34.1, BUG-meta-25: a call took up to 8.5 s where each
+    // evaluation is an Imhof integral)
+    let side = 0;
+    for (let i = 0; i < 400 && hi - lo > 1e-15 * hi; i++) {
+      const width = hi - lo;
+      let m = fhi === flo ? (lo + hi) / 2 : (lo * fhi - hi * flo) / (fhi - flo);
+      if (!(m > lo && m < hi)) m = lo + (hi - lo) / 2;
+      if (m === lo || m === hi) break;
+      const fm = cdf(m) - target;
+      if (fm === 0) return m;
+      if (fm > 0) { lo = m; flo = fm; if (side === -1) fhi /= 2; side = -1; } else { hi = m; fhi = fm; if (side === 1) flo /= 2; side = 1; }
+      if (hi - lo > 0.5 * width) {
+        const mid = lo + (hi - lo) / 2; if (mid === lo || mid === hi) break;
+        const fmid = cdf(mid) - target; if (fmid > 0) { lo = mid; flo = fmid; } else { hi = mid; fhi = fmid; }
+      }
+    }
     return (lo + hi) / 2;
   };
   return [solve(1 - alpha / 2), solve(alpha / 2)];
@@ -256,7 +282,7 @@ export function heterogeneityIntervals(Q: number, k: number, level: number): {
  *
  * @category Meta-analysis
  */
-export interface MetaCoreInternal { fixedTau2?: number; fixedQ?: number }
+export interface MetaCoreInternal { fixedTau2?: number; fixedQ?: number; nullTE?: number; noTauCi?: boolean }
 
 export function metaCore(TE: readonly number[], seTE: readonly number[], options: MetaCommonOptions & MetaCoreInternal = {}): MetaResult {
   // all of it is equivariant in the scale: for extreme scales (seTE beyond 2^+-200, where the variances leave or near
@@ -266,7 +292,7 @@ export function metaCore(TE: readonly number[], seTE: readonly number[], options
   const mx = Math.max(...seTE.map(Math.abs));
   const c = mx > 0 && Number.isFinite(mx) && (mx > 2 ** 200 || mx < 2 ** -200) ? 2 ** Math.round(Math.log2(mx)) : 1;
   if (c === 1) return metaCoreScaled(TE, seTE, options);
-  const r = metaCoreScaled(TE.map((t) => t / c), seTE.map((s) => s / c), { ...options, ...(options.fixedTau2 !== undefined ? { fixedTau2: options.fixedTau2 / c / c } : {}) });
+  const r = metaCoreScaled(TE.map((t) => t / c), seTE.map((s) => s / c), { ...options, ...(options.fixedTau2 !== undefined ? { fixedTau2: options.fixedTau2 / c / c } : {}), ...(options.nullTE !== undefined ? { nullTE: options.nullTE / c } : {}) });
   const lin = ["TE.common", "seTE.common", "lower.common", "upper.common", "TE.random", "seTE.random", "lower.random", "upper.random", "seTE.predict", "lower.predict", "upper.predict", "tau", "lower.tau", "upper.tau"] as const;
   const sq = ["tau2", "lower.tau2", "upper.tau2"] as const;
   const out: MetaResult = { ...r, TE: TE.slice(), seTE: seTE.slice(), "w.common": r["w.common"].map((w) => w / c / c), "w.random": r["w.random"].map((w) => w / c / c) };
@@ -306,16 +332,18 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
   }
   const wr = v.map((x) => 1 / (x + tau2)); const swr = sum(wr);
   const teR = sum(wr.map((wi, i) => wi * TE[i]!)) / swr;
+  // the effect under the null hypothesis on the scale of TE (0; metaprop, metamean and metarate: NaN by default, no test)
+  const nullTE = options.nullTE ?? 0;
   let seR = Math.sqrt(1 / swr); let lowR: number, upR: number, statR: number, pR: number, dfR: number | null = null;
   if (ciMethod === "HK" && k > 1) {
     const qhk = sum(wr.map((wi, i) => wi * (TE[i]! - teR) ** 2)) / (k - 1);
     seR = Math.sqrt(qhk / swr); dfR = k - 1;
     const tq = qt1(0.5 + levelMa / 2, dfR, true, false);
-    lowR = teR - tq * seR; upR = teR + tq * seR; statR = teR / seR; pR = 2 * pt1(-Math.abs(statR), dfR, true, false);
+    lowR = teR - tq * seR; upR = teR + tq * seR; statR = (teR - nullTE) / seR; pR = 2 * pt1(-Math.abs(statR), dfR, true, false);
   } else {
-    lowR = teR - zMa * seR; upR = teR + zMa * seR; statR = teR / seR; pR = 2 * (pnorm(-Math.abs(statR)) as number);
+    lowR = teR - zMa * seR; upR = teR + zMa * seR; statR = (teR - nullTE) / seR; pR = 2 * (pnorm(-Math.abs(statR)) as number);
   }
-  const statC = teC / seC;
+  const statC = (teC - nullTE) / seC;
   // prediction interval ("V"): t(k - 1) with sqrt(tau2 + seTE.random^2)
   // (with the classic seTE.random also under Hartung-Knapp, log 96)
   // with one study none of it (R's NA: experiments/check134-meta2-log.md, e; before 1.34.0 seTE.predict and df 0)
@@ -323,7 +351,8 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
   const tp = dfPred > 0 ? qt1(0.5 + levelPredict / 2, dfPred, true, false) : NaN;
   // tau2 interval
   let lt = NaN, ut = NaN;
-  if (k > 1) {
+  // (noTauCi: the steps of metainf and metacum, which report no tau2 interval)
+  if (k > 1 && !options.noTauCi) {
     if (methodTauCi === "QP") {
       const fit = unreported(() => rma(TE as number[], v, { method: methodTau as MetaMethod, level: 100 * level }));
       const row = unreported(() => confintRma(fit, { type: "QP", level: 100 * level })).random.rows[0]!;

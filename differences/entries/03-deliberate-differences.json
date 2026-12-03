@@ -579,7 +579,7 @@
       "version": "1.34.0",
       "text": {
         "en": "- **Degenerate data without a defined result are errors** where R returns NaN, Inf or the point where its iterations stopped (found in the 1.34.0 checks of degenerate data; D0401 lists the earlier cases): `polr` with a response level without observations (its cut-points are not identified; R returns a fit); `geeglm` with one cluster and an exchangeable working correlation (singular; R's sandwich is 0) or a constant response (R: standard errors NaN); `glmnet` with Poisson counts all 0 (R does not converge and returns an empty model with warnings); `betareg` with a constant response (R fails in the summary); `glmer` on separated data; `propTest` with no successes, or only successes, in every group (R: NaN; as `propTrendTest`); `rma` with a sampling variance of 0 for the random-effects estimators (metafor fits REML and HE with a warning); `metapropGlmm` without events or with only events; `metacor` with a correlation of ±1 (ZCOR; R pools to Inf) or a study of n = 3; `scheffeTest` and `williamsTest` with a pooled within-group variance of 0 or without residual degrees of freedom (as `tukeyTest` and `dunnettTest`; R: Inf with p 0, or NaN); DeLong's variance, interval and covariance (`varRoc`, `ciAuc`, `covRoc`) with fewer than two controls or cases (pROC: NA); `epiSssupc` with `sigma` = 0 (epiR: n = 0); `getInitial` with a constant response, for every self-starting model (R's SSlogis stops too; the shape is not identified).",
-        "ja": "- **結果が定義されない退化したデータはエラーにします** (R は NaN・Inf か、反復の止まった点を返す場合でも。1.34.0 の退化データの照合で見つけたもの。それまでのものは D0401): 観測のない応答水準のある `polr` (その切断点が識別されない。R は fit を返す)、1 クラスターで exchangeable の作業相関の `geeglm` (特異。R のサンドイッチは 0) と応答が定数の `geeglm` (R は標準誤差 NaN)、計数がすべて 0 の Poisson の `glmnet` (R は収束せず、警告付きで空のモデルを返す)、応答が定数の `betareg` (R は要約で失敗)、分離したデータの `glmer`、どの群も成功 0 か成功だけの `propTest` (R は NaN。`propTrendTest` と同じ)、変量効果の推定法で標本分散 0 の研究がある `rma` (metafor は REML と HE を警告付きで当てはめる)、事象のない、または事象だけの `metapropGlmm`、相関 ±1 (ZCOR。R は Inf に併合) か n = 3 の研究がある `metacor`、群内の併合分散 0 か残差自由度 0 の `scheffeTest`・`williamsTest` (`tukeyTest`・`dunnettTest` と同じ。R は Inf と p 0、または NaN)、対照か症例が 2 未満の DeLong の分散・区間・共分散 (`varRoc`・`ciAuc`・`covRoc`。pROC は NA)、`sigma` = 0 の `epiSssupc` (epiR は n = 0)、応答が定数の `getInitial` (どの自己開始モデルでも。R の SSlogis も止まる。形が識別できない)。"
+        "ja": "- **結果が定義されない退化したデータはエラーにします** (R は NaN・Inf か、反復の止まった点を返す場合でも。1.34.0 の退化データの照合で見つけたもの。それまでのものは D0401): 観測のない応答水準のある `polr` (その切断点が識別されない。R は fit を返す)、1 クラスターで exchangeable の作業相関の `geeglm` (特異。R のサンドイッチは 0) と応答が定数の `geeglm` (R は標準誤差 NaN)、計数がすべて 0 の Poisson の `glmnet` (R は収束せず、警告付きで空のモデルを返す)、応答が定数の `betareg` (R は要約で失敗)、分離したデータの `glmer`、どの群も成功 0 か成功だけの `propTest` (R は NaN。`propTrendTest` と同じ)、変量効果の推定法で推定値の分散 (sampling variance) が 0 の研究がある `rma` (metafor は REML と HE を警告付きで当てはめる)、事象のない、または事象だけの `metapropGlmm`、相関 ±1 (ZCOR。R は Inf に併合) か n = 3 の研究がある `metacor`、群内の併合分散 0 か残差自由度 0 の `scheffeTest`・`williamsTest` (`tukeyTest`・`dunnettTest` と同じ。R は Inf と p 0、または NaN)、対照か症例が 2 未満の DeLong の分散・区間・共分散 (`varRoc`・`ciAuc`・`covRoc`。pROC は NA)、`sigma` = 0 の `epiSssupc` (epiR は n = 0)、応答が定数の `getInitial` (どの自己開始モデルでも。R の SSlogis も止まる。形が識別できない)。"
       },
       "functions": [
         "polr",
@@ -704,8 +704,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `qbeta` answer underflows (e.g. `qbeta(0.5, 1e-10, 2.5)`) | 2^-1024 (5.56e-309) | 0 |",
-        "ja": "| `qbeta` の答えがアンダーフローする (たとえば `qbeta(0.5, 1e-10, 2.5)`) | 2^-1024 (5.56e-309) | 0 |"
+        "en": "| `qbeta` answer underflows (e.g. `qbeta(0.5, 1e-10, 2.5)`), with or without `ncp` | 2^-1024 (5.56e-309), also 2^-1023 (1.11e-308) or DBL_MIN (2.23e-308) | 0 |",
+        "ja": "| `qbeta` の答えがアンダーフローする (たとえば `qbeta(0.5, 1e-10, 2.5)`。`ncp` の有無によらない) | 2^-1024 (5.56e-309)。2^-1023 (1.11e-308) や DBL_MIN (2.23e-308) のことも | 0 |"
       },
       "functions": [
         "qbeta"
@@ -730,10 +730,64 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-descdist-log.md).",
       "tags": [
         "area:distributions",
         "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1042",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Distributions"
+        ],
+        "ja": [
+          "意図的な違い",
+          "分布"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| glmer on separated data (a level of a factor with every response 0) | no warning; stops at a finite point (probit −6.3 with standard error 836, logit −28.7 with 6.4e5) | the warning \"glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)\", the fixed effect where the minimisation ended (−1e151 for probit, standard errors NaN); logit and cloglog fail (\"pwrssUpdate did not converge in (maxit) iterations\") |",
+        "ja": "| 分離したデータ (ある因子の水準で応答がすべて 0) の glmer | 警告なし。有限の点で止まる (probit −6.3、標準誤差 836。logit −28.7、6.4e5) | 警告 \"glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)\"、最小化の止まった所の固定効果 (probit で −1e151、標準誤差 NaN)。logit と cloglog は失敗する (\"pwrssUpdate did not converge in (maxit) iterations\") |"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [
+        "glmer"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fixemmixed-log.md",
+        "experiments/check135-fixemmixed-probe1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:output"
       ]
     },
     {
@@ -1791,15 +1845,18 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: for shapes 0, 0 the upper-tail quantile is the lower-tail one"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 1; R 4.6.2 and the latest R-devel): the two-point case of shapes 0, 0 compares the given p with 1/2 before an upper-tail p is turned into a lower-tail one"
       },
-      "reports": [],
+      "reports": [
+        "R036"
+      ],
       "evidence": [
         "experiments/degenerate134c-dist.R",
         "experiments/degenerate134c-dist.json",
         "experiments/check134-X3c-log.md",
-        "test/degenerate134c-dist.test.ts"
+        "test/degenerate134c-dist.test.ts",
+        "experiments/reports135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
@@ -4121,8 +4178,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`glmConfint`** gives NaN limits when the fit, or a restricted fit of the profile, does not converge.",
-        "ja": "- **`glmConfint`** は、当てはめ、またはプロファイルの制約付き当てはめが収束しないとき、その限界を NaN にします。"
+        "en": "- **`glmConfint`** gives NaN limits when the fit, or a restricted fit of the profile, does not converge. Since 1.34.1 a restricted fit uses the fit's own QR tolerance; when the coefficients do not settle it is iterated again by the deviance rule (epsilon 1e-10, 200 iterations); when it fails it is started again from the previous profile point and then from the fit's other coefficients; when a bracketing point fails the search moves back towards the estimate by halves. Only then is the limit NaN; `glmConfint` does not throw.",
+        "ja": "- **`glmConfint`** は、当てはめ、またはプロファイルの制約付き当てはめが収束しないとき、その限界を NaN にします。1.34.1 から、制約付き当てはめは当てはめ自身の QR の許容を使い、係数が落ち着かなければ逸脱度の規則 (epsilon 1e-10、200 回) で反復し直し、失敗したら直前のプロファイルの点、次に当てはめの他の係数から始め直し、括弧づけの点で失敗したら推定値の側へ半分ずつ戻します。それでも駄目なときだけ限界を NaN にします。`glmConfint` は例外を投げません。"
       },
       "functions": [
         "glmConfint"
@@ -4147,7 +4204,7 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:generalized-linear-models",
         "topic:convergence",
@@ -4867,8 +4924,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`coxph`** takes the covariates as a matrix (no formula), so the cluster is only the `cluster` option (R's\n  `cluster()` term of the formula, and R's warning when both are given, do not exist). With the robust variance, a\n  single cluster is an error \"at least two clusters are needed for the robust variance\" (R fails with \"(subscript)\n  logical subscript too long\" for two or more covariates). Cluster labels that are numbers with the same 15-digit\n  text are one cluster, as strata. An infinite case weight is an error \"'weights' must be finite\" (R's check of the\n  weights, > 0, lets it through). Weights of 2^64 or more are fitted divided by the power of 2 of the largest, which\n  leaves the coefficients and the robust variance as they are (weights × 2^1015, or one weight of 1e308 among\n  weights near 1, gave a coefficient 0 or NaN when the risk sums were formed from the weights as given); the log\n  likelihoods, the score test and the naive variance are scaled back (the log likelihoods −Inf where they are\n  beyond the doubles). R's own results for a coefficient running off to infinity over many iterations depend on the platform (x86_64\n  and arm64 R differ by 1e-7 after 20 iterations), so such fits agree with R only to that size.",
-        "ja": "- **`coxph`** は共変量を行列で受け取ります (formula はありません)。そのためクラスターは `cluster` オプションだけで指定し\n  ます (R の formula の `cluster()` 項と、両方を指定したときの R の警告はありません)。頑健分散でクラスターが 1 つだけの\n  ときは \"at least two clusters are needed for the robust variance\" のエラーです (R は共変量が 2 つ以上だと\n  \"(subscript) logical subscript too long\" で止まります)。15 桁の表記が同じ数値のクラスターのラベルは、層と同じく 1 つ\n  のクラスターです。無限大のケースの重みは \"'weights' must be finite\" のエラーです (R の重みの検査 (> 0) は通します)。\n  2^64 以上の重みは、最大の重みの 2 の冪で割って当てはめます。係数と頑健分散は変わりません (重みの 2^1015 倍や、1 に\n  近い重みの中の 1e308 の重みは、与えた重みのままリスク集合の和を作ると係数が 0 か NaN でした)。対数尤度・スコア検定・\n  通常の分散は元の重みの値に戻します (double の範囲を超える対数尤度は −Inf)。\n  多数の反復で\n  係数が無限大に向かう例では R 自身の結果がプラットフォームで違う (20 回の反復で x86_64 と arm64 の R が 1e-7\n  違う) ので、その程度までしか一致しません。"
+        "en": "- **`coxph`** takes the cluster from the formula's `cluster()` term or from the `cluster` option (with a matrix of covariates only the option). With the robust variance, a\n  single cluster is an error \"at least two clusters are needed for the robust variance\" (R fails with \"(subscript)\n  logical subscript too long\" for two or more covariates). Cluster labels that are numbers with the same 15-digit\n  text are one cluster, as strata. An infinite case weight is an error \"'weights' must be finite\" (R's check of the\n  weights, > 0, lets it through). Weights of 2^64 or more are fitted divided by the power of 2 of the largest, which\n  leaves the coefficients and the robust variance as they are (weights × 2^1015, or one weight of 1e308 among\n  weights near 1, gave a coefficient 0 or NaN when the risk sums were formed from the weights as given); the log\n  likelihoods, the score test and the naive variance are scaled back (the log likelihoods −Inf where they are\n  beyond the doubles). R's own results for a coefficient running off to infinity over many iterations depend on the platform (x86_64\n  and arm64 R differ by 1e-7 after 20 iterations), so such fits agree with R only to that size.",
+        "ja": "- **`coxph`** はクラスターを式の `cluster()` 項か `cluster` オプションで受け取ります (共変量を行列で渡すときはオプションだけです)。頑健分散でクラスターが 1 つだけの\n  ときは \"at least two clusters are needed for the robust variance\" のエラーです (R は共変量が 2 つ以上だと\n  \"(subscript) logical subscript too long\" で止まります)。15 桁の表記が同じ数値のクラスターのラベルは、層と同じく 1 つ\n  のクラスターです。無限大のケースの重みは \"'weights' must be finite\" のエラーです (R の重みの検査 (> 0) は通します)。\n  2^64 以上の重みは、最大の重みの 2 の冪で割って当てはめます。係数と頑健分散は変わりません (重みの 2^1015 倍や、1 に\n  近い重みの中の 1e308 の重みは、与えた重みのままリスク集合の和を作ると係数が 0 か NaN でした)。対数尤度・スコア検定・\n  通常の分散は元の重みの値に戻します (double の範囲を超える対数尤度は −Inf)。\n  多数の反復で\n  係数が無限大に向かう例では R 自身の結果がプラットフォームで違う (20 回の反復で x86_64 と arm64 の R が 1e-7\n  違う) ので、その程度までしか一致しません。"
       },
       "functions": [
         "coxph"
@@ -4895,7 +4952,7 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:survival-analysis",
         "pkg:base-r",
@@ -6395,8 +6452,8 @@
       },
       "version": "1.34.0",
       "text": {
-        "en": "- **An exact fit's statistics are rounding residue**: the residuals of a fit without error are about 1e-16 (or exactly 0) in R's QR and about 1e-32 in rStats.js's double-double least squares, so the t statistics, R², F, rstandard and Cook's distances (also emmeans' t and F ratios and simSlopes' t) are ratios of residue and differ from R's (y = x on three points: R NaN, rStats.js 3.16); both warn \"essentially perfect fit\" in the summary.",
-        "ja": "- **完全に当てはまる fit の統計量は丸めの残りです**: 誤差のない fit の残差は R の QR で約 1e-16 (または厳密に 0)、rStats.js の double-double の最小二乗で約 1e-32 なので、t 統計量・R²・F・rstandard・Cook の距離 (emmeans の t と F 比、simSlopes の t も) は残りどうしの比になり、R の値と違います (3 点の y = x で R は NaN、rStats.js は 3.16)。どちらも要約で \"essentially perfect fit\" と警告します。"
+        "en": "- **An exact fit's statistics are rounding residue**: the residuals of a fit without error are about 1e-16 (or exactly 0) in R's QR and about 1e-32 in rStats.js's double-double least squares, so the t statistics, R², F, rstandard and Cook's distances (also emmeans' t and F ratios and simSlopes' t) are ratios of residue and differ from R's (y = x on three points: R NaN, rStats.js 3.16); both warn \"essentially perfect fit\" in the summary. The same when the fit is not exact but leaving one row out makes it so (lm influence measures: sigma(i) exactly 0 in rStats.js, so rstudent, dffits and dfbetas ±Inf and covratio 0; R's rounding residue gives NaN or values like -9.5e7).",
+        "ja": "- **完全に当てはまる fit の統計量は丸めの残りです**: 誤差のない fit の残差は R の QR で約 1e-16 (または厳密に 0)、rStats.js の double-double の最小二乗で約 1e-32 なので、t 統計量・R²・F・rstandard・Cook の距離 (emmeans の t と F 比、simSlopes の t も) は残りどうしの比になり、R の値と違います (3 点の y = x で R は NaN、rStats.js は 3.16)。どちらも要約で \"essentially perfect fit\" と警告します。 当てはめ全体は厳密でなくても、1 行を除くと残りが厳密に当てはまる場合も同じです (lm の影響の尺度: rStats.js では sigma(i) が厳密に 0 なので rstudent・dffits・dfbetas が ±Inf、covratio が 0。R は丸めの残りから NaN や -9.5e7 などになります)。"
       },
       "functions": [
         "lm",
@@ -6439,7 +6496,7 @@
         "date": "2026-12-02",
         "note": "from the 1.34.0 check"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:causal-inference",
         "area:estimated-marginal-means",
@@ -6470,8 +6527,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **No formulas:** `glm` takes the predictors as a matrix (or a vector), with a column of ones added\n  unless `intercept` is false, and the response as a vector or, for the binomial families, rows of\n  (successes, failures). Each column is one term: `glmAnova` adds the columns one by one (rows\n  `\"x1\"`, `\"x2\"`, ...), so a factor coded as several columns is several rows of the table. Coefficient\n  indices (`parm` of `glmConfint`) are 0-based, intercept first.",
-        "ja": "- **formula はありません:** `glm` は説明変数を行列 (またはベクトル) で受け取り、`intercept` が false で\n  なければ 1 の列を先頭に加えます。応答はベクトル、二項分布の族では (成功数, 失敗数) の行でも渡せます。\n  各列が 1 つの項です。`glmAnova` は列を 1 つずつ加えるので (行 `\"x1\"`、`\"x2\"`、...)、複数の列で表した\n  因子は表の複数の行になります。係数の番号 (`glmConfint` の `parm`) は 0 始まりで、切片が最初です。"
+        "en": "- **`glm` from a matrix:** besides the formula, `glm` takes the predictors as a matrix (or a vector), with a column of ones added\n  unless `intercept` is false, and the response as a vector or, for the binomial families, rows of\n  (successes, failures). Each column of a matrix is one term: `glmAnova` adds the columns one by one (rows\n  `\"x1\"`, `\"x2\"`, ...), so a factor coded as several columns is several rows of the table (R's `anova(glm(y ~ X))` takes the matrix X as one term). For a fit from a formula `glmAnova` adds the terms (since 1.34.1; before, the columns of a formula fit too). Coefficient\n  indices (`parm` of `glmConfint`) are 0-based, intercept first.",
+        "ja": "- **行列からの `glm`:** `glm` は式のほか、説明変数を行列 (またはベクトル) でも受け取り、`intercept` が false で\n  なければ 1 の列を先頭に加えます。応答はベクトル、二項分布の族では (成功数, 失敗数) の行でも渡せます。\n  行列の各列が 1 つの項です。`glmAnova` は列を 1 つずつ加えるので (行 `\"x1\"`、`\"x2\"`、...)、複数の列で表した\n  因子は表の複数の行になります (R の `anova(glm(y ~ X))` は行列 X を 1 つの項とします)。式からの当てはめでは `glmAnova` は項を加えます (1.34.1 から。それまでは式からの当てはめも列ごとでした)。係数の番号 (`glmConfint` の `parm`) は 0 始まりで、切片が最初です。"
       },
       "functions": [
         "glm",
@@ -6498,9 +6555,10 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:generalized-linear-models",
+        "pkg:base-r",
         "topic:intervals"
       ]
     },
@@ -6569,8 +6627,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`glmConfint` computes the exact profile likelihood limits.** R's `confint` for a glm moves each\n  coefficient on a grid of steps of about 1/5 of its standard error and interpolates a spline through\n  the signed roots of the likelihood ratio (or score) statistic; its limits are up to 4.5e-4 standard\n  errors from the exact ones in the test fixture. rStats.js solves z(b) = qnorm((1 ∓ level)/2) by\n  Brent's method, with the fit and every profile refit iterated until the coefficients stop changing\n  (R's rule on the relative change of the deviance stops while they can still move by about\n  sqrt(epsilon)), and the dispersion from the converged fit. The limits agree with the exact references\n  of the test fixture (computed in R from fits converged in the same way) to 1e-14 standard errors.\n  At a very small level (the cutoff below 2^-9, level below about 1.6e-3) the cutoff comes from the series of\n  sqrt(2) erfinv(level), and the limits from the inverse profile interpolated through the limits at z = 0, ±2^-9 and\n  ±2^-8, as the deviance difference cannot resolve a smaller z (its relative error is about epsilon D / z²); they are\n  within about 1e-10 relative of the exact ones (intercept-only binomial and Poisson fits). R gives [0, 0] at level\n  1e-20 (1 + level rounds to 1) and is 1.6e-4 relative off at 1e-10; rStats.js before #179 gave [-7.2e-10, 1.5e-8]\n  for ±1.2533e-10 there.",
-        "ja": "- **`glmConfint` はプロファイル尤度の厳密な限界を計算します。** R の glm の `confint` は、各係数を\n  標準誤差の約 1/5 の刻みで動かし、尤度比 (またはスコア) 統計量の符号付き平方根にスプラインを通して\n  補間します。テストの fixture では、その限界は厳密な値から最大で標準誤差の 4.5e-4 ずれています。\n  rStats.js は z(b) = qnorm((1 ∓ level)/2) を Brent 法で解きます。当てはめとプロファイルの各再当て\n  はめは係数が変わらなくなるまで反復し (R の逸脱度の相対変化による判定では、係数がまだ sqrt(epsilon)\n  程度動く段階で止まります)、分散パラメータも収束した当てはめのものを使います。限界は、テストの\n  fixture の厳密な参照値 (R で同じように収束させた当てはめから計算したもの) と、標準誤差の 1e-14 まで\n  一致します。\n  信頼水準がごく小さいとき (cutoff が 2^-9 未満、level が約 1.6e-3 未満) は、cutoff を sqrt(2) erfinv(level) の\n  級数で求め、限界は z = 0、±2^-9、±2^-8 での限界を通る逆プロファイルの補間で出します。逸脱度の差ではそれより\n  小さい z を分解できないためです (相対誤差は約 epsilon D / z²)。限界は厳密な値と相対 1e-10 程度まで一致します\n  (切片だけの binomial と Poisson の当てはめ)。R は level 1e-20 で [0, 0] (1 + level が 1 に丸まる)、1e-10 で\n  相対 1.6e-4 ずれます。#179 の前の rStats.js は、そこで ±1.2533e-10 に対し [-7.2e-10, 1.5e-8] を返していました。"
+        "en": "- **`glmConfint` computes the exact profile likelihood limits.** R's `confint` for a glm moves each\n  coefficient on a grid of steps of about 1/5 of its standard error and interpolates a spline through\n  the signed roots of the likelihood ratio (or score) statistic; its limits are up to 4.5e-4 standard\n  errors from the exact ones in the test fixture. rStats.js solves z(b) = qnorm((1 ∓ level)/2) by\n  Brent's method, with the fit and every profile refit iterated until the coefficients stop changing\n  (R's rule on the relative change of the deviance stops while they can still move by about\n  sqrt(epsilon)), and the dispersion from the converged fit. The limits agree with the exact references\n  of the test fixture (computed in R from fits converged in the same way) to 1e-14 standard errors.\n  At a very small level (the cutoff below 2^-9, level below about 1.6e-3) the cutoff comes from the series of\n  sqrt(2) erfinv(level), and the limits from the inverse profile interpolated through the limits at z = 0, ±2^-9 and\n  ±2^-8, as the deviance difference cannot resolve a smaller z (its relative error is about epsilon D / z²); they are\n  within about 1e-10 relative of the exact ones (intercept-only binomial and Poisson fits). R gives [0, 0] at level\n  1e-20 (1 + level rounds to 1) and is 1.6e-4 relative off at 1e-10; rStats.js before #179 gave [-7.2e-10, 1.5e-8]\n  for ±1.2533e-10 there. In the 1.34.1 checks on random data R's limits were further off: a likelihood ratio statistic of 1.23 at R's limit against the cutoff 1.96 (a quasipoisson fit on 2 residual degrees of freedom: 0.26 standard errors), 2.15 and 2.21, 0.42, and 2.571 against 2.576 (experiments/check135-models-probe1.R, check135-fix-probe3.R).",
+        "ja": "- **`glmConfint` はプロファイル尤度の厳密な限界を計算します。** R の glm の `confint` は、各係数を\n  標準誤差の約 1/5 の刻みで動かし、尤度比 (またはスコア) 統計量の符号付き平方根にスプラインを通して\n  補間します。テストの fixture では、その限界は厳密な値から最大で標準誤差の 4.5e-4 ずれています。\n  rStats.js は z(b) = qnorm((1 ∓ level)/2) を Brent 法で解きます。当てはめとプロファイルの各再当て\n  はめは係数が変わらなくなるまで反復し (R の逸脱度の相対変化による判定では、係数がまだ sqrt(epsilon)\n  程度動く段階で止まります)、分散パラメータも収束した当てはめのものを使います。限界は、テストの\n  fixture の厳密な参照値 (R で同じように収束させた当てはめから計算したもの) と、標準誤差の 1e-14 まで\n  一致します。\n  信頼水準がごく小さいとき (cutoff が 2^-9 未満、level が約 1.6e-3 未満) は、cutoff を sqrt(2) erfinv(level) の\n  級数で求め、限界は z = 0、±2^-9、±2^-8 での限界を通る逆プロファイルの補間で出します。逸脱度の差ではそれより\n  小さい z を分解できないためです (相対誤差は約 epsilon D / z²)。限界は厳密な値と相対 1e-10 程度まで一致します\n  (切片だけの binomial と Poisson の当てはめ)。R は level 1e-20 で [0, 0] (1 + level が 1 に丸まる)、1e-10 で\n  相対 1.6e-4 ずれます。#179 の前の rStats.js は、そこで ±1.2533e-10 に対し [-7.2e-10, 1.5e-8] を返していました。 1.34.1 の乱数のデータでの照合では、R の限界はさらに大きくずれていました: R の限界での尤度比統計量が 1.23 (cutoff 1.96、残差自由度 2 の quasipoisson: 標準誤差の 0.26)、2.15 と 2.21、0.42、2.571 (cutoff 2.576) (experiments/check135-models-probe1.R、check135-fix-probe3.R)。"
       },
       "functions": [
         "confint",
@@ -6596,13 +6654,14 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:generalized-linear-models",
         "area:linear-models-and-anova",
         "pkg:base-r",
         "topic:convergence",
-        "topic:intervals"
+        "topic:intervals",
+        "topic:random"
       ]
     },
     {
@@ -6666,6 +6725,61 @@
           "area:regression"
         ]
       }
+    },
+    {
+      "id": "D1006",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "- **`glmConfint` where R's `confint(glm(...))` fails** (1.34.1): with no or one residual degree of freedom of an estimated dispersion (quasi, quasipoisson, Gamma) R stops with \"missing value where TRUE/FALSE needed\"; when the refits of its profile find no valid start (Gamma and inverse.gaussian with their default links) with \"no valid set of coefficients has been found: please supply starting values\". rStats.js gives the limits, and NaN where the profile is not defined.",
+        "ja": "- **R の `confint(glm(...))` が失敗するときの `glmConfint`** (1.34.1): 推定する分散の残差自由度が 0 か 1 のとき (quasi、quasipoisson、Gamma)、R は \"missing value where TRUE/FALSE needed\" で止まります。プロファイルの再当てはめに有効な初期値がないとき (既定のリンクの Gamma と inverse.gaussian) は \"no valid set of coefficients has been found: please supply starting values\" で止まります。rStats.js は限界を返し、プロファイルが定まらない所は NaN です。"
+      },
+      "functions": [
+        "glmConfint"
+      ],
+      "rFunctions": [
+        "confint.glm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-models-log.md",
+        "test/fuzz135-models.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:intervals",
+        "topic:missing"
+      ]
     },
     {
       "id": "D0515",
@@ -8394,8 +8508,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`lmer` returns the exact optimum** of the REML criterion (or the ML deviance), found by Newton's method with\n  the analytic gradient. lme4's optimiser stops when its own tolerances are met, typically 1e-9 to 1e-5 (relative)\n  from the optimum in θ, so θ, the variance components (`VarCorr`), the standard errors and the random effects\n  differ from lme4's in about the 5th to 9th significant digit; the fixed effects and the log-likelihood agree to\n  more digits (the criterion is flat at the optimum). lme4's convergence warnings (`Model failed to converge ...`)\n  are not returned.",
-        "ja": "- **`lmer` は厳密な最適点を返します。** REML 基準 (または ML の逸脱度) の最適点を、解析的な勾配を使った\n  ニュートン法で求めます。lme4 の最適化は自分の許容誤差を満たしたところで止まり、θ では最適点から\n  相対でおおむね 1e-9〜1e-5 離れています。そのため、θ、分散成分 (`VarCorr`)、標準誤差、変量効果は、lme4 と\n  有効数字 5〜9 桁目あたりで違います。固定効果と対数尤度は、それより多くの桁で一致します (最適点では基準が\n  平らなため)。lme4 の収束の警告 (`Model failed to converge ...`) は出しません。"
+        "en": "- **`lmer` returns the exact optimum** of the REML criterion (or the ML deviance), found by Newton's method with\n  the analytic gradient. lme4's optimiser stops when its own tolerances are met, typically 1e-9 to 1e-5 (relative)\n  from the optimum in θ, so θ, the variance components (`VarCorr`), the standard errors and the random effects\n  differ from lme4's in about the 5th to 9th significant digit; the fixed effects and the log-likelihood agree to\n  more digits (the criterion is flat at the optimum). lme4's convergence warnings (`Model failed to converge ...`)\n  are not returned. With an ill-conditioned X (an intercept and x near 1000) lme4's criterion carries rounding of about 1e-9, and near a flat optimum theta can differ by 4e-5 (on the boundary 0 against 2.8e-11) (1.34.1).",
+        "ja": "- **`lmer` は厳密な最適点を返します。** REML 基準 (または ML の逸脱度) の最適点を、解析的な勾配を使った\n  ニュートン法で求めます。lme4 の最適化は自分の許容誤差を満たしたところで止まり、θ では最適点から\n  相対でおおむね 1e-9〜1e-5 離れています。そのため、θ、分散成分 (`VarCorr`)、標準誤差、変量効果は、lme4 と\n  有効数字 5〜9 桁目あたりで違います。固定効果と対数尤度は、それより多くの桁で一致します (最適点では基準が\n  平らなため)。lme4 の収束の警告 (`Model failed to converge ...`) は出しません。 X の条件が悪いとき (切片と 1000 付近の x)、lme4 の基準には 1e-9 程度の丸めがあり、平らな最適点の近くで theta が 4e-5 違うことがあります (境界では 0 と 2.8e-11) (1.34.1)。"
       },
       "functions": [
         "lmer"
@@ -8420,7 +8534,7 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-emmixed-log.md, check135-fixemmixed-log.md).",
       "tags": [
         "area:mixed-models",
         "pkg:lme4",

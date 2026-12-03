@@ -598,8 +598,8 @@
       },
       "version": "1.23.0",
       "text": {
-        "en": "- **Not offered:** `bias.adjust`, counterfactuals, `fac.reduce`, `weights = \"show.levels\"`, a formula or function\n  name in `cov.reduce` (functions are accepted), two-sided specs (`pairwise ~ A`: use `contrast`), `mult.levs`, the\n  `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`. (Equivalence tests,\n  nesting and `exclude`/`include` were added in 1.24.0, below.) Multivariate responses are manova fits\n  (rStats.js has no matrix response in lm).",
-        "ja": "- **用意していないもの:** `bias.adjust`、counterfactuals、`fac.reduce`、`weights = \"show.levels\"`、`cov.reduce` の式や関数名\n  (関数は受け付けます)、両辺の specs (`pairwise ~ A`: `contrast` を使う)、`mult.levs`、joint tests の `(confounded)` の行、\n  `plot(emm, comparisons = TRUE)` の比較の矢印 (同等性の検定・nesting・`exclude`/`include` は 1.24.0 で足しました。下を参照)。\n  多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。"
+        "en": "- **Not offered:** `bias.adjust`, counterfactuals, `fac.reduce`, `weights = \"show.levels\"`, a formula or function\n  name in `cov.reduce` (functions are accepted), two-sided specs (`pairwise ~ A`: use `contrast`), `mult.levs`, the\n  `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`. (Equivalence tests,\n  nesting and `exclude`/`include` were added in 1.24.0, below.) Multivariate responses are manova fits\n  (rStats.js has no matrix response in lm). Since 1.34.1 a term with a non-estimable part is tested on its estimable part (note `e`), as R; only R's \"(confounded)\" row is missing.",
+        "ja": "- **用意していないもの:** `bias.adjust`、counterfactuals、`fac.reduce`、`weights = \"show.levels\"`、`cov.reduce` の式や関数名\n  (関数は受け付けます)、両辺の specs (`pairwise ~ A`: `contrast` を使う)、`mult.levs`、joint tests の `(confounded)` の行、\n  `plot(emm, comparisons = TRUE)` の比較の矢印 (同等性の検定・nesting・`exclude`/`include` は 1.24.0 で足しました。下を参照)。\n  多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。 1.34.1 から、推定できない部分のある項はその推定できる部分で検定します (注 `e`)。R と同じで、違いは R の \"(confounded)\" の行がないことだけです。"
       },
       "functions": [
         "contrast"
@@ -626,9 +626,10 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-emmixed-log.md, check135-fixemmixed-log.md).",
       "tags": [
         "area:estimated-marginal-means",
+        "topic:missing",
         "topic:weights"
       ]
     },

@@ -2899,8 +2899,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `qtukey(1e-10, 20, 10)` | NaN | finite answer |",
-        "ja": "| `qtukey(1e-10, 20, 10)` | NaN | 有限の答え |"
+        "en": "| `qtukey(1e-10, 20, 10)`, and at moderate p: `qtukey(0.5, 50, 1000)`, `qtukey(0.05, 20, 5, nranges = 3)`, `qtukey(0.05, 50, 30, lower.tail = FALSE)` | NaN (\"convergence failed\") | finite answer |",
+        "ja": "| `qtukey(1e-10, 20, 10)`、中程度の p でも: `qtukey(0.5, 50, 1000)`、`qtukey(0.05, 20, 5, nranges = 3)`、`qtukey(0.05, 50, 30, lower.tail = FALSE)` | NaN (\"convergence failed\") | 有限の答え |"
       },
       "functions": [
         "qtukey"
@@ -2925,9 +2925,62 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-descdist-log.md).",
+      "tags": [
+        "area:distributions",
+        "topic:convergence",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D1022",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `hist(4, breaks = \"Scott\")`, `hist(4, breaks = \"FD\")` (one value) | error \"missing value where TRUE/FALSE needed\" (the width from the standard deviation or the IQR of one value) | breaks (0, 5): one cell, as `hist(4)` (Sturges) |",
+        "ja": "| `hist(4, breaks = \"Scott\")`、`hist(4, breaks = \"FD\")` (値が 1 つ) | エラー \"missing value where TRUE/FALSE needed\" (1 つの値の標準偏差や IQR から幅を作る) | breaks (0, 5): `hist(4)` (Sturges) と同じ 1 区間 |"
+      },
+      "functions": [
+        "hist"
+      ],
+      "rFunctions": [
+        "hist"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-descdist-log.md",
+        "test/fuzz135-descdist.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
       "notes": "",
       "tags": [
-        "area:distributions"
+        "area:descriptive-statistics",
+        "pkg:base-r",
+        "topic:missing"
       ]
     },
     {
@@ -5908,7 +5961,7 @@
       "version": null,
       "text": {
         "en": "| `coxph(Surv(time, status) ~ x1 + x2)` with covariates in very different units (x1 * 1e7 or x1 * 1e-6, x2 as is) | the Wald test drops a covariate (3.36 becomes 0.31 or 3.08; in the counting-process fixture case 55, x1 * 2^30, 4.0108 instead of 12.8120: the Cholesky pivots of the variance in the original units fall below the relative tolerance; the test still reports df = k and gives no warning. It happens once a coefficient's variance is about 1e-12 of another's, as with a binary covariate beside one in raw large units: in `lung`, `age * 1e5` (SD 9e5, an income in yen or a platelet count per µL is of that size) beside `sex` turns 13.47 into 9.39, the value of `sex` alone; the same with counting-process data `Surv(start, stop, event)`, and with `robust = TRUE` for the robust Wald test (13.59 becomes 10.27) and the robust score test `robscore` (13.24 becomes 3.82); the likelihood ratio test is unaffected; reported as therneau/survival#353); at x1 * 1e200 the standard error underflows to 0 (z Inf, p 0), at x1 * 1e-160 \"infinite argument in coxph.wtest\" | the same z, p and Wald test at any scale (the variance, z, the Wald test and the check for infinite coefficients formed in units of a power of 2 of each covariate's scale; the coefficients, the variance and the standard errors scaled back for output) |",
-        "ja": "| 単位が大きく違う共変量の `coxph(Surv(time, status) ~ x1 + x2)` (x1 を 1e7 倍や 1e-6 倍、x2 はそのまま) | Wald 検定で共変量が 1 つ落ちる (3.36 が 0.31 や 3.08 になる。計数過程の fixture の case 55 (x1 を 2^30 倍) では 12.8120 が 4.0108 になる。元の単位の分散のコレスキー分解で、ピボットが相対許容幅を下回る。それでも自由度は k と表示され、警告も出ない。係数の分散が別の係数の分散の約 1e-12 倍になると起きる。2 値の共変量と、生の大きな単位の共変量を一緒に入れたときがそうで、`lung` で `sex` と `age * 1e5` (SD 9e5。円で表した年収や /µL の血小板数がこの大きさ) を入れると 13.47 が 9.39 (`sex` だけの値) になる。計数過程のデータ `Surv(start, stop, event)` でも同じ。`robust = TRUE` の robust の Wald 検定 (13.59 が 10.27 になる) と robust のスコア検定 `robscore` (13.24 が 3.82 になる) も同じ。尤度比検定は影響を受けない。therneau/survival#353 で報告済み)。x1 を 1e200 倍すると標準誤差がアンダーフローして 0 (z は Inf、p は 0)、1e-160 倍すると \"infinite argument in coxph.wtest\" | 尺度によらず同じ z、p、Wald 検定 (分散・z・Wald 検定・無限の係数の判定を、各共変量の尺度の 2 の冪を単位として計算する。係数・分散・標準誤差は出力の直前に元の単位に戻す) |"
+        "ja": "| 単位が大きく違う共変量の `coxph(Surv(time, status) ~ x1 + x2)` (x1 を 1e7 倍や 1e-6 倍、x2 はそのまま) | Wald 検定で共変量が 1 つ落ちる (3.36 が 0.31 や 3.08 になる。計数過程の fixture の case 55 (x1 を 2^30 倍) では 12.8120 が 4.0108 になる。元の単位の分散の Cholesky 分解で、ピボットが相対許容幅を下回る。それでも自由度は k と表示され、警告も出ない。係数の分散が別の係数の分散の約 1e-12 倍になると起きる。2 値の共変量と、生の大きな単位の共変量を一緒に入れたときがそうで、`lung` で `sex` と `age * 1e5` (SD 9e5。円で表した年収や /µL の血小板数がこの大きさ) を入れると 13.47 が 9.39 (`sex` だけの値) になる。計数過程のデータ `Surv(start, stop, event)` でも同じ。`robust = TRUE` の robust の Wald 検定 (13.59 が 10.27 になる) と robust のスコア検定 `robscore` (13.24 が 3.82 になる) も同じ。尤度比検定は影響を受けない。therneau/survival#353 で報告済み)。x1 を 1e200 倍すると標準誤差がアンダーフローして 0 (z は Inf、p は 0)、1e-160 倍すると \"infinite argument in coxph.wtest\" | 尺度によらず同じ z、p、Wald 検定 (分散・z・Wald 検定・無限の係数の判定を、各共変量の尺度の 2 の冪を単位として計算する。係数・分散・標準誤差は出力の直前に元の単位に戻す) |"
       },
       "functions": [
         "coxph"
@@ -6938,6 +6991,431 @@
         "topic:overflow",
         "topic:scale",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1043",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `joint_tests` of `y ~ A * B` with an empty cell | error \"numbers of columns of arguments do not match\" | each term tested on its estimable part (note `e`), as R does for other models with empty cells (D0843) |",
+        "ja": "| 空のセルがある `y ~ A * B` の `joint_tests` | エラー \"numbers of columns of arguments do not match\" | 各項をその推定できる部分で検定する (注 `e`。ほかの空セルのあるモデルで R がするのと同じ、D0843) |"
+      },
+      "functions": [
+        "jointTests"
+      ],
+      "rFunctions": [
+        "joint_tests"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-emmixed-log.md",
+        "test/fuzz135-emmixed.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1033",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| emmeans' Kenward-Roger (pbkrtest) on an `lmer` fit that lme4 left unconverged (max\\|grad\\| 0.52, x in units of 1e-4) | error \"system is computationally singular\" | the test |",
+        "ja": "| lme4 が収束させなかった `lmer` の当てはめ (max\\|grad\\| 0.52、x が 1e-4 の単位) への emmeans の Kenward-Roger (pbkrtest) | エラー \"system is computationally singular\" | 検定を返す |"
+      },
+      "functions": [
+        "emmeans"
+      ],
+      "rFunctions": [
+        "emmeans"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-emmixed-log.md",
+        "test/fuzz135-emmixed.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1031",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| emmeans' `adjust = \"mvt\"` (given, or the default of consec and mean_chg) in a family with a non-estimable row or a row of standard error 0 | NA p-values and intervals for the whole family, with the warning \"'mvt' adjustment not available due to missing values\" (mvtnorm's \"diag(V) had non-positive or NA entries\" for a standard error 0) | the adjustment over the estimable rows |",
+        "ja": "| 推定できない行か標準誤差 0 の行を含む族への emmeans の `adjust = \"mvt\"` (指定、または consec・mean_chg の既定) | 族全体の p 値と区間が NA。警告 \"'mvt' adjustment not available due to missing values\" (標準誤差 0 では mvtnorm の \"diag(V) had non-positive or NA entries\") | 推定できる行で調整する |"
+      },
+      "functions": [
+        "emmeans",
+        "contrast"
+      ],
+      "rFunctions": [
+        "emmeans",
+        "contrast"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-emmixed-log.md",
+        "test/fuzz135-emmixed.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "pkg:mvtnorm",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1029",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `metagen(..., method.tau = \"PM\")` whose root lies beyond `tau2.max` | error \"Value of 'tau2.max' too low. Try increasing 'tau2.max' or switch to another 'method'.\" | the root (the search interval is widened) |",
+        "ja": "| 根が `tau2.max` を超える `metagen(..., method.tau = \"PM\")` | エラー \"Value of 'tau2.max' too low. Try increasing 'tau2.max' or switch to another 'method'.\" | 根を返す (探索区間を広げる) |"
+      },
+      "functions": [
+        "metagen"
+      ],
+      "rFunctions": [
+        "metagen"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-meta-log.md",
+        "test/fuzz135-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1028",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `regtest()` (model \"rma\") and `metabias(method.bias = \"Thompson\")` at estimates on the scale 1e-3 (standard errors near 1e-4) | error \"Model matrix not of full rank. Cannot fit model.\" | the test; equal to R's on the same data times 1000 (z 1.6775538397971 against R's 1.6775538397970) |",
+        "ja": "| 尺度 1e-3 の推定値 (標準誤差 1e-4 付近) の `regtest()` (model \"rma\") と `metabias(method.bias = \"Thompson\")` | エラー \"Model matrix not of full rank. Cannot fit model.\" | 検定を返す。同じデータを 1000 倍した R の値と一致 (z 1.6775538397971 対 R の 1.6775538397970) |"
+      },
+      "functions": [
+        "regtest",
+        "metabias"
+      ],
+      "rFunctions": [
+        "regtest",
+        "metabias"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-meta-log.md",
+        "experiments/check135-meta-probe3.R",
+        "test/fuzz135-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor"
+      ]
+    },
+    {
+      "id": "D1027",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `confint(rma(...))` and meta's tau2 interval (Q-profile, Jackson, Biggerstaff-Jackson) whose upper bound lies beyond the end of R's search interval (100 at least; also 10 tau2 and other ends; ?confint.rma: R \"may only be able to determine that a bound is ... above a certain limit\") | the end of the interval (100) as the bound; I2 and H2 from it | the root of the defining equation (e.g. 7312.35 for two studies where R gives 100) |",
+        "ja": "| 上限が R の探索区間の端 (100 以上。10 tau2 などのこともある。?confint.rma に「上限がある値より上としか分からないことがある」) を超える `confint(rma(...))` と meta の tau2 区間 (Q-profile・Jackson・BJ) | 区間の端 (100) を上限として返す (I2・H2 もそこから) | 定義の方程式の根 (2 研究で R が 100 のところ 7312.35 など) |"
+      },
+      "functions": [
+        "confintRma",
+        "metagen"
+      ],
+      "rFunctions": [
+        "confint.rma",
+        "metagen"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-meta-log.md",
+        "test/fuzz135-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1005",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `predict(glm(...), se.fit = TRUE)` with a column near 1e8 (1e8 + noise) and an intercept, every family, with or without `newdata` | error \"singular matrix 'a' in solve\" (without `se.fit` it predicts; `predict.lm` of the same columns does not fail) | the predictions and standard errors; on the column shifted by −1e8 R's standard errors agree with them to about 1e-8 |",
+        "ja": "| 1e8 付近の列 (1e8 + 雑音) と切片がある `predict(glm(...), se.fit = TRUE)` (どの族でも、`newdata` の有無によらず) | エラー \"singular matrix 'a' in solve\" (`se.fit` なしなら予測する。同じ列の `predict.lm` は失敗しない) | 予測と標準誤差。列を −1e8 ずらした当てはめでの R の標準誤差と約 1e-8 で一致 |"
+      },
+      "functions": [
+        "glmPredict"
+      ],
+      "rFunctions": [
+        "predict.glm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-models-log.md",
+        "experiments/check135-models-probe2.R",
+        "test/fuzz135-models.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1013",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `anova(glm(...))` where the refit of a smaller model has no valid first step from the family's start (poisson with the identity link, inverse.gaussian; a column near 1e8 added alone with Gamma) | error \"no valid set of coefficients has been found: please supply starting values\" | the table: such a refit starts again from the intercept-only fit (its intercept, the other coefficients 0), from which an invalid step is halved back |",
+        "ja": "| 小さいモデルの再当てはめで族の初期値からの最初の一歩が無効になる `anova(glm(...))` (identity リンクの poisson、inverse.gaussian。Gamma で 1e8 付近の列を単独で足すとき) | エラー \"no valid set of coefficients has been found: please supply starting values\" | 表を返す。その再当てはめを切片だけの当てはめ (切片、他の係数 0) から始め直し、無効な一歩は半減する |"
+      },
+      "functions": [
+        "glmAnova"
+      ],
+      "rFunctions": [
+        "anova.glm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fix-log.md",
+        "test/fuzz135-models.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:convergence"
       ]
     },
     {
@@ -11117,6 +11595,318 @@
       "tags": [
         "area:distributions",
         "area:survival-analysis",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1010",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the risk sets) when the fit runs out of iterations (x1 ordering the events) | x2's coefficient 0, counted in the degrees of freedom of the likelihood ratio, score and Wald tests (2 instead of 1); when the fit converges R gives NA and does not count it | NaN and not counted, converged or not |",
+        "ja": "| x2 が定数 (またはリスク集合の中で情報がない) の `coxph(Surv(t, s) ~ x1 + x2)` で、fit が反復切れになるとき (x1 が事象を順に並べる) | x2 の係数を 0 とし、尤度比・スコア・Wald 検定の自由度に数える (1 でなく 2)。fit が収束すれば NA で、数えない | 収束してもしなくても NaN で、数えない |"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [
+        "coxph"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from R's output only: the same constant column is NA and not counted when the fit converges, 0 and counted when it runs out of iterations (experiments/check135-survival-probe3.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-survival-log.md",
+        "experiments/check135-survival-probe3.R",
+        "test/fuzz135-survival.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1014",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust score test | without the offset in the score residuals at the initial coefficients (4.8034 in the 1.34.1 fuzz case; rStats.js without the offset gives the same to 1e-15), while its score test, likelihood ratio test and fit include it | with the offset, as the score test (4.7593) |",
+        "ja": "| `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))` の頑健なスコア検定 | 初期値でのスコア残差に offset を含めない (1.34.1 の照合の例で 4.8034。rStats.js で offset を除くと 1e-15 まで同じ)。スコア検定・尤度比検定・当てはめは offset を含む | スコア検定と同じく offset を含める (4.7593) |"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [
+        "coxph"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from R's output only: without the offset rStats.js reproduces R's robust score statistic to 1e-15, while R's other tests include the offset (experiments/check135-fix-log.md 5)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fix-log.md",
+        "test/fuzz135-survival.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
+      "id": "D1009",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `survfit(coxph(Surv(t, s) ~ x1), newdata)` with x1 in units of 0.001 and a profile 600 times outside the data (cumulative hazards 1.5e290 to 4e291) | the standard error Inf (its variance beyond the doubles) | finite (4.4e292 at a cumulative hazard of 1.5e290; not checked against a reference) |",
+        "ja": "| x1 が 0.001 の単位で、データの 600 倍外のプロファイルへの `survfit(coxph(Surv(t, s) ~ x1), newdata)` (累積ハザード 1.5e290〜4e291) | 標準誤差が Inf (分散が double の範囲を超える) | 有限 (累積ハザード 1.5e290 で 4.4e292。参照値との照合はしていない) |"
+      },
+      "functions": [
+        "survfitCoxph"
+      ],
+      "rFunctions": [
+        "survfit.coxph"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-survival-log.md",
+        "test/fuzz135-survival.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:overflow",
+        "topic:scale",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1015",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `survreg(Surv(t * k, s) ~ x, dist = \"gaussian\")` (and `\"logistic\"`) with the response in units of k = 1e5 or more | x's coefficient NA without a warning (at 1e6 the intercept too); right up to 3e4 | the fit (1.34.1): a gaussian, logistic, t or extreme-value response whose spread is beyond 2^±10 is fitted divided by a power of 2 and taken back exactly; its log-likelihood is higher than R's where R drops the coefficient |",
+        "ja": "| 応答の単位が k = 1e5 以上の `survreg(Surv(t * k, s) ~ x, dist = \"gaussian\")` (`\"logistic\"` も) | 警告なしに x の係数が NA (1e6 では切片も)。3e4 までは正しい | 当てはめる (1.34.1)。gaussian・logistic・t・extreme の応答の広がりが 2^±10 を超えるときは 2 のべきで割って当てはめ、正確に戻す。R が係数を落とす所では対数尤度が R より高い |"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [
+        "survreg"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fix-log.md",
+        "experiments/check135-survival-probe3.R",
+        "test/fuzz135-survival.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:output",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1016",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `survreg(Surv(t, s) ~ x2, dist = \"weibull\")` with x2 constant on 3 observations (t 24.414, 4.455, 19.004; s 1, 0, 1) | \"Ran out of iterations and did not converge\" at a log-likelihood of -296.17, far below the intercept-only fit's -4.808 (with `\"loglogistic\"` R converges) | the intercept-only fit (x2 NA): a fit that ends below the intercept-only fit (a point of the same model) is fitted again from it (1.34.1) |",
+        "ja": "| 3 観測で x2 が定数の `survreg(Surv(t, s) ~ x2, dist = \"weibull\")` (t 24.414, 4.455, 19.004、s 1, 0, 1) | \"Ran out of iterations and did not converge\" で対数尤度 -296.17 に止まる (切片だけの当てはめは -4.808。`\"loglogistic\"` なら収束する) | 切片だけの当てはめ (x2 は NA)。切片だけの当てはめ (同じモデルの一点) より低く終わった当てはめは、そこから当てはめ直す (1.34.1) |"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [
+        "survreg"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fix-log.md",
+        "test/fix135-survival.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1008",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `survdiff(Surv(c(5, 7), c(0, 1)) ~ c(\"a\", \"b\"))` and other data whose variance matrix is 0 (the only event with no one else at risk) | chisq 0 and p 1 | chisq 0 on 0 df and p NaN (no information on the groups, as for a singular variance above) |",
+        "ja": "| `survdiff(Surv(c(5, 7), c(0, 1)) ~ c(\"a\", \"b\"))` など、分散行列が 0 になるデータ (ほかに誰もリスクにいない事象だけ) | chisq 0、p 1 | chisq 0、自由度 0、p NaN (群について情報がない。上の特異な分散と同じ) |"
+      },
+      "functions": [
+        "survdiff"
+      ],
+      "rFunctions": [
+        "survdiff"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-survival-log.md",
+        "test/fuzz135-survival.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
         "topic:degenerate"
       ]
     },

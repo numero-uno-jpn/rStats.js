@@ -570,8 +570,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`fisherTest`:** the odds-ratio estimate and interval reproduce R's `uniroot` behaviour,\n  including its error: the value at ψ = 1 decides whether to search ψ ∈ [0, 1] or 1/ψ ∈ [ε, 1]\n  with Brent's method (tolerance ε^0.25), so results can be up to 0.7% from the true root (the\n  upper limit for the tea-tasting table is 621.93 in both R and rStats.js; the true root is\n  626.24). The two-sided p-value sums tables with probability up to 1 + 1e-7 times the observed\n  one. Non-integer counts are rounded half to even. A 2 × 2 table with a zero margin gives p = 1,\n  estimate 0, interval [0, Inf]. For r × c tables `alternative` is not checked and is returned as\n  given. No `statistic` is returned.",
-        "ja": "- **`fisherTest`:** オッズ比の推定値と区間は、R の `uniroot` の動作をその誤差も含めて再現します。\n  ψ = 1 での値によって、ψ ∈ [0, 1] と 1/ψ ∈ [ε, 1] のどちらを Brent 法 (許容誤差 ε^0.25) で探索するか\n  が決まるため、結果は真の根から最大 0.7% ずれます (紅茶の味見の表の上限は R でも rStats.js でも\n  621.93 で、真の根は 626.24 です)。両側 p 値は、観測された表の確率の 1 + 1e-7 倍以下の確率をもつ表を\n  合計します。整数でない度数は偶数丸めします。周辺度数に 0 がある 2 × 2 表では p = 1、推定値 0、\n  区間 [0, Inf] になります。r × c 表では `alternative` をチェックせず、与えられたまま返します。\n  `statistic` は返しません。"
+        "en": "- **`fisherTest`:** the odds-ratio estimate and interval are the roots of their defining\n  equations to the precision of the doubles (since review 58). R stops its search on ψ ∈ [0, 1]\n  or 1/ψ ∈ [ε, 1] within the absolute tolerance ε^0.25, so its values can be far from the roots\n  (the 95% upper limit for the tea-tasting table is 621.93 in R, the root 626.24; D0061). The two-sided p-value sums tables with probability up to 1 + 1e-7 times the observed\n  one. Non-integer counts are rounded half to even. A 2 × 2 table with a zero margin gives p = 1,\n  estimate 0, interval [0, Inf]. For r × c tables `alternative` is not checked and is returned as\n  given. No `statistic` is returned.",
+        "ja": "- **`fisherTest`:** オッズ比の推定値と区間は、定義の方程式の根を倍精度の精度で求めたものです\n  (review 58 以降)。R は ψ ∈ [0, 1] または 1/ψ ∈ [ε, 1] の探索を絶対許容誤差 ε^0.25 で止めるため、\n  根から大きくずれることがあります (紅茶の味見の表の 95% 上限は R で 621.93、根は 626.24。D0061)。両側 p 値は、観測された表の確率の 1 + 1e-7 倍以下の確率をもつ表を\n  合計します。整数でない度数は偶数丸めします。周辺度数に 0 がある 2 × 2 表では p = 1、推定値 0、\n  区間 [0, Inf] になります。r × c 表では `alternative` をチェックせず、与えられたまま返します。\n  `statistic` は返しません。"
       },
       "functions": [
         "fisherTest",
@@ -597,7 +597,7 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": "Corrected on 2026-12-03 (1.34.1 fuzz, experiments/check135-fuzz-log.md 1): the text still described the behaviour before review 58.",
       "tags": [
         "area:hypothesis-tests",
         "area:numerical-methods",
@@ -606,6 +606,61 @@
         "topic:intervals",
         "topic:p-values",
         "topic:validation"
+      ]
+    },
+    {
+      "id": "D1030",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Behaviour matched to R",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R に合わせた動作",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "- **`confintRma` with an empty Q-profile set** (Q at tau2 = 0 below the lower quantile): [0, 0] (I2 0, H2 1), `ci.null` true and the signs \"<\", as R (?confint.rma: \"the null/empty set ... or a confidence interval with bounds [0,0]\"); before 1.34.1 the upper bound was NaN.",
+        "ja": "- **Q-profile の信頼集合が空のときの `confintRma`** (tau2 = 0 の Q が下側の分位点より小さい): R と同じく [0, 0] (I2 0、H2 1)、`ci.null` true、符号 \"<\" です (?confint.rma「空集合 ... または限界 [0,0] の区間」)。1.34.1 より前は上限が NaN でした。"
+      },
+      "functions": [
+        "confintRma"
+      ],
+      "rFunctions": [
+        "confint.rma"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fixmeta-log.md",
+        "experiments/check135-fixmeta-probe1.R",
+        "test/fix135-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:intervals"
       ]
     },
     {
@@ -1025,8 +1080,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`glmAnova`:** the refits of the sequential table use the same `start` as the fit, which has the\n  wrong length for the smaller models (an error, as in R); the default test is `\"Chisq\"` when the\n  dispersion is known and `\"F\"` otherwise (R 4.4.0 and later).",
-        "ja": "- **`glmAnova`:** 逐次表の再当てはめは当てはめと同じ `start` を使うので、小さいモデルでは長さが合わず\n  エラーになります (R と同じです)。既定の検定は、分散パラメータが既知なら `\"Chisq\"`、そうでなければ\n  `\"F\"` です (R 4.4.0 以降)。"
+        "en": "- **`glmAnova`:** the refits of the sequential table use the same `start` as the fit, which has the\n  wrong length for the smaller models (an error, as in R); the default test is `\"Chisq\"` when the\n  dispersion is known and `\"F\"` otherwise (R 4.4.0 and later). A refit whose first step from the family's start is invalid is started again from the intercept-only fit (1.34.1; R fails there, D1013).",
+        "ja": "- **`glmAnova`:** 逐次表の再当てはめは当てはめと同じ `start` を使うので、小さいモデルでは長さが合わず\n  エラーになります (R と同じです)。既定の検定は、分散パラメータが既知なら `\"Chisq\"`、そうでなければ\n  `\"F\"` です (R 4.4.0 以降)。 族の初期値からの最初の一歩が無効な再当てはめは、切片だけの当てはめから始め直します (1.34.1。R はそこで失敗します。D1013)。"
       },
       "functions": [
         "glmAnova"
@@ -1051,7 +1106,7 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:generalized-linear-models",
         "topic:r-version"

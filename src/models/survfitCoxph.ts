@@ -164,6 +164,8 @@ function survfitCoxphFit(fit: CoxphFormulaResult, options: SurvfitCoxphFitOption
   if (o.strata !== undefined || o.start !== undefined || o.cluster !== undefined) {
     throw new RangeError("survfitCoxph: strata, clusters and counting-process data are not supported");
   }
+  // the curves would need the offset in every risk score and a value of it for each profile (not implemented)
+  if (frame.design.offset !== undefined) throw new RangeError("survfitCoxph: a fit with an offset() term is not supported");
   const { start: _s, strata: _t, cluster: _c, id: _i, ...coxOptions } = o;
   const out: SurvfitCoxphOptions = { ...coxOptions };
   if (options.confType !== undefined) out.confType = options.confType;
@@ -299,7 +301,9 @@ function limits(s: number, se: number, z: number, type: string): [number, number
   if (s === 0) return [NaN, NaN];
   if (type === "log") return [Math.exp(Math.log(s) - z * se), Math.min(1, Math.exp(Math.log(s) + z * se))];
   // log-log: on the scale of log(-log S), whose standard error is se / |log S|
-  if (s === 1) return [NaN, NaN];
+  // where the curve is still 1 (no cumulative hazard, standard error 0) the interval is the point itself, as in
+  // survfit's log-log limits; a curve of 1 with a positive standard error has no log-log interval
+  if (s === 1) return se === 0 ? [1, 1] : [NaN, NaN];
   const ll = Math.log(-Math.log(s)), e = se / Math.log(s);
   return [Math.exp(-Math.exp(ll - z * e)), Math.exp(-Math.exp(ll + z * e))];
 }

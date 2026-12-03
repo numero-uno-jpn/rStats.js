@@ -17,7 +17,7 @@ import { createCompareTab } from "./examples.js";
 import { mergeLib } from "./exampleEval.js";
 
 /** The release whose build is loaded from jsDelivr. */
-const VERSION = "v1.34.0";
+const VERSION = "v1.34.1";
 // jsDelivr's npm route: its GitHub route (cdn.jsdelivr.net/gh/...) does not serve release tags from v0.12.0 on, since
 // the repository with its test fixtures exceeds its size limit of 50 MB
 const CDN_DIST = `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@${VERSION.slice(1)}/dist/`;
@@ -106,10 +106,13 @@ function renderStatus() {
   statusEl.dataset.state = state.phase;
   statusEl.dataset.source = source;
   const where = t(source === "local" ? "status.local" : "status.cdn");
+  // the local build is for developers serving the repository themselves: offered only on such a host
   const switchLink =
     source === "local"
       ? h("a", { href: "?", i18n: "status.useCdn" })
-      : h("a", { href: "?src=local", i18n: "status.useLocal" });
+      : localHost(location.hostname)
+        ? h("a", { href: "?src=local", i18n: "status.useLocal" })
+        : null;
   if (state.phase === "loading") setChildren(statusEl, t("status.loading", VERSION, where));
   else if (state.phase === "error") setChildren(statusEl, h("span", { class: "status-bad", text: t("status.failed", where) }));
   else
@@ -119,9 +122,18 @@ function renderStatus() {
       h("span", {}, t("status.loaded", VERSION, where, state.count)),
       " ",
       h("code", { class: "status-url", text: libUrl }),
-      " · ",
-      switchLink,
+      switchLink ? [" · ", switchLink] : null,
     );
+}
+
+/** Whether the page is served from the developer's own machine or network (localhost, a private or Tailscale address, *.local) */
+function localHost(host) {
+  const name = host.replace(/^\[|\]$/g, "");
+  if (name === "localhost" || name.endsWith(".localhost") || name.endsWith(".local") || name === "::1" || name === "0.0.0.0" || name === "") return true;
+  const ip = name.split(".").map(Number);
+  if (ip.length !== 4 || ip.some((n) => !Number.isInteger(n))) return false;
+  const [a, b] = ip;
+  return a === 127 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
 }
 
 function showLoadError(err) {

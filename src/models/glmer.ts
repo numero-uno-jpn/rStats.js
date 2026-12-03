@@ -195,7 +195,10 @@ export interface GlmerResult {
   singular: boolean;
   /** R's messages (a rank-deficient fixed-effects matrix, a singular fit). */
   messages: string[];
-  /** R's warnings (predictors on very different scales, the response, the fallback of vcov). */
+  /**
+   * R's warnings (predictors on very different scales, the response, the fallback of vcov), and rStats.js's warning of
+   * separated data (fitted means of 0 or 1 to double precision: no finite estimates), which lme4 does not give.
+   */
   warnings: string[];
 }
 
@@ -640,6 +643,12 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions): Glme
     const warnings = new Warnings();
     for (const m of s.warnings) warnings.add(m);
     for (const m of r.warnings) warnings.add(m);
+    // Separated data (a level of a factor with every response 0, say): the deviance decreases as a fixed effect goes to
+    // ±Infinity, so there is no finite estimate, and the minimisation ends where the means are 0 or 1 to double
+    // precision (fixed effects of −1e151 with NaN standard errors for the probit link). A warning, as glm's (D0104;
+    // lme4 gives none and stops at a finite point with huge standard errors; 1.34.1, BUG-emmixed-14)
+    const boundaryMean = fam.family === "binomial" ? mu.some((m, i) => w[i]! > 0 && (m === 0 || m === 1)) : fam.family === "poisson" ? mu.some((m, i) => w[i]! > 0 && m === 0) : false;
+    if (boundaryMean || fixef.some((b) => !Number.isFinite(b))) warnings.add(SEPARATION_WARNING);
 
     // vcov in the units of β' (then each entry times 2^(−f_a − f_b), the standard errors 2^(−f_k) times the root of the
     // diagonal: an entry may overflow where the standard error does not)
@@ -787,6 +796,9 @@ const MIN_INFORMATION = 2 ** -40;
 const MAX_INFORMATION = 2 ** 40;
 /** startInformation below this times |deviance| makes the criterion flat to rounding in θ near the start */
 const FLAT_INFORMATION = 1e-10;
+
+/** The warning of a fit whose means reached the boundary of the family's range (separated data) */
+const SEPARATION_WARNING = "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)";
 
 /** Below this smallest response (of positive weight), a Gamma fit with the log link is fitted scaled (responseExponent) */
 const SMALL_GAMMA_RESPONSE = 2 ** -40;

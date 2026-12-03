@@ -119,6 +119,7 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
     return s;
   };
 
+  const yScale = ys.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   for (let it = 0; it <= iter; it++) {
     let nleft = 0, nright = ns - 1, last = -1, i = 0;
     for (;;) {
@@ -152,6 +153,10 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
     const ar = res.map(Math.abs);
     const cmad = 6 * median(ar);
     if (cmad < 1e-7 * (ar.reduce((s, t) => s + t, 0) / n)) break;
+    // an exact fit: every residual is rounding residue of the scale of y, which would only decide the robustness
+    // weights by chance (three points with f = 1 lost the point at 4.807, 1.34.1's fuzz135-descdist; R loses it at
+    // iter 3, D1024). R's rule above is relative to the residuals themselves and does not stop there
+    if (Math.max(...ar) <= 1024 * Number.EPSILON * yScale) break;
     const c9 = 0.999 * cmad, c1 = 0.001 * cmad;
     for (let k = 0; k < n; k++) {
       const r = ar[k]!;

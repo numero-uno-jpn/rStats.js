@@ -114,7 +114,7 @@ export function createPlotsTab(ctx) {
 
   async function render() {
     labels();
-    setChildren(datasetSelect, [...Object.entries(fig.datasets).map(([k, v]) => h("option", { value: k, text: v })), h("option", { value: CSV, text: t("plots.yourData") })]);
+    setChildren(datasetSelect, [...Object.entries(fig.datasets).map(([k, v]) => h("option", { value: k, text: labelIn(v, getLang()) })), h("option", { value: CSV, text: t("plots.yourData") })]);
     datasetSelect.value = dataset;
     csvBox.hidden = dataset !== CSV;
     csvHint.textContent = `${t("plots.csvColumns")}: ${fig.csv.columns.join(", ")}`;
@@ -192,12 +192,13 @@ export function createPlotsTab(ctx) {
     const allOk = checks.every((c) => c.ok);
     const self = checks.length > 0 && checks.every((c) => c.self);
     setChildren(checksEl,
-      h("h4", { class: "sub-heading", i18n: self ? "plots.checksSelf" : "plots.checks" }),
-      self ? h("p", { class: "hint", i18n: "plots.selfHint" }) : null,
+      // (the heading that names rStats.js keeps its case: the sub-headings are otherwise in capitals)
+      h("h4", { class: self ? "sub-heading keep-case" : "sub-heading", i18n: self ? "plots.checksSelf" : "plots.checks" }),
+      h("p", { class: "hint", i18n: self ? "plots.selfHint" : "plots.checksHint" }),
       h("p", { class: allOk ? "hint ok" : "hint ng", "data-testid": "plots-checks-summary", "data-ok": String(allOk), "data-count": String(checks.length),
-        text: t(allOk ? (self ? "plots.selfOk" : "plots.checksOk") : "plots.checksNg", checks.filter((c) => c.ok).length, checks.length) }),
+        text: t((allOk ? (self ? "plots.selfOk" : "plots.checksOk") : "plots.checksNg") + (checks.length === 1 ? "1" : ""), checks.filter((c) => c.ok).length, checks.length) }),
       h("div", { class: "table-wrap" }, h("table", { class: "data-table compact" },
-        h("thead", {}, h("tr", {}, [t("plots.value"), "rStats.js", self ? t("plots.reference") : "R", t("plots.relDiff"), ""].map((x) => h("th", { text: x })))),
+        h("thead", {}, h("tr", {}, [t("plots.value"), "rStats.js", self ? t("plots.reference") : "R", t("plots.relDiff"), t("plots.match")].map((x) => h("th", { text: x })))),
         h("tbody", {}, checks.map((c) => h("tr", { class: c.ok ? "status-ok" : "status-fail", "data-testid": "plots-check-row" },
           h("th", { scope: "row", text: labelIn(c.label, getLang()) }),
           h("td", { text: c.js.slice(0, 4).map(fmtNum).join(", ") + (c.js.length > 4 ? ", …" : "") }),

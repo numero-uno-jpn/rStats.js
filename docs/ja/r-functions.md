@@ -296,7 +296,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `stats::pacf()` | `pacf` | 偏自己相関 |
 | `tseries::po.test()` | `poTest` | Phillips-Ouliaris 共和分検定 |
 | `tseries::pp.test()` | `ppTest` | Phillips-Perron 検定 |
-| `predict.Arima()` | `predictArima` | ARIMA モデルのカルマンフィルタ予測 |
+| `predict.Arima()` | `predictArima` | ARIMA モデルの Kalman フィルタ予測 |
 | `predict()` | `predictAr` | 自己回帰モデルの予測 |
 | `predict()` | `predictHoltWinters` | Holt-Winters モデルの予測と区間 |
 | `forecast::remainder()` | `remainder` | 時系列分解の残差成分 |
@@ -338,10 +338,10 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 
 | R | rStats.js | 説明 |
 | --- | --- | --- |
-| `besselI()` | `besselI` | 第 1 種変形ベッセル関数 |
-| `besselJ()` | `besselJ` | 第 1 種ベッセル関数 |
-| `besselK()` | `besselK` | 第 2 種変形ベッセル関数 |
-| `besselY()` | `besselY` | 第 2 種ベッセル関数 |
+| `besselI()` | `besselI` | 第 1 種変形 Bessel 関数 |
+| `besselJ()` | `besselJ` | 第 1 種 Bessel 関数 |
+| `besselK()` | `besselK` | 第 2 種変形 Bessel 関数 |
+| `besselY()` | `besselY` | 第 2 種 Bessel 関数 |
 | `beta()` | `beta` | ベータ関数 B(a, b) |
 | `choose()` | `choose` | 二項係数 |
 | `digamma()` | `digamma` | ディガンマ関数 (`lgamma` の導関数) |
@@ -419,7 +419,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `extraDistr::ppareto()` | `ppareto` | Pareto 分布の分布関数 |
 | `ppois()` | `ppois` | ポアソン分布の分布関数 |
 | `psignrank()` | `psignrank` | Wilcoxon の符号付き順位統計量の分布の分布関数 |
-| `psmirnov()` | `psmirnov` | 大きさ m と n の 2 標本のスミルノフ統計量の分布関数: P(D < q) (`lowerTail: false` で P(D >= q))。 |
+| `psmirnov()` | `psmirnov` | 大きさ m と n の 2 標本の Smirnov 統計量の分布関数: P(D < q) (`lowerTail: false` で P(D >= q))。 |
 | `pt()` | `pt` | t 分布の分布関数 |
 | `extraDistr::ptriang()` | `ptriang` | 三角分布の分布関数 |
 | `ptukey()` | `ptukey` | スチューデント化された範囲の分布の分布関数 |
@@ -448,7 +448,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `extraDistr::qpareto()` | `qpareto` | Pareto 分布の分位点関数 |
 | `qpois()` | `qpois` | ポアソン分布の分位点関数 |
 | `qsignrank()` | `qsignrank` | Wilcoxon の符号付き順位統計量の分布の分位点関数 |
-| `qsmirnov()` | `qsmirnov` | 正確な 2 標本スミルノフ統計量の分位点関数。R の定義どおり `psmirnov` の下側の逆: P(D < q) >= p となる台の最小の値 q。 |
+| `qsmirnov()` | `qsmirnov` | 正確な 2 標本 Smirnov 統計量の分位点関数。R の定義どおり `psmirnov` の下側の逆: P(D < q) >= p となる台の最小の値 q。 |
 | `qt()` | `qt` | t 分布の分位点関数 |
 | `extraDistr::qtriang()` | `qtriang` | 三角分布の分位点関数 |
 | `qtukey()` | `qtukey` | スチューデント化された範囲の分布の分位点関数 |
@@ -479,13 +479,13 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `extraDistr::rpareto()` | `rpareto` | Pareto 分布の乱数 |
 | `rpois()` | `rpois` | ポアソン分布の乱数 |
 | `rsignrank()` | `rsignrank` | Wilcoxon の符号付き順位統計量の分布の乱数 |
-| `rsmirnov()` | `rsmirnov` | 帰無仮説のもとでの 2 標本スミルノフ統計量の乱数 (合併したデータ `z` で同順位も)。 |
+| `rsmirnov()` | `rsmirnov` | 帰無仮説のもとでの 2 標本 Smirnov 統計量の乱数 (合併したデータ `z` で同順位も)。 |
 | `rt()` | `rt` | Student の t 分布の乱数 |
 | `extraDistr::rtriang()` | `rtriang` | 三角分布の乱数 |
 | `runif()` | `runif` | 一様分布の乱数 |
 | `rweibull()` | `rweibull` | ワイブル分布の乱数 |
 | `rwilcox()` | `rwilcox` | Wilcoxon の順位和統計量の分布の乱数 |
-| `rWishart()` | `rWishart` | ウィシャート分布 W_p(Sigma, df) からの乱数行列。 |
+| `rWishart()` | `rWishart` | Wishart 分布 W_p(Sigma, df) からの乱数行列。 |
 | `sample.int()` | `sampleInt` | `0..n-1` の整数からの無作為抽出 |
 | `sample()` | `sample` | 配列の要素からの無作為抽出 |
 | `set.seed()` | `setSeed` | 乱数生成器のシードの設定 |
@@ -568,7 +568,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pwr::ES.h()` | `esH` | 2 つの比率の効果量 h |
 | `pwr::ES.w1()` | `esW1` | 適合度検定の効果量 w `sqrt(sum((p1 - p0)^2 / p0))` |
 | `pwr::ES.w2()` | `esW2` | セル確率の行列に対する関連の検定の効果量 w: 行和を r、列和を c として `p0 = r c'`、`sqrt(sum((p - p0)^2 / p0))` |
-| `metafor::escalc()` | `escalc` | 研究ごとの効果量とその標本分散 |
+| `metafor::escalc()` | `escalc` | 研究ごとの効果量と、推定値の分散 (sampling variance) |
 | `effectsize::eta_squared()` | `etaSquared` | 分散分析表の各項のイータ二乗と、非心 F 分布による信頼区間 |
 | `Exact::exact.test()` | `boschlooTest` | 行が独立な 2 つの二項標本である 2 x 2 表に対する Boschloo の正確な無条件検定 |
 | `extractAIC()` | `extractAIC` | モデル選択の規準 (AIC・BIC・Cp) |
@@ -693,7 +693,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `rfree1way()` | `rfree1way` | 半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。 |
 | `metafor::rma.glmm()` | `rmaGlmm` | 一般化線形混合モデルによるメタ分析: 研究の固定効果・変量効果 (UM.FS・UM.RS) と条件付きモデル (CM.EL は非心超幾何の厳密な尤度、CM.AL はその二項近似)、率比・ロジット割合・対数率 |
 | `metafor::rma.mh()` | `rmaMh` | Mantel-Haenszel 法による等効果のメタ分析: 2x2 表のオッズ比・リスク比・リスク差と、人時データの率比・率差、CMH 検定と Tarone の異質性の検定 |
-| `metafor::rma.mv()` | `rmaMv` | 多層・多変量のメタ分析: ~ 1 \| id の項 (入れ子も) と CS・HCS・UN・ID・DIAG・AR・HAR の構造の ~ inner \| outer の項、標本誤差の共分散行列 V、ML と REML、成分の固定 |
+| `metafor::rma.mv()` | `rmaMv` | 多層・多変量のメタ分析: ~ 1 \| id の項 (入れ子も) と CS・HCS・UN・ID・DIAG・AR・HAR の構造の ~ inner \| outer の項、推定値の誤差の共分散行列 V、ML と REML、成分の固定 |
 | `metafor::rma.peto()` | `rmaPeto` | Peto 法によるオッズ比の等効果のメタ分析 (観測と期待の差の和と超幾何分布の分散) |
 | `metafor::rma.uni()` | `rma` | 固定効果・ランダム効果のメタ分析 (メタ回帰を含む) |
 | `survRM2::rmst2()` | `rmst2` | 制限平均生存時間 (RMST) と制限平均損失時間 (RMTL)、その群間の差と比 |
@@ -738,7 +738,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | 平均の Tukey の全対比較検定 |
 | `var.test()` | `varTest` | 2 つの正規標本の分散が与えた比であることの F 検定 |
 | `pROC::var()` | `varRoc` | ROC 曲線の下の面積の分散 |
-| `metafor::vcalc()` | `vcalc` | 従属する推定値の標本誤差の分散共分散行列: クラスタと部分群、観測と構成概念の種類の相関、時点の自己相関、共有する条件 |
+| `metafor::vcalc()` | `vcalc` | 従属する推定値の推定値の誤差の分散共分散行列: クラスタと部分群、観測と構成概念の種類の相関、時点の自己相関、共有する条件 |
 | `sandwich::vcovCL()` | `vcovCL` | `lm` または `glm` の当てはめの係数のクラスター頑健な共分散行列 |
 | `sandwich::vcovHC()` | `vcovHC` | `lm` または `glm` の当てはめの係数の不均一分散に頑健な共分散行列 |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon の符号付き順位検定と順位和検定 |

@@ -767,17 +767,20 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "r-fails",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: which given by name fails with an internal indexing error"
+        "verdict": "n/a",
+        "basis": ""
       },
-      "reports": [],
+      "reports": [
+        "R065"
+      ],
       "evidence": [
         "oracle/options134.R",
         "test/options134.test.ts",
-        "experiments/check134-X2-log.md"
+        "experiments/check134-X2-log.md",
+        "experiments/reports135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
@@ -786,7 +789,7 @@
         "date": "2026-12-02",
         "note": "from the 1.34.0 check"
       },
-      "notes": "",
+      "notes": " 2026-12-03: an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 4) finds no promise of names in the help page (the default which is numeric): R's limitation with an unhelpful error rather than a bug; R065 turned into a request for names or a clear error.",
       "tags": [
         "area:regression",
         "pkg:stats4",

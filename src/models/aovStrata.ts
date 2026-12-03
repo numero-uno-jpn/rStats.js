@@ -171,6 +171,7 @@ export function aovStrataFit(
     allContrasts: "contr.helmert",
     intercept: dt.terms.intercept,
     extraVariables: dt.terms.variables,
+    extraCallsRhs: treatmentRhs,
     dropUnusedLevels: true,
   });
   const n = y.length;

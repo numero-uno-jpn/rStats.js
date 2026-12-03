@@ -473,6 +473,10 @@ main:focus {
   text-transform: uppercase;
   color: var(--muted);
 }
+/* a sub-heading with a name whose case matters (rStats.js) */
+.sub-heading.keep-case {
+  text-transform: none;
+}
 :lang(ja) .sub-heading {
   letter-spacing: 0.02em;
 }
@@ -886,6 +890,36 @@ thead th {
 .example-head h4 {
   margin: 0;
   font-size: 0.98rem;
+}
+/* a long title: its name, then the detail after the colon in smaller, lighter text (demo/examples.js) */
+.example-detail {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.example-head .badge {
+  cursor: help;
+}
+/* "How to read a card", closed until opened */
+.example-guide {
+  margin: -6px 0 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.example-guide summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+}
+.example-guide ul {
+  margin: 6px 0 4px;
+  padding-left: 1.3em;
+}
+.example-guide li + li {
+  margin-top: 2px;
+}
+.example-guide p {
+  margin: 0;
 }
 .example-card .code-block pre {
   padding: 8px 10px;

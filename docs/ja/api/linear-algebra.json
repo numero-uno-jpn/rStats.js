@@ -627,7 +627,7 @@
   "chol(0)#summary": {
     "hash": "7b9bbc047af8",
     "en": "Cholesky decomposition. Equivalent to R's `chol()`.\n\nReturns the upper triangular `R` with `x = t(R) R`. Only the upper triangle of `x` is used (symmetry is\nnot checked), and the lower triangle of the result is zero. Throws if `x` is not positive definite.",
-    "ja": "コレスキー分解です。R の `chol()` と同等です。\n\n上三角の `R` を返し、`x = t(R) R` が成り立ちます。`x` の上三角部分だけを使います (対称性は検査されません)。\n結果の下三角部分は 0 です。`x` が正定値でない場合は例外を投げます。"
+    "ja": "Cholesky 分解です。R の `chol()` と同等です。\n\n上三角の `R` を返し、`x = t(R) R` が成り立ちます。`x` の上三角部分だけを使います (対称性は検査されません)。\n結果の下三角部分は 0 です。`x` が正定値でない場合は例外を投げます。"
   },
   "chol(1)#@example": {
     "hash": "f2167be5edf2",
@@ -652,7 +652,7 @@
   "chol(1)#summary": {
     "hash": "1cd9f283ad82",
     "en": "Pivoted Cholesky decomposition, as R's `chol(x, pivot = TRUE)`.\n\nDoes not throw for rank-deficient (positive semi-definite) matrices; check `rank` instead (R gives a\nwarning). As in R 4.6, the trailing submatrix of `r` from row and column `rank` on is 0, so that\n`x[pivot, pivot] = t(R) R` holds for a positive semi-definite `x`.",
-    "ja": "ピボット付きコレスキー分解です。R の `chol(x, pivot = TRUE)` と同じです。\n\nランク不足 (半正定値) の行列でも例外を投げません。代わりに `rank` を確認してください (R は警告を出します)。\nR 4.6 と同じく、`r` の行と列が `rank` 以降の末尾の部分行列は 0 です。\nそのため、半正定値の `x` に対して `x[pivot, pivot] = t(R) R` が成り立ちます。"
+    "ja": "ピボット付き Cholesky 分解です。R の `chol(x, pivot = TRUE)` と同じです。\n\nランク不足 (半正定値) の行列でも例外を投げません。代わりに `rank` を確認してください (R は警告を出します)。\nR 4.6 と同じく、`r` の行と列が `rank` 以降の末尾の部分行列は 0 です。\nそのため、半正定値の `x` に対して `x[pivot, pivot] = t(R) R` が成り立ちます。"
   },
   "chol(2)#@param options": {
     "hash": "29d3f27c8060",
@@ -672,7 +672,7 @@
   "chol(2)#summary": {
     "hash": "f2e4f9cd849e",
     "en": "Cholesky decomposition, with or without pivoting.",
-    "ja": "ピボットの有無を選べるコレスキー分解です。"
+    "ja": "ピボットの有無を選べる Cholesky 分解です。"
   },
   "chol2inv#@example": {
     "hash": "f2167be5edf2",
@@ -687,7 +687,7 @@
   "chol2inv#@param x": {
     "hash": "78bf9ffcb530",
     "en": "The upper triangular Cholesky factor `R` (array of rows), e.g. from {@link chol}. A vector is treated as a one-column matrix.",
-    "ja": "上三角のコレスキー因子 `R` です (行の配列です)。例: {@link chol} から得たもの。ベクトルは 1 列の行列として扱われます。"
+    "ja": "上三角の Cholesky 因子 `R` です (行の配列です)。例: {@link chol} から得たもの。ベクトルは 1 列の行列として扱われます。"
   },
   "chol2inv#@returns": {
     "hash": "f61404b2672b",
@@ -697,7 +697,7 @@
   "chol2inv#summary": {
     "hash": "ccc939d84adf",
     "en": "Inverse of a matrix from its Cholesky factor: computes `(t(R) R)^-1`. Equivalent to R's `chol2inv()`.\n\nOnly the upper triangle of the top-left `size` x `size` block of `x` is used. Throws if a diagonal element is zero.",
-    "ja": "コレスキー因子から行列の逆行列を求めます: `(t(R) R)^-1` を計算します。R の `chol2inv()` と同等です。\n\n`x` の左上の `size` x `size` のブロックの上三角部分だけを使います。対角要素が 0 の場合は例外を投げます。"
+    "ja": "Cholesky 因子から行列の逆行列を求めます: `(t(R) R)^-1` を計算します。R の `chol2inv()` と同等です。\n\n`x` の左上の `size` x `size` のブロックの上三角部分だけを使います。対角要素が 0 の場合は例外を投げます。"
   },
   "crossprod#@example": {
     "hash": "f2167be5edf2",

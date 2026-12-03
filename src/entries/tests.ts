@@ -484,7 +484,7 @@ export { grubbsTest, pgrubbs, qgrubbs, type GrubbsTestOptions, type GrubbsTestRe
 
 export { metagen, pWeightedChisq, genqInterval, heterogeneityIntervals, type MetaCommonOptions, type MetaResult, type MetaTauMethod } from "../meta/metagen.js";
 export { metabin, type MetabinOptions } from "../meta/metabin.js";
-export { metacont, metainc, metacor, metamean, metarate, metaprop, metapropGlmm, type MetapropGlmmResult } from "../meta/metaother.js";
+export { metacont, metainc, metacor, metamean, metarate, metaprop, metapropGlmm, type MetaNullEffectOptions, type MetapropGlmmResult } from "../meta/metaother.js";
 export { metaSubgroup, metabias, metareg, metainf, metacum, baujat, trimfill, type MetaSubgroupResult, type MetabiasResult, type MetaInfluenceResult, type TrimfillResult } from "../meta/metaextra.js";
 export {
   netmeta, netrank, netsplit, decompDesign, netmeasures, pairwise, discomb, netcomb, netleague, netposet, netconnection,

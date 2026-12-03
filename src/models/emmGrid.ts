@@ -622,27 +622,75 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
     invLabel = labelOfFamily(g.family);
   }
   const rt = responseTransformOf(responseExpr);
+  // A fit that dropped columns of X (rank deficiency): the model in all the columns, the dropped ones with coefficient
+  // 0 and variance 0, and the null basis of X (the estimability of the grid's rows, as lm's: a cell of y ~ A * B + (1 |
+  // S) without data is not estimable; 1.34.1, BUG-emmixed-13: it got the prediction of the kept columns)
+  const probe = s.messages.some((m) => m.includes("rank deficient")) ? mixedFixedRows(fit, generalised, data) : undefined;
+  const pf = probe?.fullNames.length ?? p;
+  if (probe !== undefined && pf > p) {
+    const keptIdx = fit.fixefNames.map((nm) => probe.fullNames.indexOf(nm));
+    const aliased = probe.fullNames.map((_, j) => !keptIdx.includes(j));
+    const widen = (v: readonly number[]): number[] => {
+      const out = new Array<number>(pf).fill(0);
+      keptIdx.forEach((j, k) => {
+        out[j] = v[k]!;
+      });
+      return out;
+    };
+    const widenCov = (c: readonly (readonly number[])[]): number[][] => {
+      const out = Array.from({ length: pf }, () => new Array<number>(pf).fill(0));
+      keptIdx.forEach((a, i) => keptIdx.forEach((b, j) => {
+        out[a]![b] = c[i]![j]!;
+      }));
+      return out;
+    };
+    const narrow = (r: readonly number[]): number[] => keptIdx.map((j) => r[j]!);
+    const fullExp = new Array<number>(pf).fill(0);
+    return {
+      ...mixedModelParts(),
+      bhat: widen(fit.fixef),
+      coefNames: [...probe.fullNames],
+      cov: widenCov(cov),
+      covExp: fullExp,
+      nullBasis: nullBasisOf(probe.xFull, aliased),
+      rowsOf: (nd) => {
+        const r = mixedFixedRows(fit, generalised, nd);
+        return { x: r.xFull, offset: r.offset };
+      },
+      df: (rows, method) => df(rows.map(narrow), method),
+      covFor: (method) => {
+        const c = covFor(method);
+        return { cov: widenCov(c.cov), sd: c.sd, covExp: fullExp };
+      },
+    };
+  }
   return {
-    kind: generalised ? "glmer" : "lmer",
-    fn,
+    ...mixedModelParts(),
     bhat: [...fit.fixef],
     coefNames: fit.fixefNames,
     cov,
     covExp: zeroExp,
-    sd,
     nullBasis: NO_NULL,
-    data,
-    rhs,
     rowsOf: (nd) => mixedFixedRows(fit, generalised, nd),
-    staticOffset: 0,
     df,
     covFor,
-    ...(link === undefined ? {} : { link }),
-    ...(rt === undefined ? {} : { responseTransform: rt }),
-    invLabel,
-    terms: termsOf(rhs, s.xTermLabels),
-    sigma: generalised ? NaN : fit.sigma,
   };
+  /** The parts of the model that do not depend on the columns */
+  function mixedModelParts(): Omit<EmmModel, "bhat" | "coefNames" | "cov" | "covExp" | "nullBasis" | "rowsOf" | "df" | "covFor"> {
+    return {
+      kind: generalised ? "glmer" : "lmer",
+      fn,
+      sd,
+      data,
+      rhs,
+      staticOffset: 0,
+      ...(link === undefined ? {} : { link }),
+      ...(rt === undefined ? {} : { responseTransform: rt }),
+      invLabel,
+      terms: termsOf(rhs, s.xTermLabels),
+      sigma: generalised ? NaN : fit.sigma,
+    };
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -893,6 +941,13 @@ export function refGrid(fit: object, options: RefGridOptions = {}): EmmGrid {
   return buildGrid("refGrid", fit, options);
 }
 
+/**
+ * regrid() of src/models/emmeans.ts, which sets it when it is loaded (internal: buildGrid's `regrid` option, without
+ * an import cycle between the two modules, which changed the order in which the type checker resolves their option
+ * types)
+ */
+export const gridHooks: { regrid?: (g: EmmGrid, transform: RegridTransform) => EmmGrid } = {};
+
 /** The `warnings` of the fit a grid is made from (none when it has no such array) */
 function fitWarnings(fit: object): string[] {
   const w = (fit as { warnings?: unknown }).warnings;
@@ -1094,6 +1149,12 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   if (options.df !== undefined) g.df = options.df;
   if (options.type !== undefined) g.type = options.type;
   if (nuisance.length > 0) g = averageOut(g, nuisance, options.wtNuis ?? "equal");
+  // (`regrid`: the grid's predictions back-transformed before any averaging, as R; 1.34.1, BUG-emmixed-1: it was
+  // accepted and ignored)
+  if (options.regrid !== undefined) {
+    if (gridHooks.regrid === undefined) throw new Error(`${fn}: 'regrid' needs src/models/emmeans.ts`);
+    g = gridHooks.regrid(g, options.regrid);
+  }
   return g;
 }
 

@@ -32,7 +32,7 @@ export function dbinom1(x: number, size: number, prob: number, log: boolean): nu
   if (badParams(size, prob)) return NaN;
   if (nonInteger(x) || x < 0 || !Number.isFinite(x)) return d0(log);
   // q = 1 - prob is formed exactly in double-double (rounding in q would be amplified n - x times)
-  const xr = Math.round(x);
+  const xr = roundHalfEven(x);
   const n = Math.round(size);
   if (xr > n) return d0(log);
   const pd: DD = prob <= 0.5 ? [prob, 0] : twoSum(1, -(1 - prob));

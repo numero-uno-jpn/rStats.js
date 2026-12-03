@@ -520,8 +520,8 @@
       },
       "version": null,
       "text": {
-        "en": "- `coxph`: counting-process data (`Surv(start, stop, event)`), `ties = \"exact\"`, offsets, `tt()` terms and\n  residuals (the score and dfbeta residuals behind the robust variance are not exported); concordance.",
-        "ja": "- `coxph`: 計数過程のデータ (`Surv(start, stop, event)`)、`ties = \"exact\"`、オフセット、`tt()` の項、\n  残差 (頑健分散の元になるスコア残差と dfbeta 残差は公開していません)、concordance。"
+        "en": "- `coxph`: `ties = \"exact\"`, residuals (the score and dfbeta residuals behind the robust variance are not exported); concordance. (Counting-process data, `tt()` terms and, from 1.34.1, the formula's `offset()` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.)",
+        "ja": "- `coxph`: `ties = \"exact\"`、残差 (頑健分散の元になるスコア残差と dfbeta 残差は公開していません)、concordance。 (計数過程のデータ、`tt()` の項、1.34.1 からは式の `offset()` に対応しています。`offset()` 項のある当てはめへの `survfitCoxph` と、`offset()` と frailty・`tt()` 項の組み合わせはエラーです。曲線には各プロファイルの offset が要るためです。)"
       },
       "functions": [
         "coxph"
@@ -548,10 +548,11 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:survival-analysis",
-        "topic:ties"
+        "topic:ties",
+        "topic:validation"
       ]
     },
     {
@@ -859,8 +860,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Case weights in `survfit`:** rStats.js requires non-negative safe-integer counts, rejects fractional or unsafe individual weights, and rejects a stratum total above `Number.MAX_SAFE_INTEGER`. This avoids rounded or infinite risk sets; `robust: true` requests the IJ variance for supported integer counts.",
-        "ja": "- **`survfit` のケース重み:** 非負の安全な整数（safe integer）のカウントだけを受け付けます。個々の重みが小数または安全整数の範囲外の場合、および層内の合計が `Number.MAX_SAFE_INTEGER` を超える場合はエラーにします。これによりリスク集合の丸めや Infinity 化を防ぎます。`robust: true` はこの範囲の整数カウントに対して IJ 分散を指定します。"
+        "en": "- **Case weights in `survfit`:** non-negative; weights that are not integers give the robust (infinitesimal jackknife) variance by default, as in R. Non-integer weights together with `stype: 2` and the robust variance are an error (that curve has been checked with integer weights only). A stratum total above `Number.MAX_SAFE_INTEGER` is an error.",
+        "ja": "- **`survfit` のケース重み:** 非負です。整数でない重みがあると、R と同じく既定で頑健 (infinitesimal jackknife) 分散になります。整数でない重みと `stype: 2` と頑健分散の組み合わせはエラーです (その曲線は整数の重みでしか確かめていないため)。層内の合計が `Number.MAX_SAFE_INTEGER` を超える場合もエラーです。"
       },
       "functions": [
         "survfit"
@@ -885,9 +886,10 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",
       "tags": [
         "area:survival-analysis",
+        "topic:validation",
         "topic:weights"
       ]
     },

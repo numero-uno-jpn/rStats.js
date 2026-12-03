@@ -1,5 +1,66 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 54 (2026-12-03): 次の版の範囲を決め、R への報告の文案と 1.35.0 の照合を始めた
+
+**ユーザーの決定:** 次の版は (1) 乱数で作った入力とオプションの組み合わせで R と照合、(2) R とパッケージの実データで照合、
+(3) ROADMAP の「決めて含めていないもの」の 4 分野すべて (emmeans・混合モデル・metafor・診断/生存/検出力)。ミューテーション
+試験は入れない。R への報告の候補 5 件は文案を作る。計画 (承認済み、**版の番号はユーザーの指示で 2026-12-03 に変更**): 先に報告の文案 → **1.34.1** = 照合の仕組みと修正 (新しい
+API なし。作業中の名前 fuzz135・check135・dev/check-1.35 はそのまま) → **1.35.0** = emmeans・混合モデル・metafor・診断/生存/検出力を
+まとめて 1 回で公開 (中では 4 分野を順に進め、分野ごとに Choices の確認と端の点検、区切りのコミット)。
+エージェントは**同時に 2 体まで** (ユーザー、2026-12-03)。
+
+**作業ブランチ `dev/check-1.35`** (main `5b152dea` から、手元だけ、push していない):
+- `b07f2cc5` 報告の文案: R036 に qbeta の上側 (D0989) を追加、R063 (PMCMRplus の 2 群)、R064 (meta の ROM/MLN)、R065 (stats4 の
+  profile の which)、R066 (forecast の tsoutliers: 境目の実験で単調でないことを確かめ D0972 を suspected に)。R 4.6.2 と R-devel
+  r91005 で再現済み。記録 `experiments/check135-reports-log.md`。**送るのはユーザー** (differences/reports/R0xx.md の文面)。
+  送ったら `node scripts/differences.mjs report submit R0xx --on ... --channel ... --ref ...`。R-devel のイメージ
+  (`rstats-rdevel-amd64`) は作り直して残してある (セッションの終わりに消す)。
+- `8038340c` 1.35.0 の仕組みと検定の分野: `experiments/fuzz135-htest.R` (2240 件、種 135001) → `oracle/_fuzz135-htest.R` →
+  `oracle/fuzz135.R` (`_fuzz135-*.R` を自動で拾う) → `test/fixtures/fuzz135.json`、`test/helpers/fuzz.ts` (checkFuzz、
+  `FUZZ_FROM_EXPERIMENTS=1`・`FUZZ_DUMP=<dir>`)、`test/fuzz135-htest.test.ts`。新しい差異 D1002 (KS の漸近 p 値が z < 1 で
+  最大 1.1e-4 ずれる)・D1003 (psmirnov の漸近の上側が z ≥ 2.4 で 0、r-bug suspected)・D1004 (片側の正確な KS が統計量 ≈ 0 で
+  NaN)。D0586 の古い説明 (uniroot の誤差まで再現) を直した。記録 `experiments/check135-fuzz-log.md`。
+- `503867a0` 照合の残り 6 分野 (models・survival・meta・descdist・emmixed・realdata、計 15311 件、fixture `test/fixtures/fuzz135.json`
+  22MB は各実験の出力と同一) と見つかった誤りの修正 (lm/glm 7・生存 5・メタ 23・分布 5・emmeans/混合 15・実データ 2)、差異 DB
+  D1005〜D1043 と既存項目の直し・レビューの記録 `differences/review/2026-12-03-claude.txt`、デモの文言の見直し (案
+  `briefs/check-1.35/demo-wording-proposal.ja.md` をすべて反映)、vi の訳「標本分散」→「推定値の分散」。全体の試験 800 ファイル・
+  ブラウザ 1507/1507 通過。各分野の報告 `briefs/check-1.35/*-done.ja.md`。
+- その後 (セッション 54 の終わり): 人名のカタカナ (Cholesky・Bessel・Smirnov・Wishart・Kalman) を英字に (用語集の決まりも、
+  ユーザーの決定)、「標本誤差」→「推定値の誤差」、用語集の「ランダム効果」→「変量効果」、デモの 1 項目のときの文言。
+- **ユーザーの指示 (2026-12-03 夕方): 離席中は自律的に進め、判断が要る所は推奨の方法で。** push・タグ・npm・Issue・R への報告の
+  送付はしない (戻ってから確認)。残った未解明: BUG-meta-24 (RR の Harbord)、glmer の分離 (logit・cloglog の失敗)、y ~ A:x の
+  joint_tests、SJ の初期値の論文での確認、NEW-meta-3 (EE の R2)、NEW-emmixed-3/4/6、supsmu の同じ x (D0909)。
+- `c50e93cc` 人名の英字・推定値の誤差など。`e0bd8b01` **1.34.1 の公開の準備** (版・demo の VERSION・README/ROADMAP の状態・CDN の
+  URL・大きさの表 (rstats.js 468 KB、分野 38〜432 KB)、TypeDoc の警告 0)。CHANGELOG の見出しは公開の日に付ける。**公開は
+  ユーザーの確認待ち** (main に squash → push → CI → タグ v1.34.1 と archive/check-1.35 → Release → npm の承認 → 公開後の確認 →
+  Issue に記録)。
+- **1.35.0 の作業 (離席中に開始)**: 指示書 `briefs/features-1.35.ja.md` (このファイルはまだコミットしていない)。手元の作業ツリー
+  `~/.claude/jobs/e76da9c2/tmp/wt/emmeans` (dev/emmeans-1.35) と `.../wt/mixed` (dev/mixed-1.35)、どちらも e0bd8b01 から。
+  エージェント 2 体が実装中。報告は各作業ツリーの `briefs/features-1.35/<area>-done.ja.md`。統合のとき私が差異 DB・CHANGELOG・
+  README・ROADMAP・デモの例を書く。その後 metafor と診断・生存・検出力の 2 分野。
+- 進み具合 (離席中): emmeans は dev/emmeans-1.35 `637f58b2` で 5/6 (比較の矢印は未実装、BUG-emmeans-1: glm の共変量 1e-300 で SE NaN)、
+  混合モデルは dev/mixed-1.35 `e5971b17` で 3.5/4 (分散パラメータのプロファイルと逆ガウス乱数の R 照合 (statmod) はユーザーの判断待ち、
+  BUG-mixed-1: Gamma 逆リンクの glmer の失敗)。統合のブランチ dev/features-1.35 (作業ツリー `.../wt/integ`、72812728 から) に
+  この 2 つを merge 済み (衝突なし)。metafor (dev/metafor-1.35) と診断・生存・検出力 (dev/diag-1.35) はエージェントが実装中。
+  4 分野がそろったら統合: CHANGELOG は新しい「## Unreleased」に 1.35.0、1.34.1 の節は版の見出しへ (demo.test が Unreleased の
+  節で新しい export を探す)。各分野の報告に差異 DB・CHANGELOG・README・ROADMAP の英日の案がある。作業ツリーの node_modules は
+  本体への symlink で git の追跡外に見えるので `git add -A` をしない。
+- 続き (離席中): metafor の rma.mv の構造 (R・空間・CAR・GEN・sparse、gcd 以外) が完了し、統合 dev/features-1.35 に emmeans・混合・
+  metafor (2 回)・診断 (生存・診断の精度・ph2single) を merge 済み (`533182d5`)。動いているもの: 診断の続き (mcr・TOSTER を
+  ALLOWED_PACKAGES に足して実装 (推奨どおり、ユーザーの確認待ち)、欠測 ICC を /tests の小さな REML で、一致限界を論文の式で、
+  検出力の残り; 作業ツリー wt/diag) と、残った誤りの修正 (glmer の頑健さ BUG-mixed-1・BUG-metafor-1・BUG-14、BUG-emmeans-1、
+  BUG-diag-2; 作業ツリー wt/fixes、dev/fixes-1.35)。終わったら統合し、差異 DB・CHANGELOG・README・ROADMAP・デモの例を書く。
+- **1.35.0 の実装はすべて統合 dev/features-1.35 にそろった** (`163c4ae9`、作業ツリー `~/.claude/jobs/e76da9c2/tmp/wt/integ`): emmeans 6/6
+  (比較の矢印は R の規則を出力から特定し 1e-13 で再現)、混合 3.5/4、metafor 5/5 (gcd 以外)、診断・生存・検出力の大部分、残った誤りの修正
+  (glmer の頑健さ・glm emmeans・coxph・crr)。新しい関数 21。見送り: boot_t_TOST、Zou 2013、epiR の compb/c など、powerEpiCont・
+  powerConLogistic、分散パラメータのプロファイル。統合の仕上げ (CHANGELOG・差異 DB・README・ROADMAP・デモの例・版 1.35.0・
+  確認・確認待ちの一覧 `briefs/features-1.35/to-confirm.ja.md`) をエージェントが作業中。
+- 分野ごとの指示書 `briefs/check-1.35.ja.md`。エージェントの報告は `briefs/check-1.35/<area>-done.ja.md`。
+  - 動いている (2026-12-03): models (lm/glm、種 135002)、survival (種 135003)。
+  - 次: meta (135004)、descriptive + distributions (135005)、その後 emmeans/混合 (135006)、実データ (135007)。
+  - 報告を受けて私が: src の修正、差異 DB への登録 (仮の番号 NEW-*/BUG-* を D 番号に)、fixture の作り直し
+    (`sh scripts/oracle.sh fuzz135`、実験の出力と同一かを確かめる)。
+
 ## セッション 53 の最後 (2026-12-03): 1.34.0 を公開した
 
 **1.34.0 を公開した** (ユーザーの指示「2 点は勧めどおり、公開して」「承認した」): main に squash の `72b7993d`、CI が Node 22 で

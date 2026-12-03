@@ -231,6 +231,11 @@ interface IrlsInput {
    * which is stationary at the estimate (used by the profile fits of glmConfint)
    */
   untilCoefficients?: boolean | undefined;
+  /**
+   * The tolerance of the QR decomposition (default min(1e-7, epsilon / 1000), R's): the profile fits of glmConfint,
+   * whose epsilon is 1e-300, keep that of the fit (columns nearly aliased in it gave "exact singularity in qrCoef")
+   */
+  qrTol?: number | undefined;
 }
 
 /** Result of the iterations */
@@ -337,6 +342,28 @@ function pearsonResidual(fam: Family, y: number, mu: number, w: number): number 
 }
 
 /** Iteratively reweighted least squares (glm-behaviour.md, "Fitting") */
+/**
+ * The constant of R's rule |dev - dev_old| / (|dev| + 0.1) < epsilon (and of the rule that halves a step increasing
+ * the deviance) in the units of the deviance. The deviance of a power variance mu^p is in units of the response to the
+ * power 2 - p, times those of the prior weights; where these units are below 2^-20 (a gaussian response near 1e-8 with
+ * the log link has deviances near 1e-15), 0.1 is 0.1 of those units, as for the response and weights divided by
+ * their powers of 2: R's 0.1 stopped such fits after one iteration, far from the maximum (D1012; BUG-models-6 of 1.34.1, a
+ * slope of 0.435 where the maximum is at 0.282). Elsewhere 0.1, as R, so that ordinary fits stop where R's do
+ */
+function deviationGuard(fam: Family, y: readonly number[], w: readonly number[]): number {
+  const exponent = (v: number): number => (v > 0 && v < Infinity ? Math.floor(Math.log2(v)) : 0);
+  let ymax = 0;
+  let wmax = 0;
+  for (let i = 0; i < y.length; i++) {
+    if (!(w[i]! > 0)) continue;
+    wmax = Math.max(wmax, w[i]!);
+    if (Number.isFinite(y[i]!)) ymax = Math.max(ymax, Math.abs(y[i]!));
+  }
+  const e = (fam.varPower === undefined ? 0 : (2 - fam.varPower) * exponent(ymax)) + exponent(wmax);
+  return e < -DEVIANCE_UNIT_LIMIT ? ldexp(0.1, e) : 0.1;
+}
+const DEVIANCE_UNIT_LIMIT = 20;
+
 /** The change of the linear predictor in the last iteration above which a converged fit is reported separated */
 const SEPARATION_STEP = 0.1;
 
@@ -396,7 +423,8 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
     let used: boolean[] = w.map(() => false);
     let sqrtW: number[] = [];
     const recent: number[][] = [];
-    const tol = Math.min(1e-7, epsilon / 1000);
+    const tol = inp.qrTol ?? Math.min(1e-7, epsilon / 1000);
+    const guard = deviationGuard(fam, y, w);
 
     for (iter = 1; iter <= maxit; iter++) {
       const me = eta.map((e) => fam.muEta(e));
@@ -472,17 +500,17 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       // (an increase of 1e-10 at least: with a tiny epsilon, as the profiles of glmConfint iterate, rounding of the
       // deviance near the maximum is no increase to correct)
       const rise = Math.max(epsilon, 1e-10);
-      if (previous !== undefined && iter > 1 && (dev - devPrevious) / (0.1 + Math.abs(dev)) >= rise) {
+      if (previous !== undefined && iter > 1 && (dev - devPrevious) / (guard + Math.abs(dev)) >= rise) {
         warnings.add("step size truncated due to increasing deviance");
         let halvings = 0;
-        while ((dev - devPrevious) / (0.1 + Math.abs(dev)) >= rise && halvings < maxit) {
+        while ((dev - devPrevious) / (guard + Math.abs(dev)) >= rise && halvings < maxit) {
           halvings++;
           coef = coef.map((v, j) => (v + previous![j]!) / 2);
           eta = linearPredictor(x, coef, offset);
           mu = eta.map((e) => fam.linkinv(e));
           dev = totalDeviance(fam, y, mu, w);
         }
-        if ((dev - devPrevious) / (0.1 + Math.abs(dev)) >= rise) {
+        if ((dev - devPrevious) / (guard + Math.abs(dev)) >= rise) {
           warnings.add("inner loop 3; cannot correct step size");
           converged = false;
           break;
@@ -503,7 +531,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         }
         recent.push(coef.slice());
         if (recent.length > 16) recent.shift();
-      } else if (Math.abs(dev - devPrevious) / (Math.abs(dev) + 0.1) < epsilon) {
+      } else if (Math.abs(dev - devPrevious) / (Math.abs(dev) + guard) < epsilon) {
         converged = true;
         // The deviance settles while the linear predictor still moves by about 1 per iteration when the data are
         // separated (R reports such fits converged, with finite coefficients that only depend on maxit and epsilon).
@@ -570,6 +598,7 @@ export function refit(
     start?: number[] | undefined;
     extraOffset?: number[];
     untilCoefficients?: boolean;
+    qrTol?: number;
   } = {},
 ): { fit: IrlsFit; fam: Family; y: number[]; w: number[]; size: number[] | undefined; offset: number[] } {
   const fam = makeFamily(model.familySpec);
@@ -595,6 +624,7 @@ export function refit(
       etastart: control.etastart,
       mustart: prep.mustart,
       untilCoefficients: control.untilCoefficients,
+      qrTol: control.qrTol,
     },
     warnings,
   );
