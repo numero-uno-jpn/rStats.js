@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.34.1。** R の stats パッケージの数値計算の中心
+状態: **1.35.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -318,19 +318,19 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `qbeta` / `pt` と `qt` | 43.8 / 40.3 KB |
 | `glm` と `glmSummary` / `glm` とそのすべての関数 | 48.9 / 66.4 KB |
 | `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 27.4 / 77.8 KB |
-| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 55.1 / 74.4 KB |
+| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 55.4 / 74.8 KB |
 | `polr` / `rlm` / `nls` (`/regression` から) | 56.5 / 22.3 / 8.1 KB |
 | `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 29.8 / 66.6、73.0 KB |
 | `coxme` とすべての関数 (`/mixed` から) | 57.1 KB |
-| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.8 / 70.1 / 107.5 KB |
+| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.9 / 75.9 / 108.3 KB |
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 52.1 / 15.5 KB |
 | lm と glm の影響診断 (`/tests` から) | 48.2 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 43.4 / 4.2 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 16.5 / 24.8 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 4.2 / 15.1 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 3.8 / 56.8 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 467.8 KB |
-| `/emmeans` のすべて | 116.6 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 491.8 KB |
+| `/emmeans` のすべて | 120.2 KB |
 
 (`npm run size` で測れます。)
 
@@ -342,12 +342,12 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 (メインの入口には含めていません)。
 
 バンドラを使わない場合は、1 ファイルにまとめたビルド `dist/rstats.js` (メインの入口のすべての関数、つまり `/mixed`・`/regression`・`/multivariate`・
-`/timeseries`・`/smoothing`・`/causal`・`/plot`・`/emmeans` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 468 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
+`/timeseries`・`/smoothing`・`/causal`・`/plot`・`/emmeans` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 492 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
 そのまま配信します。
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.34.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.35.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
@@ -363,7 +363,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 `dist/tests.js`、`dist/linalg.js`、`dist/descriptive.js`、`dist/numerics.js`、`dist/special.js`、
 `dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js`、`dist/timeseries.js`、`dist/smoothing.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js` は上のサブパスと同じ関数を export し、共通のコードを `dist/chunks/` で共有します。そのため、
 2 つの分野を読み込んでも共通部分は 1 回しか読み込まれません。chunk を含めた 1 分野の転送量は、gzip で
-38 KB (`special`) から 432 KB (`tests`) です。
+38 KB (`special`) から 468 KB (`tests`) です。
 
 1 つのページでは、`dist/rstats.js` か分野ごとのバンドルのどちらか一方だけを使ってください。両者は別々の
 モジュールの集まりなので、混ぜると共通のコードが 2 回読み込まれ、乱数の状態も 2 つになります (一方の `setSeed`

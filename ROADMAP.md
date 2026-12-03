@@ -135,7 +135,7 @@ them nothing. For CDN use there is one file per area (`dist/distributions.js`, `
 `dist/descriptive.js`, `dist/numerics.js`, `dist/special.js`, `dist/mixed.js`, `dist/regression.js`,
 `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js`), built with
 esbuild's code splitting so that shared code is not duplicated, and `dist/rstats.js` with the main entry point's areas
-(distributions, tests, linalg, descriptive, numerics, special; 464 KB gzipped). The mixed models stay out of the
+(distributions, tests, linalg, descriptive, numerics, special; 492 KB gzipped). The mixed models stay out of the
 single-file bundle because they are large (decided 2026-11-05), and so do the areas added from 1.7.0 on (regression,
 multivariate, timeseries, smoothing, causal, plot, emmeans), which are subpath exports only. Every area is a subpath export of the
 package (`@numero-uno-jpn/rstats/linalg`, ...). `npm run size` reports the sizes.
