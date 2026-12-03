@@ -326,7 +326,8 @@ export interface PredictRmaMvOptions {
 /**
  * Predicted values of an {@link rmaMv} fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.
  * The prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or
- * of the only one).
+ * of the only one: CAR and the spatial structures); a GEN term's variance depends on its columns, and its fits have no
+ * prediction interval (NaN; R gives none).
  *
  * @param fit A fit of {@link rmaMv}.
  * @param options New moderator values, the inner levels of the prediction intervals and the level.

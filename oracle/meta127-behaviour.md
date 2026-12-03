@@ -156,5 +156,63 @@ All **decided as recommended (awaiting the user's confirmation)**.
 23. **PLN's proportion 1 and PR's 0 or 1 in EE fits**: R's "Cannot fit saturated model" with the tests and the deviance
     NA (as R). rStats.js's glm starts from the least squares of the link where the family's starting means give no
     valid fit (R's glm fits these).
-24. Not offered (still): rma.mv's `R` (known correlation matrices), the spatial, CAR and GEN structures and `sparse`;
-    confint's type "HT".
+24. Not offered (still): confint's type "HT". (rma.mv's `R`, the spatial, CAR and GEN structures and `sparse`: added
+    afterwards in 1.35.0, the section below, Choices 25 to 34.)
+
+## 1.35.0: rma.mv's R, CAR, the spatial structures, GEN and sparse (experiments/feat135-rmamv-log.md)
+
+metafor 5.2.1; the fixture `test/fixtures/rmamv135.json` from `oracle/rmamv135.R`, the tests `test/rmamv135.test.ts`.
+
+1. `R` (a named list of matrices by the names of `~ 1 | id` terms, rows and columns named by the levels): the term adds
+   sigma² R[g_a, g_b] to every pair of estimates. `Rscale` "cor" (default) cov2cor, "none", "cor0" cov2cor then
+   (R − min R) / (1 − min R), "cov0" R − min R, the minimum over the levels with data; 0 to 3, TRUE and FALSE as R.
+   Extra levels: R's warning; a missing level, no names, not symmetric, not a named list: R's errors; a name not of a
+   term (the names of a nested formula are "a" and "a/b"): R's warning, ignored.
+2. CAR: a numeric inner variable (the times), tau² rho^|t − t'| with rho in [0, 1]; one time: rho fixed to 0 with R's
+   warning.
+3. Spatial (SPEXP, SPGAU, SPLIN, SPRAT, SPSPH): tau² times the help's correlation of the distance d and the range rho
+   (>= 0); the distances "euclidean", "maximum", "manhattan" between the coordinates of `~ x + y | outer`, or a
+   symmetric named matrix in `dist` with `~ id | outer`; a level per distinct location; one location: R's error.
+4. GEN: the inner formula's model matrix z (an intercept unless removed, factors as dummies), z_a' G z_b with G
+   unstructured (tau² per column, correlations column-wise); a level per distinct row; one level: R's error.
+5. g.names the inner variables then the outer one; g.levels empty for CAR, spatial and GEN (R's NULL); g.nlevels the
+   distinct times, locations or rows and the outer levels. NA in a random term's variable: R's errors.
+6. profile's default range: CAR's rho max(0, est − 0.5) to min(0.99999, est + 0.5), a spatial range est/2 to 2 est,
+   GEN's correlations as the others. confint: the roots within the bounds (CAR [0, 1], a range [0, Inf)). predict:
+   CAR's and the spatial tau² enter the prediction interval; GEN's fits have none (NaN; R gives none).
+7. `sparse` accepted, the same results (R's sparse fits stop at other points within nlminb's tolerance).
+
+### Choices of 1.35.0 (rma.mv)
+
+All **decided as recommended (awaiting the user's confirmation)**.
+
+25. **The spatial range is fitted from several starts** (the quantiles 0.1 to 0.9 of the positive distances, half the
+    smallest and twice the largest; the best likelihood kept) unless `control.rhoInit` gives one. R starts once and can
+    stop at a lower local maximum (dat.maire2019: −202.63 against −198.17, which R reaches only with rho.init = 10, as
+    its help says). Alternatives: one start (R's behaviour, start unknown). Recommended: several starts (the maximum
+    of the likelihood, as Choice 1); 300 points take 7.6 s.
+26. **`R` and `dist` matrices have one set of names** (`{ names, values }`, R's dimnames with the same row and column
+    names). R accepts row names only, column names only, or both in different orders (which gives another fit, not
+    documented). Alternatives: separate row and column names. Recommended: one set (a correlation or distance matrix
+    of levels is symmetric in them).
+27. **`sparse` is accepted and changes nothing**: rStats.js works on the blocks of M always (k = 400 with a dense R in
+    5.8 s). R's sparse fit differs within nlminb's tolerance and gives a warning of the Matrix package for spatial
+    fits ("Setting class(x) to multiple strings ...") that is not imitated. Recommended: as here.
+28. **A spatial range fixed at 0 gives the limit**, every correlation 0 (R: NaN everywhere, d/0). Negative: R's error.
+    Recommended: the limit.
+29. **A single level of a `~ 1 | id` term with `R`**: sigma² fixed to 0 with R's single-level warning, as without R (R
+    stops with "'V' is not a square numeric matrix" after the warning). Recommended: fit (R's failure not imitated).
+30. **confint of a spatial range: the roots or the bounds 0 and Inf.** R's interval ends at est/10 and 10 est, the end
+    of its search, where the profile is still above the cut (SPEXP example: (0.109, 10.9); rStats.js (0, 1712),
+    the profile flattening slowly towards the cut as the range grows). Recommended: the roots (R's ends are not interval limits).
+31. **GEN with one column: AIC, BIC and AICc count the estimated parameters.** R counts one more (3 with p = 2 and
+    tau² fixed; with two columns it counts correctly): likely a correlation counted that the model does not have.
+    Recommended: count what is estimated.
+32. **NA in a random term's variable is R's error** ("No NAs allowed in variables specified in/via the 'random'
+    argument."). Before 1.35.0 rStats.js took NA as a level of a `~ 1 | id` term and of a factor (a fix).
+    Recommended: R's error.
+33. **Rscale "cor0" of a matrix of ones** (all correlations 1): an error (0/0; R's fit is NaN). Recommended: the
+    error.
+34. **Not offered: `dist = "gcd"`** (great-circle distances on the WGS84 ellipsoid via the sp package, which is not in
+    the oracle image, so its formula cannot be compared): an error that asks for the distance matrix. Alternatives: a
+    published formula (Vincenty) uncompared. Recommended: not offered until sp can be compared.
