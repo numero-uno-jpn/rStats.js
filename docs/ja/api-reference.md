@@ -125,7 +125,16 @@ R の名前が JavaScript の予約語である場合や、一般的すぎてそ
 
 ### 乱数
 
-`setSeed(42)` の後では、`rnorm`、`runif`、`sample` などは、R で `set.seed(42)` とした後と同じ数値を返します。
+`setSeed(42)` の後では、`rnorm`、`runif`、`sample` などは、R で `set.seed(42)` とした後と同じ数値を返します。再標本や並べ替えを
+する関数も同じです。同じ種の後なら、TOSTER のブートストラップの TOST (`bootTTOST`、1.35.0) は R と同じ再標本を引くので、反復値と
+区間は R と同じです (p 値は各再標本をそれ自身の標準誤差でスチューデント化するもので、TOSTER と違います。R との違いの D1082 を
+参照)。
+
+```ts
+setSeed(12);
+bootTTOST(x, y, { eqb: 0.5, R: 1999 });                 // set.seed(12) の後の boot_t_TOST(x, y, eqb = 0.5, R = 1999)
+bootTTOST(x, y, { paired: true, eqb: 0.5, bootCi: "perc" }); // "basic" も。既定は "stud"
+```
 
 
 ## 変数選択 (段階的なモデル選択)

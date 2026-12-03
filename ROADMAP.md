@@ -29,7 +29,7 @@ against R and are not a priority.
 ## Status
 
 1.35.0: the parts of four areas that earlier versions left out by decision (estimated marginal means, mixed models,
-metafor, and diagnostic accuracy, survival and power; 21 new functions and many new options). 1.34.1: comparisons with R on random inputs with combinations of options and on the data sets of R and its packages
+metafor, and diagnostic accuracy, survival and power; 22 new functions and many new options). 1.34.1: comparisons with R on random inputs with combinations of options and on the data sets of R and its packages
 (15311 calls in seven areas), and the errors they found. 1.34.0 (2026-12-03): a check of the whole repository (every function compared with R or a reference, also on degenerate
 inputs; R's warnings in every result; a demo that runs any code). Before it, the ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
 the seven of the plan of 2026-11-29 (formulas in 1.22.0, estimated marginal means in 1.23.0 and 1.24.0, ordinal
@@ -48,7 +48,7 @@ list of functions is in the [README](README.md#what-is-included), the R function
 | Distributions | d/p/q with `lowerTail` and `logP` for all 20 distributions in R's `stats` (with the studentized range), the non-central chi-squared, t, F and beta, extraDistr's inverse gamma, Kumaraswamy, Pareto, triangular, Laplace and arcsine, `distSummary`; the multivariate normal and t (mvtnorm's `pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, deterministic; 1.23.0); the two-sample Smirnov distribution (`psmirnov`, `qsmirnov`, `rsmirnov`), `pbirthday`, `qbirthday`, `rWishart` (1.29.0) |
 | Random numbers | R's Mersenne-Twister with `set.seed()`-compatible streams, `RNGkind` (L'Ecuyer-CMRG with `parallel`'s streams, `sample.kind = "Rounding"`), 26 `r*` functions, `sample`, `r2dtable`, `mvrnorm` |
 | Descriptive statistics and data | R's summaries (`quantile` with nine types, `rank`, `cov`/`cor`, `table`, `cut`, `hist`, `ecdf`, `scale`, `density`, `lowess`, ...), e1071's and DescTools' (`skewness`, `kurtosis`, `geometricMean`, ...); data frames (`completeCases`, `subset`, `merge`, `aggregate`, `pivotLonger`, `pivotWider`, `fromRows`, ...); control charts (qcc: Shewhart charts, cusum, ewma, OC curves, process capability, T2; 1.18.0); contingency tables (`xtabs`, `ftable`, `addmargins`, `prop.table`, `margin.table`; 1.29.0); `medpolish` (1.33.0) |
-| Hypothesis tests | R's `htest` functions (t, chi-squared, Fisher, Wilcoxon, correlation, binomial, Poisson, proportions, McNemar, variance, Bartlett, Kruskal-Wallis, Friedman, Quade, Fligner, Mood, Welch's ANOVA, Shapiro-Wilk, Mantel-Haenszel, Ansari, Kolmogorov-Smirnov, the `pairwise*` tests, `p.adjust`) with formula interfaces; Brunner-Munzel, Levene, Jonckheere, Cochran's Q, nortest, TOSTER's equivalence tests (t, and log and Wilcoxon from 1.35.0), Tamhane's T2, Page, Grubbs; contingency tables and proportions (DescTools' and exact2x2's intervals and tests, Boschloo, G-test, Stuart-Maxwell, ...); R 4.6's `free1way.test` with `rfree1way` and `power.free1way.test` (1.33.0) |
+| Hypothesis tests | R's `htest` functions (t, chi-squared, Fisher, Wilcoxon, correlation, binomial, Poisson, proportions, McNemar, variance, Bartlett, Kruskal-Wallis, Friedman, Quade, Fligner, Mood, Welch's ANOVA, Shapiro-Wilk, Mantel-Haenszel, Ansari, Kolmogorov-Smirnov, the `pairwise*` tests, `p.adjust`) with formula interfaces; Brunner-Munzel, Levene, Jonckheere, Cochran's Q, nortest, TOSTER's equivalence tests (t, and log, Wilcoxon and the bootstrap t from 1.35.0), Tamhane's T2, Page, Grubbs; contingency tables and proportions (DescTools' and exact2x2's intervals and tests, Boschloo, G-test, Stuart-Maxwell, ...); R 4.6's `free1way.test` with `rfree1way` and `power.free1way.test` (1.33.0) |
 | Multiple comparisons | PMCMRplus (Steel-Dwass, Dunn, Steel, Dunnett, Games-Howell, Tukey; Conover's and Nemenyi's tests after Kruskal-Wallis and Friedman, Williams's and Shirley-Williams's trend tests, Scheffé, 1.28.0), DescTools's ScheffeTest (1.28.0), `dunnTest`, multcomp's Dunnett (exact), `TukeyHSD` |
 | Effect sizes, power and sample size | effectsize (Cohen's d, Hedges' g, eta, omega and epsilon squared with exact limits), `power.*.test`, pwr; epiR's trial designs and simple estimation (1.35.0), exact2x2's `powerPaired2x2` with a sample-size search (1.35.0), powerSurvEpi (the pilot-data, interaction and stratified forms in 1.35.0), clinfun's `ph2simon`, `ph2single` and group sequential designs (1.35.0) |
 | Model formulas | R's calls in every formula entry point (`log()`, `poly()`, `ns()`, `bs()`, `scale()`, `factor()`, `offset()`, transformed responses, `.`) with safe prediction on new data; `Surv()`, `strata()` and `cluster()` in coxph, survfit, survreg and coxZph (1.22.0; [docs/formulas.md](docs/formulas.md)) |
@@ -104,9 +104,8 @@ out and why. The main ones:
 - **Diagnostic accuracy and agreement**: pROC's `ci.thresholds`, `ci.se`, `ci.sp`, the inputs sensitivity and
   specificity of `coords` and `ci.coords`, smoothing by `fitdistr` or `logcondens`; the analytical intervals of mcr's
   PBequi and TS (Dufey 2020's variance estimates, which neither the help nor the available papers give); TOSTER's
-  `boot_t_TOST` (its resamples were identified from the output and the vignette, its p-values of the bound tests not);
-  confidence intervals of the repeated-measures limits of agreement (Zou 2013: the paper is not at hand and no R
-  package of the reference set has them).
+  `boot_log_TOST` (not started; `boot_t_TOST` is `bootTTOST` in 1.35.0); confidence intervals of the repeated-measures
+  limits of agreement (Zou 2013: the paper is not at hand and no R package of the reference set has them).
 
 ## Out of scope
 

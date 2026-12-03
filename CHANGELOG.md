@@ -10,7 +10,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 ## Unreleased
 
 1.35.0: the parts of four areas that the earlier versions left out by decision (ROADMAP's "Left out by decision"):
-estimated marginal means, mixed models, metafor, and diagnostic accuracy, survival and power. 21 new functions and
+estimated marginal means, mixed models, metafor, and diagnostic accuracy, survival and power. 22 new functions and
 new options of existing ones, each compared with R (or, where no R package in the reference set has it, with the
 published formulas computed in R); the differences from R are entries of the database of differences (D1044 on).
 
@@ -97,6 +97,12 @@ published formulas computed in R); the differences from R are entries of the dat
   - `wilcoxTOST`: TOST with Wilcoxon-Mann-Whitney tests, the Hodges-Lehmann estimate and the rank-biserial
     correlation, concordance or WMW odds (TOSTER's `wilcox_TOST`; the signed-rank effect sizes are positive where x
     exceeds y, see the differences from R).
+  - `bootTTOST`: TOSTER's `boot_t_TOST`, the bootstrap of the t statistic for equivalence and minimal-effect tests
+    (one, two and paired samples) with studentized, basic or percentile bootstrap intervals of the raw effect and the
+    standardised mean difference; the resamples are R's for the same seed. Its p-values studentize each resample by
+    its own standard error (Efron and Tibshirani's statistic), unlike TOSTER's, which takes each resample's variance
+    about the mean moved to the null and so depends on the location of the data (see the differences from R: the
+    resamples, replicates, intervals and t tests are TOSTER's, only the p-values differ).
 - **Power and sample size** (`/tests`):
   - `ph2single`: exact single-stage phase II designs (clinfun's `ph2single`).
   - `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`: group sequential designs with Wang-Tsiatis efficacy and
@@ -165,7 +171,7 @@ correct value):
   oracle/mixedconfint-behaviour.md and mixedsimulate-behaviour.md, oracle/meta127-behaviour.md Choices 13-34,
   coxph2, survfit2, competing, roc, tdroc, samplesize and methodcomparison-behaviour.md), each experiment's trial and
   error in `experiments/feat135-*-log.md`, and the Japanese API reference translates the new functions and options.
-- The demo has examples of the 21 new functions and of the main new options, compared with R.
+- The demo has examples of the 22 new functions and of the main new options, compared with R.
 
 ## 1.34.1 - unreleased
 

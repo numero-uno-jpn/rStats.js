@@ -254,7 +254,9 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `ICC(m)` → `ICC(m)` (missing ratings as NaN; irr's `icc` is a separate function); psych's `omega(m,
   nfactors = 3)` → `omega(x, { nfactors: 3 })` (`omega(null, { covmat: R })` for a correlation matrix); TOSTER's
   `t_TOST(x, y, eqb = 0.5)` → `tTOST(x, y, { eqb: 0.5 })` and `tsum_TOST(m1, sd1, n1, m2, sd2, n2, eqb = 0.5)` →
-  `tsumTOST({ m1, sd1, n1, m2, sd2, n2 }, { eqb: 0.5 })`, `log_TOST` → `logTOST`, `wilcox_TOST` → `wilcoxTOST`.
+  `tsumTOST({ m1, sd1, n1, m2, sd2, n2 }, { eqb: 0.5 })`, `log_TOST` → `logTOST`, `wilcox_TOST` → `wilcoxTOST`,
+  `boot_t_TOST(x, y, eqb = 0.5, R = 1999)` → `bootTTOST(x, y, { eqb: 0.5, R: 1999 })` (the resamples are R's for the
+  same seed; the p-values studentize each resample by its own SE, unlike TOSTER's: see the differences from R).
 - Control charts (main entry point): qcc's `qcc(data, type = "xbar")` → `qcc(data, { type: "xbar" })`, `cusum`,
   `ewma`, `mqcc`, `ocCurves`, `processCapability`, `paretoChart`, and the median chart `medianChart`.
 

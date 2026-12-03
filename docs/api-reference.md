@@ -185,7 +185,16 @@ rStats.js](https://numero-uno-jpn.github.io/rStats.js/docs/r-functions.html) lis
 
 ### Random numbers
 
-After `setSeed(42)`, `rnorm`, `runif`, `sample` and the others give R's numbers after `set.seed(42)`.
+After `setSeed(42)`, `rnorm`, `runif`, `sample` and the others give R's numbers after `set.seed(42)`. So do the
+functions that resample or permute: after the same seed, TOSTER's bootstrap TOST (`bootTTOST`, 1.35.0) draws R's
+resamples, so its replicates and intervals are R's (its p-values studentize each resample by its own standard error,
+unlike TOSTER's: see the differences from R, D1082).
+
+```ts
+setSeed(12);
+bootTTOST(x, y, { eqb: 0.5, R: 1999 });                 // boot_t_TOST(x, y, eqb = 0.5, R = 1999) after set.seed(12)
+bootTTOST(x, y, { paired: true, eqb: 0.5, bootCi: "perc" }); // also "basic"; the default "stud"
+```
 
 
 ## Stepwise model selection

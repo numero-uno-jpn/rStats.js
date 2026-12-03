@@ -29,7 +29,7 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 ## 現状
 
 1.35.0: それまでの版で決めて含めていなかった 4 分野の残り (推定周辺平均、混合モデル、metafor、診断の精度・生存時間解析・検出力。
-新しい関数 21 個と多くの新しいオプション)。1.34.1: 乱数で作った入力とオプションの組み合わせ、R とパッケージの実データでの R との照合 (7 分野・15311 件) と、見つかった誤りの
+新しい関数 22 個と多くの新しいオプション)。1.34.1: 乱数で作った入力とオプションの組み合わせ、R とパッケージの実データでの R との照合 (7 分野・15311 件) と、見つかった誤りの
 修正。1.34.0 (2026-12-03): repo 全体の点検 (すべての関数を R か参照値と、退化した入力でも照合、すべての結果に R の警告、どのコードも
 実行できるデモ)。それまでに、2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
 計画の 7 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析、1.27.0 のメタ分析の続き、1.28.0 の検定の残り) と、2026-12-01 の計画の 5 つの版 (R 本体の統計の小さくてよく使うもの、1.29.0。平滑化、1.30.0。最適化と尤度、1.31.0。時系列、1.32.0。残り、1.33.0) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
@@ -44,7 +44,7 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 | 確率分布 | R の `stats` の 20 の分布すべての d/p/q (`lowerTail`・`logP` つき、スチューデント化された範囲を含む)、非心 χ²・t・F・ベータ、extraDistr の逆ガンマ・Kumaraswamy・Pareto・三角・Laplace・arcsine、`distSummary`。多変量正規と t (mvtnorm の `pmvnorm`・`pmvt`・`qmvnorm`・`qmvt`、決定的。1.23.0)。2 標本 Smirnov 分布 (`psmirnov`・`qsmirnov`・`rsmirnov`)、`pbirthday`・`qbirthday`・`rWishart` (1.29.0) |
 | 乱数 | `set.seed()` と同じ乱数列の Mersenne-Twister、`RNGkind` (L'Ecuyer-CMRG と `parallel` の乱数列、`sample.kind = "Rounding"`)、26 の `r*` 関数、`sample`、`r2dtable`、`mvrnorm` |
 | 記述統計とデータ | R の要約 (9 種類の `quantile`、`rank`、`cov`/`cor`、`table`、`cut`、`hist`、`ecdf`、`scale`、`density`、`lowess` など)、e1071 と DescTools の関数 (`skewness`、`kurtosis`、`geometricMean` など)。データフレーム (`completeCases`、`subset`、`merge`、`aggregate`、`pivotLonger`、`pivotWider`、`fromRows` など)。管理図 (qcc: Shewhart 管理図、cusum、ewma、OC 曲線、工程能力、T2。1.18.0)。分割表 (`xtabs`・`ftable`・`addmargins`・`prop.table`・`margin.table`。1.29.0)。`medpolish` (1.33.0) |
-| 仮説検定 | R の `htest` の関数 (t・χ²・Fisher・Wilcoxon・相関・二項・Poisson・比率・McNemar・分散・Bartlett・Kruskal-Wallis・Friedman・Quade・Fligner・Mood・Welch の分散分析・Shapiro-Wilk・Mantel-Haenszel・Ansari・Kolmogorov-Smirnov・`pairwise*`・`p.adjust`) と式の入口。Brunner-Munzel、Levene、Jonckheere、Cochran の Q、nortest、TOSTER の同等性の検定 (t、1.35.0 から対数と Wilcoxon も)、Tamhane の T2、Page、Grubbs。分割表と比率 (DescTools と exact2x2 の区間と検定、Boschloo、G 検定、Stuart-Maxwell など)。R 4.6 の `free1way.test` と `rfree1way`・`power.free1way.test` (1.33.0) |
+| 仮説検定 | R の `htest` の関数 (t・χ²・Fisher・Wilcoxon・相関・二項・Poisson・比率・McNemar・分散・Bartlett・Kruskal-Wallis・Friedman・Quade・Fligner・Mood・Welch の分散分析・Shapiro-Wilk・Mantel-Haenszel・Ansari・Kolmogorov-Smirnov・`pairwise*`・`p.adjust`) と式の入口。Brunner-Munzel、Levene、Jonckheere、Cochran の Q、nortest、TOSTER の同等性の検定 (t、1.35.0 から対数・Wilcoxon・ブートストラップの t も)、Tamhane の T2、Page、Grubbs。分割表と比率 (DescTools と exact2x2 の区間と検定、Boschloo、G 検定、Stuart-Maxwell など)。R 4.6 の `free1way.test` と `rfree1way`・`power.free1way.test` (1.33.0) |
 | 多重比較 | PMCMRplus (Steel-Dwass、Dunn、Steel、Dunnett、Games-Howell、Tukey。Kruskal-Wallis と Friedman の後の Conover と Nemenyi の検定、Williams と Shirley-Williams の傾向検定、Scheffé、1.28.0)、DescTools の ScheffeTest (1.28.0)、`dunnTest`、multcomp の Dunnett (厳密)、`TukeyHSD` |
 | 効果量・検出力・サンプルサイズ | effectsize (Cohen の d、Hedges の g、η²・ω²・ε² と厳密な限界)、`power.*.test`、pwr。epiR の試験デザインと単純な推定 (1.35.0)、exact2x2 の `powerPaired2x2` と標本サイズの探索 (1.35.0)、powerSurvEpi (パイロットデータ・交互作用・層別の形は 1.35.0)、clinfun の `ph2simon`・`ph2single`・群逐次デザイン (1.35.0) |
 | モデル式 | すべての式の入口で R の呼び出し (`log()`、`poly()`、`ns()`、`bs()`、`scale()`、`factor()`、`offset()`、変換した応答、`.`) と新しいデータでの safe prediction。coxph・survfit・survreg・coxZph の `Surv()`・`strata()`・`cluster()` (1.22.0。[docs/ja/formulas.md](docs/ja/formulas.md)) |
@@ -93,7 +93,7 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
   1.35.0)。Cox の当てはめの曲線の `scale`。
 - **診断の精度と一致**: pROC の `ci.thresholds`・`ci.se`・`ci.sp`、`coords`・`ci.coords` の input sensitivity/specificity、
   `fitdistr`・`logcondens` による平滑化。mcr の PBequi・TS の解析的な区間 (Dufey 2020 の分散の推定。ヘルプにも手に入る論文にも
-  ない)。TOSTER の `boot_t_TOST` (再標本は出力と vignette から特定できたが、限界の検定の p 値は特定できていない)。反復測定の
+  ない)。TOSTER の `boot_log_TOST` (未着手。`boot_t_TOST` は 1.35.0 の `bootTTOST`)。反復測定の
   一致限界の信頼区間 (Zou 2013: 論文が手元になく、参照の R パッケージにもない)。
 
 ## 対象外
