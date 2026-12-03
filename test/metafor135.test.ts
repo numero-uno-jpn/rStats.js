@@ -398,3 +398,35 @@ describe("rma.glmm: the experimental measures RR, RD, PLN and PR; escalc's PLN a
     expect(rel(escalc("PR", { xi, ni }).vi, G2.escPR.vi)).toBeLessThan(1e-14);
   });
 });
+
+describe("the edges of 1.35.0's metafor parts: scales, weights 1e+-200, many estimates", () => {
+  it("robust CR2 and weighted CR1 are equivariant from 1e-150 to 1e150 (variances 1e+-300)", () => {
+    const Q = fx.cr1.eq;
+    const fit = (c: number, o: Parameters<typeof rma>[2] = {}) => rma(Q.yi.map((y: number) => y * c), Q.vi.map((v: number) => v * c * c), { mods: Q.x, ...o });
+    const base = robustRma(fit(1), Q.cl, { clubSandwich: true }), bw = robustRma(fit(1, { method: "GENQ", weights: Q.vi.map(() => 1) }), Q.cl);
+    for (const c of [1e150, 1e-150]) {
+      const r = robustRma(fit(c), Q.cl, { clubSandwich: true });
+      expect(rel(r.se.map((s) => s / c), base.se)).toBeLessThan(1e-12);
+      expect(rel(r.ddf, base.ddf)).toBeLessThan(1e-12);
+      expect(rel(r.QM, base.QM)).toBeLessThan(1e-12);
+      expect(rel(robustRma(fit(c, { method: "GENQ", weights: Q.vi.map(() => 1) }), Q.cl).se.map((s) => s / c), bw.se)).toBeLessThan(1e-12);
+    }
+  });
+  it("vcalc with time2 and rvars: variances 1e+-300, weights 1e200, 2000 estimates", () => {
+    const vi = [0.1, 0.2, 0.15, 0.12, 0.3, 0.25], cl = [1, 1, 1, 2, 2, 2], ones = [1, 1, 1, 1, 1, 1];
+    const opts = { cluster: cl, grp1: ones, grp2: ones, time1: [2, 3, 4, 2, 3, 4], time2: ones, phi: 0.8 };
+    const base = vcalc(vi, { ...opts, w1: [1, 2, 3, 1, 1, 1], w2: [1, 1, 1, 1, 1, 1] }).V;
+    for (const d of [1e300, 1e-300]) expect(rel(vcalc(vi.map((v) => v * d), { ...opts, w1: [1, 2, 3, 1, 1, 1], w2: ones }).V.flat().map((z) => z / d), base.flat(), 1)).toBeLessThan(1e-14);
+    // the correlations depend on the weights' ratios only (they were NaN at 1e200 before: products out of range)
+    expect(rel(vcalc(vi, { ...opts, w1: [1e200, 2e200, 3e200, 1, 1, 1], w2: [1e200, 1e200, 1e200, 1, 1, 1] }).V.flat(), base.flat(), 1)).toBeLessThan(1e-14);
+    expect(rel(vcalc(vi, { cluster: cl, grp1: [2, 3, 4, 2, 3, 4], grp2: ones, w1: [1e200, 2e200, 3e200, 1, 2, 3], w2: [1e200, 1e200, 1e200, 1, 1, 1] }).V.flat(), vcalc(vi, { cluster: cl, grp1: [2, 3, 4, 2, 3, 4], grp2: ones, w1: [1, 2, 3, 1, 2, 3], w2: ones }).V.flat(), 1)).toBeLessThan(1e-14);
+    const rv = [[1, 0.5, 0.3, 1, 0.2, 0.1], [NaN, 1, 0.4, NaN, 1, 0.6], [NaN, NaN, 1, NaN, NaN, 1]];
+    const rb = vcalc(vi, { cluster: cl, rvars: rv }).V;
+    for (const d of [1e300, 1e-300]) expect(rel(vcalc(vi.map((v) => v * d), { cluster: cl, rvars: rv }).V.flat().map((z) => z / d), rb.flat(), 1)).toBeLessThan(1e-14);
+    const k = 2000, c5 = Array.from({ length: k }, (_, i) => Math.floor(i / 5));
+    const t0 = Date.now();
+    vcalc(Array(k).fill(0.1), { cluster: c5, grp1: Array(k).fill(1), grp2: Array(k).fill(1), time1: c5.map((_, i) => (i % 5) + 2), time2: Array(k).fill(1), phi: 0.5 });
+    vcalc(Array(k).fill(0.1), { cluster: c5, rvars: Array.from({ length: 5 }, (_, j) => c5.map((_, i) => (i % 5 === j ? 1 : i % 5 > j ? 0.3 : NaN))) });
+    expect(Date.now() - t0).toBeLessThan(5000);
+  });
+});

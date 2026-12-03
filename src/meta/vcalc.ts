@@ -117,11 +117,12 @@ export function vcalc(vi: readonly number[], options: VcalcOptions): VcalcResult
       // contrasts of conditions (group, time): the condition means' variances 1/w (each row's own weights) and, within a
       // group, covariances phi^|t - t'| / sqrt(w w') (experiment 5: R's V to 5e-16 in six designs)
       const phi = options.phi!;
-      const c = (ga: string, ta: number, wa: number, gb: string, tb: number, wb: number): number => (ga === gb ? phi ** Math.abs(ta - tb) / Math.sqrt(wa * wb) : 0);
+      const c = (ga: string, ta: number, wa: number, gb: string, tb: number, wb: number): number => (ga === gb ? phi ** Math.abs(ta - tb) / Math.sqrt(wa) / Math.sqrt(wb) : 0);
       const cc = (a: number, b: number): number =>
         c(g1![a]!, t1![a]!, w1[a]!, g1![b]!, t1![b]!, w1[b]!) - c(g1![a]!, t1![a]!, w1[a]!, g2![b]!, t2[b]!, w2[b]!) -
         c(g2![a]!, t2[a]!, w2[a]!, g1![b]!, t1![b]!, w1[b]!) + c(g2![a]!, t2[a]!, w2[a]!, g2![b]!, t2[b]!, w2[b]!);
-      return r * (cc(i, j) / Math.sqrt(cc(i, i) * cc(j, j)));
+      // (each square root apart: weights near 1e+-200 kept the products in range)
+      return r * (cc(i, j) / Math.sqrt(cc(i, i)) / Math.sqrt(cc(j, j)));
     }
     if (t1 !== undefined) r *= options.phi! ** Math.abs(t1[i]! - t1[j]!);
     if (g1 !== undefined && g2 !== undefined) {
@@ -129,7 +130,8 @@ export function vcalc(vi: readonly number[], options: VcalcOptions): VcalcResult
       // contrasts' standard deviations (1 / w the variance of a condition mean)
       const cov = (g1[i] === g1[j] ? 1 / w1[i]! : 0) + (g2[i] === g2[j] ? 1 / w2[i]! : 0) - (g1[i] === g2[j] ? 1 / w1[i]! : 0) - (g2[i] === g1[j] ? 1 / w2[i]! : 0);
       const va = 1 / w1[i]! + 1 / w2[i]!, vb = 1 / w1[j]! + 1 / w2[j]!;
-      r *= cov / Math.sqrt(va * vb);
+      // (each square root apart, 1.35.0: va vb underflowed for weights near 1e200)
+      r *= cov / Math.sqrt(va) / Math.sqrt(vb);
     }
     return r;
   };
