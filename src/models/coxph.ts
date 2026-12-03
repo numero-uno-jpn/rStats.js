@@ -133,6 +133,8 @@ export interface CoxphZphData {
   sortedEvent: boolean[];
   sortedWeight: number[];
   sortedX: number[][];
+  /** The offset of each sorted observation (an `offset()` term); absent: 0 */
+  sortedOffset?: number[];
   stratumIndex: number[];
   stratumEnd: boolean[];
   betaScaled: number[];
@@ -240,6 +242,8 @@ interface SortedData {
   x: number[][];
   /** Whether the observation is the last of its stratum */
   stratumEnd: boolean[];
+  /** The offset of each observation (an `offset()` term of the formula), added to its linear predictor; absent: 0 */
+  offset?: number[];
   /**
    * The weights are those of the fit divided by 2^c (c = 0 unless the largest is 2^64 or more), and this is c ln 2:
    * evaluate then gives the log partial likelihood, the score and the information divided by 2^c
@@ -266,7 +270,7 @@ const MIN_NORMAL = 2 ** -1022;
 const SHIFT_LIMIT = 700;
 
 function evaluate(data: SortedData, beta: readonly number[], efron: boolean): Evaluation {
-  const { time, event, weight, x, stratumEnd, logUnit, start: startTime } = data;
+  const { time, event, weight, x, stratumEnd, logUnit, start: startTime, offset } = data;
   const n = time.length;
   const p = beta.length;
   const zeros = (): number[] => new Array<number>(p).fill(0);
@@ -323,7 +327,7 @@ function evaluate(data: SortedData, beta: readonly number[], efron: boolean): Ev
       let hi = k;
       while (!stratumEnd[hi]) hi++;
       const etaAt = (r: number): number => {
-        let value = 0;
+        let value = offset?.[r] ?? 0;
         for (let i = 0; i < p; i++) value += beta[i]! * x[r]![i]!;
         return value;
       };
@@ -351,7 +355,7 @@ function evaluate(data: SortedData, beta: readonly number[], efron: boolean): Ev
     let j = k;
     do {
       const xj = x[j]!;
-      let eta = 0;
+      let eta = offset?.[j] ?? 0;
       for (let i = 0; i < p; i++) eta += beta[i]! * xj[i]!;
       const w = weight[j]!;
       if (Number.isFinite(eta)) {
@@ -445,7 +449,7 @@ function scoreResiduals(data: SortedData, beta: readonly number[], efron: boolea
   const p = beta.length;
   const out = Array.from({ length: n }, () => new Array<number>(p).fill(0));
   const etaOf = (j: number): number => {
-    let e = 0;
+    let e = data.offset?.[j] ?? 0;
     for (let i = 0; i < p; i++) e += beta[i]! * x[j]![i]!;
     return e;
   };
@@ -559,7 +563,7 @@ function scoreResidualsCounting(data: SortedData, beta: readonly number[], efron
   const p = beta.length;
   const out = Array.from({ length: n }, () => new Array<number>(p).fill(0));
   const eta = time.map((_, j) => {
-    let v = 0;
+    let v = data.offset?.[j] ?? 0;
     for (let i = 0; i < p; i++) v += beta[i]! * x[j]![i]!;
     return v;
   });
@@ -1003,6 +1007,10 @@ function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOpt
   const f = survFrame(formula, data, { ...(weights === undefined ? {} : { weights }), ...(contrasts === undefined ? {} : { contrasts }), allowFrailty: true });
   const { tt, ...restOptions } = rest;
   const ttTerms = f.termLabels.flatMap((l, k) => (/^tt\(/.test(l) ? [k + 1] : []));
+  const offset = f.design.offset;
+  if (offset !== undefined && (f.frailty !== undefined || ttTerms.length > 0)) {
+    throw new RangeError("an offset() term together with a frailty or tt() term is not supported");
+  }
   if (f.frailty !== undefined) {
     if (ttTerms.length > 0) throw new RangeError("tt() terms and a frailty term together are not supported");
     return reported("coxph", frailtyFormulaFit(formula, f, restOptions));
@@ -1033,7 +1041,7 @@ function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOpt
   if (f.start !== undefined) o.start = f.start;
   if (f.strata !== undefined) o.strata = f.strata.codes;
   if (f.cluster !== undefined) o.cluster = f.cluster;
-  const fit = fitCoxph(f.time, f.status, f.x, o).result;
+  const fit = fitCoxph(f.time, f.status, f.x, o, false, offset).result;
   if (f.warnings.length > 0) fit.warnings = [...f.warnings, ...fit.warnings.filter((w) => !f.warnings.includes(w))];
   const out: CoxphFormulaResult = Object.assign(fit, {
     formula,
@@ -1068,6 +1076,7 @@ export function fitCoxph(
   x: readonly (readonly number[])[],
   options: CoxphOptions = {},
   collectCountingResiduals = false,
+  offset?: readonly number[],
 ): { result: CoxphResult; scoreResiduals?: number[][]; dfbeta?: number[][]; first?: number[]; converged?: boolean } {
   const { ties = "efron", weights, strata, init, control = {}, nocenter = [-1, 0, 1], confLevel = 0.95, robust, cluster, start, id } =
     options;
@@ -1090,6 +1099,7 @@ export function fitCoxph(
   if (cluster !== undefined && cluster.length !== nIn) throw new RangeError("'cluster' must have the same length as 'time'");
   if (start !== undefined && start.length !== nIn) throw new RangeError("'start' must have the same length as 'time'");
   if (id !== undefined && id.length !== nIn) throw new RangeError("'id' must have the same length as 'time'");
+  if (offset !== undefined && offset.length !== nIn) throw new RangeError("the offset must have the same length as 'time'");
   if (robust !== undefined && typeof robust !== "boolean") throw new TypeError("'robust' must be true or false");
   const p = nIn === 0 ? 0 : x[0]!.length;
   if (p < 1) throw new RangeError("'x' must have at least one column");
@@ -1104,6 +1114,7 @@ export function fitCoxph(
     if (Number.isNaN(time[i]!) || Number.isNaN(status[i]!) || x[i]!.some((v) => Number.isNaN(v))) continue;
     if (start !== undefined && Number.isNaN(start[i]!)) continue;
     if (weights !== undefined && Number.isNaN(weights[i]!)) continue;
+    if (offset !== undefined && Number.isNaN(offset[i]!)) continue;
     if (strata !== undefined && isMissingLabel(strata[i])) continue;
     if (cluster !== undefined && isMissingLabel(cluster[i])) continue;
     if (id !== undefined && isMissingLabel(id[i])) continue;
@@ -1125,6 +1136,7 @@ export function fitCoxph(
   const n = keep.length;
   if (n === 0) throw new RangeError(start === undefined ? "no observations without missing values" : "No (non-missing) observations");
   if (keep.some((i) => x[i]!.some((v) => !Number.isFinite(v)))) throw new RangeError("'x' contains infinite values");
+  if (offset !== undefined && keep.some((i) => !Number.isFinite(offset[i]!))) throw new RangeError("the offset contains infinite values");
   const w = keep.map((i) => (weights === undefined ? 1 : weights[i]!));
   if (w.some((v) => !(v > 0))) throw new RangeError("Invalid weights, must be >0");
   // an infinite weight passes R's check (> 0) and counts as an integer there; the fit cannot use it (the sums become
@@ -1169,6 +1181,11 @@ export function fitCoxph(
   }
   if (nevent === 0) {
     const result = zeroEventResult(keep.map((i) => x[i]!), p, warnings.list);
+    // without events R's linear predictors are the offset less its mean (fuzz135-survival, cases 1044, 1045, 1048)
+    if (offset !== undefined) {
+      const m = mean(keep.map((i) => offset[i]!));
+      result.linearPredictors = keep.map((i) => offset[i]! - m);
+    }
     if (idLevels !== undefined) result.nId = new Set(keep.map((i) => idLevels[i])).size;
     return { result };
   }
@@ -1239,6 +1256,8 @@ export function fitCoxph(
     x: xs,
     stratumEnd: order.map((k, r) => r === n - 1 || stratumOf[order[r + 1]!] !== stratumOf[k]),
     logUnit: weightExp * Math.LN2,
+    // the offset of an offset() term enters every linear predictor of the partial likelihood (BUG-survival-1)
+    ...(offset === undefined ? {} : { offset: order.map((k) => offset[keep[k]!]!) }),
   };
   const efron = ties === "efron";
 
@@ -1336,10 +1355,11 @@ export function fitCoxph(
   const lpBeta = start === undefined ? internal : internal.map((v, j) => (Number.isNaN(coefficients[j]) ? 0 : v));
   let centre = 0;
   for (let j = 0; j < p; j++) centre += lpBeta[j]! * means[j]!;
+  // (R's linear predictors include the offset, which is not centred)
   const linearPredictors = keep.map((i) => {
     let s = 0;
     for (let j = 0; j < p; j++) s += x[i]![j]! * lpBeta[j]!;
-    return s - centre;
+    return s - centre + (offset?.[i] ?? 0);
   });
   if (iterMax > 1) {
     // abs(u' var) in units of 2^-e_j
@@ -1353,14 +1373,23 @@ export function fitCoxph(
       if (start === undefined && (maxOf(linearPredictors) > 500 || infinity.some((f) => !Number.isFinite(f)))) {
         warnings.add("one or more coefficients may be infinite");
       }
-    } else if (start === undefined) {
+    } else {
+      // Right-censored data: |u'var|_j > eps and above tolerInf |beta_j| (unitless, in units of 2^-e_j). Counting-process
+      // data (checked since 1.34.1, BUG-survival-4): |u'var|_j > tolerInf (|beta_j| + 1) in the covariate's own units,
+      // without the absolute eps, the rule R's warnings follow (experiments/check135-fix-probe1.R and -probe2.R: the
+      // largest tolerInf that flags a variable, on one data set with its covariates in five units); R words this
+      // warning with "beta"
       const flagged: number[] = [];
       for (let j = 0; j < p; j++) {
         const f = infinity[j]!;
-        if (!Number.isFinite(uUnit[j]!) || (ldexp(f, expo[j]!) > eps && f > tolerInf * Math.abs(coefUnit[j]!))) flagged.push(j + 1);
+        const large = start === undefined
+          ? ldexp(f, expo[j]!) > eps && f > tolerInf * Math.abs(coefUnit[j]!)
+          : ldexp(f, expo[j]!) > tolerInf * (Math.abs(ldexp(coefUnit[j]!, expo[j]!)) + 1);
+        if (!Number.isFinite(uUnit[j]!) || large) flagged.push(j + 1);
       }
       if (flagged.length > 0) {
-        warnings.add("Loglik converged before variable  " + flagged.join(",") + " ; coefficient may be infinite. ");
+        const what = start === undefined ? "coefficient" : "beta";
+        warnings.add(`Loglik converged before variable  ${flagged.join(",")} ; ${what} may be infinite. `);
       }
     }
   }
@@ -1444,6 +1473,7 @@ export function fitCoxph(
     // underflowing for weights around 2^+-512): T_c is formed from the weights in units of a power of 2 (exact)
     const wUnit = scaleToUnit([sortedW]).groups[0]!;
     const beta0 = init === undefined ? new Array<number>(p).fill(0) : init.map((v, j) => ldexp(v / scales[j]!, shift[j]!));
+    // (with the offset, as the score test: R's robust score test leaves the offset out here, D1014)
     const initialResiduals = start === undefined ? scoreResiduals(data, beta0, efron) : scoreResidualsCounting(data, beta0, efron);
     const t = clusterSums(toUnit(initialResiduals).map((s, r) => s.map((v) => wUnit[r]! * v)));
     const u = new Array<number>(p).fill(0);
@@ -1565,6 +1595,7 @@ export function fitCoxph(
       sortedEvent: data.event.slice(),
       sortedWeight: data.weight.slice(),
       sortedX: data.x.map((row) => row.slice()),
+      ...(data.offset === undefined ? {} : { sortedOffset: data.offset.slice() }),
       stratumIndex: order.map((k) => stratumOf[k]!),
       stratumEnd: data.stratumEnd.slice(),
       betaScaled: beta.slice(),

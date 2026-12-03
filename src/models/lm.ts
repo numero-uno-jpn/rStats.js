@@ -648,6 +648,9 @@ function scaledProduct(a: number, b: number, s: number): number {
   return ldexp(ldexp(a, -ea) * ldexp(b, -eb), ea + eb + s);
 }
 
+/** R's warning of predict.lm on prediction intervals of a weighted fit (the trailing newline is R's) */
+const WEIGHTED_PREDICTION_WARNING = "Assuming constant prediction variance even though model fit is weighted\n";
+
 /**
  * Options for {@link predict}.
  *
@@ -758,7 +761,14 @@ export function predict(
   // (rows with a missing value of a data frame are not checked: their prediction is NaN)
   const finiteRows = X.flatMap((r, i) => (r.every((v) => !Number.isNaN(v)) ? [i] : []));
   const nonEstimable = finiteRows.length === X.length ? nonEstimableRows(fit.qr, fit.rank, X) : nonEstimableRows(fit.qr, fit.rank, finiteRows.map((i) => X[i]!)).map((k) => finiteRows[k]!);
-  const allWarnings = [...frameWarnings, ...(nonEstimable.length > 0 ? [NON_ESTIMABLE_WARNING] : [])];
+  // ?predict.lm: a weighted fit predicts new observations with a constant variance (sigma^2, as with weights 1) and
+  // says so (R's message, its newline included)
+  const weightedPrediction = interval === "prediction" && fit.weights !== undefined;
+  const allWarnings = [
+    ...frameWarnings,
+    ...(nonEstimable.length > 0 ? [NON_ESTIMABLE_WARNING] : []),
+    ...(weightedPrediction ? [WEIGHTED_PREDICTION_WARNING] : []),
+  ];
   const extra = { ...(nonEstimable.length > 0 ? { nonEstimable } : {}), ...(allWarnings.length > 0 ? { warnings: allWarnings } : {}) };
   if (interval === "none") return reported("predict", { fit: values, seFit, ...extra }, fit);
   const level = options.level ?? 0.95;

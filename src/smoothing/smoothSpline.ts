@@ -277,6 +277,8 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   const ratio = t1 / t2;
   const dfOffset = options.dfOffset ?? 0, penalty = options.penalty ?? 1;
   const cv = options.cv === true;
+  // R's warning (1.34.1's fuzz135-realdata: cars, whose speeds are tied)
+  if (cv && nx < x.length) warnings.push("cross-validation with non-unique 'x' values seems doubtful");
   let dfTarget = options.df;
   if (dfTarget !== undefined && !(dfTarget > 1 && dfTarget <= nx)) {
     warnings.push(`not using invalid df; must have 1 < df <= n := #{unique x} = ${nx}`);

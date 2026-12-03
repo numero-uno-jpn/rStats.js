@@ -243,11 +243,13 @@ function heterogeneity(beta: number, yi: readonly number[], vi: readonly number[
   const k = yi.length;
   // the sum of squares with the weights relative to the smallest variance (1/vi overflows for vi near 1e-300)
   const vmin = vi.reduce((m, v) => Math.min(m, v), Infinity);
-  const dev = k === 0 ? NaN : sum(yi.map((y, i) => ((y - beta) ** 2) * (vmin / vi[i]!))) / vmin;
+  // (a study variance 0, IRD without a correction: the plain sum, Inf, as metafor; 1.34.1, BUG-meta-15)
+  const dev = k === 0 ? NaN : vmin === 0 ? sum(yi.map((y, i) => (y - beta) ** 2 / vi[i]!)) : sum(yi.map((y, i) => ((y - beta) ** 2) * (vmin / vi[i]!))) / vmin;
   const QE = Qgiven ?? dev;
   const df = k - 1;
   const QEp = df > 0 ? (pchisq(QE, df, { lowerTail: false }) as number) : 1;
-  const I2 = df > 0 && QE > 0 ? Math.max(0, (100 * (QE - df)) / QE) : 0;
+  // I2 NaN where QE is (an NA pooled estimate) or is Inf, as metafor (1.34.1, BUG-meta-15: it was 0)
+  const I2 = df > 0 && (QE > 0 || Number.isNaN(QE)) ? Math.max(0, (100 * (QE - df)) / QE) : 0;
   const H2 = df > 0 ? QE / df : 1;
   const ll = -0.5 * (k * Math.log(2 * Math.PI) + sum(vi.map((v) => Math.log(v))) + dev);
   const fitStats: RmaFitStats = { ll, dev, AIC: -2 * ll + 2, BIC: -2 * ll + Math.log(k), AICc: -2 * ll + 2 + 4 / Math.max(k - 2, 1) }; // AIC + 2p(p + 1) / max(k - p - 1, 1), p = 1 (experiment 1)
@@ -292,8 +294,14 @@ function breslowDay(A: readonly number[], B: readonly number[], C: readonly numb
 function finish(fit: Omit<RmaMhResult, "zval" | "pval" | "ci.lb" | "ci.ub" | "QEp" | "I2" | "H2" | "fit.stats" | "QE" | "yi" | "vi" | "k.yi">, p: ReturnType<typeof prepare>, Qgiven?: number): RmaMhResult {
   const keepYi = p.yif.map((y, i) => (Number.isFinite(y) ? i : -1)).filter((i) => i >= 0);
   const yi = keepYi.map((i) => p.yif[i]!), vi = keepYi.map((i) => p.vif[i]!);
+  // metafor's note on the tables the method leaves out (the second drop00), before its note on the NA study
+  // estimates (1.34.1, BUG-meta-14)
+  const omitted = p.kAll - fit.k;
+  if (omitted > 0) p.warnings.push(`${omitted} ${omitted === 1 ? "study" : "studies"} with NAs omitted from model fitting.`);
   if (keepYi.length < p.kAll) p.warnings.push("Some yi/vi values are NA.");
   const h = heterogeneity(fit.beta, yi, vi, Qgiven);
+  // one table for the method: H2 1, as metafor (1.34.1, BUG-meta-15: rma.peto's QE 0 over the study estimates' df was 0)
+  if (fit.k === 1) h.H2 = 1;
   const z = qnorm(1 - (1 - p.level / 100) / 2) as number;
   const zval = fit.beta / fit.se;
   const res: RmaMhResult = {

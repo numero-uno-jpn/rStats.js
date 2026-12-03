@@ -419,8 +419,8 @@
       },
       "version": "1.32.0",
       "text": {
-        "en": "- **structTS**: R's objective, start and optimiser (L-BFGS-B): the variances agree to about 1e-6 relative (R stops at a\n  relative tolerance of 1e7 eps), but the convergence code can differ (log10(UKgas), \"trend\": 52 here, 0 in R, the same\n  variances). Unlike R, `init` and `fixed` must have one value per variance, start values must be positive, and a\n  constant series is a clear error (R: \"L-BFGS-B needs finite values of 'fn'\"). Several series (mts) are not offered.",
-        "ja": "- **structTS**: R の目的関数・始点・最適化 (L-BFGS-B) をそのまま使い、分散は相対約 1e-6 で一致します (R は相対 1e7 eps で止まる)。\n  ただし収束の符号は違うことがあります (log10(UKgas) の \"trend\": ここでは 52、R は 0、分散は同じ)。R と違い、`init` と `fixed` は\n  分散ごとに 1 つの値が要り、始点は正、一定の系列は明確な誤りです (R: \"L-BFGS-B needs finite values of 'fn'\")。複数の系列 (mts) は\n  含めません。"
+        "en": "- **structTS**: R's objective, start and optimiser (L-BFGS-B): the variances agree to about 1e-6 relative (up to 2e-5: Nile, \"level\", 1.6e-5) (R stops at a\n  relative tolerance of 1e7 eps), but the convergence code can differ (log10(UKgas), \"trend\": 52 here, 0 in R, the same\n  variances). Unlike R, `init` and `fixed` must have one value per variance, start values must be positive, and a\n  constant series is a clear error (R: \"L-BFGS-B needs finite values of 'fn'\"). Several series (mts) are not offered.",
+        "ja": "- **structTS**: R の目的関数・始点・最適化 (L-BFGS-B) をそのまま使い、分散は相対約 1e-6 で一致します (最大 2e-5: Nile の \"level\" で 1.6e-5) (R は相対 1e7 eps で止まる)。\n  ただし収束の符号は違うことがあります (log10(UKgas) の \"trend\": ここでは 52、R は 0、分散は同じ)。R と違い、`init` と `fixed` は\n  分散ごとに 1 つの値が要り、始点は正、一定の系列は明確な誤りです (R: \"L-BFGS-B needs finite values of 'fn'\")。複数の系列 (mts) は\n  含めません。"
       },
       "functions": [
         "structTS"
@@ -448,7 +448,7 @@
         "by": "claude",
         "date": "2026-12-01"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-realdata-log.md).",
       "tags": [
         "area:time-series",
         "pkg:base-r",

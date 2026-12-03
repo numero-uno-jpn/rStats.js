@@ -125,8 +125,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Non-central distributions:** R computes only the lower tail and returns 1 − (lower tail)\n  for the upper one, so upper tails are lost below an absolute error of about 1e-10. R's\n  non-central t switches to an approximation for |ncp| > 37.62, `pf` switches to a chi-squared\n  approximation for df2 > 1e8 (relative error about 1e-9), and the non-central `qt` and\n  `qchisq` invert with low accuracy and are cut off in the tails. With `ncp = 0`, R's F\n  distribution uses the non-central algorithm and loses accuracy (e.g.\n  `pf(1e5, 4, 5, ncp = 0, lower.tail = FALSE)` is off by 4e-5); rStats.js returns values as\n  accurate as the central distribution for `ncp: 0` (edge cases follow R's non-central\n  behaviour).",
-        "ja": "- **非心分布:** R は下側の裾だけを計算し、上側は 1 − (下側の裾) として返すため、上側の裾は絶対誤差\n  1e-10 程度より下が失われます。R の非心 t 分布は |ncp| > 37.62 で近似に切り替わり、`pf` は\n  df2 > 1e8 でカイ二乗近似に切り替わり (相対誤差 1e-9 程度)、非心の `qt` と `qchisq` は低い精度で\n  逆算し、裾では打ち切られます。`ncp = 0` のとき、R の F 分布は非心のアルゴリズムを使って精度を\n  落とします (たとえば `pf(1e5, 4, 5, ncp = 0, lower.tail = FALSE)` は 4e-5 ずれます)。rStats.js は\n  `ncp: 0` に対して中心分布と同じ精度の値を返します (端のケースは R の非心分布の動作に従います)。"
+        "en": "- **Non-central distributions:** R computes only the lower tail and returns 1 − (lower tail)\n  for the upper one, so upper tails are lost below an absolute error of about 1e-10. R's\n  non-central t switches to an approximation for |ncp| > 37.62, `pf` switches to a chi-squared\n  approximation for df2 > 1e8 (relative error about 1e-9), and the non-central `qt` and\n  `qchisq` invert with low accuracy and are cut off in the tails. With `ncp = 0`, R's F\n  distribution uses the non-central algorithm and loses accuracy (e.g.\n  `pf(1e5, 4, 5, ncp = 0, lower.tail = FALSE)` is off by 4e-5); rStats.js returns values as\n  accurate as the central distribution for `ncp: 0` (edge cases follow R's non-central\n  behaviour). The lower tails of the noncentral `pbeta` and `pf` also carry an absolute error of about 1e-9 (D1019); the noncentral `qchisq` gives tiny answers as DBL_MIN or 1.1e-308; the noncentral `dt`, computed from `pt` as its help page says, inherits `pt`'s error (`dt(4.3934, 1000, ncp = -2)`: R 6.3512e-10, truth 6.3703e-10).",
+        "ja": "- **非心分布:** R は下側の裾だけを計算し、上側は 1 − (下側の裾) として返すため、上側の裾は絶対誤差\n  1e-10 程度より下が失われます。R の非心 t 分布は |ncp| > 37.62 で近似に切り替わり、`pf` は\n  df2 > 1e8 でカイ二乗近似に切り替わり (相対誤差 1e-9 程度)、非心の `qt` と `qchisq` は低い精度で\n  逆算し、裾では打ち切られます。`ncp = 0` のとき、R の F 分布は非心のアルゴリズムを使って精度を\n  落とします (たとえば `pf(1e5, 4, 5, ncp = 0, lower.tail = FALSE)` は 4e-5 ずれます)。rStats.js は\n  `ncp: 0` に対して中心分布と同じ精度の値を返します (端のケースは R の非心分布の動作に従います)。 非心の `pbeta` と `pf` は下側の裾にも 1e-9 程度の絶対誤差があります (D1019)。非心の `qchisq` は小さな答えを DBL_MIN や 1.1e-308 にします。非心の `dt` は、ヘルプのとおり `pt` から作られ、`pt` の誤差を受け継ぎます (`dt(4.3934, 1000, ncp = -2)`: R 6.3512e-10、真値 6.3703e-10)。"
       },
       "functions": [
         "pf",
@@ -153,11 +153,13 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-descdist-log.md).",
       "tags": [
         "area:distributions",
         "pkg:base-r",
         "topic:cancellation",
+        "topic:overflow",
+        "topic:r-version",
         "topic:tail"
       ]
     },
@@ -1286,6 +1288,332 @@
       "notes": "",
       "tags": [
         "area:distributions"
+      ]
+    },
+    {
+      "id": "D1024",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (three points that the local lines fit exactly; the default iter = 3) | 4.998, 2.548, 2.548 (the robustness weights come from rounding residues and drop the point at 4.807) | 4.998, 3.62, 2.548 (the data) | the data (1.34.1: the iterations stop when every residual is rounding residue of the scale of y) |",
+        "ja": "| `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (局所直線が厳密に通る 3 点。既定の iter = 3) | 4.998, 2.548, 2.548 (頑健化の重みが丸めの残りで決まり、4.807 の点を落とす) | 4.998, 3.62, 2.548 (データそのもの) | データそのもの (1.34.1: 残差がすべて y の尺度の丸めの残りなら反復を止める) |"
+      },
+      "functions": [
+        "lowess"
+      ],
+      "rFunctions": [
+        "lowess"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-descdist-log.md",
+        "experiments/check135-descdist-probe1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1023",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `qt(-1.000000082790371e-10, 0.1, log.p = TRUE)` (p = 1 - 1e-10, df below 1) | 1.6044377377360633e96 (R's `pt` of it misses the upper tail 1.00000008e-10 by 7.5e-7 relative) | 1.6044243781593734e96 (R's `pt` maps it back) | same as truth |",
+        "ja": "| `qt(-1.000000082790371e-10, 0.1, log.p = TRUE)` (p = 1 − 1e-10、df が 1 未満) | 1.6044377377360633e96 (R の `pt` で上側 1.00000008e-10 から相対 7.5e-7 ずれる) | 1.6044243781593734e96 (R の `pt` で p に戻る) | 真値と同じ |"
+      },
+      "functions": [
+        "qt"
+      ],
+      "rFunctions": [
+        "qt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-descdist-log.md",
+        "experiments/check135-descdist-probe2.R",
+        "test/fuzz135-descdist.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D1021",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `qf(1e-30, 3, 10)`, `qf(0.001, 0.5, 1e5)`, `qf(0.999, 0.5, 100, lower.tail = FALSE)` (quantiles near 0) | 0; 0; 2.7533531010703882e-12 (R's `pf` of it is 0.998997 for 0.999) | 7.690668093501075e-21; 2.699899406449513e-12; 2.720238120866714e-12 (R's `pf` maps them back to p) | same as truth |",
+        "ja": "| `qf(1e-30, 3, 10)`、`qf(0.001, 0.5, 1e5)`、`qf(0.999, 0.5, 100, lower.tail = FALSE)` (0 に近い分位点) | 0、0、2.7533531010703882e-12 (R の `pf` で 0.999 でなく 0.998997) | 7.690668093501075e-21、2.699899406449513e-12、2.720238120866714e-12 (R の `pf` で p に戻る) | 真値と同じ |"
+      },
+      "functions": [
+        "qf"
+      ],
+      "rFunctions": [
+        "qf"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-descdist-log.md",
+        "experiments/check135-descdist-probe1.R",
+        "test/fuzz135-descdist.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:r-version",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D1020",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `pt(270828261273.24347, 0.1, ncp = 10)`, `pt(2051562953997.5825, 0.1, ncp = 37)` (df below 1, ncp below 37.62) | 0.95; 0.95 | 0.9199902371825885; 0.9254911193861362 (the integral over the chi-squared variable; a trapezoid rule agrees to 1e-11) | same as truth |",
+        "ja": "| `pt(270828261273.24347, 0.1, ncp = 10)`、`pt(2051562953997.5825, 0.1, ncp = 37)` (df が 1 未満、ncp は 37.62 未満) | 0.95、0.95 | 0.9199902371825885、0.9254911193861362 (カイ二乗変数での積分。台形則でも 1e-11 まで一致) | 真値と同じ |"
+      },
+      "functions": [
+        "pt"
+      ],
+      "rFunctions": [
+        "pt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-descdist-log.md",
+        "experiments/check135-descdist-probe1.R",
+        "test/fuzz135-descdist.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1019",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| The lower tail of the noncentral `pbeta` and `pf` (an absolute error of up to about 1e-9): `pbeta(0.9616271130866543, 10, 0.5, ncp = 1000)`, `pf(0.005030160332868212, 3, 10, ncp = 200)` | 1e-10; 1e-100 | 3.9921e-10; 2.8582e-47 (the Poisson mixture of central beta probabilities) | same as truth |",
+        "ja": "| 非心の `pbeta` と `pf` の下側の裾 (絶対誤差が 1e-9 程度まで): `pbeta(0.9616271130866543, 10, 0.5, ncp = 1000)`、`pf(0.005030160332868212, 3, 10, ncp = 200)` | 1e-10、1e-100 | 3.9921e-10、2.8582e-47 (中心のベータ確率のポアソン混合) | 真値と同じ |"
+      },
+      "functions": [
+        "pbeta",
+        "pf"
+      ],
+      "rFunctions": [
+        "pbeta",
+        "pf"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-descdist-log.md",
+        "experiments/check135-descdist-probe1.R",
+        "test/fuzz135-descdist.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D1018",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `dchisq(x, df, ncp)` in the tails: `dchisq(9217.8165131682, 10000, ncp = 100)` (x at the 1e-10 quantile), `dchisq(2335.168263065886, 2, ncp = 0.5, log = TRUE)`, `dchisq(27709.42944606249, 30, ncp = 1e4, log = TRUE)` | 4.8437e-12 (6e-4 relative); -973.37; -1881.10 | 4.8465e-12; -1137.0382466067715; -2207.9088034601273 (the Poisson mixture of central densities summed on the log scale) | same as truth |",
+        "ja": "| 裾の `dchisq(x, df, ncp)`: `dchisq(9217.8165131682, 10000, ncp = 100)` (x は 1e-10 分位点)、`dchisq(2335.168263065886, 2, ncp = 0.5, log = TRUE)`、`dchisq(27709.42944606249, 30, ncp = 1e4, log = TRUE)` | 4.8437e-12 (相対 6e-4)、-973.37、-1881.10 | 4.8465e-12、-1137.0382466067715、-2207.9088034601273 (中心の密度のポアソン混合を log の尺度で足したもの) | 真値と同じ |"
+      },
+      "functions": [
+        "dchisq"
+      ],
+      "rFunctions": [
+        "dchisq"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-descdist-log.md",
+        "experiments/check135-descdist-probe1.R",
+        "test/fuzz135-descdist.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:tail"
       ]
     },
     {
@@ -4213,7 +4541,7 @@
           "仮説検定"
         ]
       },
-      "version": "1.35.0",
+      "version": "1.34.1",
       "text": {
         "en": "| `ks.test(x, \"pnorm\", ..., alternative = \"less\" or \"greater\")` (one sample, exact) when the statistic is a rounding residue just above 0 (1e-17 to 1e-120: F(x) equal to i / n up to rounding) | p-value NaN | 1 (the probability that D⁺ or D⁻ is at least about 0) |",
         "ja": "| 統計量が 0 のすぐ上の丸めの残り (1e-17〜1e-120。F(x) が丸めを除いて i / n に等しい) のときの `ks.test(x, \"pnorm\", ..., alternative = \"less\" または \"greater\")` (1 標本、正確) | p 値が NaN | 1 (D⁺ または D⁻ がほぼ 0 以上である確率) |"
@@ -4242,7 +4570,10 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
       },
       "notes": "",
       "tags": [
@@ -5277,6 +5608,63 @@
       ]
     },
     {
+      "id": "D1012",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `glm` whose deviance is in tiny units (a response near 1e-8 with gaussian, quasi or poisson, near 1e8 and beyond with inverse.gaussian; y about 5e-8 in `y ~ g` with the log link) | its rule \\|dev − dev_old\\| / (\\|dev\\| + 0.1) < epsilon holds after the first iteration, the deviance being about 1e-15: iter 1, `converged`, a slope of 0.435 where the maximum likelihood fit has 0.281 (R's own fit of the response times 2^27 finds it) | the maximum likelihood fit (1.34.1): the 0.1 of the rule is taken in the deviance's units (the response to the power 2 − p of the variance mu^p, times the prior weights) where these are below 2^-20, the same rule as for the response and weights divided by powers of 2; more iterations (with `maxit = 3` such a fit may end unconverged where R's stopped after one) |",
+        "ja": "| 逸脱度の単位が非常に小さい `glm` (gaussian・quasi・poisson で応答が 1e-8 付近、inverse.gaussian で 1e8 以上。log リンクの `y ~ g` で y が約 5e-8) | 規則 \\|dev − dev_old\\| / (\\|dev\\| + 0.1) < epsilon が、逸脱度が約 1e-15 のため 1 回目の反復の後で成り立つ。iter 1 で `converged`、傾き 0.435 (最尤は 0.281。応答を 2^27 倍した R 自身の当てはめがそれを与える) | 最尤の当てはめ (1.34.1)。規則の 0.1 を、逸脱度の単位 (分散 mu^p の応答の 2 − p 乗と事前の重み) が 2^-20 未満のときはその単位で取る (応答と重みを 2 のべきで割った当てはめと同じ規則)。反復は増える (`maxit = 3` では R が 1 回で止まる所で収束しないまま終わることがある) |"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [
+        "glm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fix-log.md",
+        "experiments/check135-models-probe2.R",
+        "test/fix135-models.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:large",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D0105",
       "kind": "row",
       "section": {
@@ -5709,6 +6097,487 @@
       }
     },
     {
+      "id": "D1041",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| emmeans on a Gamma fit with the inverse link whose linear predictor is negative in cells of the reference grid (cells without data) | the back-transformed predictions of those cells are Inf (as if the predictor were 0), and with `regrid = \"response\"` every row of the grid is NaN (means NaN with finite standard errors) | 1 / η (a negative mean) and the regridded means |",
+        "ja": "| inverse リンクの Gamma の当てはめで、参照格子のセル (データのないセル) の線形予測子が負のときの emmeans | それらのセルの逆変換した予測が Inf (予測子が 0 であるかのように)。`regrid = \"response\"` では格子の全行が NaN (平均が NaN で標準誤差は有限) | 1 / η (負の平均) と regrid した平均 |"
+      },
+      "functions": [
+        "emtrends"
+      ],
+      "rFunctions": [
+        "emtrends"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fixemmixed-log.md",
+        "experiments/check135-fixemmixed-probe1.R",
+        "test/fix135-emmixed.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans"
+      ]
+    },
+    {
+      "id": "D1040",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| emmeans on a Gamma fit with the inverse link whose linear predictor is negative in cells of the reference grid (cells without data) | the back-transformed predictions of those cells are Inf (as if the predictor were 0), and with `regrid = \"response\"` every row of the grid is NaN (means NaN with finite standard errors) | 1 / η (a negative mean) and the regridded means |",
+        "ja": "| inverse リンクの Gamma の当てはめで、参照格子のセル (データのないセル) の線形予測子が負のときの emmeans | それらのセルの逆変換した予測が Inf (予測子が 0 であるかのように)。`regrid = \"response\"` では格子の全行が NaN (平均が NaN で標準誤差は有限) | 1 / η (負の平均) と regrid した平均 |"
+      },
+      "functions": [
+        "emmeans",
+        "regrid"
+      ],
+      "rFunctions": [
+        "emmeans",
+        "regrid"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fixemmixed-log.md",
+        "experiments/check135-fixemmixed-probe1.R",
+        "test/fix135-emmixed.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans"
+      ]
+    },
+    {
+      "id": "D1037",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `nls` (the default `tol = 1e-05` of the relative-offset criterion) | stops before the least-squares solution: the estimates up to 1e-5 relative off (Puromycin, DNase with SSlogis and SSfpl, Orange, Loblolly, Theoph with SSfol, Indometh with SSbiexp, ChickWeight with SSlogis, cars), the deviance slightly larger; with `nls.control(tol = 1e-8)` the estimates agree with rStats.js's to 1e-8 | the least-squares solution (the deviance as small or smaller) |",
+        "ja": "| `nls` (相対オフセットの収束判定の既定 `tol = 1e-05`) | 最小二乗解の手前で止まる: 推定値が相対で最大 1e-5 ずれ、残差平方和がわずかに大きい (Puromycin、SSlogis と SSfpl の DNase、Orange、Loblolly、SSfol の Theoph、SSbiexp の Indometh、SSlogis の ChickWeight、cars)。`nls.control(tol = 1e-8)` では推定値が rStats.js の値と 1e-8 で一致 | 最小二乗解 (残差平方和は同じか小さい) |"
+      },
+      "functions": [
+        "nls"
+      ],
+      "rFunctions": [
+        "nls"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-realdata-log.md",
+        "experiments/check135-realdata-probe1.R",
+        "test/fuzz135-realdata.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1036",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `HoltWinters` (L-BFGS-B with optim's default factr 1e7) | stops short of the minimum SSE: alpha, beta and gamma up to 1e-5 relative off (USAccDeaths; JohnsonJohnson multiplicative), the coefficients up to 1e-4; with `optim.control = list(factr = 10)` USAccDeaths reaches rStats.js's SSE (2e-12), JohnsonJohnson still stops above it (14.3531785277 against 14.3531784803) | the minimum |",
+        "ja": "| `HoltWinters` (L-BFGS-B、optim の既定の factr 1e7) | SSE の最小に届かずに止まる: alpha・beta・gamma が相対で最大 1e-5 (USAccDeaths、乗法の JohnsonJohnson)、係数が最大 1e-4 ずれる。`optim.control = list(factr = 10)` で USAccDeaths は rStats.js の SSE に届く (2e-12)。JohnsonJohnson はまだ上で止まる (14.3531785277、rStats.js は 14.3531784803) | 最小値 |"
+      },
+      "functions": [
+        "holtWinters"
+      ],
+      "rFunctions": [
+        "HoltWinters"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-realdata-log.md",
+        "experiments/check135-realdata-probe1.R",
+        "test/fuzz135-realdata.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1035",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `ar(method = \"mle\")` | the optimiser stops short of the maximum: the coefficients 1e-6 to 3.5e-4 relative (lynx) from arima's ML fit of the same order with reltol 1e-14, x.mean off by as much (sunspot.year: 48.63 where the maximum has 49.77); so the AIC of the orders (WWWusage, order 8: 93.5) and the warnings \"possible convergence problem: optim gave code = 1\" of the orders whose search ran out are not rStats.js's | the maximum of each order (within 1.4e-6 of arima's tight fit; WWWusage, order 8: AIC 2.28) |",
+        "ja": "| `ar(method = \"mle\")` | 最適化が最大値に届かずに止まる: 同じ次数の arima の ML 当てはめ (reltol 1e-14) から係数が相対で 1e-6 から 3.5e-4 (lynx) ずれ、x.mean も同じだけずれる (sunspot.year: 48.63、最大値では 49.77)。そのため次数ごとの AIC (WWWusage の次数 8: 93.5) と、探索が尽きた次数の警告 \"possible convergence problem: optim gave code = 1\" が rStats.js と同じにならない | 各次数の最大値 (arima の厳しい当てはめと 1.4e-6 以内。WWWusage の次数 8 の AIC は 2.28) |"
+      },
+      "functions": [
+        "ar"
+      ],
+      "rFunctions": [
+        "ar"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-realdata-log.md",
+        "experiments/check135-realdata-probe1.R",
+        "test/fuzz135-realdata.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1034",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `arima` (BFGS with optim's default reltol 1e-8) | stops short of the maximum likelihood: the coefficients 1e-7 to 1e-4 relative off (presidents, lh, LakeHuron, BJsales, WWWusage, lynx, sunspot.year, USAccDeaths, ldeaths, JohnsonJohnson; co2 ARIMA(1,1,1)(0,1,1) 4.8e-4); with `optim.control = list(reltol = 1e-14)` within 2e-6 (co2 8e-6) of rStats.js's. LakeHuron ARIMA(1,1,1): another point, log-likelihood -107.569 (-107.469 with reltol 1e-14) | the maximum (LakeHuron ARIMA(1,1,1): -107.400, ar 0.498 and ma -0.310 against R's 0.826 and -0.679) |",
+        "ja": "| `arima` (BFGS、optim の既定の reltol 1e-8) | 最尤に届かずに止まる: 係数が相対で 1e-7 から 1e-4 ずれる (presidents、lh、LakeHuron、BJsales、WWWusage、lynx、sunspot.year、USAccDeaths、ldeaths、JohnsonJohnson。co2 の ARIMA(1,1,1)(0,1,1) は 4.8e-4)。`optim.control = list(reltol = 1e-14)` では rStats.js の値と 2e-6 以内 (co2 は 8e-6)。LakeHuron の ARIMA(1,1,1) は別の点で、対数尤度 -107.569 (reltol 1e-14 で -107.469) | 最大値 (LakeHuron の ARIMA(1,1,1) は -107.400、ar 0.498・ma -0.310。R は 0.826・-0.679) |"
+      },
+      "functions": [
+        "arima"
+      ],
+      "rFunctions": [
+        "arima"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-realdata-log.md",
+        "experiments/check135-realdata-probe1.R",
+        "test/fuzz135-realdata.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1032",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| emmeans' Scheffe adjustment of a family with non-estimable rows | the rank of all the rows (\"with rank (varies)\"; 15 differences of 6 cell means, one not estimable: critical value sqrt(5 F(0.95; 5, 6)) = 4.684 where the estimable differences have rank 4), or the error \"NA/NaN/Inf in foreign function call\" | the rank of the estimable rows |",
+        "ja": "| 推定できない行のある族への emmeans の Scheffé 調整 | 全行の階数 (\"with rank (varies)\"。6 セル平均の 15 の差で 1 セルが推定不能のとき、臨界値 sqrt(5 F(0.95; 5, 6)) = 4.684。推定できる差の階数は 4)、またはエラー \"NA/NaN/Inf in foreign function call\" | 推定できる行の階数 |"
+      },
+      "functions": [
+        "contrast"
+      ],
+      "rFunctions": [
+        "contrast"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-emmixed-log.md",
+        "experiments/check135-emmixed-probe1.R",
+        "test/fuzz135-emmixed.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans"
+      ]
+    },
+    {
+      "id": "D1026",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `rma(..., mods)` whose tau2 with and without the moderators are at the rounding level (REML with a tight threshold stopping at 6.5e-14) | R2 = 80.8% from the ratio of the two rounding residues | 0 (both tau2 are 0) |",
+        "ja": "| moderators の有無どちらの tau2 も丸め程度の `rma(..., mods)` (締めた閾値の REML が 6.5e-14 で止まる) | 二つの丸め残差の比から R2 = 80.8% | 0 (どちらの tau2 も 0) |"
+      },
+      "functions": [
+        "rma"
+      ],
+      "rFunctions": [
+        "rma"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-meta-log.md",
+        "test/fuzz135-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis"
+      ]
+    },
+    {
+      "id": "D1025",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "| `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's squared Pearson residuals: 0.2368 for yi = (0.7372, 0.2152), vi = (0.02769, 0.03306), x = (1.38, −2.21), whose fitted values b x (b = 0.10325) leave 18.719; with it QEp, I2, H2 and the estimators built on QE (DL, HS, HSk: tau2 0 where the residuals call for more) | QE = sum((yi − x b)² / vi) = 18.719, the sum of R's own squared Pearson residuals |",
+        "ja": "| `rma(yi, vi, mods = x, intercept = FALSE)` | QE がモデルの Pearson 残差の二乗和にならない: yi = (0.7372, 0.2152)、vi = (0.02769, 0.03306)、x = (1.38, −2.21) で 0.2368 (当てはめ値 b x、b = 0.10325 の残差では 18.719)。QEp・I2・H2 と QE に基づく推定量 (DL・HS・HSk) もずれる (残差が大きいのに tau2 0) | QE = sum((yi − x b)² / vi) = 18.719 (R 自身の Pearson 残差の二乗和) |"
+      },
+      "functions": [
+        "rma"
+      ],
+      "rFunctions": [
+        "rma"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from R's output only: QE differs from the sum of R's own squared Pearson residuals of the same fit; not settled in two probes (experiments/check135-meta-log.md)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-meta-log.md",
+        "test/fuzz135-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:base-r"
+      ]
+    },
+    {
       "id": "D1002",
       "kind": "row",
       "section": {
@@ -5721,7 +6590,7 @@
           "仮説検定"
         ]
       },
-      "version": "1.35.0",
+      "version": "1.34.1",
       "text": {
         "en": "| Asymptotic Kolmogorov-Smirnov p-values (`ks.test(exact = FALSE)`, one and two samples, and the default for large samples; `psmirnov(exact = FALSE)`) where z = √n D (two samples: n = m n / (m + n)) is just below 1 | up to 1.1e-4 relative from Kolmogorov's limiting distribution (z = 0.99; 3.7e-5 at 0.95, 7.9e-6 at 0.9, 1.7e-7 at 0.8, below 1e-9 under 0.7; exact again from z = 1) | the limit, its series summed until the terms vanish (both textbook series agree to 1e-16) |",
         "ja": "| Kolmogorov-Smirnov の漸近 p 値 (`ks.test(exact = FALSE)` の 1 標本と 2 標本、大きな標本での既定、`psmirnov(exact = FALSE)`) で z = √n D (2 標本では n = m n / (m + n)) が 1 のすぐ下のとき | Kolmogorov の極限分布から相対 1.1e-4 までずれる (z = 0.99。0.95 で 3.7e-5、0.9 で 7.9e-6、0.8 で 1.7e-7、0.7 未満で 1e-9 未満。z = 1 からは正確) | 極限分布 (級数を項が消えるまで足す。教科書の 2 つの級数は 1e-16 まで一致) |"
@@ -5753,7 +6622,10 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
       },
       "notes": "",
       "tags": [

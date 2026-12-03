@@ -232,7 +232,7 @@
   "EscalcResult.vi#summary": {
     "hash": "2f32d0e0f7c2",
     "en": "The sampling variances of the estimates.",
-    "ja": "推定値の標本分散です。"
+    "ja": "推定値の分散 (sampling variance) です。"
   },
   "EscalcResult.warnings#summary": {
     "hash": "124e2d244a98",
@@ -333,6 +333,16 @@
     "hash": "506131fd9efa",
     "en": "Estimator for the between-study variance.",
     "ja": "研究間分散の推定法です。"
+  },
+  "MetaNullEffectOptions#summary": {
+    "hash": "c753bbf635b3",
+    "en": "The test of the pooled value of a single group (meta's `null.effect` of metaprop, metamean and metarate).",
+    "ja": "単一群の統合値の検定です (metaprop、metamean、metarate に対する meta の `null.effect`)。"
+  },
+  "MetaNullEffectOptions.nullEffect#summary": {
+    "hash": "ca8f1e5b2643",
+    "en": "The value under the null hypothesis of the tests of the common and random effects, on the scale of the data (a\nproportion, a mean or a rate; it is transformed as the studies are, e.g. by the logit for \"PLOGIT\"). Default NaN:\nno test (`statistic.common`, `pval.common`, `statistic.random` and `pval.random` are NaN), as meta's\n`null.effect = NA` (before 1.34.1 the pooled value was tested against 0 on the scale of `sm`).",
+    "ja": "共通効果と変量効果の検定における帰無仮説の値で、データの尺度で与えます (割合、平均、または率。研究の値と同じく変換されます。たとえば \"PLOGIT\" ではロジットで変換します)。既定は NaN で、\n検定を行いません (`statistic.common`、`pval.common`、`statistic.random`、`pval.random` は NaN)。meta の\n`null.effect = NA` と同じです (1.34.1 より前は、統合値を `sm` の尺度で 0 に対して検定していました)。"
   },
   "MetaResult#summary": {
     "hash": "f84398aa550c",
@@ -445,14 +455,14 @@
     "ja": "Q の p 値です (カイ二乗分布の上側確率。研究が 1 件の場合は NaN)。"
   },
   "MetaResult.pval.common#summary": {
-    "hash": "8f350e94d647",
-    "en": "The two-sided p-value of the common effect.",
-    "ja": "共通効果の両側 p 値です。"
+    "hash": "581b84216095",
+    "en": "The two-sided p-value of the common effect (NaN where the statistic is).",
+    "ja": "共通効果の両側 p 値です (統計量が NaN のときは NaN)。"
   },
   "MetaResult.pval.random#summary": {
-    "hash": "f494f7b31054",
-    "en": "The two-sided p-value of the random effect (normal, or t with Hartung-Knapp).",
-    "ja": "変量効果の両側 p 値です (正規分布、または Hartung-Knapp では t 分布)。"
+    "hash": "cf30f7d8e207",
+    "en": "The two-sided p-value of the random effect (normal, or t with Hartung-Knapp; NaN where the statistic is).",
+    "ja": "変量効果の両側 p 値です (正規分布、または Hartung-Knapp では t 分布。統計量が NaN のときは NaN)。"
   },
   "MetaResult.seTE#summary": {
     "hash": "cd6d88d3b4ec",
@@ -475,14 +485,14 @@
     "ja": "変量効果推定値の標準誤差です (`methodRandomCi` が \"HK\" の場合は Hartung-Knapp のもの)。"
   },
   "MetaResult.statistic.common#summary": {
-    "hash": "89ff2e12e0a9",
-    "en": "The z statistic of the common effect (estimate / standard error).",
-    "ja": "共通効果の z 統計量です (推定値 / 標準誤差)。"
+    "hash": "5f5e82d50165",
+    "en": "The z statistic of the common effect, (estimate - null) / standard error with the null 0 (metaprop, metamean and\nmetarate: their `nullEffect`, NaN by default, so NaN).",
+    "ja": "共通効果の z 統計量で、(推定値 - 帰無値) / 標準誤差 です。帰無値は 0 です (metaprop、metamean、\nmetarate では `nullEffect` で、既定は NaN なので NaN になります)。"
   },
   "MetaResult.statistic.random#summary": {
-    "hash": "5b03e49b6c7e",
-    "en": "The test statistic of the random effect (z, or t with Hartung-Knapp).",
-    "ja": "変量効果の検定統計量です (z、または Hartung-Knapp では t)。"
+    "hash": "dd2c0501fa49",
+    "en": "The test statistic of the random effect (z, or t with Hartung-Knapp), against the null as `statistic.common`.",
+    "ja": "変量効果の検定統計量です (z、または Hartung-Knapp では t)。帰無値は `statistic.common` と同じです。"
   },
   "MetaResult.tau#summary": {
     "hash": "f3a4372f1d7e",
@@ -1227,7 +1237,7 @@
   "RanktestOptions.vi#summary": {
     "hash": "edcad2669415",
     "en": "The sampling variances (or give `sei`).",
-    "ja": "標本分散です (または `sei` を与えます)。"
+    "ja": "推定値の分散です (または `sei` を与えます)。"
   },
   "RanktestResult#summary": {
     "hash": "9d5e0a94e788",
@@ -2542,7 +2552,7 @@
   "RmaResult.vi#summary": {
     "hash": "acbeca81cc74",
     "en": "The sampling variances.",
-    "ja": "標本分散です。"
+    "ja": "推定値の分散です。"
   },
   "RmaResult.warnings#summary": {
     "hash": "124e2d244a98",
@@ -2880,9 +2890,9 @@
     "ja": "異質性の信頼区間を計算します。R の `metafor::confint.rma()` と同等です。"
   },
   "confintRma.ci.null#summary": {
-    "hash": "4b343e628438",
-    "en": "A fixed flag, always false here.",
-    "ja": "固定のフラグです。ここでは常に false です。"
+    "hash": "7665237e0d91",
+    "en": "True when the Q-profile confidence set is empty (both bounds below 0, reported as [0, 0]), as metafor; otherwise\nfalse (before 1.34.1 always false).",
+    "ja": "Q-profile の信頼集合が空のとき (両方の限界が 0 未満で、[0, 0] として報告します) は metafor と同じく true、それ以外は\nfalse です (1.34.1 より前は常に false)。"
   },
   "confintRma.digits#summary": {
     "hash": "b14bbb7552f6",
@@ -2890,9 +2900,9 @@
     "ja": "固定の表示設定です: 出力の種類ごとの桁数です。"
   },
   "confintRma.lb.sign#summary": {
-    "hash": "d6d866fb87b7",
-    "en": "A fixed display setting for the sign of the lower bound, always the empty string.",
-    "ja": "下限の符号に関する固定の表示設定です。常に空文字列です。"
+    "hash": "cf3890717dfd",
+    "en": "The display sign of the lower bound: \"<\" for an empty Q-profile set (as metafor), otherwise the empty string.",
+    "ja": "下限の表示用の符号です。Q-profile の信頼集合が空のときは \"<\" (metafor と同じ)、それ以外は空文字列です。"
   },
   "confintRma.random#summary": {
     "hash": "36eb805ad061",
@@ -2925,9 +2935,9 @@
     "ja": "tau^2 の最小値に関する固定の設定です。常に \"0\" です。"
   },
   "confintRma.ub.sign#summary": {
-    "hash": "7b0125c84ef0",
-    "en": "A fixed display setting for the sign of the upper bound, always the empty string.",
-    "ja": "上限の符号に関する固定の表示設定です。常に空文字列です。"
+    "hash": "2919e69920e8",
+    "en": "The display sign of the upper bound: \"<\" for an empty Q-profile set (as metafor), otherwise the empty string.",
+    "ja": "上限の表示用の符号です。Q-profile の信頼集合が空のときは \"<\" (metafor と同じ)、それ以外は空文字列です。"
   },
   "confintRma.warnings#summary": {
     "hash": "acd0a081414d",
@@ -2977,12 +2987,12 @@
   "escalc#@returns": {
     "hash": "5a449252d03e",
     "en": "The estimates yi and sampling variances vi.",
-    "ja": "推定値 yi と標本分散 vi を返します。"
+    "ja": "推定値 yi と推定値の分散 vi を返します。"
   },
   "escalc#summary": {
     "hash": "fe5541380563",
     "en": "Computes study-level effect sizes and sampling variances. Equivalent to `metafor::escalc()` in R.",
-    "ja": "研究ごとの効果量と標本分散を計算します。R の `metafor::escalc()` と同等です。"
+    "ja": "研究ごとの効果量と、推定値の分散 (sampling variance) を計算します。R の `metafor::escalc()` と同等です。"
   },
   "genqInterval#summary": {
     "hash": "5770b90c2503",
@@ -3035,9 +3045,9 @@
     "ja": "ファンネルプロットの非対称性を検定します (meta の `metabias()`): \"Egger\" (連続アウトカムの既定。TE/seTE を 1/seTE に回帰した切片を、自由度 k - 2 の t 分布で検定)、\"Begg\" (標準化偏差と分散の Kendall の S。連続性補正なし)、\"Thompson\" (Thompson-Sharp: seTE に対する REML メタ回帰。その z 値の p 値は自由度 k - 2 の t 分布で求めます)、\"Harbord\" (二値アウトカム: Z = O - E、V は超幾何分散として lm(Z/sqrt(V) ~ sqrt(V)))、\"Peters\" (二値アウトカム: 重み 1/(1/(a + c) + 1/(b + d)) を用いた lm(TE ~ 1/N)) です。Harbord と Peters には 2 x 2 の度数 (`counts`) が必要です。\nR の `meta::metabias()` と同等です。"
   },
   "metabin#summary": {
-    "hash": "db58d56c2e25",
-    "en": "Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. The common effect by\nMantel-Haenszel (OR with the Robins-Breslow-Greenland variance; RR and RD with Greenland and Robins'), Peto's\n(O - E) / V or the inverse variance; the random effect and heterogeneity as {@link metagen} on the study values.\nStudies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR and RR.\n{@link metacum} and {@link metainf} pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.\nEquivalent to `meta::metabin()` in R.",
-    "ja": "二値アウトカムのメタ分析です (meta の `metabin()`): 総数 n1 / n2 に対するイベント数 e1 / e2 です。Mantel-Haenszel 法による共通効果 (OR は Robins-Breslow-Greenland の分散、RR と RD は Greenland と Robins の分散)、Peto の (O - E) / V、または逆分散法で推定します。変量効果と異質性は、研究ごとの値に {@link metagen} を適用して求めます。ゼロセルのある研究には `incr` (0.5) を加えます。両群ともイベントがない、または全例がイベントである研究は OR と RR から除外します。{@link metacum} と {@link metainf} は、meta と同じく、Mantel-Haenszel 法または Peto 法による当てはめの各ステップを、その方法で統合します。\nR の `meta::metabin()` と同等です。"
+    "hash": "44ae0cb3a90d",
+    "en": "Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. The common effect by\nMantel-Haenszel (OR with the Robins-Breslow-Greenland variance; RR and RD with Greenland and Robins'), Peto's\n(O - E) / V or the inverse variance; the random effect and heterogeneity as {@link metagen} on the study values.\nStudies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR, and\nstudies with no events in both groups for RR (before 1.34.1 also those with all events: R keeps them, with TE 0 and\nthe standard error sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr))).\n{@link metacum} and {@link metainf} pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.\nEquivalent to `meta::metabin()` in R.",
+    "ja": "二値アウトカムのメタ分析です (meta の `metabin()`): 総数 n1 / n2 に対するイベント数 e1 / e2 です。Mantel-Haenszel 法による共通効果 (OR は Robins-Breslow-Greenland の分散、RR と RD は Greenland と Robins の分散)、Peto の (O - E) / V、または逆分散法で推定します。変量効果と異質性は、研究ごとの値に {@link metagen} を適用して求めます。ゼロセルのある研究には `incr` (0.5) を加えます。両群ともイベントがない、または全例がイベントである研究は OR から除外し、RR では両群ともイベントがない研究を除外します (1.34.1 より前は全例がイベントである研究も除外していました。R はそれらを残し、TE は 0、標準誤差は sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr)) です)。\n{@link metacum} と {@link metainf} は、meta と同じく、Mantel-Haenszel 法または Peto 法による当てはめの各ステップを、その方法で統合します。\nR の `meta::metabin()` と同等です。"
   },
   "metacont#summary": {
     "hash": "d61bb5b610a4",
@@ -3427,7 +3437,7 @@
   "rma#@param viOrOptions": {
     "hash": "4a1a769cf759",
     "en": "Sampling variances, or the options when yi is an escalc result.",
-    "ja": "標本分散。yi が escalc の結果のときはオプション。"
+    "ja": "推定値の分散。yi が escalc の結果のときはオプション。"
   },
   "rma#@param yi": {
     "hash": "ad68ae864008",
@@ -3492,7 +3502,7 @@
   "rmaMv#@param V": {
     "hash": "0dbddfe5f0b0",
     "en": "Their sampling variances, or the k x k covariance matrix of the sampling errors (rows).",
-    "ja": "標本分散、または標本誤差の k x k の共分散行列 (行) です。"
+    "ja": "推定値の分散、または標本誤差の k x k の共分散行列 (行) です。"
   },
   "rmaMv#@param options": {
     "hash": "e3e85f5bbc4b",
@@ -3587,7 +3597,7 @@
   "vcalc#@param vi": {
     "hash": "acbeca81cc74",
     "en": "The sampling variances.",
-    "ja": "標本分散です。"
+    "ja": "推定値の分散です。"
   },
   "vcalc#@returns": {
     "hash": "045c087076ab",

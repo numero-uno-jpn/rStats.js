@@ -10,7 +10,7 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQuantile } from "../distributions/mvt.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
-import { NO_NULL, buildGrid, isEmmGrid, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { NO_NULL, buildGrid, gridHooks, isEmmGrid, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 import { formatDigits } from "../htest/core/simulate.js";
@@ -144,8 +144,10 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   if (!g.regridded && averaged.some((a) => g.model.terms.some((t) => t.variables.includes(a) && t.variables.some((x) => target.includes(x))))) {
     messages.push("NOTE: Results may be misleading due to involvement in interactions");
   }
-  // the factors averaged over (covariates at one value are not listed)
-  const avgFactors = order.filter((n) => (g.factorVars ?? []).includes(n));
+  // the variables averaged over that have more than one value: factors, and covariates given several values in `at`
+  // (a factor given one level in `at` and covariates at one value are not listed; 1.34.1, BUG-emmixed-5: the factors
+  // were listed, the covariates not)
+  const avgFactors = order.filter((n) => (g.variables.find((v) => v.name === n)?.levels.length ?? 0) > 1);
   const outVars = overall ? [{ name: "1", levels: ["overall"] as GridValue[] }] : cur.variables;
   const famVars = cur.variables.filter((v) => !by.includes(v.name)).map((v) => v.name);
   const result = {
@@ -231,7 +233,9 @@ function averageStage(fn: string, g: EmmGrid, keep: readonly string[], w: EmmWei
     } else if (w === "cells") {
       for (let t = 0; t < nT; t++) W[t] = [...cell[t]!];
     } else if (w === "flat") {
-      for (let t = 0; t < nT; t++) W[t] = cell[t]!.map((c) => (c > 0 ? 1 : 0));
+      // (nothing averaged over: the row itself, also a cell without data, as R; 1.34.1, BUG-emmixed-12: NaN. A mean
+      // over cells none of which has data stays NaN, as R's NA)
+      if (ovars.length > 0) for (let t = 0; t < nT; t++) W[t] = cell[t]!.map((c) => (c > 0 ? 1 : 0));
     } else if (w !== "equal") throw new RangeError(`${fn}: invalid weights '${w}'`);
   } else {
     if (w.length !== nO) throw new RangeError(`${fn}: 'weights' must have ${nO} elements (one per combination averaged over)`);
@@ -423,7 +427,8 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string, 
     }
     case "eff":
     case "del.eff": {
-      const K = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (method === "eff" ? (i === j ? 1 - 1 / k : -1 / k) : i === j ? 1 : -1 / (k - 1))));
+      // (del.eff of a single mean: the mean of the others does not exist, NA as R; 1.34.1, BUG-emmixed-7: the mean itself)
+      const K = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (method === "eff" ? (i === j ? 1 - 1 / k : -1 / k) : k === 1 ? NaN : i === j ? 1 : -1 / (k - 1))));
       return { K, names: labels.map((l) => `${l} effect`), adjust: "fdr", pairs: false, desc: method === "eff" ? "differences from grand mean" : "differences from mean of others" };
     }
     case "mean_chg": {
@@ -653,7 +658,8 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
     labelVars.forEach((lv, j) => gridOut[lv]!.push(o.labels[j]!));
     for (const b of by) gridOut[b]!.push(o.key[b]!);
   }
-  const ct = contrastTransform(grid.tran, sumsZero);
+  // (no contrasts at all, the "(nothing)" of a single mean (D0848): R's note that they are still on the scale)
+  const ct = out.length === 0 && grid.tran !== undefined ? { stillOn: grid.tran.name } as ReturnType<typeof contrastTransform> : contrastTransform(grid.tran, sumsZero);
   // (a contrast within the nests of its by variables: the by columns first, log124 2.7)
   const nestedIn = grid.nesting !== undefined && primary.some((pv) => (grid.nesting![pv] ?? []).some((x) => by.includes(x)));
   const lvars = labelVars.map((n, j) => ({ name: n, levels: labelLevels[j]! as GridValue[] }));
@@ -915,11 +921,12 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   const asymp = df.every((d) => d === Infinity || Number.isNaN(d));
   const groups = byGroups(grid, by.filter((b) => grid.variables.some((v) => v.name === b)));
   const messages: string[] = [];
-  if (grid.stillOn !== undefined && type === "response") {
-    messages.push(`Note: contrasts are still on the ${grid.stillOn} scale. Consider using\n      regrid() if you want contrasts of back-transformed estimates.`);
-  }
   const avg = grid.avgdOver.filter((a) => !grid.variables.some((v) => v.name === a));
   if (avg.length > 0) messages.push(`Results are averaged over the levels of: ${avg.join(", ")}`);
+  // (with either type, after the averaging note, as R; 1.34.1, BUG-emmixed-3: only with type "response", before it)
+  if (grid.stillOn !== undefined) {
+    messages.push(`Note: contrasts are still on the ${grid.stillOn} scale. Consider using\n      regrid() if you want contrasts of back-transformed estimates.`);
+  }
   if (grid.model.kind === "lmer" && grid.df === undefined && options.df === undefined) {
     messages.push(grid.regridded ? `Degrees-of-freedom method: inherited from ${grid.lmerDf} when re-gridding` : `Degrees-of-freedom method: ${grid.lmerDf}`);
   }
@@ -934,34 +941,36 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     return (side === -1 ? q - delta : side === 1 ? q + delta : Math.abs(q) - delta) / se[i]!;
   });
   const pv = new Array<number>(n).fill(NaN);
-  let ciMethod = "none";
-  let pMethod = "none";
-  let ciCount = 0;
-  let pCount = 0;
   let rankR = 0;
   const ranks = new Set<number>();
-  // tukey's family of a row: its contrast group's (log124 2b.2), the annotation names the last group's
+  // tukey's family of a row: its contrast group's (log124 2b.2)
   const famOfRow = (r: number): number => grid.rowFam?.[r] ?? grid.famSize;
-  let famLast: number | string = grid.famSize;
+  // The annotation of the adjustment (R's, 1.34.1, BUG-emmixed-4: experiments/check135-fixemmixed-log.md): given when a
+  // family has more than one row (non-estimable rows included), scheffe's only when a family has a rank above 1. Its
+  // count is the last family's estimable rows (at least 1; tukey: the means it compares, log124 2b.2), "varying" when
+  // there are several families and one of them has a non-estimable row or no row (log124 5b)
+  let anyMulti = false;
+  let anyRankAbove1 = false;
+  let anyGap = false;
+  let lastCount = 1;
+  let lastFam: number | string = grid.famSize;
   const alpha = 1 - level;
   for (const grp of groups) {
     const rows = grp.rows.filter((r) => !nonEst[r]);
     const m = rows.length;
-    // (a last group without contrasts, a nest of one level: R's "varying family sizes", log124 5b)
-    if (m === 0) {
-      famLast = "varying";
-      continue;
-    }
+    if (grp.rows.length > 1) anyMulti = true;
+    if (m < grp.rows.length || grp.rows.length === 0) anyGap = true;
+    lastCount = Math.max(1, m);
+    // (a family without estimable rows: R's "varying family sizes" for tukey, log124 5b)
+    lastFam = m === 0 ? "varying" : famOfRow(rows[0]!);
+    if (m === 0) continue;
     const rank = rankOf(rows.map((r) => grid.linfct[r]!));
     rankR = rank;
     ranks.add(rank);
-    famLast = famOfRow(rows[0]!);
+    if (rank > 1) anyRankAbove1 = true;
     // intervals
     if (infer[0]) {
       const a = m === 1 && adjustGiven !== "scheffe" ? "none" : effectiveAdjust(adjustGiven, grid, side, true);
-      // (a later group of one row keeps an earlier group's method in the annotation, with the last group's count: log124 2b.2)
-      if (a !== "none" || m > 1) ciMethod = a;
-      ciCount = m;
       let mvtCrit: number | undefined;
       if (a === "mvt") {
         const corr = familyCorrelation(grid, rows);
@@ -1005,8 +1014,6 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     // tests
     if (infer[1]) {
       const a = m === 1 && adjustGiven !== "scheffe" ? "none" : effectiveAdjust(adjustGiven, grid, tSide, false);
-      if (a !== "none" || m > 1) pMethod = a;
-      pCount = m;
       const raw = rows.map((r) => pValue(tRatio[r]!, df[r]!, tSide));
       let adj: number[];
       switch (a) {
@@ -1102,7 +1109,9 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
     columns.push(lo, hi);
   }
   if (infer[1]) {
-    if (options.null !== undefined || back) {
+    // (on the response scale only where the back-transformed null is not 0, as R: not for the sqrt link; 1.34.1,
+    // BUG-emmixed-10)
+    if (options.null !== undefined || (back && nulls.some((v) => backEst(v) !== 0))) {
       data.null = nulls.map(backEst);
       columns.push("null");
     }
@@ -1113,13 +1122,19 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   }
   // (non-estimable rows: NaN, without a note column, as R's data frame; log 7.5)
   // the annotations (R's order)
+  const varying = groups.length > 1 && anyGap;
+  const count: number | string = varying ? "varying" : lastCount;
+  const fam: number | string = varying ? "varying" : lastFam;
+  const noteOf = (method: string): boolean => method !== "none" && anyMulti && (method !== "scheffe" || anyRankAbove1);
+  const ciMethod = effectiveAdjust(adjustGiven, grid, side, true);
+  const pMethod = effectiveAdjust(adjustGiven, grid, tSide, false);
   if (infer[0]) {
     messages.push(`Confidence level used: ${level}`);
-    if (ciMethod !== "none") messages.push(adjustMessage("Conf-level adjustment", ciMethod, famLast, ciCount, ranks.size > 1 ? "(varies)" : rankR, "estimates"));
+    if (noteOf(ciMethod)) messages.push(adjustMessage("Conf-level adjustment", ciMethod, fam, count, ranks.size > 1 ? "(varies)" : rankR, "estimates"));
     if (back) messages.push(`Intervals are back-transformed from the ${tran!.name} scale`);
   }
   if (infer[1]) {
-    if (pMethod !== "none") messages.push(adjustMessage("P value adjustment", pMethod, famLast, pCount, ranks.size > 1 ? "(varies)" : rankR, "tests"));
+    if (noteOf(pMethod)) messages.push(adjustMessage("P value adjustment", pMethod, fam, count, ranks.size > 1 ? "(varies)" : rankR, "tests"));
     if (crossed) messages.push(`Cross-group P-value adjustment: ${options.crossAdjust} method for ${groups.length} tests`);
     if (delta > 0) messages.push(`Statistics are tests of ${side === 0 ? "equivalence" : side === 1 ? "noninferiority" : "nonsuperiority"} with a threshold of ${formatDigits(delta, 5)}`);
     // (R's order: the tail, then the scale; log124 1b.1)
@@ -1129,10 +1144,10 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   return { columns, data, messages, warnings: grid.warnings.slice() };
 }
 
-function adjustMessage(what: string, method: string, fam: number | string, m: number, rank: number | string, noun: string): string {
+function adjustMessage(what: string, method: string, fam: number | string, m: number | string, rank: number | string, noun: string): string {
   if (method === "tukey") return fam === "varying" ? `${what}: tukey method for varying family sizes` : `${what}: tukey method for comparing a family of ${fam} estimates`;
   if (method === "scheffe") return `${what}: scheffe method with rank ${rank}`;
-  return `${what}: ${method} method for ${m} ${noun}`;
+  return m === "varying" ? `${what}: ${method} method for varying numbers of ${noun}` : `${what}: ${method} method for ${m} ${noun}`;
 }
 
 /**
@@ -1199,10 +1214,13 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
   const someNonEst = rowsGiven.some((r) => nonEst[r]);
   if (someNonEst && !dropNonEst) return { df1: NaN, df2: NaN, F: NaN, p: NaN, note: "nonEst" };
   const rows0 = rowsGiven.filter((r) => !nonEst[r]);
-  if (rows0.length === 0) return { df1: 0, df2: NaN, F: NaN, p: NaN, note: "e" };
-  const L = rows0.map((r) => g.linfct[r]!);
-  const off = rows0.map((r) => (Number.isNaN(g.offset[r]!) ? 0 : g.offset[r]!));
-  const nulls = rows0.map((_, i) => (nullValue === undefined ? 0 : typeof nullValue === "number" ? nullValue : nullValue[i % nullValue.length]!));
+  let L = rows0.map((r) => g.linfct[r]!);
+  let off = rows0.map((r) => (Number.isNaN(g.offset[r]!) ? 0 : g.offset[r]!));
+  // (joint_tests: the estimable part of the span of the rows, as R, not only its estimable rows: 1.34.1,
+  // BUG-emmixed-16, a term of y ~ A * B * C with an empty cell lost every row)
+  if (someNonEst) ({ L, off } = estimablePart(g, rowsGiven));
+  if (L.length === 0) return { df1: 0, df2: NaN, F: NaN, p: NaN, note: "e" };
+  const nulls = L.map((_, i) => (nullValue === undefined ? 0 : typeof nullValue === "number" ? nullValue : nullValue[i % nullValue.length]!));
   const { basis } = rowBasis(L);
   const r = basis.length;
   if (r === 0) return { df1: 0, df2: NaN, F: NaN, p: NaN, note: "" };
@@ -1236,6 +1254,46 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
   }
   const p = df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, df2, false, false);
   return { df1: r, df2, F, p, note: `${reduced ? "d" : ""}${someNonEst ? "e" : ""}` };
+}
+
+/**
+ * The estimable part of the span of some rows of a grid: the combinations c'L of the rows (finite ones) with
+ * (c'L / scale) · n = 0 for every vector n of the null basis, as an orthonormal basis of the c's applied to the rows
+ */
+function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][]; off: number[] } {
+  const rows = rowsGiven.filter((r) => g.linfct[r]!.every(Number.isFinite));
+  const { basis: nb, scales } = g.nullBasis;
+  // M (rows × null vectors): the non-estimable components of each row; the c's are orthogonal to M's columns
+  const M = rows.map((r) => {
+    const ls = g.linfct[r]!.map((v, j) => v / scales[j]!);
+    const size = Math.max(...ls.map(Math.abs));
+    return nb.map((n) => {
+      const v = dot(ls, n);
+      return Math.abs(v) > 1e-8 * size ? v : 0;
+    });
+  });
+  const colM = rowBasis(nb.map((_, k) => M.map((row) => row[k]!))).basis;
+  const projected = rows.map((_, i) => {
+    let v: number[] = rows.map((__, j) => (i === j ? 1 : 0));
+    for (let pass = 0; pass < 2; pass++) {
+      for (const q of colM) {
+        const c = dot(v, q);
+        v = v.map((x, j) => x - c * q[j]!);
+      }
+    }
+    return v;
+  });
+  const C = rowBasis(projected).basis;
+  const p = g.linfct[0]?.length ?? 0;
+  const L = C.map((c) => {
+    const l = new Array<number>(p).fill(0);
+    c.forEach((ci, i) => {
+      if (ci !== 0) g.linfct[rows[i]!]!.forEach((v, j) => (l[j]! += ci * v));
+    });
+    return l;
+  });
+  const off = C.map((c) => c.reduce((acc, ci, i) => acc + ci * (Number.isNaN(g.offset[rows[i]!]!) ? 0 : g.offset[rows[i]!]!), 0));
+  return { L, off };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1291,6 +1349,8 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   };
   // the terms by their sets of grid variables (several terms of one set tested together), in the model's order
   const seen = new Map<string, string[]>();
+  /** The variables of the model term of each set of grid variables (its covariates and `by` variables too) */
+  const termOfVars = new Map<string[], readonly string[]>();
   const mult = g.model.responses === undefined ? undefined : g.variables[g.variables.length - 1]!.name;
   // (a multivariate response: its factor and its interactions with each term, after the terms, log 6.4)
   const terms = mult === undefined ? g.model.terms : [...g.model.terms, { label: mult, variables: [mult] }, ...g.model.terms.map((t) => ({ label: `${t.label}:${mult}`, variables: [...t.variables, mult] }))];
@@ -1300,7 +1360,10 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
     if (t.variables.some((v) => !g.variables.some((x) => x.name === v))) continue;
     const ordered = vars.some((v) => nest[v] !== undefined) ? closure(vars) : t.variables.filter((v) => vars.includes(v));
     const key = [...ordered].sort().join(":");
-    if (!seen.has(key)) seen.set(key, ordered);
+    if (!seen.has(key)) {
+      seen.set(key, ordered);
+      termOfVars.set(ordered, t.variables);
+    }
   }
   const labels: string[] = [];
   const res: { df1: number; df2: number; F: number; p: number; note: string; key: Record<string, GridValue> }[] = [];
@@ -1313,7 +1376,15 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
       continue;
     }
     const emm = emmeans(g, vars, { by });
-    const con = vars.length === 1 ? contrast(emm, "consec", { by }) : contrast(emm, "eff", { by, interaction: vars.map(() => "consec" as ContrastMethod) });
+    // (a factor of the term whose complement in the term (the term without it) is not a term of the model: its levels
+    // themselves (identity), not their differences, as R: the term A:x of y ~ A + B + A:x holds every slope, df1 the
+    // number of levels of A; 1.34.1, BUG-emmixed-9: the differences of the slopes only. Covariates keep their
+    // differences, and at least one variable does)
+    const full = termOfVars.get(vars) ?? vars;
+    const hasTerm = (vs: readonly string[]): boolean => vs.length === 0 || terms.some((t) => t.variables.length === vs.length && vs.every((v) => t.variables.includes(v)));
+    const methods: ContrastMethod[] = vars.map((v) => ((g.factorVars ?? []).includes(v) && !hasTerm(full.filter((x) => x !== v)) ? "identity" : "consec"));
+    if (!methods.includes("consec")) methods.fill("consec");
+    const con = vars.length === 1 ? contrast(emm, "consec", { by }) : contrast(emm, "eff", { by, interaction: methods });
     for (const grp of byGroups(con, by)) {
       const t = jointTestOf(con, grp.rows, undefined, g.df, true);
       if (t.df1 === 0) continue;
@@ -1429,9 +1500,10 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
   checkOptions(options, REGRID_KEYS, "regrid"); // generated: option-keys.mjs
   if (!isEmmGrid(grid)) throw new TypeError("regrid: the first argument must be a grid");
   const transform = options.transform ?? "response";
-  const { est, df, nonEst } = rowInference(grid);
+  const { est, df, nonEst: nonEst0 } = rowInference(grid);
   const n = est.length;
   const t = grid.tran;
+  let nonEst = nonEst0;
   const mu = est.map((e) => (t === undefined ? e : t.linkinv(e)));
   let D = est.map((e) => (t === undefined ? 1 : t.muEta(e)));
   let bhat = mu;
@@ -1449,8 +1521,13 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
       D = D.map((d, i) => d * s.dlink(mu[i]!));
     }
     tran = { name: s.name, linkinv: s.linkinv, muEta: s.muEta, ...(s.ratio === undefined ? {} : { ratio: s.ratio }) };
+    // (a value outside the new scale's domain, the log of a negative mean of an inverse link: the row is NA, its
+    // standard error and df too, as R)
+    nonEst = nonEst.map((ne, i) => ne || !Number.isFinite(bhat[i]!) || !Number.isFinite(D[i]!));
   }
-  const { cov, covExp } = scaledCovariance(grid, grid.linfct.map((l, i) => (nonEst[i] ? l.map(() => 0) : l)), D);
+  // (a non-estimable row: D 0, not muEta(NaN), whose NaN reached every row's covariance through the products; 1.34.1,
+  // BUG-emmixed-8)
+  const { cov, covExp } = scaledCovariance(grid, grid.linfct.map((l, i) => (nonEst[i] ? l.map(() => 0) : l)), D.map((v, i) => (nonEst[i] ? 0 : v)));
   const out: EmmGrid = {
     ...grid,
     linfct: Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? (nonEst[i] ? NaN : 1) : 0))),
@@ -1467,9 +1544,16 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
   };
   delete (out as Partial<EmmGrid>).tran;
   delete (out as Partial<EmmGrid>).stillOn;
-  if (tran !== undefined) out.tran = tran;
+  // (the back-transformed estimates of a new scale are named "response", as R; 1.34.1, BUG-emmixed-11: prob, rate)
+  if (tran !== undefined) {
+    out.tran = tran;
+    out.invLabel = "response";
+  }
   return out;
 }
+
+// (buildGrid's `regrid` option: src/models/emmGrid.ts)
+gridHooks.regrid = (g, transform) => regrid(g, { transform });
 
 export type { EmmGrid, LmerDfMethod };
 
@@ -1578,7 +1662,12 @@ export function emtrends(fit: object, specs: string | readonly string[], options
   const top = Math.max(...levels0.map(Math.abs));
   const spacing = top > 0 && Number.isFinite(top) ? 2 ** (Math.floor(Math.log2(top)) - 52) : 0;
   const hUse = Math.abs(h) < 2 * spacing ? Math.sign(h) * 2 * spacing : h;
-  const ts = maxDegree === 1 ? [0, 1] : Array.from({ length: maxDegree + 1 }, (_, j) => j - maxDegree / 2);
+  // the points x0 + t h: t = 0, 1 for the linear trend; with maxDegree D > 1, t = j − ⌊D/2⌋ (j = 0, …, D), and the
+  // trend of degree m the divided difference over the m + 1 consecutive points from j = ⌊(D − m)/2⌋, the middle entry
+  // (the lower one of two) of its column of the difference table, as R (?emtrends: "degree + 1 fitted values centered at
+  // x_0 and spaced h apart"; experiments/check135-fixemmixed-probe1.json: D = 3 takes x0, x0 + h for the linear trend, D =
+  // 4 x0 − h, x0; 1.34.1, BUG-emmixed-2: the first m + 1 points of t = j − D/2)
+  const ts = maxDegree === 1 ? [0, 1] : Array.from({ length: maxDegree + 1 }, (_, j) => j - Math.floor(maxDegree / 2));
   const gridAt = (t: number): EmmGrid => gridOf(fn, fit, rest, { covAt: { [name]: levels0.map((x) => x + t * hUse) } });
   const grids = ts.map((t) => gridAt(t));
   // (the shifted grids give their variable values; the frequencies and the factors are those of the base grid)
@@ -1593,34 +1682,28 @@ export function emtrends(fit: object, specs: string | readonly string[], options
   const x0 = (r: number): number => grids[0]!.grid[name]![r] as number;
   const steps = (r: number): number[] => ts.map((t) => x0(r) + t * hUse - x0(r));
   const slopeOf = (r: number): number => (isPlain ? 1 : exprSlope(varExpr, name, x0(r), hUse));
-  // the m-th Newton divided difference f[t_0, …, t_m] over the first m + 1 points (log 6.1), at the steps taken
-  const divided = (m: number, r: number): number[] => {
+  // the m-th Newton divided difference over the points from ⌊(D − m)/2⌋ (log 6.1), by the difference table at the
+  // steps taken: the differences of a column linear in the variable are then exactly its slope, and its higher ones
+  // exactly 0, as R's
+  const divided = (m: number, r: number, rows: readonly (readonly number[])[]): number[] => {
     const d = steps(r);
-    return ts.map((_, j) => {
-      if (j > m) return 0;
-      let prod = 1;
-      for (let i = 0; i <= m; i++) if (i !== j) prod *= d[j]! - d[i]!;
-      return 1 / prod;
-    });
+    const i0 = Math.floor((maxDegree - m) / 2);
+    let col = rows.slice(i0, i0 + m + 1).map((v) => [...v]);
+    for (let k = 1; k <= m; k++) col = col.slice(1).map((v, j) => v.map((x, c) => (x - col[j]![c]!) / (d[i0 + j + k]! - d[i0 + j]!)));
+    return col[0]!;
   };
   /** For each degree m, the rows (n × p) and offsets of the m-th divided difference (divided by g'(x)^m for var = g(x)) */
   const rowsOfDegree = (m: number): { L: number[][]; off: number[] } => {
     const L = Array.from({ length: n }, (_, r) => {
-      const coef = divided(m, r);
-      const row = new Array<number>(p).fill(0);
-      coef.forEach((c, j) => {
-        if (c === 0) return;
-        const lr = grids[j]!.linfct[r]!;
-        for (let k = 0; k < p; k++) row[k]! += c * lr[k]!;
-      });
       const s = slopeOf(r);
-      return row.map((v) => v / s ** m);
+      return divided(m, r, grids.map((g) => g.linfct[r]!)).map((v) => v / s ** m);
     });
-    const off = Array.from({ length: n }, (_, r) => divided(m, r).reduce((acc, c, j) => acc + c * grids[j]!.offset[r]!, 0) / slopeOf(r) ** m);
+    const off = Array.from({ length: n }, (_, r) => divided(m, r, grids.map((g) => [g.offset[r]!]))[0]! / slopeOf(r) ** m);
     return { L, off };
   };
   let out: EmmGrid;
   const estName = `${options.var}.trend`;
+  const emmOpts: Pick<EmtrendsOptions, "by" | "weights"> = { ...(options.by === undefined ? {} : { by: options.by }), ...(options.weights === undefined ? {} : { weights: options.weights }) };
   if (response) {
     // the difference quotient of the response-scale predictions, its covariance by the delta method
     const r0 = rowInference(grids[0]!);
@@ -1655,41 +1738,71 @@ export function emtrends(fit: object, specs: string | readonly string[], options
     out = { ...grids[0]!, linfct: L, offset: off, estName };
     delete (out as Partial<EmmGrid>).tran;
   } else {
-    // a factor "degree" (the first variable of the grid)
-    const parts = Array.from({ length: maxDegree }, (_, d) => rowsOfDegree(d + 1));
-    void binom;
-    void factorial;
-    const g = grids[0]!;
+    // a factor "degree" (the last variable of the grid, varying slowest)
     const degreeNames = Array.from({ length: maxDegree }, (_, d) => POLY_NAMES[d] ?? `degree ${d + 1}`);
+    const parts = degreeNames.map((_, d) => rowsOfDegree(d + 1));
+    const g = grids[0]!;
     const variables = [...g.variables, { name: "degree", levels: degreeNames as GridValue[] }];
-    const grid: Record<string, GridValue[]> = Object.fromEntries(variables.map((v) => [v.name, [] as GridValue[]]));
-    const L: number[][] = [];
-    const off: number[] = [];
-    const wts: number[] = [];
-    parts.forEach((part, d) => {
-      for (let r = 0; r < n; r++) {
-        for (const v of g.variables) grid[v.name]!.push(g.grid[v.name]![r]!);
-        grid.degree!.push(degreeNames[d]!);
-        L.push(part.L[r]!);
-        off.push(part.off[r]!);
-        wts.push(g.weights[r]!);
-      }
-    });
-    out = { ...g, variables, grid, linfct: L, offset: off, weights: wts, estName, factorVars: [...(g.factorVars ?? []), "degree"] };
+    const stack = <T>(rowsOf: (r: number, d: number) => T): T[] => parts.flatMap((_, d) => Array.from({ length: n }, (__, r) => rowsOf(r, d)));
+    const grid: Record<string, GridValue[]> = Object.fromEntries(g.variables.map((v) => [v.name, stack((r) => g.grid[v.name]![r]!)]));
+    grid.degree = stack((_, d) => degreeNames[d]!);
+    out = {
+      ...g, variables, grid, linfct: stack((r, d) => parts[d]!.L[r]!), offset: stack((r, d) => parts[d]!.off[r]!),
+      weights: stack((r) => g.weights[r]!), estName, factorVars: [...(g.factorVars ?? []), "degree"],
+    };
     delete (out as Partial<EmmGrid>).tran;
+    // unless specs or by name it, "degree" is a `by` variable after the others, as R (one family per degree, the means'
+    // columns, then the by variables, then degree; 1.34.1, BUG-emmixed-2: the trends were averaged over the degrees);
+    // with specs "~ 1" the column "1" stays
+    const parsed = parseSpecs(fn, specs);
+    const byGiven = options.by === undefined ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
+    if (![...parsed.specs, ...parsed.by, ...byGiven].includes("degree")) {
+      if (parsed.specs.length === 0) {
+        const parts1 = degreeNames.map((_, d) => {
+          const gd: EmmGrid = { ...g, linfct: parts[d]!.L, offset: parts[d]!.off, estName };
+          delete (gd as Partial<EmmGrid>).tran;
+          return emmeans(gd, specs, emmOpts);
+        });
+        const first = parts1[0]!;
+        const vars1 = [...first.variables, { name: "degree", levels: degreeNames as GridValue[] }];
+        const m = first.linfct.length;
+        const pick = <T>(f: (part: EmmGrid, r: number) => T): T[] => parts1.flatMap((part) => Array.from({ length: m }, (_, r) => f(part, r)));
+        const grid1: Record<string, GridValue[]> = Object.fromEntries(first.variables.map((v) => [v.name, pick((part, r) => part.grid[v.name]![r]!)]));
+        grid1.degree = degreeNames.flatMap((name) => new Array<GridValue>(m).fill(name));
+        return {
+          ...first, variables: vars1, grid: grid1, linfct: pick((part, r) => part.linfct[r]!), offset: pick((part, r) => part.offset[r]!),
+          weights: pick((part, r) => part.weights[r]!), by: [...first.by, "degree"], estName,
+        };
+      }
+      const res = emmeans(out, specs, { ...emmOpts, by: [...byGiven, "degree"] });
+      return { ...degreeLast(res), estName };
+    }
   }
-  const res = emmeans(out, specs, { ...(options.by === undefined ? {} : { by: options.by }), ...(options.weights === undefined ? {} : { weights: options.weights }) });
+  const res = emmeans(out, specs, emmOpts);
   return { ...res, estName };
 }
 
-function binom(n: number, k: number): number {
-  let r = 1;
-  for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
-  return r;
-}
-
-function factorial(n: number): number {
-  let r = 1;
-  for (let i = 2; i <= n; i++) r *= i;
-  return r;
+/**
+ * A grid with its variable "degree" moved to the end (the grouping factors that nesting carries along come before it,
+ * as R's columns), the rows reordered so that the first variable still varies fastest
+ */
+function degreeLast(g: EmmGrid): EmmGrid {
+  const k = g.variables.findIndex((v) => v.name === "degree");
+  if (k < 0 || k === g.variables.length - 1) return g;
+  const variables = [...g.variables.slice(0, k), ...g.variables.slice(k + 1), g.variables[k]!];
+  const n = g.linfct.length;
+  const code = (r: number): number[] => variables.map((v) => v.levels.indexOf(g.grid[v.name]![r]!)).reverse();
+  const order = Array.from({ length: n }, (_, r) => r).sort((a, b) => {
+    const ca = code(a);
+    const cb = code(b);
+    for (let j = 0; j < ca.length; j++) if (ca[j] !== cb[j]) return ca[j]! - cb[j]!;
+    return 0;
+  });
+  const pick = <T>(x: readonly T[]): T[] => order.map((r) => x[r]!);
+  const out: EmmGrid = {
+    ...g, variables, grid: Object.fromEntries(Object.entries(g.grid).map(([name, col]) => [name, pick(col)])),
+    linfct: pick(g.linfct), offset: pick(g.offset), weights: pick(g.weights),
+  };
+  if (g.rowFam !== undefined) out.rowFam = pick(g.rowFam);
+  return out;
 }

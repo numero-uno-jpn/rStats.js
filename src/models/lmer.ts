@@ -56,7 +56,7 @@
 // 0 (to 1e-12 max |y|), the criterion is −∞ for every θ and there is no estimate: an error.
 
 import { ldexp } from "../internal/summary.js";
-import { qr, qrCoef } from "../linalg/qr.js";
+import { qr, qrCoef, qrQy } from "../linalg/qr.js";
 import { profiledDeviance } from "./mixedDeviance.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
@@ -287,23 +287,36 @@ export function thetaColumnExponents(s: MixedModelStructure): { theta: number[];
  */
 function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion): number[] {
   const e = thetaColumnExponents(s);
-  if (e.z.every((v) => v === 0)) return minimiseCriterion(s, reml, criterion);
+  if (e.z.every((v) => v === 0)) return minimiseCriterion(s, reml, criterion).theta;
   // (both Z and the terms' left-hand side matrices, from which the criterion forms its products)
   const scaled: MixedModelStructure = {
     ...s,
     z: s.z.map((col, j) => ({ rows: col.rows, values: col.values.map((v) => ldexp(v, -e.z[j]!)) })),
     terms: s.terms.map((t) => ({ ...t, matrix: t.matrix.map((row) => row.map((v, i) => ldexp(v, -e.z[t.zOffset + i]!))) })),
   };
-  return minimiseCriterion(scaled, reml, criterion).map((v, k) => ldexp(v, -e.theta[k]!));
+  let best = minimiseCriterion(scaled, reml, criterion);
+  // A minimiser on the boundary (a diagonal element 0) can be a local minimum of its own, with a lower one inside that
+  // the start in the units of the data (θ = 1, lme4's start) leads to: y ~ x + (x || S) with the intercept's term at 0
+  // (1.34.1, BUG-emmixed-15). Then the minimisation from that start too, kept if clearly lower (as the restarts); a
+  // failure there (the scales that made the scaled minimisation necessary, issue #11) leaves the first
+  if (best.theta.some((v, j) => v === 0 && s.lower[j] === 0)) {
+    try {
+      const other = minimiseCriterion(scaled, reml, criterion, s.theta.map((v, k) => ldexp(v, e.theta[k]!)));
+      if (other.f < best.f - 1e-8 * Math.max(1, Math.abs(best.f))) best = other;
+    } catch {
+      // (the first minimiser stands)
+    }
+  }
+  return best.theta.map((v, k) => ldexp(v, -e.theta[k]!));
 }
 
-function minimiseCriterion(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion): number[] {
+function minimiseCriterion(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion, start?: readonly number[]): { theta: number[]; f: number } {
   /** The θ indices of each term's block (its whole lower triangle) */
   const blocks = s.terms.map((t) => {
     const nc = t.columns.length;
     return Array.from({ length: (nc * (nc + 1)) / 2 }, (_, i) => t.thetaOffset + i);
   });
-  return minimiseWithRestarts(lmerProblem(s, reml, criterion), s.theta, blocks).theta;
+  return minimiseWithRestarts(lmerProblem(s, reml, criterion), start ?? s.theta, blocks);
 }
 
 /**
@@ -448,6 +461,23 @@ export function extremeColumnExponents(x: readonly (readonly number[])[], p: num
 }
 
 /**
+ * An orthonormal basis (n × p, by rows) of the column space of X (rank p; Householder QR, Q's first p columns) when its
+ * columns are nearly collinear: some |R_kk| below 1e-2 of the norm of its column (whatever the columns' units: an
+ * intercept with 1000 + N(0, 1) is 1e-3, R_X'R_X loses six digits). Otherwise X itself (the fits of other data are
+ * unchanged, bit for bit)
+ */
+function minimisationColumns(x: readonly (readonly number[])[], p: number): number[][] {
+  const x0 = x as number[][];
+  if (p < 2) return x0;
+  const q = qr(x0);
+  const collinear = q.pivot.slice(0, p).some((col, k) => {
+    const norm = Math.hypot(...x.map((row) => row[col]!));
+    return Math.abs(q.qr[k]![k]!) < 1e-2 * norm;
+  });
+  return collinear ? qrQy(q, x.map((_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 : 0)))) : x0;
+}
+
+/**
  * {@link lmer} with the criterion and its gradient given (internal: not exported from the package). The regression
  * test of the sparse computation fits with the dense reference implementation through it.
  */
@@ -485,7 +515,12 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   const xScale = extremeColumnExponents(s.x, p);
   const xScaled = xScale.some((e) => e !== 0);
   const sScaled: MixedModelStructure = xScaled ? { ...sResponse, x: sResponse.x.map((row) => row.map((v, k) => ldexp(v, -xScale[k]!))) } : sResponse;
-  const theta = minimiseCriterionScaled(sScaled, reml, criterion);
+  // With nearly collinear columns of X (an intercept and a covariate of 1000 + N(0, 1), whose R_X loses six digits to
+  // cancellation) the criterion's gradient was noisy above the convergence tolerance and the minimisation failed (1.34.1,
+  // BUG-emmixed-6: lme4 fits). θ is then minimised with X replaced by an orthonormal basis Q of its columns (X = Q R): the
+  // profiled ML deviance depends on X through its column space only and the REML criterion shifts by the constant
+  // log det(R'R), so the minimiser is the same. The results below are computed at θ̂ with X itself
+  const theta = minimiseCriterionScaled({ ...sScaled, x: minimisationColumns(sScaled.x, p) }, reml, criterion);
   // A response fitted exactly by the fixed and the random effects (each group's points on lines of a common slope, say):
   // the criterion tends to -Infinity as theta grows and sigma to 0, so there is no estimate. lme4 moves towards it
   // and stops with a convergence warning (which depends on the case); the minimiser here could stop at theta 0 without

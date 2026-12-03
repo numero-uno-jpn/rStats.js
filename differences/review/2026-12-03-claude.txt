@@ -1,0 +1,7 @@
+# Review of the entries added and changed in 1.34.1 (Claude, 2026-12-03, session 54): the comparisons with R on random
+# inputs and on R's data sets (experiments/check135-*-log.md, briefs/check-1.35/*-done.ja.md). D1002-D1043 were added
+# with their classes set by hand from the experiments (r-bug only with a verdict and its basis from R's output, or
+# r-inaccurate / r-fails / design-choice / matched / unsupported by content); D0003, D0211, D0404, D0470, D0485, D0512,
+# D0514, D0542, D0586, D0595, D0621, D0628, D0667, D0668, D0764, D0806, D0808, D0843, D0848, D0849, D0897, D0909,
+# D0930, D0975 and D0979 were corrected or supplemented. Each was read again here and its class kept; no tag edits.
+# Format as differences/review/2026-11-30-claude.txt; an entry without a line keeps its class and is marked reviewed.

@@ -157,17 +157,49 @@ export function evaluateAll(ctx) {
   return ctx.evaluated;
 }
 
-/** An example's title in the current language; a version number "(1.27.0)" is history, not a name, and is left out */
-const title = (ex) => (ex.title?.[getLang()] ?? ex.title?.en ?? ex.id).replace(/\s*\(1\.\d{1,2}\.\d\)/g, "");
+/** A version number such as 1.27.0 in a title: history, not a name */
+const VERSION = String.raw`1\.\d{1,2}\.\d`;
 
+/** A title without its version numbers: "(1.27.0)" alone, or beside other words in the parentheses ("(1.28.0; irr)") */
+const noVersion = (s) =>
+  s
+    .replace(new RegExp(String.raw`\s*\(${VERSION}\)`, "g"), "")
+    .replace(new RegExp(String.raw`\(${VERSION}[;。、,]\s*`, "g"), "(")
+    .replace(new RegExp(String.raw`[;。、,]\s*${VERSION}\)`, "g"), ")");
+
+/** An example's title in the current language, without version numbers */
+const title = (ex) => noVersion(ex.title?.[getLang()] ?? ex.title?.en ?? ex.id);
+
+/**
+ * A title split at its first ": " outside parentheses into the name and the detail ("Linear mixed model: lme4's lmer
+ * with ..."), so that a long title reads as a short heading with smaller text after it; [title, null] without one
+ */
+export function titleParts(text) {
+  let depth = 0;
+  for (let i = 0; i < text.length - 1; i++) {
+    const c = text[i];
+    if (c === "(") depth++;
+    else if (c === ")") depth = Math.max(0, depth - 1);
+    else if (c === ":" && text[i + 1] === " " && depth === 0 && i > 0) return [text.slice(0, i), text.slice(i + 2)];
+  }
+  return [text, null];
+}
+
+/** The title as a heading's children: the name, then the detail in smaller text */
+function titleNodes(ex) {
+  const [name, detail] = titleParts(title(ex));
+  return detail ? [h("span", { class: "example-name", text: `${name}:` }), " ", h("span", { class: "example-detail", text: detail })] : [name];
+}
+
+/** The label of an example's status, with its meaning as a tooltip */
 function badge(entry) {
-  return h("span", { class: `badge badge-${entry.status}`, "data-testid": "example-status", i18n: `cmp.${entry.status}` });
+  return h("span", { class: `badge badge-${entry.status}`, "data-testid": "example-status", i18n: `cmp.${entry.status}`, i18nAttr: { title: `cmp.${entry.status}Title` } });
 }
 
 const PENDING = "…";
 const jsShown = (e) => (e.status === "pending" ? PENDING : e.jsError ? e.jsError : fmtValue(e.value.length === 1 ? e.value[0] : e.value));
 const rShown = (e) => (e.rError ? `${t("cmp.rError")}: ${e.rError}` : e.rValue ? fmtValue(e.rValue.length === 1 ? e.rValue[0] : e.rValue) : "–");
-const errShown = (e) => (e.status === "pending" ? PENDING : `${fmtRelErr(e.relErr)}  (${t("cmp.tol")} ${fmt(e.tol)})`);
+const errShown = (e) => (e.status === "pending" ? PENDING : `${fmtRelErr(e.relErr)} ${t("cmp.tolShown", fmt(e.tol))}`);
 
 /** An example's card; update() shows its result once it has arrived (the code blocks are kept) */
 function card(entry) {
@@ -176,7 +208,7 @@ function card(entry) {
   js.set(ex.js);
   const r = codeBlock("r", "code.r");
   r.set(ex.r);
-  const head = h("header", { class: "example-head" }, h("h4", { text: title(ex) }), badge(entry));
+  const head = h("header", { class: "example-head" }, h("h4", {}, titleNodes(ex)), badge(entry));
   const jsValue = h("dd", { class: "num", text: jsShown(entry) });
   const relErr = h("dd", { class: "num", text: errShown(entry) });
   const el = h(
@@ -196,9 +228,10 @@ function card(entry) {
       relErr,
     ),
   );
-  // why the tolerance is looser than 1e-8 (every such example has one; test/demo.test.ts checks it)
+  // why the tolerance is looser than 1e-8 (every such example has one; test/demo.test.ts checks it), after a lead
+  // that says what the sentence is
   const tolNote = ex.tolNote ? h("p", { class: "tol-note", "data-testid": "tol-note" }) : null;
-  const noteText = () => ex.tolNote?.[getLang()] ?? ex.tolNote?.en ?? "";
+  const noteText = () => `${t("cmp.tolNoteLead")}${ex.tolNote?.[getLang()] ?? ex.tolNote?.en ?? ""}`;
   if (tolNote) {
     tolNote.textContent = noteText();
     el.append(tolNote);
@@ -224,6 +257,18 @@ function inTab(ctx, ex, tab) {
   return [...ctx.smoothingNames].some((n) => new RegExp(`(?<![.\\w])${n}\\(`).test(code));
 }
 
+/** How to read an example's card: what each part is and what the labels mean (closed until opened) */
+function guide() {
+  const items = ["js", "r", "vector", "values", "err", "badges"].map((k) => h("li", { i18n: `examples.guide.${k}` }));
+  return h(
+    "details",
+    { class: "example-guide", "data-testid": "example-guide" },
+    h("summary", { i18n: "examples.guide" }),
+    h("ul", {}, items),
+    h("p", {}, h("a", { href: "#compare", i18n: "examples.guide.more" })),
+  );
+}
+
 /** The examples section shown at the bottom of a tab. */
 export function exampleSection(ctx, tab) {
   const body = h("div", { class: "example-grid" });
@@ -236,6 +281,7 @@ export function exampleSection(ctx, tab) {
       { class: "examples-head" },
       h("h2", { class: "section-title" }, h("span", { i18n: "examples.title" }), " ", count),
       h("p", { class: "hint" }, h("span", { i18n: "examples.hint" }), " ", h("a", { href: "examples.R", download: "examples.R", i18n: "examples.rLink" })),
+      guide(),
     ),
     body,
   );
@@ -256,6 +302,14 @@ export function exampleSection(ctx, tab) {
   // a card is filled in when its example's result arrives
   ctx.onExample?.((entry) => entry && cards.get(entry)?.update());
   return el;
+}
+
+/** When R's values were computed (demo/r-results.json's "2026-12-02T06:39:59+0000"), in the page's language */
+function when(generated) {
+  if (!generated) return "?";
+  const d = new Date(String(generated).replace(/([+-]\d\d)(\d\d)$/, "$1:$2"));
+  if (Number.isNaN(d.getTime())) return String(generated);
+  return d.toLocaleString(getLang() === "ja" ? "ja-JP" : "en-GB", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
 }
 
 export function createCompareTab(ctx) {
@@ -280,7 +334,7 @@ export function createCompareTab(ctx) {
     const pending = all.filter((e) => e.status === "pending").length;
     Object.assign(summary.dataset, { pass, fail, total: all.length, noR, pending, done: String(Boolean(ctx.examplesDone)) });
     const info = ctx.rResults
-      ? h("p", { class: "hint" }, t("cmp.rInfo", ctx.rResults.r_version ?? "?", ctx.rResults.platform ?? "?", ctx.rResults.generated ?? "?"))
+      ? h("p", { class: "hint" }, t("cmp.rInfo", ctx.rResults.r_version ?? "?", ctx.rResults.platform ?? "?", when(ctx.rResults.generated)))
       : h("p", { class: "notice", "data-testid": "compare-no-r", i18n: "cmp.noRFile" });
     setChildren(
       summary,
@@ -309,7 +363,7 @@ export function createCompareTab(ctx) {
             h(
               "tr",
               {},
-              ["cmp.example", "cmp.tab", "rStats.js", "R", "cmp.relErr", "cmp.status"].map((k) =>
+              ["cmp.example", "cmp.tab", "rStats.js", "R", "cmp.relErr", "cmp.tol", "cmp.status"].map((k) =>
                 h("th", { scope: "col", text: k.includes(".") && !k.endsWith(".js") ? t(k) : k }),
               ),
             ),
@@ -321,11 +375,12 @@ export function createCompareTab(ctx) {
               h(
                 "tr",
                 { class: `status-${e.status}`, "data-id": e.ex.id },
-                h("th", { scope: "row" }, h("div", { text: title(e.ex) }), h("code", { class: "small-code", text: e.ex.js })),
+                h("th", { scope: "row" }, h("div", {}, titleNodes(e.ex)), h("code", { class: "small-code", text: e.ex.js })),
                 h("td", { class: "tab-name", text: t(`tab.${e.ex.tab}`) }),
                 h("td", { class: "num wrap", text: jsShown(e) }),
                 h("td", { class: "num wrap", text: rShown(e) }),
                 h("td", { class: "num", text: fmtRelErr(e.relErr) }),
+                h("td", { class: "num", text: fmt(e.tol) }),
                 h("td", {}, badge(e)),
               ),
             ),

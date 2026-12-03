@@ -1,5 +1,31 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 54 (2026-12-03): 次の版の範囲を決め、R への報告の文案と 1.35.0 の照合を始めた
+
+**ユーザーの決定:** 次の版は (1) 乱数で作った入力とオプションの組み合わせで R と照合、(2) R とパッケージの実データで照合、
+(3) ROADMAP の「決めて含めていないもの」の 4 分野すべて (emmeans・混合モデル・metafor・診断/生存/検出力)。ミューテーション
+試験は入れない。R への報告の候補 5 件は文案を作る。計画 (承認済み、**版の番号はユーザーの指示で 2026-12-03 に変更**): 先に報告の文案 → **1.34.1** = 照合の仕組みと修正 (新しい
+API なし。作業中の名前 fuzz135・check135・dev/check-1.35 はそのまま) → **1.35.0** = emmeans・混合モデル・metafor・診断/生存/検出力を
+まとめて 1 回で公開 (中では 4 分野を順に進め、分野ごとに Choices の確認と端の点検、区切りのコミット)。
+エージェントは**同時に 2 体まで** (ユーザー、2026-12-03)。
+
+**作業ブランチ `dev/check-1.35`** (main `5b152dea` から、手元だけ、push していない):
+- `b07f2cc5` 報告の文案: R036 に qbeta の上側 (D0989) を追加、R063 (PMCMRplus の 2 群)、R064 (meta の ROM/MLN)、R065 (stats4 の
+  profile の which)、R066 (forecast の tsoutliers: 境目の実験で単調でないことを確かめ D0972 を suspected に)。R 4.6.2 と R-devel
+  r91005 で再現済み。記録 `experiments/check135-reports-log.md`。**送るのはユーザー** (differences/reports/R0xx.md の文面)。
+  送ったら `node scripts/differences.mjs report submit R0xx --on ... --channel ... --ref ...`。R-devel のイメージ
+  (`rstats-rdevel-amd64`) は作り直して残してある (セッションの終わりに消す)。
+- `8038340c` 1.35.0 の仕組みと検定の分野: `experiments/fuzz135-htest.R` (2240 件、種 135001) → `oracle/_fuzz135-htest.R` →
+  `oracle/fuzz135.R` (`_fuzz135-*.R` を自動で拾う) → `test/fixtures/fuzz135.json`、`test/helpers/fuzz.ts` (checkFuzz、
+  `FUZZ_FROM_EXPERIMENTS=1`・`FUZZ_DUMP=<dir>`)、`test/fuzz135-htest.test.ts`。新しい差異 D1002 (KS の漸近 p 値が z < 1 で
+  最大 1.1e-4 ずれる)・D1003 (psmirnov の漸近の上側が z ≥ 2.4 で 0、r-bug suspected)・D1004 (片側の正確な KS が統計量 ≈ 0 で
+  NaN)。D0586 の古い説明 (uniroot の誤差まで再現) を直した。記録 `experiments/check135-fuzz-log.md`。
+- 分野ごとの指示書 `briefs/check-1.35.ja.md`。エージェントの報告は `briefs/check-1.35/<area>-done.ja.md`。
+  - 動いている (2026-12-03): models (lm/glm、種 135002)、survival (種 135003)。
+  - 次: meta (135004)、descriptive + distributions (135005)、その後 emmeans/混合 (135006)、実データ (135007)。
+  - 報告を受けて私が: src の修正、差異 DB への登録 (仮の番号 NEW-*/BUG-* を D 番号に)、fixture の作り直し
+    (`sh scripts/oracle.sh fuzz135`、実験の出力と同一かを確かめる)。
+
 ## セッション 53 の最後 (2026-12-03): 1.34.0 を公開した
 
 **1.34.0 を公開した** (ユーザーの指示「2 点は勧めどおり、公開して」「承認した」): main に squash の `72b7993d`、CI が Node 22 で

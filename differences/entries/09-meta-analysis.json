@@ -70,8 +70,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **EB/PM `se.tau2` (known difference):** rStats.js uses the first-order Q-profile delta-method\n  approximation\n  `sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)`, evaluated at the converged root.\n  The Colditz fixture gives `0.17691603426976156`. R's public-API fixture gives\n  `0.17366305545243807` (EB) and `0.17367414982800913` (PM), about 1.9% smaller.\n  The R help documents the `se.tau2` field but does not specify its EB/PM formula. Three\n  candidate approximations were checked on the Colditz fixture: the Q-profile delta method above\n  (`0.17691603426976156`), the ML Fisher-information approximation\n  `sqrt(2 / sum(w_i^2))` (`0.16065820987037540`), and the REML Fisher-information approximation\n  `sqrt(2 / (sum(w_i^2) - 2*sum(w_i^3)/sum(w_i) + (sum(w_i^2)/sum(w_i))^2))`\n  (`0.16857655354986841`). None reproduces R's values. The Sidik–Jonkman 2019 paper discusses\n  M-estimation variance estimators for EB/PM, but the available help and single fixture do not\n  identify which approximation produced metafor's result. This remains a labelled known\n  difference, not a convergence tolerance; the test checks the rStats.js formula strictly\n  rather than widening its tolerance to R.",
-        "ja": "- **EB と PM の `se.tau2` (既知の違い):** rStats.js は、収束した根で評価した Q-profile のデルタ法の一次近似\n  `sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)` を使います。Colditz の例で `0.17691603426976156` です。R は\n  EB で `0.17366305545243807`、PM で `0.17367414982800913` を返し、約 1.9% 小さい値です。R のヘルプには、EB と PM の\n  `se.tau2` の式が書かれていません。試した 3 つの近似 (上の Q-profile のデルタ法、ML の Fisher 情報\n  `sqrt(2 / sum(w_i^2))` で `0.16065820987037540`、REML の Fisher 情報で `0.16857655354986841`) は、どれも R の値に\n  一致しません。許容誤差を広げて R に合わせるのではなく、既知の違いとして記録し、テストは rStats.js の式を厳密に\n  確かめています。"
+        "en": "- **EB/PM `se.tau2` (known difference):** rStats.js uses the first-order Q-profile delta-method\n  approximation\n  `sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)`, evaluated at the converged root.\n  The Colditz fixture gives `0.17691603426976156`. R's public-API fixture gives\n  `0.17366305545243807` (EB) and `0.17367414982800913` (PM), about 1.9% smaller.\n  The R help documents the `se.tau2` field but does not specify its EB/PM formula. Three\n  candidate approximations were checked on the Colditz fixture: the Q-profile delta method above\n  (`0.17691603426976156`), the ML Fisher-information approximation\n  `sqrt(2 / sum(w_i^2))` (`0.16065820987037540`), and the REML Fisher-information approximation\n  `sqrt(2 / (sum(w_i^2) - 2*sum(w_i^3)/sum(w_i) + (sum(w_i^2)/sum(w_i))^2))`\n  (`0.16857655354986841`). None reproduces R's values. The Sidik–Jonkman 2019 paper discusses\n  M-estimation variance estimators for EB/PM, but the available help and single fixture do not\n  identify which approximation produced metafor's result. This remains a labelled known\n  difference, not a convergence tolerance; the test checks the rStats.js formula strictly\n  rather than widening its tolerance to R. On the random inputs of 1.34.1's checks the two differ by up to 36 times (PM: rStats.js 0.555, R 0.0153; 0.160 against 0.00056); R's formula is still unknown.",
+        "ja": "- **EB と PM の `se.tau2` (既知の違い):** rStats.js は、収束した根で評価した Q-profile のデルタ法の一次近似\n  `sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)` を使います。Colditz の例で `0.17691603426976156` です。R は\n  EB で `0.17366305545243807`、PM で `0.17367414982800913` を返し、約 1.9% 小さい値です。R のヘルプには、EB と PM の\n  `se.tau2` の式が書かれていません。試した 3 つの近似 (上の Q-profile のデルタ法、ML の Fisher 情報\n  `sqrt(2 / sum(w_i^2))` で `0.16065820987037540`、REML の Fisher 情報で `0.16857655354986841`) は、どれも R の値に\n  一致しません。許容誤差を広げて R に合わせるのではなく、既知の違いとして記録し、テストは rStats.js の式を厳密に\n  確かめています。 1.34.1 の乱数の入力での照合では最大 36 倍違いました (PM: rStats.js 0.555、R 0.0153。0.160 対 0.00056)。R の式は依然として分かりません。"
       },
       "functions": [],
       "rFunctions": [
@@ -96,12 +96,14 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-meta-log.md, check135-fixmeta-log.md).",
       "tags": [
         "area:meta-analysis",
         "pkg:metafor",
         "topic:convergence",
         "topic:output",
+        "topic:r-version",
+        "topic:random",
         "topic:validation"
       ]
     },
@@ -118,8 +120,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Q-profile and profile-likelihood interval endpoints:** rStats.js solves the defining\n  equations to near double precision. R's interval root search stops at the default\n  `uniroot` absolute tolerance `eps^0.25` (about `1.22e-4`), which can be material for a\n  small lower endpoint. For example, the high-precision PL lower endpoint for the BCG\n  meta-regression fixture is `0.005806634710718457`, while R reports\n  `0.005819022051320988`; the absolute difference is within that stopping tolerance.",
-        "ja": "- **Q-profile と profile likelihood の区間の端:** rStats.js は、区間を決める方程式を倍精度に近い精度まで解きます。\n  R の区間の根の探索は `uniroot` の既定の絶対許容誤差 `eps^0.25` (約 `1.22e-4`) で止まるため、小さい下限では差が\n  目立つことがあります。たとえば BCG のメタ回帰の例では、高い精度で求めた profile likelihood の下限が\n  `0.005806634710718457` で、R は `0.005819022051320988` を返します。差は R の止め方の許容誤差の範囲です。"
+        "en": "- **Q-profile and profile-likelihood interval endpoints:** rStats.js solves the defining\n  equations to near double precision. R's interval root search stops at the default\n  `uniroot` absolute tolerance `eps^0.25` (about `1.22e-4`), which can be material for a\n  small lower endpoint. For example, the high-precision PL lower endpoint for the BCG\n  meta-regression fixture is `0.005806634710718457`, while R reports\n  `0.005819022051320988`; the absolute difference is within that stopping tolerance. The same holds for meta's tau2 intervals (`method.tau.ci` QP, J and BJ), to which meta passes no control (up to 1.21e-4 apart in 1.34.1's checks).",
+        "ja": "- **Q-profile と profile likelihood の区間の端:** rStats.js は、区間を決める方程式を倍精度に近い精度まで解きます。\n  R の区間の根の探索は `uniroot` の既定の絶対許容誤差 `eps^0.25` (約 `1.22e-4`) で止まるため、小さい下限では差が\n  目立つことがあります。たとえば BCG のメタ回帰の例では、高い精度で求めた profile likelihood の下限が\n  `0.005806634710718457` で、R は `0.005819022051320988` を返します。差は R の止め方の許容誤差の範囲です。 meta の tau2 区間 (`method.tau.ci` の QP・J・BJ) も同じです (meta はそこへ control を渡しません。1.34.1 の照合で最大 1.21e-4 の差)。"
       },
       "functions": [
         "uniroot"
@@ -144,7 +146,7 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-meta-log.md, check135-fixmeta-log.md).",
       "tagEdits": {
         "add": [
           "area:meta-analysis"

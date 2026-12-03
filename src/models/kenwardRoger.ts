@@ -260,6 +260,10 @@ function traceProduct(a: Mat, b: Mat): number {
 
 /** Kenward and Roger's denominator df from A1, A2 and the rank ℓ */
 export function krDf(ell: number, A1: number, A2: number): number {
+  // (one row: A1 = A2 = A in exact arithmetic (the matrices are of rank 1), and the formula below reduces to 2 / A; in
+  // floating point its factors 1 − A2 and 1 − c2 B both vanish where A is 1, so that rounding of θ at 1e-16 moved the
+  // df from 2 to 1.86 or NaN (lmer y ~ B + (1 | g) with two groups per level; 1.34.1, experiments/check135-fixemmixed-log.md))
+  if (ell === 1) return 2 / A2;
   const B = (A1 + 6 * A2) / (2 * ell);
   const g = ((ell + 1) * A1 - (ell + 4) * A2) / ((ell + 2) * A2);
   const den = 3 * ell + 2 * (1 - g);

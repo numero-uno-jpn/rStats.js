@@ -216,7 +216,10 @@ function comparisonTable(fits: readonly LmFormulaResult[]): AnovaTable {
     const w = fits[big]!.weights?.[i] ?? 1;
     if (w !== 0) fss += w * ldexp(f, -k) ** 2;
   });
-  const perfect = rss[big]! < 1e-10 * fss;
+  // without residual degrees of freedom in the larger model there is no scale and no F test (F and p NaN, as R), and
+  // no warning on its (necessarily perfect) fit; rss / 0 would make F 0 from a residue of rounding
+  const noScale = rdf[big] === 0;
+  const perfect = !noScale && rss[big]! < 1e-10 * fss;
   const table = fits.map((_, i) => {
     if (i === 0) return [rdf[0]!, back(rss[0]!), NaN, NaN, NaN, NaN];
     const df = rdf[i - 1]! - rdf[i]!;
@@ -227,7 +230,7 @@ function comparisonTable(fits: readonly LmFormulaResult[]): AnovaTable {
     // on the rows of positive weight only (the fits share their weights): rows of weight 0 are not in the residual sums
     // of squares, and one of them made nested columns look otherwise, as in glmAnova (#509)
     const active = (x: readonly (readonly number[])[]) => x.filter((_, r) => (small.weights?.[r] ?? 1) !== 0);
-    let f = df === 0 || !nestedColumns(active(small.x), active(large.x)) ? NaN : ss / df / scale;
+    let f = df === 0 || noScale || !nestedColumns(active(small.x), active(large.x)) ? NaN : ss / df / scale;
     if (f < 0) f = NaN;
     return [rdf[i]!, back(rss[i]!), df, back(ss), f, Number.isNaN(f) ? NaN : upperF(f, Math.abs(df), rdf[big]!)];
   });

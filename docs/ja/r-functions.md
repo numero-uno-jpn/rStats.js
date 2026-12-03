@@ -568,7 +568,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pwr::ES.h()` | `esH` | 2 つの比率の効果量 h |
 | `pwr::ES.w1()` | `esW1` | 適合度検定の効果量 w `sqrt(sum((p1 - p0)^2 / p0))` |
 | `pwr::ES.w2()` | `esW2` | セル確率の行列に対する関連の検定の効果量 w: 行和を r、列和を c として `p0 = r c'`、`sqrt(sum((p - p0)^2 / p0))` |
-| `metafor::escalc()` | `escalc` | 研究ごとの効果量とその標本分散 |
+| `metafor::escalc()` | `escalc` | 研究ごとの効果量と、推定値の分散 (sampling variance) |
 | `effectsize::eta_squared()` | `etaSquared` | 分散分析表の各項のイータ二乗と、非心 F 分布による信頼区間 |
 | `Exact::exact.test()` | `boschlooTest` | 行が独立な 2 つの二項標本である 2 x 2 表に対する Boschloo の正確な無条件検定 |
 | `extractAIC()` | `extractAIC` | モデル選択の規準 (AIC・BIC・Cp) |

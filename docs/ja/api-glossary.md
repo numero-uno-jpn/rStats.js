@@ -906,7 +906,7 @@
 | infinitesimal jackknife | 無限小ジャックナイフ | 新規 (1.4.0)。既存の「ジャックナイフ」に合わせた |
 | heterogeneity | 異質性 | 新規 (1.5.0)。メタアナリシス |
 | between-study variance | 研究間分散 | 新規 (1.5.0)。τ² |
-| sampling variance | 標本分散 | 新規 (1.5.0)。`escalc` の `vi` |
+| sampling variance | 推定値の分散 | 新規 (1.5.0)。`escalc` の `vi`。2026-12-03 に「標本分散」から変更 (標本の分散 = sample variance の「標本分散」と紛れるため。sample variance は「標本分散」のまま)。メタ分析の文書の初出では「推定値の分散 (sampling variance)」と英語を添える |
 | meta-regression | メタ回帰 | 新規 (1.5.0) |
 | moderator | モデレーター | 新規 (1.5.0)。メタ回帰の説明変数 (`mods`) |
 | prediction interval | 予測区間 | 新規 (1.5.0) |

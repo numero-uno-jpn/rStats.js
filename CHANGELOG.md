@@ -7,6 +7,102 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+Comparisons with R on random inputs with random combinations of options (`test/fuzz135-*.test.ts`, the experiments
+`experiments/fuzz135-*.R`), and the errors they found.
+
+### Fixed
+
+- `glmAnova` of a fit from a formula adds whole terms, one row per term with the term's label (`NULL, g, x`), as R's
+  `anova(glm)`; it added the model matrix's columns one by one (`x1, x2, ...`), so a factor of three levels, `poly()` or
+  an interaction gave several rows. A fit from a matrix keeps one row per column. A refit of a smaller model whose first
+  step is invalid starts again from the intercept-only fit.
+- `anova(fit0, fit1)` of `lm` fits where the larger has no residual degrees of freedom: F and p are NaN without a
+  warning, as in R (F was 0 with the warning of an essentially perfect fit).
+- `predict` of a weighted `lm` with `interval: "prediction"` gives R's warning "Assuming constant prediction variance
+  even though model fit is weighted".
+- `glmConfint` no longer throws when a refit of the profile fails, and finds limits where R's are right and it gave NaN
+  (the refits keep the fit's QR tolerance, fall back to the deviance rule, restart from other coefficients and move
+  back towards the estimate); NaN remains only where no restricted fit can be made.
+- `glm` reaches the maximum likelihood fit when the deviance is in tiny units (a response near 1e-8): R's convergence
+  rule, which stops such fits after one iteration far from the maximum, is applied in the units of the deviance.
+- `coxph` uses the formula's `offset()` term (it was ignored), in the fit, the tests, the linear predictor and
+  `coxZph`; `survfitCoxph` of such a fit, and `offset()` with a frailty or `tt()` term, are errors.
+- `coxph` of counting-process data warns "beta may be infinite", as R.
+- `survfitCoxph`'s log-log limits are [1, 1] where the curve is 1 (they were NaN).
+- `survreg` with the gaussian, logistic, t and extreme-value distributions fits a response far from 1 in size (beyond
+  2^±10, from about 2e4) divided by a power of 2; its coefficients were NaN. A fit with an aliased column no longer stops
+  after one iteration below the intercept-only fit.
+- `rma`: `test: "knha"` no longer truncates the Knapp-Hartung factor at 1 (that is metafor's `"adhoc"`); with `test`
+  `"t"` or `"knha"` and several tested coefficients `QM` is the F statistic (the Wald statistic over m); `H2` of
+  equal-effects models is `QE / (k - p)` (not truncated at 1), and `I2` is 0 when k = p.
+- `rma`: the Sidik-Jonkman estimator with moderators starts from the variance of the estimates about their unweighted
+  mean, and the Hunter-Schmidt estimator with the small-sample correction uses k / (k - p), as metafor; redundant
+  moderator columns are dropped before the number of coefficients is compared with k, and a random-effects model with
+  as many coefficients as estimates is an error, as metafor.
+- `rma`: a Fisher scoring step of ML and REML that would go below 0 is halved unless the maximum is at 0 (it could stop
+  at 0 far from the maximum when a study variance is tiny).
+- `confintRma`: profile likelihood intervals of fits by estimators other than REML use the ML likelihood; an empty
+  Q-profile set is [0, 0] with `ci.null` true, as R (the upper bound was NaN). `predictRma`: Riley's prediction
+  interval with k - p - 1 = 0 uses the t quantile on 1 df (it was NaN). `regtest` with `model: "lm"` no longer fails at
+  variances near 1e-9.
+- `escalc`: RR, OR, RD and PETO recode ±Inf to NaN with metafor's warning; SMD values above 2 in absolute value give
+  metafor's warning. `rmaMh`, `rmaPeto`: the warning on the tables left out, and degenerate heterogeneity statistics
+  as metafor.
+- `metaprop`, `metamean`, `metarate`: by default no test of the pooled values (statistic and p-value NaN), as meta's
+  `null.effect = NA`; they were tested against 0 on the scale of `sm`. The new option `nullEffect` gives the test.
+- `metabin`: meta's warning on `QCochrane` with another method or estimator; with `sm: "RR"` studies with all events in
+  both groups are kept, as meta; no tau2 interval with Mantel-Haenszel and DerSimonian-Laird; the seTE of a study left
+  out is Inf for OR by Mantel-Haenszel or the inverse variance, as meta (it was NaN).
+- `metabias`: Thompson's test fits the meta-regression with the meta-analysis's tau2 estimator; Begg's test corrects
+  the variance of Kendall's S for ties.
+- The Jackson and Biggerstaff-Jackson tau2 intervals of meta's functions, `metainf` and `metacum` are much faster (a
+  call took up to 10 s); the generalised Q interval leaves out the zero eigenvalue (two studies: the closed form).
+- `emmeans`, `refGrid`, `jointTests`: the option `regrid` regrids the reference grid before the averaging, as R (it
+  was accepted and ignored). `regrid`: a non-estimable row no longer makes every standard error NaN, a value outside
+  the new scale's domain is NA, and the back-transformed estimate is named `response`.
+- `emtrends` with `maxDegree > 1`: one row per degree (the factor `degree`, a `by` variable) at R's points; the trends
+  were averaged over the degrees.
+- `emmSummary`: R's annotations (the note that contrasts are still on the link scale, the adjustment's "varying numbers
+  of tests" and "for 1 tests", no Scheffé note of rank 1, the averaging note) and the column `null` only where the
+  back-transformed null is not 0.
+- `contrast`: `del.eff` of a single mean is NaN (it was the mean itself). `emmeans` with `weights: "flat"`: a row that
+  is not averaged keeps its prediction in a cell without data (it was NaN).
+- `jointTests`: a factor whose complement in a term is not a model term is tested by its levels (`A:x` of
+  `y ~ A + B + A:x`); a term with a non-estimable part is tested on its estimable part (note `e`) instead of being left
+  out.
+- `emmeans` of an `lmer` or `glmer` fit with dropped columns: cells that are not estimable are NaN.
+- `lmer`: nearly collinear fixed-effects columns (an intercept and a covariate near 1000) no longer make the fit fail;
+  a minimum on the boundary is compared with the minimisation from lme4's start, which can be lower.
+- `glmer`: a warning when the fitted means reach 0 or 1 (separated data). `kenwardRoger`: the df of a single row is
+  exact (2 / A₂; the general formula gave 1.86 or NaN for 2).
+- `aov` with an `Error()` term whose treatment part has a call that is not also inside `Error()` (`factor(conc)`,
+  `log(c)`) no longer fails with "object 'factor(conc)' not found".
+- `smoothSpline(cv: true)` with tied x gives R's warning "cross-validation with non-unique 'x' values seems doubtful".
+- `qt(Math.log(0.5), df, { logP: true })` is 0, as R (it was -4.9e-17, the wrong sign).
+- `dpois`, `dbinom`, `dgeom` and `dnbinom` round an x within the integer tolerance half to even, as R (half up before).
+- `psmirnov(q, sizes, { exact: false })` is 1 (upper tail 0) for q above 1, where D cannot be; the limiting
+  distribution alone gave 0.965 at q = 1.5.
+- `qsmirnov` with ties (`z`) takes its answer from the whole lattice i/m − j/n, as R; it searched only the values D can
+  take given `z`.
+- `lowess` keeps an exact fit (three points with `f = 1`): the robustness iterations stop when every residual is
+  rounding residue of the scale of y, which decided the weights by chance.
+
+### Documentation
+
+- **Demo wording:** the example cards and the Compare with R tab say what is compared: each example's JavaScript run
+  with rStats.js in the browser against the values R computed beforehand (demo/r-results.json), with the largest
+  relative error and the tolerance it must be within; a card with a looser tolerance gives the reason after a lead,
+  a closed "How to read a card" explains the parts and the labels, and the labels explain themselves on hover. The
+  Compare with R table has a tolerance column and gives the date of R's values in the page's language.
+- **Demo:** long example titles show their name and, after the colon, the detail in smaller text; version numbers are
+  left out of titles. The Plot data tab says where R's values come from, names its table's columns, and gives the
+  example data sets' names in Japanese. The link to a local build is offered only on a local host.
+- **Japanese:** the demo's Japanese text is in the polite style throughout, with the names of people in Latin letters
+  as in the glossary; "sampling variance" (metafor's `vi`) is now 推定値の分散 in the glossary, the API reference, the
+  demo, README.ja.md and the differences document, so that it is not confused with the sample variance (標本分散).
+
 ## 1.34.0 - 2026-12-03
 
 The results of a check of the whole repository: every export compared with R or a reference, R's warnings in every

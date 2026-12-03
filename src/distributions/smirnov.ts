@@ -73,6 +73,9 @@ export function psmirnov(q: number | readonly number[], sizes: readonly number[]
   const one = (d: number): number => {
     let p: number;
     if (Number.isNaN(d)) p = NaN;
+    // D is at most 1: beyond it P(D < q) is 1 also for the limiting form (R's; the limit alone gave 0.965 at q = 1.5 for
+    // sizes 1 and 9, 1.34.1's fuzz135-descdist)
+    else if (options.exact === false && d > 1) p = lower ? 1 : 0;
     else if (options.exact === false) {
       const x = Math.sqrt((m * n) / (m + n)) * d;
       if (alternative === "two.sided") p = pkolmogorovLimit(x, lower);
@@ -122,18 +125,16 @@ export function qsmirnov(p: number | readonly number[], sizes: readonly number[]
   const [m, n] = checkSizes(sizes, "qsmirnov");
   const alternative = checkAlternative(options.alternative, "qsmirnov");
   const N = m + n;
-  let observed: boolean[] | undefined;
-  if (options.z !== undefined) {
-    if (options.z.length !== N) throw new RangeError("qsmirnov: 'z' must have m + n values");
-    const zs = [...options.z].sort((a, b) => a - b);
-    observed = Array.from({ length: N + 1 }, (_, s) => s > 0 && s < N && zs[s]! !== zs[s - 1]!);
-  }
-  // the support on the integer scale i n - j m (the statistic times m n), 0 included (the start of every path)
+  if (options.z !== undefined && options.z.length !== N) throw new RangeError("qsmirnov: 'z' must have m + n values");
+  // the candidates on the integer scale i n - j m (the statistic times m n), 0 included (the start of every path): the
+  // whole lattice also with ties in z, as R (the distribution given z puts no mass on some of them, but the quantile is
+  // the smallest lattice value q with P(D < q) >= p; limiting the candidates to the values D can take given z gave 0.5
+  // for p = 0.01 where R gives 0.25, 1.34.1's fuzz135-descdist)
   const support = new Set<number>([0]);
   for (let i = 0; i <= m; i++) {
     for (let j = 0; j <= n; j++) {
       const s = i + j;
-      if (s === 0 || s >= N || (observed !== undefined && !observed[s])) continue;
+      if (s === 0 || s >= N) continue;
       const diff = i * n - j * m;
       const v = alternative === "two.sided" ? Math.abs(diff) : alternative === "greater" ? diff : -diff;
       if (v > 0) support.add(v);

@@ -2,9 +2,10 @@
 // comparison of several fits, with the chi-squared (likelihood ratio), F, Rao score and Cp columns.
 //
 // Written for rStats.js (no ported code) from oracle/glm-behaviour.md and R's help pages (?anova.glm,
-// ?stat.anova) and McCullagh and Nelder (1989). Each column of x is one term (x1, x2, ...). The score statistic of a
-// smaller model against a larger one is computed from the working residuals and working weights of the smaller
-// model's fit, regressed by weighted least squares on the larger model's matrix.
+// ?stat.anova) and McCullagh and Nelder (1989). The terms of a formula are added in order (for a fit from a matrix,
+// each column of x is one term, x1, x2, ...). The score statistic of a smaller model against a larger one is computed
+// from the working residuals and working weights of the smaller model's fit, regressed by weighted least squares on
+// the larger model's matrix.
 
 import { pf1 } from "../distributions/f.js";
 import { pgamma1 } from "../distributions/gamma.js";
@@ -49,7 +50,10 @@ export interface GlmAnovaOptions {
 export interface GlmAnovaResult {
   /** Column names, such as `"Df"`, `"Deviance"`, `"Resid. Df"`, `"Resid. Dev"`, `"Pr(>Chi)"`. */
   colNames: string[];
-  /** Row names: `"NULL"`, `"x1"`, ... for one fit; `"1"`, `"2"`, ... for a comparison. */
+  /**
+   * Row names: `"NULL"` and the formula's term labels for one fit from a formula (`"x1"`, `"x2"`, ... for one from a
+   * matrix: one row per column); `"1"`, `"2"`, ... for a comparison.
+   */
   rowNames: string[];
   /** One array per row; NaN where R leaves the cell empty (NA). */
   table: number[][];
@@ -75,7 +79,21 @@ interface Row {
  * (#178)
  */
 function rowOf(model: GlmModel, cols: number[], warnings: Warnings): Row {
-  const { fit, w } = refit(model, cols, warnings, { start: undefined });
+  let refitted: ReturnType<typeof refit>;
+  const own = new Warnings();
+  try {
+    refitted = refit(model, cols, own, { start: undefined });
+    own.list.forEach((m) => warnings.add(m));
+  } catch (e) {
+    // The first step from the family's start gave no valid linear predictor for the smaller model (BUG-models-7 of
+    // 1.34.1: Gamma's inverse link, x1 near 1e8 alone). Started instead from the intercept-only fit, a valid point of
+    // the smaller model (the other coefficients 0), from which an invalid step is halved back
+    const intercept = model.intercept ? cols.indexOf(0) : -1;
+    if (!(e instanceof Error) || !/no valid set of coefficients/.test(e.message) || intercept < 0) throw e;
+    const b0 = refit(model, [0], new Warnings(), { start: undefined }).fit.coefficients[0]!;
+    refitted = refit(model, cols, warnings, { start: cols.map((_, j) => (j === intercept ? b0 : 0)) });
+  }
+  const { fit, w } = refitted;
   const nOk = w.filter((v) => v > 0).length;
   return { dfRes: nOk - fit.rank, dev: fit.deviance, fit, x: model.x.map((r) => cols.map((j) => r[j]!)), intercept: model.intercept };
 }
@@ -116,7 +134,7 @@ export function glmAnova(fits: GlmResult | readonly GlmResult[], options: GlmAno
   // it are then brought back by 4^-s, and Cp is formed in the original units below)
   const user = options.dispersion === undefined ? undefined : scaledDispersion(options.dispersion, k);
   const shift = user?.s ?? 0;
-  const table = glmAnovaScaled(list, Array.isArray(fits) && list.length > 1, { ...options, ...(user === undefined ? {} : { dispersion: user.m }) }, shift);
+  const table = glmAnovaScaled(list, Array.isArray(fits) && list.length > 1, { ...options, ...(user === undefined ? {} : { dispersion: user.m }) }, shift, termsOf(given[0]!));
   if (k === 0 && shift === 0) return reported("glmAnova", table, ...given);
   const squared = new Set(["Deviance", "Resid. Dev", "Rao", "Cp"]);
   const cols = table.colNames.map((c) => squared.has(c));
@@ -132,7 +150,19 @@ export function glmAnova(fits: GlmResult | readonly GlmResult[], options: GlmAno
   return reported("glmAnova", { ...table, table: scaledBack }, ...given);
 }
 
-function glmAnovaScaled(list: readonly GlmResult[], compare: boolean, options: GlmAnovaOptions, shift = 0): GlmAnovaResult {
+/**
+ * The terms of a fit from a formula: the term of each column of the model matrix (0 for the intercept) and the terms'
+ * labels; undefined for a fit from a matrix (one term per column)
+ */
+function termsOf(fit: GlmResult): { assign: readonly number[]; labels: readonly string[] } | undefined {
+  const f = fit as GlmResult & { assign?: number[]; termLabels?: string[] };
+  const p = fit.model.x[0]?.length ?? 0;
+  if (f.assign === undefined || f.termLabels === undefined || f.assign.length !== p) return undefined;
+  return { assign: f.assign, labels: f.termLabels };
+}
+
+function glmAnovaScaled(list: readonly GlmResult[], compare: boolean, options: GlmAnovaOptions, shift = 0,
+  terms?: { assign: readonly number[]; labels: readonly string[] }): GlmAnovaResult {
   const warnings = new Warnings();
   const first = list[0]!;
   const fam = makeFamily(first.model.familySpec);
@@ -156,9 +186,16 @@ function glmAnovaScaled(list: readonly GlmResult[], compare: boolean, options: G
   if (!compare) {
     const fit = first;
     const model = fit.model;
-    const nTerms = model.x.length > 0 ? model.x[0]!.length - (model.intercept ? 1 : 0) : 0;
-    const base = model.intercept ? [0] : [];
-    const colsOf = (k: number) => [...base, ...Array.from({ length: k }, (_, j) => j + base.length)];
+    // A fit from a formula adds its terms in order, each with all its columns (a factor of k levels, poly(), an
+    // interaction: one row of k - 1, 2, ... degrees of freedom, as R's anova.glm; BUG-models-1 of 1.34.1 added the
+    // columns one at a time); a fit from a matrix adds the columns one at a time (rows x1, x2, ...)
+    const nTerms = terms !== undefined ? terms.labels.length : model.x.length > 0 ? model.x[0]!.length - (model.intercept ? 1 : 0) : 0;
+    const base = terms !== undefined ? terms.assign.flatMap((a, j) => (a === 0 ? [j] : [])) : model.intercept ? [0] : [];
+    const colsOf = (k: number) =>
+      terms !== undefined
+        ? [...base, ...terms.assign.flatMap((a, j) => (a >= 1 && a <= k ? [j] : []))]
+        : [...base, ...Array.from({ length: k }, (_, j) => j + base.length)];
+    const nameOf = (k: number) => (terms !== undefined ? terms.labels[k - 1]! : `x${k}`);
     const fitRows: (Row | undefined)[] = [];
     // the refits with the first k terms; the last is the fit itself
     for (let k = 0; k <= nTerms; k++) {
@@ -168,7 +205,7 @@ function glmAnovaScaled(list: readonly GlmResult[], compare: boolean, options: G
       else fitRows.push(undefined);
     }
     rows.push({ name: "NULL", dfRes: fit.dfNull, dev: fit.nullDeviance });
-    for (let k = 1; k <= nTerms; k++) rows.push({ name: `x${k}`, dfRes: fitRows[k]!.dfRes, dev: fitRows[k]!.dev });
+    for (let k = 1; k <= nTerms; k++) rows.push({ name: nameOf(k), dfRes: fitRows[k]!.dfRes, dev: fitRows[k]!.dev });
     df = rows.map((r, i) => (i === 0 ? NaN : rows[i - 1]!.dfRes - r.dfRes));
     devDiff = rows.map((r, i) => (i === 0 ? NaN : Math.max(rows[i - 1]!.dev - r.dev, 0)));
     if (test === "Rao") score = rows.map((_, i) => (i === 0 ? NaN : rao(fitRows[i - 1]!, fitRows[i]!)));

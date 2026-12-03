@@ -187,6 +187,8 @@ export interface DesignOptions extends Omit<ModelMatrixOptions, "contrasts"> {
   intercept?: boolean;
   /** More variables whose missing values drop rows (the rest of the formula, for the error model of aov) */
   extraVariables?: readonly string[];
+  /** The part of the formula whose calls among `extraVariables` are evaluated (the treatment part, for aov) */
+  extraCallsRhs?: FormulaNode;
   /**
    * The variables a name of `contrasts` may refer to without the warning that it is absent (default: the variables
    * of the whole formula, the response included; lmer passes those of the fixed-effects part, aov with Error() those
@@ -269,6 +271,12 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
   const frameNames = [...terms.variables, ...(options.extraVariables ?? []).filter((v) => !terms.variables.includes(v))];
   // the calls of the formula (log(x), poly(x, 2), offset(...), a response log(y), ...), evaluated on the data
   const calls = formulaCalls(parsed, rhs);
+  // the calls among the extra variables (the error model of aov: `factor(conc)` or `log(c)` of the treatment part,
+  // whose missing values drop rows too) are evaluated from the whole formula (1.34.1's fuzz135-realdata: "object
+  // 'factor(conc)' not found")
+  if (options.extraCallsRhs !== undefined) {
+    for (const [name, call] of formulaCalls({ ...parsed, rhs: options.extraCallsRhs }, options.extraCallsRhs)) if (!calls.has(name)) calls.set(name, call);
+  }
   for (const name of [...calls.keys()]) if (!frameNames.includes(name)) calls.delete(name);
   const evaluated = calls.size === 0 ? undefined : evaluateCalls(calls, data, options.formulaState);
   const frameData = evaluated?.data ?? data;

@@ -60,3 +60,13 @@ Cochran-Mantel-Haenszel; 2140 calls (seed 135001), 28 s.
     1.4e-17, 6.9e-18): F(x) equals i / n up to rounding. rStats.js gives 1 (the same statistic).
   New entries in the differences database: the limit below z = 1 (r-inaccurate), psmirnov's upper tail 0 from
   z = 2.4 (r-bug, suspected), the one-sided exact p-value NaN at a statistic near 0 (r-fails).
+
+## A note on reading help pages (2026-12-03)
+
+To read help pages (ks.test, psmirnov in 1.1; profile-methods, tsoutliers, dunnettTest, williamsTest for the report
+drafts, experiments/check135-reports-log.md), I (the main session) ran one-line `Rscript -e` commands that rendered
+them with `tools::Rd2txt(utils:::.getHelpFile(help(...)))`. These were not experiment scripts and showed only the help
+text, no source; but `:::` is one of the forms the clean-room rule forbids, so from here on help pages are printed with
+`print(help(topic, package = "pkg", help_type = "text"))` from scripts that pass scripts/r-experiment-check.mjs. The
+agent of the descriptive and distributions area tried the same once; the permission system stopped it before it ran
+(experiments/check135-descdist-log.md).

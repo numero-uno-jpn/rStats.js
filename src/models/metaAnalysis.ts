@@ -423,7 +423,11 @@ function weightedFitCore(y: number[], v: number[], X: number[][], tau2: number) 
   const sumWeightSquaredNorm = weights.reduce((s, z) => s + z * z, 0);
   const mlInfo = 0.5 * sumWeightSquaredNorm;
   const logdetNorm = xtwx.length === 1 ? Math.log(xtwx[0]![0]!) : Math.log(Math.abs(determinantSmall(xtwx)));
-  const logLik = -0.5 * (variance.reduce((s, z) => s + Math.log(z), 0) + logdetNorm - p * Math.log(minVariance) + qe);
+  const sumLogVariance = variance.reduce((s, z) => s + Math.log(z), 0);
+  const logLik = -0.5 * (sumLogVariance + logdetNorm - p * Math.log(minVariance) + qe);
+  // the ML log-likelihood (without the constant), for the profile likelihood intervals of fits by ML and by the
+  // estimators that are not likelihood-based
+  const mlLogLik = -0.5 * (sumLogVariance + qe);
   const cov = covNorm.map((row) => row.map((z) => z * minVariance));
   const se = covNorm.map((row, i) => Math.sqrt(Math.max(0, row[i]!)) * Math.sqrt(minVariance));
   const sdN = covNorm.map((row, i) => Math.sqrt(Math.max(0, row[i]!)));
@@ -450,6 +454,7 @@ function weightedFitCore(y: number[], v: number[], X: number[][], tau2: number) 
     mlScore,
     mlInfo,
     logLik,
+    mlLogLik,
     sumWeightsNorm: sumWeights,
     sumWeightSquaredNorm,
   };
@@ -499,7 +504,7 @@ function tau2StandardError(
   if (method === "DL" || method === "HS" || method === "HSk") {
     const numerator = Math.sqrt(2 * tracePVPV(base.P, V));
     const denominator =
-      method === "DL" ? base.tracePNorm : method === "HS" ? base.sumWeightsNorm : (base.sumWeightsNorm * (k - 1)) / k;
+      method === "DL" ? base.tracePNorm : method === "HS" ? base.sumWeightsNorm : (base.sumWeightsNorm * df) / k;
     return denominator > 0 ? numerator / denominator : NaN;
   }
   if (method === "HE") {
@@ -507,8 +512,7 @@ function tau2StandardError(
     return df > 0 ? Math.sqrt(2 * tracePVPV(unweighted.P, V)) / df : NaN;
   }
   if (method === "SJ") {
-    const unweighted = weightedFit(y, Array(k).fill(1), X, 0),
-      initial = unweighted.residuals.reduce((s, z) => s + z * z, 0) / k;
+    const initial = sjCrudeStart(y);
     if (!(initial > 0) || df <= 0) return NaN;
     const initialFit = weightedFit(y, v, X, initial);
     return ((initial / df) * Math.sqrt(2 * tracePVPV(initialFit.P, V))) / initialFit.minVariance;
@@ -516,6 +520,18 @@ function tau2StandardError(
   // First-order delta method for Q(tau^2)=df. The normalized weights avoid forming w_i^2.
   const denominator = fit.residuals.reduce((s, z, i) => s + fit.weights[i]! * fit.weights[i]! * z * z, 0);
   return denominator > 0 && df > 0 ? (Math.sqrt(2 * df) * fit.minVariance * fit.minVariance) / denominator : NaN;
+}
+/**
+ * The crude start of the Sidik-Jonkman estimator, sum (yi - mean(yi))^2 / k about the unweighted mean of the estimates,
+ * also with moderators (1.34.1, BUG-meta-4: the residual sum of squares of the moderators' least squares fit before).
+ * Sidik and Jonkman (2005b, 2007) define it for the model without moderators; the papers' extension to moderators could
+ * not be checked (experiments/check135-fixmeta-log.md), so it is metafor's (experiments/check135-meta-probe1.R, C: equal
+ * to R's tau2 to all digits in 4 cases).
+ */
+function sjCrudeStart(y: readonly number[]): number {
+  const k = y.length,
+    mean = y.reduce((s, z) => s + z, 0) / k;
+  return y.reduce((s, z) => s + (z - mean) * (z - mean), 0) / k;
 }
 function tauEstimate(y: number[], v: number[], X: number[][], method: MetaMethod, control: RmaControl) {
   const k = y.length,
@@ -529,13 +545,14 @@ function tauEstimate(y: number[], v: number[], X: number[][], method: MetaMethod
   if (method === "DL") return base.tracePNorm > 0 ? Math.max(0, (base.qeScaled - df * base.minVariance) / base.tracePNorm) : 0;
   if (method === "HS") return Math.max(0, (base.qeScaled - k * base.minVariance) / base.sumWeightsNorm);
   if (method === "HSk")
-    return Math.max(0, ((k / (k - 1)) * base.qeScaled - k * base.minVariance) / base.sumWeightsNorm);
+    // the small-sample correction k / (k - p) (1.34.1, BUG-meta-5: k / (k - 1) also with moderators)
+    return Math.max(0, ((k / df) * base.qeScaled - k * base.minVariance) / base.sumWeightsNorm);
   const unweighted = weightedFit(y, Array(k).fill(1), X, 0);
   const raw = unweighted.residuals.reduce((s, z) => s + z * z, 0);
   const he = Math.max(0, (raw - v.reduce((s, z, i) => s + unweighted.P[i]![i]! * z, 0)) / Math.max(1, df));
   if (method === "HE") return he;
   if (method === "SJ") {
-    const initial = raw / k;
+    const initial = sjCrudeStart(y);
     const fit = weightedFit(y, v, X, initial);
     const a = v.map((z) => initial / (z + initial));
     return Math.max(0, a.reduce((s, z, i) => s + z * fit.residuals[i]! * fit.residuals[i]!, 0) / Math.max(1, df));
@@ -564,7 +581,17 @@ function tauEstimate(y: number[], v: number[], X: number[][], method: MetaMethod
     const score = method === "REML" ? fit.score : fit.mlScore;
     const information = method === "REML" ? 0.5 * fit.traceP2Norm : fit.mlInfo;
     if (!(information > 0) || !Number.isFinite(information)) return tau2;
-    const next = Math.max(0, tau2 + (stepadj * score) / information);
+    // a step below 0: to 0 where the likelihood decreases from 0 (the maximum on the boundary, as before), otherwise
+    // step halving (Jennrich and Sampson 1976; ?rma.uni) (1.34.1, BUG-meta-9: the step was always clamped at 0, and
+    // the step from 0 was then below the threshold where a study variance is tiny, so the iteration stopped at 0 far
+    // from the maximum). metafor halves in both cases, so at the boundary its tau2 stops at the rounding level (1e-14)
+    let step = (stepadj * score) / information;
+    if (tau2 + step < 0) {
+      const at0 = weightedFit(y, v, X, 0);
+      if ((method === "REML" ? at0.score : at0.mlScore) <= 0) step = -tau2;
+      else for (let h = 0; h < 1100 && tau2 + step < 0; h++) step /= 2;
+    }
+    const next = Math.max(0, tau2 + step);
     if (!Number.isFinite(next)) return tau2;
     if (Math.abs(next - tau2) < threshold) return next;
     tau2 = next;
@@ -604,7 +631,11 @@ export function buildDesign(
   mods: RmaOptions["mods"],
   intercept: boolean,
   data?: DataFrame,
+  dropFirst = false,
 ): { x: number[][]; names: string[]; warnings: string[]; info?: FormulaModelInfo; dropped?: boolean } {
+  // dropFirst (rma): the redundant columns are dropped before the number of coefficients is compared with k, as
+  // metafor's rma.uni (1.34.1, BUG-meta-6: two studies and "~ x + g" with redundant columns fit with EE); rma checks
+  // k against the coefficients kept. rma.mv and rma.glmm keep the check on the columns given.
   let rows: number[][],
     names: string[] = [],
     explicitNames = false,
@@ -617,7 +648,7 @@ export function buildDesign(
     rows = d.x;
     names = d.colNames.map((n) => (n === "(Intercept)" ? "intrcpt" : n));
     if (d.frame.rows.length !== k) throw new RangeError("variable lengths differ between yi and mods");
-    if (rows[0]!.length > k)
+    if (!dropFirst && rows[0]!.length > k)
       throw new Error("Number of parameters to be estimated is larger than the number of observations.");
     const keep = independentColumnIndices(rows);
     // the formula's information for emmprep (the reference grids of emmeans)
@@ -686,7 +717,7 @@ export function buildDesign(
     rows = rows.map((r) => [1, ...r]);
     names = ["intrcpt", ...names];
   }
-  if (rows[0]!.length > k)
+  if (!dropFirst && rows[0]!.length > k)
     throw new Error("Number of parameters to be estimated is larger than the number of observations.");
   const keep = independentColumnIndices(rows),
     dropped = keep.length < rows[0]!.length;
@@ -822,6 +853,7 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
   if (data.some((x) => x!.length !== n)) throw new RangeError("variable lengths differ");
   const yi: number[] = [],
     vi: number[] = [];
+  let infinite = false;
   for (let i = 0; i < n; i++) {
     let y = NaN,
       v = NaN;
@@ -911,16 +943,30 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
         const det = ddSub(twoProd(an, dn), twoProd(bn, cn)),
           oe = ((det[0] + det[1]) / ns) * scale;
         const V = (ab / ns) * (cd / ns) * m1 * scale * ((m2 * scale) / (N - 1));
-        y = V > 0 ? oe / V : NaN;
-        v = V > 0 ? 1 / V : NaN;
+        // (V = 0, a table without events or non-events: 1 / V = Inf, recoded to NA below with metafor's warning)
+        y = oe / V;
+        v = 1 / V;
       } else {
         y = crossProductRatio(a, b, c, d, "RD");
         v = invScale * ((an * bn) / (ab * ab * ab) + (cn * dn) / (cd * cd * cd));
+      }
+      // a zero cell without a correction: +-Inf recoded to NA with metafor's warning, as for IRR, IRD, PLO and IRLN
+      // (1.34.1, BUG-meta-7: +-Inf were returned without the warning)
+      if (!Number.isFinite(v) || !Number.isFinite(y)) {
+        if (Math.abs(y) === Infinity || Math.abs(v) === Infinity) infinite = true;
+        y = NaN;
+        v = NaN;
       }
     }
     yi.push(y);
     vi.push(v);
   }
+  if (infinite) warnings.push("Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.");
+  if (measure === "SMD" && yi.some((z) => Math.abs(z) > 2))
+    // metafor's note on Cohen's d near the standard errors (1.34.1, BUG-meta-8)
+    warnings.push(
+      "One or more SMD values are unusually large (i.e., abs(yi) > 2).\nMaybe SEs were used in place of SDs to compute them?",
+    );
   return reported("escalc", { yi, vi, measure, warnings });
 }
 
@@ -1097,14 +1143,18 @@ export function rma(
     test = opts.test ?? "z",
     level = opts.level ?? 95,
     intercept = opts.intercept ?? true;
-  const built = buildDesign(y.length, opts.mods, intercept, opts.data),
+  const built = buildDesign(y.length, opts.mods, intercept, opts.data, true),
     X = built.x;
   const p = X[0]!.length,
     k = y.length,
     df = k - p,
     hasIntercept = built.names[0] === "intrcpt" || (!intercept && X.every((r) => r[0] === 1));
   if (p === 0) throw new RangeError("the model must contain at least one coefficient");
-  if (k < p) throw new Error("Number of parameters to be estimated is larger than the number of observations.");
+  // as many coefficients as estimates with moderators leave nothing to estimate tau2 from: metafor's error for every
+  // estimator of tau2 (1.34.1, BUG-meta-6: rStats.js returned a fit with tau2 0); the equal-effects models fit (QE 0,
+  // I2 0, H2 1), and so does one study without moderators (tau2 0, as metafor)
+  if (k < p || (k === p && p > 1 && !["EE", "FE"].includes(opts.method ?? "REML")))
+    throw new Error("Number of parameters to be estimated is larger than the number of observations.");
   if (!(level > 0 && level < 100)) throw new RangeError("level must be between 0 and 100");
   if (!["EE", "FE", "DL", "HE", "HS", "HSk", "SJ", "ML", "REML", "EB", "PM"].includes(method))
     throw new RangeError(`unknown method '${method}'`);
@@ -1142,7 +1192,9 @@ export function rma(
           method,
           opts.control ?? {},
         );
-  const kh = test === "knha" && df > 0 ? Math.max(1, fit.qe / df) : 1;
+  // Knapp and Hartung's factor s2 = QE(tau2) / (k - p) as it is, also below 1, as metafor's test = "knha" (1.34.1,
+  // BUG-meta-1: it was truncated at 1, which is metafor's test = "adhoc")
+  const kh = test === "knha" && df > 0 ? fit.qe / df : 1;
   const covariance = fit.cov.map((row) => row.map((z) => z * kh));
   const se = fit.se.map((z) => z * Math.sqrt(kh));
   const stat = fit.beta.map((b, i) => b / se[i]!);
@@ -1166,13 +1218,18 @@ export function rma(
     } catch {
       qm = NaN;
     }
-    qmp = test === "z" ? pchisq(qm, m, { lowerTail: false }) : pf(qm / m, m, df, { lowerTail: false });
+    // with the t (and knha) test QM is the F statistic, the Wald statistic over m, as metafor (1.34.1, BUG-meta-2: it
+    // was the Wald statistic, its p-value the F test's)
+    if (test !== "z") qm /= m;
+    qmp = test === "z" ? pchisq(qm, m, { lowerTail: false }) : pf(qm, m, df, { lowerTail: false });
   }
   const residualPrecision = baseFit.tracePNorm;
   const vtilde = df > 0 ? (df * baseFit.minVariance) / residualPrecision : 0;
+  // equal effects: I2 = (QE - df) / QE at least 0 and H2 = QE / df (not truncated at 1), with df = 0 I2 0 and H2 1, as
+  // metafor (1.34.1, BUG-meta-3: H2 was truncated at 1, and I2 was 100 for a QE at the rounding level with k = p)
   const I2 =
     method === "EE" || method === "FE"
-      ? baseFit.qe > 0
+      ? df > 0 && baseFit.qe > 0
         ? 100 * Math.max(0, (baseFit.qe - df) / baseFit.qe)
         : 0
       : tau2 === 0
@@ -1181,7 +1238,7 @@ export function rma(
   const H2 =
     method === "EE" || method === "FE"
       ? df > 0
-        ? Math.max(1, baseFit.qe / df)
+        ? baseFit.qe / df
         : 1
       : tau2 === 0
         ? 1
@@ -1258,11 +1315,14 @@ export function confintRma(
   };
   /** Fixed display settings: the number of digits for each kind of output. */
   digits: Record<string, string>;
-  /** A fixed flag, always false here. */
+  /**
+   * True when the Q-profile confidence set is empty (both bounds below 0, reported as [0, 0]), as metafor; otherwise
+   * false (before 1.34.1 always false).
+   */
   "ci.null": boolean;
-  /** A fixed display setting for the sign of the lower bound, always the empty string. */
+  /** The display sign of the lower bound: "<" for an empty Q-profile set (as metafor), otherwise the empty string. */
   "lb.sign": string;
-  /** A fixed display setting for the sign of the upper bound, always the empty string. */
+  /** The display sign of the upper bound: "<" for an empty Q-profile set (as metafor), otherwise the empty string. */
   "ub.sign": string;
   /** A fixed setting for the smallest tau^2, always "0". */
   "tau2.min": string;
@@ -1277,7 +1337,8 @@ export function confintRma(
   const fit = weightedFit(object.yi, object.vi, object.mods, object.tau2),
     df = object.k - object.mods[0]!.length;
   let lo = 0,
-    hi = NaN;
+    hi = NaN,
+    empty = false;
   if (type === "QP") {
     const base = weightedFit(object.yi, object.vi, object.mods, 0);
     const qUpper = qchisq(1 - alpha / 2, df),
@@ -1286,11 +1347,21 @@ export function confintRma(
     const qAt = (t: number) => weightedFit(object.yi, object.vi, object.mods, t).qe;
     const start = object.tau2 > 0 ? object.tau2 : base.minVariance;
     lo = qAtZero <= qUpper ? 0 : upperRoot((t) => qAt(t) - qUpper, start);
-    hi = qAtZero <= qLower ? NaN : upperRoot((t) => qAt(t) - qLower, start);
+    // Q(0) at or below the lower quantile: both bounds below 0, the confidence set is empty (?confint.rma: "the null/
+    // empty set ... or a confidence interval with bounds [0,0]"); [0, 0] as metafor (1.34.1, NEW-meta-6: the upper
+    // bound was NaN)
+    empty = qAtZero <= qLower;
+    hi = empty ? 0 : upperRoot((t) => qAt(t) - qLower, start);
   } else {
     const cutoff = qchisq(level / 100, 1);
-    const ll = (t: number) => weightedFit(object.yi, object.vi, object.mods, t).logLik;
-    const target = (t: number) => 2 * (fit.logLik - ll(t)) - cutoff;
+    // the REML likelihood for a REML fit, the ML likelihood for every other (as metafor: for the moment and other
+    // estimators the ML likelihood relative to its value at the fit's estimate, experiments/check135-meta-probe2.R F;
+    // 1.34.1, BUG-meta-11: the REML likelihood was used for every fit)
+    const reml = object.method === "REML";
+    const llOf = (f: ReturnType<typeof weightedFit>) => (reml ? f.logLik : f.mlLogLik);
+    const ll = (t: number) => llOf(weightedFit(object.yi, object.vi, object.mods, t));
+    const llHat = llOf(fit);
+    const target = (t: number) => 2 * (llHat - ll(t)) - cutoff;
     if (object.tau2 > 0) {
       // If tau²=0 is inside the likelihood-ratio confidence set, the lower
       // endpoint is the boundary itself, not a root between 0 and the estimate.
@@ -1327,9 +1398,10 @@ export function confintRma(
       rows: labels.map((_, i) => ({ estimate: est[i]!, "ci.lb": low[i]!, "ci.ub": up[i]! })),
     },
     digits: { est: "4", se: "4", test: "4", pval: "4", ci: "4", var: "4", sevar: "4", fit: "4", het: "4" },
-    "ci.null": false,
-    "lb.sign": "",
-    "ub.sign": "",
+    // (the empty set: metafor's ci.null TRUE and "<" signs, experiments/check135-fixmeta-probe1.R)
+    "ci.null": empty,
+    "lb.sign": empty ? "<" : "",
+    "ub.sign": empty ? "<" : "",
     "tau2.min": "0",
     warnings: object.warnings.slice(),
   };
@@ -1378,7 +1450,8 @@ export function predictRma(
   const pred = rows.map((r) => dot(r, beta));
   const se = rows.map((r) => Math.sqrt(Math.max(0, dot(r, matVec(object.covariance, r)))));
   const crit = object.test === "z" ? qnorm(1 - alpha / 2) : qt(1 - alpha / 2, object.k - p);
-  const piCrit = options.predtype === "riley" ? qt(1 - alpha / 2, object.k - p - 1) : crit;
+  // Riley's t on k - p - 1 df, at least 1, as metafor (1.34.1, BUG-meta-12: NaN limits with k - p - 1 = 0)
+  const piCrit = options.predtype === "riley" ? qt(1 - alpha / 2, Math.max(1, object.k - p - 1)) : crit;
   const piScale = rows.map((_, i) => Math.sqrt(se[i]! ** 2 + object.tau2));
   return {
     pred: scalar(pred),
@@ -1486,16 +1559,23 @@ export function regtest(
   };
   return reported("regtest", options.retFit && fitted !== undefined ? { ...out, fit: fitted } : out);
 }
-function linearRegression(X: number[][], y: number[]) {
+function linearRegression(X0: number[][], y: number[]) {
+  // the columns divided by powers of two near their scales first (exact), the coefficients and (X'X)^-1 mapped back
+  // (1.34.1, BUG-meta-13: with the predictor "vi" at variances near 1e-9 the columns vi / sei and 1 / sei differ by
+  // 1e9 in scale and X'X was singular to the solver)
+  const sc = [0, 1].map((j) => powerOfTwoScale(X0.map((r) => r[j]!)) || 1);
+  const X = X0.map((r) => r.map((z, j) => z / sc[j]!));
   const xtx = Array.from({ length: 2 }, (_, a) =>
     Array.from({ length: 2 }, (_, b) => X.reduce((s, r) => s + r[a]! * r[b]!, 0)),
   );
-  const inv = solve(xtx, identity(2)),
-    beta = matVec(
-      inv,
+  const invS = solve(xtx, identity(2)),
+    betaS = matVec(
+      invS,
       Array.from({ length: 2 }, (_, a) => X.reduce((s, r, i) => s + r[a]! * y[i]!, 0)),
     );
-  const res = y.map((v, i) => v - dot(X[i]!, beta)),
+  const res = y.map((v, i) => v - dot(X[i]!, betaS)),
     sigma2 = y.length > 2 ? res.reduce((s, z) => s + z * z, 0) / (y.length - 2) : NaN;
+  const beta = betaS.map((b, j) => b / sc[j]!);
+  const inv = invS.map((r, a) => r.map((z, b) => z / sc[a]! / sc[b]!));
   return { beta, cov: inv, sigma2 };
 }

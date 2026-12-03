@@ -12,7 +12,7 @@ import { logAddExp, logSubExp } from "../internal/ddexp.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
-import { countAtMost, nonInt } from "../internal/integer.js";
+import { countAtMost, nonInt, roundHalfEven } from "../internal/integer.js";
 import { betaIncDD, betaIncTinyX } from "../special/incbet.js";
 import { prefactorParts } from "../special/incbetPrefactor.js";
 import { dbinomRawDD, dpoisRaw } from "../special/loader.js";
@@ -309,7 +309,7 @@ export function dnbinom1(x: number, size: number, prob: number, log: boolean): n
   if (Number.isNaN(x) || Number.isNaN(size) || Number.isNaN(prob)) return NaN;
   if (size < 0 || !(prob > 0) || prob > 1) return NaN;
   if (nonInt(x) || x < 0 || !Number.isFinite(x)) return d0(log);
-  const n = Math.round(x);
+  const n = roundHalfEven(x);
   if (size === 0 || prob === 1) return n === 0 ? (log ? 0 : 1) : d0(log);
   if (size === Infinity) return d0(log);
   return dnbinomRaw(n, fromProb(size, prob), log);
@@ -342,7 +342,7 @@ export function dnbinomMu1(x: number, size: number, mu: number, log: boolean): n
   if (Number.isNaN(x) || Number.isNaN(size) || Number.isNaN(mu)) return NaN;
   if (size < 0 || mu < 0) return NaN;
   if (nonInt(x) || x < 0 || !Number.isFinite(x)) return d0(log);
-  const n = Math.round(x);
+  const n = roundHalfEven(x);
   if (size === 0) {
     if (n === 0) return log ? 0 : 1;
     // NaN at mu = 0 to match R (dnbinom(1, 0, mu = 0) is NaN there), although size = 0 and mu = 0 is the point mass at 0

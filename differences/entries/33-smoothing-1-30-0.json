@@ -104,6 +104,59 @@
       ]
     },
     {
+      "id": "D1039",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "- **loess with degree 0** returns no warning. R warns \"Chernobyl! trL<k <enp>\" with its approximate statistics (the number is its approximate enp) and \"degree must be at least 1 for vertex influence matrix\" with `statistics = \"exact\"`: both are about R's own approximations (the interpolation's vertex influence matrix), not about the exact statistics rStats.js computes (D0902), which equal R's exact ones to 1e-12 (1.34.1).",
+        "ja": "- **degree 0 の loess** は警告を返しません。R は近似の統計量で \"Chernobyl! trL<k <enp>\" (数は近似の enp)、`statistics = \"exact\"` で \"degree must be at least 1 for vertex influence matrix\" と警告します。どちらも R 自身の近似 (補間の頂点の影響行列) についての警告で、rStats.js が計算する正確な統計量 (D0902) には当てはまりません。その値は R の正確な統計量と 1e-12 で一致します (1.34.1)。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [
+        "loess"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-realdata-log.md",
+        "experiments/check135-realdata-probe1.R",
+        "test/fuzz135-realdata.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0903",
       "kind": "item",
       "section": {
@@ -468,8 +521,8 @@
       },
       "version": "1.30.0",
       "text": {
-        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found). With tied x and the default span \"cv\" the result\n  differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their\n  rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and \"cv\" without\n  ties agree with R).",
-        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。同じ x があり、span が既定の \"cv\" のときは、結果が R と違います (cars で最大 8.5 %)。狭い帯 (span 0.05) の交差検証の\n  残差がそこで R と違い、その規則は見つかっていません (R の trace で分かる。中間と広い帯の残差、同じ x のある固定の span、\n  同じ x のない \"cv\" は R と同じ)。"
+        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found). With tied x and the default span \"cv\" the result\n  differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their\n  rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and \"cv\" without\n  ties agree with R). With many tied x and a fixed span (faithful's eruptions, quakes' depth, airquality's Temp with span 0.3) R's fit also differs, up to 0.4 % in the middle of the data; without the ties (the first row of each x) the two agree to 3e-14. R's rule for the tied x was not found (1.34.1).",
+        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。同じ x があり、span が既定の \"cv\" のときは、結果が R と違います (cars で最大 8.5 %)。狭い帯 (span 0.05) の交差検証の\n  残差がそこで R と違い、その規則は見つかっていません (R の trace で分かる。中間と広い帯の残差、同じ x のある固定の span、\n  同じ x のない \"cv\" は R と同じ)。 同じ x が多く、span を固定したとき (faithful の eruptions、quakes の depth、airquality の Temp、span 0.3) も R の当てはめは違い、データの中ほどで最大 0.4 % ずれます。同じ x を除くと (各 x の最初の行) 3e-14 で一致します。同じ x での R の規則は見つかっていません (1.34.1)。"
       },
       "functions": [
         "supsmu"
@@ -499,12 +552,65 @@
         "by": "claude",
         "date": "2026-12-01"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-realdata-log.md).",
       "tags": [
         "area:smoothing",
         "pkg:base-r",
         "topic:ties",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1038",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "- **smooth.spline(cv = TRUE) with tied x** (cars): the cross-validation criterion is flat in spar (246.40533 at R's spar 1.478, 246.40528 at rStats.js's 1.449, 246.39695 at 1.2) and the two searches stop at different points (lambda 12219 and 7606; the fits 2e-5 apart). R warns that the cross-validation is doubtful there.",
+        "ja": "- **同じ x がある smooth.spline(cv = TRUE)** (cars): 交差検証の基準が spar に対して平らで (R の spar 1.478 で 246.40533、rStats.js の 1.449 で 246.40528、1.2 で 246.39695)、二つの探索は別の点で止まる (lambda 12219 と 7606、当てはめは 2e-5 違う)。R はこの交差検証は疑わしいと警告する。"
+      },
+      "functions": [
+        "smoothSpline"
+      ],
+      "rFunctions": [
+        "smooth.spline"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-realdata-log.md",
+        "test/fuzz135-realdata.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:r-version",
+        "topic:ties"
       ]
     },
     {

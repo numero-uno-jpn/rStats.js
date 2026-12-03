@@ -192,6 +192,56 @@
       ]
     },
     {
+      "id": "D1011",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Parametric survival regression"
+        ],
+        "ja": [
+          "パラメトリック生存時間回帰"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "- **`survreg`'s table, a row whose variance is 0** (the log scale of a saturated fit, as many parameters as events): R gives z -Inf or Inf and p 0; rStats.js gives NaN for both (z = estimate / 0 is not a test) (1.34.1).",
+        "ja": "- **`survreg` の表で分散が 0 の行** (飽和した fit の対数尺度。母数が事象の数と同じ): R は z を -Inf か Inf、p を 0 とします。rStats.js はどちらも NaN です (推定値 / 0 は検定になりません) (1.34.1)。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [
+        "survreg"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-survival-log.md",
+        "test/fuzz135-survival.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
       "id": "D0654",
       "kind": "item",
       "section": {

@@ -262,6 +262,107 @@
       ]
     },
     {
+      "id": "D1007",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "- **`survfit` with `id`:** R's summary table has `n.id` (the number of subjects) in place of `n.max`; rStats.js's table keeps `n.max` (the largest number at risk) and has no `n.id` (1.34.1).",
+        "ja": "- **`id` つきの `survfit`:** R の要約表は `n.max` の代わりに `n.id` (対象者の数) を持ちます。rStats.js の表は `n.max` (リスク集合の最大の大きさ) のままで、`n.id` はありません (1.34.1)。"
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [
+        "survfit"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-survival-log.md",
+        "test/fuzz135-survival.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
+      "id": "D1017",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.34.1",
+      "text": {
+        "en": "- **`survfitCoxph` on a fit with an `offset()` term:** an error (the curves would need the offset of each profile); also `offset()` together with a frailty or `tt()` term in `coxph` (1.34.1; before, the offset was ignored).",
+        "ja": "- **`offset()` 項のある当てはめへの `survfitCoxph`:** エラーです (曲線には各プロファイルの offset が要ります)。`coxph` で `offset()` と frailty・`tt()` 項を一緒に使うこともエラーです (1.34.1。それまでは offset を無視していました)。"
+      },
+      "functions": [
+        "survfitCoxph",
+        "coxph"
+      ],
+      "rFunctions": [
+        "survfit.coxph",
+        "coxph"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check135-fix-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
       "id": "D0835",
       "kind": "item",
       "section": {

@@ -385,8 +385,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `rma` and the meta functions: REML is iterated to its maximum (metafor stops at an absolute change of 1e-5, which\n  can leave a small positive tau2).",
-        "ja": "- `rma` とメタ分析の関数: REML を最大点まで反復します (metafor は変化が絶対値で 1e-5 を下回ると止まり、小さな正の\n  tau2 が残ることがあります)。"
+        "en": "- `rma` keeps metafor's stopping rule for REML and ML (Fisher scoring until tau2 changes by less than an absolute 1e-5, which can leave a small positive tau2 short of the maximum); the meta functions iterate to the maximum (D0829). From 1.34.1 a Fisher scoring step that would go below 0 goes to 0 where the likelihood decreases from 0 (the maximum on the boundary) and is halved otherwise (?rma.uni's step halving); before, it was clamped at 0, which could stop the iteration at 0 far from the maximum (r = 0.99 with n = 1000, sm \"COR\": tau2 0 where the maximum is 0.0275). Where R halves to a tiny positive tau2 and rStats.js stays at 0, the log-likelihood at 0 is the higher.",
+        "ja": "- `rma` は REML と ML で metafor の止め方を保ちます (tau2 の変化が絶対値で 1e-5 を下回るまでの Fisher scoring。最大の手前で小さな正の tau2 が残ることがあります)。メタ分析の関数は最大点まで反復します (D0829)。1.34.1 から、0 より下に行く Fisher scoring の一歩は、0 から尤度が下がる (最大が境界にある) なら 0 へ、そうでなければ半減します (?rma.uni の step halving)。それまでは 0 で切っていたため、最大から遠い 0 で止まることがありました (r = 0.99、n = 1000、sm \"COR\" で最大 0.0275 のところ tau2 0)。R が半減して小さな正の tau2 になり rStats.js が 0 に留まる所では、0 での対数尤度のほうが高くなっています。"
       },
       "functions": [
         "rma"
@@ -411,12 +411,13 @@
         "date": "2026-11-30",
         "note": "a stopping rule, not a wrong formula"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-meta-log.md, check135-fixmeta-log.md).",
       "tags": [
         "area:meta-analysis",
         "pkg:meta",
         "pkg:metafor",
-        "topic:convergence"
+        "topic:convergence",
+        "topic:large"
       ]
     },
     {
@@ -487,8 +488,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `ets`, `hw`, `holtWinters`, `thetaf` and the tests do not depend on the scale of the series; `arima`,\n  `forecastArima`, `autoArima` and `ar` give R's fits at ordinary scales and stay exact beyond 1e±60. From 1e-300 to\n  2^1000 the forecasts are equivariant and the statistics invariant. R's ets, hw and HoltWinters move by 2-40% at\n  1e-150 times a series, and most of R's fits and tests fail beyond 1e±150.",
-        "ja": "- `ets`・`hw`・`holtWinters`・`thetaf` と検定は系列の尺度によりません。`arima`・`forecastArima`・`autoArima`・`ar` は\n  ふつうの尺度で R と同じ当てはめを返し、1e±60 を超えても正確です。1e-300 から 2^1000 まで、予測は同変、統計量は\n  不変です。R の ets・hw・HoltWinters は系列を 1e-150 倍すると 2〜40% 動き、R の当てはめと検定の多くは 1e±150 を\n  超えると失敗します。"
+        "en": "- `ets`, `hw`, `holtWinters`, `thetaf` and the tests do not depend on the scale of the series; `arima`,\n  `forecastArima`, `autoArima` and `ar` give R's fits at ordinary scales (to R's optimiser tolerance: R's BFGS and its reltol 1e-8 can stop short of the maximum, D1034 and D1035) and stay exact beyond 1e±60. From 1e-300 to\n  2^1000 the forecasts are equivariant and the statistics invariant. R's ets, hw and HoltWinters move by 2-40% at\n  1e-150 times a series, and most of R's fits and tests fail beyond 1e±150.",
+        "ja": "- `ets`・`hw`・`holtWinters`・`thetaf` と検定は系列の尺度によりません。`arima`・`forecastArima`・`autoArima`・`ar` は\n  ふつうの尺度で R と同じ当てはめを返し (R の最適化の許容まで。R の BFGS と reltol 1e-8 は最大の手前で止まることがある。D1034・D1035)、1e±60 を超えても正確です。1e-300 から 2^1000 まで、予測は同変、統計量は\n  不変です。R の ets・hw・HoltWinters は系列を 1e-150 倍すると 2〜40% 動き、R の当てはめと検定の多くは 1e±150 を\n  超えると失敗します。"
       },
       "functions": [
         "ar",
@@ -520,10 +521,11 @@
         "date": "2026-11-30",
         "file": "differences/review/2026-11-30-claude.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-realdata-log.md).",
       "tags": [
         "area:time-series",
         "pkg:base-r",
+        "topic:convergence",
         "topic:overflow",
         "topic:scale"
       ]

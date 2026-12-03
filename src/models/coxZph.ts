@@ -247,7 +247,7 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
             : data.sortedStart[j]! < t && data.sortedTime[j]! >= t;
           if (!atRisk) continue;
           risk.push(j);
-          let eta = 0;
+          let eta = data.sortedOffset?.[j] ?? 0;
           for (let k = 0; k < p; k++) eta += beta[k]! * data.sortedX[j]![columns[k]!]!;
           shift = Math.max(shift, eta);
         }
@@ -260,7 +260,7 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
         let S0 = 0;
         let E0 = 0;
         for (const j of risk) {
-          let eta = 0;
+          let eta = data.sortedOffset?.[j] ?? 0;
           for (let k = 0; k < p; k++) eta += beta[k]! * data.sortedX[j]![columns[k]!]!;
           const wr = data.sortedWeight[j]! * Math.exp(eta - shift);
           S0 += wr;
