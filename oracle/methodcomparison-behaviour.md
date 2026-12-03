@@ -722,3 +722,29 @@ its output only (no R or package code; the vignette "robustTOST" that the help p
    Zeros keep their rank (as TOSTER).
 5. **"logodds"**: offered (the log of the odds and its interval; TOSTER fails).
 6. **boot_t_TOST**: left for later (the p-values could not be reconstructed from the output; see the log).
+
+## 3.4 (1.35.0) ICC with missing ratings
+
+psych's lmer path with missing ratings (fixture `iccMissing`, `oracle/iccmissing.R`, 12 cases; from psych's and lme4's
+output only). psych fits `lmer(values ~ 1 + (1 | id) + (1 | items), na.action = na.omit)` by REML and forms the mean
+squares from the components with n = the number of rows of x (a subject with no rating counts: `n.obs` 7 for 6 rated
+subjects and an empty row) and the degrees of freedom of complete data. lme4's default fit is not accurate: up to 1e-3
+relative from the optimum (case `m4`, four missing ratings: rater variance 5.11697 against 5.12158); refitted with
+bobyqa at `rhoend = 1e-14` it is about 1e-7 accurate (the complete case: 2.5555554590756069 for 23/9).
+
+### Choices (1.35.0; decided as recommended while the owner was away, the owner's confirmation pending)
+
+1. **Where**: a small REML of the two-component crossed model inside `ICC` in `/tests` (the decision of 2026-11-05 keeps
+   the mixed models out of the full bundle; `lmer` is not used). Recommended (a) of the earlier list and done.
+2. **Algorithm**: the profiled REML criterion of Bates et al. (2015, eq. 42) in the relative standard deviations θ ≥ 0
+   of subjects and raters, the penalised system solved by eliminating the subjects' diagonal block (a (k + 1) × (k +
+   1) Cholesky per evaluation), minimised by nlminb from θ = (1, 1) and polished by Newton steps with finite
+   differences: about 1e-9 relative in the components (the complete data, whose closed form is known, agree to
+   2e-10).
+3. **Checks**: the REML criterion at rStats.js's components (by dense algebra in the test) is not above that of the
+   tight lme4 fit in all 12 cases; the components agree with it to 1.7e-7 of the total variance (its accuracy); psych's
+   six rows to 1.6e-3 (its optimiser).
+4. **`lmer: false` with missing ratings**: a RangeError (psych's ANOVA path fails with `missing = TRUE` and gives an
+   unbalanced sequential table with the balanced degrees of freedom with `missing = FALSE`, "not a meaningful
+   analysis" above).
+5. **New field `variances`** (psych's `lme`: subject, rater, residual) on the REML path, complete data included.

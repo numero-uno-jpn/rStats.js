@@ -4,8 +4,9 @@
 // rStats.js computes both paths exactly (ANOVA mean squares in double-double; REML in closed form), so every case
 // with a reference is compared with the reference (refKind "anova": exact rational mean squares; "reml": the closed
 // form on the boundary). R's lmer values are only about 1e-5 accurate (lme4's optimiser) and are not compared; R's aov
-// values are compared too where R is accurate. Cases without a reference: missing ratings (an error here, decision
-// 15), errors of R, and perfectly consistent ratings (MSE = 0: F Infinity and p 0 here, R's F about 1e31).
+// values are compared too where R is accurate. Cases without a reference: missing ratings (an error on the ANOVA path
+// here, decision 15; the REML path accepts them since 1.35.0, compared in test/iccMissing.test.ts), errors of R, and
+// perfectly consistent ratings (MSE = 0: F Infinity and p 0 here, R's F about 1e31).
 import { describe, expect, it } from "vitest";
 import { ICC, icc, type ICCResult } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
@@ -38,10 +39,17 @@ describe("ICC (psych)", () => {
       const e = c.expected as Record<string, unknown>;
       const hasNA = (c.args.x as string[][]).some((r) => r.some((v) => v === "NA"));
       const allEqual = new Set((c.args.x as string[][]).flat()).size === 1;
+      if (hasNA && c.args.lmer !== false) {
+        // missing ratings on psych's lmer path (1.35.0): psych's lme4 fit to its optimiser's accuracy
+        const r = run(c.args);
+        const rows = e.results as Record<string, string[]>;
+        TYPES.forEach((t, i) => expect(relErr(r.results[i]!.ICC, num(rows[t]![0]!)), `case ${index} ${t}`).toBeLessThan(1e-3));
+        compared++;
+        return;
+      }
       if (e.error !== undefined || hasNA || allEqual) {
-        // R's errors, missing ratings (supported by psych's lmer path and by aov with missing = FALSE; an error
-        // here, decision 15), and ratings that are all equal (R: rounding noise, ICC -8e-16; an error here, decision
-        // 17)
+        // R's errors, missing ratings on the ANOVA path (aov with missing = FALSE; an error here, decision 15), and
+        // ratings that are all equal (R: rounding noise, ICC -8e-16; an error here, decision 17)
         expect(() => run(c.args), `case ${index}`).toThrow(RangeError);
         errors++;
         return;

@@ -314,7 +314,10 @@
     "holt": [{ "test": "test/forecastSimple.test.ts", "fixture": "test/fixtures/forecastSimple.json" }],
     "holtWinters": [{ "test": "test/statsTs.test.ts", "fixture": "test/fixtures/statsTs.json" }],
     "hw": [{ "test": "test/forecastSimple.test.ts", "fixture": "test/fixtures/forecastSimple.json" }],
-    "ICC": [{ "test": "test/iccPsych.test.ts", "fixture": "test/fixtures/iccPsych.json" }],
+    "ICC": [
+      { "test": "test/iccPsych.test.ts", "fixture": "test/fixtures/iccPsych.json" },
+      { "test": "test/iccMissing.test.ts", "fixture": "test/fixtures/iccMissing.json" }
+    ],
     "icc": [{ "test": "test/agreement.test.ts", "fixture": "test/fixtures/agreement.json" }],
     "integrate": [{ "test": "test/numerics.test.ts", "fixture": "test/fixtures/integrate.json" }],
     "interpSpline": [{ "test": "test/guide11.test.ts", "fixture": "test/fixtures/guide11.json" }],

@@ -65,3 +65,14 @@ confirmation pending).
     matches one sample and the paired lower/upper tests but not the paired two-sided ones (4 or 8 for R's 2 and 4).
     Stopped here: boot_t_TOST is left for later (the resamples and SE are known; the p-values and the stud interval
     are not).
+
+## 2026-12-03 psych: ICC with missing ratings
+
+12. `oracle/iccmissing.R` → `iccMissing` (12 cases): psych's ICC with missing ratings and a reference refit by lme4
+    (bobyqa, rhoend 1e-14). The reference is only about 1e-7 accurate (the complete case: 23/9 as 2.55555546); psych's
+    default fit is 1e-3 off in one case. The check is therefore the REML criterion: rStats.js's is not above R's.
+13. First implementation (nlminb on θ, then Newton steps with one finite-difference step 1e-4 θ): the components of the
+    complete data with an empty row agreed with the closed form to 4e-9 only; the Newton step was refused because the
+    central-difference gradient with that step had a truncation error of the size of the gradient itself. With the
+    gradient from a step 100 times smaller (and the curvature from the larger): 2e-10. All 12 cases: criterion not
+    above R's, components within 1.7e-7 of the tight fit, the six rows within 1.6e-3 of psych.

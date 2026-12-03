@@ -280,9 +280,9 @@
     "ja": "{@link ICCOptions} を参照してください。"
   },
   "ICC#@param x": {
-    "hash": "a196a94c082e",
-    "en": "An n × k matrix of ratings (array of rows), without missing values.",
-    "ja": "評定の n × k 行列 (行の配列) です。欠測値を含んではいけません。"
+    "hash": "05508964d9e0",
+    "en": "An n × k matrix of ratings (array of rows); `NaN` for a missing rating (REML path only).",
+    "ja": "評定の n × k 行列 (行の配列) です。欠測した評定は `NaN` です (REML の経路のみ)。"
   },
   "ICC#@returns": {
     "hash": "e21ff9945465",
@@ -290,14 +290,14 @@
     "ja": "{@link ICCResult} を参照してください。"
   },
   "ICC#@throws": {
-    "hash": "17ab1c3fa6df",
-    "en": "TypeError if x is not a matrix of numbers; RangeError for missing or infinite ratings (psych's REML path\n  accepts missing ratings; here they are an error), fewer than 2 subjects or raters, ratings that are all equal or\n  identical for every subject, or a level out of range.",
-    "ja": "x が数値の行列でないときは TypeError、次の場合は RangeError です。欠測値または無限大の評定 (psych の REML の経路は\n  欠測値を受け付けますが、ここではエラーです)、被験者または評定者が 2 未満、評定がすべて等しい場合、\n  または各被験者で同一の評定の場合、水準が範囲外の場合です。"
+    "hash": "2564f30b3fe1",
+    "en": "TypeError if x is not a matrix of numbers; RangeError for infinite ratings, missing ratings with `lmer:\n  false`, fewer than 2 subjects or raters (with ratings), ratings that are all equal or identical for every subject,\n  or a level out of range.",
+    "ja": "x が数値の行列でないときは TypeError、次の場合は RangeError です。無限大の評定、`lmer:\n  false` での欠測した評定、(評定のある) 被験者または評定者が 2 未満、評定がすべて等しい場合、または各被験者で同一の評定の場合、\n  または水準が範囲外の場合です。"
   },
   "ICC#summary": {
-    "hash": "4a137a03d0f7",
-    "en": "The six intraclass correlations of Shrout and Fleiss (1979), with their F tests and confidence intervals.\nEquivalent to `psych::ICC(x, alpha, lmer)` in R. Only complete data are accepted.\n\n`x` is an n × k matrix (an array of rows): the ratings of the k raters for each of the n subjects. The forms are\nICC1 = (MSB − MSW)/(MSB + (k − 1)MSW) (one-way), ICC2 = (MSB − MSE)/(MSB + (k − 1)MSE + k(MSJ − MSE)/n) (two-way\nrandom raters, absolute agreement), ICC3 = (MSB − MSE)/(MSB + (k − 1)MSE) (two-way fixed raters, consistency), and\ntheir averages over k raters ICC1k, ICC2k, ICC3k. With `lmer: true` (the default, as psych) the mean squares are\nrebuilt from the REML estimates of the variance components of the two-way random model, which are not negative;\nwhere both ANOVA components are not negative they equal the ANOVA mean squares. psych fits that model with lme4,\nwhose optimiser stops early (results about 1e-5 relative off); here the REML estimates are computed exactly, in\nclosed form.\n\nICC1, ICC3, ICC1k and ICC3k agree with {@link icc} (irr's forms); the interval of ICC2k is psych's (ICC2's bounds\ntransformed by Spearman-Brown), not irr's (McGraw and Wong's average-agreement interval).\n\nWhere the residual mean square is 0 (ratings that differ between raters by constants), the F statistics of ICC2 and\nICC3 are Infinity with p-value 0, and ICC3, ICC3k and their bounds are 1.",
-    "ja": "Shrout と Fleiss (1979) の 6 種類の級内相関係数を、その F 検定および信頼区間とともに示します。\nR の `psych::ICC(x, alpha, lmer)` と同等です。完全なデータのみ受け付けます。\n\n`x` は n × k の行列 (行の配列) で、n 人の被験者それぞれに対する k 人の評定者の評定です。形式は次のとおりです。\nICC1 = (MSB − MSW)/(MSB + (k − 1)MSW) (一元配置), ICC2 = (MSB − MSE)/(MSB + (k − 1)MSE + k(MSJ − MSE)/n) (2 元配置、変量評定者、\n絶対一致), ICC3 = (MSB − MSE)/(MSB + (k − 1)MSE) (2 元配置、固定評定者、一貫性)、および k 人の評定者の平均 ICC1k、ICC2k、ICC3k です。\n`lmer: true` (psych と同じく既定) の場合、平均平方は 2 元の変量効果モデルの分散成分の REML 推定値から作り直されます。\nその推定値は負になりません。両方の ANOVA の分散成分がともに負でない場合、\nそれらは ANOVA の平均平方に一致します。psych はそのモデルを lme4 で当てはめますが、\nその最適化は途中で止まるため (結果は相対で約 1e-5 ずれます)、ここでは REML 推定値を\n閉じた形で厳密に計算します。\n\nICC1、ICC3、ICC1k、ICC3k は {@link icc} (irr の形式) と一致します。ICC2k の区間は、psych の\nものです (ICC2 の境界を Spearman-Brown で変換したもの)。irr のもの (McGraw と Wong の平均一致の区間) ではありません。\n\n残差平均平方が 0 の場合 (評定が評定者ごとに定数だけ異なる場合)、ICC2 と\nICC3 の F 統計量は Infinity で p 値は 0 となり、ICC3、ICC3k およびそれらの境界は 1 です。"
+    "hash": "833f053730dd",
+    "en": "The six intraclass correlations of Shrout and Fleiss (1979), with their F tests and confidence intervals.\nEquivalent to `psych::ICC(x, alpha, lmer)` in R. Missing ratings are accepted on the REML path (`lmer: true`).\n\n`x` is an n × k matrix (an array of rows): the ratings of the k raters for each of the n subjects. The forms are\nICC1 = (MSB − MSW)/(MSB + (k − 1)MSW) (one-way), ICC2 = (MSB − MSE)/(MSB + (k − 1)MSE + k(MSJ − MSE)/n) (two-way\nrandom raters, absolute agreement), ICC3 = (MSB − MSE)/(MSB + (k − 1)MSE) (two-way fixed raters, consistency), and\ntheir averages over k raters ICC1k, ICC2k, ICC3k. With `lmer: true` (the default, as psych) the mean squares are\nrebuilt from the REML estimates of the variance components of the two-way random model, which are not negative;\nwhere both ANOVA components are not negative they equal the ANOVA mean squares. psych fits that model with lme4,\nwhose optimiser stops early (results about 1e-5 relative off); here the REML estimates are computed exactly, in\nclosed form.\n\nWith missing ratings (`NaN`), the REML estimates of the crossed model are those of the observed ratings, found\nnumerically (to about 1e-9 relative; psych's lme4 fit can be 1e-3 off), and the mean squares are formed from them\nas psych does, MSB = k σ²_s + σ²_e, MSJ = n σ²_r + σ²_e, MSE = σ²_e, MSW = σ²_e + σ²_r, with n the number of rows\n(subjects without any rating included, as psych) and the degrees of freedom of complete data. The variance\ncomponents are in `variances`.\n\nICC1, ICC3, ICC1k and ICC3k agree with {@link icc} (irr's forms); the interval of ICC2k is psych's (ICC2's bounds\ntransformed by Spearman-Brown), not irr's (McGraw and Wong's average-agreement interval).\n\nWhere the residual mean square is 0 (ratings that differ between raters by constants), the F statistics of ICC2 and\nICC3 are Infinity with p-value 0, and ICC3, ICC3k and their bounds are 1.",
+    "ja": "Shrout と Fleiss (1979) の 6 種類の級内相関係数を、その F 検定および信頼区間とともに示します。\nR の `psych::ICC(x, alpha, lmer)` と同等です。欠測した評定は REML の経路 (`lmer: true`) で受け付けます。\n\n`x` は n × k の行列 (行の配列) で、n 人の被験者それぞれに対する k 人の評定者の評定です。形式は次のとおりです。\nICC1 = (MSB − MSW)/(MSB + (k − 1)MSW) (一元配置), ICC2 = (MSB − MSE)/(MSB + (k − 1)MSE + k(MSJ − MSE)/n) (2 元配置、変量評定者、\n絶対一致), ICC3 = (MSB − MSE)/(MSB + (k − 1)MSE) (2 元配置、固定評定者、一貫性)、および k 人の評定者の平均 ICC1k、ICC2k、ICC3k です。\n`lmer: true` (psych と同じく既定) の場合、平均平方は 2 元の変量効果モデルの分散成分の REML 推定値から作り直されます。\nその推定値は負になりません。両方の ANOVA の分散成分がともに負でない場合、\nそれらは ANOVA の平均平方に一致します。psych はそのモデルを lme4 で当てはめますが、\nその最適化は途中で止まるため (結果は相対で約 1e-5 ずれます)、ここでは REML 推定値を\n閉じた形で厳密に計算します。\n\n欠測した評定 (`NaN`) がある場合、交差モデルの REML 推定値は観測された評定によるもので、数値的に求めます\n(相対で約 1e-9 まで。psych の lme4 の当てはめは 1e-3 ずれることがあります)。平均平方は psych と同じく推定値から\nMSB = k σ²_s + σ²_e、MSJ = n σ²_r + σ²_e、MSE = σ²_e、MSW = σ²_e + σ²_r として作ります。n は行の数で\n(評定のない被験者も含みます。psych と同じ)、自由度は完全なデータのものです。分散\n成分は `variances` にあります。\n\nICC1、ICC3、ICC1k、ICC3k は {@link icc} (irr の形式) と一致します。ICC2k の区間は、psych の\nものです (ICC2 の境界を Spearman-Brown で変換したもの)。irr のもの (McGraw と Wong の平均一致の区間) ではありません。\n\n残差平均平方が 0 の場合 (評定が評定者ごとに定数だけ異なる場合)、ICC2 と\nICC3 の F 統計量は Infinity で p 値は 0 となり、ICC3、ICC3k およびそれらの境界は 1 です。"
   },
   "ICCOptions#summary": {
     "hash": "9f96e84f5f48",
@@ -315,9 +315,9 @@
     "ja": "区間の信頼水準で、(0, 1) の範囲です。既定は `0.95` です。"
   },
   "ICCOptions.lmer#summary": {
-    "hash": "42d342be60d9",
-    "en": "`true` (default, as psych): the mean squares from the REML estimates of the variance components, which are not\nnegative (where a component would be negative, it is 0 and the coefficients that depend on it are 0, F 1);\n`false`: the ANOVA mean squares (coefficients may be negative).",
-    "ja": "`true` (既定、psych と同じ): 分散成分の REML 推定値から得た平均平方で、\n負にならないものです (成分が負になる場合は 0 とし、それに依存する係数は 0、F は 1 とします);\n`false`: ANOVA の平均平方です (係数は負になることがあります)。"
+    "hash": "933a405fa4bd",
+    "en": "`true` (default, as psych): the mean squares from the REML estimates of the variance components, which are not\nnegative (where a component would be negative, it is 0 and the coefficients that depend on it are 0, F 1), also\nwith missing ratings; `false`: the ANOVA mean squares (coefficients may be negative; complete data only).",
+    "ja": "`true` (既定、psych と同じ): 分散成分の REML 推定値から得た平均平方で、\n負にならないものです (成分が負になる場合は 0 とし、それに依存する係数は 0、F は 1 とします)。欠測した評定でも\n使えます。`false`: ANOVA の平均平方です (係数は負になることがあります。完全なデータのみ)。"
   },
   "ICCResult#summary": {
     "hash": "793fcdd3ab91",
@@ -368,6 +368,26 @@
     "hash": "5311dccb505f",
     "en": "The six forms, in psych's order ICC1, ICC2, ICC3, ICC1k, ICC2k, ICC3k.",
     "ja": "6 つの形式を psych の順序 (ICC1、ICC2、ICC3、ICC1k、ICC2k、ICC3k) で並べたものです。"
+  },
+  "ICCResult.variances#summary": {
+    "hash": "15a5c48ace06",
+    "en": "The REML path: the variance components of subjects, raters and the residual (psych's `lme`; with complete data\n`(MSB − MSE)/k`, `(MSJ − MSE)/n` and `MSE` after the REML pooling).",
+    "ja": "REML の経路: 被験者、評定者、残差の分散成分です (psych の `lme`。完全なデータでは REML のプールの後の\n`(MSB − MSE)/k`、`(MSJ − MSE)/n`、`MSE`)。"
+  },
+  "ICCResult.variances.rater#summary": {
+    "hash": "97b34332fd91",
+    "en": "The variance of the raters.",
+    "ja": "評定者の分散です。"
+  },
+  "ICCResult.variances.residual#summary": {
+    "hash": "bea14f055e81",
+    "en": "The residual variance.",
+    "ja": "残差の分散です。"
+  },
+  "ICCResult.variances.subject#summary": {
+    "hash": "95c8f323d609",
+    "en": "The variance of the subjects.",
+    "ja": "被験者の分散です。"
   },
   "ICCResult.warnings#summary": {
     "hash": "d4f1d8ff0e2f",
