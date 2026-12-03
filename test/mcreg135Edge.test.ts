@@ -83,6 +83,58 @@ describe("mcreg 1.35.0: the edges", () => {
     expect(mcreg(x, yn, { methodReg: "PBequi" }).slope.estimate).toBeLessThan(0);
   });
 
+  it("PBequi and TS analytical intervals (Dufey 2020): invariances where mcr has no other answer", () => {
+    for (const methodReg of ["PBequi", "TS"] as const) {
+      const base = mcreg(x, y, { methodReg });
+      expect(base.methodCi).toBe("analytical");
+      // the SEs do not depend on the level (mcr: a fixed 0.05 inside); the limits are estimate ± qt(1 - α/2, n - 2) SE
+      for (const confLevel of [0.5, 0.9, 0.99]) {
+        const r = mcreg(x, y, { methodReg, confLevel });
+        expect(r.slope.se).toBe(base.slope.se);
+        expect(r.intercept.se).toBe(base.intercept.se);
+        expect(r.xmean).toBe(base.xmean);
+      }
+      // y times c: the slope's and the intercept's SEs times c, the point of least variance unchanged
+      for (const c of [1e-200, 0.001, 1000, 1e200]) {
+        const r = mcreg(x, y.map((v) => v * c), { methodReg });
+        expect(rel(r.slope.se, base.slope.se * c), `${methodReg} ${c}`).toBeLessThan(1e-13);
+        expect(rel(r.intercept.se, base.intercept.se * c), `${methodReg} ${c}`).toBeLessThan(1e-13);
+        expect(rel(r.xmean, base.xmean), `${methodReg} ${c}`).toBeLessThan(1e-13);
+      }
+      // x shifted: the slope's SE kept, x_w shifted, SE(b)² = A + σ_m² (x_w + c)² (to the rounding of the decimal x + c)
+      const A = base.intercept.se ** 2 - (base.slope.se * base.xmean) ** 2;
+      for (const c of [-8, 4, 64]) {
+        const r = mcreg(x.map((v) => v + c), y, { methodReg });
+        expect(rel(r.slope.se, base.slope.se)).toBeLessThan(1e-13);
+        expect(Math.abs(r.xmean - (base.xmean + c))).toBeLessThan(1e-12);
+        expect(rel(r.intercept.se, Math.sqrt(A + (base.slope.se * (base.xmean + c)) ** 2))).toBeLessThan(1e-12);
+      }
+    }
+    // PBequi with y negated: the same SEs and x_w (mcr works on -x for a negative slope)
+    const pb = mcreg(x, y, { methodReg: "PBequi" });
+    const ng = mcreg(x, y.map((v) => -v), { methodReg: "PBequi" });
+    expect(rel(ng.slope.se, pb.slope.se)).toBeLessThan(1e-15);
+    expect(rel(ng.intercept.se, pb.intercept.se)).toBeLessThan(1e-13);
+    expect(rel(ng.xmean, pb.xmean)).toBeLessThan(1e-13);
+  });
+
+  it("PBequi and TS analytical intervals: too few points or slopes", () => {
+    // 5 points on few slopes: both ends of the slope's interval at one slope (mcr: SE 0 and an interval of width 0)
+    const r = mcreg([1, 2, 3, 4, 5], [1.1, 2.3, 2.9, 4.2, 4.8], { methodReg: "PBequi" });
+    expect(r.slope.se).toBeNaN();
+    expect(r.slope.confInt).toEqual([-Infinity, Infinity]);
+    expect(r.intercept.confInt).toEqual([-Infinity, Infinity]);
+    expect(r.warnings).toEqual([
+      "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+      "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+    ]);
+    // 3 points: Var τ is infinite, the ends are the first and the last slope (as mcr)
+    const r3 = mcreg([1, 2, 3], [1.1, 2.3, 2.9], { methodReg: "TS" });
+    expect(r3.slope.confInt.every(Number.isFinite)).toBe(true);
+    // the bootstrap-t interval needs nested resamples
+    expect(() => mcreg(x, y, { methodReg: "TS", methodCi: "bootstrap", methodBootstrapCi: "tBoot" })).toThrow(RangeError);
+  });
+
   it("the binned Passing-Bablok tends to the exact one as the classes get finer", () => {
     const exact = mcreg(x, y, { methodReg: "PaBa" });
     let last = Infinity;
