@@ -28,7 +28,8 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.34.1: 乱数で作った入力とオプションの組み合わせ、R とパッケージの実データでの R との照合 (7 分野・15311 件) と、見つかった誤りの
+1.35.0: それまでの版で決めて含めていなかった 4 分野の残り (推定周辺平均、混合モデル、metafor、診断の精度・生存時間解析・検出力。
+新しい関数 21 個と多くの新しいオプション)。1.34.1: 乱数で作った入力とオプションの組み合わせ、R とパッケージの実データでの R との照合 (7 分野・15311 件) と、見つかった誤りの
 修正。1.34.0 (2026-12-03): repo 全体の点検 (すべての関数を R か参照値と、退化した入力でも照合、すべての結果に R の警告、どのコードも
 実行できるデモ)。それまでに、2026-11-24 の計画の 10 項目 (傾向スコアから描画用のデータまで、1.12.0〜1.21.0) と、2026-11-29 の
 計画の 7 項目 (1.22.0 の式、1.23.0 と 1.24.0 の推定周辺平均、1.25.0 の順序のあるモデル、1.26.0 の生存時間解析、1.27.0 のメタ分析の続き、1.28.0 の検定の残り) と、2026-12-01 の計画の 5 つの版 (R 本体の統計の小さくてよく使うもの、1.29.0。平滑化、1.30.0。最適化と尤度、1.31.0。時系列、1.32.0。残り、1.33.0) は済みました。関数の一覧は [README](README.ja.md)、R の関数と
@@ -43,23 +44,23 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 | 確率分布 | R の `stats` の 20 の分布すべての d/p/q (`lowerTail`・`logP` つき、スチューデント化された範囲を含む)、非心 χ²・t・F・ベータ、extraDistr の逆ガンマ・Kumaraswamy・Pareto・三角・Laplace・arcsine、`distSummary`。多変量正規と t (mvtnorm の `pmvnorm`・`pmvt`・`qmvnorm`・`qmvt`、決定的。1.23.0)。2 標本 Smirnov 分布 (`psmirnov`・`qsmirnov`・`rsmirnov`)、`pbirthday`・`qbirthday`・`rWishart` (1.29.0) |
 | 乱数 | `set.seed()` と同じ乱数列の Mersenne-Twister、`RNGkind` (L'Ecuyer-CMRG と `parallel` の乱数列、`sample.kind = "Rounding"`)、26 の `r*` 関数、`sample`、`r2dtable`、`mvrnorm` |
 | 記述統計とデータ | R の要約 (9 種類の `quantile`、`rank`、`cov`/`cor`、`table`、`cut`、`hist`、`ecdf`、`scale`、`density`、`lowess` など)、e1071 と DescTools の関数 (`skewness`、`kurtosis`、`geometricMean` など)。データフレーム (`completeCases`、`subset`、`merge`、`aggregate`、`pivotLonger`、`pivotWider`、`fromRows` など)。管理図 (qcc: Shewhart 管理図、cusum、ewma、OC 曲線、工程能力、T2。1.18.0)。分割表 (`xtabs`・`ftable`・`addmargins`・`prop.table`・`margin.table`。1.29.0)。`medpolish` (1.33.0) |
-| 仮説検定 | R の `htest` の関数 (t・χ²・Fisher・Wilcoxon・相関・二項・Poisson・比率・McNemar・分散・Bartlett・Kruskal-Wallis・Friedman・Quade・Fligner・Mood・Welch の分散分析・Shapiro-Wilk・Mantel-Haenszel・Ansari・Kolmogorov-Smirnov・`pairwise*`・`p.adjust`) と式の入口。Brunner-Munzel、Levene、Jonckheere、Cochran の Q、nortest、TOSTER の同等性の検定、Tamhane の T2、Page、Grubbs。分割表と比率 (DescTools と exact2x2 の区間と検定、Boschloo、G 検定、Stuart-Maxwell など)。R 4.6 の `free1way.test` と `rfree1way`・`power.free1way.test` (1.33.0) |
+| 仮説検定 | R の `htest` の関数 (t・χ²・Fisher・Wilcoxon・相関・二項・Poisson・比率・McNemar・分散・Bartlett・Kruskal-Wallis・Friedman・Quade・Fligner・Mood・Welch の分散分析・Shapiro-Wilk・Mantel-Haenszel・Ansari・Kolmogorov-Smirnov・`pairwise*`・`p.adjust`) と式の入口。Brunner-Munzel、Levene、Jonckheere、Cochran の Q、nortest、TOSTER の同等性の検定 (t、1.35.0 から対数と Wilcoxon も)、Tamhane の T2、Page、Grubbs。分割表と比率 (DescTools と exact2x2 の区間と検定、Boschloo、G 検定、Stuart-Maxwell など)。R 4.6 の `free1way.test` と `rfree1way`・`power.free1way.test` (1.33.0) |
 | 多重比較 | PMCMRplus (Steel-Dwass、Dunn、Steel、Dunnett、Games-Howell、Tukey。Kruskal-Wallis と Friedman の後の Conover と Nemenyi の検定、Williams と Shirley-Williams の傾向検定、Scheffé、1.28.0)、DescTools の ScheffeTest (1.28.0)、`dunnTest`、multcomp の Dunnett (厳密)、`TukeyHSD` |
-| 効果量・検出力・サンプルサイズ | effectsize (Cohen の d、Hedges の g、η²・ω²・ε² と厳密な限界)、`power.*.test`、pwr。epiR の試験デザイン、exact2x2 の `powerPaired2x2`、powerSurvEpi、clinfun の `ph2simon` |
+| 効果量・検出力・サンプルサイズ | effectsize (Cohen の d、Hedges の g、η²・ω²・ε² と厳密な限界)、`power.*.test`、pwr。epiR の試験デザインと単純な推定 (1.35.0)、exact2x2 の `powerPaired2x2` と標本サイズの探索 (1.35.0)、powerSurvEpi (パイロットデータ・交互作用・層別の形は 1.35.0)、clinfun の `ph2simon`・`ph2single`・群逐次デザイン (1.35.0) |
 | モデル式 | すべての式の入口で R の呼び出し (`log()`、`poly()`、`ns()`、`bs()`、`scale()`、`factor()`、`offset()`、変換した応答、`.`) と新しいデータでの safe prediction。coxph・survfit・survreg・coxZph の `Surv()`・`strata()`・`cluster()` (1.22.0。[docs/ja/formulas.md](docs/ja/formulas.md)) |
 | 線形モデルと分散分析 | `lm`、`glm` (すべての族とリンク) と要約・残差・影響の指標・予測・プロファイルの `confint`・`anova`。`Error()` の層つきの `aov`、car の `Anova` (II 型と III 型)、afex の `aov_ez`、`mauchly.test`。sandwich の `vcovHC`・`vcovCL` と lmtest の `coeftest`。`step`、`stepAIC`、`drop1`、`add1` (1.15.0)。survey の `svyglm`。影響診断 (`influence.measures`・`dfbeta`・`dfbetas`・`dffits`・`covratio`・`lm.influence`。1.29.0)。`model.tables`・`se.contrast` (`Error()` の層にも)・`proj`・`replications`・`alias`・`dummy.coef` (1.33.0) |
-| 推定周辺平均 | emmeans の `emmeans`、`ref_grid`、`contrast` (12 の方法、交互作用の対比と単純効果)、`pairs`、`emtrends`、`joint_tests`、`regrid` と、すべての調整 (tukey・scheffe・sidak・bonferroni・dunnettx・mvt・p.adjust の方法) つきの要約。lm・aov・glm・manova・lmer・glmer に対応。応答の尺度 (確率・率・オッズ比)。pbkrtest の Kenward-Roger の df と調整した共分散 (`kenwardRoger`) (1.23.0、`/emmeans`)。同等性・非劣性・非優越性の検定 (`delta`)、入れ子の因子 (`nesting`)、`exclude`/`include` (1.24.0)。clm・clmm・polr の当てはめと順序のモードに対応 (1.25.0)。coxph・coxme の当てはめに対応 (1.26.0) |
-| 混合モデル | lme4 の `lmer` と `glmer` (Laplace と適応的 Gauss-Hermite) と要約・予測・プロファイルと Wald の `confint`・`simulate`。lmerTest の Satterthwaite の検定と I・II・III 型の `anova`。ordinal の `clmm` (1.25.0)。coxme の `coxme` (1.26.0) (`/mixed`) |
+| 推定周辺平均 | emmeans の `emmeans`、`ref_grid`、`contrast` (12 の方法、交互作用の対比と単純効果)、`pairs`、`emtrends`、`joint_tests`、`regrid` と、すべての調整 (tukey・scheffe・sidak・bonferroni・dunnettx・mvt・p.adjust の方法) つきの要約。lm・aov・glm・manova・lmer・glmer に対応。応答の尺度 (確率・率・オッズ比)。pbkrtest の Kenward-Roger の df と調整した共分散 (`kenwardRoger`) (1.23.0、`/emmeans`)。同等性・非劣性・非優越性の検定 (`delta`)、入れ子の因子 (`nesting`)、`exclude`/`include` (1.24.0)。clm・clmm・polr の当てはめと順序のモードに対応 (1.25.0)。coxph・coxme の当てはめに対応 (1.26.0)。偏りを補正した逆変換、両辺の specs、`mult.levs`、反事実、joint tests の "(confounded)" の行、比較の矢印 (1.35.0) |
+| 混合モデル | lme4 の `lmer` と `glmer` (Laplace と適応的 Gauss-Hermite) と要約・予測・プロファイルと Wald の `confint`・`simulate` (1.35.0 から `nAGQ > 1` の当てはめのプロファイル、パラメトリック・ブートストラップ、`bootMer`、`simulate` の `newdata` と `newparams` も)。lmerTest の Satterthwaite の検定と I・II・III 型の `anova`。ordinal の `clmm` (1.25.0)。coxme の `coxme` (1.26.0) (`/mixed`) |
 | 回帰 | MASS の `polr`・`rlm`・`stepAIC`・`nls` と自己開始モデル、quantreg の `rq`、geepack の `geeglm`、glmnet、nnet の `multinom` (1.14.0)、AER の `tobit`、`betareg`、`loglin`・`loglm` (1.17.0)、BradleyTerry2 の `BTm` と qvcalc (1.18.0)、ordinal の `clm` (名義効果と尺度効果、`nominal_test`・`scale_test`) (1.25.0)。`stats4::mle` とそのプロファイルと区間、`nls` の自己開始モデルと `getInitial` (1.31.0)。Tukey の `line` (1.33.0) (`/regression`) |
-| 生存時間解析 | `survdiff`、`survfit` (重みつき・ロバスト・計数過程のデータも)、`coxph` (strata、cluster、ロバスト分散)、`coxZph`、`survreg`、`clogit` (1.12.0)、cmprsk の `cuminc`・`crr`、survRM2 の `rmst2`。時間依存 ROC (timeROC、survivalROC。1.19.0)。frailty 項 (gamma と gaussian)、`tt()` 項、層との交互作用、`survSplit`、`tmerge` (1.26.0) |
-| 診断の精度と一致 | pROC (`roc`、`auc`、`ci.auc`、`roc.test`、`coords`。部分 AUC の区間と検定、特異度・感度の検定、`var`、`cov`、`power.roc.test`、1.28.0)、epiR の `epi.tests`、Bland-Altman、mcr の Deming と Passing-Bablok の回帰。irr の κ・ICC・Kendall の W (1.28.0)、psych の ICC・α・ω、`polychor`、`polyserial`、`factanal` |
-| メタ分析 | metafor の `escalc`、`rma` (11 の推定量、メタ回帰)、`confintRma`、`predictRma`、`regtest`。meta の `metagen` から `trimfill` まで。netmeta (1.20.0)。metafor の `rma.mh`、`rma.peto`、`rma.glmm`、`rma.mv` (profile・confint・predict・robust・vcalc とともに)、`ranktest`、`emmprep` (1.27.0) |
+| 生存時間解析 | `survdiff`、`survfit` (重みつき・ロバスト・計数過程のデータも)、`coxph` (strata、cluster、ロバスト分散。スコア残差と dfbeta 残差は 1.35.0)、`coxZph`、`survreg`、`clogit` (1.12.0)、cmprsk の `cuminc`・`crr` (1.35.0 から `cengroup` も)、survRM2 の `rmst2`。時間依存 ROC (timeROC、survivalROC。1.19.0。survivalROC の最近傍推定量は 1.35.0)。`survfit` の `scale` (1.35.0)。frailty 項 (gamma と gaussian)、`tt()` 項、層との交互作用、`survSplit`、`tmerge` (1.26.0) |
+| 診断の精度と一致 | pROC (`roc`、`auc`、`ci.auc`、`roc.test`、`coords`。部分 AUC の区間と検定、特異度・感度の検定、`var`、`cov`、`power.roc.test`、1.28.0。Venkatraman の検定、平滑化した曲線と多クラスの曲線、`ci.coords`、1.35.0)、epiR の `epi.tests` (Youden 指数と NND は 1.35.0)、Bland-Altman (回帰に基づく一致限界と反復測定の一致限界は 1.35.0)、mcr の測定法の比較の回帰 (1.35.0 からすべての方法)。irr の κ・ICC・Kendall の W (1.28.0)、psych の ICC (1.35.0 から欠測した評定も)・α・ω、`polychor`、`polyserial`、`factanal` |
+| メタ分析 | metafor の `escalc`、`rma` (14 の推定量。PMM・GENQ・GENQM と利用者の重みは 1.35.0。メタ回帰)、`confintRma`、`predictRma`、`regtest`。meta の `metagen` から `trimfill` まで。netmeta (1.20.0)。metafor の `rma.mh`、`rma.peto`、`rma.glmm`、`rma.mv` (profile・confint・predict・robust・vcalc とともに)、`ranktest`、`emmprep` (1.27.0)。rma.mv の既知の相関行列と CAR・空間・GEN の構造、robust の CR2、vcalc の `time2`・`rvars`、rma.glmm の RR・RD・PLN・PR (1.35.0) |
 | 媒介と調整 | mediation の `mediate`、interactions の単純傾斜と Johnson-Neyman、Sobel、モンテカルロ、調整媒介 (1.16.0) |
 | 因果推論 | Matching の `Match`、cobalt のバランス表、tableone の SMD (1.12.0)。WeightIt の `weightit` と切り詰め・要約 (1.13.0) (`/causal`) |
 | 多変量解析 | `manova`、`lda`、`cancor`、`dist`、`hclust`、`kmeans`、`cmdscale`、ca の `ca` と `mjca`、`sammon`、`isoMDS`。`mahalanobis`・`cov.wt`・`cov2cor`・`princomp`・`varimax`・`promax` (1.29.0) (`/multivariate`) |
 | 時系列 | `acf`、`pacf`、`ccf`、`arima`、`ar`、`HoltWinters`、`stl`、`decompose`。forecast の `Arima`・`auto.arima`・`ets` と補助関数。tseries の検定 (1.20.0)。スペクトル (`fft`・`spec.pgram`・`spec.taper`・`spectrum`・`cpgram`・`kernel`・`kernapply`)、ARMA の道具 (`ARMAacf`・`ARMAtoMA`・`acf2AR`・`arima.sim`)、状態空間モデル (`StructTS`・Kalman の関数・`tsSmooth`) (1.32.0) (`/timeseries`) |
 | 平滑化 | `loess`・`smooth.spline`・`supsmu`・`ksmooth`・`runmed`・`smooth`・`isoreg` (1.30.0)。splines パッケージ (`bs`・`ns`・`splineDesign`・`interpSpline`・`periodicSpline`・`backSpline` など) と `ppr` (1.33.0) (`/smoothing`) |
-| 描画用のデータ | R の図が描く値を、どの描画ライブラリにも渡せる行として: 生存曲線と ROC 曲線、フォレスト・ファンネル・ネットワークの図、Q-Q プロット、密度、箱ひげ図、plot.lm の診断、予測、樹形図、バイプロット (1.21.0)、emmip と周辺平均 (1.23.0)、順序のあるモデルの確率 (1.25.0)、生存表と Cox のフォレストの図 (1.26.0)、L'Abbé と Baujat の図と metafor のほかの当てはめのフォレストの図 (1.27.0)、Bland-Altman プロットと管理図 (1.28.0) (`/plot`) |
+| 描画用のデータ | R の図が描く値を、どの描画ライブラリにも渡せる行として: 生存曲線と ROC 曲線、フォレスト・ファンネル・ネットワークの図、Q-Q プロット、密度、箱ひげ図、plot.lm の診断、予測、樹形図、バイプロット (1.21.0)、emmip と周辺平均 (1.23.0)、順序のあるモデルの確率 (1.25.0)、生存表と Cox のフォレストの図 (1.26.0)、L'Abbé と Baujat の図と metafor のほかの当てはめのフォレストの図 (1.27.0)、Bland-Altman プロットと管理図 (1.28.0)、周辺平均の比較の矢印 (1.35.0) (`/plot`) |
 | 線形代数と数値計算 | R の行列の関数 (R のピボットつきの `qr`、`chol`、`solve`、`svd`、`eigen`、`lu`、`prcomp`、`ginv`、`schur`、`expm`)。`integrate`、`optimize`、`optim` (6 つの方法、R と同じ反復)、`uniroot`、スプライン、`ode`、numDeriv。`nlm`・`nlminb`・`constrOptim`・`polyroot` (1.31.0) |
 | jStat | jStat のすべての関数に置き換えがあります ([docs/ja/migrating-from-jstat.md](docs/ja/migrating-from-jstat.md)) |
 
@@ -79,19 +80,21 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 各版の挙動の文書 (`oracle/*-behaviour.md` の「Choices」または「rStats.js's choices」) に、含めなかったものとその理由を
 記録しています。主なもの:
 
-- **推定周辺平均** (1.23.0): `bias.adjust`、counterfactuals、両辺の specs、`mult.levs`、joint tests の `(confounded)` の行、
-  `plot(emm, comparisons = TRUE)` の比較の矢印 ([oracle/emmeans-behaviour.md](oracle/emmeans-behaviour.md)。`delta`・
-  `nesting`・`exclude`/`include` は 1.24.0 で足した)。
-- **混合モデル**: ブートストラップの区間、`nAGQ > 1` の当てはめと分散パラメータのプロファイル、`simulate` の `newparams` と
-  `allow.new.levels`、逆ガウス分布の乱数。
-- **メタ分析** (metafor、1.5.0・1.27.0): 推定量 `PMM`・`GENQ`・`GENQM`。rma.mv の既知の相関行列 `R`、空間・CAR・GEN の構造と
-  `sparse`。robust の clubSandwich (CR2)。vcalc の `time2` と `rvars`。rma.glmm の RR・RD・PLN・PR。
-- **サンプルサイズ**: epiR のほかの族、McNemar の検定のサンプルサイズの探索、powerSurvEpi のパイロットデータ・交互作用・
-  層別の形、`ph2single`、群逐次デザイン。
-- **生存時間解析**: `survfit` の `scale`、`crr` の `cengroup`、`coxph` のスコア残差と dfbeta 残差。
-- **診断の精度と一致**: pROC の Venkatraman の検定、平滑化した曲線、多クラスの曲線、座標の区間。Youden 指数の区間。回帰に基づく一致限界と反復測定の一致限界。mcr の `PaBaLarge`、`LinReg`、`WLinReg`、`PBequi`、`TS`。
-  欠測した評価のある `ICC`。TOSTER の `log_TOST`、`wilcox_TOST`、`boot_t_TOST`。
-- **時間依存 ROC**: survivalROC の最近傍の推定量。
+ここに挙げていたものの大部分は 1.35.0 で足しました (推定周辺平均は残りがありません)。残っているもの:
+
+- **混合モデル**: 分散パラメータのプロファイル (Gamma・逆ガウス・gaussian の glmer の `.sigma` の行。lme4 のラプラスの基準は
+  分散パラメータを 1 に固定しているので、プロファイルの基準を先に決める必要がある)。逆ガウス分布の乱数の R との照合 (lme4 が
+  使う statmod が参照のイメージにない)。bootMer の semiparametric の型 (lme4 でも試験的)。
+- **メタ分析** (metafor): rma.mv の `cvvc` と大圏距離 (`dist = "gcd"`: metafor が使う sp が参照のイメージにない)。`confintRma`
+  の type "HT"。robust の CR2 と clubSandwich パッケージとの照合 (参照のイメージにない。rStats.js は論文から CR2 を計算する)。
+- **サンプルサイズ**: epiR のほかの族 (出力がヘルプと合わない `epi.sscompb`・`epi.sscompc` と、コホート・症例対照・横断・
+  クラスター・層別・診断・サーベイランスの族)、powerSurvEpi の `powerEpiCont`・`ssizeEpiCont` と `powerConLogistic.*`。
+- **生存時間解析**: `coxphResiduals` のマルチンゲール・逸脱度・Schoenfeld・partial の残差 (スコア残差と dfbeta 残差は
+  1.35.0)。Cox の当てはめの曲線の `scale`。
+- **診断の精度と一致**: pROC の `ci.thresholds`・`ci.se`・`ci.sp`、`coords`・`ci.coords` の input sensitivity/specificity、
+  `fitdistr`・`logcondens` による平滑化。mcr の PBequi・TS の解析的な区間 (Dufey 2020 の分散の推定。ヘルプにも手に入る論文にも
+  ない)。TOSTER の `boot_t_TOST` (再標本は出力と vignette から特定できたが、限界の検定の p 値は特定できていない)。反復測定の
+  一致限界の信頼区間 (Zou 2013: 論文が手元になく、参照の R パッケージにもない)。
 
 ## 対象外
 

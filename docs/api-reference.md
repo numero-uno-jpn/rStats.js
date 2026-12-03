@@ -245,6 +245,17 @@ emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // pairs within each
 emmSummary(pairs(emm, { exclude: ["placebo"] }));          // the other levels only
 ```
 
+From 1.35.0 the bias-adjusted back-transformation, two-sided formulas, `mult.levs`, counterfactuals, the
+"(confounded)" rows of joint tests and the comparison arrows are there too:
+
+```ts
+const lg = emmeans(lm("log(y) ~ dose", data), "dose");
+emmSummary(lg, { type: "response", biasAdjust: true });     // h(η) + h''(η) σ²/2, σ the residual sd
+const both = emmeans(lm("y ~ dose * supp", data), "pairwise ~ dose | supp"); // { emmeans, contrasts }
+emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group", { counterfactuals: "group" }); // G-computation
+emmPlotData(emm, { comparisons: true });                    // the arrows lcmpl, rcmpl (in /plot)
+```
+
 Summaries are `{ columns, data, messages }` with R's column names and R's annotations. The multivariate normal and t
 probabilities and quantiles (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, mvtnorm's) are in `/distributions`, and the data
 of interaction plots (`emmipData`) and of the means with their intervals (`emmPlotData`) in `/plot`. See the
@@ -363,6 +374,9 @@ coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // the gamma
 coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
 survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
 survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // the risk table
+coxphResiduals(coxph("Surv(time, status) ~ age + sex", lung), { type: "dfbeta" });      // also "score", "dfbetas"
+survfit("Surv(time, status) ~ sex", lung, { scale: 365.25 });                         // times, medians, rmean in years
+crr(time, status, cov, { cengroup: centre });               // censoring distributions within groups
 ```
 
 coxme's variances are found to the optimum (R's optim stops earlier), a variance at the boundary is 0, and R's sparse
@@ -385,6 +399,7 @@ timeROCCompare(f, timeROC(time, status, marker2, { times: [365, 730, 1095], iid:
 timeROC(time, status, marker, { times: [365], weighting: "cox", otherMarkers: covariates }); // or "aalen"
 seSpPPVNPV(2.5, time, status, marker, { times: [365], iid: true }); // Se, Sp, PPV, NPV of marker > 2.5
 survivalROC(time, status, marker, { predictTime: 365 });              // Heagerty's Kaplan-Meier estimator
+survivalROC(time, status, marker, { predictTime: 365, span: 0.25 });  // the nearest-neighbour estimator (NNE)
 ```
 
 `timeROC` follows `timeROC::timeROC`: the cases are T < t with the cause, the controls T > t (and, for competing risks
@@ -430,11 +445,15 @@ rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // multilevel
 confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
 ranktest(yi, { vi });
 emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+rma(yi, vi, { method: "GENQ", weights: n }); robustRma(f, study, { clubSandwich: true });   // 1.35.0
+rmaMv(yi, vi, { random: "~ 1 | species", R: { species: phylo }, data });                  // a known correlation matrix
+rmaMv(yi, vi, { random: "~ x + y | study", struct: "SPEXP", data });                      // spatial (also CAR, GEN)
 ```
 
 `rmaMv` and `rmaGlmm` maximise to the optimum (R stops near it); `rmaMv`'s random effects are `~ 1 | id` terms (also
-nested) and up to two `~ inner | outer` terms with the structures CS, HCS, UN, ID, DIAG, AR and HAR, with ML or REML and
-any component fixed.
+nested, also with a known correlation matrix `R`) and up to two `~ inner | outer` terms with the structures CS, HCS, UN,
+ID, DIAG, AR, HAR, CAR, the spatial SPEXP, SPGAU, SPLIN, SPRAT and SPSPH (with `dist`) and GEN, with ML or REML and any
+component fixed.
 
 ## Control charts
 

@@ -129,8 +129,12 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   default), `cov.reduce` → `covReduce`, `cov.keep` → `covKeep`. `test(x, delta = 0.5, side = "noninferiority")` →
   `emmTest(x, { delta: 0.5, side: "noninferiority" })` (equivalence by default, TOST), `nesting = "drug %in% route"` →
   `nesting: "drug %in% route"` (or `{ drug: "route" }`; detected otherwise), `pairs(emm, exclude = 2)` →
-  `pairs(emm, { exclude: [2] })` (positions or labels; `include` likewise). emmeans takes lm, aov, glm, manova, lmer,
-  glmer, clm, clmm, polr, coxph and coxme fits, and metafor's through `emmprep`.
+  `pairs(emm, { exclude: [2] })` (positions or labels; `include` likewise). `emmeans(fit, pairwise ~ A)` →
+  `emmeans(fit, "pairwise ~ A")` (`{ emmeans, contrasts }`); `bias.adjust = TRUE, sigma = s` → `biasAdjust: true,
+  sigma: s` (in `emmSummary`, or as defaults in `refGrid`/`emmeans`); `mult.levs` → `multLevs`, `counterfactuals = "A"`
+  → `counterfactuals: "A"`; `joint_tests` gives R's "(confounded)" rows (`showconf`); `plot(emm, comparisons = TRUE)`
+  → `emmPlotData(emm, { comparisons: true })` in `/plot` (the arrows `lcmpl`, `rcmpl`). emmeans takes lm, aov, glm,
+  manova, lmer, glmer, clm, clmm, polr, coxph and coxme fits, and metafor's through `emmprep`.
 - Mixed models: lme4's `lmer(y ~ x + (x | subject), data = d, REML = FALSE)` →
   `lmer("y ~ x + (x | subject)", d, { REML: false })` from `@numero-uno-jpn/rstats/mixed`, with `(1 | a/b)`,
   `(1 | a:b)`, `(x || g)` and crossed terms. The result has the fields `fixef`, `coefTable` (`{ estimate, stdError,
@@ -152,8 +156,10 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `anova(fit)` → `glmerAnova(fit)`, `anova(m1, m2)` → `glmerAnova([m1, m2], { names })` (glmer, lmer and glm fits);
   `predict(fit, newdata, re.form, type, se.fit)` → `glmerPredict(fit, { newdata, reForm, type, seFit })` and
   `lmerPredict(fit, ...)`. `confint(fit)` → `confintLmer(fit)` or `confintGlmer(fit)` (profile likelihood by default;
-  `method: "Wald"` for Wald intervals); `simulate(fit, nsim, seed)` → `simulateLmer(fit, { nsim, seed })` or
-  `simulateGlmer(fit, { nsim, seed })`. Pass the original fit object (not a copy). For `nAGQ > 1` the log-likelihood is the
+  `method: "Wald"` for Wald intervals, `method: "boot"` with `nsim`, `bootType` and `seed` for lme4's bootstrap
+  intervals); `simulate(fit, nsim, seed, newdata, newparams, allow.new.levels)` → `simulateLmer(fit, { nsim, seed,
+  newdata, newparams, allowNewLevels })` or `simulateGlmer(fit, ...)`; `bootMer(fit, FUN, nsim, seed)` →
+  `bootMerLmer(fit, (f) => [...], { nsim, seed })` or `bootMerGlmer`. Pass the original fit object (not a copy). For `nAGQ > 1` the log-likelihood is the
   true one (R leaves out a constant).
 - Ordinal logistic regression: MASS's `polr(y ~ x, data = d, method = "logistic")` → `polr("y ~ x", d, { method: "logistic" })` from `@numero-uno-jpn/rstats/regression`; use `polrSummary(fit)`, `polrVcov(fit)`, `polrPredict(fit, { type: "probs" })`, `polrConfint(fit)` and `polrAnova(fit1, fit2)`. The five links are `logistic`, `probit`, `cloglog`, `loglog` and `cauchit`.
 - Cumulative link models: ordinal's `clm(rating ~ temp + contact, scale = ~ temp, nominal = ~ contact, data = wine,
@@ -192,7 +198,9 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   RMST/RMTL contrasts. `coxph(time, status, x, { start, id })` accepts counting-process data and
   `coxZph(fit, options)` tests proportional hazards. `cuminc(time, status, options)` and
   `timepoints(fit, times)` give cumulative-incidence curves and Gray tests; `crr(time, status, cov1, options)`
-  and `predictCrr` fit and predict Fine-Gray regression. `survreg`, `survregPredict` and
+  (also `cengroup`) and `predictCrr` fit and predict Fine-Gray regression. `residuals(fit, type = "dfbeta")` of a
+  coxph fit → `coxphResiduals(fit, { type: "dfbeta" })` (`"score"`, `"dfbeta"`, `"dfbetas"`; `collapse`);
+  `summary(survfit(...), scale = 365.25)` → `survfit(..., { scale: 365.25 })`. `survreg`, `survregPredict` and
   `survregResiduals` fit and inspect parametric accelerated-failure-time models.
 - coxme's `coxme(Surv(time, status) ~ rx + (1 | litter), data = rats, vfixed = 0.5)` →
   `coxme("Surv(time, status) ~ rx + (1 | litter)", rats, { vfixed: [0.5] })` from `/mixed` (`fixef` → `coefficients`,
@@ -208,7 +216,7 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   coxph and coxme fits.
 - Time-dependent ROC (main entry point): timeROC's `timeROC(T, delta, marker, cause, times)` → `timeROC(time, delta,
   marker, { cause, times })`, `confint` → `timeROCConfint`, `compare` → `timeROCCompare`, `SeSpPPVNPV` → `seSpPPVNPV`;
-  survivalROC → `survivalROC`.
+  survivalROC → `survivalROC` (`method: "NNE"` with `span` or `lambda`, or the Kaplan-Meier estimator).
 
 ## Tests, power and agreement
 
@@ -233,17 +241,20 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   `pwr.anova.test(k = 3, f = 0.25, power = 0.8)` → `pwrAnovaTest({ k: 3, f: 0.25, power: 0.8 })`
   (`sig.level` → `sigLevel`). effectsize's `cohens_d(x, y)` → `cohensD(x, y)` (`{ name, value, ciLow, ciHigh }`),
   `eta_squared(model)` → `etaSquared(anova(fit))` or `etaSquared(Anova(fit, { type: 3 }))`.
-- Trial-design sample size and power: epiR's parallel-trial `epi.ss*` functions → `epiSsequb`, `epiSsequc`, `epiSsninfb`, `epiSsninfc`, `epiSssupb` and `epiSssupc`; exact paired McNemar power → `powerPaired2x2`; survival sample size and power → `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi` and `numDEpi`; Simon's two-stage design → `ph2simon`.
+- Trial-design sample size and power: epiR's parallel-trial `epi.ss*` functions → `epiSsequb`, `epiSsequc`, `epiSsninfb`, `epiSsninfc`, `epiSssupb` and `epiSssupc`; exact paired McNemar power → `powerPaired2x2`; `ssizePaired2x2` (the smallest number of pairs); epiR's `epi.sssimpleestb`/`epi.sssimpleestc` → `epiSssimpleestb`, `epiSssimpleestc`; survival sample size and power → `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi` and `numDEpi` (also with a pilot data set as the first argument), `powerEpiInt.*`/`ssizeEpiInt.*` → `powerEpiInt`, `ssizeEpiInt`, `power.stratify`/`ssize.stratify` → `powerStratify`, `ssizeStratify`; clinfun's Simon two-stage design → `ph2simon`, `ph2single` → `ph2single`, `gsdesign.normal`/`.binomial`/`.survival` → `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`.
 - Diagnostic accuracy and agreement: pROC's `roc(response, predictor)` → `roc(response, predictor)` (also `roc("y ~
   x", d)` and `roc({ controls, cases })`), `auc(r, partial.auc = c(1, 0.8))` → `auc(r, { partialAuc: [1, 0.8] })`,
-  `ci.auc(r)` → `ciAuc(r)` (DeLong; `{ method: "bootstrap" }`), `roc.test(r1, r2)` → `rocTest(r1, r2)`, `coords(r,
+  `ci.auc(r)` → `ciAuc(r)` (DeLong; `{ method: "bootstrap" }`), `roc.test(r1, r2)` → `rocTest(r1, r2)` (also `{ method: "venkatraman" }`), `multiclass.roc` → `multiclassRoc`, `smooth(r)` →
+  `smoothRoc(r)`, `ci.coords(r, x)` → `ciCoords(r, x)`, `coords(r,
   "best")` → `coords(r, "best")` (column arrays), `var(r)` → `varRoc(r)`, `cov(r1, r2)` → `covRoc(r1, r2)`,
   `power.roc.test` → `powerRocTest`; epiR's `epi.tests(tab)` → `diagnosticTests(tab)`; BlandAltmanLeh's
-  `bland.altman.stats(x, y)` → `blandAltman(x, y)`; mcr's `mcreg(x, y, method.reg = "PaBa")` → `mcreg(x, y, {
-  methodReg: "PaBa" })`; psych's `ICC(m)` → `ICC(m)` (irr's `icc` is a separate function); psych's `omega(m,
+  `bland.altman.stats(x, y)` → `blandAltman(x, y)`; regression-based and repeated-measures limits of
+  agreement (Bland and Altman 1999, 2007) → `blandAltmanRegression(x, y)`, `blandAltmanRepeated(x, y, subject)`;
+  mcr's `mcreg(x, y, method.reg = "PaBa")` → `mcreg(x, y, { methodReg: "PaBa" })` (every method of mcr); psych's
+  `ICC(m)` → `ICC(m)` (missing ratings as NaN; irr's `icc` is a separate function); psych's `omega(m,
   nfactors = 3)` → `omega(x, { nfactors: 3 })` (`omega(null, { covmat: R })` for a correlation matrix); TOSTER's
   `t_TOST(x, y, eqb = 0.5)` → `tTOST(x, y, { eqb: 0.5 })` and `tsum_TOST(m1, sd1, n1, m2, sd2, n2, eqb = 0.5)` →
-  `tsumTOST({ m1, sd1, n1, m2, sd2, n2 }, { eqb: 0.5 })`.
+  `tsumTOST({ m1, sd1, n1, m2, sd2, n2 }, { eqb: 0.5 })`, `log_TOST` → `logTOST`, `wilcox_TOST` → `wilcoxTOST`.
 - Control charts (main entry point): qcc's `qcc(data, type = "xbar")` → `qcc(data, { type: "xbar" })`, `cusum`,
   `ewma`, `mqcc`, `ocCurves`, `processCapability`, `paretoChart`, and the median chart `medianChart`.
 
@@ -251,7 +262,9 @@ For use from a CDN without a bundler, see the README section "Using it in the br
 
 - metafor: `escalc` → `escalc`, `rma.uni` → `rma`, `confint.rma` → `confintRma`, `predict.rma` → `predictRma`, and
   `regtest` → `regtest`. `rma` accepts effect sizes and sampling variances or an `escalc` result; moderators may be
-  supplied as a numeric matrix. `rma.mh` → `rmaMh({ measure, ai, bi, ci, di })` (or x1i, t1i, x2i, t2i), `rma.peto` →
+  supplied as a numeric matrix; `method` also `"PMM"`, `"GENQ"` and `"GENQM"`, and `weights`. `rma.mv`'s `R`, `Rscale`,
+  `struct = "CAR"`, the spatial structures with `dist`, and `"GEN"`; `robust(fit, cluster, clubSandwich = TRUE)` →
+  `robustRma(fit, cluster, { clubSandwich: true })`. `rma.mh` → `rmaMh({ measure, ai, bi, ci, di })` (or x1i, t1i, x2i, t2i), `rma.peto` →
   `rmaPeto`, `rma.glmm` → `rmaGlmm({ measure, ..., model })`, `rma.mv` → `rmaMv(yi, V, { random: "~ 1 | a/b", mods, data,
   struct })` with `profileRmaMv`, `confintRmaMv`, `predictRmaMv`, `robust` → `robustRma(fit, cluster)`, `vcalc` →
   `vcalc(vi, { cluster, obs, rho })`, `ranktest`, `emmprep` (in `/emmeans`), `labbe`/`baujat` → `labbePlotData`/

@@ -183,6 +183,16 @@ emmSummary(pairs(emmeans(cows, "drug", { by: "route" })));  // route の中で�
 emmSummary(pairs(emm, { exclude: ["placebo"] }));          // ほかの水準だけ
 ```
 
+1.35.0 から、偏りを補正した逆変換、両辺の式、`mult.levs`、反事実、joint tests の "(confounded)" の行、比較の矢印もあります:
+
+```ts
+const lg = emmeans(lm("log(y) ~ dose", data), "dose");
+emmSummary(lg, { type: "response", biasAdjust: true });     // h(η) + h''(η) σ²/2 (σ は残差の標準偏差)
+const both = emmeans(lm("y ~ dose * supp", data), "pairwise ~ dose | supp"); // { emmeans, contrasts }
+emmeans(glm("z ~ group + x", data, { family: "binomial" }), "group", { counterfactuals: "group" }); // G 計算
+emmPlotData(emm, { comparisons: true });                    // 矢印 lcmpl・rcmpl (/plot)
+```
+
 要約は `{ columns, data, messages }` で、列名と注記は R と同じです。多変量正規・t の確率と分位点 (`pmvnorm`・`pmvt`・
 `qmvnorm`・`qmvt`、mvtnorm のもの) は `/distributions` に、交互作用プロットのデータ (`emmipData`) と平均と区間のデータ
 (`emmPlotData`) は `/plot` にあります。[分析の手引き 2](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/02-models-and-means.html)
@@ -295,6 +305,9 @@ coxph("Surv(time, status) ~ rx + frailty(litter)", rats).frailty;   // gamma fra
 coxph("Surv(time, status) ~ karno + tt(karno)", veteran, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i] + 20)) });
 survSplit("Surv(time, status) ~ .", veteran, { cut: [60, 120], episode: "timegroup" });
 survTableData(survfit("Surv(time, status) ~ sex", lung), { times: [0, 180, 365] });   // リスク表
+coxphResiduals(coxph("Surv(time, status) ~ age + sex", lung), { type: "dfbeta" });      // "score"・"dfbetas" も
+survfit("Surv(time, status) ~ sex", lung, { scale: 365.25 });                         // 時間・中央値・rmean を年で
+crr(time, status, cov, { cengroup: centre });               // 群ごとの打ち切りの分布
 ```
 
 coxme の分散は最適解まで求め (R の optim はその手前で止まる)、境界の分散は 0 です。50 水準以上のグループには R の疎な
@@ -317,6 +330,7 @@ timeROCCompare(f, timeROC(time, status, marker2, { times: [365, 730, 1095], iid:
 timeROC(time, status, marker, { times: [365], weighting: "cox", otherMarkers: covariates }); // または "aalen"
 seSpPPVNPV(2.5, time, status, marker, { times: [365], iid: true }); // marker > 2.5 の感度・特異度・的中率
 survivalROC(time, status, marker, { predictTime: 365 });              // Heagerty らの Kaplan-Meier 推定量
+survivalROC(time, status, marker, { predictTime: 365, span: 0.25 });  // 最近傍推定量 (NNE)
 ```
 
 `timeROC` は `timeROC::timeROC` に合わせています。事例は原因の事象が T < t の人、対照は T > t の人 (競合リスクの定義 (ii)
@@ -362,10 +376,14 @@ rmaMv(yi, vi, { random: "~ 1 | district/school", data }); // 多層
 confintRmaMv(f); profileRmaMv(f, { tau2: 1 }); robustRma(f, study); predictRmaMv(f, { newmods: [[1, 0]] });
 ranktest(yi, { vi });
 emmSummary(emmeans(emmprep(rma(yi, vi, { mods: "~ alloc", data })), "alloc"));
+rma(yi, vi, { method: "GENQ", weights: n }); robustRma(f, study, { clubSandwich: true });   // 1.35.0
+rmaMv(yi, vi, { random: "~ 1 | species", R: { species: phylo }, data });                  // 既知の相関行列
+rmaMv(yi, vi, { random: "~ x + y | study", struct: "SPEXP", data });                      // 空間 (CAR・GEN も)
 ```
 
-`rmaMv` と `rmaGlmm` は最適点まで最大化します (R はその手前で止まる)。`rmaMv` の変量効果は `~ 1 | id` の項 (入れ子も) と、
-CS・HCS・UN・ID・DIAG・AR・HAR の構造をもつ最大 2 つの `~ inner | outer` の項で、ML か REML、どの成分も固定できます。
+`rmaMv` と `rmaGlmm` は最適点まで最大化します (R はその手前で止まる)。`rmaMv` の変量効果は `~ 1 | id` の項 (入れ子も、
+既知の相関行列 `R` つきも) と、CS・HCS・UN・ID・DIAG・AR・HAR・CAR、空間の SPEXP・SPGAU・SPLIN・SPRAT・SPSPH (`dist` つき)、
+GEN の構造をもつ最大 2 つの `~ inner | outer` の項で、ML か REML、どの成分も固定できます。
 
 ## 管理図
 
