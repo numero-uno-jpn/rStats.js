@@ -738,7 +738,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | Tukey's all-pairs test of means. |
 | `var.test()` | `varTest` | F test that the variances of two normal samples have a given ratio. |
 | `pROC::var()` | `varRoc` | The variance of the area under a ROC curve. |
-| `metafor::vcalc()` | `vcalc` | The variance-covariance matrix of the sampling errors of dependent estimates from their variances and the structure of the dependence: clusters and subgroups, observations and types of constructs, time points, and contrasts sharing a condition. |
+| `metafor::vcalc()` | `vcalc` | The variance-covariance matrix of the sampling errors of dependent estimates from their variances and the structure of the dependence: clusters and subgroups, observations and types of constructs, time points, and contrasts sharing a condition, or from the clusters' correlation matrices. |
 | `sandwich::vcovCL()` | `vcovCL` | Clustered covariance matrix of the coefficients of an `lm` or `glm` fit. |
 | `sandwich::vcovHC()` | `vcovHC` | Heteroskedasticity-consistent covariance matrix of the coefficients of an `lm` or `glm` fit. |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon signed rank and rank sum tests. |

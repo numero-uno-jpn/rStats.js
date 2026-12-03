@@ -40,9 +40,9 @@
     "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。"
   },
   "ConfintRmaOptions.type#summary": {
-    "hash": "a69908df212d",
-    "en": "The interval: \"QP\" (from the Q-profile, default) or \"PL\" (profile likelihood).",
-    "ja": "区間の種類です: \"QP\" (Q プロファイル、既定) または \"PL\" (プロファイル尤度)。"
+    "hash": "f15d0ca657de",
+    "en": "The interval: \"QP\" (from the Q-profile), \"GENQ\" (the generalized Q-statistic interval of Jackson 2013 with the\nfit's weights; for fits by GENQ and GENQM) or \"PL\" (profile likelihood). Default: \"GENQ\" for the estimators GENQ and\nGENQM, otherwise \"QP\".",
+    "ja": "区間の種類です: \"QP\" (Q プロファイル)、\"GENQ\" (当てはめの重みによる Jackson 2013 の一般化 Q 統計量の区間。GENQ と GENQM による当てはめで使えます)、または \"PL\" (プロファイル尤度)。既定は、推定量が GENQ と GENQM のとき \"GENQ\"、それ以外は \"QP\" です。"
   },
   "DecompDesignResult#summary": {
     "hash": "8ed44ad10eb6",
@@ -100,9 +100,9 @@
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。ここでは netmeta 自身の警告はありません (experiments/check134-C-net.json)。"
   },
   "EscalcMeasure#summary": {
-    "hash": "217969ab9278",
-    "en": "Effect-size measure supported by {@link escalc}: from 2x2 tables RR, OR, RD and PETO (Peto's log odds ratio), from\nevent counts and person-times IRR and IRD, from single groups PLO (log odds of a proportion) and IRLN (log incidence\nrate), and MD, SMD and ZCOR.",
-    "ja": "{@link escalc} が対応する効果量の尺度です。2x2 表からは RR、OR、RD、PETO (Peto の対数オッズ比)、イベント数と人時からは IRR と IRD、1 群からは PLO (割合の対数オッズ) と IRLN (対数発生率)、また MD、SMD、ZCOR です。"
+    "hash": "dd9fe6d14f6f",
+    "en": "Effect-size measure supported by {@link escalc}: from 2x2 tables RR, OR, RD and PETO (Peto's log odds ratio), from\nevent counts and person-times IRR and IRD, from single groups PLO (log odds of a proportion), PLN (log proportion),\nPR (raw proportion; PLN and PR 1.35.0) and IRLN (log incidence rate), and MD, SMD and ZCOR.",
+    "ja": "{@link escalc} が対応する効果量の尺度です。2x2 表からは RR、OR、RD、PETO (Peto の対数オッズ比)、イベント数と人時からは IRR と IRD、1 群からは PLO (割合の対数オッズ)、PLN (割合の対数)、PR (割合そのもの。PLN と PR は 1.35.0)、IRLN (対数発生率)、また MD、SMD、ZCOR です。"
   },
   "EscalcOptions#summary": {
     "hash": "e2493cfc2c04",
@@ -330,9 +330,9 @@
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 与えられたメタ分析の警告です。"
   },
   "MetaMethod#summary": {
-    "hash": "506131fd9efa",
-    "en": "Estimator for the between-study variance.",
-    "ja": "研究間分散の推定法です。"
+    "hash": "8f7a248953bc",
+    "en": "Estimator for the between-study variance. \"PMM\" is the median-unbiased Paule-Mandel estimator, \"GENQ\" the\ngeneralized Q-statistic estimator and \"GENQM\" its median-unbiased version (the last two need `weights`; 1.35.0).",
+    "ja": "研究間分散の推定法です。\"PMM\" は中央値不偏の Paule-Mandel 推定量、\"GENQ\" は一般化 Q 統計量の推定量、\"GENQM\" はその中央値不偏版です (後の 2 つは `weights` が必要。1.35.0)。"
   },
   "MetaNullEffectOptions#summary": {
     "hash": "c753bbf635b3",
@@ -1320,9 +1320,9 @@
     "ja": "反復推定量 (ML、REML) における tau^2 の初期値です (既定は Hedges 推定量)。"
   },
   "RmaControl.tau2Max#summary": {
-    "hash": "6b0085206068",
-    "en": "The upper end of the root search for tau^2 of the EB and PM estimators.",
-    "ja": "EB 推定量と PM 推定量の tau^2 の求根探索の上端です。"
+    "hash": "55d1285bd31f",
+    "en": "The upper end of the root search for tau^2 of the EB, PM and PMM estimators.",
+    "ja": "EB、PM、PMM 推定量の tau^2 の求根探索の上端です。"
   },
   "RmaControl.threshold#summary": {
     "hash": "e27fcfdd7f95",
@@ -1330,9 +1330,9 @@
     "ja": "収束の閾値です: tau^2 の変化がこれより小さくなると反復を止めます (既定 1e-5)。"
   },
   "RmaControl.tol#summary": {
-    "hash": "121d21900569",
-    "en": "The relative tolerance of the root search of the PM estimator (default 1e-14).",
-    "ja": "PM 推定量の求根探索の相対許容誤差です (既定 1e-14)。"
+    "hash": "4336a78515cd",
+    "en": "The relative tolerance of the root search of the PM and PMM estimators (default 1e-14).",
+    "ja": "PM 推定量と PMM 推定量の求根探索の相対許容誤差です (既定 1e-14)。"
   },
   "RmaCorrectionTo#summary": {
     "hash": "b53761557181",
@@ -1400,9 +1400,9 @@
     "ja": "対数尤度です。"
   },
   "RmaGlmmMeasure#summary": {
-    "hash": "3087dd004f9a",
-    "en": "Effect-size measure of {@link rmaGlmm}.",
-    "ja": "{@link rmaGlmm} の効果量の尺度です。"
+    "hash": "a21daf256754",
+    "en": "Effect-size measure of {@link rmaGlmm}. RR and RD (2x2 tables; UM.FS and UM.RS) and PLN and PR (single groups) are\nmetafor's experimental measures, the binomial models with the log and the identity link (1.35.0; with R's warning).",
+    "ja": "{@link rmaGlmm} の効果量の尺度です。RR と RD (2x2 表。UM.FS と UM.RS) と PLN と PR (1 群) は metafor の試験的な尺度で、log リンクと identity リンクの二項モデルです (1.35.0。R の警告つき)。"
   },
   "RmaGlmmModel#summary": {
     "hash": "24cd864af9d4",
@@ -1420,14 +1420,14 @@
     "ja": "研究ごとの推定値 (yi、vi。図と I2 に使います) の補正です。escalc と同じです。"
   },
   "RmaGlmmOptions.ai#summary": {
-    "hash": "2f2b132f35d4",
-    "en": "2x2 tables (OR): events of group 1 (with bi, ci, di, or with ci, n1i, n2i).",
-    "ja": "2x2 表 (OR): 群 1 のイベント数です (bi、ci、di とともに、または ci、n1i、n2i とともに与えます)。"
+    "hash": "c9632b2c88e4",
+    "en": "2x2 tables (OR, RR, RD): events of group 1 (with bi, ci, di, or with ci, n1i, n2i).",
+    "ja": "2x2 表 (OR、RR、RD): 群 1 のイベント数です (bi、ci、di とともに、または ci、n1i、n2i とともに与えます)。"
   },
   "RmaGlmmOptions.bi#summary": {
-    "hash": "52ebac5062a1",
-    "en": "Non-events of group 1 (OR; or give n1i instead).",
-    "ja": "群 1 の非イベント数です (OR。代わりに n1i を与えることもできます)。"
+    "hash": "5ec36a7fb044",
+    "en": "Non-events of group 1 (OR, RR, RD; or give n1i instead).",
+    "ja": "群 1 の非イベント数です (OR、RR、RD。代わりに n1i を与えることもできます)。"
   },
   "RmaGlmmOptions.btt#summary": {
     "hash": "e58d7d8d3761",
@@ -1435,9 +1435,9 @@
     "ja": "オムニバス検定の係数の位置です (1 始まり。既定は切片以外のすべて)。"
   },
   "RmaGlmmOptions.ci#summary": {
-    "hash": "7d444e81767b",
-    "en": "Events of group 2 (OR).",
-    "ja": "群 2 のイベント数です (OR)。"
+    "hash": "9f65a06f2d71",
+    "en": "Events of group 2 (OR, RR, RD).",
+    "ja": "群 2 のイベント数です (OR、RR、RD)。"
   },
   "RmaGlmmOptions.coding#summary": {
     "hash": "cb1ac5722cd2",
@@ -1455,9 +1455,9 @@
     "ja": "`mods` の式が参照するデータフレームです。"
   },
   "RmaGlmmOptions.di#summary": {
-    "hash": "32e0b32302ad",
-    "en": "Non-events of group 2 (OR; or give n2i instead).",
-    "ja": "群 2 の非イベント数です (OR。代わりに n2i を与えることもできます)。"
+    "hash": "f78e0be277c9",
+    "en": "Non-events of group 2 (OR, RR, RD; or give n2i instead).",
+    "ja": "群 2 の非イベント数です (OR、RR、RD。代わりに n2i を与えることもできます)。"
   },
   "RmaGlmmOptions.drop00#summary": {
     "hash": "d6ecf79dd628",
@@ -1485,9 +1485,9 @@
     "ja": "\"ML\" (変量効果、既定) または \"EE\" (等効果) です。"
   },
   "RmaGlmmOptions.mi#summary": {
-    "hash": "74d050f3e53f",
-    "en": "Single groups: the non-events (PLO; or give ni instead).",
-    "ja": "1 群: 非イベント数です (PLO。代わりに ni を与えることもできます)。"
+    "hash": "c33f3251308b",
+    "en": "Single groups: the non-events (PLO, PLN, PR; or give ni instead).",
+    "ja": "1 群: 非イベント数です (PLO、PLN、PR。代わりに ni を与えることもできます)。"
   },
   "RmaGlmmOptions.model#summary": {
     "hash": "fbd5f0940269",
@@ -1500,14 +1500,14 @@
     "ja": "モデレーター: 片側の式 (`data` とともに)、ベクトル、または行列です。"
   },
   "RmaGlmmOptions.n1i#summary": {
-    "hash": "35fe27c63a46",
-    "en": "The sizes of group 1 (OR; an alternative to bi).",
-    "ja": "群 1 の大きさです (OR。bi の代わり)。"
+    "hash": "1c376d08eb5b",
+    "en": "The sizes of group 1 (OR, RR, RD; an alternative to bi).",
+    "ja": "群 1 の大きさです (OR、RR、RD。bi の代わり)。"
   },
   "RmaGlmmOptions.n2i#summary": {
-    "hash": "e4dee56d902a",
-    "en": "The sizes of group 2 (OR; an alternative to di).",
-    "ja": "群 2 の大きさです (OR。di の代わり)。"
+    "hash": "664ec2feda9c",
+    "en": "The sizes of group 2 (OR, RR, RD; an alternative to di).",
+    "ja": "群 2 の大きさです (OR、RR、RD。di の代わり)。"
   },
   "RmaGlmmOptions.nAGQ#summary": {
     "hash": "e61b33b33732",
@@ -1515,9 +1515,9 @@
     "ja": "適応的 Gauss-Hermite 求積の点の数です (既定 7。1 は Laplace 近似で、ML の UM.RS では 1 を使います)。"
   },
   "RmaGlmmOptions.ni#summary": {
-    "hash": "40f6298fb13f",
-    "en": "Single groups: the sizes (PLO; an alternative to mi).",
-    "ja": "1 群: 群の大きさです (PLO。mi の代わり)。"
+    "hash": "133b41cb6ec4",
+    "en": "Single groups: the sizes (PLO, PLN, PR; an alternative to mi).",
+    "ja": "1 群: 群の大きさです (PLO、PLN、PR。mi の代わり)。"
   },
   "RmaGlmmOptions.t1i#summary": {
     "hash": "1fa84b58d172",
@@ -1555,9 +1555,9 @@
     "ja": "群 2 のイベント数です (IRR)。"
   },
   "RmaGlmmOptions.xi#summary": {
-    "hash": "ee9d417c4b72",
-    "en": "Single groups: the events (PLO, IRLN).",
-    "ja": "1 群: イベント数です (PLO、IRLN)。"
+    "hash": "f42d0467c253",
+    "en": "Single groups: the events (PLO, PLN, PR, IRLN).",
+    "ja": "1 群: イベント数です (PLO、PLN、PR、IRLN)。"
   },
   "RmaGlmmResult#summary": {
     "hash": "c6997962809b",
@@ -2419,6 +2419,11 @@
     "en": "The tests and intervals of the coefficients: \"z\", \"t\" or \"knha\" (default \"z\").",
     "ja": "係数の検定と区間です: \"z\"、\"t\"、または \"knha\" (既定 \"z\")。"
   },
+  "RmaOptions.weights#summary": {
+    "hash": "fa0661704860",
+    "en": "User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau^2), A = diag(weights)\n(metafor's `weights`). The estimators GENQ and GENQM use them for tau^2 and require them; the other estimators of\ntau^2 do not depend on them. Default: the inverse-variance weights 1/(vi + tau^2).",
+    "ja": "推定値の利用者が与える重みです (非負で、推定値ごとに 1 つ)。係数はその重み付き最小二乗推定値で、共分散は (X'AX)^-1 X'A M A X (X'AX)^-1、M = diag(vi + tau^2)、A = diag(weights) です (metafor の `weights`)。推定量 GENQ と GENQM は tau^2 の推定にこれを使い、指定が必須です。他の tau^2 の推定量はこれに依存しません。既定は逆分散の重み 1/(vi + tau^2) です。"
+  },
   "RmaPetoOptions#summary": {
     "hash": "7a3991e8fac8",
     "en": "Options for {@link rmaPeto}.",
@@ -2559,6 +2564,11 @@
     "en": "The warnings of the call.",
     "ja": "呼び出しの警告です。"
   },
+  "RmaResult.weights#summary": {
+    "hash": "e2632445ab0e",
+    "en": "The user-defined weights (`weights`), or null when the fit used the inverse-variance weights (1.35.0).",
+    "ja": "利用者が与えた重み (`weights`) です。当てはめが逆分散の重みを使ったときは null です (1.35.0)。"
+  },
   "RmaResult.yi#summary": {
     "hash": "3e34be753f9e",
     "en": "The study estimates.",
@@ -2635,9 +2645,14 @@
     "ja": "{@link robustRma} のオプションです。"
   },
   "RobustRmaOptions.adjust#summary": {
-    "hash": "dff66205b113",
-    "en": "Multiply the sandwich by n / (n - p), n the number of clusters (CR1; default true).",
-    "ja": "サンドイッチにクラスタ数 n に対して n / (n - p) を掛けます (CR1、既定 true)。"
+    "hash": "b07c66904ae7",
+    "en": "Multiply the sandwich by n / (n - p), n the number of clusters (CR1; default true). Ignored with clubSandwich.",
+    "ja": "サンドイッチにクラスタ数 n に対して n / (n - p) を掛けます (CR1、既定 true)。clubSandwich のときは無視します。"
+  },
+  "RobustRmaOptions.clubSandwich#summary": {
+    "hash": "d923a8323d21",
+    "en": "The CR2 estimator (Bell and McCaffrey's bias-reduced linearization in Pustejovsky and Tipton's 2018 form, the\nworking model the fit's marginal covariance) with Satterthwaite degrees of freedom for the t tests and the HTZ\ntest (Tipton and Pustejovsky 2015) for the coefficients in btt, as metafor's `clubSandwich = TRUE` (computed by\nrStats.js, not by the clubSandwich package; default false).",
+    "ja": "CR2 推定量 (Bell と McCaffrey の偏りを減らす線形化を Pustejovsky と Tipton 2018 の形で。作業モデルは当てはめの周辺共分散) を使い、t 検定には Satterthwaite の自由度、btt の係数には HTZ 検定 (Tipton と Pustejovsky 2015) を使います。metafor の `clubSandwich = TRUE` に当たります (clubSandwich パッケージではなく rStats.js が計算します。既定 false)。"
   },
   "RobustRmaResult#summary": {
     "hash": "d6055d96aaea",
@@ -2650,9 +2665,9 @@
     "ja": "btt の係数に対するオムニバス F 検定統計量です。"
   },
   "RobustRmaResult.QMdf#summary": {
-    "hash": "af6c131d2c7f",
-    "en": "The degrees of freedom of the omnibus F test: (m, n - p).",
-    "ja": "オムニバス F 検定の自由度です: (m, n - p)。"
+    "hash": "675dc5a429f9",
+    "en": "The degrees of freedom of the omnibus F test: (m, n - p); with clubSandwich (m, eta - m + 1) of the HTZ test.",
+    "ja": "オムニバス F 検定の自由度です: (m, n - p)。clubSandwich のときは HTZ 検定の (m, eta - m + 1) です。"
   },
   "RobustRmaResult.QMp#summary": {
     "hash": "5549e89e4058",
@@ -2660,9 +2675,9 @@
     "ja": "オムニバス F 検定の p 値です。"
   },
   "RobustRmaResult.adjust#summary": {
-    "hash": "0d1cd5450a1e",
-    "en": "Whether the sandwich was multiplied by n / (n - p).",
-    "ja": "サンドイッチに n / (n - p) を掛けたかどうかです。"
+    "hash": "03d618294f66",
+    "en": "Whether the sandwich was multiplied by n / (n - p) (false with clubSandwich).",
+    "ja": "サンドイッチに n / (n - p) を掛けたかどうかです (clubSandwich のときは false)。"
   },
   "RobustRmaResult.beta#summary": {
     "hash": "c345ceb802be",
@@ -2685,9 +2700,9 @@
     "ja": "クラスタごとの推定値の数です (最小と最大)。"
   },
   "RobustRmaResult.ddf#summary": {
-    "hash": "ebd4da429c62",
-    "en": "The degrees of freedom of the t tests of the coefficients (n - p for each).",
-    "ja": "係数の t 検定の自由度です (いずれも n - p)。"
+    "hash": "784ba9b4538e",
+    "en": "The degrees of freedom of the t tests of the coefficients (n - p for each; with clubSandwich Satterthwaite's).",
+    "ja": "係数の t 検定の自由度です (いずれも n - p。clubSandwich のときは Satterthwaite の自由度)。"
   },
   "RobustRmaResult.level#summary": {
     "hash": "7d48464a3864",
@@ -2718,6 +2733,11 @@
     "hash": "1b764c7f75d3",
     "en": "The cluster-robust variance-covariance matrix of the coefficients.",
     "ja": "係数のクラスタに頑健な分散共分散行列です。"
+  },
+  "RobustRmaResult.vcov#summary": {
+    "hash": "8a47ca02eaf1",
+    "en": "The estimator: \"CR0\", \"CR1\" or \"CR2\" (clubSandwich) (1.35.0).",
+    "ja": "推定量です: \"CR0\"、\"CR1\"、または \"CR2\" (clubSandwich) (1.35.0)。"
   },
   "RobustRmaResult.warnings#summary": {
     "hash": "124e2d244a98",
@@ -2829,15 +2849,25 @@
     "en": "The correlation of observations or types: a number, or [within, between] with obs and type together.",
     "ja": "観測または型の相関です: 数値、または obs と type を併用する場合は [within, between]。"
   },
+  "VcalcOptions.rvars#summary": {
+    "hash": "020fc4919574",
+    "en": "The correlation matrices of the clusters given row by row, as R's `rvars`: an array of columns (each of length k,\nNaN or null where not used), as many as the rows of the largest cluster. The a-th row of a cluster holds in its\nfirst a columns the lower triangle of the cluster's matrix (its diagonal included); the rows of each cluster (and\nsubgroup) must be consecutive. The other arguments except cluster and subgroup are then ignored (R's warning).",
+    "ja": "クラスタの相関行列を行ごとに与えます (R の `rvars`)。列の配列 (それぞれ長さ k で、使わない所は NaN か null) で、列の数は最大のクラスタの行数と同じです。クラスタの a 番目の行は、最初の a 列にクラスタの行列の下三角 (対角を含む) を持ちます。各クラスタ (と部分群) の行は連続していなければなりません。このとき cluster と subgroup 以外の引数は無視します (R の警告)。"
+  },
   "VcalcOptions.subgroup#summary": {
     "hash": "2943995c3876",
     "en": "Independent subgroups within the clusters.",
     "ja": "クラスタ内の独立した部分群です。"
   },
   "VcalcOptions.time1#summary": {
-    "hash": "44f045bcc8f9",
-    "en": "Time points (needs phi).",
-    "ja": "時点です (phi が必要)。"
+    "hash": "7c4aa7e0904c",
+    "en": "Time points (needs phi); of the first condition when time2 is given.",
+    "ja": "時点です (phi が必要)。time2 を与えたときは第 1 条件の時点です。"
+  },
+  "VcalcOptions.time2#summary": {
+    "hash": "f39596232dc4",
+    "en": "The time points of the second condition of contrast-type estimates (with time1, grp1, grp2 and phi): the estimate\nis the contrast of the conditions (grp1, time1) and (grp2, time2), within-subjects when the groups are the same.",
+    "ja": "対比型の推定値の第 2 条件の時点です (time1、grp1、grp2、phi とともに)。推定値は条件 (grp1, time1) と (grp2, time2) の対比で、群が同じなら被験者内の対比です。"
   },
   "VcalcOptions.type#summary": {
     "hash": "3a5c467277ab",
@@ -3560,9 +3590,9 @@
     "ja": "{@link rma} または {@link rmaMv} の当てはめです。"
   },
   "robustRma#@param options": {
-    "hash": "7538ab287974",
-    "en": "`adjust`: the small-sample factor n / (n - p).",
-    "ja": "`adjust`: 小標本の因子 n / (n - p) です。"
+    "hash": "5994d00a4b5e",
+    "en": "`adjust`: the small-sample factor n / (n - p); `clubSandwich`: the CR2 estimator and its tests.",
+    "ja": "`adjust`: 小標本の因子 n / (n - p) です。`clubSandwich`: CR2 推定量とその検定です。"
   },
   "robustRma#@returns": {
     "hash": "d2f31e8d7fdc",
@@ -3570,9 +3600,9 @@
     "ja": "ロバストな標準誤差を伴う係数、n - p 自由度の t 検定、および F 検定です。"
   },
   "robustRma#summary": {
-    "hash": "30bf07d51d49",
-    "en": "Cluster-robust tests and confidence intervals of the coefficients of an {@link rma} or {@link rmaMv} fit (the\nsandwich estimator, CR1 by default). Equivalent to `metafor::robust()` in R. The clubSandwich option (CR2) is not offered.",
-    "ja": "{@link rma} または {@link rmaMv} の当てはめの係数について、クラスタロバストな検定と信頼区間を求めます (サンドイッチ推定量。既定は CR1)。R の `metafor::robust()` と同等です。clubSandwich のオプション (CR2) は提供していません。"
+    "hash": "7f390c53dd76",
+    "en": "Cluster-robust tests and confidence intervals of the coefficients of an {@link rma} or {@link rmaMv} fit (the\nsandwich estimator, CR1 by default; CR2 with Satterthwaite and HTZ tests with `clubSandwich`). Equivalent to `metafor::robust()` in R.",
+    "ja": "{@link rma} または {@link rmaMv} の当てはめの係数について、クラスタロバストな検定と信頼区間を求めます (サンドイッチ推定量。既定は CR1、`clubSandwich` では CR2 と Satterthwaite の検定・HTZ 検定)。R の `metafor::robust()` と同等です。"
   },
   "trimfill#@throws": {
     "hash": "cc66de476f76",
@@ -3605,8 +3635,8 @@
     "ja": "行列と、正定値でないブロックについての警告です。"
   },
   "vcalc#summary": {
-    "hash": "afec9910f6e4",
-    "en": "The variance-covariance matrix of the sampling errors of dependent estimates (the V of {@link rmaMv}) from their\nvariances and the structure of the dependence: clusters and subgroups, observations and types of constructs\n(correlation rho), time points (autocorrelation phi), and contrasts sharing a condition (groups grp1, grp2 with the\nweights w1, w2). Equivalent to `metafor::vcalc()` in R. The arguments time2 and rvars are not offered.",
-    "ja": "従属する推定値の推定値の誤差の分散共分散行列 ({@link rmaMv} の V) を、その分散と従属の構造から求めます。構造には、クラスタと部分群、観測と構成概念の型 (相関 rho)、時点 (自己相関 phi)、条件を共有する対比 (群 grp1、grp2 と重み w1、w2) を含みます。R の `metafor::vcalc()` と同等です。引数 time2 と rvars は提供していません。"
+    "hash": "7db686fcb2b5",
+    "en": "The variance-covariance matrix of the sampling errors of dependent estimates (the V of {@link rmaMv}) from their\nvariances and the structure of the dependence: clusters and subgroups, observations and types of constructs\n(correlation rho), time points (autocorrelation phi), and contrasts sharing a condition (groups grp1, grp2 with the\nweights w1, w2; time points of both conditions with time2), or from the clusters' correlation matrices (rvars). Equivalent to `metafor::vcalc()` in R.",
+    "ja": "従属する推定値の推定値の誤差の分散共分散行列 ({@link rmaMv} の V) を、その分散と従属の構造から、またはクラスタの相関行列 (rvars) から求めます。構造には、クラスタと部分群、観測と構成概念の型 (相関 rho)、時点 (自己相関 phi)、条件を共有する対比 (群 grp1、grp2 と重み w1、w2。time2 では両条件の時点) を含みます。R の `metafor::vcalc()` と同等です。"
   }
 }

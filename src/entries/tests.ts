@@ -482,7 +482,8 @@ export { tamhaneT2Test, type TamhaneT2Options } from "../htest/multipleCompariso
 
 export { grubbsTest, pgrubbs, qgrubbs, type GrubbsTestOptions, type GrubbsTestResult } from "../htest/grubbs.js";
 
-export { metagen, pWeightedChisq, genqInterval, heterogeneityIntervals, type MetaCommonOptions, type MetaResult, type MetaTauMethod } from "../meta/metagen.js";
+export { metagen, heterogeneityIntervals, type MetaCommonOptions, type MetaResult, type MetaTauMethod } from "../meta/metagen.js";
+export { pWeightedChisq, genqInterval } from "../meta/genq.js";
 export { metabin, type MetabinOptions } from "../meta/metabin.js";
 export { metacont, metainc, metacor, metamean, metarate, metaprop, metapropGlmm, type MetaNullEffectOptions, type MetapropGlmmResult } from "../meta/metaother.js";
 export { metaSubgroup, metabias, metareg, metainf, metacum, baujat, trimfill, type MetaSubgroupResult, type MetabiasResult, type MetaInfluenceResult, type TrimfillResult } from "../meta/metaextra.js";

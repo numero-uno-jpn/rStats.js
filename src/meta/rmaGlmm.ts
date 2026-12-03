@@ -4,7 +4,9 @@
 // groups (PLO, IRLN). Written for rStats.js (no ported code) from the help page's description (Stijnen, Hamza and
 // Ozdemir 2010; Jackson et al. 2018) and the behaviour found in experiments/meta127-log.md (experiment 4). The mixed
 // models are rStats.js's glmer (lme4's deviance, adaptive Gauss-Hermite quadrature), maximised to the optimum; CM.EL's
-// integral by adaptive Gauss-Hermite quadrature. No R or package source was read.
+// integral by adaptive Gauss-Hermite quadrature. 1.35.0: metafor's experimental measures RR and RD (UM.FS, UM.RS) and
+// PLN and PR (single groups), the binomial models with the log and identity links (experiments/feat135-metafor-log.md,
+// experiments 8 to 10). No R or package source was read.
 
 import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
@@ -32,10 +34,11 @@ const RMA_GLMM_KEYS = /* @__PURE__ */ new Set([
  * @category Meta-analysis
  */
 export type RmaGlmmModel = "UM.FS" | "UM.RS" | "CM.EL" | "CM.AL";
-/** Effect-size measure of {@link rmaGlmm}.
+/** Effect-size measure of {@link rmaGlmm}. RR and RD (2x2 tables; UM.FS and UM.RS) and PLN and PR (single groups) are
+ * metafor's experimental measures, the binomial models with the log and the identity link (1.35.0; with R's warning).
  * @category Meta-analysis
  */
-export type RmaGlmmMeasure = "OR" | "IRR" | "PLO" | "IRLN";
+export type RmaGlmmMeasure = "OR" | "IRR" | "PLO" | "IRLN" | "RR" | "RD" | "PLN" | "PR";
 
 /** Options for {@link rmaGlmm}.
  * @category Meta-analysis
@@ -43,17 +46,17 @@ export type RmaGlmmMeasure = "OR" | "IRR" | "PLO" | "IRLN";
 export interface RmaGlmmOptions {
   /** The effect-size measure; it decides which of the data arguments are used. */
   measure: RmaGlmmMeasure;
-  /** 2x2 tables (OR): events of group 1 (with bi, ci, di, or with ci, n1i, n2i). */
+  /** 2x2 tables (OR, RR, RD): events of group 1 (with bi, ci, di, or with ci, n1i, n2i). */
   ai?: readonly number[];
-  /** Non-events of group 1 (OR; or give n1i instead). */
+  /** Non-events of group 1 (OR, RR, RD; or give n1i instead). */
   bi?: readonly number[];
-  /** Events of group 2 (OR). */
+  /** Events of group 2 (OR, RR, RD). */
   ci?: readonly number[];
-  /** Non-events of group 2 (OR; or give n2i instead). */
+  /** Non-events of group 2 (OR, RR, RD; or give n2i instead). */
   di?: readonly number[];
-  /** The sizes of group 1 (OR; an alternative to bi). */
+  /** The sizes of group 1 (OR, RR, RD; an alternative to bi). */
   n1i?: readonly number[];
-  /** The sizes of group 2 (OR; an alternative to di). */
+  /** The sizes of group 2 (OR, RR, RD; an alternative to di). */
   n2i?: readonly number[];
   /** Event counts of group 1 (IRR). */
   x1i?: readonly number[];
@@ -63,11 +66,11 @@ export interface RmaGlmmOptions {
   x2i?: readonly number[];
   /** Person-times of group 2 (IRR). */
   t2i?: readonly number[];
-  /** Single groups: the events (PLO, IRLN). */
+  /** Single groups: the events (PLO, PLN, PR, IRLN). */
   xi?: readonly number[];
-  /** Single groups: the non-events (PLO; or give ni instead). */
+  /** Single groups: the non-events (PLO, PLN, PR; or give ni instead). */
   mi?: readonly number[];
-  /** Single groups: the sizes (PLO; an alternative to mi). */
+  /** Single groups: the sizes (PLO, PLN, PR; an alternative to mi). */
   ni?: readonly number[];
   /** Single groups: the person-times (IRLN). */
   ti?: readonly number[];
@@ -201,7 +204,8 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
   const warnings: string[] = [];
   const num = (x?: readonly number[]): number[] | undefined => (x === undefined ? undefined : Array.from(x, Number));
   let a: number[], b: number[], c: number[], d: number[];
-  if (o.measure === "OR") {
+  const tables = o.measure === "OR" || o.measure === "RR" || o.measure === "RD";
+  if (tables) {
     a = num(o.ai)!; c = num(o.ci)!;
     if (a === undefined || c === undefined) throw new TypeError("missing required arguments (ai, bi, ci and di, or ai, ci, n1i and n2i)");
     b = num(o.bi) ?? num(o.n1i)?.map((n, i) => n - a[i]!)!; d = num(o.di) ?? num(o.n2i)?.map((n, i) => n - c[i]!)!;
@@ -212,16 +216,16 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
   } else {
     a = num(o.xi)!;
     if (a === undefined) throw new TypeError("missing required argument (xi)");
-    b = o.measure === "PLO" ? (num(o.mi) ?? num(o.ni)?.map((n, i) => n - a[i]!))! : num(o.ti)!;
-    if (b === undefined) throw new TypeError(o.measure === "PLO" ? "missing required argument (mi or ni)" : "missing required argument (ti)");
+    b = o.measure !== "IRLN" ? (num(o.mi) ?? num(o.ni)?.map((n, i) => n - a[i]!))! : num(o.ti)!;
+    if (b === undefined) throw new TypeError(o.measure !== "IRLN" ? "missing required argument (mi or ni)" : "missing required argument (ti)");
     c = []; d = [];
   }
   const k = a.length;
   if ([b, ...(c.length ? [c, d] : [])].some((z) => z.length !== k)) throw new RangeError("variable lengths differ");
   for (let i = 0; i < k; i++) for (const v of [a[i]!, b[i]!, ...(c.length ? [c[i]!, d[i]!] : [])]) if (!(v >= 0) || !Number.isFinite(v)) throw new RangeError("One or more counts or times are negative or missing.");
-  const esc = o.measure === "OR" ? unreported(() => escalc("OR", { ai: a, bi: b, ci: c, di: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))
+  const esc = tables ? unreported(() => escalc(o.measure as "OR" | "RR" | "RD", { ai: a, bi: b, ci: c, di: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))
     : o.measure === "IRR" ? unreported(() => escalc("IRR", { x1i: a, t1i: b, x2i: c, t2i: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))
-      : o.measure === "PLO" ? unreported(() => escalc("PLO", { xi: a, mi: b, add: o.add ?? 0.5, to: o.to ?? "only0" }))
+      : o.measure !== "IRLN" ? unreported(() => escalc(o.measure as "PLO" | "PLN" | "PR", { xi: a, mi: b, add: o.add ?? 0.5, to: o.to ?? "only0" }))
         : unreported(() => escalc("IRLN", { xi: a, ti: b, add: o.add ?? 0.5, to: o.to ?? "only0" }));
   for (const w of esc.warnings) warnings.push(w);
   const info = buildDesign(k, o.mods, o.intercept ?? true, o.data);
@@ -229,7 +233,7 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
   // the tables without information (no events or only events in both groups) are left out when drop00 (default)
   const keep = Array.from({ length: k }, (_, i) => {
     if (!(o.drop00 ?? true)) return true;
-    if (o.measure === "OR") return !((a[i] === 0 && c[i] === 0) || (b[i] === 0 && d[i] === 0));
+    if (tables) return !((a[i] === 0 && c[i] === 0) || (b[i] === 0 && d[i] === 0));
     if (o.measure === "IRR") return !(a[i] === 0 && c[i] === 0);
     return true;
   });
@@ -280,13 +284,33 @@ function waldDiagonal(theta: number[], w: number[], X: number[][]): number {
 }
 
 /** A GLM fit by rStats.js's glm (R's glm.fit): coefficients, their covariance, the deviance and log-likelihood. */
-function glmFit(X: number[][], y: number[], w: number[], offset: number[], family: "binomial" | "poisson") {
+function glmFit(X: number[][], y: number[], w: number[], offset: number[], family: "binomial" | "poisson", link?: "log" | "identity") {
   // (its warnings are not rmaGlmm's: R's rma.glmm gave none from its glm fits on the inputs where these fits warn, and
   // they come from the tighter epsilon and maxit used here and from rStats.js's own warning on separation;
   // experiments/check134-meta2-log.md, 2)
-  const f = unreported(() => glm(X, y, { family, weights: w, offset, intercept: false, epsilon: 1e-12, maxit: 200 }));
+  const fit = (start?: number[]) => unreported(() => glm(X, y, { family, ...(link ? { link } : {}), ...(start ? { start } : {}), weights: w, offset, intercept: false, epsilon: 1e-12, maxit: 200 }));
+  let f: ReturnType<typeof glm>;
+  try {
+    f = fit();
+  } catch (e) {
+    // the log and identity links of the binomial (RR, RD, PLN, PR; 1.35.0): glm's start from the family's starting
+    // means can leave (0, 1); then a start from the weighted least squares of the link of (y w + 1/2) / (w + 1) on X
+    if (link === undefined || !(e instanceof Error) || !/no valid set of coefficients/.test(e.message)) throw e;
+    f = fit(linkStart(X, y, w, link));
+  }
   const s = unreported(() => glmSummary(f));
   return { coef: f.coefficients, cov: s.covUnscaled, deviance: f.deviance, logLik: -f.aic / 2 + f.rank, rank: f.rank };
+}
+
+/** Starting coefficients for the binomial log and identity links: weighted least squares of the link of the shrunken
+ * proportions (y w + 1/2) / (w + 1) on X (1.35.0). */
+function linkStart(X: number[][], y: number[], w: number[], link: "log" | "identity"): number[] {
+  const p = X[0]!.length;
+  const z = y.map((v, i) => { const m = (v * w[i]! + 0.5) / (w[i]! + 1); return link === "log" ? Math.log(m) : m; });
+  const A = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, c) => X.reduce((t, r, i) => t + w[i]! * r[a]! * r[c]!, 0)));
+  const r = Array.from({ length: p }, (_, a) => X.reduce((t, row, i) => t + w[i]! * row[a]! * z[i]!, 0));
+  const Ai = invert(A);
+  return Ai.map((row) => row.reduce((t, v, c) => t + v * r[c]!, 0));
 }
 
 /**
@@ -305,15 +329,21 @@ function glmFit(X: number[][], y: number[], w: number[], offset: number[], famil
 export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   checkOptions(options, RMA_GLMM_KEYS, "rmaGlmm"); // generated: option-keys.mjs
   const measure = options.measure;
-  if (!["OR", "IRR", "PLO", "IRLN"].includes(measure)) throw new RangeError("Unknown 'measure' specified (OR, IRR, PLO or IRLN).");
-  const type: RmaGlmmModel = measure === "OR" || measure === "IRR" ? options.model ?? "UM.FS" : "UM.FS";
+  if (!["OR", "IRR", "PLO", "IRLN", "RR", "RD", "PLN", "PR"].includes(measure)) throw new RangeError("Unknown 'measure' specified.");
+  // metafor's experimental measures (1.35.0): the binomial models with the log link (RR, PLN) and the identity link
+  // (RD, PR); RR and RD only unconditional
+  const experimental = ["RR", "RD", "PLN", "PR"].includes(measure);
+  const link: "log" | "identity" | undefined = measure === "RR" || measure === "PLN" ? "log" : measure === "RD" || measure === "PR" ? "identity" : undefined;
+  const type: RmaGlmmModel = measure === "OR" || measure === "IRR" || measure === "RR" || measure === "RD" ? options.model ?? "UM.FS" : "UM.FS";
   if (!["UM.FS", "UM.RS", "CM.EL", "CM.AL"].includes(type)) throw new RangeError("Unknown 'model' specified.");
+  if ((measure === "RR" || measure === "RD") && (type === "CM.EL" || type === "CM.AL")) throw new RangeError("Cannot use this measure with model='CM.EL' or model='CM.AL'.");
   const method = options.method ?? "ML";
   if (method !== "ML" && method !== "EE") throw new RangeError("Unknown 'method' specified (ML or EE).");
   const level = options.level ?? 95, test = options.test ?? "z";
   const coding = options.coding ?? 0.5;
   const nAGQ = options.nAGQ ?? 7;
   const Pall0 = prepare(options);
+  if (experimental) Pall0.warnings.unshift("The use of this 'measure' is experimental - treat results with caution.");
   // the moderators other than the intercept less a large common value and divided by a power of two (exact) for the
   // fits, the coefficients and their covariance mapped back (moderators near 1e+-200 or with 1e8 added made the fits
   // singular: log 7)
@@ -329,7 +359,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   // in k, the parameters and the degrees of freedom (as R's drop00 = FALSE fits, experiment 4)
   const uninformative = (i: number): boolean => {
     const { a, b, c, d } = Pall;
-    if (measure === "OR" && (type === "UM.FS" || type === "CM.EL")) return (a[i] === 0 && c[i] === 0) || (b[i] === 0 && d[i] === 0);
+    if ((measure === "OR" || measure === "RR" || measure === "RD") && (type === "UM.FS" || type === "CM.EL")) return (a[i] === 0 && c[i] === 0) || (b[i] === 0 && d[i] === 0);
     if (measure === "OR" && type === "CM.AL") return a[i]! + c[i]! === 0;
     if (measure === "IRR" && type !== "UM.RS") return a[i] === 0 && c[i] === 0;
     return false;
@@ -346,8 +376,9 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   // the deviance of the fit when it is not -2 (ll - llSat) (the glmer fits: experiment 4)
   let devGiven: number | undefined;
   let QEW = NaN;
-  const two = measure === "OR" || measure === "IRR";
-  const family: "binomial" | "poisson" = measure === "OR" || measure === "PLO" || (measure === "IRR" && (type === "CM.EL" || type === "CM.AL")) ? "binomial" : "poisson";
+  const two = measure === "OR" || measure === "IRR" || measure === "RR" || measure === "RD";
+  const family: "binomial" | "poisson" = measure === "IRLN" || (measure === "IRR" && type !== "CM.EL" && type !== "CM.AL") ? "poisson" : "binomial";
+  const lk = link ? { link } : {};
   const conditional = two && (type === "CM.EL" || type === "CM.AL");
   if (measure === "OR" && type === "CM.EL") {
     const r = fitCmEl(P, method);
@@ -379,8 +410,8 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
     const fe = type === "UM.FS" || method === "EE" ? null : null;
     void fe;
     if (type === "UM.FS") {
-      const ee = glmFit(eeX, y, w, off, family);
-      const sat = glmFit(satX, y, w, off, family);
+      const ee = glmFit(eeX, y, w, off, family, link);
+      const sat = glmFit(satX, y, w, off, family, link);
       llEE = ee.logLik; llSat = sat.logLik;
       const th = sat.coef.slice(k), S2 = sat.cov.slice(k).map((r) => r.slice(k));
       QEW = waldInSpan(th, S2, X);
@@ -389,7 +420,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       } else {
         const fx = [...studyCols, ...xcols].join(" + ");
         const data: DataFrame = rows as unknown as DataFrame;
-        const fit = unreported(() => glmer(`y ~ 0 + ${fx} + (0 + gc | study)`, data, { family, weights: family === "binomial" ? "w" : undefined, offset: family === "poisson" ? "off" : undefined, nAGQ } as Parameters<typeof glmer>[2]));
+        const fit = unreported(() => glmer(`y ~ 0 + ${fx} + (0 + gc | study)`, data, { family, ...lk, weights: family === "binomial" ? "w" : undefined, offset: family === "poisson" ? "off" : undefined, nAGQ } as Parameters<typeof glmer>[2]));
         const ix = fit.fixefNames.map((nm, j) => [nm, j] as const).filter(([nm]) => xcols.includes(nm)).map(([, j]) => j);
         beta = ix.map((j) => fit.fixef[j]!); vb = ix.map((a) => ix.map((b) => fit.vcov[a]![b]!));
         // metafor's log-likelihood of these fits is that of the data given the conditional modes (the saturated
@@ -400,7 +431,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
     } else {
       // UM.RS: a random intercept per study (sigma2), and the random group effect (tau2) with ML
       const data: DataFrame = rows as unknown as DataFrame;
-      const opts = (q: number) => ({ family, ...(family === "binomial" ? { weights: "w" } : { offset: "off" }), nAGQ: q }) as Parameters<typeof glmer>[2];
+      const opts = (q: number) => ({ family, ...lk, ...(family === "binomial" ? { weights: "w" } : { offset: "off" }), nAGQ: q }) as Parameters<typeof glmer>[2];
       const fx = xcols.join(" + ");
       // all fits with nAGQ = 1 for ML (R: "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1"), with nAGQ for EE;
       // the saturated model a group effect per study with the random study intercepts (experiment 4)
@@ -410,7 +441,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       const satFit = unreported(() => glmer(`y ~ 1 + ${studyCols.map((_, j) => `g${j + 1}`).join(" + ")} + (1 | study)`, gd, opts(q)));
       const eeFit = unreported(() => glmer(`y ~ 1 + ${fx} + (1 | study)`, data, opts(q)));
       // R's logLik of a glmer fit with nAGQ > 1 leaves out the saturated model's constant (lme4), which metafor reports
-      const full = glmFit(satX, y, w, off, family).logLik;
+      const full = glmFit(satX, y, w, off, family, link).logLik;
       const rl = (f: { logLik: number }): number => (q > 1 ? f.logLik - full : f.logLik);
       llEE = rl(eeFit); llSat = rl(satFit);
       const sIdx = satFit.fixefNames.map((nm, j) => [nm, j] as const).filter(([nm]) => /^g\d+$/.test(nm)).map(([, j]) => j);
@@ -438,17 +469,26 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
       off = P.a.map((x, i) => (measure === "OR" ? Math.log((x + P.b[i]!) / (P.c[i]! + P.d[i]!)) : Math.log(P.b[i]! / P.d[i]!)));
     } else if (family === "binomial") { y = P.a.map((x, i) => (x + P.b[i]! > 0 ? x / (x + P.b[i]!) : 0)); w = P.a.map((x, i) => x + P.b[i]!); off = P.a.map(() => 0); }
     else { y = P.a.slice(); w = P.a.map(() => 1); off = P.b.map((t) => Math.log(t)); }
-    const ee = glmFit(X, y, w, off, family);
+    const ee = glmFit(X, y, w, off, family, link);
     const Sd = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : 0)));
-    const sat = glmFit(Sd, y, w, off, family);
-    llEE = ee.logLik; llSat = sat.logLik;
-    QEW = waldInSpan(sat.coef, sat.cov, X);
+    // PLN with a proportion 1 and PR with a proportion 0 or 1: the saturated model's mean is on the boundary where the
+    // link's means are not valid; metafor cannot fit it (its warning; the heterogeneity tests and the deviance NA;
+    // experiments/feat135-metafor-glmm3.R)
+    const satBoundary = link !== undefined && y.some((v) => v === 1 || (link === "identity" && v === 0));
+    if (satBoundary) {
+      warnings.push("Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).");
+      llEE = ee.logLik; llSat = NaN; QEW = NaN;
+    } else {
+      const sat = glmFit(Sd, y, w, off, family, link);
+      llEE = ee.logLik; llSat = sat.logLik;
+      QEW = waldInSpan(sat.coef, sat.cov, X);
+    }
     if (method === "EE") { beta = ee.coef; vb = ee.cov; ll = llEE; nPar = p; }
     else {
       const xcols = names.map((_, j) => `x${j + 1}`);
       const data: Record<string, (number | string)[]> = { y, w, off, study: Array.from({ length: k }, (_, i) => `s${i + 1}`) };
       xcols.forEach((c, j) => { data[c] = X.map((r) => r[j]!); });
-      const fit = unreported(() => glmer(`y ~ 0 + ${xcols.join(" + ")} + (1 | study)`, data as unknown as DataFrame, { family, ...(family === "binomial" ? { weights: "w" } : {}), offset: "off", nAGQ } as Parameters<typeof glmer>[2]));
+      const fit = unreported(() => glmer(`y ~ 0 + ${xcols.join(" + ")} + (1 | study)`, data as unknown as DataFrame, { family, ...lk, ...(family === "binomial" ? { weights: "w" } : {}), offset: "off", nAGQ } as Parameters<typeof glmer>[2]));
       beta = fit.fixef; vb = fit.vcov; tau2 = fit.varCorr[0]!.sd[0]! ** 2; devGiven = fit.deviance; ll = llSat - fit.deviance / 2; nPar = p + 1;
       for (const m of fit.warnings) warnings.push(m);
     }
