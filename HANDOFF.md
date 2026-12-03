@@ -33,6 +33,20 @@ R への報告の候補 (A9・A15・I4・I16 など) は送らない。
 mgcv は入っている。pscl・mmrm・glmmTMB・drc は入っていない) から順に。各版は範囲と Choices を始める前にユーザーと決める。
 1.34.1 の照合の仕組み (乱数の入力・実データ) と外部の読み手を最初から使う。エージェントは同時に 2 体まで。
 
+0. **1.35.1 照合の網の続きと修正 (ユーザーの決定、2026-12-04。新しい API なし、1.34.1 と同じ形)**: 1.34.1 の照合は
+   7 分野・15311 件・R の関数 179 個 (索引の約 2 割)・種は各 1 つで、完全ではない。次の 4 つをすべて入れる。
+   - (a) まだ乱数で照合していない 8 分野に乱数の照合を足す: 多変量 (`/multivariate`)、時系列 (`/timeseries`、実データの典型的な
+     呼び出しだけだった)、平滑化 (`/smoothing`、同)、因果 (`/causal`)、描画用のデータ (`/plot`)、最適化 (`/numerics`)、線形代数
+     (`/linalg`)、特殊関数 (`/special`)。
+   - (b) 照合済みの 7 分野 (htest・models・survival・meta・descdist・emmixed・realdata) を、別の種と別の入力の作り方 (大きさ・
+     分布・同順位・欠測・尺度・オプションの組み合わせの偏りを変える) で流し直す。
+   - (c) 1.35.0 の新しい関数 22 個と主な新しいオプションを照合の枠組み (`test/helpers/fuzz.ts`、fixture fuzz135 の続き) に載せる。
+   - (d) 未解明を詰める: 乱数の照合の試験の中の「unresolved」6 項目、D1046 (反事実の SE と事前の重み)、D0909 の残り (supsmu の
+     "cv" と同じ x)、推定できない方向が 2 つ以上の lmer の df2 (R の零空間の基底)、mcr の TS の x の同順位。外部の読み手
+     (ChatGPT) に依頼文を書き、答えは R で確かめる。
+   - 確認に手元の Node 22 の全体の試験も入れる (`npx --yes node@22 node_modules/vitest/vitest.mjs run`。1.34.1 の CI の教訓)。
+   - 名前の案: 実験 `fuzz1351-*`、指示書 `briefs/check-1.35.1.ja.md`、作業ブランチ `dev/check-1.35.1`。fixture の大きさ
+     (fuzz135.json は 22MB) が増えるので、分野ごとのファイルに分けるかを最初に決める。
 1. **1.36.0 計数データの回帰**: MASS の `glm.nb` (θ の最尤推定、anova・summary・predict、emmeans の対応)、`negative.binomial(θ)`
    の族の glm、lme4 の `glmer.nb`。ゼロ過剰・ハードル (pscl) はイメージに足すかをユーザーと決める。
 2. **1.37.0 相関のある誤差と反復測定**: nlme の `gls` と `lme` (相関の構造 corCompSymm・corAR1・corSymm・corExp など、分散の
