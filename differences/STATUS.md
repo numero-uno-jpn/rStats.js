@@ -11,8 +11,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-inaccurate` | 171 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 285 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 70 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 471 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
-| `matched` | 46 | rStats.js deliberately matches R, including R's quirks |
+| `design-choice` | 470 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `matched` | 47 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 28 | a feature of R that rStats.js does not offer |
 | `note` | 10 | background or context, not a difference by itself |
 
@@ -42,7 +42,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Competing risks | 11 |  |  | 1 | 10 |  |  |  |
 | Parametric survival regression | 11 |  |  |  | 10 |  |  | 1 |
 | Sample size and power for trial designs | 14 | 4 |  | 5 | 5 |  |  |  |
-| Meta-analysis | 5 | 1 |  |  | 4 |  |  |  |
+| Meta-analysis | 5 | 1 |  |  | 3 | 1 |  |  |
 | Mixed models: confint and simulate | 10 | 1 | 2 | 2 | 5 |  |  |  |
 | Small tests: Tamhane's T2, Page's test and Grubbs' test | 6 |  |  |  | 6 |  |  |  |
 | Multivariate analysis: manova, lda and cancor | 2 |  |  |  | 2 |  |  |  |
@@ -92,7 +92,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Regression (`regression`) | 74 | 6 | 11 |  | 50 | 3 | 1 | 3 |
 | Mixed models (`mixed-models`) | 53 | 2 | 7 | 2 | 39 |  | 3 |  |
 | Survival analysis (`survival-analysis`) | 89 | 3 | 19 | 5 | 56 | 1 | 4 | 1 |
-| Meta-analysis (`meta-analysis`) | 47 | 8 | 8 | 3 | 23 | 2 | 3 |  |
+| Meta-analysis (`meta-analysis`) | 47 | 8 | 8 | 3 | 22 | 3 | 3 |  |
 | Estimated marginal means (`estimated-marginal-means`) | 28 | 5 | 6 | 1 | 15 |  | 1 |  |
 | Causal inference (`causal-inference`) | 36 |  | 3 |  | 32 |  | 1 |  |
 | Multivariate analysis (`multivariate-analysis`) | 25 |  | 1 |  | 24 |  |  |  |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 314 | 38 | 72 | 17 | 170 | 11 | 5 | 1 |
 | `lme4` | 41 | 5 | 4 | 2 | 28 |  | 2 |  |
-| `metafor` | 24 | 6 | 6 | 1 | 8 | 2 | 1 |  |
+| `metafor` | 24 | 6 | 6 | 1 | 7 | 3 | 1 |  |
 | `survival` | 21 | 1 | 5 | 3 | 9 |  | 2 | 1 |
 | `emmeans` | 18 | 5 | 4 |  | 9 |  |  |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
@@ -191,16 +191,16 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `degenerate` | 150 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 13 | 33 | 10 | 81 | 9 | 1 | 3 |
 | `missing` | 61 | missing values (NA, NaN in data) | 1 | 14 | 4 | 36 | 3 | 2 | 1 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 149 | checking of the input: what is an error in one and accepted in the other | 3 | 16 | 10 | 110 | 9 | 1 |  |
-| `convergence` | 161 | iterations and optimisers: where they stop, maxima, starting values | 33 | 30 | 9 | 72 | 9 | 3 | 5 |
-| `random` | 86 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 7 | 9 | 7 | 57 | 1 | 5 |  |
+| `validation` | 148 | checking of the input: what is an error in one and accepted in the other | 3 | 16 | 10 | 109 | 9 | 1 |  |
+| `convergence` | 160 | iterations and optimisers: where they stop, maxima, starting values | 33 | 30 | 9 | 71 | 9 | 3 | 5 |
+| `random` | 86 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 7 | 9 | 7 | 56 | 2 | 5 |  |
 | `exact` | 45 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
 | `large` | 49 | large sizes: performance, memory, limits on sizes | 8 | 9 | 2 | 29 | 1 |  |  |
 | `interface` | 61 | the interface: names, arguments, options, the shape of results | 1 | 5 | 2 | 47 | 4 | 2 |  |
-| `output` | 139 | messages, warnings, printing and labels | 4 | 28 | 8 | 88 | 7 | 2 | 2 |
+| `output` | 138 | messages, warnings, printing and labels | 4 | 28 | 8 | 87 | 7 | 2 | 2 |
 | `intervals` | 97 | confidence and prediction intervals | 8 | 19 | 14 | 45 | 6 | 5 |  |
 | `p-values` | 87 | p-values and test statistics | 18 | 13 | 8 | 42 | 6 |  |  |
-| `r-version` | 49 | depends on the version of R or of the package | 15 | 9 | 8 | 12 | 4 |  | 1 |
+| `r-version` | 48 | depends on the version of R or of the package | 15 | 9 | 8 | 11 | 4 |  | 1 |
 | `platform` | 7 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
 | `weights` | 110 | weights (case, frequency, sampling) | 6 | 28 | 5 | 61 | 4 | 4 | 2 |

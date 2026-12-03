@@ -484,6 +484,11 @@
     "en": "The standard error of the random-effects estimate (the Hartung-Knapp one with `methodRandomCi` \"HK\").",
     "ja": "変量効果推定値の標準誤差です (`methodRandomCi` が \"HK\" の場合は Hartung-Knapp のもの)。"
   },
+  "MetaResult.sm#summary": {
+    "hash": "2b235ddefd02",
+    "en": "The summary measure of {@link metabin} (`\"RR\"`, `\"OR\"` or `\"RD\"`; absent for the other functions): {@link metabias}' Harbord test uses it.",
+    "ja": "{@link metabin} の要約の尺度です (`\"RR\"`・`\"OR\"`・`\"RD\"`。ほかの関数では持ちません)。{@link metabias} の Harbord の検定が使います。"
+  },
   "MetaResult.statistic.common#summary": {
     "hash": "5f5e82d50165",
     "en": "The z statistic of the common effect, (estimate - null) / standard error with the null 0 (metaprop, metamean and\nmetarate: their `nullEffect`, NaN by default, so NaN).",
@@ -3110,9 +3115,9 @@
     "ja": "サブグループ解析です (meta 関数の `subgroup` 引数): `refit(rows)` は、指定した研究行に同じメタ分析を再度当てはめます (例: `(r) => metabin(pick(e1, r), ...)`)。各サブグループ内で共通効果と変量効果を求めます。Q.b は重み 1/se^2 (共通効果と変量効果) を用いたサブグループ推定値の Q、Q.w はサブグループ内の Q です。`tauCommon` を指定すると、すべてのサブグループに共通の tau2 を使用します。これはサブグループを因子とするメタ回帰 (rma) の tau2 です。全体の推定値は `overall` の値のままです。\nR の関数ではありません。R では meta の各関数の `subgroup` 引数に相当します。"
   },
   "metabias#summary": {
-    "hash": "5b53ae81073c",
-    "en": "Tests for funnel plot asymmetry (meta's `metabias()`): \"Egger\" (default for continuous outcomes: the intercept of\nTE/seTE on 1/seTE, t on k - 2), \"Begg\" (Kendall's S of the standardised deviations against the variances, no\ncontinuity correction), \"Thompson\" (Thompson-Sharp: the REML meta-regression on seTE, its z with t(k - 2) p),\n\"Harbord\" (binary: lm(Z/sqrt(V) ~ sqrt(V)) with Z = O - E and V the hypergeometric variance) and \"Peters\" (binary:\nlm(TE ~ 1/N) with weights 1/(1/(a + c) + 1/(b + d))). Harbord and Peters need the 2 x 2 counts (`counts`).\nEquivalent to `meta::metabias()` in R.",
-    "ja": "ファンネルプロットの非対称性を検定します (meta の `metabias()`): \"Egger\" (連続アウトカムの既定。TE/seTE を 1/seTE に回帰した切片を、自由度 k - 2 の t 分布で検定)、\"Begg\" (標準化偏差と分散の Kendall の S。連続性補正なし)、\"Thompson\" (Thompson-Sharp: seTE に対する REML メタ回帰。その z 値の p 値は自由度 k - 2 の t 分布で求めます)、\"Harbord\" (二値アウトカム: Z = O - E、V は超幾何分散として lm(Z/sqrt(V) ~ sqrt(V)))、\"Peters\" (二値アウトカム: 重み 1/(1/(a + c) + 1/(b + d)) を用いた lm(TE ~ 1/N)) です。Harbord と Peters には 2 x 2 の度数 (`counts`) が必要です。\nR の `meta::metabias()` と同等です。"
+    "hash": "ec090f56e297",
+    "en": "Tests for funnel plot asymmetry (meta's `metabias()`): \"Egger\" (default for continuous outcomes: the intercept of\nTE/seTE on 1/seTE, t on k - 2), \"Begg\" (Kendall's S of the standardised deviations against the variances, no\ncontinuity correction), \"Thompson\" (Thompson-Sharp: the REML meta-regression on seTE, its z with t(k - 2) p),\n\"Harbord\" (binary: lm(Z/sqrt(V) ~ sqrt(V)) with Z = O - E and V the hypergeometric variance; for a metabin fit with\nsm \"RR\" the score of the log risk ratio, Z = (a n2 - c n1) / F and V = N E / (4 F), as meta) and \"Peters\" (binary:\nlm(TE ~ 1/N) with weights 1/(1/(a + c) + 1/(b + d))). Harbord and Peters need the 2 x 2 counts (`counts`).\nEquivalent to `meta::metabias()` in R.",
+    "ja": "ファンネルプロットの非対称性を検定します (meta の `metabias()`): \"Egger\" (連続アウトカムの既定。TE/seTE を 1/seTE に回帰した切片を、自由度 k - 2 の t 分布で検定)、\"Begg\" (標準化偏差と分散の Kendall の S。連続性補正なし)、\"Thompson\" (Thompson-Sharp: seTE に対する REML メタ回帰。その z 値の p 値は自由度 k - 2 の t 分布で求めます)、\"Harbord\" (二値アウトカム: Z = O - E、V は超幾何分散として lm(Z/sqrt(V) ~ sqrt(V))。sm が \"RR\" の metabin の当てはめでは、meta と同じく対数リスク比のスコア Z = (a n2 - c n1) / F と V = N E / (4 F))、\"Peters\" (二値アウトカム: 重み 1/(1/(a + c) + 1/(b + d)) を用いた lm(TE ~ 1/N)) です。Harbord と Peters には 2 x 2 の度数 (`counts`) が必要です。\nR の `meta::metabias()` と同等です。"
   },
   "metabin#summary": {
     "hash": "44ae0cb3a90d",

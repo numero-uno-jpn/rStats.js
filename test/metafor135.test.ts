@@ -34,7 +34,7 @@ function genqCdfAt(f: RmaResult, t2: number): number {
   return pWeightedChisq(q, lam);
 }
 
-/** The fit's fields against R's (`info()` of the experiments); se.tau2 unless `seTau2` is false (D0667: PM and PMM). */
+/** The fit's fields against R's (`info()` of the experiments); se.tau2 unless `seTau2` is false (metafor's formula since 1.35.0, D0667). */
 function check(name: string, f: RmaResult, r: any, tol: number, opts: { seTau2?: boolean; floor?: number } = {}): void {
   expect(r.error, `${name}: R's result is not an error`).toBeUndefined();
   const fl = opts.floor ?? 1e-300;
@@ -52,11 +52,11 @@ function check(name: string, f: RmaResult, r: any, tol: number, opts: { seTau2?:
 describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
   const E1 = fx.est1, E2 = fx.est2, E3 = fx.est3;
   it("PMM, GENQ and GENQM on bcg, with and without a moderator", () => {
-    check("PMMtight", rma(yi, vi, { method: "PMM" }), E1.PMMtight, 1e-9, { seTau2: false });
-    check("PMMw", rma(yi, vi, { method: "PMM", weights: n }), E1.PMMw, 1e-9, { seTau2: false });
+    check("PMMtight", rma(yi, vi, { method: "PMM" }), E1.PMMtight, 1e-9, {});
+    check("PMMw", rma(yi, vi, { method: "PMM", weights: n }), E1.PMMw, 1e-9, {});
     // (est1's PMMmods is the fit without weights: the name was reused in the script; experiment 3 has the weighted one)
-    check("PMMmods", rma(yi, vi, { method: "PMM", mods }), E1.PMMmods, 1e-9, { seTau2: false });
-    check("pmmModsW", rma(yi, vi, { method: "PMM", mods: "~ ablat", data: { ablat }, weights: n }), E3.pmmModsW, 1e-9, { seTau2: false });
+    check("PMMmods", rma(yi, vi, { method: "PMM", mods }), E1.PMMmods, 1e-9, {});
+    check("pmmModsW", rma(yi, vi, { method: "PMM", mods: "~ ablat", data: { ablat }, weights: n }), E3.pmmModsW, 1e-9, {});
     check("GENQw", rma(yi, vi, { method: "GENQ", weights: n }), E1.GENQw, 1e-12);
     check("GENQmods", rma(yi, vi, { method: "GENQ", weights: n, mods }), E1.GENQmods, 1e-12);
     check("GENQMw", rma(yi, vi, { method: "GENQM", weights: n }), E1.GENQMw, 1e-9);
@@ -72,12 +72,12 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
     check("REMLw", rma(yi, vi, { weights: n }), E1.REMLw, 1e-12);
     check("DLw", rma(yi, vi, { method: "DL", weights: n }), E1.DLw, 1e-12);
     check("EEw", rma(yi, vi, { method: "EE", weights: n }), E1.EEw, 1e-12);
-    check("PMw", rma(yi, vi, { method: "PM", weights: n }), E1.PMw, 1e-9, { seTau2: false });
+    check("PMw", rma(yi, vi, { method: "PM", weights: n }), E1.PMw, 1e-9, {});
     check("remlModsW", rma(yi, vi, { mods, weights: n }), E3.remlModsW, 1e-9);
-    check("pmModsW", rma(yi, vi, { method: "PM", mods, weights: n }), E3.pmModsW, 1e-9, { seTau2: false });
+    check("pmModsW", rma(yi, vi, { method: "PM", mods, weights: n }), E3.pmModsW, 1e-9, {});
     check("knhaW", rma(yi, vi, { method: "GENQ", weights: n, mods, test: "knha" }), E2.knhaW, 1e-11);
     check("tW", rma(yi, vi, { method: "GENQ", weights: n, mods, test: "t" }), E2.tW, 1e-12);
-    check("knhaPMM", rma(yi, vi, { method: "PMM", test: "knha" }), E2.knhaPMM, 1e-9, { seTau2: false });
+    check("knhaPMM", rma(yi, vi, { method: "PMM", test: "knha" }), E2.knhaPMM, 1e-9, {});
     check("knhaREMLw", rma(yi, vi, { weights: n, test: "knha" }), E2.knhaREMLw, 1e-9);
     // a weight 0: the estimate takes no part (R's fit equals the fit without the study)
     check("w0", rma(yi, vi, { method: "GENQ", weights: [0, ...n.slice(1)] }), { ...E2.w0, k: 13 }, 1e-12);
@@ -86,20 +86,20 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
   });
   it("the boundaries: tau2 0, two and three studies, one study, ties", () => {
     const S = E2.small, M = E2.mid;
-    check("smallPMM", rma(S.yi, S.vi, { method: "PMM" }), E2.smallPMM, 1e-12, { seTau2: false });
+    check("smallPMM", rma(S.yi, S.vi, { method: "PMM" }), E2.smallPMM, 1e-12, {});
     check("smallGENQ", rma(S.yi, S.vi, { method: "GENQ", weights: S.vi.map((v: number) => 1 / v) }), E2.smallGENQ, 1e-12);
     check("smallGENQM", rma(S.yi, S.vi, { method: "GENQM", weights: S.vi.map((v: number) => 1 / v) }), E2.smallGENQM, 1e-12);
-    check("midPMM", rma(M.yi, M.vi, { method: "PMM" }), E2.midPMM, 1e-9, { seTau2: false });
+    check("midPMM", rma(M.yi, M.vi, { method: "PMM" }), E2.midPMM, 1e-9, {});
     check("midGENQ", rma(M.yi, M.vi, { method: "GENQ", weights: M.vi.map(() => 1) }), E2.midGENQ, 1e-12);
     check("midGENQM", rma(M.yi, M.vi, { method: "GENQM", weights: M.vi.map(() => 1) }), E2.midGENQM, 1e-9);
-    check("two", rma([0.1, 0.5], [0.01, 0.02], { method: "PMM" }), E2.two, 1e-9, { seTau2: false });
+    check("two", rma([0.1, 0.5], [0.01, 0.02], { method: "PMM" }), E2.two, 1e-9, {});
     check("twoGENQM", rma([0.1, 0.5], [0.01, 0.02], { method: "GENQM", weights: [1, 2] }), E2.twoGENQM, 1e-9);
     check("three", rma([0.1, 0.5, 0.9], [0.01, 0.02, 0.015], { mods: [1, 2, 4], method: "GENQM", weights: [1, 2, 1] }), E2.three, 1e-9);
     check("one", rma([0.1], [0.01], { method: "PMM" }), E2.one, 1e-12);
     check("oneG", rma([0.1], [0.01], { method: "GENQ", weights: [2] }), E2.oneG, 1e-12);
     const tv = [0.01, 0.02, 0.03, 0.01, 0.02, 0.03];
     check("ties", rma(tv.map(() => 0.3), tv, { method: "GENQM", weights: [1, 2, 3, 4, 5, 6] }), E3.ties, 1e-12);
-    check("tiesPMM", rma(tv.map(() => 0.3), tv, { method: "PMM" }), E3.tiesPMM, 1e-12, { seTau2: false });
+    check("tiesPMM", rma(tv.map(() => 0.3), tv, { method: "PMM" }), E3.tiesPMM, 1e-12, {});
     // one or two positive weights: GENQM's Q_a has 0 (tau2 0, se NaN as R's NA) or 1 df
     check("wOneLeft", rma(yi, vi, { method: "GENQM", weights: [1, ...Array(12).fill(0)] }), E3.wOneLeft, 1e-12);
     // two positive weights: Q_a = lambda chi2_1 with lambda = (a1 a2 / (a1 + a2)) (v1 + v2 + 2 tau2), so GENQM solves
@@ -108,7 +108,7 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
     const b2 = (yi[0]! + 2 * yi[1]!) / 3, q2 = (yi[0]! - b2) ** 2 + 2 * (yi[1]! - b2) ** 2;
     expect(rel(two.tau2, ((q2 / qchisq(0.5, 1)) * 1.5 - vi[0]! - vi[1]!) / 2)).toBeLessThan(1e-12);
     expect(E3.wTwoLeft.tau2).toBe(0);
-    check("wTwoLeft GENQ", rma(yi, vi, { method: "GENQ", weights: [1, 2, ...Array(11).fill(0)] }), E3.wTwoLeft, 1e-12, { seTau2: false });
+    check("wTwoLeft GENQ", rma(yi, vi, { method: "GENQ", weights: [1, 2, ...Array(11).fill(0)] }), E3.wTwoLeft, 1e-12, {});
   });
   it("R's errors", () => {
     expect(() => rma(yi, vi, { method: "GENQ" })).toThrow("Must specify the 'weights' argument when method='GENQ'.");
@@ -214,7 +214,7 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
     expect(rel(sh.tau2, E3.genqmModsW.tau2)).toBeLessThan(1e-8);
     expect(rel(beta(sh)[1]!, E3.genqmModsW.beta[1])).toBeLessThan(1e-8);
     const Mn = E3.many;
-    check("manyPMM", rma(Mn.yi, Mn.vi, { method: "PMM" }), E3.manyPMM, 1e-9, { seTau2: false });
+    check("manyPMM", rma(Mn.yi, Mn.vi, { method: "PMM" }), E3.manyPMM, 1e-9, {});
   });
   it("where R's distribution of Q_a fails: a weight 0 or 1e-9, k = 200 (D1056), and R's GENQ intervals (D1055; experiment 4)", () => {
     const E4 = fx.est4;

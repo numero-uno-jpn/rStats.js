@@ -584,8 +584,16 @@ function tau2StandardError(
     const initialFit = weightedFit(y, v, X, initial);
     return ((initial / df) * Math.sqrt(2 * tracePVPV(initialFit.P, V))) / initialFit.minVariance;
   }
-  // First-order delta method for Q(tau^2)=df (PM, EB; PMM's Q(tau^2) = its median has the same derivative and variance).
-  // The normalized weights avoid forming w_i^2.
+  if (method === "EB" || method === "PM" || method === "PMM") {
+    // metafor's se.tau2 of EB, PM and PMM (PMM checked on test/fixtures/metafor135.json to the last digit): sqrt(2) k / (sum w_i sqrt(k - p)) with w_i = 1 / (v_i + tau2) at the estimate
+    // (1.35.0: an outside reader's account of metafor 5.2-1, checked on R's values of test/fixtures/metaRma.json to
+    // 5e-16, experiments/meta135-chatgpt-answer.md; until then a Q-profile delta method, D0667). The weights are
+    // divided by the smallest v_i + tau2 so that they stay in range
+    const m = Math.min(...V);
+    const sumScaled = V.reduce((s, z) => s + m / z, 0);
+    return df > 0 && sumScaled > 0 ? (Math.SQRT2 * k * m) / (sumScaled * Math.sqrt(df)) : NaN;
+  }
+  // (not reached for the methods above) the first-order delta method for Q(tau^2) = df
   const denominator = fit.residuals.reduce((s, z, i) => s + fit.weights[i]! * fit.weights[i]! * z * z, 0);
   return denominator > 0 && df > 0 ? (Math.sqrt(2 * df) * fit.minVariance * fit.minVariance) / denominator : NaN;
 }
