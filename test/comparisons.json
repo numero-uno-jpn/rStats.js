@@ -803,7 +803,7 @@
     "survdiff": [{ "test": "test/survival.test.ts", "fixture": "test/fixtures/survival.json" }],
     "survfit": [{ "test": "test/survfitCounting.test.ts", "fixture": "test/fixtures/survfitCounting.json" }],
     "survfitCoxph": [{ "test": "test/formula122.test.ts", "fixture": "test/fixtures/formula122.json" }],
-    "survivalROC": [{ "test": "test/timeROC.test.ts", "fixture": "test/fixtures/timeroc.json" }],
+    "survivalROC": [{ "test": "test/timeROC.test.ts", "fixture": "test/fixtures/timeroc.json" }, { "test": "test/survivalRocNne.test.ts", "fixture": "test/fixtures/survivalRocNne.json" }],
     "survPlotData": [{ "test": "test/plot.test.ts", "fixture": "test/fixtures/plotdata.json" }],
     "survreg": [{ "test": "test/survreg.fixture.test.ts", "fixture": "test/fixtures/survreg.json" }],
     "survregPredict": [{ "test": "test/survreg.predict-residual.fixture.test.ts", "fixture": "test/fixtures/survregPredict.json" }],

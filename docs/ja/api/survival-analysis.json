@@ -1879,15 +1879,30 @@
     "en": "Thresholds of the marker, sorted (R prepends −Inf; from two thresholds on, the last one's point is (0, 0), as R).\nDefault: the sorted distinct marker values.",
     "ja": "マーカーの閾値です。昇順に並べます (R は −Inf を先頭に加えます。閾値が 2 つ以上のとき、最後の閾値の点は R と同じく (0, 0) になります)。\n既定値: マーカーの異なる値を昇順に並べたものです。"
   },
+  "SurvivalROCOptions.lambda#summary": {
+    "hash": "f3bd9ea5faa3",
+    "en": "The NNE's smoothing parameter on the marker's scale: the neighbours of a subject with marker x are the subjects\nwith exp(−((y − x) / lambda)²) > 0 in double precision, i.e. |y − x| < about 27.3 lambda, as R. A positive finite\nnumber.",
+    "ja": "NNE の平滑化パラメータで、マーカーの尺度で与えます。マーカー x の対象者の近傍は、倍精度で exp(−((y − x) / lambda)²) > 0 となる対象者、すなわち |y − x| < 約 27.3 lambda の対象者です (R と同じ)。正の有限な数です。"
+  },
   "SurvivalROCOptions.method#summary": {
-    "hash": "820e0307e289",
-    "en": "The estimator: only `\"KM\"` (R's default, the nearest-neighbour estimator `\"NNE\"`, is not offered). Default \"KM\".",
-    "ja": "推定量です。`\"KM\"` のみ対応します (R の既定である最近傍推定量 `\"NNE\"` は提供しません)。既定値は \"KM\" です。"
+    "hash": "c58e52d55311",
+    "en": "The estimator: `\"KM\"` (Kaplan-Meier) or `\"NNE\"` (Akritas' nearest-neighbour estimator of the conditional survival,\nR's default). Default: `\"NNE\"` when `span` or `lambda` is given, otherwise `\"KM\"` (R stops when neither is given).",
+    "ja": "推定量です。`\"KM\"` (Kaplan-Meier) または `\"NNE\"` (条件付き生存の Akritas の最近傍推定量、R の既定) です。既定値: `span` か `lambda` を与えたときは `\"NNE\"`、そうでなければ `\"KM\"` です (R はどちらも与えないと停止します)。"
   },
   "SurvivalROCOptions.predictTime#summary": {
     "hash": "9ee7e281a010",
     "en": "The time of the prediction (required).",
     "ja": "予測の時点です (必須)。"
+  },
+  "SurvivalROCOptions.span#summary": {
+    "hash": "f13586f3cc6d",
+    "en": "The NNE's span: the fraction of the subjects in each neighbourhood on each side (see {@link survivalROC}); a finite\nnumber at least 0 (from 1 on, the reach above is the largest marker). Used instead of `lambda` when both are given,\nas R.",
+    "ja": "NNE の span で、各近傍に片側で含める対象者の割合です ({@link survivalROC} を参照)。0 以上の有限な数です (1 以上では、上側の届く先は最大のマーカーです)。両方を与えたときは、R と同じく `lambda` の代わりにこちらを使います。"
+  },
+  "SurvivalROCOptions.window#summary": {
+    "hash": "a82d054cdd28",
+    "en": "The NNE's window with `span`: `\"symmetric\"` (default) or `\"asymmetric\"` (the subject and those above it); ignored\nwith `lambda`, as R.",
+    "ja": "`span` を使うときの NNE の窓です。`\"symmetric\"` (既定) または `\"asymmetric\"` (その対象者とそれより上の対象者) です。R と同じく、`lambda` では無視します。"
   },
   "SurvivalROCResult#summary": {
     "hash": "3bb92688cb57",
@@ -1915,9 +1930,9 @@
     "ja": "予測時点です。"
   },
   "SurvivalROCResult.survival#summary": {
-    "hash": "be77a205c8dd",
-    "en": "Kaplan-Meier survival at the prediction time.",
-    "ja": "予測時点での Kaplan-Meier 生存確率です。"
+    "hash": "524fd4ff0988",
+    "en": "Kaplan-Meier survival at the prediction time (also with the NNE, as R).",
+    "ja": "予測時点での Kaplan-Meier 生存確率です (R と同じく NNE でも)。"
   },
   "SurvivalROCResult.tp#summary": {
     "hash": "2cf217ef8fd7",
@@ -3334,15 +3349,20 @@
     "en": "Predicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data\nframe with the formula's variables (its calls reuse what they learned in the fit); without it, one curve at the\nmeans. The fit's own options (ties, weights) are used. Strata, clusters and counting-process data are not supported.",
     "ja": "式で当てはめた Cox モデルの予測生存曲線です (R の `survfit(fit, newdata)`): `newdata` は式の変数を持つ\nデータフレームです (その呼び出しは当てはめで学んだ値を使い回します)。ないときは平均での 1 本の\n曲線です。fit 自身のオプション (ties、weights) を使います。層、クラスター、計数過程のデータには対応しません。"
   },
+  "survivalROC#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
   "survivalROC#@param marker": {
     "hash": "5ba5cf7d4632",
     "en": "the marker",
     "ja": "マーカー"
   },
   "survivalROC#@param options": {
-    "hash": "0d533c48b63d",
-    "en": "`predictTime` (required), `cutValues` and `method`",
-    "ja": "`predictTime` (必須)、`cutValues`、`method`"
+    "hash": "eaee4ac006c8",
+    "en": "`predictTime` (required), `cutValues`, `method`, `span`, `lambda` and `window`",
+    "ja": "`predictTime` (必須)、`cutValues`、`method`、`span`、`lambda`、`window`"
   },
   "survivalROC#@param status": {
     "hash": "af8d2f5c25b4",
@@ -3355,9 +3375,9 @@
     "ja": "観測時間"
   },
   "survivalROC#summary": {
-    "hash": "bca9038a294b",
-    "en": "Time-dependent ROC curve at a prediction time by Heagerty, Lumley and Pepe's Kaplan-Meier estimator: S(c, t) =\nKM_{marker > c}(t) P(marker > c), TP(c) = (P(marker > c) − S(c, t)) / (1 − S(t)), FP(c) = S(c, t) / S(t) (neither\nis forced to be monotone or below 1, as R), and the AUC by the trapezoid over the thresholds in order.\n\nDifferences from R: only the Kaplan-Meier estimator (`method = \"KM\"`); R's default, the nearest-neighbour estimator,\nis not offered.\n\nEquivalent to `survivalROC::survivalROC()` in R.",
-    "ja": "Heagerty、Lumley、Pepe の Kaplan-Meier 推定量による、予測時点での時間依存 ROC 曲線です。S(c, t) = KM_{marker > c}(t) P(marker > c)、TP(c) = (P(marker > c) − S(c, t)) / (1 − S(t))、FP(c) = S(c, t) / S(t) です (どちらも単調や 1 以下に強制しません。R と同じ)。AUC は、閾値の順に並べた点に対する台形則で求めます。\n\nR との違い: Kaplan-Meier 推定量 (`method = \"KM\"`) のみ対応します。R の既定である最近傍推定量は提供しません。\n\nR の `survivalROC::survivalROC()` と同等です。"
+    "hash": "2407040a200b",
+    "en": "Time-dependent ROC curve at a prediction time by Heagerty, Lumley and Pepe's estimators. With the Kaplan-Meier\nestimator (`method: \"KM\"`), S(c, t) = KM_{marker > c}(t) P(marker > c), S(t) the Kaplan-Meier survival; with the\nnearest-neighbour estimator (`\"NNE\"`, Akritas 1994), S(c, t) = (1/n) Σ_{marker_i > c} S_i(t) and S(t) = S(−∞, t),\nS_i(t) the Kaplan-Meier survival of subject i's neighbours. Then TP(c) = (P(marker > c) − S(c, t)) / (1 − S(t)),\nFP(c) = S(c, t) / S(t) (with KM neither is forced to be monotone or below 1, as R), and the AUC by the trapezoid over\nthe thresholds in order.\n\nThe neighbourhoods are survivalROC's (read from its output on designed inputs; experiments/feat135-diag3-log.md). With\n`span`, let r be the rank of x = marker_i among the sorted markers (ties: the lowest rank) and U the sorted marker at\nrank min(r + h, n): with `window: \"asymmetric\"`, h = ⌊n span⌋ and the neighbours are the subjects with x ≤ y ≤ U;\nwith `\"symmetric\"`, h = ⌊n span + 1/2⌋ and the neighbours are those with x − y ≤ U − x and y ≤ U (symmetric about x\non the marker's scale, the reach below given by the reach above, so near the top the window narrows on both sides\nwhile near the bottom it is cut). With `lambda`, the neighbours are the subjects with exp(−((y − x) / lambda)²) > 0.\nThe result's `survival` is the Kaplan-Meier survival at the prediction time in both cases, as R.\n\nDifferences from R: where no neighbourhood has an event by the prediction time (S(t) = 1), TP is NaN (R stops with\n\"missing value where TRUE/FALSE needed\"; with KM both give NaN). A negative span, a lambda that is not positive and\na window other than the two are errors (R returns curves from a negative span, stops on lambda 0 and on other\nwindows).\n\nEquivalent to `survivalROC::survivalROC()` in R.",
+    "ja": "Heagerty、Lumley、Pepe の推定量による、予測時点での時間依存 ROC 曲線です。Kaplan-Meier 推定量 (`method: \"KM\"`) では、S(c, t) = KM_{marker > c}(t) P(marker > c)、S(t) は Kaplan-Meier 生存確率です。最近傍推定量 (`\"NNE\"`、Akritas 1994) では、S(c, t) = (1/n) Σ_{marker_i > c} S_i(t)、S(t) = S(−∞, t) で、S_i(t) は対象者 i の近傍の Kaplan-Meier 生存確率です。そのうえで TP(c) = (P(marker > c) − S(c, t)) / (1 − S(t))、FP(c) = S(c, t) / S(t) です (KM ではどちらも単調や 1 以下に強制しません。R と同じ)。AUC は、閾値の順に並べた点に対する台形則で求めます。\n\n近傍は survivalROC のものです (設計した入力での出力から読み取りました。experiments/feat135-diag3-log.md)。`span` では、x = marker_i の並べたマーカーの中での順位を r (同順位は最小の順位)、順位 min(r + h, n) の並べたマーカーを U とします。`window: \"asymmetric\"` では h = ⌊n span⌋ で、近傍は x ≤ y ≤ U の対象者です。`\"symmetric\"` では h = ⌊n span + 1/2⌋ で、近傍は x − y ≤ U − x かつ y ≤ U の対象者です (マーカーの尺度で x について対称で、下側の届く範囲は上側の届く範囲で決まります。そのため上端の近くでは窓が両側で狭まり、下端の近くでは切れます)。`lambda` では、近傍は exp(−((y − x) / lambda)²) > 0 の対象者です。結果の `survival` は、R と同じく、どちらの場合も予測時点での Kaplan-Meier 生存確率です。\n\nR との違い: 予測時点までにどの近傍にも事象がないとき (S(t) = 1)、TP は NaN です (R は \"missing value where TRUE/FALSE needed\" で停止します。KM ではどちらも NaN)。負の span、正でない lambda、2 つ以外の窓はエラーです (R は負の span から曲線を返し、lambda 0 と他の窓では停止します)。\n\nR の `survivalROC::survivalROC()` と同等です。"
   },
   "survreg(0)#@example": {
     "hash": "f2167be5edf2",
