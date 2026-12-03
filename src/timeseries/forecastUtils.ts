@@ -568,13 +568,28 @@ const quantile7 = (v: readonly number[], p: number): number => {
   return s[lo]! + (h - lo) * ((s[Math.min(lo + 1, s.length - 1)] ?? s[lo]!) - s[lo]!);
 };
 
+/** The variance with denominator n - 1 (R's var) */
+function sampleVariance(v: readonly number[]): number {
+  const n = v.length; let mean = 0; for (const x of v) mean += x; mean /= n;
+  let ss = 0; for (const x of v) ss += (x - mean) ** 2;
+  return ss / (n - 1);
+}
+
 function outlierPass(x: readonly number[], m: number): number[] {
   const n = x.length; const xi = naInterp(x, { frequency: m });
   let resid: number[];
+  // the series is seasonally adjusted only when the strength of seasonality of its robust MSTL,
+  // F = max(0, 1 - Var(remainder) / Var(data - trend)), is at least 0.6 (Wang, Smith and Hyndman 2006; the rule of
+  // forecast's tsoutliers, from an outside reader's account and checked on R's output in 1.34.1:
+  // experiments/reports135-tsoutliers-probe6.R, 42 of 42 sweeps); else the series itself is smoothed
+  let y = xi;
   if (m > 1 && n > 2 * m) {
-    const adj = seasadj(mstl(xi, { frequency: m, robust: true }));
-    const sm = supsmu(adj.map((_, t) => t + 1), adj).y; resid = adj.map((v, i) => v - sm[i]!);
-  } else { const sm = supsmu(xi.map((_, t) => t + 1), xi).y; resid = xi.map((v, i) => v - sm[i]!); }
+    const dec = mstl(xi, { frequency: m, robust: true });
+    const detrended = dec.data.map((v, i) => v - dec.trend[i]!);
+    const strength = Math.max(0, 1 - sampleVariance(dec.remainder) / sampleVariance(detrended));
+    if (strength >= 0.6) y = seasadj(dec);
+  }
+  const sm = supsmu(y.map((_, t) => t + 1), y).y; resid = y.map((v, i) => v - sm[i]!);
   // residuals at the level of rounding (below 1e-12 of the largest |x|) are zero: an exact fit (a constant series)
   // has no outliers, as R's, whose residuals are exact zeros there (log 107)
   let big = 0; for (const v of x) if (Number.isFinite(v)) big = Math.max(big, Math.abs(v));
@@ -584,8 +599,8 @@ function outlierPass(x: readonly number[], m: number): number[] {
 }
 
 /**
- * Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu (or x
- * minus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes
+ * Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu where the
+ * strength of seasonality of the robust mstl is at least 0.6 (else x minus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes
  * (default 2), the union of the flags.
  * Equivalent to `forecast::tsoutliers()` in R.
  *

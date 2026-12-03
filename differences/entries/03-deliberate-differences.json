@@ -1845,8 +1845,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: for shapes 0, 0 the upper-tail quantile is the lower-tail one"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 1; R 4.6.2 and the latest R-devel): the two-point case of shapes 0, 0 compares the given p with 1/2 before an upper-tail p is turned into a lower-tail one"
       },
       "reports": [
         "R036"
@@ -1855,7 +1855,8 @@
         "experiments/degenerate134c-dist.R",
         "experiments/degenerate134c-dist.json",
         "experiments/check134-X3c-log.md",
-        "test/degenerate134c-dist.test.ts"
+        "test/degenerate134c-dist.test.ts",
+        "experiments/reports135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {

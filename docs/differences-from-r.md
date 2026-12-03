@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (64)
-- [Where R fails and rStats.js returns a value](#r-fails) (277)
+- [Where R is in error](#r-bug) (62)
+- [Where R fails and rStats.js returns a value](#r-fails) (278)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (158)
 - [Deliberate differences](#design-choice) (461)
 - [Behaviour matched to R](#matched) (46)
 - [Not supported](#unsupported) (28)
-- [Notes](#note) (9)
+- [Notes](#note) (10)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -45,7 +45,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0220 |  | `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | **R:** 5000<br>**rStats.js:** 617 (by definition) | error of R: confirmed; reports: R028 |
 | D0359 |  | `pbeta(-1, 0, 2)`, `pbeta(-1, 0, 0)` (and an infinite shape) | **R:** 1, 0.5: the point masses are checked before q <= 0, so the distribution function is positive left of its support<br>**rStats.js:** 0 | error of R: confirmed; reports: R036 |
 | D0898 | 1.29.0 | psmirnov with log.p | rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the whole vector by a Monte Carlo approximation (B = 2000, varying with the seed) with the warning "computation of exact probability failed, returning Monte Carlo approximation" when one q > 0 has probability 0 (it takes log(0) for a failure). | error of R: suspected; reports: R046 |
-| D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for p = 0.25); rStats.js the upper-tail quantile (1 for p = 0.25, 0 for p > 1/2). | R: base R; error of R: suspected; reports: R036 |
+| D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for p = 0.25); rStats.js the upper-tail quantile (1 for p = 0.25, 0 for p > 1/2). | R: base R; error of R: confirmed; reports: R036 |
 | D1003 | 1.34.1 | psmirnov(exact = FALSE, lower.tail = FALSE) | R gives 0 from z = √(m n / (m + n)) q = 2.4 on (Kolmogorov's limit is 2.0e-5 there, 3.0e-8 at z = 3), while `ks.test`'s asymptotic p-values follow the limit at the same z; below z = 2.2 R's upper tail is right. rStats.js gives the limit. | R: base R; error of R: suspected |
 
 <a id="r-bug-data-frames"></a>
@@ -82,7 +82,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0990 | 1.34.0 | `dunnettTest` and `williamsTest` with two groups | (one comparison): PMCMRplus fails with "subscript out of bounds"; rStats.js gives the single comparison. | R: PMCMRplus; error of R: suspected; reports: R063 |
+| D0990 | 1.34.0 | `dunnettTest` and `williamsTest` with two groups | (one comparison): PMCMRplus fails with "subscript out of bounds"; rStats.js gives the single comparison. | R: PMCMRplus; error of R: confirmed; reports: R063 |
 
 <a id="r-bug-effect-sizes-and-power"></a>
 
@@ -122,14 +122,6 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0101 |  | `AIC` of a gaussian `glm` with rows of weight 0 | **R:** Inf: the family's `aic` takes log(0) of their weights and counts them in n<br>**rStats.js:** the rows left out of the likelihood (every family): the AIC of the fit without them (5.84 for weights 1, 1, 1, 0) | error of R: confirmed; reports: R022 |
 | D0102 |  | `residuals(glm, "deviance")` without residual degrees of freedom | **R:** 0 for every row, also for a fit that has not converged (deviance 0.34 with residuals 0)<br>**rStats.js:** each row's contribution: their squares sum to the deviance (rounding residue for a converged saturated fit) | R: base R; error of R: confirmed; reports: R023 |
 
-<a id="r-bug-regression"></a>
-
-### Regression
-
-| Id | Version | Subject | Difference | Related |
-|---|---|---|---|---|
-| D0968 | 1.34.0 | stats4's `profile(fit, which = "name")` | fails with "subscript out of bounds" (only numbers work); `mleProfile` takes names as well as numbers. | R: stats4; error of R: suspected; reports: R065 |
-
 <a id="r-bug-survival-analysis"></a>
 
 ### Survival analysis
@@ -147,7 +139,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0962 | 1.34.0 | `metacont` with `sm: "ROM"` and `metamean` with `sm: "MLN"` at a mean of 0 | meta gives the study TE -Inf and no weight but counts it in k: Q's df and tau2 leave it out, while the prediction interval's df (k - 1), Hartung-Knapp's df and scale (divided by k - 1) and the subgroups' df.Q.w count it, and trimfill fails ("NA/NaN/Inf in foreign function call"). rStats.js leaves the study out of k (k one less), so its prediction and Hartung-Knapp intervals are those of the meta-analysis without the study (Q, tau2 and the pooled estimates are R's). | R: meta; error of R: suspected; reports: R064 |
+| D0962 | 1.34.0 | `metacont` with `sm: "ROM"` and `metamean` with `sm: "MLN"` at a mean of 0 | meta gives the study TE -Inf and no weight but counts it in k: Q's df and tau2 leave it out, while the prediction interval's df (k - 1), Hartung-Knapp's df and scale (divided by k - 1) and the subgroups' df.Q.w count it, and trimfill fails ("NA/NaN/Inf in foreign function call"). rStats.js leaves the study out of k (k one less), so its prediction and Hartung-Knapp intervals are those of the meta-analysis without the study (Q, tau2 and the pooled estimates are R's). | R: meta; error of R: confirmed; reports: R064 |
 | D1025 | 1.34.1 | `rma(yi, vi, mods = x, intercept = FALSE)` | **R:** QE is not the sum of the model's squared Pearson residuals: 0.2368 for yi = (0.7372, 0.2152), vi = (0.02769, 0.03306), x = (1.38, −2.21), whose fitted values b x (b = 0.10325) leave 18.719; with it QEp, I2, H2 and the estimators built on QE (DL, HS, HSk: tau2 0 where the residuals call for more)<br>**rStats.js:** QE = sum((yi − x b)² / vi) = 18.719, the sum of R's own squared Pearson residuals | R: base R; error of R: suspected |
 
 <a id="r-bug-estimated-marginal-means"></a>
@@ -176,7 +168,6 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0929 | 1.32.0 | structTS with missing values | R's `loglik` is -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi), with the first part inflated by n / N (Nile with 3 missing values: -642.118, the Gaussian value -625.528); rStats.js returns the Gaussian log-likelihood (the fitted variances are the same: the objective is R's). Without missing values the two are equal. | R: base R; error of R: suspected; reports: R055 |
 | D0931 | 1.32.0 | Kalman functions and makeArima | R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented meaning, makeARIMA gives a negative or infinite Pn for a non-stationary AR part and ignores an unknown SSinit). rStats.js: nit must be -1 or 0, the shapes of T, Z, V, a, P and Pn are checked, and makeArima is an error for a non-stationary AR part and an unknown ssInit (both SSinit methods give the same Pn here). | error of R: suspected; reports: R056 |
 | D0933 | 1.32.0 | armaAcf and acf2Ar | R's ARMAacf does not check stationarity (ARMAacf(1.1) is 1.1^k, above 1), returns two values for lag.max = 0 and crashes R for lag.max = 0 with pacf = TRUE; acf2AR accepts sequences that are not positive definite (garbage coefficients). rStats.js: an error for a non-stationary AR part, [1] and an empty pacf for lagMax 0, and an error when a partial autocorrelation reaches 1 in modulus. armaToMa does not check, as R. | error of R: suspected; reports: R057, R058 |
-| D0972 | 1.34.0 | `tsoutliers` and `tsclean` with adjacent outliers in a seasonal series | forecast's first pass does not follow its documented rule: USAccDeaths with months 10, 40 and 41 scaled by 1.6, 0.5 and 0.55 gives 10 and 40 with `iterate = 1`, although the remainder of 41 (-3950, from R's own robust mstl and supsmu) is far beyond the fence (-1223); three adjacent outliers give none. rStats.js applies the rule (10, 40 and 41 with `iterate: 1`; with 2 and 3 both give 10, 40 and 41). The 3e-3 difference of `tsclean` on the same series with missing values (`replaceMissing: false`) seems to have the same cause. | R: forecast; error of R: suspected; reports: R066 |
 
 <a id="r-bug-smoothing"></a>
 
@@ -491,6 +482,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0763 | 1.18.0 |  | A covariate with a large common value (x + 1e8) is fitted as R fits it (rStats.js refits with centred covariates when the Cholesky tolerance finds it collinear with the intercept; it gave NaN before). Standard errors and the Wald test stay exact for covariates near 1e±300, where R reports aliased coefficients or stops iterating. |  |
 | D0770 | 1.18.0 |  | The standard errors (summary, confint) come from the scaled covariance, so they stay exact for a covariate near 1e±300, where R stops ("missing value where TRUE/FALSE needed"). A response of 1e-300 is an error ("the expected information is singular"; R gives NaN with "NaNs produced"). | R: base R |
 | D0953 | 1.34.0 | `SSweibull`'s gradient at an input of 0 | the derivative in `pwr` is its limit 0; R's is NaN (0 · log 0). | R: base R |
+| D0968 | 1.34.0 | stats4's `profile(fit, which = "name")` | fails with "subscript out of bounds" (only numbers work); `mleProfile` takes names as well as numbers. | R: stats4; reports: R065 |
 | D0983 | 1.34.0 | `nls` on zero-residual data | (the model fits exactly): R's relative-offset convergence criterion cannot be met and R stops ("number of iterations exceeded maximum of 50"); rStats.js returns the exact parameters. | R: base R |
 | D0984 | 1.34.0 | `polr` where R's starting values fail | R starts from a logistic regression of the response beyond its first floor(k/2) levels; where those data are separated and that regression does not converge, R stops ("attempt to find suitable starting values failed") although the ordinal model has a finite maximum (clm fits it). rStats.js fits without a warning. Where that regression converges to fitted probabilities of 0 or 1, both warn "glm.fit: fitted probabilities numerically 0 or 1 occurred" and fit. | R: MASS, ordinal |
 
@@ -1923,6 +1915,7 @@ Background, not a difference by itself.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D0972 | 1.34.0 | `tsoutliers` and `tsclean` in seasonal series | the series is seasonally adjusted only when the strength of seasonality of its robust MSTL, 1 − Var(remainder) / Var(data − trend), is at least 0.6, and smoothed as it is otherwise, as forecast does (from 1.34.1; before, rStats.js always adjusted and flagged points that R, rightly, does not: USAccDeaths with months 10, 40 and 41 scaled, where the strength is 0.41 to 0.50). Still unresolved: with months 10 and 40 flagged the replacements are 7e-8 and 8.3e-6 relative from R's (to 1e-12 with 10, 40 and 41), and `tsclean` of that series with missing values (`replaceMissing: false`) is 3.3e-3 relative from R's. | R: forecast |
 | D0995 | 1.34.0 | `boxCoxLambda` of a constant series with `method: "loglik"` | the residual sums of squares are rounding residue, so the maximum on the grid is an accident (R −0.6, rStats.js −0.8). | R: forecast |
 
 <a id="note-smoothing"></a>

@@ -80,6 +80,9 @@ Comparisons with R on random inputs with random combinations of options (`test/f
 - `aov` with an `Error()` term whose treatment part has a call that is not also inside `Error()` (`factor(conc)`,
   `log(c)`) no longer fails with "object 'factor(conc)' not found".
 - `smoothSpline(cv: true)` with tied x gives R's warning "cross-validation with non-unique 'x' values seems doubtful".
+- `tsoutliers` and `tsclean` adjust a seasonal series only when the strength of seasonality of its robust MSTL is at
+  least 0.6, as forecast does; they always adjusted, and flagged points that R does not (a monthly series with two
+  adjacent outliers).
 - `qt(Math.log(0.5), df, { logP: true })` is 0, as R (it was -4.9e-17, the wrong sign).
 - `dpois`, `dbinom`, `dgeom` and `dnbinom` round an x within the integer tolerance half to even, as R (half up before).
 - `psmirnov(q, sizes, { exact: false })` is 1 (upper tail 0) for q above 1, where D cannot be; the limiting

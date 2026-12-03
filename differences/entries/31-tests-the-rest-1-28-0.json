@@ -532,8 +532,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: an internal indexing error with two groups (one comparison)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 2; PMCMRplus 1.9.12 and 1.9.13): with one treatment group dunnettTest builds the correlation matrix and williamsTest looks up its table of critical values as if there were two or more"
       },
       "reports": [
         "R063"
@@ -542,7 +542,8 @@
         "experiments/degenerate134c-htest2.R",
         "experiments/degenerate134c-htest2.json",
         "experiments/check134-X3c-log.md",
-        "test/degenerate134c-htest2.test.ts"
+        "test/degenerate134c-htest2.test.ts",
+        "experiments/reports135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {

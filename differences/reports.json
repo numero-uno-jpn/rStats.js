@@ -1814,7 +1814,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R). D0989 (qbeta's upper tail at shapes 0, 0, found in the 1.34.0 check from R's output only, not reviewed from the source) added on 2026-12-03.",
+    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R). D0989 (qbeta's upper tail at shapes 0, 0, found in the 1.34.0 check from R's output only, not reviewed from the source) added on 2026-12-03. 2026-12-03: both parts confirmed by an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 1), unfixed in the latest R-devel.",
     "bugReport": {
       "title": "pbeta and qbeta with shape parameters 0 or Inf: pbeta(q, 0, b) is positive for q < 0, and qbeta(p, 0, 0, lower.tail = FALSE) is the lower-tail quantile",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -1822,7 +1822,7 @@
       "environment": [
         "x86_64 Linux (Docker images rocker/r-ver:4.6.2 and rocker/r-devel)"
       ],
-      "analysis": "1. The limiting cases a = 0, b = 0 or infinite shapes are handled before the check q <= 0, so their value at the point masses is returned also for q < 0.\n\n2. (From the output only.) At shapes 0, 0 the answer does not depend on lower.tail, as if the two-point case were answered before lower.tail is applied.",
+      "analysis": "1. The limiting cases a = 0, b = 0 or infinite shapes are handled before the check q <= 0, so their value at the point masses is returned also for q < 0.\n\n2. At shapes 0, 0 the two-point case compares the given p with 1/2 before an upper-tail p is turned into a lower-tail one, so lower.tail = FALSE gives the lower-tail answer.",
       "suggestion": "1. Test q <= 0 and q >= 1 before the limiting cases of the shapes. 2. Apply lower.tail (p -> 1 - p) before answering the two-point case.",
       "severity": "low",
       "evidence": [
@@ -3234,7 +3234,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "",
+    "notes": " 2026-12-03: confirmed by an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 2); unfixed in PMCMRplus 1.9.13 (2026-11-29).",
     "bugReport": {
       "versions": {
         "PMCMRplus": "1.9.12"
@@ -3252,8 +3252,8 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "From the output only: the error looks like an index into a table of more than one comparison (or a matrix of one row dropped to a vector) when there is only one.",
-      "suggestion": "Handle k = 1 (two groups), or stop with an explicit message that at least three groups are needed if that is intended (the help page does not say so).",
+      "analysis": "With one treatment group (two groups) dunnettTest builds the correlation matrix of the comparisons as if there were at least two treatment groups, and williamsTest interpolates its table of critical values as if there were at least two dose levels; with one comparison the correlation matrix is [1] and Williams' critical value is Student's t (the help page itself says the first dose level is compared with Student's t).",
+      "suggestion": "Handle one treatment group: for dunnettTest the single comparison is the pooled two-sample t test; for williamsTest use the one-sided Student's t critical value instead of the table.",
       "severity": "low",
       "evidence": [
         "experiments/degenerate134c-htest2.R",
@@ -3288,7 +3288,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "",
+    "notes": " 2026-12-03 (hold): an outside reading (experiments/reports135-chatgpt-answer.md, item 3) confirms the cause in 8.5.0 and says meta 9.0-0 (2026-11-13) leaves non-finite TE and seTE out of k, while trimfill still keeps them. Before sending: run the reproduction on meta 9.0-0 (the oracle image has 8.5.0) and narrow the report to what remains (trimfill).",
     "bugReport": {
       "versions": {
         "meta": "8.5.0"
@@ -3317,7 +3317,7 @@
   },
   {
     "id": "R065",
-    "title": "profile() of an mle fit fails for which given by name",
+    "title": "stats4: profile() of an mle fit with 'which' given by name fails with \"subscript out of bounds\" (a request: accept names, as confint does, or give a clear error)",
     "package": "R (stats4)",
     "component": "profile(<mle>, which = \"name\")",
     "channel": "r-bugzilla",
@@ -3342,10 +3342,10 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "",
+    "notes": " 2026-12-03: an outside reading (experiments/reports135-chatgpt-answer.md, item 4): the help page does not promise names; confint turns names into positions and profile does not. Sent, if at all, as a wish (names or a clear error), not as a bug.",
     "bugReport": {
       "versions": {},
-      "title": "stats4: profile() of an mle fit fails for 'which' given by name (\"subscript out of bounds\")",
+      "title": "stats4: profile() of an mle fit with 'which' given by name fails with \"subscript out of bounds\" (a request: accept names, as confint does, or give a clear error)",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
       "body": "For a fit of stats4::mle(), profile(fit, which = \"xhalf\") stops with \"subscript out of bounds\", while profile(fit, which = 2) works. confint(fit, parm = \"xhalf\") accepts the name. The help page says only \"Optionally select subset of parameters to profile\"; names are the natural way to select parameters (as in confint), and if only indices are meant, the error should say so.",
       "reproduction": {
@@ -3376,7 +3376,7 @@
     "component": "tsoutliers (seasonal series, adjacent outliers)",
     "channel": "github",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-03",
@@ -3390,14 +3390,12 @@
       "experiments/check135-tsoutliers-probe5.R",
       "experiments/check134-X2-probe4.R"
     ],
-    "entries": [
-      "D0972"
-    ],
+    "entries": [],
     "summary": "On USAccDeaths with months 10, 40 and 41 scaled, making month 41 less extreme (factor 0.575 to 0.6) stops month 40 (factor 0.5, unchanged, residual about three times beyond the fence) from being flagged; without month 10 it is flagged throughout",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "",
+    "notes": "Withdrawn on 2026-12-03: R is right. An outside reader's account (experiments/reports135-chatgpt-answer.md, item 5) gave the rule of the first pass (seasonal adjustment only when the strength of seasonality is at least 0.6), and R's output follows it in 42 of 42 sweeps (experiments/reports135-tsoutliers-probe6.R); rStats.js lacked that step and was fixed (D0972).",
     "bugReport": {
       "versions": {
         "forecast": "9.0.2"
