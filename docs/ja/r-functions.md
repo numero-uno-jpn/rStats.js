@@ -562,6 +562,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `epiR::epi.ssequc()` | `epiSsequc` | 2 つの平均の同等性 (または差がないこと) の試験の標本サイズまたは検出力 |
 | `epiR::epi.ssninfb()` | `epiSsninfb` | 2 つの比率の非劣性試験の標本サイズまたは検出力 |
 | `epiR::epi.ssninfc()` | `epiSsninfc` | 2 つの平均の非劣性試験の標本サイズまたは検出力 |
+| `epiR::epi.sssimpleestb()` | `epiSssimpleestb` | 単純無作為抽出で割合を推定するための標本サイズ (感度と特異度を考慮) |
+| `epiR::epi.sssimpleestc()` | `epiSssimpleestc` | 単純無作為抽出で平均を推定するための標本サイズ |
 | `epiR::epi.sssupb()` | `epiSssupb` | 2 つの比率の優越性試験の標本サイズまたは検出力 |
 | `epiR::epi.sssupc()` | `epiSssupc` | 2 つの平均の優越性試験の標本サイズまたは検出力 |
 | `epiR::epi.tests()` | `diagnosticTests` | 2 値の検査の 2 × 2 表からの感度、特異度、予測値、尤度比、正診率、診断オッズ比、真の有病率と見かけの有病率 (それぞれ信頼区間つき) |
@@ -644,7 +646,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `netmeta::netposet()` | `netposet` | 複数アウトカムにおける治療の半順序 |
 | `netmeta::netrank()` | `netrank` | ネットワークメタ分析の P スコア |
 | `netmeta::netsplit()` | `netsplit` | 直接・間接エビデンスの分割 |
-| `powerSurvEpi::numDEpi.default()` | `numDEpi` | Schoenfeld・Latouche の方法で必要なイベント数 |
+| `powerSurvEpi::numDEpi.default()`, `powerSurvEpi::numDEpi()` | `numDEpi` | Schoenfeld・Latouche の方法で必要なイベント数 |
 | `epitools::oddsratio()` | `oddsRatio` | 2 x 2 表のオッズ比とその信頼区間、独立性の 3 つの p 値 |
 | `effectsize::omega_squared()` | `omegaSquared` | 分散分析表の各項のオメガ二乗 (反復測定計画にも対応) |
 | `psych::omega()` | `omega` | 斜交 minres 因子解の Schmid-Leiman 変換による McDonald の ω |
@@ -668,9 +670,11 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `power.free1way.test()` | `powerFree1wayTest` | free1way の Wald 検定の検出力、または必要な大きさやずれ (期待情報量を正確に計算)。 |
 | `power.prop.test()` | `powerPropTest` | 2 つの比率の検定の検出力、または与えた検出力に対する標本サイズ、確率の一方、有意水準のいずれか |
 | `pROC::power.roc.test()` | `powerRocTest` | ROC 曲線の下の面積の検定の検出力と標本サイズ |
+| `powerSurvEpi::power.stratify()` | `powerStratify` | 二値の予測変数と指数生存での層別ログランク検定の検出力 (Palta と Amini の式) |
 | `power.t.test()` | `powerTTest` | 1 標本または 2 標本 t 検定の検出力、または与えた検出力に対する標本サイズ、差、標準偏差、有意水準のいずれか |
-| `powerSurvEpi::powerCT.default()` | `powerCT` | Freedman の方法による臨床試験の検出力 |
-| `powerSurvEpi::powerEpi.default()` | `powerEpi` | Schoenfeld・Latouche の方法による Cox モデルの検出力 |
+| `powerSurvEpi::powerCT.default()`, `powerSurvEpi::powerCT()` | `powerCT` | Freedman の方法による臨床試験の検出力 |
+| `powerSurvEpi::powerEpi.default()`, `powerSurvEpi::powerEpi()` | `powerEpi` | Schoenfeld・Latouche の方法による Cox モデルの検出力 |
+| `powerSurvEpi::powerEpiInt.default0()`, `powerSurvEpi::powerEpiInt.default1()`, `powerSurvEpi::powerEpiInt2()` | `powerEpiInt` | Cox モデルの 2 つの二値共変量の交互作用の検定の検出力 (Schmoor らの式、要約値・セルの割合・パイロットの度数) |
 | `exact2x2::powerPaired2x2()` | `powerPaired2x2` | 対応のある 2 値データの McNemar 検定の正確な検出力 |
 | `cmprsk::predict.crr()` | `predictCrr` | Fine-Gray の当てはめからの累積発生関数の予測 |
 | `metafor::predict.rma()` | `predictRma` | モデレーターの値での平均の効果とその予測区間 |
@@ -719,8 +723,10 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk の正規性検定 |
 | `PMCMRplus::shirleyWilliamsTest()` | `shirleyWilliamsTest` | Williams の傾向検定の Shirley によるノンパラメトリック版 (Williams 1986 の用量ごとの再順位付け) |
 | `pROC::smooth()` | `smoothRoc` | 平滑化した ROC 曲線 (二正規、カーネル密度) |
-| `powerSurvEpi::ssizeCT.default()` | `ssizeCT` | Freedman の方法による臨床試験の標本サイズ |
-| `powerSurvEpi::ssizeEpi.default()` | `ssizeEpi` | Schoenfeld・Latouche の方法による全体の標本サイズ |
+| `powerSurvEpi::ssize.stratify()` | `ssizeStratify` | 二値の予測変数と指数生存での層別ログランク検定の標本サイズ (Palta と Amini の式) |
+| `powerSurvEpi::ssizeCT.default()`, `powerSurvEpi::ssizeCT()` | `ssizeCT` | Freedman の方法による臨床試験の標本サイズ |
+| `powerSurvEpi::ssizeEpi.default()`, `powerSurvEpi::ssizeEpi()` | `ssizeEpi` | Schoenfeld・Latouche の方法による全体の標本サイズ |
+| `powerSurvEpi::ssizeEpiInt.default0()`, `powerSurvEpi::ssizeEpiInt.default1()`, `powerSurvEpi::ssizeEpiInt2()` | `ssizeEpiInt` | Cox モデルの 2 つの二値共変量の交互作用の検定の標本サイズ (Schmoor らの式) |
 | `step()` | `step` | AIC による線形・一般化線形モデルの項の段階的選択 |
 | `MASS::stepAIC()` | `stepAIC` | AIC による段階的選択 (MASS) |
 | `DescTools::StuartMaxwellTest()` | `stuartMaxwellTest` | 正方の表の周辺の一様性についての Stuart-Maxwell 検定 |
@@ -730,7 +736,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `survival::survdiff()` | `survdiff` | 生存曲線の差の検定: Harrington と Fleming の G-rho 族 (`rho = 0` でログランク検定) |
 | `survival::survfit.coxph()` | `survfitCoxph` | Cox モデルの共変量の値ごとの予測生存曲線 (調整生存曲線) |
 | `survival::survfit()` | `survfit` | 生存関数の Kaplan-Meier 推定、または累積ハザードの指数による推定 (各点での信頼区間、中央値、制限平均つき) |
-| `survivalROC::survivalROC()` | `survivalROC` | Heagerty・Lumley・Pepe の Kaplan-Meier 推定量による予測時点の時間依存 ROC 曲線と AUC |
+| `survivalROC::survivalROC()` | `survivalROC` | Heagerty・Lumley・Pepe の Kaplan-Meier 推定量または最近傍推定量による予測時点の時間依存 ROC 曲線と AUC |
 | `survival::survreg()` | `survreg` | パラメトリック生存時間回帰モデルを当てはめる |
 | `survival::survSplit()` | `survSplit` | 生存データの各行を与えた時刻で分割する: (start, stop] の区間を内側の切断点で分け、事象は最後の区間に |
 | `survey::svyglm()` | `svyglm` | 重み付きデータの一般化線形モデル (デザインに基づくサンドイッチ標準誤差) |
@@ -762,6 +768,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `metaSubgroup` | サブグループ解析 |
 | (R にない) | `pWeightedChisq` | 重み付きカイ二乗分布の累積確率 |
 | (R にない) | `setWarningHandler` | R の警告を受け取る関数の設定 (前の関数を返す) |
+| (R にない) | `ssizePaired2x2` | 正確な McNemar 検定で目標の検出力に届く最小の対の数 |
 | (R にない) | `timeROCAucDiff` | 2 つの時間依存 AUC の差と点ごとの信頼区間 (R の plotAUCcurveDiff の値) |
 | (R にない) | `tmergeCounts` | tmerge の結果を作った操作ごとの一致の種類の計数 (R の属性 tcount) |
 

@@ -1,0 +1,2924 @@
+epi.sscompb                package:epiR                R Documentation
+
+_S_a_m_p_l_e _s_i_z_e _a_n_d _p_o_w_e_r _w_h_e_n _c_o_m_p_a_r_i_n_g _b_i_n_a_r_y _o_u_t_c_o_m_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size and power when comparing binary outcomes.
+
+_U_s_a_g_e:
+
+     epi.sscompb(N = NA, treat, control, n, power, r = 1, design = 1,
+        sided.test = 2, nfractional = FALSE, conf.level = 0.95)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       N: scalar integer, the total number of individuals eligible for
+          inclusion in the study. If ‘N = NA’ the number of individuals
+          eligible for inclusion is assumed to be infinite.
+
+   treat: the expected proportion for the treatment group (see below).
+
+ control: the expected proportion for the control group (see below).
+
+       n: scalar, defining the total number of subjects in the study
+          (i.e., the number in the treatment plus the number in the
+          control group).
+
+   power: scalar, the required study power.
+
+       r: scalar, the number in the treatment group divided by the
+          number in the control group.
+
+  design: scalar, the estimated design effect.
+
+sided.test: use a one- or two-sided test? Use a two-sided test if you
+          wish to evaluate whether or not the outcome proportion in the
+          exposed (treatment) group is greater than or less than the
+          outcome proportion in the unexposed (control) group. Use a
+          one-sided test to evaluate whether or not the outcome
+          proportion in the exposed (treatment) group is greater than
+          the outcome proportion in the unexposed (control) group.
+
+nfractional: logical, return fractional sample size.
+
+conf.level: scalar, defining the level of confidence in the computed
+          result.
+
+_D_e_t_a_i_l_s:
+
+     The methodology in this function follows the approach described in
+     Chapter 8 of Woodward (2014), pp. 295 - 329.
+
+     With this function it is assumed that one of the two proportions
+     is known and we want to test the null hypothesis that the second
+     proportion is equal to the first. Users are referred to the
+     ‘epi.sscohortc’ function which relates to the two-sample problem
+     where neither proportion is known (or assumed, at least).
+
+     Because there is much more uncertainty in the two sample problem
+     where neither proportion is known, ‘epi.sscohortc’ returns much
+     larger sample size estimates. This function (‘epi.sscompb’) should
+     be used in particular situations such as when a politician claims
+     that at least 90% of the population use seatbelts and we want to
+     see if the data supports this claim.
+
+     If a value is entered for ‘N.psu’ a finite population correction
+     factor (Cochran 1977) is applied to the calculated sample size
+     estimate. That is:
+
+                          nadj = n / [1 + (n / N)]                      
+     
+_V_a_l_u_e:
+
+     A list containing the following:
+
+ n.total: the total number of subjects required for the specified level
+          of confidence and power, respecting the requirement for ‘r’
+          times as many individuals in the treatment group compared
+          with the control group.
+
+ n.treat: the total number of subjects in the treatment group for the
+          specified level of confidence and power, respecting the
+          requirement for ‘r’ times as many individuals in the
+          treatment group compared with the control group.
+
+n.control: the total number of subjects in the control group for the
+          specified level of confidence and power, respecting the
+          requirement for ‘r’ times as many individuals in the
+          treatment group compared with the control group.
+
+   power: the power of the study given the number of study subjects,
+          the expected effect size and level of confidence.
+
+  lambda: the proportion in the treatment group divided by the
+          proportion in the control group (a risk ratio).
+
+_N_o_t_e:
+
+     The power of a study is its ability to demonstrate the presence of
+     an association, given that an association actually exists.
+
+     Values need to be entered for ‘control’, ‘n’, and ‘power’ to
+     return a value for ‘lambda’. In this situation, the lower value of
+     lambda represents the maximum detectable risk ratio that is less
+     than 1; the upper value of lambda represents the minimum
+     detectable risk ratio greater than 1.
+
+     See the documentation for ‘epi.sscohortc’ for an example using the
+     ‘design’ facility implemented in this function.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Cochran WG (1977). Sampling Techniques. John Wiley and Sons,
+     London.
+
+     Fleiss JL (1981). Statistical Methods for Rates and Proportions.
+     Wiley, New York.
+
+     Kelsey JL, Thompson WD, Evans AS (1986). Methods in Observational
+     Epidemiology. Oxford University Press, London, pp. 254 - 284.
+
+     Woodward M (2014). Epidemiology Study Design and Data Analysis.
+     Chapman & Hall/CRC, New York, pp. 295 - 329.
+
+_E_x_a_m_p_l_e_s:
+
+     ## EXAMPLE 1 (from Woodward 2014 Example 8.12 p. 312):
+     ## A government initiative has decided to reduce the prevalence of male  
+     ## smoking to, at most, 30%. A sample survey is planned to test, at the 
+     ## 0.05 level, the hypothesis that the percentage of smokers in the male 
+     ## population is 30% against the one-sided alternative that it is greater.
+     ## The survey should be able to find a prevalence of 32%, when it is true,
+     ## with 0.90 power. How many men need to be sampled?
+     
+     epi.sscompb(N = NA, treat = 0.30, control = 0.32, n = NA, power = 0.90, 
+        r = 1, design = 1, sided.test = 1, nfractional = FALSE, conf.level = 0.95)
+        
+     ## A total of 4568 men should be sampled: 2284 in the treatment group and
+     ## 2284 in the control group. The risk ratio (that is, the prevalence of 
+     ## smoking in males post government initiative divided by the prevalence of 
+     ## smoking in males pre inititative) is 0.94.
+     
+     
+     ## EXAMPLE 2:
+     ## If we sample only 2000 men (1000 in the treatment group and 1000 in the 
+     ## control group) what is the maximum detectable risk ratio that is less 
+     ## than 1?
+     
+     epi.sscompb(N = NA, treat = NA, control = 0.32, n = 2000, power = 0.90, 
+        r = 1, design = 1, sided.test = 1, nfractional = FALSE, conf.level = 0.95)
+     
+     ## If we sample only 2,000 men the maximum detectable risk ratio will be 0.91.
+     
+
+epi.sscompc                package:epiR                R Documentation
+
+_S_a_m_p_l_e _s_i_z_e _a_n_d _p_o_w_e_r _w_h_e_n _c_o_m_p_a_r_i_n_g _c_o_n_t_i_n_u_o_u_s _o_u_t_c_o_m_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size and power when comparing continuous outcomes.
+
+_U_s_a_g_e:
+
+     epi.sscompc(N = NA, treat, control, sigma, n, power, r = 1, design = 1,
+        sided.test = 2, nfractional = FALSE, conf.level = 0.95)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       N: scalar integer, the total number of individuals eligible for
+          inclusion in the study. If ‘N = NA’ the number of individuals
+          eligible for inclusion is assumed to be infinite.
+
+   treat: the expected value for the treatment group (see below).
+
+ control: the expected value for the control group (see below).
+
+   sigma: the expected standard deviation of the variable of interest
+          for both treatment and control groups.
+
+       n: scalar, defining the total number of subjects in the study
+          (i.e., the number in the treatment and control group).
+
+   power: scalar, the required study power.
+
+       r: scalar, the number in the treatment group divided by the
+          number in the control group.
+
+  design: scalar, the estimated design effect.
+
+sided.test: use a one- or two-sided test? Use a two-sided test if you
+          wish to evaluate whether or not the outcome in the exposed
+          (treatment) group is greater than or less than the outcome in
+          the unexposed (control) group. Use a one-sided test to
+          evaluate whether or not the outcome in the exposed
+          (treatment) group is greater than the outcome in the
+          unexposed (control) group.
+
+nfractional: logical, return fractional sample size.
+
+conf.level: scalar, defining the level of confidence in the computed
+          result.
+
+_D_e_t_a_i_l_s:
+
+     The methodology in this function follows the approach described in
+     Chapter 8 of Woodward (2014), pp. 295 - 329.
+
+     If a value is entered for ‘N.psu’ a finite population correction
+     factor (Cochran 1977) is applied to the calculated sample size
+     estimate. That is:
+
+                          nadj = n / [1 + (n / N)]                      
+     
+_V_a_l_u_e:
+
+     A list containing the following:
+
+ n.total: the total number of subjects required for the specified level
+          of confidence and power, respecting the requirement for ‘r’
+          times as many individuals in the treatment group compared
+          with the control group.
+
+ n.treat: the total number of subjects in the treatment group for the
+          specified level of confidence and power, respecting the
+          requirement for ‘r’ times as many individuals in the
+          treatment group compared with the control group.
+
+n.control: the total number of subjects in the control group for the
+          specified level of confidence and power, respecting the
+          requirement for ‘r’ times as many individuals in the
+          treatment group compared with the control group.
+
+   power: the power of the study given the number of study subjects,
+          the expected effect size and level of confidence.
+
+   delta: the minimum detectable difference given the specified level
+          of confidence and power.
+
+_N_o_t_e:
+
+     The power of a study is its ability to demonstrate the presence of
+     an association, given that an association actually exists.
+
+     A detailed description of sample size calculations for
+     case-control studies (with numerous worked examples, many of them
+     reproduced below) is provided by Woodward (2014), pages 295 to
+     329.
+
+     See the documentation for ‘epi.sscohortc’ for an example using the
+     ‘design’ facility implemented in this function.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Cochran WG (1977). Sampling Techniques. John Wiley and Sons,
+     London.
+
+     Kelsey JL, Thompson WD, Evans AS (1986). Methods in Observational
+     Epidemiology. Oxford University Press, London, pp. 254 - 284.
+
+     Woodward M (1999). Epidemiology Study Design and Data Analysis.
+     Chapman & Hall/CRC, New York, pp. 329 - 365.
+
+     Woodward M (2014). Epidemiology Study Design and Data Analysis.
+     Chapman & Hall/CRC, New York, pp. 295 - 329.
+
+_E_x_a_m_p_l_e_s:
+
+     ## EXAMPLE 1 (from Woodward 2014 Example 8.8 p. 308):
+     ## Supposed we wish to test, at the 5% level of significance, the hypothesis
+     ## that cholesterol means in a population are equal in two study years against 
+     ## the one-sided alternative that the mean is higher in the second of the 
+     ## two years. Suppose that equal sized samples will be taken in each year, 
+     ## but that these will not necessarily be from the same individuals (i.e., the 
+     ## two samples are drawn independently). Our test is to have a power of 0.95 
+     ## at detecting a difference of 0.5 mmol/L. The standard deviation of serum 
+     ## cholesterol in humans is assumed to be 1.4 mmol/L. 
+     
+     epi.sscompc(N = NA, treat = 5.0, control = 4.5, sigma = 1.4, n = NA,  
+        power = 0.95, r = 1, design = 1, sided.test = 1, nfractional = FALSE, 
+        conf.level = 0.95)
+     
+     ## To satisfy the study requirements 340 individuals need to be tested: 170 in
+     ## the first year and 170 in the second year.
+     
+     
+     ## EXAMPLE 2 (from Woodward 1999 Example 8.9 pp. 345):
+     ## Women taking oral contraceptives sometimes experience anaemia due to 
+     ## impaired iron absorption. A study is planned to compare the use of iron
+     ## tablets against a course of placebos. Oral contraceptive users are 
+     ## randomly allocated to one of the two treatment groups and mean serum
+     ## iron concentration compared after 6 months. Data from previous studies
+     ## indicates that the standard deviation of the increase in iron
+     ## concentration will be around 4 micrograms% over a 6-month period.
+     ## The average increase in serum iron concentration without supplements is
+     ## also thought to be 4 micrograms%. The investigators want to be 90% sure
+     ## of detecting when the supplement doubles the serum iron concentration using
+     ## a two-sided 5% significance test. It is decided to allocate 4 times as many
+     ## women to the treatment group so as to obtain a better estimate of its effect.
+     ## How many women should be enrolled in this study?
+     
+     epi.sscompc(N = NA, treat = 8, control = 4, sigma = 4, n = NA, power = 0.90, 
+        r = 4, design = 1, sided.test = 2, nfractional = FALSE, conf.level = 0.95)
+        
+     ## The estimated sample size is 67. We allocate 70/5 = 14 women to the 
+     ## placebo group and four times as many (n = 53) to the iron treatment group.
+     
+
+epi.sssimpleestb             package:epiR              R Documentation
+
+_S_a_m_p_l_e _s_i_z_e _t_o _e_s_t_i_m_a_t_e _a _b_i_n_a_r_y _o_u_t_c_o_m_e _u_s_i_n_g _s_i_m_p_l_e _r_a_n_d_o_m _s_a_m_p_l_i_n_g
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size to estimate a binary outcome using simple random
+     sampling.
+
+_U_s_a_g_e:
+
+     epi.sssimpleestb(N = NA, Py, epsilon, error = "relative", 
+        se, sp, nfractional = FALSE, conf.level = 0.95)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       N: scalar integer, the total number of individuals eligible for
+          inclusion in the study. If ‘N = NA’ the number of individuals
+          eligible for inclusion is assumed to be infinite.
+
+      Py: scalar number, an estimate of the population proportion to be
+          estimated.
+
+ epsilon: scalar number, the maximum difference between the estimate
+          and the unknown population value expressed in absolute or
+          relative terms.
+
+   error: character string. Options are ‘absolute’ for absolute error
+          and ‘relative’ for relative error.
+
+      se: the diagnostic sensitivity of the method used to detect
+          positive outcomes (0 - 1).
+
+      sp: the diagnostic specificity of the method used to detect
+          positive outcomes (0 - 1).
+
+nfractional: logical, return fractional sample size.
+
+conf.level: scalar number, the level of confidence in the computed
+          result.
+
+_D_e_t_a_i_l_s:
+
+     If a value is entered for ‘N.psu’ a finite population correction
+     factor (Cochran 1977) is applied to the calculated sample size
+     estimate. That is:
+
+                          nadj = n / [1 + (n / N)]                      
+     
+_V_a_l_u_e:
+
+     Returns an integer defining the required sample size.
+
+_N_o_t_e:
+
+     The sample size calculation method implemented in this function
+     follows the approach described by Humphry et al. (2004) accounting
+     for imperfect diagnostic sensitivity and specificity.
+
+     If ‘epsilon.r’ equals the relative error the sample estimate
+     should not differ in absolute value from the true unknown
+     population parameter ‘d’ by more than ‘epsilon.r * d’.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Cochran WG (1977). Sampling Techniques. John Wiley and Sons,
+     London.
+
+     Getachew T, Getachew G, Sintayehu G, Getenet M, Fasil A (2016).
+     Bayesian estimation of sensitivity and specificity of Rose Bengal,
+     complement fixation, and indirect ELISA tests for the diagnosis of
+     bovine brucellosis in Ethiopia. Veterinary Medicine International.
+     DOI: 10.1155/2016/8032753
+
+     Humphry RW, Cameron A, Gunn GJ (2004). A practical approach to
+     calculate sample size for herd prevalence surveys. Preventive
+     Veterinary Medicine 65: 173 - 188.
+
+     Levy PS, Lemeshow S (1999). Sampling of Populations Methods and
+     Applications. Wiley Series in Probability and Statistics, London,
+     pp. 70 - 75.
+
+     Scheaffer RL, Mendenhall W, Lyman Ott R (1996). Elementary Survey
+     Sampling. Duxbury Press, New York, pp. 95.
+
+     Otte J, Gumm I (1997). Intra-cluster correlation coefficients of
+     20 infections calculated from the results of cluster-sample
+     surveys. Preventive Veterinary Medicine 31: 147 - 150.
+
+_E_x_a_m_p_l_e_s:
+
+     ## EXAMPLE 1:
+     ## We want to estimate the seroprevalence of Brucella abortus in a population 
+     ## of cattle. An estimate of the unknown prevalence of B. abortus in this 
+     ## population is 0.15. We would like to be 95% certain that our estimate is 
+     ## within 20% of the true proportion of the population seropositive to 
+     ## B. abortus. Calculate the required sample size assuming use of a test
+     ## with perfect diagnostic sensitivity and specificity.
+     
+     epi.sssimpleestb(N = NA, Py = 0.15, epsilon = 0.20,
+        error = "relative", se = 1.00, sp = 1.00, nfractional = FALSE, 
+        conf.level = 0.95)
+     
+     ## A total of 545 cattle need to be sampled to meet the requirements of the 
+     ## survey.
+     
+     
+     ## EXAMPLE 1 (continued):
+     ## Why don't I get the same results as other sample size calculators? The 
+     ## most likely reason is misspecification of epsilon. Other sample size 
+     ## calculators (e.g., OpenEpi) require you to enter the absolute
+     ## error (as opposed to relative error). For the example above the absolute 
+     ## error is 0.20 * 0.15 = 0.03. Re-run epi.simpleestb:
+     
+     epi.sssimpleestb(N = NA, Py = 0.15, epsilon = 0.03,
+        error = "absolute", se = 1.00, sp = 1.00, nfractional = FALSE, 
+        conf.level = 0.95)
+     
+     ## A total of 545 cattle need to be sampled to meet the requirements of the 
+     ## survey.
+     
+     
+     ## EXAMPLE 1 (continued):
+     ## The World Organisation for Animal Health (WOAH) recommends that the 
+     ## compliment fixation test (CFT) is used for bovine brucellosis prevalence 
+     ## estimation. Assume the diagnostic sensitivity and specficity of the bovine 
+     ## brucellosis CFT to be used is 0.94 and 0.88 respectively 
+     ## (Getachew et al. 2016). Re-calculate the required sample size 
+     ## accounting for imperfect diagnostic test performance. 
+     
+     n.crude <- epi.sssimpleestb(N = NA, Py = 0.15, epsilon = 0.20,
+        error = "relative", se = 0.94, sp = 0.88, nfractional = FALSE, 
+        conf.level = 0.95)
+     n.crude 
+     
+     ## A total of 1168 cattle need to be sampled to meet the requirements of the
+     ## survey.
+     
+     
+     ## EXAMPLE 1 (continued):
+     ## Being seropositive to brucellosis is likely to cluster within herds.
+     ## Otte and Gumm (1997) cite the intracluster correlation coefficient (rho) of
+     ## Brucella abortus to be in the order of 0.09. Adjust the sample size
+     ## estimate to account for clustering at the herd level. Assume that, on
+     ## average, 20 animals will be sampled per herd:
+     
+     ## Let D equal the design effect and nbar equal the average number of 
+     ## individuals per cluster:
+     
+     ## rho = (D - 1) / (nbar - 1)
+     
+     ## Solving for D:
+     ## D <- rho * (nbar - 1) + 1
+     
+     rho <- 0.09; nbar <- 20
+     D <- rho * (nbar - 1) + 1
+     
+     n.adj <- ceiling(n.crude * D)
+     n.adj
+     
+     ## After accounting for use of an imperfect diagnostic test and the presence 
+     ## of clustering of brucellosis positivity at the herd level we estimate that 
+     ## a total of 3166 cattle need to be sampled to meet the requirements of 
+     ## the survey.
+     
+
+epi.sssimpleestc             package:epiR              R Documentation
+
+_S_a_m_p_l_e _s_i_z_e _t_o _e_s_t_i_m_a_t_e _a _c_o_n_t_i_n_u_o_u_s _o_u_t_c_o_m_e _u_s_i_n_g _s_i_m_p_l_e _r_a_n_d_o_m
+_s_a_m_p_l_i_n_g
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size to estimate a continuous outcome using simple random
+     sampling.
+
+_U_s_a_g_e:
+
+     epi.sssimpleestc(N = NA, xbar, sigma, epsilon, error = "relative",
+        nfractional = FALSE, conf.level = 0.95)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       N: scalar integer, the total number of individuals eligible for
+          inclusion in the study. If ‘N = NA’ the number of individuals
+          eligible for inclusion is assumed to be infinite.
+
+    xbar: scalar number, the expected mean of the continuous variable
+          to be estimated.
+
+   sigma: scalar number, the expected standard deviation of the
+          continuous variable to be estimated.
+
+ epsilon: scalar number, the maximum difference between the estimate
+          and the unknown population value expressed in absolute or
+          relative terms.
+
+   error: character string. Options are ‘absolute’ for absolute error
+          and ‘relative’ for relative error.
+
+nfractional: logical, return fractional sample size.
+
+conf.level: scalar number, the level of confidence in the computed
+          result.
+
+_D_e_t_a_i_l_s:
+
+     If a value is entered for ‘N.psu’ a finite population correction
+     factor (Cochran 1977) is applied to the calculated sample size
+     estimate. That is:
+
+                          nadj = n / [1 + (n / N)]                      
+     
+_V_a_l_u_e:
+
+     Returns an integer defining the required sample size.
+
+_N_o_t_e:
+
+     If ‘epsilon.r’ equals the relative error the sample estimate
+     should not differ in absolute value from the true unknown
+     population parameter ‘d’ by more than ‘epsilon.r * d’.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Cochran WG (1977). Sampling Techniques. John Wiley and Sons,
+     London.
+
+     Levy PS, Lemeshow S (1999). Sampling of Populations Methods and
+     Applications. Wiley Series in Probability and Statistics, London,
+     pp. 70 - 75.
+
+     Scheaffer RL, Mendenhall W, Lyman Ott R (1996). Elementary Survey
+     Sampling. Duxbury Press, New York, pp. 95.
+
+     Otte J, Gumm I (1997). Intra-cluster correlation coefficients of
+     20 infections calculated from the results of cluster-sample
+     surveys. Preventive Veterinary Medicine 31: 147 - 150.
+
+_E_x_a_m_p_l_e_s:
+
+     ## EXAMPLE 1:
+     ## A city contains 20 neighbourhood health clinics and it is desired to take a 
+     ## sample of clinics to estimate the total number of persons from all these 
+     ## clinics who have been given, during the past 12 month period, prescriptions 
+     ## for a recently approved antidepressant. If we assume that the average number 
+     ## of people seen at these clinics is 1500 per year with the standard deviation 
+     ## equal to 300, and that approximately 5% of patients (regardless of clinic) 
+     ## are given this drug, how many clinics need to be sampled to yield an estimate 
+     ## that is within 20% of the true population value?
+     
+     pmean <- 1500 * 0.05; psigma <- (300 * 0.05)
+     epi.sssimpleestc(N = 20, xbar = pmean, sigma = psigma, epsilon = 0.20, 
+        error = "relative", nfractional = FALSE, conf.level = 0.95)
+     
+     ## Four clinics need to be sampled to meet the requirements of the survey. 
+     
+     
+     ## EXAMPLE 2:
+     ## We want to estimate the mean bodyweight of deer on a farm. There are 278
+     ## animals present. We anticipate the mean body weight to be around 200 kg
+     ## and the standard deviation of body weight to be 30 kg. We would like to
+     ## be 95% certain that our estimate is within 10 kg of the true mean. How
+     ## many deer should be sampled?
+     
+     epi.sssimpleestc(N = 278, xbar = 200, sigma = 30, epsilon = 10, 
+        error = "absolute", nfractional = FALSE, conf.level = 0.95)
+     
+     ## A total of 28 deer need to be sampled to meet the requirements of the survey.
+     
+
+epi.sscohortc               package:epiR               R Documentation
+
+_S_a_m_p_l_e _s_i_z_e, _p_o_w_e_r _o_r _m_i_n_i_m_u_m _d_e_t_e_c_t_a_b_l_e _i_n_c_i_d_e_n_c_e _r_i_s_k _r_a_t_i_o _f_o_r _a
+_c_o_h_o_r_t _s_t_u_d_y _u_s_i_n_g _i_n_d_i_v_i_d_u_a_l _c_o_u_n_t _d_a_t_a
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size, power or minimum detectable incidence risk ratio for
+     a cohort study using individual count data.
+
+_U_s_a_g_e:
+
+     epi.sscohortc(N = NA, irexp1, irexp0, pexp = NA, n, power, r = 1, 
+        design = 1, sided.test = 2, finite.correction = FALSE, 
+        nfractional = FALSE, conf.level = 0.95)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       N: scalar integer, the total number of individuals eligible for
+          inclusion in the study. If ‘N = NA’ the number of individuals
+          eligible for inclusion is assumed to be infinite.
+
+  irexp1: the expected incidence risk of the outcome in the exposed
+          group (0 to 1).
+
+  irexp0: the expected incidence risk of the outcome in the non-exposed
+          group (0 to 1).
+
+    pexp: the expected prevalence of exposure to the hypothesised risk
+          factor in the population (0 to 1).
+
+       n: scalar, defining the total number of subjects in the study
+          (i.e., the number in both the exposed and unexposed groups).
+
+   power: scalar, the required study power.
+
+       r: scalar, the number in the exposed group divided by the number
+          in the unexposed group.
+
+  design: scalar, the estimated design effect.
+
+sided.test: use a one- or two-sided test? Use a two-sided test if you
+          wish to evaluate whether or not the outcome incidence risk in
+          the exposed group is greater than or less than the outcome
+          incidence risk in the unexposed group. Use a one-sided test
+          to evaluate whether or not the outcome incidence risk in the
+          exposed group is greater than the outcome incidence risk in
+          the unexposed group.
+
+finite.correction: logical, apply a finite correction factor?
+
+nfractional: logical, return fractional sample size.
+
+conf.level: scalar, defining the level of confidence in the computed
+          result.
+
+_D_e_t_a_i_l_s:
+
+     The methodology in this function follows the methodology described
+     in Chapter 8 of Woodward (2014), pp. 295 - 329.
+
+     If a value is entered for ‘N.psu’ a finite population correction
+     factor (Cochran 1977) is applied to the calculated sample size
+     estimate. That is:
+
+                          nadj = n / [1 + (n / N)]                      
+     
+_V_a_l_u_e:
+
+     A list containing the following:
+
+ n.total: the total number of subjects required for the specified level
+          of confidence and power, respecting the requirement for ‘r’
+          times as many individuals in the exposed (treatment) group
+          compared with the non-exposed (control) group.
+
+  n.exp1: the total number of subjects in the exposed (treatment) group
+          for the specified level of confidence and power, respecting
+          the requirement for ‘r’ times as many individuals in the
+          exposed (treatment) group compared with the non-exposed
+          (control) group.
+
+  n.exp0: the total number of subjects in the non-exposed (control)
+          group for the specified level of confidence and power,
+          respecting the requirement for ‘r’ times as many individuals
+          in the exposed (treatment) group compared with the
+          non-exposed (control) group.
+
+   power: the power of the study given the number of study subjects,
+          the expected effect size and level of confidence.
+
+     irr: the incidence risk of the outcome in the exposed group
+          divided by the incidence risk of the outcome in the unexposed
+          group (the incidence risk ratio).
+
+      or: the odds of the outcome in the exposed group divided by the
+          odds of the outcome in the unexposed group (the odds ratio).
+
+_N_o_t_e:
+
+     The power of a study is its ability to demonstrate the presence of
+     an association, given that an association actually exists.
+
+     Values need to be entered for ‘irexp0’, ‘pexp’, ‘n’, and ‘power’
+     to return a value for ‘irr’. In this situation, the lower value of
+     ‘irr’ represents the maximum detectable incidence risk ratio that
+     is less than 1; the upper value of ‘irr’ represents the minimum
+     detectable incidence risk ratio greater than 1. A value for ‘pexp’
+     doesn't need to be entered if you want to calculate sample size or
+     study power.
+
+     When calculating study power or minimum detectable incidence risk
+     ratio when ‘finite.correction = TRUE’ the function takes the
+     values of ‘n’ and ‘N’ entered by the user and back-calculates a
+     value of ‘n’ assuming an infinite population. Values for ‘power’,
+     ‘irr’ and ‘or’ are then returned, assuming the back-calculated
+     value of ‘n’ is equivalent to the value of ‘n’ entered by the
+     user.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Cochran WG (1977). Sampling Techniques. John Wiley and Sons,
+     London.
+
+     Kelsey JL, Thompson WD, Evans AS (1986). Methods in Observational
+     Epidemiology. Oxford University Press, London, pp. 254 - 284.
+
+     Woodward M (2014). Epidemiology Study Design and Data Analysis.
+     Chapman & Hall/CRC, New York, pp. 295 - 329.
+
+_E_x_a_m_p_l_e_s:
+
+     ## EXAMPLE 1 (from Woodward 2014 Example 8.13 p. 314):
+     ## A cohort study of smoking and coronary heart disease (CHD) in middle aged men
+     ## is planned. A sample of men will be selected at random from the population
+     ## and those that agree to participate will be asked to complete a 
+     ## questionnaire. The follow-up period will be 5 years. The investigators would 
+     ## like to be 0.90 sure of being able to detect when the risk ratio of CHD 
+     ## is 1.4 for smokers, using a 0.05 significance test. Previous evidence 
+     ## suggests that the incidence risk of death in non-smokers is 413 per 
+     ## 100,000 per year. Assuming equal numbers of smokers and non-smokers are 
+     ## sampled, how many men should be sampled overall?
+     
+     irexp1 = 1.4 * (5 * 413) / 100000; irexp0 = (5 * 413) / 100000
+     epi.sscohortc(N = NA, irexp1 = irexp1, irexp0 = irexp0, pexp = NA, n = NA, 
+        power = 0.90, r = 1, design = 1, sided.test = 1, 
+        finite.correction = FALSE, nfractional = FALSE, conf.level = 0.95)
+     
+     ## A total of 12,130 men need to be sampled (6065 smokers and 6065 non-smokers).
+     
+     
+     ## EXAMPLE 2:
+     ## Say, for example, we are only able to enrol 5000 subjects into the study
+     ## described above. What is the minimum and maximum detectable risk ratio?
+     
+     irexp0 = (5 * 413)/100000
+     epi.sscohortc(N = NA, irexp1 = NA, irexp0 = irexp0, pexp = NA, n = 5000, 
+        power = 0.90, r = 1, design = 1, sided.test = 1, 
+        finite.correction = FALSE, nfractional = FALSE, conf.level = 0.95)
+     
+     ## The minimum detectable risk ratio >1 is 1.65. The maximum detectable
+     ## risk ratio <1 is 0.50.
+     
+     
+     ## EXAMPLE 3:
+     ## A study is to be carried out to assess the effect of a new treatment for
+     ## anoestrus in dairy cattle. What is the required sample size if we expect 
+     ## the proportion of cows responding in the treatment (exposed) group to be 
+     ## 0.30 and the proportion of cows responding in the control (unexposed) group 
+     ## to be 0.15? The required power for this study is 0.80 using a two-sided 
+     ## 0.05 test.
+     
+     epi.sscohortc(N = NA, irexp1 = 0.30, irexp0 = 0.15, pexp = NA, n = NA, 
+        power = 0.80, r = 1, design = 1, sided.test = 2, 
+        finite.correction = FALSE, nfractional = FALSE, conf.level = 0.95)
+     
+     ## A total of 242 cows are required: 121 in the treatment (exposed) group and 
+     ## 121 in the control (unexposed) group.
+     
+     ## Assume now that this study is going to be carried out using animals from a 
+     ## number of herds. What is the required sample size when you account for the 
+     ## observation that response to treatment is likely to cluster within herds? 
+     
+     ## For the exercise, assume that the intracluster correlation coefficient 
+     ## (the rate of homogeneity, rho) for this treatment is 0.05 and the 
+     ## average number of cows sampled per herd will be 30. 
+     
+     ## Calculate the design effect, given rho = (design - 1) / (nbar - 1), 
+     ## where nbar equals the average number of individuals per cluster:
+     
+     design <- 0.05 * (30 - 1) + 1; design
+     ## The design effect is 2.45.
+     
+     epi.sscohortc(N = NA, irexp1 = 0.30, irexp0 = 0.15, pexp = NA, n = NA, 
+        power = 0.80, r = 1, design = design, sided.test = 2, 
+        finite.correction = FALSE, nfractional = FALSE, conf.level = 0.95)
+     
+     ## A total of 592 cows are required for this study: 296 in the treatment group
+     ## and 296 in the control group.
+     
+
+epi.sscc                 package:epiR                  R Documentation
+
+_S_a_m_p_l_e _s_i_z_e, _p_o_w_e_r _o_r _m_i_n_i_m_u_m _d_e_t_e_c_t_a_b_l_e _o_d_d_s _r_a_t_i_o _f_o_r _a_n _u_n_m_a_t_c_h_e_d _o_r
+_m_a_t_c_h_e_d _c_a_s_e-_c_o_n_t_r_o_l _s_t_u_d_y
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Calculates the sample size, power or minimum detectable odds ratio
+     for an unmatched or matched case-control study.
+
+_U_s_a_g_e:
+
+     epi.sscc(N = NA, OR, p1 = NA, p0, n, power, r = 1, 
+        phi.coef = 0, design = 1, sided.test = 2, nfractional = FALSE, 
+        conf.level = 0.95, method = "unmatched", fleiss = FALSE)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       N: scalar, the total number of subjects eligible for inclusion
+          in the study. If ‘N = NA’ the eligible population size is
+          assumed to be infinite.
+
+      OR: scalar, the expected study odds ratio.
+
+      p1: scalar, the prevalence of exposure amongst the cases.
+
+      p0: scalar, the prevalence of exposure amongst the controls.
+
+       n: scalar, the total number of subjects in the study (i.e., the
+          number of cases plus the number of controls).
+
+   power: scalar, the required study power.
+
+       r: scalar, the number in the control group divided by the number
+          in the case group.
+
+phi.coef: scalar, the correlation between case and control exposures
+          for matched pairs. Ignored when ‘method = "unmatched"’.
+
+  design: scalar, the design effect.
+
+sided.test: use a one- or two-sided test? Use a two-sided test if you
+          wish to evaluate whether or not the odds of exposure in cases
+          is greater than or less than the odds of exposure in
+          controls. Use a one-sided test to evaluate whether or not the
+          odds of exposure in cases is greater than the odds of
+          exposure in controls.
+
+nfractional: logical, return fractional sample size.
+
+conf.level: scalar, the level of confidence in the computed result.
+
+  method: a character string defining the method to be used. Options
+          are ‘unmatched’ or ‘matched’.
+
+  fleiss: logical, indicating whether or not the Fleiss correction
+          should be applied. This argument is ignored when ‘method =
+          "matched"’.
+
+_D_e_t_a_i_l_s:
+
+     This function implements the methodology described by Dupont
+     (1988). A detailed description of sample size calculations for
+     case-control studies (with numerous worked examples, some of them
+     reproduced below) is provided by Woodward (2014), pp. 295 - 329.
+
+     A value for ‘p1’ is only required if Fleiss correction is used.
+     For this reason the default for ‘p1’ is set to ‘NA’.
+
+     The correlation between case and control exposures for matched
+     pairs (‘phi.coef’) can be estimated from previous studies using
+     Equation (6.2) from Fleiss et al. 2003, p. 98. In the function
+     ‘epi.2by2’ the variable ‘phi.coef’ is included with the output for
+     each of the uncorrected chi-squared tests. This value can be used
+     for argument ‘phi.coef’ in ‘epi.sscc’.
+
+     The methodology described in Woodward (2014), pp. 295 - 329 uses
+     the proportion of discordant pairs to to determine the sample size
+     for a matched case-control study. Note that the proportion of
+     discordant pairs is likely to vary considerably between different
+     studies since it depends not only on the correlation between case
+     and control exposures but also on the exposure prevalence and the
+     odds ratio. In contrast, estimates of ‘phi.coef’ should be more
+     stable between similar studies.
+
+     When no estimate of ‘phi.coef’ is available, investigators may
+     prefer to perform their power calculations under the assumption
+     that ‘phi.coef’ equals, say, 0.2 rather than make the questionable
+     independence assumption required by most other methods.
+
+     If a value is entered for ‘N’ a finite population correction
+     factor (Cochran 1977) is applied to the calculated sample size
+     estimate. That is:
+
+                          nadj = n / [1 + (n / N)]                      
+     
+     Power calculations used in this function are based on the
+     uncorrected chi-square (as opposed to Fisher's exact) test.
+
+     When ‘nfractional = FALSE’ the calculated number of cases and
+     controls is rounded up to the next highest integer. The total
+     number of study subjects is then the rounded number of cases plus
+     the rounded number of controls.
+
+_V_a_l_u_e:
+
+     A list containing the following:
+
+ n.total: the total number of subjects required to estimate the
+          specified odds ratio at the desired level of confidence and
+          power (i.e., the number of cases plus the number of
+          controls).
+
+  n.case: the total number of case subjects required to estimate the
+          specified odds ratio at the desired level of confidence and
+          power.
+
+n.control: the total number of control subjects required to estimate
+          the specified odds ratio at the desired level of confidence
+          and power.
+
+   power: the power of the study given the number of study subjects,
+          the specified odds ratio and the desired level of confidence.
+
+      OR: the expected detectable odds ratio given the number of study
+          subjects, the desired power and desired level of confidence.
+
+_N_o_t_e:
+
+     The power of a study is its ability to demonstrate the presence of
+     an association, given that an association actually exists.
+
+     See the documentation for ‘epi.sscohortc’ for an example using the
+     ‘design’ facility implemented in this function.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Cochran WG (1977). Sampling Techniques. John Wiley and Sons,
+     London.
+
+     Dupont WD (1988) Power calculations for matched case-control
+     studies. Biometrics 44: 1157 - 1168.
+
+     Fleiss JL, Levin B, Paik MC (2003). Statistical Methods for Rates
+     and Proportions. John Wiley and Sons, New York.
+
+     Kelsey JL, Thompson WD, Evans AS (1986). Methods in Observational
+     Epidemiology. Oxford University Press, London, pp. 254 - 284.
+
+     Woodward M (2014). Epidemiology Study Design and Data Analysis.
+     Chapman & Hall/CRC, New York, pp. 295 - 329.
+
+_E_x_a_m_p_l_e_s:
+
+     ## EXAMPLE 1 (from Woodward 2014 Example 8.17 p. 318):
+     ## A case-control study of the relationship between smoking and CHD is 
+     ## planned. A sample of men with newly diagnosed CHD will be compared for
+     ## smoking status with a sample of controls. Assuming an equal number of 
+     ## cases and controls, how many study subject are required to detect an 
+     ## odds ratio of 2.0 with 0.90 power using a two-sided 0.05 test? Previous 
+     ## surveys have shown that around 0.30 of males without CHD are smokers.
+     
+     epi.sscc(N = NA, OR = 2.0, p1 = NA, p0 = 0.30, n = NA, power = 0.90, r = 1, 
+        phi.coef = 0, design = 1, sided.test = 2, nfractional = FALSE, 
+        conf.level = 0.95, method = "unmatched", fleiss = FALSE)
+     
+     ## A total of 376 men need to be sampled: 188 cases and 188 controls.
+     
+     
+     ## EXAMPLE 2 (from Woodward 2014 Example 8.18 p. 320):
+     ## Suppose we wish to determine the power to detect an odds ratio of 2.0 
+     ## using a two-sided 0.05 test when 188 cases and 940 controls
+     ## are available (that is, the ratio of controls to cases is 5:1). Assume 
+     ## the prevalence of smoking in males without CHD is 0.30.
+     
+     n <- 188 + 940
+     epi.sscc(N = NA, OR = 2.0, p1 = NA, p0 = 0.30, n = n, power = NA, r = 5, 
+        phi.coef = 0, design = 1, sided.test = 2, nfractional = FALSE, 
+        conf.level = 0.95, method = "unmatched", fleiss = TRUE)
+     
+     ## The power of this study, with the given sample size allocation is 0.99.
+     
+     
+     ## EXAMPLE 3:
+     ## The following statement appeared in a study proposal to identify risk 
+     ## factors for campylobacteriosis in humans:
+     
+     ## `We will prospectively recruit 300 culture-confirmed Campylobacter cases 
+     ## reported under the Public Health Act. We will then recruit one control per 
+     ## case from general practices of the enrolled cases, using frequency matching 
+     ## by age and sex. With exposure levels of 10% (thought to be realistic 
+     ## given past foodborne disease case control studies) this sample size 
+     ## will provide 80% power to detect an odds ratio of 2 at the 5% alpha 
+     ## level.'
+     
+     ## Confirm the statement that 300 case subjects will provide 80% power in 
+     ## this study.
+     
+     epi.sscc(N = NA, OR = 2.0, p1 = NA, p0 = 0.10, n = 600, power = NA, r = 1, 
+        phi.coef = 0.01, design = 1, sided.test = 2, nfractional = FALSE, 
+        conf.level = 0.95, method = "matched", fleiss = TRUE)
+     
+     ## If the true odds ratio for Campylobacter in exposed subjects relative to 
+     ## unexposed subjects is 2.0 we will be able to reject the null hypothesis 
+     ## that this odds ratio equals 1 with probability (power) 0.826. The Type I 
+     # error probability associated with this test of this null hypothesis is 0.05.
+     
+     
+     ## EXAMPLE 4:
+     ## We wish to conduct a case-control study to assess whether bladder cancer 
+     ## may be associated with past exposure to cigarette smoking. Cases will be 
+     ## patients with bladder cancer and controls will be patients hospitalised 
+     ## for injury. It is assumed that 20% of controls will be smokers or past 
+     ## smokers, and we wish to detect an odds ratio of 2 with power 90%. 
+     ## Three controls will be recruited for every case. How many subjects need 
+     ## to be enrolled in the study?
+     
+     epi.sscc(N = NA, OR = 2.0, p1 = NA, p0 = 0.20, n = NA, power = 0.90, r = 3, 
+        phi.coef = 0, design = 1, sided.test = 2, nfractional = FALSE, 
+        conf.level = 0.95, method = "unmatched", fleiss = FALSE)
+     
+     ## A total of 619 subjects need to be enrolled in the study: 155 cases and 
+     ## 464 controls.
+     
+     ## An alternative is to conduct a matched case-control study rather than the 
+     ## unmatched design outlined above. One case will be matched to one control 
+     ## and the correlation between case and control exposures for matched pairs 
+     ## (phi.coef) is estimated to be 0.01 (low). Using the same assumptions as 
+     ## those described above, how many study subjects will be required?
+     
+     epi.sscc(N = NA, OR = 2.0, p1 = NA, p0 = 0.20, n = NA, power = 0.90, r = 1, 
+        phi.coef = 0.01, design = 1, sided.test = 2, nfractional = FALSE, 
+        conf.level = 0.95, method = "matched", fleiss = FALSE)
+     
+     ## A total of 456 subjects need to be enrolled in the study: 228 cases and 
+     ## 228 controls.
+     
+     
+     ## EXAMPLE 5:
+     ## Code to reproduce the isograph shown in Figure 2 in Dupont (1988):
+     r <- 1
+     p0 = seq(from = 0.05, to = 0.95, length = 50)
+     OR <- seq(from = 1.05, to = 6, length = 100)
+     dat.df05 <- expand.grid(p0 = p0, OR = OR)
+     dat.df05$n.total <- NA
+     
+     for(i in 1:nrow(dat.df05)){
+        dat.df05$n.total[i] <- epi.sscc(N = NA, OR = dat.df05$OR[i], p1 = NA, 
+           p0 = dat.df05$p0[i], n = NA, power = 0.80, r = 1, 
+           phi.coef = 0, design = 1, sided.test = 2, nfractional = FALSE, 
+           conf.level = 0.95, method = "unmatched", fleiss = FALSE)$n.total
+     }  
+     
+     grid.n <- matrix(dat.df05$n.total, nrow = length(p0))
+     breaks <- c(22:30,32,34,36,40,45,50,55,60,70,80,90,100,125,150,175,
+        200,300,500,1000)
+     
+     par(mar = c(5,5,0,5), bty = "n")
+     contour(x = p0, y = OR, z = log10(grid.n), add = FALSE, levels = log10(breaks), 
+        labels = breaks, xlim = c(0,1), ylim = c(1,6), las = 1, method = "flattest", 
+        xlab = 'Proportion of controls exposed', ylab = "Minimum OR to detect")
+     
+     ## Not run:
+     
+     ## The same plot using ggplot2:
+     library(ggplot2)
+     
+     ggplot(data = dat.df05, aes(x = p0, y = OR, z = n.total)) +
+       theme_bw() +
+       geom_contour(aes(colour = after_stat(level)), breaks = breaks) +
+       scale_x_continuous(limits = c(0, 1), 
+          name = "Proportion of controls exposed") +
+       scale_y_continuous(limits = c(1, 6), 
+          name = "Minimum OR to detect")
+     ## End(Not run)
+     
+     
+     
+     ## EXAMPLE 6 (from Dupont 1988, p. 1164):
+     ## A matched case control study is to be carried out to quantify the 
+     ## association between exposure A and an outcome B. Assume the prevalence 
+     ## of exposure in controls is 0.60 and the correlation between case and 
+     ## control exposures for matched pairs (phi.coef) is 0.20 (moderate). Assuming 
+     ## an equal number of cases and controls, how many subjects need to be 
+     ## enrolled into the study to detect an odds ratio of 3.0 with 0.80 power 
+     ## using a two-sided 0.05 test? 
+     
+     epi.sscc(N = NA, OR = 3.0, p1 = NA, p0 = 0.60, n = NA, power = 0.80, r = 1, 
+        phi.coef = 0.2, design = 1, sided.test = 2, nfractional = FALSE, 
+        conf.level = 0.95, method = "matched", fleiss = FALSE)
+     
+     ## A total of 162 subjects need to be enrolled in the study: 81 cases and 
+     ## 81 controls. 
+     
+     ## How many cases and controls are required if we select three 
+     ## controls per case?
+     
+     epi.sscc(N = NA, OR = 3.0, p1 = NA, p0 = 0.60, n = NA, power = 0.80, r = 3, 
+        phi.coef = 0.2, design = 1, sided.test = 2, nfractional = FALSE, 
+        conf.level = 0.95, method = "matched", fleiss = FALSE)
+     
+     ## A total of 203 subjects need to be enrolled in the study: 51 cases and 
+     ## 152 controls.
+     
+
+epi.ssxsectn               package:epiR                R Documentation
+
+_S_a_m_p_l_e _s_i_z_e, _p_o_w_e_r _o_r _m_i_n_i_m_u_m _d_e_t_e_c_t_a_b_l_e _p_r_e_v_a_l_e_n_c_e _r_a_t_i_o _o_r _o_d_d_s _r_a_t_i_o
+_f_o_r _a _c_r_o_s_s-_s_e_c_t_i_o_n_a_l _s_t_u_d_y
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size, power or minimum detectable prevalence ratio or odds
+     ratio for a cross-sectional study.
+
+_U_s_a_g_e:
+
+     epi.ssxsectn(N = NA, pdexp1, pdexp0, pexp = NA, n, power, r = 1, 
+        design = 1, sided.test = 2, nfractional = FALSE, conf.level = 0.95)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       N: scalar integer, the total number of individuals eligible for
+          inclusion in the study. If ‘N = NA’ the number of individuals
+          eligible for inclusion is assumed to be infinite.
+
+  pdexp1: the expected prevalence of the outcome in the exposed group
+          (0 to 1).
+
+  pdexp0: the expected prevalence of the outcome in the non-exposed
+          group (0 to 1).
+
+    pexp: the expected prevalence of exposure to the hypothesised risk
+          factor in the population (0 to 1).
+
+       n: scalar, defining the total number of subjects in the study
+          (i.e., the number in both the exposed and unexposed groups).
+
+   power: scalar, the required study power.
+
+       r: scalar, the number in the exposed group divided by the number
+          in the unexposed group.
+
+  design: scalar, the estimated design effect.
+
+sided.test: use a one- or two-sided test? Use a two-sided test if you
+          wish to evaluate whether or not the outcome incidence risk in
+          the exposed group is greater than or less than the outcome
+          incidence risk in the unexposed group. Use a one-sided test
+          to evaluate whether or not the outcome incidence risk in the
+          exposed group is greater than the outcome incidence risk in
+          the unexposed group.
+
+nfractional: logical, return fractional sample size.
+
+conf.level: scalar, defining the level of confidence in the computed
+          result.
+
+_D_e_t_a_i_l_s:
+
+     The methodology in this function follows the methodology described
+     in Chapter 8 of Woodward (2014), pp. 295 - 329.
+
+     If a value is entered for ‘N.psu’ a finite population correction
+     factor (Cochran 1977) is applied to the calculated sample size
+     estimate. That is:
+
+                          nadj = n / [1 + (n / N)]                      
+     
+_V_a_l_u_e:
+
+     A list containing the following:
+
+ n.total: the total number of subjects required for the specified level
+          of confidence and power, respecting the requirement for ‘r’
+          times as many individuals in the exposed (treatment) group
+          compared with the non-exposed (control) group.
+
+  n.exp1: the total number of subjects in the exposed (treatment) group
+          for the specified level of confidence and power, respecting
+          the requirement for ‘r’ times as many individuals in the
+          exposed (treatment) group compared with the non-exposed
+          (control) group.
+
+  n.exp0: the total number of subjects in the non-exposed (control)
+          group for the specified level of confidence and power,
+          respecting the requirement for ‘r’ times as many individuals
+          in the exposed (treatment) group compared with the
+          non-exposed (control) group.
+
+   power: the power of the study given the number of study subjects,
+          the expected effect size and level of confidence.
+
+      pr: the prevalence of the outcome in the exposed group divided by
+          the prevalence of the outcome in the unexposed group (the
+          prevalence ratio).
+
+      or: the odds of the outcome in the exposed group divided by the
+          odds of the outcome in the unexposed group (the odds ratio).
+
+_N_o_t_e:
+
+     The power of a study is its ability to demonstrate the presence of
+     an association, given that an association actually exists.
+
+     Values need to be entered for ‘pdexp0’, ‘pexp’, ‘n’, and ‘power’
+     to return a value for the prevalence ratio ‘pr’ and odds ratio
+     ‘or’. In this situation, the lower value of ‘pr’ represents the
+     maximum detectable prevalence ratio that is less than 1; the upper
+     value of ‘pr’ represents the minimum detectable prevalence ratio
+     greater than 1. A value for ‘pexp’ doesn't need to be entered if
+     you want to calculate sample size or study power.
+
+     When calculating study power or minimum detectable prevalence risk
+     ratio when ‘finite.correction = TRUE’ the function takes the
+     values of ‘n’ and ‘N’ entered by the user and back-calculates a
+     value of ‘n’ assuming an infinite population. Values for ‘power’,
+     ‘pr’ and ‘or’ are then returned, assuming the back-calculated
+     value of ‘n’ is equivalent to the value of ‘n’ entered by the
+     user.
+
+     See the documentation for ‘epi.sscohortc’ for an example using the
+     ‘design’ facility implemented in this function.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Cochran WG (1977). Sampling Techniques. John Wiley and Sons,
+     London.
+
+     Kelsey JL, Thompson WD, Evans AS (1986). Methods in Observational
+     Epidemiology. Oxford University Press, London, pp. 254 - 284.
+
+     Mittleman MA (1995). Estimation of exposure prevalence in a
+     population at risk using data from cases and an external estimate
+     of the relative risk. Epidemiology 6: 551 - 553.
+
+     Woodward M (2014). Epidemiology Study Design and Data Analysis.
+     Chapman & Hall/CRC, New York, pp. 295 - 329.
+
+_E_x_a_m_p_l_e_s:
+
+     ## EXAMPLE 1:
+     ## A cross-sectional study is to be carried out to quantify the association
+     ## between farm management type (intensive, extensive) and evidence of  
+     ## Q fever in dairy goat herds. The investigators would like to be 0.80 sure 
+     ## of being able to detect when the risk ratio of Q fever is 2.0 for 
+     ## intensively managed herds, using a 0.05 significance test. Previous evidence 
+     ## suggests that the prevalence of Q fever in extensively managed dairy goat
+     ## herds is 5 per 100 herds at risk and the prevalence of intensively managed
+     ## herds in the population (the prevalence of exposure) is around 0.20.
+      
+     ## Assuming equal numbers of intensively managed and extensively managed 
+     ## herds will be sampled, how many herds need to be enrolled into the study?
+     ## You estimate that there are around 60 dairy goat herds in your study area.
+     
+     pdexp1 = 2.0 * (5 / 100); pdexp0 = 5 / 100
+     epi.ssxsectn(N = 60, pdexp1 = pdexp1, pdexp0 = pdexp0, pexp = 0.20, n = NA, 
+        power = 0.80, r = 1, design = 1, sided.test = 2, 
+        nfractional = FALSE, conf.level = 0.95)
+     
+     ## A total of 58 of the 60 herds need to be enrolled into the study 
+     ## (29 intensively managed and 29 extensively managed herds).
+     
+     
+     ## EXAMPLE 2:
+     ## Say, for example, we're only able to enrol 45 herds into the study
+     ## described above. What is the minimum and maximum detectable prevalence
+     ## ratio and minimum and maximum detectable odds ratio?
+     
+     epi.ssxsectn(N = 60, pdexp1 = NA, pdexp0 = pdexp0, pexp = 0.20, n = 45, 
+        power = 0.80, r = 1, design = 1, sided.test = 2, 
+        nfractional = FALSE, conf.level = 0.95)
+     
+     ## The minimum detectable prevalence ratio >1 is 3.64. The maximum detectable
+     ## prevalence ratio <1 is 0.
+     
+     ## The minimum detectable odds ratio >1 is 4.65. The maximum detectable
+     ## odds ratio <1 is 0.
+     
+
+power.stratify          package:powerSurvEpi           R Documentation
+
+_P_o_w_e_r _C_a_l_c_u_l_a_t_i_o_n _f_o_r _S_u_r_v_i_v_a_l _A_n_a_l_y_s_i_s _w_i_t_h _B_i_n_a_r_y _P_r_e_d_i_c_t_o_r _a_n_d
+_E_x_p_o_n_e_n_t_i_a_l _S_u_r_v_i_v_a_l _F_u_n_c_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Power calculation for survival analysis with binary predictor and
+     exponential survival function.
+
+_U_s_a_g_e:
+
+     power.stratify(
+         n, 
+         timeUnit, 
+         gVec, 
+         PVec, 
+         HR, 
+         lambda0Vec, 
+         power.ini = 0.8, 
+         power.low = 0.001, 
+         power.upp = 0.999, 
+         alpha = 0.05, 
+         verbose = TRUE)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       n: integer. Sample size.
+
+timeUnit: numeric. Total study length.
+
+    gVec: numerc. m by 1 vector. The s-th element is the proportion of
+          the total sample size for the s-th stratum, where m is the
+          number of strata.
+
+    PVec: numeric. m by 1 vector. The s-th element is the proportion of
+          subjects in treatment group 1 for the s-th stratum, where m
+          is the number of strata.
+
+      HR: numeric. Hazard ratio (Ratio of the hazard for treatment
+          group 1 to the hazard for treatment group 0, i.e. reference
+          group).
+
+lambda0Vec: numeric. m by 1 vector. The s-th element is the hazard for
+          treatment group 0 (i.e., reference group) in the s-th
+          stratum.
+
+power.ini: numeric. Initial power estimate.
+
+power.low: numeric. Lower bound for power.
+
+power.upp: numeric. Upper bound for power.
+
+   alpha: numeric. Type I error rate.
+
+ verbose: Logical. Indicating if intermediate results will be output or
+          not.
+
+_D_e_t_a_i_l_s:
+
+     We assume (1) there is only one predictor and no covariates in the
+     survival model (exponential survival function); (2) there are ‘m’
+     strata; (3) the predictor ‘x’ is a binary variable indicating
+     treatment group 1 (x=1) or treatment group 0 (x=0); (3) the
+     treatment effect is constant over time (proportional hazards); (4)
+     the hazard ratio is the same in all strata, and (5) the data will
+     be analyzed by the stratified log rank test.
+
+     The sample size formula is Formula (1) on page 801 of Palta M and
+     Amini SB (1985):
+
+                        n=(Z_{alpha}+Z_{beta})^2/mu^2,                  
+     
+     where alpha is the Type I error rate, beta is the Type II error
+     rate (power=1-beta), Z_{alpha} is the 100(1-alpha)-th percentile
+     of standard normal distribution, and
+
+          mu=\log(delta)sqrt{ sum_{s=1}^{m} g_s P_s (1 - P_s) V_s },    
+     
+     and
+
+     V_s=P_s[1-\frac{1}{lambda_{1s}} {
+     \exp[-lambda_{1s}(T-1)]
+     -\exp(-lambda_{1s}T)
+     }
+     ]
+     +(1-P_s)[
+     1-\frac{1}{lambda_{0s}}
+     {
+     \exp[-lambda_{0s}(T-1)]
+     -\exp(-lambda_{0s}T
+     }
+     ].
+     
+     In the above formulas, m is the number of strata, T is the total
+     study length, delta is the hazard ratio, g_s is the proportion of
+     the total sample size in stratum s, P_s is the proportion of
+     stratum s, which is in treatment group 1, and lambda_{is} is the
+     hazard for the i-th treatment group in stratum s.
+
+_V_a_l_u_e:
+
+     A list of 2 elments.
+
+   power: Estimated power
+
+res.optim: Object returned by funciton ‘optim’. We used numerical
+          optimization method to calculate power based on sample size
+          calculation formula.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Palta M and Amini SB. (1985).  Consideration of covariates and
+     stratification in sample size determination for survival time
+     studies.  _Journal of Chronic Diseases_. 38(9):801-809.
+
+_S_e_e _A_l_s_o:
+
+     ‘ssize.stratify’
+
+_E_x_a_m_p_l_e_s:
+
+     # example on page 803 of Palta M and Amini SB. (1985). 
+     res.power <- power.stratify(
+       n = 146, 
+       timeUnit = 1.25, 
+       gVec = c(0.5, 0.5),
+       PVec = c(0.5, 0.5), 
+       HR = 1 / 1.91, 
+       lambda0Vec = c(2.303, 1.139),
+       power.ini = 0.8, 
+       power.low = 0.001, 
+       power.upp = 0.999,
+       alpha = 0.05, 
+       verbose = TRUE
+       )
+     
+
+ssize.stratify          package:powerSurvEpi           R Documentation
+
+_S_a_m_p_l_e _s_i_z_e _c_a_l_c_u_l_a_t_i_o_n _f_o_r _S_u_r_v_i_v_a_l _A_n_a_l_y_s_i_s _w_i_t_h _B_i_n_a_r_y _P_r_e_d_i_c_t_o_r _a_n_d
+_E_x_p_o_n_e_n_t_i_a_l _S_u_r_v_i_v_a_l _F_u_n_c_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size calculation for survival analysis with binary
+     predictor and exponential survival function.
+
+_U_s_a_g_e:
+
+     ssize.stratify(
+         power, 
+         timeUnit, 
+         gVec, 
+         PVec, 
+         HR, 
+         lambda0Vec, 
+         alpha = 0.05, 
+         verbose = TRUE)
+     
+_A_r_g_u_m_e_n_t_s:
+
+   power: numeric. Power of the test.
+
+timeUnit: numeric. Total study length.
+
+    gVec: numeric. m by 1 vector. The s-th element is the proportion of
+          the total sample size for the s-th stratum, where m is the
+          number of strata.
+
+    PVec: numeric. m by 1 vector. The s-th element is the proportion of
+          subjects in treatment group 1 for the s-th stratum, where m
+          is the number of strata.
+
+      HR: numeric. Hazard ratio (Ratio of the hazard for treatment
+          group 1 to the hazard for treatment group 0, i.e. reference
+          group).
+
+lambda0Vec: numeric. m by 1 vector. The s-th element is the hazard for
+          treatment group 0 (i.e., reference group) in the s-th
+          stratum.
+
+   alpha: numeric. Type I error rate.
+
+ verbose: Logical. Indicating if intermediate results will be output or
+          not.
+
+_D_e_t_a_i_l_s:
+
+     We assume (1) there is only one predictor and no covariates in the
+     survival model (exponential survival function); (2) there are ‘m’
+     strata; (3) the predictor ‘x’ is a binary variable indicating
+     treatment group 1 (x=1) or treatment group 0 (x=0); (3) the
+     treatment effect is constant over time (proportional hazards); (4)
+     the hazard ratio is the same in all strata, and (5) the data will
+     be analyzed by the stratified log rank test.
+
+     The sample size formula is Formula (1) on page 801 of Palta M and
+     Amini SB (1985):
+
+                        n=(Z_{alpha}+Z_{beta})^2/mu^2,                  
+     
+     where alpha is the Type I error rate, beta is the Type II error
+     rate (power=1-beta), Z_{alpha} is the 100(1-alpha)-th percentile
+     of standard normal distribution, and
+
+          mu=\log(delta)sqrt{ sum_{s=1}^{m} g_s P_s (1 - P_s) V_s },    
+     
+     and
+
+     V_s=P_s[1-\frac{1}{lambda_{1s}} {
+     \exp[-lambda_{1s}(T-1)]
+     -\exp(-lambda_{1s}T)
+     }
+     ]
+     +(1-P_s)[
+     1-\frac{1}{lambda_{0s}}
+     {
+     \exp[-lambda_{0s}(T-1)]
+     -\exp(-lambda_{0s}T
+     }
+     ].
+     
+     In the above formulas, m is the number of strata, T is the total
+     study length, delta is the hazard ratio, g_s is the proportion of
+     the total sample size in stratum s, P_s is the proportion of
+     stratum s, which is in treatment group 1, and lambda_{is} is the
+     hazard for the i-th treatment group in stratum s.
+
+_V_a_l_u_e:
+
+     The sample size.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Palta M and Amini SB. (1985).  Consideration of covariates and
+     stratification in sample size determination for survival time
+     studies.  _Journal of Chronic Diseases_. 38(9):801-809.
+
+_S_e_e _A_l_s_o:
+
+     ‘power.stratify’
+
+_E_x_a_m_p_l_e_s:
+
+     # example on page 803 of Palta M and Amini SB. (1985). 
+     n <- ssize.stratify(
+       power = 0.9, 
+       timeUnit = 1.25, 
+       gVec = c(0.5, 0.5),
+       PVec = c(0.5, 0.5), 
+       HR = 1 / 1.91, 
+       lambda0Vec = c(2.303, 1.139),
+       alpha = 0.05, 
+       verbose = TRUE
+     )
+     
+
+powerEpiInt.default0       package:powerSurvEpi        R Documentation
+
+_P_o_w_e_r _C_a_l_c_u_l_a_t_i_o_n _T_e_s_t_i_n_g _I_n_t_e_r_a_c_t_i_o_n _E_f_f_e_c_t _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l
+_H_a_z_a_r_d_s _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Power calculation testing interaction effect for Cox proportional
+     hazards regression with two covariates for Epidemiological
+     Studies. Both covariates should be binary variables. The formula
+     takes into account the correlation between the two covariates.
+
+_U_s_a_g_e:
+
+     powerEpiInt.default0(n, 
+                          theta, 
+                          p, 
+                          psi, 
+                          G, 
+                          rho2, 
+                          alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       n: integer. total number of subjects.
+
+   theta: numeric. postulated hazard ratio.
+
+       p: numeric. proportion of subjects taking the value one for the
+          covariate of interest.
+
+     psi: numeric. proportion of subjects died of the disease of
+          interest.
+
+       G: numeric. a factor adjusting the sample size. The sample size
+          needed to detect an effect of a prognostic factor with given
+          error probabilities has to be multiplied by the factor ‘G’
+          when an interaction of the same magnitude is to be detected.
+
+    rho2: numeric. square of the correlation between the covariate of
+          interest and the other covariate.
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the power calculation formula derived
+     by Schmoor et al. (2000) for the following Cox proportional
+     hazards regression in the epidemiological studies:
+
+     h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2 + gamma (x_1 x_2)), 
+     
+     where both covariates X_1 and X_2 are binary variables.
+
+     Suppose we want to check if the hazard ratio of the interaction
+     effect X_1 X_2=1 to X_1 X_2=0 is equal to 1 or is equal to
+     \exp(gamma)=theta. Given the type I error rate alpha for a
+     two-sided test, the power required to detect a hazard ratio as
+     small as \exp(gamma)=theta is
+
+     power=Phi(-z_{1-alpha/2}+sqrt{\frac{n}{G}[\log(theta)]^2 p (1-p) psi (1-rho^2)}),
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution, psi is the proportion of subjects died of the
+     disease of interest, and
+
+       rho=corr(X_1, X_2)=(p_1-p_0)\times sqrt{\frac{q(1-q)}{p(1-p)}},  
+     
+     and p=Pr(X_1=1), q=Pr(X_2=1), p_0=Pr(X_1=1|X_2=0), and
+     p_1=Pr(X_1=1 | X_2=1), and
+
+     G=\frac{[(1-q)(1-p_0)p_0+q(1-p_1)p_1]^2}{(1-q)q (1-p_0)p_0 (1-p_1) p_1}.
+     
+     If X_1 and X_2 are uncorrelated, we have p_0=p_1=p leading to
+     1/[(1-q)q]. For q=0.5, we have G=4.
+
+_V_a_l_u_e:
+
+     The power of the test.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schmoor C., Sauerbrei W., and Schumacher M. (2000). Sample size
+     considerations for the evaluation of prognostic factors in
+     survival analysis. _Statistics in Medicine_. 19:441-452.
+
+_S_e_e _A_l_s_o:
+
+     ‘powerEpiInt.default1’, ‘powerEpiInt2’
+
+_E_x_a_m_p_l_e_s:
+
+       # Example at the end of Section 4 of Schmoor et al. (2000).
+       powerEpiInt.default0(n = 184, 
+                            theta = 3, 
+                            p = 0.61, 
+                            psi = 139 / 184, 
+                            G = 4.79177, 
+                            rho2 = 0.015^2, 
+                            alpha = 0.05)
+     
+
+powerEpiInt.default1       package:powerSurvEpi        R Documentation
+
+_P_o_w_e_r _C_a_l_c_u_l_a_t_i_o_n _T_e_s_t_i_n_g _I_n_t_e_r_a_c_t_i_o_n _E_f_f_e_c_t _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l
+_H_a_z_a_r_d_s _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Power calculation testing interaction effect for Cox proportional
+     hazards regression with two covariates for Epidemiological
+     Studies. Both covariates should be binary variables. The formula
+     takes into account the correlation between the two covariates.
+
+_U_s_a_g_e:
+
+     powerEpiInt.default1(n, 
+                          theta, 
+                          psi, 
+                          p00, 
+                          p01, 
+                          p10, 
+                          p11, 
+                          alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       n: integer. total number of subjects.
+
+   theta: numeric. postulated hazard ratio.
+
+     psi: numeric. proportion of subjects died of the disease of
+          interest.
+
+     p00: numeric. proportion of subjects taking values X_1=0 and
+          X_2=0, i.e., p_{00}=Pr(X_1=0,\mbox{and}, X_2=0).
+
+     p01: numeric. proportion of subjects taking values X_1=0 and
+          X_2=1, i.e., p_{01}=Pr(X_1=0,\mbox{and}, X_2=1).
+
+     p10: numeric. proportion of subjects taking values X_1=1 and
+          X_2=0, i.e., p_{10}=Pr(X_1=1,\mbox{and}, X_2=0).
+
+     p11: numeric. proportion of subjects taking values X_1=1 and
+          X_2=1, i.e., p_{11}=Pr(X_1=1,\mbox{and}, X_2=1).
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the power calculation formula derived
+     by Schmoor et al. (2000) for the following Cox proportional
+     hazards regression in the epidemoilogical studies:
+
+     h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2 + gamma (x_1 x_2)), 
+     
+     where both covariates X_1 and X_2 are binary variables.
+
+     Suppose we want to check if the hazard ratio of the interaction
+     effect X_1 X_2=1 to X_1 X_2=0 is equal to 1 or is equal to
+     \exp(gamma)=theta. Given the type I error rate alpha for a
+     two-sided test, the power required to detect a hazard ratio as
+     small as \exp(gamma)=theta is:
+
+     power=Phi(-z_{1-alpha/2}+sqrt{\frac{n}{delta}[\log(theta)]^2 psi}),
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution,
+
+     delta=\frac{1}{p_{00}}+\frac{1}{p_{01}}+\frac{1}{p_{10}}
+     +\frac{1}{p_{11}},
+     
+     psi is the proportion of subjects died of the disease of interest,
+     and p_{00}=Pr(X_1=0,\mbox{and}, X_2=0),
+     p_{01}=Pr(X_1=0,\mbox{and}, X_2=1), p_{10}=Pr(X_1=1,\mbox{and},
+     X_2=0), p_{11}=Pr(X_1=1,\mbox{and}, X_2=1).
+
+_V_a_l_u_e:
+
+     The power of the test.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schmoor C., Sauerbrei W., and Schumacher M. (2000). Sample size
+     considerations for the evaluation of prognostic factors in
+     survival analysis. _Statistics in Medicine_. 19:441-452.
+
+_S_e_e _A_l_s_o:
+
+     ‘powerEpiInt.default0’, ‘powerEpiInt2’
+
+_E_x_a_m_p_l_e_s:
+
+       # Example at the end of Section 4 of Schmoor et al. (2000).
+       # p00, p01, p10, and p11 are calculated based on Table III on page 448
+       # of Schmoor et al. (2000).
+       powerEpiInt.default1(n = 184, 
+                            theta = 3, 
+                            psi = 139 / 184,
+                            p00 = 50 / 184, 
+                            p01 = 21 / 184, 
+                            p10 = 78 / 184, 
+                            p11 = 35 / 184,
+                            alpha = 0.05)
+     
+
+powerEpiInt2           package:powerSurvEpi            R Documentation
+
+_P_o_w_e_r _C_a_l_c_u_l_a_t_i_o_n _T_e_s_t_i_n_g _I_n_t_e_r_a_c_t_i_o_n _E_f_f_e_c_t _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l
+_H_a_z_a_r_d_s _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Power calculation testing interaction effect for Cox proportional
+     hazards regression with two covariates for Epidemiological
+     Studies. Both covariates should be binary variables. The formula
+     takes into account the correlation between the two covariates.
+
+_U_s_a_g_e:
+
+     powerEpiInt2(n, 
+                  theta, 
+                  psi, 
+                  mya, 
+                  myb, 
+                  myc, 
+                  myd, 
+                  alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       n: integer. total number of subjects.
+
+   theta: numeric. postulated hazard ratio.
+
+     psi: numeric. proportion of subjects died of the disease of
+          interest.
+
+     mya: integer. number of subjects taking values X_1=0 and X_2=0
+          obtained from a pilot study.
+
+     myb: integer. number of subjects taking values X_1=0 and X_2=1
+          obtained from a pilot study.
+
+     myc: integer. number of subjects taking values X_1=1 and X_2=0
+          obtained from a pilot study.
+
+     myd: integer. number of subjects taking values X_1=1 and X_2=1
+          obtained from a pilot study.
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the power calculation formula derived
+     by Schmoor et al. (2000) for the following Cox proportional
+     hazards regression in the epidemiological studies:
+
+     h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2 + gamma (x_1 x_2)), 
+     
+     where both covariates X_1 and X_2 are binary variables.
+
+     Suppose we want to check if the hazard ratio of the interaction
+     effect X_1 X_2=1 to X_1 X_2=0 is equal to 1 or is equal to
+     \exp(gamma)=theta. Given the type I error rate alpha for a
+     two-sided test, the power required to detect a hazard ratio as
+     small as \exp(gamma)=theta is
+
+     power=Phi(-z_{1-alpha/2}+sqrt{\frac{n}{G}[\log(theta)]^2 p (1-p) psi (1-rho^2)}),
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution, psi is the proportion of subjects died of the
+     disease of interest, and
+
+       rho=corr(X_1, X_2)=(p_1-p_0)\timessqrt{\frac{q(1-q)}{p(1-p)}},   
+     
+     and p=Pr(X_1=1), q=Pr(X_2=1), p_0=Pr(X_1=1|X_2=0), and
+     p_1=Pr(X_1=1 | X_2=1), and
+
+     G=\frac{[(1-q)(1-p_0)p_0+q(1-p_1)p_1]^2}{(1-q)q (1-p_0)p_0 (1-p_1) p_1},
+     
+     and p0=Pr(X_1=1 | X_2=0)=myc/(mya+myc), p1=Pr(X_1=1 |
+     X_2=1)=myd/(myb+myd), p=Pr(X_1=1)=(myc+myd)/n_{obs},
+     q=Pr(X_2=1)=(myb+myd)/n_{obs}, n_{obs}=mya+myb+myc+myd.
+
+     p_{00}=Pr(X_1=0,\mbox{and}, X_2=0), p_{01}=Pr(X_1=0,\mbox{and},
+     X_2=1), p_{10}=Pr(X_1=1,\mbox{and}, X_2=0),
+     p_{11}=Pr(X_1=1,\mbox{and}, X_2=1).
+
+_V_a_l_u_e:
+
+     The power of the test.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schmoor C., Sauerbrei W., and Schumacher M. (2000). Sample size
+     considerations for the evaluation of prognostic factors in
+     survival analysis. _Statistics in Medicine_. 19:441-452.
+
+_S_e_e _A_l_s_o:
+
+     ‘powerEpiInt.default0’, ‘powerEpiInt.default1’
+
+_E_x_a_m_p_l_e_s:
+
+       # Example at the end of Section 4 of Schmoor et al. (2000).
+       # mya, myb, myc, and myd are obtained from Table III on page 448
+       # of Schmoor et al. (2000).
+       powerEpiInt2(n = 184, 
+                    theta = 3, 
+                    psi = 139 / 184,
+                    mya = 50, 
+                    myb = 21, 
+                    myc = 78, 
+                    myd = 35, 
+                    alpha = 0.05)
+     
+
+ssizeEpiInt.default0       package:powerSurvEpi        R Documentation
+
+_S_a_m_p_l_e _S_i_z_e _C_a_l_c_u_l_a_t_i_o_n _T_e_s_t_i_n_g _I_n_t_e_r_a_c_t_i_o_n _E_f_f_e_c_t _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l
+_H_a_z_a_r_d_s _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size calculation testing interaction effect for Cox
+     proportional hazards regression with two covariates for
+     Epidemiological Studies. Both covariates should be binary
+     variables. The formula takes into account the correlation between
+     the two covariates.
+
+_U_s_a_g_e:
+
+     ssizeEpiInt.default0(power, 
+                          theta, 
+                          p, 
+                          psi, 
+                          G, 
+                          rho2, 
+                          alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+   power: numeric. postulated power.
+
+   theta: numeric. postulated hazard ratio.
+
+       p: numeric. proportion of subjects taking value one for the
+          covariate of interest.
+
+     psi: numeric. proportion of subjects died of the disease of
+          interest.
+
+       G: numeric. a factor adjusting the sample size. The sample size
+          needed to detect an effect of a prognostic factor with given
+          error probabilities has to be multiplied by the factor ‘G’
+          when an interaction of the same magnitude is to be detected.
+
+    rho2: numeric. square of the correlation between the covariate of
+          interest and the other covariate.
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the sample size calculation formula
+     derived by Schmoor et al. (2000) for the following Cox
+     proportional hazards regression in the epidemiological studies:
+
+     h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2 + gamma (x_1 x_2)), 
+     
+     where both covariates X_1 and X_2 are binary variables.
+
+     Suppose we want to check if the hazard ratio of the interaction
+     effect X_1 X_2=1 to X_1 X_2=0 is equal to 1 or is equal to
+     \exp(gamma)=theta. Given the type I error rate alpha for a
+     two-sided test, the total number of subjects required to achieve a
+     power of 1-beta is
+
+     n=\frac{(z_{1-alpha/2}+z_{1-beta})^2 G}{
+     [\log(theta)]^2 psi (1-p) p (1-rho^2)
+     },
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution, psi is the proportion of subjects died of the
+     disease of interest, and
+
+       rho=corr(X_1, X_2)=(p_1-p_0)\timessqrt{\frac{q(1-q)}{p(1-p)}},   
+     
+     and p=Pr(X_1=1), q=Pr(X_2=1), p_0=Pr(X_1=1|X_2=0), and
+     p_1=Pr(X_1=1 | X_2=1), and
+
+     G=\frac{[(1-q)(1-p_0)p_0+q(1-p_1)p_1]^2}{(1-q)q (1-p_0)p_0 (1-p_1) p_1}
+     
+     .
+
+     If X_1 and X_2 are uncorrelated, we have p_0=p_1=p leading to
+     1/[(1-q)q]. For q=0.5, we have G=4.
+
+_V_a_l_u_e:
+
+     The total number of subjects required.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schmoor C., Sauerbrei W., and Schumacher M. (2000). Sample size
+     considerations for the evaluation of prognostic factors in
+     survival analysis. _Statistics in Medicine_. 19:441-452.
+
+_S_e_e _A_l_s_o:
+
+     ‘ssizeEpiInt.default1’, ‘ssizeEpiInt2’
+
+_E_x_a_m_p_l_e_s:
+
+       # Example at the end of Section 4 of Schmoor et al. (2000).
+       ssizeEpiInt.default0(power = 0.8227, 
+                            theta = 3, 
+                            p = 0.61, 
+                            psi = 139 / 184, 
+                            G = 4.79177, 
+                            rho2 = 0.015^2, 
+                            alpha = 0.05)
+     
+
+ssizeEpiInt.default1       package:powerSurvEpi        R Documentation
+
+_S_a_m_p_l_e _S_i_z_e _C_a_l_c_u_l_a_t_i_o_n _T_e_s_t_i_n_g _I_n_t_e_r_a_c_t_i_o_n _E_f_f_e_c_t _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l
+_H_a_z_a_r_d_s _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size calculation testing interaction effect for Cox
+     proportional hazards regression with two covariates for
+     Epidemiological Studies. Both covariates should be binary
+     variables. The formula takes into account the correlation between
+     the two covariates.
+
+_U_s_a_g_e:
+
+     ssizeEpiInt.default1(power, 
+                          theta, 
+                          psi, 
+                          p00, 
+                          p01, 
+                          p10, 
+                          p11, 
+                          alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+   power: numeric. postulated power.
+
+   theta: numeric. postulated hazard ratio.
+
+     psi: numeric. proportion of subjects died of the disease of
+          interest.
+
+     p00: numeric. proportion of subjects taking values X_1=0 and
+          X_2=0, i.e., p_{00}=Pr(X_1=0,\mbox{and}, X_2=0).
+
+     p01: numeric. proportion of subjects taking values X_1=0 and
+          X_2=1, i.e., p_{01}=Pr(X_1=0,\mbox{and}, X_2=1).
+
+     p10: numeric. proportion of subjects taking values X_1=1 and
+          X_2=0, i.e., p_{10}=Pr(X_1=1,\mbox{and}, X_2=0).
+
+     p11: numeric. proportion of subjects taking values X_1=1 and
+          X_2=1, i.e., p_{11}=Pr(X_1=1,\mbox{and}, X_2=1).
+
+   alpha: type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the sample size calculation formula
+     derived by Schmoor et al. (2000) for the following Cox
+     proportional hazards regression in the epidemoilogical studies:
+
+     h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2 + gamma (x_1 x_2)), 
+     
+     where both covariates X_1 and X_2 are binary variables.
+
+     Suppose we want to check if the hazard ratio of the interaction
+     effect X_1 X_2=1 to X_1 X_2=0 is equal to 1 or is equal to
+     \exp(gamma)=theta. Given the type I error rate alpha for a
+     two-sided test, the total number of subjects required to achieve a
+     power of 1-beta is
+
+      n=\frac{(z_{1-alpha/2}+z_{1-beta})^2delta}{[\log(theta)]^2 psi},  
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution, psi is the proportion of subjects died of the
+     disease of interest,
+
+     delta=\frac{1}{p_{00}}+\frac{1}{p_{01}}+\frac{1}{p_{10}}
+     +\frac{1}{p_{11}},
+     
+     and p_{00}=Pr(X_1=0,\mbox{and}, X_2=0),
+     p_{01}=Pr(X_1=0,\mbox{and}, X_2=1), p_{10}=Pr(X_1=1,\mbox{and},
+     X_2=0), p_{11}=Pr(X_1=1,\mbox{and}, X_2=1).
+
+_V_a_l_u_e:
+
+     The ssize of the test.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schmoor C., Sauerbrei W., and Schumacher M. (2000). Sample size
+     considerations for the evaluation of prognostic factors in
+     survival analysis. _Statistics in Medicine_. 19:441-452.
+
+_S_e_e _A_l_s_o:
+
+     ‘ssizeEpiInt.default0’, ‘ssizeEpiInt2’
+
+_E_x_a_m_p_l_e_s:
+
+       # Example at the end of Section 4 of Schmoor et al. (2000).
+       # p00, p01, p10, and p11 are calculated based on Table III on page 448
+       # of Schmoor et al. (2000).
+       ssizeEpiInt.default1(power = 0.8227, 
+                            theta = 3, 
+                            psi = 139 / 184,
+                            p00 = 50/184, 
+                            p01 = 21 / 184, 
+                            p10 = 78 / 184, 
+                            p11 = 35 / 184,
+                            alpha = 0.05)
+     
+
+ssizeEpiInt2           package:powerSurvEpi            R Documentation
+
+_S_a_m_p_l_e _S_i_z_e _C_a_l_c_u_l_a_t_i_o_n _T_e_s_t_i_n_g _I_n_t_e_r_a_c_t_i_o_n _E_f_f_e_c_t _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l
+_H_a_z_a_r_d_s _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size calculation testing interaction effect for Cox
+     proportional hazards regression with two covariates for
+     Epidemiological Studies. Both covariates should be binary
+     variables. The formula takes into account the correlation between
+     the two covariates.
+
+_U_s_a_g_e:
+
+     ssizeEpiInt2(power, 
+                  theta, 
+                  psi, 
+                  mya, 
+                  myb, 
+                  myc, 
+                  myd, 
+                  alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+   power: numeric. postulated power.
+
+   theta: numeric. postulated hazard ratio.
+
+     psi: numeric. proportion of subjects died of the disease of
+          interest.
+
+     mya: integer. number of subjects taking values X_1=0 and X_2=0
+          from the pilot study.
+
+     myb: integer. number of subjects taking values X_1=0 and X_2=1
+          from the pilot study.
+
+     myc: integer. number of subjects taking values X_1=1 and X_2=0
+          from the pilot study.
+
+     myd: integer. number of subjects taking values X_1=1 and X_2=1
+          from the pilot study.
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the sample size calculation formula
+     derived by Schmoor et al. (2000) for the following Cox
+     proportional hazards regression in the epidemiological studies:
+
+     h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2 + gamma (x_1 x_2)), 
+     
+     where both covariates X_1 and X_2 are binary variables.
+
+     Suppose we want to check if the hazard ratio of the interaction
+     effect X_1 X_2=1 to X_1 X_2=0 is equal to 1 or is equal to
+     \exp(gamma)=theta. Given the type I error rate alpha for a
+     two-sided test, the total number of subjects required to achieve a
+     power of 1-beta is
+
+     n=\frac{(z_{1-alpha/2}+z_{1-beta})^2 G}{
+     [\log(theta)]^2 psi (1-p) p (1-rho^2)
+     },
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution, psi is the proportion of subjects died of the
+     disease of interest, and
+
+       rho=corr(X_1, X_2)=(p_1-p_0)\timessqrt{\frac{q(1-q)}{p(1-p)}},   
+     
+     and p=Pr(X_1=1), q=Pr(X_2=1), p_0=Pr(X_1=1|X_2=0), and
+     p_1=Pr(X_1=1 | X_2=1), and
+
+     G=\frac{[(1-q)(1-p_0)p_0+q(1-p_1)p_1]^2}{(1-q)q (1-p_0)p_0 (1-p_1) p_1},
+     
+     and p0=Pr(X_1=1 | X_2=0)=myc/(mya+myc), p1=Pr(X_1=1 |
+     X_2=1)=myd/(myb+myd), p=Pr(X_1=1)=(myc+myd)/n,
+     q=Pr(X_2=1)=(myb+myd)/n, n=mya+myb+myc+myd.
+
+     p_{00}=Pr(X_1=0,\mbox{and}, X_2=0), p_{01}=Pr(X_1=0,\mbox{and},
+     X_2=1), p_{10}=Pr(X_1=1,\mbox{and}, X_2=0),
+     p_{11}=Pr(X_1=1,\mbox{and}, X_2=1).
+
+_V_a_l_u_e:
+
+     The total number of subjects required.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schmoor C., Sauerbrei W., and Schumacher M. (2000). Sample size
+     considerations for the evaluation of prognostic factors in
+     survival analysis. _Statistics in Medicine_. 19:441-452.
+
+_S_e_e _A_l_s_o:
+
+     ‘ssizeEpiInt.default0’, ‘ssizeEpiInt.default1’
+
+_E_x_a_m_p_l_e_s:
+
+       # Example at the end of Section 4 of Schmoor et al. (2000).
+       # mya, myb, myc, and myd are obtained from Table III on page 448
+       # of Schmoor et al. (2000).
+       ssizeEpiInt2(power = 0.8227, 
+                    theta = 3, 
+                    psi = 139 / 184,
+                    mya = 50, 
+                    myb = 21, 
+                    myc = 78, 
+                    myd = 35, 
+                    alpha = 0.05)
+     
+
+powerCT              package:powerSurvEpi              R Documentation
+
+_P_o_w_e_r _C_a_l_c_u_l_a_t_i_o_n _i_n _t_h_e _A_n_a_l_y_s_i_s _o_f _S_u_r_v_i_v_a_l _D_a_t_a _f_o_r _C_l_i_n_i_c_a_l _T_r_i_a_l_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Power calculation for the Comparison of Survival Curves Between
+     Two Groups under the Cox Proportional-Hazards Model for clinical
+     trials. Some parameters will be estimated based on a pilot data
+     set.
+
+_U_s_a_g_e:
+
+     powerCT(formula, 
+             dat, 
+             nE, 
+             nC, 
+             RR, 
+             alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+ formula: A formula object, e.g. ‘Surv(time, status) ~ x’, where ‘time’
+          is a vector of survival/censoring time, ‘status’ is a vector
+          of censoring indicator, ‘x’ is the group indicator, which is
+          a factor object in R and takes only two possible values (‘C’
+          for control group and ‘E’ for experimental group). See also
+          the documentation of the function ‘survfit’ in the library
+          ‘survival’.
+
+     dat: a data frame representing the pilot data set and containing
+          at least 3 columns: (1) survival/censoring time; (2)
+          censoring indicator; (3) group indicator which is a factor
+          object in R and takes only two possible values (‘C’ for
+          control group and ‘E’ for experimental group).
+
+      nE: integer. number of participants in the experimental group.
+
+      nC: integer. number of participants in the control group.
+
+      RR: numeric. postulated hazard ratio.
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the power calculation method
+     described in Section 14.12 (page 807) of Rosner (2006). The method
+     was proposed by Freedman (1982).
+
+     The movitation of this function is that some times we do not have
+     information about m or p_E and p_C available, but we have a pilot
+     data set that can be used to estimate p_E and p_C hence m, where
+     m=n_E p_E + n_C p_C is the expected total number of events over
+     both groups, n_E and n_C are numbers of participants in group E
+     (experimental group) and group C (control group), respectively.
+     p_E is the probability of failure in group E (experimental group)
+     over the maximum time period of the study (t years).  p_C is the
+     probability of failure in group C (control group) over the maximum
+     time period of the study (t years).
+
+     Suppose we want to compare the survival curves between an
+     experimental group (E) and a control group (C) in a clinical trial
+     with a maximum follow-up of t years.  The Cox proportional hazards
+     regression model is assumed to have the form:
+
+                      h(t|X_1)=h_0(t)\exp(beta_1 X_1).                  
+     
+     Let n_E be the number of participants in the E group and n_C be
+     the number of participants in the C group.  We wish to test the
+     hypothesis H0: RR=1 versus H1: RR not equal to 1, where
+     RR=\exp(beta_1)=underlying hazard ratio for the E group versus the
+     C group. Let RR be the postulated hazard ratio, alpha be the
+     significance level. Assume that the test is a two-sided test. If
+     the ratio of participants in group E compared to group C =
+     n_E/n_C=k, then the power of the test is
+
+             power=Phi(sqrt{k*m}*|RR-1|/(k*RR+1)-z_{1-alpha/2}),        
+     
+     where
+
+                             m=n_E p_E+n_C p_C,                         
+     
+     and z_{1-alpha/2} is the 100 (1-alpha/2)-th percentile of the
+     standard normal distribution N(0, 1), Phi is the cumulative
+     distribution function (CDF) of N(0, 1).
+
+     p_C and p_E can be calculated from the following formulaes:
+
+                 p_C=sum_{i=1}^{t}D_i, p_E=sum_{i=1}^{t}E_i,            
+     
+     where D_i=lambda_i A_i C_i, E_i=RRlambda_i B_i C_i,
+     A_i=prod_{j=0}^{i-1}(1-lambda_j),
+     B_i=prod_{j=0}^{i-1}(1-RRlambda_j),
+     C_i=prod_{j=0}^{i-1}(1-delta_j).  And lambda_i is the probability
+     of failure at time ‘i’ among participants in the control group,
+     given that a participant has survived to time i-1 and is not
+     censored at time i-1, i.e., the approximate hazard time i in the
+     control group, i=1,...,t; RRlambda_i is the probability of failure
+     at time ‘i’ among participants in the experimental group, given
+     that a participant has survived to time i-1 and is not censored at
+     time i-1, i.e., the approximate hazard time i in the experimental
+     group, i=1,...,t; delta is the prbability that a participant is
+     censored at time i given that he was followed up to time i and has
+     not failed, i=0, 1, ..., t, which is assumed the same in each
+     group.
+
+_V_a_l_u_e:
+
+mat.lambda: a matrix with 9 columns and ‘nTimes+1’ rows, where ‘nTimes’
+          is the number of observed time points for the control group
+          in the data set. The 9 columns are (1) ‘time’ - observed time
+          point for the control group; (2) ‘lambda’; (3) ‘RRlambda’;
+          (4) ‘delta’; (5) ‘A’; (6) ‘B’; (7) ‘C’; (8) ‘D’; (9) ‘E’.
+          Please refer to the Details section for the definitions of
+          elements of these quantities. See also Table 14.24 on page
+          809 of Rosner (2006).
+
+mat.event: a matrix with 5 columns and ‘nTimes+1’ rows, where ‘nTimes’
+          is the number of observed time points for control group in
+          the data set. The 5 columns are (1) ‘time’ - observed time
+          point for the control group; (2) ‘nEvent.C’ - number of
+          events in the control group at each time point; (3)
+          ‘nCensored.C’ - number of censorings in the control group at
+          each time point; (4) ‘nSurvive.C’ - number of alived in the
+          control group at each time point; (5) ‘nRisk.C’ - number of
+          participants at risk in the control group at each time point.
+          Please refer to Table 14.12 on page 787 of Rosner (2006).
+
+      pC: estimated probability of failure in group C (control group)
+          over the maximum time period of the study (t years).
+
+      pE: estimated probability of failure in group E (experimental
+          group) over the maximum time period of the study (t years).
+
+   power: the power of the test.
+
+_N_o_t_e:
+
+     (1) The estimates of RRlambda_i=RR*lambda_i. That is, ‘RRlambda’
+     is not directly estimated based on data from the experimental
+     group; (2) The power formula assumes that the central-limit
+     theorem is valid and hence is appropriate for large samples.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Freedman, L.S. (1982).  Tables of the number of patients required
+     in clinical trials using the log-rank test.  _Statistics in
+     Medicine_. 1: 121-129
+
+     Rosner B. (2006).  _Fundamentals of Biostatistics_. (6-th
+     edition). Thomson Brooks/Cole.
+
+_S_e_e _A_l_s_o:
+
+     ‘powerCT.default0’, ‘powerCT.default’
+
+_E_x_a_m_p_l_e_s:
+
+       # Example 14.42 in Rosner B. Fundamentals of Biostatistics. 
+       # (6-th edition). (2006) page 809
+     
+       library(survival)
+     
+       data(Oph)
+       res <- powerCT(formula = Surv(times, status) ~ group, 
+                      dat = Oph, 
+                      nE = 200, 
+                      nC = 200, 
+                      RR = 0.7, 
+                      alpha = 0.05)
+     
+       # Table 14.24 on page 809 of Rosner (2006)
+       print(round(res$mat.lambda, 4))
+     
+       # Table 14.12 on page 787 of Rosner (2006)
+       print(round(res$mat.event, 4))
+     
+       # the power
+       print(round(res$power, 2))
+     
+
+ssizeCT              package:powerSurvEpi              R Documentation
+
+_S_a_m_p_l_e _S_i_z_e _C_a_l_c_u_l_a_t_i_o_n _i_n _t_h_e _A_n_a_l_y_s_i_s _o_f _S_u_r_v_i_v_a_l _D_a_t_a _f_o_r _C_l_i_n_i_c_a_l
+_T_r_i_a_l_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size calculation for the Comparison of Survival Curves
+     Between Two Groups under the Cox Proportional-Hazards Model for
+     clinical trials. Some parameters will be estimated based on a
+     pilot data set.
+
+_U_s_a_g_e:
+
+     ssizeCT(formula, 
+             dat, 
+             power, 
+             k, 
+             RR, 
+             alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+ formula: A formula object, e.g. ‘Surv(time, status) ~ x’, where ‘time’
+          is a vector of survival/censoring time, ‘status’ is a vector
+          of censoring indicator, ‘x’ is the group indicator, which is
+          a factor object in R and takes only two possible values (‘C’
+          for control group and ‘E’ for experimental group). See also
+          the documentation of the function ‘survfit’ in the library
+          ‘survival’.
+
+     dat: a data frame representing the pilot data set and containing
+          at least 3 columns: (1) survival/censoring time; (2)
+          censoring indicator; (3) group indicator which is a factor
+          object in R and takes only two possible values (‘C’ for
+          control group and ‘E’ for experimental group).
+
+   power: numeric. power to detect the magnitude of the hazard ratio as
+          small as that specified by ‘RR’.
+
+       k: numeric. ratio of participants in group E (experimental
+          group) compared to group C (control group).
+
+      RR: numeric. postulated hazard ratio.
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the sample size calculation method
+     described in Section 14.12 (page 807) of Rosner (2006). The method
+     was proposed by Freedman (1982).
+
+     The movitation of this function is that some times we do not have
+     information about m or p_E and p_C available, but we have a pilot
+     data set that can be used to estimate p_E and p_C hence m, where
+     m=n_E p_E + n_C p_C is the expected total number of events over
+     both groups, n_E and n_C are numbers of participants in group E
+     (experimental group) and group C (control group), respectively.
+     p_E is the probability of failure in group E (experimental group)
+     over the maximum time period of the study (t years).  p_C is the
+     probability of failure in group C (control group) over the maximum
+     time period of the study (t years).
+
+     Suppose we want to compare the survival curves between an
+     experimental group (E) and a control group (C) in a clinical trial
+     with a maximum follow-up of t years.  The Cox proportional hazards
+     regression model is assumed to have the form:
+
+                      h(t|X_1)=h_0(t)\exp(beta_1 X_1).                  
+     
+     Let n_E be the number of participants in the E group and n_C be
+     the number of participants in the C group.  We wish to test the
+     hypothesis H0: RR=1 versus H1: RR not equal to 1, where
+     RR=\exp(beta_1)=underlying hazard ratio for the E group versus the
+     C group. Let RR be the postulated hazard ratio, alpha be the
+     significance level. Assume that the test is a two-sided test. If
+     the ratio of participants in group E compared to group C =
+     n_E/n_C=k, then the number of participants needed in each group to
+     achieve a power of 1-beta is
+
+           n_E=\frac{m k}{k p_E + p_C}, n_C=\frac{m}{k p_E + p_C}       
+     
+     where
+
+     m=\frac{1}{k}(\frac{k RR + 1}{RR - 1})^2(
+     z_{1-alpha/2}+z_{1-beta}
+     )^2,
+     
+     and z_{1-alpha/2} is the 100 (1-alpha/2)-th percentile of the
+     standard normal distribution N(0, 1).
+
+     p_C and p_E can be calculated from the following formulaes:
+
+                 p_C=sum_{i=1}^{t}D_i, p_E=sum_{i=1}^{t}E_i,            
+     
+     where D_i=lambda_i A_i C_i, E_i=RRlambda_i B_i C_i,
+     A_i=prod_{j=0}^{i-1}(1-lambda_j),
+     B_i=prod_{j=0}^{i-1}(1-RRlambda_j),
+     C_i=prod_{j=0}^{i-1}(1-delta_j).  And lambda_i is the probability
+     of failure at time ‘i’ among participants in the control group,
+     given that a participant has survived to time i-1 and is not
+     censored at time i-1, i.e., the approximate hazard time i in the
+     control group, i=1,...,t; RRlambda_i is the probability of failure
+     at time ‘i’ among participants in the experimental group, given
+     that a participant has survived to time i-1 and is not censored at
+     time i-1, i.e., the approximate hazard time i in the experimental
+     group, i=1,...,t; delta is the prbability that a participant is
+     censored at time i given that he was followed up to time i and has
+     not failed, i=0, 1, ..., t, which is assumed the same in each
+     group.
+
+_V_a_l_u_e:
+
+mat.lambda: a matrix with 9 columns and ‘nTimes+1’ rows, where ‘nTimes’
+          is the number of observed time points for the control group
+          in the data set. The 9 columns are (1) ‘time’ - observed time
+          point for the control group; (2) ‘lambda’; (3) ‘RRlambda’;
+          (4) ‘delta’; (5) ‘A’; (6) ‘B’; (7) ‘C’; (8) ‘D’; (9) ‘E’.
+          Please refer to the Details section for the definitions of
+          elements of these quantities. See also Table 14.24 on page
+          809 of Rosner (2006).
+
+mat.event: a matrix with 5 columns and ‘nTimes+1’ rows, where ‘nTimes’
+          is the number of observed time points for control group in
+          the data set. The 5 columns are (1) ‘time’ - observed time
+          point for the control group; (2) ‘nEvent.C’ - number of
+          events in the control group at each time point; (3)
+          ‘nCensored.C’ - number of censorings in the control group at
+          each time point; (4) ‘nSurvive.C’ - number of alived in the
+          control group at each time point; (5) ‘nRisk.C’ - number of
+          participants at risk in the control group at each time point.
+          Please refer to Table 14.12 on page 787 of Rosner (2006).
+
+      pC: estimated probability of failure in group C (control group)
+          over the maximum time period of the study (t years).
+
+      pE: estimated probability of failure in group E (experimental
+          group) over the maximum time period of the study (t years).
+
+   ssize: a two-element vector. The first element is n_E and the second
+          element is n_C.
+
+_N_o_t_e:
+
+     (1) The estimates of RRlambda_i=RR*lambda_i. That is, ‘RRlambda’
+     is not directly estimated based on data from the experimental
+     group; (2) The sample size formula assumes that the central-limit
+     theorem is valid and hence is appropriate for large samples. (3)
+     n_E and n_C will be rounded up to integers.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Freedman, L.S. (1982).  Tables of the number of patients required
+     in clinical trials using the log-rank test.  _Statistics in
+     Medicine_. 1: 121-129
+
+     Rosner B. (2006).  _Fundamentals of Biostatistics_. (6-th
+     edition). Thomson Brooks/Cole.
+
+_S_e_e _A_l_s_o:
+
+     ‘ssizeCT.default’
+
+_E_x_a_m_p_l_e_s:
+
+       # Example 14.42 in Rosner B. Fundamentals of Biostatistics. 
+       # (6-th edition). (2006) page 809
+     
+       library(survival)
+     
+       data(Oph)
+       res <- ssizeCT(formula = Surv(times, status) ~ group, 
+                      dat = Oph, 
+                      power = 0.8, 
+                      k = 1, 
+                      RR = 0.7, 
+                      alpha = 0.05)
+     
+       # Table 14.24 on page 809 of Rosner (2006)
+       print(round(res$mat.lambda, 4))
+     
+       # Table 14.12 on page 787 of Rosner (2006)
+       print(round(res$mat.event, 4))
+     
+       # the sample size
+       print(res$ssize)
+     
+
+powerEpi             package:powerSurvEpi              R Documentation
+
+_P_o_w_e_r _C_a_l_c_u_l_a_t_i_o_n _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l _H_a_z_a_r_d_s _R_e_g_r_e_s_s_i_o_n _w_i_t_h _T_w_o
+_C_o_v_a_r_i_a_t_e_s _f_o_r _E_p_i_d_e_m_i_o_l_o_g_i_c_a_l _S_t_u_d_i_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Power calculation for Cox proportional hazards regression with two
+     covariates for epidemiological Studies. The covariate of interest
+     should be a binary variable. The other covariate can be either
+     binary or non-binary. The formula takes into account competing
+     risks and the correlation between the two covariates. Some
+     parameters will be estimated based on a pilot data set.
+
+_U_s_a_g_e:
+
+     powerEpi(X1, X2, failureFlag, n, theta, alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+      X1: numeric. a ‘nPilot’ by 1 vector, where ‘nPilot’ is the number
+          of subjects in the pilot data set. This vector records the
+          values of the covariate of interest for the ‘nPilot’ subjects
+          in the pilot study. ‘X1’ should be binary and take only two
+          possible values: zero and one.
+
+      X2: numeric. a ‘nPilot’ by 1 vector, where ‘nPilot’ is the number
+          of subjects in the pilot study. This vector records the
+          values of the second covariate for the ‘nPilot’ subjects in
+          the pilot study. ‘X2’ can be binary or non-binary.
+
+failureFlag: numeric. a ‘nPilot’ by 1 vector of indicators indicating
+          if a subject is failure (‘failureFlag=1’) or alive
+          (‘failureFlag=0’).
+
+       n: integer. total number of subjects
+
+   theta: numeric. postulated hazard ratio
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the power calculation formula derived
+     by Latouche et al. (2004) for the following Cox proportional
+     hazards regression in the epidemiological studies:
+
+              h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2),          
+     
+     where the covariate X_1 is of our interest. The covariate X_1
+     should be a binary variable taking two possible values: zero and
+     one, while the covariate X_2 can be binary or continuous.
+
+     Suppose we want to check if the hazard of X_1=1 is equal to the
+     hazard of X_1=0 or not. Equivalently, we want to check if the
+     hazard ratio of X_1=1 to X_1=0 is equal to 1 or is equal to
+     \exp(beta_1)=theta. Given the type I error rate alpha for a
+     two-sided test, the power required to detect a hazard ratio as
+     small as \exp(beta_1)=theta is
+
+     power=Phi(-z_{1-alpha/2}+sqrt{n[\log(theta)]^2
+     p (1-p) psi (1-rho^2)}),
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution, psi is the proportion of subjects died of the
+     disease of interest, and
+
+       rho=corr(X_1, X_2)=(p_1-p_0)\times sqrt{\frac{q(1-q)}{p(1-p)}},  
+     
+     and p=Pr(X_1=1), q=Pr(X_2=1), p_0=Pr(X_1=1|X_2=0), and
+     p_1=Pr(X_1=1 | X_2=1).
+
+     p, rho^2, and psi will be estimated from a pilot data set.
+
+_V_a_l_u_e:
+
+   power: the power of the test.
+
+       p: proportion of subjects taking X_1=1.
+
+    rho2: square of the correlation between X_1 and X_2.
+
+     psi: proportion of subjects died of the disease of interest.
+
+_N_o_t_e:
+
+     (1) The formula can be used to calculate power for a randomized
+     trial study by setting ‘rho2=0’.
+
+     (2) When rho^2=0, the formula derived by Latouche et al. (2004)
+     looks the same as that derived by Schoenfeld (1983). Latouche et
+     al. (2004) pointed out that in this situation, the interpretations
+     are different hence the two formulae are actually different. In
+     Latouched et al. (2004), the hazard ratio theta measures the
+     difference of effect of a covariate at two different levels on the
+     subdistribution hazard for a particular failure, while in
+     Schoenfeld (1983), the hazard ratio theta measures the difference
+     of effect on the cause-specific hazard.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schoenfeld DA. (1983). Sample-size formula for the
+     proportional-hazards regression model. _Biometrics_. 39:499-503.
+
+     Latouche A., Porcher R. and Chevret S. (2004). Sample size formula
+     for proportional hazards modelling of competing risks. _Statistics
+     in Medicine_. 23:3263-3274.
+
+_S_e_e _A_l_s_o:
+
+     ‘powerEpi.default’
+
+_E_x_a_m_p_l_e_s:
+
+       # generate a toy pilot data set
+       X1 <- c(rep(1, 39), rep(0, 61))
+       set.seed(123456)
+       X2 <- sample(c(0, 1), 100, replace = TRUE)
+       failureFlag <- sample(c(0, 1), 100, prob = c(0.5, 0.5), replace = TRUE)
+     
+       powerEpi(X1 = X1, X2 = X2, failureFlag = failureFlag, 
+         n = 139, theta = 2, alpha = 0.05)
+     
+
+ssizeEpi             package:powerSurvEpi              R Documentation
+
+_S_a_m_p_l_e _S_i_z_e _C_a_l_c_u_l_a_t_i_o_n _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l _H_a_z_a_r_d_s _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Sample size calculation for Cox proportional hazards regression
+     with two covariates for Epidemiological Studies. The covariate of
+     interest should be a binary variable. The other covariate can be
+     either binary or non-binary. The formula takes into account
+     competing risks and the correlation between the two covariates.
+
+_U_s_a_g_e:
+
+     ssizeEpi(X1, 
+              X2, 
+              failureFlag, 
+              power, 
+              theta, 
+              alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+      X1: numeric. a ‘nPilot’ by 1 vector, where ‘nPilot’ is the number
+          of subjects in the pilot data set. This vector records the
+          values of the covariate of interest for the ‘nPilot’ subjects
+          in the pilot study. ‘X1’ should be binary and take only two
+          possible values: zero and one.
+
+      X2: numeric. a ‘nPilot’ by 1 vector, where ‘nPilot’ is the number
+          of subjects in the pilot study. This vector records the
+          values of the second covariate for the ‘nPilot’ subjects in
+          the pilot study. ‘X2’ can be binary or non-binary.
+
+failureFlag: numeric. a ‘nPilot’ by 1 vector of indicators indicating
+          if a subject is failure (‘failureFlag=1’) or alive
+          (‘failureFlag=0’).
+
+   power: numeric. postulated power.
+
+   theta: numeric. postulated hazard ratio.
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the sample size formula derived by
+     Latouche et al. (2004) for the following Cox proportional hazards
+     regression in the epidemiological studies:
+
+              h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2),          
+     
+     where the covariate X_1 is of our interest. The covariate X_1 has
+     to be a binary variable taking two possible values: zero and one,
+     while the covariate X_2 can be binary or continuous.
+
+     Suppose we want to check if the hazard of X_1=1 is equal to the
+     hazard of X_1=0 or not. Equivalently, we want to check if the
+     hazard ratio of X_1=1 to X_1=0 is equal to 1 or is equal to
+     \exp(beta_1)=theta. Given the type I error rate alpha for a
+     two-sided test, the total number of subjects required to achieve a
+     power of 1-beta is
+
+     n=\frac{(z_{1-alpha/2}+z_{1-beta})^2}{
+     [\log(theta)]^2 p (1-p) psi (1-rho^2)},
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution, psi is the proportion of subjects died of the
+     disease of interest, and
+
+       rho=corr(X_1, X_2)=(p_1-p_0)\timessqrt{\frac{q(1-q)}{p(1-p)}},   
+     
+     and p=Pr(X_1=1), q=Pr(X_2=1), p_0=Pr(X_1=1|X_2=0), and
+     p_1=Pr(X_1=1 | X_2=1).
+
+     p, rho^2, and psi will be estimated from a pilot study.
+
+_V_a_l_u_e:
+
+       n: the total number of subjects required.
+
+       p: the proportion that X_1 takes value one.
+
+    rho2: square of the correlation between X_1 and X_2.
+
+     psi: proportion of subjects died of the disease of interest.
+
+_N_o_t_e:
+
+     (1) The calculated sample size will be round up to an integer.
+
+     (2) The formula can be used to calculate sample size required for
+     a randomized trial study by setting ‘rho2=0’.
+
+     (3) When ‘rho2=0’, the formula derived by Latouche et al. (2004)
+     looks the same as that derived by Schoenfeld (1983). Latouche et
+     al. (2004) pointed out that in this situation, the interpretations
+     are different hence the two formulae are actually different. In
+     Latouched et al. (2004), the hazard ratio \exp(beta_1)=theta
+     measures the difference of effect of a covariate at two different
+     levels on the subdistribution hazard for a particular failure,
+     while in Schoenfeld (1983), the hazard ratio theta measures the
+     difference of effect on the cause-specific hazard.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schoenfeld DA. (1983). Sample-size formula for the
+     proportional-hazards regression model. _Biometrics_. 39:499-503.
+
+     Latouche A., Porcher R. and Chevret S. (2004). Sample size formula
+     for proportional hazards modelling of competing risks. _Statistics
+     in Medicine_. 23:3263-3274.
+
+_S_e_e _A_l_s_o:
+
+     ‘ssizeEpi.default’
+
+_E_x_a_m_p_l_e_s:
+
+       # generate a toy pilot data set
+       X1 <- c(rep(1, 39), rep(0, 61))
+       set.seed(123456)
+       X2 <- sample(c(0, 1), 100, replace = TRUE)
+       failureFlag <- sample(c(0, 1), 100, prob = c(0.5, 0.5), replace = TRUE)
+     
+       ssizeEpi(X1 = X1, 
+                X2 = X2, 
+                failureFlag = failureFlag, 
+                power = 0.80, 
+                theta = 2, 
+                alpha = 0.05)
+     
+
+numDEpi              package:powerSurvEpi              R Documentation
+
+_C_a_l_c_u_l_a_t_e _N_u_m_b_e_r _o_f _D_e_a_t_h_s _R_e_q_u_i_r_e_d _f_o_r _C_o_x _P_r_o_p_o_r_t_i_o_n_a_l _H_a_z_a_r_d_s
+_R_e_g_r_e_s_s_i_o_n _w_i_t_h _T_w_o _C_o_v_a_r_i_a_t_e_s _f_o_r _E_p_i_d_e_m_i_o_l_o_g_i_c_a_l _S_t_u_d_i_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Calculate number of deaths required for Cox proportional hazards
+     regression with two covariates for epidemiological Studies. The
+     covariate of interest should be a binary variable. The other
+     covariate can be either binary or non-binary. The formula takes
+     into account competing risks and the correlation between the two
+     covariates. Some parameters will be estimated based on a pilot
+     data set.
+
+_U_s_a_g_e:
+
+     numDEpi(X1, 
+             X2, 
+             power, 
+             theta, 
+             alpha = 0.05)
+     
+_A_r_g_u_m_e_n_t_s:
+
+      X1: numeric. a ‘nPilot’ by 1 vector, where ‘nPilot’ is the number
+          of subjects in the pilot data set. This vector records the
+          values of the covariate of interest for the ‘nPilot’ subjects
+          in the pilot study. ‘X1’ should be binary and take only two
+          possible values: zero and one.
+
+      X2: numeric. a ‘nPilot’ by 1 vector, where ‘nPilot’ is the number
+          of subjects in the pilot study. This vector records the
+          values of the second covariate for the ‘nPilot’ subjects in
+          the pilot study. ‘X2’ can be binary or non-binary.
+
+   power: numeric. the postulated power.
+
+   theta: numeric. postulated hazard ratio
+
+   alpha: numeric. type I error rate.
+
+_D_e_t_a_i_l_s:
+
+     This is an implementation of the calculation of the number of
+     required deaths derived by Latouche et al. (2004) for the
+     following Cox proportional hazards regression in the
+     epidemiological studies:
+
+              h(t|x_1, x_2)=h_0(t)\exp(beta_1 x_1+beta_2 x_2),          
+     
+     where the covariate X_1 is of our interest. The covariate X_1
+     should be a binary variable taking two possible values: zero and
+     one, while the covariate X_2 can be binary or continuous.
+
+     Suppose we want to check if the hazard of X_1=1 is equal to the
+     hazard of X_1=0 or not. Equivalently, we want to check if the
+     hazard ratio of X_1=1 to X_1=0 is equal to 1 or is equal to
+     \exp(beta_1)=theta. Given the type I error rate alpha for a
+     two-sided test, the total number of deaths required to achieve a
+     power of 1-beta is
+
+     D=\frac{(z_{1-alpha/2}+z_{1-beta})^2}{
+     [\log(theta)]^2 p (1-p) (1-rho^2),
+     }
+     
+     where z_{a} is the 100 a-th percentile of the standard normal
+     distribution,
+
+       rho=corr(X_1, X_2)=(p_1-p_0)\times sqrt{\frac{q(1-q)}{p(1-p)}},  
+     
+     and p=Pr(X_1=1), q=Pr(X_2=1), p_0=Pr(X_1=1|X_2=0), and
+     p_1=Pr(X_1=1 | X_2=1).
+
+     p and rho will be estimated from a pilot data set.
+
+_V_a_l_u_e:
+
+       D: the number of deaths required to achieve the desired power
+          with given type I error rate.
+
+       p: proportion of subjects taking X_1=1.
+
+    rho2: square of the correlation between X_1 and X_2.
+
+_N_o_t_e:
+
+     (1) The formula can be used to calculate power for a randomized
+     trial study by setting ‘rho2=0’.
+
+     (2) When ‘rho2=0’, the formula derived by Latouche et al. (2004)
+     looks the same as that derived by Schoenfeld (1983). Latouche et
+     al. (2004) pointed out that in this situation, the interpretations
+     are different hence the two formulae are actually different. In
+     Latouched et al. (2004), the hazard ratio theta measures the
+     difference of effect of a covariate at two different levels on the
+     subdistribution hazard for a particular failure, while in
+     Schoenfeld (1983), the hazard ratio theta measures the difference
+     of effect on the cause-specific hazard.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Schoenfeld DA. (1983). Sample-size formula for the
+     proportional-hazards regression model. _Biometrics_. 39:499-503.
+
+     Latouche A., Porcher R. and Chevret S. (2004). Sample size formula
+     for proportional hazards modelling of competing risks. _Statistics
+     in Medicine_. 23:3263-3274.
+
+_S_e_e _A_l_s_o:
+
+     ‘numDEpi.default’
+
+_E_x_a_m_p_l_e_s:
+
+       # generate a toy pilot data set
+       X1 <- c(rep(1, 39), rep(0, 61))
+       set.seed(123456)
+       X2 <- sample(c(0, 1), 100, replace = TRUE)
+       res <- numDEpi(X1 = X1, 
+                      X2 = X2, 
+                      power = 0.8, 
+                      theta = 2, 
+                      alpha = 0.05)
+       print(res)
+     
+       # proportion of subjects died of the disease of interest.
+       psi <- 0.505
+     
+       # total number of subjects required to achieve the desired power
+       ceiling(res$D / psi)
+     
+

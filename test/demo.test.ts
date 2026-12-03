@@ -43,7 +43,8 @@ const names = Object.keys(scope);
  * A name may stay here only while it is new: it must appear in CHANGELOG.md's Unreleased section and in no released one
  */
 const NOT_IN_DEMO_YET: string[] = ["coxphResiduals", "multiclassRoc", "smoothRoc", "ciCoords", "ph2single", "logTOST", "wilcoxTOST", "blandAltmanRegression", "blandAltmanRepeated",
-  "gsdesignNormal", "gsdesignBinomial", "gsdesignSurvival"];
+  "gsdesignNormal", "gsdesignBinomial", "gsdesignSurvival", "powerEpiInt", "ssizeEpiInt", "powerStratify", "ssizeStratify", "ssizePaired2x2",
+  "epiSssimpleestb", "epiSssimpleestc"];
 
 /**
  * Exports that have no demo example: they return no value to compare with R's (an example evaluates to numbers).

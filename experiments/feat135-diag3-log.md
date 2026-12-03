@@ -56,3 +56,34 @@ times. This time the neighbourhoods were read from designed inputs, then a candi
    (ignored), a missing marker (note "1 records with missing values dropped."), constant marker, method "nne" (NA).
 10. `oracle/survivalrocnne.R` → `survivalRocNne` (109 cases) and the implementation (`nneSurvivals` in
     src/htest/timeROC.ts): all cases at once to 1e-13 (the cut value −0 of a rounded marker compared as 0).
+
+## 2026-12-03 Sample size and power: powerSurvEpi's interaction, stratified and pilot forms, McNemar, epiR
+
+11. `feat135-diag3-help2.R` (`.txt`): help of epi.sscompb, sscompc, sssimpleestb, sssimpleestc, sscohortc, sscc,
+    ssxsectn and of powerSurvEpi's power.stratify, ssize.stratify, powerEpiInt.default0/1, powerEpiInt2,
+    ssizeEpiInt.default0/1, ssizeEpiInt2, powerCT, ssizeCT, powerEpi, ssizeEpi, numDEpi (formulas in the helps).
+12. `feat135-diag3-power1.R` (`.txt`; the first run, with a McNemar loop of 670 exact powers on amd64, was stopped after
+    six minutes and rerun without it on arm64): epiR simpleestb matched Humphry's formula with n / (1 + n / N) at once;
+    simpleestc matched Levy and Lemeshow's z² N σ² / (z² σ² + (N − 1) ε²) with N (not the help's n / (1 + n / N): 3.364
+    against 3.223 for N = 20), and without N it is 3.4e-6 below z² σ² / ε² (later: N = 1e7 to 1e-14). sscompb: the
+    total is (z_α √(πt(1 − πt)) + z_β √(πc(1 − πc)))² / Δ² (one proportion known), r does not enter the total, the
+    split is n.treat = total / (1 + r) (reversed against the help), the power mode ignores r, design and N; sscompc's
+    N case splits oddly (both groups 22.26 with r = 0.5): both left out (behaviour doc, Choice 1). Interaction: all six
+    functions by the help's formulas at once (Int2's power equals default1's). Stratify: the help's formula with a
+    one-sided z gives 146 and 439/712; power.stratify's values are points of the plateau or its bounds (0.001, 0.999).
+    Pilot Epi: p, cor(X1, X2)², mean(failureFlag) at once; numDEpi has no failureFlag (R: unused argument).
+13. Pilot CT on Oph: mat.event and mat.lambda read: lambda = events / at risk, delta = censored / (at risk − events),
+    A, B, C the earlier products, D, E, pC, pE (all to 1e-16). On the fixture's small data (a censoring at the
+    first control time) R's lambda_1 was 0.2 where events / at risk = 0.1.
+14. `feat135-diag3-pilotct1.R` (`.txt`): designed pilots: lambda_1 = (d_1 + c_1) / n_1 in every case with censorings at
+    the first time (0.5, 0.6, 1/3), d_i / n_i afterwards (also with censorings at later times), independent of the
+    experimental group and of where the first time is. delta as before.
+15. `oracle/powersurvepi2.R` (35 cases), `oracle/episimpleest.R` (28), `oracle/sspaired2x2.R` (7 power sequences, 2 min
+    20 s on arm64). First comparison: all at once except the formula-inverse check of powerStratify at n = 50 (ceil of
+    50.000000001: the test now brackets the power) and n = 5000 (power 1).
+16. ssPaired2x2's errbound = 0 case (pb 0.3, pc 0.1) differed from rStats.js by up to 0.087; `feat135-diag3-mcnemar1.R`
+    (`.txt`): R's errbound = 0 is wrong when pb > pc (the mirror pb 0.1, pc 0.3 with errbound 0, and errbound 1e-12, agree
+    with the default and with rStats.js).
+17. ssizePaired2x2's first version also returned the smallest n from which the power stays above the target, scanning
+    to nmax (9 s for nmax 2000): dropped; the TSDoc's saw-tooth example was replaced by one read from the powers (pb
+    0.3, pc 0.6, n = 7 and 8), as pb 0.1, pc 0.3 is monotone up to n = 120.
