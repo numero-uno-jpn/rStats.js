@@ -1,0 +1,249 @@
+// 1.35.0 against R's metafor 5.2.1 (R 4.6.2): the remaining parts of metafor: rma's estimators PMM, GENQ and GENQM
+// with user weights, ... (test/fixtures/metafor135.json from oracle/metafor135.R; the behaviour in
+// experiments/feat135-metafor-log.md and oracle/meta127-behaviour.md, "1.35.0").
+//
+// Tolerances: the closed forms (GENQ, the weighted coefficients, the sandwich) to 1e-12; the root searches (PMM,
+// GENQM, the intervals) were run in R with control tol 1e-12 or 1e-13, so to 1e-9 (R's uniroot stops within its
+// tolerance of the root; rStats.js solves to 1e-14).
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { confintRma, predictRma, regtest, rma, robustRma, type RmaResult } from "../src/entries/tests.js";
+import { baujatPlotData, forestPlotData } from "../src/entries/plot.js";
+import { qchisq } from "../src/index.js";
+import { genqParts, genqRoots, pWeightedChisq } from "../src/meta/genq.js";
+import { symmetricEigen } from "../src/random/mvrnorm.js";
+
+const fx = JSON.parse(readFileSync(new URL("./fixtures/metafor135.json", import.meta.url), "utf8")) as Record<string, any>;
+const num = (v: unknown): number => (v === null || v === "NA" ? NaN : v === "Inf" ? Infinity : v === "-Inf" ? -Infinity : Number(v));
+const arr = (v: unknown): number[] => ([] as unknown[]).concat(v as unknown[]).flat(3).map(num);
+/** max |a - b| / max(floor, |b|), NaN pairs equal */
+function rel(a: number | readonly number[], b: unknown, floor = 1e-300): number {
+  const x = ([] as number[]).concat(a as number[]), y = arr(b);
+  expect(x.length).toBe(y.length);
+  return Math.max(0, ...x.map((v, i) => (Number.isNaN(v) && Number.isNaN(y[i]!) ? 0 : Math.abs(v - y[i]!) / Math.max(floor, Math.abs(y[i]!)))));
+}
+const B = fx.est1.bcg;
+const yi: number[] = B.yi, vi: number[] = B.vi, n: number[] = B.n, ablat: number[] = B.ablat;
+const mods = { rows: ablat.map((x) => [x]) };
+const beta = (f: RmaResult): number[] => f.beta.rows.map((r) => r[0]!);
+/** P(Q_a <= q_obs | tau2) of a weighted fit, from the eigenvalues of S^(1/2) P_a S^(1/2) */
+function genqCdfAt(f: RmaResult, t2: number): number {
+  const { q, P, rank } = genqParts(f.yi, f.mods, f.weights!);
+  const s = f.vi.map((v) => Math.sqrt(v + t2));
+  const lam = symmetricEigen(P.map((r, i) => r.map((z, j) => s[i]! * z * s[j]!))).values.sort((a, b) => b - a).slice(0, rank);
+  return pWeightedChisq(q, lam);
+}
+
+/** The fit's fields against R's (`info()` of the experiments); se.tau2 unless `seTau2` is false (D0667: PM and PMM). */
+function check(name: string, f: RmaResult, r: any, tol: number, opts: { seTau2?: boolean; floor?: number } = {}): void {
+  expect(r.error, `${name}: R's result is not an error`).toBeUndefined();
+  const fl = opts.floor ?? 1e-300;
+  expect(rel(beta(f), r.beta, fl), `${name} beta`).toBeLessThan(tol);
+  for (const k of ["se", "ci.lb", "ci.ub"] as const) if (r[k] !== undefined) expect(rel(f[k] as number, r[k], fl), `${name} ${k}`).toBeLessThan(tol);
+  if (r.zval !== undefined) expect(rel(f.zval as number, r.zval, 1), `${name} zval`).toBeLessThan(tol);
+  if (r.pval !== undefined) expect(rel(f.pval as number, r.pval, 1e-300), `${name} pval`).toBeLessThan(tol * 10);
+  expect(rel(f.tau2, r.tau2, 1e-300), `${name} tau2`).toBeLessThan(tol);
+  if (opts.seTau2 !== false && r["se.tau2"] !== null) expect(rel(f["se.tau2"], r["se.tau2"], fl), `${name} se.tau2`).toBeLessThan(tol);
+  for (const k of ["QE", "QM", "I2", "H2"] as const) if (r[k] !== undefined && r[k] !== null) expect(rel(f[k], r[k], 1), `${name} ${k}`).toBeLessThan(tol);
+  if (r.R2 !== undefined && r.R2 !== null) expect(rel(f.R2!, r.R2, 1), `${name} R2`).toBeLessThan(tol);
+  if (r.k !== undefined) expect(f.k).toBe(r.k);
+}
+
+describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
+  const E1 = fx.est1, E2 = fx.est2, E3 = fx.est3;
+  it("PMM, GENQ and GENQM on bcg, with and without a moderator", () => {
+    check("PMMtight", rma(yi, vi, { method: "PMM" }), E1.PMMtight, 1e-9, { seTau2: false });
+    check("PMMw", rma(yi, vi, { method: "PMM", weights: n }), E1.PMMw, 1e-9, { seTau2: false });
+    // (est1's PMMmods is the fit without weights: the name was reused in the script; experiment 3 has the weighted one)
+    check("PMMmods", rma(yi, vi, { method: "PMM", mods }), E1.PMMmods, 1e-9, { seTau2: false });
+    check("pmmModsW", rma(yi, vi, { method: "PMM", mods: "~ ablat", data: { ablat }, weights: n }), E3.pmmModsW, 1e-9, { seTau2: false });
+    check("GENQw", rma(yi, vi, { method: "GENQ", weights: n }), E1.GENQw, 1e-12);
+    check("GENQmods", rma(yi, vi, { method: "GENQ", weights: n, mods }), E1.GENQmods, 1e-12);
+    check("GENQMw", rma(yi, vi, { method: "GENQM", weights: n }), E1.GENQMw, 1e-9);
+    check("GENQMmods", rma(yi, vi, { method: "GENQM", weights: n, mods }), E1.GENQMmods, 1e-9);
+    check("genqmModsW", rma(yi, vi, { method: "GENQM", weights: n, mods }), E3.genqmModsW, 1e-9);
+    // GENQ with the weights 1/vi is DL, with 1 HE (the coefficients with those weights)
+    check("GENQdl", rma(yi, vi, { method: "GENQ", weights: vi.map((v) => 1 / v) }), E1.GENQdl, 1e-12);
+    check("GENQhe", rma(yi, vi, { method: "GENQ", weights: vi.map(() => 1) }), E1.GENQhe, 1e-12);
+    check("GENQMdl", rma(yi, vi, { method: "GENQM", weights: vi.map((v) => 1 / v) }), E1.GENQMdl, 1e-9);
+    expect(rel(rma(yi, vi, { method: "GENQ", weights: vi.map((v) => 1 / v) }).tau2, E1.DL.tau2)).toBeLessThan(1e-13);
+  });
+  it("user weights with the other estimators and the tests", () => {
+    check("REMLw", rma(yi, vi, { weights: n }), E1.REMLw, 1e-12);
+    check("DLw", rma(yi, vi, { method: "DL", weights: n }), E1.DLw, 1e-12);
+    check("EEw", rma(yi, vi, { method: "EE", weights: n }), E1.EEw, 1e-12);
+    check("PMw", rma(yi, vi, { method: "PM", weights: n }), E1.PMw, 1e-9, { seTau2: false });
+    check("remlModsW", rma(yi, vi, { mods, weights: n }), E3.remlModsW, 1e-9);
+    check("pmModsW", rma(yi, vi, { method: "PM", mods, weights: n }), E3.pmModsW, 1e-9, { seTau2: false });
+    check("knhaW", rma(yi, vi, { method: "GENQ", weights: n, mods, test: "knha" }), E2.knhaW, 1e-11);
+    check("tW", rma(yi, vi, { method: "GENQ", weights: n, mods, test: "t" }), E2.tW, 1e-12);
+    check("knhaPMM", rma(yi, vi, { method: "PMM", test: "knha" }), E2.knhaPMM, 1e-9, { seTau2: false });
+    check("knhaREMLw", rma(yi, vi, { weights: n, test: "knha" }), E2.knhaREMLw, 1e-9);
+    // a weight 0: the estimate takes no part (R's fit equals the fit without the study)
+    check("w0", rma(yi, vi, { method: "GENQ", weights: [0, ...n.slice(1)] }), { ...E2.w0, k: 13 }, 1e-12);
+    const p = predictRma(rma(yi, vi, { method: "GENQ", weights: n, mods }), { newmods: [10, 40] });
+    for (const k of ["pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub"] as const) expect(rel(p[k] as number[], E2.predW[k]), k).toBeLessThan(1e-12);
+  });
+  it("the boundaries: tau2 0, two and three studies, one study, ties", () => {
+    const S = E2.small, M = E2.mid;
+    check("smallPMM", rma(S.yi, S.vi, { method: "PMM" }), E2.smallPMM, 1e-12, { seTau2: false });
+    check("smallGENQ", rma(S.yi, S.vi, { method: "GENQ", weights: S.vi.map((v: number) => 1 / v) }), E2.smallGENQ, 1e-12);
+    check("smallGENQM", rma(S.yi, S.vi, { method: "GENQM", weights: S.vi.map((v: number) => 1 / v) }), E2.smallGENQM, 1e-12);
+    check("midPMM", rma(M.yi, M.vi, { method: "PMM" }), E2.midPMM, 1e-9, { seTau2: false });
+    check("midGENQ", rma(M.yi, M.vi, { method: "GENQ", weights: M.vi.map(() => 1) }), E2.midGENQ, 1e-12);
+    check("midGENQM", rma(M.yi, M.vi, { method: "GENQM", weights: M.vi.map(() => 1) }), E2.midGENQM, 1e-9);
+    check("two", rma([0.1, 0.5], [0.01, 0.02], { method: "PMM" }), E2.two, 1e-9, { seTau2: false });
+    check("twoGENQM", rma([0.1, 0.5], [0.01, 0.02], { method: "GENQM", weights: [1, 2] }), E2.twoGENQM, 1e-9);
+    check("three", rma([0.1, 0.5, 0.9], [0.01, 0.02, 0.015], { mods: [1, 2, 4], method: "GENQM", weights: [1, 2, 1] }), E2.three, 1e-9);
+    check("one", rma([0.1], [0.01], { method: "PMM" }), E2.one, 1e-12);
+    check("oneG", rma([0.1], [0.01], { method: "GENQ", weights: [2] }), E2.oneG, 1e-12);
+    const tv = [0.01, 0.02, 0.03, 0.01, 0.02, 0.03];
+    check("ties", rma(tv.map(() => 0.3), tv, { method: "GENQM", weights: [1, 2, 3, 4, 5, 6] }), E3.ties, 1e-12);
+    check("tiesPMM", rma(tv.map(() => 0.3), tv, { method: "PMM" }), E3.tiesPMM, 1e-12, { seTau2: false });
+    // one or two positive weights: GENQM's Q_a has 0 (tau2 0, se NaN as R's NA) or 1 df
+    check("wOneLeft", rma(yi, vi, { method: "GENQM", weights: [1, ...Array(12).fill(0)] }), E3.wOneLeft, 1e-12);
+    // two positive weights: Q_a = lambda chi2_1 with lambda = (a1 a2 / (a1 + a2)) (v1 + v2 + 2 tau2), so GENQM solves
+    // lambda qchisq(0.5, 1) = Q_a in closed form: 0.272 (R: 0, NEW-metafor-3; R's GENQ is 0 there, Q_a below its mean)
+    const two = rma(yi, vi, { method: "GENQM", weights: [1, 2, ...Array(11).fill(0)] });
+    const b2 = (yi[0]! + 2 * yi[1]!) / 3, q2 = (yi[0]! - b2) ** 2 + 2 * (yi[1]! - b2) ** 2;
+    expect(rel(two.tau2, ((q2 / qchisq(0.5, 1)) * 1.5 - vi[0]! - vi[1]!) / 2)).toBeLessThan(1e-12);
+    expect(E3.wTwoLeft.tau2).toBe(0);
+    check("wTwoLeft GENQ", rma(yi, vi, { method: "GENQ", weights: [1, 2, ...Array(11).fill(0)] }), E3.wTwoLeft, 1e-12, { seTau2: false });
+  });
+  it("R's errors", () => {
+    expect(() => rma(yi, vi, { method: "GENQ" })).toThrow("Must specify the 'weights' argument when method='GENQ'.");
+    expect(() => rma(yi, vi, { method: "GENQM" })).toThrow("Must specify the 'weights' argument when method='GENQM'.");
+    expect(E1.GENQ.error).toContain("Must specify the 'weights' argument when method='GENQ'.");
+    expect(() => rma(yi, vi, { method: "GENQ", weights: [-1, ...n.slice(1)] })).toThrow("Negative weights are not allowed.");
+    expect(E2.wneg.error).toContain("Negative weights are not allowed.");
+    expect(() => rma(yi, vi, { method: "GENQ", weights: n.slice(1) })).toThrow("Length of 'yi' and 'weights' are not the same.");
+    expect(E2.wShort.error).toContain("Length of 'yi' and 'weights' are not the same.");
+    expect(() => rma(yi, vi, { method: "GENQ", weights: n.map(() => 0) })).toThrow("Model matrix is not full rank.");
+    expect(E3.wAllZero.error).toContain("singular");
+    // NaN: an error, as in yi and vi (R leaves the study out: est2's wNA)
+    expect(() => rma(yi, vi, { method: "GENQ", weights: [NaN, ...n.slice(1)] })).toThrow("NA/NaN/Inf");
+  });
+  it("confint: the generalized Q interval (default for GENQ and GENQM), QP and PL with weights", () => {
+    const C = E3.ci;
+    const ci = (f: RmaResult, o: Parameters<typeof confintRma>[1] = {}) => confintRma(f, o);
+    const chk = (name: string, r: ReturnType<typeof confintRma>, tol = 1e-9): void => {
+      const R = C[name];
+      expect(R.error, name).toBeUndefined();
+      const ours = r.random.rows.flatMap((x) => [x.estimate, x["ci.lb"], x["ci.ub"]]);
+      // R's matrix is column-major in the JSON (rows of [estimate, ci.lb, ci.ub])
+      expect(rel(ours, R.random, 1e-300), name).toBeLessThan(tol);
+      expect(r["ci.null"], `${name} ci.null`).toBe(R["ci.null"]);
+    };
+    const fq = rma(yi, vi, { method: "GENQ", weights: n });
+    // the generalized Q interval: rStats.js's bounds are the roots (P(Q_a <= q_obs) = 0.975 and 0.025 to 1e-12, checked
+    // with an independent Imhof integral in the log); R's differ by up to 1e-3 relative also with control tol 1e-13
+    // (NEW-metafor-1: R's cdf or root search is less accurate in the tails; its GENQM estimate, the median, agrees to
+    // 1e-12)
+    const genq = (name: string, r: ReturnType<typeof confintRma>, rtol: number): void => {
+      const R = C[name];
+      expect(rel(r.random.rows.flatMap((x) => [x.estimate, x["ci.lb"], x["ci.ub"]]), R.random, 1e-300), name).toBeLessThan(rtol);
+      expect(r["ci.null"]).toBe(R["ci.null"]);
+    };
+    genq("genq", ci(fq), 2e-3);
+    genq("genqm", ci(rma(yi, vi, { method: "GENQM", weights: n })), 2e-3);
+    genq("genqMods", ci(rma(yi, vi, { method: "GENQ", weights: n, mods })), 2e-3);
+    genq("genqMods90", ci(rma(yi, vi, { method: "GENQ", weights: n, mods }), { level: 90 }), 2e-3);
+    for (const [f, lv] of [[fq, 95], [rma(yi, vi, { method: "GENQ", weights: n, mods }), 90]] as const) {
+      const r = ci(f, { level: lv }).random.rows[0]!;
+      const [lo, hi] = genqRoots(f.yi, f.vi, f.mods, f.weights!, [1 - (1 - lv / 100) / 2, (1 - lv / 100) / 2]);
+      expect([r["ci.lb"], r["ci.ub"]]).toEqual([lo, hi]);
+      for (const [t, target] of [[lo!, 1 - (1 - lv / 100) / 2], [hi!, (1 - lv / 100) / 2]] as const) expect(Math.abs(genqCdfAt(f, t) - target)).toBeLessThan(1e-12);
+    }
+    chk("genqQP", ci(fq, { type: "QP" }));
+    chk("genqPL", ci(fq, { type: "PL" }), 1e-7);
+    chk("pmm", ci(rma(yi, vi, { method: "PMM" })));
+    chk("pmmMods", ci(rma(yi, vi, { method: "PMM", mods })));
+    chk("pmmPL", ci(rma(yi, vi, { method: "PMM" }), { type: "PL" }), 1e-7);
+    chk("remlW", ci(rma(yi, vi, { weights: n })));
+    chk("remlWPL", ci(rma(yi, vi, { weights: n }), { type: "PL" }), 1e-7);
+    chk("mlWPL", ci(rma(yi, vi, { method: "ML", weights: n }), { type: "PL" }), 1e-7);
+    chk("dlWPL", ci(rma(yi, vi, { method: "DL", weights: n }), { type: "PL" }), 1e-7);
+    for (const f of [rma(yi, vi), rma(yi, vi, { weights: n })]) expect(() => ci(f, { type: "GENQ" })).toThrow('Model must be fitted with method="GENQ" or method="GENQM" to use this option.');
+    expect(C.remlGENQ.error).toBe('Model must be fitted with method="GENQ" or method="GENQM" to use this option.');
+    expect(C.remlWGENQ.error).toBe(C.remlGENQ.error);
+  });
+  it("the functions taking a weighted fit: robust, the forest weights, baujat, regtest", () => {
+    const rb = (name: string, r: ReturnType<typeof robustRma>): void => {
+      const R = E3[name];
+      for (const k of ["beta", "se", "zval", "pval", "ci.lb", "ci.ub"] as const) expect(rel(r[k], R[k], 1e-300), `${name} ${k}`).toBeLessThan(1e-9);
+      expect(rel(r.QM, R.QM, 1e-300)).toBeLessThan(1e-9);
+    };
+    const cl7 = Array.from({ length: 13 }, (_, i) => (i % 7) + 1), cl5 = Array.from({ length: 13 }, (_, i) => (i % 5) + 1);
+    rb("robust", robustRma(rma(yi, vi, { method: "GENQ", weights: n, mods }), cl7));
+    rb("robustNoAdj", robustRma(rma(yi, vi, { method: "GENQM", weights: n }), cl5, { adjust: false }));
+    const w = forestPlotData(rma(yi, vi, { method: "GENQ", weights: n })).layers.studies.map((s) => s.weight);
+    expect(rel(w, E3.weightsPct, 1)).toBeLessThan(1e-13);
+    const bj = baujatPlotData(rma(yi, vi, { method: "GENQ", weights: n }));
+    expect(rel(bj.layers.studies.map((s) => s.x), E3.baujat.x, 1e-6)).toBeLessThan(1e-11);
+    expect(rel(bj.layers.studies.map((s) => s.y), E3.baujat.y, 1e-6)).toBeLessThan(1e-9);
+    const rt = regtest(rma(yi, vi, { method: "GENQ", weights: n }));
+    expect(rel(rt.zval, E3.regtest.zval)).toBeLessThan(1e-12);
+    expect(rel(rt.pval, E3.regtest.pval)).toBeLessThan(1e-12);
+    const rp = regtest(rma(yi, vi, { method: "PMM" }));
+    expect(rel(rp.zval, E3.regtestPMM.zval)).toBeLessThan(1e-9);
+  });
+  it("scales, shifts and many studies (R fails at 1e+-150 / 1e+-300: invariance there)", () => {
+    const up = (c: number, d: number, o: Parameters<typeof rma>[2]) => rma(yi.map((y) => y * c), vi.map((v) => v * d), o);
+    const base = rma(yi, vi, { method: "GENQM", weights: n }), bq = rma(yi, vi, { method: "GENQ", weights: n }), bp = rma(yi, vi, { method: "PMM" });
+    for (const [c, d] of [[1e150, 1e300], [1e-150, 1e-300]] as const) {
+      for (const [f, b] of [[up(c, d, { method: "GENQM", weights: n }), base], [up(c, d, { method: "GENQ", weights: n }), bq], [up(c, d, { method: "PMM" }), bp]] as const) {
+        expect(rel(beta(f)[0]! / c, beta(b)[0]!)).toBeLessThan(1e-12);
+        expect(rel(f.tau2 / d, b.tau2)).toBeLessThan(1e-9);
+        expect(rel((f.se as number) / c, b.se as number)).toBeLessThan(1e-9);
+        expect(rel(f["se.tau2"] / d, b["se.tau2"])).toBeLessThan(1e-9);
+      }
+    }
+    // R where it is right: the scaled-up GENQ and GENQM (tau2 and beta; R's se.tau2 is NA there)
+    check("scaleUp", up(1e150, 1e300, { method: "GENQM", weights: n }), { ...E3.scaleUp, "se.tau2": null }, 1e-9);
+    check("genqUp", up(1e150, 1e300, { method: "GENQ", weights: n }), { ...E3.genqUp, "se.tau2": null }, 1e-12);
+    check("genqDown", up(1e-150, 1e-300, { method: "GENQ", weights: n }), { ...E3.genqDown, "se.tau2": null }, 1e-12);
+    // weights scaled by 1e+-200: the same fit (R's se.tau2 NA)
+    check("wBig", rma(yi, vi, { method: "GENQM", weights: n.map((x) => x * 1e200) }), { ...E3.wBig, "se.tau2": null }, 1e-9);
+    check("wSmall", rma(yi, vi, { method: "GENQM", weights: n.map((x) => x * 1e-200) }), { ...E3.wSmall, "se.tau2": null }, 1e-9);
+    expect(rel(rma(yi, vi, { method: "GENQM", weights: n.map((x) => x * 1e200) })["se.tau2"], E1.GENQMw["se.tau2"])).toBeLessThan(1e-9);
+    check("shift", rma(yi.map((y) => y + 1e8), vi, { method: "GENQ", weights: n }), E3.shift, 1e-8);
+    check("modBig", rma(yi, vi, { method: "GENQ", weights: n, mods: { rows: ablat.map((x) => [x * 1e150]) } }), E3.modBig, 1e-12);
+    // ablat + 1e8: R's "Model matrix not of full rank"; rStats.js fits (the same tau2 and slope as without the shift)
+    const sh = rma(yi, vi, { method: "GENQM", weights: n, mods: { rows: ablat.map((x) => [x + 1e8]) } });
+    expect(E3.modShift.error).toContain("not of full rank");
+    expect(rel(sh.tau2, E3.genqmModsW.tau2)).toBeLessThan(1e-8);
+    expect(rel(beta(sh)[1]!, E3.genqmModsW.beta[1])).toBeLessThan(1e-8);
+    const Mn = E3.many;
+    check("manyPMM", rma(Mn.yi, Mn.vi, { method: "PMM" }), E3.manyPMM, 1e-9, { seTau2: false });
+  });
+  it("where R's distribution of Q_a fails: a weight 0 or 1e-9, k = 200 (NEW-metafor-3), and R's GENQ intervals (NEW-metafor-1; experiment 4)", () => {
+    const E4 = fx.est4;
+    // two studies with Q_a between the median and the mean at tau2 = 0: GENQM 0.0097 and GENQ 0 (as R)
+    expect(rel(rma([0.1, 0.25], [0.01, 0.02], { method: "GENQM", weights: [1, 2] }).tau2, E4.two[0])).toBeLessThan(1e-9);
+    expect(rma([0.1, 0.25], [0.01, 0.02], { method: "GENQ", weights: [1, 2] }).tau2).toBe(E4.two[1]);
+    // a third study with weight 0 takes no part (R: 0), with weight 1e-9 nearly none (R: 0)
+    expect(arr(E4.twoZero)).toEqual([0]);
+    expect(arr(E4.three)).toEqual([0]);
+    expect(rel(rma([0.1, 0.25, 0.3], [0.01, 0.02, 0.03], { method: "GENQM", weights: [1, 2, 0] }).tau2, E4.two[0])).toBeLessThan(1e-9);
+    expect(rel(rma([0.1, 0.25, 0.3], [0.01, 0.02, 0.03], { method: "GENQM", weights: [1, 2, 1e-9] }).tau2, E4.two[0])).toBeLessThan(1e-3);
+    // the first k of the 200 studies: GENQM and GENQ as R; R's GENQ interval within 1e-2 (NEW-metafor-1), rStats.js's
+    // the roots
+    const Mn = fx.est3.many;
+    for (const m of [25, 50, 100, 150]) {
+      const y = Mn.yi.slice(0, m), v = Mn.vi.slice(0, m), w = Mn.w.slice(0, m), R = E4[`k${m}`];
+      expect(rel(rma(y, v, { method: "GENQM", weights: w }).tau2, R.genqm), `k${m} GENQM`).toBeLessThan(1e-9);
+      const q = rma(y, v, { method: "GENQ", weights: w });
+      expect(rel(q.tau2, R.genq), `k${m} GENQ`).toBeLessThan(1e-12);
+      const c = confintRma(q).random.rows[0]!;
+      expect(rel([c["ci.lb"], c["ci.ub"]], R.ci.slice(1), 1e-300), `k${m} interval`).toBeLessThan(1e-2);
+      if (c["ci.lb"] > 0) expect(Math.abs(genqCdfAt(q, c["ci.lb"]) - 0.975)).toBeLessThan(1e-12);
+      expect(Math.abs(genqCdfAt(q, c["ci.ub"]) - 0.025)).toBeLessThan(1e-12);
+    }
+    // k = 200: R's GENQM is 0 and its interval empty although GENQ is 0.049; rStats.js's GENQM solves P(Q_a <= q) = 1/2
+    const g = rma(Mn.yi, Mn.vi, { method: "GENQM", weights: Mn.w });
+    expect(fx.est3.manyGENQM.tau2).toBe(0);
+    expect(fx.est3.manyCI["ci.null"]).toBe(true);
+    expect(g.tau2).toBeGreaterThan(0.04);
+    expect(Math.abs(genqCdfAt(g, g.tau2) - 0.5)).toBeLessThan(1e-12);
+  }, 20000);
+});

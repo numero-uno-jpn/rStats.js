@@ -117,7 +117,8 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
     const f = fit as RmaResult;
     k = f.yi.length; y = f.yi; X = f.mods; level = f.level;
     names = Array.isArray(f.beta.rowNames) ? f.beta.rowNames : f.beta.rowNames === null ? X[0]!.map((_, j) => String(j + 1)) : [f.beta.rowNames];
-    const w = f.vi.map((v) => 1 / (v + f.tau2));
+    // the user's weights of a weighted fit (the coefficients' weights; 1.35.0), else 1/(vi + tau2)
+    const w = f.weights ?? f.vi.map((v) => 1 / (v + f.tau2));
     W = (i, j) => (i === j ? w[i]! : 0);
     const p = X[0]!.length;
     const XWX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => X.reduce((s, r, i) => s + r[a]! * w[i]! * r[b]!, 0)));
