@@ -909,6 +909,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `coxme::anova.coxme()` | `coxmeAnova` | Analysis of deviance of coxme fits. |
 | `lme4::anova()` | `glmerAnova` | The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by `glmer`, or, given an array of fits, the likelihood-ratio comparison of the models. |
 | `lmerTest::anova()` | `lmerAnova` | The ANOVA table of a linear mixed model fitted by `lmer`, with Satterthwaite's denominator degrees of freedom (lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's `anova()` of several fits). |
+| `lme4::bootMer()` | `bootMerGlmer` | The parametric bootstrap of a generalized linear mixed-model fit. |
+| `lme4::bootMer()` | `bootMerLmer` | The parametric bootstrap of a linear mixed-model fit. |
 | `ordinal::clmm()` | `clmm` | Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs \| group)`, by the Laplace approximation or Gauss-Hermite quadrature. |
 | `lme4::confint.merMod()` | `confintGlmer` | Confidence intervals for a generalized linear mixed-model fit. |
 | `lme4::confint.merMod()` | `confintLmer` | Confidence intervals for a linear mixed-model fit. |

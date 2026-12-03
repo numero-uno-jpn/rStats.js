@@ -43,6 +43,12 @@ export { simulateLmer, simulateGlmer, type MixedSimulateOptions, type MixedSimul
 
 export { confintLmer, confintGlmer, type MixedConfintOptions, type MixedConfintResult } from "../models/mixedConfint.js";
 
+// The parametric bootstrap (1.35.0)
+export {
+  bootMerLmer, bootMerGlmer,
+  type MixedBootOptions, type MixedBootResult, type MixedBootStatistic, type MixedBootType,
+} from "../models/mixedBoot.js";
+
 // Cumulative link mixed models (1.25.0)
 export {
   clmm, clmmSummary, clmmVcov, clmmPredict, clmmAnova,

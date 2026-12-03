@@ -909,9 +909,11 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `coxme::anova.coxme()` | `coxmeAnova` | coxme の当てはめの逸脱度分析: 1 つの当てはめでは固定項を順に足す表、複数では coxph・coxme の当てはめどうしの尤度比検定 |
 | `lme4::anova()` | `glmerAnova` | glmer の当てはめの固定効果の項の分散分析表 (逐次 Wald 統計量)、または glmer, lmer, glm の当てはめの尤度比検定による比較 |
 | `lmerTest::anova()` | `lmerAnova` | lmer の当てはめの Type III, II, I の分散分析表 (Satterthwaite の自由度による F 検定)、または複数の当てはめの尤度比検定による比較 |
+| `lme4::bootMer()` | `bootMerGlmer` | glmer の当てはめのパラメトリック・ブートストラップ (R と同じ乱数の流れでシミュレーションし、当てはめ直す) |
+| `lme4::bootMer()` | `bootMerLmer` | lmer の当てはめのパラメトリック・ブートストラップ (R と同じ乱数の流れでシミュレーションし、当てはめ直す) |
 | `ordinal::clmm()` | `clmm` | 累積リンク混合モデルの当てはめ: 変量効果 `(lhs \| group)` つきの累積リンクモデルを、ラプラス近似または Gauss-Hermite 求積で |
-| `lme4::confint.merMod()` | `confintGlmer` | glmer の当てはめの信頼区間 (プロファイル尤度または Wald) |
-| `lme4::confint.merMod()` | `confintLmer` | lmer の当てはめの信頼区間 (プロファイル尤度または Wald) |
+| `lme4::confint.merMod()` | `confintGlmer` | glmer の当てはめの信頼区間 (プロファイル尤度、Wald またはパラメトリック・ブートストラップ) |
+| `lme4::confint.merMod()` | `confintLmer` | lmer の当てはめの信頼区間 (プロファイル尤度、Wald またはパラメトリック・ブートストラップ) |
 | `lmerTest::contest()` | `lmerContest` | lmer の当てはめの固定効果の対比 L β = rhs の検定 (Satterthwaite の自由度による F 検定または t 検定) |
 | `coxme::coxme()` | `coxme` | 変量効果つきの Cox モデルの当てはめ: 変量切片・相関のある変量傾き・入れ子と交差の項・縮小の項、積分部分尤度のラプラス近似を分散について最大化 (R の疎な近似が既定) |
 | `lme4::glmer()` | `glmer` | Laplace 近似 (nAGQ = 1)、適応的 Gauss-Hermite 求積 (nAGQ = 2〜100) または罰則付き IRLS の固定効果 (nAGQ = 0) による一般化線形混合モデルの当てはめ |

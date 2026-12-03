@@ -1,0 +1,89 @@
+1. same RNG state after bootMer and simulate: TRUE 
+1. max |bootMer t - refit(simulate)|: 0 
+1. t0: 1527.5000000000007 49.510099951190284 37.260345443277302 
+          beta    sigma    sig01
+ [1,] 1539.688 48.44059 28.61138
+ [2,] 1537.712 48.58367 32.48570
+ [3,] 1509.638 51.65322 23.67996
+ [4,] 1495.328 52.13142 16.79566
+ [5,] 1538.390 42.94968 23.38307
+ [6,] 1546.820 42.53243 45.11708
+ [7,] 1525.664 47.79309 29.27668
+ [8,] 1497.618 45.08447 35.33258
+ [9,] 1494.910 54.15682 13.14619
+[10,] 1541.182 53.62288 14.30953
+1. bootFail: 0 
+Computing bootstrap confidence intervals ...
+Warning messages:
+1: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+2: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+3: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+Computing bootstrap confidence intervals ...
+Warning messages:
+1: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+2: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+3: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+2. set.seed vs seed=: TRUE 
+                 2.5 %     97.5 %
+.sig01        13.14619   45.11708
+.sigma        42.53243   54.15682
+(Intercept) 1494.90955 1546.82007
+Computing bootstrap confidence intervals ...
+
+4 message(s): boundary (singular) fit: see help('isSingular')
+
+2. perc 
+                 2.5 %     97.5 %
+.sig01         0.00000   55.07908
+.sigma        33.60661   62.20669
+(Intercept) 1481.14121 1564.79464
+   rows: 0 33.606610824204836 1481.1412101488536 | 55.079078543890247 62.206688289814082 1564.7946366837891 
+Computing bootstrap confidence intervals ...
+
+4 message(s): boundary (singular) fit: see help('isSingular')
+
+2. basic 
+                 2.5 %     97.5 %
+.sig01        19.44161   74.52069
+.sigma        36.81351   65.41359
+(Intercept) 1490.20536 1573.85879
+   rows: 19.441612342664357 36.813511612566487 1490.2053633162122 | 74.520690886554604 65.413589078175733 1573.8587898511478 
+Computing bootstrap confidence intervals ...
+
+4 message(s): boundary (singular) fit: see help('isSingular')
+
+2. norm 
+                 2.5 %     97.5 %
+.sig01        15.65908   70.50813
+.sigma        35.82058   65.13015
+(Intercept) 1485.92584 1563.81262
+   rows: 15.659078239560984 35.820581456171418 1485.9258362633086 | 70.508134428757046 65.130151744191764 1563.8126186057193 
+3. param 1 perc 0 55.079078543890247 | basic 19.441612342664357 74.520690886554604 | norm 15.659078239560984 70.508134428757046
+3. param 2 perc 33.606610824204836 62.206688289814082 | basic 36.813511612566487 65.413589078175733 | norm 35.820581456171418 65.130151744191764
+3. param 3 perc 1481.1412101488534 1564.7946366837891 | basic 1490.2053633162122 1573.858789851148 | norm 1485.9258362633086 1563.8126186057193
+Computing bootstrap confidence intervals ...
+Warning messages:
+1: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+2: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+3: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+4: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+5: In norm.inter(t, alpha) : extreme order statistics used as endpoints
+                 2.5 %     97.5 %
+.sig01       0.2539492  0.7263634
+(Intercept) -1.7362093 -1.0462366
+period2     -1.6111038 -0.7113246
+period3     -1.5281960 -0.5719859
+period4     -1.8503541 -1.0237170
+4. glmer same RNG: TRUE 
+4. glmer max |t - refit|: 0 
+          [,1]      [,2]       [,3]       [,4]      [,5]
+[1,] 0.2743609 -1.319654 -1.6111038 -1.5281960 -1.616035
+[2,] 0.3473967 -1.580986 -0.7113246 -0.9383185 -1.850354
+[3,] 0.6131093 -1.239858 -1.1462384 -0.5719859 -1.023717
+[4,] 0.7263634 -1.736209 -0.7381244 -0.9179216 -1.196851
+[5,] 0.2539492 -1.046237 -1.3441196 -1.3193364 -1.509612
+Computing bootstrap confidence intervals ...
+
+4 message(s): boundary (singular) fit: see help('isSingular')
+
+time Dyestuff nsim 50: 2.907 

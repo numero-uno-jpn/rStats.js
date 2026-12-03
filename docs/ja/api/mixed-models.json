@@ -1629,10 +1629,90 @@
     "en": "The standard deviations of the random effects, one per column.",
     "ja": "変量効果の標準偏差です。列ごとに 1 つあります。"
   },
+  "MixedBootOptions#summary": {
+    "hash": "d1e210ceeee4",
+    "en": "Options of {@link bootMerLmer} and {@link bootMerGlmer}.",
+    "ja": "{@link bootMerLmer} と {@link bootMerGlmer} のオプションです。"
+  },
+  "MixedBootOptions.nsim#summary": {
+    "hash": "e3d3efe81b21",
+    "en": "The number of bootstrap replicates (R's `nsim`, its B). Default 1, as R's.",
+    "ja": "ブートストラップの反復回数です (R の `nsim`、つまり B)。既定は R と同じく 1 です。"
+  },
+  "MixedBootOptions.reForm#summary": {
+    "hash": "b69a73bd6f9c",
+    "en": "The random-effects terms to condition on, as in {@link simulateLmer}: null (all), \"NA\" or \"~0\" (none), or a formula.",
+    "ja": "条件付けする変量効果の項です。{@link simulateLmer} と同じく、null (すべて)、\"NA\" または \"~0\" (なし)、または式を指定します。"
+  },
+  "MixedBootOptions.seed#summary": {
+    "hash": "0f8cc85cb831",
+    "en": "Set the shared R-compatible random stream before the simulations (R's `seed`). Null or omitted uses its current state.",
+    "ja": "シミュレーションの前に、R と互換性のある共有乱数ストリームを設定します (R の `seed`)。null または省略した場合は、現在の状態を使います。"
+  },
+  "MixedBootOptions.useU#summary": {
+    "hash": "7264033c6159",
+    "en": "Keep the fitted random effects and simulate only the responses (`true`), or draw new random effects (`false`,\nthe default). Cannot be combined with `reForm`. As in {@link simulateLmer}.",
+    "ja": "当てはめた変量効果をそのまま使って応答だけをシミュレーションするか (`true`)、新しい変量効果を生成するか (`false`、\n既定) です。`reForm` と同時には指定できません。{@link simulateLmer} と同じです。"
+  },
+  "MixedBootResult#summary": {
+    "hash": "17d647bb32eb",
+    "en": "Result of {@link bootMerLmer} and {@link bootMerGlmer} (R's `boot` object, its parts that matter here).",
+    "ja": "{@link bootMerLmer} と {@link bootMerGlmer} の結果です (R の `boot` オブジェクトのうち、ここで意味のある部分)。"
+  },
+  "MixedBootResult.failureMessages#summary": {
+    "hash": "78e502cb220c",
+    "en": "The messages of those errors, each once (R's `attr(, \"boot.fail.msgs\")`).",
+    "ja": "それらのエラーのメッセージです。各メッセージは 1 回ずつです (R の `attr(, \"boot.fail.msgs\")`)。"
+  },
+  "MixedBootResult.failures#summary": {
+    "hash": "598244e35c46",
+    "en": "The number of replicates whose refit or statistic threw (R's `attr(, \"bootFail\")`).",
+    "ja": "当てはめ直しまたは統計量がエラーになった反復の数です (R の `attr(, \"bootFail\")`)。"
+  },
+  "MixedBootResult.messages#summary": {
+    "hash": "03880089a6cc",
+    "en": "The messages of the refits with their counts, as R prints them: `\"4 message(s): boundary (singular) fit: ...\"`.",
+    "ja": "当てはめ直しのメッセージを、R が表示するとおり件数付きで並べたものです: `\"4 message(s): boundary (singular) fit: ...\"`。"
+  },
+  "MixedBootResult.names#summary": {
+    "hash": "9f220550e744",
+    "en": "The names of the statistic (the keys of an object returned by the statistic; empty for an array).",
+    "ja": "統計量の名前です (統計量が返したオブジェクトのキー。配列の場合は空です)。"
+  },
+  "MixedBootResult.t#summary": {
+    "hash": "60989ffb4bf7",
+    "en": "The statistic of each refit, one row per replicate (R's `t`); a replicate whose refit failed is a row of NaN.",
+    "ja": "各当てはめ直しの統計量で、反復ごとに 1 行です (R の `t`)。当てはめ直しに失敗した反復は NaN の行です。"
+  },
+  "MixedBootResult.t0#summary": {
+    "hash": "546940c513b3",
+    "en": "The statistic of the fit (R's `t0`).",
+    "ja": "当てはめの統計量です (R の `t0`)。"
+  },
+  "MixedBootResult.warnings#summary": {
+    "hash": "1b87da20e9d3",
+    "en": "R's warning `\"some bootstrap runs failed (k/nsim)\"` when refits failed, then the warnings of the refits with their\ncounts (`\"2 warning(s): ...\"`).",
+    "ja": "当てはめ直しが失敗したときの R の警告 `\"some bootstrap runs failed (k/nsim)\"`、続いて当てはめ直しの警告を\n件数付きで並べたものです (`\"2 warning(s): ...\"`)。"
+  },
+  "MixedBootStatistic#summary": {
+    "hash": "2733dceba07d",
+    "en": "The statistic of a bootstrap: a function of a fit returning numbers (an array, or an object whose keys name them).",
+    "ja": "ブートストラップの統計量です。当てはめを受け取って数を返す関数です (配列、またはキーが名前になるオブジェクト)。"
+  },
+  "MixedBootType#summary": {
+    "hash": "0f03716f707d",
+    "en": "The kinds of bootstrap interval of confint (R's `boot.type`).",
+    "ja": "confint のブートストラップ区間の種類です (R の `boot.type`)。"
+  },
   "MixedConfintOptions#summary": {
     "hash": "faeb526c1f83",
     "en": "Options of {@link confintLmer} and {@link confintGlmer}.",
     "ja": "{@link confintLmer} と {@link confintGlmer} のオプションです。"
+  },
+  "MixedConfintOptions.bootType#summary": {
+    "hash": "d1ec7e825d91",
+    "en": "The bootstrap interval (`method: \"boot\"`; R's `boot.type`): \"perc\" (default; the percentile interval), \"basic\"\n(2 t0 minus the percentiles) or \"norm\" (the normal interval with the bootstrap's bias correction).",
+    "ja": "ブートストラップ区間の種類です (`method: \"boot\"`。R の `boot.type`)。\"perc\" (既定。パーセンタイル区間)、\"basic\"\n(2 t0 からパーセンタイルを引いたもの)、または \"norm\" (ブートストラップのバイアス補正を加えた正規近似の区間) です。"
   },
   "MixedConfintOptions.level#summary": {
     "hash": "20c0bf66d85d",
@@ -1640,14 +1720,24 @@
     "ja": "両側の信頼水準です。既定は 0.95 です。"
   },
   "MixedConfintOptions.method#summary": {
-    "hash": "1ae29c42f678",
-    "en": "\"profile\" (default) or \"Wald\" (fixed effects only).",
-    "ja": "\"profile\" (既定) または \"Wald\" (固定効果のみ) です。"
+    "hash": "46904439be30",
+    "en": "\"profile\" (default), \"Wald\" (fixed effects only) or \"boot\" (the parametric bootstrap: `nsim` refits to responses\nsimulated from the fit, as {@link bootMerLmer}).",
+    "ja": "\"profile\" (既定)、\"Wald\" (固定効果のみ)、または \"boot\" (パラメトリック・ブートストラップ。当てはめからシミュレーションした\n応答への `nsim` 回の当てはめ直し。{@link bootMerLmer} と同じ) です。"
+  },
+  "MixedConfintOptions.nsim#summary": {
+    "hash": "81d11be89af3",
+    "en": "The number of bootstrap replicates (`method: \"boot\"`; R's `nsim`). Default 500, as R's.",
+    "ja": "ブートストラップの反復回数です (`method: \"boot\"`。R の `nsim`)。既定は R と同じく 500 です。"
   },
   "MixedConfintOptions.parm#summary": {
     "hash": "fb22af4feebe",
     "en": "Parameter names, one-based positions, \"theta_\" (variance parameters), or \"beta_\" (fixed effects).",
     "ja": "パラメータ名、1 始まりの位置、\"theta_\" (分散パラメータ)、または \"beta_\" (固定効果) です。"
+  },
+  "MixedConfintOptions.seed#summary": {
+    "hash": "ebb122e16335",
+    "en": "Set the shared R-compatible random stream before the bootstrap (`method: \"boot\"`; R's `seed` passed to bootMer).",
+    "ja": "ブートストラップの前に、R と互換性のある共有乱数ストリームを設定します (`method: \"boot\"`。bootMer に渡される R の `seed`)。"
   },
   "MixedConfintOptions.signames#summary": {
     "hash": "545922ef45a1",
@@ -1703,6 +1793,36 @@
     "hash": "c081e82383f4",
     "en": "Options of {@link simulateLmer} and {@link simulateGlmer}.",
     "ja": "{@link simulateLmer} と {@link simulateGlmer} のオプションです。"
+  },
+  "MixedSimulateOptions.allowNewLevels#summary": {
+    "hash": "bf7741520171",
+    "en": "Allow levels of the grouping factors that the fit does not have, and missing grouping values, in newdata (R's\n`allow.new.levels`; default false, R's error otherwise): a conditioned term adds 0 for them, an unconditioned term\ndraws new effects for a new level.",
+    "ja": "当てはめにないグループ化因子の水準と、欠測したグループの値を newdata に許すかどうかです (R の\n`allow.new.levels`。既定は false で、そのときは R のエラーです)。条件付けする項はそれらに 0 を加え、条件付けしない項は\n新しい水準にも新しい効果を生成します。"
+  },
+  "MixedSimulateOptions.newdata#summary": {
+    "hash": "a7ffb2b073f9",
+    "en": "New rows to simulate (R's `newdata`): a data frame with the variables of the fixed and the random parts (as for\n{@link lmerPredict}). New effects are drawn for the levels present in it; a conditioned term uses the fitted\nconditional modes of its levels. For a binomial fit, the numbers of trials are newdata's: the sum of the two\ncolumns of a `cbind()` response, or the column of the weights when the fit's weights were given as a column name\n(otherwise 1).",
+    "ja": "シミュレーションする新しい行です (R の `newdata`)。固定部分と変量部分の変数を持つデータフレームです ({@link lmerPredict}\nと同じ)。新しい効果は、そこに現れる水準について生成します。条件付けする項は、その水準の当てはめた\n条件付きモードを使います。二項分布の当てはめでは、試行回数は newdata のものです。`cbind()` の応答の 2 列の和、\nまたは当てはめの重みを列名で与えた場合はその重みの列です\n(それ以外は 1)。"
+  },
+  "MixedSimulateOptions.newparams#summary": {
+    "hash": "e0cd157fff31",
+    "en": "Parameters in place of the fit's (R's `newparams`): `theta` (the covariance parameters, as the fit's `theta`),\n`beta` (the fixed effects) and `sigma` (the residual standard deviation of lmer, the dispersion's square root of\nthe glmer families that have one). A part left out is the fit's, with R's warning. A conditioned term keeps the\nfit's spherical conditional modes u, so its effects are Λ(θ) u.",
+    "ja": "当てはめの値の代わりに使うパラメータです (R の `newparams`)。`theta` (共分散パラメータ。当てはめの `theta` と同じ形)、\n`beta` (固定効果)、`sigma` (lmer の残差標準偏差、分散パラメータを持つ glmer の family では分散パラメータの平方根)\nです。省いた部分は当てはめの値を使い、R の警告を出します。条件付けする項は当てはめの\n球面化された条件付きモード u を保つので、その効果は Λ(θ) u です。"
+  },
+  "MixedSimulateOptions.newparams.beta#summary": {
+    "hash": "7bcd9f5f1271",
+    "en": "The fixed effects β.",
+    "ja": "固定効果 β です。"
+  },
+  "MixedSimulateOptions.newparams.sigma#summary": {
+    "hash": "35f0a6f9cb32",
+    "en": "The residual standard deviation (lmer) or the square root of the dispersion (glmer Gamma, inverse.gaussian, gaussian).",
+    "ja": "残差標準偏差 (lmer)、または分散パラメータの平方根 (glmer の Gamma、inverse.gaussian、gaussian) です。"
+  },
+  "MixedSimulateOptions.newparams.theta#summary": {
+    "hash": "362c6a9f4a0d",
+    "en": "The covariance parameters θ.",
+    "ja": "共分散パラメータ θ です。"
   },
   "MixedSimulateOptions.nsim#summary": {
     "hash": "281418b4f5ab",
@@ -2224,6 +2344,71 @@
     "en": "Returns an iterable of values in the array",
     "ja": "配列の値を反復可能なオブジェクトで返します。"
   },
+  "MixedSimulations.warnings#summary": {
+    "hash": "007be701756c",
+    "en": "R's warnings (newparams that leave parameters out).",
+    "ja": "R の警告です (パラメータを省いた newparams)。"
+  },
+  "bootMerGlmer#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "bootMerGlmer#@param fit": {
+    "hash": "9c4e5a848d5f",
+    "en": "A fit returned by {@link glmer}.",
+    "ja": "{@link glmer} が返した当てはめです。"
+  },
+  "bootMerGlmer#@param options": {
+    "hash": "0965884d59ea",
+    "en": "`nsim`, `seed`, `useU` and `reForm` (R's `nsim`, `seed`, `use.u`, `re.form`).",
+    "ja": "`nsim`、`seed`、`useU`、`reForm` です (R の `nsim`、`seed`、`use.u`、`re.form`)。"
+  },
+  "bootMerGlmer#@param statistic": {
+    "hash": "33f1efb38715",
+    "en": "The statistic of a fit (R's `FUN`).",
+    "ja": "当てはめの統計量です (R の `FUN`)。"
+  },
+  "bootMerGlmer#@returns": {
+    "hash": "af8aa492bf46",
+    "en": "`t0`, `t` (one row per replicate), `names`, the failures and the refits' messages and warnings.",
+    "ja": "`t0`、`t` (反復ごとに 1 行)、`names`、失敗と、当てはめ直しのメッセージと警告です。"
+  },
+  "bootMerGlmer#summary": {
+    "hash": "c51ae34220e9",
+    "en": "The parametric bootstrap of a generalized linear mixed-model fit: `nsim` responses simulated from the fit (as\n{@link simulateGlmer}, R's random stream), the model refitted to each (with the fit's family, link, weights,\noffset and nAGQ), and the statistic of every refit (R's `type = \"parametric\"`). Equivalent to R's `lme4::bootMer()`.",
+    "ja": "一般化線形混合モデルの当てはめのパラメトリック・ブートストラップです。当てはめから `nsim` 個の応答をシミュレーションし\n({@link simulateGlmer} と同じく R の乱数の流れで)、それぞれにモデルを当てはめ直し (当てはめの family、リンク、重み、\nオフセット、nAGQ で)、各当てはめ直しの統計量を求めます (R の `type = \"parametric\"`)。R の `lme4::bootMer()` と同等です。"
+  },
+  "bootMerLmer#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "bootMerLmer#@param fit": {
+    "hash": "8de9de858885",
+    "en": "A fit returned by {@link lmer}.",
+    "ja": "{@link lmer} が返した当てはめです。"
+  },
+  "bootMerLmer#@param options": {
+    "hash": "0965884d59ea",
+    "en": "`nsim`, `seed`, `useU` and `reForm` (R's `nsim`, `seed`, `use.u`, `re.form`).",
+    "ja": "`nsim`、`seed`、`useU`、`reForm` です (R の `nsim`、`seed`、`use.u`、`re.form`)。"
+  },
+  "bootMerLmer#@param statistic": {
+    "hash": "33f1efb38715",
+    "en": "The statistic of a fit (R's `FUN`).",
+    "ja": "当てはめの統計量です (R の `FUN`)。"
+  },
+  "bootMerLmer#@returns": {
+    "hash": "af8aa492bf46",
+    "en": "`t0`, `t` (one row per replicate), `names`, the failures and the refits' messages and warnings.",
+    "ja": "`t0`、`t` (反復ごとに 1 行)、`names`、失敗と、当てはめ直しのメッセージと警告です。"
+  },
+  "bootMerLmer#summary": {
+    "hash": "3215e38ff072",
+    "en": "The parametric bootstrap of a linear mixed-model fit: `nsim` responses simulated from the fit (as\n{@link simulateLmer}, R's random stream), the model refitted to each, and the statistic of every refit.\nEquivalent to R's `lme4::bootMer()`.\n\nThe bootstrap is R's `type = \"parametric\"`. The statistic is a JavaScript function of a fit (R's `FUN`); it may\nreturn an array or an object of numbers. A replicate whose refit or statistic throws is a row of NaN, counted in\n`failures`. The refits are exact optima (as {@link lmer}'s), so the rows differ from R's by lme4's optimisation\ntolerance.",
+    "ja": "線形混合モデルの当てはめのパラメトリック・ブートストラップです。当てはめから `nsim` 個の応答をシミュレーションし\n({@link simulateLmer} と同じく R の乱数の流れで)、それぞれにモデルを当てはめ直し、各当てはめ直しの統計量を求めます。\nR の `lme4::bootMer()` と同等です。\n\nブートストラップは R の `type = \"parametric\"` です。統計量は当てはめを受け取る JavaScript の関数で (R の `FUN`)、\n数の配列またはオブジェクトを返します。当てはめ直しか統計量がエラーになった反復は NaN の行で、\n`failures` に数えます。当てはめ直しは ({@link lmer} と同じく) 厳密な最適値なので、各行は lme4 の最適化の許容誤差\nの分だけ R と異なります。"
+  },
   "clmm#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -2340,14 +2525,14 @@
     "ja": "推定値の共分散です (−logLik の数値的なヘッセ行列の逆行列)。R の `ordinal::vcov.clmm()` と同等です。"
   },
   "confintGlmer#summary": {
-    "hash": "3a77fd4a162c",
-    "en": "Confidence intervals for a generalized linear mixed-model fit. Equivalent to R's `lme4::confint.merMod()`.",
-    "ja": "一般化線形混合モデルの当てはめの信頼区間です。R の `lme4::confint.merMod()` と同等です。"
+    "hash": "b60646734fcc",
+    "en": "Confidence intervals for a generalized linear mixed-model fit. Equivalent to R's `lme4::confint.merMod()`.\n\nThe profile intervals are those of the deviance the fit minimised: the Laplace approximation (`nAGQ = 1`) or the\nadaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method: \"boot\"` they are\nthose of the parametric bootstrap (as {@link bootMerGlmer}).",
+    "ja": "一般化線形混合モデルの当てはめの信頼区間です。R の `lme4::confint.merMod()` と同等です。\n\nプロファイル区間は、当てはめが最小化した逸脱度のものです: ラプラス近似 (`nAGQ = 1`) または\n適応的ガウス・エルミート求積 (`nAGQ > 1`)。`nAGQ = 0` の当てはめにはありません。`method: \"boot\"` では\nパラメトリック・ブートストラップの区間です ({@link bootMerGlmer} と同じ)。"
   },
   "confintLmer#summary": {
-    "hash": "6bc90975c5fb",
-    "en": "Confidence intervals for a linear mixed-model fit. Equivalent to `lme4::confint.merMod()` in R.",
-    "ja": "線形混合モデルの当てはめの信頼区間です。R の `lme4::confint.merMod()` と同等です。"
+    "hash": "17459fdf924b",
+    "en": "Confidence intervals for a linear mixed-model fit. Equivalent to `lme4::confint.merMod()` in R.\n\nWith `method: \"boot\"` the intervals are those of the parametric bootstrap (as {@link bootMerLmer}: `nsim` responses\nsimulated with R's random stream and refitted), by Davison & Hinkley's percentile, basic or normal interval\n(`bootType`).",
+    "ja": "線形混合モデルの当てはめの信頼区間です。R の `lme4::confint.merMod()` と同等です。\n\n`method: \"boot\"` では、パラメトリック・ブートストラップの区間です ({@link bootMerLmer} と同じく、R の乱数の流れで `nsim` 個の応答を\nシミュレーションして当てはめ直します)。Davison & Hinkley のパーセンタイル区間、basic 区間、または正規近似の区間\n(`bootType`) です。"
   },
   "coxme#@example": {
     "hash": "f2167be5edf2",
@@ -2684,10 +2869,20 @@
     "en": "The coefficient table of a linear mixed model fitted by {@link lmer}, with Satterthwaite's degrees of freedom and\nthe p-values of the t-tests: the `summary()` of a fit by lmerTest. Equivalent to `lmerTest::summary()` in R.\n\nThe degrees of freedom of each coefficient are Satterthwaite's: 2 var² / (g'Ag), with var its variance, g its\nderivative in the variance parameters (θ, σ) and A their asymptotic covariance (twice the inverse Hessian of the\ndeviance). The derivatives are computed analytically at the exact optimum (lmerTest differentiates numerically at\nlme4's optimum, so its degrees of freedom typically differ in the 5th to 8th significant digit). With\n`ddf: \"lme4\"` the table is lme4's (as `coefTable` of the fit), without degrees of freedom and p-values.",
     "ja": "{@link lmer} で当てはめた線形混合モデルの係数表です。Satterthwaite の自由度と、t 検定の p 値を含みます。\nlmerTest による当てはめの `summary()` です。R の `lmerTest::summary()` と同等です。\n\n各係数の自由度は Satterthwaite のもので、2 var² / (g'Ag) です。var はその分散、\ng は分散パラメータ (θ、σ) についての導関数、A はそれらの漸近共分散です (逸脱度の逆ヘッセ行列の 2 倍です)。\n導関数は、厳密な最適点で解析的に計算されます (lmerTest は lme4 の最適点で数値的に微分するため、\nその自由度は通常、\n5 から 8 桁目の有効数字が異なります)。`ddf: \"lme4\"` の場合の表は lme4 のもの (当てはめの `coefTable`) で、自由度と p 値はありません。"
   },
+  "simulateGlmer#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
   "simulateGlmer#summary": {
     "hash": "86ea524757a0",
     "en": "Simulations from a generalized linear mixed-model fit. Equivalent to R's `lme4::simulate.merMod()`.",
     "ja": "一般化線形混合モデルの当てはめからのシミュレーションです。R の `lme4::simulate.merMod()` と同等です。"
+  },
+  "simulateLmer#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
   },
   "simulateLmer#summary": {
     "hash": "f04e17330bf6",

@@ -1,0 +1,50 @@
+1. newparams, re.form NA: 5.684342e-14  RNG index 240 240 
+2. newparams, re.form NULL, fitted modes: 19.50446 
+2. newparams, re.form NULL, predict(newparams, re.form=NULL): 0  pred-fixed+modes diff 19.50446 
+3. newdata NA, effects of the fit's 18 levels: 104.0413  RNG 68 188 
+3. newdata NA, effects of newdata's levels: 5.684342e-14  RNG 68 
+   Subject Days    sim_1    sim_2
+1      308    0 209.2733 210.8703
+2      308    1 242.4373 258.2193
+3      308    2 248.2278 268.7509
+4      308    3 244.8284 334.5175
+81     335    0 233.4183 247.1504
+82     335    1 244.9773 236.8887
+83     335    2 296.6588 227.1245
+84     335    3 274.1993 296.7489
+11     999    0 241.4445 254.7771
+21     999    1 242.8550 255.0956
+31     999    2 272.4777 258.8138
+4. newdata NULL: 0  RNG 22 22 
+5. new levels detected in newdata: 999 
+5. NULL: new levels detected in newdata: 999 
+6. newdata (old levels) with 18 levels drawn: 94.63318  RNG 48 176 
+6. newdata (old levels) with 2 levels drawn: 5.684342e-14  RNG 48 48 
+Warning messages:
+1: In wts - Y :
+  longer object length is not a multiple of shorter object length
+2: In cbind(Y, wts - Y) :
+  number of rows of result is not a multiple of vector length (arg 1)
+3: In split.default(val[[1]], gl(nsim, n, 2 * nsim * n)) :
+  data length is not a multiple of split variable
+7. cbpp newdata NULL, sizes from newdata: FALSE  class matrix array 
+     incidence failures
+[1,]         8        6
+[2,]         1       11
+[3,]         0        9
+7. cbpp newparams NA: TRUE 
+8. beta : ok 240.824261 
+8. theta : ok 241.576716 
+8. theta+beta : ok 240.171612 
+8. sigma : ok 249.612394 
+Warning messages:
+8. theta : length mismatch in theta (2 != 3) 
+1: In setParams(object, newparams, requireSigma = objectMissing) :
+  some parameters not specified in setParams()
+2: In setParams(object, newparams, requireSigma = objectMissing) :
+  some parameters not specified in setParams()
+3: In setParams(object, newparams, requireSigma = objectMissing) :
+  some parameters not specified in setParams()
+4: In setParams(object, newparams, requireSigma = objectMissing) :
+  some parameters not specified in setParams()
+8. glmer sigma: params should be specifed as a list with elements from {'beta', 'theta', 'par'} 

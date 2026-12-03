@@ -1,0 +1,5 @@
+tight fit: D 67.530874459000 theta 2.7504616154 beta -1.3353624091 1.9880790285
+(Intercept) side 1: zeta(R) -1.959958771  zeta(rStats.js) -1.959967147
+(Intercept) side 2: zeta(R) 1.959955699  zeta(rStats.js) 1.959964371
+x side 1: zeta(R) -1.960002796  zeta(rStats.js) -1.959962552
+x side 2: zeta(R) 1.959936656  zeta(rStats.js) 1.959963061
