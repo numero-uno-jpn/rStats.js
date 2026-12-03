@@ -1,5 +1,5 @@
 // 1.35.0 against R's metafor 5.2.1 (R 4.6.2): the remaining parts of metafor: rma's estimators PMM, GENQ and GENQM
-// with user weights; vcalc's time2 and rvars; robust's CR2 (test/fixtures/metafor135.json from oracle/metafor135.R; the behaviour in
+// with user weights; vcalc's time2 and rvars; robust's CR2; rma.glmm's RR, RD, PLN and PR and escalc's PLN and PR (test/fixtures/metafor135.json from oracle/metafor135.R; the behaviour in
 // experiments/feat135-metafor-log.md and oracle/meta127-behaviour.md, "1.35.0").
 //
 // Tolerances: the closed forms (GENQ, the weighted coefficients, the sandwich) to 1e-12; the root searches (PMM,
@@ -7,7 +7,7 @@
 // tolerance of the root; rStats.js solves to 1e-14).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { confintRma, predictRma, regtest, rma, robustRma, vcalc, type RmaResult } from "../src/entries/tests.js";
+import { confintRma, escalc, predictRma, regtest, rma, rmaGlmm, robustRma, vcalc, type RmaResult } from "../src/entries/tests.js";
 import { baujatPlotData, forestPlotData } from "../src/entries/plot.js";
 import { pt, qchisq } from "../src/index.js";
 import { genqParts, genqRoots, pWeightedChisq } from "../src/meta/genq.js";
@@ -320,5 +320,81 @@ describe("robust with clubSandwich: CR2, Satterthwaite and HTZ (experiments 6 an
     const g = robustRma(rma(y, y.map(() => 0.04), { method: "EE", mods: [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1] }), cl4, { clubSandwich: true });
     expect(Math.abs(g.ddf[1]! - 2)).toBeLessThan(1e-12);
     expect(Math.abs(g.ddf[0]! - 1)).toBeLessThan(1e-12);
+  });
+});
+
+describe("rma.glmm: the experimental measures RR, RD, PLN and PR; escalc's PLN and PR (experiments 8 to 10)", () => {
+  const G1 = fx.glmm1, G2 = fx.glmm2, G3 = fx.glmm3, B = G2.bcg, tb = { ai: B.ai, bi: B.bi, ci: B.ci, di: B.di };
+  const xi: number[] = B.ai, ni: number[] = B.ai.map((a: number, i: number) => a + B.bi[i]);
+  const EXP = "The use of this 'measure' is experimental - treat results with caution.";
+  /** as test/meta127.test.ts: R's glmer and glm stop near the optimum, the tolerance that of the case */
+  const chk = (name: string, f: ReturnType<typeof rmaGlmm>, r: any, tol: number, tolSe = tol): void => {
+    expect(r.error, name).toBeUndefined();
+    expect(rel(f.beta, r.beta, 1e-2), `${name} beta`).toBeLessThan(tol);
+    expect(rel(f.se, r.se, 1e-2), `${name} se`).toBeLessThan(tolSe);
+    expect(Math.abs(f.tau2 - num(r.tau2)) / Math.max(1e-3, num(r.tau2)), `${name} tau2`).toBeLessThan(tol * 10);
+    if (r.sigma2 !== null) expect(rel(f.sigma2, r.sigma2, 1e-3), `${name} sigma2`).toBeLessThan(tol * 10);
+    expect(rel(f["QE.LRT"], r["QE.LRT"], 1), `${name} LRT`).toBeLessThan(tol);
+    expect(rel(f["QE.Wld"], r["QE.Wld"], 1), `${name} Wld`).toBeLessThan(tol * 100);
+    const s = f["fit.stats"];
+    expect(rel([s.ll, s.dev, s.AIC, s.BIC, s.AICc], r.fitstats, 1), `${name} fit.stats`).toBeLessThan(tol * 10);
+    expect(rel(f.yi, r.yi, 1e-3), `${name} yi`).toBeLessThan(1e-12);
+    expect(f.k).toBe(num(r.k));
+    expect(f.warnings[0]).toBe(EXP);
+  };
+  it("RR and RD (UM.FS, UM.RS), PLN and PR", () => {
+    // R's UM.FS ML fit stops with max|grad| 0.0046 (lme4's warning): 2e-4 from the optimum (Choice 1 of 1.27.0)
+    chk("RRUM.FSML", rmaGlmm({ measure: "RR", ...tb }), G2["RRUM.FSML"], 5e-4);
+    chk("RRUM.FSEE", rmaGlmm({ measure: "RR", ...tb, method: "EE" }), G2["RRUM.FSEE"], 1e-6, 5e-6);
+    chk("RRUM.RSML", rmaGlmm({ measure: "RR", ...tb, model: "UM.RS" }), G2["RRUM.RSML"], 2e-4, 1e-2);
+    chk("RRUM.RSEE", rmaGlmm({ measure: "RR", ...tb, model: "UM.RS", method: "EE" }), G2["RRUM.RSEE"], 1e-4);
+    chk("RRmods", rmaGlmm({ measure: "RR", ...tb, mods: B.ablat }), G2.RRmods, 2e-4);
+    chk("RDUM.FSEE", rmaGlmm({ measure: "RD", ...tb, method: "EE" }), G2["RDUM.FSEE"], 5e-5);
+    chk("PLNML", rmaGlmm({ measure: "PLN", xi, ni }), G2.PLNML, 1e-4);
+    chk("PLNEE", rmaGlmm({ measure: "PLN", xi, ni, method: "EE" }), G2.PLNEE, 1e-10, 1e-5);
+    chk("PREE", rmaGlmm({ measure: "PR", xi, ni, method: "EE" }), G2.PREE, 1e-10);
+    chk("PLNmods", rmaGlmm({ measure: "PLN", xi, ni, mods: B.ablat }), G2.PLNmods, 5e-5);
+    chk("PLNagq1", rmaGlmm({ measure: "PLN", xi, ni, nAGQ: 1 }), G2.PLNagq1, 5e-4, 5e-3);
+    chk("zeroPLN", rmaGlmm({ measure: "PLN", xi: G2.zero.xi, ni: G2.zero.ni }), G2.zeroPLN, 5e-5);
+    chk("RRt", rmaGlmm({ measure: "RR", ...tb, test: "t" }), G3.RRt, 5e-4);
+    chk("RRcod1", rmaGlmm({ measure: "RR", ...tb, coding: 1 }), G3.RRcod1, 5e-5);
+    chk("RDmodsEE", rmaGlmm({ measure: "RD", ...tb, mods: B.ablat, method: "EE" }), G3.RDmodsEE, 5e-5);
+    const T = G3.tab;
+    chk("RR00", rmaGlmm({ measure: "RR", ...T }), G3.RR00, 1e-6);
+    chk("RR00ee", rmaGlmm({ measure: "RR", ...T, method: "EE" }), G3.RR00ee, 1e-6);
+    chk("RRrs", rmaGlmm({ measure: "RR", ...T, model: "UM.RS", method: "EE" }), G3.RRrs, 5e-5);
+    // the saturated model at the boundary (a proportion 1 with PLN, 0 or 1 with PR): R's warning, the tests NA
+    for (const m of ["PLN", "PR"] as const) {
+      const f = rmaGlmm({ measure: m, xi: G3.x, ni: G3.n, method: "EE" }), r = G3[`${m}ee`];
+      expect(rel(f.beta, r.beta)).toBeLessThan(1e-8);
+      expect(rel(f.se, r.se)).toBeLessThan(1e-4);
+      expect(f["QE.Wld"]).toBeNaN();
+      expect(r["QE.Wld"]).toBeNull();
+      expect(f["fit.stats"].dev).toBeNaN();
+      expect(f.warnings).toEqual([r.warnings].flat());
+    }
+  });
+  it("R's errors; and the identity link with ML (not fitted by rStats.js's glmer: R's lme4 fits RD UM.FS and PR with a warning)", () => {
+    for (const md of ["CM.EL", "CM.AL"] as const) for (const m of ["RR", "RD"] as const) {
+      expect(() => rmaGlmm({ measure: m, ...tb, model: md })).toThrow(G1[`${m}${md}`].error);
+    }
+    for (const m of ["PAS", "IR"]) expect(G1[m].error).toBe("Unknown 'measure' specified.");
+    expect(() => rmaGlmm({ measure: "PAS" as never, xi, ni })).toThrow("Unknown 'measure' specified.");
+    expect(G2["RDUM.RSML"].error).toContain("Cannot fit ML model");
+    // RD UM.FS ML and PR ML: R fits (its Hessian warning); rStats.js's glmer stops (BUG-metafor-1, remaining)
+    expect(G2["RDUM.FSML"].error).toBeUndefined();
+    expect(() => rmaGlmm({ measure: "RD", ...tb })).toThrow("did not converge");
+    expect(() => rmaGlmm({ measure: "PR", xi, ni })).toThrow("did not converge");
+  });
+  it("escalc's PLN and PR with the corrections for 0 and n", () => {
+    for (const m of ["PLN", "PR"] as const) for (const [suf, o] of [["", {}], ["all", { to: "all" }], ["none", { to: "none" }], ["if0all", { to: "if0all", add: 0.25 }], ["mi", null]] as const) {
+      const e = o === null ? escalc(m, { xi: G3.x, mi: G3.x.map((x: number, i: number) => G3.n[i] - x) }) : escalc(m, { xi: G3.x, ni: G3.n, ...o });
+      const r = G3[`esc${m}${suf}`];
+      expect(rel(e.yi, r.yi, 1e-3), `${m}${suf} yi`).toBeLessThan(1e-14);
+      expect(rel(e.vi, r.vi, 1e-6), `${m}${suf} vi`).toBeLessThan(1e-13);
+      expect(e.warnings, `${m}${suf}`).toEqual([r.warnings].flat());
+    }
+    expect(rel(escalc("PLN", { xi, ni }).yi, G2.escPLN.yi)).toBeLessThan(1e-14);
+    expect(rel(escalc("PR", { xi, ni }).vi, G2.escPR.vi)).toBeLessThan(1e-14);
   });
 });

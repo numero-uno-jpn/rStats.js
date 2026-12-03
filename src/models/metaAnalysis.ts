@@ -43,11 +43,11 @@ export type MetaMethod = "EE" | "FE" | "DL" | "HE" | "HS" | "HSk" | "SJ" | "ML" 
  */
 export type MetaTest = "z" | "t" | "knha";
 /** Effect-size measure supported by {@link escalc}: from 2x2 tables RR, OR, RD and PETO (Peto's log odds ratio), from
- * event counts and person-times IRR and IRD, from single groups PLO (log odds of a proportion) and IRLN (log incidence
- * rate), and MD, SMD and ZCOR.
+ * event counts and person-times IRR and IRD, from single groups PLO (log odds of a proportion), PLN (log proportion),
+ * PR (raw proportion; PLN and PR 1.35.0) and IRLN (log incidence rate), and MD, SMD and ZCOR.
  * @category Meta-analysis
  */
-export type EscalcMeasure = "RR" | "OR" | "RD" | "PETO" | "IRR" | "IRD" | "PLO" | "IRLN" | "MD" | "SMD" | "ZCOR";
+export type EscalcMeasure = "RR" | "OR" | "RD" | "PETO" | "IRR" | "IRD" | "PLO" | "PLN" | "PR" | "IRLN" | "MD" | "SMD" | "ZCOR";
 
 /** Options for {@link escalc}.
  * @category Meta-analysis
@@ -903,9 +903,9 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
   const warnings: string[] = [];
   const get = (key: keyof EscalcOptions): number[] | undefined =>
     options[key] === undefined ? undefined : Array.from(options[key] as readonly number[]);
-  if (measure === "IRR" || measure === "IRD" || measure === "PLO" || measure === "IRLN")
+  if (measure === "IRR" || measure === "IRD" || measure === "PLO" || measure === "PLN" || measure === "PR" || measure === "IRLN")
     return reported("escalc", escalcCounts(measure, options));
-  const keys: Record<Exclude<EscalcMeasure, "IRR" | "IRD" | "PLO" | "IRLN">, (keyof EscalcOptions)[]> = {
+  const keys: Record<Exclude<EscalcMeasure, "IRR" | "IRD" | "PLO" | "PLN" | "PR" | "IRLN">, (keyof EscalcOptions)[]> = {
     RR: ["ai", "bi", "ci", "di"],
     OR: ["ai", "bi", "ci", "di"],
     RD: ["ai", "bi", "ci", "di"],
@@ -1059,8 +1059,8 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
   return reported("escalc", { yi, vi, measure, warnings });
 }
 
-/** escalc for event counts and person-times (IRR, IRD) and single groups (PLO, IRLN). */
-function escalcCounts(measure: "IRR" | "IRD" | "PLO" | "IRLN", options: EscalcOptions): EscalcResult {
+/** escalc for event counts and person-times (IRR, IRD) and single groups (PLO, PLN, PR, IRLN). */
+function escalcCounts(measure: "IRR" | "IRD" | "PLO" | "PLN" | "PR" | "IRLN", options: EscalcOptions): EscalcResult {
   const warnings: string[] = [];
   const get = (key: keyof EscalcOptions): number[] | undefined =>
     options[key] === undefined ? undefined : Array.from(options[key] as readonly number[], Number);
@@ -1073,13 +1073,13 @@ function escalcCounts(measure: "IRR" | "IRD" | "PLO" | "IRLN", options: EscalcOp
   } else {
     const x = get("xi");
     if (x === undefined) throw new TypeError(`missing required arguments for measure ${measure} (xi)`);
-    // PLO: the events against the non-events (mi, or ni - xi); IRLN: the events against the person-time
+    // PLO, PLN, PR: the events against the non-events (mi, or ni - xi); IRLN: the events against the person-time
     let m: number[] | undefined;
-    if (measure === "PLO") {
+    if (measure !== "IRLN") {
       const mi = get("mi"),
         ni = get("ni");
       m = mi ?? ni?.map((n, i) => n - x[i]!);
-      if (m === undefined) throw new TypeError("missing required arguments for measure PLO (mi or ni)");
+      if (m === undefined) throw new TypeError(`missing required arguments for measure ${measure} (mi or ni)`);
     } else {
       m = get("ti");
       if (m === undefined) throw new TypeError("missing required arguments for measure IRLN (ti)");
@@ -1094,13 +1094,13 @@ function escalcCounts(measure: "IRR" | "IRD" | "PLO" | "IRLN", options: EscalcOp
     throw new RangeError("variable lengths differ");
   const two = measure === "IRR" || measure === "IRD";
   for (let i = 0; i < n; i++) {
-    const counts = two ? [x1[i]!, x2[i]!] : measure === "PLO" ? [x1[i]!, t1[i]!] : [x1[i]!];
+    const counts = two ? [x1[i]!, x2[i]!] : measure !== "IRLN" ? [x1[i]!, t1[i]!] : [x1[i]!];
     if (counts.some((z) => z < 0)) throw new RangeError("One or more counts are negative.");
     const times = two ? [t1[i]!, t2[i]!] : measure === "IRLN" ? [t1[i]!] : [];
     if (times.some((z) => z <= 0)) throw new RangeError("One or more person-times are not positive.");
   }
   const zeroOf = (i: number): boolean =>
-    two ? x1[i] === 0 || x2[i] === 0 : measure === "PLO" ? x1[i] === 0 || t1[i] === 0 : x1[i] === 0;
+    two ? x1[i] === 0 || x2[i] === 0 : measure !== "IRLN" ? x1[i] === 0 || t1[i] === 0 : x1[i] === 0;
   const anyZero = Array.from({ length: n }, (_, i) => zeroOf(i)).some(Boolean);
   const correction = options.add ?? 0.5,
     to = options.to ?? "only0";
@@ -1144,6 +1144,21 @@ function escalcCounts(measure: "IRR" | "IRD" | "PLO" | "IRLN", options: EscalcOp
         b = t1[i]! + add;
       y = a === 0 || b === 0 ? NaN : Math.log(a) - Math.log(b);
       v = 1 / a + 1 / b;
+    } else if (measure === "PLN" || measure === "PR") {
+      // the proportion a / (a + b) with the corrected counts (metafor: x = 0 or x = n gets add on both, so n + 2 add),
+      // PLN its log with 1/a - 1/(a + b) (-Inf at a = 0: recoded with the warning), PR with p (1 - p) / (a + b)
+      // (1.35.0, experiments/feat135-metafor-glmm3.R)
+      const a = x1[i]! + add,
+        nn = a + t1[i]! + add,
+        pr = a / nn;
+      if (measure === "PLN") {
+        // (1/a - 1/(a + b) as b / (a (a + b)): no cancellation for proportions near 1)
+        y = a === 0 ? -Infinity : Math.log(pr);
+        v = (t1[i]! + add) / a / nn;
+      } else {
+        y = pr;
+        v = (pr * (1 - pr)) / nn;
+      }
     } else {
       const a = x1[i]! + add,
         t = t1[i]!;
