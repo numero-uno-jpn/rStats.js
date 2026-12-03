@@ -155,7 +155,11 @@ correct value):
   `RobustRmaResult` `vcov`, `emmPlotData`'s meta `warnings`.
 
 ### Fixed
-
+- `rma`: the standard error of tau2 of the EB, PM and PMM estimators is metafor's sqrt(2) k / (sum w_i sqrt(k - p))
+  (it was a Q-profile delta method, up to 36 times R's value on random data); `R2` of equal-effects models (EE, FE) with
+  moderators is metafor's adjusted R-squared of the weighted regression of the estimates on the moderators (it was 0).
+- `metabias(method: "Harbord")` of a `metabin` fit with `sm: "RR"` uses the efficient score of the log risk ratio, as
+  meta (it used the odds ratio's score for every measure); `metabin`'s result has the new field `sm` for this.
 - `jointTests` gave a term without estimable contrasts the full df in models with two or more empty cells (the
   rounding residue of a projection was taken as a direction).
 - `emmeans` of `glm` fits: the standard errors with covariates of extreme scale (× 1e−300) are finite (the
