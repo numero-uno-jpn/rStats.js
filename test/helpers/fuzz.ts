@@ -41,6 +41,11 @@ export interface KnownFuzz {
   fn: string;
   when: (c: FuzzCase) => boolean;
   reason: string;
+  /**
+   * The difference shows on some platforms only (Node 22's Math functions differ from Node 24's in the last bits, which
+   * moves a search on a flat criterion): not reported as stale where it does not show.
+   */
+  optional?: boolean;
 }
 
 /** Numbers of a recorded vector (R's NA and NaN as NaN). */
@@ -119,7 +124,7 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
       if (k === undefined) unexpected.push(`${label(c, i)}: ${bad.join("; ")}`);
       else used.add(k);
     });
-    const stale = known.filter((k) => !used.has(k)).map((k) => `${k.fn}: ${k.reason}`);
+    const stale = known.filter((k) => !used.has(k) && k.optional !== true).map((k) => `${k.fn}: ${k.reason}`);
     // FUZZ_DUMP=<dir>: the differing cases of each experiment written out for the triage (<dir>/<experiment>.json)
     if (process.env.FUZZ_DUMP) writeFileSync(`${process.env.FUZZ_DUMP}/${experiment}.json`, JSON.stringify({ unexpected, stale }, null, 1));
     expect(unexpected, "differences from R not listed as known").toEqual([]);

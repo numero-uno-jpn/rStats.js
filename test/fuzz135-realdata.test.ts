@@ -718,6 +718,10 @@ const KNOWN: KnownFuzz[] = [
   { fn: "density", when: (c) => ["ucv", "bcv", "SJ", "SJ-dpi"].includes(c.opts.bw), reason: "D0818: the bandwidth rules ucv, bcv and SJ are not offered (an error)" },
   // smoothing
   { fn: "loess", when: (c) => c.opts.degree === 0, reason: "D1039 (D0902): loess with degree 0: R warns \"Chernobyl! trL<k 1.6954\" from its approximate statistics (the number is its approximate enp), and with statistics = \"exact\" \"degree must be at least 1 for vertex influence matrix\" (probe 1); rStats.js gives no warning, its statistics equal R's exact ones to 1e-12" },
+  // CI's Node 22 (1.34.1): the GCV criterion of quakes' mag on depth is flat at its minimum (6e-13 relative between lambda
+  // 0.12237 and 0.12257); Node 22's Math functions differ from Node 24's in the last bits and its search stops at the
+  // other end, fits 4e-6 apart (Node 24 agrees with R: lambda 1.3e-7, fits 5e-10)
+  { fn: "smooth.spline", when: (c) => c.input.data === "quakes" && c.input.x === "depth" && Object.keys(c.opts).length === 0, optional: true, reason: "Node 22 only: quakes' mag on depth, a flat GCV criterion (6e-13 over the lambdas where Node 22 and Node 24 stop); not a difference from R" },
   { fn: "smooth.spline", when: (c) => c.input.data === "cars" && c.opts.cv === true, reason: "D1038 (unresolved): cars (tied speeds) with cv = TRUE: the cross-validation criterion is flat over spar (probe 2: 246.40533 at R's spar 1.478, 246.40528 at rStats.js's 1.449, 246.39695 at 1.2), R and rStats.js stop at different points (lambda 12219 and 7606, fits 2e-5 apart); and R's warning \"cross-validation with non-unique 'x' values seems doubtful\" is missing" },
   { fn: "supsmu", when: (c) => c.opts.span === undefined && tiedX(c), reason: "D0909: tied x with the default span \"cv\" (also with bass): R's cross-validated residuals of the tweeter differ there, their rule not found" },
   // time series
