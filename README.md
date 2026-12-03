@@ -320,11 +320,11 @@ removed. Approximate sizes after minification and gzip:
 | `wilcoxTest` / `fisherTest` / `tTest` | 26.3 / 28.0 / 38.4 KB |
 | `qbeta` / `pt` and `qt` | 43.8 / 40.3 KB |
 | `glm` and `glmSummary` / `glm` with all its methods | 48.9 / 66.4 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 27.4 / 77.8 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 55.4 / 74.8 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 27.4 / 77.9 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 55.4 / 74.9 KB |
 | `polr` / `rlm` / `nls` (from `/regression`) | 56.5 / 22.3 / 8.1 KB |
 | `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 29.8 / 66.6; 73.0 KB |
-| `coxme` with all its methods (from `/mixed`) | 57.1 KB |
+| `coxme` with all its methods (from `/mixed`) | 57.2 KB |
 | `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 32.9 / 75.9 / 108.3 KB |
 | the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 52.1 / 15.5 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 48.2 KB |
@@ -332,8 +332,8 @@ removed. Approximate sizes after minification and gzip:
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 16.5 / 24.8 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 4.2 / 15.1 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 3.8 / 56.8 KB |
-| everything in the main entry point (`dist/rstats.js`) | 491.8 KB |
-| everything in `/emmeans` | 120.2 KB |
+| everything in the main entry point (`dist/rstats.js`) | 495.4 KB |
+| everything in `/emmeans` | 120.7 KB |
 
 (`npm run size` measures these.)
 
@@ -346,7 +346,7 @@ the main entry point), and `/mixed` (`lmer`, `glmer` and their methods), `/regre
 
 Without a bundler, load the single-file build `dist/rstats.js` (one minified ES module with every
 function of the main entry point, that is, all but those of `/mixed`, `/regression`, `/multivariate`, `/timeseries`,
-`/smoothing`, `/causal`, `/plot` and `/emmeans`; 492 KB gzipped) from jsDelivr, which serves each npm release:
+`/smoothing`, `/causal`, `/plot` and `/emmeans`; 495 KB gzipped) from jsDelivr, which serves each npm release:
 
 ```html
 <script type="module">
@@ -366,7 +366,7 @@ A page that needs only some areas can load the per-area bundles instead: `dist/d
 `dist/tests.js`, `dist/linalg.js`, `dist/descriptive.js`, `dist/numerics.js`, `dist/special.js`,
 `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js` and `dist/emmeans.js` export the same functions as the subpaths above, and share their common code through
 `dist/chunks/`, so loading two areas does not load that code twice. With its chunks, one area
-transfers 38 KB (`special`) to 468 KB (`tests`) gzipped.
+transfers 38 KB (`special`) to 472 KB (`tests`) gzipped.
 
 Use either `dist/rstats.js` or the per-area bundles on one page, not both: they are separate sets of modules, so a
 page that mixes them loads the common code twice and has two random number states (`setSeed` from one does not seed
