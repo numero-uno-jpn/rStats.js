@@ -560,8 +560,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "- **The generalized Q interval of tau2** (`confintRma` with type \"GENQ\", 1.35.0; the default for the GENQ and GENQM estimators): rStats.js returns the roots of P(Q_a ≤ q_obs | tau2) = 1 − α/2 and α/2 (checked with an independent Imhof integral to 1e-12). R's bounds differ by up to 1e-3 relative on dat.bcg and 6e-3 on random data, also with control tol 1e-13 (its GENQM estimate, the median, agrees to 1e-12): R's distribution of Q_a or its root search is less accurate in the tails.",
-        "ja": "- **tau2 の一般化 Q の区間** (type \"GENQ\" の `confintRma`、1.35.0。推定量 GENQ・GENQM の既定): rStats.js は P(Q_a ≤ q_obs | tau2) = 1 − α/2 と α/2 の根を返します (独立の Imhof 積分で 1e-12 まで確認)。R の端は dat.bcg で最大相対 1e-3、乱数のデータで 6e-3 違います (control tol 1e-13 でも。GENQM の推定値 (中央値) は 1e-12 で一致): R の Q_a の分布か根の探索が裾で不正確です。"
+        "en": "- **The generalized Q interval of tau2** (`confintRma` with type \"GENQ\", 1.35.0; the default for the GENQ and GENQM estimators): rStats.js returns the roots of P(Q_a ≤ q_obs | tau2) = 1 − α/2 and α/2 (checked with an independent Imhof integral to 1e-12). R's bounds differ by up to 1e-3 relative on dat.bcg and 6e-3 on random data, also with control tol 1e-13 (its GENQM estimate, the median, agrees to 1e-12): R's distribution of Q_a or its root search is less accurate in the tails. R's distribution function is Farebrother's method from CompQuadForm with its default accuracy 1e-10, whose failure code R does not check (an outside reader's account); control's tol only bounds the root search.",
+        "ja": "- **tau2 の一般化 Q の区間** (type \"GENQ\" の `confintRma`、1.35.0。推定量 GENQ・GENQM の既定): rStats.js は P(Q_a ≤ q_obs | tau2) = 1 − α/2 と α/2 の根を返します (独立の Imhof 積分で 1e-12 まで確認)。R の端は dat.bcg で最大相対 1e-3、乱数のデータで 6e-3 違います (control tol 1e-13 でも。GENQM の推定値 (中央値) は 1e-12 で一致): R の Q_a の分布か根の探索が裾で不正確です。 R の分布関数は CompQuadForm の Farebrother 法 (既定の精度 1e-10) で、R はその異常終了の知らせを調べません (外部の読み手の説明)。control の tol は根の探索の許容にしか効きません。"
       },
       "functions": [
         "confintRma"
@@ -591,7 +591,7 @@
         "date": "2026-12-03",
         "file": "differences/review/2026-12-03-claude-1.35.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.35.0): an outside reader's account of metafor 5.2-1, experiments/metafor135-chatgpt-answer.md.",
       "tags": [
         "area:meta-analysis",
         "pkg:metafor",
@@ -623,8 +623,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "- **GENQM where R's distribution of Q_a fails** (`rma`, 1.35.0): with a weight 0 (or 1e−9) beside positive ones, and with 200 studies in the example, R's GENQM estimate is 0 and its GENQ interval empty although the equation has a positive root (two positive weights: the closed form 0.272 on dat.bcg; 200 studies: 0.04996, the GENQ estimate 0.049); rStats.js solves P(Q_a ≤ q_obs | tau2) = 1/2.",
-        "ja": "- **R の Q_a の分布が崩れる所の GENQM** (`rma`、1.35.0): 正の重みに重み 0 (か 1e−9) が混じるとき、また例では 200 研究のとき、R の GENQM の推定値は 0、GENQ の区間は空になります。方程式には正の根があります (正の重み 2 つ: dat.bcg で閉じた形 0.272。200 研究: 0.04996、GENQ の推定値は 0.049)。rStats.js は P(Q_a ≤ q_obs | tau2) = 1/2 を解きます。"
+        "en": "- **GENQM where R's distribution of Q_a fails** (`rma`, 1.35.0): with a weight 0 (or 1e−9) beside positive ones, and with 200 studies in the example, R's GENQM estimate is 0 and its GENQ interval empty although the equation has a positive root (two positive weights: the closed form 0.272 on dat.bcg; 200 studies: 0.04996, the GENQ estimate 0.049); rStats.js solves P(Q_a ≤ q_obs | tau2) = 1/2. (R returns 0 without a search when the upper probability at τ² = 0 exceeds 1/2, and neither leaves out studies of weight 0 nor checks Farebrother's failure code: an outside reader's account.)",
+        "ja": "- **R の Q_a の分布が崩れる所の GENQM** (`rma`、1.35.0): 正の重みに重み 0 (か 1e−9) が混じるとき、また例では 200 研究のとき、R の GENQM の推定値は 0、GENQ の区間は空になります。方程式には正の根があります (正の重み 2 つ: dat.bcg で閉じた形 0.272。200 研究: 0.04996、GENQ の推定値は 0.049)。rStats.js は P(Q_a ≤ q_obs | tau2) = 1/2 を解きます。 (R は τ² = 0 での上側の確率が 1/2 を超えると探索せずに 0 を返し、重み 0 の研究を除くことも Farebrother の異常終了を調べることもしません: 外部の読み手の説明。)"
       },
       "functions": [
         "rma"
@@ -654,7 +654,7 @@
         "date": "2026-12-03",
         "file": "differences/review/2026-12-03-claude-1.35.txt"
       },
-      "notes": "",
+      "notes": " Updated on 2026-12-03 (1.35.0): an outside reader's account of metafor 5.2-1, experiments/metafor135-chatgpt-answer.md.",
       "tags": [
         "area:meta-analysis",
         "pkg:metafor",
@@ -737,8 +737,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "- **robust with clubSandwich** (`robustRma`'s `clubSandwich`, 1.35.0): rStats.js computes the CR2 estimator (Pustejovsky and Tipton 2018), Satterthwaite's degrees of freedom and the HTZ test itself; the clubSandwich package that metafor calls is not in the reference image. Its CR2 matrix equals sandwich's vcovCL(type = \"HC2\") where the variances are equal within each cluster and for clusters of one estimate, and differs (3 % in the example) where they are not; the degrees of freedom were checked against their closed forms only.",
-        "ja": "- **clubSandwich の robust** (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。CR2 の行列は、クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich の vcovCL(type = \"HC2\") と一致し、そうでない所では違います (例で 3 %)。自由度は閉じた形とだけ照合しました。"
+        "en": "- **robust with clubSandwich** (`robustRma`'s `clubSandwich`, 1.35.0): rStats.js computes the CR2 estimator (Pustejovsky and Tipton 2018), Satterthwaite's degrees of freedom and the HTZ test itself; the clubSandwich package that metafor calls is not in the reference image. The computation was checked against a description of clubSandwich's procedure and the paper's identities (the CR2 matrix exactly unbiased under the working model, the degrees of freedom the exact moments). It equals sandwich's vcovCL(type = \"HC2\") where the variances are equal within each cluster and for clusters of one estimate; where they are not, sandwich's weighted HC2 is a different estimator (not unbiased under the working model) and the two differ (1 % in the example).",
+        "ja": "- **clubSandwich の robust** (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。計算は clubSandwich の手順の説明と論文の恒等式 (CR2 の行列が作業モデルの下で厳密に不偏、自由度が正確なモーメント) で確かめました。クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich のvcovCL(type = \"HC2\") と一致し、そうでない所では sandwich の重み付きの HC2 が別の推定量 (作業モデルの下で不偏でない)のため違います (例で 1 %)。"
       },
       "functions": [
         "robustRma"
@@ -759,7 +759,10 @@
         "experiments/feat135-metafor-cr1.R",
         "experiments/feat135-metafor-cr2.R",
         "experiments/feat135-metafor-log.md",
-        "test/metafor135.test.ts"
+        "test/metafor135.test.ts",
+        "experiments/feat135-cr2-1.R",
+        "experiments/feat135-cr2-log.md",
+        "experiments/metafor135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
@@ -768,12 +771,13 @@
         "date": "2026-12-03",
         "file": "differences/review/2026-12-03-claude-1.35.txt"
       },
-      "notes": "",
+      "notes": " Rewritten on 2026-12-03: CR2 checked against an outside reader's account of clubSandwich 0.7.0 and the paper (briefs/features-1.35/cr2-done.ja.md).",
       "tags": [
         "area:meta-analysis",
         "pkg:metafor",
         "pkg:sandwich",
-        "topic:validation"
+        "topic:validation",
+        "topic:weights"
       ]
     },
     {

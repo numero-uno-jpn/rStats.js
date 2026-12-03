@@ -23,8 +23,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (71)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (285)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (171)
-- [意図的な違い](#design-choice) (472)
-- [R に合わせた挙動](#matched) (46)
+- [意図的な違い](#design-choice) (471)
+- [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (28)
 - [補足](#note) (10)
 - [付録 A: 補足と参照](#appendix-a)
@@ -156,7 +156,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0962 | 1.34.0 | 平均 0 の研究がある `sm: "ROM"` の `metacont` と `sm: "MLN"` の `metamean` | meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と tau2 はその研究を除くのに、予測区間の自由度 (k - 1)、Hartung-Knapp の自由度と尺度 (k - 1 で割る)、部分群の df.Q.w は数え、trimfill は止まります ("NA/NaN/Inf in foreign function call")。rStats.js はその研究を k に数えない (k が 1 少ない) ので、予測区間と Hartung-Knapp の区間はその研究を除いたメタ分析のものになります (Q・tau2・併合値は R と同じ)。 | R: meta; R の誤り: 確定; 報告: R064 |
-| D1025 | 1.34.1 | `rma(yi, vi, mods = x, intercept = FALSE)` | **R:** QE がモデルの Pearson 残差の二乗和にならない: yi = (0.7372, 0.2152)、vi = (0.02769, 0.03306)、x = (1.38, −2.21) で 0.2368 (当てはめ値 b x、b = 0.10325 の残差では 18.719)。QEp・I2・H2 と QE に基づく推定量 (DL・HS・HSk) もずれる (残差が大きいのに tau2 0)<br>**rStats.js:** QE = sum((yi − x b)² / vi) = 18.719 (R 自身の Pearson 残差の二乗和) | R: R 本体; R の誤り: 疑い |
+| D1025 | 1.34.1 | `rma(yi, vi, mods = x, intercept = FALSE)` | **R:** QE がモデルの Pearson 残差の二乗和にならない: yi = (0.7372, 0.2152)、vi = (0.02769, 0.03306)、x = (1.38, −2.21) で 0.2368 (当てはめ値 b x、b = 0.10325 の残差では 18.719)。QEp・I2・H2 と QE に基づく推定量 (DL・HS・HSk) もずれる (残差が大きいのに tau2 0)<br>**rStats.js:** QE = sum((yi − x b)² / vi) = 18.719 (R 自身の Pearson 残差の二乗和) | R: R 本体; R の誤り: 確定 |
 | D1064 | 1.35.0 | GEN の 1 列の rma.mv の AIC | (`rmaMv`、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (<code>~ 0 + x &#124; outer</code>) で 1 つ多く数えます (p = 2・tau2 固定で 3)。 | R: metafor; R の誤り: 疑い |
 
 <a id="r-bug-estimated-marginal-means"></a>
@@ -550,7 +550,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1027 | 1.34.1 | 上限が R の探索区間の端 (100 以上。10 tau2 などのこともある。?confint.rma に「上限がある値より上としか分からないことがある」) を超える `confint(rma(...))` と meta の tau2 区間 (Q-profile・Jackson・BJ) | **R:** 区間の端 (100) を上限として返す (I2・H2 もそこから)<br>**rStats.js:** 定義の方程式の根 (2 研究で R が 100 のところ 7312.35 など) | R: meta, metafor |
 | D1028 | 1.34.1 | 尺度 1e-3 の推定値 (標準誤差 1e-4 付近) の `regtest()` (model "rma") と `metabias(method.bias = "Thompson")` | **R:** エラー "Model matrix not of full rank. Cannot fit model."<br>**rStats.js:** 検定を返す。同じデータを 1000 倍した R の値と一致 (z 1.6775538397971 対 R の 1.6775538397970) | R: meta, metafor |
 | D1029 | 1.34.1 | 根が `tau2.max` を超える `metagen(..., method.tau = "PM")` | **R:** エラー "Value of 'tau2.max' too low. Try increasing 'tau2.max' or switch to another 'method'."<br>**rStats.js:** 根を返す (探索区間を広げる) | R: meta |
-| D1056 | 1.35.0 | R の Q_a の分布が崩れる所の GENQM | (`rma`、1.35.0): 正の重みに重み 0 (か 1e−9) が混じるとき、また例では 200 研究のとき、R の GENQM の推定値は 0、GENQ の区間は空になります。方程式には正の根があります (正の重み 2 つ: dat.bcg で閉じた形 0.272。200 研究: 0.04996、GENQ の推定値は 0.049)。rStats.js は P(Q_a ≤ q_obs \| tau2) = 1/2 を解きます。 | R: metafor |
+| D1056 | 1.35.0 | R の Q_a の分布が崩れる所の GENQM | (`rma`、1.35.0): 正の重みに重み 0 (か 1e−9) が混じるとき、また例では 200 研究のとき、R の GENQM の推定値は 0、GENQ の区間は空になります。方程式には正の根があります (正の重み 2 つ: dat.bcg で閉じた形 0.272。200 研究: 0.04996、GENQ の推定値は 0.049)。rStats.js は P(Q_a ≤ q_obs \| tau2) = 1/2 を解きます。 (R は τ² = 0 での上側の確率が 1/2 を超えると探索せずに 0 を返し、重み 0 の研究を除くことも Farebrother の異常終了を調べることもしません: 外部の読み手の説明。) | R: metafor |
 | D1060 | 1.35.0 | rma の新しい推定量の尺度 | : 他の推定量と同じく、PMM・GENQ・GENQM は 1e−150 から 1e150 (分散 1e±300) と重み × 1e±200 で同変です。R の se.tau2 は 1e300 と重み × 1e±200 で NA、GENQM は 1e−150 で 0 になります。モデレーター + 1e8 では R は "Model matrix not of full rank" で止まり、rStats.js は当てはめます。 | R: metafor |
 | D1063 | 1.35.0 | rma.mv の退化した入力 | (`rmaMv`、1.35.0): 空間の range を 0 に固定すると極限 (相関はすべて 0。metafor は NaN)、`R` つきの <code>~ 1 &#124; id</code> の項が 1 水準なら 1 水準の警告で 0 に固定 (metafor は "'V' is not a square numeric matrix" で止まる)、すべて 1 の行列の Rscale "cor0" はエラーです (0/0。metafor は NaN の当てはめ)。 | R: metafor |
 | D1065 | 1.35.0 | rma.mv の新しい構造の尺度 | (`rmaMv`、1.35.0): 効果 × 1e−150・分散 × 1e−300 で metafor の R・CAR・SPEXP の当てはめは誤り (分散 0 か相対 1e-8 のずれ)、GEN はエラーです。GEN の列 × 1e±100 も metafor ではエラーです。rmaMv は同じ当てはめを尺度を変えて返します (range と傾きの分散は座標と列に追従)。 | R: metafor |
@@ -917,7 +917,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0829 | 1.21.0 | `metagen` | metafor は tau2 の変化が絶対値 1e-5 未満になると Fisher scoring を停止しますが、これは REML 尤度の最大値に達する前です (3 研究の場合は 0.0463221 で停止し、最大値は 0.0463207)。データの尺度を変えると相対的な結果も異なります。1.21.0 からは `metagen` と、それを基にする関数 (`metabin`、`metacont`、...、`trimfill`、`metainf`、`metacum`、`metaSubgroup`) は最大値まで反復します。R の `control = list(threshold = 1e-14)` と一致し (R の `trimfill` は control なしで再当てはめします)、どの尺度でも同じ結果になります。`rma` は metafor の既定を維持します。 | R: metafor |
 | D0874 | 1.27.0 | rma.mv と rma.glmm は最適点まで最大化します | metafor の nlminb (rma.mv) と glmer・nlminb の探索 (rma.glmm) は最適点の手前で止まるため、成分と係数は R と最大で相対 1e−5 違います (rma.glmm の UM.RS の標準誤差は glmer の止まった点でのHessian のため最大 4e−3)。対数尤度は R を下回りません。成分を固定すると、rma.mv の ML・REML の対数尤度・係数・標準誤差はR と全桁一致します。境界の相関はちょうど ±1 (R は 0.99999999999)、0 の成分はちょうど 0 です。 | R: metafor |
 | D1026 | 1.34.1 | moderators の有無どちらの tau2 も丸め程度の `rma(..., mods)` (締めた閾値の REML が 6.5e-14 で止まる) | **R:** 二つの丸め残差の比から R2 = 80.8%<br>**rStats.js:** 0 (どちらの tau2 も 0) |  |
-| D1055 | 1.35.0 | tau2 の一般化 Q の区間 | (type "GENQ" の `confintRma`、1.35.0。推定量 GENQ・GENQM の既定): rStats.js は P(Q_a ≤ q_obs \| tau2) = 1 − α/2 と α/2 の根を返します (独立の Imhof 積分で 1e-12 まで確認)。R の端は dat.bcg で最大相対 1e-3、乱数のデータで 6e-3 違います (control tol 1e-13 でも。GENQM の推定値 (中央値) は 1e-12 で一致): R の Q_a の分布か根の探索が裾で不正確です。 | R: metafor |
+| D1055 | 1.35.0 | tau2 の一般化 Q の区間 | (type "GENQ" の `confintRma`、1.35.0。推定量 GENQ・GENQM の既定): rStats.js は P(Q_a ≤ q_obs \| tau2) = 1 − α/2 と α/2 の根を返します (独立の Imhof 積分で 1e-12 まで確認)。R の端は dat.bcg で最大相対 1e-3、乱数のデータで 6e-3 違います (control tol 1e-13 でも。GENQM の推定値 (中央値) は 1e-12 で一致): R の Q_a の分布か根の探索が裾で不正確です。 R の分布関数は CompQuadForm の Farebrother 法 (既定の精度 1e-10) で、R はその異常終了の知らせを調べません (外部の読み手の説明)。control の tol は根の探索の許容にしか効きません。 | R: metafor |
 | D1059 | 1.35.0 | rmaGlmm の試験的な尺度 | : RR・RD・PLN・PR は metafor の試験的なモデル (log と identity リンクの二項、警告つき) に従います。metafor の glmer が途中で止まる所 (RR の UM.FS: max\|grad\| 0.0046) では、rStats.js の推定値は最大 2e-4 違います (1.27.0 の Choice 1 と同じく最適点まで最大化)。RD (UM.FS) と PR の ML は、[0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度で当てはめます。metafor の lme4 の当てはめは、その推定値で対数尤度が −Inf です (D1079)。 | R: lme4, metafor |
 | D1062 | 1.35.0 | 空間の range の confintRmaMv | は profile の切断値での根か境界 0・Inf を返します。metafor の区間は探索の端 est/10 と 10 est で終わり、そこではまだ profile が切断値の上です (SPEXP の例: (0.109, 10.9) に対して (0, 1712))。 | R: metafor |
 
@@ -1385,7 +1385,6 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0666 |  | EB と PM の `tau2` の推定値 | rStats.js は、推定方程式 `Q(tau2) = k - p` を倍精度に近い精度まで解きます。R の EBは Fisher スコアリングで `tau2` の変化が `1e-5` 未満になったところで止め、PM は `uniroot` の既定の絶対許容誤差`eps^0.25` で止めます。Colditz の例では、高い精度で求めた根が `0.31806845220502395618` で、R は EB で`0.31806851577130507`、PM で `0.31809371186301522` を返します。推定量の違いではなく、反復の止め方の違いです。 PMM (1.35.0) も PM と同じです: 根は 1e-14 まで解きます (R の uniroot の eps^0.25 では dat.bcg で相対 6e-5)。 | R: R 本体 |
-| D0667 |  | EB と PM の `se.tau2` (既知の違い) | rStats.js は、収束した根で評価した Q-profile のデルタ法の一次近似`sqrt(2 * (k-p)) / sum(w_i^2 * (y_i - X_i beta)^2)` を使います。Colditz の例で `0.17691603426976156` です。R はEB で `0.17366305545243807`、PM で `0.17367414982800913` を返し、約 1.9% 小さい値です。R のヘルプには、EB と PM の`se.tau2` の式が書かれていません。試した 3 つの近似 (上の Q-profile のデルタ法、ML の Fisher 情報`sqrt(2 / sum(w_i^2))` で `0.16065820987037540`、REML の Fisher 情報で `0.16857655354986841`) は、どれも R の値に一致しません。許容誤差を広げて R に合わせるのではなく、既知の違いとして記録し、テストは rStats.js の式を厳密に確かめています。 1.34.1 の乱数の入力での照合では最大 36 倍違いました (PM: rStats.js 0.555、R 0.0153。0.160 対 0.00056)。R の式は依然として分かりません。 PMM (1.35.0) も PM と同じです: se.tau2 は rStats.js のデルタ法です (dat.bcg で R とは 8 % 違う)。 | R: metafor |
 | D0668 |  | Q-profile と profile likelihood の区間の端 | rStats.js は、区間を決める方程式を倍精度に近い精度まで解きます。R の区間の根の探索は `uniroot` の既定の絶対許容誤差 `eps^0.25` (約 `1.22e-4`) で止まるため、小さい下限では差が目立つことがあります。たとえば BCG のメタ回帰の例では、高い精度で求めた profile likelihood の下限が`0.005806634710718457` で、R は `0.005819022051320988` を返します。差は R の止め方の許容誤差の範囲です。 meta の tau2 区間 (`method.tau.ci` の QP・J・BJ) も同じです (meta はそこへ control を渡しません。1.34.1 の照合で最大 1.21e-4 の差)。 | R: meta |
 | D0669 |  | 0 に近い対数の比 (`escalc` の `"RR"`・`"OR"`) | 2 群の比率の差が 1e-12 程度以下のとき、R の対数リスク比・対数オッズ比は 0 に丸められます (正確な対数オッズ比が約 -1e-12 の所で 0 など)。rStats.js は、交差積の差を(2 の冪で尺度を揃えた double-double の演算で) 正確に保ち、0 でない値を返します。 | R: R 本体 |
 | D0809 | 1.20.0 | `netmeta` | `netmeta` とその関数は TE と seTE を 1e-300 倍から 1e300 倍しても同変です (R は 1e±10 から特異な連立方程式で失敗します)。メタ分析の関数も同じです (`confintRma` の Q-profile の端は、1.20.0 より前は単位から離れた尺度で誤っていました)。`rma`・`metareg` は、どの尺度の説明変数も、大きな共通の値を含む説明変数も受け付けます。 | R: meta, netmeta |
@@ -1403,7 +1402,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0964 | 1.34.0 | どの研究にも重みがないメタ分析 | (`metacont`・`metamean` で sd がすべて 0、`metagen` で seTE がすべて 0、推定値がすべて NA) はエラーにします ("meta: no study with a finite estimate and standard error")。meta は k = 0 ですべて NA を返します。 | R: meta |
 | D0967 | 1.34.0 | `netleague` の既定 | は `bracket: "("`・`separator: " to "` ("est (lower to upper)") です。netmeta の既定は "[" と "; " (meta の設定) です。それらを渡せば文字列は R と同じです。 | R: meta, netmeta |
 | D1057 | 1.35.0 | rma の weights と vcalc の rvars | : `weights` の NaN は yi・vi と同じくエラーです (metafor はその研究を除きます)。重みがすべて 0 もエラーです ("Model matrix is not full rank."。metafor は "singular matrix 'a' in solve")。`rvars` の `vcalc` は各クラスタ (と部分群) の行が連続していることを求めます (そうでなければエラー。metafor は別のクラスタの行を組にします。ヘルプは連続した行を求めています)。重みが 1e200 付近でも `vcalc` の対比の相関を計算します (1.35.0 より前の rStats.js は NaN。R は計算します)。 | R: metafor |
-| D1058 | 1.35.0 | clubSandwich の robust | (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。CR2 の行列は、クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich の vcovCL(type = "HC2") と一致し、そうでない所では違います (例で 3 %)。自由度は閉じた形とだけ照合しました。 | R: metafor, sandwich |
+| D1058 | 1.35.0 | clubSandwich の robust | (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。計算は clubSandwich の手順の説明と論文の恒等式 (CR2 の行列が作業モデルの下で厳密に不偏、自由度が正確なモーメント) で確かめました。クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich のvcovCL(type = "HC2") と一致し、そうでない所では sandwich の重み付きの HC2 が別の推定量 (作業モデルの下で不偏でない)のため違います (例で 1 %)。 | R: metafor, sandwich |
 | D1061 | 1.35.0 | rma.mv の空間の range は複数の初期値から | (`rmaMv`、1.35.0): rmaMv は SPEXP・SPGAU・SPLIN・SPRAT・SPSPH の range を 7 つの初期値 (距離の分位、最小の半分、最大の 2 倍) から当てはめ、`control.rhoInit` を与えない限り尤度の最もよいものを残します。metafor は 1 回で、低い局所最大で止まることがあります (dat.maire2019: −202.63。rho.init = 10 なら metafor も −198.17。ヘルプにもあるとおり)。 | R: metafor |
 | D1066 | 1.35.0 | rma.mv の R・dist・sparse | (`rmaMv`、1.35.0): `R` と `dist` の行列の名前は 1 組です (`{ names, values }`。metafor は行名だけ・列名だけも受け、行名と列名の並びが違うと別の当てはめになります)。`sparse` は受け付けて何も変えません (metafor の sparse の当てはめは最適化の許容内で違い、空間の構造では Matrix パッケージの警告が出ます)。乱効果の変数の欠測は metafor と同じくエラーです (1.35.0 より前の rStats.js は水準にしていました)。大圏距離 (`dist = "gcd"`) はありません。距離行列を渡してください。 | R: Matrix, metafor; R の誤り: 疑い |
 
@@ -1711,6 +1710,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D0667 |  | EB・PM・PMM の `se.tau2` | metafor と同じく、推定値での wᵢ = 1 / (vᵢ + τ²) から sqrt(2) k / (Σ wᵢ · sqrt(k − p)) (k は当てはめに入った研究の数、p は係数の数) です (1.35.0 から。それまでの rStats.js は Q-profile の一次のデルタ法で、乱数のデータでは R の値の最大 36 倍でした)。R との違いは τ² の違いだけで、R の EB と PM は根の手前で止まります (D0666)。 | R: metafor |
 | D0965 | 1.34.0 | R と同じく、`rmaGlmm` は内部の glm の当てはめ (等効果・飽和モデル) の警告を返しません | metafor の rma.glmm も出しません (データ・モデル・方法の 46 通りで確認)。内部の glm は、精度のための厳しい収束の設定のために警告しうる ("fitted probabilities numerically 0 or 1 occurred" と、分離したデータへの rStats.js 独自の警告) もので、同じ設定なら R の glm も前者を出しますが、既定の設定の R の glm は出しません。glmer の当てはめと escalc の警告は返します。 | R: metafor |
 | D1030 | 1.34.1 | Q-profile の信頼集合が空のときの `confintRma` | (tau2 = 0 の Q が下側の分位点より小さい): R と同じく [0, 0] (I2 0、H2 1)、`ci.null` true、符号 "<" です (?confint.rma「空集合 ... または限界 [0,0] の区間」)。1.34.1 より前は上限が NaN でした。 | R: metafor |
 

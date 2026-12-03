@@ -142,13 +142,22 @@ All **decided as recommended (awaiting the user's confirmation)**.
     rows in data order within each cluster (well defined, but not R's). Recommended: the error.
 20. **vcalc's weights near 1e200** (time2 and the grp path of 1.27.0): the square roots taken apart (NaN before).
     Recommended: keep (a fix of 1.27.0's path too).
-21. **robust's clubSandwich is computed by rStats.js** (the option's name is R's; the package is not in the oracle
-    image, so it is not compared with clubSandwich): the CR2 of Pustejovsky and Tipton (2018) with D_j'D_j = Phi_jj; it
-    equals sandwich's vcovCL(type = "HC2") (Bell and McCaffrey's adjustment of the whitened model) where the variances
-    are equal within each cluster and for clusters of one estimate, and differs (3 % in the example) otherwise;
-    Satterthwaite and HTZ from the papers, checked against their closed forms (balanced: J − 1). Alternatives: not
-    offering it until clubSandwich can be compared. Recommended: offer it, documented as not compared, and compare when
-    clubSandwich is added to the image.
+21. **robust's clubSandwich is computed by rStats.js** (the option's name is R's; the package is in no image, so it is
+    not compared with clubSandwich's output): the CR2 of Pustejovsky and Tipton (2018, eqs. 7-8: A_j = D_j'B_j^(+1/2)D_j
+    with D_j'D_j = Phi_jj), Satterthwaite's nu (eq. 11) and the HTZ test (eqs. 12-13). Checked (experiments/feat135-cr2-log.md)
+    against an outside reader's account of clubSandwich 0.7.0 (experiments/metafor135-chatgpt-answer.md, item 5): the
+    same A_j for rma (Theta_j = diag(v_i + tau2), the block (I - H_jj) Theta_j, equal to 6.7e-16 by an independent
+    implementation; the account's Theta_j = L_j L_j' read as the paper's L_j'L_j, the only form meeting the criterion
+    for rma.mv's non-diagonal Theta_j), the same Satterthwaite and HTZ; exactly unbiased under the working model (rma,
+    user weights, rma.mv) and the df equal to the exact normal-theory moments (tests). It equals sandwich's
+    vcovCL(type = "HC2") (default cadjust) where the variances are equal within each cluster and for clusters of one
+    estimate; where they are not, sandwich's weighted HC2 is another estimator, not unbiased under the working model
+    (1.5e-4 in the example; the matrices 1.1 % apart), so the difference is not an error of rStats.js. rStats.js's own
+    vcovCL HC2 (D0525: the whitened model's symmetric adjustment) is another unbiased solution, 0.44 % from this CR2
+    in the example: the paper's symmetric A_j with Phi = Theta, as the account, is what robust uses. Possible
+    difference left: the account's eigenvalue cut "1e-12 or less" (absolute?) against rStats.js's 1e-12 relative to the
+    largest (scale-equivariant). Alternatives: not offering it until clubSandwich can be compared. Recommended: offer
+    it, documented as not compared with clubSandwich's output, and compare when clubSandwich is added to the image.
 22. **rma.glmm's RR, RD, PLN and PR as R's experimental measures** (with R's warning; CM.EL and CM.AL R's error). RD and
     PR with ML are not fitted by rStats.js's glmer (identity link; its error) where R's lme4 fits with a Hessian
     warning: remaining. Recommended: offer the measures, the identity-link ML fits left as an error until glmer handles

@@ -11,8 +11,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-inaccurate` | 171 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 285 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 71 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 472 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
-| `matched` | 46 | rStats.js deliberately matches R, including R's quirks |
+| `design-choice` | 471 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `matched` | 47 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 28 | a feature of R that rStats.js does not offer |
 | `note` | 10 | background or context, not a difference by itself |
 
@@ -21,8 +21,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1004 | not a question of a bug in R |
-| `suspected` | 31 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 41 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `suspected` | 30 | an error in R is suspected (from the output; not yet confirmed) |
+| `confirmed` | 42 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
@@ -42,7 +42,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Competing risks | 11 |  |  | 1 | 10 |  |  |  |
 | Parametric survival regression | 11 |  |  |  | 10 |  |  | 1 |
 | Sample size and power for trial designs | 14 | 4 |  | 5 | 5 |  |  |  |
-| Meta-analysis | 5 | 1 |  |  | 4 |  |  |  |
+| Meta-analysis | 5 | 1 |  |  | 3 | 1 |  |  |
 | Mixed models: confint and simulate | 10 | 1 | 2 | 2 | 5 |  |  |  |
 | Small tests: Tamhane's T2, Page's test and Grubbs' test | 6 |  |  |  | 6 |  |  |  |
 | Multivariate analysis: manova, lda and cancor | 2 |  |  |  | 2 |  |  |  |
@@ -92,7 +92,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Regression (`regression`) | 74 | 6 | 11 |  | 50 | 3 | 1 | 3 |
 | Mixed models (`mixed-models`) | 53 | 2 | 7 | 2 | 39 |  | 3 |  |
 | Survival analysis (`survival-analysis`) | 89 | 3 | 19 | 5 | 56 | 1 | 4 | 1 |
-| Meta-analysis (`meta-analysis`) | 47 | 8 | 8 | 3 | 23 | 2 | 3 |  |
+| Meta-analysis (`meta-analysis`) | 47 | 8 | 8 | 3 | 22 | 3 | 3 |  |
 | Estimated marginal means (`estimated-marginal-means`) | 28 | 5 | 6 | 1 | 15 |  | 1 |  |
 | Causal inference (`causal-inference`) | 36 |  | 3 |  | 32 |  | 1 |  |
 | Multivariate analysis (`multivariate-analysis`) | 25 |  | 1 |  | 24 |  |  |  |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 314 | 38 | 72 | 17 | 170 | 11 | 5 | 1 |
 | `lme4` | 41 | 5 | 4 | 2 | 28 |  | 2 |  |
-| `metafor` | 24 | 6 | 6 | 1 | 8 | 2 | 1 |  |
+| `metafor` | 24 | 6 | 6 | 1 | 7 | 3 | 1 |  |
 | `survival` | 21 | 1 | 5 | 3 | 9 |  | 2 | 1 |
 | `emmeans` | 18 | 5 | 4 |  | 9 |  |  |  |
 | `DescTools` | 17 | 8 | 2 | 2 | 4 |  | 1 |  |
@@ -191,19 +191,19 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `degenerate` | 151 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 13 | 33 | 10 | 82 | 9 | 1 | 3 |
 | `missing` | 61 | missing values (NA, NaN in data) | 1 | 14 | 4 | 36 | 3 | 2 | 1 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 149 | checking of the input: what is an error in one and accepted in the other | 3 | 16 | 10 | 110 | 9 | 1 |  |
-| `convergence` | 161 | iterations and optimisers: where they stop, maxima, starting values | 33 | 30 | 9 | 72 | 9 | 3 | 5 |
-| `random` | 87 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 7 | 9 | 8 | 57 | 1 | 5 |  |
+| `validation` | 148 | checking of the input: what is an error in one and accepted in the other | 3 | 16 | 10 | 109 | 9 | 1 |  |
+| `convergence` | 160 | iterations and optimisers: where they stop, maxima, starting values | 33 | 30 | 9 | 71 | 9 | 3 | 5 |
+| `random` | 87 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 7 | 9 | 8 | 56 | 2 | 5 |  |
 | `exact` | 45 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 11 | 3 |  |  |
 | `large` | 49 | large sizes: performance, memory, limits on sizes | 8 | 9 | 2 | 29 | 1 |  |  |
 | `interface` | 61 | the interface: names, arguments, options, the shape of results | 1 | 5 | 2 | 47 | 4 | 2 |  |
-| `output` | 140 | messages, warnings, printing and labels | 4 | 28 | 8 | 89 | 7 | 2 | 2 |
+| `output` | 139 | messages, warnings, printing and labels | 4 | 28 | 8 | 88 | 7 | 2 | 2 |
 | `intervals` | 98 | confidence and prediction intervals | 8 | 19 | 15 | 45 | 6 | 5 |  |
 | `p-values` | 89 | p-values and test statistics | 18 | 13 | 9 | 43 | 6 |  |  |
-| `r-version` | 49 | depends on the version of R or of the package | 15 | 9 | 8 | 12 | 4 |  | 1 |
+| `r-version` | 48 | depends on the version of R or of the package | 15 | 9 | 8 | 11 | 4 |  | 1 |
 | `platform` | 7 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 110 | weights (case, frequency, sampling) | 6 | 28 | 5 | 61 | 4 | 4 | 2 |
+| `weights` | 111 | weights (case, frequency, sampling) | 6 | 28 | 5 | 62 | 4 | 4 | 2 |
 | `dates-calendar` | 2 | dates and calendars |  |  | 1 | 1 |  |  |  |
 
 ## By version
@@ -323,7 +323,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0101 | confirmed |  | R022 | AIC of a gaussian glm with rows of weight 0 — Inf: the family's aic takes log(0) of their weights and counts … |
 | D0102 | confirmed | base-r | R023 | residuals(glm, "deviance") without residual degrees of freedom — 0 for every row, also for a fit that has not … |
 | D0106 | confirmed |  | R024 | optim(method = "CG") — cgmin overwrites the start's value with the accepted one before fitting the parabola … |
-| D1025 | suspected | base-r |  | rma(yi, vi, mods = x, intercept = FALSE) — QE is not the sum of the model's squared Pearson residuals: 0.2368 … |
+| D1025 | confirmed | base-r |  | rma(yi, vi, mods = x, intercept = FALSE) — QE is not the sum of the model's squared Pearson residuals: 0.2368 … |
 | D0134 | confirmed | nortest | R025 | nortest's pearson.test with a value whose pnorm rounds to 1 (an outlier about 8.3 sd or more above the mean) … |
 | D0135 | undecided | psych | R026 | psych's omega (minres) with a uniqueness at the lower bound 0.005 (a Heywood case) — fa passes L-BFGS-B the … |
 | D0136 | confirmed | psych | R026 | psych's alpha with a singular item correlation matrix (a repeated item, an item that is the sum of others, or … |
@@ -445,7 +445,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R065 draft: decide whether to send (R (stats4): stats4: profile() of an mle fit with 'which' given by name fails with "subscript out of bounds" (a request: accept names, as confint does, or give a clear error))
 - R067 candidate: decide whether to send (TOSTER: boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location))
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
-- D1025 r-bug (suspected) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
+- D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
 - D1069 r-bug (suspected) without a report: - **mcreg with "PaBaLarge" and too few points** (1.35.0): where Passing-Bablok's

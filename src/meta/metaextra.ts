@@ -188,7 +188,8 @@ function lmT(X: number[][], y: number[], j: number, weights?: number[]): { est: 
  * Tests for funnel plot asymmetry (meta's `metabias()`): "Egger" (default for continuous outcomes: the intercept of
  * TE/seTE on 1/seTE, t on k - 2), "Begg" (Kendall's S of the standardised deviations against the variances, no
  * continuity correction), "Thompson" (Thompson-Sharp: the REML meta-regression on seTE, its z with t(k - 2) p),
- * "Harbord" (binary: lm(Z/sqrt(V) ~ sqrt(V)) with Z = O - E and V the hypergeometric variance) and "Peters" (binary:
+ * "Harbord" (binary: lm(Z/sqrt(V) ~ sqrt(V)) with Z = O - E and V the hypergeometric variance; for a metabin fit with
+ * sm "RR" the score of the log risk ratio, Z = (a n2 - c n1) / F and V = N E / (4 F), as meta) and "Peters" (binary:
  * lm(TE ~ 1/N) with weights 1/(1/(a + c) + 1/(b + d))). Harbord and Peters need the 2 x 2 counts (`counts`).
  * Equivalent to `meta::metabias()` in R.
  *
@@ -231,7 +232,16 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
   const a = idx.map((i) => c.e1[i]!), b = idx.map((i) => c.n1[i]! - c.e1[i]!), cc = idx.map((i) => c.e2[i]!), d = idx.map((i) => c.n2[i]! - c.e2[i]!);
   if (method === "Harbord") {
     const N = a.map((x, j) => x + b[j]! + cc[j]! + d[j]!); const n1 = a.map((x, j) => x + b[j]!), m1 = a.map((x, j) => x + cc[j]!);
-    const Z = a.map((x, j) => x - (n1[j]! * m1[j]!) / N[j]!); const V = N.map((n, j) => (n1[j]! * (n - n1[j]!) * m1[j]! * (n - m1[j]!)) / (n * n * (n - 1)));
+    // the efficient score and its variance: of the log odds ratio (OR, RD), or of the log risk ratio for sm "RR",
+    // Z = (a n2 - c n1) / F and V = N E / (4 F) with E = a + c, F = N - E (1.35.0: an outside reader's account of meta
+    // 8.5-0, checked on R's output to 1e-15, experiments/meta135-chatgpt-answer.md; the OR's score was used before)
+    const rr = m.sm === "RR";
+    const Z = rr
+      ? a.map((x, j) => (x * (N[j]! - n1[j]!) - cc[j]! * n1[j]!) / (N[j]! - m1[j]!))
+      : a.map((x, j) => x - (n1[j]! * m1[j]!) / N[j]!);
+    const V = rr
+      ? N.map((n, j) => (n * m1[j]!) / (4 * (n - m1[j]!)))
+      : N.map((n, j) => (n1[j]! * (n - n1[j]!) * m1[j]! * (n - m1[j]!)) / (n * n * (n - 1)));
     const r = lmT(V.map((v) => [Math.sqrt(v)]), Z.map((z, j) => z / Math.sqrt(V[j]!)), 0);
     return { statistic: r.t, df: r.df, pValue: 2 * pt1(-Math.abs(r.t), r.df, true, false), estimate: [r.est, r.se], method: "Linear regression test of funnel plot asymmetry (efficient score)" };
   }

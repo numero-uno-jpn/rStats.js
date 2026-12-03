@@ -144,6 +144,8 @@ export interface MetaResult {
   methodRandomCi: "classic" | "HK";
   /** The tau2 interval method used. */
   methodTauCi: "QP" | "J" | "BJ";
+  /** The summary measure of {@link metabin} (`"RR"`, `"OR"` or `"RD"`; absent for the other functions): {@link metabias}' Harbord test uses it. */
+  sm?: string;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
 }

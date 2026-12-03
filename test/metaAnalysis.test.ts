@@ -58,10 +58,9 @@ function compareRma(result:any, expected:any, warnings:string[], index:number,mi
     const rTau2=n(expected.tau2);
     const rStop=result.method==="PM"?Math.pow(Number.EPSILON,0.25):1e-5;
     if(Math.abs(rTau2-trueRoot)>rStop)mismatches.push(`case ${index} R tau2 is outside its documented stopping tolerance: ${rTau2} vs root ${trueRoot}`);
-    // The Q-profile delta-method SE used here is intentionally not relaxed to match R.
-    // Its high-precision value for this fixture is 0.17691603426976156; R reports
-    // 0.17366305545243807 (EB) and 0.17367414982800913 (PM), a formula difference, not root error.
-    close(result["se.tau2"],0.17691603426976156,`case ${index} se.tau2 vs Q-profile delta formula`,mismatches,1e-12);
+    // se.tau2 is metafor's sqrt(2) k / (sum w_i sqrt(k - p)) at the estimate (1.35.0, D0667 resolved), compared within the
+    // tolerance of R's tau2 (its stopping rule, above)
+    close(result["se.tau2"],n(expected["se.tau2"]),`case ${index} se.tau2`,mismatches,tol);
   } else {
     close(result.tau2,n(expected.tau2),`case ${index} tau2`,mismatches,tol);
     close(result["se.tau2"],n(expected["se.tau2"]),`case ${index} se.tau2`,mismatches,tol);

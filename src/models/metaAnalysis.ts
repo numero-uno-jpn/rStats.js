@@ -584,8 +584,16 @@ function tau2StandardError(
     const initialFit = weightedFit(y, v, X, initial);
     return ((initial / df) * Math.sqrt(2 * tracePVPV(initialFit.P, V))) / initialFit.minVariance;
   }
-  // First-order delta method for Q(tau^2)=df (PM, EB; PMM's Q(tau^2) = its median has the same derivative and variance).
-  // The normalized weights avoid forming w_i^2.
+  if (method === "EB" || method === "PM" || method === "PMM") {
+    // metafor's se.tau2 of EB, PM and PMM (PMM checked on test/fixtures/metafor135.json to the last digit): sqrt(2) k / (sum w_i sqrt(k - p)) with w_i = 1 / (v_i + tau2) at the estimate
+    // (1.35.0: an outside reader's account of metafor 5.2-1, checked on R's values of test/fixtures/metaRma.json to
+    // 5e-16, experiments/meta135-chatgpt-answer.md; until then a Q-profile delta method, D0667). The weights are
+    // divided by the smallest v_i + tau2 so that they stay in range
+    const m = Math.min(...V);
+    const sumScaled = V.reduce((s, z) => s + m / z, 0);
+    return df > 0 && sumScaled > 0 ? (Math.SQRT2 * k * m) / (sumScaled * Math.sqrt(df)) : NaN;
+  }
+  // (not reached for the methods above) the first-order delta method for Q(tau^2) = df
   const denominator = fit.residuals.reduce((s, z, i) => s + fit.weights[i]! * fit.weights[i]! * z * z, 0);
   return denominator > 0 && df > 0 ? (Math.sqrt(2 * df) * fit.minVariance * fit.minVariance) / denominator : NaN;
 }
@@ -1361,8 +1369,27 @@ export function rma(
       : tau2 === 0
         ? 1
         : (tau2 + vtilde) / vtilde;
+  // R2: for random-effects models the proportional reduction of tau2; for EE and FE metafor's adjusted R-squared of the
+  // weighted linear regression of the estimates on the moderators (weights 1/v_i, or the user's weights), in percent and
+  // at least 0, where the model has an intercept (1.35.0: an outside reader's account of metafor 5.2-1, checked on R's
+  // values of the random-input comparisons to 1e-14, experiments/metafor135-chatgpt-answer.md; 0 before)
+  const fixedR2 = (): number => {
+    const vw = userWeights === null ? v : userWeights.map((z) => (z > 0 ? 1 / z : Infinity));
+    const rss = weightedFit(y, vw, X, 0).qe;
+    const tss = weightedFit(y, vw, X.map(() => [1]), 0).qe;
+    if (!(tss > 0) || k - p <= 0) return 0;
+    return 100 * Math.max(0, 1 - (rss / tss) * ((k - 1) / (k - p)));
+  };
   const R2 =
-    opts.mods === undefined || p === 1 ? null : tau2Null > 0 ? 100 * Math.max(0, (tau2Null - tau2) / tau2Null) : 0;
+    opts.mods === undefined || p === 1
+      ? null
+      : method === "EE" || method === "FE"
+        ? hasIntercept
+          ? fixedR2()
+          : 0
+        : tau2Null > 0
+          ? 100 * Math.max(0, (tau2Null - tau2) / tau2Null)
+          : 0;
   const info = tau2StandardError(y, v, X, method, tau2, fit, baseFit, userWeights);
   const out = withFormula(
     built,
