@@ -3,7 +3,7 @@
 1.35.0 の各分野のエージェントが「推奨どおりに決めた (ユーザーの確認待ち)」とした Choices と、ユーザーの判断が要る残りもの
 をまとめた。ユーザーの離席中に、統合 (2026-12-03) でもすべて推奨どおりのまま進めた。項目ごとに、決めた内容・推奨の理由・
 別の選択肢・選択を変えたときの影響を書く。本文の詳細は各報告 (`briefs/features-1.35/*-done.ja.md`) と挙動の文書
-(`oracle/*-behaviour.md` の 1.35.0 の節) にある。差異 DB の番号は統合で付けたもの (D1044〜D1081 が新規)。
+(`oracle/*-behaviour.md` の 1.35.0 の節) にある。差異 DB の番号は統合で付けたもの (D1044〜D1083 が新規。D1082・D1083 は 2 回目の統合で足した bootTTOST の分)。
 
 確認の仕方の提案: 「別の選択肢」に変えたいものだけ番号で指示すれば足りる。何も言わなければ推奨どおりで公開する。
 
@@ -14,7 +14,7 @@
 | A1 | **R のイメージにパッケージを足すか**: statmod (lme4 の逆ガウスの乱数)、clubSandwich (robust の CR2・Satterthwaite・HTZ)、sp (rma.mv の大圏距離 `dist = "gcd"`) | 足していない。逆ガウスの乱数は論文の生成法 (R と未照合、D1054)、CR2 は論文から計算 (sandwich の HC2 と一致する所だけ照合、D1058)、gcd はエラーで距離行列を案内 (D1066) | 3 つを `oracle/Dockerfile.r46` と `scripts/r-experiment-check.mjs` の ALLOWED_PACKAGES に足し、照合の試験を書く | 足せば未照合の 3 か所を R と照合できる (違えば Choice の見直し)。イメージの作り直しと amd64 版の再ビルドが要る |
 | A2 | **mcr と TOSTER を実験の許可パッケージに足したこと** | diag2 のエージェントが ALLOWED_PACKAGES と REFERENCE_FUNCTIONS に足した (注釈に「ユーザーの確認待ち」) | 外す (mcreg の 5 方法・logTOST・wilcoxTOST の照合を取り消すか、別の方法にする) | 外すなら 1.35.0 の mcreg・TOST の実験・oracle がクリーンルームの方針外になる |
 | A3 | **分散パラメータ自体のプロファイル** (Gamma・逆ガウス・gaussian の glmer の `.sigma` の行) | 作っていない (NaN と警告のまま、D0674)。ROADMAP に理由つきで残した | (a) lme4 と同じ基準 (分散 1 固定のラプラス) の上で分散を局外にしない独自の基準を決めて実装、(b) 見送りのまま | 基準を決めない限り R とも論文とも照合できない。決めるならユーザーが基準を選ぶ |
-| A4 | **TOSTER の boot_t_TOST** | 見送り (2 標本の両側 p は特定、限界の検定の閾値と 1 標本の統計量は未特定。diag3 ログ 19〜21) | (a) TOSTER の p 値を名乗らない rStats.js 独自のブートストラップ TOST を出す、(b) 設計した小さな入力 (n = 3) での探索を続ける | (a) なら R と照合できない関数が 1 つ増える (差異 DB に書く)。(b) は実験が数回要る |
+| A4 | **TOSTER の boot_t_TOST** | 統合の後に、外部の読み手の答えを R の出力で確かめて `bootTTOST` として実装した (再標本・反復値・区間・t 検定は TOSTER と同じ、p 値は Efron-Tibshirani の統計量で TOSTER と違う)。Choices は E4 の 6〜11、報告は A15 | (以前の選択肢: 見送り、または TOSTER の p 値を名乗らない独自の関数) | E4 を参照 |
 | A5 | **emmPlotData の列の既存の違い** (1.23.0 から): df Inf でも区間の列が lower.CL・upper.CL (R は asymp.LCL・asymp.UCL)、type "response" の SE が逆変換した SE (R の plot のデータは線形予測子の SE) | 直していない。差異 DB の D1049 に記録 | R に合わせて直す | 直すと既存の利用者の列名と SE の値が変わる (互換性の変化。CHANGELOG の Changed に書く) |
 | A6 | **反復測定の一致限界の信頼区間 (Zou 2013 の MOVER)** | 見送り (論文の本文が手元になく、参照の R パッケージもない) | 論文を入手して実装し、R では式を手計算で照合 | 入手できれば小さな追加 |
 | A7 | **mcr の PBequi・TS の解析的な区間** | 出さない (RangeError、既定はジャックナイフ)。Dufey (2020) の式が手に入らない | Dufey (2020) を入手して実装 | 入手できれば mcr と照合できる |
@@ -25,6 +25,7 @@
 | A12 | **ICC の欠測の置き場所** | `/tests` (全部入り) に 2 成分の交差モデル専用の小さな REML を書いた (混合モデルを全部入りに含めない 2026-11-05 の決定を守る) | 欠測ありの ICC だけ `/mixed` に置く、または見送り | 別の置き場所にすると import の仕方が変わる |
 | A13 | **epiR の epi.sscompb・epi.sscompc** | 見送り (出力がヘルプと合わない: compb の割り付けが逆、検出力モードで r・design・N を無視。compc の N ありで r を無視) | R の挙動に合わせて実装するか、ヘルプに合わせて差異 DB に書く | どちらでも Choices が要る |
 | A14 | **D1042 の版** (glmer の分離の警告) | 1.34.1 で足した項目の本文を 1.35.0 の挙動に書き換え、版を 1.35.0 にした (1.34.1 は別に公開するので、そちらの差異 DB は 1.34.1 の本文のまま) | 1.34.1 のまま版を残し、1.35.0 の違いを別の項目にする | 差異 DB の版の数え方だけ |
+| A15 | **TOSTER の作者への報告 R067 を送るか** (boot_t_TOST の再標本の分散が帰無仮説へずらした平均のまわりで、p 値が位置に依存する。差異 DB の D1082、r-bug (suspected)) | 候補 (`candidate`) として `differences/reports.json` に足しただけ。文案はまだない (要約 `summary` に現象と最小の例: x8、x8 + 10、x8 − 5.5、seed 12、R = 50 で下側の限界の p 値が 0、0、0.02。各再標本自身の SE なら 3 つとも 0.02) | 送るなら: ユーザーが別の LLM で文面を作り、`report draft R067` → `report repro R067` (R で再現を流す) → 送付 → `report submit`。送らないなら `withdrawn` に | 送れば reports の STATUS が変わる。誤りかどうかは私たちの判断 (位置に対する不変性、vignette が引く Efron-Tibshirani の手順)。外部の読み手は手順を書いただけで、誤りとは言っていない |
 
 ## B. 推定周辺平均 (emmeans、oracle/emmeans-behaviour.md の Choices 22〜32)
 
@@ -125,7 +126,7 @@
 | TOST 3 | wilcoxTOST の `mu` は tTOST と同じ規則 | rStats.js の中で一貫 (TOSTER は mu を限界に足さない) | TOSTER と同じ | mu ≠ 0 の値 (A10) |
 | TOST 4 | 符号付き順位の SES は x が上回るとき正 | TOSTER の 2 標本と定義に合わせる (TOSTER の対応あり・1 標本は逆符号) | TOSTER と同じ | 符号 (A10) |
 | TOST 5 | `"logodds"` を出す | TOSTER は失敗する | 出さない | なし |
-| TOST 6 | boot_t_TOST は見送り | A4 | A4 | A4 |
+| TOST 6 | boot_t_TOST は統合の後に実装した (`bootTTOST`) | A4 | A4 | E4 |
 | ICC 1 | `/tests` に 2 成分の交差モデル専用の小さな REML | A12 | A12 | A12 |
 | ICC 2 | Bates et al. (2015) のプロファイル REML 基準を最小化 (被験者のブロックを先に消去) | 速く、密な行列で足りる | lme4 と同じ最適化 | 精度 1e−9 |
 | ICC 3 | 照合は「厳しい許容の lme4 より基準が大きくない」 | psych の lme4 は 1e−3 で止まる (D1071) | psych と許容で比べる | なし |
@@ -158,6 +159,21 @@
 | 検出力 6 | `ssizePaired2x2` は目標に最初に届く n。`nmax` 既定 2000 | 検出力が n について単調でない (D1078) | それ以上の n で常に届く最小の n | 返す n |
 | 検出力 7 | `epiSssimpleestc` の N なしは無限母集団の式 | R は N = 1e7 を代入 (D1077、相対 3e−6) | R と同じ | 丸める前の値 |
 
+### E4. bootTTOST (TOSTER の boot_t_TOST。oracle/methodcomparison-behaviour.md 4.6 の Choices 6〜11、briefs/features-1.35/boottost-done.ja.md)
+
+統合の後に dev/diag-1.35 で実装し、2 回目の統合 (2026-12-03) で取り込んだ。外部の読み手 (ChatGPT) が TOSTER 0.8.6 のソースを
+読んで手順を言葉と数式で書いた答え (`experiments/feat135-boottost-chatgpt-answer.md`) を、R の出力で 1 段ずつ確かめてから使った
+(1 標本の段と var.equal の段は答えが誤り・不足で、出力から直した)。照合は oracle `bootTTOST` の 53 件。
+
+| # | 決めた内容 | 推奨の理由 | 別の選択肢 | 影響 |
+|---|---|---|---|---|
+| 6 | API: `bootTTOST(x, y?, options)` (`/tests`)。オプションは tTOST と同じ (`smdCi` なし) に `R` (既定 1999、TOSTER の名前のまま) と `bootCi` (`"stud"` 既定・`"basic"`・`"perc"`)。結果は tTOST と同じ形に `boot: { raw, smd }`・`R`・`bootCi`・`confLevel` | tTOST と同じ使い方。R の名前の camelCase | `R` を `nBoot` などに改名 | 名前だけ |
+| 7 | **p 値の統計量は Efron-Tibshirani** (各再標本をそれ自身の SE でスチューデント化、varEqual では併合)。TOSTER の統計量は内部の関数にだけ残す (R との照合の試験用、export しない) | TOSTER は分散を帰無仮説へずらした平均のまわりで取り、1 標本・対で位置に不変でない (D1082)。R の誤りは模倣しない規則。vignette が引くのも Efron-Tibshirani | (b) TOSTER と同じ統計量、(c) 両方をオプションで | (b) なら p 値が R と一致するが位置で変わる。(c) は API が 1 つ増える。いまは p 値だけ TOSTER と違う |
+| 8 | mu: tTOST と同じく差から mu を引く (限界の検定も SMD も)。生の反復値 d* − mu は TOSTER と同じ | rStats.js の中で一貫 (tTOST の決定 20〜23) | TOSTER と同じ (限界は mu でずらさない、SMD は d + mu) | mu ≠ 0 の限界の p 値と SMD (D1083) |
+| 9 | 退化した再標本: 0/0 の反復は p 値から除いて警告 (分母は統計量のある反復の数)、±Inf は数える、区間の分位点と bootstrap SE は有限の反復値で | 値を返せる所では返す | エラーにする (TOSTER は t 検定が止まる) | 同点の多い小さな標本 |
+| 10 | R は 2 から 2^24。boot の警告と TOSTER の注記は warnings に。MET の注記は TOSTER と同じく限界が 0 を含むとき常に。NaN は除く | TOSTER の出力どおり (R = 1 は意味がない) | R ≥ 3 などに制限 | なし |
+| 11 | `glass`・`rmCorrection` は tTOST と同じく SMD に適用 | tTOST に同じ意味のオプションがあり、黙って無視すると誤解を招く (TOSTER の boot_t_TOST は受け取って無視する。D1083) | 拒む (エラー) | これらを与えたときの SMD |
+
 ## F. rStats.js の誤りの修正 (fixes、briefs/features-1.35/fixes-done.ja.md の Choices 1〜5)
 
 | # | 決めた内容 | 推奨の理由 | 別の選択肢 | 影響 |
@@ -176,3 +192,19 @@
 | G2 | D0644 (crr の cengroup を拒否) と D0796 (survivalROC は KM だけ) は番号を残して新しい違いの本文に書き換えた (D0644 は r-bug に) | 「提供しない」項目がそのまま新しい違いの場所になる。番号は再利用しない規則 | 古い項目を「1.35.0 で対応」とだけ書き換え、新しい項目を別番号で足す |
 | G3 | 新規の差異 DB の項目の版はすべて 1.35.0 (D1049 の emmPlotData の列は 1.23.0 からの挙動だが 1.35.0 に記録) | 1.34.1 の項目と同じ数え方 | 挙動の版を入れる |
 | G4 | デモの例は 13 件 (新しい関数 21 個と主な新しいオプション)。R が手計算になるもの (一致限界、ssizePaired2x2、powerStratify) は題に R の計算の仕方を書いた | 既存の例 (equivalence-tost) の書き方 | R と照合しない例を作らない |
+| G5 | 2 回目の統合: bootTTOST の差異 DB の案 (報告の 8 節、1 項目) を内容で 2 項目に分けた。D1082 (TOSTER の統計量、r-bug、verdict suspected) と D1083 (mu・glass・rmCorrection・0/0・R の design-choice) | 分類は内容で決める規則 (README の differences)。verdict は、手順は外部の読み手の答えと R の出力で確かめたが、誤りという判断は私たちのもので、読み手や作者が認めたものではないので confirmed にしない | 1 項目のまま r-bug に、または verdict confirmed に |
+| G6 | デモの例 `tost-boot`: p 値は TOSTER と違うので、R 側では同じ種で同じ再標本を引き直し、各再標本自身の SE でスチューデント化した統計量から p 値を手計算して比べる (区間・SE・t は TOSTER の値と比べる)。R = 499 | 例の R が TOSTER の p 値を出すと一致しない。手計算は oracle の `own.et` と同じ式 | p 値を例から外す | なし |
+
+## H. 1.34.1 側の変更 (dev/check-1.35、コミット 9d6c7281。c1d7b468 でこの枝に取り込み済み)
+
+外部の読み手 (ChatGPT) が R とパッケージのソースを読んで、R への報告の文案 5 件を裏づけた答え
+(`experiments/reports135-chatgpt-answer.md`。依頼文は `experiments/reports135-chatgpt-request.md`)。詳細は `differences/reports.json`
+の各報告の notes。1.34.1 の CHANGELOG (Fixed) に tsoutliers の行がある。
+
+| # | 内容 | いまの状態 | 別の選択肢 | 影響 |
+|---|---|---|---|---|
+| H1 | **tsoutliers・tsclean に季節性の強さの段階を足した**: ロバストな MSTL の季節性の強さ F = 1 − Var(残差) / Var(データ − 傾向) が 0.6 以上のときだけ季節調整し、未満なら系列をそのまま平滑化する (forecast と同じ) | 実装済み (`src/timeseries/forecastUtils.ts`、試験 `test/options134.test.ts`)。規則は外部の読み手の答え (項目 5) から取り、R の出力 42/42 (`experiments/reports135-tsoutliers-probe6.R`) で確かめてから入れた。差異 DB の D0972 は r-bug から note に書き換え | なし (R と同じになった) | 季節の弱い系列で、以前は R が外れ値としない点まで外れ値としていた (USAccDeaths の 10・40・41 月を変えた系列で強さ 0.41〜0.50)。結果が変わるので 1.34.1 の Fixed に書いた |
+| H2 | **報告 R066 (forecast の tsoutliers) の取り下げ** | `withdrawn`。R が正しく、rStats.js に段階が欠けていた | なし | 送る報告が 1 件減る |
+| H3 | **R036 (pbeta・qbeta の形状母数 0・Inf) と R063 (PMCMRplus の 2 群の dunnettTest・williamsTest) を確認済みに** | 差異 DB の D0989・D0990 の verdict を confirmed (外部の読み手のソースの読みで、最新の R-devel・PMCMRplus 1.9.13 でも未修正)。報告の analysis と suggestion を答えに沿って書き直した。どちらも `draft` のまま | 送るかどうかはユーザー (以前からの A9 と同じ扱い) | 送れば STATUS が変わる |
+| H4 | **R064 (meta の非有限の TE・seTE の数え方) を保留** | D0962 は confirmed (8.5.0 での原因)。ただし答えによると meta 9.0-0 (2026-11-13) で非有限を除く処理が足され、trimfill だけ残る可能性。送る前に 9.0-0 で再現を流し (参照のイメージは 8.5.0)、残る所 (trimfill) に絞る | 8.5.0 の内容のまま送る | 9.0-0 を入れたイメージか一時的な環境が要る |
+| H5 | **R065 (stats4 の profile の which を名前で) を要望に** | ヘルプは名前での指定を約束していない (confint は名前を位置に直す)。D0968 は r-bug から r-fails (verdict n/a) に。報告の題を「名前を受けるか、分かるエラーを」という要望に | 送らない | 送るなら要望として |
