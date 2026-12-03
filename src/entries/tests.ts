@@ -293,6 +293,7 @@ export {
   type CoxphTest,
   type TimeTransform,
 } from "../models/coxph.js";
+export { coxphResiduals, type CoxphResidualType, type CoxphResidualsOptions } from "../models/coxphResiduals.js";
 // Frailty terms, survSplit and tmerge (1.26.0)
 export type { CoxphFrailty } from "../models/frailty.js";
 export {

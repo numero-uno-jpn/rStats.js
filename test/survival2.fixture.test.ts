@@ -73,9 +73,8 @@ describe("survfit2 fixture", () => {
       const zeroGroup=weights!==undefined&&Array.isArray(a.group)&&Array.from(new Set(a.group)).some((g:string)=>weights.every((w:number,i:number)=>a.group[i]!==g||w===0));
       const origin=Math.min(0,...(a.time as string[]).map(number));
       const belowOrigin=typeof rmean==="number"&&rmean<=origin;
-      const unsupportedScale=a.scale!==undefined;
       // non-integer weights are R's since 1.13.0 (inverse probability weights)
-      const shouldError=(Boolean(e.error)&&!ref.table)||robustStype2||nonFiniteWeight||allZero||zeroGroup||belowOrigin||unsupportedScale;
+      const shouldError=(Boolean(e.error)&&!ref.table)||robustStype2||nonFiniteWeight||allZero||zeroGroup||belowOrigin;
       const call=()=>{
         const options:AnyRecord={};
         if(a.group!==undefined)options.group=a.group;
@@ -86,7 +85,8 @@ describe("survfit2 fixture", () => {
         if(a.rmean!==undefined)options.rmean=rmean;
         if(a["conf.type"]!==undefined)options.confType=a["conf.type"];
         if(a["conf.int"]!==undefined)options.confInt=number(a["conf.int"]);
-        // survfit has no scale (rStats.js's choice), so the option is an unknown key
+        // summary(fit, scale)'s division (1.35.0): the fixture's table is summary's, its rows the fit's (time
+        // undivided; compared divided below)
         if(a.scale!==undefined)options.scale=number(a.scale);
         return survfit((a.time as string[]).map(number),(a.status as string[]).map(number),options);
       };
@@ -96,7 +96,7 @@ describe("survfit2 fixture", () => {
       if(e.error&&ref.table){table(out.table,ref.table,"survfit2 #" + index + " table");return;}
       expect(out.warnings, `survfit2 #${index} warnings`).toEqual(e.warnings??[]);
       expect(out.strata, `survfit2 #${index} strata`).toEqual(e.strata);
-      vector(out.time,e.time,"survfit2 #" + index + " time");vector(out.nRisk,e["n.risk"],"survfit2 #" + index + " nRisk");vector(out.nEvent,e["n.event"],"survfit2 #" + index + " nEvent");
+      vector(out.time,a.scale===undefined?e.time:(e.time as string[]).map(t=>number(t)/number(a.scale)),"survfit2 #" + index + " time");vector(out.nRisk,e["n.risk"],"survfit2 #" + index + " nRisk");vector(out.nEvent,e["n.event"],"survfit2 #" + index + " nEvent");
       vector(out.nCensor,e["n.censor"],"survfit2 #" + index + " nCensor");vector(out.surv,e.surv,"survfit2 #" + index + " surv");
       vector(out.cumhaz,e.cumhaz,"survfit2 #" + index + " cumhaz");vector(out.stdChaz,e["std.chaz"],"survfit2 #" + index + " stdChaz");
       // reference values where rStats.js corrects R (robust stype 2, docs/differences-from-r.md)

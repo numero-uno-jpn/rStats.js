@@ -812,8 +812,44 @@ export function coxph(
   checkOptions(options, COXPH_KEYS_3, "coxph"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), COXPH_CONTROL_KEYS, "coxph", "control"); // generated: option-keys.mjs
   if (typeof time === "string") return coxphFormula(time, status as DataFrame, (x ?? {}) as CoxphFormulaOptions);
-  return reported("coxph", fitCoxph(time, status as readonly number[], x as readonly (readonly number[])[], options).result);
+  const fit = fitCoxph(time, status as readonly number[], x as readonly (readonly number[])[], options).result;
+  COX_RESIDUAL_INPUTS.set(fit, {
+    time: time.slice(),
+    status: (status as readonly number[]).slice(),
+    x: (x as readonly (readonly number[])[]).map((r) => r.slice()),
+    options: { ...options },
+    nInput: time.length,
+    ...(options.cluster === undefined ? {} : { cluster: options.cluster.slice() }),
+    ...(options.start === undefined || options.id === undefined ? {} : { id: options.id.slice() }),
+  });
+  return reported("coxph", fit);
 }
+
+/**
+ * @internal What coxphResiduals refits from: the arrays and options of the fit (in rStats.js's matrix form), the
+ * number of rows of the caller's data and the data row of each array entry (formula fits), and the labels that
+ * `collapse: true` sums over. `unsupported` names the kind of fit whose residuals are not computed.
+ */
+export interface CoxphResidualInputs {
+  time: readonly number[];
+  status: readonly number[];
+  x: readonly (readonly number[])[];
+  options: CoxphOptions;
+  offset?: readonly number[];
+  nInput: number;
+  dataRows?: readonly number[];
+  cluster?: readonly (GroupLabel | null)[];
+  /** The order of the cluster labels (formula fits: R's factor levels) */
+  clusterLevels?: readonly string[];
+  id?: readonly (GroupLabel | null)[];
+  unsupported?: string;
+}
+/** The number of rows of a data frame (that of its first column) */
+const dataRowCount = (data: DataFrame, rows: readonly number[]): number =>
+  Object.values(data)[0]?.length ?? rows.reduce((m, r) => Math.max(m, r + 1), 0);
+
+/** @internal The inputs of every coxph fit, for coxphResiduals */
+export const COX_RESIDUAL_INPUTS = sharedWeakMap<object, CoxphResidualInputs>("coxphResidualInputs");
 
 /**
  * Options of {@link coxph} with a formula: those of the matrix form without the arrays the formula gives (`start`,
@@ -1013,7 +1049,9 @@ function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOpt
   }
   if (f.frailty !== undefined) {
     if (ttTerms.length > 0) throw new RangeError("tt() terms and a frailty term together are not supported");
-    return reported("coxph", frailtyFormulaFit(formula, f, restOptions));
+    const fit = frailtyFormulaFit(formula, f, restOptions);
+    COX_RESIDUAL_INPUTS.set(fit, { time: [], status: [], x: [], options: {}, nInput: 0, unsupported: "a fit with a frailty term" });
+    return reported("coxph", fit);
   }
   if (f.x[0]?.length === 0 || f.colNames.length === 0) throw new RangeError("the formula has no covariate (a Cox model needs at least one)");
   if (ttTerms.length > 0) {
@@ -1033,6 +1071,7 @@ function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOpt
     if (f.warnings.length > 0) fit.warnings = [...f.warnings, ...fit.warnings.filter((w) => !f.warnings.includes(w))];
     const out: CoxphFormulaResult = Object.assign(fit, { formula, coefNames: f.colNames, termLabels: f.termLabels, assign: f.assign, rows: f.rows });
     if (f.strata !== undefined) out.strataNames = f.strata.names;
+    COX_RESIDUAL_INPUTS.set(out, { time: [], status: [], x: [], options: {}, nInput: 0, unsupported: "a fit with tt() terms" });
     return reported("coxph", out);
   }
   if (tt !== undefined) throw new RangeError("'tt' is given but the formula has no tt() term");
@@ -1052,6 +1091,12 @@ function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOpt
   });
   if (f.strata !== undefined) out.strataNames = f.strata.names;
   COX_FRAMES.set(out, { frame: f, options: o });
+  COX_RESIDUAL_INPUTS.set(out, {
+    time: f.time, status: f.status, x: f.x, options: o, nInput: dataRowCount(data, f.rows), dataRows: f.rows,
+    ...(offset === undefined ? {} : { offset }),
+    ...(f.cluster === undefined ? {} : { cluster: f.cluster }),
+    ...(f.clusterLevels === undefined ? {} : { clusterLevels: f.clusterLevels }),
+  });
   return reported("coxph", attachSurvInfo(out, f));
 }
 
@@ -1064,9 +1109,11 @@ export function coxphFrameOf(fit: object): { frame: SurvFrame; options: CoxphOpt
 }
 
 /**
- * The fit of {@link coxph}, plus the score and dfbeta residuals used by the tests (not exported from the package):
- * R's `residuals(fit, type = "score")` (unweighted) and `residuals(fit, type = "dfbeta")` (weighted), one row per
- * observation used, in input order. Counting-process fixtures also compare the final score vector and convergence flag.
+ * The fit of {@link coxph}, plus the score and dfbeta residuals (computed with the robust variance, or when
+ * `collectResiduals`; {@link coxphResiduals}): R's `residuals(fit, type = "score")` (unweighted) and
+ * `residuals(fit, type = "dfbeta")` (weighted, with the model-based variance), one row per observation used, in input
+ * order (`keep`, the indices of those observations). Counting-process fixtures also compare the final score vector
+ * and convergence flag.
  *
  * @internal
  */
@@ -1075,9 +1122,9 @@ export function fitCoxph(
   status: readonly number[],
   x: readonly (readonly number[])[],
   options: CoxphOptions = {},
-  collectCountingResiduals = false,
+  collectResiduals = false,
   offset?: readonly number[],
-): { result: CoxphResult; scoreResiduals?: number[][]; dfbeta?: number[][]; first?: number[]; converged?: boolean } {
+): { result: CoxphResult; scoreResiduals?: number[][]; dfbeta?: number[][]; first?: number[]; converged?: boolean; keep: number[] } {
   const { ties = "efron", weights, strata, init, control = {}, nocenter = [-1, 0, 1], confLevel = 0.95, robust, cluster, start, id } =
     options;
   const { eps = 1e-9, iterMax = 20, tolerChol = 2 ** -39 } = control;
@@ -1187,7 +1234,7 @@ export function fitCoxph(
       result.linearPredictors = keep.map((i) => offset[i]! - m);
     }
     if (idLevels !== undefined) result.nId = new Set(keep.map((i) => idLevels[i])).size;
-    return { result };
+    return { result, keep };
   }
   let stratumOf = new Array<number>(n).fill(0);
   let strataValues: GroupLabel[] | undefined;
@@ -1404,7 +1451,8 @@ export function fitCoxph(
   let dfExp = 0;
   let rscore = 0;
   let residuals: { scoreResiduals: number[][]; dfbeta: number[][] } | undefined;
-  if (useRobust && k > 0) {
+  // (also without the robust variance when the residuals are asked for: coxphResiduals)
+  if ((useRobust && k > 0) || collectResiduals) {
     // the cluster of each sorted observation (each its own without a cluster); numeric labels as R's factor()
     let clusterOf: number[] = order.map((_, r) => r);
     let nClusters = n;
@@ -1424,7 +1472,7 @@ export function fitCoxph(
       nClusters = index.size;
     }
     // R fails here with an unrelated message ("(subscript) logical subscript too long")
-    if (nClusters < 2) throw new RangeError(start === undefined ? "at least two clusters are needed for the robust variance" : "(subscript) logical subscript too long");
+    if (useRobust && nClusters < 2) throw new RangeError(start === undefined ? "at least two clusters are needed for the robust variance" : "(subscript) logical subscript too long");
     const toUnit = (rows: number[][]): number[][] => rows.map((row) => row.map((v, j) => v / mant[j]!));
     // dfbeta_j = w_j s_j' V_naive (V_naive with zero rows and columns for NaN coefficients), summed by cluster
     const sUnit = toUnit(start === undefined ? scoreResiduals(data, beta, efron) : scoreResidualsCounting(data, beta, efron));
@@ -1466,25 +1514,27 @@ export function fitCoxph(
       for (const row of rows) for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) m[i]![j]! += row[i]! * row[j]!;
       return m;
     };
-    robustUnit = crossProduct(clusterSums(dfbeta));
-    // the robust score test at init (0 without it): T_c = the cluster sums of w_j s_j(init), u = sum_c T_c,
-    // rscore = u' (sum_c T_c T_c')^- u by the generalised Cholesky factorisation (over all p columns, as R). rscore
-    // does not depend on the scale of the weights, and u u' and T_c T_c' scale as its square (overflowing or
-    // underflowing for weights around 2^+-512): T_c is formed from the weights in units of a power of 2 (exact)
-    const wUnit = scaleToUnit([sortedW]).groups[0]!;
-    const beta0 = init === undefined ? new Array<number>(p).fill(0) : init.map((v, j) => ldexp(v / scales[j]!, shift[j]!));
-    // (with the offset, as the score test: R's robust score test leaves the offset out here, D1014)
-    const initialResiduals = start === undefined ? scoreResiduals(data, beta0, efron) : scoreResidualsCounting(data, beta0, efron);
-    const t = clusterSums(toUnit(initialResiduals).map((s, r) => s.map((v) => wUnit[r]! * v)));
-    const u = new Array<number>(p).fill(0);
-    for (const row of t) for (let i = 0; i < p; i++) u[i]! += row[i]!;
-    const sMatrix = crossProduct(t);
-    if (p === 1) {
-      rscore = (u[0]! * u[0]!) / sMatrix[0]![0]!;
-    } else {
-      cholFactor(sMatrix, tolerChol);
-      const y = cholSolve(sMatrix, u);
-      for (let i = 0; i < p; i++) rscore += u[i]! * y[i]!;
+    if (useRobust && k > 0) {
+      robustUnit = crossProduct(clusterSums(dfbeta));
+      // the robust score test at init (0 without it): T_c = the cluster sums of w_j s_j(init), u = sum_c T_c,
+      // rscore = u' (sum_c T_c T_c')^- u by the generalised Cholesky factorisation (over all p columns, as R). rscore
+      // does not depend on the scale of the weights, and u u' and T_c T_c' scale as its square (overflowing or
+      // underflowing for weights around 2^+-512): T_c is formed from the weights in units of a power of 2 (exact)
+      const wUnit = scaleToUnit([sortedW]).groups[0]!;
+      const beta0 = init === undefined ? new Array<number>(p).fill(0) : init.map((v, j) => ldexp(v / scales[j]!, shift[j]!));
+      // (with the offset, as the score test: R's robust score test leaves the offset out here, D1014)
+      const initialResiduals = start === undefined ? scoreResiduals(data, beta0, efron) : scoreResidualsCounting(data, beta0, efron);
+      const t = clusterSums(toUnit(initialResiduals).map((s, r) => s.map((v) => wUnit[r]! * v)));
+      const u = new Array<number>(p).fill(0);
+      for (const row of t) for (let i = 0; i < p; i++) u[i]! += row[i]!;
+      const sMatrix = crossProduct(t);
+      if (p === 1) {
+        rscore = (u[0]! * u[0]!) / sMatrix[0]![0]!;
+      } else {
+        cholFactor(sMatrix, tolerChol);
+        const y = cholSolve(sMatrix, u);
+        for (let i = 0; i < p; i++) rscore += u[i]! * y[i]!;
+      }
     }
     // the residuals in the original units and the input order
     const scoreOut: number[][] = new Array<number[]>(n);
@@ -1604,13 +1654,5 @@ export function fitCoxph(
       ties,
     } satisfies CoxphZphData,
   });
-  let scoreOut = residuals?.scoreResiduals;
-  if (start !== undefined && collectCountingResiduals && scoreOut === undefined) {
-    const raw = scoreResidualsCounting(data, beta, efron);
-    scoreOut = new Array<number[]>(n);
-    order.forEach((kk, r) => {
-      scoreOut![kk] = raw[r]!.map((v, j) => ldexp(v / mant[j]!, -expo[j]!));
-    });
-  }
-  return { result, ...residuals, ...(scoreOut === undefined ? {} : { scoreResiduals: scoreOut }), first, converged };
+  return { result, ...residuals, first, converged, keep };
 }

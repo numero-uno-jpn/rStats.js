@@ -688,6 +688,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `quade.test()` | `quadeTest` | Quade test for an unreplicated complete block design. |
 | `metafor::ranktest()` | `ranktest` | The rank correlation test of funnel plot asymmetry of Begg and Mazumdar. |
 | `metafor::regtest()` | `regtest` | Tests for funnel-plot asymmetry using a regression model. |
+| `residuals.coxph()` | `coxphResiduals` | The score, dfbeta or dfbetas residuals of a Cox fit. |
 | `residuals.survreg()` | `survregResiduals` | Residuals from a parametric survival regression fit. |
 | `residuals()` | `glmResiduals` | Residuals of a generalized linear model, one per row, for a `glm` fit. |
 | `rfree1way()` | `rfree1way` | Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or classes with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U. |

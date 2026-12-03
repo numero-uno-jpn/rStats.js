@@ -454,6 +454,31 @@
     "en": "Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`).",
     "ja": "観測値の重み (正の値) です。整数でない重みがあると、ロバスト分散が有効になります (`robust` を参照)。"
   },
+  "CoxphResidualType#summary": {
+    "hash": "83c578b8bc3c",
+    "en": "The kind of residual of {@link coxphResiduals}.",
+    "ja": "{@link coxphResiduals} の残差の種類です。"
+  },
+  "CoxphResidualsOptions#summary": {
+    "hash": "4fefbdc21867",
+    "en": "Options of {@link coxphResiduals}.",
+    "ja": "{@link coxphResiduals} のオプションです。"
+  },
+  "CoxphResidualsOptions.collapse#summary": {
+    "hash": "b1afc5737b54",
+    "en": "Sum the rows over groups (R's `collapse`): `true` for the fit's clusters (its `cluster`, or the `id` of a\ncounting-process fit), or one label per row of the data (the fit's data rows, or only the rows used). The rows of\nthe result are then the groups, in sorted order of their labels (as R's).",
+    "ja": "行をグループごとに合計します (R の `collapse`)。`true` は当てはめのクラスター (その `cluster`、または計数過程の当てはめの `id`)、\nあるいはデータの行ごとに 1 つのラベル (当てはめのデータの行、または使われた行だけ) です。結果の行は\nグループになり、ラベルを並べ替えた順です (R と同じ)。"
+  },
+  "CoxphResidualsOptions.type#summary": {
+    "hash": "5a17db4e2e4c",
+    "en": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"` or `\"dfbetas\"`. Required.",
+    "ja": "残差の種類です (R の `type`)。`\"score\"`、`\"dfbeta\"`、`\"dfbetas\"` のいずれかです。必須です。"
+  },
+  "CoxphResidualsOptions.weighted#summary": {
+    "hash": "4cbd210973f4",
+    "en": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R.",
+    "ja": "観測値の重みを掛けます (R の `weighted`)。既定は `\"score\"` では `false`、`\"dfbeta\"` と\n`\"dfbetas\"` では `true` です (R と同じ)。"
+  },
   "CoxphResult#summary": {
     "hash": "ecaaa3580a90",
     "en": "Result of {@link coxph}.",
@@ -643,6 +668,11 @@
     "hash": "849018b4ad5a",
     "en": "Censoring code. Default 0.",
     "ja": "打ち切りコードです。既定は 0 です。"
+  },
+  "CrrOptions.cengroup#summary": {
+    "hash": "267e27dc324b",
+    "en": "Censoring groups, one label per observation (R's `cengroup`): the censoring distribution is estimated separately\nwithin each group, and a competing event's weight uses its own group's curve (0 after the group's last time).\nThe variance's censoring term is that of each group, with the failures of every group in its risk-set means\n(cmprsk counts only the group's own failures there, a difference from R). Default: one group.",
+    "ja": "打ち切りのグループです。観測値ごとに 1 つのラベルを与えます (R の `cengroup`)。打ち切りの分布はグループごとに別に推定し、\n競合イベントの重みはそのグループの曲線を使います (グループの最後の時点より後は 0)。\n分散の打ち切りの項はグループごとのもので、そのリスク集合の平均にはすべてのグループの失敗を数えます\n(cmprsk はそこでグループ自身の失敗だけを数えます。R との違いです)。既定は 1 つのグループです。"
   },
   "CrrOptions.confLevel#summary": {
     "hash": "9325cbf8e916",
@@ -1658,6 +1688,11 @@
     "hash": "96f0aa979e5c",
     "en": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
     "ja": "無限小ジャックナイフによる分散を使うかどうかです。既定は R と同じく、整数でない重みがあるとき true、それ以外は false です。"
+  },
+  "SurvfitOptions.scale#summary": {
+    "hash": "c0380880359f",
+    "en": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.\n365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and\nlimits. A numeric `rmean` stays in the units of `time`. Default 1.",
+    "ja": "結果の時間をこの正の数で割ります (`summary.survfit` と `print.survfit` の R の `scale`。たとえば日を年にするには\n365.25)。対象は `time`、`rmean`、`seRmean`、`median` と、表の rmean、se(rmean)、median と\n信頼限界です。数値の `rmean` は `time` の単位のままです。既定は 1 です。"
   },
   "SurvfitOptions.start#summary": {
     "hash": "cea8307ee925",
@@ -2973,6 +3008,36 @@
     "hash": "c1d31c34efc3",
     "en": "Fit a Cox proportional hazards model from a formula. The call followed is `coxph(Surv(time, status) ~ ..., data)`:\nthe response `Surv(time, status)` (status 0/1, 1/2 or logical, or an expression such as `status == 2`) or\n`Surv(start, stop, status)`; on the right, any terms of a model formula (calls such as `log(x)`, `poly(x, 2)`,\n`ns(x, df = 3)`, factors, interactions, `.`), `strata(g)` (one or more variables, crossed; no coefficient) and\n`cluster(id)` (the robust variance, as the option `cluster`). Factors are coded as with an intercept, which the Cox\nmodel then leaves out. Rows with a missing value are dropped (`rows` lists those used).",
     "ja": "式から Cox 比例ハザードモデルを当てはめます。従う呼び出しは `coxph(Surv(time, status) ~ ..., data)` です:\n応答は `Surv(time, status)` (status は 0/1、1/2、真偽値、または `status == 2` のような式) か\n`Surv(start, stop, status)`。右辺には、モデル式のどの項 (`log(x)`、`poly(x, 2)` のような呼び出し、\n`ns(x, df = 3)`、因子、交互作用、`.`) も、`strata(g)` (1 つ以上の変数を交差。係数にならない) も、\n`cluster(id)` (頑健な分散。オプション `cluster` と同じ) も書けます。因子は切片があるものとしてコーディングし、Cox\nモデルがその切片を除きます。欠測値のある行は除きます (`rows` が使った行を示します)。"
+  },
+  "coxphResiduals#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxphResiduals#@param fit": {
+    "hash": "0f1c135bceb3",
+    "en": "A fit of {@link coxph} (matrix or formula form; not one with a frailty or tt() term).",
+    "ja": "{@link coxph} の当てはめです (行列の形または式の形。frailty 項や tt() 項を持つものは不可)。"
+  },
+  "coxphResiduals#@param options": {
+    "hash": "2d989f76e197",
+    "en": "See {@link CoxphResidualsOptions}.",
+    "ja": "{@link CoxphResidualsOptions} を参照してください。"
+  },
+  "coxphResiduals#@returns": {
+    "hash": "b93dc3a1c572",
+    "en": "The residuals, an array of rows.",
+    "ja": "残差です。行の配列です。"
+  },
+  "coxphResiduals#@throws": {
+    "hash": "7a07a23562a9",
+    "en": "RangeError for an unknown type, a fit not made by coxph or with a frailty or tt() term, `collapse: true`\nwithout clusters, and a collapsing vector of the wrong length.",
+    "ja": "未知の種類、coxph で作られていない当てはめや frailty 項・tt() 項を持つ当てはめ、クラスターのない `collapse: true`、\n長さの合わない集約のベクトルのときは RangeError。"
+  },
+  "coxphResiduals#summary": {
+    "hash": "0a07adff9882",
+    "en": "The score, dfbeta or dfbetas residuals of a Cox fit. Equivalent to R's `residuals.coxph()`.\nOne row per observation used (in the order of the data; the rows of a formula fit are its `rows`) and one column\nper coefficient: `\"score\"` each observation's contribution to the score vector at the estimates (with Efron's or\nBreslow's handling of ties, within strata, on the (start, stop] risk sets of counting-process data); `\"dfbeta\"` the\napproximate change in the coefficients when the observation is left out, the score residual times the case weight\ntimes the model-based variance (`naiveVar` of a robust fit, else `var`); `\"dfbetas\"` the dfbeta residuals divided\nby the model-based standard errors. An aliased (NaN) coefficient has a dfbeta of 0 and a dfbetas of NaN, as R.\nWith `collapse` the rows are summed over groups: summed over the fit's clusters, the dfbeta residuals give the robust\nvariance (`var` = their cross-product).",
+    "ja": "Cox モデルの当てはめのスコア残差、dfbeta 残差、dfbetas 残差です。R の `residuals.coxph()` と同等です。\n使われた観測値ごとに 1 行 (データの順。式の形の当てはめの行はその `rows`) で、係数ごとに 1 列です。\n`\"score\"` は推定値でのスコアベクトルへの各観測値の寄与 (Efron または Breslow の同順位の扱いで、層の中で、\n計数過程データでは (start, stop] のリスク集合で) です。`\"dfbeta\"` はその観測値を除いたときの係数の\n近似的な変化で、スコア残差に観測値の重みとモデルに基づく分散 (ロバストな当てはめでは `naiveVar`、それ以外は `var`) を掛けたものです。`\"dfbetas\"` は dfbeta 残差を\nモデルに基づく標準誤差で割ったものです。縮退した (NaN の) 係数の dfbeta は 0、dfbetas は NaN です (R と同じ)。\n`collapse` では行をグループごとに合計します。当てはめのクラスターごとに合計した dfbeta 残差から\nロバスト分散が得られます (`var` はその積和です)。"
   },
   "crr#@example": {
     "hash": "f2167be5edf2",

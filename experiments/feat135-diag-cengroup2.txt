@@ -1,0 +1,24 @@
+pos  0.5 status 0: R meat 1.094687858  per-group 1.094687858  ratio 1 (no last rule 1.094687858)
+pos  0.5 status 2: R meat 1.094687858  per-group 1.094687858  ratio 1 (no last rule 0.8747154984)
+pos  0.5 status 1: R meat 1.276650941  per-group 1.276650941  ratio 1 (no last rule 1.276650941)
+pos  3.5 status 0: R meat 1.086998806  per-group 1.086998806  ratio 1 (no last rule 1.086998806)
+pos  3.5 status 2: R meat 1.086998806  per-group 1.086998806  ratio 1 (no last rule 0.8713306863)
+pos  3.5 status 1: R meat 1.289587466  per-group 1.289552526  ratio 1.000027095 (no last rule 1.289552526)
+pos  6.5 status 0: R meat 1.098082145  per-group 1.098082145  ratio 1 (no last rule 1.098082145)
+pos  6.5 status 2: R meat 1.098082145  per-group 1.098082145  ratio 1 (no last rule 0.8667304053)
+pos  6.5 status 1: R meat 1.488721052  per-group 1.488158181  ratio 1.000378233 (no last rule 1.488158181)
+pos  9.5 status 0: R meat 0.9639356397  per-group 0.9639356397  ratio 1 (no last rule 0.9639356397)
+pos  9.5 status 2: R meat 0.9639356397  per-group 0.9639356397  ratio 1 (no last rule 0.8687663821)
+pos  9.5 status 1: R meat 1.440446194  per-group 1.439873589  ratio 1.000397678 (no last rule 1.439873589)
+pos 12.5 status 0: R meat 0.8649003185  per-group 0.8649003185  ratio 1 (no last rule 0.8649003185)
+pos 12.5 status 2: R meat 0.8649003185  per-group 0.8649003185  ratio 1 (no last rule 0.8649003185)
+pos 12.5 status 1: R meat 0.8649003185  per-group 0.8649003185  ratio 1 (no last rule 0.8649003185)
+pos 3.5,6.5 status 0,0: R meat 1.103974945  per-group 1.103974945  ratio 1
+pos 3.5,6.5 status 2,0: R meat 1.114291595  per-group 1.114291595  ratio 1
+pos 3.5,6.5 status 0,2: R meat 1.103974945  per-group 1.103974945  ratio 1
+pos 3.5,12.5 status 0,0: R meat 1.091534655  per-group 1.091534655  ratio 1
+pos 3.5,12.5 status 2,0: R meat 0.8759426961  per-group 0.8759426961  ratio 1
+pos 3.5,12.5 status 0,2: R meat 1.091534655  per-group 1.091534655  ratio 1
+pos 0.5,6.5 status 0,0: R meat 1.110164842  per-group 1.110164842  ratio 1
+pos 0.5,6.5 status 2,0: R meat 1.114291595  per-group 1.114291595  ratio 1
+pos 0.5,6.5 status 0,2: R meat 1.110164842  per-group 1.110164842  ratio 1

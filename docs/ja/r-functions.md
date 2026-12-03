@@ -688,6 +688,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `quade.test()` | `quadeTest` | 反復のない完全ブロック計画に対する Quade 検定 |
 | `metafor::ranktest()` | `ranktest` | ファンネルプロットの非対称の順位相関検定 (Begg と Mazumdar) |
 | `metafor::regtest()` | `regtest` | 回帰モデルによるファンネルプロットの非対称性の検定 |
+| `residuals.coxph()` | `coxphResiduals` | Cox モデルのスコア残差、dfbeta 残差、dfbetas 残差 (重み、クラスターごとの合計) |
 | `residuals.survreg()` | `survregResiduals` | パラメトリック生存時間回帰モデルの残差 (応答、deviance、working、dfbeta、影響度など) |
 | `residuals()` | `glmResiduals` | `glm` で当てはめた一般化線形モデルの残差 (1 行に 1 つ) |
 | `rfree1way()` | `rfree1way` | 半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。 |

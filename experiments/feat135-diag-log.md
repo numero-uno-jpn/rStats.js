@@ -1,0 +1,38 @@
+# 1.35.0 diagnosis, agreement, survival and power: the record of the experiments
+
+Time order, failed attempts included. R 4.6.2 in `rstats-oracle:4.6.2` (help pages and probes) and
+`rstats-oracle-amd64:4.6.2` (the oracles of fits and random numbers), `--network none`. Clean room: help pages, the
+output of public functions and papers only (no source of R or of the packages).
+
+## 2026-12-03 survival
+
+1. `feat135-diag-help1.R` (`.txt`): the help pages of `residuals.coxph`, `summary.survfit`, `print.survfit` and
+   cmprsk's `crr`. The help says the collapsed rows come "in the order in which the unique values are encountered"
+   (found false below).
+2. `feat135-diag-surv1.R` (`.txt`): what `summary(fit, scale)` divides (time, table's rmean, se(rmean), median, LCL,
+   UCL, rmean.endtime; not the counts, curve, hazards; numeric rmean in the data's units; 0, negative, NA, vector
+   scales); `residuals.coxph`'s score/dfbeta/dfbetas: dfbeta = w s naive.var (0 difference; with fit$var 0.47 off),
+   weighted = FALSE drops w, dfbetas = dfbeta / sqrt(diag(naive.var)), collapse = rowsum (sorted labels; factor levels),
+   "Wrong length for 'collapse'", an aliased column (score kept, dfbeta 0, dfbetas NaN), no events (0), frailty (its
+   own variance), tt() ("subscript out of bounds"), iter.max = 0 (at init).
+3. `oracle/coxphresid.R` → fixture `coxphResid` (64 cases). First run of the test: the collapsed rows of
+   `cluster(inst)` came in string order ("1", "10", "11", ...): the formula frame keeps the cluster labels as strings;
+   fixed by keeping the factor's levels (`clusterLevels`). All 64 then within 1e-10 of the column's scale.
+4. `feat135-diag-cengroup1.R` (`.txt`): crr's variance with cengroup. Eight candidates (grouped or pooled q, π and
+   censoring hazard) against R's meat inf · var · inf: on random data all off by 8e-4 to 1e-2; with groups whose
+   times do not interleave the grouped-π-and-hazard ones match to 2e-16. One group: all match.
+5. `feat135-diag-cengroup2.R`: designed inputs (a group-2 subject moved through group 1's times): matches except
+   when group 2's subject is a failure inside group 1's times (3e-5 to 4e-4).
+6. `feat135-diag-cengroup3.R`: q_g counting only group g's failures — variant 1 (only the failure times where g has a
+   failure) and variant 2 (d_g(u) instead of d(u)): both exact (2e-16) on the probes and on 4 random data sets with 3
+   groups.
+7. `feat135-diag-cengroup4.R`: failure times tied across groups: variant 2 exact (2e-16), variant 1 off (3e-5 to
+   1e-3). So cmprsk's q_g uses the group's own failures. The linearisation of the score (every failure's risk-set
+   mean depends on group g's curve) needs all failures (variant 0): NEW-diag-1, rStats.js computes variant 0.
+8. `oracle/crrcengroup.R` → fixture `crrCengroup` (9 cases, amd64): R's fit, R's var with the variant-2
+   reconstruction check (`rCheck` below 5e-16 on all), and the reference variance (variant 0).
+9. Edge checks (`test/diag135SurvivalEdge.test.ts`) found two things outside this work, checked in R with
+   `feat135-diag-surv2.R` (`.txt`): coxph with the weights × 1e200 stops after 3 iterations instead of 4 (R fails:
+   "infinite argument in coxph.wtest"; × 1e-200: R gives NA coefficients); crr with a covariate × 1e-150 gives the
+   coefficient 0 in R and in rStats.js (the right one is 1.289e150), two covariates × 1e150 a singular system in
+   rStats.js.
