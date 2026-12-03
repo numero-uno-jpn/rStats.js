@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.34.1 - 2026-12-03
 
 Comparisons with R on random inputs with random combinations of options (`test/fuzz135-*.test.ts`, the experiments
 `experiments/fuzz135-*.R`), and the errors they found.
