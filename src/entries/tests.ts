@@ -497,7 +497,7 @@ export {
   type RmaCorrectionTo, type RmaFitStats,
 } from "../meta/rmaMh.js";
 export { rmaGlmm, type RmaGlmmOptions, type RmaGlmmResult, type RmaGlmmModel, type RmaGlmmMeasure, type RmaGlmmFitStats } from "../meta/rmaGlmm.js";
-export { rmaMv, type RmaMvOptions, type RmaMvResult, type RmaMvStruct, type RmaMvFitStats } from "../meta/rmaMv.js";
+export { rmaMv, type RmaMvOptions, type RmaMvResult, type RmaMvStruct, type RmaMvFitStats, type RmaMvNamedMatrix, type RmaMvDist } from "../meta/rmaMv.js";
 export { robustRma, predictRmaMv, type RobustRmaOptions, type RobustRmaResult, type PredictRmaMvOptions } from "../meta/rmaRobust.js";
 export {
   profileRmaMv, confintRmaMv, type RmaMvComponent, type ProfileRmaMvOptions, type ProfileRmaMvResult,
