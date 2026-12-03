@@ -586,6 +586,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `glm()` | `glm` | 反復重み付き最小二乗法による一般化線形モデルの当てはめ (式とデータ、または行列) |
 | `DescTools::GoodmanKruskalGamma()` | `goodmanKruskalGamma` | 2 つの順序のある分類の表の Goodman と Kruskal のガンマ (漸近標準誤差と Wald 信頼区間つき) |
 | `outliers::grubbs.test()` | `grubbsTest` | 外れ値 1 つについての Grubbs の検定 (type 10) |
+| `clinfun::gsdesign.binomial()` | `gsdesignBinomial` | 2 つの割合を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ) |
+| `clinfun::gsdesign.normal()` | `gsdesignNormal` | 2 つの平均を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ) |
+| `clinfun::gsdesign.survival()` | `gsdesignSurvival` | 2 つの生存曲線を比べる群逐次デザイン (有効性と無益性の境界、イベント数) |
 | `DescTools::GTest()` | `gTest` | 分割表の独立性、または計数の与えた確率への適合度についての対数尤度比 (G) 検定 |
 | `hatvalues()` | `glmHatvalues` | `glm` の当てはめの、最後の重み付き最小二乗ステップのハット行列の対角成分 (事前重みが 0 でない行について) |
 | `hatvalues()` | `lmHatvalues` | 線形モデルのてこ比 |
@@ -611,11 +614,12 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `lm.influence()`, `influence()` | `glmInfluence` | 一般化線形モデルの影響診断の基本量 (最後の重み付き最小二乗の段から): てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差、重み付き作業残差。 |
 | `lm.influence()`, `influence()` | `lmInfluence` | 線形モデルの影響診断の基本量: てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差、重み付き残差。 |
 | `lm()` | `lm` | 式からの線形モデルの当てはめ |
+| `TOSTER::log_TOST()` | `logTOST` | 対数尺度での (幾何) 平均の比についての同等性検定 (TOST) と最小効果検定 |
 | `mantelhaen.test()` | `mantelhaenTest` | 層ごとに 1 つずつの分割表の組での条件付き独立性についての Cochran-Mantel-Haenszel のカイ二乗検定 |
 | `PMCMRplus::manyOneUTest()` | `manyOneUTest` | Steel の多対一順位検定の正規近似: 各群と対照群の Mann-Whitney 統計量を、対ごとに順位を付け、同順位を補正した分散で標準化したもの |
 | `mauchly.test()` | `mauchlyTest` | `M` が張り `X` に直交する対比上での、各被験者の測定値の球面性についての Mauchly 検定 |
 | `mcnemar.test()` | `mcnemarTest` | 正方の計数表の行と列の対称性についての McNemar のカイ二乗検定 |
-| `mcr::mcreg()` | `mcreg` | 測定法の比較の回帰 (Deming、重みつき Deming、Passing-Bablok) と、係数の信頼区間 |
+| `mcr::mcreg()` | `mcreg` | 測定法の比較の回帰 (最小二乗、Deming、重みつき Deming、Passing-Bablok とその変種、Theil-Sen) と、係数の信頼区間 |
 | `meta::metabias()` | `metabias` | ファンネルプロットの非対称性検定 |
 | `meta::metabin()` | `metabin` | 二値アウトカムのメタ分析 |
 | `meta::metacont()` | `metacont` | 連続アウトカムのメタ分析 |
@@ -746,10 +750,13 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `metafor::vcalc()` | `vcalc` | 従属する推定値の推定値の誤差の分散共分散行列: クラスタと部分群、観測と構成概念の種類の相関、時点の自己相関、共有する条件 |
 | `sandwich::vcovCL()` | `vcovCL` | `lm` または `glm` の当てはめの係数のクラスター頑健な共分散行列 |
 | `sandwich::vcovHC()` | `vcovHC` | `lm` または `glm` の当てはめの係数の不均一分散に頑健な共分散行列 |
+| `TOSTER::wilcox_TOST()` | `wilcoxTOST` | Wilcoxon-Mann-Whitney 検定による同等性検定 (TOST) と最小効果検定、順位に基づく効果量つき |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon の符号付き順位検定と順位和検定 |
 | `PMCMRplus::williamsTest()` | `williamsTest` | 等分散の正規データで、用量の増加をゼロ用量の対照と比べる Williams の段階的な傾向検定 |
 | `BSDA::z.test()` | `zTest` | 標準偏差が既知の場合の、1 標本の平均または 2 標本の平均の差の z 検定 |
 | (R にない) | `binomDiffEquivalenceTest` | 独立な 2 つの比率 x1/n1 と x2/n2 の差が許容幅の内にあること (同等性) の検定 |
+| (R にない) | `blandAltmanRegression` | 回帰に基づく一致限界 (偏りと標準偏差を測定の大きさの一次関数として) |
+| (R にない) | `blandAltmanRepeated` | 被験者ごとの反復測定からの一致限界 |
 | (R にない) | `genqInterval` | tau2 の一般化 Q 区間 |
 | (R にない) | `heterogeneityIntervals` | 異質性指標 H・I2 の区間 |
 | (R にない) | `metaSubgroup` | サブグループ解析 |

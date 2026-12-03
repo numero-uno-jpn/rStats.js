@@ -129,8 +129,8 @@ function line(a: readonly number[], v: readonly number[]): AgreementLine {
 
 /**
  * Regression-based limits of agreement (Bland and Altman 1999, section 3.2): the bias and the standard deviation of
- * the differences as linear functions of the magnitude (the mean of the pair). There is no R function for it in the
- * packages rStats.js follows; the values are those of R's `lm` used as the paper describes.
+ * the differences as linear functions of the magnitude (the mean of the pair). Not an R function. The packages
+ * rStats.js follows have none; the values are those of R's lm used as the paper describes.
  *
  * The differences D are regressed on the means A by least squares, D = b0 + b1 A (the bias), and the absolute
  * residuals of that fit on A, |R| = c0 + c1 A. Since the mean absolute deviation of a normal variable is σ sqrt(2/π),
@@ -315,9 +315,8 @@ function oneWay(groups: readonly (readonly number[])[]): { msb: number; msw: num
 }
 
 /**
- * Limits of agreement from repeated measurements per subject (Bland and Altman 1999, section 5, and 2007). There is
- * no R function for it in the packages rStats.js follows; the values are those of R's `aov` used as the papers
- * describe.
+ * Limits of agreement from repeated measurements per subject (Bland and Altman 1999, section 5, and 2007). Not an R
+ * function. The packages rStats.js follows have none; the values are those of R's aov used as the papers describe.
  *
  * - **`"varying"`** (the default): each subject is measured on several occasions, on each by both methods, and the
  *   true value may change between occasions. The differences of the pairs are analysed by a one-way analysis of

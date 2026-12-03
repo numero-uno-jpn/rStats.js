@@ -284,7 +284,7 @@
   "hedgesG": "Hedges の g",
   "icc": "級内相関係数と、その F 検定および信頼区間",
   "blandAltman": "2 つの測定法の Bland-Altman 分析: 差の平均、一致限界とそれらの信頼区間",
-  "mcreg": "測定法の比較の回帰 (Deming、重みつき Deming、Passing-Bablok) と、係数の信頼区間",
+  "mcreg": "測定法の比較の回帰 (最小二乗、Deming、重みつき Deming、Passing-Bablok とその変種、Theil-Sen) と、係数の信頼区間",
   "ICC": "Shrout と Fleiss の 6 種類の級内相関係数と、その F 検定および信頼区間",
   "jonckheereTest": "順序のある対立仮説に対する、分布が等しいことについての Jonckheere-Terpstra 検定",
   "kappa2": "2 人の評定者に対する Cohen の κ (重みなしまたは重みつき) と、κ = 0 の z 検定",
@@ -862,5 +862,12 @@
   "rfree1way": "半パラメトリックな一元配置からの乱数 (R と同じ乱数の流れ)。",
   "powerFree1wayTest": "free1way の Wald 検定の検出力、または必要な大きさやずれ (期待情報量を正確に計算)。",
   "ppr": "射影追跡回帰 (Friedman の SMART。R とはおおまかに一致)。",
-  "pprPredict": "ppr の当てはめの予測。"
+  "pprPredict": "ppr の当てはめの予測。",
+  "logTOST": "対数尺度での (幾何) 平均の比についての同等性検定 (TOST) と最小効果検定",
+  "wilcoxTOST": "Wilcoxon-Mann-Whitney 検定による同等性検定 (TOST) と最小効果検定、順位に基づく効果量つき",
+  "blandAltmanRegression": "回帰に基づく一致限界 (偏りと標準偏差を測定の大きさの一次関数として)",
+  "blandAltmanRepeated": "被験者ごとの反復測定からの一致限界",
+  "gsdesignBinomial": "2 つの割合を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ)",
+  "gsdesignNormal": "2 つの平均を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ)",
+  "gsdesignSurvival": "2 つの生存曲線を比べる群逐次デザイン (有効性と無益性の境界、イベント数)"
 }
