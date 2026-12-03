@@ -57,6 +57,13 @@ const NOT_IN_DEMO_YET: string[] = [
   "gsdesignNormal",
   "gsdesignBinomial",
   "gsdesignSurvival",
+  "powerEpiInt",
+  "ssizeEpiInt",
+  "powerStratify",
+  "ssizeStratify",
+  "ssizePaired2x2",
+  "epiSssimpleestb",
+  "epiSssimpleestc",
 ];
 
 /**

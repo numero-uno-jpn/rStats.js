@@ -586,7 +586,7 @@
   "timeROCAucCurve": "R の plotAUCcurve が描く値: 時点ごとの AUC と信頼区間・同時信頼帯",
   "timeROCAucDiff": "2 つの時間依存 AUC の差と点ごとの信頼区間 (R の plotAUCcurveDiff の値)",
   "seSpPPVNPV": "閾値「マーカー > c」の時間依存の感度・特異度・陽性的中率・陰性的中率 (timeROC の重み、iid 表現と標準誤差)",
-  "survivalROC": "Heagerty・Lumley・Pepe の Kaplan-Meier 推定量による予測時点の時間依存 ROC 曲線と AUC",
+  "survivalROC": "Heagerty・Lumley・Pepe の Kaplan-Meier 推定量または最近傍推定量による予測時点の時間依存 ROC 曲線と AUC",
   "#timeseries": "時系列解析",
   "accuracy": "時系列予測の精度指標",
   "adfTest": "拡張 Dickey-Fuller 検定",
@@ -871,5 +871,12 @@
   "blandAltmanRepeated": "被験者ごとの反復測定からの一致限界",
   "gsdesignBinomial": "2 つの割合を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ)",
   "gsdesignNormal": "2 つの平均を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ)",
-  "gsdesignSurvival": "2 つの生存曲線を比べる群逐次デザイン (有効性と無益性の境界、イベント数)"
+  "gsdesignSurvival": "2 つの生存曲線を比べる群逐次デザイン (有効性と無益性の境界、イベント数)",
+  "powerEpiInt": "Cox モデルの 2 つの二値共変量の交互作用の検定の検出力 (Schmoor らの式、要約値・セルの割合・パイロットの度数)",
+  "ssizeEpiInt": "Cox モデルの 2 つの二値共変量の交互作用の検定の標本サイズ (Schmoor らの式)",
+  "powerStratify": "二値の予測変数と指数生存での層別ログランク検定の検出力 (Palta と Amini の式)",
+  "ssizeStratify": "二値の予測変数と指数生存での層別ログランク検定の標本サイズ (Palta と Amini の式)",
+  "ssizePaired2x2": "正確な McNemar 検定で目標の検出力に届く最小の対の数",
+  "epiSssimpleestb": "単純無作為抽出で割合を推定するための標本サイズ (感度と特異度を考慮)",
+  "epiSssimpleestc": "単純無作為抽出で平均を推定するための標本サイズ"
 }

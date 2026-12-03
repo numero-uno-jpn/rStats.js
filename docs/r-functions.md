@@ -562,6 +562,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `epiR::epi.ssequc()` | `epiSsequc` | Equivalence/equality sample size or power for two means. |
 | `epiR::epi.ssninfb()` | `epiSsninfb` | Non-inferiority sample size or power for two proportions. |
 | `epiR::epi.ssninfc()` | `epiSsninfc` | Non-inferiority sample size or power for two means. |
+| `epiR::epi.sssimpleestb()` | `epiSssimpleestb` | Sample size to estimate a proportion by simple random sampling with an imperfect test: n = z² P_a (1 − P_a) / (ε² (se + sp − 1)²), P_a = Py se + (1 − Py)(1 − sp) the apparent prevalence, z = z_{(1+confLevel)/2}, ε the absolute error; with N, n / (1 + n / N); rounded up unless `nfractional`. |
+| `epiR::epi.sssimpleestc()` | `epiSssimpleestc` | Sample size to estimate a mean by simple random sampling: n = z² σ² / ε² without N, and n = z² N σ² / (z² σ² + (N − 1) ε²) with N (not the correction n / (1 + n / N) that the help shows, which is the one of `epiSssimpleestb`); z = z_{(1+confLevel)/2}, ε the absolute error; rounded up unless `nfractional`. |
 | `epiR::epi.sssupb()` | `epiSssupb` | Superiority sample size or power for two proportions. |
 | `epiR::epi.sssupc()` | `epiSssupc` | Superiority sample size or power for two means. |
 | `epiR::epi.tests()` | `diagnosticTests` | Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio, the true and apparent prevalence, Youden's index and the number needed to diagnose of a binary test, each with a confidence interval, from its 2 × 2 table. |
@@ -644,7 +646,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `netmeta::netposet()` | `netposet` | The partial order of treatments over several outcomes (netmeta's `netposet()`). |
 | `netmeta::netrank()` | `netrank` | P-scores (netmeta's `netrank()`, Ruecker and Schwarzer 2015): for each treatment the mean over the others of the probability that it is better, pnorm((TE_j - TE_i) / se_ij) when small values are desirable or pnorm((TE_i - TE_j) / se_ij) when undesirable. |
 | `netmeta::netsplit()` | `netsplit` | Direct and indirect evidence for each comparison (netmeta's `netsplit()`, back-calculation): the direct estimate, the indirect one from the network estimate and the direct one, their difference, and the direct evidence proportion v_network / v_direct. |
-| `powerSurvEpi::numDEpi.default()` | `numDEpi` | Schoenfeld/Latouche required event count. |
+| `powerSurvEpi::numDEpi.default()`, `powerSurvEpi::numDEpi()` | `numDEpi` | Schoenfeld/Latouche required event count. |
 | `epitools::oddsratio()` | `oddsRatio` | Odds ratio of a 2 x 2 table with its confidence interval and three p-values of independence. |
 | `effectsize::omega_squared()` | `omegaSquared` | Omega squared of the terms of an analysis-of-variance table, also of repeated-measures designs. |
 | `psych::omega()` | `omega` | McDonald's omega from a Schmid-Leiman transformation of an oblique minres factor solution. |
@@ -668,9 +670,11 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `power.free1way.test()` | `powerFree1wayTest` | The power of the Wald test of free1way's shifts, or the control group's size or the shift for a given power. |
 | `power.prop.test()` | `powerPropTest` | Power of the test of two proportions, or the sample size, a probability or the significance level for a given power. |
 | `pROC::power.roc.test()` | `powerRocTest` | Power and sample size of tests of the area under ROC curves. |
+| `powerSurvEpi::power.stratify()` | `powerStratify` | Power of the stratified log-rank test with a binary predictor and exponential survival: n =² / μ², μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s), V_s = P_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s], λ1s = HR λ0s; the power is the formula solved for it, Φ(√(n μ²) − z_{1−α}). |
 | `power.t.test()` | `powerTTest` | Power of a one- or two-sample t test, or the sample size, difference, standard deviation or significance level for a given power. |
-| `powerSurvEpi::powerCT.default()` | `powerCT` | Freedman clinical-trial power. |
-| `powerSurvEpi::powerEpi.default()` | `powerEpi` | Schoenfeld/Latouche Cox-model power. |
+| `powerSurvEpi::powerCT.default()`, `powerSurvEpi::powerCT()` | `powerCT` | Freedman clinical-trial power. |
+| `powerSurvEpi::powerEpi.default()`, `powerSurvEpi::powerEpi()` | `powerEpi` | Schoenfeld/Latouche Cox-model power. |
+| `powerSurvEpi::powerEpiInt.default0()`, `powerSurvEpi::powerEpiInt.default1()`, `powerSurvEpi::powerEpiInt2()` | `powerEpiInt` | Power of the test of the interaction of two binary covariates in a Cox model: Φ(−z_{1−α/2} + √(n [log θ]² ψ / F)), F = G / (p (1 − p) (1 − ρ²)) or Σ 1 / p_ij, with G = [(1 − q)(1 − p0) p0 + q (1 − p1) p1]² / ((1 − q) q (1 − p0) p0 (1 − p1) p1) and ρ = (p1 − p0) √(q (1 − q) / (p (1 − p))) from cell counts. |
 | `exact2x2::powerPaired2x2()` | `powerPaired2x2` | Exact power of McNemar's test for paired binary outcomes. |
 | `cmprsk::predict.crr()` | `predictCrr` | Predict cumulative incidence from a Fine-Gray fit. |
 | `metafor::predict.rma()` | `predictRma` | Predicts the mean effect and its prediction interval at moderator values. |
@@ -719,8 +723,10 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `shapiro.test()` | `shapiroTest` | Shapiro-Wilk test of normality. |
 | `PMCMRplus::shirleyWilliamsTest()` | `shirleyWilliamsTest` | Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by Williams (1986). |
 | `pROC::smooth()` | `smoothRoc` | A smoothed ROC curve: binormal or by kernel densities. |
-| `powerSurvEpi::ssizeCT.default()` | `ssizeCT` | Freedman clinical-trial sample size. |
-| `powerSurvEpi::ssizeEpi.default()` | `ssizeEpi` | Schoenfeld/Latouche total sample size. |
+| `powerSurvEpi::ssize.stratify()` | `ssizeStratify` | Sample size of the stratified log-rank test with a binary predictor and exponential survival: ⌈(z_{1−α} + z_{power})² / μ²⌉. |
+| `powerSurvEpi::ssizeCT.default()`, `powerSurvEpi::ssizeCT()` | `ssizeCT` | Freedman clinical-trial sample size. |
+| `powerSurvEpi::ssizeEpi.default()`, `powerSurvEpi::ssizeEpi()` | `ssizeEpi` | Schoenfeld/Latouche total sample size. |
+| `powerSurvEpi::ssizeEpiInt.default0()`, `powerSurvEpi::ssizeEpiInt.default1()`, `powerSurvEpi::ssizeEpiInt2()` | `ssizeEpiInt` | Total number of subjects for the test of the interaction of two binary covariates in a Cox model: ⌈(z_{1−α/2} + z_{power})² F /⌉, F as in `powerEpiInt`. |
 | `step()` | `step` | Stepwise selection of the terms of a linear or generalized linear model by AIC. |
 | `MASS::stepAIC()` | `stepAIC` | Stepwise selection by AIC. |
 | `DescTools::StuartMaxwellTest()` | `stuartMaxwellTest` | Stuart-Maxwell test of marginal homogeneity of a square table. |
@@ -730,7 +736,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `survival::survdiff()` | `survdiff` | Test of the difference between survival curves: the G-rho family of Harrington and Fleming, the log-rank test for `rho = 0`. |
 | `survival::survfit.coxph()` | `survfitCoxph` | Predicted survival curves of a Cox model for covariate profiles. |
 | `survival::survfit()` | `survfit` | Kaplan-Meier or exponential cumulative-hazard estimate with pointwise confidence intervals, medians and restricted means. |
-| `survivalROC::survivalROC()` | `survivalROC` | Time-dependent ROC curve at a prediction time by Heagerty, Lumley and Pepe's Kaplan-Meier estimator. |
+| `survivalROC::survivalROC()` | `survivalROC` | Time-dependent ROC curve at a prediction time by Heagerty, Lumley and Pepe's estimators. |
 | `survival::survreg()` | `survreg` | Fit a parametric survival regression model. |
 | `survival::survSplit()` | `survSplit` | Split each row of survival data at the given times. |
 | `survey::svyglm()` | `svyglm` | A generalised linear model for weighted data with design-based standard errors. |
@@ -762,6 +768,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `metaSubgroup` | Subgroup analysis. |
 | (not in R) | `pWeightedChisq` | P(sum_j lambda_j chi2_1 <= q) for lambda_j >= 0. |
 | (not in R) | `setWarningHandler` | Sets the function that receives R's warnings, and returns the one it replaces. |
+| (not in R) | `ssizePaired2x2` | The smallest number of pairs for which the exact McNemar test reaches a given power. |
 | (not in R) | `timeROCAucDiff` | The values behind R's `plotAUCcurveDiff`: the difference of two time-dependent AUCs over the times with the pointwise confidence interval from the difference of the iid representations. |
 | (not in R) | `tmergeCounts` | The counts of the match types of each operation of the calls that made a `tmerge` result (R's `attr(x, "tcount")`, kept here apart from the data frame): early, late, gap, within, boundary, leading, trailing, tied, missid. |
 

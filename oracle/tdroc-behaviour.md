@@ -15,7 +15,7 @@ times, ROC = TRUE, iid = TRUE)`, `confint()$CI_AUC`, `compare()`, the Youden cut
 - timeROC broadly: `timeROC` (marginal, Cox and Aalen censoring weights; a single event and competing risks; iid
   standard errors), `confint`, `compare` (also `adjusted = TRUE`), `SeSpPPVNPV`, and the values behind `plotAUCcurve`
   and `plotAUCcurveDiff`. No plots.
-- survivalROC's **KM estimator only** (Choice 1: NNE left out).
+- survivalROC's **KM estimator only** (Choice 1: NNE left out; the NNE was added in 1.35.0, last section).
 - Out: incident/dynamic ROC (risksetROC).
 - Entry point `/tests`.
 
@@ -134,7 +134,8 @@ check its simulation against).
   whatever lies above it (log 48). S(c, t) = KM_{M > c}(t) P(M > c), S(t)
   the KM at predict.time (`Survival`); TP(c) = (P(M > c) − S(c, t)) / (1 − S(t)), FP(c) = S(c, t) / S(t) (not monotone
   and possibly above 1, as R). AUC = the trapezoid over the points in the order of cut.values with signed FP steps.
-- `method: "NNE"` (R's default): an error in rStats.js ("NNE is not offered"; Choice 1); `entry` (left truncation): not
+- `method: "NNE"` (R's default): an error in rStats.js until 1.34 ("NNE is not offered"; Choice 1; offered from 1.35.0, last
+  section); `entry` (left truncation): not
   offered.
 
 ## R's failures (log 47)
@@ -171,3 +172,64 @@ check its simulation against).
   all censored: S = 1, AUC NaN, as R.
 - Large n (5000): iid 25 ms, Cox 45 ms, Aalen 24 ms, survivalROC 0.7 s, confint (2000 draws) 0.6 s; compare with
   adjusted p-values at four or more times takes seconds (Genz's lattice per time).
+
+## 1.35.0: survivalROC's NNE (experiments/feat135-diag3-nne1.R to nne9.R, log experiments/feat135-diag3-log.md 1-9)
+
+Reference basis: survivalROC 1.0.3.1's help (`survivalROC`, `survivalROC.C`; experiments/feat135-diag3-help1.R) and
+public outputs, Heagerty, Lumley and Pepe (2000) section 2.2 (Akritas' nearest-neighbour estimator). No source.
+The nine attempts of 1.19.0 (log 30-38 of tdroc119) tried the paper's neighbourhood |F_n(M_i) − F_n(M_j)| < span and
+failed; this time the neighbourhoods were read directly from designed inputs: distinct markers 1..n, no censoring,
+distinct times, every predict.time between the times; S and each subject's S_i(t) recovered from TP and FP (S = (TP −
+p)/(TP − FP), S(c, t) = FP S, S_i = n (S(c_{k−1}, t) − S(c_k, t))), the members of each neighbourhood from the steps of
+S_i(t) (nne2, nne3, nne5), the reach of the lowest marker from one call (nne4, nne9).
+
+**Estimator.** S_i(t) is the Kaplan-Meier survival at t of subject i's neighbours (no weights; a tie group shares one
+neighbourhood); S(c, t) = (1/n) Σ_{M_i > c} S_i(t); S(t) = S(−∞, t) = mean S_i(t) (not the KM: log 33 of tdroc119);
+TP(c) = (P(M > c) − S(c, t)) / (1 − S(t)), FP(c) = S(c, t) / S(t); cut values, the last point (0, 0) from two given
+cuts and the trapezoid AUC as with KM; `Survival` is the KM at predict.time.
+
+**Neighbourhoods** (r the lowest rank of x = M_i among the sorted markers, U = the sorted marker at rank min(r + h, n)):
+
+- `span`, `window = "asymmetric"`: h = ⌊n span⌋ (floating point: 100 × 0.29 = 28.999999999999996 gives 28), the
+  neighbours are x ≤ M_j ≤ U.
+- `span`, `window = "symmetric"` (R's default): h = ⌊n span + 1/2⌋ (1.5 → 2, 2.5 → 3, 18.5 → 19, 14.499999999999998 →
+  14, 27.500000000000004 → 28: rounding half up, not R's round), the neighbours are x − M_j ≤ U − x and M_j ≤ U: the
+  window is symmetric about x **on the marker's scale** (unequal spacing: squares and exponentials, nne7), its reach
+  below set by the reach above, so near the top it narrows on both sides (the largest marker's neighbourhood is its tie
+  group) while near the bottom it is cut. The form x − y ≤ U − x (not y ≥ 2x − U) is needed on decimal markers (nne6:
+  all 96 random cases to 2e-15).
+- `lambda` (window ignored): the neighbours are the subjects with exp(−((M_j − x) / lambda)²) > 0 in double
+  precision: |M_j − x| < 27.29713 lambda (√745.1332; d = 27.2970 in, 27.2972 out at lambda 1; the scale of the marker
+  and lambda together does not matter; the windows do not depend on n). The weights themselves are not used (the S_i
+  are plain proportions).
+- Ties of the marker: the lowest rank (designed tie groups, nne8; random rounded markers, nne6).
+
+**R's behaviour at the edges** (nne9): no span or lambda: prints "method = NNE requires either lambda or span!" and
+stops with the error "0"; span and lambda: span is used; span 0: the tie groups; span from 1 on: U the largest marker;
+a negative span: curves from a rank below x; lambda 0: "missing value where TRUE/FALSE needed"; a negative lambda: as
+its absolute value; window other than the two: "object 'wt' not found"; predict.time before the first time and all
+censored (S(t) = 1): "missing value where TRUE/FALSE needed"; method = "KM" with span: span ignored; a missing marker:
+dropped with the note "1 records with missing values dropped."; method "nne": NA everywhere.
+
+**Choices (decided as recommended while the owner was away; the owner's confirmation pending):**
+
+1. Offer the NNE with R's neighbourhoods as read (including the symmetric window's narrowing at the top and the
+   lambda rule from the exponential's underflow), not the paper's |F_n(M_i) − F_n(M_j)| < λ: the recommended choice,
+   since it reproduces survivalROC to 2e-15 and the paper leaves the boundaries open. The oddities are documented in
+   the TSDoc (no difference from R to report; whether R's lambda rule is intended is unknown).
+2. `method`'s default: `"NNE"` when `span` or `lambda` is given, otherwise `"KM"` (R's default is NNE, which stops
+   without span or lambda; keeping KM as the default without them keeps 1.19.0's calls). Alternatives: NNE always
+   (an error without span/lambda, breaking calls), KM always (span silently ignored).
+3. With both, `span` is used (as R), silently.
+4. Errors where R returns meaningless curves or stops with unrelated messages: span < 0, NaN or Infinity; lambda ≤ 0
+   or not finite; a window other than the two; method other than "KM"/"NNE"; NNE without span/lambda. span 0 and span
+   ≥ 1 are allowed (R's values).
+5. S(t) = 1 (no event by t in any neighbourhood, e.g. predict.time before the first time or all censored): TP NaN, as
+   rStats.js's KM (R stops). S(t) = 0: FP NaN.
+6. `survival` stays the KM, as R (S(t) of the NNE is not returned; it equals the mean of the S_i).
+
+Checked: `test/survivalRocNne.test.ts` (fixture survivalRocNne, oracle/survivalrocnne.R, 109 cases: random data with
+censoring, tied times, tied markers, span 0.05 / 0.25 n^-0.2 / 0.4 with both windows, lambda 0.02 / 0.1, span 0 and
+1, span with lambda, given cut values (three, one), lambda covering all, predict.time after the last time, a missing
+marker, a constant marker, few distinct values, the help's mayo example): TP, FP, AUC to 1e-13, cut values and
+Survival exact. Edge cases: `test/survivalRocNneEdge.test.ts`.
