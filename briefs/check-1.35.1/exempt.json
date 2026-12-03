@@ -1,0 +1,16 @@
+{
+  "$comment": [
+    "What the comparisons with R on random and real inputs need not reach (scripts/fuzz-coverage.mjs), each item with its",
+    "reason: R has no counterpart to compare with (beyond the functions that docs/r-functions.md lists as not in R, which",
+    "are not in the list at all), R only fails, or the result rests on a stream of random numbers that R does not have.",
+    "An item without a reason, or naming a function, key, value or axis that is not in the list, is an error.",
+    "  functions  [{ \"fn\": export, \"reason\": ... }]",
+    "  options    [{ \"fn\": export, \"key\": key (nested keys as \"control.maxiter\"), \"reason\": ... }]",
+    "  values     [{ \"fn\": export, \"key\": key, \"value\": value, \"reason\": ... }]",
+    "  axes       [{ \"fn\": export, \"axis\": axis (scripts/fuzz-coverage.mjs AXES), \"reason\": ... }]"
+  ],
+  "functions": [],
+  "options": [],
+  "values": [],
+  "axes": []
+}

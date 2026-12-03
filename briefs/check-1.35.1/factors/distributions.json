@@ -1,0 +1,997 @@
+{
+  "$comment": "The factors of the combinatorial coverage of the area distributions (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept.",
+  "functions": {
+    "dnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "mean": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sd": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["lowerTail","mean"]],
+      "factors": {
+        "mean": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sd": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["lowerTail","mean"]],
+      "factors": {
+        "mean": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sd": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dgamma": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["rate","scale"]],
+      "factors": {
+        "rate": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pgamma": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["rate","scale"],["logP","lowerTail","scale"]],
+      "factors": {
+        "rate": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qgamma": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["rate","scale"],["logP","lowerTail","scale"]],
+      "factors": {
+        "rate": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dchisq": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "pchisq": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "qchisq": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "dpois": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "ppois": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["logP","lowerTail"]],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qpois": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["logP","lowerTail"]],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dbeta": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "pbeta": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "qbeta": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "dbinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pbinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qbinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dmultinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "size": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dt": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "pt": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "qt": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "df": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "pf": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "qf": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "dunif": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "min": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "max": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "punif": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "min": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "max": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qunif": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "min": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "max": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dexp": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "rate": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pexp": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["logP","lowerTail"],["logP","lowerTail","rate"]],
+      "factors": {
+        "rate": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qexp": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["logP","lowerTail"],["logP","lowerTail","rate"]],
+      "factors": {
+        "rate": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dlnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["meanlog","sdlog"]],
+      "factors": {
+        "meanlog": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sdlog": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "plnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["meanlog","sdlog"]],
+      "factors": {
+        "meanlog": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sdlog": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qlnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["meanlog","sdlog"]],
+      "factors": {
+        "meanlog": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sdlog": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dlogis": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["location","scale"]],
+      "factors": {
+        "location": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "plogis": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["location","scale"],["location","lowerTail","scale"]],
+      "factors": {
+        "location": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qlogis": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["location","scale"],["location","lowerTail","scale"]],
+      "factors": {
+        "location": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dcauchy": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["location","scale"]],
+      "factors": {
+        "location": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pcauchy": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["location","scale"],["location","lowerTail","scale"]],
+      "factors": {
+        "location": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qcauchy": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["location","scale"],["location","lowerTail","scale"]],
+      "factors": {
+        "location": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dweibull": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pweibull": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["logP","lowerTail"],["logP","lowerTail","scale"]],
+      "factors": {
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qweibull": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["logP","lowerTail"],["logP","lowerTail","scale"]],
+      "factors": {
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dgeom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pgeom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qgeom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dnbinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "prob": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "mu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pnbinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "prob": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "mu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qnbinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "prob": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "mu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dhyper": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "phyper": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qhyper": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dsignrank": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "psignrank": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qsignrank": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dwilcox": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pwilcox": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qwilcox": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "ptukey": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "nranges": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qtukey": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "nranges": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pmvt": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["corr","sigma"],["abseps","maxpts"]],
+      "factors": {
+        "corr": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "abseps": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "maxpts": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "pmvnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["corr","sigma"],["abseps","maxpts"]],
+      "factors": {
+        "corr": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "abseps": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "maxpts": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "qmvt": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["corr","sigma"],["abseps","maxpts"]],
+      "factors": {
+        "tail": {"levels":[{"level":"default","absent":true},{"level":"both.tails","eq":["both.tails"]},{"level":"lower.tail","eq":["lower.tail"]},{"level":"upper.tail","eq":["upper.tail"]}]},
+        "corr": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "abseps": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "maxpts": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "qmvnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["corr","sigma"],["abseps","maxpts"]],
+      "factors": {
+        "tail": {"levels":[{"level":"default","absent":true},{"level":"both.tails","eq":["both.tails"]},{"level":"lower.tail","eq":["lower.tail"]},{"level":"upper.tail","eq":["upper.tail"]}]},
+        "corr": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "abseps": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "maxpts": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "pbvnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "dinvgamma": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "beta": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pinvgamma": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "beta": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qinvgamma": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "beta": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dkumar": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "pkumar": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["logP","lowerTail"]],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qkumar": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["logP","lowerTail"]],
+      "factors": {
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dpareto": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "a": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "b": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "ppareto": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "a": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "b": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qpareto": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "a": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "b": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dtriang": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "a": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "b": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "c": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "ptriang": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "a": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "b": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "c": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qtriang": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "a": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "b": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "c": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "dlaplace": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "mu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "log": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "plaplace": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "mu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qlaplace": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "mu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "setSeed": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "getRandomSeed": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "setRandomSeed": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "RNGkind": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "kind": {"levels":[{"level":"default","absent":true},{"level":"L'Ecuyer-CMRG","eq":["L'Ecuyer-CMRG"]},{"level":"Mersenne-Twister","eq":["Mersenne-Twister"]},{"level":"default","eq":["default"]}]},
+        "sampleKind": {"levels":[{"level":"default","absent":true},{"level":"Rejection","eq":["Rejection"]},{"level":"Rounding","eq":["Rounding"]},{"level":"default","eq":["default"]}]}
+      }
+    },
+    "nextRNGStream": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "nextRNGSubStream": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "runif": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "min": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "max": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "mean": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sd": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rexp": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "rate": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rlnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["meanlog","sdlog"]],
+      "factors": {
+        "meanlog": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sdlog": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rlogis": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["location","scale"]],
+      "factors": {
+        "location": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rcauchy": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["location","scale"]],
+      "factors": {
+        "location": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rweibull": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rgamma": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "rate": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "scale": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rchisq": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rt": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rf": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rbeta": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "ncp": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rpois": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "rgeom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "rnbinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "prob": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "mu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rbinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "rmultinom": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "rsignrank": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "rwilcox": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "sample": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "size": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "replace": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "prob": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
+      }
+    },
+    "sampleInt": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "size": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "replace": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "prob": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
+      }
+    },
+    "rhyper": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "r2dtable": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "mvrnorm": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]}
+      }
+    },
+    "rWishart": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "psmirnov": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "z": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]},
+        "exact": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qsmirnov": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "z": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]}
+      }
+    },
+    "rsmirnov": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "z": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]}
+      }
+    },
+    "pbirthday": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "classes": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "coincident": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "exact": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "qbirthday": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "classes": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "coincident": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "exact": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "rinvgamma": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "beta": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rkumar": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
+    "rpareto": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "a": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "b": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rtriang": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "a": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "b": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "c": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "rlaplace": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "mu": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    }
+  }
+}

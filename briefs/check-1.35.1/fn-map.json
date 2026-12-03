@@ -1,0 +1,114 @@
+{
+  "$comment": [
+    "How scripts/fuzz-coverage.mjs reads a case of the comparisons with R on random and real inputs (fixtures fuzz135 and",
+    "fuzz1351). A case names R's function (`fn`) and R's options (`opts`). Without an entry here, `fn` is R's name of",
+    "exactly one export in docs/r-functions.md (without the package), and each option of R goes to the key of that export",
+    "named by camelOptions (test/helpers/fuzz.ts: conf.level -> confLevel); a named list (control = list(...)) to the",
+    "nested keys (control.maxiter). An entry gives, for an `fn` that is not such a name (an S3 method, a case kind such",
+    "as anova.lm2, a name of R shared by several exports):",
+    "  export   the export whose options the case reaches (the function the case compares)",
+    "  also     the other exports whose results the case compares too (a fit under emmeans, the summary of a grid)",
+    "  options  R's option -> where the test passes it: \"key\" (a key of the export), \"export/key\" (a key of another",
+    "           export), \"export/*\" (a named list whose elements are keys of that export), null (not an options key:",
+    "           a positional argument, or left out by the test), or { \"to\": ..., \"values\": { R's value: rStats.js's } }.",
+    "           A nested name (\"control.tol\") maps one element of a named list.",
+    "`aliases` folds the abbreviations that an option type also takes into the full value (\"*\" for every function):",
+    "the abbreviation is not a value of its own in the count, and a case giving it counts for the full value."
+  ],
+  "aliases": {
+    "*": { "alternative": { "g": "greater", "l": "less", "two": "two.sided" } },
+    "survfit": { "confType": { "a": "arcsin", "log-": "log-log", "logi": "logit", "n": "none", "p": "plain" } }
+  },
+  "functions": {
+    "var": { "export": "variance" },
+    "rank": { "export": "rank", "options": { "na.last": { "to": "naLast", "values": { "true": "last", "false": "first" } } } },
+    "cov": { "export": "cov" },
+    "cov.matrix": { "export": "cov" },
+    "cor.matrix": { "export": "cor" },
+    "Skew": { "export": "skewness", "options": { "method": "type" } },
+    "Kurt": { "export": "kurtosis", "options": { "method": "type" } },
+    "ks.test.pnorm": { "export": "ksTest", "also": ["pnorm"], "options": { "mean": "pnorm/mean", "sd": "pnorm/sd" } },
+
+    "emmeans.lm": { "export": "emmeans", "also": ["lm", "emmSummary"], "options": { "specs": null, "summary": "emmSummary/*" } },
+    "emmeans.glm": { "export": "emmeans", "also": ["glm", "emmSummary"], "options": { "specs": null, "summary": "emmSummary/*" } },
+    "contrast.lm": {
+      "export": "contrast", "also": ["emmeans", "lm", "emmSummary", "pairs"],
+      "options": { "specs": null, "method": null, "by": "emmeans/by", "weights": "emmeans/weights", "at": "emmeans/at", "reverse": "pairs/reverse", "summary": "emmSummary/*" }
+    },
+    "contrast.glm": {
+      "export": "contrast", "also": ["emmeans", "glm", "emmSummary", "pairs"],
+      "options": { "specs": null, "method": null, "by": "emmeans/by", "weights": "emmeans/weights", "at": "emmeans/at", "regrid": "emmeans/regrid", "reverse": "pairs/reverse", "summary": "emmSummary/*" }
+    },
+    "regrid": {
+      "export": "regrid", "also": ["emmeans", "glm", "emmSummary", "pairs"],
+      "options": { "specs": null, "pairs": null, "by": "emmeans/by", "weights": "emmeans/weights", "summary": "emmSummary/*" }
+    },
+    "emtrends": { "export": "emtrends", "also": ["emmSummary"], "options": { "specs": null, "summary": "emmSummary/*" } },
+    "joint_tests.lmer": { "export": "jointTests", "also": ["lmer"] },
+    "summary.lmerModLmerTest": { "export": "lmerSummary", "also": ["lmer"], "options": { "REML": "lmer/REML" } },
+    "anova.lmerModLmerTest": { "export": "lmerAnova", "also": ["lmer"], "options": { "REML": "lmer/REML" } },
+    "anova.merMod": { "export": "lmerAnova", "also": ["lmer"], "options": { "REML": "lmer/REML" } },
+    "confint.merMod": { "export": "confintLmer", "also": ["lmer"], "options": { "REML": "lmer/REML" } },
+    "predict.merMod": { "export": "lmerPredict", "also": ["lmer"], "options": { "re.form": "reForm" } },
+    "emmeans.lmer": { "export": "emmeans", "also": ["lmer", "emmSummary"], "options": { "specs": null, "summary": "emmSummary/*" } },
+    "contrast.lmer": {
+      "export": "contrast", "also": ["emmeans", "lmer", "emmSummary"],
+      "options": { "specs": null, "method": null, "lmer.df": "emmeans/lmerDf", "summary": "emmSummary/*" }
+    },
+    "emmeans.glmer": {
+      "export": "emmeans", "also": ["glmer", "contrast", "emmSummary"],
+      "options": { "specs": null, "method": null, "family": "glmer/family", "link": "glmer/link", "summary": "emmSummary/*" }
+    },
+
+    "glm": { "export": "glm", "also": ["glmSummary"], "options": { "family": "family.family", "link": "family.link", "variance": "family.variance", "dispersion": "glmSummary/dispersion" } },
+    "confint.lm": { "export": "confint", "also": ["lm"] },
+    "predict.lm": { "export": "predict", "also": ["lm"] },
+    "anova.lm": { "export": "anova", "also": ["lm"] },
+    "anova.lm2": { "export": "anova", "also": ["lm"] },
+    "influence.lm": { "export": "lmRstandard", "also": ["lm", "lmHatvalues", "lmRstudent", "lmCooksDistance", "lmDffits", "lmCovratio", "lmDfbetas"] },
+    "residuals.glm": {
+      "export": "glmResiduals", "also": ["glm"],
+      "options": { "family": "glm/family.family", "link": "glm/family.link", "variance": "glm/family.variance", "epsilon": "glm/epsilon", "maxit": "glm/maxit" }
+    },
+    "influence.glm": {
+      "export": "glmRstandard", "also": ["glm", "glmHatvalues", "glmRstudent", "glmCooksDistance", "glmDffits", "glmCovratio"],
+      "options": { "family": "glm/family.family", "link": "glm/family.link", "variance": "glm/family.variance", "epsilon": "glm/epsilon", "maxit": "glm/maxit" }
+    },
+    "predict.glm": {
+      "export": "glmPredict", "also": ["glm"],
+      "options": { "family": "glm/family.family", "link": "glm/family.link", "variance": "glm/family.variance", "epsilon": "glm/epsilon", "maxit": "glm/maxit" }
+    },
+    "confint.glm": {
+      "export": "glmConfint", "also": ["glm", "glmSummary"],
+      "options": { "family": "glm/family.family", "link": "glm/family.link", "variance": "glm/family.variance", "epsilon": "glm/epsilon", "maxit": "glm/maxit" }
+    },
+    "anova.glm": {
+      "export": "glmAnova", "also": ["glm"],
+      "options": { "family": "glm/family.family", "link": "glm/family.link", "variance": "glm/family.variance", "epsilon": "glm/epsilon", "maxit": "glm/maxit" }
+    },
+    "anova.glm2": {
+      "export": "glmAnova", "also": ["glm"],
+      "options": { "family": "glm/family.family", "link": "glm/family.link", "variance": "glm/family.variance", "epsilon": "glm/epsilon", "maxit": "glm/maxit" }
+    },
+
+    "rma": { "export": "rma", "options": { "control.tol": null } },
+    "predict.rma": { "export": "predictRma", "also": ["rma"], "options": { "predtype": { "to": "predtype", "values": { "Riley": "riley" } } } },
+    "metagen": { "export": "metagen", "options": { "control": null, "prediction": null } },
+    "metabin": { "export": "metabin", "options": { "control": null, "prediction": null, "MH.exact": "MHexact" } },
+    "metacont": { "export": "metacont", "options": { "control": null, "prediction": null } },
+    "metaprop": { "export": "metaprop", "options": { "control": null, "prediction": null, "method": null } },
+    "metamean": { "export": "metamean", "options": { "control": null, "prediction": null } },
+    "metainc": { "export": "metainc", "options": { "control": null, "prediction": null } },
+    "metacor": { "export": "metacor", "options": { "control": null, "prediction": null } },
+    "metarate": { "export": "metarate", "options": { "control": null, "prediction": null, "method": null } },
+    "metagen.subgroup": { "export": "metagen", "options": { "control": null, "prediction": null, "tau.common": null } },
+    "metabias": { "export": "metabias", "also": ["metagen"], "options": { "method.bias": "method" } },
+    "metabias.bin": { "export": "metabias", "also": ["metabin"], "options": { "method.bias": "method" } },
+    "trimfill": { "export": "trimfill", "also": ["metagen"], "options": { "left": { "to": "side", "values": { "true": "right", "false": "left" } } } },
+    "escalc": { "export": "escalc", "options": { "measure": null } },
+
+    "loglin": { "export": "loglin", "options": { "fit": null } },
+    "factanal": { "export": "factanal", "options": { "factors": null } },
+    "coxph": { "export": "coxph", "options": { "conf.int": "confLevel" } }
+  }
+}

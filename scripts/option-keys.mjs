@@ -20,8 +20,11 @@
 // ("control", "control.inner"), and flags for what a person should look at (a union with a primitive, an array or a
 // function at the same position, several object types in one union). `kinds` gives the kind of every parameter of a
 // signature (options, primitive, excluded:reason), to see where overloads put an options object and data at the same
-// position. `byPosition` merges the overloads. `implementation` is the signature of the body of an overloaded
-// function, flagged where it takes an options object at a position no overload has.
+// position. `byPosition` merges the overloads, with `values`: the string and number literals a key's type allows
+// (`alternative: "two.sided" | "less" | "greater"`; nested keys under their path, "control.method"), and `kinds`: what
+// the members of a key's type are (literal, boolean, number, string, array, function, object), for the count of the
+// values and the combinations that the comparisons with R reach (scripts/fuzz-coverage.mjs). `implementation` is the signature of the
+// body of an overloaded function, flagged where it takes an options object at a position no overload has.
 //
 // A parameter or nested property is not an options object, and goes to the excluded list with its reason, when its
 // type is (each member of a union on its own):
@@ -94,6 +97,34 @@ const objectIds = (t) =>
     .filter((m) => m.flags & TypeFlags.Object || (m.isIntersectionType() && !m.getTypes().some((x) => x.flags & TypeFlags.Primitive)))
     .filter((m) => !checker.isArrayType(m) && !checker.isTupleType(m))
     .map((m) => m.id);
+
+/** The string and number literals among the members of the types of a key (booleans left out), each once. */
+function literalValues(types) {
+  const out = [];
+  for (const t of types) {
+    for (const m of members(t)) {
+      if ((m.isStringLiteralType() || m.isNumberLiteralType()) && !out.includes(m.value)) out.push(m.value);
+    }
+  }
+  return out;
+}
+
+/** What the members of the types of a key are (undefined and null left out), each once, in a fixed order. */
+function memberKinds(types) {
+  const found = new Set();
+  for (const t of types) {
+    for (const m of members(t)) {
+      if (m.isStringLiteralType() || m.isNumberLiteralType()) found.add("literal");
+      else if (m.flags & (TypeFlags.BooleanLiteral | TypeFlags.Boolean)) found.add("boolean");
+      else if (m.flags & TypeFlags.Number) found.add("number");
+      else if (m.flags & (TypeFlags.String | TypeFlags.TemplateLiteral) || (m.isIntersectionType() && m.getTypes().some((x) => x.flags & TypeFlags.String))) found.add("string");
+      else if (checker.isArrayType(m) || checker.isTupleType(m) || m.getSymbol()?.name === "ArrayLike" || TYPED_ARRAY.test(m.getSymbol()?.name ?? "")) found.add("array");
+      else if (m.flags & TypeFlags.Object && checker.getSignaturesOfType(m, SignatureKind.Call).length > 0) found.add("function");
+      else found.add("object");
+    }
+  }
+  return ["literal", "boolean", "number", "string", "array", "function", "object"].filter((k) => found.has(k));
+}
 
 /**
  * The kind of one member of a union: { kind: "primitive" }, { kind: "object", type } (fixed keys) or
@@ -171,6 +202,13 @@ function analyse(t, paramName, depth, seen) {
       if (pt) (propTypes.get(p.name) ?? propTypes.set(p.name, []).get(p.name)).push(pt);
     }
   }
+  const values = {};
+  const kinds = {};
+  for (const [key, types] of propTypes) {
+    const v = literalValues(types);
+    if (v.length) values[key] = v;
+    kinds[key] = memberKinds(types);
+  }
   if (depth < MAX_DEPTH) {
     for (const [key, types] of propTypes) {
       for (const pt of types) {
@@ -189,6 +227,11 @@ function analyse(t, paramName, depth, seen) {
           }
           for (const n of inner.nested) nested.push({ ...n, path: `${key}.${n.path}` });
           for (const n of inner.nestedExcluded) nestedExcluded.push({ ...n, path: `${key}.${n.path}` });
+          for (const [k, v] of Object.entries(inner.values)) {
+            const list = (values[`${key}.${k}`] ??= []);
+            for (const x of v) if (!list.includes(x)) list.push(x);
+          }
+          for (const [k, v] of Object.entries(inner.kinds)) kinds[`${key}.${k}`] = v;
         } else if (inner.kind === "excluded") {
           const listed = inner.reasons.filter((r) => ["indexSignature", "result", "builtin", "anyOrUnknown"].includes(r.reason));
           if (listed.length) nestedExcluded.push({ path: key, reasons: listed, type: typeText(pt) });
@@ -196,7 +239,7 @@ function analyse(t, paramName, depth, seen) {
       }
     }
   }
-  return { kind: "options", keys, nested, nestedExcluded, flags };
+  return { kind: "options", keys, nested, nestedExcluded, flags, values, kinds };
 }
 
 /** The kind of a parameter for the table: options, primitive, or excluded with the reasons. */
@@ -292,6 +335,14 @@ for (const entryFile of entries) {
           sigOut.options.push(optionEntry(p, pt, index, rest, a));
           const pos = (fn.byPosition[index] ??= { keys: [], nested: {} });
           for (const k of a.keys) if (!pos.keys.includes(k)) pos.keys.push(k);
+          for (const [k, v] of Object.entries(a.values)) {
+            const list = ((pos.values ??= {})[k] ??= []);
+            for (const x of v) if (!list.includes(x)) list.push(x);
+          }
+          for (const [k, v] of Object.entries(a.kinds)) {
+            const list = ((pos.kinds ??= {})[k] ??= []);
+            for (const x of v) if (!list.includes(x)) list.push(x);
+          }
           for (const n of a.nested) {
             const nk = (pos.nested[n.path] ??= []);
             for (const k of n.keys) if (!nk.includes(k)) nk.push(k);
