@@ -1369,8 +1369,27 @@ export function rma(
       : tau2 === 0
         ? 1
         : (tau2 + vtilde) / vtilde;
+  // R2: for random-effects models the proportional reduction of tau2; for EE and FE metafor's adjusted R-squared of the
+  // weighted linear regression of the estimates on the moderators (weights 1/v_i, or the user's weights), in percent and
+  // at least 0, where the model has an intercept (1.35.0: an outside reader's account of metafor 5.2-1, checked on R's
+  // values of the random-input comparisons to 1e-14, experiments/metafor135-chatgpt-answer.md; 0 before)
+  const fixedR2 = (): number => {
+    const vw = userWeights === null ? v : userWeights.map((z) => (z > 0 ? 1 / z : Infinity));
+    const rss = weightedFit(y, vw, X, 0).qe;
+    const tss = weightedFit(y, vw, X.map(() => [1]), 0).qe;
+    if (!(tss > 0) || k - p <= 0) return 0;
+    return 100 * Math.max(0, 1 - (rss / tss) * ((k - 1) / (k - p)));
+  };
   const R2 =
-    opts.mods === undefined || p === 1 ? null : tau2Null > 0 ? 100 * Math.max(0, (tau2Null - tau2) / tau2Null) : 0;
+    opts.mods === undefined || p === 1
+      ? null
+      : method === "EE" || method === "FE"
+        ? hasIntercept
+          ? fixedR2()
+          : 0
+        : tau2Null > 0
+          ? 100 * Math.max(0, (tau2Null - tau2) / tau2Null)
+          : 0;
   const info = tau2StandardError(y, v, X, method, tau2, fit, baseFit, userWeights);
   const out = withFormula(
     built,

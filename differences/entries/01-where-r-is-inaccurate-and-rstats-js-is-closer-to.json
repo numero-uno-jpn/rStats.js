@@ -6674,13 +6674,14 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: QE differs from the sum of R's own squared Pearson residuals of the same fit; not settled in two probes (experiments/check135-meta-log.md)"
+        "verdict": "confirmed",
+        "basis": "an outside reading of the source (experiments/metafor135-chatgpt-answer.md, item 1; metafor 5.2-1): the estimates are centred at their unweighted mean before QE = y*'P y* is formed, which changes the model when it has no intercept; the centred QE reproduces R's 0.2368"
       },
       "reports": [],
       "evidence": [
         "experiments/check135-meta-log.md",
-        "test/fuzz135-meta.test.ts"
+        "test/fuzz135-meta.test.ts",
+        "experiments/metafor135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
