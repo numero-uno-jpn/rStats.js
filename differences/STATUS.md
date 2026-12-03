@@ -203,7 +203,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `r-version` | 48 | depends on the version of R or of the package | 15 | 9 | 8 | 11 | 4 |  | 1 |
 | `platform` | 7 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  |  | 6 | 1 |  |  |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 110 | weights (case, frequency, sampling) | 6 | 28 | 5 | 61 | 4 | 4 | 2 |
+| `weights` | 111 | weights (case, frequency, sampling) | 6 | 28 | 5 | 62 | 4 | 4 | 2 |
 | `dates-calendar` | 2 | dates and calendars |  |  | 1 | 1 |  |  |  |
 
 ## By version

@@ -737,8 +737,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "- **robust with clubSandwich** (`robustRma`'s `clubSandwich`, 1.35.0): rStats.js computes the CR2 estimator (Pustejovsky and Tipton 2018), Satterthwaite's degrees of freedom and the HTZ test itself; the clubSandwich package that metafor calls is not in the reference image. Its CR2 matrix equals sandwich's vcovCL(type = \"HC2\") where the variances are equal within each cluster and for clusters of one estimate, and differs (3 % in the example) where they are not; the degrees of freedom were checked against their closed forms only.",
-        "ja": "- **clubSandwich の robust** (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。CR2 の行列は、クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich の vcovCL(type = \"HC2\") と一致し、そうでない所では違います (例で 3 %)。自由度は閉じた形とだけ照合しました。"
+        "en": "- **robust with clubSandwich** (`robustRma`'s `clubSandwich`, 1.35.0): rStats.js computes the CR2 estimator (Pustejovsky and Tipton 2018), Satterthwaite's degrees of freedom and the HTZ test itself; the clubSandwich package that metafor calls is not in the reference image. The computation was checked against a description of clubSandwich's procedure and the paper's identities (the CR2 matrix exactly unbiased under the working model, the degrees of freedom the exact moments). It equals sandwich's vcovCL(type = \"HC2\") where the variances are equal within each cluster and for clusters of one estimate; where they are not, sandwich's weighted HC2 is a different estimator (not unbiased under the working model) and the two differ (1 % in the example).",
+        "ja": "- **clubSandwich の robust** (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。計算は clubSandwich の手順の説明と論文の恒等式 (CR2 の行列が作業モデルの下で厳密に不偏、自由度が正確なモーメント) で確かめました。クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich のvcovCL(type = \"HC2\") と一致し、そうでない所では sandwich の重み付きの HC2 が別の推定量 (作業モデルの下で不偏でない)のため違います (例で 1 %)。"
       },
       "functions": [
         "robustRma"
@@ -759,7 +759,10 @@
         "experiments/feat135-metafor-cr1.R",
         "experiments/feat135-metafor-cr2.R",
         "experiments/feat135-metafor-log.md",
-        "test/metafor135.test.ts"
+        "test/metafor135.test.ts",
+        "experiments/feat135-cr2-1.R",
+        "experiments/feat135-cr2-log.md",
+        "experiments/metafor135-chatgpt-answer.md"
       ],
       "followUp": [],
       "review": {
@@ -768,12 +771,13 @@
         "date": "2026-12-03",
         "file": "differences/review/2026-12-03-claude-1.35.txt"
       },
-      "notes": "",
+      "notes": " Rewritten on 2026-12-03: CR2 checked against an outside reader's account of clubSandwich 0.7.0 and the paper (briefs/features-1.35/cr2-done.ja.md).",
       "tags": [
         "area:meta-analysis",
         "pkg:metafor",
         "pkg:sandwich",
-        "topic:validation"
+        "topic:validation",
+        "topic:weights"
       ]
     },
     {
