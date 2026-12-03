@@ -401,8 +401,8 @@
       },
       "version": "1.28.0",
       "text": {
-        "en": "- Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in\n  PMCMRplus either), power.williams.test, pROC's Venkatraman test, smoothed curves, ci.se/ci.sp/ci.coords; the plots\n  themselves.",
-        "ja": "- 含めていないもの: DescTools の ScheffeTest の複数の項をもつ aov の当てはめ (`which`)、α = 0.01 の Williams の検定\n  (PMCMRplus にもない)、power.williams.test、pROC の Venkatraman の検定、平滑化した曲線、ci.se・ci.sp・ci.coords、図そのもの。"
+        "en": "- Not offered: DescTools's ScheffeTest for aov fits with several terms (`which`), Williams's test at α = 0.01 (not in\n  PMCMRplus either), power.williams.test, pROC's ci.se, ci.sp and ci.thresholds and the inputs sensitivity/specificity of coords and ci.coords, smoothing by fitdistr or logcondens; the plots\n  themselves. (pROC's Venkatraman test, smoothed curves, multiclass curves and ci.coords were added in 1.35.0: D1067, D1068.)",
+        "ja": "- 含めていないもの: DescTools の ScheffeTest の複数の項をもつ aov の当てはめ (`which`)、α = 0.01 の Williams の検定\n  (PMCMRplus にもない)、power.williams.test、pROC の ci.se・ci.sp・ci.thresholds と coords・ci.coords の input sensitivity/specificity、fitdistr・logcondens による平滑化、図そのもの。(pROC の Venkatraman の検定、平滑化した曲線、多クラスの曲線、ci.coords は 1.35.0 で足しました: D1067、D1068。)"
       },
       "functions": [],
       "rFunctions": [],
@@ -440,6 +440,110 @@
         "pkg:PMCMRplus",
         "pkg:pROC",
         "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1067",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **roc.test's unpaired Venkatraman test** (`rocTest` with `method: \"venkatraman\"`, 1.35.0): pROC pools the proportion of cases as (m₁ + m₂)/(2 N₁) instead of (m₁ + m₂)/(N₁ + N₂), so with curves of different sizes the statistic depends on which curve is first (0.1920 and 0.1639 for the two orders of one pair; 0.1866 for both with the right proportion). rStats.js uses (m₁ + m₂)/(N₁ + N₂); with N₁ = N₂ the values are pROC's.",
+        "ja": "- **roc.test の対応のない Venkatraman の検定** (`method: \"venkatraman\"` の `rocTest`、1.35.0): pROC は症例の割合を (m₁ + m₂)/(N₁ + N₂) でなく (m₁ + m₂)/(2 N₁) でまとめるため、大きさの違う曲線ではどちらを先に渡すかで統計量が変わります (ある 1 組の 2 つの順で 0.1920 と 0.1639。正しい割合ではどちらも 0.1866)。rStats.js は (m₁ + m₂)/(N₁ + N₂) を使います。N₁ = N₂ なら pROC と同じ値です。"
+      },
+      "functions": [
+        "rocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the statistic changes with the order of two curves of different sizes (0.1920 and 0.1639), which a pooled proportion over both curves (0.1866) does not; pROC's values are reproduced with (m1 + m2)/(2 N1)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-diag-venk1.R",
+        "experiments/feat135-diag-log.md",
+        "oracle/rocvenkatraman.R",
+        "test/rocTest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC"
+      ]
+    },
+    {
+      "id": "D1068",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = \"omit\" pROC misaligns the replicates (the warning \"'drop' argument will be ignored\", a specificity interval [0.5, 1, 8]); rStats.js leaves the replicate out with the warning \"NA value(s) produced during bootstrap were ignored.\", as pROC's help says. The ties of the best threshold are found exactly, as in coords, so a replicate where pROC's rounded criterion misses a tie can give another threshold (\"random\": a lower limit −0.229 instead of −0.31 in one case). A non-stratified replicate without controls or cases is left out with the same warning (pROC stops, as in ci.auc).",
+        "ja": "- **最良の閾値での ci.coords** (`ciCoords`、1.35.0): best.policy = \"omit\" で pROC は反復の列をずらします (警告 \"'drop' argument will be ignored\"、特異度の区間 [0.5, 1, 8])。rStats.js はヘルプのとおりその反復を除き、警告 \"NA value(s) produced during bootstrap were ignored.\" を返します。最良の閾値の同順位は coords と同じく厳密に見つけるため、pROC の丸めた基準が同順位を見落とす反復では別の閾値になることがあります (\"random\" のある件で下限 −0.31 に対して −0.229)。層別しない反復で対照か症例がないものは同じ警告で除きます (pROC は ci.auc と同じく停止します)。"
+      },
+      "functions": [
+        "ciCoords"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "with best.policy \"omit\" the bootstrap's columns are misaligned (the warning \"'drop' argument will be ignored\" and a specificity interval [0.5, 1, 8])"
+      },
+      "reports": [],
+      "evidence": [
+        "oracle/cicoords.R",
+        "experiments/feat135-diag-log.md",
+        "test/ciCoords.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:interface",
+        "topic:intervals",
+        "topic:output",
+        "topic:random",
+        "topic:ties"
       ]
     },
     {

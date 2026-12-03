@@ -390,7 +390,7 @@ describe("counterfactuals (log135 3.1-3.3)", () => {
     const w = [1, 2, 1, 3, 1, 1, 2, 2, 1, 1, 3, 1, 2, 1, 1, 2, 1, 1];
     // (prior weights: R's estimates are the unweighted means of each actual group weighted by the groups' summed
     // weights (the grid's .wgt.), reproduced; its SEs are not the delta-method SEs of those estimates and were not
-    // explained by two candidates (log135 3.6): NEW-emmeans-2, rStats.js's SE is that of its estimate)
+    // explained by two candidates (log135 3.6): D1046, rStats.js's SE is that of its estimate)
     const sw = emmSummary(emmeans(glm("cnt ~ G + H", { ...d, w }, { family: "poisson", weights: "w" }), "G", { counterfactuals: "G" }));
     expectTable(sw, o.cf_pois_w, T, { messages: true, skip: ["SE", "asymp.LCL", "asymp.UCL"] });
     expect(Math.abs((sw.data.SE![0] as number) / o.cf_pois_w.value.table[0].SE - 1)).toBeLessThan(0.05);
@@ -415,7 +415,7 @@ describe("the edges (log135 4)", () => {
       if (sc < 0) expectTable(sSqrt, o[`bias_sqrt_${sc}`], 1e-12, { messages: true });
       else {
         // (R's numerical h'' of the square is 0 at η of 1e75 and 1e150, cancellation: its adjustment is lost, the
-        // unadjusted values; rStats.js's adjustment is h'' = 2, the values of y scaled: NEW-emmeans-1)
+        // unadjusted values; rStats.js's adjustment is h'' = 2, the values of y scaled: D1044)
         const ref = o[`bias_sqrt_${sc}`].value.table as any[];
         const base = emmSummary(emmeans(lm("sqrt(y) ~ G + H", d), "G"), { type: "response", biasAdjust: true });
         const unadj = emmSummary(emmeans(lm("sqrt(ys) ~ G + H", { ...d, ys }), "G"), { type: "response" });
@@ -460,7 +460,7 @@ describe("the edges (log135 4)", () => {
     const zc = z.map((v) => v + 1e15);
     expectTable(emmSummary(emmeans(glm("cnt ~ G + zc", { ...d, zc }, { family: "poisson" }), "G", { counterfactuals: "G" })), o.cf_common, 1e-6, { messages: true });
     const w0 = [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1];
-    expectTable(emmSummary(emmeans(glm("cnt ~ G + H", { ...d, w0 }, { family: "poisson", weights: "w0" }), "G", { counterfactuals: "G" })), o.cf_w0, T8, { messages: true, skip: ["SE", "asymp.LCL", "asymp.UCL"] }); // (prior weights' SEs: NEW-emmeans-2)
+    expectTable(emmSummary(emmeans(glm("cnt ~ G + H", { ...d, w0 }, { family: "poisson", weights: "w0" }), "G", { counterfactuals: "G" })), o.cf_w0, T8, { messages: true, skip: ["SE", "asymp.LCL", "asymp.UCL"] }); // (prior weights' SEs: D1046)
     const ysep = [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1];
     const ss = emmSummary(emmeans(glm("ysep ~ G + z", { ...d, ysep }, { family: "binomial" }), "G", { counterfactuals: "G" }));
     // (separation: glm's estimates diverge; the probabilities agree to their size, 1e-9 and 1 - 1e-9)
@@ -496,7 +496,7 @@ describe("the edges (log135 4)", () => {
     expect(jl.data["model term"]).toEqual(rl.map((r) => r["model term"]));
     expect(jl.data.df1).toEqual(rl.map((r) => r.df1));
     // (R's df2 rounded to 2 decimals; the rest's df2 is R's 6.52, rStats.js's 6.29 (the joint test of all the
-    // contrasts): NEW-emmeans-3, not explained (log135 4.6))
+    // contrasts): D1047, not explained (log135 4.6))
     rl.forEach((r, i) => expect(Math.abs((jl.data.df2![i] as number) - r.df2)).toBeLessThan(i < 2 ? 0.006 : 0.25));
     expect(Math.abs((jl.data["F.ratio"]![2] as number) - rl[2]["F.ratio"])).toBeLessThan(2e-3);
     const j1 = jointTests(lm("y ~ G * H", d3));

@@ -597,7 +597,7 @@ export function rocTest(
     } else {
       const o1 = observations(r1);
       const o2 = observations(r2);
-      // the pooled proportion of cases (pROC divides by twice the first curve's size: NEW-diag-2)
+      // the pooled proportion of cases (pROC divides by twice the first curve's size: D1067)
       const mp = (r1.cases.length + r2.cases.length) / (o1.values.length + o2.values.length);
       result = venkatramanUnpaired(o1.values, o1.isCase, o2.values, o2.isCase, bootN, mp);
     }

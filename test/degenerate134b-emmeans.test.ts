@@ -78,7 +78,7 @@ const KNOWN: Record<string, string> = {
     "no residual df: the intervals are NaN in both; R's qt with 0 df warns \"NaNs produced\", rStats.js does not (as X3's proposal P2 for confint)",
   "lm.exact_pairs": RESIDUE,
   "joint.exact": RESIDUE,
-  "joint.empty_cell": "an empty cell: R adds a \"(confounded)\" row (df1 2), rStats.js has the rows of the terms only (D0843: not offered); those rows agree",
+  "joint.empty_cell": "an empty cell: R's \"(confounded)\" row (df1 2) is computed from rounded F values (D1047; rStats.js has the row from 1.35.0); the rows of the terms agree",
   "glm.sep": SEPARATION,
   "glm.sep_response": SEPARATION,
   "glm.zero_counts": SEPARATION,

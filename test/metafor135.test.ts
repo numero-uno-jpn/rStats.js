@@ -103,7 +103,7 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
     // one or two positive weights: GENQM's Q_a has 0 (tau2 0, se NaN as R's NA) or 1 df
     check("wOneLeft", rma(yi, vi, { method: "GENQM", weights: [1, ...Array(12).fill(0)] }), E3.wOneLeft, 1e-12);
     // two positive weights: Q_a = lambda chi2_1 with lambda = (a1 a2 / (a1 + a2)) (v1 + v2 + 2 tau2), so GENQM solves
-    // lambda qchisq(0.5, 1) = Q_a in closed form: 0.272 (R: 0, NEW-metafor-3; R's GENQ is 0 there, Q_a below its mean)
+    // lambda qchisq(0.5, 1) = Q_a in closed form: 0.272 (R: 0, D1056; R's GENQ is 0 there, Q_a below its mean)
     const two = rma(yi, vi, { method: "GENQM", weights: [1, 2, ...Array(11).fill(0)] });
     const b2 = (yi[0]! + 2 * yi[1]!) / 3, q2 = (yi[0]! - b2) ** 2 + 2 * (yi[1]! - b2) ** 2;
     expect(rel(two.tau2, ((q2 / qchisq(0.5, 1)) * 1.5 - vi[0]! - vi[1]!) / 2)).toBeLessThan(1e-12);
@@ -137,7 +137,7 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
     const fq = rma(yi, vi, { method: "GENQ", weights: n });
     // the generalized Q interval: rStats.js's bounds are the roots (P(Q_a <= q_obs) = 0.975 and 0.025 to 1e-12, checked
     // with an independent Imhof integral in the log); R's differ by up to 1e-3 relative also with control tol 1e-13
-    // (NEW-metafor-1: R's cdf or root search is less accurate in the tails; its GENQM estimate, the median, agrees to
+    // (D1055: R's cdf or root search is less accurate in the tails; its GENQM estimate, the median, agrees to
     // 1e-12)
     const genq = (name: string, r: ReturnType<typeof confintRma>, rtol: number): void => {
       const R = C[name];
@@ -216,7 +216,7 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
     const Mn = E3.many;
     check("manyPMM", rma(Mn.yi, Mn.vi, { method: "PMM" }), E3.manyPMM, 1e-9, { seTau2: false });
   });
-  it("where R's distribution of Q_a fails: a weight 0 or 1e-9, k = 200 (NEW-metafor-3), and R's GENQ intervals (NEW-metafor-1; experiment 4)", () => {
+  it("where R's distribution of Q_a fails: a weight 0 or 1e-9, k = 200 (D1056), and R's GENQ intervals (D1055; experiment 4)", () => {
     const E4 = fx.est4;
     // two studies with Q_a between the median and the mean at tau2 = 0: GENQM 0.0097 and GENQ 0 (as R)
     expect(rel(rma([0.1, 0.25], [0.01, 0.02], { method: "GENQM", weights: [1, 2] }).tau2, E4.two[0])).toBeLessThan(1e-9);
@@ -226,7 +226,7 @@ describe("rma: PMM, GENQ and GENQM, user weights (experiments 1-3)", () => {
     expect(arr(E4.three)).toEqual([0]);
     expect(rel(rma([0.1, 0.25, 0.3], [0.01, 0.02, 0.03], { method: "GENQM", weights: [1, 2, 0] }).tau2, E4.two[0])).toBeLessThan(1e-9);
     expect(rel(rma([0.1, 0.25, 0.3], [0.01, 0.02, 0.03], { method: "GENQM", weights: [1, 2, 1e-9] }).tau2, E4.two[0])).toBeLessThan(1e-3);
-    // the first k of the 200 studies: GENQM and GENQ as R; R's GENQ interval within 1e-2 (NEW-metafor-1), rStats.js's
+    // the first k of the 200 studies: GENQM and GENQ as R; R's GENQ interval within 1e-2 (D1055), rStats.js's
     // the roots
     const Mn = fx.est3.many;
     for (const m of [25, 50, 100, 150]) {

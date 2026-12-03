@@ -51,7 +51,7 @@ describe("ciCoords against R's ci.coords", () => {
       const t = k.run();
       expect(k.next()).toBe(num(e.next));
       expect(t.ret).toEqual(e.ret.map(retName));
-      // the ties of the best threshold found exactly, and "omit" leaving the replicate out (NEW-diag-3): the reference
+      // the ties of the best threshold found exactly, and "omit" leaving the replicate out (D1068): the reference
       // (the same bootstrap in R with exact counts, which reproduces pROC where pROC finds the same ties: refCheck 0)
       const source = ref?.ci ?? e.ci;
       if (ref?.ci !== undefined) {

@@ -156,18 +156,18 @@ htestSuite({
     };
   },
   tolerance: 1e-13,
-  // the unpaired Venkatraman cases of unequal sizes: pROC's pooled proportion of cases (NEW-diag-2); their statistic
+  // the unpaired Venkatraman cases of unequal sizes: pROC's pooled proportion of cases (D1067); their statistic
   // and p-value are checked with pROC's proportion below, the right ones in rocVenkatraman's reference
   substitute: (c) => {
     if (strOrNull(c.args.method) !== "venkatraman" || c.args.controls1 === undefined) return undefined;
     const { statistic: _s, pValue: _p, ...rest } = c.expected;
-    return { expected: rest, reason: "pROC's pooled proportion of cases (m1 + m2)/(2 N1) (NEW-diag-2)" };
+    return { expected: rest, reason: "pROC's pooled proportion of cases (m1 + m2)/(2 N1) (D1067)" };
   },
 });
 
 // Venkatraman's tests (1.35.0; oracle/rocvenkatraman.R): the statistic, the permutation p-value and the random
 // stream (next) as pROC's; the unpaired test with N1 != N2 against the reference (the right pooled proportion of
-// cases, (m1 + m2)/(N1 + N2): NEW-diag-2), and with pROC's proportion against R's values (below)
+// cases, (m1 + m2)/(N1 + N2): D1067), and with pROC's proportion against R's values (below)
 htestSuite({
   name: "rocVenkatraman",
   call: (a) => {

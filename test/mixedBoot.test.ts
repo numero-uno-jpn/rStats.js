@@ -120,14 +120,14 @@ function difference(a: number, e: number): number {
 
 /**
  * Known differences, by case and replicate (0-based), with their reasons. The Gamma case's 4th replicate: lme4's refit
- * fails (bootMer's "some bootstrap runs failed (1/5)"), rStats.js's fits (NEW-mixed-3), so rStats.js has no failure
+ * fails (bootMer's "some bootstrap runs failed (1/5)"), rStats.js's fits (D1052), so rStats.js has no failure
  * and not R's warning of it. Its 5th replicate, which rStats.js's refit failed to fit before 1.35.0's fix of
  * BUG-mixed-1 (experiments/feat135-mixed-log.md, feat135-fixes-log.md), is compared. The intervals are then of other
  * replicates: not compared (the test of R's own replicates below covers them).
  */
 const KNOWN_REPLICATES: Record<string, number[]> = { gamma: [3] };
 const KNOWN_INTERVALS = new Set(["gamma"]);
-/** The number of failed replicates where it is not R's (NEW-mixed-3), and R's warning of them that is then not given */
+/** The number of failed replicates where it is not R's (D1052), and R's warning of them that is then not given */
 const KNOWN_FAILURES: Record<string, { failures: number; warning: RegExp }> = { gamma: { failures: 0, warning: /^some bootstrap runs failed/ } };
 
 const DUMP = process.env.MIXED_BOOT_DUMP === "1";
@@ -196,7 +196,7 @@ describe("the bootstrap intervals from R's own replicates (Davison & Hinkley's f
           let t0 = num(b.t0![i]!);
           let t = b.t!.map((row) => num(row[i]!));
           if (c.family === "Gamma" && /^\.sig\d/.test(name)) {
-            // NEW-mixed-2: R's interval of a standard deviation of a Gamma GLMM is that of θσ (sigma the column after
+            // D1051: R's interval of a standard deviation of a Gamma GLMM is that of θσ (sigma the column after
             // the standard deviations)
             const s = c.ref.theta.length;
             t0 *= num(b.t0![s]!);

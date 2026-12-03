@@ -598,11 +598,12 @@
       },
       "version": "1.23.0",
       "text": {
-        "en": "- **Not offered:** `bias.adjust`, counterfactuals, `fac.reduce`, `weights = \"show.levels\"`, a formula or function\n  name in `cov.reduce` (functions are accepted), two-sided specs (`pairwise ~ A`: use `contrast`), `mult.levs`, the\n  `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)`. (Equivalence tests,\n  nesting and `exclude`/`include` were added in 1.24.0, below.) Multivariate responses are manova fits\n  (rStats.js has no matrix response in lm). Since 1.34.1 a term with a non-estimable part is tested on its estimable part (note `e`), as R; only R's \"(confounded)\" row is missing.",
-        "ja": "- **用意していないもの:** `bias.adjust`、counterfactuals、`fac.reduce`、`weights = \"show.levels\"`、`cov.reduce` の式や関数名\n  (関数は受け付けます)、両辺の specs (`pairwise ~ A`: `contrast` を使う)、`mult.levs`、joint tests の `(confounded)` の行、\n  `plot(emm, comparisons = TRUE)` の比較の矢印 (同等性の検定・nesting・`exclude`/`include` は 1.24.0 で足しました。下を参照)。\n  多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。 1.34.1 から、推定できない部分のある項はその推定できる部分で検定します (注 `e`)。R と同じで、違いは R の \"(confounded)\" の行がないことだけです。"
+        "en": "- **Not offered:** `fac.reduce`, `weights = \"show.levels\"`, a formula or function name in `cov.reduce` (functions are accepted) and `contr` (use a two-sided formula or `contrast`). (Equivalence tests, nesting and `exclude`/`include` were added in 1.24.0; `bias.adjust`, counterfactuals, two-sided specs, `mult.levs`, the `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)` (`emmPlotData`'s `comparisons`) in 1.35.0: D1044 to D1049.) Multivariate responses are manova fits (rStats.js has no matrix response in lm). Since 1.34.1 a term with a non-estimable part is tested on its estimable part (note `e`), as R.",
+        "ja": "- **用意していないもの:** `fac.reduce`、`weights = \"show.levels\"`、`cov.reduce` の式や関数名 (関数は受け付けます)、`contr` (両辺の式か `contrast` を使う)。(同等性の検定・nesting・`exclude`/`include` は 1.24.0、`bias.adjust`・counterfactuals・両辺の specs・`mult.levs`・joint tests の `(confounded)` の行・`plot(emm, comparisons = TRUE)` の比較の矢印 (`emmPlotData` の `comparisons`) は 1.35.0 で足しました: D1044〜D1049。) 多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。1.34.1 から、推定できない部分のある項はその推定できる部分で検定します (注 `e`)。R と同じです。"
       },
       "functions": [
-        "contrast"
+        "contrast",
+        "emmPlotData"
       ],
       "rFunctions": [
         "plot"
@@ -629,9 +630,359 @@
       "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-emmixed-log.md, check135-fixemmixed-log.md).",
       "tags": [
         "area:estimated-marginal-means",
-        "topic:missing",
+        "area:plot-data",
         "topic:weights"
       ]
+    },
+    {
+      "id": "D1044",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **Bias adjustment with exact derivatives** (`emmSummary`'s `biasAdjust`, 1.35.0): the bias-adjusted back-transformation h(η) + h''(η) σ²/2 and its SE use the closed forms of h'' and h''' (R differentiates numerically: its values differ by about 1e−9 relative, its SEs by up to 5e−6 for the inverse link near 0, and under a sqrt response its adjustment vanishes for η of 1e75 and more). R's log back-transformation floors at 2.2e−16 (a log response × 1e−150 gives 2.2e−16 for every mean); rStats.js does not. The infinite limit of a one-sided interval is ±Inf (R: NaN).",
+        "ja": "- **偏りの補正は厳密な導関数で** (`emmSummary` の `biasAdjust`、1.35.0): 偏りを補正した逆変換 h(η) + h''(η) σ²/2 とその SE は h''・h''' の閉じた形で計算します (R は数値微分: 値が相対 1e−9 程度、逆リンクの 0 の近くで SE が最大 5e−6 ずれ、sqrt の応答では η が 1e75 以上で補正が消えます)。R の log の逆変換は 2.2e−16 で下が止まります (log 応答 × 1e−150 ではどの平均も 2.2e−16)。rStats.js は止めません。片側の区間の無限の端は ±Inf です (R は NaN)。"
+      },
+      "functions": [
+        "emmSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-emmeans-bias.R",
+        "experiments/feat135-emmeans-log.md",
+        "test/emmeans135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:intervals"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:emmeans"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1045",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **sigma of contrasts and regridded grids; multLevs** (1.35.0): as R, contrasts and regridded grids have no sigma (a bias adjustment of their back-transformation needs one given). `multLevs` together with `multName` is an error (R renames the first factor, although its help page says `mult.levs` is then ignored); a factor of `multLevs` named as a model variable is an error (R: an empty grid), and so are repeated levels.",
+        "ja": "- **対比と regrid の sigma、multLevs** (1.35.0): R と同じく、対比と regrid したグリッドは sigma を持ちません (その逆変換の偏りの補正には sigma を与えます)。`multLevs` と `multName` の併用はエラーです (R はヘルプに反して最初の因子の名前を変えます)。モデルの変数と同じ名前の `multLevs` の因子もエラー (R は空のグリッド)、重複した水準もエラーです。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-emmeans-specs.R",
+        "experiments/feat135-emmeans-edge.R",
+        "experiments/feat135-emmeans-log.md",
+        "test/emmeans135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:interface",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:emmeans"
+        ]
+      }
+    },
+    {
+      "id": "D1046",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **Counterfactuals** (`refGrid`'s `counterfactuals`, 1.35.0): the grid is the G-computation of R's documentation. rStats.js computes it for lmer fits too (R fails: \"argument \"options\" is missing\"), and at scales where R's SEs are not finite (a response × 1e300: NaN; a glm covariate × 1e−300: R's SEs Inf, rStats.js's those of the covariate as given). With prior weights the means are R's (the unweighted means of each actual group, the groups weighted by their summed weights) and the SEs the delta-method SEs of those means; R's SEs differ (by 1 % in the example), and the reason was not found.",
+        "ja": "- **反事実 (counterfactuals)** (`refGrid` の `counterfactuals`、1.35.0): グリッドは R の文書の G 計算です。rStats.js は lmer の当てはめでも計算し (R は失敗: \"argument \"options\" is missing\")、R の SE が有限でない尺度でも計算します (応答 × 1e300 で NaN。glm の共変量 × 1e−300 で R の SE は Inf、rStats.js は元の共変量と同じ)。事前の重みがあるとき、平均は R と同じ (各実際の群の重みなしの平均を、群の重みの和で重み付け) で、SE はその平均のデルタ法の SE です。R の SE は違い (例で 1 %)、理由はわかっていません。"
+      },
+      "functions": [
+        "refGrid"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-emmeans-cf.R",
+        "experiments/feat135-emmeans-edge.R",
+        "experiments/feat135-emmeans-log.md",
+        "test/emmeans135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:interface",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:emmeans"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1047",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **(confounded) rows** (`jointTests`, 1.35.0): rStats.js computes the F of the \"(confounded)\" row from unrounded F values; R from its F values rounded to 3 decimals (differences up to about 2e−3). For lmer fits its df2 is that of the joint test of all the contrasts (R's differs: 6.52 against 6.29 in the example; not explained). Where R fails (\"numbers of columns of arguments do not match\": two or more empty cells in some models, a response × 1e−300) and where it gives NaN (× 1e300) rStats.js gives the tests.",
+        "ja": "- **(confounded) の行** (`jointTests`、1.35.0): rStats.js は \"(confounded)\" の行の F を丸めない F から計算します。R は 3 桁に丸めた F から計算します (差は最大 2e−3 程度)。lmer の当てはめでは df2 を全対比の同時検定のものにします (R は違います。例で 6.52 と 6.29。理由はわかっていません)。R が失敗する所 (\"numbers of columns of arguments do not match\": 一部のモデルで空のセルが 2 つ以上、応答 × 1e−300) と NaN を返す所 (× 1e300) でも、rStats.js は検定を返します。"
+      },
+      "functions": [
+        "jointTests"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-emmeans-edge.R",
+        "experiments/feat135-emmeans-log.md",
+        "test/emmeans135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:interface",
+        "topic:overflow",
+        "topic:scale"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:emmeans"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1048",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **Comparison arrows** (`emmPlotData`'s `comparisons`, 1.35.0): R's rule, which emmeans does not document, was found from its outputs and is reproduced to 1e−13. Different: the weight's d/e is capped at 1e4 (R's grows without bound; the arrows then differ by about 1e−9), means within 1e−12 of the range's size count as tied with the lowest or highest (R's tolerance is not known), and a group with a non-finite mean or margin of error, or a margin 0, gets no arrows (NaN; R's result there was not checked).",
+        "ja": "- **比較の矢印** (`emmPlotData` の `comparisons`、1.35.0): emmeans が文書にしていない R の規則を出力から特定し、1e−13 で再現します。違い: 重みの d/e を 1e4 で頭打ちにします (R は上限なし。矢印の差は約 1e−9)。範囲の大きさの 1e−12 以内の平均は最低・最高と同点とみなします (R の許容は不明)。平均や誤差の幅が有限でない、または幅が 0 の群には矢印を付けません (NaN。R の結果は未確認)。"
+      },
+      "functions": [
+        "emmPlotData"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-arrows1.R",
+        "experiments/feat135-arrows2.R",
+        "experiments/feat135-arrows-log.md",
+        "test/arrows135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:plot-data",
+        "pkg:emmeans",
+        "topic:convergence",
+        "topic:ties",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1049",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **`emmPlotData`'s columns** (since 1.23.0, found in 1.35.0): the interval limits are named lower.CL and upper.CL also with df Inf (R: asymp.LCL and asymp.UCL), and with type \"response\" the SE column is the back-transformed SE (R's plot data keep the SE of the linear predictor).",
+        "ja": "- **`emmPlotData` の列** (1.23.0 から。1.35.0 で確認): df が Inf でも区間の列を lower.CL・upper.CL と呼びます (R は asymp.LCL・asymp.UCL)。type \"response\" では SE の列が逆変換した SE です (R の plot のデータは線形予測子の SE のまま)。"
+      },
+      "functions": [
+        "emmPlotData"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-arrows-log.md",
+        "test/arrows135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:plot-data",
+        "pkg:emmeans",
+        "topic:interface",
+        "topic:intervals"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:emmeans"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
     },
     {
       "id": "D0844",

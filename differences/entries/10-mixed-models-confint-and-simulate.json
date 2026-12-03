@@ -222,6 +222,274 @@
       "tags": [
         "area:mixed-models"
       ]
+    },
+    {
+      "id": "D1050",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **Profile intervals of glmer fits** (1.35.0): R's endpoints are interpolated in its profile table and are off by up to 1.7e-4 relative (cbpp, nAGQ 1, 5 and 25; a Poisson fit with nAGQ 7; a Bernoulli fit with nAGQ 3): at R's endpoints offset refits give ζ = 1.96019 (cbpp period2, nAGQ 1) and −1.960003 / 1.959937 (Bernoulli x), not ±1.959964. rStats.js finds the roots of ζ to 2e-10 (ζ = ±z to 1e-8 by its own offset refits). Since 1.35.0 the profiles of nAGQ > 1 fits are computed (on the AGQ deviance).",
+        "ja": "- **glmer の当てはめのプロファイル区間** (1.35.0): R の端はプロファイル表の補間で、相対で最大 1.7e-4 ずれます (cbpp の nAGQ 1・5・25、nAGQ 7 の Poisson、nAGQ 3 の Bernoulli)。R の端での offset による当てはめ直しの ζ は 1.96019 (cbpp の period2、nAGQ 1)、−1.960003 / 1.959937 (Bernoulli の x) で、±1.959964 ではありません。rStats.js は ζ の根を 2e-10 まで求めます (自身の offset による当てはめ直しで ζ = ±z を 1e-8 で確認)。1.35.0 から nAGQ > 1 の当てはめのプロファイルも (AGQ の逸脱度で) 計算します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-mixed-agq-probe1.R",
+        "experiments/feat135-mixed-agq-probe2.R",
+        "experiments/feat135-mixed-agq-probe3.R",
+        "experiments/feat135-mixed-log.md",
+        "test/mixedProfileAgq.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:lme4"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1051",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **The bootstrap's standard deviations for families with a dispersion** (`confintGlmer` with `method: \"boot\"`, 1.35.0): lme4's default statistic of `confint(method = \"boot\")` multiplies the random-effect standard deviations of a Gamma, inverse Gaussian or gaussian glmer by sigma (θσ; R's `.sig01` interval is that of θσ, checked from R's own replicates), although `VarCorr` reports θ and `simulate` draws b = Λ_θ u with u ~ N(0, I). rStats.js's statistic is θ, the fit's `varCorr`.",
+        "ja": "- **分散パラメータのある family のブートストラップの標準偏差** (`method: \"boot\"` の `confintGlmer`、1.35.0): lme4 の `confint(method = \"boot\")` の既定の統計量は、Gamma・逆ガウス・gaussian の glmer の変量効果の標準偏差に sigma を掛けます (θσ。R の `.sig01` の区間は θσ のもので、R 自身の反復から確認)。`VarCorr` は θ を返し、`simulate` は u ~ N(0, I) で b = Λ_θ u を引きます。rStats.js の統計量は θ (当てはめの `varCorr`) です。"
+      },
+      "functions": [
+        "confint",
+        "confintGlmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's .sig01 interval is reproduced from R's own replicates as that of theta times sigma, while VarCorr reports theta and simulate draws b with theta alone"
+      },
+      "reports": [],
+      "evidence": [
+        "test/mixedBoot.test.ts",
+        "test/fixtures/mixedBoot.json",
+        "experiments/feat135-mixed-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals",
+        "topic:random",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "remove": [
+          "area:linear-models-and-anova"
+        ]
+      }
+    },
+    {
+      "id": "D1052",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **Bootstrap refits** (`bootMerGlmer`, 1.35.0): a refit that lme4 fails (a Gamma replicate, \"some bootstrap runs failed (1/5)\") can be fitted by rStats.js, whose refits are exact optima started from the fit's estimates; the intervals then use one more replicate than R's.",
+        "ja": "- **ブートストラップの当てはめ直し** (`bootMerGlmer`、1.35.0): lme4 が失敗する当てはめ直し (Gamma の反復、\"some bootstrap runs failed (1/5)\") を rStats.js は当てはめることがあります (当てはめの推定値から始める厳密な最適値)。区間は R より 1 つ多い反復で求めます。"
+      },
+      "functions": [
+        "bootMerGlmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/mixedBoot.test.ts",
+        "test/fixtures/mixedBoot.json",
+        "experiments/feat135-mixed-gamma-probe1.R",
+        "experiments/feat135-fixes-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1053",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **simulate with newdata for a binomial cbind() response** (`simulateGlmer`, 1.35.0): lme4 takes the numbers of trials from the fit, not from newdata (newdata of the fit's 56 rows with every size + 5: the simulated pairs add up to the fit's sizes; with 9 rows R recycles the fit's 56 sizes with the warnings \"longer object length is not a multiple of shorter object length\"). rStats.js uses newdata's: the sum of the two response columns (or the weights' column when the fit's weights were a column name, otherwise 1).",
+        "ja": "- **二項分布の cbind() の応答で newdata を与えた simulate** (`simulateGlmer`、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 行で試行回数をすべて +5 した newdata: シミュレーションした対の和は当てはめの試行回数。9 行では当てはめの 56 個を警告 \"longer object length is not a multiple of shorter object length\" 付きで使い回します)。rStats.js は newdata のものを使います (応答の 2 列の和。当てはめの重みを列名で与えた場合はその列、それ以外は 1)。"
+      },
+      "functions": [
+        "simulateGlmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "with newdata whose sizes differ from the fit's, R's simulated pairs add up to the fit's sizes, and with fewer rows R recycles the fit's sizes with a warning (experiments/feat135-mixed-sim1, sim2)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-mixed-sim1.R",
+        "experiments/feat135-mixed-sim2.R",
+        "experiments/feat135-mixed-log.md",
+        "test/mixedSimulateNew.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:output",
+        "topic:random",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1054",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **Inverse Gaussian responses in simulateGlmer** (1.35.0): lme4 needs statmod's rinvgauss, which the reference image does not have (R itself has no inverse Gaussian generator); rStats.js uses Michael, Schucany and Haas's (1976) generator, the n standard normals of a replicate first, then its n uniforms, with the dispersion σ²/w. The random effects before the responses are R's stream; the responses are not verified against R.",
+        "ja": "- **simulateGlmer の逆ガウス分布の応答** (1.35.0): lme4 は statmod の rinvgauss を使い、参照のイメージにはありません (R 本体に逆ガウスの生成法はない)。rStats.js は Michael, Schucany and Haas (1976) の生成法で、反復の n 個の標準正規乱数のあと n 個の一様乱数、分散パラメータ σ²/w です。応答の前の変量効果は R の乱数の流れどおりで、応答は R と照合していません。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/mixedInvGauss.test.ts",
+        "experiments/feat135-mixed-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:random"
+      ]
     }
   ]
 }

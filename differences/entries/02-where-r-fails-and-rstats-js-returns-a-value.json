@@ -11652,6 +11652,65 @@
       ]
     },
     {
+      "id": "D1081",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "| coxph with weights times 1e200 or 1e−200 (1.35.0) | \"infinite argument in coxph.wtest\" (× 1e200), NA coefficients (× 1e−200) | the fit of the weights as given: its test of convergence is on the weights brought to [1, 2) where they are 2^64 or more or below 2^−64 (R's test on the log partial likelihood depends on the scale of the weights) |",
+        "ja": "| 重みを 1e200 倍・1e−200 倍した coxph (1.35.0) | \"infinite argument in coxph.wtest\" (× 1e200)、係数 NA (× 1e−200) | 元の重みの当てはめと同じ。重みが 2^64 以上か 2^−64 未満のとき、収束の判定を [1, 2) に寄せた重みで行う (R の判定は部分尤度の対数で、重みの尺度に依存する) |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-diag-surv2.R",
+        "experiments/feat135-fixes-log.md",
+        "test/diag135SurvivalEdge.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:interface",
+        "topic:scale",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:survival-analysis"
+        ],
+        "remove": [
+          "area:general"
+        ]
+      }
+    },
+    {
       "id": "D1014",
       "kind": "row",
       "section": {

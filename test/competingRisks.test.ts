@@ -281,7 +281,7 @@ describe("competing risks", () => {
       const a = c.args, e = c.expected;
       const known = CRR_KNOWN_DIFFERENCES.get(index) ?? [];
       // subset is intentionally not part of the API. With cengroup (1.35.0) the variance and what is derived from it
-      // differ from cmprsk's (NEW-diag-1; compared with the reference in test/crrCengroup.test.ts), the rest is R's
+      // differ from cmprsk's (D0644; compared with the reference in test/crrCengroup.test.ts), the rest is R's
       if (known.some((v) => ["subset-not-supported", "tiny-time-scale-invariance"].includes(v))) return;
       const varianceDiffers = known.includes("cengroup-variance-differs");
       const character = a.fstatusType === "character";

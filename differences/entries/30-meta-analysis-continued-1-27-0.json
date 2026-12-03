@@ -514,10 +514,12 @@
       },
       "version": "1.27.0",
       "text": {
-        "en": "- Not offered: rma.mv's known correlation matrices (`R`, `Rscale`), the spatial, CAR and GEN structures, `sparse`,\n  `cvvc`; robust's clubSandwich (CR2); vcalc's `time2` with groups and `rvars`; rma.glmm's experimental measures (RR,\n  RD, PLN, PR) and the other fitting packages; rma.mh's and rma.peto's leave1out and cumul; the plots themselves.",
-        "ja": "- 提供しないもの: rma.mv の既知の相関行列 (`R`、`Rscale`)、空間・CAR・GEN の構造、`sparse`、`cvvc`。robust の\n  clubSandwich (CR2)。vcalc の群との `time2` と `rvars`。rma.glmm の試験的な尺度 (RR・RD・PLN・PR) とほかの当てはめの\n  パッケージ。rma.mh・rma.peto の leave1out と cumul。図そのもの。"
+        "en": "- Not offered: rma.mv's `cvvc` and great-circle distances (`dist = \"gcd\"`: give the distance matrix); `confintRma`'s type \"HT\"; rma.glmm's other fitting packages; rma.mh's and rma.peto's leave1out and cumul; the plots themselves. (The estimators PMM, GENQ and GENQM, `weights`, rma.mv's `R`, `Rscale`, spatial, CAR and GEN structures and `sparse`, robust's clubSandwich (CR2), vcalc's `time2` and `rvars` and rma.glmm's experimental measures RR, RD, PLN and PR were added in 1.35.0: D1055 to D1066.)",
+        "ja": "- 提供しないもの: rma.mv の `cvvc` と大圏距離 (`dist = \"gcd\"`: 距離行列を渡す)。`confintRma` の type \"HT\"。rma.glmm のほかの当てはめのパッケージ。rma.mh・rma.peto の leave1out と cumul。図そのもの。(推定量 PMM・GENQ・GENQM、`weights`、rma.mv の `R`・`Rscale`・空間・CAR・GEN の構造・`sparse`、robust の clubSandwich (CR2)、vcalc の `time2`・`rvars`、rma.glmm の試験的な尺度 RR・RD・PLN・PR は 1.35.0 で足しました: D1055〜D1066。)"
       },
-      "functions": [],
+      "functions": [
+        "confintRma"
+      ],
       "rFunctions": [],
       "links": {
         "paths": [],
@@ -540,8 +542,664 @@
       },
       "notes": "",
       "tags": [
-        "area:meta-analysis"
+        "area:meta-analysis",
+        "topic:intervals",
+        "topic:weights"
       ]
+    },
+    {
+      "id": "D1055",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **The generalized Q interval of tau2** (`confintRma` with type \"GENQ\", 1.35.0; the default for the GENQ and GENQM estimators): rStats.js returns the roots of P(Q_a ≤ q_obs | tau2) = 1 − α/2 and α/2 (checked with an independent Imhof integral to 1e-12). R's bounds differ by up to 1e-3 relative on dat.bcg and 6e-3 on random data, also with control tol 1e-13 (its GENQM estimate, the median, agrees to 1e-12): R's distribution of Q_a or its root search is less accurate in the tails.",
+        "ja": "- **tau2 の一般化 Q の区間** (type \"GENQ\" の `confintRma`、1.35.0。推定量 GENQ・GENQM の既定): rStats.js は P(Q_a ≤ q_obs | tau2) = 1 − α/2 と α/2 の根を返します (独立の Imhof 積分で 1e-12 まで確認)。R の端は dat.bcg で最大相対 1e-3、乱数のデータで 6e-3 違います (control tol 1e-13 でも。GENQM の推定値 (中央値) は 1e-12 で一致): R の Q_a の分布か根の探索が裾で不正確です。"
+      },
+      "functions": [
+        "confintRma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-metafor-est2.R",
+        "experiments/feat135-metafor-est4.R",
+        "experiments/feat135-metafor-log.md",
+        "test/metafor135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:cancellation",
+        "topic:intervals",
+        "topic:random",
+        "topic:tail",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:metafor"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1056",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **GENQM where R's distribution of Q_a fails** (`rma`, 1.35.0): with a weight 0 (or 1e−9) beside positive ones, and with 200 studies in the example, R's GENQM estimate is 0 and its GENQ interval empty although the equation has a positive root (two positive weights: the closed form 0.272 on dat.bcg; 200 studies: 0.04996, the GENQ estimate 0.049); rStats.js solves P(Q_a ≤ q_obs | tau2) = 1/2.",
+        "ja": "- **R の Q_a の分布が崩れる所の GENQM** (`rma`、1.35.0): 正の重みに重み 0 (か 1e−9) が混じるとき、また例では 200 研究のとき、R の GENQM の推定値は 0、GENQ の区間は空になります。方程式には正の根があります (正の重み 2 つ: dat.bcg で閉じた形 0.272。200 研究: 0.04996、GENQ の推定値は 0.049)。rStats.js は P(Q_a ≤ q_obs | tau2) = 1/2 を解きます。"
+      },
+      "functions": [
+        "rma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-metafor-est3.R",
+        "experiments/feat135-metafor-est4.R",
+        "experiments/feat135-metafor-log.md",
+        "test/metafor135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:metafor"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1057",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **rma's weights and vcalc's rvars** (1.35.0): a NaN in `weights` is an error, as in yi and vi (metafor leaves the study out); all weights 0 is an error (\"Model matrix is not full rank.\"; metafor: \"singular matrix 'a' in solve\"). `vcalc` with `rvars` requires the rows of each cluster (and subgroup) to be consecutive (an error otherwise; metafor pairs rows of different clusters, its help asks for consecutive rows). With weights near 1e200, `vcalc`'s correlations of contrasts are computed (they were NaN in rStats.js before 1.35.0; R computes them).",
+        "ja": "- **rma の weights と vcalc の rvars** (1.35.0): `weights` の NaN は yi・vi と同じくエラーです (metafor はその研究を除きます)。重みがすべて 0 もエラーです (\"Model matrix is not full rank.\"。metafor は \"singular matrix 'a' in solve\")。`rvars` の `vcalc` は各クラスタ (と部分群) の行が連続していることを求めます (そうでなければエラー。metafor は別のクラスタの行を組にします。ヘルプは連続した行を求めています)。重みが 1e200 付近でも `vcalc` の対比の相関を計算します (1.35.0 より前の rStats.js は NaN。R は計算します)。"
+      },
+      "functions": [
+        "vcalc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-metafor-est1.R",
+        "experiments/feat135-metafor-vcalc1.R",
+        "experiments/feat135-metafor-log.md",
+        "test/metafor135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1058",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **robust with clubSandwich** (`robustRma`'s `clubSandwich`, 1.35.0): rStats.js computes the CR2 estimator (Pustejovsky and Tipton 2018), Satterthwaite's degrees of freedom and the HTZ test itself; the clubSandwich package that metafor calls is not in the reference image. Its CR2 matrix equals sandwich's vcovCL(type = \"HC2\") where the variances are equal within each cluster and for clusters of one estimate, and differs (3 % in the example) where they are not; the degrees of freedom were checked against their closed forms only.",
+        "ja": "- **clubSandwich の robust** (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。CR2 の行列は、クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich の vcovCL(type = \"HC2\") と一致し、そうでない所では違います (例で 3 %)。自由度は閉じた形とだけ照合しました。"
+      },
+      "functions": [
+        "robustRma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-metafor-cr1.R",
+        "experiments/feat135-metafor-cr2.R",
+        "experiments/feat135-metafor-log.md",
+        "test/metafor135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "pkg:sandwich",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1059",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **rmaGlmm's experimental measures** (1.35.0): RR, RD, PLN and PR follow metafor's experimental models (binomial with the log and identity links, with its warning). Where metafor's glmer stops early (RR UM.FS: max|grad| 0.0046) rStats.js's estimates differ by up to 2e-4 (maximised to the optimum, as Choice 1 of 1.27.0). RD (UM.FS) and PR by ML are fitted on the AGQ deviance in which a quadrature node outside [0, 1] has likelihood 0; metafor's lme4 fits have a log-likelihood of −Inf at their estimates (D1079).",
+        "ja": "- **rmaGlmm の試験的な尺度** (1.35.0): RR・RD・PLN・PR は metafor の試験的なモデル (log と identity リンクの二項、警告つき) に従います。metafor の glmer が途中で止まる所 (RR の UM.FS: max|grad| 0.0046) では、rStats.js の推定値は最大 2e-4 違います (1.27.0 の Choice 1 と同じく最適点まで最大化)。RD (UM.FS) と PR の ML は、[0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度で当てはめます。metafor の lme4 の当てはめは、その推定値で対数尤度が −Inf です (D1079)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-metafor-glmm1.R",
+        "experiments/feat135-metafor-glmm2.R",
+        "experiments/feat135-metafor-glmm3.R",
+        "experiments/feat135-metafor-log.md",
+        "test/metafor135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:lme4",
+        "pkg:metafor",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1060",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **Scales of rma's new estimators** (1.35.0): as for the other estimators, PMM, GENQ and GENQM are equivariant from 1e−150 to 1e150 (variances 1e±300) and with weights × 1e±200; R's se.tau2 is NA at 1e300 and with weights × 1e±200, its GENQM 0 at 1e−150; with moderators + 1e8 R stops with \"Model matrix not of full rank\", rStats.js fits.",
+        "ja": "- **rma の新しい推定量の尺度** (1.35.0): 他の推定量と同じく、PMM・GENQ・GENQM は 1e−150 から 1e150 (分散 1e±300) と重み × 1e±200 で同変です。R の se.tau2 は 1e300 と重み × 1e±200 で NA、GENQM は 1e−150 で 0 になります。モデレーター + 1e8 では R は \"Model matrix not of full rank\" で止まり、rStats.js は当てはめます。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-metafor-est3.R",
+        "experiments/feat135-metafor-log.md",
+        "test/metafor135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:metafor"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
+      "id": "D1061",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **rma.mv's spatial range from several starts** (`rmaMv`, 1.35.0): rmaMv fits the range of SPEXP, SPGAU, SPLIN, SPRAT and SPSPH from seven starts (quantiles of the distances, half the smallest and twice the largest) and keeps the best likelihood unless `control.rhoInit` is given; metafor starts once and can stop at a lower local maximum (dat.maire2019: −202.63 against −198.17, which metafor reaches with rho.init = 10, as its help says).",
+        "ja": "- **rma.mv の空間の range は複数の初期値から** (`rmaMv`、1.35.0): rmaMv は SPEXP・SPGAU・SPLIN・SPRAT・SPSPH の range を 7 つの初期値 (距離の分位、最小の半分、最大の 2 倍) から当てはめ、`control.rhoInit` を与えない限り尤度の最もよいものを残します。metafor は 1 回で、低い局所最大で止まることがあります (dat.maire2019: −202.63。rho.init = 10 なら metafor も −198.17。ヘルプにもあるとおり)。"
+      },
+      "functions": [
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-rmamv-S1.R",
+        "experiments/feat135-rmamv-log.md",
+        "test/rmamv135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1062",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **confintRmaMv of a spatial range** (1.35.0) returns the roots of the profile at the cut or the bounds 0 and Inf; metafor's interval ends at est/10 and 10 est, the ends of its search, where the profile is still above the cut (SPEXP example: (0.109, 10.9) against (0, 1712)).",
+        "ja": "- **空間の range の confintRmaMv** (1.35.0) は profile の切断値での根か境界 0・Inf を返します。metafor の区間は探索の端 est/10 と 10 est で終わり、そこではまだ profile が切断値の上です (SPEXP の例: (0.109, 10.9) に対して (0, 1712))。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-rmamv-P1.R",
+        "experiments/feat135-rmamv-log.md",
+        "test/rmamv135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1063",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **rma.mv's degenerate inputs** (`rmaMv`, 1.35.0): a spatial range fixed at 0 gives the limit (every correlation 0; metafor: NaN); a single level of a `~ 1 | id` term with `R` is fixed to 0 with the single-level warning (metafor stops with \"'V' is not a square numeric matrix\"); Rscale \"cor0\" of a matrix of ones is an error (0/0; metafor's fit is NaN).",
+        "ja": "- **rma.mv の退化した入力** (`rmaMv`、1.35.0): 空間の range を 0 に固定すると極限 (相関はすべて 0。metafor は NaN)、`R` つきの `~ 1 | id` の項が 1 水準なら 1 水準の警告で 0 に固定 (metafor は \"'V' is not a square numeric matrix\" で止まる)、すべて 1 の行列の Rscale \"cor0\" はエラーです (0/0。metafor は NaN の当てはめ)。"
+      },
+      "functions": [
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-rmamv-R1.R",
+        "experiments/feat135-rmamv-S1.R",
+        "experiments/feat135-rmamv-log.md",
+        "test/rmamv135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1064",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **AIC of rma.mv with one GEN column** (`rmaMv`, 1.35.0): rmaMv counts the estimated parameters; metafor counts one more for a GEN term with one column (`~ 0 + x | outer`: 3 with p = 2 and tau2 fixed).",
+        "ja": "- **GEN の 1 列の rma.mv の AIC** (`rmaMv`、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (`~ 0 + x | outer`) で 1 つ多く数えます (p = 2・tau2 固定で 3)。"
+      },
+      "functions": [
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the AIC counts one parameter more than the fit estimates for a GEN term of one column (p = 2 with tau2 fixed gives 3; experiments/feat135-rmamv-E1)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-rmamv-E1.R",
+        "experiments/feat135-rmamv-log.md",
+        "test/rmamv135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor"
+      ]
+    },
+    {
+      "id": "D1065",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **Scales of rma.mv's new structures** (`rmaMv`, 1.35.0): with the estimates × 1e−150 and the variances × 1e−300, metafor's fits with R, CAR and SPEXP are wrong (a variance 0 or 1e-8 relative off) and GEN stops with an error; GEN's column × 1e±100 is an error in metafor; rmaMv gives the same fit scaled (the range and the slope's variance follow the coordinates and the column).",
+        "ja": "- **rma.mv の新しい構造の尺度** (`rmaMv`、1.35.0): 効果 × 1e−150・分散 × 1e−300 で metafor の R・CAR・SPEXP の当てはめは誤り (分散 0 か相対 1e-8 のずれ)、GEN はエラーです。GEN の列 × 1e±100 も metafor ではエラーです。rmaMv は同じ当てはめを尺度を変えて返します (range と傾きの分散は座標と列に追従)。"
+      },
+      "functions": [
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-rmamv-R1.R",
+        "experiments/feat135-rmamv-S1.R",
+        "experiments/feat135-rmamv-E1.R",
+        "experiments/feat135-rmamv-log.md",
+        "test/rmamv135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:scale",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1066",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "- **rma.mv's R, dist and sparse** (`rmaMv`, 1.35.0): the matrices of `R` and `dist` have one set of names (`{ names, values }`; metafor also takes row or column names alone, and row and column names in different orders give another fit). `sparse` is accepted and changes nothing (metafor's sparse fits differ within its optimiser's tolerance and warn from the Matrix package for spatial structures). A missing value in a random term's variable is metafor's error (before 1.35.0 rStats.js took it as a level). Great-circle distances (`dist = \"gcd\"`) are not offered: give the distance matrix.",
+        "ja": "- **rma.mv の R・dist・sparse** (`rmaMv`、1.35.0): `R` と `dist` の行列の名前は 1 組です (`{ names, values }`。metafor は行名だけ・列名だけも受け、行名と列名の並びが違うと別の当てはめになります)。`sparse` は受け付けて何も変えません (metafor の sparse の当てはめは最適化の許容内で違い、空間の構造では Matrix パッケージの警告が出ます)。乱効果の変数の欠測は metafor と同じくエラーです (1.35.0 より前の rStats.js は水準にしていました)。大圏距離 (`dist = \"gcd\"`) はありません。距離行列を渡してください。"
+      },
+      "functions": [
+        "dist",
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-rmamv-R1.R",
+        "experiments/feat135-rmamv-S1.R",
+        "experiments/feat135-rmamv-log.md",
+        "test/rmamv135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:Matrix",
+        "pkg:metafor",
+        "topic:convergence",
+        "topic:missing",
+        "topic:output",
+        "topic:random"
+      ],
+      "tagEdits": {
+        "remove": [
+          "area:multivariate-analysis"
+        ]
+      }
     },
     {
       "id": "D0971",

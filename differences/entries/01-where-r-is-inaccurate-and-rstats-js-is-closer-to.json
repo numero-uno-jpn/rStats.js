@@ -5665,6 +5665,64 @@
       ]
     },
     {
+      "id": "D1080",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "| crr with a covariate times 1e−150 (or about 3e−6 and below on 10 observations), or times 1e16 and above (1.35.0) | coefficient 0, reported as converged (the score is of the covariate's scale, so the test passes at β = 0); from about 1e16 the iterations run out | the coefficient of the covariate as given divided by the factor: the columns are scaled by powers of 2, and outside 2^−16 to 2^40 the test of convergence is that of the scaled column |",
+        "ja": "| 共変量を 1e−150 倍 (10 観測の例では約 3e−6 倍以下)、または 1e16 倍以上した crr (1.35.0) | 係数 0 で収束と報告 (スコアが共変量の尺度なので β = 0 で判定が通る)。1e16 倍あたりから反復を使い切る | 元の共変量の係数を倍率で割った値。列を 2 のべきで割って当てはめ、2^−16〜2^40 の外では収束の判定をその列で行う |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-diag-surv2.R",
+        "experiments/feat135-fixes-log.md",
+        "test/diag135SurvivalEdge.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:convergence",
+        "topic:scale"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:survival-analysis"
+        ],
+        "remove": [
+          "area:hypothesis-tests"
+        ]
+      }
+    },
+    {
       "id": "D0105",
       "kind": "row",
       "section": {
@@ -6148,6 +6206,66 @@
         "area:estimated-marginal-means",
         "pkg:emmeans"
       ]
+    },
+    {
+      "id": "D1079",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.0",
+      "text": {
+        "en": "| glmer with the identity link of the binomial and nAGQ > 1 (rma.glmm's RD and PR with ML, dat.bcg; 1.35.0) | estimates with the warning about the finite-difference Hessian, and logLik −Inf at them (RD −0.02494, PR 0.01632) | the optimum of the AGQ deviance in which a quadrature node whose probability is outside [0, 1] has likelihood 0 (RD −0.02454, PR 0.01738); its deviance at R's estimates is higher. The Laplace fits (nAGQ = 1) agree with R's to lme4's accuracy |",
+        "ja": "| 二項の identity リンクで nAGQ > 1 の glmer (dat.bcg の rma.glmm の RD・PR、ML。1.35.0) | 有限差分のヘッセ行列の警告つきの推定値で、その点の logLik は −Inf (RD −0.02494、PR 0.01632) | 確率が [0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度の最適値 (RD −0.02454、PR 0.01738)。R の推定値での逸脱度はこれより高い。ラプラス近似 (nAGQ = 1) の当てはめは lme4 の精度で R と一致 |"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/feat135-fixes-glmer1.R",
+        "experiments/feat135-fixes-glmer2.R",
+        "experiments/feat135-fixes-log.md",
+        "test/fixes135.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-03",
+        "file": "differences/review/2026-12-03-claude-1.35.txt"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "area:mixed-models"
+        ],
+        "remove": [
+          "area:hypothesis-tests",
+          "topic:r-version"
+        ]
+      }
     },
     {
       "id": "D1040",

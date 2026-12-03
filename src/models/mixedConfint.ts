@@ -683,7 +683,7 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
   if (method === "boot") {
     // The standard deviations are those of varCorr (θ: the random effects b = Λ_θ u, u ~ N(0, I), as simulateGlmer
     // draws them). lme4's default statistic multiplies them by sigma for the families with a dispersion (θσ, which is
-    // not the standard deviation of b nor VarCorr's); not followed (NEW-mixed-2, oracle/mixedconfint-behaviour.md)
+    // not the standard deviation of b nor VarCorr's); not followed (D1051, oracle/mixedconfint-behaviour.md)
     const b = bootOptions(options);
     const selectedBoot = selectParameters(set.parameters, names, options.parm, warnings);
     const run = (): { lower: number[]; upper: number[] } => {

@@ -47,7 +47,7 @@ function referenceFit(c: AgqCase): GlmerResult {
   return fit;
 }
 
-// NEW-mixed-1 (R inaccurate): R's endpoints are interpolated in its profile table; rStats.js's are the roots of the
+// D1050 (R inaccurate): R's endpoints are interpolated in its profile table; rStats.js's are the roots of the
 // signed likelihood root to 2e-10. The differences (up to 1.7e-4 relative, also for nAGQ = 1) are R's: offset refits in
 // R with a tight bobyqa give ζ = 1.96019 at R's period2 upper endpoint of cbpp (nAGQ = 1) and 1.95995 at rStats.js's,
 // −1.960003 / 1.959937 at R's x endpoints of the nAGQ = 3 Bernoulli fit and −1.9599626 / 1.9599631 at rStats.js's

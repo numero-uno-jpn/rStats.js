@@ -1,7 +1,7 @@
 // crr with censoring groups (1.35.0) against cmprsk (oracle/crrcengroup.R, oracle/competing-behaviour.md section
 // "1.35.0"): the coefficients, log pseudo-likelihoods, score, information, its inverse, the residuals and the baseline
 // hazard within 1e-12 of R's (the score, near 0 at convergence, relative to the information); the variance within 1e-12 of the reference (the sandwich whose censoring term counts
-// the failures of every group in the risk-set means), which differs from cmprsk's (NEW-diag-1: cmprsk counts only the
+// the failures of every group in the risk-set means), which differs from cmprsk's (D0644: cmprsk counts only the
 // group's own failures; the fixture's rCheck confirms that reconstruction of R's variance to 1e-15). Where the groups'
 // times do not interleave, or with one group, the two agree and the variance is also R's.
 import { describe, expect, it } from "vitest";

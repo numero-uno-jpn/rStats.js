@@ -76,11 +76,11 @@ function normaliseParams(p: NonNullable<MixedSimulateOptions["newparams"]>): Non
 }
 
 /**
- * Known differences. NEW-mixed-4: lme4 takes the binomial numbers of trials of a cbind() response from the fit, not
+ * Known differences. D1053: lme4 takes the binomial numbers of trials of a cbind() response from the fit, not
  * from newdata (cb5 has every size + 5; R's simulated rows add up to the fit's sizes; with fewer rows than the fit R
  * recycles them with warnings, experiments/feat135-mixed-sim1.txt); rStats.js uses newdata's.
  */
-const KNOWN = new Map<string, string>([["cbpp/13", "NEW-mixed-4"]]);
+const KNOWN = new Map<string, string>([["cbpp/13", "D1053"]]);
 
 describe("simulate with newdata, newparams and allowNewLevels", () => {
   for (const c of fixture.cases) {
@@ -105,7 +105,7 @@ describe("simulate with newdata, newparams and allowNewLevels", () => {
           expect(error).toBeUndefined();
           expect(got!.warnings).toEqual(call.warnings);
           if (KNOWN.has(key)) {
-            // NEW-mixed-4: R's pairs add up to the fit's sizes, rStats.js's to newdata's
+            // D1053: R's pairs add up to the fit's sizes, rStats.js's to newdata's
             const nd = c.newdata[call.opts.newdata as string]!;
             const sizes = nd.size!.map(num);
             (got![0] as [number, number][]).forEach((pair, i) => expect(pair[0] + pair[1]).toBe(sizes[i]));

@@ -477,7 +477,7 @@ export function simulateGlmer(fit: GlmerResult, options: MixedSimulateOptions = 
   let design: SimulationDesign;
   if (options.newdata !== undefined) {
     design = newDataDesign(fit, true, s, options.newdata, p.beta, allowNewLevels);
-    // the numbers of trials and prior weights of newdata's rows (lme4 uses the fit's: NEW-mixed-4)
+    // the numbers of trials and prior weights of newdata's rows (lme4 uses the fit's: D1053)
     const givenWeights = internals.options.weights;
     if (cbind) {
       const lhs = parseFormula(fit.formula, false, true, true).responseColumns!;

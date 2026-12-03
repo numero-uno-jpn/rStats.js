@@ -1605,7 +1605,7 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
         if (r < 1) continue;
         const F = (all.df1 * all.F - rTop * FTop) / r;
         // (df2: that of the joint test of all the contrasts; for lmer fits R's differs, not explained by three
-        // candidates: NEW-emmeans-3, log135 4.6)
+        // candidates: D1047, log135 4.6)
         const df2 = all.df2;
         const p = df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, df2, false, false);
         labels.push("(confounded)");
@@ -1795,7 +1795,7 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
  * covariance J V J' (the grid is regridded: the response scale, no transformation left). The weights (`.wgt.`) are
  * the observations' summed prior weights (lm's and glm's `weights`; their numbers without), each observation counted
  * once in its group's mean, as R's estimates (log135 3.6; R's SEs with prior weights are not those of its estimates,
- * NEW-emmeans-2).
+ * D1046).
  */
 function counterfactualGrid(fn: string, model: EmmModel, vars: CounterfactualVar[], gridNames: readonly string[], options: RefGridOptions, warnings: string[]): EmmGrid {
   const data = model.data;

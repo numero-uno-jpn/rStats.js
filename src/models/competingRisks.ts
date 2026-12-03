@@ -781,7 +781,7 @@ export function crr(
     // the censoring term psi_i = int q_g(v) / pi_g(v) dM^c_i(v) of each group g (Fine and Gray 1999, appendix; with
     // cengroup the censoring martingales, risk sets and q of each group). q_g(v) sums the group's competing events
     // before v over the failure times u >= v with all d(u) failures there: the score's risk-set means depend on the
-    // group's censoring curve through every failure (cmprsk counts only the group's own failures, NEW-diag-1)
+    // group's censoring curve through every failure (cmprsk counts only the group's own failures, D0644)
     const dLambda = members.map((idx) =>
       times.map((v) => {
         const risk = idx.filter((i) => t[i]! >= v).length;
