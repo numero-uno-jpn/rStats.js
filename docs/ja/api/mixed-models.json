@@ -1629,10 +1629,80 @@
     "en": "The standard deviations of the random effects, one per column.",
     "ja": "変量効果の標準偏差です。列ごとに 1 つあります。"
   },
+  "MixedBootOptions#summary": {
+    "hash": "d1e210ceeee4",
+    "en": "Options of {@link bootMerLmer} and {@link bootMerGlmer}.",
+    "ja": ""
+  },
+  "MixedBootOptions.nsim#summary": {
+    "hash": "e3d3efe81b21",
+    "en": "The number of bootstrap replicates (R's `nsim`, its B). Default 1, as R's.",
+    "ja": ""
+  },
+  "MixedBootOptions.reForm#summary": {
+    "hash": "b69a73bd6f9c",
+    "en": "The random-effects terms to condition on, as in {@link simulateLmer}: null (all), \"NA\" or \"~0\" (none), or a formula.",
+    "ja": ""
+  },
+  "MixedBootOptions.seed#summary": {
+    "hash": "0f8cc85cb831",
+    "en": "Set the shared R-compatible random stream before the simulations (R's `seed`). Null or omitted uses its current state.",
+    "ja": ""
+  },
+  "MixedBootOptions.useU#summary": {
+    "hash": "7264033c6159",
+    "en": "Keep the fitted random effects and simulate only the responses (`true`), or draw new random effects (`false`,\nthe default). Cannot be combined with `reForm`. As in {@link simulateLmer}.",
+    "ja": ""
+  },
+  "MixedBootResult#summary": {
+    "hash": "17d647bb32eb",
+    "en": "Result of {@link bootMerLmer} and {@link bootMerGlmer} (R's `boot` object, its parts that matter here).",
+    "ja": ""
+  },
+  "MixedBootResult.failureMessages#summary": {
+    "hash": "78e502cb220c",
+    "en": "The messages of those errors, each once (R's `attr(, \"boot.fail.msgs\")`).",
+    "ja": ""
+  },
+  "MixedBootResult.failures#summary": {
+    "hash": "598244e35c46",
+    "en": "The number of replicates whose refit or statistic threw (R's `attr(, \"bootFail\")`).",
+    "ja": ""
+  },
+  "MixedBootResult.messages#summary": {
+    "hash": "03880089a6cc",
+    "en": "The messages of the refits with their counts, as R prints them: `\"4 message(s): boundary (singular) fit: ...\"`.",
+    "ja": ""
+  },
+  "MixedBootResult.names#summary": {
+    "hash": "9f220550e744",
+    "en": "The names of the statistic (the keys of an object returned by the statistic; empty for an array).",
+    "ja": ""
+  },
+  "MixedBootResult.t#summary": {
+    "hash": "60989ffb4bf7",
+    "en": "The statistic of each refit, one row per replicate (R's `t`); a replicate whose refit failed is a row of NaN.",
+    "ja": ""
+  },
+  "MixedBootResult.t0#summary": {
+    "hash": "546940c513b3",
+    "en": "The statistic of the fit (R's `t0`).",
+    "ja": ""
+  },
+  "MixedBootResult.warnings#summary": {
+    "hash": "2f7315bbc8b4",
+    "en": "The warnings of the refits with their counts (`\"2 warning(s): ...\"`).",
+    "ja": ""
+  },
   "MixedConfintOptions#summary": {
     "hash": "faeb526c1f83",
     "en": "Options of {@link confintLmer} and {@link confintGlmer}.",
     "ja": "{@link confintLmer} と {@link confintGlmer} のオプションです。"
+  },
+  "MixedConfintOptions.bootType#summary": {
+    "hash": "d1ec7e825d91",
+    "en": "The bootstrap interval (`method: \"boot\"`; R's `boot.type`): \"perc\" (default; the percentile interval), \"basic\"\n(2 t0 minus the percentiles) or \"norm\" (the normal interval with the bootstrap's bias correction).",
+    "ja": ""
   },
   "MixedConfintOptions.level#summary": {
     "hash": "20c0bf66d85d",
@@ -1640,14 +1710,25 @@
     "ja": "両側の信頼水準です。既定は 0.95 です。"
   },
   "MixedConfintOptions.method#summary": {
-    "hash": "1ae29c42f678",
-    "en": "\"profile\" (default) or \"Wald\" (fixed effects only).",
-    "ja": "\"profile\" (既定) または \"Wald\" (固定効果のみ) です。"
+    "hash": "46904439be30",
+    "en": "\"profile\" (default), \"Wald\" (fixed effects only) or \"boot\" (the parametric bootstrap: `nsim` refits to responses\nsimulated from the fit, as {@link bootMerLmer}).",
+    "ja": "\"profile\" (既定) または \"Wald\" (固定効果のみ) です。",
+    "stale": true
+  },
+  "MixedConfintOptions.nsim#summary": {
+    "hash": "81d11be89af3",
+    "en": "The number of bootstrap replicates (`method: \"boot\"`; R's `nsim`). Default 500, as R's.",
+    "ja": ""
   },
   "MixedConfintOptions.parm#summary": {
     "hash": "fb22af4feebe",
     "en": "Parameter names, one-based positions, \"theta_\" (variance parameters), or \"beta_\" (fixed effects).",
     "ja": "パラメータ名、1 始まりの位置、\"theta_\" (分散パラメータ)、または \"beta_\" (固定効果) です。"
+  },
+  "MixedConfintOptions.seed#summary": {
+    "hash": "ebb122e16335",
+    "en": "Set the shared R-compatible random stream before the bootstrap (`method: \"boot\"`; R's `seed` passed to bootMer).",
+    "ja": ""
   },
   "MixedConfintOptions.signames#summary": {
     "hash": "545922ef45a1",
@@ -2223,6 +2304,66 @@
     "hash": "3475cd7cb1bc",
     "en": "Returns an iterable of values in the array",
     "ja": "配列の値を反復可能なオブジェクトで返します。"
+  },
+  "bootMerGlmer#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "bootMerGlmer#@param fit": {
+    "hash": "9c4e5a848d5f",
+    "en": "A fit returned by {@link glmer}.",
+    "ja": ""
+  },
+  "bootMerGlmer#@param options": {
+    "hash": "0965884d59ea",
+    "en": "`nsim`, `seed`, `useU` and `reForm` (R's `nsim`, `seed`, `use.u`, `re.form`).",
+    "ja": ""
+  },
+  "bootMerGlmer#@param statistic": {
+    "hash": "33f1efb38715",
+    "en": "The statistic of a fit (R's `FUN`).",
+    "ja": ""
+  },
+  "bootMerGlmer#@returns": {
+    "hash": "af8aa492bf46",
+    "en": "`t0`, `t` (one row per replicate), `names`, the failures and the refits' messages and warnings.",
+    "ja": ""
+  },
+  "bootMerGlmer#summary": {
+    "hash": "c51ae34220e9",
+    "en": "The parametric bootstrap of a generalized linear mixed-model fit: `nsim` responses simulated from the fit (as\n{@link simulateGlmer}, R's random stream), the model refitted to each (with the fit's family, link, weights,\noffset and nAGQ), and the statistic of every refit (R's `type = \"parametric\"`). Equivalent to R's `lme4::bootMer()`.",
+    "ja": ""
+  },
+  "bootMerLmer#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "bootMerLmer#@param fit": {
+    "hash": "8de9de858885",
+    "en": "A fit returned by {@link lmer}.",
+    "ja": ""
+  },
+  "bootMerLmer#@param options": {
+    "hash": "0965884d59ea",
+    "en": "`nsim`, `seed`, `useU` and `reForm` (R's `nsim`, `seed`, `use.u`, `re.form`).",
+    "ja": ""
+  },
+  "bootMerLmer#@param statistic": {
+    "hash": "33f1efb38715",
+    "en": "The statistic of a fit (R's `FUN`).",
+    "ja": ""
+  },
+  "bootMerLmer#@returns": {
+    "hash": "af8aa492bf46",
+    "en": "`t0`, `t` (one row per replicate), `names`, the failures and the refits' messages and warnings.",
+    "ja": ""
+  },
+  "bootMerLmer#summary": {
+    "hash": "da0e90d16439",
+    "en": "The parametric bootstrap of a linear mixed-model fit: `nsim` responses simulated from the fit (as\n{@link simulateLmer}, R's random stream), the model refitted to each, and the statistic of every refit.\nEquivalent to R's `lme4::bootMer()`.\n\nThe bootstrap is R's `type = \"parametric\"`. The statistic is a JavaScript function of a fit (R's `FUN`); it may return an array or an object of numbers. A\nreplicate whose refit or statistic throws is a row of NaN, counted in `failures`. The refits are exact optima (as\n{@link lmer}'s), so the rows differ from R's by lme4's optimisation tolerance.",
+    "ja": ""
   },
   "clmm#@example": {
     "hash": "f2167be5edf2",

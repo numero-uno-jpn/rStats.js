@@ -190,7 +190,7 @@ describe("confintLmer and confintGlmer", () => {
         const raw = call.args;
         const nAGQ = kind === "glmer" ? (fit as ReturnType<typeof glmer>).nAGQ : 1;
         const unsupported = Object.hasOwn(raw, "maxpts") || Object.hasOwn(raw, "zeta");
-        if (unsupported && !(kind === "glmer" && raw.method === "profile" && nAGQ !== 1)) {
+        if (unsupported && !(kind === "glmer" && raw.method === "profile" && nAGQ === 0)) {
           let error: string | undefined;
           try {
             const bad = { ...optionsOf(raw), ...(raw.maxpts !== undefined ? { maxpts: num(raw.maxpts as string) } : {}), ...(raw.zeta !== undefined ? { zeta: num(raw.zeta as string) } : {}) };
@@ -210,8 +210,8 @@ describe("confintLmer and confintGlmer", () => {
             ? confintLmer(fit as ReturnType<typeof lmer>, options)
             : confintGlmer(fit as ReturnType<typeof glmer>, options);
         } catch (e) { error = (e as Error).message; }
-        if (kind === "glmer" && raw.method === "profile" && nAGQ !== 1) {
-          if (!/nAGQ = 1/.test(error ?? "")) mismatches.push(`${where}: expected the nAGQ restriction, got ${error ?? "a result"}`);
+        if (kind === "glmer" && raw.method === "profile" && nAGQ === 0) {
+          if (!/nAGQ = 0/.test(error ?? "")) mismatches.push(`${where}: expected the nAGQ restriction, got ${error ?? "a result"}`);
           continue;
         }
         if (call.result.error !== undefined) {

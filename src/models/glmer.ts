@@ -406,7 +406,17 @@ export function glmer(formula: string, data: DataFrame, options?: GlmerOptions):
   return reported("glmer", fitGlmer(formula, data, options ?? {}));
 }
 
-function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions): GlmerResult {
+/**
+ * glmer started from given estimates, as lme4's `refit(fit, newresp)` (internal: the parametric bootstrap,
+ * src/models/mixedBoot.ts): lme4's initial PIRLS at the initial θ, whose failure is glmer's error, is not run; the
+ * minimisation starts at `from` (θ, and β for nAGQ ≥ 1). The estimate is the same exact optimum unless the deviance
+ * has several minima. Throws as glmer does otherwise.
+ */
+export function glmerFrom(formula: string, data: DataFrame, options: GlmerOptions, from: { theta: readonly number[]; fixef: readonly number[] }): GlmerResult {
+  return fitGlmer(formula, data, { ...options, start: { theta: from.theta, ...(options.nAGQ === 0 ? {} : { fixef: from.fixef }) } }, true);
+}
+
+function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit = false): GlmerResult {
   const { family, link, weights, offset, nAGQ: nAGQgiven, contrasts, levels } = options;
   const s = glmerStructure(formula, data, {
     ...(family === undefined ? {} : { family }),
@@ -471,7 +481,8 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions): Glme
     // on columns of Z of extreme scale (θ = 1 for a column of 1e160 overflows), the minimisation starts from θ' = 1
     // instead (θ = 1 in the units of the scaled columns, as lmer's), if the PIRLS succeeds there
     let initialTheta = toScaled(s.theta);
-    try {
+    // (not for a refit from the estimates of a fit, as lme4's refit: glmerFrom)
+    if (!refit) try {
       glmerDeviance(sc, initialTheta, undefined, 0);
     } catch (e) {
       if (exponents.theta.every((v) => v === 0)) throw e;

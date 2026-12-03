@@ -83,7 +83,7 @@ function matchParen(s: string, open: number): number {
 }
 
 /** The index of the top-level `~` of a formula (outside parentheses and strings), or -1 */
-function tildeIndex(s: string): number {
+export function tildeIndex(s: string): number {
   let depth = 0;
   for (let i = 0; i < s.length; i++) {
     const c = s[i]!;
