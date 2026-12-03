@@ -121,7 +121,7 @@ const known: Record<string, string> = {
   "loess.symmetric_spike": D0902,
   "loess.exact_line": D0902,
   "loess.predict_se_line": D0902,
-  "supsmu.ties_x": "tied x at the start of the data: R's rule not found (D0909)",
+  "supsmu.ties_x": "tied x with the default span \"cv\": R's cross-validated residuals of the tweeter differ (D0909, unresolved)",
   "ppr.const_x": D0946,
   "ppr.linear_y": D0946,
   "ppr.five_obs": D0946,

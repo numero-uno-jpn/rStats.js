@@ -160,6 +160,8 @@ correct value):
   moderators is metafor's adjusted R-squared of the weighted regression of the estimates on the moderators (it was 0).
 - `metabias(method: "Harbord")` of a `metabin` fit with `sm: "RR"` uses the efficient score of the log risk ratio, as
   meta (it used the odds ratio's score for every measure); `metabin`'s result has the new field `sm` for this.
+- `supsmu` orders tied x by y, as R (the order of the input before): with many tied x and a fixed span the fits were up
+  to 0.4 % off R's (faithful, quakes, airquality); they now agree.
 - `jointTests` gave a term without estimable contrasts the full df in models with two or more empty cells (the
   rounding residue of a projection was taken as a direction).
 - `emmeans` of `glm` fits: the standard errors with covariates of extreme scale (× 1e−300) are finite (the

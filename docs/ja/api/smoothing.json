@@ -1295,9 +1295,9 @@
     "ja": "スパンが [0, 1] の範囲の外、重みの長さが違う、または周期的な x が [0, 1] の範囲の外のときは RangeError です。"
   },
   "supsmu#summary": {
-    "hash": "116d78704344",
-    "en": "Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`. The\nresult has the unique x; at tied x the fit of the observations is averaged (as R in the middle and at the end of the\ndata, not always at its start). With tied x and the span `\"cv\"` the result differs from R's (R's cross-validation\nwith ties was not found): give a fixed span for such data.",
-    "ja": "Friedman のスーパースムーザー (クロスバリデーションで選ぶ可変のスパンによる移動直線) です。R の `supsmu()` と同等です。結果は相異なる x を持ち、x が同じ値のところでは観測値の当てはめを平均します (データの中ほどと終わりでは R と同じで、始まりでは常に同じではありません)。x が同じ値を持ち span が `\"cv\"` のときは、結果が R と違います (同じ値があるときの R の交差検証の規則は見つかっていません)。そのようなデータには固定の span を与えてください。"
+    "hash": "cbf0b5914469",
+    "en": "Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`. The\nresult has the unique x; tied x are ordered by y (as R) and their fits averaged. With tied x and the span `\"cv\"` the\nresult differs from R's (R's cross-validation with ties was not found): give a fixed span for such data.",
+    "ja": "Friedman のスーパースムーザー (クロスバリデーションで選ぶ可変のスパンによる移動直線) です。R の `supsmu()` と同等です。結果は相異なる x を持ちます。x が同じ観測は R と同じく y の順に並べ、その当てはめを平均します。x が同じ値を持ち span が `\"cv\"` のときは、結果が R と違います (同じ値があるときの R の交差検証の規則は見つかっていません)。そのようなデータには固定の span を与えてください。"
   },
   "supsmu.x#summary": {
     "hash": "6b8c2c3917e5",
