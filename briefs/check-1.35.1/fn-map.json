@@ -21,6 +21,7 @@
   },
   "functions": {
     "var": { "export": "variance" },
+    "bizdays": { "export": "bizdays", "options": { "FinCenter": "finCenter" } },
     "powerEpiInt": { "export": "powerEpiInt" },
     "ssizeEpiInt": { "export": "ssizeEpiInt" },
     "wilcox_TOST": { "export": "wilcoxTOST", "options": { "low_eqbound": "lowEqbound", "high_eqbound": "highEqbound" } },
@@ -149,6 +150,7 @@
     "ns": { "export": "ns", "options": { "Boundary.knots": "boundaryKnots" } },
     "predict.basis": { "export": "predictBasis", "also": ["bs", "ns"] },
     "predict.spline": { "export": "predictSpline" },
-    "predict.ppr": { "export": "pprPredict", "also": ["ppr"] }
+    "predict.ppr": { "export": "pprPredict", "also": ["ppr"] },
+    "seq": { "export": "seq", "options": { "from": null, "to": null } }
   }
 }

@@ -44,7 +44,8 @@ for (nm in NAMES) {
   cat(sprintf("%s: 1 document\n", nm))
 }
 pk <- c("jsonlite", "TOSTER", "pROC", "clinfun", "powerSurvEpi", "epiR", "survival", "cmprsk", "survivalROC", "mcr", "psych",
-  "metafor", "lme4", "emmeans", "lmerTest", "pbkrtest", "boot")
+  "metafor", "lme4", "emmeans", "lmerTest", "pbkrtest", "boot", "MASS", "Matrix", "expm", "numDeriv", "pracma", "deSolve", "ca",
+  "splines", "Matching", "cobalt", "WeightIt", "tableone", "interactions", "mediation", "sandwich", "ordinal")
 packages <- vapply(pk, function(p) as.character(packageVersion(p)), "")
 tj <- function(x) jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA)
 # The cases of the axis largeN (one per function, some hundreds of KB each: briefs/check-1.35.1.ja.md section 4, the
