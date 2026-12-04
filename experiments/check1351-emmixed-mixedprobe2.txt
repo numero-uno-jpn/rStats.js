@@ -1,0 +1,17 @@
+  warning: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+  warning: unable to evaluate scaled gradient 
+  warning:  Hessian is numerically singular: parameters are not uniquely determined 
+k 1 theta 0.920179710554431 
+  lower NA -1.36705037243564 110795.949290345  upper NA 0.0704040629918945 419391.188276859 
+  x scaled back 110795.949290345 419391.188276859 
+k 1048576 theta 0.920179710554431 
+  lower NA -1.39972991177276 0.100072675869862  upper NA 0.103083602329011 0.405553180116928 
+  x scaled back 104933.806172916 425253.331394288 
+k 1e+05 theta 0.920179711540891 
+  lower NA -1.39973137765185 1.0493346084043  upper NA 0.103085073923145 4.2525367602594 
+  x scaled back 104933.46084043 425253.67602594 
+Warning message:
+In vcov.merMod(object) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX

@@ -30,7 +30,7 @@ export interface MixedBootOptions {
   seed?: number | null;
   /**
    * Keep the fitted random effects and simulate only the responses (`true`), or draw new random effects (`false`,
-   * the default). Cannot be combined with `reForm`. As in {@link simulateLmer}.
+   * the default). Ignored when `reForm` is given (as R's bootMer). As in {@link simulateLmer}.
    */
   useU?: boolean | number;
   /** The random-effects terms to condition on, as in {@link simulateLmer}: null (all), "NA" or "~0" (none), or a formula. */
@@ -177,8 +177,10 @@ function bootstrap<F extends { messages: string[]; warnings: string[] }>(
   const t0 = statisticValues(statistic(fit), "the statistic");
   const simOptions: MixedSimulateOptions = { nsim };
   if (options.seed !== undefined) simOptions.seed = options.seed;
-  if (options.useU !== undefined) simOptions.useU = options.useU;
+  // with both, R's bootMer simulates by re.form and ignores use.u (fuzz1351-mixed-new: the replicates of use.u = TRUE
+  // with re.form NA or ~0 are those of re.form alone; simulate itself refuses the two together)
   if (options.reForm !== undefined) simOptions.reForm = options.reForm;
+  else if (options.useU !== undefined) simOptions.useU = options.useU;
   const sims = simulate(fit, simOptions);
   const t: number[][] = [];
   const failureMessages: string[] = [];

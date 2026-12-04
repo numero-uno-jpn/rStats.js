@@ -1,0 +1,50 @@
+       (Intercept)                  x 
+ 3.370141371957658 -0.321248605173154 
+  x     emmean         SE df   lower.CL   upper.CL
+  2  2.7276442 0.04012060  6  2.6294726  2.8258157
+ 12 -0.4848419 0.09278037  6 -0.7118673 -0.2578165
+ 14 -1.1273391 0.11561661  6 -1.4102428 -0.8444355
+
+Results are given on the sqrt (not the response) scale. 
+Confidence level used: 0.95 
+  x response        SE df lower.CL upper.CL
+  2 7.440043 0.2188695  6 6.914126 7.985235
+ 12 0.000000 0.0000000  6 0.000000 0.000000
+ 14 0.000000 0.0000000  6 0.000000 0.000000
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the sqrt scale 
+  x response        SE df lower.CL upper.CL
+  2 7.600043 0.2188695  6 7.074126 8.145235
+ 12 0.000000 0.0000000  6 0.000000 0.000000
+ 14 0.000000 0.0000000  6 0.000000 0.000000
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the sqrt scale 
+Bias adjustment applied based on sigma = 0.4 
+  x response        SE df lower.CL upper.CL
+  2 7.440043 0.2188695  6 6.904488 7.975597
+ 12 0.000000 0.0000000  6 0.000000 0.000000
+ 14 0.000000 0.0000000  6 0.000000 0.000000
+
+Confidence level used: 0.95 
+  x response        SE df lower.CL upper.CL
+  2 7.600043 0.2188695  6 7.064488 8.135597
+ 12 0.000000 0.0000000  6 0.000000 0.000000
+ 14 0.000000 0.0000000  6 0.000000 0.000000
+
+Confidence level used: 0.95 
+  x response        SE df t.ratio p.value
+  2 7.440043 0.2188695  6  80.449 <0.0001
+ 12 0.000000 0.0000000  6   0.163  0.8756
+ 14 0.000000 0.0000000  6  -5.426  0.0016
+
+Tests are performed on the sqrt scale 
+  x response        SE df lower.CL upper.CL t.ratio p.value
+  2 7.440043 0.2188695  6 6.914126 7.985235  80.449 <0.0001
+ 12 0.000000 0.0000000  6 0.000000 0.000000   0.163  0.8756
+ 14 0.000000 0.0000000  6 0.000000 0.000000  -5.426  0.0016
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the sqrt scale 
+Tests are performed on the sqrt scale 

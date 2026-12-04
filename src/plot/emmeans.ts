@@ -245,7 +245,8 @@ function choleskySolve(S: readonly (readonly number[])[], b: readonly number[]):
 /**
  * Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one
  * row per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac` (the label of the
- * mean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`.
+ * mean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`. With
+ * `type: "response"` the means and limits are back-transformed and `SE` stays on the linear-predictor scale, as R's.
  *
  * With `comparisons: true` (R's `comparisons = TRUE`) each row also has `lcmpl` and `rcmpl`, the ends of the mean's
  * comparison arrows (NaN for the left arrow of the lowest mean and the right arrow of the highest, and of the means
@@ -284,6 +285,9 @@ export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): {
   checkOptions(options, EMM_PLOT_DATA_KEYS, "emmPlotData"); // generated: option-keys.mjs
   if (!isEmmGrid(grid)) throw new TypeError("emmPlotData: the first argument must be a grid from emmeans");
   const s = emmConfint(grid, { level: levelCheck(options.level ?? 0.95), ...(options.type === undefined ? {} : { type: options.type }), adjust: options.adjust ?? "none" });
+  // (R's plot data keep the SE of the linear-predictor scale with back-transformed means and limits: 1.35.1,
+  // fuzz1351-emmeans-new)
+  const linkSE = options.type === "response" ? emmConfint(grid, { level: levelCheck(options.level ?? 0.95), type: "link", adjust: options.adjust ?? "none" }).data.SE! : s.data.SE!;
   const est = s.columns.find((c) => !grid.variables.some((v) => v.name === c))!;
   const primary = grid.variables.map((v) => v.name).filter((n) => !grid.by.includes(n));
   const n = s.data[est]!.length;
@@ -291,7 +295,7 @@ export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): {
     const row: PlotRow = {};
     for (const v of grid.variables) row[v.name] = s.data[v.name]![i]!;
     row["the.emmean"] = s.data[est]![i]!;
-    row.SE = s.data.SE![i]!;
+    row.SE = linkSE[i]!;
     row.df = s.data.df![i]!;
     row["lower.CL"] = (s.data["lower.CL"] ?? s.data["asymp.LCL"])![i]!;
     row["upper.CL"] = (s.data["upper.CL"] ?? s.data["asymp.UCL"])![i]!;

@@ -385,7 +385,13 @@ function responseTransformOf(e: Expr | undefined): EmmTransform | undefined {
       if (c !== 0) return undefined;
       return { name: "log1p", linkinv: (x) => Math.expm1(x), muEta: (x) => Math.exp(x), d2: Math.exp, d3: Math.exp };
     case "sqrt":
-      return { name: c === 0 ? "sqrt" : shifted("sqrt"), linkinv: (x) => x * x - c, muEta: (x) => 2 * x, d2: () => 2, d3: () => 0 };
+      // (R's inverse of the sqrt transformation is max(0, x)^2: 0 below 0, with derivative and bias adjustment 0 there;
+      // at the kink 0 its second derivative, a central difference, is 1, the mean of the two sides, so a bias-adjusted
+      // 0 is sigma^2 / 2: experiments/check1351-emmixed-sqrtneg1.R, -null1.R)
+      return {
+        name: c === 0 ? "sqrt" : shifted("sqrt"), linkinv: (x) => (x > 0 ? x * x : x <= 0 ? 0 : NaN) - c,
+        muEta: (x) => (x > 0 ? 2 * x : x <= 0 ? 0 : NaN), d2: (x) => (x > 0 ? 2 : x === 0 ? 1 : x < 0 ? 0 : NaN), d3: () => 0,
+      };
     case "exp":
       if (c !== 0) return undefined;
       return { name: "exp", linkinv: (x) => Math.log(x), muEta: (x) => 1 / x, d2: (x) => -1 / (x * x), d3: (x) => 2 / (x * x * x) };
@@ -488,10 +494,13 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
   const keep = aliased.map((al, a) => (al ? -1 : a)).filter((a) => a >= 0);
   const XtX = keep.map((a) => keep.map((b) => Xs.reduce((s, r) => s + r[a]! * r[b]!, 0)));
   const invK = symInv(XtX);
+  // ((X'X)⁻¹ in the units of the scaled columns, the scales (powers of 2) as the grid's covExp: unscaled, a covariate
+  // of 1e-300 overflowed the inverse; 1.35.1, fuzz1351-emmeans-new)
   const inv: number[][] = Array.from({ length: p }, () => new Array<number>(p).fill(0));
   keep.forEach((a, i) => keep.forEach((b, j) => {
-    inv[a]![b] = invK[i]![j]! / (scales[a]! * scales[b]!);
+    inv[a]![b] = invK[i]![j]!;
   }));
+  const covExp = Array.from({ length: k * p }, (_, i) => Math.log2(scales[i % p]!));
   const df = fit.residualDf;
   const sigma = fit.residualSSP.map((r) => r.map((v) => v / df));
   const cov: number[][] = Array.from({ length: k * p }, (_, i) => Array.from({ length: k * p }, (_, j) => sigma[Math.floor(i / p)]![Math.floor(j / p)]! * inv[i % p]![j % p]!));
@@ -513,7 +522,7 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
     bhat,
     coefNames,
     cov,
-    covExp: new Array<number>(k * p).fill(0),
+    covExp,
     sd: 1,
     nullBasis,
     data,
@@ -521,7 +530,7 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
     rowsOf: (nd) => predictionMatrix(info, nd),
     staticOffset: 0,
     df: (rows) => rows.map(() => df),
-    covFor: () => ({ cov, sd: 1, covExp: new Array<number>(k * p).fill(0) }),
+    covFor: () => ({ cov, sd: 1, covExp }),
     invLabel: "response",
     terms: termsOf(info.rhs, fit.termNames),
     sigma: NaN,
@@ -1024,8 +1033,16 @@ const isNumericColumn = (col: DataFrame[string]): boolean => {
  */
 export function refGrid(fit: object, options: RefGridOptions = {}): EmmGrid {
   checkOptions(options, REF_GRID_KEYS, "refGrid"); // generated: option-keys.mjs
-  return buildGrid("refGrid", fit, options);
+  const g = buildGrid("refGrid", fit, options);
+  REFERENCE_GRIDS.add(g);
+  return g;
 }
+
+/**
+ * @internal The grids returned by refGrid (and regrid of them), whose summaries show neither intervals nor tests by
+ * default, as R's `summary(ref_grid(fit))` (1.35.1, check1351 emmixed log)
+ */
+export const REFERENCE_GRIDS = /* @__PURE__ */ new WeakSet<EmmGrid>();
 
 /**
  * regrid() of src/models/emmeans.ts, which sets it when it is loaded (internal: buildGrid's `regrid` option, without

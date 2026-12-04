@@ -1,0 +1,571 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-emmeans-new.R (1.35.1 P1: the emmeans options of 1.35.0: bias.adjust and sigma of the summaries, confint, test, emmeans, emtrends, ref_grid and regrid; two-sided formulas with adjust; mult.levs; counterfactuals; joint_tests's showconf; plot's comparison arrows). Extra factors: model (the fit: default log(y) ~ A + B + x by lm; sqrt sqrt(y) ~ A * B + x; ident y ~ A + x; logit glm yb ~ A + x; probit glm cbind(sc, fc) ~ A + B + x; poisson glm cnt ~ A + x; gamma glm Gamma(log) yg ~ A + x; lmer log(y) ~ A + x + (1 | S); glmer yb ~ A + x + (1 | S)), grid (default the means of A, pairs their pairwise differences), form (default specs A; pairwise ~ A; trt trt.vs.ctrl ~ A | B; consec ~ A; eff eff ~ B), mlm (ref_grid: default no; two, four response columns), cells (joint_tests: default full; empty1 one empty cell of A x B; empty2 two), after (regrid: default the regridded means, pairs their differences), pmodel (plot: default log(y) ~ A + B + x with 3 means; five y ~ F with 5 means; by ~ A | B of y ~ A * B; poisson cnt ~ A + x). The axes act on the covariate x (ties, constant, offset, scales), on the responses (na: one row missing; outlier: one response far out) and on n (smallN: 6 or 8 rows); largeN is one case per function after the arrays.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "summary.emmGrid": {
+      "export": "emmSummary",
+      "factors": [
+        "biasAdjust",
+        "sigma",
+        "type",
+        "infer",
+        "level",
+        "model",
+        "grid",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "sigma"
+      ],
+      "levels": {
+        "infer": [
+          "default",
+          "true",
+          "false"
+        ]
+      },
+      "extra": {
+        "model": [
+          "default",
+          "sqrt",
+          "ident",
+          "logit",
+          "probit",
+          "poisson",
+          "gamma",
+          "lmer",
+          "glmer"
+        ],
+        "grid": [
+          "default",
+          "pairs"
+        ]
+      },
+      "r": {
+        "biasAdjust": "bias.adjust"
+      }
+    },
+    "confint.emmGrid": {
+      "export": "emmConfint",
+      "factors": [
+        "biasAdjust",
+        "sigma",
+        "type",
+        "level",
+        "adjust",
+        "model",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "sigma",
+        "adjust"
+      ],
+      "extra": {
+        "model": [
+          "default",
+          "sqrt",
+          "logit",
+          "poisson",
+          "lmer"
+        ]
+      },
+      "r": {
+        "biasAdjust": "bias.adjust"
+      }
+    },
+    "test.emmGrid": {
+      "export": "emmTest",
+      "factors": [
+        "biasAdjust",
+        "sigma",
+        "type",
+        "null",
+        "side",
+        "delta",
+        "model",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "sigma",
+        "null"
+      ],
+      "levels": {
+        "side": [
+          "default",
+          "-",
+          "+",
+          "equivalence"
+        ],
+        "delta": [
+          "default",
+          "(0,1)"
+        ]
+      },
+      "extra": {
+        "model": [
+          "default",
+          "sqrt",
+          "logit",
+          "poisson",
+          "lmer"
+        ]
+      },
+      "r": {
+        "biasAdjust": "bias.adjust"
+      }
+    },
+    "emmeans.new": {
+      "export": "emmeans",
+      "factors": [
+        "form",
+        "adjust",
+        "sigma",
+        "biasAdjust",
+        "type",
+        "regrid",
+        "counterfactuals",
+        "model",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "sigma",
+        "adjust",
+        "counterfactuals"
+      ],
+      "levels": {
+        "regrid": [
+          "default",
+          "response",
+          "log"
+        ]
+      },
+      "extra": {
+        "form": [
+          "default",
+          "pairwise",
+          "trt",
+          "consec",
+          "eff"
+        ],
+        "model": [
+          "default",
+          "sqrt",
+          "ident",
+          "logit",
+          "poisson",
+          "gamma",
+          "lmer",
+          "glmer"
+        ]
+      },
+      "r": {
+        "biasAdjust": "bias.adjust"
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "ident"
+          },
+          "reason": "two counterfactual factors (A and B) need a model with B"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "logit"
+          },
+          "reason": "two counterfactual factors (A and B) need a model with B"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "poisson"
+          },
+          "reason": "two counterfactual factors (A and B) need a model with B"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "gamma"
+          },
+          "reason": "two counterfactual factors (A and B) need a model with B"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "lmer"
+          },
+          "reason": "two counterfactual factors (A and B) need a model with B"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "glmer"
+          },
+          "reason": "two counterfactual factors (A and B) need a model with B"
+        }
+      ]
+    },
+    "emtrends.new": {
+      "export": "emtrends",
+      "factors": [
+        "form",
+        "adjust",
+        "sigma",
+        "biasAdjust",
+        "type",
+        "regrid",
+        "model",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "sigma",
+        "adjust"
+      ],
+      "levels": {
+        "regrid": [
+          "default",
+          "response"
+        ]
+      },
+      "extra": {
+        "form": [
+          "default",
+          "pairwise",
+          "consec"
+        ],
+        "model": [
+          "default",
+          "ident",
+          "logit",
+          "poisson"
+        ]
+      },
+      "r": {
+        "biasAdjust": "bias.adjust"
+      }
+    },
+    "ref_grid.new": {
+      "export": "refGrid",
+      "factors": [
+        "sigma",
+        "biasAdjust",
+        "type",
+        "multLevs",
+        "counterfactuals",
+        "model",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "sigma",
+        "multLevs",
+        "counterfactuals"
+      ],
+      "extra": {
+        "model": [
+          "default",
+          "logit",
+          "poisson",
+          "two",
+          "four"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "default"
+          },
+          "reason": "mult.levs needs a multivariate response"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "logit"
+          },
+          "reason": "mult.levs needs a multivariate response"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "poisson"
+          },
+          "reason": "mult.levs needs a multivariate response"
+        },
+        {
+          "levels": {
+            "counterfactuals": "string",
+            "model": "two"
+          },
+          "reason": "counterfactuals of a multivariate lm: not one of 1.35.0's cases (lm, glm, lmer, glmer)"
+        },
+        {
+          "levels": {
+            "counterfactuals": "string",
+            "model": "four"
+          },
+          "reason": "counterfactuals of a multivariate lm: not one of 1.35.0's cases"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "two"
+          },
+          "reason": "counterfactuals of a multivariate lm: not one of 1.35.0's cases"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "four"
+          },
+          "reason": "counterfactuals of a multivariate lm: not one of 1.35.0's cases"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "logit"
+          },
+          "reason": "two counterfactual factors (A and B) need a model with B"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "poisson"
+          },
+          "reason": "two counterfactual factors (A and B) need a model with B"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "counterfactuals": "string"
+          },
+          "reason": "mult.levs (a multivariate response) and counterfactuals (not with one) exclude each other here"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "counterfactuals": "given"
+          },
+          "reason": "mult.levs (a multivariate response) and counterfactuals (not with one) exclude each other here"
+        }
+      ],
+      "r": {
+        "biasAdjust": "bias.adjust",
+        "multLevs": "mult.levs"
+      }
+    },
+    "joint_tests.new": {
+      "export": "jointTests",
+      "factors": [
+        "showconf",
+        "by",
+        "cells",
+        "model",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "by"
+      ],
+      "levels": {
+        "by": [
+          "default",
+          "string"
+        ]
+      },
+      "extra": {
+        "cells": [
+          "default",
+          "empty1",
+          "empty2"
+        ],
+        "model": [
+          "default",
+          "nox",
+          "poisson",
+          "lmer"
+        ]
+      }
+    },
+    "regrid.new": {
+      "export": "regrid",
+      "factors": [
+        "transform",
+        "biasAdjust",
+        "sigma",
+        "model",
+        "after",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "sigma"
+      ],
+      "levels": {
+        "transform": [
+          "default",
+          "response",
+          "log",
+          "logit"
+        ]
+      },
+      "extra": {
+        "model": [
+          "default",
+          "sqrt",
+          "logit",
+          "poisson",
+          "gamma",
+          "lmer"
+        ],
+        "after": [
+          "default",
+          "pairs"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "transform": "logit",
+            "model": "default"
+          },
+          "reason": "the logit of means that are not probabilities"
+        },
+        {
+          "levels": {
+            "transform": "logit",
+            "model": "sqrt"
+          },
+          "reason": "the logit of means that are not probabilities"
+        },
+        {
+          "levels": {
+            "transform": "logit",
+            "model": "poisson"
+          },
+          "reason": "the logit of means that are not probabilities"
+        },
+        {
+          "levels": {
+            "transform": "logit",
+            "model": "gamma"
+          },
+          "reason": "the logit of means that are not probabilities"
+        },
+        {
+          "levels": {
+            "transform": "logit",
+            "model": "lmer"
+          },
+          "reason": "the logit of means that are not probabilities"
+        }
+      ],
+      "r": {
+        "biasAdjust": "bias.adjust"
+      }
+    },
+    "plot.emmGrid": {
+      "export": "emmPlotData",
+      "factors": [
+        "comparisons",
+        "comparisonAdjust",
+        "adjust",
+        "alpha",
+        "level",
+        "type",
+        "pmodel",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN",
+        "@constant",
+        "@offset",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2"
+      ],
+      "custom": [
+        "comparisonAdjust",
+        "adjust"
+      ],
+      "extra": {
+        "pmodel": [
+          "default",
+          "five",
+          "by",
+          "poisson"
+        ]
+      },
+      "r": {
+        "adjust": "int.adjust",
+        "comparisonAdjust": "adjust"
+      }
+    }
+  }
+}
