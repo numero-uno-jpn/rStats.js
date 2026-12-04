@@ -1,0 +1,30 @@
+closure fit:
+Tests of scale effects
+
+formula: y ~ x1 + g
+       Df  logLik    AIC LRT Pr(>Chi)
+<none>    -80.227 172.46             
+x1                                   
+g                                    
+Tests of nominal effects
+
+formula: y ~ x1 + g
+       Df  logLik    AIC LRT Pr(>Chi)
+<none>    -80.227 172.46             
+x1                                   
+g                                    
+top-level fit:
+Tests of scale effects
+
+formula: y ~ x1 + g
+       Df  logLik    AIC     LRT Pr(>Chi)
+<none>    -80.227 172.46                 
+x1      1 -79.502 173.00 1.45073   0.2284
+g       2 -79.801 175.60 0.85289   0.6528
+Tests of nominal effects
+
+formula: y ~ x1 + g
+       Df  logLik    AIC     LRT Pr(>Chi)
+<none>    -80.227 172.46                 
+x1      2 -79.281 174.56 1.89335   0.3880
+g       4 -79.729 179.46 0.99775   0.9101

@@ -228,10 +228,13 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
   const cells = t.counts.length;
   const df = cells - 1 - terms.reduce((a, term) => a + term.reduce((p, k) => p * (t.dim[k]! - 1), 1), 0);
   const { lrt, pearson } = statistics(t.counts, r.fit, start);
+  // a missing count or start makes every margin, the fit and the statistics NaN, without R's warning (R: NA, no
+  // warning; 1.35.1, experiments/check1351-p3b-loglinnaprobe1.txt)
+  const missing = t.counts.some(Number.isNaN) || start.some(Number.isNaN);
   return {
     lrt, pearson, df, margin: margins.map((m) => m.map((k) => t.names?.[k] ?? k + 1)), fit: r.fit,
     param: parameters(r.fit, t.dim, terms, dimNames), paramNames: ["(Intercept)", ...terms.map((term) => term.map((k) => dimNames[k]).join("."))], iterations: r.iterations, deviation: r.deviation,
-    warnings: r.converged ? [] : ["algorithm did not converge"],
+    warnings: r.converged || missing ? [] : ["algorithm did not converge"],
   };
 }
 
@@ -242,7 +245,8 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
  * the parameters (R's `fit = TRUE, param = TRUE`).
  *
  * The iterations stop when the largest absolute difference between observed and fitted margins falls below `eps`
- * (0.1 by default, a loose bound, as R) or after `iter` cycles.
+ * (0.1 by default, a loose bound, as R) or after `iter` cycles. A missing count (NaN) makes the statistics, the fit and
+ * the parameters NaN, as R's NA; a negative count is an error.
  * @example
  * ```ts
  * const t = { counts: [10, 20, 30, 40], dim: [2, 2], names: ["A", "B"] };
@@ -253,7 +257,9 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
 export function loglin(table: ArrayTable | NestedTable, margin: readonly (readonly (string | number)[] | string | number)[], options: LoglinOptions = {}): LoglinResult {
   checkOptions(options, LOGLIN_KEYS, "loglin"); // generated: option-keys.mjs
   const t = toTable(table);
-  if (t.counts.some((v) => !(v >= 0))) throw new RangeError("the counts must be non-negative numbers");
+  // a missing count (NaN) gives NaN statistics and fit, as R's NA (1.35.1: it was an error, where loglm gave NaN;
+  // experiments/check1351-p3b-loglinnaprobe1.txt); a negative count is an error, as R's
+  if (t.counts.some((v) => v < 0)) throw new RangeError("the counts must be non-negative numbers");
   const start = options.start === undefined ? t.counts.map(() => 1) : Array.from(options.start);
   if (start.length !== t.counts.length) throw new RangeError("'start' and 'table' must be same length");
   const margins = margin.map((m) => resolveMargin(m, t));

@@ -1,0 +1,10 @@
+cum.prob 
+ aliased fit lwr: 1.000000 1.000000 1.000000 1.000000 1.000000 0.246399 
+ plain fit   lwr: 1.000000 1.000000 1.000000 1.000000 1.000000 0.246399 
+ fit equal: TRUE  se equal: TRUE 
+ aliased fit: lwr = fit - z se? TRUE 
+prob 
+ aliased fit lwr: 0.103445 0.103445 0.265873 0.108833 0.108833 0.149909 
+ plain fit   lwr: 0.103445 0.103445 0.265873 0.108833 0.108833 0.149909 
+ fit equal: TRUE  se equal: TRUE 
+ aliased fit: lwr = fit - z se? FALSE 

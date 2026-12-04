@@ -2,7 +2,7 @@
 // comparisons with R on covering arrays (test/fuzz1351-regression-*.test.ts). R's values: experiments/check1351-p3b-*.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loglm, nls, nlsVcov, polr, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull } from "../src/entries/regression.js";
+import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull } from "../src/entries/regression.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -275,5 +275,116 @@ describe("polr on many rows (experiments/fuzz1351-regression-ordinal.R, the case
     close(Object.values(f.coefficients), num(c.r.value.coefficients), 1e-6);
     close(Object.values(f.zeta), num(c.r.value.zeta), 1e-6);
     close([f.deviance], num(c.r.value.deviance), 1e-9);
+  });
+});
+
+describe("polr, clm and loglin (experiments/check1351-p3b-fixes8.R; 1.35.1 P3b, p3g)", () => {
+  const r = json("check1351-p3b-fixes8.json") as Record<string, Record<string, unknown>>;
+  const data = r.data!;
+  const x = num(data.x);
+  const frame = (shift: (v: number) => number) => ({ y: data.y as string[], g: data.g as string[], x1: x.map(shift) });
+
+  it("keeps x1 = 1e8 + x in polr, as R (BUG-reg-8: dropped as in the span of the constant, or no convergence), and fits it at the maximum", () => {
+    const f = polr("y ~ x1 + g", frame((v) => 1e8 + v));
+    expect(Object.keys(f.coefficients)).toEqual(r.polr8!.names);
+    expect(f.warnings).toEqual([]);
+    // the fit of x itself (R's): the same slopes and deviance, the cut-points moved by 1e8 times the slope (R's own fit
+    // of 1e8 + x stops short: deviance 95.745 for 95.330, NEW-reg-34)
+    const f0 = polr("y ~ x1 + g", frame((v) => v));
+    close(Object.values(f0.coefficients), num(r.polr0!.coefficients), 1e-6);
+    close(Object.values(f.coefficients), Object.values(f0.coefficients), 1e-6);
+    // (1e8 + x is rounded to 1.5e-8: the slopes move by about 1e-9 relative, the cut-points by 1e8 times that)
+    close(Object.values(f.zeta), Object.values(f0.zeta).map((z) => z + 1e8 * f0.coefficients.x1!), 1e-8);
+    close([f.deviance], num(r.polr0!.deviance), 1e-9);
+    expect(num(r.polr8!.deviance)[0]!).toBeGreaterThan(f.deviance + 0.4);
+    // the summary and the predictions of the centred fit: the standard error of x1 is that of the fit of x
+    const s0 = polrSummary(polr("y ~ x1 + g", frame((v) => v))).values;
+    const s8 = polrSummary(f).values;
+    close([s8[0]![1]!], [s0[0]![1]!], 1e-6);
+    const probs = (fit: ReturnType<typeof polr>): number[] => (polrPredict(fit, { type: "probs" }) as { values: number[][] }).values.flat();
+    close(probs(f), probs(polr("y ~ x1 + g", frame((v) => v))), 1e-6);
+  });
+
+  it("drops x1 = 1e12 + x in polr, as R (a residual below about 1e-11 of the column's norm)", () => {
+    const f = polr("y ~ x1 + g", frame((v) => 1e12 + v));
+    expect(Object.keys(f.coefficients)).toEqual(r.polr12!.names);
+    expect(f.warnings).toContain("design appears to be rank-deficient, so dropping some coefs");
+  });
+
+  it("drops x1 = 1e8 + x in clm, as R (BUG-reg-8: the norm about the mean kept it), and keeps 1e5 + x", () => {
+    const f8 = clm("y ~ x1 + g", frame((v) => 1e8 + v));
+    expect(f8.coefNames).toEqual(r.clm8!.names);
+    expect(f8.aliased.beta).toEqual([true, false, false]);
+    close([f8.logLik], num(r.clm8!.logLikG), 1e-9);
+    close(f8.coefficients.filter((v) => !Number.isNaN(v)), num(r.clm8!.coefficients).filter((v) => !Number.isNaN(v)), 1e-6);
+    const f5 = clm("y ~ x1 + g", frame((v) => 1e5 + v));
+    expect(f5.coefNames).toEqual(r.clm5!.names);
+    expect(f5.aliased.beta).toEqual([false, false, false]);
+    // at the maximum: the fit of x (R's own fit of 1e5 + x stops short, logLik -48.146 for -47.665)
+    close([f5.logLik], num(r.clm0!.logLik), 1e-9);
+    close(f5.coefficients.slice(3), num(r.clm0!.coefficients).slice(3), 1e-6);
+  });
+
+  it("leaves the rows of weight 0 out of clm's fitted values and predictions, as R", () => {
+    const w0 = r.weights0!;
+    const d = w0.data as Record<string, unknown>;
+    const f = clm("y ~ x", { y: d.y as string[], x: num(d.x), w: num(d.w) }, { weights: "w" });
+    close(f.fittedValues, num(w0.fitted), 1e-6);
+    close(clmPredict(f).fit as number[], num(w0.predict), 1e-6);
+  });
+
+  it("gives R's warnings of predict.clm: classes without standard errors, a rank-deficient fit", () => {
+    const f8 = clm("y ~ x1 + g", frame((v) => 1e8 + v));
+    const nd = { x1: x.slice(0, 3), g: (data.g as string[]).slice(0, 3) };
+    const pc = clmPredict(f8, { newdata: nd, type: "class", seFit: true });
+    expect(pc.warnings).toEqual(r.warnings!.class);
+    expect(pc.fit).toEqual(r.warnings!.classFit);
+    expect(clmPredict(f8, { newdata: nd }).warnings).toEqual([r.warnings!.prob]);
+  });
+
+  it("gives R's Wald limits of the cumulative probabilities, on the probability scale (BUG-reg-9: logit limits)", () => {
+    const f = clm("y ~ x1 + g", frame((v) => v));
+    const nd = { x1: x.slice(0, 4), g: (data.g as string[]).slice(0, 4) };
+    const p = clmPredict(f, { newdata: nd, type: "cum.prob", interval: true, level: 0.9 });
+    const cp = r.cumprob!;
+    close((p.cprob1 as number[][]).flat(), num(cp.cprob1), 1e-6);
+    // (absolute: the limits of the last category are 1 with a standard error 0, and some lower limits are below 0)
+    const near = (a: number[], b: number[]): void => a.forEach((v, i) => expect(Math.abs(v - b[i]!), `[${i}]`).toBeLessThanOrEqual(1e-6));
+    near((p.lwr1 as number[][]).flat(), num(cp.lwr1));
+    near((p.upr1 as number[][]).flat(), num(cp.upr1));
+    near((p.lwr2 as number[][]).flat(), num(cp.lwr2));
+  });
+
+  it("gives R's NA row in nominal_test for a term without estimable columns (scale_test keeps its row of 0 df)", () => {
+    const f = clm("y ~ x1 + g", { ...frame((v) => v), x1: x.map(() => 3) });
+    const nt = clmNominalTest(f).values.flat();
+    const st = clmScaleTest(f).values.flat();
+    const rn = num(r.tests!.nominal), rs = num(r.tests!.scale);
+    const same = (a: number[], b: number[]): void => b.forEach((v, i) => (Number.isNaN(v) ? expect(a[i], `[${i}]`).toBeNaN() : expect(Math.abs(a[i]! - v), `[${i}]`).toBeLessThanOrEqual(1e-5 * Math.max(1, Math.abs(v)))));
+    same(nt, rn);
+    same(st, rs);
+  });
+
+  it("does not warn about the contrasts of a location variable absent from the scale formula, as R", () => {
+    const f = clm("y ~ x1 + g", frame((v) => v), { scale: "~ x1", contrasts: { g: "contr.sum" } });
+    expect(f.warnings).toEqual(r.scaleContrasts!.warnings ?? []);
+    close([f.logLik], num(r.scaleContrasts!.logLik), 1e-8);
+  });
+
+  it("refuses a negative or fractional maxIter (clm) and maxit below 1 (polr), as multinom's maxit", () => {
+    const d = frame((v) => v);
+    for (const maxIter of [-1, 0.5]) expect(() => clm("y ~ x1 + g", d, { maxIter })).toThrow("'maxIter' must be a non-negative integer");
+    for (const maxit of [-1, 0, 0.5]) expect(() => polr("y ~ x1 + g", d, { maxit })).toThrow("'maxit' must be a positive integer");
+  });
+
+  it("gives NaN for loglin with a missing count, without a warning, as R's NA (experiments/check1351-p3b-loglinnaprobe1.txt; it was an error)", () => {
+    const t = { counts: [5, 3, NaN, 2, 6, 4, 7, 9], dim: [2, 2, 2], names: ["A", "B", "C"] };
+    const l = loglin(t, [["A", "B"], ["C"]]);
+    expect(l.df).toBe(3);
+    expect(Number.isNaN(l.lrt) && Number.isNaN(l.pearson)).toBe(true);
+    expect(l.fit.every(Number.isNaN)).toBe(true);
+    expect(l.warnings).toEqual([]);
+    expect(loglm("~ A*B + C", t).warnings).toEqual([]);
+    expect(() => loglin({ ...t, counts: [5, 3, -1, 2, 6, 4, 7, 9] }, [["A", "B"], ["C"]])).toThrow();
   });
 });

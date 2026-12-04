@@ -367,3 +367,117 @@ RqSummaryOptions.level (nid には効かない)、RqPredictOptions.level (type "
 - 順序・多項の 751 件 (BUG-reg-8 の候補の判断が先)、4 つ目の種。未着手の群 (10 節)。
 - 統合で判断: NEW-reg-28 の KNOWN は追従の関数の値を見ない (BUG-reg-7 を隠していた) ので、条件を絞るか。UNRESOLVED-reg-2 を外部の読み手に聞くか。
 - 差異 DB: NEW-reg-30〜35 の本文、D0401 (rq の tau・maxit)、D0999 (summary.rq)、NEW-reg-20 (predict.rq.interval) の追記。
+
+---
+
+# P3b の続き (4 体目 p3g、2026-12-04〜05、土台 e13b1358、docker は `p3g-*`、記録は `experiments/check1351-p3b-log.md` の 9 節から)
+
+## 12. 順序・多項 (polr・clm・multinom とその追従 17 関数) — 完了 (describe.skip を外した)
+
+### ケース数 (種 1351001〜05、+n は配列外の single・scaleHuge・scaleTiny・largeN)
+- `fuzz1351-regression-ordinal` 1705 件 (1001 → 4 種 1311 → 5 種): polr 40/40/39/38/40 +4、summary.polr 8/7/8/7/8 +3、vcov.polr 7/8/8/8/8 +3、anova.polr 8/8/7/7/7 +3、predict.polr 15/12/14/13/13 +3、confint.polr 20/24/23/22/23 +3、clm 61/61/61/62/60 +4、summary.clm 7/7/8/8/8 +3、vcov.clm 8/9/7/7/8 +3、anova.clm 11/11/10/12/11 +3、predict.clm 40/40/41/40/40 +3 (groups を直して配列を作り直した)、confint.clm 20/21/26/24/23 +3、nominal_test 8/8/7/8/8 +3、scale_test 7/8/8/7/8 +3、multinom 24/21/24/23/22 +4、summary.multinom 8/7/8/7/6 +3、vcov.multinom 7×5 +3、confint.multinom 12/12/11/11/12 +3、predict.multinom 9×5 +3、anova.multinom 8/6/8/6/7 +3。R は約 20 分 (confint.polr のプロファイルが重い)。
+- KNOWN 外の違い: 751 件 → 4 種で 0 (種 1351004 は仕分けの途中で足した: newBySetAll 126/61/41/37)。5 つ目の種 1351005 (と作り直した predict.clm の配列) で新しい種類 6 件 → 原因はすべて既知 (NEW-reg-34 の R の符号 −1 で最大の手前、NEW-reg-40 を predict.clm に、NEW-reg-48 の逆向き: R の当てはめ直しの失敗) で、KNOWN の条件を広げただけ (src の修正なし) → **0** (newBySet 0/0/0/0/0。2026-12-04 の決定「既知の原因なら新しくない」による。厳密に 6 つ目の種を足すなら統合で)。
+- 実験の直し: 追従の関数の当てはめを大域変数で (局所変数だと scale_test・nominal_test の当てはめ直しが失敗して全行 NA、
+  `check1351-p3b-scaletestprobe1.txt`)、追従の記録に R の当てはめの `dev` (逸脱度、clm は −2 logLik) を足した (R が最大の手前で
+  止まったかを追従でも確かめるため)。anova.clm の 2 つの当てはめの表の行名 (R の引数を deparse したもの) は比べない。
+  predict.polr の rowNames は newdata のあるときだけ渡す (試験の写し方の誤り)。
+
+### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p3b.test.ts` +10 件、R の値 `experiments/check1351-p3b-fixes8.{R,json}`、9 件は直す前のソースで落ちることを確かめた (1e12 の件は前から通る))
+20. **BUG-reg-8 polr** (統合の決定どおり R の規則に合わせた): R の polr は x1 = c + x を c = 1e10 まで残し 1e12 から落とす (残差がノルムの約 1e-11 倍が境目、
+    `check1351-p3b-rankprobe{1,2,3}.txt`)。rStats.js は lm の 1e-7 で落としていた → 許容 1e-11 に。さらに列を平均で中心化して当てはめ
+    (切片の役の閾値に centre·β を戻す、共分散は A C Aᵀ)、x1 = 1e8 + x でも最大まで (R 自身の当てはめは手前で止まる: 逸脱度 95.745 と 95.330)。
+    **TSDoc 変更**: PolrModel.theta (中心化した座標の説明)、PolrModel.centre (新、@internal)。
+21. **BUG-reg-8 clm**: R の clm は R の QR (平均を含むノルムに対し 1e-7) で判定し、x1 = 1e7 + x から落とす。rStats.js は平均の周りのノルムで
+    1e8 + x を残していた (意図的とコメントにあったが差異 DB に無い) → R と同じ判定に。TSDoc の変更なし (内部の independentColumns のコメント)。
+    multinom は変えていない (R は列を落とさない。1e8 + x は rStats.js も中心化して残す。定数・別名の列を落とすのは D0741: 下の「判断を」)。
+22. **clm の重み 0 の行**: R の fitted と predict (newdata なし) は重み 0 の行を除く (`check1351-p3b-clmw0probe1.txt`) → 同じに。**TSDoc 変更** (ClmResult.fittedValues)。
+23. **predict.clm の R の警告**: "se.fit and interval set to FALSE for type = 'class'" (class で seFit か interval)、"predictions from column
+    rank-deficient fit may be misleading" (位置の列に別名があり、newdata か class のとき。配列の 5 種で確かめた)。TSDoc の変更なし。
+24. **clm の scale・nominal の式に contrasts**: 位置の式だけの変数に "variable 'g' is absent, its contrast will be ignored" と警告していた (R は警告しない) → 出さない。
+25. **BUG-reg-9 predict.clm の cum.prob の区間**: R は確率の尺度の Wald (値 ∓ z se、[0, 1] を出ることがある)、rStats.js は logit の尺度だった
+    (`check1351-p3b-clmalias1.txt`、配列の 3 件) → R と同じに (prob の区間は logit のまま、R と同じ)。**TSDoc 変更** (ClmPredictResult.lwr1)。
+26. **nominal_test の推定できる列のない項**: R は行が NA、rStats.js は Df 0・LRT 0・p 1 → NA (NaN) に。scale_test は R も Df 0 の行を返すのでそのまま。
+27. **オプションの検査** (D0401 の種類、multinom の maxit と揃えた): clm の負・小数の maxIter、polr の 1 未満・小数の maxit はエラー
+    (R は受けて開始値を返すかすぐ止まる)。**TSDoc 変更** (ClmOptions.maxIter、PolrOptions.maxit)。
+28. **loglin の欠測** (統合の決定どおり R に合わせた): R の loglin・loglm は欠測のある表で統計量・当てはめ・母数が NA、df は普通、警告なし
+    (`check1351-p3b-loglinnaprobe1.txt`。負の度数は R もエラー、Inf は NA)。rStats.js の loglin はエラーだった → NaN (loglm と同じ)、
+    loglin・loglm とも欠測では "algorithm did not converge" を出さない。**TSDoc 変更** (loglin の説明)。NEW-reg-16 は消え、NEW-reg-21 は 1e300 付近だけに。
+
+### R の誤り・設計の違いと差異 DB の案 (試験の KNOWN に書いたもの。英文は試験の reason に)
+- **NEW-reg-34 の拡張** (r-inaccurate): R の polr・clm・multinom が最大の手前で止まる (逸脱度が rStats.js より大: 当てはめとすべての追従で `dev` で確かめる)。
+  clm の "step factor reduced below minimum" 等、polr の reltol 指定 (R の逸脱度が rStats.js 以上)。
+- **NEW-reg-35 の拡張** (r-fails): polr の追従でも、R の開始値の glm の失敗・"infinite or missing values in 'x'" (1e8 付近 + 外れ値)。
+- **NEW-reg-36** (design): clm の maxIter 0 は開始値での評価 (R は Newton を 1 歩)。日:「clm の maxIter 0 は開始値で評価する (R は 1 歩進む)」。
+- **NEW-reg-37** (design): maxIter で止まった clm (R か rStats.js) の点は歩みの道筋による (単純なモデルは一致、尺度の式・構造つき閾値・重みでは違う)。
+- **NEW-reg-38** (design): R の符号 1 (Hessian 特異) と 3 (固有値の比が大) は R の係数の尺度の Hessian で判断され列の尺度による (x1 × 2^-20)。
+  rStats.js は 2 の冪で割った列で判断し符号 0。追従では R の標準誤差 NA・プロファイル拒否。
+- **NEW-reg-39** (r-fails): clm に start を与えると R は開始値での対数尤度が有限でないと止まる ("Non-finite log-likelihood at starting value")。
+- **NEW-reg-40** (design): どちらの clm も収束しない (R の符号 −1・−2・−3、rStats.js の符号 ≠ 0、分離): 止まる点が違う。
+- **NEW-reg-41** (design): R の符号 1・−3 で対数尤度が一致 (確かめる): 最大が 1 点でなく係数は同じ最大の別の点。
+- **NEW-reg-43** (r-inaccurate): R の polr の共分散は optim の数値微分の Hessian (?optim)。rStats.js は解析的。相対 1e-5 ほど、1e-3 以内を確かめる。
+- **NEW-reg-44** (design): predict.clm の linear.predictor の外側の閾値は ±Infinity (R は ±1e5 − xβ。ordinal125 の試験と同じ)。ほかの値の一致を確かめる。
+- **NEW-reg-45** (r-fails): R のプロファイル・Wald 表が、別名の係数か NA の共分散 (R の尺度で符号 1) のある当てはめを拒む
+  ("Cannot profile model where standard errors are NA"、"anova table not available with non-finite values in vcov(object)"、polr の
+  "need at least two non-NA values to interpolate" ほか)。rStats.js は推定できる係数で返す。
+- **NEW-reg-46** (design): R の confint.clm は parm を無視して全行を返す (ヘルプに明記)。rStats.js の parm は行を選ぶ (選んだ行が R の同名の行と一致を確かめる)。
+  位置 < 1・小数・別名の名前はエラー (D0401 の種類)。polr の Wald の parm の別名もエラー。
+- **NEW-reg-47** (design): clm の Type I〜III 表と Wald 区間は全部が別名の項・係数の行を出さない (R は NA の行。ほかの行の一致を確かめる)。
+- **NEW-reg-48** (design): nominal_test・scale_test で項の当てはめ直しが失敗・未収束なら両方 NA の行、rStats.js は加えて警告 ("x1: Model failed to converge ...")、R は警告なし。
+- **NEW-reg-49** (r-inaccurate、glmConfint の D 項目と同じ種類): R の polr・clm のプロファイル区間は格子上のスプライン補間。rStats.js は厳密に解く。区間幅の 1e-3 以内を確かめる (実際 1e-5〜1e-4)。
+- **NEW-reg-50** (r-fails): R の predict.polr は別名で落とした列のある当てはめに newdata で "non-conformable arguments"。rStats.js は予測する。
+- 既存の項目を引いたもの: D0401 (multinom の maxit・decay、clm・polr の上の検査)、D0104 (polr の分離: R の数値 Hessian は平らな向きで無意味、
+  rStats.js は分散 > 1e6 か "did not converge")、D0741 (multinom の別名、追従も。decay > 0 では R のリッジが別名を識別する点を追記の案)、
+  D0743 (multinom の分離、追従も)、D0739・D0742 (multinom の R が手前で止まる: R の目的関数 = 逸脱度/2 が rStats.js 以上を確かめる)、
+  D0745 の種類 (polr の class: 上位 2 つの確率が相対 1e-5 以内の同点を R の max.col が乱数で割る)、NEW-reg-20 (scaleHuge の R の失敗)。
+
+### 未解明 (外部の読み手への依頼文 `experiments/check1351-p3-chatgpt-request.md` にまとめた。クリーンルームの決まりを先頭に。送るのはユーザー)
+- **UNRESOLVED-reg-3**: polr が列を落とす正確な境目 (約 1e-11。qr(X, tol = 1e-11) と x3 の境目の 2 例で違う。実験 3 回)。KNOWN にはしていない (配列は境目から遠い)。
+- **UNRESOLVED-reg-4**: clm の符号 3 と 1 の閾値 (条件数 3.3e7 で 0、3.6e8 で 3、2.6e12 で 1)。KNOWN は NEW-reg-38 (尺度による) で、閾値は推定していない。
+- 依頼文には前の担当の UNRESOLVED-reg-1 (rlm のケース重み) と UNRESOLVED-reg-2 (rq の rank 区間) も入れた。
+
+### 統合で判断を
+- **multinom の D0741 と「R の規則に合わせる」決定**: R の multinom は列を落とさない (定数・別名の列にも係数: 開始値 0 からの最小ノルムの分け方、
+  decay > 0 ではリッジで一意)。rStats.js は落として NaN (D0741)。決定どおりにするなら、行空間への射影 (最小ノルム) とリッジの母数化が要る (大きい変更)。今回は変えていない。
+- `briefs/check-1.35.1/coverage.json` が 00:20 に書き換わっている (problems に clmPredict と qcc)。私は `--no-write` だけで流している (p3e か統合の実行と思われる)。
+
+### exempt / fn-map
+なし / なし。`briefs/check-1.35.1/factors/regression.json` は clmPredict の groups を機械の値 [["newdata","type"]] に (predict.clm の警告の分岐。
+`--write-factors` は他の分野も書くので手で 1 行)。rqSummary の `"groupsEdited": true` はそのまま。
+
+### 既存の試験の期待値を変えた所
+- `test/ordinal125edge.test.ts`: 共通の値 1e8・1e15 の clm は「別名でない」→「別名 (x を落とす、rating ~ temp の当てはめ)」(根拠
+  `experiments/check1351-p3b-rankprobe1.txt`、`check1351-p3b-fixes8.json` の clm8。試験のコメントに記載)。等変性の確認は 1e3・1e4 で残した。
+- `test/fuzz1351-regression-loglin.test.ts`: NEW-reg-16 を削除、NEW-reg-21 の理由から欠測を外した (根拠 `check1351-p3b-loglinnaprobe1.txt`)。
+
+### 網羅 (`fuzz-coverage.mjs --no-write --from-experiments`、回帰の分野)
+- 関数 未照合 33、キー 141、値 122 (変わらず: 順序・多項は前から実験で数えていた)。組 未照合 41845 → 41838、3 個の組 22594 → 22639 (clmPredict に群が 1 つ増えて組の総数が 31102 → 31442)。
+
+### TSDoc を変えた所 (P6 の訳と索引: `node scripts/r-index.mjs` の作り直しが要る)
+PolrModel.theta、PolrModel.centre (新、@internal)、PolrOptions.maxit、ClmOptions.maxIter、ClmResult.fittedValues、ClmPredictResult.lwr1、loglin の説明。
+
+### 試験
+- FUZZ_FROM_EXPERIMENTS=1 で fuzz1351-regression-ordinal (1705 件、describe.skip を外した)・-loglin・-rq・-nls・-robust、check1351Fixes-p3b (31 件、+10) が通る。
+- 直した関数を使う既存の試験 (polr・clm・multinom・loglin・loglm・emmeans・ordinalProbData を使う test/*.test.ts の全部 48 ファイル 2510 件、
+  fuzz135-models・fuzz135-realdata を含む) が通る。tsc のエラー 0 (自分のファイル)。
+- 新しい回帰の試験 10 件のうち 9 件は、HEAD (e13b1358) のソースを一時ディレクトリに取り出して流し、落ちることを確かめた (1e12 の件は前から通る)。
+
+### 変更したファイル (4 体目)
+- src: `src/models/polr.ts` (許容 1e-11、中心化、maxit の検査、TSDoc)、`src/models/clm.ts` (別名の判定、重み 0 の行、predict の警告と cum.prob の区間、
+  scale・nominal の contrasts の警告、nominal_test の NA の行、maxIter の検査、TSDoc)、`src/models/loglin.ts` (欠測の度数、警告、TSDoc)。
+- 要因・配列: `briefs/check-1.35.1/factors/regression.json` (clmPredict の groups の 1 行)、`briefs/check-1.35.1/arrays/fuzz1351-regression-ordinal.json` (種 1351004・1351005)。
+- 実験: `experiments/fuzz1351-regression-ordinal.{R,json}` (大域変数の当てはめ、dev、配列)、写し `oracle/_fuzz1351-regression-ordinal.R`、
+  新 `experiments/check1351-p3b-{rankprobe1,rankprobe2,rankprobe3,clmw0probe1,scaletestprobe1,loglinnaprobe1,clmalias1}.{R,txt}`、
+  新 `experiments/check1351-p3b-fixes8.{R,json}`、新 `experiments/check1351-p3-chatgpt-request.md`。
+- 試験: `test/fuzz1351-regression-ordinal.test.ts` (KNOWN・写し方・describe)、`test/check1351Fixes-p3b.test.ts` (+10 件)、
+  `test/ordinal125edge.test.ts` (期待値の変更、上)、`test/fuzz1351-regression-loglin.test.ts` (KNOWN)。
+- 記録: `experiments/check1351-p3b-log.md` (9 節)、この報告 (12 節)。`scripts/`・`test/helpers/fuzz.ts`・`experiments/fuzz1351-lib.R` は変えていない。
+  作業中の `test/zz-p3g/` は消した。作業ツリーの p3e の変更 (qcc・mvt・smirnov・emmeans123edge・qccbt118Edge ほか) には触っていない。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+- regression-ordinal (MASS・ordinal・nnet、約 20 分、5 種)。regression-loglin は前のまま (MASS、数秒)。
+
+### 残り
+- 未着手の群: gee (6)、glmnet (4)、tobit・betareg (7)、BTm・countsToBinomial・qvcalc・worstErrors (5)、mle (4)、aov の道具 (7)。
+  mle は要因の表を見た (control.* の不正な水準が多く、`error` の印と forbidden を要因の表に足す必要がある。SANN は乱数で exempt の候補)。
+- 差異 DB: NEW-reg-34・35・20 の追記、NEW-reg-36〜50 の本文 (英日)、D0401・D0104・D0741 (decay の追記)・D0743・D0745 への追記。
+- 統合で判断: multinom の D0741 (上)、6 つ目の種を足すか、UNRESOLVED-reg-1〜4 の依頼文の送付。

@@ -76,6 +76,48 @@ FZ_ARRAYS <- list(
           "@weightsExtreme" = c("no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no"),
           "@weightsFrac" = c("no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no"),
           "@singular" = c("no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 1271L, seeds = c(2072268760L, 1359365943L, 1187038107L, 1939527453L, 1048205631L, 1543053326L, 289610303L, 535969556L, 1507051889L, 547631340L, 96930410L, 1123693890L, 2061141752L, 1408992710L, 255055612L, 334626226L, 743317653L, 421309528L, 1541889098L, 1360715390L, 810700138L, 1638324998L, 2027763806L, 600818555L, 1893257547L, 822814079L, 801385864L, 324622860L, 187464671L, 1157744467L, 71775867L, 1471464162L, 1356466865L, 1458331639L, 1520858533L, 1852265545L, 795338598L, 1075988740L), rows = data.frame(
+          "method" = c("probit", "default", "logistic", "cloglog", "loglog", "cauchit", "logistic", "cauchit", "cloglog", "loglog", "probit", "default", "cloglog", "probit", "logistic", "default", "loglog", "cloglog", "logistic", "cauchit", "default", "probit", "cauchit", "loglog", "cloglog", "probit", "default", "cauchit", "logistic", "default", "loglog", "logistic", "cloglog", "cauchit", "loglog", "probit", "default", "logistic"),
+          "weights" = c("string", "given", "given", "string", "default", "default", "string", "given", "string", "given", "default", "given", "default", "given", "string", "string", "string", "given", "default", "string", "default", "string", "string", "given", "given", "given", "given", "default", "default", "default", "default", "string", "default", "given", "string", "default", "string", "given"),
+          "offset" = c("given", "default", "given", "default", "given", "default", "default", "given", "given", "default", "default", "default", "given", "given", "given", "default", "default", "given", "default", "given", "given", "default", "default", "given", "default", "default", "given", "given", "given", "default", "default", "default", "default", "default", "given", "given", "given", "default"),
+          "start" = c("default", "default", "given", "given", "default", "given", "default", "default", "given", "given", "default", "given", "default", "given", "default", "default", "given", "default", "default", "given", "given", "given", "given", "default", "default", "default", "default", "given", "default", "default", "given", "default", "default", "default", "given", "given", "default", "given"),
+          "contrasts" = c("given", "default", "default", "given", "given", "default", "default", "given", "given", "given", "default", "given", "default", "given", "given", "default", "default", "given", "given", "default", "default", "given", "default", "default", "given", "given", "default", "given", "given", "default", "given", "default", "given", "default", "given", "given", "default", "given"),
+          "levels" = c("default", "given", "default", "given", "given", "default", "default", "given", "given", "default", "given", "default", "default", "given", "default", "given", "default", "default", "given", "given", "default", "given", "default", "default", "default", "default", "default", "given", "default", "given", "default", "default", "given", "default", "default", "given", "given", "given"),
+          "maxit" = c("0", "<0", "(0,1)", ">=1", "default", "default", ">=1", "(0,1)", "<0", "0", "0", "<0", "(0,1)", ">=1", "default", ">=1", "(0,1)", "default", "<0", ">=1", ">=1", "default", "0", "<0", "default", "(0,1)", "0", "<0", "0", "(0,1)", ">=1", "<0", "0", ">=1", "(0,1)", "<0", "default", "0"),
+          "reltol" = c("default", ">=1e-8", "<1e-8", ">=1e-8", "<1e-8", "default", "default", ">=1e-8", "<1e-8", "<1e-8", ">=1e-8", "default", "default", "default", ">=1e-8", "<1e-8", ">=1e-8", "<1e-8", "<1e-8", "<1e-8", ">=1e-8", "<1e-8", ">=1e-8", "default", "<1e-8", "default", "<1e-8", ">=1e-8", "<1e-8", "default", "<1e-8", "<1e-8", "<1e-8", "default", "default", "<1e-8", "<1e-8", "default"),
+          "@na" = c("yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "no", "no", "yes", "no"),
+          "@ties" = c("no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "yes"),
+          "@constant" = c("no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "no"),
+          "@pow2" = c("no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes"),
+          "@offset" = c("yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no"),
+          "@outlier" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no"),
+          "@weights0" = c("no", "yes", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes"),
+          "@weightsExtreme" = c("yes", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no"),
+          "@weightsFrac" = c("no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no"),
+          "@singular" = c("no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 1271L, seeds = c(1453228380L, 1742459931L, 346344905L, 764314033L, 260519199L, 1947199308L, 384624910L, 853421586L, 1919763031L, 904202399L, 1963625670L, 1587101964L, 834281521L, 616730589L, 1854569531L, 707949236L, 488594353L, 82859962L, 244636966L, 1617355632L, 559701166L, 252485002L, 2004501506L, 1604227641L, 719558260L, 1178756872L, 1709923544L, 1751921044L, 643104426L, 701379471L, 1871539331L, 1451651143L, 1773621735L, 5127315L, 1996344614L, 442328755L, 2055443614L, 1320472028L, 898846266L, 1633417471L), rows = data.frame(
+          "method" = c("cauchit", "logistic", "probit", "loglog", "default", "cloglog", "logistic", "probit", "loglog", "cloglog", "default", "cauchit", "default", "cauchit", "loglog", "probit", "cloglog", "logistic", "probit", "probit", "loglog", "cauchit", "logistic", "default", "probit", "cauchit", "cloglog", "logistic", "default", "cloglog", "loglog", "probit", "logistic", "logistic", "cloglog", "loglog", "default", "cloglog", "loglog", "cauchit"),
+          "weights" = c("given", "string", "given", "string", "default", "default", "string", "given", "given", "string", "given", "default", "string", "default", "given", "string", "given", "given", "given", "string", "default", "string", "default", "given", "default", "string", "string", "given", "string", "default", "given", "default", "given", "default", "string", "string", "default", "given", "default", "given"),
+          "offset" = c("given", "default", "default", "given", "default", "given", "given", "default", "given", "default", "given", "default", "default", "given", "default", "given", "given", "default", "given", "default", "default", "default", "default", "default", "given", "given", "default", "given", "given", "default", "default", "default", "given", "given", "given", "default", "given", "default", "given", "default"),
+          "start" = c("default", "given", "default", "given", "default", "given", "default", "given", "default", "default", "given", "given", "given", "default", "default", "default", "default", "given", "given", "given", "default", "default", "given", "default", "given", "default", "default", "default", "default", "default", "default", "default", "given", "default", "given", "default", "given", "default", "default", "given"),
+          "contrasts" = c("default", "given", "default", "given", "given", "default", "default", "given", "given", "default", "default", "default", "given", "given", "default", "given", "given", "default", "given", "given", "default", "given", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "given", "given", "default", "given", "default"),
+          "levels" = c("given", "default", "given", "default", "default", "given", "given", "default", "given", "given", "default", "given", "given", "default", "default", "given", "default", "given", "given", "default", "default", "default", "default", "default", "given", "given", "given", "given", "given", "default", "given", "default", "given", "given", "default", "given", "given", "given", "given", "default"),
+          "maxit" = c("default", "0", "(0,1)", ">=1", "<0", "<0", ">=1", "(0,1)", "default", "0", "0", ">=1", "default", "(0,1)", "<0", "<0", "default", "0", ">=1", "(0,1)", "0", "<0", "default", ">=1", "0", "0", ">=1", "(0,1)", "(0,1)", "(0,1)", "default", "default", "<0", "default", "default", "(0,1)", ">=1", "(0,1)", "0", ">=1"),
+          "reltol" = c(">=1e-8", "<1e-8", "default", "default", ">=1e-8", "<1e-8", "<1e-8", "default", ">=1e-8", ">=1e-8", ">=1e-8", "default", "<1e-8", ">=1e-8", "default", ">=1e-8", "default", "default", "<1e-8", "<1e-8", "<1e-8", "<1e-8", ">=1e-8", ">=1e-8", "default", "default", "default", "default", "default", "<1e-8", "<1e-8", ">=1e-8", "<1e-8", "<1e-8", ">=1e-8", ">=1e-8", ">=1e-8", "<1e-8", ">=1e-8", "default"),
+          "@na" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no"),
+          "@ties" = c("no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no"),
+          "@constant" = c("no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "no"),
+          "@pow2" = c("no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no"),
+          "@outlier" = c("yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes"),
+          "@weights0" = c("no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes"),
+          "@weightsExtreme" = c("yes", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no"),
+          "@weightsFrac" = c("no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@singular" = c("no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "summary.polr" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -107,6 +149,24 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "no", "no"),
           "@offset" = c("yes", "no", "yes", "no", "no", "yes", "no", "yes"),
           "@outlier" = c("no", "no", "yes", "yes", "no", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(1141455898L, 1146446782L, 2030044121L, 1076354470L, 1988157688L, 2132095180L, 538246650L), rows = data.frame(
+          "@na" = c("yes", "no", "no", "yes", "yes", "yes", "no"),
+          "@ties" = c("no", "no", "yes", "yes", "no", "no", "yes"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "yes", "no"),
+          "@smallN" = c("yes", "no", "no", "yes", "yes", "no", "yes"),
+          "@pow2" = c("yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "no", "yes", "yes"),
+          "@outlier" = c("yes", "no", "yes", "no", "no", "no", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 82L, seeds = c(1908202567L, 804831783L, 1575240115L, 332057655L, 2144079633L, 1393314414L, 309447284L, 1002770764L), rows = data.frame(
+          "@na" = c("yes", "no", "yes", "no", "yes", "yes", "no", "no"),
+          "@ties" = c("no", "no", "yes", "yes", "no", "yes", "yes", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "no", "yes"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes"),
+          "@pow2" = c("no", "yes", "no", "yes", "no", "yes", "no", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes"),
+          "@outlier" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "vcov.polr" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -138,6 +198,24 @@ FZ_ARRAYS <- list(
           "@pow2" = c("no", "yes", "yes", "no", "no", "no", "yes", "yes"),
           "@offset" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes"),
           "@outlier" = c("no", "no", "yes", "yes", "no", "yes", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(1637420638L, 186201975L, 724978226L, 1328003709L, 1770557480L, 1647604203L, 1713683240L, 827053399L), rows = data.frame(
+          "@na" = c("no", "yes", "yes", "no", "yes", "yes", "no", "no"),
+          "@ties" = c("no", "yes", "no", "yes", "no", "no", "yes", "no"),
+          "@constant" = c("yes", "no", "yes", "no", "no", "no", "no", "yes"),
+          "@smallN" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes"),
+          "@pow2" = c("yes", "no", "no", "yes", "no", "yes", "no", "yes"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "yes", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 82L, seeds = c(1788651676L, 146928994L, 439596335L, 2089977156L, 1550615653L, 1593806956L, 157165926L, 1515326638L), rows = data.frame(
+          "@na" = c("yes", "no", "yes", "no", "yes", "no", "no", "no"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "yes", "no", "no"),
+          "@smallN" = c("no", "yes", "no", "yes", "yes", "no", "yes", "yes"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "yes", "no", "no"),
+          "@outlier" = c("no", "no", "yes", "yes", "no", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "anova.polr" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -169,6 +247,24 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "yes", "no", "yes", "no", "no"),
           "@offset" = c("yes", "no", "no", "yes", "no", "yes", "no"),
           "@outlier" = c("no", "no", "yes", "yes", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(1179724572L, 682754948L, 1232660802L, 1495413062L, 1477581980L, 1792797445L, 1714259279L), rows = data.frame(
+          "@na" = c("yes", "no", "no", "yes", "yes", "yes", "no"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "yes", "yes"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "no"),
+          "@smallN" = c("no", "yes", "no", "yes", "no", "yes", "yes"),
+          "@pow2" = c("no", "no", "yes", "yes", "yes", "no", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "no", "yes"),
+          "@outlier" = c("yes", "no", "yes", "no", "no", "yes", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 82L, seeds = c(2118800977L, 1138404414L, 1581713832L, 1820865301L, 90152871L, 2070246333L, 235297107L), rows = data.frame(
+          "@na" = c("yes", "no", "yes", "no", "no", "no", "yes"),
+          "@ties" = c("no", "yes", "no", "yes", "no", "yes", "yes"),
+          "@constant" = c("yes", "no", "no", "no", "yes", "no", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "yes", "no", "no"),
+          "@pow2" = c("yes", "yes", "no", "no", "no", "no", "no"),
+          "@offset" = c("yes", "no", "yes", "no", "no", "yes", "no"),
+          "@outlier" = c("no", "yes", "yes", "no", "no", "yes", "yes"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "predict.polr" = list(
     factors = c("newdata", "rowNames", "type", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -211,6 +307,30 @@ FZ_ARRAYS <- list(
           "@pow2" = c("no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no"),
           "@offset" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no"),
           "@outlier" = c("no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 264L, seeds = c(282490900L, 475303317L, 424478328L, 1279161189L, 2115248673L, 1405860815L, 1487818431L, 1012012255L, 1056716087L, 1035245232L, 1359327536L, 1291401572L, 1401000145L), rows = data.frame(
+          "newdata" = c("given", "default", "given", "default", "given", "default", "default", "given", "default", "given", "given", "default", "default"),
+          "rowNames" = c("given", "default", "default", "given", "default", "given", "default", "given", "given", "given", "default", "default", "default"),
+          "type" = c("default", "probs", "class", "class", "default", "probs", "probs", "class", "default", "probs", "probs", "default", "class"),
+          "@na" = c("yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "yes"),
+          "@ties" = c("no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes"),
+          "@smallN" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no"),
+          "@offset" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "yes"),
+          "@outlier" = c("yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 264L, seeds = c(1071773616L, 1394673139L, 1971402088L, 681335457L, 589063102L, 1388743392L, 1568764832L, 1763957708L, 2093584840L, 1006133408L, 1862282316L, 553480720L, 329231606L), rows = data.frame(
+          "newdata" = c("default", "given", "given", "default", "given", "default", "given", "default", "default", "given", "given", "given", "default"),
+          "rowNames" = c("given", "default", "given", "default", "given", "default", "default", "given", "given", "default", "default", "given", "default"),
+          "type" = c("probs", "default", "class", "class", "probs", "probs", "default", "default", "class", "class", "probs", "default", "default"),
+          "@na" = c("no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes"),
+          "@smallN" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no", "no"),
+          "@outlier" = c("no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "confint.polr" = list(
     factors = c("method", "level", "parm", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -254,6 +374,30 @@ FZ_ARRAYS <- list(
           "@pow2" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "no"),
           "@offset" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no"),
           "@outlier" = c("no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 276L, seeds = c(1688780217L, 602819473L, 400949020L, 227088593L, 2031660875L, 1637972555L, 1851546462L, 2040264776L, 738891815L, 2055021023L, 1913789754L, 1333589040L, 520443781L, 54500422L, 897944750L, 1094084541L, 315171518L, 892516649L, 1702588549L, 481781287L, 886787574L, 1541467423L), rows = data.frame(
+          "method" = c("wald", "profile", "default", "default", "profile", "wald", "profile", "wald", "default", "default", "profile", "profile", "wald", "wald", "default", "wald", "default", "wald", "default", "default", "default", "default"),
+          "level" = c("0.9..0.98", "<0.9", ">=0.98", "default", ">=0.98", "default", "0.9..0.98", "<0.9", "0.9..0.98", ">=0.98", "default", "<0.9", ">=0.98", "default", "<0.9", "default", "0.9..0.98", "0.9..0.98", ">=0.98", "default", "default", "default"),
+          "parm" = c("given", "string", ">=1", "default", "given", "default", "string", ">=1", "string", "given", ">=1", "default", "string", "string", "given", "given", "default", ">=1", "default", "<0", "0", "(0,1)"),
+          "@na" = c("yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no"),
+          "@smallN" = c("no", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@pow2" = c("no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no"),
+          "@outlier" = c("yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 276L, seeds = c(514208666L, 1254930674L, 329831193L, 992748184L, 854555227L, 503841506L, 883401025L, 161581589L, 1394343319L, 1485556537L, 1099827471L, 1379058498L, 918613101L, 252307815L, 858745036L, 323388627L, 1742293732L, 1783761080L, 705245903L, 678806770L, 1520295391L, 493343399L, 2015164936L), rows = data.frame(
+          "method" = c("default", "wald", "profile", "default", "profile", "wald", "wald", "default", "wald", "default", "profile", "profile", "profile", "default", "wald", "profile", "default", "default", "default", "profile", "default", "default", "default"),
+          "level" = c("default", "<0.9", ">=0.98", "0.9..0.98", ">=0.98", "0.9..0.98", "default", "<0.9", ">=0.98", "default", "<0.9", "default", "0.9..0.98", ">=0.98", "<0.9", "default", ">=0.98", "0.9..0.98", "0.9..0.98", "<0.9", "default", "default", "default"),
+          "parm" = c(">=1", "string", "default", "given", "default", "given", ">=1", "string", ">=1", "default", "given", "string", ">=1", "given", "default", "given", "string", "string", "default", ">=1", "<0", "0", "(0,1)"),
+          "@na" = c("no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no"),
+          "@ties" = c("yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no"),
+          "@constant" = c("no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no"),
+          "@smallN" = c("no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no"),
+          "@pow2" = c("no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no"),
+          "@outlier" = c("yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "clm" = list(
     factors = c("scale", "nominal", "link", "threshold", "weights", "start", "contrasts", "levels", "maxIter", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"),
@@ -328,6 +472,50 @@ FZ_ARRAYS <- list(
           "@weightsExtreme" = c("yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no"),
           "@weightsFrac" = c("no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "yes"),
           "@singular" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 1721L, seeds = c(1256333026L, 830577468L, 1305139086L, 1529049377L, 1443522360L, 546991617L, 326087989L, 1844411591L, 340730821L, 1298449049L, 1587472620L, 1917441398L, 1337544904L, 1898849729L, 1229442528L, 1437490799L, 715055920L, 1925884200L, 2022446635L, 1549173442L, 2044205494L, 979787151L, 1267043821L, 809274143L, 1850964293L, 2016139471L, 1181239431L, 1050045989L, 1538322058L, 1871418640L, 781603599L, 1658796621L, 242502572L, 60772777L, 632628948L, 1878007484L, 1694851674L, 1177617657L, 1104591693L, 1056474155L, 1833553711L, 1815389361L, 501757212L, 2011182912L, 1737448106L, 885613681L, 1064149022L, 1915971416L, 1919547243L, 125163810L, 1058123837L, 2027553848L, 1855495621L, 2007632556L, 986111003L, 48266304L, 1822807794L, 1754550178L, 1693351443L, 135173516L, 1865446742L, 967162380L), rows = data.frame(
+          "scale" = c("default", "string", "string", "default", "default", "string", "string", "default", "default", "string", "string", "string", "default", "default", "default", "default", "default", "string", "default", "string", "string", "default", "string", "string", "default", "string", "string", "default", "string", "string", "default", "string", "string", "default", "default", "default", "default", "default", "default", "string", "default", "string", "string", "default", "string", "default", "string", "string", "string", "string", "default", "string", "default", "string", "default", "string", "string", "string", "default", "default", "string", "default"),
+          "nominal" = c("string", "default", "default", "string", "default", "string", "default", "string", "string", "default", "default", "default", "string", "default", "string", "default", "string", "default", "string", "default", "default", "string", "string", "default", "string", "string", "default", "string", "string", "string", "string", "string", "default", "string", "default", "default", "default", "string", "string", "string", "string", "string", "default", "default", "string", "default", "default", "default", "string", "string", "default", "string", "default", "string", "string", "default", "string", "default", "default", "default", "default", "string"),
+          "link" = c("probit", "cloglog", "loglog", "cauchit", "logit", "default", "logit", "cloglog", "loglog", "cauchit", "default", "probit", "logit", "default", "cauchit", "default", "probit", "probit", "loglog", "cloglog", "cauchit", "cloglog", "logit", "loglog", "loglog", "logit", "cloglog", "default", "cloglog", "cauchit", "probit", "loglog", "default", "default", "logit", "probit", "cloglog", "cauchit", "cauchit", "probit", "default", "cauchit", "loglog", "logit", "probit", "cloglog", "logit", "loglog", "cauchit", "default", "logit", "logit", "cauchit", "loglog", "default", "probit", "cloglog", "cloglog", "probit", "loglog", "cauchit", "default"),
+          "threshold" = c("default", "symmetric", "equidistant", "flexible", "symmetric2", "symmetric2", "default", "symmetric", "equidistant", "flexible", "symmetric2", "default", "equidistant", "symmetric", "flexible", "equidistant", "symmetric", "symmetric2", "flexible", "default", "default", "symmetric2", "symmetric", "symmetric", "symmetric2", "flexible", "equidistant", "flexible", "equidistant", "symmetric2", "flexible", "default", "default", "symmetric", "symmetric2", "equidistant", "flexible", "equidistant", "symmetric", "flexible", "flexible", "equidistant", "symmetric", "default", "symmetric2", "flexible", "symmetric", "flexible", "default", "default", "equidistant", "flexible", "symmetric", "symmetric2", "equidistant", "equidistant", "symmetric2", "default", "symmetric", "default", "symmetric2", "symmetric2"),
+          "weights" = c("string", "given", "given", "default", "string", "given", "string", "default", "string", "given", "given", "default", "given", "string", "string", "string", "given", "given", "string", "string", "given", "string", "default", "given", "default", "given", "given", "default", "default", "string", "string", "default", "given", "string", "string", "given", "given", "given", "default", "default", "default", "given", "given", "given", "string", "given", "default", "string", "string", "string", "given", "string", "given", "string", "default", "given", "default", "given", "string", "given", "given", "string"),
+          "start" = c("default", "given", "default", "default", "given", "given", "default", "default", "given", "given", "default", "given", "default", "given", "given", "default", "given", "default", "default", "default", "default", "given", "given", "given", "given", "given", "default", "default", "given", "default", "given", "default", "given", "default", "default", "default", "default", "default", "given", "default", "given", "given", "default", "given", "given", "given", "default", "given", "given", "default", "given", "default", "default", "default", "given", "given", "default", "given", "default", "given", "given", "given"),
+          "contrasts" = c("given", "default", "default", "given", "given", "default", "default", "given", "given", "default", "given", "default", "default", "given", "given", "default", "given", "default", "given", "default", "default", "given", "default", "default", "default", "default", "given", "given", "given", "default", "given", "default", "default", "given", "given", "default", "default", "default", "default", "default", "default", "default", "default", "given", "given", "default", "default", "given", "default", "default", "default", "default", "default", "default", "given", "default", "given", "default", "default", "default", "default", "given"),
+          "levels" = c("given", "default", "given", "default", "default", "given", "default", "given", "default", "given", "default", "default", "given", "default", "default", "given", "given", "default", "default", "default", "given", "given", "given", "given", "default", "default", "given", "given", "given", "default", "given", "given", "given", "given", "given", "default", "default", "default", "default", "default", "default", "default", "default", "default", "default", "default", "default", "given", "default", "default", "given", "default", "given", "default", "given", "given", "default", "default", "default", "given", "default", "default"),
+          "maxIter" = c(">=1", "(0,1)", "0", "default", "<0", "default", "<0", "(0,1)", "0", ">=1", ">=1", "0", "default", "default", "<0", "(0,1)", "<0", "(0,1)", "(0,1)", "default", "0", "0", ">=1", "<0", ">=1", "0", "<0", "<0", ">=1", "(0,1)", "default", "default", "(0,1)", "0", "(0,1)", "default", "0", ">=1", "(0,1)", "<0", "<0", "default", "<0", "default", ">=1", "default", ">=1", "(0,1)", "0", "default", "(0,1)", "0", "<0", ">=1", ">=1", "(0,1)", ">=1", "<0", "0", "default", ">=1", "0"),
+          "@na" = c("no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "no"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes"),
+          "@smallN" = c("yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "no"),
+          "@pow2" = c("yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "no"),
+          "@offset" = c("yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "yes"),
+          "@outlier" = c("yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no"),
+          "@weights0" = c("no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes"),
+          "@weightsExtreme" = c("yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no"),
+          "@weightsFrac" = c("no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no", "no"),
+          "@singular" = c("no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 1721L, seeds = c(694748503L, 1052139369L, 626808836L, 1631137471L, 1662626194L, 1235914255L, 1304474285L, 2030944590L, 874624790L, 251577784L, 1491618628L, 898955236L, 1633524887L, 1409734051L, 521450795L, 707241976L, 418946393L, 1394406942L, 1315794989L, 266743162L, 1168927969L, 1386243758L, 275764318L, 1439475249L, 2019826285L, 324494848L, 1275589835L, 498476928L, 874540930L, 281724852L, 1265239558L, 1035082682L, 710934782L, 796729509L, 486037694L, 746384234L, 1661990099L, 345544361L, 1018107060L, 227050358L, 376087558L, 1932495823L, 1425429350L, 884791552L, 1411253541L, 1177066312L, 1473023774L, 327327320L, 2051109944L, 102673177L, 1238674070L, 209635254L, 2021322165L, 1785251137L, 1202084524L, 724430005L, 1992617039L, 1052031610L, 2107293693L, 2131521584L), rows = data.frame(
+          "scale" = c("string", "default", "string", "default", "string", "default", "string", "default", "default", "default", "string", "default", "default", "string", "default", "string", "default", "string", "string", "default", "string", "string", "default", "string", "default", "default", "string", "string", "string", "string", "string", "default", "string", "default", "default", "default", "string", "default", "default", "default", "default", "string", "string", "string", "default", "default", "default", "default", "default", "string", "default", "default", "default", "string", "default", "default", "default", "string", "default", "string"),
+          "nominal" = c("string", "default", "string", "default", "default", "string", "string", "default", "default", "default", "string", "default", "default", "string", "string", "default", "default", "string", "string", "default", "string", "string", "default", "string", "string", "default", "default", "string", "default", "default", "string", "default", "default", "default", "default", "string", "string", "default", "string", "string", "string", "string", "default", "string", "default", "default", "string", "string", "default", "string", "string", "default", "string", "string", "default", "string", "default", "default", "string", "string"),
+          "link" = c("logit", "probit", "cauchit", "default", "loglog", "cloglog", "default", "loglog", "cloglog", "cauchit", "probit", "logit", "probit", "logit", "loglog", "cloglog", "default", "loglog", "cauchit", "cauchit", "cloglog", "probit", "logit", "default", "default", "loglog", "probit", "cauchit", "logit", "cloglog", "cauchit", "loglog", "cloglog", "default", "probit", "cloglog", "logit", "logit", "probit", "probit", "cloglog", "logit", "loglog", "cauchit", "loglog", "default", "default", "cauchit", "cloglog", "cloglog", "loglog", "logit", "cauchit", "default", "cauchit", "loglog", "default", "logit", "probit", "probit"),
+          "threshold" = c("equidistant", "flexible", "symmetric", "default", "symmetric2", "flexible", "default", "symmetric2", "equidistant", "symmetric", "flexible", "symmetric2", "symmetric2", "symmetric", "equidistant", "default", "equidistant", "default", "equidistant", "flexible", "symmetric2", "default", "default", "flexible", "symmetric", "flexible", "symmetric", "default", "flexible", "symmetric", "symmetric2", "symmetric", "equidistant", "symmetric2", "equidistant", "symmetric2", "flexible", "symmetric2", "equidistant", "symmetric", "default", "default", "symmetric", "default", "equidistant", "equidistant", "flexible", "equidistant", "symmetric", "flexible", "flexible", "equidistant", "flexible", "symmetric", "symmetric2", "default", "symmetric2", "symmetric", "default", "symmetric2"),
+          "weights" = c("string", "given", "string", "given", "default", "given", "string", "string", "default", "given", "string", "given", "given", "default", "given", "string", "default", "given", "string", "default", "given", "default", "given", "string", "given", "string", "string", "given", "string", "string", "given", "given", "given", "given", "default", "default", "given", "string", "string", "given", "given", "default", "default", "default", "given", "default", "given", "given", "string", "default", "string", "default", "string", "given", "given", "given", "string", "given", "string", "default"),
+          "start" = c("default", "given", "default", "default", "given", "given", "given", "default", "default", "given", "default", "default", "default", "given", "given", "given", "given", "default", "given", "default", "default", "given", "given", "default", "given", "given", "given", "default", "given", "default", "given", "given", "given", "default", "default", "given", "default", "given", "given", "default", "default", "default", "default", "given", "default", "default", "given", "default", "given", "default", "default", "given", "given", "default", "default", "given", "given", "default", "default", "given"),
+          "contrasts" = c("default", "given", "default", "given", "given", "default", "default", "default", "given", "given", "given", "given", "default", "default", "default", "given", "given", "given", "default", "given", "default", "default", "given", "default", "default", "default", "default", "default", "default", "default", "given", "given", "given", "given", "given", "given", "given", "default", "default", "given", "given", "default", "given", "default", "given", "given", "default", "default", "given", "default", "default", "given", "default", "given", "given", "given", "given", "default", "default", "given"),
+          "levels" = c("default", "given", "default", "given", "given", "default", "default", "default", "given", "given", "given", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "default", "default", "default", "given", "default", "given", "given", "default", "given", "default", "default", "default", "default", "default", "given", "default", "default", "default", "given", "given", "default", "default", "given", "given", "given", "given", "default", "given", "default", "default", "given", "default", "default", "default", "given", "default", "given", "given", "default"),
+          "maxIter" = c(">=1", "<0", "0", "default", "(0,1)", "(0,1)", "default", "<0", ">=1", "0", "(0,1)", "<0", ">=1", "<0", "default", ">=1", "0", ">=1", "(0,1)", "default", "0", "0", "0", ">=1", "<0", "0", "default", "<0", "(0,1)", "(0,1)", ">=1", ">=1", "<0", "(0,1)", "default", "default", "default", ">=1", ">=1", "0", "default", "(0,1)", "(0,1)", "default", "default", "0", ">=1", ">=1", "0", "<0", "0", "default", "<0", "<0", "(0,1)", "<0", "(0,1)", "0", "<0", "(0,1)"),
+          "@na" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "yes"),
+          "@ties" = c("no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no"),
+          "@constant" = c("yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes"),
+          "@smallN" = c("no", "yes", "yes", "yes", "no", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes"),
+          "@pow2" = c("no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes"),
+          "@offset" = c("no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "yes"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no"),
+          "@weights0" = c("yes", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no"),
+          "@weightsExtreme" = c("no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no"),
+          "@weightsFrac" = c("no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no"),
+          "@singular" = c("no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "summary.clm" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -359,6 +547,24 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "yes", "no", "yes", "no", "no", "no"),
           "@offset" = c("yes", "no", "yes", "no", "no", "yes", "no", "no"),
           "@outlier" = c("yes", "no", "no", "no", "yes", "yes", "no", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(315612153L, 747998443L, 1483020009L, 1575346037L, 599981831L, 1772630474L, 937772005L, 254188709L), rows = data.frame(
+          "@na" = c("yes", "no", "no", "yes", "no", "yes", "yes", "yes"),
+          "@ties" = c("no", "yes", "no", "no", "yes", "yes", "no", "no"),
+          "@constant" = c("no", "no", "yes", "yes", "no", "no", "no", "yes"),
+          "@smallN" = c("no", "yes", "yes", "yes", "no", "no", "yes", "no"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "no", "no"),
+          "@offset" = c("yes", "no", "yes", "no", "yes", "no", "no", "no"),
+          "@outlier" = c("no", "yes", "no", "no", "yes", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 82L, seeds = c(887820362L, 1381546389L, 1795705441L, 569644910L, 813274133L, 33425113L, 794003883L, 1943491817L), rows = data.frame(
+          "@na" = c("yes", "no", "no", "yes", "no", "yes", "no", "no"),
+          "@ties" = c("no", "no", "yes", "yes", "no", "no", "yes", "no"),
+          "@constant" = c("yes", "no", "no", "no", "yes", "yes", "no", "no"),
+          "@smallN" = c("yes", "no", "yes", "no", "no", "no", "yes", "yes"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no"),
+          "@offset" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "no", "yes", "yes"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "vcov.clm" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -390,6 +596,24 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "yes"),
           "@offset" = c("no", "no", "yes", "yes", "yes", "yes", "no"),
           "@outlier" = c("yes", "no", "no", "yes", "yes", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(1014114226L, 1367566010L, 1926042636L, 339377975L, 2030126268L, 1755816470L, 539226392L), rows = data.frame(
+          "@na" = c("no", "yes", "yes", "no", "yes", "no", "no"),
+          "@ties" = c("yes", "no", "yes", "no", "no", "yes", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "yes"),
+          "@smallN" = c("no", "yes", "no", "yes", "no", "yes", "no"),
+          "@pow2" = c("no", "yes", "yes", "no", "no", "no", "yes"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "no"),
+          "@outlier" = c("no", "no", "yes", "yes", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 82L, seeds = c(147751480L, 10347833L, 1206211600L, 80901479L, 1052671957L, 114537007L, 2052138688L, 1329328345L), rows = data.frame(
+          "@na" = c("yes", "no", "no", "no", "yes", "yes", "yes", "yes"),
+          "@ties" = c("no", "yes", "no", "no", "yes", "no", "no", "yes"),
+          "@constant" = c("no", "no", "yes", "yes", "no", "no", "yes", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes"),
+          "@pow2" = c("no", "yes", "yes", "no", "no", "no", "yes", "no"),
+          "@offset" = c("no", "yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@outlier" = c("no", "yes", "no", "no", "yes", "yes", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "anova.clm" = list(
     factors = c("form", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -424,6 +648,26 @@ FZ_ARRAYS <- list(
           "@pow2" = c("no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no"),
           "@offset" = c("yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes"),
           "@outlier" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 138L, seeds = c(1307976203L, 284201588L, 1152392897L, 446924936L, 1735512351L, 107741155L, 1485681856L, 2079111123L, 582933558L, 500717123L, 1103216532L, 499785828L), rows = data.frame(
+          "form" = c("I", "default", "II", "III", "II", "default", "I", "III", "III", "II", "I", "default"),
+          "@na" = c("no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "yes"),
+          "@ties" = c("yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no"),
+          "@smallN" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes"),
+          "@pow2" = c("yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes"),
+          "@offset" = c("no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes"),
+          "@outlier" = c("no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 138L, seeds = c(870590453L, 1377291246L, 1016906016L, 1679521000L, 1625055926L, 626113489L, 1937222870L, 1746892467L, 1242649901L, 1671198280L, 624741865L), rows = data.frame(
+          "form" = c("I", "III", "II", "default", "III", "II", "default", "I", "II", "III", "I"),
+          "@na" = c("yes", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no"),
+          "@ties" = c("no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "yes"),
+          "@constant" = c("yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "no"),
+          "@smallN" = c("no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes"),
+          "@pow2" = c("yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no"),
+          "@outlier" = c("no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "predict.clm" = list(
     factors = c("newdata", "type", "seFit", "interval", "level", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -434,47 +678,75 @@ FZ_ARRAYS <- list(
       "level" = list(r = "level", values = list("<0.9" = 0.5, "0.9..0.98" = 0.9, ">=0.98" = 0.99))
     ),
     sets = list(
-      "1351001" = list(tuples = 433L, seeds = c(1945517776L, 828834747L, 944465722L, 2083428979L, 1242805056L, 2110932399L, 131251581L, 747930184L, 1516713317L, 101334472L, 872585109L, 2110674574L, 784458481L, 298378008L, 932212548L, 1159767596L, 85301449L, 471846163L, 1328926912L, 1872417391L, 1600892215L), rows = data.frame(
-          "newdata" = c("default", "given", "given", "default", "default", "given", "default", "given", "given", "default", "given", "default", "given", "default", "default", "default", "default", "default", "given", "given", "default"),
-          "type" = c("prob", "cum.prob", "class", "default", "linear.predictor", "linear.predictor", "cum.prob", "default", "class", "prob", "prob", "cum.prob", "linear.predictor", "class", "prob", "default", "cum.prob", "cum.prob", "class", "linear.predictor", "default"),
-          "seFit" = c("default", "true", "false", "false", "true", "default", "default", "true", "default", "true", "false", "true", "false", "false", "false", "default", "false", "default", "true", "true", "true"),
-          "interval" = c("false", "true", "default", "default", "true", "false", "false", "true", "true", "false", "default", "default", "default", "false", "true", "false", "true", "default", "default", "default", "default"),
-          "level" = c(">=0.98", "default", "<0.9", "0.9..0.98", "<0.9", "0.9..0.98", "default", ">=0.98", ">=0.98", "<0.9", "default", "0.9..0.98", ">=0.98", "default", "0.9..0.98", "<0.9", ">=0.98", "<0.9", "0.9..0.98", "default", "default"),
-          "@na" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no"),
-          "@ties" = c("no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no"),
-          "@constant" = c("no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no"),
-          "@smallN" = c("yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes"),
-          "@pow2" = c("no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no"),
-          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes"),
-          "@outlier" = c("no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes"),
+      "1351001" = list(tuples = 673L, seeds = c(1475439701L, 2075205515L, 110373437L, 1468525674L, 1686594563L, 1389471385L, 1067872987L, 1871571905L, 2079253030L, 427389232L, 249320415L, 1102403839L, 1818552739L, 1702517887L, 840715340L, 70898040L, 976675465L, 305392944L, 704364316L, 1248708581L, 1240839721L, 12090952L, 190976671L, 1059810977L, 957842967L, 1865525112L, 526969981L, 1350028976L, 1901301631L, 1166774914L, 150193989L, 97679494L, 1722990223L, 827200139L, 558883198L, 240289673L, 244948450L, 847639743L, 2052359316L, 651146268L), rows = data.frame(
+          "newdata" = c("given", "default", "given", "default", "default", "given", "default", "given", "given", "default", "given", "default", "default", "given", "given", "default", "default", "given", "given", "default", "given", "default", "default", "default", "given", "given", "default", "given", "default", "given", "default", "given", "given", "given", "default", "default", "given", "given", "default", "default"),
+          "type" = c("cum.prob", "class", "default", "prob", "linear.predictor", "linear.predictor", "default", "prob", "class", "cum.prob", "cum.prob", "class", "linear.predictor", "default", "class", "prob", "cum.prob", "prob", "linear.predictor", "default", "class", "linear.predictor", "cum.prob", "prob", "default", "linear.predictor", "class", "cum.prob", "default", "prob", "class", "cum.prob", "class", "default", "prob", "cum.prob", "prob", "linear.predictor", "linear.predictor", "default"),
+          "seFit" = c("true", "false", "default", "default", "true", "false", "true", "false", "default", "true", "false", "false", "default", "false", "true", "true", "default", "true", "true", "default", "false", "false", "false", "false", "true", "default", "default", "default", "false", "default", "true", "true", "default", "default", "true", "false", "true", "true", "true", "false"),
+          "interval" = c("false", "default", "true", "true", "false", "default", "default", "false", "default", "default", "true", "false", "true", "false", "true", "default", "false", "true", "false", "false", "false", "default", "true", "false", "default", "true", "true", "default", "true", "default", "false", "true", "default", "true", "default", "false", "false", "false", "true", "true"),
+          "level" = c("default", "default", "0.9..0.98", ">=0.98", "<0.9", "<0.9", "0.9..0.98", ">=0.98", "<0.9", ">=0.98", "<0.9", "0.9..0.98", "default", "default", ">=0.98", "default", "0.9..0.98", "0.9..0.98", ">=0.98", "<0.9", "0.9..0.98", "0.9..0.98", "default", "<0.9", ">=0.98", "default", "<0.9", "0.9..0.98", "default", "default", ">=0.98", ">=0.98", "default", "<0.9", "0.9..0.98", "<0.9", "<0.9", "0.9..0.98", ">=0.98", ">=0.98"),
+          "@na" = c("yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "yes", "no"),
+          "@constant" = c("no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes"),
+          "@smallN" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes"),
+          "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no"),
+          "@offset" = c("no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes"),
+          "@outlier" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)),
-      "1351002" = list(tuples = 433L, seeds = c(1514430197L, 1758825312L, 397735207L, 1918119392L, 1201150429L, 403002441L, 411969009L, 1686105772L, 289732451L, 323677157L, 1474942918L, 445637359L, 977424161L, 87015521L, 996234603L, 1995007537L, 1799385556L, 490372586L, 1185548023L, 252650083L, 1112891836L, 554284188L, 387895119L, 1179939776L, 1056099308L), rows = data.frame(
-          "newdata" = c("given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "default", "given", "default", "default", "given", "default", "given", "given", "default", "default", "given", "default", "given", "default", "given"),
-          "type" = c("linear.predictor", "prob", "default", "class", "cum.prob", "cum.prob", "class", "default", "prob", "linear.predictor", "default", "linear.predictor", "class", "prob", "prob", "class", "cum.prob", "prob", "cum.prob", "default", "linear.predictor", "prob", "class", "linear.predictor", "default"),
-          "seFit" = c("true", "default", "false", "default", "false", "true", "true", "default", "false", "false", "true", "default", "false", "false", "true", "false", "default", "default", "false", "true", "false", "false", "false", "default", "true"),
-          "interval" = c("false", "default", "true", "true", "default", "false", "true", "false", "default", "true", "default", "default", "false", "false", "true", "default", "true", "default", "default", "default", "false", "true", "true", "false", "true"),
-          "level" = c("0.9..0.98", "default", ">=0.98", "<0.9", ">=0.98", "default", "<0.9", "0.9..0.98", "default", "0.9..0.98", ">=0.98", "<0.9", ">=0.98", "<0.9", "default", "0.9..0.98", "<0.9", ">=0.98", "0.9..0.98", "<0.9", ">=0.98", "0.9..0.98", "default", "default", "default"),
-          "@na" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "yes"),
-          "@ties" = c("no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes"),
-          "@constant" = c("no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no"),
-          "@smallN" = c("yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no"),
-          "@pow2" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "no"),
-          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes"),
-          "@outlier" = c("yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes"),
+      "1351002" = list(tuples = 673L, seeds = c(327074944L, 49079492L, 453134243L, 1343923686L, 1743332927L, 1996922820L, 1736658680L, 613994548L, 1857450712L, 1369569466L, 2089424580L, 1229925371L, 2062007069L, 110906735L, 1334296848L, 491658928L, 1687618035L, 99818721L, 745422886L, 1120800954L, 944623875L, 1779438365L, 1551146380L, 1627567034L, 1471670778L, 1716072666L, 810996894L, 1811239090L, 455824779L, 1730758742L, 1083724712L, 1629676145L, 1588391979L, 829211054L, 1062018194L, 374072086L, 2089500723L, 57212231L, 104592711L, 150437467L), rows = data.frame(
+          "newdata" = c("default", "given", "default", "given", "default", "default", "given", "given", "default", "given", "given", "given", "default", "given", "default", "default", "given", "default", "given", "default", "given", "default", "default", "default", "given", "given", "given", "default", "given", "default", "given", "default", "default", "given", "given", "default", "default", "given", "default", "given"),
+          "type" = c("cum.prob", "prob", "default", "class", "linear.predictor", "prob", "linear.predictor", "default", "class", "cum.prob", "cum.prob", "default", "linear.predictor", "prob", "prob", "class", "class", "cum.prob", "linear.predictor", "default", "linear.predictor", "prob", "cum.prob", "default", "class", "prob", "default", "class", "cum.prob", "linear.predictor", "linear.predictor", "class", "cum.prob", "prob", "cum.prob", "default", "prob", "default", "linear.predictor", "class"),
+          "seFit" = c("false", "true", "default", "default", "false", "true", "default", "false", "true", "true", "default", "true", "true", "false", "default", "false", "false", "default", "default", "false", "true", "false", "true", "true", "true", "default", "default", "default", "false", "default", "false", "true", "false", "default", "false", "default", "false", "false", "true", "false"),
+          "interval" = c("true", "default", "false", "true", "false", "default", "true", "default", "false", "false", "default", "true", "default", "false", "true", "default", "default", "false", "false", "true", "default", "false", "default", "default", "false", "true", "false", "true", "true", "true", "true", "false", "false", "true", "true", "default", "false", "default", "false", "true"),
+          "level" = c("0.9..0.98", "default", "<0.9", ">=0.98", "<0.9", "default", ">=0.98", "0.9..0.98", "0.9..0.98", "<0.9", ">=0.98", "default", ">=0.98", ">=0.98", "<0.9", "default", "<0.9", "default", "0.9..0.98", ">=0.98", "default", "0.9..0.98", ">=0.98", "0.9..0.98", "default", "0.9..0.98", "<0.9", ">=0.98", "0.9..0.98", "default", "<0.9", "<0.9", "<0.9", "<0.9", "default", "default", ">=0.98", ">=0.98", "0.9..0.98", "0.9..0.98"),
+          "@na" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "no"),
+          "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no"),
+          "@outlier" = c("no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "yes", "no", "yes", "yes"),
           check.names = FALSE, stringsAsFactors = FALSE)),
-      "1351003" = list(tuples = 433L, seeds = c(273977473L, 1699795257L, 845764914L, 833103896L, 1534770056L, 1946530612L, 1740277522L, 366332313L, 437772465L, 1974053012L, 353507869L, 1168352718L, 1864233459L, 571000890L, 1571022871L, 1844163024L, 956619284L, 991436298L, 754772910L, 351988313L, 822270244L, 1551126204L, 1218920371L, 1620699318L, 254557015L), rows = data.frame(
-          "newdata" = c("given", "default", "given", "default", "default", "given", "default", "default", "given", "given", "given", "default", "default", "given", "given", "default", "default", "default", "default", "default", "default", "default", "given", "default", "default"),
-          "type" = c("cum.prob", "linear.predictor", "prob", "class", "default", "default", "prob", "cum.prob", "linear.predictor", "class", "default", "class", "linear.predictor", "cum.prob", "prob", "linear.predictor", "class", "default", "linear.predictor", "linear.predictor", "prob", "prob", "cum.prob", "cum.prob", "class"),
-          "seFit" = c("default", "true", "false", "true", "false", "default", "default", "false", "true", "false", "true", "false", "default", "true", "true", "false", "default", "false", "false", "false", "default", "false", "default", "false", "false"),
-          "interval" = c("default", "true", "false", "false", "true", "default", "true", "false", "default", "true", "false", "default", "false", "true", "default", "default", "true", "false", "false", "default", "false", "false", "default", "default", "default"),
-          "level" = c("0.9..0.98", "default", ">=0.98", "<0.9", "default", "<0.9", ">=0.98", "0.9..0.98", "default", "<0.9", "0.9..0.98", ">=0.98", "default", ">=0.98", "0.9..0.98", ">=0.98", "0.9..0.98", ">=0.98", "<0.9", "0.9..0.98", "<0.9", "default", "default", "<0.9", "default"),
-          "@na" = c("yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "yes"),
-          "@ties" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "no"),
-          "@constant" = c("yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no"),
-          "@smallN" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no"),
-          "@pow2" = c("yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes"),
-          "@offset" = c("yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "yes", "yes", "no"),
-          "@outlier" = c("no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes"),
+      "1351003" = list(tuples = 673L, seeds = c(117059135L, 1214402515L, 1593796944L, 1921455065L, 700540318L, 591500787L, 1690376841L, 1048919775L, 1051207732L, 943617682L, 1712317123L, 2107403970L, 1811405607L, 217710213L, 735129713L, 1262494420L, 1984554840L, 478147279L, 687994730L, 2144989783L, 383258157L, 768906443L, 1963819531L, 385997971L, 154786759L, 950951905L, 460369024L, 1695685658L, 1947102763L, 1310542796L, 168075025L, 388131060L, 2100377642L, 1868099711L, 498216635L, 656908512L, 515973378L, 774662617L, 871637508L, 1970003994L, 719547575L), rows = data.frame(
+          "newdata" = c("given", "given", "default", "default", "default", "default", "given", "default", "given", "given", "default", "given", "default", "given", "default", "given", "default", "given", "given", "default", "default", "default", "given", "given", "default", "given", "given", "default", "default", "given", "given", "default", "given", "default", "given", "default", "default", "given", "given", "default", "default"),
+          "type" = c("cum.prob", "default", "prob", "linear.predictor", "class", "cum.prob", "prob", "default", "linear.predictor", "class", "default", "linear.predictor", "prob", "class", "cum.prob", "cum.prob", "linear.predictor", "default", "prob", "class", "prob", "class", "cum.prob", "default", "default", "class", "linear.predictor", "linear.predictor", "cum.prob", "prob", "class", "default", "default", "class", "cum.prob", "default", "prob", "prob", "linear.predictor", "cum.prob", "linear.predictor"),
+          "seFit" = c("false", "true", "default", "true", "false", "default", "false", "default", "true", "default", "false", "default", "true", "true", "true", "default", "false", "default", "true", "true", "false", "default", "true", "false", "true", "false", "false", "default", "false", "default", "default", "default", "default", "false", "default", "default", "default", "true", "true", "false", "true"),
+          "interval" = c("true", "default", "false", "false", "default", "true", "default", "true", "true", "false", "false", "default", "true", "true", "false", "default", "default", "false", "false", "false", "default", "true", "false", "true", "default", "default", "false", "true", "default", "true", "false", "default", "false", "true", "true", "default", "default", "true", "default", "false", "true"),
+          "level" = c("0.9..0.98", "<0.9", "default", ">=0.98", ">=0.98", "0.9..0.98", "default", "<0.9", "default", ">=0.98", "<0.9", "0.9..0.98", ">=0.98", "0.9..0.98", "<0.9", ">=0.98", "<0.9", "0.9..0.98", "0.9..0.98", "default", "<0.9", "<0.9", "default", ">=0.98", "default", "default", "<0.9", "0.9..0.98", "default", ">=0.98", "<0.9", "0.9..0.98", "default", "0.9..0.98", "<0.9", ">=0.98", "0.9..0.98", "<0.9", ">=0.98", ">=0.98", "default"),
+          "@na" = c("no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no"),
+          "@ties" = c("no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no"),
+          "@constant" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no", "yes"),
+          "@smallN" = c("no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "yes"),
+          "@pow2" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no"),
+          "@offset" = c("no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "yes"),
+          "@outlier" = c("no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 673L, seeds = c(500855875L, 2064674089L, 1676040074L, 1437698696L, 2053442560L, 1524478403L, 976590247L, 766777374L, 614952657L, 2070711718L, 2032824891L, 2105636136L, 1465617399L, 1811888701L, 678988624L, 372479414L, 103124793L, 1855407252L, 1684856207L, 257791091L, 1901668066L, 1620192671L, 1516597869L, 1062141073L, 599145714L, 1387187564L, 48554417L, 273820570L, 1768598598L, 1813478702L, 1117076209L, 135541103L, 2000757010L, 960351735L, 401183943L, 726909482L, 646523092L, 1263546269L, 285796203L, 152142644L), rows = data.frame(
+          "newdata" = c("given", "default", "given", "default", "given", "default", "default", "given", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "default", "given", "given", "default", "default", "default", "given", "given", "default", "given", "default"),
+          "type" = c("linear.predictor", "default", "class", "prob", "cum.prob", "linear.predictor", "cum.prob", "default", "prob", "class", "cum.prob", "class", "prob", "default", "linear.predictor", "linear.predictor", "default", "cum.prob", "class", "prob", "class", "prob", "default", "linear.predictor", "linear.predictor", "cum.prob", "cum.prob", "class", "prob", "default", "class", "linear.predictor", "linear.predictor", "prob", "cum.prob", "default", "cum.prob", "default", "prob", "class"),
+          "seFit" = c("false", "true", "default", "false", "true", "default", "default", "default", "true", "false", "false", "true", "default", "false", "true", "true", "false", "true", "true", "default", "false", "true", "true", "false", "default", "false", "default", "default", "false", "default", "false", "default", "false", "false", "true", "default", "default", "true", "false", "true"),
+          "interval" = c("false", "default", "true", "true", "default", "false", "default", "true", "false", "default", "true", "true", "default", "false", "true", "default", "false", "false", "false", "default", "default", "false", "default", "true", "default", "true", "false", "false", "true", "true", "true", "true", "default", "default", "false", "false", "false", "true", "default", "default"),
+          "level" = c("default", "0.9..0.98", ">=0.98", "<0.9", ">=0.98", "default", "<0.9", "0.9..0.98", ">=0.98", "<0.9", "0.9..0.98", "default", "default", ">=0.98", "<0.9", ">=0.98", "<0.9", "default", "0.9..0.98", "0.9..0.98", "default", ">=0.98", "default", "0.9..0.98", ">=0.98", ">=0.98", "<0.9", ">=0.98", "<0.9", "<0.9", "<0.9", "0.9..0.98", "<0.9", "default", "0.9..0.98", ">=0.98", "default", "default", "0.9..0.98", "0.9..0.98"),
+          "@na" = c("no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "no"),
+          "@ties" = c("no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@constant" = c("yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@smallN" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "yes"),
+          "@pow2" = c("no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no"),
+          "@offset" = c("no", "no", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no"),
+          "@outlier" = c("no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 673L, seeds = c(776907096L, 238298111L, 840121521L, 591733111L, 224674009L, 123409578L, 1896980662L, 1648134950L, 1626282627L, 1644714014L, 1029265593L, 2133105328L, 487413010L, 194792149L, 1752177134L, 401638346L, 130733034L, 253618403L, 164546575L, 949619605L, 1661116293L, 156283695L, 1673763215L, 440113590L, 1843986905L, 404162968L, 62955019L, 1051485241L, 521245390L, 1133599035L, 2002941958L, 86034680L, 1382352790L, 2079609677L, 2023721845L, 836849474L, 2145367407L, 1360975785L, 1971396924L, 1626746917L), rows = data.frame(
+          "newdata" = c("given", "default", "given", "default", "default", "given", "given", "default", "given", "default", "given", "default", "given", "given", "given", "default", "default", "default", "default", "given", "given", "given", "given", "given", "default", "default", "default", "default", "default", "given", "given", "default", "given", "default", "given", "given", "given", "default", "default", "default"),
+          "type" = c("default", "class", "cum.prob", "linear.predictor", "prob", "prob", "class", "default", "linear.predictor", "cum.prob", "linear.predictor", "cum.prob", "default", "prob", "class", "prob", "class", "linear.predictor", "default", "cum.prob", "class", "linear.predictor", "cum.prob", "prob", "default", "linear.predictor", "class", "cum.prob", "prob", "default", "prob", "prob", "default", "default", "cum.prob", "class", "linear.predictor", "class", "linear.predictor", "cum.prob"),
+          "seFit" = c("true", "true", "default", "false", "false", "default", "false", "default", "default", "true", "true", "false", "false", "default", "default", "true", "false", "default", "false", "true", "true", "false", "false", "false", "true", "true", "default", "default", "default", "default", "true", "true", "default", "false", "default", "default", "false", "true", "default", "false"),
+          "interval" = c("true", "default", "false", "false", "true", "default", "default", "true", "default", "false", "false", "true", "false", "false", "true", "default", "false", "true", "default", "default", "false", "true", "true", "true", "false", "default", "true", "default", "false", "default", "true", "default", "default", "default", "true", "true", "false", "true", "true", "default"),
+          "level" = c(">=0.98", "<0.9", "0.9..0.98", ">=0.98", "default", "default", "<0.9", "0.9..0.98", ">=0.98", "default", "0.9..0.98", "<0.9", "<0.9", "<0.9", ">=0.98", "0.9..0.98", "0.9..0.98", "default", "default", ">=0.98", "default", "<0.9", "default", ">=0.98", "<0.9", "0.9..0.98", "default", ">=0.98", ">=0.98", "0.9..0.98", "0.9..0.98", "<0.9", "default", ">=0.98", "<0.9", "0.9..0.98", "default", ">=0.98", "<0.9", "0.9..0.98"),
+          "@na" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes"),
+          "@ties" = c("no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no"),
+          "@constant" = c("yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes"),
+          "@smallN" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes"),
+          "@pow2" = c("no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes"),
+          "@offset" = c("no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "no", "yes"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "confint.clm" = list(
     factors = c("method", "level", "parm", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -517,6 +789,30 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "no"),
           "@offset" = c("yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no"),
           "@outlier" = c("no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 276L, seeds = c(836190223L, 1994169819L, 1938278824L, 1630696725L, 1347900119L, 367863468L, 1992493776L, 990164997L, 818503838L, 945605L, 379234710L, 208870044L, 1974754435L, 116001402L, 1364277129L, 374983049L, 1467060477L, 1577289332L, 936895759L, 1937204874L, 240106209L, 1095695958L, 1382610210L, 2060796285L), rows = data.frame(
+          "method" = c("wald", "profile", "default", "default", "wald", "profile", "profile", "wald", "wald", "profile", "default", "profile", "default", "wald", "wald", "profile", "wald", "default", "profile", "profile", "wald", "default", "default", "default"),
+          "level" = c("0.9..0.98", ">=0.98", "<0.9", "default", "0.9..0.98", ">=0.98", "<0.9", "default", "<0.9", "0.9..0.98", ">=0.98", "default", "0.9..0.98", ">=0.98", "default", "<0.9", "<0.9", "<0.9", "default", ">=0.98", "0.9..0.98", "default", "default", "default"),
+          "parm" = c("default", "string", ">=1", "given", "default", "string", ">=1", "given", ">=1", "given", "default", "default", "string", ">=1", "string", "given", "string", "default", ">=1", "given", ">=1", "<0", "0", "(0,1)"),
+          "@na" = c("yes", "no", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no"),
+          "@constant" = c("no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no"),
+          "@smallN" = c("yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@pow2" = c("no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no"),
+          "@offset" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no"),
+          "@outlier" = c("yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 276L, seeds = c(694911562L, 17204217L, 686661662L, 1791201295L, 845475148L, 898833904L, 1307362642L, 1250674888L, 214826097L, 1426323147L, 19583516L, 596792442L, 1622592859L, 894400233L, 639118078L, 1372649044L, 1860895880L, 194604257L, 1292544684L, 1360334417L, 610792650L, 790337960L, 1325522927L), rows = data.frame(
+          "method" = c("wald", "wald", "default", "default", "profile", "profile", "default", "default", "profile", "profile", "wald", "wald", "profile", "default", "profile", "wald", "wald", "profile", "wald", "profile", "default", "default", "default"),
+          "level" = c("default", ">=0.98", "<0.9", "0.9..0.98", "<0.9", "0.9..0.98", ">=0.98", "default", ">=0.98", "default", "<0.9", "0.9..0.98", "<0.9", "0.9..0.98", ">=0.98", "0.9..0.98", ">=0.98", "default", "<0.9", "default", "default", "default", "default"),
+          "parm" = c("string", ">=1", "default", "given", "default", "given", ">=1", "string", "string", ">=1", "given", "default", ">=1", ">=1", "given", "string", "default", "default", "string", "given", "<0", "0", "(0,1)"),
+          "@na" = c("no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no"),
+          "@ties" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no"),
+          "@constant" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@smallN" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no"),
+          "@pow2" = c("no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "no", "no"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no"),
+          "@outlier" = c("no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "nominal_test" = list(
     factors = c("scope", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -551,6 +847,26 @@ FZ_ARRAYS <- list(
           "@pow2" = c("no", "yes", "yes", "no", "yes", "no", "yes"),
           "@offset" = c("yes", "no", "no", "yes", "yes", "no", "no"),
           "@outlier" = c("no", "no", "yes", "yes", "no", "no", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 110L, seeds = c(190637330L, 655110105L, 550351643L, 1941190292L, 1728119168L, 2102730532L, 1864055302L, 196085083L), rows = data.frame(
+          "scope" = c("given", "default", "default", "given", "default", "given", "default", "given"),
+          "@na" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no"),
+          "@ties" = c("no", "no", "yes", "yes", "no", "no", "no", "yes"),
+          "@constant" = c("yes", "no", "no", "no", "yes", "yes", "no", "no"),
+          "@smallN" = c("yes", "no", "yes", "no", "no", "no", "yes", "yes"),
+          "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "no", "yes"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "no", "yes", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 110L, seeds = c(213720075L, 156439640L, 419263671L, 394935685L, 1515214356L, 1864962140L, 1585339575L, 165136686L), rows = data.frame(
+          "scope" = c("given", "default", "given", "default", "default", "given", "default", "given"),
+          "@na" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes"),
+          "@ties" = c("yes", "no", "no", "yes", "yes", "no", "yes", "yes"),
+          "@constant" = c("no", "yes", "yes", "no", "no", "no", "no", "no"),
+          "@smallN" = c("no", "yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@pow2" = c("yes", "no", "yes", "no", "yes", "no", "yes", "no"),
+          "@offset" = c("yes", "yes", "no", "no", "no", "no", "yes", "no"),
+          "@outlier" = c("yes", "no", "no", "yes", "no", "yes", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "scale_test" = list(
     factors = c("scope", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -585,6 +901,26 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no"),
           "@offset" = c("no", "yes", "no", "yes", "no", "yes", "yes", "no"),
           "@outlier" = c("no", "yes", "yes", "no", "yes", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 110L, seeds = c(1503371070L, 919109860L, 1405518234L, 1887007369L, 1060221126L, 1461740816L, 2088222203L), rows = data.frame(
+          "scope" = c("default", "given", "default", "given", "default", "given", "default"),
+          "@na" = c("no", "yes", "yes", "no", "no", "no", "yes"),
+          "@ties" = c("yes", "no", "yes", "no", "no", "yes", "yes"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "no"),
+          "@smallN" = c("yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@pow2" = c("no", "no", "yes", "yes", "yes", "no", "yes"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "no"),
+          "@outlier" = c("yes", "no", "no", "yes", "no", "yes", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 110L, seeds = c(384286117L, 791512705L, 99047215L, 1991435450L, 2035817014L, 106445092L, 1447721602L, 1354707774L), rows = data.frame(
+          "scope" = c("default", "given", "given", "default", "default", "default", "given", "default"),
+          "@na" = c("yes", "no", "yes", "no", "yes", "no", "yes", "yes"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "no", "yes"),
+          "@smallN" = c("yes", "no", "yes", "no", "yes", "yes", "no", "no"),
+          "@pow2" = c("no", "yes", "yes", "no", "no", "yes", "no", "no"),
+          "@offset" = c("no", "yes", "no", "yes", "yes", "no", "no", "no"),
+          "@outlier" = c("no", "no", "yes", "yes", "no", "yes", "yes", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "multinom" = list(
     factors = c("weights", "decay", "levels", "contrasts", "maxit", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"),
@@ -646,6 +982,42 @@ FZ_ARRAYS <- list(
           "@weightsExtreme" = c("no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no"),
           "@weightsFrac" = c("no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no"),
           "@singular" = c("no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 563L, seeds = c(1991767688L, 1894699883L, 1073340600L, 1567010555L, 1075489246L, 2131199643L, 699747451L, 495785793L, 30487286L, 2021537602L, 316390705L, 748768421L, 1323501685L, 665981781L, 1882362648L, 110674093L, 249799037L, 4499762L, 1147824008L, 1181292357L, 1926298200L, 1758881644L, 1879144864L), rows = data.frame(
+          "weights" = c("given", "string", "string", "given", "default", "given", "default", "string", "string", "given", "given", "default", "given", "given", "string", "string", "default", "string", "given", "default", "default", "default", "default"),
+          "decay" = c(">=1", "default", "0", "(0,1)", ">=1", "(0,1)", "0", "default", ">=1", "0", "(0,1)", "default", ">=1", "default", "(0,1)", "0", "(0,1)", "default", ">=1", "<0", "default", "default", "default"),
+          "levels" = c("default", "given", "default", "given", "given", "default", "given", "default", "default", "given", "given", "default", "default", "default", "given", "given", "given", "given", "given", "default", "default", "default", "default"),
+          "contrasts" = c("given", "default", "given", "default", "given", "default", "default", "given", "given", "default", "given", "given", "default", "given", "given", "default", "default", "default", "given", "default", "default", "default", "default"),
+          "maxit" = c(">=1", "default", "default", ">=1", ">=1", "default", "default", ">=1", "default", ">=1", ">=1", "default", ">=1", "default", ">=1", ">=1", ">=1", "default", ">=1", "default", "<0", "0", "(0,1)"),
+          "@na" = c("yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no"),
+          "@ties" = c("no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@constant" = c("no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@smallN" = c("no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@pow2" = c("no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no"),
+          "@outlier" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no"),
+          "@weights0" = c("no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no"),
+          "@weightsExtreme" = c("no", "yes", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no"),
+          "@weightsFrac" = c("yes", "no", "no", "no", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@singular" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 563L, seeds = c(809459514L, 1379221074L, 1507721158L, 678799062L, 786540239L, 871816928L, 982951910L, 1932709152L, 1247639430L, 500325850L, 833213013L, 1349860868L, 1646916699L, 1453702975L, 1961073473L, 679316496L, 335931116L, 1721825473L, 1769971693L, 479468523L, 652765277L, 1223088667L), rows = data.frame(
+          "weights" = c("given", "string", "string", "given", "default", "default", "string", "given", "string", "given", "default", "string", "default", "string", "given", "given", "given", "default", "default", "default", "default", "default"),
+          "decay" = c("(0,1)", "0", "default", ">=1", "default", "0", "(0,1)", ">=1", "default", "0", "(0,1)", ">=1", "0", "(0,1)", "default", "0", "(0,1)", ">=1", "<0", "default", "default", "default"),
+          "levels" = c("default", "given", "given", "default", "given", "default", "default", "given", "default", "given", "given", "given", "default", "given", "given", "default", "default", "default", "default", "default", "default", "default"),
+          "contrasts" = c("default", "given", "default", "given", "given", "default", "given", "given", "default", "default", "default", "default", "default", "default", "default", "default", "default", "given", "default", "default", "default", "default"),
+          "maxit" = c(">=1", "default", ">=1", "default", "default", ">=1", "default", ">=1", ">=1", "default", "default", "default", "default", "default", "default", "default", ">=1", "default", "default", "<0", "0", "(0,1)"),
+          "@na" = c("yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no"),
+          "@ties" = c("yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@constant" = c("no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@smallN" = c("no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no"),
+          "@pow2" = c("yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no"),
+          "@weights0" = c("no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no"),
+          "@weightsExtreme" = c("no", "yes", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no"),
+          "@weightsFrac" = c("yes", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@singular" = c("no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "summary.multinom" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -677,6 +1049,24 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no"),
           "@offset" = c("yes", "no", "no", "yes", "no", "yes", "no", "yes"),
           "@outlier" = c("yes", "no", "yes", "no", "no", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(1212203477L, 299345998L, 1969557672L, 526327171L, 198211541L, 865555223L, 1124823984L), rows = data.frame(
+          "@na" = c("yes", "no", "yes", "no", "yes", "no", "yes"),
+          "@ties" = c("no", "yes", "yes", "no", "no", "no", "yes"),
+          "@constant" = c("yes", "no", "no", "yes", "no", "yes", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "yes", "no"),
+          "@pow2" = c("yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@offset" = c("no", "no", "yes", "yes", "yes", "no", "yes"),
+          "@outlier" = c("no", "yes", "no", "no", "yes", "no", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 82L, seeds = c(524914862L, 280688238L, 249936368L, 1615772350L, 868216072L, 1133108412L), rows = data.frame(
+          "@na" = c("no", "yes", "no", "yes", "yes", "no"),
+          "@ties" = c("yes", "no", "no", "no", "yes", "yes"),
+          "@constant" = c("no", "no", "yes", "yes", "no", "no"),
+          "@smallN" = c("no", "yes", "no", "yes", "no", "yes"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "no", "yes"),
+          "@outlier" = c("no", "yes", "no", "no", "yes", "yes"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "vcov.multinom" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -707,6 +1097,24 @@ FZ_ARRAYS <- list(
           "@smallN" = c("no", "no", "yes", "yes", "yes", "yes", "no"),
           "@pow2" = c("no", "yes", "yes", "no", "no", "yes", "yes"),
           "@offset" = c("yes", "no", "no", "yes", "no", "yes", "no"),
+          "@outlier" = c("yes", "no", "yes", "no", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(1058862794L, 348466176L, 251115864L, 2040531927L, 1688947484L, 128543066L, 856828857L), rows = data.frame(
+          "@na" = c("no", "yes", "yes", "no", "yes", "no", "yes"),
+          "@ties" = c("no", "yes", "no", "yes", "yes", "no", "yes"),
+          "@constant" = c("yes", "no", "yes", "no", "no", "no", "no"),
+          "@smallN" = c("yes", "yes", "no", "no", "no", "no", "yes"),
+          "@pow2" = c("yes", "no", "no", "yes", "no", "no", "yes"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "no", "no"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "yes", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 82L, seeds = c(863762062L, 1037647749L, 112731269L, 218827990L, 1664297241L, 1936823288L, 970197L), rows = data.frame(
+          "@na" = c("yes", "no", "no", "yes", "no", "yes", "yes"),
+          "@ties" = c("no", "no", "yes", "yes", "no", "no", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "yes"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "no", "yes"),
+          "@pow2" = c("no", "yes", "yes", "no", "no", "yes", "no"),
+          "@offset" = c("yes", "no", "yes", "no", "yes", "no", "yes"),
           "@outlier" = c("yes", "no", "yes", "no", "no", "yes", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "confint.multinom" = list(
@@ -744,6 +1152,26 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes"),
           "@offset" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no"),
           "@outlier" = c("no", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 138L, seeds = c(1356425940L, 7070949L, 1077827991L, 223326020L, 1520687226L, 2103227975L, 1998300716L, 1646455829L, 1000901820L, 1901540863L, 1687319285L), rows = data.frame(
+          "level" = c("<0.9", "default", "0.9..0.98", ">=0.98", "0.9..0.98", ">=0.98", "default", "<0.9", "default", "<0.9", "0.9..0.98"),
+          "@na" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no"),
+          "@ties" = c("no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes"),
+          "@constant" = c("no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no"),
+          "@pow2" = c("yes", "no", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "no"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "yes"),
+          "@outlier" = c("no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 138L, seeds = c(962100590L, 719400891L, 1459694805L, 544126074L, 1109484104L, 2133419385L, 724749352L, 1121280067L, 1575490240L, 2124832088L, 2053026455L, 475155506L), rows = data.frame(
+          "level" = c("0.9..0.98", ">=0.98", "default", "<0.9", "default", ">=0.98", "<0.9", "0.9..0.98", "default", "0.9..0.98", "<0.9", ">=0.98"),
+          "@na" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no"),
+          "@constant" = c("no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no"),
+          "@smallN" = c("yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "yes"),
+          "@offset" = c("yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes"),
+          "@outlier" = c("no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "yes"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "predict.multinom" = list(
     factors = c("newdata", "type", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -783,6 +1211,28 @@ FZ_ARRAYS <- list(
           "@pow2" = c("no", "yes", "no", "yes", "no", "yes", "no", "no", "yes"),
           "@offset" = c("no", "yes", "no", "yes", "no", "yes", "no", "yes", "no"),
           "@outlier" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 158L, seeds = c(2011645088L, 972714846L, 812131787L, 813028369L, 2019597484L, 1849440747L, 373229683L, 527686818L, 222284186L), rows = data.frame(
+          "newdata" = c("given", "default", "given", "default", "default", "given", "given", "default", "default"),
+          "type" = c("default", "probs", "class", "class", "default", "probs", "default", "probs", "default"),
+          "@na" = c("no", "yes", "yes", "no", "no", "yes", "no", "no", "yes"),
+          "@ties" = c("yes", "no", "no", "yes", "no", "yes", "yes", "no", "no"),
+          "@constant" = c("no", "no", "yes", "no", "yes", "no", "no", "yes", "no"),
+          "@smallN" = c("yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes"),
+          "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "no", "yes", "no"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "no", "yes", "no", "no"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 158L, seeds = c(1477469814L, 517395186L, 1432745509L, 649255591L, 714660188L, 1837055518L, 1348791893L, 1934099982L, 1810360988L), rows = data.frame(
+          "newdata" = c("default", "default", "given", "given", "given", "given", "given", "given", "default"),
+          "type" = c("default", "class", "probs", "probs", "class", "default", "class", "default", "probs"),
+          "@na" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "no"),
+          "@ties" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes"),
+          "@constant" = c("yes", "no", "no", "yes", "no", "no", "yes", "no", "no"),
+          "@smallN" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes"),
+          "@pow2" = c("yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes"),
+          "@offset" = c("yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes"),
+          "@outlier" = c("no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "anova.multinom" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -814,6 +1264,24 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes"),
           "@offset" = c("yes", "no", "no", "yes", "no", "yes", "no", "no"),
           "@outlier" = c("no", "yes", "no", "no", "yes", "yes", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(2029184539L, 913530540L, 243081542L, 696892770L, 220818511L, 631292249L), rows = data.frame(
+          "@na" = c("no", "yes", "yes", "no", "no", "yes"),
+          "@ties" = c("no", "yes", "no", "no", "yes", "yes"),
+          "@constant" = c("no", "no", "yes", "yes", "no", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "yes", "no"),
+          "@pow2" = c("no", "yes", "no", "yes", "yes", "no"),
+          "@offset" = c("no", "yes", "no", "yes", "no", "yes"),
+          "@outlier" = c("yes", "no", "no", "no", "yes", "yes"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351005" = list(tuples = 82L, seeds = c(1730835045L, 818947241L, 1017348962L, 1176465698L, 79408043L, 1889508361L, 1393254531L), rows = data.frame(
+          "@na" = c("no", "yes", "yes", "no", "no", "yes", "yes"),
+          "@ties" = c("yes", "no", "yes", "no", "no", "yes", "no"),
+          "@constant" = c("no", "yes", "no", "yes", "no", "no", "yes"),
+          "@smallN" = c("no", "yes", "yes", "no", "yes", "no", "yes"),
+          "@pow2" = c("no", "yes", "yes", "no", "yes", "yes", "no"),
+          "@offset" = c("yes", "yes", "no", "no", "no", "yes", "yes"),
+          "@outlier" = c("yes", "no", "yes", "no", "yes", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))))
 # ---- end fuzz-array ----
 
@@ -884,9 +1352,15 @@ polr_w <- function(fml, d, weighted, sum = FALSE, ...) {
 }
 polrrec <- function(f) list(coefficients = num(unname(coef(f))), names = I(names(coef(f))), zeta = num(unname(f$zeta)),
   deviance = num(f$deviance), fitted = num(byrow(fitted(f))))
+# (the follow-up functions' fits refer to global variables: their refits (profile, update) evaluate the fit's call
+# again, and with local variables in the call they failed: scale_test and nominal_test gave NA for every term,
+# experiments/check1351-p3b-scaletestprobe1.txt; added 2026-12-04, p3g)
+FZ_FML <- NULL
+FZ_DAT <- NULL
+global_fit <- function(d, rhs) { FZ_FML <<- as.formula(paste("y ~", rhs)); FZ_DAT <<- rdata(d) }
 polr_default <- function(row) {
   d <- ord_data(row)
-  list(d = d, fit = function(rhs = rhs_of(d)) polr(as.formula(paste("y ~", rhs)), data = rdata(d), Hess = TRUE, control = POLR_CTL))
+  list(d = d, fit = function(rhs = rhs_of(d)) { global_fit(d, rhs); polr(FZ_FML, data = FZ_DAT, Hess = TRUE, control = POLR_CTL) })
 }
 cover("polr", function(row) {
   o <- fz_opts("polr", row)
@@ -920,12 +1394,12 @@ cover("polr", function(row) {
 })
 cover("summary.polr", function(row) {
   m <- polr_default(row)
-  val <- run({ s <- coef(summary(m$fit())); list(values = num(byrow(s)), rows = I(rownames(s))) })
+  val <- run({ f <- m$fit(); s <- coef(summary(f)); list(values = num(byrow(s)), rows = I(rownames(s)), dev = num(f$deviance)) })
   case("summary.polr", din(m$d), list(), val, row)
 })
 cover("vcov.polr", function(row) {
   m <- polr_default(row)
-  val <- run(list(values = num(byrow(vcov(m$fit())))))
+  val <- run({ f <- m$fit(); list(values = num(byrow(vcov(f))), dev = num(f$deviance)) })
   case("vcov.polr", din(m$d), list(), val, row)
 })
 cover("anova.polr", function(row) {
@@ -945,7 +1419,7 @@ cover("predict.polr", function(row) {
   val <- run({
     f <- m$fit()
     p <- if (is.null(nd)) do.call(function(...) predict(f, ...), o) else do.call(function(...) predict(f, newdata = nd, ...), o)
-    if (is.factor(p)) list(class = I(as.character(p))) else list(probs = num(byrow(rbind(p))), names = I(rownames(rbind(p))))
+    if (is.factor(p)) list(class = I(as.character(p)), dev = num(f$deviance)) else list(probs = num(byrow(rbind(p))), names = I(rownames(rbind(p))), dev = num(f$deviance))
   })
   if (!is.null(nd)) o$newdata <- ndin(nd)
   if (lev(row, "rowNames") == "given") o$rowNames <- I(paste0("r", 1:6))
@@ -963,7 +1437,7 @@ cover("confint.polr", function(row) {
     f <- m$fit()
     ci <- if (identical(o$method, "wald")) do.call(function(...) confint.default(f, ...), call) else do.call(function(...) confint(f, ...), call)
     ci <- rbind(ci)
-    list(values = num(byrow(ci)), rows = I(rownames(ci)))
+    list(values = num(byrow(ci)), rows = I(rownames(ci)), dev = num(f$deviance))
   })
   if (!is.null(o$parm) && is.character(o$parm)) o$parm <- I(o$parm)
   case("confint.polr", din(m$d), o, val, row)
@@ -975,8 +1449,9 @@ clmrec <- function(f) list(coefficients = num(unname(coef(f))), names = I(names(
   code = f$convergence$code, fitted = num(unname(fitted(f))))
 clm_default <- function(row) {
   d <- ord_data(row)
-  list(d = d, fit = function(rhs = rhs_of(d)) clm(as.formula(paste("y ~", rhs)), data = rdata(d)))
+  list(d = d, fit = function(rhs = rhs_of(d)) { global_fit(d, rhs); clm(FZ_FML, data = FZ_DAT) })
 }
+cdev <- function(f) num(-2 * as.numeric(logLik(f)))
 cover("clm", function(row) {
   o <- fz_opts("clm", row)
   d <- ord_data(row)
@@ -1004,20 +1479,21 @@ cover("clm", function(row) {
 })
 cover("summary.clm", function(row) {
   m <- clm_default(row)
-  val <- run({ s <- coef(summary(m$fit())); list(values = num(byrow(s)), rows = I(rownames(s))) })
+  val <- run({ f <- m$fit(); s <- coef(summary(f)); list(values = num(byrow(s)), rows = I(rownames(s)), dev = cdev(f)) })
   case("summary.clm", din(m$d), list(), val, row)
 })
 cover("vcov.clm", function(row) {
   m <- clm_default(row)
-  val <- run(list(values = num(byrow(vcov(m$fit())))))
+  val <- run({ f <- m$fit(); list(values = num(byrow(vcov(f))), dev = cdev(f)) })
   case("vcov.clm", din(m$d), list(), val, row)
 })
 cover("anova.clm", function(row) {
   m <- clm_default(row)
   form <- lev(row, "form")
   val <- run({
-    a <- if (form == "default") anova(m$fit("x1"), m$fit("x1 + g")) else anova(m$fit(), type = form)
-    list(values = num(byrow(as.matrix(a))), rows = I(rownames(a)), columns = I(colnames(a)))
+    # (anova of the two fits in the call itself: its row names are the deparsed arguments, kept as they were)
+    if (form == "default") { a <- anova(m$fit("x1"), m$fit("x1 + g")); dv <- c(cdev(m$fit("x1")), cdev(m$fit("x1 + g"))) } else { f <- m$fit(); a <- anova(f, type = form); dv <- cdev(f) }
+    list(values = num(byrow(as.matrix(a))), rows = I(rownames(a)), columns = I(colnames(a)), dev = dv)
   })
   case("anova.clm", din(m$d), if (form == "default") list() else list(type = form), val, row)
 })
@@ -1033,6 +1509,7 @@ cover("predict.clm", function(row) {
       v <- p[[k]]
       out[[camel(k)]] <- if (is.factor(v)) I(as.character(v)) else if (is.matrix(v)) num(byrow(v)) else num(unname(v))
     }
+    out$dev <- cdev(f)
     out
   })
   if (!is.null(nd)) o$newdata <- ndin(nd)
@@ -1046,7 +1523,7 @@ cover("confint.clm", function(row) {
   if (ml != "default") { o$method <- ml; call$type <- if (ml == "wald") "Wald" else ml }
   pl <- lev(row, "parm")
   if (pl != "default") { o$parm <- PARM[[pl]]; call$parm <- PARM[[pl]] }
-  val <- run({ ci <- rbind(do.call(function(...) confint(m$fit(), ...), call)); list(values = num(byrow(ci)), rows = I(rownames(ci))) })
+  val <- run({ f <- m$fit(); ci <- rbind(do.call(function(...) confint(f, ...), call)); list(values = num(byrow(ci)), rows = I(rownames(ci)), dev = cdev(f)) })
   if (!is.null(o$parm) && is.character(o$parm)) o$parm <- I(o$parm)
   case("confint.clm", din(m$d), o, val, row)
 })
@@ -1059,7 +1536,7 @@ for (fn in CLM_TESTS) local({
     val <- run({
       fit <- m$fit()
       t <- if (f == "nominal_test") { if (given) nominal_test(fit, scope = ~ x1) else nominal_test(fit) } else { if (given) scale_test(fit, scope = ~ x1) else scale_test(fit) }
-      list(values = num(byrow(as.matrix(t))), rows = I(rownames(t)))
+      list(values = num(byrow(as.matrix(t))), rows = I(rownames(t)), dev = cdev(fit))
     })
     case(f, din(m$d), if (given) list(scope = I("x1")) else list(), val, row)
   })
@@ -1071,7 +1548,7 @@ multinom_w <- function(fml, d, weighted, ...) if (weighted) multinom(fml, data =
 mnrec <- function(f) list(coefficients = num(byrow(rbind(coef(f)))), deviance = num(deviance(f)), fitted = num(byrow(fitted(f))))
 mn_default <- function(row) {
   d <- ord_data(row)
-  list(d = d, fit = function(rhs = rhs_of(d)) do.call(function(...) multinom(as.formula(paste("y ~", rhs)), data = rdata(d), ...), MN_CTL))
+  list(d = d, fit = function(rhs = rhs_of(d)) { global_fit(d, rhs); do.call(function(...) multinom(FZ_FML, data = FZ_DAT, ...), MN_CTL) })
 }
 cover("multinom", function(row) {
   o <- fz_opts("multinom", row)
@@ -1094,21 +1571,22 @@ cover("multinom", function(row) {
 })
 cover("summary.multinom", function(row) {
   m <- mn_default(row)
-  val <- run({ s <- summary(m$fit()); list(coefficients = num(byrow(rbind(s$coefficients))), se = num(byrow(rbind(s$standard.errors)))) })
+  val <- run({ f <- m$fit(); s <- summary(f); list(coefficients = num(byrow(rbind(s$coefficients))), se = num(byrow(rbind(s$standard.errors))), dev = num(deviance(f))) })
   case("summary.multinom", din(m$d), list(), val, row)
 })
 cover("vcov.multinom", function(row) {
   m <- mn_default(row)
-  val <- run(list(values = num(byrow(vcov(m$fit())))))
+  val <- run({ f <- m$fit(); list(values = num(byrow(vcov(f))), dev = num(deviance(f))) })
   case("vcov.multinom", din(m$d), list(), val, row)
 })
 cover("confint.multinom", function(row) {
   o <- fz_opts("confint.multinom", row)
   m <- mn_default(row)
   val <- run({
-    ci <- do.call(function(...) confint(m$fit(), ...), o)
-    if (length(dim(ci)) == 3) list(lower = num(as.vector(ci[, 1, ])), upper = num(as.vector(ci[, 2, ])))
-    else list(lower = num(ci[, 1]), upper = num(ci[, 2]))
+    f <- m$fit()
+    ci <- do.call(function(...) confint(f, ...), o)
+    if (length(dim(ci)) == 3) list(lower = num(as.vector(ci[, 1, ])), upper = num(as.vector(ci[, 2, ])), dev = num(deviance(f)))
+    else list(lower = num(ci[, 1]), upper = num(ci[, 2]), dev = num(deviance(f)))
   })
   case("confint.multinom", din(m$d), o, val, row)
 })
@@ -1119,7 +1597,7 @@ cover("predict.multinom", function(row) {
   val <- run({
     f <- m$fit()
     p <- if (is.null(nd)) do.call(function(...) predict(f, ...), o) else do.call(function(...) predict(f, newdata = nd, ...), o)
-    if (is.factor(p)) list(class = I(as.character(p))) else list(probs = num(byrow(rbind(p))))
+    if (is.factor(p)) list(class = I(as.character(p)), dev = num(deviance(f))) else list(probs = num(byrow(rbind(p))), dev = num(deviance(f)))
   })
   if (!is.null(nd)) o$newdata <- ndin(nd)
   case("predict.multinom", din(m$d), o, val, row)

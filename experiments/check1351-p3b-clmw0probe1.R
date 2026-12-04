@@ -1,0 +1,20 @@
+# 1.35.1 P3b (p3g): R's clm with a weight of 0 (the fuzz: fitted has one value fewer than the rows): which outputs
+# leave the row out. Public calls only.
+suppressPackageStartupMessages(library(ordinal))
+set.seed(2)
+n <- 12
+d <- data.frame(y = factor(c("a", "b", "c", "a", "b", "c", "a", "c", "b", "c", "a", "b")), x = round(rnorm(n), 3), w = c(1, 2, 0, 1, 3, 1, 2, 0, 1, 1, 2, 1))
+f <- clm(y ~ x, data = d, weights = w)
+cat("fitted length", length(fitted(f)), "\n"); print(fitted(f))
+cat("nobs", nobs(f), " n", f$n, " df.residual", df.residual(f), "\n")
+cat("names of fitted:", names(fitted(f)), "\n")
+p <- predict(f)
+cat("predict() fit length", length(p$fit), "\n"); print(p$fit)
+p2 <- predict(f, type = "prob")
+cat("predict(type = 'prob') length", length(p2$fit), "\n")
+p3 <- predict(f, newdata = d[, c("x"), drop = FALSE])
+cat("predict(newdata) rows", NROW(p3$fit), "\n")
+cat("logLik", format(as.numeric(logLik(f)), digits = 17), "\n")
+f2 <- clm(y ~ x, data = d[d$w > 0, ], weights = w)
+cat("fit without the 0 rows, logLik", format(as.numeric(logLik(f2)), digits = 17), " coef", format(coef(f2), digits = 17), "\n")
+cat("coef", format(coef(f), digits = 17), "\n")

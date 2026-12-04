@@ -214,3 +214,60 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
    the thresholds), clm's maxIter 0 (R takes one Newton step), multinom's maxit below 1 and decay below 0 (D0401),
    predict.clm's warning for type "class", confint's R errors ("Cannot profile model where standard errors are NA",
    "need at least two non-NA values to interpolate").
+
+## 9. Ordinal and multinomial, continued (4th agent, p3g, 2026-12-04/05; base e13b1358, docker p3g-*)
+
+1. BUG-reg-8, decided by the integrator (the owner away): R's rule of keeping or dropping a column is checked for each
+   function and followed. `check1351-p3b-rankprobe1.txt` (x1 = c + x, 1 + s x, constant, x3 = 2 x1 + s z; polr, clm,
+   multinom): R's polr keeps x1 = c + x up to c = 1e10 and drops it from 1e12; R's clm keeps it up to c = 1e6 and drops
+   it from 1e7 (R's QR, 1e-7 relative to the norm with the mean); nnet's multinom never drops a column (aliased columns
+   get the minimum-norm split of its start at 0; constant x1 = 3: intercept and x1 in the ratio 1 : 3).
+   `rankprobe2.txt`, `rankprobe3.txt`: polr's border is a residual of about 1e-11 of the column's norm (x1 = c + x and
+   1 + s x kept down to 1.1e-11 and dropped from 9.8e-12; x3 = 2 x1 + s z kept at 8e-12 and dropped from 7.1e-12; qr(X,
+   tol = 1e-11) agrees except two cases of x3 near the border, so the rule is not exactly that; not pursued further
+   (2 experiments on this detail)). R's polr fits of 1e8 + x stop short (deviance 95.745 for 95.330 at x).
+2. Fixed: polr's rank tolerance 1e-11 (was lm's 1e-7) and its fit on columns centred at their means (the cut-points
+   moved back by centre . beta; the covariance by A C A'; model.theta and rawHessian in the centred coordinates,
+   model.centre kept for the profiles and predictions); clm's aliasing judged on the column's norm with its mean (it
+   was the norm about the mean, kept 1e8 + x: test/ordinal125edge.test.ts changed to R's "aliased", with the 1e3 and
+   1e4 shifts still checked for equivariance). multinom unchanged (it keeps 1e8 + x; its dropping of exactly aliased
+   columns is D0741, which the rule "follow R" questions: left to the integrator).
+3. clm with a weight of 0 (`check1351-p3b-clmw0probe1.txt`): R's fitted values and predict() without newdata leave the
+   row out (nobs counts the weights, n the rows). Fixed (fittedValues and clmPredict). predict.clm's warnings "se.fit and
+   interval set to FALSE for type = 'class'" (when se.fit or interval is asked) and "predictions from column
+   rank-deficient fit may be misleading" (any aliased location column), in that order, are now given. The scale and
+   nominal designs no longer warn "variable 'g' is absent, its contrast will be ignored" (R does not).
+4. Options: clm's negative or fractional maxIter and polr's maxit below 1 or fractional are errors now (as multinom's
+   maxit; R takes them and returns its start or stops at once): D0401's kind. clm's maxIter 0 stays the evaluation at the
+   start (R takes one Newton step): NEW-reg-36.
+5. The experiment's follow-up fits refer to global variables now: with the data and formula local to the maker, R's
+   scale_test and nominal_test refits failed silently and gave NA for every term (`check1351-p3b-scaletestprobe1.txt`:
+   the same fit at the top level gives the tests). Each follow-up record has `dev`, the deviance (-2 logLik for clm) of
+   R's fit, so that "R stopped short" can be checked there too. Seed 1351004 added.
+6. loglin and loglm with a missing count (`check1351-p3b-loglinnaprobe1.txt`): R's loglin and loglm both give NA
+   statistics, fit and parameters, df as usual, no warning; a negative count is R's error "incorrect specification of
+   'table' or 'start'", an infinite count NA. rStats.js's loglin threw: now NaN, as loglm, and neither warns "algorithm did
+   not converge" when a count or start is missing (NEW-reg-16 gone; NEW-reg-21 kept for counts near 1e300 only).
+7. Run with seeds 1351001-04 (1311 cases, the follow-ups with dev): the fits polr, clm, multinom were left with 0, 1, 0
+   unknown cases after the knowns of 4; the follow-ups' 590 were sorted by: R short of the maximum (dev, residDev for
+   the anova tables), R's start failing (polr), R's code 1 or 3 judged in its own scale (pow2), neither converging, the
+   same maximum (logLik equal), multinom's D0741, D0743, D0739/D0742 (R's value = deviance / 2, nnet's deviance being
+   twice the penalized value), R's confint.clm ignoring parm (its help says so: rows compared by name), R refusing to
+   profile or tabulate a fit with NA standard errors, the Type I-III tables and Wald limits leaving out aliased rows
+   (R: NA rows, the others compared), R's spline-interpolated profile limits (within 1e-3 of the width; seen 1e-5 to
+   1e-4), polr's finite-difference Hessian (within 1e-3), separated data (a variance above 1e6 or "did not converge"
+   on few rows), predict.polr's near ties (R's max.col), predict.clm's outer thresholds (R's +-1e5).
+8. Found while sorting: predict.clm's cumulative probabilities' limits (`check1351-p3b-clmalias1.txt`: R's are
+   fit -+ z se on the probability scale, for a plain fit too; the logit limits were given: BUG-reg-9, fixed; prob's stay
+   logit, as R's); nominal_test gives NA for a term without estimable columns (scale_test the row of 0 df); R's
+   rank-deficiency warning of predict.clm shows with newdata or type "class" only. The latter made the machine's
+   groups of clmPredict [["newdata", "type"]]: written by hand into the factors (--write-factors would write the
+   other areas too), the arrays of predict.clm made again. clm's iteration-limit known widened to rStats.js's limit too
+   (a case where R converged in its 3 steps and rStats.js did not: R's logLik the lower, so also "R short").
+9. Seed 1351005 added and the experiment run again with the new arrays of predict.clm (the run of 4 seeds was made
+   before the fixes of the experiment's anova.clm rows).
+10. Five seeds (1705 cases): 6 differing cases outside the knowns, 4 kinds first seen in 1351005 and 2 in the remade
+    predict.clm arrays; every one a known cause on another function or condition: R's clm stopping with code -1 just
+    short of the maximum (its -2 logLik not below rStats.js's) on x1 near 1e8 with an outlier (which R's QR keeps), both
+    fits failing (predict.clm), and R's refit in scale_test failing silently on a few rows. The knowns' conditions were
+    widened (no source change): 0 left, newBySet 0/0/0/0/0. describe.skip removed.

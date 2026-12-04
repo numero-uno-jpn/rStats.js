@@ -36,7 +36,17 @@ describe("clm: scales, common values, weights", () => {
     expect(rel(c1[1]![0]! * 1e300, c0[1]![0]!)).toBeLessThan(1e-9);
     expect(rel(c1[1]![1]! * 1e300, c0[1]![1]!)).toBeLessThan(1e-9);
   });
-  it.each([1e8, 1e15])("a common value %s: not aliased (R's QR drops it), the same slope, the thresholds shifted", (c) => {
+  // (1.35.1 BUG-reg-8: a common value of 1e8 or 1e15 was kept, by a tolerance relative to the column's norm about its
+  // mean; R's clm judges on the norm with the mean (R's QR) and drops x from a common value of about 1e7 times its
+  // spread: experiments/check1351-p3b-rankprobe1.txt, check1351-p3b-fixes8.json. The expectation changed from "not
+  // aliased" to R's "aliased")
+  it.each([1e8, 1e15])("a common value %s: aliased, as R's QR (x dropped: the fit of rating ~ temp)", (c) => {
+    const f = clm("rating ~ temp + x", withX((v) => v + c), { levels });
+    expect(f.aliased.beta).toEqual([false, true]);
+    const t = clm("rating ~ temp", withX((v) => v), { levels });
+    expect(Math.abs(f.logLik - t.logLik)).toBeLessThan(1e-9);
+  });
+  it.each([1e3, 1e4])("a common value %s: not aliased, the same slope, the thresholds shifted", (c) => {
     const f = clm("rating ~ temp + x", withX((v) => v + c), { levels });
     expect(f.aliased.beta).toEqual([false, false]);
     expect(rel(f.beta.x!, base.beta.x!)).toBeLessThan(1e-9);

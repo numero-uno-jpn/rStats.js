@@ -128,13 +128,8 @@ const KNOWN: KnownFuzz[] = [
   ...(["anova.loglm", "loglm"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => (has(c, "na") || has(c, "scaleHuge")) && c.r.warnings.length === 0 && (js(c)?.warnings as string[] | undefined)?.includes(NOT_CONVERGED) === true,
-    reason: "NEW-reg-21 (design): with a missing count (every margin NaN) or counts near 1e300 (the absolute eps 0.1 below their rounding), rStats.js's iterative proportional scaling warns \"algorithm did not converge\"; R's does not (its deviation NA or overflowed)",
+    reason: "NEW-reg-21 (design): with counts near 1e300 (the absolute eps 0.1 below their rounding) rStats.js's iterative proportional scaling warns \"algorithm did not converge\"; R's does not (its deviation overflowed). (A missing count no longer warns since 1.35.1 P3b/p3g, as R: experiments/check1351-p3b-loglinnaprobe1.txt)",
   })),
-  {
-    fn: "loglin",
-    when: (c) => has(c, "na") && /the counts must be non-negative numbers/.test(thrownBy(c)),
-    reason: "NEW-reg-16 (design, D0401's kind): a missing count in loglin's table is an error; R returns NA for the statistics and the fit (loglm, as R, returns NaN)",
-  },
   ...(["loglin", "loglm"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => !finite(rv(c).param) && nums(js(c)?.param).every(Number.isNaN),

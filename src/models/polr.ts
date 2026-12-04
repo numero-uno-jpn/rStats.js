@@ -48,7 +48,7 @@ export interface PolrOptions {
   contrasts?: Record<string, "contr.treatment" | "contr.sum" | "contr.helmert">;
   /** Explicit response and predictor levels. */
   levels?: Record<string, readonly string[]>;
-  /** Maximum optimisation iterations. Default `2000`. */
+  /** Maximum optimisation iterations, a positive integer (as multinom's; R's polr takes 0 or less and returns its start). Default `2000`. */
   maxit?: number;
   /** Relative optimisation tolerance. Default `1e-15`. */
   reltol?: number;
@@ -93,10 +93,15 @@ export interface PolrModel {
   method: PolrMethod;
   /** Maximised log likelihood. */
   logLikelihood: number;
-  /** Internal unconstrained optimisation parameters. */
+  /**
+   * Internal unconstrained optimisation parameters (the slopes, the first cut-point and the logs of the gaps), about the
+   * columns centred at `centre`: the first cut-point less `centre` times the slopes.
+   */
   theta: number[];
   /** Observed Hessian in internal parameter coordinates. */
   rawHessian: number[][];
+  /** The centre of each column of `x` that the internal parameters refer to; internal implementation detail. @internal */
+  centre: number[];
 }
 
 /**
@@ -522,7 +527,11 @@ function newtonPolish(
 
 /**
  * Indices of the columns of x that are not in the span of a constant column and the earlier kept columns:
- * modified Gram-Schmidt, twice for stability, with R's QR tolerance 1e-7 relative to the column's norm.
+ * modified Gram-Schmidt, twice for stability, with a tolerance relative to the column's norm. R's polr keeps a column
+ * down to a residual of about 1e-11 of its norm, not the 1e-7 of lm's QR (1.35.1 BUG-reg-8: x1 = 1e8 + x is kept, with
+ * a slope near 1 and cut-points near 1e8; experiments/check1351-p3b-rankprobe{1,2,3}.txt: x1 = c + x, 1 + s x and
+ * x3 = 2 x1 + s z are kept down to a residual of 1.1e-11 and 8e-12 and dropped from 9.8e-12 and 7.1e-12: the border
+ * is not quite qr(X, tol = 1e-11)'s either, which drops 2 x1 + s z from 8.6e-12).
  */
 // A loop, not Math.hypot(...v): spreading a column overflows the call stack for long data.
 function euclidean(v: readonly number[]): number {
@@ -549,11 +558,26 @@ function estimableColumns(x: readonly (readonly number[])[]): number[] {
       }
     }
     const norm = euclidean(v);
-    if (!(norm0 > 0) || !(norm > 1e-7 * norm0)) continue;
+    if (!(norm0 > 0) || !(norm > POLR_RANK_TOLERANCE * norm0)) continue;
     basis.push(v.map((value) => value / norm));
     kept.push(j);
   }
   return kept;
+}
+const POLR_RANK_TOLERANCE = 1e-11;
+
+/** The columns of x less their centres (the internal parameters of the fit refer to these) */
+function centredColumns(x: readonly (readonly number[])[], centre: readonly number[]): number[][] {
+  return x.map((row) => row.map((value, j) => value - centre[j]!));
+}
+const CENTRED = new WeakMap<PolrModel, number[][]>();
+function centredModelX(model: PolrModel): number[][] {
+  let xc = CENTRED.get(model);
+  if (xc === undefined) {
+    xc = centredColumns(model.x, model.centre);
+    CENTRED.set(model, xc);
+  }
+  return xc;
 }
 
 function rowPredictors(x: readonly (readonly number[])[], beta: readonly number[], offset: readonly number[]): number[] {
@@ -642,6 +666,8 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   if (!["logistic", "probit", "cloglog", "loglog", "cauchit"].includes(method)) {
     throw new RangeError(`unknown method '${String(method)}'`);
   }
+  // (R's optim takes maxit 0 or less and returns the start, which is not a fit: an error, as multinom's; 1.35.1, D0401's kind)
+  if (options.maxit !== undefined && !(Number.isInteger(options.maxit) && options.maxit >= 1)) throw new RangeError("'maxit' must be a positive integer");
   const extracted = offsetFormula(formula);
   if (extracted.column !== undefined && options.offset !== undefined) throw new RangeError("specify the offset in the formula or options, not both");
   const parsed = parseFormula(extracted.formula);
@@ -680,11 +706,18 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   const x = designX.map((row) => kept.map((j) => row[j]!));
   const columnNames = kept.map((j) => d.colNames[j + (d.terms.intercept ? 1 : 0)]!);
   const p = columnNames.length;
+  // The fit is made on the columns centred at their means: the likelihood depends on the cut-points less x beta only,
+  // so with xc = x - centre the cut-points are those of the centred columns plus centre . beta. A column far from 0
+  // relative to its spread (x1 = 1e8 + x, which R's polr keeps) is otherwise nearly aliased with the cut-points and the
+  // Newton steps fail (1.35.1 BUG-reg-8).
+  const centre = Array.from({ length: p }, (_, j) => x.reduce((sum, row) => sum + row[j]!, 0) / Math.max(1, x.length));
+  const xc = centredColumns(x, centre);
   const columnScales = Array.from({ length: p }, (_, j) => {
-    const scale = x.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0);
+    const scale = xc.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0);
     return scale > 0 && Number.isFinite(scale) ? scale : 1;
   });
-  const scaledX = x.map(row => row.map((value, j) => value / columnScales[j]!));
+  const scaledX = xc.map(row => row.map((value, j) => value / columnScales[j]!));
+  const shiftOf = (beta: readonly number[]): number => beta.reduce((sum, b, j) => sum + centre[j]! * b, 0);
   const offsetSource = options.offset ?? (extracted.column === undefined ? undefined : data[extracted.column]);
   const offset = offsetSource === undefined
     ? new Array<number>(d.frame.rows.length).fill(0)
@@ -695,6 +728,8 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   const rawTheta0 = options.start === undefined
     ? [...new Array<number>(p).fill(0), ...initialValues(y, weights, k, method)]
     : rawStart(Array.from(options.start), p, k);
+  // (a start is given for the columns as they are: its first cut-point is moved to the centred columns)
+  if (options.start !== undefined) rawTheta0[p] = rawTheta0[p]! - shiftOf(rawTheta0.slice(0, p));
   const theta0 = rawTheta0.map((value, i) => i < p ? value * columnScales[i]! : value);
   const objective = (theta: number[]): number => {
     const beta = theta.slice(0, p);
@@ -727,15 +762,22 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
     throw new Error(`ordinal regression score did not converge (max |score| = ${maxAbs(polished.gradient)})`);
   }
   const thetaScaled = polished.theta;
+  // theta: the internal parameters of the centred columns (model.theta); the cut-points of x are those plus centre . beta
   const theta = thetaScaled.map((value, i) => i < p ? value / columnScales[i]! : value);
   const beta = theta.slice(0, p);
-  const cuts = cutpointsFrom(theta, p, k);
+  const centredCuts = cutpointsFrom(theta, p, k);
+  const shift = shiftOf(beta);
+  const cuts = centredCuts.map((c) => c + shift);
   const hessian = polished.hessian;
   const scaledCovariance = covarianceFromHessian(hessian, p, k, thetaScaled);
-  const cov = scaledCovariance.map((row, i) => row.map((value, j) =>
+  const centredCov = scaledCovariance.map((row, i) => row.map((value, j) =>
     value / (i < p ? columnScales[i]! : 1) / (j < p ? columnScales[j]! : 1)));
+  // the covariance of (beta, zeta) from that of (beta, zeta_c): zeta_j = zeta_c,j + centre . beta, A = [[I, 0], [1 centre', I]]
+  const lift = (v: readonly number[]): number[] => v.map((value, i) => (i < p ? value : value + shiftOf(v.slice(0, p))));
+  const right = centredCov.map((row) => lift(row)); // C A'
+  const cov = right.map((row, i) => (i < p ? row : row.map((value, l) => value + right.reduce((sum, r, j) => (j < p ? sum + centre[j]! * r[l]! : sum), 0))));
   const eta = rowPredictors(x, beta, offset);
-  const fitted = probabilities(eta, cuts, method);
+  const fitted = probabilities(rowPredictors(xc, beta, offset), centredCuts, method);
   const names = [...columnNames, ...cuts.map((_, j) => `${responseLevels[j]}|${responseLevels[j + 1]}`)];
   const coefficients = Object.fromEntries(columnNames.map((name, i) => [name, beta[i]!]));
   const zeta = Object.fromEntries(names.slice(p).map((name, i) => [name, cuts[i]!]));
@@ -754,8 +796,9 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
     ...(extracted.column === undefined ? {} : { offsetColumn: extracted.column }),
     externalOffset: options.offset !== undefined,
     response: parsed.response, x, columnNames, y, responseLevels, weights, offset,
-    rows: d.frame.rows, method, logLikelihood: logLik, theta, rawHessian: hessian,
+    rows: d.frame.rows, method, logLikelihood: logLik, theta, rawHessian: hessian, centre,
   };
+  CENTRED.set(model, xc);
   const result: PolrResult = {
     coefficients, zeta, fittedValues: fitted, linearPredictors: eta, deviance: -2 * logLik,
     logLik, aic: -2 * logLik + 2 * edf, bic: -2 * logLik + Math.log(nobs) * edf,
@@ -849,8 +892,9 @@ export function polrPredict(fit: PolrResult, options: PolrPredictOptions = {}): 
     throw new RangeError("rowNames must have the same length as the fitted observations");
   }
   const beta = Object.values(fit.coefficients);
-  const cuts = Object.values(fit.zeta);
-  const eta = rowPredictors(x, beta, offsets);
+  // on the centred columns, with the cut-points of the fit's internal parameters (1.35.1 BUG-reg-8)
+  const cuts = cutpointsFrom(model.theta, beta.length, model.responseLevels.length);
+  const eta = rowPredictors(centredColumns(x, model.centre), beta, offsets);
   const predicted = probabilities(eta, cuts, model.method);
   const n = rowNames.length;
   const full: (number | null)[][] = Array.from(
@@ -942,7 +986,7 @@ function profileConstrainedFit(
   const evaluate = (point: readonly number[]): PolrDerivatives => {
     const full = Array.from(theta);
     for (let i = 0; i < freeIndices.length; i++) full[freeIndices[i]!] = point[i]!;
-    const d = polrDerivatives(model.x, model.y, model.weights, model.offset,
+    const d = polrDerivatives(centredModelX(model), model.y, model.weights, model.offset,
       model.responseLevels.length, model.method, full);
     return {
       value: d.value,
@@ -1006,7 +1050,7 @@ function profileConstrainedFit(
   }
   const full = Array.from(theta);
   for (let i = 0; i < freeIndices.length; i++) full[freeIndices[i]!] = point[i]!;
-  const final = polrDerivatives(model.x, model.y, model.weights, model.offset,
+  const final = polrDerivatives(centredModelX(model), model.y, model.weights, model.offset,
     model.responseLevels.length, model.method, full);
   const converged = maxAbs(freeIndices.map((i) => final.gradient[i]!)) <= scoreTolerance;
   return { value: converged ? final.value : NaN, fixedScore: final.gradient[fixedIndex]!, theta: full };
