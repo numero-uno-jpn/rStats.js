@@ -6,6 +6,8 @@
 対象: 1.35.1 P3b の UNRESOLVED-reg-1 (rlm)、UNRESOLVED-reg-2 (rq の rank 区間)、UNRESOLVED-reg-3 (polr の列を落とす境目)、
 UNRESOLVED-reg-4 (clm の収束の符号 3 と 1 の境目)。記録は `experiments/check1351-p3b-log.md` (1・7・9 節) と
 `briefs/check-1.35.1/p3b-done.ja.md`。どれも実用の意味は小さい (退化したデータか境目だけ)。
+項目 8 は時系列 (P2、p2i が追加): UNRESOLVED-ts-3 (forecast の BoxCox.lambda、Guerrero の方法で群の平均が 0 以下のとき)。記録は
+`experiments/check1351-p2f-log.md` の 32 節と `briefs/check-1.35.1/p2f-done.ja.md` の群 6。
 
 ---
 
@@ -122,3 +124,18 @@ rel.tolerance が既定のときは一致します。
 - survreg の収束の判定 (何の変化を、どの値と比べるか。1 回目の反復を判定に含めるか)。
 - 開始値 (係数と尺度) の作り方で、重みをどう使うか (重みつきの最小二乗か、平均・分散に重みを掛けるか)。
 - 帰無モデル (切片だけ) の当てはめと全体の当てはめの関係 (全体の開始値に帰無モデルの何を使うか)。
+
+## 項目 8: forecast の BoxCox.lambda(method = "guerrero") で、群の平均が 0 以下の群があるとき (UNRESOLVED-ts-3)
+
+(1.35.1 P2、p2i が追加。版は forecast 9.0.2。R の値は `experiments/fuzz1351-timeseries-fcutil.json` の largeN のケース)
+
+10000 値の系列 (頻度 4、値の 8362 個が負) に `BoxCox.lambda(x, method = "guerrero")` を当てると、R は警告 "Guerrero's method for
+selecting a Box-Cox parameter (lambda) is given for strictly positive data." を出して 1.0584858 を返します。私たちは、季節の長さの群ごとに
+平均と標準偏差を取り、平均が 0 以下の群を除いて「標準偏差 / 平均^(1 − λ)」の変動係数を最小にする λ を探し、1.0584951 になります
+(差は 1e-5 の大きさ。NaN になる群だけを除いても同じ 1.0584951、平均の絶対値を使うと 1.01407、正の値だけを使うと 0.97136)。
+
+知りたいこと:
+- Guerrero の方法で、群の作り方 (群の長さ、端の半端な群の扱い、欠測の扱い) と、各群で何を計算するか (平均と標準偏差の定義: 自由度など)。
+- 群の平均が 0 以下 (または標準偏差が 0) の群をどう扱うか (除く、絶対値を取る、そのまま計算して NaN を除く、など)。
+- λ を探す方法 (区間 lower〜upper で最小化する方法と、その許容誤差)。私たちの 1e-5 の差は探し方の許容誤差だけで説明できるか。
+

@@ -230,7 +230,8 @@ export interface ArResult {
 
 /**
  * Fits an autoregressive model with the order chosen by AIC (stats' `ar()`): Yule-Walker (default), Burg, OLS or MLE
- * (arima0 for each order).
+ * (arima0 for each order; OLS and MLE with `aic: false` fit the order `orderMax` alone). As R's, a given `orderMax` is truncated and
+ * must be below the number of values, and OLS fits an intercept only with `demean`.
  * Equivalent to R's `ar()`.
  *
  * @category Time series
@@ -261,12 +262,19 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
   // experiments/check134-X3-log.md)
   // (a demeaned constant series is tested as such: the rounding of its mean can leave residues, 4.9e-300 x 50;
   // experiments/fuzz1351-timeseries-spec.json)
-  if ((method === "yule-walker" || method === "burg") && (demean ? xs.every((v) => v === xs[0]) : z.every((v) => v === 0))) throw new Error("zero-variance series");
+  // (Burg's constant is that also without demeaning: R's burg(demean = FALSE) of a constant; its Yule-Walker gives NaN
+  // there; experiments/fuzz1351-timeseries-arsim.json)
+  if ((method === "yule-walker" || method === "burg") && (demean || method === "burg" ? xs.every((v) => v === xs[0]) : z.every((v) => v === 0))) throw new Error("zero-variance series");
   // R's Yule-Walker and Burg fits need an order of at least 1; OLS and MLE fit order 0 (experiments/fuzz1351-timeseries-spec.json)
   if ((method === "yule-walker" || method === "burg") && options.orderMax !== undefined && !(options.orderMax >= 1)) throw new RangeError("'order.max' must be >= 1");
-  const orderMax = Math.min(options.orderMax ?? Math.floor(Math.min(n - 1, 10 * Math.log10(n))), method === "mle" ? 12 : Infinity, n - 1);
+  // a given order.max truncated (R's: OLS with 0.5 fits order 0; rStats.js threw reading the fit of order 0.5) and
+  // below the number of values (R's error; rStats.js limited it; experiments/fuzz1351-timeseries-arsim.json)
+  if (options.orderMax !== undefined && Math.floor(options.orderMax) >= n) throw new RangeError("'order.max' must be < 'n.used'");
+  const orderMax = Math.min(options.orderMax !== undefined ? Math.floor(options.orderMax) : Math.floor(Math.min(n - 1, 10 * Math.log10(n))), method === "mle" ? 12 : Infinity, n - 1);
   const pickOrder = (aic: number[]): number => { if (!useAic) return orderMax; let b = 0; for (let k = 1; k < aic.length; k++) if (aic[k]! < aic[b]!) b = k; return b; };
-  const rel = (a: number[]): number[] => { const m = Math.min(...a); return a.map((v) => v - m); };
+  // (an exact fit's -Inf is 0 and every other order Inf, as R's: OLS of a constant; experiments/
+  // fuzz1351-timeseries-arsim.json)
+  const rel = (a: number[]): number[] => { const m = Math.min(...a); return a.map((v) => (m === -Infinity ? (v === -Infinity ? 0 : Infinity) : v - m)); };
   const residualsOf = (coef: number[], mean: number, intercept = 0): number[] => xs.map((_, t) => {
     if (t < coef.length) return NaN; let v = xs[t]! - mean - intercept; for (let j = 0; j < coef.length; j++) v -= coef[j]! * (xs[t - j - 1]! - mean); return v;
   });
@@ -306,23 +314,32 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
     return { order, ar: coef, varPred: vv[order]!, xMean, aic: rel(aicB), partialacf: pacf, residuals: residualsOf(coef, xMean), method: "Burg", orderMax, x: xs, warnings: [] };
   }
   if (method === "ols") {
-    // each order on its own n - k rows: aic = n log(RSS_k / (n - k)) + 2k (log 11)
+    // each order on its own n - k rows: aic = n log(RSS_k / (n - k)) + 2k (log 11); the intercept with demean only
+    // (R's: ar(method = "ols", demean = FALSE) of order 0 leaves the residuals the series itself; experiments/
+    // fuzz1351-timeseries-arsim.json)
     const fits: { coef: number[]; intercept: number; rss: number }[] = [];
     const aicO: number[] = [];
-    for (let k = 0; k <= orderMax; k++) {
+    // with aic false the order order.max alone (R's aic then has one element, 0)
+    for (let k = useAic ? 0 : orderMax; k <= orderMax; k++) {
       const rows: number[][] = [], resp: number[] = [];
       for (let t = k; t < n; t++) { rows.push(Array.from({ length: k }, (_, j) => z[t - j - 1]!)); resp.push(z[t]!); }
-      let coef: number[] = [], intercept: number, rss: number;
-      if (k === 0) { intercept = resp.reduce((a, b) => a + b, 0) / resp.length; rss = resp.reduce((a, b) => a + (b - intercept) ** 2, 0); }
-      else { const f = unreported(() => lm(rows, resp, {})); intercept = f.coefficients[0]!; coef = f.coefficients.slice(1); rss = f.residuals.reduce((a, b) => a + b * b, 0); }
+      let coef: number[] = [], intercept = 0, rss: number;
+      if (k === 0) { if (demean) intercept = resp.reduce((a, b) => a + b, 0) / resp.length; rss = resp.reduce((a, b) => a + (b - intercept) ** 2, 0); }
+      else {
+        const f = unreported(() => lm(rows, resp, { intercept: demean }));
+        if (demean) { intercept = f.coefficients[0]!; coef = f.coefficients.slice(1); } else coef = f.coefficients.slice();
+        rss = f.residuals.reduce((a, b) => a + b * b, 0);
+      }
       fits.push({ coef, intercept, rss }); aicO.push(n * Math.log(rss / (n - k)) + 2 * k);
     }
-    const order = pickOrder(aicO); const ff = fits[order]!;
-    return { order, ar: ff.coef, varPred: ff.rss / (n - order), xMean, xIntercept: ff.intercept, aic: rel(aicO), residuals: residualsOf(ff.coef, xMean, ff.intercept), method: "Unconstrained LS", orderMax, x: xs, warnings: [] };
+    const order = useAic ? pickOrder(aicO) : orderMax; const ff = fits[useAic ? order : 0]!;
+    return { order, ar: ff.coef, varPred: ff.rss / (n - order), xMean, ...(demean ? { xIntercept: ff.intercept } : {}), aic: rel(aicO), residuals: residualsOf(ff.coef, xMean, ff.intercept), method: "Unconstrained LS", orderMax, x: xs, warnings: [] };
   }
-  // mle: arima0 for each order (log 12)
-  const fits = Array.from({ length: orderMax + 1 }, (_, k) => unreported(() => arima0(xs, { order: [k, 0, 0], includeMean: demean })));
-  const aicM = fits.map((f) => f.aic); const order = pickOrder(aicM); const ff = fits[order]!;
+  // mle: arima0 for each order (log 12); with aic false the order order.max alone (R's aic then has one element, 0:
+  // experiments/fuzz1351-timeseries-arsim.json)
+  const fits = useAic ? Array.from({ length: orderMax + 1 }, (_, k) => unreported(() => arima0(xs, { order: [k, 0, 0], includeMean: demean })))
+    : [unreported(() => arima0(xs, { order: [orderMax, 0, 0], includeMean: demean }))];
+  const aicM = fits.map((f) => f.aic); const order = useAic ? pickOrder(aicM) : orderMax; const ff = fits[useAic ? order : 0]!;
   const mean = demean ? ff.coef[ff.coef.length - 1]! : 0;
   return { order, ar: ff.coef.slice(0, order), varPred: ff.sigma2, xMean: mean, aic: rel(aicM), residuals: residualsOf(ff.coef.slice(0, order), mean), method: "MLE", orderMax, x: xs,
     warnings: [...new Set(fits.flatMap((f) => f.warnings))] };

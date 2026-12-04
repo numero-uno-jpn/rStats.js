@@ -28,6 +28,7 @@
     "bizdays": { "export": "bizdays", "options": { "FinCenter": "finCenter" } },
     "predict.HoltWinters": { "export": "predictHoltWinters", "also": ["holtWinters"] },
     "forecast.ets": { "export": "forecastEts", "also": ["ets"] },
+    "predict.ar": { "export": "predictAr", "also": ["ar"] },
     "powerEpiInt": { "export": "powerEpiInt" },
     "ssizeEpiInt": { "export": "ssizeEpiInt" },
     "wilcox_TOST": { "export": "wilcoxTOST", "options": { "low_eqbound": "lowEqbound", "high_eqbound": "highEqbound" } },

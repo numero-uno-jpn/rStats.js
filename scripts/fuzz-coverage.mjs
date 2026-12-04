@@ -647,6 +647,13 @@ function todoText(cov) {
 function main() {
   const args = process.argv.slice(2);
   const after = (flag) => args.flatMap((a, i) => (args[i - 1] === flag ? [a] : []));
+  // an unknown flag (--help among them) stops before anything is written: three runs of --help rewrote coverage.json
+  const KNOWN_FLAGS = ["--from-experiments", "--extra", "--write-factors", "--list", "--no-write", "--write-todo"];
+  const unknown = args.filter((a, i) => a.startsWith("--") && !KNOWN_FLAGS.includes(a) && !["--extra", "--list"].includes(args[i - 1] ?? ""));
+  if (unknown.length > 0) {
+    console.error(`unknown flag ${unknown.join(", ")}; the flags: ${KNOWN_FLAGS.join(" ")} (coverage.json is written unless --no-write)`);
+    process.exit(2);
+  }
   const list = after("--list")[0];
   const cov = coverage({ fromExperiments: args.includes("--from-experiments"), extra: after("--extra"), writeFactors: args.includes("--write-factors"), list });
   if (list !== undefined) {

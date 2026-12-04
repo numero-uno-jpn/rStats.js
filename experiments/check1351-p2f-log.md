@@ -260,3 +260,87 @@ and numerics).
 40. Second comparison: 60 kinds (30/14/11 by seed). nmse below 1: R fits without the check for some constant or very
     short series with the model left out (the method "Simple exponential smoothing"), and checks it for others (n <= 6
     non-constant: 15 errors, 5 fits): not settled in two looks (UNRESOLVED-ts-4). The test is skipped until sorted.
+
+## Group expsmooth, continued (p2i, from HEAD b91ee0c8)
+
+41. The error levels marked in the factors file (from the R errors of the 992 cases of the first runs): HoltWinters'
+    alpha <0, 0, >=1, beta and gamma <0, >=1; ets' alpha, beta, gamma, phi <0, 0, >=1 and nmse <0, 0, (0,1); the
+    horizons h <1 and (0,1) of forecast.ets, ses, holt, hw, thetaf and croston; ses' alpha <0, 0, >=1; croston's alpha
+    <0, >=1; hw's frequency (0,1) and 1. The representative values of ets' (0,1) levels moved inside the usual bounds
+    (beta and gamma 0.1, phi 0.9: phi 0.5 was always "No model able to be fitted"). HoltWinters' frequency default, (0,1)
+    and 1 with gamma default, 0 or (0,1) forbidden (R: "time series has no or less than 2 periods"), three cases of it
+    outside the arrays. Running fuzz-coverage.mjs with "--help" wrote coverage.json (an unknown flag is not an error):
+    restored from HEAD at once (git show, nothing else touched).
+42. Run 1 (773 cases, R 164 s): 72 kinds (41/13/13 by seed). Probe 1 (check1351-p2i-expsmooth-probe1.R, 9 s):
+    - forecast's ets returns simple exponential smoothing (method "Simple exponential smoothing", alpha 0.99999, the
+      likelihood, criteria and mse NULL, sigma2 0) for a constant series when the model is not given and no value is
+      missing, before checking any option (nmse -1, alpha -1, lambda 0.5 and damped TRUE give the same fit); model
+      "ZZZ" given or a missing value: the ordinary fit. Constant is all.equal's: 20 (1 + 1e-8 (0, 1, ...)) is constant,
+      1e-7 is not; 1e-305 (1 + (0, 1, ...)) and 1e-10 (1 + ...) are constant (absolute below 1.5e-8). This settles
+      UNRESOLVED-ts-4 (the old cases: SES exactly where near-constant, model missing and no NA).
+    - fixed smoothing parameters outside the usual bounds are "No model able to be fitted" whether the model has the
+      component or not (ZZZ beta -1/0/2, gamma -1/0/2, phi -1/0/2 on a non-seasonal series; ANN phi 0.5; ANN alpha 0.2
+      beta 0.5; ANN alpha 0.5 gamma 0.9), and R's par then lists every given parameter (ANN beta 0.1 gamma 0.1 phi 0.9
+      has all four).
+    - "Forbidden model combination": ANN damped TRUE, AMN (restrict), MNM with additive.only; ZZN damped TRUE fits;
+      ANA at frequency 1 "Nonseasonal data", ANZ fits ANN.
+43. Fixed: ets (the constant SES with no model given, relative constancy only; the fixed parameters unconditionally;
+    the letters' errors; frequency 0 or below; the warning "Not enough data to use damping" where a damped trend asked
+    for is dropped by the simple fits; sigma2 0 for the constant fits: 0 / 0 had left the intervals of one value and the
+    simulated paths of a constant NaN, and forecastEts of a constant MMN fit threw in quantile); holtWinters (frequency
+    0 or below, a seasonal fit at a frequency of 1 or below, no observation after the start values, and the scale taken
+    over the series and the given start values: start values at unit scale for a series near 1e-300 had been divided by
+    2^-1013 into Infinity, R's SSE 0.33203125 and 1.578125 for cases 119 and 4); predictHoltWinters (n.ahead below 1);
+    holt (one value; the warning "Damped Holt's method requires optimal initialization"); hw initial "simple" (the means
+    of the observed values: a missing value in the first two periods made the start values NaN); thetaf (frequency 0 or
+    below; one value). The test maps R's NULL criteria to rStats.js's NaN and leaves out of R's par the given parameters
+    its model does not have (NEW-ts-28).
+44. The fixes changed the machine groups of ets ({alpha, beta, gamma}, {additiveOnly, damped, model, restrict}) and
+    holtWinters ({beta, gamma}): set in the factors file, the arrays made again (HoltWinters 95 rows a seed, ets 78).
+    Run 2: 973 cases, R 216 s.
+45. Known (by the case's own condition): D0808 (far from unit scale: R's overflows and its absolute stopping rule below
+    1e-3), D0814 (a constant), D0980 (HoltWinters of a constant; R's ABNORMAL_TERMINATION warning), D0802 (rStats.js's
+    criterion is at most R's, or R chose the other damping and rStats.js's fit of R's model is worse; the largeN
+    forecasts), D0805 (croston), D0812/D0957 (a missing value among the first observations), NEW-ts-27 (R's absolute
+    constancy below 1.5e-8, now for ets too), NEW-ts-29 (ets on at most 5 values: R's simple fits, UNRESOLVED-ts-5),
+    NEW-ts-31 (R's ets fails on series with missing values: ses, holt), NEW-ts-32 (rStats.js finds no MAM fit for a
+    series whose first value is 20 times the rest), NEW-ts-33 (two models tied within 1e-4).
+46. Result: 973 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list: 34/18/14), 24 s. The fixtures of
+    test/fixtures/fuzz1351/timeseries.json still hold the old cases (the test fails on them until the owner makes the
+    fixture again).
+47. Run 3 after two more looks: predict.HoltWinters was an error in 58 of 66 cases (R's seasonal fit of fewer than two
+    periods: the smallN and single rows); a series of fewer than 8 values is now fitted with gamma = FALSE (recorded in
+    the input). Probe 2 (check1351-p2i-expsmooth-probe2.R): n.ahead -1 is "invalid 'times' argument", 0 and 0.5 "'ts'
+    object must have one or more observations", 1.5 and 2.5 truncated; nAhead <1 and (0,1) are error levels now (their
+    ranges overlapped, so (0,1) was never counted). HoltWinters' beta and gamma lost the machine's level "true" (the
+    type is a number or false). One more kind: case 288, a prediction 4e-6 off: R's SSE 300071.4763724, rStats.js's
+    300071.4763706 (probe 2): D0802. Result: 965 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list
+    33/20/13), R 206 s, the test 21-25 s.
+
+## Group arsim: ar, predict.ar, arima.sim (p2i)
+
+48. Factors: ar's and predict.ar's axes without largeN and optionsCombined, the impossible axis pairs forbidden;
+    order.max <0 an error level; var.method's levels the numbers 1 and 2 (the machine's were strings). arima.sim takes
+    coefficients: no axes; n.start <0 an error level; the extra factors model (AR(1), MA(1), ARMA(1,1), AR(2),
+    ARIMA(1,1,0), white noise) and n (30, or 1 to 3); rand.gen given is function(n, ...) runif(n, -1, 1); the draws
+    after set.seed of a seed recorded in the input, rStats.js's setSeed. predict.ar: the extra factors fit (the
+    method) and nAhead (1, 5). fn-map: predict.ar -> predictAr (also ar). The r-experiment-check refused an add_case
+    line with lapply (the string "arima.sim" on such a line): the record is made on its own line.
+49. Run 1 (366 cases, R 13 s): 17 kinds. arima.sim: every case equals R's (values and errors: n.start shorter than
+    p + q, start.innov too short, the integrated model's length) but sd -1, where R warns "NAs produced" (rStats.js's
+    generators give NaN without a warning: NEW-ts-34, the random area). ar, from the cases themselves:
+    - OLS with demean FALSE has no intercept in R (case 209: order 0, the residuals are the series, var.pred
+      10000003800000384); rStats.js fitted one. Fixed.
+    - order.max 0.5 with OLS: rStats.js threw reading the fit of order 0.5; R truncates. order.max at or above the
+      number of values: R's "'order.max' must be < 'n.used'" (n.obs for Yule-Walker); rStats.js limited it. Fixed.
+    - OLS and MLE with aic FALSE fit order.max alone (R's aic has one element, 0); rStats.js fitted every order.
+      Fixed.
+    - An exact OLS fit (a constant): R's AIC 0 for it and Inf for the others; rStats.js's -Inf - -Inf was NaN. Fixed
+      (R's singular orders keep Inf with its warning: NEW-ts-7).
+    - Burg with demean FALSE refuses a constant ("zero-variance series"); Yule-Walker gives NaN there (cases 89, 205,
+      213, 217 after a first try that refused both). Fixed for Burg.
+50. Known: D0808 (far scale), NEW-ts-7 (OLS of degenerate series: R's singularity warnings, AIC Inf, "argument is
+    not a matrix"; confirmed with ar itself), NEW-ts-35 (ar MLE with order.max below 1 of a constant or a few values:
+    R's "argument must be coercible to non-negative integer", "all parameters were fixed"), D1035 (MLE), NEW-ts-34.
+51. Result: 366 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list 6/4/1), the test 9 s.
+

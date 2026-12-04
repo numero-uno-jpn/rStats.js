@@ -423,3 +423,53 @@ UNRESOLVED-ts-3 (Guerrero の非正の群平均、1e-5 の差)、UNRESOLVED-ts-4
 
 ### 残り
 群 7 の仕分け (上の「残り」)、群 8 ARIMA と状態空間 (arimaSim の乱数の流れ、NEW-ts-7 の確認を含む)、群 9 予測 — 未着手。
+
+---
+
+## p2i の追記 (群 7 の仕分け、群 8 の一部。土台 b91ee0c8、コミットしていない)
+
+同じ作業ツリーで p3l (回帰) が動いていた (そのファイルには触れていない)。docker は `p2i-*` だけ。一時ファイルは `~/.claude/jobs/e76da9c2/tmp/p2i/`。記録は `experiments/check1351-p2f-log.md` の 41〜51。
+**事故 1 件**: `node scripts/fuzz-coverage.mjs --help` が未知のフラグを無視して coverage.json を書いた。直後に `git show HEAD:` の内容で戻した (他は無変更、git status で確認)。
+
+### 群 7: 指数平滑 (`fuzz1351-timeseries-expsmooth`) — 完了
+
+- **ケース数 (種 1351001/02/03/配列外)**: HoltWinters 93/97/95/4、predict.HoltWinters 19/19/19/1、ets 81/76/76/1、forecast.ets 25/28/25/1、ses 19/19/20/1、holt 18/17/17/1、hw 21/23/22/1、croston 20/21/19/1、thetaf 22/21/21/1 (計 965、R 206 秒)。
+  **KNOWN 外の新しい種類 0/0/0** (KNOWN の前 33/20/13)。試験 21〜25 秒。`describe.skip` を外した。
+- 要因の表: R が必ず止まる水準を error に (HoltWinters の alpha <0・0・>=1、beta・gamma <0・>=1。ets の alpha・beta・gamma・phi <0・0・>=1、nmse <0・0・(0,1)。6 関数の h <1・(0,1)、ses の alpha、croston の alpha、hw の frequency (0,1)・1、predict.HoltWinters の nAhead <1・(0,1) (範囲が重なり (0,1) が数えられていなかった))。
+  ets の (0,1) の代表値を通常の範囲の内へ (beta・gamma 0.1、phi 0.9)。HoltWinters は frequency ≤ 1 × gamma (既定・0・(0,1)) を禁止し配列外に 3 件。HoltWinters の beta・gamma から機械の水準 "true" を外した (型は数か false)。
+  修正で機械の群が変わったので要因の表に入れた: ets {alpha, beta, gamma}・{additiveOnly, damped, model, restrict}、holtWinters {beta, gamma}。predict.HoltWinters は 8 値未満を gamma = FALSE で当てる (前は 66 件中 58 件が R のエラー)。
+- **UNRESOLVED-ts-4 は解決** (probe1): R の ets は「モデル未指定・欠測なし・定数 (all.equal の 1.5e-8)」の系列で、どの選択肢の検査より先に ses (alpha 0.99999、尤度・基準・mse は NULL、sigma2 0) を返す。model = "ZZZ" を与える・欠測があると通常の当てはめ。
+
+#### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p2f.test.ts` の「exponential smoothing, continued」、R の値は `experiments/check1351-p2i-expsmooth-probe{1,2}.{R,txt}` と実験の事例)
+1. **ets**: 上の定数の ses (相対の判定だけ。R の 1.5e-8 未満での絶対の判定は NEW-ts-27 に)。固定した平滑化パラメータの範囲の検査をモデルの成分によらず (R: ZZZ で beta −1、ANN で phi 0.5 も不可)。文字の組の R のエラー (damped + 傾向 N、additive.only + M、restrict の組 → "Forbidden model combination"、非季節で季節の文字 → "Nonseasonal data")。frequency ≤ 0。単純な当てはめで damped を落とすときの警告 "Not enough data to use damping"。定数の当てはめの sigma2 を 0 に (0/0 で 1 値の区間・定数の模擬の経路が NaN、forecastEts が quantile で例外)。**TSDoc 変更** (ets の説明に 1 文)。
+2. **holtWinters**: frequency ≤ 0、季節つき (gamma ≠ false) で frequency ≤ 1 ("time series has no or less than 2 periods")、開始値の後に観測がない ("'ts' object must have one or more observations") をエラーに。尺度を系列と与えた開始値から取る (1e-300 の系列に開始値 0.5 を与えると 2^-1013 で割って Infinity。R の SSE 0.33203125・1.578125 と一致)。**TSDoc 変更**。
+3. **predictHoltWinters**: nAhead < 1 はエラー (R、probe2)。
+4. **holt**: 1 値はエラー、damped + initial "simple" で R の警告 "Damped Holt's method requires optimal initialization"。**hw** initial "simple": 開始値を観測値の平均で (最初の 2 周期の欠測で NaN → 例外)。**thetaf**: frequency ≤ 0、1 値はエラー。
+
+#### R の誤り・差異 DB の案 (NEW の英文は試験の reason)
+- NEW-ts-28 (r-quirk): ets の par は、モデルにない成分でも与えた平滑化パラメータを並べる (試験では R の側から外す)。欠測があるとその数を sigma2 の自由度に数える。
+- NEW-ts-29 (未解明 UNRESOLVED-ts-5、1 回見ただけ): 5 値以下の ets (R の単純な当てはめ) のモデルの選び方 (ETS(A,Nd,N)、damping を残す・落とす、季節を残す、M の誤差、alpha 0.2 のまま、1 値の sigma2、"Unable to estimate a model")。
+- NEW-ts-31 (r-fails): 欠測と外れ値のある系列で R の ets・ses・holt が "No model able to be fitted"。
+- NEW-ts-32 (rStats.js の限界): 最初の値が他の 20 倍の系列で MAM の許容される当てはめが見つからない (R の当てはめは負の予測)。
+- NEW-ts-33: 2 つのモデルの基準の差が 1e-4 未満 (2e-5) で選択が最適化の末尾で決まる。
+- 既存への追記: **D0814** (ets: モデル未指定の定数は R と同じ ses に変えた。モデルを与えた定数は従来どおり)、**D0808** (HoltWinters・ets・hw・thetaf・ses の 1e-3 未満の系列: R の絶対の停止規則)、**D0802** (HoltWinters の予測、case 288: R の SSE が 1.8e-6 大きい)、**D0805** (croston)、**D0957/D0812** (ets・forecast.ets)、**D0980** (HoltWinters の定数)、NEW-ts-27 に ets を追加。
+
+### 群 8 (一部): AR と模擬 (`fuzz1351-timeseries-arsim`: ar・predict.ar・arima.sim) — 完了
+
+- **ケース数**: ar 75/75/73/1、predict.ar 14/14/14/1、arima.sim 34/34/31 (計 366、R 13 秒)。**KNOWN 外 0/0/0** (前 6/4/1)。試験 9 秒。
+- **arimaSim は R の乱数の流れを再現する**: 値のある 44 件すべて (rand.gen = runif、innov・start.innov・n.start、ARIMA(1,1,0)、白色雑音) とエラー 55 件 (n.start < p+q、start.innov が短い) が一致。違いは sd < 0 の R の警告 "NAs produced" だけ (NEW-ts-34、乱数の分野の生成器全体)。
+- **NEW-ts-7 を ar で直接確認**: ar(method = "ols") の退化した系列で R は特異の警告、AIC Inf、"argument is not a matrix"・"non-conformable arguments"。
+- 直した (回帰の試験 `check1351Fixes-p2f` の「ar (p2i ...)」): **ar** の OLS は demean = FALSE で切片なし (R: 0 次の残差は系列そのもの)、orderMax を切り捨て (0.5 の OLS で TypeError)、orderMax ≥ n はエラー、OLS・MLE の aic = false は orderMax だけを当てる (R の aic は 1 要素 0)、厳密に当たる OLS の AIC を NaN でなく 0、Burg は demean = FALSE でも定数を "zero-variance series" に (Yule-Walker は R が NaN を返すので従来どおり)。**TSDoc 変更** (ar に 1 文)。
+- 差異 DB の案: NEW-ts-34 (rnorm の負の sd で R は警告、rStats.js の生成器は警告なし)、NEW-ts-35 (r-fails: ar MLE の order.max < 1 で定数・少数の値に R が "argument must be coercible to non-negative integer"・"all parameters were fixed")、NEW-ts-7 に ar の OLS の警告・AIC Inf を追記、D1035 (ar MLE)。
+
+### 共通 (p2i)
+- **未解明**: UNRESOLVED-ts-3 (実験 2 回済み) を `experiments/check1351-p3-chatgpt-request.md` の項目 8 に追記。UNRESOLVED-ts-5 (5 値以下の ets、1 回) は依頼文に未記入。
+- **exempt**: なし。fn-map: `predict.ar` → predictAr (also ar) を追記。
+- **網羅 (timeseries、--no-write --from-experiments)**: 関数の未照合 20 → **18** (predictAr・arimaSim)、キー 155 → **147**、値 29 → **27**、2 個の組 32745/67068 → **30976/66010**、3 個の組 5742/9232 → **4561/12261** (群の追加で母数が増えた)。群 7・arsim の 12 関数は 2 個・3 個の組とも未照合 0 (holtWinters は機械の水準 "true" を外して 0 に)。problems は timeseries で 0。
+- **既存の試験の期待値は変えていない**。回帰: 変えた関数名を使う試験全部と fuzz135-realdata・fuzz1351-timeseries-*・docExamples・guide*・demo*・compare134・forecastArima・arima/stl/ts 系 (50 本 2147 件、ar 系 33 本 1071 件) が通る。tsc で自分のファイルにエラーなし。
+- **fixture**: `test/fixtures/fuzz1351/timeseries.json` は expsmooth の古いケースのままなので、`fuzz1351-timeseries-expsmooth` は FUZZ_FROM_EXPERIMENTS なしでは落ちる (統合で fixture を作り直す)。arsim は fixture なし。
+- **oracle/fuzz1351.R に足す実験**: `fuzz1351-timeseries-expsmooth` (R 約 210 秒、forecast・stats)、`fuzz1351-timeseries-arsim` (13 秒、stats)。標準入力で流す (lib と連結)。
+- **変更したファイル (正確に)**: src `src/timeseries/ets.ts`・`holtWinters.ts`・`forecastSimple.ts` (holt・hw・thetaf)・`statsTs.ts` (ar)。要因・配列 `briefs/check-1.35.1/factors/timeseries.json`、`briefs/check-1.35.1/arrays/fuzz1351-timeseries-arsim.json` (新)。`briefs/check-1.35.1/fn-map.json` (1 行)。
+  実験 `experiments/fuzz1351-timeseries-expsmooth.{R,json}`、`experiments/fuzz1351-timeseries-arsim.{R,json}` (新)、`oracle/_fuzz1351-timeseries-{expsmooth,arsim}.R`、`experiments/check1351-p2i-expsmooth-probe{1,2}.{R,txt}` (新)。
+  試験 `test/fuzz1351-timeseries-expsmooth.test.ts`、`test/fuzz1351-timeseries-arsim.test.ts` (新)、`test/check1351Fixes-p2f.test.ts`。記録 `experiments/check1351-p2f-log.md`、`experiments/check1351-p3-chatgpt-request.md`、この報告。
+- **残り**: 群 8 の残り (arima・predictArima・arima0・arimaorder・tsdiag・makeArima・kalmanLike/Run/Smooth/Forecast・structTS・tsSmooth) と群 9 (forecastArima・forecastFromArima・autoArima・stlf・stlm・forecastStlm・forecast・tslm) は未着手。UNRESOLVED-ts-5。TSDoc を変えたので r-index の作り直し (統合)。

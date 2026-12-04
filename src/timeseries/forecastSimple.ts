@@ -192,12 +192,16 @@ export function holt(y: readonly number[], options: { h?: number; level?: readon
   checkOptions(options, HOLT_KEYS, "holt"); // generated: option-keys.mjs
   const h = horizonOf(options.h ?? 10, "forecast"); const level = [...(options.level ?? [80, 95])];
   const damped = options.damped ?? false; const expo = options.exponential ?? false;
+  // (R's check and warning: experiments/fuzz1351-timeseries-expsmooth.json)
+  if (y.length < 2) throw new RangeError("I need at least two observations to estimate trend.");
+  const warnings = damped && options.initial === "simple" ? ["Damped Holt's method requires optimal initialization"] : [];
   const spec: EtsSpec = { error: expo ? "M" : "A", trend: expo ? "M" : "A", damped, season: "N", m: 1 };
   const fit = options.initial === "simple"
     ? unreported(() => etsFixedInitial(y, spec, expo ? { l: y[0]!, b: y[1]! / y[0]! } : { l: y[0]!, b: y[1]! - y[0]! }, {}, "mse", "simple"))
     : unreported(() => ets(y, { model: expo ? "MMN" : "AAN", damped }));
   const method = damped ? (expo ? "Damped Holt's method with exponential trend" : "Damped Holt's method") : expo ? "Holt's method with exponential trend" : "Holt's method";
-  return reported("holt", fromEts(fit, h, level, method, options.initial === "simple"));
+  const r = fromEts(fit, h, level, method, options.initial === "simple");
+  return reported("holt", { ...r, warnings: [...new Set([...r.warnings, ...warnings])] });
 }
 
 /**
@@ -216,7 +220,9 @@ export function hw(y: readonly number[], options: { frequency: number; h?: numbe
   const spec: EtsSpec = { error: mult ? "M" : "A", trend: "A", damped, season: mult ? "M" : "A", m };
   let fit: EtsResult;
   if (options.initial === "simple") {
-    const l = meanOf(y.slice(0, m)); const b = (meanOf(y.slice(m, 2 * m)) - l) / m;
+    // (the means of the observed values: a missing value in the first two periods had left the start values NaN)
+    const obsMean = (v: readonly number[]): number => meanOf(v.filter((u) => !Number.isNaN(u)));
+    const l = obsMean(y.slice(0, m)); const b = (obsMean(y.slice(m, 2 * m)) - l) / m;
     // s1 = the most recent (period m), ..., sm = period 1
     const s = y.slice(0, m).map((v) => (mult ? v / l : v - l)).reverse();
     fit = unreported(() => etsFixedInitial(y, spec, { l, b, s }, {}, "mse", "simple"));
@@ -244,8 +250,11 @@ function acfValues(x0: readonly number[], maxLag: number): number[] {
 export function thetaf(y: readonly number[], options: { frequency?: number; h?: number; level?: readonly number[] } = {}): SimpleForecast {
   checkOptions(options, THETAF_KEYS, "thetaf"); // generated: option-keys.mjs
   const m = options.frequency ?? 1; const h = horizonOf(options.h ?? (m > 1 ? 2 * m : 10), "thetaf"); const level = [...(options.level ?? [80, 95])];
-  // missing values: an error, as R's (log 107)
+  // missing values: an error, as R's (log 107); a frequency of 0 or below and a single value are R's errors (ts(),
+  // lm of one case: experiments/fuzz1351-timeseries-expsmooth.json)
+  if (!(m > 0)) throw new RangeError("'frequency' must be positive");
   y = tsInput(y, "thetaf");
+  if (y.length < 2) throw new RangeError("thetaf: at least two values are needed");
   const n = y.length;
   let seasonal = false;
   if (m > 1 && n >= 2 * m) {

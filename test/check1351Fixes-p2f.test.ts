@@ -2,7 +2,7 @@
 // experiments/check1351-p2f-log.md). R's values are in the probes named at each test.
 import { describe, expect, it } from "vitest";
 import {
-  accuracy, acf, ar, bizdays, croston, ets, forecastEts, holtWinters, ses, boxCoxLambda, boxTest, ccf, checkresiduals, cpgram, cvLm, decompose, diffinv, dmTest, easter, fft, fourier,
+  accuracy, acf, ar, arimaSim, bizdays, croston, ets, forecastEts, holt, holtWinters, hw, predictHoltWinters, ses, thetaf, boxCoxLambda, boxTest, ccf, checkresiduals, cpgram, cvLm, decompose, diffinv, dmTest, easter, fft, fourier,
   invBoxCox, kpssTest, meanf, monthdays, mstl, mvfft, naInterp, naive, ndiffs, nsdiffs, ocsbTest, pacf, runsTest, rwf, seasonaldummy, snaive,
   specAr, specPgram, spectrum, stl, terasvirtaTest, tsCV, tsoutliers,
 } from "../src/entries/timeseries.js";
@@ -314,5 +314,92 @@ describe("exponential smoothing (group expsmooth: experiments/check1351-p2f-exps
     const y = x.map((v) => (v < 20 ? 0 : v));
     for (const alpha of [-1, 2]) expect(() => croston(y, { alpha })).toThrow("alpha must be between 0 and 1");
     expect(croston(y, { alpha: 0 }).mean[0]).toBeGreaterThan(0);
+  });
+});
+
+describe("exponential smoothing, continued (p2i: experiments/check1351-p2i-expsmooth-probe1.txt and the cases of experiments/fuzz1351-timeseries-expsmooth.json)", () => {
+  const x = Array.from({ length: 30 }, (_, t) => 20 + Math.sin(t * 1.3) + 0.05 * t);
+  it("ets: a constant series with no model given is R's simple exponential smoothing (alpha 0.99999, no likelihood); a model given is not", () => {
+    const k = new Array<number>(20).fill(20);
+    const f = ets(k);
+    expect(f.method).toBe("Simple exponential smoothing");
+    expect(f.par.alpha).toBe(0.99999);
+    expect([f.loglik, f.aicc]).toEqual([NaN, NaN]);
+    expect(f.sigma2).toBe(0);
+    expect(ets(k, { model: "ZZZ" }).method).not.toBe("Simple exponential smoothing");
+    expect(ets([...k.slice(0, 5), NaN, ...k.slice(5)]).method).not.toBe("Simple exponential smoothing");
+  });
+  it("ets: fixed parameters outside the usual bounds are an error whether the model has the component or not", () => {
+    for (const o of [{ beta: -1 }, { beta: 0 }, { gamma: 2 }, { phi: 0 }, { model: "ANN", phi: 0.5 }, { model: "ANN", alpha: 0.2, beta: 0.5 }, { model: "ANN", alpha: 0.5, gamma: 0.9 }]) {
+      expect(() => ets(x, o)).toThrow("no model able to be fitted");
+    }
+    expect(ets(x, { model: "ANN", beta: 0.1, gamma: 0.1, phi: 0.9 }).method).toBe("ETS(A,N,N)");
+  });
+  it("ets: R's forbidden combinations of the letters and seasonal letters on non-seasonal data", () => {
+    expect(() => ets(x, { model: "ANN", damped: true })).toThrow("Forbidden model combination");
+    expect(() => ets(x, { model: "AMN" })).toThrow("Forbidden model combination");
+    expect(() => ets(x, { frequency: 4, model: "MNM", additiveOnly: true })).toThrow("Forbidden model combination");
+    expect(() => ets(x, { model: "ANA" })).toThrow("Nonseasonal data");
+    expect(ets(x, { model: "ANZ" }).method).toBe("ETS(A,N,N)");
+    expect(() => ets(x, { model: "ZZN", damped: true })).not.toThrow();
+    expect(() => ets(x, { frequency: 0 })).toThrow("'frequency' must be positive");
+  });
+  it("a constant fit has sigma2 0: intervals of one value and simulated paths of a constant (R's), not NaN", () => {
+    const s = ses([21.816], { h: 1, alpha: 0.5, level: [50, 90] });
+    expect([...s.lower[0]!, ...s.upper[0]!]).toEqual([21.816, 21.816, 21.816, 21.816]);
+    const k = new Array<number>(4).fill(1.9457817077636719e295);
+    expect(forecastEts(ets(k, { frequency: 4, model: "MMN" }), { h: 6, npaths: 2, seed: 0.5 }).mean).toEqual(new Array<number>(6).fill(1.9457817077636719e295));
+  });
+  it("holtWinters: R's checks of the frequency and of the length; start values given at unit scale for a tiny series (R's SSE)", () => {
+    expect(() => holtWinters(x)).toThrow("time series has no or less than 2 periods");
+    expect(() => holtWinters(x, { frequency: 0.5, gamma: 0.5 })).toThrow("time series has no or less than 2 periods");
+    expect(() => holtWinters(x, { gamma: 0 })).toThrow("time series has no or less than 2 periods");
+    expect(() => holtWinters(x, { frequency: 0, gamma: false })).toThrow("'frequency' must be positive");
+    expect(() => holtWinters([21], { beta: false, gamma: false })).toThrow("'ts' object must have one or more observations");
+    expect(() => holtWinters([21, 22], { gamma: false })).toThrow("'ts' object must have one or more observations");
+    // cases 119 and 4: R's SSE 0.33203125 and 1.578125 (rStats.js overflowed the start values divided by 2^-1013 to Infinity)
+    const t = 1.5804290771484373e-305;
+    close([holtWinters([t, t, t, t, t], { alpha: 0.5, beta: false, gamma: false, lStart: 0.5 }).SSE], [0.33203125]);
+    close([holtWinters([2e-299, 1.8e-299, 1.2e-299, 5.6378e-298, 2.4e-299], { alpha: 0.5, beta: 0, gamma: false, bStart: 0.5 }).SSE], [1.578125]);
+    expect(() => predictHoltWinters(holtWinters(x, { gamma: false }), { nAhead: 0.5 })).toThrow("'n.ahead' must be at least 1");
+  });
+  it("holt, hw and thetaf: R's checks; holt's warnings for a damped trend", () => {
+    expect(() => holt([21])).toThrow("I need at least two observations to estimate trend.");
+    expect(() => thetaf([21])).toThrow("at least two values are needed");
+    expect(() => thetaf(x, { frequency: 0 })).toThrow("'frequency' must be positive");
+    const w: string[] = [];
+    const previous = setWarningHandler((m) => { w.push(...(Array.isArray(m) ? m : [String(m)])); });
+    try { holt([20, 22, 21, 23, 22], { damped: true, h: 1 }); holt(x, { damped: true, initial: "simple", h: 1 }); } finally { setWarningHandler(previous); }
+    expect(w.join("|")).toMatch(/Not enough data to use damping.*Damped Holt's method requires optimal initialization/s);
+    // initial = "simple" with a missing value in the first two periods (case 584: a constant, R's forecasts the constant)
+    const k = new Array<number>(49).fill(1e8); k[19] = NaN;
+    expect(hw(k, { frequency: 12, initial: "simple", h: 2 }).mean).toEqual([1e8, 1e8]);
+  });
+});
+
+describe("ar (p2i: the cases of experiments/fuzz1351-timeseries-arsim.json)", () => {
+  it("OLS without demean fits no intercept (case 209: R's residuals are the series, var.pred 10000003800000384)", () => {
+    const r = ar([100000016, 100000014, 100000026, 100000020], { method: "ols", orderMax: 0, demean: false });
+    expect(r.residuals).toEqual([100000016, 100000014, 100000026, 100000020]);
+    expect(Math.abs(r.varPred / 10000003800000384 - 1)).toBeLessThan(1e-14);
+    expect(r.xIntercept).toBeUndefined();
+  });
+  it("a given order.max is truncated and must be below the number of values; OLS and MLE with aic false fit order.max alone", () => {
+    const x = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3, 2, 3, 8, 4];
+    expect(ar(x, { method: "ols", orderMax: 0.5 }).order).toBe(0);
+    expect(() => ar([1, 2], { method: "burg", orderMax: 2 })).toThrow("'order.max' must be < 'n.used'");
+    // case 12: R's aic is the one element 0
+    const r12 = ar([100000000.00001858, 100000000.00001858], { method: "ols", aic: false, demean: false, varMethod: 2 });
+    expect([r12.order, r12.aic, r12.ar]).toEqual([1, [0], [1]]);
+    expect(ar(x, { method: "mle", orderMax: 2, aic: false }).aic).toEqual([0]);
+  });
+  it("Burg without demean refuses a constant (R's zero-variance series); OLS of a constant: the exact fits' AIC 0, not NaN", () => {
+    const k = new Array<number>(20).fill(7);
+    expect(() => ar(k, { method: "burg", demean: false })).toThrow("zero-variance series");
+    // (R gives the singular orders Inf with its warning: NEW-ts-7)
+    expect(ar(k, { method: "ols", orderMax: 2 }).aic).toEqual([0, 0, 0]);
+  });
+  it("arimaSim keeps R's stream (experiments/fuzz1351-timeseries-arsim.json: every case of arima.sim matches)", () => {
+    expect(arimaSim({ ar: [0.5] }, 3, { innov: [1, 2, 3], startInnov: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }).length).toBe(3);
   });
 });
