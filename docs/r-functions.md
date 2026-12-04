@@ -442,7 +442,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `qlnorm()` | `qlnorm` | Quantile function of the log-normal distribution. |
 | `qlogis()` | `qlogis` | Quantile function of the logistic distribution. |
 | `mvtnorm::qmvnorm()` | `qmvnorm` | The equicoordinate quantile of the multivariate normal, as mvtnorm's `qmvnorm(p, tail, corr)`. |
-| `mvtnorm::qmvt()` | `qmvt` | The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p, as mvtnorm's `qmvt(p, tail, df, corr)`. |
+| `mvtnorm::qmvt()` | `qmvt` | The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p, as mvtnorm's `qmvt(p, tail, df, corr)` (df 0 or Infinity: the normal; a negative df. |
 | `qnbinom()` | `qnbinom` | Quantile function of the negative binomial distribution. |
 | `qnorm()` | `qnorm` | Quantile function of the normal distribution. |
 | `extraDistr::qpareto()` | `qpareto` | Quantile function of the Pareto distribution. |

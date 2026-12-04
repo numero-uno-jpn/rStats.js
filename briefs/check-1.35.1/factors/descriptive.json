@@ -553,6 +553,7 @@
     "qcc": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "groups": [["sizes","type"],["center","type"]],
+      "groupsEdited": true,
       "factors": {
         "type": {"levels":[{"level":"default","absent":true},{"level":"R","eq":["R"]},{"level":"S","eq":["S"]},{"level":"c","eq":["c"]},{"level":"g","eq":["g"]},{"level":"np","eq":["np"]},{"level":"p","eq":["p"]},{"level":"u","eq":["u"]},{"level":"xbar","eq":["xbar"]},{"level":"xbar.one","eq":["xbar.one"]}]},
         "sizes": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},
