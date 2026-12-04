@@ -31,6 +31,19 @@
 注意: x86_64 の R の貪欲法が遅い (2 関数で約 2 分)、`source()` は r-experiment-check が拒むので lib と連結して流す、
 `@vitest/coverage-v8` はなく inspector で分岐を取っている、exempt.json は空 (迷ったものは p0-done に)。
 
+**続き (2026-12-04、ユーザー離席中は推奨で自律)**: 生成は JS (`scripts/fuzz-array.mjs`)、fixture は分野ごと (`test/fixtures/fuzz1351/<area>.json`
+と largeN の `-large.json.gz`)、`FUZZ1351_ONLY` で一部の実験だけを oracle に。P1 (1.35.0 の新しい関数) は完了・コミット済み
+(ece2fc07 → b56299d0 → 9de14577 → 0cc1a865 → fb8dea4f → 35e6c8f7)。報告 `briefs/check-1.35.1/p1-done.ja.md`・`p1-emmixed-done.ja.md`・
+`p1-integ-done.ja.md`。未照合の関数 593 → 550、2 個の組 598891 → 530705 (P2 の分は未算入)。
+離席中の決定 (推奨): 新しい種類 = KNOWN に当たらないもの / R の不正確さは許容でなく絞った KNOWN / largeN は配列の外に 1 件 /
+訳は P6 / simulate の負の sigma はエラー / R の警告 (matrix・kappa・chol pivot・lu) を足す / mpmath の値は experiments/ に /
+simulateGlmer の sigma の組 60 件は exempt のまま。
+P2: special・linalg 済み (未コミット、`p2-done.ja.md`)。動いている: P2 後半 (sampleSize の McNemar の回帰 (9de14577 の
+powerPaired2x2 が候補)・R の警告・numerics・multivariate)、P2c (causal・plot・smoothing・timeseries、`p2c-done.ja.md`)。
+後で回すもの: tests の残り (confint/profile/predictRmaMv、rmaMv の gamma2・phi・btt・slab・control、crr の cov2・tf・init・names、
+survfit の newdata・times、rma の control、NEW-agree-2 の負の errorRatio、mcreg・ciCoords の型にない値 6 つ)、confintGlmer の
+boot 既定 nsim の配列外 1 件、差異 DB・CHANGELOG の記入 (案は各報告)、TSDoc の追記 (各報告)。
+
 ## セッション 54 の最後 (2026-12-03〜04): 1.34.1 と 1.35.0 を公開した。次の計画は案の段階
 
 **公開** (ユーザーの指示・承認のうえ):
