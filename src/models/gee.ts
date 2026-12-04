@@ -53,7 +53,7 @@ export type GeeStdErr = "san.se";
 export interface GeeOptions {
   /** Cluster identifier column or values. */
   id: string | GeeId;
-  /** Within-cluster observation order or wave values. */
+  /** Within-cluster observation order or wave values; they enter by their rank among the distinct values (as geepack's: the AR(1) distance of waves 1, 2, 4, 5 is that of 1, 2, 3, 4). */
   waves?: string | Sample;
   /** Response distribution used by the estimating equations. */
   family?: GlmFamilyName | GlmFamilySpec;
@@ -139,7 +139,7 @@ export interface GeeResult {
   rows: number[];
   /** Cluster identifiers corresponding to retained rows. */
   clusterIds: (number | string | boolean)[];
-  /** Within-cluster observation order or wave values. */
+  /** Within-cluster observation order (0-based), or the rank of each given wave among the distinct wave values. */
   waves: number[];
   /** Warnings recorded while fitting or summarizing the model. */
   warnings: string[];
@@ -171,7 +171,7 @@ export interface GeeResult {
     y: number[];
     /** Cluster identifiers for retained observations. */
     ids: (number | string | boolean)[];
-    /** Within-cluster observation order or wave values. */
+    /** Within-cluster observation order (0-based), or the rank of each given wave among the distinct wave values. */
     waves: number[];
     /** Prior observation weights. */
     weights: number[];
@@ -607,7 +607,18 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   if (active.length === 0) throw new RangeError("no observations with positive weight");
   const rows = active.map((i) => frameRows[i]!);
   const n = rows.length;
-  const x = active.map((i) => d.x[i]!);
+  const xRows = active.map((i) => d.x[i]!);
+  // (a column far from 1 in size, beyond 2^+-30, e.g. x near 1e-300, is fitted divided by its power of 2 and the
+  // coefficients and covariances scaled back exactly: the working information was singular to the elimination there;
+  // 1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)
+  const colExp = (d.colNames.map((_, j) => {
+    const m = Math.max(...xRows.map((r) => Math.abs(r[j]!)));
+    const e = m > 0 && Number.isFinite(m) ? Math.floor(Math.log2(m)) : 0;
+    return Math.abs(e) > 30 ? e : 0;
+  }));
+  const x = colExp.some((e) => e !== 0) ? xRows.map((r) => r.map((v, j) => v * 2 ** -colExp[j]!)) : xRows;
+  const back = (b: number[]): number[] => b.map((v, j) => v * 2 ** -colExp[j]!);
+  const backCov = (m: number[][]): number[][] => m.map((r, j) => r.map((v, k) => v * 2 ** -colExp[j]! * 2 ** -colExp[k]!));
   const y = active.map((i) => d.y![i]!);
   const ids = active.map((i) => frameIds[i]!);
   let waves = active.map((i) => frameWaves[i]!);
@@ -617,6 +628,13 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   if (y.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("offset must be finite");
   const clusterGroups = groups(ids);
+  // given waves enter by their rank among the distinct wave values of the rows used, as geepack's (the AR(1) distance of
+  // waves 1, 2, 4, 5 in every cluster is that of 1, 2, 3, 4: experiments/check1351-p3h-geeprobe6.txt; 1.35.1 P3b/p3h)
+  if (options.waves !== undefined) {
+    const distinct = [...new Set(waves)].sort((a, b) => a - b);
+    const rank = new Map(distinct.map((w, k) => [w, k] as const));
+    waves = waves.map((w) => rank.get(w)!);
+  }
   if (options.waves === undefined) {
     waves = new Array<number>(n).fill(0);
     for (const g of clusterGroups) for (let j = 0; j < g.length; j++) waves[g[j]!] = j;
@@ -703,15 +721,15 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
     const fitted = new Array<number>(inputN).fill(NaN), linear = fitted.slice(), residuals = fitted.slice(), pearson = fitted.slice();
     rows.forEach((r, i) => { fitted[r] = ev.mu[i]!; linear[r] = ev.eta[i]!; residuals[r] = ev.residuals[i]!; pearson[r] = ev.pearson[i]!; });
     const result: GeeResult = {
-      coefficients: beta, fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
-      covariance, modelCovariance, independenceCovariance, alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
+      coefficients: back(beta), fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
+      covariance: backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
       link: family.name, corstr, stdErr, columnNames: d.colNames, rows, clusterIds: ids, waves,
       warnings: warnings.list.slice(),
       model: { formula, meanFormula: split.meanFormula, offsetTerms: split.terms,
         offsetOptionColumn: typeof options.offset === "string" ? options.offset : undefined,
         hasExternalOffset: options.offset !== undefined, termAssign: d.assign.slice(),
         termLabels: d.terms.termLabels.slice(), responseVariable: d.terms.variables[d.terms.response]!,
-        intercept: d.terms.intercept, x: x, y, ids, waves, weights, offset, family: options.family ?? "gaussian",
+        intercept: d.terms.intercept, x: xRows, y, ids, waves, weights, offset, family: options.family ?? "gaussian",
         link: options.link, corstr, scaleFix: options["scale.fix"] ?? false, scaleValue: options["scale.value"] ?? 1, epsilon, maxit,
         zcor, data },
     };

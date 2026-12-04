@@ -1,0 +1,76 @@
+no id : ERROR: id variable not found.
+default : 1.12338700 1.02568920 0.09604196 | alpha  | scale 0.5847619
+id vector : 1.12338700 1.02568920 0.09604196 | alpha  | scale 0.5847619
+maxit 0 : ERROR: maximum number of iterations must be > 0
+maxit -1 : ERROR: maximum number of iterations must be > 0
+maxit 0.5 : 1.12338700 1.02568920 0.09604196 | alpha 0 | scale 0.5847619
+maxit 2 : 1.0902104 1.0609662 0.1527123 | alpha -0.155828 | scale 0.5860136
+eps 0 : ERROR: value of epsilon must be > 0
+eps -1 : ERROR: value of epsilon must be > 0
+eps 1e-10 : 1.088150 1.063443 0.156144 | alpha -0.156241 | scale 0.586192
+maxit arg : ERROR: variable lengths differ (found for '(maxit)')
+epsilon arg : ERROR: variable lengths differ (found for '(epsilon)')
+scale.fix : 1.12338700 1.02568920 0.09604196 | alpha  | scale 0.5847619
+scale.fix value 4 : ERROR: variable lengths differ (found for '(scale.value)')
+scale.value 4 no fix : ERROR: variable lengths differ (found for '(scale.value)')
+scale.fix false value 4 : ERROR: variable lengths differ (found for '(scale.value)')
+independence : 1.12338700 1.02568920 0.09604196 | alpha  | scale 0.5847619
+exchangeable : 1.0881508 1.0634428 0.1561431 | alpha -0.156241 | scale 0.586192
+ar1 : 1.15296140 1.02069610 0.03625924 | alpha 0.0768099 | scale 0.5850056
+unstructured :  1.664640  1.652436 -1.734826 | alpha  0.343775  0.170350 -0.273259 -0.285463 -0.953803  0.580167 | scale 1.262645
+std.err jack : 1.12338700 1.02568920 0.09604196 | alpha  | scale 0.5847619
+std.err bad : ERROR: the condition has length > 1
+corstr bad : ERROR: the condition has length > 1
+userdefined zcor :  1.3919382  0.9292174 -0.1141059 | alpha  0.631800 -0.279752 | scale 0.6179471
+userdefined no zcor : ERROR: need zcor matrix for userdefined corstr.
+fixed : 1.15384230 0.99976419 0.04205203 | alpha 1 | scale 0.5855033
+weights : 0.9327569 0.9685119 0.5219989 | alpha  | scale 0.5424132
+weights0 : 0.9472053 0.9714491 0.5197847 | alpha  | scale 0.5614562
+Warning messages:
+1: In summary.glm(object) :
+  observations with zero weight not used for calculating dispersion
+2: In summary.glm(object) :
+  observations with zero weight not used for calculating dispersion
+offset :  1.123387  1.025689 -0.903958 | alpha  | scale 0.5847619
+na y : 1.0616886 1.0740878 0.1183007 | alpha  | scale 0.5669779
+na y omit : 1.0616886 1.0740878 0.1183007 | alpha  | scale 0.5669779
+family gaussian : 1.12338700 1.02568920 0.09604196 | alpha  | scale 0.5847619
+family binomial : -0.2544405  0.7123477 -0.4960140 | alpha  | scale 0.9960197
+family poisson :  0.61719653  0.34555722 -0.05012497 | alpha  | scale 1.041937
+family Gamma : 0.34894271 0.01968001 0.16850583 | alpha  | scale 0.2494115
+family inverse.gaussian : ERROR: mean.link invalid.
+family quasi : ERROR: variance invalid.
+family quasibinomial : ERROR: variance invalid.
+family quasipoisson : ERROR: variance invalid.
+family quasi mu : ERROR: variance invalid.
+family quasi mu^2 : ERROR: variance invalid.
+family quasi mu(1-mu) : ERROR: variance invalid. | WARN: glm.fit: algorithm did not converge
+family quasi mu^3 : ERROR: variance invalid.
+family gaussian power -1 :  1.02874310 -0.05416468 -0.37018885 | alpha  | scale 1.399443
+family gaussian power 0 :  1.02874310 -0.05416468 -0.37018885 | alpha  | scale 1.399443
+family gaussian power 0.5 : ERROR: mean.link invalid.
+family gaussian power 2 : ERROR: mean.link invalid.
+family poisson power -1 :  0.61719653  0.34555722 -0.05012497 | alpha  | scale 1.041937
+family poisson power 0 :  0.61719653  0.34555722 -0.05012497 | alpha  | scale 1.041937
+family poisson power 0.5 : ERROR: mean.link invalid.
+family poisson power 2 : ERROR: no valid set of coefficients has been found: please supply starting values
+family Gamma power -1 :  1.05158310 -0.03571043 -0.42303538 | alpha  | scale 0.2462714
+family Gamma power 0 :  1.05158310 -0.03571043 -0.42303538 | alpha  | scale 0.2462714
+family Gamma power 0.5 : ERROR: mean.link invalid.
+family Gamma power 2 : ERROR: mean.link invalid.
+family inverse.gaussian power -1 : ERROR: variance invalid.
+family inverse.gaussian power 0 : ERROR: variance invalid.
+family inverse.gaussian power 0.5 : ERROR: mean.link invalid.
+family inverse.gaussian power 2 : ERROR: mean.link invalid. | WARN: glm.fit: algorithm did not converge
+family quasi power -1 : ERROR: variance invalid.
+family quasi power 0 : ERROR: variance invalid.
+family quasi power 0.5 : ERROR: mean.link invalid.
+family quasi power 2 : ERROR: mean.link invalid.
+family quasipoisson power -1 : ERROR: variance invalid.
+family quasipoisson power 0 : ERROR: variance invalid.
+family quasipoisson power 0.5 : ERROR: mean.link invalid.
+family quasipoisson power 2 : ERROR: no valid set of coefficients has been found: please supply starting values
+family binomial power -1 : -0.6385338  0.6117769 -0.9177854 | alpha  | scale 1.112432 | WARN: glm.fit: algorithm did not converge
+family binomial power 0 : -0.6385338  0.6117769 -0.9177854 | alpha  | scale 1.112432 | WARN: glm.fit: algorithm did not converge
+family binomial power 0.5 : ERROR: mean.link invalid.
+family binomial power 2 : ERROR: no valid set of coefficients has been found: please supply starting values

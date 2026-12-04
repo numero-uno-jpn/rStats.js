@@ -271,3 +271,72 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
     short of the maximum (its -2 logLik not below rStats.js's) on x1 near 1e8 with an outlier (which R's QR keeps), both
     fits failing (predict.clm), and R's refit in scale_test failing silently on a few rows. The knowns' conditions were
     widened (no source change): 0 left, newBySet 0/0/0/0/0. describe.skip removed.
+
+## 10. The last group of /regression (5th agent, p3h, 2026-12-05; base 86b04ca8, docker p3h-*)
+
+1. Ordinal and multinomial, the 6th seed (the integrator's decision: strictly one more seed after the 5th widened the
+   knowns). Seed 1351006 (2036 cases): no new kind (newBySet 0 for every seed), but one case outside the knowns in
+   a known kind: confint.polr at level 0.99 with an outlier, R's lower limit of x1 NA, the others within 1e-4 of
+   rStats.js's. ?profile.polr profiles to the 99% cut-off only (alpha 0.01), so a 99% limit can lie outside R's
+   spline: NEW-reg-49 at the edge of R's profile (a known of its own, the finite limits checked within 1e-3 of the
+   width). A 7th seed 1351007 was then added (strictly: the 6th seed brought one case outside the knowns).
+2. aov helpers (alias, dummy.coef, line, model.tables, proj, replications, se.contrast; new experiment
+   fuzz1351-regression-aovtools). Probe `check1351-p3h-aovprobe1.{R,txt}`: line's iter below 1 gives median(y) and
+   slope 0 and a fraction is truncated (D0940: rStats.js's error levels), se.contrast refuses coef not summing to 0,
+   model.tables' "Design is unbalanced" is a message (the experiment records R's messages with the warnings, as
+   rStats.js lists them).
+3. First run (3 seeds, 246 cases), 21 kinds: line's iter (D0940); se.contrast with a missing y, R's error "'qr' and
+   'y' must have the same number of rows" (its groups over the data's rows; rStats.js takes the fit's rows: checked
+   equal to the data without the row, NEW-reg-51); replications' empty entry for the numeric term (R's list; compared
+   without it); dummy.coef got lm's own warning in the test (removed: R's lm does not warn); y near 1e308 (offset
+   and scaleHuge) or 1e300: R's QR fails ("NA/NaN/Inf in foreign function call") or its sums of squares overflow
+   (NaN, Inf), rStats.js's results equal those of y times 2^-1000 scaled back (NEW-reg-52); the rest rounding
+   residue of a constant y, saturated cells or y near 1e300 (both within 1e-10 of max|y|: D0517's comparison).
+4. Fixed: se.contrast and model.tables' standard errors took sigma from the residual sum of squares, which
+   overflows for y near 1e301 (Inf): now from the residuals scaled by the largest (the R values of the unscaled data
+   in `check1351-p3h-fixes1.{R,json}`, the test fails on the old source).
+5. Seed 1351004 added: no new kind (newBySet 0/0/0/0; 326 cases).
+6. Ordinal, the 7th seed 1351007 (2374 cases): 2 cases outside the knowns, both of kinds first seen in 1351001: R's
+   clm stopping at its own (default) start ("Non-finite log-likelihood at starting value": cloglog, a scale formula,
+   an outlier and a weight of 1e8; rStats.js fits with its code 1 warning) and confint.multinom on 10 separated rows
+   that rStats.js does not flag (a variance above 1e6; R's limits where its optimiser stopped). Knowns added (NEW-reg-39
+   at R's own start; D0743's kind without the warning). Strictly an 8th seed would be next; not run.
+7. geeglm and its follow-ups (new experiment fuzz1351-regression-gee). Probes: `check1351-p3h-geeprobe1` (geepack
+   refuses the quasi families and inverse.gaussian, "variance invalid."; cauchit, sqrt and power(lambda > 0) links,
+   "mean.link invalid."; power(lambda <= 0) is R's log link; maxit <= 0 and epsilon <= 0 are errors, maxit 0.5 runs no
+   iteration; geeglm refuses scale.value and control arguments at its top level, "variable lengths differ"),
+   `-geeprobe2` (geese takes scale.value; predict.geeglm ignores newoffset; anova's test "score" gives Wald's table;
+   a missing x1 with exchangeable fails "nrow(zsca) and length(y) not match"; 1e8 + x1 or a constant x1: "rank
+   deficient"), `-geeprobe3` (scale.fix = TRUE holds the scale at the starting glm's Pearson moment sum r^2 / N,
+   whatever scale.value: against the help page; settled in that experiment), `-geeprobe4` (geese never returns on x1
+   near 1e300 with the Gamma, poisson or binomial family: those rows forbidden, and every R value computed in a
+   forked child not waited for beyond 30 s (parallel::mcparallel; setTimeLimit does not stop compiled code); a child
+   that crashes gives "R's process ended without a value"), `-geeprobe5` (geepack reads a given zcor with the other
+   structures: independence reports zeros, exchangeable/ar1 an error unless one row per cluster, unstructured one
+   alpha per column), `-geeprobe6` (the waves enter by their rank among the distinct wave values: 1, 2, 4, 5 is 1, 2,
+   3, 4 to AR(1), and a cluster's own 6 moves the ranks).
+8. First run hung (the first row was x1 near 1e300 with Gamma): rows forbidden, the forked child added; the follow-up
+   refits and QIC need the formula and options as globals (QIC evaluates the call again: "object 'fm' not found").
+9. Fixed in rStats.js: geeglm on a column beyond 2^+-30 (x1 near 1e-300) threw "singular working information
+   matrix": the column is fitted divided by its power of 2 and the coefficients and covariances scaled back
+   (`check1351-p3h-fixes2`); geeglm's given waves now enter by their rank among the distinct values, as geepack's
+   (`check1351-p3h-fixes3`; the case predict.geeglm #415 agreed after it). Both regression tests fail on the old source.
+10. Not fixed (for the integrator): BUG-reg-10 (binomial GEE on 1e8 + x: singular to rStats.js's elimination, no
+    centring), BUG-reg-11 (the starting glm's warnings are dropped; geepack passes them on), BUG-reg-12 (the
+    convergence bound epsilon times the largest coefficient lets the slopes stop 1e-2 short when the intercept is
+    1e8; a per-coefficient bound was tried and failed test/gee.test.ts's AR(1) gap case, whose correlation search
+    settles to about 1e-9 only: reverted). The power links with a non-quasi family (rStats.js's documented "quasi
+    only", R takes any link object) are NEW-reg-54 (design), for the integrator to decide.
+11. Three seeds (525 cases): 0 outside the knowns, newBySet 0/0/0 (the knowns were written over all three). Seed
+    1351004 added and run (section 13 of the report has its result).
+12. tobit and betareg (new experiment fuzz1351-regression-tobit; probe `check1351-p3h-tobitprobe1`): R refuses left >=
+    right, df ("unused argument"), parms below 3 and parms with a distribution other than t, weights of 0; maxiter
+    <= 0 and 0.5 return the start; rel.tolerance <= 0 never converges; toler.chol has no effect; betareg's maxit is
+    optim's (no effect on the result; its Fisher scoring follows). First run (3 seeds, 887 cases): 260 cases outside
+    the knowns, sorted coarsely in the report; R's NA coefficients (aliased x2, a level of g absent) are compared
+    without them (prepareR). The test is describe.skip: the triage is left for the next agent.
+13. gee, the 4th seed: the run ended without output (about 28 children that did not return ran the container out of
+    memory). x1 near 1e300 or 1e-300 with any non-identity link forbidden too (the hung rows were all such, plus a
+    few constant or weight-0 rows), the arrays of all four seeds made again and run (770 cases, 6 children left
+    running): 9 cases outside the knowns in seeds 1351001-03 (new arrays), seed 1351004 no new kind. BUG-reg-11's
+    known widened to every function. The test is describe.skip with the 9 cases listed; not triaged further.

@@ -2,7 +2,9 @@
 // comparisons with R on covering arrays (test/fuzz1351-regression-*.test.ts). R's values: experiments/check1351-p3b-*.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull } from "../src/entries/regression.js";
+import { aov } from "../src/htest/aov.js";
+import type { LmFormulaResult } from "../src/models/lm.js";
+import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull, modelTables, seContrast, geeglm } from "../src/entries/regression.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -386,5 +388,53 @@ describe("polr, clm and loglin (experiments/check1351-p3b-fixes8.R; 1.35.1 P3b, 
     expect(l.warnings).toEqual([]);
     expect(loglm("~ A*B + C", t).warnings).toEqual([]);
     expect(() => loglin({ ...t, counts: [5, 3, -1, 2, 6, 4, 7, 9] }, [["A", "B"], ["C"]])).toThrow();
+  });
+});
+
+describe("aov helpers (experiments/check1351-p3h-fixes1.R; 1.35.1 P3b, p3h)", () => {
+  const r = json("check1351-p3h-fixes1.json") as Record<string, unknown>;
+  it("gives se.contrast and model.tables' standard errors of a response near 1e301 (the sum of squares overflowed: Inf; R's Inf)", () => {
+    const y = num(r.y);
+    const A = y.map((_, i) => ["a", "b", "c"][i % 3]!), B = y.map((_, i) => (i < 6 ? "p" : "q"));
+    const d = { y: y.map((v) => v * 2 ** 1000), A, B };
+    expect(r.seContrastScaled).toBe("Inf");
+    const f = aov("y ~ A + B", d) as LmFormulaResult;
+    const s = seContrast(f, ["a", "b", "c"].map((g) => A.map((v) => v === g)), { coef: [-1, 0.5, 0.5] }) as number;
+    close([s / 2 ** 1000], num(r.seContrast), 1e-12);
+    const mt = modelTables(f, d, { se: true });
+    close(["A", "B"].map((k) => mt.se![k]! / 2 ** 1000), num(r.se), 1e-12);
+  });
+});
+
+describe("geeglm (experiments/check1351-p3h-fixes2.R; 1.35.1 P3b, p3h)", () => {
+  const r = json("check1351-p3h-fixes2.json") as Record<string, unknown>;
+  it("fits a column near 1e-301 (x1 times 2^-1000) as the unscaled one, scaled back (it threw \"singular working information matrix\"; R's covariances NaN)", () => {
+    const y = num(r.y), x1 = num(r.x1), x2 = num(r.x2);
+    const id = y.map((_, i) => Math.floor(i / 4) + 1);
+    expect(num(r.scaledVcov).every(Number.isNaN)).toBe(true);
+    const f = geeglm("y ~ x1 + x2", { y, x1: x1.map((v) => v * 2 ** -1000), x2, id }, { id: "id", corstr: "exchangeable", epsilon: 1e-10, maxit: 200 });
+    const s = [1, 2 ** 1000, 1];
+    close(f.coefficients.map((b, j) => b / s[j]!), num(r.coefficients), 1e-6);
+    // (R's vcov by columns; the variance of x1's coefficient, 0.009 times 2^2000, is beyond the double range: Infinity)
+    const rv = num(r.vcov);
+    expect(f.covariance[1]![1]).toBe(Infinity);
+    for (const [j, k] of [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]] as const) close([f.covariance[j]![k]! / (s[j]! * s[k]!)], [rv[k * 3 + j]!], 1e-5);
+    close(f.alpha, num(r.alpha), 1e-6);
+  });
+});
+
+describe("geeglm's waves (experiments/check1351-p3h-fixes3.R; 1.35.1 P3b, p3h)", () => {
+  const r = json("check1351-p3h-fixes3.json") as Record<string, Record<string, unknown>>;
+  it("takes the waves by their rank among the distinct wave values, as geepack (waves 1, 2, 4, 5 are 1, 2, 3, 4 to AR(1))", () => {
+    const d = { y: num(r.y), x1: num(r.x1), x2: num(r.x2), id: num(r.id), wave: num(r.wave) };
+    const fit = (wave: number[]) => geeglm("y ~ x1 + x2", { ...d, wave }, { id: "id", waves: "wave", family: "poisson", corstr: "ar1", epsilon: 1e-12, maxit: 1000 });
+    const gap = fit(d.wave);
+    close(gap.coefficients, num(r.gap!.coefficients), 1e-8);
+    close(gap.alpha, num(r.gap!.alpha), 1e-6);
+    const w6 = [...d.wave];
+    w6[3] = 6;
+    const six = fit(w6);
+    close(six.coefficients, num(r.six!.coefficients), 1e-8);
+    close(six.alpha, num(r.six!.alpha), 1e-6);
   });
 });

@@ -304,7 +304,7 @@ export function modelTables(fit: LmFormulaResult | AovStrataFit, data: DataFrame
   if (options.se === true) {
     if (!balanced) warnings.push("Design is unbalanced - use se.contrast() for se's");
     else {
-      const sigma = Math.sqrt(fit.rss / fit.dfResidual);
+      const sigma = residualSigma(fit);
       out.se = Object.fromEntries(Object.entries(reps).map(([lab, r]) => [lab, type === "effects" ? sigma / Math.sqrt(r) : sigma * Math.sqrt(2 / r)]));
     }
   }
@@ -371,6 +371,18 @@ function modelTablesStrata(fit: AovStrataFit, type: "effects" | "means", options
 }
 
 /**
+ * The residual standard error sqrt(rss / df) of a fit; when the sum of squares overflows (a response near 1e308) from
+ * the (weighted) residuals scaled by the largest of them (1.35.1 P3b/p3h: it was Inf, R's NaN)
+ */
+function residualSigma(fit: LmFormulaResult): number {
+  if (Number.isFinite(fit.rss)) return Math.sqrt(fit.rss / fit.dfResidual);
+  const r = fit.residuals.map((v, i) => v * Math.sqrt(fit.weights?.[i] ?? 1));
+  const m = Math.max(...r.map(Math.abs));
+  if (!Number.isFinite(m) || m === 0) return Math.sqrt(fit.rss / fit.dfResidual);
+  return m * Math.sqrt(r.reduce((s, v) => s + (v / m) ** 2, 0) / fit.dfResidual);
+}
+
+/**
  * Options for {@link seContrast}.
  *
  * @category Linear models and ANOVA
@@ -430,7 +442,7 @@ export function seContrast(fit: LmFormulaResult | AovStrataFit, contrast: readon
   // (R's error without residual degrees of freedom; it returned rounding residue or NaN; 1.34.0,
   // experiments/check134-X3b-log.md)
   if (!(fit.dfResidual > 0)) throw new RangeError("no degrees of freedom for residuals");
-  const sigma = Math.sqrt(fit.rss / fit.dfResidual);
+  const sigma = residualSigma(fit);
   const rows = qrRows(fit);
   const rank = fit.qr.rank;
   const out = cols.map((w) => {

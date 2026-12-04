@@ -481,3 +481,100 @@ PolrModel.theta、PolrModel.centre (新、@internal)、PolrOptions.maxit、ClmOp
   mle は要因の表を見た (control.* の不正な水準が多く、`error` の印と forbidden を要因の表に足す必要がある。SANN は乱数で exempt の候補)。
 - 差異 DB: NEW-reg-34・35・20 の追記、NEW-reg-36〜50 の本文 (英日)、D0401・D0104・D0741 (decay の追記)・D0743・D0745 への追記。
 - 統合で判断: multinom の D0741 (上)、6 つ目の種を足すか、UNRESOLVED-reg-1〜4 の依頼文の送付。
+
+---
+
+# P3b の続き (5 体目 p3h、2026-12-05、土台 86b04ca8、docker は `p3h-*`、記録は `experiments/check1351-p3b-log.md` の 10 節)
+
+## 13. 順序・多項の 6・7 つ目の種、aov の道具 (完了)、gee (ほぼ完了、KNOWN 外 9)、tobit・betareg (途中)
+
+### 順序・多項 (6 つ目と 7 つ目の種)
+- 種 1351006 (2036 件): 新しい種類 0 (newBySet すべて 0)。ただし既知の種類の中に KNOWN 外 1 件: confint.polr の 0.99 水準 (外れ値) で R の下限が NA。
+  ?profile.polr は alpha 0.01 (99% の切り捨て) までしかプロファイルしないので 99% の限界が R のスプラインの外に出る → **NEW-reg-49 の端** として KNOWN (有限の限界は幅の 1e-3 以内を確かめる)。
+- 厳密には KNOWN 外が出たので **7 つ目の種 1351007** も流した (2374 件、R 約 25 分): KNOWN 外 2 件 → KNOWN を足して 0 (newBySet 0/…/0、1351007 は新しい種類 1 つを数えたがすべて既知の原因):
+  (1) R の clm が**自分の既定の開始値**で "Non-finite log-likelihood at starting value" (cloglog・scale 式・外れ値・重み 1e8) → NEW-reg-39 の拡張 (rStats.js は code 1 の警告つきで当てはめ)。
+  (2) confint.multinom の分離した 10 行で **rStats.js が分離の警告を出さない** (分散 > 1e6 を確かめて D0743 の種類に)。警告が出ないこと自体は rStats.js の不足の候補 (直していない、統合で判断)。
+- 厳密には 8 つ目の種が次 (流していない)。
+
+### aov の道具 (alias・dummy.coef・line・model.tables・proj・replications・se.contrast) — 完了
+- 新 `fuzz1351-regression-aovtools` 326 件 (種 1351001〜04、+2 は single・largeN): alias 13/11/14/14、dummy.coef 10/11/10/11、line 11/11/11/11、model.tables 14/12/15/12、proj 11/14/13/15、replications 9×4、se.contrast 8×4。R 約 1 分。
+- 新しい種類: 3 種で 21 → KNOWN と修正で 0、**4 つ目の種 1351004 で 0** (newBySet 0/0/0/0)。
+- 直した (回帰の試験 `test/check1351Fixes-p3b.test.ts`、R の値 `experiments/check1351-p3h-fixes1.{R,json}`、直す前のソースで落ちることを確かめた):
+  29. **se.contrast と model.tables の標準誤差**: y が 1e301 付近で残差平方和があふれ sigma = Inf → 残差を最大値で割って計算 (`src/models/aovTables.ts` の residualSigma)。TSDoc の変更なし。
+- KNOWN (英文は試験の reason): D0940 (line の iter < 1・小数はエラー)、**NEW-reg-51** (r-fails: 欠測のある y で R の se.contrast が "'qr' and 'y' must have the same number of rows"。rStats.js は当てはめの行で計算、欠測行を除いたデータの値と一致を確認)、**NEW-reg-52** (r-inaccurate、D0684 の種類: y が 1e300・1e308 付近で R の QR・平方和があふれる。rStats.js は y × 2^-1000 の結果を戻したものと一致を確認、または定数の y の丸め残差)、D0517 の比較 (D0975 の種類: 定数の y・飽和したセル・1e300 付近の丸め残差を max|y| の 1e-10 以内で比べる)。
+- 試験の写し方: replications の R のリストに残る数値項の空の要素を除いて比較、model.tables の "Design is unbalanced" は R ではメッセージなので実験で警告として記録。
+
+### gee (geeglm・summary・vcov・predict・anova・QIC) — ほぼ完了 (試験は describe.skip、KNOWN 外 9 件)
+- 最終: `fuzz1351-regression-gee` 770 件 (種 1351001〜04): geeglm 131/126/126/127 +2、summary 11×4 +1、vcov 14/15/13/14 +1、predict 15/14/14/15 +1、anova 12×4 +1、QIC 13/11/12/11 +1。R 約 30 分。
+- 経過: 3 種 525 件で KNOWN 外 0 (newBySet 0/0/0) まで片づけた後、4 つ目の種の実行が、返らない子 (約 28 個) で容器のメモリが尽きて出力なしで終わった → x1 が 1e300・1e-300 付近と恒等以外のリンク (binomial・poisson・Gamma、gaussian の log・inverse、power) の組を forbidden にして**配列を作り直し 4 種で流し直した** (返らない子 6 個)。
+- 4 種の結果: KNOWN 外 **9 件** (種 1351001〜03 の新しい配列で出たもの。**種 1351004 は新しい種類 0**、newBySet 3/3/2/0)。残り: geeglm #208 (scale)、summary #516、predict #641・#645 (値が大きく違う)、anova #679・#685、QIC #727 (R: rank deficient)・#735・#746。未調査なので試験は describe.skip (理由と番号を試験のコメントに)。
+- 実験の仕組み: geepack は x1 が 1e300 付近 (Gamma・poisson・binomial) で**返らない** (`check1351-p3h-geeprobe4.txt`、setTimeLimit はコンパイル済みコードを止めない) → その組を forbidden にし、各ケースの R の値を `parallel::mcparallel` の子で計算して 30 秒で待つのをやめる (返らない子は実行の終わりまで残る。落ちた子は "R's process ended without a value")。R の既定 (epsilon 1e-4) は粗いので、epsilon・maxit が両方既定の行は R も rStats.js も 1e-10・200 (input.tight)。追従の当てはめ・QIC の再評価のため式とオプションは大域変数。
+- KNOWN 外: 173 → 修正と KNOWN で **0** (newBySet 0/0/0)。
+- 直した (回帰の試験 +2、R の値 `check1351-p3h-fixes{2,3}.{R,json}`、どちらも直す前のソースで落ちることを確認):
+  30. **geeglm の列の尺度**: 1e-300 付近の列で "singular working information matrix" → 2^±30 を超える列は 2 の冪で割って当てはめ、係数・共分散を正確に戻す (`src/models/gee.ts`)。TSDoc の変更なし。
+  31. **geeglm の waves**: geepack は waves を**異なる値の中の順位**で使う (1, 2, 4, 5 は AR(1) では 1, 2, 3, 4。あるクラスタだけの 6 で順位が動く: `check1351-p3h-geeprobe6.txt`、実験 2 回)。rStats.js は値の差だった → 順位に。**TSDoc 変更**: GeeOptions.waves、GeeResult.waves、GeeResult.model.waves。
+- R の誤り・設計の違いと差異 DB の案 (試験の reason に英文):
+  - **NEW-reg-54** (design、GlmOptions.link の TSDoc「quasi only」): quasi 以外の family の power リンクはエラー。R の family は任意のリンクオブジェクトを取り (power(λ≤0) は log)、geepack も当てはめる。**統合で判断**: makeFamily の制限を外せば R と同じ (glm にも効く)。
+  - **NEW-reg-55** (r-fails): geepack は quasi 系と inverse.gaussian ("variance invalid.")、cauchit・sqrt・power(λ>0) ("mean.link invalid.") を拒む。rStats.js は当てはめる。
+  - **NEW-reg-56** (r-fails): 欠測のあるデータで geepack が "nrow(zsca) and length(y) not match" (モデル枠は行を落とし、クラスタのデータは落とさない)。rStats.js は完全な行で当てはめ。
+  - **NEW-reg-57** (design): rStats.js はクラスタを使う行 (欠測・重み 0 を除く) で作るので zcor もその対に合わせる (違えばエラー)。geepack は重み 0 の行を残す。
+  - D0401 の種類: 固定の scale.value ≤ 0 はエラー (R の geese は scale.value を無視)、maxit 0.5 はエラー (R は反復なし)。
+  - **NEW-reg-58** (r-fails): geepack のコンパイル済みの当てはめが返らない・落ちる (30 秒で打ち切り)。
+  - **NEW-reg-59** (r-bug、ヘルプと違う): geepack の scale.fix = TRUE は尺度を**開始の glm の Pearson のモーメント (Σr²/N) に固定**し scale.value を使わない (geese は無視、geeglm は "variable lengths differ" で拒む。`check1351-p3h-geeprobe3.txt`、1 回で確定)。rStats.js は scale.value に固定。配列の tight な行には現れなかった (粗い行の NEW-reg-61 に含まれる) ので KNOWN には書いていない。
+  - **NEW-reg-60** (r-inaccurate、D0654 の種類): x1 が 1e300・1e-300 付近 (や 2^-20 と他の軸) で geepack の列が失われる (NaN・Inf・0 の共分散、離れた推定値)。rStats.js は等変 (戻した x1 の当てはめと一致を確認)。
+  - **NEW-reg-61** (design、NEW-reg-2 の種類): 既定の epsilon 1e-4 か maxit 2 の行は止まる点が違う (geepack は係数の最大の変化、rStats.js は相関・尺度を含み最大の係数に相対)。**条件が広い** (tight でない geeglm の違い全部) ので統合で見直しを。
+  - **NEW-reg-62** (design): rStats.js の zcor は userdefined と fixed だけ。geepack は他の構造でも読む (independence は alpha 0 を報告、exchangeable・ar1 はクラスタごと 1 行でなければエラー、unstructured は列ごとに alpha: `check1351-p3h-geeprobe5.txt`)。
+  - **NEW-reg-63** (design、D0979 の種類): 追従の関数の定数の応答 (退化)。
+  - **NEW-reg-64** (r-fails): 2 行のクラスタの unstructured で geepack が "contrasts can be applied only to factors with 2 or more levels"。
+  - D0979: 退化したデータの "singular working information matrix" (R は NaN・Inf か止まった点)。
+  - 試験の写し方: R の `geese` の印 (scale.value の行は geese で当てはめ) を除く、fixed の R の alpha (1、zcor の係数) は比べない。
+- **rStats.js の誤り (直していない、統合で判断)**:
+  - **BUG-reg-10**: 1e8 + x の列の二項 GEE で作業情報行列が特異 (中心化なし。2 の冪の尺度合わせはずれに効かない)。R は当てはめる。
+  - **BUG-reg-11**: geepack は開始の glm の警告 ("glm.fit: fitted probabilities numerically 0 or 1 occurred" など) を出すが rStats.js は捨てる (unreported)。
+  - **BUG-reg-12**: 収束の判定が「epsilon × 最大の係数」なので、応答が 1e8 付近 (切片 1e8) だと epsilon 1e-10 でも傾きが 1e-2 手前で止まる (R の共分散は rStats.js の y − 1e8 の当てはめと一致)。係数ごとの判定に変えると test/gee.test.ts の AR(1) の欠けた waves の例が収束しない (相関の探索が 1e-9 までしか落ち着かない) ので戻した。
+- BUG-reg-11 の KNOWN は 4 種の結果で geeglm・summary・predict・anova・QIC に広げた (開始の glm の警告だけが違うケース)。
+
+### tobit・betareg (tobit・summary.tobit・betareg・summary・confint・predict・residuals) — 途中 (試験は describe.skip)
+- 新 `fuzz1351-regression-tobit` 887 件 (種 1351001〜03): tobit 151/153/152 +2、summary.tobit 9/8/8 +1、betareg 37/35/35 +2、summary 8/8/9 +1、confint 12/11/12 +1、predict 59/56/56 +1、residuals 20/20/19 +1。
+- 探り `check1351-p3h-tobitprobe1.{R,txt}`: R は left ≥ right・df=・parms < 3・t 以外の parms・重み 0 を拒む、maxiter ≤ 0・0.5 は開始値を返す、rel.tolerance ≤ 0 は収束しない、toler.chol は効かない、betareg の maxit は optim のもの (結果に効かない)。
+- KNOWN 外 260 件 (R の NA の係数を除いて比べた後)。粗い仕分け: rStats.js の "initial iteration failed" 44 (D0653: R は NA の値か警告で進む)、"invalid control" 28 (rel.tolerance・toler.chol < 0、D0653 の拡張)、contrasts の 1 水準 13 (rStats.js は存在する水準で因子を作る、R は空の水準を NA の係数で残す)、R の "'names' attribute" 31 (D0654: R の survreg が列を落とせず失敗)、betareg 系の R の失敗 ("non-finite value supplied by optim"・"leading minor"・"missing value") 約 70、betareg の maxit < 1 (D0401) 9、tobit の値の違い 40 (係数の数が違う: contr.sum の g に R が NA を返す例あり、未調査)。
+- 次の担当へ: KNOWN を書いて describe.skip を外し、4 つ目の種。
+
+### exempt に入れたもの (`briefs/check-1.35.1/exempt.json`)
+- options: geeglm/family.variance、geePredict/newoffset (R の predict.geeglm は無視)、tobit/df (R にない、D0761)。
+- values: geeglm の family.variance の 5 値、link・family.link の cauchit・sqrt・1/mu^2、family.family の inverse.gaussian・quasi・quasibinomial・quasipoisson (geepack が拒む。名前の形では 1 行ずつ R のエラーと比べている)。
+- fn-map: geeglm (std.err・scale.fix・scale.value をそのままのキーに)、vcov.geeglm → geeVcov、anova.geeglm → geeAnova、confint.betareg → betaregConfint。
+- 統合へ: geeglm の **family.link.power** は配列で使っている (family = list(family, link = list(power))) が、`fuzz-coverage.mjs` は 2 段の入れ子を数えないので未照合に残る (fn-map の写しでも変わらない)。道具の対応か exempt かの判断を。
+
+### 網羅 (`fuzz-coverage.mjs --no-write --from-experiments`、回帰の分野)
+- 関数 未照合 33 → **13** (残りは glmnet 4、mle 4、BTm・countsToBinomial・qvcalc・worstErrors・btAbilities 5)、キー 141 → 85 (母数 240 → 237: exempt)、値 122 → 32 (182 → 167)、組 未照合 41838 → 28449 (総数 62868 → 61010: error の水準と forbidden)、3 個の組 22639 → 18526、軸の抜け 422 → 191。
+- 注意: tobit・betareg の 7 関数と gee の 6 関数は実験の出力で数えているが試験は describe.skip (gee は 761 件が KNOWN か一致、tobit は未仕分け)。
+
+### 要因の表 (`briefs/check-1.35.1/factors/regression.json`、関数の行だけ手で。groups は変えていない、rqSummary の groupsEdited はそのまま)
+- geeglm (maxit・family.family・link.power・family.link.power の error、forbidden)、tobit (right < 0 の error、left ≥ right・parms の forbidden、parms ≥ 1 を 5、control.maxiter の error)、betareg (maxit の error)、line (iter の error)、aov の道具・tobit・betareg の追従に共通の軸の forbidden。$comment に p3h の段落。
+
+### TSDoc を変えた所 (P6 の訳と索引: `node scripts/r-index.mjs` の作り直しが要る)
+- GeeOptions.waves、GeeResult.waves、GeeResult.model.waves (順位で使う)。
+
+### 既存の試験の期待値を変えた所
+- なし (`test/fuzz1351-regression-ordinal.test.ts` は KNOWN を 3 件足しただけ)。
+
+### 試験
+- FUZZ_FROM_EXPERIMENTS=1 で fuzz1351-regression-ordinal (2374 件、7 種)・-aovtools (326 件)、check1351Fixes-p3b (34 件、+3) が通る。-gee (770 件、KNOWN 外 9) と -tobit は describe.skip。回帰の全 fuzz1351 試験・直した関数を使う既存の試験・fuzz135-models・-realdata をまとめて 22 ファイル 241 件が通る。
+- 直した関数を使う既存の試験: modelTables・seContrast・aovTables を使う 7 ファイル + fuzz135-models・fuzz135-realdata (72 件)、geeglm を使う 8 ファイル + 回帰の試験 + fuzz135-models・-realdata (198 件) が通る。tsc のエラー 0 (自分のファイル)。
+
+### 変更したファイル (5 体目)
+- src: `src/models/aovTables.ts` (residualSigma)、`src/models/gee.ts` (列の 2 の冪の尺度、waves の順位、TSDoc)。
+- 要因・配列・対応: `briefs/check-1.35.1/factors/regression.json` (上の関数の行と $comment)、`briefs/check-1.35.1/arrays/fuzz1351-regression-ordinal.json` (種 1351006・07)、新 `arrays/fuzz1351-regression-{aovtools,gee,tobit}.json`、`briefs/check-1.35.1/{fn-map,exempt}.json` (追記)。
+- 実験: `experiments/fuzz1351-regression-ordinal.{R,json}` (7 種)、新 `experiments/fuzz1351-regression-{aovtools,gee,tobit}.{R,json}`、写し `oracle/_fuzz1351-regression-{ordinal,aovtools,gee,tobit}.R`、新 `experiments/check1351-p3h-{aovprobe1,geeprobe1..6,tobitprobe1}.{R,txt}`、新 `experiments/check1351-p3h-fixes{1,2,3}.{R,json}`。
+- 試験: 新 `test/fuzz1351-regression-{aovtools,gee,tobit}.test.ts`、`test/fuzz1351-regression-ordinal.test.ts` (KNOWN 3 件)、`test/check1351Fixes-p3b.test.ts` (+3 件)。
+- 記録: `experiments/check1351-p3b-log.md` (10 節)、この報告 (13 節)。`scripts/`・`test/helpers/`・`experiments/fuzz1351-lib.R`・`oracle/fuzz1351.R`・`test/fixtures/`・`todo.json`・`coverage.json` は変えていない (coverage.json は一度書いてしまい HEAD から戻した)。p3e の変更には触れていない。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+- regression-aovtools (stats、約 1 分)、regression-gee (geepack、parallel の mcparallel を使う。約 30 分、返らない子が 6 個ほど残る。メモリ 1200m で 28 個では尽きた)、regression-ordinal は 7 種 (約 25 分)。regression-tobit (AER・betareg、約 5 分) は試験が skip の間は不要。
+
+### 差異 DB の案のまとめ
+- 新: NEW-reg-51・52 (aov)、54〜64 (gee)。既存に追記: D0940 (line、変更なし)、D0517/D0975 (aov の道具の丸め残差の比べ方)、D0401 (geeglm の scale.value ≤ 0・maxit 0.5、betareg の maxit)、D0979 (geeglm の退化)、NEW-reg-39 (R 自身の開始値)、NEW-reg-49 (99% の端)、D0743 (警告なしの分離)。
+
+### 残り
+- gee の KNOWN 外 9 件 (上) と describe.skip の解除、tobit・betareg の仕分け (上)、glmnet (4)、BTm ほか (5)、mle (4)。順序・多項の 8 つ目の種 (厳密には)。統合で判断: NEW-reg-54 (power リンク)、BUG-reg-10〜12、NEW-reg-61 の広さ、multinom の分離の警告、family.link.power の数え方。

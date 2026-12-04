@@ -50,6 +50,21 @@
       "fn": "numDEpi",
       "key": "failureFlag",
       "reason": "powerSurvEpi's numDEpi(X1, X2, power, theta, alpha) takes no failure flags (the number of deaths needs no proportion of failures; its help page): rStats.js's EpiPilot type has the field for powerEpi and ssizeEpi"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "reason": "the variance function is the quasi family's only, which geepack refuses (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); quasi as a family name is compared in one row (R's error) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geePredict",
+      "key": "newoffset",
+      "reason": "R's predict.geeglm takes no newoffset: it is ignored, the offset comes from newdata (experiments/check1351-p3h-geeprobe2.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "tobit",
+      "key": "df",
+      "reason": "R's tobit has no df (\"unused argument (df = 5)\": experiments/check1351-p3h-tobitprobe1.txt; D0761): parms, R's name, is compared (1.35.1 P3b/p3h, experiments/fuzz1351-regression-tobit.R)"
     }
   ],
   "values": [
@@ -58,6 +73,96 @@
       "key": "init",
       "value": "ls",
       "reason": "R's init \"ls\" cannot be written in an experiment: the string \"ls\" names a function that scripts/r-experiment-check.mjs refuses everywhere; \"ls\" is R's default init (MASS's help), so the rows at init's default are its fit (1.35.1 P3b, experiments/fuzz1351-regression-robust.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "constant",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "mu",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "mu(1-mu)",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "mu^2",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "mu^3",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "link",
+      "value": "cauchit",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "link",
+      "value": "sqrt",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "link",
+      "value": "1/mu^2",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.link",
+      "value": "cauchit",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.link",
+      "value": "sqrt",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.link",
+      "value": "1/mu^2",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.family",
+      "value": "inverse.gaussian",
+      "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=inverse.gaussian) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.family",
+      "value": "quasi",
+      "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=quasi) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.family",
+      "value": "quasibinomial",
+      "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=quasibinomial) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.family",
+      "value": "quasipoisson",
+      "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=quasipoisson) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
     }
   ],
   "axes": [

@@ -322,6 +322,23 @@ function profileClose(c: FuzzCase, tol: number): boolean {
     return [Math.abs(jv[2 * k]! - lo), Math.abs(jv[2 * k + 1]! - hi)].every((d) => d <= tol * w);
   });
 }
+/**
+ * R's profile limit is NA at a level of 0.99 or more (R profiles polr to the 99% cut-off only, ?profile.polr's alpha
+ * 0.01, so a limit at or beyond it is outside the profiled range), and every limit R gives is within tol of
+ * rStats.js's interval width (1.35.1 P3b/p3h, seed 1351006)
+ */
+function profileEdge(c: FuzzCase, tol: number): boolean {
+  const level = c.opts.level === undefined ? 0.95 : nums(c.opts.level)[0]!;
+  const j = jsFields(c);
+  if (!(level >= 0.99) || j === undefined || c.r.value === undefined) return false;
+  const jr = j.rows as string[], jv = nums(j.values), rr = strs(rv(c).rows), rvals = nums(rv(c).values);
+  return rvals.some(Number.isNaN) && jr.length > 0 && jr.every((name, k) => {
+    const i = rr.indexOf(name);
+    if (i < 0) return false;
+    const w = Math.abs(jv[2 * k + 1]! - jv[2 * k]!);
+    return [0, 1].every((e) => Number.isNaN(rvals[2 * i + e]!) || Math.abs(jv[2 * k + e]! - rvals[2 * i + e]!) <= tol * w);
+  });
+}
 /** rStats.js's polr of a follow-up case has a coefficient with a variance above 1e6: a flat direction (separation) */
 const polrFlat = (c: FuzzCase): boolean => {
   try {
@@ -392,6 +409,11 @@ const FOLLOW: KnownFuzz[] = [
     when: (c) => (c.opts.method ?? "profile") === "profile" && profileClose(c, 1e-3),
     reason: "NEW-reg-49 (r-inaccurate, as glmConfint's D entry): R's profile limits interpolate a spline through the profile on a grid of steps; rStats.js solves for the exact limits; they agree within 1e-3 of the interval's width (checked; 1e-5 to 1e-4 here)",
   })),
+  {
+    fn: "confint.polr",
+    when: (c) => (c.opts.method ?? "profile") === "profile" && profileEdge(c, 1e-3),
+    reason: "NEW-reg-49 (r-inaccurate) at the edge of R's profile: R profiles polr up to the 99% cut-off only (?profile.polr, alpha 0.01), so a 99% limit can fall outside its spline (NA); rStats.js solves for it; R's other limits agree within 1e-3 of the width (checked; seed 1351006, an outlier at level 0.99)",
+  },
   {
     fn: "predict.polr",
     when: (c) => {
@@ -561,6 +583,24 @@ const KNOWN: KnownFuzz[] = [
     fn: "clm",
     when: (c) => c.opts.start !== undefined && /^Non-finite log-likelihood at starting value/.test(c.r.error ?? "") && thrownBy(c) === "",
     reason: "NEW-reg-39 (r-fails): R's clm stops where its log-likelihood at the given start is not finite (a fitted probability below the double range on x1 near 1e8 or an outlier); rStats.js evaluates the log-probabilities on the log scale and fits",
+  },
+  {
+    fn: "clm",
+    when: (c) => c.opts.start === undefined && /^Non-finite log-likelihood at starting value/.test(c.r.error ?? "") && Number.isFinite(ownFit(c, clmOf)?.logLik ?? NaN),
+    reason: "NEW-reg-39 (r-fails) at R's own start: R's clm stops where the log-likelihood at its default start is not finite (seed 1351007: cloglog with a scale formula, an outlier and a weight of 1e8); rStats.js fits (a finite log-likelihood; there with its code 1 warning, the Hessian singular under the weight of 1e8)",
+  },
+  {
+    fn: "confint.multinom",
+    when: (c) => {
+      // separated data that rStats.js does not flag: a variance above 1e6 (a flat direction), R's estimates where its
+      // optimiser stopped (seed 1351007: 10 rows, y4 in 6 of them)
+      try {
+        return multinomVcov(multinom(`y ~ ${rhs(c.input)}`, dataOf(c.input))).vcov.some((r, i) => r[i]! > 1e6);
+      } catch {
+        return false;
+      }
+    },
+    reason: "D0743's kind (separated data, no maximum) without rStats.js's warning: a coefficient variance above 1e6 (checked); R's limits are where its optimiser stopped",
   },
 
 ];
