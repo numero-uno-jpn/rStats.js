@@ -1,5 +1,5 @@
 {
-  "$comment": "The factors of the combinatorial coverage of the area multivariate (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept. 1.35.1 P2d: dist, asDist, hclust, cutree, mahalanobis, covWt, cov2cor, princomp (and its predict and summary), varimax, promax, cancor: the axes act on the data matrix (na: one NA, ties: a coarse grid, constant: a constant column, single: one row (one column for the loadings of varimax and promax), smallN: 2 or 3 rows, the scales, offset: 1e8 added, outlier: one row far off), largeN one case each outside the arrays, optionsCombined is not an axis; dist's and hclust's methods as their literals (an invalid name an error level), cutree's k (<1 an error, 1, >= 2, given) and promax's m edited.",
+  "$comment": "The factors of the combinatorial coverage of the area multivariate (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept. 1.35.1 P2d: dist, asDist, hclust, cutree, mahalanobis, covWt, cov2cor, princomp (and its predict and summary), varimax, promax, cancor: the axes act on the data matrix (na: one NA, ties: a coarse grid, constant: a constant column, single: one row (one column for the loadings of varimax and promax), smallN: 2 or 3 rows, the scales, offset: 1e8 added, outlier: one row far off), largeN one case each outside the arrays, optionsCombined is not an axis; dist's and hclust's methods as their literals (an invalid name an error level), cutree's k (<1 an error, 1, >= 2, given) and promax's m edited. 1.35.1 P2e: lda, ldaPredict, manovaSummary and kmeans edited (the same axes on the data matrix; lda's and ldaPredict's methods their only supported values, a negative tol an error level; ldaPredict's dimen 1, >= 2, < 1 an error; kmeans' algorithm names (an invalid one an error level), iter.max (< 1 an error), nstart).",
   "functions": {
     "manova": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
@@ -9,11 +9,13 @@
       }
     },
     "manovaSummary": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not 2 or 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one row"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other rows"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant columns are all ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant columns have no outlier"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"}],
       "factors": {
-        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]},
-        "intercept": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}],"edited":true},
+        "intercept": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}],"edited":true}
       }
     },
     "cancor": {
@@ -30,26 +32,30 @@
       }
     },
     "lda": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not 2 or 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one row"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other rows"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant columns are all ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant columns have no outlier"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"}],
       "factors": {
-        "method": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
-        "prior": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]},
-        "CV": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
-        "xNames": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "groupLevels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "method": {"levels":[{"level":"default","absent":true},{"level":"moment","eq":["moment"]}],"edited":true},
+        "prior": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}],"edited":true},
+        "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001},{"level":"<0","range":[null,0],"rep":-1,"error":true}],"edited":true},
+        "CV": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}],"edited":true},
+        "xNames": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}],"edited":true},
+        "groupLevels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}],"edited":true},
         "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
       }
     },
     "ldaPredict": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not 2 or 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one row"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other rows"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant columns are all ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant columns have no outlier"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"}],
       "factors": {
-        "method": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
-        "newdata": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "prior": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "dimen": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+        "method": {"levels":[{"level":"default","absent":true},{"level":"plug-in","eq":["plug-in"]}],"edited":true},
+        "newdata": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}],"edited":true},
+        "prior": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}],"edited":true},
+        "dimen": {"levels":[{"level":"default","absent":true},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":2},{"level":"<1","range":[null,1],"rep":0,"error":true}],"edited":true}
       }
     },
     "dist": {
@@ -97,12 +103,14 @@
       }
     },
     "kmeans": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not 2 or 3"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one row"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other rows"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant columns are all ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant columns have no outlier"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"},{"levels":{"algorithm":"MacQueen","@scaleHuge":"yes"},"reason":"R's kmeans with MacQueen on values near 1e294 corrupts its memory (a later gc() stops with \"GC encountered a node ... with an unknown SEXP type\"; experiments/check1351-p2e-kmeans-macqueen1): no result to compare with (NEW-mv-8)"}],
       "factors": {
-        "algorithm": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
-        "iterMax": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
-        "nstart": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+        "algorithm": {"levels":[{"level":"default","absent":true},{"level":"Hartigan-Wong","eq":["Hartigan-Wong"]},{"level":"Lloyd","eq":["Lloyd"]},{"level":"Forgy","eq":["Forgy"]},{"level":"MacQueen","eq":["MacQueen"]},{"level":"invalid","eq":["x"],"error":true}],"edited":true},
+        "iterMax": {"levels":[{"level":"default","absent":true},{"level":"<1","range":[null,1],"rep":0,"error":true},{"level":"1","eq":[1],"rep":1},{"level":"small","range":[1.0000001,10],"rep":3},{"level":">=10","range":[10,null],"rep":30}],"edited":true},
+        "nstart": {"levels":[{"level":"default","absent":true},{"level":"1","eq":[1],"rep":1},{"level":">=2","range":[2,null],"rep":3}],"edited":true}
       }
     },
     "mahalanobis": {

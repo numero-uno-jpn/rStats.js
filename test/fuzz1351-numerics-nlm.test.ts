@@ -239,8 +239,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "nlminb",
-    when: (c) => /the objective is not finite at the start/.test(thrownBy(c)) && (rNum(c, "objective").some((v) => !Number.isFinite(v)) || /out of range/.test(String(rv(c).kind))),
-    reason: "D0913 (r-bug): nlminb where the objective overflows at the start: R returns the start with objective Inf (or stops on a control value first); rStats.js: an error",
+    when: (c) => /the objective is not finite at the start/.test(thrownBy(c)) && rNum(c, "objective").some((v) => !Number.isFinite(v)),
+    reason: "D0913 (r-bug): nlminb where the objective overflows at the start: R returns the start with objective Inf; rStats.js: an error",
   },
   {
     fn: "nlminb",
@@ -254,8 +254,14 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "nlminb",
-    when: (c) => /^'control' component '(diff\.g|sing\.tol|xf\.tol|step\.max|step\.min|x\.tol)' = -?[\d.e]+, is out of range$/.test(String(rv(c).kind)) && js(c) !== undefined,
-    reason: "D0921 (extension NEW-num-13): nlminb takes diff.g, sing.tol, xf.tol, step.min, step.max without effect, so it runs where R's PORT refuses a value out of their ranges (diff.g outside (0, 1), sing.tol and xf.tol outside [0, 1], step.min and step.max <= 0, x.tol < 0) and returns the start with convergence 1 and \"'control' component 'diff.g' = 2, is out of range\"",
+    when: (c) => has(c, "scaleTiny") && ctl(c, "abs.tol") > 0 && rv(c).kind === "converged" && rNum(c, "iterations")[0]! <= 1 &&
+      js(c) !== undefined && nums(js(c)!.objective)[0]! <= rNum(c, "objective")[0]!,
+    reason: "NEW-num-21 (r-bug): nlminb of an objective of size 1e-20 or below (here 1e-300): R's PORT ends at the start after one iteration with \"both X-convergence and relative convergence (5)\" (experiments/check1351-p2e-nlminb-abstol1); rStats.js, with abs.tol > 0, steps to the minimum and reports absolute function convergence (without abs.tol it also stays at the start)",
+  },
+  {
+    fn: "nlminb",
+    when: (c) => rv(c).kind === "false convergence (8)" && c.input.fn === "abs" && js(c) !== undefined && nums(js(c)!.objective)[0]! <= rNum(c, "objective")[0]!,
+    reason: "D0912 (design): on the kinked abs at an offset of 1e8 (finite differences of steps 1e-6 |x| = 100 across the kink) R's PORT stops with \"false convergence (8)\" and rStats.js's method ends at another point short of the minimum, at a value no larger than R's",
   },
   {
     fn: "nlminb",

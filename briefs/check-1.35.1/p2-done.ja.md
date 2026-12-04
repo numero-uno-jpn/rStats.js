@@ -386,3 +386,121 @@ tsc で自分のファイルにエラーなし。fixture のない fuzz1351 の�
   multivariate-basic は分類が終わるまで足さない方がよい。
 - optim・nlm にもう 1 つ種を足して新しい種類 0 を確かめる (最後の KNOWN の変更の後に新しい種を流していない)。
 - 多変量: basic の 37 種類の分類と残り 10 関数。NEW-num-13 (nlminb の制御値の範囲) の判断。
+
+# P2 の続き (p2e): 最適化の仕上げと多変量 (2026-12-04)
+
+土台 95e042b1 (コミットしていない)。docker は `p2e-*` だけ。記録は `experiments/check1351-p2-log.md` の 39〜42。
+
+## 1. 最適化 (`/numerics`) — 完了 (網羅: 関数・キー・値・2 個の組・3 個の組とも未照合 0)
+- ケース数 (種ごと、+1 は largeN): optim 268/270/267/271/270/270/272+1、optimHess 70/71/70/71/70/70/68+1 (種 7 つ)。
+  nlm 49/46/44/46/45/45/49/45/45/47+1、nlminb 216×10 (+1)、constrOptim 97/97/95/92/93/93/98/94/94/96+1 (種 10 個)。
+- 新しい種類 (KNOWN 外): optim は 1351006 で 4 → 片づけ → **1351007 で 0**。nlm は 1351007 で 1、1351008 で 1、1351009 で 1
+  (それぞれ片づけ) → **1351010 で 0**。
+- 直したもの (回帰の試験 `test/check1351Fixes-p2.test.ts`、TSDoc 済み):
+  1. **NEW-num-13 (決定どおり)**: nlminb が R の範囲外の制御値を R と同じく拒む。範囲は R の出力の二分探索
+     (ctl1〜3): diffG [eps, 1]、relTol [eps, 0.1]、xTol・xfTol・singTol [0, 1]、stepMin・stepMax (0, Inf)、scaleInit [-10, Inf)、
+     absTol [0, Inf)、NaN は拒む (evalMax・iterMax は検査なし)。R と同じ順 (diff.g, scale.init, sing.tol, step.max, step.min,
+     xf.tol, x.tol, rel.tol, abs.tol) で 1 つを %g の値で名指し、開始値をそのまま (境界に寄せず)、objective 0・convergence 1・
+     反復 0・評価 [0,0]。NA の開始値・lower > upper より先、scale ≤ 0 より後。目的関数を開始値で 1 回評価し NA なら R の警告
+     "NA/NaN function evaluation" (ctl4)。
+  2. **optim の SANN が gr を無視していた**: R は gr を次の候補を作る関数に使う (?optim、sann-gr1 で評価点と一様乱数の消費を確認)。
+  3. **optimHess の点の作り方**: 下の点を (centre + step) − 2 step で作り、座標を + step で戻す (centre に戻さない) と R の
+     ビットに一致 (1e8 付近 parscale 2.92 で H44: R 0.3947、旧 −287.9)。fuzz1351-numerics-optim の全ヘッセ行列が厳密に一致し、
+     **UNRESOLVED-num-4 は解決** (雑音の上限の KNOWN を削除)。`test/issue498.test.ts` の期待値 (rStats.js 自身のビット) を更新
+     (R の値は optimhess2 に。x^3 を x*x*x にすると R と全桁一致)。
+  4. **nlminb が 1e150 以上の目的関数で評価上限まで走った** (勾配の積のあふれ、R は 9 回で収束): 開始値で 2^100 を超える目的
+     関数は 2 の冪で割って最小化し値を戻す (2^100 以下は不変)。
+- R の誤りと差異 DB の案 (仮の番号は試験の理由と同じ):
+  - **NEW-num-21** (r-bug): nlminb は大きさ 1e-20 以下の目的関数で開始点のまま "both X-convergence and relative convergence (5)"
+    (abstol1)。rStats.js は abs.tol > 0 のとき最小点へ進む (abs.tol なしでは R と同じく開始点)。
+  - **NEW-num-22** (r-bug): L-BFGS-B で勾配が 1e154 を超えると R の直線探索の評価回数が変わる (|x|×1e300 で 112、1e150 以下は 132。
+    lbfgsb-abs1)。rStats.js はどの尺度でも 132、par・value・message は R と同じ。
+  - D0106 (既存): CG の Rosenbrock で R は maxit で止まり rStats.js は収束 (D0106 の本文の例どおり。旧の条件は実はヘッセ行列の
+    雑音に当たっていた)。D0912 (既存): 1e8 の折れ線 abs で R の "false convergence (8)"、rStats.js は R 以下の値の別の点。
+  - D0921 への追記の案 (NEW-num-13 を入れたので): (英) "nlminb checks the control values that it accepts without effect
+    against R's ranges and refuses a value out of range as R does (the start, convergence 1, R's message)." /
+    (日)「nlminb は効果のない制御値も R の範囲で検査し、範囲外は R と同じく拒む (開始値、convergence 1、R のメッセージ)」。
+- 未解明: UNRESOLVED-num-3・5・6・9・11・12 は p2d のまま (num-4 は解決)。
+
+## 2. 多変量 basic (`fuzz1351-multivariate-basic`) — 完了 (skip を外した。880 件、種類 37 → KNOWN 外 0)
+- ケース数 (種 1351001/02/03 +1): dist 41/39/40、as.dist 13/14/14、hclust 30/30/30、cutree 79/75/76、mahalanobis 12/12/11、cov.wt
+  17/17/16、cov2cor 10/10/9、princomp 20/20/20、predict 11/9/11、summary 9/9/9、varimax 13/13/14、promax 17/17/17、cancor 21/23/19。
+  新しい種類は種ごとに 30/4/3 (分類前)。分類と修正の後は KNOWN 外 0。**分類のために新しい種は足していない** (残り)。
+- 試験の誤りを直した: labels (camelOptions が文字列を数にする: R の行名 r1.. を作り直す。as.dist の行列は as.matrix(dist) の
+  dimnames 1..n を持つ)、cancor の名前、sdev は分散で比べる (0 に近い固有値の平方根は sqrt(eps) しか決まらない)、cancor の
+  相関は絶対で (1 を足して)、cancor の係数は正準相関の列まで (NEW-mv-4)。
+- 直した rStats.js の誤り (回帰の試験・TSDoc 済み): covWt が非有限の x で止まる ("'x' must contain finite values only"、決定どおり)、
+  cor を R の cov.wt の式で ((1/sd_i) cov_ij (1/sd_j)、対角 1.0000000000000002、分散 0・Inf で NaN。covwt1)、中心を double-double
+  の和で (定数列の中心がその値に)。varimax・promax が NA・Inf で止まる ("infinite or missing values in 'x'"、決定どおり)、2^±100
+  を超える負荷は 2 の冪で尺度を戻して回転 (旧: 1e-300 の行が 0 になっていた)。cancor を QR (Q と R^-1 u) で計算 (旧: 交差積で
+  条件数が二乗になり、ほぼ共線の列で "rank reduction failed"。R の値と 1e-12 で一致)。promax の m ≤ 1 は R が全部 NA なので D0401。
+- R の誤り・設計と差異 DB の案:
+  - D0684 (既存): dist の 1e±300 で R が Inf・0 (canberra は |x+y| のあふれで 0)、それによる hclust・cutree の停止と順の違い。
+  - **NEW-mv-1** (r-bug): cutree に 2 つ以上の k と h を与えると、?cutree は k が優先と言うのに R は列名に h を使い長さが違うと
+    "length of 'dimnames' [2] not equal to array extent" で止まる (cutree1)。
+  - **NEW-mv-2** (r-fails): varimax・promax の負荷 1e-300・1e294 で R の行の長さ・3 乗・m 乗があふれ、止まる・NaN・回転しない。
+  - **NEW-mv-3** (ill-posed): 行がほぼ同じ向き (1e-4 rad 以内) の負荷では varimax の基準が丸めで平ら、回転が定まらない。
+  - **NEW-mv-4** (design): cancor の係数は正準相関の数の列だけ (R は x・y の階数ぶんの列、残りは基底の補完)。
+  - **NEW-mv-5** (r-fails): cancor の 1e308 付近で R が止まる。**NEW-mv-6** (ill-conditioned): 1e8 のずれの上のデータは中心化で
+    1e-8 の丸め、係数・事後確率はその桁まで一致。**NEW-mv-7** (ill-posed): 相関 0 や 2 つ等しい相関の係数は定まらない。
+  - D0401 (既存): cancor の 1 行。
+- 未解明: なし (実験 2 回以内で決まった)。
+
+## 3. 多変量 models (`fuzz1351-multivariate-models`、新) — lda・ldaPredict・manovaSummary・kmeans 完了
+- 要因の表 (`factors/multivariate.json` の 4 関数を edited に): 同じ軸、lda・ldaPredict の method は対応する値だけ、lda の tol < 0 と
+  ldaPredict の dimen < 1 はエラーの区分、kmeans の algorithm (不正な名前はエラー)・iter.max (< 1 エラー)・nstart、extra は manova の
+  共変量の有無と kmeans の centers (2・3・行列)。kmeans の乱数の始点は R の流れを再現できる (setSeed、全ケースで一致)。
+- ケース数 (種 1351001〜06 +1): lda 15/17/16/17/14/16、predict.lda 13/13/15/12/13/13、summary.manova 13/14/15/14/14/13、
+  kmeans 26/27/24/24/27/25。新しい種類 13/1/1/0/1 → 片づけ → **1351006 で 0**。
+  **注意: 値を返す R のケースが少ない** (414 件中 61。NA・1 行・尺度の軸が同じ行に重なり R がエラー)。エラーの一致は照合済み。
+- 直した rStats.js の誤り: **manova の残差の階数**を R と同じ判定に (?summary.manova の "see qr": 各応答を全平方和で割った残差 SSP の
+  QR の階数)。旧は残差を単位長に正規化していたため、項で決まる応答 (残差 1e-29) でも値を返した (R は "residuals have rank 1 < 2")。
+  manova-rank1 の 35 の判定のうち 32 で R と一致 (残り 3 は 1e8 のずれの丸めで残差 5e-15 の境目)。回帰の試験済み。
+- R の誤り・設計と差異 DB の案:
+  - **NEW-mv-8** (r-bug、照合から除外): kmeans の MacQueen を 1e294 付近の同順位と外れ値のデータに使うと R のメモリが壊れ、後の
+    gc() が "GC encountered a node ... with an unknown SEXP type" で止まる (kmeans-macqueen1 で再現)。配列の forbidden で除外。
+    **R への報告の候補**。
+  - **NEW-mv-9** (r-fails): 1e300 (1e308) で R の lda ("rank = 0") と manova の QR が止まる。**NEW-mv-10** (r-fails、D0684 の種類):
+    kmeans の 1e±300 で R の距離があふれ、空のクラスタ・NaN の中心・Inf の和。**NEW-mv-12** (design): lda の scaling の列の符号は
+    最大の絶対値の要素が正 (R は SVD の符号。D0896 と同じ形)。**NEW-mv-13** (ties): nstart ≥ 2 で同じ分割の始点の和が末尾で違い、
+    クラスタ番号が入れ替わる。**NEW-mv-14** (r-bug): 1e8 のずれの上の summary.manova の切片の行で R の根が丸めで崩れる (Pillai
+    0.9951、厳密値 0.9999999999991971。manova-exact1 で有理数計算、rStats.js は 1e-10 で一致)。
+  - D0401 (既存): lda の tol < 0、ldaPredict の dimen < 1。
+- 網羅 (`fuzz-coverage.mjs --from-experiments`、coverage.json は戻した): numerics は全部 0。multivariate は未照合 6 関数 (下の残り)・
+  キー 26 (残り 6 関数のキー、lda の levels、manova の tol)・値 14 (caCoord の type など)。
+
+## exempt に入れたもの
+- なし (kmeans × MacQueen × 1e300 は除外ではなく配列の forbidden に理由つき)。
+
+## TSDoc の要る所 (P6 の訳)
+NlminbControl (範囲と拒み方)、nlminb の @throws、OptimOptions.gr (SANN)、CovWtResult.cor、covWt の @throws、varimax・promax
+(尺度同変と @throws)。
+
+## 変更したファイル
+- src: `src/optim/nlminb.ts`、`src/optim/optim.ts`、`src/multivariate/princomp.ts`、`src/multivariate/cancor.ts`、`src/multivariate/manova.ts`。
+- 要因・配列: `briefs/check-1.35.1/factors/multivariate.json` (lda・ldaPredict・manovaSummary・kmeans)、
+  `briefs/check-1.35.1/arrays/fuzz1351-{numerics-optim,numerics-nlm}.json` (種の追加)、新 `arrays/fuzz1351-multivariate-models.json`。
+- 実験: `experiments/fuzz1351-{numerics-optim,numerics-nlm}.{R,json}` (配列の再生成と再実行)、新 `experiments/fuzz1351-multivariate-models.{R,json}`、
+  新 `experiments/check1351-p2e-{nlminb-ctl1..4,nlminb-abstol1,sann-gr1,optimhess2,lbfgsb-abs1,covwt1,cutree1,kmeans-macqueen1,manova-rank1}.{R,txt}`、
+  `experiments/check1351-p2e-manova-exact1.{py,txt}`。写し `oracle/_fuzz1351-{numerics-optim,numerics-nlm,multivariate-models}.R`。
+  **消し忘れ**: `experiments/check1351-p2e-kmeans-macqueen1.txt.tmp` (私の一時ファイル、未追跡。削除してよい)。
+- 試験: `test/fuzz1351-{numerics-optim,numerics-nlm,multivariate-basic}.test.ts`、新 `test/fuzz1351-multivariate-models.test.ts`、
+  `test/check1351Fixes-p2.test.ts` (P2e の 13 件)、`test/issue498.test.ts` (期待値のビットのみ。分担外だが optimHess の修正で必要)。
+- 記録: `experiments/check1351-p2-log.md` (39〜42)、この報告。fn-map.json・exempt.json・todo.json・coverage.json は書いていない
+  (coverage.json は fuzz-coverage が書いたので HEAD の内容に戻した)。
+
+## 試験
+FUZZ_FROM_EXPERIMENTS=1 で fuzz1351-numerics-{optim,nlm,deriv,pkg,interp,roots}、fuzz1351-multivariate-{basic,models}、
+check1351Fixes-p2、manova・cancor・lda・kmeans・factanal・omega・optim 系・arima 系など変更した関数を使う既存の試験 43 ファイル
+(477 件) が通る。tsc で自分のファイルにエラーなし。
+
+## oracle/fuzz1351.R に足すべき実験とパッケージ
+- numerics-deriv (numDeriv)・numerics-pkg (pracma・deSolve)・numerics-optim・numerics-nlm (p2d の報告どおり、最終の種の数で)。
+- multivariate-basic (stats)・multivariate-models (stats・MASS)。
+
+## 残り
+- 多変量の未着手 6 関数: ca・caSummary・caCoord・mjca (ca パッケージ)・sammon・isoMDS (MASS)。sammon・isoMDS は cmdscale の始点で
+  乱数なし。lda の levels (式の形の因子の水準) と manova (当てはめ) の tol も未照合。
+- multivariate-basic に分類後の新しい種 (1351004) を流して KNOWN 外 0 を確かめる。
+- models の値を返すケースが少ない (NA・1 行・尺度の軸が重なる): NA などを単独の行にする工夫か種の追加を検討。
+- 差異 DB: 上の NEW-num-21・22、NEW-mv-1〜14 の本文 (英日) と D0921 の追記。NEW-mv-8 は R への報告の候補。

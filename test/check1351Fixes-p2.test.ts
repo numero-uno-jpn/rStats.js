@@ -4,8 +4,10 @@
 import { describe, expect, it } from "vitest";
 import { gamma, gammainc } from "../src/entries/special.js";
 import { add, cbind, chol, diag, kappa, lu, matrix, rbind, subtract } from "../src/entries/linalg.js";
-import { approx, grad, hessian, jacobian, optim, optimize, spline, splinefun, uniroot } from "../src/entries/numerics.js";
-import { setWarningHandler } from "../src/index.js";
+import { approx, grad, hessian, jacobian, nlminb, optim, optimHess, optimize, spline, splinefun, uniroot } from "../src/entries/numerics.js";
+import { runif } from "../src/entries/distributions.js";
+import { cancor, covWt, manova, manovaSummary, promax, varimax } from "../src/entries/multivariate.js";
+import { setSeed, setWarningHandler } from "../src/index.js";
 
 /** The warnings of a call (the handler put back afterwards) */
 function warningsOf(f: () => unknown): string[] {
@@ -182,5 +184,151 @@ describe("1.35.1 P2d: optim", () => {
     const m = optim([0.3], (x) => (x[0]! > 0.5 ? Infinity : x[0]!), { method: "Brent", lower: 0, upper: 1, control: { fnscale: -1 } });
     expect(m.warnings).toEqual(["-Inf replaced by maximally negative value"]);
     expect(m.par[0]).toBe(0.61803401298263894);
+  });
+});
+
+describe("1.35.1 P2e: nlminb's control ranges (NEW-num-13)", () => {
+  const f = (x: number[]): number => (x[0]! - 1) * (x[0]! - 1) + (x[1]! - 2) * (x[1]! - 2) + 3;
+  const refused = (k: string, v: number): string => nlminb([0.5, 0.5], f, { control: { [k]: v } }).message;
+  it("refuses R's out-of-range values with R's message and the start (experiments/check1351-p2e-nlminb-ctl1..3)", () => {
+    // R: par as given (not moved into the bounds), objective 0, convergence 1, iterations 0, evaluations 0 0
+    expect(nlminb([5, 5], f, { lower: 0, upper: 3, control: { diffG: 2 } })).toEqual({
+      par: [5, 5], objective: 0, convergence: 1, iterations: 0, evaluations: [0, 0],
+      message: "'control' component 'diff.g' = 2, is out of range", warnings: [],
+    });
+    // the bounds R accepts, each side
+    const sides: [string, string, number, number][] = [
+      ["diffG", "diff.g", 2.2204460492503131e-16, 2.2204460492503128e-16], ["diffG", "diff.g", 1, 1 + 2 ** -52],
+      ["relTol", "rel.tol", 2.2204460492503131e-16, 2.2204460492503128e-16], ["relTol", "rel.tol", 0.1, 0.10000000000000002],
+      ["scaleInit", "scale.init", -10, -10.000000000000002], ["xTol", "x.tol", 0, -1], ["xTol", "x.tol", 1, 1.5],
+      ["xfTol", "xf.tol", 1, 1 + 2 ** -52], ["singTol", "sing.tol", 0, -1], ["stepMin", "step.min", 1e-300, 0],
+      ["stepMax", "step.max", 1.7976931348623157e308, Infinity], ["absTol", "abs.tol", 1e300, Infinity],
+    ];
+    for (const [k, r, ok, bad] of sides) {
+      expect(refused(k, ok), `${k} ${ok}`).not.toMatch(/out of range/);
+      expect(refused(k, bad), `${k} ${bad}`).toMatch(new RegExp(`^'control' component '${r.replace(".", "\\.")}' = `));
+    }
+    // the value as C's %g (R's messages)
+    expect(refused("diffG", 1.123456789)).toBe("'control' component 'diff.g' = 1.12346, is out of range");
+    expect(refused("xTol", -1.4999999999999999e-7)).toBe("'control' component 'x.tol' = -1.5e-07, is out of range");
+    expect(refused("diffG", 123456790)).toBe("'control' component 'diff.g' = 1.23457e+08, is out of range");
+    expect(refused("xTol", -100000)).toBe("'control' component 'x.tol' = -100000, is out of range");
+    expect(refused("diffG", 1 + 2 ** -52)).toBe("'control' component 'diff.g' = 1, is out of range");
+    expect(refused("stepMin", -Infinity)).toBe("'control' component 'step.min' = -Inf, is out of range");
+    expect(refused("relTol", NaN)).toBe("'control' component 'rel.tol' = NaN, is out of range");
+  });
+  it("evaluates the objective once at the start, with R's warning where it is NaN (check1351-p2e-nlminb-ctl4)", () => {
+    let calls = 0;
+    const g = (x: number[]): number => { calls++; return x[0]! > 3 ? NaN : x[0]! * x[0]! + x[1]! * x[1]!; };
+    expect(nlminb([5, 1], g, { upper: 3, control: { diffG: 2 } }).warnings).toEqual(["NA/NaN function evaluation"]);
+    expect(calls).toBe(1);
+    expect(nlminb([1, 1], g, { control: { diffG: 2 } }).warnings).toEqual([]);
+  });
+  it("converges on an objective of size 1e300 as at size 1 (fuzz1351-numerics-nlm#1922: R converged, rStats.js ran to the evaluation limit)", () => {
+    const a = [0.515, 1.212, 1.199], c = [-0.626, -0.291, -0.187];
+    for (const s of [1, 1e300]) {
+      const q = (x: number[]): number => { let t = 0; for (let i = 0; i < 3; i++) { const d = x[i]! - c[i]!; t = t + a[i]! * d * d * d * d + 0.1 * d * d; } return s * t; };
+      const g = (x: number[]): number[] => x.map((v, i) => { const d = v - c[i]!; return s * (4 * a[i]! * d * d * d + 0.2 * d); });
+      const r = nlminb([0.753, 0.753, 0.753], q, { gradient: g, scale: 0.5, control: { evalMax: 300, xTol: 0.001 } });
+      expect(r.convergence).toBe(0);
+      r.par.forEach((v, i) => expect(Math.abs(v - c[i]!)).toBeLessThan(1e-5));
+    }
+  });
+  it("names one in R's order, before an NA start or lower > upper", () => {
+    expect(nlminb([0.5, 0.5], f, { control: { xTol: -1, diffG: 2, singTol: -1 } }).message).toBe("'control' component 'diff.g' = 2, is out of range");
+    expect(nlminb([0.5, 0.5], f, { control: { absTol: -1, scaleInit: Infinity, stepMax: -1 } }).message).toBe("'control' component 'scale.init' = Inf, is out of range");
+    expect(nlminb([0.5, 0.5], f, { control: { absTol: -1, relTol: -1, xTol: -1, xfTol: -1, stepMin: -1 } }).message).toBe("'control' component 'step.min' = -1, is out of range");
+    const na = nlminb([NaN, 0.5], f, { control: { diffG: 2 } });
+    expect(na.par[0]).toBeNaN();
+    expect(na.convergence).toBe(1);
+    expect(nlminb([0.5, 0.5], f, { lower: 2, upper: 1, control: { diffG: 2 } }).par).toEqual([0.5, 0.5]);
+  });
+});
+
+describe("1.35.1 P2e: optim and optimHess", () => {
+  it("optimHess forms its points as R (experiments/check1351-p2e-optimhess2: R's bits)", () => {
+    const fn = (x: number[]): number => x[0]! * x[0]! + 3 * x[0]! * x[1]! + x[1]! * x[1]! * x[1]! * x[1]!;
+    const gr = (x: number[]): number[] => [2 * x[0]! + 3 * x[1]!, 3 * x[0]! + 4 * (x[1]! * x[1]! * x[1]!)];
+    expect(optimHess([1, 2], fn, gr, { parscale: [2, 3], fnscale: 5 }).flat()).toEqual([1.9999999999997797, 2.9999999999998543, 2.9999999999998543, 48.000004000009845]);
+    // a coordinate near 1e8 with parscale 2.92: R's 0.3947 (the former centre +- step gave -287.9)
+    const a = [1.792, 0.782, 0.624, 1.169], c = [0.923, -0.106, 0.896, -0.314], s = 9.5367431640625e-07, sh = 1e8;
+    const q = (x: number[]): number => {
+      let t = 0;
+      for (let i = 0; i < 4; i++) {
+        const d = x[i]! - sh - c[i]!;
+        t = t + a[i]! * d * d * d * d + 0.1 * d * d;
+      }
+      return s * t;
+    };
+    const h = optimHess([100000002.03, 100000001.42299999, 100000001.083, 100000171.45411], q, undefined, { fnscale: 2, parscale: [2.78, 2.252, 1.767, 2.92], ndeps: [1e-5, 1e-5, 1e-5, 1e-5] }).flat();
+    expect(h).toEqual([-0.00010223636485756837, -1.1985080072112807e-05, 0, 0, -1.1985080072112807e-05, -0.00012620652500179398, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.39469188952153506]);
+  });
+  it("SANN takes gr as its candidate generator (R, experiments/check1351-p2e-sann-gr1)", () => {
+    const f = (x: number[]): number => (x[0]! - 3) * (x[0]! - 3) + (x[1]! - 3) * (x[1]! - 3);
+    const at: string[] = [];
+    let k = 0;
+    setSeed(2);
+    const r = optim([0, 0], (x) => { at.push(x.join(",")); return f(x); }, {
+      gr: (x) => { k++; return x.map((v) => (k % 2 === 0 ? v - 2 : v + 1)); }, method: "SANN",
+      control: { maxit: 8, parscale: [2, 4], fnscale: 2, temp: 5, tmax: 3 },
+    });
+    // R: fn at these points, par (3, 3), counts 8 NA, and four uniform deviates drawn (the uphill candidates)
+    expect(at.join(" ")).toBe("0,0 1,1 -1,-1 2,2 0,0 3,3 1,1 4,4");
+    expect(r.par).toEqual([3, 3]);
+    expect(r.counts[0]).toBe(8);
+    expect(runif(1)[0]).toBeCloseTo(0.9438393, 7);
+  });
+});
+
+describe("1.35.1 P2e: multivariate", () => {
+  it("covWt stops on values that are not finite and forms cor as R's cov.wt (experiments/check1351-p2e-covwt1)", () => {
+    expect(() => covWt([[1, NaN], [2, 3]])).toThrow("'x' must contain finite values only");
+    expect(() => covWt([[1, Infinity], [2, 3]])).toThrow("'x' must contain finite values only");
+    const x = [[1.1, 0.3, 5], [2.3, 0.9, 5], [3.7, 2.2, 5], [4.2, 1.7, 5]];
+    // R: 1.0000000000000002 on the first diagonal entry, NaN for the constant column, the two orders of the products
+    const cor = covWt(x, { cor: true }).cor!;
+    expect(cor[0]![0]).toBe(1.0000000000000002);
+    expect(cor[0]![1]).toBe(0.92308778840544936);
+    expect(cor[1]![0]).toBe(0.92308778840544947);
+    expect(cor[2]![2]).toBeNaN();
+    expect(covWt([[1e300, 2e300], [3e300, 5e300]], { cor: true }).cor!.flat().every(Number.isNaN)).toBe(true);
+  });
+  it("covWt centres a constant column at its value (R's long-double column sums; 15 rows at 7.8e294)", () => {
+    const v = 7.8382492065429683e294;
+    const r = covWt(Array.from({ length: 15 }, (_, i) => [v, (i + 1) * 1e293]), { method: "ML" });
+    expect((r.center as number[])[0]).toBe(v);
+    expect(r.cov[0]![1]).toBe(0);
+  });
+  it("varimax and promax stop on loadings that are not finite and are scale-equivariant", () => {
+    expect(() => varimax([[1, NaN], [0.2, 0.3]])).toThrow("infinite or missing values in 'x'");
+    expect(() => promax([[1, 0.5], [Infinity, 0.3]])).toThrow("infinite or missing values in 'x'");
+    const L = [[0.8, 0.2], [0.7, 0.3], [0.6, 0.1], [0.2, 0.7], [0.1, 0.8], [0.3, 0.6]];
+    for (const s of [2 ** -1000, 2 ** 990]) {
+      const a = varimax(L), b = varimax(L.map((r) => r.map((v) => v * s)));
+      expect(b.rotmat).toEqual(a.rotmat);
+      expect(b.loadings.flat().map((v) => v / s)).toEqual(a.loadings.flat());
+      const p = promax(L), q = promax(L.map((r) => r.map((v) => v * s)));
+      expect(q.rotmat).toEqual(p.rotmat);
+      expect(q.loadings.flat().map((v) => v / s)).toEqual(p.loadings.flat());
+    }
+  });
+  it("cancor of nearly collinear columns returns R's values (fuzz1351-multivariate-basic#804: rStats.js stopped)", () => {
+    const x = [[1.9073486328125e-06, 1.1444091796875e-05], [3.814697265625e-06, 9.5367431640625e-06], [0.00038005828857421873, 0.00038959503173828123]];
+    const y = [[4.683, -1.508], [2.624, -6.916], [2.485, 2.399]];
+    const r = cancor(x, y, { xcenter: [1, 2], ycenter: [1, 2] });
+    // R: cor 0.99999999999999978, 0.4553078757859062; xcoef [[-2701.96..., 5940.33...], [1350.63..., -2970.10...]]
+    expect(Math.abs(r.cor[0]! - 0.99999999999999978)).toBeLessThan(1e-12);
+    expect(Math.abs(r.cor[1]! - 0.4553078757859062)).toBeLessThan(1e-11);
+    expect(Math.abs(Math.abs(r.xcoef.values[0]![1]!) - 5940.3345530353636)).toBeLessThan(1e-8);
+  });
+  it("manova finds the residuals of a response that the terms determine rank-deficient, as R (check1351-p2e-manova-rank1)", () => {
+    const g = ["a", "a", "b", "b", "b", "a", "b", "a"], y2 = [3.1, 5.2, 4.4, 6.9, 2.5, 4.8, 5.5, 3.3], noise = [1, -1, 2, -2, 0, 1, -1, 0];
+    const fit = (e: number, off: number) => manova("cbind(y1, y2) ~ g", { g, y2, y1: g.map((v, i) => off + (v === "a" ? 10.264 : 13.264) + e * noise[i]!) });
+    // R: "residuals have rank 1 < 2" up to a noise of 1e-8, values from 1e-6 (offsets 0 to 1e6)
+    for (const off of [0, 1e4]) {
+      expect(() => fit(0, off)).toThrow("residuals have rank 1 < 2");
+      expect(() => fit(1e-8, off)).toThrow("residuals have rank 1 < 2");
+      expect(manovaSummary(fit(1e-6, off)).Pillai.values[0]![1]).toBeCloseTo(1, 6);
+    }
   });
 });

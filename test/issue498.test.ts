@@ -15,9 +15,11 @@ describe("issue #498", () => {
       (x) => [2 * x[0]! + 3 * x[1]!, 3 * x[0]! + 4 * x[1]! ** 3],
       { parscale: [2, 3], fnscale: 5 },
     );
+    // 1.35.1 P2e: the lower point of the differences formed as R forms it (experiments/check1351-p2e-optimhess2: R gives
+    // these bits but 48.000004000009845, which rStats.js gives with x * x * x in place of x ** 3 as R's x^3)
     expect(h).toEqual([
-      [1.9999999999992246, 2.9999999999995772],
-      [2.9999999999995772, 48.00000399999208],
+      [1.9999999999997797, 2.9999999999998543],
+      [2.9999999999998543, 48.00000400000689],
     ]);
   });
 });

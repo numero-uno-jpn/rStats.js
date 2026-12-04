@@ -1,0 +1,17 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-multivariate-models.R (1.35.1 P2e: lda, ldaPredict, manovaSummary, kmeans of /multivariate). The axes act on the data matrix. Vectors given (lda's prior, xNames, groupLevels: R's colnames and factor levels, the levels reversed with an unused one; ldaPredict's newdata and prior) are set by the maker. Extra factors: manovaSummary's model (one factor, or with a covariate), kmeans' centers (2, 3 or a matrix given).",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003,
+  1351004,
+  1351005,
+  1351006
+ ],
+ "functions": {
+  "lda": {"export": "lda", "factors": ["method", "prior", "tol", "CV", "xNames", "groupLevels", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["prior", "xNames", "groupLevels"]},
+  "predict.lda": {"export": "ldaPredict", "factors": ["method", "newdata", "prior", "dimen", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "custom": ["newdata", "prior"]},
+  "summary.manova": {"export": "manovaSummary", "factors": ["tol", "intercept", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "extra": {"model": ["default", "covariate"]}},
+  "kmeans": {"export": "kmeans", "factors": ["algorithm", "iterMax", "nstart", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"], "r": {"iterMax": "iter.max"}, "extra": {"centers": ["default", "3", "given"]}}
+ }
+}

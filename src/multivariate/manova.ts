@@ -254,8 +254,21 @@ export function manova(formula: string, data: DataFrame, options: ManovaOptions 
   const full = qr(d.x, { tol });
   const residual = qrResid(full, ys) as number[][];
   const e = cross(residual);
-  const cor = correlationSSP(e);
-  const rank = cor === null ? 0 : eigen(cor.matrix, { symmetric: true }).values.filter((v) => v > tol).length;
+  // the rank of the residuals (?summary.manova: "see qr"): the QR rank, within tol, of the residual SSP with each
+  // response scaled by its total (centred) sum of squares, so that a response that the terms determine (residuals of
+  // 1e-29 against a total of 18) is a deficient column. The residuals scaled to unit length took it for a full one
+  // (1.35.1, experiments/check1351-p2e-manova-rank1: R "residuals have rank 1 < 2" where rStats.js returned; 32 of
+  // R's 35 decisions there, the other 3 at an offset of 1e8 whose rounding leaves residuals of 5e-15)
+  const total = ys[0]!.map((_, j) => {
+    let m = 0;
+    for (const r of ys) m += r[j]!;
+    m /= n;
+    let s = 0;
+    for (const r of ys) s += (r[j]! - m) * (r[j]! - m);
+    return Math.sqrt(s);
+  });
+  const rank = correlationSSP(e) === null || total.some((v) => !(v > 0)) ? (correlationSSP(e) === null ? 0 : p - 1)
+    : qr(e.map((r, i) => r.map((v, j) => v / total[i]! / total[j]!)), { tol }).rank;
   if (rank < p) throw new RangeError(`residuals have rank ${rank} < ${p}`);
   const coef = qrCoef(full, ys) as number[][];
   const termSSP: Record<string, number[][]> = {};

@@ -1,0 +1,75 @@
+rel.tol bound between 2.2204460492503128e-16 (refused TRUE ) and 2.2204460492503131e-16 (refused FALSE )
+rel.tol bound between 0.10000000000000001 (refused FALSE ) and 0.10000000000000002 (refused TRUE )
+diff.g bound between 2.2204460492503128e-16 (refused TRUE ) and 2.2204460492503131e-16 (refused FALSE )
+scale.init bound between -6.223015277861142e+239 (refused TRUE ) and -1 (refused FALSE )
+scale.init -1e+300 TRUE 
+scale.init -1e+10 TRUE 
+step.min/max big 1e+300 FALSE FALSE FALSE 
+step.min/max big 1.797693e+308 FALSE FALSE FALSE 
+eps 2.2204460492503131e-16 
+pair abs.tol rel.tol : 'control' component 'rel.tol' = -1, is out of range 
+pair abs.tol x.tol : 'control' component 'x.tol' = -1, is out of range 
+pair abs.tol xf.tol : 'control' component 'xf.tol' = -1, is out of range 
+pair abs.tol step.min : 'control' component 'step.min' = -1, is out of range 
+pair abs.tol step.max : 'control' component 'step.max' = -1, is out of range 
+pair abs.tol sing.tol : 'control' component 'sing.tol' = -1, is out of range 
+pair abs.tol scale.init : 'control' component 'scale.init' = Inf, is out of range 
+pair abs.tol diff.g : 'control' component 'diff.g' = -1, is out of range 
+pair rel.tol x.tol : 'control' component 'x.tol' = -1, is out of range 
+pair rel.tol xf.tol : 'control' component 'xf.tol' = -1, is out of range 
+pair rel.tol step.min : 'control' component 'step.min' = -1, is out of range 
+pair rel.tol step.max : 'control' component 'step.max' = -1, is out of range 
+pair rel.tol sing.tol : 'control' component 'sing.tol' = -1, is out of range 
+pair rel.tol scale.init : 'control' component 'scale.init' = Inf, is out of range 
+pair x.tol xf.tol : 'control' component 'xf.tol' = -1, is out of range 
+pair step.min x.tol : 'control' component 'step.min' = -1, is out of range 
+pair step.min xf.tol : 'control' component 'step.min' = -1, is out of range 
+pair step.max x.tol : 'control' component 'step.max' = -1, is out of range 
+pair step.max xf.tol : 'control' component 'step.max' = -1, is out of range 
+pair step.max step.min : 'control' component 'step.max' = -1, is out of range 
+pair sing.tol x.tol : 'control' component 'sing.tol' = -1, is out of range 
+pair sing.tol xf.tol : 'control' component 'sing.tol' = -1, is out of range 
+pair sing.tol step.min : 'control' component 'sing.tol' = -1, is out of range 
+pair sing.tol step.max : 'control' component 'sing.tol' = -1, is out of range 
+pair scale.init x.tol : 'control' component 'scale.init' = Inf, is out of range 
+pair scale.init xf.tol : 'control' component 'scale.init' = Inf, is out of range 
+pair scale.init step.min : 'control' component 'scale.init' = Inf, is out of range 
+pair scale.init step.max : 'control' component 'scale.init' = Inf, is out of range 
+pair scale.init sing.tol : 'control' component 'scale.init' = Inf, is out of range 
+pair diff.g rel.tol : 'control' component 'diff.g' = -1, is out of range 
+pair diff.g x.tol : 'control' component 'diff.g' = -1, is out of range 
+pair diff.g xf.tol : 'control' component 'diff.g' = -1, is out of range 
+pair diff.g step.min : 'control' component 'diff.g' = -1, is out of range 
+pair diff.g step.max : 'control' component 'diff.g' = -1, is out of range 
+pair diff.g sing.tol : 'control' component 'diff.g' = -1, is out of range 
+pair diff.g scale.init : 'control' component 'diff.g' = -1, is out of range 
+fmt 1.123456789 : 'control' component 'diff.g' = 1.12346, is out of range 
+fmt -0.123456789 : 'control' component 'x.tol' = -0.123457, is out of range 
+fmt 1.00000015 : 'control' component 'diff.g' = 1, is out of range 
+fmt -1.4999999999999999e-07 : 'control' component 'x.tol' = -1.5e-07, is out of range 
+fmt 123456790 : 'control' component 'diff.g' = 1.23457e+08, is out of range 
+fmt -123456789 : 'control' component 'x.tol' = -1.23457e+08, is out of range 
+fmt -1.5 : 'control' component 'diff.g' = -1.5, is out of range 
+fmt 2.5 : 'control' component 'x.tol' = 2.5, is out of range 
+fmt 1.0000100000000001 : 'control' component 'diff.g' = 1.00001, is out of range 
+fmt -1.0000000000000001e-05 : 'control' component 'x.tol' = -1e-05, is out of range 
+fmt 100001 : 'control' component 'diff.g' = 100001, is out of range 
+fmt -100000 : 'control' component 'x.tol' = -100000, is out of range 
+fmt 1000000000000001 : 'control' component 'diff.g' = 1e+15, is out of range 
+fmt -1000000000000000 : 'control' component 'x.tol' = -1e+15, is out of range 
+fmt 10000000000000000 : 'control' component 'diff.g' = 1e+16, is out of range 
+fmt -10000000000000000 : 'control' component 'x.tol' = -1e+16, is out of range 
+fmt 100001 : 'control' component 'diff.g' = 100001, is out of range 
+fmt -100000 : 'control' component 'x.tol' = -100000, is out of range 
+fmt 1234568 : 'control' component 'diff.g' = 1.23457e+06, is out of range 
+fmt -1234567 : 'control' component 'x.tol' = -1.23457e+06, is out of range 
+fmt 1.0001 : 'control' component 'diff.g' = 1.0001, is out of range 
+fmt -0.0001 : 'control' component 'x.tol' = -0.0001, is out of range 
+fmt 4 : 'control' component 'diff.g' = 4, is out of range 
+fmt -3 : 'control' component 'x.tol' = -3, is out of range 
+NA start : 'control' component 'diff.g' = 2, is out of range par NA 0.5 obj 0 
+lower>upper : 'control' component 'diff.g' = 2, is out of range par 0.5 0.5 obj 0 
+scale<0 : See PORT documentation.  Code (18) par 0.5 0.5 obj 0 
+Inf objective : 'control' component 'diff.g' = 2, is out of range par 0.5 0.5 obj 0 
+empty : ERROR 'd' must be a nonempty numeric (double) vector par obj 
+one par : 'control' component 'x.tol' = 2, is out of range par 3 obj 0 

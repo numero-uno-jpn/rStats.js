@@ -176,37 +176,6 @@ function thrownBy(c: FuzzCase): string {
     return (e as Error).message;
   }
 }
-/**
- * The rounding noise of a hessian by differences of gradients at the case's point (R's par for optim): 16 eps
- * (|f| / (ndeps^2 parscale) + |gr| / ndeps + |H| (1 + |x|) / (ndeps parscale)) with the smallest |ndeps| (1e-3 by default) and |parscale|, |f| the largest
- * at the point and the points of the differences, |gr| at the point (where an analytic gradient is given)
- */
-function hessianNoise(c: FuzzCase): number {
-  const u = unwrap(c.opts);
-  const ctl = (c.fn === "optim" ? u.control : u) as Record<string, unknown> | undefined;
-  const nd = Math.min(...nums(ctl?.ndeps ?? 1e-3).map(Math.abs));
-  const ps = Math.min(1, ...nums(ctl?.parscale ?? 1).map(Math.abs));
-  const p = problemOf(c.input);
-  const at = c.fn === "optim" ? rNum(c, "par") : nums(c.input.par);
-  // |f| at the point and at the points of the differences (about the optimum f(par) itself may be 0)
-  const fn = objective(p);
-  let f = Math.abs(fn(at));
-  for (let k = 0; k < at.length; k++) {
-    for (const h of [nd, 2 * nd, nd * ps]) {
-      for (const sgn of [1, -1]) {
-        const y = at.slice();
-        y[k] = y[k]! + sgn * h;
-        f = Math.max(f, Math.abs(fn(y)));
-      }
-    }
-  }
-  const withGr = c.fn === "optim" ? c.opts.gr === true : c.input.gr === true;
-  const g = withGr ? Math.max(...gradient(p)(at).map(Math.abs)) : 0;
-  // and the rounding of the points x +- h themselves: a relative eps (1 + |x|) / h of the hessian's entries
-  const h = Math.max(0, ...rNum(c, c.fn === "optim" ? "hessian" : "value").filter(Number.isFinite).map(Math.abs));
-  const x = Math.max(0, ...at.filter(Number.isFinite).map(Math.abs));
-  return 16 * Number.EPSILON * (f / (nd * nd * ps) + g / nd + (h * (1 + x)) / (nd * ps));
-}
 const lbfgsbInputError = (c: FuzzCase): boolean => /^ERROR: (M \.LE\. 0|NO FEASIBLE SOLUTION|FACTR \.LT\. 0|N \.LE\. 0|INVALID NBD)$/.test(String(rv(c).message));
 
 const KNOWN: KnownFuzz[] = [
@@ -224,8 +193,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "optim",
-    when: (c) => c.opts.method === "CG" && c.opts.gr === undefined && same(c, ["par", "value", "convergence", "message"]),
-    reason: "D0106 (r-bug): R's cgmin tries the midpoint of the accepted step where rStats.js tries the parabola's minimum, so the counts differ (101 against R's 201) at the same solution",
+    when: (c) => c.opts.method === "CG" && c.opts.gr === undefined && rNum(c, "convergence")[0] === 1 && js(c) !== undefined && nums(js(c)!.value)[0]! <= rNum(c, "value")[0]!,
+    reason: "D0106 (r-bug): R's cgmin tries the midpoint of the accepted step where rStats.js tries the parabola's minimum, so on Rosenbrock R stops at maxit (convergence 1, value 0.525) where rStats.js has converged (value 1.9e-9)",
   },
 
 
@@ -234,18 +203,11 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => c.opts.gr === true && c.opts.hessian === true && /non-finite value of the gradient \[\d+\] supplied by 'gr'/.test(thrownBy(c)),
     reason: "D0401 (issue #355): a gradient gr that is not finite (here at the hessian's points, scaled by parscale and fnscale) is an error; R's hessian takes the NaN",
   },
-  ...(["optim", "optimHess"] as const).map((fn): KnownFuzz => ({
-    fn,
-    when: (c) => {
-      const j = js(c);
-      const field = fn === "optim" ? "hessian" : "value";
-      const a = nums(j?.[field]);
-      const b = rNum(c, field);
-      if (j === undefined || a.length !== b.length || b.length === 0 || !(fn === "optimHess" || same(c, ["par", "value", "counts", "convergence", "message"]))) return false;
-      return Math.max(...a.map((x, k) => Math.abs(x - b[k]!))) <= hessianNoise(c);
-    },
-    reason: "UNRESOLVED-num-4 (one experiment, check1351-p2d-optimhess1.R: the steps are R's, ndeps in x for the hessian and ndeps parscale for its numerical gradient): the hessian's differences of gradients cancel and its last bits differ from R's, within the rounding noise of those differences, 16 eps (|f| / (ndeps^2 parscale) + |gr| / ndeps + |H| (1 + |x|) / (ndeps parscale)) (relative 1.2e-11 with parscale 0.5 and an outlier; entries of +-2^-28 where R has 0 among 40 parameters; the zero hessian of abs at 1e300 as +-3e290 in other places)",
-  })),
+  {
+    fn: "optim",
+    when: (c) => c.factors?.["@scaleHuge"] === "yes" && rv(c).message === "ERROR: ABNORMAL_TERMINATION_IN_LNSRCH" && same(c, ["par", "value", "convergence", "message", "hessian"]),
+    reason: "NEW-num-22 (r-bug): L-BFGS-B with gradients above 1e154 (here 1e300 |x|): R's line search ends after other numbers of evaluations than at the same problem scaled by 1e150 or below (112 against 132; experiments/check1351-p2e-lbfgsb-abs1), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message",
+  },
   {
     fn: "optim",
     when: (c) => c.opts.method === "SANN" && Number(c.opts.control?.maxit) < 0 && rNum(c, "counts")[0] === Number(c.opts.control?.maxit) && same(c, ["par", "value", "convergence"]),

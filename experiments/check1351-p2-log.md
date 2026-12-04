@@ -263,3 +263,61 @@ Same branch at 542042c4 (not committed), containers named p2d-*.
     dist's Inf at 1e300 (D0684), cov.wt, varimax, promax where rStats.js returns; labels compared as numbers by the
     normwise check (a test bug); hclust/cutree ties; cancor's coefficient matrices of another size); the test is
     skipped until they are.
+
+## P2 continued (p2e): the end of optimization, multivariate
+
+Same branch at 95e042b1 (not committed), containers named p2e-*.
+
+39. NEW-num-13 decided (the owner's recommendation while away): nlminb refuses R's out-of-range control values as R
+    does. `check1351-p2e-nlminb-ctl1..3` (bisection on R's outputs): diff.g in [eps, 1], rel.tol in [eps, 0.1], x.tol,
+    xf.tol, sing.tol in [0, 1], step.min, step.max in (0, Inf), scale.init in [-10, Inf), abs.tol in [0, Inf); NaN
+    and NA refused; eval.max, iter.max none. R names one, in the order diff.g, scale.init, sing.tol, step.max,
+    step.min, xf.tol, x.tol, rel.tol, abs.tol, its value as C's %g; it returns the start as given (not moved into the
+    bounds) with objective 0, convergence 1, iterations 0, evaluations 0 0, before an NA start or lower > upper, after
+    a scale <= 0 ("Code (18)"). `ctl4`: R has evaluated the objective once at that start, with the warning "NA/NaN
+    function evaluation" where it is NA. Done in src/optim/nlminb.ts.
+40. Seeds 1351006 (optim) and 1351007 (nlm). optim: 4 new kinds. (a) SANN with gr: R takes gr as the candidate
+    generator (?optim; `check1351-p2e-sann-gr1`: the points where fn is evaluated, the uniform deviates of uphill
+    moves only), rStats.js ignored gr there: fixed. (b) optimHess near 1e8 with parscale 2.92: rStats.js's H44 -287.9,
+    R's 0.3947; trying the ways of forming the points in a script, R's bits come from the lower point as (centre +
+    step) - 2 step and the coordinate put back by + step (not reset): 16 of 16 entries exact, and every hessian of
+    fuzz1351-numerics-optim then agrees exactly (UNRESOLVED-num-4 resolved, its noise bound removed; issue498's
+    expected bits updated, R's own given `check1351-p2e-optimhess2`). (c) L-BFGS-B on 1e300 |x| ending in
+    ABNORMAL_TERMINATION: counts 132 against R's 112; `lbfgsb-abs1`: R gives 132 up to a scale of 1e150 and 112 from
+    1e200, rStats.js 132 at every scale (NEW-num-22, R's overflow). (d) CG on Rosenbrock at maxit: D0106's own
+    example; the D0106 entry rewritten (its old condition had been matching the hessian noise). nlm: nlminb#1760, an
+    objective of 1e-300 with abs.tol: `nlminb-abstol1`: R stops at the start for any objective of 1e-20 or below
+    ("both X-convergence and relative convergence (5)"), rStats.js steps to the minimum when abs.tol > 0 (NEW-num-21).
+41. Seeds 1351007 (optim: 0 new kinds) and 1351008 (nlm: nlminb#1922, a quartic times 1e300 ran to the evaluation
+    limit at the optimum where R converged in 9; rStats.js's own products of gradients overflow from 1e150): nlminb
+    now minimises an objective beyond 2^100 at the start divided by a power of 2. Seed 1351009 (nlm): a kinked abs
+    at 1e8 where R stops with "false convergence (8)" and rStats.js elsewhere at a lower value (D0912). Seed 1351010
+    run after that.
+42. Multivariate basic (`fuzz1351-multivariate-basic`, 880 cases, the 37 kinds of 38). Test fixes: labels (strings
+    read as numbers by camelOptions: R's row names r1.. rebuilt; as.dist's matrix had R's dimnames 1..n from
+    as.matrix(dist)), cancor's names, sdev compared as variances (an eigenvalue near 0 is known to eps ||C||, its
+    root only to sqrt), cancor's correlations absolutely (a 1 appended), cancor's coefficient columns cut to the
+    canonical pairs (NEW-mv-4, rStats.js's design). Fixes: covWt stops on non-finite x ("'x' must contain finite
+    values only", R), forms cor as R's cov.wt ((1/sd_i) cov_ij (1/sd_j): 1.0000000000000002 on a diagonal, NaN for a
+    zero or infinite variance; `check1351-p2e-covwt1`) and sums the centre in double-double (a constant column's
+    centre is its value, as R's long-double colSums); varimax and promax stop on non-finite loadings ("infinite or
+    missing values in 'x'", R) and rotate loadings beyond 2^+-100 scaled by a power of 2 (rStats.js's rows of 1e-300
+    had become 0 through the underflowed row length); cancor works on the QR factors (Q of x and y, R^-1 u) instead of
+    the cross-products, whose squared condition made rStats.js stop ("rank reduction failed") on nearly collinear
+    columns where R returns (now R's values to 1e-12). `cutree1`: with k of 2 or more values and h given, R names the
+    columns by h and stops when their lengths differ, though ?cutree says k overrides h (NEW-mv-1). Known: D0684 (R's
+    distances Inf or 0 at 1e+-300, and hclust's stop on them), R's under/overflow in varimax and promax (NEW-mv-2),
+    promax m <= 1 (D0401), loadings of nearly one direction (NEW-mv-3), cancor of one row (D0401), at 1e308
+    (NEW-mv-5), on an offset of 1e8 (NEW-mv-6, agree to 1e-6), with a correlation 0 or two equal (NEW-mv-7).
+43. Multivariate models (`fuzz1351-multivariate-models`, new: lda, predict.lda, summary.manova, kmeans; factors edited).
+    The first run halted at emit with "GC encountered a node ... with an unknown SEXP type": bisected to kmeans with
+    MacQueen on ties, an outlier and 1e294 (`kmeans-macqueen1` reproduces it: a later gc() stops); that combination
+    forbidden in the arrays (NEW-mv-8, R's memory corrupted). Test: lda's scaling oriented as rStats.js's (largest
+    absolute element positive, NEW-mv-12), predict.lda's scores turned to agree by column, kmeans' ifault NULL as R.
+    Seed 1351005 brought manova's rank: `manova-rank1` (a response the group determines, with noise 0 to 1e-3 and
+    offsets 0 to 1e8): R refuses up to 1e-8 and returns from 1e-6; rStats.js (residual columns scaled to unit length)
+    never refused. Now the QR rank of the residual SSP with each response scaled by its total sum of squares: 32 of
+    the 35 decisions as R (the other 3 at 1e8, residuals of 5e-15 from rounding), the manova fixtures unchanged. And
+    the intercept row at an offset of 1e8: `manova-exact1.py` (rational arithmetic) gives Pillai 0.9999999999991971,
+    rStats.js's, where R has 0.9951 (NEW-mv-14). Seed 1351006: no new kind. Only 61 of 414 cases have R values
+    (na, single and the scales meet in most rows).
