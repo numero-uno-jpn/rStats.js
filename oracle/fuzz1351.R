@@ -35,7 +35,9 @@ docs_of <- list()
 for (nm in NAMES) {
   script <- tempfile(fileext = ".R")
   writeLines(c(lib, readLines(file.path("/oracle", paste0("_", nm, ".R")))), script)
-  txt <- system2(rscript, c("--vanilla", script), stdout = TRUE, env = "LANGUAGE=en")
+  # The script goes in on standard input, as the experiments are run (Rscript --vanilla -): R's last bits of some
+  # results (subnormal numbers, a few searches) depend on how the process is started (briefs/check-1.35.1.ja.md 6)
+  txt <- system2(rscript, c("--vanilla", "-"), stdin = script, stdout = TRUE, env = "LANGUAGE=en")
   if (!is.null(attr(txt, "status"))) stop(nm, ": exit status ", attr(txt, "status"))
   docs <- trimws(unlist(strsplit(paste(txt, collapse = "\n"), "\n")))
   docs <- docs[docs != ""]
