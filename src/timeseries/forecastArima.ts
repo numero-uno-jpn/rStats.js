@@ -36,42 +36,60 @@ export function boxCox(x: readonly number[], lambda: number): number[] {
 }
 
 /**
- * The inverse Box-Cox transformation (sign-preserving where lambda z + 1 < 0), with forecast's bias adjustment when
- * `fvar` (the forecast variances on the transformed scale) is given and `biasadj` is true. Equivalent to
- * `forecast::InvBoxCox()` in R.
+ * The inverse Box-Cox transformation, with forecast's bias adjustment when `biasadj` is true (`fvar`, the forecast
+ * variances on the transformed scale, is then required, as R's). Where lambda z + 1 < 0 the transformation is
+ * sign-preserving for lambda > 0 and NaN for lambda < 0 (R's NA). The bias adjustment is
+ * b (1 + fvar (1 - lambda) / (2 (lambda z + 1)^2)) for the back-transformed value b; it departs from R where
+ * lambda z + 1 < 0: R's adjustment there divides by b^(2 lambda), whose sign (or NaN) is wrong.
+ * Equivalent to `forecast::InvBoxCox()` in R.
  *
  * @category Time series
  */
 export function invBoxCox(z: readonly number[], lambda: number, options: { biasadj?: boolean; fvar?: number | readonly number[] } = {}): number[] {
   checkOptions(options, INV_BOX_COX_KEYS, "invBoxCox"); // generated: option-keys.mjs
+  // (R's error; rStats.js left the values unadjusted)
+  if (options.biasadj && options.fvar === undefined) throw new RangeError("fvar must be provided when biasadj=TRUE");
   const base = z.map((v) => {
     if (lambda === 0) return Math.exp(v);
     const t = lambda * v + 1;
+    // outside the range of a negative lambda: NaN, as R's NA (experiments/check1351-p2f-fcutil-probe1.txt)
+    if (lambda < 0 && t < 0) return NaN;
     return Math.sign(t) * Math.abs(t) ** (1 / lambda);
   });
-  if (!options.biasadj || options.fvar === undefined) return base;
+  if (!options.biasadj) return base;
   const fv = options.fvar;
   return base.map((b, i) => {
-    const v = typeof fv === "number" ? fv : fv[i]!;
+    const v = typeof fv === "number" ? fv : fv![i]!;
     return b * (1 + (v * (1 - lambda)) / (2 * (lambda * z[i]! + 1) ** 2));
   });
 }
 
 /**
- * Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. Equivalent to
- * `forecast::BoxCox.lambda()` in R.
+ * Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. A series of at most two
+ * periods (missing values included) gives 1, as R's; `lower` above `upper` is an error (R's Guerrero search returns
+ * a value there), as is a frequency of 0 or below.
+ * Equivalent to `forecast::BoxCox.lambda()` in R.
  *
  * @category Time series
  */
 export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero" | "loglik"; lower?: number; upper?: number; frequency?: number } = {}): number {
   checkOptions(options, BOX_COX_LAMBDA_KEYS, "boxCoxLambda"); // generated: option-keys.mjs
   const lower = options.lower ?? -1, upper = options.upper ?? 2; const m = options.frequency ?? 1;
+  // (R's ts() stops)
+  if (!(m > 0)) throw new RangeError("boxCoxLambda: 'frequency' must be positive");
+  // a series of at most two periods: R's lambda 1 by both methods, whatever its values (experiments/degenerate134c-probe2.txt:
+  // n <= 2m for m = 1, 2, 4; rStats.js searched with one group and gave 1.99992, or a log-likelihood of a perfect fit;
+  // missing values count, experiments/check1351-p2f-fcutil-probe1.txt)
+  if (x.length <= 2 * m) { tsInput(x, "boxCoxLambda", { missing: "allow", minLength: 0 }); return 1; }
   // missing values keep their positions (the groups and the trend as R's, log 107); the series divided by a power
-  // of two (exact; lambda does not depend on the scale)
-  const xa = standardise(tsInput(x, "boxCoxLambda", { missing: "allow", minLength: 2 }));
-  // a series of at most two periods: R's lambda 1 by both methods (experiments/degenerate134c-probe2.txt: n <= 2m for
-  // m = 1, 2, 4; rStats.js searched with one group and gave 1.99992, or a log-likelihood of a perfect fit)
-  if (xa.length <= 2 * m) return 1;
+  // of two (exact; lambda does not depend on the scale). Guerrero's method takes a series without enough observed
+  // values as R's: groups without a standard deviation make the criterion NaN, which the search replaces by the largest
+  // value with R's warning (lambda near the upper bound); the log-likelihood needs an observed value (R's lm error)
+  // (R's grid stops: "wrong sign in 'by' argument"; Guerrero's search of R returns a value, rStats.js's optimize stops
+  // as R's for lower = upper)
+  if (lower > upper) throw new RangeError("boxCoxLambda: 'lower' must not exceed 'upper'");
+  const loglik = options.method === "loglik";
+  const xa = standardise(tsInput(x, "boxCoxLambda", { missing: "allow", minLength: loglik ? 1 : 0 }));
   if ((options.method ?? "guerrero") === "guerrero") {
     // groups of length max(2, m) taken from the end, the coefficient of variation of sd / mean^(1 - lambda) (log 29-30)
     const len = Math.max(2, m); const ng = Math.floor(xa.length / len); const tail = xa.slice(xa.length - ng * len);
@@ -81,8 +99,13 @@ export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero
       const mean = v.reduce((a, b) => a + b, 0) / k;
       mu.push(mean); sd.push(Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (k - 1)));
     }
+    // data not strictly positive: R's warning, and the groups of a mean of 0 or below left out (their mean^(1 - lambda) is
+    // undefined; R's choice for such a series of 10000 values is 1.0584858 against 1.0584951 here, UNRESOLVED-ts-3 of
+    // briefs/check-1.35.1/p2f-done.ja.md; rStats.js's criterion was NaN, so the search ended at the upper bound)
+    if (xa.some((v) => v <= 0)) reportWarnings("boxCoxLambda", ["Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data."]);
+    const used = mu.map((v) => !(v <= 0));
     const cv = (lam: number): number => {
-      const r = sd.map((s, i) => s / mu[i]! ** (1 - lam)); const mean = r.reduce((a, b) => a + b, 0) / r.length;
+      const r = sd.map((s, i) => s / mu[i]! ** (1 - lam)).filter((_, i) => used[i]); const mean = r.reduce((a, b) => a + b, 0) / r.length;
       const s2 = r.reduce((a, b) => a + (b - mean) ** 2, 0) / (r.length - 1);
       return Math.sqrt(s2) / mean;
     };

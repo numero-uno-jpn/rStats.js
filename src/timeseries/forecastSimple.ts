@@ -58,16 +58,24 @@ const intervals = (mean: readonly number[], se: readonly number[], level: readon
   lower: mean.map((m, i) => level.map((l) => m - q(l) * se[i]!)), upper: mean.map((m, i) => level.map((l) => m + q(l) * se[i]!)),
 });
 const zq = (l: number): number => qnorm(0.5 + l / 200);
+/** The horizon: a fraction truncated, below 1 an error (R stops: "invalid 'times' argument"; experiments/check1351-p2f-fcutil-probe1.txt) */
+const horizonOf = (h: number, what: string): number => {
+  if (!(h >= 1)) throw new RangeError(`${what}: 'h' must be at least 1`);
+  return Math.floor(h);
+};
 
 /**
- * Forecasts by the mean (forecast's `meanf()`): intervals mean +- qt(level, n - 1) sd(y) sqrt(1 + 1/n).
+ * Forecasts by the mean (forecast's `meanf()`): intervals mean +- qt(level, n - 1) sd(y) sqrt(1 + 1/n). A horizon `h`
+ * below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::meanf()` in R.
  *
  * @category Time series
  */
 export function meanf(y: readonly number[], options: { h?: number; level?: readonly number[] } = {}): SimpleForecast {
   checkOptions(options, MEANF_KEYS, "meanf"); // generated: option-keys.mjs
-  const h = options.h ?? 10; const level = [...(options.level ?? [80, 95])]; const x = tsInput(y, "meanf", { missing: "allow" }).filter(Number.isFinite); const n = x.length;
+  const h = horizonOf(options.h ?? 10, "meanf"); const level = [...(options.level ?? [80, 95])]; const x = tsInput(y, "meanf", { missing: "allow", minLength: 0 }).filter(Number.isFinite); const n = x.length;
+  // a series without an observed value: NaN forecasts, as R's (experiments/fuzz1351-timeseries-fcutil.json)
+  if (y.length === 0) throw new RangeError("meanf: the series is empty");
   // sd of the series divided by a power of two c (exact), times c: no overflow of the squares
   const c = powerOfTwoScale(x); const mu = meanOf(x); const s = c * sdOf(x.map((v) => v / c)) * Math.sqrt(1 + 1 / n);
   const mean = new Array<number>(h).fill(mu);
@@ -77,23 +85,30 @@ export function meanf(y: readonly number[], options: { h?: number; level?: reado
 
 /**
  * Random walk forecasts (forecast's `rwf()`), with a drift (y_n - y_1)/(n - 1) when `drift`. sigma = sqrt(mean(res^2))
- * without a drift, sd(res) with one; se_h = sigma sqrt(h) or sigma sqrt(h (1 + h/(n - 1))).
+ * without a drift, sd(res) with one; se_h = sigma sqrt(h) or sigma sqrt(h (1 + h/(n - 1))). The forecasts start from
+ * the last observed value (of the same season for a `lag` above 1), as R's for a series that ends in missing values; a
+ * horizon `h` below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::rwf()` in R.
  *
  * @category Time series
  */
 export function rwf(y: readonly number[], options: { h?: number; drift?: boolean; level?: readonly number[]; lag?: number } = {}): SimpleForecast {
   checkOptions(options, RWF_KEYS, "rwf"); // generated: option-keys.mjs
-  const h = options.h ?? 10; const level = [...(options.level ?? [80, 95])]; const drift = options.drift ?? false; const lag = options.lag ?? 1;
+  const h = horizonOf(options.h ?? 10, "rwf"); const level = [...(options.level ?? [80, 95])]; const drift = options.drift ?? false; const lag = options.lag ?? 1;
   // a lag below 1 is an error, as R's (it stops; the search for the previous value of the season did not end)
   if (!(lag >= 1)) throw new RangeError("'lag' must be at least 1");
-  // a missing value is skipped by the residual sd; at least lag + 1 values (R fails at n <= lag; log 107)
-  y = tsInput(y, "rwf", { missing: "allow", minLength: lag + 1 });
+  // a missing value is skipped by the residual sd; at least lag + 1 values (R fails at n <= lag; log 107), observed or
+  // not: without a residual the intervals are NaN, without an observed value the forecasts too, as R's
+  // (experiments/fuzz1351-timeseries-fcutil.json)
+  y = tsInput(y, "rwf", { missing: "allow", minLength: 0 });
+  if (y.length < lag + 1) throw new RangeError(`rwf: at least ${lag + 1} values are needed (got ${y.length})`);
   // with missing values as R's (log 108): the fitted value is the last observed value of the same season (y_{t - j lag},
   // the smallest j with it observed), and the drift the mean of those steps (equal to 1e-16 in the intervals)
   const n = y.length;
   const prev = y.map((_, t) => { for (let k = t - lag; k >= 0; k -= lag) if (!Number.isNaN(y[k]!)) return y[k]!; return NaN; });
   const steps = y.map((v, t) => v - prev[t]!).filter(Number.isFinite);
+  // (R's drift is a regression: "0 (non-NA) cases" without an observed step)
+  if (drift && steps.length === 0) throw new RangeError("0 (non-NA) cases");
   const b = drift ? steps.reduce((a, v) => a + v, 0) / steps.length : 0;
   const fitted = prev.map((v) => v + b);
   const residuals = y.map((v, t) => v - fitted[t]!);
@@ -101,7 +116,10 @@ export function rwf(y: readonly number[], options: { h?: number; drift?: boolean
   // on the residuals divided by a power of two c (exact), times c: no overflow of the squares
   const c = powerOfTwoScale(res); const rs = res.map((r) => r / c);
   const sigma = c * (drift ? sdOf(rs) : Math.sqrt(meanOf(rs.map((r) => r * r))));
-  const mean = Array.from({ length: h }, (_, i) => (lag === 1 ? y[n - 1]! + (i + 1) * b : y[n - lag + (i % lag)]!));
+  // from the last observed value of the season (the drift counted from the end of the series, not from that value:
+  // R's rwf(c(1, 3, NA), drift = TRUE) forecasts 5 and 7; experiments/check1351-p2f-fcutil-probe1.txt)
+  const lastOf = (t: number): number => { for (let k = t; k >= 0; k -= lag) if (!Number.isNaN(y[k]!)) return y[k]!; return NaN; };
+  const mean = Array.from({ length: h }, (_, i) => (lag === 1 ? lastOf(n - 1) + (i + 1) * b : lastOf(n - lag + (i % lag))));
   const se = Array.from({ length: h }, (_, i) => {
     const k = i + 1;
     if (lag > 1) return sigma * Math.sqrt(Math.floor((k - 1) / lag) + 1);
@@ -122,12 +140,16 @@ export function naive(y: readonly number[], options: { h?: number; level?: reado
 }
 
 /**
- * Seasonal naive forecasts (forecast's `snaive()`): y_{n - m + ...}, se_h = sigma sqrt(floor((h - 1)/m) + 1). Equivalent to `forecast::snaive()` in R.
+ * Seasonal naive forecasts (forecast's `snaive()`): y_{n - m + ...}, se_h = sigma sqrt(floor((h - 1)/m) + 1). The
+ * `frequency` is required and must be at least 1 (R takes the series' and, below 1, warns and returns NA).
+ * Equivalent to `forecast::snaive()` in R.
  *
  * @category Time series
  */
 export function snaive(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
   checkOptions(options, SNAIVE_KEYS, "snaive"); // generated: option-keys.mjs
+  // (a missing frequency gave no forecasts: h = 2 x undefined)
+  if (options.frequency === undefined) throw new RangeError("snaive: 'frequency' is required");
   return reported("snaive", unreported(() => rwf(y, { h: options.h ?? 2 * options.frequency, lag: options.frequency, ...(options.level ? { level: options.level } : {}) })));
 }
 
@@ -151,7 +173,7 @@ function fromEts(fit: EtsResult, h: number, level: number[], method: string, sim
  */
 export function ses(y: readonly number[], options: { h?: number; level?: readonly number[]; initial?: "optimal" | "simple"; alpha?: number } = {}): SimpleForecast {
   checkOptions(options, SES_KEYS, "ses"); // generated: option-keys.mjs
-  const h = options.h ?? 10; const level = [...(options.level ?? [80, 95])];
+  const h = horizonOf(options.h ?? 10, "forecast"); const level = [...(options.level ?? [80, 95])];
   const fixed = options.alpha !== undefined ? { alpha: options.alpha } : {};
   const fit = options.initial === "simple"
     ? unreported(() => etsFixedInitial(y, { error: "A", trend: "N", damped: false, season: "N", m: 1 }, { l: y[0]! }, fixed, "mse", "simple"))
@@ -168,7 +190,7 @@ export function ses(y: readonly number[], options: { h?: number; level?: readonl
  */
 export function holt(y: readonly number[], options: { h?: number; level?: readonly number[]; damped?: boolean; exponential?: boolean; initial?: "optimal" | "simple" } = {}): SimpleForecast {
   checkOptions(options, HOLT_KEYS, "holt"); // generated: option-keys.mjs
-  const h = options.h ?? 10; const level = [...(options.level ?? [80, 95])];
+  const h = horizonOf(options.h ?? 10, "forecast"); const level = [...(options.level ?? [80, 95])];
   const damped = options.damped ?? false; const expo = options.exponential ?? false;
   const spec: EtsSpec = { error: expo ? "M" : "A", trend: expo ? "M" : "A", damped, season: "N", m: 1 };
   const fit = options.initial === "simple"
@@ -187,7 +209,7 @@ export function holt(y: readonly number[], options: { h?: number; level?: readon
  */
 export function hw(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[]; seasonal?: "additive" | "multiplicative"; damped?: boolean; initial?: "optimal" | "simple" }): SimpleForecast {
   checkOptions(options, HW_KEYS, "hw"); // generated: option-keys.mjs
-  const m = options.frequency; const h = options.h ?? 2 * m; const level = [...(options.level ?? [80, 95])];
+  const m = options.frequency; const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = [...(options.level ?? [80, 95])];
   const mult = options.seasonal === "multiplicative"; const damped = options.damped ?? false;
   // R's minimum (log 109: "I need at least m + 3 observations to estimate seasonality", 15 for m = 12, 7 for m = 4)
   if (y.length < m + 3) throw new RangeError(`hw: at least ${m + 3} observations are needed to estimate seasonality (got ${y.length})`);
@@ -221,7 +243,7 @@ function acfValues(x0: readonly number[], maxLag: number): number[] {
  */
 export function thetaf(y: readonly number[], options: { frequency?: number; h?: number; level?: readonly number[] } = {}): SimpleForecast {
   checkOptions(options, THETAF_KEYS, "thetaf"); // generated: option-keys.mjs
-  const m = options.frequency ?? 1; const h = options.h ?? (m > 1 ? 2 * m : 10); const level = [...(options.level ?? [80, 95])];
+  const m = options.frequency ?? 1; const h = horizonOf(options.h ?? (m > 1 ? 2 * m : 10), "thetaf"); const level = [...(options.level ?? [80, 95])];
   // missing values: an error, as R's (log 107)
   y = tsInput(y, "thetaf");
   const n = y.length;
@@ -266,7 +288,9 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
   warnings: string[];
 } {
   checkOptions(options, CROSTON_KEYS, "croston"); // generated: option-keys.mjs
-  const h = options.h ?? 10; const alpha = options.alpha ?? 0.1; const type = options.type ?? "croston";
+  const h = horizonOf(options.h ?? 10, "croston"); const alpha = options.alpha ?? 0.1; const type = options.type ?? "croston";
+  // (R's check)
+  if (!(alpha >= 0 && alpha <= 1)) throw new RangeError("alpha must be between 0 and 1");
   const k = type === "croston" ? 1 : type === "sba" ? 1 - alpha / 2 : 1 - alpha / (2 - alpha);
   // at least two demands (the first starts the smoothing of the sizes and of the intervals), as R's; missing values
   // an error (log 107)
@@ -294,7 +318,7 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
  */
 export function stlf(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
   checkOptions(options, STLF_KEYS, "stlf"); // generated: option-keys.mjs
-  const m = options.frequency; const h = options.h ?? 2 * m; const level = [...(options.level ?? [80, 95])];
+  const m = options.frequency; const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = [...(options.level ?? [80, 95])];
   const d = unreported(() => mstlFit(y, { frequency: m })); const seas = d.seasonal ?? new Array<number>(y.length).fill(0);
   const adj = y.map((v, i) => v - seas[i]!);
   const fit = unreported(() => ets(adj, { model: "ZZN" })); const fc = forecastEts(fit, { h, level });

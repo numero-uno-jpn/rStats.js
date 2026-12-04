@@ -495,10 +495,22 @@ const variance = (v: readonly number[]): number => {
 };
 
 /**
+ * Equal to the first value as all.equal compares, relatively (the mean absolute difference within 1.5e-8 of |x_1|).
+ * all.equal compares absolutely where |x_1| is below 1.5e-8, which R's nsdiffs does too (0 for any series near
+ * 1e-305); rStats.js stays relative there (exactly equal for x_1 = 0), so that the decision does not depend on the scale.
+ */
+function nearlyConstant(x: readonly number[]): boolean {
+  const a = x[0]!;
+  let d = 0; for (const v of x) d += Math.abs(v - a);
+  return a === 0 ? d === 0 : d / x.length <= 1.5e-8 * Math.abs(a);
+}
+
+/**
  * The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) /
  * var(seasonal + remainder)), exceeds 0.64 (test "seas"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.
- * As forecast, a constant series (without missing values) gives 0, a frequency of 1 is an error ("Non seasonal data"),
- * and a frequency below 1 gives 0 with forecast's warning.
+ * As forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to
+ * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("Non seasonal data"), a frequency
+ * below 1 gives 0 with forecast's warning, and one of 0 or below is an error.
  *
  * @category Time series
  */
@@ -510,7 +522,12 @@ export function nsdiffs(x: readonly number[], options: { frequency: number; test
   let y = standardise(centred(input.filter(Number.isFinite)));
   // as forecast: a constant series (without missing values) needs none; a frequency of 1 is an error and one below 1
   // a warning (experiments/fuzz1351-timeseries-urtest.json)
-  if (!input.some(Number.isNaN) && y.every((v) => v === y[0])) return 0;
+  // "constant" as all.equal's comparison with the first value (tolerance 1.5e-8, relative): R gives 0 for 1e8 plus
+  // differences of 1e-12 relative (and, comparing absolutely, for values near 1e-305), and stops at frequency 1 for
+  // other series (UNRESOLVED-ts-2 of briefs/check-1.35.1/p2f-done.ja.md, settled from the cases of
+  // experiments/fuzz1351-timeseries-urtest.json); rStats.js compared exactly
+  if (!input.some(Number.isNaN) && nearlyConstant(input)) return 0;
+  if (!(m > 0)) throw new RangeError("nsdiffs: 'frequency' must be positive");
   if (m === 1) throw new RangeError("Non seasonal data");
   if (m < 1) { reportWarnings("nsdiffs", ["I can't handle data with frequency less than 1. Seasonality will be ignored."]); return 0; }
   if (y.every((v) => v === y[0])) return 0;

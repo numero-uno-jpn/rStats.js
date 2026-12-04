@@ -129,6 +129,9 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
     }
     return { sse, level, trend, season, fitted };
   };
+  // (R's checks: experiments/check1351-p2f-expsmooth-probe1.txt)
+  for (const v of [options.alpha, options.beta, options.gamma]) if (typeof v === "number" && !(v >= 0 && v <= 1)) throw new RangeError("'alpha', 'beta' and 'gamma' must be within the unit interval");
+  if (options.alpha === 0) throw new RangeError("cannot fit models without level ('alpha' must not be 0 or FALSE)");
   let al = options.alpha ?? NaN, be = useBeta ? (options.beta as number | undefined) ?? NaN : 0, ga = useGamma ? (options.gamma as number | undefined) ?? NaN : 0;
   const free: ("a" | "b" | "g")[] = [];
   if (Number.isNaN(al)) free.push("a"); if (useBeta && Number.isNaN(be)) free.push("b"); if (useGamma && Number.isNaN(ga)) free.push("g");

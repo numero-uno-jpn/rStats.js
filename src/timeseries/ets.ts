@@ -206,6 +206,16 @@ function zeroErrorPath(spec: EtsSpec, par: EtsParameters, state: readonly number
 const LOWER = { alpha: 1e-4, beta: 1e-4, gamma: 1e-4, phi: 0.8 };
 const UPPER = { alpha: 0.9999, beta: 0.9999, gamma: 0.9999, phi: 0.98 };
 
+/** Fixed smoothing parameters of a model within the usual bounds, beta at most alpha and gamma at most 1 - alpha. */
+function fixedFeasible(spec: EtsSpec, fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>>): boolean {
+  const inside = (k: "alpha" | "beta" | "gamma" | "phi"): boolean => fixed[k] === undefined || (fixed[k]! >= LOWER[k] && fixed[k]! <= UPPER[k]);
+  if (!inside("alpha")) return false;
+  if (spec.trend !== "N" && (!inside("beta") || (fixed.beta !== undefined && fixed.alpha !== undefined && fixed.beta > fixed.alpha))) return false;
+  if (spec.season !== "N" && (!inside("gamma") || (fixed.gamma !== undefined && fixed.alpha !== undefined && fixed.gamma > 1 - fixed.alpha))) return false;
+  if (spec.damped && !inside("phi")) return false;
+  return true;
+}
+
 /** The admissible region (Hyndman et al. 2008, ch. 10): the discount matrix F - g w' of the linear model is stable. */
 export function admissible(spec: EtsSpec, al: number, be: number, ga: number, ph: number): boolean {
   const { trend, season, m } = spec;
@@ -399,7 +409,7 @@ export interface EtsOptions {
   frequency?: number;
   /** Three letters (error, trend, season) of A, M, N and Z (chosen); default "ZZZ". */
   model?: string;
-  /** true / false, or undefined to try both when the trend is chosen. */
+  /** true / false, or undefined to try both (for a trend given by its letter too, as R's). */
   damped?: boolean;
   /** A fixed value of the level smoothing parameter. Estimated when undefined. */
   alpha?: number;
@@ -553,6 +563,8 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>> = {};
   for (const k of ["alpha", "beta", "gamma", "phi"] as const) if (options[k] !== undefined) fixed[k] = options[k]!;
   const ic = options.ic ?? "aicc"; const nmse = options.nmse ?? 3; const biasadj = options.biasadj ?? false;
+  // (R's check: experiments/check1351-p2f-expsmooth-probe1.txt)
+  if (!(nmse >= 1 && nmse <= 30)) throw new RangeError("nmse out of range");
   // a large common value (beyond 1024 times the range) taken out when every candidate model is additive (they are
   // exactly shift equivariant; the level then sits near 0, where the optimiser resolves it: AAdN on Nile + 1e8 had
   // stopped 5e-4 lower in log-likelihood and 3e-4 off in the forecasts; log 110), added back to the level
@@ -589,7 +601,10 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
     if (season0 !== "N" && !seasonal) continue;
     if ((error0 === "M" || trend0 === "M" || season0 === "M") && !positive) continue;
     if (restrict && ((error0 === "A" && (trend0 === "M" || season0 === "M")) || (error0 === "M" && trend0 === "M" && season0 === "A"))) continue;
-    const dampedSet = trend0 === "N" ? [false] : options.damped === undefined ? (model[1] === "Z" ? [true, false] : [false]) : [options.damped];
+    // damped undefined: both tried for any trend, a given letter too, as R's (forecast's help: "If NULL, both damped and
+    // non-damped trends will be tried"; ets(model = "AAA") of experiments/fuzz1351-timeseries-expsmooth.json's largeN
+    // case is R's ETS(A,Ad,A); rStats.js tried the damped trend only for the letter Z)
+    const dampedSet = trend0 === "N" ? [false] : options.damped === undefined ? [true, false] : [options.damped];
     for (const damped0 of dampedSet) {
       const season = n <= m0 ? "N" : season0; const m = season === "N" ? 1 : m0;
       const nSmooth = 1 + (trend0 !== "N" ? 1 : 0) + (season !== "N" ? 1 : 0) + (damped0 ? 1 : 0)
@@ -600,6 +615,10 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
         ? { error: season === "N" ? "A" : (season as EtsError), trend: season !== "N" ? "A" : trend0, damped: false, season, m }
         : { error: error0, trend: trend0, damped: damped0, season, m };
       const key = `${spec.error}${spec.trend}${spec.damped}${spec.season}${simple}`; if (tried.has(key)) continue; tried.add(key);
+      // fixed parameters outside the usual bounds (and beta above alpha, gamma above 1 - alpha): the model cannot be
+      // fitted, as R's ("No model able to be fitted" for alpha 0, 1, 2 or -1, phi 0.5, beta 0.5 with alpha 0.2:
+      // experiments/check1351-p2f-expsmooth-probe1.txt); rStats.js fitted them
+      if (!fixedFeasible(spec, fixed)) continue;
       let r: EtsResult;
       if (simple) {
         try {
@@ -720,7 +739,10 @@ export function forecastEts(fit: EtsResult, options: { h?: number; level?: reado
 
 /** forecastEts on the fit's own scale, before the inverse Box-Cox transformation. */
 function forecastEtsScaled(fit: EtsResult, options: { h?: number; level?: readonly number[]; npaths?: number; seed?: number }): { mean: number[]; lower: number[][]; upper: number[][]; level: number[]; variance: number[] | null } {
-  const spec = fit.spec; const m = spec.m; const h = options.h ?? (m > 1 ? 2 * m : 10); const level = [...(options.level ?? [80, 95])];
+  const spec = fit.spec; const m = spec.m; const h0 = options.h ?? (m > 1 ? 2 * m : 10); const level = [...(options.level ?? [80, 95])];
+  // (R's errors: "Forecast horizon out of bounds" at 0 and below, "cannot assign 'tsp'" below 1; a fraction truncated)
+  if (!(h0 >= 1)) throw new RangeError("Forecast horizon out of bounds");
+  const h = Math.floor(h0);
   const par = fit.par; const last = fit.states[fit.states.length - 1]!; const s2 = fit.sigma2;
   const al = par.alpha, be = par.beta ?? 0, ga = par.gamma ?? 0, ph = spec.damped ? par.phi ?? 1 : 1;
   let mean = zeroErrorPath(spec, par, last, h);

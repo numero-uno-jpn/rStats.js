@@ -1,0 +1,55 @@
+checkresiduals x5 m 4 df 2 : 1.389139050450290 3.000000000000000 0.708082561612837  
+Box.test x5 lag 3 fitdf 2 : 5.203575097103867 1.000000000000000 0.022540482833157  
+Box.test x5 lag 4 fitdf 2 : Inf   2   0  
+Box.test x5 lag 5 fitdf 2 : NA  3 NA  
+Box.test x5 lag 6 fitdf 2 : NA  4 NA  
+Box.test na.omit x5 lag 5 fitdf 2 : NA  3 NA  
+checkresiduals x5 df 0.5 : 1.389139050450290 3.000000000000000 0.708082561612837  
+checkresiduals x5 df 0 : 1.389139050450290 3.000000000000000 0.708082561612837  
+checkresiduals x5 df -1 : 1.389139050450290 3.000000000000000 0.708082561612837  
+checkresiduals x5c m 4 df 2 : 9.7005313201662062 3.0000000000000000 0.0212910101209379  
+Box.test x5c lag 3 fitdf 2 : 9.70053132016620623 1.00000000000000000 0.00184214741025612  
+Box.test x5c lag 4 fitdf 2 : 10.35442013635650405  2.00000000000000000  0.00564373009238839  
+Box.test x5c lag 5 fitdf 2 : NA  3 NA  
+Box.test x5c lag 6 fitdf 2 : NA  4 NA  
+Box.test na.omit x5c lag 5 fitdf 2 : NA  3 NA  
+checkresiduals x5c df 0.5 : 9.7005313201662062 3.0000000000000000 0.0212910101209379  
+checkresiduals x5c df 0 : 9.7005313201662062 3.0000000000000000 0.0212910101209379  
+checkresiduals x5c df -1 : 9.7005313201662062 3.0000000000000000 0.0212910101209379  
+checkresiduals x15c df 0.5 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 1.5 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 1.7 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 2.5 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 3.5 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 0 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 1 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 2 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 3 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15c df 4 : 0.458452022607763 3.000000000000000 0.927919768774042  
+checkresiduals x15 m 12 df 0 : 0.465305430654286 3.000000000000000 0.926444798590755  
+checkresiduals x15c m 12 df 0 : 0.458452022607763 3.000000000000000 0.927919768774042  
+Box.test x15 lag 2 : 0.469924518149781 2.000000000000000 0.790600687067008  
+Box.test x15 lag 3 : 0.635778856123766 3.000000000000000 0.888194961343414  
+Box.test x15 lag 4 : 0.873815859347624 4.000000000000000 0.928286935883254  
+Box.test na.omit x15 lag 3 : 0.494591040634116 3.000000000000000 0.920078119389124  
+checkresiduals x15 df 0 : 0.465305430654286 3.000000000000000 0.926444798590755  
+checkresiduals NA : error: 'ts' object must have one or more observations  
+checkresiduals NA df -1 : error: 'ts' object must have one or more observations  
+checkresiduals 3 values : NA  3 NA  
+checkresiduals 1 value : NA  3 NA  
+accuracy meanf m 4 n 3 MASE : NaN  
+accuracy meanf m 4 n 3 with test MASE : NaN NaN  
+accuracy meanf m 4 n 4 MASE : NaN  
+accuracy meanf m 4 n 4 with test MASE : NaN NaN  
+accuracy meanf m 4 n 5 MASE : 7.45395348837222  
+accuracy meanf m 4 n 5 with test MASE :  7.45395348837222 23.46279069767481  
+accuracy meanf m 4 n 6 MASE : 0.624602913791215  
+accuracy meanf m 4 n 6 with test MASE : 0.624602913791215 0.447255997371015  
+accuracy meanf m 12 n 11 MASE : NaN  
+accuracy meanf m 12 n 11 with test MASE : NaN NaN  
+accuracy meanf m 12 n 12 MASE : NaN  
+accuracy meanf m 12 n 12 with test MASE : NaN NaN  
+accuracy meanf m 12 n 13 MASE : 1.39722611079088  
+accuracy meanf m 12 n 13 with test MASE : 1.397226110790876 0.716776265484017  
+accuracy meanf m 12 n 14 MASE : 0.737344720496894  
+accuracy meanf m 12 n 14 with test MASE : 0.737344720496894               NaN  

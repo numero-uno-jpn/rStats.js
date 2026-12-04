@@ -2,8 +2,9 @@
 // experiments/check1351-p2f-log.md). R's values are in the probes named at each test.
 import { describe, expect, it } from "vitest";
 import {
-  acf, ar, boxTest, ccf, cpgram, decompose, diffinv, dmTest, fft, kpssTest, mstl, mvfft, naInterp, ndiffs, nsdiffs, ocsbTest, pacf,
-  runsTest, rwf, specAr, specPgram, spectrum, stl, terasvirtaTest, tsoutliers,
+  accuracy, acf, ar, bizdays, croston, ets, forecastEts, holtWinters, ses, boxCoxLambda, boxTest, ccf, checkresiduals, cpgram, cvLm, decompose, diffinv, dmTest, easter, fft, fourier,
+  invBoxCox, kpssTest, meanf, monthdays, mstl, mvfft, naInterp, naive, ndiffs, nsdiffs, ocsbTest, pacf, runsTest, rwf, seasonaldummy, snaive,
+  specAr, specPgram, spectrum, stl, terasvirtaTest, tsCV, tsoutliers,
 } from "../src/entries/timeseries.js";
 import { setWarningHandler } from "../src/index.js";
 
@@ -190,5 +191,128 @@ describe("rwf (experiments/fuzz1351-timeseries-fcutil.json, case 850)", () => {
   it("a lag below 1 is an error (R stops; rStats.js's search for the previous value of the season did not end)", () => {
     expect(() => rwf([1, 2, 3, 4], { lag: 0 })).toThrow("'lag' must be at least 1");
     expect(() => rwf([1, 2, 3, 4], { lag: 0.5, drift: true })).toThrow("'lag' must be at least 1");
+  });
+});
+
+describe("forecast's utilities (group fcutil: experiments/check1351-p2f-fcutil-probe1.txt, probe2.txt)", () => {
+  const z = [-3, -2, -1.5, -1, -0.5, 0, 0.5, 1, 2, 3];
+  it("invBoxCox: NaN outside the range of a negative lambda, sign-preserving for a positive one; biasadj needs fvar", () => {
+    close(invBoxCox(z, -1), [0.25, 0.333333333333333, 0.4, 0.5, 0.666666666666667, 1, 2, NaN, NaN, NaN]);
+    close(invBoxCox(z, 0.5), [-0.25, 0, 0.0625, 0.25, 0.5625, 1, 1.5625, 2.25, 4, 6.25]);
+    close(invBoxCox(z, -1, { biasadj: true, fvar: 0.5 }), [0.2578125, 0.351851851851852, 0.432, 0.5625, 0.814814814814815, 1.5, 6, NaN, NaN, NaN]);
+    // where lambda z + 1 >= 0 as R's; below, the Taylor adjustment b (1 + fvar (1 - lambda) / (2 t^2)) (R divides by b^(2 lambda))
+    close(invBoxCox(z.slice(2), 2, { biasadj: true, fvar: 0.5 }).slice(3), [0.75, 1.32582521472478, 1.68393828513641, 2.21370729772479, 2.63225257988569]);
+    expect(invBoxCox([-3], 0.5, { biasadj: true, fvar: 0.5 })[0]).toBeCloseTo(-0.375, 14);
+    expect(() => invBoxCox(z, 0.5, { biasadj: true })).toThrow("fvar must be provided when biasadj=TRUE");
+  });
+  it("boxCoxLambda: 1 for at most two periods with missing values counted; lower above upper is an error", () => {
+    expect(boxCoxLambda([NaN, NaN])).toBe(1);
+    expect(boxCoxLambda([3, 4, 2, 5, 3, 6, 2, 7], { frequency: 4 })).toBe(1);
+    expect(boxCoxLambda([3, 4, 2, 5, 3, 6, 2, 7, 4], { frequency: 4 })).toBeCloseTo(-0.771242929466148, 4);
+    expect(() => boxCoxLambda([3, 4, 2, 5, 3, 6, 2, 7], { method: "loglik", lower: 2, upper: 0.5 })).toThrow("'lower' must not exceed 'upper'");
+    expect(() => boxCoxLambda([3, 4, 2, 5, 3, 6, 2, 7], { frequency: 0 })).toThrow("'frequency' must be positive");
+  });
+  it("rwf, naive, snaive: the forecasts start from the last observed value of the season; h below 1 is an error, a fraction truncated", () => {
+    expect(naive([1, 2, NaN], { h: 2 }).mean).toEqual([2, 2]);
+    close(naive([1, 2, NaN], { h: 2 }).lower.flat(), [0.7184484344553992, 0.0400360154599464, 0.1876123951263529, -0.771807648699355]);
+    expect(rwf([1, 3, NaN], { drift: true, h: 2 }).mean).toEqual([5, 7]);
+    expect(rwf([1, 3, 4, NaN, NaN], { drift: true, h: 2 }).mean).toEqual([5.5, 7]);
+    expect(snaive([1, 2, 3, 4, 5, NaN, 7, NaN], { frequency: 4, h: 6 }).mean).toEqual([5, 2, 7, 4, 5, 2]);
+    expect(naive([1, 2, 4], { h: 2.5 }).mean).toEqual([4, 4]);
+    expect(meanf([1, 2, 4], { h: 1.5 }).mean).toHaveLength(1);
+    for (const h of [-1, 0, 0.5]) {
+      expect(() => naive([1, 2, 4], { h })).toThrow("'h' must be at least 1");
+      expect(() => meanf([1, 2, 4], { h })).toThrow("'h' must be at least 1");
+      expect(() => tsCV([1, 2, 4, 5], (y, k) => rwf(y, { h: k }).mean, { h })).toThrow("'h' must be at least 1");
+    }
+    expect(() => snaive([1, 2, 4, 5], {} as never)).toThrow("'frequency' is required");
+    // without an observed step the intervals are NaN, without an observed value the forecasts too (as R's)
+    expect(naive([NaN, 5], { h: 1 }).mean).toEqual([5]);
+    expect(naive([NaN, 5], { h: 1 }).lower[0]!.every(Number.isNaN)).toBe(true);
+    expect(meanf([NaN, NaN]).mean.every(Number.isNaN)).toBe(true);
+  });
+  it("seasonaldummy: a start of 0 is the last period of the cycle before; frequencies below 2, n and h below 1 are errors", () => {
+    expect(seasonaldummy({ frequency: 4, n: 5, start: 0 }).flat()).toEqual([0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]);
+    expect(seasonaldummy({ frequency: 4, n: 1, h: 2 }).flat()).toEqual([0, 0, 1, 0, 0, 1]);
+    expect(() => seasonaldummy({ frequency: 1, n: 5 })).toThrow("Non-seasonal time series");
+    expect(() => seasonaldummy({ frequency: 0.5, n: 5 })).toThrow("Non-seasonal time series");
+    expect(() => seasonaldummy({ frequency: 4, n: 5, h: 0 })).toThrow("one or more observations");
+  });
+  it("fourier: K, n and h below 1 and frequencies of 0 or below are errors", () => {
+    expect(() => fourier({ frequency: 12, n: 5 } as never)).toThrow("'K' must be at least 1");
+    expect(() => fourier({ frequency: 12, n: 5, K: 0 })).toThrow("'K' must be at least 1");
+    expect(() => fourier({ frequency: 12, n: 0, K: 1 })).toThrow("one or more observations");
+    expect(() => fourier({ frequency: 12, n: 5, K: 2, h: 0 })).toThrow("'h' must be at least 1");
+    expect(() => fourier({ frequency: 0, n: 5, K: 1 })).toThrow("'frequency' must be positive");
+    expect(fourier({ frequency: 12, n: 5, K: 2, h: 1.5 }).columns.map((c) => c.length)).toEqual([1, 1, 1, 1]);
+  });
+  it("the calendar functions: the years 0 to 99 are those years (Date.UTC made them 1900 to 1999); n below 1 is an error", () => {
+    // monthdays of year 0, a leap year of the proleptic Gregorian calendar (1900 is not)
+    expect(monthdays({ startYear: 0, n: 2 })).toEqual([31, 29]);
+    expect(monthdays({ startYear: 1, startPeriod: 1, n: 4 })).toEqual([31, 28, 31, 30]);
+    expect(easter({ startYear: 1000, startPeriod: 3, n: 4 })).toEqual([1, 0, 0, 0]);
+    expect(bizdays({ startYear: 1000, startPeriod: 3, n: 4 })).toEqual([20, 22, 21, 21]);
+    for (const f of [monthdays, easter, bizdays]) expect(() => f({ startYear: 2024, n: 0 })).toThrow("one or more observations");
+  });
+  it("accuracy: the seasonal lag is the frequency rounded half to even; below 1 and no observed error are errors", () => {
+    const y = [19.8, 21.3, 20.1, 22.4, 19.9, 20.7, 21.8, 20.2];
+    const fitted = y.map(() => 20.775);
+    const mase = (f: number) => accuracy({ y, fitted }, { frequency: f }).training.MASE;
+    expect(mase(1.5)).toBe(mase(2));
+    expect(mase(2.5)).toBe(mase(2));
+    expect(() => mase(0.5)).toThrow("'frequency' must be at least 1");
+    expect(() => accuracy({ y: [1, 2, 3], fitted: [NaN, NaN, NaN] })).toThrow("no observed error");
+  });
+  it("cvLm: rows with a missing value left out, a constant response fitted exactly, NaN for saturated models", () => {
+    const x1 = [[-1.133], [1.004], [0.3], [0.7], [0.2]];
+    const r = cvLm(x1, [5, NaN, 4, 7, 6]);
+    close([r.CV, r.AIC, r.AICc, r.BIC, r.AdjR2], [8.341748976277762, 6.153917043895709, Infinity, 4.312800127255381, -0.247075010640232], 1e-12);
+    const warnings: string[] = [];
+    const previous = setWarningHandler((w) => { warnings.push(String(w)); });
+    let c: ReturnType<typeof cvLm>;
+    try { c = cvLm(x1, [100000033.217, 100000033.217, 100000033.217, 100000033.217, 100000033.217]); } finally { setWarningHandler(previous); }
+    expect([c.CV, c.AIC, c.AICc, c.BIC]).toEqual([0, -Infinity, -Infinity, -Infinity]);
+    expect(c.AdjR2).toBeNaN();
+    expect(warnings).toEqual(["essentially perfect fit: summary may be unreliable"]);
+    const s = cvLm([[-1.133, 0.3], [1.004, 0.7]], [5, 6]);
+    expect(s.CV).toBeNaN();
+    expect(s.AdjR2).toBeNaN();
+  });
+  it("checkresiduals: missing residuals interpolated (R's statistic of a series with NA); a negative df is an error", () => {
+    const x15 = [2, -2, 0, NaN, 4, 0, -2, -2, -2, -4, 247.26, -4, 0, 4, 0];
+    const r = checkresiduals(x15, { frequency: 12 });
+    close([r.statistic, r.parameter, r.pValue], [0.465305430654286, 3, 0.926444798590755], 1e-12);
+    const r5 = checkresiduals([-0.21, 0.117, -0.183, NaN, -0.21], { frequency: 4 });
+    close([r5.statistic, r5.parameter, r5.pValue], [1.38913905045029, 3, 0.708082561612837], 1e-12);
+    expect(() => checkresiduals(x15, { df: -1 })).toThrow("'df' must be at least 0");
+    expect(() => checkresiduals(x15, { frequency: 0 })).toThrow("'frequency' must be positive");
+  });
+});
+
+describe("exponential smoothing (group expsmooth: experiments/check1351-p2f-expsmooth-probe1.txt)", () => {
+  const x = Array.from({ length: 40 }, (_, t) => 20 + Math.sin(t * 1.3) + 0.05 * t + 2 * Math.sin((2 * Math.PI * (t + 1)) / 4));
+  it("ets with damped unset tries both trends for a given trend letter too (R's ETS(A,Ad,A) for model AAA)", () => {
+    const both = ets(x, { frequency: 4, model: "AAN" });
+    const fits = [true, false].map((damped) => ets(x, { frequency: 4, model: "AAN", damped }));
+    expect(both.aicc).toBe(Math.min(...fits.map((f) => f.aicc)));
+  });
+  it("ets: fixed parameters outside the usual bounds cannot be fitted; nmse must be in 1..30; h below 1 is an error", () => {
+    for (const alpha of [-1, 0, 1, 2]) expect(() => ets(x, { frequency: 4, model: "ANN", alpha })).toThrow("no model able to be fitted");
+    expect(() => ets(x, { frequency: 4, model: "AAN", damped: true, phi: 0.5 })).toThrow("no model able to be fitted");
+    expect(() => ets(x, { frequency: 4, model: "AAA", damped: false, alpha: 0.2, beta: 0.5 })).toThrow("no model able to be fitted");
+    expect(ets(x, { frequency: 4, model: "ANN", alpha: 0.5 }).par.alpha).toBe(0.5);
+    for (const nmse of [-1, 0, 0.5, 31]) expect(() => ets(x, { frequency: 4, model: "ANN", nmse })).toThrow("nmse out of range");
+    const f = ets(x, { frequency: 4, model: "ANN" });
+    for (const h of [-1, 0, 0.5]) expect(() => forecastEts(f, { h })).toThrow("Forecast horizon out of bounds");
+    expect(forecastEts(f, { h: 1.5 }).mean).toHaveLength(1);
+    expect(() => ses(x, { h: 0 })).toThrow("'h' must be at least 1");
+  });
+  it("holtWinters and croston check their parameters as R's", () => {
+    for (const a of [-1, 2]) expect(() => holtWinters(x, { frequency: 4, alpha: a })).toThrow("must be within the unit interval");
+    expect(() => holtWinters(x, { frequency: 4, beta: 2 })).toThrow("must be within the unit interval");
+    expect(() => holtWinters(x, { frequency: 4, alpha: 0 })).toThrow("cannot fit models without level");
+    const y = x.map((v) => (v < 20 ? 0 : v));
+    for (const alpha of [-1, 2]) expect(() => croston(y, { alpha })).toThrow("alpha must be between 0 and 1");
+    expect(croston(y, { alpha: 0 }).mean[0]).toBeGreaterThan(0);
   });
 });

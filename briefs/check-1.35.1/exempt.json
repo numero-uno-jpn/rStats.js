@@ -12,6 +12,11 @@
   "functions": [],
   "options": [
     {
+      "fn": "checkresiduals",
+      "key": "df",
+      "reason": "R's checkresiduals of a residual series ignores df (experiments/check1351-p2f-fcutil-probe2.txt: parameter 3 for df 0 to 4, -1 and 0.5), so random series cannot compare it; rStats.js's df stands for the model R is given, compared on the residuals of models in test/forecastSimple.test.ts (1.35.1 P2h)"
+    },
+    {
       "fn": "cancor",
       "key": "tol",
       "reason": "rStats.js's own tolerance of the rank of x and y: R's cancor(x, y, xcenter, ycenter) has no such argument (R: \"unused argument (tol = ...)\", experiments/fuzz1351-multivariate-basic.R's first run; 1.35.1 P2d)"

@@ -257,18 +257,98 @@ mstl、StlOptions (sWindow・tWindow・lWindow・sJump・tJump・lJump・inner�
 
 ---
 
-## 群 6: forecast の道具と単純な予測 (`fuzz1351-timeseries-fcutil`) — 途中 (試験は skip)
+## 群 6: forecast の道具と単純な予測 (`fuzz1351-timeseries-fcutil`) — 完了 (p2h が続けた。土台 79cc734e)
 
 boxCox・invBoxCox・boxCoxLambda・fourier・seasonaldummy・monthdays・easter・bizdays・meanf・rwf・naive・snaive・accuracy・cvLm (CV)・checkresiduals・tsCV。
 
-- 実験と配列は完成 (種ごと: BoxCox 17/17/16/1、InvBoxCox 90/90/90/1、BoxCox.lambda 34/32/34/1、fourier 30/28/29、seasonaldummy 28/32/28、monthdays 25/26/25、
-  easter 26/25/26、bizdays 33/31/32、meanf 16/16/17/1、rwf 22/23/25/1、naive 16/17/17/1、snaive 32/31/32/1、accuracy 17/17/17、CV 12/12/12/1、checkresiduals 30/32/29/1、
-  tsCV 17/18/17/1、計 1348、R 約 90 秒)。**仕分けは未了**: 最初の比較で 41 種類 (`test/fuzz1351-timeseries-fcutil.test.ts` は理由つきで describe.skip)。
-- 直したもの: **rwf の lag < 1** (lag 0 で同じ季節の前の値の探索が終わらず試験が止まった。R は止まる) → エラー (回帰の試験あり)。snaive の frequency < 1 もこれでエラーになる。
-- 残りの種類 (次の担当へ): bizdays の R の選択肢 FinCenter が網羅でキーに届かない (fn-map に `FinCenter → finCenter` の追記か試験で写す)、accuracy の列数 (Theil's U)、
-  R の h の検査 (0・0.5 で "invalid 'times' argument")、fourier の K > m/2、seasonaldummy・snaive の frequency < 1、InvBoxCox の biasadj に fvar なし、暦の関数の n = 0、
-  InvBoxCox の範囲外の NA、極端な尺度と offset (meanf の −Inf、BoxCox.lambda の警告)、1 観測の CV。
-- 注意: 網羅の数は実験を数えるので、この 16 関数は「照合済み」に数えられるが、仕分け前なので照合済みとは言えない (p2d の multivariate-basic と同じ)。
+### 要因の表・配列・実験の直し
+- 試験の写し方の誤り: seasonaldummy の値は列のリスト (試験は行として読み、ncol を列の長さにしていた)、bizdays の R の FinCenter を finCenter で渡す (fn-map にも追記)。
+- 実験の誤り: test_rec を使う後で定義していた (checkresiduals の全件が R の "could not find function")。accuracy の検証の系列が素のベクトルで、R は Theil's U を出さない (7 列) → 学習の続きの ts に (8 列)。
+- R の checkresiduals は系列に対して df を無視する (probe2: df 0〜4・−1・0.5 で parameter 3) ので、実験は df を渡さない。**exempt** に checkresiduals の df (rStats.js の df はモデルの残差で test/forecastSimple.test.ts が照合)。
+- 直しで機械の群が増えた (boxCoxLambda {lower, upper}、fourier・seasonaldummy {h, n}) ので要因の表に入れ、この 3 関数の配列だけ作り直した (生成器は関数名で種を決めるので他の行は変わらない)。
+
+### ケース数 (種 1351001/02/03/largeN) と新しい種類
+BoxCox 17/17/16/1、InvBoxCox 90/90/90/1、BoxCox.lambda 127/127/127/1、fourier 102/102/102、seasonaldummy 102/102/102、monthdays 25/26/25、easter 26/25/26、bizdays 33/31/32、
+meanf 16/16/17/1、rwf 22/23/25/1、naive 16/17/17/1、snaive 32/31/32/1、accuracy 17/17/17、CV 12/12/12/1、checkresiduals 30/32/29/1、tsCV 17/18/17/1 (計 2066、R 約 100 秒)。
+**新しい種類 0/0/0** (KNOWN の前は 23/6/5)。
+
+### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p2f.test.ts` の「forecast's utilities」、R の値は `experiments/check1351-p2f-fcutil-probe{1,2}.{R,txt}`)
+1. **invBoxCox**: lambda < 0 で lambda z + 1 < 0 は NaN (R の NA。rStats.js は符号を保っていた)。biasadj で fvar なしはエラー (R の文言)。**TSDoc 変更**。
+2. **boxCoxLambda**: 2 周期以下は欠測を含む長さで判定して 1 (全部欠測でも。rStats.js は「2 観測以上」でエラーにしていた)、frequency ≤ 0 はエラー、lower > upper はエラー。
+   非正の値: R の警告 "Guerrero's method ... strictly positive data" を出し、平均が 0 以下の群を除く (rStats.js は基準が NaN で上限 1.99992 に)。**TSDoc 変更**。
+3. **meanf・rwf・naive・snaive**: h < 1 はエラー、端数は切り捨て (meanf は "Invalid array length" で落ちていた)。系列が欠測で終わると最後に観測された同じ季節の値から予測 (rStats.js は NaN。
+   drift は系列の終わりから数える: rwf(c(1, 3, NA), drift) は 5, 7)。観測が少なくても R と同じく値を返す (残差がなければ区間 NaN、観測がなければ予測も NaN。rStats.js はエラー)。
+   drift で観測された差がなければ R の lm のエラー "0 (non-NA) cases"。snaive は frequency が必須 (なしで h = 2 × undefined の空の予測だった)。**TSDoc 変更**。
+4. **fourier**: K なし・K < 1・n < 1・h < 1・frequency ≤ 0 はエラー (R の文言か同等)。**TSDoc 変更**。
+5. **seasonaldummy**: frequency ≤ 1 は "Non-seasonal time series"、n < 1・h < 1 はエラー、start ≤ 0 は前の周期 (JS の負の剰余で start 0 だけ偶然合っていた)。**TSDoc 変更**。
+6. **monthdays・easter・bizdays**: n < 1 はエラー。**0〜99 年が 1900〜1999 年になっていた** (Date.UTC の仕様) → setUTCFullYear で正しい年に (0 年は閏年)。
+7. **accuracy**: 季節の lag は frequency の偶数丸め (1.5・2.5 → 2。rStats.js は y[t − 1.5] で NaN)、frequency < 1 はエラー、観測された誤差がない行はエラー (R は止まる)。**TSDoc 変更**。
+8. **tsCV**: h < 1 はエラー、端数は切り捨て。
+9. **cvLm**: 欠測の行を除く (lm と同じ。CV と n が数えていた)、定数の応答は残差を厳密に 0 (CV 0・基準 −Inf・調整 R² NaN と summary.lm の警告。R の厳密な定数 5 と同じ)、
+   係数の数 ≥ 行の数で CV NaN、残差の自由度 0 以下で調整 R² NaN (rStats.js は丸めで 0 や 1)。lm の警告を伝える。**TSDoc 変更**。
+10. **checkresiduals**: 欠測は端を落とし内側を naInterp で補間 (R の統計量と一致。rStats.js は捨てていた)、全部欠測・df < 0・frequency ≤ 0 はエラー。**TSDoc 変更**。
+
+### R の誤り・設計の違いと差異 DB の案
+既存: D0807 (meanf の欠測で R は長さを使う)、D0995 (定数の loglik)、D0808 (尺度)、D0698 (Box.test の 1e300)、D0810 (1e8 + 微小な差)。新:
+- **NEW-ts-18** (r-fails): (英) "The intervals of meanf, rwf, naive and snaive near 1e300: R's sd of the residuals overflows (intervals -Inf and Inf); rStats.js scales by a power of two." / (日) 「1e300 付近の meanf・rwf・naive・snaive の区間: R の残差の sd があふれる (区間 ±Inf)。rStats.js は 2 の冪で尺度を変える」。
+- **NEW-ts-19** (r-fails): (英) "easter and bizdays before the year 1000: R's dates of those years do not parse (\"character string is not in a standard unambiguous format\"): easter stops, bizdays counts other days or overflows its stack; rStats.js uses the proleptic Gregorian calendar (from 1000 R agrees)." / (日) 「1000 年より前の easter・bizdays: R はその年の日付を解釈できない (easter は止まり、bizdays は別の日数かスタックのあふれ)。rStats.js は先発グレゴリオ暦 (1000 年からは R と一致)」。
+- **NEW-ts-20** (r-bug): (英) "cvLm of one observation: the adjusted R^2 is NaN; R's is 0." / (日) 「1 観測の cvLm の調整 R² は NaN。R は 0」。
+- **NEW-ts-21** (design): (英) "snaive requires a frequency of at least 1; R takes the series' (1 for a vector) and, below 1, warns that the lag is not an integer and returns NA." / (日) 「snaive は 1 以上の frequency が必須。R は系列のもの (ベクトルは 1) を使い、1 未満では lag が整数でないと警告して NA」。
+- **NEW-ts-22** (design): (英) "accuracy with a frequency below 1 is an error; R's seasonal lag rounds 0.5 to 0 and gives a meaningless MASE." / (日) 「frequency < 1 の accuracy はエラー。R の季節の lag は 0.5 を 0 に丸め、意味のない MASE を返す」。
+- **NEW-ts-23** (design): (英) "boxCoxLambda with lower above upper is an error; R's Guerrero search returns a value near upper (with a warning), its log-likelihood grid stops." / (日) 「lower > upper の boxCoxLambda はエラー。R の Guerrero は upper 付近の値 (警告つき)、対数尤度の格子は止まる」。
+- **NEW-ts-24** (r-bug): (英) "fourier with h below 1 is an error; R's rows n + 1 to n + h count down (h = 0 gives two rows, h = -1 three)." / (日) 「h < 1 の fourier はエラー。R の行 n + 1〜n + h は逆に数える (h = 0 で 2 行、−1 で 3 行)」。
+- **NEW-ts-25** (r-bug): (英) "invBoxCox's bias adjustment where lambda z + 1 < 0 (lambda > 0) is the Taylor adjustment b (1 + fvar (1 - lambda) / (2 (lambda z + 1)^2)) of the sign-preserving inverse; R divides by b^(2 lambda), whose sign is wrong for an odd 2 lambda and NaN for a fractional one (lambda 1.5, z = -3: R -2.3287, rStats.js -2.2817, unadjusted -2.3052)." / (日) 「lambda z + 1 < 0 (lambda > 0) の invBoxCox の偏りの補正は符号を保つ逆変換の Taylor の補正。R は b^(2 lambda) で割り、2 lambda が奇数で符号が逆、端数で NaN」。
+- **NEW-ts-26** (r-inaccurate): (英) "cvLm of a constant response that R's QR does not fit exactly (1e8 + a constant, multiples of 2^-k, near 1e-300): rStats.js's residuals are 0 (CV 0, the criteria -Inf, adjusted R^2 NaN, the perfect-fit warning, as R's for an exact 5); R's are rounding noise or overflow." / (日) 「R の QR が厳密に当てはめない定数の応答の cvLm: rStats.js の残差は 0 (R の厳密な定数 5 と同じ)。R は丸めの雑音かあふれ」。
+- (DB に足す案、差異ではない) R の checkresiduals は系列に対して df を無視する (rStats.js の df はモデルの係数の数)。D0812 に「checkresiduals (端の欠測を落とし内側を補間)」の追記の案。
+- (KNOWN だが DB に要らない) Guerrero の基準が平ら (2 群で一方の sd が 0) のとき探索の終わりは丸めしだい (both)。
+
+### 未解明
+- **UNRESOLVED-ts-3** (実験 2 回): 非正の群平均を含む系列 (largeN、10000 値のうち 8362 が負) の Guerrero で R は 1.0584858、rStats.js は平均 ≤ 0 の群を除いて 1.0584951 (NaN の群を除いても同じ。絶対値の平均 1.014、正の値だけ 0.971)。
+  R の除き方か基準の計算の細部。KNOWN は boxCoxLambda の largeN に限定。外部の読み手に聞く候補 (「Guerrero の方法で群平均が 0 以下の群をどう扱うか」)。
+
+### exempt に入れたもの
+checkresiduals の df (理由は上)。
+
+### 網羅の数 (timeseries)
+値の未照合 51 → **46** (bizdays の finCenter)、3 個の組の未照合 7060 → **6845** (群の配列を作り直した)。関数 28・キー 206 は変わらず (群 6 は前の担当の時点で数えられていた。df は exempt で、finCenter が届いた)。
+fuzz-coverage の problems は timeseries で 0。「values in no level」に accuracy の fitted=undefined が 8 件 (R の予測が失敗した行に fitted がない。前からの残り)。
+
+### TSDoc の要る所 (日本語 API の訳を P6 で)
+invBoxCox・boxCoxLambda・meanf・rwf・snaive・accuracy・fourier・seasonaldummy・cvLm・checkresiduals の説明 (追記済み)。
+
+---
+
+## 群 7: 指数平滑 (`fuzz1351-timeseries-expsmooth`) — 途中 (試験は skip、p2h)
+
+holtWinters (HoltWinters)・predictHoltWinters (predict.HoltWinters)・ets・forecastEts (forecast.ets)・ses・holt・hw・croston・thetaf。
+
+- 要因の表: 9 関数の axes から largeN・optionsCombined を外し、ありえない軸の組を禁止 (群 1 と同じ)。h・n.ahead は rwf の区分、frequency は nsdiffs の区分、start.periods (<2・>2)、npaths (<1・1..9・>=10)。
+  直しで ets の機械の群が {alpha, beta}・{alpha, gamma}・{damped, phi} になったので要因の表に入れた (**ets の配列は未再生成**)。
+- 実験・配列・試験を新規に作った (992 件、R 140 秒)。ets はある選択肢の組で試したモデルを標準出力に印字して JSON を壊したので capture.output で包んだ。fn-map に predict.HoltWinters・forecast.ets を追記。
+- 最初の比較 63 種類 → 直した後 60 種類 (種ごと 30/14/11)。`test/fuzz1351-timeseries-expsmooth.test.ts` は理由つきで describe.skip。
+
+### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p2f.test.ts` の「exponential smoothing」、R の値は `experiments/check1351-p2f-expsmooth-probe1.{R,txt}`)
+1. **ets の damped 未指定**: R は trend の文字を与えても両方 (damped と非 damped) を試す (help の "If NULL, both damped and non-damped trends will be tried"。largeN の ets(model = "AAA") は R が ETS(A,Ad,A))。rStats.js は Z のときだけ試していた。**TSDoc 変更** (EtsOptions.damped)。
+2. **ets の固定した平滑化パラメータ**: 通常の範囲の外 (alpha 0・1・2・−1、phi 0.5、beta > alpha、gamma > 1 − alpha) は R と同じく当てはめられない ("No model able to be fitted")。rStats.js は当てはめていた。
+3. **ets の nmse**: 1〜30 の外は "nmse out of range" (R の文言)。
+4. **forecastEts・ses・holt・hw・thetaf・croston の h**: h ≤ 0 と 1 未満はエラー、端数は切り捨て。
+5. **holtWinters**: alpha・beta・gamma が [0, 1] の外、alpha 0 はエラー (R の文言)。**croston**: alpha が [0, 1] の外はエラー。
+
+### 残り (次の担当へ)
+- 誤りの水準 (nmse < 1、平滑化パラメータの範囲外、h < 1) を要因の表で error に印をつけ、配列を作り直して流し直す (ets の新しい群も入る)。いまの配列は不正な値の組が多く、ets の行の大半がエラーか範囲外。
+- R の検査の残り: HoltWinters の開始値 ("need at least 2 periods to compute seasonal start values" など)、hw の frequency ≤ 1、thetaf の欠測 (R は値を返す、rStats.js はエラー) と短い系列、ets の "Forbidden model combination"・"Nonseasonal data"・"Unable to estimate a model"。
+- ets の値の違い (モデルの選択と最適値、1e-1〜1e0) を fuzz-shrink で縮める。forecast.ets の method の違い (6 件) と予測の違い。
+- **UNRESOLVED-ts-4** (2 回見た): nmse < 1 で R はモデル未指定の定数・ごく短い系列で検査せずに ses 風の当てはめ ("Simple exponential smoothing") を返すことがあり、そうでないことも (n ≤ 6 の非定数で 15 件エラー・5 件値)。rStats.js は常にエラー。
+- 差異 DB の案は仕分けの後 (いまは NEW-ts の番号を振っていない)。
+
+---
+
+## UNRESOLVED-ts-2 (frequency < 2 の nsdiffs) — 解決 (p2h)
+
+- R が frequency 1 で 0 を返し rStats.js が "Non seasonal data" で止まった件は、1e8 + 相対 1e-12 の差 (case 517) と 1e-305 付近の系列 (573・591)。1e294 の系列 (542) と [9.5e295, 0, 0] (510) は R も止まる。
+  **R の「定数」は all.equal の比較** (最初の値と比べ、許容 1.5e-8、|x_1| がそれより大きければ相対、小さければ絶対) と分かった (実験の事例から。新しい実験は要らなかった)。
+- **直した** (`src/timeseries/stl.ts` の nearlyConstant): 相対の部分だけ (絶対の部分を入れると 1e-300 と 2^1000 で nsdiffs・autoArima が変わり test/tsEdge120.test.ts が落ちた)。frequency ≤ 0 もエラーに (R の ts())。**TSDoc 変更**。
+- KNOWN: 群 4 の UNRESOLVED-ts-2 の項目を外し、**NEW-ts-27** (r-inaccurate) を足した: (英) "R's nsdiffs takes a series as constant when its mean absolute difference from the first value is below 1.5e-8 and that value is below 1.5e-8 in size (all.equal compares absolutely there): 0 for any series near 1e-305, also at frequency 1; rStats.js compares relatively, so the decision does not depend on the scale." / (日) 「R の nsdiffs は最初の値が 1.5e-8 より小さいと絶対の差で定数と判定する (all.equal の比較): 1e-305 付近の系列はどれも 0 (frequency 1 でも)。rStats.js は相対で比べ、判定は尺度によらない」。観測のない系列は既存の NEW-ts-10 が覆う。urtest は KNOWN 外 0/0/0 のまま。
 
 ---
 
@@ -307,3 +387,39 @@ UNRESOLVED-ts-2 (nsdiffs の frequency < 2 の 5 件)。UNRESOLVED-ts-1 は NEW-
 群 6 の仕分け、群 7 指数平滑 (holtWinters・predictHoltWinters・ets・forecastEts・ses・holt・hw・croston・thetaf)、群 8 ARIMA と状態空間 (arima・predictArima・arima0・ar・predictAr・
 makeArima・kalmanLike/Run/Smooth/Forecast・arimaorder・tsdiag・structTS・tsSmooth・arimaSim: arimaSim は R の乱数の流れの再現を確かめる、D0932)、群 9 予測 (forecastArima・
 forecastFromArima・autoArima・stlf・stlm・forecastStlm・forecast・tslm)。NEW-ts-7 (ar の OLS の退化) は群 8 で ar を直接照合して確かめる。
+
+---
+
+## p2h の追記 (群 6・7、UNRESOLVED-ts-2。土台 79cc734e、作業中に HEAD は 67765ef3 へ。コミットしていない)
+
+### 網羅の数 (timeseries、fuzz-coverage --from-experiments。coverage.json は HEAD に戻した)
+関数の未照合 28 → **20**、キー 206 → **155**、値 46 → **29**、2 個の組 32942/69052、3 個の組 5882/12796 (群 7 は仕分け前なので「照合済み」とは言えない)。
+problems: なし (ets の群は要因の表に入れた)。「values in no level」に accuracy の fitted=undefined 8 件 (前からの残り)。
+
+### 変更したファイル (p2h、正確に)
+- src: `src/timeseries/forecastArima.ts` (invBoxCox・boxCoxLambda)、`forecastSimple.ts` (horizonOf、meanf・rwf・snaive・ses・holt・hw・thetaf・croston)、`forecastUtils.ts` (accuracy・fourier・seasonaldummy・暦の関数・cvLm・checkresiduals・tsCV)、
+  `ets.ts` (damped、fixedFeasible、nmse、forecastEts の h)、`holtWinters.ts` (パラメータの検査)、`stl.ts` (nsdiffs の nearlyConstant と frequency ≤ 0)。
+- 要因・配列: `briefs/check-1.35.1/factors/timeseries.json` (boxCoxLambda・fourier・seasonaldummy・ets の群、群 7 の 9 関数の axes・禁止・区分)、`briefs/check-1.35.1/arrays/fuzz1351-timeseries-expsmooth.json` (新規)。
+- fn-map・exempt (追記だけ): `fn-map.json` に bizdays (統合のコミットに入った)・predict.HoltWinters・forecast.ets、`exempt.json` に checkresiduals の df。
+- 実験: `experiments/fuzz1351-timeseries-fcutil.{R,json}` (test_rec、accuracy の ts、checkresiduals の df、3 関数の配列)、`experiments/fuzz1351-timeseries-expsmooth.{R,json}` (新規)、
+  `oracle/_fuzz1351-timeseries-{fcutil,expsmooth}.R` (写し)、`experiments/check1351-p2f-{fcutil-probe1,fcutil-probe2,expsmooth-probe1}.{R,txt}` (新規。標準入力で流し直して同じ出力を確認)。
+- 試験: `test/fuzz1351-timeseries-fcutil.test.ts` (skip を外し KNOWN、seasonaldummy・bizdays の写し方)、`test/fuzz1351-timeseries-expsmooth.test.ts` (新規、skip)、
+  `test/fuzz1351-timeseries-urtest.test.ts` (UNRESOLVED-ts-2 の KNOWN を外し NEW-ts-27)、`test/check1351Fixes-p2f.test.ts` (回帰の試験を追加)。
+- 記録: `experiments/check1351-p2f-log.md` (28〜40)、この報告。
+- **既存の試験の期待値は変えていない** (変えたのは今回の fuzz1351 の KNOWN だけ)。
+
+### 試験
+変えた関数名を使う test/*.test.ts 全部と fuzz135-realdata (88 ファイル、3217 件) が通る (負荷で時間切れの 2 ファイル fuzz135-realdata・tdroc119Edge は単独で通る)。
+FUZZ_FROM_EXPERIMENTS=1 で fuzz1351-timeseries-{acf,filter,spec,urtest,decomp,fcutil} と check1351Fixes-p2f が通る (expsmooth は skip)。tsc で自分のファイルにエラーなし。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+`fuzz1351-timeseries-fcutil` (約 100 秒、forecast)。`fuzz1351-timeseries-expsmooth` は仕分けの後 (140 秒、forecast と stats)。標準入力で流す (lib と連結)。
+
+### 差異 DB の案 (p2h の分)
+NEW-ts-18〜27 (群 6 と UNRESOLVED-ts-2 の節)。既存への追記の案: D0812 に checkresiduals (端の欠測を落とし内側を補間)。
+
+### 未解明
+UNRESOLVED-ts-3 (Guerrero の非正の群平均、1e-5 の差)、UNRESOLVED-ts-4 (ets の nmse の検査の有無)。UNRESOLVED-ts-2 は解決。
+
+### 残り
+群 7 の仕分け (上の「残り」)、群 8 ARIMA と状態空間 (arimaSim の乱数の流れ、NEW-ts-7 の確認を含む)、群 9 予測 — 未着手。

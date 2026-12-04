@@ -79,9 +79,11 @@ const KNOWN: KnownFuzz[] = [
     fn: "dm.test", when: (c) => Number(c.opts.h) === 2 && nums(c.input.e1).filter((v) => !Number.isNaN(v)).length === 2,
     reason: "NEW-ts-14 (both, rounding): two differences with h = 2 (after the missing ones at the ends are dropped): the long-run variance is 0 up to rounding; R's is a tiny positive number (the statistic -1.02e8 for e1 = (NA, 0, 0)), rStats.js's exactly 0 (horizon 1 with forecast's warning, as R where its rounding is negative)",
   },
+  // (UNRESOLVED-ts-2 of p2f settled in p2h: R's constancy is all.equal's, src/timeseries/stl.ts nearlyConstant; the series
+  // without an observed value are NEW-ts-10 above)
   {
-    fn: "nsdiffs", when: (c) => Number(c.opts.frequency ?? 1) < 2,
-    reason: "UNRESOLVED-ts-2 (one look at the cases): nsdiffs at a frequency below 2: R returns 0 for a constant series, stops (\"Non seasonal data\") at frequency 1 and warns below 1, as rStats.js now; a few cases do otherwise (0 without the warning, 0 at frequency 1 with max.D <= 0, the error for a constant with a missing value)",
+    fn: "nsdiffs", when: (c) => has(c, "scaleTiny") && !has(c, "scaleHuge"),
+    reason: "NEW-ts-27 (r-inaccurate): R's nsdiffs takes a series whose first value is below 1.5e-8 in size as constant when its mean absolute difference from that value is below 1.5e-8 (all.equal compares absolutely there): 0 for any series near 1e-305, also at frequency 1; rStats.js compares relatively (the decision does not depend on the scale)",
   },
   // (after the specific ones: the generic causes of the scale and the common value)
   ...(["adf.test", "kpss.test", "pp.test", "po.test", "jarque.bera.test", "terasvirta.test", "ocsb.test", "dm.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => extreme(c), reason: D0808 })),
