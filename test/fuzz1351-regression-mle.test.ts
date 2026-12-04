@@ -144,11 +144,6 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "mle",
-    when: (c) => /^invalid class .mle. object: invalid object for slot "nobs"/.test(c.r.error ?? "") && !Number.isInteger(nums(c.opts.nobs)[0]!),
-    reason: "NEW-reg-74 (design): R's mle keeps nobs in a slot of class integer, so a fractional nobs is an error (\"invalid class 'mle' object: invalid object for slot 'nobs'\"); rStats.js takes the number (its BIC uses log(nobs))",
-  },
-  {
-    fn: "mle",
     when: (c) => nums(c.opts.nobs)[0]! < 0 && c.r.warnings.includes("NaNs produced") && onlyWarnings(c),
     reason: "NEW-reg-74 (design): a negative nobs: R's BIC (called by the experiment on the fit) warns \"NaNs produced\" for log(nobs); rStats.js's fit has the BIC (NaN) without a warning",
   },

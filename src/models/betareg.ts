@@ -55,7 +55,13 @@ export interface BetaregOptions {
   weights?: Sample | string;
   /** A contrast per factor of the formula (default treatment contrasts). */
   contrasts?: Record<string, DesignContrast>;
-  /** Iterations: at most `maxit` (default 5000) Fisher scoring steps for ML and BR. */
+  /**
+   * R's limit on the iterations of its optimiser (BFGS, default 5000), which R follows by up to 200 Fisher scoring
+   * iterations (its `fsmaxit`), so that a small `maxit` does not stop the fit short of the maximum. rStats.js has no
+   * BFGS phase: it runs up to `maxit` Fisher scoring iterations and then up to 200 more, for ML and BR alike. Any finite
+   * number is taken (below 1, or its fraction: no iteration of the first phase), as by R. A fit that has not converged
+   * at the end warns "the Fisher scoring did not converge".
+   */
   maxit?: number;
 }
 
@@ -379,7 +385,10 @@ export function betareg(formula: string, data: DataFrame, options: BetaregOption
   const [meanPart, precPart] = splitBar(formula);
   const linkPhiName = options.linkPhi ?? (precPart === undefined ? "identity" : "log"), l2 = phiLink(linkPhiName);
   const maxit = options.maxit ?? 5000;
-  if (!Number.isInteger(maxit) || maxit < 1) throw new RangeError("'maxit' must be a positive integer");
+  if (typeof maxit !== "number" || !Number.isFinite(maxit)) throw new RangeError("'maxit' must be a finite number");
+  // R's optimiser runs up to maxit iterations and its Fisher scoring follows for up to 200 (fsmaxit): any maxit, even
+  // below 1, gives the same maximum (experiments/check1351-p3h-tobitprobe1.txt); here both phases are Fisher scoring
+  const iterationLimit = Math.max(0, Math.floor(maxit)) + 200;
   const parsed = parseFormula(meanPart);
   if (parsed.response === undefined) throw new TypeError("the formula must have a response");
   const parsedZ = precPart === undefined ? undefined : parseFormula(`~ ${precPart}`);
@@ -452,13 +461,19 @@ export function betareg(formula: string, data: DataFrame, options: BetaregOption
   let th = [...beta0, l2.fun(phi0), ...new Array<number>(q - 1).fill(0)];
   let cur = evaluate(th, fitModel, l1, l2);
   if (!Number.isFinite(cur.ll)) throw new RangeError("initial value in 'vmmin' is not finite");
-  // Fisher scoring with step halving
+  // Fisher scoring with step halving. The expected information can differ much from the observed (an outlier near 0
+  // or 1): the full step then overshoots the root of the score along its direction, and the iterates oscillated about
+  // the maximum for ever (BUG-reg-19 of 1.35.1). So where the target's slope along the step changes sign, the step is
+  // cut to the secant's root of that slope (exact on a quadratic). A fit whose accepted steps stay tiny (below 2^-20 of
+  // the scoring step) without raising the log-likelihood has no maximum in reach (a likelihood that rises to the edge
+  // of the parameter space): it stops after 10 such steps, not converged, rather than wander to the limit.
   let iterations = 0, converged = false;
   const fisher = (target: (e: Eval, t: number[]) => number[], accept: (next: Eval, prev: Eval) => boolean): void => {
-    for (let it = 0; it < maxit; it++) {
+    let stalled = 0;
+    for (let it = 0; it < iterationLimit; it++) {
       const Fi = spdInverse(cur.info);
       if (Fi === null) break;
-      const step = matVec(Fi, target(cur, th));
+      const dir = target(cur, th), step = matVec(Fi, dir);
       let t = 1, next: Eval | undefined, cand: number[] = th;
       for (let h = 0; h < 60; h++) {
         cand = th.map((v, j) => v + t * step[j]!);
@@ -468,9 +483,16 @@ export function betareg(formula: string, data: DataFrame, options: BetaregOption
       }
       iterations++;
       if (next === undefined) break;
+      const g0 = dot(dir, step), g1 = dot(target(next, cand), step);
+      if (g0 > 0 && g1 < 0) {
+        const t2 = (t * g0) / (g0 - g1), cand2 = th.map((v, j) => v + t2 * step[j]!), e2 = evaluate(cand2, fitModel, l1, l2);
+        if (Number.isFinite(e2.ll) && e2.phi.every((f) => f > 0) && accept(e2, cur)) { t = t2; cand = cand2; next = e2; }
+      }
       const small = step.every((s, j) => Math.abs(t * s) <= 1e-12 * Math.max(1, Math.abs(th[j]!)));
+      stalled = t < 2 ** -20 && !(next.ll > cur.ll) ? stalled + 1 : 0;
       th = cand; cur = next;
       if (small) { converged = true; break; }
+      if (stalled >= 10) break;
     }
   };
   fisher((e) => e.score, (next, prev) => next.ll >= prev.ll - 1e-12 * Math.abs(prev.ll));

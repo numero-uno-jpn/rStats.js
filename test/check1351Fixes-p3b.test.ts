@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { aov } from "../src/htest/aov.js";
 import type { LmFormulaResult } from "../src/models/lm.js";
-import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull, modelTables, seContrast, geeglm, geeQIC, mle, mleProfile } from "../src/entries/regression.js";
+import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull, modelTables, seContrast, geeglm, geeQIC, mle, mleProfile, betareg, tobit } from "../src/entries/regression.js";
+import { glm } from "../src/models/glm.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -521,5 +522,66 @@ describe("mle's start outside its bounds and profile's grid at the edges (experi
     for (const p of mleProfile(f, { alpha: 0, maxsteps: 3 })) expect(p.z).toEqual(num(r.alpha0![p.name]));
     expect(r.alphaNeg!.error).toBeDefined();
     expect(() => mleProfile(f, { alpha: -1 })).toThrow(RangeError);
+  });
+});
+
+describe("glm, betareg, tobit and geeglm (experiments/check1351-p3l-fixes1.R, check1351-p3l-geeprobe1.R; 1.35.1 P3, p3l)", () => {
+  const r = json("check1351-p3l-fixes1.json") as Record<string, Record<string, unknown>>;
+  const value = (k: string): Record<string, unknown> => r[k]!.value as Record<string, unknown>;
+  it("gives no separation warning for an identity link on a response near 1e8 (BUG-reg-14: its last step of eta, in the response's units, was taken as unitless)", () => {
+    // the starting glm of geeglm #131 of fuzz1351-regression-gee (35c18e42)
+    const d = { y: [100000002.35, 100000001.552, 100000001.634, 100000002.201, 100000000.529, 100000001.488], x1: [-1.522, 1.913, 0.89, 0.662, -0.837, -0.085],
+      x2: [0.6, 0.284, 0.208, 0.917, 0.882, 0.858], w: [1, 0, 1, 1, 1, 1], off: [0.302, 0.247, 0.039, 0.473, 0.005, 0.363] };
+    const f = glm("y ~ x1 + x2", d, { family: { family: "Gamma", link: "identity" }, weights: "w", offset: d.off });
+    expect(f.warnings).toEqual([r.glm!.warnings].flat());
+    close(Object.values(f.coefficients), num(value("glm").coefficients), 1e-6);
+  });
+  // the data of predict.betareg #1338 of fuzz1351-regression-tobit at 35c18e42 (an outlier at 0.999, ties, a missing y)
+  const bsrc = readFileSync(new URL("../experiments/check1351-p3l-fixes1.R", import.meta.url), "utf8").split("\n").find((l) => l.startsWith("bd <- "))!;
+  const vecOf = (name: string): string[] => bsrc.match(new RegExp(`[(, ]${name} = (?:factor\\()?c\\(([^)]*)\\)`))![1]!.split(", ").map((s) => s.replace(/"/g, ""));
+  const bd = { y: vecOf("y").map((s) => (s === "NA" ? Number.NaN : Number(s))), x: vecOf("x").map(Number), z: vecOf("z").map(Number), g: vecOf("g") };
+  it("converges where the Fisher scoring oscillated about the maximum to maxit (BUG-reg-19: \"did not converge\", slow)", () => {
+    const f = betareg("y ~ x + g | z", bd);
+    expect(f.warnings).toEqual([]);
+    expect(f.converged).toBe(true);
+    close([...f.coefficients.mean, ...f.coefficients.precision], num(value("betareg").coefficients), 1e-8);
+    close([f.loglik], num(value("betareg").loglik), 1e-12);
+  });
+  it("takes maxit as R: its optimiser's limit, the scoring following to the maximum (BUG-reg-18: maxit 2 stopped short without a warning; below 1 an error)", () => {
+    for (const m of [2, 0, -1, 0.5]) {
+      const f = betareg("y ~ x + g | z", bd, { maxit: m });
+      expect(f.warnings).toEqual([]);
+      // (R stops its scoring at fstol 1e-8: its fits for the four maxit differ from each other by 1e-8)
+      close([...f.coefficients.mean, ...f.coefficients.precision], num(value(`betareg.maxit${m}`).coefficients), 1e-7);
+    }
+  });
+  it("fits a tobit model with right = 0 (a lower bound of 0 with no upper one was read as no bound: \"initial iteration failed\")", () => {
+    const td = { x: num(r.tobitData!.x), y: num(r.tobitData!.y) };
+    const f = tobit("y ~ x", td, { left: -1, right: 0 });
+    close(f.coefficients, num(value("tobit").coefficients), 1e-6);
+    close(f.scale, num(value("tobit").scale), 1e-6);
+    close(f.loglik, num(value("tobit").loglik), 1e-9);
+  });
+  it("reads zcor and reports unstructured alpha in geepack's order of the pairs (1:2, 1:3, 1:4, 2:3, ...; it took 2:1, 3:1, 3:2, 4:1, ...)", () => {
+    const txt = readFileSync(new URL("../experiments/check1351-p3l-geeprobe1.txt", import.meta.url), "utf8");
+    const line = (k: string): number[] => txt.split("\n").find((l) => l.startsWith(`${k} `))!.slice(k.length + 1).trim().split(/\s+/).map(Number);
+    const x1 = [-0.655, 0.894, 1.1, 2.476, 1.585, -2.208, -3.785, 0.977, 2.933, 2.82, -1.154, 1.019, 0.537, -4.233, 3.999, -6.936, -1.332, 3.232, -0.791, -2.931, -1.079, -0.427, 1.857, 3.945, 2.502, 1.146, 2.872, -0.141, -0.366, -0.351, -0.146, -1.436];
+    const x2 = [0.913, 0.713, 0.407, 0.084, 0.222, 0.105, 0.68, 0.421, 1, 0.587, 0.054, 0.72, 0.652, 0.071, 0.333, 0.371, 0.022, 0.417, 0.182, 0.494, 0.078, 0.884, 0.621, 0.842, 0.163, 0.592, 0.696, 0.848, 0.041, 0.341, 0.866, 0.93];
+    const w = [2, 4, 3, 1, 3, 1, 2, 5, 5, 3, 3, 5, 1, 5, 1, 1, 3, 3, 2, 5, 3, 3, 1, 2, 5, 2, 2, 4, 5, 4, 1, 2];
+    const id = x1.map((_, i) => Math.floor(i / 4) + 1), waves = x1.map((_, i) => [1, 2, 4, 5][i % 4]!);
+    const data = { y: line("y"), x1, x2 };
+    // the weighted unstructured fit (BUG-reg-13: the weights w_j w_k of the pairs, checked here for ar1, unstructured, userdefined)
+    const u = geeglm("y ~ x1 + x2", data, { id, waves, weights: w, corstr: "unstructured", epsilon: 1e-12, maxit: 500 });
+    close(u.alpha, line("unstructured w alpha"), 1e-10);
+    close(u.coefficients, line("unstructured w coef"), 1e-10);
+    const a = geeglm("y ~ x1 + x2", data, { id, waves, weights: w, corstr: "ar1", epsilon: 1e-12, maxit: 500 });
+    close(a.alpha, line("ar1 w alpha"), 1e-9);
+    close(a.coefficients, line("ar1 w coef"), 1e-10);
+    // userdefined: zcor's rows in geepack's order (adjacent pairs, the others); both iterations cycle to maxit, at the same point
+    const zcor: number[][] = [];
+    for (let g = 0; g < 8; g++) for (let j = 1; j <= 3; j++) for (let k = j + 1; k <= 4; k++) zcor.push([k - j === 1 ? 1 : 0, k - j > 1 ? 1 : 0]);
+    const ud = geeglm("y ~ x1 + x2", data, { id, waves, weights: w, corstr: "userdefined", zcor, epsilon: 1e-12, maxit: 500 });
+    close(ud.coefficients, line("userdefined w coef"), 1e-10);
+    close(ud.alpha, line("userdefined w alpha"), 1e-10);
   });
 });

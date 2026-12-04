@@ -253,24 +253,9 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "betareg",
-    when: (c) => c.opts.contrasts !== undefined && betaFit(c) !== undefined && agreesWith(c, (o) => { const { contrasts: _c, maxit: _m, ...rest } = o; return rest; }),
-    reason: "NEW-reg-67's kind for betareg (design): R's betareg has no contrasts argument (passed on and ignored: R's names gb, gc under contr.sum); rStats.js applies them. With maxit given also BUG-reg-18: rStats.js's maxit stops its own Fisher scoring (here after 2 steps, short of the maximum, without a warning), R's is optim's and its scoring follows to convergence (checked: rStats.js without contrasts and maxit agrees with R)",
+    when: (c) => c.opts.contrasts !== undefined && betaFit(c) !== undefined && agreesWith(c, (o) => { const { contrasts: _c, ...rest } = o; return rest; }),
+    reason: "NEW-reg-67's kind for betareg (design): R's betareg has no contrasts argument (passed on and ignored: R's names gb, gc under contr.sum); rStats.js applies them. (checked: rStats.js without contrasts agrees with R)",
   },
-  ...["predict.betareg"].map((fn): KnownFuzz => ({
-    fn,
-    when: (c) => c.r.warnings.length === 0 && betaFit(c)?.warnings.includes("the Fisher scoring did not converge") === true && (() => {
-      raw = c.opts;
-      try {
-        const j = CALLS[c.fn]!.call(c.input, {});
-        return compareCall({ ...CALLS[c.fn]!.prepareR!(c), warnings: (j.warnings as string[] | undefined) ?? [] }, () => j).length === 0;
-      } catch {
-        return false;
-      } finally {
-        raw = c.opts;
-      }
-    })(),
-    reason: "BUG-reg-19 (rStats.js, not fixed): betareg's Fisher scoring accepts steps that lower the log-likelihood by up to 1e-12 of it, so near the maximum it wanders by about 3e-6 and stops at maxit (5000, slow) with \"the Fisher scoring did not converge\"; R converges. The values agree with R's within 1e-6 (checked); only the warning differs",
-  })),
   {
     fn: "tobit",
     when: (c) => has(c, "weightsExtreme") && (() => {
@@ -314,11 +299,6 @@ const KNOWN: KnownFuzz[] = [
     })(),
     reason: "NEW-reg-73 (unresolved): four rows with a level of g absent, contr.sum (ignored by R: NEW-reg-67) and maxit 2 or toler.chol 0: #287 is the same fit in another parameterization stopped at different points (maxiter 2; x 1310785 against R's 1309613); in #259 R's survreg also takes gc as aliased (its fit has 2 coefficients, rStats.js's 3 with a higher log-likelihood); in the request to the outside reader",
   },
-  {
-    fn: "betareg",
-    when: (c) => c.opts.maxit !== undefined && !(nums(c.opts.maxit)[0]! >= 1 && Number.isInteger(nums(c.opts.maxit)[0]!)) && /^'maxit' must be a positive integer/.test(thrownBy(c)),
-    reason: "D0401's kind (design): betareg's maxit below 1 (or fractional) is an error; R's is optim's maxit (no effect on the result: its Fisher scoring follows; experiments/check1351-p3h-tobitprobe1.txt)",
-  },
   ...["betareg", "summary.betareg", "confint.betareg", "predict.betareg", "residuals.betareg"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => /^(non-finite value supplied by optim|the leading minor of order \d+ is not positive|missing value where TRUE\/FALSE needed)/.test(c.r.error ?? "") && betaFit(c) !== undefined
@@ -343,7 +323,7 @@ const KNOWN: KnownFuzz[] = [
       const tc = k["toler.chol"] === undefined ? 1 : nums(k["toler.chol"])[0]!;
       return !Number.isInteger(m) || m < 0 || rt < 0 || tc < 0;
     })(),
-    reason: "D0653's kind (design): a negative or fractional control (maxiter, rel.tolerance, toler.chol) is an error; R's survreg takes them (rel.tolerance below 0 never converges, toler.chol has no effect, a fractional maxiter returns the start: experiments/check1351-p3h-tobitprobe1.txt)",
+    reason: "D0653's kind (design): a negative or fractional control (maxiter, rel.tolerance, toler.chol) is an error; R's survreg takes them (rel.tolerance below 0 never converges, a fractional maxiter returns the start: experiments/check1351-p3h-tobitprobe1.txt; toler.chol 0 or below aliases no column that is not exactly aliased, and then R's fit stops short: experiments/check1351-p3l-tobitprobe1.txt)",
   },
   {
     fn: "tobit",
@@ -362,7 +342,36 @@ const KNOWN: KnownFuzz[] = [
       const v = rv(c), rn = strs(v.names ?? []), rb = nums(v.coefficients);
       return f.coefNames.some((n, j) => Number.isNaN(f.coefficients[j]!) && (n === "x" || n === "(Intercept)") && Number.isFinite(rb[rn.indexOf(n)]!));
     },
-    reason: "NEW-reg-69 (design): a toler.chol of 0.5 or more: rStats.js takes it as the pivot tolerance of its Cholesky factors, so columns with less than that share of their information are aliased (NaN coefficients); R's survreg shows no effect of it (experiments/check1351-p3h-tobitprobe1.txt)",
+    reason: "NEW-reg-69 (design; unresolved): toler.chol sets which columns are aliased in both, on different scales: rStats.js's Cholesky pivots below toler.chol times the largest diagonal entry of the information are aliased (NaN coefficients); R's survreg aliases a column whose squared residual on the earlier columns, relative to its sum of squares, falls below about 1.2 toler.chol divided by the sum of the weights (not depending on the column's units: experiments/check1351-p3l-tobitprobe1-3.txt; the constant not settled in three probes, in the request to the outside reader), so at 0.5 or more rStats.js aliases columns that R keeps on 30 rows",
+  },
+  {
+    fn: "tobit",
+    when: (c) => {
+      const k = (c.opts.control ?? {}) as In;
+      if (k["toler.chol"] === undefined || !(nums(k["toler.chol"])[0]! >= 0.5)) return false;
+      const f = tobitFit(c), v = rv(c);
+      return f !== undefined && nums(v.coefficients).every(Number.isNaN) && f.coefficients.every(Number.isNaN) && f.loglik[1]! >= nums(v.loglik)[1]! - 1e-9 * Math.abs(f.loglik[1]!);
+    },
+    reason: "NEW-reg-69's kind (r-inaccurate): a toler.chol of 0.5 or more on 3 to 5 rows: both alias every coefficient (R's threshold, about 1.2 toler.chol divided by the sum of the weights, is above every column's share there), and R's scale is not the maximum of its likelihood with no coefficient (rStats.js's log-likelihood is higher; R with maxiter 2 or without)",
+  },
+  {
+    fn: "tobit",
+    when: (c) => {
+      const k = (c.opts.control ?? {}) as In;
+      if (k["toler.chol"] === undefined || !(nums(k["toler.chol"])[0]! <= 0) || !has(c, "singular")) return false;
+      const f = tobitFit(c), v = rv(c);
+      return f !== undefined && f.coefficients[f.coefNames.indexOf("x2")] === 0 && Number.isNaN(nums(v.coefficients)[strs(v.names ?? []).indexOf("x2")]!)
+        && Math.abs(f.loglik[1]! - nums(v.loglik)[1]!) <= 1e-8 * Math.abs(f.loglik[1]!) && Math.abs(f.scale[0]! - nums(v.scale)[0]!) <= 1e-4 * f.scale[0]!;
+    },
+    reason: "NEW-reg-69's kind (design): toler.chol 0 with x2 = 2 x exactly: rStats.js's zero tolerance leaves x2 in the fit at 0 (its start: no information of its own), R's survreg aliases it (NA); the fits are the same (log-likelihood within 1e-8, the scale within 1e-4: #801 has 5 uncensored responses of 30 and a flat maximum, R's rel.tolerance 0 stopping at 30 iterations; with contr.sum, ignored by R, in another parameterization: NEW-reg-67)",
+  },
+  {
+    fn: "tobit",
+    when: (c) => {
+      const k = (c.opts.control ?? {}) as In;
+      return k["rel.tolerance"] !== undefined && nums(k["rel.tolerance"])[0]! >= 0.5 && c.opts.weights !== undefined && c.r.error === undefined && tobitFit(c) !== undefined;
+    },
+    reason: "NEW-reg-77 (unresolved): rel.tolerance 0.5 with weights given: both stop after one or two iterations (|1 - loglik_old / loglik_new| <= 0.5) at different points of their paths, the null fit too in two of the four cases (seed 1351007: #998, #1007, #1027, #1041; the log-likelihoods either side, e.g. R -80.89 and rStats.js -92.77 for a maximum of -80.05); with the default rel.tolerance the fits converge. Where rStats.js's first iterations leave R's path is not settled (seeds 1351001-06 had no such case)",
   },
   {
     fn: "tobit",
@@ -403,12 +412,10 @@ const KNOWN: KnownFuzz[] = [
   })),
 ];
 
-// (in triage: 1.35.1 P3b/p3h left this experiment with 260 differences outside the knowns, sorted in
-// briefs/check-1.35.1/p3b-done.ja.md section 13; skipped until the knowns are written)
 describe("tobit, betareg and their follow-up functions on covering arrays against R (fuzz1351-regression-tobit)", () => {
   it("agrees with R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     for (const fn of Object.keys(CALLS)) expect(counts[fn] ?? 0, fn).toBeGreaterThan(0);
-    // (about a minute alone: betareg's fits on data of extreme units are slow and the knowns refit them)
-  }, 600_000);
+    // (about 45 s alone since 1.35.1 P3/p3l: betareg's scoring no longer oscillates to maxit)
+  });
 });

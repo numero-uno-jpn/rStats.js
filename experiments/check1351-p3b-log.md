@@ -399,3 +399,73 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
     that had reached the time limit and now has a value: agrees): 1 case outside the knowns: polr probit on a few rows
     near separation (R's fitted probabilities 1e-14), the deviances equal, the coefficients 5% apart (a near-flat
     maximum: NEW-reg-41's kind for polr). A 9th seed added.
+
+## 12. The decisions on the open questions of p3k, the end conditions (7th agent, p3l, 2026-12-05; base 35c18e42, docker p3l-*)
+
+1. Seeds added and run at once (R by standard input): tobit 1351006, ordinal 1351010.
+2. BUG-reg-19 (betareg wandering): a trace of the old #1338 (na, ties, an outlier at 0.999) showed the Fisher scoring
+   oscillating about the maximum (the score changes sign every step, its size not falling: the expected information
+   far from the observed one, the full step twice the root along its direction), not the acceptance of lower
+   log-likelihoods alone. A secant cut of the step where the target's slope along it changes sign (exact on a
+   quadratic) converges in 88 iterations. The fits that still ran to the limit are degenerate (R fails on them:
+   "the leading minor of order 2 is not positive", "non-finite value supplied by optim"): a stall rule (10 steps
+   below 2^-20 of the scoring step without a rise) stops those whose likelihood rises to the edge; two fits on a
+   weight of 1e8 still rise by 1e3 per step to the limit (7 s and 6 s).
+3. BUG-reg-18: betareg's maxit is R's optimiser's (check1351-p3h-tobitprobe1: -1, 0, 0.5 and 2 give the default's
+   fit); rStats.js now runs up to maxit scoring iterations and up to 200 more (R's fsmaxit), any finite maxit taken.
+   R's values `check1351-p3l-fixes1` (R's four maxit agree with each other within its fstol 1e-8).
+4. BUG-reg-14: glm's moving-eta test takes the step relative to max|eta| for the links whose eta has the response's
+   units (identity, inverse, sqrt, power): R's own glm on geeglm #131's data gives no warning (`-fixes1`).
+5. BUG-reg-13 (geeprobe1 of p3l, the first of two allowed): weighted and unweighted gaussian fits with ar1,
+   unstructured and userdefined on eight clusters of four. ar1 agrees with rStats.js to 1e-12 as it was; unstructured's
+   coefficients agreed but alpha came in another order, userdefined's fit differed even without weights: rStats.js took
+   the pairs of a cluster as (2,1), (3,1), (3,2), (4,1), ... where geepack takes 1:2, 1:3, 1:4, 2:3, ... (the same up to
+   clusters of three, as in the arrays). With geepack's order all six fits agree to 1e-14 (the w_j w_k pair weights are
+   right for all three structures). userdefined there cycles with period two to maxit in both (the same point at 500).
+6. tobit's 6th seed: 4 cases outside the knowns. #801: right = 0 read as no bound (interval2's lower bound 0 with an
+   infinite upper one taken as left censoring, the rule for log-time distributions): fixed (`-fixes1`). The others:
+   toler.chol 0.5 and 2 on 3 to 5 rows, where R aliases every coefficient too, so R's toler.chol is not without effect
+   (p3h's probe used two independent columns). Probes tobitprobe1-3 (three: the second left the constant open):
+   R aliases a column whose squared residual on the earlier columns relative to its sum of squares falls below c times
+   toler.chol, c about 1.2 / sum of weights (n 10: 0.11-0.20, 30: 0.034-0.060, 100: 0.0071-0.0126, 300: 0.0036-0.0064,
+   weights 2 halve it), independent of the columns' units and order; at 0.99 and above independent columns are kept but
+   the iterations change in the 9th digit. Not settled: NEW-reg-69 stays a known (rewritten), with a known for R's
+   all-aliased fits (R's scale not the maximum) and one for toler.chol 0 on x2 = 2x (rStats.js 0, R NA, the same fit).
+7. BUG-reg-15 (tobit on a weight of 1e8): the start's log-likelihood is -Inf (the start's scale from moments that the
+   heavy row sets; the other rows' extreme-value terms overflow), every Newton step from it NaN. Doubling the starting
+   scale until finite gave finite but meaningless fits (log-likelihoods of -1e246) on these unbounded likelihoods:
+   reverted, not fixed.
+8. NEW-reg-74: mle refuses a fractional nobs with R's message, after the optimisation as R.
+9. NEW-reg-60 narrowed: x1 near 1e+-300, or R's value with a NaN or an infinity. 11 cases (2^-20 with a degenerate
+   axis) left without R's evidence: a known of their own, NEW-reg-60b (unresolved), for fuzz-shrink with @pow2 put back.
+10. tobit's 7th seed (2055 cases, R 9 min; the six old seeds' values identical): 4 cases outside the knowns, all
+    rel.tolerance 0.5 with weights given: both stop after one or two iterations at different points (R's log-likelihood
+    -80.89 against rStats.js's -92.77 for a maximum of -80.05; the null fits too in two): NEW-reg-77 (unresolved, in
+    the request to the outside reader). An 8th seed added.
+11. Ordinal's 10th seed (3355 cases, R 31 min; the nine old seeds' values identical): 7 cases outside the knowns, all
+    of seed 1351010: R's clm code -2 ("degenerate Hessian") where rStats.js converges at the same log-likelihood
+    (clmRFailed now takes -2: predict.clm, scale_test), R's polr finite-difference Hessian 0.2% off with an outlier
+    (NEW-reg-43 with an outlier, summary.polr only), R's clm failing at its start on a weight of 1e8 ("infinite or
+    missing values in 'x'"), polr on a weight of 1e8 (rStats.js throws "not positive definite" on 14 rows, or its
+    deviance 3.5e-9 above R's: BUG-reg-21, not fixed), confint.polr with R's profile limit NA at level 0.9 on 12 rows
+    (NEW-reg-78, unresolved). An 11th seed added.
+12. glmnet (new experiment fuzz1351-regression-glmnet; probe `check1351-p3l-glmnetprobe1`: R warns and clamps alpha
+    outside [0, 1], an empty model at nlambda 0 or 0.5, lambda.min.ratio >= 1, lower.limits > 0, upper.limits < 0
+    and lambdas < 0 are errors, pmax < 0 an error, the control keys passed as arguments warn once per session (so the
+    experiment passes them in control = list(...)), fdev and devmax through glmnet.control or control; cv.glmnet
+    changes a type.measure that does not fit the family with a warning and needs 3 folds or more). First run: half the
+    rows had x with a missing value (all errors): the na axis exempt. Second run: 526 cases outside the knowns, 418 of
+    them rStats.js's own validation (alpha outside [0, 1], nlambda, lambdaMinRatio, dfmax, pmax, maxit, fdev, devmax,
+    predict's s <= 0) on rows that mixed several such levels, and 60 cv.glmnet rows with R's drawn folds: those levels
+    made error levels (rows of their own), and R's drawn folds recorded (a first call with the same seed and keep =
+    TRUE) for rStats.js, which requires foldid.
+13. glmnet, third run (759 cases): the comparison does not finish: rStats.js's glmnet does not return on #35 (alpha 0,
+    lower.limits 0 and upper.limits 2, x1 near 1e300, 5 rows; R returns a value): at maxit 1000 its coordinate descent
+    ends unconverged with NaN coefficients, at the default 1e5 it runs for minutes; without the limits it takes 2 ms
+    (BUG-reg-22, not fixed). The test is describe.skip until it is fixed.
+14. tobit's 8th seed 1351008 (2345 cases, R 9 min; the seven old seeds' values identical): 0 outside the knowns,
+    newBySet 0 for every seed: the end condition met.
+15. Ordinal's 11th seed 1351011 (3682 cases, R 35 min; the ten old seeds' values identical): 3 cases outside the
+    knowns, not triaged (time): polr #407 the same warnings in another order, polr #429 rStats.js's "score did not
+    converge" where R fits (loglog, reltol 1e-4, a weight of 0), clm #1729 R's code 2 ("nearly unidentifiable") where
+    rStats.js's is 0. Held by three UNTRIAGED knowns tied to the seed and the case's options, for the next agent.

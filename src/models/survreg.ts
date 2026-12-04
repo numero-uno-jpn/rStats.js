@@ -1072,7 +1072,9 @@ function survregArraysAsIs(
         l = lower;
         u = upper;
         s = 1;
-      } else if (!Number.isFinite(lower) || lower === 0) {
+      } else if (!Number.isFinite(lower) || (lower === 0 && (logTime || Number.isFinite(upper)))) {
+        // (a lower bound of 0 with an infinite upper one is right censoring at 0 on the scale of a location-scale
+        // distribution: tobit's right = 0 failed with "initial iteration failed"; 1.35.1 P3/p3l)
         l = -Infinity;
         u = upper;
         s = 2;

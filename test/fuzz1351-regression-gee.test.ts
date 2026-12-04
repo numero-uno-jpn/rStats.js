@@ -213,7 +213,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "geeglm",
     when: (c) => c.r.warnings.length === 0 && (fitOrNone(c)?.warnings ?? []).some((w) => /^geeglm did not converge in /.test(w)) && onlyWarningsDiffer(c),
-    reason: "NEW-reg-61 (design): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit (here maxit 2); geepack gives no warning however its iterations stop (experiments/check1351-p3k-geeprobe1.txt: maxit 1 to 12, no warning). The values agree (geeglm's stopping rule is geepack's since 1.35.1 P3/p3k). (#131 also has the separation warning of rStats.js's starting glm, D0104, on a Gamma identity response near 1e8: BUG-reg-14, glm's test of a moving linear predictor takes the identity link's eta, in the response's units, as unitless)",
+    reason: "NEW-reg-61 (design): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit (here maxit 2); geepack gives no warning however its iterations stop (experiments/check1351-p3k-geeprobe1.txt: maxit 1 to 12, no warning). The values agree (geeglm's stopping rule is geepack's since 1.35.1 P3/p3k).",
   },
   {
     fn: "geeglm",
@@ -260,10 +260,20 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => thrownBy(c) === "singular working information matrix" && (c.r.error !== undefined || !finite(rv(c).vcov ?? rv(c).values ?? rv(c).value) || ["separation", "constant", "smallN"].some((a) => has(c, a))),
     reason: "D0979 (design): degenerate data without a defined result (a constant response, separated data, a few rows, columns of rounding size) are an error (\"singular working information matrix\"); R returns NaN or Inf covariances or estimates where its iterations stop",
   })),
+  ...ALL.filter((fn) => fn !== "QIC").map((fn): KnownFuzz => ({
+    fn,
+    // (narrowed in 1.35.1 P3/p3l: R's value must show the lost column, a non-finite number, or x1 be near 1e+-300;
+    // it took every case of a scale axis where rStats.js is equivariant, 67 cases, with 2^-20 and no sign from R)
+    when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny") || Object.values(rv(c)).some((x) => typeof x !== "boolean" && !finite(x)))
+      && SCALES.some(([a]) => has(c, a)) && equivariant(c),
+    reason: "NEW-reg-60 (r-inaccurate, D0654's kind): x1 near 1e300 or 1e-300 (or times 2^-20 with other axes, where R's value has a NaN or an infinity): geepack's iterations lose the column (NaN, Inf or zero covariances, estimates far off); rStats.js fits the column scaled by its power of 2 (since 1.35.1 P3b/p3h) and is equivariant (checked: the fit of x1 brought back agrees)",
+  })),
   ...ALL.map((fn): KnownFuzz => ({
     fn,
-    when: (c) => SCALES.some(([a]) => has(c, a)) && equivariant(c),
-    reason: "NEW-reg-60 (r-inaccurate, D0654's kind): x1 near 1e300, 1e-300 (or times 2^-20 with other axes): geepack's iterations lose the column (NaN, Inf or zero covariances, estimates far off); rStats.js fits the column scaled by its power of 2 (since 1.35.1 P3b/p3h) and is equivariant (checked: the fit of x1 brought back agrees)",
+    // (the 11 cases of seeds 1351001-04 that the narrowed NEW-reg-60 left: #521, #534, #539, #563, #594, #614, #668,
+    // #674, #700, #718, #722 at 35c18e42 + p3l)
+    when: (c) => has(c, "pow2") && !has(c, "scaleHuge") && !has(c, "scaleTiny") && ["smallN", "constant", "outlier", "offset"].some((a) => has(c, a)) && equivariant(c),
+    reason: "NEW-reg-60b (unresolved): x1 times 2^-20 with a degenerate axis (a few rows, a constant response, an outlier, a response near 1e8): rStats.js is equivariant (checked: its fit of x1 brought back agrees) but R's finite values differ (variances of 1e30 or 1e-13 against rStats.js's ordinary ones, its starting glm's \"algorithm did not converge\", or rStats.js's own warnings D0104 and \"did not converge\"); whether geepack's fit of x1 brought back agrees with rStats.js is not checked (scripts/fuzz-shrink.mjs with @pow2 put back: the next step)",
   })),
   {
     fn: "geeglm",

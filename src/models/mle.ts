@@ -56,7 +56,7 @@ export interface MleOptions {
   method?: OptimMethod;
   /** optim's control. */
   control?: OptimControl;
-  /** The number of observations (for BIC). */
+  /** The number of observations (for BIC): a whole number, as R's slot of class integer (a fraction is an error). */
   nobs?: number;
 }
 
@@ -156,6 +156,11 @@ export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): M
     }
   }
   const df = free.length;
+  // R keeps nobs in a slot of class integer: a fraction (or a non-finite number) fails when the fit is made, after the
+  // optimisation (1.35.1 P3/p3l, NEW-reg-74)
+  if (options.nobs !== undefined && !Number.isInteger(options.nobs)) {
+    throw new TypeError('invalid class \u201cmle\u201d object: invalid object for slot "nobs" in class "mle": got class "numeric", should be or extend class "integer"');
+  }
   const nobs = options.nobs ?? NaN;
   const out: MleFit = {
     coef, free, vcov, min, logLik: -min, df, nobs, aic: 2 * min + 2 * df, bic: 2 * min + Math.log(nobs) * df, method, details, warnings,

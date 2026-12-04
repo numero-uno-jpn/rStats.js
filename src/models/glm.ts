@@ -366,6 +366,8 @@ const DEVIANCE_UNIT_LIMIT = 20;
 
 /** The change of the linear predictor in the last iteration above which a converged fit is reported separated */
 const SEPARATION_STEP = 0.1;
+/** The links whose linear predictor has no units (it goes to an infinite limit on separated data) */
+const UNITLESS_ETA = new Set(["logit", "probit", "cauchit", "cloglog", "loglog", "log"]);
 
 export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
   const { x, p, y, w, offset, fam, epsilon, maxit } = inp;
@@ -535,10 +537,13 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         converged = true;
         // The deviance settles while the linear predictor still moves by about 1 per iteration when the data are
         // separated (R reports such fits converged, with finite coefficients that only depend on maxit and epsilon).
-        // At a maximum the last step is far smaller; eta has no units, so the test does not depend on those of x
-        let moved = 0;
-        for (let i = 0; i < n; i++) if (used[i]) moved = Math.max(moved, Math.abs(eta[i]! - etaBefore[i]!));
-        if (moved > SEPARATION_STEP) {
+        // At a maximum the last step is far smaller; eta has no units under the links whose limits are infinite
+        // (logit, probit, cauchit, cloglog, log...), so the test does not depend on those of x. Under the identity,
+        // inverse, sqrt and power links eta has the response's units (a response near 1e8: its last step of 0.1 is
+        // rounding; 1.35.1 BUG-reg-14) and no such limit: the step is taken relative to the largest |eta|
+        let moved = 0, size = 0;
+        for (let i = 0; i < n; i++) if (used[i]) { moved = Math.max(moved, Math.abs(eta[i]! - etaBefore[i]!)); size = Math.max(size, Math.abs(etaBefore[i]!)); }
+        if (moved > SEPARATION_STEP * (UNITLESS_ETA.has(fam.name) ? 1 : Math.max(1, size))) {
           warnings.add("glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)");
         }
         break;

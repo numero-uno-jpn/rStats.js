@@ -358,22 +358,29 @@ function groups(ids: readonly (number | string | boolean)[]): number[][] {
   return out;
 }
 
+/**
+ * The index of the pair of positions j < k among the pairs of a cluster of `size` rows in geepack's order (1:2, 1:3,
+ * ..., 1:size, 2:3, ...): the order of its unstructured alpha (for the largest cluster) and of a zcor's rows within a
+ * cluster (1.35.1 P3/p3l: rStats.js took (2,1), (3,1), (3,2), (4,1), ..., the same order up to clusters of 3 only;
+ * experiments/check1351-p3l-geeprobe1.txt)
+ */
+const pairIndex = (j: number, k: number, size: number): number => j * size - (j * (j + 1)) / 2 + (k - j - 1);
+
 function correlationMatrix(
   size: number, structure: GeeCorrelation, alpha: readonly number[], waves: readonly number[],
-  zcor: readonly (readonly number[])[] | undefined, pairOffset: number,
+  zcor: readonly (readonly number[])[] | undefined, pairOffset: number, maxSize: number,
 ): number[][] {
   const r = identity(size);
-  let pair = 0;
-  for (let j = 0; j < size; j++) for (let k = 0; k < j; k++) {
+  for (let j = 0; j < size; j++) for (let k = j + 1; k < size; k++) {
+    const pair = pairIndex(j, k, size);
     let v = 0;
     if (structure === "exchangeable") v = alpha[0] ?? 0;
     else if (structure === "ar1") v = (alpha[0] ?? 0) ** Math.abs(waves[j]! - waves[k]!);
-    else if (structure === "unstructured") v = alpha[pair] ?? 0;
+    else if (structure === "unstructured") v = alpha[pairIndex(j, k, maxSize)] ?? 0;
     else if (structure === "userdefined") v = dot(zcor?.[pairOffset + pair] ?? [], alpha);
     else if (structure === "fixed") v = zcor?.[pairOffset + pair]?.[0] ?? 0;
     r[j]![k] = v;
     r[k]![j] = v;
-    pair++;
   }
   return r;
 }
@@ -447,8 +454,9 @@ function pairMoments(
   }
   if (structure === "unstructured") {
     const sums: number[] = [], counts: number[] = [];
-    for (const g of clusterGroups) for (let j = 0; j < g.length; j++) for (let k = 0; k < j; k++) {
-      const ix = j * (j - 1) / 2 + k;
+    const maxSize = Math.max(0, ...clusterGroups.map((g) => g.length));
+    for (const g of clusterGroups) for (let k = 0; k < g.length; k++) for (let j = 0; j < k; j++) {
+      const ix = pairIndex(j, k, maxSize);
       sums[ix] = (sums[ix] ?? 0) + term(g[j]!, g[k]!);
       counts[ix] = (counts[ix] ?? 0) + weight(g[j]!, g[k]!);
     }
@@ -460,7 +468,8 @@ function pairMoments(
     const target: number[] = [];
     const pairWeights: number[] = [];
     let pair = 0;
-    for (const g of clusterGroups) for (let j = 0; j < g.length; j++) for (let k = 0; k < j; k++) {
+    // (the pairs of a cluster in geepack's order, as the rows of zcor)
+    for (const g of clusterGroups) for (let j = 0; j < g.length; j++) for (let k = j + 1; k < g.length; k++) {
       const designRow = zcor[pair];
       if (designRow === undefined || designRow.length === 0) throw new RangeError("zcor must have one nonempty row per within-cluster pair");
       rows.push(Array.from(designRow));
@@ -494,9 +503,10 @@ function geeStep(
   const ev = evaluate(x, y, beta, offset, family, weights);
   const p = beta.length, bread = zeros(p, p), meat = zeros(p, p), score = new Array<number>(p).fill(0);
   let pairOffset = 0;
+  const maxSize = Math.max(0, ...clusterGroups.map((g) => g.length));
   for (const rows of clusterGroups) {
     const a = rows.map((i) => Math.sqrt(family.variance(ev.mu[i]!) / weights[i]!));
-    const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset);
+    const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset, maxSize);
     pairOffset += rows.length * (rows.length - 1) / 2;
     const V = R.map((r, j) => r.map((v, k) => scale * a[j]! * v * a[k]!));
     const Vi = inverse(V);

@@ -763,3 +763,82 @@ PolrModel.theta、PolrModel.centre (新、@internal)、PolrOptions.maxit、ClmOp
 - 未着手: glmnet (4 関数)、BTm ほか (5 関数)。
 - mle の実験は R のエラーが多い (778 件中 547): scaleHuge の行と nobs 0.5 をエラーの水準として 1 行ずつにすれば値の比較が増える。
 - 外部の読み手への依頼文に項目 5 (survreg の別名の判定、#259) を足した。送るのはユーザー。
+
+# P3b の続き (7 体目 p3l、2026-12-05、土台 35c18e42、docker は `p3l-*`、記録は `experiments/check1351-p3b-log.md` の 12 節)
+
+## 16. 統合の判断待ちの反映 (ユーザー離席中の推奨どおり) と終わりの条件
+
+### 直したもの (回帰の試験 `test/check1351Fixes-p3b.test.ts` +5 件、R の値 `experiments/check1351-p3l-fixes1.{R,json}` と `check1351-p3l-geeprobe1.{R,txt}`。5 件とも直す前のソース (HEAD の src を取り出した木) で落ちることを確かめた)
+39. **BUG-reg-19 betareg のさまよい**: 原因は「対数尤度が 1e-12 下がる歩の受け入れ」だけでなく、Fisher scoring が最大の周りで**振動**していたこと (期待情報が観測情報と大きく違う外れ値 0.999 の例で、全歩が方向に沿った根の 2 倍: スコアの符号が毎回反転し大きさが減らない)。方向に沿った目的の傾きの符号が変わるときに割線で歩を切る (2 次なら厳密) → 88 回で収束 (R と 1e-10)。さらに、尤度が端へ上がり続ける退化した当てはめ (R も失敗) は「2^-20 未満の歩で上がらないことが 10 回」で止める。試験 1 本 70 秒 → **45 秒** (上限 600 秒を外した)。重み 1e8 の 2 件だけは 1 歩 1e3 ずつ上がり続けて上限まで回る (7 秒と 6 秒、R は失敗)。
+40. **BUG-reg-18 betareg の maxit**: R と同じ意味 (R の最適化の反復の上限で、その後 Fisher scoring が最大 200 回 (fsmaxit) 続く) に。rStats.js は scoring を maxit 回 + 200 回まで。有限の数なら何でも受ける (R と同じく 1 未満・小数も。R の 4 つの maxit は互いに fstol 1e-8 以内で一致)。収束しなければ "the Fisher scoring did not converge" (前から)。**TSDoc 変更**: `BetaregOptions.maxit`。
+41. **BUG-reg-14 glm の分離の警告**: 線形予測子が単位を持つリンク (identity・inverse・sqrt・power) では最後の歩を max|eta| に相対で見る (単位のないリンク logit・probit・cauchit・cloglog・log は今までどおり 0.1)。R の glm は geeglm #131 のデータで警告なし (fixes1)。TSDoc の変更なし。
+42. **gee の対の順序 (BUG-reg-20、新)**: BUG-reg-13 の確認 (geeprobe1、2 回のうち 1 回で確定) で見つけた。rStats.js はクラスタ内の対を (2,1), (3,1), (3,2), (4,1), … の順に数えていたが geepack は 1:2, 1:3, 1:4, 2:3, … (クラスタ 3 行までは同じ順なので配列では出なかった)。zcor の行の読み方と unstructured の alpha の並びを geepack の順に。直した後、重みあり・なしの ar1・unstructured・userdefined の 6 つの当てはめが R と 1e-14 で一致 → **BUG-reg-13 の対の重み w_j w_k は 3 構造とも正しいことを確認** (コード変更なし)。userdefined はこの例で両者とも周期 2 で maxit まで回り同じ点で止まる。TSDoc の変更なし (GeeOptions.zcor の説明に順序を書く案: 「one row per pair j < k of a cluster's rows, in the order 1:2, 1:3, ..., 2:3, ... (geepack's)」)。
+43. **tobit の right = 0 (新)**: interval2 の下限 0・上限 Inf を左打ち切りと読んでいた (対数時間の分布の規則) → 位置尺度の分布では右打ち切りに (`src/models/survreg.ts`)。tobit の 6 つ目の種の #801 で出た。TSDoc の変更なし。
+44. **NEW-reg-74 mle の小数の nobs**: R と同じく最適化の後に R の文言でエラー。**TSDoc 変更**: `MleOptions.nobs`。
+
+### 直さなかったもの
+- **BUG-reg-15** (survreg、重み 1e8 で NaN): 開始の尺度が重い行で決まる積率から小さすぎ、他の行の極値の項があふれて開始の対数尤度が -Inf、そこからの Newton の歩がすべて NaN。開始の尺度を有限になるまで倍にする修正を試したが、上限のない尤度で -1e246 などの意味のない有限値になるだけなので戻した (R も "Ran out of iterations" で意味のない値)。KNOWN のまま。
+- **NEW-reg-69** (tobit の toler.chol): 「R に合わせる」は**できなかった**。R でも toler.chol は別名の判定に効く (p3h の探りは独立な 2 列だったので効果が見えなかった)。探り 3 回 (`check1351-p3l-tobitprobe1..3`、2 回目で形が決まり定数が残ったので 3 回目): R は「その列の前の列への残差平方和 / その列の平方和」が c × toler.chol を下回る列を別名にし、c はおよそ 1.2 / 重みの和 (n 10: 0.11〜0.20、30: 0.034〜0.060、100: 0.0071〜0.0126、300: 0.0036〜0.0064、重み 2 で半分)、列の単位と順序に依らない。0.99 以上では独立な列は残るが反復が 9 桁目で変わる。定数が決まらないので未解明 (依頼文の項目 6)、KNOWN を書き直し、R がすべて別名にする少ない行の例 (R の尺度は最大でない) と toler.chol 0 で x2 = 2x の例 (rStats.js は 0、R は NA、同じ当てはめ) を足した。負の toler.chol は今までどおりエラー (D0653 の拡張)。
+- **NEW-reg-61** (geeglm 独自の未収束の警告): 決定どおり残す。差異 DB の設計の違いの案に。
+- **NEW-reg-60** (尺度の軸の広い KNOWN): 絞った (x1 が 1e±300 か、R の値に NaN・Inf があるとき、QIC は除く)。外れた 11 件 (2^-20 と退化した軸: R の分散が 1e30 や 1e-13、R の開始の glm の未収束、rStats.js の D0104 と未収束の警告) は R の証拠がないので **NEW-reg-60b (未解明)** として別の KNOWN に分けた。次は fuzz-shrink で @pow2 を戻した R の当てはめと比べる。
+- BUG-reg-21 (新、polr、重み 1e8): 14 行で rStats.js が "the matrix is not positive definite"、69 行で逸脱度が R より 3.5e-9 相対だけ大きい (磨きが重みの下で止まる)。KNOWN (未修正)。
+
+### 終わりの条件
+- **tobit**: 6 つ目の種 1351006 で KNOWN 外 4 件 (#801 は修正、ほか 3 件は toler.chol ≥ 0.5 の少ない行で R も全部別名 → NEW-reg-69 の種類) → 7 つ目の種 1351007 で KNOWN 外 4 件 (rel.tolerance 0.5 と重みで両者が 1〜2 回で別の点に止まる: **NEW-reg-77 (未解明)**) → **8 つ目の種 1351008 (計 2345 件、R 9 分、前の 7 種の値は完全に一致) で KNOWN 外 0、newBySet 0/…/0: 終わりの条件を満たした**。試験 1 本 56 秒。
+- **順序・多項**: 10 個目の種 1351010 (3355 件、R 31 分、前の 9 種の値は完全に一致) で KNOWN 外 7 件 → 4 件は既知の原因に条件を足して (R の clm の code -2 を NEW-reg-34 の clmRFailed に、外れ値での R の数値ヘッセ行列 NEW-reg-43、重み 1e8 での R の開始の失敗 NEW-reg-39 の種類)、3 件は未修正・未解明 (BUG-reg-21 の 2 件、**NEW-reg-78**: 12 行・外れ値・水準 0.9 で R の profile の限界が NA)。newBySet はすべて 0 → **11 個目の種 1351011** (計 3682 件、R 35 分、前の 10 種の値は完全に一致) で **KNOWN 外 3 件** (polr #407: 警告の順序だけが違う、polr #429: rStats.js が "score did not converge" で R は値 (loglog・reltol 1e-4・重み 0)、clm #1729: R の code 2 "nearly unidentifiable" で rStats.js は code 0)。**時間切れで仕分けていない**: 種 1351011 とその条件に限った "UNTRIAGED" の KNOWN 3 件で試験を通している (次の担当が置き換える)。**終わりの条件は未達** (仕分けの後に 12 個目の種)。試験 1 本 57 秒。
+
+## 17. glmnet (glmnet・cvGlmnet・glmnetCoef・glmnetPredict) — 途中 (試験は describe.skip)
+
+- 新 `fuzz1351-regression-glmnet` 3 種で 759 件 (3 回目の実行、R 約 2 分): glmnet 101/102/101 +2、cv.glmnet 119/117/116 +2、coef 8/9/8 +1、predict 23/25/26 +1。
+- 探り `check1351-p3l-glmnetprobe1.{R,txt}`: R は alpha の範囲外を警告して丸める、nlambda 0・0.5 は空のモデル (警告)、lambda.min.ratio ≥ 1・lower.limits > 0・upper.limits < 0・負の lambda・pmax < 0 はエラー、制御のキー (dfmax・pmax・maxit・thresh) を引数で渡すとセッションに 1 回だけ非推奨の警告 (→ 実験は control = list(...) で渡す)、cv.glmnet は家族に合わない type.measure を警告して変え、3 分割未満はエラー。
+- 経過: 1 回目は x の欠測の行が半分 (すべてエラー) → **na の軸を exempt** (4 関数)。2 回目は KNOWN 外 526 件、うち 418 件は rStats.js 自身の検証 (alpha の範囲外、nlambda、lambdaMinRatio、dfmax、pmax、maxit、fdev、devmax、predict の s ≤ 0) が同じ行に重なったもの、60 件は cv.glmnet の foldid 既定 (R の乱数の分割) → それらの水準を**要因の表で error の水準に** (1 行ずつ)、R の引いた分割を同じ種の 1 回目の呼び出し (keep = TRUE) で記録して rStats.js に渡すようにした。
+- 3 回目の照合は**走り切らない**: rStats.js の glmnet が #35 (alpha 0、lower.limits 0・upper.limits 2、x1 が 1e300 付近、5 行) で返らない (**BUG-reg-22**、未修正: maxit 1000 では NaN の係数で未収束、既定の 1e5 では数分以上。限界なしなら 2 ms、R は値を返す)。試験は describe.skip (理由を試験のコメントに)。
+- 次の担当へ: BUG-reg-22 を直して (極端な単位の列と係数の限界: 限界を標準化した尺度に移すときのあふれの疑い) 試験を流し、KNOWN を書く。2 回目の残り (値の違い: coef の 10 件ほど (R と 1 桁以上違う、尺度の軸)、predict の nonzero の並び、cv の lambda の数の違い) は 3 回目で見直し。
+
+## 18. 7 体目のまとめ
+
+### 網羅 (`fuzz-coverage.mjs --no-write --from-experiments`、回帰の分野。15 節の終わり → 今)
+- 関数 未照合 9 → **5** (残り: btm・btAbilities・countsToBinomial・qvcalc・worstErrors。glmnet の 4 関数は実験の出力で数えているが試験は describe.skip)、キー 54 → 9、値 24 → 3、
+  組 未照合 20542 → 7241 (総数 60671 → 55771: glmnet の error の水準)、3 個の組 18708 → 1868 (37280 → 25838)、軸の抜け 148 → 95。
+
+### exempt に入れたもの
+- axes: glmnet・cvGlmnet・glmnetCoef・glmnetPredict の na (glmnet は x の欠測を拒む。R も rStats.js もエラー。1 回目の実行で行の半分を占めた)。
+- 要因の表 (`factors/regression.json`、glmnet・cvGlmnet・glmnetPredict の行だけ): error の水準 (alpha <0・≥1、nlambda <0・0・(0,1)、lambdaMinRatio <0・0・≥1、dfmax・pmax・maxit の <0・0・(0,1)、fdev <0、devmax <0・0・≥1、lowerLimits (0,1)・≥1、upperLimits <0、predict の s <0・0)、forbidden (軸の一般の組と、多項の offset given: rStats.js の offset は 1 行 1 値)。groups は変えていない (rqSummary の groupsEdited もそのまま)。
+
+### TSDoc を変えた所 (P6 の訳と索引: `node scripts/r-index.mjs` の作り直しが要る)
+- `BetaregOptions.maxit` (R の最適化の上限、その後 200 回の scoring、何でも受ける)、`MleOptions.nobs` (整数、小数はエラー)。案: `GeeOptions.zcor` に対の順序 (1:2, 1:3, …, 2:3, …) を足す。
+
+### 既存の試験の期待値を変えた所
+- `test/fuzz135-models.test.ts`: influence.glm #1540 (gaussian・inverse・y が 1e-8 付近) の KNOWN を SEP_REASON から TINY_UNITS (D1012) に (influence.glm に TINY_UNITS の行を 1 つ足した)。根拠: R の glm は単位のある eta で分離の警告を出さない (`experiments/check1351-p3l-fixes1.json` の glm)。コメントに記載。
+- ほかは KNOWN の追加・書き直し・削除だけ (gee: NEW-reg-60 を絞り NEW-reg-60b を分けた、NEW-reg-61 の理由から BUG-reg-14 の注を削除。tobit: BUG-reg-19・D0401 (maxit) を削除、NEW-reg-69 を書き直し 2 件追加、NEW-reg-77 を追加、上限 600 秒を外した。mle: NEW-reg-74 の小数の nobs の KNOWN を削除 (今は R と同じエラー)。ordinal: clmRFailed に code -2、NEW-reg-43 (外れ値)、NEW-reg-39 の種類、BUG-reg-21、NEW-reg-78 を追加)。
+
+### 試験
+- FUZZ_FROM_EXPERIMENTS=1 で: 直した関数 (betareg・glm・geeglm・survreg/tobit・mle) を使う既存の試験 (grep で 124 ファイル)、回帰の fuzz1351 全ファイル (順序・多項を除く。glmnet は skip)、check1351Fixes-p3b、fuzz135-models・-realdata・-survival をまとめて **127 ファイル 2100 件が通る** (1 skip、142 秒)。順序・多項 (11 種) は単独で通る (57 秒)。p3j の試験のうち glm を使う 3 ファイル (emmixed・emmeans-new・plot-emmip) も読むだけで流して通る。tsc のエラーは自分のファイルに 0。
+- 所要時間: tobit 1 本 **56 秒** (前は 70 秒、上限 600 秒)、ordinal 41 秒、gee 4 秒、mle 1 秒。
+- 修正の回帰の試験 5 件はすべて直す前のソースで落ちることを確認 (HEAD の src を一時の木に取り出して)。
+
+### 変更したファイル (7 体目)
+- src: `src/models/betareg.ts` (割線の歩・停滞の停止・maxit の意味・TSDoc)、`src/models/glm.ts` (単位のあるリンクの分離の判定)、`src/models/gee.ts` (対の順序)、`src/models/survreg.ts` (interval2 の下限 0)、`src/models/mle.ts` (nobs・TSDoc)。
+- 試験: `test/check1351Fixes-p3b.test.ts` (+5 件)、`test/fuzz1351-regression-{tobit,gee,mle,ordinal}.test.ts` (KNOWN)、新 `test/fuzz1351-regression-glmnet.test.ts` (describe.skip)、`test/fuzz135-models.test.ts` (KNOWN 1 行)。
+- 実験・写し: `experiments/fuzz1351-regression-{tobit,ordinal}.{R,json}` (種を足した: tobit 8 種、ordinal 11 種)、新 `experiments/fuzz1351-regression-glmnet.{R,json}`、`oracle/_fuzz1351-regression-{tobit,ordinal,glmnet}.R`、新 `experiments/check1351-p3l-{fixes1,geeprobe1,tobitprobe1,tobitprobe2,tobitprobe3,glmnetprobe1}.*`。
+- 表など: `briefs/check-1.35.1/arrays/fuzz1351-regression-{tobit,ordinal}.json` (種)、新 `arrays/fuzz1351-regression-glmnet.json`、`briefs/check-1.35.1/factors/regression.json` (glmnet・cvGlmnet・glmnetPredict の行)、`briefs/check-1.35.1/exempt.json` (追記)。fn-map は変えていない。
+- 記録: `experiments/check1351-p3b-log.md` (12 節)、`experiments/check1351-p3-chatgpt-request.md` (項目 6・7、題名)、この報告 (16〜18 節)。
+- 触れていない: oracle/fuzz1351.R・scripts/・test/helpers/・test/fixtures/・todo.json・coverage.json・docs/・p3j のファイル。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+- regression-tobit は 8 種 (AER・betareg、約 9 分)、regression-ordinal は 11 種 (約 35 分)、新 regression-glmnet (glmnet、約 2 分。試験が skip の間は不要)。
+
+### 差異 DB の案のまとめ (英文は試験の reason)
+- 新: NEW-reg-77 (tobit の rel.tolerance 0.5 と重み、未解明)、NEW-reg-78 (confint.polr の 0.9 の限界 NA、未解明)、NEW-reg-60b (未解明)。
+- 書き直し: NEW-reg-69 (R の toler.chol は列の割合 × 約 1.2 / 重みの和で別名を決める、rStats.js は最大の対角に相対: 設計の違い・定数は未解明)、NEW-reg-61 (geeglm 独自の未収束の警告: 設計の違いとして残す)、NEW-reg-60 (絞った)、NEW-reg-74 (削除の案: R と同じになった)。
+- 既存に追記: NEW-reg-34 (clm の code -2)、NEW-reg-43 (外れ値で 0.2%)、NEW-reg-39 (重み 1e8 で R の開始が失敗)。
+- 直したもの (CHANGELOG の案): betareg の Fisher scoring の振動 (割線) と maxit の意味 (R と同じく最適化の上限、その後 200 回)、glm の分離の警告 (単位のあるリンクで max|eta| に相対)、geeglm の zcor の行と unstructured の alpha の順序 (geepack の 1:2, 1:3, …)、tobit の right = 0、mle の小数の nobs をエラーに。
+
+### 未解明 (依頼文 `experiments/check1351-p3-chatgpt-request.md` に項目 6・7 を足した。送るのはユーザー)
+- 項目 6: survreg の toler.chol の判定の式 (NEW-reg-69、探り 3 回)。項目 7: survreg の rel.tolerance 0.5 と重みでの停止 (NEW-reg-77)。NEW-reg-78・NEW-reg-60b は依頼文に入れていない (R の実験で切り分けられる: fuzz-shrink)。
+
+### 残り
+- 順序・多項の 11 個目の種の UNTRIAGED 3 件の仕分けと 12 個目の種。glmnet: BUG-reg-22 を直して仕分け (17 節)。BTm ほか 5 関数 (未着手)。BUG-reg-15・21・22 (未修正)。
+
+### 注意 (統合へ)
+- 作業中に HEAD が 35c18e42 → **b91ee0c8** (別の担当のコミット) に進み、私の変更のうち `briefs/check-1.35.1/exempt.json` (glmnet の na の 4 行)・`experiments/check1351-p3-chatgpt-request.md` (項目 6・7)・`test/fuzz135-models.test.ts` (influence.glm の TINY_UNITS 1 行) の 3 ファイルがそのコミットに入った。残りは未コミット。exempt.json の glmnet の行は、未追跡の glmnet の実験・試験と一緒に扱う必要がある。
