@@ -42,6 +42,10 @@ const ALLOWED_PACKAGES = new Set([
   // since oracle/mcreg.R and oracle/toster.R): 1.35.0, added while the owner was away, as recommended (the owner's
   // confirmation pending). Their public functions are only called
   "mcr", "TOSTER",
+  // pracma and deSolve (the references of oracle/numerics.R for barylag and ode; in the oracle image since then): 1.35.1,
+  // added while the owner was away, as recommended (the owner's decision of 2026-12-04). Their public functions are only
+  // called
+  "pracma", "deSolve",
 ]);
 
 /**
@@ -826,6 +830,59 @@ const REFERENCE_FUNCTIONS = [
   "plot_cor", "plot_pes", "plot_smd", "powerTOSTone", "powerTOSTpaired", "powerTOSTtwo", "power_eq_f",
   "power_t_TOST", "power_twoprop", "power_z_cor", "ses_calc", "simple_htest", "smd_calc", "t_TOST", "tsum_TOST",
   "twoprop_test", "wilcox_TOST", "z_cor_test",
+  // pracma 2.4.6 and deSolve 1.42 (1.35.1, added while the owner was away, as recommended): their exported functions
+  // (getNamespaceExports; none is also a function of base, stats, utils, graphics, grDevices or methods), not pracma's
+  // cd, disp, eps, midpoint, null, psi, rats and size nor deSolve's rk: earlier experiments use them as variable names,
+  // strings or survival's data set rats
+  "abm3pc", "accumarray", "acosd", "acot", "acotd", "acoth", "acsc", "acscd", "acsch", "affineproj", "agmean",
+  "aitken", "akimaInterp", "and", "andrewsplot", "angle", "anms", "approx_entropy", "arclength", "arnoldi",
+  "arrayfun", "asec", "asecd", "asech", "asind", "atan2d", "atand", "barylag", "barylag2d", "beep", "bernoulli",
+  "bernstein", "bernsteinb", "bisect", "bits", "blanks", "blkdiag", "brent", "brentDekker", "broyden", "bsxfun",
+  "bubbleSort", "bulirsch_stoer", "bvp", "cart2pol", "cart2sph", "ceil", "charpoly", "chebApprox", "chebCoeff",
+  "chebPoly", "Ci", "circlefit", "circshift", "clear", "clenshaw_curtis", "combs", "compan", "complexstep", "cond",
+  "conv", "cosd", "cot", "cotd", "cotes", "coth", "cranknic", "cross", "crossn", "csc", "cscd", "csch",
+  "cubicspline", "cumtrapz", "curvefit", "cutpoints", "dblquad", "deblank", "deconv", "deeve", "deg2rad", "detrend",
+  "deval", "Diag", "distmat", "dot", "eig", "eigjacobi", "einsteinF", "ellipj", "ellipke", "erf", "erfc", "erfcinv",
+  "erfcx", "erfi", "erfinv", "erfz", "errorbar", "eta", "euler_heun", "expint", "expint_E1", "expint_Ei", "expm",
+  "eye", "ezcontour", "ezmesh", "ezplot", "ezpolar", "ezsurf", "fact", "factorial2", "factors", "fderiv", "fftshift",
+  "fibsearch", "figure", "findintervals", "findmins", "findpeaks", "finds", "findstr", "findzeros", "Fix",
+  "fletcher_powell", "flipdim", "fliplr", "flipud", "fminbnd", "fmincon", "fminsearch", "fminunc", "fnorm",
+  "fornberg", "fplot", "fprintf", "fractalcurve", "fresnelC", "fresnelS", "fsolve", "fzero", "fzsolve", "gammainc",
+  "gammaz", "gauss_kronrod", "gaussHermite", "gaussLaguerre", "gaussLegendre", "gaussNewton", "gcd", "geo_median",
+  "geomean", "givens", "gmres", "golden_ratio", "grad", "grad_csd", "gradient", "gramSchmidt", "hadamard", "halley",
+  "hampel", "hankel", "harmmean", "hausdorff_dist", "haversine", "heapSort", "hessdiag", "hessenberg", "hessian",
+  "hessian_csd", "hessvec", "hilb", "histc", "histss", "hooke_jeeves", "horner", "hornerdefl", "householder",
+  "humps", "hurstexp", "hypot", "idivide", "ifft", "ifftshift", "Imag", "incgam", "inpolygon", "insertionSort",
+  "integral", "integral2", "integral3", "interp1", "interp2", "inv", "invlap", "is.sorted", "isempty", "isposdef",
+  "isprime", "itersolve", "jacobian", "jacobian_csd", "kabsch", "kriging", "kron", "L1linreg", "lagrangeInterp",
+  "laguerre", "lambertWn", "lambertWp", "laplacian", "laplacian_csd", "Lcm", "lebesgue", "legendre", "li",
+  "line_integral", "linearproj", "linprog", "linspace", "logit", "loglog", "logm", "logseq", "logspace",
+  "lsqcurvefit", "lsqlin", "lsqlincon", "lsqnonlin", "lsqnonneg", "lsqsep", "lu", "lu_crout", "lufact", "lusys",
+  "magic", "matlab", "mergeOrdered", "mergeSort", "meshgrid", "mexpfit", "mkpp", "mldivide", "mod", "Mode", "moler",
+  "movavg", "mrdivide", "muller", "nchoosek", "ndims", "nearest_spd", "nelder_mead", "neville", "newmark", "newton",
+  "newtonHorner", "newtonInterp", "newtonRaphson", "newtonsys", "nextpow2", "nnz", "Norm", "normest", "nthroot",
+  "nullspace", "num2str", "numderiv", "numdiff", "numel", "ode23", "ode23s", "ode45", "ode78", "odregress", "ones",
+  "or", "orth", "pade", "pascal", "pchip", "pchipfun", "pdist", "pdist2", "peaks", "perms", "piecewise", "pinv",
+  "plotyy", "poisson2disk", "pol2cart", "polar", "Poly", "poly2str", "poly_center", "poly_crossings", "poly_length",
+  "polyadd", "polyApprox", "polyarea", "polyder", "polydiv", "polyfit", "polyfix", "polygcf", "polyint", "polylog",
+  "polymul", "polypow", "polyroots", "polytrans", "polyval", "polyvalm", "pow2", "ppfit", "ppval", "primes",
+  "procrustes", "psinc", "pwd", "qpsolve", "qpspecial", "qrSolve", "quad", "quad2d", "quadcc", "quadgk", "quadgr",
+  "quadinf", "quadl", "quadprog", "quadv", "quickSort", "quickSortx", "quiver", "rad2deg", "rand", "randcomb",
+  "randi", "randn", "randortho", "randp", "randperm", "rands", "randsample", "Rank", "rat", "ratinterp",
+  "rationalfit", "Real", "rectint", "refindall", "regexp", "regexpi", "regexprep", "regulaFalsi", "rem", "repmat",
+  "Reshape", "ridders", "rk4", "rk4sys", "rkf54", "rmserr", "romberg", "rootm", "roots", "rootsmult", "rosser",
+  "rot90", "rref", "runge", "sample_entropy", "savgol", "sec", "secant", "secd", "sech", "segm_distance",
+  "segm_intersect", "selectionSort", "semilogx", "semilogy", "shellSort", "shooting", "shubert", "Si", "sigmoid",
+  "signm", "simpadpt", "simpson", "simpson2d", "sinc", "sind", "softline", "sortrows", "sph2cart", "spinterp",
+  "sqrtm", "squareform", "std", "std_err", "steep_descent", "stereographic", "stereographic_inv", "str2num",
+  "strcat", "strcmp", "strcmpi", "strfind", "strfindi", "strjust", "strRep", "strTrim", "subspace", "sumalt", "tand",
+  "taylor", "testSort", "tic", "toc", "Toeplitz", "Trace", "trapz", "trapzfun", "trigApprox", "trigPoly", "tril",
+  "trimmean", "triplequad", "triquad", "trisolve", "triu", "uniq", "vander", "vectorfield", "ver", "what",
+  "whittaker", "who", "whos", "wilkinson", "zeros", "zeta",
+  "aquaphy", "ccl4model", "checkDLL", "cleanEventTimes", "daspk", "dede", "diagnostics", "diagnostics.default",
+  "diagnostics.deSolve", "DLLfunc", "DLLres", "euler", "euler.1D", "lagderiv", "lagvalue", "lsoda", "lsodar",
+  "lsode", "lsodes", "matplot.0D", "matplot.1D", "matplot.deSolve", "nearestEvent", "ode", "ode.1D", "ode.2D",
+  "ode.3D", "ode.band", "plot.1D", "radau", "rk4", "rkMethod", "SCOC", "timestep", "vode", "zvode",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */

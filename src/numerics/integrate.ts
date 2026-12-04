@@ -165,6 +165,22 @@ export function optimize(
   objective: number;
 } {
   checkOptions(options, OPTIMIZE_KEYS, "optimize"); // generated: option-keys.mjs
+  const { optimum, objective, warnings } = optimizeWarned(f, lower, upper, options);
+  reportWarnings("optimize", warnings);
+  return { optimum, objective };
+}
+
+/**
+ * {@link optimize} with its warnings returned rather than reported (optim's method "Brent" keeps them in its own, as R)
+ *
+ * @internal
+ */
+export function optimizeWarned(
+  f: (x: number) => number,
+  lower: number,
+  upper: number,
+  options: OptimizeOptions = {},
+): { optimum: number; objective: number; warnings: string[] } {
   const maximum = options.maximum ?? false;
   const tol = options.tol ?? TOL;
   // (a positive tol, as in R: with tol = 0 the search stopped narrowing among the subnormals, see localMin)
@@ -186,8 +202,7 @@ export function optimize(
     ? localMin(fn, lower, upper, tol).x
     : 2 * localMin((u) => fn(2 * u), lower * 0.5, upper * 0.5, tol * 0.5).x;
   const objective = f(x);
-  reportWarnings("optimize", replaced);
-  return { optimum: x, objective };
+  return { optimum: x, objective, warnings: replaced };
 }
 
 /**

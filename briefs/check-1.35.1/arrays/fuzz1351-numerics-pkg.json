@@ -1,0 +1,17 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-numerics-pkg.R (1.35.1 P2d: pracma's barylag and deSolve's ode, the references of /numerics outside base R, allowed in the experiments since P2d). barylag: the axes on the nodes and values; extra factor at (the points: inside the nodes' range, some at nodes, one outside it). ode: the axes on the times and the state; extra factors fn (the derivative, the same in R and in the test: decay, osc, logis, time, lv) and spacing (regular or irregular times). method rk2 is deSolve's rkMethod(\"rk2\") (ode itself refuses \"rk2\"), set by the experiment.",
+ "seeds": [1351001, 1351002, 1351003],
+ "functions": {
+  "barylag": {
+   "export": "barylag",
+   "factors": ["at", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+   "extra": { "at": ["default", "nodes", "outside"] }
+  },
+  "ode": {
+   "export": "ode",
+   "factors": ["method", "fn", "spacing", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+   "custom": ["method"],
+   "extra": { "fn": ["default", "osc", "logis", "time", "lv"], "spacing": ["default", "irregular"] }
+  }
+ }
+}

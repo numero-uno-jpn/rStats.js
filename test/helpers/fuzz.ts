@@ -61,6 +61,12 @@ export interface FuzzCall {
    * 1.35.1 P2). A function of the case gives one per case (a tolerance scaled by the condition number of its input).
    */
   normTol?: number | ((c: FuzzCase) => number);
+  /**
+   * R's record of a case as it is compared, for results that are unique only up to a convention (the sign of an
+   * eigenvector column: R's turned as rStats.js turns its own, 1.35.1 P2d multivariate). Returns a new record; the
+   * case itself is left as it is. Without it, the record as recorded.
+   */
+  prepareR?: (c: FuzzCase) => RCall;
 }
 
 /** A known difference: the cases it covers and why they differ. */
@@ -321,13 +327,14 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
       if (f === undefined) throw new Error(`${experiment}: no rStats.js call for ${c.fn}`);
       counts[c.fn] = (counts[c.fn] ?? 0) + 1;
       const options = typeof f.options === "function" ? f.options(c) : f.options;
+      const r = f.prepareR === undefined ? c.r : f.prepareR(c);
       const bad = f.relTol !== undefined
-        ? compareRelative(c.r, () => f.call(c.input, camelOptions(c.opts)), f.relTol, options)
+        ? compareRelative(r, () => f.call(c.input, camelOptions(c.opts)), f.relTol, options)
         : f.normTol !== undefined
-        ? compareRelative(c.r, () => f.call(c.input, camelOptions(c.opts)), typeof f.normTol === "function" ? f.normTol(c) : f.normTol, options, true)
+        ? compareRelative(r, () => f.call(c.input, camelOptions(c.opts)), typeof f.normTol === "function" ? f.normTol(c) : f.normTol, options, true)
         : f.map === undefined
-        ? compareCall(c.r, () => f.call(c.input, camelOptions(c.opts)), options)
-        : compareCall(mapR(c.r, f.map), () => mapFields(f.call(c.input, camelOptions(c.opts)), f.map!), options);
+        ? compareCall(r, () => f.call(c.input, camelOptions(c.opts)), options)
+        : compareCall(mapR(r, f.map), () => mapFields(f.call(c.input, camelOptions(c.opts)), f.map!), options);
       if (bad.length === 0) return;
       const k = known.find((x) => x.fn === c.fn && x.when(c));
       if (k === undefined) unexpected.push(`${label(c, i)}: ${bad.join("; ")}`);

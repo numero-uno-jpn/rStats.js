@@ -12,6 +12,11 @@
   "functions": [],
   "options": [
     {
+      "fn": "cancor",
+      "key": "tol",
+      "reason": "rStats.js's own tolerance of the rank of x and y: R's cancor(x, y, xcenter, ycenter) has no such argument (R: \"unused argument (tol = ...)\", experiments/fuzz1351-multivariate-basic.R's first run; 1.35.1 P2d)"
+    },
+    {
       "fn": "ph2single",
       "key": "nmax",
       "reason": "rStats.js's own limit of the search: clinfun's ph2single(pu, pa, ep1, ep2, nsoln = 5) has no such argument (its help page, experiments/feat135-diag-ph2single1.txt) and does not return where no design exists"

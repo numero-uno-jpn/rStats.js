@@ -5,7 +5,7 @@
 // theorems for a class of simulated annealing algorithms on R^d", J. Appl. Probab. 29 (1992) 885-895) with R's random
 // numbers; Brent is optimize(). Written for rStats.js from the specification (no R code was read or used).
 
-import { optimize } from "../numerics/integrate.js";
+import { optimizeWarned } from "../numerics/integrate.js";
 import { ldexp, ldexpWide } from "../internal/summary.js";
 import { normRand, unifRand } from "../random/rng.js";
 import { lbfgsb } from "./lbfgsb.js";
@@ -715,7 +715,9 @@ export function optim(par: readonly number[], fn: (par: number[]) => number, opt
     case "Brent": {
       if (n !== 1) throw new RangeError('method = "Brent" is only available for one-dimensional optimization');
       if (!Number.isFinite(lower[0]!) || !Number.isFinite(upper[0]!)) throw new RangeError("'lower' and 'upper' must be finite values");
-      const r = optimize((x) => fn([x]) / fnscale, lower[0]!, upper[0]!, { tol: reltol });
+      // optimize's warnings (a value not finite) are optim's, as in R (1.35.1, fuzz1351-numerics-optim: fnscale 0)
+      const r = optimizeWarned((x) => fn([x]) / fnscale, lower[0]!, upper[0]!, { tol: reltol });
+      for (const w of r.warnings) if (!warnings.includes(w)) warnings.push(w);
       run = { par: [r.optimum], value: r.objective, fnEvals: NaN, gradEvals: NaN, code: 0 };
       // par is not scaled for Brent
       const result: OptimResult = { par: run.par, value: run.value * fnscale, counts: [NaN, NaN], convergence: 0, message: null, warnings };

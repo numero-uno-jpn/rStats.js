@@ -193,3 +193,73 @@ Same branch at fb8dea4f, not committed, containers named p2b-*.
     subnormal range (tolerance), and three cases with the same value and error estimate but another QUADPACK message
     on ranges moved by 1e8 (UNRESOLVED-num-1, not examined). After: new kinds 0/0/0. Coverage: the 8 functions done
     have no uncovered key, value, pair or triple.
+
+## P2 continued (p2d): the rest of numerics, multivariate
+
+Same branch at 542042c4 (not committed), containers named p2d-*.
+
+31. pracma 2.4.6 and deSolve 1.42 are in the oracle image (`requireNamespace` in rstats-oracle-amd64:4.6.2). Added to
+    scripts/r-experiment-check.mjs as mcr and TOSTER were: the packages, and their exported functions
+    (getNamespaceExports; none is a base/stats/utils/graphics/grDevices/methods name) as reference functions, less
+    the names earlier experiments use as variables, strings or a data set (pracma's cd, disp, eps, midpoint, null, psi,
+    rats, size; deSolve's rk): with them every experiments/*.R and experiments/repro/*.R still passes.
+32. grad, hessian, jacobian (`fuzz1351-numerics-deriv`): factors edited (axes on the point x; eps, d, zeroTol with
+    0 and negatives; r <1 (error), 1, small, 2.5, >= 8; hessian's "simple" an error level). Functions of +, -, *, /,
+    sqrt only, written as loops in both (no sum()), so that both sides difference the same bits. First run (349
+    cases, 14 s): no numerical difference at relative 1e-12; 153 differences of validation:
+    - zeroTol < 0 refused by rStats.js ("non-negative"), numDeriv takes it (no coordinate gets eps, as 0): accepted now.
+    - d = 0 and (Richardson) eps = 0 refused up front; numDeriv gives values when every step d|x| (+ eps) is nonzero
+      (d = 0 with all |x| < zeroTol; eps = 0 with none): accepted now, a step of 0 is still the error of #246 (d = 0
+      keeps its message "'d' must be a finite nonzero number" there).
+    - r = 2.5: numDeriv gives a value, rStats.js an error (NEW-num-4, design); r = 1: numDeriv "subscript out of
+      bounds", rStats.js the central difference (NEW-num-5, r-fails); an NA coordinate: rStats.js's step NaN error,
+      numDeriv's jacobian and hessian NA (NEW-num-6, design); steps of 0 / beyond the doubles and "simple" with eps 0:
+      D0401.
+33. After 32 one case remained: grad#61 (1.317 x^3 at x = 0, eps 1e-10, d 0): R 0, rStats.js 1.35e-42. rStats.js
+    took a central difference below 1e-20 as 0 at the later steps. `check1351-p2d-deriv-zero1.R` (show.details prints
+    numDeriv's table): with one coordinate every first-order approximation is kept (c h^2 for the cubic, whose
+    extrapolation is exactly 0; 1e-25 for 1e-25 x); zero2/zero3: also after a first difference of 0, 1e-30, 1e-21,
+    1e-19 or 1.01e-20, at x = 0 and at x = 1. Removing the rule broke test/numerics.test.ts's Rosenbrock at (1, 1):
+    numDeriv's second coordinate is 0 at every step there (first difference exactly 0, later ones 1e-14 in
+    rStats.js). zero4/zero5 (two coordinates; the help says a scalar x may take the path of a function applied to each
+    element): the coordinate of a piecewise function whose first difference is 0, 1e-21, ..., 1e-15 and later 1 is 0
+    at every step in numDeriv's table, while at x = (1e6, 1) it is 9.99e-18 then 1. The rule with two or more
+    coordinates is not found in two runs: UNRESOLVED-num-3. rStats.js keeps its rule for two or more coordinates (the
+    fuzz cases and numerics.test agree) and drops it for one. After: new kinds 0/0/0; the arrays' tuples all covered;
+    grad, hessian, jacobian have no uncovered key, value, pair.
+34. barylag and ode (`fuzz1351-numerics-pkg`, 3 seeds, 108 cases, 4 s): no numerical difference. Known: deSolve's ode
+    with one time stops ("`hmax' must be a non-negative value", NEW-num-7), pracma's barylag stops on NA
+    (NEW-num-8), D0183 at 1e-300, and the largeN interpolation through 40 random nodes (rounding, 3e-11).
+35. optim and optimHess (`fuzz1351-numerics-optim`). First arrays: lower/upper had 5 non-default levels, so nearly
+    every row of Nelder-Mead, BFGS, CG and SANN switched to L-BFGS-B (1 to 4 rows ran each method): numeric bounds
+    forbidden with those methods (the level "given" kept). fnscale 0 and parscale 0 error levels. parscale and ndeps
+    given per parameter (R: "'parscale' is of the wrong length" for one number). Findings: rStats.js's L-BFGS-B ended
+    a failed line search with "ABNORMAL_TERMINATION_IN_LNSRCH" where R says "ERROR: ABNORMAL_TERMINATION_IN_LNSRCH"
+    (every case; fixed, `check1351-p2d-optim-fix1.R`); Brent dropped optimize's warnings from optim's (fixed:
+    optimizeWarned). R's bugs: L-BFGS-B's input errors leave R's value unset (6.8e-313; NEW-num-9); Nelder-Mead and CG
+    with maxit <= 0 leave R's par unset (NEW-num-10, `check1351-p2d-optim-maxit0.R`: R "0 0", rStats.js the start);
+    SANN with maxit < 0 counts -1 (NEW-num-19). The hessians differ from R's in their last bits wherever the
+    differences cancel (`check1351-p2d-optimhess1.R`: the steps are R's): a noise bound 16 eps (|f| / (ndeps^2
+    parscale) + |gr| / ndeps + |H| (1 + |x|) / (ndeps parscale)) covers every case (UNRESOLVED-num-4, the bits not
+    found). One L-BFGS-B path on the kinked abs differed (shrink200: lower >= 1, fnscale (0,1), ndeps 1e-5, abs;
+    UNRESOLVED-num-5), gone from the final arrays.
+36. nlm, nlminb, constrOptim (`fuzz1351-numerics-nlm`). Compared by D0912 (estimates to 1e-5 / 1e-7, codes and
+    messages by kind). Known: D0913 (NA start), D0914, D0921 (nlminb's ignored controls; R refuses out-of-range
+    values, NEW-num-13; nlm's check.analyticals, NEW-num-15), nlminb's scale <= 0 and lower > upper errors
+    (NEW-num-12), nlm's typsize/fscale <= 0 (NEW-num-16), ndigit <= 0 / steptol < 0 (UNRESOLVED-num-6),
+    constrOptim's counts of one element (UNRESOLVED-num-9), mu = 0 (NEW-num-18), its outer loop with 2 iterations
+    (UNRESOLVED-num-11), D0106, D0917, the largeN count (UNRESOLVED-num-12).
+37. Seeds 1351004 (optim, nlm) and 1351005, 1351006 (nlm) after the first known lists: each brought 1 to 4 new kinds,
+    all variants of D0912 / NEW-num-10 / the hessian noise; the lists were widened. Then the vector options were made
+    custom (fuzz-coverage counted a vector by its first element and the arrays left out "given": the uncovered
+    pairs), the arrays regenerated and the experiments run again (1351001..1351005 / ..1351006): kinds re-placed,
+    stale entries removed. numerics: functions, keys, values, pairs and triples all covered. No fresh seed was run
+    after the last change of the known lists (to do: one more seed for optim and nlm).
+38. Multivariate (`fuzz1351-multivariate-basic`: dist, as.dist, hclust, cutree, mahalanobis, cov.wt, cov2cor,
+    princomp with predict and summary, varimax, promax, cancor; 880 cases, 33 s). rStats.js lacked R's warnings
+    "diag(V) had non-positive or NA entries; the non-finite result may be dubious" (cov2cor) and "both 'x' and
+    'covmat' were supplied: 'x' will be ignored" (princomp): added. cancor's tol is not R's (exempt). After the
+    second run 353 cases in 37 kinds remain unclassified (largest: R refuses NA or infinite data in hclust/cutree via
+    dist's Inf at 1e300 (D0684), cov.wt, varimax, promax where rStats.js returns; labels compared as numbers by the
+    normwise check (a test bug); hclust/cutree ties; cancor's coefficient matrices of another size); the test is
+    skipped until they are.

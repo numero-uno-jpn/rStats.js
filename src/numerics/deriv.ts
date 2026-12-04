@@ -26,7 +26,11 @@ export interface DerivOptions {
   eps?: number;
   /** Relative initial step of "Richardson". Default `1e-4` (`0.1` for `hessian`). */
   d?: number;
-  /** Coordinates with |x| below this get the step `eps`. Default `sqrt(2.220446e-16 / 7e-7)`. */
+  /**
+   * Coordinates with |x| below this get the step `eps` (none for 0 or a negative value). Default
+   * `sqrt(2.220446e-16 / 7e-7)`. In "Richardson", `d` or `eps` may be 0 as long as no coordinate's step d |x| (+ eps)
+   * is 0 (numDeriv's values; a step of 0 is an error).
+   */
   zeroTol?: number;
   /** Number of halvings of the step (Richardson iterations), at most 512. Default `4`. */
   r?: number;
@@ -53,11 +57,13 @@ function steps(x: readonly number[], options: DerivOptions, d0: number): Steps {
   const eps = options.eps ?? 1e-4;
   const d = options.d ?? d0;
   const zeroTol = options.zeroTol ?? Math.sqrt(Number.EPSILON / 7e-7);
-  // a step of 0 or a non-finite step defines no difference quotient (numDeriv: an error for d = 0, NaN for eps = 0);
-  // negative steps are differences taken the other way, as in numDeriv
-  if (!(Number.isFinite(d) && d !== 0)) throw new RangeError("'d' must be a finite nonzero number");
-  checkEps(eps);
-  if (!(Number.isFinite(zeroTol) && zeroTol >= 0)) throw new RangeError("'zeroTol' must be a non-negative finite number");
+  // negative steps are differences taken the other way, as in numDeriv. d = 0 or eps = 0 alone is no error: the step
+  // of a coordinate is d |x[i]|, plus eps where |x[i]| < zeroTol, and only a step of 0 (checked below) defines no
+  // difference quotient, so d = 0 with every coordinate below zeroTol, or eps = 0 with none, gives numDeriv's values
+  // (1.35.1, fuzz1351-numerics-deriv). A zeroTol of 0 or below gives no coordinate the step eps, as numDeriv
+  if (!Number.isFinite(d)) throw new RangeError("'d' must be a finite number");
+  if (!Number.isFinite(eps)) throw new RangeError("'eps' must be a finite number");
+  if (!Number.isFinite(zeroTol)) throw new RangeError("'zeroTol' must be a finite number");
   const r = options.r ?? 4;
   if (!(Number.isInteger(r) && r >= 1)) throw new RangeError("'r' must be a positive integer");
   // from r = 513 on the extrapolation's 4^m overflows (m = 512) and every result is NaN, as in numDeriv; its O(r^2)
@@ -65,7 +71,9 @@ function steps(x: readonly number[], options: DerivOptions, d0: number): Steps {
   if (r > 512) throw new RangeError("'r' must be at most 512");
   const h0 = x.map((v) => Math.abs(d * v) + (Math.abs(v) < zeroTol ? eps : 0));
   // a step of 0 or a non-finite step defines no difference quotient: d abs(x[i]) overflowing (#213), or 0 for
-  // x[i] = 0 with zeroTol 0 (#246) (numDeriv: NaN from jacobian and hessian, an error from grad's check of f)
+  // x[i] = 0 with zeroTol 0 (#246), for d = 0 or eps = 0 (numDeriv: NaN from jacobian and hessian, an error from grad's
+  // check of f)
+  if (d === 0 && h0.some((h) => h === 0)) throw new RangeError("'d' must be a finite nonzero number");
   h0.forEach((h, i) => {
     if (!(Math.abs(h) > 0 && Math.abs(h) < Infinity)) throw new RangeError(`the step for x[${i}] is ${h}: not a nonzero finite number`);
   });
@@ -119,8 +127,13 @@ export function grad(func: (x: number[]) => number, x: readonly number[], option
     const a: number[] = [];
     let h = h0[i]!;
     for (let k = 0; k < r; k++) {
-      // a central difference below 1e-20 is taken as 0 at the smaller steps (functions unstable near 0), as numDeriv does
-      if (k > 0 && Math.abs(a[k - 1]!) < 1e-20) a.push(0);
+      // with two or more coordinates a central difference below 1e-20 is taken as 0 at the smaller steps (functions
+      // unstable near 0), as numDeriv does (its Rosenbrock at (1, 1): the second coordinate's first difference is 0,
+      // the later ones about 1e-14, all 0 in numDeriv's table). With one coordinate numDeriv keeps every difference
+      // (x^3 at 0: c h^2 at each step and the extrapolation's exact 0; a linear 1e-25 x: 1e-25), 1.35.1,
+      // experiments/check1351-p2d-deriv-zero1.R to zero3.R. numDeriv's rule with two coordinates is not fully known
+      // (zero4.R, zero5.R: a coordinate whose first difference is up to 1e-15 is 0 at every step there)
+      if (n > 1 && k > 0 && Math.abs(a[k - 1]!) < 1e-20) a.push(0);
       else a.push((func(shifted(xs, i, h)) - func(shifted(xs, i, -h))) / (2 * h));
       if (Number.isNaN(a[k]!)) throw new RangeError(`func returned NaN at step ${h} from x`);
       h /= 2;

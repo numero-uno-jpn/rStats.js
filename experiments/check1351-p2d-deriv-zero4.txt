@@ -1,0 +1,105 @@
+## x=(1,1): 0 then 1 
+
+ first order approximations 
+     [,1] [,2]
+[1,]    0    2
+[2,]    0    2
+[3,]    0    2
+[4,]    0    2
+
+ Richarson improvement group No.  1 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 2.00000000000
+[3,]    0 1.99999999999
+
+ Richarson improvement group No.  2 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 1.99999999999
+result 0 1.9999999999934293 
+## 1e-21 then 1 
+
+ first order approximations 
+     [,1] [,2]
+[1,]    0    2
+[2,]    0    2
+[3,]    0    2
+[4,]    0    2
+
+ Richarson improvement group No.  1 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 2.00000000000
+[3,]    0 1.99999999999
+
+ Richarson improvement group No.  2 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 1.99999999999
+result 0 1.9999999999934293 
+## 9.9e-21 then 1 
+
+ first order approximations 
+     [,1] [,2]
+[1,]    0    2
+[2,]    0    2
+[3,]    0    2
+[4,]    0    2
+
+ Richarson improvement group No.  1 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 2.00000000000
+[3,]    0 1.99999999999
+
+ Richarson improvement group No.  2 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 1.99999999999
+result 0 1.9999999999934293 
+## 1.01e-20 then 1 
+
+ first order approximations 
+     [,1] [,2]
+[1,]    0    2
+[2,]    0    2
+[3,]    0    2
+[4,]    0    2
+
+ Richarson improvement group No.  1 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 2.00000000000
+[3,]    0 1.99999999999
+
+ Richarson improvement group No.  2 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 1.99999999999
+result 0 1.9999999999934293 
+## -1e-21 then 1 
+
+ first order approximations 
+     [,1] [,2]
+[1,]    0    2
+[2,]    0    2
+[3,]    0    2
+[4,]    0    2
+
+ Richarson improvement group No.  1 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 2.00000000000
+[3,]    0 1.99999999999
+
+ Richarson improvement group No.  2 
+     [,1]          [,2]
+[1,]    0 2.00000000000
+[2,]    0 1.99999999999
+result 0 1.9999999999934293 
+## length 1, f of length 1 at 0 then 1 (x=1)
+Error in grad.default(pw(0), c(1, 5)[1], method.args = list(r = 4)) : 
+  function returns NA at 1e-04 distance from x.
+Calls: grad -> grad.default
+Execution halted

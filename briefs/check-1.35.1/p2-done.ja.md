@@ -279,3 +279,110 @@ chol (pivot)・lu。
   (パッケージは stats のみ)、`fuzz-coverage.mjs --write-todo`。
 - **残り**: numerics の grad・hessian・jacobian・optim・optimHess・nlm・nlminb・constrOptim (要因の表は未編集)、barylag・ode
   (参照パッケージの判断)、UNRESOLVED-num-1・2、多変量 (未着手、関数 25 のうち未照合 21)。
+
+---
+
+# P2 の続き (p2d): 最適化の残りと多変量 (2026-12-04)
+
+土台 542042c4 (コミットしていない)。docker は `p2d-*` だけ。記録は `experiments/check1351-p2-log.md` の 31〜38。
+
+## 1. pracma (barylag) と deSolve (ode)
+参照イメージに入っている (pracma 2.4.6、deSolve 1.42)。`scripts/r-experiment-check.mjs` の許すパッケージに足し、両方の export を
+参照関数に (mcr・TOSTER と同じ形)。既存の実験が変数名・文字列・データ名に使う 9 語 (pracma の cd・disp・eps・midpoint・null・psi・
+rats・size、deSolve の rk) は外した (全 experiments/*.R が通ることを確認)。exempt は不要。
+
+## 2. 最適化 (`/numerics`) — 完了 (網羅: 関数・キー・値・2 個の組・3 個の組とも未照合 0)
+
+### ケース数 (種ごと、+1 は largeN) と新しい種類
+- `fuzz1351-numerics-deriv`: grad 39/38/37+1、hessian 39/40/39+1、jacobian 37/39/38+1。数値の違いは relTol 1e-12 で 0。新しい種類 (KNOWN 前) 5/1/0。
+- `fuzz1351-numerics-pkg`: barylag 11/11/12+1、ode 22/22/24+1。新しい種類は 3 種とも KNOWN に入った (数値の違い 0)。
+- `fuzz1351-numerics-optim` (種 5 つ): optim 268/270/267/271/270+1、optimHess 70/71/70/71/70+1。
+- `fuzz1351-numerics-nlm` (種 6 つ): nlm 49/46/44/46/45/45+1、nlminb 216×6+1、constrOptim 97/97/95/92/93/93+1。
+- optim・nlm 系は種 4〜6 を足すたびに 1〜4 種類 (D0912・NEW-num-10・ヘッセ行列の丸めの変種) が出て、KNOWN を広げた。
+  その後ベクトルの選択肢を custom にして配列を作り直したので、**最後の KNOWN の後に新しい種は流していない** (残り参照)。
+
+### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p2.test.ts`、R の値は experiments/check1351-p2d-*)
+1. **grad の 1e-20 の規則**: 中心差分が 1e-20 未満なら以後を 0 にしていた → numDeriv は 1 座標では全部の差分を保つ
+   (show.details の表、zero1〜3)。2 座標以上では規則を残した (Rosenbrock (1,1) が R と一致。numDeriv の正確な規則は未解明)。
+2. **grad・hessian・jacobian の検査**: zeroTol < 0 を拒んでいた (numDeriv は 0 と同じ扱い) → 受ける。Richardson の d = 0・
+   eps = 0 を一律に拒んでいた → 刻みが 0 になるときだけエラー (d = 0 は従来のメッセージ)。TSDoc (zeroTol) 追記。
+3. **L-BFGS-B の失敗した直線探索**のメッセージ: "ABNORMAL_TERMINATION_IN_LNSRCH" → R の "ERROR: ABNORMAL_TERMINATION_IN_LNSRCH"。
+4. **optim の Brent** が optimize の警告 ("Inf replaced by maximum positive value" など) を落としていた → optim の warnings に
+   (内部用 `optimizeWarned`、@internal)。
+5. (多変量) **cov2cor** の警告 "diag(V) had non-positive or NA entries; the non-finite result may be dubious"、**princomp** の
+   "both 'x' and 'covmat' were supplied: 'x' will be ignored" がなかった → 追加 (TSDoc: cov2cor)。
+
+### R の誤り・設計の違いと差異 DB の案 (仮の番号は試験の理由と同じ)
+- **NEW-num-4** (design、D0401 の種類): Richardson の r が整数でない (2.5) とエラー。numDeriv は値を返す。
+- **NEW-num-5** (r-fails): numDeriv は r = 1 で "subscript out of bounds"。rStats.js は中心差分を返す。
+- **NEW-num-6** (design、D0401): x の NA 座標は刻み NaN でエラー (numDeriv の grad は停止、jacobian・hessian は NA)。
+- **NEW-num-7** (r-fails): deSolve の ode は時刻 1 つで "`hmax' must be a non-negative value"。rStats.js はその 1 行。
+- **NEW-num-8** (r-fails): pracma の barylag は NA で "missing value where TRUE/FALSE needed"。rStats.js は NaN。
+- **NEW-num-9** (r-bug): L-BFGS-B が入力を拒む (M .LE. 0、NO FEASIBLE SOLUTION、FACTR .LT. 0) と R の value は未設定の
+  メモリ (6.8e-313 など、実行ごとに違う)。rStats.js は 0。constrOptim の value・barrier.value にも波及。
+- **NEW-num-10** (r-bug): Nelder-Mead・CG の maxit ≤ 0 で R の par は未設定のメモリ ("0 0"、1.36e-312 など)。rStats.js は開始値。
+- **NEW-num-12** (design、D0401): nlminb の scale ≤ 0 と lower > upper はエラー (R の PORT は点を返す)。
+- **NEW-num-13** (D0921 の追記): nlminb の diff.g・sing.tol・xf.tol・step.min・step.max・x.tol は効果なしで受けるので、R の PORT が
+  範囲外 (diff.g が (0,1) の外、sing.tol・xf.tol が [0,1] の外、step.min・step.max ≤ 0、x.tol < 0) を拒んで開始値を
+  convergence 1・"'control' component 'diff.g' = 2, is out of range" で返す所でも走る。**R に合わせて検査するかは判断を**。
+- **NEW-num-15** (D0921 の追記): nlm の解析的勾配の検査 (check.analyticals) をしない (R は 1e8 などで "probable coding error")。
+- **NEW-num-16** (design): nlm の typsize ≤ 0・fscale ≤ 0 は 1 と既定値に (R はそのまま使い開始点で止まる)。
+- **NEW-num-18** (r-fails): constrOptim の mu = 0 で R の barrier.value は NaN。rStats.js は 0。
+- **NEW-num-19** (r-bug): SANN の maxit < 0 で R の counts が -1。
+- **NEW-num-20** (r-fails): constrOptim で内側が 1 歩も動かず最大化 (fnscale -1) のとき R は "missing value where TRUE/FALSE needed"。
+- **D0401 への追記の案**: (英) "In \"Richardson\", d = 0 or eps = 0 is an error only where a step d |x[i]| (+ eps) is 0; a zeroTol
+  of 0 or below gives no coordinate the step eps, as numDeriv." / (日) 「Richardson で d = 0・eps = 0 がエラーになるのは刻み
+  d |x[i]| (+ eps) が 0 になる座標があるときだけ。0 以下の zeroTol は numDeriv と同じくどの座標にも eps を使わない」。
+- 既存で説明がつくもの: D0401、D0106、D0183、D0912〜D0914、D0917、D0921。
+
+### 未解明
+- **UNRESOLVED-num-3** (実験 2 回: zero4・zero5): numDeriv の grad の 2 座標以上での 0 にする規則 (最初の差分が 1e-15 の座標まで全段 0)。
+- **UNRESOLVED-num-4** (実験 1 回: optimhess1、刻みは R と同じと確認): optim/optimHess のヘッセ行列の末尾の桁。差分の丸めの雑音
+  16 eps (|f| / (ndeps² parscale) + |gr| / ndeps + |H| (1+|x|) / (ndeps parscale)) 以内を KNOWN に。
+- **UNRESOLVED-num-5** (実験なし、`experiments/fuzz1351-numerics-optim-shrink200.*` で再現): 折れ線の abs で L-BFGS-B の経路が違う
+  (最小の組: lower ≥ 1、fnscale (0,1)、ndeps 1e-5、abs)。最終の配列には出ない。
+- **UNRESOLVED-num-6/9/11/12** (実験なし): nlm の ndigit ≤ 0・steptol < 0 で R が止まるか、constrOptim の counts が 1 要素、
+  外側 2 回などで止まる点、40 変数で 501 回多く数える。
+
+## 3. 多変量 (`/multivariate`) — 途中 (時間切れ)
+- 要因の表: dist・asDist・hclust・cutree・mahalanobis・covWt・cov2cor・princomp(と Predict・Summary)・varimax・promax・cancor の
+  axes をデータ行列に、dist と hclust の method を文字の値に (不正な名前はエラーの区分)、cutree の k、promax の m を直した。
+- 実験 `fuzz1351-multivariate-basic` (880 件、33 秒) を 2 回流した。直したのは上の 5 (cov2cor・princomp の警告) と実験の誤り
+  (labels は R では行名、cancor の tol は R にない → exempt)。**353 件・37 種類が未分類のため試験は skip**
+  (`test/fuzz1351-multivariate-basic.test.ts`、理由をコメントに)。主なもの: NA や 1e300 (D0684 の Inf) で R の hclust・cutree・
+  cov.wt・varimax・promax がエラー、rStats.js は返す (R に合わせて止めるか判断を)、labels を数として比べている (試験の誤り)、
+  hclust・cutree の同順位、cancor の係数行列の大きさ、cutree の "length of 'dimnames'" (R の失敗)、promax の m ≤ 1 (rStats.js エラー)。
+- 未着手: lda・ldaPredict・manovaSummary・kmeans・ca・caSummary・caCoord・mjca・sammon・isoMDS (10 関数)。kmeans の始点の
+  乱数の再現は未確認。網羅の数は basic の実験を数えるので未照合 10 関数と出るが、分類前なので照合済みとは言えない。
+
+## exempt に入れたもの
+- cancor の tol (rStats.js 独自。R の cancor に引数がない)。
+
+## TSDoc の要る所 (P6 の訳)
+DerivOptions.zeroTol (d・eps = 0 と負の zeroTol)、cov2cor (警告)。optim の Brent の警告・L-BFGS-B のメッセージはコメントのみ。
+
+## 変更したファイル
+- src: `src/numerics/deriv.ts`、`src/numerics/integrate.ts` (optimizeWarned)、`src/optim/optim.ts` (Brent)、`src/optim/lbfgsb.ts`、
+  `src/multivariate/princomp.ts`。
+- 仕組み: `scripts/r-experiment-check.mjs` (pracma・deSolve)、`test/helpers/fuzz.ts` (FuzzCall.prepareR を追加: R の記録を比べる前に
+  写しで変える。既存の振る舞いは不変)。
+- 要因・配列・除外: `briefs/check-1.35.1/factors/{numerics,multivariate}.json` (fuzz-coverage の書式、$comment に追記)、新
+  `briefs/check-1.35.1/arrays/fuzz1351-{numerics-deriv,numerics-pkg,numerics-optim,numerics-nlm,multivariate-basic}.json`、
+  `briefs/check-1.35.1/exempt.json` (cancor tol)。fn-map.json は書いていない (git status の変更は私のものではない)。
+- 実験: 新 `experiments/fuzz1351-{numerics-deriv,numerics-pkg,numerics-optim,numerics-nlm,multivariate-basic}.{R,json}`、
+  `experiments/fuzz1351-numerics-optim-shrink200.{R,json}`、`experiments/check1351-p2d-{deriv-probe1,deriv-zero1..5,optim-fix1,
+  optim-maxit0,optimhess1}.{R,txt}`、写し `oracle/_fuzz1351-{numerics-deriv,numerics-pkg,numerics-optim,numerics-nlm,multivariate-basic}.R`。
+- 試験: 新 `test/fuzz1351-{numerics-deriv,numerics-pkg,numerics-optim,numerics-nlm,multivariate-basic}.test.ts`、
+  `test/check1351Fixes-p2.test.ts` (P2d の 4 件)。記録 `experiments/check1351-p2-log.md` (31〜38)、この報告。
+- coverage.json・todo.json は毎回元に戻した。`test/iptwEdge.test.ts` の変更は私のものではない。
+
+## 試験
+FUZZ_FROM_EXPERIMENTS=1 で fuzz1351-numerics-{deriv,pkg,optim,nlm,interp,roots}、check1351Fixes-p2、rExperimentCheck、categories、
+unknownOptions、最適化・数値微分・時系列 (L-BFGS-B を使う) の既存試験、多変量の既存試験が通る (multivariate-basic は skip)。
+tsc で自分のファイルにエラーなし。fixture のない fuzz1351 の試験は FUZZ_FROM_EXPERIMENTS なしでは落ちる (従来どおり)。
+
+## 統合の担当にしてほしいこと・残り
+- oracle/fuzz1351.R に numerics-deriv (numDeriv)・numerics-pkg (pracma・deSolve)・numerics-optim・numerics-nlm を足す。
+  multivariate-basic は分類が終わるまで足さない方がよい。
+- optim・nlm にもう 1 つ種を足して新しい種類 0 を確かめる (最後の KNOWN の変更の後に新しい種を流していない)。
+- 多変量: basic の 37 種類の分類と残り 10 関数。NEW-num-13 (nlminb の制御値の範囲) の判断。

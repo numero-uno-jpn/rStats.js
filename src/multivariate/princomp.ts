@@ -5,7 +5,7 @@
 // (experiments/core129-log.md, section 3). princomp uses the covariance with divisor n (the maximum-likelihood
 // estimate), as its help page says; the eigenvectors' signs are not defined, and rStats.js orients each column so
 // that its largest absolute element is positive (Choice 4 of oracle/core129-behaviour.md; R's signs come from LAPACK).
-import { reported } from "../internal/warnings.js";
+import { reported, reportWarnings } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { solve } from "../linalg/solve.js";
@@ -146,7 +146,8 @@ export function covWt(x: MatrixInput, options: CovWtOptions = {}): CovWtResult {
 
 /**
  * The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to
- * R's `cov2cor()`.
+ * R's `cov2cor()`. Where a diagonal entry is not positive (or NaN), R's warning "diag(V) had non-positive or NA
+ * entries; the non-finite result may be dubious" goes to the warning handler ({@link setWarningHandler}).
  *
  * @example
  * ```ts
@@ -159,6 +160,8 @@ export function cov2cor(V: MatrixInput): number[][] {
   const p = V.length;
   if (V.some((r) => r.length !== p)) throw new RangeError("'V' is not a square numeric matrix");
   const s = V.map((r, i) => 1 / Math.sqrt(r[i]!));
+  // R's warning where a variance is not positive (or NA) (1.35.1, fuzz1351-multivariate-basic)
+  if (V.some((r, i) => !(r[i]! > 0))) reportWarnings("cov2cor", ["diag(V) had non-positive or NA entries; the non-finite result may be dubious"]);
   return V.map((r, i) => Array.from(r, (v, j) => (i === j ? 1 : s[i]! * v * s[j]!)));
 }
 
@@ -259,7 +262,9 @@ export function princomp(x: MatrixInput | null, options: PrincompOptions = {}): 
   const sdev = e.values.map((v) => Math.sqrt(Math.max(v, 0)));
   const loadings = orient(e.vectors!);
   // (R's princomp gave no warning on the data of experiments/check134-C-log.md, 5)
-  const out: PrincompResult = { sdev, loadings, center, scale, nObs, warnings: [] };
+  // R's warning where both x and covmat are given (x is used for the scores only) (1.35.1, fuzz1351-multivariate-basic)
+  const warnings = options.covmat !== undefined && x !== null ? ["both 'x' and 'covmat' were supplied: 'x' will be ignored"] : [];
+  const out: PrincompResult = { sdev, loadings, center, scale, nObs, warnings };
   if (rows !== undefined && options.scores !== false && options.covmat === undefined) out.scores = princompScores(out, rows);
   return reported("princomp", out);
 }

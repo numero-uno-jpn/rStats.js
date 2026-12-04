@@ -17,7 +17,7 @@ export interface LbfgsbResult {
   x: number[];
   /** f at x */
   f: number;
-  /** The final task string ('CONVERGENCE: ...', 'NEW_X' when stopped by newX, 'ABNORMAL_TERMINATION_IN_LNSRCH', 'ERROR: ...') */
+  /** The final task string ('CONVERGENCE: ...', 'NEW_X' when stopped by newX, 'ERROR: ABNORMAL_TERMINATION_IN_LNSRCH', 'ERROR: ...') */
   task: string;
   /** Number of evaluations of f and g */
   nfgv: number;
@@ -1103,7 +1103,9 @@ export function lbfgsb(
           iback = iback - 1;
         }
         iter = iter + 1;
-        return result("ABNORMAL_TERMINATION_IN_LNSRCH");
+        // R reports this ending with the prefix "ERROR: " (convergence 52), as its other errors (1.35.1,
+        // fuzz1351-numerics-optim: every case of R 4.6.2)
+        return result("ERROR: ABNORMAL_TERMINATION_IN_LNSRCH");
       }
       if (info === 0) nfgv = nfgv - 1;
       refresh();

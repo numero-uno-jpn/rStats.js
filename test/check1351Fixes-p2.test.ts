@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { gamma, gammainc } from "../src/entries/special.js";
 import { add, cbind, chol, diag, kappa, lu, matrix, rbind, subtract } from "../src/entries/linalg.js";
-import { approx, optimize, spline, splinefun, uniroot } from "../src/entries/numerics.js";
+import { approx, grad, hessian, jacobian, optim, optimize, spline, splinefun, uniroot } from "../src/entries/numerics.js";
 import { setWarningHandler } from "../src/index.js";
 
 /** The warnings of a call (the handler put back afterwards) */
@@ -142,5 +142,45 @@ describe("1.35.1 P2b: numerics", () => {
     expect(uniroot((x) => (x > 1 ? Infinity : x - 0.5), 0, 2).warnings).toEqual([inf]);
     expect(uniroot((x) => (x > 0.6 ? NaN : x - 0.5), 0, 2, { fUpper: 1 }).warnings).toEqual([nan]);
     expect(uniroot((x) => (x > 0.6 ? NaN : x - 0.5), 0, 2, { fUpper: 1, maxiter: 2 }).warnings).toEqual([nan, "_NOT_ converged in 2 iterations"]);
+  });
+});
+
+describe("1.35.1 P2d: numerical derivatives", () => {
+  it("grad of one coordinate keeps every central difference (numDeriv's show.details, check1351-p2d-deriv-zero1.R)", () => {
+    // R: grad(function(x) 1e-25 * x[1], 0, method.args = list(eps = 1e-4, d = 0, zero.tol = 2, r = 4)) = 1e-25, and
+    // 1.317 x^3 at 0 with eps 1e-10 exactly 0 (the first differences c h^2 cancel in the extrapolation)
+    expect(grad((x) => 1e-25 * x[0]!, [0], { eps: 1e-4, d: 0, zeroTol: 2, r: 4 })).toEqual([1e-25]);
+    expect(grad((x) => 1.317 * x[0]! * x[0]! * x[0]!, [0], { eps: 1e-10, d: 0, zeroTol: 2, r: 10 })).toEqual([0]);
+  });
+  it("d or eps 0 is no error while every step is nonzero; zeroTol may be 0 or negative (fuzz1351-numerics-deriv)", () => {
+    const f = (x: number[]): number => x[0]! * x[0]! * x[0]! + x[0]! * x[1]!;
+    // d = 0 with every coordinate below zeroTol: the step eps (numDeriv's value); a step of 0 is still an error
+    expect(grad(f, [0.5, -1], { d: 0, zeroTol: 2 })).toEqual(grad(f, [0.5, -1], { d: 1e-300, zeroTol: 2 }));
+    expect(() => grad(f, [0.5, -1], { d: 0 })).toThrow(/'d' must be a finite nonzero number/);
+    expect(hessian(f, [0.5, -1], { eps: 0 })).toEqual(hessian(f, [0.5, -1]));
+    expect(() => jacobian((x) => [f(x)], [0, 1], { eps: 0 })).toThrow(/the step for x\[0\] is 0/);
+    // a negative zeroTol gives no coordinate the step eps, as 0 does
+    expect(grad(f, [0.5, -1], { zeroTol: -1 })).toEqual(grad(f, [0.5, -1], { zeroTol: 0 }));
+    expect(() => grad(f, [0, -1], { zeroTol: -1 })).toThrow(/the step for x\[0\] is 0/);
+  });
+});
+
+describe("1.35.1 P2d: optim", () => {
+  const sq = (x: number[]): number => x[0]! * x[0]! + x[1]! * x[1]!;
+  it("L-BFGS-B's failed line search is \"ERROR: ABNORMAL_TERMINATION_IN_LNSRCH\" (R, check1351-p2d-optim-fix1.R)", () => {
+    // R: par (-0.49958209100034329, 0.50041790899965677), counts 50 50, convergence 52
+    const r = optim([1, 2], sq, { gr: () => [1, 1], method: "L-BFGS-B" });
+    expect(r.message).toBe("ERROR: ABNORMAL_TERMINATION_IN_LNSRCH");
+    expect(r.convergence).toBe(52);
+    expect(r.counts).toEqual([50, 50]);
+    expect(r.par[0]).toBeCloseTo(-0.49958209100034329, 12);
+  });
+  it("Brent keeps optimize's warnings where fn / fnscale is not finite (R, check1351-p2d-optim-fix1.R)", () => {
+    const r = optim([0.3], (x) => (x[0]! - 0.2) * (x[0]! - 0.2) + 1, { method: "Brent", lower: 0, upper: 1, control: { fnscale: 0 } });
+    expect(r.warnings).toEqual(["Inf replaced by maximum positive value"]);
+    expect(r.par[0]).toBe(0.99999997140272601);
+    const m = optim([0.3], (x) => (x[0]! > 0.5 ? Infinity : x[0]!), { method: "Brent", lower: 0, upper: 1, control: { fnscale: -1 } });
+    expect(m.warnings).toEqual(["-Inf replaced by maximally negative value"]);
+    expect(m.par[0]).toBe(0.61803401298263894);
   });
 });
