@@ -52,8 +52,9 @@ boot 既定 nsim の配列外 1 件、差異 DB・CHANGELOG の記入 (案は各
 gsdesign の両側の無益性、balTab の既定の SD、ets の damped、caCoord の既定、rqPredict の newdata、gee の対の順と重み、vcalc、
 powerPaired2x2、powerStratify など) を先頭に分けて書く (推奨、ユーザー了承)。
 外部の読み手への依頼文 `experiments/check1351-p3-chatgpt-request.md` (送るのはユーザー)。R への報告の候補: kmeans の MacQueen
-(1e294 でメモリが壊れる)、pbSpline の predict(deriv = -1) の C スタック、qcc の OC 曲線の floor(LCL)。ユーザーの判断待ち: qcc の
-NEW-qcc-3・6・27、Skew/Kurt/MeanAD/Mode の NA (NEW-desc-2)。P4 の候補: lmer(REML: false) が θ 0 の局所解に止まる (case 197)。
+(1e294 でメモリが壊れる)、pbSpline の predict(deriv = -1) の C スタック、qcc の OC 曲線の floor(LCL)。ユーザーの決定 (12-05、4 件とも推奨どおり): NEW-qcc-3
+行列データの sizes は実際の qcc に合わせて使う (要修正)、NEW-qcc-6 の k は rStats.js のまま (qcc の誤り、差異 DB)、NEW-qcc-27 の np 図の
+center は qcc の読み方に合わせる (要修正)、NEW-desc-2 の NA は今のまま意図した違い (差異 DB)。P4 の候補: lmer(REML: false) が θ 0 の局所解に止まる (case 197)。
 
 ## セッション 54 の最後 (2026-12-03〜04): 1.34.1 と 1.35.0 を公開した。次の計画は案の段階
 
