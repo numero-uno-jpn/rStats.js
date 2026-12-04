@@ -80,7 +80,12 @@ rStats.js の `kmeans`・`hclust`・`cutree`・`lda` で足りないもの: シ�
 (`classInt::classIntervals`: Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`:
 数値の列は正規分布、カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージに
 まだないので、足すかを決める。足さなければ R と照合できない)。関数 6〜8 個、1 版の大きさ。simple-statistics の
-パーセプトロンは入れない (対象外の節)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
+パーセプトロンは入れない (対象外の節)。次に **データファイルの読み込み** (ユーザーの決定、2026-12-05)。R の haven・
+foreign・readxl と同じように読む: ファイルの中身 (ArrayBuffer。ブラウザでも動くように) から、値ラベル・変数ラベルつきの
+データフレームを返す。新しい入口 (`/io` など) にして、ほかの分野の大きさを増やさない。2 つの版で: 先に仕様が公開された形式
+(CSV・TSV (`read.csv` の型の変換)、Stata の `.dta` (102〜119)、SPSS の `.sav`・`.zsav`・`.por`、SAS transport の `.xpt`)、
+次に SAS の `.sas7bdat` (移植元は ReadStat、MIT) と Excel の `.xlsx`。haven・readxl が書いたファイルと公開のファイルで照合
+する。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
 `glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
 `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。
 

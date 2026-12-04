@@ -107,7 +107,11 @@ mgcv は入っている。pscl・mmrm・glmmTMB・drc は入っていない) か
      この設計の 7 節から始める。** 作業ブランチ `dev/check-1.35.1`、実験 `fuzz1351-*`。
 0.5 **(ユーザーの決定 2026-12-05) 1.35.1 の次は、分類とクラスタリング** (simple-statistics の範囲: cluster::silhouette、
    classInt::classIntervals、e1071::naiveBayes と predict、Ckmeans.1d.dp (イメージにない、足すか要相談)。パーセプトロンは対象外)。
-   下の 1〜4 (glm.nb・nlme・boot・mgcv) より先。ROADMAP の Next に記載。版の番号は下の 1〜4 を 1 つずつ繰り下げる。
+   下の 1〜4 (glm.nb・nlme・boot・mgcv) より先。ROADMAP の Next に記載。
+0.7 **(同) その次にデータファイルの読み込み** (haven・foreign・readxl の範囲、2 版: 公開仕様の CSV・dta・sav/zsav/por・xpt →
+   sas7bdat (ReadStat、MIT) と xlsx)。ArrayBuffer から値ラベルつきのデータフレーム、新しい入口 `/io` など。設計の論点 (ラベルの
+   持ち方、SPSS のユーザー欠測、日付の型) は始める前にユーザーと。参照のイメージに haven・readxl があるかを確かめる。
+   版の番号は下の 1〜4 を繰り下げる。
 1. **1.36.0 計数データの回帰**: MASS の `glm.nb` (θ の最尤推定、anova・summary・predict、emmeans の対応)、`negative.binomial(θ)`
    の族の glm、lme4 の `glmer.nb`。ゼロ過剰・ハードル (pscl) はイメージに足すかをユーザーと決める。
 2. **1.37.0 相関のある誤差と反復測定**: nlme の `gls` と `lme` (相関の構造 corCompSymm・corAR1・corSymm・corExp など、分散の

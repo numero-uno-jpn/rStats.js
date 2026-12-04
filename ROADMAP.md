@@ -88,7 +88,13 @@ Candidates, in this order (the user, 2026-12-05): first **classification and clu
 intervals), a naive Bayes classifier with its predictions (`e1071::naiveBayes`, `predict`: Gaussian for numbers, counts
 with Laplace smoothing for categories) and optimal one-dimensional k-means (`Ckmeans.1d.dp`, which is not in the
 reference image yet: whether to add it is to be decided; without it the function cannot be compared with R). About 6 to
-8 functions, one version. simple-statistics' perceptron is left out (see Out of scope). After it, the candidates of the plan of 2026-12-04:
+8 functions, one version. simple-statistics' perceptron is left out (see Out of scope). Second, **reading data files** (the user, 2026-12-05), as R's
+haven, foreign and readxl read them: the file's bytes (an ArrayBuffer, so that it works in browsers) to a data frame
+with the value and variable labels, in a new entry point (`/io` or similar) so that the other areas do not grow; in two
+versions: first the formats with published specifications (CSV and TSV with `read.csv`'s type conversion, Stata `.dta`
+102 to 119, SPSS `.sav`, `.zsav` and `.por`, SAS transport `.xpt`), then SAS `.sas7bdat` (ReadStat, MIT, as the
+source) and Excel `.xlsx`. Compared with haven and readxl on files that they write or that are published. After them,
+the candidates of the plan of 2026-12-04:
 count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
 (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
 their order among themselves not decided.
