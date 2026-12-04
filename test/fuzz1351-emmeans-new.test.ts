@@ -323,5 +323,5 @@ describe("the emmeans options of 1.35.0 on covering arrays (fuzz1351-emmeans-new
   it("agrees with R on every case but the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     expect(Object.keys(counts).sort()).toEqual(Object.keys(CALLS).sort());
-  }, 1_200_000);
+  });
 });

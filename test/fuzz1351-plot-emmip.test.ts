@@ -163,5 +163,5 @@ describe("fuzz1351-plot-emmip: emmipData on covering arrays", () => {
   it("matches R on every case", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     expect(Object.keys(counts).sort()).toEqual(Object.keys(CALLS).sort());
-  }, 1_200_000);
+  });
 });

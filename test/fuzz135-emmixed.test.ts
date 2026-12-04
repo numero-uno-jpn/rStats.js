@@ -18,7 +18,7 @@ import {
 import { contrast, emmeans, emmSummary, emtrends, jointTests, pairs, regrid, type EmmGrid, type EmmSummary } from "../src/entries/emmeans.js";
 import type { DataFrame } from "../src/models/modelFrame.js";
 import { setWarningHandler } from "../src/index.js";
-import { camelOptions, checkFuzz, fuzzCases, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+import { camelOptions, checkFuzz, fuzzCases, nums, onceEach, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import { compareCall, type CompareOptions, type Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz135-emmixed";
@@ -134,7 +134,8 @@ const uniq = (...ws: readonly (readonly string[])[]): string[] => [...new Set(ws
  */
 const JOINT_TOL = { fieldTol: { "F.ratio": 5.0001e-4, Chisq: 3.0001e-3, df2: 5.0001e-3 } };
 
-const CALLS: Record<string, FuzzCall> = {
+// (each case computed once: the known differences below compare a differing case again, onceEach)
+const CALLS: Record<string, FuzzCall> = onceEach({
   "emmeans.lm": { call: (i, o: Opts) => table(emmSummary(emmOf(fitLm(i), o), sumOptions(o.summary))) },
   "contrast.lm": { call: (i, o: Opts) => table(emmSummary(contrastOf(emmOf(fitLm(i), o), o), sumOptions(o.summary))) },
   "emmeans.glm": { call: (i, o: Opts) => table(emmSummary(emmOf(fitGlm(i), o), sumOptions(o.summary))) },
@@ -263,7 +264,7 @@ const CALLS: Record<string, FuzzCall> = {
       return { ...table(emmSummary(e, sumOptions(o.summary))), theta: f.theta, deviance: f.deviance, logLik: f.logLik };
     },
   },
-};
+});
 
 // ---- the known differences ----
 // The conditions look at the case (R's value or error), at which fields differ, and at rStats.js's fit of it (its
@@ -451,5 +452,5 @@ describe("emmeans and the mixed models on random data, formulas and options (fuz
       setWarningHandler(null);
       writeFileSync(`${process.env.FUZZ_DUMP}/${EXP}-known.json`, JSON.stringify(by, null, 1));
     }
-  }, 600_000);
+  });
 });

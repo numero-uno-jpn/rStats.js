@@ -299,6 +299,10 @@ const KNOWN: KnownFuzz[] = [
   { fn: "residuals.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "predict.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "anova.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
+  // (influence.glm #1540, gaussian inverse link on y near 1e-8: was taken by SEP_REASON until 1.35.1 P3/p3l, when glm's
+  // separation test took the inverse link's eta, near 1e8 here, as unitless (BUG-reg-14; R's glm gives no such warning:
+  // experiments/check1351-p3l-fixes1.json, glm))
+  { fn: "influence.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "glm", when: (c) => rNums(c, "aic")[0] === Infinity, reason: "D0101: the gaussian AIC with rows of weight 0: R Inf" },
   { fn: "glm", when: (c) => rValue(c).df === 0, reason: "D0975: no residual degrees of freedom: the deviance is rounding residue, and the AIC of Gamma and inverse.gaussian takes its logarithm" },
   { fn: "glm", when: glmIs((g) => g.zeroWeight), reason: "D0090: a working weight below the range of the doubles is 0 in rStats.js (\"observations with zero weight not used for calculating dispersion\"); R clamps mu.eta at eps" },

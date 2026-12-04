@@ -290,9 +290,12 @@ export function thetaColumnExponents(s: MixedModelStructure): { theta: number[];
  * the units of the given Z: a column of x times 1e6 (or 1e-5) made θ of the slope 1e-6 (1e5) and the minimisation, whose
  * steps and tolerances do not tell the elements apart, failed (issue #11; lme4 stops elsewhere with a warning)
  */
-function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion): number[] {
+function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion, extraStart?: readonly number[]): number[] {
   const e = thetaColumnExponents(s);
-  if (e.z.every((v) => v === 0)) return minimiseCriterion(s, reml, criterion).theta;
+  if (e.z.every((v) => v === 0)) {
+    const first = minimiseCriterion(s, reml, criterion);
+    return (extraStart === undefined ? first : fromExtraStart(first, () => minimiseCriterion(s, reml, criterion, extraStart))).theta;
+  }
   // (both Z and the terms' left-hand side matrices, from which the criterion forms its products)
   const scaled: MixedModelStructure = {
     ...s,
@@ -312,7 +315,22 @@ function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterio
       // (the first minimiser stands)
     }
   }
+  if (extraStart !== undefined) best = fromExtraStart(best, () => minimiseCriterion(scaled, reml, criterion, extraStart.map((v, k) => ldexp(v, e.theta[k]!))));
   return best.theta.map((v, k) => ldexp(v, -e.theta[k]!));
+}
+
+/**
+ * The minimisation from a further start (internal: confintLmer's ML refit of a REML fit starts there from the REML
+ * estimate too, 1.35.1 P3j): kept where its criterion is clearly lower than the first one's, as the restarts above; a
+ * failure there leaves the first
+ */
+function fromExtraStart(first: { theta: number[]; f: number }, other: () => { theta: number[]; f: number }): { theta: number[]; f: number } {
+  try {
+    const o = other();
+    return o.f < first.f - 1e-8 * Math.max(1, Math.abs(first.f)) ? o : first;
+  } catch {
+    return first;
+  }
 }
 
 function minimiseCriterion(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion, start?: readonly number[]): { theta: number[]; f: number } {
@@ -486,9 +504,10 @@ function minimisationColumns(x: readonly (readonly number[])[], p: number): numb
 
 /**
  * {@link lmer} with the criterion and its gradient given (internal: not exported from the package). The regression
- * test of the sparse computation fits with the dense reference implementation through it.
+ * test of the sparse computation fits with the dense reference implementation through it. `extraStart`: θ from which
+ * the criterion is minimised too, the lower minimum kept (confintLmer's ML refit of a REML fit, from the REML θ̂).
  */
-export function lmerWithCriterion(formula: string, data: DataFrame, options: LmerOptions | undefined, criterion: MixedCriterion): LmerResult {
+export function lmerWithCriterion(formula: string, data: DataFrame, options: LmerOptions | undefined, criterion: MixedCriterion, extraStart?: readonly number[]): LmerResult {
   const given = options ?? {};
   const reml = logicalOption(given.REML, true);
   options = { ...given, REML: reml };
@@ -527,7 +546,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   // BUG-emmixed-6: lme4 fits). θ is then minimised with X replaced by an orthonormal basis Q of its columns (X = Q R): the
   // profiled ML deviance depends on X through its column space only and the REML criterion shifts by the constant
   // log det(R'R), so the minimiser is the same. The results below are computed at θ̂ with X itself
-  const theta = minimiseCriterionScaled({ ...sScaled, x: minimisationColumns(sScaled.x, p) }, reml, criterion);
+  const theta = minimiseCriterionScaled({ ...sScaled, x: minimisationColumns(sScaled.x, p) }, reml, criterion, extraStart);
   // A response fitted exactly by the fixed and the random effects (each group's points on lines of a common slope, say):
   // the criterion tends to -Infinity as theta grows and sigma to 0, so there is no estimate. lme4 moves towards it
   // and stops with a convergence warning (which depends on the case); the minimiser here could stop at theta 0 without

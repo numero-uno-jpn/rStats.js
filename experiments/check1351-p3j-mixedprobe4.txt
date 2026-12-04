@@ -1,0 +1,22 @@
+Warning message:
+Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+boundary (singular) fit: see help('isSingular')
+Warning message:
+Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+lme4 REML: theta 74.5217882881884 sigma 0.81050216477234 fixef 347.613558971244 -53975253.9663225 
+lme4 ML: theta 2.88276113777344e-08 sigma 25.6751770093216 fixef 176.919699999999 -26581663.7439999 deviance 46.6446318322422 
+ML criterion at theta 0 : 46.6446318322422 
+ML criterion at theta 0.01 : 46.6446966245738 
+ML criterion at theta 0.1 : 46.6511274687517 
+ML criterion at theta 1 : 47.0886970169743 
+ML criterion at theta 10 : 42.7199864497974 
+ML criterion at theta 74.52 : 36.7874642355646 
+ML criterion at theta 100 : 36.7939991286513 
+ML criterion at theta 1000 : 46.9273536742591 
+profile of lme4's ML fit
+Error in h(simpleError(msg, call)) : 
+  error in evaluating the argument 'x' in selecting a method for function 'print': profiling detected new, lower deviance (deviance diff = 3.73, tolerance = 1e-09)
+Calls: print
+Execution halted

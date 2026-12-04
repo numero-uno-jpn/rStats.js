@@ -74,6 +74,32 @@ export interface FuzzCall {
   keepStrings?: boolean;
 }
 
+/**
+ * The calls of a table, each computed once per case (by its input object) and then giving the same result, or throwing
+ * the same error, again: for a test whose known differences call the table again for a case that differs (1.35.1 P3i;
+ * those second computations took a third of fuzz135-emmixed's time). Only for deterministic calls (a call that draws
+ * random numbers sets its seed itself), called with the case's own options.
+ */
+export function onceEach(calls: Record<string, FuzzCall>): Record<string, FuzzCall> {
+  return Object.fromEntries(Object.entries(calls).map(([fn, f]) => {
+    const done = new WeakMap<object, { value: Fields } | { thrown: unknown }>();
+    const call: FuzzCall["call"] = (input, opts) => {
+      let h = done.get(input);
+      if (h === undefined) {
+        try {
+          h = { value: f.call(input, opts) };
+        } catch (e) {
+          h = { thrown: e };
+        }
+        done.set(input, h);
+      }
+      if ("thrown" in h) throw h.thrown;
+      return h.value;
+    };
+    return [fn, { ...f, call }];
+  }));
+}
+
 /** A known difference: the cases it covers and why they differ. */
 export interface KnownFuzz {
   fn: string;
@@ -303,14 +329,56 @@ function compareRelative(r: RCall, call: () => Fields, relTol: number, options: 
   return bad;
 }
 
+/**
+ * A part of an experiment's comparison (1.35.1 P3j): the comparison of an experiment split over several test files to
+ * keep each under the test timeout. The parts of an experiment take every case exactly once (checkFuzzParts), and each
+ * known difference is checked for staleness in exactly one part, its owner (in the other parts it is optional).
+ */
+export interface FuzzPart {
+  name: string;
+  /** The functions (case names) of the part */
+  fns: readonly string[];
+  /** The cases of those functions that the part takes */
+  select: (c: FuzzCase) => boolean;
+}
+const inFuzzPart = (p: FuzzPart, c: FuzzCase): boolean => p.fns.includes(c.fn) && p.select(c);
+
+/** checkFuzz on one part of an experiment (its calls and known differences; `owner` names a known difference's part) */
+export function checkFuzzPart(experiment: string, calls: Record<string, FuzzCall>, known: readonly KnownFuzz[], parts: readonly FuzzPart[], name: string, owner: (k: KnownFuzz) => string): Record<string, number> {
+  const part = parts.find((p) => p.name === name);
+  if (part === undefined) throw new Error(`${experiment}: no part ${name}`);
+  const own = Object.fromEntries(part.fns.map((fn) => [fn, calls[fn]!]));
+  const ks = known.filter((k) => part.fns.includes(k.fn)).map((k) => (owner(k) === name ? k : { ...k, optional: true }));
+  return checkFuzz(experiment, own, ks, { name, select: (c) => inFuzzPart(part, c) });
+}
+
+/**
+ * Checks the split of an experiment into parts: every case in exactly one part, every part with a case, the parts'
+ * functions those of the calls, and every known difference owned by a part of its function.
+ */
+export function checkFuzzParts(experiment: string, calls: Record<string, FuzzCall>, known: readonly KnownFuzz[], parts: readonly FuzzPart[], owner: (k: KnownFuzz) => string): void {
+  const counts = new Map<string, number>();
+  fuzzCases(experiment).forEach((c, i) => {
+    const names = parts.filter((p) => inFuzzPart(p, c)).map((p) => p.name);
+    expect(names, label(c, i)).toHaveLength(1);
+    counts.set(names[0]!, (counts.get(names[0]!) ?? 0) + 1);
+  });
+  for (const p of parts) expect(counts.get(p.name) ?? 0, p.name).toBeGreaterThan(0);
+  expect(new Set(parts.flatMap((p) => p.fns))).toEqual(new Set(Object.keys(calls)));
+  for (const k of known) expect(parts.find((p) => p.name === owner(k))?.fns ?? [], k.reason).toContain(k.fn);
+}
+
 /** A short label of a case for the failure messages. */
 export const label = (c: FuzzCase, i: number): string => `${c.fn}#${i} ${JSON.stringify(c.opts)}`;
 
 /**
  * Compares every case of the experiment with its rStats.js call; the differing cases must be exactly the known ones.
  * Returns the number of cases compared per function (for a check that every function of the table was reached).
+ * With `part`, only the cases its `select` accepts are compared (an experiment whose comparison is split over several
+ * test files to keep each under the test timeout, 1.35.1 P3j); the cases keep their indices in the experiment, and
+ * the summary of FUZZ_SUMMARY is that of "<experiment>.<part name>".
  */
-export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, known: readonly KnownFuzz[] = []): Record<string, number> {
+export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, known: readonly KnownFuzz[] = [], part?: { name: string; select: (c: FuzzCase) => boolean }): Record<string, number> {
   // the oracle runs the copy oracle/_<name>.R: it must be the experiment as written (not for the cases of
   // FUZZ_CASES_FILE, the candidates of scripts/fuzz-shrink.mjs, nor for a sample without a fixture: fuzz1351-smoke)
   const src = (path: string): string => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -328,6 +396,7 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
     const kinds = new Map<string, FuzzKind>();
     const cases = fuzzCases(experiment);
     cases.forEach((c, i) => {
+      if (part !== undefined && !part.select(c)) return;
       const f = calls[c.fn];
       if (f === undefined) throw new Error(`${experiment}: no rStats.js call for ${c.fn}`);
       counts[c.fn] = (counts[c.fn] ?? 0) + 1;
@@ -363,7 +432,7 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
         }
       }
     });
-    if (process.env.FUZZ_SUMMARY) writeSummary(experiment, kinds, cases.length);
+    if (process.env.FUZZ_SUMMARY) writeSummary(part === undefined ? experiment : `${experiment}.${part.name}`, kinds, part === undefined ? cases.length : cases.filter(part.select).length);
     const stale = known.filter((k) => !used.has(k) && k.optional !== true).map((k) => `${k.fn}: ${k.reason}`);
     // FUZZ_DUMP=<dir>: the differing cases of each experiment written out for the triage (<dir>/<experiment>.json)
     if (process.env.FUZZ_DUMP) writeFileSync(`${process.env.FUZZ_DUMP}/${experiment}.json`, JSON.stringify({ unexpected, stale }, null, 1));

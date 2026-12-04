@@ -240,63 +240,83 @@ function indicatorsHold(c: number[][], a: number[], b: number[], free: number[],
   return true;
 }
 
-/** The point of upperTail's interval (a scratch value, so that the integrand allocates nothing) */
-const UPPER_Z = new Float64Array(1);
-/** P(lo < Z < hi) from the upper tails, with the point at u of the interval in UPPER_Z */
-function upperTail(lo: number, hi: number, u: number): number {
-  const ph = hi === Infinity ? 0 : pnorm1(hi, 0, 1, false, false);
-  const du = pnorm1(lo, 0, 1, false, false) - ph;
-  if (du > 0) UPPER_Z[0] = qnorm1(ph + (1 - u) * du, 0, 1, false, false);
-  return du;
-}
+/**
+ * The interval of a free variable given the earlier ones (a scratch triple, so that the integrand allocates nothing):
+ * its kind (EMPTY: probability 0; UPPER: P(lo < Z < hi) as the difference of the upper tails, base the upper tail at
+ * hi; LOWER: as the difference of the lower tails, base the lower tail at lo), base and width (the probability).
+ */
+const INTERVAL = new Float64Array(3);
+const EMPTY = 0;
+const UPPER = 1;
+const LOWER = 2;
 
-/** The integrand at one point of the unit cube; `scaleS` the χ factor of the t (1 for the normal) */
-function integrand(c: number[][], a: number[], b: number[], plan: Plan, w: Float64Array, offset: number, scaleS: number, z: Float64Array): number {
-  let f = 1;
-  const { free, attached, indicators } = plan;
-  for (let jj = 0; jj < free.length; jj++) {
-    const i = free[jj]!;
-    let mu = 0;
-    for (let l = 0; l < jj; l++) mu += c[i]![free[l]!]! * z[l]!;
-    const cii = c[i]![i]!;
-    let lo = (a[i]! * scaleS - mu) / cii;
-    let hi = (b[i]! * scaleS - mu) / cii;
-    for (const r of attached[jj]!) {
-      let m = 0;
-      for (let l = 0; l < jj; l++) m += c[r]![free[l]!]! * z[l]!;
-      const cr = c[r]![i]!;
-      let l1 = (a[r]! * scaleS - m) / cr;
-      let h1 = (b[r]! * scaleS - m) / cr;
-      if (cr < 0) [l1, h1] = [h1, l1];
-      if (l1 > lo) lo = l1;
-      if (h1 < hi) hi = h1;
-    }
-    if (!(hi > lo)) return 0;
-    // the interval in the upper half: the upper tails' difference, which keeps its digits (Phi(b) - Phi(a) for a =
-    // 7.98 lost 5 % of 7.4e-16, 1.35.1 P3e); likewise where both limits are deep in one tail (below)
-    if (lo > 0) {
-      const du = upperTail(lo, hi, w[offset + jj]!);
-      if (!(du > 0)) return 0;
-      f *= du;
-      z[jj] = UPPER_Z[0]!;
-      if (!indicatorsHold(c, a, b, free, indicators[jj]!, jj, scaleS, z)) return 0;
-      continue;
-    }
+/** The interval of free variable jj (its limits and those of the rows attached to it) into INTERVAL */
+function intervalOf(c: number[][], a: number[], b: number[], plan: Plan, jj: number, scaleS: number, z: Float64Array): void {
+  const { free, attached } = plan;
+  const i = free[jj]!;
+  let mu = 0;
+  for (let l = 0; l < jj; l++) mu += c[i]![free[l]!]! * z[l]!;
+  const cii = c[i]![i]!;
+  let lo = (a[i]! * scaleS - mu) / cii;
+  let hi = (b[i]! * scaleS - mu) / cii;
+  for (const r of attached[jj]!) {
+    let m = 0;
+    for (let l = 0; l < jj; l++) m += c[r]![free[l]!]! * z[l]!;
+    const cr = c[r]![i]!;
+    let l1 = (a[r]! * scaleS - m) / cr;
+    let h1 = (b[r]! * scaleS - m) / cr;
+    if (cr < 0) [l1, h1] = [h1, l1];
+    if (l1 > lo) lo = l1;
+    if (h1 < hi) hi = h1;
+  }
+  INTERVAL[0] = EMPTY;
+  if (!(hi > lo)) return;
+  // the interval in the upper half: the upper tails' difference, which keeps its digits (Phi(b) - Phi(a) for a =
+  // 7.98 lost 5 % of 7.4e-16, 1.35.1 P3e); likewise where both limits are deep in one tail (below)
+  if (!(lo > 0)) {
     const d = lo === -Infinity ? 0 : pnorm1(lo, 0, 1, true, false);
     const e = hi === -Infinity ? 0 : hi === Infinity ? 1 : pnorm1(hi, 0, 1, true, false);
     const de = e - d;
-    if (!(de > 0)) {
-      const du = upperTail(lo, hi, w[offset + jj]!);
-      if (!(du > 0)) return 0;
-      f *= du;
-      z[jj] = UPPER_Z[0]!;
-      if (!indicatorsHold(c, a, b, free, indicators[jj]!, jj, scaleS, z)) return 0;
-      continue;
+    if (de > 0) {
+      INTERVAL[0] = LOWER;
+      INTERVAL[1] = d;
+      INTERVAL[2] = de;
+      return;
     }
-    f *= de;
+  }
+  const ph = hi === Infinity ? 0 : pnorm1(hi, 0, 1, false, false);
+  const du = pnorm1(lo, 0, 1, false, false) - ph;
+  if (!(du > 0)) return;
+  INTERVAL[0] = UPPER;
+  INTERVAL[1] = ph;
+  INTERVAL[2] = du;
+}
+
+/**
+ * The integrand at one point of the unit cube; `scaleS` the χ factor of the t (1 for the normal). `first`: the first
+ * free variable's interval where it is the same at every point (the normal: no χ factor and no earlier variables).
+ */
+function integrand(c: number[][], a: number[], b: number[], plan: Plan, w: Float64Array, offset: number, scaleS: number, z: Float64Array, first?: Float64Array): number {
+  let f = 1;
+  const { free, indicators } = plan;
+  const last = free.length - 1;
+  for (let jj = 0; jj <= last; jj++) {
+    const iv = jj === 0 && first !== undefined ? first : (intervalOf(c, a, b, plan, jj, scaleS, z), INTERVAL);
+    const kind = iv[0]!;
+    if (kind === EMPTY) return 0;
+    const base = iv[1]!;
+    const width = iv[2]!;
+    f *= width;
+    // (the last variable's point is used only by the rows it determines: without them its quantile is not computed,
+    // which leaves the value as it was and saves a third of the work in two dimensions)
+    if (jj === last && indicators[jj]!.length === 0) break;
     const u = w[offset + jj]!;
-    const q = d + u * de;
-    z[jj] = q > 0.5 ? qnorm1(Math.max(1 - q, 1e-300), 0, 1, false, false) : qnorm1(Math.max(q, 1e-300), 0, 1, true, false);
+    if (kind === UPPER) {
+      z[jj] = qnorm1(base + (1 - u) * width, 0, 1, false, false);
+    } else {
+      const q = base + u * width;
+      z[jj] = q > 0.5 ? qnorm1(Math.max(1 - q, 1e-300), 0, 1, false, false) : qnorm1(Math.max(q, 1e-300), 0, 1, true, false);
+    }
     if (!indicatorsHold(c, a, b, free, indicators[jj]!, jj, scaleS, z)) return 0;
   }
   return f;
@@ -367,6 +387,12 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
   const comp = new Float64Array(SHIFTS);
   const point = new Float64Array(dims);
   const z = new Float64Array(k);
+  // (the normal's first interval is the same at every point: computed once, the same bits as per point)
+  let first: Float64Array | undefined;
+  if (!t) {
+    intervalOf(c, a, b, plan, 0, 1, z);
+    first = INTERVAL.slice();
+  }
   let n = 0;
   let N = Math.min(512, maxpts);
   let value = NaN;
@@ -386,7 +412,7 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
           scaleS = chi!(u);
           offset = 1;
         }
-        const y = integrand(c, a, b, plan, point, offset, scaleS, z) - comp[r]!;
+        const y = integrand(c, a, b, plan, point, offset, scaleS, z, first) - comp[r]!;
         const tt = s + y;
         comp[r] = tt - s - y;
         s = tt;
@@ -547,6 +573,11 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
       ghi = g(hi);
     }
   }
+  // (the Illinois rule proper: the kept end's value is halved only when the same end is kept twice in a row; halving it
+  // at every step, as the rough search above, also halved the value just computed when the ends alternate, and the
+  // root took about 22 evaluations of the full number of points, each step only halving the residual, where it now
+  // takes about 8; 1.35.1 P3i, the root to the same 1e-10)
+  let kept = 0;
   for (let it = 0; it < 100 && hi - lo > 1e-10 * Math.max(1, Math.abs(hi)); it++) {
     let m = hi - (ghi * (hi - lo)) / (ghi - glo);
     if (!(m > lo && m < hi)) m = 0.5 * (lo + hi);
@@ -555,11 +586,13 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
     if ((gm < 0) === (glo < 0)) {
       lo = m;
       glo = gm;
-      ghi /= 2;
+      if (kept === 1) ghi /= 2;
+      kept = 1;
     } else {
       hi = m;
       ghi = gm;
-      glo /= 2;
+      if (kept === -1) glo /= 2;
+      kept = -1;
     }
   }
   return 0.5 * (lo + hi);

@@ -190,6 +190,26 @@
       "fn": "mleProfile",
       "axis": "na",
       "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
+    },
+    {
+      "fn": "glmnet",
+      "axis": "na",
+      "reason": "glmnet refuses a missing value in x (R: \"x has missing values; consider using makeX() to impute them\"; rStats.js throws too): the first run of experiments/fuzz1351-regression-glmnet.R had it on half its rows of glmnet and cv.glmnet, every one an error, which hid the other factors of those rows (1.35.1 P3, p3l)"
+    },
+    {
+      "fn": "cvGlmnet",
+      "axis": "na",
+      "reason": "glmnet refuses a missing value in x (R: \"x has missing values; consider using makeX() to impute them\"; rStats.js throws too): the first run of experiments/fuzz1351-regression-glmnet.R had it on half its rows of glmnet and cv.glmnet, every one an error, which hid the other factors of those rows (1.35.1 P3, p3l)"
+    },
+    {
+      "fn": "glmnetCoef",
+      "axis": "na",
+      "reason": "glmnet refuses a missing value in x (R: \"x has missing values; consider using makeX() to impute them\"; rStats.js throws too): the first run of experiments/fuzz1351-regression-glmnet.R had it on half its rows of glmnet and cv.glmnet, every one an error, which hid the other factors of those rows (1.35.1 P3, p3l)"
+    },
+    {
+      "fn": "glmnetPredict",
+      "axis": "na",
+      "reason": "glmnet refuses a missing value in x (R: \"x has missing values; consider using makeX() to impute them\"; rStats.js throws too): the first run of experiments/fuzz1351-regression-glmnet.R had it on half its rows of glmnet and cv.glmnet, every one an error, which hid the other factors of those rows (1.35.1 P3, p3l)"
     }
   ],
   "combos": [
