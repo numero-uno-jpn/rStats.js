@@ -30,12 +30,36 @@
    "cases": 1910
   },
   {
+   "experiment": "fuzz1351-emmeans-new",
+   "cases": 992
+  },
+  {
+   "experiment": "fuzz1351-mixed-new",
+   "cases": 862
+  },
+  {
+   "experiment": "fuzz1351-tests-agree",
+   "cases": 844
+  },
+  {
    "experiment": "fuzz1351-tests-boottost",
-   "cases": 431
+   "cases": 437
+  },
+  {
+   "experiment": "fuzz1351-tests-cicoords",
+   "cases": 79
+  },
+  {
+   "experiment": "fuzz1351-tests-meta",
+   "cases": 821
+  },
+  {
+   "experiment": "fuzz1351-tests-metamv",
+   "cases": 587
   },
   {
    "experiment": "fuzz1351-tests-pilot",
-   "cases": 297
+   "cases": 303
   },
   {
    "experiment": "fuzz1351-tests-power",
@@ -43,7 +67,7 @@
   },
   {
    "experiment": "fuzz1351-tests-roc",
-   "cases": 332
+   "cases": 338
   },
   {
    "experiment": "fuzz1351-tests-surv",
@@ -56,16 +80,16 @@
  ],
  "totals": {
   "functions": 805,
-  "uncoveredFunctions": 567,
+  "uncoveredFunctions": 550,
   "keys": 2880,
-  "uncoveredKeys": 2175,
+  "uncoveredKeys": 2011,
   "values": 1895,
-  "uncoveredValues": 1392,
-  "pairs": 647329,
-  "uncoveredPairs": 564506,
-  "triples": 230347,
-  "uncoveredTriples": 212548,
-  "axisGaps": 8475,
+  "uncoveredValues": 1286,
+  "pairs": 641450,
+  "uncoveredPairs": 530705,
+  "triples": 219905,
+  "uncoveredTriples": 191995,
+  "axisGaps": 8246,
   "functionsWithAxisGaps": 797
  },
  "areas": {
@@ -113,16 +137,16 @@
   },
   "emmeans": {
    "functions": 12,
-   "uncoveredFunctions": 5,
+   "uncoveredFunctions": 2,
    "keys": 139,
-   "uncoveredKeys": 120,
+   "uncoveredKeys": 89,
    "values": 182,
-   "uncoveredValues": 160,
+   "uncoveredValues": 145,
    "pairs": 37666,
-   "uncoveredPairs": 34309,
+   "uncoveredPairs": 26940,
    "triples": 34842,
-   "uncoveredTriples": 34778,
-   "axisGaps": 134,
+   "uncoveredTriples": 33995,
+   "axisGaps": 56,
    "functionsWithAxisGaps": 12
   },
   "linalg": {
@@ -141,21 +165,21 @@
   },
   "mixed": {
    "functions": 22,
-   "uncoveredFunctions": 16,
+   "uncoveredFunctions": 11,
    "keys": 93,
-   "uncoveredKeys": 80,
+   "uncoveredKeys": 40,
    "values": 49,
-   "uncoveredValues": 37,
-   "pairs": 19247,
-   "uncoveredPairs": 17585,
-   "triples": 7900,
-   "uncoveredTriples": 7516,
-   "axisGaps": 257,
+   "uncoveredValues": 27,
+   "pairs": 18086,
+   "uncoveredPairs": 11463,
+   "triples": 7642,
+   "uncoveredTriples": 5639,
+   "axisGaps": 193,
    "functionsWithAxisGaps": 22
   },
   "multivariate": {
    "functions": 25,
-   "uncoveredFunctions": 22,
+   "uncoveredFunctions": 21,
    "keys": 71,
    "uncoveredKeys": 67,
    "values": 16,
@@ -183,16 +207,16 @@
   },
   "plot": {
    "functions": 2,
-   "uncoveredFunctions": 2,
+   "uncoveredFunctions": 1,
    "keys": 28,
-   "uncoveredKeys": 28,
+   "uncoveredKeys": 22,
    "values": 31,
-   "uncoveredValues": 31,
-   "pairs": 7585,
-   "uncoveredPairs": 7585,
+   "uncoveredValues": 29,
+   "pairs": 7471,
+   "uncoveredPairs": 6791,
    "triples": 0,
    "uncoveredTriples": 0,
-   "axisGaps": 27,
+   "axisGaps": 16,
    "functionsWithAxisGaps": 2
   },
   "regression": {
@@ -239,16 +263,16 @@
   },
   "tests": {
    "functions": 261,
-   "uncoveredFunctions": 157,
+   "uncoveredFunctions": 150,
    "keys": 1132,
-   "uncoveredKeys": 727,
+   "uncoveredKeys": 640,
    "values": 1007,
-   "uncoveredValues": 602,
-   "pairs": 233065,
-   "uncoveredPairs": 184785,
-   "triples": 80919,
-   "uncoveredTriples": 68081,
-   "axisGaps": 2608,
+   "uncoveredValues": 523,
+   "pairs": 228461,
+   "uncoveredPairs": 165269,
+   "triples": 70735,
+   "uncoveredTriples": 50188,
+   "axisGaps": 2532,
    "functionsWithAxisGaps": 253
   },
   "timeseries": {
@@ -288,6 +312,12 @@
  "unmatchedOptions": {},
  "unmatchedValues": {
   "coxph: coxph/ties=exact": 70,
+  "mcreg: mcreg/methodReg=OLS": 3,
+  "mcreg: mcreg/methodCi=exact": 3,
+  "mcreg: mcreg/methodBootstrapCi=normal": 3,
+  "mcreg: mcreg/slopeMeasure=degree": 3,
+  "ci.coords: ciCoords/bestMethod=nearest": 3,
+  "ci.coords: ciCoords/bestPolicy=first": 3,
   "gsdesign.normal: gsdesignNormal/alternative=x": 5,
   "gsdesign.binomial: gsdesignBinomial/alternative=x": 5,
   "gsdesign.survival: gsdesignSurvival/alternative=x": 5,
@@ -296,9 +326,7 @@
   "wilcox_TOST: wilcoxTOST/ses=x": 3
  },
  "unmatchedLevels": {
-  "coxph: ties=\"exact\"": 70,
-  "bootTTOST: R=0": 3,
-  "rocTest: bootN=0": 3
+  "coxph: ties=\"exact\"": 70
  },
  "exemptReached": [],
  "factorFiles": [],
@@ -400,11 +428,8 @@
    "sampleInt",
    "setRandomSeed",
    "setSeed",
-   "emmConfint",
    "emmprep",
-   "emmTest",
    "kenwardRoger",
-   "refGrid",
    "add",
    "backsolve",
    "cbind",
@@ -446,13 +471,10 @@
    "svd",
    "t",
    "tcrossprod",
-   "bootMerGlmer",
-   "bootMerLmer",
    "clmm",
    "clmmAnova",
    "clmmSummary",
    "clmmVcov",
-   "confintGlmer",
    "coxme",
    "coxmeAnova",
    "coxmePredict",
@@ -460,8 +482,6 @@
    "glmerPredict",
    "glmerSummary",
    "lmerContest",
-   "simulateGlmer",
-   "simulateLmer",
    "asDist",
    "ca",
    "caCoord",
@@ -476,7 +496,6 @@
    "lda",
    "ldaPredict",
    "mahalanobis",
-   "manova",
    "manovaSummary",
    "mjca",
    "princompPredict",
@@ -503,7 +522,6 @@
    "splinefunH",
    "uniroot",
    "emmipData",
-   "emmPlotData",
    "alias",
    "betareg",
    "betaregConfint",
@@ -642,7 +660,6 @@
    "boschlooTest",
    "brunnerMunzelTest",
    "ciAuc",
-   "ciCoords",
    "clogit",
    "cochranQTest",
    "coefci",
@@ -690,7 +707,6 @@
    "gTest",
    "hedgesG",
    "icc",
-   "ICC",
    "jonckheereTest",
    "kappa2",
    "kappamFleiss",
@@ -708,7 +724,6 @@
    "lmInfluenceMeasures",
    "manyOneUTest",
    "mauchlyTest",
-   "mcreg",
    "metapropGlmm",
    "metareg",
    "modelMatrix",
@@ -753,10 +768,7 @@
    "pwrTTest",
    "qgrubbs",
    "rfree1way",
-   "rmaGlmm",
-   "rmaMv",
    "rmst2",
-   "robustRma",
    "roc",
    "scheffePostHoc",
    "scheffeTest",
@@ -780,7 +792,6 @@
    "tTOST",
    "tukeyTest",
    "varRoc",
-   "vcalc",
    "vcovCL",
    "vcovHC",
    "williamsTest",
@@ -1944,19 +1955,7 @@
    ],
    [
     "emmConfint",
-    "level"
-   ],
-   [
-    "emmConfint",
-    "adjust"
-   ],
-   [
-    "emmConfint",
     "by"
-   ],
-   [
-    "emmConfint",
-    "type"
    ],
    [
     "emmConfint",
@@ -1977,18 +1976,6 @@
    [
     "emmConfint",
     "crossAdjust"
-   ],
-   [
-    "emmConfint",
-    "biasAdjust"
-   ],
-   [
-    "emmConfint",
-    "sigma"
-   ],
-   [
-    "emmeans",
-    "adjust"
    ],
    [
     "emmeans",
@@ -2016,10 +2003,6 @@
    ],
    [
     "emmeans",
-    "type"
-   ],
-   [
-    "emmeans",
     "multName"
    ],
    [
@@ -2036,19 +2019,7 @@
    ],
    [
     "emmeans",
-    "sigma"
-   ],
-   [
-    "emmeans",
-    "biasAdjust"
-   ],
-   [
-    "emmeans",
     "multLevs"
-   ],
-   [
-    "emmeans",
-    "counterfactuals"
    ],
    [
     "emmprep",
@@ -2087,14 +2058,6 @@
     "crossAdjust"
    ],
    [
-    "emmSummary",
-    "biasAdjust"
-   ],
-   [
-    "emmSummary",
-    "sigma"
-   ],
-   [
     "emmTest",
     "joint"
    ],
@@ -2112,35 +2075,11 @@
    ],
    [
     "emmTest",
-    "type"
-   ],
-   [
-    "emmTest",
-    "null"
-   ],
-   [
-    "emmTest",
-    "side"
-   ],
-   [
-    "emmTest",
-    "delta"
-   ],
-   [
-    "emmTest",
     "df"
    ],
    [
     "emmTest",
     "crossAdjust"
-   ],
-   [
-    "emmTest",
-    "biasAdjust"
-   ],
-   [
-    "emmTest",
-    "sigma"
    ],
    [
     "emtrends",
@@ -2176,14 +2115,6 @@
    ],
    [
     "emtrends",
-    "type"
-   ],
-   [
-    "emtrends",
-    "regrid"
-   ],
-   [
-    "emtrends",
     "multName"
    ],
    [
@@ -2200,14 +2131,6 @@
    ],
    [
     "emtrends",
-    "sigma"
-   ],
-   [
-    "emtrends",
-    "biasAdjust"
-   ],
-   [
-    "emtrends",
     "multLevs"
    ],
    [
@@ -2217,14 +2140,6 @@
    [
     "emtrends",
     "by"
-   ],
-   [
-    "emtrends",
-    "adjust"
-   ],
-   [
-    "jointTests",
-    "showconf"
    ],
    [
     "jointTests",
@@ -2352,10 +2267,6 @@
    ],
    [
     "refGrid",
-    "type"
-   ],
-   [
-    "refGrid",
     "regrid"
    ],
    [
@@ -2373,30 +2284,6 @@
    [
     "refGrid",
     "nesting"
-   ],
-   [
-    "refGrid",
-    "sigma"
-   ],
-   [
-    "refGrid",
-    "biasAdjust"
-   ],
-   [
-    "refGrid",
-    "multLevs"
-   ],
-   [
-    "refGrid",
-    "counterfactuals"
-   ],
-   [
-    "regrid",
-    "biasAdjust"
-   ],
-   [
-    "regrid",
-    "sigma"
    ],
    [
     "backsolve",
@@ -2587,38 +2474,6 @@
     "nv"
    ],
    [
-    "bootMerGlmer",
-    "nsim"
-   ],
-   [
-    "bootMerGlmer",
-    "seed"
-   ],
-   [
-    "bootMerGlmer",
-    "useU"
-   ],
-   [
-    "bootMerGlmer",
-    "reForm"
-   ],
-   [
-    "bootMerLmer",
-    "nsim"
-   ],
-   [
-    "bootMerLmer",
-    "seed"
-   ],
-   [
-    "bootMerLmer",
-    "useU"
-   ],
-   [
-    "bootMerLmer",
-    "reForm"
-   ],
-   [
     "clmm",
     "link"
    ],
@@ -2645,54 +2500,6 @@
    [
     "clmm",
     "levels"
-   ],
-   [
-    "confintGlmer",
-    "level"
-   ],
-   [
-    "confintGlmer",
-    "method"
-   ],
-   [
-    "confintGlmer",
-    "parm"
-   ],
-   [
-    "confintGlmer",
-    "signames"
-   ],
-   [
-    "confintGlmer",
-    "nsim"
-   ],
-   [
-    "confintGlmer",
-    "bootType"
-   ],
-   [
-    "confintGlmer",
-    "seed"
-   ],
-   [
-    "confintLmer",
-    "parm"
-   ],
-   [
-    "confintLmer",
-    "signames"
-   ],
-   [
-    "confintLmer",
-    "nsim"
-   ],
-   [
-    "confintLmer",
-    "bootType"
-   ],
-   [
-    "confintLmer",
-    "seed"
    ],
    [
     "coxme",
@@ -2825,86 +2632,6 @@
    [
     "lmerPredict",
     "type"
-   ],
-   [
-    "simulateGlmer",
-    "nsim"
-   ],
-   [
-    "simulateGlmer",
-    "seed"
-   ],
-   [
-    "simulateGlmer",
-    "useU"
-   ],
-   [
-    "simulateGlmer",
-    "reForm"
-   ],
-   [
-    "simulateGlmer",
-    "newdata"
-   ],
-   [
-    "simulateGlmer",
-    "newparams"
-   ],
-   [
-    "simulateGlmer",
-    "allowNewLevels"
-   ],
-   [
-    "simulateGlmer",
-    "newparams.theta"
-   ],
-   [
-    "simulateGlmer",
-    "newparams.beta"
-   ],
-   [
-    "simulateGlmer",
-    "newparams.sigma"
-   ],
-   [
-    "simulateLmer",
-    "nsim"
-   ],
-   [
-    "simulateLmer",
-    "seed"
-   ],
-   [
-    "simulateLmer",
-    "useU"
-   ],
-   [
-    "simulateLmer",
-    "reForm"
-   ],
-   [
-    "simulateLmer",
-    "newdata"
-   ],
-   [
-    "simulateLmer",
-    "newparams"
-   ],
-   [
-    "simulateLmer",
-    "allowNewLevels"
-   ],
-   [
-    "simulateLmer",
-    "newparams.theta"
-   ],
-   [
-    "simulateLmer",
-    "newparams.beta"
-   ],
-   [
-    "simulateLmer",
-    "newparams.sigma"
    ],
    [
     "asDist",
@@ -3769,30 +3496,6 @@
    [
     "emmipData",
     "weights"
-   ],
-   [
-    "emmPlotData",
-    "level"
-   ],
-   [
-    "emmPlotData",
-    "type"
-   ],
-   [
-    "emmPlotData",
-    "adjust"
-   ],
-   [
-    "emmPlotData",
-    "comparisons"
-   ],
-   [
-    "emmPlotData",
-    "comparisonAdjust"
-   ],
-   [
-    "emmPlotData",
-    "alpha"
    ],
    [
     "alias",
@@ -5323,34 +5026,6 @@
     "correct"
    ],
    [
-    "ciCoords",
-    "ret"
-   ],
-   [
-    "ciCoords",
-    "bestMethod"
-   ],
-   [
-    "ciCoords",
-    "bestWeights"
-   ],
-   [
-    "ciCoords",
-    "bestPolicy"
-   ],
-   [
-    "ciCoords",
-    "confLevel"
-   ],
-   [
-    "ciCoords",
-    "bootN"
-   ],
-   [
-    "ciCoords",
-    "bootStratified"
-   ],
-   [
     "clogit",
     "method"
    ],
@@ -6039,18 +5714,6 @@
     "confLevel"
    ],
    [
-    "ICC",
-    "alpha"
-   ],
-   [
-    "ICC",
-    "confLevel"
-   ],
-   [
-    "ICC",
-    "lmer"
-   ],
-   [
     "jonckheereTest",
     "alternative"
    ],
@@ -6157,58 +5820,6 @@
    [
     "mauchlyTest",
     "X"
-   ],
-   [
-    "mcreg",
-    "methodReg"
-   ],
-   [
-    "mcreg",
-    "methodCi"
-   ],
-   [
-    "mcreg",
-    "methodBootstrapCi"
-   ],
-   [
-    "mcreg",
-    "errorRatio"
-   ],
-   [
-    "mcreg",
-    "confLevel"
-   ],
-   [
-    "mcreg",
-    "slopeMeasure"
-   ],
-   [
-    "mcreg",
-    "nsamples"
-   ],
-   [
-    "mcreg",
-    "nnested"
-   ],
-   [
-    "mcreg",
-    "rngSeed"
-   ],
-   [
-    "mcreg",
-    "iterMax"
-   ],
-   [
-    "mcreg",
-    "threshold"
-   ],
-   [
-    "mcreg",
-    "naRm"
-   ],
-   [
-    "mcreg",
-    "nBins"
    ],
    [
     "metabias",
@@ -7024,10 +6635,6 @@
    ],
    [
     "rma",
-    "weights"
-   ],
-   [
-    "rma",
     "control.tau2Init"
    ],
    [
@@ -7043,122 +6650,6 @@
     "control.tau2Max"
    ],
    [
-    "rmaGlmm",
-    "measure"
-   ],
-   [
-    "rmaGlmm",
-    "ai"
-   ],
-   [
-    "rmaGlmm",
-    "bi"
-   ],
-   [
-    "rmaGlmm",
-    "ci"
-   ],
-   [
-    "rmaGlmm",
-    "di"
-   ],
-   [
-    "rmaGlmm",
-    "n1i"
-   ],
-   [
-    "rmaGlmm",
-    "n2i"
-   ],
-   [
-    "rmaGlmm",
-    "x1i"
-   ],
-   [
-    "rmaGlmm",
-    "t1i"
-   ],
-   [
-    "rmaGlmm",
-    "x2i"
-   ],
-   [
-    "rmaGlmm",
-    "t2i"
-   ],
-   [
-    "rmaGlmm",
-    "xi"
-   ],
-   [
-    "rmaGlmm",
-    "mi"
-   ],
-   [
-    "rmaGlmm",
-    "ni"
-   ],
-   [
-    "rmaGlmm",
-    "ti"
-   ],
-   [
-    "rmaGlmm",
-    "mods"
-   ],
-   [
-    "rmaGlmm",
-    "data"
-   ],
-   [
-    "rmaGlmm",
-    "intercept"
-   ],
-   [
-    "rmaGlmm",
-    "model"
-   ],
-   [
-    "rmaGlmm",
-    "method"
-   ],
-   [
-    "rmaGlmm",
-    "coding"
-   ],
-   [
-    "rmaGlmm",
-    "cor"
-   ],
-   [
-    "rmaGlmm",
-    "test"
-   ],
-   [
-    "rmaGlmm",
-    "level"
-   ],
-   [
-    "rmaGlmm",
-    "btt"
-   ],
-   [
-    "rmaGlmm",
-    "nAGQ"
-   ],
-   [
-    "rmaGlmm",
-    "add"
-   ],
-   [
-    "rmaGlmm",
-    "to"
-   ],
-   [
-    "rmaGlmm",
-    "drop00"
-   ],
-   [
     "rmaMh",
     "n1i"
    ],
@@ -7172,71 +6663,7 @@
    ],
    [
     "rmaMv",
-    "mods"
-   ],
-   [
-    "rmaMv",
-    "data"
-   ],
-   [
-    "rmaMv",
-    "intercept"
-   ],
-   [
-    "rmaMv",
-    "random"
-   ],
-   [
-    "rmaMv",
-    "struct"
-   ],
-   [
-    "rmaMv",
-    "dist"
-   ],
-   [
-    "rmaMv",
-    "R"
-   ],
-   [
-    "rmaMv",
-    "Rscale"
-   ],
-   [
-    "rmaMv",
-    "sparse"
-   ],
-   [
-    "rmaMv",
-    "method"
-   ],
-   [
-    "rmaMv",
-    "test"
-   ],
-   [
-    "rmaMv",
-    "dfs"
-   ],
-   [
-    "rmaMv",
-    "level"
-   ],
-   [
-    "rmaMv",
     "btt"
-   ],
-   [
-    "rmaMv",
-    "sigma2"
-   ],
-   [
-    "rmaMv",
-    "tau2"
-   ],
-   [
-    "rmaMv",
-    "rho"
    ],
    [
     "rmaMv",
@@ -7253,14 +6680,6 @@
    [
     "rmaMv",
     "control"
-   ],
-   [
-    "rmaMv",
-    "dist.names"
-   ],
-   [
-    "rmaMv",
-    "dist.values"
    ],
    [
     "rmaMv",
@@ -7313,14 +6732,6 @@
    [
     "rmst2",
     "confLevel"
-   ],
-   [
-    "robustRma",
-    "adjust"
-   ],
-   [
-    "robustRma",
-    "clubSandwich"
    ],
    [
     "roc",
@@ -7925,62 +7336,6 @@
    [
     "varRoc",
     "bootStratified"
-   ],
-   [
-    "vcalc",
-    "cluster"
-   ],
-   [
-    "vcalc",
-    "subgroup"
-   ],
-   [
-    "vcalc",
-    "obs"
-   ],
-   [
-    "vcalc",
-    "type"
-   ],
-   [
-    "vcalc",
-    "time1"
-   ],
-   [
-    "vcalc",
-    "time2"
-   ],
-   [
-    "vcalc",
-    "grp1"
-   ],
-   [
-    "vcalc",
-    "grp2"
-   ],
-   [
-    "vcalc",
-    "w1"
-   ],
-   [
-    "vcalc",
-    "w2"
-   ],
-   [
-    "vcalc",
-    "rho"
-   ],
-   [
-    "vcalc",
-    "phi"
-   ],
-   [
-    "vcalc",
-    "checkpd"
-   ],
-   [
-    "vcalc",
-    "rvars"
    ],
    [
     "vcovCL",
@@ -10053,16 +9408,6 @@
    ],
    [
     "emmConfint",
-    "type",
-    "link"
-   ],
-   [
-    "emmConfint",
-    "type",
-    "response"
-   ],
-   [
-    "emmConfint",
     "side",
     "!="
    ],
@@ -10170,16 +9515,6 @@
     "emmeans",
     "wtNuis",
     "proportional"
-   ],
-   [
-    "emmeans",
-    "type",
-    "link"
-   ],
-   [
-    "emmeans",
-    "type",
-    "response"
    ],
    [
     "emmeans",
@@ -10328,28 +9663,8 @@
    ],
    [
     "emmTest",
-    "type",
-    "link"
-   ],
-   [
-    "emmTest",
-    "type",
-    "response"
-   ],
-   [
-    "emmTest",
     "side",
     "!="
-   ],
-   [
-    "emmTest",
-    "side",
-    "+"
-   ],
-   [
-    "emmTest",
-    "side",
-    "-"
    ],
    [
     "emmTest",
@@ -10370,11 +9685,6 @@
     "emmTest",
     "side",
     "both"
-   ],
-   [
-    "emmTest",
-    "side",
-    "equivalence"
    ],
    [
     "emmTest",
@@ -10463,16 +9773,6 @@
    ],
    [
     "emtrends",
-    "type",
-    "link"
-   ],
-   [
-    "emtrends",
-    "type",
-    "response"
-   ],
-   [
-    "emtrends",
     "regrid",
     "cloglog"
    ],
@@ -10495,11 +9795,6 @@
     "emtrends",
     "regrid",
     "probit"
-   ],
-   [
-    "emtrends",
-    "regrid",
-    "response"
    ],
    [
     "emtrends",
@@ -10703,16 +9998,6 @@
    ],
    [
     "refGrid",
-    "type",
-    "link"
-   ],
-   [
-    "refGrid",
-    "type",
-    "response"
-   ],
-   [
-    "refGrid",
     "regrid",
     "cloglog"
    ],
@@ -10785,11 +10070,6 @@
     "regrid",
     "transform",
     "identity"
-   ],
-   [
-    "regrid",
-    "transform",
-    "logit"
    ],
    [
     "expm",
@@ -11055,56 +10335,6 @@
     "clmm",
     "threshold",
     "symmetric2"
-   ],
-   [
-    "confintGlmer",
-    "method",
-    "Wald"
-   ],
-   [
-    "confintGlmer",
-    "method",
-    "boot"
-   ],
-   [
-    "confintGlmer",
-    "method",
-    "profile"
-   ],
-   [
-    "confintGlmer",
-    "bootType",
-    "basic"
-   ],
-   [
-    "confintGlmer",
-    "bootType",
-    "norm"
-   ],
-   [
-    "confintGlmer",
-    "bootType",
-    "perc"
-   ],
-   [
-    "confintLmer",
-    "method",
-    "boot"
-   ],
-   [
-    "confintLmer",
-    "bootType",
-    "basic"
-   ],
-   [
-    "confintLmer",
-    "bootType",
-    "norm"
-   ],
-   [
-    "confintLmer",
-    "bootType",
-    "perc"
    ],
    [
     "coxme",
@@ -11660,16 +10890,6 @@
     "emmipData",
     "weights",
     "proportional"
-   ],
-   [
-    "emmPlotData",
-    "type",
-    "link"
-   ],
-   [
-    "emmPlotData",
-    "type",
-    "response"
    ],
    [
     "betareg",
@@ -13162,36 +12382,6 @@
     "specificity"
    ],
    [
-    "ciCoords",
-    "bestMethod",
-    "closest.topleft"
-   ],
-   [
-    "ciCoords",
-    "bestMethod",
-    "topleft"
-   ],
-   [
-    "ciCoords",
-    "bestMethod",
-    "youden"
-   ],
-   [
-    "ciCoords",
-    "bestPolicy",
-    "omit"
-   ],
-   [
-    "ciCoords",
-    "bestPolicy",
-    "random"
-   ],
-   [
-    "ciCoords",
-    "bestPolicy",
-    "stop"
-   ],
-   [
     "clogit",
     "method",
     "approximate"
@@ -13235,11 +12425,6 @@
     "cohensD",
     "alternative",
     "two.sided"
-   ],
-   [
-    "confintRma",
-    "type",
-    "GENQ"
    ],
    [
     "coords",
@@ -14197,96 +13382,6 @@
     "two.sided"
    ],
    [
-    "mcreg",
-    "methodReg",
-    "Deming"
-   ],
-   [
-    "mcreg",
-    "methodReg",
-    "LinReg"
-   ],
-   [
-    "mcreg",
-    "methodReg",
-    "PBequi"
-   ],
-   [
-    "mcreg",
-    "methodReg",
-    "PaBa"
-   ],
-   [
-    "mcreg",
-    "methodReg",
-    "PaBaLarge"
-   ],
-   [
-    "mcreg",
-    "methodReg",
-    "TS"
-   ],
-   [
-    "mcreg",
-    "methodReg",
-    "WDeming"
-   ],
-   [
-    "mcreg",
-    "methodReg",
-    "WLinReg"
-   ],
-   [
-    "mcreg",
-    "methodCi",
-    "analytical"
-   ],
-   [
-    "mcreg",
-    "methodCi",
-    "bootstrap"
-   ],
-   [
-    "mcreg",
-    "methodCi",
-    "jackknife"
-   ],
-   [
-    "mcreg",
-    "methodCi",
-    "nestedbootstrap"
-   ],
-   [
-    "mcreg",
-    "methodBootstrapCi",
-    "BCa"
-   ],
-   [
-    "mcreg",
-    "methodBootstrapCi",
-    "Student"
-   ],
-   [
-    "mcreg",
-    "methodBootstrapCi",
-    "quantile"
-   ],
-   [
-    "mcreg",
-    "methodBootstrapCi",
-    "tBoot"
-   ],
-   [
-    "mcreg",
-    "slopeMeasure",
-    "radian"
-   ],
-   [
-    "mcreg",
-    "slopeMeasure",
-    "tangent"
-   ],
-   [
     "metacum",
     "methodTau",
     "DL"
@@ -14975,276 +14070,6 @@
     "rfree1way",
     "link",
     "probit"
-   ],
-   [
-    "rma",
-    "method",
-    "GENQ"
-   ],
-   [
-    "rma",
-    "method",
-    "GENQM"
-   ],
-   [
-    "rma",
-    "method",
-    "PMM"
-   ],
-   [
-    "rmaGlmm",
-    "measure",
-    "IRLN"
-   ],
-   [
-    "rmaGlmm",
-    "measure",
-    "IRR"
-   ],
-   [
-    "rmaGlmm",
-    "measure",
-    "OR"
-   ],
-   [
-    "rmaGlmm",
-    "measure",
-    "PLN"
-   ],
-   [
-    "rmaGlmm",
-    "measure",
-    "PLO"
-   ],
-   [
-    "rmaGlmm",
-    "measure",
-    "PR"
-   ],
-   [
-    "rmaGlmm",
-    "measure",
-    "RD"
-   ],
-   [
-    "rmaGlmm",
-    "measure",
-    "RR"
-   ],
-   [
-    "rmaGlmm",
-    "model",
-    "CM.AL"
-   ],
-   [
-    "rmaGlmm",
-    "model",
-    "CM.EL"
-   ],
-   [
-    "rmaGlmm",
-    "model",
-    "UM.FS"
-   ],
-   [
-    "rmaGlmm",
-    "model",
-    "UM.RS"
-   ],
-   [
-    "rmaGlmm",
-    "method",
-    "EE"
-   ],
-   [
-    "rmaGlmm",
-    "method",
-    "ML"
-   ],
-   [
-    "rmaGlmm",
-    "test",
-    "t"
-   ],
-   [
-    "rmaGlmm",
-    "test",
-    "z"
-   ],
-   [
-    "rmaGlmm",
-    "to",
-    "all"
-   ],
-   [
-    "rmaGlmm",
-    "to",
-    "if0all"
-   ],
-   [
-    "rmaGlmm",
-    "to",
-    "none"
-   ],
-   [
-    "rmaGlmm",
-    "to",
-    "only0"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "AR"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "CAR"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "CS"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "DIAG"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "GEN"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "HAR"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "HCS"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "ID"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "SPEXP"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "SPGAU"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "SPLIN"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "SPRAT"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "SPSPH"
-   ],
-   [
-    "rmaMv",
-    "struct",
-    "UN"
-   ],
-   [
-    "rmaMv",
-    "dist",
-    "euclidean"
-   ],
-   [
-    "rmaMv",
-    "dist",
-    "manhattan"
-   ],
-   [
-    "rmaMv",
-    "dist",
-    "maximum"
-   ],
-   [
-    "rmaMv",
-    "Rscale",
-    "cor"
-   ],
-   [
-    "rmaMv",
-    "Rscale",
-    "cor0"
-   ],
-   [
-    "rmaMv",
-    "Rscale",
-    "cov0"
-   ],
-   [
-    "rmaMv",
-    "Rscale",
-    "none"
-   ],
-   [
-    "rmaMv",
-    "Rscale",
-    "0"
-   ],
-   [
-    "rmaMv",
-    "Rscale",
-    "1"
-   ],
-   [
-    "rmaMv",
-    "Rscale",
-    "2"
-   ],
-   [
-    "rmaMv",
-    "Rscale",
-    "3"
-   ],
-   [
-    "rmaMv",
-    "method",
-    "ML"
-   ],
-   [
-    "rmaMv",
-    "method",
-    "REML"
-   ],
-   [
-    "rmaMv",
-    "test",
-    "t"
-   ],
-   [
-    "rmaMv",
-    "test",
-    "z"
-   ],
-   [
-    "rmaMv",
-    "dfs",
-    "contain"
-   ],
-   [
-    "rmaMv",
-    "dfs",
-    "residual"
    ],
    [
     "roc",
@@ -17341,32 +16166,32 @@
     "d9cd654481fa"
    ],
    "emmConfint": [
-    3008,
-    "95dc22fa1b74"
+    1994,
+    "e371ab3c8450"
    ],
    "emmeans": [
-    4951,
-    "05bb19f0a81f"
+    4021,
+    "a79aa5baf852"
    ],
    "emmprep": [
     597,
     "6ded1a0ab60f"
    ],
    "emmSummary": [
-    3332,
-    "3125d6cd9627"
+    2230,
+    "011555fed4c1"
    ],
    "emmTest": [
-    3251,
-    "4a21771339fc"
+    1976,
+    "7f69841cf998"
    ],
    "emtrends": [
-    6572,
-    "14c51b045121"
+    5597,
+    "49c24a3fc8de"
    ],
    "jointTests": [
-    4179,
-    "dae7f00bc125"
+    3796,
+    "78e47d4b7e9b"
    ],
    "kenwardRoger": [
     220,
@@ -17377,12 +16202,12 @@
     "418cbc6343dc"
    ],
    "refGrid": [
-    4316,
-    "7bfe39925e9f"
+    3049,
+    "8627b958344b"
    ],
    "regrid": [
-    571,
-    "022281b0d8de"
+    148,
+    "78ca17040eec"
    ],
    "add": [
     220,
@@ -17553,12 +16378,12 @@
     "9d25e0ca5718"
    ],
    "bootMerGlmer": [
-    849,
-    "dc2dfa6cb2a3"
+    186,
+    "57aba453aa7d"
    ],
    "bootMerLmer": [
-    849,
-    "dc2dfa6cb2a3"
+    188,
+    "a42c800b6600"
    ],
    "clmm": [
     1539,
@@ -17577,12 +16402,12 @@
     "9d25e0ca5718"
    ],
    "confintGlmer": [
-    1678,
-    "97d8b9de1ce4"
+    434,
+    "823f7a37145c"
    ],
    "confintLmer": [
-    1411,
-    "698634ceb38a"
+    438,
+    "e791965150c4"
    ],
    "coxme": [
     1337,
@@ -17633,12 +16458,12 @@
     "b42838344e14"
    ],
    "simulateGlmer": [
-    1742,
-    "e5d6bd81346f"
+    441,
+    "fb897b26b5e7"
    ],
    "simulateLmer": [
-    1742,
-    "e5d6bd81346f"
+    462,
+    "42e2f0e2717c"
    ],
    "asDist": [
     477,
@@ -17817,8 +16642,8 @@
     "1a9a9bb02487"
    ],
    "emmPlotData": [
-    867,
-    "df5b26544dec"
+    73,
+    "52a92f97f49b"
    ],
    "alias": [
     417,
@@ -18405,8 +17230,8 @@
     "702a8496b02e"
    ],
    "bootTTOST": [
-    45,
-    "28ffc475d9a7"
+    46,
+    "8a562b62bf4d"
    ],
    "boschlooTest": [
     472,
@@ -18425,8 +17250,8 @@
     "6ce32cabdec8"
    ],
    "ciCoords": [
-    743,
-    "44b92af7ed1d"
+    23,
+    "72c1c421051e"
    ],
    "clogit": [
     743,
@@ -18457,8 +17282,8 @@
     "3ac402c7669b"
    ],
    "confintRma": [
-    301,
-    "b9d3117b807f"
+    31,
+    "cd95429ca444"
    ],
    "confintRmaMv": [
     1359,
@@ -18557,8 +17382,8 @@
     "193a785fa539"
    ],
    "escalc": [
-    832,
-    "07f7514fb68d"
+    397,
+    "04d726bc8308"
    ],
    "esH": [
     220,
@@ -18713,8 +17538,8 @@
     "f2b36b1c07e5"
    ],
    "ICC": [
-    599,
-    "6b2b59af2e9b"
+    63,
+    "55c3f2e6a2a1"
    ],
    "jonckheereTest": [
     637,
@@ -18837,8 +17662,8 @@
     "aaf0dab5df60"
    ],
    "mcreg": [
-    3840,
-    "1f19700c3ab6"
+    166,
+    "abda6adad129"
    ],
    "metabias": [
     414,
@@ -19117,20 +17942,20 @@
     "b5ae5aeab56c"
    ],
    "rma": [
-    2561,
-    "61b2de551646"
+    1443,
+    "dbbec454611a"
    ],
    "rmaGlmm": [
-    6186,
-    "1d0b6341a2c8"
+    147,
+    "e6d8e03d468c"
    ],
    "rmaMh": [
     1211,
     "10c5d60815e5"
    ],
    "rmaMv": [
-    8728,
-    "c1603a040a5e"
+    4013,
+    "11f81f684a6d"
    ],
    "rmaPeto": [
     932,
@@ -19141,8 +17966,8 @@
     "f4456575d02c"
    ],
    "robustRma": [
-    417,
-    "597daf3c1187"
+    27,
+    "bb6b1234464b"
    ],
    "roc": [
     642,
@@ -19177,8 +18002,8 @@
     "e148580b9f28"
    ],
    "smoothRoc": [
-    20,
-    "aebc885b3721"
+    21,
+    "ee9f48a62d5d"
    ],
    "step": [
     1031,
@@ -19293,8 +18118,8 @@
     "dba16a8fbdb4"
    ],
    "vcalc": [
-    1719,
-    "11f4295d7501"
+    98,
+    "587102343a13"
    ],
    "vcovCL": [
     906,
@@ -19851,24 +18676,24 @@
     "b5f0fd41d94c"
    ],
    "emmConfint": [
-    5220,
-    "63f442ed08a6"
+    5175,
+    "2e2d22a8f5b4"
    ],
    "emmSummary": [
-    6212,
-    "dd48e32de6a5"
+    6034,
+    "16a4d810239d"
    ],
    "emmTest": [
-    5490,
-    "d3a0ef9c1ca9"
+    5128,
+    "389987d075b6"
    ],
    "pairs": [
     2009,
     "a7d3de18e459"
    ],
    "refGrid": [
-    5180,
-    "8c344c86e84b"
+    4982,
+    "e27af7d7cbf5"
    ],
    "diag": [
     600,
@@ -19879,12 +18704,12 @@
     "1c0010921d61"
    ],
    "confintGlmer": [
-    832,
-    "86f85962b048"
+    156,
+    "fb4847265538"
    ],
    "confintLmer": [
-    723,
-    "95bc234c9573"
+    155,
+    "071413ed416f"
    ],
    "glmer": [
     4345,
@@ -19895,12 +18720,12 @@
     "a172de4d620f"
    ],
    "simulateGlmer": [
-    728,
-    "c95e8ec8e2c7"
+    400,
+    "3fb20b6fb435"
    ],
    "simulateLmer": [
-    728,
-    "c95e8ec8e2c7"
+    423,
+    "2cc8611ffc85"
    ],
    "caCoord": [
     333,
@@ -20047,8 +18872,8 @@
     "7d814bdc158b"
    ],
    "escalc": [
-    2219,
-    "4dc31fb6db43"
+    213,
+    "af918499186f"
    ],
    "icc": [
     592,
@@ -20063,8 +18888,8 @@
     "abae6dba626b"
    ],
    "mcreg": [
-    10338,
-    "dfe6db3922f0"
+    282,
+    "753323c86ae3"
    ],
    "metabin": [
     2231,
@@ -20119,16 +18944,16 @@
     "a5becbd3fac1"
    ],
    "rmaGlmm": [
-    1575,
-    "0349a10c337c"
+    17,
+    "ff3b940ef85a"
    ],
    "rmaMh": [
     621,
     "c6afbe709ee3"
    ],
    "rmaMv": [
-    12852,
-    "5d7288143117"
+    8799,
+    "39880f71c829"
    ],
    "rmaPeto": [
     546,
@@ -20187,8 +19012,8 @@
     "875c107b4f39"
    ],
    "vcalc": [
-    224,
-    "c93f3befc701"
+    4,
+    "0c0a389f91aa"
    ],
    "vcovCL": [
     630,
@@ -30011,7 +28836,7 @@
     "emmeans::contrast"
    ],
    "direct": 195,
-   "via": 15,
+   "via": 221,
    "keys": {
     "by": 0,
     "adjust": 112,
@@ -30077,24 +28902,24 @@
    "r": [
     "emmeans::confint.emmGrid"
    ],
-   "direct": 0,
+   "direct": 97,
    "via": 0,
    "keys": {
-    "level": 0,
-    "adjust": 0,
+    "level": 71,
+    "adjust": 52,
     "by": 0,
-    "type": 0,
+    "type": 67,
     "null": 0,
     "side": 0,
     "delta": 0,
     "df": 0,
     "crossAdjust": 0,
-    "biasAdjust": 0,
-    "sigma": 0
+    "biasAdjust": 69,
+    "sigma": 82
    },
    "values": {
-    "type=link": 0,
-    "type=response": 0,
+    "type=link": 32,
+    "type=response": 35,
     "side=!=": 0,
     "side=+": 0,
     "side=-": 0,
@@ -30114,42 +28939,31 @@
     "side=2": 0
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 39,
+    "ties": 44,
+    "constant": 51,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 44,
+    "largeN": 1,
+    "scaleHuge": 47,
+    "scaleTiny": 47,
+    "pow2": 43,
+    "offset": 53,
+    "outlier": 39,
+    "optionsCombined": 90
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 23,
    "groups": 1,
    "pairs": {
     "total": 3008,
-    "uncovered": 3008
+    "uncovered": 1994
    },
    "triples": {
     "total": 5220,
-    "uncovered": 5220
+    "uncovered": 5175
    }
   },
   "emmeans": {
@@ -30157,12 +28971,12 @@
    "r": [
     "emmeans::emmeans"
    ],
-   "direct": 220,
-   "via": 235,
+   "direct": 356,
+   "via": 884,
    "keys": {
     "by": 16,
     "weights": 248,
-    "adjust": 0,
+    "adjust": 72,
     "at": 14,
     "covReduce": 0,
     "covKeep": 0,
@@ -30171,16 +28985,16 @@
     "offset": 0,
     "lmerDf": 53,
     "df": 0,
-    "type": 0,
-    "regrid": 42,
+    "type": 93,
+    "regrid": 134,
     "multName": 0,
     "mode": 0,
     "rescale": 0,
     "nesting": 0,
-    "sigma": 0,
-    "biasAdjust": 0,
+    "sigma": 109,
+    "biasAdjust": 99,
     "multLevs": 0,
-    "counterfactuals": 0
+    "counterfactuals": 80
    },
    "values": {
     "weights=cells": 48,
@@ -30196,14 +29010,14 @@
     "lmerDf=asymptotic": 19,
     "lmerDf=kenward-roger": 15,
     "lmerDf=satterthwaite": 19,
-    "type=link": 0,
-    "type=response": 0,
+    "type=link": 46,
+    "type=response": 47,
     "regrid=cloglog": 0,
     "regrid=identity": 0,
-    "regrid=log": 19,
+    "regrid=log": 64,
     "regrid=logit": 0,
     "regrid=probit": 0,
-    "regrid=response": 23,
+    "regrid=response": 70,
     "regrid=sqrt": 0,
     "mode=cum.prob": 0,
     "mode=exc.prob": 0,
@@ -30214,32 +29028,24 @@
     "mode=scale": 0
    },
    "axes": {
-    "na": 0,
-    "ties": 92,
-    "constant": 0,
+    "na": 74,
+    "ties": 161,
+    "constant": 67,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 3,
+    "smallN": 68,
+    "largeN": 1,
+    "scaleHuge": 67,
+    "scaleTiny": 63,
+    "pow2": 63,
+    "offset": 68,
+    "outlier": 67,
     "weights0": 0,
     "weightsExtreme": 0,
     "weightsFrac": 12,
-    "optionsCombined": 220
+    "optionsCombined": 353
    },
    "axisGaps": [
-    "na",
-    "constant",
     "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
     "weights0",
     "weightsExtreme"
    ],
@@ -30247,7 +29053,7 @@
    "groups": 0,
    "pairs": {
     "total": 6151,
-    "uncovered": 4951
+    "uncovered": 4021
    },
    "triples": {
     "total": 0,
@@ -30311,25 +29117,25 @@
    "r": [
     "emmeans::summary.emmGrid"
    ],
-   "direct": 0,
-   "via": 505,
+   "direct": 172,
+   "via": 943,
    "keys": {
-    "infer": 302,
-    "level": 289,
+    "infer": 413,
+    "level": 419,
     "adjust": 120,
     "by": 0,
-    "type": 253,
+    "type": 364,
     "null": 0,
     "side": 0,
     "delta": 0,
     "df": 0,
     "crossAdjust": 0,
-    "biasAdjust": 0,
-    "sigma": 0
+    "biasAdjust": 117,
+    "sigma": 144
    },
    "values": {
-    "type=link": 122,
-    "type=response": 131,
+    "type=link": 180,
+    "type=response": 184,
     "side=!=": 0,
     "side=+": 0,
     "side=-": 0,
@@ -30349,42 +29155,31 @@
     "side=2": 0
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 91,
+    "ties": 87,
+    "constant": 82,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 89,
+    "largeN": 1,
+    "scaleHuge": 83,
+    "scaleTiny": 90,
+    "pow2": 83,
+    "offset": 84,
+    "outlier": 76,
+    "optionsCombined": 167
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 24,
    "groups": 2,
    "pairs": {
     "total": 3332,
-    "uncovered": 3332
+    "uncovered": 2230
    },
    "triples": {
     "total": 6212,
-    "uncovered": 6212
+    "uncovered": 6034
    }
   },
   "emmTest": {
@@ -30392,33 +29187,33 @@
    "r": [
     "emmeans::test.emmGrid"
    ],
-   "direct": 0,
+   "direct": 158,
    "via": 0,
    "keys": {
     "joint": 0,
     "level": 0,
     "adjust": 0,
     "by": 0,
-    "type": 0,
-    "null": 0,
-    "side": 0,
-    "delta": 0,
+    "type": 110,
+    "null": 131,
+    "side": 116,
+    "delta": 80,
     "df": 0,
     "crossAdjust": 0,
-    "biasAdjust": 0,
-    "sigma": 0
+    "biasAdjust": 104,
+    "sigma": 131
    },
    "values": {
-    "type=link": 0,
-    "type=response": 0,
+    "type=link": 57,
+    "type=response": 53,
     "side=!=": 0,
-    "side=+": 0,
-    "side=-": 0,
+    "side=+": 37,
+    "side=-": 40,
     "side=<": 0,
     "side==": 0,
     "side=>": 0,
     "side=both": 0,
-    "side=equivalence": 0,
+    "side=equivalence": 39,
     "side=left": 0,
     "side=noninferiority": 0,
     "side=nonsuperiority": 0,
@@ -30430,42 +29225,31 @@
     "side=2": 0
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 71,
+    "ties": 84,
+    "constant": 73,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 72,
+    "largeN": 1,
+    "scaleHuge": 80,
+    "scaleTiny": 77,
+    "pow2": 72,
+    "offset": 70,
+    "outlier": 76,
+    "optionsCombined": 156
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 24,
    "groups": 1,
    "pairs": {
     "total": 3251,
-    "uncovered": 3251
+    "uncovered": 1976
    },
    "triples": {
     "total": 5490,
-    "uncovered": 5490
+    "uncovered": 5128
    }
   },
   "emtrends": {
@@ -30473,7 +29257,7 @@
    "r": [
     "emmeans::emtrends"
    ],
-   "direct": 50,
+   "direct": 120,
    "via": 0,
    "keys": {
     "var": 50,
@@ -30487,19 +29271,19 @@
     "offset": 0,
     "lmerDf": 0,
     "df": 0,
-    "type": 0,
-    "regrid": 0,
+    "type": 44,
+    "regrid": 34,
     "multName": 0,
     "mode": 0,
     "rescale": 0,
     "nesting": 0,
-    "sigma": 0,
-    "biasAdjust": 0,
+    "sigma": 55,
+    "biasAdjust": 43,
     "multLevs": 0,
     "counterfactuals": 0,
     "by": 0,
     "weights": 32,
-    "adjust": 0
+    "adjust": 35
    },
    "values": {
     "covReduce=mean": 0,
@@ -30510,14 +29294,14 @@
     "lmerDf=asymptotic": 0,
     "lmerDf=kenward-roger": 0,
     "lmerDf=satterthwaite": 0,
-    "type=link": 0,
-    "type=response": 0,
+    "type=link": 21,
+    "type=response": 23,
     "regrid=cloglog": 0,
     "regrid=identity": 0,
     "regrid=log": 0,
     "regrid=logit": 0,
     "regrid=probit": 0,
-    "regrid=response": 0,
+    "regrid=response": 34,
     "regrid=sqrt": 0,
     "mode=cum.prob": 0,
     "mode=exc.prob": 0,
@@ -30533,33 +29317,24 @@
     "weights=proportional": 17
    },
    "axes": {
-    "na": 0,
-    "ties": 26,
-    "constant": 0,
+    "na": 38,
+    "ties": 64,
+    "constant": 29,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
+    "smallN": 39,
+    "largeN": 1,
+    "scaleHuge": 33,
+    "scaleTiny": 35,
+    "pow2": 35,
+    "offset": 34,
+    "outlier": 30,
     "weights0": 0,
     "weightsExtreme": 0,
     "weightsFrac": 2,
-    "optionsCombined": 50
+    "optionsCombined": 114
    },
    "axisGaps": [
-    "na",
-    "constant",
     "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
     "weights0",
     "weightsExtreme"
    ],
@@ -30567,7 +29342,7 @@
    "groups": 0,
    "pairs": {
     "total": 7552,
-    "uncovered": 6572
+    "uncovered": 5597
    },
    "triples": {
     "total": 0,
@@ -30579,11 +29354,11 @@
    "r": [
     "emmeans::joint_tests"
    ],
-   "direct": 70,
+   "direct": 118,
    "via": 0,
    "keys": {
-    "by": 8,
-    "showconf": 0,
+    "by": 32,
+    "showconf": 34,
     "at": 0,
     "covReduce": 0,
     "covKeep": 0,
@@ -30630,35 +29405,27 @@
     "mode=scale": 0
    },
    "axes": {
-    "na": 0,
-    "ties": 23,
-    "constant": 1,
+    "na": 22,
+    "ties": 44,
+    "constant": 29,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 2,
-    "optionsCombined": 0
+    "smallN": 24,
+    "largeN": 1,
+    "scaleHuge": 24,
+    "scaleTiny": 21,
+    "pow2": 26,
+    "offset": 23,
+    "outlier": 26,
+    "optionsCombined": 17
    },
    "axisGaps": [
-    "na",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "optionsCombined"
+    "single"
    ],
    "factors": 32,
    "groups": 0,
    "pairs": {
     "total": 4895,
-    "uncovered": 4179
+    "uncovered": 3796
    },
    "triples": {
     "total": 0,
@@ -30718,7 +29485,7 @@
     "emmeans::pairs.emmGrid"
    ],
    "direct": 0,
-   "via": 200,
+   "via": 515,
    "keys": {
     "by": 0,
     "adjust": 0,
@@ -30773,7 +29540,7 @@
    "r": [
     "emmeans::ref_grid"
    ],
-   "direct": 0,
+   "direct": 89,
    "via": 0,
    "keys": {
     "at": 0,
@@ -30784,16 +29551,16 @@
     "offset": 0,
     "lmerDf": 0,
     "df": 0,
-    "type": 0,
+    "type": 55,
     "regrid": 0,
     "multName": 0,
     "mode": 0,
     "rescale": 0,
     "nesting": 0,
-    "sigma": 0,
-    "biasAdjust": 0,
-    "multLevs": 0,
-    "counterfactuals": 0
+    "sigma": 69,
+    "biasAdjust": 59,
+    "multLevs": 21,
+    "counterfactuals": 42
    },
    "values": {
     "covReduce=mean": 0,
@@ -30804,8 +29571,8 @@
     "lmerDf=asymptotic": 0,
     "lmerDf=kenward-roger": 0,
     "lmerDf=satterthwaite": 0,
-    "type=link": 0,
-    "type=response": 0,
+    "type=link": 25,
+    "type=response": 30,
     "regrid=cloglog": 0,
     "regrid=identity": 0,
     "regrid=log": 0,
@@ -30822,42 +29589,31 @@
     "mode=scale": 0
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 37,
+    "ties": 49,
+    "constant": 43,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 45,
+    "largeN": 1,
+    "scaleHuge": 45,
+    "scaleTiny": 47,
+    "pow2": 41,
+    "offset": 40,
+    "outlier": 46,
+    "optionsCombined": 82
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 30,
    "groups": 2,
    "pairs": {
     "total": 4316,
-    "uncovered": 4316
+    "uncovered": 3049
    },
    "triples": {
     "total": 5180,
-    "uncovered": 5180
+    "uncovered": 4982
    }
   },
   "regrid": {
@@ -30865,53 +29621,44 @@
    "r": [
     "emmeans::regrid"
    ],
-   "direct": 40,
+   "direct": 183,
    "via": 0,
    "keys": {
-    "transform": 26,
-    "biasAdjust": 0,
-    "sigma": 0
+    "transform": 123,
+    "biasAdjust": 99,
+    "sigma": 120
    },
    "values": {
     "transform=cloglog": 4,
     "transform=identity": 0,
-    "transform=log": 9,
-    "transform=logit": 0,
+    "transform=log": 45,
+    "transform=logit": 21,
     "transform=probit": 3,
-    "transform=response": 6,
+    "transform=response": 46,
     "transform=sqrt": 4
    },
    "axes": {
-    "na": 0,
-    "ties": 32,
-    "constant": 0,
+    "na": 67,
+    "ties": 92,
+    "constant": 73,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 40
+    "smallN": 79,
+    "largeN": 1,
+    "scaleHuge": 71,
+    "scaleTiny": 70,
+    "pow2": 77,
+    "offset": 69,
+    "outlier": 76,
+    "optionsCombined": 158
    },
    "axisGaps": [
-    "na",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier"
+    "single"
    ],
    "factors": 15,
    "groups": 0,
    "pairs": {
     "total": 762,
-    "uncovered": 571
+    "uncovered": 148
    },
    "triples": {
     "total": 0,
@@ -33006,48 +31753,37 @@
    "r": [
     "lme4::bootMer"
    ],
-   "direct": 0,
+   "direct": 62,
    "via": 0,
    "keys": {
-    "nsim": 0,
-    "seed": 0,
-    "useU": 0,
-    "reForm": 0
+    "nsim": 35,
+    "seed": 41,
+    "useU": 36,
+    "reForm": 25
    },
    "values": {},
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 21,
+    "ties": 26,
+    "constant": 28,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 26,
+    "largeN": 1,
+    "scaleHuge": 25,
+    "scaleTiny": 25,
+    "pow2": 28,
+    "offset": 27,
+    "outlier": 27,
+    "optionsCombined": 45
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 16,
    "groups": 0,
    "pairs": {
-    "total": 849,
-    "uncovered": 849
+    "total": 735,
+    "uncovered": 186
    },
    "triples": {
     "total": 0,
@@ -33059,48 +31795,37 @@
    "r": [
     "lme4::bootMer"
    ],
-   "direct": 0,
+   "direct": 79,
    "via": 0,
    "keys": {
-    "nsim": 0,
-    "seed": 0,
-    "useU": 0,
-    "reForm": 0
+    "nsim": 45,
+    "seed": 56,
+    "useU": 49,
+    "reForm": 35
    },
    "values": {},
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 34,
+    "ties": 33,
+    "constant": 35,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 35,
+    "largeN": 1,
+    "scaleHuge": 32,
+    "scaleTiny": 35,
+    "pow2": 35,
+    "offset": 37,
+    "outlier": 40,
+    "optionsCombined": 61
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 16,
    "groups": 0,
    "pairs": {
-    "total": 849,
-    "uncovered": 849
+    "total": 735,
+    "uncovered": 188
    },
    "triples": {
     "total": 0,
@@ -33324,62 +32049,51 @@
    "r": [
     "lme4::confint.merMod"
    ],
-   "direct": 0,
+   "direct": 250,
    "via": 0,
    "keys": {
-    "level": 0,
-    "method": 0,
-    "parm": 0,
-    "signames": 0,
-    "nsim": 0,
-    "bootType": 0,
-    "seed": 0
+    "level": 180,
+    "method": 181,
+    "parm": 173,
+    "signames": 163,
+    "nsim": 166,
+    "bootType": 180,
+    "seed": 192
    },
    "values": {
-    "method=Wald": 0,
-    "method=boot": 0,
-    "method=profile": 0,
-    "bootType=basic": 0,
-    "bootType=norm": 0,
-    "bootType=perc": 0
+    "method=Wald": 61,
+    "method=boot": 60,
+    "method=profile": 60,
+    "bootType=basic": 58,
+    "bootType=norm": 65,
+    "bootType=perc": 57
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 123,
+    "ties": 123,
+    "constant": 108,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 109,
+    "largeN": 1,
+    "scaleHuge": 130,
+    "scaleTiny": 117,
+    "pow2": 120,
+    "offset": 127,
+    "outlier": 113,
+    "optionsCombined": 238
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 19,
    "groups": 1,
    "pairs": {
-    "total": 1678,
-    "uncovered": 1678
+    "total": 1512,
+    "uncovered": 434
    },
    "triples": {
-    "total": 832,
-    "uncovered": 832
+    "total": 780,
+    "uncovered": 156
    }
   },
   "confintLmer": {
@@ -33387,60 +32101,51 @@
    "r": [
     "lme4::confint.merMod"
    ],
-   "direct": 35,
+   "direct": 286,
    "via": 0,
    "keys": {
-    "level": 20,
-    "method": 35,
-    "parm": 0,
-    "signames": 0,
-    "nsim": 0,
-    "bootType": 0,
-    "seed": 0
+    "level": 200,
+    "method": 217,
+    "parm": 180,
+    "signames": 160,
+    "nsim": 164,
+    "bootType": 179,
+    "seed": 194
    },
    "values": {
-    "method=Wald": 30,
-    "method=boot": 0,
-    "method=profile": 5,
-    "bootType=basic": 0,
-    "bootType=norm": 0,
-    "bootType=perc": 0
+    "method=Wald": 90,
+    "method=boot": 62,
+    "method=profile": 65,
+    "bootType=basic": 61,
+    "bootType=norm": 59,
+    "bootType=perc": 59
    },
    "axes": {
-    "na": 0,
-    "ties": 20,
-    "constant": 0,
+    "na": 119,
+    "ties": 143,
+    "constant": 122,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 32
+    "smallN": 127,
+    "largeN": 1,
+    "scaleHuge": 118,
+    "scaleTiny": 119,
+    "pow2": 126,
+    "offset": 114,
+    "outlier": 125,
+    "optionsCombined": 272
    },
    "axisGaps": [
-    "na",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier"
+    "single"
    ],
    "factors": 19,
    "groups": 1,
    "pairs": {
-    "total": 1678,
-    "uncovered": 1411
+    "total": 1512,
+    "uncovered": 438
    },
    "triples": {
-    "total": 832,
-    "uncovered": 723
+    "total": 780,
+    "uncovered": 155
    }
   },
   "coxme": {
@@ -33609,7 +32314,7 @@
     "lme4::glmer"
    ],
    "direct": 65,
-   "via": 15,
+   "via": 741,
    "keys": {
     "family": 80,
     "link": 17,
@@ -33846,7 +32551,7 @@
     "lme4::lmer"
    ],
    "direct": 124,
-   "via": 340,
+   "via": 1538,
    "keys": {
     "REML": 187,
     "contrasts": 0,
@@ -34111,58 +32816,47 @@
    "r": [
     "lme4::simulate.merMod"
    ],
-   "direct": 0,
+   "direct": 106,
    "via": 0,
    "keys": {
-    "nsim": 0,
-    "seed": 0,
-    "useU": 0,
-    "reForm": 0,
-    "newdata": 0,
-    "newparams": 0,
-    "allowNewLevels": 0,
-    "newparams.theta": 0,
-    "newparams.beta": 0,
-    "newparams.sigma": 0
+    "nsim": 58,
+    "seed": 78,
+    "useU": 64,
+    "reForm": 48,
+    "newdata": 45,
+    "newparams": 62,
+    "allowNewLevels": 66,
+    "newparams.theta": 39,
+    "newparams.beta": 43,
+    "newparams.sigma": 1
    },
    "values": {},
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 44,
+    "ties": 47,
+    "constant": 47,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 44,
+    "largeN": 1,
+    "scaleHuge": 58,
+    "scaleTiny": 46,
+    "pow2": 47,
+    "offset": 43,
+    "outlier": 47,
+    "optionsCombined": 94
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 21,
    "groups": 1,
    "pairs": {
-    "total": 1742,
-    "uncovered": 1742
+    "total": 1362,
+    "uncovered": 441
    },
    "triples": {
-    "total": 728,
-    "uncovered": 728
+    "total": 630,
+    "uncovered": 400
    }
   },
   "simulateLmer": {
@@ -34170,58 +32864,47 @@
    "r": [
     "lme4::simulate.merMod"
    ],
-   "direct": 0,
+   "direct": 114,
    "via": 0,
    "keys": {
-    "nsim": 0,
-    "seed": 0,
-    "useU": 0,
-    "reForm": 0,
-    "newdata": 0,
-    "newparams": 0,
-    "allowNewLevels": 0,
-    "newparams.theta": 0,
-    "newparams.beta": 0,
-    "newparams.sigma": 0
+    "nsim": 54,
+    "seed": 80,
+    "useU": 68,
+    "reForm": 51,
+    "newdata": 53,
+    "newparams": 65,
+    "allowNewLevels": 63,
+    "newparams.theta": 37,
+    "newparams.beta": 37,
+    "newparams.sigma": 53
    },
    "values": {},
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 48,
+    "ties": 51,
+    "constant": 50,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 49,
+    "largeN": 1,
+    "scaleHuge": 55,
+    "scaleTiny": 54,
+    "pow2": 50,
+    "offset": 46,
+    "outlier": 54,
+    "optionsCombined": 94
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 21,
    "groups": 1,
    "pairs": {
-    "total": 1742,
-    "uncovered": 1742
+    "total": 1521,
+    "uncovered": 462
    },
    "triples": {
-    "total": 728,
-    "uncovered": 728
+    "total": 672,
+    "uncovered": 423
    }
   },
   "asDist": {
@@ -35070,7 +33753,7 @@
     "stats::manova"
    ],
    "direct": 0,
-   "via": 0,
+   "via": 89,
    "keys": {
     "tol": 0
    },
@@ -36688,53 +35371,42 @@
    "r": [
     "emmeans::plot.emmGrid"
    ],
-   "direct": 0,
+   "direct": 79,
    "via": 0,
    "keys": {
-    "level": 0,
-    "type": 0,
-    "adjust": 0,
-    "comparisons": 0,
-    "comparisonAdjust": 0,
-    "alpha": 0
+    "level": 57,
+    "type": 56,
+    "adjust": 38,
+    "comparisons": 57,
+    "comparisonAdjust": 46,
+    "alpha": 62
    },
    "values": {
-    "type=link": 0,
-    "type=response": 0
+    "type=link": 27,
+    "type=response": 29
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 35,
+    "ties": 39,
+    "constant": 42,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 38,
+    "largeN": 1,
+    "scaleHuge": 41,
+    "scaleTiny": 44,
+    "pow2": 42,
+    "offset": 37,
+    "outlier": 39,
+    "optionsCombined": 77
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 18,
    "groups": 0,
    "pairs": {
-    "total": 867,
-    "uncovered": 867
+    "total": 753,
+    "uncovered": 73
    },
    "triples": {
     "total": 0,
@@ -44494,7 +43166,7 @@
    "r": [
     "TOSTER::boot_t_TOST"
    ],
-   "direct": 431,
+   "direct": 437,
    "via": 0,
    "keys": {
     "eqb": 376,
@@ -44503,13 +43175,13 @@
     "hypothesis": 291,
     "paired": 272,
     "varEqual": 282,
-    "alpha": 286,
+    "alpha": 289,
     "mu": 341,
     "eqboundType": 275,
     "biasCorrection": 278,
     "rmCorrection": 289,
     "glass": 290,
-    "R": 287,
+    "R": 290,
     "bootCi": 314
    },
    "values": {
@@ -44542,7 +43214,7 @@
    "groups": 1,
    "pairs": {
     "total": 2603,
-    "uncovered": 45
+    "uncovered": 46
    },
    "triples": {
     "total": 1591,
@@ -44778,56 +43450,47 @@
    "r": [
     "pROC::ci.coords"
    ],
-   "direct": 0,
+   "direct": 79,
    "via": 0,
    "keys": {
-    "ret": 0,
-    "bestMethod": 0,
-    "bestWeights": 0,
-    "bestPolicy": 0,
-    "confLevel": 0,
-    "bootN": 0,
-    "bootStratified": 0
+    "ret": 39,
+    "bestMethod": 53,
+    "bestWeights": 34,
+    "bestPolicy": 54,
+    "confLevel": 50,
+    "bootN": 54,
+    "bootStratified": 48
    },
    "values": {
-    "bestMethod=closest.topleft": 0,
-    "bestMethod=topleft": 0,
-    "bestMethod=youden": 0,
-    "bestPolicy=omit": 0,
-    "bestPolicy=random": 0,
-    "bestPolicy=stop": 0
+    "bestMethod=closest.topleft": 16,
+    "bestMethod=topleft": 17,
+    "bestMethod=youden": 17,
+    "bestPolicy=omit": 16,
+    "bestPolicy=random": 17,
+    "bestPolicy=stop": 18
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
+    "na": 36,
+    "ties": 35,
     "single": 0,
-    "smallN": 0,
+    "smallN": 26,
     "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "scaleHuge": 27,
+    "scaleTiny": 31,
+    "pow2": 34,
+    "offset": 33,
+    "outlier": 29,
+    "optionsCombined": 67
    },
    "axisGaps": [
-    "na",
-    "ties",
     "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "largeN"
    ],
    "factors": 16,
    "groups": 0,
    "pairs": {
     "total": 743,
-    "uncovered": 743
+    "uncovered": 23
    },
    "triples": {
     "total": 0,
@@ -45201,46 +43864,40 @@
    "r": [
     "metafor::confint.rma"
    ],
-   "direct": 160,
+   "direct": 251,
    "via": 0,
    "keys": {
-    "type": 92,
-    "level": 136
+    "type": 164,
+    "level": 208
    },
    "values": {
-    "type=GENQ": 0,
-    "type=PL": 43,
-    "type=QP": 49
+    "type=GENQ": 24,
+    "type=PL": 68,
+    "type=QP": 72
    },
    "axes": {
-    "na": 0,
-    "ties": 24,
-    "constant": 0,
+    "na": 52,
+    "ties": 66,
+    "constant": 34,
     "single": 0,
-    "smallN": 50,
+    "smallN": 87,
     "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 56,
-    "optionsCombined": 59
+    "scaleHuge": 33,
+    "scaleTiny": 40,
+    "pow2": 45,
+    "offset": 49,
+    "outlier": 92,
+    "optionsCombined": 117
    },
    "axisGaps": [
-    "na",
-    "constant",
     "single",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset"
+    "largeN"
    ],
-   "factors": 14,
+   "factors": 13,
    "groups": 0,
    "pairs": {
-    "total": 500,
-    "uncovered": 301
+    "total": 435,
+    "uncovered": 31
    },
    "triples": {
     "total": 0,
@@ -46747,56 +45404,54 @@
    "r": [
     "metafor::escalc"
    ],
-   "direct": 328,
+   "direct": 554,
    "via": 0,
    "keys": {
-    "ai": 112,
-    "bi": 112,
-    "ci": 112,
-    "di": 112,
-    "m1i": 56,
-    "sd1i": 56,
-    "n1i": 56,
-    "m2i": 56,
-    "sd2i": 56,
-    "n2i": 56,
-    "ri": 23,
-    "ni": 38,
-    "x1i": 63,
-    "t1i": 63,
-    "x2i": 63,
-    "t2i": 63,
-    "xi": 66,
-    "mi": 15,
-    "ti": 36,
-    "add": 148,
-    "to": 153,
-    "drop00": 141
+    "ai": 172,
+    "bi": 172,
+    "ci": 172,
+    "di": 172,
+    "m1i": 86,
+    "sd1i": 86,
+    "n1i": 86,
+    "m2i": 86,
+    "sd2i": 86,
+    "n2i": 86,
+    "ri": 38,
+    "ni": 84,
+    "x1i": 93,
+    "t1i": 93,
+    "x2i": 93,
+    "t2i": 93,
+    "xi": 157,
+    "mi": 60,
+    "ti": 51,
+    "add": 328,
+    "to": 333,
+    "drop00": 278
    },
    "values": {
-    "to=all": 40,
-    "to=if0all": 41,
-    "to=none": 36,
-    "to=only0": 36
+    "to=all": 85,
+    "to=if0all": 86,
+    "to=none": 81,
+    "to=only0": 81
    },
    "axes": {
-    "na": 0,
+    "na": 110,
     "ties": 251,
-    "constant": 25,
+    "constant": 138,
     "single": 0,
-    "smallN": 91,
-    "largeN": 0,
+    "smallN": 210,
+    "largeN": 1,
     "scaleHuge": 0,
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
     "outlier": 87,
-    "optionsCombined": 228
+    "optionsCombined": 417
    },
    "axisGaps": [
-    "na",
     "single",
-    "largeN",
     "scaleHuge",
     "scaleTiny",
     "pow2",
@@ -46805,12 +45460,12 @@
    "factors": 34,
    "groups": 1,
    "pairs": {
-    "total": 2721,
-    "uncovered": 832
+    "total": 2524,
+    "uncovered": 397
    },
    "triples": {
-    "total": 3940,
-    "uncovered": 2219
+    "total": 2115,
+    "uncovered": 213
    }
   },
   "esH": {
@@ -47710,7 +46365,7 @@
     "glm"
    ],
    "direct": 525,
-   "via": 1020,
+   "via": 2012,
    "keys": {
     "weights": 525,
     "offset": 525,
@@ -48976,47 +47631,37 @@
    "r": [
     "psych::ICC"
    ],
-   "direct": 0,
+   "direct": 94,
    "via": 0,
    "keys": {
-    "alpha": 0,
-    "confLevel": 0,
-    "lmer": 0
+    "alpha": 37,
+    "confLevel": 51,
+    "lmer": 46
    },
    "values": {},
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 33,
+    "ties": 46,
+    "constant": 35,
     "single": 0,
-    "smallN": 0,
+    "smallN": 35,
     "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "scaleHuge": 29,
+    "scaleTiny": 38,
+    "pow2": 35,
+    "offset": 37,
+    "outlier": 29,
+    "optionsCombined": 42
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
     "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "largeN"
    ],
    "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 599,
-    "uncovered": 599
+    "total": 500,
+    "uncovered": 63
    },
    "triples": {
     "total": 0,
@@ -49774,7 +48419,7 @@
     "lm"
    ],
    "direct": 335,
-   "via": 840,
+   "via": 1832,
    "keys": {
     "weights": 0,
     "contrasts": 117,
@@ -50550,80 +49195,69 @@
    "r": [
     "mcr::mcreg"
    ],
-   "direct": 0,
+   "direct": 750,
    "via": 0,
    "keys": {
-    "methodReg": 0,
-    "methodCi": 0,
-    "methodBootstrapCi": 0,
-    "errorRatio": 0,
-    "confLevel": 0,
-    "slopeMeasure": 0,
-    "nsamples": 0,
-    "nnested": 0,
-    "rngSeed": 0,
-    "iterMax": 0,
-    "threshold": 0,
-    "naRm": 0,
-    "nBins": 0
+    "methodReg": 641,
+    "methodCi": 574,
+    "methodBootstrapCi": 577,
+    "errorRatio": 486,
+    "confLevel": 541,
+    "slopeMeasure": 489,
+    "nsamples": 521,
+    "nnested": 463,
+    "rngSeed": 621,
+    "iterMax": 482,
+    "threshold": 474,
+    "naRm": 475,
+    "nBins": 474
    },
    "values": {
-    "methodReg=Deming": 0,
-    "methodReg=LinReg": 0,
-    "methodReg=PBequi": 0,
-    "methodReg=PaBa": 0,
-    "methodReg=PaBaLarge": 0,
-    "methodReg=TS": 0,
-    "methodReg=WDeming": 0,
-    "methodReg=WLinReg": 0,
-    "methodCi=analytical": 0,
-    "methodCi=bootstrap": 0,
-    "methodCi=jackknife": 0,
-    "methodCi=nestedbootstrap": 0,
-    "methodBootstrapCi=BCa": 0,
-    "methodBootstrapCi=Student": 0,
-    "methodBootstrapCi=quantile": 0,
-    "methodBootstrapCi=tBoot": 0,
-    "slopeMeasure=radian": 0,
-    "slopeMeasure=tangent": 0
+    "methodReg=Deming": 81,
+    "methodReg=LinReg": 82,
+    "methodReg=PBequi": 78,
+    "methodReg=PaBa": 80,
+    "methodReg=PaBaLarge": 80,
+    "methodReg=TS": 78,
+    "methodReg=WDeming": 79,
+    "methodReg=WLinReg": 80,
+    "methodCi=analytical": 143,
+    "methodCi=bootstrap": 140,
+    "methodCi=jackknife": 148,
+    "methodCi=nestedbootstrap": 140,
+    "methodBootstrapCi=BCa": 142,
+    "methodBootstrapCi=Student": 144,
+    "methodBootstrapCi=quantile": 143,
+    "methodBootstrapCi=tBoot": 145,
+    "slopeMeasure=radian": 247,
+    "slopeMeasure=tangent": 239
    },
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 343,
+    "ties": 341,
+    "constant": 301,
     "single": 0,
-    "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "smallN": 313,
+    "largeN": 1,
+    "scaleHuge": 269,
+    "scaleTiny": 290,
+    "pow2": 356,
+    "offset": 284,
+    "outlier": 261,
+    "optionsCombined": 713
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
-    "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "single"
    ],
    "factors": 25,
    "groups": 3,
    "pairs": {
-    "total": 3840,
-    "uncovered": 3840
+    "total": 2663,
+    "uncovered": 166
    },
    "triples": {
-    "total": 10338,
-    "uncovered": 10338
+    "total": 5655,
+    "uncovered": 282
    }
   },
   "metabias": {
@@ -53316,13 +51950,13 @@
    "r": [
     "exact2x2::powerPaired2x2"
    ],
-   "direct": 58,
+   "direct": 64,
    "via": 0,
    "keys": {
-    "sigLevel": 34,
+    "sigLevel": 37,
     "alternative": 34,
     "strict": 32,
-    "nullOddsRatio": 35,
+    "nullOddsRatio": 38,
     "errbound": 34,
     "tsmethod": 36
    },
@@ -54841,78 +53475,68 @@
    "r": [
     "metafor::rma.uni"
    ],
-   "direct": 485,
+   "direct": 711,
    "via": 160,
    "keys": {
-    "method": 319,
-    "mods": 425,
-    "data": 65,
-    "intercept": 17,
-    "test": 305,
-    "level": 258,
-    "control": 156,
-    "weights": 0,
+    "method": 529,
+    "mods": 557,
+    "data": 137,
+    "intercept": 158,
+    "test": 475,
+    "level": 439,
+    "control": 216,
+    "weights": 171,
     "control.tau2Init": 0,
-    "control.threshold": 156,
-    "control.maxiter": 156,
+    "control.threshold": 216,
+    "control.maxiter": 216,
     "control.stepadj": 0,
     "control.tol": 0,
     "control.tau2Max": 0
    },
    "values": {
-    "method=DL": 33,
-    "method=EB": 28,
-    "method=EE": 32,
-    "method=FE": 22,
-    "method=GENQ": 0,
-    "method=GENQM": 0,
-    "method=HE": 31,
-    "method=HS": 32,
-    "method=HSk": 23,
-    "method=ML": 34,
-    "method=PM": 29,
-    "method=PMM": 0,
-    "method=REML": 32,
-    "method=SJ": 23,
-    "test=knha": 93,
-    "test=t": 76,
-    "test=z": 136
+    "method=DL": 48,
+    "method=EB": 43,
+    "method=EE": 47,
+    "method=FE": 37,
+    "method=GENQ": 15,
+    "method=GENQM": 15,
+    "method=HE": 46,
+    "method=HS": 47,
+    "method=HSk": 38,
+    "method=ML": 49,
+    "method=PM": 44,
+    "method=PMM": 15,
+    "method=REML": 47,
+    "method=SJ": 38,
+    "test=knha": 146,
+    "test=t": 131,
+    "test=z": 198
    },
    "axes": {
-    "na": 0,
-    "ties": 97,
-    "constant": 0,
-    "single": 0,
-    "smallN": 145,
+    "na": 95,
+    "ties": 193,
+    "constant": 80,
+    "single": 53,
+    "smallN": 223,
     "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 142,
-    "weights0": 0,
-    "weightsExtreme": 0,
-    "weightsFrac": 0,
-    "optionsCombined": 372
+    "scaleHuge": 64,
+    "scaleTiny": 106,
+    "pow2": 117,
+    "offset": 114,
+    "outlier": 211,
+    "weights0": 56,
+    "weightsExtreme": 56,
+    "weightsFrac": 56,
+    "optionsCombined": 598
    },
    "axisGaps": [
-    "na",
-    "constant",
-    "single",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "weights0",
-    "weightsExtreme",
-    "weightsFrac"
+    "largeN"
    ],
    "factors": 28,
    "groups": 0,
    "pairs": {
-    "total": 3815,
-    "uncovered": 2561
+    "total": 3790,
+    "uncovered": 1443
    },
    "triples": {
     "total": 0,
@@ -54924,98 +53548,94 @@
    "r": [
     "metafor::rma.glmm"
    ],
-   "direct": 0,
+   "direct": 233,
    "via": 0,
    "keys": {
-    "measure": 0,
-    "ai": 0,
-    "bi": 0,
-    "ci": 0,
-    "di": 0,
-    "n1i": 0,
-    "n2i": 0,
-    "x1i": 0,
-    "t1i": 0,
-    "x2i": 0,
-    "t2i": 0,
-    "xi": 0,
-    "mi": 0,
-    "ni": 0,
-    "ti": 0,
-    "mods": 0,
-    "data": 0,
-    "intercept": 0,
-    "model": 0,
-    "method": 0,
-    "coding": 0,
-    "cor": 0,
-    "test": 0,
-    "level": 0,
-    "btt": 0,
-    "nAGQ": 0,
-    "add": 0,
-    "to": 0,
-    "drop00": 0
+    "measure": 227,
+    "ai": 93,
+    "bi": 44,
+    "ci": 93,
+    "di": 44,
+    "n1i": 49,
+    "n2i": 49,
+    "x1i": 28,
+    "t1i": 28,
+    "x2i": 28,
+    "t2i": 28,
+    "xi": 112,
+    "mi": 41,
+    "ni": 43,
+    "ti": 28,
+    "mods": 165,
+    "data": 89,
+    "intercept": 148,
+    "model": 176,
+    "method": 149,
+    "coding": 166,
+    "cor": 147,
+    "test": 146,
+    "level": 171,
+    "btt": 114,
+    "nAGQ": 151,
+    "add": 172,
+    "to": 177,
+    "drop00": 135
    },
    "values": {
-    "measure=IRLN": 0,
-    "measure=IRR": 0,
-    "measure=OR": 0,
-    "measure=PLN": 0,
-    "measure=PLO": 0,
-    "measure=PR": 0,
-    "measure=RD": 0,
-    "measure=RR": 0,
-    "model=CM.AL": 0,
-    "model=CM.EL": 0,
-    "model=UM.FS": 0,
-    "model=UM.RS": 0,
-    "method=EE": 0,
-    "method=ML": 0,
-    "test=t": 0,
-    "test=z": 0,
-    "to=all": 0,
-    "to=if0all": 0,
-    "to=none": 0,
-    "to=only0": 0
+    "measure=IRLN": 28,
+    "measure=IRR": 28,
+    "measure=OR": 28,
+    "measure=PLN": 28,
+    "measure=PLO": 28,
+    "measure=PR": 28,
+    "measure=RD": 29,
+    "measure=RR": 30,
+    "model=CM.AL": 40,
+    "model=CM.EL": 39,
+    "model=UM.FS": 49,
+    "model=UM.RS": 48,
+    "method=EE": 74,
+    "method=ML": 75,
+    "test=t": 74,
+    "test=z": 72,
+    "to=all": 47,
+    "to=if0all": 42,
+    "to=none": 51,
+    "to=only0": 37
    },
    "axes": {
-    "na": 0,
+    "na": 105,
     "ties": 0,
-    "constant": 0,
+    "constant": 112,
     "single": 0,
-    "smallN": 0,
+    "smallN": 116,
     "largeN": 0,
     "scaleHuge": 0,
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 0
+    "optionsCombined": 223
    },
    "axisGaps": [
-    "na",
     "ties",
-    "constant",
     "single",
-    "smallN",
     "largeN",
     "scaleHuge",
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier",
-    "optionsCombined"
+    "outlier"
    ],
-   "factors": 41,
+   "factors": 34,
    "groups": 1,
    "pairs": {
-    "total": 6186,
-    "uncovered": 6186
+    "total": 4057,
+    "uncovered": 147
    },
    "triples": {
-    "total": 1575,
-    "uncovered": 1575
+    "total": 792,
+    "uncovered": 17
    }
   },
   "rmaMh": {
@@ -55094,32 +53714,32 @@
    "r": [
     "metafor::rma.mv"
    ],
-   "direct": 0,
+   "direct": 452,
    "via": 0,
    "keys": {
-    "mods": 0,
-    "data": 0,
-    "intercept": 0,
-    "random": 0,
-    "struct": 0,
-    "dist": 0,
-    "R": 0,
-    "Rscale": 0,
-    "sparse": 0,
-    "method": 0,
-    "test": 0,
-    "dfs": 0,
-    "level": 0,
+    "mods": 297,
+    "data": 452,
+    "intercept": 294,
+    "random": 437,
+    "struct": 233,
+    "dist": 80,
+    "R": 153,
+    "Rscale": 150,
+    "sparse": 305,
+    "method": 302,
+    "test": 305,
+    "dfs": 335,
+    "level": 359,
     "btt": 0,
-    "sigma2": 0,
-    "tau2": 0,
-    "rho": 0,
+    "sigma2": 143,
+    "tau2": 193,
+    "rho": 198,
     "gamma2": 0,
     "phi": 0,
     "slab": 0,
     "control": 0,
-    "dist.names": 0,
-    "dist.values": 0,
+    "dist.names": 21,
+    "dist.values": 21,
     "control.maxiter": 0,
     "control.sigma2Init": 0,
     "control.tau2Init": 0,
@@ -55128,75 +53748,68 @@
     "control.phiInit": 0
    },
    "values": {
-    "struct=AR": 0,
-    "struct=CAR": 0,
-    "struct=CS": 0,
-    "struct=DIAG": 0,
-    "struct=GEN": 0,
-    "struct=HAR": 0,
-    "struct=HCS": 0,
-    "struct=ID": 0,
-    "struct=SPEXP": 0,
-    "struct=SPGAU": 0,
-    "struct=SPLIN": 0,
-    "struct=SPRAT": 0,
-    "struct=SPSPH": 0,
-    "struct=UN": 0,
-    "dist=euclidean": 0,
-    "dist=manhattan": 0,
-    "dist=maximum": 0,
-    "Rscale=cor": 0,
-    "Rscale=cor0": 0,
-    "Rscale=cov0": 0,
-    "Rscale=none": 0,
-    "Rscale=0": 0,
-    "Rscale=1": 0,
-    "Rscale=2": 0,
-    "Rscale=3": 0,
-    "method=ML": 0,
-    "method=REML": 0,
-    "test=t": 0,
-    "test=z": 0,
-    "dfs=contain": 0,
-    "dfs=residual": 0
+    "struct=AR": 16,
+    "struct=CAR": 15,
+    "struct=CS": 16,
+    "struct=DIAG": 15,
+    "struct=GEN": 15,
+    "struct=HAR": 15,
+    "struct=HCS": 15,
+    "struct=ID": 15,
+    "struct=SPEXP": 20,
+    "struct=SPGAU": 20,
+    "struct=SPLIN": 19,
+    "struct=SPRAT": 18,
+    "struct=SPSPH": 19,
+    "struct=UN": 15,
+    "dist=euclidean": 19,
+    "dist=manhattan": 20,
+    "dist=maximum": 20,
+    "Rscale=cor": 15,
+    "Rscale=cor0": 15,
+    "Rscale=cov0": 15,
+    "Rscale=none": 15,
+    "Rscale=0": 15,
+    "Rscale=1": 15,
+    "Rscale=2": 15,
+    "Rscale=3": 15,
+    "method=ML": 156,
+    "method=REML": 146,
+    "test=t": 160,
+    "test=z": 145,
+    "dfs=contain": 114,
+    "dfs=residual": 114
    },
    "axes": {
-    "na": 0,
+    "na": 218,
     "ties": 0,
-    "constant": 0,
+    "constant": 216,
     "single": 0,
-    "smallN": 0,
+    "smallN": 225,
     "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
+    "scaleHuge": 224,
+    "scaleTiny": 212,
+    "pow2": 214,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 0
+    "optionsCombined": 452
    },
    "axisGaps": [
-    "na",
     "ties",
-    "constant",
     "single",
-    "smallN",
     "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
     "offset",
-    "outlier",
-    "optionsCombined"
+    "outlier"
    ],
    "factors": 39,
    "groups": 1,
    "pairs": {
-    "total": 8728,
-    "uncovered": 8728
+    "total": 8471,
+    "uncovered": 4013
    },
    "triples": {
-    "total": 12852,
-    "uncovered": 12852
+    "total": 10095,
+    "uncovered": 8799
    }
   },
   "rmaPeto": {
@@ -55317,46 +53930,36 @@
    "r": [
     "metafor::robust"
    ],
-   "direct": 0,
+   "direct": 45,
    "via": 0,
    "keys": {
-    "adjust": 0,
-    "clubSandwich": 0
+    "adjust": 31,
+    "clubSandwich": 24
    },
    "values": {},
    "axes": {
-    "na": 0,
-    "ties": 0,
-    "constant": 0,
+    "na": 21,
+    "ties": 23,
+    "constant": 21,
     "single": 0,
-    "smallN": 0,
+    "smallN": 19,
     "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
-    "outlier": 0,
-    "optionsCombined": 0
+    "scaleHuge": 10,
+    "scaleTiny": 19,
+    "pow2": 23,
+    "offset": 21,
+    "outlier": 19,
+    "optionsCombined": 18
    },
    "axisGaps": [
-    "na",
-    "ties",
-    "constant",
     "single",
-    "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
-    "outlier",
-    "optionsCombined"
+    "largeN"
    ],
-   "factors": 14,
+   "factors": 13,
    "groups": 0,
    "pairs": {
-    "total": 417,
-    "uncovered": 417
+    "total": 333,
+    "uncovered": 27
    },
    "triples": {
     "total": 0,
@@ -55426,50 +54029,50 @@
    "r": [
     "pROC::roc.test"
    ],
-   "direct": 171,
+   "direct": 174,
    "via": 0,
    "keys": {
-    "method": 126,
-    "specificity": 78,
-    "sensitivity": 90,
-    "partialAuc": 76,
-    "focus": 99,
-    "correct": 93,
-    "alternative": 117,
-    "paired": 102,
-    "confLevel": 111,
-    "bootN": 106,
+    "method": 125,
+    "specificity": 95,
+    "sensitivity": 98,
+    "partialAuc": 63,
+    "focus": 104,
+    "correct": 103,
+    "alternative": 105,
+    "paired": 98,
+    "confLevel": 113,
+    "bootN": 111,
     "bootStratified": 104,
-    "levels": 73,
-    "direction": 109
+    "levels": 74,
+    "direction": 110
    },
    "values": {
-    "method=bootstrap": 27,
+    "method=bootstrap": 26,
     "method=delong": 24,
-    "method=sensitivity": 25,
+    "method=sensitivity": 26,
     "method=specificity": 24,
-    "method=venkatraman": 26,
-    "focus=sensitivity": 48,
-    "focus=specificity": 51,
-    "alternative=greater": 37,
-    "alternative=less": 44,
-    "alternative=two.sided": 36,
-    "direction=<": 36,
-    "direction=>": 36,
-    "direction=auto": 37
+    "method=venkatraman": 25,
+    "focus=sensitivity": 59,
+    "focus=specificity": 45,
+    "alternative=greater": 33,
+    "alternative=less": 27,
+    "alternative=two.sided": 45,
+    "direction=<": 37,
+    "direction=>": 37,
+    "direction=auto": 36
    },
    "axes": {
-    "na": 72,
-    "ties": 73,
-    "constant": 64,
+    "na": 83,
+    "ties": 77,
+    "constant": 66,
     "single": 0,
-    "smallN": 58,
+    "smallN": 69,
     "largeN": 0,
-    "scaleHuge": 61,
+    "scaleHuge": 65,
     "scaleTiny": 62,
-    "pow2": 68,
-    "offset": 83,
-    "outlier": 54,
+    "pow2": 76,
+    "offset": 71,
+    "outlier": 47,
     "optionsCombined": 150
    },
    "axisGaps": [
@@ -55479,7 +54082,7 @@
    "factors": 23,
    "groups": 1,
    "pairs": {
-    "total": 1765,
+    "total": 1759,
     "uncovered": 37
    },
    "triples": {
@@ -55792,12 +54395,12 @@
    "r": [
     "pROC::smooth"
    ],
-   "direct": 77,
+   "direct": 80,
    "via": 0,
    "keys": {
     "method": 42,
     "n": 42,
-    "bw": 50,
+    "bw": 53,
     "adjust": 48,
     "kernel": 46
    },
@@ -55828,7 +54431,7 @@
    "groups": 0,
    "pairs": {
     "total": 631,
-    "uncovered": 20
+    "uncovered": 21
    },
    "triples": {
     "total": 0,
@@ -57694,62 +56297,55 @@
    "r": [
     "metafor::vcalc"
    ],
-   "direct": 0,
+   "direct": 135,
    "via": 0,
    "keys": {
-    "cluster": 0,
-    "subgroup": 0,
-    "obs": 0,
-    "type": 0,
-    "time1": 0,
-    "time2": 0,
-    "grp1": 0,
-    "grp2": 0,
-    "w1": 0,
-    "w2": 0,
-    "rho": 0,
-    "phi": 0,
-    "checkpd": 0,
-    "rvars": 0
+    "cluster": 135,
+    "subgroup": 66,
+    "obs": 60,
+    "type": 60,
+    "time1": 67,
+    "time2": 47,
+    "grp1": 65,
+    "grp2": 65,
+    "w1": 35,
+    "w2": 35,
+    "rho": 74,
+    "phi": 70,
+    "checkpd": 92,
+    "rvars": 9
    },
    "values": {},
    "axes": {
-    "na": 0,
+    "na": 69,
     "ties": 0,
-    "constant": 0,
+    "constant": 65,
     "single": 0,
-    "smallN": 0,
+    "smallN": 66,
     "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
+    "scaleHuge": 64,
+    "scaleTiny": 73,
+    "pow2": 66,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 0
+    "optionsCombined": 80
    },
    "axisGaps": [
-    "na",
     "ties",
-    "constant",
     "single",
-    "smallN",
     "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
     "offset",
-    "outlier",
-    "optionsCombined"
+    "outlier"
    ],
-   "factors": 26,
+   "factors": 22,
    "groups": 1,
    "pairs": {
-    "total": 1719,
-    "uncovered": 1719
+    "total": 1154,
+    "uncovered": 98
    },
    "triples": {
-    "total": 224,
-    "uncovered": 224
+    "total": 88,
+    "uncovered": 4
    }
   },
   "vcovCL": {

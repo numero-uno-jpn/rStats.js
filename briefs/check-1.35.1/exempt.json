@@ -179,6 +179,502 @@
         "@optionsCombined": "*"
       },
       "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "confintLmer",
+      "levels": {
+        "method": "boot",
+        "nsim": "default"
+      },
+      "reason": "R's default nsim (500 refits) with method \"boot\" takes minutes per case in the emulated x86_64 R of the reference image, so the arrays of experiments/fuzz1351-mixed-new.R forbid it and one case outside them (confint.lmer, method \"boot\", seed 5, nsim left out) compares it; its combinations with the other factors are not run (the refits are those of a given nsim)"
+    },
+    {
+      "fn": "confintGlmer",
+      "levels": {
+        "method": "boot",
+        "nsim": "default"
+      },
+      "reason": "R's default nsim (500 refits) with method \"boot\" takes minutes per case in the emulated x86_64 R of the reference image, so the arrays of experiments/fuzz1351-mixed-new.R forbid it and one case outside them (confint.lmer, method \"boot\", seed 5, nsim left out) compares it; its combinations with the other factors are not run (the refits are those of a given nsim)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "nsim": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "seed": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "useU": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "reForm": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "newdata": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "allowNewLevels": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "newparams.theta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "newparams.beta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@na": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@ties": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@constant": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@single": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@smallN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@largeN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@scaleHuge": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@scaleTiny": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@pow2": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@offset": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@outlier": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@optionsCombined": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "nsim": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "seed": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "useU": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "reForm": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "newdata": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "allowNewLevels": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "newparams.theta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "newparams.beta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@na": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@ties": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@constant": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@single": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@smallN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@largeN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@scaleHuge": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@scaleTiny": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@pow2": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@offset": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@outlier": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@optionsCombined": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "nsim": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "seed": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "useU": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "reForm": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "newdata": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "allowNewLevels": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "newparams.theta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "newparams.beta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@na": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@ties": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@constant": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@single": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@smallN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@largeN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@scaleHuge": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@scaleTiny": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@pow2": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@offset": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@outlier": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@optionsCombined": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
     }
   ]
 }

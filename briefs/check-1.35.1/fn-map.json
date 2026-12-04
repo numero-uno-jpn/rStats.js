@@ -120,6 +120,25 @@
     "factanal": { "export": "factanal", "options": { "factors": null } },
     "coxph": { "export": "coxph", "options": { "conf.int": "confLevel" } },
     "mcreg": { "export": "mcreg", "options": { "NBins": "nBins" } },
-    "ICC.tight": { "export": "ICC" }
+    "ICC.tight": { "export": "ICC" },
+
+    "summary.emmGrid": { "export": "emmSummary", "also": ["emmeans", "pairs", "lm", "glm", "lmer", "glmer"] },
+    "confint.emmGrid": { "export": "emmConfint", "also": ["emmeans", "lm", "glm", "lmer"] },
+    "test.emmGrid": { "export": "emmTest", "also": ["emmeans", "lm", "glm", "lmer"] },
+    "emmeans.new": { "export": "emmeans", "also": ["emmSummary", "contrast", "lm", "glm", "lmer", "glmer"], "options": { "specs": null } },
+    "emtrends.new": { "export": "emtrends", "also": ["emmSummary", "contrast", "lm", "glm"], "options": { "specs": null } },
+    "ref_grid.new": { "export": "refGrid", "also": ["emmSummary", "lm", "glm", "manova"], "options": { "mult.levs": "multLevs" } },
+    "joint_tests.new": { "export": "jointTests", "also": ["lm", "glm", "lmer"] },
+    "regrid.new": { "export": "regrid", "also": ["emmeans", "emmSummary", "pairs", "lm", "glm", "lmer"] },
+    "plot.emmGrid": { "export": "emmPlotData", "also": ["emmeans", "lm", "glm"], "options": { "int.adjust": "adjust", "adjust": "comparisonAdjust" } },
+    "bootMer.lmer": { "export": "bootMerLmer", "also": ["lmer"], "options": { "use.u": "useU", "re.form": "reForm" } },
+    "bootMer.glmer": { "export": "bootMerGlmer", "also": ["glmer"], "options": { "use.u": "useU", "re.form": "reForm" } },
+    "confint.lmer": { "export": "confintLmer", "also": ["lmer"], "options": { "boot.type": "bootType" } },
+    "confint.glmer": { "export": "confintGlmer", "also": ["glmer"], "options": { "boot.type": "bootType" } },
+    "simulate.lmer": { "export": "simulateLmer", "also": ["lmer"], "options": { "use.u": "useU", "re.form": "reForm", "allow.new.levels": "allowNewLevels" } },
+    "simulate.glmer": { "export": "simulateGlmer", "also": ["glmer"], "options": { "use.u": "useU", "re.form": "reForm", "allow.new.levels": "allowNewLevels" } },
+    "qr": { "export": "qr", "options": { "LAPACK": "lapack" } },
+    "qr.Q": { "export": "qrQ", "options": { "Dvec": "dvec" } },
+    "outer": { "export": "outer", "options": { "FUN": "fun" } }
   }
 }

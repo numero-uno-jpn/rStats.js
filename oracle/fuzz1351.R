@@ -8,11 +8,29 @@
 # of its own. Its output, one JSON document, goes unchanged under "experiments" into the file of its area (the word
 # after "fuzz1351-"), except the cases of the axis largeN, which go to <area>-large.json.gz (see split_large below).
 # The sample fuzz1351-smoke has no fixture (its test reads its output).
+#
+# The environment variable FUZZ1351_ONLY (a regular expression; scripts/oracle.sh passes it into the container) runs
+# only the experiments whose names match it, e.g.
+#   FUZZ1351_ONLY='^fuzz1351-(tests-|emmeans-new$|mixed-new$)' npm run oracle -- fuzz1351
+# Unset or empty, every experiment runs (as before). The file of an area is written whole from the experiments run, so
+# the expression must take every experiment of an area or none of it (an area left half would lose the others from
+# its file): it stops before running R otherwise. The files of the areas it leaves out are not touched.
 NAMES <- sub("^_(.*)\\.R$", "\\1", sort(list.files("/oracle", pattern = "^_fuzz1351-.*\\.R$")))
 NAMES <- NAMES[!NAMES %in% c("fuzz1351-lib", "fuzz1351-smoke")]
+area_of <- function(nm) sub("-.*$", "", sub("^fuzz1351-", "", nm))
+ONLY <- Sys.getenv("FUZZ1351_ONLY")
+if (nzchar(ONLY)) {
+  keep <- grepl(ONLY, NAMES)
+  if (!any(keep)) stop("FUZZ1351_ONLY='", ONLY, "' matches no experiment (", paste(NAMES, collapse = ", "), ")")
+  half <- unique(vapply(NAMES, area_of, "")[keep])
+  half <- half[vapply(half, function(a) !all(keep[vapply(NAMES, area_of, "") == a]), NA)]
+  if (length(half) > 0) stop("FUZZ1351_ONLY='", ONLY, "' takes part of the area(s) ", paste(half, collapse = ", "),
+    " (", paste(NAMES[!keep & vapply(NAMES, area_of, "") %in% half], collapse = ", "), " left out)")
+  NAMES <- NAMES[keep]
+  cat(sprintf("FUZZ1351_ONLY: %s\n", paste(NAMES, collapse = ", ")))
+}
 rscript <- file.path(R.home("bin"), "Rscript")
 lib <- readLines("/oracle/_fuzz1351-lib.R")
-area_of <- function(nm) sub("-.*$", "", sub("^fuzz1351-", "", nm))
 docs_of <- list()
 for (nm in NAMES) {
   script <- tempfile(fileext = ".R")
@@ -26,7 +44,7 @@ for (nm in NAMES) {
   cat(sprintf("%s: 1 document\n", nm))
 }
 pk <- c("jsonlite", "TOSTER", "pROC", "clinfun", "powerSurvEpi", "epiR", "survival", "cmprsk", "survivalROC", "mcr", "psych",
-  "metafor", "lme4", "emmeans")
+  "metafor", "lme4", "emmeans", "lmerTest", "pbkrtest", "boot")
 packages <- vapply(pk, function(p) as.character(packageVersion(p)), "")
 tj <- function(x) jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA)
 # The cases of the axis largeN (one per function, some hundreds of KB each: briefs/check-1.35.1.ja.md section 4, the

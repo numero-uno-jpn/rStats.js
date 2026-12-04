@@ -11,6 +11,8 @@
 #   docker build --platform linux/amd64 -f oracle/Dockerfile.r46 -t rstats-oracle-amd64:4.6.2 oracle
 # --network none keeps the container offline. demo/ is mounted read-write as /demo because
 # oracle/demo.R reads demo/examples.R and writes demo/r-results.json there.
+# FUZZ1351_ONLY (a regular expression), when set, goes into the container: oracle/fuzz1351.R then runs only the
+# experiments it matches. RSTATS_ORACLE_NAME, when set, names the container (docker run --name).
 set -eu
 
 cd "$(dirname "$0")/.."
@@ -37,15 +39,15 @@ for name in "$@"; do
   # (random-number fixtures: arm64 R differs from x86_64 R in the last digit
   # because of FMA contraction; see oracle/_random.R)
   if grep -q '^# oracle-platform: amd64' "oracle/$name.R"; then
-    docker run --rm --network none --memory "$MEM" --memory-swap "$MEM" --platform linux/amd64 --entrypoint Rscript \
-      -e LANGUAGE=en -e LC_ALL=C.UTF-8 \
+    docker run --rm ${RSTATS_ORACLE_NAME:+--name "$RSTATS_ORACLE_NAME"} --network none --memory "$MEM" --memory-swap "$MEM" --platform linux/amd64 --entrypoint Rscript \
+      -e LANGUAGE=en -e LC_ALL=C.UTF-8 -e FUZZ1351_ONLY \
       -v "$PWD/oracle:/oracle:ro" \
       -v "$PWD/test/fixtures:/out" \
       -v "$PWD/demo:/demo" \
       "$AMD64_IMAGE" --vanilla "/oracle/$name.R"
   else
-    docker run --rm --network none --memory "$MEM" --memory-swap "$MEM" --entrypoint Rscript \
-      -e LANGUAGE=en -e LC_ALL=C.UTF-8 \
+    docker run --rm ${RSTATS_ORACLE_NAME:+--name "$RSTATS_ORACLE_NAME"} --network none --memory "$MEM" --memory-swap "$MEM" --entrypoint Rscript \
+      -e LANGUAGE=en -e LC_ALL=C.UTF-8 -e FUZZ1351_ONLY \
       -v "$PWD/oracle:/oracle:ro" \
       -v "$PWD/test/fixtures:/out" \
       -v "$PWD/demo:/demo" \
