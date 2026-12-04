@@ -82,6 +82,14 @@ and much used in 1.29.0, smoothing in 1.30.0, optimisation and likelihood in 1.3
 are mostly there under other names (`lmSummary` for `summary.lm`), terms of formulas (`poly`, `ns`, `bs`) or R's
 machinery (generics, `model.frame`).
 
+Candidates (2026-12-05, the order not decided): **classification and clustering**, to cover what
+[simple-statistics](https://simple-statistics.github.io/) has beyond rStats.js's `kmeans`, `hclust`, `cutree` and
+`lda`: silhouette widths (`cluster::silhouette`), class breaks (`classInt::classIntervals`: Fisher-Jenks, Jenks, equal
+intervals), a naive Bayes classifier with its predictions (`e1071::naiveBayes`, `predict`: Gaussian for numbers, counts
+with Laplace smoothing for categories) and optimal one-dimensional k-means (`Ckmeans.1d.dp`, which is not in the
+reference image yet: whether to add it is to be decided; without it the function cannot be compared with R). About 6 to
+8 functions, one version. simple-statistics' perceptron is left out (see Out of scope).
+
 ## Left out by decision
 
 Each version's behaviour document (`oracle/*-behaviour.md`, "Choices" or "rStats.js's choices") records what was left
@@ -114,7 +122,8 @@ multiple imputation [mice] and Gaussian mixture models [mclust]. Recycling distr
 (`rnorm(3, mean = c(0, 10, 100))`), since `map` does the same with R's results and random stream (see
 [docs/differences-from-r.md](docs/differences-from-r.md#design-choice-random-numbers)). The other RNG kinds (Wichmann-Hill,
 Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP) and normal kinds (Kinderman-Ramberg, Ahrens-Dieter, Box-Muller): they
-serve only to reproduce old code.
+serve only to reproduce old code. Learning algorithms with no counterpart in R, such as simple-statistics' online perceptron
+(`PerceptronModel`): nothing to compare them with.
 
 ## Speed
 

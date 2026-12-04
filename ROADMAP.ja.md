@@ -75,6 +75,13 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 457 個の関数のうち [docs/ja/r-functions.md](docs/ja/r-functions.md) にないものの多くは、別の名前 (`summary.lm` に対する
 `lmSummary`)、式の中の関数 (`poly`・`ns`・`bs`)、R の仕組みの関数 (総称関数、`model.frame`) です。
 
+候補 (2026-12-05、順番は未定): **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって
+rStats.js の `kmeans`・`hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り
+(`classInt::classIntervals`: Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`:
+数値の列は正規分布、カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージに
+まだないので、足すかを決める。足さなければ R と照合できない)。関数 6〜8 個、1 版の大きさ。simple-statistics の
+パーセプトロンは入れない (対象外の節)。
+
 ## 決めて含めていないもの
 
 各版の挙動の文書 (`oracle/*-behaviour.md` の「Choices」または「rStats.js's choices」) に、含めなかったものとその理由を
@@ -103,7 +110,8 @@ SciPy のうち R に対応するもののない部分 (`scipy.special` の大�
 ベクトルとしてのリサイクル (`rnorm(3, mean = c(0, 10, 100))`): `map` で R と同じ結果と乱数列が得られるためです
 ([docs/ja/differences-from-r.md](docs/ja/differences-from-r.md#design-choice-random-numbers) を参照)。ほかの RNG の種類 (Wichmann-Hill、
 Marsaglia-Multicarry、Super-Duper、Knuth-TAOCP) と正規乱数の種類 (Kinderman-Ramberg、Ahrens-Dieter、Box-Muller):
-古いコードの再現にしか使わないためです。
+古いコードの再現にしか使わないためです。R に対応のない学習の手法、たとえば simple-statistics のオンラインの
+パーセプトロン (`PerceptronModel`): 照合する相手がないためです。
 
 ## 速度
 
