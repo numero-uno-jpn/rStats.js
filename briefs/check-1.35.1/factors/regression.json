@@ -310,6 +310,7 @@
     "rqSummary": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "groups": [["iid","se"],["covariance","level"]],
+      "groupsEdited": true,
       "forbidden": [{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant values have no outlier"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant values have only ties"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"}],
       "factors": {
         "se": {"levels":[{"level":"default","absent":true},{"level":"nid","eq":["nid"]},{"level":"rank","eq":["rank"]}]},
