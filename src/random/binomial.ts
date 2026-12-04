@@ -9,6 +9,7 @@ import { unifRand } from "./rng.js";
 import { generate, powInt } from "./common.js";
 import { qbinom } from "../distributions/binomial.js";
 import { maxOf } from "../internal/extremes.js";
+import { ddAdd, ddDiv, ddSub, type DD } from "../special/dd.js";
 
 const INT_MAX = 2147483647;
 
@@ -233,19 +234,25 @@ export function rmultinom(n: number, size: number, prob: readonly number[]): num
   // later categories still have probability (c(0.5, 0.5, 1e-16) sums to 1 in doubles, and the third was always 0)
   const rest = new Array<number>(K + 1).fill(0);
   for (let k = K - 1; k >= 0; k--) rest[k] = rest[k + 1]! + pr[k]!;
+  // The remaining probability as R keeps it: the sum of the probabilities, less each one taken, in extended precision
+  // (here double-double), and the binomial probability its quotient rounded once: with 1 less the earlier ones in
+  // doubles, (1/3) / (1 - 1/3) was 0.49999999999999994 where R draws with 0.5, which moved the counts of rmultinom(1,
+  // 63420, c(1, 1, 1)) by one (1.35.1, experiments/check1351-p3c-random-probe1.txt)
+  let sumDD: DD = [0, 0];
+  for (const v of pr) sumDD = ddAdd(sumDD, [v, 0]);
   const draw = (): number[] => {
     const out = new Array<number>(K).fill(0);
     let left = total;
-    let pTot = 1;
+    let pTot: DD = sumDD;
     for (let k = 0; k < K - 1; k++) {
       if (pr[k]) {
-        let pk = pr[k]! / pTot;
+        let pk = ddDiv([pr[k]!, 0], pTot)[0];
         if (pk >= 1 && rest[k + 1]! > 0) pk = pr[k]! / rest[k]!;
         out[k] = pk < 1 ? rbinom1(left, pk) : left;
         left -= out[k]!;
       }
       if (left <= 0) return out;
-      pTot -= pr[k]!;
+      pTot = ddSub(pTot, [pr[k]!, 0]);
     }
     out[K - 1] = left;
     return out;

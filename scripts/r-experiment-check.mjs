@@ -46,6 +46,10 @@ const ALLOWED_PACKAGES = new Set([
   // added while the owner was away, as recommended (the owner's decision of 2026-12-04). Their public functions are only
   // called
   "pracma", "deSolve",
+  // extraDistr, parallel and tidyr (the references of oracle/extradist.R, rextradist.R, distsummary.R, rngkind.R and
+  // pivot.R; in the oracle image since then): 1.35.1 P3, added while the owner was away, as recommended (the integrator's
+  // decision of 2026-12-04). Their public functions are only called
+  "extraDistr", "parallel", "tidyr",
 ]);
 
 /**
@@ -883,6 +887,43 @@ const REFERENCE_FUNCTIONS = [
   "diagnostics.deSolve", "DLLfunc", "DLLres", "euler", "euler.1D", "lagderiv", "lagvalue", "lsoda", "lsodar",
   "lsode", "lsodes", "matplot.0D", "matplot.1D", "matplot.deSolve", "nearestEvent", "ode", "ode.1D", "ode.2D",
   "ode.3D", "ode.band", "plot.1D", "radau", "rk4", "rkMethod", "SCOC", "timestep", "vode", "zvode",
+  // extraDistr 1.10.0.5, parallel (R 4.6.2) and tidyr 1.3.2 (1.35.1 P3, added while the owner was away, as recommended):
+  // their exported functions (getNamespaceExports; none is also a function of base, stats, utils, graphics, grDevices or
+  // methods, and none is used as a variable name or a string by an earlier experiment)
+  "dbbinom", "dbern", "dbetapr", "dbhatt", "dbnbinom", "dbvnorm", "dbvpois", "dcat", "ddgamma", "ddirichlet",
+  "ddirmnom", "ddlaplace", "ddnorm", "ddunif", "ddweibull", "dfatigue", "dfrechet", "dgev", "dgompertz", "dgpd",
+  "dgpois", "dgumbel", "dhcauchy", "dhnorm", "dht", "dhuber", "dinvchisq", "dinvgamma", "dkumar", "dlaplace",
+  "dlgser", "dlomax", "dlst", "dmixnorm", "dmixpois", "dmnom", "dmvhyper", "dnhyper", "dnsbeta", "dpareto", "dpower",
+  "dprop", "drayleigh", "dsgomp", "dskellam", "dslash", "dtbinom", "dtnorm", "dtpois", "dtriang", "dwald", "dzib",
+  "dzinb", "dzip", "pbbinom", "pbern", "pbetapr", "pbhatt", "pbnbinom", "pcat", "pdgamma", "pdlaplace", "pdnorm",
+  "pdunif", "pdweibull", "pfatigue", "pfrechet", "pgev", "pgompertz", "pgpd", "pgpois", "pgumbel", "phcauchy",
+  "phnorm", "pht", "phuber", "pinvchisq", "pinvgamma", "pkumar", "plaplace", "plgser", "plomax", "plst", "pmixnorm",
+  "pmixpois", "pnhyper", "pnsbeta", "ppareto", "ppower", "pprop", "prayleigh", "psgomp", "pslash", "ptbinom",
+  "ptnorm", "ptpois", "ptriang", "pwald", "pzib", "pzinb", "pzip", "qbern", "qbetapr", "qcat", "qdunif", "qdweibull",
+  "qfatigue", "qfrechet", "qgev", "qgompertz", "qgpd", "qgumbel", "qhcauchy", "qhnorm", "qht", "qhuber", "qinvchisq",
+  "qinvgamma", "qkumar", "qlaplace", "qlgser", "qlomax", "qlst", "qnhyper", "qnsbeta", "qpareto", "qpower", "qprop",
+  "qrayleigh", "qtbinom", "qtlambda", "qtnorm", "qtpois", "qtriang", "qzib", "qzinb", "qzip", "rbbinom", "rbern",
+  "rbetapr", "rbhatt", "rbnbinom", "rbvnorm", "rbvpois", "rcat", "rcatlp", "rdgamma", "rdirichlet", "rdirmnom",
+  "rdlaplace", "rdnorm", "rdunif", "rdweibull", "rfatigue", "rfrechet", "rgev", "rgompertz", "rgpd", "rgpois",
+  "rgumbel", "rhcauchy", "rhnorm", "rht", "rhuber", "rinvchisq", "rinvgamma", "rkumar", "rlaplace", "rlgser",
+  "rlomax", "rlst", "rmixnorm", "rmixpois", "rmnom", "rmvhyper", "rnhyper", "rnsbeta", "rpareto", "rpower", "rprop",
+  "rrayleigh", "rsgomp", "rsign", "rskellam", "rslash", "rtbinom", "rtlambda", "rtnorm", "rtpois", "rtriang", "rwald",
+  "rzib", "rzinb", "rzip",
+  "closeNode", "clusterApply", "clusterApplyLB", "clusterCall", "clusterEvalQ", "clusterExport", "clusterMap",
+  "clusterSetRNGStream", "clusterSplit", "detectCores", "getDefaultCluster", "makeCluster", "makeForkCluster",
+  "makePSOCKcluster", "mc.reset.stream", "mcaffinity", "mccollect", "mclapply", "mcMap", "mcmapply", "mcparallel",
+  "nextRNGStream", "nextRNGSubStream", "parApply", "parCapply", "parLapply", "parLapplyLB", "parRapply", "parSapply",
+  "parSapplyLB", "pvec", "recvData", "recvOneData", "registerClusterType", "sendData", "setDefaultCluster",
+  "splitIndices", "stopCluster",
+  "%>%", "all_of", "any_of", "as_tibble", "build_longer_spec", "build_wider_spec", "check_pivot_spec", "chop",
+  "complete", "complete_", "contains", "crossing", "crossing_", "drop_na", "drop_na_", "ends_with", "everything",
+  "expand", "expand_", "expand_grid", "extract", "extract_", "extract_numeric", "fill", "fill_", "full_seq", "gather",
+  "gather_", "hoist", "last_col", "matches", "nest", "nest_", "nest_legacy", "nesting", "nesting_", "num_range",
+  "one_of", "pack", "pivot_longer", "pivot_longer_spec", "pivot_wider", "pivot_wider_spec", "replace_na", "separate",
+  "separate_", "separate_longer_delim", "separate_longer_position", "separate_rows", "separate_rows_",
+  "separate_wider_delim", "separate_wider_position", "separate_wider_regex", "spread", "spread_", "starts_with",
+  "tibble", "tidyr_legacy", "tribble", "unchop", "uncount", "unite", "unite_", "unnest", "unnest_", "unnest_auto",
+  "unnest_legacy", "unnest_longer", "unnest_wider", "unpack",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */

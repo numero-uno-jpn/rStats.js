@@ -101,7 +101,11 @@ function fDensity(x: number, m: number, n: number, log: boolean): number {
   }
   // A small df: Loader's form loses about ε |log(df/2)| / 2 in its exponent (incbetPrefactor.ts), and the factor m^2 n
   // below underflowed (df(6.6e-112, 3.2e-173, 1868) was -Infinity on the log scale, NaN at x = 4.6e-157)
-  if (Math.min(m, n) / 2 < SMALL_SHAPE) return fromLog(fLogDensity(m, n, ddLog(pd), ddLog(qd)), log);
+  // (log p from q where q is below 1e-20, and log q from p likewise: the double-double p = 1 - q resolves q only to
+  // 1e-32 absolute, and (m/2 - 1) log p was 0 for -54 at df(2.15e-218, 6.58e121, 2.31e-216), whose log density was
+  // 3.99 for -49.84; 1.35.1, experiments/check1351-p3c-dpq-mpmath1.txt)
+  const logOf = (v: DD, other: DD): DD => (other[0] < 1e-20 ? [-(other[0] + other[1]), 0] : ddLog(v));
+  if (Math.min(m, n) / 2 < SMALL_SHAPE) return fromLog(fLogDensity(m, n, logOf(pd, qd), logOf(qd, pd)), log);
   // (m >= 2 here: SMALL_SHAPE is 1, so df1 < 2 took the branch above; R's form for df1 < 2, whose 2 (m + n) overflowed
   // for df2 near 1e308, was never reached and is gone; issue #32)
   const q = qd[0];

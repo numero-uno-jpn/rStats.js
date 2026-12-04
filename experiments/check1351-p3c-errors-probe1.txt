@@ -1,0 +1,42 @@
+pmvnorm(c(5.167, 6.308), Inf, corr = C, sigma = S) : 4.9920104158517153e-31   [warning: both ‘corr’ and ‘sigma’ specified: ignoring ‘sigma’] 
+pmvnorm(c(5.167, 6.308), Inf, corr = C) : 4.9920104158517153e-31 
+pmvnorm(c(5.167, 6.308), Inf, sigma = S) : -7.2701421025168448e-27 
+pmvnorm(c(-1, 0), c(1, 2), corr = diag(2), sigma = 4 * diag(2)) : 0.32581347004278877   [warning: both ‘corr’ and ‘sigma’ specified: ignoring ‘sigma’] 
+pmvnorm(c(-1, 0), c(1, 2), corr = diag(2)) : 0.32581347004278877 
+pmvnorm(c(-1, 0), c(1, 2), sigma = 4 * diag(2)) : 0.13070941045047244 
+pmvnorm(-1.711, 1.116, corr = matrix(1)) : ERROR: ‘sigma’ not specified: cannot compute pnorm 
+pmvnorm(-1.711, 1.116, sigma = matrix(1)) : 0.82424837628333181 
+pmvnorm(-1.711, 1.116) : ERROR: ‘sigma’ not specified: cannot compute pnorm 
+pmvt(-1.711, 1.116, df = 3, corr = matrix(1)) : 0.73431663841141537 
+pmvt(-Inf, 1, df = 0.343) : ERROR: ‘df’ is not an integer 
+pmvt(c(-Inf, -Inf), c(1, 1), df = 2.5) : ERROR: ‘df’ is not an integer 
+pmvnorm(c(1.047, 0.157), c(0.547, -0.343), corr = matrix(c(1, -1, -1, 1), 2)) : ERROR: at least one element of ‘lower’ is larger than ‘upper’ 
+pmvnorm(c(1, 0), c(0, 1)) : ERROR: at least one element of ‘lower’ is larger than ‘upper’ 
+pbirthday(25, classes = 0, coincident = 0.5) : 1 
+pbirthday(25, classes = 0) : NaN 
+pbirthday(c(1, 2, 25), classes = 0.5) : 0 2 -1.1925681927744342e+30 
+pbirthday(1, classes = 0) : NaN 
+qbirthday(0.5, classes = 0) : ERROR: missing value where TRUE/FALSE needed 
+medpolish(m, maxiter = -1) overall/row/col/residuals : 4.25 -2.25 -0.25 1.25 0.25 0 0 -1 1 -3.5 3.5 1 -1 3.5 -3.5 
+medpolish(m, maxiter = 0) : 4.25 -2.25 -0.25 1.25 0.25 0 0 -1 1 -3.5 3.5 1 -1 3.5 -3.5 
+medpolish(m, maxiter = 1) : 4.25 -2.25 -0.25 1.25 0.25 0 0 -1 1 -3.5 3.5 1 -1 3.5 -3.5   [warning: medpolish() did not converge in 1 iteration] 
+medpolish(m, maxiter = 3) : 4.25 -2.25 -0.25 1.25 0.25 0 0 -1 1 -3.5 3.5 1 -1 3.5 -3.5 
+subset(d1, FALSE, select = c(h, x)) : h | x | 0 
+subset(d1, NA, select = c(h, x)) : h | x | 0 
+merge(x, y, by = 'k', by.x = 'k') : k    | v.x  | s    | v.y  | t    | v    | NA   | q    | -0.7 | f    
+merge(x, y, by = 'k') : k    | v.x  | s    | v.y  | t    | v    | NA   | q    | -0.7 | f    
+merge(x, y, by = 'k', by.y = 'k') : k    | v.x  | s    | v.y  | t    | v    | NA   | q    | -0.7 | f    
+merge(x, y, by = 'v', by.x = 'k') : k   | v   | s   | k.y | t   
+Skew(c(0, NA, 0, 3.8e294), method = 1) : NA 
+Skew(c(0, 1, 5), method = 1) : 0.59517006413949725 
+Skew(c(0, Inf, 5)) : NaN 
+Kurt(c(1, NA, 3, 4)) : NA 
+MeanAD(c(NA, 6e300, 1.2e301), center = 10) : NA 
+MeanAD(c(NA, 6, 12)) : NA 
+Mode(c(1, 1, 2, NA)) : NA 
+Mode(c(1, 1, 2, NA), na.rm = TRUE) : 1 
+CoefVar(c(NA, 1.9e294, 3.8e294), unbiased = TRUE, na.rm = TRUE) : Inf 
+CoefVar(c(1, 2, 4)) : 0.65465367070797709 
+CoefVar(c(1, NA, 4)) : NA 
+prod(1e200 x3, 1e-200 x3) : 0.99999999999999989 
+prod(1e300, 1e300, 1e-300, 1e-300) : 1.0000000000000002 

@@ -67,6 +67,11 @@ export interface FuzzCall {
    * case itself is left as it is. Without it, the record as recorded.
    */
   prepareR?: (c: FuzzCase) => RCall;
+  /**
+   * The options' vectors of strings passed as strings (column names: subset's select, merge's by); without it they are
+   * read as numbers, as every other recorded vector (1.35.1 P3).
+   */
+  keepStrings?: boolean;
 }
 
 /** A known difference: the cases it covers and why they differ. */
@@ -92,11 +97,11 @@ export function rows(v: unknown, nrow: number): number[][] {
 }
 
 /** R's option names as rStats.js's ("conf.level" -> "confLevel", "p.adjust.method" -> "pAdjustMethod"). */
-export function camelOptions(opts: Record<string, unknown>): Record<string, unknown> {
+export function camelOptions(opts: Record<string, unknown>, keepStrings = false): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(opts)) {
     const name = k.split(".").map((p, i) => (i === 0 ? p : p.charAt(0).toUpperCase() + p.slice(1))).join("");
-    out[name] = Array.isArray(v) ? v.map((x) => (typeof x === "string" ? rNumber(x) : x)) : v;
+    out[name] = Array.isArray(v) && !keepStrings ? v.map((x) => (typeof x === "string" ? rNumber(x) : x)) : v;
   }
   return out;
 }
@@ -329,12 +334,12 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
       const options = typeof f.options === "function" ? f.options(c) : f.options;
       const r = f.prepareR === undefined ? c.r : f.prepareR(c);
       const bad = f.relTol !== undefined
-        ? compareRelative(r, () => f.call(c.input, camelOptions(c.opts)), f.relTol, options)
+        ? compareRelative(r, () => f.call(c.input, camelOptions(c.opts, f.keepStrings)), f.relTol, options)
         : f.normTol !== undefined
-        ? compareRelative(r, () => f.call(c.input, camelOptions(c.opts)), typeof f.normTol === "function" ? f.normTol(c) : f.normTol, options, true)
+        ? compareRelative(r, () => f.call(c.input, camelOptions(c.opts, f.keepStrings)), typeof f.normTol === "function" ? f.normTol(c) : f.normTol, options, true)
         : f.map === undefined
-        ? compareCall(r, () => f.call(c.input, camelOptions(c.opts)), options)
-        : compareCall(mapR(r, f.map), () => mapFields(f.call(c.input, camelOptions(c.opts)), f.map!), options);
+        ? compareCall(r, () => f.call(c.input, camelOptions(c.opts, f.keepStrings)), options)
+        : compareCall(mapR(r, f.map), () => mapFields(f.call(c.input, camelOptions(c.opts, f.keepStrings)), f.map!), options);
       if (bad.length === 0) return;
       const k = known.find((x) => x.fn === c.fn && x.when(c));
       if (k === undefined) unexpected.push(`${label(c, i)}: ${bad.join("; ")}`);

@@ -14,7 +14,9 @@ export function ddExp(x: DD): DD {
   if (!isDoubleDouble()) return [Math.exp(hi), 0];
   if (Number.isNaN(hi)) return [NaN, 0];
   if (hi > 709.8) return [Infinity, 0];
-  if (hi < -708) return [Math.exp(hi) * (1 + x[1]), 0];
+  // (exp(hi) is 0 below about -745.1, where the low part of a huge hi can exceed 1 in size: 0 times a negative 1 +
+  // x[1] was -0, and 1 / rgamma(1.1e-85, scale 3) -Infinity in rinvgamma; 1.35.1)
+  if (hi < -708) return [hi < -746 ? 0 : Math.exp(hi) * (1 + x[1]), 0];
   const n = Math.round(hi / LN2[0]);
   // r = x - n log 2 (|r| <= 0.35)
   let r = ddSub(x, ddMulNum(LN2, n));

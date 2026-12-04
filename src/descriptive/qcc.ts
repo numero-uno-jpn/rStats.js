@@ -755,6 +755,7 @@ export interface EwmaSmoothResult {
 
 /**
  * EWMA smoothing of y in the order of x. It computes `z_t = lambda y_t + (1 - lambda) z_{t-1}` from `z_0 = start`.
+ * A lambda outside [0, 1] is an error, as in qcc.
  *
  * Equivalent to `qcc::ewmaSmooth()` in R.
  * @category Descriptive statistics
@@ -763,6 +764,8 @@ export function ewmaSmooth(x: readonly number[], y: readonly number[], options: 
   checkOptions(options, EWMA_SMOOTH_KEYS, "ewmaSmooth"); // generated: option-keys.mjs
   if (x.length !== y.length) throw new RangeError("x and y must have the same length");
   const lambda = options.lambda ?? 0.2;
+  // qcc's check (it returned values for any lambda; 1.35.1, experiments/fuzz1351-descriptive-qcc.json)
+  if (!(lambda >= 0 && lambda <= 1)) throw new RangeError("lambda parameter must be between 0 and 1");
   const order = x.map((_, i) => i).sort((i, j) => x[i]! - x[j]! || i - j);
   const ys = order.map((i) => y[i]!);
   const start = options.start ?? ys[0]!;

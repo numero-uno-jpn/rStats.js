@@ -20,6 +20,10 @@
     "survfit": { "confType": { "a": "arcsin", "log-": "log-log", "logi": "logit", "n": "none", "p": "plain" } }
   },
   "functions": {
+    "predict.rq": { "export": "rqPredict", "also": ["rq"] },
+    "predict.rq.interval": { "export": "rqPredictInterval", "also": ["rq"] },
+    "anova.rq": { "export": "rqAnova", "also": ["rq"], "options": { "form": null } },
+    "anova.clm": { "export": "clmAnova", "also": ["clm"], "options": { "type": null } },
     "var": { "export": "variance" },
     "bizdays": { "export": "bizdays", "options": { "FinCenter": "finCenter" } },
     "predict.HoltWinters": { "export": "predictHoltWinters", "also": ["holtWinters"] },
@@ -153,6 +157,12 @@
     "predict.basis": { "export": "predictBasis", "also": ["bs", "ns"] },
     "predict.spline": { "export": "predictSpline" },
     "predict.ppr": { "export": "pprPredict", "also": ["ppr"] },
-    "seq": { "export": "seq", "options": { "from": null, "to": null } }
+    "seq": { "export": "seq", "options": { "from": null, "to": null } },
+    "pmvnorm": { "export": "pmvnorm" },
+    "pbvnorm": { "export": "pbvnorm" },
+    ".Random.seed": { "export": "getRandomSeed" },
+    ".Random.seed<-": { "export": "setRandomSeed" },
+    "pivot_longer": { "export": "pivotLonger", "options": { "names_to": "namesTo", "names_prefix": "namesPrefix", "names_sep": "namesSep", "names_pattern": "namesPattern", "names_transform": "namesTransform", "values_to": "valuesTo", "values_drop_na": "valuesDropNa", "cols_vary": "colsVary" } },
+    "pivot_wider": { "export": "pivotWider", "options": { "names_from": "namesFrom", "values_from": "valuesFrom", "id_cols": "idCols", "names_prefix": "namesPrefix", "names_sep": "namesSep", "names_sort": "namesSort", "names_vary": "namesVary", "values_fill": "valuesFill", "values_fn": "valuesFn" } }
   }
 }

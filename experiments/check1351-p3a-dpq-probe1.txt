@@ -1,0 +1,62 @@
+pbeta(x, 0, 0) x = -Inf -1 0 0.5 1 Inf : 0.5 0.5 0.5 0.5 1 1 
+pbeta(x, 0, 0, log.p) x = -Inf -1 0 0.5 1 Inf : -0.69314718055994529 -0.69314718055994529 -0.69314718055994529 -0.69314718055994529 0 0 
+pbeta(-Inf, 2, 3), pbeta(-Inf, 0, 3), pbeta(-Inf, 2, 0) : 0 1 0 
+df(Inf, 3, 5), df(Inf, 3, 5, log) , df(Inf, 0.5, 0.003), df(1e300, 3, 5, log) : 0 -Inf NaN -2414.8094247479426 
+Warning message:
+In df(Inf, 0.5, 0.003) : NaNs produced
+df(1e300, 2.27e-48, 1086.1, log) : -Inf 
+Warning message:
+dweibull(c(1e10, 1e300), 39343.18) : NaN NaN 
+In dweibull(c(1e+10, 1e+300), 39343.17942111) : NaNs produced
+Warning message:
+dweibull(1e300, 2), dweibull(1e300, 200) : 0 NaN 
+In dweibull(1e+300, 200) : NaNs produced
+dbeta(1, 21.17, 1.2e69, ncp = 52531), dbeta(1, 21.17, 1.2e69), dbeta(1, 2, 1e10), dbeta(1, 2, 1e300) : NaN 0 0 0 
+Warning message:
+In dbeta(1, 21.1662941361183, 1.19974958473549e+69, ncp = 52531.2701954998) :
+  NaNs produced
+dbeta(0, 1.2e69, 2), dbeta(0.5, 2, 1e300) : 0 0 
+qgamma(c(-Inf, 0), Inf, scale = 0, lower = F, log = T) : Inf 0 
+qgamma(c(0, 0.5, 1), Inf, scale = 0), qgamma(c(0, 0.5, 1), Inf), qgamma(c(0, 0.5, 1), 2, scale = 0) : 0 NaN Inf 0 Inf Inf 0 NaN Inf 
+Warning messages:
+1: In qgamma(c(0, 0.5, 1), Inf, scale = 0) : NaNs produced
+2: In qgamma(c(0, 0.5, 1), 2, scale = 0) : NaNs produced
+pgamma(c(0, 1, Inf), 0, rate = 0), pgamma(c(0, 1, Inf), 2, rate = 0), pgamma(c(0, 1, Inf), 0) : 0 0 NaN 0 0 NaN 0 1 1 
+Warning messages:
+1: In pgamma(c(0, 1, Inf), 0, rate = 0) : NaNs produced
+2: In pgamma(c(0, 1, Inf), 2, rate = 0) : NaNs produced
+Warning message:
+pgamma(c(0, 1, Inf), Inf, rate = 0), pgamma(c(0, 1, Inf), Inf) : 0 0 NaN 0 0 1 
+In pgamma(c(0, 1, Inf), Inf, rate = 0) : NaNs produced
+Warning messages:
+qgamma(c(0, 1, 0.5), 13.185, scale = -27.9), qnbinom(c(0, 1, 0.5), size = -1.071, mu = 0), qnbinom(c(0, 1, 0.5), size = -1, mu = 3) : 0 Inf NaN 0 0 0 NaN NaN NaN 
+1: In qgamma(c(0, 1, 0.5), 13.185, scale = -27.9) : NaNs produced
+2: In qnbinom(c(0, 1, 0.5), size = -1, mu = 3) : NaNs produced
+Warning messages:
+qnorm(c(0, 1, 0.5), 0, -1), qexp(c(0, 1, 0.5), -1), qpois(c(0, 1, 0.5), -1) : -Inf Inf NaN NaN NaN NaN NaN NaN NaN 
+1: In qnorm(c(0, 1, 0.5), 0, -1) : NaNs produced
+2: In qexp(c(0, 1, 0.5), -1) : NaNs produced
+3: In qpois(c(0, 1, 0.5), -1) : NaNs produced
+Warning messages:
+qhyper(c(-Inf, 0), 2448, 20, 1, lower = F, log = T), qhyper(c(0, 1), 2448, 20, 1, lower = F), qhyper(c(-Inf, 0), 2448, 20, 1, log = T) : NaN 0 1 0 NaN 1 
+1: In qhyper(c(-Inf, 0), 2448, 20, 1, lower.tail = FALSE, log.p = TRUE) :
+  NaNs produced
+2: In qhyper(c(-Inf, 0), 2448, 20, 1, log.p = TRUE) : NaNs produced
+qbinom(c(-Inf, 0), 5, 0.3, log = T), qpois(c(-Inf, 0), 3, lower = F, log = T) : 0 5 Inf 0 
+phyper(2:5, 12.25, 2341017551, 213980, lower = F, log = T) : -22.507644543595454 -30.996910053634178 -39.827087016431797 -48.973110283677407 
+phyper(2:5, 12, 2341017551, 213980, lower = F, log = T) : -22.507644543595454 -30.996910053634178 -39.827087016431797 -48.973110283677407 
+qhyper(c(-34.338905296878728, -28.621578597114773), 12, ..., lower = F, log = T) : 12 12 
+qhyper(exp(c(-34.338905296878728, -28.621578597114773)), 12.25, ..., lower = F) : 12 12 
+psignrank(c(0, 9356, 9357), 755, log = T) : -523.32612132275869 -351.80344905529279 -351.79413574767591 
+psignrank(c(101922, 101923, 101924), 755, log = T) : -26.408929787726809 -26.407728362447379 -26.406526967823684 
+psignrank(c(100134, 100135, 100139, 100140), 755, log = T) : -28.606307589362945 -28.605051015780571 -28.600025031788373 -28.598768613373569 
+psignrank(c(75593, 75594, 75606, 75607), 464) : 0.99999999999998834 0.99999999999998845 0.99999999999998879 0.99999999999998879 
+pwilcox(c(5487, 5488, 6432, 6433), 53, 122, lower = F, log = T) : -33.712202835854995 -33.745024418596024 -93.699971452985622 -93.908179745350736 
+pwilcox(c(5645, 5646, 6465, 6466, 5393, 5394, 5395, 5396), 53, 122, lower = F, log = T) : -39.257767766536865 -39.29534522475128 -104.5960253585002 -Inf -30.7433561113866 -30.773770938199519 -30.804210033477805 -30.834673423901414 
+pwilcox(c(0, 103, 104), 21, 117, log = T) : -56.488950771759022 -35.423627144338468 -35.314304672051996 
+pwilcox(c(1272, 1273, 1275, 1276), 11, 116, lower = F) : 3.1470337819070818e-15 1.7983050182326182e-15 4.4957625455815455e-16 0 
+Warning message:
+dnbinom(c(0, 1e-9, 1), size = 0, mu = 5e5, log = T), dnbinom(c(0, 1), size = 0, prob = 0.5, log = T) : 0 NaN -Inf 0 -Inf 
+In dnbinom(c(0, 1e-09, 1), size = 0, mu = 503536.344008886, log = TRUE) :
+  NaNs produced
+done

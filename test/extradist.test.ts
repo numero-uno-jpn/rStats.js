@@ -270,9 +270,11 @@ describe("extreme arguments", () => {
   });
 
   it("inverse gamma: huge alpha, a subnormal gamma quantile", () => {
-    // alpha above 1e15: the gamma tail at the rounded z (the first-order correction for its low part gave 8.09e16)
+    // alpha above 1e15 (the first-order correction for the low part of z gave 8.09e16; the gamma tail at the rounded z,
+    // 0.5 = pgamma(beta / x, alpha, { lowerTail: false }), was the expected value until 1.35.1): beta / x is
+    // 2.03e17 standard deviations below alpha (mpmath, experiments/check1351-p3c-extra-mpmath1.txt), so P[X <= x] = 1
     const [x, alpha, beta] = [2.403439191651939e-65, 1.527471870384886e67, 367.1185757428926];
-    expect(pinvgamma(x, alpha, { beta })).toBe(pgamma(beta / x, alpha, { lowerTail: false }));
+    expect(pinvgamma(x, alpha, { beta })).toBe(1);
     // the gamma density subnormal while f z is not: the linear value from the log (lost 3e-11)
     const [x2, alpha2, beta2] = [4.8625730065674e-33, 3.0242277399093077e32, 1.4705528173795366];
     const ld = dinvgamma(x2, alpha2, { beta: beta2, log: true });

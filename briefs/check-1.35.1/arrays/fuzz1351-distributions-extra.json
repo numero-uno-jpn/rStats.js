@@ -1,0 +1,653 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-distributions-extra.R (1.35.1 P3): extraDistr's inverse gamma, Kumaraswamy, Pareto, triangular and Laplace distributions (d, p, q, r) and parallel's nextRNGStream and nextRNGSubStream. Extra factors as experiments/fuzz1351-distributions-dpq.R and -random.R: x, the class of the points (d/p: extraDistr's own quantiles in the body, far in the tails and in the log tails, the edges of the support and outside it, NaN/NA/Inf; q: probabilities of such classes), the class of each positional parameter (alpha; kumar's a and b), for r the count and the generator's kind; for the streams the state given (set.seed under L'Ecuyer-CMRG, after draws, components near the moduli, a state of another kind) and the number of steps chained (1, 2, 7). The named parameters (beta; pareto's a and b; triang's a, b, c; laplace's mu and sigma) are custom: drawn within the factors file's level.",
+  "seeds": [
+    1351011,
+    1351012,
+    1351013,
+    1351014,
+    1351015,
+    1351016,
+    1351017
+  ],
+  "functions": {
+    "dinvgamma": {
+      "export": "dinvgamma",
+      "factors": [
+        "beta",
+        "log",
+        "x",
+        "alpha"
+      ],
+      "custom": [
+        "beta"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "alpha": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pinvgamma": {
+      "export": "pinvgamma",
+      "factors": [
+        "beta",
+        "lowerTail",
+        "logP",
+        "x",
+        "alpha"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "beta"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "alpha": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qinvgamma": {
+      "export": "qinvgamma",
+      "factors": [
+        "beta",
+        "lowerTail",
+        "logP",
+        "x",
+        "alpha"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "beta"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "alpha": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rinvgamma": {
+      "export": "rinvgamma",
+      "factors": [
+        "beta",
+        "count",
+        "rng",
+        "alpha"
+      ],
+      "custom": [
+        "beta"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "alpha": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dkumar": {
+      "export": "dkumar",
+      "factors": [
+        "log",
+        "x",
+        "a",
+        "b"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "a": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "b": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pkumar": {
+      "export": "pkumar",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "a",
+        "b"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "a": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "b": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qkumar": {
+      "export": "qkumar",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "a",
+        "b"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "a": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "b": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "rkumar": {
+      "export": "rkumar",
+      "factors": [
+        "count",
+        "rng",
+        "a",
+        "b"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ],
+        "a": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "b": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dpareto": {
+      "export": "dpareto",
+      "factors": [
+        "a",
+        "b",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "a",
+        "b"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "ppareto": {
+      "export": "ppareto",
+      "factors": [
+        "a",
+        "b",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "a",
+        "b"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qpareto": {
+      "export": "qpareto",
+      "factors": [
+        "a",
+        "b",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "a",
+        "b"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "rpareto": {
+      "export": "rpareto",
+      "factors": [
+        "a",
+        "b",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "a",
+        "b"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "dtriang": {
+      "export": "dtriang",
+      "factors": [
+        "a",
+        "b",
+        "c",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "a",
+        "b",
+        "c"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "ptriang": {
+      "export": "ptriang",
+      "factors": [
+        "a",
+        "b",
+        "c",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "a",
+        "b",
+        "c"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qtriang": {
+      "export": "qtriang",
+      "factors": [
+        "a",
+        "b",
+        "c",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "a",
+        "b",
+        "c"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "rtriang": {
+      "export": "rtriang",
+      "factors": [
+        "a",
+        "b",
+        "c",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "a",
+        "b",
+        "c"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "dlaplace": {
+      "export": "dlaplace",
+      "factors": [
+        "mu",
+        "sigma",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "mu",
+        "sigma"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "plaplace": {
+      "export": "plaplace",
+      "factors": [
+        "mu",
+        "sigma",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "mu",
+        "sigma"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qlaplace": {
+      "export": "qlaplace",
+      "factors": [
+        "mu",
+        "sigma",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "mu",
+        "sigma"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "rlaplace": {
+      "export": "rlaplace",
+      "factors": [
+        "mu",
+        "sigma",
+        "count",
+        "rng"
+      ],
+      "custom": [
+        "mu",
+        "sigma"
+      ],
+      "extra": {
+        "count": [
+          "default",
+          "small",
+          "many",
+          "nonInt",
+          "invalid"
+        ],
+        "rng": [
+          "default",
+          "lecuyer",
+          "rounding"
+        ]
+      }
+    },
+    "nextRNGStream": {
+      "export": "nextRNGStream",
+      "factors": [
+        "state",
+        "steps"
+      ],
+      "extra": {
+        "state": [
+          "default",
+          "drawn",
+          "large",
+          "invalid"
+        ],
+        "steps": [
+          "default",
+          "two",
+          "many"
+        ]
+      }
+    },
+    "nextRNGSubStream": {
+      "export": "nextRNGSubStream",
+      "factors": [
+        "state",
+        "steps"
+      ],
+      "extra": {
+        "state": [
+          "default",
+          "drawn",
+          "large",
+          "invalid"
+        ],
+        "steps": [
+          "default",
+          "two",
+          "many"
+        ]
+      }
+    }
+  }
+}
