@@ -5,7 +5,7 @@
 
 import { median } from "../internal/denseHelpers.js";
 import { lm, type LmResult } from "../models/lm.js";
-import { reported, unreported } from "../internal/warnings.js";
+import { reported, reportWarnings, unreported } from "../internal/warnings.js";
 import { OCSB_CRITICAL, OCSB_M } from "./ocsbCritical.js";
 import { centred, powerOfTwoScale, shiftReference, standardise } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -306,7 +306,8 @@ export interface SupsmuOptions {
 }
 
 /**
- * Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`. The
+ * Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`.
+ * Observations with a missing or infinite value are left out with R's warning. The
  * result has the unique x; tied x are ordered by y (as R) and their fits averaged. With tied x and the span `"cv"` the
  * result differs from R's (R's cross-validation with ties was not found): give a fixed span for such data.
  *
@@ -331,6 +332,12 @@ export function supsmu(x: readonly number[], y: readonly number[], options: Sups
   const wAll = options.wt ?? x.map(() => 1);
   const periodic = options.periodic === true;
   if (periodic && x.some((v) => Number.isFinite(v) && (v < 0 || v > 1))) throw new RangeError("'x' must be between 0 and 1 for periodic smooth");
+  // R's warning for the observations left out (its two texts; 1.35.1, experiments/check1351-p2c-smooth-probe1.R)
+  const dropped = x.filter((v, i) => !Number.isFinite(v) || !Number.isFinite(y[i]!)).length;
+  if (dropped === x.length) throw new RangeError("no finite observations");
+  if (dropped > 0) {
+    reportWarnings("supsmu", [dropped === 1 ? "1 observation with NA, NaN or Inf deleted" : `${dropped} observations with NAs, NaNs and/or Infs deleted`]);
+  }
   if (options.wt !== undefined || periodic) return supsmuGeneral(x, y, wAll, span0, options.bass ?? 0, periodic);
   // tied x are ordered by y, as R (1.35.0, from an outside reader's account checked on R's fits: the running lines' windows
   // count observations, so the order within a tie decides which of them a window holds; ordered by the input before,

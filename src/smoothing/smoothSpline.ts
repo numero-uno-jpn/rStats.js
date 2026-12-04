@@ -69,7 +69,7 @@ export interface SmoothSplineControl {
   tol?: number;
   /** The relative tolerance. Default `2e-8`. */
   eps?: number;
-  /** The largest number of iterations. Default `500`. */
+  /** The largest number of iterations (0 or below: R's error "invalid 'control.spar'"). Default `500`. */
   maxit?: number;
 }
 
@@ -93,9 +93,9 @@ export interface SmoothSplineOptions {
   allKnots?: boolean;
   /** The number of inner knots (at most the number of unique x). */
   nknots?: number;
-  /** Added to the degrees of freedom in GCV. Default `0`. */
+  /** Added to the degrees of freedom in GCV (not negative). Default `0`. */
   dfOffset?: number;
-  /** The weight of the degrees of freedom in GCV. Default `1`. */
+  /** The weight of the degrees of freedom in GCV (positive). Default `1`. */
   penalty?: number;
   /** The control of the search for spar. */
   controlSpar?: SmoothSplineControl;
@@ -194,6 +194,9 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   checkOptions(options, SMOOTH_SPLINE_KEYS, "smoothSpline"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "controlSpar"), SMOOTH_SPLINE_CONTROL_SPAR_KEYS, "smoothSpline", "controlSpar"); // generated: option-keys.mjs
   const n0 = x.length;
+  // R's checks of the control values come first (1.35.1, experiments/fuzz1351-smoothing-models.R: maxit <= 0 is
+  // "invalid 'control.spar'" whatever else is wrong; df.offset < 0 and penalty <= 0 are errors)
+  if (options.controlSpar?.maxit !== undefined && !(options.controlSpar.maxit > 0)) throw new RangeError("invalid 'control.spar'");
   if (y.length !== n0) throw new RangeError("'x' and 'y' lengths differ");
   if (x.some((v) => !Number.isFinite(v)) || y.some((v) => !Number.isFinite(v))) throw new RangeError("missing or infinite values in inputs are not allowed");
   const wGiven = options.w === undefined ? new Array<number>(n0).fill(1) : Array.from(options.w);
@@ -276,6 +279,8 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   }
   const ratio = t1 / t2;
   const dfOffset = options.dfOffset ?? 0, penalty = options.penalty ?? 1;
+  if (!(dfOffset >= 0)) throw new RangeError("df.offset must be numeric and >= 0");
+  if (!(penalty > 0)) throw new RangeError("penalty must be numeric and > 0");
   const cv = options.cv === true;
   // R's warning (1.34.1's fuzz135-realdata: cars, whose speeds are tied)
   if (cv && nx < x.length) warnings.push("cross-validation with non-unique 'x' values seems doubtful");

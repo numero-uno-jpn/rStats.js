@@ -1,0 +1,673 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-plot-emmip.R (1.35.1 P2, plot data): emmip(fit, formula, plotit = FALSE) on its options (emmeans' and ref_grid's, CIs, level), the fit and the input axes (largeN: one case outside the arrays). Extra factors: model (the fit: y ~ A * B + x by lm, its log, a logit and a Poisson glm, lmer, a bivariate lm, clm of an ordered response) and form (the formula: A ~ B, B ~ A, ~ A, A ~ x).",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "emmip": {
+      "export": "emmipData",
+      "factors": [
+        "CIs",
+        "level",
+        "at",
+        "covReduce",
+        "covKeep",
+        "nuisance",
+        "wtNuis",
+        "offset",
+        "lmerDf",
+        "df",
+        "type",
+        "regrid",
+        "multName",
+        "mode",
+        "rescale",
+        "nesting",
+        "sigma",
+        "biasAdjust",
+        "multLevs",
+        "counterfactuals",
+        "by",
+        "weights",
+        "model",
+        "form",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "at",
+        "covReduce",
+        "covKeep",
+        "nuisance",
+        "multName",
+        "rescale",
+        "nesting",
+        "multLevs",
+        "counterfactuals",
+        "by",
+        "sigma"
+      ],
+      "r": {
+        "wtNuis": "wt.nuis",
+        "lmerDf": "lmer.df",
+        "biasAdjust": "bias.adjust"
+      },
+      "extra": {
+        "model": [
+          "default",
+          "log",
+          "logit",
+          "poisson",
+          "lmer",
+          "mlm",
+          "clm"
+        ],
+        "form": [
+          "default",
+          "rev",
+          "one",
+          "cov"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "counterfactuals": "string",
+            "form": "default"
+          },
+          "reason": "counterfactuals A leaves B out of the grid, which the formula A ~ B needs (R: No variable named B)"
+        },
+        {
+          "levels": {
+            "counterfactuals": "string",
+            "form": "rev"
+          },
+          "reason": "counterfactuals A leaves B out of the grid, which the formula B ~ A needs"
+        },
+        {
+          "levels": {
+            "counterfactuals": "string",
+            "form": "cov"
+          },
+          "reason": "counterfactuals A leaves x out of the grid, which the formula A ~ x needs"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "form": "cov"
+          },
+          "reason": "counterfactuals A and B leave x out of the grid, which the formula A ~ x needs"
+        },
+        {
+          "levels": {
+            "nuisance": "given",
+            "form": "default"
+          },
+          "reason": "the nuisance factor B is not in the grid the formula A ~ B needs"
+        },
+        {
+          "levels": {
+            "nuisance": "given",
+            "form": "rev"
+          },
+          "reason": "the nuisance factor B is not in the grid the formula B ~ A needs"
+        },
+        {
+          "levels": {
+            "counterfactuals": "string",
+            "model": "lmer"
+          },
+          "reason": "emmeans stops for counterfactuals of an lmer fit (argument \"options\" is missing): one row outside the arrays"
+        },
+        {
+          "levels": {
+            "counterfactuals": "given",
+            "model": "lmer"
+          },
+          "reason": "emmeans stops for counterfactuals of an lmer fit (argument \"options\" is missing): one row outside the arrays"
+        },
+        {
+          "levels": {
+            "mode": "cum.prob",
+            "model": "lmer"
+          },
+          "reason": "for an lmer fit emmeans reads mode as lmer.df (R: 'arg' should be one of satterthwaite, kenward-roger, asymptotic)"
+        },
+        {
+          "levels": {
+            "mode": "exc.prob",
+            "model": "lmer"
+          },
+          "reason": "for an lmer fit emmeans reads mode as lmer.df (R: 'arg' should be one of satterthwaite, kenward-roger, asymptotic)"
+        },
+        {
+          "levels": {
+            "mode": "latent",
+            "model": "lmer"
+          },
+          "reason": "for an lmer fit emmeans reads mode as lmer.df (R: 'arg' should be one of satterthwaite, kenward-roger, asymptotic)"
+        },
+        {
+          "levels": {
+            "mode": "linear.predictor",
+            "model": "lmer"
+          },
+          "reason": "for an lmer fit emmeans reads mode as lmer.df (R: 'arg' should be one of satterthwaite, kenward-roger, asymptotic)"
+        },
+        {
+          "levels": {
+            "mode": "mean.class",
+            "model": "lmer"
+          },
+          "reason": "for an lmer fit emmeans reads mode as lmer.df (R: 'arg' should be one of satterthwaite, kenward-roger, asymptotic)"
+        },
+        {
+          "levels": {
+            "mode": "prob",
+            "model": "lmer"
+          },
+          "reason": "for an lmer fit emmeans reads mode as lmer.df (R: 'arg' should be one of satterthwaite, kenward-roger, asymptotic)"
+        },
+        {
+          "levels": {
+            "mode": "scale",
+            "model": "lmer"
+          },
+          "reason": "for an lmer fit emmeans reads mode as lmer.df (R: 'arg' should be one of satterthwaite, kenward-roger, asymptotic)"
+        },
+        {
+          "levels": {
+            "mode": "cum.prob",
+            "model": "default"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "exc.prob",
+            "model": "default"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "latent",
+            "model": "default"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "linear.predictor",
+            "model": "default"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "mean.class",
+            "model": "default"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "prob",
+            "model": "default"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "scale",
+            "model": "default"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "rescale": "given",
+            "model": "default"
+          },
+          "reason": "rescale is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "cum.prob",
+            "model": "log"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "exc.prob",
+            "model": "log"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "latent",
+            "model": "log"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "linear.predictor",
+            "model": "log"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "mean.class",
+            "model": "log"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "prob",
+            "model": "log"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "scale",
+            "model": "log"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "rescale": "given",
+            "model": "log"
+          },
+          "reason": "rescale is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "cum.prob",
+            "model": "logit"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "exc.prob",
+            "model": "logit"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "latent",
+            "model": "logit"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "linear.predictor",
+            "model": "logit"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "mean.class",
+            "model": "logit"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "prob",
+            "model": "logit"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "scale",
+            "model": "logit"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "rescale": "given",
+            "model": "logit"
+          },
+          "reason": "rescale is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "cum.prob",
+            "model": "poisson"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "exc.prob",
+            "model": "poisson"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "latent",
+            "model": "poisson"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "linear.predictor",
+            "model": "poisson"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "mean.class",
+            "model": "poisson"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "prob",
+            "model": "poisson"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "scale",
+            "model": "poisson"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "rescale": "given",
+            "model": "poisson"
+          },
+          "reason": "rescale is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "cum.prob",
+            "model": "mlm"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "exc.prob",
+            "model": "mlm"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "latent",
+            "model": "mlm"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "linear.predictor",
+            "model": "mlm"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "mean.class",
+            "model": "mlm"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "prob",
+            "model": "mlm"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "mode": "scale",
+            "model": "mlm"
+          },
+          "reason": "mode is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "rescale": "given",
+            "model": "mlm"
+          },
+          "reason": "rescale is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "default"
+          },
+          "reason": "mult.levs is for multivariate responses (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "multName": "string",
+            "model": "default"
+          },
+          "reason": "mult.name is for multivariate responses"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "log"
+          },
+          "reason": "mult.levs is for multivariate responses (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "multName": "string",
+            "model": "log"
+          },
+          "reason": "mult.name is for multivariate responses"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "logit"
+          },
+          "reason": "mult.levs is for multivariate responses (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "multName": "string",
+            "model": "logit"
+          },
+          "reason": "mult.name is for multivariate responses"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "poisson"
+          },
+          "reason": "mult.levs is for multivariate responses (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "multName": "string",
+            "model": "poisson"
+          },
+          "reason": "mult.name is for multivariate responses"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "lmer"
+          },
+          "reason": "mult.levs is for multivariate responses (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "multName": "string",
+            "model": "lmer"
+          },
+          "reason": "mult.name is for multivariate responses"
+        },
+        {
+          "levels": {
+            "multLevs": "given",
+            "model": "clm"
+          },
+          "reason": "mult.levs is for multivariate responses (rStats.js stops, emmeans ignores it)"
+        },
+        {
+          "levels": {
+            "multName": "string",
+            "model": "clm"
+          },
+          "reason": "mult.name is for multivariate responses"
+        },
+        {
+          "levels": {
+            "mode": "cum.prob",
+            "multLevs": "given"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "cum.prob",
+            "multName": "string"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "exc.prob",
+            "multLevs": "given"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "exc.prob",
+            "multName": "string"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "latent",
+            "multLevs": "given"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "latent",
+            "multName": "string"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "linear.predictor",
+            "multLevs": "given"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "linear.predictor",
+            "multName": "string"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "mean.class",
+            "multLevs": "given"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "mean.class",
+            "multName": "string"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "prob",
+            "multLevs": "given"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "prob",
+            "multName": "string"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "scale",
+            "multLevs": "given"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "mode": "scale",
+            "multName": "string"
+          },
+          "reason": "mode is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "rescale": "given",
+            "multLevs": "given"
+          },
+          "reason": "rescale is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "rescale": "given",
+            "multName": "string"
+          },
+          "reason": "rescale is for ordinal fits, mult.levs and mult.name for multivariate responses: no fit takes both"
+        },
+        {
+          "levels": {
+            "rescale": "given",
+            "model": "lmer"
+          },
+          "reason": "rescale is for ordinal fits (rStats.js stops, emmeans ignores it)"
+        }
+      ]
+    }
+  }
+}

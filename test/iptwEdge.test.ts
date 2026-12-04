@@ -123,7 +123,8 @@ describe("trimWeights: R's reading of at", () => {
     for (const at of [48, 60]) {
       const t = trimWeights(w, { at, lower: true });
       expect(maxDiff(t.weights, e2[`trimATT_${at}`].value)).toBeLessThan(1e-14);
-      expect(t.warnings).toEqual(["`at` must be less than 48, the number of units. Weights will not be trimmed."]);
+      // R's text (experiments/iptw113-edge2.json, the cli line break joined; 1.35.1 corrected the expectation)
+      expect(t.warnings).toEqual(["`at` must be less than 48, the number of units for which treat is not 1. Weights will not be trimmed."]);
     }
   });
 });

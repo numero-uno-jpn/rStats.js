@@ -139,6 +139,10 @@
     "simulate.glmer": { "export": "simulateGlmer", "also": ["glmer"], "options": { "use.u": "useU", "re.form": "reForm", "allow.new.levels": "allowNewLevels" } },
     "qr": { "export": "qr", "options": { "LAPACK": "lapack" } },
     "qr.Q": { "export": "qrQ", "options": { "Dvec": "dvec" } },
-    "outer": { "export": "outer", "options": { "FUN": "fun" } }
+    "outer": { "export": "outer", "options": { "FUN": "fun" } },
+    "summary.weightit": { "export": "weightSummary", "also": ["weightit"], "options": { "method": "weightit/method", "link": "weightit/link", "estimand": "weightit/estimand", "stabilize": "weightit/stabilize" } },
+    "get.w": { "export": "matchWeights", "also": ["match"], "options": { "estimand": "match/estimand", "M": "match/M", "caliper": "match/caliper" } },
+    "sim_slopes": { "export": "simSlopes", "options": { "jnalpha": "jnAlpha", "johnson_neyman": "johnsonNeyman" } },
+    "smooth.stats": { "export": "tukeySmooth" }
   }
 }

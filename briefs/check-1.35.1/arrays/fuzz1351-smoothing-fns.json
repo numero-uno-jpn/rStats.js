@@ -1,0 +1,198 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-smoothing-fns.R (1.35.1 P2, smoothing of vectors). Extra factors: runmed's k (3, 5, an even 4, 11), smoothEnds' k (3, 5, 7), isoreg's order (x sorted or not) and xform (x given or only y). largeN: one case per function outside the arrays; .nknots.smspl on a list of n. Seed 1351004 added after a new kind in 1351003 (smooth of three values).",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003,
+    1351004
+  ],
+  "functions": {
+    "runmed": {
+      "export": "runmed",
+      "factors": [
+        "endrule",
+        "naAction",
+        "k",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "extra": {
+        "k": [
+          "default",
+          "5",
+          "even",
+          "big"
+        ]
+      }
+    },
+    "smoothEnds": {
+      "export": "smoothEnds",
+      "factors": [
+        "k",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "k": [
+          "default",
+          "5",
+          "7"
+        ]
+      }
+    },
+    "smooth.stats": {
+      "export": "tukeySmooth",
+      "factors": [
+        "kind",
+        "twiceit",
+        "endrule",
+        "doEnds",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "doEnds": "do.ends"
+      }
+    },
+    "ksmooth": {
+      "export": "ksmooth",
+      "factors": [
+        "kernel",
+        "bandwidth",
+        "rangeX",
+        "nPoints",
+        "xPoints",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "rangeX",
+        "xPoints"
+      ],
+      "r": {
+        "nPoints": "n.points"
+      }
+    },
+    "isoreg": {
+      "export": "isoreg",
+      "factors": [
+        "order",
+        "xform",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "order": [
+          "default",
+          "unsorted"
+        ],
+        "xform": [
+          "default",
+          "none"
+        ]
+      }
+    },
+    "lowess": {
+      "export": "lowess",
+      "factors": [
+        "f",
+        "iter",
+        "delta",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "supsmu": {
+      "export": "supsmu",
+      "factors": [
+        "span",
+        "bass",
+        "wt",
+        "periodic",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "wt"
+      ]
+    },
+    "loess.smooth": {
+      "export": "loessSmooth",
+      "factors": [
+        "span",
+        "degree",
+        "family",
+        "evaluation",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    }
+  }
+}
