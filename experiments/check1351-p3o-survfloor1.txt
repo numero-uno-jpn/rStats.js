@@ -1,0 +1,12 @@
+extreme warning: Ran out of iterations and did not converge 
+extreme coef 0.99942614812753272 scale 0.00071014359169765744 loglik 581451702.70147324 581451702.70147324 iter 30 
+extreme true loglik at R's estimates -Inf 
+gaussian warning: Ran out of iterations and did not converge 
+gaussian coef 0.9955797050441535 scale 0.0040646539604461771 loglik 399515094.31526423 399515094.31526423 iter 30 
+logistic warning: Ran out of iterations and did not converge 
+logistic coef 0.99964699304181881 scale 0.00022832110528426725 loglik 645231881.66058016 645231881.66058016 iter 30 
+extreme true loglik at rStats.js's estimates -220188354.2452313 
+extreme true loglik, scale times 0.9999 -220188362.55291122 
+extreme true loglik, scale times 1.0001 -220188362.54125899 
+extreme true loglik, location plus -1e-04 -220188354.2967667 
+extreme true loglik, location plus 1e-04 -220188354.29675981 

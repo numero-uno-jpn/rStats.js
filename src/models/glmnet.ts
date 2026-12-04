@@ -62,9 +62,16 @@ export interface GlmnetOptions {
   lowerLimits?: number | readonly number[];
   /** Upper bounds imposed on coefficient values. */
   upperLimits?: number | readonly number[];
-  /** Maximum number of active coefficients allowed in the path. */
+  /**
+   * Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the
+   * 5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not ended by it (as R).
+   */
   dfmax?: number;
-  /** Maximum number of ever-active coefficients allowed in the path. */
+  /**
+   * Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been
+   * nonzero, with R's warning ("... exceeds pmax=... at ...th lambda value; solutions for larger lambdas returned"); an
+   * error when that is the first lambda (R returns an empty model).
+   */
   pmax?: number;
   /** Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam). */
   fdev?: number;
@@ -98,7 +105,7 @@ export interface GlmnetScalarResult {
   df: number[];
   /** Fraction of null deviance explained at each penalty value. */
   devRatio: number[];
-  /** Null-model deviance for the fitted family. */
+  /** Null-model deviance for the fitted family, with the weights as given (as R's `nulldev`). */
   nullDev: number;
   /** Total number of coordinate-descent passes. */
   npasses: number;
@@ -152,7 +159,7 @@ export interface GlmnetMultinomialResult {
   dfmat: number[][];
   /** Fraction of null deviance explained at each penalty value. */
   devRatio: number[];
-  /** Null-model deviance for the fitted family. */
+  /** Null-model deviance, with the weights as given (as R's `nulldev`). */
   nullDev: number;
   /** Total number of coordinate-descent passes. */
   npasses: number;
@@ -472,6 +479,15 @@ const GROUPED_ENFORCED = "Option grouped=FALSE enforced in cv.glmnet, since < 3 
 
 /** glmnet.control's mnlam: the path does not stop before this many lambdas */
 const MIN_PATH_POINTS = 5;
+/**
+ * How dfmax and pmax end the path, as R's glmnet (experiments/check1351-p3o-glmnetprobe{1,2}.txt): the number of
+ * columns ever nonzero passing pmax at the m-th lambda ends the path before it, with R's warning (at the 1st lambda R
+ * returns an empty model, here an error); a number of nonzero columns above dfmax ends an automatic path after that
+ * lambda, from the 5th lambda on (mnlam), and does not end a path of given lambdas. 1.35.1 P3: both ended any path
+ * before the lambda where they were passed
+ */
+const pmaxWarning = (pmax: number, m: number): string =>
+  `from glmnet C++ code (error code -${10000 + m}); Number of nonzero coefficients along the path exceeds pmax=${pmax} at ${m}th lambda value; solutions for larger lambdas returned`;
 /** glmnet's warning on a binomial or multinomial class with fewer than 8 observations (R's text, with its two spaces) */
 const FEW_IN_CLASS = "one multinomial or binomial class has fewer than 8  observations; dangerous ground";
 /** glmnet's error on a binomial or multinomial class with 1 or 0 observations (R's text) */
@@ -568,7 +584,9 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   if (!(fdev >= 0) || !Number.isFinite(fdev) || !(devmax > 0 && devmax <= 1)) throw new RangeError("invalid fdev or devmax");
   const a0: number[] = [], beta: number[][] = [], df: number[] = [], devRatio: number[] = [], converged: boolean[] = [], kktResidual: number[] = [];
   const nullDev = deviance(y, eta0, w, family);
-  const reportedNullDev = family === "gaussian" ? nullDev * n : nullDev;
+  // (reported with the weights as given, as R: the fit's weights are normalised to sum to n; 1.35.1 P3, the weighted
+  // cases of experiments/fuzz1351-regression-glmnet.json all differed by the factor sum(w) / n)
+  const reportedNullDev = (family === "gaussian" ? nullDev * n : nullDev) * (wsum / n);
   // For gaussian, glmnet standardizes y to unit variance (the 1/n formula) before fitting and unstandardizes the
   // coefficients (glmnet's documentation). The lasso part is unchanged by that, but the ridge part is not: the fit
   // is that of y / sd(y) at lambda / sd(y), scaled back. Checked against R with alpha < 1 (the closed form of an
@@ -583,7 +601,8 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   const lowerFit = lower.map(v => v / yScale), upperFit = upper.map(v => v / yScale);
   let start = [nullA / yScale, ...nullBeta.map(v => v / yScale)], npasses = 0;
   const everActive = new Set<number>();
-  for (const lambda of lambdas) {
+  let pastPmax: string | undefined;
+  for (const [m, lambda] of lambdas.entries()) {
     const fitAlpha = !options.lambda && alpha === 0 && lambda === lambdaMax ? 0.001 : alpha;
     const scaled = fitOne(xs, yFit, w, offsetFit, family, fitAlpha, lambda / yScale, start, intercept, pf, lowerFit, upperFit, maxit, thresh, pfRidge);
     const fit = { ...scaled, a0: scaled.a0 * yScale, beta: scaled.beta.map((v, j) => v * yScale / columnPower[j]!), eta: scaled.eta.map(v => v * yScale) };
@@ -597,7 +616,10 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
     const activeMask = fitted.map(value => !automaticZeroLambda && Math.abs(value) > zeroCut);
     const active = activeMask.filter(Boolean).length;
     for (let j = 0; j < p; j++) if (activeMask[j]) everActive.add(j);
-    if (active > dfmax || everActive.size > pmax) break;
+    if (everActive.size > pmax) {
+      pastPmax = pmaxWarning(pmax, m + 1);
+      break;
+    }
     start = [scaled.a0, ...scaled.beta]; npasses += fit.passes;
     const originalBeta = fit.beta.map((v, j) => v / xScale[j]!);
     let originalIntercept = fit.a0;
@@ -626,11 +648,13 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
     // have at least 5 points or all of theirs; 1.35.1 P3, fuzz1351-regression-glmnet: rStats.js stopped at 1 to 3)
     if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (previousDevRatio !== undefined &&
         currentDevRatio - previousDevRatio < fdev * currentDevRatio))) break;
+    if (options.lambda === undefined && devRatio.length >= MIN_PATH_POINTS && active > dfmax) break;
   }
   if (a0.length === 0) throw new RangeError("no lambda values satisfy dfmax and pmax");
   // glmnet's warning on a class of fewer than 8 observations (counts, not weights; experiments/check134-C2-glmnet.json)
   const ones = y.filter(v => v === 1).length;
   const warnings = family === "binomial" && y.every(v => v === 0 || v === 1) && Math.min(ones, n - ones) < 8 ? [FEW_IN_CLASS] : [];
+  if (pastPmax !== undefined) warnings.push(pastPmax);
   return { family, alpha, lambda: lambdas.slice(0, a0.length), a0, beta, df, devRatio, nullDev: reportedNullDev, npasses, converged, kktResidual, warnings,
     model: { x: x.map(r => Array.from(r)), y: Array.from(y), weights: w, offset, xMean, xScale, intercept, columns: p } };
 }
@@ -908,11 +932,16 @@ function glmnetMultinomial(
   const dfmat = classes.map(() => [] as number[]), devRatio: number[] = [], converged: boolean[] = [], kktResidual: number[] = [];
   let startA = aNull.slice(), startB = Array.from({ length: p }, () => new Array<number>(kCount).fill(0)), npasses = 0;
   const everActive = new Set<number>();
-  for (const lambda of lambdas) {
+  let pastPmax: string | undefined;
+  const dfmax = options.dfmax ?? p + 1, pmax = options.pmax ?? p;
+  for (const [m, lambda] of lambdas.entries()) {
     const fit = fitMultinomialOne(xs, y, w, startA, startB, lambda, alpha, penalty, grouped, lower, upper, maxit, thresh, intercept);
     const classDf = new Array<number>(kCount).fill(0);
     for (let j = 0; j < p; j++) for (let k = 0; k < kCount; k++) if (fit.beta[j]![k] !== 0) { classDf[k] = classDf[k]! + 1; everActive.add(j); }
-    if (classDf.some(v => v > (options.dfmax ?? p + 1)) || everActive.size > (options.pmax ?? p)) break;
+    if (everActive.size > pmax) {
+      pastPmax = pmaxWarning(pmax, m + 1);
+      break;
+    }
     startA = fit.a0.slice(); startB = fit.beta.map(row => row.slice()); npasses += fit.passes;
     const originalByClass = classes.map((_, k) => {
       const row = fit.beta.map((v, j) => v[k]! / xScale[j]!);
@@ -934,11 +963,15 @@ function glmnetMultinomial(
     // have at least 5 points or all of theirs; 1.35.1 P3, fuzz1351-regression-glmnet: rStats.js stopped at 1 to 3)
     if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (previousDevRatio !== undefined &&
         currentDevRatio - previousDevRatio < fdev * currentDevRatio))) break;
+    if (options.lambda === undefined && devRatio.length >= MIN_PATH_POINTS && classDf.some(v => v > dfmax)) break;
   }
   if (!devRatio.length) throw new RangeError("no lambda values satisfy dfmax and pmax");
   const warnings = classes.some((_, k) => y.filter(v => v === k).length < 8) ? [FEW_IN_CLASS] : [];
+  if (pastPmax !== undefined) warnings.push(pastPmax);
   return { family: "multinomial", alpha, lambda: lambdas.slice(0, devRatio.length), a0, beta: betaByClass, dfmat,
-    devRatio, nullDev, npasses, converged, kktResidual, warnings,
+    // (the null deviance as R's: summed with the weights as given; nullDev is per unit of the normalised weights. 1.35.1
+    // P3: it was reported per observation)
+    devRatio, nullDev: nullDev * sum(weights), npasses, converged, kktResidual, warnings,
     model: { x: x.map(row => Array.from(row)), y: Array.from(labels), weights: w, offset: new Array<number>(n).fill(0),
       xMean, xScale, intercept, columns: p, classes, typeMultinomial: multiType } };
 }

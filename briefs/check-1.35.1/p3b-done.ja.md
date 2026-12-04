@@ -978,3 +978,96 @@ PolrModel.theta、PolrModel.centre (新、@internal)、PolrOptions.maxit、ClmOp
 
 ### 注意 (統合へ)
 - `src/models/glmnet.ts` の経路の止め方 (mnlam) と maxit の意味は利用者に見える変更 (TSDoc 済み)。BUG-reg-15 は 21 節の判断待ち。
+
+# P3b の続き (9 体目 p3o、2026-12-05、土台 9772738a、docker は `p3o-*`、記録は `experiments/check1351-p3b-log.md` の 14 節)
+
+## 23. BUG-reg-15 (survreg/tobit、重み 1e8) — 直した (KNOWN は NEW-reg-82、原因を試験で確かめる)
+
+- 直したもの (`src/models/survreg.ts`、深刻度: 極端な入力 (重み 1e8 と外れ値・極端な単位) だけ。普通の入力の値は変わらない):
+  53. 右打ち切りの極値分布の行の微分を閉じた式に (w = exp(z) > 1e4 のときだけ。常に使うと survreg.fixture の 2 件が R から離れた: 反復回数 1 と、ほぼ分離した当てはめの 4e-8)。
+  54. スコア u・情報行列 H・外積 B を、最大の項が 2^900 を超えるときだけ 2 の冪で割って足し、歩と共分散で戻す (あふれて NaN だった)。
+  55. 歩がちょうど 0 でスコアが 0 でないとき、収束ではなく停滞 (警告 "Ran out of iterations and did not converge")。
+  56. (前の担当の 3 つだけでは #497・#714 が NaN か停滞のまま) 開始点の対数尤度かスコアが範囲外、または最初の歩が 0 のとき、尺度を 16 倍ずつ
+      有限になるまで上げ、そのあと 2 倍ずつ対数尤度が上がる間だけ上げる。R は範囲外の行に -200 の床を置いて登るので、開始点は R と同じでも行き先は違う。
+- 確かめ (`experiments/check1351-p3o-survfloor1.{R,txt}`、8 行・重み 1e8・外れ値 50): R は "Ran out of iterations"・対数尤度 5.8e8 だが、R の推定値での
+  真の対数尤度は -Inf。rStats.js は 6 回で収束、-220188354.245 は推定値での真の値で、位置・尺度を 1e-4 動かすとどれも下がる (R の計算)。
+  回帰の試験 2 件 (`test/check1351Fixes-p3b.test.ts`、HEAD では NaN で落ちることを確かめた)。
+- **KNOWN の書き換え** (`test/fuzz1351-regression-tobit.test.ts`): BUG-reg-15 → **NEW-reg-82 (r-inaccurate)**。条件は原因の確かめ: 試験の中で対数空間で
+  計算した (床のない) 対数尤度で、(R の推定値で確率が倍精度の外 (log < -744.4) の行がある、または R が収束していて R の報告値が R の推定値での真の値と
+  1e-6 を超えて違う) かつ (rStats.js が収束したなら、その報告値が自分の推定値での真の値 (1e-8) で、R の推定値の真の値以上)。
+  旧 BUG-reg-15 の 14 件: 7 件は NEW-reg-82、残りは既存の別原因の KNOWN (D0654・D0987・NEW-reg-69)。#1164 (rStats.js が収束しなくなり警告) は D0987 の種類。KNOWN 外 0。
+- 試験: tobit の fuzz 56 秒。survreg/tobit を使う既存の試験 15 ファイル + fuzz135-survival・-realdata・-models (18 ファイル 735 件) 通る。
+- TSDoc の変更なし。既存の試験の期待値の変更なし (KNOWN の置き換えだけ)。
+- 差異 DB の案: **NEW-reg-82** (r-inaccurate): R の survreg は確率がアンダーフローした行の対数尤度を -200 にするので、そうした行のある当てはめでは
+  R の報告する対数尤度が推定値での尤度ではなく、反復は模型にない尤度を登る。rStats.js は真の尤度を最大化する。CHANGELOG の案: 重み 1e8 と外れ値の
+  survreg・tobit で NaN だった誤りを直した。
+
+## 24. 順序・多項 — KNOWN を原因の述語に書き直し、14 個目の種で終わりの条件
+
+- **書き直し** (`test/fuzz1351-regression-ordinal.test.ts`): 入力の軸 (has(axis)) を門にしていた KNOWN を原因の確かめに。
+  - SCALEHUGE と clm の NEW-reg-39 の種類 (weightsExtreme) → R のエラー文の種類 (非有限の数) かつ rStats.js の当てはめが収束 (clm は code 0、ほかは収束の警告なし)。
+  - scale_test の NEW-reg-48 (smallN) → 違いが R の NA だけで、rStats.js の当て直しが警告しない。
+  - NEW-reg-43 の外れ値 (outlier) → 逸脱度が 1e-9 で一致 (同じ最大)。NEW-reg-38 (pow2、#1729 の offset の種類) → R の code 1・2・3 かつ rStats.js が code 0 で R の対数尤度に 1e-8 で一致 (2 つを 1 つに)。
+  - polr の NEW-reg-41 の種類 (smallN) → 門を外す (自分の確かめだけ)。NEW-reg-79 (weightsExtreme) → 重みの比 1e6 以上 (丸め × 重みという原因)。
+  - **D0104 の種類 (polr とその後続)**: 分離を「切断ごとに積み上げた 2 値データ (行×切断、切断の因子 + x1 + g (+ x3)) の rStats.js の glm が fitted probabilities 0 or 1 を警告する」で確かめる (順序の尤度が下がらない方向は、積み上げた尤度も下がらない方向)。後続の smallN の門 (5 件: summary.polr #532・vcov.polr #683・predict.polr #856・#874・confint.polr #1134、どれもこの確かめで分離) と polr の 2 つの KNOWN (R の開始 glm の警告、端の水準) をこれ 1 つに。
+  - NEW-reg-80 を nominal_test (#3299) と「コードの警告に In addition: が続く」一般に広げた (#3299・#3423 は R がエラーなのに pow2 の門の NEW-reg-38 に入っていた)。軸の門が残るのは NEW-reg-78 (未解明、1 件) だけ。
+- **14 個目の種 1351014** (計 4664 件、R 45 分 29 秒、前の 13 種の値は完全に一致): KNOWN 外 1 件 = vcov.clm #2425 (g = c が 1 行で最下位の区分: 分離。R は code -1、rStats.js は code 1 で -2logLik は同じ 30.6025523、共分散 NaN)。**既知の原因 (NEW-reg-40、分離)** だが vcov.clm を覆う KNOWN がなかった → 分離を積み上げ glm で確かめる NEW-reg-40 の種類を vcov.clm・confint.clm・scale_test に。その後 KNOWN 外 0、古い KNOWN 0、newBySet は 14 種すべて 0、newBySetAll の 14 個目は 20 (既知の原因の別の現れ)。
+  厳密には「14 個目で KNOWN 外 1 件 (既知の原因)」。設計書 5 節の決まり (既知の原因は新しくない) なら終わり。15 個目を流すかは統合で判断を (R 約 48 分)。
+- 試験 1 本 57 秒 (14 種)。src の変更なし。
+
+## 25. glmnet — 2 つ直し、実験の誤りを直して流し直し、試験を 3 つに分割 (比較は it.skip のまま)
+
+- **直したもの** (`src/models/glmnet.ts`):
+  57. **nullDev** (深刻度: 重みを与えた普通の使い方で値が違った): 重みつきの全件で R と sum(w)/n 倍違った (R は与えた重みで合計、rStats.js は n に正規化した重み)。多項は 1 件あたりで報告していた (sum(w) 倍)。どちらも R の値に。**TSDoc 変更**: `GlmnetScalarResult.nullDev`・`GlmnetMultinomialResult.nullDev`。
+  58. **dfmax・pmax で経路を終える規則** (深刻度: 特定の条件 (dfmax・pmax を与えた) だけ): 探り 2 回 (`experiments/check1351-p3o-glmnetprobe{1,2}.{R,txt}`) で R は dfmax で自動の経路だけを 5 点目以降に df > dfmax になった点を含めて終え、与えた lambda は終えない。pmax は一度でも 0 でなかった列の数が超えた lambda の手前で終え、警告 "from glmnet C++ code (error code -1000k); Number of nonzero coefficients along the path exceeds pmax=P at kth lambda value; solutions for larger lambdas returned"。1 点目で超えると R は空の模型 (lambda Inf・a0 0、"an empty model has been returned")、rStats.js はエラーのまま。rStats.js はどの経路も超える前に終えていた → R の規則に。**TSDoc 変更**: `GlmnetOptions.dfmax`・`pmax`。
+  - 回帰の試験 3 件 (`test/check1351Fixes-p3b.test.ts`、HEAD で落ちることを確かめた)。
+- **実験の誤り**: coef.glmnet の 13 件すべてで R の値が rStats.js の経路の 5 点目と一致。記録したデータを R に単独で当て直すと rStats.js と同じ (`check1351-p3o-glmnetprobe3`)。control 引数だけでは残らない (`probe4`) ので、どこかのケースの失敗で glmnet.control の設定が後のケースに残った (どのケースかは未特定)。実験の各ケースの前に `glmnet.control(factory = TRUE)` を足して流し直し (2 分、761 件中 83 件の値が変わった、`fuzz-array.mjs --check` 通る)。
+- **試験側の誤り**: glmOptions が predict の type を数 (NaN) に、s を最初の 1 つにしていた (predict は常に "link" だった) → 直した。
+- **KNOWN を足した** (原因を確かめる): NEW-reg-83 (design: 3 点未満の自動の経路で R の最初の lambda が 9.9e35 (gaussian は y の尺度倍)。ほかの欄はその lambda を rStats.js のものに置いて一致)、dev.ratio の丸め (R が 1e-8 未満で差も 1e-8 未満、ほかは一致)、gaussian/poisson の type "class" (設計でエラー)、NEW-reg-84 (design: 当てはめに offset がないとき R は newoffset を無視。rStats.js から offset を除くと R と一致)。
+- **分割**: `test/fuzz1351-regression-glmnet.shared.ts` (呼び出しと KNOWN) と 3 本 (fit 56 秒・cv 96 秒・predict 1 秒、どれも 120 秒未満)。**比較は it.skip のまま** (KNOWN 外が残る)。分割の確かめも it.skip (実験が fixture にまだない。FUZZ_FROM_EXPERIMENTS=1 では通る)。
+- **残り 151 件** (KNOWN 外、3 種): fit 60 (40 種類)・cv 73 (36)・predict 18 (9)。主な種類: 経路の長さ (R 64・100 対 rStats.js 5・62 など: fdev/devmax と mnlam の残り)、"no lambda values satisfy dfmax and pmax" (R は pmax の 1 点目で空の模型: design として KNOWN 候補)、極端な尺度の列 (scaleHuge・scaleTiny・pow2) で R が係数 0・rStats.js が推定 (a0 が 1e8 ずれる #56・#238 は列の一部が大きく推定に効いている。等変性で確かめる KNOWN か rStats.js の誤りかは未判定)、限界つき (lower/upper) で rStats.js が限界に・R が 0 (#3・#20・#205・#249)、cv の cvm の違い (#449 など、折りの扱い)、multinomial の R エラー "length of 'dimnames'"、devRatio NaN (#246、rStats.js の誤りの疑い)、df 1 対 2 (#156)。
+
+## 26. BTm ほか 5 関数 (btm・btAbilities・countsToBinomial・qvcalc・worstErrors) — 未着手
+
+- R の像に BradleyTerry2 1.1.4・qvcalc 1.0.4 があることだけ確かめた。実験・配列・試験は作っていない。
+
+## 27. 9 体目のまとめ
+
+### 網羅 (`fuzz-coverage.mjs --no-write --from-experiments`、回帰の分野。22 節の終わり → 今)
+- 関数 未照合 5 → **5** (btm・btAbilities・countsToBinomial・qvcalc・worstErrors)、キー 9 → 9、値 3 → 3、組 7235 → **7233**、3 個の組 1867 → **1892** (glmnet の src の分岐が変わり、機械で拾う群が変わったため: 「the groups of glmnet / cvGlmnet are not the machine's now」の警告。`--write-factors` は流していない、統合で判断を)、軸の抜け 95 → 95。
+
+### exempt・fn-map
+- なし。
+
+### TSDoc を変えた所 (P6 の訳と索引: `node scripts/r-index.mjs` の作り直しが要る)
+- `GlmnetOptions.dfmax`・`GlmnetOptions.pmax`・`GlmnetScalarResult.nullDev`・`GlmnetMultinomialResult.nullDev`。survreg は変更なし。
+
+### 既存の試験の期待値を変えた所
+- なし (KNOWN の置き換え・追加だけ)。
+
+### 試験
+- FUZZ_FROM_EXPERIMENTS=1: tobit 56 秒 (KNOWN 外 0)、ordinal 57 秒 (14 種、KNOWN 外 0)、glmnet は 3 本 56/96/1 秒 (比較は it.skip)。check1351Fixes-p3b 58 件 (+5) 通る。survreg/tobit/glmnet を使う既存の試験 + fuzz135-survival・-realdata・-models (22 ファイル 785 件) 通る。tsc のエラーは自分のファイルに 0。
+
+### 変更したファイル (9 体目)
+- src: `src/models/survreg.ts` (53〜56)、`src/models/glmnet.ts` (57・58、TSDoc)。
+- 試験: `test/fuzz1351-regression-tobit.test.ts` (NEW-reg-82 と対数空間の対数尤度)、`test/fuzz1351-regression-ordinal.test.ts` (原因の述語、積み上げ glm の分離)、`test/fuzz1351-regression-glmnet.test.ts` (書き換え)、新 `test/fuzz1351-regression-glmnet.shared.ts`・`test/fuzz1351-regression-glmnet-cv.test.ts`・`test/fuzz1351-regression-glmnet-predict.test.ts`、`test/check1351Fixes-p3b.test.ts` (+5)。
+- 実験・写し・表: `experiments/fuzz1351-regression-ordinal.{R,json}` と `oracle/_fuzz1351-regression-ordinal.R` (14 種)、`briefs/check-1.35.1/arrays/fuzz1351-regression-ordinal.json` (種 1351014)、`experiments/fuzz1351-regression-glmnet.{R,json}` と `oracle/_fuzz1351-regression-glmnet.R` (control の初期化、流し直し)、新 `experiments/check1351-p3o-survfloor1.{R,txt}`・`experiments/check1351-p3o-glmnetprobe{1,2,3,4}.{R,txt}`。
+- 記録: `experiments/check1351-p3b-log.md` (14 節)、この報告 (23〜27 節)。
+- 触れていない: oracle/fuzz1351.R・scripts/・test/helpers/・test/fixtures/・todo.json・coverage.json・docs/・exempt.json・fn-map.json・factors/・`experiments/check1351-p3-chatgpt-request.md`・p3n の分野。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+- regression-ordinal は 14 種 (MASS・ordinal・nnet、R 約 46 分)。regression-glmnet (glmnet) は比較が it.skip の間は不要だが、足すなら流し直した版で (各ケースの前の glmnet.control の初期化が要る)。tobit は変更なし。
+
+### 差異 DB の案 (英文は試験の reason)
+- 新: **NEW-reg-82** (r-inaccurate: survreg の -200 の床)、**NEW-reg-83** (design: 短い自動の経路の R の最初の lambda 9.9e35)、**NEW-reg-84** (design: 当てはめに offset がないときの newoffset)。
+- 既存に追記: NEW-reg-40 (vcov.clm・confint.clm・scale_test の分離)、NEW-reg-80 (nominal_test)、D0104 (積み上げ glm で確かめた分離)。
+- CHANGELOG の案: 重み 1e8 と外れ値の survreg・tobit で NaN や開始点での停滞だった誤りを直した。glmnet の重みつきの nullDev を R の値 (与えた重みで合計) に、多項の nullDev を合計に。dfmax・pmax で経路を終える規則を R に (pmax の警告つき)。
+
+### 未解明
+- glmnet の実験で control の設定を残したケース (流し直しで消えたので追わない)。glmnet の残り 151 件 (25 節)。依頼文には足していない (R の実験で切り分けられる)。
+
+### 残り
+- glmnet の残り 151 件の仕分けと it.skip を外すこと。BTm ほか 5 関数 (未着手)。順序・多項の 15 個目の種 (統合の判断)。factors/regression.json の glmnet・cvGlmnet の群の作り直し (統合の判断)。
+
+### 注意 (統合へ)
+- glmnet の nullDev (重みつき) と dfmax の意味 (与えた lambda では経路を終えない) は利用者に見える変更 (TSDoc 済み)。survreg は R の床を真似ないので、重み 1e8 と外れ値では R と値が違う (NEW-reg-82)。

@@ -528,3 +528,74 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
    convergence codes (code 2 with "criteria were met"): NEW-reg-80 (r-fails, a new kind); confint.clm #3219, R's
    profile refit stops on a non-finite log-likelihood at its start (x1 near 1e8, an outlier, 14 rows): NEW-reg-39's
    kind. A 14th seed is needed for the end condition (not run).
+
+## 14. BUG-reg-15 fixed, the ordinal models' 14th seed, glmnet's sorting (9th agent, p3o, 2026-12-05; base 9772738a, docker p3o-*)
+
+1. BUG-reg-15 (survreg on a weight of 1e8), the three changes of item 13.7 together, and a fourth that they needed:
+   (a) the right-censored extreme value rows take closed-form derivatives (log S = -w: e = w/s, ee = -w/s^2, t = z w,
+   tt = -z w (1 + z), et = -w (1 + z)/s) where w = exp(z) > 1e4 only: everywhere, survreg.fixture's cases 21 (the
+   iteration count, 1 more) and 93 (a near-separated fit, 4e-8 on a coefficient) moved off R's; below 1e4 the general
+   form's error is under 2e-12. (b) u, H and B are summed divided by powers of 2 where their largest term would pass
+   2^900, and the steps and the covariance taken back. (c) A step of exactly 0 where a score of a kept column is not 0
+   is a stall (warning), not convergence. (d) These alone left #714 and #497 NaN or stalled: their starts are out of
+   range (#497: the start's scale 0.05 from the weighted variance puts the outlier 231 at z near 4500, log-likelihood
+   -Inf; #714: finite but the step from the outer product underflows to 0). Such a start (non-finite log-likelihood or
+   scores, or a zero first step) now has its scales raised 16 times at a time until finite, then twice at a time while
+   the log-likelihood rises. #497 at the default control then converges (log-likelihood -106.2, R's floored -2600).
+2. The known rewritten to check its cause (NEW-reg-82): a log-space log-likelihood of the tobit case in the test (no
+   floor); R's estimates have a row whose probability is below the doubles (log < -744.4, R's floor applies at its
+   end point) or R converged and its reported log-likelihood is not the true one at its estimates (1e-6); where
+   rStats.js converged, its reported log-likelihood is the true one at its estimates (1e-8) and not below R's
+   estimates' true one. A first version compared R's reported and true log-likelihoods always: wrong for maxiter-limited
+   fits (both report the last accepted point's likelihood with the next trial's estimates, as R). The 14 old cases: 7
+   now under NEW-reg-82, the others under the existing knowns of their other causes (D0654, D0987, NEW-reg-69); #1164
+   (newly different: rStats.js now runs out of iterations where it had stopped) under D0987. 0 outside the knowns.
+3. experiments/check1351-p3o-survfloor1: 8 rows, a weight of 1e8 and an outlier at 50. R (extreme): "Ran out of
+   iterations", log-likelihood 5.8e8, true one at its estimates -Inf. rStats.js: converged in 6, -220188354.245, the
+   true one at its estimates, and lower at steps of 1e-4 in either parameter (R's arithmetic). Two regression tests
+   (both fail on HEAD: NaN).
+4. The ordinal models' knowns rewritten to check their causes (the instruction of the user's absence: a known gated on
+   input axes hides any error with those axes). Gates on has(axis) replaced: SCALEHUGE (and clm's NEW-reg-39 kind of
+   seed 1351010) by the kind of R's error (a non-finite number) and rStats.js's fit converged (clm code 0, no
+   convergence warning); scale_test's NEW-reg-48 (smallN) by "R's NA entries are the only differences and rStats.js's
+   refits did not warn"; NEW-reg-43 with an outlier by "the deviances equal within 1e-9" (the same maximum); NEW-reg-38
+   (pow2, and the offset kind of #1729) by "rStats.js converged to R's log-likelihood within 1e-8" with R's codes 1, 2
+   or 3; polr's NEW-reg-41 kind (smallN) by its own checks; NEW-reg-79 (weightsExtreme) by the weights' ratio >= 1e6
+   (the rounding times the weight). D0104's kinds (polr, its follow-ups): separation checked by the binomial glm of the
+   data stacked over the cuts (rows by cut, y above the cut, on a factor of the cut, x1, g, x3): a direction along which
+   the ordinal likelihood does not fall is one along which the stacked one does not, so the stacked glm warns of fitted
+   probabilities 0 or 1. It replaces the smallN gate of the follow-ups (5 cases: summary.polr #532, vcov.polr #683,
+   predict.polr #856 and #874, confint.polr #1134, all separated so) and the two polr knowns (R's start glm warned; a
+   level of g in an end category), which it covers. NEW-reg-80 widened to nominal_test (#3299) and to any code with a
+   second message ("In addition: ..."): #3299 and #3423 had been taken by NEW-reg-38's pow2 gate though R errs there.
+   The remaining axis gate: NEW-reg-78 (unresolved, one case). 13 seeds: 0 outside the knowns, none stale.
+5. glmnet. nullDev: every weighted case differed by sum(w) / n (R's null deviance is summed with the weights as given;
+   rStats.js's with the weights normalised to n), multinomial by sum(w) (reported per observation): both now R's.
+   Probes glmnetprobe1-2 (2 runs): R's first lambda is 9.9e35 (times the response's scale for gaussian) on an automatic
+   path of fewer than 3 points (nlambda 1 and 2; 3 and more give lambda_max: R takes the first lambda from the next
+   two): a known (NEW-reg-83, checked: every other field agrees with R's first lambda taken as rStats.js's). dfmax ends
+   only an automatic path, after the first lambda from the 5th on where df > dfmax (6 given lambdas all returned with
+   dfmax 1); pmax ends any path before the lambda where the ever-nonzero count passes it, with R's warning ("from
+   glmnet C++ code (error code -1000k); Number of nonzero coefficients along the path exceeds pmax=P at kth lambda
+   value; solutions for larger lambdas returned"); at the 1st lambda R returns an empty model (lambda Inf, a0 0, with
+   "an empty model has been returned"), rStats.js keeps its error. Both rules now R's.
+6. glmnet's experiment leaked a control setting between cases: all 13 coef.glmnet cases' R values are rStats.js's 5th
+   path point, and R refitting the recorded data of #672, #675 and #698 alone (glmnetprobe3) gives rStats.js's path and
+   values; glmnet's control argument alone does not persist (glmnetprobe4: restored after a normal call and after a
+   call stopped at a warning), so some case's failure left one set (not found which). The experiment now resets
+   glmnet.control(factory = TRUE) before every case; rerun.
+7. The glmnet experiment rerun (2 min; 678 of 761 cases unchanged, 83 changed: the leak is gone, e.g. the 13 coef
+   cases now R's full paths). The test split in three files (the calls and knowns in
+   test/fuzz1351-regression-glmnet.shared.ts; fit 56 s, cv 96 s, predict 1 s). The test's own glmOptions took
+   predict's type as a number (NaN: every predict ran at "link") and s as its first value: fixed. Knowns added (cause
+   checked): R's first lambda 9.9e35 on short paths (NEW-reg-83: every other field agrees with R's first lambda taken
+   as rStats.js's), dev.ratio near 0 (R's rounding: |R| < 1e-8 and the two within 1e-8, the rest agrees), type "class"
+   on gaussian or poisson fits (an error by design), newoffset where the fit had none (NEW-reg-84: R ignores it;
+   checked, rStats.js without it gives R's values). Left outside the knowns: fit 60, cv 73, predict 18 (151; kinds in
+   report section 25). The comparisons stay skipped (it.skip; the split check too: the experiment is not in the
+   fixture).
+8. The ordinal models' 14th seed 1351014 (4664 cases, R 45 min 29 s; the 13 old seeds' values identical): 1 case
+   outside the knowns, vcov.clm #2425 (a level of g with one row, in the lowest category: separated; R's code -1,
+   rStats.js's code 1 at the same -2 logLik 30.6025523, its covariance NaN): a known cause (NEW-reg-40, separation)
+   that no known covered for vcov.clm; the known now checks the separation (the stacked glm) for vcov.clm, confint.clm
+   and scale_test. Then 0 outside the knowns, none stale, 57 s.

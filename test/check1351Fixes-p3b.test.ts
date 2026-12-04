@@ -7,6 +7,7 @@ import type { LmFormulaResult } from "../src/models/lm.js";
 import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull, modelTables, seContrast, geeglm, geeQIC, mle, mleProfile, betareg, tobit } from "../src/entries/regression.js";
 import { glm } from "../src/models/glm.js";
 import { glmnet } from "../src/models/glmnet.js";
+import { survreg } from "../src/models/survreg.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -637,5 +638,70 @@ describe("glmnet on columns of extreme units, at limits of tiny width, and its p
     const f = glmnet(xOf(3), yOf(3), { family: "poisson", alpha: 0, lambdaMinRatio: 0.5, dfmax: 2, fdev: 2, lambda: num(c.opts.lambda), offset: num(c.opts.offset), penaltyFactor: num(c.opts["penalty.factor"]), lowerLimits: [-0.5, -Infinity, -1] });
     expect(f.lambda.length).toBe(num(c.r.value.lambda).length);
     close(f.lambda, num(c.r.value.lambda), 1e-12);
+  });
+});
+
+describe("survreg with a weight of 1e8 and an outlier (BUG-reg-15; experiments/check1351-p3o-survfloor1.{R,txt})", () => {
+  // 8 rows, the first of weight 1e8 and the last an outlier at 50: the start's scale (0.0077, from the weighted
+  // variance) puts the outlier's z near 6400, where its log-density is -Infinity. rStats.js's derivatives of the
+  // right-censored extreme value rows cancelled exp(z)^2 and its outer product of the scores overflowed (NaN, or a
+  // zero step taken as convergence); now the start's scale is raised until the likelihood and the scores are finite.
+  // R's survreg puts -200 for the outlier's term (experiments/check1351-p3m-survprobe3.txt) and reports a log-likelihood
+  // of 581451702.7 at estimates where the true one is -Inf (NEW-reg-82: not compared)
+  const y = [1, 1.1, 0.9, 1.05, 0.95, 1.2, 0.8, 50];
+  const w = [1e8, 1, 1, 1, 1, 1, 1, 1];
+  const trueLoglik = (mu: number, s: number): number => y.reduce((t, v, i) => {
+    const z = (v - mu) / s;
+    return t + w[i]! * (z - Math.exp(z) - Math.log(s));
+  }, 0);
+  it("converges to the maximum of the likelihood (R's true log-likelihood there and around it, from the experiment)", () => {
+    const f = survreg(y, y.map(() => 1), y.map(() => []), { dist: "extreme", weights: w });
+    expect(f.warnings).toEqual([]);
+    const [mu] = f.coefficients, s = f.scale[0]!;
+    // the experiment's values (R's arithmetic) at rStats.js's estimates as it reported them then
+    close([mu!, s], [1.204588762360385, 3.1149193758506337], 1e-9);
+    close([f.loglik[1]], [-220188354.2452313], 1e-12);
+    close([trueLoglik(mu!, s)], [f.loglik[1]], 1e-12);
+    // a maximum: every step of 1e-4 in the location or the scale lowers it (R's values: -220188362.55, -220188362.54,
+    // -220188354.2968, -220188354.2968)
+    for (const [m, sc] of [[mu!, s * (1 - 1e-4)], [mu!, s * (1 + 1e-4)], [mu! - 1e-4, s], [mu! + 1e-4, s]] as const) expect(trueLoglik(m, sc)).toBeLessThan(f.loglik[1]);
+  });
+  it("right-censored extreme value rows far in the upper tail have finite scores (the general derivatives overflowed from z near 355)", () => {
+    const time = [1, 1.1, 0.9, 1.05, 0.95, 1.2, 0.8, 50], status = [1, 1, 1, 1, 1, 1, 1, 0];
+    const f = survreg(time, status, time.map(() => []), { dist: "extreme", weights: w });
+    expect(f.coefficients.every(Number.isFinite) && Number.isFinite(f.loglik[1]) && f.var.flat().every(Number.isFinite)).toBe(true);
+  });
+});
+
+describe("glmnet's null deviance and the ends of its path by dfmax and pmax (1.35.1 P3, p3o; experiments/check1351-p3o-glmnetprobe{1,2}.txt)", () => {
+  // a small gaussian design: y on three columns
+  const x = Array.from({ length: 20 }, (_, i) => [Math.sin(i + 1), Math.cos(2 * i + 1), ((i * 7) % 11) / 5 - 1]);
+  const y = x.map((r, i) => r[0]! - 0.5 * r[1]! + 0.25 * r[2]! + Math.sin(3 * i) / 2);
+  it("reports the null deviance with the weights as given, as R (it was per normalised weight: off by sum(w) / n)", () => {
+    const w = x.map((_, i) => 1 + (i % 4));
+    const f = glmnet(x, y, { weights: w });
+    const W = w.reduce((a, b) => a + b, 0), ybar = y.reduce((a, v, i) => a + w[i]! * v, 0) / W;
+    close([f.nullDev], [y.reduce((a, v, i) => a + w[i]! * (v - ybar) ** 2, 0)], 1e-12);
+    // binomial and multinomial likewise: doubling the weights doubles it
+    const yb = y.map((v) => (v > 0 ? 1 : 0)), yc = y.map((v) => (v > 0.5 ? "a" : v > -0.5 ? "b" : "c"));
+    const fb = glmnet(x, yb, { family: "binomial", weights: w }), fb2 = glmnet(x, yb, { family: "binomial", weights: w.map((v) => 2 * v) });
+    close([fb2.nullDev], [2 * fb.nullDev], 1e-12);
+    const fm = glmnet(x, yc as never, { family: "multinomial", weights: w }) as unknown as { nullDev: number };
+    const counts = ["a", "b", "c"].map((k) => yc.reduce((a, v, i) => a + (v === k ? w[i]! : 0), 0));
+    close([fm.nullDev], [-2 * counts.reduce((a, n) => a + n * Math.log(n / W), 0)], 1e-9);
+  });
+  it("does not end a path of given lambdas by dfmax, and ends an automatic one after the 5th lambda at the earliest (R: 6 of 6 given, 5 automatic)", () => {
+    const lambda = [0.9, 0.7, 0.5, 0.3, 0.1, 0.05];
+    expect(glmnet(x, y, { dfmax: 1, lambda }).lambda.length).toBe(6);
+    const auto = glmnet(x, y, { dfmax: 1 });
+    const over = auto.df.findIndex((d) => d > 1);
+    expect(auto.lambda.length).toBe(Math.max(5, over + 1));
+  });
+  it("ends the path before the lambda where pmax is passed, with R's warning", () => {
+    const f = glmnet(x, y, { pmax: 1 });
+    const full = glmnet(x, y);
+    const k = full.beta.findIndex((b) => b.filter((v) => v !== 0).length > 1);
+    expect(f.lambda.length).toBe(k);
+    expect(f.warnings).toContain(`from glmnet C++ code (error code -${10000 + k + 1}); Number of nonzero coefficients along the path exceeds pmax=1 at ${k + 1}th lambda value; solutions for larger lambdas returned`);
   });
 });

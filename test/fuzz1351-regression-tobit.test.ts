@@ -2,6 +2,7 @@
 // covering arrays of their options and the input axes (1.35.1 P3b continued, p3h, briefs/check-1.35.1.ja.md;
 // experiments/fuzz1351-regression-tobit.R, the arrays briefs/check-1.35.1/arrays/fuzz1351-regression-tobit.json).
 import { describe, expect, it } from "vitest";
+import { dnorm, dt, pnorm, pt } from "../src/entries/distributions.js";
 import { betareg, betaregConfint, betaregPredict, betaregResiduals, betaregSummary, tobit, tobitSummary, type BetaregResult } from "../src/entries/regression.js";
 import { compareCall } from "./helpers/degenerate.js";
 import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
@@ -245,6 +246,78 @@ function betaDegenerate(c: FuzzCase): boolean {
   return betaFit(c)?.warnings.includes("the Fisher scoring did not converge") === true;
 }
 
+/**
+ * The log-likelihood of a tobit case at given linear predictors (one per row used) and scale, computed here in log space
+ * from the distributions' closed forms (no floor on a row's term): the check of BUG-reg-15 / NEW-reg-82 (1.35.1 P3,
+ * p3o). R's survreg puts -200 for a row whose probability underflows (experiments/check1351-p3m-survprobe3.txt), so
+ * its reported log-likelihood is not this one at its own estimates. The rows used: a finite response and covariates of
+ * the formula, a level of g, and (with weights) a positive weight. undefined where the rows do not match the
+ * predictors.
+ */
+function tobitLoglikAt(c: FuzzCase, eta: readonly number[], scale: number): { ll: number; low: number } | undefined {
+  const d = c.input.data as In;
+  const y = nums(d.y), x = nums(d.x), x2 = nums(d.x2), g = strs(d.g), wcol = nums(d.w);
+  const formula = c.input.formula as string;
+  const w = raw.weights === undefined ? y.map(() => 1) : typeof raw.weights === "string" ? wcol : nums(raw.weights);
+  const rows = y.map((_, i) => i).filter((i) => Number.isFinite(y[i]!) && Number.isFinite(x[i]!) && (!formula.includes("x2") || Number.isFinite(x2[i]!))
+    && g[i] !== "NA" && w[i]! > 0);
+  if (rows.length !== eta.length || !(scale > 0)) return undefined;
+  const dist = (raw.dist as string | undefined) ?? "gaussian";
+  const logT = LOG_DISTS.includes(dist);
+  const left = raw.left === undefined ? 0 : nums(raw.left)[0]!, right = raw.right === undefined ? Infinity : nums(raw.right)[0]!;
+  const df = raw.parms === undefined ? 4 : nums(raw.parms)[0]!;
+  const base = dist === "weibull" || dist === "exponential" || dist === "rayleigh" ? "extreme" : dist === "lognormal" || dist === "loggaussian" ? "gaussian" : dist === "loglogistic" ? "logistic" : dist;
+  const logDensity = (z: number): number => base === "extreme" ? z - Math.exp(z) : base === "logistic" ? -Math.abs(z) - 2 * Math.log1p(Math.exp(-Math.abs(z)))
+    : base === "gaussian" ? dnorm(z, { log: true }) : dt(z, df, { log: true });
+  const logLower = (z: number): number => base === "extreme" ? (Math.exp(z) > 1e-8 ? Math.log(-Math.expm1(-Math.exp(z))) : z - Math.exp(z) / 2) : base === "logistic" ? (z < -700 ? z : -Math.log1p(Math.exp(-z)))
+    : base === "gaussian" ? pnorm(z, { logP: true }) : pt(z, df, { logP: true });
+  const logUpper = (z: number): number => base === "extreme" ? -Math.exp(z) : base === "logistic" ? (z > 700 ? -z : -Math.log1p(Math.exp(z))) : base === "gaussian" ? pnorm(z, { lowerTail: false, logP: true })
+    : pt(z, df, { lowerTail: false, logP: true });
+  const t = (v: number): number => (logT ? Math.log(v) : v);
+  let ll = 0, low = 0;
+  rows.forEach((i, k) => {
+    const v = y[i]!;
+    // (the log of the row's probability or density of z; the scale and the log-time terms added after)
+    const term = v <= left ? logLower((t(left) - eta[k]!) / scale) : v >= right ? logUpper((t(right) - eta[k]!) / scale) : logDensity((t(v) - eta[k]!) / scale);
+    low = Math.min(low, term);
+    ll += w[i]! * (v > left && v < right ? term - Math.log(scale) - (logT ? Math.log(v) : 0) : term);
+  });
+  return { ll, low };
+}
+/** R's linear predictors of a tobit case from its coefficients (treatment contrasts: R's tobit ignores contrasts, NA as 0) */
+function rLinearPredictors(c: FuzzCase): number[] {
+  const d = c.input.data as In;
+  const y = nums(d.y), x = nums(d.x), x2 = nums(d.x2), g = strs(d.g), wcol = nums(d.w);
+  const formula = c.input.formula as string;
+  const w = raw.weights === undefined ? y.map(() => 1) : typeof raw.weights === "string" ? wcol : nums(raw.weights);
+  const b = nums(rv(c).coefficients).map((v) => (Number.isNaN(v) ? 0 : v)), names = strs(rv(c).names);
+  const column = (n: string, i: number): number => n === "(Intercept)" ? 1 : n === "x" ? x[i]! : n === "x2" ? x2[i]! : /^g[a-c]$/.test(n) ? Number(g[i] === n.slice(1)) : NaN;
+  return y.map((_, i) => i).filter((i) => Number.isFinite(y[i]!) && Number.isFinite(x[i]!) && (!formula.includes("x2") || Number.isFinite(x2[i]!)) && g[i] !== "NA" && w[i]! > 0)
+    .map((i) => names.reduce((s, n, j) => (b[j] === 0 ? s : s + b[j]! * column(n, i)), 0));
+}
+/**
+ * NEW-reg-82's check of the cause: at R's estimates a row's probability (or density) is out of the doubles (its log
+ * below that of the smallest number, -744.4: R's floor applies there), or R's fit converged and its reported
+ * log-likelihood is not the true one at its own estimates (within 1e-6). And rStats.js's side: where it converged, its
+ * reported log-likelihood is the true one at its own estimates (within 1e-8) and not below that of R's estimates (where
+ * the iterations ran out, both report the likelihood of the last accepted point with the next trial's estimates, as R)
+ */
+function rFloored(c: FuzzCase): boolean {
+  raw = c.opts;
+  const f = tobitFit(c);
+  const rll = nums(rv(c).loglik)[1]!, rscale = nums(rv(c).scale)[0]!;
+  if (f === undefined || !Number.isFinite(rll)) return false;
+  const atR = tobitLoglikAt(c, rLinearPredictors(c), rscale);
+  const atJs = tobitLoglikAt(c, f.linearPredictors, f.scale[0]!);
+  if (atR === undefined || atJs === undefined) return false;
+  const close = (a: number, b: number, tol: number): boolean => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
+  const ranOut = "Ran out of iterations and did not converge";
+  const floored = atR.low < Math.log(Number.MIN_VALUE) || (!c.r.warnings.includes(ranOut) && !close(rll, atR.ll, 1e-6));
+  if (!floored) return false;
+  if (f.warnings.includes(ranOut)) return true;
+  return close(f.loglik[1], atJs.ll, 1e-8) && f.loglik[1] >= atR.ll - 1e-8 * Math.max(1, Math.abs(atR.ll));
+}
+
 const KNOWN: KnownFuzz[] = [
   {
     fn: "tobit",
@@ -258,19 +331,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "tobit",
-    when: (c) => has(c, "weightsExtreme") && (() => {
-      const f = tobitFit(c);
-      if (f === undefined || !f.coefNames.some((n, j) => n !== "x2" && Number.isNaN(f.coefficients[j]!))) return false;
-      raw = c.opts;
-      try {
-        const { control: _control, weights: _weights, ...o } = tobitOptions();
-        const g = tobit(c.input.formula as string, frameOf(c.input), o);
-        return g.coefNames.every((n, j) => n === "x2" || Number.isFinite(g.coefficients[j]!));
-      } catch {
-        return false;
-      }
-    })(),
-    reason: "BUG-reg-15 (rStats.js, not fixed): tobit (survreg) with an extreme weight (1e8) and x of extreme units: NaN coefficients (the intercept, or x and the g columns) and a log-likelihood at a spike, where the fit without the weights (at the default control) is finite; R drops x (D0654) and stops elsewhere (\"Ran out of iterations and did not converge\")",
+    when: (c) => rFloored(c),
+    reason: "NEW-reg-82 (r-inaccurate): R's survreg puts -200 for the log-likelihood of a row whose probability underflows (experiments/check1351-p3m-survprobe3.txt; a weight of 1e8 that makes the start's scale tiny, an outlier, x of extreme units), so its iterations climb a likelihood that is not the model's and stop elsewhere. (checked: R's reported log-likelihood is not the true one at its own estimates, computed here in log space; rStats.js's is at its own, and where it converged it is not below that of R's estimates.) Was BUG-reg-15 (rStats.js's NaN there: fixed)",
   },
   {
     fn: "tobit",

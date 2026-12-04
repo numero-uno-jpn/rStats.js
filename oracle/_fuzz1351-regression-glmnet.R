@@ -329,6 +329,10 @@ cover <- function(fn, maker) {
   message(fn)
   MAKERS[[fn]] <<- maker
   fz_cover(fn, function(row) {
+    # (glmnet's control settings back at the factory defaults before each case: in the first run a setting outlived a
+    # case, so that the coef and predict fits of the default control stopped at their 5th lambda and other paths were
+    # cut short; experiments/check1351-p3o-glmnetprobe3.txt refits three of them as rStats.js does; 1.35.1 P3, p3o)
+    invisible(glmnet.control(factory = TRUE))
     setTimeLimit(elapsed = 60, transient = TRUE)
     on.exit(setTimeLimit(elapsed = Inf))
     maker(row)
@@ -447,6 +451,7 @@ if (length(FZ_SHRINK) == 0) for (fn in c("glmnet", "cv.glmnet")) {
   row <- c(setNames(ifelse(startsWith(f, "@"), "no", "default"), f), "@single" = "yes")
   message(fn, " (single)")
   set.seed(1351200 + match(fn, names(MAKERS)))
+  invisible(glmnet.control(factory = TRUE))
   MAKERS[[fn]](row)
 }
 LARGE <- TRUE
@@ -455,6 +460,7 @@ if (length(FZ_SHRINK) == 0) for (fn in names(MAKERS)) {
   row <- setNames(ifelse(startsWith(f, "@"), "no", "default"), f)
   message(fn, " (largeN)")
   set.seed(1351100 + match(fn, names(MAKERS)))
+  invisible(glmnet.control(factory = TRUE))
   MAKERS[[fn]](row)
 }
 LARGE <- FALSE
