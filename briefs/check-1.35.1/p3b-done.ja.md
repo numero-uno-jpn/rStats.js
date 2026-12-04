@@ -578,3 +578,188 @@ PolrModel.theta、PolrModel.centre (新、@internal)、PolrOptions.maxit、ClmOp
 
 ### 残り
 - gee の KNOWN 外 9 件 (上) と describe.skip の解除、tobit・betareg の仕分け (上)、glmnet (4)、BTm ほか (5)、mle (4)。順序・多項の 8 つ目の種 (厳密には)。統合で判断: NEW-reg-54 (power リンク)、BUG-reg-10〜12、NEW-reg-61 の広さ、multinom の分離の警告、family.link.power の数え方。
+
+## 14. 6 体目 (p3k、土台 8e38d33d、docker は p3k-*): gee — 完了 (describe.skip を外した)
+
+### gee (geeglm・summary・vcov・predict・anova・QIC)
+- ケース数は 13 節のまま (770 件、種 1351001〜04)。R は流し直していない (rStats.js の修正と KNOWN の仕分けだけ)。
+- KNOWN 外 9 → **0**、newBySet 0/0/0/0 (最後の種 1351004 も 0)。broad だった **NEW-reg-61 (既定の epsilon・maxit 2 の行すべて)** を外したら
+  違いは 3 件だけになり、それぞれ条件を絞った KNOWN に (下)。
+- 実験 2 回 (`check1351-p3k-geeprobe{1,2}.{R,txt}`) で **geepack の停止の判定が決まった** (BUG-reg-12、ユーザー離席中の決定どおり 2 回で):
+  係数 (与えた列の尺度)・alpha・尺度の**変化の絶対値の最大**が epsilon 以下 (和・Euclid ノルムでない: epsilon 1.1e-4 の位置で判別)。
+  尺度の出発点は開始の glm での moment、alpha は 0 (maxit 1 で止まる epsilon 0.09 と 0.08 で判別。y × 1e6 で停止が k3 → k10 に動く
+  ので尺度の変化も絶対値で入る)。開始の glm は glm 自身の既定の制御で収束したもの (R の maxit 1 の係数 = 収束した glm)。
+- 直した (回帰の試験 `test/check1351Fixes-p3b.test.ts` +6 件、R の値 `experiments/check1351-p3k-fixes1.{R,json}`、6 件とも直す前のソースで落ちることを確認):
+  32. **BUG-reg-12 停止の判定** を geepack のものに (上)。y が 1e8 付近で丸めの揺れ (傾き 1e-9、尺度 1e-7) が epsilon 1e-10 を超え続ける所は、
+      残差の丸めから見積もった揺れ (4 ν √n × モデルの標準誤差、alpha は 4ν、尺度は 4ν × 尺度。ν = 8 eps max|y, μ| / 残差の RMS) 以内を変化なしとみなす
+      (geepack はそこで maxit まで黙って回る。値は R と一致)。ar1 の alpha の探索を導関数の二分法で倍精度まで詰めた (三分探索は 1e-9 で揺れ、
+      p3h が係数ごとの判定で gee.test.ts の AR(1) の例を収束させられなかった原因。今回その試験は通る)。
+  33. **BUG-reg-13 (新) 重みのある尺度と alpha**: 尺度は Σ w r²/V / **Σw** (n でなく)、exchangeable の alpha は Σ w_j w_k e_j e_k / Σ w_j w_k / 尺度
+      (geeprobe2 で R の値と 1e-15 で一致。ar1・unstructured・userdefined も同じ対の重みにした: **未検証** (配列の tight な重みつきの行はこの 3 構造で一致か他の KNOWN)。
+      #208 (Gamma・重み) はこれだった。
+  34. **BUG-reg-10 1e8 + x の列**: 切片がある時、平均が広がりの 1024 倍を超える列を中心化して当てはめ、切片と共分散を A C A' で戻す。R の x1 − 1e8 の当てはめと一致 (#516)。
+  35. **BUG-reg-11 開始の glm の警告**: 先頭に出す (glm 自身の制御で当てはめるようにしたので R と同じ警告になる)。
+  36. **QIC の QICC**: クラスタ数 ≤ 母数 + 1 で NaN だった → R と同じく式の値 (負か Inf。3 クラスタ・4 母数で QIC − 20)。
+- KNOWN (英文は試験の reason):
+  - **NEW-reg-65** (新、r-fails / r-inaccurate): 二項で x1 = 1e8 + x のとき geepack の階数の検査が "Model matrix is rank deficient" で止まる、Wald の solve が
+    "computationally singular"、または sandwich が桁を落とす (#516 の x1 の標準誤差 0.0050007、R 自身の x1 − 1e8 では 0.0050367)。rStats.js はずらしに依らない (確認つき)。
+    poisson の応答 1e8 付近では R の開始の glm が "glm.fit: algorithm did not converge" (逸脱度が 1e8 の丸めで動く)、ほかの値は一致 (確認つき)。
+  - **NEW-reg-66** (新、design): rStats.js は alpha を [−0.99, 0.99] に抑える。3 クラスタ × 2 行では推定が端に着き、geepack は −1 に達するか越える
+    (alpha −1.0000000000000002、共分散 1e-26、anova の df 0 と "NaNs produced"。#645 は −1 を越えて +0.97 に着く)。
+  - **NEW-reg-59** を KNOWN に (scale.fix = TRUE: R は開始の glm の moment に固定)。確認: rStats.js の scale.value に R が固定した尺度を入れると R と一致 (#486)。
+  - **NEW-reg-61 (絞った)**: rStats.js 独自の警告 "geeglm did not converge in <maxit> iterations" だけが違う (geepack は maxit で止まっても何も言わない:
+    geeprobe1 で maxit 1〜12 に警告なし)。値は一致。
+  - D0743 の種類 (分離): 開始の glm が別の点で止まり (D0104 の警告)、maxit 2 の GEE がそこから始まる (#390)。
+  - 外した KNOWN: BUG-reg-10・11・12 (直した)、広い NEW-reg-61。
+- **rStats.js の誤り (直していない、統合で判断)**: **BUG-reg-14** (glm、tests 分野のファイルなので触れていない): glm の「線形予測子がまだ動いている
+  (分離)」の警告 (D0104) が identity リンクで応答が 1e8 付近 (Gamma、#131) に出る (eta を単位なしとみなす判定、identity では応答の単位)。
+- 統合で判断: rStats.js 独自の未収束の警告 (geepack は出さない) を残すか (NEW-reg-61 の設計の違いとして差異 DB に)。NEW-reg-54 (power リンク) は
+  決定どおり TSDoc の制限のまま (差異 DB の設計の違いの案)。
+- NEW-reg-60 (尺度の軸で rStats.js が等変なら R の誤り) は広いまま (scale.fix の行も含む 67 件)。R の値を使う確認ができないので統合で見直しを。
+
+### TSDoc を変えた所
+- `GeeOptions.epsilon` (「係数・相関の母数・尺度のどの変化も epsilon 以下で止まる (geepack と同じ絶対値)」)。
+
+### 既存の試験の期待値を変えた所
+- なし (test/gee.test.ts の 13 件はそのまま通る)。
+
+### tobit・betareg (tobit・summary.tobit・betareg・summary・confint・predict・residuals) — 完了 (describe.skip を外した)
+- `fuzz1351-regression-tobit` 5 種で 1473 件 (種 1351004・05 を足した。古い種の R の値は前の実行と完全に一致): tobit 151/153/152/151/153 +2、
+  summary.tobit 9/8/8/9/8 +1、betareg 37/35/35/36/37 +2、summary 8/8/9/8/8 +1、confint 12/11/12/12/12 +1、predict 59/56/56/57/56 +1、
+  residuals 20/20/19/19/20 +1。R は 5 種で約 7 分 (2 本同時に流した時間)。
+- KNOWN 外: 3 種で 260 → **0** (newBySet 0/0/0)。4 つ目の種 1351004 で KNOWN 外 4 件 (BUG-reg-15・D0987・NEW-reg-72 の拡張) → KNOWN を足して 0。
+  5 つ目の種 1351005 で KNOWN 外 5 件 (重み 1e8 のスパイク (D0987 の種類)、betareg の contrasts と maxit (NEW-reg-67 の種類・BUG-reg-18)、
+  betareg の未収束の警告 (BUG-reg-19)、定数の応答の residuals (D0979)) → KNOWN を足して 0 (newBySet 0/0/0/0/0)。
+  **厳密には 6 つ目の種が要る (流していない)**。
+- 試験の写し方を 2 つ直した: (1) R の NA の係数をすべて除いていたので、rStats.js の別名の列 (x2 = 2x、NaN) と長さが合わなかった → 行に無い g の水準の NA だけ除く
+  (別名の列は R の NA と rStats.js の NaN で比べる)。(2) summary.tobit の R の記録は Wald の統計量だけ (df と p は印字の時に計算) → 統計量だけ比べる。
+- rStats.js の修正: なし (下の BUG-reg-15 は survreg (生存の分野のファイル) なので直していない)。
+- KNOWN (英文は試験の reason):
+  - D0653 (no events): left・right の間に打ち切られない応答がない (または 1 値だけ) → rStats.js は "initial iteration failed"、R は止まった所 (NA の係数)。44 件。
+  - **D0653 の拡張** (design): control の rel.tolerance・toler.chol が負、maxiter が負か小数はエラー (R の survreg は受け取る。rel.tolerance 負は収束しない、
+    toler.chol は効かない、maxiter 0.5 は開始値: p3h の tobitprobe1)。
+  - **NEW-reg-67** (design、D0761 と一緒に): AER の tobit は contrasts を無視する (survreg に渡り、survreg にその引数はない。contr.sum でも R の名前は gb・gc)。
+    rStats.js は適用する。
+  - **NEW-reg-68** (design): rStats.js の因子の水準は使う行にあるものだけ (データは文字列で、R の宣言された水準を持たない)。水準 1 つで "contrasts can be applied only
+    to factors with 2 or more levels"、無い水準の係数 (R の NA) は写し方で除く。基準の水準 a が無いと R は gb・gc が切片と別名 → 別の母数の付け方の同じ当てはめ
+    (対数尤度と尺度が一致することを確認)。contr.sum (R は無視) の行も同じ確認で。
+  - **D0654** (r-fails、既存): survreg は極端な単位の x を警告なしで落とす (NA)、または "'names' attribute [k] must be the same length as the vector [2]"・
+    "infinite argument in coxph.wtest"・"missing value where TRUE/FALSE needed" で止まる / すべて NA。rStats.js は列の尺度を合わせて当てはめる。
+  - **NEW-reg-69** (design): toler.chol ≥ 0.5 を rStats.js はコレスキーの軸の許容として使い、その割合未満の列を別名 (NaN) にする。R では効果が見えない。
+    **統合で判断**: toler.chol を R のように効かなくするか (挙動の変更なので決めていない)。
+  - **NEW-reg-70** (note、D0987 の種類): 対数尺度の分布で応答が 1e8 付近: log(1e8 + y) は 18.42 の上で 1e-8 の広がり → 条件数 1e-7 程度、尺度 1e-8、
+    同順位があると尺度 → 0 で尤度が上がり続ける (R は 1e-9〜1e-11 の尺度で "Ran out of iterations")。両者は別の点で止まる (両方の尺度 < 1e-5 を条件に)。
+  - D0987 の種類: 打ち切られない応答が自由な母数 (推定できる係数と尺度) 以下 → 尤度に上限がない、R は反復を使い切る。
+  - **NEW-reg-71** (r-fails): betareg で x が極端な単位か 1e8 + x: R の開始値の optim が "non-finite value supplied by optim"・"missing value where TRUE/FALSE
+    needed"、共分散が "the leading minor of order 2 is not positive"。rStats.js は x の単位・ずらしに依らない (確認つき) か、自分も退化 (Fisher scoring
+    が収束しない、行の数が母数 6 以下)。
+  - **NEW-reg-72** (r-fails): AER の summary.tobit の Wald 検定が NA の係数 (行に無い水準、D0654 で落ちた x) で "there are aliased coefficients in the model"、
+    少ない行で "residual df = 0"。rStats.js は表を出す。
+  - **NEW-reg-73** (未解明): 4 行・水準が 1 つ欠け・contr.sum・maxit 2 か toler.chol 0 の 2 件。#287 は母数の付け方が違う同じ当てはめが別の点で止まる (maxiter 2)。
+    #259 は R の survreg が gc も別名とみなす理由が分からない → 依頼文 (項目 5) へ。
+  - D0401 の種類: betareg の maxit < 1 (小数も) はエラー (R は optim の maxit で結果に効かない)。D0979: 定数の応答で betareg の精度に有限の推定値なし。
+- **rStats.js の誤り (直していない、統合で判断)**:
+  - **BUG-reg-15** (survreg、生存の分野のファイル): 重み 1e8 と極端な単位の x で係数が NaN (切片、または x と g の列)、対数尤度がスパイク (8.8e8)。
+    重みを外すと有限。R は x を落として別の点で止まる (#537・#572、種 1351004)。
+  - **BUG-reg-18** (betareg): rStats.js の maxit は自分の Fisher scoring を止める (maxit 2 で最大の手前、警告なし)。R の maxit は optim のもので、その後の scoring は
+    収束まで続く (maxit を外すと R と一致を確認)。直すなら maxit を R と同じく結果に効かないものにするか、未収束の警告を出す。
+  - **BUG-reg-19** (betareg): Fisher scoring が対数尤度を 1e-12 相対まで下げる歩を受け入れるので、最大の近くで 3e-6 ほどさまよい maxit 5000 で
+    "the Fisher scoring did not converge" (遅い: 1 件で数秒、試験の時間の大半)。R は収束。値は R と 1e-6 以内 (予測 2e-7)。
+- 試験の時間: 既知の判定が betareg を当て直すので 1 回 70 秒ほど (単独)。当てはめをケースごとに使い回すようにし、it に 600 秒の上限を付けた (全体の 120 秒では負荷時に超えた)。
+- exempt: なし。
+
+### mle (mle・mleSummary・mleConfint・mleProfile) — 完了 (新しい実験、試験は通る)
+- 新 `fuzz1351-regression-mle` 1005 件 (種 1351001〜04): mle 197/192/192/195 +2、summary 8/8/9/8 +1、confint 12/14/14/13 +1、profile 35/34/36/33 +1。R 約 1 分。
+  尤度は標本 X の正規分布の (mu, lsig = log σ)、試験に同じ演算の順で書いた。後続は既定の当てはめ (開始は丸めた中央値と log sd)。
+- 要因の表 (mle の行): control.* は optim の水準を写し、**parscale・fnscale・ndeps の 0 を error の印** (R の optim が拒む / ヘッセ行列が
+  "non-finite finite-difference value")、**forbidden**: Brent は fixed (自由な母数 1 つ) と両方の境界が要る、軸の一般の組。groups は手で (境界と method、maxit と method、fixed と method、groupsEdited)。
+- 実験の作り直し 2 回 (記録 11 節): (1) confint が標準出力に "Profiling..." を出して JSON が壊れた → capture.output。(2) fixed と自由な母数だけの境界で
+  R が "missing value where TRUE/FALSE needed" (境界は start のすべての母数に名前を付ける形にした)、nobs は整数で渡す (R の slot は integer)。
+  (3) na の軸は半分の行で尤度が NA になりすべて止まるので配列から外し exempt に。それでも mle の 778 件中 547 件は R のエラー (scaleHuge で尤度があふれる 97%、
+  nobs 0.5 の slot、ヘッセ行列の特異など。rStats.js も止まり、エラーどうしとして一致)。値で比べられたのは約 230 件。
+- **SANN**: R と同じ乱数列を再現できる (setSeed で R の生成器を同じ種に)。値のある SANN 26 件のうち 15 件がそのまま一致、残りは下の KNOWN (nobs の警告など)。exempt は不要。
+- KNOWN 外: 初回 145 → 実験と rStats.js の修正と KNOWN で **0**。最後の種 1351004 は新しい種類 0 (newBySet 0/0/0/0)。
+- 直した (回帰の試験 +2、R の値 `experiments/check1351-p3k-fixes2.{R,json}`、どちらも直す前のソースで落ちることを確認):
+  37. **mle の境界の外の開始値**: R は "start values do not satisfy constraints" と警告して開始値を境界に移す (R の推定値が境界のまま動かない例で確認)。
+      rStats.js は外から最適化していた → 同じく警告して移す。**BUG-reg-16**。
+  38. **mleProfile の格子の端**: zmax ≤ 0 なら推定値だけ (rStats.js は各側 1 歩)、alpha 0 (zmax Inf、del Inf) も推定値だけ (rStats.js は "initial value in
+      'vmmin' is not finite")、zmax を与えずに alpha が [0, 1) の外なら R と同じくエラー (R: "missing value where TRUE/FALSE needed")。**BUG-reg-17**。
+- KNOWN (英文は試験の reason):
+  - **NEW-reg-74** (design): R の mle は nobs を integer の slot に持つので小数の nobs はエラー (rStats.js は数を受ける)。負の nobs では R の BIC が "NaNs produced" と
+    警告 (実験が呼ぶ BIC の警告。rStats.js の当てはめの bic は NaN で警告なし)。
+  - D0106 (CG の R の cgmin)、D0920 (confint の exact)、D0969 (mleProfile の maxsteps・del の格子)、D0401 の種類 (SANN の temp ≤ 0、optim と同じ)、
+    NEW-num-10 (Nelder-Mead・CG の maxit ≤ 0 で R の par が未設定の記憶 → ヘッセ行列で止まる)。
+  - **NEW-reg-75** (note): 標本が 95.367 (1e8 × 2^-20) で広がり 2e-6: lsig (−13 付近) の最小は平方和の丸め (1e-5) までしか決まらず、両者の BFGS は lsig で 5e-5 離れて止まる (1e-4 以内を確認)。
+  - **NEW-reg-76** (note): 両方 maxit で止まった同じ点 (R の convergence 1、分散が負: 最小でない) のヘッセ行列は丸めの大きさの差から取るので 1e-3 以内でしか合わない。
+- exempt: mle・mleSummary・mleConfint・mleProfile の na の軸 (理由: 尤度は利用者の関数で、データの欠測はどの点でも NA)。fn-map: summary.mle・confint.mle・profile.mle。
+- TSDoc の変更: なし (mleProfile の zmax・alpha の TSDoc はそのまま。必要なら「zmax ≤ 0 は推定値だけ」を足す案)。
+
+### 順序・多項 (8・9 つ目の種)
+- 種 1351008 (計 2701 件、R 23 分、前の 7 種の R の値は 1 件を除き同じ: 前回時間切れだった anova.polr 1 件に今回は値があり一致): KNOWN 外 1 件 →
+  **NEW-reg-41 の種類 (polr)**: 少ない行で分離に近い (R の当てはめた確率 1e-14) probit、逸脱度は一致 (1e-7 以内を確認)、係数は平らな最大の別の点 (5% 違う)。
+- 厳密には次が要るので種 1351009 (計 3029 件、R 29 分、前の 8 種の値は完全に一致): KNOWN 外 2 件 → KNOWN を足して 0:
+  (1) confint.clm の profile で R 自身が "profile may be unreliable for x1 because only 5 steps were taken down" (外れ値・少ない行) → **NEW-reg-49** (R のスプラインの限界)。
+  (2) scale_test の x1 の行の当て直しで R の対数尤度が低い (−57.95、rStats.js −54.59) → **NEW-reg-34** の種類 (R の当て直しが最大の手前で止まる)。
+- **厳密には 10 個目の種が要る (流していない、R 約 30 分)**。
+
+### scripts/fuzz-coverage.mjs (2 段の入れ子のキー)
+- 名前つきリストの中の名前つきリスト (geeglm の family = list(family, link = list(power))) の要素も数えるようにした (既存の処理の後に要素を数える処理を
+  足しただけで、それまでの数え方は変えていない)。geeglm の family.link.power が 0 → 120 件 (回帰のキーの未照合 85 → 84、組 28449 → 28313、3 個の組 18526 → 18486)。
+
+## 15. 6 体目のまとめ
+
+### 網羅 (`fuzz-coverage.mjs --no-write --from-experiments`、回帰の分野。13 節の終わり → 今)
+- 関数 未照合 13 → **9** (残り: glmnet・cvGlmnet・glmnetCoef・glmnetPredict、btm・btAbilities・countsToBinomial・qvcalc・worstErrors)、
+  キー 85 → 54、値 32 → 24、組 未照合 28449 → 20542 (総数 61010 → 60671: mle の error の水準と forbidden)、
+  3 個の組 18526 → 18708 (総数 29494 → 37280: mle の groups を手で足したため)、軸の抜け 191 → 148。
+- test/fuzzCoverage.test.ts は落ちる (todo.json の項目が網羅された / 減った。todo.json は統合で `--write-todo` を。もう 1 件は前からある descriptive の qcc の groups の問題)。
+
+### exempt に入れたもの
+- axes: mle・mleSummary・mleConfint・mleProfile の na (尤度は利用者の関数で、データの欠測はどの点でも NA。両者ともその場で止まる)。
+- fn-map: summary.mle → mleSummary、confint.mle → mleConfint、profile.mle → mleProfile (also: mle)。
+
+### TSDoc を変えた所 (P6 の訳と索引: `node scripts/r-index.mjs` の作り直しが要る)
+- `GeeOptions.epsilon` だけ。
+
+### 既存の試験の期待値を変えた所
+- なし。既存の fuzz の試験は KNOWN の追加・写し方の修正だけ (gee: KNOWN の置き換え、tobit: R の NA の除き方と summary.tobit の Wald の写し方、ordinal: KNOWN 3 件)。
+
+### 試験
+- FUZZ_FROM_EXPERIMENTS=1 で回帰の fuzz1351 の全 9 ファイル (robust・nls・loglin・rq・aovtools・ordinal (9 種)・gee・tobit (5 種)・mle)、check1351Fixes-p3b (42 件、+8)、
+  geeglm・mle・betareg・tobit を使う既存の試験、fuzz135-models・fuzz135-realdata をまとめて 33 ファイル 420 件: fuzzCoverage の 7 件 (上) 以外すべて通る。
+  tsc のエラーは自分のファイルに 0。
+- 修正の回帰の試験 8 件はすべて直す前のソースで落ちることを確認。
+
+### 変更したファイル (6 体目)
+- src: `src/models/gee.ts` (停止の判定・丸めの揺れ・開始の glm・重みつきの尺度と alpha・中心化・ar1 の探索・QICC・TSDoc)、`src/models/mle.ts` (境界の外の開始値、mleProfile の格子の端)。
+- scripts: `scripts/fuzz-coverage.mjs` (2 段の入れ子のキー、足しただけ)。
+- 試験: `test/fuzz1351-regression-gee.test.ts` (describe.skip を外し KNOWN を整理)、`test/fuzz1351-regression-tobit.test.ts` (同、写し方の修正、時間の上限)、
+  `test/fuzz1351-regression-ordinal.test.ts` (KNOWN 3 件)、新 `test/fuzz1351-regression-mle.test.ts`、`test/check1351Fixes-p3b.test.ts` (+8 件)。
+- 実験: `experiments/fuzz1351-regression-{tobit,ordinal}.{R,json}` (種を足した)、新 `experiments/fuzz1351-regression-mle.{R,json}`、写し `oracle/_fuzz1351-regression-{tobit,ordinal,mle}.R`、
+  新 `experiments/check1351-p3k-geeprobe{1,2}.{R,txt}`、新 `experiments/check1351-p3k-fixes{1,2}.{R,json}`。
+- 表など: `briefs/check-1.35.1/arrays/fuzz1351-regression-{tobit,ordinal}.json` (種)、新 `arrays/fuzz1351-regression-mle.json`、
+  `briefs/check-1.35.1/factors/regression.json` (mle の行と $comment)、`briefs/check-1.35.1/{fn-map,exempt}.json` (追記)。
+- 記録: `experiments/check1351-p3b-log.md` (11 節)、`experiments/check1351-p3-chatgpt-request.md` (項目 5)、この報告 (14・15 節)。
+- 触れていない: oracle/fuzz1351.R・scripts/oracle.sh・test/fixtures/・todo.json・coverage.json (一度 `--help` で書いてしまい HEAD の内容に戻した)・docs/・p3j のファイル。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+- regression-mle (stats4、約 1 分)、regression-tobit は 5 種 (AER・betareg、約 7 分)、regression-ordinal は 9 種 (約 30 分)、regression-gee (13 節のまま)。
+
+### 差異 DB の案のまとめ (英文は試験の reason)
+- 新: NEW-reg-65 (gee の 1e8 + x)、66 (gee の alpha の上限 0.99)、67 (AER の tobit・betareg が contrasts を無視)、68 (使う行の水準)、69 (tobit の toler.chol)、
+  70 (対数尺度の分布と 1e8 の応答)、71 (betareg の R の optim の失敗)、72 (summary.tobit の Wald の失敗)、73 (未解明)、74 (mle の nobs)、75・76 (mle の note)。
+- 既存に追記: NEW-reg-59 (scale.fix の確認つき KNOWN)、NEW-reg-61 (絞った: rStats.js 独自の未収束の警告)、D0653 (control の負の値)、D0654 (tobit)、D0987 (重み 1e8・
+  打ち切られない応答の少なさ)、D0743・D0104 (gee の分離)、D0106・D0920・D0969・NEW-num-10 (mle)、NEW-reg-41・49・34 (順序)。
+- 直したもの (CHANGELOG の案): geeglm の停止の判定・重みつきの尺度と alpha・1e8 + x の列・開始の glm の警告・QICC、mle の境界の外の開始値、mleProfile の格子の端。
+
+### 統合で判断を
+- BUG-reg-14 (glm の分離の警告が identity リンクの 1e8 の応答で出る)、BUG-reg-15 (survreg の重み 1e8 で NaN)、BUG-reg-18・19 (betareg の maxit と収束の判定。19 は試験の時間の大半)、
+  NEW-reg-69 (toler.chol を R のように効かなくするか)、NEW-reg-61 (geeglm 独自の未収束の警告を残すか)、NEW-reg-74 (mle の小数の nobs を拒むか)、
+  NEW-reg-54 (決定どおり今の設計)、NEW-reg-60 (尺度の軸の広い KNOWN: scale.fix の行も含む)。
+- 重みつきの ar1・unstructured・userdefined の alpha の対の重みは exchangeable からの類推 (R で未検証)。
+
+### 残り
+- 厳密な終わりの条件: tobit の 6 つ目の種、順序・多項の 10 個目の種 (どちらも最後の種で KNOWN 外が出たため。流していない)。
+- 未着手: glmnet (4 関数)、BTm ほか (5 関数)。
+- mle の実験は R のエラーが多い (778 件中 547): scaleHuge の行と nobs 0.5 をエラーの水準として 1 行ずつにすれば値の比較が増える。
+- 外部の読み手への依頼文に項目 5 (survreg の別名の判定、#259) を足した。送るのはユーザー。

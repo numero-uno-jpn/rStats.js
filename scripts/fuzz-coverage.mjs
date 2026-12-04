@@ -466,7 +466,17 @@ export function coverage(options = {}) {
           for (const [k, v] of Object.entries(value)) {
             const sub = t.options[`${rKey}.${k}`];
             if (sub === null) continue;
-            hit(exp, `${key}.${sub === undefined ? camel(k) : typeof sub === "string" ? sub : sub.to}`, v, sub?.values);
+            const subKey = `${key}.${sub === undefined ? camel(k) : typeof sub === "string" ? sub : sub.to}`;
+            hit(exp, subKey, v, sub?.values);
+            // a named list inside the named list (geeglm's family = list(family, link = list(power))): its elements are
+            // keys too, "family.link.power" (added in 1.35.1 P3, p3k; what is counted above is unchanged)
+            if (isPlainObject(v) && f?.keys.some((k2) => k2.startsWith(`${subKey}.`))) {
+              for (const [k2, v2] of Object.entries(v)) {
+                const sub2 = t.options[`${rKey}.${k}.${k2}`];
+                if (sub2 === null) continue;
+                hit(exp, `${subKey}.${sub2 === undefined ? camel(k2) : typeof sub2 === "string" ? sub2 : sub2.to}`, v2, sub2?.values);
+              }
+            }
           }
           continue;
         }

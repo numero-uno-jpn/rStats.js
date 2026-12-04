@@ -1,4 +1,4 @@
-# 外部の読み手への依頼: 1.35.1 P3 (回帰) の未解明 4 件 (quantreg の rank 区間、MASS の rlm のケース重み、MASS の polr と ordinal の clm の判定の境目)
+# 外部の読み手への依頼: 1.35.1 P3 (回帰) の未解明 5 件 (quantreg の rank 区間、MASS の rlm のケース重み、MASS の polr と ordinal の clm の判定の境目、survreg の別名の判定)
 
 このファイルは、ユーザーが外部の LLM (ChatGPT) に送る依頼文です。下の「---」から下を、そのまま貼って送ります。
 答えは `experiments/check1351-p3-chatgpt-answer.md` に保存し (受け取ったとき、コード・引用・内部の名前が混ざっていないかを
@@ -75,3 +75,18 @@ clm の収束の情報で、符号 3 "Model is nearly unidentifiable: large eige
 - 符号 3 と符号 1 を決める量 (どの Hessian の、どの固有値の比か、または最小の固有値か) と閾値。
 - その Hessian は R の係数の尺度か、内部で尺度を変えたものか。clm.control のどの引数 (ヘルプの tol など) が効くか。
 - 符号 1 で "In addition: Absolute and relative convergence criteria were met" と "Absolute convergence criterion was met, but relative criterion was not met" が付き分けられる条件。
+
+## 項目 5: survival の survreg (AER の tobit) が、4 行のデータで因子の列を別名とみなす条件 (toler.chol = 0)
+
+(1.35.1 P3、p3k が追加: NEW-reg-73。版は R 4.6.2 と、参照のイメージ rstats-oracle-amd64:4.6.2 の survival (3.8.12) と AER)
+
+`tobit(y ~ x + g + x2, left = 0, dist = "gaussian", data = d, weights = w, control = survreg.control(rel.tolerance = 0, toler.chol = 0))`
+を次の 4 行に当てると (x2 = 2 x は別名、g は水準 a, b, c の因子で b は無い)、R の係数は (Intercept) 23.15、x −2.41、gb NA、**gc NA**、x2 NA です。
+
+y = 150.3421, 0.005, 0.383, −0.4 (最後の行は 0 で左に打ち切り)、x = 0.037, 0.806, 0.292, −0.228、g = a, c, a, a、w = 3, 2, 5, 3
+
+gc の列 (2 行目だけ 1) は切片・x と線形独立ですが、R はこれを NA にします (私たちの実装は gc を推定し、対数尤度は R より高い)。
+
+知りたいこと:
+- survreg が係数を NA (別名) とみなす判定 (どの行列を、どの方法で、どの許容で調べるか。toler.chol はどこに効くか。0 のときの扱い)。
+- 当てはめの途中で (情報行列の) 特異を見つけたときに列を落とすことがあるか、ある場合の条件。

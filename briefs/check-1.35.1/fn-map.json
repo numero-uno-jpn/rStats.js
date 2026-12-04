@@ -167,6 +167,9 @@
     "vcov.geeglm": { "export": "geeVcov", "also": ["geeglm"] },
     "anova.geeglm": { "export": "geeAnova", "also": ["geeglm"] },
     "confint.betareg": { "export": "betaregConfint", "also": ["betareg"] },
+    "summary.mle": { "export": "mleSummary", "also": ["mle"] },
+    "confint.mle": { "export": "mleConfint", "also": ["mle"] },
+    "profile.mle": { "export": "mleProfile", "also": ["mle"] },
     "pivot_wider": { "export": "pivotWider", "options": { "names_from": "namesFrom", "values_from": "valuesFrom", "id_cols": "idCols", "names_prefix": "namesPrefix", "names_sep": "namesSep", "names_sort": "namesSort", "names_vary": "namesVary", "values_fill": "valuesFill", "values_fn": "valuesFn" } }
   }
 }

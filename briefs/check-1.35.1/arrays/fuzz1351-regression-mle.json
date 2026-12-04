@@ -1,0 +1,25 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-regression-mle.R (1.35.1 P3, p3k: stats4's mle, summary, confint and profile). The likelihood is the normal one of a sample X in (mu, lsig = log sigma), written out with the same operations in the test; X is 20 values (smallN 2, single 1, largeN 2000) with the axes (no na: a missing value makes the user's likelihood NA, where both stop at the start (exempt.json); ties on a grid of 2, constant, outlier one far out, offset + 1e8, scaleHuge, scaleTiny, pow2). start given is (median, log sd) of the sample rounded (default: R's formals, mu 0 and lsig 0); fixed given holds lsig; lower and upper given bound the free parameters (mu -50 .. 50 about the median, lsig -20 .. 20); Brent fixes lsig and takes both bounds (forbidden otherwise). The control keys are nested in control = list(...) by the maker; parscale and ndeps given are one value per free parameter. SANN draws from R's generator seeded before the call (the test seeds rStats.js's the same way). The follow-up functions on a default fit of an axes' sample; confint's method is rStats.js's only (R interpolates the profile, rStats.js's 'spline'), recorded but not passed to R; which and parm given name lsig.",
+  "seeds": [1351001, 1351002, 1351003, 1351004],
+  "functions": {
+    "mle": {
+      "export": "mle",
+      "factors": ["start", "fixed", "lower", "upper", "method", "nobs", "control.maxit", "control.reltol", "control.abstol", "control.parscale", "control.fnscale", "control.ndeps", "control.alpha", "control.beta", "control.gamma", "control.type", "control.lmm", "control.factr", "control.pgtol", "control.temp", "control.tmax", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["start", "fixed", "lower", "upper", "control.parscale", "control.ndeps"]
+    },
+    "summary.mle": {
+      "export": "mleSummary",
+      "factors": ["@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]
+    },
+    "confint.mle": {
+      "export": "mleConfint",
+      "factors": ["parm", "level", "method", "@ties", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["parm", "method"]
+    },
+    "profile.mle": {
+      "export": "mleProfile",
+      "factors": ["which", "maxsteps", "alpha", "zmax", "del", "@ties", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["which"]
+    }
+  }
+}

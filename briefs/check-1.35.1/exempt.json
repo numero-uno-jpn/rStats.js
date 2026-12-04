@@ -170,6 +170,26 @@
       "fn": "ciCoords",
       "axis": "constant",
       "reason": "pROC's ci.coords runs out of 1.2 GB (exit 137, x86_64 R in the reference image) on a constant predictor, at the best threshold and at given thresholds (1.35.1 P1, experiments/check1351-p1-log.md): R gives nothing to compare with"
+    },
+    {
+      "fn": "mle",
+      "axis": "na",
+      "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
+    },
+    {
+      "fn": "mleSummary",
+      "axis": "na",
+      "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
+    },
+    {
+      "fn": "mleConfint",
+      "axis": "na",
+      "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
+    },
+    {
+      "fn": "mleProfile",
+      "axis": "na",
+      "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
     }
   ],
   "combos": [

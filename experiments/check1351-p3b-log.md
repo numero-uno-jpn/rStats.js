@@ -340,3 +340,62 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
     few constant or weight-0 rows), the arrays of all four seeds made again and run (770 cases, 6 children left
     running): 9 cases outside the knowns in seeds 1351001-03 (new arrays), seed 1351004 no new kind. BUG-reg-11's
     known widened to every function. The test is describe.skip with the 9 cases listed; not triaged further.
+
+## 11. The last group of /regression, continued (6th agent, p3k, 2026-12-05; base 8e38d33d, docker p3k-*)
+
+1. gee, the 9 cases outside the knowns. Probe `check1351-p3k-geeprobe1` (the stopping rule from trajectories at maxit 1..12
+   with y and y times 1e6; the paths of #645/#735; #208's scale against candidate moments; #685's anova; the columns
+   near 1e8 shifted back): the stop at epsilon 0.01 moves from the 3rd to the 10th iteration when y is times 1e6, so the
+   rule is absolute and takes the scale's change (times 1e12); at maxit 1 R's coefficients are the converged glm's; #208's
+   scale is sum(w r^2 / V) / sum(w) (rStats.js divided by n: BUG-reg-13); R's alpha reaches -1 (and beyond) on three
+   clusters of two (rStats.js stops at its bound 0.99); R's fit of x1 - 1e8 differs from its fit of x1 = 1e8 + x
+   (x1's standard error 0.0050367 against 0.0050007: R loses digits; rStats.js's centred fit agrees with the former).
+2. Probe `-geeprobe2` (the second and last on the rule): epsilon 0.09 stops at the 1st iteration and 0.08 at the 2nd
+   (alpha's change from 0 counts, the scale's start is its moment at the glm), 1.1e-4 at the 4th (the largest change,
+   not the sum nor the Euclidean norm); the weighted exchangeable alpha is sum(w_j w_k e_j e_k) / sum(w_j w_k) / scale
+   (of four candidates, equal to 1e-15).
+3. Fixed in src/models/gee.ts (regression tests `check1351-p3k-fixes1`, all six fail on the old source): the stopping
+   rule (with changes within the residuals' rounding noise taken as none: on y near 1e8 the slopes move by 1e-9 per
+   iteration for ever, where geepack runs to maxit silently), ar1's alpha to full precision (bisection on the derivative
+   of its least-squares loss; the ternary search settled to 1e-9 only), the starting glm with glm's own controls and its
+   warnings passed on (BUG-reg-11), the weighted scale and alpha (BUG-reg-13; ar1, unstructured and userdefined take
+   the same pair weights, not checked against R), a column far from 0 against its spread fitted centred (BUG-reg-10),
+   QICC computed for any number of clusters (it was NaN at k <= p + 1; R's is negative there).
+4. With the broad NEW-reg-61 (every geeglm row not tight) removed only 3 cases differed: rStats.js's own "did not
+   converge" warning (narrowed NEW-reg-61), NEW-reg-59 (checked: rStats.js with scale.value set to the scale R held
+   agrees) and a separated case (D0743's kind). A KnownFuzz `when` that threw (rStats.js's fit with a power link) aborted
+   the run and left the previous FUZZ_DUMP in place: the helpers now catch. 0 outside the knowns, newBySet 0/0/0/0.
+5. scripts/fuzz-coverage.mjs: a named list inside a named list (geeglm's family = list(family, link = list(power)))
+   now counts its elements ("family.link.power": 120 cases); what was counted before is unchanged (an addition after
+   the existing hit). Regression's keys uncovered 85 -> 84, pairs 28449 -> 28313, triples 18526 -> 18486.
+6. tobit and betareg, the 260 cases of p3h sorted (no change of rStats.js): two mistakes of the test's copy (every NA
+   coefficient of R was left out, so rStats.js's NaN of the aliased x2 never matched: only the NA of a level of g
+   absent from the rows used is left out now; summary.tobit's s$wald is the statistic only). AER's tobit passes
+   contrasts on to survreg, which has no such argument (R's names gb, gc under contr.sum): rStats.js's contr.sum fits
+   are the same fits in another parameterization (log-likelihood and scale checked). rStats.js's toler.chol of 0.5 or
+   2 aliases columns (NaN coefficients) where R's shows no effect. A log-scale distribution on y + 1e8 has its log
+   response within 1e-8 of 18.42: both stop at different points with scales below 1e-5 (R: "Ran out of iterations").
+   betareg's R failures (optim, chol) on x of extreme units or 1e8 + x: rStats.js equivariant (checked) or degenerate
+   itself. Three seeds: 0 outside the knowns.
+7. tobit's 4th seed 1351004 (R 4 min; the three old seeds' R values identical to the first run): 4 cases outside the
+   knowns: an extreme weight (1e8) with x of extreme units makes rStats.js's coefficients NaN (BUG-reg-15, survreg;
+   finite without the weights), 3 uncensored responses for 4 parameters with R out of iterations (D0987's kind),
+   summary.tobit's "there are aliased coefficients" where survreg dropped x (NEW-reg-72 widened). A 5th seed added.
+8. mle (new experiment fuzz1351-regression-mle). First run: confint printed "Profiling..." on the standard output
+   (captured since); R's mle with fixed lsig and bounds named for the free parameter only stops ("missing value where
+   TRUE/FALSE needed": bounds are replicated to start's length), so the bounds name both parameters; nobs is passed as
+   an integer where whole (R's slot is of class integer; 0.5 stays and R refuses it). Second run: the na axis made the
+   likelihood NA on half the rows (all errors): taken out of the arrays (exempt), ndeps 0 an error level, a 4th seed.
+   Still 547 of 778 mle cases are R errors (the likelihood overflows on x times 1e300; nobs 0.5; singular hessians),
+   where rStats.js errs too. SANN reproduces R's stream (setSeed): 15 of 26 SANN cases with values agree as they are.
+9. mle fixed in rStats.js (`check1351-p3k-fixes2`, both tests fail on the old source): a start outside the bounds is
+   moved onto them with R's warning "start values do not satisfy constraints" (three cases where R's estimate is the
+   bound exactly, the method not moving from it); mleProfile takes no step at zmax <= 0 and none to a parameter that
+   is not finite (alpha 0: zmax and del infinite), and refuses an alpha outside [0, 1) without zmax (R: "missing value
+   where TRUE/FALSE needed"). Knowns: nobs (R's integer slot; R's BIC warns for a negative one), D0106, D0920, D0969,
+   SANN's temp <= 0 (as optim's), NEW-num-10, two notes on ill-conditioned or unconverged fits. 0 outside the knowns,
+   the 4th seed no new kind.
+10. Ordinal and multinomial, the 8th seed 1351008 (R 23 min; the 7 old seeds' values identical but one anova.polr case
+    that had reached the time limit and now has a value: agrees): 1 case outside the knowns: polr probit on a few rows
+    near separation (R's fitted probabilities 1e-14), the deviances equal, the coefficients 5% apart (a near-flat
+    maximum: NEW-reg-41's kind for polr). A 9th seed added.

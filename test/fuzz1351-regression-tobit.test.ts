@@ -3,6 +3,7 @@
 // experiments/fuzz1351-regression-tobit.R, the arrays briefs/check-1.35.1/arrays/fuzz1351-regression-tobit.json).
 import { describe, expect, it } from "vitest";
 import { betareg, betaregConfint, betaregPredict, betaregResiduals, betaregSummary, tobit, tobitSummary, type BetaregResult } from "../src/entries/regression.js";
+import { compareCall } from "./helpers/degenerate.js";
 import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 
 const EXP = "fuzz1351-regression-tobit";
@@ -58,7 +59,8 @@ const CALLS: Record<string, FuzzCall> = {
     call: (i) => {
       const s = tobitSummary(tobit(i.formula as string, frameOf(i)));
       const table = s.names.flatMap((_, k) => [s.estimate[k]!, s.se[k]!, s.z[k]!, s.p[k]!]);
-      return { table, names: s.names, wald: s.wald === null ? [] : [s.wald.statistic, s.wald.df, s.wald.p], warnings: s.warnings };
+      // (R's summary.tobit keeps the Wald statistic only: its df and p are computed when printed)
+      return { table, names: s.names, wald: s.wald === null ? [] : [s.wald.statistic], warnings: s.warnings };
     },
   },
   betareg: {
@@ -104,14 +106,18 @@ const CALLS: Record<string, FuzzCall> = {
   },
 };
 for (const fn of Object.keys(CALLS)) CALLS[fn] = { ...CALLS[fn]!, prepareR: (c) => { raw = c.opts; return c.r; } };
-// R's NA coefficients (an aliased column, x2 = 2 x; a level of g absent from the rows) with their rows and columns of
-// zeros in the covariance are left out: rStats.js's tobit omits them (its levels are those present)
+// R's NA coefficients of a level of g absent from the rows used, with their rows and columns of zeros in the
+// covariance, are left out: rStats.js's levels are those present (NEW-reg-68). An aliased column (x2 = 2 x) is NA in R
+// and NaN in rStats.js: kept (1.35.1 P3/p3k: every NA was left out, so rStats.js's NaN of x2 never matched)
 CALLS.tobit!.prepareR = (c) => {
   raw = c.opts;
   const v = c.r.value as Fields | undefined;
   if (v === undefined) return c.r;
-  const b = nums(v.coefficients);
-  const drop = new Set(b.map((x, k) => (Number.isNaN(x) ? k : -1)).filter((k) => k >= 0));
+  const b = nums(v.coefficients), names = strs(v.names);
+  const d = c.input.data as In;
+  const y = nums(d.y), w = nums(d.w), g = strs(d.g);
+  const present = new Set(g.filter((_, i) => Number.isFinite(y[i]!) && (raw.weights === undefined || w[i]! > 0)));
+  const drop = new Set(b.map((x, k) => (Number.isNaN(x) && /^g[a-c]$/.test(names[k]!) && !present.has(names[k]!.slice(1)) ? k : -1)).filter((k) => k >= 0));
   if (drop.size === 0) return c.r;
   const vv = nums(v.var), q = Math.round(Math.sqrt(vv.length));
   const keep = (k: number): boolean => !drop.has(k);
@@ -119,13 +125,290 @@ CALLS.tobit!.prepareR = (c) => {
     var: vv.filter((_, k) => keep(Math.floor(k / q)) && keep(k % q)) } };
 };
 
-const KNOWN: KnownFuzz[] = [];
+// (the knowns ask for the same case's call many times: its message and tobit fit are kept per case)
+const THROWN = new WeakMap<FuzzCase, string>();
+/** rStats.js's error message of a case ("" when it returns) */
+function thrownBy(c: FuzzCase): string {
+  const kept = THROWN.get(c);
+  if (kept !== undefined) return kept;
+  raw = c.opts;
+  let message = "";
+  try {
+    CALLS[c.fn]!.call(c.input, {});
+  } catch (e) {
+    message = (e as Error).message;
+  }
+  THROWN.set(c, message);
+  return message;
+}
+const has = (c: FuzzCase, axis: string): boolean => c.axes?.includes(axis) === true;
+const rv = (c: FuzzCase): Fields => (c.r.value as Fields | undefined) ?? {};
+const SCALES = ["scaleHuge", "scaleTiny", "pow2"];
+/**
+ * The case agrees with R when rStats.js is called with the raw options changed by `opts` and the data by `data` (R's
+ * record as prepared by the call's prepareR)
+ */
+function agreesWith(c: FuzzCase, opts: (o: FuzzCase["opts"]) => FuzzCase["opts"], data: (d: In) => In = (d) => d): boolean {
+  const changed = opts(c.opts);
+  raw = changed;
+  try {
+    const js = CALLS[c.fn]!.call({ ...c.input, data: data(c.input.data as In) }, {});
+    const r = CALLS[c.fn]!.prepareR!(c);
+    raw = changed;
+    return compareCall(r, () => js).length === 0;
+  } catch {
+    return false;
+  } finally {
+    raw = c.opts;
+  }
+}
+/** the rows tobit uses (a response and positive weights) and their uncensored responses, for the case's left and right */
+function uncensored(c: FuzzCase): number[] {
+  const d = c.input.data as In;
+  const y = nums(d.y), w = nums(d.w);
+  const left = raw.left === undefined ? 0 : nums(raw.left)[0]!, right = raw.right === undefined ? Infinity : nums(raw.right)[0]!;
+  const weighted = raw.weights !== undefined;
+  return y.filter((v, i) => Number.isFinite(v) && (!weighted || w[i]! > 0) && v > left && v < right);
+}
+/** the levels of g among the rows tobit or betareg uses */
+function levelsUsed(c: FuzzCase): number {
+  const d = c.input.data as In;
+  const y = nums(d.y), w = nums(d.w), g = strs(d.g);
+  return new Set(g.filter((_, i) => Number.isFinite(y[i]!) && (raw.weights === undefined || w[i]! > 0))).size;
+}
+
+const LOG_DISTS = ["weibull", "exponential", "rayleigh", "lognormal", "loggaussian", "loglogistic"];
+const FITS = new WeakMap<FuzzCase, ReturnType<typeof tobit> | null>();
+/** rStats.js's tobit of a tobit case (undefined where it throws) */
+function tobitFit(c: FuzzCase): ReturnType<typeof tobit> | undefined {
+  const kept = FITS.get(c);
+  if (kept !== undefined) return kept ?? undefined;
+  raw = c.opts;
+  let fit: ReturnType<typeof tobit> | null = null;
+  try {
+    fit = tobit(c.input.formula as string, frameOf(c.input), tobitOptions());
+  } catch {
+    fit = null;
+  }
+  FITS.set(c, fit);
+  return fit ?? undefined;
+}
+
+/** the factor that undoes the case's scale axes on x (1 when none) and its shift (the offset axis of betareg: x + 1e8) */
+function undoX(c: FuzzCase): { factor: number; shift: number } {
+  const k: Record<string, number> = { scaleHuge: 1e-300, scaleTiny: 1e300, pow2: 2 ** 20 };
+  return { factor: SCALES.filter((a) => has(c, a)).reduce((m, a) => m * k[a]!, 1), shift: has(c, "offset") ? 1e8 : 0 };
+}
+/**
+ * rStats.js's betareg does not depend on x's units nor on its shift: its fit of x brought back (times the factor,
+ * less 1e8; x2 = 2 x likewise) has the same fitted means, within 1e-6
+ */
+function betaEquivariant(c: FuzzCase): boolean {
+  const { factor, shift } = undoX(c);
+  if (factor === 1 && shift === 0) return false;
+  raw = c.opts;
+  const formula = c.fn === "betareg" ? (c.input.formula as string) : "y ~ x + g | z";
+  const opts = c.fn === "betareg" ? betaOptions() : {};
+  try {
+    const fit = betaFit(c);
+    if (fit === undefined) return false;
+    const a = betaregPredict(fit, { type: "response" }) as number[];
+    const d = c.input.data as In;
+    // (x2 = 2 x, so 2 shift once undone by the factor)
+    const back: In = { ...d, x: nums(d.x).map((v) => v * factor - shift), x2: nums(d.x2).map((v) => v * factor - 2 * shift) };
+    const b = betaregPredict(betareg(formula, frameOf({ ...c.input, data: back }), opts), { type: "response" }) as number[];
+    return a.length === b.length && a.every((v, i) => Number.isNaN(v) ? Number.isNaN(b[i]!) : Math.abs(v - b[i]!) <= 1e-6 * Math.max(1, Math.abs(b[i]!)));
+  } catch {
+    return false;
+  }
+}
+
+const BFITS = new WeakMap<FuzzCase, BetaregResult | null>();
+/** rStats.js's betareg of the case as it is (the betareg case's own options, or the follow-ups' default fit; kept) */
+function betaFit(c: FuzzCase): BetaregResult | undefined {
+  const kept = BFITS.get(c);
+  if (kept !== undefined) return kept ?? undefined;
+  raw = c.opts;
+  let fit: BetaregResult | null = null;
+  try {
+    fit = betareg(c.fn === "betareg" ? (c.input.formula as string) : "y ~ x + g | z", frameOf(c.input), c.fn === "betareg" ? betaOptions() : {});
+  } catch {
+    fit = null;
+  }
+  BFITS.set(c, fit);
+  return fit ?? undefined;
+}
+/** rStats.js's betareg of the case does not converge, or has as many parameters (6) as rows or more */
+function betaDegenerate(c: FuzzCase): boolean {
+  const d = c.input.data as In;
+  if (nums(d.y).filter(Number.isFinite).length <= 6) return true;
+  return betaFit(c)?.warnings.includes("the Fisher scoring did not converge") === true;
+}
+
+const KNOWN: KnownFuzz[] = [
+  {
+    fn: "tobit",
+    when: (c) => has(c, "weightsExtreme") && nums(rv(c).loglik)[1]! > 1e6 && (tobitFit(c)?.loglik[1] ?? 0) > 1e6,
+    reason: "D0987's kind (note): a weight of 1e8 on one row: the likelihood rises without bound as the scale falls and the heavy row is fitted exactly; both stop at different points of that spike (log-likelihoods of 5e8 to 7e8, scales near 1e-4)",
+  },
+  {
+    fn: "betareg",
+    when: (c) => c.opts.contrasts !== undefined && betaFit(c) !== undefined && agreesWith(c, (o) => { const { contrasts: _c, maxit: _m, ...rest } = o; return rest; }),
+    reason: "NEW-reg-67's kind for betareg (design): R's betareg has no contrasts argument (passed on and ignored: R's names gb, gc under contr.sum); rStats.js applies them. With maxit given also BUG-reg-18: rStats.js's maxit stops its own Fisher scoring (here after 2 steps, short of the maximum, without a warning), R's is optim's and its scoring follows to convergence (checked: rStats.js without contrasts and maxit agrees with R)",
+  },
+  ...["predict.betareg"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => c.r.warnings.length === 0 && betaFit(c)?.warnings.includes("the Fisher scoring did not converge") === true && (() => {
+      raw = c.opts;
+      try {
+        const j = CALLS[c.fn]!.call(c.input, {});
+        return compareCall({ ...CALLS[c.fn]!.prepareR!(c), warnings: (j.warnings as string[] | undefined) ?? [] }, () => j).length === 0;
+      } catch {
+        return false;
+      } finally {
+        raw = c.opts;
+      }
+    })(),
+    reason: "BUG-reg-19 (rStats.js, not fixed): betareg's Fisher scoring accepts steps that lower the log-likelihood by up to 1e-12 of it, so near the maximum it wanders by about 3e-6 and stops at maxit (5000, slow) with \"the Fisher scoring did not converge\"; R converges. The values agree with R's within 1e-6 (checked); only the warning differs",
+  })),
+  {
+    fn: "tobit",
+    when: (c) => has(c, "weightsExtreme") && (() => {
+      const f = tobitFit(c);
+      if (f === undefined || !f.coefNames.some((n, j) => n !== "x2" && Number.isNaN(f.coefficients[j]!))) return false;
+      raw = c.opts;
+      try {
+        const { control: _control, weights: _weights, ...o } = tobitOptions();
+        const g = tobit(c.input.formula as string, frameOf(c.input), o);
+        return g.coefNames.every((n, j) => n === "x2" || Number.isFinite(g.coefficients[j]!));
+      } catch {
+        return false;
+      }
+    })(),
+    reason: "BUG-reg-15 (rStats.js, not fixed): tobit (survreg) with an extreme weight (1e8) and x of extreme units: NaN coefficients (the intercept, or x and the g columns) and a log-likelihood at a spike, where the fit without the weights (at the default control) is finite; R drops x (D0654) and stops elsewhere (\"Ran out of iterations and did not converge\")",
+  },
+  {
+    fn: "tobit",
+    when: (c) => c.r.warnings.includes("Ran out of iterations and did not converge") && (() => {
+      const f = tobitFit(c);
+      return f !== undefined && (raw = c.opts, uncensored(c).length) <= f.coefficients.filter(Number.isFinite).length + 1;
+    })(),
+    reason: "D0987's kind (note): no more uncensored responses than free parameters (the estimable coefficients and the scale): the likelihood is unbounded (the scale can fall to 0); R runs out of iterations and the two stop at different points",
+  },
+  ...["tobit"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => has(c, "scaleTiny") && thrownBy(c) === "" && (/^(infinite argument in coxph\.wtest|missing value where TRUE\/FALSE needed)/.test(c.r.error ?? "")
+      || (c.r.error === undefined && nums(rv(c).coefficients).every(Number.isNaN))),
+    reason: "D0654's kind (r-fails): survreg on x times 1e-300 (with few rows or a constant response): R fails (\"infinite argument in coxph.wtest\", \"missing value where TRUE/FALSE needed\") or drops every column (all coefficients NA, \"Ran out of iterations and did not converge\"); rStats.js scales the columns",
+  })),
+  {
+    fn: "summary.tobit",
+    when: (c) => (has(c, "smallN") || SCALES.some((a) => has(c, a))) && /^(residual df = 0|there are aliased coefficients in the model)/.test(c.r.error ?? "") && thrownBy(c) === "",
+    reason: "NEW-reg-72 (r-fails): AER's summary.tobit fails in its Wald test where a coefficient is NA (\"there are aliased coefficients in the model\": a level of g absent from a few rows, or x of extreme units dropped by survreg, D0654) or on a few rows (\"residual df = 0\"); rStats.js's tobitSummary gives the table (and the Wald test of the estimable coefficients)",
+  },
+  {
+    fn: "tobit",
+    when: (c) => has(c, "smallN") && c.opts.contrasts !== undefined && (raw = c.opts, levelsUsed(c) < 3) && (() => {
+      const k = (c.opts.control ?? {}) as In;
+      return (k.maxiter !== undefined && nums(k.maxiter)[0] === 2) || (k["toler.chol"] !== undefined && nums(k["toler.chol"])[0] === 0);
+    })(),
+    reason: "NEW-reg-73 (unresolved): four rows with a level of g absent, contr.sum (ignored by R: NEW-reg-67) and maxit 2 or toler.chol 0: #287 is the same fit in another parameterization stopped at different points (maxiter 2; x 1310785 against R's 1309613); in #259 R's survreg also takes gc as aliased (its fit has 2 coefficients, rStats.js's 3 with a higher log-likelihood); in the request to the outside reader",
+  },
+  {
+    fn: "betareg",
+    when: (c) => c.opts.maxit !== undefined && !(nums(c.opts.maxit)[0]! >= 1 && Number.isInteger(nums(c.opts.maxit)[0]!)) && /^'maxit' must be a positive integer/.test(thrownBy(c)),
+    reason: "D0401's kind (design): betareg's maxit below 1 (or fractional) is an error; R's is optim's maxit (no effect on the result: its Fisher scoring follows; experiments/check1351-p3h-tobitprobe1.txt)",
+  },
+  ...["betareg", "summary.betareg", "confint.betareg", "predict.betareg", "residuals.betareg"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => /^(non-finite value supplied by optim|the leading minor of order \d+ is not positive|missing value where TRUE\/FALSE needed)/.test(c.r.error ?? "") && betaFit(c) !== undefined
+      && (betaDegenerate(c) || betaEquivariant(c)) && (c.fn === "betareg" || thrownBy(c) === ""),
+    reason: "NEW-reg-71 (r-fails): betareg on x of extreme units (times 1e300, 1e-300, 2^-20) or x = 1e8 + x: R's optim of the starting values fails (\"non-finite value supplied by optim\", \"missing value where TRUE/FALSE needed\") or its covariance is not positive definite (\"the leading minor of order 2 is not positive\"); rStats.js does not depend on x's units nor shift (checked: its fit of x brought back has the same fitted means), or its fit is degenerate too (\"the Fisher scoring did not converge\", or as many parameters as rows)",
+  })),
+  ...["predict.betareg", "residuals.betareg"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => has(c, "constant") && /^the response is constant/.test(thrownBy(c)),
+    reason: "D0979 (design): a constant response: betareg's precision has no finite estimate (an error; R returns where its optimiser stops)",
+  })),
+  {
+    fn: "tobit",
+    when: (c) => /^initial iteration failed/.test(thrownBy(c)) && (raw = c.opts, new Set(uncensored(c)).size <= 1),
+    reason: "D0653 (design): data with no uncensored response between left and right (or one value only: the scale is not estimable) fail with an initialization error; R returns where it stopped (NA coefficients, the start)",
+  },
+  {
+    fn: "tobit",
+    when: (c) => thrownBy(c) === "invalid control" && (() => {
+      const k = (c.opts.control ?? {}) as In;
+      const m = k.maxiter === undefined ? 1 : nums(k.maxiter)[0]!, rt = k["rel.tolerance"] === undefined ? 1 : nums(k["rel.tolerance"])[0]!;
+      const tc = k["toler.chol"] === undefined ? 1 : nums(k["toler.chol"])[0]!;
+      return !Number.isInteger(m) || m < 0 || rt < 0 || tc < 0;
+    })(),
+    reason: "D0653's kind (design): a negative or fractional control (maxiter, rel.tolerance, toler.chol) is an error; R's survreg takes them (rel.tolerance below 0 never converges, toler.chol has no effect, a fractional maxiter returns the start: experiments/check1351-p3h-tobitprobe1.txt)",
+  },
+  {
+    fn: "tobit",
+    when: (c) => /^contrasts can be applied only to factors with 2 or more levels/.test(thrownBy(c)) && (raw = c.opts, levelsUsed(c) < 2),
+    reason: "NEW-reg-68 (design): rStats.js's factor levels are those of the rows used (its data frames hold strings, not R's factors with declared levels): a factor with one level among them is R's error for the contrasts of one level; R's data keep the declared levels a, b, c (the absent ones' coefficients NA)",
+  },
+
+  {
+    fn: "tobit",
+    when: (c) => {
+      const k = (c.opts.control ?? {}) as In;
+      if (k["toler.chol"] === undefined || !(nums(k["toler.chol"])[0]! >= 0.5)) return false;
+      const f = tobitFit(c);
+      if (f === undefined) return false;
+      // a NaN coefficient of rStats.js where R's (by name, under treatment contrasts) is finite
+      const v = rv(c), rn = strs(v.names ?? []), rb = nums(v.coefficients);
+      return f.coefNames.some((n, j) => Number.isNaN(f.coefficients[j]!) && (n === "x" || n === "(Intercept)") && Number.isFinite(rb[rn.indexOf(n)]!));
+    },
+    reason: "NEW-reg-69 (design): a toler.chol of 0.5 or more: rStats.js takes it as the pivot tolerance of its Cholesky factors, so columns with less than that share of their information are aliased (NaN coefficients); R's survreg shows no effect of it (experiments/check1351-p3h-tobitprobe1.txt)",
+  },
+  {
+    fn: "tobit",
+    when: (c) => LOG_DISTS.includes(c.opts.dist as string) && has(c, "offset") && (() => {
+      const f = tobitFit(c);
+      const rs = nums(rv(c).scale);
+      return f !== undefined && f.scale.every((v) => v < 1e-5) && rs.every((v) => v < 1e-5);
+    })(),
+    reason: "NEW-reg-70 (note, D0987's kind): a log-scale distribution of a response near 1e8: log(1e8 + y) spreads over about 1e-8 of 18.42, so the fit is conditioned to about 1e-7 and the scale is near 1e-8; with tied responses the likelihood rises without bound as the scale falls (R's scales of 1e-9 to 1e-11 with \"Ran out of iterations and did not converge\" or a higher log-likelihood at a spike), and the two stop at different points",
+  },
+  {
+    fn: "tobit",
+    when: (c) => (raw = c.opts, levelsUsed(c) < 3 || c.opts.contrasts !== undefined) && (() => {
+      const f = tobitFit(c);
+      if (f === undefined) return false;
+      const v = rv(c);
+      const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+      return near(f.loglik[1]!, nums(v.loglik)[1]!) && f.scale.every((x, k) => near(x, nums(v.scale)[k]!));
+    })(),
+    reason: "NEW-reg-68 (design, with NEW-reg-67): the same fit in another parameterization: rStats.js's levels are those of the rows used (R keeps the declared levels a, b, c: with the baseline a absent R's gb and gc are aliased with the intercept) or rStats.js's contr.sum (R ignores contrasts); checked: the log-likelihoods and scales agree",
+  },
+
+  {
+    fn: "tobit",
+    when: (c) => SCALES.some((a) => has(c, a)) && (() => {
+      const v = rv(c);
+      const k = strs(v.names ?? []).indexOf("x");
+      if (k < 0 || !Number.isNaN(nums(v.coefficients)[k]!)) return false;
+      const f = tobitFit(c);
+      return f !== undefined && Number.isFinite(f.coefficients[f.coefNames.indexOf("x")]!);
+    })(),
+    reason: "D0654 (r-fails): survreg drops x of extreme units (x times 1e300 or with 2^-20) without a warning (its coefficient NA, the others those of the model without it); rStats.js scales the columns and keeps x",
+  },
+  ...["tobit", "summary.tobit"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => /^'names' attribute \[\d+\] must be the same length as the vector/.test(c.r.error ?? "") && SCALES.some((a) => has(c, a)) && thrownBy(c) === "",
+    reason: "D0654 (r-fails): survreg on a predictor of extreme units (x times 1e-300 or 2^-20 with the other axes) does not converge and fails with \"'names' attribute [k] must be the same length as the vector [2]\"; rStats.js scales the columns",
+  })),
+];
 
 // (in triage: 1.35.1 P3b/p3h left this experiment with 260 differences outside the knowns, sorted in
 // briefs/check-1.35.1/p3b-done.ja.md section 13; skipped until the knowns are written)
-describe.skip("tobit, betareg and their follow-up functions on covering arrays against R (fuzz1351-regression-tobit)", () => {
+describe("tobit, betareg and their follow-up functions on covering arrays against R (fuzz1351-regression-tobit)", () => {
   it("agrees with R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     for (const fn of Object.keys(CALLS)) expect(counts[fn] ?? 0, fn).toBeGreaterThan(0);
-  });
+    // (about a minute alone: betareg's fits on data of extreme units are slow and the knowns refit them)
+  }, 600_000);
 });

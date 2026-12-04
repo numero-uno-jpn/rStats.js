@@ -3,6 +3,7 @@
 // arrays briefs/check-1.35.1/arrays/fuzz1351-regression-gee.json).
 import { describe, expect, it } from "vitest";
 import { geeAnova, geeglm, geePredict, geeQIC, geeSummary, geeVcov, type GeeOptions, type GeeResult } from "../src/entries/regression.js";
+import { compareCall } from "./helpers/degenerate.js";
 import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 
 const EXP = "fuzz1351-regression-gee";
@@ -137,7 +138,88 @@ function equivariant(c: FuzzCase): boolean {
   }
 }
 
+/** rStats.js's fit of a case (the geeglm case's own options, or a follow-up's fit), on its data changed by `change` */
+function fitCase(c: FuzzCase, change: (d: In) => In = (d) => d): GeeResult {
+  raw = c.opts;
+  const i: In = { ...c.input, data: change(c.input.data as In) };
+  return c.fn === "geeglm" ? geeglm(i.formula as string, frameOf(i), geeOptions(i)) : fitOf(i);
+}
+/** fitCase, or undefined where rStats.js throws */
+function fitOrNone(c: FuzzCase): GeeResult | undefined {
+  try {
+    return fitCase(c);
+  } catch {
+    return undefined;
+  }
+}
+/**
+ * rStats.js does not depend on the shift of x1 = 1e8 + x (the binomial cases of the offset axis): its fit of x1 - 1e8
+ * (exact: Sterbenz) has the same slopes and fitted values, within 1e-6
+ */
+function shiftEquivariant(c: FuzzCase): boolean {
+  try {
+    const a = fitCase(c);
+    const b = fitCase(c, (d) => ({ ...d, x1: nums(d.x1).map((v) => v - 1e8) }));
+    return a.columnNames.every((n, k) => n === "(Intercept)" || near(a.coefficients[k]!, b.coefficients[k]!, 1e-6))
+      && a.rows.every((r) => near(a.fittedValues[r]!, b.fittedValues[r]!, 1e-6));
+  } catch {
+    return false;
+  }
+}
+/** the case agrees with R once R's warnings are taken as rStats.js's (only the warnings differ) */
+function onlyWarningsDiffer(c: FuzzCase): boolean {
+  raw = c.opts;
+  let js: Fields;
+  try {
+    js = CALLS[c.fn]!.call(c.input, {});
+  } catch {
+    return false;
+  }
+  const r = CALLS[c.fn]!.prepareR!(c);
+  raw = c.opts;
+  return compareCall({ ...r, warnings: (js.warnings as string[] | undefined) ?? [] }, () => js).length === 0;
+}
+/** rStats.js's alpha of the case's fit is at its bound, +-0.99 */
+function alphaAtBound(c: FuzzCase): boolean {
+  try {
+    return fitCase(c).alpha.some((a) => Math.abs(a) === 0.99);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * NEW-reg-59: rStats.js's fit with scale.value set to the scale R held (and scale.fix) agrees with R's: the two differ
+ * only in which scale is held
+ */
+function agreesAtRScale(c: FuzzCase): boolean {
+  const held = nums(rv(c).scale)[0];
+  if (held === undefined || !(held > 0) || !Number.isFinite(held)) return false;
+  raw = { ...c.opts, "scale.value": held };
+  try {
+    const js = CALLS.geeglm!.call(c.input, {});
+    raw = { ...c.opts, "scale.value": held };
+    const r = CALLS.geeglm!.prepareR!(c);
+    raw = { ...c.opts, "scale.value": held };
+    return compareCall({ ...r, warnings: (js.warnings as string[] | undefined) ?? [] }, () => js).length === 0;
+  } catch {
+    return false;
+  } finally {
+    raw = c.opts;
+  }
+}
+
 const KNOWN: KnownFuzz[] = [
+  {
+    fn: "geeglm",
+    when: (c) => c.r.warnings.length === 0 && (fitOrNone(c)?.warnings ?? []).some((w) => /^geeglm did not converge in /.test(w)) && onlyWarningsDiffer(c),
+    reason: "NEW-reg-61 (design): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit (here maxit 2); geepack gives no warning however its iterations stop (experiments/check1351-p3k-geeprobe1.txt: maxit 1 to 12, no warning). The values agree (geeglm's stopping rule is geepack's since 1.35.1 P3/p3k). (#131 also has the separation warning of rStats.js's starting glm, D0104, on a Gamma identity response near 1e8: BUG-reg-14, glm's test of a moving linear predictor takes the identity link's eta, in the response's units, as unitless)",
+  },
+  {
+    fn: "geeglm",
+    when: (c) => (c.opts["scale.fix"] === true || c.opts["scale.fix"] === "TRUE") && agreesAtRScale(c),
+    reason: "NEW-reg-59 (r-bug, against its help page): geepack's scale.fix = TRUE holds the scale at the starting glm's Pearson moment, whatever scale.value (experiments/check1351-p3h-geeprobe3.txt); rStats.js holds scale.value (checked: rStats.js with scale.value set to the scale R held agrees with R)",
+  },
   {
     fn: "geeglm",
     when: (c) => /^link "power" not available for (gaussian|binomial|poisson|Gamma) family/.test(thrownBy(c)),
@@ -188,11 +270,7 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => raw !== undefined && c.opts.zcor !== undefined && !["userdefined", "fixed"].includes(c.opts.corstr as string),
     reason: "NEW-reg-62 (design): rStats.js uses zcor only with the userdefined and fixed structures; geepack reads a given zcor with the others too (independence: alpha reported as zeros; exchangeable and ar1: an error unless one row per cluster; unstructured: one alpha per column; experiments/check1351-p3h-geeprobe5.txt)",
   },
-  {
-    fn: "geeglm",
-    when: (c) => c.input.tight !== true && c.r.error === undefined,
-    reason: "NEW-reg-61 (design, NEW-reg-2's kind): the default epsilon 1e-4 or maxit 2: the two stop at different points (geepack's criterion is the largest change of the coefficients; rStats.js's adds the correlation and scale parameters and is relative to the largest coefficient); compared tightly where both are left at their defaults (epsilon 1e-10, maxit 200)",
-  },
+
   {
     fn: "geeglm",
     when: (c) => c.opts.corstr === "unstructured" && has(c, "smallN") && /^contrasts can be applied only to factors with 2 or more levels/.test(c.r.error ?? "") && thrownBy(c) === "",
@@ -203,42 +281,35 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => has(c, "constant") && thrownBy(c) === "",
     reason: "NEW-reg-63 (design, D0979's kind): a constant response in the follow-up functions: the scale or the fitted means are degenerate (a constant count of 0 has no finite estimate; a constant gaussian response a scale of 0); R's Wald statistics, CIC and QICC are Inf, 0 or NaN where its iterations stop, rStats.js's where its own stop",
   })),
-  ...["anova.geeglm"].map((fn): KnownFuzz => ({
+  ...ALL.filter((fn) => fn !== "geeglm").map((fn): KnownFuzz => ({
     fn,
-    when: (c) => c.input.fit === "binom" && has(c, "offset") && thrownBy(c) === "singular working information matrix",
-    reason: "BUG-reg-10 (rStats.js, not fixed): a binomial GEE on x1 = 1e8 + x (spread about 2): rStats.js's working information is singular to its elimination (no centring of the column; geeglm's scaling by powers of 2 does not help a shift); R fits",
-  })),
-  ...["vcov.geeglm"].map((fn): KnownFuzz => ({
-    fn,
-    when: (c) => has(c, "offset") && ["default", "indep"].includes(c.input.fit as string) && (() => {
-      // rStats.js's result for y - 1e8 (exact: Sterbenz) agrees with R's within 1e-6: R is right, rStats.js's own fit
-      // of y near 1e8 stops short
-      raw = c.opts;
-      const d = c.input.data as In;
-      const back: In = { ...c.input, data: { ...d, y: nums(d.y).map((v) => v - 1e8) } };
-      try {
-        const b = CALLS[fn]!.call(back, {});
-        const key = Object.keys(rv(c)).find((k) => k !== "warnings")!;
-        const a = nums(b[key]), r = nums(rv(c)[key]);
-        return a.length === r.length && a.every((v, k) => near(v, r[k]!, 1e-6));
-      } catch {
-        return false;
-      }
-    })(),
-    reason: "BUG-reg-12 (rStats.js, not fixed): geeglm's convergence bound is epsilon times the largest coefficient, so with a gaussian response near 1e8 (intercept 1e8) the slopes stop about 1e-2 short even at epsilon 1e-10; R's covariance agrees with rStats.js's fit of y - 1e8 (checked within 1e-6). A per-coefficient bound fails the AR(1) case of test/gee.test.ts (its correlation search settles to about 1e-9): for the integrator",
+    when: (c) => has(c, "offset") && (c.input.fit === "binom" || (c.opts.family as In | undefined)?.family === "binomial" || c.opts.family === "binomial")
+      && ((/^(Model matrix is rank deficient|system is computationally singular)/.test(c.r.error ?? "") && thrownBy(c) === "") || shiftEquivariant(c)),
+    reason: "NEW-reg-65 (r-fails, r-inaccurate): a binomial GEE on x1 = 1e8 + x (spread a few units): geepack's rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (#516: x1's standard error 0.0050007 against 0.0050367 of R's own fit of x1 - 1e8, experiments/check1351-p3k-geeprobe1.txt); rStats.js fits the column centred (since 1.35.1 P3/p3k) and does not depend on the shift (checked: its fit of x1 - 1e8 has the same slopes and fitted values)",
   })),
   ...ALL.filter((fn) => fn !== "vcov.geeglm").map((fn): KnownFuzz => ({
     fn,
-    when: (c) => c.r.warnings.every((w) => /^glm\.fit: /.test(w)) && c.r.warnings.length > 0 && thrownBy(c) === "",
-    reason: "BUG-reg-11 (rStats.js, not fixed): geepack passes on the warnings of its starting glm (\"glm.fit: fitted probabilities numerically 0 or 1 occurred\", \"glm.fit: algorithm did not converge\"); rStats.js's geeglm drops them",
+    when: (c) => has(c, "offset") && c.r.warnings.includes("glm.fit: algorithm did not converge") && onlyWarningsDiffer(c),
+    reason: "NEW-reg-65 (r-inaccurate): a poisson GEE on a response near 1e8: R's starting glm warns \"glm.fit: algorithm did not converge\" (its deviance changes at the rounding level of 1e8; rStats.js's glm converges, so its geeglm passes no such warning); the GEE values agree",
   })),
+  ...["predict.geeglm", "anova.geeglm", "QIC"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => has(c, "smallN") && alphaAtBound(c),
+    reason: "NEW-reg-66 (design): rStats.js bounds the moment estimate of alpha to [-0.99, 0.99] (the working correlation stays positive definite); on three clusters of two rows the estimate reaches the bound and geepack lets alpha reach -1 or pass it (experiments/check1351-p3k-geeprobe1.txt, -geeprobe2.txt: alpha -1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\"; #645's path goes past -1 and ends at +0.97), so the fits differ",
+  })),
+  {
+    fn: "geeglm",
+    when: (c) => has(c, "separation") && ((nums(rv(c).coefficients).some((v) => Math.abs(v) > 1e8) && (fitOrNone(c)?.coefficients ?? []).some((v) => Math.abs(v) > 1e8))
+      || (fitOrNone(c)?.warnings ?? []).some((w) => /^glm\.fit: the linear predictor was still changing/.test(w))),
+    reason: "D0743's kind (separated data: no finite estimates): both iterations diverge and stop at different points (R's coefficients near 1e21, rStats.js's near 1e10), or the starting glm stops at another point of no maximum (D0104: rStats.js's glm warns that the linear predictor was still changing) and a few GEE iterations (maxit 2) start from there",
+  },
+
 ];
 
-// (in triage: with the arrays remade after forbidding x1 near 1e300 or 1e-300 with a non-identity link (geepack's
-// fit did not return and its children ran the container out of memory), 9 cases of seeds 1351001-03 are outside the
-// knowns: geeglm #208 (scale), summary #516, predict #641 and #645, anova #679 and #685, QIC #727 (R: rank deficient),
-// #735 and #746; seed 1351004 brought no new kind. 1.35.1 P3b/p3h, briefs/check-1.35.1/p3b-done.ja.md section 13)
-describe.skip("geeglm and its follow-up functions on covering arrays against R (fuzz1351-regression-gee)", () => {
+// (1.35.1 P3/p3k: the 9 cases outside the knowns of p3h sorted; geeglm's stopping rule, starting glm, weighted moments and
+// centring of a column near 1e8 made geepack's (experiments/check1351-p3k-geeprobe1.txt, -geeprobe2.txt); the broad
+// NEW-reg-61 of the rows at the default epsilon or maxit 2 narrowed to rStats.js's own warning)
+describe("geeglm and its follow-up functions on covering arrays against R (fuzz1351-regression-gee)", () => {
   it("agrees with R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     for (const fn of Object.keys(CALLS)) expect(counts[fn] ?? 0, fn).toBeGreaterThan(0);

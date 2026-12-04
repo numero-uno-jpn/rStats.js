@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { aov } from "../src/htest/aov.js";
 import type { LmFormulaResult } from "../src/models/lm.js";
-import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull, modelTables, seContrast, geeglm } from "../src/entries/regression.js";
+import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull, modelTables, seContrast, geeglm, geeQIC, mle, mleProfile } from "../src/entries/regression.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -436,5 +436,90 @@ describe("geeglm's waves (experiments/check1351-p3h-fixes3.R; 1.35.1 P3b, p3h)",
     const six = fit(w6);
     close(six.coefficients, num(r.six!.coefficients), 1e-8);
     close(six.alpha, num(r.six!.alpha), 1e-6);
+  });
+});
+
+describe("geeglm's stopping rule, weights, columns and responses near 1e8 (experiments/check1351-p3k-fixes1.R; 1.35.1 P3, p3k)", () => {
+  const r = json("check1351-p3k-fixes1.json") as Record<string, unknown>;
+  const d = { y: num(r.y), x1: num(r.x1), x2: num(r.x2), id: num(r.id), w: num(r.w) };
+  const exch = (data: Record<string, number[]>, epsilon: number, extra: Record<string, unknown> = {}) =>
+    geeglm("y ~ x1 + x2", data, { id: "id", corstr: "exchangeable", epsilon, maxit: 100, ...extra });
+  it("stops as geepack: every absolute change of the coefficients, alpha and the scale within epsilon (it took epsilon relative to the largest coefficient)", () => {
+    const stops = r.stops as unknown[];
+    [0.09, 0.08, 0.01, 1.1e-4].forEach((e, k) => close(exch(d, e).coefficients, num(stops[k]), 1e-12));
+    // the response times 1e6: the scale's change (times 1e12) holds the iterations to the 10th
+    close(exch({ ...d, y: d.y.map((v) => v * 1e6) }, 0.01).coefficients, num(r.big), 1e-12);
+  });
+  it("estimates the scale as sum(w r^2 / V) / sum(w) and alpha with the pair weights w_j w_k, as geepack (BUG-reg-13: divided by n, unweighted pairs)", () => {
+    const wv = r.weighted as Record<string, unknown>;
+    const f = exch(d, 1e-12, { weights: "w", maxit: 200 });
+    close(f.coefficients, num(wv.coefficients), 1e-8);
+    close(f.alpha, num(wv.alpha), 1e-8);
+    close([f.scale], num(wv.scale), 1e-8);
+    const g = r.d208 as Record<string, unknown>;
+    const dg = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, num(v)]));
+    const fg = geeglm("y ~ x1 + x2", dg, { id: "id", waves: "wave", family: "Gamma", link: "log", weights: "w", offset: "off", epsilon: 1e-10, maxit: 200 });
+    close([fg.scale], num(r.gammaScale), 1e-8);
+  });
+  it("fits x1 = 1e8 + x centred, as R's fit of x1 - 1e8 (BUG-reg-10: binomial 'singular working information matrix'; the sandwich lost digits)", () => {
+    const g = r.d516 as Record<string, unknown>;
+    const db = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, num(v)]));
+    const f = geeglm("y ~ x1 + x2", db, { id: "id", family: "binomial", corstr: "exchangeable", epsilon: 1e-10, maxit: 200 });
+    const c = r.centred as Record<string, unknown>;
+    const b = num(c.coefficients), v = num(c.vcov);
+    close(f.coefficients.slice(1), b.slice(1), 1e-7);
+    close([f.coefficients[0]! + 1e8 * f.coefficients[1]!], [b[0]!], 1e-6);
+    // the slopes' covariances (R's vcov by columns)
+    for (const [j, k] of [[1, 1], [1, 2], [2, 2]] as const) close([f.covariance[j]![k]!], [v[k * 3 + j]!], 1e-6);
+    close(f.alpha, num(c.alpha), 1e-6);
+  });
+  it("passes on the starting glm's warnings, as geepack (BUG-reg-11: dropped)", () => {
+    const s = r.startWarn as Record<string, unknown>;
+    const f = exch({ ...d, y: num(s.y), x1: num(s.x1) }, 1e-10, { family: "binomial", maxit: 200 });
+    expect(f.warnings).toEqual([s.warnings].flat());
+    close(f.coefficients, num(s.coefficients), 1e-6);
+  });
+  it("converges on a response near 1e8 at epsilon 1e-10, as R's values, without a warning (BUG-reg-12: the slopes stopped 1e-2 short)", () => {
+    const s = r.nearBig as Record<string, unknown>;
+    const f = exch({ ...d, y: d.y.map((v) => v + 1e8) }, 1e-10, { maxit: 200 });
+    expect(f.warnings).toEqual([]);
+    close(f.coefficients.slice(1), num(s.coefficients).slice(1), 1e-7);
+    close([f.coefficients[0]!], [num(s.coefficients)[0]!], 1e-12);
+    close(f.covariance.flat(), num(s.vcov), 1e-6);
+    close(f.alpha, num(s.alpha), 1e-7);
+    close([f.scale], num(s.scale), 1e-8);
+  });
+  it("gives QICC on as few clusters as parameters plus one or fewer, as R (it gave NaN)", () => {
+    const g = r.d645 as Record<string, unknown>;
+    const dq = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, num(v)]));
+    const q = geeQIC(geeglm("y ~ x1 + x2", dq, { id: "id", corstr: "independence", epsilon: 1e-10, maxit: 200 }));
+    close([q.QIC, q.QICu, q.Q, q.CIC, q.params, q.QICC], num(r.qic3), 1e-8);
+  });
+});
+
+describe("mle's start outside its bounds and profile's grid at the edges (experiments/check1351-p3k-fixes2.R; 1.35.1 P3, p3k)", () => {
+  const r = json("check1351-p3k-fixes2.json") as Record<string, Record<string, unknown>>;
+  const X = num(r.x);
+  const nll = (p: Record<string, number>): number => {
+    const s = Math.exp(p.lsig!);
+    let t = 0;
+    for (const v of X) {
+      const d = (v - p.mu!) / s;
+      t = t + 0.5 * d * d;
+    }
+    return t + X.length * (p.lsig! + 0.91893853320467267);
+  };
+  it("moves a start outside the bounds onto them, with R's warning (it optimised from outside: the bound's estimate differed)", () => {
+    const f = mle(nll, { start: { mu: 0, lsig: 0 }, lower: { mu: 2, lsig: -5 }, upper: { mu: 10, lsig: 5 } });
+    expect(f.warnings).toEqual([r.below!.warnings].flat());
+    close([f.coef.mu!, f.coef.lsig!], num(r.below!.coef), 1e-6);
+    close([f.min], num(r.below!.min), 1e-9);
+  });
+  it("profiles the estimate alone at zmax 0 and at alpha 0 (it took a step each way; at alpha 0 it threw), and refuses alpha outside [0, 1) as R", () => {
+    const f = mle(nll, { start: { mu: 1, lsig: 0 } });
+    for (const p of mleProfile(f, { zmax: 0 })) expect(p.z).toEqual(num(r.zmax0![p.name]));
+    for (const p of mleProfile(f, { alpha: 0, maxsteps: 3 })) expect(p.z).toEqual(num(r.alpha0![p.name]));
+    expect(r.alphaNeg!.error).toBeDefined();
+    expect(() => mleProfile(f, { alpha: -1 })).toThrow(RangeError);
   });
 });

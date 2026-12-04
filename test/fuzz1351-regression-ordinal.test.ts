@@ -447,6 +447,31 @@ const FOLLOW: KnownFuzz[] = [
   },
   {
     fn: "confint.clm",
+    when: (c) => c.opts.method === "profile" && rWarned(c, /^profile may be unreliable for .* because only \d+\s+steps were taken/) && (() => {
+      const j = jsFields(c);
+      return j !== undefined && (j.rows as string[]).every((n) => strs(rv(c).rows).includes(n));
+    })(),
+    reason: "NEW-reg-49 (r-inaccurate) where R itself warns: R's profile of clm took too few steps (\"profile may be unreliable for x1 because only 5 steps were taken down\": a few rows with an outlier), so its limits are those of a spline through those steps; rStats.js solves for the exact limits (and its parm selects rows, NEW-reg-46). Seed 1351009",
+  },
+  {
+    fn: "scale_test",
+    when: (c) => (() => {
+      // every row that differs is a refit where rStats.js's log-likelihood is the higher (R's refit stopped short)
+      const j = nums(jsFields(c)?.values), r = nums(rv(c).values);
+      if (j.length !== r.length || r.length % 5 !== 0) return false;
+      let differs = false;
+      for (let k = 0; k < r.length; k += 5) {
+        const same = Array.from({ length: 5 }, (_, e) => e).every((e) => (Number.isNaN(r[k + e]!) && Number.isNaN(j[k + e]!)) || Math.abs(r[k + e]! - j[k + e]!) <= 1e-6 * Math.max(1, Math.abs(r[k + e]!)));
+        if (same) continue;
+        differs = true;
+        if (!(j[k + 1]! > r[k + 1]! + 1e-6 * Math.abs(r[k + 1]!))) return false;
+      }
+      return differs;
+    })(),
+    reason: "NEW-reg-34 (r-inaccurate) for scale_test's refits: R's refit of a term stops short of its maximum (its log-likelihood the lower, checked: -57.95 against rStats.js's -54.59 for scale ~ x1 with an outlier and ties), so its LR statistic differs. Seed 1351009",
+  },
+  {
+    fn: "confint.clm",
     when: (c) => c.opts.parm !== undefined && (rowsOfR(c) || /^'parm' .* is not a coefficient/.test(thrownBy(c))),
     reason: "NEW-reg-46 (design): R's confint.clm ignores parm (its help: \"Ignored for confint.clm where all parameters are considered\") and gives every row; rStats.js's parm selects rows (the rows it gives are R's rows of the same names, checked here), and a position below 1, a fraction or an aliased name is an error (D0401's kind)",
   },
@@ -498,6 +523,14 @@ const KNOWN: KnownFuzz[] = [
     fn: "polr",
     when: (c) => rShort(nums(rv(c).deviance)[0]!, ownFit(c, polrOf)?.deviance),
     reason: "NEW-reg-34 (r-inaccurate, D0985's kind): R's polr stops short of the maximum (its deviance the larger, checked here): with maxit below 1 its BFGS takes no step and returns the start (from its glm), with reltol 1e-4 it stops early, and on x1 near 1e8 (aliased with the thresholds but for 1e-8) or a weight 1e8 times the others it stops on its relative criterion; rStats.js polishes with Newton steps to the score's tolerance whatever maxit and reltol",
+  },
+  {
+    fn: "polr",
+    when: (c) => c.axes?.includes("smallN") === true && (() => {
+      const r = nums(rv(c).deviance)[0]!, j = ownFit(c, polrOf)?.deviance;
+      return j !== undefined && Math.abs(r - j) <= 1e-7 * Math.max(1, Math.abs(r)) && nums(rv(c).fitted).some((p) => p < 1e-12);
+    })(),
+    reason: "NEW-reg-41's kind for polr (design): a few rows near separation (R's fitted probabilities down to 1e-14): the maximum is almost flat along a direction; the deviances agree (checked within 1e-7) and the coefficients are other points of it (seed 1351008: probit, a constant x1 dropped, g under contr.sum, 5% apart)",
   },
   {
     fn: "polr",

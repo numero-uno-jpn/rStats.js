@@ -133,7 +133,15 @@ export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): M
     min = f(coef);
   } else {
     const fn = (v: number[]): number => f(full(v));
-    details = unreported(() => optim(free.map((k) => start[k]!), fn, {
+    // a start outside the bounds is moved onto them, with R's warning (R's coefficient is the bound where the method
+    // does not move from it: experiments/fuzz1351-regression-mle.json, the cases of a start below its lower bound;
+    // 1.35.1 P3/p3k)
+    let par = free.map((k) => start[k]!);
+    if (bounded && free.some((k, i) => par[i]! < (lower[k] ?? -Infinity) || par[i]! > (upper[k] ?? Infinity))) {
+      warnings.push("start values do not satisfy constraints");
+      par = par.map((v, i) => Math.min(Math.max(v, lower[free[i]!] ?? -Infinity), upper[free[i]!] ?? Infinity));
+    }
+    details = unreported(() => optim(par, fn, {
       method, control,
       ...(bounded ? { lower: free.map((k) => lower[k] ?? -Infinity), upper: free.map((k) => upper[k] ?? Infinity) } : {}),
     }));
@@ -242,8 +250,12 @@ function profileOne(fit: MleFit, st: MleState, i: number, zmax: number, del: num
   const lo = st.lower[name] ?? -Infinity, hi = st.upper[name] ?? Infinity;
   for (const sgn of [-1, 1]) {
     let prev = hat.slice();
+    // (no step where the estimate's |z| = 0 is already at zmax (zmax <= 0), nor to a parameter that is not finite (del
+    // infinite: alpha 0): R's profile is then the estimate alone; experiments/fuzz1351-regression-mle.json, 1.35.1 P3/p3k)
+    if (zmax <= 0) continue;
     for (let k = 1; k <= maxsteps; k++) {
       const theta = hat[i]! + sgn * k * del * se;
+      if (!Number.isFinite(theta)) break;
       if (theta < lo || theta > hi) break;
       const at = profileAt(fit, st, i, theta, others.map((o) => prev[fit.free.indexOf(o)]!));
       const z = sgn * Math.sqrt(Math.max(0, 2 * (at.min - fit.min)));
@@ -295,6 +307,9 @@ export function mleProfile(fit: MleFit, options: MleProfileOptions = {}): MlePro
   if (st === undefined) throw new RangeError("mleProfile: not an mle fit");
   const alpha = options.alpha ?? 0.01;
   const zmax = options.zmax ?? (qnorm(1 - alpha / 2) as number);
+  // (an alpha outside [0, 1) without zmax leaves no zmax: R stops with "missing value where TRUE/FALSE needed";
+  // experiments/fuzz1351-regression-mle.json, 1.35.1 P3/p3k)
+  if (Number.isNaN(zmax) || zmax === -Infinity) throw new RangeError("mleProfile: alpha must be in [0, 1) when zmax is not given");
   const del = options.del ?? zmax / 5;
   const maxsteps = options.maxsteps ?? 100;
   const which = (options.which ?? fit.free).map((w) => (typeof w === "number" ? w : fit.free.indexOf(w)));
