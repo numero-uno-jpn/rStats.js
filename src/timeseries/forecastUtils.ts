@@ -8,7 +8,7 @@ import { lm } from "../models/lm.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { ar, type ArResult } from "./statsTs.js";
 import { boxTest } from "./statsTs.js";
-import { mstl, seasadj, supsmu, type MstlResult } from "./stl.js";
+import { mstlFit, seasadj, supsmu, type MstlResult } from "./stl.js";
 import { centred, powerOfTwoScale } from "./scale.js";
 import { tsInput } from "./input.js";
 import type { ArimaResult } from "./arima.js";
@@ -281,7 +281,11 @@ export function bizdays(options: { startYear: number; startPeriod?: number; n: n
 
 /**
  * The Diebold-Mariano test with the Harvey-Leybourne-Newbold correction (forecast's `dm.test()`): d = |e1|^power -
- * |e2|^power, its variance from the autocovariances up to h - 1 (over n), t(n - 1).
+ * |e2|^power, its variance from the autocovariances up to h - 1 (over n), t(n - 1). As forecast, h below 1 or above the
+ * number of errors is an error, missing differences at the ends are dropped (an internal one is an error, as R's
+ * na.omit of a series), and a variance of 0 or below with h > 1 gives the warning "Variance is negative. Try varestimator = bartlett. Proceeding
+ * with horizon h=1." and the test with h = 1. Unlike R (whose parameter is c(h, power)), `parameter` is the t's degrees
+ * of freedom.
  * Equivalent to `forecast::dm.test()` in R.
  *
  * @category Time series
@@ -297,20 +301,40 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: { 
   warnings: string[];
 } {
   checkOptions(options, DM_TEST_KEYS, "dmTest"); // generated: option-keys.mjs
-  const h = options.h ?? 1; const power = options.power ?? 2; const alt = options.alternative ?? "two.sided";
+  let h = options.h ?? 1; const power = options.power ?? 2; const alt = options.alternative ?? "two.sided";
+  // (forecast's check; experiments/fuzz1351-timeseries-urtest.json)
+  if (!(h >= 1)) throw new RangeError("h must be at least 1");
   if (e1.length !== e2.length) throw new RangeError("dmTest: e1 and e2 must have the same length");
+  if (h > e1.length) throw new RangeError("h cannot be longer than the number of forecast errors");
   // both errors divided by one power of two (exact; the statistic does not depend on their common scale), so that
   // |e|^power stays in range at 1e+-300 (log 110)
   const c = powerOfTwoScale([...e1, ...e2]);
-  const d = e1.map((v, i) => Math.abs(v / c) ** power - Math.abs(e2[i]! / c) ** power); const n = d.length; const dm = meanOf(d);
+  const d0 = e1.map((v, i) => Math.abs(v / c) ** power - Math.abs(e2[i]! / c) ** power);
+  // missing differences as R's na.omit of a series: those at the ends dropped, an internal one an error, none observed an
+  // error (forecast's messages; experiments/fuzz1351-timeseries-urtest.json)
+  let a = 0, b = d0.length;
+  while (a < b && Number.isNaN(d0[a]!)) a++;
+  while (b > a && Number.isNaN(d0[b - 1]!)) b--;
+  if (a === b) throw new RangeError("all times contain an NA");
+  const d = d0.slice(a, b);
+  if (d.some(Number.isNaN)) throw new RangeError("time series contains internal NAs");
+  const n = d.length; const dm = meanOf(d);
   const gamma = (k: number): number => { let s = 0; for (let t = k; t < n; t++) s += (d[t]! - dm) * (d[t - k]! - dm); return s / n; };
   let v = gamma(0); for (let k = 1; k < h; k++) v += 2 * gamma(k);
+  // a negative long-run variance: forecast's warning, and horizon 1 from there on (experiments/fuzz1351-timeseries-urtest.json;
+  // also at 0, which R's rounding makes negative: two errors with h = 2, whose autocovariances cancel exactly)
+  const warnings: string[] = [];
+  if (v <= 0 && h > 1) {
+    warnings.push("Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1.");
+    h = 1; v = gamma(0);
+  }
+  // (forecast's error, as for power 0: experiments/fuzz1351-timeseries-urtest.json)
+  if (v === 0) throw new RangeError("Variance of DM statistic is zero");
   const stat0 = dm / Math.sqrt(v / n);
   const k = Math.sqrt((n + 1 - 2 * h + (h * (h - 1)) / n) / n); const statistic = stat0 * k;
   const df = n - 1;
   const pValue = alt === "two.sided" ? 2 * (pt(-Math.abs(statistic), df) as number) : alt === "less" ? (pt(statistic, df) as number) : (pt(statistic, df, { lowerTail: false }) as number);
-  // (forecast's dm.test gave no warning on the errors of experiments/check134-C-log.md, 3)
-  return reported("dmTest", { statistic, parameter: df, pValue, warnings: [] });
+  return reported("dmTest", { statistic, parameter: df, pValue, warnings });
 }
 
 /**
@@ -429,11 +453,14 @@ export function arimaorder(fit: ArimaResult): Record<string, number> {
 export interface SpecArOptions {
   /** The number of frequencies from 0 to 0.5 (cycles per observation; a fraction rounded up, as R). Default `500`. */
   nFreq?: number;
-  /** The order of the autoregression (truncated to an integer, as R). Default: chosen by AIC. */
+  /**
+   * The order of the autoregression (truncated to an integer, as R; 0, the white noise, for the methods "ols" and
+   * "mle", an error for the others, as R). Default: chosen by AIC.
+   */
   order?: number;
   /** The fitting method of {@link ar}. Default `"yule-walker"`. */
   method?: "yule-walker" | "burg" | "ols" | "mle";
-  /** The number of observations per unit of time (the frequencies are multiplied by it, the density divided). Default `1`. */
+  /** The number of observations per unit of time (positive, as R's ts(); the frequencies are multiplied by it, the density divided). Default `1`. */
   frequency?: number;
 }
 
@@ -472,7 +499,8 @@ export interface SpecArResult {
  * [s.order, ...s.spec]; // [3, 0.48246, 0.11858, 0.088215]
  * ```
  *
- * @throws RangeError for an order below 1 or not below the length, nFreq below 1, or the errors of {@link ar}.
+ * @throws RangeError for a negative order or one not below the length, nFreq below 1, a frequency of 0 or below, or the
+ *   errors of {@link ar}.
  * @category Time series
  */
 export function specAr(x: readonly number[] | ArResult, options: SpecArOptions = {}): SpecArResult {
@@ -482,11 +510,15 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
   let fit: ArResult;
   if (Array.isArray(x)) {
     const order = options.order === undefined ? undefined : Math.trunc(options.order);
-    if (order !== undefined && order < 1) throw new RangeError("'order.max' must be >= 1");
+    // order 0 is the white noise, AR (0), for the OLS and MLE fits, as R (Yule-Walker and Burg: ar's error;
+    // experiments/fuzz1351-timeseries-spec.json)
+    if (order !== undefined && order < 0) throw new RangeError("'order.max' must be >= 0");
     if (order !== undefined && order >= x.length) throw new RangeError("'order.max' must be < 'n.obs'");
     fit = unreported(() => ar(x, { ...(options.method !== undefined ? { method: options.method } : {}), ...(order !== undefined ? { orderMax: order, aic: false } : {}) }));
   } else fit = x as ArResult;
   const fr = options.frequency ?? 1;
+  // (R's ts() refuses a frequency of 0 or below)
+  if (!(fr > 0)) throw new RangeError("'frequency' must be positive");
   const freq = Array.from({ length: nf }, (_, i) => (nf === 1 ? 0 : (0.5 * i) / (nf - 1)));
   const spec = freq.map((f) => {
     let re = 1, im = 0;
@@ -537,7 +569,7 @@ function approxRule2(x: readonly number[]): number[] {
  * observed); for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K =
  * min(5, floor(m/2)) and a polynomial of degree min(6, floor(n/10))), the seasonally adjusted series interpolated
  * linearly.
- * Equivalent to `forecast::na.interp()` in R.
+ * Equivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).
  *
  * @category Time series
  */
@@ -545,6 +577,8 @@ export function naInterp(x: readonly number[], options: { frequency?: number } =
   checkOptions(options, NA_INTERP_KEYS, "naInterp"); // generated: option-keys.mjs
   x = tsInput(x, "naInterp", { missing: "allow" });
   const m = options.frequency ?? 1; const n = x.length; const obs = x.filter((v) => !Number.isNaN(v)).length;
+  // (R's ts() refuses a frequency of 0 or below)
+  if (!(m > 0)) throw new RangeError("'frequency' must be positive");
   if (!x.some((v) => Number.isNaN(v))) return x.slice();
   // R's error (one value was spread over the series)
   if (obs < 2) throw new RangeError("need at least two non-NA values to interpolate");
@@ -558,7 +592,7 @@ export function naInterp(x: readonly number[], options: { frequency?: number } =
   const f = unreported(() => lm(okIdx.map((i) => rowsAll[i]!), okIdx.map((i) => x[i]!), {}));
   const pred = (r: number[]): number => f.coefficients[0]! + r.reduce((s, v, j) => s + v * f.coefficients[j + 1]!, 0);
   const filled = x.map((v, i) => (Number.isNaN(v) ? pred(rowsAll[i]!) : v));
-  const seas = mstl(filled, { frequency: m, robust: true }).seasonal ?? new Array<number>(n).fill(0);
+  const seas = mstlFit(filled, { frequency: m, robust: true }).seasonal ?? new Array<number>(n).fill(0);
   const adj = approxRule2(x.map((v, i) => v - seas[i]!));
   return adj.map((v, i) => v + seas[i]!);
 }
@@ -584,7 +618,7 @@ function outlierPass(x: readonly number[], m: number): number[] {
   // experiments/reports135-tsoutliers-probe6.R, 42 of 42 sweeps); else the series itself is smoothed
   let y = xi;
   if (m > 1 && n > 2 * m) {
-    const dec = mstl(xi, { frequency: m, robust: true });
+    const dec = mstlFit(xi, { frequency: m, robust: true });
     const detrended = dec.data.map((v, i) => v - dec.trend[i]!);
     const strength = Math.max(0, 1 - sampleVariance(dec.remainder) / sampleVariance(detrended));
     if (strength >= 0.6) y = seasadj(dec);
@@ -601,8 +635,9 @@ function outlierPass(x: readonly number[], m: number): number[] {
 /**
  * Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu where the
  * strength of seasonality of the robust mstl is at least 0.6 (else x minus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes
- * (default 2), the union of the flags.
- * Equivalent to `forecast::tsoutliers()` in R.
+ * (default 2; below 1 one pass, as R), the union of the flags.
+ * Equivalent to `forecast::tsoutliers()` in R. As forecast, fewer than two observed values with missing ones are an error,
+ * as is a frequency of 0 or below (R's ts()).
  *
  * @category Time series
  */
@@ -613,8 +648,12 @@ export function tsoutliers(x: readonly number[], options: { frequency?: number; 
   replacements: number[];
 } {
   checkOptions(options, TSOUTLIERS_KEYS, "tsoutliers"); // generated: option-keys.mjs
-  const m = options.frequency ?? 1; const it = options.iterate ?? 2;
+  // as forecast: a frequency of 0 or below and fewer than two observed values with missing ones are errors, and an
+  // iterate below 1 is one pass (experiments/fuzz1351-timeseries-decomp.json)
+  const m = options.frequency ?? 1; const it = Math.max(1, options.iterate ?? 2);
   let flags = new Set<number>(); let cur = tsInput(x, "tsoutliers", { missing: "allow" });
+  if (!(m > 0)) throw new RangeError("'frequency' must be positive");
+  if (cur.some(Number.isNaN) && cur.filter((v) => !Number.isNaN(v)).length < 2) throw new RangeError("need at least two non-NA values to interpolate");
   for (let k = 0; k < it; k++) {
     const idx = outlierPass(cur, m);
     if (idx.length === 0) break;

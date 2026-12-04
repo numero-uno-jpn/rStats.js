@@ -1,0 +1,53 @@
+# 1.35.1 P2f: designed inputs for the kinds of the first run of experiments/fuzz1351-timeseries-acf.R (public calls only)
+show <- function(label, expr) {
+  r <- tryCatch(paste(format(expr, digits = 15), collapse = " "), error = function(e) paste("error:", conditionMessage(e)),
+    warning = function(w) paste("warning:", conditionMessage(w)))
+  cat(label, ":", r, "\n")
+}
+# (a) correlations of a series of zeros, of a constant, with and without demean
+z <- c(0, 0, 0, 0); k <- c(2, 2, 2, 2); u <- c(1, 3, 2, 5)
+show("acf zeros demean=F", acf(z, demean = FALSE, plot = FALSE)$acf)
+show("acf zeros demean=T", acf(z, plot = FALSE)$acf)
+show("acf const demean=T", acf(k, plot = FALSE)$acf)
+show("acf const demean=F", acf(k, demean = FALSE, plot = FALSE)$acf)
+show("acf const cov", acf(k, type = "covariance", plot = FALSE)$acf)
+show("pacf const", pacf(k, plot = FALSE)$acf)
+show("acf single 0 demean=F", acf(0, demean = FALSE, plot = FALSE)$acf)
+show("acf single 3 demean=F", acf(3, demean = FALSE, plot = FALSE)$acf)
+show("ccf zeros/u", ccf(z, u, plot = FALSE)$acf)
+show("ccf single 0 0", ccf(0, 0, lag.max = 0, plot = FALSE)$acf)
+# (b) ccf ignores demean; ccf as the cross terms of acf(cbind(x, y))
+x <- c(1.2, 3.4, 2.2, 5.1, 4.4, 3.3); y <- c(0.5, -1.1, 2.3, 0.7, 1.9, -0.4)
+show("ccf", ccf(x, y, plot = FALSE)$acf)
+show("ccf demean=F", ccf(x, y, demean = FALSE, plot = FALSE)$acf)
+a <- acf(cbind(x, y), plot = FALSE)
+show("acf cbind cross", c(rev(a$acf[-1, 2, 1]), a$acf[, 1, 2]))
+a <- acf(cbind(x, y), demean = FALSE, plot = FALSE)
+show("acf cbind cross demean=F", c(rev(a$acf[-1, 2, 1]), a$acf[, 1, 2]))
+a <- acf(cbind(x, y), demean = FALSE, type = "covariance", lag.max = 2, plot = FALSE)
+show("acf cbind cross demean=F cov lag2", c(rev(a$acf[-1, 2, 1]), a$acf[, 1, 2]))
+show("ccf n=1 default lag.max", ccf(1, 2, plot = FALSE)$acf)
+show("ccf n=2 default lag.max", ccf(c(1, 2), c(2, 1), plot = FALSE)$acf)
+show("ccf n=3 lag.max -1", ccf(x[1:3], y[1:3], lag.max = -1, plot = FALSE)$acf)
+# (c) Box.test's lag
+for (lag in c(-1, 0, 0.5, 1, 2.5, 5, 5.5, 6, 7)) {
+  show(paste("Box.test n=6 lag", lag), unlist(Box.test(x, lag)[c("statistic", "parameter", "p.value")]))
+  show(paste("Box.test L-B n=6 lag", lag), unlist(Box.test(x, lag, "Ljung-Box")[c("statistic", "parameter", "p.value")]))
+}
+show("Box.test n=1", unlist(Box.test(3)[c("statistic", "parameter", "p.value")]))
+show("Box.test n=2 with NA lag 1", unlist(Box.test(c(NA, 3))[c("statistic", "parameter", "p.value")]))
+show("Box.test NA lag 1 pairs none", unlist(Box.test(c(1, NA, 3, NA, 5))[c("statistic", "parameter", "p.value")]))
+# (d) a lag with no complete pair
+w <- c(1, NA, 3, NA, 5)
+show("acf no pair at lag 1", acf(w, na.action = na.pass, plot = FALSE)$acf)
+show("acf cov no pair at lag 1", acf(w, type = "covariance", na.action = na.pass, plot = FALSE)$acf)
+show("pacf no pair at lag 1", pacf(w, na.action = na.pass, plot = FALSE)$acf)
+show("ccf no pair", ccf(w, c(1, 2, 3, 4, 5), na.action = na.pass, plot = FALSE)$acf)
+# (e) one value
+show("pacf n=1", pacf(3, plot = FALSE)$acf)
+show("acf partial n=1", acf(3, type = "partial", plot = FALSE)$acf)
+show("acf partial n=2", acf(c(3, 1), type = "partial", plot = FALSE)$acf)
+show("acf n=1 lag.max 3", acf(3, lag.max = 3, plot = FALSE)$acf)
+show("acf lag.max 0.5", acf(x, lag.max = 0.5, plot = FALSE)$acf)
+show("pacf lag.max 0.5", pacf(x, lag.max = 0.5, plot = FALSE)$acf)
+show("acf lag.max -0.5", acf(x, lag.max = -0.5, plot = FALSE)$acf)

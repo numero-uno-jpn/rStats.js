@@ -1,0 +1,186 @@
+# 1.35.1 P2f: time series on random inputs
+
+The log of the trials of 1.35.1 P2 for the area timeseries (`/timeseries`, 94 functions), in the order they were made
+(briefs/check-1.35.1.ja.md; the report briefs/check-1.35.1/p2f-done.ja.md). Branch dev/check-1.35.1 at 3cdf89a8, not
+committed. R 4.6.2 x86_64 in rstats-oracle-amd64:4.6.2 (`--network none --memory 1200m`; forecast 9.0.2, tseries
+0.10.63, urca 1.3.4), containers named p2f-*. Another agent (p2e) works on numerics, optim and multivariate in the same
+tree. The functions are split into groups, one experiment `experiments/fuzz1351-timeseries-<group>.R` each.
+
+The factors file briefs/check-1.35.1/factors/timeseries.json is edited by a script outside the repository that writes the
+format of `fuzz-coverage.mjs --write-factors` (the other areas' files are not touched). The axis optionsCombined is left
+out of the axes of every function done here (it is not a factor of the arrays, so its pairs are never filled: as linalg
+and numerics).
+
+## Group acf: acf, pacf, ccf, Box.test, ARMAacf, ARMAtoMA, acf2AR
+
+1. Factors: largeN out of the axes of the series functions (one case per function after the arrays), the impossible axis
+   pairs forbidden (single x smallN/ties/constant/outlier, constant x ties/outlier); the lag levels <0, 0, (0,1), 1..29,
+   >=30 for acf, pacf, ccf (lagMax), Box.test (lag) and ARMAacf (lagMax). ARMAacf, ARMAtoMA and acf2AR take
+   coefficients: axes [] and extra factors in the arrays (the orders p and q, the AR root well inside, near or outside
+   the unit circle, ARMAtoMA's lag.max, acf2AR's kind of sequence and length). na.action is recorded as "fail" or "pass"
+   and passed to R as na.fail or na.pass.
+2. First run: R crashed ("caught segfault", the container did not exit and was killed) in ARMAacf(pacf = TRUE) with
+   lag.max below 1 (D0933 says so for 0; experiments/check1351-p2f-acf-probe1.R: 0.5 too). Forbidden in the factors file
+   (pacf true x lagMax 0 and (0,1)).
+3. Second run (13 s, 543 cases): 21 kinds. Probe 2 (check1351-p2f-acf-probe2.R) and probe 3 settled them:
+   - R's acf truncates lag.max toward zero after limiting it to n - 1, then checks it (lag.max -0.5 gives lag 0; pacf of
+     one value or with lag.max 0.5: "'lag.max' must be at least 1"); rStats.js checked before flooring. Fixed.
+   - A lag without a complete pair under na.pass is NA in R; rStats.js gave 0. Fixed (NaN).
+   - ccf's default lag.max floor(10 log10(n / 2)) is negative for one observation: R stops; rStats.js clamped it at 0.
+     Fixed.
+   - Box.test: R truncates the lag (2.5 uses two lags, parameter 2 - fitdf; fitdf is not truncated), stops for a negative
+     lag, and gives NA for lag 0 (also 0.5) and for a lag of n or more (one observation too). rStats.js gave finite
+     values, the untruncated parameter, and threw for one observation. Fixed.
+   - R's ccf has no demean: it hands ... to the plot and always demeans (ccf(x, y, demean = FALSE) is ccf(x, y)). Probe 2
+     showed that ccf is the cross part of acf(cbind(x, y)) exactly; the experiment now records demean = FALSE through
+     acf(cbind(x, y), demean = FALSE) (the lags of acf[, 2, 1] are already negative: a first try negated them).
+   - R's acf(type = "partial") ignores demean = FALSE (it is pacf; probe 3): NEW-ts-2, known.
+   - The cross-correlation of one observation: R leaves the cross term unnormalised (ccf(3, 5, lag.max = 0) is 0,
+     acf(cbind(3, 5), demean = FALSE) has 15); rStats.js NaN: NEW-ts-3, known.
+   - ci outside (0, 1) is an error in rStats.js; R's acf ignores ci without a plot: NEW-ts-1, known.
+   - Near 1e±300 R's sums overflow or underflow (NaN): D0698. A series plus 1e8 with tiny differences: D0810.
+     ARMAacf and acf2AR: D0933.
+4. Third run: one more kind: Box.test of a constant series, R NaN, rStats.js 89.6 (the mean of the standardised series
+   rounds, leaving residues). Fixed (NaN for a constant series).
+5. Writing the regression test, the probe's ccf of c(1, NA, 3, NA, 5) and 1:5 under na.pass was 1 at lag 0 in R and
+   1.1547 in rStats.js (the pairs' covariance over each series' own variances). Probe 4 (check1351-p2f-acf-probe4.R):
+   R limits the correlations to [-1, 1] (-1 for the negated y; nothing else changes). Fixed (acf and ccf correlations;
+   the partial autocorrelations are left as they are). The arrays had one missing value per series and never showed it.
+6. Result: 543 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list: 15/5/1, the one of 1351003 of a known
+   cause, D0698). Coverage of the group: functions, keys, values and pairs all reached (no triples: no groups).
+
+## Group filter: filter, diffinv, convolve, fft, mvfft, nextn, kernel, df.kernel, bandwidth.kernel, kernapply, spec.taper, ma
+
+7. Factors: filter's sides as the numbers 1 and 2 (the machine's levels were the strings "1", "2"); the kernel
+   functions' name levels daniell (default), modified.daniell, dirichlet, fejer and m levels <0, 0, (0,1), 1, >1
+   (kernel also "given": a vector); a kernel by coefficients forbidden with a name or an m; fft's re and im only
+   together. nextn, kernel, df.kernel and bandwidth.kernel: axes []. The experiment makes each kernel itself and records
+   kernel()'s arguments in the input.
+8. First runs: a syntax error (a missing parenthesis in the largeN part: R stopped, the JSON was empty); then every
+   kernel() case was R's error "non-numeric argument to binary operator": a tskernel has a [ method that takes lags, so
+   k["m"] in the record failed. m is recorded as length(coef) - 1 (the check refuses the element m by $ and [[).
+9. Third run (27 s, 810 cases), 17 kinds: harness errors (init and xi of length 1 arrive as scalars; wrapped); the
+   transforms near 1e300 compared elementwise (rounding of 1e278 against R's 0.4 next to values of 1e294): fft and
+   mvfft now compare re and im as one field with the normwise tolerance 1e-13 (D0922's accuracy).
+   - diffinv: R stops ("bad value for 'lag' or 'differences'") for lag or differences below 1 (0.5 too: every row of
+     those levels); rStats.js returned. Fixed.
+   - fft and mvfft with a missing value: R leaves some values finite (and for a complex vector with NA in the real
+     part both are finite); rStats.js gave NaN in most places but 0 at others. Fixed: NaN everywhere (every value of a
+     DFT depends on every input; its TSDoc said "as R"). R's: NEW-ts-4.
+   - Known: D0923 (nextn of a negative or fractional n), D0924 (convolve "filter" with m = 1, n = m or y longer than
+     x), D0925 (kernapply with NA), D0926 (bandwidth.kernel's "NaNs produced").
+10. coverage: the input's names one level down count as given keys (the kernel's coef was always "given"): the
+    record's nested name is kcoef. m (0,1) and <0 are error levels of the kernel functions (R always stops). kernel()'s
+    r is left out at its default (it had been set to 2 for the Dirichlet and Fejer kernels, so m>1 x r default never
+    showed).
+11. Result: 744 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list: 10/4/3; those of 1351003 were the
+    causes above). Coverage of the group: all pairs and triples reached.
+
+## Group spec: spec.pgram, spectrum, spec.ar, cpgram
+
+12. Factors: spans (<1, 1, 3, an even 4, >=5, a vector), taper (<0, 0, (0,0.5), 0.5, >0.5), pad, frequency (<0, 0,
+    (0,1), 1, >1), the kernel's m (<0 and (0,1) error levels) and name (daniell, modified.daniell), a kernel by
+    coefficients forbidden with m or name. spectrum first had the AR options forbidden with the periodogram and the other
+    way round: the greedy generator stopped ("no level of method avoids the forbidden combinations"); the forbids were
+    removed (R's spectrum passes the other method's options on in ..., which spec.ar and spec.pgram ignore). spectrum's
+    AR method is not an argument of R's spectrum (its method takes "ar"): with an AR method the experiment calls spec.ar.
+    cpgram's numbers come from its recorded plot (pdf(NULL), recordPlot: the step line and the two band lines), as
+    oracle/_ts132-cpgram2.R.
+13. First run (20 s, 577 cases), 12 kinds:
+    - frequency 0 or below: R's ts() stops; rStats.js's specAr and cpgram returned. Fixed (an error); error levels.
+    - A constant series detrended or demeaned: rStats.js's mean rounding left residues that the power-of-two scaling
+      made a spectrum of unit size (R: 0 and NaN coherency; Inf for 5e293 against R's 0). Fixed in specPgram.
+    - spectrum(method = "ar") ignored naAction (R's spec.ar applies na.action first). Fixed.
+    - specAr refused order 0; R's spec.ar fits AR(0) with OLS and MLE and stops ("'order.max' must be >= 1") with
+      Yule-Walker and Burg. Fixed in ar (the check for Yule-Walker and Burg) and specAr (order 0 allowed).
+    - ar's "zero-variance series" was tested on the demeaned values being exactly 0; a constant whose mean rounds
+      (4.9e-300 x 50, 99999993.229 x 15) passed and was fitted. Fixed (a demeaned constant is tested as such).
+    - Known: D0927 (1e±300: R's periodogram NaN or Inf; cpgram's R NaN likewise), NEW-ts-4 (na.pass: R's fft leaves
+      frequencies finite), NEW-ts-6 (one observation: an error, R NaN), D0810 (offset), D1035 (ar mle), D0808 (ar near
+      1e±300: R's "zero-variance series", "NA/NaN/Inf in foreign function call"), NEW-ts-7 (ar ols of degenerate series:
+      R's "argument is not a matrix", "non-conformable arguments"), NEW-ts-8 (ar takes no missing values; R's
+      Yule-Walker with na.pass does).
+    - Harness: the kernel of a method "ar" row could be invalid (m 0 of a modified Daniell) and was an error in the
+      experiment and the test although spec.ar takes no kernel: not passed for method "ar".
+14. The fixes made fuzz-coverage's machine groups of ar ({demean, method}, {method, orderMax}) and of specPgram and
+    spectrum ({demean, detrend}) differ from the file: set to the machine's, the arrays made again (strength 3 for the
+    group). One more kind: NEW-ts-9 (R's kernel smoothing through fft leaks the rounding of a 1e16 periodogram value of
+    an undemeaned series near 1e8: -0.133 where the value is 4.6e-17).
+15. Result: 606 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list: 8/2/2, of the causes above).
+    Coverage of the group: all pairs and triples reached.
+
+## Group urtest: adf.test, kpss.test, pp.test, po.test, jarque.bera.test, runs.test, terasvirta.test, white.test, ndiffs, nsdiffs, ocsb.test, dm.test
+
+16. Factors: the machine's levels, ndiffs' alpha (<=0, (0,0.01), 0.01..0.1, >0.1), the frequencies of nsdiffs and
+    ocsb.test (<0 and 0 error levels after the first run). white.test draws random weights: R's seed is set before it
+    (the row's seed where the factor seed is at its default, given to rStats.js from the input: whiteTest with seed
+    reproduces R's stream; no difference in any case). runs.test takes the signs about the median as a factor of the
+    levels FALSE and TRUE. The r-experiment-check refused add_case lines that also called do.call (the function's name
+    as a string on such a line): the value is computed on its own line.
+17. First run (36 s, 840 cases), 35 kinds. dm.test's parameter is c(h, power) in forecast 9.0.2; rStats.js's is the
+    t's degrees of freedom (test/forecastSimple.test.ts says so): not compared (NEW-ts-13). ocsb.test failed in R on
+    series of a few seasons ("'ts' object must have one or more observations", "argument is of length zero"): the
+    seasonal series now have 3 to 8 seasons.
+18. Fixed after the first and second runs (designed inputs from the cases themselves):
+    - dm.test: h below 1 ("h must be at least 1") and above the number of errors are errors; a long-run variance of 0
+      or below with h > 1 gives forecast's warning and h = 1 (the case of two errors and h = 2: R's rounding makes the
+      variance negative, rStats.js's is exactly 0); a variance of 0 is an error ("Variance of DM statistic is zero",
+      power 0); missing differences at the ends are dropped, an internal one is an error ("time series contains
+      internal NAs"), none observed is an error ("all times contain an NA") — R's na.omit of a series.
+    - terasvirta.test: lag below 1 is an error ("minimum lag is 1"); a constant series NaN (rStats.js gave 0).
+    - runs.test: a missing value is an error ("NAs in x").
+    - kpss.test: a constant series NaN (the rounding of the mean left residues that the standardisation made a
+      statistic: 0.198 against R's NaN at 3e-300).
+    - ndiffs: alpha limited to [0.01, 0.1] with forecast's two warnings.
+    - nsdiffs: a constant series without missing values gives 0, frequency 1 is an error ("Non seasonal data"), below
+      1 a warning and 0 (the cases of the first run follow this rule but five; UNRESOLVED-ts-2 for those).
+    - ocsb.test: a frequency of 1 or below is an error.
+19. Known: D0808 (near 1e±300: R's regressions overflow or underflow), D0810 (offset), D0996 (runs.test of one
+    value), NEW-ts-10 (too few values: an error; R NaN, an underdetermined value or 0), NEW-ts-11 (po.test of columns
+    that fit exactly), NEW-ts-12 (kpss.test of a constant: R's rounding residues, 0.833 for three values of 1e8),
+    NEW-ts-14 (dm.test of two differences with h = 2: the variance 0 up to rounding), NEW-ts-15 (ndiffs and nsdiffs
+    stop silently where forecast warns with the test's error). The generic D0808 and D0810 entries come after the
+    specific ones and only for the functions that need them (else they were stale).
+20. Result: 802 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list: 25/7/3, of the causes above). The
+    fn-map needed no entry; a TSDoc edit put a clause into ocsbTest's "Equivalent to" sentence and fuzz-coverage lost
+    the function (its R name): the clause is now a sentence of its own. Coverage of the group: all pairs reached.
+
+## Group decomp: stl, mstl, decompose, seasadj, seasonal, trendcycle, remainder, findfrequency, na.interp, tsoutliers, tsclean
+
+21. Factors: the frequency levels as for nsdiffs (<0 and 0 error levels), stl's windows (periodic, an even 8, <1, 1..6,
+    7..20, >20) and jumps (<1, 1, >1). The series is seasonal of 3 to 8 seasons (or 1 or 2 to 5 values). seasadj,
+    seasonal, trendcycle and remainder take mstl of a series of frequency 4 or 12.
+22. First run (47 s, 752 cases), 31 kinds. Probe 1 (check1351-p2f-decomp-probe1.R): forecast's mstl stops ("series is
+    not periodic or has less than two periods") for a seasonal series of at most two periods (n = 8 at m = 4, 24 at
+    m = 12; 9 and 25 decompose); decompose for fewer than two periods (8 at m = 4 decomposes); stl's windows below 1
+    are 1, jumps of 0 are 1, inner 0 or 0.5 leaves the components 0, outer -1 or 0.5 is 0; mstl of a series near 1e300
+    (case 198) gives a trend of 1.62e301 where its fit of the series divided by 1e300 gives -9.36 (rStats.js:
+    -9.36e300). The iterate of tsoutliers and tsclean below 1 behaves as 1 in every case of the run (rStats.js with 1,
+    2 and 3 passes against R's records).
+23. Fixed: mstl's errors for short seasonal series, a frequency of 0 or below and fewer than two observed values with
+    missing ones (the public function only: the decompositions inside nsdiffs, stlf, stlm, na.interp and tsoutliers
+    keep the old trend-only fit, now mstlFit, @internal); decompose without a frequency (undefined passed the check
+    f <= 1); stl's windows and jumps below 1, the truncation of inner and outer (a jump of 0 was "Invalid array
+    length"), s.window required ("argument \"s.window\" is missing, with no default"); tsoutliers' iterate below 1 (no
+    pass: rStats.js found nothing where R found the outlier), its error for fewer than two observed values; na.interp's
+    and tsoutliers' error for a frequency of 0 or below.
+24. Known: D0814 (stl's robustness weights of a constant), NEW-ts-16 (stl's loess near 1e±300 in R, and so mstl,
+    trendcycle, tsoutliers, tsclean and findfrequency's spec.ar: 1e300 overflows, 1e-300 underflows to "no outliers" or
+    "zero-variance series"), NEW-ts-17 (both: a constant near 1e300 decomposes into rounding noise), D0810 (offset:
+    tsoutliers' quartiles), D0800 (the robust mstl inside na.interp, tsoutliers and tsclean on the largeN series of
+    even length 10008).
+25. Result: 752 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list: 19/6/3). Coverage of the group: all
+    pairs reached.
+
+## Group fcutil (started, not sorted): BoxCox, InvBoxCox, BoxCox.lambda, fourier, seasonaldummy, monthdays, easter, bizdays, meanf, rwf, naive, snaive, accuracy, CV, checkresiduals, tsCV
+
+26. The experiment (1348 cases, about 90 s). The first comparison did not end: rwf with lag 0 looped for ever (the
+    search for the previous value of the season steps by the lag). Fixed (a lag below 1 is an error, as R's stop).
+    tsCV takes wrapper functions (forecastfunction(y, h = h)): the check refuses a function passed by name. The calendar
+    rows whose ts cannot be made (n = 0) first left no case (missing tuples); they now record R's error.
+27. Then 41 kinds, not sorted (the test is skipped): bizdays' R option FinCenter reaches no key (fn-map or the test's
+    finCenter); accuracy's training row has 7 columns in R where the test set is given but Theil's U is not computed by
+    rStats.js's row the same way (harness); R's checks of h (0, 0.5: "invalid 'times' argument"), of K above m/2, of
+    frequencies below 1 in seasonaldummy and snaive, of InvBoxCox's biasadj without fvar, of n = 0 in the calendar
+    functions; R's NA for InvBoxCox outside the range; the extreme scales and offsets (meanf's -Inf, BoxCox.lambda's
+    warnings near 1e300); CV of one observation.

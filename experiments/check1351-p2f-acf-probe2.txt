@@ -1,0 +1,50 @@
+acf zeros demean=F : NaN NaN NaN NaN 
+acf zeros demean=T : NaN NaN NaN NaN 
+acf const demean=T : NaN NaN NaN NaN 
+acf const demean=F : 1.00 0.75 0.50 0.25 
+acf const cov : 0 0 0 0 
+pacf const : NaN NaN NaN 
+acf single 0 demean=F : 1 
+acf single 3 demean=F : 1 
+ccf zeros/u : NaN NaN NaN NaN NaN NaN NaN 
+ccf single 0 0 : 0 
+ccf : -0.2947435742391356  0.1280709533107627 -0.7209853526522794  0.5286985410617541 -0.0227280846720507  0.5378980039052033 -0.1273494268132372 -0.2384645074321526 -0.0247122825402457 
+ccf demean=F : -0.2947435742391356  0.1280709533107627 -0.7209853526522794  0.5286985410617541 -0.0227280846720507  0.5378980039052033 -0.1273494268132372 -0.2384645074321526 -0.0247122825402457 
+acf cbind cross : -0.2947435742391356  0.1280709533107627 -0.7209853526522794  0.5286985410617541 -0.0227280846720507  0.5378980039052033 -0.1273494268132372 -0.2384645074321526 -0.0247122825402457 
+acf cbind cross demean=F :  0.0322095801512377  0.2247668527945067  0.2548758081532724  0.5591162989296372  0.4386804774945745  0.7128120129121738  0.2772824726063073  0.1855551900016955 -0.0500648908872499 
+acf cbind cross demean=F cov lag2 : 1.21333333333333 2.66166666666667 2.08833333333333 3.39333333333333 1.32000000000000 
+ccf n=1 default lag.max : error: 'lag.max' must be at least 0 
+ccf n=2 default lag.max : -1 
+ccf n=3 lag.max -1 : error: 'lag.max' must be at least 0 
+Box.test n=6 lag -1 : error: 'lag.max' must be at least 0 
+Box.test L-B n=6 lag -1 : error: 'lag.max' must be at least 0 
+Box.test n=6 lag 0 : NA  0 NA 
+Box.test L-B n=6 lag 0 : NA  0 NA 
+Box.test n=6 lag 0.5 : NA  0 NA 
+Box.test L-B n=6 lag 0.5 : NA  0 NA 
+Box.test n=6 lag 1 : 0.00392912450398667 1.00000000000000000 0.95001915067573195 
+Box.test L-B n=6 lag 1 : 0.00628659920637868 1.00000000000000000 0.93680348935953017 
+Box.test n=6 lag 2.5 : 0.104029017004939 2.000000000000000 0.949315093602595 
+Box.test L-B n=6 lag 2.5 : 0.206486384208283 2.000000000000000 0.901907609999447 
+Box.test n=6 lag 5 : 1.225322778191198 5.000000000000000 0.942425040835681 
+Box.test L-B n=6 lag 5 : 3.628973409644081 5.000000000000000 0.603968380774758 
+Box.test n=6 lag 5.5 : 1.225322778191198 5.000000000000000 0.942425040835681 
+Box.test L-B n=6 lag 5.5 : 3.628973409644081 5.000000000000000 0.603968380774758 
+Box.test n=6 lag 6 : NA  6 NA 
+Box.test L-B n=6 lag 6 : NA  6 NA 
+Box.test n=6 lag 7 : NA  7 NA 
+Box.test L-B n=6 lag 7 : NA  7 NA 
+Box.test n=1 : NA  1 NA 
+Box.test n=2 with NA lag 1 : NA  1 NA 
+Box.test NA lag 1 pairs none : NA  1 NA 
+acf no pair at lag 1 :  1.0   NA  0.0   NA -0.3 
+acf cov no pair at lag 1 :  2.66666666666667                NA  0.00000000000000                NA -0.80000000000000 
+pacf no pair at lag 1 : NA NA NA NA 
+ccf no pair : -0.216506350946110  0.000000000000000  0.288675134594813  1.000000000000000  0.288675134594813  0.000000000000000 -0.216506350946110 
+pacf n=1 : error: 'lag.max' must be at least 1 
+acf partial n=1 : error: 'lag.max' must be at least 1 
+acf partial n=2 : -0.5 
+acf n=1 lag.max 3 : 1 
+acf lag.max 0.5 : 1 
+pacf lag.max 0.5 : error: 'lag.max' must be at least 1 
+acf lag.max -0.5 : 1 

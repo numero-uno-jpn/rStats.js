@@ -65,7 +65,8 @@ export function tsFilter(x: readonly number[], f: readonly number[], options: { 
 /**
  * Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by
  * n), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.
- * Equivalent to R's `Box.test()`.
+ * Equivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of
+ * n or more (one observation, too) gives a statistic and p-value of NaN (R's NA).
  *
  * @category Time series
  */
@@ -82,10 +83,18 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
   warnings: string[];
 } {
   checkOptions(options, BOX_TEST_KEYS, "boxTest"); // generated: option-keys.mjs
-  const lag = options.lag ?? 1; const type = options.type ?? "Box-Pierce"; const fitdf = options.fitdf ?? 0;
+  const type = options.type ?? "Box-Pierce"; const fitdf = options.fitdf ?? 0;
+  // as R: the lag truncated toward zero (lag 2.5 uses two lags and 2 - fitdf degrees of freedom), below 0 an error, and
+  // a statistic of NaN (R's NA) for lag 0 or a lag of n or more, also for one observation
+  // (experiments/check1351-p2f-acf-probe2.txt)
+  const lag = Math.trunc(options.lag ?? 1);
+  if (!(lag >= 0)) throw new RangeError("'lag.max' must be at least 0");
+  const input = tsInput(x, "boxTest", { missing: "allow", minLength: 0 });
+  const method = type === "Box-Pierce" ? "Box-Pierce test" : "Box-Ljung test";
+  if (lag < 1 || lag > input.length - 1) return reported("boxTest", { statistic: NaN, parameter: lag - fitdf, pValue: NaN, method, warnings: [] });
   // divided by a power of two (exact; the statistic does not depend on the scale), so that 1e+-300 works. Missing
   // values as R's (acf with na.pass: the products over the pairs both observed; n the number observed; log 107)
-  const v0 = standardise(centred(tsInput(x, "boxTest", { missing: "allow", minLength: 2 })));
+  const v0 = standardise(centred(input));
   const missing = v0.some((a) => Number.isNaN(a)); const ra = missing ? unreported(() => acf(v0, { lagMax: lag, naAction: "pass" })).acf : [];
   const v = v0.filter((a) => !Number.isNaN(a)); const n = v.length; const mean = v.reduce((a, b) => a + b, 0) / n;
   const c0 = v.reduce((a, b) => a + (b - mean) ** 2, 0) / n;
@@ -94,10 +103,11 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
     let ck = 0; for (let t = k; t < n; t++) ck += (v[t]! - mean) * (v[t - k]! - mean); ck /= n;
     const r = missing ? ra[k]! : ck / c0; q += type === "Box-Pierce" ? r * r : (r * r) / (n - k);
   }
-  const statistic = type === "Box-Pierce" ? n * q : n * (n + 2) * q;
+  // a constant series has no autocorrelation (0 / 0): NaN, as R (the rounding of the mean above would leave residues)
+  const statistic = v.every((a) => a === v[0]) ? NaN : type === "Box-Pierce" ? n * q : n * (n + 2) * q;
   const df = lag - fitdf;
   // (R's Box.test gives no warning: experiments/check134-C-log.md, 3)
-  return reported("boxTest", { statistic, parameter: df, pValue: pchisq(statistic, df, { lowerTail: false }) as number, method: type === "Box-Pierce" ? "Box-Pierce test" : "Box-Ljung test", warnings: [] });
+  return reported("boxTest", { statistic, parameter: df, pValue: pchisq(statistic, df, { lowerTail: false }) as number, method, warnings: [] });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -106,13 +116,15 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
 /**
  * The inverse of differencing (stats' `diffinv()`): the cumulative sums at the given lag, repeated `differences`
  * times, starting from `xi` (zeros by default).
- * Equivalent to R's `diffinv()`.
+ * Equivalent to R's `diffinv()`. As R, a lag or a number of differences below 1 is an error.
  *
  * @category Time series
  */
 export function diffinv(x: readonly number[], options: { lag?: number; differences?: number; xi?: readonly number[] } = {}): number[] {
   checkOptions(options, DIFFINV_KEYS, "diffinv"); // generated: option-keys.mjs
   const lag = options.lag ?? 1; const d = options.differences ?? 1;
+  // as R: a lag or a number of differences below 1 is an error (experiments/fuzz1351-timeseries-filter.json)
+  if (!(lag >= 1) || !(d >= 1)) throw new RangeError("bad value for 'lag' or 'differences'");
   const xi = options.xi ?? new Array<number>(lag * d).fill(0);
   if (xi.length !== lag * d) throw new RangeError("'xi' does not have the right length");
   if (d === 1) {
@@ -163,7 +175,7 @@ export function decompose(x: readonly number[], options: { frequency: number; ty
   const f = options.frequency; const type = options.type ?? "additive"; const n = x.length;
   // missing values: an error, as R's (log 107)
   x = tsInput(x, "decompose");
-  if (f <= 1 || n < 2 * f) throw new RangeError("time series has no or less than 2 periods");
+  if (!(f > 1) || n < 2 * f) throw new RangeError("time series has no or less than 2 periods");
   const filt = options.filter ?? (f % 2 === 0 ? [0.5, ...new Array<number>(f - 1).fill(1), 0.5].map((v) => v / f) : new Array<number>(f).fill(1 / f));
   const trend = tsFilter(x, filt, { sides: 2 });
   const detr = x.map((v, i) => (type === "additive" ? v - trend[i]! : v / trend[i]!));
@@ -247,7 +259,11 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
   const xMean = demean ? xs.reduce((a, b) => a + b, 0) / n : 0; const z = xs.map((v) => v - xMean);
   // R's error for Yule-Walker and Burg on a series without variance (the autocovariances are 0 / 0; 1.34.0,
   // experiments/check134-X3-log.md)
-  if ((method === "yule-walker" || method === "burg") && z.every((v) => v === 0)) throw new Error("zero-variance series");
+  // (a demeaned constant series is tested as such: the rounding of its mean can leave residues, 4.9e-300 x 50;
+  // experiments/fuzz1351-timeseries-spec.json)
+  if ((method === "yule-walker" || method === "burg") && (demean ? xs.every((v) => v === xs[0]) : z.every((v) => v === 0))) throw new Error("zero-variance series");
+  // R's Yule-Walker and Burg fits need an order of at least 1; OLS and MLE fit order 0 (experiments/fuzz1351-timeseries-spec.json)
+  if ((method === "yule-walker" || method === "burg") && options.orderMax !== undefined && !(options.orderMax >= 1)) throw new RangeError("'order.max' must be >= 1");
   const orderMax = Math.min(options.orderMax ?? Math.floor(Math.min(n - 1, 10 * Math.log10(n))), method === "mle" ? 12 : Infinity, n - 1);
   const pickOrder = (aic: number[]): number => { if (!useAic) return orderMax; let b = 0; for (let k = 1; k < aic.length; k++) if (aic[k]! < aic[b]!) b = k; return b; };
   const rel = (a: number[]): number[] => { const m = Math.min(...a); return a.map((v) => v - m); };
