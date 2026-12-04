@@ -2,7 +2,9 @@
 // smallest call that showed it; the cases themselves are compared with R in test/fuzz1351-tests-power.test.ts and
 // test/fuzz1351-tests-toster.test.ts.
 import { describe, expect, it } from "vitest";
-import { gsdesignNormal, logTOST, numDEpi, powerCT, powerEpi, powerPaired2x2, powerStratify, ssizeStratify, wilcoxTest, wilcoxTOST } from "../src/entries/tests.js";
+import { readFileSync } from "node:fs";
+import { ciCoords, escalc, vcalc, gsdesignNormal, logTOST, numDEpi, powerCT, powerEpi, powerPaired2x2, powerStratify, rma, rmaGlmm, rmaMv, roc, ssizeStratify, wilcoxTest, wilcoxTOST } from "../src/entries/tests.js";
+import { setSeed } from "../src/entries/distributions.js";
 
 describe("1.35.1 P1 fixes", () => {
   it("gsdesign: a two-sided futility bound above 0 stops the paths below it, also below 0 (as clinfun)", () => {
@@ -67,5 +69,56 @@ describe("1.35.1 P1 fixes", () => {
     const group = ["C", "C", "C", "C", "E", "E", "E", "E"];
     const r = powerCT({ time: [1, 2, 3, 4, 1, 2, 3, 4].map((t) => 1e8 + t * 1e-3), status, group }, 100, 100, 0.7);
     expect(r.matEvent.length).toBe(2); // time 0 and the one merged time
+  });
+});
+
+describe("1.35.1 P1 fixes (third part)", () => {
+  const bcg = (JSON.parse(readFileSync(new URL("./fixtures/metafor135.json", import.meta.url), "utf8")) as { glmm2: { bcg: Record<string, number[]> } }).glmm2.bcg;
+  const rr = escalc("RR", { ai: bcg.ai!, bi: bcg.bi!, ci: bcg.ci!, di: bcg.di! });
+  it("metafor's level: a proportion or an alpha is the same level as the percentage (misc-options)", () => {
+    const f95 = rma(rr.yi, rr.vi);
+    for (const level of [0.95, 0.05]) {
+      const f = rma(rr.yi, rr.vi, { level });
+      expect(f["ci.lb"]).toEqual(f95["ci.lb"]);
+      expect(f.level).toBe(95);
+    }
+  });
+  it("intercept: false without moderators fits the intercept with metafor's warning (rma, rma.glmm, rma.mv)", () => {
+    // experiments/check1351-meta-intercept1.R (dat.bcg): rma.uni beta -0.714532348365101, tau2 0.313243325980895;
+    // rma.glmm OR EE beta -0.477255427907878
+    const coerced = "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.";
+    const f = rma(rr.yi, rr.vi, { intercept: false });
+    expect(f.beta.rows[0]![0]).toBeCloseTo(-0.714532348365101, 9);
+    expect(f.tau2).toBeCloseTo(0.313243325980895, 9);
+    expect(f.warnings).toContain(coerced);
+    const g = rmaGlmm({ measure: "OR", ai: bcg.ai!, bi: bcg.bi!, ci: bcg.ci!, di: bcg.di!, intercept: false, method: "EE" });
+    expect(g.beta[0]).toBeCloseTo(-0.477255427907878, 7);
+    expect(rmaMv(rr.yi, rr.vi, { intercept: false }).beta.length).toBe(1);
+  });
+  it("rmaMv: one number in dfs is used for every coefficient (as metafor)", () => {
+    const x = rr.yi.map((_, i) => i);
+    expect(rmaMv(rr.yi, rr.vi, { mods: x, dfs: [4] }).ddf).toEqual([4, 4]);
+  });
+  it("vcalc: a condition shared by two rows counts 1 / sqrt(w_i w_j) (V symmetric, as metafor)", () => {
+    // fuzz1351-tests-metamv (seed 1351001, design grptime with subgroups and sizes): R's V[3][4] = V[4][3]
+    const V = vcalc([0.0291, 0.0343, 0.1825, 0.0522, 0.0539], {
+      cluster: [1, 1, 2, 2, 2], subgroup: [1, 2, 1, 2, 2], grp1: [2, 2, 3, 3, 3], grp2: [1, 1, 1, 1, 1],
+      w1: [19, 30, 19, 26, 20], w2: [35, 12, 23, 40, 24], time1: [2, 3, 2, 3, 4], phi: 0.8,
+    }).V;
+    expect(V[3]![4]).toBeCloseTo(0.042354705569562737, 15);
+    expect(V[4]![3]).toBeCloseTo(0.042354705569562744, 15);
+  });
+  it("rmaMv: metafor's count in the warning of the rows dropped, and one rho of a structure without it ignored", () => {
+    const y = rr.yi.slice();
+    y[2] = NaN;
+    expect(rmaMv(y, rr.vi).warnings).toContain("1 row with NAs omitted from model fitting.");
+    const g = rr.yi.map((_, i) => `s${i % 4}`), inner = rr.yi.map((_, i) => `i${i % 3}`);
+    expect(rmaMv(rr.yi, rr.vi, { random: "~ inner | g", struct: "ID", rho: 0.5, data: { g, inner } }).rho).toEqual([]);
+    expect(() => rmaMv(rr.yi, rr.vi, { random: "~ inner | g", struct: "ID", rho: 2, data: { g, inner } })).toThrow("Specified value(s) of rho must be in [-1,1].");
+  });
+  it("ciCoords: pROC's warning on a perfect curve", () => {
+    setSeed(1);
+    const r = ciCoords(roc({ controls: [1, 2, 3], cases: [4, 5, 6] }), [3.5], { bootN: 10 });
+    expect(r.warnings).toContain("ci.coords() of a ROC curve with AUC == 1 is always a null interval and can be misleading.");
   });
 });

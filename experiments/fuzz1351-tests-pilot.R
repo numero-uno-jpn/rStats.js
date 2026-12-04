@@ -277,37 +277,37 @@ FZ_ARRAYS <- list(
   "powerPaired2x2" = list(
     factors = c("sigLevel", "alternative", "strict", "nullOddsRatio", "errbound", "tsmethod"),
     opts = list(
-      "sigLevel" = list(r = "sig.level", values = list("<0.05" = 0.01, "[0.05,1)" = 0.2, "<=0" = 0)),
+      "sigLevel" = list(r = "sig.level", values = list("<0.05" = 0.01, "[0.05,1)" = 0.2, "<0" = -1, "0" = 0)),
       "alternative" = list(r = "alternative", values = list("one.sided" = "one.sided", "two.sided" = "two.sided")),
       "strict" = list(r = "strict", values = list("true" = TRUE, "false" = FALSE)),
-      "nullOddsRatio" = list(r = "nullOddsRatio", values = list("(0,1)" = 0.5, ">=1" = 2, "<=0" = -1)),
+      "nullOddsRatio" = list(r = "nullOddsRatio", values = list("(0,1)" = 0.5, ">=1" = 2, "<0" = -1, "0" = 0)),
       "errbound" = list(r = "errbound", values = list("0" = 0, "(0,1)" = 0.001, "<0" = -1)),
       "tsmethod" = list(r = "tsmethod", values = list("blaker" = "blaker", "central" = "central", "minlike" = "minlike"))
     ),
     sets = list(
-      "1351001" = list(tuples = 150L, seeds = c(1060399954L, 1921082838L, 1157031564L, 363871264L, 1764091791L, 628804576L, 1553853409L, 1182826751L, 604760617L, 933719836L, 249260635L, 327647082L, 1277188195L, 904225223L, 1698663776L, 2139309386L, 1851714788L, 1358071617L, 1131860648L, 2010030881L), rows = data.frame(
-          "sigLevel" = c("<0.05", "[0.05,1)", "default", "[0.05,1)", "<0.05", "<0.05", "default", "default", "default", "[0.05,1)", "[0.05,1)", "default", "default", "<0.05", "default", "default", "[0.05,1)", "<=0", "default", "default"),
-          "alternative" = c("two.sided", "one.sided", "one.sided", "default", "two.sided", "default", "default", "two.sided", "one.sided", "two.sided", "one.sided", "two.sided", "default", "one.sided", "one.sided", "default", "two.sided", "default", "default", "default"),
-          "strict" = c("default", "false", "true", "default", "false", "true", "false", "default", "true", "true", "default", "default", "true", "false", "default", "false", "false", "default", "default", "default"),
-          "nullOddsRatio" = c(">=1", ">=1", "default", "(0,1)", "default", "(0,1)", "(0,1)", "default", ">=1", "default", "(0,1)", "default", ">=1", "default", "(0,1)", "default", "(0,1)", "default", "<=0", "default"),
-          "errbound" = c("default", "(0,1)", "default", "0", "0", "(0,1)", "default", "(0,1)", "0", "(0,1)", "default", "default", "(0,1)", "default", "0", "0", "(0,1)", "default", "default", "<0"),
-          "tsmethod" = c("blaker", "minlike", "central", "default", "central", "minlike", "blaker", "default", "default", "blaker", "central", "minlike", "central", "default", "blaker", "minlike", "default", "default", "default", "default"),
+      "1351001" = list(tuples = 150L, seeds = c(1060399954L, 1921082838L, 1157031564L, 363871264L, 1764091791L, 628804576L, 1553853409L, 1182826751L, 604760617L, 933719836L, 249260635L, 327647082L, 1277188195L, 904225223L, 1698663776L, 2139309386L, 1851714788L, 1358071617L, 1131860648L, 2010030881L, 1860967251L, 76085519L), rows = data.frame(
+          "sigLevel" = c("<0.05", "[0.05,1)", "default", "[0.05,1)", "<0.05", "<0.05", "default", "default", "default", "[0.05,1)", "[0.05,1)", "default", "default", "<0.05", "default", "default", "[0.05,1)", "<0", "0", "default", "default", "default"),
+          "alternative" = c("two.sided", "one.sided", "one.sided", "default", "two.sided", "default", "default", "two.sided", "one.sided", "two.sided", "one.sided", "two.sided", "default", "one.sided", "one.sided", "default", "two.sided", "default", "default", "default", "default", "default"),
+          "strict" = c("default", "false", "true", "default", "false", "true", "false", "default", "true", "true", "default", "default", "true", "false", "default", "false", "false", "default", "default", "default", "default", "default"),
+          "nullOddsRatio" = c(">=1", ">=1", "default", "(0,1)", "default", "(0,1)", "(0,1)", "default", ">=1", "default", "(0,1)", "default", ">=1", "default", "(0,1)", "default", "(0,1)", "default", "default", "<0", "0", "default"),
+          "errbound" = c("default", "(0,1)", "default", "0", "0", "(0,1)", "default", "(0,1)", "0", "(0,1)", "default", "default", "(0,1)", "default", "0", "0", "(0,1)", "default", "default", "default", "default", "<0"),
+          "tsmethod" = c("blaker", "minlike", "central", "default", "central", "minlike", "blaker", "default", "default", "blaker", "central", "minlike", "central", "default", "blaker", "minlike", "default", "default", "default", "default", "default", "default"),
           check.names = FALSE, stringsAsFactors = FALSE)),
-      "1351002" = list(tuples = 150L, seeds = c(199876456L, 2032679286L, 1439750416L, 987505552L, 1025849368L, 1024203512L, 828749387L, 1842469276L, 1329428505L, 820751905L, 1410716275L, 818971502L, 1137708831L, 168380186L, 1340471808L, 1588564642L, 279077807L, 2094967340L), rows = data.frame(
-          "sigLevel" = c("<0.05", "<0.05", "default", "[0.05,1)", "default", "<0.05", "[0.05,1)", "[0.05,1)", "default", "default", "[0.05,1)", "<0.05", "<0.05", "default", "[0.05,1)", "<=0", "default", "default"),
-          "alternative" = c("one.sided", "two.sided", "one.sided", "default", "two.sided", "default", "two.sided", "default", "one.sided", "two.sided", "one.sided", "one.sided", "two.sided", "default", "one.sided", "default", "default", "default"),
-          "strict" = c("false", "default", "default", "true", "true", "false", "false", "default", "true", "false", "default", "true", "false", "default", "true", "default", "default", "default"),
-          "nullOddsRatio" = c("default", ">=1", "(0,1)", ">=1", "default", "(0,1)", "(0,1)", "default", ">=1", "(0,1)", ">=1", "default", ">=1", "default", "(0,1)", "default", "<=0", "default"),
-          "errbound" = c("0", "(0,1)", "default", "0", "(0,1)", "default", "(0,1)", "default", "default", "0", "0", "(0,1)", "default", "(0,1)", "default", "default", "default", "<0"),
-          "tsmethod" = c("default", "minlike", "blaker", "blaker", "central", "central", "default", "minlike", "default", "minlike", "central", "blaker", "blaker", "default", "minlike", "default", "default", "default"),
+      "1351002" = list(tuples = 150L, seeds = c(199876456L, 2032679286L, 1439750416L, 987505552L, 1025849368L, 1024203512L, 828749387L, 1842469276L, 1329428505L, 820751905L, 1410716275L, 818971502L, 1137708831L, 168380186L, 1340471808L, 1588564642L, 279077807L, 2094967340L, 1136276005L, 2029853763L), rows = data.frame(
+          "sigLevel" = c("<0.05", "<0.05", "default", "[0.05,1)", "default", "<0.05", "[0.05,1)", "[0.05,1)", "default", "default", "[0.05,1)", "<0.05", "<0.05", "default", "[0.05,1)", "<0", "0", "default", "default", "default"),
+          "alternative" = c("one.sided", "two.sided", "one.sided", "default", "two.sided", "default", "two.sided", "default", "one.sided", "two.sided", "one.sided", "one.sided", "two.sided", "default", "one.sided", "default", "default", "default", "default", "default"),
+          "strict" = c("false", "default", "default", "true", "true", "false", "false", "default", "true", "false", "default", "true", "false", "default", "true", "default", "default", "default", "default", "default"),
+          "nullOddsRatio" = c("default", ">=1", "(0,1)", ">=1", "default", "(0,1)", "(0,1)", "default", ">=1", "(0,1)", ">=1", "default", ">=1", "default", "(0,1)", "default", "default", "<0", "0", "default"),
+          "errbound" = c("0", "(0,1)", "default", "0", "(0,1)", "default", "(0,1)", "default", "default", "0", "0", "(0,1)", "default", "(0,1)", "default", "default", "default", "default", "default", "<0"),
+          "tsmethod" = c("default", "minlike", "blaker", "blaker", "central", "central", "default", "minlike", "default", "minlike", "central", "blaker", "blaker", "default", "minlike", "default", "default", "default", "default", "default"),
           check.names = FALSE, stringsAsFactors = FALSE)),
-      "1351003" = list(tuples = 150L, seeds = c(737764954L, 16744150L, 1309366698L, 1083662237L, 1462145927L, 1347529394L, 1266921053L, 1349255292L, 663697141L, 581535491L, 59002801L, 204815602L, 265910996L, 2681988L, 386414885L, 1693057534L, 723173963L, 845504227L, 1028931620L, 50991221L), rows = data.frame(
-          "sigLevel" = c("[0.05,1)", "default", "<0.05", "[0.05,1)", "<0.05", "default", "default", "<0.05", "default", "[0.05,1)", "<0.05", "<0.05", "[0.05,1)", "default", "<0.05", "[0.05,1)", "[0.05,1)", "<=0", "default", "default"),
-          "alternative" = c("two.sided", "default", "two.sided", "default", "one.sided", "one.sided", "two.sided", "default", "one.sided", "default", "two.sided", "one.sided", "one.sided", "two.sided", "two.sided", "default", "default", "default", "default", "default"),
-          "strict" = c("true", "false", "false", "default", "default", "true", "default", "true", "false", "false", "true", "default", "true", "default", "default", "true", "false", "default", "default", "default"),
-          "nullOddsRatio" = c(">=1", ">=1", "(0,1)", "default", "(0,1)", "default", "(0,1)", "(0,1)", ">=1", "default", "default", ">=1", "(0,1)", "default", ">=1", ">=1", ">=1", "default", "<=0", "default"),
-          "errbound" = c("0", "default", "(0,1)", "(0,1)", "0", "default", "default", "default", "(0,1)", "0", "(0,1)", "0", "default", "0", "(0,1)", "0", "default", "default", "default", "<0"),
-          "tsmethod" = c("central", "default", "blaker", "minlike", "default", "blaker", "minlike", "central", "central", "blaker", "default", "minlike", "default", "central", "blaker", "minlike", "minlike", "default", "default", "default"),
+      "1351003" = list(tuples = 150L, seeds = c(737764954L, 16744150L, 1309366698L, 1083662237L, 1462145927L, 1347529394L, 1266921053L, 1349255292L, 663697141L, 581535491L, 59002801L, 204815602L, 265910996L, 2681988L, 386414885L, 1693057534L, 723173963L, 845504227L, 1028931620L, 50991221L, 760776208L, 1839074169L), rows = data.frame(
+          "sigLevel" = c("[0.05,1)", "default", "<0.05", "[0.05,1)", "<0.05", "default", "default", "<0.05", "default", "[0.05,1)", "<0.05", "<0.05", "[0.05,1)", "default", "<0.05", "[0.05,1)", "[0.05,1)", "<0", "0", "default", "default", "default"),
+          "alternative" = c("two.sided", "default", "two.sided", "default", "one.sided", "one.sided", "two.sided", "default", "one.sided", "default", "two.sided", "one.sided", "one.sided", "two.sided", "two.sided", "default", "default", "default", "default", "default", "default", "default"),
+          "strict" = c("true", "false", "false", "default", "default", "true", "default", "true", "false", "false", "true", "default", "true", "default", "default", "true", "false", "default", "default", "default", "default", "default"),
+          "nullOddsRatio" = c(">=1", ">=1", "(0,1)", "default", "(0,1)", "default", "(0,1)", "(0,1)", ">=1", "default", "default", ">=1", "(0,1)", "default", ">=1", ">=1", ">=1", "default", "default", "<0", "0", "default"),
+          "errbound" = c("0", "default", "(0,1)", "(0,1)", "0", "default", "default", "default", "(0,1)", "0", "(0,1)", "0", "default", "0", "(0,1)", "0", "default", "default", "default", "default", "default", "<0"),
+          "tsmethod" = c("central", "default", "blaker", "minlike", "default", "blaker", "minlike", "central", "central", "blaker", "default", "minlike", "default", "central", "blaker", "minlike", "minlike", "default", "default", "default", "default", "default"),
           check.names = FALSE, stringsAsFactors = FALSE)))))
 # ---- end fuzz-array ----
 

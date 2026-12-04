@@ -1,0 +1,10 @@
+RR UM.FS default beta -0.713901502972 tau2 0.271136064358 se 0.169082809726 | tight beta -0.713783498849 tau2 0.271030484711 se 0.169038651175 | 7.6 s 4.4 s
+RR UM.RS default beta -0.731302032867 tau2 0.297171587737 se 0.17547713471 | tight beta -0.731302475433 tau2 0.297173280964 se 0.175477525155 | 3.7 s 7.3 s
+OR UM.FS default beta -0.745010616621 tau2 0.294891000126 se 0.1755678902 | tight beta -0.745000039282 tau2 0.29488550877 se 0.175552954865 | 5.0 s 3.8 s
+OR UM.RS default beta -0.761584037496 tau2 0.319835501725 se 0.181464504098 | tight beta -0.761580417686 tau2 0.319837788171 se 0.181464870065 | 3.7 s 6.6 s
+There were 50 or more warnings (use warnings() to see the first 50)
+Warning message:
+The use of this 'measure' is experimental - treat results with caution. 
+Warning message:
+The use of this 'measure' is experimental - treat results with caution. 
+PLN default beta -4.95323398842 tau2 1.25823661749 | tight beta -4.95322948223 tau2 1.25824064206

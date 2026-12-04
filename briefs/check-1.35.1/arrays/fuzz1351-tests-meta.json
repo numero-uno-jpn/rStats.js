@@ -1,0 +1,205 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-tests-meta.R (1.35.1 P1, third part): metafor's rma.uni (every estimator with PMM, GENQ and GENQM of 1.35.0, user weights, moderators as a vector or a formula), confint.rma (extra factors fit: the estimator of the fit, weighted: with user weights), robust (adjust; clubSandwich only FALSE, the package is not in the reference image; extra factor fit: plain, weights, a moderator, DL), rma.glmm (every measure with RR, RD, PLN and PR of 1.35.0; extra factors shape: default the cells or non-events, sizes the group sizes; cells: zero a third of the studies without events) and escalc (extra factor form: the measure and its data, default PLN with xi and ni; cells as rma.glmm).",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003
+ ],
+ "functions": {
+  "rma": {
+   "export": "rma",
+   "factors": [
+    "method",
+    "test",
+    "level",
+    "weights",
+    "mods",
+    "intercept",
+    "@na",
+    "@ties",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier",
+    "@weights0",
+    "@weightsExtreme",
+    "@weightsFrac"
+   ],
+   "custom": [
+    "weights",
+    "mods"
+   ]
+  },
+  "confint.rma": {
+   "export": "confintRma",
+   "factors": [
+    "type",
+    "level",
+    "fit",
+    "weighted",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "extra": {
+    "fit": [
+     "default",
+     "GENQ",
+     "GENQM",
+     "PMM",
+     "DL"
+    ],
+    "weighted": [
+     "default",
+     "yes"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "fit": "default",
+      "@scaleHuge": "yes"
+     },
+     "reason": "metafor's Fisher scoring (REML, ML, EB) runs out of 1.2 GB on estimates of 1e100 and above with variances of 1e200 and above (killed, exit 137; DL, PM, PMM, GENQ and HS are not: experiments/check1351-meta-rmamem1.R): nothing to compare with"
+    }
+   ]
+  },
+  "robust": {
+   "export": "robustRma",
+   "factors": [
+    "adjust",
+    "clubSandwich",
+    "fit",
+    "@na",
+    "@ties",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "levels": {
+    "clubSandwich": [
+     "false"
+    ]
+   },
+   "extra": {
+    "fit": [
+     "default",
+     "weights",
+     "mods",
+     "DL"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "fit": "default",
+      "@scaleHuge": "yes"
+     },
+     "reason": "metafor's Fisher scoring (REML, ML, EB) runs out of 1.2 GB on estimates of 1e100 and above with variances of 1e200 and above (killed, exit 137; DL, PM, PMM, GENQ and HS are not: experiments/check1351-meta-rmamem1.R): nothing to compare with (the fits default, weights and mods are REML)"
+    },
+    {
+     "levels": {
+      "fit": "weights",
+      "@scaleHuge": "yes"
+     },
+     "reason": "metafor's Fisher scoring (REML, ML, EB) runs out of 1.2 GB on estimates of 1e100 and above with variances of 1e200 and above (killed, exit 137; DL, PM, PMM, GENQ and HS are not: experiments/check1351-meta-rmamem1.R): nothing to compare with (the fits default, weights and mods are REML)"
+    },
+    {
+     "levels": {
+      "fit": "mods",
+      "@scaleHuge": "yes"
+     },
+     "reason": "metafor's Fisher scoring (REML, ML, EB) runs out of 1.2 GB on estimates of 1e100 and above with variances of 1e200 and above (killed, exit 137; DL, PM, PMM, GENQ and HS are not: experiments/check1351-meta-rmamem1.R): nothing to compare with (the fits default, weights and mods are REML)"
+    }
+   ]
+  },
+  "rma.glmm": {
+   "export": "rmaGlmm",
+   "factors": [
+    "measure",
+    "model",
+    "method",
+    "test",
+    "level",
+    "nAGQ",
+    "coding",
+    "cor",
+    "add",
+    "to",
+    "drop00",
+    "intercept",
+    "mods",
+    "btt",
+    "shape",
+    "cells",
+    "@na",
+    "@constant",
+    "@smallN"
+   ],
+   "custom": [
+    "mods",
+    "btt"
+   ],
+   "extra": {
+    "shape": [
+     "default",
+     "sizes"
+    ],
+    "cells": [
+     "default",
+     "zero"
+    ]
+   }
+  },
+  "escalc": {
+   "export": "escalc",
+   "factors": [
+    "add",
+    "to",
+    "drop00",
+    "form",
+    "cells",
+    "@na",
+    "@constant",
+    "@smallN"
+   ],
+   "extra": {
+    "form": [
+     "default",
+     "PLN.mi",
+     "PR.ni",
+     "PR.mi",
+     "PLO.mi",
+     "OR",
+     "RR",
+     "RD",
+     "PETO",
+     "IRR",
+     "IRD",
+     "IRLN",
+     "MD",
+     "SMD",
+     "ZCOR"
+    ],
+    "cells": [
+     "default",
+     "zero"
+    ]
+   }
+  }
+ }
+}

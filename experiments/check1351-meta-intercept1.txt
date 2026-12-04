@@ -1,0 +1,6 @@
+rma.uni: p 1 beta -0.714532348365101 tau2 0.313243325980895 warnings: Must either include an intercept and/or moderators in the model.
+Coerced an intercept into the model.
+Warning message:
+Must either include an intercept and/or moderators in the model.
+Coerced an intercept into the model. 
+rma.glmm EE: p 1 beta -0.477255427907878

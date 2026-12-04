@@ -11,7 +11,8 @@
 //              of string or number literals (booleans left out; the abbreviations in fn-map.json "aliases" folded)
 //   axes       the kinds of input of section 2 (AXES below) that apply to the function (APPLIES below)
 //
-// The cases: every experiment of test/fixtures/fuzz135.json and of test/fixtures/fuzz1351/*.json (or .json.gz); with
+// The cases: every experiment of test/fixtures/fuzz135.json and of test/fixtures/fuzz1351/*.json (or .json.gz; the
+// largeN cases of <area>-large.json.gz added to their experiments); with
 // --from-experiments also experiments/fuzz1351-<area>.json (not yet in a fixture; the smoke test left out), and each
 // --extra file. A case's `fn` (R's name) goes to an export by briefs/check-1.35.1/fn-map.json, else by R's name in the
 // index when exactly one export has it; an unknown `fn` is an error. A case reaches its export ("direct") and the
@@ -168,7 +169,15 @@ function experiments({ fromExperiments = false, extra = [] } = {}) {
   };
   group(`${root}test/fixtures/fuzz135.json`);
   const dir = `${root}test/fixtures/fuzz1351`;
-  if (existsSync(dir)) for (const f of readdirSync(dir).sort()) if (/\.json(\.gz)?$/.test(f)) group(`${dir}/${f}`);
+  if (existsSync(dir)) {
+    const files = readdirSync(dir).sort();
+    for (const f of files) if (/\.json(\.gz)?$/.test(f) && !/-large\.json\.gz$/.test(f)) group(`${dir}/${f}`);
+    // the largeN cases that oracle/fuzz1351.R keeps apart in <area>-large.json.gz: added to their experiment's cases
+    for (const f of files) {
+      if (!/-large\.json\.gz$/.test(f)) continue;
+      for (const [name, e] of Object.entries(readJson(`${dir}/${f}`).experiments)) out.set(name, [...(out.get(name) ?? []), ...e.cases]);
+    }
+  }
   if (fromExperiments) {
     for (const f of readdirSync(`${root}experiments`).sort()) {
       if (/^fuzz1351-.*\.json$/.test(f) && !/^fuzz1351-smoke/.test(f) && !/-shrink\d+\.json$/.test(f)) add(f.replace(/\.json$/, ""), readJson(`${root}experiments/${f}`));

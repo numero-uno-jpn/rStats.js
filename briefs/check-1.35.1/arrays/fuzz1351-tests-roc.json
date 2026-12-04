@@ -123,6 +123,13 @@
             "design": "unpaired"
           },
           "reason": "the direction is given to the curves of the paired design only"
+        },
+        {
+          "levels": {
+            "paired": "true",
+            "design": "unpaired"
+          },
+          "reason": "pROC and rStats.js refuse a paired test of unpaired curves: rows of it were errors only"
         }
       ]
     },

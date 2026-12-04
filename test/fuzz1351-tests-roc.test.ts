@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { diagnosticTests, multiclassRoc, roc, rocTest, smoothRoc, type DiagnosticMeasure } from "../src/entries/tests.js";
 import { runif, setSeed } from "../src/entries/distributions.js";
 import { venkatramanUnpaired } from "../src/htest/rocVenkatraman.js";
-import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import type { Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz1351-tests-roc";
@@ -86,7 +86,8 @@ const CALLS: Record<string, FuzzCall> = {
         statistic: t.statistic as number,
         p: t.pValue,
         // (pROC's bootstrap parameter is c(boot.n, boot.stratified))
-        ...(t.parameter === undefined ? {} : { parameter: t.parameterName === "boot.n" ? [t.parameter as number, (t as { bootStratified?: boolean }).bootStratified === false ? 0 : 1] : (t.parameter as number) }),
+        // (Venkatraman's parameter is boot.n alone: 1.35.1 P1 part 3, the cases that reached it)
+        ...(t.parameter === undefined ? {} : { parameter: t.parameterName === "boot.n" && !t.method.startsWith("Venkatraman") ? [t.parameter as number, (t as { bootStratified?: boolean }).bootStratified === false ? 0 : 1] : (t.parameter as number) }),
         ...(t.confInt === undefined ? {} : { conf: t.confInt as number[] }),
         estimate: t.estimate,
         method: t.method,
@@ -108,6 +109,24 @@ const CALLS: Record<string, FuzzCall> = {
   },
 };
 
+/** Whether the case's rStats.js call throws with a message matching `re` */
+function rocTestThrows(c: FuzzCase, re: RegExp): boolean {
+  try {
+    CALLS["roc.test"]!.call(c.input, camelOptions(c.opts));
+    return false;
+  } catch (e) {
+    return re.test((e as Error).message);
+  }
+}
+/** The case's rStats.js result passes `test` (false when it throws) */
+function rocTestThrowsOr(c: FuzzCase, test: (t: Fields) => boolean): boolean {
+  try {
+    return test(CALLS["roc.test"]!.call(c.input, camelOptions(c.opts)));
+  } catch {
+    return false;
+  }
+}
+
 const KNOWN: KnownFuzz[] = [
   {
     fn: "smooth",
@@ -119,10 +138,42 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => nums(c.input.table).some((v) => !Number.isInteger(v)) || (c.opts.method === "jeffreys" && nums(c.input.table).includes(0)),
     reason: "D0502: non-integer counts are an error in rStats.js (epiR uses them); Jeffreys' interval is 0 at x = 0 and 1 at x = n (epiR: the beta quantiles there)",
   },
+  // UNRESOLVED-roc-1 of P1 part 2 (missing values, constant or 1e-300 data, a negative sensitivity, partial AUCs with the
+  // bootstrap and specificity methods), narrowed in part 3 to these four:
   {
     fn: "roc.test",
-    when: (c) => c.factors?.["@na"] === "yes" || c.factors?.["@constant"] === "yes" || c.factors?.["@scaleTiny"] === "yes" || c.opts.sensitivity !== undefined && Number(c.opts.sensitivity) < 0 || (c.opts["partial.auc"] !== undefined && c.opts.method !== "delong" && c.opts.method !== undefined),
-    reason: "UNRESOLVED-roc-1 (P1, not examined): roc.test with a missing value, constant or 1e-300 data (R NaN where rStats.js gives 0 / 0.5 or stops), a negative sensitivity (pROC switches to the bootstrap), and partial AUCs with the bootstrap and specificity methods (the estimates 0.02 against R's 0.5)",
+    when: (c) => c.r.error === undefined && nums((c.r.value as Fields).p)[0] !== nums((c.r.value as Fields).p)[0] && (c.opts.paired === false || c.input.response === undefined) && rocTestThrowsOr(c, (t) => t.statistic === 0),
+    reason: "D0501: the unpaired DeLong test of two curves whose variances are both 0 (constant data, data of 1e-300 swamped by the offset) gives D = 0 and p-value 1 (one-sided 0.5); pROC NaN",
+  },
+  {
+    fn: "roc.test",
+    when: (c) => c.r.error === undefined && rocTestThrows(c, /needs at least 2 controls and 2 cases/),
+    reason: "D0501: DeLong's test and the stratified bootstrap need at least two controls and two cases (here after a missing value of a small sample); pROC NA or NaN",
+  },
+  {
+    fn: "roc.test",
+    when: (c) => c.input.response === undefined && c.opts["partial.auc"] !== undefined,
+    reason: "NEW-roc-4 (design): rocTest of two curves applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects re-uses each curve's own AUC (its reuse.auc = TRUE, the default: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054; DeLong's test runs)",
+  },
+  {
+    fn: "roc.test",
+    when: (c) => c.r.error === undefined && rocTestThrows(c, /Partial AUC correction not defined/),
+    reason: "D0501: McClish's correction of a partial AUC below the diagonal is an error (pROC: NA with its warning)",
+  },
+  {
+    fn: "roc.test",
+    when: (c) => c.opts.method === undefined && c.opts["partial.auc"] === undefined && String((c.r.value as Fields | undefined)?.method ?? "").startsWith("Bootstrap"),
+    reason: "D0501: pROC switches to the bootstrap silently for curves of different directions (direction auto); rStats.js uses DeLong's test unless method is given",
+  },
+  {
+    fn: "roc.test",
+    when: (c) => c.input.response === undefined && / paired ROC/.test(String((c.r.value as Fields | undefined)?.method ?? "")),
+    reason: "D0501: a curve of the { controls, cases } form is never paired with another (pROC pairs two curves of identical constant data and runs the paired Venkatraman test)",
+  },
+  {
+    fn: "roc.test",
+    when: (c) => c.opts.method === "venkatraman" && c.input.response !== undefined && (c.factors?.["@scaleHuge"] === "yes" || c.factors?.["@scaleTiny"] === "yes"),
+    reason: "UNRESOLVED-roc-5 (P1 part 3, not examined): Venkatraman's tests (paired, and unpaired on the paired design) of data at 1e300 or 1e-300 (with ties or a missing value): the permutation count differs by one in 50 (p 0.52 against R's 0.5, 0.46 against 0.48)",
   },
   {
     fn: "smooth",

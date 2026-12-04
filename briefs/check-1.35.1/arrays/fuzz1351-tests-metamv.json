@@ -1,0 +1,5020 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-tests-metamv.R (1.35.1 P1, third part): metafor's rma.mv with the structures of 1.35.0 (CAR, SPEXP, SPGAU, SPLIN, SPRAT, SPSPH, GEN) and the others, R and Rscale, dist and sparse, the components fixed or estimated (extra factors model: default ~ 1 | study, none, inner, spatial, R, two; dist: default, euclidean, maximum, manhattan, matrix), and vcalc (extra factors design: default, obs, type, obstype, time, grp, grptime, grptime2, all, rvars; sub: subgroups; w: the group sizes w1 and w2). Not varied here: gamma2, phi, btt, slab and the control (left for P3).",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003
+ ],
+ "functions": {
+  "rma.mv": {
+   "export": "rmaMv",
+   "factors": [
+    "struct",
+    "Rscale",
+    "sparse",
+    "method",
+    "test",
+    "dfs",
+    "level",
+    "mods",
+    "intercept",
+    "sigma2",
+    "tau2",
+    "rho",
+    "R",
+    "model",
+    "dist",
+    "@na",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "custom": [
+    "R",
+    "mods",
+    "dfs",
+    "sigma2"
+   ],
+   "levels": {
+    "struct": [
+     "AR",
+     "CAR",
+     "CS",
+     "DIAG",
+     "GEN",
+     "HAR",
+     "HCS",
+     "ID",
+     "SPEXP",
+     "SPGAU",
+     "SPLIN",
+     "SPRAT",
+     "SPSPH",
+     "UN"
+    ],
+    "tau2": [
+     "<0",
+     "0",
+     "(0,1)",
+     ">=1"
+    ],
+    "rho": [
+     "<0",
+     "0",
+     "(0,1)",
+     ">=1"
+    ]
+   },
+   "extra": {
+    "model": [
+     "default",
+     "none",
+     "inner",
+     "spatial",
+     "R",
+     "two"
+    ],
+    "dist": [
+     "default",
+     "euclidean",
+     "maximum",
+     "manhattan",
+     "matrix"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "model": "default"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "model": "none"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "model": "R"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "model": "two"
+     },
+     "reason": "struct is the structure of an ~ inner | outer term (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "model": "inner"
+     },
+     "reason": "the spatial structures take coordinates (model spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "model": "inner"
+     },
+     "reason": "the spatial structures take coordinates (model spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "model": "inner"
+     },
+     "reason": "the spatial structures take coordinates (model spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "model": "inner"
+     },
+     "reason": "the spatial structures take coordinates (model spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "model": "inner"
+     },
+     "reason": "the spatial structures take coordinates (model spatial)"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "struct": "default",
+      "model": "spatial"
+     },
+     "reason": "the coordinates of model spatial take a spatial structure"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "model": "default"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "model": "none"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "model": "inner"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "model": "R"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "model": "two"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "model": "default"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "model": "none"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "model": "inner"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "model": "R"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "model": "two"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "model": "default"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "model": "none"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "model": "inner"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "model": "R"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "model": "two"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "model": "default"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "model": "none"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "model": "inner"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "model": "R"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "model": "two"
+     },
+     "reason": "dist is for the spatial structures"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "model": "default"
+     },
+     "reason": "R is the correlation matrix of the species of model R"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "model": "none"
+     },
+     "reason": "R is the correlation matrix of the species of model R"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "model": "inner"
+     },
+     "reason": "R is the correlation matrix of the species of model R"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "model": "spatial"
+     },
+     "reason": "R is the correlation matrix of the species of model R"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "model": "two"
+     },
+     "reason": "R is the correlation matrix of the species of model R"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "model": "R"
+     },
+     "reason": "model R is the term with a known correlation matrix"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "model": "default"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "model": "none"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "model": "inner"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "model": "spatial"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "model": "two"
+     },
+     "reason": "Rscale scales the matrix R (model R)"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "model": "none"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "model": "inner"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "model": "spatial"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "model": "none"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "model": "inner"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "model": "spatial"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "model": "none"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "model": "inner"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "model": "spatial"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "model": "none"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "model": "inner"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "model": "spatial"
+     },
+     "reason": "sigma2 is the variance of ~ 1 | g terms (models default, R and two)"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "model": "default"
+     },
+     "reason": "a vector of sigma2 is for the two terms of model two"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "model": "R"
+     },
+     "reason": "a vector of sigma2 is for the two terms of model two"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "model": "two"
+     },
+     "reason": "model two has two sigma2 (given: 0.05 and estimated)"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "model": "two"
+     },
+     "reason": "model two has two sigma2 (given: 0.05 and estimated)"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "model": "two"
+     },
+     "reason": "model two has two sigma2 (given: 0.05 and estimated)"
+    },
+    {
+     "levels": {
+      "tau2": "0",
+      "model": "default"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": "0",
+      "model": "none"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": "0",
+      "model": "R"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": "0",
+      "model": "two"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": "(0,1)",
+      "model": "default"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": "(0,1)",
+      "model": "none"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": "(0,1)",
+      "model": "R"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": "(0,1)",
+      "model": "two"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": ">=1",
+      "model": "default"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": ">=1",
+      "model": "none"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": ">=1",
+      "model": "R"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "tau2": ">=1",
+      "model": "two"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "model": "default"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "model": "none"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "model": "R"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "model": "two"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "model": "default"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "model": "none"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "model": "R"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "model": "two"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "model": "default"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "model": "none"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "model": "R"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "model": "two"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": ">=1",
+      "model": "default"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": ">=1",
+      "model": "none"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": ">=1",
+      "model": "R"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "rho": ">=1",
+      "model": "two"
+     },
+     "reason": "tau2 and rho belong to ~ inner | outer terms (models inner and spatial)"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPEXP",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPGAU",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPLIN",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPRAT",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "SPSPH",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "AR",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CAR",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "CS",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "DIAG",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "GEN",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HAR",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "HCS",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "ID",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "UN",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "default",
+      "dist": "euclidean"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "default",
+      "dist": "maximum"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "default",
+      "dist": "manhattan"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "struct": "default",
+      "dist": "matrix"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "euclidean",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "maximum",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "manhattan",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "R": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "sigma2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "sigma2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "sigma2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "dist": "matrix",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "given",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "cor"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "cor0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "cov0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "none"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "2"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "3"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "true"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "R": "default",
+      "Rscale": "false"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cor0",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "cov0",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "none",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "0",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "1",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "2",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "3",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "true",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "sigma2": "given"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "Rscale": "false",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "0",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "(0,1)",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": ">=1",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "tau2": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "tau2": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "tau2": ">=1"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "rho": "<0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "rho": "0"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "rho": "(0,1)"
+     },
+     "reason": "no model allows both"
+    },
+    {
+     "levels": {
+      "sigma2": "given",
+      "rho": ">=1"
+     },
+     "reason": "no model allows both"
+    }
+   ]
+  },
+  "vcalc": {
+   "export": "vcalc",
+   "factors": [
+    "rho",
+    "phi",
+    "checkpd",
+    "design",
+    "sub",
+    "w",
+    "@na",
+    "@constant",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2"
+   ],
+   "levels": {
+    "rho": [
+     "<0",
+     "0",
+     "(0,1)",
+     ">=1",
+     "given"
+    ]
+   },
+   "custom": [
+    "rho"
+   ],
+   "extra": {
+    "design": [
+     "default",
+     "obs",
+     "type",
+     "obstype",
+     "time",
+     "grp",
+     "grptime",
+     "grptime2",
+     "all",
+     "rvars"
+    ],
+    "sub": [
+     "default",
+     "yes"
+    ],
+    "w": [
+     "default",
+     "yes"
+    ]
+   },
+   "forbidden": [
+    {
+     "levels": {
+      "rho": "<0",
+      "design": "default"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "design": "default"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "design": "default"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "default"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "default"
+     },
+     "reason": "rho as [within, between] needs obs and type"
+    },
+    {
+     "levels": {
+      "phi": "<0",
+      "design": "default"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "0",
+      "design": "default"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "(0,1)",
+      "design": "default"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "w": "yes",
+      "design": "default"
+     },
+     "reason": "w1 and w2 are the sizes of the groups grp1 and grp2"
+    },
+    {
+     "levels": {
+      "rho": "default",
+      "design": "obs"
+     },
+     "reason": "obs and type need rho"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "obs"
+     },
+     "reason": "rho as [within, between] needs obs and type"
+    },
+    {
+     "levels": {
+      "phi": "<0",
+      "design": "obs"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "0",
+      "design": "obs"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "(0,1)",
+      "design": "obs"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "w": "yes",
+      "design": "obs"
+     },
+     "reason": "w1 and w2 are the sizes of the groups grp1 and grp2"
+    },
+    {
+     "levels": {
+      "rho": "default",
+      "design": "type"
+     },
+     "reason": "obs and type need rho"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "type"
+     },
+     "reason": "rho as [within, between] needs obs and type"
+    },
+    {
+     "levels": {
+      "phi": "<0",
+      "design": "type"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "0",
+      "design": "type"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "(0,1)",
+      "design": "type"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "w": "yes",
+      "design": "type"
+     },
+     "reason": "w1 and w2 are the sizes of the groups grp1 and grp2"
+    },
+    {
+     "levels": {
+      "rho": "default",
+      "design": "obstype"
+     },
+     "reason": "obs and type need rho"
+    },
+    {
+     "levels": {
+      "phi": "<0",
+      "design": "obstype"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "0",
+      "design": "obstype"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "(0,1)",
+      "design": "obstype"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "w": "yes",
+      "design": "obstype"
+     },
+     "reason": "w1 and w2 are the sizes of the groups grp1 and grp2"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "design": "time"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "design": "time"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "design": "time"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "time"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "time"
+     },
+     "reason": "rho as [within, between] needs obs and type"
+    },
+    {
+     "levels": {
+      "phi": "default",
+      "design": "time"
+     },
+     "reason": "time1 needs phi"
+    },
+    {
+     "levels": {
+      "w": "yes",
+      "design": "time"
+     },
+     "reason": "w1 and w2 are the sizes of the groups grp1 and grp2"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "design": "grp"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "design": "grp"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "design": "grp"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "grp"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "grp"
+     },
+     "reason": "rho as [within, between] needs obs and type"
+    },
+    {
+     "levels": {
+      "phi": "<0",
+      "design": "grp"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "0",
+      "design": "grp"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "(0,1)",
+      "design": "grp"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "design": "grptime"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "design": "grptime"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "design": "grptime"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "grptime"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "grptime"
+     },
+     "reason": "rho as [within, between] needs obs and type"
+    },
+    {
+     "levels": {
+      "phi": "default",
+      "design": "grptime"
+     },
+     "reason": "time1 needs phi"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "design": "grptime2"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "design": "grptime2"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "design": "grptime2"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "grptime2"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "grptime2"
+     },
+     "reason": "rho as [within, between] needs obs and type"
+    },
+    {
+     "levels": {
+      "phi": "default",
+      "design": "grptime2"
+     },
+     "reason": "time1 needs phi"
+    },
+    {
+     "levels": {
+      "rho": "default",
+      "design": "all"
+     },
+     "reason": "obs and type need rho"
+    },
+    {
+     "levels": {
+      "phi": "default",
+      "design": "all"
+     },
+     "reason": "time1 needs phi"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "design": "rvars"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "design": "rvars"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "design": "rvars"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "rvars"
+     },
+     "reason": "rho is the correlation of obs or type"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "design": "rvars"
+     },
+     "reason": "rho as [within, between] needs obs and type"
+    },
+    {
+     "levels": {
+      "phi": "<0",
+      "design": "rvars"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "0",
+      "design": "rvars"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "phi": "(0,1)",
+      "design": "rvars"
+     },
+     "reason": "phi is the autocorrelation of time1"
+    },
+    {
+     "levels": {
+      "w": "yes",
+      "design": "rvars"
+     },
+     "reason": "w1 and w2 are the sizes of the groups grp1 and grp2"
+    },
+    {
+     "levels": {
+      "rho": "<0",
+      "w": "yes",
+      "phi": "default"
+     },
+     "reason": "no design allows the three"
+    },
+    {
+     "levels": {
+      "rho": "0",
+      "w": "yes",
+      "phi": "default"
+     },
+     "reason": "no design allows the three"
+    },
+    {
+     "levels": {
+      "rho": "(0,1)",
+      "w": "yes",
+      "phi": "default"
+     },
+     "reason": "no design allows the three"
+    },
+    {
+     "levels": {
+      "rho": "given",
+      "w": "yes",
+      "phi": "default"
+     },
+     "reason": "no design allows the three"
+    }
+   ]
+  }
+ }
+}

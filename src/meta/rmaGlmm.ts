@@ -14,7 +14,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { glm, glmSummary } from "../models/glm.js";
 import { glmer } from "../models/glmer.js";
-import { buildDesign, escalc, withFormula, type ModeratorMatrix } from "../models/metaAnalysis.js";
+import { buildDesign, escalc, metaforLevel, withFormula, type ModeratorMatrix } from "../models/metaAnalysis.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { optim } from "../optim/optim.js";
@@ -78,19 +78,19 @@ export interface RmaGlmmOptions {
   mods?: MatrixInput | readonly number[] | string | ModeratorMatrix;
   /** The data frame that the formula of `mods` refers to. */
   data?: DataFrame;
-  /** Whether the model has an intercept (default true). */
+  /** Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor). */
   intercept?: boolean;
   /** The model type for OR and IRR (default "UM.FS"). */
   model?: RmaGlmmModel;
   /** "ML" (random effects, default) or "EE" (equal effects). */
   method?: "ML" | "EE";
-  /** The coding of the group in the random part of UM.FS and UM.RS: 1/2 (default: +-1/2), 1 or 0. */
+  /** The coding of the group in the random part of UM.FS and UM.RS: 1/2 (default: +-1/2), 1 or 0 (other values are an error, as metafor). */
   coding?: number;
   /** UM.RS: correlated random study and group effects (default false). */
   cor?: boolean;
   /** The tests and intervals of the coefficients: "z" (normal) or "t" (default "z"). */
   test?: "z" | "t";
-  /** Confidence level in percent (default 95). */
+  /** Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
   /** The 1-based positions of the coefficients of the omnibus test (default: all but the intercept). */
   btt?: readonly number[];
@@ -339,11 +339,15 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   if ((measure === "RR" || measure === "RD") && (type === "CM.EL" || type === "CM.AL")) throw new RangeError("Cannot use this measure with model='CM.EL' or model='CM.AL'.");
   const method = options.method ?? "ML";
   if (method !== "ML" && method !== "EE") throw new RangeError("Unknown 'method' specified (ML or EE).");
-  const level = options.level ?? 95, test = options.test ?? "z";
+  const level = metaforLevel(options.level ?? 95), test = options.test ?? "z";
   const coding = options.coding ?? 0.5;
+  // metafor's codings only (1.35.1: other numbers were taken)
+  if (coding !== 0.5 && coding !== 1 && coding !== 0) throw new RangeError("Unknown 'coding' option specified.");
   const nAGQ = options.nAGQ ?? 7;
   const Pall0 = prepare(options);
   if (experimental) Pall0.warnings.unshift("The use of this 'measure' is experimental - treat results with caution.");
+  // (metafor's first warning: 1.35.1)
+  if (options.model !== undefined && !["OR", "IRR", "RR", "RD"].includes(measure)) Pall0.warnings.unshift("Argument 'model' not relevant for this outcome measure.");
   // the moderators other than the intercept less a large common value and divided by a power of two (exact) for the
   // fits, the coefficients and their covariance mapped back (moderators near 1e+-200 or with 1e8 added made the fits
   // singular: log 7)

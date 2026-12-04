@@ -102,6 +102,11 @@ const KNOWN: KnownFuzz[] = [
   })),
   {
     fn: "powerPaired2x2",
+    when: (c) => Number(c.opts["sig.level"]) < 0 || Number(c.opts.nullOddsRatio) === 0,
+    reason: "D0401 (new item, 1.35.1 P1 third part: the levels \"<0\" and \"0\" of the factors file): a negative sig.level and a null odds ratio of 0 are an error in rStats.js; exact2x2 returns the power 0 for sig.level -1, and a power for nullOddsRatio 0 (a null proportion of 0 among the discordant pairs; nullOddsRatio -1 is its error)",
+  },
+  {
+    fn: "powerPaired2x2",
     when: (c) => c.opts.errbound === 0,
     reason: "D0663: exact2x2's value with errbound = 0 is not the exact power; rStats.js computes it exactly",
   },
@@ -109,7 +114,12 @@ const KNOWN: KnownFuzz[] = [
     fn: "powerPaired2x2",
     when: (c) => {
       const e = Number(c.opts.errbound ?? 1e-6);
-      const mine = powerPaired2x2(n1(c.input.pb), n1(c.input.pc), n1(c.input.npairs), camelOptions(c.opts)).power;
+      let mine: number;
+      try {
+        mine = powerPaired2x2(n1(c.input.pb), n1(c.input.pc), n1(c.input.npairs), camelOptions(c.opts)).power;
+      } catch {
+        return false;
+      }
       return e > 0 && Math.abs(mine - rNum(c, "power")) <= e;
     },
     reason: "D0663: a positive errbound leaves out tails of the number of discordant pairs whose probability is at most errbound, in R and in rStats.js in their own ways: the two are within errbound",

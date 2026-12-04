@@ -124,13 +124,25 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "crr",
-    when: (c) => c.r.error === undefined && c.opts.cengroup !== undefined && Number(c.opts.maxiter ?? 10) >= 10,
+    when: (c) => c.r.error === undefined && c.opts.cengroup !== undefined && (c.r.value as Record<string, unknown>).converged === true,
     reason: "D0644: with cengroup the variance counts every failure in each group's censoring term (cmprsk only the group's own)",
   },
   {
     fn: "crr",
-    when: (c) => c.r.error === undefined && (Number(c.opts.maxiter ?? 10) < 10 || at(c, "@ties", "yes") || at(c, "@na", "yes")),
-    reason: "UNRESOLVED-surv-1 (P1, not examined): crr differs by 1e-4 to 1e-1 in the coefficients, log-likelihoods and variance with few iterations (maxiter 2), tied times at extreme scales, or a missing time",
+    when: (c) => c.opts.maxiter !== undefined && Number(c.opts.maxiter) < 0,
+    reason: "D0401 (new item, 1.35.1 P1 part 3: the level \"<0\" of maxiter): a negative maxiter is an error in rStats.js; cmprsk returns the starting values",
+  },
+  {
+    fn: "crr",
+    when: (c) => c.r.error === undefined && (c.r.value as Record<string, unknown>).converged === false && c.opts.cengroup !== undefined,
+    reason: "UNRESOLVED-surv-6 (P1 part 3, not examined): cengroup with a fit that has not converged (maxiter 2): the iterates differ by 1e-1 (with cengroup the information differs, D0644, so the Newton steps differ too: the likely cause, not checked)",
+  },
+  {
+    fn: "crr",
+    when: (c) =>
+      c.r.error === undefined &&
+      ((at(c, "@outlier", "yes") && (at(c, "@ties", "yes") || at(c, "@na", "yes") || at(c, "@scaleTiny", "yes"))) || (at(c, "@ties", "yes") && at(c, "@scaleHuge", "yes"))),
+    reason: "UNRESOLVED-surv-1 (narrowed in P1 part 3 by scripts/fuzz-shrink.mjs: cases 302, 311, 358 need an outlying time with ties, a missing time or the scale 1e-300, or ties at the scale 1e300; maxiter 2 is not needed; ties alone, without censoring or with censorings tied to failures, agree to all digits: experiments/check1351-surv-crrties1.R, -crrties2.R): crr differs by 1e-4 to 1e-1 in the coefficients, log-likelihoods and variance",
   },
   ...(["span", "lambda"] as const).map((k) => ({
     fn: "survivalROC",
@@ -144,8 +156,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "survivalROC",
-    when: (c) => c.opts["cut.values"] !== undefined,
-    reason: "UNRESOLVED-surv-2 (P1, not examined): with cut.values given, TP and FP at some cut values differ (by 0.1; NaN where the marker has NA)",
+    when: (c) => c.r.error === undefined && c.opts["cut.values"] !== undefined && c.opts.method === "KM" && (c.opts.lambda !== undefined || c.opts.span !== undefined) && Number(c.opts.predictTime) < 1,
+    reason: "UNRESOLVED-surv-2 (narrowed in P1 part 3: the cut values are now recorded to all digits, which removed the rest): cut.values given with method KM, a span or lambda and the prediction time 0.5 (before most events): R's survival at 0.5 is 0.8 where no time is below 0.5 and its TP at -Inf 1, rStats.js 1 and NaN",
   },
 ];
 

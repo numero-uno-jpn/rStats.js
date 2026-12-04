@@ -68,7 +68,9 @@ describe("rmaGlmm: no warnings of its inner glm fits, as R's rma.glmm (experimen
       const r = R.fits[`${name} ${model} ${method}`];
       if (r === undefined || r.error !== undefined) continue; // (single groups: UM.FS only; R's CM.EL ML failed for orZero)
       const seen = handled(() => {
-        const f = rmaGlmm({ ...o, model, method });
+        // (R's single groups were fitted without model: experiments/check134-meta2-b.R; with it metafor warns that the
+        // argument is not relevant, as rStats.js from 1.35.1)
+        const f = rmaGlmm({ ...o, ...(o.measure === "OR" || o.measure === "IRR" ? { model } : {}), method });
         expect(f.warnings, `${name} ${model} ${method}`).toEqual(r.warnings);
         expect(Math.abs(f.beta[0]! - [r.beta].flat()[0]), `${name} ${model} ${method}`).toBeLessThan(1e-4); // (R's optimisers stop short of the maximum)
       });

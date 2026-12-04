@@ -83,6 +83,102 @@
         "alpha": "*"
       },
       "reason": "failureFlag is not numDEpi's in R (exempt above)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "adjust": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@na": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@ties": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@constant": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@smallN": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@largeN": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@scaleHuge": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@scaleTiny": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@pow2": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@offset": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@outlier": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@optionsCombined": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
     }
   ]
 }

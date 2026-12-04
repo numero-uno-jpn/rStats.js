@@ -12,7 +12,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1, qt1 } from "../distributions/t.js";
-import type { RmaResult } from "../models/metaAnalysis.js";
+import { metaforLevel, type RmaResult } from "../models/metaAnalysis.js";
 import { levelText } from "../internal/levels.js";
 import { reported } from "../internal/warnings.js";
 import { symmetricEigen } from "../random/mvrnorm.js";
@@ -327,7 +327,7 @@ export interface PredictRmaMvOptions {
   tau2Levels?: readonly (number | string)[];
   /** As tau2Levels, for the second term's gamma^2. */
   gamma2Levels?: readonly (number | string)[];
-  /** Confidence level in percent (default: the fit's). */
+  /** Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
   /** Cluster-robust predictions from {@link robustRma}'s covariance. */
   robust?: RobustRmaResult;
@@ -369,7 +369,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
 } {
   checkOptions(options, PREDICT_RMA_MV_KEYS, "predictRmaMv"); // generated: option-keys.mjs
   const m = rmaMvModel(fit);
-  const level = options.level ?? fit.level;
+  const level = metaforLevel(options.level ?? fit.level);
   const vb = options.robust?.vb ?? fit.vb, beta = options.robust?.beta ?? fit.beta;
   const p = fit.p, hasInt = m.icol === 0;
   let rows: number[][];

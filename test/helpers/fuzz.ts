@@ -106,19 +106,45 @@ const NO_ORACLE = new Set(["fuzz1351-smoke"]);
 /** The area of a fuzz1351 experiment: the word after "fuzz1351-" ("fuzz1351-tests-power" is in tests) */
 export const fuzz1351Area = (experiment: string): string => experiment.slice("fuzz1351-".length).split("-")[0]!;
 
+/** A JSON file, gzip-compressed when its name ends in .gz */
+const readJsonFile = (path: URL): unknown => JSON.parse(path.pathname.endsWith(".gz") ? gunzipSync(readFileSync(path)).toString("utf8") : readFileSync(path, "utf8"));
+
+/**
+ * The experiments of an area's fixture in `dir` (a directory URL ending in "/"): <area>.json (or <area>.json.gz) with
+ * the cases of the axis largeN of <area>-large.json.gz put back where the experiment wrote them (oracle/fuzz1351.R
+ * keeps them apart, with their 0-based positions `at`, briefs/check-1.35.1.ja.md section 4)
+ */
+export function readFuzz1351Area(dir: URL, area: string): Record<string, { cases: FuzzCase[] }> {
+  const base = new URL(`${area}.json`, dir);
+  const experiments = (readJsonFile(existsSync(base) ? base : new URL(`${area}.json.gz`, dir)) as { experiments: Record<string, { cases: FuzzCase[] }> }).experiments;
+  const largeFile = new URL(`${area}-large.json.gz`, dir);
+  if (!existsSync(largeFile)) return experiments;
+  const large = (readJsonFile(largeFile) as { experiments: Record<string, { at: number[]; cases: FuzzCase[] }> }).experiments;
+  for (const [name, part] of Object.entries(large)) {
+    const e = experiments[name];
+    if (e === undefined) throw new Error(`${area}-large.json.gz has ${name}, which ${area}.json lacks (oracle/fuzz1351.R)`);
+    const all: FuzzCase[] = new Array<FuzzCase>(e.cases.length + part.cases.length);
+    part.at.forEach((p, j) => {
+      all[p] = part.cases[j]!;
+    });
+    let k = 0;
+    for (let i = 0; i < all.length; i++) if (all[i] === undefined) all[i] = e.cases[k++]!;
+    if (k !== e.cases.length) throw new Error(`${area}-large.json.gz: the positions of ${name} do not fit its cases`);
+    experiments[name] = { ...e, cases: all };
+  }
+  return experiments;
+}
+
 const areas = new Map<string, Record<string, unknown>>();
 /**
  * The output of a fuzz1351 experiment from the file of its area, test/fixtures/fuzz1351/<area>.json (or .json.gz,
- * read with zlib), written by oracle/fuzz1351.R
+ * read with zlib) and its largeN cases from <area>-large.json.gz, written by oracle/fuzz1351.R
  */
 function fuzz1351R(experiment: string): unknown {
   const area = fuzz1351Area(experiment);
   let fixture = areas.get(area);
   if (fixture === undefined) {
-    const base = new URL(`../fixtures/fuzz1351/${area}.json`, import.meta.url);
-    const gz = new URL(`../fixtures/fuzz1351/${area}.json.gz`, import.meta.url);
-    const text = existsSync(base) ? readFileSync(base, "utf8") : gunzipSync(readFileSync(gz)).toString("utf8");
-    fixture = (JSON.parse(text) as { experiments: Record<string, unknown> }).experiments;
+    fixture = readFuzz1351Area(new URL("../fixtures/fuzz1351/", import.meta.url), area);
     areas.set(area, fixture);
   }
   if (!(experiment in fixture)) throw new Error(`experiment ${experiment} is not in test/fixtures/fuzz1351/${area}.json (oracle/fuzz1351.R)`);

@@ -370,6 +370,9 @@ fz_cover("survivalROC", function(row) {
     list(cut = num(r$cut.values), TP = num(r$TP), FP = num(r$FP), auc = num(r$AUC), survival = num(r$Survival))
   })
   oo <- c(list(predictTime = pt), o)
+  # (the cut values to all digits: toJSON prints a number with 15 significant digits, which moved the cuts off the
+  # markers at the scales 1e±300, 2^-20 and with the offset; 1.35.1 P1 part 3)
+  if (!is.null(oo$cut.values)) oo$cut.values <- num(oo$cut.values)
   add_case("survivalROC", list(time = num(tm), status = num(st), marker = num(mk)), oo, val, fz_axes(row, oo))
 })
 

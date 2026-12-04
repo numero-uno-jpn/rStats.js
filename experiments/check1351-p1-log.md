@@ -103,3 +103,83 @@
     given.
 21. ci.coords: pROC is killed at 1200m on constant data (best threshold, then given thresholds too): the axis constant left out of ci.coords's array, exempt.json gives the reason.
 22. ci.coords left out of fuzz1351-tests-roc for now: also killed on a row with two values after the axes (small sample, ties, NA, tiny scale, offset, best.policy "stop", bootN 200); the cause not examined (memory of pROC). Its factors file entry is edited; the array spec has it no longer.
+
+## P1, third part (2026-12-04, on 82939697)
+
+23. The fixtures: oracle/fuzz1351.R writes the cases of the axis largeN of each area to `<area>-large.json.gz` (gzip;
+    per experiment the cases and their 0-based positions `at`), the rest to `<area>.json` as before; an experiment
+    without such a case is written as it came. test/helpers/fuzz.ts `readFuzz1351Area` puts them back in place,
+    scripts/fuzz-coverage.mjs adds them to their experiments (it read the files in name order and would have replaced
+    tests.json's cases by those of tests-large.json.gz). Checked on the six tests outputs in a temporary oracle
+    directory (R 72 s): 3.7 MB + 0.8 MB gz for 7.5 MB, the six read back equal (toEqual) to the outputs.
+24. The levels "<=0" (range [null, 0), so 0 itself fell in no level: bootTTOST's R, rocTest's and ciCoords' bootN,
+    smoothRoc's bw, bootTTOST's alpha, powerPaired2x2's sig.level and nullOddsRatio) split into "<0" (rep -1) and "0"
+    (eq 0), both error levels: one more error row per factor. The arrays of pilot, boottost and roc made again (the
+    rows changed throughout, so the experiments ran again). pilot: two new error rows differ: exact2x2 gives the power 0
+    for sig.level -1 and a power for nullOddsRatio 0 (-1 is its error), rStats.js stops: D0401 (new item).
+25. escalc and rmaGlmm: the data keys are factors of the coverage; the pairs (and the triples of escalc's group) that no
+    form of the data has (ai with xi, ai given without bi or n1i, measure IRR with ai, ...) are forbidden in the factors
+    file (generated from the forms), the arrays vary an extra factor form/shape instead. rmaGlmm's absent measure is an
+    error level (rma.glmm needs one).
+26. experiments/check1351-meta-glmm1.R: rma.glmm's ML fits (glmer) stop 1e-4 from the optimum by default; with
+    glmerCtrl bobyqa rhoend 1e-12 and glmCtrl epsilon 1e-14 the estimates come within 4e-6 of rStats.js's, the UM.FS
+    standard errors 5e-5, UM.RS's 4e-3 (glmer's Hessian at its stopping point: D0874). 4 to 8 s per fit (emulated).
+27. experiments/check1351-roc-cicoords1.R (each case in a process of its own, 1.2 GB): ci.coords on constant data at a
+    given threshold and at the best one ("stop" and "random"), data an offset 1e8 makes constant at the scale 1e-300,
+    a small sample with ties and NA: none runs out of memory (0.02 to 0.65 s). The P1 kills are not these; ci.coords now
+    has an experiment of its own (fuzz1351-tests-cicoords) whose rows write their number to stderr.
+28. crr (UNRESOLVED-surv-1) shrunk with scripts/fuzz-shrink.mjs on cases 302, 311, 358 (one R run each): maxiter 2 is
+    not needed; an outlying time with ties, a missing time or the scale 1e-300, or ties at 1e300 are. Ties alone agree to
+    all digits, without censoring (check1351-surv-crrties1.R: R's loglik is Breslow's) and with censorings tied to
+    failures (-crrties2.R: R's weights are G(t-)/G(T_j-), rStats.js the same). The narrowed known difference let three
+    kinds through: maxiter -1 (cmprsk returns the start, rStats.js stops: D0401), cengroup on a converged fit with
+    maxiter 2 (D0644, now "R converged" instead of "maxiter >= 10"), cengroup on a fit that has not converged
+    (UNRESOLVED-surv-6).
+29. survivalROC with cut.values (UNRESOLVED-surv-2): the experiment's slip. toJSON writes a number of `opts` with 15
+    significant digits, so at the scales 1e±300, 2^-20 and with the offset the recorded cuts were off the markers R had
+    cut at. The cuts are now recorded with num().
+30. ci.coords (its own experiment): 79 cases in 142 s, nothing killed. rStats.js lacked pROC's warning "ci.coords() of a
+    ROC curve with AUC == 1 is always a null interval and can be misleading.": added. ret was read as numbers by
+    camelOptions (its strings): the input carries it too. Known: D0501 (a stratified bootstrap with one control or
+    case; a non-stratified replicate without a class), D1068 ("omit" misaligned by pROC; "random" with the exact ties);
+    UNRESOLVED-cicoords-1 (given thresholds, non-stratified: pROC keeps the replicates without a class silently).
+31. fuzz1351-tests-meta was killed at 1.2 GB on rma's row 10 (REML, scale 1e150). check1351-meta-rmamem1.R (one case per
+    process): REML at 1e100, 1e120 and 1e150 killed even without weights or moderators; 1e50 and DL at 1e150 run in
+    0.2 s. Rows 1 to 9 had GENQ, PM, HS and PMM at 1e150 without trouble. The factors file forbids default/REML/ML/EB
+    with the scale 1e150 (R gives nothing); confint.rma's REML fit likewise; robust has a DL fit for that scale.
+32. fuzz1351-tests-agree: R aborted (segfault in mcr's mc.paba inside mc.bootstrap) on mcreg row 28 of seed 1351001
+    (PaBa, nested bootstrap 50 x 10, n of 2 to 5, offset then 1e300, 2^-20) and the container then spun at 100 % CPU
+    (killed by hand). check1351-agree-mcrcrash1.R (4 points; 1, 1e300, near 1e308; analytical and nested bootstrap):
+    no crash. Passing-Bablok (the default and PaBa) with a resampling interval on 2 to 5 points is forbidden with that
+    reason; every row now writes its factors to stderr.
+33. The second agree run aborted again (segfault in mc.paba, "memory not mapped") on row 51: PaBa with the default
+    bootstrap, n of 8 to 50, the offset 1e8 then the scale 1e300 (and 2^-20 not applied: one scale), an outlier. Rows 28
+    and 51 share the offset with 1e300 (data near 1e308), not the small sample: the forbidden PaBa x resampling x smallN
+    was the wrong guess and is replaced by @offset x @scaleHuge for mcreg.
+34. My slip: while two of my runs were going (the meta rerun and agree) I killed the container that had been running 3
+    minutes taking it for the hung agree; it was the meta rerun (agree's R had exited by itself). Earlier (10:15) I
+    killed a container 7290d3265f7d that was probably the other agent's. Since then: a container is mine only if one of
+    my docker clients started it at that time.
+35. metafor's level: values below 1 are proportions (0.5 to 1) or alphas (misc-options); rStats.js took them as
+    percentages (0.99 gave a 0.99 % interval in rma.mv). metaforLevel converts them in every metafor function.
+    intercept = FALSE without moderators: metafor coerces the intercept with a warning (rma.mv in the experiment;
+    rma.uni and rma.glmm in check1351-meta-intercept1.R); rStats.js stopped (rma) or fitted no coefficient (rma.mv).
+    rma.mv's dfs of one number: metafor uses it for every coefficient. All three fixed.
+36. ci.coords: the AUC = 1 warning added; D0501/D1068 known; roc: Venkatraman's parameter is boot.n alone (the test's
+    mapping), UNRESOLVED-roc-1 narrowed to D0501 (four of its rules), NEW-roc-4 (pROC's reuse.auc), UNRESOLVED-roc-5
+    (Venkatraman at 1e±300); the R-error combinations of roc.test forbidden and roc run again (373 s).
+37. metamv: R records sigma2..phi as 0 for terms the model lacks; only the terms of f$withS/withG/withH recorded. vcalc's
+    shared condition 1/sqrt(w_i w_j) (R's V, which is also asymmetric in the last bit); rma.mv's NA warning with the count;
+    a single rho of a structure without one ignored (range still checked: R's "Specified value(s) of rho must be in
+    [-1,1]."). rvars with subgroups: R gives V where every cluster of two rows is split, but stops on the fixture's
+    subgroups (rvSub): a rule by cluster size broke that test, reverted, left unresolved.
+38. meta: R's REML/ML/EB at 1e100 and above and every rma.uni of 10000 studies (DL, with or without weights) run out of
+    1.2 GB; the largeN cases of rma, confint.rma, robust and rma.glmm dropped (escalc's kept). rmaGlmm: coding other than
+    0, 1/2, 1 now metafor's error; metafor's "Argument 'model' not relevant for this outcome measure." added (the earlier
+    test resultWarnings134c passed model to single groups where its R call had none: aligned). Adding "Some yi/vi values
+    are NA." on every NA estimate broke that test (drop00's NA estimates give none in R): reverted, unresolved.
+39. agree: largeN mcreg (PaBaLarge forms 5e7 slopes) and ICC (psych) ran out of memory: mcreg's largeN is Deming, ICC's
+    dropped. ICC.tight takes only lmer (the error rows of alpha are compared in ICC). The error rows keep the default
+    bootstrap without rng.seed (R's session stream): known as not a difference.
+40. metaforLevel had been put inside option-keys' generated block of metaAnalysis.ts (test/unknownOptions failed): moved
+    after its end marker.

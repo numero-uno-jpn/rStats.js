@@ -6,7 +6,8 @@
 # an experiment does not source() the shared part (scripts/r-experiment-check.mjs refuses it), so each is run here as
 # it was run then, the shared part and the experiment as one script (x86_64 R 4.6.2, LANGUAGE=en), each in a process
 # of its own. Its output, one JSON document, goes unchanged under "experiments" into the file of its area (the word
-# after "fuzz1351-"). The sample fuzz1351-smoke has no fixture (its test reads its output).
+# after "fuzz1351-"), except the cases of the axis largeN, which go to <area>-large.json.gz (see split_large below).
+# The sample fuzz1351-smoke has no fixture (its test reads its output).
 NAMES <- sub("^_(.*)\\.R$", "\\1", sort(list.files("/oracle", pattern = "^_fuzz1351-.*\\.R$")))
 NAMES <- NAMES[!NAMES %in% c("fuzz1351-lib", "fuzz1351-smoke")]
 rscript <- file.path(R.home("bin"), "Rscript")
@@ -28,24 +29,54 @@ pk <- c("jsonlite", "TOSTER", "pROC", "clinfun", "powerSurvEpi", "epiR", "surviv
   "metafor", "lme4", "emmeans")
 packages <- vapply(pk, function(p) as.character(packageVersion(p)), "")
 tj <- function(x) jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA)
+# The cases of the axis largeN (one per function, some hundreds of KB each: briefs/check-1.35.1.ja.md section 4, the
+# owner's decision of 2026-12-04) go to a gzip file of their own, /out/fuzz1351/<area>-large.json.gz, the experiment's
+# entry there holding those cases and their 0-based positions among all its cases (`at`), so that test/helpers/fuzz.ts
+# puts them back in the order the experiment wrote them; the other cases stay in <area>.json, not compressed (so that
+# git shows their differences). An experiment with no largeN case is written as it came; one with such cases is
+# parsed and written again without them (the same JSON values: lists stay arrays, the numbers are strings).
+is_large <- function(case) "largeN" %in% unlist(case$axes)
+tjd <- function(x) jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA, null = "null", na = "string")
+split_large <- function(doc) {
+  if (!grepl('"largeN"', doc, fixed = TRUE)) return(list(main = doc, large = NULL))
+  d <- jsonlite::fromJSON(doc, simplifyVector = FALSE)
+  big <- vapply(d$cases, is_large, NA)
+  if (!any(big)) return(list(main = doc, large = NULL))
+  large <- list(at = I(which(big) - 1L), cases = d$cases[big])
+  d$cases <- d$cases[!big]
+  list(main = as.character(tjd(d)), large = as.character(tjd(large)))
+}
+header <- function(name, nms) c(
+  "{",
+  sprintf('  "function": %s,', tj(name)),
+  sprintf('  "r_version": %s,', tj(R.version.string)),
+  sprintf('  "arch": %s,', tj(R.version$arch)),
+  sprintf('  "packages": %s,', tj(as.list(packages))),
+  sprintf('  "generated": %s,', tj(format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"))),
+  sprintf('  "sources": %s,', tj(as.list(setNames(paste0("experiments/", nms, ".R"), nms)))),
+  '  "experiments": {'
+)
+body <- function(nms, texts) {
+  parts <- vapply(seq_along(nms), function(i) sprintf("    %s: %s", as.character(tj(nms[i])), texts[[i]]), "")
+  c(paste0(parts, c(rep(",", length(parts) - 1), "")), "  }", "}")
+}
 dir.create("/out/fuzz1351", showWarnings = FALSE)
 for (area in unique(vapply(NAMES, area_of, ""))) {
   nms <- NAMES[vapply(NAMES, area_of, "") == area]
-  parts <- vapply(nms, function(nm) sprintf("    %s: %s", as.character(tj(nm)), docs_of[[nm]]), "")
-  lines <- c(
-    "{",
-    sprintf('  "function": %s,', tj(paste0("fuzz1351-", area))),
-    sprintf('  "r_version": %s,', tj(R.version.string)),
-    sprintf('  "arch": %s,', tj(R.version$arch)),
-    sprintf('  "packages": %s,', tj(as.list(packages))),
-    sprintf('  "generated": %s,', tj(format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"))),
-    sprintf('  "sources": %s,', tj(as.list(setNames(paste0("experiments/", nms, ".R"), nms)))),
-    '  "experiments": {',
-    paste0(parts, c(rep(",", length(parts) - 1), "")),
-    "  }",
-    "}"
-  )
+  split <- lapply(nms, function(nm) split_large(docs_of[[nm]]))
   out <- sprintf("/out/fuzz1351/%s.json", area)
-  writeLines(lines, out)
+  writeLines(c(header(paste0("fuzz1351-", area), nms), body(nms, lapply(split, `[[`, "main"))), out)
   cat(sprintf("fuzz1351-%s: %d experiments -> %s (%s)\n", area, length(nms), out, R.version.string))
+  has <- !vapply(split, function(s) is.null(s$large), NA)
+  gz <- sprintf("/out/fuzz1351/%s-large.json.gz", area)
+  if (any(has)) {
+    con <- gzfile(gz, "w")
+    writeLines(c(header(paste0("fuzz1351-", area, "-large"), nms[has]), body(nms[has], lapply(split[has], `[[`, "large"))), con)
+    close(con)
+    cat(sprintf("fuzz1351-%s: the largeN cases of %d experiments -> %s\n", area, sum(has), gz))
+  } else if (file.exists(gz)) {
+    # (a file of an earlier run whose cases are gone would be merged into the new ones)
+    unlink(gz)
+    cat(sprintf("fuzz1351-%s: no largeN case; %s removed\n", area, gz))
+  }
 }

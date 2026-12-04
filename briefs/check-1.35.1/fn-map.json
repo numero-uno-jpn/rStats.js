@@ -118,6 +118,8 @@
 
     "loglin": { "export": "loglin", "options": { "fit": null } },
     "factanal": { "export": "factanal", "options": { "factors": null } },
-    "coxph": { "export": "coxph", "options": { "conf.int": "confLevel" } }
+    "coxph": { "export": "coxph", "options": { "conf.int": "confLevel" } },
+    "mcreg": { "export": "mcreg", "options": { "NBins": "nBins" } },
+    "ICC.tight": { "export": "ICC" }
   }
 }

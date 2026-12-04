@@ -128,7 +128,10 @@ export function vcalc(vi: readonly number[], options: VcalcOptions): VcalcResult
     if (g1 !== undefined && g2 !== undefined) {
       // the contrasts g1 - g2: the covariance of the condition means shared (with the signs), over the product of the
       // contrasts' standard deviations (1 / w the variance of a condition mean)
-      const cov = (g1[i] === g1[j] ? 1 / w1[i]! : 0) + (g2[i] === g2[j] ? 1 / w2[i]! : 0) - (g1[i] === g2[j] ? 1 / w1[i]! : 0) - (g2[i] === g1[j] ? 1 / w2[i]! : 0);
+      // a condition shared by rows i and j counts 1 / sqrt(w_i w_j) (the rows' own sizes of it), as metafor (1.35.1: 1 / w_i,
+      // so V was not symmetric where the rows gave different sizes; fuzz1351-tests-metamv: R's V to 1e-16)
+      const sh = (a: number, b: number): number => 1 / Math.sqrt(a) / Math.sqrt(b);
+      const cov = (g1[i] === g1[j] ? sh(w1[i]!, w1[j]!) : 0) + (g2[i] === g2[j] ? sh(w2[i]!, w2[j]!) : 0) - (g1[i] === g2[j] ? sh(w1[i]!, w2[j]!) : 0) - (g2[i] === g1[j] ? sh(w2[i]!, w1[j]!) : 0);
       const va = 1 / w1[i]! + 1 / w2[i]!, vb = 1 / w1[j]! + 1 / w2[j]!;
       // (each square root apart, 1.35.0: va vb underflowed for weights near 1e200)
       r *= cov / Math.sqrt(va) / Math.sqrt(vb);

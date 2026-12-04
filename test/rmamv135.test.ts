@@ -239,8 +239,8 @@ describe("CAR, the spatial structures and GEN (experiment 2)", () => {
       const yna = pd.yi.map((v: number, i: number) => (pd.g[i] === "C" ? NaN : v));
       const g = rmaMv(yna, pd.vi, { random: "~ 1 | g", R: { g: C2 }, Rscale: sc, data: pd, sigma2: 0.05 });
       exact(g, O[`probeNA_${sc}`], `NA ${sc}`);
-      // R's first warning (its second is "3 rows with NAs omitted ...", rStats.js's "Rows with NAs omitted ...")
-      expect(g.warnings[0]).toBe(O[`probeNA_${sc}`].warnings[0]);
+      // R's warnings (the second "3 rows with NAs omitted ...": rStats.js's from 1.35.1)
+      expect(g.warnings).toEqual([O[`probeNA_${sc}`].warnings].flat());
     }
   });
 });
