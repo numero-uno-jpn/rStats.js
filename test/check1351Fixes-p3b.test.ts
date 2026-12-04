@@ -2,7 +2,7 @@
 // comparisons with R on covering arrays (test/fuzz1351-regression-*.test.ts). R's values: experiments/check1351-p3b-*.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loglm, nls, nlsVcov, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull } from "../src/entries/regression.js";
+import { loglm, nls, nlsVcov, polr, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull } from "../src/entries/regression.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -186,5 +186,94 @@ describe("rq's predictions and summary (BUG-reg-4, BUG-reg-5, experiments/check1
     const s = rqSummary(fit, { iid: true });
     close(s.coefficients.flatMap((c) => [c.estimate, c.lower!, c.upper!]), num(r.summary), 1e-6);
     expect(() => rqSummary(fit, { iid: false })).toThrow(/iid = false is not supported/);
+  });
+});
+
+describe("rq's fitted values with weights 0 (BUG-reg-6, experiments/check1351-p3b-fixes6.R)", () => {
+  const r = json("check1351-p3b-fixes6.json") as Record<string, unknown>;
+  const d = r.data as Record<string, unknown>;
+  const data = { y: num(d.y), x1: num(d.x1), w: num(d.w) };
+
+  it("keeps the rows of weight 0 in the fitted values and residuals (they were left out)", () => {
+    const fit = rq("y ~ x1", data, { weights: "w" });
+    close(Object.values(fit.coefficients) as number[], num(r.coefficients), 1e-9);
+    close(fit.fittedValues as number[], num(r.fitted), 1e-9);
+    // (a residual of 0 is rounding in both: compared absolutely on the scale of the response)
+    const closeAbs = (a: readonly number[], b: readonly number[]): void => {
+      expect(a.length).toBe(b.length);
+      a.forEach((x, i) => expect(Math.abs(x - b[i]!), `[${i}] ${x} vs ${b[i]}`).toBeLessThanOrEqual(1e-9 * Math.max(1, Math.abs(b[i]!))));
+    };
+    closeAbs(fit.residuals as number[], num(r.residuals));
+    const two = rq("y ~ x1", data, { weights: "w", tau: [0.25, 0.75] });
+    // R's matrix is rows by tau (column major); rStats.js's one array per tau
+    close((two.fittedValues as number[][]).flat(), num(r.fitted2), 1e-9);
+    closeAbs((two.residuals as number[][]).flat(), num(r.residuals2));
+  });
+});
+
+describe("rq and its summaries on degenerate data (experiments/check1351-p3b-fixes7.R)", () => {
+  const r = json("check1351-p3b-fixes7.json") as Record<string, Record<string, unknown>>;
+  const frame = (v: unknown): { y: number[]; x1: number[]; g: string[] } => {
+    const d = v as Record<string, unknown>;
+    return { y: num(d.y), x1: num(d.x1), g: d.g as string[] };
+  };
+  // R's rho carries the rounding of residuals of 1e8 (n eps 1e8 = 7e-7): rStats.js's minimum is R's within it
+  const rounding = 32 * 1e8 * Number.EPSILON * 4;
+
+  it("reaches the minimum on a response far from 0 (1e8 + y; the interior point stopped short by eps 1e8)", () => {
+    const off = r.offset!;
+    for (const method of ["fn", "br"] as const) {
+      for (const eps of method === "fn" ? [1e-12, 1e-10] : [1e-12]) {
+        const f = rq("y ~ x1 + g", frame(off.data), { tau: [0.25, 0.5, 0.75], method, eps });
+        const rho = num((off[method] as Record<string, unknown>).rho);
+        (f.rho as number[]).forEach((v, k) => expect(Math.abs(v - rho[k]!), `${method} eps ${eps} tau ${k}`).toBeLessThanOrEqual(rounding));
+      }
+    }
+  });
+
+  it("solves tied data on which the simplex cycled (\"quantile regression vertex walk cycled\")", () => {
+    const f = rq("y ~ x1 + g", frame(r.tied!.data));
+    close([f.rho as number], num(r.tied!.rho), 1e-12);
+    // few rows: every rank interval is unbounded (R's -+.Machine$double.xmax)
+    const s = rqSummary(f, { se: "rank" });
+    expect(s.coefficients.every((c) => c.lower === -Infinity && c.upper === Infinity)).toBe(true);
+    expect(num(r.tied!.rank).filter((_, i) => i % 3 !== 0).every((v) => Math.abs(v) === Number.MAX_VALUE)).toBe(true);
+  });
+
+  it("gives the rank intervals of few rows: unbounded, or the estimate where the statistic is past the critical value at once", () => {
+    const f = rq("y ~ x1 + g", frame(r.few!.data));
+    const values = (level: number): number[] => rqSummary(f, { se: "rank", level }).coefficients.flatMap((c) => [c.estimate, c.lower!, c.upper!]);
+    const rValues = (k: string): number[] => num(r.few![k]).map((v) => (Math.abs(v) === Number.MAX_VALUE ? Math.sign(v) * Infinity : v));
+    for (const [level, k] of [[0.5, "level5"], [0.9, "level9"]] as const) {
+      values(level).forEach((v, i) => {
+        const e = rValues(k)[i]!;
+        if (!Number.isFinite(e)) expect(v, `${k}[${i}]`).toBe(e);
+        else expect(Math.abs(v - e), `${k}[${i}] ${v} vs ${e}`).toBeLessThanOrEqual(1e-9 * Math.abs(e));
+      });
+    }
+  });
+
+  it("takes the nid bandwidth of level 0.95 whatever the level (BUG-reg-7: the level changed it)", () => {
+    const nid = r.nid!;
+    const d = nid.data as Record<string, unknown>;
+    const f = rq("y ~ x1", { y: num(d.y), x1: num(d.x1) });
+    for (const level of [undefined, 0.9]) {
+      const s = rqSummary(f, { se: "nid", ...(level === undefined ? {} : { level }) });
+      close(s.coefficients.map((c) => c.stdError), num(level === undefined ? nid.se : nid.se10), 1e-6);
+    }
+    const p = rqPredictInterval(f, { x1: num(nid.newdata) }, { interval: "confidence", level: 0.9 });
+    close(p.lower as number[], num(nid.lower90), 1e-6);
+    close(p.upper as number[], num(nid.upper90), 1e-6);
+  });
+});
+
+describe("polr on many rows (experiments/fuzz1351-regression-ordinal.R, the case of polr with largeN)", () => {
+  it("accepts a Newton step whose objective rose by its rounding only (2000 rows: 'score did not converge')", () => {
+    const cases = (json("fuzz1351-regression-ordinal.json") as { cases: { fn: string; axes?: string[]; input: Record<string, unknown>; r: { value: Record<string, unknown> } }[] }).cases;
+    const c = cases.find((k) => k.fn === "polr" && k.axes?.includes("largeN"))!;
+    const f = polr("y ~ x1 + g", { y: c.input.y as string[], x1: num(c.input.x1), g: c.input.g as string[] });
+    close(Object.values(f.coefficients), num(c.r.value.coefficients), 1e-6);
+    close(Object.values(f.zeta), num(c.r.value.zeta), 1e-6);
+    close([f.deviance], num(c.r.value.deviance), 1e-9);
   });
 });

@@ -273,3 +273,97 @@ loglm の説明、LoglmOptions.start、RqSummaryOptions.iid (nls の変更は内
 - rq の 21 種類 (5 節) と 4 つ目の種、順序・多項の仕分け全部 (6 節)、未着手: gee (6)、glmnet (4)、tobit・betareg (7)、BTm・countsToBinomial・qvcalc・worstErrors (5)、mle (4)、aov の道具 (7)。
 - 差異 DB: NEW-reg-13 の追記、NEW-reg-14〜29 の本文 (英日)、D0401 への追記 (loglin の欠測、rq の特異な計画・共分散)。
 - 統合で判断: loglin (欠測はエラー) と loglm (NaN) の不揃い、BUG-reg-6 (rq の重み 0 の行)。
+
+---
+
+# P3b の続き (3 体目 p3f、2026-12-04、土台 d67d5041、docker は `p3f-*`、記録は `experiments/check1351-p3b-log.md` の 7 節から)
+
+## 8. 分位点回帰 (rq とその追従 4 関数) — 完了 (describe.skip を外した)
+
+### ケース数 (種 1351001〜04、+n は配列外)
+- `fuzz1351-regression-rq` 501 件 (383 → 501): rq 22/23/22/22 +4、summary.rq 38×4 +3、predict.rq 7/7/8/7 +3、predict.rq.interval 46/47/44/42 +3、anova.rq 9×4 +3。
+- KNOWN 外の新しい種類: 21 → 0 (1351001〜03)。4 つ目の種 1351004 で 1 (BUG-reg-7、直した) → **0** (newBySet 0/0/0/0。1351004 で初めて出た種類 9 はすべて既知)。
+- anova.rq の記録に当てはめの rho を足した (nested は両方)。R は約 2 分 (各ケースの後の gc() はそのまま)。
+
+### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p3b.test.ts` +5 件、R の値 `experiments/check1351-p3b-fixes{6,7}.{R,json}`、5 件とも直す前のソースで落ちることを確かめた)
+14. **BUG-reg-6 rq** (統合の決定どおり): 重み 0 の行を fittedValues・residuals から除いていた → モデルフレームの全行 (重み 0 も) を返す (R と同じ長さ)。当てはめは正の重みの行。**TSDoc 変更** (RqResult.fittedValues・residuals)。
+15. **rq の 0 から遠い応答**: 正規化が y / max|y| で、1e8 + y では内点法の双対間隙 (相対) が eps × 1e8 だけ手前で止まり (eps 1e-10 で rho 89.496、R 89.4725)、95 + y (刻み 1e-6) では単体法が本当の降下を丸めと見ていた → 最小二乗の当てはめを先に引く (分位点回帰は同変)。両方の方法。
+16. **rq の単体法の巡回**: 同順位・外れ値・6 行で "quantile regression vertex walk cycled" のエラー → 同じ基底に戻ったら、それまでの最良の頂点で終える (rho 127.13 は R と同じ、同じ最小の別の点)。
+17. **rqSummary の rank 区間 (少ない行)**: (a) 順位統計量がその向きで臨界値に届かない (a ∈ [0,1]^n での上界) ときは端を無限に (R は ∓.Machine$double.xmax)。以前は退化した始点で "no feasible restricted basis" のエラー。(b) 推定値のすぐ先で統計量が既に臨界値を越えるときは端を推定値に (R と同じ。以前は次の事象へ内挿)。**TSDoc 変更** (RqCoefficientSummary.lower・upper: 無限は ±Infinity、R は ±double.xmax)。
+18. **BUG-reg-7 rqSummary (nid)・rqPredictInterval (type "none")**: level で nid の帯域幅を変えていた。R の summary.rq の alpha は rank 区間だけに効き、nid は常に alpha 0.05 の帯域幅 (`experiments/check1351-p3b-rqprobe3.txt`: alpha 0.05・0.1・0.5 で標準誤差が同じ、alpha 0.05 の帯域幅のサンドイッチと一致)。predict.rq の type "none" もその共分散で、level は t 分位だけ → 0.95 に固定。**TSDoc 変更** (RqSummaryOptions.level、RqPredictOptions.level)。前の種では NEW-reg-28 (非一意で rho が同じ) に隠れていた (この KNOWN は追従の値を見ないので、統合で条件を絞るかの判断を)。
+
+### R の誤り・設計の違いと差異 DB の案 (試験の KNOWN に書いたもの)
+- **D0401 の種類** (design): tau が (0, 1) の外はエラー。R は tau 0 で下の包絡を当て、[0, 1] の外では分位点過程全体を解く (?rq)。maxit が 1 未満・小数もエラー (NEW-reg-23 に追記)。
+- **NEW-reg-30** (r-fails): 重みが他の 1e8 倍だと R の単体法は重みつきの計画を特異と判断して止まる ("Singular design matrix"。qr の相対許容 1e-7 での階数 3/4、`check1351-p3b-rqprobe1.txt`。fn は "possibly singular design" で意味のない点)。rStats.js は当てはめる。英: "With a weight 1e8 times the others R's rq (br) calls the weighted design singular and stops; rStats.js fits." / 日: 「重みが他の 1e8 倍だと R の rq (br) は重みつきの計画を特異として止まる。rStats.js は当てはめる」。
+- **NEW-reg-31** (r-fails): R の predict.rq は type "percentile" で interval なしだと R ごと落ちる (segfault)。実験では流さない。
+- **NEW-reg-32** (design): 上下限のない rank 区間は ±Infinity (R は ±.Machine$double.xmax)。試験は R の値を無限として読む (KNOWN ではなく読み替え、TSDoc に記載)。
+- **NEW-reg-33** (r-fails): 定数の応答・少ない行の rank 区間で R が "NA/NaN/Inf in foreign function call (arg 23)" で止まる。rStats.js は返す。
+- **D0999** に summary.rq の場合を追加 (非正の fis の数だけ違い、値は一致を試験で確かめる。R の丸め 1.3e-15、`rqprobe2`)。**NEW-reg-20** に predict.rq.interval を追加。
+
+### 未解明
+- **UNRESOLVED-reg-2** (2 件): 残差の自由度 1・level 0.5・退化した推定値 (定数の応答の厳密な当てはめ、同順位と外れ値) の rank 区間。R は端が推定値、rStats.js は別の所 (0.47 と R 0.26) か "no feasible restricted basis"。実験 2 回 (配列と `check1351-p3b-rqprobe4.txt`: R は level 0.5〜0.9 で係数ごとに点・有限・無限がばらばら) で R の規則が決まらない。外部の読み手への質問の候補 (ただし実用の意味は小さい)。
+
+### exempt / fn-map
+なし / なし。
+
+### 既存の試験の期待値を変えた所
+なし (rq を使う既存の試験 13 ファイル 268 件が通る: rq・regression18-*・degenerate134*・emmeans124・formula122*・resultWarnings134b・fuzz135-models・fuzz135-realdata)。
+
+## 9. 順序・多項 (polr・clm・multinom とその追従 17 関数) — 途中 (describe.skip のまま)
+
+- 種 1351001〜03 の 1001 件、種類 261。KNOWN 外の違い 806 → **751 件** (polr 94 → 38)。4 つ目の種はまだ。
+- 直した: 19. **polr の多い行**: largeN (2000 行・既定) で "ordinal regression score did not converge (max |score| = 6.6e-6)"。
+  勾配・ヘッセ行列は中心差分と一致、Newton の全歩で score は 1e-13 になるが、目的関数 (2000 項の和) が丸めで 1.3e-11 (28 ulp) 上がり、
+  許容 16 eps |value| を越えて拒まれていた → 許容を (16 + 行数) eps |value| に (score の判定はそのまま)。回帰の試験は実験のケース自身
+  (R の係数と 1e-6 以内)。直す前は落ちることを確かめた。polr を使う既存の試験 9 ファイル 242 件が通る。TSDoc の変更なし。
+- KNOWN に書いたもの (案): **NEW-reg-34** (r-inaccurate、D0985 の種類): R の polr が最大の手前で止まる (R の deviance が大きいことを試験で
+  確かめる。maxit < 1 は R の始点のまま、reltol 1e-4、x1 が 1e8 付近)。rStats.js は maxit・reltol によらず Newton で score の許容まで。
+  **NEW-reg-35** (r-fails): R の polr の始点 (応答を分けた二項 glm) が失敗して止まる ("attempt to find suitable starting values failed"・
+  "initial value in 'vmmin' is not finite")。rStats.js は累積割合から始めて当てはめる。
+- 残りの大半 (約 350 件) は offset の軸 (x1 = 1e8 + x)。R の polr は x1 を残す (警告なし、係数 1.2・閾値 1.2e8)。rStats.js の
+  estimableColumns は定数に対する残差が 1e-8 (< 1e-7) なので x1 を落とすか、収束しない。**BUG-reg-8 の候補**: polr・clm・multinom を
+  内部で中心化した列で当てはめ (尤度は x β − ζ だけによるので ζ = ζ_c + mean(x) β)、階数も中心化した列で判断する。2026-11-20 の決定
+  (定数の張る空間の列は落とす) は本当に定数の列で保つ。仕様の判断が要るので統合で。その次: smallN と定数の x1 (分離・閾値と別名)、
+  clm の maxIter 0 (R は Newton を 1 歩)、multinom の maxit < 1・decay < 0 (D0401)、predict.clm の type "class" の警告、confint の R の
+  エラー ("Cannot profile model where standard errors are NA" ほか)。粗い分類は記録 8 節。
+
+## 10. 未着手の群
+gee、glmnet、tobit・betareg、BTm ほか、mle、aov の道具は手を付けていない (要因の表・配列・実験から)。
+
+## 11. 3 体目のまとめ
+
+### 網羅 (`fuzz-coverage.mjs --no-write --from-experiments`、回帰の分野)
+- 関数 未照合 33、キー 141、値 122 (2 体目の後と同じ: rq と順序・多項は実験の出力で既に数えていた。組の未照合 41845、3 個の組 22594)。
+
+### exempt / fn-map に入れたもの
+なし / なし。`briefs/check-1.35.1/factors/regression.json` は触っていない (統合の `groupsEdited` はそのまま)。
+
+### TSDoc を変えた所 (P6 の訳と索引)
+RqResult.fittedValues・RqResult.residuals (重み 0 の行も含む)、RqCoefficientSummary.lower・upper (無限は ±Infinity)、
+RqSummaryOptions.level (nid には効かない)、RqPredictOptions.level (type "none" は t 分位だけ)。
+
+### 既存の試験の期待値を変えた所
+なし。
+
+### 試験
+- FUZZ_FROM_EXPERIMENTS=1 で fuzz1351-regression-rq (501 件、describe.skip を外した)・check1351Fixes-p3b (21 件、+6) が通る。
+  rq を使う既存の試験 13 ファイル 268 件、polr を使う既存の試験 9 ファイル 242 件 (fuzz135-models・fuzz135-realdata を含む) が通る。
+  fuzz1351-regression-ordinal は describe.skip のまま。tsc のエラー 0。
+
+### 変更したファイル (3 体目)
+- src: `src/models/rq.ts` (重み 0 の行の当てはめ値、最小二乗を引く正規化、単体法の巡回、rank 区間の無限と推定値の端、nid の帯域幅、TSDoc)、
+  `src/models/polr.ts` (newtonPolish の丸めの許容)。
+- 配列: `briefs/check-1.35.1/arrays/fuzz1351-regression-rq.json` (種 1351004)。
+- 実験: `experiments/fuzz1351-regression-rq.{R,json}` (anova.rq の rho、配列の再生成、4 種で流し直し)、写し `oracle/_fuzz1351-regression-rq.R`、
+  新 `experiments/check1351-p3b-fixes{6,7}.{R,json}`、新 `experiments/check1351-p3b-rqprobe{1,2,3,4}.{R,txt}`。
+- 試験: `test/fuzz1351-regression-rq.test.ts` (KNOWN・読み替え・describe)、`test/fuzz1351-regression-ordinal.test.ts` (polr の KNOWN 2 件、skip の注記)、
+  `test/check1351Fixes-p3b.test.ts` (+6 件)。
+- 記録: `experiments/check1351-p3b-log.md` (7・8 節)、この報告 (8〜11 節)。作業中の `test/fuzz1351-regression-zz-p3f-scratch*.test.ts` は消した。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+- regression-rq (quantreg、約 2 分、4 種になった。各ケースの後の gc() は中にある)。regression-ordinal (MASS・ordinal・nnet) は仕分けが終わってから。
+
+### 残り
+- 順序・多項の 751 件 (BUG-reg-8 の候補の判断が先)、4 つ目の種。未着手の群 (10 節)。
+- 統合で判断: NEW-reg-28 の KNOWN は追従の関数の値を見ない (BUG-reg-7 を隠していた) ので、条件を絞るか。UNRESOLVED-reg-2 を外部の読み手に聞くか。
+- 差異 DB: NEW-reg-30〜35 の本文、D0401 (rq の tau・maxit)、D0999 (summary.rq)、NEW-reg-20 (predict.rq.interval) の追記。

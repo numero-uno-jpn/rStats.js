@@ -159,3 +159,58 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
    confint functions' parm positions below 1 are errors (D0401); R's predict.clm warns "se.fit and interval set to
    FALSE for type = 'class'" (22 cases) where rStats.js is silent; most of the rest are smallN (separation),
    constant x1 (aliased with the thresholds) and offset (1e8 + x1) rows. The test is skipped (describe.skip).
+
+## 7. rq, continued (3rd agent, p3f, 2026-12-04) — done
+
+1. BUG-reg-6 fixed (the owner's choice, made by the integrator): rq's fittedValues and residuals keep the rows of
+   weight 0 (every complete row of the model frame), as R's; the fit uses the rows of positive weight (R's values
+   `check1351-p3b-fixes6.{R,json}`). NEW-reg-29's check (R's rho is the unweighted sum of the check losses) now sums
+   over every row, those of weight 0 included (it had failed on a case with a weight 0).
+2. A response far from 0: rStats.js's normalised problem divided y by max |y|, so on 1e8 + y the interior point's
+   duality gap (relative) stopped short of the minimum by about eps 1e8 (rho 89.496 for R's 89.4725, eps 1e-10), and on
+   95 + y with steps of 1e-6 the simplex took real descents for rounding (rho above R's). Fixed: y is taken about its
+   least-squares fit first (the fit is equivariant), for both methods. Existing rq tests unchanged.
+3. The simplex cycled on tied data with an outlier and 6 rows ("quantile regression vertex walk cycled"): a basis met
+   again now ends the walk at the best vertex met (rho 127.13 = R's, another point of the same minimum).
+4. Rank intervals with few rows: (a) where the rank statistic cannot reach the critical value in a direction (its bound
+   over a in [0, 1]^n) the endpoint is unbounded (R's -+.Machine$double.xmax; rStats.js -+Infinity, the test reads R's
+   as infinities: NEW-reg-32); before, a degenerate start threw "no feasible restricted basis". (b) Where T is past the
+   critical value just beyond the estimate the endpoint is the estimate (R's); before, it was interpolated towards
+   the next event. A search of every q-subset of the rows of residual 0 for a degenerate start was tried and dropped
+   (it found no dual-feasible basis on the constant case either).
+5. BUG-reg-7: R's summary.rq nid ignores alpha (`check1351-p3b-rqprobe3.txt`: the standard errors are equal for alpha
+   0.05, 0.1, 0.5 and are the sandwich of the bandwidth of alpha 0.05; case summary.rq#230 in `rqprobe2`); predict.rq
+   type "none" uses that covariance and the level for the t quantile only. rStats.js used the level for the bandwidth:
+   fixed (rqSummary nid and rqPredictInterval type "none"). It was hidden in the earlier seeds by NEW-reg-28 (nonunique
+   and the same rho: the known difference does not look at the follow-up values). Type "direct" is not R's refit at
+   tau -+ h of either level (rqprobe3), but its cases agree; not examined further.
+6. Knowns added: tau outside (0, 1) and maxit below 1 or fractional (the error levels; D0401's kind, NEW-reg-23);
+   NEW-reg-30 (R's simplex calls a design with a weight 1e8 singular: qr's rank of the weighted columns 3 of 4,
+   `rqprobe1`; fn returns a meaningless point with "possibly singular design"); NEW-reg-31 (R's predict.rq segfault,
+   not run); NEW-reg-33 (R's rank intervals of a constant response with few rows stop: "NA/NaN/Inf in foreign function
+   call (arg 23)"); D0999 for summary.rq (the count of non-positive fis, values checked equal); NEW-reg-20 extended to
+   predict.rq.interval; sameRho within the rounding of the residuals (64 n eps max|y|) besides relative 1e-9.
+   UNRESOLVED-reg-2: rank intervals at level 0.5 with one residual degree of freedom and a degenerate estimate (2
+   cases; `rqprobe4`: R's intervals at levels 0.5-0.9 are a point, finite or unbounded, coefficient by coefficient).
+7. anova.rq's record now has the rho of its fits (both fits for "nested"); seed 1351004 added (501 cases). After the
+   fixes the 4th seed brought 1 new kind (BUG-reg-7, fixed), then 0. describe.skip removed.
+
+## 8. Ordinal and multinomial, continued (p3f, 2026-12-04) — in progress
+
+1. polr on the largeN case (2000 rows, defaults) threw "ordinal regression score did not converge (max |score| =
+   6.6e-6)". The analytic gradient and Hessian agree with central differences; the full Newton step takes the score
+   to 1e-13 but the objective (a sum of 2000 terms) rose by 1.3e-11 (28 ulps), above the allowance 16 eps |value|, and
+   every shorter step was refused the same way. Fixed: the allowance is (16 + rows) eps |value| (the score test still
+   decides). Regression test from the experiment's own case (R's coefficients within 1e-6).
+2. Knowns for polr: R short of the maximum (R's deviance above rStats.js's by more than 1e-8 relative: maxit below 1
+   returns R's start, reltol 1e-4, x1 near 1e8) and R's start failing (its binomial glm). 806 -> 751 differing cases.
+3. What is left (coarse count of the 751): about 350 have x1 = 1e8 + x (the offset axis). R's polr keeps x1 there (no
+   warning, coefficient 1.2 and thresholds near 1.2e8); rStats.js's estimableColumns drops it (its residual after the
+   constant is 1e-8 of its norm, below 1e-7), or the fit fails to converge. R's rank check evidently does not compare
+   x1 with the thresholds (a constant x1 is still dropped with the warning; not settled). Proposed for P4: fit on
+   columns centred internally (the likelihood depends on x beta - zeta only, so zeta = zeta_c + mean(x) beta) in polr,
+   clm and multinom, and decide the rank on the centred columns; the decision of 2026-11-20 (a column in the span of
+   the constant is dropped) is kept for a truly constant column. Then: smallN and constant x1 (separation, aliased with
+   the thresholds), clm's maxIter 0 (R takes one Newton step), multinom's maxit below 1 and decay below 0 (D0401),
+   predict.clm's warning for type "class", confint's R errors ("Cannot profile model where standard errors are NA",
+   "need at least two non-NA values to interpolate").

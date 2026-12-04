@@ -477,7 +477,7 @@ function maxAbs(values: readonly number[]): number {
 }
 
 function newtonPolish(
-  start: readonly number[], evaluate: (theta: number[]) => PolrDerivatives, scoreTolerance: number,
+  start: readonly number[], evaluate: (theta: number[]) => PolrDerivatives, scoreTolerance: number, terms = 1,
 ): PolrDerivatives & { theta: number[] } {
   let theta = Array.from(start);
   let current = evaluate(theta);
@@ -502,7 +502,10 @@ function newtonPolish(
       // Close to the optimum, the predicted decrease can be below one ulp of the
       // total negative log likelihood. In that regime, accept a genuine score
       // reduction if the objective has not increased beyond its rounding error.
-      const roundingAllowance = 16 * Number.EPSILON * Math.max(1, Math.abs(current.value), Math.abs(trial.value));
+      // The objective is a sum of one term per row, so its rounding grows with the rows: with 2000 rows a step that
+      // took the score from 6.6e-6 to 1e-13 rose by 1.3e-11 (28 ulps) and was refused, and the fit ended in "score did
+      // not converge" (1.35.1 P4, experiments/fuzz1351-regression-ordinal.R, largeN). The score test still decides.
+      const roundingAllowance = (16 + terms) * Number.EPSILON * Math.max(1, Math.abs(current.value), Math.abs(trial.value));
       const scoreImproved = maxAbs(trial.gradient) <= 0.5 * currentScore
         && trial.value <= current.value + roundingAllowance;
       if (armijo || scoreImproved) {
@@ -719,7 +722,7 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   // no absolute floor, so that weights scaled by any constant give the same fit (found 2026-11-20: with a floor
   // of 1, weights of 1e-6 stopped the fit early and moved the coefficients by 3e-5).
   const scoreTolerance = 1e-9 * weights.reduce((sum, weight) => sum + weight, 0);
-  const polished = newtonPolish(fit.par, evaluate, scoreTolerance);
+  const polished = newtonPolish(fit.par, evaluate, scoreTolerance, y.length);
   if (maxAbs(polished.gradient) > scoreTolerance) {
     throw new Error(`ordinal regression score did not converge (max |score| = ${maxAbs(polished.gradient)})`);
   }

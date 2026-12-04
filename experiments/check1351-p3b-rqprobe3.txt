@@ -1,0 +1,30 @@
+alpha default se 1.1250994504037750 0.1378854470172555 
+alpha 0.05 se 1.1250994504037750 0.1378854470172555 
+alpha 0.1 se 1.1250994504037750 0.1378854470172555 
+alpha 0.5 se 1.1250994504037750 0.1378854470172555 
+Warning messages:
+1: In summary.rq(f, se = "nid") : 1 non-positive fis
+2: In summary.rq(f, se = "nid", alpha = a) : 1 non-positive fis
+3: In summary.rq(f, se = "nid", alpha = a) : 1 non-positive fis
+4: In summary.rq(f, se = "nid", alpha = a) : 1 non-positive fis
+sandwich with the bandwidth of alpha 0.05 se 1.12509946178555276 0.13788544811773715 
+sandwich with the bandwidth of alpha 0.1 se 1.04636321291743939 0.13521332067987243 
+sandwich with the bandwidth of alpha 0.5 se 0.393273502214577630 0.073389132330941062 
+Warning message:
+In summary.rq(f, se = "nid", covariance = TRUE) : 1 non-positive fis
+level 0.95 type none: R 4.0298383036564021 6.3195816828021760 | with the covariance of alpha 0.05 4.0298383036564021 6.3195816828021760 
+level 0.95 type direct: R 4.1789111341872616 3.1697413466365152 | refit at tau - h of alpha 0.05 3.9873086547040084 5.4652726942625289 
+level 0.95 type direct: R 4.1789111341872616 3.1697413466365152 | refit at tau - h of alpha 0.05 3.9873086547040084 5.4652726942625289 
+level 0.9 type none: R 4.1198048418703221 6.5657805042462503 | with the covariance of alpha 0.05 4.1198048418703221 6.5657805042462503 
+level 0.9 type direct: R 4.1900833732890970 3.9639345682312848 | refit at tau - h of alpha 0.05 3.9873086547040084 5.4652726942625289 
+level 0.9 type direct: R 4.1900833732890970 3.9639345682312848 | refit at tau - h of alpha 0.1 3.9929302485298015 5.5882504859839131 
+level 0.5 type none: R 4.3869490149267714 7.2968365376101483 | with the covariance of alpha 0.05 4.3869490149267714 7.2968365376101483 
+level 0.5 type direct: R 4.4697970561557803 6.7201056416902238 | refit at tau - h of alpha 0.05 3.9873086547040084 5.4652726942625289 
+level 0.5 type direct: R 4.4697970561557803 6.7201056416902238 | refit at tau - h of alpha 0.5 4.1900833732890952 Warning messages:
+6.7371267644649970 
+1: In summary.rq(object, cov = TRUE, ...) : 1 non-positive fis
+2: In summary.rq(object, cov = TRUE, ...) : 1 non-positive fis
+3: In summary.rq(object, cov = TRUE, ...) : 1 non-positive fis
+4: In summary.rq(object, cov = TRUE, ...) : 1 non-positive fis
+5: In summary.rq(object, cov = TRUE, ...) : 1 non-positive fis
+6: In summary.rq(object, cov = TRUE, ...) : 1 non-positive fis

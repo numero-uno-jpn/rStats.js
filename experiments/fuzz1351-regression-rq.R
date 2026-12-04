@@ -72,6 +72,26 @@ FZ_ARRAYS <- list(
           "@weightsExtreme" = c("no", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
           "@weightsFrac" = c("no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no"),
           "@singular" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 746L, seeds = c(738106164L, 150086445L, 2032454931L, 1042811968L, 899961427L, 1277288250L, 433750782L, 1678709753L, 1026136076L, 1097300680L, 679332525L, 979824610L, 758461614L, 761629164L, 286940476L, 593709393L, 1873384373L, 755796642L, 1562423346L, 837726786L, 1184727859L, 2100730030L), rows = data.frame(
+          "tau" = c("(0,1)", "default", "given", "given", "default", "(0,1)", "default", "(0,1)", "(0,1)", "given", "given", "(0,1)", "default", "(0,1)", "default", "given", "<0", "0", ">=1", "default", "default", "default"),
+          "method" = c("br", "default", "fn", "default", "fn", "br", "br", "fn", "default", "br", "fn", "br", "default", "fn", "default", "fn", "default", "default", "default", "default", "default", "default"),
+          "weights" = c("default", "given", "string", "string", "given", "given", "string", "default", "string", "given", "default", "string", "default", "given", "string", "given", "default", "default", "default", "default", "default", "default"),
+          "contrasts" = c("given", "default", "default", "given", "given", "given", "default", "default", "default", "given", "given", "default", "given", "default", "default", "given", "default", "default", "default", "default", "default", "default"),
+          "levels" = c("given", "default", "default", "given", "given", "default", "default", "given", "given", "given", "default", "given", "given", "given", "default", "default", "default", "default", "default", "default", "default", "default"),
+          "maxit" = c("default", ">=1", ">=1", "default", "default", ">=1", ">=1", "default", ">=1", "default", "default", ">=1", ">=1", ">=1", "default", "default", "default", "default", "default", "<0", "0", "(0,1)"),
+          "eps" = c("<1e-8", ">=1e-8", "default", "default", ">=1e-8", "<1e-8", "<1e-8", ">=1e-8", ">=1e-8", ">=1e-8", "<1e-8", "default", "default", "default", "<1e-8", "<1e-8", "default", "default", "default", "default", "default", "default"),
+          "@na" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@ties" = c("no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@constant" = c("no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@smallN" = c("yes", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@offset" = c("no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@outlier" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@weights0" = c("no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "no"),
+          "@weightsExtreme" = c("no", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no"),
+          "@weightsFrac" = c("no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "no", "no", "no", "no"),
+          "@singular" = c("yes", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "summary.rq" = list(
     factors = c("se", "covariance", "level", "iid", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -119,6 +139,19 @@ FZ_ARRAYS <- list(
           "@pow2" = c("no", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "no"),
           "@offset" = c("no", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "yes", "no"),
           "@outlier" = c("no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 657L, seeds = c(2040831445L, 1269709492L, 1334084760L, 15152275L, 620759706L, 2022981287L, 361166547L, 1477931495L, 1629595337L, 350579515L, 1651233041L, 996313479L, 2128480792L, 142301343L, 1065513838L, 1809500309L, 666896338L, 1092941672L, 1071956000L, 1232897698L, 712930315L, 252553101L, 343503746L, 550902441L, 1197166539L, 1207015354L, 1926863713L, 1687361043L, 847465010L, 1664796013L, 300375344L, 1898056798L, 1627214775L, 2104968344L, 1650484834L, 1108448156L, 32415939L, 964402876L), rows = data.frame(
+          "se" = c("default", "rank", "nid", "default", "nid", "rank", "nid", "rank", "default", "default", "rank", "nid", "default", "nid", "rank", "nid", "nid", "rank", "default", "rank", "default", "rank", "rank", "nid", "nid", "default", "default", "nid", "rank", "nid", "default", "rank", "default", "default", "nid", "rank", "default", "default"),
+          "covariance" = c("true", "default", "false", "false", "default", "true", "true", "false", "default", "true", "false", "default", "false", "default", "true", "true", "false", "default", "true", "true", "default", "default", "false", "false", "true", "default", "false", "true", "false", "default", "true", "true", "default", "false", "false", "default", "default", "default"),
+          "level" = c("default", "<0.9", "0.9..0.98", ">=0.98", "0.9..0.98", "<0.9", ">=0.98", "default", ">=0.98", "0.9..0.98", ">=0.98", "default", "<0.9", "<0.9", "0.9..0.98", "default", "default", "0.9..0.98", "<0.9", ">=0.98", ">=0.98", "default", "0.9..0.98", "<0.9", "<0.9", "default", "0.9..0.98", "0.9..0.98", "<0.9", ">=0.98", ">=0.98", "default", "<0.9", "default", ">=0.98", ">=0.98", "0.9..0.98", "default"),
+          "iid" = c("default", "default", "true", "true", "default", "true", "default", "true", "true", "default", "default", "true", "default", "true", "default", "true", "default", "true", "true", "true", "default", "default", "default", "true", "default", "true", "true", "true", "default", "true", "default", "default", "default", "default", "default", "true", "true", "false"),
+          "@na" = c("yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no"),
+          "@ties" = c("no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "no"),
+          "@constant" = c("yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no"),
+          "@smallN" = c("no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "no"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "no"),
+          "@offset" = c("yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no"),
+          "@outlier" = c("no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "no", "yes", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "predict.rq" = list(
     factors = c("@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -150,6 +183,15 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "yes", "no"),
           "@offset" = c("yes", "no", "yes", "no", "no", "yes", "no", "no"),
           "@outlier" = c("no", "no", "yes", "yes", "no", "no", "yes", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 82L, seeds = c(1166984030L, 806485155L, 581362057L, 1618134097L, 223808269L, 158998920L, 739710177L), rows = data.frame(
+          "@na" = c("yes", "yes", "no", "no", "no", "no", "yes"),
+          "@ties" = c("no", "yes", "no", "yes", "no", "yes", "yes"),
+          "@constant" = c("yes", "no", "no", "no", "yes", "no", "no"),
+          "@smallN" = c("yes", "no", "yes", "no", "no", "no", "yes"),
+          "@pow2" = c("yes", "no", "no", "yes", "no", "yes", "yes"),
+          "@offset" = c("no", "yes", "no", "yes", "yes", "no", "yes"),
+          "@outlier" = c("no", "yes", "yes", "no", "no", "yes", "yes"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "predict.rq.interval" = list(
     factors = c("interval", "type", "level", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -194,6 +236,18 @@ FZ_ARRAYS <- list(
           "@pow2" = c("no", "yes", "no", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "no", "yes", "no", "yes", "yes", "yes", "no"),
           "@offset" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no"),
           "@outlier" = c("no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 753L, seeds = c(483149133L, 1568297944L, 1665361921L, 1071782214L, 1576807825L, 207993528L, 1267257162L, 1148959709L, 1567316949L, 372996840L, 711020305L, 1218035967L, 1571484766L, 168737097L, 2033449174L, 1568521059L, 33182883L, 66538145L, 1630777824L, 235909678L, 26394468L, 1050407492L, 599104505L, 1652237681L, 454531630L, 408793306L, 1710945235L, 1324775554L, 1601088358L, 805017777L, 504955195L, 1812216484L, 175243465L, 786609364L, 1172378889L, 642726995L, 1007843511L, 1508403487L, 470269L, 1755288236L, 1449863576L, 1107867363L), rows = data.frame(
+          "interval" = c("confidence", "default", "none", "confidence", "none", "default", "none", "default", "confidence", "default", "confidence", "none", "confidence", "default", "confidence", "none", "default", "none", "none", "confidence", "none", "default", "default", "confidence", "default", "none", "confidence", "default", "confidence", "default", "none", "confidence", "default", "default", "confidence", "none", "none", "confidence", "default", "confidence", "default", "default"),
+          "type" = c("none", "default", "direct", "direct", "none", "none", "default", "direct", "default", "none", "direct", "default", "default", "default", "none", "direct", "direct", "none", "default", "default", "direct", "direct", "none", "direct", "none", "direct", "none", "direct", "default", "default", "none", "none", "default", "default", "direct", "none", "default", "none", "direct", "default", "none", "percentile"),
+          "level" = c("default", "<0.9", "0.9..0.98", ">=0.98", "0.9..0.98", ">=0.98", "<0.9", "default", "0.9..0.98", ">=0.98", "<0.9", "default", "0.9..0.98", "default", "<0.9", ">=0.98", "0.9..0.98", "default", ">=0.98", ">=0.98", "<0.9", "<0.9", "0.9..0.98", "default", "<0.9", "default", "default", "0.9..0.98", "<0.9", "default", "<0.9", ">=0.98", ">=0.98", "0.9..0.98", "0.9..0.98", ">=0.98", "0.9..0.98", "0.9..0.98", ">=0.98", "default", "default", "default"),
+          "@na" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "yes", "no", "yes", "yes", "no"),
+          "@ties" = c("no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "no", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "no", "no", "no", "no"),
+          "@constant" = c("no", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "no", "yes", "no", "no", "yes", "no", "no", "no", "no", "yes", "yes", "no"),
+          "@smallN" = c("no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no", "yes", "yes", "no", "yes", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "yes", "no"),
+          "@pow2" = c("yes", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "no", "yes", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "no", "no", "no", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "no", "no"),
+          "@offset" = c("no", "yes", "no", "yes", "yes", "no", "no", "yes", "yes", "yes", "no", "yes", "no", "no", "yes", "no", "no", "no", "yes", "no", "yes", "no", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no"),
+          "@outlier" = c("yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "no", "yes", "yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes", "yes", "yes", "no", "yes", "no", "no", "no", "no", "yes", "no", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))),
   "anova.rq" = list(
     factors = c("form", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"),
@@ -228,6 +282,16 @@ FZ_ARRAYS <- list(
           "@pow2" = c("yes", "no", "yes", "no", "no", "yes", "no", "yes", "yes"),
           "@offset" = c("yes", "no", "no", "yes", "no", "no", "yes", "yes", "yes"),
           "@outlier" = c("no", "no", "yes", "yes", "no", "yes", "yes", "no", "no"),
+          check.names = FALSE, stringsAsFactors = FALSE)),
+      "1351004" = list(tuples = 124L, seeds = c(2008918306L, 1623688810L, 2135765473L, 1533172712L, 719354032L, 1503900088L, 1082897089L, 669236742L, 1106254585L), rows = data.frame(
+          "form" = c("separate", "nested", "default", "nested", "default", "separate", "separate", "nested", "default"),
+          "@na" = c("yes", "no", "yes", "no", "no", "yes", "no", "yes", "no"),
+          "@ties" = c("yes", "no", "no", "no", "yes", "yes", "no", "yes", "yes"),
+          "@constant" = c("no", "no", "yes", "yes", "no", "no", "yes", "no", "no"),
+          "@smallN" = c("yes", "no", "no", "yes", "no", "yes", "no", "no", "yes"),
+          "@pow2" = c("yes", "no", "yes", "no", "yes", "no", "yes", "yes", "no"),
+          "@offset" = c("yes", "no", "no", "yes", "yes", "no", "no", "yes", "no"),
+          "@outlier" = c("no", "yes", "no", "no", "yes", "yes", "no", "no", "no"),
           check.names = FALSE, stringsAsFactors = FALSE)))))
 # ---- end fuzz-array ----
 
@@ -357,9 +421,11 @@ cover("anova.rq", function(row) {
   m <- rq_default(row)
   form <- lev(row, "form")
   val <- run({
-    a <- if (form == "nested") anova(m$fit(), m$fit("x1")) else anova(m$fit(tau = c(0.25, 0.5, 0.75)), joint = form == "default")
+    # (the rho of the fits, for the known differences of non-unique solutions: the full fit's, then the reduced one's)
+    fits <- if (form == "nested") list(m$fit(), m$fit("x1")) else list(m$fit(tau = c(0.25, 0.5, 0.75)))
+    a <- if (form == "nested") anova(fits[[1]], fits[[2]]) else anova(fits[[1]], joint = form == "default")
     t <- as.matrix(a$table)
-    list(values = num(byrow(t)), columns = I(colnames(t)))
+    list(values = num(byrow(t)), columns = I(colnames(t)), rho = num(unlist(lapply(fits, function(f) f$rho))))
   })
   case("anova.rq", din(m$d), if (form == "default") list() else list(form = form), val, row)
 })

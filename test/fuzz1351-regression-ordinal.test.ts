@@ -194,11 +194,38 @@ function thrownBy(c: FuzzCase): string {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const has = (c: FuzzCase, axis: string): boolean => c.axes?.includes(axis) === true;
 
-const KNOWN: KnownFuzz[] = [];
+const rv = (c: FuzzCase): Fields => (c.r.value as Fields | undefined) ?? {};
+/** rStats.js's fit of a case's own options (undefined when it throws) */
+function ownFit<T>(c: FuzzCase, of: (i: In) => T): T | undefined {
+  raw = c.opts;
+  try {
+    return of(c.input);
+  } catch {
+    return undefined;
+  }
+}
+/** R's deviance (or -2 logLik) is above rStats.js's by more than its rounding: R stopped short of the maximum */
+const rShort = (rDev: number, jsDev: number | undefined): boolean =>
+  jsDev !== undefined && Number.isFinite(rDev) && rDev - jsDev > 1e-8 * Math.max(1, Math.abs(rDev));
+const STARTFAIL = /^(attempt to find suitable starting values failed|initial value in 'vmmin' is not finite)/;
 
-// Skipped while the triage is in progress (1.35.1 P3b continued, ordinal and multinomial: 261 kinds, none triaged yet, briefs/check-1.35.1/p3b-done.ja.md section 6): the known
-// differences are not complete, so the comparison would fail. Run it with FUZZ_FROM_EXPERIMENTS=1 and describe instead
-// of describe.skip to continue.
+const KNOWN: KnownFuzz[] = [
+  {
+    fn: "polr",
+    when: (c) => rShort(nums(rv(c).deviance)[0]!, ownFit(c, polrOf)?.deviance),
+    reason: "NEW-reg-34 (r-inaccurate, D0985's kind): R's polr stops short of the maximum (its deviance the larger, checked here): with maxit below 1 its BFGS takes no step and returns the start (from its glm), with reltol 1e-4 it stops early, and on x1 near 1e8 (aliased with the thresholds but for 1e-8) or a weight 1e8 times the others it stops on its relative criterion; rStats.js polishes with Newton steps to the score's tolerance whatever maxit and reltol",
+  },
+  {
+    fn: "polr",
+    when: (c) => STARTFAIL.test(c.r.error ?? "") && thrownBy(c) === "",
+    reason: "NEW-reg-35 (r-fails): R's polr finds its start from a binomial glm of a split of the response; where that glm fails (separation, few rows, weights of 0 or 1e8: \"attempt to find suitable starting values failed\", or a start of infinite deviance: \"initial value in 'vmmin' is not finite\") R stops; rStats.js starts from the cumulative proportions (slopes 0) and fits",
+  },
+];
+
+// Skipped while the triage is in progress (1.35.1 P3b continued, ordinal and multinomial, seeds 1351001-03: 261 kinds;
+// after the known differences of polr below 751 of 806 differing cases are left, briefs/check-1.35.1/p3b-done.ja.md
+// section 9): the known differences are not complete, so the comparison would fail. Run it with FUZZ_FROM_EXPERIMENTS=1
+// and describe instead of describe.skip to continue.
 describe.skip("polr, clm, multinom and their follow-up functions on covering arrays against R (fuzz1351-regression-ordinal)", () => {
   it("agrees with R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
