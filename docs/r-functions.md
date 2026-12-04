@@ -272,7 +272,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::holt()` | `holt` | Holt's linear trend method (forecast's `holt()`): ets AAN; `initial: "simple"` starts at l = y_1, b = y_2 - y_1. |
 | `HoltWinters()` | `holtWinters` | Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components, the start values from decompose() of the first start.periods periods, the parameters minimising the SSE. |
 | `forecast::hw()` | `hw` | Holt-Winters seasonal method (forecast's `hw()`): ets AAA or MAM (damped. |
-| `forecast::InvBoxCox()` | `invBoxCox` | The inverse Box-Cox transformation, with forecast's bias adjustment when `fvar` is given and `biasadj` is true. |
+| `forecast::InvBoxCox()` | `invBoxCox` | The inverse Box-Cox transformation, with forecast's bias adjustment when `biasadj` is true. |
 | `tseries::jarque.bera.test()` | `jarqueBeraTest` | The Jarque-Bera test for normality (tseries' `jarque.bera.test()`): n (S^2/6 + (K - 3)^2/24) with the moments over n, chi-squared with 2 df. |
 | `KalmanForecast()` | `kalmanForecast` | Forecasts nAhead observations from the model's current state. |
 | `KalmanLike()` | `kalmanLike` | The likelihood of a series under a state-space model by the Kalman filter. |
@@ -304,7 +304,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::rwf()` | `rwf` | Random walk forecasts (forecast's `rwf()`), with a drift (y_n - y_1)/(n - 1) when `drift`. sigma = sqrt(mean(res^2)) without a drift, sd(res) with one; se_h = sigma sqrt(h) or sigma sqrt(h (1 + h/(n - 1))). |
 | `forecast::seasadj()` | `seasadj` | The seasonally adjusted series of an mstl / stl decomposition. |
 | `forecast::seasonal()` | `seasonalComponent` | The seasonal component of an `mstl` decomposition (forecast's `seasonal()`; zeros without one). |
-| `forecast::seasonaldummy()` | `seasonaldummy` | Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position of the first row. |
+| `forecast::seasonaldummy()` | `seasonaldummy` | Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position (1-based; 0 is the last period of the cycle before, as R's start c(1, 0)) of the first row. |
 | `forecast::ses()` | `ses` | Simple exponential smoothing (forecast's `ses()`): ets(y, "ANN"), or with `initial: "simple"` the level started at y_1 and alpha minimising the one-step SSE. |
 | `forecast::snaive()` | `snaive` | Seasonal naive forecasts (forecast's `snaive()`): y_{n - m + ...}, se_h = sigma sqrt(floor((h - 1)/m) + 1). |
 | `spec.ar()` | `specAr` | The spectral density of an autoregression fitted to x: var.pred / \|1 - sum a_k e^{-2 pi i f k}\|^2 / frequency at nFreq frequencies from 0 to frequency / 2. |
