@@ -150,7 +150,9 @@ rStats.js is MIT licensed. To keep it that way:
   where it rounds) is found from the documentation (help pages), the papers they cite and the published output of
   the exported functions, compared with candidate formulas in R experiments. This covers R's `src/nmath`, `src/appl`,
   the recommended packages, TOMS 708 and every reference package; printing a function's body in R counts as reading
-  it. (Until 2026-11-09 reading R's source was allowed; from then on it is not.)
+  it. (Until 2026-11-09 the clean room kept reading and implementing as separate roles: a behaviour specification in
+  English was written from R's source, and an independent agent that had not seen the source implemented from that
+  specification alone. Since 2026-11-09 no one reads the source.)
 - **R experiments are recorded.** Each script (`experiments/<name>.R`) is checked with
   `node scripts/r-experiment-check.mjs`, which refuses scripts that could show a function's source; its output and
   the trial and error, failed candidates included, go into `experiments/` (`experiments/<version>-log.md`) and a
