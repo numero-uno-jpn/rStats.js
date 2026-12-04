@@ -135,7 +135,7 @@ export interface ProcessCapabilityOptions {
   stdDev?: number;
   /** The number of sigmas (default the chart's). */
   nsigmas?: number;
-  /** The level of the confidence intervals (default 0.95). */
+  /** The level of the confidence intervals, in (0, 1) (default 0.95). */
   confidenceLevel?: number;
 }
 
@@ -195,12 +195,15 @@ export function processCapability(chart: QccResult, specLimits: readonly [number
   }
   if (specLimits.length !== 2) throw new RangeError("specLimits must be [LSL, USL]");
   const [lsl, usl] = [specLimits[0]!, specLimits[1]!];
+  if (Number.isNaN(lsl) && Number.isNaN(usl)) throw new RangeError("invalid specification limits");
   const x = chart.data.flat().filter((v) => !Number.isNaN(v));
   const n = x.length;
   const center = chart.center as number;
   const sd = options.stdDev ?? (chart.stdDev as number);
   const k = options.nsigmas ?? chart.nsigmas ?? 3;
   const conf = options.confidenceLevel ?? 0.95;
+  // (qcc's check; 1.35.1 P3e)
+  if (!(conf > 0 && conf < 1)) throw new RangeError("the argument confidence.level must be a value between 0 and 1");
   const present = [lsl, usl].filter((v) => !Number.isNaN(v));
   const target = options.target ?? meanOf(present);
   const warnings: string[] = [];
@@ -220,7 +223,9 @@ export function processCapability(chart: QccResult, specLimits: readonly [number
   const cpk = both ? Math.min(cpl, cpu) : NaN;
   // hypot: sd^2 + (center - target)^2 would overflow or underflow for data far from 1 in size
   const cpm = (usl - lsl) / (2 * k * Math.hypot(sd, center - target));
-  const d = (center - target) / sd, nu = n * (1 + d * d) / (1 + 2 * d * d);
+  // (nu in 1 / d^2 for a large d: d^2 overflows where the center is far from the target in standard deviations)
+  const d = (center - target) / sd;
+  const nu = Math.abs(d) > 1 ? n * (1 / (d * d) + 1) / (1 / (d * d) + 2) : n * (1 + d * d) / (1 + 2 * d * d);
   const chi = (df: number) => [Math.sqrt(qchisq(a / 2, df) / df), Math.sqrt(qchisq(1 - a / 2, df) / df)];
   const cpCI = chi(n - 1).map((f) => cp * f), cpmCI = chi(nu).map((f) => cpm * f);
   // the one-sided indices Cp_l and Cp_u take the one-sided quantile qnorm(1 - a), Cp_k the two-sided one (as qcc)
@@ -248,7 +253,7 @@ export function processCapability(chart: QccResult, specLimits: readonly [number
 export interface MqccOptions {
   /** `"T2"` (subgrouped data, default when data is a list of matrices) or `"T2.single"` (one row per observation). */
   type?: "T2" | "T2.single";
-  /** The center of the variables (default estimated). */
+  /** The center of the variables (default estimated); for `"T2.single"` the covariance estimated is about it. */
   center?: readonly number[];
   /** The covariance matrix of the variables (default estimated). */
   cov?: readonly (readonly number[])[];
@@ -256,7 +261,7 @@ export interface MqccOptions {
   predLimits?: boolean;
   /** Further groups (rows) charted with the phase I center and covariance. */
   newdata?: readonly (readonly number[])[] | readonly (readonly (readonly number[])[])[];
-  /** The confidence level of the limits (default (1 - 0.0027)^p). */
+  /** The confidence level of the limits, in (0, 1) (default (1 - 0.0027)^p). */
   confidenceLevel?: number;
 }
 
@@ -316,9 +321,10 @@ const quad = (v: readonly number[], A: readonly (readonly number[])[]): number =
   for (let i = 0; i < v.length; i++) for (let j = 0; j < v.length; j++) s += v[i]! * A[i]![j]! * v[j]!;
   return s;
 };
-function covOf(rows: readonly (readonly number[])[]): number[][] {
+/** The covariance matrix of the rows, about their means or about a center given */
+function covOf(rows: readonly (readonly number[])[], about?: readonly number[]): number[][] {
   const m = rows.length, p = rows[0]!.length;
-  const mu = Array.from({ length: p }, (_, j) => meanOf(rows.map((r) => r[j]!)));
+  const mu = about ?? Array.from({ length: p }, (_, j) => meanOf(rows.map((r) => r[j]!)));
   return Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) =>
     rows.reduce((s, r) => s + (r[a]! - mu[a]!) * (r[b]! - mu[b]!), 0) / (m - 1)));
 }
@@ -344,8 +350,11 @@ export function mqcc(data: readonly (readonly number[])[] | readonly (readonly (
   type V2 = readonly (readonly number[])[];
   const varValues = (j: number): number[] => (nested ? (data as V3)[j]!.flat() : (data as V2).map((r) => r[j]!));
   const p0 = nested ? (data as V3).length : (data as V2)[0]!.length;
+  // With a covariance given, the scale is that of its variances (T2's own scale: data near 1e-306 or 1e294 with
+  // variances of 2 had a scaled covariance of Infinity or 0, "singular"; 1.35.1 P3e); the data may then overflow, and
+  // T2 is Infinity, as it is.
   const sc = Array.from({ length: p0 }, (_, j) => {
-    const big = Math.max(...varValues(j).map(Math.abs));
+    const big = options.cov ? Math.sqrt(Math.abs(options.cov[j]![j]!)) : Math.max(...varValues(j).map(Math.abs));
     return big > 0 && Number.isFinite(big) ? 2 ** Math.round(Math.log2(big)) : 1;
   });
   const scaleRows = (rows: V2): number[][] => rows.map((r) => r.map((v, j) => v / sc[j]!));
@@ -387,7 +396,8 @@ function fitMqcc(data: readonly (readonly number[])[] | readonly (readonly (read
     means = rowsIn.map((r) => [...r]);
     p = means[0]!.length; m = means.length; n = 1;
     center = options.center ? [...options.center] : Array.from({ length: p }, (_, j) => meanOf(means.map((r) => r[j]!)));
-    cov = options.cov ? options.cov.map((r) => [...r]) : covOf(means);
+    // (with a center given, the covariance is about that center, as qcc: 1.35.1 P3e)
+    cov = options.cov ? options.cov.map((r) => [...r]) : covOf(means, options.center);
   }
   const inv = inverse(cov);
   const t2 = (v: readonly number[]) => n * quad(v.map((x, j) => x - center[j]!), inv);
@@ -399,6 +409,8 @@ function fitMqcc(data: readonly (readonly number[])[] | readonly (readonly (read
   }
   const newstatistics = newMeans.map(t2);
   const conf = options.confidenceLevel ?? (1 - 0.0027) ** p;
+  // (qcc's check; 1.35.1 P3e)
+  if (!(conf > 0 && conf < 1)) throw new RangeError("confidence.level must be a numeric value in the range (0,1)");
   let ucl: number, pucl: number;
   if (type === "T2") {
     const df2 = m * n - m - p + 1;
@@ -482,7 +494,7 @@ export function qccOverdispersionTest(x: readonly number[], options: QccOverdisp
  * @category Descriptive statistics
  */
 export interface ParetoChartResult {
-  /** The categories in decreasing order of frequency (ties in the given order). */
+  /** The categories in decreasing order of frequency (ties in the given order, missing frequencies last). */
   names: string[];
   /** The frequencies. */
   frequency: number[];
@@ -504,11 +516,14 @@ export interface ParetoChartResult {
 export function paretoChart(data: readonly number[] | Readonly<Record<string, number>>, names?: readonly string[]): ParetoChartResult {
   const values = Array.isArray(data) ? [...(data as readonly number[])] : Object.values(data as Record<string, number>);
   const labels = names ? [...names] : Array.isArray(data) ? values.map((_, i) => letterName(i)) : Object.keys(data);
-  const order = values.map((_, i) => i).sort((i, j) => values[j]! - values[i]! || i - j);
-  const total = values.reduce((a, b) => a + b, 0);
+  // missing frequencies (NaN) last with NaN in every column, left out of the total and the cumulative sums (qcc's;
+  // 1.35.1 P3e: before, a NaN in the sort's comparison put the categories out of order and made the sums NaN)
+  const missing = (i: number): boolean => Number.isNaN(values[i]!);
+  const order = values.map((_, i) => i).sort((i, j) => Number(missing(i)) - Number(missing(j)) || (missing(i) ? 0 : values[j]! - values[i]!) || i - j);
+  const total = values.reduce((a, b) => (Number.isNaN(b) ? a : a + b), 0);
   const frequency = order.map((i) => values[i]!);
   let acc = 0;
-  const cumFrequency = frequency.map((v) => (acc += v));
+  const cumFrequency = frequency.map((v) => (Number.isNaN(v) ? NaN : (acc += v)));
   return {
     names: order.map((i) => labels[i]!), frequency, cumFrequency,
     percentage: frequency.map((v) => v / total * 100), cumPercentage: cumFrequency.map((v) => v / total * 100),

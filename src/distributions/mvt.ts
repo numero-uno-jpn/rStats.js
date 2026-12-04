@@ -33,13 +33,17 @@ const QMVNORM_KEYS = ["tail", "corr", "sigma", "abseps", "maxpts"] as const;
  * @category Distributions
  */
 export interface MvtOptions {
-  /** The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as mvtnorm). */
+  /**
+   * The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as
+   * mvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity in qmvt, as mvtnorm, and
+   * an error in qmvnorm, as mvtnorm).
+   */
   corr?: readonly (readonly number[])[];
   /** The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs. */
   sigma?: readonly (readonly number[])[];
   /** Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm). */
   abseps?: number;
-  /** Maximum number of points per shift. Default 1e6 / 12 (about 83,000). */
+  /** Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000). */
   maxpts?: number;
 }
 
@@ -56,6 +60,8 @@ export interface MvtProbability {
 }
 
 const SHIFTS = 12;
+/** The smallest number of points per shift */
+const MIN_POINTS = 64;
 const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103,
   107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229,
   233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367,
@@ -86,8 +92,8 @@ function standardise(fn: string, lower: readonly number[], upper: readonly numbe
   const k = lower.length;
   if (upper.length !== k) throw new RangeError(`${fn}: 'lower' and 'upper' must have the same length`);
   if (k === 0) throw new RangeError(`${fn}: the limits must have at least one element`);
-  const m = options.corr ?? options.sigma;
-  if (m === undefined) throw new RangeError(`${fn}: give 'corr' or 'sigma'`);
+  // neither: the identity, as mvtnorm (it was an error; 1.35.1 P3e)
+  const m = options.corr ?? options.sigma ?? Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : 0)));
   // both: corr is used and sigma ignored with mvtnorm's warning (it was an error; 1.35.1,
   // experiments/check1351-p3c-errors-probe1.txt)
   if (options.corr !== undefined && options.sigma !== undefined) reportWarnings(fn, ["both 'corr' and 'sigma' specified: ignoring 'sigma'"]);
@@ -234,6 +240,16 @@ function indicatorsHold(c: number[][], a: number[], b: number[], free: number[],
   return true;
 }
 
+/** The point of upperTail's interval (a scratch value, so that the integrand allocates nothing) */
+const UPPER_Z = new Float64Array(1);
+/** P(lo < Z < hi) from the upper tails, with the point at u of the interval in UPPER_Z */
+function upperTail(lo: number, hi: number, u: number): number {
+  const ph = hi === Infinity ? 0 : pnorm1(hi, 0, 1, false, false);
+  const du = pnorm1(lo, 0, 1, false, false) - ph;
+  if (du > 0) UPPER_Z[0] = qnorm1(ph + (1 - u) * du, 0, 1, false, false);
+  return du;
+}
+
 /** The integrand at one point of the unit cube; `scaleS` the χ factor of the t (1 for the normal) */
 function integrand(c: number[][], a: number[], b: number[], plan: Plan, w: Float64Array, offset: number, scaleS: number, z: Float64Array): number {
   let f = 1;
@@ -256,16 +272,24 @@ function integrand(c: number[][], a: number[], b: number[], plan: Plan, w: Float
       if (h1 < hi) hi = h1;
     }
     if (!(hi > lo)) return 0;
-    const d = lo === -Infinity ? 0 : lo === Infinity ? 1 : pnorm1(lo, 0, 1, true, false);
+    // the interval in the upper half: the upper tails' difference, which keeps its digits (Phi(b) - Phi(a) for a =
+    // 7.98 lost 5 % of 7.4e-16, 1.35.1 P3e); likewise where both limits are deep in one tail (below)
+    if (lo > 0) {
+      const du = upperTail(lo, hi, w[offset + jj]!);
+      if (!(du > 0)) return 0;
+      f *= du;
+      z[jj] = UPPER_Z[0]!;
+      if (!indicatorsHold(c, a, b, free, indicators[jj]!, jj, scaleS, z)) return 0;
+      continue;
+    }
+    const d = lo === -Infinity ? 0 : pnorm1(lo, 0, 1, true, false);
     const e = hi === -Infinity ? 0 : hi === Infinity ? 1 : pnorm1(hi, 0, 1, true, false);
     const de = e - d;
     if (!(de > 0)) {
-      // both limits deep in one tail: the upper tail's difference, which keeps its digits
-      const du = pnorm1(lo, 0, 1, false, false) - pnorm1(hi, 0, 1, false, false);
+      const du = upperTail(lo, hi, w[offset + jj]!);
       if (!(du > 0)) return 0;
       f *= du;
-      const u = w[offset + jj]!;
-      z[jj] = qnorm1(pnorm1(hi, 0, 1, false, false) + (1 - u) * du, 0, 1, false, false);
+      z[jj] = UPPER_Z[0]!;
       if (!indicatorsHold(c, a, b, free, indicators[jj]!, jj, scaleS, z)) return 0;
       continue;
     }
@@ -321,7 +345,11 @@ export function mvtProbability(p: Problem, df: number, abseps = 1e-6, maxpts = M
 }
 
 /** mvtProbability with the number of points per shift used */
-function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts = Math.floor(1e6 / SHIFTS), releps = 0): MvtProbability & { n: number } {
+function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.floor(1e6 / SHIFTS), releps = 0): MvtProbability & { n: number } {
+  // at least MIN_POINTS points per shift, as mvtnorm uses a minimum number of points for any maxpts (752 in three
+  // dimensions, its help): a maxpts of 0, 0.5 or -1 gave NaN or 0 here, and one point per shift an error estimate of
+  // 3.5e-16 for an error of 5.7e-11 (all 12 shifts on one side of a steep integrand; 1.35.1 P3e)
+  const maxpts = Number.isNaN(maxpts0) ? Math.floor(1e6 / SHIFTS) : Math.max(MIN_POINTS, Math.floor(maxpts0));
   const k = p.lower.length;
   // the trivial cases: an empty or a full interval
   if (p.lower.some((v, i) => !(v < p.upper[i]!))) return { value: 0, error: 0, n: 0 };
@@ -333,7 +361,10 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts = Math.fl
   const alpha = Array.from({ length: dims }, (_, j) => Math.sqrt(PRIMES[j % PRIMES.length]!) * (1 + Math.floor(j / PRIMES.length)));
   const sh = shifts(SHIFTS, dims);
   const chi = t ? chiFactor(df) : undefined;
+  // the sums of the shifts with their compensations (Kahan): a constant integrand summed 83,000 times lost 1.7e-14
+  // where the shifts agree to 1e-16 (an error estimate below the error; 1.35.1 P3e)
   const sums = new Float64Array(SHIFTS);
+  const comp = new Float64Array(SHIFTS);
   const point = new Float64Array(dims);
   const z = new Float64Array(k);
   let n = 0;
@@ -342,7 +373,7 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts = Math.fl
   let error = Infinity;
   for (;;) {
     for (let r = 0; r < SHIFTS; r++) {
-      let s = 0;
+      let s = sums[r]!;
       for (let i = n; i < N; i++) {
         for (let j = 0; j < dims; j++) {
           const x = ((i + 1) * alpha[j]! + sh[r]![j]!) % 1;
@@ -355,9 +386,12 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts = Math.fl
           scaleS = chi!(u);
           offset = 1;
         }
-        s += integrand(c, a, b, plan, point, offset, scaleS, z);
+        const y = integrand(c, a, b, plan, point, offset, scaleS, z) - comp[r]!;
+        const tt = s + y;
+        comp[r] = tt - s - y;
+        s = tt;
       }
-      sums[r]! += s;
+      sums[r] = s;
     }
     n = N;
     const means = Array.from(sums, (s) => s / n);
@@ -378,7 +412,7 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts = Math.fl
  *
  * @param lower The lower limits (−Infinity allowed).
  * @param upper The upper limits (Infinity allowed).
- * @param df The degrees of freedom (Infinity gives the normal).
+ * @param df The degrees of freedom (Infinity or 0 gives the normal, as mvtnorm).
  * @param options The matrix and the tolerance, see {@link MvtOptions}.
  * @returns The probability and the estimated error.
  *
@@ -391,9 +425,10 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts = Math.fl
  */
 export function pmvt(lower: readonly number[], upper: readonly number[], df: number, options: MvtOptions = {}): MvtProbability {
   checkOptions(options, PMVT_KEYS, "pmvt"); // generated: option-keys.mjs
-  if (!(df > 0)) throw new RangeError("pmvt: 'df' must be positive");
+  if (!(df >= 0)) throw new RangeError("pmvt: 'df' must be positive");
   const p = standardise("pmvt", lower, upper, options);
-  return mvtProbability(p, df, options.abseps, options.maxpts);
+  // df = 0: the normal, as mvtnorm's help (1.35.1 P3e)
+  return mvtProbability(p, df === 0 ? Infinity : df, options.abseps, options.maxpts);
 }
 
 /**
@@ -419,7 +454,10 @@ export function pmvnorm(lower: readonly number[], upper: readonly number[], opti
  * @category Distributions
  */
 export interface QmvtOptions extends MvtOptions {
-  /** "both.tails" (P(−c ≤ T ≤ c) = p, the default), "lower.tail" (P(T ≤ c) = p) or "upper.tail" (P(T ≥ c) = p). */
+  /**
+   * "both.tails" (P(−c ≤ T ≤ c) = p, the default), "lower.tail" (P(T ≤ c) = p) or "upper.tail" (P(T ≥ c) = p). At p = 0
+   * and 1 the ends of the support (0 or ±Infinity).
+   */
   tail?: "both.tails" | "lower.tail" | "upper.tail";
 }
 
@@ -430,9 +468,12 @@ export interface QmvtOptions extends MvtOptions {
  * scale: the limits of coordinate i are ±c / sd_i on the correlation.
  */
 export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly (readonly number[])[], tail: QmvtOptions["tail"], abseps = 1e-5, maxpts?: number, bracket?: [number, number], sd?: readonly number[]): number {
-  if (!(prob > 0 && prob < 1)) throw new RangeError(`${fn}: 'p' must be between 0 and 1`);
+  if (!(prob >= 0 && prob <= 1)) throw new RangeError(`${fn}: 'p' must be between 0 and 1`);
   const k = corr.length;
   const mode = tail ?? "both.tails";
+  // the ends of the support at p = 0 and 1 (mvtnorm's in one dimension, where it is qnorm; 1.35.1 P3e)
+  if (prob === 0) return mode === "lower.tail" ? -Infinity : mode === "upper.tail" ? Infinity : 0;
+  if (prob === 1) return mode === "upper.tail" ? -Infinity : Infinity;
   const R = corr.map((row) => [...row]);
   // (with a correlation, sd is absent and the limits are ±c itself: the same bits as before 1.34.0)
   const scaled = (v: number): number[] => (sd === undefined ? new Array<number>(k).fill(v) : sd.map((s) => v / s));
@@ -526,8 +567,9 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
 
 /**
  * The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by
- * `tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. With `sigma` instead of `corr`, c is common to the coordinates on
- * their own scales (the limits ±c of every coordinate of T with scale matrix `sigma`), as mvtnorm's
+ * `tail`), as mvtnorm's `qmvt(p, tail, df, corr)` (df 0 or Infinity: the normal; a negative df: NaN; as mvtnorm).
+ * With `sigma` instead of `corr`, c is common to the coordinates on their own scales (the limits ±c of every
+ * coordinate of T with scale matrix `sigma`), as mvtnorm's
  * `qmvt(p, tail, df, sigma = )` (before 1.34.0 the standard deviations were ignored). Deterministic, see
  * {@link pmvt}; the probabilities are computed to `abseps` (default 1e-5 here, R's 1e-3), which puts c within about
  * 1e-4. Equivalent to `mvtnorm::qmvt()` in R.
@@ -541,11 +583,15 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
  */
 export function qmvt(p: number, df: number, options: QmvtOptions = {}): number {
   checkOptions(options, QMVT_KEYS, "qmvt"); // generated: option-keys.mjs
-  if (!(df > 0)) throw new RangeError("qmvt: 'df' must be positive");
-  const m = options.corr ?? options.sigma;
-  if (m === undefined) throw new RangeError("qmvt: give 'corr' or 'sigma'");
+  // a negative df: NaN, as mvtnorm's qmvt (its warning "NaNs produced"; 1.35.1 P3e)
+  if (df < 0) return NaN;
+  if (!(df >= 0)) throw new RangeError("qmvt: 'df' must be positive");
+  // neither corr nor sigma: the identity of one dimension (a t quantile), as mvtnorm's qmvt (it was an error; mvtnorm's
+  // qmvnorm stops there; 1.35.1 P3e)
+  const m = options.corr ?? options.sigma ?? [[1]];
   const prob = standardise("qmvt", new Array<number>(m.length).fill(-1), new Array<number>(m.length).fill(1), options);
-  return mvtQuantile("qmvt", p, df, prob.corr, options.tail, options.abseps, options.maxpts, undefined, sdsOf(options));
+  // df = 0: the normal, as mvtnorm's help (1.35.1 P3e)
+  return mvtQuantile("qmvt", p, df === 0 ? Infinity : df, prob.corr, options.tail, options.abseps, options.maxpts, undefined, sdsOf(options));
 }
 
 /**

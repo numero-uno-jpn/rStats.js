@@ -51,22 +51,47 @@ function chartOptions(o: Any): Any {
 const byColumn = (m: number[][]): number[] => (m.length === 0 ? [] : m[0]!.flatMap((_, j) => m.map((r) => r[j]!)));
 
 const CALLS: Record<string, FuzzCall> = {
-  qcc: call((i, o) => {
-    const opts: Any = chartOptions(o);
-    if (o.limits !== undefined) opts.limits = nums(o.limits);
-    if (o.labels !== undefined) opts.labels = [o.labels].flat().map(String);
-    if (o.newlabels !== undefined) opts.newlabels = [o.newlabels].flat().map(String);
-    for (const k of ["nsigmas", "confidenceLevel", "runLength", "k"]) if (o[k] !== undefined) opts[k] = num1(o[k]);
-    const q = qcc(dataOf(i.data), opts);
-    return {
-      statistics: q.statistics, sizes: q.sizes, center: [q.center].flat(), "std.dev": [q.stdDev].flat(), lcl: q.limits.lcl, ucl: q.limits.ucl,
-      beyond: q.violations.beyondLimits, runs: q.violations.violatingRuns, newstats: q.newstatistics,
-    };
-  }),
-  "shewhart.rules": call((i, o) => {
-    const v = shewhartRules(nums(i.statistics), num1(i.center), { lcl: nums(i.lcl), ucl: nums(i.ucl) }, o.runLength === undefined ? {} : { runLength: num1(o.runLength) });
-    return { beyond: v.beyondLimits, runs: v.violatingRuns };
-  }),
+  qcc: {
+    ...call((i, o) => {
+      const opts: Any = chartOptions(o);
+      if (o.limits !== undefined) opts.limits = nums(o.limits);
+      if (o.labels !== undefined) opts.labels = [o.labels].flat().map(String);
+      if (o.newlabels !== undefined) opts.newlabels = [o.newlabels].flat().map(String);
+      for (const k of ["nsigmas", "confidenceLevel", "runLength", "k"]) if (o[k] !== undefined) opts[k] = num1(o[k]);
+      // the arrays' invalid levels as qcc reads them, so that the rest of the chart is still compared (the errors of
+      // rStats.js there: test/check1351Fixes-p3a.test.ts): a run length that is not a positive integer is left out and
+      // the runs not compared (NEW-qcc-1); a confidence level outside (0, 1) is not used with limits given, and above 1
+      // it is qcc's number of sigmas (NEW-qcc-2; below 0 both stop where it is used)
+      if (opts.runLength !== undefined && notPositiveInteger(opts.runLength)) delete opts.runLength;
+      if (opts.confidenceLevel !== undefined && !(opts.confidenceLevel > 0 && opts.confidenceLevel < 1)) {
+        if (opts.limits !== undefined) delete opts.confidenceLevel;
+        else if (opts.confidenceLevel > 1) {
+          opts.nsigmas = opts.confidenceLevel;
+          delete opts.confidenceLevel;
+        }
+      }
+      // qcc passes nsigmas to its limits functions as their conf, which below 1 is a confidence level (NEW-qcc-4)
+      if (opts.confidenceLevel === undefined && opts.limits === undefined && opts.nsigmas > 0 && opts.nsigmas < 1) {
+        opts.confidenceLevel = opts.nsigmas;
+        delete opts.nsigmas;
+      }
+      const q = qcc(dataOf(i.data), opts);
+      return {
+        statistics: q.statistics, sizes: q.sizes, center: [q.center].flat(), "std.dev": [q.stdDev].flat(), lcl: q.limits.lcl, ucl: q.limits.ucl,
+        beyond: q.violations.beyondLimits, runs: q.violations.violatingRuns, newstats: q.newstatistics,
+      };
+    }),
+    options: (c) => ({ warnings: false, ...(badRunLength(c) ? { skip: ["runs"] } : {}) }),
+  },
+  // (a run length that is not a positive integer: left out, the runs not compared, NEW-qcc-1)
+  "shewhart.rules": {
+    ...call((i, o) => {
+      const rl = o.runLength === undefined ? undefined : num1(o.runLength);
+      const v = shewhartRules(nums(i.statistics), num1(i.center), { lcl: nums(i.lcl), ucl: nums(i.ucl) }, rl === undefined || notPositiveInteger(rl) ? {} : { runLength: rl });
+      return { beyond: v.beyondLimits, runs: v.violatingRuns };
+    }),
+    options: (c) => ({ warnings: false, ...(badRunLength(c) ? { skip: ["runs"] } : {}) }),
+  },
   cusum: call((i, o) => {
     const opts: Any = chartOptions(o);
     for (const k of ["headStart", "decisionInterval", "seShift"]) if (o[k] !== undefined) opts[k] = num1(o[k]);
@@ -132,15 +157,153 @@ const CALLS: Record<string, FuzzCall> = {
   }),
 };
 
-const KNOWN: KnownFuzz[] = [];
+// ---- the known differences (1.35.1 P3e, experiments/check1351-p3a-log.md section 11; R's behaviour on the arrays'
+// levels: experiments/check1351-p3e-qcc-probe1.{R,txt}). The arrays draw most options from invalid levels (sizes 0
+// or below, a run length of 0.5, nsigmas 0, a confidence level of 1.5, k = 0.3); where qcc's reading of such a level
+// is known the call above passes it as qcc reads it, so that the rest is still compared (NEW-qcc-1, -2, -4).
+const has = (c: FuzzCase, k: string): boolean => c.opts[k] !== undefined;
+const optNums = (c: FuzzCase, k: string): number[] => (has(c, k) ? nums(c.opts[k]) : []);
+const notPositiveInteger = (v: number): boolean => !(Number.isInteger(v) && v >= 1);
+const chartType = (c: FuzzCase): string => (c.opts.type as string | undefined) ?? "xbar";
+const hasNa = (v: unknown): boolean => JSON.stringify(v).includes("\"NA\"");
+const isMatrixData = (c: FuzzCase): boolean => {
+  const d = c.input.data as Any;
+  return d !== null && typeof d === "object" && !Array.isArray(d) && "nrow" in d;
+};
+const emptyRow = (c: FuzzCase): boolean => isMatrixData(c) && rows((c.input.data as Any).m, (c.input.data as Any).nrow).some((r) => r.every(Number.isNaN));
+const dataValues = (c: FuzzCase): number[] => (isMatrixData(c) ? nums((c.input.data as Any).m) : nums(c.input.data)).filter((v) => !Number.isNaN(v));
+/** A run length that is not a positive integer (qcc.options' run.length) */
+const badRunLength = (c: FuzzCase): boolean => has(c, "run.length") && notPositiveInteger(num1(c.opts["run.length"]));
+/** A confidence level outside (0, 1) */
+const badConf = (c: FuzzCase): boolean => has(c, "confidence.level") && !(num1(c.opts["confidence.level"]) > 0 && num1(c.opts["confidence.level"]) < 1);
+/** qcc: sizes (or newsizes) that are not positive, or for the p and np charts not counts of at least 1 */
+const badSizes = (c: FuzzCase): boolean => ["sizes", "newsizes"].some((k) => optNums(c, k).some((v) => !(v > 0) || (["p", "np"].includes(chartType(c)) && notPositiveInteger(v))));
+/** cusum and ewma: sizes or newsizes that are not positive integers */
+const badGroupSizes = (c: FuzzCase): boolean => ["sizes", "newsizes"].some((k) => optNums(c, k).some(notPositiveInteger));
+/** Sizes given with the groups of a matrix */
+const matrixSizes = (c: FuzzCase): boolean => isMatrixData(c) && (has(c, "sizes") || has(c, "newsizes"));
+/** cusum and ewma: sizes other than 1 with one value per group and sigma estimated (not a number) */
+const vectorSizes = (c: FuzzCase): boolean => !isMatrixData(c) && optNums(c, "sizes").some((v) => v !== 1) && Number.isNaN(num1(c.opts["std.dev"] ?? "NaN"));
+/** cusum and ewma: a std.dev below 0 or nsigmas of 0 or below */
+const badChartScale = (c: FuzzCase): boolean => num1(c.opts["std.dev"] ?? "1") < 0 || num1(c.opts.nsigmas ?? "1") <= 0;
+/** R's statistics all missing, or its std.dev missing with a missing value in the data (cusum) */
+const rMissing = (c: FuzzCase): boolean => {
+  const v = c.r.value as Any;
+  return v !== undefined && ([v.statistics].flat().every((x: string) => x === "NA" || x === "NaN") || ([v["std.dev"]].flat()[0] === "NA" && hasNa(c.input.data)));
+};
+/** A k of the moving ranges (xbar.one with MR) other than 2 */
+const givenK = (c: FuzzCase): boolean => chartType(c) === "xbar.one" && (c.opts["std.dev"] ?? "MR") === "MR" && has(c, "k") && num1(c.opts.k) !== 2;
+const badCapability = (c: FuzzCase): boolean => (has(c, "std.dev") && !(num1(c.opts["std.dev"]) >= 0)) || (has(c, "nsigmas") && !(num1(c.opts.nsigmas) > 0));
+const sd0 = (c: FuzzCase): boolean => c.r.value !== undefined && num1((c.r.value as Any)["std.dev"]) === 0;
+const equalHuge = (c: FuzzCase): boolean => {
+  const v = dataValues(c);
+  return v.length > 1 && v.every((x) => x === v[0]) && Math.abs(v[0]!) > 1e200;
+};
+const rNonFinite = (c: FuzzCase): boolean => {
+  const v = c.r.value as Any;
+  return v !== undefined && [v.statistics, v.cov].some((x: unknown) => [x].flat().some((y) => ["NA", "NaN", "Inf", "-Inf"].includes(y as string)));
+};
+/** The LCL of a discrete chart of an oc.curves case on the count scale, when it is positive and not an integer */
+const fractionalLcl = (c: FuzzCase): boolean => {
+  const t = c.input.type as string;
+  if (!["p", "np", "c", "u"].includes(t)) return false;
+  try {
+    const q = qcc(dataOf(c.input.data), { type: t as never, ...(c.input.sizes == null ? {} : { sizes: num1(c.input.sizes) }) });
+    const l = q.limits.lcl[0]! * (t === "p" || t === "u" ? num1(c.input.sizes) : 1);
+    return l > 0 && !Number.isInteger(l);
+  } catch {
+    return false;
+  }
+};
+
+// (NEW-qcc-1, -2 and -4 are read as qcc reads them in the calls above; their reasons here for the cases left)
+const RUN_LENGTH = "NEW-qcc-1 (D0401's kind): a run length (qcc.options' run.length) that is not a positive integer is an error; qcc reports the run's points shifted by the fraction (run.length 2.5 gives the point 4.5), none for 0, and points before the run for a negative one; shewhart.rules stops on NA limits with such a run length";
+const CONF = "NEW-qcc-2 (D0401's kind): a confidence level outside (0, 1) is an error (qcc's help: between 0 and 1); qcc stops below 0 and takes one above 1 as a number of sigmas (its limits functions' conf; not so for the np chart), also when limits are given and the level is not used";
+const MATRIX_SIZES = "NEW-qcc-3 (design): the sizes of a matrix's groups are the rows' numbers of values, as qcc's help says (rStats.js ignores sizes given with a matrix); qcc uses the sizes given in the limits (sizes 9 for rows of 2 values), also in cusum and ewma";
+const SIZES = "NEW-qcc-5 (R's value has no meaning): sizes of 0 or below, below 1, or (p, np, cusum, ewma) not integers: qcc's limits and standard errors at those sizes (NaN, Inf or negative limits); rStats.js computes its own formulas at them";
+const K = "NEW-qcc-6 (design): rStats.js's k is the length of the moving ranges of xbar.one's MR estimate (sd.xbar.one's k; an integer of at least 2, else an error); qcc's qcc() does not use k (the estimate of k = 2 for k = 3, 0.5 or 1)";
+const C_NA = "NEW-qcc-7 (R stops): a c chart with a missing count in data or newdata; qcc counts its size as 0 and stops on unequal sizes";
+const NEWSIZES = "NEW-qcc-8 (design, documented): newsizes of p, np and u charts default to sizes when that is one number, and newsizes without newdata are not used; qcc stops (\"sample sizes must be given\", \"dims do not match\")";
+const EMPTY_GROUP = "NEW-qcc-9 (R's value has no meaning): a group of an R or xbar chart without values; qcc's range is -Inf (with min and max's warnings), rStats.js's NaN, or its error where sigma is estimated";
+const VECTOR_SIZES = "NEW-qcc-10 (design): cusum and ewma of one value per group with sizes take sigma from xbar.one's methods (MR by default, SD; the sizes in the standard errors); qcc takes the values as group means of an xbar chart and applies the methods of groups (UWAVE-R by default) to groups of one value (sigma 0)";
+const CHART_SCALE = "NEW-qcc-22 (R's value has no meaning): cusum and ewma with a std.dev below 0 or nsigmas of 0 or below (qcc's sigma of the ewma is the absolute value, its limits swapped)";
+const CHART_MISSING = "NEW-qcc-23 (r-fails): cusum where qcc's statistics or std.dev are missing: individual values with a missing value give qcc's MR estimate NA in cusum (qcc's qcc leaves the missing moving ranges out, as rStats.js)";
+const ONE_GROUP_SD0 = "NEW-qcc-11 (R's value has no meaning): cusum of one group with std.dev 0; qcc's pos and neg have two values (0 and NaN) for the one statistic";
+const CAPABILITY = "NEW-qcc-12 (R's value has no meaning, or R stops): process.capability with a std.dev below 0 or nsigmas of 0 or below; qcc's indices are NaN or of the wrong sign, or its plot stops (\"need finite 'ylim' values\")";
+const CPM_SD0 = "NEW-qcc-13 (r-fails): process.capability with a standard deviation of 0: qcc's Cpm and its limits are NaN (as Cp / sqrt(1 + d^2) with d = (center - target) / 0); rStats.js's Cpm is (USL - LSL) / (2 k |center - target|), +-Inf with Cp where the center is the target";
+const CAPABILITY_STOPS = "NEW-qcc-14 (R stops): process.capability of a chart with a missing value and a target, or with LSL = USL = the target and a standard deviation of 0: qcc's \"missing value where TRUE/FALSE needed\"; rStats.js leaves the missing values out";
+const CENTER_ULP = "NEW-qcc-15 (rounding): a specification limit at the center of the chart to rounding: the indices are differences of a few ulps (qcc's center of equal values near 1e294 is one ulp above the value, 1.9073486328125004e294 for 1.9073486328125001e294: Cp_u -3.8e275 for 0 and P(X > USL) 1 for 0.5; Cp_l -1e-17 and its Bissell limits +-0.32 where rStats.js's center is the limit and the limits NaN)";
+const OVERDISPERSION = "NEW-qcc-16 (design, documented): qccOverdispersionTest's size may be one number for all groups; qcc stops (\"arguments x and size must be vector of same length\")";
+const OC_FLOOR = "NEW-qcc-17 (r-bug): the OC curves of the p, np, c and u charts count floor(LCL) as in control where the LCL (times n for p and u) is not an integer: qcc's beta is P(X <= UCL) - P(X <= LCL - 1) (pbinom and ppois at a fraction), so a count the chart signals (4 < LCL 4.33) is counted as not detected (beta 0.0159 for 0.00257 at p = 0.05, n = 20); rStats.js's in-control counts are ceiling(LCL) to floor(UCL)";
+const OC_STOPS = "NEW-qcc-18 (R stops): oc.curves of a p or np chart with a missing count stops in qcc's plot (\"'x' and 'y' lengths differ\")";
+const MQCC_NAN = "NEW-qcc-19 (R's value has no meaning): mqcc where qcc's covariance or statistics are NaN, NA or Inf (a missing value, or equal values near 1e300 whose covariance overflows in R); rStats.js stops (\"the covariance matrix is singular\")";
+const MQCC_STOPS = "NEW-qcc-20 (R stops): mqcc of type T2 with a center, a covariance or newdata given stops in qcc (\"'names' attribute must be the same length as the vector\"), and the covariance of data near 1e-300 (whose products underflow) is \"exactly singular\" in R's solve";
+const LAMBDA = "NEW-qcc-21 (D0401's kind): ewmaSmooth's lambda outside [0, 1] is an error (qcc's help: between 0 and 1); qcc returns a series for a lambda between -1 and 0 (weights of alternating sign) and stops below -1";
+
+const MQCC_ILL = "NEW-qcc-24 (R's value has no meaning): mqcc T2.single with a center given 1e8 away from the data and no covariance: the covariance about the center is of rank one to about 1e-16 (its determinant below 1e-10 of the product of its diagonal); qcc's T2 near 1 are rounding, rStats.js stops (\"singular\")";
+/** R's 2 x 2 or 3 x 3 covariance nearly singular (its determinant below 1e-10 of the product of its diagonal) */
+const rIllCov = (c: FuzzCase): boolean => {
+  const v = nums((c.r.value as Any)?.cov);
+  if (v.length === 4) return Math.abs(v[0]! * v[3]! - v[1]! * v[2]!) < 1e-10 * v[0]! * v[3]!;
+  if (v.length !== 9) return false;
+  const det = v[0]! * (v[4]! * v[8]! - v[5]! * v[7]!) - v[1]! * (v[3]! * v[8]! - v[5]! * v[6]!) + v[2]! * (v[3]! * v[7]! - v[4]! * v[6]!);
+  return Math.abs(det) < 1e-10 * v[0]! * v[4]! * v[8]!;
+};
+
+const CENTER_NA = "NEW-qcc-25 (r-fails): xbar.one with a missing value and sizes or newsizes given: qcc's center is NA (a weighted mean with the NA; without them it leaves the NA out, as rStats.js), and with std.dev = \"SD\" its sd is NA too";
+
+const NP_CENTER = "NEW-qcc-26 (R's value has no meaning): an np chart with a center given above a group's size (np above n): qcc's probability limits there; rStats.js's qbinom at p > 1 is NaN";
+/** process.capability where a specification limit is the center to rounding (1e-13 relative) */
+const specAtCenter = (c: FuzzCase): boolean => {
+  const ctr = num1((c.r.value as Any)?.center);
+  return nums(c.input.spec).some((l) => Number.isFinite(l) && Math.abs(l - ctr) <= 1e-13 * Math.abs(ctr));
+};
+
+const NP_GIVEN_CENTER = "NEW-qcc-27 (design, for the owner): an np chart with unequal sizes and a center given: qcc keeps the center line at the value and takes p = center / n_i for the probability limits and sqrt(n_i pbar (1 - pbar)), pbar = mean(center / n_i), for the sigma limits (experiments/check1351-p3e-qcc-probe2.txt); rStats.js takes the center as that of the first group (p = center / n_1, the centers n_i p)";
+const OC_P_ABOVE = "NEW-qcc-18 (R stops): oc.curves of a p chart with a count above its size (p above 1) stops in qcc's plot (\"'x' and 'y' lengths differ\", with NaNs from the binomial)";
+
+const KNOWN: KnownFuzz[] = [
+  { fn: "qcc", when: (c) => chartType(c) === "np" && has(c, "center") && new Set(optNums(c, "sizes")).size > 1, reason: NP_GIVEN_CENTER },
+  { fn: "oc.curves", when: (c) => c.input.type === "p" && nums(c.input.data).some((x) => x > num1(c.input.sizes)) && c.r.error !== undefined, reason: OC_P_ABOVE },
+  { fn: "qcc", when: (c) => chartType(c) === "np" && has(c, "center") && optNums(c, "sizes").some((n) => num1(c.opts.center) > n), reason: NP_CENTER },
+  { fn: "process.capability", when: specAtCenter, reason: CENTER_ULP },
+  { fn: "qcc", when: (c) => chartType(c) === "xbar.one" && hasNa(c.input.data) && [(c.r.value as Any)?.center].flat()[0] === "NA", reason: CENTER_NA },
+  { fn: "mqcc", when: (c) => has(c, "center") && !has(c, "cov") && rIllCov(c), reason: MQCC_ILL },
+  { fn: "qcc", when: badConf, reason: CONF },
+  { fn: "qcc", when: (c) => chartType(c) === "c" && (hasNa(c.input.data) || hasNa(c.opts.newdata ?? [])) && c.r.error !== undefined, reason: C_NA },
+  { fn: "qcc", when: (c) => ["p", "np", "u"].includes(chartType(c)) && c.r.error !== undefined && /sample sizes must be given|dims \[product/.test(c.r.error), reason: NEWSIZES },
+  { fn: "qcc", when: (c) => chartType(c) === "R" && emptyRow(c), reason: EMPTY_GROUP },
+  { fn: "qcc", when: badSizes, reason: SIZES },
+  { fn: "qcc", when: givenK, reason: K },
+  { fn: "qcc", when: (c) => ["xbar", "R", "S"].includes(chartType(c)) && matrixSizes(c), reason: MATRIX_SIZES },
+  { fn: "shewhart.rules", when: badRunLength, reason: RUN_LENGTH },
+  { fn: "cusum", when: (c) => num1(c.opts["std.dev"]) === 0 && isMatrixData(c) && Number((c.input.data as Any).nrow) === 1, reason: ONE_GROUP_SD0 },
+  { fn: "cusum", when: badGroupSizes, reason: SIZES },
+  { fn: "cusum", when: matrixSizes, reason: MATRIX_SIZES },
+  { fn: "cusum", when: vectorSizes, reason: VECTOR_SIZES },
+  { fn: "cusum", when: rMissing, reason: CHART_MISSING },
+  { fn: "ewma", when: badGroupSizes, reason: SIZES },
+  { fn: "ewma", when: matrixSizes, reason: MATRIX_SIZES },
+  { fn: "ewma", when: vectorSizes, reason: VECTOR_SIZES },
+  { fn: "ewma", when: badChartScale, reason: CHART_SCALE },
+  { fn: "ewmaSmooth", when: (c) => has(c, "lambda") && num1(c.opts.lambda) < 0 && num1(c.opts.lambda) > -1, reason: LAMBDA },
+  { fn: "oc.curves", when: fractionalLcl, reason: OC_FLOOR },
+  { fn: "oc.curves", when: (c) => ["p", "np"].includes(c.input.type as string) && hasNa(c.input.data) && c.r.error !== undefined, reason: OC_STOPS },
+  { fn: "oc.curves", when: emptyRow, reason: EMPTY_GROUP },
+  { fn: "process.capability", when: equalHuge, reason: CENTER_ULP },
+  { fn: "process.capability", when: sd0, reason: CPM_SD0 },
+  { fn: "process.capability", when: (c) => c.r.error === "missing value where TRUE/FALSE needed", reason: CAPABILITY_STOPS },
+  { fn: "process.capability", when: badCapability, reason: CAPABILITY },
+  { fn: "mqcc", when: rNonFinite, reason: MQCC_NAN },
+  { fn: "mqcc", when: (c) => c.r.error !== undefined && /'names' attribute|exactly singular/.test(c.r.error), reason: MQCC_STOPS },
+  { fn: "qcc.overdispersion.test", when: (c) => optNums(c, "size").length === 1 && c.input.x.length > 1, reason: OVERDISPERSION },
+];
 
 describe("qcc's charts and tools on covering arrays against R (fuzz1351-descriptive-qcc)", () => {
-  // Recorded, its triage not finished (1.35.1 P3, briefs/check-1.35.1/p3a-done.ja.md section 2): 1680 of 3124 cases
-  // differ in 193 kinds, most of them the arrays' invalid levels (negative sizes, a confidence level outside (0, 1), NA
-  // limits, a run length below 1) that qcc takes and rStats.js refuses; skipped until they are sorted
-  it.skip("agrees with R except the known differences", () => {
+  // (sorted in 1.35.1 P3e, briefs/check-1.35.1/p3a-done.ja.md section 3: most of the differences are the arrays'
+  // invalid levels, known above with their reasons)
+  it("agrees with R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     for (const fn of Object.keys(CALLS)) expect(counts[fn] ?? 0, fn).toBeGreaterThan(0);
   });
 });
-void (null as unknown as FuzzCase);

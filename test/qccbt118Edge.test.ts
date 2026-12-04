@@ -65,8 +65,9 @@ describe("control charts: degenerate data and boundaries", () => {
   it("runs, nsigmas 0, labels, decision interval at the boundary", () => {
     // every point is a run of length 1: those above the center (4, 5) first, then those below, as qcc (1.34.0)
     expect(qcc(x1.slice(0, 6), { type: "xbar.one", runLength: 1 }).violations.violatingRuns).toEqual([4, 5, 1, 2, 3, 6]);
-    const z = qcc(x1.slice(0, 6), { type: "xbar.one", nsigmas: 0 });
-    expect(z.limits.lcl[0]).toBe(z.limits.ucl[0]);
+    // nsigmas 0 is qcc's "invalid conf argument" where it makes the limits (1.35.1 P3e; R's output:
+    // experiments/check1351-p3e-qcc-probe1.txt, "xbar.one nsigmas = 0"); before, limits at the center
+    expect(() => qcc(x1.slice(0, 6), { type: "xbar.one", nsigmas: 0 })).toThrow("nsigmas must be positive");
     expect(qcc(x1.slice(0, 3), { type: "xbar.one", labels: ["a", "b", "c"] }).labels).toEqual(["a", "b", "c"]);
     // pos reaches exactly h = 1.5 at the 3rd point: not a violation (strict, as qcc)
     expect(cusum([1, 1, 1, -1], { center: 0, stdDev: 1, decisionInterval: 1.5 }).violations.upper).toEqual([]);

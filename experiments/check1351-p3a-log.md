@@ -196,3 +196,82 @@ the order it happened, the misses included. The report is briefs/check-1.35.1/p3
   c on to the p and c functions, where n matched nsigmas partially. NA is left out of R's beyond and runs (rStats.js
   documents it). ewmaSmooth gets qcc's lambda check.
 - 1680 cases differ in 193 kinds, most from invalid levels: the test is skipped; candidates in the report section 2.8.
+
+## 11. fuzz1351-descriptive-qcc sorted (p3e, 2026-12-04)
+
+- The summary of the three seeds (FUZZ_SUMMARY and FUZZ_DUMP, grouped by the first message): 1680 cases. Most rows of the
+  arrays carry an invalid level of some option (sizes 0 or below, run.length 0.5, nsigmas 0, confidence.level 1.5 or
+  -0.5, k = 0.3), so a known difference by such a level would hide everything else in those rows. Where qcc's reading
+  of a level is known, the test's call now passes it as qcc reads it (a run length that is not a positive integer left
+  out with the runs not compared; a confidence level above 1 as nsigmas, unused with limits given; nsigmas in (0, 1) as
+  a confidence level), and the rest of the chart is still compared.
+- Probe 1 (experiments/check1351-p3e-qcc-probe1.{R,txt}) settled qcc's readings: nsigmas 0 or -1 "invalid conf
+  argument" where it makes the limits, accepted with limits or a confidence level; nsigmas 0.5 = confidence.level 0.5
+  and confidence.level 1.5 = nsigmas 1.5 (its limits functions' conf, help of stats.xbar); confidence.level -0.5 an
+  error; run.length 2.5 gives the points 2.5, 3.5, ..., 0 none, -1 points from -1; np's UCL capped at n; the g chart's
+  limits from the center as c sqrt(1 - 1/c) also with a std.dev or center given; sizes 0 for a missing value of xbar.one
+  and g (c stops: unequal sizes); a c chart's newsizes must be equal among themselves, not to sizes; one pair of limits
+  for xbar.one with unequal sizes; no type: "xbar" with a warning; qcc() ignores k (k = 3, 0.5, 2.5, 1 all give the
+  k = 2 estimate); sizes given with a matrix are used (sizes 9 for rows of 2).
+- rStats.js errors found and fixed (src/descriptive/qcc.ts, qccTools.ts): np UCL not capped at n; g limits from the
+  std.dev given; the sizes of missing values of xbar.one and g (1 for 0, also in newdata); several limit pairs for
+  xbar.one, c and g with unequal sizes; c newdata of unequal sizes not refused; the type required (now qcc's default
+  with its warning); newsizes without newdata refused in cusum and ewma ("one value per group"); process.capability's
+  nu overflowing (d^2 for a center 1e283 sd from the target: CI NaN), its confidence level not checked, both
+  specification limits missing not refused; mqcc's scaling of the variables by the data where a center and covariance
+  are given (data near 1e-306 or 1e294 with variances of 2: the scaled covariance Inf or 0, "singular"), its confidence
+  level not checked, its covariance about the mean where qcc's is about a given center; paretoChart with a missing
+  frequency (NaN in the sort's comparison: categories out of order, sums NaN); the xbar chart's weighted center rounded
+  off by ulps for equal values (a second pass on the residuals). New errors as D0401's kind: runLength not a positive
+  integer, nsigmas <= 0 where it is used (qcc's error), k not an integer >= 2.
+- First try at the c chart's sizes: newsizes checked against data's sizes; seed rows with newsizes 48.9 against sizes
+  1.95 then threw where qcc gives a chart: qcc checks newsizes among themselves only (reverted to that).
+- qcc's OC curves of p, np, c and u count floor(LCL) as in control (beta = P(X <= UCL) - P(X <= LCL - 1) at a
+  fractional LCL): checked by rStats.js's ppois / pbinom with floor and ceiling against R's beta (exact to the last digit
+  with floor). Not imitated (NEW-qcc-17).
+- After the KNOWN of the report (NEW-qcc-1 to -24): 0 unknown in the three seeds. Seed 1351014 (run alone and merged,
+  as section 4; 1048 cases, 252 s): 7 new kinds (ewma newsizes without newdata, mqcc covariance about a given center:
+  fixed; cusum's MR NA with a missing value, ewma of one missing value, negative std.dev, vector data with sizes 2,
+  mqcc nearly singular covariance about a far center: KNOWN), so seed 1351015.
+- Seed 1351015 (1041 cases, 735 s): 3 new kinds: xbar.one's center NA in qcc with sizes and a missing value, and
+  mqcc's nearly singular covariance about a far center in three variables (KNOWN, the latter a known cause). Seed
+  1351016 (1048 cases, 578 s): a c chart of missing counts only (qcc's sizes 0: rStats.js now gives a missing count
+  the size 0 in every chart without sizes, the c chart's equal sizes checked over the counts present), an np center
+  above n (KNOWN), a specification limit at the center to rounding (NEW-qcc-15 widened). Seed 1351017 (1044 cases,
+  1039 s): an np chart with unequal sizes and a center given (probe 2, experiments/check1351-p3e-qcc-probe2.{R,txt}:
+  qcc keeps the center line and takes p = center / n_i for its probability limits and pbar = mean(center / n_i) for
+  its sigma limits; rStats.js p = center / n_1; left for the owner, NEW-qcc-27) and oc.curves of a p chart with a
+  count above its size (R stops). Seed 1351018 (1045 cases, 994 s): one kind of a known cause (NEW-qcc-25 widened to
+  newsizes): the end condition holds. 8350 cases in eight seeds, 0 unknown.
+
+## 12. fuzz1351-distributions-misc sorted (p3e, 2026-12-04)
+
+- The comparison took 12 to 27 minutes in one run: the cases were split by function into files (FUZZ_CASES_FILE, the
+  test with FUZZ_SUMMARY per file; small functions 527 cases in 2 s, each of the four mvtnorm functions 1 to 10
+  minutes), the four run two at a time.
+- Help pages (mvtnorm 1.3 in the image: pmvnorm, pmvt, qmvnorm, qmvt, GenzBretz) and probe 1
+  (experiments/check1351-p3e-misc-probe1.{R,txt}): neither corr nor sigma is the identity; df = 0 is the normal in
+  pmvt and qmvt; maxpts 0, 0.5, -1, 1 and 100 give the same value and error (mvtnorm's minimum number of points);
+  df -1 and NaN are errors; qsmirnov of -0.1, 1.5 and NaN is NA without a warning; P(D >= 1) given the ties of case
+  349 is 0 while R's log of P(D < 1) is -2.2e-16.
+- mpmath (experiments/check1351-p3e-misc-mpmath1.{py,txt}): where the two differed by more than their error
+  estimates, R was right in two and three dimensions (identity with abseps -1: rStats.js 1.7e-14 off; all-ones
+  correlations: 2e-13 off; rho = 0.999 with maxpts -1: 5.7e-11 off, its error estimate 3.5e-16) and rStats.js in the
+  far tail (2.411306204e-40, rStats.js 2.536e-40, R NaN) and in pbvnorm at rho = 1 - 8.2e-11 (R 9.5e-12 off).
+- rStats.js errors fixed (src/distributions/mvt.ts, smirnov.ts): no matrix an error (now the identity; one dimension
+  for the quantiles); df = 0 an error; maxpts below 1 gave NaN or 0 (now at least 64 points per shift: with one point
+  per shift the 12 shifts can agree on a steep integrand, error estimate 3.5e-16 for an error of 5.7e-11); the sums of
+  the shifts lost 1e-14 over 83,000 points of a constant integrand (Kahan sums now); intervals in the upper half
+  took Phi(b) - Phi(a) (5 % of 7.4e-16 lost; now the upper tails' difference); qmvnorm and qmvt at p = 0 and 1 (the
+  ends now, as R in one dimension); psmirnov's larger tail summed to 1 - 3.3e-16 where the other is exactly 0 (now 1 -
+  the smaller, log1p on the log scale); qsmirnov of p outside [0, 1] an error (NaN now). The harness's quantile check
+  took the array's dim where no matrix was passed (R's quantile is then one-dimensional).
+- mvt's speed: the added work costs about 5 % (pmaxAbsExceed of tdroc119Edge: 44.5 s to 46.9 s alone). That test ran
+  into its 120 s limit once with the whole mvtnorm-using set in parallel on a loaded machine (the HEAD version takes
+  44 s alone too).
+- Seeds 1351014 (790 cases, 397 s; new: pbirthday with classes 365.5 and n above it, R Inf, NEW-misc-9; qmvt with a
+  negative df where mvtnorm's root search stops) and 1351015 (795 cases, 477 s; two kinds of known causes: D0898's
+  Monte Carlo replacement and R's 30 s limit in qbirthday with coincident 1): the end condition holds. The whole test
+  of five seeds (3979 cases) passed in 2936 s on the loaded machine (its limit raised to 60 minutes).
+- A first version gave qmvnorm the one-dimensional identity without a matrix as qmvt; mvtnorm's qmvnorm stops there
+  ("'sigma' not specified: cannot compute qnorm", 207 cases then differed): reverted for qmvnorm.

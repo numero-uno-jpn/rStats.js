@@ -62,7 +62,9 @@ function probCall(f: (i: FuzzCase["input"], o: Opts) => { value: number; error: 
 /** The probability of the equicoordinate rectangle of a quantile q (as the quantile's tail) */
 function quantileProb(c: FuzzCase, q: number): number {
   const o = mvOptions(c.opts);
-  const d = Number(c.input.dim);
+  // (the dimension of the matrix given; without one, mvtnorm's qmvt is one-dimensional: the array's dim is that of a
+  // matrix not passed)
+  const d = (o.corr ?? o.sigma)?.length ?? 1;
   const tail = (o.tail as string | undefined) ?? "lower.tail";
   const lower = new Array<number>(d).fill(tail === "upper.tail" ? q : tail === "both.tails" ? -q : -Infinity);
   const upper = new Array<number>(d).fill(tail === "upper.tail" ? Infinity : q);
@@ -115,17 +117,86 @@ const CALLS: Record<string, FuzzCall> = {
   qmvt: quantCall((i, o) => qmvt(num1(i.p), num1(i.df), o)),
 };
 
-const KNOWN: KnownFuzz[] = [];
+// ---- the known differences (1.35.1 P3e, experiments/check1351-p3a-log.md section 12; R's behaviour on the arrays'
+// levels: experiments/check1351-p3e-misc-probe1.{R,txt}, references experiments/check1351-p3e-misc-mpmath1.{py,txt})
+const has = (c: FuzzCase, k: string): boolean => c.opts[k] !== undefined;
+const notPositiveInteger = (v: number): boolean => !(Number.isInteger(v) && v >= 1);
+/** pbirthday and qbirthday: classes below 1, or coincident not a positive integer */
+const badBirthday = (c: FuzzCase): boolean => (has(c, "classes") && !(num1(c.opts.classes) >= 1)) || (has(c, "coincident") && notPositiveInteger(num1(c.opts.coincident)));
+/** psmirnov and qsmirnov: sizes that are not positive integers */
+const badSmirnovSizes = (c: FuzzCase): boolean => nums(c.input.sizes).some(notPositiveInteger);
+/** qsmirnov at p = 0 or 1, or where R gives -1 or Inf (above P(D < the largest value)) */
+const smirnovEdge = (c: FuzzCase): boolean => nums(c.input.x).some((p) => p === 0 || p === 1) || [(c.r.value as Opts | undefined)?.v].flat().some((v) => v === "Inf" || v === "-1");
+/** z = sqrt(m n / (m + n)) q in [0.7, 1) for one of the points (D1002) */
+const nearOne = (c: FuzzCase): boolean => {
+  const [m, n] = nums(c.input.sizes);
+  return nums(c.input.x).some((q) => { const z = Math.sqrt((m! * n!) / (m! + n!)) * q; return z >= 0.7 && z < 1; });
+};
+/** Limits with lower > upper somewhere */
+const reversed = (c: FuzzCase): boolean => nums(c.input.lower).some((l, i) => l > nums(c.input.upper)[i]!);
+
+const BIRTHDAY = "NEW-misc-1 (D0401's kind): pbirthday and qbirthday with classes below 1 or coincident not a positive integer are an error; R's values have no meaning (pbirthday(32, classes = 0.5) 1.8e42, qbirthday(1, coincident = 0.5) -181.5)";
+const QBIRTHDAY_P = "NEW-misc-2 (D0401's kind, documented @throws): qbirthday of a probability outside [0, 1] is an error; R gives 1 below 0 and c (k - 1) + 1 above 1";
+const R_STOPS = "D0401's kind (R stops): pbirthday of NaN (R: \"NA/NaN argument\"; rStats.js NaN as its other distribution functions)";
+const DMULTINOM = "NEW-misc-3 (D0401's kind): dmultinom of counts that are not non-negative integers is an error; R returns a value (0.236 for x = c(5.5, 3), 0 on the log scale for x = -1)";
+const SMIRNOV_SIZES = "NEW-misc-4 (D0401's kind): psmirnov and qsmirnov with sizes that are not positive integers are an error; R returns values (0 and 1 at the ends, Inf with a warning for sizes 0)";
+const pbvReversed = "D0401's kind (R stops): lower > upper; mvtnorm stops (\"at least one element of 'lower' is larger than 'upper'\"), rStats.js gives 0";
+const PSMIRNOV_LOG = "NEW-misc-5 (r-inaccurate, rounding): psmirnov's log of a lower tail of 1 (P(D >= 1) = 0 given z): R -2.2e-16, rStats.js log1p(-0) = 0 (experiments/check1351-p3e-misc-probe1.txt)";
+const PBVNORM_NEAR1 = "NEW-misc-6 (r-inaccurate): pbvnorm at rho = 1 - 8.2e-11: R 0.20688134649787, off by 9.5e-12 (mpmath 0.20688134648837963, rStats.js 0.2068813464883797; experiments/check1351-p3e-misc-mpmath1.txt)";
+
+const rNaN = (c: FuzzCase): boolean => [(c.r.value as Opts | undefined)?.v].flat().includes("NaN");
+const nonIntegerDf = (c: FuzzCase): boolean => { const d = num1(c.input.df); return Number.isFinite(d) && d > 0 && !Number.isInteger(d); };
+const oneDimCorr = (c: FuzzCase): boolean => nums(c.input.lower ?? []).length === 1 && c.r.error !== undefined && /sigma.*not specified/.test(c.r.error);
+const MV_REVERSED = "D0401's kind (R stops): lower > upper; mvtnorm stops (\"at least one element of 'lower' is larger than 'upper'\"), rStats.js gives 0";
+const MV_ONE_DIM = "D0401's kind (R stops): pmvnorm and qmvnorm in one dimension with corr only; mvtnorm stops (\"'sigma' not specified: cannot compute pnorm\" or qnorm)";
+const MV_TAIL_NAN = "NEW-misc-7 (r-fails): mvtnorm's pmvnorm and pmvt are NaN (with error NaN, \"Normal Completion\") for rectangles far in the upper tail (every lower limit above 5, the upper limits Inf), where the probability is 2.4e-40 (mpmath, experiments/check1351-p3e-misc-mpmath1.txt #402) or 4.6e-4 for df = 2";
+
+const rError = (re: RegExp) => (c: FuzzCase): boolean => c.r.error !== undefined && re.test(c.r.error);
+const Q_STOPS = "D0401's kind (R stops): mvtnorm's qmvnorm and qmvt stop on a two-sided quantile for p < 0.5 (\"cannot compute two-sided quantile for p < 0.5\"; P(-c <= X <= c) = p has its root), on p = 0 or 1 (qmvnorm in two or more dimensions: \"'upper' not specified or contains NA\", qmvt: \"'p' is not a double between zero and one\"; rStats.js the ends of the support, as R's one-dimensional qmvnorm), on a univariate sigma other than 1 in qmvt, and after the experiment's 30 s";
+const Q_MINPTS = "NEW-misc-8 (r-inaccurate): qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below: mvtnorm integrates with its minimum number of points (752 in three dimensions, its help), and its probability at its quantile is 1e-3 off the target (more than its f.quantile and the tolerances)";
+/** maxpts below 1000 with abseps of 0 or below (mvtnorm's minimum number of points, no tolerance) */
+const lowBudget = (c: FuzzCase): boolean => has(c, "maxpts") && !(num1(c.opts.maxpts) >= 1000) && has(c, "abseps") && num1(c.opts.abseps) <= 0;
+
+const BIRTHDAY_INF = "NEW-misc-9 (R's value has no meaning): pbirthday with classes not an integer and n above them: R's product 1 - prod (1 - i / c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js 1 (n > c: a coincidence is certain)";
+
+const KNOWN: KnownFuzz[] = [
+  { fn: "psmirnov", when: (c) => c.r.warnings.some((w) => w.startsWith("computation of exact probability failed")), reason: "D0898: psmirnov with log.p where a q has probability 0: R replaces the vector by a Monte Carlo approximation with its warning" },
+  { fn: "qbirthday", when: (c) => c.r.error === "reached elapsed time limit", reason: "R does not finish within the experiment's 30 s (qbirthday with coincident 1 and p near 1); rStats.js gives 1" },
+  { fn: "pbirthday", when: (c) => !Number.isInteger(num1(c.opts.classes ?? 365)) && num1(c.input.x) > num1(c.opts.classes ?? 365) && [(c.r.value as Opts | undefined)?.v].flat()[0] === "Inf", reason: BIRTHDAY_INF },
+  { fn: "qmvnorm", when: rError(/sigma.*not specified/), reason: MV_ONE_DIM },
+  { fn: "qmvnorm", when: rError(/two-sided quantile|not specified or contains NA/), reason: Q_STOPS },
+  { fn: "qmvnorm", when: lowBudget, reason: Q_MINPTS },
+  { fn: "qmvt", when: rError(/'df' is not an integer|.df. is not an integer/), reason: "D0949: mvtnorm's qmvt takes an integer df only (\"'df' is not an integer\")" },
+  { fn: "qmvt", when: rError(/two-sided quantile|not specified or contains NA|not a double between zero and one|not implemented for univariate|elapsed time limit/), reason: Q_STOPS },
+  { fn: "qmvt", when: lowBudget, reason: Q_MINPTS },
+  { fn: "qmvt", when: (c) => num1(c.input.df) < 0 && c.r.error !== undefined, reason: "D0401's kind (R stops): qmvt with a negative df: rStats.js NaN, as mvtnorm in most cases (\"NaNs produced\"), where mvtnorm's root search stops for some (\"f.lower = f(lower) is NA\")" },
+  { fn: "pmvnorm", when: reversed, reason: MV_REVERSED },
+  { fn: "pmvnorm", when: oneDimCorr, reason: MV_ONE_DIM },
+  { fn: "pmvnorm", when: rNaN, reason: MV_TAIL_NAN },
+  { fn: "pmvt", when: nonIntegerDf, reason: "D0949: mvtnorm's pmvt takes an integer df only (\"'df' is not an integer\")" },
+  { fn: "pmvt", when: reversed, reason: MV_REVERSED },
+  { fn: "pmvt", when: rNaN, reason: MV_TAIL_NAN },
+  { fn: "pbirthday", when: badBirthday, reason: BIRTHDAY },
+  { fn: "pbirthday", when: (c) => Number.isNaN(num1(c.input.x)) && c.r.error !== undefined, reason: R_STOPS },
+  { fn: "qbirthday", when: badBirthday, reason: BIRTHDAY },
+  { fn: "qbirthday", when: (c) => !(num1(c.input.x) >= 0 && num1(c.input.x) <= 1), reason: QBIRTHDAY_P },
+  { fn: "dmultinom", when: (c) => nums(c.input.x).some((v) => !(Number.isInteger(v) && v >= 0)), reason: DMULTINOM },
+  { fn: "psmirnov", when: badSmirnovSizes, reason: SMIRNOV_SIZES },
+  { fn: "psmirnov", when: (c) => c.opts.exact === false && nearOne(c), reason: "D1002: the asymptotic Kolmogorov p-value where z = sqrt(m n / (m + n)) q is just below 1" },
+  { fn: "psmirnov", when: (c) => c.opts["log.p"] === true && c.input.z !== undefined && nums(c.input.x).includes(1), reason: PSMIRNOV_LOG },
+  { fn: "qsmirnov", when: badSmirnovSizes, reason: SMIRNOV_SIZES },
+  { fn: "qsmirnov", when: smirnovEdge, reason: "D0897: qsmirnov at p = 0 and above P(D < the largest value) gives the ends of the support; R -1 for a one-sided statistic at 0 and Inf above (with a warning), or a lower value at p = 1 where its P(D < q) rounds to 1" },
+  { fn: "pbvnorm", when: reversed, reason: pbvReversed },
+  { fn: "pbvnorm", when: (c) => Math.abs(num1(c.input.rho)) > 1 - 1e-9 && Math.abs(num1(c.input.rho)) < 1, reason: PBVNORM_NEAR1 },
+];
 
 describe("dmultinom, birthday, Smirnov and multivariate probabilities on covering arrays against R (fuzz1351-distributions-misc)", () => {
-  // Recorded, its triage not finished (1.35.1 P3, briefs/check-1.35.1/p3a-done.ja.md section 2.6): 982 of 2394 cases
-  // differ in 62 kinds, most of them the arrays' invalid levels (lower > upper, df 0, classes 0, maxpts 0 or 0.5, abseps
-  // below 0, corr and sigma together on a singular matrix) where R and rStats.js disagree on stopping; one run takes
-  // about 27 minutes. Skipped until they are sorted
-  it.skip("agrees with R except the known differences", () => {
+  // (sorted in 1.35.1 P3e, briefs/check-1.35.1/p3a-done.ja.md section 3: most of the differences are the arrays'
+  // invalid levels, known above with their reasons)
+  it("agrees with R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     for (const fn of Object.keys(CALLS)) expect(counts[fn] ?? 0, fn).toBeGreaterThan(0);
-    // (about 12 minutes: rStats.js's quasi-Monte Carlo of up to five dimensions to the arrays' abseps and maxpts, twice
-    // per case for the error estimate)
-  }, 1_800_000);
+    // (12 to 40 minutes for five seeds: rStats.js's quasi-Monte Carlo of up to five dimensions to the arrays' abseps and
+    // maxpts, twice per case for the error estimate)
+  }, 3_600_000);
 });

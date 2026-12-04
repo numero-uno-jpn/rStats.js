@@ -86,7 +86,12 @@ export function psmirnov(q: number | readonly number[], sizes: readonly number[]
       }
     } else {
       const t = psmirnovTails(d, m, n, { alternative, ...(options.z === undefined ? {} : { z: options.z }) });
-      p = lower ? t.lower : t.upper;
+      // the larger tail as 1 - the smaller (each sum keeps the smaller's relative accuracy; the larger's own sum was
+      // 1 - 3.3e-16 where the other is exactly 0), its log as log1p (1.35.1 P3e)
+      const mine = lower ? t.lower : t.upper;
+      const other = lower ? t.upper : t.lower;
+      if (mine > other) return options.logP === true ? Math.log1p(-other) : 1 - other;
+      p = mine;
     }
     return options.logP === true ? Math.log(p) : p;
   };
@@ -115,7 +120,8 @@ export interface QsmirnovOptions {
  * qsmirnov([0.05, 0.5, 0.95], [5, 7]); // [0.28571, 0.45714, 0.8]
  * ```
  *
- * @throws RangeError for a probability outside [0, 1].
+ * A probability outside [0, 1] gives NaN, as R.
+ *
  * @category Distributions
  */
 export function qsmirnov(p: number, sizes: readonly number[], options?: QsmirnovOptions): number;
@@ -147,7 +153,8 @@ export function qsmirnov(p: number | readonly number[], sizes: readonly number[]
   const cdf = (t: number): number => (t === 0 ? 0 : psmirnovTails(values[t]! / (m * n), m, n, { alternative, ...zOpt }).lower);
   const one = (prob: number): number => {
     if (Number.isNaN(prob)) return NaN;
-    if (!(prob >= 0 && prob <= 1)) throw new RangeError("qsmirnov: 'p' must be in [0, 1]");
+    // outside [0, 1]: NaN, as R (and the other quantile functions; it was an error, 1.35.1 P3e)
+    if (!(prob >= 0 && prob <= 1)) return NaN;
     // p = 1: no value of the support has P(D < q) = 1; the largest value (R: Inf with a warning; Choice 5)
     if (prob === 1) return values[values.length - 1]! / (m * n);
     let lo = 0, hi = values.length - 1;

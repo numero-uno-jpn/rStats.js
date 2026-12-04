@@ -138,3 +138,94 @@ misc と qcc 系の整理 (2.6・2.8、どちらも試験は it.skip)、basic �
 
 ### 2.14 全体の試験 (Node 24、2026-12-04 21:0x、p3b の変更も含む作業ツリー)
 9108 通過、15 失敗、37 飛ばし。失敗の内訳: fixture のない fuzz1351 の試験 (distributions・descriptive の 6 本は `test/fixtures/fuzz1351/{distributions,descriptive}.json.gz` がないため。`FUZZ_FROM_EXPERIMENTS=1` ではすべて通る)、p3b の回帰の 3 本、`fuzzCoverage.test.ts` 5 件 (regression の factors と、exempt に入れた pbirthday・qbirthday の exact で todo の組の数が変わったため: きれいな作業ツリーで `--write-todo`)、`fuzz135-realdata` は負荷で 120 s を超えただけ (単独では 71 s で通過)。変更した関数を使う既存の試験 (grep で拾った約 80 本、fuzz135-descdist を含む) はすべて通過。`npx tsc --noEmit` は p3b の 1 件だけ。
+
+## 3. p3e (misc と qcc 系の仕分け、2026-12-04 21:00〜12-05 01:40) の報告
+
+記録は `experiments/check1351-p3a-log.md` の 11・12 節。コミットしていない。docker は `p3e-*` だけ。途中で HEAD が df821017 (fixture) に進んだ。
+
+### 3.1 関数ごとのケース数と種ごとの新しい種類 (KNOWN 外 / うち新しい原因)
+| 実験 | ケース | 種ごと (仕分け前の KNOWN 外の初出種類) | 追加の種 (仕分け後の新しい種類) | 終わりの条件 |
+|---|---|---|---|---|
+| qcc (8 種、8350 件: qcc 5772・shewhart.rules 112・cusum 619・ewma 613・ewmaSmooth 237・oc.curves 305・process.capability 270・mqcc 126・qcc.overdispersion.test 157・pareto.chart 72・qcc.groups 67) | 3 種は 3124 件 | 114/46/33 | 1351014: 7 (新原因 5)、1351015: 3 (新原因 1)、1351016: 3 (新原因 1、ほか rStats.js の誤り 1 を修正)、1351017: 2 (新原因 1)、1351018: 1 (既知の原因 NEW-qcc-25) | 満たす (最後の種は既知の原因だけ) |
+| misc (5 種、3979 件: dmultinom 187・pbirthday 156・qbirthday 135・psmirnov 139・qsmirnov 106・pmvnorm 779・pmvt 779・pbvnorm 150・qmvnorm 773・qmvt 775) | 3 種は 2394 件 | 46/8/8 | 1351014: 2 (新原因 1: NEW-misc-9、qmvt の負の df で R の根探しが止まる)、1351015: 2 (既知の原因 D0898・R の 30 秒) | 満たす |
+
+種は 1 種ずつ流して実験の JSON の関数ごとの後ろに継いだ (2.12 と同じ。行は他の種に依らない)。fixture の作り直しでは全種を一度に流す
+(oracle/fuzz1351.R の qcc は 8 種、misc は 5 種。R は 1 種あたり qcc 4〜17 分、misc 6〜8 分、混んだ機械で)。
+
+### 3.2 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p3a.test.ts` に 11 件)
+qcc 系 (`src/descriptive/qcc.ts`・`qccTools.ts`、根拠 `experiments/check1351-p3e-qcc-probe1.txt` ほか):
+1. np の UCL が n を超えた (qcc は n で頭打ち)。2. g の限界を与えた std.dev から計算していた (qcc は中心から c√(1−1/c))。
+3. 欠測の群の大きさが 1 (qcc は 0。sizes なしの全図、newdata も。c 図の等しい大きさの検査は欠測でない群で)。
+4. xbar.one・c・g で大きさが違うと限界を群ごとに出していた (限界は大きさに依らない: 1 組)。
+5. c 図の newsizes が互いに違っても通した (qcc の検査)。6. `type` が必須だった (qcc は "xbar" を警告つきで仮定: 型を省略可にし同じ警告)。
+7. cusum・ewma で newdata なしの newsizes をエラーに (qcc は使わない)。
+8. processCapability: 信頼水準を検査しない、仕様限界が両方欠測でも通す、ν の d² があふれて Cpm の区間が NaN。
+9. mqcc: center と cov を与えたとき変数の尺度をデータから取り cov を Inf/0 に (「特異」)、信頼水準を検査しない、
+   T2.single で center を与えたとき共分散を平均の周りで (qcc は与えた center の周り。probe ではなく case 4007 の R の値)。
+10. paretoChart の欠測 (並べ替えの比較が NaN で順が崩れ和が NaN。qcc は欠測を最後に、和から除く)。
+11. xbar 図の重みつき中心が等しい値で数 ulp ずれる (残差の 2 回目の和)。
+12. D0401 の種類として新しくエラーに: runLength が正の整数でない、nsigmas ≤ 0 (使うとき。qcc も "invalid conf argument")、
+    k が 2 以上の整数でない。
+misc (`src/distributions/mvt.ts`・`smirnov.ts`、根拠 `experiments/check1351-p3e-misc-probe1.txt`・`-mpmath1.txt`):
+13. pmvnorm・pmvt で corr も sigma もないとエラー (mvtnorm は単位行列。qmvt は 1 次元の単位行列、qmvnorm は mvtnorm も止まるのでエラーのまま)。
+14. pmvt・qmvt の df = 0 がエラー (mvtnorm の help: 正規)。qmvt の負の df は NaN (mvtnorm と同じ)。
+15. maxpts < 1 で NaN や 0 (今は 1 シフトあたり最低 64 点。1 点だと 12 シフトが急な被積分関数の同じ側に落ち、誤差 5.7e-11 に推定 3.5e-16)。
+16. シフトの和の丸め (一定の被積分関数を 83000 回足して 1.7e-14: Kahan の和に)、上半分の区間を Φ(b)−Φ(a) で (7.4e-16 の 5 % を失う: 上側の差に)。
+17. qmvnorm・qmvt の p = 0・1 がエラー (端の値に。R は 1 次元の qmvnorm だけ値、ほかは止まる)。
+18. psmirnov の大きい方の裾が 1 − 3.3e-16 (今は 1 − 小さい方、対数は log1p)。19. qsmirnov の [0, 1] の外がエラー (R と他の分位点関数どおり NaN)。
+
+### 3.3 R の誤りと差異 DB の案 (試験の reason の仮番号。英文は試験の文字列がそのまま案)
+- R の誤り・失敗: NEW-qcc-13 (標準偏差 0 で Cpm が NaN)、NEW-qcc-15 (中心が仕様限界に丸めの範囲で一致: 指数が数 ulp の差、qcc の中心が 1 ulp ずれる)、
+  **NEW-qcc-17 (r-bug、要報告の候補)** p・np・c・u の OC 曲線が端数の LCL で floor(LCL) を管理内に数える (p = 0.05, n = 20 で β 0.0159、正しくは 0.00257)、
+  NEW-qcc-23 (cusum の MR が欠測で NA)、NEW-qcc-25 (xbar.one の中心が sizes・newsizes と欠測で NA)、
+  NEW-misc-5 (psmirnov の log の丸め −2.2e-16)、NEW-misc-6 (pbvnorm で ρ = 1 − 8.2e-11 のとき 9.5e-12 ずれる)、
+  NEW-misc-7 (pmvnorm・pmvt が上側の遠い矩形で NaN)、NEW-misc-8 (maxpts < 1000 と abseps ≤ 0 の分位点が最小点数で 1e-3 ずれる)。
+- R だけが止まる (D0401 の種類): lower > upper (pmvnorm・pmvt・pbvnorm)、1 次元で corr だけ (pmvnorm・qmvnorm)、両側の p < 0.5・p = 0, 1・1 次元の sigma ≠ 1 (qmvnorm・qmvt)、
+  pbirthday(NaN)、NEW-qcc-7 (c 図の欠測)、NEW-qcc-14 (processCapability の欠測と target)、NEW-qcc-18 (OC 曲線の欠測・p > 1)、NEW-qcc-20 (mqcc の T2 の names、1e-300 の特異)、qmvt の負の df の一部、R の 30 秒超え。
+- R の値に意味がない (rStats.js はエラーか自分の式): NEW-misc-1〜4 (pbirthday・qbirthday の classes < 1・整数でない coincident・p の外、dmultinom の整数でない x、
+  psmirnov・qsmirnov の不正な sizes)、NEW-misc-9 (整数でない classes で n > c: R Inf)、NEW-qcc-1 (run.length)、NEW-qcc-2 (confidence.level の外)、NEW-qcc-5 (0 以下・端数の sizes)、
+  NEW-qcc-9 (値のない群)、NEW-qcc-11・-12・-19・-22・-24・-26、NEW-qcc-21 (ewmaSmooth の lambda −1〜0、課題 2 の決定: R は値を返すが符号の交互する重みで意味がないので KNOWN、rStats.js はエラーのまま)。
+- 設計 (所有者の判断を仰ぐもの): **NEW-qcc-3** (行列の sizes: rStats.js は qcc の help どおり行の値の数、qcc は与えた sizes を使う)、
+  **NEW-qcc-6** (k: rStats.js は sd.xbar.one の k を使う、qcc の qcc() は k を無視する)、NEW-qcc-8・-16 (newsizes・size の既定は文書済み)、
+  NEW-qcc-10 (cusum・ewma の 1 値の群と sizes)、**NEW-qcc-27** (np の大きさ違いと与えた center の解釈: qcc は p = center/n_i と平均の p、
+  rStats.js は p = center/n_1。どちらも根拠が弱い。`experiments/check1351-p3e-qcc-probe2.txt`)。
+- qcc の読み方を試験の呼び出しで再現したもの (残りは比べる): run.length の不正は除いて runs を比べない (NEW-qcc-1)、confidence.level > 1 は nsigmas、limits ありでは不使用 (NEW-qcc-2)、
+  nsigmas ∈ (0, 1) は信頼水準 (NEW-qcc-4: qcc の limits 関数の conf の読み。nsigmas の help と食い違う R の誤り)。
+- 既存の項目: D0897 (qsmirnov の端)、D0898、D1002、D0949。
+
+### 3.4 未解明
+なし (NEW-qcc-27 は解明済みだが方針が未決)。
+
+### 3.5 exempt・fn-map
+追加なし。
+
+### 3.6 網羅の数の変化 (`--from-experiments --no-write`、coverage.json は書かない)
+fixture だけ → 実験の JSON (`--extra`) を足して: descriptive の組の未照合 1415 → 1386、3 つ組 479 → 417 (qcc の 5 種の追加分)。distributions は 40 / 0 のまま
+(misc の 2 種で変わらず)。関数・キー・値の未照合は両分野とも 0 のまま。coverage.json は書いていない (`--no-write`)。
+
+### 3.7 TSDoc を変えた所
+`QccOptions.type` (省略可、既定 xbar と警告)・`QccOptions.runLength`・`QccOptions.nsigmas`・`QccOptions.k`、`qcc` の options 既定 {}、
+`ProcessCapabilityOptions.confidenceLevel`、`MqccOptions.center`・`MqccOptions.confidenceLevel`、`ParetoChartResult.names`、
+`MvtOptions.corr`・`MvtOptions.maxpts`、`pmvt` の @param df、`qmvt` の説明 (df 0・負)、`QmvtOptions.tail` (p = 0, 1)、`qsmirnov` (@throws を削り NaN の文)。
+
+### 3.8 既存の試験の期待値を変えた所と根拠
+- `test/qccbt118Edge.test.ts` "runs, nsigmas 0, labels, decision interval at the boundary": nsigmas 0 の限界 (中心で lcl = ucl) → エラー。根拠 `experiments/check1351-p3e-qcc-probe1.txt` ("xbar.one nsigmas = 0": invalid conf argument)。
+- `test/emmeans123edge.test.ts` "infinite limits, empty intervals, a covariance matrix, errors": `pmvnorm([0, 0], [1, 1], {})` のエラー → 0.11651623566859806。根拠 `experiments/check1351-p3e-misc-probe1.txt`。
+
+### 3.9 変更したファイル (p3e)
+- src: `src/descriptive/qcc.ts`、`src/descriptive/qccTools.ts`、`src/distributions/mvt.ts`、`src/distributions/smirnov.ts`
+- 試験: `test/fuzz1351-descriptive-qcc.test.ts`、`test/fuzz1351-distributions-misc.test.ts` (どちらも it.skip を外した。misc の上限 60 分)、`test/check1351Fixes-p3a.test.ts`、`test/qccbt118Edge.test.ts`、`test/emmeans123edge.test.ts`
+- 実験: `experiments/fuzz1351-descriptive-qcc.{R,json}` (8 種)、`experiments/fuzz1351-distributions-misc.{R,json}` (5 種)、新 `experiments/check1351-p3e-{qcc-probe1,qcc-probe2,misc-probe1}.{R,txt}`・`experiments/check1351-p3e-misc-mpmath1.{py,txt}`、記録 `experiments/check1351-p3a-log.md` (11・12 節)
+- oracle の写し: `oracle/_fuzz1351-descriptive-qcc.R`、`oracle/_fuzz1351-distributions-misc.R`
+- briefs: `arrays/fuzz1351-descriptive-qcc.json` (種 1351014〜18)、`arrays/fuzz1351-distributions-misc.json` (種 1351014〜15)、この報告
+
+### 3.10 確認した試験
+`FUZZ_FROM_EXPERIMENTS=1` で qcc (8 種 8350 件、KNOWN 外 0) と misc (5 種 3979 件、KNOWN 外 0) が通過。変えた関数を使う既存の試験 83 本 (grep で
+pmvnorm・pmvt・qmvnorm・qmvt・pbvnorm・emmeans・gsDesign・polychor・timeROC・glht・smirnov・ksTest・qcc 系・birthday・dmultinom を使うもの、3085 件) が通過。
+`npx tsc --noEmit` はエラーなし。Node 22 は流していない。
+
+### 3.11 残り・注意
+- fixture (`test/fixtures/fuzz1351/{descriptive,distributions}.json`) は 3 種のまま: 作り直すまで qcc・misc の試験は FUZZ_FROM_EXPERIMENTS=1 でだけ通る (copy の検査と件数)。
+- misc の試験は 5 種で混んだ機械で 49 分 (2936 s、通過。上限 60 分)。全体の試験の時間に効く: fixture では分けて流すか上限の見直しを。
+- mvt の変更で 5 % ほど遅くなった (tdroc119Edge の pmaxAbsExceed 単独 44.5 → 46.9 s)。その試験は混んだ機械で 120 s の上限に一度かかった (HEAD でも単独 44 s)。
+- NEW-qcc-17 は qcc の作者への報告の候補 (送るのはユーザー)。NEW-qcc-3・-6・-27 は所有者の判断。
