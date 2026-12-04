@@ -1031,6 +1031,10 @@ function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Contex
   if (!Number.isFinite(lo) || !Number.isFinite(hi)) {
     throw new Error("cannot compute the confidence interval because the differences are not finite");
   }
+  // two constant samples: every difference is the same, and the samples shifted by it are all tied (R's error), also
+  // where the shift does not round back to the other sample (two constants times 1e-300 gave a degenerate interval
+  // before 1.35.1; R: "lower < upper is not fulfilled")
+  if (lo === hi) throw new Error("cannot compute the confidence interval because all observations are tied");
   const stat = (d: number, corr: boolean): number => {
     const [, centre, sigma] = rankSumStat(
       x.map((v) => v - d),

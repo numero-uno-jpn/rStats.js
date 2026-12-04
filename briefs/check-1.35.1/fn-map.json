@@ -23,6 +23,13 @@
     "var": { "export": "variance" },
     "powerEpiInt": { "export": "powerEpiInt" },
     "ssizeEpiInt": { "export": "ssizeEpiInt" },
+    "wilcox_TOST": { "export": "wilcoxTOST", "options": { "low_eqbound": "lowEqbound", "high_eqbound": "highEqbound" } },
+    "boot_t_TOST": {
+      "export": "bootTTOST",
+      "options": { "low_eqbound": "lowEqbound", "high_eqbound": "highEqbound", "boot_ci": "bootCi", "rm_correction": "rmCorrection", "bias_correction": "biasCorrection", "eqbound_type": "eqboundType" }
+    },
+    "smooth": { "export": "smoothRoc" },
+    "roc.test": { "export": "rocTest", "options": { "partial.auc": "partialAuc", "partial.auc.focus": "focus", "partial.auc.correct": "correct" } },
     "rank": { "export": "rank", "options": { "na.last": { "to": "naLast", "values": { "true": "last", "false": "first" } } } },
     "cov": { "export": "cov" },
     "cov.matrix": { "export": "cov" },

@@ -30,16 +30,11 @@ const gsd = (r: GsdesignResult): Fields => ({
   ...(r.numEvents === undefined ? {} : { numEvents: r.numEvents }),
   warnings: r.warnings,
 });
-// clinfun finds each boundary and the drift with uniroot at its default tolerance (D1074; test/gsdesign.test.ts takes 5e-4
-// for two looks and 3e-3 from three): with the Miwa algorithm R's values are reproducible but not the roots, which
-// rStats.js solves to 1e-13. The arrays reach designs where that tolerance costs more: three or four looks, a level of
-// 0.01, or a futility boundary (experiments/check1351-power-gsd3.R: R's Pocock boundary of case 34 has the type I error
-// 0.009677 where 0.01 was asked, rStats.js's 0.0100000; relative differences up to 5e-3 in the boundaries and sizes).
-// Those designs are compared at 1e-2 (D1074), the others at 5e-4; the futility rule of 1.35.0 that this found was off by
-// up to 10% (experiments/check1351-power-gsd2.R) and is fixed
-const gsdTol = (c: FuzzCase): CompareOptions => ({
-  tol: nums(c.input.ifrac).length >= 3 || c.factors?.sigLevel === "<0.05" || (c.factors?.deltaFb ?? "default") !== "default" ? 1e-2 : 5e-4,
-});
+// clinfun finds each boundary and the drift with uniroot at its default tolerance (D1074): with the Miwa algorithm R's
+// values are reproducible but not the roots, which rStats.js solves to 1e-13. Compared at 5e-4 throughout (the owner's
+// decision of 2026-12-04: no wider tolerance); the designs where R's roots are farther off are known differences below
+// alphaR and powerR are R's design measured against its own targets (for the known differences), not compared
+const gsdTol: CompareOptions = { tol: 5e-4, skip: ["alphaR", "powerR"] };
 
 const covariates = (c: Record<string, unknown>): EpiIntCovariates =>
   Object.fromEntries(Object.entries(c).map(([k, v]) => [k, n1(v)])) as unknown as EpiIntCovariates;
@@ -87,7 +82,32 @@ const CALLS: Record<string, FuzzCall> = {
 };
 
 const rValue = (c: FuzzCase, k: string): string | undefined => [(c.r.value as Record<string, unknown> | undefined)?.[k]].flat()[0] as string | undefined;
+// the covariates' levels outside their range (the error levels of briefs/check-1.35.1/factors/tests.json)
+const EPI_VALID: Record<string, string[]> = {
+  p: ["(0,1)"], G: ["(0,1)", ">=1"], rho2: ["0", "(0,1)"], p00: ["(0,1)"], p01: ["(0,1)"], p10: ["(0,1)"], p11: ["(0,1)"],
+  mya: [">=1"], myb: [">=1"], myc: [">=1"], myd: [">=1"],
+};
+const epiInvalid = (c: FuzzCase): boolean =>
+  Object.entries(EPI_VALID).some(([k, ok]) => { const l = c.factors?.[k] ?? "default"; return l !== "default" && !ok.includes(l); });
+// R's design off its own level: the type I error of R's efficacy boundary (by Miwa, in the experiment) differs from the
+// level asked by more than the tolerance of the comparison, relatively
+const rAlphaOff = (c: FuzzCase): boolean => {
+  const a = Number(rValue(c, "alphaR"));
+  const level = Number(c.opts["sig.level"] ?? 0.05);
+  return Math.abs(a / level - 1) > 5e-4;
+};
+
 const KNOWN: KnownFuzz[] = [
+  ...(["gsdesign.normal", "gsdesign.binomial", "gsdesign.survival"] as const).map((fn) => ({
+    fn,
+    when: rAlphaOff,
+    reason: "D1074: clinfun's root tolerance: the type I error of R's efficacy boundary (alphaR, by mvtnorm's Miwa algorithm in the experiment) is off the level asked by more than 5e-4 relatively (8.7e-4 to 4e-2 in the cases that differ; rStats.js's roots are to 1e-13), so its boundaries, drift and sizes differ by 1e-4 to 5e-3",
+  })),
+  ...(["powerEpiInt", "ssizeEpiInt"] as const).map((fn) => ({
+    fn,
+    when: epiInvalid,
+    reason: "D0401 (new item): a covariate outside its range (p, p00..p11 outside (0, 1), G <= 0, rho2 outside [0, 1), a negative count) is an error in rStats.js; powerSurvEpi returns a value or NaN",
+  })),
   {
     fn: "power.stratify",
     when: (c) => rValue(c, "optimValue") !== "0",

@@ -1,0 +1,14 @@
+A all events 1:4                         0.6763549662
+B first censored                         0.5836467544
+C last censored                          0.5326659344
+D first time event+censoring             0.5887776121
+E last time event+censoring              0.5326659344
+F one time, mixed                        ERROR: replacement has length zero
+G one time, all events                   ERROR: replacement has length zero
+H NA time                                0.6702558866
+I middle tie event+censoring             0.5326659344
+J two times                              0.6594356696
+K last two censored                      0.3758788401
+L one control subject                    ERROR: replacement has length zero
+M scaled 1e300 of A                      0.6763549662
+N offset 1e8 of A                        ERROR: replacement has length zero

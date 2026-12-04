@@ -1,5 +1,5 @@
 {
-  "$comment": "The covering arrays of experiments/fuzz1351-tests-toster.R (P1: TOSTER's log_TOST and wilcox_TOST of 1.35.0). Extra factor sample (wilcox_TOST): default = two samples, one = y left out.",
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-toster.R (P1: TOSTER's log_TOST and wilcox_TOST of 1.35.0). Extra factor sample (wilcox_TOST): default = two samples, one = y left out. 1.35.1 P1 (second part): the axes constant, single, scaleHuge, scaleTiny, offset, pow2 and wilcox_TOST's low_eqbound/high_eqbound added; largeN is one case per function outside the arrays (the owner's decision of 2026-12-04).",
   "seeds": [
     1351001,
     1351002,
@@ -18,7 +18,13 @@
         "@na",
         "@ties",
         "@outlier",
-        "@smallN"
+        "@smallN",
+        "@constant",
+        "@single",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@offset",
+        "@pow2"
       ],
       "custom": [
         "eqb"
@@ -31,6 +37,8 @@
       "export": "wilcoxTOST",
       "factors": [
         "eqb",
+        "lowEqbound",
+        "highEqbound",
         "hypothesis",
         "paired",
         "ses",
@@ -40,7 +48,13 @@
         "@na",
         "@ties",
         "@outlier",
-        "@smallN"
+        "@smallN",
+        "@constant",
+        "@single",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@offset",
+        "@pow2"
       ],
       "custom": [
         "eqb"
@@ -59,7 +73,11 @@
           },
           "reason": "paired needs y (sample one leaves y out)"
         }
-      ]
+      ],
+      "r": {
+        "lowEqbound": "low_eqbound",
+        "highEqbound": "high_eqbound"
+      }
     }
   }
 }

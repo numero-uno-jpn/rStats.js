@@ -53,3 +53,53 @@
     instead of `null`; logTOST paired with a constant x or y lacks R's "the standard deviation is zero"
     (`check1351-toster-sd1.R`: paired only, x or y constant; unpaired no warning). All three fixed. TOSTER's messages and the
     warnings of its call are recorded together, sorted, as rStats.js gives both as warnings.
+
+## P1, second part (2026-12-04, the owner's decisions of the day)
+
+13. The summary's `newBySet` now counts only the kinds that are not all known (the owner's decision 1); `newBySetAll`
+    keeps every kind.
+14. gsdesign at 5e-4 throughout (decision 2): 75 cases differ. The experiment records, not compared, `alphaR` (the type I
+    error of R's efficacy boundary by Miwa) and `powerR` (the power of R's design at the drift of R's size, rule A). Every
+    differing case has |alphaR / level - 1| >= 8.7e-4 (up to 4e-2); the cases that agree have up to 2.8e-3. The known
+    difference (D1074) is "R's boundary off its level by more than 5e-4 relatively". powerR did not separate the cases
+    (5e-6 in both).
+15. powerEpiInt/ssizeEpiInt (decision 4): the covariates' keys are factors with valid and error levels, the factors file
+    forbids keys of two forms (40 pairs) and a form's key without the others (50); the maker takes the form of the keys
+    given and fills the rest of the form in an error row. The error rows: rStats.js stops where powerSurvEpi returns a
+    value or NaN (p, p00..p11 outside (0, 1), G <= 0, rho2 outside [0, 1), negative counts): D0401's rule, a new item.
+16. log_TOST/wilcox_TOST with the axes constant, single, scales, offset, pow2 and low_eqbound/high_eqbound (decision 4);
+    largeN one case per function after the arrays (decision 3). `check1351-toster-eqb1.R`: TOSTER takes eqb over
+    low/high (as rStats.js), accepts low > high (rStats.js: an error, D0401); two constant samples: R's wilcox.test
+    stops at every scale ("missing value", at 1e-300 "lower < upper is not fulfilled"), rStats.js stopped at scale 1 but
+    gave a degenerate interval at 1e-300 (the shifted samples did not round back to ties): fixed (an error when every
+    difference is the same). At 1e300 with ties and zeros R's interval search does not converge in 1000 iterations
+    (R's limit -2.46e58; at scale 1 8.8e-5, the jump at 0): R's inaccuracy. TOSTER's messages are now sorted with
+    method = "radix" (code points, as JavaScript); the MET note with mu is TOSTER's (its own bound tests, D1072).
+17. fuzz1351-tests-pilot (new): powerCT/ssizeCT/powerEpi/ssizeEpi/numDEpi pilot forms and powerPaired2x2.
+    - powerPaired2x2: strict two-sided power with minlike/blaker differed up to twice. `check1351-pilot-paired1.R`
+      (option grid): only strict x {minlike, blaker} differ. `check1351-pilot-paired2.R` (rules with exactci's
+      binom.exact): R's strict power is "two-sided p-value of the tsmethod <= alpha, either direction"; the non-strict
+      one is the one-sided test at alpha/2 for every tsmethod (rStats.js's). Fixed; with errbound 1e-3 the two are
+      within errbound (D0663), with errbound 0 R is not exact (D0663).
+    - powerEpi & co.: X2 of 1e300 gave rho2 0 (the sums of squares overflowed), 1e-300 "constant"; now X2 is moved by
+      one of its values and divided by the largest distance. A missing X2: R leaves the pair out of rho2 only (checked
+      on three cases to 1e-15), rStats.js stopped: now as R.
+    - powerCT/ssizeCT: `check1351-pilot-ct1.R`: R stops with one distinct control time (one subject, all times equal)
+      and with times 1e8 + 1..4: survival's timefix (aeqSurv, all.equal's rule) merges them. rStats.js's life table now
+      merges the times as survfit does (mergeTiedTimes); one distinct time remains R's failure.
+18. fuzz1351-tests-surv (new): survfit (vector form, with summary's scale), residuals.coxph, crr with cengroup,
+    survivalROC. Emulation slips found on the way: an option's strings are read as numbers by camelOptions (group and
+    collapse labels moved to the input / the data's id), crr's limits are on the exp scale already, crr and survivalROC
+    print to stdout (captured), R's strata are named by the formula's variable. rStats.js: crr with failcode equal to
+    cencode now an error (cmprsk fits nothing). Left as known (with provisional names): R stops for rmean below the
+    first time (NEW-surv-1), rStats.js's collapse: false (NEW-surv-2), cengroup with cencode 2 (R stops, NEW-surv-3),
+    survivalROC's constant marker among those at risk (R stops "0", NEW-surv-4), collapse labels of the data's length
+    with a dropped row (NEW-surv-5); not examined (UNRESOLVED-surv-1: crr with maxiter 2, tied times at extreme scales or
+    a missing time; UNRESOLVED-surv-2: survivalROC with cut.values given).
+19. fuzz1351-tests-roc (new): the first run was killed at 1200m (exit 137, no output); the experiment now writes the
+    function it starts to stderr.
+20. fuzz1351-tests-boottost (new): boot_t_TOST compared through bootTTOSTCore's "toster" statistic (D1082), the
+    replicates by their first five, count and mean, with D1083's fields skipped where mu, glass or rm_correction are
+    given.
+21. ci.coords: pROC is killed at 1200m on constant data (best threshold, then given thresholds too): the axis constant left out of ci.coords's array, exempt.json gives the reason.
+22. ci.coords left out of fuzz1351-tests-roc for now: also killed on a row with two values after the axes (small sample, ties, NA, tiny scale, offset, best.policy "stop", bootN 200); the cause not examined (memory of pROC). Its factors file entry is edited; the array spec has it no longer.

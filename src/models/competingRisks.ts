@@ -568,6 +568,8 @@ export function crr(
   if (cov1 !== undefined && cov1.length !== time.length) throw new RangeError("'cov1' must have one row per observation");
   if (cov2 !== undefined && cov2.length !== time.length) throw new RangeError("'cov2' must have one row per observation");
   if (cov2 !== undefined && tf === undefined) throw new TypeError("'tf' is required when 'cov2' is supplied");
+  // the failure of interest cannot also be the censoring (cmprsk returns a fit of nothing; 1.35.1)
+  if (failcode === cencode) throw new RangeError("'failcode' and 'cencode' must differ");
   if (!(gtol > 0) || !Number.isFinite(gtol)) throw new RangeError("'gtol' must be finite and positive");
   if (!Number.isInteger(maxiter) || maxiter < 0) throw new RangeError("'maxiter' must be a non-negative integer");
   if (!(confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be between 0 and 1");

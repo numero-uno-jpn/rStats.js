@@ -15,10 +15,26 @@
       "fn": "ph2single",
       "key": "nmax",
       "reason": "rStats.js's own limit of the search: clinfun's ph2single(pu, pa, ep1, ep2, nsoln = 5) has no such argument (its help page, experiments/feat135-diag-ph2single1.txt) and does not return where no design exists"
+    },
+    {
+      "fn": "diagnosticTests",
+      "key": "prevalence",
+      "reason": "rStats.js's own (the predictive values at a given prevalence by Bayes' theorem): epiR's epi.tests(dat, method, digits, conf.level) has no such argument (its help page)"
+    },
+    {
+      "fn": "numDEpi",
+      "key": "failureFlag",
+      "reason": "powerSurvEpi's numDEpi(X1, X2, power, theta, alpha) takes no failure flags (the number of deaths needs no proportion of failures; its help page): rStats.js's EpiPilot type has the field for powerEpi and ssizeEpi"
     }
   ],
   "values": [],
-  "axes": [],
+  "axes": [
+    {
+      "fn": "ciCoords",
+      "axis": "constant",
+      "reason": "pROC's ci.coords runs out of 1.2 GB (exit 137, x86_64 R in the reference image) on a constant predictor, at the best threshold and at given thresholds (1.35.1 P1, experiments/check1351-p1-log.md): R gives nothing to compare with"
+    }
+  ],
   "combos": [
     {
       "fn": "ph2single",
@@ -27,6 +43,46 @@
         "nsoln": "*"
       },
       "reason": "nmax is rStats.js's own (exempt above): its pairs with nsoln have nothing in R to compare with"
+    },
+    {
+      "fn": "diagnosticTests",
+      "levels": {
+        "prevalence": "*",
+        "method": "*"
+      },
+      "reason": "prevalence is rStats.js's own (exempt above)"
+    },
+    {
+      "fn": "diagnosticTests",
+      "levels": {
+        "prevalence": "*",
+        "confLevel": "*"
+      },
+      "reason": "prevalence is rStats.js's own (exempt above)"
+    },
+    {
+      "fn": "numDEpi",
+      "levels": {
+        "failureFlag": "*",
+        "x1": "*"
+      },
+      "reason": "failureFlag is not numDEpi's in R (exempt above)"
+    },
+    {
+      "fn": "numDEpi",
+      "levels": {
+        "failureFlag": "*",
+        "x2": "*"
+      },
+      "reason": "failureFlag is not numDEpi's in R (exempt above)"
+    },
+    {
+      "fn": "numDEpi",
+      "levels": {
+        "failureFlag": "*",
+        "alpha": "*"
+      },
+      "reason": "failureFlag is not numDEpi's in R (exempt above)"
     }
   ]
 }

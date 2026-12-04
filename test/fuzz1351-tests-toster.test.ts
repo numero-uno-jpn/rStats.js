@@ -12,7 +12,13 @@ const EXP = "fuzz1351-tests-toster";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Opts = any;
 
-const eqbOf = (o: Opts): Opts => (o.eqb === undefined ? o : { ...o, eqb: nums(o.eqb) });
+// TOSTER's low_eqbound/high_eqbound are rStats.js's lowEqbound/highEqbound
+const eqbOf = ({ low_eqbound: lo, high_eqbound: hi, ...o }: Opts): Opts => ({
+  ...o,
+  ...(o.eqb === undefined ? {} : { eqb: nums(o.eqb) }),
+  ...(lo === undefined ? {} : { lowEqbound: lo }),
+  ...(hi === undefined ? {} : { highEqbound: hi }),
+});
 
 const CALLS: Record<string, FuzzCall> = {
   log_TOST: {
@@ -54,6 +60,10 @@ const CALLS: Record<string, FuzzCall> = {
       const tost = mu === 0
         ? { lower: [r.lower.statistic, r.lower.pValue], upper: [r.upper.statistic, r.upper.pValue] }
         : { lower: bound(r.bounds[0], equ ? "greater" : "less"), upper: bound(r.bounds[1], equ ? "less" : "greater") };
+      // D1072: TOSTER's MET note compares its own bound tests (of the bounds, not mu + the bounds) with the test of mu
+      const metNote = "MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.";
+      const messages = mu === 0 ? r.warnings : r.warnings.filter((w) => w !== metNote);
+      if (mu !== 0 && !equ && r.bounds[0] <= 0 && r.bounds[1] >= 0 && Math.min(tost.lower[1]!, tost.upper[1]!) <= r.test.pValue) messages.push(metNote);
       const signed = y === undefined || opts.paired === true;
       // D1072: TOSTER's signed-rank effect sizes are of y - x - mu (paired) or -x (one sample): the opposite sign
       const flip = (v: number): number => (!signed ? v : r.ses.type === "cstat" ? 1 - v : r.ses.type === "odds" ? 1 / v : -v);
@@ -68,13 +78,29 @@ const CALLS: Record<string, FuzzCall> = {
         sesLabel: r.ses.label,
         method: r.method,
         hypothesis: r.hypothesis === "EQU" ? "Hypothesis Tested: Equivalence" : "Hypothesis Tested: Minimal Effect",
-        messages: [...new Set(r.warnings)].sort(),
+        messages: [...new Set(messages)].sort(),
         warnings: [],
       };
     },
     // D1072: with mu and signed ranks TOSTER's effect sizes are of the data without mu (rStats.js: x - y - mu)
     options: (c: FuzzCase) => (c.opts.mu !== undefined && c.opts.mu !== 0 && (c.input.y === undefined || c.opts.paired === true) ? { skip: ["ses"] } : {}),
   },
+};
+
+// the bounds of a wilcox_TOST case as TOSTER takes them: eqb first (one number: -|e|, |e|), else low/high
+const tosterBounds = (o: Opts): [number, number] => {
+  if (o.eqb !== undefined) {
+    const e = nums(o.eqb);
+    return e.length === 1 ? [-Math.abs(e[0]!), Math.abs(e[0]!)] : [Math.min(e[0]!, e[1]!), Math.max(e[0]!, e[1]!)];
+  }
+  return [Number(o.low_eqbound), Number(o.high_eqbound)];
+};
+// the signed-rank differences of a case (one sample: x; paired: x - y), NaN dropped
+const signedDiffs = (c: FuzzCase): number[] | undefined => {
+  if (c.input.y !== undefined && c.opts.paired !== true) return undefined;
+  const x = nums(c.input.x);
+  const y = c.input.y === undefined ? undefined : nums(c.input.y);
+  return x.map((v, i) => (y === undefined ? v : v - y[i]!)).filter((v) => !Number.isNaN(v));
 };
 
 const KNOWN: KnownFuzz[] = [
@@ -87,6 +113,26 @@ const KNOWN: KnownFuzz[] = [
     fn: "wilcox_TOST",
     when: (c) => c.opts.ses === "logodds",
     reason: "D1072: \"logodds\" is offered, TOSTER fails (\"'row.names' should specify one of the variables\")",
+  },
+  {
+    fn: "wilcox_TOST",
+    when: (c) => c.opts.eqb === undefined && Number(c.opts.low_eqbound) > Number(c.opts.high_eqbound),
+    reason: "NEW-toster-1 (D0401): low_eqbound above high_eqbound is an error in rStats.js; TOSTER tests the reversed bounds (experiments/check1351-toster-eqb1.R: bounds (2, 0.5), the note \"Equivalence interval does not include zero.\")",
+  },
+  {
+    fn: "wilcox_TOST",
+    when: (c) => {
+      const mu = Number(c.opts.mu ?? 0);
+      const d = signedDiffs(c);
+      const b = tosterBounds(c.opts);
+      return mu !== 0 && d !== undefined && d.length > 0 && b.some((e) => d.every((v) => v === mu + e));
+    },
+    reason: "D1072 and the signed rank test with only zero differences (rStats.js's error, R's NaN: test/wilcox.test.ts): rStats.js tests the bounds at mu + the bounds, where every difference of these data is 0; TOSTER tests the bounds themselves",
+  },
+  {
+    fn: "wilcox_TOST",
+    when: (c) => c.factors?.["@scaleHuge"] === "yes" && [(c.r.value as { messages?: string[] } | undefined)?.messages ?? []].flat().includes("_NOT_ converged in 1000 iterations"),
+    reason: "NEW-toster-2: data of about 1e300 with zeros and ties: the root search of R's normal-approximation interval (wilcox.test, absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (experiments/check1351-toster-eqb1.R: R's limit -2.46e58, at scale 1 the limit is 8.8e-5); rStats.js's search converges",
   },
 ];
 

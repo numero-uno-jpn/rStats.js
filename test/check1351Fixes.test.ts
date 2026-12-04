@@ -2,7 +2,7 @@
 // smallest call that showed it; the cases themselves are compared with R in test/fuzz1351-tests-power.test.ts and
 // test/fuzz1351-tests-toster.test.ts.
 import { describe, expect, it } from "vitest";
-import { gsdesignNormal, logTOST, powerStratify, ssizeStratify, wilcoxTOST } from "../src/entries/tests.js";
+import { gsdesignNormal, logTOST, numDEpi, powerCT, powerEpi, powerPaired2x2, powerStratify, ssizeStratify, wilcoxTest, wilcoxTOST } from "../src/entries/tests.js";
 
 describe("1.35.1 P1 fixes", () => {
   it("gsdesign: a two-sided futility bound above 0 stops the paths below it, also below 0 (as clinfun)", () => {
@@ -28,5 +28,44 @@ describe("1.35.1 P1 fixes", () => {
   it("wilcoxTOST: the warnings of the location's interval are given (as TOSTER's wilcox.test)", () => {
     const r = wilcoxTOST([6, 8], undefined, { hypothesis: "MET", ses: "odds", alpha: 0.1, eqb: [-0.4, 0.6] });
     expect(r.warnings).toContain("requested conf.level not achievable");
+  });
+  it("wilcoxTest: two constant samples have no normal-approximation interval at any scale (R's error)", () => {
+    // fuzz1351-tests-toster case 141 (experiments/check1351-toster-eqb1.R): times 1e-300 the samples shifted by the one
+    // difference did not round back to ties, and the interval was the degenerate [-6e-300, -6e-300]; R: "lower < upper
+    // is not fulfilled", at scale 1 "cannot compute confidence interval when all observations are tied"
+    for (const s of [1, 1e-300]) {
+      const x = Array<number>(8).fill(-4 * s);
+      const y = Array<number>(8).fill(2 * s);
+      expect(() => wilcoxTest(x, y, { confInt: true, exact: false, correct: true, confLevel: 0.8 })).toThrow("all observations are tied");
+      expect(() => wilcoxTOST(x, y, { eqb: [-1, 0.5], mu: 0.5 })).toThrow("all observations are tied");
+    }
+  });
+  it("powerPaired2x2: strict two-sided power uses the tsmethod's p-value (minlike, blaker)", () => {
+    // experiments/check1351-pilot-paired1.R and -paired2.R (exact2x2 1.6.9, errbound 1e-10): minlike took the central
+    // p-value and blaker the non-strict rule
+    const o = { sigLevel: 0.01, strict: true, errbound: 1e-10 };
+    expect(powerPaired2x2(0.14, 0.33, 25, { ...o, nullOddsRatio: 0.5, tsmethod: "minlike" }).power).toBeCloseTo(0.0047413884, 9);
+    expect(powerPaired2x2(0.14, 0.33, 25, { ...o, nullOddsRatio: 2, tsmethod: "blaker" }).power).toBeCloseTo(0.486159759, 9);
+    expect(powerPaired2x2(0.14, 0.33, 25, { ...o, nullOddsRatio: 1, tsmethod: "blaker" }).power).toBeCloseTo(0.0576719005, 9);
+  });
+  it("powerEpi with pilot data: X2 of about 1e300 or 1e8 + 1e-6, and a missing X2 left out of rho2 only (as R)", () => {
+    const x1 = [0, 0, 1, 1, 0, 1, 0, 1];
+    const x2 = [3, 12, 21, 17, 4, 29, 11, 8];
+    const ff = [1, 0, 1, 1, 0, 1, 0, 0];
+    const base = powerEpi({ x1, x2, failureFlag: ff }, 100, 2);
+    expect(powerEpi({ x1, x2: x2.map((v) => v * 1e300), failureFlag: ff }, 100, 2).rho2).toBeCloseTo(base.rho2, 12);
+    expect(numDEpi({ x1, x2: x2.map((v) => v * 1e-300) }, 0.8, 2).rho2).toBeCloseTo(base.rho2, 12);
+    // 1e8 + x2 2^-20 is exact (the spacing of doubles at 1e8 is 2^-26)
+    expect(powerEpi({ x1, x2: x2.map((v) => 1e8 + v * 2 ** -20), failureFlag: ff }, 100, 2).rho2).toBeCloseTo(base.rho2, 12);
+    // a missing X2: rho2 of the other seven pairs, p and psi of all eight
+    const na = powerEpi({ x1, x2: [NaN, ...x2.slice(1)], failureFlag: ff }, 100, 2);
+    expect(na.p).toBe(0.5);
+    expect(na.rho2).toBeCloseTo(numDEpi({ x1: x1.slice(1), x2: x2.slice(1) }, 0.8, 2).rho2, 14);
+  });
+  it("powerCT with pilot data: times equal up to rounding are one time (survival's timefix), as R's survfit", () => {
+    const status = [1, 0, 1, 1, 1, 1, 1, 1];
+    const group = ["C", "C", "C", "C", "E", "E", "E", "E"];
+    const r = powerCT({ time: [1, 2, 3, 4, 1, 2, 3, 4].map((t) => 1e8 + t * 1e-3), status, group }, 100, 100, 0.7);
+    expect(r.matEvent.length).toBe(2); // time 0 and the one merged time
   });
 });

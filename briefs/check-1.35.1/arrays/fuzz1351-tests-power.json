@@ -1,5 +1,5 @@
 {
-  "$comment": "The covering arrays of experiments/fuzz1351-tests-power.R (P1: the power and sample-size functions of 1.35.0). Extra factors: looks (the number of interim analyses of gsdesign, default 2), form (powerEpiInt and ssizeEpiInt: default = R's default0 (p, G, rho2), default1 (p00..p11), 2 (cell counts, powerEpiInt2)), strata (powerStratify and ssizeStratify, default 2).",
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-power.R (P1: the power and sample-size functions of 1.35.0). Extra factors: looks (the number of interim analyses of gsdesign, default 2), form (powerEpiInt and ssizeEpiInt: default = R's default0 (p, G, rho2), default1 (p00..p11), 2 (cell counts, powerEpiInt2)), strata (powerStratify and ssizeStratify, default 2). 1.35.1 P1 (second part): powerEpiInt/ssizeEpiInt vary the covariates' keys (the form follows from the keys given; the factors file forbids keys of two forms and a form's key without the others).",
   "seeds": [
     1351001,
     1351002,
@@ -97,29 +97,61 @@
       "export": "powerEpiInt",
       "factors": [
         "alpha",
-        "form"
+        "p",
+        "G",
+        "rho2",
+        "p00",
+        "p01",
+        "p10",
+        "p11",
+        "mya",
+        "myb",
+        "myc",
+        "myd"
       ],
-      "extra": {
-        "form": [
-          "default",
-          "default1",
-          "2"
-        ]
-      }
+      "custom": [
+        "p",
+        "G",
+        "rho2",
+        "p00",
+        "p01",
+        "p10",
+        "p11",
+        "mya",
+        "myb",
+        "myc",
+        "myd"
+      ]
     },
     "ssizeEpiInt": {
       "export": "ssizeEpiInt",
       "factors": [
         "alpha",
-        "form"
+        "p",
+        "G",
+        "rho2",
+        "p00",
+        "p01",
+        "p10",
+        "p11",
+        "mya",
+        "myb",
+        "myc",
+        "myd"
       ],
-      "extra": {
-        "form": [
-          "default",
-          "default1",
-          "2"
-        ]
-      }
+      "custom": [
+        "p",
+        "G",
+        "rho2",
+        "p00",
+        "p01",
+        "p10",
+        "p11",
+        "mya",
+        "myb",
+        "myc",
+        "myd"
+      ]
     },
     "power.stratify": {
       "export": "powerStratify",

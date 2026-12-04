@@ -1,0 +1,29 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-surv.R (1.35.1 P1, second part): survfit's scale of 1.35.0 with its other options of the vector form (group, weights, the estimators, the limits, rmean), coxph's score, dfbeta and dfbetas residuals (extra factor model: default x1 + x2, strata, cluster, weights), cmprsk's crr with cengroup and its other scalar options, survivalROC's NNE. The coxph overload of survfit (newdata, times) and crr's cov2/tf/init/names are left for P3.",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "survfit": {
+      "export": "survfit",
+      "factors": ["group", "weights", "ctype", "stype", "robust", "confType", "confInt", "rmean", "scale", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac"],
+      "custom": ["group", "weights", "rmean", "scale"],
+      "r": {"confType": "conf.type", "confInt": "conf.int"}
+    },
+    "residuals.coxph": {
+      "export": "coxphResiduals",
+      "factors": ["type", "weighted", "collapse", "model", "@na", "@ties", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["collapse"],
+      "extra": {"model": ["default", "strata", "cluster", "weights"]}
+    },
+    "crr": {
+      "export": "crr",
+      "factors": ["failcode", "cencode", "gtol", "maxiter", "variance", "confLevel", "cengroup", "@na", "@ties", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["cengroup", "confLevel"]
+    },
+    "survivalROC": {
+      "export": "survivalROC",
+      "factors": ["predictTime", "cutValues", "method", "span", "lambda", "window", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["predictTime", "cutValues"],
+      "r": {"cutValues": "cut.values"}
+    }
+  }
+}

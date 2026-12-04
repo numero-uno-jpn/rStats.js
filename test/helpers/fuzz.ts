@@ -200,11 +200,14 @@ function writeSummary(experiment: string, kinds: Map<string, FuzzKind>, total: n
       : target;
   const list = [...kinds.values()].sort((a, b) => Number(a.known === a.count) - Number(b.known === b.count) || b.count - a.count);
   const lines = list.map((k) => `${k.count}${k.known === k.count ? " known" : k.known > 0 ? ` (${k.known} known)` : " NEW"}  ${k.fn}  ${k.fields.join(",")}  ${k.size}  R ${k.r}`);
-  // per array seed (in increasing order) the kinds that first show there: the last seed added should bring none
-  // (briefs/check-1.35.1.ja.md section 5)
+  // per array seed (in increasing order) the kinds that first show there and are not all known: the last seed added
+  // should bring none (briefs/check-1.35.1.ja.md section 5; a known cause at another size is not new, the owner's
+  // decision of 2026-12-04); newBySetAll counts every kind
   const seeds = [...new Set(list.flatMap((k) => k.sets))].sort((a, b) => a - b);
-  const newBySet = Object.fromEntries(seeds.map((s) => [s, list.filter((k) => k.sets.length > 0 && Math.min(...k.sets) === s).length]));
-  writeFileSync(path, JSON.stringify({ experiment, cases: total, kinds: list.length, newBySet, lines, list }, null, 1));
+  const firstAt = (k: FuzzKind, s: number): boolean => k.sets.length > 0 && Math.min(...k.sets) === s;
+  const newBySet = Object.fromEntries(seeds.map((s) => [s, list.filter((k) => firstAt(k, s) && k.known < k.count).length]));
+  const newBySetAll = Object.fromEntries(seeds.map((s) => [s, list.filter((k) => firstAt(k, s)).length]));
+  writeFileSync(path, JSON.stringify({ experiment, cases: total, kinds: list.length, newBySet, newBySetAll, lines, list }, null, 1));
 }
 
 /** A short label of a case for the failure messages. */
