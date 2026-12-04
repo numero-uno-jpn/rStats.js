@@ -1,0 +1,8 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-multivariate-mds.R (1.35.1 P2g: sammon and isoMDS of /multivariate, MASS). The axes act on a data matrix whose Euclidean distances are scaled; y (given: a start of n rows and k columns) is set by the maker.",
+ "seeds": [1351001, 1351002, 1351003, 1351004, 1351005],
+ "functions": {
+  "sammon": {"export": "sammon", "factors": ["k", "y", "niter", "magic", "tol", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["y"]},
+  "isoMDS": {"export": "isoMDS", "factors": ["k", "y", "maxit", "tol", "p", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["y"]}
+ }
+}

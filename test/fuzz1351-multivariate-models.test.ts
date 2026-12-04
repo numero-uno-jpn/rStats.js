@@ -77,6 +77,31 @@ const CALLS: Record<string, FuzzCall> = {
     },
     normTol: TOL,
   },
+  "lda.formula": {
+    call: (i, o) => {
+      const d = i.data as Record<string, unknown>;
+      const data = { g: labels(d.g), x1: nums(d.x1), x2: nums(d.x2) };
+      const lv = raw.levels as Record<string, unknown> | undefined;
+      const f = lda("g ~ x1 + x2", data as Opts, {
+        ...(o.method === undefined ? {} : { method: raw.method }), ...(lv === undefined ? {} : { levels: { g: labels(lv.g) } }),
+      } as Opts);
+      return {
+        prior: f.prior, counts: f.counts, means: f.means.values.flat(), scaling: f.scaling.values.flat(), scol: f.scaling.values[0]?.length ?? 0,
+        svd: f.svd, N: f.N, lev: f.lev, warnings: f.warnings,
+      };
+    },
+    normTol: TOL,
+  },
+  manova: {
+    call: (i, o) => {
+      const d = i.data as Record<string, unknown>;
+      const data = { g: labels(d.g), y1: nums(d.y1), y2: nums(d.y2) };
+      const fit = manova(String(i.formula), data as Opts, o as Opts);
+      const s = manovaSummary(fit);
+      return { Pillai: s.Pillai.values.flat(), "Pillai.rows": s.Pillai.rows, Eigenvalues: s.Eigenvalues.values.flat(), warnings: s.warnings };
+    },
+    normTol: TOL,
+  },
   kmeans: {
     call: (i, o) => {
       const cen = i.centers as unknown;
@@ -105,7 +130,7 @@ const signMax = (col: number[]): number => {
 function prepare(c: FuzzCase): FuzzCase["r"] {
   if (c.r.value === undefined) return c.r;
   const v = { ...(c.r.value as Fields) };
-  if (c.fn === "lda" && v.scaling !== undefined) {
+  if ((c.fn === "lda" || c.fn === "lda.formula") && v.scaling !== undefined) {
     const m = rows(v.scaling, nums(v.scaling).length / nums(v.scol)[0]!);
     const s = m[0]!.map((_, j) => signMax(m.map((r) => r[j]!)));
     v.scaling = m.map((r) => r.map((x, j) => x * s[j]!)).flat().map(String);
@@ -160,9 +185,21 @@ function within(c: FuzzCase, fields: string[], tol: number): boolean {
   return fields.every((f) => {
     const a = nums(j[f]), b = nums(r[f]);
     const scale = Math.max(0, ...b.filter(Number.isFinite).map(Math.abs));
-    return a.length === b.length && a.every((x, k) => Math.abs(x - b[k]!) <= tol * scale);
+    return a.length === b.length && a.every((x, k) => (Number.isNaN(x) && Number.isNaN(b[k]!)) || Math.abs(x - b[k]!) <= tol * scale);
   });
 }
+/** The rows, columns and groups of a case's data (lda's matrix x and g, or lda.formula's and manova's data frame) */
+function shape(c: FuzzCase): [number, number, number] {
+  if (c.input.x !== undefined) {
+    const n = nums(c.input.nrow)[0]!;
+    return [n, nums(c.input.x).length / n, new Set(labels(c.input.g)).size];
+  }
+  const d = c.input.data as Record<string, unknown>;
+  const g = labels(d.g);
+  return [g.length, Object.keys(d).length - 1, new Set(g).size];
+}
+/** The numeric fields of a function's record */
+const fieldsOf = (c: FuzzCase): string[] => Object.keys(rv(c)).filter((k) => !/rows$|^lev$|^scol$|^N$/.test(k));
 const rNonFinite = (c: FuzzCase, fields: string[]): boolean => fields.some((f) => nums(rv(c)[f]).some((x) => !Number.isFinite(x)));
 
 const KNOWN: KnownFuzz[] = [
@@ -176,7 +213,7 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => Number(c.opts.dimen) < 1 && /dimen must be between 1/.test(thrownBy(c)),
     reason: "D0401: ldaPredict's dimen below 1 is an error; R returns scores of no columns",
   },
-  ...(["lda", "predict.lda", "summary.manova"] as const).map((fn): KnownFuzz => ({
+  ...(["lda", "predict.lda", "summary.manova", "manova"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "scaleHuge") && /^(rank = 0: variables are numerically constant|NA\/NaN\/Inf in foreign function call \(arg 1\))$/.test(c.r.error ?? "") && js(c) !== undefined,
     reason: "NEW-mv-9 (r-fails): data near 1e300 (or 1e308 with an offset): R's sums of squares overflow, and lda stops (\"rank = 0: variables are numerically constant\") or manova's QR does (\"NA/NaN/Inf in foreign function call (arg 1)\"); rStats.js scales the columns first",
@@ -188,23 +225,58 @@ const KNOWN: KnownFuzz[] = [
     reason: "NEW-mv-10 (r-fails, D0684's kind): kmeans at 1e300 or 1e-300: R's squared distances overflow to Inf or underflow to 0, so its clusters empty (\"empty cluster: try a better set of initial centers\", an error with Hartigan-Wong), its centres NaN and its sums Inf or NaN; rStats.js's distances keep their scale",
   },
   {
-    fn: "kmeans",
-    when: (c) => {
-      const j = js(c);
-      if (j === undefined || !(Number(c.opts.nstart) >= 2)) return false;
-      const a = nums(j.cluster), b = nums(rv(c).cluster);
-      const map = new Map<number, number>();
-      if (a.length !== b.length || !b.every((x, i) => (map.get(x) ?? (map.set(x, a[i]!), a[i]!)) === a[i])) return false;
-      const sa = nums(j.withinss), sb = nums(rv(c).withinss);
-      return [...map].every(([r, s]) => Math.abs(sa[s - 1]! - sb[r - 1]!) <= 1e-12 * Math.max(1, Math.abs(sb[r - 1]!)));
-    },
-    reason: "NEW-mv-13 (ties): kmeans with nstart >= 2 whose starts reach the same partition: their sums differ in the last bits (165.55555555555551 against ...554), R and rStats.js keep different starts, and the cluster numbers are permuted (the same clusters, centres and sums)",
-  },
-  {
     fn: "summary.manova",
     when: (c) => has(c, "offset") && c.opts.intercept === true && [rv(c)["Pillai.rows"]].flat()[0] === "(Intercept)" && js(c) !== undefined,
     reason: "NEW-mv-14 (r-bug): the intercept row of summary.manova on an offset of 1e8: its root is about 1e12 and R's loses it to rounding (Pillai 0.9951 where the exact value is 0.9999999999991971, Wilks' F 8.675e12 against 8.718e12; experiments/check1351-p2e-manova-exact1, rational arithmetic); rStats.js's agree with the exact ones to 1e-10",
   },
+  {
+    fn: "lda",
+    when: (c) => c.opts.groupLevels !== undefined && [c.opts.groupLevels].flat().includes("z") && c.opts.prior !== undefined && nums(rv(c).prior).reduce((a, b) => a + b, 0) < 1 - 1e-9,
+    reason: "NEW-mv-29 (r-bug): lda with a declared level that is empty and a prior for every level: R keeps the other levels' priors without renormalising them (0.3, 0.2) and a discriminant dimension too many (svd 7.67, 0.236 where the two-group fit has 9.66; experiments/check1351-p2g-ldaprior1); rStats.js renormalises the prior of the non-empty levels",
+  },
+  {
+    fn: "lda",
+    when: (c) => {
+      const b = nums(rv(c).svd), a = nums(js(c)?.svd);
+      return has(c, "offset") && b.length > a.length && a.length > 0 && b.slice(a.length).every((x) => x < 1e-7 * b[0]!);
+    },
+    reason: "NEW-mv-6 (ill-conditioned): data on an offset of 1e8 with a tol below the rounding (1e-10): R keeps a discriminant direction of singular value 7e-9 relative, rounding of a between-groups matrix of rank g - 1 (two groups, two svd); rStats.js keeps g - 1",
+  },
+  ...(["lda", "predict.lda", "lda.formula"] as const).map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => {
+      const [n, p, g] = shape(c);
+      return n - g - (c.opts.CV === true ? 1 : 0) < p || (c.opts.CV === true && n - g <= p + 1);
+    },
+    reason: "NEW-mv-30 (ill-posed): no more within-groups degrees of freedom than variables (n - g < p, or n - g - 1 < p for a leave-one-out fit of CV): the within-groups covariance is singular or nearly so, and R's fits there (its collinearity warning, NaN posteriors of CV) and rStats.js's (\"appear to be constant within groups\") differ",
+  })),
+  ...(["lda.formula", "manova", "summary.manova"] as const).map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => has(c, "offset") && (within(c, fieldsOf(c), 1e-5) || (has(c, "smallN") && js(c) !== undefined && c.r.value !== undefined)),
+    reason: "NEW-mv-6 (ill-conditioned): data on an offset of 1e8 with a spread of a few units: centring leaves about 1e-8 relative rounding, and the scalings, singular values and test statistics agree with R's to that (to 1e-5; with 4 to 6 rows the within-groups matrix is near singular and they agree less)",
+  })),
+  ...(["manova", "summary.manova"] as const).map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => /^residuals have rank \d+ < \d+$/.test(thrownBy(c)) && /"(NA|NaN)"/.test(JSON.stringify(c.r.value ?? {})),
+    reason: "NEW-mv-28 (ill-posed): a response whose residuals are at the rounding (constant within groups after the scaling): rStats.js stops (\"residuals have rank 1 < 2\", R's own message for its rank test), R's QR keeps the rank and returns NaN statistics",
+  })),
+  {
+    fn: "predict.lda",
+    when: (c) => {
+      try {
+        const sv = lda(matOf(c.input), labels(c.input.g)).svd;
+        return sv.length >= 2 && Math.min(...sv) < 0.05 * Math.max(...sv) && within(c, ["posterior", "x"], 1e-8);
+      } catch {
+        return false;
+      }
+    },
+    reason: "NEW-mv-7 (ill-posed): a discriminant direction of a singular value below 5 % of the largest (an outlier's group): its scores are determined only to about 1e-9 of their scale, and agree with R's to 1e-8",
+  },
+  ...(["manova", "summary.manova"] as const).map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => has(c, "offset") && has(c, "constant") && (/^residuals have rank \d+ < \d+$/.test(c.r.error ?? "") || nums(rv(c).Pillai).some((v) => v > 1)) && js(c) !== undefined,
+    reason: "NEW-mv-14 (r-bug, the same rounding): a response constant within groups on an offset of 1e8: R's residual rank decision is at the rounding (manova-rank1: 3 of 35 decisions at 1e8 differ) and its statistics where it goes on are garbage (Pillai 1.0000000019 above 1, an F of -2.7e9 and NA p-values); rStats.js keeps the rank and the finite statistics",
+  })),
   {
     fn: "predict.lda",
     when: (c) => has(c, "offset") && within(c, ["posterior", "x"], 1e-6),

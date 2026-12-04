@@ -94,15 +94,6 @@ function distance(a: readonly number[], b: readonly number[], p: number): number
   }
   return scale === 0 ? 0 : scale * sum ** (1 / p);
 }
-function center(y: number[][]): void {
-  const p = y[0]!.length;
-  for (let q = 0; q < p; q++) {
-    let m = 0;
-    for (const row of y) m += row[q]!;
-    m /= y.length;
-    for (const row of y) row[q] = row[q]! - m;
-  }
-}
 function pairsFor(d: number[][], missing: boolean): { pairs: Pair[]; groups: number } {
   const n = d.length;
   const pairs: Pair[] = [];
@@ -222,14 +213,6 @@ function updateInverseHessian(h: Float64Array, step: Float64Array, change: Float
   return out;
 }
 
-function orient(y: number[][]): void {
-  const p = y[0]!.length;
-  for (let q = 0; q < p; q++) {
-    let at = 0, largest = -1;
-    for (let i = 0; i < y.length; i++) if (Math.abs(y[i]![q]!) > largest) { largest = Math.abs(y[i]![q]!); at = i; }
-    if (y[at]![q]! < 0) for (const row of y) row[q] = -row[q]!;
-  }
-}
 
 /**
  * Kruskal's non-metric multidimensional scaling.
@@ -266,7 +249,9 @@ export function isoMDS(
   let y = init !== undefined ? init.points.values : options.y!.map((r) => Array.from(r));
   if (y.length !== n || y.some((r) => r.length !== k)) throw new RangeError("invalid initial configuration");
   if (y.some((r) => r.some((v) => !Number.isFinite(v)))) throw new RangeError("initial configuration must be finite");
-  center(y);
+  // R's isoMDS neither centres a given y nor turns the result's columns: with maxit 0 it returns y as given, and the
+  // configuration keeps the orientation of its start (cmdscale's, or y's; experiments/fuzz1351-multivariate-mds)
+  if (init === undefined) y = y.map((r) => [...r]);
   const groups = Array.from({ length: built.groups }, (_, i) => i);
   let x = flatten(y);
   let current = evaluate(y, built.pairs, groups, p);
@@ -401,7 +386,6 @@ export function isoMDS(
   }
   if (maxit > 0) trace.push({ iteration: lastIter, stress: current.stress, converged });
 
-  orient(y);
   // (MASS's isoMDS gave no warning on the data of experiments/check134-C-log.md, 5)
   return reported("isoMDS", { points: { rows: parsed.labels, cols: null,
     values: y.map((r) => [...r]) }, stress: current.stress, trace, warnings: init?.warnings.slice() ?? [] });

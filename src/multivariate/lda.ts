@@ -24,7 +24,10 @@ export interface LdaOptions {
   method?: "moment" | string;
   /** Prior class probabilities, in class-level order. Defaults to observed class proportions. */
   prior?: readonly number[];
-  /** Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. */
+  /**
+   * Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,
+   * the linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.
+   */
   tol?: number;
   /** Return leave-one-out cross-validation predictions instead of a fitted model. Default false. */
   CV?: boolean;
@@ -45,7 +48,7 @@ export interface LdaPredictionOptions {
   newdata?: VectorOrMatrix;
   /** Prior class probabilities for this prediction. Defaults to the fitted priors. */
   prior?: readonly number[];
-  /** Number of discriminant score dimensions to return. Defaults to all available dimensions. */
+  /** Number of discriminant score dimensions to return (an integer of 1 or more). Defaults to all available dimensions; a larger value uses them all, as R. */
   dimen?: number;
 }
 /** A labelled LDA result matrix.
@@ -130,10 +133,21 @@ function cross(a: number[][]): number[][] {
   for (const row of a) for (let i = 0; i < row.length; i++) for (let j = 0; j < row.length; j++) out[i]![j]! += row[i]! * row[j]!;
   return out;
 }
-function inverseFromEigen(a: number[][], tol: number): { inverse: number[][]; inverseSqrt: number[][]; rank: number; values: number[]; vectors: number[][] } {
+/**
+ * The rank of a within-groups matrix by MASS's rule (?lda: tol rejects the linear combinations of unit-variance
+ * variables whose variance is below tol^2): the eigenvalues of its correlation form above tol^2
+ */
+function correlationRank(a: number[][], tol: number): number {
+  const d = a.map((r, i) => Math.sqrt(r[i]!));
+  if (d.some((v) => !(v > 0))) return 0;
+  const c = a.map((r, i) => r.map((v, j) => v / d[i]! / d[j]!));
+  return eigen(c, { symmetric: true }).values.filter((v) => v > tol * tol).length;
+}
+/** The (pseudo-)inverse of a symmetric matrix and its symmetric square root, from its `rank` largest eigenvalues */
+function inverseFromEigen(a: number[][], rank: number): { inverse: number[][]; inverseSqrt: number[][]; rank: number; values: number[]; vectors: number[][] } {
   const e = eigen(a, { symmetric: true });
-  const max = Math.max(0, ...e.values);
-  const keep = e.values.map((v, i) => v > max * tol ? i : -1).filter((i) => i >= 0);
+  const order = e.values.map((_, i) => i).sort((i, j) => e.values[j]! - e.values[i]!);
+  const keep = order.slice(0, rank).filter((i) => e.values[i]! > 0);
   const q = e.vectors!;
   const inv = zeros(a.length, a.length), invs = zeros(a.length, a.length);
   for (const k of keep) for (let i = 0; i < a.length; i++) for (let j = 0; j < a.length; j++) {
@@ -222,21 +236,26 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
   if (rejected.length) throw new RangeError(`variable${rejected.length > 1 ? "s" : ""} ${rejected.join(" ")} appear${rejected.length === 1 ? "s" : ""} to be constant within groups`);
   const rankDeviations = allDeviations.map((row) => row.map((v, j) => v / Math.sqrt(within[j]![j]!)));
   const exactRank = qr(rankDeviations, { tol: 1e-12 }).rank;
-  const rankTol = Math.sqrt(tol);
+  // ?lda: a linear combination of unit-variance variables is rejected when its variance is below tol^2 (its standard
+  // deviation below tol; sqrt(tol) before rejected data that R fits: experiments/fuzz1351-multivariate-models)
+  const rankTol = tol;
   const toleranceQr = qr(rankDeviations, { tol: rankTol }).rank;
   if (toleranceQr < exactRank) {
     const q = qr(rankDeviations, { tol: rankTol });
     const dropped = q.pivot.slice(q.rank).map((i) => i + 1).sort((a, b) => a - b);
     throw new RangeError(`variables ${dropped.join(" ")} appear to be constant within groups`);
   }
-  const metric = inverseFromEigen(within, tol);
+  // the rank by MASS's rule on the unit-variance scale (the eigenvalues of the raw within matrix against tol, as
+  // before, rejected a direction of variance ratio 1e-4 that R keeps: experiments/fuzz1351-multivariate-models)
+  const metric = inverseFromEigen(within, correlationRank(within, tol));
   if (metric.rank === 0) throw new RangeError("variables are constant within groups");
   const warnings: string[] = emptyLevels.map((level) => `group ${level} is empty`);
   if (exactRank < p || metric.rank < p) warnings.push("variables are collinear");
   const whitened = mul(mul(metric.inverseSqrt, between), metric.inverseSqrt);
   const be = eigen(whitened, { symmetric: true });
   const max = Math.max(0, ...be.values);
-  const keepRoots = be.values.map((v, i) => v > max * tol ? i : -1).filter((i) => i >= 0).slice(0, g - 1);
+  // the discriminant directions whose singular value (a ratio of standard deviations) is above tol times the largest
+  const keepRoots = be.values.map((v, i) => v > max * tol * tol ? i : -1).filter((i) => i >= 0).slice(0, g - 1);
   // no discriminant direction: R's error (1.34.0, experiments/check134-X3-log.md)
   if (keepRoots.length === 0) throw new Error("group means are numerically identical");
   const scaleFactor = Math.sqrt(Math.max(0, n - g));
@@ -368,8 +387,9 @@ export function ldaPredict(fit: LdaFit, options: LdaPredictionOptions = {}): Lda
   const prior = normalisePrior(options.prior ?? fit.prior, fit.counts);
   const center = Array.from({ length: p }, (_, j) => prior.reduce((s, w, i) => s + w * fit._means[i]![j]!, 0));
   const maxDim = fit._scaling[0]?.length ?? 0;
-  const dimen = options.dimen ?? maxDim;
-  if (!Number.isInteger(dimen) || dimen < 1 || dimen > maxDim) throw new RangeError("dimen must be between 1 and the number of discriminant dimensions");
+  // a dimen above the number of discriminant dimensions uses them all (?predict.lda: only a smaller dimen cuts them)
+  const dimen = Math.min(options.dimen ?? maxDim, maxDim);
+  if (!Number.isInteger(dimen) || dimen < 1) throw new RangeError("dimen must be between 1 and the number of discriminant dimensions");
   const fullScores = x.map((r) => Array.from({ length: dimen }, (_, k) =>
     r.reduce((s, v, j) => s + (v - center[j]!) * fit._scaling[j]![k]!, 0)));
   const meanScores = fit._means.map((mu) => Array.from({ length: dimen }, (_, k) =>

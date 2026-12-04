@@ -492,7 +492,7 @@ export function coverage(options = {}) {
       const assign = f.factors.map((fa) => {
         if (fa.axis !== undefined) return axisSet.has(fa.axis) ? 1 : 0;
         const i = levelIndex(fa.levels, given[fa.name]);
-        if (i < 0) inc(unmatchedLevels, `${t.export}: ${fa.name}=${JSON.stringify(given[fa.name]).slice(0, 40)}`);
+        if (i < 0) inc(unmatchedLevels, `${t.export}: ${fa.name}=${String(JSON.stringify(given[fa.name])).slice(0, 40)}`);
         return i;
       });
       caseCombos(assign, f.tuples.pairs, f.covered.pairs);
