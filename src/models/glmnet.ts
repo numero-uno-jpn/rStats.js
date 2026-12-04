@@ -66,11 +66,14 @@ export interface GlmnetOptions {
   dfmax?: number;
   /** Maximum number of ever-active coefficients allowed in the path. */
   pmax?: number;
-  /** Minimum fractional deviance improvement used for path stopping. */
+  /** Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam). */
   fdev?: number;
-  /** Maximum fraction of null deviance explained before path stopping. */
+  /** Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam). */
   devmax?: number;
-  /** Maximum number of optimization iterations per penalty value. */
+  /**
+   * Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts
+   * them over the whole path).
+   */
   maxit?: number;
   /** Convergence tolerance for the penalized optimization. */
   thresh?: number;
@@ -270,9 +273,31 @@ function sum(values: readonly number[]): number {
   return out;
 }
 function mean(values: readonly number[], weights: readonly number[]): number {
-  let a = 0, b = 0;
-  for (let i = 0; i < values.length; i++) { a += values[i]! * weights[i]!; b += weights[i]!; }
-  return a / b;
+  // the weights normalised first: a sum of values near 1e308 overflowed (1.35.1 BUG-reg-22)
+  let b = 0;
+  for (let i = 0; i < values.length; i++) b += weights[i]!;
+  let a = 0;
+  for (let i = 0; i < values.length; i++) a += values[i]! * (weights[i]! / b);
+  return a;
+}
+/**
+ * sqrt(sum_i w_i (v_i - centre)^2 / divisor) without overflow or underflow of the squares: the deviations divided by
+ * the largest of them (1.35.1 BUG-reg-22: x1 near 1e300 gave the scale Infinity, a lower limit 0 times it NaN, and the
+ * coordinate descent ran to maxit on NaN coefficients)
+ */
+function rootMeanSquare(values: readonly number[], centre: number, weights: readonly number[], divisor: number): number {
+  // the plain sum where it is in range (the rounding of ordinary data as it was)
+  let plain = 0;
+  for (let i = 0; i < values.length; i++) plain += weights[i]! * (values[i]! - centre) ** 2;
+  const direct = Math.sqrt(plain / divisor);
+  if (Number.isFinite(direct) && direct > 1e-150) return direct;
+  let largest = 0;
+  // (the rows of positive weight only: a row of weight 0 changes nothing, not even the rounding)
+  for (let i = 0; i < values.length; i++) if (weights[i]! > 0) largest = Math.max(largest, Math.abs(values[i]! - centre));
+  if (!(largest > 0) || !Number.isFinite(largest)) return largest;
+  let total = 0;
+  for (let i = 0; i < values.length; i++) total += weights[i]! * ((values[i]! - centre) / largest) ** 2;
+  return largest * Math.sqrt(total / divisor);
 }
 function normalizeVector(value: number | readonly number[] | undefined, n: number, fallback: number): number[] {
   if (value === undefined) return new Array<number>(n).fill(fallback);
@@ -335,7 +360,7 @@ function scalarKktResidual(
   x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[], eta: readonly number[],
   family: "gaussian" | "binomial" | "poisson", alpha: number, lambda: number,
   beta: readonly number[], intercept: boolean, penalty: readonly number[],
-  lower: readonly number[], upper: readonly number[],
+  lower: readonly number[], upper: readonly number[], ridgePenalty: readonly number[] = penalty,
 ): number {
   const n = y.length, p = beta.length, gradient = new Array<number>(p).fill(0);
   let interceptGradient = 0;
@@ -346,12 +371,17 @@ function scalarKktResidual(
   }
   let maximum = intercept ? Math.abs(interceptGradient) : 0;
   for (let j = 0; j < p; j++) {
-    const value = beta[j]!, smooth = gradient[j]! + lambda * (1 - alpha) * penalty[j]! * value;
+    const value = beta[j]!, smooth = gradient[j]! + lambda * (1 - alpha) * ridgePenalty[j]! * value;
     const l1 = lambda * alpha * penalty[j]!;
     let violation = 0;
-    if (lower[j] === upper[j]) violation = 0;
-    else if (value <= lower[j]! + 1e-12) violation = Math.max(0, -(smooth + (value < 0 ? -l1 : l1)));
-    else if (value >= upper[j]! - 1e-12) violation = Math.max(0, smooth + (value > 0 ? l1 : -l1));
+    // (at a limit within 1e-12, relative to the width between the limits when it is below 1: a column of sd near
+    // 1e-307 has limits near 1e-307 on the standardized scale, where 0 was taken as at the lower limit only and the
+    // fit never converged; 1.35.1 P3, fuzz1351-regression-glmnet)
+    const width = upper[j]! - lower[j]!, near = Number.isFinite(width) ? 1e-12 * Math.min(1, width) : 1e-12;
+    const atLower = value <= lower[j]! + near, atUpper = value >= upper[j]! - near;
+    if (lower[j] === upper[j] || (atLower && atUpper)) violation = 0;
+    else if (atLower) violation = Math.max(0, -(smooth + (value < 0 ? -l1 : l1)));
+    else if (atUpper) violation = Math.max(0, smooth + (value > 0 ? l1 : -l1));
     else if (value > 0) violation = Math.abs(smooth + l1);
     else if (value < 0) violation = Math.abs(smooth - l1);
     else violation = Math.max(0, Math.abs(smooth) - l1);
@@ -364,6 +394,7 @@ function fitOne(
   x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[], offset: readonly number[],
   family: "gaussian" | "binomial" | "poisson", alpha: number, lambda: number, start: number[], intercept: boolean,
   penalty: readonly number[], lower: readonly number[], upper: readonly number[], maxit: number, thresh: number,
+  ridgePenalty: readonly number[] = penalty,
 ): { a0: number; beta: number[]; eta: number[]; passes: number; converged: boolean; kkt: number } {
   const n = y.length, p = penalty.length;
   let a0 = start[0] ?? 0;
@@ -371,7 +402,10 @@ function fitOne(
   let eta = y.map((_, i) => a0 + offset[i]! + x[i]!.reduce((v, z, j) => v + z * beta[j]!, 0));
   let converged = false, passes = 0;
   const maxSweeps = Math.min(2000, maxit);
-  for (let outer = 0; outer < maxit; outer++) {
+  // maxit bounds the passes over the data of this lambda, the sweeps of every reweighting together (it bounded the
+  // reweightings alone, each of up to 2000 sweeps: a fit that does not converge ran 2e8 sweeps, minutes; 1.35.1 P3,
+  // fuzz1351-regression-glmnet. R's maxit bounds the passes of the whole path)
+  for (let outer = 0; outer < maxit && passes < maxit; outer++) {
     const oldA = a0, oldB = beta.slice();
     const workWeight = new Array<number>(n), target = new Array<number>(n);
     for (let i = 0; i < n; i++) {
@@ -382,7 +416,7 @@ function fitOne(
       target[i] = eta[i]! + (y[i]! - mu) / derivative - offset[i]!;
     }
     let innerConverged = false;
-    for (let sweep = 0; sweep < maxSweeps; sweep++) {
+    for (let sweep = 0; sweep < maxSweeps && passes < maxit; sweep++) {
       passes++;
       const sweepA = a0, sweepB = beta.slice();
       if (intercept) {
@@ -404,7 +438,7 @@ function fitOne(
           numerator += w * xj * partial;
           denominator += w * xj * xj;
         }
-        const curvature = denominator / n + lambda * (1 - alpha) * penalty[j]!;
+        const curvature = denominator / n + lambda * (1 - alpha) * ridgePenalty[j]!;
         const value = curvature > 0
           ? soft(numerator / n, lambda * alpha * penalty[j]!) / curvature
           : 0;
@@ -423,17 +457,21 @@ function fitOne(
       change = Math.max(change, Math.abs(beta[j]! - oldB[j]!));
       scale = Math.max(scale, Math.abs(beta[j]!));
     }
+    // (coefficients that are not numbers cannot converge: stop at once rather than run to maxit)
+    if (Number.isNaN(change)) break;
     if (change <= thresh * (1 + scale) && innerConverged) {
-      const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper);
+      const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, ridgePenalty);
       if (kkt <= thresh * (1 + scale)) { converged = true; break; }
     }
   }
-  const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper);
+  const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, ridgePenalty);
   return { a0, beta, eta, passes, converged, kkt };
 }
 /** cv.glmnet's warning when the folds have fewer than 3 observations on average (R's text) */
 const GROUPED_ENFORCED = "Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold";
 
+/** glmnet.control's mnlam: the path does not stop before this many lambdas */
+const MIN_PATH_POINTS = 5;
 /** glmnet's warning on a binomial or multinomial class with fewer than 8 observations (R's text, with its two spaces) */
 const FEW_IN_CLASS = "one multinomial or binomial class has fewer than 8  observations; dangerous ground";
 /** glmnet's error on a binomial or multinomial class with 1 or 0 observations (R's text) */
@@ -466,25 +504,35 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   const wsum = sum(weights), w = weights.map(v => v * n / wsum);
   const penalty = normalizeVector(options.penaltyFactor, p, 1);
   if (penalty.some(v => !(v >= 0) || !Number.isFinite(v)) || sum(penalty) <= 0) throw new RangeError("invalid penalty.factor");
-  const pf = penalty.map(v => v * p / sum(penalty));
+  const pfColumns = penalty.map(v => v * p / sum(penalty));
   const xMean = Array.from({ length: p }, (_, j) => intercept ? mean(x.map(r => r[j]!), w) : 0);
   // A constant column (of weighted variance 0) is left out of the fit with the coefficient 0, as R's glmnet; when every
   // column is constant, R's error (1.34.0, experiments/check134-X3b-log.md)
   const constant = Array.from({ length: p }, (_, j) => x.every(r => r[j] === x[0]![j]));
   const xScale = Array.from({ length: p }, (_, j) => {
-    let v = 0; for (let i = 0; i < n; i++) v += w[i]! * (x[i]![j]! - xMean[j]!) ** 2;
-    const s = Math.sqrt(v / n);
+    const s = rootMeanSquare(x.map(r => r[j]!), xMean[j]!, w, n);
     if (!(s > 0)) constant[j] = true;
     return options.standardize === false || constant[j] ? 1 : s;
   });
   if (constant.every(Boolean)) throw new RangeError(ALL_CONSTANT);
-  const xs = x.map(r => r.map((v, j) => constant[j] ? 0 : (v - xMean[j]!) / xScale[j]!));
+  // A column far from 1 in size (standardize = FALSE on x near 1e300 or 1e-300) is fitted divided by a power of 2,
+  // exact, its coefficient times it: the penalty's lasso part divided by it and the ridge part by its square, the
+  // limits times it (1.35.1 BUG-reg-22: x near 1e300 made the squares of the coordinate descent overflow and the fit
+  // ran for minutes to maxit). Columns of sizes within 2^-400 to 2^400 are fitted as they are
+  const columnPower = Array.from({ length: p }, (_, j) => {
+    let largest = 0;
+    for (let i = 0; i < n; i++) largest = Math.max(largest, constant[j] ? 0 : Math.abs((x[i]![j]! - xMean[j]!) / xScale[j]!));
+    return largest > 2 ** 400 || (largest > 0 && largest < 2 ** -400) ? 2 ** Math.floor(Math.log2(largest)) : 1;
+  });
+  const xs = x.map(r => r.map((v, j) => constant[j] ? 0 : (v - xMean[j]!) / xScale[j]! / columnPower[j]!));
+  const pf = pfColumns.map((v, j) => v / columnPower[j]!);
+  const pfRidge = pfColumns.map((v, j) => Math.min(Number.MAX_VALUE, v / columnPower[j]! / columnPower[j]!));
   const lower = normalizeVector(options.lowerLimits, p, -Infinity);
   const upper = normalizeVector(options.upperLimits, p, Infinity);
   for (let j = 0; j < p; j++) {
     if (lower[j]! > 0 || lower[j]! > upper[j]!) throw new RangeError("invalid coefficient limits");
-    lower[j] = lower[j]! * xScale[j]!;
-    upper[j] = upper[j]! * xScale[j]!;
+    lower[j] = lower[j]! * xScale[j]! * columnPower[j]!;
+    upper[j] = upper[j]! * xScale[j]! * columnPower[j]!;
   }
   const maxit = options.maxit ?? 100000, thresh = options.thresh ?? 1e-7;
   if (!Number.isInteger(maxit) || maxit < 1 || !(thresh > 0)) throw new RangeError("invalid convergence controls");
@@ -495,7 +543,7 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
     const nullLower = lower.map((v, j) => pf[j] === 0 ? v : 0);
     const nullUpper = upper.map((v, j) => pf[j] === 0 ? v : 0);
     const nullFit = fitOne(xs, y, w, offset, family, alpha, 0,
-      [y0, ...nullBeta], intercept, pf, nullLower, nullUpper, maxit, thresh);
+      [y0, ...nullBeta], intercept, pf, nullLower, nullUpper, maxit, thresh, pfRidge);
     nullA = nullFit.a0;
     nullBeta = nullFit.beta;
   }
@@ -528,9 +576,7 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   let yScale = 1;
   if (family === "gaussian") {
     const yMean = intercept ? mean(y.map((v, i) => v - offset[i]!), w) : 0;
-    let ss = 0;
-    for (let i = 0; i < n; i++) ss += w[i]! * (y[i]! - offset[i]! - yMean) ** 2;
-    yScale = Math.sqrt(ss / sum(w));
+    yScale = rootMeanSquare(y.map((v, i) => v - offset[i]!), yMean, w, sum(w));
     if (!(yScale > 0) || !Number.isFinite(yScale)) yScale = 1;
   }
   const yFit = y.map(v => v / yScale), offsetFit = offset.map(v => v / yScale);
@@ -539,14 +585,16 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   const everActive = new Set<number>();
   for (const lambda of lambdas) {
     const fitAlpha = !options.lambda && alpha === 0 && lambda === lambdaMax ? 0.001 : alpha;
-    const scaled = fitOne(xs, yFit, w, offsetFit, family, fitAlpha, lambda / yScale, start, intercept, pf, lowerFit, upperFit, maxit, thresh);
-    const fit = { ...scaled, a0: scaled.a0 * yScale, beta: scaled.beta.map(v => v * yScale), eta: scaled.eta.map(v => v * yScale) };
+    const scaled = fitOne(xs, yFit, w, offsetFit, family, fitAlpha, lambda / yScale, start, intercept, pf, lowerFit, upperFit, maxit, thresh, pfRidge);
+    const fit = { ...scaled, a0: scaled.a0 * yScale, beta: scaled.beta.map((v, j) => v * yScale / columnPower[j]!), eta: scaled.eta.map(v => v * yScale) };
+    // (which coefficients are 0: judged on the columns as fitted, of comparable sizes)
+    const fitted = scaled.beta.map(v => v * yScale);
     let betaScale = 0;
-    for (const value of fit.beta) betaScale = Math.max(betaScale, Math.abs(value));
+    for (const value of fitted) betaScale = Math.max(betaScale, Math.abs(value));
     const zeroCut = 4 * Number.EPSILON * betaScale;
     const automaticZeroLambda = options.lambda === undefined && alpha > 0 && lambda === lambdaMax &&
       pf.every(value => value > 0) && lower.every(value => value <= 0) && upper.every(value => value >= 0);
-    const activeMask = fit.beta.map(value => !automaticZeroLambda && Math.abs(value) > zeroCut);
+    const activeMask = fitted.map(value => !automaticZeroLambda && Math.abs(value) > zeroCut);
     const active = activeMask.filter(Boolean).length;
     for (let j = 0; j < p; j++) if (activeMask[j]) everActive.add(j);
     if (active > dfmax || everActive.size > pmax) break;
@@ -573,9 +621,11 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
     devRatio.push(currentDevRatio);
     converged.push(fit.converged);
     kktResidual.push(fit.kkt);
-    // the path ends when the deviance explained reaches devmax or grows by less than fdev times itself (as R)
-    if (currentDevRatio >= devmax || (previousDevRatio !== undefined &&
-        currentDevRatio - previousDevRatio < fdev * currentDevRatio)) break;
+    // the path ends when the deviance explained reaches devmax or grows by less than fdev times itself (as R), from
+    // the 5th lambda on (glmnet.control's mnlam, "minimum number of path points": R's paths, user lambdas included,
+    // have at least 5 points or all of theirs; 1.35.1 P3, fuzz1351-regression-glmnet: rStats.js stopped at 1 to 3)
+    if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (previousDevRatio !== undefined &&
+        currentDevRatio - previousDevRatio < fdev * currentDevRatio))) break;
   }
   if (a0.length === 0) throw new RangeError("no lambda values satisfy dfmax and pmax");
   // glmnet's warning on a class of fewer than 8 observations (counts, not weights; experiments/check134-C2-glmnet.json)
@@ -808,8 +858,7 @@ function glmnetMultinomial(
   // a constant column has the coefficient 0, as in glmnetScalar
   const constant = Array.from({ length: p }, (_, j) => x.every(r => r[j] === x[0]![j]));
   const xScale = Array.from({ length: p }, (_, j) => {
-    let v = 0; for (let i = 0; i < n; i++) v += w[i]! * (x[i]![j]! - xMean[j]!) ** 2;
-    const scale = Math.sqrt(v / n);
+    const scale = rootMeanSquare(x.map(r => r[j]!), xMean[j]!, w, n);
     if (!(scale > 0)) constant[j] = true;
     return options.standardize === false || constant[j] ? 1 : scale;
   });
@@ -880,9 +929,11 @@ function glmnetMultinomial(
     devRatio.push(currentDevRatio);
     converged.push(fit.converged);
     kktResidual.push(fit.kkt);
-    // the path ends when the deviance explained reaches devmax or grows by less than fdev times itself (as R)
-    if (currentDevRatio >= devmax || (previousDevRatio !== undefined &&
-        currentDevRatio - previousDevRatio < fdev * currentDevRatio)) break;
+    // the path ends when the deviance explained reaches devmax or grows by less than fdev times itself (as R), from
+    // the 5th lambda on (glmnet.control's mnlam, "minimum number of path points": R's paths, user lambdas included,
+    // have at least 5 points or all of theirs; 1.35.1 P3, fuzz1351-regression-glmnet: rStats.js stopped at 1 to 3)
+    if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (previousDevRatio !== undefined &&
+        currentDevRatio - previousDevRatio < fdev * currentDevRatio))) break;
   }
   if (!devRatio.length) throw new RangeError("no lambda values satisfy dfmax and pmax");
   const warnings = classes.some((_, k) => y.filter(v => v === k).length < 8) ? [FEW_IN_CLASS] : [];

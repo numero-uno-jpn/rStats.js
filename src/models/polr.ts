@@ -769,7 +769,15 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   const shift = shiftOf(beta);
   const cuts = centredCuts.map((c) => c + shift);
   const hessian = polished.hessian;
-  const scaledCovariance = covarianceFromHessian(hessian, p, k, thetaScaled);
+  // A Hessian that is not positive definite where the score is below its tolerance: a flat direction, the likelihood
+  // without a finite maximum (separated data: a level of a factor whose rows are all in the lowest category, from a
+  // given start where no starting glm warns; 1.35.1 BUG-reg-21, seed 1351010 #377), as D0104 an error of the fit
+  let scaledCovariance: number[][];
+  try {
+    scaledCovariance = covarianceFromHessian(hessian, p, k, thetaScaled);
+  } catch {
+    throw new Error("ordinal regression did not converge: the Hessian is not positive definite at the last point (separated data? the likelihood has no finite maximum)");
+  }
   const centredCov = scaledCovariance.map((row, i) => row.map((value, j) =>
     value / (i < p ? columnScales[i]! : 1) / (j < p ? columnScales[j]! : 1)));
   // the covariance of (beta, zeta) from that of (beta, zeta_c): zeta_j = zeta_c,j + centre . beta, A = [[I, 0], [1 centre', I]]
@@ -784,7 +792,9 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   const logLik = -polished.value;
   const edf = p + k - 1;
   const nobs = weights.reduce((a, b) => a + b, 0);
-  const warnings = [...d.warnings, ...rankWarnings, ...startWarnings(x, y, weights, offset, k, options.start !== undefined), ...fit.warnings];
+  // (R gives the starting glm's warning before the rank deficiency's: 90 cases of fuzz1351-regression-ordinal, e.g.
+  // #407 of seed 1351011)
+  const warnings = [...d.warnings, ...startWarnings(x, y, weights, offset, k, options.start !== undefined), ...rankWarnings, ...fit.warnings];
   const factorLevels: Record<string, readonly string[]> = {};
   for (let i = 1; i < d.terms.variables.length; i++) {
     const variable = d.frame.variables[i];

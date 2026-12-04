@@ -205,6 +205,25 @@ function thrownBy(c: FuzzCase): string {
   }
 }
 const has = (c: FuzzCase, axis: string): boolean => c.axes?.includes(axis) === true;
+/** a value of y in the input none of whose rows is used (a missing value in the row's columns, or a weight of 0) */
+function emptyResponseLevel(c: FuzzCase): boolean {
+  const i = c.input, wt = c.opts.weights;
+  const y = strs(i.y), x1 = nums(i.x1), x2 = nums(i.x2), g = strs(i.g), x3 = i.x3 === undefined ? undefined : nums(i.x3);
+  const w = Array.isArray(wt) ? nums(wt) : wt === "w" ? nums(i.w) : y.map(() => 1);
+  const used = new Set(y.filter((v, j) => v !== null && Number.isFinite(x1[j]!) && Number.isFinite(x2[j]!) && g[j] !== null && (x3 === undefined || Number.isFinite(x3[j]!)) && w[j]! > 0));
+  return y.some((v) => v !== null && !used.has(v));
+}
+/** a level of g whose rows of positive weight (and a response) are all in the lowest or the highest category present */
+function levelAtAnEnd(c: FuzzCase): boolean {
+  const i = c.input, wt = c.opts.weights;
+  const y = strs(i.y), g = strs(i.g), w = Array.isArray(wt) ? nums(wt) : wt === "w" ? nums(i.w) : y.map(() => 1);
+  const rows = y.map((v, j) => j).filter((j) => y[j] !== null && g[j] !== null && Number.isFinite(w[j]!) && w[j]! > 0);
+  const levels = [...new Set(rows.map((j) => y[j]!))].sort();
+  return [...new Set(rows.map((j) => g[j]!))].some((l) => {
+    const ys = new Set(rows.filter((j) => g[j] === l).map((j) => y[j]!));
+    return ys.size === 1 && (ys.has(levels[0]!) || ys.has(levels.at(-1)!));
+  });
+}
 
 const rv = (c: FuzzCase): Fields => (c.r.value as Fields | undefined) ?? {};
 /** rStats.js's fit of a case's own options (undefined when it throws) */
@@ -392,10 +411,10 @@ const FOLLOW: KnownFuzz[] = [
     when: (c) => (fn !== "confint.polr" || c.opts.method === "wald") && closeTo(c, ["values"], 1e-3),
     reason: "NEW-reg-43 (r-inaccurate): R's polr takes its covariance from optim's numerically differentiated Hessian (?optim, hessian); rStats.js's is the analytic observed information. They agree to about 1e-5 relative, here within 1e-3 (checked)",
   })),
-  ...["summary.polr"].map((fn): KnownFuzz => ({
+  ...["summary.polr", "confint.polr"].map((fn): KnownFuzz => ({
     fn,
-    when: (c) => has(c, "outlier") && Math.abs(nums(rv(c).dev)[0]! - (jsFields(c)?.dev as number)) <= 1e-9 * nums(rv(c).dev)[0]! && closeTo(c, ["values"], 1e-2),
-    reason: "NEW-reg-43 (r-inaccurate) with an outlier: the third derivatives of the likelihood are large, so R's finite-difference Hessian is further off: a standard error 0.2% apart (seed 1351010, summary.polr #468: x1's 0.018297 against 0.018337), within 1e-2 of the largest value, the deviances equal (checked)",
+    when: (c) => (fn !== "confint.polr" || c.opts.method === "wald") && has(c, "outlier") && Math.abs(nums(rv(c).dev)[0]! - (jsFields(c)?.dev as number)) <= 1e-9 * nums(rv(c).dev)[0]! && closeTo(c, ["values"], 1e-2),
+    reason: "NEW-reg-43 (r-inaccurate) with an outlier: the third derivatives of the likelihood are large, so R's finite-difference Hessian is further off: a standard error 0.2% apart (seed 1351010, summary.polr #468: x1's 0.018297 against 0.018337), within 1e-2 of the largest value, the deviances equal (checked); confint.polr's Wald limits with it (seed 1351012, #1174: 12 rows, level 0.99, x1's lower limit -0.12122 against -0.12079)",
   })),
   ...POLR_FOLLOW.map((fn): KnownFuzz => ({
     fn,
@@ -638,12 +657,10 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "polr",
     when: (c) => has(c, "weightsExtreme") && (() => {
-      // (rStats.js throws where R fits, or its deviance is 3.5e-9 relative above R's: seed 1351010, #377 and #383)
-      if (/^the matrix is not positive definite/.test(thrownBy(c))) return c.r.error === undefined;
       const r = nums(rv(c).deviance)[0]!, j = ownFit(c, polrOf)?.deviance;
       return j !== undefined && j - r > 0 && j - r <= 1e-8 * r;
     })(),
-    reason: "BUG-reg-21 (rStats.js, not fixed): polr with a weight of 1e8: on 14 rows (ties, x1 times 2^-20, an outlier) rStats.js's fit throws \"the matrix is not positive definite\" where R fits; on 69 rows (a constant x1 dropped, an offset) its deviance stays 3.5e-9 relative above R's (coefficients 2e-6 apart): its polishing stops short under the heavy weight",
+    reason: "NEW-reg-79 (r-inaccurate): R's polr deviance with a weight of 1e8 is off by the heavy row's rounding times 1e8 (seed 1351010, #383: 69 rows, probit, an offset; R reports 1822.1727480659526, its own estimates give 1822.1727550675 in 60 digits and rStats.js's 1822.1727545183, which rStats.js reports: experiments/check1351-p3m-polrdev1.{py,txt}); rStats.js's deviance is the larger by at most 1e-8 relative (checked) though its estimates are the better ones",
   },
   {
     fn: "confint.polr",
@@ -653,22 +670,33 @@ const KNOWN: KnownFuzz[] = [
     })(),
     reason: "NEW-reg-78 (unresolved): R's profile limit NA at level 0.9 on 12 rows with an outlier, a missing y and ties (seed 1351010, #975: x1's lower limit; rStats.js -0.437), its other limits 1e-4 to 2e-3 of the width from rStats.js's; not the 99% edge of NEW-reg-49. Not checked further",
   },
-  // (the 11th seed's three cases outside the knowns, not triaged: 1.35.1 P3/p3l ran out of time; each known is held to
-  // the seed 1351011 and the case's options, for the next agent to sort out and replace)
   {
-    fn: "polr",
-    when: (c) => c.set === 1351011 && c.opts.method === "cloglog" && [...c.r.warnings].sort().join("|") === [...(jsFields(c)?.warnings as string[] ?? [])].sort().join("|"),
-    reason: "UNTRIAGED (seed 1351011, #407): the same warnings in another order (R: the starting glm's \"fitted probabilities numerically 0 or 1\" first, rStats.js the rank deficiency first)",
+    fn: "scale_test",
+    when: (c) => /^'length = 2' in coercion to 'logical\(1\)'/.test(c.r.error ?? "") && rWarned(c, /^\(2\) Model is nearly unidentifiable/) && thrownBy(c) === "",
+    reason: "NEW-reg-80 (r-fails): R's scale_test stops with \"'length = 2' in coercion to 'logical(1)'\" where the fit it tests has two convergence codes (code 2, \"nearly unidentifiable\", with \"Absolute and relative convergence criteria were met\"): a condition on a vector of length 2 (seed 1351013, #3430: scope x1, ties and an outlier); rStats.js gives the test",
+  },
+  {
+    fn: "confint.clm",
+    when: (c) => (c.opts.method ?? "profile") === "profile" && /^Non-finite log-likelihood at starting value/.test(c.r.error ?? "") && thrownBy(c) === "",
+    reason: "NEW-reg-39's kind (r-fails) for confint.clm: R's profile refits from a start where its log-likelihood is not finite and stops (x1 near 1e8 with an outlier on 14 rows, R's fit not converged, code -1: seed 1351013, #3219); rStats.js profiles on the columns divided by powers of 2",
   },
   {
     fn: "polr",
-    when: (c) => c.set === 1351011 && c.opts.method === "loglog" && /score did not converge/.test(thrownBy(c)),
-    reason: "UNTRIAGED (seed 1351011, #429): rStats.js throws \"ordinal regression score did not converge\" (loglog, reltol 1e-4, a weight of 0, contr.sum) where R gives a value",
+    when: (c) => c.r.error === undefined && emptyResponseLevel(c) && /^length of 'start' must be/.test(thrownBy(c)),
+    reason: "D0979's kind (design): a level of the response whose rows are all dropped (a missing x1 on the only row of y1: seed 1351012, #466) stays a level of R's factor, with a cut-point that has no estimate (R's stays at its start, -11.77); rStats.js's levels are those of the rows used (with levels given, the empty one is an error, D0979), so the given start of R's length is one too long",
+  },
+  {
+    fn: "polr",
+    when: (c) => /did not converge/.test(thrownBy(c)) && c.r.error === undefined && levelAtAnEnd(c),
+    reason: "D0104's kind without R's warning: a level of g whose rows of positive weight are all in the lowest or the highest category of the response (checked here; separated data: the likelihood has no maximum), where R's start (a binomial glm) does not warn; R returns the point where its BFGS stops (seed 1351011, #429: loglog, reltol 1e-4, its fitted probabilities down to 5e-86), rStats.js's Newton steps do not bring the score below its tolerance and it throws \"did not converge\"",
   },
   {
     fn: "clm",
-    when: (c) => c.set === 1351011 && rWarned(c, /^\(2\) Model is nearly unidentifiable/),
-    reason: "UNTRIAGED (seed 1351011, #1729): R's code 2 (\"nearly unidentifiable: very large eigenvalue\", symmetric2 thresholds, a scale formula, a given start, weights) where rStats.js reports code 0",
+    when: (c) => has(c, "offset") && rWarned(c, /^\(2\) Model is nearly unidentifiable: very large eigenvalue/) && (() => {
+      const f = ownFit(c, clmOf), r = nums(rv(c).logLik)[0]!;
+      return f?.convergence.code === 0 && Math.abs(f.logLik - r) <= 1e-8 * Math.max(1, Math.abs(r));
+    })(),
+    reason: "NEW-reg-38's kind (design): R's code 2 (\"nearly unidentifiable: very large eigenvalue - Rescale variables?\") on the Hessian in its own parameters, whose x1 row is that of a column near 1e8 (seed 1351011, #1729: symmetric2 thresholds, a scale formula, a given start, weights); rStats.js judges on the columns centred and divided by powers of 2 (code 0); the log-likelihoods agree (checked) and so do the estimates",
   },
   {
     fn: "confint.multinom",

@@ -1,0 +1,53 @@
+extreme exact z 5.5 -239.19193226422038 true -239.19193226422038 
+extreme exact z 6 -397.42879349273511 true -397.42879349273511 
+extreme exact z 6.3 -538.27191012592903 true -538.27191012592903 
+extreme exact z 6.5 -658.64163304436181 true -658.64163304436181 
+extreme exact z 6.55 -692.69417381588528 true -692.69417381588528 
+extreme exact z 6.6 -728.49520065227694 true -728.49518924197264 
+extreme exact z 6.65 -200 true -766.13432553514997 
+extreme exact z 6.7 -200 true -805.70582516754325 
+extreme exact z 7 -200 true -1089.6331584284585 
+extreme exact z -150 -150 
+extreme exact z -200 -200 
+extreme exact z -250 -200 
+extreme exact z -300 -200 
+extreme exact z -400 -200 
+extreme exact z -500 -200 
+extreme exact z -600 -200 
+extreme exact z -700 -200 
+extreme exact z -740 -200 
+extreme exact z -744 -200 
+extreme exact z -745 -200 
+extreme exact z -746 -200 
+extreme exact z -750 -200 
+extreme right z 6 -403.42879349273511 true -403.42879349273511 
+extreme right z 6.5 -665.14163304436181 true -665.14163304436181 
+extreme right z 6.6 -735.09520065644745 true -735.09518924197266 
+extreme right z 6.7 -200 true -812.4058251675433 
+gaussian exact z -37 -685.41893853320471 
+gaussian exact z -38 -722.91893853321619 
+gaussian exact z -38.5 -742.04217664858288 
+gaussian exact z -38.6 -200 
+gaussian exact z -39 -200 
+gaussian exact z -39.5 -200 
+gaussian right z 37 -689.03058557689064 
+gaussian right z 38 -726.55721602196172 
+gaussian right z 38.5 -200 
+gaussian right z 38.6 -200 
+gaussian right z 39 -200 
+logistic exact z -740 -739.99742066489091 
+logistic exact z -744 -743.74692474082133 
+logistic exact z -745 -744.44007192138122 
+logistic exact z -746 -200 
+logistic exact z 740 -739.99742066489091 
+logistic exact z 745 -744.44007192138122 
+logistic exact z 746 -200 
+extreme exact z 10 scale 0.01 -200 log(0.01) -4.60517 
+extreme exact z 3 scale 0.01 -12.480366737199549 true -12.480366737199578 
+extreme exact z 10 weight 3 -600 
+extreme right z 10 weight 3 -600 
+weibull exact z 10 -210 true -22026.465794806718 
+weibull exact z 3 -20.085536923187668 true -20.085536923187668 
+weibull exact z 10 scale 0.01 -200.09999999999999 
+weibull exact z -1000 scale 0.01 -185.3948298140119 
+lognormal exact z 40 -240 

@@ -469,3 +469,62 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
     knowns, not triaged (time): polr #407 the same warnings in another order, polr #429 rStats.js's "score did not
     converge" where R fits (loglog, reltol 1e-4, a weight of 0), clm #1729 R's code 2 ("nearly unidentifiable") where
     rStats.js's is 0. Held by three UNTRIAGED knowns tied to the seed and the case's options, for the next agent.
+
+## 13. The ordinal models' end, glmnet's hangs, survreg's start on a weight of 1e8 (8th agent, p3m, 2026-12-05; base 0180cca7, docker p3m-*)
+
+1. The 11th seed's three untriaged cases. polr #407: R gives the starting glm's "fitted probabilities numerically 0
+   or 1" before the rank deficiency's warning in all 90 cases of the experiment that have both (rStats.js the other
+   way round; the others were knowns for other reasons): polr's warnings reordered. polr #429: g = c has its rows of
+   positive weight all in y1 (separated data, no maximum) and R's start glm does not warn, so the D0104 known (which
+   asks for R's warning) missed it: a known of D0104's kind that checks the level at an end. clm #1729: R's code 2
+   ("very large eigenvalue") on x1 near 1e8 with a given start, rStats.js code 0 at the same log-likelihood and
+   estimates: NEW-reg-38's kind (R judges on its own parameters' Hessian).
+2. BUG-reg-21 (polr on a weight of 1e8). #383 (69 rows): R's reported deviance 1822.1727480659526 is not its own
+   estimates' deviance: in 60 digits (mpmath, experiments/check1351-p3m-polrdev1.py) R's estimates give
+   1822.1727550675 and rStats.js's 1822.1727545183 (rStats.js's reported value, and the smaller): R's deviance is
+   off by the heavy row's rounding times 1e8 (NEW-reg-79, r-inaccurate); not an rStats.js error. A first attempt
+   (Newton steps on below the score tolerance while the decrement exceeds the objective's rounding, a Levenberg step
+   where the Hessian is not positive definite) changed nothing here and made a separated fit's Hessian indefinite at
+   its end: reverted. #377 (14 rows, a given start): g = a has its rows all in y1 (separated); from R's start the
+   score falls below the tolerance (per unit of the total weight, 0.1 here) where the Hessian is not positive definite,
+   and the covariance threw "the matrix is not positive definite": now "ordinal regression did not converge: the
+   Hessian is not positive definite at the last point (separated data? ...)" (D0104's kind, the known of item 1).
+3. The 12th seed 1351012 (4008 cases, R 41 min; the 11 old seeds' values identical): 2 cases outside the knowns:
+   polr #466, a response level whose only row has a missing x1 (R keeps the empty level, its cut-point at the start;
+   rStats.js's levels are those used, so R's 6-long start is one too long: D0979's kind, a new kind) and
+   confint.polr #1174 (Wald at 0.99, an outlier on 12 rows: NEW-reg-43's outlier kind, 0.4% of the width). A 13th
+   seed added (the first is a new kind).
+4. glmnet (BUG-reg-22). The scale of x near 1e300 was Infinity (the squares overflowed), so x1 standardized to 0 and
+   its limits 0 * Infinity = NaN: the coordinate descent ran to maxit (1e5 reweightings of up to 2000 sweeps). The
+   scale is now computed from the deviations divided by the largest when the plain sum is out of range (the plain
+   sum otherwise: a regression18 test of zero weights wants its rounding). Then: the weighted mean of x near 1e308
+   overflowed (#7, did not return): the weights normalised first. Unstandardized columns far from 1 (2^+-400) are
+   fitted divided by a power of 2 (the lasso penalty divided by it, the ridge one by its square, the limits times it).
+   A column of sd 1e-307 (now not taken as constant) has limits of width 1e-307 on the standardized scale, where the
+   KKT test took 0 as at the lower limit only (an absolute 1e-12) and no lambda converged (#513, #462: 25 s each):
+   the tolerance relative to the width below 1. maxit now bounds the passes of a lambda (the sweeps of all its
+   reweightings), not the reweightings alone. A NaN change stops the descent. The test's 759 cases then take 38 s of
+   calls (105 s with the knowns' checks).
+5. glmnet's path: R's paths have at least 5 points (or all of a shorter given lambda): 60 cases where rStats.js
+   stopped at 1 to 3 by fdev or devmax: the stopping rule from the 5th lambda on (glmnet.control's documented mnlam,
+   5). cv.glmnet's name is the measure's key in rStats.js and R's label in the experiment ("Mean-Squared Error"; a
+   gaussian deviance is "Mean-squared Error"): the test maps the key to the label.
+6. glmnet knowns written: rStats.js's option checks (D0401's kind), a constant gaussian y and an all-zero poisson y
+   (D0979's kind), R's path stopped at a lambda not converged within maxit 2 (D0959). 201 cases remain (section 20 of
+   the report); the test stays describe.skip.
+7. BUG-reg-15 (tobit/survreg on a weight of 1e8). Probes survprobe1-3 (three: the third settled the rule): R's
+   log-likelihood term of a row whose probability (density or survival) underflows to 0 is -200 (times the row's
+   weight; not with -log(scale), the log-time Jacobian added after); for the extreme value distribution an exact row
+   with z below about -200 also gets -200 (z = -150 kept, -250 gives -200). Case #714's start (the same as
+   rStats.js's: intercept 0.3162694958878049, scale 0.000697294) has R's log-likelihood 5.95e8 where the true one is
+   near -1e236: R's finite values come from that floor, its iterations then climb a spike that its floor makes
+   (scale 4e-5 at 30 iterations, "Ran out of iterations"). rStats.js's NaN came from the right-censored extreme value
+   rows: the general derivatives take the square of the hazard exp(z) and cancel it, which overflows from z near 355
+   (and loses digits from z near 18). Closed forms (log S = -exp(z)) removed the NaN, but the null fit then stopped at
+   its start "converged" (a zero step taken as convergence where the outer product of the scores overflows): a
+   meaningless value without a warning, worse than NaN: reverted. Not fixed; R's value is the floor's.
+8. The 13th seed 1351013 (4336 cases, R about 45 min; the 12 old seeds' values identical): 2 cases outside the
+   knowns: scale_test #3430, R stops with "'length = 2' in coercion to 'logical(1)'" where the fit it tests has two
+   convergence codes (code 2 with "criteria were met"): NEW-reg-80 (r-fails, a new kind); confint.clm #3219, R's
+   profile refit stops on a non-finite log-likelihood at its start (x1 near 1e8, an outlier, 14 rows): NEW-reg-39's
+   kind. A 14th seed is needed for the end condition (not run).

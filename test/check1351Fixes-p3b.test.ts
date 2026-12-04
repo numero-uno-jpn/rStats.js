@@ -6,6 +6,7 @@ import { aov } from "../src/htest/aov.js";
 import type { LmFormulaResult } from "../src/models/lm.js";
 import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull, modelTables, seContrast, geeglm, geeQIC, mle, mleProfile, betareg, tobit } from "../src/entries/regression.js";
 import { glm } from "../src/models/glm.js";
+import { glmnet } from "../src/models/glmnet.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -583,5 +584,58 @@ describe("glm, betareg, tobit and geeglm (experiments/check1351-p3l-fixes1.R, ch
     const ud = geeglm("y ~ x1 + x2", data, { id, waves, weights: w, corstr: "userdefined", zcor, epsilon: 1e-12, maxit: 500 });
     close(ud.coefficients, line("userdefined w coef"), 1e-10);
     close(ud.alpha, line("userdefined w alpha"), 1e-10);
+  });
+});
+
+describe("polr's warnings and separated data (experiments/fuzz1351-regression-ordinal.json, R's values there; 1.35.1 P3, p3m)", () => {
+  const cases = (json("fuzz1351-regression-ordinal.json") as { cases: { input: Record<string, unknown>; opts: Record<string, unknown>; r: { value: Record<string, unknown>; warnings: string[] } }[] }).cases;
+  const strs = (v: unknown): (string | null)[] => [v].flat().map((x) => (x === "NA" ? null : String(x)));
+  const frame = (i: Record<string, unknown>): Record<string, (number | string | null)[]> => {
+    const f: Record<string, (number | string | null)[]> = { y: strs(i.y), x1: num(i.x1), x2: num(i.x2), g: strs(i.g) };
+    for (const k of ["x3", "w"]) if (i[k] !== undefined) f[k] = num(i[k]);
+    return f;
+  };
+  it("gives the starting glm's warning before the rank deficiency's, as R (seed 1351011 #407: the other order)", () => {
+    const c = cases[407]!;
+    const f = polr(String(c.input.formula), frame(c.input), { method: "cloglog", maxit: 500, contrasts: { g: "contr.sum" } });
+    expect(f.warnings).toEqual(c.r.warnings);
+    close(Object.values(f.coefficients), num(c.r.value.coefficients), 1e-7);
+    close([f.deviance], num(c.r.value.deviance), 1e-12);
+  });
+  it("throws \"did not converge\" on separated data from a given start whose Hessian is not positive definite at the end (seed 1351010 #377: \"the matrix is not positive definite\")", () => {
+    const c = cases[377]!;
+    expect(() => polr(String(c.input.formula), frame(c.input), { reltol: 1e-10, start: num(c.opts.start), weights: "w", levels: { g: strs((c.opts.levels as Record<string, unknown>).g) as string[] } })).toThrow(/^ordinal regression did not converge: the Hessian is not positive definite/);
+  });
+});
+
+describe("glmnet on columns of extreme units, at limits of tiny width, and its path (experiments/fuzz1351-regression-glmnet.json; 1.35.1 P3, p3m)", () => {
+  const cases = (json("fuzz1351-regression-glmnet.json") as { cases: { input: { x: unknown[][]; y: unknown }; opts: Record<string, unknown>; r: { value: Record<string, unknown> } }[] }).cases;
+  const xOf = (i: number): number[][] => cases[i]!.input.x.map((r) => num(r));
+  const yOf = (i: number): number[] => num(cases[i]!.input.y);
+  it("fits x near 1e300 with coefficient limits (BUG-reg-22: the scale overflowed, NaN coefficients ran to maxit for minutes)", () => {
+    const t0 = performance.now();
+    const f = glmnet(xOf(35), yOf(35), { alpha: 0, lambda: [0.5, 0.1, 0.01], lowerLimits: 0, upperLimits: 2, thresh: 1e-4 });
+    expect(performance.now() - t0).toBeLessThan(5000);
+    expect(f.converged.every(Boolean)).toBe(true);
+    // finite and within the limits (R's coefficient of x1 is 0 at every lambda, rStats.js's near 4e-301: an effect of
+    // 0.4 on x1's scale, not compared here)
+    for (const row of f.beta) for (const b of row) expect(b >= 0 && b <= 2).toBe(true);
+  });
+  it("fits x near 1e308 unstandardized (the weighted mean overflowed: NaN coefficients and a fit that did not return)", () => {
+    const t0 = performance.now();
+    const f = glmnet(xOf(7), yOf(7), { family: "binomial", nlambda: 2, lambdaMinRatio: 0.5, standardize: false, lowerLimits: 0, upperLimits: 2, offset: num(cases[7]!.opts.offset) });
+    expect(performance.now() - t0).toBeLessThan(5000);
+    expect(f.a0.every(Number.isFinite) && f.beta.flat().every(Number.isFinite)).toBe(true);
+  });
+  it("converges at limits whose width on the standardized scale is near 1e-307 (0 was at the lower limit only: no lambda converged)", () => {
+    const c = cases[513]!;
+    const f = glmnet(xOf(513), yOf(513), { alpha: 0, lambdaMinRatio: 0.5, thresh: 1e-10, weights: num(c.opts.weights), offset: num(c.opts.offset), penaltyFactor: [0.5, 1, 2], lowerLimits: 0, upperLimits: 2 });
+    expect(f.converged.every(Boolean)).toBe(true);
+  });
+  it("does not stop the path before 5 lambdas, as R (glmnet.control's mnlam; it stopped at 2 of 3 given lambdas)", () => {
+    const c = cases[3]!;
+    const f = glmnet(xOf(3), yOf(3), { family: "poisson", alpha: 0, lambdaMinRatio: 0.5, dfmax: 2, fdev: 2, lambda: num(c.opts.lambda), offset: num(c.opts.offset), penaltyFactor: num(c.opts["penalty.factor"]), lowerLimits: [-0.5, -Infinity, -1] });
+    expect(f.lambda.length).toBe(num(c.r.value.lambda).length);
+    close(f.lambda, num(c.r.value.lambda), 1e-12);
   });
 });
