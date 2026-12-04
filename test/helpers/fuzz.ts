@@ -49,6 +49,18 @@ export interface FuzzCall {
    * of R that is bounded on that scale, with the reason in the test).
    */
   map?: Record<string, (v: number) => number>;
+  /**
+   * A relative tolerance for every number of R's value, also below 1 (compareCall's tolerance is absolute there): an R
+   * value of 0 (or a subnormal) is matched within relTol * 2^-1022 (as test/helpers/fixture.ts). For functions whose
+   * accuracy is relative at every size (the special functions, 1.35.1 P2); `options.fieldTol` sets it per field.
+   */
+  relTol?: number;
+  /**
+   * A normwise tolerance: every number of a field of R's value within normTol times the largest finite absolute value
+   * of that field (with relTol unset; for matrices and vectors whose entries share one scale, the linear algebra of
+   * 1.35.1 P2). A function of the case gives one per case (a tolerance scaled by the condition number of its input).
+   */
+  normTol?: number | ((c: FuzzCase) => number);
 }
 
 /** A known difference: the cases it covers and why they differ. */
@@ -191,7 +203,7 @@ export interface FuzzKind {
 }
 
 /** The kind of a difference (briefs/check-1.35.1.ja.md section 4): the function, the fields, the size, R's conditions */
-function kindOf(c: FuzzCase, bad: readonly string[]): { key: string; fields: string[]; size: string; r: string } {
+function kindOf(c: FuzzCase, bad: readonly string[], relative = false): { key: string; fields: string[]; size: string; r: string } {
   const fields = new Set<string>();
   let size = -Infinity;
   let nonFinite = false;
@@ -203,7 +215,9 @@ function kindOf(c: FuzzCase, bad: readonly string[]): { key: string; fields: str
     if (m !== null) {
       const a = Number(m[1]);
       const e = Number(m[2]);
-      if (Number.isFinite(a) && Number.isFinite(e)) size = Math.max(size, Math.floor(Math.log10(Math.max(Math.abs(a - e) / Math.max(1, Math.abs(e)), 1e-300))));
+      // relative at every size for a call with relTol (FuzzCall.relTol), else relative above 1 and absolute below
+      const scale = relative ? Math.max(Math.abs(e), 2 ** -1022) : Math.max(1, Math.abs(e));
+      if (Number.isFinite(a) && Number.isFinite(e)) size = Math.max(size, Math.floor(Math.log10(Math.max(Math.abs(a - e) / scale, 1e-300))));
       else nonFinite = true;
     }
   }
@@ -236,6 +250,48 @@ function writeSummary(experiment: string, kinds: Map<string, FuzzKind>, total: n
   writeFileSync(path, JSON.stringify({ experiment, cases: total, kinds: list.length, newBySet, newBySetAll, lines, list }, null, 1));
 }
 
+/**
+ * compareCall with a relative tolerance at every size (FuzzCall.relTol), or a normwise one (FuzzCall.normTol, with
+ * `normwise`: relative to the largest finite absolute value of the field): compareCall checks the fields, lengths, NaN,
+ * infinities, strings, warnings and errors (its own tolerance switched off), then each pair of finite numbers must
+ * agree within tol * max(|R|, 2^-1022), tol from options.fieldTol or relTol. The messages are compareCall's.
+ */
+function compareRelative(r: RCall, call: () => Fields, relTol: number, options: CompareOptions = {}, normwise = false): string[] {
+  let js: Fields | undefined;
+  let thrown: unknown;
+  try {
+    js = call();
+  } catch (e) {
+    thrown = e;
+  }
+  const bad = compareCall(r, () => {
+    if (thrown !== undefined) throw thrown;
+    return js!;
+  }, { ...options, tol: Infinity, fieldTol: {} });
+  if (bad.length > 0 || js === undefined || r.error !== undefined) return bad;
+  for (const [f, ev] of Object.entries((r.value ?? {}) as Record<string, unknown>)) {
+    if (options.skip?.includes(f)) continue;
+    const t = options.fieldTol?.[f] ?? relTol;
+    const e = [ev].flat(Infinity);
+    const a = [js[f]].flat(Infinity);
+    // normwise (FuzzCall.normTol): the scale of the field is its largest finite absolute value
+    const scale = normwise ? Math.max(0, ...e.map((x) => Math.abs(rNumber(x as string))).filter(Number.isFinite)) : 0;
+    e.forEach((ei, i) => {
+      if (typeof ei === "boolean" || (typeof ei === "string" && !/^(NA|NaN|-?Inf|[-+0-9.eE]+)$/.test(ei))) return;
+      const en = rNumber(ei);
+      const an = Number(a[i]);
+      if (!Number.isFinite(en)) return;
+      // an infinity against a finite R value (compareCall's switched-off tolerance lets it through; NaN it reports)
+      if (!Number.isFinite(an)) {
+        if (!Number.isNaN(an)) bad.push(`${f}[${i}]: ${an} vs R ${en}`);
+        return;
+      }
+      if (!(Math.abs(an - en) <= t * Math.max(normwise ? scale : Math.abs(en), 2 ** -1022))) bad.push(`${f}[${i}]: ${an} vs R ${en}`);
+    });
+  }
+  return bad;
+}
+
 /** A short label of a case for the failure messages. */
 export const label = (c: FuzzCase, i: number): string => `${c.fn}#${i} ${JSON.stringify(c.opts)}`;
 
@@ -265,7 +321,11 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
       if (f === undefined) throw new Error(`${experiment}: no rStats.js call for ${c.fn}`);
       counts[c.fn] = (counts[c.fn] ?? 0) + 1;
       const options = typeof f.options === "function" ? f.options(c) : f.options;
-      const bad = f.map === undefined
+      const bad = f.relTol !== undefined
+        ? compareRelative(c.r, () => f.call(c.input, camelOptions(c.opts)), f.relTol, options)
+        : f.normTol !== undefined
+        ? compareRelative(c.r, () => f.call(c.input, camelOptions(c.opts)), typeof f.normTol === "function" ? f.normTol(c) : f.normTol, options, true)
+        : f.map === undefined
         ? compareCall(c.r, () => f.call(c.input, camelOptions(c.opts)), options)
         : compareCall(mapR(c.r, f.map), () => mapFields(f.call(c.input, camelOptions(c.opts)), f.map!), options);
       if (bad.length === 0) return;
@@ -273,7 +333,7 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
       if (k === undefined) unexpected.push(`${label(c, i)}: ${bad.join("; ")}`);
       else used.add(k);
       if (process.env.FUZZ_SUMMARY) {
-        const kind = kindOf(c, bad);
+        const kind = kindOf(c, bad, f.relTol !== undefined);
         const size = JSON.stringify(c.input).length;
         const example = { index: i, input: c.input, opts: c.opts, axes: c.axes, factors: c.factors, seed: c.seed, diffs: bad.slice(0, 5) };
         const prev = kinds.get(kind.key);

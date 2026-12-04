@@ -25,8 +25,9 @@ describe("review 47", () => {
     expect(Math.abs(gamma(-172.5) - -1.119783503288764e-312)).toBeLessThanOrEqual(MIN);
     expect(gamma(-177.5)).toBe(MIN); // 6.73e-324
     expect(gamma(-182.5)).toBe(-0); // -3.5e-335
-    // where the denominator is finite, as before
-    expect(gamma(-170.5)).toBe(-3.312739521538645e-308);
+    // where the denominator is finite: mpmath -3.31273952153860731e-308 (1.35.1 P2 assembles Stirling's exponent in
+    // double-double; 1.35.0 gave -3.312739521538645e-308, 1.2e-14 off)
+    expect(gamma(-170.5)).toBe(-3.3127395215386074e-308);
   });
 
   it("SPEC-003: lbeta when a + b overflows", () => {

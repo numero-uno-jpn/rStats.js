@@ -1,0 +1,14 @@
+1    | NA/NaN replaced by maximum positive value
+2    | NA/NaN replaced by maximum positive value
+3    | Inf replaced by maximum positive value
+4    | -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value
+5    | NA/NaN replaced by maximum positive value
+6    | Inf replaced by maximum positive value
+7    | -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value ## -Inf replaced by maximally negative value
+8    | 
+9    | Inf replaced by maximum positive value
+10   | -Inf replaced by maximally negative value
+11   | NA/NaN replaced by maximum positive value
+12   | Inf replaced by maximum positive value
+13   | -Inf replaced by maximally negative value
+14   | NA/NaN replaced by maximum positive value ## _NOT_ converged in 2 iterations

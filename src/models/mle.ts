@@ -359,8 +359,9 @@ export function mleConfint(fit: MleFit, options: MleConfintOptions = {}): {
     const i = which[j]!;
     const theta = pr.parVals.map((r) => r[i]!);
     if (options.method === "spline") {
-      const sp = spline(theta, pr.z, { n: 3 * theta.length });
-      const inv = approx(sp.y, sp.x, { xout: [-zc, zc] }).y;
+      // (through unreported: spline and approx report R's warnings since 1.35.1; mle passes its own)
+      const sp = unreported(() => spline(theta, pr.z, { n: 3 * theta.length }));
+      const inv = unreported(() => approx(sp.y, sp.x, { xout: [-zc, zc] })).y;
       lower.push(inv[0]!);
       upper.push(inv[1]!);
       return;
