@@ -1,0 +1,1020 @@
+polr                   package:MASS                    R Documentation
+
+_O_r_d_e_r_e_d _L_o_g_i_s_t_i_c _o_r _P_r_o_b_i_t _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Fits a logistic or probit regression model to an ordered factor
+     response.  The default logistic case is _proportional odds
+     logistic regression_, after which the function is named.
+
+_U_s_a_g_e:
+
+     polr(formula, data, weights, start, ..., subset, na.action,
+          contrasts = NULL, Hess = FALSE, model = TRUE,
+          method = c("logistic", "probit", "loglog", "cloglog", "cauchit"))
+     
+_A_r_g_u_m_e_n_t_s:
+
+ formula: a formula expression as for regression models, of the form
+          ‘response ~ predictors’. The response should be a factor
+          (preferably an ordered factor), which will be interpreted as
+          an ordinal response, with levels ordered as in the factor.
+          The model must have an intercept: attempts to remove one will
+          lead to a warning and be ignored.  An offset may be used.
+          See the documentation of ‘formula’ for other details.
+
+    data: an optional data frame, list or environment in which to
+          interpret the variables occurring in ‘formula’.
+
+ weights: optional case weights in fitting.  Default to 1.
+
+   start: initial values for the parameters.  This is in the format
+          ‘c(coefficients, zeta)’: see the Values section.
+
+     ...: additional arguments to be passed to ‘optim’, most often a
+          ‘control’ argument.
+
+  subset: expression saying which subset of the rows of the data should
+          be used in the fit.  All observations are included by
+          default.
+
+na.action: a function to filter missing data.
+
+contrasts: a list of contrasts to be used for some or all of the
+          factors appearing as variables in the model formula.
+
+    Hess: logical for whether the Hessian (the observed information
+          matrix) should be returned.  Use this if you intend to call
+          ‘summary’ or ‘vcov’ on the fit.
+
+   model: logical for whether the model matrix should be returned.
+
+  method: logistic or probit or (complementary) log-log or cauchit
+          (corresponding to a Cauchy latent variable).
+
+_D_e_t_a_i_l_s:
+
+     This model is what Agresti (2002) calls a _cumulative link_ model.
+     The basic interpretation is as a _coarsened_ version of a latent
+     variable Y_i which has a logistic or normal or extreme-value or
+     Cauchy distribution with scale parameter one and a linear model
+     for the mean.  The ordered factor which is observed is which bin
+     Y_i falls into with breakpoints
+
+                 zeta_0 = -Inf < zeta_1 < ... < zeta_K = Inf            
+     
+     This leads to the model
+
+                     logit P(Y <= k | x) = zeta_k - eta                 
+     
+     with _logit_ replaced by _probit_ for a normal latent variable,
+     and eta being the linear predictor, a linear function of the
+     explanatory variables (with no intercept).  Note that it is quite
+     common for other software to use the opposite sign for eta (and
+     hence the coefficients ‘beta’).
+
+     In the logistic case, the left-hand side of the last display is
+     the log odds of category k or less, and since these are log odds
+     which differ only by a constant for different k, the odds are
+     proportional.  Hence the term _proportional odds logistic
+     regression_.
+
+     The log-log and complementary log-log links are the increasing
+     functions F^-1(p) = -log(-log(p)) and F^-1(p) = log(-log(1-p));
+     some call the first the ‘negative log-log’ link.  These correspond
+     to a latent variable with the extreme-value distribution for the
+     maximum and minimum respectively.
+
+     A _proportional hazards_ model for grouped survival times can be
+     obtained by using the complementary log-log link with grouping
+     ordered by increasing times.
+
+     ‘predict’, ‘summary’, ‘vcov’, ‘anova’, ‘model.frame’ and an
+     ‘extractAIC’ method for use with ‘stepAIC’ (and ‘step’).  There
+     are also ‘profile’ and ‘confint’ methods.
+
+_V_a_l_u_e:
+
+     A object of class ‘"polr"’.  This has components
+
+coefficients: the coefficients of the linear predictor, which has no
+          intercept.
+
+    zeta: the intercepts for the class boundaries.
+
+deviance: the residual deviance.
+
+fitted.values: a matrix, with a column for each level of the response.
+
+     lev: the names of the response levels.
+
+   terms: the ‘terms’ structure describing the model.
+
+df.residual: the number of residual degrees of freedoms, calculated
+          using the weights.
+
+     edf: the (effective) number of degrees of freedom used by the
+          model
+
+ n, nobs: the (effective) number of observations, calculated using the
+          weights. (‘nobs’ is for use by ‘stepAIC’.
+
+    call: the matched call.
+
+  method: the matched method used.
+
+convergence: the convergence code returned by ‘optim’.
+
+   niter: the number of function and gradient evaluations used by
+          ‘optim’.
+
+      lp: the linear predictor (including any offset).
+
+ Hessian: (if ‘Hess’ is true).  Note that this is a numerical
+          approximation derived from the optimization proces.
+
+   model: (if ‘model’ is true).
+
+_N_o_t_e:
+
+     The ‘vcov’ method uses the approximate Hessian: for reliable
+     results the model matrix should be sensibly scaled with all
+     columns having range the order of one.
+
+     Prior to version 7.3-32, ‘method = "cloglog"’ confusingly gave the
+     log-log link, implicitly assuming the first response level was the
+     ‘best’.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Agresti, A. (2002) _Categorical Data._ Second edition.  Wiley.
+
+     Venables, W. N. and Ripley, B. D. (2002) _Modern Applied
+     Statistics with S._ Fourth edition.  Springer.
+
+_S_e_e _A_l_s_o:
+
+     ‘optim’, ‘glm’, ‘multinom’.
+
+_E_x_a_m_p_l_e_s:
+
+     options(contrasts = c("contr.treatment", "contr.poly"))
+     house.plr <- polr(Sat ~ Infl + Type + Cont, weights = Freq, data = housing)
+     house.plr
+     summary(house.plr, digits = 3)
+     ## slightly worse fit from
+     summary(update(house.plr, method = "probit", Hess = TRUE), digits = 3)
+     ## although it is not really appropriate, can fit
+     summary(update(house.plr, method = "loglog", Hess = TRUE), digits = 3)
+     summary(update(house.plr, method = "cloglog", Hess = TRUE), digits = 3)
+     
+     predict(house.plr, housing, type = "p")
+     addterm(house.plr, ~.^2, test = "Chisq")
+     house.plr2 <- stepAIC(house.plr, ~.^2)
+     house.plr2$anova
+     anova(house.plr, house.plr2)
+     
+     house.plr <- update(house.plr, Hess=TRUE)
+     pr <- profile(house.plr)
+     confint(pr)
+     plot(pr)
+     pairs(pr)
+     
+
+No documentation for ‘predict.polr’ in specified packages and libraries:
+you could try ‘??predict.polr’
+clm                  package:ordinal                   R Documentation
+
+_C_u_m_u_l_a_t_i_v_e _L_i_n_k _M_o_d_e_l_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Fits cumulative link models (CLMs) such as the propotional odds
+     model. The model allows for various link functions and structured
+     thresholds that restricts the thresholds or cut-points to be e.g.,
+     equidistant or symmetrically arranged around the central
+     threshold(s). Nominal effects (partial proportional odds with the
+     logit link) are also allowed.  A modified Newton algorithm is used
+     to optimize the likelihood function.
+
+_U_s_a_g_e:
+
+     clm(formula, scale, nominal, data, weights, start, subset, doFit = TRUE,
+       na.action, contrasts, model = TRUE, control=list(),
+       link = c("logit", "probit", "cloglog", "loglog", "cauchit", 
+                "Aranda-Ordaz", "log-gamma"),
+       threshold = c("flexible", "symmetric", "symmetric2", "equidistant"), ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+ formula: a formula expression as for regression models, of the form
+          ‘response ~ predictors’. The response should be a factor
+          (preferably an ordered factor), which will be interpreted as
+          an ordinal response with levels ordered as in the factor.
+          The model must have an intercept: attempts to remove one will
+          lead to a warning and will be ignored. An offset may be used.
+          See the documentation of ‘formula’ for other details.
+
+   scale: an optional formula expression, of the form ‘ ~ predictors’,
+          i.e. with an empty left hand side.  An offset may be used.
+          Variables included here will have multiplicative effects and
+          can be interpreted as effects on the scale (or dispersion) of
+          a latent distribution.
+
+ nominal: an optional formula of the form ‘ ~ predictors’, i.e. with an
+          empty left hand side. The effects of the predictors in this
+          formula are assumed to be nominal rather than ordinal - this
+          corresponds to the so-called partial proportional odds (with
+          the logit link).
+
+    data: an optional data frame in which to interpret the variables
+          occurring in the formulas.
+
+ weights: optional case weights in fitting. Defaults to 1. Negative
+          weights are not allowed.
+
+   start: initial values for the parameters in the format ‘c(alpha,
+          beta, zeta)’, where ‘alpha’ are the threshold parameters
+          (adjusted for potential nominal effects), ‘beta’ are the
+          regression parameters and ‘zeta’ are the scale parameters.
+
+  subset: expression saying which subset of the rows of the data should
+          be used in the fit. All observations are included by default.
+
+   doFit: logical for whether the model should be fitted or the model
+          environment should be returned.
+
+na.action: a function to filter missing data. Applies to terms in all
+          three formulae.
+
+contrasts: a list of contrasts to be used for some or all of the
+          factors appearing as variables in the model formula.
+
+   model: logical for whether the model frame should be part of the
+          returned object.
+
+ control: a list of control parameters passed on to ‘clm.control’.
+
+    link: link function, i.e., the type of location-scale distribution
+          assumed for the latent distribution. The default ‘"logit"’
+          link gives the proportional odds model.
+
+threshold: specifies a potential structure for the thresholds
+          (cut-points). ‘"flexible"’ provides the standard unstructured
+          thresholds, ‘"symmetric"’ restricts the distance between the
+          thresholds to be symmetric around the central one or two
+          thresholds for odd or equal numbers or thresholds
+          respectively, ‘"symmetric2"’ restricts the latent mean in the
+          reference group to zero; this means that the central
+          threshold (even no. response levels) is zero or that the two
+          central thresholds are equal apart from their sign (uneven
+          no. response levels), and ‘"equidistant"’ restricts the
+          distance between consecutive thresholds to be of the same
+          size.
+
+     ...: additional arguments are passed on to ‘clm.control’.
+
+_D_e_t_a_i_l_s:
+
+     This is a new (as of August 2011) improved implementation of CLMs.
+     The old implementation is available in ‘clm2’, but will probably
+     be removed at some point.
+
+     There are methods for the standard model-fitting functions,
+     including ‘summary’, ‘anova’, ‘model.frame’, ‘model.matrix’,
+     ‘drop1’, ‘dropterm’, ‘step’, ‘stepAIC’, ‘extractAIC’, ‘AIC’,
+     ‘coef’, ‘nobs’, ‘profile’, ‘confint’, ‘vcov’ and ‘slice’.
+
+_V_a_l_u_e:
+
+     If ‘doFit = FALSE’ the result is an environment representing the
+     model ready to be optimized.  If ‘doFit = TRUE’ the result is an
+     object of class ‘"clm"’ with the components listed below.
+
+     Note that some components are only present if ‘scale’ and
+     ‘nominal’ are used.
+
+ aliased: list of length 3 or less with components ‘alpha’, ‘beta’ and
+          ‘zeta’ each being logical vectors containing alias
+          information for the parameters of the same names.
+
+   alpha: a vector of threshold parameters.
+
+alpha.mat: (where relevant) a table (‘data.frame’) of threshold
+          parameters where each row corresponds to an effect in the
+          ‘nominal’ formula.
+
+    beta: (where relevant) a vector of regression parameters.
+
+    call: the mathed call.
+
+coefficients: a vector of coefficients of the form ‘c(alpha, beta,
+          zeta)’
+
+  cond.H: condition number of the Hessian matrix at the optimum (i.e.
+          the ratio of the largest to the smallest eigenvalue).
+
+contrasts: (where relevant) the contrasts used for the ‘formula’ part
+          of the model.
+
+ control: list of control parameters as generated by ‘clm.control’.
+
+convergence: convergence code where 0 indicates successful convergence
+          and negative values indicate convergence failure; 1 indicates
+          successful convergence to a non-unique optimum.
+
+     edf: the estimated degrees of freedom, i.e., the number of
+          parameters in the model fit.
+
+fitted.values: the fitted probabilities.
+
+gradient: a vector of gradients for the coefficients at the estimated
+          optimum.
+
+ Hessian: the Hessian matrix for the parameters at the estimated
+          optimum.
+
+    info: a table of basic model information for printing.
+
+    link: character, the link function used.
+
+  logLik: the value of the log-likelihood at the estimated optimum.
+
+maxGradient: the maximum absolute gradient, i.e., ‘max(abs(gradient))’.
+
+   model: if requested (the default), the ‘model.frame’ containing
+          variables from ‘formula’, ‘scale’ and ‘nominal’ parts.
+
+       n: the number of observations counted as ‘nrow(X)’, where ‘X’ is
+          the design matrix.
+
+na.action: (where relevant) information returned by ‘model.frame’ on
+          the special handling of ‘NA’s.
+
+    nobs: the number of observations counted as ‘sum(weights)’.
+
+nom.contrasts: (where relevant) the contrasts used for the ‘nominal’
+          part of the model.
+
+nom.terms: (where relevant) the terms object for the ‘nominal’ part.
+
+nom.xlevels: (where relevant) a record of the levels of the factors
+          used in fitting for the ‘nominal’ part.
+
+   start: the parameter values at which the optimization has started.
+          An attribute ‘start.iter’ gives the number of iterations to
+          obtain starting values for models where ‘scale’ is specified
+          or where the ‘cauchit’ link is chosen.
+
+S.contrasts: (where relevant) the contrasts used for the ‘scale’ part
+          of the model.
+
+ S.terms: (where relevant) the terms object for the ‘scale’ part.
+
+S.xlevels: (where relevant) a record of the levels of the factors used
+          in fitting for the ‘scale’ part.
+
+   terms: the terms object for the ‘formula’ part.
+
+   Theta: (where relevant) a table (‘data.frame’) of thresholds for all
+          combinations of levels of factors in the ‘nominal’ formula.
+
+threshold: character, the threshold structure used.
+
+    tJac: the transpose of the Jacobian for the threshold structure.
+
+ xlevels: (where relevant) a record of the levels of the factors used
+          in fitting for the ‘formula’ part.
+
+y.levels: the levels of the response variable after removing levels for
+          which all weights are zero.
+
+    zeta: (where relevant) a vector of scale regression parameters.
+
+_A_u_t_h_o_r(_s):
+
+     Rune Haubo B Christensen
+
+_E_x_a_m_p_l_e_s:
+
+     fm1 <- clm(rating ~ temp * contact, data = wine)
+     fm1 ## print method
+     summary(fm1)
+     fm2 <- update(fm1, ~.-temp:contact)
+     anova(fm1, fm2)
+     
+     drop1(fm1, test = "Chi")
+     add1(fm1, ~.+judge, test = "Chi")
+     
+     fm2 <- step(fm1)
+     summary(fm2)
+     
+     coef(fm1)
+     vcov(fm1)
+     AIC(fm1)
+     extractAIC(fm1)
+     logLik(fm1)
+     fitted(fm1)
+     
+     confint(fm1) ## type = "profile"
+     confint(fm1, type = "Wald")
+     pr1 <- profile(fm1)
+     confint(pr1)
+     
+     ## plotting the profiles:
+     par(mfrow = c(2, 2))
+     plot(pr1, root = TRUE) ## check for linearity
+     par(mfrow = c(2, 2))
+     plot(pr1)
+     par(mfrow = c(2, 2))
+     plot(pr1, approx = TRUE)
+     par(mfrow = c(2, 2))
+     plot(pr1, Log = TRUE)
+     par(mfrow = c(2, 2))
+     plot(pr1, Log = TRUE, relative = FALSE)
+     
+     ## other link functions:
+     fm4.lgt <- update(fm1, link = "logit") ## default
+     fm4.prt <- update(fm1, link = "probit")
+     fm4.ll <- update(fm1, link = "loglog")
+     fm4.cll <- update(fm1, link = "cloglog")
+     fm4.cct <- update(fm1, link = "cauchit")
+     anova(fm4.lgt, fm4.prt, fm4.ll, fm4.cll, fm4.cct)
+     
+     ## structured thresholds:
+     fm5 <- update(fm1, threshold = "symmetric")
+     fm6 <- update(fm1, threshold = "equidistant")
+     anova(fm1, fm5, fm6)
+     
+     ## the slice methods:
+     slice.fm1 <- slice(fm1)
+     par(mfrow = c(3, 3))
+     plot(slice.fm1)
+     ## see more at '?slice.clm'
+     
+     ## Another example:
+     fm.soup <- clm(SURENESS ~ PRODID, data = soup)
+     summary(fm.soup)
+     
+     if(require(MASS)) { ## dropterm, addterm, stepAIC, housing
+         fm1 <- clm(rating ~ temp * contact, data = wine)
+         dropterm(fm1, test = "Chi")
+         addterm(fm1, ~.+judge, test = "Chi")
+         fm3 <- stepAIC(fm1)
+         summary(fm3)
+     
+         ## Example from MASS::polr:
+         fm1 <- clm(Sat ~ Infl + Type + Cont, weights = Freq, data = housing)
+         summary(fm1)
+     }
+     
+
+clm.control              package:ordinal               R Documentation
+
+_S_e_t _c_o_n_t_r_o_l _p_a_r_a_m_e_t_e_r_s _f_o_r _c_u_m_u_l_a_t_i_v_e _l_i_n_k _m_o_d_e_l_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Set control parameters for cumulative link models
+
+_U_s_a_g_e:
+
+     clm.control(method = c("Newton", "model.frame", "design", "ucminf", "nlminb",
+        "optim"), 
+        sign.location = c("negative", "positive"), 
+        sign.nominal = c("positive", "negative"), 
+        ..., trace = 0L,
+        maxIter = 100L, gradTol = 1e-06, maxLineIter = 15L, relTol = 1e-6,
+        tol = sqrt(.Machine$double.eps), maxModIter = 5L,
+        convergence = c("warn", "silent", "stop", "message"))
+     
+_A_r_g_u_m_e_n_t_s:
+
+  method: ‘"Newton"’ fits the model by maximum likelihood and
+          ‘"model.frame"’ cause ‘clm’ to return the ‘model.frame’,
+          ‘"design"’ causes ‘clm’ to return a list of design matrices
+          etc. that can be used with ‘clm.fit’. ‘ucminf’, ‘nlminb’ and
+          ‘optim’ refer to general purpose optimizers.
+
+sign.location: change sign of the location part of the model.
+
+sign.nominal: change sign of the nominal part of the model.
+
+   trace: numerical, if ‘> 0’ information is printed about and during
+          the optimization process. Defaults to ‘0’.
+
+ maxIter: the maximum number of Newton-Raphson iterations.  Defaults to
+          ‘100’.
+
+ gradTol: the maximum absolute gradient; defaults to ‘1e-6’.
+
+maxLineIter: the maximum number of step halfings allowed if a
+          Newton(-Raphson) step over shoots. Defaults to ‘15’.
+
+  relTol: relative convergence tolerence: relative change in the
+          parameter estimates between Newton iterations. Defaults to
+          ‘1e-6’.
+
+     tol: numerical tolerence on eigenvalues to determine
+          negative-definiteness of Hessian. If the Hessian of a model
+          fit is negative definite, the fitting algorithm did not
+          converge. If the Hessian is singular, the fitting algorithm
+          did converge albeit not to a _unique_ optimum, so one or more
+          parameters are not uniquely determined even though the
+          log-likelihood value is.
+
+maxModIter: the maximum allowable number of consecutive iterations
+          where the Newton step needs to be modified to be a decent
+          direction. Defaults to ‘5’.
+
+convergence: action to take if the fitting algorithm did not converge.
+
+     ...: control arguments parsed on to ‘ucminf’, ‘nlminb’ or ‘optim’.
+
+_V_a_l_u_e:
+
+     a list of control parameters.
+
+_A_u_t_h_o_r(_s):
+
+     Rune Haubo B Christensen
+
+_S_e_e _A_l_s_o:
+
+     ‘clm’
+
+
+predict.clm              package:ordinal               R Documentation
+
+_P_r_e_d_i_c_t _M_e_t_h_o_d _f_o_r _C_L_M _f_i_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Obtains predictions from a cumulative link model.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'clm'
+     predict(object, newdata, se.fit = FALSE, interval = FALSE,
+                level = 0.95,
+                type = c("prob", "class", "cum.prob", "linear.predictor"),
+                na.action = na.pass, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+  object: a fitted object of class inheriting from ‘clm’.
+
+ newdata: optionally, a data frame in which to look for variables with
+          which to predict. Note that all predictor variables should be
+          present having the same names as the variables used to fit
+          the model. If the response variable is present in ‘newdata’
+          predictions are obtained for the levels of the response as
+          given by ‘newdata’. If the response variable is omitted from
+          ‘newdata’ predictions are obtained for all levels of the
+          response variable for each of the rows of ‘newdata’.
+
+  se.fit: should standard errors of the predictions be provided?  Not
+          applicable and ignored when ‘type = "class"’.
+
+interval: should confidence intervals for the predictions be provided?
+          Not applicable and ignored when ‘type = "class"’.
+
+   level: the confidence level.
+
+    type: the type of predictions. ‘"prob"’ gives probabilities,
+          ‘"class"’ gives predicted response class membership defined
+          as highest probability prediction, ‘"cum.prob"’ gives
+          cumulative probabilities (see details) and
+          ‘"linear.predictor"’ gives predictions on the scale of the
+          linear predictor including the boundary categories.
+
+na.action: function determining what should be done with missing values
+          in ‘newdata’. The default is to predict ‘NA’.
+
+     ...: further arguments passed to or from other methods.
+
+_D_e_t_a_i_l_s:
+
+     If ‘newdata’ is omitted and ‘type = "prob"’ a vector of fitted
+     probabilities are returned identical to the result from ‘fitted’.
+
+     If ‘newdata’ is supplied and the response variable is omitted,
+     then predictions, standard errors and intervals are matrices
+     rather than vectors with the same number of rows as ‘newdata’ and
+     with one column for each response class. If ‘type = "class"’
+     predictions are always a vector.
+
+     If ‘newdata’ is omitted, the way missing values in the original
+     fit are handled is determined by the ‘na.action’ argument of that
+     fit. If ‘na.action = na.omit’ omitted cases will not appear in the
+     residuals, whereas if ‘na.action = na.exclude’ they will appear
+     (in predictions, standard errors or interval limits), with
+     residual value ‘NA’. See also ‘napredict’.
+
+     If ‘type = "cum.prob"’ or ‘type = "linear.predictor"’ there will
+     be two sets of predictions, standard errors and intervals; one for
+     j and one for j-1 (in the usual notation) where j = 1, ..., J
+     index the response classes.
+
+     If newdata is supplied and the response variable is omitted, then
+     ‘predict.clm’ returns much the same thing as ‘predict.polr’
+     (matrices of predictions). Similarly, if ‘type = "class"’.
+
+     If the fit is rank-deficient, some of the columns of the design
+     matrix will have been dropped. Prediction from such a fit only
+     makes sense if newdata is contained in the same subspace as the
+     original data. That cannot be checked accurately, so a warning is
+     issued (cf. ‘predict.lm’).
+
+     If a flexible link function is used (‘Aranda-Ordaz’ or
+     ‘log-gamma’) standard errors and confidence intervals of
+     predictions do not take the uncertainty in the link-parameter into
+     account.
+
+_V_a_l_u_e:
+
+     A list containing the following components
+
+     fit: predictions or fitted values if ‘newdata’ is not supplied.
+
+  se.fit: if ‘se.fit=TRUE’ standard errors of the predictions otherwise
+          ‘NULL’.
+
+upr, lwr: if ‘interval=TRUE’ lower and upper confidence limits.
+
+_A_u_t_h_o_r(_s):
+
+     Rune Haubo B Christensen
+
+_S_e_e _A_l_s_o:
+
+     ‘clm’, ‘clmm’.
+
+_E_x_a_m_p_l_e_s:
+
+     ## simple model:
+     fm1 <- clm(rating ~ contact + temp, data=wine)
+     summary(fm1)
+     
+     ## Fitted values with standard errors and confidence intervals:
+     predict(fm1, se.fit=TRUE, interval=TRUE) # type="prob"
+     ## class predictions for the observations:
+     predict(fm1, type="class")
+     
+     newData <- expand.grid(temp = c("cold", "warm"),
+                            contact = c("no", "yes"))
+     
+     ## Predicted probabilities in all five response categories for each of
+     ## the four cases in newData:
+     predict(fm1, newdata=newData, type="prob")
+     ## now include standard errors and intervals:
+     predict(fm1, newdata=newData, se.fit=TRUE, interval=TRUE, type="prob")
+     
+
+confint.clm              package:ordinal               R Documentation
+
+_C_o_n_f_i_d_e_n_c_e _i_n_t_e_r_v_a_l_s _a_n_d _p_r_o_f_i_l_e _l_i_k_e_l_i_h_o_o_d_s _f_o_r _p_a_r_a_m_e_t_e_r_s _i_n
+_c_u_m_u_l_a_t_i_v_e _l_i_n_k _m_o_d_e_l_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Computes confidence intervals from the profiled likelihood for one
+     or more parameters in a cumulative link model, or plots the
+     profile likelihood.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'clm'
+     confint(object, parm, level = 0.95,
+             type = c("profile", "Wald"), trace = FALSE, ...)
+     
+     ## S3 method for class 'profile.clm'
+     confint(object, parm = seq_len(nprofiles),
+             level = 0.95, ...)
+     
+     ## S3 method for class 'clm'
+     profile(fitted, which.beta = seq_len(nbeta),
+             which.zeta = seq_len(nzeta), alpha = 0.001,
+             max.steps = 50, nsteps = 8, trace = FALSE, step.warn = 5,
+             control = list(), ...)
+     
+     ## S3 method for class 'profile.clm'
+     plot(x, which.par = seq_len(nprofiles),
+             level = c(0.95, 0.99), Log = FALSE, relative = TRUE, root =
+             FALSE, fig = TRUE, approx = root, n = 1e3,
+             ask = prod(par("mfcol")) < length(which.par) && dev.interactive(),
+             ..., ylim = NULL)
+     
+_A_r_g_u_m_e_n_t_s:
+
+object, fitted, x: a fitted ‘clm’ object or a ‘profile.clm’ object.
+
+parm, which.par, which.beta, which.zeta: a numeric or character vector
+          indicating which regression coefficients should be profiled.
+          By default all coefficients are profiled. Ignored for
+          ‘confint.clm’ where all parameters are considered.
+
+   level: the confidence level. For the ‘plot’ method a vector of
+          levels for which horizontal lines should be drawn.
+
+    type: the type of confidence interval.
+
+   trace: if ‘trace’ is ‘TRUE’ or positive, information about progress
+          is printed.
+
+     Log: should the profile likelihood be plotted on the log-scale?
+
+relative: should the relative or the absolute likelihood be plotted?
+
+    root: should the (approximately linear) likelihood root statistic
+          be plotted?
+
+  approx: should the Gaussian or quadratic approximation to the (log)
+          likelihood be included?
+
+     fig: should the profile likelihood be plotted?
+
+     ask: logical; if ‘TRUE’, the user is asked before each plot, see
+          ‘par’‘(ask=.)’.
+
+       n: the no. points used in the spline interpolation of the
+          profile likelihood.
+
+    ylim: overrules default y-limits on the plot of the profile
+          likelihood.
+
+   alpha: the likelihood is profiled in the 100*(1-alpha)% confidence
+          region as determined by the profile likelihood.
+
+ control: a list of control parameters for ‘clm’. Possibly use
+          ‘clm.control’ to set these.
+
+max.steps: the maximum number of profiling steps in each direction for
+          each parameter.
+
+  nsteps: the (approximate) number of steps to take in each direction
+          of the profile for each parameter.  The step length is
+          determined accordingly assuming a quadratic approximation to
+          the log-likelihood function.  The actual number of steps will
+          often be close to ‘nsteps’, but will deviate when the
+          log-likelihood functions is irregular.
+
+step.warn: a warning is issued if the number of steps in each direction
+          (up or down) for a parameter is less than ‘step.warn’. If few
+          steps are taken, the profile will be unreliable and derived
+          confidence intervals will be inaccurate.
+
+     ...: additional arguments to be parsed on to methods.
+
+_D_e_t_a_i_l_s:
+
+     These ‘confint’ methods call the appropriate profile method, then
+     finds the confidence intervals by interpolation of the profile
+     traces.  If the profile object is already available, this should
+     be used as the main argument rather than the fitted model object
+     itself.
+
+_V_a_l_u_e:
+
+     ‘confint’: A matrix with columns giving lower and upper confidence
+     limits for each parameter. These will be labelled as (1-level)/2
+     and 1 - (1-level)/2 in % (by default 2.5% and 97.5%).
+
+     ‘plot.profile.clm’ invisibly returns the profile object, i.e., a
+     list of ‘data.frame’s with an ‘lroot’ component for the likelihood
+     root statistic and a matrix ‘par.vals’ with values of the
+     parameters.
+
+_A_u_t_h_o_r(_s):
+
+     Rune Haubo B Christensen
+
+_S_e_e _A_l_s_o:
+
+     ‘profile’ and ‘confint’
+
+_E_x_a_m_p_l_e_s:
+
+     ## Accurate profile likelihood confidence intervals compared to the
+     ## conventional Wald intervals:
+     fm1 <- clm(rating ~ temp * contact, data = wine)
+     confint(fm1) ## type = "profile"
+     confint(fm1, type = "Wald")
+     pr1 <- profile(fm1)
+     confint(pr1)
+     
+     ## plotting the profiles:
+     par(mfrow = c(2, 2))
+     plot(pr1, root = TRUE) ## check for linearity
+     par(mfrow = c(2, 2))
+     plot(pr1)
+     par(mfrow = c(2, 2))
+     plot(pr1, approx = TRUE)
+     par(mfrow = c(2, 2))
+     plot(pr1, Log = TRUE)
+     par(mfrow = c(2, 2))
+     plot(pr1, Log = TRUE, relative = FALSE)
+     ## Not likely to be useful but allowed for completeness:
+     par(mfrow = c(2, 2))
+     plot(pr1, Log = FALSE, relative = FALSE)
+     
+     ## Example from polr in package MASS:
+     ## Fit model from polr example:
+     if(require(MASS)) {
+         fm1 <- clm(Sat ~ Infl + Type + Cont, weights = Freq,
+                    data = housing)
+         pr1 <- profile(fm1)
+         confint(pr1)
+         par(mfrow=c(2,2))
+         plot(pr1)
+     }
+     
+
+nominal_test              package:ordinal              R Documentation
+
+_L_i_k_e_l_i_h_o_o_d _r_a_t_i_o _t_e_s_t_s _o_f _m_o_d_e_l _t_e_r_m_s _i_n _s_c_a_l_e _a_n_d _n_o_m_i_n_a_l _f_o_r_m_u_l_a_e
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Add all model terms to scale and nominal formulae and perform
+     likelihood ratio tests. These tests can be viewed as
+     goodness-of-fit tests. With the logit link, ‘nominal_test’
+     provides likelihood ratio tests of the proportional odds
+     assumption. The ‘scale_test’ tests can be given a similar
+     interpretation.
+
+_U_s_a_g_e:
+
+     nominal_test(object, ...)
+     
+     ## S3 method for class 'clm'
+     nominal_test(object, scope, trace=FALSE, ...)
+     
+     scale_test(object, ...)
+     
+     ## S3 method for class 'clm'
+     scale_test(object, scope, trace=FALSE, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+  object: for the ‘clm’ method an object of class ‘"clm"’, i.e., the
+          result of a call to ‘clm’.
+
+   scope: a formula or character vector specifying the terms to add to
+          scale or nominal. In ‘nominal_test’ terms in scope already in
+          ‘nominal’ are ignored. In ‘scale_test’ terms in scope already
+          in ‘scale’ are ignored.
+
+          In ‘nominal_test’ the default is to add all terms from
+          ‘formula’ (location part) and ‘scale’ that are not also in
+          ‘nominal’.
+
+          In ‘scale_test’ the default is to add all terms from
+          ‘formula’ (location part) that are not also in ‘scale’.
+
+   trace: if ‘TRUE’ additional information may be given on the fits as
+          they are tried.
+
+     ...: arguments passed to or from other methods.
+
+_D_e_t_a_i_l_s:
+
+     The definition of AIC is only up to an additive constant because
+     the likelihood function is only defined up to an additive
+     constant.
+
+_V_a_l_u_e:
+
+     A table of class ‘"anova"’ containing columns for the change in
+     degrees of freedom, AIC, the likelihood ratio statistic and a
+     p-value based on the asymptotic chi-square distribtion of the
+     likelihood ratio statistic under the null hypothesis.
+
+_A_u_t_h_o_r(_s):
+
+     Rune Haubo B Christensen
+
+_E_x_a_m_p_l_e_s:
+
+     ## Fit cumulative link model:
+     fm <- clm(rating ~ temp + contact, data=wine)
+     summary(fm)
+     ## test partial proportional odds assumption for temp and contact:
+     nominal_test(fm)
+     ## no evidence of non-proportional odds.
+     ## test if there are signs of scale effects:
+     scale_test(fm)
+     ## no evidence of scale effects.
+     
+     ## tests of scale and nominal effects for the housing data from MASS:
+     if(require(MASS)) {
+         fm1 <- clm(Sat ~ Infl + Type + Cont, weights = Freq, data = housing)
+         scale_test(fm1)
+         nominal_test(fm1)
+         ## Evidence of multiplicative/scale effect of 'Cont'. This is a breach
+         ## of the proportional odds assumption.
+     }
+     
+
+multinom                 package:nnet                  R Documentation
+
+_F_i_t _M_u_l_t_i_n_o_m_i_a_l _L_o_g-_l_i_n_e_a_r _M_o_d_e_l_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Fits multinomial log-linear models via neural networks.
+
+_U_s_a_g_e:
+
+     multinom(formula, data, weights, subset, na.action,
+              contrasts = NULL, Hess = FALSE, summ = 0, censored = FALSE,
+              model = FALSE, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+ formula: a formula expression as for regression models, of the form
+          ‘response ~ predictors’. The response should be a factor or a
+          matrix with K columns, which will be interpreted as counts
+          for each of K classes. A log-linear model is fitted, with
+          coefficients zero for the first class. An offset can be
+          included: it should be a numeric matrix with K columns if the
+          response is either a matrix with K columns or a factor with K
+          >= 2 classes, or a numeric vector for a response factor with
+          2 levels. See the documentation of ‘formula()’ for other
+          details.
+
+    data: an optional data frame in which to interpret the variables
+          occurring in ‘formula’.
+
+ weights: optional case weights in fitting.
+
+  subset: expression saying which subset of the rows of the data should
+          be used in the fit. All observations are included by default.
+
+na.action: a function to filter missing data.
+
+contrasts: a list of contrasts to be used for some or all of the
+          factors appearing as variables in the model formula.
+
+    Hess: logical for whether the Hessian (the observed/expected
+          information matrix) should be returned.
+
+    summ: integer; if non-zero summarize by deleting duplicate rows and
+          adjust weights. Methods 1 and 2 differ in speed (2 uses ‘C’);
+          method 3 also combines rows with the same X and different Y,
+          which changes the baseline for the deviance.
+
+censored: If Y is a matrix with ‘K’ columns, interpret the entries as
+          one for possible classes, zero for impossible classes, rather
+          than as counts.
+
+   model: logical. If true, the model frame is saved as component
+          ‘model’ of the returned object.
+
+     ...: additional arguments for ‘nnet’
+
+_D_e_t_a_i_l_s:
+
+     ‘multinom’ calls ‘nnet’.  The variables on the rhs of the formula
+     should be roughly scaled to [0,1] or the fit will be slow or may
+     not converge at all.
+
+_V_a_l_u_e:
+
+     A ‘nnet’ object with additional components:
+
+deviance: the residual deviance, compared to the full saturated model
+          (that explains individual observations exactly).  Also, minus
+          twice log-likelihood.
+
+     edf: the (effective) number of degrees of freedom used by the
+          model
+
+     AIC: the AIC for this fit.
+
+ Hessian: (if ‘Hess’ is true).
+
+   model: (if ‘model’ is true).
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Venables, W. N. and Ripley, B. D. (2002) _Modern Applied
+     Statistics with S._ Fourth edition.  Springer.
+
+_S_e_e _A_l_s_o:
+
+     ‘nnet’
+
+_E_x_a_m_p_l_e_s:
+
+     if(requireNamespace('MASS', quietly=TRUE)) {
+     
+     oc <- options(contrasts = c("contr.treatment", "contr.poly"))
+     library(MASS)
+     example(birthwt)
+     (bwt.mu <- multinom(low ~ ., bwt))
+     options(oc)
+     }
+     
+

@@ -132,6 +132,15 @@ const ctl = (c: FuzzCase): Record<string, unknown> => (c.opts.control as Record<
 const NOT_CONVERGED = /^(step factor .* reduced below 'minFactor'|number of iterations exceeded maximum|Convergence failure: (iteration limit|false convergence|singular convergence|function evaluation limit))/;
 const rNotConverged = (c: FuzzCase): boolean => NOT_CONVERGED.test(c.r.error ?? "") || c.r.warnings.some((w) => NOT_CONVERGED.test(w));
 const FIT_FAILS = /^(singular gradient|element \(\d+, \d+\) is zero, so the inverse cannot be computed|Missing value or an infinity produced when evaluating the model|NA\/NaN\/Inf in foreign function call|singular matrix 'a' in solve|Convergence failure: (fn cannot be computed|initial par violates constraints))/;
+/** the logistic model's residual sum of squares at rStats.js's (js) or R's (r) getInitial values, over the complete rows */
+function initialRss(c: FuzzCase, who: "js" | "r"): number {
+  const p = who === "r" ? nums(rv(c).values) : nums(js(c)?.values);
+  if (p.length !== 3) return Number.NaN;
+  const x = nums(c.input.x), y = nums(c.input.y);
+  const keep = x.map((v, i) => Number.isFinite(v) && Number.isFinite(y[i]!));
+  const f = SSlogis(x.filter((_, i) => keep[i]), p[0]!, p[1]!, p[2]!).value;
+  return y.filter((_, i) => keep[i]).reduce((s, v, i) => s + (v - f[i]!) ** 2, 0);
+}
 const FITS = ["nls", "summary.nls", "vcov.nls", "predict.nls", "confint.nls", "anova.nls", "getInitial"] as const;
 
 const KNOWN: KnownFuzz[] = [
@@ -188,11 +197,18 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => ctl(c).maxiter !== undefined && /number of iterations exceeded|singular gradient/.test(thrownBy(c)),
     reason: "NEW-reg-6 (design, D0532's kind): with maxiter 3 R's full Gauss-Newton steps reached its criterion within 3 steps where rStats.js's damped steps (or their singular gradient) did not",
   },
-  ...(["vcov.nls", "getInitial"] as const).map((fn): KnownFuzz => ({
-    fn,
-    when: (c) => has(c, "offset") && /number of iterations exceeded/.test(thrownBy(c)),
-    reason: "BUG-reg-1 (rStats.js, not fixed): a response near 1e8 (1e8 + y): the steps of rStats.js's Gauss-Newton stay above its step tolerance (1e-9 relative) at the rounding level of the residuals and it reports non-convergence at the solution; R's relative-offset criterion is met",
-  })),
+  // BUG-reg-1 (fixed in 1.35.1 P4: the rounding floor of the step in src/models/nls.ts; test/check1351Fixes-p3b.test.ts):
+  // the two cases it covered (rStats.js stopped, "number of iterations exceeded") now agree but for these two
+  {
+    fn: "vcov.nls",
+    when: (c) => has(c, "offset") && thrownBy(c) === "",
+    reason: "NEW-reg-14 (r-inaccurate): R's nls differentiates a formula without a gradient numerically (forward differences, ?nls.control nDcentral); on a response far from 0 (1e8 + y) the differences lose digits and R's covariance is off (one solution: var(b) 2.9e-4, 7.5e-3 with tol 1e-5, 4.75e-4 with central differences; rStats.js's analytic 4.73e-4, experiments/check1351-p3b-fixes3.json)",
+  },
+  {
+    fn: "getInitial",
+    when: (c) => has(c, "offset") && initialRss(c, "js") < initialRss(c, "r"),
+    reason: "NEW-reg-13 (design): getInitial is the least squares fit of the rows; on a response near 1e8 R's self-starting logistic ends far from it (its residual sum of squares the larger, checked here)",
+  },
 
   ...["SSmicmen", "SSbiexp", "SSweibull"].map((fn): KnownFuzz => ({
     fn,

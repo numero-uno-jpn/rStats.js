@@ -6,7 +6,7 @@ import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
 import { qr, qrCoef } from "../linalg/qr.js";
 import { parseFormula } from "./formula.js";
-import { predictionState, setFormulaState } from "./formulaPredict.js";
+import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, predictionMatrix, predictionState, setFormulaState } from "./formulaPredict.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
@@ -629,7 +629,8 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
   const eps = options.eps ?? 1e-12;
   if (!Number.isInteger(maxit) || maxit < 1) throw new RangeError("maxit must be a positive integer");
   if (!(eps > 0) || !Number.isFinite(eps)) throw new RangeError("eps must be positive and finite");
-  const d = design(parseFormula(formula), data, {
+  const parsed = parseFormula(formula);
+  const d = design(parsed, data, {
     ...(options.weights === undefined ? {} : { weights: options.weights }),
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.levels === undefined ? {} : { levels: options.levels }),
@@ -658,10 +659,25 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
   const fittedValues = tauValues.length === 1 ? fits[0]!.fitted : fits.map((fit) => fit.fitted);
   const residuals = tauValues.length === 1 ? fits[0]!.residuals : fits.map((fit) => fit.residuals);
   const rho = tauValues.length === 1 ? fits[0]!.rho : fits.map((fit) => fit.rho);
-  return setFormulaState(reported("rq", {
+  // the fit's factor levels and columns, so that new data are coded as the fit was (1.35.1 P4, BUG-reg-4)
+  const info = formulaModelInfo(parsed, d, data, options.contrasts);
+  return attachFormulaInfo(setFormulaState(reported("rq", {
     coefficients, fittedValues, residuals, rho, converged: fits.every((fit) => fit.converged),
     iterations: fits.reduce((m, fit) => Math.max(m, fit.iterations), 0), warnings, model,
-  }), d.formulaState);
+  }), d.formulaState), info);
+}
+
+/**
+ * The model matrix of new data for a fit: coded with the fit's factor levels and contrasts and in its columns (a level
+ * the fit did not see is an error, as R's "factor g has new levels"). Before 1.35.1 the new data were coded on their
+ * own levels, so that a level missing from them, or one the fit did not see, shifted the columns silently (BUG-reg-4,
+ * experiments/fuzz1351-regression-rq.R). Fits made before the change (no kept information) are coded as before.
+ */
+function newdataMatrix(fit: RqResult, newdata: DataFrame): number[][] {
+  const info = formulaInfoOf(fit);
+  if (info !== undefined) return predictionMatrix(info, newdata).x;
+  const rhs = fit.model.formula.slice(fit.model.formula.indexOf("~") + 1);
+  return design(parseFormula("~ " + rhs), newdata, { anyResponse: true, dropUnusedLevels: true, ...predictionState(fit) }).x;
 }
 
 /**
@@ -670,10 +686,7 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
  * @category Regression
  */
 export function rqPredict(fit: RqResult, newdata: DataFrame): number[] | number[][] {
-  const rhs = fit.model.formula.slice(fit.model.formula.indexOf("~") + 1);
-  const parsed = parseFormula("~ " + rhs);
-  const d = design(parsed, newdata, { anyResponse: true, dropUnusedLevels: true, ...predictionState(fit) });
-  const matrix = d.x;
+  const matrix = newdataMatrix(fit, newdata);
   const coefs = fit.model.tau.map((_, k) => fit.model.columnNames.map((name) => {
     const v = fit.coefficients[name]!;
     return Array.isArray(v) ? v[k]! : v;
@@ -692,7 +705,7 @@ export interface RqSummaryOptions {
   covariance?: boolean;
   /** Confidence level for reported intervals. */
   level?: number;
-  /** The iid form of the rank test (R's `iid`). Only `true` (the default) is supported. */
+  /** The iid form of the rank test (R's `iid`). Only `true` (the default) is supported with `se: "rank"`; `"nid"` does not use it. */
   iid?: boolean;
 }
 /** A coefficient row in an rq summary.
@@ -1015,15 +1028,16 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
  */
 export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSummaryResult {
   checkOptions(options, RQ_SUMMARY_KEYS, "rqSummary"); // generated: option-keys.mjs
-  const extendedOptions = options as RqSummaryOptions & { iid?: unknown };
-  if (options.se === "rank" && extendedOptions.iid === false)
-    throw new RangeError('se = "rank", iid = false is not supported; omit iid or use se = "nid"');
-  for (const key of Object.keys(options)) if (!["se", "covariance", "level"].includes(key)) throw new TypeError("unused argument (" + key + ")");
   const model = fit.model;
   const requestedSe = options.se as string | undefined;
   if (requestedSe !== undefined && requestedSe !== "nid" && requestedSe !== "rank")
     throw new RangeError(`se = "${requestedSe}" is not supported; use "rank" or "nid"`);
   const se = requestedSe ?? (model.y.length <= 1000 ? "rank" : "nid");
+  // iid: only the iid rank test (true, the default) is implemented; it does not apply to "nid". Before 1.35.1 every
+  // iid, true included, was refused as "unused argument (iid)" (BUG-reg-5, experiments/fuzz1351-regression-rq.R)
+  if (options.iid !== undefined && typeof options.iid !== "boolean") throw new TypeError("iid must be true or false");
+  if (se === "rank" && options.iid === false)
+    throw new RangeError('se = "rank", iid = false is not supported; omit iid or use se = "nid"');
   // R's default for the rank intervals is alpha = 0.1; the nid bandwidth uses 0.95
   const level = options.level ?? (se === "rank" ? 0.9 : 0.95);
   if (!(level > 0 && level < 1)) throw new RangeError("level must be between 0 and 1");
@@ -1074,8 +1088,7 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
   if (type === "percentile") throw new RangeError("percentile prediction intervals require bootstrap inference");
   const model = fit.model;
   if (model.tau.length !== 1) throw new RangeError("confidence intervals currently require a single tau");
-  const rhs = model.formula.slice(model.formula.indexOf("~") + 1);
-  const matrix = design(parseFormula("~ " + rhs), newdata, { anyResponse: true, dropUnusedLevels: true, ...predictionState(fit) }).x;
+  const matrix = newdataMatrix(fit, newdata);
   const tau = model.tau[0]!;
   let lower: number[];
   let upper: number[];

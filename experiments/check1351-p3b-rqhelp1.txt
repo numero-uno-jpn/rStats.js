@@ -1,0 +1,842 @@
+rq                  package:quantreg                   R Documentation
+
+_Q_u_a_n_t_i_l_e _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Returns an object of class ‘"rq"’ ‘"rqs"’ or ‘"rq.process"’ that
+     represents a quantile regression fit.
+
+_U_s_a_g_e:
+
+     rq(formula, tau=.5, data, subset, weights, na.action,
+        method="br", model = TRUE, contrasts, ...) 
+     
+_A_r_g_u_m_e_n_t_s:
+
+ formula: a formula object, with the response on the left of a ‘~’
+          operator, and the terms, separated by ‘+’ operators, on the
+          right.
+
+     tau: the quantile(s) to be estimated, this is generally a number
+          strictly between 0 and 1, but if specified strictly outside
+          this range, it is presumed that the solutions for all values
+          of ‘tau’ in (0,1) are desired.  In the former case an object
+          of class ‘"rq"’ is returned, in the latter, an object of
+          class ‘"rq.process"’ is returned.  As of version 3.50, tau
+          can also be a vector of values between 0 and 1; in this case
+          an object of class ‘"rqs"’ is returned containing among other
+          things a matrix of coefficient estimates at the specified
+          quantiles.
+
+    data: a data.frame in which to interpret the variables named in the
+          formula, or in the subset and the weights argument.  If this
+          is missing, then the variables in the formula should be on
+          the search list.  This may also be a single number to handle
+          some special cases - see below for details.
+
+  subset: an optional vector specifying a subset of observations to be
+          used in the fitting process.
+
+ weights: vector of observation weights; if supplied, the algorithm
+          fits to minimize the sum of the weights multiplied into the
+          absolute residuals. The length of weights must be the same as
+          the number of observations.  The weights must be nonnegative
+          and it is strongly recommended that they be strictly
+          positive, since zero weights are ambiguous.
+
+na.action: a function to filter missing data.  This is applied to the
+          model.frame after any subset argument has been used.  The
+          default (with ‘na.fail’) is to create an error if any missing
+          values are found.  A possible alternative is ‘na.omit’, which
+          deletes observations that contain one or more missing values.
+
+   model: if TRUE then the model frame is returned.  This is essential
+          if one wants to call summary subsequently.
+
+  method: the algorithmic method used to compute the fit.  There are
+          several options:
+
+           1. ‘"br"’ The default method is the modified version of the
+              Barrodale and Roberts algorithm for l1-regression, used
+              by ‘l1fit’ in S, and is described in detail in Koenker
+              and d'Orey(1987, 1994), default = ‘"br"’.  This is quite
+              efficient for problems up to several thousand
+              observations, and may be used to compute the full
+              quantile regression process.  It also implements a scheme
+              for computing confidence intervals for the estimated
+              parameters, based on inversion of a rank test described
+              in Koenker(1994).
+
+           2. ‘"fn"’ For larger problems it is advantageous to use the
+              Frisch-Newton interior point method ‘"fn"’.  This is
+              described in detail in Portnoy and Koenker(1997).
+
+           3. ‘"pfn"’ For even larger problems one can use the
+              Frisch-Newton approach after preprocessing ‘"pfn"’.  Also
+              described in detail in Portnoy and Koenker(1997), this
+              method is primarily well-suited for large n, small p
+              problems, that is when the parametric dimension of the
+              model is modest.
+
+           4. ‘"sfn"’ For large problems with large parametric
+              dimension it is often advantageous to use method ‘"sfn"’
+              which also uses the Frisch-Newton algorithm, but exploits
+              sparse algebra to compute iterates.  This is especially
+              helpful when the model includes factor variables that,
+              when expanded, generate design matrices that are very
+              sparse.  At present options for inference, i.e. summary
+              methods are somewhat limited when using the ‘"sfn"’
+              method.  Only the option ‘se = "nid"’ is currently
+              available, but I hope to implement some bootstrap options
+              in the near future.
+
+           5. ‘"fnc"’ Another option enables the user to specify linear
+              inequality constraints on the fitted coefficients; in
+              this case one needs to specify the matrix ‘R’ and the
+              vector ‘r’ representing the constraints in the form Rb >=
+              r.  See the examples below.
+
+           6. ‘"conquer"’ For very large problems especially those with
+              large parametric dimension, this option provides a link
+              to the ‘conquer’ of He, Pan, Tan, and Zhou (2020).  Calls
+              to ‘summary’ when the fitted object is computed with this
+              option invoke the multiplier bootstrap percentile method
+              of the ‘conquer’ package and can be considerably quicker
+              than other options when the problem size is large.
+              Further options for this fitting method are described in
+              the ‘conquer’ package.  Note that this option employs a
+              smoothing form of the usual QR objective function so
+              solutions may be expected to differ somewhat from those
+              produced with the other options.
+
+           7. ‘"pfnb"’ This option is intended for applications with
+              large sample sizes and/or moderately fine tau grids.  It
+              uses a form of preprocessing to accelerate the solution
+              process.  The loop over taus occurs inside the Fortran
+              call and there should be more efficient than other
+              methods in large problems.
+
+           8. ‘"qfnb"’ This option is like the preceeding one except
+              that it doesn't use the preprocessing option.
+
+           9. ‘"ppro"’ This option is an R prototype of the ‘pfnb’ and
+              is offered for historical/interpretative purposes, but
+              probably should be considered deprecated.
+
+          10. ‘"lasso"’ There are two penalized methods: ‘"lasso"’ and
+              ‘"scad"’ that implement the lasso penalty and Fan and Li
+              smoothly clipped absolute deviation penalty,
+              respectively.  These methods should probably be regarded
+              as experimental.  Note: weights are ignored when the
+              method is penalized.
+
+contrasts: a list giving contrasts for some or all of the factors
+          default = ‘NULL’ appearing in the model formula.  The
+          elements of the list should have the same name as the
+          variable and should be either a contrast matrix
+          (specifically, any full-rank matrix with as many rows as
+          there are levels in the factor), or else a function to
+          compute such a matrix given the number of levels.
+
+     ...: additional arguments for the fitting routines (see
+          ‘rq.fit.br’ and ‘rq.fit.fnb’, etc.  and the functions they
+          call).
+
+_D_e_t_a_i_l_s:
+
+     For further details see the vignette available from R with ‘
+     vignette("rq",package="quantreg")’ and/or the Koenker (2005).  For
+     estimation of nonlinear (in parameters) quantile regression models
+     there is the function ‘nlrq’ and for nonparametric additive
+     quantile regression there is the function ‘rqss’.  Fitting of
+     quantile regression models with censored data is handled by the
+     ‘crq’ function.
+
+_V_a_l_u_e:
+
+     See ‘rq.object’ and ‘rq.process.object’ for details.  Inferential
+     matters are handled with ‘summary’.  There are extractor methods
+     ‘logLik’ and ‘AIC’ that are potentially relevant for model
+     selection.
+
+_M_e_t_h_o_d:
+
+     The function computes an estimate on the tau-th conditional
+     quantile function of the response, given the covariates, as
+     specified by the formula argument.  Like ‘lm()’, the function
+     presumes a linear specification for the quantile regression model,
+     i.e. that the formula defines a model that is linear in
+     parameters.  For non-linear (in parameters) quantile regression
+     see the package ‘nlrq()’.  The function minimizes a weighted sum
+     of absolute residuals that can be formulated as a linear
+     programming problem.  As noted above, there are several different
+     algorithms that can be chosen depending on problem size and other
+     characteristics.  For moderate sized problems (n << 5,000, p <<
+     20) it is recommended that the default ‘"br"’ method be used.
+     There are several choices of methods for computing confidence
+     intervals and associated test statistics.  See the documentation
+     for ‘summary.rq’ for further details and options.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     [1] Koenker, R. W. and Bassett, G. W. (1978). Regression
+     quantiles, _Econometrica_, *46*, 33-50.
+
+     [2] Koenker, R.W. and d'Orey (1987, 1994). Computing regression
+     quantiles.  _Applied Statistics_, *36*, 383-393, and *43*,
+     410-414.
+
+     [3] Gutenbrunner, C. Jureckova, J. (1991).  Regression quantile
+     and regression rank score process in the linear model and derived
+     statistics, _Annals of Statistics_, *20*, 305-330.
+
+     [4] Xuming He and Xiaoou Pan and Kean Ming Tan and Wen-Xin Zhou,
+     (2020) conquer: Convolution-Type Smoothed Quantile Regression,
+     <https://CRAN.R-project.org/package=conquer>
+
+     [4] Koenker, R. W. (1994). Confidence Intervals for regression
+     quantiles, in P. Mandl and M. Huskova (eds.), _Asymptotic
+     Statistics_, 349-359, Springer-Verlag, New York.
+
+     [5] Koenker, R. and S. Portnoy (1997) The Gaussian Hare and the
+     Laplacean Tortoise: Computability of Squared-error vs Absolute
+     Error Estimators, (with discussion).  _Statistical Science,_ *12*,
+     279-300.
+
+     [6] Koenker, R. W. (2005). _Quantile Regression_, Cambridge U.
+     Press.
+
+     There is also recent information available at the URL:
+     <http://www.econ.uiuc.edu/~roger/>.
+
+_S_e_e _A_l_s_o:
+
+     ‘FAQ’, ‘summary.rq’, ‘nlrq’, ‘rq.fit’, ‘rq.wfit’, ‘rqss’,
+     ‘rq.object’, ‘rq.process.object’
+
+_E_x_a_m_p_l_e_s:
+
+     data(stackloss)
+     rq(stack.loss ~ stack.x,.5)  #median (l1) regression  fit for the stackloss data. 
+     rq(stack.loss ~ stack.x,.25)  #the 1st quartile, 
+             #note that 8 of the 21 points lie exactly on this plane in 4-space! 
+     rq(stack.loss ~ stack.x, tau=-1)   #this returns the full rq process
+     rq(rnorm(50) ~ 1, ci=FALSE)    #ordinary sample median --no rank inversion ci
+     rq(rnorm(50) ~ 1, weights=runif(50),ci=FALSE)  #weighted sample median 
+     #plot of engel data and some rq lines see KB(1982) for references to data
+     data(engel)
+     attach(engel)
+     plot(income,foodexp,xlab="Household Income",ylab="Food Expenditure",type = "n", cex=.5)
+     points(income,foodexp,cex=.5,col="blue")
+     taus <- c(.05,.1,.25,.75,.9,.95)
+     xx <- seq(min(income),max(income),100)
+     f <- coef(rq((foodexp)~(income),tau=taus))
+     yy <- cbind(1,xx)%*%f
+     for(i in 1:length(taus)){
+             lines(xx,yy[,i],col = "gray")
+             }
+     abline(lm(foodexp ~ income),col="red",lty = 2)
+     abline(rq(foodexp ~ income), col="blue")
+     legend(3000,500,c("mean (LSE) fit", "median (LAE) fit"),
+             col = c("red","blue"),lty = c(2,1))
+     #Example of plotting of coefficients and their confidence bands
+     plot(summary(rq(foodexp~income,tau = 1:49/50,data=engel)))
+     #Example to illustrate inequality constrained fitting
+     n <- 100
+     p <- 5
+     X <- matrix(rnorm(n*p),n,p)
+     y <- .95*apply(X,1,sum)+rnorm(n)
+     #constrain slope coefficients to lie between zero and one
+     R <- cbind(0,rbind(diag(p),-diag(p)))
+     r <- c(rep(0,p),-rep(1,p))
+     rq(y~X,R=R,r=r,method="fnc")
+     
+
+rq.fit.fnb              package:quantreg               R Documentation
+
+_Q_u_a_n_t_i_l_e _R_e_g_r_e_s_s_i_o_n _F_i_t_t_i_n_g _v_i_a _I_n_t_e_r_i_o_r _P_o_i_n_t _M_e_t_h_o_d_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This is a lower level routine called by ‘rq()’ to compute quantile
+     regression methods using the Frisch-Newton algorithm.
+
+_U_s_a_g_e:
+
+     rq.fit.fnb(x, y, tau=0.5, rhs = (1-tau)*apply(x,2,sum), beta=0.99995, eps=1e-06)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: The design matrix
+
+       y: The response vector
+
+     tau: The quantile of interest, must lie in (0,1)
+
+     rhs: The right hand size of the dual equality constraint, modify
+          at your own risk.
+
+    beta: technical step length parameter - alter at your own risk!
+
+     eps: tolerance parameter for convergence.  In cases of multiple
+          optimal solutions there may be some discrepancy between
+          solutions produced by method ‘"fn"’ and method ‘"br"’.  This
+          is due to the fact that ‘"fn"’ tends to converge to a point
+          near the centroid of the solution set, while ‘"br"’ stops at
+          a vertex of the set.
+
+_D_e_t_a_i_l_s:
+
+     The details of the algorithm are explained in Koenker and Portnoy
+     (1997).  The basic idea can be traced back to the log-barrier
+     methods proposed by Frisch in the 1950's for constrained
+     optimization.  But the current implementation is based on
+     proposals by Mehrotra and others in the recent (explosive)
+     literature on interior point methods for solving linear
+     programming problems.  This function replaces an earlier one
+     ‘rq.fit.fn’, which required the initial dual values to be
+     feasible.  This version allows the user to specify an infeasible
+     starting point for the dual problem, that is one that may not
+     satisfy the dual equality constraints.  It still assumes that the
+     starting value satisfies the upper and lower bounds.
+
+_V_a_l_u_e:
+
+     returns an object of class ‘"rq"’, which can be passed to
+     ‘summary.rq’ to obtain standard errors, etc.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Koenker, R. and S. Portnoy (1997). The Gaussian Hare and the
+     Laplacian Tortoise: Computability of squared-error vs.
+     absolute-error estimators, with discussion, _Statistical Science_,
+     *12*, 279-300.
+
+_S_e_e _A_l_s_o:
+
+     ‘rq’, ‘rq.fit.br’, ‘rq.fit.pfn’
+
+
+summary.rq              package:quantreg               R Documentation
+
+_S_u_m_m_a_r_y _m_e_t_h_o_d_s _f_o_r _Q_u_a_n_t_i_l_e _R_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Returns a summary list for a quantile regression fit.  A null
+     value will be returned if printing is invoked.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'rq'
+     summary(object, se = NULL, covariance=FALSE, hs = TRUE,  U = NULL, gamma = 0.7, ...)
+     ## S3 method for class 'rqs'
+     summary(object, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+  object: This is an object of class ‘"rq"’ or ‘"rqs"’ produced by a
+          call to ‘rq()’, depending on whether one or more taus are
+          specified.
+
+      se: specifies the method used to compute standard standard
+          errors.  There are currently seven available methods:
+
+           1. ‘"rank"’ which produces confidence intervals for the
+              estimated parameters by inverting a rank test as
+              described in Koenker (1994).  This method involves
+              solving a parametric linear programming problem, and for
+              large sample sizes can be extremely slow, so by default
+              it is only used when the sample size is less than 1000,
+              see below.  The default option assumes that the errors
+              are iid, while the option iid = FALSE implements a
+              proposal of Koenker Machado (1999).  See the
+              documentation for ‘rq.fit.br’ for additional arguments.
+
+           2. ‘"iid"’ which presumes that the errors are iid and
+              computes an estimate of the asymptotic covariance matrix
+              as in KB(1978).
+
+           3. ‘"nid"’ which presumes local (in ‘tau’) linearity (in
+              ‘x’) of the the conditional quantile functions and
+              computes a Huber sandwich estimate using a local estimate
+              of the sparsity.  If the initial fitting was done with
+              method "sfn" then use of ‘se = "nid"’ is recommended.
+              However, if the cluster option is also desired then ‘se =
+              "boot"’ can be used and bootstrapping will also employ
+              the "sfn" method.
+
+           4. ‘"ker"’ which uses a kernel estimate of the sandwich as
+              proposed by Powell(1991).
+
+           5. ‘"boot"’ which implements one of several possible
+              bootstrapping alternatives for estimating standard errors
+              including a variate of the wild bootstrap for clustered
+              response.  See ‘boot.rq’ for further details.
+
+           6. ‘"BLB"’ which implements the bag of little bootstraps
+              method proposed in Kleiner, et al (2014).  The sample
+              size of the little bootstraps is controlled by the
+              parameter ‘gamma’, see below.  At present only ‘bsmethod
+              = "xy"’ is sanction, and even that is experimental.  This
+              option is intended for applications with very large n
+              where other flavors of the bootstrap can be slow.
+
+           7. ‘"conquer"’ which is invoked automatically if the fitted
+              object was created with ‘method = "conquer"’, and returns
+              the multiplier bootstrap percentile confidence intervals
+              described in He et al (2020).
+
+           8. ‘"extreme"’ which uses the subsampling method of
+              Chernozhukov Fernandez-Val, and Kaji (2018) designed for
+              inference on extreme quantiles.
+
+          If ‘se = NULL’ (the default) and ‘covariance = FALSE’, and
+          the sample size is less than 1001, then the "rank" method is
+          used, otherwise the "nid" method is used.
+
+covariance: logical flag to indicate whether the full covariance matrix
+          of the estimated parameters should be returned.
+
+      hs: Use Hall Sheather bandwidth for sparsity estimation If false
+          revert to Bofinger bandwidth.
+
+       U: Resampling indices or gradient evaluations used for
+          bootstrap, see ‘boot.rq’.
+
+   gamma: parameter controlling the effective sample size of the'bag of
+          little bootstrap samples that will be ‘b = n^gamma’ where ‘n’
+          is the sample size of the original model.
+
+     ...: Optional arguments to summary, e.g. bsmethod to use
+          bootstrapping.  see ‘boot.rq’.  When using the "rank" method
+          for confidence intervals, which is the default method for
+          sample sizes less than 1000, the type I error probability of
+          the intervals can be controlled with the alpha parameter
+          passed via "...", thereby controlling the width of the
+          intervals plotted by ‘plot.summary.rqs’. Similarly, the
+          arguments alpha, mofn and kex can be passed when invoking the
+          ‘"extreme"’ option for "se" to control the percentile
+          interval reported, given by estimated quantiles [alpha/2, 1 -
+          alpha/2]; ‘kex’ is a tuning parameter for the extreme value
+          confidence interval construction. The size of the bootstrap
+          subsamples for the "extreme" option can also be controlled by
+          passing the argument ‘mofm’ via "...".  Default values for
+          kex, mofn and alpha are 20, ‘floor(n/5)’ and 0.1,
+          respectively.
+
+_D_e_t_a_i_l_s:
+
+     When the default summary method is used, it tries to estimate a
+     sandwich form of the asymptotic covariance matrix and this
+     involves estimating the conditional density at each of the sample
+     observations, negative estimates can occur if there is crossing of
+     the neighboring quantile surfaces used to compute the difference
+     quotient estimate.  A warning message is issued when such negative
+     estimates exist indicating the number of occurrences - if this
+     number constitutes a large proportion of the sample size, then it
+     would be prudent to consider an alternative inference method like
+     the bootstrap. If the number of these is large relative to the
+     sample size it is sometimes an indication that some additional
+     nonlinearity in the covariates would be helpful, for instance
+     quadratic effects. Note that the default ‘se’ method is rank,
+     unless the sample size exceeds 1001, in which case the ‘rank’
+     method is used. There are several options for alternative
+     resampling methods.  When ‘summary.rqs’ is invoked, that is when
+     ‘summary’ is called for a ‘rqs’ object consisting of several
+     ‘taus’, the ‘B’ components of the returned object can be used to
+     construct a joint covariance matrix for the full object.
+
+_V_a_l_u_e:
+
+     a list is returned with the following components, when ‘object’ is
+     of class ‘"rqs"’ then there is a list of such lists.
+
+coefficients: a p by 4 matrix consisting of the coefficients, their
+          estimated standard errors, their t-statistics, and their
+          associated p-values, in the case of most "se" methods.  For
+          methods "rank" and "extreme" potentially asymetric confidence
+          intervals are return in lieu of standard errors and p-values.
+
+     cov: the estimated covariance matrix for the coefficients in the
+          model, provided that ‘cov=TRUE’ in the called sequence.  This
+          option is not available when se = "rank".
+
+    Hinv: inverse of the estimated Hessian matrix returned if
+          ‘cov=TRUE’ and ‘se %in% c("nid","ker") ’, note that for ‘se =
+          "boot"’ there is no way to split the estimated covariance
+          matrix into its sandwich constituent parts.
+
+       J: Unscaled Outer product of gradient matrix returned if
+          ‘cov=TRUE’ and ‘se != "iid"’. The Huber sandwich is ‘cov =
+          tau (1-tau) Hinv %*% J %*% Hinv’.  as for the ‘Hinv’
+          component, there is no ‘J’ component when ‘se == "boot"’.
+          (Note that to make the Huber sandwich you need to add the tau
+          (1-tau) mayonnaise yourself.)
+
+       B: Matrix of bootstrap realizations.
+
+       U: Matrix of bootstrap randomization draws.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Chernozhukov, Victor, Ivan Fernandez-Val, and Tetsuya Kaji, (2018)
+     Extremal Quantile Regression, in Handbook of Quantile Regression,
+     Eds. Roger Koenker, Victor Chernozhukov, Xuming He, Limin Peng,
+     CRC Press.
+
+     Koenker, R. (2004) _Quantile Regression_.
+
+     Bilias, Y. Chen, S. and Z. Ying, Simple resampling methods for
+     censored quantile regression, _J. of Econometrics_, 99, 373-386.
+
+     Kleiner, A., Talwalkar, A., Sarkar, P. and Jordan, M.I. (2014) A
+     Scalable bootstrap for massive data, _JRSS(B)_, 76, 795-816.
+
+     Powell, J. (1991) Estimation of Monotonic Regression Models under
+     Quantile Restrictions, in Nonparametric and Semiparametric Methods
+     in Econometrics, W. Barnett, J. Powell, and G Tauchen (eds.),
+     Cambridge U. Press.
+
+_S_e_e _A_l_s_o:
+
+     ‘rq’ ‘bandwidth.rq’
+
+_E_x_a_m_p_l_e_s:
+
+     data(stackloss)
+     y <- stack.loss
+     x <- stack.x
+     summary(rq(y ~ x, method="fn")) # Compute se's for fit using "nid" method.
+     summary(rq(y ~ x, ci=FALSE),se="ker")
+     # default "br" alg, and compute kernel method se's
+     
+
+predict.rq              package:quantreg               R Documentation
+
+_Q_u_a_n_t_i_l_e _R_e_g_r_e_s_s_i_o_n _P_r_e_d_i_c_t_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Prediction based on fitted quantile regression model
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'rq'
+     predict(object, newdata, type = "none", interval = c("none", "confidence"), 
+             level = .95, na.action = na.pass, ...)
+     ## S3 method for class 'rqs'
+     predict(object, newdata, type = "Qhat", stepfun = FALSE, na.action = na.pass, ...)
+     ## S3 method for class 'rq.process'
+     predict(object, newdata, type = "Qhat", stepfun = FALSE, na.action = na.pass, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+  object: object of class rq or rqs or rq.process produced by ‘rq’
+
+ newdata: An optional data frame in which to look for variables with
+          which to predict.  If omitted, the fitted values are used.
+
+interval: type of interval desired: default is 'none', when set to
+          'confidence' the function returns a matrix predictions with
+          point predictions for each of the 'newdata' points as well as
+          lower and upper confidence limits.
+
+   level: converage probability for the 'confidence' intervals.
+
+    type: For ‘predict.rq’, the method for 'confidence' intervals, if
+          desired.  If 'percentile' then one of the bootstrap methods
+          is used to generate percentile intervals for each prediction,
+          if 'direct' then a version of the Portnoy and Zhou (1998)
+          method is used, and otherwise an estimated covariance matrix
+          for the parameter estimates is used.  Further arguments to
+          determine the choice of bootstrap method or covariance matrix
+          estimate can be passed via the ... argument.  For
+          ‘predict.rqs’ and ‘predict.rq.process’ when ‘stepfun = TRUE’,
+          ‘type’ is "Qhat", "Fhat" or "fhat" depending on whether the
+          user would like to have estimates of the conditional
+          quantile, distribution or density functions respectively.  As
+          noted below the two former estimates can be monotonized with
+          the function ‘rearrange’.  When the "fhat" option is invoked,
+          a list of conditional density functions is returned based on
+          Silverman's adaptive kernel method as implemented in ‘akj’
+          and ‘approxfun’.
+
+ stepfun: If 'TRUE' return stepfunctions otherwise return matrix of
+          predictions.  these functions can be estimates of either the
+          conditional quantile or distribution functions depending upon
+          the ‘type’ argument.  When ‘stepfun = FALSE’ a matrix of
+          point estimates of the conditional quantile function at the
+          points specified by the ‘newdata’ argument.
+
+na.action: function determining what should be done with missing values
+          in 'newdata'.  The default is to predict 'NA'.
+
+     ...: Further arguments passed to or from other methods.
+
+_D_e_t_a_i_l_s:
+
+     Produces predicted values, obtained by evaluating the quantile
+     regression function in the frame 'newdata' (which defaults to
+     'model.frame(object)'.  These predictions purport to estimate the
+     conditional quantile function of the response variable of the
+     fitted model evaluated at the covariate values specified in
+     "newdata" and the quantile(s) specified by the "tau" argument.
+     Several methods are provided to compute confidence intervals for
+     these predictions.
+
+_V_a_l_u_e:
+
+     A vector or matrix of predictions, depending upon the setting of
+     'interval'.  In the case that there are multiple taus in ‘object’
+     when object is of class 'rqs' setting 'stepfun = TRUE' will
+     produce a ‘stepfun’ object or a list of ‘stepfun’ objects.  The
+     function ‘rearrange’ can be used to monotonize these
+     step-functions, if desired.
+
+_A_u_t_h_o_r(_s):
+
+     R. Koenker
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Zhou, Kenneth Q. and Portnoy, Stephen L. (1998) Statistical
+     inference on heteroscedastic models based on regression quantiles
+     Journal of Nonparametric Statistics, 9, 239-260
+
+_S_e_e _A_l_s_o:
+
+     ‘rq’ ‘rearrange’
+
+_E_x_a_m_p_l_e_s:
+
+     data(airquality)
+     airq <- airquality[143:145,]
+     f <- rq(Ozone ~ ., data=airquality)
+     predict(f,newdata=airq)
+     f <- rq(Ozone ~ ., data=airquality, tau=1:19/20)
+     fp <- predict(f, newdata=airq, stepfun = TRUE)
+     fpr <- rearrange(fp)
+     plot(fp[[2]],main = "Conditional Ozone Quantile Prediction")
+     lines(fpr[[2]], col="red")
+     legend(.2,20,c("raw","cooked"),lty = c(1,1),col=c("black","red"))
+     fp <- predict(f, newdata=airq, type = "Fhat", stepfun = TRUE)
+     fpr <- rearrange(fp)
+     plot(fp[[2]],main = "Conditional Ozone Distribution Prediction")
+     lines(fpr[[2]], col="red")
+     legend(20,.4,c("raw","cooked"),lty = c(1,1),col=c("black","red"))
+     
+
+anova.rq               package:quantreg                R Documentation
+
+_A_n_o_v_a _f_u_n_c_t_i_o_n _f_o_r _q_u_a_n_t_i_l_e _r_e_g_r_e_s_s_i_o_n _f_i_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Compute test statistics for two or more quantile regression fits.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'rq'
+     anova(object, ..., test = "Wald", joint = TRUE, score =
+                            "tau", se = "nid", iid = TRUE, R = 200, trim = NULL)
+     ## S3 method for class 'rqs'
+     anova(object, ..., se = "nid", iid = TRUE, joint = TRUE)
+     ## S3 method for class 'rqlist'
+     anova(object, ...,  test = "Wald", joint = TRUE, 
+             score = "tau", se = "nid", iid = TRUE, R = 200, trim = NULL)
+     rq.test.rank(x0, x1, y, v = NULL, score = "wilcoxon", weights = NULL, tau=.5,
+             iid = TRUE, delta0 = rep(0,NCOL(x1)), omega = 1, trim = NULL, pvalue = "F")
+     rq.test.anowar(x0,x1,y,tau,R)
+     ## S3 method for class 'anova.rq'
+     print(x, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+object, ...: objects of class `rq', originating from a call to `rq'.
+          or a single object of class rqs, originating from a call to
+          'rq' with multiple taus specified.
+
+    test: A character string specifying the test statistic to use.  Can
+          be either `Wald' or `rank'.
+
+   joint: A logical flag indicating whether tests of equality of slopes
+          should be done as joint tests on all slope parameters, or
+          whether (when joint = FALSE) separate tests on each of the
+          slope parameters should be reported.  This option applies
+          only to the tests of equality of slopes in the case that
+          estimated models correspond to distinct taus.
+
+   score: A character string specifying the score function to use, only
+          needed or applicable for the `rank' form of the test.
+
+    trim: optional trimming proportion parameter(s) - only applicable
+          for the Wilcoxon score function - when one value is provided
+          there is symmetric trimming of the score integral to the
+          interval ‘(trim, 1-trim)’, when there are two values
+          provided, then the trimming restricts the integration to
+          ‘(trim[1], trim[2])’.
+
+       x: objects of class `summary.rq', originating from a call to
+          `summary'.
+
+      x0: design matrix for the null component of the rank and anowar
+          tests.
+
+      x1: design matrix for the alternative component of the rank and
+          anowar tests.
+
+       y: response vector for the alternative component of the rank and
+          anowar tests.
+
+       v: optional rq process fit
+
+      se: method for computing standard errors, either "nid" or "ker",
+          note that "boot" cannot be used for testing homogeneity of
+          slopes.
+
+     tau: quantile of interest for quantile specific forms of testing.
+
+     iid: logical flag for quantile specific forms of testing, if TRUE
+          the test presumes that the conditional densities take
+          identical values, if it is FALSE then local densities are
+          estimated and used, see Koenker(2005) p. 90.
+
+  delta0: vector of hypothetical parameter values under test, typically
+          zeros but can be specified to be nonzero in cases where
+          simulations are being used to evaluate the validity of the
+          non-central chisquare theory of the test.
+
+   omega: value to be used for the score and F dependent constant
+          appearing in the non-centrality parameter, this is only
+          needed/useful when delta0 is specified to be non-zero.  In
+          the usual Wilcoxon (untrimmed) case this value is the
+          integral the squared density.
+
+  pvalue: type of p-value to be used, by default a pseudo F-statistic
+          is produced and the corresponding F p-value is computed,
+          otherwise the more conventional chisquared p-values are
+          reported.
+
+ weights: optional weight vector to be used for fitting.
+
+       R: The number of resampling replications for the anowar form of
+          the test, used to estimate the reference distribution for the
+          test statistic.
+
+_D_e_t_a_i_l_s:
+
+     There are two (as yet) distinct forms of the test.  In the first
+     the fitted objects all have the same specified quantile (tau) and
+     the intent is to test the hypothesis that smaller models are
+     adequate relative to the largest specified model.  In the second
+     form of the test the linear predictor of the fits are all the
+     same, but the specified quantiles (taus) are different.
+
+     In the former case there are three options for the argument
+     `test', by default a Wald test is computed as in Bassett and
+     Koenker (1982).  If ‘test = 'anowar'’ is specified then the test
+     is based on the procedure suggested in Chen, Ying, Zhang and Zhao
+     (2008); the test is based on the difference in the QR objective
+     functions at the restricted and unrestricted models with a
+     reference distribution computed by simulation.  The p-value of
+     this form of the test is produced by fitting a density to the
+     simulation values forming the reference distribution using the
+     ‘logspline’ function from the ‘logspline’ package.  The acronym
+     anowar stands for analysis of weighted absolute residuals.  If
+     ‘test='rank'’ is specified, then a rank test statistic is computed
+     as described in Gutenbrunner, Jureckova, Koenker and Portnoy
+     (1993).  In the latter case one can also specify a form for the
+     score function of the rank test, by default the Wilcoxon score is
+     used, the other options are score=`sign' for median (sign) scores,
+     or score=`normal' for normal (van der Waerden) scores.  A fourth
+     option is score=`tau' which is a generalization of median scores
+     to an arbitrary quantile, in this case the quantile is assumed to
+     be the one associated with the fitting of the specified objects.
+     The computing of the rank form of the test is carried out in the
+     ‘rq.test.rank’ function, see ‘ranks’ for further details on the
+     score function options.  The Wald form of the test is local in
+     sense that the null hypothesis asserts only that a subset of the
+     covariates are ``insignificant'' at the specified quantile of
+     interest.  The rank form of the test can also be used to test the
+     global hypothesis that a subset is ``insignificant'' over an
+     entire range of quantiles.  The use of the score function score =
+     "tau" restricts the rank test to the local hypothesis of the Wald
+     test.
+
+     In the latter case the hypothesis of interest is that the slope
+     coefficients of the models are identical.  The test statistic is a
+     variant of the Wald test described in Koenker and Bassett (1982).
+
+     By default, both forms of the tests return an F-like statistic in
+     the sense that the an asymptotically Chi-squared statistic is
+     divided by its degrees of freedom and the reported p-value is
+     computed for an F statistic based on the numerator degrees of
+     freedom equal to the rank of the null hypothesis and the
+     denominator degrees of freedom is taken to be the sample size
+     minus the number of parameters of the maintained model.
+
+_V_a_l_u_e:
+
+     An object of class `"anova"' inheriting from class `"data.frame"'.
+
+_W_A_R_N_I_N_G:
+
+     An attempt to verify that the models are nested in the first form
+     of the test is made, but this relies on checking set inclusion of
+     the list of variable names and is subject to obvious ambiguities
+     when variable names are generic. The comparison between two or
+     more models will only be valid if they are fitted to the same
+     dataset. This may be a problem if there are missing values and R's
+     default of `na.action = na.omit' is used.  The rank version of the
+     nested model tests involves computing the entire regression
+     quantile process using parametric linear programming and thus can
+     be rather slow and memory intensive on problems with more than
+     several thousand observations.
+
+_A_u_t_h_o_r(_s):
+
+     Roger Koenker
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     [1] Bassett, G. and R. Koenker (1982). Tests of Linear Hypotheses
+     and L1 Estimation, _Econometrica_, *50*, 1577-83.
+
+     [2] Koenker, R. W. and Bassett, G. W. (1982). Robust Tests for
+     Heteroscedasticity based on Regression Quantiles, _Econometrica_,
+     *50*, 43-61.
+
+     [3] Gutenbrunner, C., Jureckova, J., Koenker, R, and S. Portnoy
+     (1993). Tests of Linear Hypotheses based on Regression Rank
+     Scores, _J. of Nonparametric Statistics_, *2*, 307-331.
+
+     [4] Chen, K. Z. Ying, H. Zhang, and L Zhao, (2008) Analysis of
+     least absolute deviations, Biometrika, 95, 107-122.
+
+     [5] Koenker, R. W. (2005).  Quantile Regression, Cambridge U.
+     Press.
+
+_S_e_e _A_l_s_o:
+
+     The model fitting function ‘rq’, and the functions for testing
+     hypothesis on the entire quantile regression process
+     ‘KhmaladzeTest’.  For further details on the rank tests see
+     ‘ranks’.
+
+_E_x_a_m_p_l_e_s:
+
+     data(barro)
+     fit0 <- rq(y.net ~  lgdp2 + fse2 + gedy2 , data = barro)
+     fit1 <- rq(y.net ~  lgdp2 + fse2 + gedy2 + Iy2 + gcony2, data = barro)
+     fit2 <- rq(y.net ~  lgdp2 + fse2 + gedy2 + Iy2 + gcony2, data = barro,tau=.75)
+     fit3 <- rq(y.net ~  lgdp2 + fse2 + gedy2 + Iy2 + gcony2, data = barro,tau=.25)
+     anova(fit1,fit0)
+     anova(fit1,fit2,fit3)
+     anova(fit1,fit2,fit3,joint=FALSE)
+     # Alternatively fitting can be done in one call:
+     fit <- rq(y.net ~  lgdp2 + fse2 + gedy2 + Iy2 + gcony2, 
+               method = "fn", tau = 1:4/5, data = barro)
+     
+

@@ -133,3 +133,143 @@ NlsControl.scaleOffset、getInitial の説明。
   mle (4)、aov の道具 (line・proj・model.tables・se.contrast・replications・alias・dummy.coef、7)。分野の未照合の関数は 61。
 - BUG-reg-1 (nls の 1e8 付近の応答で収束しない) の修正、UNRESOLVED-reg-1 (ケース重みの小さい n) の外部の読み手への質問。
 - 差異 DB: NEW-reg-1〜13 の本文 (英日)、D0401 への追記 (rlm・psi の定数、nls の minFactor・scaleOffset・境界の外の start)、D0531 への追記 (MM の c < 1.548 は警告して無視)。
+
+---
+
+# P3b の続き (2 体目、2026-12-04、土台 9d7e5b20、docker は `p3d-*`、記録は同じ `experiments/check1351-p3b-log.md` の 3 節から)
+
+## 3. BUG-reg-1 (nls、応答が 1e8 付近で収束しない) — 直した
+
+- 原因: 残差 y − f が |y| ≈ 95 (= 2^-20 (1e8 + y)) の丸めを持ち、その丸めが GN の歩に乗って b の 8 桁目でさまよう (歩 2e-9〜3e-8、
+  予測の減少 1e-28 は目的関数の雑音 1.8e-20 の下)。停止則のどちらにも丸めの下限がなかった。
+- 直し方 (`src/models/nls.ts`、新 `roundingStepFloor`): 予測の減少が雑音の下のときだけ、残差の丸め eps (|y| + |f|) だけで生じる歩の
+  標準偏差 (J'WJ)^-1 J'W の行で計算) を歩の下限にする。ただし全母数の下限が sqrt(tol) (1 + |母数|) 以内のときだけ (定数の応答で
+  a = 0・b が自由のとき、下限 3 で「収束」してしまったため。今は従来どおりエラー)。最悪値の和で勾配の下限を作る案は 1e-4 ずれた所で
+  止まるので不採用 (記録 3 節)。
+- 回帰の試験 2 件 (`test/check1351Fixes-p3b.test.ts`、R の値 `experiments/check1351-p3b-fixes3.{R,json}`)。直す前は 2 件とも落ちることを確認。
+- 直した後に新しく出た違い 2 件 → KNOWN: **NEW-reg-14** (r-inaccurate): R の nls は勾配のない式を前進差分で微分する (?nls.control の
+  nDcentral)。1e8 付近の応答で R の共分散が狂う (同じ解で var(b) が 2.94e-4、tol 1e-5 では 7.49e-3、中心差分では 4.75e-4。rStats.js の
+  解析的な値 4.73e-4)。英: "R's nls differentiates a formula without a gradient numerically (forward differences); on a response far
+  from 0 (1e8 + y) the differences lose digits and R's covariance is off (one solution: var(b) 2.9e-4, 7.5e-3 at tol 1e-5, 4.75e-4
+  with central differences; rStats.js's analytic 4.73e-4)." / 日: 「R の nls は勾配のない式を数値微分 (前進差分) する。0 から遠い応答
+  (1e8 + y) では差分の桁が落ち、R の共分散が狂う (同じ解で var(b) 2.9e-4、tol 1e-5 では 7.5e-3、中心差分では 4.75e-4。rStats.js の解析的な値は 4.73e-4)」。
+  getInitial の 1 件は NEW-reg-13 に「1e8 付近の応答で R の自己開始のロジスティックは最小二乗から遠い (残差平方和 3.5e-10 と rStats.js の 3.2e-11、試験で確かめる)」を足した。
+- BUG-reg-1 の KNOWN は消した。nls を使う既存の試験 38 ファイル 448 件 (fuzz135-models・fuzz135-realdata・nls・nlsFormula・degenerate134*・
+  formula122*・resultWarnings134*・optim131*・guide09・helpers134・unknownOptions・rExperimentCheck ほか) が通る。既存の試験の期待値は変えていない。
+
+## 4. 対数線形モデル (loglin・loglm・loglmResiduals・loglmAnova) — 完了
+
+### ケース数 (種 1351001〜04、+n は配列外の single・largeN)
+- 新 `fuzz1351-regression-loglin` (268 件): loglin 18/16/17/19 +2、loglm 17/15/19/17 +2、residuals.loglm 19/19/20/19 +1、anova.loglm 12/12/11/12 +1。
+- KNOWN 外の新しい種類: 3 種まとめて片づけ → **1351004 で 0** (newBySet 0/0/0/0)。
+
+### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p3b.test.ts`、R の値 `experiments/check1351-p3b-fixes4.{R,json}`、実験 `check1351-p3b-loglmprobe1.{R,txt}`)
+10. **BUG-reg-2 loglm**: 表と start の 0 (構造的な 0) で自由度を引いていなかった → MASS のヘルプどおり 0 1 つにつき 1 引く。**TSDoc 変更** (loglm の説明、LoglmOptions.start)。
+11. **BUG-reg-3 loglm**: データフレームで度数の欠測があると数がすべて NaN → その行を除く (R のモデルフレームと同じ。セルは構造的な 0 になり自由度が 1 減る)。
+    因子の欠測が水準 "null" になっていたのも除いた。**TSDoc 変更** (loglm の説明)。
+
+### R の誤り・設計の違いと差異 DB の案
+- **NEW-reg-15** (r-fails): 欠測のある表、1e300 付近の数 (R の当てはめが NA にあふれる) で MASS の residuals.loglm が "NAs are not allowed in subscripted assignments" で止まる。rStats.js は残差を返す (欠測なら NaN)。
+- **NEW-reg-16** (design、D0401 の種類): loglin の表の欠測はエラー。R は統計量と当てはめを NA で返す (loglm は R と同じく NaN を返す。loglin と loglm で揃っていない点は統合で判断を)。
+- **NEW-reg-18** (design): 当てはめに 0 (構造的・標本の 0) があると log(fit) の 0 和の母数は有限でない。rStats.js は全母数 NaN (R の NA)、R は一部が −Inf・Inf・NaN。
+- **NEW-reg-19** (design): 全次元が 1 水準の表で R の母数は切片だけ、rStats.js は各項を 0 で並べる。
+- **NEW-reg-20** (r-inaccurate、D0684 の種類): 1e±300 付近の数で R の統計量・当てはめがあふれる (NA・NaN。1e-300 では当てはめ 0 や Pearson の 0/0)。
+  1e300 では rStats.js の当てはめが数を割り戻した当てはめの定数倍であることを試験で確かめる (anova.loglm は絶対の eps 0.1 のため尺度で止まる点が変わり、等変ではない)。
+- **NEW-reg-21** (design): 欠測のある表か 1e300 付近の数で、rStats.js の反復比例当てはめは "algorithm did not converge" を出す (偏差が NaN か、絶対の eps 0.1 が丸めより小さい)。R は出さない。
+- 試験の写し方: R の anova.loglm の行列は 1 行目の変化の欄が 0 (印字では空白)。rStats.js は NaN なので 2 行目から比べる (test/loglin.test.ts と同じ)。
+
+### 未解明 / exempt
+なし / なし。
+
+### TSDoc の要る所
+loglm の説明 (start の 0 と欠測の行)、LoglmOptions.start。
+
+## 5. 分位点回帰 (rq・rqSummary・rqPredict・rqPredictInterval・rqAnova) — 途中 (試験は describe.skip)
+
+### ケース数 (種 1351001〜03、+n は配列外の single・scaleHuge・scaleTiny・largeN)
+- 新 `fuzz1351-regression-rq` (383 件): rq 22/23/22 +4、summary.rq 38×3 +3、predict.rq 7/7/8 +3、predict.rq.interval 46/47/44 +3、anova.rq 9×3 +3。
+- 種類 50 → KNOWN を書いて 21 残り (newBySet 15/5/1)。4 つ目の種はまだ。
+
+### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p3b.test.ts`、R の値 `experiments/check1351-p3b-fixes5.{R,json}`)
+12. **BUG-reg-4 rqPredict・rqPredictInterval**: newdata を newdata 自身の水準で符号化していた → newdata に無い水準があると列が黙ってずれ、
+    当てはめに無い水準も通っていた。当てはめが式の情報 (水準・対比・列) を持ち、newdata をそれで符号化する (新しい水準は
+    "factor g has new level a" のエラー、R と同じ)。**TSDoc の変更なし** (内部の関数 newdataMatrix にコメント)。
+13. **BUG-reg-5 rqSummary**: iid は TSDoc で「true のみ対応」なのに true も "unused argument (iid)" で拒んでいた → true を受ける
+    (false は rank のとき、既定の rank も含め、従来どおりエラー)。**TSDoc 変更** (RqSummaryOptions.iid)。
+
+### R の誤り・設計の違いと差異 DB の案 (KNOWN に書いた分)
+- **NEW-reg-28** (design): 線形計画の解が一点でない (同順位・少ない行) とき R は "Solution may be nonunique" と頂点を返し、rStats.js は同じ最小の別の点
+  (目的関数 rho が R と相対 1e-9 で一致することを試験で確かめる。largeN でも 1084.763621261778 で一致)。係数とその先 (要約・予測・検定) が違う。
+- **NEW-reg-29** (r-inaccurate): 重みがあると R の rq の rho は解での重みなしの損失の和 (rStats.js の係数から計算して一致を確かめる)。最小化した重みつきの目的関数ではない
+  (?rq は「解での目的関数の値」)。rStats.js は重みつき。
+- **NEW-reg-20** に rq を追加: 1e-300 付近で R の rq は最小の手前で止まる (rho が大きい)。
+- **NEW-reg-23** (design): maxit は rStats.js だけの反復の上限 (R の関数には無い)。"fn" は 2 では足りない。
+- **NEW-reg-24** (design): eps は両方の方法が受ける ("br" は使わない)。R の rq.fit.br は "unused argument (eps = ...)" で拒む。
+- **NEW-reg-25** (design、D0401 の種類): 特異な計画 (別名の列、正の重みの行が列より少ない) はエラー。R の "fn" は "possibly singular design" と警告して意味のない点を返す。
+- **NEW-reg-26** (design、D0401 の種類): nid の共分散が特異 (少ない行、R の "non-positive fis") はエラー。R はそこから標準誤差・区間を返す。
+- **NEW-reg-27** (r-fails): R の nid・direct の区間が "singular matrix in 'backsolve'" で止まる所で rStats.js は返す。
+- (KNOWN にはまだ書いていない) R の predict.rq は type "percentile" で interval なしだと segfault する。R の rq は 1 行のデータで R のメモリを壊すらしい
+  (後の別のケースや toJSON で segfault、実行ごとに場所が変わる。各ケースの後に gc() を入れると最後まで流れる。どのケースかは未特定)。
+
+### rStats.js の誤り (直していない)
+- **BUG-reg-6**: rq は重み 0 の行を fittedValues・residuals から除く。R は含める (当てはめは同じ)。TSDoc は「入力の行の当てはめ値」。直すと長さが変わるので統合で判断を。
+
+### 残り (21 種類)
+- anova.rq の記録に rho が無い (非一意の判定ができない。記録に足して R を流し直す)。rank の区間の反転が 5 行で "no feasible restricted basis" (5 件、
+  rStats.js が失敗、R は値を返す: 未調査)、rank の区間の NaN と R の値 (3)、0 から遠い応答の区間が 1e6 違う (1)、非一意の要約・予測で rho の記録が
+  当てはまらない数件。終わったら describe.skip を外し、4 つ目の種を足す。
+
+## 6. 順序・多項 (polr・clm・multinom とその追従 17 関数) — 途中 (試験は describe.skip)
+
+- 新 `fuzz1351-regression-ordinal` (1001 件): polr 40/40/39 +4、clm 61×3 +4、multinom 24/21/24 +4、追従の関数は 1 種あたり 6〜26 件 +3。
+- 種類 261、まだ仕分けていない (newBySet 139/59/42)。
+- 分かったこと: **NEW-reg-22** (r-fails): MASS 7.3-66 の polr は contrasts 引数で必ず失敗する ("invalid type (list) for variable '(contrasts)'"、
+  `experiments/check1351-p3b-polrcontrasts1.{R,txt}`: 最上位でも、文字列でも関数でも)。実験では因子に対比を付けて渡す。
+  英: "MASS's polr fails whenever its contrasts argument is given (\"invalid type (list) for variable '(contrasts)'\"); rStats.js applies the contrasts." /
+  日: 「MASS の polr は contrasts 引数を渡すと必ず失敗する。rStats.js は対比を使う」。
+- 目についた候補 (未確認): clm の maxIter 0 は R では Newton を 1 歩進む (rStats.js は start で評価、TSDoc どおり) / rStats.js は負や小数の maxIter を
+  検査しない / multinom の maxit < 1・decay < 0、confint の parm の位置 ≤ 0・小数はエラー (D0401) / R の predict.clm は type "class" で
+  "se.fit and interval set to FALSE for type = 'class'" と警告し rStats.js は黙る (22 件) / 残りの大半は smallN (分離)・定数の x1 (閾値と別名)・x1 = 1e8 + x の行。
+
+## 7. 2 体目のまとめ
+
+### 網羅 (`fuzz-coverage.mjs --no-write --from-experiments`、回帰の分野)
+- 関数 未照合 61 → **33**、キー 204 → **141**、値 160 → **122** (順序・多項と rq は試験が skip でも実験の出力で数えている)。
+
+### exempt に入れたもの
+なし。fn-map.json に 4 件 (predict.rq → rqPredict、predict.rq.interval → rqPredictInterval、anova.rq の form と anova.clm の type は
+オプションでない: null)。
+
+### TSDoc の要る所 (P6 の訳)
+loglm の説明、LoglmOptions.start、RqSummaryOptions.iid (nls の変更は内部の関数のコメントだけ)。
+
+### 既存の試験の期待値を変えた所
+なし。KNOWN の変更: `test/fuzz1351-regression-nls.test.ts` の BUG-reg-1 を消し、vcov.nls (NEW-reg-14) と getInitial (NEW-reg-13 の 1e8 の場合、残差平方和で確かめる) に置き換えた
+(根拠 `experiments/check1351-p3b-fixes3.json`)。
+
+### 試験
+- FUZZ_FROM_EXPERIMENTS=1 で fuzz1351-regression-loglin・-nls・-robust・check1351Fixes-p3b (15 件) が通る。直した関数を使う既存の試験
+  (nls・loglin・rq を使う全ファイル: degenerate134*・formula122*・resultWarnings134*・regression117Edge・regression18-*・rq・loglin・edge116117Third・
+  fuzz135-models・fuzz135-realdata・emmeans* ほか、53 ファイル 753 件) が通る (fuzz135-realdata は負荷の高い時に 120 秒の時間切れが 1 回、単独で通る)。
+  直した 5 件の回帰の試験は、直す前のソースで落ちることを確かめた。tsc のエラー 0 (自分のファイル)。
+
+### 変更したファイル (2 体目)
+- src: `src/models/nls.ts` (roundingStepFloor と停止則)、`src/models/loglin.ts` (loglm の構造的な 0 の自由度・欠測の行、TSDoc)、
+  `src/models/rq.ts` (式の情報を持つ・newdataMatrix・rqSummary の iid、TSDoc)。
+- 要因・配列: `briefs/check-1.35.1/factors/regression.json` (順序・多項・rq・loglin の error の水準と forbidden、polr・multinom の maxit の代表値 500)、
+  新 `briefs/check-1.35.1/arrays/fuzz1351-regression-{ordinal,rq,loglin}.json`、`briefs/check-1.35.1/fn-map.json` (先頭に 4 件)。
+- 実験: 新 `experiments/fuzz1351-regression-{ordinal,rq,loglin}.{R,json}`、写し `oracle/_fuzz1351-regression-{ordinal,rq,loglin}.R`、
+  新 `experiments/check1351-p3b-{fixes3,fixes4,fixes5}.{R,json}`、`experiments/check1351-p3b-{loglmprobe1,ordhelp1,rqhelp1,polrcontrasts1}.{R,txt}`。
+- 試験: 新 `test/fuzz1351-regression-{ordinal,rq,loglin}.test.ts` (ordinal と rq は describe.skip)、`test/check1351Fixes-p3b.test.ts` (+6 件)、
+  `test/fuzz1351-regression-nls.test.ts` (KNOWN)。
+- 記録: `experiments/check1351-p3b-log.md` (3〜6 節)、この報告。`scripts/`・`test/helpers/fuzz.ts`・`experiments/fuzz1351-lib.R` は変えていない
+  (作業ツリーの fuzz.ts と src/models/tukeyEda.ts の変更は私のものではない)。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+- regression-loglin (MASS、数秒)、regression-rq (quantreg、約 3 分。各ケースの後に gc() が要る: 中に書いてある)、regression-ordinal (MASS・ordinal・nnet、約 13 分)。
+  rq と ordinal は仕分けが終わってから。
+
+### 残り
+- rq の 21 種類 (5 節) と 4 つ目の種、順序・多項の仕分け全部 (6 節)、未着手: gee (6)、glmnet (4)、tobit・betareg (7)、BTm・countsToBinomial・qvcalc・worstErrors (5)、mle (4)、aov の道具 (7)。
+- 差異 DB: NEW-reg-13 の追記、NEW-reg-14〜29 の本文 (英日)、D0401 への追記 (loglin の欠測、rq の特異な計画・共分散)。
+- 統合で判断: loglin (欠測はエラー) と loglm (NaN) の不揃い、BUG-reg-6 (rq の重み 0 の行)。

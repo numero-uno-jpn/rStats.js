@@ -1,0 +1,6 @@
+[1] "invalid type (list) for variable '(contrasts)'"
+[1] "invalid type (list) for variable '(contrasts)'"
+          x         g21         g22 
+ 0.12761712 -0.13404984 -0.05550156 
+         x         gq         gr 
+0.12761742 0.07855004 0.32360215 

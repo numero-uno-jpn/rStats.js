@@ -265,7 +265,10 @@ export function loglin(table: ArrayTable | NestedTable, margin: readonly (readon
  * @category Regression
  */
 export interface LoglmOptions {
-  /** Starting table (R's order of the table), zeros for structural zeros; with a table `data` only. */
+  /**
+   * Starting table (R's order of the table), zeros for structural zeros (each takes one degree of freedom off); with a
+   * table `data` only.
+   */
   start?: readonly number[];
   /** Convergence bound (default 0.1), passed to {@link loglin}. */
   eps?: number;
@@ -309,7 +312,9 @@ export interface LoglmFrequencies {
  * Log-linear model given by a formula: a front end to {@link loglin}. The right-hand side gives the margins (its
  * maximal terms; `a:b`, `a*b` and `a/b` are the same margin). `data` is a table with named dimensions (numbers in
  * the formula stand for dimensions), or a data frame with the frequencies on the left of the formula, where cells
- * absent from the data are structural zeros and each takes one degree of freedom off. Equivalent to R's
+ * absent from the data are structural zeros and each takes one degree of freedom off (rows with a missing frequency or
+ * factor are left out). With a table, each zero of `start` is a structural zero and takes one degree of freedom off
+ * too. Equivalent to R's
  * `MASS::loglm()`.
  * @example
  * ```ts
@@ -333,6 +338,9 @@ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFram
     t.levels = t.levels ?? t.dim.map((n) => Array.from({ length: n }, (_, i) => String(i + 1)));
     start = options.start === undefined ? t.counts.map(() => 1) : Array.from(options.start);
     if (start.length !== t.counts.length) throw new RangeError("'start' and 'table' must be same length");
+    // one degree of freedom off for each structural zero of start, as for the cells absent from a data frame (MASS's
+    // help of loglm; 1.35.1 P4, BUG-reg-2, experiments/check1351-p3b-loglmprobe1.txt)
+    structural = start.filter((v) => v === 0).length;
   } else {
     if (parsed.response === undefined) throw new TypeError("a data frame needs the frequencies on the left of the formula");
     const df = data as DataFrame;
@@ -345,11 +353,15 @@ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFram
       const col = df[v];
       if (col === undefined) throw new RangeError(`object '${v}' not found`);
       const given = options.levels?.[v];
-      return given !== undefined ? Array.from(given) : [...new Set(Array.from(col, (x) => String(x)))].sort();
+      return given !== undefined ? Array.from(given) : [...new Set(Array.from(col).filter((x) => x !== null).map((x) => String(x)))].sort();
     });
     const dim = levels.map((l) => l.length), size = dim.reduce((a, b) => a * b, 1);
     const counts = new Array<number>(size).fill(0), present = new Array<boolean>(size).fill(false);
+    // a row with a missing frequency or factor is left out (R's model frame), its cell then absent unless another row
+    // gives it (1.35.1 P4, BUG-reg-3: the missing frequency made every count NaN)
+    const missing = (x: unknown): boolean => x === null || (typeof x === "number" && Number.isNaN(x));
     for (let i = 0; i < n; i++) {
+      if (missing(freq[i]) || vars.some((v) => missing(df[v]![i]))) continue;
       let o = 0, s = 1;
       vars.forEach((v, j) => { const lv = levels[j]!.indexOf(String(df[v]![i])); if (lv < 0) throw new RangeError(`level of ${v} not in 'levels'`); o += lv * s; s *= dim[j]!; });
       counts[o]! += Number(freq[i]); present[o] = true;

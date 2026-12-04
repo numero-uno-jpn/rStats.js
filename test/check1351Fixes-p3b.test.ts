@@ -2,7 +2,7 @@
 // comparisons with R on covering arrays (test/fuzz1351-regression-*.test.ts). R's values: experiments/check1351-p3b-*.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { nls, psiBisquare, psiHampel, psiHuber, rlm, SSgompertz, SSweibull } from "../src/entries/regression.js";
+import { loglm, nls, nlsVcov, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull } from "../src/entries/regression.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -109,5 +109,82 @@ describe("nls and the self-starting models (experiments/check1351-p3b-fixes2.R)"
     expect(fit.converged).toBe(true);
     close(fit.parameterNames.map((p) => fit.coefficients[p]!), num(r.portOffset!.coefficients), 1e-6);
     expect(fit.deviance).toBeLessThanOrEqual(num(r.portOffset!.deviance)[0]! * (1 + 1e-9));
+  });
+});
+
+describe("nls on a response near 1e8 (BUG-reg-1, experiments/check1351-p3b-fixes3.R)", () => {
+  const r = json("check1351-p3b-fixes3.json") as Record<string, unknown>;
+  const fits = r.fits as Record<string, Record<string, unknown>>;
+  const start = r.start as Record<string, number>;
+  const model = "y ~ a * exp(-b * x) + cc";
+
+  it("stops at the solution where its steps are within the rounding of the residuals (it reported \"number of iterations exceeded\")", () => {
+    const fit = nls(model, { x: num(r.x), y: num(r.y) }, { start });
+    expect(fit.converged).toBe(true);
+    close(fit.parameterNames.map((p) => fit.coefficients[p]!), num(fits.forward!.coefficients), 1e-7);
+    expect(fit.deviance).toBeLessThanOrEqual(num(fits.forward!.deviance)[0]! * (1 + 1e-6));
+    // R's covariance from forward differences is off here (var(b) 2.9e-4, 7.5e-3 at tol 1e-5, for the same solution);
+    // with central differences it is close to the analytic one (NEW-reg-14)
+    close(nlsVcov(fit).flat(), num(fits.central!.vcov), 1e-2);
+  });
+
+  it("fits a second such sample as it fits the response less a constant (R stops on both: singular gradient, minFactor)", () => {
+    const x = [4.111, 5.329, 8.937, 9.269, 9.555];
+    const y = [95.36743384361267, 95.36743361186981, 95.36743295383454, Number.NaN, 95.36743306064605];
+    const fit = nls(model, { x, y }, { start });
+    const shift = 95.3674321174622;
+    const low = nls(model, { x, y: y.map((v) => v - shift) }, { start: { ...start, cc: 0 } });
+    expect(fit.converged).toBe(true);
+    const [a, b, cc] = fit.parameterNames.map((p) => fit.coefficients[p]!);
+    // the shifted fit's residuals are not rounded at the level of 95, so it is the reference (to the rounding of y)
+    close([a!, b!], [low.coefficients.a!, low.coefficients.b!], 1e-6);
+    close([cc! - shift], [low.coefficients.cc!], 1e-6);
+  });
+});
+
+describe("loglm's structural zeros (BUG-reg-2, BUG-reg-3, experiments/check1351-p3b-fixes4.R)", () => {
+  const r = json("check1351-p3b-fixes4.json") as Record<string, unknown>;
+  const counts = num(r.counts);
+  const table = { counts, dim: [2, 2, 2], names: ["A", "B", "C"], levels: [["a1", "a2"], ["b1", "b2"], ["c1", "c2"]] };
+  const rec = (k: string): Record<string, unknown> => r[k] as Record<string, unknown>;
+
+  it("takes a degree of freedom off for each zero of start with a table (it took none)", () => {
+    const f = loglm("~ A*B + C", table, { start: num(r.start) });
+    expect(f.df).toBe(rec("startZero").df);
+    close([f.lrt, f.pearson], [num(rec("startZero").lrt)[0]!, num(rec("startZero").pearson)[0]!], 1e-6);
+    close(f.fit, num(rec("startZero").fit).map((v) => v), 1e-6);
+  });
+
+  it("leaves a row of a data frame with a missing frequency out (every count was NaN)", () => {
+    const A = ["a1", "a2", "a1", "a2", "a1", "a2", "a1", "a2"], B = ["b1", "b1", "b2", "b2", "b1", "b1", "b2", "b2"];
+    const C = ["c1", "c1", "c1", "c1", "c2", "c2", "c2", "c2"];
+    const Freq = counts.map((v, i) => (i === 2 ? Number.NaN : v));
+    const f = loglm("Freq ~ A*B + C", { A, B, C, Freq });
+    expect(f.df).toBe(rec("frameNa").df);
+    close([f.lrt, f.pearson], [num(rec("frameNa").lrt)[0]!, num(rec("frameNa").pearson)[0]!], 1e-6);
+    f.fit.forEach((v, i) => expect(Math.abs(v - num(rec("frameNa").fit)[i]!)).toBeLessThanOrEqual(1e-6 * Math.max(1, Math.abs(v))));
+  });
+});
+
+describe("rq's predictions and summary (BUG-reg-4, BUG-reg-5, experiments/check1351-p3b-fixes5.R)", () => {
+  const r = json("check1351-p3b-fixes5.json") as Record<string, Record<string, unknown>>;
+  const data = { y: num(r.data!.y), x1: num(r.data!.x1), g: r.data!.g as string[] };
+  const newdata = { x1: num(r.newdata!.x1), g: r.newdata!.g as string[] };
+  const fit = rq("y ~ x1 + g", data);
+
+  it("codes new data with the fit's levels (a level missing from the new data shifted the columns)", () => {
+    close(rqPredict(fit, newdata) as number[], num(r.predict), 1e-9);
+    const p = rqPredictInterval(fit, newdata, { interval: "confidence" });
+    const ri = r.interval as Record<string, unknown>;
+    close(p.fit as number[], num(ri.fit), 1e-9);
+    close(p.lower as number[], num(ri.lower), 1e-6);
+    close(p.upper as number[], num(ri.upper), 1e-6);
+    expect(() => rqPredict(fit, { x1: [10], g: ["d"] })).toThrow(/factor g has new level d/);
+  });
+
+  it("takes iid: true (every iid was refused as an unused argument)", () => {
+    const s = rqSummary(fit, { iid: true });
+    close(s.coefficients.flatMap((c) => [c.estimate, c.lower!, c.upper!]), num(r.summary), 1e-6);
+    expect(() => rqSummary(fit, { iid: false })).toThrow(/iid = false is not supported/);
   });
 });

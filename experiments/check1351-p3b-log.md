@@ -67,3 +67,95 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
    three decimals): NEW-reg-13. R's own self-start stopped ("step factor reduced below minFactor") on two of the three
    samples tried for the fix record (check1351-p3b-fixes2: seed 1351304 used).
 8. Seed 1351004 added: one new kind (a Wald interval 1e-5 off, D1037's follow-up condition extended to it), then 0.
+
+## 3. P4 of BUG-reg-1 (nls on a response near 1e8; base 9d7e5b20, the second agent of P3b, docker p3d-*)
+
+1. Trace of the vcov.nls case (x 4.111 ... 9.555, y near 95.367 = 2^-20 (1e8 + y)): from the 9th step the iterates
+   wander in the 8th digit of b (steps 2e-9 to 3e-8, relative to 1 + |b|) with the predicted decrease 1e-28, far below
+   the objective's noise 1.8e-20, and the scaled gradient 3e-9 to 1e-7 above its tolerance 1e-10: the residuals,
+   y - (a exp(-b x) + cc) with cc near 95, are rounded at eps 95 and the step carries that rounding. Neither test of
+   the stopping rule had a floor for it.
+2. First idea, a floor for the gradient test from the worst case sum |J| w eps (|y| + |f|): about 1e-5 here, it would
+   have stopped at the 2nd step with b off by 1e-4 relative. Not used.
+3. Used: the standard deviation of the Gauss-Newton step under the rounding of the residuals alone, sqrt(sum_i (h_ai
+   eps (|y_i| + |f_i|))^2) with h the rows of (J'WJ)^-1 J'W, computed only where the predicted decrease is within the
+   objective's noise. 9.4e-8 here (the observed wandering 2e-8 to 3e-8): stops at the 9th step, b within 2e-7 of the
+   middle of the wandering. A guard: only while every parameter's floor is within sqrt(tol) (1 + |parameter|); the
+   anova.nls case of a constant y (a = 0, b free) had a floor of 3 for b and would have "converged" where R and the
+   old code report a singular gradient (it is again an error).
+4. After the fix two cases of the experiment differ from R in a new way: vcov.nls #520 (var(b) 4.73e-4, R 2.94e-4)
+   and getInitial #1035. `check1351-p3b-fixes3.{R,json}`: on #520's data R's forward-difference covariance is 2.94e-4
+   at tol 1e-6, 7.49e-3 at tol 1e-5 (the coefficients the same to 4e-7), 4.75e-4 with central differences (nDcentral,
+   ?nls.control: R differentiates numerically): R's covariance is the inaccurate one (NEW-reg-14). #1035: R's
+   self-starting logistic on y near 95.367 has a residual sum of squares 3.5e-10, rStats.js's 3.2e-11 (NEW-reg-13,
+   now checked in the test). The other case of BUG-reg-1 (x 4.111 ...): R stops on it with forward ("singular
+   gradient") and central differences ("step factor reduced below minFactor"); the regression test compares it with
+   rStats.js's fit of the response less a constant instead.
+
+## 4. Log-linear models: loglin, loglm, residuals.loglm, anova.loglm (fuzz1351-regression-loglin)
+
+1. Arrays: a 2 x 3 x 3 table of Poisson counts (smallN 2 x 2 x 2 of small counts), the axes on the counts, the model
+   an extra factor (A*B + C, all pairs, independence, A*B + B*C), loglm's data a table or its data frame (levels only
+   with the frame, start only with the table). rStats.js refuses iter below 1 (error levels).
+2. First run (seeds 1351001-03, 201 cases): 27 kinds. Probe `check1351-p3b-loglmprobe1.{R,txt}` (and MASS's help in
+   it): loglm deducts one degree of freedom per structural zero of start (help, Warning section; rStats.js deducted
+   none with a table: BUG-reg-2, fixed); a data frame row with a missing frequency is left out and its cell becomes a
+   structural zero (rStats.js summed NaN into the count: BUG-reg-3, fixed; also a missing factor value no longer
+   becomes a level "null"); a missing count in a table gives NA everywhere in R (rStats.js's loglm NaN, its loglin an
+   error) and residuals.loglm stops. The probe's first version called loglm without fitted = TRUE: its refit
+   evaluated `t` in the global environment (the transpose function: "'margin' must contain names or numbers").
+3. R's anova.loglm matrix has 0 in the first row's changes (printed blank): compared from the second row, as
+   test/loglin.test.ts does.
+4. Known: NEW-reg-15 (residuals.loglm stops on NA), NEW-reg-16 (loglin's NA count an error), NEW-reg-18 (a zero
+   fitted value: every parameter NaN, R some -Inf, Inf, NaN), NEW-reg-19 (1 x 1 x 1 table: R lists the intercept
+   only), NEW-reg-20 (counts near 1e+-300: R's statistics or fit overflow or underflow; near 1e300 rStats.js checked
+   equivariant, but not anova.loglm's: the absolute eps 0.1 makes the iteration stop at other points at another
+   scale), NEW-reg-21 (NA counts or counts near 1e300: rStats.js warns "algorithm did not converge", R does not).
+5. Seed 1351004 added: 0 new kinds outside the known (newBySet 0/0/0/0).
+
+## 5. Quantile regression: rq, summary.rq, predict.rq, predict.rq (intervals), anova.rq (fuzz1351-regression-rq) — in progress
+
+1. Help `check1351-p3b-rqhelp1.{R,txt}`: rq.fit.fnb has eps (no maxit); rStats.js's maxit is its own (R called
+   without it). rStats.js refuses tau outside (0, 1) and maxit below 1 (error levels), iid false and type
+   "percentile" (error levels).
+2. First run: R crashed (segfault) in predict.rq with type "percentile" and no interval (seed 1351003, found by a copy
+   that printed each row); that row is not run in R (recorded as an error "not run"). Then R crashed in toJSON, and
+   with the sections run one by one none crashed; the one-row case (fewer rows than columns) was not run either
+   (recorded "not run") but R still crashed at a later case of predict.rq; with gc() after every case (a copy
+   printing each row) the whole experiment ran: the experiment now collects after each case. Not settled which case
+   corrupts R's memory (quantreg's Fortran on degenerate data, probably).
+3. scaleHuge and scaleTiny moved out of the arrays (one case each), as for nls: with other axes they gave R's NA,
+   NaN or "singular matrix in 'backsolve'" on most rows.
+4. Fixed: BUG-reg-4, rqPredict and rqPredictInterval coded newdata on its own levels (a level missing from newdata,
+   or one the fit did not see, shifted the columns silently; R: "factor g has new levels a"): now the fit keeps its
+   formula information (levels, contrasts, columns) and new data are coded with it (predictionMatrix). BUG-reg-5,
+   rqSummary refused iid = TRUE ("unused argument (iid)") although its TSDoc says true is supported; iid false with
+   the rank test (the default below 1001 rows) stays an error. R values `check1351-p3b-fixes5.{R,json}`.
+5. Probes in the test (no R experiment): where R warns "Solution may be nonunique" rStats.js's rho equals R's
+   (largeN: 1084.763621261778 both; a vertex and another point of the same minimum); with weights R's rho is the
+   unweighted sum of the check losses at its solution (checked from rStats.js's coefficients: 1.0694e-4 = R's,
+   rStats.js's weighted objective 4.12e-4); R's fitted values include the rows of weight 0 (rStats.js's leave them
+   out: BUG-reg-6, not fixed); near 1e-300 R's rho is above rStats.js's (R short of the minimum).
+6. After the known differences of 5 and the error ones (maxit, eps with br, singular design, singular covariance,
+   backsolve): 21 of 50 kinds left (newBySet 15/5/1). Left: anova.rq has no rho recorded (so its nonunique cases
+   cannot be checked yet: add rho to its record), the rank inversion "no feasible restricted basis" on 5 rows (5
+   cases), rank intervals NaN vs R's (3), offset data (1e8 + y) with intervals 1e6 apart (1). The test is skipped
+   (describe.skip) until the triage is finished.
+
+## 6. Ordinal and multinomial: polr, clm, multinom and their 17 follow-up functions (fuzz1351-regression-ordinal) — in progress
+
+1. Help `check1351-p3b-ordhelp1.{R,txt}`. R's optimisers are given maxit 10000 and reltol 1e-16 (multinom also
+   abstol 1e-300) where the row leaves maxit at the default.
+2. MASS's polr: its contrasts argument always fails in R 4.6.2 / MASS 7.3-66 ("invalid type (list) for variable
+   '(contrasts)'", `check1351-p3b-polrcontrasts1.{R,txt}`: at the top level too, with a string or a function); the
+   maker sets the contrasts on the factor instead (NEW-reg-22, r-fails, for the database). polr's weights must be
+   literal (passed on through ... they are lost, as rlm's).
+3. A start for a rank-deficient design (singular) has no agreed layout: forbidden with start given (polr, clm).
+4. The scales moved out of the arrays (one case each): with them R failed on nearly every row ("infinite or missing
+   values in 'x'").
+5. Run 3 (seeds 1351001-03, 1001 cases): 261 kinds, none triaged. Seen at a glance (not yet examined): clm's maxIter
+   0 makes R take one Newton step where rStats.js evaluates at the start (documented: ClmOptions.maxIter), and
+   rStats.js does not validate a negative or fractional maxIter; multinom's maxit below 1 and decay below 0 and the
+   confint functions' parm positions below 1 are errors (D0401); R's predict.clm warns "se.fit and interval set to
+   FALSE for type = 'class'" (22 cases) where rStats.js is silent; most of the rest are smallN (separation),
+   constant x1 (aliased with the thresholds) and offset (1e8 + x1) rows. The test is skipped (describe.skip).

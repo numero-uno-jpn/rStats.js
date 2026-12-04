@@ -506,6 +506,34 @@ function objectiveNoise(residuals: readonly number[], y: readonly number[], weig
   return 4 * Number.EPSILON * cross + 4 * Number.EPSILON * Number.EPSILON * squares;
 }
 
+/**
+ * The standard deviation of the Gauss-Newton step caused by the rounding of the residuals alone (each residual known to
+ * about eps (|y| + |fitted|), the errors taken as independent), per parameter in its own units. The step is
+ * (J'WJ)^-1 J'W r in the columns scaled by colScale and then by scales (the diagonal of the scaled normal matrix): its
+ * row a is h_a' r with h_ai = w_i sum_b M^-1_ab J_ib / (scales_a scales_b). Undefined when
+ * the matrix cannot be inverted (the step test then stays as it is). Only called near the solution (the predicted
+ * decrease within the objective's noise), where its O(n p^2) cost is once per iteration at most.
+ */
+function roundingStepFloor(
+  jacobian: number[][], colScale: number[], residuals: number[], y: number[], weights: number[],
+  scaledMatrix: number[][], scales: number[],
+): number[] | undefined {
+  let Minv: number[][];
+  try { Minv = inverse(scaledMatrix); } catch { return undefined; }
+  const p = scales.length;
+  const sums = Array(p).fill(0) as number[];
+  for (let i = 0; i < y.length; i++) {
+    const rounding = Number.EPSILON * (Math.abs(y[i]!) + Math.abs(y[i]! - residuals[i]!));
+    for (let a = 0; a < p; a++) {
+      let h = 0;
+      for (let b = 0; b < p; b++) h += Minv[a]![b]! / scales[b]! * (jacobian[i]![b]! / colScale[b]!);
+      sums[a] = sums[a]! + (h * weights[i]! / scales[a]! * rounding) ** 2;
+    }
+  }
+  if (!sums.every(Number.isFinite)) return undefined;
+  return sums.map((s, a) => Math.sqrt(s) / colScale[a]!);
+}
+
 function fitCore(
   expr: NlsExpr, rows: Record<string, number>[], y: number[], weights: number[],
   names: string[], start: number[], algorithm: NlsAlgorithm,
@@ -574,7 +602,21 @@ function fitCore(
     // its rounding noise allows coefficient errors of about sqrt(eps), so a small step is always required.
     const noise = objectiveNoise(current.residuals, y, weights);
     const predictedDecrease = projectedDeltaScaled.reduce((sum, value, i) => sum + value * rhs[i]!, 0);
-    const smallStep = algorithm === "port" || stepNorm <= stepTolerance;
+    let smallStep = algorithm === "port" || stepNorm <= stepTolerance;
+    // The rounding floor of the step (1.35.1 P4, BUG-reg-1, experiments/fuzz1351-regression-nls.R): a residual is known
+    // only to about eps (|y| + |fitted|), and that error, carried through the Gauss-Newton step, moves the parameters by
+    // about its standard deviation. A response far from 0 (1e8 + y) with an ill-determined parameter keeps steps above
+    // stepTolerance at the solution, which would otherwise end in "number of iterations exceeded"; a step within the
+    // floor (and a predicted decrease within the objective's noise) is the solution. Only while the rounding leaves
+    // every parameter determined to sqrt(tol) relative: beyond that a parameter is not identified (a constant response,
+    // whose rate is free once the amplitude is 0) and the iteration goes on as before.
+    if (!smallStep && predictedDecrease <= noise) {
+      const floor = roundingStepFloor(current.jacobian, colScale, current.residuals, y, weights, scaledMatrix, scales);
+      const relative = (i: number): number => 1 + Math.abs(values[i]!);
+      if (floor?.every((f, i) => f <= Math.sqrt(control.tol) * relative(i))) {
+        smallStep = projectedDelta.every((v, i) => Math.abs(v) <= Math.max(stepTolerance * relative(i), floor[i]!));
+      }
+    }
     if (smallStep && (scaledGradientNorm <= gradientTolerance || predictedDecrease <= noise)) {
       // Take the final full step when it does not raise the objective: it costs one evaluation and removes the
       // remaining error of order stepTolerance (quadratically small near a zero-residual solution).
