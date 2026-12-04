@@ -12,6 +12,21 @@
   "functions": [],
   "options": [
     {
+      "fn": "pbirthday",
+      "key": "exact",
+      "reason": "rStats.js's own option (the exact probability for coincident >= 3, src/distributions/birthday.ts): R's pbirthday has only its approximation, so there is no R value to compare with; the default (R's approximation) is compared (1.35.1 P3, experiments/fuzz1351-distributions-misc.R)"
+    },
+    {
+      "fn": "qbirthday",
+      "key": "exact",
+      "reason": "rStats.js's own option (the exact quantile for coincident >= 3): R's qbirthday has only its approximation; the default is compared (1.35.1 P3, experiments/fuzz1351-distributions-misc.R)"
+    },
+    {
+      "fn": "pivotLonger",
+      "key": "onWarning",
+      "reason": "rStats.js's own option (a callback that receives tidyr's warnings, D0508): tidyr has no such argument; the warnings themselves are compared on fixed cases in test/pivot.test.ts (1.35.1 P3, experiments/fuzz1351-descriptive-pivot.R)"
+    },
+    {
       "fn": "checkresiduals",
       "key": "df",
       "reason": "R's checkresiduals of a residual series ignores df (experiments/check1351-p2f-fcutil-probe2.txt: parameter 3 for df 0 to 4, -1 and 0.5), so random series cannot compare it; rStats.js's df stands for the model R is given, compared on the residuals of models in test/forecastSimple.test.ts (1.35.1 P2h)"
@@ -37,7 +52,14 @@
       "reason": "powerSurvEpi's numDEpi(X1, X2, power, theta, alpha) takes no failure flags (the number of deaths needs no proportion of failures; its help page): rStats.js's EpiPilot type has the field for powerEpi and ssizeEpi"
     }
   ],
-  "values": [],
+  "values": [
+    {
+      "fn": "rlm",
+      "key": "init",
+      "value": "ls",
+      "reason": "R's init \"ls\" cannot be written in an experiment: the string \"ls\" names a function that scripts/r-experiment-check.mjs refuses everywhere; \"ls\" is R's default init (MASS's help), so the rows at init's default are its fit (1.35.1 P3b, experiments/fuzz1351-regression-robust.R)"
+    }
+  ],
   "axes": [
     {
       "fn": "ciCoords",

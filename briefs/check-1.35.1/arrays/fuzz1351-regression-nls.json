@@ -1,0 +1,23 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-regression-nls.R (1.35.1 P3b: nls, its summary, vcov, predict, confint and anova, the self-starting models and getInitial). nls fits y ~ a * exp(-b * x) + cc, or the self-starting y ~ SSasymp(x, Asym, R0, lrc) where the start is left out (plinear: y ~ exp(-b * x)) with the start (4, 0.2, 0.5) carried through the axes of y; single (R always refuses it), largeN, and for the fits constant, scaleHuge and scaleTiny (R's nls fails on them: a singular gradient, squares beyond the range) are one case each outside the arrays; the outlier is y + 5. The follow-up functions take a default fit of the axes' data; the self-starting models an input vector with the axes and fixed parameters; getInitial y ~ SSlogis(x, Asym, xmid, scal) data with the axes on y.",
+ "seeds": [1351001, 1351002, 1351003, 1351004],
+ "functions": {
+  "nls": {"export": "nls", "factors": ["start", "algorithm", "weights", "lower", "upper", "control.maxiter", "control.tol", "control.minFactor", "control.warnOnly", "control.scaleOffset", "@na", "@ties", "@smallN", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac"], "custom": ["start", "weights", "lower", "upper", "control.maxiter", "control.tol", "control.minFactor", "control.warnOnly", "control.scaleOffset"]},
+  "summary.nls": {"export": "nlsSummary", "factors": ["@na", "@ties", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "vcov.nls": {"export": "nlsVcov", "factors": ["@na", "@ties", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "predict.nls": {"export": "nlsPredict", "factors": ["newdata", "@na", "@ties", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["newdata"]},
+  "confint.nls": {"export": "nlsConfint", "factors": ["method", "level", "parm", "@na", "@ties", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["method", "parm"]},
+  "anova.nls": {"export": "nlsAnova", "factors": ["@na", "@ties", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "SSlogis": {"export": "SSlogis", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSfpl": {"export": "SSfpl", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSmicmen": {"export": "SSmicmen", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSasymp": {"export": "SSasymp", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSasympOff": {"export": "SSasympOff", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSasympOrig": {"export": "SSasympOrig", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSbiexp": {"export": "SSbiexp", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSfol": {"export": "SSfol", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSgompertz": {"export": "SSgompertz", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "SSweibull": {"export": "SSweibull", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "getInitial": {"export": "getInitial", "factors": ["@na", "@ties", "@smallN", "@pow2", "@offset", "@outlier"]}
+ }
+}

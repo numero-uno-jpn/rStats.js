@@ -1,6 +1,6 @@
 // Counts what the comparisons with R on random and real inputs reach (1.35.1, briefs/check-1.35.1.ja.md section 2):
 //
-//   node scripts/fuzz-coverage.mjs [--write-todo] [--from-experiments] [--extra experiments/<name>.json ...]
+//   node scripts/fuzz-coverage.mjs [--write-todo] [--from-experiments] [--no-write] [--extra experiments/<name>.json ...]
 //
 // writes briefs/check-1.35.1/coverage.json and prints a one-screen summary. The list it counts against:
 //
@@ -647,7 +647,8 @@ function main() {
     for (const kind of ["pairs", "triples"]) for (const t of cov.lists[kind] ?? []) console.log(`  ${t}`);
     return;
   }
-  writeFileSync(`${root}${COVERAGE}`, `${JSON.stringify(cov, null, 1)}\n`);
+  // --no-write: the summary only (coverage.json left as it is; 1.35.1 P3b, for an agent that must not write it)
+  if (!args.includes("--no-write")) writeFileSync(`${root}${COVERAGE}`, `${JSON.stringify(cov, null, 1)}\n`);
   if (args.includes("--write-todo")) writeFileSync(`${root}${TODO}`, todoText(cov));
   const pad = (s, n) => String(s).padStart(n);
   const written = [COVERAGE, ...(args.includes("--write-todo") ? [TODO] : []), ...(cov.factorFiles.length ? [`${cov.factorFiles.length} factors files`] : [])];

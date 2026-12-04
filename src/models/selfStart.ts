@@ -226,8 +226,10 @@ export function SSgompertz(input: number | readonly number[], Asym: number, b2: 
   return {
     value: x.map((v) => Asym * Math.exp(-b2 * b3 ** v)),
     gradient: x.map((v) => {
-      const E = Math.exp(-b2 * b3 ** v);
-      return [E, -Asym * E * b3 ** v, -Asym * E * b2 * v * b3 ** (v - 1)];
+      const E = Math.exp(-b2 * b3 ** v), t = b3 ** (v - 1);
+      // b3^(input - 1) is 0 where input is far out: the product is 0 (Asym b2 input alone overflowed, 0 * Infinity;
+      // 1.35.1 P3b, experiments/fuzz1351-regression-nls.R)
+      return [E, -Asym * E * b3 ** v, t === 0 ? 0 : -Asym * E * b2 * v * t];
     }),
   };
 }
@@ -250,7 +252,8 @@ export function SSweibull(input: number | readonly number[], Asym: number, Drop:
       const xp = v ** pwr, E = Math.exp(-k * xp);
       // E falls faster than k input^pwr grows: the products are 0 where E is (not 0 * Infinity)
       if (E === 0) return [1, 0, 0, 0];
-      return [1, -E, Drop * E * k * xp, v > 0 ? Drop * E * k * xp * Math.log(v) : 0];
+      // a missing input (NaN) gives NaN, as R's NA (1.35.1 P3b)
+      return [1, -E, Drop * E * k * xp, v > 0 ? Drop * E * k * xp * Math.log(v) : Number.isNaN(xp) ? Number.NaN : 0];
     }),
   };
 }
@@ -258,7 +261,9 @@ export function SSweibull(input: number | readonly number[], Asym: number, Drop:
 /**
  * The starting values of a self-starting nls model: the least-squares estimates of its parameters. Equivalent to R's
  * `getInitial()`. R's starting routines give values that agree with these to about 1e-7 (they fit the model in their
- * own steps); rStats.js also fits exact (noise-free) data, where R's routines fail.
+ * own steps) where x has no ties; with ties R's routines work on the mean of y at each distinct x, and their values
+ * move away from the least squares fit of the rows given here. rStats.js also fits exact (noise-free) data, where R's
+ * routines fail.
  *
  * @example
  * ```ts

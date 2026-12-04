@@ -1,0 +1,54 @@
+k=-1 : ERROR: missing or negative weights not allowed 
+k=0 : NA NA 
+k=0.5 : 1.61154 1.64157 
+k2=-1 MAD : 1.28491 1.80247 
+k2=-1 Huber : 1.64082 1.62073 | WARN: 'rlm' failed to converge in 20 steps 
+k2=0 Huber : ERROR: missing value where TRUE/FALSE needed 
+k2=0.5 Huber : 1.08487 1.80019 
+maxit=-1 : 1.26565 1.80186 | WARN: 'rlm' failed to converge in -1 steps 
+maxit=0 : 1.24217 1.80111 | WARN: 'rlm' failed to converge in 0 steps 
+maxit=0.5 : ERROR: invalid format '%d'; use format %f, %e, %g or %a for numeric objects 
+acc=-1 : 1.28498 1.80247 | WARN: 'rlm' failed to converge in 20 steps 
+acc=0 : 1.28498 1.80247 | WARN: 'rlm' failed to converge in 20 steps 
+acc=2 : 1.19137 1.79947 
+huber a=2 : 1.28491 1.80247 | WARN: some of ... do not match 
+huber c=2 : 1.28491 1.80247 | WARN: some of ... do not match 
+hampel a=-1 : ERROR: missing or negative weights not allowed 
+hampel a=0 : NA NA 
+hampel a=0.5 : 1.685 1.62854 
+hampel b=0.5 : 1.14811 1.79162 
+hampel b=2 : 1.0849 1.80019 
+hampel c=2 : 1.08487 1.80019 
+hampel k=2 : 1.08489 1.80019 | WARN: some of ... do not match 
+bisq c=-1 : 1.70208 1.58442 
+bisq c=0 : NA NA 
+bisq c=0.5 : 0.663166 2.25744 
+bisq a=2 : 1.73226 1.6108 | WARN: some of ... do not match 
+bisq k=2 : 1.73226 1.6108 | WARN: some of ... do not match 
+MM : 1.59718 1.7239 
+MM huber : 1.59718 1.7239 
+MM hampel : 1.59718 1.7239 
+MM c=2 : 1.74539 1.60882 
+MM k=2 : 1.59718 1.7239 
+MM case w : 1.72769 1.64764 
+MM inv w : 1.6601 1.68248 
+MM scale Huber : 1.59718 1.7239 
+MM k2 : 1.59718 1.7239 
+MM maxit 2 : 1.6064 1.7171 | WARN: 'rlm' failed to converge in 2 steps 
+init given : 1.2849 1.80247 
+init given short : ERROR: non-conformable arguments 
+wt case no w : 1.28491 1.80247 
+psi.huber deriv 1 : FALSE TRUE TRUE FALSE 
+psi.huber k -1 : -0.5 -Inf -1 -0.5 
+psi.huber k 0 : 0 NaN 0 0 
+psi.huber NA : 0.6725 NA 1 0.6725 
+psi.hampel a -1 : -0.15 -0.5 -1e+50 -0.15 0 
+psi.hampel a 0 : 0 0 0 0 0 
+psi.hampel b 0.5 : 0.16 1 1 0.16 0 
+psi.hampel c 2 : 1 1 1 1 1 
+psi.hampel deriv 1 : -0.5 1 1 0 -0.5 0 
+psi.bisq c -1 : 0 1 0 
+psi.bisq c 0 : 0 NaN 0 
+psi.bisq deriv 1 : 0 1 0.0726221820044386 
+psi.bisq NA : 0 NA 0.668733411888633 
+psi.huber 1e300 : 6.725e-301 1 1 0.6725 

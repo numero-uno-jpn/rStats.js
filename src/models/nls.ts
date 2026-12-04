@@ -40,7 +40,7 @@ export interface NlsControl {
   minFactor?: number;
   /** Whether non-convergence is reported as a warning instead of an error. */
   warnOnly?: boolean;
-  /** Positive offset used in the convergence scaling criterion. */
+  /** Positive offset used in the convergence scaling criterion (not with algorithm "port", as R). */
   scaleOffset?: number;
 }
 
@@ -554,9 +554,12 @@ function fitCore(
       return value;
     });
     const projectedDelta = projectedDeltaScaled.map((value, i) => value / colScale[i]!);
+    // scaleOffset does not apply to "port" (R's help of nls; 1.35.1 P3b, experiments/check1351-p3b-nlshelp1.txt: with
+    // it the gradient test of "port" stopped short of the solution on data of small units)
+    const offset = algorithm === "port" ? 0 : control.scaleOffset;
     const scaledGradientNorm = Math.max(0, ...rhs.map((value, i) =>
       projectedDelta[i] === 0 ? 0 : Math.abs(value) / (Math.sqrt(Math.max(matrix[i]![i]!, Number.MIN_VALUE))
-        * (Math.sqrt(current.objective) + control.scaleOffset + Number.EPSILON))));
+        * (Math.sqrt(current.objective) + offset + Number.EPSILON))));
     const stepNorm = Math.max(0, ...projectedDelta.map((v, i) => Math.abs(v) / (1 + Math.abs(values[i]!))));
     const fullCandidate = values.map((v, i) => Math.min(upper[i]!, Math.max(lower[i]!, v + projectedDelta[i]!)));
     const fullStepIsRounded = fullCandidate.every((candidate, i) =>
@@ -699,7 +702,12 @@ export function nls(formula: string, data: DataFrame, options: NlsOptions = {}):
     throw new Error("starting parameter names must be unique");
   }
   if (options.start && Object.values(options.start).some(v => !Number.isFinite(v))) throw new RangeError("starting values must be finite");
-  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(name, column(data, variables.find(v => dataNames.has(v)) ?? parsed.response), rawY));
+  // the self-starting values from the complete rows only (1.35.1 P3b, experiments/fuzz1351-regression-nls.R: a
+  // missing response made every start NaN, "could not obtain finite starting values", where R starts from the rest)
+  const startX = column(data, variables.find(v => dataNames.has(v)) ?? parsed.response);
+  const complete = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(startX[i]!));
+  const startXs = startX.filter((_, i) => complete[i]), startYs = rawY.filter((_, i) => complete[i]);
+  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(name, startXs, startYs));
   if (!options.start && /\bSSmicmen\s*\(/.test(formula)) {
     const predictorName = variables.find(name => dataNames.has(name));
     if (predictorName) {
@@ -723,12 +731,14 @@ export function nls(formula: string, data: DataFrame, options: NlsOptions = {}):
   if (!options.start) {
     const predictorName = variables.find(name => dataNames.has(name));
     if (predictorName) {
-      const x = column(data, predictorName);
+      const x0 = column(data, predictorName);
+      const keep = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(x0[i]!));
+      const x = x0.filter((_, i) => keep[i]), yk = rawY.filter((_, i) => keep[i]);
       let improved: Record<string, number> | undefined;
-      if (/\bSSasympOrig\s*\(/.test(formula)) improved = asymptoticRiseStart(x, rawY, false);
-      else if (/\bSSasympOff\s*\(/.test(formula)) improved = asymptoticRiseStart(x, rawY, true);
-      else if (/\bSSfpl\s*\(/.test(formula)) improved = fourParameterLogisticStart(x, rawY);
-      else if (/\bSSweibull\s*\(/.test(formula)) improved = weibullRiseStart(x, rawY);
+      if (/\bSSasympOrig\s*\(/.test(formula)) improved = asymptoticRiseStart(x, yk, false);
+      else if (/\bSSasympOff\s*\(/.test(formula)) improved = asymptoticRiseStart(x, yk, true);
+      else if (/\bSSfpl\s*\(/.test(formula)) improved = fourParameterLogisticStart(x, yk);
+      else if (/\bSSweibull\s*\(/.test(formula)) improved = weibullRiseStart(x, yk);
       if (improved) for (let i = 0; i < parameterNames.length; i++) {
         const value = improved[parameterNames[i]!];
         if (value !== undefined && Number.isFinite(value)) start[i] = value;
