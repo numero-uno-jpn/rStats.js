@@ -44,6 +44,17 @@ powerPaired2x2 が候補)・R の警告・numerics・multivariate)、P2c (causal
 survfit の newdata・times、rma の control、NEW-agree-2 の負の errorRatio、mcreg・ciCoords の型にない値 6 つ)、confintGlmer の
 boot 既定 nsim の配列外 1 件、差異 DB・CHANGELOG の記入 (案は各報告)、TSDoc の追記 (各報告)。
 
+**続き (2026-12-05)**: P2 完了 (時系列の群 7〜9 だけ作業中)、P3 は分布・記述統計・回帰の大部分まで。コミットは HEAD 0180cca7 まで
+(各報告 `briefs/check-1.35.1/p2*-done.ja.md`・`p3*-done.ja.md`)。未照合の関数 593 → 216 (99cd02d9 の時点。tests 150・時系列 20・
+混合 11・回帰 5〜9・emmeans 2)。ユーザーの決定 (12-04〜05): R は標準入力で流す・コミットのたびに別の作業ツリーで全体の試験
+(赤なら先に直す)・**tests 分野も含めて全部やり切る** (1.35.2 に回さない)。照合の試験は 1 本 120 秒未満 (misc を 16 本、mixed-new
+を 3 本の part に分けた。checkFuzzPart)。CHANGELOG は「結果が変わる修正」(普通の使い方で黙って誤った値: metafor の level、
+gsdesign の両側の無益性、balTab の既定の SD、ets の damped、caCoord の既定、rqPredict の newdata、gee の対の順と重み、vcalc、
+powerPaired2x2、powerStratify など) を先頭に分けて書く (推奨、ユーザー了承)。
+外部の読み手への依頼文 `experiments/check1351-p3-chatgpt-request.md` (送るのはユーザー)。R への報告の候補: kmeans の MacQueen
+(1e294 でメモリが壊れる)、pbSpline の predict(deriv = -1) の C スタック、qcc の OC 曲線の floor(LCL)。ユーザーの判断待ち: qcc の
+NEW-qcc-3・6・27、Skew/Kurt/MeanAD/Mode の NA (NEW-desc-2)。P4 の候補: lmer(REML: false) が θ 0 の局所解に止まる (case 197)。
+
 ## セッション 54 の最後 (2026-12-03〜04): 1.34.1 と 1.35.0 を公開した。次の計画は案の段階
 
 **公開** (ユーザーの指示・承認のうえ):
