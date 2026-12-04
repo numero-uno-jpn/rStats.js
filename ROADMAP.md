@@ -82,13 +82,16 @@ and much used in 1.29.0, smoothing in 1.30.0, optimisation and likelihood in 1.3
 are mostly there under other names (`lmSummary` for `summary.lm`), terms of formulas (`poly`, `ns`, `bs`) or R's
 machinery (generics, `model.frame`).
 
-Candidates (2026-12-05, the order not decided): **classification and clustering**, to cover what
+Candidates, in this order (the user, 2026-12-05): first **classification and clustering**, to cover what
 [simple-statistics](https://simple-statistics.github.io/) has beyond rStats.js's `kmeans`, `hclust`, `cutree` and
 `lda`: silhouette widths (`cluster::silhouette`), class breaks (`classInt::classIntervals`: Fisher-Jenks, Jenks, equal
 intervals), a naive Bayes classifier with its predictions (`e1071::naiveBayes`, `predict`: Gaussian for numbers, counts
 with Laplace smoothing for categories) and optimal one-dimensional k-means (`Ckmeans.1d.dp`, which is not in the
 reference image yet: whether to add it is to be decided; without it the function cannot be compared with R). About 6 to
-8 functions, one version. simple-statistics' perceptron is left out (see Out of scope).
+8 functions, one version. simple-statistics' perceptron is left out (see Out of scope). After it, the candidates of the plan of 2026-12-04:
+count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
+(nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
+their order among themselves not decided.
 
 ## Left out by decision
 

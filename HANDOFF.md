@@ -105,6 +105,9 @@ mgcv は入っている。pscl・mmrm・glmmTMB・drc は入っていない) か
      機械で数える網羅の一覧 (export × オプション × 列挙値 × 入力の軸、未照合 0 を試験にする)、R の共通の生成器、違いを種類に
      まとめて代表 1 件だけを読む、各分野 3 つの種と「新しい種類が出なくなるまで」の終わりの条件、Node 22 と 24。**次のセッションは
      この設計の 7 節から始める。** 作業ブランチ `dev/check-1.35.1`、実験 `fuzz1351-*`。
+0.5 **(ユーザーの決定 2026-12-05) 1.35.1 の次は、分類とクラスタリング** (simple-statistics の範囲: cluster::silhouette、
+   classInt::classIntervals、e1071::naiveBayes と predict、Ckmeans.1d.dp (イメージにない、足すか要相談)。パーセプトロンは対象外)。
+   下の 1〜4 (glm.nb・nlme・boot・mgcv) より先。ROADMAP の Next に記載。版の番号は下の 1〜4 を 1 つずつ繰り下げる。
 1. **1.36.0 計数データの回帰**: MASS の `glm.nb` (θ の最尤推定、anova・summary・predict、emmeans の対応)、`negative.binomial(θ)`
    の族の glm、lme4 の `glmer.nb`。ゼロ過剰・ハードル (pscl) はイメージに足すかをユーザーと決める。
 2. **1.37.0 相関のある誤差と反復測定**: nlme の `gls` と `lme` (相関の構造 corCompSymm・corAR1・corSymm・corExp など、分散の

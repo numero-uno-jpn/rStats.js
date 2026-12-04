@@ -75,12 +75,14 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 457 個の関数のうち [docs/ja/r-functions.md](docs/ja/r-functions.md) にないものの多くは、別の名前 (`summary.lm` に対する
 `lmSummary`)、式の中の関数 (`poly`・`ns`・`bs`)、R の仕組みの関数 (総称関数、`model.frame`) です。
 
-候補 (2026-12-05、順番は未定): **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって
+候補 (この順。ユーザーの決定、2026-12-05): まず **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって
 rStats.js の `kmeans`・`hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り
 (`classInt::classIntervals`: Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`:
 数値の列は正規分布、カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージに
 まだないので、足すかを決める。足さなければ R と照合できない)。関数 6〜8 個、1 版の大きさ。simple-statistics の
-パーセプトロンは入れない (対象外の節)。
+パーセプトロンは入れない (対象外の節)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
+`glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
+`boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。
 
 ## 決めて含めていないもの
 
