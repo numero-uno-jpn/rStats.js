@@ -1,5 +1,48 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 57 の最後 (2026-12-05): Cnet・Cmvpost を仕分け、aovEz を照合。エージェントなし
+
+作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 56 の節の「残りの作業」の 1〜3 のうち、Cnet・
+Cmvpost・aovEz を済ませた。記録は `experiments/check1351-{cnet,cmvpost,baovez}-log.md` (英語、試行錯誤・差異 DB の案・
+CHANGELOG の案はここ)。
+
+**コミット** (c2be620e の後): 90115cf7 Cnet → 2d48a8bf Cmvpost (afex の許可も) → 5b265e14 Baovez → a843a4d7 (Baovez の
+id/dv) → 0155a41a (predictRmaMv の factors の groups)。全体の試験 (`FUZZ_FROM_EXPERIMENTS=1`、
+`~/.claude/jobs/e76da9c2/tmp/wt-full`) は 90115cf7 と 2d48a8bf で確認済み: 赤は作り直し待ちの fuzzCoverage と rIndexDoc
+だけ (2d48a8bf で fuzzCoverage に出た predictRmaMv の groups は 0155a41a で直した)。0155a41a も確認済み: 1003 ファイル
+通過、赤は fuzzCoverage (todo.json の作り直し待ちの 6 件) と rIndexDoc だけ。
+
+**直したもの** (src/meta/netmeta.ts・rmaRobust.ts・rmaMvProfile.ts):
+- netmeta: 多腕研究の整合性の検査 (重みなしの最小二乗の残差 > 0.001、R の設計した探り probe1・2 で確定)、level・levelMa・
+  levelPredict の (0, 1)、負の tau2 は誤り、1 設計のネットワークは Q.heterogeneity など NaN、多腕研究のわずかな不整合は
+  設計内の Q に入れない。netsplit: 参照群なしなら最初の処理を参照に (R の "B:A")、対は処理の順のまま。netleague: 区間の
+  端を R の format() と同じく 4 本のベクトルで整形 (既定は rStats.js の "(", " to ", 2 桁のまま = D0967)、負の digits は
+  R の誤り、小数の digits は誤り。netposet: [0, 1] の外は誤り、欠測は比較不能。discomb: 欠測の比較を警告つきで除く、
+  識別できない成分とそれを含む処理は NaN。
+- predictRmaMv: newmods なしで調整変数のあるモデルは当てはめ値 (以前は誤り)、切片だけのモデルは内側の水準ごとの予測、
+  2 つの内側の項で片方の水準だけは R の誤り (newmods なしのときだけ)。confintRmaMv・profileRmaMv: モデルにない成分・
+  範囲外の番号は metafor の誤り (以前は値を返し、照合が 240 秒かかっていた → 23 秒)。profile の既定の範囲は推定 0 でも
+  0〜0.1。
+- 実験側の誤り: Cnet の netposet (M0 ではなく M0.random)、Cmvpost の confint (名前が空のリスト) と profile (1 成分の
+  結果にも comps がある)。直して該当部分だけ x86_64 の R で再実行し、(fn, seed, set) で合わせた。Cmvpost は成分番号の
+  水準に 1 がなかったので、各モデルの正しい成分を手で作った 96 件を足した。
+- aovEz: 新しい実験 Baovez (afex の aov_ez、90 件)。rStats.js の修正なし。afex は scripts/r-experiment-check.mjs で許可
+  (既存の実験の検査結果は変わらないことを確認)。
+
+**網羅** (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`、97 実験 133367 件): 未照合の関数は tests 0
+(残りは mixed 11・emmeans 2)。
+
+### 残りの作業 (この順)
+1. 未照合: 混合 11 (clmm・clmmAnova・clmmSummary・clmmVcov・coxme・coxmeAnova・coxmePredict・glmerAnova・glmerPredict・
+   glmerSummary・lmerContest)、emmeans 2 (emmprep・kenwardRoger)。セッション 55 の節の 1 の他の項目 (Croc・Ctdroc の
+   1 要因ずつ、時系列の fcstl と UNRESOLVED-ts-9・10、fn-map の BTabilities など) も残る。
+2. 以降はセッション 56 の節の 4〜5 のまま (区切りの統合、P4/P5、P6)。oracle/fuzz1351.R には Bsel・Bsw・Banova・Bsvy・
+   Cnet・Cmvpost・Baovez の 7 実験を足す (Cnet 約 39 分、Cmvpost 約 30 分 + confint・profile の手作りの分、Baovez 1 分)。
+3. P4 の候補に追加: UNRESOLVED-Cnet-1 (多腕研究がわずかに不整合なときの R の Q.inconsistency)、UNRESOLVED-Cmv-1
+   (profile の再当てはめが rho の別の局所解に落ちる: rStats.js 自身の profile が単調でない。refitAt の初期値を見直す)。
+4. **ユーザーに聞くこと**: netleague の既定 (rStats.js は "(", " to ", 2 桁、netmeta は "[", "; ", 4 桁; D0967) を
+   netmeta に合わせるか。今回は変えず、差異 DB に digits も足す案を log に書いた。
+
 ## セッション 56 の最後 (2026-12-05): tests 群 B を aovEz 以外まで、群 C の 2 実験を記録。エージェントなし
 
 作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)、HEAD `022745bd` (この節のコミットで 1 つ進む)。セッション 55 の節の
