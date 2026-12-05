@@ -109,8 +109,9 @@ function smc(S: readonly (readonly number[])[], messages: string[]): number[] {
     for (const k of kept) s += v![i]![k]! * (1 / d[k]!) * u![i]![k]!;
     return 1 - 1 / s;
   });
-  if (out.some((x) => x > 1)) addMessage(messages, "In smc, smcs > 1 were set to 1.0");
-  if (out.some((x) => x < 0)) addMessage(messages, "In smc, smcs < 0 were set to .0");
+  // (with R's final newline, as the other messages: 1.35.1 P3t, experiments/fuzz1351-tests-omega.json)
+  if (out.some((x) => x > 1)) addMessage(messages, "In smc, smcs > 1 were set to 1.0\n");
+  if (out.some((x) => x < 0)) addMessage(messages, "In smc, smcs < 0 were set to .0\n");
   return out.map((x) => (x > 1 ? 1 : x < 0 ? 0 : x));
 }
 

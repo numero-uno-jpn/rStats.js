@@ -30,9 +30,15 @@ describe("rfree1way: R's draws", () => {
     setSeed(1);
     expect(rfree1way(4, { prob: [0.2, 0.3, 0.5], delta: 1 }).y).toEqual(R.prob.y);
   });
-  it("errors", () => {
+  // 1.35.1 P3t: a group size n * strataRatio * allocRatio is truncated towards 0, as R's (experiments/
+  // check1351-p3t-fixes1.txt "rf1": n 5 with allocRatio 0.5 gives 2 rows of B; the one-factor rows of
+  // experiments/fuzz1351-tests-htestA2fw.json with alloc_ratio 0: no row of B); 1.35.0 threw for sizes that were not
+  // positive integers
+  it("errors, and truncated group sizes", () => {
     expect(() => rfree1way(0)).toThrow(/positive integer/);
-    expect(() => rfree1way(3, { allocRatio: 0.5 })).toThrow(/positive integers/);
+    expect(rfree1way(3, { allocRatio: 0.5 }).groups.filter((v) => v === "B")).toHaveLength(1);
+    expect(rfree1way(3, { allocRatio: 0 }).groups).toEqual(["Control", "Control", "Control"]);
+    expect(() => rfree1way(3, { allocRatio: -1 })).toThrow(/negative/);
   });
 });
 

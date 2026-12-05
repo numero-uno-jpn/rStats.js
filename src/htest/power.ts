@@ -460,7 +460,13 @@ export function powerAnovaTest(options: PowerAnovaTestOptions = {}): PowerAnovaT
   if (isUnknown(power)) power = powerOf(groups!, n!, betweenVar!, withinVar!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(groups)) groups = solveFor((x) => powerOf(x, n!, betweenVar!, withinVar!, sigLevel!) - target, 2, 100);
+    if (isUnknown(groups)) {
+      // (as n: with betweenVar = 0 the power does not depend on the groups; with the power exactly the level the search
+      // returned its lower end, R "f() values at end points not of opposite sign": 1.35.1 P3t,
+      // experiments/fuzz1351-tests-Bpower.json)
+      if (betweenVar === 0) throw new RangeError("'groups' cannot be determined when 'betweenVar' is 0: the power does not depend on it");
+      groups = solveFor((x) => powerOf(x, n!, betweenVar!, withinVar!, sigLevel!) - target, 2, 100);
+    }
     else if (isUnknown(n)) {
       // (with betweenVar = 0 the power does not depend on n; R and before #311: "f() values at end points not of
       // opposite sign")

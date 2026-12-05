@@ -1,0 +1,8 @@
+plain exact ERROR: invalid 'times' argument 
+blocks exact ERROR: invalid 'times' argument 
+weights exact ERROR: invalid 'times' argument 
+blocks weights exact ERROR: invalid 'times' argument 
+blocks no exact value 2.318770367 
+Error in rep(grp, times = w) : invalid 'times' argument
+Calls: free1way ... free1way.factor -> free1way -> free1way.table -> .exact
+Execution halted

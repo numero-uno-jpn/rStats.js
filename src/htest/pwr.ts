@@ -224,6 +224,17 @@ function solveEffect(f: (x: number) => number, lower: number, upper: number, pow
   return solveFor(f, lower, upper);
 }
 
+/**
+ * A sample size for a power, by solveFor on [lower, upper]; with an effect size of 0 the power does not depend on it
+ * (it is the level at every size): an error, as in power.ts (#311). pwr's uniroot stops with "f() values at end points
+ * not of opposite sign" unless the power is exactly the level, where rStats.js's search returned the lower end
+ * (pwr.p.test with h = 0, sig.level = power = 0.5: 1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.json)
+ */
+function solveSize(es: number, name: string, f: (x: number) => number, lower: number, upper: number): number {
+  if (es === 0) throw new RangeError(`the sample size cannot be determined when '${name}' is 0: the power does not depend on it`);
+  return solveFor(f, lower, upper);
+}
+
 /** The power of a t test with nu degrees of freedom and noncentrality ncp, by pwr's rejection regions */
 function tPower(nu: number, ncp: number, sig: number, alt: Alternative): number {
   if (alt === "less") return ptNcp(qt(sig, nu) as number, nu, ncp, true);
@@ -338,7 +349,7 @@ export function pwrTTest(options: PwrTTestOptions = {}): PwrTTestResult {
   if (isUnknown(power)) power = powerOf(n!, d!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(n)) n = solveFor((x) => powerOf(x, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
+    if (isUnknown(n)) n = solveSize(d!, "d", (x) => powerOf(x, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
     else if (isUnknown(d)) d = solveFor((x) => powerOf(n!, x, sigLevel!) - target, ...esInterval(alt, [1e-7, 10]));
     else sigLevel = solveFor((x) => powerOf(n!, d!, x) - target, 1e-10, 1 - 1e-10);
   }
@@ -413,8 +424,8 @@ export function pwrT2nTest(options: PwrT2nTestOptions = {}): PwrT2nTestResult {
   if (isUnknown(power)) power = powerOf(n1!, n2!, d!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(n1)) n1 = solveFor((x) => powerOf(x, n2!, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
-    else if (isUnknown(n2)) n2 = solveFor((x) => powerOf(n1!, x, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
+    if (isUnknown(n1)) n1 = solveSize(d!, "d", (x) => powerOf(x, n2!, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
+    else if (isUnknown(n2)) n2 = solveSize(d!, "d", (x) => powerOf(n1!, x, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
     else if (isUnknown(d)) d = solveFor((x) => powerOf(n1!, n2!, x, sigLevel!) - target, ...esInterval(alt, [1e-7, 10]));
     else sigLevel = solveFor((x) => powerOf(n1!, n2!, d!, x) - target, 1e-10, 1 - 1e-10);
   }
@@ -479,7 +490,7 @@ function normalTest(
   else {
     const target = power;
     if (isUnknown(es)) es = solveEffect((x) => powerOf(x, n!, sigLevel!) - target, ...esInterval(alt, [esLower, 10]), target, sigLevel!, alt === "two.sided");
-    else if (isUnknown(n)) n = solveFor((x) => powerOf(es!, x, sigLevel!) - target, nLower, 1e9);
+    else if (isUnknown(n)) n = solveSize(es!, name, (x) => powerOf(es!, x, sigLevel!) - target, nLower, 1e9);
     else sigLevel = solveFor((x) => powerOf(es!, n!, x) - target, 1e-10, 1 - 1e-10);
   }
   return { es: es!, n: n!, sigLevel: sigLevel!, power, alternative: alt };
@@ -674,8 +685,8 @@ export function pwr2p2nTest(options: Pwr2p2nTestOptions = {}): Pwr2p2nTestResult
   else {
     const target = power;
     if (isUnknown(h)) h = solveEffect((x) => powerOf(x, n1!, n2!, sigLevel!) - target, ...esInterval(alt, [1e-10, 10]), target, sigLevel!, alt === "two.sided");
-    else if (isUnknown(n1)) n1 = solveFor((x) => powerOf(h!, x, n2!, sigLevel!) - target, 2 + 1e-10, 1e9);
-    else if (isUnknown(n2)) n2 = solveFor((x) => powerOf(h!, n1!, x, sigLevel!) - target, 2 + 1e-10, 1e9);
+    else if (isUnknown(n1)) n1 = solveSize(h!, "h", (x) => powerOf(h!, x, n2!, sigLevel!) - target, 2 + 1e-10, 1e9);
+    else if (isUnknown(n2)) n2 = solveSize(h!, "h", (x) => powerOf(h!, n1!, x, sigLevel!) - target, 2 + 1e-10, 1e9);
     else sigLevel = solveFor((x) => powerOf(h!, n1!, n2!, x) - target, 1e-10, 1 - 1e-10);
   }
   return {
@@ -768,7 +779,7 @@ export function pwrRTest(options: PwrRTestOptions = {}): PwrRTestResult {
     if (alt === "less") r = -r!;
   } else {
     const target = power;
-    if (isUnknown(n)) n = solveFor((x) => powerOf(x, r!, sigLevel!) - target, 4 + 1e-10, 1e9);
+    if (isUnknown(n)) n = solveSize(r!, "r", (x) => powerOf(x, r!, sigLevel!) - target, 4 + 1e-10, 1e9);
     else if (isUnknown(r)) {
       const [lo, hi] = alt === "two.sided" ? [1e-10, 1 - 1e-10] : [-1 + 1e-10, 1 - 1e-10];
       r = solveFor((x) => powerOf(n!, x, sigLevel!) - target, lo, hi);

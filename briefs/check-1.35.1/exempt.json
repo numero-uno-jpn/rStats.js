@@ -1221,6 +1221,1310 @@
         "@optionsCombined": "no"
       },
       "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "nfactors": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@na": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@ties": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@smallN": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@scaleHuge": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@scaleTiny": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@pow2": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@offset": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@outlier": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@optionsCombined": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@constant": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "nfactors": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@na": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@ties": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@smallN": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@scaleHuge": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@scaleTiny": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@pow2": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@offset": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@outlier": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@optionsCombined": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "d": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "type": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "n": "default",
+        "d": "default"
+      },
+      "reason": "cannot be: exactly one of n, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "d": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n1": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n2": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "d": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n1": "default",
+        "n2": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n1": "default",
+        "d": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n1": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n2": "default",
+        "d": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n2": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "d": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "h": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "h": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "h": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "h": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n1": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n2": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "h": "default",
+        "n1": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "h": "default",
+        "n2": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "h": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "n1": "default",
+        "n2": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "n1": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "n2": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "h": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "h": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "h": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "d": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "d": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of d, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "d": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of d, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of d, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "r": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "n": "default",
+        "r": "default"
+      },
+      "reason": "cannot be: exactly one of n, r, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, r, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "r": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, r, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "w": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "N": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "df": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "w": "default",
+        "N": "default"
+      },
+      "reason": "cannot be: exactly one of w, N, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "w": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of w, N, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "N": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of w, N, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "k": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "f": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "k": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "k": "default",
+        "f": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "k": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "n": "default",
+        "f": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "f": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "u": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "v": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "f2": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "u": "default",
+        "v": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "u": "default",
+        "f2": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "u": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "v": "default",
+        "f2": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "v": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "f2": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "w": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "N": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "sigLevel": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "power": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "@optionsCombined": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "delta": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sd": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "type": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "strict": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "tol": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "n": "default",
+        "delta": "default"
+      },
+      "reason": "cannot be: exactly one of n, delta, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, delta, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "delta": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, delta, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "p1": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "p2": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "strict": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "tol": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "n": "default",
+        "p1": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "n": "default",
+        "p2": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "p1": "default",
+        "p2": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "p1": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "p2": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "groups": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "betweenVar": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "withinVar": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "groups": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "groups": "default",
+        "betweenVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "groups": "default",
+        "withinVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "groups": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "n": "default",
+        "betweenVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "n": "default",
+        "withinVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "betweenVar": "default",
+        "withinVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "betweenVar": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "withinVar": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
     }
   ]
 }
