@@ -599,3 +599,49 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
    rStats.js's code 1 at the same -2 logLik 30.6025523, its covariance NaN): a known cause (NEW-reg-40, separation)
    that no known covered for vcov.clm; the known now checks the separation (the stacked glm) for vcov.clm, confint.clm
    and scale_test. Then 0 outside the knowns, none stale, 57 s.
+
+## 15. glmnet's sorting continued, its fixes (10th agent, p3p, 2026-12-05; base 80b79eb4, docker p3p-*)
+
+1. The groups of glmnet and cvGlmnet in factors/regression.json set by hand to the machine's (["dfmax","lambda"]
+   added; the src changed in p3o); the arrays made again (only these two functions' rows changed) and R run again
+   (4 min). p3m's four regression tests read their cases from experiments/check1351-p3p-glmnet-p3mcases.json (the
+   old run's cases 3, 7, 35, 513) since the indices moved.
+2. cv.glmnet hung (minutes) on multinomial fits: the multinomial KKT residual ignored the limits (a binding limit
+   never met the tolerance: cases 348, 461) and the proximal gradient stalled on unequal column sizes with
+   standardize = FALSE (case 610: KKT 1e-6 for maxit passes per lambda). Fixed: the residual takes the limits (one-sided
+   at a limit; grouped columns at a limit by the step of the iteration's own map), the columns are fitted divided by
+   their root mean squares (penalties rescaled exactly), the grouped proximal map with limits solved exactly (the
+   centering of the classes was the cause of case 120's zero columns under an upper limit 0: a common shift is not
+   allowed there; bisection on the norm). cv part 96 s -> 20 s.
+3. Probes: glmnetlimits1-3 (a limit of exactly 0 keeps the path from ending by fdev, as if fdev were 0, and such a call
+   leaves its control in the session: R's bug, NEW-reg-86), glmnetprobe5 (limit messages; columns near 1e154 or
+   above, or of deviations below 1e-60, not fitted by R: NEW-reg-85; cv.glmnet's weighted cvm/cvsd formulas; R's
+   replacement of a measure a family has not, with its warning; ridge first lambda df counting 1e-36 coefficients:
+   NEW-reg-87), glmnetnoint1 (intercept = FALSE: R's penalty scale is the standard deviation about the weighted mean;
+   rStats.js used the root mean square about 0: coefficients 0.06 to 0.14 off, an ordinary use).
+4. src fixes (glmnet.ts): binomial/poisson IRLS step halving on the penalized objective (case 206: alternating, NaN
+   devRatio); limits of the wrong sign are R's errors ("Lower limits should be non-positive", "Upper limits should be
+   non-negative"); cv measures weighted (they ignored the weights); measure replacement with R's warnings
+   (gaussian/poisson "class"/"auc", multinomial "auc", was an error); multinomial mse/mae summed over the classes,
+   binomial ones over both classes (R's cvm twice rStats.js's: cases 492, 542); lambda.1se the largest lambda within
+   one SE (it was the smallest: case 751, a default call); multinomial nzero counts columns (not class entries);
+   coefficients df does not count are 0 (a -3e-16 residue reported by type "nonzero": case 744); convergence accepted
+   within the rounding of the gradient's sums (case 542: 1e5 passes per lambda); the no-intercept penalty scale.
+5. Knowns (test/fuzz1351-regression-glmnet.shared.ts), each checked by its cause: a comparison with causes taken out
+   (columns R cannot fit set to 0 for rStats.js, with R's lambdas where R took them from such a column; fdev 0 where a
+   limit is 0; R's sentinel first lambda; R's 1e-36 at a ridge path's first lambda; R's newoffset ignored), R stopping
+   short by the penalized objective (?glmnet's, written in the test; within the rounding of evaluating it; with thresh
+   1e-4 or maxit given, rStats.js's fit at thresh 1e-14 compared), R's null-model dev.ratio (2e-8), R's NaN lambdas with
+   every limit 0. fit and predict: 0 outside the knowns. cv: 46 outside (in progress).
+6. The cv.glmnet rest: R run again on chosen cases (experiments/check1351-p3p-glmnetcv2.{R,json}: "tight", thresh
+   1e-14 and R's maxit; "nl3", nlambda 3 for 2), which the knowns use to check their causes (D0538 in cv; NEW-reg-83 in
+   cv: R's master first lambda 9.9e35 lines each fold up at its own null fit); R's cv errors (NEW-reg-90); ties of
+   lambda.min; R's ridge 1e-36 counted in nzero. glmnetprobe6 gives R's values for the regression tests (the
+   multinomial nzero is the last class's df; a grouped fit with an upper limit 0 where R stops 1e-6 short, checked by
+   the objective). 11 cv cases left (report section 28); the cv comparison stays skipped.
+7. The ordinal models' 15th seed 1351015 (4991 cases, R 47 min; the 14 old seeds' 4664 cases identical): 2 outside
+   the knowns, 1 new kind: polr #568 (weightsFrac, a singular design: R's start glm warns "non-integer #successes in a
+   binomial glm!", rStats.js does not; coefficient 1.97e7 against 1.79e7) and clm #2331 (a weight of 1e8, equidistant
+   thresholds, nominal ~ x2: rStats.js's code 1 at a log-likelihood of -17548.6 against R's -86.96 at code 0: rStats.js
+   does not reach the maximum). Not sorted; the repository kept at 14 seeds (the 15-seed run is in the job's temporary
+   directory, the two cases in experiments/check1351-p3p-ordinal-seed15-cases.json).

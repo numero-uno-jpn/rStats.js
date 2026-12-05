@@ -48,7 +48,10 @@ export interface GlmnetOptions {
   nlambda?: number;
   /** Ratio of the final to initial penalty in the automatic path. */
   lambdaMinRatio?: number;
-  /** Whether predictor columns are standardized before fitting. */
+  /**
+   * Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about
+   * its weighted mean, also without an intercept (where the columns are not centered), as R.
+   */
   standardize?: boolean;
   /** Whether an unpenalized intercept is included. */
   intercept?: boolean;
@@ -58,9 +61,9 @@ export interface GlmnetOptions {
   offset?: readonly number[];
   /** Nonnegative coefficient-specific penalty multipliers. */
   penaltyFactor?: readonly number[];
-  /** Lower bounds imposed on coefficient values. */
+  /** Lower bounds imposed on coefficient values (each at most 0: R's error "Lower limits should be non-positive"). */
   lowerLimits?: number | readonly number[];
-  /** Upper bounds imposed on coefficient values. */
+  /** Upper bounds imposed on coefficient values (each at least 0: R's error "Upper limits should be non-negative"). */
   upperLimits?: number | readonly number[];
   /**
    * Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the
@@ -224,7 +227,12 @@ export interface GlmnetPredictOptions {
 export interface CvGlmnetOptions extends GlmnetOptions {
   /** Fixed fold assignment for deterministic cross-validation. */
   foldid: readonly number[];
-  /** Loss or performance measure evaluated on held-out folds. */
+  /**
+   * Loss or performance measure evaluated on held-out folds. One the family has not is replaced, with R's warning:
+   * "class" and "auc" by "mse" for gaussian and by "deviance" for poisson, "auc" by "deviance" for multinomial. The
+   * multinomial "mse" and "mae" are summed over the classes, as R; the binomial ones likewise over the two classes
+   * (twice the response's).
+   */
   typeMeasure?: "deviance" | "mse" | "mae" | "class" | "auc";
   /** Whether fold-level scores are summarized before the cross-validation mean and standard error. */
   grouped?: boolean;
@@ -241,15 +249,23 @@ export interface CvGlmnetResult {
   fit: GlmnetResult;
   /** Decreasing penalty values defining the fitted regularization path. */
   lambda: number[];
-  /** Mean cross-validated loss at each penalty value. */
+  /**
+   * Mean cross-validated loss at each penalty value, weighted by the observation weights (grouped: the folds' weighted
+   * means weighted by the folds' sums of weights), as R; the AUC is the plain mean of the folds' AUCs.
+   */
   cvm: number[];
-  /** Estimated standard error of the cross-validated loss. */
+  /**
+   * Estimated standard error of the cross-validated loss: the square root of the weighted mean of the squared
+   * deviations from `cvm` over n - 1 (grouped: over the number of folds - 1), as R.
+   */
   cvsd: number[];
   /** Upper one-standard-error bound for the cross-validated loss. */
   cvup: number[];
   /** Lower one-standard-error bound for the cross-validated loss. */
   cvlo: number[];
-  /** Number of nonzero coefficients at each penalty value. */
+  /**
+   * Number of nonzero coefficients at each penalty value (multinomial: the last class's, as R).
+   */
   nzero: number[];
   /** Penalty value minimizing the mean cross-validated loss. */
   lambdaMin: number;
@@ -260,8 +276,9 @@ export interface CvGlmnetResult {
   /** Name of the cross-validation measure used. */
   name?: string;
   /**
-   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit and of the folds'
-   * fits (a class of fewer than 8 observations), then cv.glmnet's: the change of `typeMeasure` from "auc" to
+   * R's warnings, each once, in R's order (an empty array when there are none): those of the fit, the replacement of
+   * a measure the family has not (`typeMeasure`), those of the folds' fits (a class of fewer than 8 observations),
+   * then cv.glmnet's: the change of `typeMeasure` from "auc" to
    * "deviance" when the folds have fewer than 10 observations on average, and `grouped` set to false when they have
    * fewer than 3. With a mean of 10 or more, a fold under 10 observations or with one class also changes "auc" to
    * "deviance" (`name` says so), without a warning; R computes the AUC there.
@@ -368,14 +385,22 @@ function scalarKktResidual(
   family: "gaussian" | "binomial" | "poisson", alpha: number, lambda: number,
   beta: readonly number[], intercept: boolean, penalty: readonly number[],
   lower: readonly number[], upper: readonly number[], ridgePenalty: readonly number[] = penalty,
+  rounding?: { value: number },
 ): number {
   const n = y.length, p = beta.length, gradient = new Array<number>(p).fill(0);
-  let interceptGradient = 0;
+  let interceptGradient = 0, interceptSize = 0;
+  const size = new Array<number>(p).fill(0);
   for (let i = 0; i < n; i++) {
     const residual = weights[i]! * (inverseLink(eta[i]!, family) - y[i]!) / n;
     interceptGradient += residual;
-    for (let j = 0; j < p; j++) gradient[j] = gradient[j]! + residual * x[i]![j]!;
+    interceptSize += Math.abs(residual);
+    for (let j = 0; j < p; j++) {
+      gradient[j] = gradient[j]! + residual * x[i]![j]!;
+      size[j] = size[j]! + Math.abs(residual * x[i]![j]!);
+    }
   }
+  // the rounding of the sums of the gradient (n terms of these sizes), below which the conditions cannot be met
+  if (rounding !== undefined) rounding.value = 4 * n * Number.EPSILON * Math.max(intercept ? interceptSize : 0, ...size);
   let maximum = intercept ? Math.abs(interceptGradient) : 0;
   for (let j = 0; j < p; j++) {
     const value = beta[j]!, smooth = gradient[j]! + lambda * (1 - alpha) * ridgePenalty[j]! * value;
@@ -458,7 +483,28 @@ function fitOne(
       }
       if (change <= Math.max(thresh * 0.001, Number.EPSILON * 4 * (1 + scale))) { innerConverged = true; break; }
     }
+    const oldEta = eta;
     eta = y.map((_, i) => a0 + offset[i]! + x[i]!.reduce((v, z, j) => v + z * beta[j]!, 0));
+    // A reweighting that raises the penalized objective is halved back toward the previous point until it does not
+    // (binomial and poisson: the quadratic approximation overshot on a column near 1e294 with a weight of 1e8, the
+    // coefficients alternated between two points and the deviance ratio was NaN; 1.35.1 P3, p3p,
+    // fuzz1351-regression-glmnet case 206). Convex combinations stay within the limits
+    if (family !== "gaussian") {
+      const objective = (e: readonly number[], b: readonly number[]): number => {
+        let value = loss(y, e, weights, family);
+        for (let j = 0; j < p; j++) if (b[j] !== 0) value += lambda * (alpha * penalty[j]! * Math.abs(b[j]!) + (1 - alpha) * ridgePenalty[j]! * b[j]! ** 2 / 2);
+        return value;
+      };
+      const before = objective(oldEta, oldB);
+      const newA = a0, newB = beta.slice();
+      let t = 1;
+      for (let halving = 0; halving < 60 && !(objective(eta, beta) <= before + 1e-12 * Math.max(1, Math.abs(before))); halving++) {
+        t /= 2;
+        a0 = oldA + t * (newA - oldA);
+        for (let j = 0; j < p; j++) beta[j] = oldB[j]! + t * (newB[j]! - oldB[j]!);
+        eta = y.map((_, i) => a0 + offset[i]! + x[i]!.reduce((v, z, j) => v + z * beta[j]!, 0));
+      }
+    }
     let change = Math.abs(a0 - oldA), scale = Math.abs(a0);
     for (let j = 0; j < p; j++) {
       change = Math.max(change, Math.abs(beta[j]! - oldB[j]!));
@@ -467,8 +513,11 @@ function fitOne(
     // (coefficients that are not numbers cannot converge: stop at once rather than run to maxit)
     if (Number.isNaN(change)) break;
     if (change <= thresh * (1 + scale) && innerConverged) {
-      const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, ridgePenalty);
-      if (kkt <= thresh * (1 + scale)) { converged = true; break; }
+      // (or within the rounding of the gradient's sums: a column near 1e308 standardized left a residual of 7e-10 at
+      // thresh 1e-10, and each lambda ran maxit passes; 1.35.1 P3, p3p, fuzz1351-regression-glmnet case 542)
+      const rounding = { value: 0 };
+      const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, ridgePenalty, rounding);
+      if (kkt <= Math.max(thresh * (1 + scale), rounding.value)) { converged = true; break; }
     }
   }
   const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, ridgePenalty);
@@ -526,7 +575,10 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   // column is constant, R's error (1.34.0, experiments/check134-X3b-log.md)
   const constant = Array.from({ length: p }, (_, j) => x.every(r => r[j] === x[0]![j]));
   const xScale = Array.from({ length: p }, (_, j) => {
-    const s = rootMeanSquare(x.map(r => r[j]!), xMean[j]!, w, n);
+    // (the standard deviation about the weighted mean also without an intercept, where x is not centered: R's scale,
+    // experiments/check1351-p3p-glmnetnoint1.txt; the root mean square about 0 gave coefficients 0.06 to 0.14 from R's.
+    // 1.35.1 P3, p3p)
+    const s = rootMeanSquare(x.map(r => r[j]!), intercept ? xMean[j]! : mean(x.map(r => r[j]!), w), w, n);
     if (!(s > 0)) constant[j] = true;
     return options.standardize === false || constant[j] ? 1 : s;
   });
@@ -546,7 +598,9 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   const lower = normalizeVector(options.lowerLimits, p, -Infinity);
   const upper = normalizeVector(options.upperLimits, p, Infinity);
   for (let j = 0; j < p; j++) {
-    if (lower[j]! > 0 || lower[j]! > upper[j]!) throw new RangeError("invalid coefficient limits");
+    // (R's messages: experiments/check1351-p3p-glmnetprobe5.txt (1); an upper limit below 0 was taken. 1.35.1 P3, p3p)
+    if (lower[j]! > 0) throw new RangeError("Lower limits should be non-positive");
+    if (upper[j]! < 0) throw new RangeError("Upper limits should be non-negative");
     lower[j] = lower[j]! * xScale[j]! * columnPower[j]!;
     upper[j] = upper[j]! * xScale[j]! * columnPower[j]!;
   }
@@ -621,7 +675,9 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
       break;
     }
     start = [scaled.a0, ...scaled.beta]; npasses += fit.passes;
-    const originalBeta = fit.beta.map((v, j) => v / xScale[j]!);
+    // (the coefficients df does not count are 0, as R's: a rounding residue of -3e-16 at the first lambda of an
+    // automatic path was reported by type "nonzero"; 1.35.1 P3, p3p, fuzz1351-regression-glmnet case 744)
+    const originalBeta = fit.beta.map((v, j) => activeMask[j] ? v / xScale[j]! : 0);
     let originalIntercept = fit.a0;
     if (intercept && family === "gaussian") {
       let numerator = 0, denominator = 0;
@@ -663,7 +719,7 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
 function multinomialObjective(
   x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[],
   a0: readonly number[], beta: readonly (readonly number[])[], lambda: number,
-  alpha: number, penalty: readonly number[], grouped: boolean,
+  alpha: number, penalty: readonly number[], grouped: boolean, ridgePenalty: readonly number[] = penalty,
 ): number {
   const n = y.length, p = penalty.length, kCount = a0.length;
   let value = 0;
@@ -686,21 +742,56 @@ function multinomialObjective(
       let norm = 0;
       for (let k = 0; k < kCount; k++) norm += beta[j]![k]! ** 2;
       norm = Math.sqrt(norm);
-      value += lambda * penalty[j]! * (alpha * norm + (1 - alpha) * norm * norm / 2);
+      value += lambda * (penalty[j]! * alpha * norm + ridgePenalty[j]! * (1 - alpha) * norm * norm / 2);
     } else {
       for (let k = 0; k < kCount; k++) {
         const v = beta[j]![k]!;
-        value += lambda * penalty[j]! * (alpha * Math.abs(v) + (1 - alpha) * v * v / 2);
+        value += lambda * (penalty[j]! * alpha * Math.abs(v) + (v === 0 ? 0 : ridgePenalty[j]! * (1 - alpha) * v * v / 2));
       }
     }
   }
   return value;
 }
 
+/**
+ * The proximal map of a column's classes under the grouped penalty with coefficient limits: the minimum of
+ * |b - z|^2 / 2 + shrink |b| + (ridge - 1) |b|^2 / 2 with lower <= b_k <= upper. 0 when the part of z along the
+ * directions the limits allow from 0 is within `shrink`; else b_k = clip(z_k / (ridge + shrink / v)) at the v that is
+ * |b| (bisection: |b(v)| - v falls from positive to negative). Without limits the classes are centered first, as the
+ * likelihood does not change with a common shift; with limits the shift may not be allowed (an upper limit of 0 would
+ * make every centered column 0: 1.35.1 P3, p3p, fuzz1351-regression-glmnet case 120)
+ */
+function groupProximal(z: readonly number[], shrink: number, ridge: number, lower: number, upper: number): number[] {
+  const clip = (v: number): number => Math.max(lower, Math.min(upper, v));
+  if (!Number.isFinite(lower) && !Number.isFinite(upper)) {
+    let center = 0; for (const v of z) center += v; center /= z.length;
+    const projected = z.map(v => v - center);
+    let norm = 0; for (const v of projected) norm += v * v; norm = Math.sqrt(norm);
+    const factor = norm > 0 ? Math.max(0, 1 - shrink / norm) / ridge : 0;
+    return projected.map(v => v * factor);
+  }
+  if (!(shrink > 0)) return z.map(v => clip(v / ridge));
+  let allowed = 0;
+  for (const v of z) {
+    const d = lower < 0 && upper > 0 ? v : upper > 0 ? Math.max(v, 0) : lower < 0 ? Math.min(v, 0) : 0;
+    allowed += d * d;
+  }
+  if (Math.sqrt(allowed) <= shrink) return z.map(() => 0);
+  const at = (v: number): number[] => z.map(e => clip(e / (ridge + shrink / v)));
+  const norm = (b: readonly number[]): number => Math.sqrt(b.reduce((a, e) => a + e * e, 0));
+  let lo = 0, hi = norm(z.map(e => clip(e / ridge)));
+  for (let it = 0; it < 200 && hi - lo > 1e-15 * hi; it++) {
+    const mid = (lo + hi) / 2;
+    if (norm(at(mid)) > mid) lo = mid; else hi = mid;
+  }
+  return at(hi);
+}
+
 function multinomialKktResidual(
   x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[],
   a0: readonly number[], beta: readonly (readonly number[])[], lambda: number,
   alpha: number, penalty: readonly number[], grouped: boolean, intercept: boolean,
+  lower: readonly number[], upper: readonly number[], ridgePenalty: readonly number[] = penalty,
 ): number {
   const n = y.length, p = penalty.length, kCount = a0.length;
   const gradA = new Array<number>(kCount).fill(0);
@@ -722,7 +813,23 @@ function multinomialKktResidual(
   let maximum = 0;
   if (intercept) for (const value of gradA) maximum = Math.max(maximum, Math.abs(value));
   for (let j = 0; j < p; j++) {
-    const l1 = lambda * alpha * penalty[j]!, ridge = lambda * (1 - alpha) * penalty[j]!;
+    const l1 = lambda * alpha * penalty[j]!, ridge = lambda * (1 - alpha) * ridgePenalty[j]!;
+    // (the coefficient limits as in scalarKktResidual: a coefficient at a limit within 1e-12 (relative to the width
+    // between the limits below 1) violates the conditions only by a gradient pointing past the limit. They were left
+    // out, so that a fit with a limit that binds never met its tolerance and ran maxit passes per lambda (minutes for
+    // cv.glmnet; 1.35.1 P3, p3p, fuzz1351-regression-glmnet cases 348, 461 and 610))
+    const width = upper[j]! - lower[j]!, near = Number.isFinite(width) ? 1e-12 * Math.min(1, width) : 1e-12;
+    const atLower = beta[j]!.map(v => v <= lower[j]! + near), atUpper = beta[j]!.map(v => v >= upper[j]! - near);
+    if (lower[j] === upper[j]) continue;
+    if (grouped && beta[j]!.some((_, k) => atLower[k] || atUpper[k])) {
+      // a group at a limit: the step of the iteration's own map (a gradient step and the proximal map) at a unit step,
+      // which is 0 exactly at its fixed point
+      const next = groupProximal(beta[j]!.map((v, k) => v - gradB[j]![k]!), l1, 1 + ridge, lower[j]!, upper[j]!);
+      let residualNorm = 0;
+      for (let k = 0; k < kCount; k++) residualNorm += (beta[j]![k]! - next[k]!) ** 2;
+      maximum = Math.max(maximum, Math.sqrt(residualNorm));
+      continue;
+    }
     if (grouped) {
       let norm = 0, gradientNorm = 0, residualNorm = 0;
       for (let k = 0; k < kCount; k++) norm += beta[j]![k]! ** 2;
@@ -740,7 +847,10 @@ function multinomialKktResidual(
     } else {
       for (let k = 0; k < kCount; k++) {
         const value = beta[j]![k]!, smooth = gradB[j]![k]! + ridge * value;
-        const residual = value > 0 ? Math.abs(smooth + l1)
+        const residual = atLower[k] && atUpper[k] ? 0
+          : atLower[k] ? Math.max(0, -(smooth + (value < 0 ? -l1 : l1)))
+          : atUpper[k] ? Math.max(0, smooth + (value > 0 ? l1 : -l1))
+          : value > 0 ? Math.abs(smooth + l1)
           : value < 0 ? Math.abs(smooth - l1) : Math.max(0, Math.abs(smooth) - l1);
         maximum = Math.max(maximum, residual);
       }
@@ -754,6 +864,7 @@ function fitMultinomialOne(
   startA: readonly number[], startB: readonly (readonly number[])[], lambda: number,
   alpha: number, penalty: readonly number[], grouped: boolean,
   lower: readonly number[], upper: readonly number[], maxit: number, thresh: number, intercept: boolean,
+  ridgePenalty: readonly number[] = penalty,
 ): { a0: number[]; beta: number[][]; eta: number[][]; passes: number; converged: boolean; kkt: number } {
   const n = y.length, p = penalty.length, kCount = startA.length;
   let a0 = Array.from(startA), beta = startB.map(row => Array.from(row));
@@ -763,7 +874,7 @@ function fitMultinomialOne(
     for (let j = 0; j < p; j++) out += row[j]! * beta[j]![k]!;
     return out;
   }));
-  let current = multinomialObjective(x, y, weights, a0, beta, lambda, alpha, penalty, grouped);
+  let current = multinomialObjective(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, ridgePenalty);
   let step = 2 / (p + 1), converged = false, passes = 0;
   const gradientAt = (a: readonly number[], b: readonly (readonly number[])[]) => {
     const gradA = new Array<number>(kCount).fill(0);
@@ -797,14 +908,8 @@ function fitMultinomialOne(
       candidateB = extrapB.map((row, j) => {
         const z = row.map((v, k) => v - step * gradients.gradB[j]![k]!);
         const penaltyWeight = step * lambda * alpha * penalty[j]!;
-        const ridge = 1 + step * lambda * (1 - alpha) * penalty[j]!;
-        if (grouped) {
-          let center = 0; for (const v of z) center += v; center /= kCount;
-          const projected = z.map(v => v - center);
-          let norm = 0; for (const v of projected) norm += v * v; norm = Math.sqrt(norm);
-          const shrink = norm > 0 ? Math.max(0, 1 - penaltyWeight / norm) / ridge : 0;
-          return projected.map(v => Math.max(lower[j]!, Math.min(upper[j]!, v * shrink)));
-        }
+        const ridge = 1 + step * lambda * (1 - alpha) * ridgePenalty[j]!;
+        if (grouped) return groupProximal(z, penaltyWeight, ridge, lower[j]!, upper[j]!);
         return z.map(value => Math.max(lower[j]!, Math.min(upper[j]!,
           soft(value, penaltyWeight) / ridge)));
       });
@@ -813,7 +918,7 @@ function fitMultinomialOne(
         for (let j = 0; j < p; j++) out += row[j]! * candidateB[j]![k]!;
         return out;
       }));
-      candidateObjective = multinomialObjective(x, y, weights, candidateA, candidateB, lambda, alpha, penalty, grouped);
+      candidateObjective = multinomialObjective(x, y, weights, candidateA, candidateB, lambda, alpha, penalty, grouped, ridgePenalty);
       if (Number.isFinite(candidateObjective) && candidateObjective <= current + 1e-13) {
         accepted = true;
         break;
@@ -828,7 +933,7 @@ function fitMultinomialOne(
       let scale = 1;
       for (const value of a0) scale = Math.max(scale, Math.abs(value));
       for (const row of beta) for (const value of row) scale = Math.max(scale, Math.abs(value));
-      const residual = multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept);
+      const residual = multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, ridgePenalty);
       if (residual <= thresh * (1 + scale)) converged = true;
       break;
     }
@@ -848,10 +953,10 @@ function fitMultinomialOne(
       change = Math.max(change, Math.abs(beta[j]![k]! - oldB[j]![k]!));
       scale = Math.max(scale, Math.abs(beta[j]![k]!));
     }
-    const kkt = multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept);
+    const kkt = multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, ridgePenalty);
     if (kkt <= thresh * (1 + scale)) { converged = true; break; }
   }
-  const kkt = multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept);
+  const kkt = multinomialKktResidual(x, y, weights, a0, beta, lambda, alpha, penalty, grouped, intercept, lower, upper, ridgePenalty);
   return { a0, beta, eta, passes, converged, kkt };
 }
 
@@ -877,22 +982,35 @@ function glmnetMultinomial(
   const w = weights.map(v => v * n / sum(weights));
   const penaltyRaw = normalizeVector(options.penaltyFactor, p, 1);
   if (penaltyRaw.some(v => !(v >= 0) || !Number.isFinite(v)) || sum(penaltyRaw) <= 0) throw new RangeError("invalid penalty.factor");
-  const penalty = penaltyRaw.map(v => v * p / sum(penaltyRaw));
+  const penaltyGiven = penaltyRaw.map(v => v * p / sum(penaltyRaw));
   const xMean = Array.from({ length: p }, (_, j) => intercept ? mean(x.map(row => row[j]!), w) : 0);
   // a constant column has the coefficient 0, as in glmnetScalar
   const constant = Array.from({ length: p }, (_, j) => x.every(r => r[j] === x[0]![j]));
+  // the standardization's scale: about the weighted mean also without an intercept, as glmnetScalar
   const xScale = Array.from({ length: p }, (_, j) => {
-    const scale = rootMeanSquare(x.map(r => r[j]!), xMean[j]!, w, n);
+    const scale = rootMeanSquare(x.map(r => r[j]!), intercept ? xMean[j]! : mean(x.map(r => r[j]!), w), w, n);
     if (!(scale > 0)) constant[j] = true;
-    return options.standardize === false || constant[j] ? 1 : scale;
+    return options.standardize === false || constant[j] || !Number.isFinite(scale) ? 1 : scale;
   });
   if (constant.every(Boolean)) throw new RangeError(ALL_CONSTANT);
-  const xs = x.map(row => row.map((v, j) => constant[j] ? 0 : (v - xMean[j]!) / xScale[j]!));
+  // The columns are fitted divided by their root mean squares about the centre taken out (0 without an intercept),
+  // exactly, their coefficients times them: the lasso part of the penalty divided by it over the standardization's
+  // scale and the ridge part by its square, the limits times it (the proximal gradient iteration is slow on columns
+  // of unequal sizes: with standardize = FALSE a column with an outlier stalled at a KKT residual of 1e-6 for maxit
+  // passes per lambda, minutes for cv.glmnet, case 610; without an intercept a column near 1e8 of standard deviation 1
+  // did not move from 0, case 241; 1.35.1 P3, p3p, fuzz1351-regression-glmnet)
+  const fitScale = Array.from({ length: p }, (_, j) => {
+    const scale = constant[j] ? 1 : rootMeanSquare(x.map(r => r[j]!), xMean[j]!, w, n);
+    return scale > 0 && Number.isFinite(scale) ? scale : 1;
+  });
+  const xs = x.map(row => row.map((v, j) => constant[j] ? 0 : (v - xMean[j]!) / fitScale[j]!));
+  const penalty = penaltyGiven.map((v, j) => v * xScale[j]! / fitScale[j]!);
+  const ridgePenalty = penaltyGiven.map((v, j) => Math.min(Number.MAX_VALUE, v * (xScale[j]! / fitScale[j]!) ** 2));
   const classWeight = classes.map((_, k) => y.reduce((v, cls, i) => v + (cls === k ? w[i]! : 0), 0));
   const initialA = classWeight.map(v => Math.log(Math.max(v / n, 1e-15)));
   let center = 0; for (const v of initialA) center += v; center /= kCount;
   const aNull = intercept ? initialA.map(v => v - center) : new Array<number>(kCount).fill(0);
-  const nullDev = 2 * multinomialObjective(xs, y, w, aNull, xs[0]!.map(() => new Array<number>(kCount).fill(0)), 0, alpha, penalty, grouped);
+  const nullDev = 2 * multinomialObjective(xs, y, w, aNull, xs[0]!.map(() => new Array<number>(kCount).fill(0)), 0, alpha, penalty, grouped, ridgePenalty);
   const gradient = Array.from({ length: p }, () => new Array<number>(kCount).fill(0));
   let nullDenominator = 0; for (const v of aNull) nullDenominator += Math.exp(v);
   for (let i = 0; i < n; i++) {
@@ -921,8 +1039,9 @@ function glmnetMultinomial(
   if (!lambdas.length || lambdas.some((v, i) => !(v > 0) || (i > 0 && v > lambdas[i - 1]!))) throw new RangeError("lambda must be a decreasing positive sequence");
   const lower = normalizeVector(options.lowerLimits, p, -Infinity), upper = normalizeVector(options.upperLimits, p, Infinity);
   for (let j = 0; j < p; j++) {
-    if (lower[j]! > 0 || lower[j]! > upper[j]!) throw new RangeError("invalid coefficient limits");
-    lower[j] = lower[j]! * xScale[j]!; upper[j] = upper[j]! * xScale[j]!;
+    if (lower[j]! > 0) throw new RangeError("Lower limits should be non-positive");
+    if (upper[j]! < 0) throw new RangeError("Upper limits should be non-negative");
+    lower[j] = lower[j]! * fitScale[j]!; upper[j] = upper[j]! * fitScale[j]!;
   }
   const maxit = options.maxit ?? 100000, thresh = options.thresh ?? 1e-7;
   const fdev = options.fdev ?? 1e-5, devmax = options.devmax ?? 0.999;
@@ -935,7 +1054,7 @@ function glmnetMultinomial(
   let pastPmax: string | undefined;
   const dfmax = options.dfmax ?? p + 1, pmax = options.pmax ?? p;
   for (const [m, lambda] of lambdas.entries()) {
-    const fit = fitMultinomialOne(xs, y, w, startA, startB, lambda, alpha, penalty, grouped, lower, upper, maxit, thresh, intercept);
+    const fit = fitMultinomialOne(xs, y, w, startA, startB, lambda, alpha, penalty, grouped, lower, upper, maxit, thresh, intercept, ridgePenalty);
     const classDf = new Array<number>(kCount).fill(0);
     for (let j = 0; j < p; j++) for (let k = 0; k < kCount; k++) if (fit.beta[j]![k] !== 0) { classDf[k] = classDf[k]! + 1; everActive.add(j); }
     if (everActive.size > pmax) {
@@ -944,7 +1063,7 @@ function glmnetMultinomial(
     }
     startA = fit.a0.slice(); startB = fit.beta.map(row => row.slice()); npasses += fit.passes;
     const originalByClass = classes.map((_, k) => {
-      const row = fit.beta.map((v, j) => v[k]! / xScale[j]!);
+      const row = fit.beta.map((v, j) => v[k]! / fitScale[j]!);
       let interceptValue = fit.a0[k]!;
       if (intercept) for (let j = 0; j < p; j++) interceptValue -= xMean[j]! * row[j]!;
       return [interceptValue, ...row];
@@ -952,7 +1071,7 @@ function glmnetMultinomial(
     for (let k = 0; k < kCount; k++) a0[k]!.push(originalByClass[k]![0]!);
     for (let k = 0; k < kCount; k++) for (let j = 0; j < p; j++) betaByClass[classes[k]!]![j]!.push(originalByClass[k]![j + 1]!);
     for (let k = 0; k < kCount; k++) dfmat[k]!.push(classDf[k]!);
-    const fittedDev = 2 * multinomialObjective(xs, y, w, fit.a0, fit.beta, 0, alpha, penalty, grouped);
+    const fittedDev = 2 * multinomialObjective(xs, y, w, fit.a0, fit.beta, 0, alpha, penalty, grouped, ridgePenalty);
     const currentDevRatio = nullDev === 0 ? 0 : 1 - fittedDev / nullDev;
     const previousDevRatio = devRatio.length ? devRatio[devRatio.length - 1]! : undefined;
     devRatio.push(currentDevRatio);
@@ -1137,6 +1256,13 @@ function cvGlmnetMultinomial(
   const fit = glmnetMultinomial(x, y, options), classes = fit.model.classes;
   // the warnings of the fit, of the folds' fits, then of the cross-validation (R's order)
   const warnings: string[] = fit.warnings.slice();
+  // "auc": R's warning (after the fit's, before the folds') and the deviance instead (1.35.1 P3, p3p: an error;
+  // experiments/check1351-p3p-glmnetprobe5.txt (5))
+  let measure = options.typeMeasure ?? "deviance";
+  if (measure === "auc") {
+    warnings.push("Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead");
+    measure = "deviance";
+  }
   const foldFits: Array<{ test: number[]; fit: GlmnetMultinomialResult }> = [];
   let commonLength = fit.lambda.length;
   for (const fold of folds) {
@@ -1158,9 +1284,7 @@ function cvGlmnetMultinomial(
     for (let i = 0; i < foldFit.test.length; i++) for (let k = 0; k < lambda.length; k++)
       predictions[foldFit.test[i]!]![k] = pred[k]![i]!.slice();
   }
-  const measure = options.typeMeasure ?? "deviance";
   let grouped = options.grouped ?? true;
-  if (measure === "auc") throw new RangeError("AUC cross-validation is not defined for multinomial responses");
   if (grouped && y.length / folds.length < 3) {
     warnings.push(GROUPED_ENFORCED);
     grouped = false;
@@ -1177,27 +1301,44 @@ function cvGlmnetMultinomial(
         const d = probs[k]! - (k === observed ? 1 : 0);
         total += measure === "mae" ? Math.abs(d) : d * d;
       }
-      return total / probs.length;
+      // (summed over the classes, as R: 1.35.1 P3, p3p, the mean over them was R's divided by the number of classes in
+      // fuzz1351-regression-glmnet, e.g. case 461)
+      return total;
     }
     return -2 * Math.log(Math.max(1e-15, probs[observed]!));
   };
+  // weighted by the observation weights, as the other families (cvGlmnet below)
+  const caseWeights = options.weights === undefined ? y.map(() => 1) : Array.from(options.weights);
+  const weightedMean = (values: readonly number[], weights: readonly number[]): number => {
+    let total = 0, wsum = 0;
+    for (let i = 0; i < values.length; i++) { total += weights[i]! * values[i]!; wsum += weights[i]!; }
+    return total / wsum;
+  };
   const foldRows = folds.map(fold => y.map((_, i) => i).filter(i => foldid[i] === fold));
-  const foldScores = lambda.map((_, k) => foldRows.map(rows => sum(rows.map(i => observationLoss(i, k))) / rows.length));
-  const cvm = lambda.map((_, k) => grouped
-    ? sum(foldScores[k]!)/folds.length
-    : sum(y.map((_, i) => observationLoss(i, k))) / y.length);
-  const cvsd = lambda.map((_, k) => {
+  const foldWeights = foldRows.map(rows => sum(rows.map(i => caseWeights[i]!)));
+  const cvm: number[] = [], cvsd: number[] = [];
+  for (let k = 0; k < lambda.length; k++) {
     if (grouped) {
-      const m = cvm[k]!;
-      return Math.sqrt(sum(foldScores[k]!.map(v => (v - m) ** 2)) / (folds.length - 1) / folds.length);
+      const values = foldRows.map(rows => weightedMean(rows.map(i => observationLoss(i, k)), rows.map(i => caseWeights[i]!)));
+      const m = weightedMean(values, foldWeights);
+      cvm.push(m);
+      cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), foldWeights) / (folds.length - 1)));
+    } else {
+      const values = y.map((_, i) => observationLoss(i, k));
+      const m = weightedMean(values, caseWeights);
+      cvm.push(m);
+      cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), caseWeights) / (values.length - 1)));
     }
-    const vals = y.map((_, i) => observationLoss(i, k)), m = sum(vals) / vals.length;
-    return Math.sqrt(sum(vals.map(v => (v - m) ** 2)) / (vals.length - 1) / vals.length);
-  });
+  }
   let min = 0; for (let k = 1; k < cvm.length; k++) if (cvm[k]! < cvm[min]!) min = k;
   const cutoff = cvm[min]! + cvsd[min]!;
-  let one = min; for (let k = 0; k < lambda.length; k++) if (cvm[k]! <= cutoff) one = k;
-  const nzero = lambda.map((_, k) => fit.dfmat.reduce((v, row) => v + row[k]!, 0));
+  // the largest lambda within one standard error of the minimum (?cv.glmnet; 1.35.1 P3, p3p: it was the smallest, e.g.
+  // fuzz1351-regression-glmnet case 751, R's lambda.1se 0.137 against 0.0084)
+  let one = min; for (let k = lambda.length - 1; k >= 0; k--) if (cvm[k]! <= cutoff) one = k;
+  // (the last class's count of nonzero coefficients, as R's: 1.35.1 P3, p3p, experiments/check1351-p3p-glmnetprobe6.txt
+  // m_mae: R's 0 1 1 1 2 is the last class's of the counts 0 1 1 2 2, 0 0 0 0 0, 0 1 1 1 2; the sum over the classes
+  // was 3 against R's 1 in fuzz1351-regression-glmnet case 437)
+  const nzero = lambda.map((_, k) => fit.dfmat[fit.dfmat.length - 1]![k]!);
   return { fit, lambda, cvm, cvsd, cvup: cvm.map((v, i) => v + cvsd[i]!),
     cvlo: cvm.map((v, i) => v - cvsd[i]!), nzero, lambdaMin: lambda[min]!, lambda1se: lambda[one]!, foldid,
     name: measure, warnings, ...(options.keep ? { fitPreval: predictions } : {}) };
@@ -1224,9 +1365,19 @@ export function cvGlmnet(
   if (!options.foldid || options.foldid.length !== numericY.length) throw new RangeError("foldid is required and must match y");
   const foldid = Array.from(options.foldid), folds = Array.from(new Set(foldid)).sort((a,b)=>a-b);
   if (folds.length < 3) throw new RangeError("at least three folds are required");
-  const fit = glmnetScalar(x, numericY, options), measures: number[][] = [];
+  const fit = glmnetScalar(x, numericY, options);
   // the warnings of the fit, of the folds' fits, then of the cross-validation (R's order)
   const warnings: string[] = fit.warnings.slice();
+  // a measure the family has not: R's warning (after the fit's, before the folds') and its measure instead (1.35.1 P3,
+  // p3p: "class" and "auc" were computed for gaussian and poisson fits; experiments/check1351-p3p-glmnetprobe5.txt (5))
+  let measure = options.typeMeasure ?? (fit.family === "gaussian" ? "mse" : "deviance");
+  if (fit.family === "gaussian" && !["mse", "deviance", "mae"].includes(measure)) {
+    warnings.push("Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead");
+    measure = "mse";
+  } else if (fit.family === "poisson" && !["deviance", "mse", "mae"].includes(measure)) {
+    warnings.push("Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead");
+    measure = "deviance";
+  }
   const foldFits: Array<{ test: number[]; fit: GlmnetScalarResult }> = [];
   let commonLength = fit.lambda.length;
   for (const fold of folds) {
@@ -1248,7 +1399,6 @@ export function cvGlmnet(
     for(let i=0;i<foldFit.test.length;i++) for(let k=0;k<lambda.length;k++) predictions[foldFit.test[i]!]![k]=pred[k]![i]!;
   }
   let grouped=options.grouped??true;
-  let measure = options.typeMeasure ?? (fit.family === "gaussian" ? "mse" : "deviance");
   const foldScores = folds.map(fold => numericY.map((_,i)=>i).filter(i=>foldid[i]===fold));
   // cv.glmnet's change of measure: fewer than 10 observations per fold on average (R's text; experiments/
   // check134-C2-glmnet.json: folds of 8, and 59 observations in 6 folds, warn; unequal folds of mean 15 do not)
@@ -1265,57 +1415,68 @@ export function cvGlmnet(
     warnings.push(GROUPED_ENFORCED);
     grouped = false;
   }
-  const score = (indices: readonly number[], k: number): number => {
-    if (measure === "auc") {
-      let concordant = 0, ties = 0, pairs = 0;
-      for (const i of indices) if (numericY[i]! >= 0.5) for (const j of indices) if (numericY[j]! < 0.5) {
-        pairs++;
-        if (predictions[i]![k]! > predictions[j]![k]!) concordant++;
-        else if (predictions[i]![k] === predictions[j]![k]) ties++;
-      }
-      return pairs === 0 ? NaN : 1 - (concordant + ties / 2) / pairs;
+  // the loss of an observation at the k-th lambda
+  // (binomial "mse" and "mae" over both classes, the response and 1 - it, as R: twice the one class's; 1.35.1 P3,
+  // p3p, R's cvm twice rStats.js's in fuzz1351-regression-glmnet cases 492 and 542)
+  const classes = fit.family === "binomial" && (measure === "mse" || measure === "mae") ? 2 : 1;
+  const loss = (i: number, k: number): number => {
+    const observed = numericY[i]!, predicted = predictions[i]![k]!;
+    if (measure === "mae") return classes * Math.abs(predicted - observed);
+    if (measure === "class") return (predicted >= 0.5) === (observed >= 0.5) ? 0 : 1;
+    if (measure === "deviance" && fit.family === "binomial") {
+      const mu = Math.max(1e-15, Math.min(1 - 1e-15, predicted));
+      return 2 * ((observed > 0 ? observed * Math.log(observed / mu) : 0) + (observed < 1 ? (1 - observed) * Math.log((1 - observed) / (1 - mu)) : 0));
     }
-    let total = 0;
-    for (const i of indices) {
-      const observed = numericY[i]!, predicted = predictions[i]![k]!;
-      if (measure === "mae") total += Math.abs(predicted - observed);
-      else if (measure === "class") total += (predicted >= 0.5) === (observed >= 0.5) ? 0 : 1;
-      else if (measure === "deviance" && fit.family !== "gaussian") {
-        const mu = Math.max(1e-15, Math.min(fit.family === "binomial" ? 1 - 1e-15 : Infinity, predicted));
-        if (fit.family === "binomial") {
-          total += 2 * ((observed > 0 ? observed * Math.log(observed / mu) : 0) +
-            (observed < 1 ? (1 - observed) * Math.log((1 - observed) / (1 - mu)) : 0));
-        } else total += 2 * (observed === 0 ? mu : observed * Math.log(observed / mu) - (observed - mu));
-      } else total += (predicted - observed) ** 2;
+    if (measure === "deviance" && fit.family === "poisson") {
+      const mu = Math.max(1e-15, predicted);
+      return 2 * (observed === 0 ? mu : observed * Math.log(observed / mu) - (observed - mu));
     }
-    return total / indices.length;
+    return classes * (predicted - observed) ** 2;
   };
-  for (let k=0;k<lambda.length;k++) measures.push(foldScores.map(indices=>score(indices,k)));
-  const cvm=lambda.map((_,k)=>grouped
-    ? sum(measures[k]!)/folds.length
-    : score(numericY.map((_,i)=>i),k));
-  const cvsd=lambda.map((_,k)=>{
-    if(grouped){const m=cvm[k]!;return Math.sqrt(sum(measures[k]!.map(v=>(v-m)**2))/(folds.length-1)/folds.length);}
-    const vals=numericY.map((_,i)=> {
-      const observed=numericY[i]!, predicted=predictions[i]![k]!;
-      if(measure==="mae") return Math.abs(predicted-observed);
-      if(measure==="class") return (predicted>=0.5)===(observed>=0.5)?0:1;
-      if(measure==="deviance" && fit.family === "binomial") {
-        const mu=Math.max(1e-15,Math.min(1-1e-15,predicted));
-        return 2*((observed>0?observed*Math.log(observed/mu):0)+(observed<1?(1-observed)*Math.log((1-observed)/(1-mu)):0));
-      }
-      if(measure==="deviance" && fit.family === "poisson") {
-        const mu=Math.max(1e-15,predicted);
-        return 2*(observed===0?mu:observed*Math.log(observed/mu)-(observed-mu));
-      }
-      return (predicted-observed)**2;
-    });
-    const m=sum(vals)/vals.length;
-    return Math.sqrt(sum(vals.map(v=>(v-m)**2))/(vals.length-1)/vals.length);
-  });
+  const auc = (indices: readonly number[], k: number): number => {
+    let concordant = 0, ties = 0, pairs = 0;
+    for (const i of indices) if (numericY[i]! >= 0.5) for (const j of indices) if (numericY[j]! < 0.5) {
+      pairs++;
+      if (predictions[i]![k]! > predictions[j]![k]!) concordant++;
+      else if (predictions[i]![k] === predictions[j]![k]) ties++;
+    }
+    return pairs === 0 ? NaN : 1 - (concordant + ties / 2) / pairs;
+  };
+  // The measures weighted by the observation weights, as R (1.35.1 P3, p3p: they were unweighted;
+  // experiments/check1351-p3p-glmnetprobe5.txt (3) gives R's cvm and cvsd as these formulas): ungrouped, the weighted
+  // mean of the losses and sqrt(weighted mean of the squared deviations / (n - 1)); grouped, the folds' weighted mean
+  // losses combined with the folds' sums of weights as weights, sqrt(... / (folds - 1)). The AUC as before (each fold's,
+  // their plain mean)
+  const caseWeights = options.weights === undefined ? numericY.map(() => 1) : Array.from(options.weights);
+  const weightedMean = (values: readonly number[], weights: readonly number[]): number => {
+    let total = 0, wsum = 0;
+    for (let i = 0; i < values.length; i++) { total += weights[i]! * values[i]!; wsum += weights[i]!; }
+    return total / wsum;
+  };
+  const cvm: number[] = [], cvsd: number[] = [];
+  for (let k = 0; k < lambda.length; k++) {
+    if (measure === "auc") {
+      const values = foldScores.map(indices => auc(indices, k));
+      const m = sum(values) / folds.length;
+      cvm.push(m);
+      cvsd.push(Math.sqrt(sum(values.map(v => (v - m) ** 2)) / (folds.length - 1) / folds.length));
+    } else if (grouped) {
+      const values = foldScores.map(indices => weightedMean(indices.map(i => loss(i, k)), indices.map(i => caseWeights[i]!)));
+      const foldWeights = foldScores.map(indices => sum(indices.map(i => caseWeights[i]!)));
+      const m = weightedMean(values, foldWeights);
+      cvm.push(m);
+      cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), foldWeights) / (folds.length - 1)));
+    } else {
+      const values = numericY.map((_, i) => loss(i, k));
+      const m = weightedMean(values, caseWeights);
+      cvm.push(m);
+      cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), caseWeights) / (values.length - 1)));
+    }
+  }
   let min=0;for(let k=1;k<cvm.length;k++)if(cvm[k]!<cvm[min]!)min=k;
   const cutoff=cvm[min]!+cvsd[min]!;
-  let one=min;for(let k=0;k<lambda.length;k++)if(cvm[k]!<=cutoff)one=k;
+  // (the largest lambda within one standard error of the minimum, as cvGlmnetMultinomial)
+  let one=min;for(let k=lambda.length-1;k>=0;k--)if(cvm[k]!<=cutoff)one=k;
   return reported("cvGlmnet", {fit,lambda,cvm,cvsd,cvup:cvm.map((v,i)=>v+cvsd[i]!),cvlo:cvm.map((v,i)=>v-cvsd[i]!),
     nzero:fit.df.slice(0, lambda.length),lambdaMin:lambda[min]!,lambda1se:lambda[one]!,foldid,name:measure,warnings,
     ...(options.keep?{fitPreval:predictions}:{})});

@@ -4,6 +4,7 @@
 // every lambda to its optimum: oracle/glmnet-behaviour.md, choice 1). The calls and the known differences of the test
 // files of the experiment, split to stay under the test timeout (1.35.1 P3, p3o): fuzz1351-regression-glmnet.test.ts
 // (glmnet, and the check of the split), -cv.test.ts (cv.glmnet) and -predict.test.ts (coef and predict).
+import { readFileSync } from "node:fs";
 import { cvGlmnet, glmnet, glmnetCoef, glmnetPredict, type GlmnetResult } from "../src/entries/regression.js";
 import { camelOptions, checkFuzzPart, nums, type FuzzCall, type FuzzCase, type FuzzPart, type KnownFuzz } from "./helpers/fuzz.js";
 
@@ -50,13 +51,15 @@ function fitFields(f: GlmnetResult): Fields {
 
 export const CALLS: Record<string, FuzzCall> = {
   glmnet: {
-    call: (i, o) => fitFields(glmnet(xOf(i), yOf(i) as number[], glmOptions(o))),
+    // (thresh at its default as R's in the experiment, 1e-14: rStats.js's default 1e-7 is a KKT tolerance that left
+    // cvm 1e-6 from R's; 1.35.1 P3, p3p)
+    call: (i, o) => fitFields(glmnet(xOf(i), yOf(i) as number[], { thresh: 1e-14, ...glmOptions(o) })),
     normTol: 1e-6,
   },
   "cv.glmnet": {
     call: (i, o) => {
       // (foldid at its default: R's own draw, recorded as the input's rfoldid; rStats.js requires foldid)
-      const opts = glmOptions(o);
+      const opts = { thresh: 1e-14, ...glmOptions(o) };
       if (opts.foldid === undefined && i.rfoldid !== undefined) opts.foldid = nums(i.rfoldid);
       const cv = cvGlmnet(xOf(i), yOf(i) as number[], opts);
       return { lambda: cv.lambda, cvm: cv.cvm, cvsd: cv.cvsd, nzero: cv.nzero, lambdaMin: cv.lambdaMin, lambda1se: cv.lambda1se, name: measureLabel(String(o.family ?? "gaussian"), cv.name), warnings: cv.warnings };
@@ -121,13 +124,22 @@ const OPTION_CHECKS: [RegExp, (c: FuzzCase) => boolean][] = [
 ];
 const yValues = (c: FuzzCase): number[] => nums(c.input.y);
 
-/** rStats.js's fields of a case (undefined when it throws) */
+/** rStats.js's fields of a case (undefined when it throws; each input and options once) */
+const fieldsCache = new Map<string, Fields | undefined>();
 function jsFields(c: FuzzCase): Fields | undefined {
-  try {
-    return CALLS[c.fn]!.call(c.input, camelOptions(c.opts, CALLS[c.fn]!.keepStrings)) as Fields;
-  } catch {
-    return undefined;
+  const key = JSON.stringify([c.fn, c.input, c.opts]);
+  if (!fieldsCache.has(key)) {
+    let out: Fields | undefined;
+    try {
+      out = CALLS[c.fn]!.call(c.input, camelOptions(c.opts, CALLS[c.fn]!.keepStrings)) as Fields;
+    } catch {
+      out = undefined;
+    }
+    fieldsCache.set(key, out);
   }
+  const out = fieldsCache.get(key);
+  // (a copy: the callers change fields)
+  return out === undefined ? undefined : { ...out };
 }
 /**
  * rStats.js's fields agree with R's record `r` as the comparison takes them (numbers within 1e-6 of the field's
@@ -169,6 +181,337 @@ function rLambdaSentinel(c: FuzzCase): boolean {
   }
   const { warnings: _w, ...rest } = fixed;
   return agreesNormwise(js, rest, c.r.warnings, (js.warnings as string[] | undefined) ?? []);
+}
+
+/**
+ * The columns of x that R cannot fit (1.35.1 P3, p3p; experiments/check1351-p3p-glmnetprobe5.txt (2): x1 times s on
+ * one data set): a column of values near 1e154 or larger, whose sums of squares overflow, R gives the coefficient 0 at
+ * every lambda (standardized or not); a column of deviations below 1e-60 (a variance below 1e-120) R gives the
+ * coefficient 0 or its stand-in for an infinite limit, 9.9e35 (standardized; at 1e-200 and below 0, where the squares
+ * underflow), where rStats.js fits the column by its size (its standardized fit does not depend on the column's units)
+ */
+function extremeColumns(c: FuzzCase): number[] {
+  const x = xOf(c.input), out: number[] = [];
+  for (let j = 0; j < (x[0]?.length ?? 0); j++) {
+    const col = x.map((r) => r[j]!), mean = col.reduce((a, v) => a + v / col.length, 0);
+    const largest = Math.max(...col.map(Math.abs)), deviation = Math.max(...col.map((v) => Math.abs(v - mean)));
+    if (largest >= 1e150 || (deviation > 0 && deviation < 1e-60)) out.push(j);
+  }
+  return out;
+}
+/**
+ * The penalized objective of a scalar fit at an intercept and coefficients on the original scale, as ?glmnet defines
+ * it (written here from the documentation, not from rStats.js): the weights normalized to sum to n, the penalty factors
+ * to sum to the number of columns, the penalty on the standardized coefficients (standardize: the weighted standard
+ * deviations about the weighted means, with or without an intercept), the gaussian ridge part divided by the
+ * response's standard deviation (glmnet fits y / sd(y) at lambda / sd(y))
+ */
+export function objective(input: In, opts: Opts, lambda: number, a0: number, beta: readonly number[], bound?: { value: number }): number {
+  const x = xOf(input), y = nums(input.y), n = y.length, p = x[0]!.length;
+  const family = String(opts.family ?? "gaussian"), alpha = opts.alpha === undefined ? 1 : nums(opts.alpha)[0]!;
+  const intercept = opts.intercept === undefined || opts.intercept === true || opts.intercept === "TRUE";
+  const standardize = opts.standardize === undefined || opts.standardize === true || opts.standardize === "TRUE";
+  const w0 = opts.weights === undefined ? y.map(() => 1) : nums(opts.weights), W = w0.reduce((a, v) => a + v, 0);
+  const w = w0.map((v) => (v * n) / W);
+  const off = opts.offset === undefined ? y.map(() => 0) : nums(opts.offset);
+  const pf0 = opts["penalty.factor"] === undefined ? x[0]!.map(() => 1) : nums(opts["penalty.factor"]);
+  const pf = pf0.map((v) => (v * p) / pf0.reduce((a, b) => a + b, 0));
+  const wmean = (v: readonly number[]): number => v.reduce((a, e, i) => a + (w[i]! * e) / n, 0);
+  const sd = (v: readonly number[], centred: boolean): number => {
+    const m = centred ? wmean(v) : 0;
+    return Math.sqrt(v.reduce((a, e, i) => a + w[i]! * (e - m) ** 2, 0) / n);
+  };
+  // (the columns' standard deviations about their means with or without an intercept: R's,
+  // experiments/check1351-p3p-glmnetnoint1.txt; the response's about 0 without one)
+  const scale = x[0]!.map((_, j) => (standardize ? sd(x.map((r) => r[j]!), true) : 1));
+  const ridgeScale = family === "gaussian" ? sd(y.map((v, i) => v - off[i]!), intercept) : 1;
+  let loss = 0, rounding = 0;
+  for (let i = 0; i < n; i++) {
+    const eta = a0 + off[i]! + x[i]!.reduce((a, v, j) => a + v * beta[j]!, 0);
+    // (the rounding of eta times the loss's slope there: eta is a sum of terms that may cancel, e.g. an intercept of
+    // 1e6 against x near 1e8 times its coefficient)
+    const size = Math.abs(a0) + Math.abs(off[i]!) + x[i]!.reduce((a, v, j) => a + Math.abs(v * beta[j]!), 0);
+    const slope = family === "gaussian" ? Math.abs(y[i]! - eta) : family === "binomial" ? 1 : Math.exp(eta) + Math.abs(y[i]!);
+    rounding += (w[i]! * slope * 4 * Number.EPSILON * size) / n;
+    loss += w[i]! * (family === "gaussian" ? (y[i]! - eta) ** 2 / 2 : family === "binomial" ? Math.max(eta, 0) + Math.log1p(Math.exp(-Math.abs(eta))) - y[i]! * eta : Math.exp(eta) - y[i]! * eta);
+  }
+  let penalty = 0;
+  for (let j = 0; j < p; j++) {
+    const b = beta[j]! * scale[j]!;
+    if (b !== 0) penalty += pf[j]! * (alpha * Math.abs(b) + ((1 - alpha) * b * b) / 2 / ridgeScale);
+  }
+  if (bound !== undefined) bound.value = rounding + 4 * Number.EPSILON * Math.abs(loss / n + lambda * penalty);
+  return loss / n + lambda * penalty;
+}
+/**
+ * The multinomial objective likewise (?glmnet: the classes' coefficients of a column penalized by their sum of
+ * absolute values, or their Euclidean norm with type.multinomial "grouped", the ridge part by their sum of squares);
+ * `a0` by class, `beta` by class and column
+ */
+export function multinomialObjective(input: In, opts: Opts, lambda: number, a0: readonly number[], beta: readonly (readonly number[])[], bound?: { value: number }): number {
+  const x = xOf(input), y = strs(input.y), n = y.length, p = x[0]!.length, classes = [...new Set(y)].sort();
+  const alpha = opts.alpha === undefined ? 1 : nums(opts.alpha)[0]!, grouped = opts["type.multinomial"] === "grouped";
+  const standardize = opts.standardize === undefined || opts.standardize === true || opts.standardize === "TRUE";
+  const w0 = opts.weights === undefined ? y.map(() => 1) : nums(opts.weights), W = w0.reduce((a, v) => a + v, 0);
+  const w = w0.map((v) => (v * n) / W);
+  const pf0 = opts["penalty.factor"] === undefined ? x[0]!.map(() => 1) : nums(opts["penalty.factor"]);
+  const pf = pf0.map((v) => (v * p) / pf0.reduce((a, b) => a + b, 0));
+  const sd = (v: readonly number[]): number => {
+    const m = v.reduce((a, e, i) => a + (w[i]! * e) / n, 0);
+    return Math.sqrt(v.reduce((a, e, i) => a + w[i]! * (e - m) ** 2, 0) / n);
+  };
+  const scale = x[0]!.map((_, j) => (standardize ? sd(x.map((r) => r[j]!)) : 1));
+  let loss = 0, rounding = 0;
+  for (let i = 0; i < n; i++) {
+    const eta = classes.map((_, k) => a0[k]! + x[i]!.reduce((a, v, j) => a + v * beta[k]![j]!, 0));
+    const top = Math.max(...eta), lse = top + Math.log(eta.reduce((a, e) => a + Math.exp(e - top), 0));
+    loss += w[i]! * (lse - eta[classes.indexOf(y[i]!)]!);
+    const size = Math.max(...classes.map((_, k) => Math.abs(a0[k]!) + x[i]!.reduce((a, v, j) => a + Math.abs(v * beta[k]![j]!), 0)));
+    rounding += (w[i]! * 2 * 4 * Number.EPSILON * size) / n;
+  }
+  let penalty = 0;
+  for (let j = 0; j < p; j++) {
+    const b = classes.map((_, k) => beta[k]![j]! * scale[j]!);
+    const l1 = grouped ? Math.sqrt(b.reduce((a, v) => a + v * v, 0)) : b.reduce((a, v) => a + Math.abs(v), 0);
+    const l2 = b.reduce((a, v) => a + v * v, 0);
+    if (l2 > 0) penalty += pf[j]! * (alpha * l1 + ((1 - alpha) * l2) / 2);
+  }
+  if (bound !== undefined) bound.value = rounding + 4 * Number.EPSILON * Math.abs(loss / n + lambda * penalty);
+  return loss / n + lambda * penalty;
+}
+/**
+ * R stopped short of the optimum at the lambdas where the fits differ (thresh given as 1e-4 there, or R's criterion on
+ * the change in the objective relative to the null deviance): the same lambdas and null deviance, and at each lambda
+ * where the intercept, coefficients, df or deviance ratio differ, rStats.js's objective is not above R's (1e-12
+ * relative, or the rounding of evaluating the two where it is larger: an intercept of 1e6 against a column near 1e8
+ * is determined only to about 1e-6). Scalar families only
+ */
+function rShort(input: In, opts: Opts, js: Fields, r: Fields): boolean {
+  const lambda = nums(r.lambda), p = xOf(input)[0]!.length;
+  if (nums(js.lambda).length !== lambda.length) return false;
+  if (r.dfmat !== undefined) {
+    // multinomial: by class (K), the records' a0 by class then lambda, beta by class, column, lambda
+    if (!agreesNormwise({ lambda: js.lambda, nullDev: js.nullDev }, { lambda: r.lambda, nullDev: r.nullDev }, [], [])) return false;
+    const L = lambda.length, ra0 = nums(r.a0), K = ra0.length / L, rb = nums(r.beta), ja0 = nums(js.a0), jb = nums(js.beta);
+    if (ja0.length !== ra0.length || jb.length !== rb.length) return false;
+    const a0At = (v: number[], m: number): number[] => Array.from({ length: K }, (_, k) => v[k * L + m]!);
+    const betaAt = (v: number[], m: number): number[][] => Array.from({ length: K }, (_, k) => Array.from({ length: p }, (_, j) => v[k * p * L + j * L + m]!));
+    let shorter = false;
+    for (let m = 0; m < L; m++) {
+      if (agreesNormwise({ a0: a0At(ja0, m), beta: betaAt(jb, m).flat() }, { a0: a0At(ra0, m), beta: betaAt(rb, m).flat() }, [], [])) continue;
+      const bj = { value: 0 }, br = { value: 0 };
+      const oj = multinomialObjective(input, opts, lambda[m]!, a0At(ja0, m), betaAt(jb, m), bj);
+      const or = multinomialObjective(input, opts, lambda[m]!, a0At(ra0, m), betaAt(rb, m), br);
+      if (!(oj <= or + Math.max(1e-12 * Math.abs(or), bj.value + br.value))) return false;
+      shorter = true;
+    }
+    return shorter;
+  }
+  if (!agreesNormwise({ lambda: js.lambda, nullDev: js.nullDev }, { lambda: r.lambda, nullDev: r.nullDev }, [], [])) return false;
+  const ra0 = nums(r.a0), rb = nums(r.beta), ja0 = nums(js.a0), jb = nums(js.beta);
+  let shorter = false;
+  for (let m = 0; m < lambda.length; m++) {
+    const rbm = rb.slice(m * p, m * p + p), jbm = jb.slice(m * p, m * p + p);
+    const same = agreesNormwise({ a0: [ja0[m]!], beta: jbm }, { a0: [ra0[m]!], beta: rbm }, [], []);
+    if (same) continue;
+    const bj = { value: 0 }, br = { value: 0 };
+    const oj = objective(input, opts, lambda[m]!, ja0[m]!, jbm, bj), or = objective(input, opts, lambda[m]!, ra0[m]!, rbm, br);
+    if (!(oj <= or + Math.max(1e-12 * Math.abs(or), bj.value + br.value))) return false;
+    shorter = true;
+  }
+  return shorter;
+}
+/** a limit of exactly 0 on some column */
+const zeroLimit = (c: FuzzCase): boolean => [c.opts["lower.limits"], c.opts["upper.limits"]].flat().some((v) => v !== undefined && Number(v) === 0);
+/** the causes found in a case, by name, with what each changes (rStats.js's input or options, or R's record) */
+interface Causes { extreme: number[]; zeroLimit: boolean; sentinel: boolean; tinyRidge: boolean; rLambda: boolean; short: boolean; newoffset: boolean; ties: boolean }
+/**
+ * Whether rStats.js agrees with R once the causes named in `allowed` that are found in the case are taken out: the
+ * columns R cannot fit set to 0 for rStats.js (R's coefficients of them, 0 or 9.9e35, taken as 0); fdev 0 for
+ * rStats.js where a limit is 0 (R's path then does not end by fdev: experiments/check1351-p3p-glmnetlimits3.txt (2),
+ * as if fdev were 0); R's first lambda 9.9e35 of a short automatic path taken as rStats.js's (NEW-reg-83); and, at the
+ * lambdas of a path where R's coefficients are all below 1e-30 in size (a ridge path's first lambda: R's 1e-36 counted
+ * in df, experiments/check1351-p3p-glmnetprobe5.txt (6)), those coefficients and df taken as rStats.js's. Returns the
+ * causes it took out, or undefined when it does not agree
+ */
+const agreeCache = new WeakMap<FuzzCase, Map<string, Causes | undefined>>();
+export function agreesWithout(c: FuzzCase, allowed: readonly (keyof Causes)[]): Causes | undefined {
+  // (each case and set of causes once: the knowns ask the same questions, and cv.glmnet's refits are slow)
+  const key = [...allowed].sort().join(" ");
+  let cached = agreeCache.get(c);
+  if (cached === undefined) agreeCache.set(c, (cached = new Map()));
+  if (!cached.has(key)) cached.set(key, agreesWithoutUncached(c, allowed));
+  return cached.get(key);
+}
+function agreesWithoutUncached(c: FuzzCase, allowed: readonly (keyof Causes)[]): Causes | undefined {
+  if (c.r.value === undefined) return undefined;
+  const used: Causes = { extreme: [], zeroLimit: false, sentinel: false, tinyRidge: false, rLambda: false, short: false, newoffset: false, ties: false };
+  let input = c.input, opts = c.opts;
+  if (allowed.includes("extreme")) {
+    used.extreme = extremeColumns(c);
+    if (used.extreme.length > 0) input = { ...input, x: xOf(input).map((r) => r.map((v, j) => (used.extreme.includes(j) ? 0 : v))) };
+  }
+  if (allowed.includes("newoffset") && c.fn === "predict.glmnet" && opts.offset !== undefined) {
+    // (NEW-reg-84: the fit of the experiment's predict has no offset, where R ignores newoffset)
+    used.newoffset = true;
+    const { offset: _o, ...rest } = opts;
+    opts = rest;
+  }
+  if (allowed.includes("zeroLimit") && zeroLimit(c) && c.fn !== "predict.glmnet" && c.fn !== "coef.glmnet") {
+    used.zeroLimit = true;
+    opts = { ...opts, fdev: 0 };
+  }
+  const rLambdas = c.r.value === undefined ? [] : nums((c.r.value as Fields).lambda);
+  if (used.extreme.length > 0 && allowed.includes("rLambda") && c.opts.lambda === undefined && rLambdas.length > 0 && rLambdas.every((v, i) => Number.isFinite(v) && v > 0 && (i === 0 || v < rLambdas[i - 1]!))) {
+    // (R's lambdas come from the column it does not fit: given to rStats.js as they are)
+    const tried = agreesWithout(c, allowed.filter((a) => a !== "rLambda"));
+    if (tried !== undefined) return tried;
+    used.rLambda = true;
+    opts = { ...opts, lambda: rLambdas.map(String) };
+  }
+  const js = jsFields({ ...c, input, opts });
+  if (js === undefined) return undefined;
+  const r: Fields = { ...(c.r.value as Fields) };
+  const lambdaR = r.lambda === undefined ? [] : nums(r.lambda);
+  if (allowed.includes("sentinel") && c.opts.lambda === undefined && lambdaR.length > 0 && lambdaR.length <= 2 && lambdaR[0]! > 1e30 && js.lambda !== undefined) {
+    used.sentinel = true;
+    const first = nums(js.lambda)[0]!;
+    const swap = (v: unknown): unknown => (nums(v).length === 1 && nums(v)[0] === lambdaR[0] ? first : v);
+    r.lambda = [first, ...lambdaR.slice(1)];
+    if (c.fn === "cv.glmnet") { r.lambdaMin = swap(r.lambdaMin); r.lambda1se = swap(r.lambda1se); }
+  }
+  if (c.fn === "glmnet" && r.beta !== undefined && js.beta !== undefined) {
+    const L = lambdaR.length, p = xOf(c.input)[0]!.length, rb = nums(r.beta), jb = nums(js.beta);
+    const multinomial = r.dfmat !== undefined;
+    // (the index of column j at the m-th lambda in a record of beta: by lambda then column; multinomial by class, column, lambda)
+    const at = (k: number, j: number, m: number): number => (multinomial ? k * p * L + j * L + m : m * p + j);
+    const classes = multinomial ? rb.length / (p * L) : 1;
+    for (const j of used.extreme) for (let k = 0; k < classes; k++) for (let m = 0; m < L; m++) if (Math.abs(rb[at(k, j, m)]!) >= 9.9e35) rb[at(k, j, m)] = 0;
+    if (allowed.includes("tinyRidge") && !multinomial && jb.length === rb.length) {
+      for (let m = 0; m < L; m++) {
+        const idx = Array.from({ length: p }, (_, j) => at(0, j, m));
+        if (idx.some((i) => rb[i] !== 0) && idx.every((i) => Math.abs(rb[i]!) < 1e-30 && Math.abs(jb[i]!) < 1e-30)) {
+          used.tinyRidge = true;
+          for (const i of idx) { rb[i] = 0; jb[i] = 0; }
+          const df = nums(r.df);
+          df[m] = nums(js.df)[m]!;
+          r.df = df;
+        }
+      }
+    }
+    r.beta = rb;
+    js.beta = jb;
+  }
+  if (c.fn === "cv.glmnet" && used.extreme.length > 0 && r.nzero !== undefined && js.nzero !== undefined) {
+    // (R's nzero counts its coefficient of a column it does not fit where that is its 9.9e35 stand-in)
+    const rz = nums(r.nzero), jz = nums(js.nzero);
+    if (rz.length === jz.length) r.nzero = rz.map((v, k) => (v > jz[k]! && v - jz[k]! <= used.extreme.length ? jz[k]! : v));
+  }
+  if (c.fn === "cv.glmnet" && allowed.includes("tinyRidge") && r.nzero !== undefined && js.nzero !== undefined) {
+    // (NEW-reg-87 in cv.glmnet's nzero, the full fit's df: at the first lambda of an automatic ridge path R counts
+    // more, its coefficients near 1e-36 among them)
+    const alpha = opts.alpha === undefined ? 1 : nums(opts.alpha)[0]!;
+    const rz = nums(r.nzero), jz = nums(js.nzero);
+    if (alpha === 0 && opts.lambda === undefined && rz.length > 0 && rz[0]! > jz[0]!) {
+      used.tinyRidge = true;
+      rz[0] = jz[0]!;
+      r.nzero = rz;
+    }
+  }
+  if (c.fn === "cv.glmnet" && allowed.includes("ties") && r.lambdaMin !== undefined && js.cvm !== undefined) {
+    // (lambda.min and lambda.1se among cvm values equal within 1e-10 of their size: R's choice of the largest lambda
+    // among ties, its cvm and rStats.js's rounded differently; taken when rStats.js's cvm at R's choice is within that
+    // of its minimum, or of its cutoff)
+    const lam = nums(js.lambda), cvm = nums(js.cvm), cvsd = nums(js.cvsd);
+    if (lam.length === nums(r.lambda).length && lam.length > 0) {
+      let min = 0;
+      for (let k = 1; k < cvm.length; k++) if (cvm[k]! < cvm[min]!) min = k;
+      const tie = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-10 * Math.max(Math.abs(a), Math.abs(b), 1e-300) || (Math.abs(a) < 1e-12 && Math.abs(b) < 1e-12);
+      const at = (v: unknown): number => lam.findIndex((l) => Math.abs(l - nums(v)[0]!) <= 1e-9 * Math.abs(l));
+      const kMin = at(r.lambdaMin), k1se = at(r.lambda1se);
+      if (kMin >= 0 && kMin !== lam.indexOf(nums(js.lambdaMin)[0]!) && tie(cvm[kMin]!, cvm[min]!)) { used.ties = true; js.lambdaMin = lam[kMin]; }
+      if (k1se >= 0 && k1se !== lam.indexOf(nums(js.lambda1se)[0]!) && (tie(cvm[k1se]!, cvm[min]! + cvsd[min]!) || tie(cvm[k1se]!, cvm[min]!))) { used.ties = true; js.lambda1se = lam[k1se]; }
+      // (a cvm that is 0 but for rounding, below 1e-12 in both: R's 1.8e-15 against rStats.js's 0)
+      const rc = nums(r.cvm);
+      if (rc.length === cvm.length && rc.every((v, k) => v === cvm[k] || (Math.abs(v) < 1e-12 && Math.abs(cvm[k]!) < 1e-12)) && rc.some((v, k) => v !== cvm[k])) {
+        used.ties = true;
+        r.cvm = cvm;
+      }
+    }
+  }
+  if (c.fn === "predict.glmnet") {
+    const pr = CALLS[c.fn]!.prepareR?.(c) ?? c.r;
+    const { dim: _d, ...value } = pr.value as Fields;
+    Object.assign(r, value);
+    delete r.dim;
+  }
+  const { warnings: _w, ...rest } = r;
+  if (agreesNormwise(js, rest, c.r.warnings, (js.warnings as string[] | undefined) ?? [])) return used;
+  if (allowed.includes("short") && c.fn === "glmnet" && JSON.stringify(c.r.warnings) === JSON.stringify(js.warnings ?? [])) {
+    // (with thresh given at 1e-8 or above, or maxit given, rStats.js stops short too, by its own criterion: its fit
+    // at thresh 1e-14 and its default maxit is the one compared, on the same lambdas)
+    const loose = (opts.thresh !== undefined && nums(opts.thresh)[0]! >= 1e-8) || opts.maxit !== undefined;
+    const { maxit: _m, ...unbounded } = opts;
+    const ref = loose ? jsFields({ ...c, input, opts: { ...unbounded, thresh: 1e-14 } }) : js;
+    if (ref !== undefined && nums(ref.lambda).length === nums(js.lambda).length && rShort(input, opts, ref, rest)) {
+      used.short = true;
+      return used;
+    }
+  }
+  if (allowed.includes("short") && c.fn === "coef.glmnet" && JSON.stringify(c.r.warnings) === JSON.stringify(js.warnings ?? [])) {
+    // (the experiment's coef fits at R's default thresh, 1e-7: R's coefficients at s 0.1 against rStats.js's by the
+    // objective at 0.1, both interpolated between the same lambdas of their paths)
+    const rv = nums(rest.value), jv = nums(js.value), bj = { value: 0 }, br = { value: 0 };
+    if (rv.length === jv.length && rv.length > 1) {
+      const oj = objective(input, {}, 0.1, jv[0]!, jv.slice(1), bj), or = objective(input, {}, 0.1, rv[0]!, rv.slice(1), br);
+      if (oj <= or + Math.max(1e-12 * Math.abs(or), bj.value + br.value)) {
+        used.short = true;
+        return used;
+      }
+    }
+  }
+  return undefined;
+}
+
+/**
+ * R's deviance ratios of the null model taken as rStats.js's 0: at the lambdas where every coefficient is 0 in both
+ * (the fit is the intercept alone), R's ratio is below 1e-6 in size (the difference of two fits of the intercept, the
+ * null deviance's and the path's: 2e-8 and 3e-10 in fuzz1351-regression-glmnet cases 106 and 67) and rStats.js's is 0.
+ * Returns whether some ratio was taken so
+ */
+function nullRatios(js: Fields, r: Fields, p: number): boolean {
+  if (r.devRatio === undefined || r.beta === undefined || r.dfmat !== undefined) return false;
+  const rr = nums(r.devRatio), jr = nums(js.devRatio), rb = nums(r.beta), jb = nums(js.beta);
+  if (rr.length !== jr.length || rb.length !== jb.length) return false;
+  let taken = false;
+  for (let m = 0; m < rr.length; m++) {
+    const zero = rb.slice(m * p, m * p + p).every((v) => v === 0) && jb.slice(m * p, m * p + p).every((v) => v === 0);
+    if (zero && rr[m] !== jr[m] && jr[m] === 0 && Math.abs(rr[m]!) < 1e-6) { rr[m] = 0; taken = true; }
+  }
+  r.devRatio = rr;
+  return taken;
+}
+
+/**
+ * R run again on chosen cv.glmnet cases with one cause taken out (experiments/check1351-p3p-glmnetcv2.{R,json}: "tight",
+ * thresh 1e-14 and R's maxit; "nl3", nlambda 3 for 2), by the case's function, array seed and row seed
+ */
+let rerun: Map<string, FuzzCase["r"]> | undefined;
+function rerunOf(c: FuzzCase, variant: string): FuzzCase["r"] | undefined {
+  if (rerun === undefined) {
+    rerun = new Map();
+    const d = JSON.parse(readFileSync(new URL("../experiments/check1351-p3p-glmnetcv2.json", import.meta.url), "utf8")) as { cases: { input: { key: string; variant: string }; r: FuzzCase["r"] }[] };
+    for (const e of d.cases) rerun.set(`${e.input.key} ${e.input.variant}`, e.r);
+  }
+  return rerun.get(`${c.fn}:${c.set}:${c.seed} ${variant}`);
+}
+/** rStats.js agrees with R's run again without the cause (the same change made to rStats.js's options) */
+function agreesWithRerun(c: FuzzCase, variant: "tight" | "nl3", allowed: readonly (keyof Causes)[]): boolean {
+  const r = rerunOf(c, variant);
+  if (r === undefined || r.value === undefined) return false;
+  const { maxit: _m, thresh: _t, ...unbounded } = c.opts;
+  const opts = variant === "tight" ? unbounded : { ...c.opts, nlambda: 3 };
+  return agreesWithout({ ...c, opts, r }, allowed) !== undefined;
 }
 
 export const KNOWN: KnownFuzz[] = [
@@ -238,6 +581,95 @@ export const KNOWN: KnownFuzz[] = [
     fn,
     when: rLambdaSentinel,
     reason: "NEW-reg-83 (design): on an automatic path of fewer than 3 points R's first lambda is 9.9e35, its stand-in for infinity (times the response's scale for a gaussian fit: experiments/check1351-p3o-glmnetprobe1.txt, nlambda 2), as it takes the first lambda from the next two; rStats.js gives the path's largest lambda. Checked: every other field the same",
+  })),
+  // (the causes below are each checked: the case agrees with R once that cause is taken out, and not without it; the
+  // others named may be taken out with it where they are found. 1.35.1 P3, p3p)
+  ...["glmnet", "cv.glmnet", "coef.glmnet", "predict.glmnet"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => extremeColumns(c).length > 0 && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "short", "newoffset", "ties"]) !== undefined &&
+      agreesWithout(c, ["zeroLimit", "sentinel", "tinyRidge", "short", "newoffset", "ties"]) === undefined,
+    reason: "NEW-reg-85 (r-inaccurate): R's glmnet does not fit a column whose values are near 1e154 or larger (its sums of squares overflow) or whose deviations are below 1e-60: the coefficient is 0 (or 9.9e35, R's stand-in for an infinite limit) at every lambda, standardized or not (experiments/check1351-p3p-glmnetprobe5.txt (2)); rStats.js fits it by its size, the standardized fit not depending on the column's units. Checked: rStats.js with such columns set to 0 gives R's values, with R's lambdas where R's automatic path is not rStats.js's (R takes it from the column it does not fit); a limit of 0, R's short path and R stopping short as their knowns below, and NEW-reg-87: R's coefficients near 1e-36 at the first lambda of a ridge path (alpha 0), counted in its df (experiments/check1351-p3p-glmnetprobe5.txt (6): df 3 3 3; rStats.js's 0), taken as 0 where both are below 1e-30",
+  })),
+  ...["glmnet", "cv.glmnet"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => zeroLimit(c) && agreesWithout(c, ["zeroLimit", "sentinel", "tinyRidge", "short", "ties"])?.zeroLimit === true &&
+      agreesWithout(c, ["sentinel", "tinyRidge", "short", "ties"]) === undefined,
+    reason: "NEW-reg-86 (r-bug): with a coefficient limit of exactly 0 on some column R's glmnet does not end its path by fdev, as if fdev were 0 (?glmnet.control: fdev ends both paths), and the call leaves its control settings in the session (experiments/check1351-p3p-glmnetlimits3.txt: 100 lambdas against 62 at fdev's default and 5 at fdev 0.5; a limit of -1e-10 ends it); rStats.js ends the path by fdev as without the limit. Checked: rStats.js with fdev 0 gives R's values",
+  })),
+  ...["glmnet", "cv.glmnet"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => agreesWithout(c, ["sentinel", "tinyRidge", "short", "ties"])?.sentinel === true && agreesWithout(c, ["tinyRidge", "short", "ties"]) === undefined,
+    reason: "NEW-reg-83 (design): on an automatic path of fewer than 3 points R's first lambda is 9.9e35, its stand-in for infinity, as above, here with R's coefficients near 1e-36 at a ridge path's first lambda counted in df (NEW-reg-87, as above). Checked: every other field the same",
+  })),
+  {
+    fn: "glmnet",
+    when: (c) => {
+      if (c.r.value === undefined) return false;
+      const js = jsFields(c);
+      if (js === undefined) return false;
+      const r: Fields = { ...(c.r.value as Fields) };
+      if (!nullRatios(js, r, xOf(c.input)[0]!.length)) return false;
+      const { warnings: _w, ...rest } = r;
+      return agreesNormwise(js, rest, c.r.warnings, (js.warnings as string[] | undefined) ?? []);
+    },
+    reason: "NEW-reg-88 (r-inaccurate): where every coefficient is 0 the fit is the null model and its deviance ratio 0, rStats.js's; R's is the difference between its fit of the intercept for the null deviance and on the path (2e-8, 3e-10). Checked: every coefficient 0 in both at those lambdas, R's ratio below 1e-6 in size, every other field the same",
+  },
+  {
+    fn: "glmnet",
+    when: (c) => {
+      // every limit 0: nothing to fit; R's lambdas are NaN
+      const limits = [c.opts["lower.limits"], c.opts["upper.limits"]];
+      if (c.r.value === undefined || limits.some((v) => v === undefined || nums(v).some((e) => e !== 0))) return false;
+      const r: Fields = { ...(c.r.value as Fields) };
+      if (nums(r.lambda).some(Number.isFinite)) return false;
+      const js = jsFields(c);
+      if (js === undefined) return false;
+      r.lambda = js.lambda;
+      nullRatios(js, r, xOf(c.input)[0]!.length);
+      const { warnings: _w, ...rest } = r;
+      return agreesNormwise(js, rest, c.r.warnings, (js.warnings as string[] | undefined) ?? []);
+    },
+    reason: "NEW-reg-89 (r-bug): with lower and upper limits 0 on every column (no coefficient can move) R's glmnet returns NaN for the first lambda of its automatic path and Inf for the others; rStats.js takes the path from the gradient at the null fit as without the limits. Checked: every other field the same (R's deviance ratios of the null model as NEW-reg-88)",
+  },
+  {
+    fn: "cv.glmnet",
+    when: (c) => agreesWithRerun(c, "nl3", ["extreme", "rLambda", "zeroLimit", "tinyRidge", "ties"]) && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "ties"]) === undefined,
+    reason: "NEW-reg-83 (design) in cv.glmnet: on an automatic path of 2 points R's master first lambda is 9.9e35, so each fold is lined up at its own null fit and its own second lambda, where rStats.js lines the folds up at the master path's lambdas (cvm, cvsd and the choices differ). Checked: R run again with nlambda 3 (experiments/check1351-p3p-glmnetcv2.json, \"nl3\") agrees with rStats.js's with nlambda 3 (the other causes above taken out where found)",
+  },
+  {
+    fn: "cv.glmnet",
+    when: (c) => agreesWithRerun(c, "tight", ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "ties"]) && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "ties"]) === undefined,
+    reason: "D0538 (known difference) in cv.glmnet: R's fits stop short at the controls given (thresh 1e-4 or maxit 2, or its criterion at 1e-10), and rStats.js's at thresh 1e-4 or maxit by its own. Checked: R run again at thresh 1e-14 and its default maxit (experiments/check1351-p3p-glmnetcv2.json, \"tight\") agrees with rStats.js's at thresh 1e-14 and its default maxit (the other causes above taken out where found)",
+  },
+  {
+    fn: "cv.glmnet",
+    when: (c) => agreesWithout(c, ["tinyRidge", "ties"])?.tinyRidge === true && agreesWithout(c, ["ties"]) === undefined,
+    reason: "NEW-reg-87 (r-inaccurate): cv.glmnet's nzero is the full fit's df, which at the first lambda of a ridge path (alpha 0) counts R's coefficients near 1e-36 (experiments/check1351-p3p-glmnetprobe5.txt (6)); rStats.js's 0. Checked: alpha 0, an automatic path, R's count above rStats.js's at the first lambda only, every other field the same",
+  },
+  {
+    fn: "cv.glmnet",
+    when: (c) => agreesWithout(c, ["ties"])?.ties === true,
+    reason: "Rounding (note): lambda.min and lambda.1se among cvm values equal within 1e-10 (every coefficient held at 0 by limits of 0, or a response fitted exactly): R takes the largest lambda of its tie, rStats.js's cvm rounded otherwise; a cvm of 1.8e-15 against 0. Checked: rStats.js's cvm at R's choice within 1e-10 of its minimum (or its cutoff), every other field the same",
+  },
+  {
+    fn: "cv.glmnet",
+    when: (c) => {
+      // R's own failures: a multinomial fold path cut short by maxit, or a fold path of fewer than two finite lambdas
+      // (every limit 0: NaN lambdas, NEW-reg-89; a short automatic path); rStats.js returns finite values
+      const e = c.r.error ?? "", o = c.opts;
+      const allZero = [o["lower.limits"], o["upper.limits"]].every((v) => v !== undefined && nums(v).every((x) => x === 0));
+      const cause = (/length of 'dimnames' \[2\] not equal to array extent/.test(e) && o.family === "multinomial" && o.maxit !== undefined) ||
+        (/need at least two non-NA values to interpolate/.test(e) && (allZero || o.maxit !== undefined || (o.nlambda !== undefined && nums(o.nlambda)[0]! <= 2)));
+      if (!cause) return false;
+      const js = jsFields(c);
+      return js !== undefined && nums(js.cvm).every(Number.isFinite);
+    },
+    reason: "NEW-reg-90 (r-bug): R's cv.glmnet fails where its folds' paths are short: a multinomial fold path cut by maxit (\"length of 'dimnames' [2] not equal to array extent\"), or a fold path without two finite lambdas (\"need at least two non-NA values to interpolate\": every limit 0, whose lambdas are NaN, NEW-reg-89, or maxit or nlambda 2). Checked: that error with that cause in the options, rStats.js's cvm finite",
+  },
+  ...["glmnet", "coef.glmnet"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => agreesWithout(c, ["short"])?.short === true,
+    reason: "D0538 (known difference): R's coordinate descent stops short of the optimum (thresh given as 1e-4, or R's criterion on the change of the objective relative to the null deviance), rStats.js solves each lambda to its KKT optimum (to thresh as its KKT tolerance: with thresh 1e-4 or maxit given, its fit at thresh 1e-14 and its default maxit is the one checked). Checked: the same lambdas and null deviance, and at each lambda where the fits differ rStats.js's penalized objective (?glmnet's, computed in the test) is not above R's (coef: at s 0.1 between the same lambdas, the experiment's fit at R's default thresh 1e-7)",
   })),
 ];
 

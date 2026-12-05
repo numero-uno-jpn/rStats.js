@@ -6,8 +6,9 @@ import { aov } from "../src/htest/aov.js";
 import type { LmFormulaResult } from "../src/models/lm.js";
 import { clm, clmNominalTest, clmPredict, clmScaleTest, loglin, loglm, nls, nlsVcov, polr, polrPredict, polrSummary, psiBisquare, psiHampel, psiHuber, rlm, rq, rqPredict, rqPredictInterval, rqSummary, SSgompertz, SSweibull, modelTables, seContrast, geeglm, geeQIC, mle, mleProfile, betareg, tobit } from "../src/entries/regression.js";
 import { glm } from "../src/models/glm.js";
-import { glmnet } from "../src/models/glmnet.js";
+import { cvGlmnet, glmnet, glmnetPredict } from "../src/models/glmnet.js";
 import { survreg } from "../src/models/survreg.js";
+import { multinomialObjective } from "./fuzz1351-regression-glmnet.shared.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -610,7 +611,8 @@ describe("polr's warnings and separated data (experiments/fuzz1351-regression-or
 });
 
 describe("glmnet on columns of extreme units, at limits of tiny width, and its path (experiments/fuzz1351-regression-glmnet.json; 1.35.1 P3, p3m)", () => {
-  const cases = (json("fuzz1351-regression-glmnet.json") as { cases: { input: { x: unknown[][]; y: unknown }; opts: Record<string, unknown>; r: { value: Record<string, unknown> } }[] }).cases;
+  // (the cases of the experiment's run before its arrays were made again, by their index there: 1.35.1 P3, p3p)
+  const cases = (json("check1351-p3p-glmnet-p3mcases.json") as { cases: Record<number, { input: { x: unknown[][]; y: unknown }; opts: Record<string, unknown>; r: { value: Record<string, unknown> } }> }).cases;
   const xOf = (i: number): number[][] => cases[i]!.input.x.map((r) => num(r));
   const yOf = (i: number): number[] => num(cases[i]!.input.y);
   it("fits x near 1e300 with coefficient limits (BUG-reg-22: the scale overflowed, NaN coefficients ran to maxit for minutes)", () => {
@@ -703,5 +705,86 @@ describe("glmnet's null deviance and the ends of its path by dfmax and pmax (1.3
     const k = full.beta.findIndex((b) => b.filter((v) => v !== 0).length > 1);
     expect(f.lambda.length).toBe(k);
     expect(f.warnings).toContain(`from glmnet C++ code (error code -${10000 + k + 1}); Number of nonzero coefficients along the path exceeds pmax=1 at ${k + 1}th lambda value; solutions for larger lambdas returned`);
+  });
+});
+
+describe("glmnet and cv.glmnet: the fixes of 1.35.1 P3 p3p (R's values: experiments/check1351-p3p-glmnetprobe6.txt, -glmnetnoint1.txt)", () => {
+  const p6 = JSON.parse(readFileSync(new URL("../experiments/check1351-p3p-glmnetprobe6.txt", import.meta.url), "utf8")) as Record<string, any>;
+  const x = p6.x as number[][], fold = p6.fold as number[], lambda = p6.lambda as number[];
+  const cvClose = (got: { cvm: number[]; cvsd: number[]; nzero: number[]; lambdaMin: number; lambda1se: number }, r: Record<string, any>): void => {
+    close(got.cvm, num(r.cvm), 1e-7);
+    close(got.cvsd, num(r.cvsd), 1e-6);
+    expect(got.nzero).toEqual(num(r.nzero));
+    close([got.lambdaMin, got.lambda1se], [r.lambda_min, r.lambda_1se], 1e-9);
+  };
+  it("weights cvm and cvsd by the observation weights (they were unweighted)", () => {
+    cvClose(cvGlmnet(x, p6.yg, { weights: p6.w, foldid: fold, lambda, typeMeasure: "mse", thresh: 1e-14 }), p6.g_mse_grouped);
+    cvClose(cvGlmnet(x, p6.yg, { weights: p6.w, foldid: fold, lambda, typeMeasure: "mse", grouped: false, thresh: 1e-14 }), p6.g_mse_ungrouped);
+  });
+  it("sums the binomial mse and mae over both classes and the multinomial ones over the classes (half and a third of R's)", () => {
+    cvClose(cvGlmnet(x, p6.yb, { family: "binomial", weights: p6.w, foldid: fold, lambda, typeMeasure: "mse", thresh: 1e-14 }), p6.b_mse);
+    cvClose(cvGlmnet(x, p6.yb, { family: "binomial", foldid: fold, lambda, typeMeasure: "mae", thresh: 1e-14 }), p6.b_mae);
+    // (nzero: the columns with a coefficient in some class; it summed the classes' counts)
+    cvClose(cvGlmnet(x, p6.ym, { family: "multinomial", foldid: fold, lambda, typeMeasure: "mae", thresh: 1e-14 }), p6.m_mae);
+  });
+  it("takes lambda.1se as the largest lambda within one standard error (it took the smallest)", () => {
+    const cv = cvGlmnet(x, p6.yg, { foldid: fold, thresh: 1e-14 });
+    close([cv.lambdaMin, cv.lambda1se], [p6.g_auto.lambda_min, p6.g_auto.lambda_1se], 1e-9);
+  });
+  it("replaces a measure the family has not, with R's warning (a gaussian misclassification error was computed)", () => {
+    const cv = cvGlmnet(x, p6.yg, { foldid: fold, lambda, typeMeasure: "class", thresh: 1e-14 });
+    expect(cv.name).toBe("mse");
+    expect(cv.warnings).toEqual([p6.g_class.warnings].flat());
+    cvClose(cv, p6.g_class);
+    expect(cvGlmnet(x, p6.ym, { family: "multinomial", foldid: fold, lambda, typeMeasure: "auc" }).warnings).toContain("Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead");
+  });
+  it("fits a grouped multinomial model with an upper limit of 0 (the classes were centered: every column 0)", () => {
+    const f = glmnet(x, p6.ym, { family: "multinomial", typeMultinomial: "grouped", upperLimits: 0, lambda: [0.1, 0.02], thresh: 1e-14 }) as unknown as { beta: Record<string, number[][]>; devRatio: number[]; converged: boolean[] };
+    expect(f.converged.every(Boolean)).toBe(true);
+    // R's beta by class, each column-major (columns by lambda): at each lambda R's coefficients within 1e-6, or R short
+    // of the optimum there (its penalized objective, with rStats.js's intercepts, above rStats.js's: at the second
+    // lambda R's coefficient 1e-6 off, its objective 3e-13 above)
+    const rb = num(p6.m_grouped_upper0.beta), fm = f as unknown as { a0: number[][] };
+    const input = { x, y: p6.ym }, opts = { family: "multinomial", "type.multinomial": "grouped" };
+    for (const [m, lam] of [0.1, 0.02].entries()) {
+      const js = ["a", "b", "c"].map((k) => f.beta[k]!.map((col) => col[m]!)), rs = [0, 1, 2].map((k) => [0, 1, 2].map((j) => rb[k * 6 + m * 3 + j]!));
+      const agree = js.flat().every((v, i) => Math.abs(v - rs.flat()[i]!) <= 1e-6 * Math.max(...rs.flat().map(Math.abs)));
+      const a0 = fm.a0.map((row) => row[m]!);
+      expect(agree || multinomialObjective(input, opts, lam, a0, js) < multinomialObjective(input, opts, lam, a0, rs), `lambda ${lam}`).toBe(true);
+      // (dev.ratio near R's 0.3704 and 0.5348, where every column was 0 before: R's is the one stopped short)
+      expect(Math.abs(f.devRatio[m]! - num(p6.m_grouped_upper0.dev_ratio)[m]!)).toBeLessThan(1e-3);
+    }
+  });
+  it("finishes a multinomial cross-validation with limits that bind (the KKT residual ignored the limits: maxit passes per lambda)", () => {
+    const t0 = performance.now();
+    const cv = cvGlmnet(x, p6.ym, { family: "multinomial", foldid: fold, lowerLimits: 0, upperLimits: 0, lambda, typeMeasure: "mae" });
+    expect(performance.now() - t0).toBeLessThan(5000);
+    expect(cv.cvm.every(Number.isFinite)).toBe(true);
+  });
+  it("gives R's errors for limits of the wrong sign (an upper limit below 0 was taken)", () => {
+    expect(() => glmnet(x, p6.yg, { upperLimits: -0.5 })).toThrow("Upper limits should be non-negative");
+    expect(() => glmnet(x, p6.yg, { lowerLimits: 0.5 })).toThrow("Lower limits should be non-positive");
+  });
+  it("standardizes by the standard deviation about the mean without an intercept (the root mean square about 0 was 0.06 to 0.14 off)", () => {
+    const d = JSON.parse(readFileSync(new URL("../experiments/check1351-p3p-glmnetnoint1.txt", import.meta.url), "utf8")) as Record<string, any>;
+    for (const [fam, y] of [["gaussian", d.yg], ["poisson", d.yp]] as const) for (const alpha of [1, 0.5]) for (const weighted of [false, true]) {
+      const f = glmnet(d.x, y, { family: fam, alpha, intercept: false, lambda: [0.5, 0.1, 0.01], thresh: 1e-14, ...(weighted ? { weights: d.w } : {}) });
+      close(f.beta.flat(), num(d[`${fam}_a${alpha}_w${weighted ? "TRUE" : "FALSE"}`].beta), 1e-6);
+    }
+  });
+  it("halves an IRLS step that raises the objective (case 206 of the experiment: a column near 1e294 and a weight of 1e8 alternated, dev.ratio NaN)", () => {
+    const xs = [[1.4305114746093751e294, -0.5, -2], [-4.7683715820312503e293, 0.5, 0.5], [4.7683715820312504e295, 0, -2.5], [9.5367431640625005e293, -1, -2.5], [9.5367431640625005e293, -1, -1]];
+    const f = glmnet(xs, [1, 0, 0, 1, 1], { family: "binomial", lambdaMinRatio: 0.5, standardize: false, dfmax: 2, weights: [1, 1e8, 4, 5, 2],
+      offset: [0.21, 0.117, -0.068, 0.277, -0.202], lowerLimits: -1, upperLimits: 2 });
+    expect(f.converged.every(Boolean)).toBe(true);
+    expect(f.devRatio.every(Number.isFinite)).toBe(true);
+  });
+  it("reports no coefficient as nonzero where df does not count it (a -3e-16 residue at the first lambda; R's [] at s 2, case 744)", () => {
+    const c = (JSON.parse(readFileSync(new URL("../experiments/fuzz1351-regression-glmnet.json", import.meta.url), "utf8")) as { cases: { fn: string; input: { x: unknown[][]; y: unknown }; opts: Record<string, unknown>; r: { value: Record<string, unknown> } }[] }).cases
+      .find((e) => e.fn === "predict.glmnet" && e.opts.type === "nonzero" && num(e.opts.s)[0] === 2 && num(e.input.x[0]![0])[0]! > 1e8)!;
+    const f = glmnet(c.input.x.map((r) => num(r)), num(c.input.y));
+    expect(f.beta[0]!.every((v) => v === 0)).toBe(true);
+    expect(glmnetPredict(f, [num(c.input.x[0])], { s: 2, type: "nonzero" })).toEqual([[]]);
+    expect(num(c.r.value.lengths)).toEqual([0]);
   });
 });

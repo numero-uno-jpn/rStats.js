@@ -1071,3 +1071,47 @@ PolrModel.theta、PolrModel.centre (新、@internal)、PolrOptions.maxit、ClmOp
 
 ### 注意 (統合へ)
 - glmnet の nullDev (重みつき) と dfmax の意味 (与えた lambda では経路を終えない) は利用者に見える変更 (TSDoc 済み)。survreg は R の床を真似ないので、重み 1e8 と外れ値では R と値が違う (NEW-reg-82)。
+
+## 28. 10 体目 (p3p、土台 80b79eb4、docker は p3p-*): glmnet — fit・predict は完了 (it.skip を外した)、cv は残り 11 件 (it.skip のまま)
+
+- **群の直し**: factors/regression.json の glmnet・cvGlmnet の groups に機械の ["dfmax","lambda"] を手で足し (groupsEdited は付けない、機械と一致)、配列を作り直して R を流し直し (4 分、この 2 関数の行だけ変化)。`fuzz-coverage` の glmnet・cvGlmnet の警告は消えた (残る警告は p3n の qcc だけ)。
+- **ケース数** (3 種、754 件): glmnet 304・cv.glmnet 349・coef.glmnet 26・predict.glmnet 75。KNOWN 外の種ごと (1351001/2/3): glmnet・coef・predict は 0/0/0、cv は 3/3/5 (始めは fit 60・cv 73・predict 18、流し直し後 fit 77・cv 89・predict 18)。
+- **直したもの** (`src/models/glmnet.ts`):
+  59. **切片なしの標準化** (普通の使い方で値が違った): intercept = FALSE の列の尺度を 0 の周りの二乗平均でなく加重平均の周りの標準偏差に (R: `check1351-p3p-glmnetnoint1`、係数が 0.06〜0.14 ずれていた)。
+  60. **cv の重み** (普通の使い方): cvm・cvsd が観測の重みを無視していた → R の式 (加重平均、grouped は折りの重みの和で、`glmnetprobe5` (3) で R と一致を確認)。
+  61. **lambda.1se** (普通の使い方): 1SE 以内の**最小**の lambda を返していた → 最大 (?cv.glmnet。largeN の既定の呼び出し #751 で R 0.137 対 0.0084)。既存の試験 `regression18-oracle-all` の参照の計算も同じ誤りの論理 → R の規則に (この fixture では同じ添字)。
+  62. **二項の mse・mae は 2 クラス分、多項は総和** (特定の条件): R の cvm の 1/2・1/3 だった (#492・#542・#461)。**多項の nzero** は最後のクラスの df (R: `glmnetprobe6` m_mae)。
+  63. **測度の置き換え** (特定の条件): gaussian・poisson の "class"/"auc"、多項の "auc" を R の警告つきで mse/deviance に (誤分類率を計算していた、多項 auc はエラーだった)。警告の順は fit → 置き換え → 折り。
+  64. **限界の符号** (警告・文言): 上限 < 0・下限 > 0 を R のエラー文 ("Upper limits should be non-negative" ほか) に (上限 -1 を受け付けていた)。
+  65. **多項の収束** (特定の条件で数分の停止): KKT 残差が限界を無視 (#348・#461)、standardize = FALSE の大小の列で近接勾配が停滞 (#610) → 限界を見た KKT、列をその二乗平均で割って当てはめ (罰則を厳密に換算)、限界つき grouped の近接写像を厳密に (中心化で上限 0 の列が全部 0 だった #120、二分法)。cv の試験 96 秒 → 20 秒。
+  66. **二項・ポアソンの IRLS の歩の半減** (極端な入力): 1e294 の列と重み 1e8 で係数が 2 点を往復し devRatio が NaN (#206)。
+  67. **収束判定に勾配の丸めの床** (極端な入力): 1e308 の列で KKT 7e-10 が thresh 1e-10 に届かず各 lambda 1e5 パス (#542)。
+  68. **df が数えない係数は 0** (極端な入力): 最初の lambda の -3e-16 を type "nonzero" が報告 (#744)。
+- **KNOWN (原因を試験で確かめる)**: 原因を 1 つずつ取り除いて R と一致するか (`agreesWithout`)、かつ取り除かないと一致しない。NEW-reg-85 (R が 1e154 以上・偏差 1e-60 未満の列を当てはめない、`glmnetprobe5` (2)。R の lambda がその列から来る所は R の lambda を渡す)、NEW-reg-86 (限界がちょうど 0 だと R の経路が fdev で終わらず、制御が session に残る: R の誤り、`glmnetlimits3`)、NEW-reg-83 (cv にも: nlambda 3 で R を流し直して一致、`check1351-p3p-glmnetcv2`)、NEW-reg-87 (ridge の最初の lambda で R が 1e-36 を df に数える、`glmnetprobe5` (6))、NEW-reg-88 (null モデルの dev.ratio 2e-8)、NEW-reg-89 (全部の限界が 0 で R の lambda が NaN/Inf)、NEW-reg-90 (R の cv がエラー: 多項の maxit・2 点未満の折りの経路)、D0538 (R が最適の手前で止まる: 試験の中で ?glmnet の罰則つき目的関数を計算し、rStats.js が R 以下 (評価の丸めの範囲) を確認。thresh 1e-4・maxit を与えた所は rStats.js の thresh 1e-14 の当てはめで。cv は R を thresh 1e-14 で流し直して一致)、丸め (cv の lambda.min の同値)。
+- **残り (cv 11 件、it.skip のまま)**: #313・#605 (経路の長さ 100 対 6: 偏差比が丸めの 0 付近で R と rStats.js の止まる点が違う)、#337・#453・#478・#541・#591・#597 (極端な列と短い経路の組、R の流し直しとまだ一致しない)、#348 (多項 cvsd 0 対 8.5e-6)、#437・#537 (多項の nzero、最後のクラスの規則と極端な列の組)。
+- **試験** (FUZZ_FROM_EXPERIMENTS=1): fit 7 秒・predict 1 秒・分割の確かめ 通る (it.skip を外した)。cv 25 秒 (it.skip)。`check1351Fixes-p3b` +10 件 (R の値は `glmnetprobe6`・`glmnetnoint1`)、glmnet を使う既存の試験 10 ファイル + fuzz135-models・-realdata 通る。p3m の 4 件は流し直しで添字が変わったので `experiments/check1351-p3p-glmnet-p3mcases.json` (旧い実行の 4 件) を読むように。
+- **TSDoc を変えた所**: `GlmnetOptions.standardize`・`lowerLimits`・`upperLimits`、`CvGlmnetOptions.typeMeasure`、`CvGlmnetResult.cvm`・`cvsd`・`nzero`・`warnings`。
+- **既存の試験の期待値を変えた所**: `test/regression18-oracle-all.test.ts` の lambda.1se の参照の計算 (根拠: ?cv.glmnet と `experiments/fuzz1351-regression-glmnet.json` の #751)。`test/check1351Fixes-p3b.test.ts` の p3m の glmnet 4 件はデータの読み先だけ (期待値は同じ)。
+- **差異 DB の案**: 新 NEW-reg-85 (r-inaccurate)・NEW-reg-86 (r-bug、session に残る制御も)・NEW-reg-87 (r-inaccurate)・NEW-reg-88 (r-inaccurate)・NEW-reg-89 (r-bug)・NEW-reg-90 (r-bug)。D0538 に「thresh・maxit を与えた所も」、NEW-reg-83 に cv の折りの揃え方を追記。CHANGELOG の案: glmnet の切片なしの標準化を R の尺度に、cv.glmnet の重みつきの cvm・cvsd、lambda.1se を最大の lambda に、二項・多項の mse/mae、多項の nzero、測度の置き換えと警告、限界の符号のエラー、多項の限界つきの収束 (数分かかっていた)、極端な列での NaN と停滞を直した。
+- **oracle/fuzz1351.R**: regression-glmnet を足すなら流し直した版で。`check1351-p3p-glmnetcv2.R` は試験が experiments/ の json を直接読む (fixture 不要)。
+
+## 29. 順序・多項の 15 個目の種 1351015 — 終わりの条件は未達 (KNOWN 外 2 件、新しい種類 1)
+
+- 4991 件 (R 47 分、前の 14 種の 4664 件は完全に一致)。KNOWN 外 2 件・新しい種類 1 (newBySet 1351015 = 1):
+  - **clm #2331** (重み 1e8・equidistant・nominal ~ x2・singular): rStats.js は code 1・対数尤度 -17548.6、R は code 0・-86.96。**rStats.js が最大に届いていない誤り** (深刻度: 極端な入力)。同じ種類の #1792 (種 1351006) は NEW-reg-79 で KNOWN。
+  - **polr #568** (weightsFrac・singular): R の開始 glm の警告 "non-integer #successes in a binomial glm!" を rStats.js が出さない (ほかの 84 件では出している)、係数 1.97e7 対 1.79e7 (発散方向)。
+- 片づけていないので、repo の順序の実験・配列・oracle の写しは **14 種のまま戻した** (試験が赤にならないように)。15 種の実行は `/Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/p3p/ordinal15/` (配列・R・出力 20 MB) に、2 件の記録は `experiments/check1351-p3p-ordinal-seed15-cases.json`。次の担当: 2 件を片づけてから 15 種を戻し (配列に 1351015 を足して `fuzz-array.mjs`、出力を写すか流し直し)、さらに 16 個目を。
+
+## 30. BTm ほか 5 関数 — 未着手
+
+- 時間切れ。設計の案: 1 実験 `fuzz1351-regression-btm` で btm (要因: model {..・+ home・x[..]・x[..] + (1|..)} を extra、outcome 1 列/2 列、link、refcat、levels。player1・player2 は必須なので factors の default を error に edited)、btAbilities・qvcalc・worstErrors は同じ当てはめから、countsToBinomial は勝敗表。軸は勝数 (ties・constant・na・outlier・smallN) と選手の共変量 (尺度・offset)。
+
+## 31. 10 体目のまとめ
+
+- **網羅** (`fuzz-coverage.mjs --no-write --from-experiments`、回帰): 関数 未照合 5 → 5 (BTm ほか)、キー 9 → 9、値 3 → 3、組 7233 → 7233、3 個の組 1892 → 1892 (glmnet の群を機械に合わせたので警告が消え、流し直しで数は同じ)、軸の抜け 95 → 95。
+- **exempt・fn-map**: なし。
+- **試験の所要時間** (FUZZ_FROM_EXPERIMENTS=1): glmnet fit 7 秒・predict 1 秒・cv 25 秒 (it.skip)、ordinal 57 秒 (14 種、変更なし)。check1351Fixes-p3b 68 件。glmnet を使う既存の試験 12 ファイル 122 件通る。tsc のエラーは自分のファイルに 0。
+- **変更したファイル**: src `src/models/glmnet.ts`。試験 `test/fuzz1351-regression-glmnet.shared.ts`・`test/fuzz1351-regression-glmnet.test.ts`・`-predict.test.ts`・`-cv.test.ts` (コメント)、`test/check1351Fixes-p3b.test.ts` (+10、p3m の 4 件の読み先)、`test/regression18-oracle-all.test.ts` (lambda.1se の参照)。表 `briefs/check-1.35.1/factors/regression.json` (glmnet・cvGlmnet の groups)。実験 `experiments/fuzz1351-regression-glmnet.{R,json}`・`oracle/_fuzz1351-regression-glmnet.R` (流し直し)、新 `experiments/check1351-p3p-glmnet{limits1,limits2,limits3,probe5,probe6,noint1}.{R,txt}`・`check1351-p3p-glmnetcv2.{R,json}`・`check1351-p3p-glmnet-p3mcases.json`・`check1351-p3p-ordinal-seed15-cases.json`。記録 `experiments/check1351-p3b-log.md` (15 節)、この報告 (28〜31 節)。順序の実験・配列・写しは HEAD のまま (一度変えて戻した)。触れていない: oracle/fuzz1351.R・scripts/・test/fixtures/・todo.json・coverage.json・docs/・exempt.json・fn-map.json・`experiments/check1351-p3-chatgpt-request.md`・p3n の分野。
+- **oracle/fuzz1351.R に足すべき実験とパッケージ**: regression-glmnet (glmnet、流し直した版、2〜4 分)。fit・predict の試験は it.skip を外したので fixture に要る。`check1351-p3p-glmnetcv2.json` は試験が experiments/ から直接読む。
+- **未解明**: glmnet cv の 11 件 (28 節)、順序の 2 件 (29 節)。依頼文には足していない (R の実験で切り分けられる)。
+- **残り**: cv の 11 件と it.skip、順序の 2 件と 15・16 個目の種、BTm ほか 5 関数。
