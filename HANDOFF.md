@@ -32,13 +32,15 @@
 2. **Cmvpost** (rma.mv の predict・confint・profile、試験 skip): confintRmaMv・profileRmaMv がモデルにない成分で metafor と同じ誤りを
    出すように。predictRmaMv の newmods なしのモデルの扱いを確かめる。**照合の試験が約 240 秒** (profile の再当てはめ): 分割か件数を
    減らしてから有効に。詳細 `experiments/check1351-cmvpost-log.md`。
-3. 未着手: **aovEz** (afex の許可の判断が要る: ユーザーに聞く)、混合 11 (clmm・clmmAnova・clmmSummary・clmmVcov・coxme・coxmeAnova・
+3. 未着手: **aovEz** (ユーザーの決定 12-05: afex を許可する。イメージに afex 1.5.1 があることを確認済み。
+   scripts/r-experiment-check.mjs の ALLOWED_PACKAGES と REFERENCE_FUNCTIONS に P3v の effectsize と同じ形で足し、aov_ez と照合)、混合 11 (clmm・clmmAnova・clmmSummary・clmmVcov・coxme・coxmeAnova・
    coxmePredict・glmerAnova・glmerPredict・glmerSummary・lmerContest)、emmeans 2 (emmprep・kenwardRoger)。セッション 55 の節の
    1 の他の項目 (Croc・Ctdroc の 1 要因ずつ、時系列の fcstl と UNRESOLVED-ts-9・10、fn-map の BTabilities など) も残る。
 4. その後はセッション 55 の節の 2〜5 (区切りの統合で fixture・todo・索引の作り直し、P4/P5、P6、ユーザーの判断待ち)。
    oracle/fuzz1351.R に今回の 6 実験 (Bsel・Bsw・Banova・Bsvy・Cnet・Cmvpost) を足す。Cnet は約 39 分、Cmvpost は約 30 分。
-5. **ユーザーの判断待ちに追加**: NEW-Bsvy-2 (svyglm で欠測のある行を survey は設計の n に数える: rStats.js は完全な行だけ。
-   R に合わせて NaN の行を受けて n に数えるか、意図した違いにするか)。NEW-Bsvy-1 (重み 0 は誤り)・NEW-Bsel-1 (負の scale は誤り)・
+5. **ユーザーの決定 (12-05、推奨どおり)**: NEW-Bsvy-2 は意図した違い (R に合わせない)。svyglm は完全な行だけを受け、survey は
+   欠測の行も設計の n に数えるので標準誤差が sqrt(n²/(n²−1)) 倍違う、と差異 DB と svyglm の TSDoc に式つきで書く (P6 で)。
+   使う人から求められたら NaN の行を受けて n に数える形を検討。NEW-Bsvy-1 (重み 0 は誤り)・NEW-Bsel-1 (負の scale は誤り)・
    NEW-Bsel-2 (lm の "LRT" を Chisq として受ける) は推奨で意図した違いにした。glm の冪のリンクは quasi だけ (NEW-reg-54) と maxit の
    (0, 1) は誤り (D0401 の種類) は前の決定のまま svyglm にも適用。
 
