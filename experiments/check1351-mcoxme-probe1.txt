@@ -1,0 +1,19 @@
+iter.max -1 : error: Invalid value for iterations 
+iter.max 0 : beta 0  var 0.221789012  IPL -45.26298362  PPL -44.27331073  iter 5 21 
+iter.max 0.5 : beta 0  var 0.221789012  IPL -45.26298362  PPL -44.27331073  iter 5 21 
+iter.max 1 : beta 0.2236504463  var 0.221789012  IPL -43.00814585  PPL -42.07617579  iter 5 22 
+   warning: Ran out of iterations and did not converge 
+iter.max 2 : beta 0.2249068448  var 0.221789012  IPL -43.00600804  PPL -42.0720087  iter 5 23 
+iter.max 5 : beta 0.2249109124  var 0.221789012  IPL -43.00600903  PPL -42.07200866  iter 5 23 
+iter.max 20 : beta 0.2249109124  var 0.221789012  IPL -43.00600903  PPL -42.07200866  iter 5 23 
+iter.max 100 : beta 0.2249109124  var 0.221789012  IPL -43.00600903  PPL -42.07200866  iter 5 23 
+
+rStats.js (1.35.1 dev/check-1.35.1, coxme with control.iterMax):
+iter.max -1 : beta 0.000000000  var 0.000000000  IPL -44.27331073  PPL -44.27331073  warnings ["the Newton-Raphson iterations did not converge: a coefficient may be infinite"]
+iter.max 0 : beta 0.000000000  var 0.000000000  IPL -44.27331073  PPL -44.27331073  warnings ["the Newton-Raphson iterations did not converge: a coefficient may be infinite"]
+iter.max 0.5 : beta 0.2239316587  var 0.2229652457  IPL -43.00813158  PPL -42.07248636  warnings ["the Newton-Raphson iterations did not converge: a coefficient may be infinite"]
+iter.max 1 : beta 0.2239316587  var 0.2229652457  IPL -43.00813158  PPL -42.07248636  warnings ["the Newton-Raphson iterations did not converge: a coefficient may be infinite"]
+iter.max 2 : beta 0.2251021908  var 0.2229652457  IPL -43.00600262  PPL -42.06824245  warnings ["the Newton-Raphson iterations did not converge: a coefficient may be infinite"]
+iter.max 5 : beta 0.2251063320  var 0.2229652457  IPL -43.00600365  PPL -42.06824241  warnings []
+iter.max 20 : beta 0.2251063320  var 0.2229652457  IPL -43.00600365  PPL -42.06824241  warnings []
+iter.max 100 : beta 0.2251063320  var 0.2229652457  IPL -43.00600365  PPL -42.06824241  warnings []

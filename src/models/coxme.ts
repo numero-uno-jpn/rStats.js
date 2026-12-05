@@ -82,7 +82,15 @@ export interface CoxmeOptions {
   sparse?: readonly [number, number] | false;
   /** Control of the inner Newton-Raphson iterations. */
   control?: {
-    /** Maximum number of inner iterations per variance (default 100). */
+    /**
+     * The most Newton-Raphson iterations of the final fit at the estimated variances, started from 0 (R's
+     * `coxme.control(iter.max)`; truncated to an integer, as R's; a negative value is an error). The search over the
+     * variances is not limited by it (as R's, whose search has its own count of inner iterations): at each variance
+     * the inner iterations run to convergence. Without it the final fit also runs to convergence, from the search's
+     * last solution. R warns ("Ran out of iterations and did not converge") when the final fit stops at the limit
+     * (not for 0); R's inner iterations stop at a relative change of the penalized likelihood of 1e-8, rStats.js's at
+     * a step of 1e-11, so a small limit can stop rStats.js where R has converged.
+     */
     iterMax?: number;
   };
 }
@@ -299,6 +307,8 @@ interface InnerFit {
   iterations: number;
   /** Whether the inner Newton-Raphson converged (not: a coefficient running to infinity) */
   converged: boolean;
+  /** Whether it stopped at the limit of iterations */
+  limited: boolean;
 }
 
 /**
@@ -341,7 +351,10 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   if (sparse !== false && !(Array.isArray(sparse) && sparse.length === 2 && sparse[0]! >= 0 && sparse[1]! >= 0)) {
     throw new RangeError("'sparse' must be [minLevels, maxShare] or false");
   }
-  const iterMax = options.control?.iterMax ?? 100;
+  // R's iter.max: an integer (truncated), not negative; the final fit's limit only (below)
+  const givenIterMax = options.control?.iterMax;
+  if (givenIterMax !== undefined && !(Math.trunc(givenIterMax) >= 0)) throw new RangeError("Invalid value for iterations");
+  const iterMax = givenIterMax === undefined ? undefined : Math.trunc(givenIterMax);
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
   const parsed = parseFormula(formula, false, true);
   const lhs = parsed.responseExpr;
@@ -629,7 +642,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     }
     return factorStructured(A, q);
   };
-  const inner = (theta: readonly number[], from: Float64Array<ArrayBufferLike> = warm): InnerFit => {
+  const inner = (theta: readonly number[], from: Float64Array<ArrayBufferLike> = warm, limit = 100): InnerFit => {
     fillZ(lambdaOf(theta));
     let coef = from.slice();
     let iterations = 0;
@@ -646,9 +659,9 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       info.dense.forEach((j, a) => j < q && (info.dd[a * nd + a]! += 1));
       return info;
     };
-    const finish = (cur: { ev: ReturnType<typeof evaluatePenalizedCox>; ppl: number }, factor: StructuredFactor, ok = true): InnerFit => {
+    const finish = (cur: { ev: ReturnType<typeof evaluatePenalizedCox>; ppl: number }, factor: StructuredFactor, ok = true, limited = false): InnerFit => {
       const f = sparseSlopes ? sparseSlopeFactor(theta, coef) : hasSparse && exactNewton ? factorStructured(dropSparse(cur.ev.info!, sparseFlags), q) : factor;
-      return { coef, ppl: cur.ppl, pl: cur.ev.loglik, ipl: cur.ppl - 0.5 * f.logDetLead!, factor: f, iterations, converged: ok };
+      return { coef, ppl: cur.ppl, pl: cur.ev.loglik, ipl: cur.ppl - 0.5 * f.logDetLead!, factor: f, iterations, converged: ok, limited };
     };
     let cur = value(coef);
     let lastDec = Infinity;
@@ -667,7 +680,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       for (let j = 0; j < m; j++) maxRel = Math.max(maxRel, Math.abs(step[j]!) / (1 + Math.abs(coef[j]!)));
       const tiny = 1e-24 * (1 + Math.abs(cur.ppl));
       if (maxRel <= 1e-11 || (!(dec > tiny) && maxRel <= 1e-6) || (dec < 1e-16 * (1 + Math.abs(cur.ppl)) && dec >= lastDec && maxRel <= 1e-6) || !Number.isFinite(dec)) return finish(cur, factor, true);
-      if (iterations >= iterMax) return finish(cur, factor, false);
+      if (iterations >= limit) return finish(cur, factor, false, true);
       lastDec = dec;
       // Newton step with halving
       let t = 1;
@@ -897,11 +910,14 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   lambda.forEach((T) => {
     for (let c = 0; c < T.length; c++) for (let a = c; a < T.length; a++) thetaPos.push(T[a]![c]!);
   });
-  const fit = inner(thetaPos);
+  // (with control.iterMax, R's final fit: from 0, at most iterMax iterations, experiments/check1351-mcoxme-probe1.txt)
+  const fit = iterMax === undefined ? inner(thetaPos) : inner(thetaPos, new Float64Array(m), iterMax);
   // (the penalty's eigenvalue 1 in the directions the partial likelihood leaves free, such as the sum of a term's
   // intercepts, is lost to the rounding of an information of 1e16 times more, e.g. with weights of 1e200)
   if (fit.factor.singular) throw new RangeError("coxme: the penalized information is numerically singular (case weights too large for the penalty?)");
-  if (!fit.converged) warnings.add("the Newton-Raphson iterations did not converge: a coefficient may be infinite");
+  if (fit.limited && iterMax !== undefined) {
+    if (iterMax > 0) warnings.add("Ran out of iterations and did not converge");
+  } else if (!fit.converged) warnings.add("the Newton-Raphson iterations did not converge: a coefficient may be infinite");
 
   // 6. back to b and β
   const uOf = fit.coef;

@@ -1,0 +1,44 @@
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+case 70: R var 0.862904098431 IPL -90.9574120131 ; at rStats.js's var 0.862914521715: -90.957415326 
+   at rStats.js's var: R's loglik (null, IPL, PPL) -99.2955326171 -90.957415326 -85.8306666544 
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+   sparse off: R var 1.03404819311 IPL -90.5978924644 
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+case 183: R var 0.313575573018 IPL -10319.837339 ; at rStats.js's var 0.313570951871: -10319.8373503 
+   at rStats.js's var: R's loglik (null, IPL, PPL) -10644.8819092 -10319.8373503 -10260.5946803 
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+   sparse off: R var 0.32023448642 IPL -10319.0911907 
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+case 26: R var 0.5 IPL -61.4260821232 ; at rStats.js's var 0.500000000000: -61.4260821232 
+   at rStats.js's var: R's loglik (null, IPL, PPL) -66.0575756841 -61.4260821232 -59.1894283989 
+Warning message:
+In coxme.control(...) :
+  For numerical accuracy, eps (tolerance for an inner loop) should be < the relative tol of optim
+   sparse off: R var 0.492591404718 IPL -61.2366926144 
+
+rStats.js (dev/check-1.35.1):
+case 70: at its var: rStats.js's loglik (null, IPL, PPL) -99.2955326171 -90.9574144687 -85.8306666425; sparse off: var 1.03404821785 IPL -90.5978924644
+case 70: rStats.js var 0.862914521715 IPL -90.9574144687; at R's var 0.862904098431: -90.9574144688
+case 183: at its var: rStats.js's loglik (null, IPL, PPL) -10644.8819092 -10319.8373567 -10260.5946803; sparse off: var 0.320234404163 IPL -10319.0911907
+case 183: rStats.js var 0.313570951871 IPL -10319.8373567; at R's var 0.313575573018: -10319.8373567
+case 26: at its var: rStats.js's loglik (null, IPL, PPL) -66.0575756841 -61.4260728964 -59.1894283714; sparse off: var 0.500000000000 IPL -61.2367602489
+case 26: rStats.js var 0.500000000000 IPL -61.4260728964; at R's var 0.500000000000: -61.4260728964

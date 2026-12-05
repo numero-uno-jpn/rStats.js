@@ -1,0 +1,31 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-mixed-coxme.R (1.35.1 P3, the mixed area's functions not yet compared: coxme's fits, their predictions and anova). Survival times from a proportional hazards model with a group frailty, groups S, items I, a factor A, a covariate x, censoring, weights w. Extra factors: form (default Surv(time, status) ~ x + (1 | S); ax Surv(time, status) ~ A + x + (1 | S); two Surv(time, status) ~ x + (1 | S) + (1 | I)), type (predict: default lp, risk), with (anova: default the fit alone, its sequential table; coxme the fit against coxme without its first fixed term; coxph the fit against coxph of the fixed part). Options set by the maker: weights (string: the column w; given: the numbers), contrasts (A as contr.sum), vfixed and vinit (one variance per random term: 0.5 and 0.3), sparse (false: R's c(1e6, 0.02), which never uses the sparse approximation, rStats.js's false; given: c(5, 0.5), sparse for the factors with 5 levels or more), control.iterMax (R's coxme.control(iter.max = ...)). R's optimiser of the variances is tightened (optpar BFGS, reltol 1e-13) as in experiments/survival126-coxme1.R. The axes act on x (ties, constant, outlier, offset, scales), on the times (na: one time missing; ties of the times with ties), on n (smallN: 3 groups of 3); the weights axes on the weights; singular: no frailty. largeN is one case per function after the arrays.",
+  "seeds": [1354401, 1354402, 1354403],
+  "functions": {
+    "coxme": {
+      "export": "coxme",
+      "factors": ["ties", "weights", "contrasts", "vfixed", "vinit", "sparse", "control.iterMax", "form", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"],
+      "custom": ["weights", "contrasts", "vfixed", "vinit", "sparse", "control.iterMax"],
+      "levels": { "sparse": ["default", "false", "given"] },
+      "r": { "control.iterMax": "control" },
+      "extra": { "form": ["default", "ax", "two"] },
+      "forbidden": [
+        { "levels": { "weights": "default", "@weights0": "yes" }, "reason": "the weights axes act on the weights" },
+        { "levels": { "weights": "default", "@weightsExtreme": "yes" }, "reason": "the weights axes act on the weights" },
+        { "levels": { "weights": "default", "@weightsFrac": "yes" }, "reason": "the weights axes act on the weights" },
+        { "levels": { "contrasts": "given", "form": "default" }, "reason": "the contrasts are A's, not in the form" },
+        { "levels": { "contrasts": "given", "form": "two" }, "reason": "the contrasts are A's, not in the form" }
+      ]
+    },
+    "predict.coxme": {
+      "export": "coxmePredict",
+      "factors": ["form", "type", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "extra": { "form": ["default", "ax", "two"], "type": ["default", "risk"] }
+    },
+    "anova.coxme": {
+      "export": "coxmeAnova",
+      "factors": ["form", "with", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "extra": { "form": ["default", "ax", "two"], "with": ["default", "coxme", "coxph"] }
+    }
+  }
+}
