@@ -261,7 +261,7 @@
 | R018 | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval | 文案あり |  | 2026-11-30 | D0079 |
 | R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | 取り下げ |  | 2026-11-30 | D0081 |
 | R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | 文案あり |  | 2026-11-30 | D0086 |
-| R021 | R (stats) | glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici | 文案あり |  | 2026-11-30 | D0087 |
+| [R021](https://bugs.r-project.org/show_bug.cgi?id=19403) | R (stats) | binomial glm with large prior weights reports converged = TRUE at coefficients of 1e15 (no separation): the default start depends on the weights | 送付済み | 2026-12-06 | 2026-11-30 | D0087 |
 | [R022](https://bugs.r-project.org/show_bug.cgi?id=16008) | R (stats) | gaussian()$aic with prior weights 0: The gaussian family's aic takes log | 取り下げ |  | 2026-11-30 | D0101 |
 | R023 | R (stats) | residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi | 文案あり |  | 2026-11-30 | D0102 |
 | R024 | R (stats) | optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola | 文案あり |  | 2026-11-30 | D0106 |
@@ -407,7 +407,7 @@
 - R017 draft: decide whether to send (Exact: exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity)
 - R018 draft: decide whether to send (R (stats): wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval)
 - R020 draft: decide whether to send (dunn.test: step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons)
-- R021 draft: decide whether to send (R (stats): glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici)
+- R021 sent 2026-12-06: check for an answer (R (stats): binomial glm with large prior weights reports converged = TRUE at coefficients of 1e15 (no separation): the default start depends on the weights)
 - R023 draft: decide whether to send (R (stats): residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi)
 - R024 draft: decide whether to send (R (stats): optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola)
 - R025 draft: decide whether to send (nortest: pearson.test: A value whose pnorm rounds to 1 falls in class k + 1)

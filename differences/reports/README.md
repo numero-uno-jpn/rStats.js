@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (42)
+## draft (41)
 
 a draft exists; not sent
 
@@ -15,7 +15,6 @@ a draft exists; not sent
 | [R017](R017.md) | Exact | exact.test(method = "boschloo"), two-sided "square" | e-mail: the maintainer of Exact (Peter Calhoun, address in DESCRIPTION) |  | D0071 |
 | [R018](R018.md) | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0079 |
 | [R020](R020.md) | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by) | e-mail: the maintainer of dunn.test (Alexis Dinno, address in DESCRIPTION) |  | D0086 |
-| [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0087 |
 | [R023](R023.md) | R (stats) | residuals.glm (type = "deviance") without residual df | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0102 |
 | [R024](R024.md) | R (stats) | optim(method = "CG") (cgmin) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0106 |
 | [R025](R025.md) | nortest | pearson.test | e-mail: the maintainer of nortest (Uwe Ligges, address in DESCRIPTION) |  | D0134 |
@@ -59,7 +58,7 @@ worth reporting; nothing drafted or decided yet
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
 
-## sent (9)
+## sent (10)
 
 sent; no answer yet
 
@@ -70,6 +69,7 @@ sent; no answer yet
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 | [R006](R006.md) | urca | ur.pp (use.lag = 0, the lagged level) | e-mail: the maintainer of urca (Bernhard Pfaff, address in DESCRIPTION) | 2026-11-27 | D0804 |
 | [R011](R011.md) | R (stats) | splinefunH / splinefun(method = "monoH.FC") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-01 | D0574 |
+| [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models | 2026-12-06 | D0087 |
 | [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0908 |
 | [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 | [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 |  |
