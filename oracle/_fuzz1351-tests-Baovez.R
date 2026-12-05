@@ -121,6 +121,9 @@ make_ez <- function(row) {
   input <- list(data = list(id = I(d$id), G = I(d$G), W = I(d$W), V = I(d$V), y = num(d$y)))
   if (!is.null(ds$between)) input$between <- I(ds$between)
   if (!is.null(ds$within)) input$within <- I(ds$within)
+  # (the column names as the options id and dv, for scripts/fuzz-coverage.mjs)
+  input$id <- "id"
+  input$dv <- "y"
   add_case("aov_ez", input, o, val, fz_axes(row, o))
 }
 MAKERS <- list(aov_ez = make_ez)
