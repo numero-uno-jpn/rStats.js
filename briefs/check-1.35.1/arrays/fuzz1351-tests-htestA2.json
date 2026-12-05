@@ -1,0 +1,13 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestA2.R (1.35.1 P3s, the rest of the tests area's group A): polycor's polychor (ML, std.err; a table or two vectors) and polyserial (ML, std.err), lawstat's brunner.munzel.test (alternative, alpha as confLevel), coin's lbl_test (alternative, scores), car's leveneTest (center), BSDA's z.test (sigma.x, sigma.y, mu, alternative, conf.level) and epitools' oddsratio (method, conf.level; the score method from epiR's epi.2by2), on their options and the input axes.",
+  "seeds": [1351201, 1351202, 1351203, 1351204],
+  "functions": {
+    "polychor": { "export": "polychor", "factors": ["ML", "stdErr", "@constant", "@single", "@smallN", "@optionsCombined", "form", "dims"], "r": {"stdErr": "std.err"}, "extra": {"form": ["default", "vectors"], "dims": ["default", "2x2", "wide", "zeroRow"]} },
+    "polyserial": { "export": "polyserial", "factors": ["ML", "stdErr", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "cats"], "r": {"stdErr": "std.err"}, "extra": {"cats": ["default", "2", "5"]} },
+    "brunner.munzel.test": { "export": "brunnerMunzelTest", "factors": ["alternative", "confLevel", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "shift"], "custom": ["confLevel"], "extra": {"shift": ["default", "none", "separated"]} },
+    "lbl_test": { "export": "lblTest", "factors": ["alternative", "rowScores", "colScores", "@constant", "@single", "@smallN", "@optionsCombined", "dims"], "custom": ["alternative", "rowScores", "colScores"], "extra": {"dims": ["default", "2x3", "2x2", "5x4"]} },
+    "leveneTest": { "export": "leveneTest", "factors": ["center", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "groups"], "custom": ["center"], "extra": {"groups": ["default", "2", "5", "unequal"]} },
+    "z.test": { "export": "zTest", "factors": ["sigmaX", "sigmaY", "mu", "alternative", "confLevel", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined"], "r": {"sigmaX": "sigma.x", "sigmaY": "sigma.y", "confLevel": "conf.level"} },
+    "oddsratio": { "export": "oddsRatio", "factors": ["method", "confLevel", "@constant", "@smallN", "@optionsCombined", "cells"], "r": {"confLevel": "conf.level"}, "custom": ["method"], "extra": {"cells": ["default", "zero", "twoZeros", "large", "unbalanced"]} }
+  }
+}

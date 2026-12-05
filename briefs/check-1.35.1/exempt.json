@@ -1077,6 +1077,150 @@
         "@optionsCombined": "yes"
       },
       "reason": "cannot be: with alternative and method at their defaults only nperm can be given, one option (1.35.1 P3n)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "<0",
+        "sigmaY": "<0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "<0",
+        "sigmaY": "0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "<0",
+        "sigmaY": "(0,1)",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "<0",
+        "sigmaY": ">=1",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "0",
+        "sigmaY": "<0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "0",
+        "sigmaY": "0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "0",
+        "sigmaY": "(0,1)",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "0",
+        "sigmaY": ">=1",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "(0,1)",
+        "sigmaY": "<0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "(0,1)",
+        "sigmaY": "0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "(0,1)",
+        "sigmaY": "(0,1)",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "(0,1)",
+        "sigmaY": ">=1",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": ">=1",
+        "sigmaY": "<0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": ">=1",
+        "sigmaY": "0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": ">=1",
+        "sigmaY": "(0,1)",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": ">=1",
+        "sigmaY": ">=1",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
     }
   ]
 }

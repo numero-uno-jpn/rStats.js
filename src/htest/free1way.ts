@@ -636,7 +636,8 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
   if (options.exact === true) {
     if (K !== 2 || blocks.length !== 1 || cens) warnings.push("cannot compute exact permutation distribution in free1way");
     else {
-      if (obs.length > 60) warnings.push("cannot compute exact permutation distribution in free1way");
+      // (also by the total of the weights, the size of the expanded sample: a weight of 1e8 ran out of memory; R warns so)
+      if (obs.length > 60 || obs.reduce((t, o) => t + Math.round(o.w), 0) > 60) warnings.push("cannot compute exact permutation distribution in free1way");
       else result.perm.pValueExact = exactTwoSample(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.w), perm0.centred[0]!).p;
     }
   }

@@ -1,0 +1,4 @@
+x -0.399283649282134 | Ability modelled by predictors but no random effects 
+xz -0.428760004400521 0.325857603344395 | Player ability saturated - equivalent to fitting separate abilities. 
+xzR -0.428760259131091 0.325857796939629 sigma 0.1 | Player ability saturated - equivalent to fitting separate abilities. 
+qv 0.0994368717093766 1.843459371763 0.998015864012955 6.61645972212733 

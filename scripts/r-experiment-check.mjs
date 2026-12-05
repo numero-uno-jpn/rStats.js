@@ -50,6 +50,10 @@ const ALLOWED_PACKAGES = new Set([
   // pivot.R; in the oracle image since then): 1.35.1 P3, added while the owner was away, as recommended (the integrator's
   // decision of 2026-12-04). Their public functions are only called
   "extraDistr", "parallel", "tidyr",
+  // polycor, lawstat, coin, car, BSDA and epitools (the references of the tests area; in the oracle image): 1.35.1 P3s,
+  // added while the owner was away, as recommended (the integrator's decision of 2026-12-05). Their public functions are
+  // only called
+  "polycor", "lawstat", "coin", "car", "BSDA", "epitools",
 ]);
 
 /**
@@ -924,6 +928,52 @@ const REFERENCE_FUNCTIONS = [
   "separate_wider_delim", "separate_wider_position", "separate_wider_regex", "spread", "spread_", "starts_with",
   "tibble", "tidyr_legacy", "tribble", "unchop", "uncount", "unite", "unite_", "unnest", "unnest_", "unnest_auto",
   "unnest_legacy", "unnest_longer", "unnest_wider", "unpack",
+  // polycor 0.8.2, lawstat 3.6, coin 1.4.6, car 3.1.5, BSDA 1.2.2 and epitools 0.5.10.1 (the references of the tests
+  // area's polychor, polyserial, brunnerMunzelTest, lblTest, leveneTest, zTest and oddsRatio; in the oracle image since
+  // their oracle files): 1.35.1 P3s, added while the owner was away, as recommended (the integrator's decision of
+  // 2026-12-05). Their exported functions (getNamespaceExports; coin's confint, initialize and show are base R's, its
+  // classes and method tables left out), not car's S, coin's exact, covariance and size nor lawstat's cd: earlier
+  // experiments use them as variable names or strings (pracma's cd likewise). polycor's detectCores, lawstat's runs.test
+  // and car's logit, Recode and vif are listed above
+  "hetcor", "polychor", "polyserial",
+  "bartels.test", "brunner.munzel.test", "cmh.test", "gini.index", "j.maad", "laplace.test", "levene.test",
+  "lnested.test", "lorenz.curve", "ltrend.test", "mma.test", "neuhauser.hothorn.test", "nig.parameter", "rjb.test",
+  "rlm.test", "robust.mmm.test", "rqq", "sj.test", "symmetry.test",
+  "ansari_test", "ansari_trafo", "approximate", "ApproxNullDistribution", "AsymptNullDistribution", "asymptotic",
+  "chisq_test", "cmh_test", "conover_test", "consal_trafo", "dperm", "ExactNullDistribution", "expectation", "f_trafo",
+  "fisyat_test", "fligner_test", "fligner_trafo", "fmaxstat_trafo", "friedman_test", "id_trafo", "independence_test",
+  "klotz_test", "klotz_trafo", "koziol_test", "koziol_trafo", "kruskal_test", "lbl_test", "logrank_test",
+  "logrank_trafo", "logrank_weight", "maxstat_test", "maxstat_trafo", "mcp_trafo", "median_test", "median_trafo",
+  "mh_test", "midpvalue", "mood_test", "mood_trafo", "normal_test", "normal_trafo", "of_trafo", "ofmaxstat_trafo",
+  "oneway_test", "pperm", "pvalue", "pvalue_interval", "qperm", "quade_test", "quadrant_test", "rank_trafo", "rperm",
+  "savage_test", "savage_trafo", "sign_test", "spearman_test", "statistic", "support", "surv_test", "symmetry_test",
+  "taha_test", "trafo", "variance", "wilcox_test", "wilcoxsign_test", "zheng_trafo",
+  "adaptiveKernel", "Anova", "av.plot", "av.plots", "avPlot", "avPlot3d", "avPlots", "basicPower", "basicPowerAxis",
+  "bc", "bcnPower", "bcnPowerAxis", "bcnPowerInverse", "bcPower", "bcPowerAxis", "Boot", "bootCase", "box.cox",
+  "box.cox.powers", "box.cox.var", "box.tidwell", "boxCox", "boxCox2d", "boxCoxVariable", "Boxplot", "boxTidwell",
+  "brief", "carHexsticker", "carPalette", "carWeb", "ceres.plot", "ceres.plots", "ceresPlot", "ceresPlots",
+  "compareCoefs", "confidence.ellipse", "confidenceEllipse", "confidenceEllipses", "Confint", "contr.Helmert",
+  "contr.Sum", "contr.Treatment", "cookd", "cr.plot", "cr.plots", "crp", "crPlot", "crPlot3d", "crPlots",
+  "data.ellipse", "dataEllipse", "dbiwt", "deltaMethod", "densityPlot", "depan", "dfbetaPlots", "dfbetasPlots",
+  "durbin.watson", "durbinWatsonTest", "dwt", "ellipse", "Export", "gamLine", "hccm", "Identify3d", "Import",
+  "infIndexPlot", "influenceIndexPlot", "influencePlot", "inverseResponsePlot", "invResPlot", "invTranEstimate",
+  "invTranPlot", "levene.test", "leveneTest", "leverage.plot", "leverage.plots", "leveragePlot", "leveragePlots",
+  "lht", "linear.hypothesis", "linearHypothesis", "linearHypothesis.default", "loessLine", "makeHypothesis", "Manova",
+  "marginalModelPlot", "marginalModelPlots", "matchCoefs", "mcPlot", "mcPlots", "mmp", "mmps", "ncv.test", "ncvTest",
+  "nextBoot", "outlier.test", "outlierTest", "panel.car", "pointLabel", "poTest", "powerTransform", "Predict",
+  "printHypothesis", "probabilityAxis", "qq.plot", "qqp", "qqPlot", "quantregLine", "recode", "regLine",
+  "residualPlot", "residualPlots", "scatter3d", "scatterplot", "scatterplotMatrix", "showLabels", "sigmaHat",
+  "skewPower", "slp", "some", "sp", "spm", "spread.level.plot", "spreadLevelPlot", "strings2factors", "subsets",
+  "symbox", "Tapply", "testTransform", "wcrossprod", "which.names", "whichNames", "yjPower", "yjPowerAxis",
+  "CIsim", "Combinations", "EDA", "normarea", "nsize", "ntester", "SIGN.test", "SRS", "tsum.test", "z.test",
+  "zsum.test",
+  "ageadjust.direct", "ageadjust.indirect", "as.hour", "as.month", "as.week", "binom.approx", "binom.exact",
+  "binom.wilson", "colorbrewer.data", "colorbrewer.display", "colorbrewer.palette", "colors.matrix", "colors.plot",
+  "epicurve.dates", "epicurve.hours", "epicurve.months", "epicurve.table", "epicurve.weeks", "epidate", "epitab",
+  "epitable", "expand.table", "expected", "julian2date", "kapmeier", "oddsratio", "oddsratio.fisher", "oddsratio.midp",
+  "oddsratio.small", "oddsratio.wald", "or.midp", "ormidp.test", "pois.approx", "pois.byar", "pois.daly", "pois.exact",
+  "probratio", "rate2by2.test", "rateratio", "rateratio.midp", "rateratio.wald", "ratetable", "riskratio",
+  "riskratio.boot", "riskratio.small", "riskratio.wald", "tab2by2.test", "table.margins",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */

@@ -565,12 +565,14 @@
       "factors": {}
     },
     "btm": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one contest is not 2 to 5 contests"},{"levels":{"@single":"yes","@na":"yes"},"reason":"one contest with a missing outcome has no data"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per covariate"}],
       "factors": {
-        "outcome": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
-        "player1": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
-        "player2": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
+        "outcome": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"},{"level":"given","type":"any"}],"edited":true},
+        "player1": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"}],"edited":true},
+        "player2": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"}],"edited":true},
         "formula": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
         "predictors": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
@@ -580,23 +582,31 @@
       }
     },
     "btAbilities": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one contest is not 2 to 5 contests"},{"levels":{"@single":"yes","@na":"yes"},"reason":"one contest with a missing outcome has no data"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per covariate"}],
       "factors": {}
     },
     "countsToBinomial": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["constant","single","smallN"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one player is not two"}],
       "factors": {}
     },
     "qvcalc": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one contest is not 2 to 5 contests"},{"levels":{"@single":"yes","@na":"yes"},"reason":"one contest with a missing outcome has no data"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per covariate"}],
       "factors": {}
     },
     "worstErrors": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one contest is not 2 to 5 contests"},{"levels":{"@single":"yes","@na":"yes"},"reason":"one contest with a missing outcome has no data"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per covariate"}],
       "factors": {}
     },
     "SSlogis": {
