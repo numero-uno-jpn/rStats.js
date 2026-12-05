@@ -1,8 +1,9 @@
 # Jekyll configuration for GitHub Pages (.github/workflows/pages.yml). `plugins` adds jekyll-sitemap, which writes
 # sitemap.xml for Google Search Console (the pages Jekyll renders; the API reference, added later by the workflow, is
-# not in it); `defaults` keeps the Search Console verification file out of the sitemap. `exclude` is what Jekyll must
-# not copy into the site. The repository is about 200 MB and most of it is not part of the site (test fixtures, the
-# experiments' output, sources), so without this list every Pages run copied it all.
+# not in it); `defaults` keeps the Search Console verification file and the working records (experiments/, oracle/)
+# out of the sitemap, though those pages stay on the site. `exclude` is what Jekyll must not copy into the site. The
+# repository is about 200 MB and most of it is not part of the site (test fixtures, the experiments' output, sources),
+# so without this list every Pages run copied it all.
 #
 # The site is: README (the front page), the Markdown documents (docs/, CONTRIBUTING, ROADMAP, CHANGELOG,
 # THIRD_PARTY_NOTICES), demo/, llms.txt, the differences viewer (docs/differences/index.html) and the pages of
@@ -15,6 +16,14 @@ plugins:
 defaults:
   - scope:
       path: google2d1dd5a3df179e2d.html
+    values:
+      sitemap: false
+  - scope:
+      path: experiments
+    values:
+      sitemap: false
+  - scope:
+      path: oracle
     values:
       sitemap: false
 
