@@ -2905,13 +2905,13 @@
     "package": "R (stats)",
     "component": "ARMAacf (lag.max = 0, pacf; stationarity)",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "draft",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19400",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
-      "sent": null,
+      "sent": "2026-12-06",
       "lastChecked": null,
       "resolved": null
     },
@@ -2924,7 +2924,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "notes": "Drafted by Claude on 2026-12-01 (session 51); found from R outputs only (clean room). Sent 2026-12-06 (session 59) without the stationarity part of the draft (ARMAacf(1.1) above 1: likely answered as documented behaviour); the segfault re-checked on R 4.6.2 aarch64 that day (x86_64 emulation hangs).",
     "bugReport": {
       "title": "ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -2949,6 +2949,14 @@
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19400",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19400",
+      "text": "differences/reports/sent/R057-2026-12-06.md"
     }
   },
   {

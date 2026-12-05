@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (44)
+## draft (43)
 
 a draft exists; not sent
 
@@ -43,7 +43,6 @@ a draft exists; not sent
 | [R054](R054.md) | R (stats) | convolve(type = "filter") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0924 |
 | [R055](R055.md) | R (stats) | StructTS with missing values (loglik) | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0929 |
 | [R056](R056.md) | R (stats) | makeARIMA (non-stationary phi, SSinit) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0931 |
-| [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0933 |
 | [R058](R058.md) | R (stats) | acf2AR (a sequence that is not positive definite) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0933 |
 | [R059](R059.md) | R (splines) | splineDesign with a negative derivs | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0936 |
 | [R060](R060.md) | R (splines) | interpSpline (scale of x, period, ord) | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0937 |
@@ -61,7 +60,7 @@ worth reporting; nothing drafted or decided yet
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
 
-## sent (5)
+## sent (6)
 
 sent; no answer yet
 
@@ -72,6 +71,7 @@ sent; no answer yet
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 | [R006](R006.md) | urca | ur.pp (use.lag = 0, the lagged level) | e-mail: the maintainer of urca (Bernhard Pfaff, address in DESCRIPTION) | 2026-11-27 | D0804 |
 | [R011](R011.md) | R (stats) | splinefunH / splinefun(method = "monoH.FC") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-01 | D0574 |
+| [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 
 ## acknowledged (3)
 
