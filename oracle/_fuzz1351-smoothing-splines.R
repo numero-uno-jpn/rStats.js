@@ -652,6 +652,8 @@ lev <- function(row, k) if (k %in% names(row)) row[[k]] else "default"
 LARGE <- 0
 # an axis of a case outside the arrays ("ties", "constant", "single" for the interpolating splines), "" inside them
 EXTRA <- ""
+# increasing y for the spline objects of npolySpline and nbSpline (backSpline of each kind, at the end)
+MONO <- FALSE
 has <- function(row, axis) EXTRA == axis || fz_has(row, axis)
 case <- function(fn, input, o, val, row) add_case(fn, input, o, val, if (LARGE > 0) "largeN" else if (EXTRA != "") EXTRA else fz_axes(row, o))
 n_of <- function(row) if (LARGE > 0) LARGE else if (has(row, "single")) 1 else if (has(row, "smallN")) sample(4:5, 1) else sample(8:16, 1)
@@ -792,6 +794,7 @@ object_of <- function(row) {
     return(if (kind == "ppolySpline") polySpline(s) else s)
   }
   d <- xy_of(row)
+  if (MONO) d$y <- sort(d$y)
   if (kind == "polySpline") return(backSpline(interpSpline(d$x, sort(d$y))))
   interpSpline(d$x, d$y, bSpline = kind == "nbSpline")
 }
@@ -862,5 +865,22 @@ for (k in list(c("nbSpline", ">=1", "default"), c("npolySpline", "default", "def
     list(x = num(p$x), y = num(p$y))
   }, function(row, o) c(o, list(deriv = -1)))(row)
 }
+
+# backSpline of an increasing spline of each kind without axes (the arrays' rows of npolySpline and nbSpline are not
+# monotone, R's error "spline must be monotone", and those of polySpline all failed to make the object: one comparison
+# of a value before; the small remnants of session 55, experiments/check1351-backspline-log.md)
+MONO <- TRUE
+for (k in list(c("npolySpline", "default"), c("nbSpline", ">=1"), c("polySpline", "default"))) {
+  f <- FZ_ARRAYS[["backSpline"]]$factors
+  row <- setNames(ifelse(startsWith(f, "@"), "no", "default"), f)
+  row[["kind"]] <- k[1]
+  row[["order"]] <- k[2]
+  message("backSpline (increasing, ", k[1], ")")
+  for (r in 1:2) {
+    set.seed(1351500 + 10 * match(k[1], c("npolySpline", "nbSpline", "polySpline")) + r)
+    object_case("backSpline", function(s, a, o) objrec(backSpline(s)))(row)
+  }
+}
+MONO <- FALSE
 
 emit()

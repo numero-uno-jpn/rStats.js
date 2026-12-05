@@ -125,7 +125,26 @@ function scaleInvariant(c: FuzzCase): boolean {
   return x.length === y.length && x.every((v, i) => (Number.isNaN(v) && Number.isNaN(y[i]!)) || Math.abs(v - y[i]!) <= 1e-10 * scale);
 }
 
+/** backSpline of a back spline (a polySpline) returns the spline through the original points: its knots and values are the given spline's values and knots */
+function backOfBack(c: FuzzCase): boolean {
+  if (c.opts.kind !== "polySpline" || !/^no applicable method for 'backSpline' applied to an object of class "c\('polySpline'/.test(c.r.error ?? "")) return false;
+  try {
+    const s = objectOf(c.input) as { knots: number[]; coefficients: number[][] };
+    const b = backSpline(s as SplineObject);
+    const v = s.coefficients.map((r) => r[0]!);
+    return b.knots.length === v.length && b.knots.every((k, i) => Math.abs(k - v[i]!) <= 1e-12 * Math.abs(v[i]!)) &&
+      b.coefficients.every((r, i) => Math.abs(r[0]! - s.knots[i]!) <= 1e-12 * Math.abs(s.knots[i]!));
+  } catch {
+    return false;
+  }
+}
+
 const KNOWN: KnownFuzz[] = [
+  {
+    fn: "backSpline",
+    when: backOfBack,
+    reason: "NEW-smooth-20 (design): backSpline of a back spline (a polySpline of increasing values): R has no method (\"no applicable method for 'backSpline' applied to an object of class c('polySpline', 'spline')\"); rStats.js inverts it as any monotone spline in polynomial form, the spline through the original points (its knots and values those of the interpolating spline)",
+  },
   ...(["bs", "ns", "predict.basis"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => scaled(c) && js(c) !== undefined && (scaleInvariant(c) || rNonFinite(c) || has(c, "offset") || /NA\/NaN\/Inf in foreign function call|non-finite knots/.test(c.r.error ?? "")),
