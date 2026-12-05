@@ -111,15 +111,17 @@ export const KNOWN: KnownFuzz[] = [
     when: (c: FuzzCase) => has(c, "na") && rWarns(c, /missing value deleted/),
     reason: "D0957 and D0812: a missing value among the first observations (of the series, or of its seasonally adjusted series): R's ets warns and fits from other initial states (another model)",
   })),
-  ...["stlf", "forecast"].map((fn) => ({ fn, when: tiny, reason: TINY })),
+  // (stlf's tiny series agree since its missing values are interpolated as R's: experiments/check1351-ts9-log.md)
+  { fn: "forecast", when: tiny, reason: TINY },
   ...["stlf", "stlm"].map((fn) => ({ fn, when: (c: FuzzCase) => notWorse(c, js(c)?.loglik as number | undefined), reason: D0802 })),
   {
     fn: "stlf",
     when: (c) => {
       const m = String(js(c)?.method ?? ""); const r = String((c.r.value as { method?: string } | undefined)?.method ?? "");
-      return has(c, "na") && has(c, "offset") && m !== r && m.replace(/ETS\([AM],/, "ETS(") === r.replace(/ETS\([AM],/, "ETS(");
+      const o = observed(c);
+      return Math.max(...o) - Math.min(...o) < 1e-3 && m !== r && m.replace(/ETS\([AM],/, "ETS(") === r.replace(/ETS\([AM],/, "ETS(");
     },
-    reason: "UNRESOLVED-ts-9 (one look, seed 1351005): a series near 1e8 with a missing value: R chooses multiplicative errors whose fit has a log-likelihood above rStats.js's fit of the same model (-323.43 against -324.09; rStats.js's additive fit -323.80), so the choice between A and M differs; whether R's likelihood with the missing value counted (D0812) or rStats.js's optimiser at that level makes the gap is not settled",
+    reason: "D0808's kind (TINY): a series of 1e8 whose spread is below 1e-3 (the offset and 2^-20: 1e-5, about a thousand ulps of the level): the log-likelihoods of additive and multiplicative errors agree to 1e-4 and R's optimiser stops by its absolute rule, so the choice between A and M differs (R's M 135.17283 against rStats.js's M 135.17270 and A 135.17268; or rStats.js's M 778.583 above R's 778.455); experiments/check1351-ts9-log.md (UNRESOLVED-ts-9 was the missing value, fixed)",
   },
   { fn: "forecast", when: (c) => notWorse(c, forecastLoglik(c)), reason: D0802 },
 ];
