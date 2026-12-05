@@ -1,5 +1,51 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 55 の最後 (2026-12-05): 1.35.1 は P3 の大部分まで。次のセッションはエージェントを使わない
+
+**ユーザーの指示 (12-05)**: token が少ないので、次のセッションは**エージェントを起こさず、私が直接作業する**。
+作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)、HEAD `fc0f6991`。設計 `briefs/check-1.35.1.ja.md` (特に 6 節の決まり:
+R は標準入力、コミットごとに別の作業ツリーで全体の試験、照合の試験は単独で 40 秒未満、KNOWN は原因を試験の中で確かめる述語、
+生成ブロックの中に手で書かない、fixture はそのコミットの実験から作る、途中の全体の試験は `FUZZ_FROM_EXPERIMENTS=1`)。
+各担当の報告は `briefs/check-1.35.1/{p0,p1,p1-emmixed,p1-integ,p2,p2c,p2g,p2f,p2-integ,p3a,p3b,p3i,p3n,p3q,p3s,p3t,p3u,p3v}-done.ja.md`
+(直したもの・差異 DB の案・CHANGELOG の案・TSDoc の要る所はここにある)。
+
+**網羅** (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`、91 実験 130807 件): 未照合の関数 593 → 35
+(tests 22・mixed 11・emmeans 2)、2 個の組 598891 → 111423。0 の分野: causal・descriptive・distributions・linalg・numerics・
+regression・smoothing・special・timeseries・plot・multivariate (組は少し残る)。
+
+**最後の全体の試験** (dd78b2a8、FUZZ_FROM_EXPERIMENTS=1): 985 ファイル通過。落ちたのは fuzzCoverage (todo.json の作り直し待ち)
+と rIndexDoc (`docs/r-functions.md` の作り直し待ち) だけ。その後 1ea722dd・5d310880・fc0f6991 は未確認。
+
+### 残りの作業 (この順)
+1. **P3 の残り**:
+   - tests 群 B: Bsel (add1・drop1・step・stepAIC・extractAIC) の 89 種類の仕分け (試験は it.skip。手がかり: glm の scale > 0 を
+     R は分散に使い rStats.js は無視、scale < 0、steps が (0,1)、lm で test "LRT")。未着手 Anova・aovEz (afex の許可の判断が要る)・
+     aovSummary・modelMatrix・decompDesign・coefci・coeftest・vcovCL・vcovHC・svyglm。Bes は 6 つ目の種が R で 36 分以上 (終わり
+     の条件は未確認、oracle に載せるときはケースごとの時間の上限)。`p3v-done.ja.md`。
+   - tests 群 C: predictRmaMv・confintRmaMv・profileRmaMv、ネットワークメタ 9 関数 (discomb・netcomb・netconnection・netleague・
+     netmeasures・netmeta・netposet・netrank・netsplit)、Croc・Ctdroc の 1 要因ずつの行・powerRocTest の sigLevel null の区分・
+     4 つ目の種。`p3u-done.ja.md` (P3w の節)。
+   - 時系列: fcstl の 6 つ目の種、UNRESOLVED-ts-9・10。`p2f-done.ja.md` (p2k の節)。
+   - 混合 11・emmeans 2 の未照合の関数 (まだ誰も手を付けていない。fn-map の対応と実験)。
+   - 小さな残り: fn-map の BTabilities・qvcalc の player1/2/outcome (R のオプションが届かない 29 件)、multivariate の cmdscale の
+     xRet、smoothing の backSpline の polySpline、`experiments/check1351-p2e-kmeans-macqueen1.txt.tmp` (未追跡、削除はユーザーの
+     許可が要る)。
+2. **区切りの統合** (エージェントが動いていない今がその時): 全分野の fixture を最新のコミットで作り直す
+   (`RSTATS_ORACLE_NAME=... FUZZ1351_ONLY='^fuzz1351-(<areas>)-' npm run oracle -- fuzz1351`、きれいな作業ツリー
+   `~/.claude/jobs/e76da9c2/tmp/wt-full` で。全分野で数時間)、`node scripts/fuzz-fixture-check.mjs` (R 自身が決まらない少数の
+   DIFF は既知: numerics の interp・nlm・optim、smoothing の fns・splines、timeseries の fcutil・urtest、regression の mle)、
+   `node scripts/r-index.mjs` と `--ja`、`fuzz-coverage.mjs --write-todo`、環境変数なしの全体の試験を Node 24 と 22。
+3. **P4/P5**: 外部の読み手への依頼文 `experiments/check1351-p3-chatgpt-request.md` (15 項目、送るのはユーザー)。lmer(REML: false)
+   が θ 0 の局所解に止まる件 (case 197)。各報告の「直していない誤り」。
+4. **P6**: 差異 DB (各報告の NEW-* の案、数百件。`node scripts/differences.mjs`)、CHANGELOG (「結果が変わる修正」を先頭に:
+   metafor の level、gsdesign の両側の無益性、balTab の既定の SD、ets の damped、caCoord の既定、rqPredict の newdata、gee の
+   対の順と重み、vcalc、powerPaired2x2、powerStratify、grubbsTest、netmeta の pairwise の sm、qcc の sizes、glmnet の
+   intercept なし・cv の重み・lambda.1se・cv の lambda、kalmanForecast の Pn、stlm の残差、lambda auto、Arima の drift、
+   rfree1way、free1way の nbins・Rao、epiR の標本サイズ、glmInfluence、timeROCAucCurve の fp、survSplit、metapropGlmm など)、
+   TSDoc の英文の追記と日本語 API の訳、exempt の combos (tests に 163 件など) の点検、試験の分割の後の全体の時間、公開の手順。
+5. ユーザーの判断待ち: R への報告の候補 (kmeans の MacQueen の 1e294、pbSpline の predict(deriv = -1)、qcc の OC 曲線、
+   pROC の 2 曲線ブートストラップの検出力、survRM2 の同順位、tmerge の cumevent)。aovEz の afex を許可するか。
+
 ## セッション 55 (2026-12-04): 1.35.1 の P0 (網羅の一覧と部品) ができた
 
 作業ブランチ `dev/check-1.35.1` (main 3061fced から、手元だけ、未コミット)。設計 `briefs/check-1.35.1.ja.md` に 2.1 節
