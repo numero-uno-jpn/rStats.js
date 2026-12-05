@@ -184,6 +184,7 @@ const MV_TAIL_NAN = "NEW-misc-7 (r-fails): mvtnorm's pmvnorm and pmvt are NaN (w
 const rError = (re: RegExp) => (c: FuzzCase): boolean => c.r.error !== undefined && re.test(c.r.error);
 const Q_STOPS = "D0401's kind (R stops): mvtnorm's qmvnorm and qmvt stop on a two-sided quantile for p < 0.5 (\"cannot compute two-sided quantile for p < 0.5\"; P(-c <= X <= c) = p has its root), on p = 0 or 1 (qmvnorm in two or more dimensions: \"'upper' not specified or contains NA\", qmvt: \"'p' is not a double between zero and one\"; rStats.js the ends of the support, as R's one-dimensional qmvnorm), on a univariate sigma other than 1 in qmvt, and after the experiment's 30 s";
 const Q_MINPTS = "NEW-misc-8 (r-inaccurate): qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below: mvtnorm integrates with its minimum number of points (752 in three dimensions, its help), and its probability at its quantile is 1e-3 off the target (more than its f.quantile and the tolerances)";
+const Q_NEGATIVE_DF = "D0401's kind (R stops): qmvt with a negative df: rStats.js NaN, as mvtnorm in most cases (\"NaNs produced\"), where mvtnorm's root search stops for some (\"f.lower = f(lower) is NA\")";
 /** maxpts below 1000 with abseps of 0 or below (mvtnorm's minimum number of points, no tolerance) */
 const lowBudget = (c: FuzzCase): boolean => has(c, "maxpts") && !(num1(c.opts.maxpts) >= 1000) && has(c, "abseps") && num1(c.opts.abseps) <= 0;
 
@@ -203,7 +204,7 @@ export const KNOWN: KnownFuzz[] = [
   { fn: "qmvt", when: rError(/'df' is not an integer|.df. is not an integer/), reason: "D0949: mvtnorm's qmvt takes an integer df only (\"'df' is not an integer\")" },
   { fn: "qmvt", when: rError(/two-sided quantile|not specified or contains NA|not a double between zero and one|not implemented for univariate|elapsed time limit/), reason: Q_STOPS },
   { fn: "qmvt", when: lowBudget, reason: Q_MINPTS },
-  { fn: "qmvt", when: (c) => num1(c.input.df) < 0 && c.r.error !== undefined, reason: "D0401's kind (R stops): qmvt with a negative df: rStats.js NaN, as mvtnorm in most cases (\"NaNs produced\"), where mvtnorm's root search stops for some (\"f.lower = f(lower) is NA\")" },
+  { fn: "qmvt", when: (c) => num1(c.input.df) < 0 && c.r.error !== undefined, reason: Q_NEGATIVE_DF },
   { fn: "pmvnorm", when: reversed, reason: MV_REVERSED },
   { fn: "pmvnorm", when: oneDimCorr, reason: MV_ONE_DIM },
   { fn: "pmvnorm", when: rNaN, reason: MV_TAIL_NAN },
@@ -227,30 +228,48 @@ export const KNOWN: KnownFuzz[] = [
 ];
 
 // ---- the parts: the comparison split over test files, each under the test timeout (1.35.1 P3j; FuzzPart) ----
-// The quantiles are split further by the arrays' seeds (each case's set): about 35 s a seed for qmvnorm and 55 s for
-// qmvt on a busy machine, almost all of it the reference probabilities to abseps 1e-6 in three and five dimensions.
+// The quantiles are split by the arrays' seeds (each case's set) and, within a seed, by the array's dimension (a: the
+// levels one and default, b: three and five); qmvt's a by the array's abseps (a0: its level 0, where the one-dimensional
+// t runs to maxpts): 4 to 30 s a part alone, almost all of it rStats.js's quantile and the reference probabilities to
+// abseps 1e-6 (1.35.1 P3q; by the seeds alone they took 43 to 72 s alone, by pairs of seeds for qmvnorm, and up to
+// 120 s with other tests in parallel).
 /** A case outside the arrays: the heavy budgets of mvtnorm's functions (no array seed; heavy_cover of the experiment) */
 const outsideArrays = (c: FuzzCase): boolean => c.set === undefined;
-const seedPart = (fn: string, seeds: readonly number[]): FuzzPart => ({ name: `${fn}-${seeds.join("-")}`, fns: [fn], select: (c) => c.set !== undefined && seeds.includes(c.set) });
+const SEEDS = [1351011, 1351012, 1351013, 1351014, 1351015];
+/** The array's dimension of a case: one or default (a), three or five (b) */
+const lowDim = (c: FuzzCase): boolean => c.factors?.dim === "one" || c.factors?.dim === "default";
+const seedPart = (fn: string, seed: number, half: "a" | "b"): FuzzPart => ({ name: `${fn}-${seed}-${half}`, fns: [fn], select: (c) => c.set === seed && lowDim(c) === (half === "a") });
+/** qmvt's a of a seed without (a) or with (a0) the array's abseps 0 */
+const qmvtLowPart = (seed: number, zero: boolean): FuzzPart => ({ name: `qmvt-${seed}-${zero ? "a0" : "a"}`, fns: ["qmvt"], select: (c) => c.set === seed && lowDim(c) && (c.factors?.abseps === "0") === zero });
+/** abseps at its default or below 0 (a), or 0 or 1e-6 (b), of a case outside the arrays */
+const abseps = (c: FuzzCase, half: "a" | "b"): boolean => (!has(c, "abseps") || num1(c.opts.abseps) < 0) === (half === "a");
+const heavyDim = (c: FuzzCase, d: number): boolean => outsideArrays(c) && num1(c.input.dim) === d;
+const maxpts = (c: FuzzCase): number | undefined => (has(c, "maxpts") ? num1(c.opts.maxpts) : undefined);
 export const PARTS: readonly FuzzPart[] = [
   { name: "arrays", fns: ["dmultinom", "pbirthday", "qbirthday", "psmirnov", "qsmirnov", "pbvnorm", "pmvnorm", "pmvt"], select: (c) => !outsideArrays(c) },
-  ...[[1351011, 1351012], [1351013, 1351014], [1351015]].map((seeds) => seedPart("qmvnorm", seeds)),
-  ...[1351011, 1351012, 1351013, 1351014, 1351015].map((seed) => seedPart("qmvt", [seed])),
-  // the heavy budgets outside the arrays: the probabilities together, the quantiles by dimension, and in five dimensions
-  // by maxpts (its default, or 25000 and 1e5): 10 to 14 s a quantile in five dimensions
+  ...SEEDS.flatMap((seed) => [seedPart("qmvnorm", seed, "a"), seedPart("qmvnorm", seed, "b")]),
+  ...SEEDS.flatMap((seed) => [qmvtLowPart(seed, false), qmvtLowPart(seed, true), seedPart("qmvt", seed, "b")]),
+  // the heavy budgets outside the arrays: the probabilities together; the quantiles by dimension and maxpts (its
+  // default, 25000 or 1e5), and in five dimensions by abseps (3 to 10 s a quantile in five dimensions)
   { name: "heavy-p", fns: ["pmvnorm", "pmvt"], select: outsideArrays },
   ...["qmvnorm", "qmvt"].flatMap((fn): FuzzPart[] => [
-    { name: `heavy-${fn}-3`, fns: [fn], select: (c) => outsideArrays(c) && num1(c.input.dim) === 3 },
-    { name: `heavy-${fn}-5-default`, fns: [fn], select: (c) => outsideArrays(c) && num1(c.input.dim) === 5 && !has(c, "maxpts") },
-    { name: `heavy-${fn}-5-maxpts`, fns: [fn], select: (c) => outsideArrays(c) && num1(c.input.dim) === 5 && has(c, "maxpts") },
+    { name: `heavy-${fn}-3-default`, fns: [fn], select: (c) => heavyDim(c, 3) && maxpts(c) === undefined },
+    { name: `heavy-${fn}-3-maxpts`, fns: [fn], select: (c) => heavyDim(c, 3) && maxpts(c) !== undefined },
+    ...(["a", "b"] as const).map((half) => ({ name: `heavy-${fn}-5-default-${half}`, fns: [fn], select: (c: FuzzCase) => heavyDim(c, 5) && maxpts(c) === undefined && abseps(c, half) })),
+    { name: `heavy-${fn}-5-25000`, fns: [fn], select: (c) => heavyDim(c, 5) && maxpts(c) === 25000 },
+    ...(["a", "b"] as const).map((half) => ({ name: `heavy-${fn}-5-1e5-${half}`, fns: [fn], select: (c: FuzzCase) => heavyDim(c, 5) && maxpts(c) === 1e5 && abseps(c, half) })),
   ]),
 ];
 /**
- * The part that checks a known difference for staleness (by its reason; the others: the first part of its function).
- * 1.35.1 P3j's run of every part with all its known differences checked: each occurs in the first part of its
- * function (none only outside the arrays).
+ * The part that checks a known difference for staleness (by its function and reason; the others: the first part of
+ * its function). From a run of every part with all its known differences checked (1.35.1 P3j, again for P3q's parts):
+ * each occurs in the first part of its function but these three (none only outside the arrays).
  */
-const OWNERS = new Map<string, string>([]);
+const OWNERS = new Map<string, string>([
+  [`qmvnorm ${Q_MINPTS}`, "qmvnorm-1351012-b"],
+  [`qmvt ${Q_MINPTS}`, "qmvt-1351011-b"],
+  [`qmvt ${Q_NEGATIVE_DF}`, "qmvt-1351011-b"],
+]);
 export const ownerOf = (k: KnownFuzz): string => OWNERS.get(`${k.fn} ${k.reason}`) ?? PARTS.find((p) => p.fns.includes(k.fn))!.name;
 /** The comparison of one part (checkFuzz's counts) */
 export const checkPart = (name: string): Record<string, number> => checkFuzzPart(EXP, CALLS, KNOWN, PARTS, name, ownerOf);

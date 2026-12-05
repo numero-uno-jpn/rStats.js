@@ -328,6 +328,8 @@ function minimiseProfile(
     rejectNonFinite: true,
     failure: "mixed-model profile minimisation did not converge",
     robust: true,
+    // (evaluate and gradientOf are functions of the parameters: the deviance at the fit's fixed start of the modes)
+    pure: true,
   };
   // A profile point can be harder to minimise than the fitted model. If the trust-region
   // iteration stalls, restart from its best finite point; never treat an unconverged value as a profile.

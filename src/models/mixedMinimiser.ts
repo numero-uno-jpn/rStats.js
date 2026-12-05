@@ -95,6 +95,14 @@ export interface MinimiserProblem {
    * rounding) end the minimisation there, converged if the gradient is below the tolerance (see localMinimum)
    */
   robust?: boolean;
+  /**
+   * `evaluate` is a function of x alone (no state kept between calls): a local minimisation computes it once per
+   * point (bit for bit) and gives the same result again. A minimisation whose steps the criterion's rounding cannot
+   * tell apart can go back and forth between two points until its limit of iterations, evaluating the same points
+   * and differences of the Hessian again: half of the evaluations of a glmer profile with nAGQ > 1 (1.35.1 P3q,
+   * fuzz1351-mixed-new). The results are unchanged.
+   */
+  pure?: boolean;
 }
 
 /** The result of a local minimisation: the point, its criterion and whether it converged */
@@ -242,8 +250,19 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
   let theta = start.map((v, j) => (held.has(j) ? 0 : v));
   /** The lowest point evaluated with a finite criterion and gradient (robust: reported with a failure) */
   let best: { theta: number[]; f: number } | undefined;
+  /** The evaluations by the exact values of x (problem.pure; String gives a double's shortest exact form, -0 apart) */
+  const done = problem.pure === true ? new Map<string, { f: number; g: number[] }>() : undefined;
   const evaluate = (x: readonly number[]): { f: number; g: number[] } => {
-    const r = problem.evaluate(x);
+    let r: { f: number; g: number[] } | undefined;
+    if (done === undefined) r = problem.evaluate(x);
+    else {
+      const key = x.map((v) => (Object.is(v, -0) ? "-0" : String(v))).join(",");
+      r = done.get(key);
+      if (r === undefined) {
+        r = problem.evaluate(x);
+        done.set(key, r);
+      }
+    }
     if (robust && Number.isFinite(r.f) && r.g.every(Number.isFinite) && (best === undefined || r.f < best.f)) {
       best = { theta: x.map((v) => (v === 0 ? 0 : v)), f: r.f };
     }

@@ -140,16 +140,21 @@ export const KNOWN: KnownFuzz[] = [
 ];
 
 
-/** The parts of the comparison (each test file under the test timeout) */
+/** The parts of the comparison (each test file under the test timeout; 1.35.1 P3q: each under 40 s alone) */
 const SWT = ["shirleyWilliamsTest"];
 /** The calls with an exact multivariate t or normal probability (rStats.js integrates them; the slow ones) */
 const EXACT = ["dunnettTest", "kwManyOneConoverTest"];
 const GLHT = ["glht.Dunnett"];
+/** multcomp's Dunnett on the arrays of the seeds 1351043 and 1351044 (the other seeds and the cases outside: glht) */
+const glhtLater = (c: FuzzCase): boolean => c.set === 1351043 || c.set === 1351044;
 export const PARTS: FuzzPart[] = [
   { name: "main", fns: Object.keys(CALLS).filter((fn) => ![...SWT, ...EXACT, ...GLHT].includes(fn)), select: () => true },
-  { name: "exact", fns: EXACT, select: () => true },
-  { name: "glht", fns: GLHT, select: () => true },
+  { name: "exact", fns: ["dunnettTest"], select: () => true },
+  { name: "exact-conover", fns: ["kwManyOneConoverTest"], select: () => true },
+  { name: "glht", fns: GLHT, select: (c) => !glhtLater(c) },
+  { name: "glht-1351043-1351044", fns: GLHT, select: glhtLater },
   { name: "swt", fns: SWT, select: () => true },
 ];
-export const ownerOf = (k: KnownFuzz): string => (SWT.includes(k.fn) ? "swt" : EXACT.includes(k.fn) ? "exact" : GLHT.includes(k.fn) ? "glht" : "main");
+export const ownerOf = (k: KnownFuzz): string =>
+  SWT.includes(k.fn) ? "swt" : k.fn === "dunnettTest" ? "exact" : k.fn === "kwManyOneConoverTest" ? "exact-conover" : GLHT.includes(k.fn) ? "glht" : "main";
 export const checkPart = (name: string): Record<string, number> => checkFuzzPart(EXP, CALLS, KNOWN, PARTS, name, ownerOf);

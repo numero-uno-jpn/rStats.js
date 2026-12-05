@@ -2,10 +2,11 @@
 // and quantiles on covering arrays of their options and of the classes of their arguments (1.35.1 P3,
 // briefs/check-1.35.1.ja.md; experiments/fuzz1351-distributions-misc.R, the arrays
 // briefs/check-1.35.1/arrays/fuzz1351-distributions-misc.json). The calls, the known differences and how the
-// comparison is made: test/helpers/fuzzDistributionsMisc.ts. The comparison is split over test files, each under the
-// test timeout (1.35.1 P3j): this one (the univariate functions, pbvnorm, pmvnorm and pmvt on the arrays, and the
-// check of the split), test/fuzz1351-distributions-misc-qmvnorm-<seeds>.test.ts and -qmvt-<seed>.test.ts (the
-// quantiles on the arrays of those seeds) and -heavy-<part>.test.ts (the heavy budgets outside the arrays).
+// comparison is made: test/helpers/fuzzDistributionsMisc.ts. The comparison is split over test files, each under 40 s
+// alone (1.35.1 P3j, P3q): this one (the univariate functions, pbvnorm, pmvnorm and pmvt on the arrays, and the check
+// of the split), test/fuzz1351-distributions-misc-qmvnorm-<seed>-<a or b>.test.ts and -qmvt-<seed>-<a, a0 or
+// b>.test.ts (the quantiles on the array of that seed, by its dimension and qmvt's by abseps) and -heavy-<part>.test.ts
+// (the heavy budgets outside the arrays).
 import { describe, expect, it } from "vitest";
 import { checkFuzzParts } from "./helpers/fuzz.js";
 import { CALLS, EXP, KNOWN, PARTS, checkPart, ownerOf } from "./helpers/fuzzDistributionsMisc.js";

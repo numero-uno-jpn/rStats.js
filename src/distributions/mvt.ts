@@ -402,7 +402,10 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
       let s = sums[r]!;
       for (let i = n; i < N; i++) {
         for (let j = 0; j < dims; j++) {
-          const x = ((i + 1) * alpha[j]! + sh[r]![j]!) % 1;
+          // (the fractional part as v - floor(v), not v % 1: the same bits for v >= 0 (both exact), and V8 calls a C
+          // function for % on doubles, which was a quarter of the time of qmvnorm in five dimensions; 1.35.1 P3q)
+          const v = (i + 1) * alpha[j]! + sh[r]![j]!;
+          const x = v - Math.floor(v);
           point[j] = 1 - Math.abs(2 * x - 1);
         }
         let scaleS = 1;

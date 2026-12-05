@@ -410,10 +410,19 @@ const outsideArrays = (c: FuzzCase): boolean => c.set === undefined;
  */
 const stoppedAgqProfile = (c: FuzzCase): boolean => c.fn === "confint.glmer" && profileMethod(c) && Number(c.input.nAGQ ?? 1) > 1 && c.r.error !== undefined;
 const heavy = (c: FuzzCase): boolean => outsideArrays(c) || stoppedAgqProfile(c);
+/**
+ * confintGlmer's profiles (method "profile") on the array of seed 1351002: 19 s alone, two of them 7 and 10 s (with
+ * nAGQ 1); the rest of confintGlmer on the arrays takes 20 s (1.35.1 P3q: together they took 60 s alone)
+ */
+const glmerProfile2 = (c: FuzzCase): boolean => c.set === 1351002 && c.opts.method === "profile";
 export const PARTS: readonly FuzzPart[] = [
   { name: "main", fns: ["bootMer.lmer", "bootMer.glmer", "confint.lmer", "simulate.lmer", "simulate.glmer"], select: (c) => !heavy(c) },
-  { name: "glmer", fns: ["confint.glmer"], select: (c) => !heavy(c) },
-  { name: "heavy", fns: Object.keys(CALLS), select: heavy },
+  { name: "glmer", fns: ["confint.glmer"], select: (c) => !heavy(c) && !glmerProfile2(c) },
+  { name: "glmer-profile-1351002", fns: ["confint.glmer"], select: (c) => !heavy(c) && glmerProfile2(c) },
+  // (1.35.1 P3q: the cases outside the arrays, 8 s alone, and the glmer profiles with nAGQ > 1 where R stops, 18 s,
+  // apart; together they took 66 s alone before the profile's evaluations were computed once per point)
+  { name: "heavy", fns: Object.keys(CALLS), select: outsideArrays },
+  { name: "heavy-agq", fns: ["confint.glmer"], select: (c) => !outsideArrays(c) && stoppedAgqProfile(c) },
 ];
 /** The known differences that occur only in the part heavy (by their reasons): confint's seed with the profile */
 const HEAVY_OWNED = new Set<string>([SEED_UNUSED]);

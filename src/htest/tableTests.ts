@@ -729,7 +729,10 @@ export function lblTest(table: readonly Counts[], options: LblTestOptions = {}):
   const Sww = C.reduce((a, c, j) => a + c * dw[j]! * dw[j]!, 0);
   let Suw = 0;
   ts.forEach((row, i) => row.forEach((v, j) => (Suw += v * du[i]! * dw[j]!)));
-  if (!(Suu > 0 && Sww > 0)) throw new RangeError("the row and column scores must vary over the observations (the variance of the statistic is 0)");
+  // the scores of the rows (columns) with observations must differ: tested on the scores themselves, as Suu and Sww of
+  // equal scores need not be 0 in floating point (one row of counts with the score 1.6 gave Suu 1e-32 and Z 1.1e-16)
+  const varies = (s: readonly number[], m: readonly number[]): boolean => new Set(s.filter((_, i) => m[i]! > 0)).size > 1;
+  if (!(varies(u, R) && varies(w, C) && Suu > 0 && Sww > 0)) throw new RangeError("the row and column scores must vary over the observations (the variance of the statistic is 0)");
   const r = Suw / Math.sqrt(Suu) / Math.sqrt(Sww);
   const Z = k === 0 ? Math.sqrt(N - 1) * r : ldexp(Math.sqrt(N - ldexp(1, -k)) * r, k / 2);
   const pValue =
