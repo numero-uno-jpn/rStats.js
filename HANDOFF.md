@@ -21,7 +21,7 @@
   で止める (1 万行で 69 秒 → 8 秒)、推定値で近似が定義されないときは TypeError でなく分かる RangeError。
   `test/check1351Fixes-mclmm.test.ts`。
 
-**R の不具合の候補 (報告するかはユーザーの判断)**:
+**R の不具合の候補 (ユーザーの決定 12-06: 後でほかの候補とまとめて報告する)**:
 - ordinal の clmm (ランダム項が 1 つのスカラーの経路) が link の loglog と cloglog を入れ替えている (clm は正しい。
   `experiments/check1351-mclmm-probe3.txt`: sd 1e-4 で R の clmm "loglog" が cloglog の式の値と 8 桁一致)。試験はリンクを
   入れ替えて照合している。
