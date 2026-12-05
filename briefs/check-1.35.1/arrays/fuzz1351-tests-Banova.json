@@ -1,0 +1,23 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Banova.R (1.35.1 P3, the tests area's group B: car's Anova, summary of aov and model.matrix). Data: a 3-level factor A, a 2-level factor B, a covariate x and the response y (the axes on y; for model.matrix on x). Anova: the extra factors design (default y ~ A + B, inter y ~ A * B, cov y ~ A + x, covinter y ~ A * x) and contr (default treatment, sum: contr.sum for A and B). summary.aov (aovSummary): design (default y ~ A + B, inter y ~ A * B, cov y ~ x + A, error y ~ A + Error(id/A) on subjects with each level of A). model.matrix: design (default ~ A + x, inter ~ A * B, poly ~ x + I(x^2), nested ~ A:x), contrasts given (contr.sum for A), levels given (A's levels reversed), the axis singular (a column z = 2 x added). largeN is one case per function outside the arrays.",
+  "seeds": [1353001, 1353002, 1353003],
+  "functions": {
+    "Anova": {
+      "export": "Anova",
+      "factors": ["type", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "design", "contr"],
+      "extra": { "design": ["default", "inter", "cov", "covinter"], "contr": ["default", "sum"] }
+    },
+    "summary.aov": {
+      "export": "aovSummary",
+      "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "design"],
+      "extra": { "design": ["default", "inter", "cov", "error"] }
+    },
+    "model.matrix": {
+      "export": "modelMatrix",
+      "factors": ["contrasts", "levels", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@singular", "@optionsCombined", "design"],
+      "r": { "contrasts": "contrasts.arg" },
+      "custom": ["contrasts", "levels"],
+      "extra": { "design": ["default", "inter", "poly", "nested"] }
+    }
+  }
+}

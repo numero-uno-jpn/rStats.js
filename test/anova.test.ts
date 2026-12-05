@@ -102,11 +102,16 @@ htestSuite({
 // 0 / 0 = NaN where the sum of squares of the term is at that level too (R: F = 3.4e64 and 0.6 from the residue)
 describe("aovSummary and anova on exact fits", () => {
   it("gives F = Inf and p = 0 for groups without spread", () => {
-    for (const t of [aovSummary(aov([[1, 1], [2, 2]])), anova(lm("y ~ g", { y: [1, 1, 2, 2], g: ["a", "a", "b", "b"] }))]) {
+    const s = aovSummary(aov([[1, 1], [2, 2]]));
+    const a = anova(lm("y ~ g", { y: [1, 1, 2, 2], g: ["a", "a", "b", "b"] }));
+    for (const t of [s, a]) {
       expect(t.table[0]).toEqual([1, 1, 1, Infinity, 0]);
       expect(t.table[1]!.slice(0, 3)).toEqual([2, 0, 0]);
-      expect(t.warnings).toContain("ANOVA F-tests on an essentially perfect fit are unreliable");
     }
+    expect(a.warnings).toContain("ANOVA F-tests on an essentially perfect fit are unreliable");
+    // R's summary.aov gives only its own warning, not anova.lm's (1.35.1: experiments/fuzz1351-tests-Banova.json,
+    // summary.aov cases 94, 97 and 98)
+    expect(s.warnings).not.toContain("ANOVA F-tests on an essentially perfect fit are unreliable");
     expect(aovSummary(aov([[1e6, 1e6], [1e6 + 1, 1e6 + 1]])).table[0]!.slice(3)).toEqual([Infinity, 0]);
   });
   it("gives F = NaN for data all equal", () => {

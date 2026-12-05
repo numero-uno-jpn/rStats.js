@@ -78,9 +78,10 @@ describe("setWarningHandler", () => {
     // the results keep the fit's warnings, the handler gets only what anova and aovSummary add
     const tab = anova(fit);
     expect(tab.warnings).toEqual([PERFECT_FIT, PERFECT]);
-    // (and summary.aov's own warning of R 4.6)
-    expect(aovSummary(fit).warnings).toEqual([PERFECT_FIT, PERFECT, AOV_PERFECT]);
-    expect(handler.mock.calls).toEqual([[PERFECT, "anova"], [PERFECT, "aovSummary"], [AOV_PERFECT, "aovSummary"]]);
+    // (and summary.aov's own warning of R 4.6, without anova.lm's, which R's summary.aov does not give: 1.35.1,
+    // experiments/fuzz1351-tests-Banova.json, summary.aov cases 94, 97 and 98)
+    expect(aovSummary(fit).warnings).toEqual([PERFECT_FIT, AOV_PERFECT]);
+    expect(handler.mock.calls).toEqual([[PERFECT, "anova"], [AOV_PERFECT, "aovSummary"]]);
     handler.mockClear();
     // a table's warnings were passed by the call that made it
     expect(etaSquared(tab).warnings).toEqual([PERFECT_FIT, PERFECT]);

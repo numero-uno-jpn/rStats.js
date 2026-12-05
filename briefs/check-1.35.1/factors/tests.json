@@ -811,7 +811,8 @@
       }
     },
     "modelMatrix": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","singular","optionsCombined"],
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","singular","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
       "factors": {
         "contrasts": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
@@ -824,12 +825,14 @@
       "factors": {}
     },
     "aovSummary": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
       "factors": {}
     },
     "Anova": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
       "factors": {
         "type": {"levels":[{"level":"default","absent":true},{"level":"II","eq":["II"]},{"level":"III","eq":["III"]},{"level":"2","eq":["2"]},{"level":"3","eq":["3"]}]}

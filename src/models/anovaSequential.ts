@@ -123,6 +123,8 @@ const upperF = (f: number, df1: number, df2: number): number => pf1(f, df1, df2,
  * name, or by its number where it has none; a fit from a formula has one response, which R's summary.aov names "1"
  */
 export const AOV_PERFECT_FIT = "essentially perfect fit for ‘1’: summary may be unreliable";
+/** anova.lm's warning on an essentially perfect fit */
+const ANOVA_PERFECT_FIT = "ANOVA F-tests on an essentially perfect fit are unreliable";
 
 /**
  * Whether summary.aov (R 4.6) warns of an essentially perfect fit: residual df positive and the residual variance
@@ -190,7 +192,7 @@ function sequentialTable(fit: LmFormulaResult): AnovaTable {
   table.push([rdf, back(rss), rdf === 0 ? NaN : back(rms), NaN, NaN]);
   const colNames = ["Df", "Sum Sq", "Mean Sq", "F value", "Pr(>F)"];
   const rowNames = [...names, "Residuals"];
-  const result: AnovaTable = { colNames, rowNames, table, warnings: perfect ? ["ANOVA F-tests on an essentially perfect fit are unreliable"] : [] };
+  const result: AnovaTable = { colNames, rowNames, table, warnings: perfect ? [ANOVA_PERFECT_FIT] : [] };
   // the sums of squares as fitted, for the effect sizes (scaledTables.ts)
   const asFitted = rows.map(({ df, ss }) => [df, ss]);
   asFitted.push([rdf, rss]);
@@ -238,7 +240,7 @@ function comparisonTable(fits: readonly LmFormulaResult[]): AnovaTable {
     colNames: ["Res.Df", "RSS", "Df", "Sum of Sq", "F", "Pr(>F)"],
     rowNames: fits.map((_, i) => String(i + 1)),
     table,
-    warnings: perfect ? ["ANOVA F-tests on an essentially perfect fit are unreliable"] : [],
+    warnings: perfect ? [ANOVA_PERFECT_FIT] : [],
   };
 }
 
@@ -358,9 +360,9 @@ export function aovSummary(fit: LmFormulaResult | AovStrataFit): AnovaTable | Ao
   // 2^-k (the residual sum of squares as computed, before rounding residue is taken as 0)
   const s = sequentialTerms(lmFit);
   const perfect = aovPerfectFit(lmFit.fittedValues.map((v) => ldexp(v, -s.k)), s.rss, s.rdf);
-  // the fit's warnings and those of the table, once each (as for aov with Error(); R gives them when fitting), then
-  // summary.aov's
-  const warnings = mergeWarnings(lmFit.warnings, t.warnings, perfect ? [AOV_PERFECT_FIT] : []);
+  // the fit's warnings, then summary.aov's; not anova.lm's "ANOVA F-tests on an essentially perfect fit are
+  // unreliable", which R's summary.aov does not give (experiments/fuzz1351-tests-Banova.json, summary.aov cases 94, 97, 98)
+  const warnings = mergeWarnings(lmFit.warnings, t.warnings.filter((w) => w !== ANOVA_PERFECT_FIT), perfect ? [AOV_PERFECT_FIT] : []);
   if (lmFit.dfResidual > 0) {
     const out = { ...t, warnings };
     const scaled = scaledTables.get(t);

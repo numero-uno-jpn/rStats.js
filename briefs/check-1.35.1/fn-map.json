@@ -49,6 +49,8 @@
     },
     "power.free1way.test": { "export": "powerFree1wayTest", "options": { "alloc_ratio": "allocRatio", "strata_ratio": "strataRatio" } },
     "lm.influence": { "export": "lmInfluence" },
+    "summary.aov": { "export": "aovSummary", "also": ["aov"] },
+    "model.matrix": { "export": "modelMatrix", "options": { "contrasts.arg": "contrasts" } },
     "dfbeta": { "export": "lmDfbeta" },
     "influence.measures": { "export": "lmInfluenceMeasures" },
     "glm.influence": { "export": "glmInfluence" },
