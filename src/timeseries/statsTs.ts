@@ -419,8 +419,13 @@ function arima0Filter(w: readonly number[], phi: readonly number[], theta: reado
 export function arima0(x: readonly number[], options: { order?: readonly [number, number, number]; seasonal?: readonly [number, number, number]; frequency?: number; includeMean?: boolean; delta?: number } = {}): ArimaResult {
   checkOptions(options, ARIMA0_KEYS, "arima0"); // generated: option-keys.mjs
   const order = options.order ?? [0, 0, 0]; const seasonal = options.seasonal ?? [0, 0, 0]; const s = options.frequency ?? 1;
-  const delta = options.delta ?? 0.01;
+  // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-arima.json)
+  if (!(s > 0)) throw new RangeError("'frequency' must be positive");
+  const delta0 = options.delta ?? 0.01;
   let w = tsInput(x, "arima0", { missing: "allow" });
+  // R's warning where missing values make it use the exact likelihood (experiments/fuzz1351-timeseries-arima.json)
+  const naWarning = delta0 >= 0 && w.some((v) => Number.isNaN(v)) ? ["NAs present: setting 'delta' to -1"] : [];
+  const delta = naWarning.length > 0 ? -1 : delta0;
   for (let k = 0; k < order[1]; k++) w = w.slice(1).map((v, i) => v - w[i]!);
   for (let k = 0; k < seasonal[1]; k++) w = w.slice(s).map((v, i) => v - w[i]!);
   const includeMean = (options.includeMean ?? true) && order[1] + seasonal[1] === 0;
@@ -446,7 +451,7 @@ export function arima0(x: readonly number[], options: { order?: readonly [number
   }
   // R's warning of a convergence code other than 0 (experiments/check134-C-log.md, 3); here only when the last
   // Nelder-Mead run that improved the fit stopped at its iteration limit (R's single run stops earlier)
-  const warnings = code === 0 ? [] : [`possible convergence problem: optim gave code = ${code}`];
+  const warnings = [...naWarning, ...(code === 1 ? [`possible convergence problem: optim gave code = ${code}`] : [])];
   const ar = coef.slice(0, p), ma = coef.slice(p, p + q), sar = coef.slice(p + q, p + q + P), sma = coef.slice(p + q + P, narma);
   const { phi, theta } = expandArma(ar, ma, sar, sma, s);
   const mu = includeMean ? coef[narma]! : 0;

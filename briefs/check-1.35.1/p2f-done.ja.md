@@ -473,3 +473,109 @@ UNRESOLVED-ts-3 (Guerrero の非正の群平均、1e-5 の差)、UNRESOLVED-ts-4
   実験 `experiments/fuzz1351-timeseries-expsmooth.{R,json}`、`experiments/fuzz1351-timeseries-arsim.{R,json}` (新)、`oracle/_fuzz1351-timeseries-{expsmooth,arsim}.R`、`experiments/check1351-p2i-expsmooth-probe{1,2}.{R,txt}` (新)。
   試験 `test/fuzz1351-timeseries-expsmooth.test.ts`、`test/fuzz1351-timeseries-arsim.test.ts` (新)、`test/check1351Fixes-p2f.test.ts`。記録 `experiments/check1351-p2f-log.md`、`experiments/check1351-p3-chatgpt-request.md`、この報告。
 - **残り**: 群 8 の残り (arima・predictArima・arima0・arimaorder・tsdiag・makeArima・kalmanLike/Run/Smooth/Forecast・structTS・tsSmooth) と群 9 (forecastArima・forecastFromArima・autoArima・stlf・stlm・forecastStlm・forecast・tslm) は未着手。UNRESOLVED-ts-5。TSDoc を変えたので r-index の作り直し (統合)。
+
+---
+
+## p2j の追記 (群 8 の残りと群 9。土台 6bc00a7b、コミットしていない)
+
+同じ作業ツリーで p3s (tests の群 A の残り・BTm) が動いていた (そのファイルには触れていない)。docker は `p2j-*` だけ。一時ファイルは `~/.claude/jobs/e76da9c2/tmp/p2j/`。記録は `experiments/check1351-p2f-log.md` の 52〜。
+
+### 群 8 の残り: ARIMA (`fuzz1351-timeseries-arima`) と状態空間 (`fuzz1351-timeseries-kalman`) — 完了
+
+- **ケース数 (種 1351001/02/03/配列外)**: arima 39/40/42/1、predict.Arima 18/18/19/1、arima0 30/34/28/1、arimaorder 12/11/12、tsdiag 18/18/17、makeARIMA 40/40/40 (計 479、R 30 秒、試験 3 秒)。
+  KalmanLike 23/24/24/1、KalmanRun 24/25/22、KalmanSmooth 23/22/24、KalmanForecast 21/20/20、StructTS 59/59/59/1、tsSmooth 13/13/12/1 (計 490、R 25 秒、試験 1.3 秒)。
+  **KNOWN 外の新しい種類 0/0/0** (KNOWN の前: arima 16/9/9、kalman 9/4/3)。
+- 要因の表: 10 関数の axes から largeN・optionsCombined を外し、ありえない軸の組を禁止 (群 1 と同じ)。makeArima・kalmanForecast は axes [] (系列がない)。frequency は nsdiffs の区分 (<0・0 は error)。
+  Kalman のモデルの T・Z・V・a・P・Pn は "given" だけ、h は既定なし (モデルに必ずある)。structTS の optimControl の maxit・parscale・fnscale・ndeps・type は optim (numerics) の区分。
+  arima: 季節の order × period <0 を禁止 (**R が異常終了する**: probe1 の A)、period <0 は error の水準、order なしの period を禁止 (R のエラー F)、xreg なしの xregNames を禁止。
+- **R の異常終了**: `arima(x, order = c(1, 0, 1), seasonal = list(order = c(1, 0, 0), period = -1))` は segfault (コンテナも止まらなくなる。自分のものだけ止めた)。`experiments/check1351-p2j-arima-probe1.{R,txt}` (1 件ずつ別のプロセス)。
+- fn-map に追記: predict.Arima (also arima)、makeARIMA (SSinit → ssInit)、arimaorder (also arima)、tsSmooth (also structTS)。
+
+#### 直した rStats.js の誤り (回帰の試験 `test/check1351Fixes-p2f.test.ts` の「ARIMA and state space (p2j)」)
+1. **kalmanForecast の update**: R は Pn を与えたまま返す (局所水準で 10 歩後も 2)。rStats.js は P を返していた (普通の使い方で値が違った)。**TSDoc 変更** (KalmanForecastResult.mod)。
+2. **structTS**: optim の警告 "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'" を落としていた・収束の警告の引用符が R (C.UTF-8 の sQuote) の ‘ ’ でなかった (警告・文言)。frequency ≤ 0 を受けていた。
+   厳密に定数でも平均の丸めで分散が正になる系列 (2.4e-5 や 65.801 の繰り返し) を当てはめていた (R は止まる) → 厳密な定数の判定 (極端な入力)。**TSDoc 変更** (StructTSOptions.frequency)。
+3. **tsdiag**: gofLag ≤ 0 はエラー (R も止まる)、ラグは R の 1:gof.lag (0.5 で 1 つ、2.5 で 2 つ。rStats.js は 0 個・Array の長さエラー)、帯は欠測を含む長さ n で qnorm(0.975)/sqrt(n) (欠測があると値が違った: R 0.980、rStats.js 1.132。特定の条件)。**TSDoc 変更** (acfBand・pValues)。
+4. **arima**: xregNames が列の数と違うと係数より名前が多かった → エラー。季節の object に order がないと R のエラー。季節の order と 1 未満の period はエラー (R は異常終了・ラグ 0 の当てはめ・特異)。
+   frequency ≤ 0 はエラー。差分の後に観測がない ("too few non-missing observations"、R の規則は probe2 で確定: 観測数 − (d + D s) ≤ 0)。arma の周期を R と同じく整数に切り捨て (0.5 → 0)。**TSDoc 変更** (ArimaOptions の frequency・xregNames・seasonal、ArimaSeasonal.period、ArimaResult.arma)。
+5. **predictArima**: 負の sigma2 で R の警告 "NaNs produced" (警告)。
+6. **arima0**: frequency ≤ 0 はエラー。欠測があると R の警告 "NAs present: setting 'delta' to -1" と厳密な尤度。Nelder-Mead の code 10 (単体の退化) で "possible convergence problem" を出していた → コメントどおり code 1 だけ (警告)。
+
+#### R の誤り・差異 DB の案 (英文は試験の reason)
+- **NEW-ts-36** (design): 観測 2 未満の structTS はエラー (R は NaN の分散か開始値)。
+- **NEW-ts-37** (design): 季節の order と 1 未満の period の arima はエラー (R は period 0 でラグ 0 の「季節」を当てはめ、0.5 は特異、負は季節 AR で異常終了)。
+- **NEW-ts-39** (r-fails): 定数の系列の ARIMA の当てはめで R は最適化か線形代数で止まる ("Lapack routine dgesv: system is exactly singular" など)。rStats.js は定数の当てはめを返す。
+- **NEW-ts-40** (both): 5 値以下 (係数とほぼ同数) の ARIMA は尤度が平らか有界でなく、R の CSS の開始か最適化が失敗するか別の所で止まる。
+- **NEW-ts-42** (both): 1e8 + 1e-5 の差 (水準が広がりの 1e12 倍以上) では水準の丸め (1.5e-8) が残差に見え、両方の尤度が粗い (tsdiag の残差が 5% 違う、R の arima0 は特異)。
+- **NEW-num-9** (既存、numerics) を structTS に: L-BFGS-B が制御を拒む (lmm < 1) と R の value は未設定 (約 0) で、StructTS の loglik は −0.5 N log(2π) だけになる。
+- 既存への追記の案: **D0808** (arima0・predict.Arima・arimaorder・tsdiag も)、**D1034** (arima0・predict.Arima も。rStats.js の対数尤度が R 以上であることを試験で確認)、**D0994** (arima0 の推定するものがない)、
+  **D0929・D0930・D0945** (structTS・tsSmooth、試験で原因を確認)、**D0931** に「KalmanForecast(update) は Pn を変えない (rStats.js も同じにした)」、**D0928** に「tsdiag の帯は欠測を含む長さ、ラグは 1:gof.lag」(差異ではないので不要なら省く)。
+
+#### 未解明・exempt
+なし (UNRESOLVED-ts-6 の候補は probe1 で定数と分かり解消)。exempt なし。
+
+### UNRESOLVED-ts-5 (5 値以下の ets) — 解決 (実験 1 回、`experiments/check1351-p2j-ets-short1.{R,txt}`)
+- 設計した系列 (上昇・こぶ・下降の 2〜5 値、frequency 1 と 4、モデル未指定・ANN・AAN・MAN・MNN・AAN damped・ZZZ 非 damped・AAA) の 192 呼び出しのうち 162 で R とモデル・警告・予測が一致 (M の誤差を A に変える規則も同じ)。
+- 残り 30 件は 2 種類: (a) **2 値で傾向あり**: 二乗誤差の最小が谷 (sigma2 は R と同じ 0.5・1.125・4.5) で、R の alpha 0.831・beta 0.203 と rStats.js の 0.57・0.43 はどちらも最小 (both、平らな基準)。
+  (b) **m < n < 2m の AAA** (5 値、frequency 4): R は開始値 (alpha 0.05 など) のまま b NA・sigma2 NaN・予測 NA を返し、rStats.js はエラー ("two seasonal periods") (design)。
+- fuzz の NEW-ts-29 の違いはほかの軸 (欠測・定数・尺度) と重なった所で出ている。**NEW-ts-29 の理由を (a)(b) に書き換える案** (expsmooth の試験の KNOWN は変えていない)。差異 DB: (a) both、(b) design として NEW-ts-29 に。
+
+### 群 9: 予測 — 一部完了
+
+#### `fuzz1351-timeseries-fcarima` (Arima・forecast.Arima・auto.arima) — 3 種で KNOWN 外 0、ただし終わりの条件は未達
+- **ケース数 (種 1351001/02/03/配列外)**: Arima 36/40/37/1、forecast.Arima 17/16/18/1、auto.arima 72/71/72/1 (計 382、R 50 秒、試験 24 秒)。**KNOWN 外 0/0/0** (KNOWN の前 12/7/10)。
+- auto.arima の次数・上限・開始・nmodels は有効な水準 (0・>=1) だけ、alpha は (0,1) だけを変えた (負や端数の上限での R の振る舞いは未調査。機械の水準のままの初回は R のエラーか「rStats.js が no suitable ARIMA model」が 300 件近く)。
+- **終わりの条件は未達**: 要因の表に禁止を 1 つ足して配列が変わった版 (379 件) で KNOWN 外が 5 種類 (3/0/2: CSS・lambda 0.5・drift の Arima、stationary と lambda・max.order 0・nmodels 0 の auto.arima) 出た。禁止は戻して 382 件の版に戻した (`fuzz-array.mjs --check` も試験も通る)。**種を足して流す必要がある**。
+- 直したもの (回帰の試験「forecast's ARIMA and STL (p2j)」):
+  1. **forecastArima**: frequency ≤ 1 では季節の order を黙って捨てる (R の Arima。rStats.js は季節の差分・sma1 を当てはめていた: 特定の条件で値が違った)。**TSDoc 変更**。
+  2. **autoArima**: 定数の系列は、どの選択肢でも ARIMA(0,0,0) と定数の平均 (sigma2 0・loglik Inf) (rStats.js は与えた d・D を使い、xreg があると "no suitable model": 特定の条件)。stationary は与えた d・D より優先 (R: d 2・D 2 でも差分なし。普通の使い方で値が違った)。観測 1 つは R の "Not enough data to proceed"。**TSDoc 変更** (説明と stationary)。
+  3. **forecastFromArima**: h < 1 はエラー (R "non-conformable arguments")、端数は切り捨て。**TSDoc 変更**。
+- 差異 DB の案: **NEW-ts-41** (r-fails): 係数のないモデル (allowmean false の ARIMA(0,d,0)) を選んだ auto.arima で R は "attempt to set an attribute on NULL"。**NEW-ts-42** に「1e8 付近の系列の Box-Cox (auto は −0.9 で探索の端)」を追記。D0808・D1034・NEW-ts-39・NEW-ts-40 を Arima・auto.arima にも。
+- 未解明 **UNRESOLVED-ts-8** (1 回見ただけ): auto.arima の "subscript out of bounds" (20 件、同順位と外れ値、xreg と allowdrift false が多い) と "No suitable ARIMA model found" (開始次数 0・max.d 0)。
+
+#### `fuzz1351-timeseries-fcstl` (stlf・stlm・forecast.stlm・forecast・tslm) — 途中 (試験は理由つきで describe.skip)
+- 365 件 (R 8 分 14 秒)。直したもの: **stlf・stlm** は季節でない系列 (frequency ≤ 1: "y is not a seasonal ts object") と 2 周期以下 ("series is not periodic or has less than two periods") をエラーに (R と同じ。rStats.js は当てはめていた)。**TSDoc 変更**。
+- **既存の試験の期待値を変えた**: `test/tsEdge120.test.ts` の「stlf on fewer than two periods」(20 値・frequency 12 で予測を返す) → R のエラー。根拠: `experiments/fuzz1351-timeseries-fcstl.json` (frequency 4・12 で 1.25 周期以下は R のエラー) と `experiments/check1351-p2f-decomp-probe1.txt` (mstl の閾値: m 4 で n 8 はエラー)。試験のコメントに記載。
+- 残り 36 種類 (23/6/4): tslm の frequency 1 での season (R はエラー、rStats.js は既定でも黙って落とす: 既定の扱いを決める必要)、tslm の "contrasts ... 2 or more levels"、series の forecast (選ばれる ets モデル・NaN の区間・method 名)、尺度の遠い stlf・stlm、forecast.stlm の method 名。比較は単独で 160 秒なので checkFuzzPart で分けてから。
+
+---
+
+## p2j のまとめ
+
+### 網羅の数 (timeseries、`--no-write --from-experiments` 相当を一時スクリプトで数えた。coverage.json・todo.json は書いていない)
+関数の未照合 18 → **0**、キー 147 → **0**、値 27 → **0**、2 個の組 30976/66010 → **4095/59752**、3 個の組 4561/12261 → **1518/11897** (分母は要因の表の直しで変わる)。
+残りの組の大半は autoArima (3800/9782・1443/3618: 不正な水準を配列から外したため) と群 6 の残り (accuracy・bizdays・fourier など数十)、forecastArima の 1 組 (xreg なし × xregNames: 意味のない組。禁止にすると配列が変わるので戻した: exempt の組か禁止で片づける案)。
+**注意**: fcstl は数に入っているが仕分けていない (試験は skip)。
+
+### 試験の所要時間 (単独)
+fuzz1351-timeseries-arima 3 秒、-kalman 1.3 秒、-fcarima 24 秒、-fcstl 160 秒 (skip、分割が要る)、check1351Fixes-p2f 約 1 秒。
+
+### 回帰
+変えた関数を使う試験全部 (arima・autoArima・forecastSimple・forecastArima・statsTs・stl・ts132*・tsEdge120・degenerate134*・resultWarnings134*・options134・guide10・plot・fuzz1351-timeseries-*・fuzz135-realdata*・docExamples・compare134・demo*) を FUZZ_FROM_EXPERIMENTS=1 で 43 ファイル 2045 件: 全部通る (fcstl の 1 件は skip)。tsc で自分のファイルにエラーなし。
+
+### TSDoc を変えた所 (日本語 API の訳を P6 で)
+ArimaOptions (frequency・xregNames・seasonal)、ArimaSeasonal.period、ArimaResult.arma、KalmanForecastResult.mod、StructTSOptions.frequency、TsdiagResult (acfBand・pValues)、ForecastArimaOptions.seasonal、forecastFromArima、autoArima (説明・stationary)、stlf・stlm の説明。r-index の作り直しが要る (統合)。
+
+### 既存の試験の期待値を変えた所
+`test/tsEdge120.test.ts` の stlf の 1 件だけ (根拠は上)。fuzz1351 の既存の試験の KNOWN は変えていない。
+
+### 変更したファイル (正確に)
+- src: `src/timeseries/arima.ts` (xregNames・季節の検査・frequency・too few・arma の周期・predictArima の警告)、`kalman.ts` (kalmanForecast の Pn)、`structTS.ts` (structTS の frequency・定数・警告、tsdiag)、`statsTs.ts` (arima0)、`forecastArima.ts` (季節を捨てる・forecastFromArima の h)、`autoArima.ts` (定数・stationary・1 値)、`forecastSimple.ts` (stlf)、`forecastDispatch.ts` (stlm)。
+- 要因・配列・fn-map: `briefs/check-1.35.1/factors/timeseries.json` (群 8・9 の 20 関数)、`briefs/check-1.35.1/arrays/fuzz1351-timeseries-{arima,kalman,fcarima,fcstl}.json` (新)、`briefs/check-1.35.1/fn-map.json` (predict.Arima・makeARIMA・arimaorder・tsSmooth・forecast.Arima・forecast.stlm・forecast の 7 行)。exempt.json は書いていない。
+- 実験: `experiments/fuzz1351-timeseries-{arima,kalman,fcarima,fcstl}.{R,json}` (新)、`oracle/_fuzz1351-timeseries-{arima,kalman,fcarima,fcstl}.R` (写し)、`experiments/check1351-p2j-{arima-probe1,arima-probe2,kalman-probe1,ets-short1}.{R,txt}` (新)。
+- 試験: `test/fuzz1351-timeseries-{arima,kalman,fcarima,fcstl}.test.ts` (新、fcstl は skip)、`test/check1351Fixes-p2f.test.ts` (追記)、`test/tsEdge120.test.ts` (1 件)。
+- 記録: `experiments/check1351-p2f-log.md` (52〜66)、この報告。
+- 書いていない: test/helpers・scripts・fuzz1351-lib.R、test/fixtures、oracle/fuzz1351.R、coverage.json・todo.json、docs/、p3s のファイル。
+
+### 報告する要修正 (私の書き込み範囲の外)
+**`src/internal/checkOptions.ts` の nestedOptions が配列を object として扱う**: `arima(x, { seasonal: [0, 1, 1] })` (型が許す配列の形) が "unknown option 'seasonal.0'" で落ちる。nestedOptions で配列なら undefined を返す 1 行の修正の案 (試験は object の形で迂回、コメントに記載)。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+`fuzz1351-timeseries-arima` (R 30 秒、stats・forecast、grDevices の pdf(NULL)・recordPlot)、`fuzz1351-timeseries-kalman` (25 秒、stats)、`fuzz1351-timeseries-fcarima` (50 秒、forecast)。fcstl は仕分けの後 (8 分、forecast)。標準入力で流す (lib と連結)。
+**fixture**: 4 つとも fixture がないので FUZZ_FROM_EXPERIMENTS なしでは落ちる (統合で fixture を作る)。
+
+### 残り
+- fcarima に種を足して KNOWN 外を片づける (Arima の CSS・lambda・drift、auto.arima の stationary・max.order 0・nmodels 0)。auto.arima の不正な水準 (負・端数の上限と次数) の R の規則と UNRESOLVED-ts-8。
+- fcstl の仕分け (36 種類) と分割。tslm の既定の season の扱い。
+- NEW-ts-29 (expsmooth) の理由を UNRESOLVED-ts-5 の結果で書き換える案。
+- 依頼文 (`experiments/check1351-p3-chatgpt-request.md`) には今回何も足していない (UNRESOLVED-ts-5 は解決、UNRESOLVED-ts-8 は 1 回なので実験の後)。

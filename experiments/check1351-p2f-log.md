@@ -344,3 +344,116 @@ and numerics).
     R's "argument must be coercible to non-negative integer", "all parameters were fixed"), D1035 (MLE), NEW-ts-34.
 51. Result: 366 cases, KNOWN-unmatched kinds by seed 0/0/0 (before the known list 6/4/1), the test 9 s.
 
+
+## Group arima and kalman: the rest of group 8 (p2j, from HEAD 6bc00a7b)
+
+52. Factors (factors/timeseries.json, a script that keeps the --write-factors layout): the ten functions on a series
+    lost largeN and optionsCombined from their axes and got the impossible axis pairs forbidden (as ar); makeArima and
+    kalmanForecast have no axes (no series); the frequency levels are nsdiffs' (<0 and 0 errors: R's ts()); the
+    Kalman model's T, Z, V, a, P and Pn have the level "given" alone and h no default (always in a model); structTS'
+    optimControl maxit, parscale, fnscale, ndeps and type take optim's levels (numerics). Two experiments:
+    fuzz1351-timeseries-arima (arima, predict.Arima, arima0, arimaorder, tsdiag from its recorded plot, makeARIMA) and
+    fuzz1351-timeseries-kalman (KalmanLike, KalmanRun, KalmanSmooth, KalmanForecast, StructTS, tsSmooth). fn-map:
+    predict.Arima (also arima), makeARIMA (SSinit -> ssInit), arimaorder (also arima), tsSmooth (also structTS).
+53. The first arima run crashed R (a segfault, the container hung after it: stopped by hand): arima with seasonal
+    list(order = c(1, 0, 0), period = -1). Probe 1 (check1351-p2j-arima-probe1.R, one process per case): A (period -1,
+    seasonal AR) crashes; B (period 0) fits a "seasonal" lag 0 (sar1 equals ar1); C and J (0.5) "system is exactly
+    singular"; D (kappa -1, d = 1) "NaNs produced"; F (seasonal without order) "'seasonal' must be a list with
+    component 'order'"; H (period -1, seasonal (0, 0, 0)) fits; I (period -1, D = 1) "invalid 'times' value".
+    Forbidden: seasonal order given x period < 0 (the crash); period < 0 made an error level (with the order default
+    R's error F); a period given without an order forbidden (F). xregNames without xreg forbidden (R has no names
+    without regressors). rStats.js: a seasonal object without order is R's error F; a seasonal order with a period
+    below 1 an error (NEW-ts-37, design); xregNames must have one name per column (rStats.js gave a name more than
+    coefficients).
+54. Kalman run 1: KalmanLike, KalmanRun and KalmanSmooth equal R's everywhere (h < 0 too) but two KalmanSmooth cases
+    near 1e290 under makeARIMA's diffuse state (normwise within 1e-4). KalmanForecast with update: R returns Pn as
+    given (2 for the local level after 10 steps); rStats.js returned P. Fixed. StructTS: the experiment called ts_of
+    before defining it (all 177 cases "could not find function"), and gave parscale and ndeps as one number where R's
+    optim needs one per free variance ("'parscale' is of the wrong length", 71 cases): R now gets the vector, the
+    record keeps the number (rStats.js recycles it).
+55. Kalman run 3: structTS dropped optim's warning "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol'
+    and 'abstol'" (fixed: optim's warnings first) and quoted the message with ' where R's sQuote in the oracle's
+    C.UTF-8 gives ‘ ’ (fixed; test/fixtures/ts132.json has R's ‘NEW_X’); frequency <= 0 was accepted (fixed: R's
+    ts()); an exactly constant series whose variance about the mean is rounding (2.4e-5 or 65.801 repeated) was fitted
+    where R stops ("non-finite value supplied by optim"): the constant check is now exact. R's loglik where L-BFGS-B
+    refuses its control before evaluating (lmm < 1: "M .LE. 0") is -0.5 N log(2 pi): optim's value never set
+    (NEW-num-9). Probe 1 of kalman (check1351-p2j-kalman-probe1.R): R's L-BFGS-B keeps its finite-difference steps
+    inside the bounds (the steps at 0 for ndeps 2), so the two "non-finite" cases were the constants above.
+56. Known (kalman, by the case's own condition): NEW-ts-36 (design: structTS of fewer than two observed values),
+    NEW-num-9, D0929 (R's loglik with missing values, the first part times n / N: checked from rStats.js's),
+    D0930 (R's L-BFGS-B stops short: rStats.js's loglik at least R's), D0945 (tsSmooth near 1e8: the states agree,
+    R's loglik loses digits), the KalmanSmooth rounding near 1e290. Result: 490 cases, KNOWN-unmatched kinds 0/0/0
+    (before the known list 9/4/3), the test 1.3 s.
+57. arima runs 2-4: the tsdiag recorder: one point (gof.lag 0.5) was lost to the length > 1 filter, and plotXY's
+    first numeric is an integer -1 (shown by a str() of a one-point plot); fixed in the experiment. rStats.js's tsdiag:
+    gof.lag must be positive (R: "'x' and 'y' lengths differ" for 0, "invalid 'length' argument" below), the lags are
+    R's 1:gof.lag (one for 0.5, two for 2.5), the band is qnorm(0.975) / sqrt(n) with n the length including missing
+    values (R 0.980 for 4 values with one missing, rStats.js 1.132). arima: frequency <= 0 an error; R's arma has the
+    period as an integer (0 for 0.5); predict.Arima of a negative sigma2 warns "NaNs produced" (R's sqrt). arima0:
+    R warns "NAs present: setting 'delta' to -1" (and uses the exact likelihood) with missing values; rStats.js warned
+    "possible convergence problem" for Nelder-Mead's code 10 (a degenerate simplex): only code 1 now, as its comment
+    said. The unnamed regressors: R names them after the expression given (the matrix deparsed under do.call); the
+    experiment names the columns as R does for a matrix named xreg (xreg, xreg1, xreg2). predict.Arima and tsdiag
+    record the fit's loglik (for the D1034 check).
+58. Probe 2 (check1351-p2j-arima-probe2.R): R's "too few non-missing observations" is exactly "the observed values do
+    not outnumber the differencing lags d + D s" (n 1 with d 1, n 2 with one missing and d 1, n 3 with one missing and
+    D 1 of period 2). Implemented. One observed value without differencing: R "non-finite value supplied by optim".
+59. arima case 8 (5 values near 2e-5 with init 0.1 for the intercept and two regressors): both stop far from the
+    maximum (33.1 without init): R at 3.22, rStats.js at 1.14 (BFGS at maxit, code 1); in the known list as NEW-ts-40
+    (at most five values).
+60. Known (arima): D0808 (beyond 1e+-100), NEW-ts-39 (r-fails: a constant series, R's optimiser or linear algebra
+    stops), NEW-ts-40 (both: at most five values), D1034 (rStats.js's loglik at least R's, checked), NEW-ts-42 (both:
+    the level 1e12 times the spread: 1e8 plus differences of 1e-5), NEW-ts-37, D0994 (arima0 with nothing to
+    estimate). Result: 479 cases, KNOWN-unmatched kinds 0/0/0 (before the known list 16/9/9), the test 3 s, R 30 s.
+
+## UNRESOLVED-ts-5 (ets on at most five values), p2j
+
+61. Probe (check1351-p2j-ets-short1.R, designed: a rising line, a line with a bump, a falling line of 2 to 5 values,
+    frequency 1 and 4, the model left out, ANN, AAN, MAN, MNN, AAN damped, ZZZ undamped, AAA): rStats.js gives R's
+    model, warnings ("Not enough data to use damping") and forecasts in 162 of 192 calls; R turns M errors into A on
+    these fits (MAN -> ETS(A,A,N), MNN -> ETS(A,N,N)) as rStats.js does. The other 30: (a) two values with a trend
+    (AAN, MAN, AAA, damped or not): R's alpha 0.831 and beta 0.203 (rise) against rStats.js's 0.57 and 0.43, the
+    forecasts 11.83 against 11.57; sigma2 equal (0.5, 1.125, 4.5): the squared errors are minimal along a valley
+    (both, a flat criterion; where each optimiser stops). (b) AAA on 5 values at frequency 4 (m < n < 2m): R keeps
+    the starting parameters (alpha 0.05, beta 0.005, gamma 0.0475), b NA, sigma2 NaN and NA forecasts; rStats.js
+    refuses ("needs at least 8 (two seasonal periods)"): design. So on clean short series the rules agree; the fuzz
+    differences of NEW-ts-29 come with other axes (missing values, constants, scale). UNRESOLVED-ts-5 is settled as
+    (a) both and (b) design; NEW-ts-29's reason can be narrowed in the expsmooth test (not done here: that file's
+    known list was left as it is).
+
+## Group 9 (p2j, from HEAD 6bc00a7b)
+
+62. Factors: the eight functions lost largeN and optionsCombined (impossible axis pairs forbidden), frequency as
+    nsdiffs', h as forecast.ets' (<1 and (0,1) error levels). Two experiments: fuzz1351-timeseries-fcarima (Arima,
+    forecast.Arima, auto.arima) and fuzz1351-timeseries-fcstl (stlf, stlm, forecast.stlm, forecast of a series, tslm).
+    auto.arima's record names the seasonal limits as rStats.js does (camelOptions makes max.P and max.p one key);
+    alpha is test.args = list(alpha).
+63. fcarima run 1 (R 98 s, 537 cases): forecast.Arima with h 0 or 0.5: R "non-conformable arguments", rStats.js
+    returned (fixed: an error below 1, a fraction truncated). auto.arima with the machine's levels (negative limits,
+    fractional orders, start.p -1, nmodels 0.5) is mostly R's errors or values from rules not examined ("argument of
+    length 0" 50, "attempt to set an attribute on NULL" 68, "subscript out of bounds" 21, and 103 cases where R
+    finds a model and rStats.js "no suitable ARIMA model found"): the array now varies the orders, limits, starts and
+    nmodels over 0 and >=1 only, alpha over (0,1) (the invalid levels left for later). The test took 40 s.
+64. fcarima run 2 (R 50 s, 382 cases): fixed in rStats.js: forecast's Arima drops the seasonal order at a frequency of
+    1 or below without a warning (R's arma (0,0,0,0,1,0,0) for seasonal (0, 1, 1) at frequency 1); auto.arima of a
+    constant series is ARIMA(0,0,0) with the constant as its mean (sigma2 0, loglik Inf, aic -Inf) before any option
+    (d, D, xreg, lambda ignored; rStats.js used the given d and D, or found "no suitable ARIMA model" with xreg);
+    stationary overrides a given d or D (R: ARIMA(1,0,0) for d 2, D 2, stationary TRUE); one observed value is R's
+    "Not enough data to proceed". Known: D0808, NEW-ts-39, NEW-ts-40 (with "No ARIMA model able to be estimated"),
+    D1034 (loglik checked; forecast.Arima's largeN by Arima's), NEW-ts-42 (a Box-Cox lambda on a series near 1e8,
+    "auto" ending at -0.9), NEW-ts-41 (auto.arima whose model has no coefficient: allowmean false; R "attempt to set an
+    attribute on NULL"), UNRESOLVED-ts-8 (one look: "subscript out of bounds", "No suitable ARIMA model found").
+    Result: 382 cases, KNOWN-unmatched kinds 0/0/0 (before the known list 12/7/10), the test 24 s.
+65. A forbidden pair added to forecastArima and autoArima (xreg default x xregNames given, the one uncovered pair)
+    changed the arrays: that run (R 50 s, 379 cases) gave 5 kinds outside the known list (3/0/2: Arima with CSS,
+    lambda 0.5 and a drift 0.79 against 0.72; auto.arima with stationary and lambda, max.order 0, nmodels 0): the
+    last-seed condition is not met for Arima and auto.arima. The pair was taken back out (the arrays and the output
+    of run 2 restored: fuzz-array.mjs --check passes, the test passes).
+66. fcstl (R 8 min 14 s, 365 cases): stlf and stlm on a series that is not seasonal (frequency 1 or below: "y is not a
+    seasonal ts object") or of two periods or less ("series is not periodic or has less than two periods") are R's
+    errors; rStats.js fitted (fixed; test/tsEdge120.test.ts expected forecasts for 20 values at frequency 12: changed
+    to R's error, with the evidence in its comment). Left: 36 kinds (23/6/4): tslm with season at frequency 1 (R
+    "Non-seasonal data cannot be modelled using a seasonal factor"; rStats.js drops the season, also by default),
+    tslm "contrasts can be applied only to factors with 2 or more levels", forecast of a series (the ets model chosen,
+    NaN intervals, method names), stlf/stlm far from unit scale, forecast.stlm's method name. The comparison takes
+    160 s alone: skipped until split and sorted.

@@ -320,14 +320,18 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
 
 /**
  * STL + ETS forecasts (forecast's `stlf()`): mstl(y), forecast(ets(seasonally adjusted, "ZZN")), plus the last cycle of
- * the seasonal component repeated.
+ * the seasonal component repeated. A frequency of 1 or below, or a series of two periods or less, is an error (as R's).
  * Equivalent to `forecast::stlf()` in R.
  *
  * @category Time series
  */
 export function stlf(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
   checkOptions(options, STLF_KEYS, "stlf"); // generated: option-keys.mjs
-  const m = options.frequency; const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = [...(options.level ?? [80, 95])];
+  const m = options.frequency;
+  // forecast's errors (experiments/fuzz1351-timeseries-fcstl.json): a series that is not seasonal, or of two periods or less
+  if (!(m > 1)) throw new RangeError("y is not a seasonal ts object");
+  if (y.length <= 2 * m) throw new RangeError("series is not periodic or has less than two periods");
+  const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = [...(options.level ?? [80, 95])];
   const d = unreported(() => mstlFit(y, { frequency: m })); const seas = d.seasonal ?? new Array<number>(y.length).fill(0);
   const adj = y.map((v, i) => v - seas[i]!);
   const fit = unreported(() => ets(adj, { model: "ZZN" })); const fc = forecastEts(fit, { h, level });

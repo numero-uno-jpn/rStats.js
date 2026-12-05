@@ -2,7 +2,7 @@
 // experiments/check1351-p2f-log.md). R's values are in the probes named at each test.
 import { describe, expect, it } from "vitest";
 import {
-  accuracy, acf, ar, arimaSim, bizdays, croston, ets, forecastEts, holt, holtWinters, hw, predictHoltWinters, ses, thetaf, boxCoxLambda, boxTest, ccf, checkresiduals, cpgram, cvLm, decompose, diffinv, dmTest, easter, fft, fourier,
+  accuracy, acf, ar, arima, arima0, arimaSim, autoArima, forecastArima, forecastFromArima, kalmanForecast, predictArima, stlf, stlm, structTS, tsdiag, bizdays, croston, ets, forecastEts, holt, holtWinters, hw, predictHoltWinters, ses, thetaf, boxCoxLambda, boxTest, ccf, checkresiduals, cpgram, cvLm, decompose, diffinv, dmTest, easter, fft, fourier,
   invBoxCox, kpssTest, meanf, monthdays, mstl, mvfft, naInterp, naive, ndiffs, nsdiffs, ocsbTest, pacf, runsTest, rwf, seasonaldummy, snaive,
   specAr, specPgram, spectrum, stl, terasvirtaTest, tsCV, tsoutliers,
 } from "../src/entries/timeseries.js";
@@ -401,5 +401,86 @@ describe("ar (p2i: the cases of experiments/fuzz1351-timeseries-arsim.json)", ()
   });
   it("arimaSim keeps R's stream (experiments/fuzz1351-timeseries-arsim.json: every case of arima.sim matches)", () => {
     expect(arimaSim({ ar: [0.5] }, 3, { innov: [1, 2, 3], startInnov: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }).length).toBe(3);
+  });
+});
+
+describe("ARIMA and state space (p2j: experiments/fuzz1351-timeseries-{arima,kalman}.json and check1351-p2j-*-probe*.txt)", () => {
+  const x = [20.3, 21.1, 19.8, 20.6, 21.4, 20.2, 19.9, 20.8, 21.3, 20.1, 20.5, 21.0];
+  it("arima: xregNames one per column, a seasonal object needs an order, a seasonal period of at least 1, frequency > 0", () => {
+    expect(() => arima(x, { order: [1, 0, 0], xregNames: ["u"] })).toThrow("'xregNames' must have one name per column");
+    // R: "'seasonal' must be a list with component 'order'" (probe 1, case F)
+    expect(() => arima(x, { order: [1, 0, 0], seasonal: { period: 4 } })).toThrow("must be a list with component 'order'");
+    // R crashes for -1 with a seasonal AR part, fits a lag 0 for 0, is singular for 0.5 (probe 1: A, B, C)
+    expect(() => arima(x, { order: [1, 0, 1], seasonal: { order: [1, 0, 0], period: 0 } })).toThrow("the seasonal period must be at least 1");
+    expect(arima(x, { order: [1, 0, 0], seasonal: { order: [0, 0, 0], period: -1 } }).coef.length).toBe(2);
+    expect(() => arima(x, { frequency: 0 })).toThrow("'frequency' must be positive");
+    expect(() => arima0(x, { frequency: -1 })).toThrow("'frequency' must be positive");
+  });
+  it("arima: too few non-missing observations after differencing, as R (probe 2)", () => {
+    expect(() => arima([20.1], { order: [0, 1, 0] })).toThrow("too few non-missing observations");
+    expect(() => arima([20.1, NaN], { order: [0, 1, 1] })).toThrow("too few non-missing observations");
+    expect(() => arima([20.1, NaN, 20.5], { seasonal: { order: [0, 1, 0], period: 2 } })).toThrow("too few non-missing observations");
+    expect(arima([20.1, 20.5], { order: [0, 1, 0] }).nobs).toBe(1);
+  });
+  it("arima's arma has the period truncated (R's as.integer; frequency 0.5: 0)", () => {
+    expect(arima(x, { order: [0, 0, 1], frequency: 0.5 }).arma[4]).toBe(0);
+  });
+  it("predictArima warns \"NaNs produced\" for a negative sigma2, as R's sqrt", () => {
+    const p = predictArima(arima(x, { order: [1, 0, 0] }), 2, { sigma2: -1 });
+    expect(p.se.every(Number.isNaN)).toBe(true);
+    expect(p.warnings).toContain("NaNs produced");
+  });
+  it("arima0: R's warning and the exact likelihood with missing values; no warning for a degenerate simplex", () => {
+    const y = [...x];
+    y[3] = NaN;
+    expect(arima0(y, { order: [1, 0, 0] }).warnings).toEqual(["NAs present: setting 'delta' to -1"]);
+    expect(arima0(y, { order: [1, 0, 0], delta: -1 }).warnings).toEqual([]);
+  });
+  it("kalmanForecast with update leaves Pn as given (R: mod_Pn 2 after 10 steps of a local level)", () => {
+    const mod = { T: [[1]], Z: [1], h: 0, V: [[0.3]], a: [20], P: [[2]], Pn: [[2]] };
+    const f = kalmanForecast(10, mod, { update: true });
+    expect(f.mod!.Pn).toEqual([[2]]);
+    expect(f.mod!.P[0]![0]).toBeCloseTo(5, 12);
+  });
+  it("structTS: frequency > 0, an exactly constant series refused, optim's warning passed on with R's quotes", () => {
+    expect(() => structTS(x, { frequency: -1 })).toThrow("'frequency' must be positive");
+    expect(() => structTS(new Array<number>(30).fill(65.801), { type: "level" })).toThrow("the series is constant");
+    const s = structTS(x, { type: "level", optimControl: { reltol: 1e-4, lmm: 0 } });
+    expect(s.warnings).toEqual(["method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'", "possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: M .LE. 0’"]);
+  });
+  it("tsdiag: gofLag must be positive, lags 1:gofLag as R's (one for 0.5, two for 2.5), the band over the whole length", () => {
+    const f = arima(x, { order: [1, 0, 0] });
+    expect(() => tsdiag(f, { gofLag: 0 })).toThrow("'gofLag' must be positive");
+    expect(tsdiag(f, { gofLag: 0.5 }).pValues.length).toBe(1);
+    expect(tsdiag(f, { gofLag: 2.5 }).pValues.length).toBe(2);
+    const y = [...x];
+    y[4] = NaN;
+    expect(tsdiag(arima(y, { order: [1, 0, 0] })).acfBand).toBeCloseTo(1.959963984540054 / Math.sqrt(12), 14);
+  });
+});
+
+describe("forecast's ARIMA and STL (p2j: experiments/fuzz1351-timeseries-{fcarima,fcstl}.json)", () => {
+  const x = [20.3, 21.1, 19.8, 20.6, 21.4, 20.2, 19.9, 20.8, 21.3, 20.1, 20.5, 21.0, 20.7, 21.2, 19.6, 20.4];
+  it("forecastArima drops the seasonal order at frequency 1 (R: seasonal (0, 1, 1) fits neither sma1 nor a difference)", () => {
+    const f = forecastArima(x, { seasonal: [0, 1, 1], frequency: 1 });
+    expect(f.arma).toEqual([0, 0, 0, 0, 1, 0, 0]);
+    expect(f.coefNames).toEqual(["intercept"]);
+  });
+  it("forecastFromArima: h below 1 an error (R: \"non-conformable arguments\"), a fraction truncated", () => {
+    const f = forecastArima(x, { order: [1, 0, 0] });
+    expect(() => forecastFromArima(f, { h: 0.5 })).toThrow("'h' must be at least 1");
+    expect(forecastFromArima(f, { h: 2.7 }).mean.length).toBe(2);
+  });
+  it("autoArima: a constant series is ARIMA(0,0,0) with its mean whatever the options; stationary overrides d and D; one value an error", () => {
+    const k = new Array<number>(30).fill(17.357);
+    const a = autoArima(k, { d: 2, frequency: 4, xreg: [k.map((_, i) => i)], lambda: 0.5 });
+    expect([a.arma, a.coef, a.sigma2, a.loglik]).toEqual([[0, 0, 0, 0, 4, 0, 0], [17.357], 0, Infinity]);
+    expect(autoArima(x, { d: 2, stationary: true }).arma[5]).toBe(0);
+    expect(() => autoArima([20.1, NaN])).toThrow("Not enough data to proceed");
+  });
+  it("stlf and stlm: not seasonal, or two periods or fewer: R's errors", () => {
+    expect(() => stlf(x, { frequency: 1 })).toThrow("y is not a seasonal ts object");
+    expect(() => stlm(x, { frequency: 8 })).toThrow("series is not periodic or has less than two periods");
+    expect(stlf(x.slice(0, 9), { frequency: 4, h: 2 }).mean.length).toBe(2);
   });
 });

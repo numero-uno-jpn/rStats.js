@@ -172,8 +172,11 @@ describe("time series: degenerate and short series (log 107)", () => {
     expect(ets(x, { frequency: 12, model: "AAA", damped: false }).method).toBe(R2.runs.len12.ets_AAA.method);
     expect(ets(x, { frequency: 12 }).method).toBe(R2.runs.len12.ets_ZZZ.method);
   });
-  it("stlf on fewer than two periods: forecasts without a seasonal component (no NaN)", () => {
-    expect(stlf(y0.slice(0, 20), { frequency: 12, h: 3 }).mean.every(Number.isFinite)).toBe(true);
+  it("stlf on two periods or fewer: R's error (1.35.1 P2j)", () => {
+    // was: forecasts without a seasonal component. R's stlf stops there ("series is not periodic or has less than two
+    // periods": experiments/fuzz1351-timeseries-fcstl.json, frequencies 4 and 12 with up to 1.25 periods; the threshold,
+    // two periods or fewer, that of forecast's mstl: experiments/check1351-p2f-decomp-probe1.txt)
+    expect(() => stlf(y0.slice(0, 20), { frequency: 12, h: 3 })).toThrow("series is not periodic or has less than two periods");
   });
   it("ndiffs and nsdiffs: a test that fails stops the differencing (R warns and does the same)", () => {
     for (const n of [2, 3]) for (const test of ["kpss", "adf", "pp"] as const) expect(ndiffs(y0.slice(0, n), { test }), `${n} ${test}`).toBe(0);

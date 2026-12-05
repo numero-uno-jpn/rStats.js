@@ -34,7 +34,7 @@ const PREDICT_ARIMA_KEYS = ["newxreg", "sigma2"] as const;
 export interface ArimaSeasonal {
   /** (P, D, Q). Default [0, 0, 0]. */
   order?: readonly [number, number, number];
-  /** The period. Default the series' frequency. */
+  /** The period (at least 1 when the order is not (0, 0, 0)). Default the series' frequency. */
   period?: number;
 }
 
@@ -46,13 +46,13 @@ export interface ArimaSeasonal {
 export interface ArimaOptions {
   /** (p, d, q). Default [0, 0, 0]. */
   order?: readonly [number, number, number];
-  /** The seasonal part (an order, or an order and a period). */
+  /** The seasonal part (an order, or an order and a period; an object without `order` is an error, as R's). */
   seasonal?: ArimaSeasonal | readonly [number, number, number];
-  /** The series' frequency (the seasonal period by default). Default 1. */
+  /** The series' frequency (positive, as R's ts(); the seasonal period by default). Default 1. */
   frequency?: number;
   /** Regressors: one array per regressor, each of the series' length. */
   xreg?: readonly (readonly number[])[];
-  /** Names of the regressors. Default "xreg1", "xreg2", ... (or "xreg" for one). */
+  /** Names of the regressors, one per column of `xreg` (an error otherwise). Default "xreg1", "xreg2", ... (or "xreg" for one). */
   xregNames?: readonly string[];
   /** Include a mean (ignored when differenced). Default true. */
   includeMean?: boolean;
@@ -108,7 +108,7 @@ export interface ArimaResult {
   loglik: number;
   /** -2 loglik + 2 (free coefficients + 1); NaN for CSS. */
   aic: number;
-  /** (p, q, P, Q, period, d, D). */
+  /** (p, q, P, Q, period, d, D); the period as an integer (truncated, as R's). */
   arma: [number, number, number, number, number, number, number];
   /** The fitted innovations (standardised one-step errors; NaN at missing values). */
   residuals: number[];
@@ -505,8 +505,13 @@ function cssResiduals(x: readonly number[], phi: readonly number[], theta: reado
 
 function normalizeSeasonal(opt: ArimaOptions): { P: number; D: number; Q: number; s: number } {
   const seas = opt.seasonal;
+  // R: "'seasonal' must be a list with component 'order'" (experiments/check1351-p2j-arima-probe1.txt, case F)
+  if (seas !== undefined && !Array.isArray(seas) && (seas as ArimaSeasonal).order === undefined) throw new RangeError("'seasonal' must be a list with component 'order'");
   const order = Array.isArray(seas) ? (seas as readonly number[]) : ((seas as ArimaSeasonal | undefined)?.order ?? [0, 0, 0]);
-  const period = (!Array.isArray(seas) && (seas as ArimaSeasonal | undefined)?.period) || opt.frequency || 1;
+  const period = (Array.isArray(seas) ? undefined : (seas as ArimaSeasonal | undefined)?.period) ?? opt.frequency ?? 1;
+  // a seasonal part needs a period of at least 1 (R crashes for a negative period with a seasonal AR part, fits a
+  // seasonal lag 0 for period 0 and finds the system singular for 0.5: the probe's cases A, B, C, J)
+  if (order[0]! + order[1]! + order[2]! > 0 && !(period >= 1)) throw new RangeError("the seasonal period must be at least 1");
   return { P: order[0]!, D: order[1]!, Q: order[2]!, s: period };
 }
 
@@ -530,6 +535,8 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   checkOptions(nestedOptions(options, "seasonal"), ARIMA_SEASONAL_KEYS, "arima", "seasonal"); // generated: option-keys.mjs
   // missing values allowed (the Kalman filter skips them); an infinite value an error (log 107)
   const x = tsInput(xIn.map((v) => (v === null || v === undefined ? NaN : Number(v))), "arima", { missing: "allow" });
+  // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-arima.json)
+  if (options.frequency !== undefined && !(options.frequency > 0)) throw new RangeError("'frequency' must be positive");
   // far from unit scale (squares near the ends of the range: R and rStats.js failed at 1e+-300 and 2^1000, log 103),
   // the fit of x / c for a power of two c (exact), mapped back (log 104). Not at ordinary scales, where the fit is
   // R's: the kappa prior is absolute (the fits at 1e+-150 equal the unit-scale fit to 1e-7, as R's).
@@ -568,10 +575,15 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const [p, d, q] = (options.order ?? [0, 0, 0]) as [number, number, number];
   const { P, D, Q, s } = normalizeSeasonal(options);
   const delta = differencingDelta(d, D, s);
+  // R: "too few non-missing observations" where the observed values do not outnumber the differencing lags
+  // (experiments/check1351-p2j-arima-probe2.txt)
+  if (x.filter((v) => !Number.isNaN(v)).length - delta.length <= 0) throw new RangeError("too few non-missing observations");
   const xreg0 = (options.xreg ?? []).map((col) => col.map(Number));
   const includeMean = (options.includeMean ?? true) && d + D === 0;
   const xreg = includeMean ? [new Array<number>(n).fill(1), ...xreg0] : xreg0;
   const nreg = xreg.length; const narma = p + q + P + Q; const ncoef = narma + nreg;
+  // one name per regressor (R takes the names from the columns of xreg, so it has no names without regressors)
+  if (options.xregNames !== undefined && options.xregNames.length !== xreg0.length) throw new RangeError(`'xregNames' must have one name per column of 'xreg' (${options.xregNames.length} names, ${xreg0.length} columns)`);
   const xregNames = options.xregNames ?? (xreg0.length === 1 ? ["xreg"] : xreg0.map((_, i) => `xreg${i + 1}`));
   const coefNames = [...Array.from({ length: p }, (_, i) => `ar${i + 1}`), ...Array.from({ length: q }, (_, i) => `ma${i + 1}`),
     ...Array.from({ length: P }, (_, i) => `sar${i + 1}`), ...Array.from({ length: Q }, (_, i) => `sma${i + 1}`),
@@ -773,7 +785,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const npar = nFree + 1;
   const aic = method === "CSS" ? NaN : -2 * loglik + 2 * npar;
   if (code !== 0) warnings.push(`possible convergence problem: optim gave code = ${code}`);
-  return { coef: coefNat, coefNames, sigma2, varCoef, loglik, aic, arma: [p, q, P, Q, s, d, D], residuals: resid, method,
+  return { coef: coefNat, coefNames, sigma2, varCoef, loglik, aic, arma: [p, q, P, Q, Math.trunc(s), d, D], residuals: resid, method,
     nCond: method === "CSS" ? nCond : 0, nobs, code, mask, model, x, xreg: xreg0, includeMean, warnings };
 }
 
@@ -843,7 +855,7 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: 
   const sc = ARIMA_SCALED.get(fit);
   if (sc) {
     const r = predictArima(sc.fit, nAhead, { ...options, ...(options.sigma2 !== undefined ? { sigma2: options.sigma2 / sc.c / sc.c } : {}) });
-    return { pred: r.pred.map((v) => v * sc.c), se: r.se.map((v) => v * sc.c), warnings: fit.warnings.slice() };
+    return { pred: r.pred.map((v) => v * sc.c), se: r.se.map((v) => v * sc.c), warnings: [...fit.warnings, ...r.warnings.filter((w) => w === "NaNs produced")] };
   }
   const { phi, theta, delta } = fit.model; let a = fit.model.a.slice(); let P = fit.model.P.map((r) => r.slice());
   const p = phi.length, q = theta.length; const r = Math.max(p, q + 1); const nd = delta.length; const rd = r + nd;
@@ -873,5 +885,7 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: 
     for (let c = 0; c < newx.length; c++) m += reg[k++]! * Number(newx[c]![h]!);
     pred.push(m); se.push(Math.sqrt(sigma2 * F));
   }
-  return { pred, se, warnings: fit.warnings.slice() };
+  // R's sqrt of a negative variance (a negative sigma2 given): "NaNs produced" (experiments/fuzz1351-timeseries-arima.json)
+  const nanWarning = se.some((v, i) => Number.isNaN(v) && !Number.isNaN(pred[i]!)) ? ["NaNs produced"] : [];
+  return { pred, se, warnings: [...fit.warnings, ...nanWarning] };
 }

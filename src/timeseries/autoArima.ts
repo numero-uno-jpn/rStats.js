@@ -51,7 +51,7 @@ export interface AutoArimaOptions {
   startSeasonalP?: number;
   /** The Q of the model where the stepwise search starts. Default 1. */
   startSeasonalQ?: number;
-  /** Restrict the search to stationary models (no differencing). Default `false`. */
+  /** Restrict the search to stationary models (no differencing, also where `d` or `D` is given, as R's). Default `false`. */
   stationary?: boolean;
   /** Allow seasonal models (needs a frequency above 1). Default `true`. */
   seasonal?: boolean;
@@ -114,7 +114,8 @@ interface Spec { p: number; d: number; q: number; P: number; D: number; Q: numbe
 /**
  * Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal
  * differences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with
- * `stepwise: false`).
+ * `stepwise: false`). A constant series is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,
+ * as R's.
  * Equivalent to `forecast::auto.arima()` in R.
  *
  * With approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin
@@ -126,6 +127,15 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   checkOptions(options, AUTO_ARIMA_KEYS, "autoArima"); // generated: option-keys.mjs
   const m = options.frequency ?? 1; const seasonalOn = (options.seasonal ?? true) && m > 1;
   const x = tsInput(y, "autoArima", { missing: "allow" }); const n = x.filter(Number.isFinite).length;
+  // a constant series: forecast's ARIMA(0,0,0) with the constant as its mean (sigma2 0, the log-likelihood Inf), before
+  // any option is used (the differencing orders, xreg and lambda ignored; experiments/fuzz1351-timeseries-fcarima.json)
+  const obs = x.filter(Number.isFinite);
+  // R: "Not enough data to proceed" for one observed value (experiments/fuzz1351-timeseries-fcarima.json)
+  if (obs.length < 2) throw new RangeError("Not enough data to proceed");
+  if (obs.every((v) => v === obs[0])) {
+    const fit = forecastArimaFixed(x, { frequency: m, includeConstant: true }, [obs[0]!]);
+    return reported("autoArima", { ...fit, trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: true, ic: fit.aicc }] });
+  }
   const maxP = options.maxP ?? 5, maxQ = options.maxQ ?? 5;
   // short series (R's limits, read off its traces; log 107): the seasonal orders at most floor(n / (3 m)) (none
   // below three periods), and below four observations the AIC instead of the AICc (undefined there for a model with
@@ -139,11 +149,12 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   const lambda = options.lambda === undefined ? null : options.lambda;
   const z0 = x;
   // differencing orders
-  let D = options.D ?? (stationary || !seasonalOn ? 0 : unreported(() => nsdiffs(z0, { frequency: m, test: options.seasonalTest ?? "seas", maxD: options.maxSeasonalD ?? 1 })));
+  // stationary: no differencing, also where d or D is given (R: ARIMA(1,0,0) for d = 2, D = 2; fuzz1351-timeseries-fcarima)
+  let D = stationary ? 0 : options.D ?? (!seasonalOn ? 0 : unreported(() => nsdiffs(z0, { frequency: m, test: options.seasonalTest ?? "seas", maxD: options.maxSeasonalD ?? 1 })));
   if (!seasonalOn) D = 0;
   let dx = z0.filter(Number.isFinite);
   for (let k = 0; k < D; k++) dx = dx.slice(m).map((v, i) => v - dx[i]!);
-  const d = options.d ?? (stationary ? 0 : unreported(() => ndiffs(dx, { test: options.test ?? "kpss", alpha: options.alpha ?? 0.05, maxD: options.maxD ?? 2 })));
+  const d = stationary ? 0 : options.d ?? unreported(() => ndiffs(dx, { test: options.test ?? "kpss", alpha: options.alpha ?? 0.05, maxD: options.maxD ?? 2 }));
   const constantAllowed = d + D <= 1 && (d + D === 0 ? allowmean : allowdrift);
   // an exact fit (the differenced series constant: a constant series, a straight line, an exact seasonal pattern):
   // ARIMA(0,d,0)(0,D,0) with the constant (mean or drift) equal to that value and sigma2 = 0, as R's (log 108); the

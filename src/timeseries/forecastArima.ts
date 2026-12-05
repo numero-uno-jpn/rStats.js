@@ -142,7 +142,7 @@ export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero
 export interface ForecastArimaOptions {
   /** The non-seasonal order (p, d, q). Default (0, 0, 0). */
   order?: readonly [number, number, number];
-  /** The seasonal order (P, D, Q). Default (0, 0, 0). */
+  /** The seasonal order (P, D, Q); ignored at a frequency of 1 or below, as forecast's. Default (0, 0, 0). */
   seasonal?: readonly [number, number, number];
   /** The seasonal period. Default 1. */
   frequency?: number;
@@ -209,8 +209,11 @@ export function forecastArimaFixed(y: readonly number[], options: ForecastArimaO
 }
 
 function forecastArimaCore(y: readonly number[], options: ForecastArimaOptions, fixed?: readonly number[]): ForecastArimaResult {
-  const order = options.order ?? [0, 0, 0]; const seasonal = options.seasonal ?? [0, 0, 0];
+  const order = options.order ?? [0, 0, 0];
   const frequency = options.frequency ?? 1;
+  // forecast's Arima drops the seasonal order of a series of frequency 1 or below, without a warning
+  // (experiments/fuzz1351-timeseries-fcarima.json: seasonal (0, 1, 1) at frequency 1 fits no sma1 and no difference)
+  const seasonal = frequency > 1 ? options.seasonal ?? [0, 0, 0] : [0, 0, 0];
   const lambda = options.lambda === "auto" ? boxCoxLambda(y, { frequency }) : options.lambda ?? null;
   const z = lambda === null ? y.slice() : boxCox(y, lambda);
   const dd = order[1] + seasonal[1];
@@ -270,14 +273,18 @@ export interface ForecastResult {
 }
 
 /**
- * Point forecasts and prediction intervals from a {@link forecastArima} fit (forecast's `forecast.Arima()`).
+ * Point forecasts and prediction intervals from a {@link forecastArima} fit (forecast's `forecast.Arima()`). A horizon
+ * `h` below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::forecast()` in R.
  *
  * @category Time series
  */
 export function forecastFromArima(fit: ForecastArimaResult, options: { h?: number; level?: readonly number[]; xreg?: readonly (readonly number[])[]; biasadj?: boolean } = {}): ForecastResult {
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
-  const h = options.h ?? (fit.arma[4] > 1 ? 2 * fit.arma[4] : 10); const level = [...(options.level ?? [80, 95])];
+  // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
+  const h0 = options.h ?? (fit.arma[4] > 1 ? 2 * fit.arma[4] : 10);
+  if (!(h0 >= 1)) throw new RangeError("forecastFromArima: 'h' must be at least 1");
+  const h = Math.floor(h0); const level = [...(options.level ?? [80, 95])];
   const newx = [...(options.xreg ?? []).map((c) => c.slice())];
   if (fit.drift) newx.push(Array.from({ length: h }, (_, i) => fit.series.length + i + 1));
   // a fit far from unit scale: from its standardised fit (forecast's sigma2 may be out of range as a square)

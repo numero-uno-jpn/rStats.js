@@ -73,7 +73,8 @@ export interface ForecastOutput {
 /**
  * STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series (Box-Cox
  * transformed with `lambda`), then `ets(adjusted, etsModel)` (default "ZZN") or, with `method: "arima"`,
- * `auto.arima(adjusted, seasonal = FALSE)` (log 93: R's model has no seasonal part).
+ * `auto.arima(adjusted, seasonal = FALSE)` (log 93: R's model has no seasonal part). A frequency of 1 or below, or a
+ * series of two periods or less, is an error (as R's).
  * Equivalent to `forecast::stlm()` in R.
  *
  * @category Time series
@@ -81,6 +82,9 @@ export interface ForecastOutput {
 export function stlm(y: readonly number[], options: { frequency: number; method?: "ets" | "arima"; etsModel?: string; sWindow?: number | "periodic"; robust?: boolean; lambda?: number; biasadj?: boolean }): StlmResult {
   checkOptions(options, STLM_KEYS, "stlm"); // generated: option-keys.mjs
   const m = options.frequency; const lambda = options.lambda ?? null; const biasadj = options.biasadj ?? false;
+  // forecast's errors (experiments/fuzz1351-timeseries-fcstl.json): a series that is not seasonal, or of two periods or less
+  if (!(m > 1)) throw new RangeError("y is not a seasonal ts object");
+  if (y.length <= 2 * m) throw new RangeError("series is not periodic or has less than two periods");
   const x = lambda === null ? y.map(Number) : boxCox(y, lambda);
   const dec = unreported(() => mstlFit(x, { frequency: m, ...(options.sWindow !== undefined ? { sWindow: options.sWindow } : {}), ...(options.robust !== undefined ? { robust: options.robust } : {}) }));
   const seas = dec.seasonal ?? new Array<number>(x.length).fill(0);
