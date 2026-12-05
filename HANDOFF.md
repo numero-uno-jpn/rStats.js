@@ -1,5 +1,47 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 56 の最後 (2026-12-05): tests 群 B を aovEz 以外まで、群 C の 2 実験を記録。エージェントなし
+
+作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)、HEAD `022745bd` (この節のコミットで 1 つ進む)。セッション 55 の節の
+「残りの作業」のうち 1 (P3 の残り) を進めた。各実験の記録は `experiments/check1351-{bsel,bsw,banova,bsvy,cnet,cmvpost}-log.md`
+(英語、試行錯誤・差異 DB の案・CHANGELOG の案はここ)。
+
+**コミット** (2adf8ae7 の後): 96db01f8 Bsel → a67378cc (生成のキーの並び) → b6c228d0 Bsw → 25c6b9f1 Banova → 131716c9 Bsvy →
+7d323e5f Cnet (記録・skip) → 022745bd Cmvpost (記録・skip)。全体の試験 (`FUZZ_FROM_EXPERIMENTS=1`、別の作業ツリー
+`~/.claude/jobs/e76da9c2/tmp/wt-full`) は 131716c9 まで、赤は作り直し待ちの fuzzCoverage と rIndexDoc だけ (1000 ファイル通過)。
+022745bd は実行中だった (結果は `~/.claude/jobs/e76da9c2/tmp/full-022745bd.log`、次のセッションで確かめる)。
+
+**直したもの** (回帰の試験 `test/check1351Fixes-{bsel,bsw}.test.ts` ほか、どれも R の実験の値つき):
+- step.ts: glm の drop1・add1・step が scale を R と同じく使う (AIC 列と Chisq は Δ逸脱度 / scale、名前 "scaled dev."; 以前は無視
+  = **普通の使い方で値が違った**)、lm の Chisq は scale を残差分散の代わりに、binomial・poisson の F 検定に R の警告、別名の項を
+  先に落とすのは後ろ向きが許され下の範囲にない項だけ、別名の項の Chisq は 0。
+- sandwich.ts: vcovCL の multi0 を一元のクラスタでも R どおり (G/(G−1) と HC1 の係数を外す; 以前は無視)。vcovHC・vcovCL (sandwich
+  あり)・coeftest・coefci に lm の完全な当てはめの summary.lm の警告。
+- anovaSequential.ts: aovSummary が anova.lm の "ANOVA F-tests on an essentially perfect fit are unreliable" を出さない (R の
+  summary.aov は出さない。既存の試験 2 つを R の出力を根拠に書き換え)。
+- scripts/r-experiment-check.mjs: 引数名 "fix" (vcovCL) を文字列で書けるように (ARGUMENT_NAME_STRINGS)。
+
+**新しい実験** (照合済み・KNOWN つき): Bsel (モデル選択 5 関数、620 件)、Bsw (vcovHC・vcovCL・coeftest・coefci、686 件)、Banova
+(Anova・summary.aov・model.matrix、187 件)、Bsvy (svyglm、372 件)。組の残りはどれも 0 (除外は理由つきで exempt.json と factors)。
+
+### 残りの作業 (この順)
+1. **Cnet** (ネットワークメタ 10 関数、試験 skip): rStats.js の修正が要る。欠測・seTE 0 の比較を netmeta の警告つきで除く、level・
+   levelMa・levelPredict の (0, 1) の検査、負の tau2 は誤り、多腕研究の整合性の検査 (tol.multiarm 0.001)、netposet の [0, 1] の検査、
+   netsplit の比較の向き (R の B:A)、netconnection の並び、netleague の括弧と "-0.00"。R の特異 (1 から遠いデータ) と内部の誤りは
+   KNOWN に。詳細 `experiments/check1351-cnet-log.md`。
+2. **Cmvpost** (rma.mv の predict・confint・profile、試験 skip): confintRmaMv・profileRmaMv がモデルにない成分で metafor と同じ誤りを
+   出すように。predictRmaMv の newmods なしのモデルの扱いを確かめる。**照合の試験が約 240 秒** (profile の再当てはめ): 分割か件数を
+   減らしてから有効に。詳細 `experiments/check1351-cmvpost-log.md`。
+3. 未着手: **aovEz** (afex の許可の判断が要る: ユーザーに聞く)、混合 11 (clmm・clmmAnova・clmmSummary・clmmVcov・coxme・coxmeAnova・
+   coxmePredict・glmerAnova・glmerPredict・glmerSummary・lmerContest)、emmeans 2 (emmprep・kenwardRoger)。セッション 55 の節の
+   1 の他の項目 (Croc・Ctdroc の 1 要因ずつ、時系列の fcstl と UNRESOLVED-ts-9・10、fn-map の BTabilities など) も残る。
+4. その後はセッション 55 の節の 2〜5 (区切りの統合で fixture・todo・索引の作り直し、P4/P5、P6、ユーザーの判断待ち)。
+   oracle/fuzz1351.R に今回の 6 実験 (Bsel・Bsw・Banova・Bsvy・Cnet・Cmvpost) を足す。Cnet は約 39 分、Cmvpost は約 30 分。
+5. **ユーザーの判断待ちに追加**: NEW-Bsvy-2 (svyglm で欠測のある行を survey は設計の n に数える: rStats.js は完全な行だけ。
+   R に合わせて NaN の行を受けて n に数えるか、意図した違いにするか)。NEW-Bsvy-1 (重み 0 は誤り)・NEW-Bsel-1 (負の scale は誤り)・
+   NEW-Bsel-2 (lm の "LRT" を Chisq として受ける) は推奨で意図した違いにした。glm の冪のリンクは quasi だけ (NEW-reg-54) と maxit の
+   (0, 1) は誤り (D0401 の種類) は前の決定のまま svyglm にも適用。
+
 ## セッション 55 の最後 (2026-12-05): 1.35.1 は P3 の大部分まで。次のセッションはエージェントを使わない
 
 **ユーザーの指示 (12-05)**: token が少ないので、次のセッションは**エージェントを起こさず、私が直接作業する**。
