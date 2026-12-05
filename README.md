@@ -285,6 +285,7 @@ it computes exponents in double-double arithmetic. Details: [docs/accuracy.md](d
 Most differences are cases where R loses accuracy or fails. The deliberate ones that affect
 everyday use:
 
+- `var` is called `variance`, because `var` cannot be a name in JavaScript.
 - Indices are 0-based: `sampleInt(n)` returns `0..n-1` (R's `sample.int()` minus 1, from the
   same random stream), and pivots of `qr` and `chol` are 0-based.
 - Signs of eigenvectors and singular vectors may differ from R (both are correct).

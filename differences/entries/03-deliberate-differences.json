@@ -8487,8 +8487,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Not in 1.8.0:** summary standard errors `se: \"iid\"`, `\"ker\"` and `\"boot\"`, and rank intervals with\n  `iid: false`. Their definitions could not be established from the public output. They are rejected with an\n  explicit unsupported-option error; `\"rank\"` and `\"nid\"` are supported.",
-        "ja": "- **1.8.0 には含めないもの:** summary の標準誤差 `se: \"iid\"`・`\"ker\"`・`\"boot\"` と、rank 区間の `iid: false` です。公開出力から定義を確定できませんでした。指定すると未対応のエラーになります。`\"rank\"` と `\"nid\"` は使えます。"
+        "en": "- **Not supported:** summary standard errors `se: \"iid\"`, `\"ker\"` and `\"boot\"`, and rank intervals with\n  `iid: false`. Their definitions could not be established from the public output. They are rejected with an\n  explicit unsupported-option error; `\"rank\"` and `\"nid\"` are supported.",
+        "ja": "- **対応していないもの:** summary の標準誤差 `se: \"iid\"`・`\"ker\"`・`\"boot\"` と、rank 区間の `iid: false` です。公開出力から定義を確定できませんでした。指定すると未対応のエラーになります。`\"rank\"` と `\"nid\"` は使えます。"
       },
       "functions": [],
       "rFunctions": [],
@@ -8624,8 +8624,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Not in 1.8.0:** delete-cluster standard errors `\"jack\"`, `\"j1s\"` and `\"fij\"`, which could not be matched\n  against R's public covariance output. The supported estimator is the sandwich `\"san.se\"`. Helpers such as\n  `genZcor` and `fixed2Zcor` are also not exported; validated `zcor` input is accepted.",
-        "ja": "- **1.8.0 には含めないもの:** R の公開共分散出力と一致させられなかった削除クラスター標準誤差 `\"jack\"`・`\"j1s\"`・`\"fij\"` です。使える推定量は sandwich の `\"san.se\"` です。`genZcor` や `fixed2Zcor` などのヘルパーも export しません。検証済みの `zcor` 入力は使えます。"
+        "en": "- **Not supported:** delete-cluster standard errors `\"jack\"`, `\"j1s\"` and `\"fij\"`, which could not be matched\n  against R's public covariance output. The supported estimator is the sandwich `\"san.se\"`. Helpers such as\n  `genZcor` and `fixed2Zcor` are also not exported; validated `zcor` input is accepted.",
+        "ja": "- **対応していないもの:** R の公開共分散出力と一致させられなかった削除クラスター標準誤差 `\"jack\"`・`\"j1s\"`・`\"fij\"` です。使える推定量は sandwich の `\"san.se\"` です。`genZcor` や `fixed2Zcor` などのヘルパーも export しません。検証済みの `zcor` 入力は使えます。"
       },
       "functions": [],
       "rFunctions": [],
@@ -8917,8 +8917,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Not in 1.8.0:** random fold generation (supply `foldid`; cross-validation is deterministic) and exact refitting\n  off the path (`exact: true`); off-path requests use log-lambda interpolation.",
-        "ja": "- **1.8.0 には含めないもの:** 乱数による fold の生成 (交差検証では `foldid` を明示します) と、経路外の厳密な再当てはめ (`exact: true`) です。経路外の値は log-lambda 補間で求めます。"
+        "en": "- **Not supported:** random fold generation (supply `foldid`; cross-validation is deterministic) and exact refitting\n  off the path (`exact: true`); off-path requests use log-lambda interpolation.",
+        "ja": "- **対応していないもの:** 乱数による fold の生成 (交差検証では `foldid` を明示します) と、経路外の厳密な再当てはめ (`exact: true`) です。経路外の値は log-lambda 補間で求めます。"
       },
       "functions": [],
       "rFunctions": [],
