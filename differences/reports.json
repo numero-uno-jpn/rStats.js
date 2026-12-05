@@ -3520,5 +3520,59 @@
       "url": "https://bugs.r-project.org/show_bug.cgi?id=19401",
       "text": "differences/reports/sent/R068-2026-12-06.md"
     }
+  },
+  {
+    "id": "R069",
+    "title": "splines: predict() of a periodicSpline with deriv = -1 crashes R",
+    "package": "R (splines)",
+    "component": "predict of a pbSpline (periodicSpline) with deriv = -1",
+    "channel": "r-bugzilla",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19402",
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-04",
+      "drafted": null,
+      "sent": "2026-12-06",
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [],
+    "summary": "predict() on a periodic interpolation spline (pbSpline) with deriv = -1 crashes R (segfault on aarch64; C stack overflow on x86_64; hangs under emulation); the other spline classes give the error 'deriv' must be between 0 and 3",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found 2026-12-04 (1.35.1 P2g, experiments/check1351-p2g-splinederiv1.R and .txt); re-checked on R 4.6.2 aarch64 on 2026-12-06 (session 59). Related but distinct: PR#19190 (stats::predict.smooth.spline with a negative deriv). Sent without a mention of PR#19190. Clean room: from outputs only.",
+    "bugReport": {
+      "title": "splines: predict() of a periodicSpline with deriv = -1 crashes R",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Add-ons",
+      "body": "predict() on a periodic interpolation spline (pbSpline) with deriv = -1 crashes R (segfault on aarch64; C stack overflow on x86_64; hangs under emulation); the other spline classes give the error 'deriv' must be between 0 and 3",
+      "environment": [
+        "aarch64 and x86_64 Linux (Docker images, R 4.6.2)"
+      ],
+      "analysis": "From the outputs only.",
+      "suggestion": "The same check as the other classes.",
+      "severity": "high",
+      "evidence": [
+        "experiments/check1351-p2g-splinederiv1.R",
+        "experiments/check1351-p2g-splinederiv1.txt"
+      ],
+      "reproduction": {
+        "code": "library(splines)\nx <- c(0.3, 1.1, 2.0, 2.9, 3.8, 4.4, 5.6)\ny <- c(1.2, 0.4, -0.3, 0.8, 1.5, -1.0, 0.2)\npredict(periodicSpline(x, y, period = 2 * pi), 1, deriv = -1)",
+        "observed": " *** caught segfault ***\naddress 0xb30546400000, cause 'memory not mapped'",
+        "expected": "The error 'deriv' must be between 0 and 3",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      }
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19402",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19402",
+      "text": "differences/reports/sent/R069-2026-12-06.md"
+    }
   }
 ]

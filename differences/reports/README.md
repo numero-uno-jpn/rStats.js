@@ -59,7 +59,7 @@ worth reporting; nothing drafted or decided yet
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
 
-## sent (8)
+## sent (9)
 
 sent; no answer yet
 
@@ -73,6 +73,7 @@ sent; no answer yet
 | [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0908 |
 | [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 | [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 |  |
+| [R069](R069.md) | R (splines) | predict of a pbSpline (periodicSpline) with deriv = -1 | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons | 2026-12-06 |  |
 
 ## acknowledged (3)
 
