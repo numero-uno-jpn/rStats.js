@@ -610,8 +610,9 @@ MAKERS <- list(
     P <- P * sc
     if (fz_has(row, "na")) P[sample(nt, 1), 2] <- NA
     val <- run(quiet({
+      # (a matrix of scores gives the order in M0.random; f$M0 is NULL)
       f <- netposet(P)
-      list(trts = I(as.character(rownames(f$M0))), M0 = mat(f$M0))
+      list(trts = I(as.character(rownames(f$M0.random))), M0 = mat(f$M0.random))
     }))
     add_case("netposet", list(P = num(byrow(P)), rows = I(rownames(P)), ncol = 3), list(), val, fz_axes(row))
   },

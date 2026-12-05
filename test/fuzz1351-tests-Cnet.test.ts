@@ -41,12 +41,28 @@ const CALLS: Record<string, FuzzCall> = {
     },
     keepStrings: true,
   },
-  netcomb: { call: (i, o) => combOut(netcomb(fitOf(i), { ...(o.inactive === undefined ? {} : { inactive: "P" }), ...SEP(o) })), keepStrings: true },
+  netcomb: {
+    call: (i, o) => {
+      // (R's fit is made in the same call: its warnings come first)
+      const f = fitOf(i);
+      const r = combOut(netcomb(f, { ...(o.inactive === undefined ? {} : { inactive: "P" }), ...SEP(o) }));
+      return { ...r, warnings: [...new Set([...f.warnings, ...r.warnings])] };
+    },
+    keepStrings: true,
+  },
   discomb: {
     call: (i, o) => combOut(discomb(nums(i.TE), nums(i.seTE), strs(i.treat1), strs(i.treat2), strs(i.studlab), { ...(o.inactive === undefined ? {} : { inactive: "P" }), ...SEP(o) })),
     keepStrings: true,
   },
   netconnection: {
+    // rStats.js sorts the treatments; R's D.matrix of a disconnected network has them in another order (NEW-Cnet-3):
+    // R's rows and columns are put in sorted order, the values compared as they are
+    prepareR: (c) => {
+      const v = c.r.value as Any;
+      if (v === undefined) return c.r;
+      const t = strs(v.trts); const s = [...t].sort(); const D = nums(v.D);
+      return { ...c.r, value: { ...v, trts: s, D: s.flatMap((a) => s.map((b) => D[t.indexOf(a) * t.length + t.indexOf(b)]!)) } };
+    },
     call: (i) => {
       const n = netconnection(strs(i.treat1), strs(i.treat2), strs(i.studlab));
       const t = n.D.rows;
@@ -56,7 +72,8 @@ const CALLS: Record<string, FuzzCall> = {
   },
   netleague: {
     call: (i, o) => {
-      const opts: Any = {};
+      // (rStats.js's defaults differ from netmeta's, D0967: R's are given where the case leaves them out)
+      const opts: Any = { digits: 4, bracket: "[", separator: "; " };
       if (o.random !== undefined) opts.random = [o.random].flat()[0] === true || [o.random].flat()[0] === "TRUE";
       if (o.digits !== undefined) opts.digits = nums(o.digits)[0];
       if (o.bracket !== undefined) opts.bracket = [o.bracket].flat()[0];
@@ -90,8 +107,9 @@ const CALLS: Record<string, FuzzCall> = {
       const opts: Any = {};
       if (o.random !== undefined) opts.random = [o.random].flat()[0] === true || [o.random].flat()[0] === "TRUE";
       if (o.smallValues !== undefined) opts.smallValues = [o.smallValues].flat()[0];
-      const r = netrank(fitOf(i), opts);
-      return { names: Object.keys(r), score: Object.values(r), warnings: [] };
+      const f = fitOf(i);
+      const r = netrank(f, opts);
+      return { names: Object.keys(r), score: Object.values(r), warnings: f.warnings };
     },
     keepStrings: true,
   },
@@ -117,18 +135,81 @@ const CALLS: Record<string, FuzzCall> = {
   },
 };
 
-const KNOWN: KnownFuzz[] = [];
+// ---- the checks of the known differences ----
+const thrown = (c: FuzzCase): string => {
+  try {
+    CALLS[c.fn]!.call(c.input, c.opts);
+    return "";
+  } catch (e) {
+    return String(e);
+  }
+};
+const NET_FNS = ["netmeta", "netcomb", "discomb", "netleague", "netmeasures", "netrank", "netsplit", "decomp.design"];
+/** The data far from 1: a standard error outside [1e-5, 1e5] (the axes pow2, scaleTiny, scaleHuge) or an effect beyond 1e6 (offset) */
+const farFromOne = (c: FuzzCase): boolean =>
+  nums(c.input.seTE).some((t) => Number.isFinite(t) && (t < 1e-5 || t > 1e5)) || nums(c.input.TE).some((t) => Number.isFinite(t) && Math.abs(t) > 1e6);
+/** A missing contrast in a study with several rows */
+const missingInMultiarm = (c: FuzzCase): boolean => {
+  const te = nums(c.input.TE), se = nums(c.input.seTE), st = strs(c.input.studlab);
+  return st.some((s, i) => (Number.isNaN(te[i]!) || Number.isNaN(se[i]!)) && st.filter((x) => x === s).length > 1);
+};
+/** A three-arm study whose contrasts are inconsistent within netmeta's tol.multiarm (the experiment's study "multi": A:B, A:C, B:C) */
+const inconsistentWithinTol = (c: FuzzCase): boolean => {
+  const te = nums(c.input.TE), st = strs(c.input.studlab);
+  const m = st.flatMap((s, i) => (s === "multi" ? [te[i]!] : []));
+  return m.length === 3 && Math.abs(m[0]! + m[2]! - m[1]!) > 1e-12;
+};
+/** netleague's table equal to R's once a "-" before a number that rounds to 0 is dropped (R's sign of a rounding residue) */
+const signOfZero = (c: FuzzCase): boolean => {
+  const z = (t: string): string => t.replace(/-(0\.?0*)(?![0-9])/g, "$1");
+  try {
+    const mine = (CALLS.netleague!.call(c.input, c.opts) as Any).table as string[];
+    const r = strs((c.r.value as Any).table);
+    return mine.length === r.length && mine.some((t, i) => t !== r[i]) && mine.every((t, i) => z(t) === z(r[i]!));
+  } catch {
+    return false;
+  }
+};
+const KNOWN: KnownFuzz[] = [
+  ...NET_FNS.filter((f) => f !== "discomb").map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => /singular/.test(c.r.error ?? "") && farFromOne(c),
+    reason: "NEW-Cnet-5 (R's failure): data far from 1 (standard errors near 1e-7 or 1e+-150, effects near 1e8): R's linear systems are singular (\"system is exactly / computationally singular\"); rStats.js fits them, scale-free (check: R's error and the data far from 1)",
+  })),
+  ...NET_FNS.filter((f) => f !== "decomp.design").map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => c.r.error === undefined && farFromOne(c) && thrown(c) === "",
+    reason: "NEW-Cnet-6 (R's inaccuracy): data far from 1: R's fit depends on the scale (the pow2 cases times 2^20 in R agree with rStats.js, experiments/check1351-cnet-probe3.json; a tree of two comparisons gets R's Q 88 for 0); rStats.js's is scale-free (check: the data far from 1)",
+  })),
+  ...["netmeta", "netsplit", "decomp.design"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => /object 'allstudies' not found/.test(c.r.error ?? "") && missingInMultiarm(c),
+    reason: "NEW-Cnet-7 (R's failure): a missing contrast of a multi-arm study: R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study (check: R's error and a missing contrast in a study with several rows)",
+  })),
+  ...["netmeta"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => /Argument 'tau2' must be larger equal 0/.test(thrown(c)) && nums(c.opts.tau2)[0]! < 0,
+    reason: "NEW-Cnet-1 (design): a negative preset tau2 is an error; the experiment's tau.preset = sqrt(tau2) is NaN, which R takes as tau 0 (tau2 NA, the random effects those of the common ones) (check: rStats.js's error and tau2 < 0)",
+  })),
+  {
+    fn: "netmeta",
+    when: (c) => c.r.error === undefined && inconsistentWithinTol(c),
+    reason: "UNRESOLVED-Cnet-1: a multi-arm study inconsistent within tol.multiarm: Q.heterogeneity is R's (its design adds 0), but R's Q.inconsistency is not Q - Q.heterogeneity (2.145476 for 2.145494, case 130): its own computation not found (check: the three-arm study's loop error beyond 1e-12)",
+  },
+  {
+    fn: "netleague",
+    when: (c) => /'digits' must be a whole number/.test(thrown(c)),
+    reason: "NEW-Cnet-2 (design): a fractional digits is an error; R's round takes it (digits 0.5 gives the estimate no decimals and the bounds one) (check: rStats.js's error)",
+  },
+  {
+    fn: "netleague",
+    when: signOfZero,
+    reason: "NEW-Cnet-4 (rounding residue): an estimate that rounds to 0 is \"-0.00\" in one and \"0.00\" in the other (the sign of a difference near 1e-17) (check: the tables agree once the sign of a zero is dropped)",
+  },
+];
 
-// Recorded, not yet sorted (1.35.1 P3, session 56; experiments/check1351-cnet-log.md): 47 kinds. Found to fix in
-// rStats.js: comparisons with a missing TE or seTE (or seTE 0) are not left out with netmeta's warning; level,
-// level.ma and level.predict outside (0, 1) are accepted (netmeta refuses them); a negative tau2 gives seTE.random 0;
-// inconsistent multi-arm contrasts are not refused (netmeta's "Problem in multi-arm studies!"); netposet accepts
-// scores outside [0, 1]; netsplit's comparisons are named the other way round (R's B:A, rStats.js's A:B), netconnection's
-// treatments are in another order, netleague's bracket with a separator and its "-0.00". R's failures on data far
-// from 1 (singular systems) and its internal errors ("object 'allstudies' not found", netposet with NA) are to be
-// KNOWN. The test is skipped until they are sorted.
 describe("fuzz1351-tests-Cnet: network meta-analysis on covering arrays", () => {
-  it.skip("matches R except the known differences", () => {
+  it("matches R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     expect(Object.keys(counts).sort()).toEqual(Object.keys(CALLS).sort());
   });
