@@ -19,7 +19,7 @@ const SSIZE_EPI_INT_KEYS_4 = ["alpha"] as const;
 const POWER_STRATIFY_KEYS = ["alpha"] as const;
 const SSIZE_STRATIFY_KEYS = ["alpha"] as const;
 const SSIZE_PAIRED2X2_KEYS = [
-  "nmax", "sigLevel", "alternative", "strict", "nullOddsRatio", "errbound", "tsmethod",
+  "sigLevel", "alternative", "strict", "nmax", "nullOddsRatio", "errbound", "tsmethod",
 ] as const;
 const EPI_SSSIMPLEESTB_KEYS = ["N", "error", "se", "sp", "nfractional", "confLevel"] as const;
 const EPI_SSSIMPLEESTC_KEYS = ["N", "error", "nfractional", "confLevel"] as const;
