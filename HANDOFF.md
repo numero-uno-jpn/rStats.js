@@ -8,8 +8,8 @@
 
 **コミット** (2adf8ae7 の後): 96db01f8 Bsel → a67378cc (生成のキーの並び) → b6c228d0 Bsw → 25c6b9f1 Banova → 131716c9 Bsvy →
 7d323e5f Cnet (記録・skip) → 022745bd Cmvpost (記録・skip)。全体の試験 (`FUZZ_FROM_EXPERIMENTS=1`、別の作業ツリー
-`~/.claude/jobs/e76da9c2/tmp/wt-full`) は 131716c9 まで、赤は作り直し待ちの fuzzCoverage と rIndexDoc だけ (1000 ファイル通過)。
-022745bd は実行中だった (結果は `~/.claude/jobs/e76da9c2/tmp/full-022745bd.log`、次のセッションで確かめる)。
+`~/.claude/jobs/e76da9c2/tmp/wt-full`) は 022745bd まで確認済み、赤は作り直し待ちの fuzzCoverage と rIndexDoc だけ (1000 ファイル
+通過、Cnet・Cmvpost の 2 ファイルは skip)。
 
 **直したもの** (回帰の試験 `test/check1351Fixes-{bsel,bsw}.test.ts` ほか、どれも R の実験の値つき):
 - step.ts: glm の drop1・add1・step が scale を R と同じく使う (AIC 列と Chisq は Δ逸脱度 / scale、名前 "scaled dev."; 以前は無視
