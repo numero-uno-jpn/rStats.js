@@ -1,5 +1,42 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 59 (2026-12-06): 小さな残りを済ませた。エージェントなし
+
+作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 58 の節の「残りの作業」の 1 (小さな残り) を済ませた。
+記録は `experiments/check1351-{cmdscale,backspline,ts9,ts10,roc-alone}-log.md` (英語、P6 の案もここ)。
+
+**コミット** (5b500b0d の後): bff6938b cmdscale (新しい実験 fuzz1351-multivariate-cmdscale 62 件、fn-map の
+BTabilities・qvcalc・worstErrors・metareg・baujat・coxme) → 45a38a0d backSpline (単調なスプラインを 6 件追記) → 8d21d4d2
+stlf の欠測の修正と fcstl の 6 つ目の種 → b478096f UNRESOLVED-ts-10 の原因 → 54c419f6 Croc・Ctdroc の 1 要因ずつ。全体の試験
+(`FUZZ_FROM_EXPERIMENTS=1`、`~/.claude/jobs/e76da9c2/tmp/wt-full`) は bff6938b と 8d21d4d2 で確認済み (8d21d4d2 で赤は
+fuzzCoverage の 6 件だけ。rIndexDoc は索引を作り直して緑)。
+
+**直したもの**: stlf が欠測のある系列で、季節調整した系列を na.interp (その頻度) で補間してから ETS を当てはめる (R の
+model$x と 4 ulp で一致。UNRESOLVED-ts-9 はこれだった)。`test/check1351Fixes-ts9.test.ts`、TSDoc に 1 文 (日本語 API の訳は
+P6)、`docs/r-functions.md` を作り直し。
+
+**分かったこと**:
+- UNRESOLVED-ts-10: R の "NaNs produced" は棄却した模型ではなく、lambda 0 の BoxCox が負の値で出す log の警告 (段階的探索・
+  Arima でも出る)。rStats.js は同じ NaN を黙って欠測として扱い、同じ模型 → NEW-ts-50 (D0926 の種類)。
+- fcstl の種 1351006 は新しい種類なし。残る A/M の選択の違いは 1e8 に 1e-5 の揺れの系列 (D0808 の TINY の種類)。
+- 新しい差異の案: NEW-smooth-20 (rStats.js は backSpline の結果 polySpline をさらに逆にできる、R はメソッドなし、設計)、
+  NEW-Ctd-4 の種類の拡張 (AUC 0/1 の時点の標準誤差 0 で C.alpha が丸めの雑音、R は止まることも)、D0691 (cmdscale の add で
+  Cailliez の定数が丸め)。
+- 網羅: 届かない R のオプション 0、multivariate のキー・smoothing の値の未照合 0。ROC の残りの組は 1 要因では原理的に
+  作れないもの (cause・focus は times・partialAuc と一緒) と powerRocTest の sigLevel null (配列を変えて R を流し直す必要、
+  未着手)。
+
+**ユーザーに確かめたいこと** (推奨は記録に):
+- NEW-ts-50: lambda 0 で負の値があるとき R の警告 "NaNs produced" を足すか (推奨: 足さない、D0926 と同じ判断)。
+- NEW-smooth-20: backSpline が polySpline を受けるのをそのままにするか (推奨: そのまま、TSDoc に一言)。
+
+### 残りの作業 (この順)
+1. 区切りの統合 (セッション 56 の節の 4〜5 と セッション 55 の節の 2)。oracle/fuzz1351.R は oracle/_fuzz1351-*.R を全部拾う
+   (写しは揃っている)。全分野の fixture を最新のコミットで作り直す → fuzz-fixture-check → r-index → `--write-todo` →
+   環境変数なしの全体の試験を Node 24 と 22。
+2. P4 の候補 (セッション 58 の節の 3)、P6 (差異 DB・CHANGELOG・訳。今回の記録の案も)。
+3. R への報告の候補はまとめて後で (ユーザーの決定 12-06)。
+
 ## セッション 58 の最後 (2026-12-06): 未照合の関数 0 (混合 11・emmeans 2 を照合)。エージェントなし
 
 作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 57 の節の「残りの作業」の 1 のうち、混合 11・emmeans 2 を
