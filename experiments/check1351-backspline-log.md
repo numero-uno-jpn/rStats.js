@@ -21,3 +21,6 @@ the y of object_of. x86_64 R by standard input, 52 s. The 529 cases before are i
   interpolation spline") could say that a back spline is taken too.
 
 Coverage after: /smoothing values 1 -> 0. Nothing fixed.
+
+The owner's decision (2026-12-06, as recommended): kept; backSpline's TSDoc now says that a back spline is taken too
+(the Japanese API translation is stale: P6).

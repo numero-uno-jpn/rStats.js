@@ -582,7 +582,8 @@ export function predictSpline(s: SplineObject, x: readonly number[], options: { 
  * The inverse of a monotone interpolation spline, as a spline in polynomial form on the fitted values. Equivalent to
  * `splines::backSpline()` in R. The interior pieces are cubic Hermite pieces with the slopes 1 / f'; the end pieces are
  * R's quadratic or linear pieces (found from R's output). Unlike R, a decreasing spline is inverted correctly (R's
- * result is garbage).
+ * result is garbage), and a spline in polynomial form that backSpline returned is taken too (its inverse is the spline
+ * through the original points; R has no method for it).
  *
  * @example
  * ```ts

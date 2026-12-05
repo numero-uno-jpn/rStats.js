@@ -26,9 +26,9 @@ P6)、`docs/r-functions.md` を作り直し。
   作れないもの (cause・focus は times・partialAuc と一緒) と powerRocTest の sigLevel null (配列を変えて R を流し直す必要、
   未着手)。
 
-**ユーザーに確かめたいこと** (推奨は記録に):
-- NEW-ts-50: lambda 0 で負の値があるとき R の警告 "NaNs produced" を足すか (推奨: 足さない、D0926 と同じ判断)。
-- NEW-smooth-20: backSpline が polySpline を受けるのをそのままにするか (推奨: そのまま、TSDoc に一言)。
+**ユーザーの決定 (12-06、2 件とも推奨どおり)**:
+- NEW-ts-50: lambda 0 で負の値があっても R の警告 "NaNs produced" は足さない (D0926 と同じ判断、P6 で差異 DB に)。
+- NEW-smooth-20: backSpline が polySpline を受けるのはそのまま。TSDoc に一言足した (日本語 API の訳は P6)。
 
 ### 残りの作業 (この順)
 1. 区切りの統合 (セッション 56 の節の 4〜5 と セッション 55 の節の 2)。oracle/fuzz1351.R は oracle/_fuzz1351-*.R を全部拾う

@@ -16,3 +16,5 @@ lambda 0 and a negative value (not for the full search).
 For the owner: add R's warning "NaNs produced" where a Box-Cox transformation with lambda 0 meets a negative value
 (boxCox has no warnings field; autoArima, arima with lambda, ets, stlm, forecast and the others that take lambda do)?
 Recommended: not now (the result is R's; D0926 is the same choice), a P6 entry.
+
+The owner's decision (2026-12-06, as recommended): the warning is not added; a P6 entry of D0926's kind.
