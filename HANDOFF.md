@@ -30,6 +30,14 @@ P6)、`docs/r-functions.md` を作り直し。
 - NEW-ts-50: lambda 0 で負の値があっても R の警告 "NaNs produced" は足さない (D0926 と同じ判断、P6 で差異 DB に)。
 - NEW-smooth-20: backSpline が polySpline を受けるのはそのまま。TSDoc に一言足した (日本語 API の訳は P6)。
 
+**R への報告 (12-06、ユーザーが bugzilla に送付)**: R057 ARMAacf の segfault (PR#19400)、R068 kmeans の MacQueen のメモリ
+破壊 (PR#19401、新規)、R049 runmed (未初期化は PR#19300・r90890 で修正済みだった → 端の規則の順序を PR#19300 にコメント)、
+R069 pbSpline の predict(deriv = -1) で落ちる (PR#19402、新規)、R021 glm の大きな重みで 1e15 に「収束」(PR#19403、既定の
+出発点が重みで変わることを送る前に発見)、R018 wilcox.test の同順位の区間の conf.level 1 (PR#19404)。送った文面は
+differences/reports/sent/。**ユーザーの決定: 報告の前にまず ChatGPT に裏取り (重複・修正済み・R core の態度・ソースでの説明) を
+頼むのが標準**。迷惑にならないよう 1 日 6 件で止めた。次は medium の残り: R032 quade.test → R055 StructTS → R046 psmirnov →
+R037 integrate → R061 backSpline → R062 free1way → R010 ansari.test、その後 low の 19 件。
+
 ### 残りの作業 (この順)
 1. 区切りの統合 (セッション 56 の節の 4〜5 と セッション 55 の節の 2)。oracle/fuzz1351.R は oracle/_fuzz1351-*.R を全部拾う
    (写しは揃っている)。全分野の fixture を最新のコミットで作り直す → fuzz-fixture-check → r-index → `--write-todo` →
