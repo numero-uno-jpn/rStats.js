@@ -58,6 +58,9 @@ const ALLOWED_PACKAGES = new Set([
   // epsilonSquared and tost; in the oracle image): 1.35.1 P3v, added while the owner was away, as recommended (the
   // integrator's decision of 2026-12-05). Their public functions are only called
   "effectsize", "equivalence",
+  // afex (the reference of the tests area's aovEz; in the oracle image, 1.5.1): 1.35.1 P3, the owner's decision of
+  // 2026-12-05. Its public functions are only called
+  "afex",
   // survRM2 (the reference of the tests area's rmst2; in the oracle image): 1.35.1 P3v, added while the owner was away,
   // as recommended (the integrator's decision of 2026-12-05). Its public functions are only called
   "survRM2",
@@ -1024,6 +1027,11 @@ const REFERENCE_FUNCTIONS = [
   // survRM2 1.0.4 (the reference of rmst2): 1.35.1 P3v, added while the owner was away, as recommended (the
   // integrator's decision of 2026-12-05). Its exported functions (getNamespaceExports)
   "rmst2", "rmst2.sample.data",
+  // afex 1.5.1 (the reference of aovEz): 1.35.1 P3, the owner's decision of 2026-12-05. Its exported functions
+  // (getNamespaceExports; lmer is listed above)
+  "afex_options", "afex_plot", "aov_4", "aov_car", "aov_ez", "compare.2.vectors", "ems", "interaction_plot", "lmer_alt",
+  "mixed", "nice", "oneway_plot", "round_ps", "round_ps_apa", "set_default_contrasts", "set_deviation_contrasts",
+  "set_effects_contrasts", "set_sum_contrasts", "set_treatment_contrasts", "test_levene", "test_sphericity",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */

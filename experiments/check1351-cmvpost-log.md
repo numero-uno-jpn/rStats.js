@@ -28,3 +28,66 @@ standard input, black-box only. 635 cases; R about 30 minutes.
   the axes: far from 1, outliers).
 - The comparison takes about 240 s (profileRmaMv's refits in rStats.js): split it with checkFuzzPart or reduce the
   profile cases before enabling the test (the design's 40 s per test).
+
+## Sorting (session 57, 2026-12-05)
+
+1. The arrays' levels of sigma2 ... phi are -1, 0, 0.5 and 2: a valid component number came only as 2 of the default
+   model's sigma2, so confint had 5 values in 381 cases (the rest metafor's errors for a kind the model lacks or a
+   number outside 1 to its count, which are right but say nothing more after the first). And the recording of confint
+   without a component failed ("subscript out of bounds", 16 cases): the elements of a list.confint.rma have empty
+   names (probe `check1351-cmvpost-probe1.{R,json}`, arm64: names "", "", "digits"), so `ci[setdiff(names(ci),
+   "digits")]` took none. Fixed (the elements taken by class), and hand-made cases added at the end of the experiment:
+   each estimated component of each model by number (default: sigma2 1 and 2; inner: tau2 1, rho 1; two: tau2, rho,
+   gamma2, phi 1), with and without the moderator, on the data as drawn and with the axes na and outlier (48 per
+   function, seeds from 1353291, no array set). confint and profile rerun alone in x86_64 R, merged by (fn, seed,
+   set) with the hand-made cases appended.
+2. Probe 1 also: component number 0 and -1 give "No such 'X' component in the model.", 0.5 "missing value where
+   TRUE/FALSE needed", 3 (of 2) "No such ...".
+3. predictRmaMv, fixed (src/meta/rmaRobust.ts): without newmods a model with moderators gives its fitted values (R's
+   27 values for 27 rows; rStats.js refused: "Need to specify 'newmods'"), the inner levels then ignored with metafor's
+   warning "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values."; an intercept-only model
+   with tau2.levels of length 2 gives 2 predictions (R; rStats.js 1); such a model with two inner terms and only one of
+   the levels is metafor's error "Either specify both of 'tau2.levels' and 'gamma2.levels' or neither." (only without
+   newmods: with newmods, gamma2.levels alone is R's value in test/options134.test.ts; a first version refused it).
+4. confintRmaMv and profileRmaMv, fixed (src/meta/rmaMvProfile.ts): metafor's errors for a kind the model has not
+   estimated ("Model does not contain any (estimated) 'X' components.") and a number outside 1 to the count ("No such
+   'X' component in the model."); a fractional number is an error (R fails inside). The comparison's time fell from
+   about 240 s to 21 s (rStats.js no longer profiles a component that is not there).
+5. profileRmaMv's default range for an estimate of 0: R's x runs from 0 to 0.1 (cases 601, 624), rStats.js's went to
+   the largest variance of the coefficients (a guess of 1.27.0): now est / 4 to max(4 est, 0.1) for every estimate.
+6. Known, predict (test/fuzz1351-tests-Cmvpost.test.ts): NEW-Cmv-1 metafor's nlminb not converged (R's error),
+   NEW-Cmv-3 a singular cluster-robust covariance (R warns "Could not obtain the cluster-robust omnibus Wald test."
+   and its standard errors are NA; rStats.js's are 0 or near it; every such case is also far from 1 or constant),
+   NEW-Cmv-2 data far from 1, NEW-Cmv-4 two inner terms: R's components at nlminb's default tolerance move the
+   prediction intervals by about 1e-6 (case 69).
+7. confint (the rerun, final): the test now writes R's rows ("sigma^2.1" and "sigma.1", "tau^2" and "tau", "rho")
+   and cols. Known: NEW-Cmv-6 metafor's bounds at uniroot's default tolerance (eps^0.25: differences up to about 1e-4
+   in nearly every case, e.g. case 372: 0.0920693 for R's 0.0920794); NEW-Cmv-7 metafor's upper search ends at
+   max(10, 100 est) and reports that end (cases 637: 10, 643: 33.959 = 100 x 0.33959); NEW-Cmv-5 CS's rho: rStats.js
+   keeps rho >= -1/(J - 1) (G positive semi-definite), metafor takes any rho in [-1, 1] while M is positive definite
+   (probe 3, `check1351-cmvpost-probe3`: case 662's fit at rho -0.9 works in R; case 652's at -0.34 and below fails
+   "Final variance-covariance matrix is not positive definite", yet R's lower bound there is -0.288 where the profile at
+   -0.3 is still above the cut: its search stops near the boundary); NEW-Cmv-8 two inner terms on the same studies are
+   not identified apart (probe 3: case 662's ll is -7.187213237843 from rho -0.9 to 0.276, R's estimate 0.276,
+   rStats.js's -0.132); UNRESOLVED-Cmv-1 case 655 (an outlier, tau2 727): rStats.js's own profile is not monotone
+   (-1.907 at 1399.9, -0.754 at 1800: the refit at a fixed tau2 starts from the fit's rho and lands on another
+   optimum), R's upper bound 1399.9, rStats.js's 2288.6: to look at (the refits' starting values) in P4.
+   confint's comparison takes about 20 s alone (each case's result kept for the checks).
+8. profile (the rerun, final): the experiment's recording failed for one component ("attempt to select less than one
+   element in get1index", 4 array cases and every hand-made one): a profile.rma of one component has `comps` too
+   (probe 2, `check1351-cmvpost-probe2`), so the code took its first element (the values) as the profile; now the
+   first element is taken only when there is no `ll`. profile rerun alone in x86_64 R (275 cases, 50 changed).
+   Known: NEW-Cmv-8 (two inner terms), NEW-Cmv-9 an outlier's large variance component: R's estimate at nlminb's
+   default tolerance about 2e-5 off (case 630: 6.16842 for 6.16853), the default range following it.
+9. The test is on, split by function (one `it` each; 23 s for the file): predict 21 kinds, confint 17, profile 21, all
+   known (newBySet 0 in every seed).
+
+Proposed entries for the differences database (P6): NEW-Cmv-1 (R's failure, nlminb), NEW-Cmv-2 (data far from 1),
+NEW-Cmv-3 (design: a singular cluster-robust covariance gives rStats.js's 0 standard errors, R's NA with its warning),
+NEW-Cmv-4 / 6 / 9 (R's tolerances: nlminb's default, uniroot's eps^0.25), NEW-Cmv-5 (design: CS's rho >= -1/(J - 1)),
+NEW-Cmv-7 (R's limit: confint's upper search ends at max(10, 100 est)), NEW-Cmv-8 (not identified), UNRESOLVED-Cmv-1.
+
+CHANGELOG (results that change): predictRmaMv without newmods on a model with moderators gives the fitted values (it
+was an error), and on an intercept-only model one prediction per inner level given; confintRmaMv and profileRmaMv
+refuse a component the model lacks or a number outside 1 to the count with metafor's errors (they returned values);
+profileRmaMv's default range for an estimate of 0 is 0 to 0.1.

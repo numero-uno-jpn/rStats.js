@@ -274,16 +274,18 @@ make_pred <- function(row) {
   add_case("predict.rma.mv", input_of(d, model, withMods), o, val, fz_axes(row, o))
 }
 COMP <- c("<0" = -1, "0" = 0, "(0,1)" = 0.5, ">=1" = 2)
+# (HAND_COMP: the component of the hand-made cases at the end, which the arrays' levels do not give)
+HAND_COMP <- NULL
 make_ci <- function(row) {
-  o <- fz_opts("confint.rma.mv", row)
+  o <- c(fz_opts("confint.rma.mv", row), HAND_COMP)
   model <- row[["model"]]
   withMods <- row[["mods"]] == "given"
   d <- mp_data(row)
   val <- run({
     f <- mp_fit(model, withMods, d)
     ci <- do.call(function(...) confint(...), c(list(f), o))
-    parts <- if (inherits(ci, "list.confint.rma")) ci[setdiff(names(ci), "digits")] else list(ci)
-    parts <- Filter(function(z) inherits(z, "confint.rma"), parts)
+    # (the elements of a list.confint.rma have empty names: they are taken by their class)
+    parts <- Filter(function(z) inherits(z, "confint.rma"), if (inherits(ci, "list.confint.rma")) lapply(seq_along(ci), function(j) ci[[j]]) else list(ci))
     list(names = I(as.character(unlist(lapply(parts, function(z) rownames(z$random))))),
       random = num(unlist(lapply(parts, function(z) byrow(z$random)))),
       cols = I(as.character(colnames(parts[[1]]$random))))
@@ -291,7 +293,7 @@ make_ci <- function(row) {
   add_case("confint.rma.mv", input_of(d, model, withMods), o, val, fz_axes(row, o))
 }
 make_prof <- function(row) {
-  o <- fz_opts("profile.rma.mv", row)
+  o <- c(fz_opts("profile.rma.mv", row), HAND_COMP)
   model <- row[["model"]]
   withMods <- row[["mods"]] == "given"
   d <- mp_data(row)
@@ -306,8 +308,9 @@ make_prof <- function(row) {
     al <- c(list(f), o, list(plot = FALSE, progbar = FALSE))
     if (is.null(o$steps)) al$steps <- 5
     pr <- do.call(function(...) profile(...), al)
-    if (inherits(pr, "profile.rma") && !is.null(pr$comps)) pr <- pr[[1]]
-    if (!inherits(pr, "profile.rma")) pr <- pr[[1]]
+    # (several components: a profile.rma of profile.rma's without ll, the first taken; one component has ll and comps
+    # too, experiments/check1351-cmvpost-probe2.json)
+    if (is.null(pr$ll)) pr <- pr[[1]]
     nm <- setdiff(names(pr), c("ll", "beta", "ci.lb", "ci.ub", "comps", "ylim", "method", "vc", "maxll", "xlabel", "title"))[1]
     list(component = nm, x = num(pr[[nm]]), ll = num(pr$ll))
   })
@@ -319,5 +322,32 @@ for (fn in names(FZ_ARRAYS)) {
   fz_cover(fn, MAKERS[[fn]])
   fz_alone(fn, MAKERS[[fn]], 1353210 + 20 * match(fn, names(FZ_ARRAYS)))
 }
+
+# ---- the valid component numbers of each model (session 57): the arrays' levels of sigma2 ... phi are -1, 0, 0.5 and
+# 2, so a valid number came only as 2 of the default model's sigma2 (5 confint values in 381 cases); here each
+# estimated component of each model by number, with and without the moderator, on the data as drawn and with the axes
+# na and outlier (the other factors at their defaults; recorded with the row and a seed of their own, without a set)
+HAND <- list(default = list(c("sigma2", 1), c("sigma2", 2)), inner = list(c("tau2", 1), c("rho", 1)),
+  two = list(c("tau2", 1), c("rho", 1), c("gamma2", 1), c("phi", 1)))
+hand_seed <- 1353290L
+for (fn in c("confint.rma.mv", "profile.rma.mv")) {
+  message("hand ", fn)
+  fac <- FZ_ARRAYS[[fn]]$factors
+  for (model in names(HAND)) for (mods in c("default", "given")) for (cp in HAND[[model]]) for (ax in c("none", "na", "outlier")) {
+    row <- setNames(ifelse(startsWith(fac, "@"), "no", "default"), fac)
+    row[["model"]] <- model
+    row[["mods"]] <- mods
+    if (ax != "none") row[[paste0("@", ax)]] <- "yes"
+    hand_seed <- hand_seed + 1L
+    FZ_ROW <- row
+    FZ_SEED <- hand_seed
+    FZ_SET <- NULL
+    HAND_COMP <- setNames(list(as.numeric(cp[2])), cp[1])
+    set.seed(hand_seed)
+    MAKERS[[fn]](row)
+  }
+}
+FZ_ROW <- NULL
+HAND_COMP <- NULL
 
 emit()
