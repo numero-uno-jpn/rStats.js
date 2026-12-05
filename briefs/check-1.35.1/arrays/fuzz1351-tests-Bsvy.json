@@ -1,0 +1,43 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Bsvy.R (1.35.1 P3, the tests area's group B: survey's svyglm for the design svydesign(ids = ~1, weights = ~w, data), summary's coefficient table, vcov, dispersion and deviances). Data: x1 (the axes on it, as the gee experiment: ties, pow2, scaleHuge, scaleTiny, outlier, na), x2, y by the family's kind (binomial for binomial, quasibinomial and quasi with mu(1-mu); poisson for poisson, quasipoisson and quasi with mu; Gamma for Gamma, inverse.gaussian and quasi with mu^2 or mu^3; else gaussian; constant: a constant y; offset: y + 1e8 for the gaussian kind; separation: y by x1's median), sampling weights w (default: no weights in the design, rStats.js's weights all 1; weights0, weightsExtreme, weightsFrac). link.power and family.link.power are both R's family object's link power(p) (svyglm has no link argument); family.variance is quasi's. largeN is one case outside the arrays.",
+  "seeds": [
+    1353101,
+    1353102,
+    1353103
+  ],
+  "functions": {
+    "svyglm": {
+      "export": "svyglm",
+      "factors": [
+        "weights",
+        "epsilon",
+        "maxit",
+        "family.family",
+        "family.variance",
+        "family.link.power",
+        "link.power",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "@separation",
+        "@optionsCombined"
+      ],
+      "custom": [
+        "weights",
+        "family.family",
+        "family.variance",
+        "family.link.power",
+        "link.power"
+      ]
+    }
+  }
+}

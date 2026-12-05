@@ -50,6 +50,7 @@
     "power.free1way.test": { "export": "powerFree1wayTest", "options": { "alloc_ratio": "allocRatio", "strata_ratio": "strataRatio" } },
     "lm.influence": { "export": "lmInfluence" },
     "summary.aov": { "export": "aovSummary", "also": ["aov"] },
+    "svyglm": { "export": "svyglm", "options": { "family.family": "family.family", "family.variance": "family.variance", "family.link.power": "family.link.power", "link.power": "link.power" } },
     "model.matrix": { "export": "modelMatrix", "options": { "contrasts.arg": "contrasts" } },
     "dfbeta": { "export": "lmDfbeta" },
     "influence.measures": { "export": "lmInfluenceMeasures" },
