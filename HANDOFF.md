@@ -40,8 +40,9 @@ id/dv) → 0155a41a (predictRmaMv の factors の groups)。全体の試験 (`FU
    Cnet・Cmvpost・Baovez の 7 実験を足す (Cnet 約 39 分、Cmvpost 約 30 分 + confint・profile の手作りの分、Baovez 1 分)。
 3. P4 の候補に追加: UNRESOLVED-Cnet-1 (多腕研究がわずかに不整合なときの R の Q.inconsistency)、UNRESOLVED-Cmv-1
    (profile の再当てはめが rho の別の局所解に落ちる: rStats.js 自身の profile が単調でない。refitAt の初期値を見直す)。
-4. **ユーザーに聞くこと**: netleague の既定 (rStats.js は "(", " to ", 2 桁、netmeta は "[", "; ", 4 桁; D0967) を
-   netmeta に合わせるか。今回は変えず、差異 DB に digits も足す案を log に書いた。
+4. **ユーザーの決定 (12-05、推奨どおり)**: netleague の既定は rStats.js のまま ("(", " to ", 2 桁)。P6 で D0967 に
+   digits の既定 (netmeta は 4) と、同じ設定なら区間の端の文字列は R と同じになったことを書き足す。
+   未追跡だった experiments/check1351-p2e-kmeans-macqueen1.txt.tmp はユーザーの許可で削除済み。
 
 ## セッション 56 の最後 (2026-12-05): tests 群 B を aovEz 以外まで、群 C の 2 実験を記録。エージェントなし
 
