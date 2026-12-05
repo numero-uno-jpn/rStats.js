@@ -1,0 +1,19 @@
+f 0,1,0,0,0,0,1 
+g 0,1,0,0,0,1,1 
+f 0,1,0,0,0,0,1 
+g 0,1,0,0,0,0,1 
+identical TRUE 
+f on dd 0,1,0,0,0,0,1 
+x
+0,1,0,0,0,1,1 
+           20 
+'data.frame':	7 obs. of  4 variables:
+ $ time  : num  4 5 4 10 12 NA 3
+ $ status: num  0 1 0 0 0 1 1
+ $ x     : int  1 1 2 2 2 3 4
+ $ tstart: num  0 4 0 4 10 0 0
+'data.frame':	7 obs. of  4 variables:
+ $ time  : num  4 5 4 10 12 NA 3
+ $ status: num  0 1 0 0 0 1 1
+ $ x     : int  1 1 2 2 2 3 4
+ $ tstart: num  0 4 0 4 10 0 0

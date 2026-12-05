@@ -1,0 +1,11 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Crmst.R (1.35.1 P3w, tests group C, survival): survRM2's rmst2. The input axes are on the times; tau given is a time inside both arms' follow-up (the default is R's), covariates given are two columns (normal and 0/1), covariateNames given names them (R's column names).",
+  "seeds": [1351741, 1351742, 1351743, 1351744, 1351745, 1351746, 1351747],
+  "functions": {
+    "rmst2": {
+      "export": "rmst2",
+      "factors": ["tau", "covariates", "covariateNames", "confLevel", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["tau", "covariates", "covariateNames", "confLevel"]
+    }
+  }
+}

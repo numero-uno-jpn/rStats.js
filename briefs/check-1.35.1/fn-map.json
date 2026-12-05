@@ -72,6 +72,7 @@
     "auc": { "export": "auc", "options": { "partial.auc": "partialAuc", "partial.auc.focus": "focus", "partial.auc.correct": "correct" } },
     "ci.auc": { "export": "ciAuc", "options": { "partial.auc": "partialAuc", "partial.auc.focus": "focus", "partial.auc.correct": "correct" } },
     "var.roc": { "export": "varRoc", "options": { "partial.auc": "partialAuc", "partial.auc.focus": "focus", "partial.auc.correct": "correct" } },
+    "metapropGlmm": { "export": "metapropGlmm" },
     "cov.roc": { "export": "covRoc", "options": { "partial.auc": "partialAuc", "partial.auc.focus": "focus", "partial.auc.correct": "correct" } },
     "power.roc.test": { "export": "powerRocTest", "options": { "partial.auc": "partialAuc", "partial.auc.focus": "focus", "partial.auc.correct": "correct" } },
     "timeROC": { "export": "timeROC", "options": { "other_markers": "otherMarkers", "ROC": "roc" } },

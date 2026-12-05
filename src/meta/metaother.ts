@@ -291,7 +291,26 @@ export type MetapropGlmmResult = Omit<MetaResult, "Q" | "df.Q" | "pval.Q"> & {
  */
 export function metapropGlmm(event: readonly number[], n: readonly number[], options: Omit<MetaCommonOptions, "methodTau" | "methodTauCi"> = {}): MetapropGlmmResult {
   checkOptions(options, METAPROP_GLMM_KEYS, "metapropGlmm"); // generated: option-keys.mjs
-  const k = sameLength("metapropGlmm", event, n); counts(event, n, "metapropGlmm");
+  const k0 = sameLength("metapropGlmm", event, n);
+  // meta's checks of the levels (R: "Argument 'level' must be a numeric between 0 and 1.")
+  for (const [key, name] of [["level", "level"], ["levelMa", "level.ma"], ["levelPredict", "level.predict"], ["levelHetstat", "level.hetstat"]] as const) {
+    const v = options[key];
+    if (v !== undefined && !(typeof v === "number" && v > 0 && v < 1)) throw new RangeError(`Argument '${name}' must be a numeric between 0 and 1.`);
+  }
+  // studies with a missing count are left out of the fits (kept in TE and seTE), with metafor's notes (1.35.1 P3w,
+  // experiments/fuzz1351-tests-Cmeta.json)
+  const keep = event.map((_, i) => i).filter((i) => !Number.isNaN(event[i]!) && !Number.isNaN(n[i]!));
+  if (keep.length < k0) {
+    const r = unreported(() => metapropGlmm(keep.map((i) => event[i]!), keep.map((i) => n[i]!), options));
+    const te = new Array<number>(k0).fill(NaN), se = new Array<number>(k0).fill(NaN);
+    keep.forEach((i, j) => { te[i] = r.TE[j]!; se[i] = r.seTE[j]!; });
+    const omitted = k0 - keep.length;
+    return reported("metapropGlmm", {
+      ...r, TE: te, seTE: se, "w.common": new Array<number>(k0).fill(NaN), "w.random": new Array<number>(k0).fill(NaN),
+      warnings: [`${omitted} ${omitted === 1 ? "study" : "studies"} with NAs omitted from model fitting.`, "Some yi/vi values are NA.", ...r.warnings],
+    });
+  }
+  const k = k0; counts(event, n, "metapropGlmm");
   if (k < 2) throw new RangeError("metapropGlmm: at least two studies");
   const study = event.map((_, i) => `s${String(i + 1).padStart(String(k).length, "0")}`);
   const data = { p: event.map((x, i) => x / n[i]!), w: n.slice(), study };
@@ -306,15 +325,20 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
   const qWald = dot(d, solveSym(Vd, d)); const qLrt = fitC.deviance; const df = k - 1;
   // level.ma and level.predict, not level (experiment 5)
   const level = options.levelMa ?? 0.95; const z = qnorm(0.5 + level / 2) as number;
+  // Hartung-Knapp: the random-effects interval from t on k - 1 (meta passes test "t" to rma.glmm; the standard error
+  // stays the model's: experiments/fuzz1351-tests-Cmeta.json)
+  const hk = options.methodRandomCi === "HK";
+  const zR = hk ? qt1(0.5 + level / 2, k - 1, true, false) : z;
   const levelPredict = options.levelPredict ?? 0.95;
   const sePred = Math.sqrt(tau2 + seR * seR); const tp = qt1(0.5 + levelPredict / 2, df, true, false);
   const het = heterogeneityIntervals(qWald, k, options.levelHetstat ?? 0.95); // level.hetstat (experiments/meta127-log.md, 5)
   const plogit = unreported(() => metaprop(event, n, { sm: "PLOGIT" }));
-  const stC = teC / seC;
+  // no test of the pooled proportions: meta's metaprop has no null effect by default (R's NA; 1.35.0 tested against a
+  // proportion of 0.5)
   return reported("metapropGlmm", {
     TE: plogit.TE, seTE: plogit.seTE, k,
-    "TE.common": teC, "seTE.common": seC, "lower.common": teC - z * seC, "upper.common": teC + z * seC, "statistic.common": stC, "pval.common": 2 * (pnorm(-Math.abs(stC)) as number),
-    "TE.random": teR, "seTE.random": seR, "lower.random": teR - z * seR, "upper.random": teR + z * seR, "statistic.random": teR / seR, "pval.random": 2 * (pnorm(-Math.abs(teR / seR)) as number), "df.random": null,
+    "TE.common": teC, "seTE.common": seC, "lower.common": teC - z * seC, "upper.common": teC + z * seC, "statistic.common": NaN, "pval.common": NaN,
+    "TE.random": teR, "seTE.random": seR, "lower.random": teR - zR * seR, "upper.random": teR + zR * seR, "statistic.random": NaN, "pval.random": NaN, "df.random": hk ? k - 1 : null,
     "seTE.predict": sePred, "lower.predict": teR - tp * sePred, "upper.predict": teR + tp * sePred, "df.predict": df,
     Q: [qWald, qLrt], "df.Q": [df, df], "pval.Q": [pchisq(qWald, df, { lowerTail: false }) as number, pchisq(qLrt, df, { lowerTail: false }) as number],
     tau2, "lower.tau2": NaN, "upper.tau2": NaN, tau: Math.sqrt(tau2), "lower.tau": NaN, "upper.tau": NaN,

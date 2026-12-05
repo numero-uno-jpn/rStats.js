@@ -1,0 +1,49 @@
+tstopname to, cumevent               e 1,2,0,0,1,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+tstopname to, cumevent, options = list() ERROR id2 and y2 have different lengths
+no tstopname, cumevent, options = list() e 1,2,0,0,1,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+no tstopname, cumevent               e 1,2,0,0,1,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+tstopname to, event                  e 1,1,0,0,1,0,0,1,1,0,1,1,1,1,0,1,1,1,0,0,1,1,1,0
+subject 1 dropped, cumevent          e 0,0,1,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+subject 2 dropped, cumevent          e 1,2,0,0,1,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+subject 3 dropped, cumevent          e 1,2,0,0,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+subject 4 dropped, cumevent          e 1,2,0,0,1,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+subject 5 dropped, cumevent          e 1,2,0,0,1,0,0,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+subject 6 dropped, cumevent          e 1,2,0,0,1,0,0,1,2,0,0,1,2,3,0,1,2,3,0,0,1,2,3,0
+subject 7 dropped, cumevent          e 1,2,0,0,1,0,0,1,2,0,1,0,1,2,3,0,0,1,2,3,0
+subject 8 dropped, cumevent          e 1,2,0,0,1,0,0,1,2,0,1,1,2,3,0,0,0,1,2,3,0
+subject 9 dropped, cumevent          e 1,2,0,0,1,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,1,2,3,0
+subject 10 dropped, cumevent         e 1,2,0,0,1,0,0,1,2,0,1,1,2,3,0,1,2,3,0,0,0
+   id tstart tstop death
+1   1      0    24     0
+2   2      0     6     0
+3   3      0    21     1
+4   4      0    10     0
+5   5      0    22     0
+6   6      0    16     0
+7   7      0    18     1
+8   8      0    15     0
+9   9      0    14     0
+10 10      0    18     0
+   id day
+2   1  10
+1   1  15
+3   2  12
+4   3  11
+5   4  16
+6   4  21
+8   5  14
+7   5  21
+9   5  23
+12  6  16
+11  6  17
+10  6  21
+14  7   3
+13  7   4
+15  7  17
+17  8   6
+16  8   9
+18  8  13
+19  9  23
+22 10   1
+21 10  11
+20 10  13

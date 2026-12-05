@@ -368,7 +368,13 @@ export function baujat(m: MetaResult): {
   // TE and seTE divided by a power of two beyond 2^+-200 (x and y do not depend on it; log 110)
   const idx = finiteIdx(m); const x: number[] = [], y: number[] = [];
   const c = extremeEffectScale(idx.map((i) => m.TE[i]!), idx.map((i) => m.seTE[i]!));
-  const T = m.TE.map((t) => t / c), S = m.seTE.map((s) => s / c), TC = m["TE.common"] / c;
+  // (the effects taken from the first finite one: x and y depend on their differences only, which effects near 1e8
+  // apart by 1e-4 lose in a difference with the common estimate: 1.35.1 P3w, experiments/fuzz1351-tests-Cmeta.json)
+  const ref = idx.length > 0 ? m.TE[idx[0]!]! / c : 0;
+  const S = m.seTE.map((s) => s / c);
+  const T = m.TE.map((t) => t / c - ref);
+  const wC = idx.map((i) => 1 / S[i]! ** 2);
+  const TC = sum(wC.map((wi, t) => wi * T[idx[t]!]!)) / sum(wC);
   for (const i of idx) {
     x.push((T[i]! - TC) ** 2 / S[i]! ** 2);
     const rest = idx.filter((j) => j !== i); const w = rest.map((j) => 1 / S[j]! ** 2);

@@ -151,3 +151,159 @@ survRM2 (rmst2) は許可リストへの追加が要る (ユーザーの判断)�
    tmerge の群の 3 個の組 (配列の作り直し)、その後の 4 つ目の種。
 3. メタ分析・ネットワークメタの群 (15 関数) と rmst2。
 4. 差異 DB の案 (NEW-Croc-1〜3、NEW-Ctd-3・4、D0501 の追記) の反映、依頼文の項目 11〜14 の送付。
+
+---
+
+# P3w の続き (2026-12-05、別のエージェント p3w)
+
+土台 1b50241a → 途中で dd78b2a8 (設計書だけ)。コミットしていない。docker は `p3w-*` だけ。R はすべて標準入力。照合は `FUZZ_FROM_EXPERIMENTS=1`。
+記録は `experiments/check1351-p3u-log.md` の 4 節以降。p3v の変更 (群 B・effectSize・r-experiment-check.mjs ほか) には触れていない。
+
+## A. 生存 (`fuzz1351-tests-Csurv`、完了)
+
+- ケース数 (種 1351721〜25 + 1 要因ずつ + largeN、計 795): clogit 131、cuminc 123、timepoints 51、predict.crr 50、survSplit 96、tmerge 197、
+  bland.altman.stats 117。R 約 40 秒、試験 1.2 秒。`it.skip` を外した。
+- 種ごとの新しい種類 (KNOWN なし): 13 / 6 / 5 / 4 / 3 → 片づけの後 **KNOWN 外 0 / 0 / 0 / 0 / 0** (種 4 で新しい種類が出たので種 5 を足した)。
+- **直したもの** (回帰の試験は `test/check1351Fixes-p3u.test.ts` の「P3w fixes」):
+  1. survSplit: `end`・`event` (と計数過程の `start`) を与えると、素の変数のときも新しい列に分けた値が入り、元の列は元の値のまま
+     (R は既定と同じ "tstop" を明示しても列を足す)。rStats.js は素の変数では名前を無視していた (ユーザーの推奨どおり確かめて修正)。
+     根拠 `experiments/check1351-p3w-split1.txt`。**深刻度: 普通の使い方で値が違った (end/event を与えたとき)**。
+  2. clogit: 共変量などが欠測の行を落とす (R の na.omit。rStats.js はエラー)。**普通の使い方 (欠測のあるデータ)**。
+  3. clogit: 検定 (logtest・waldtest・sctest) の自由度を別名でない係数の数に (定数の共変量で R 1、rStats.js 2)。**特定の条件だけ**。
+  4. clogit: iterMax < 0 はエラー (R "Invalid value for iterations")、iterMax 0 は警告なし・iter 0 (R と同じ)。**特定の条件だけ / 警告**。
+  5. tmerge の cumtdc: 和を init、なければ tdcstart (NaN なら 0) から始める (rStats.js は 0 から)。na.rm FALSE で欠測の値を足すと以後は
+     欠測 (rStats.js は 0 を足していた)。値なしの数え上げは init によらず 0 から。根拠 `check1351-p3w-cumtdc1.txt`。**特定の条件だけ**。
+  6. tmerge: delay < 0 はエラー (R "delay option must be a number >= 0")。後の呼び出しで ops なしは data1 の行を返す (R と同じ、
+     `ops` を省略可に)。**特定の条件だけ**。
+  7. cuminc: 内部の Kaplan-Meier を survfit から取っていたため、丸め誤差の範囲の時間 (1e8 付近で 1.5 未満の差、1.5e-8 未満の時間) が
+     まとめられていた。cmprsk はまとめない (timepoints の旧 case 133: R 0.1429、rStats.js 0.0714)。異なる時間の順位で作るように。
+     **特定の条件だけ (大きなずれのある時間)**。crr の打ち切りの曲線は R がまとめる側に合う (1e8 で 0.1〜15 離れた時間で一致) ので変えない。
+- **R の誤り・失敗と差異 DB の案** (英/日):
+  - NEW-Csurv-1 (r-fails): "R's clogit stops with a covariate constant but for rounding (1.41: the exact likelihood, \"NA/NaN/Inf in foreign function call\"; 0 and 1 work) or on scales of 1e±200 and beyond (the exact likelihood, and the approximate one's Wald test: \"infinite argument in coxph.wtest\"); rStats.js gives the fit." /「R の clogit は丸めの残る定数の共変量 (1.41。0 と 1 は動く) と 1e±200 以上の尺度で止まる。rStats.js は当てはめを返す。」(`check1351-p3w-clogit1/2.txt`)
+  - NEW-Csurv-2 (r-bug、D0871 への追記): "survSplit: R's event of a row with a missing time is 0 or the row's status from one call to the next of the same call; rStats.js keeps the status." /「時間が欠測の行の event は、R では同じ呼び出しを繰り返すたびに 0 か元の値になる。rStats.js は元の値。」(`split2.txt`)
+  - NEW-Csurv-3 (design): "survSplit splits at the times and cut points given; R merges those within rounding error first (timefix = TRUE): times near 1e-300 become one, 100000008.8 becomes 100000008." /「survSplit は与えた時間と切断点で分ける。R は丸め誤差の範囲を先にまとめる (timefix)。」(rStats.js に timefix を入れるかはユーザーの判断。試験は「まとめた入力での rStats.js = R」で確かめる)
+  - 追記の候補: R の survSplit は status が欠測の行も分ける (ヘルプは「そのまま写す」、rStats.js はヘルプどおり。配列にはない)。
+  - NEW-Csurv-4 (r-fails): "cuminc's Gray test with rho < 0 where an incidence reaches 1: R stops (\"NA/NaN/Inf in foreign function call\")." /「rho < 0 で累積発生が 1 に達すると R の Gray 検定は止まる。」
+  - NEW-Csurv-5 (r-overflow): "bland.altman.stats near 1e300: R's standard deviation overflows (Inf, NaN); rStats.js's is finite." /「1e300 付近で R の標準偏差があふれる。」
+  - NEW-Csurv-7 (R の 0 での不連続): "crr with times of 0: R's fit differs from its fit with the zeros at 0.001 or 1e-9 (those agree with each other and with rStats.js, which takes 0 as any time before the first positive one)." /「時間 0 があると R の crr は 0 を 0.001 や 1e-9 にしたときと違う当てはめを返す (後者どうしと rStats.js は一致)。」(`crr2.txt`)
+  - NEW-Csurv-8 (r-fails): "crr where every time is within rounding error of the others: R stops (\"missing value where TRUE/FALSE needed\")." /「すべての時間が丸め誤差の範囲で等しいと R の crr は止まる。」
+  - NEW-Csurv-9 (r-bug): "tmerge: a later call with options = list() after a first call that renamed tstart or tstop stops R (\"id2 and y2 have different lengths\"); without the empty list R gives rStats.js's value." /「tstart/tstop の名前を変えた後の呼び出しに空の options を渡すと R は止まる。」(`cumevent2.txt`)
+  - NEW-Csurv-10 (r-bug、ヘルプと食い違う): "tmerge's cumevent counts the events at or before a subject's start (early or on the leading edge, discarded by the help page and by event()) in its running count; rStats.js leaves them out." /「cumevent は対象者の開始時点以前の事象 (ヘルプでは捨てる) も累計に数える。rStats.js は数えない。」(`cumevent1.txt`)
+  - 既存: D0871 (episode 2)、D1010 (打ち切りで定数の係数 0)、D0274 (Wald 検定が共変量を落とす、R の統計量は 1 つの係数の b²/V か対角の和)、D0643 (Gray の -1/1)。
+- **未解明**: UNRESOLVED-Csurv-1: crr で時間が 1e8 付近で 1e-6〜2e-4 しか離れないとき R の当てはめが違う (まとめても分けても再現しない、`crr1.txt`)。
+- 試験の側: clogit の Wald 統計量は R の summary が小数 2 桁に丸めるので丸めて比べる (p 値は丸めない値のもの)。timepoints は実験が捨てる
+  cmprsk の印字 "cases omitted" を除く。
+
+## B. rmst2 (`fuzz1351-tests-Crmst`、完了)
+
+- ケース数 132 (種 1351741〜47 各 14、1 要因ずつ 2 通り、largeN 1)。R 約 10 秒、試験 0.6 秒。
+- 種ごとの新しい種類: 5 / 0 / 1 / 1 / 0 / 1 / 0 → **KNOWN 外 0** (最後の種 1351747 で新しい種類 0)。
+- **直したもの**:
+  1. 共変量ありで時間が 1e8 付近: 打ち切りの重みを survfit から取っていたため丸め誤差の範囲の時間がまとまり、調整済みの差が違った
+     (R -0.2119、rStats.js -1.506。R はずらした時間でも同じ値: `check1351-p3w-rmst1.txt`)。cuminc と共通の「まとめない KM」
+     (`src/models/kaplanMeierUnmerged.ts`、新) に。**特定の条件だけ (大きなずれのある時間 + 共変量)**。
+  2. 共変量ありで時間が 1e-300 付近: Poisson の当てはめが収束せずエラーだった。2^-500 未満も 2 の冪で割るように (2^500 超と同じ)。
+     **極端な入力**。
+- **差異 DB の案**:
+  - NEW-Crmst-1 (r-fails): "rmst2 with covariates where every time is equal: R stops (\"incorrect number of dimensions\"); rStats.js gives the fit." /「共変量ありで全員の時間が同じとき R は止まる。」
+  - NEW-Crmst-2 (r-fails): "rmst2 with covariates where a censoring time equals an event time in the same arm: R stops (\"invalid 'times' argument\"); the same data with the ties broken give a value." /「共変量ありで同じ群に打ち切りと事象の同順位があると R は止まる (同順位を崩すと動く)。」(`check1351-p3w-rmst2.txt`、普通のデータで起きるので報告の候補)
+  - NEW-Crmst-3 (R の警告): 1e8 付近の時間で R の glm が "algorithm did not converge" と警告するが値は一致。
+  - D0638 への追記: 1e-300 付近では R の分散が 0 にアンダーフローする (標準誤差 0、比が 1 のまま)。rStats.js は 2 の冪で割る。
+  - 既存: D0635 (tau ≤ 0 はエラー)、D0639。
+- 要因の表: rmst2 の tau を default / <0・0 (エラー) / given に、軸から single と largeN を外す、covariateNames は covariates と一緒だけ (forbidden)。
+
+## C. メタ分析: baujat・metareg・metaprop の GLMM (`fuzz1351-tests-Cmeta`、完了)
+
+- ケース数 368 (種 1351761〜66 + metapropGlmm の 1 要因ずつ): baujat 68、metareg 71、metapropGlmm 229。R 約 3 分、試験 1.1 秒。
+- 種ごとの新しい種類: 10 / 7 / 5 / 2 / 4 / 2 → **KNOWN 外 0 (6 種すべて)**。
+- **直したもの**:
+  1. metapropGlmm: 統合した割合の検定 (statistic・pval の common と random) を logit 0 (割合 0.5) に対して出していた。meta は既定で
+     帰無の値がなく NA → NaN に。**普通の使い方で値が違った (検定の欄)**。
+  2. metapropGlmm: methodRandomCi "HK" を無視していた。random の区間を t(k-1) に (R の半幅の比 = qt/qnorm)。**普通の使い方 (HK を選んだとき)**。
+  3. metapropGlmm: 件数が欠測の研究があるとエラーだった。当てはめから外し (TE は NaN のまま)、metafor の 2 つの注記を warnings に。**特定の条件だけ**。
+  4. metapropGlmm: level 類が (0, 1) の外でも受けていた (qnorm が NaN)。meta と同じエラー "Argument 'level' must be a numeric between 0 and 1."
+     (level・level.ma・level.predict・level.hetstat)。**特定の条件だけ**。ほかの meta 関数 (metagen など) も同じく無検査のまま (候補)。
+  5. baujat: 効果の差だけで決まるので、最初の効果を引いてから計算 (1e8 付近で 1e-4 しか離れない効果で 2% の桁落ち。R は今も落ちる)。**極端な入力**。
+- **差異 DB の案**:
+  - NEW-Cmeta-1 (r-fails): "baujat of one study: meta stops (\"'x' and 'y' lengths differ\"); rStats.js gives the study's coordinates." /「1 研究の baujat は R が止まる。」
+  - NEW-Cmeta-2 (r-fails): "The fit under baujat or metareg fails in R where rStats.js scales: standard errors whose squares under/overflow (\"non-positive sampling variances\"), PM's \"tau2.max too low\", REML's Fisher scoring near 1e8." /「R の当てはめが失敗する (分散のアンダー/オーバーフロー、PM、1e8 付近の REML)。」
+  - NEW-Cmeta-3 (丸め): 効果がすべて等しいとき、傾き・寄与は 0 で、R と rStats.js の値は丸めの雑音。
+  - NEW-Cmeta-4: "metareg with redundant moderators dropped (as many coefficients as studies): metafor's se.tau2 is NA, rStats.js's the inverse information." /「冗長な説明変数を落とした metareg で metafor の se.tau2 は NA、rStats.js は情報行列の逆数。」
+  - NEW-Cmeta-5 (design): "metapropGlmm with equal proportions in every study, or one study left: rStats.js stops; meta reports the common-effect fit with NA for the random effects (metafor's error kept as a warning)." /「全研究で割合が同じか 1 研究しか残らないとき rStats.js はエラー、meta は共通効果に退避。」
+  - NEW-Cmeta-6 (R の警告): 5000 例・90% の研究で R の glm が "algorithm did not converge" と警告するが値は一致。
+  - NEW-Cmeta-7 (R の丸め): "baujat on effects near 1e8 apart by 1e-4: R loses up to 2% in TE - TE.common; rStats.js works on the effects' differences." /「1e8 付近の近い効果で R の baujat は 2% 桁落ちする。」
+  - 既存の D0874 (rma.glmm の最適化の止まり方と有限差分の Hessian) に metaprop の GLMM も含める (1e-5〜1.1e-4、bobyqa の code 3 の警告)。
+  - NEW-meta-1 (P1 の案) は metareg の欠測の効果にも当たる (rStats.js の metagen がエラー)。
+- **未解明**: UNRESOLVED-Cmeta-1: 効果が 1e294 付近 (scaleHuge と pow2) か 1 研究で 1e300 付近の metareg で、rStats.js の metagen が
+  "non-positive sampling variances" で止まり R は値 (またはその逆)。調べていない (rStats.js 側の極端な入力の扱いの疑い)。
+- 要因の表: metapropGlmm の軸を件数に意味のあるもの (na・ties・constant・smallN・outlier) に、baujat・metareg の軸から largeN を外す。
+  metapropGlmm の level の "percent" はエラーの区分にしてよい (今は普通の区分のまま、配列の 1/4 ほどが R のエラーの行)。
+
+## 網羅の数の変化 (`--no-write --from-experiments`、前は P3u の報告の「後」の数、→ P3w の後。p3v の進みも含む)
+
+tests: 未照合の関数 48 → 22、キー 330 → 211、値 211 → 144、2 個の組 92692 → 64200、3 個の組 31379 → 23814。
+全体: 関数 61 → 35、キー 460 → 341、値 384 → 317、2 個の組 139915 → 111423。
+担当で照合済み・組 0 になったもの: clogit・cuminc・survSplit・tmerge・blandAltman・timepoints・predictCrr・rmst2・baujat・metareg・metapropGlmm
+(2 個と 3 個の組とも 0)。
+
+## exempt に入れたもの (`briefs/check-1.35.1/exempt.json` の combos)
+
+- cuminc: group=given × strata=given × optionsCombined=no、tmerge: tstart=string × tstop=string × optionsCombined=no、
+  rmst2: covariateNames=given × optionsCombined=no。いずれも「2 つのオプションを与える」ことが optionsCombined no の定義に反する組。
+- 注意: factors/tests.json と exempt.json の私の編集は、p3v のコミット 1ea722dd に一緒に入った (共有ファイル)。
+
+## 試験の所要時間
+
+fuzz1351-tests-Csurv 0.7〜1.2 秒、fuzz1351-tests-Crmst 0.6 秒、fuzz1351-tests-Cmeta 1.1 秒、check1351Fixes-p3u 0.2 秒。
+
+## TSDoc を変えた所 (日本語 API の訳が古くなる)
+
+- `SurvSplitOptions.start`・`end`・`event` (与えると素の変数の横に新しい列)。
+- `clogit` の本文 (欠測の行を落とす、検定の自由度)。
+- `TmergeOptions.ops` (省略可)、`TmergeOptions.delay` (>= 0)、`TmergeOptions.tdcstart`、`TmergeOperation.init` (cumtdc の和の始まり)。
+- コメントのみ: competingRisks.ts (cuminc の KM)、rmst2.ts (重み・時間の尺度)、metaother.ts (metapropGlmm)、metaextra.ts (baujat)。
+- `node scripts/r-index.mjs` は流していない (docs/ は書かない)。
+
+## 既存の試験の期待値を変えた所
+
+- `test/check1351Fixes-p3u.test.ts` の p3u の tmerge の試験: 対象のケースの絞り込みに「id がある」を追加 (値は変えていない)。根拠は
+  1 要因ずつの行で id なしの tstart は R が "the data1, data2, and id arguments are required" になるため (`experiments/fuzz1351-tests-Csurv.json`)。
+- ほかは変えていない。広めに流した既存の試験 (37 ファイル、710 件: survSplit・tmerge・clogit・cuminc・crr・timepoints・rmst2・metagen・
+  metaprop を使う test/*.test.ts すべてと fuzz135-survival・fuzz135-meta・rExperimentCheck) はすべて通る。unknownOptions の 1 件の失敗は
+  p3v の `src/htest/sampleSizeExtra.ts` のキーの並び (option-keys.mjs を写しで流して確認、私のファイルは差なし)。
+
+## CHANGELOG の案 (1.35.1 Fixed、P3w の分)
+
+- "survSplit's end, event and (counting data) start, when given, name new variables also for plain response variables, which keep their values, as R's."
+- "clogit drops rows with a missing value, counts the tests' degrees of freedom without aliased coefficients, refuses iterMax < 0 and does not warn with iterMax 0."
+- "tmerge's cumtdc sums from init or tdcstart and stays missing after a missing value kept (naRm false); a count starts at 0; delay < 0 is an error; ops may be left out in a later call."
+- "cuminc (and timepoints) no longer merges times within rounding error (near 1e8 apart by less than 1.5), as cmprsk; rmst2 with covariates likewise in its censoring weights, and fits times near 1e-300."
+- "metapropGlmm: no test of the pooled proportions (meta has no null effect by default), Hartung-Knapp's t interval, studies with a missing count left out, meta's checks of the levels."
+- "baujat is computed from the effects' differences (effects near 1e8)."
+
+## 変更したファイル (正確に、P3w)
+
+- 新: `src/models/kaplanMeierUnmerged.ts`、`experiments/fuzz1351-tests-{Crmst,Cmeta}.{R,json}`、`oracle/_fuzz1351-tests-{Crmst,Cmeta}.R`、
+  `briefs/check-1.35.1/arrays/fuzz1351-tests-{Crmst,Cmeta}.json`、`test/fuzz1351-tests-{Crmst,Cmeta}.test.ts`、
+  `experiments/check1351-p3w-{split1,split2,clogit1,clogit2,cumtdc1,cumevent1,cumevent2,timepoints1,cuminc1,crr1,crr2,rmst1,rmst2}.{R,txt}`。
+- 変更: `src/models/{survSplit,clogit,competingRisks,rmst2}.ts`、`src/meta/{metaother,metaextra}.ts`、`experiments/fuzz1351-tests-Csurv.{R,json}`、
+  `oracle/_fuzz1351-tests-Csurv.R`、`briefs/check-1.35.1/arrays/fuzz1351-tests-Csurv.json`、`test/fuzz1351-tests-Csurv.test.ts` (skip を外し KNOWN)、
+  `test/check1351Fixes-p3u.test.ts`、`briefs/check-1.35.1/{factors/tests.json (rmst2・metapropGlmm・metareg・baujat の行だけ), exempt.json, fn-map.json (metapropGlmm)}`、
+  `experiments/check1351-p3u-log.md` (4〜6 節)、`experiments/check1351-p3-chatgpt-request.md` (項目 15)、この報告。
+- 消したもの: 私が誤って作った 0 バイトの `src/models/.!10990!competingRisks.ts` (中断した sed の一時ファイル)。
+- 書いていない: oracle/fuzz1351.R、scripts/oracle.sh、scripts/r-experiment-check.mjs、test/fixtures/、todo.json・coverage.json、docs/、差異 DB、CHANGELOG。
+
+## oracle/fuzz1351.R に足すべき実験とパッケージ
+
+`fuzz1351-tests-Csurv` (仕分け済み、5 種と 1 要因ずつ)、`fuzz1351-tests-Crmst` (survRM2)、`fuzz1351-tests-Cmeta` (meta・metafor・lme4)。
+加えて P3u の `fuzz1351-tests-Croc`・`fuzz1351-tests-Ctdroc`。パッケージはすべてイメージと許可にある。
+
+## 残り
+
+1. P3u の残り 2 のうち ROC 側: Croc・Ctdroc の「1 要因ずつ」の行、powerRocTest の sigLevel null の区分の作り直しと R の流し直し、4 つ目の種
+   (生存は済み)。
+2. rma.mv の後処理 (predictRmaMv・confintRmaMv・profileRmaMv) とネットワークメタ (discomb・netcomb・netconnection・netleague・
+   netmeasures・netmeta・netposet・netrank・netsplit): 未着手 (すべて未照合)。
+3. ほかの meta 関数の level の検査 (metagen など、percent の level を受けてしまう)。UNRESOLVED-Cmeta-1。
+4. 差異 DB の案 (NEW-Csurv-1〜10、NEW-Crmst-1〜3、NEW-Cmeta-1〜7、D0871・D0638・D0874 の追記) の反映と、依頼文の項目 15 の送付。
+   NEW-Crmst-2 (同順位の打ち切りと事象で survRM2 が止まる) と NEW-Csurv-10 (cumevent がヘルプと食い違う) は作者への報告の候補。
