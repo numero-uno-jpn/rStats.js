@@ -1,0 +1,12 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Baovez.R (1.35.1 P3, the tests area's group B: afex's aov_ez, the owner's decision of 2026-12-05 to allow afex). Long data of subjects id with the response y (the axes on y): design (default: one within factor W of 3 levels; between: one between factor G of 2 levels; mixed: G between and W within; two: within factors W (3) and V (2)). The options are set by the maker: type (2 or 3), correction (GG, HF, none) and es (ges, pes, given: both) in anova_table, observed (string: the design's first factor; given: all of its factors). largeN is not an axis here.",
+  "seeds": [1353501, 1353502, 1353503],
+  "functions": {
+    "aov_ez": {
+      "export": "aovEz",
+      "factors": ["type", "correction", "es", "observed", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "design"],
+      "custom": ["type", "correction", "es", "observed"],
+      "extra": { "design": ["default", "between", "mixed", "two"] }
+    }
+  }
+}
