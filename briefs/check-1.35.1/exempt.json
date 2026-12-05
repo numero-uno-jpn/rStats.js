@@ -12,6 +12,11 @@
   "functions": [],
   "options": [
     {
+      "fn": "glmerPredict",
+      "key": "newoffset",
+      "reason": "rStats.js's own option (the offset of newdata's rows for a fit whose offset was an array, D0565): lme4's predict ignores glmer's offset argument and uses 0 for new rows, which is newoffset's default; the default is compared, and an offset in the formula is read from newdata by both (1.35.1 P3, experiments/fuzz1351-mixed-post.R)"
+    },
+    {
       "fn": "pbirthday",
       "key": "exact",
       "reason": "rStats.js's own option (the exact probability for coincident >= 3, src/distributions/birthday.ts): R's pbirthday has only its approximation, so there is no R value to compare with; the default (R's approximation) is compared (1.35.1 P3, experiments/fuzz1351-distributions-misc.R)"

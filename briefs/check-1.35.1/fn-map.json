@@ -228,6 +228,18 @@
     "summary.mle": { "export": "mleSummary", "also": ["mle"] },
     "confint.mle": { "export": "mleConfint", "also": ["mle"] },
     "profile.mle": { "export": "mleProfile", "also": ["mle"] },
-    "pivot_wider": { "export": "pivotWider", "options": { "names_from": "namesFrom", "values_from": "valuesFrom", "id_cols": "idCols", "names_prefix": "namesPrefix", "names_sep": "namesSep", "names_sort": "namesSort", "names_vary": "namesVary", "values_fill": "valuesFill", "values_fn": "valuesFn" } }
+    "pivot_wider": { "export": "pivotWider", "options": { "names_from": "namesFrom", "values_from": "valuesFrom", "id_cols": "idCols", "names_prefix": "namesPrefix", "names_sep": "namesSep", "names_sort": "namesSort", "names_vary": "namesVary", "values_fill": "valuesFill", "values_fn": "valuesFn" } },
+    "summary.glmerMod": { "export": "glmerSummary", "also": ["glmer"] },
+    "anova.glmerMod": { "export": "glmerAnova", "also": ["glmer"], "options": { "model.names": "names" } },
+    "predict.glmerMod": { "export": "glmerPredict", "also": ["glmer"], "options": { "re.form": "reForm", "allow.new.levels": "allowNewLevels", "random.only": "randomOnly", "se.fit": "seFit" } },
+    "contest.lmerModLmerTest": { "export": "lmerContest", "also": ["lmer"] },
+    "summary.clmm": { "export": "clmmSummary", "also": ["clmm"] },
+    "vcov.clmm": { "export": "clmmVcov", "also": ["clmm"] },
+    "anova.clmm": { "export": "clmmAnova", "also": ["clmm"] },
+    "coxme": { "export": "coxme", "options": { "control.iter.max": "control.iterMax" } },
+    "predict.coxme": { "export": "coxmePredict", "also": ["coxme"] },
+    "anova.coxme": { "export": "coxmeAnova", "also": ["coxme"] },
+    "vcovAdj": { "export": "kenwardRoger", "also": ["lmer"] },
+    "emmprep": { "export": "emmprep", "also": ["rma", "emmeans", "emmSummary"] }
   }
 }

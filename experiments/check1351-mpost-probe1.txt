@@ -1,0 +1,92 @@
+boundary (singular) fit: see help('isSingular')
+arg offset, newdata:
+        1         2 
+0.4441185 0.4842067 
+arg offset, no newdata:
+        1         2 
+0.5880787 1.1907926 
+boundary (singular) fit: see help('isSingular')
+arg offset as a global vector, newdata:
+        1         2 
+0.4441185 0.4842067 
+boundary (singular) fit: see help('isSingular')
+formula offset, newdata:
+        1         2 
+0.9441185 2.4842067 
+se.fit:
+$fit
+        1         2 
+0.9441185 2.4842067 
+
+$se.fit
+         1          2 
+0.10013043 0.09701627 
+
+random.only:
+Warning message:
+In predict.merMod(f2, newdata = nd, allow.new.levels = TRUE, se.fit = TRUE) :
+  se.fit computation uses an approximation to estimate the sampling distribution of the parameters
+1 2 
+0 0 
+random.only re.form NA:
+[1] 0 0
+type response se.fit:
+$fit
+        1         2 
+ 2.570547 11.991603 
+
+$se.fit
+        1         2 
+0.2573899 1.1633806 
+
+Warning message:
+In predict.merMod(f2, newdata = nd, allow.new.levels = TRUE, se.fit = TRUE,  :
+  se.fit computation uses an approximation to estimate the sampling distribution of the parameters
+summary names:
+ [1] "methTitle"    "objClass"     "devcomp"      "isLmer"       "useScale"    
+ [6] "logLik"       "family"       "link"         "ngrps"        "coefficients"
+[11] "sigma"        "vcov"         "varcor"       "AICtab"       "call"        
+[16] "residuals"    "fitMsgs"      "optinfo"      "corrSet"     
+      AIC       BIC    logLik -2*log(L)  df.resid 
+145.83016 150.89680 -69.91508 139.83016  37.00000 
+         1          2          3 
+ 3.1296464 -0.1597175  0.3178074 
+S 
+8 
+[1] 1
+anova single:
+Analysis of Variance Table
+       npar  Sum Sq Mean Sq F value
+x         1 11.0120 11.0120 11.0120
+I(x^2)    1  0.1583  0.1583  0.1583
+anova compare names:
+Data: D
+Models:
+m0: cnt ~ 1 + (1 | S)
+m1: cnt ~ x + offset(o) + (1 | S)
+   npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+m0    2 173.41 176.78 -84.703    169.41                         
+m1    3 145.83 150.90 -69.915    139.83 29.576  1  5.376e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+anova compare refit F:
+Data: D
+Models:
+g0: cnt ~ 1 + (1 | S)
+f2: cnt ~ x + offset(o) + (1 | S)
+   npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+g0    2 173.41 176.78 -84.703    169.41                         
+f2    3 145.83 150.90 -69.915    139.83 29.576  1  5.376e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+contest F:
+    Sum Sq  Mean Sq NumDF    DenDF F value       Pr(>F)
+1 20.46545 20.46545     1 32.06188 40.2749 3.964782e-07
+    Sum Sq  Mean Sq NumDF   DenDF  F value       Pr(>F)
+1 53.70024 26.85012     2 10.5945 52.83959 3.081305e-06
+contest t:
+  Estimate Std. Error       df   t value     lower    upper     Pr(>|t|)
+1 2.132110  0.1986443  6.88773 10.733306 1.7548375 2.509382 1.502710e-05
+2 0.833228  0.1312945 32.06188  6.346251 0.6108425 1.055614 3.964782e-07
+  Estimate Std. Error       df  t value     Pr(>|t|)
+1 0.833228  0.1312945 32.06188 6.346251 3.964782e-07
