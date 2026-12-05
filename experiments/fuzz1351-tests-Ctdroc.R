@@ -348,8 +348,12 @@ td_opts <- function(fn, row, d) {
 quiet <- function(expr) { v <- NULL; utils::capture.output(v <- expr); v }
 r_cause <- function(o) if (is.null(o$cause)) list(cause = 1) else list()
 
+# the makers by function, for each level alone at the end (fz_alone; the small remnants of session 55)
+MAKERS <- list()
+cover <- function(fn, maker) { MAKERS[[fn]] <<- maker; fz_cover(fn, maker) }
+
 message("fuzz1351-tests-Ctdroc: timeROC")
-fz_cover("timeROC", function(row) {
+cover("timeROC", function(row) {
   d <- td_data(row)
   o <- if (row[["times"]] == "default") fz_opts("timeROC", row) else td_opts("timeROC", row, d)
   val <- run(fit_out(quiet(do.call(function(...) timeROC(T = d$T, delta = d$delta, marker = d$marker, ...), c(o, r_cause(o))))))
@@ -370,7 +374,7 @@ sp_out <- function(s) {
   res
 }
 message("fuzz1351-tests-Ctdroc: SeSpPPVNPV")
-fz_cover("SeSpPPVNPV", function(row) {
+cover("SeSpPPVNPV", function(row) {
   d <- td_data(row)
   o <- if (row[["times"]] == "default") fz_opts("SeSpPPVNPV", row) else td_opts("SeSpPPVNPV", row, d)
   cut <- round(stats::median(d$marker, na.rm = TRUE), 2)
@@ -388,7 +392,7 @@ ci_out <- function(ci) {
   out
 }
 message("fuzz1351-tests-Ctdroc: confint")
-fz_cover("confint.timeROC", function(row) {
+cover("confint.timeROC", function(row) {
   o <- fz_opts("confint.timeROC", row)
   d <- td_data(row)
   seed <- sample.int(1e6, 1)
@@ -402,7 +406,7 @@ fz_cover("confint.timeROC", function(row) {
 })
 
 message("fuzz1351-tests-Ctdroc: compare")
-fz_cover("compare.timeROC", function(row) {
+cover("compare.timeROC", function(row) {
   o <- fz_opts("compare.timeROC", row)
   d <- td_data(row)
   val <- run({
@@ -424,7 +428,7 @@ fz_cover("compare.timeROC", function(row) {
 # plotAUCcurve: the plot (its FP only) for the errors and warnings, then the values it draws: confint's at the row's
 # level and n.sim (rStats.js's options; plotAUCcurve draws those of the defaults), for the AUC definition FP (2 by default)
 message("fuzz1351-tests-Ctdroc: plotAUCcurve")
-fz_cover("plotAUCcurve", function(row) {
+cover("plotAUCcurve", function(row) {
   o <- fz_opts("plotAUCcurve", row)
   d <- td_data(row)
   seed <- sample.int(1e6, 1)
@@ -449,5 +453,12 @@ d <- list(T = round(pmin(t1, cc), 3) + 0.5, delta = as.numeric(t1 <= cc), marker
 tt <- times_of(d, "several")
 add_case("timeROC", td_inp(d), list(times = tt), run(fit_out(timeROC(T = d$T, delta = d$delta, marker = d$marker, cause = 1, times = tt, ROC = FALSE))), "largeN")
 add_case("SeSpPPVNPV", c(td_inp(d), list(cutpoint = num(0))), list(times = tt), run(sp_out(SeSpPPVNPV(cutpoint = 0, T = d$T, delta = d$delta, marker = d$marker, cause = 1, times = tt))), "largeN")
+
+# each level of each factor alone (fz_alone: the other options at their default, no axis; optionsCombined no), after
+# the cases above so that they keep their order (the small remnants of session 55)
+for (fn in names(MAKERS)) {
+  message(fn, " (each level alone)")
+  fz_alone(fn, MAKERS[[fn]], 1359800 + 20 * match(fn, names(FZ_ARRAYS)))
+}
 
 emit()

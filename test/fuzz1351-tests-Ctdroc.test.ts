@@ -161,7 +161,34 @@ function differing(c: FuzzCase): string[] | undefined {
   return Object.keys(r).filter((k) => JSON.stringify(nums(r[k]).map((x) => +x.toPrecision(5))) !== JSON.stringify(nums(v[k]).map((x) => +x.toPrecision(5))));
 }
 
+/** A fit time whose AUC is 0 or 1 (the marker separates the cases from the controls) with a standard error of 0 up to rounding */
+function perfectAt(c: FuzzCase): boolean {
+  try {
+    const x = iidFit(c.input, nums(c.input.marker));
+    if (x.competingRisks || x.inference === undefined) return false;
+    const { auc } = x;
+    return x.inference.sd.some((s, k) => s <= 1e-12 && Math.min(Math.abs(auc[k]!), Math.abs(1 - auc[k]!)) <= 1e-12);
+  } catch {
+    return false;
+  }
+}
+
+/** Only the band and its quantile differ (R's intervals in per cent to 2 decimals, as the comparison maps them) */
+function bandOnly(c: FuzzCase): boolean {
+  const v = js(c);
+  if (typeof v === "string" || v === undefined || c.r.value === undefined) return false;
+  const r = c.r.value as Fields;
+  const two = (x: unknown): string => JSON.stringify(nums(x).map((y) => Math.round(y * 100) / 100));
+  const keys = (differing(c) ?? []).filter((k) => !(/^CI_AUC/.test(k) && two(r[k]) === two(v[k])));
+  return keys.length > 0 && keys.every((k) => /^(CB_AUC|C\.alpha|band)/.test(k));
+}
+
 const KNOWN: KnownFuzz[] = [
+  ...(["confint.timeROC", "plotAUCcurve"] as const).map((fn) => ({
+    fn,
+    when: (c: FuzzCase) => perfectAt(c) && (rError(c, /missing values and NaN's not allowed if 'na.rm' is FALSE/) || bandOnly(c)),
+    reason: "NEW-Ctd-4's kind (degenerate): a time where the marker separates the cases from the controls (AUC 1 or 0) has a standard error of 0 up to rounding, so the band's quantile C.alpha takes a ratio 0/0: rounding noise in both (C.alpha 2.84 in R, 7.32 in rStats.js, case 351), or R stops where every standard error is exactly 0 (\"missing values and NaN's not allowed if 'na.rm' is FALSE\" in confint and plotAUCcurve with conf.int: experiments/check1351-ctd-probe1.txt, 5 subjects with AUC 0 at every time); the intervals agree",
+  })),
   ...(["timeROC", "SeSpPPVNPV"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => throwsWith(c, /'otherMarkers' is used by the cox and aalen weights only/),

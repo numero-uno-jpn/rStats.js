@@ -1,0 +1,8 @@
+AUC : 0 0 0 
+sd : 0 0 0 
+confint CI : error: missing values and NaN's not allowed if 'na.rm' is FALSE 
+confint CB : error: missing values and NaN's not allowed if 'na.rm' is FALSE 
+confint C.alpha : error: missing values and NaN's not allowed if 'na.rm' is FALSE 
+plotAUCcurve : error: missing values and NaN's not allowed if 'na.rm' is FALSE 
+plotAUCcurve conf.int only : error: missing values and NaN's not allowed if 'na.rm' is FALSE 
+plotAUCcurve plain : ok 

@@ -488,8 +488,12 @@ roc_out <- function(r) list(thresholds = num(r$thresholds), sensitivities = num(
   auc = num(as.numeric(r$auc)), direction = r$direction, levels = I(as.character(r$levels)))
 cc_inp <- function(d) list(controls = num(d$controls), cases = num(d$cases))
 
+# the makers by function, for each level alone at the end (fz_alone; the small remnants of session 55)
+MAKERS <- list()
+cover <- function(fn, maker) { MAKERS[[fn]] <<- maker; fz_cover(fn, maker) }
+
 message("fuzz1351-tests-Croc: roc")
-fz_cover("roc", function(row) {
+cover("roc", function(row) {
   o <- fz_opts("roc", row)
   if (row[["controls"]] == "given") {
     d <- two_classes(row)
@@ -507,7 +511,7 @@ fz_cover("roc", function(row) {
 })
 
 message("fuzz1351-tests-Croc: auc")
-fz_cover("auc", function(row) {
+cover("auc", function(row) {
   o <- fz_opts("auc", row)
   pa <- pa_of(row)
   if (!is.null(pa)) o$partial.auc <- pa
@@ -520,7 +524,7 @@ fz_cover("auc", function(row) {
 })
 
 message("fuzz1351-tests-Croc: ci.auc")
-fz_cover("ci.auc", function(row) {
+cover("ci.auc", function(row) {
   o <- fz_opts("ci.auc", row)
   pa <- pa_of(row)
   if (!is.null(pa)) o$partial.auc <- pa
@@ -540,7 +544,7 @@ fz_cover("ci.auc", function(row) {
 COORDS <- c("threshold", "specificity", "sensitivity", "accuracy", "tn", "tp", "fn", "fp", "npv", "ppv", "fpr", "youden", "closest.topleft")
 WEIGHTS <- list(c(2, 0.3), c(0.5, 0.6), c(1, 0.2))
 message("fuzz1351-tests-Croc: coords")
-fz_cover("coords", function(row) {
+cover("coords", function(row) {
   o <- fz_opts("coords", row)
   if (row[["bestWeights"]] == "given") o$best.weights <- WEIGHTS[[sample(3, 1)]]
   d <- two_classes(row)
@@ -587,8 +591,8 @@ var_case <- function(fn, row, two) {
   add_case(fn, inp, o, val, fz_axes(row, o))
 }
 message("fuzz1351-tests-Croc: var, cov")
-fz_cover("var.roc", function(row) var_case("var.roc", row, FALSE))
-fz_cover("cov.roc", function(row) var_case("cov.roc", row, TRUE))
+cover("var.roc", function(row) var_case("var.roc", row, FALSE))
+cover("cov.roc", function(row) var_case("cov.roc", row, TRUE))
 
 # power.roc.test: the number form, one curve, two paired curves or a list of binormal parameters (no input axes: the
 # curves are of plain normal data, 15 to 40 of each)
@@ -596,7 +600,7 @@ SIG <- c("(0,1)" = 0.1, ">=1" = 2, "0" = 0, "<0" = -1)
 LIST_KEYS <- c("A1", "B1", "A2", "B2", "rn", "ra", "delta", "FPR11", "FPR12", "FPR21", "FPR22")
 POWER_OUT <- c("ncases", "ncontrols", "auc", "auc1", "auc2", "sig.level", "power")
 message("fuzz1351-tests-Croc: power.roc.test")
-fz_cover("power.roc.test", function(row) {
+cover("power.roc.test", function(row) {
   o <- fz_opts("power.roc.test", row)
   pa <- pa_of(row)
   if (!is.null(pa)) o$partial.auc <- pa
@@ -657,5 +661,12 @@ p2 <- round(y * 0.8 + rnorm(10000), 2)
 add_case("cov.roc", list(response = num(y), predictor1 = num(p1), predictor2 = num(p2), seed = 1), list(), run({
   set.seed(1); v <- cov(roc(y, p1, quiet = TRUE), roc(y, p2, quiet = TRUE)); list(value = num(v), `next` = num(runif(1)))
 }), "largeN")
+
+# each level of each factor alone (fz_alone: the other options at their default, no axis; optionsCombined no), after
+# the cases above so that they keep their order (the small remnants of session 55)
+for (fn in names(MAKERS)) {
+  message(fn, " (each level alone)")
+  fz_alone(fn, MAKERS[[fn]], 1359700 + 20 * match(fn, names(FZ_ARRAYS)))
+}
 
 emit()
