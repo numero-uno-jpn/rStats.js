@@ -60,7 +60,7 @@ worth reporting; nothing drafted or decided yet
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
 
-## sent (6)
+## sent (7)
 
 sent; no answer yet
 
@@ -72,6 +72,7 @@ sent; no answer yet
 | [R006](R006.md) | urca | ur.pp (use.lag = 0, the lagged level) | e-mail: the maintainer of urca (Bernhard Pfaff, address in DESCRIPTION) | 2026-11-27 | D0804 |
 | [R011](R011.md) | R (stats) | splinefunH / splinefun(method = "monoH.FC") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-01 | D0574 |
 | [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
+| [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 |  |
 
 ## acknowledged (3)
 

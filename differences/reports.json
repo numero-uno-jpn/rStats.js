@@ -3458,5 +3458,59 @@
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the 1.35.0 work on bootTTOST (briefs/features-1.35/boottost-done.ja.md 2 and 8; experiments/feat135-boottost-log.md 1, 3, 5, 7). The mechanism was described by an outside reader of TOSTER's source (experiments/feat135-boottost-chatgpt-answer.md) and checked on R's output; that it is an error is our judgement (location invariance; the vignette's reference), not the reader's. No text drafted yet: the user decides whether to send it (another LLM writes the text); then report draft and report repro."
+  },
+  {
+    "id": "R068",
+    "title": "kmeans(algorithm = \"MacQueen\") corrupts R's memory when squared distances overflow",
+    "package": "R (stats)",
+    "component": "kmeans(algorithm = \"MacQueen\") with overflowing squared distances",
+    "channel": "r-bugzilla",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19401",
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-04",
+      "drafted": null,
+      "sent": "2026-12-06",
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [],
+    "summary": "kmeans with algorithm MacQueen on data whose squared distances overflow to Inf (values near 1e294) damages the result list of the compiled code (Z$iter is not atomic) or later the heap (gc: unknown SEXP type); the same data times 1e150 clusters normally",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found 2026-12-04 (1.35.1 P2e, NEW-mv-8; experiments/check1351-p2e-kmeans-macqueen1.R and .txt); the explicit 16-row reproduction made and checked on R 4.6.2 aarch64 and x86_64 on 2026-12-06 (session 59); not checked on R-devel (no image at hand). Clean room: from outputs only.",
+    "bugReport": {
+      "title": "kmeans(algorithm = \"MacQueen\") corrupts R's memory when squared distances overflow",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "kmeans() with algorithm = \"MacQueen\" on data whose squared distances overflow to Inf (values around 1e294) corrupts R memory: the result list of the compiled code is already damaged when kmeans() reads it (Z$iter), or the heap is (gc: unknown SEXP type).",
+      "environment": [
+        "aarch64 and x86_64 Linux (Docker images, R 4.6.2)"
+      ],
+      "analysis": "From the outputs only.",
+      "suggestion": "An error or warning for non-finite distances, or computing on rescaled data.",
+      "severity": "high",
+      "evidence": [
+        "experiments/check1351-p2e-kmeans-macqueen1.R",
+        "experiments/check1351-p2e-kmeans-macqueen1.txt"
+      ],
+      "reproduction": {
+        "code": "x <- cbind(c(14, 10, 16, 12, 6, 14, 8, 8, 12, 12, 12, 8, 558.78, 14, 10, 6),\n           c(12, 14, 6, 12, 12, 14, 12, 10, 16, 8, 12, 14, 408.52, 8, 14, 10)) * 1e294\nr <- kmeans(x, centers = x[c(5, 14), ], algorithm = \"MacQueen\")",
+        "observed": "Error in Z$iter > iter.max :\n  comparison (>) is possible only for atomic and list types\nCalls: kmeans -> do_one\nIn addition: Warning message:\nempty cluster: try a better set of initial centers",
+        "expected": "No memory corruption.",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      }
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19401",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19401",
+      "text": "differences/reports/sent/R068-2026-12-06.md"
+    }
   }
 ]
