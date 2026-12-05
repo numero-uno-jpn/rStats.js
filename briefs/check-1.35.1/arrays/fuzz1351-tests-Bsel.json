@@ -1,0 +1,181 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Bsel.R (1.35.1 P3v, the tests area's group B: model selection). extractAIC, drop1, add1, step and MASS's stepAIC of lm and glm fits (extra factor model: default lm, binomial, poisson) on y ~ x1 + x2 + f (drop1, step, stepAIC, extractAIC; add1 from y ~ x1). The input axes on the response of lm and on x1 of glm. scope (add1, drop1) and scope.lower/scope.upper (step, stepAIC) are given as one-sided formulas. largeN is one case per function outside the arrays.",
+  "seeds": [
+    1352801,
+    1352802,
+    1352803
+  ],
+  "functions": {
+    "extractAIC": {
+      "export": "extractAIC",
+      "factors": [
+        "k",
+        "scale",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "model"
+      ],
+      "r": {
+        "scope.lower": "scope.lower",
+        "scope.upper": "scope.upper"
+      },
+      "extra": {
+        "model": [
+          "default",
+          "binomial",
+          "poisson"
+        ]
+      }
+    },
+    "drop1": {
+      "export": "drop1",
+      "factors": [
+        "scope",
+        "test",
+        "k",
+        "scale",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "model"
+      ],
+      "custom": [
+        "scope"
+      ],
+      "r": {
+        "scope.lower": "scope.lower",
+        "scope.upper": "scope.upper"
+      },
+      "extra": {
+        "model": [
+          "default",
+          "binomial",
+          "poisson"
+        ]
+      }
+    },
+    "add1": {
+      "export": "add1",
+      "factors": [
+        "scope",
+        "test",
+        "k",
+        "scale",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "model"
+      ],
+      "custom": [
+        "scope"
+      ],
+      "r": {
+        "scope.lower": "scope.lower",
+        "scope.upper": "scope.upper"
+      },
+      "extra": {
+        "model": [
+          "default",
+          "binomial",
+          "poisson"
+        ]
+      }
+    },
+    "step": {
+      "export": "step",
+      "factors": [
+        "direction",
+        "k",
+        "scale",
+        "steps",
+        "scope.lower",
+        "scope.upper",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "model"
+      ],
+      "custom": [
+        "scope.lower",
+        "scope.upper"
+      ],
+      "r": {
+        "scope.lower": "scope.lower",
+        "scope.upper": "scope.upper"
+      },
+      "extra": {
+        "model": [
+          "default",
+          "binomial",
+          "poisson"
+        ]
+      }
+    },
+    "stepAIC": {
+      "export": "stepAIC",
+      "factors": [
+        "direction",
+        "k",
+        "scale",
+        "steps",
+        "scope.lower",
+        "scope.upper",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "model"
+      ],
+      "custom": [
+        "scope.lower",
+        "scope.upper"
+      ],
+      "r": {
+        "scope.lower": "scope.lower",
+        "scope.upper": "scope.upper"
+      },
+      "extra": {
+        "model": [
+          "default",
+          "binomial",
+          "poisson"
+        ]
+      }
+    }
+  }
+}

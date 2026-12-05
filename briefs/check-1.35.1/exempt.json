@@ -65,6 +65,46 @@
       "fn": "tobit",
       "key": "df",
       "reason": "R's tobit has no df (\"unused argument (df = 5)\": experiments/check1351-p3h-tobitprobe1.txt; D0761): parms, R's name, is compared (1.35.1 P3b/p3h, experiments/fuzz1351-regression-tobit.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "key": "sidedTest",
+      "reason": "epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "key": "sidedTest",
+      "reason": "epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "type",
+      "reason": "epiR's epi.ssninfb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "sidedTest",
+      "reason": "epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "type",
+      "reason": "epiR's epi.ssninfc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "sidedTest",
+      "reason": "epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "key": "type",
+      "reason": "epiR's epi.sssupb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "key": "type",
+      "reason": "epiR's epi.sssupc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
     }
   ],
   "values": [
@@ -175,6 +215,102 @@
       "key": "type",
       "value": "20",
       "reason": "rStats.js has Grubbs' type 10 only (type 11 and 20 are a RangeError, documented in GrubbsTestOptions): nothing to compare with R's two-outlier tests; type 10 and the default are compared (1.35.1 P3n, experiments/fuzz1351-tests-htestAnorm.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "key": "sidedTest",
+      "value": "1",
+      "reason": "epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "key": "sidedTest",
+      "value": "2",
+      "reason": "epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "key": "sidedTest",
+      "value": "1",
+      "reason": "epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "key": "sidedTest",
+      "value": "2",
+      "reason": "epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "type",
+      "value": "equality",
+      "reason": "epiR's epi.ssninfb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "type",
+      "value": "equivalence",
+      "reason": "epiR's epi.ssninfb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "sidedTest",
+      "value": "1",
+      "reason": "epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "sidedTest",
+      "value": "2",
+      "reason": "epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "type",
+      "value": "equality",
+      "reason": "epiR's epi.ssninfc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "type",
+      "value": "equivalence",
+      "reason": "epiR's epi.ssninfc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "sidedTest",
+      "value": "1",
+      "reason": "epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "sidedTest",
+      "value": "2",
+      "reason": "epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "key": "type",
+      "value": "equality",
+      "reason": "epiR's epi.sssupb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "key": "type",
+      "value": "equivalence",
+      "reason": "epiR's epi.sssupb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "key": "type",
+      "value": "equality",
+      "reason": "epiR's epi.sssupc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "key": "type",
+      "value": "equivalence",
+      "reason": "epiR's epi.sssupc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
     }
   ],
   "axes": [
@@ -2525,6 +2661,400 @@
         "power": "default"
       },
       "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "cuminc",
+      "levels": {
+        "group": "given",
+        "strata": "given",
+        "@optionsCombined": "no"
+      },
+      "reason": "group and strata given are two options together, which optionsCombined no excludes by its definition (1.35.1 P3w, experiments/fuzz1351-tests-Csurv.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "type": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with type (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "type": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with type (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "sidedTest": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with sidedTest (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "sidedTest": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with sidedTest (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "sidedTest": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with sidedTest (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "sidedTest": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with sidedTest (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "tmerge",
+      "levels": {
+        "tstart": "string",
+        "tstop": "string",
+        "@optionsCombined": "no"
+      },
+      "reason": "tstart and tstop given are two options together, which optionsCombined no excludes by its definition (tstart alone is an error, compared: 1.35.1 P3w, experiments/fuzz1351-tests-Csurv.R)"
+    },
+    {
+      "fn": "rmst2",
+      "levels": {
+        "covariateNames": "given",
+        "@optionsCombined": "no"
+      },
+      "reason": "covariateNames name the columns of covariates, so they come with covariates given (two options; 1.35.1 P3w, experiments/fuzz1351-tests-Crmst.R)"
     }
   ]
 }

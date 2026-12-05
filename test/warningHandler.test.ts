@@ -61,10 +61,12 @@ describe("setWarningHandler", () => {
     const fit = perfectFit();
     const handler = vi.fn<WarningHandler>();
     setWarningHandler(handler);
-    // etaSquared computes anova(fit) inside, whose table adds a warning to the fit's: only etaSquared passes it
+    // etaSquared computes the fit's summary as aov inside, whose warning only etaSquared passes. Of a fit, effectsize
+    // gives summary.aov's warning, not summary.lm's and anova's (1.35.1 P3v: experiments/check1351-p3v-fixes1.json,
+    // eta_fit_perfect; it was [PERFECT_FIT, PERFECT])
     const es = etaSquared(fit);
-    expect(es.warnings).toEqual([PERFECT_FIT, PERFECT]);
-    expect(handler.mock.calls).toEqual([[PERFECT, "etaSquared"]]);
+    expect(es.warnings).toEqual([AOV_PERFECT]);
+    expect(handler.mock.calls).toEqual([[AOV_PERFECT, "etaSquared"]]);
   });
 
   it("a fit's warnings go to the handler once, when it is fitted; functions given the fit pass only theirs", () => {

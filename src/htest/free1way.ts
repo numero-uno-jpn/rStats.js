@@ -1194,7 +1194,8 @@ export interface PowerFree1wayOptions extends Free1wayDesign {
  * powerFree1wayTest(null, { delta: Math.log(3), power: 0.8 }).n; // the control group's size for 80 %
  * ```
  *
- * @throws RangeError for a design that is not valid, or n and power both missing.
+ * @throws RangeError for a design that is not valid (also a `mu` of another length than 1 or the number of shifts), n
+ *   and power both missing, or n, delta and power all given (as R).
  * @category Hypothesis tests
  */
 export function powerFree1wayTest(n: number | null, options: PowerFree1wayOptions = {}): {
@@ -1224,6 +1225,9 @@ export function powerFree1wayTest(n: number | null, options: PowerFree1wayOption
     const des: Free1wayDesign = { ...options, delta: [...delta], ...(options.prob === undefined ? { prob: new Array<number>(nn).fill(1 / nn) } : {}) };
     const { K, L, sizes, probs } = designOf(nn, des, "powerFree1wayTest");
     const muArr = typeof options.mu === "number" ? [options.mu] : Array.from(options.mu ?? [0]);
+    // one value, or one per shift: another length was recycled (R: "non-conformable arrays";
+    // experiments/fuzz1351-tests-Bpf.json, 1.35.1 P3v)
+    if (muArr.length !== 1 && muArr.length !== K - 1) throw new RangeError("'mu' must have one value or one per shift (group after the first)");
     const mu = Array.from({ length: K - 1 }, (_, i) => muArr[i % muArr.length]!);
     if (alt !== "two.sided" && K > 2) throw new RangeError("one-sided alternatives are only available for one shift");
     // the expected counts of every class and group, as the weights of a block's table
@@ -1255,6 +1259,9 @@ export function powerFree1wayTest(n: number | null, options: PowerFree1wayOption
     return pchisq(q, K - 1, { ncp: lambda, lowerTail: false }) as number;
   };
   const delta0 = typeof options.delta === "number" ? [options.delta] : options.delta === undefined ? undefined : Array.from(options.delta);
+  // n, delta and power all given: nothing is left to solve for (R: "exactly one of 'n', 'delta', 'power', and
+  // 'sig.level' must be NULL"; the power given was ignored; experiments/fuzz1351-tests-Bpf.json, 1.35.1 P3v)
+  if (n !== null && delta0 !== undefined && options.power !== undefined) throw new RangeError("exactly one of 'n', 'delta' and 'power' must be missing");
   if (n === null) {
     if (options.power === undefined || delta0 === undefined) throw new RangeError("give n, or power and delta");
     const target = options.power;

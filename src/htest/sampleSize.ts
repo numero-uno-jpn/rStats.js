@@ -71,7 +71,10 @@ export interface EpiOptions {
 export interface EpiResult {
   /** Total sample size, `nTreat + nControl`. */
   nTotal: number;
-  /** Treatment-group size (rounded up unless `nfractional` is true). */
+  /**
+   * Treatment-group size (rounded up unless `nfractional` is true; with `n` given, `n` less the control group's size,
+   * as epiR).
+   */
   nTreat: number;
   /** Control-group size (rounded up unless `nfractional` is true). */
   nControl: number;
@@ -173,9 +176,14 @@ function epi(
     actualPower = power!;
   } else {
     [nTreatUnrounded, nControlUnrounded] = splitN(n, r);
-    nTreat = nfractional ? nTreatUnrounded : Math.ceil(nTreatUnrounded);
+    // a given total is kept, as epiR's: the control group's size rounded up and the rest the treatment group's
+    // (n = 500, r = 2: 333 and 167; each rounded up gave 334 and 167, a total of 501; experiments/fuzz1351-tests-Bss.json)
     nControl = nfractional ? nControlUnrounded : Math.ceil(nControlUnrounded);
-    const se = Math.sqrt(vt / nTreat + vc / nControl);
+    nTreat = nfractional ? nTreatUnrounded : n - nControl;
+    if (!(nTreat > 0)) throw new RangeError("'n' is too small for the allocation ratio 'r': a group would be empty");
+    // epiR's power takes the treatment group as r times the rounded control group (n = 20, r = 2: 14, though the
+    // size reported is 13; experiments/fuzz1351-tests-Bss.json, power 0.365291 of epi.sssupc)
+    const se = Math.sqrt(vt / (nfractional ? nTreat : r * nControl) + vc / nControl);
     if (kind === "equivalence" && !equality) {
       // User-selected TOST probability: the intersection of the two one-sided rejection events.
       actualPower = Math.max(0, phi((delta! - D) / se - z(1 - alpha)) + phi((delta! + D) / se - z(1 - alpha)) - 1);

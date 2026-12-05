@@ -47,6 +47,26 @@
       "export": "bootTTOST",
       "options": { "low_eqbound": "lowEqbound", "high_eqbound": "highEqbound", "boot_ci": "bootCi", "rm_correction": "rmCorrection", "bias_correction": "biasCorrection", "eqbound_type": "eqboundType" }
     },
+    "power.free1way.test": { "export": "powerFree1wayTest", "options": { "alloc_ratio": "allocRatio", "strata_ratio": "strataRatio" } },
+    "lm.influence": { "export": "lmInfluence" },
+    "dfbeta": { "export": "lmDfbeta" },
+    "influence.measures": { "export": "lmInfluenceMeasures" },
+    "glm.influence": { "export": "glmInfluence" },
+    "glm.dfbeta": { "export": "glmDfbeta" },
+    "glm.dfbetas": { "export": "glmDfbetas" },
+    "glm.influence.measures": { "export": "glmInfluenceMeasures" },
+    "step": { "export": "step", "options": { "scope.lower": "scope.lower", "scope.upper": "scope.upper" } },
+    "stepAIC": { "export": "stepAIC", "options": { "scope.lower": "scope.lower", "scope.upper": "scope.upper" } },
+    "cohens_d": { "export": "cohensD", "options": { "pooled_sd": "pooledSd" } },
+    "hedges_g": { "export": "hedgesG", "options": { "pooled_sd": "pooledSd" } },
+    "t_TOST": {
+      "export": "tTOST",
+      "options": { "low_eqbound": "lowEqbound", "high_eqbound": "highEqbound", "eqbound_type": "eqboundType", "bias_correction": "biasCorrection", "rm_correction": "rmCorrection", "smd_ci": "smdCi" }
+    },
+    "tsum_TOST": {
+      "export": "tsumTOST",
+      "options": { "low_eqbound": "lowEqbound", "high_eqbound": "highEqbound", "eqbound_type": "eqboundType", "bias_correction": "biasCorrection", "rm_correction": "rmCorrection", "smd_ci": "smdCi" }
+    },
     "smooth": { "export": "smoothRoc" },
     "roc.test": { "export": "rocTest", "options": { "partial.auc": "partialAuc", "partial.auc.focus": "focus", "partial.auc.correct": "correct" } },
     "auc": { "export": "auc", "options": { "partial.auc": "partialAuc", "partial.auc.focus": "focus", "partial.auc.correct": "correct" } },

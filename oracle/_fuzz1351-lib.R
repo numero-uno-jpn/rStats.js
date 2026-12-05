@@ -143,3 +143,34 @@ fz_axes <- function(row, opts = list(), extra = character(0)) {
   if (length(opts) >= 2) a <- c(a, "optionsCombined")
   unique(c(a, extra))
 }
+
+# ---- each level of each factor alone (1.35.1 P3v) ----
+# fz_alone(fn, maker, seed, base): rows that differ from `base` (every option and extra factor at "default", every
+# axis at "no", or the levels a named vector gives) in one factor only: each option level (error levels too) and each
+# axis at "yes", so that every level and axis is met with at most one option (optionsCombined no). The rows are
+# recorded as the arrays' rows (factors, seed) without an array seed (set).
+fz_alone <- function(fn, maker, seed, base = character(0)) {
+  fac <- FZ_ARRAYS[[fn]]$factors
+  row0 <- setNames(ifelse(startsWith(fac, "@"), "no", "default"), fac)
+  row0[names(base)] <- base
+  levs <- function(k) {
+    if (startsWith(k, "@")) return("yes")
+    spec <- FZ_ARRAYS[[fn]]$opts[[k]]
+    if (!is.null(spec)) return(setdiff(names(spec$values), "default"))
+    setdiff(unique(unlist(lapply(FZ_ARRAYS[[fn]]$sets, function(s) s$rows[[k]]))), "default")
+  }
+  i <- 0
+  for (k in fac) for (lev in levs(k)) {
+    if (identical(unname(row0[[k]]), lev)) next
+    row <- row0
+    row[[k]] <- lev
+    i <- i + 1
+    FZ_ROW <<- row
+    FZ_SEED <<- seed + i
+    FZ_SET <<- NULL
+    set.seed(seed + i)
+    maker(row)
+  }
+  FZ_ROW <<- NULL
+  invisible(NULL)
+}

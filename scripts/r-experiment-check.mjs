@@ -54,6 +54,13 @@ const ALLOWED_PACKAGES = new Set([
   // added while the owner was away, as recommended (the integrator's decision of 2026-12-05). Their public functions are
   // only called
   "polycor", "lawstat", "coin", "car", "BSDA", "epitools",
+  // effectsize and equivalence (the references of the tests area's cohensD, hedgesG, etaSquared, omegaSquared,
+  // epsilonSquared and tost; in the oracle image): 1.35.1 P3v, added while the owner was away, as recommended (the
+  // integrator's decision of 2026-12-05). Their public functions are only called
+  "effectsize", "equivalence",
+  // survRM2 (the reference of the tests area's rmst2; in the oracle image): 1.35.1 P3v, added while the owner was away,
+  // as recommended (the integrator's decision of 2026-12-05). Its public functions are only called
+  "survRM2",
 ]);
 
 /**
@@ -974,6 +981,42 @@ const REFERENCE_FUNCTIONS = [
   "oddsratio.small", "oddsratio.wald", "or.midp", "ormidp.test", "pois.approx", "pois.byar", "pois.daly", "pois.exact",
   "probratio", "rate2by2.test", "rateratio", "rateratio.midp", "rateratio.wald", "ratetable", "riskratio",
   "riskratio.boot", "riskratio.small", "riskratio.wald", "tab2by2.test", "table.margins",
+  // effectsize 1.0.3 and equivalence 0.8.2 (the references of cohensD, hedgesG, etaSquared, omegaSquared,
+  // epsilonSquared and tost): 1.35.1 P3v, added while the owner was away, as recommended (the integrator's decision of
+  // 2026-12-05). Their exported functions (getNamespaceExports; effectsize's internal .es_aov_* left out); nnt,
+  // oddsratio, riskratio and standardize are listed above. Not phi: an earlier experiment uses it as a string (a
+  // parameter of ets)
+  "arr", "arr_to_logoddsratio", "arr_to_nnt", "arr_to_oddsratio", "arr_to_probs", "arr_to_riskratio", "c_to_w",
+  "chisq_to_cohens_w", "chisq_to_cramers_v", "chisq_to_fei", "chisq_to_pearsons_c", "chisq_to_phi",
+  "chisq_to_tschuprows_t", "cliffs_delta", "cohens_d", "cohens_f", "cohens_f_squared", "cohens_g", "cohens_h",
+  "cohens_u1", "cohens_u2", "cohens_u3", "cohens_w", "cov_pooled", "cramers_v", "d_to_logoddsratio", "d_to_oddsratio",
+  "d_to_overlap", "d_to_p_superiority", "d_to_r", "d_to_u1", "d_to_u2", "d_to_u3", "display", "effectsize",
+  "epsilon_squared", "equivalence_test", "eta_squared", "eta_squared_posterior", "eta2_to_f", "eta2_to_f2", "F_to_d",
+  "F_to_epsilon2", "f_to_eta2", "F_to_eta2", "F_to_eta2_adj", "F_to_f", "F_to_f2", "F_to_omega2", "F_to_r",
+  "f2_to_eta2", "fei", "fei_to_w", "format_standardize", "get_effectsize_label", "get_effectsize_name", "glass_delta",
+  "hedges_g", "interpret", "interpret_agfi", "interpret_bf", "interpret_cfi", "interpret_cohens_d",
+  "interpret_cohens_g", "interpret_cramers_v", "interpret_direction", "interpret_epsilon_squared", "interpret_ess",
+  "interpret_eta_squared", "interpret_fei", "interpret_gfi", "interpret_glass_delta", "interpret_hedges_g",
+  "interpret_icc", "interpret_ifi", "interpret_kendalls_w", "interpret_nfi", "interpret_nnfi", "interpret_oddsratio",
+  "interpret_omega_squared", "interpret_p", "interpret_pd", "interpret_phi", "interpret_pnfi", "interpret_r",
+  "interpret_r2", "interpret_r2_semipartial", "interpret_rank_biserial", "interpret_rfi", "interpret_rhat",
+  "interpret_rmsea", "interpret_rope", "interpret_srmr", "interpret_vif", "is_effectsize_name", "is.rules",
+  "kendalls_w", "logoddsratio_to_arr", "logoddsratio_to_d", "logoddsratio_to_nnt", "logoddsratio_to_probs",
+  "logoddsratio_to_r", "logoddsratio_to_riskratio", "mad_pooled", "mahalanobis_d", "means_ratio", "nnt_to_arr",
+  "nnt_to_logoddsratio", "nnt_to_oddsratio", "nnt_to_probs", "nnt_to_riskratio", "odds_to_probs", "oddsratio_to_arr",
+  "oddsratio_to_d", "oddsratio_to_nnt", "oddsratio_to_probs", "oddsratio_to_r", "oddsratio_to_riskratio",
+  "omega_squared", "p_overlap", "p_superiority", "pearsons_c", "phi_to_chisq", "print_html", "print_md",
+  "probs_to_odds", "r_to_d", "r_to_logoddsratio", "r_to_oddsratio", "r2_semipartial", "rank_biserial",
+  "rank_epsilon_squared", "rank_eta_squared", "rb_to_p_superiority", "rb_to_vda", "rb_to_wmw_odds",
+  "repeated_measures_d", "riskratio_to_arr", "riskratio_to_logoddsratio", "riskratio_to_nnt",
+  "riskratio_to_oddsratio", "riskratio_to_probs", "rm_d", "rules", "sd_pooled", "standardise", "standardize_info",
+  "standardize_parameters", "standardize_posteriors", "t_to_d", "t_to_epsilon2", "t_to_eta2", "t_to_eta2_adj",
+  "t_to_f", "t_to_f2", "t_to_omega2", "t_to_r", "t_to_v", "t_to_w", "tschuprows_t", "v_to_t", "v_to_w", "vd_a",
+  "w_to_c", "w_to_fei", "w_to_t", "w_to_v", "wmw_odds", "z_to_d", "z_to_r", "equiv.boot", "equiv.p",
+  "equivalence.xyplot", "print.tost", "ptte.data", "ptte.stat", "rtost", "tost", "tost.data", "tost.stat",
+  // survRM2 1.0.4 (the reference of rmst2): 1.35.1 P3v, added while the owner was away, as recommended (the
+  // integrator's decision of 2026-12-05). Its exported functions (getNamespaceExports)
+  "rmst2", "rmst2.sample.data",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */
