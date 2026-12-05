@@ -984,17 +984,17 @@
   },
   {
     "id": "R018",
-    "title": "wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval",
+    "title": "wilcox.test: exact conditional interval with ties reports conf.level 1 when a limit is the smallest or largest difference",
     "package": "R (stats)",
     "component": "wilcox.test (exact conditional interval with ties, R 4.6)",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "draft",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19404",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
       "drafted": "2026-12-01",
-      "sent": null,
+      "sent": "2026-12-06",
       "lastChecked": "2026-11-30",
       "resolved": null
     },
@@ -1009,7 +1009,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R018).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. R-devel r91005 (2026-11-28) gives the classical one-sample interval (D0078: [1.165, 2.37], and -Inf for c(1, 2, 2, 3)); the two-sample end reported with tail 0 (D0079: [-4, Inf] at level 1) is still there. The report is about D0079 only.",
+    "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): checked first by an outside reader (ChatGPT, words only): no duplicate (PR#19144 and PR#19268 are other matters); the two-sample exact interval came with r89544 (2026-03-05); tail beyond -4 is 1/20. Checked on R 4.6.2 before sending: p 0.05 at mu -4.001 and 0.10 at -4; the upper end (less) and the two-sided interval report 1 too; without ties (3.5) the level is 0.95. The draft line that the one-sample case was corrected in R-devel was not confirmed and left out.",
     "bugReport": {
       "title": "wilcox.test(conf.int = TRUE), two samples, exact with ties: an end at the first or last difference is reported with level 1",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -1034,6 +1034,14 @@
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19404",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19404",
+      "text": "differences/reports/sent/R018-2026-12-06.md"
     }
   },
   {
