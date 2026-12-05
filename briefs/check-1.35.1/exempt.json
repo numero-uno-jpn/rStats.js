@@ -3079,6 +3079,42 @@
         "@optionsCombined": "no"
       },
       "reason": "add1 requires scope (R: \"no terms in scope for adding to object\"), so every other option comes with it: two options at least, @optionsCombined is always yes (1.35.1 P3, experiments/fuzz1351-tests-Bsel.R)"
+    },
+    {
+      "fn": "vcovHC",
+      "levels": {
+        "type": "*",
+        "omega": "given",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R)"
+    },
+    {
+      "fn": "vcovHC",
+      "levels": {
+        "type": "*",
+        "sandwich": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R)"
+    },
+    {
+      "fn": "vcovHC",
+      "levels": {
+        "omega": "given",
+        "sandwich": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R)"
+    },
+    {
+      "fn": "vcovCL",
+      "levels": {
+        "type": "*",
+        "sandwich": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R)"
     }
   ]
 }

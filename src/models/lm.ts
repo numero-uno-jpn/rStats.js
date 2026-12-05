@@ -167,7 +167,7 @@ export interface LmFormulaResult extends LmResult {
 }
 
 /** summary.lm's warning of a residual variance negligible against the fitted values */
-const PERFECT_FIT = "essentially perfect fit: summary may be unreliable";
+export const PERFECT_FIT = "essentially perfect fit: summary may be unreliable";
 
 /**
  * summary.lm: residual variance negligible against the fitted values' mean square and variance (all of the response

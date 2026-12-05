@@ -70,6 +70,13 @@ const ALLOWED_PACKAGES = new Set([
  */
 const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly", "boschloo"]);
 
+/**
+ * Argument names that are also forbidden functions, written as strings by the generated arrays of the fuzz1351
+ * experiments (the option names of FZ_ARRAYS): sandwich::vcovCL's `fix` (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R).
+ * The string names the argument; reaching the function from it needs get, match.fun or eval, which stay forbidden.
+ */
+const ARGUMENT_NAME_STRINGS = new Set(["fix"]);
+
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [
   // pwr (1.34.0): its exported functions
@@ -1263,6 +1270,7 @@ function check(file) {
       // emmeans' contrast methods are given by name (contrast(emm, "pairwise"), interaction = "poly"); the same
       // words are functions of meta and stats, but the string alone reaches no code (that needs get or match.fun)
       if (EMMEANS_METHOD_NAMES.has(t)) continue;
+      if (ARGUMENT_NAME_STRINGS.has(t)) continue;
       // Naming a function in a string is only a way to reach it when something resolves the string: a line without
       // do.call, sapply and the like cannot (a label, a method name, a column name). A forbidden name or a "pkg::name"
       // is refused wherever it stands.
