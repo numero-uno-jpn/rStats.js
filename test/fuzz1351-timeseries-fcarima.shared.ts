@@ -202,8 +202,8 @@ export const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "auto.arima",
-    when: (c) => c.opts.stepwise === false && (c.r.warnings as string[] | undefined)?.includes("NaNs produced") === true && JSON.stringify(nums(rValue(c).arma)) === JSON.stringify(js(c)?.arma),
-    reason: "UNRESOLVED-ts-10 (one look, seed 1351005): R's full search warns \"NaNs produced\" (a model among those it fits, lambda 0 with biasadj) and chooses the model rStats.js chooses; rStats.js does not pass on the warnings of the models it rejects",
+    when: (c) => opt(c, "lambda") === 0 && observed(c).some((v) => v < 0) && (c.r.warnings as string[] | undefined)?.includes("NaNs produced") === true && JSON.stringify(nums(rValue(c).arma)) === JSON.stringify(js(c)?.arma),
+    reason: "NEW-ts-50 (warning, D0926's kind): lambda 0 on a series with negative values: the Box-Cox log is NaN there, which both treat as missing (the same model); R's log warns \"NaNs produced\" (in BoxCox, Arima and both searches: experiments/check1351-ts10-probe1.txt), rStats.js does not (UNRESOLVED-ts-10 was this)",
   },
   {
     fn: "auto.arima",
@@ -220,6 +220,6 @@ export const PARTS: FuzzPart[] = [
 ];
 // a known difference of auto.arima is checked for staleness in the part of seeds 1351003-1351004 (it is optional in the
 // others), those that only other seeds meet in their part
-const OWNERS: [RegExp, string][] = [[/^NEW-ts-49/, "auto1"], [/^UNRESOLVED-ts-10/, "auto3"]];
+const OWNERS: [RegExp, string][] = [[/^NEW-ts-49/, "auto1"], [/^NEW-ts-50/, "auto3"]];
 export const ownerOf = (k: KnownFuzz): string => (k.fn !== "auto.arima" ? "arima" : OWNERS.find(([re]) => re.test(k.reason))?.[1] ?? "auto2");
 export const checkPart = (name: string): Record<string, number> => checkFuzzPart(EXP, CALLS, KNOWN, PARTS, name, ownerOf);
