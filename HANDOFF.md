@@ -1,5 +1,43 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 58 の最後 (2026-12-06): 未照合の関数 0 (混合 11・emmeans 2 を照合)。エージェントなし
+
+作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 57 の節の「残りの作業」の 1 のうち、混合 11・emmeans 2 を
+済ませた。**網羅** (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`): 未照合の関数は全分野で 0 (805 関数)。
+記録は `experiments/check1351-{mpost,mcoxme,mclmm,mkr}-log.md` (英語、試行錯誤・差異 DB の案・CHANGELOG の案はここ)。
+
+**コミット** (8d58b6ca の後): b435797b mixed-post (glmerSummary・glmerAnova・glmerPredict・lmerContest、307 件、修正なし) →
+78942ef0 mixed-coxme (coxme・coxmePredict・coxmeAnova、186 件) → 916302b0 emmeans-krprep (kenwardRoger・emmprep、148 件、修正
+なし) → b93b27a4 mixed-clmm (clmm・clmmSummary・clmmVcov・clmmAnova、338 件、試験は 7 ファイルに分割)。全体の試験
+(`FUZZ_FROM_EXPERIMENTS=1`、`~/.claude/jobs/e76da9c2/tmp/wt-full`) は 78942ef0・916302b0・b93b27a4 で確認済み: 1017 ファイル、
+赤は作り直し待ちの fuzzCoverage と rIndexDoc だけ。
+
+**直したもの**:
+- coxme の control.iterMax を R の iter.max に (負は R と同じ誤り、小数は切り捨て、選んだ分散での最後の当てはめだけを 0 から
+  制限。以前は分散の探索も制限していた)。`test/check1351Fixes-mcoxme.test.ts`。
+- clmm: nAGQ を R と同じく丸める (0.5 は 0、0 は Laplace。−1 は誤りのまま)、L-BFGS-B が近似の定義されない点で止まったら
+  Nelder-Mead でやり直す (分離に近い 6 行、固定効果なしのモデルで止まっていた)、分散が境界 0 に止まったら小さな分散から
+  やり直して良いほうを取る (case 323 で R の sd 0.057 の山を取り逃がしていた)、内側の Newton を h の丸め (1e-16 n |h|)
+  で止める (1 万行で 69 秒 → 8 秒)、推定値で近似が定義されないときは TypeError でなく分かる RangeError。
+  `test/check1351Fixes-mclmm.test.ts`。
+
+**R の不具合の候補 (報告するかはユーザーの判断)**:
+- ordinal の clmm (ランダム項が 1 つのスカラーの経路) が link の loglog と cloglog を入れ替えている (clm は正しい。
+  `experiments/check1351-mclmm-probe3.txt`: sd 1e-4 で R の clmm "loglog" が cloglog の式の値と 8 桁一致)。試験はリンクを
+  入れ替えて照合している。
+- lmerTest の contest: L の階数が落ち rhs が 0 でないとき、回転した推定値 P'Lβ を rhs そのものと比べる (P'rhs でない)。
+  `experiments/check1351-mpost-probe2.txt` (同じ仮説を 2 行で書くと F が 179.4 → 254.6)。
+
+### 残りの作業 (この順)
+1. セッション 55 の節の 1 の小さな残り: Croc・Ctdroc の 1 要因ずつ、時系列の fcstl と UNRESOLVED-ts-9・10、fn-map の
+   BTabilities・qvcalc の player1/2/outcome、multivariate の cmdscale の xRet、smoothing の backSpline の polySpline。
+2. 区切りの統合 (セッション 56 の節の 4〜5)。oracle/fuzz1351.R に足す実験: Bsel・Bsw・Banova・Bsvy・Cnet・Cmvpost・Baovez
+   (セッション 57 まで) と、今回の mixed-post・mixed-coxme・mixed-clmm (x86_64 で約 45 分)・emmeans-krprep。
+3. P4 の候補に追加: NEW-mpost-4 (lmer の (x | S) で x が 4e-306 の定数: 内部の誤りの文言)、NEW-mcoxme-3 (x が 1e±300 で
+   外れ値: penalized information が特異、文言が重みのせいにする)、clmm の case 60 (cauchit・2 項・重み 1e8 で L-BFGS-B が
+   886 回・33 秒)、emmprep の df ≤ 0 で R の qt の警告 "NaNs produced" を足すか。
+4. P6 (差異 DB・CHANGELOG): 各記録の NEW-* と「結果が変わる修正」(coxme の iterMax、clmm の nAGQ と境界の当てはめ)。
+
 ## セッション 57 の最後 (2026-12-05): Cnet・Cmvpost を仕分け、aovEz を照合。エージェントなし
 
 作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 56 の節の「残りの作業」の 1〜3 のうち、Cnet・
