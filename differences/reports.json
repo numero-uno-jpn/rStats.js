@@ -2492,17 +2492,17 @@
   },
   {
     "id": "R049",
-    "title": "runmed(na.action = \"na.omit\") returns shifted values and uninitialised memory",
+    "title": "runmed(na.action = \"na.omit\"): the end rule is applied after the NAs are put back (the uninitialised value was PR#19300, fixed in r90890)",
     "package": "R (stats)",
     "component": "runmed(na.action = \"na.omit\")",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "draft",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19300",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
-      "sent": null,
+      "sent": "2026-12-06",
       "lastChecked": null,
       "resolved": null
     },
@@ -2511,11 +2511,11 @@
     "entries": [
       "D0908"
     ],
-    "summary": "The help page says na.action = \"na.omit\" gives runmed(x[!is.na(x)], k, ...); R 4.6.2 returns a vector of the length of x with shifted, wrong values and an uninitialised first element",
+    "summary": "R 4.6.2 returned shifted values and an uninitialised first value (reported by others as PR#19300 and fixed in R-devel r90890, 2026-11-14, Martin Maechler, patch by Adam Berkes). What remains in R-devel: the end rule sees the NA because it is applied after the NAs are put back (runmed(c(1, 5, NA, 2, 8, 3, 9), 3, na.action = \"na.omit\") gives 1.5 2 NA 5 3 8 9 where the documented runmed(x[!is.na(x)]) gives 1 2 NA 5 3 8 9; smoothEnds(c(1, 2, NA, 5, 3, 8, 9), 3) gives that 1.5). Sent as a comment on PR#19300, not a new bug.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending. Still wrong in R-devel r91005, but differently (the first value): mention both in the report.",
+    "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): an outside reader (ChatGPT, words only) found PR#19300 and r90890; checked by the commit message and NEWS of r90890 (GitHub mirror 14f32419, not its code) and by smoothEnds on R 4.6.2 (the same 1.5 2 NA 5 3 8 9 as R-devel r91005). The user added the comment on PR#19300 on 2026-12-06.",
     "bugReport": {
       "title": "runmed(na.action = \"na.omit\") returns shifted values and uninitialised memory",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -2539,6 +2539,14 @@
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19300 (comment)",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19300",
+      "text": "differences/reports/sent/R049-2026-12-06.md"
     }
   },
   {

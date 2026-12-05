@@ -289,7 +289,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R046 | R (stats) | psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0 | draft |  |  | D0898 |
 | R047 | R (stats) | loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p) | draft |  |  | D0904 |
 | R048 | R (stats) | smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage | draft |  |  | D0907 |
-| R049 | R (stats) | runmed(na.action = "na.omit") returns shifted values and uninitialised memory | draft |  |  | D0908 |
+| [R049](https://bugs.r-project.org/show_bug.cgi?id=19300) | R (stats) | runmed(na.action = "na.omit"): the end rule is applied after the NAs are put back (the uninitialised value was PR#19300, fixed in r90890) | sent | 2026-12-06 |  | D0908 |
 | R050 | R (stats) | nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there | draft |  |  | D0913 |
 | R051 | R (stats) | nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function | draft |  |  | D0915 |
 | R052 | R (stats) | constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration | draft |  |  | D0917 |
@@ -428,7 +428,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R046 draft: decide whether to send (R (stats): psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0)
 - R047 draft: decide whether to send (R (stats): loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p))
 - R048 draft: decide whether to send (R (stats): smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage)
-- R049 draft: decide whether to send (R (stats): runmed(na.action = "na.omit") returns shifted values and uninitialised memory)
+- R049 sent 2026-12-06: check for an answer (R (stats): runmed(na.action = "na.omit"): the end rule is applied after the NAs are put back (the uninitialised value was PR#19300, fixed in r90890))
 - R050 draft: decide whether to send (R (stats): nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there)
 - R051 draft: decide whether to send (R (stats): nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function)
 - R052 draft: decide whether to send (R (stats): constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration)
