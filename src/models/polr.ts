@@ -628,17 +628,21 @@ function offsetFormula(formula: string): { formula: string; column?: string } {
  * split alone, and only there, give glm.fit's warnings; experiments/degenerate134b-models.R). The fit here does not use
  * those values, but where that regression converges with fitted probabilities of 0 or 1 R warns, and so does polr
  * (separated data, whose coefficients have no finite maximum). Where it does not converge R fails ("attempt to find
- * suitable starting values failed") and polr fits without a warning (1.34.0, experiments/check134-X3b-log.md)
+ * suitable starting values failed") and polr fits without a warning (1.34.0, experiments/check134-X3b-log.md). With
+ * fractional weights on the rows beyond the split, that regression also warns "non-integer #successes in a binomial
+ * glm!" first, and so does polr (1.35.1: R warns so in all 84 such cases of the ordinal models' fuzz1351 experiment,
+ * seeds 1351001-1351015)
  */
 function startWarnings(
   x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[], offset: readonly number[], k: number, given: boolean,
 ): string[] {
   const probabilities = "glm.fit: fitted probabilities numerically 0 or 1 occurred";
+  const nonInteger = "non-integer #successes in a binomial glm!";
   if (given || k < 3) return [];
   const q1 = Math.floor(k / 2);
   try {
     const f = unreported(() => glm(x.map((r) => Array.from(r)), y.map((c) => (c >= q1 ? 1 : 0)), { family: "binomial", weights: Array.from(weights), offset: Array.from(offset) }));
-    return f.converged && f.warnings.includes(probabilities) ? [probabilities] : [];
+    return f.converged ? [nonInteger, probabilities].filter((w) => f.warnings.includes(w)) : [];
   } catch {
     return [];
   }
@@ -756,8 +760,15 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
   // grows linearly with total prior weight. Use a per-unit-weight tolerance: proportional to the total weight with
   // no absolute floor, so that weights scaled by any constant give the same fit (found 2026-11-20: with a floor
   // of 1, weights of 1e-6 stopped the fit early and moved the coefficients by 3e-5).
-  const scoreTolerance = 1e-9 * weights.reduce((sum, weight) => sum + weight, 0);
-  const polished = newtonPolish(fit.par, evaluate, scoreTolerance, y.length);
+  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  const scoreTolerance = 1e-9 * totalWeight;
+  // The steps aim lower where the weights are unequal: 1e-9 per row of the smallest positive weight (the same as above
+  // for equal weights), but not below the rounding of the score's sums. With a weight 1e8 times the others the
+  // tolerance above (0.1 for 10 rows) stopped the fit short of the maximum in the directions of the light rows (1.35.1
+  // P3, p3r: seed 1351016 #625, a deviance 5.3e-5 above that of R's estimates, experiments/check1351-p3r-polrdev2.txt)
+  const positive = weights.filter((weight) => weight > 0);
+  const target = Math.min(scoreTolerance, Math.max(1e-9 * positive.length * Math.min(...positive), 64 * Number.EPSILON * totalWeight));
+  const polished = newtonPolish(fit.par, evaluate, target, y.length);
   if (maxAbs(polished.gradient) > scoreTolerance) {
     throw new Error(`ordinal regression score did not converge (max |score| = ${maxAbs(polished.gradient)})`);
   }

@@ -1,0 +1,15 @@
+== low noise, default options 
+master path: 44  folds' paths: 44 44 43 45 44  cv$lambda: 44 
+cv$lambda equal to the master's first ones: TRUE 
+max |cv$cvm - mean of the folds' mse at the master lambdas| over cv's lambdas: 4.44e-16 
+cv$cvm tail: 0.02139931531 0.01815667013 0.01605205632 
+== low noise, fdev 1e-3 
+master path: 34  folds' paths: 35 35 33 35 35  cv$lambda: 34 
+cv$lambda equal to the master's first ones: TRUE 
+max |cv$cvm - mean of the folds' mse at the master lambdas| over cv's lambdas: 8.88e-16 
+cv$cvm tail: 0.13086227582 0.10903924791 0.09106820614 
+== noise only 
+master path: 59  folds' paths: 59 60 59 60 58  cv$lambda: 59 
+cv$lambda equal to the master's first ones: TRUE 
+max |cv$cvm - mean of the folds' mse at the master lambdas| over cv's lambdas: 2.22e-16 
+cv$cvm tail: 1.135097335 1.135098760 1.135105556 

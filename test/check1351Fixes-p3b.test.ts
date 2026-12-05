@@ -788,3 +788,57 @@ describe("glmnet and cv.glmnet: the fixes of 1.35.1 P3 p3p (R's values: experime
     expect(num(c.r.value.lengths)).toEqual([0]);
   });
 });
+
+describe("clm, polr and cv.glmnet: the fixes of 1.35.1 P3 p3r (R's values: experiments/check1351-p3p-ordinal-seed15-cases.json, check1351-p3r-*)", () => {
+  type Case = { fn: string; input: Record<string, unknown>; opts: Record<string, unknown>; r: { value: Record<string, unknown>; warnings: string[] } };
+  const s15 = (json("check1351-p3p-ordinal-seed15-cases.json") as { cases: Record<string, Case> }).cases;
+  const s16 = (json("check1351-p3r-ordinal-seed16-cases.json") as { cases: Record<string, Case> }).cases;
+  const strs = (v: unknown): (string | null)[] => [v].flat().map((x) => (x === "NA" ? null : String(x)));
+  const frame = (i: Record<string, unknown>): Record<string, (number | string | null)[]> => {
+    const d: Record<string, (number | string | null)[]> = { y: strs(i.y), x1: num(i.x1), x2: num(i.x2), g: strs(i.g) };
+    for (const k of ["x3", "w", "o"]) if (i[k] !== undefined) d[k] = num(i[k]);
+    return d;
+  };
+  it("clm reaches the maximum under a weight of 1e8 (the regularisation's 1 was not in the scaled weights' units: code 1 at a log-likelihood of -17548.6; seed 1351015 #2331)", () => {
+    const c = s15["2331"]!;
+    const f = clm("y ~ x1 + g + x3", frame(c.input), { threshold: "equidistant", nominal: "~ x2", contrasts: { g: "contr.sum" }, weights: num(c.opts.weights) });
+    expect(f.convergence.code).toBe(0);
+    close([f.logLik], num(c.r.value.logLik), 1e-9);
+    close(f.coefficients.slice(0, 7), num(c.r.value.coefficients).slice(0, 7), 1e-6);
+  });
+  it("polr gives the warning of R's starting glm on fractional weights (\"non-integer #successes in a binomial glm!\"; seed 1351015 #568)", () => {
+    const c = s15["568"]!;
+    const f = polr("y ~ x1 + g + x3", frame(c.input), { maxit: 500, weights: "w", offset: num(c.opts.offset), levels: { g: ["c", "a", "b"] } });
+    expect(f.warnings).toEqual(c.r.warnings);
+  });
+  it("polr reaches the maximum under a weight of 1e8 (its score tolerance grew with the total weight: a deviance 5.3e-5 above R's; seed 1351016 #625, experiments/check1351-p3r-polrdev2.txt)", () => {
+    const c = s16["625"]!;
+    const f = polr("y ~ x1 + g + x3", frame(c.input), { weights: "w", levels: { g: ["c", "a", "b"] } });
+    close([f.deviance], num(c.r.value.deviance), 1e-10);
+    close(Object.values(f.coefficients), num(c.r.value.coefficients), 1e-6);
+  });
+  const glmnetCases = (json("fuzz1351-regression-glmnet.json") as { cases: (Case & { set: number; seed: number })[] }).cases;
+  const glmnetCase = (set: number, seed: number): Case => glmnetCases.find((c) => c.fn === "cv.glmnet" && c.set === set && c.seed === seed)!;
+  it("counts a multinomial nzero as R: ungrouped the median over the classes (case 437 with x1 set to 0, R 0 0 1: experiments/check1351-p3r-glmnetnzero1.txt), grouped the rows with the intercepts' (probe6's data, R 2 2 2 3 4)", () => {
+    const c = glmnetCase(1351002, 1166756221);
+    const x = (c.input.x as unknown[][]).map((r) => num(r).map((v, j) => (j === 0 ? 0 : v)));
+    const o = c.opts;
+    const cv = cvGlmnet(x, strs(c.input.y) as string[], {
+      family: "multinomial", typeMultinomial: "ungrouped", typeMeasure: "deviance", grouped: true, standardize: false, intercept: true, dfmax: 2, fdev: 2, devmax: 0.5,
+      lambda: num(o.lambda), weights: num(o.weights), penaltyFactor: num(o["penalty.factor"]), lowerLimits: -1, foldid: num(o.foldid), thresh: 1e-14,
+    });
+    expect(cv.nzero).toEqual([0, 0, 1]);
+    const p6 = json("check1351-p3p-glmnetprobe6.txt") as Record<string, unknown>;
+    const g = cvGlmnet(p6.x as number[][], p6.ym as string[], { family: "multinomial", typeMultinomial: "grouped", foldid: p6.fold as number[], lambda: p6.lambda as number[], thresh: 1e-14 });
+    expect(g.nzero).toEqual([2, 2, 2, 3, 4]);
+  });
+  it("keeps cv.glmnet's whole master path where a fold's path is shorter (it was cut to the shortest: 6 lambdas against R's 100; case 313, experiments/check1351-p3r-glmnetfoldlen1.txt)", () => {
+    const c = glmnetCase(1351001, 1531596843);
+    const o = c.opts;
+    const cv = cvGlmnet((c.input.x as unknown[][]).map((r) => num(r)), num(c.input.y), {
+      typeMeasure: "deviance", grouped: true, alpha: 0, standardize: true, dfmax: 2, fdev: 0, weights: num(o.weights), lowerLimits: 0, upperLimits: 2, foldid: num(o.foldid), thresh: 1e-14,
+    });
+    expect(cv.lambda.length).toBe(num(c.r.value.lambda).length);
+    close(cv.cvm, num(c.r.value.cvm), 1e-6);
+  });
+});

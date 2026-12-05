@@ -514,6 +514,55 @@ function agreesWithRerun(c: FuzzCase, variant: "tight" | "nl3", allowed: readonl
   return agreesWithout({ ...c, opts, r }, allowed) !== undefined;
 }
 
+/**
+ * The runs of experiments/check1351-p3r-glmnetcv3.json (1.35.1 P3, p3r): chosen cv.glmnet cases run again in R with
+ * several causes taken out at once, each run with the x and options it used (rStats.js is run on the same ones)
+ */
+let rerun3: Map<string, { variant: string; x: unknown; opts: FuzzCase["opts"]; r: FuzzCase["r"] }> | undefined;
+function rerun3Of(c: FuzzCase): { variant: string; x: unknown; opts: FuzzCase["opts"]; r: FuzzCase["r"] } | undefined {
+  if (rerun3 === undefined) {
+    rerun3 = new Map();
+    const d = JSON.parse(readFileSync(new URL("../experiments/check1351-p3r-glmnetcv3.json", import.meta.url), "utf8")) as { cases: { input: { key: string; variant: string; x: unknown; opts: FuzzCase["opts"] }; r: FuzzCase["r"] }[] };
+    for (const e of d.cases) rerun3.set(e.input.key, { variant: e.input.variant, x: e.input.x, opts: e.input.opts, r: e.r });
+  }
+  return rerun3.get(`${c.fn}:${c.set}:${c.seed}`);
+}
+/**
+ * A column whose weighted mean is a million times its weighted standard deviation or more (two passes), where the
+ * standardization is on: R's scale of it loses digits (1.35.1 P3, p3r: fuzz1351-regression-glmnet case 453, x1 near 1e8
+ * with deviations near 9, R's first lambda implies a variance of exactly 84 against 84.51)
+ */
+function cancelledScale(c: FuzzCase): boolean {
+  const o = c.opts;
+  if (o.standardize !== undefined && !(o.standardize === true || o.standardize === "TRUE")) return false;
+  const x = xOf(c.input), w = o.weights === undefined ? x.map(() => 1) : nums(o.weights), W = w.reduce((a, v) => a + v, 0);
+  return (x[0] ?? []).some((_, j) => {
+    const m = x.reduce((a, r, i) => a + (w[i]! * r[j]!) / W, 0);
+    const sd = Math.sqrt(x.reduce((a, r, i) => a + (w[i]! * (r[j]! - m) ** 2) / W, 0));
+    return sd > 0 && Math.abs(m) >= 1e6 * sd;
+  });
+}
+/**
+ * The causes of a run of check1351-p3r-glmnetcv3 are all found in the case: "tight" (maxit or thresh given), "nl3"
+ * (nlambda 2 with R's first lambda its stand-in above 1e30), "zero" (a column R cannot fit), "prescaled" (cancelledScale)
+ */
+function rerun3Causes(c: FuzzCase, variant: string): boolean {
+  const lambdaR = c.r.value === undefined ? [] : nums((c.r.value as Fields).lambda);
+  const found: Record<string, boolean> = {
+    tight: c.opts.maxit !== undefined || c.opts.thresh !== undefined,
+    nl3: opt(c, "nlambda") === 2 && (lambdaR[0] ?? 0) > 1e30,
+    zero: extremeColumns(c).length > 0,
+    prescaled: cancelledScale(c),
+  };
+  return variant.split("+").every((part) => found[part] === true);
+}
+/** rStats.js on the run's x and options agrees with R's run (the other causes taken out by agreesWithout where found) */
+function agreesWithRerun3(c: FuzzCase, allowed: readonly (keyof Causes)[]): boolean {
+  const run = rerun3Of(c);
+  if (run === undefined || run.r.value === undefined || !rerun3Causes(c, run.variant)) return false;
+  return agreesWithout({ ...c, input: { ...c.input, x: run.x }, opts: run.opts, r: run.r }, allowed) !== undefined;
+}
+
 export const KNOWN: KnownFuzz[] = [
   ...["glmnet", "cv.glmnet", "predict.glmnet"].map((fn): KnownFuzz => ({
     fn,
@@ -653,6 +702,49 @@ export const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "cv.glmnet",
+    when: (c) => rerun3Of(c)?.variant.includes("prescaled") === true && agreesWithRerun3(c, ["extreme", "rLambda", "zeroLimit", "tinyRidge", "ties"]) && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "ties"]) === undefined,
+    reason: "NEW-reg-91 (r-inaccurate): R's standardization of a column whose mean is a million times its standard deviation or more (x1 near 1e8 with deviations near 1 to 10, no intercept) loses digits to cancellation: case 453's first lambda implies a variance of exactly 84 against the column's 84.51, case 478's (a weight of 1e8) a scale 1.7e7 times off, so the lambdas and all that follows differ. Checked: R run again on each column divided by its weighted standard deviation (two passes) with standardize FALSE (experiments/check1351-p3r-glmnetcv3.json, \"prescaled\", with the case's other causes: thresh or maxit given, the stand-in of a 2-point path) agrees with rStats.js's on the same input, whose standardized fit gives the same lambdas as R's prescaled one",
+  },
+  {
+    fn: "cv.glmnet",
+    when: (c) => rerun3Of(c)?.variant.includes("prescaled") === false && agreesWithRerun3(c, ["extreme", "rLambda", "zeroLimit", "tinyRidge", "ties"]) && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "ties"]) === undefined,
+    reason: "D0538, NEW-reg-83 and NEW-reg-85 together in cv.glmnet: R's fits stop short at the thresh or maxit given, a 2-point automatic path has R's stand-in first lambda, and a column R cannot fit (1e150 or more, or deviations below 1e-60) is fitted by rStats.js only. Checked: R run again with all of the causes found in the case taken out at once (thresh 1e-14 and R's maxit, nlambda 3, the column set to 0: experiments/check1351-p3r-glmnetcv3.json) agrees with rStats.js's on the same input",
+  },
+  {
+    fn: "cv.glmnet",
+    when: (c) => {
+      // (1.35.1 P3, p3r: case 605, experiments/check1351-p3r-glmnetcv4.txt: R's full fit's dev.ratio alternates
+      // -1.6e-16, -3.1e-16 and the path ends at the 6th lambda, the first fall after its 5 points)
+      const run = rerun3Of(c);
+      if (run?.r.value === undefined || !zeroLimit(c) || !rerun3Causes(c, run.variant)) return false;
+      const r = run.r.value as Fields, L = nums(r.lambda).length;
+      if (!nums(r.nzero).every((v) => v === 0)) return false;
+      const js = jsFields({ ...c, input: { ...c.input, x: run.x }, opts: { ...run.opts, fdev: "0" } });
+      if (js === undefined || !(nums(js.lambda).length > L) || !nums(js.nzero).every((v) => v === 0)) return false;
+      const cut: Fields = { ...js };
+      for (const k of ["lambda", "cvm", "cvsd", "nzero"]) cut[k] = nums(js[k]).slice(0, L);
+      return agreesNormwise(cut, r, run.r.warnings, (js.warnings as string[] | undefined) ?? []) && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "ties"]) === undefined;
+    },
+    reason: "Rounding (note) with NEW-reg-86: with a limit of 0 R's fdev check is in force as if fdev were 0, and where every coefficient of the full fit is 0 R's dev.ratio is a rounding error alternating in sign (-1.6e-16, -3.1e-16: experiments/check1351-p3r-glmnetcv4.txt), so its path ends at the first fall after its 5 points; rStats.js's dev.ratio of the null fit is 0 and its path runs on. Checked: R run again with the column it cannot fit set to 0 and thresh 1e-14 (check1351-p3r-glmnetcv3.json) agrees with rStats.js's on the same input (fdev 0) over R's lambdas, and every coefficient of both full fits is 0",
+  },
+  {
+    fn: "cv.glmnet",
+    when: (c) => {
+      const run = rerun3Of(c);
+      if (run === undefined || run.r.error === undefined || !run.r.warnings.some((w) => /Convergence for 1th lambda value not reached after maxit=/.test(w))) return false;
+      if (!rerun3Causes(c, run.variant)) return false;
+      const w = c.opts.weights === undefined ? [] : nums(c.opts.weights).filter((v) => v > 0);
+      if (!(w.length > 0 && Math.max(...w) >= 1e6 * Math.min(...w))) return false;
+      const js = jsFields({ ...c, input: { ...c.input, x: run.x } });
+      if (js === undefined || c.r.value === undefined) return false;
+      const { cvsd: _r, ...r } = c.r.value as Fields;
+      const { cvsd: _j, ...rest } = js;
+      return agreesNormwise(rest, r, c.r.warnings, (js.warnings as string[] | undefined) ?? []);
+    },
+    reason: "D0538's kind, both short (note): with a weight 1e6 times the others or more, the folds' fits that hold the heavy row are ill-conditioned (the other rows move the penalized objective by about 1e-7); R's fits stop at other points of that flat valley than rStats.js's (R's fold coefficients at thresh 1e-12, experiments/check1351-p3r-glmnetcv4.txt: its objective above rStats.js's by 1e-8 to 3e-7 in 11 of 12, below by 1.5e-9 in one), so cvsd, the spread of the light folds, differs (6%) while the heavy fold's cvm agrees. Checked: the weight ratio, R's run at thresh 1e-14 failing to converge at its first lambda (check1351-p3r-glmnetcv3.json), and every other field the same with the column R cannot fit set to 0",
+  },
+  {
+    fn: "cv.glmnet",
     when: (c) => {
       // R's own failures: a multinomial fold path cut short by maxit, or a fold path of fewer than two finite lambdas
       // (every limit 0: NaN lambdas, NEW-reg-89; a short automatic path); rStats.js returns finite values
@@ -675,8 +767,13 @@ export const KNOWN: KnownFuzz[] = [
 
 export const PARTS: FuzzPart[] = [
   { name: "fit", fns: ["glmnet"], select: () => true },
-  { name: "cv", fns: ["cv.glmnet"], select: () => true },
+  // (cv.glmnet in two parts by the array's seed, each under 40 s: 1.35.1 P3, p3r; part cv3 has the seeds after the first)
+  { name: "cv", fns: ["cv.glmnet"], select: (c) => c.set === 1351001 },
+  { name: "cv3", fns: ["cv.glmnet"], select: (c) => c.set !== 1351001 },
   { name: "predict", fns: ["coef.glmnet", "predict.glmnet"], select: () => true },
 ];
-export const ownerOf = (k: KnownFuzz): string => PARTS.find((p) => p.fns.includes(k.fn))!.name;
+/** the known differences of cv.glmnet that only the cases of the array's seed 1351003 show (owned by part cv3) */
+const CV3_ONLY = new Set<KnownFuzz>(KNOWN.filter((k) => k.fn === "cv.glmnet" &&
+  (k.when === rLambdaSentinel || /^(NEW-reg-91 |Rounding \(note\) with NEW-reg-86)|here with R's coefficients near 1e-36/.test(k.reason))));
+export const ownerOf = (k: KnownFuzz): string => (CV3_ONLY.has(k) ? "cv3" : PARTS.find((p) => p.fns.includes(k.fn))!.name);
 export const checkPart = (name: string): Record<string, number> => checkFuzzPart(EXP, CALLS, KNOWN, PARTS, name, ownerOf);

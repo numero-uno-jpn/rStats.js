@@ -514,10 +514,10 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   if (options.start === undefined && (sizes.pS > 0 || link === "cauchit")) {
     // as R: start from the fit without the scale part (and with the probit link for cauchit)
     const pre: ClmProblem = { ...problem, link: link === "cauchit" ? "probit" : link, S: S.map(() => []), scaleOffset };
-    const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: newtonSteps(options.maxIter) });
+    const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
     start = [...pr.psi, ...new Array<number>(sizes.pS).fill(0)];
   }
-  const fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter) });
+  const fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
   if (!Number.isFinite(fit.evaluation.value)) throw new Error("the fit failed: a fitted probability is 0");
 
   const est = toR(fit.psi);
@@ -1245,7 +1245,7 @@ function profileFit(s: ClmState, idx: number, value: number, start: readonly num
   const psi = start.slice();
   psi[idx] = value;
   const fixed = psi.map((_, j) => j === idx);
-  const r = newtonFit((p) => clmEvaluate(s.problem, p), psi, { fixed });
+  const r = newtonFit((p) => clmEvaluate(s.problem, p), psi, { fixed, ridge: ldexp(1, -s.wExp) });
   return { value: r.evaluation.value, psi: r.psi };
 }
 

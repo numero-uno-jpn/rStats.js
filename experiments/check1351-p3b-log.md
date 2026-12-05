@@ -645,3 +645,52 @@ docker containers are named p3b-*. Summaries are read, not the fixtures.
    thresholds, nominal ~ x2: rStats.js's code 1 at a log-likelihood of -17548.6 against R's -86.96 at code 0: rStats.js
    does not reach the maximum). Not sorted; the repository kept at 14 seeds (the 15-seed run is in the job's temporary
    directory, the two cases in experiments/check1351-p3p-ordinal-seed15-cases.json).
+
+## 16. The ordinal models' 15th to 17th seeds, cv.glmnet's last cases (11th agent, p3r, 2026-12-05; base 79b276f1, docker p3r-*)
+
+1. clm #2331 of seed 1351015 (a weight of 1e8, equidistant thresholds, nominal ~ x2): rStats.js's Newton steps were
+   regularised by H + (|min eigenvalue| + 1) I where H is not positive definite, the 1 in the units of the weights
+   scaled by their mean (2^-23 here): the Hessian near 1e-3 under a shift of 1 gave steps of the gradient's size and the
+   iteration limit (code 1, log-likelihood -17548.6 against R's -86.96). Trying the shift 1e-3 to 1e-9 all reached
+   -86.96398334567 (R -86.963983353, its 1e8 rounding: the coefficients agree to 1e-8). Fixed: the 1 is passed as
+   2^-wExp (R's 1 in R's units of weight), also to the scale pre-fit and the profile fits.
+2. polr #568 of seed 1351015: R's polr warns "non-integer #successes in a binomial glm!" from its starting glm in all 84
+   cases with fractional weights on the rows beyond the split (rStats.js never did; p3p's "rStats.js gives it in 84
+   others" was R). Fixed: the starting glm's warning passed on (before the fitted-probabilities one, R's order). The
+   coefficient left (1.97e7 against 1.79e7) is a separated column (x1 nonzero, 2^-20, on one row of the top
+   category): a known for converged polr on separated data with the deviances within 1e-7 (D0104's kind).
+3. The 15 seeds put in the repository (the arrays, the R file, its oracle copy and p3p's run, copied from the job
+   directory); the 16th seed 1351016 run alone (the arrays filtered to it, the single/scale/largeN cases off, 15 min)
+   and its cases put after the 15th's of each function (the cases of a seed do not depend on the others: each row has
+   its own seed). 3 outside the knowns: polr #625 (a weight of 1e8 on the row of the outlier x1 = 192.5; rStats.js's
+   deviance 42.40401202 against R's 42.40395913, and R's estimates give R's in 60 digits,
+   check1351-p3r-polrdev2.{py,txt}: rStats.js short of the maximum). Cause: the score tolerance 1e-9 times the total
+   weight (0.1 here) left the light rows' directions unconverged. A first fix (Newton steps until the step is below
+   1e-10 of the parameters) turned 45 separated follow-up fits into "Hessian not positive definite" errors and was
+   taken back; the fix kept: the steps aim at 1e-9 per row of the smallest positive weight (equal to the old target for
+   equal weights), not below 64 eps times the total weight; the error test keeps the old tolerance. clm #2507 and #2534:
+   R's "Cannot compute Newton step at iteration k" (x1 near 1e8 with scale and nominal parts; a given start with a
+   linear predictor near 1e9 under a weight of 1e8) where rStats.js returns with its code 1: NEW-reg-92 (r-fails).
+4. The ordinal comparison split over four files (polr with summary, vcov and anova; predict and confint of polr; clm;
+   multinom: 14, 28, 37 and 3 s at 17 seeds; it was 64 s in one at 16). The 17th seed 1351017, run alone and put in the
+   same way (5634 cases): 0 outside the knowns, no new kind: the end condition of the ordinal models.
+5. cv.glmnet's multinomial nzero (check1351-p3r-glmnetnzero1, -nzero2: 5 classes, ungrouped and grouped, with and
+   without an intercept): ungrouped, R's nzero is the median over the classes of the per-class counts (0 0 1 2 3 3 5 5;
+   the last class's matched probe6 by chance and not case 437); grouped, the rows of the coefficient matrix nonzero in
+   some class with the intercepts' row (df + 1 with an intercept). predict(type = "nonzero") of a grouped fit lists the
+   intercept's row as 1. Fixed (cases 437, 537).
+6. cv.glmnet cut the master path to the shortest fold path; R does not (check1351-p3r-glmnetfoldlen1: master 44, folds
+   44 44 43 45 44, cv 44; cvm equal to the folds' predict at the master lambdas within 9e-16). Fixed (cases 313, 597).
+7. The rest checked by R run again with several causes out at once (check1351-p3r-glmnetcv3.{R,json}, written by a
+   script from the experiment's record; each run records its x and options): 453 and 478, prescaled (each column divided
+   by its two-pass weighted sd, standardize FALSE) gives rStats.js's lambdas exactly (16075021.573141953;
+   33823282164016.562): R's standardization of x1 near 1e8 with deviations near 1-10 loses digits (case 453's first
+   lambda implies a variance of exactly 84 against 84.51): NEW-reg-91 (r-inaccurate). 348 (tight + nl3), 541 (zero +
+   tight: R's stand-in coefficient of the column it cannot fit counted toward pmax), 591 (zero + nl3 + tight) agree.
+   605: R's full fit has every coefficient 0 and its dev.ratio alternates -1.6e-16, -3.1e-16; with a limit of 0 (fdev in
+   force as 0) the path ends at the first fall after 5 points (check1351-p3r-glmnetcv4.txt): rounding. 337 (a weight
+   of 1e8, mae, ridge, no intercept): R's cvm moves to rStats.js's as thresh goes from 1e-4 to 1e-12, its cvsd does not
+   (3.90e-4 against 3.67e-4); R's fold fits at 1e-12 against rStats.js's by the penalized objective: rStats.js lower by
+   1e-8 to 3e-7 in 11 of 12, higher by 1.5e-9 in one: an ill-conditioned valley (the light rows move the objective by
+   1e-7) where both stop at other points; R at 1e-14 fails at its first lambda. A known with these checks.
+8. cv.glmnet's comparison unskipped and split by the array's seed (the first seed 29 s, the others 17 s).
