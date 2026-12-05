@@ -2792,7 +2792,7 @@
     "predictRmaMv": {
       "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "axesEdited": true,
-      "groups": [],
+      "groups": [["gamma2Levels","tau2Levels"]],
       "factors": {
         "newmods": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "tau2Levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
