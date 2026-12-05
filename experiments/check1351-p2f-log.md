@@ -457,3 +457,76 @@ and numerics).
     tslm "contrasts can be applied only to factors with 2 or more levels", forecast of a series (the ets model chosen,
     NaN intervals, method names), stlf/stlm far from unit scale, forecast.stlm's method name. The comparison takes
     160 s alone: skipped until split and sorted.
+
+## Group 9, continued (p2k, from HEAD ce449d10)
+
+67. The owner's decisions taken (p2j's proposals): src/internal/checkOptions.ts nestedOptions leaves an array alone
+    (arima(x, { seasonal: [0, 1, 1] }) was "unknown option 'seasonal.0'"; the arima fuzz test's object form taken back);
+    glmer({ start: [1] }) now meets its own check (TypeError "start must be an object with theta and fixef"; the
+    expectation of test/glmer.test.ts changed). 198 test files of the 29 functions with nested options run: all pass.
+    tslm with season: true at a frequency of 1 or below is R's error; NEW-ts-29's reason (expsmooth) narrowed to
+    UNRESOLVED-ts-5's two findings.
+68. fcstl, sorting (the experiment changed: tslm's default season is that of a seasonal series only, R's formula
+    leaves it out below; stlf, stlm and forecast record the log-likelihood of the model behind them; forecast's largeN
+    at frequency 1, as rStats.js's search of the seasonal ets models of 10000 values took 190 s). Fixed: forecast of a
+    series of at most three values is meanf's (probe check1351-p2k-forecast-short1: "Mean" up to 3 values whatever the
+    frequency and the missing values, ets from 4); tslm drops the seasons without an observed value (R's factor:
+    season3..season5 for five values of frequency 12 with the second missing), a single season is R's error
+    ("contrasts can be applied only to factors with 2 or more levels"), the fitted values and residuals keep the
+    missing places (NA), one value is fitted (the intercept), no summary warning ("essentially perfect fit"), frequency
+    <= 0 an error, a constant series shifted by its value (residuals exactly 0); stlm's residuals are the model's (the
+    Box-Cox scale, relative errors for M errors) and its biasadj fitted values are adjusted by the variance of the
+    residuals (probe check1351-p2k-stlm-lambda1: R's residuals on the transformed scale, its adjusted values with
+    var(residuals); with a missing value R's variance is NA and every fitted value NA: NEW-ts-43, design).
+    Probe check1351-p2k-ets-na1: R's ets sigma2 with missing values is SSE / (length - parameters), as rStats.js's.
+69. fcstl split into four test files (stlf 2.5 s, stlm and forecast.stlm 6.5 s, forecast 15 s, tslm 0.2 s). Known:
+    D0808 (far scale; series below 1e-3 for stlf and forecast), D0814 (a constant: STL's rounding noise decides A or M
+    errors), NEW-ts-43, NEW-ts-42 (Box-Cox of a series near 1e8; a level 1e10 times the spread), NEW-ts-29 (forecast of
+    4 or 5 values), D0957/D0812 (forecast.stlm, R's "missing value deleted"), D0802 (stlf and forecast: rStats.js's
+    log-likelihood at least R's, checked).
+70. fcarima: auto.arima's levels left out by p2j examined (probe check1351-p2k-autoarima-probe1, one option at a time,
+    stepwise and not): d < 0 R's error (no model), d and D in (0,1) "bad value for 'lag' or 'differences'" (D only
+    where the model is seasonal), fractions above 1 truncated (d 1.5 fits d 1 and warns "Having 3 or more differencing
+    operations": the sum is taken before), D < 0 a fit without the seasonal difference and without a mean (loglik
+    -77.6 against -25.7 for D 0), negative maximum orders 0 (checked against max 0 in both searches), fractional
+    maxima: the full search takes the floor, the stepwise one goes one above (max.q 0.5 fits ma1), nmodels < 0 R's
+    error "invalid 'nrow' value (< 0)", alpha outside [0.01, 0.1] limited with ndiffs' warnings (rStats.js dropped
+    them), start orders of any level the default model. rStats.js now: d, D as R (D < 0 an error: NEW-ts-45, design),
+    negative maxima 0, nmodels < 0 the error, alpha's and the differencing warnings passed on, fractional starts
+    truncated. The array restores every level (d < 0, d and D in (0,1), D < 0 and nmodels < 0 as error levels).
+71. UNRESOLVED-ts-8 settled (probe check1351-p2k-autoarima-probe2): "subscript out of bounds" is the stepwise search
+    with nmodels below the number of its starting models (5 for the seasonal and the plain series, 4 with max.p 0,
+    max.q 0 or allowmean false: the start model, (0,d,0), (1,d,0) unless the AR maxima are 0, (0,d,1) unless the MA
+    maxima are, (0,d,0) without the constant where one is allowed; a fractional maximum below 1 counts); the "ok"
+    cases with nmodels 0 or 2 were series that are constant after the transformation (R returns before the search).
+    NEW-ts-44 (r-fails). "No suitable ARIMA model found" with short series and regressors is not R's rule (probe 2,
+    B: R fits 5 to 8 values with two regressors under any ic): the fuzz cases were far from unit scale (D0808).
+72. Found on the way: R's Arima and auto.arima take lambda "auto" as BoxCox.lambda(x, lower = -0.9) (probe
+    check1351-p2k-lambda-auto1: -0.8999268 against -0.9999242; p2j's NEW-ts-42 "auto ending at -0.9" was this), and
+    Guerrero's search of data not strictly positive starts at 0 (probe check1351-p2k-lambda-nonpos1: 4.102259e-05 for
+    lower -1, -0.9 and 0); rStats.js searched from -1 for both. Fixed (forecastArima, boxCoxLambda), and auto.arima
+    chooses the lambda once with Guerrero's warning passed on. auto.arima with regressors whose differenced series has
+    no complete observation is R's lm error "0 (non-NA) cases" (fixed).
+73. fcarima split into three test files (Arima and forecast.Arima 2.6 s; auto.arima of seeds 1351001-1351002 and
+    largeN 20 s, of the later seeds 5 s). Known added: NEW-ts-41 widened (no ARMA coefficient, mean or drift, regressors
+    allowed), NEW-ts-44, NEW-ts-45, NEW-ts-48 (Arima with a drift and the trend regressor: collinear up to the
+    rounding, R's optim fails), NEW-ts-42 for auto.arima; D1034's check also asks for the same warnings. With seed
+    1351004 (and the restored levels) 0 kinds outside the known list.
+74. A test bug of p2j: the fcarima test's option mapping turned auto.arima's seasonal (a boolean) into an array, which
+    autoArima took as true (seasonal false was never compared as false; one case took 50 s). Fixed in the test. The
+    machine's groups of autoArima changed with the new conditions ([D, stationary], [D, d, stationary]): adopted in
+    the factors file, arrays and R run again (6 seeds, 1077 cases, R 3 min). New kinds then (seeds 1351001, 1351003,
+    1351005; none from 1351002, 1351004, 1351006): R's stepwise search above a fractional maximum (NEW-ts-46, ar1 for
+    max.p 0.5), R finding no model with max.p and max.q -1 and allowmean false (NEW-ts-49, design), R taking a series
+    near 1e8 with differences of 1e-5 for a constant whatever d (NEW-ts-42), "No suitable ARIMA model found" on three
+    values (NEW-ts-40), R's "NaNs produced" from a rejected model of the full search (UNRESOLVED-ts-10, one look).
+75. Also fixed on the way (seeds 1351005-1351006 of fcarima): forecast's Arima puts the drift before the caller's
+    regressors (R's coefficients drift, u, v; rStats.js had it last), and Guerrero's lambda leaves out the groups with
+    one observed value (R -0.5893 for 41 values with one missing; rStats.js's criterion was NaN and the search ended
+    at the upper bound 1.9999). forecast.Arima records the fit's log-likelihood (D1034 checked from it).
+    UNRESOLVED-ts-3 (fcutil's largeN BoxCox.lambda, 1e-5 apart) is settled by the lower bound 0 of data not strictly
+    positive (the gap was where optimize stops on the other interval); its known entry removed.
+76. fcstl with seeds 1351004 and 1351005 (R 10 min): forecast with R's "missing value deleted" (D0957, as forecast.stlm),
+    stlm where rStats.js's log-likelihood is at least R's (D0802), and UNRESOLVED-ts-9 (one look: stlf of a series near
+    1e8 with a missing value, R's ETS(M,N,N) with a log-likelihood above rStats.js's fit of the same model). The last
+    seed brought two kinds (one of a known cause), so fcstl needs another seed for the end condition.

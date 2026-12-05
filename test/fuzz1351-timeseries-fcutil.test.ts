@@ -113,7 +113,9 @@ const KNOWN: KnownFuzz[] = [
     fn: "BoxCox.lambda", when: (c) => has(c, "ties") && nums(c.input.x).length <= 5 && (c.opts.method ?? "guerrero") === "guerrero",
     reason: "both: Guerrero's criterion of two groups, one with a standard deviation of 0, is flat (the coefficient of variation of {0, a} is sqrt(2) for every lambda): the search ends where the rounding of that constant takes it (R 1.651, rStats.js 1.950)",
   },
-  { fn: "BoxCox.lambda", when: (c) => has(c, "largeN"), reason: "UNRESOLVED-ts-3: Guerrero's method on a series with group means of 0 or below (R warns that it is for strictly positive data): R's lambda 1.0584858, rStats.js's 1.0584951 without those groups (its criterion was NaN before; two trials in experiments/check1351-p2f-log.md)" },
+  // (UNRESOLVED-ts-3, the largeN series with group means of 0 or below, settled in 1.35.1 P2k by the fixes of Guerrero's
+  // search: data not strictly positive searched from 0 (the 1e-5 apart was where optimize stops on the other interval)
+  // (experiments/check1351-p2k-lambda-nonpos1.txt); the case now agrees with R)
   { fn: "fourier", when: (c) => c.opts.h !== undefined && Number(c.opts.h) < 1, reason: "NEW-ts-24 (r-bug): fourier with h below 1 is an error; R's rows n + 1 to n + h count down (h = 0 gives the rows n + 1 and n, h = -1 three rows; experiments/check1351-p2f-fcutil-probe1.txt)" },
   ...(["meanf", "rwf", "naive", "snaive"] as const).map((fn) => ({
     fn, when: (c: FuzzCase) => has(c, "scaleHuge"),

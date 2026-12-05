@@ -35,10 +35,8 @@ const arimaOpts = (o: Opts): Opts => {
   if (r.init !== undefined) r.init = nums(r.init);
   return r;
 };
-// the seasonal order as an object: arima's array form is refused by the generated check of its nested options
-// (nestedOptions takes the array for an object: "unknown option 'seasonal.0'"; reported, src/internal/checkOptions.ts)
 const fitOf = (i: FuzzCase["input"]) => arima(nums(i.x), {
-  order: triple(i.order), seasonal: { order: triple(i.seasonal) }, ...(i.frequency !== undefined ? { frequency: Number(i.frequency) } : {}),
+  order: triple(i.order), seasonal: triple(i.seasonal), ...(i.frequency !== undefined ? { frequency: Number(i.frequency) } : {}),
   ...(i.xreg !== undefined ? { xreg: [nums(i.xreg)] } : {}),
 });
 const arimaFields = (f: ReturnType<typeof arima>, exact = false): Fields => ({

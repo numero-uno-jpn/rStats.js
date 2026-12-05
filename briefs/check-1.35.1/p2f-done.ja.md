@@ -579,3 +579,94 @@ ArimaOptions (frequency・xregNames・seasonal)、ArimaSeasonal.period、ArimaRe
 - fcstl の仕分け (36 種類) と分割。tslm の既定の season の扱い。
 - NEW-ts-29 (expsmooth) の理由を UNRESOLVED-ts-5 の結果で書き換える案。
 - 依頼文 (`experiments/check1351-p3-chatgpt-request.md`) には今回何も足していない (UNRESOLVED-ts-5 は解決、UNRESOLVED-ts-8 は 1 回なので実験の後)。
+
+---
+
+## p2k の追記 (群 9 の残り。土台 ce449d10、コミットしていない)
+
+同じ作業ツリーで p3t (tests の free1way・omega・群 B) が動いていた (そのファイルには触れていない)。docker は `p2k-*` だけ。一時ファイルは
+`~/.claude/jobs/e76da9c2/tmp/p2k/`。記録は `experiments/check1351-p2f-log.md` の 67〜76。
+
+### ユーザー離席中の決定 3 つ — 完了
+1. **nestedOptions**: 配列なら入れ子の options として扱わない (`src/internal/checkOptions.ts`)。`arima(x, { seasonal: [0, 1, 1] })` が通る。arima の fuzz 試験の object 形の迂回は戻した。入れ子のオプションを持つ 29 関数を使う試験 198 本と unknownOptions・argumentErrorTypes を流して全部通る (glmer の 1 件だけ期待値を変更、下記)。回帰の試験あり。
+2. **tslm の season**: `season: true` で頻度 1 以下は R のエラー "Non-seasonal data cannot be modelled using a seasonal factor"。既定 (省略) は季節の系列だけ season あり (rStats.js の既定のまま。実験の R の式も既定では季節でない系列に season を入れない形に変えた)。
+3. **NEW-ts-29** の理由を (a) 2 値で傾向ありの谷 (both)、(b) m < n < 2m の AAA (design) に書き換えた (`test/fuzz1351-timeseries-expsmooth.test.ts`)。
+
+### fcarima (Arima・forecast.Arima・auto.arima) — 終わりの条件を満たした
+- **ケース数 (種 1351001〜006/配列外)**: Arima 36/40/37/39/35/36/1、forecast.Arima 17/16/18/16/17/17/1、auto.arima 108/109/107/108/106/111/1 (計 976、R 3 分)。
+- **種ごとの新しい種類 (KNOWN 外、仕分けの前)**: auto.arima は要因の表の群を機械のものに更新した後の配列で 2/0/2/0/1/0 (最後の 1351006 で 0)、Arima・forecast.Arima は 1351005 で 2 (drift の位置・lambda の NA 群、どちらも直した)、1351006 で 0。**仕分けの後は全種 0**。
+- **auto.arima の不正な水準を配列に戻した** (probe1、1 つずつ・stepwise と全探索): d < 0 は R のエラー、d・D の (0,1) は "bad value for 'lag' or 'differences'" (D は季節のときだけ)、1 を超える端数は切り捨て、負の上限次数は 0 と同じ (両方の探索で確認)、nmodels < 0 は R のエラー、alpha は [0.01, 0.1] に丸めて警告、start は全水準で既定のモデル。d・D の不正と D < 0・nmodels < 0 は要因の表で error の水準 (1 行ずつ)。**残る組は autoArima で 2 個の組 1/9105、3 個の組 6/6591**。
+- **UNRESOLVED-ts-8 を解決** (probe2): "subscript out of bounds" は stepwise で nmodels が開始モデルの数 (始点・(0,d,0)・AR の上限が正なら (1,d,0)・MA の上限が正なら (0,d,1)・定数が許されれば定数なしの (0,d,0)、4 か 5) より小さいとき (**NEW-ts-44**、r-fails、述語で数を確かめる)。"No suitable" は尺度 (D0808) と 5 値以下 (NEW-ts-40) だった (R は 5〜8 値と回帰変数 2 本でも当てはめる)。
+- 試験は 4 本に分割: `fuzz1351-timeseries-fcarima.test.ts` (Arima・forecast.Arima と分割の検査) 5 秒、`-auto1` (種 1・2 と largeN) 19 秒、`-auto2` 2.5 秒、`-auto3` 2 秒。共通部分は `fuzz1351-timeseries-fcarima.shared.ts`。
+
+### fcstl (stlf・stlm・forecast.stlm・forecast・tslm) — 仕分け・分割・skip 解除済み。終わりの条件は未達 (種をもう 1 つ)
+- **ケース数 (種 1351001〜005/配列外)**: stlf 23/23/23/22/22/1、stlm 41/38/40/41/35、forecast.stlm 14/16/16/13/15、forecast 21/21/21/20/22/1、tslm 21/21/21/21/21/1 (計 595、R 約 10 分)。
+- 36 種類 → 直したものと KNOWN で **KNOWN 外 0**。種ごとの新しい種類 (仕分けの前、最初の 3 種は p2j の 23/6/4): 1351004 で 1 (forecast の "missing value deleted"、既知の原因 D0957)、1351005 で 2 (stlm: rStats.js の尤度が R 以上 = D0802、stlf: UNRESOLVED-ts-9)。**最後の種が 2 種類を出したので 1351006 を足して流す必要がある**。
+- forecast の largeN は頻度 1 に変えた (頻度 12 の 10000 値の季節 ets の探索が rStats.js で 190 秒)。
+- 試験は 4 本: `fuzz1351-timeseries-fcstl.test.ts` (stlf と分割の検査) 7 秒、`-stlm` 4 秒、`-forecast` 19 秒、`-tslm` 1 秒。共通部分は `fuzz1351-timeseries-fcstl.shared.ts`。
+
+### 直した rStats.js の誤り (回帰の試験は `test/check1351Fixes-p2f.test.ts` の 2 つの describe「forecast of a short series and tslm (p2k)」「auto.arima's options, Box-Cox's lambda and stlm (p2k)」と ARIMA の 1 件)
+- **普通の使い方で値が違った**
+  - **stlm の residuals**: R は模型の残差 (Box-Cox の尺度、M 誤差なら相対誤差)。rStats.js は元の尺度の y − fitted を返していた (lambda ありで常に違う)。biasadj の fitted は残差の分散で補正 (R と同じ式、probe stlm-lambda1)。**TSDoc 変更** (StlmResult.fitted・residuals)。
+  - **lambda "auto"** (forecastArima・autoArima): R は BoxCox.lambda(x, lower = -0.9)。rStats.js は -1 から探していた (−0.8999 対 −0.9999、probe lambda-auto1。p2j の NEW-ts-42 の「auto は −0.9 で端」はこれだった)。**TSDoc 変更**。
+  - **Arima の drift の位置**: R は drift を回帰変数の前に置く (係数の順 drift, u, v)。rStats.js は最後 (xreg と drift の両方で名前と順が違った)。**TSDoc 変更** (ForecastArimaResult.drift)。
+  - **forecast(系列) が 3 値以下**: R は meanf ("Mean")。rStats.js は ets (probe forecast-short1)。**TSDoc 変更**。
+  - **autoArima の警告**: alpha の丸めの警告と "Having more than one seasonal differences…" "Having 3 or more differencing operations…" を出していなかった。
+- **特定の条件だけ**
+  - **boxCoxLambda (Guerrero)**: 正でない値を含むと R は下限を 0 に上げる (probe lambda-nonpos1)。1 値だけの群は除く (欠測で NaN になり上限 2 で止まっていた)。**UNRESOLVED-ts-3 もこれで解決** (fcutil の KNOWN を削除)。**TSDoc 変更**。
+  - **tslm**: 観測のない季節を落とす (R の因子の水準)、季節 1 つは R のエラー、fitted・residuals は欠測の位置を NA で保つ、1 値は切片だけ当てはめ、"essentially perfect fit" の警告を出さない、frequency ≤ 0 はエラー、定数の系列の残差は厳密に 0。**TSDoc 変更**。
+  - **autoArima**: d・D の不正な値 (上記)、負の上限次数は 0、nmodels < 0 はエラー、端数の start は切り捨て、回帰変数ありで差分の後に完全な観測がないと R の lm のエラー "0 (non-NA) cases"、lambda "auto" は 1 回だけ選び Guerrero の警告を渡す。**TSDoc 変更** (AutoArimaOptions の d・D・maxP〜maxSeasonalQ・nmodels・alpha・lambda)。
+- **警告・文言**: nestedOptions (配列の seasonal が "unknown option 'seasonal.0'" で落ちていた)。
+- **試験の誤り (p2j)**: fcarima の試験が auto.arima の `seasonal: false` を配列に変えて true として比べていた (seasonal false の照合が実はされていなかった)。直して全部照合し直した。
+
+### R の誤り・差異 DB の案 (英文は試験の reason)
+- **NEW-ts-43** (design): stlm で lambda・biasadj と欠測があると R の fitted はすべて NA (残差の分散が NA)。rStats.js は観測された残差の分散。
+- **NEW-ts-44** (r-fails、旧 UNRESOLVED-ts-8): stepwise で nmodels が開始モデルの数より小さいと R は "subscript out of bounds"。rStats.js は最初の nmodels 個を当てはめる (0 なら no suitable)。
+- **NEW-ts-45** (design): auto.arima の D < 0 はエラー。R は季節でなければ無視、季節なら季節差分も平均もない当てはめ (尤度 −77.6、D = 0 は −25.7)、または失敗。
+- **NEW-ts-46** (design): 端数の上限次数 (0.5) で R の stepwise は 1 つ上まで上げる (max.p 0.5 で ar1)。rStats.js は上限以下 (全探索は R も切り捨て)。
+- **NEW-ts-48** (r-fails): Arima で drift とトレンドの回帰変数 (drift/n を 3 桁に丸めたもの) が共線で R の optim が失敗。
+- **NEW-ts-49** (design): 負の上限次数は 0 (R も単独では同じ) だが、max.p・max.q −1 と allowmean false の組で R はモデルなし。
+- **NEW-ts-41** を広げる案: 「係数のない模型」→「ARMA の係数・平均・drift のない模型 (回帰変数だけはあってよい)」。
+- **NEW-ts-42** を広げる案: 水準が広がりの 1e10 倍以上の系列 (auto.arima は定数として扱う、stlf・forecast.stlm の A/M の選択)、stlm の Box-Cox。"auto の −0.9" の記述は削除 (rStats.js の誤りだった)。
+- 既存への追記の案: **D0808** (stlf・stlm・forecast.stlm・forecast・tslm、1e-3 未満の stlf・forecast)、**D0814** (stlf・forecast.stlm: 定数で A/M の選択)、**D0802** (stlf・stlm・forecast、尤度を試験で確認)、**D0957/D0812** (forecast・forecast.stlm)、**D1034** (forecast.Arima、当てはめの尤度を記録して確認)、**NEW-ts-29** に forecast の 4・5 値。**D0807** は forecast の meanf の経路にも当てはまる (fuzz では差が出ていない)。
+
+### 未解明
+- **UNRESOLVED-ts-9** (1 回、fcstl 種 1351005): 1e8 付近で欠測ありの stlf で、R の ETS(M,N,N) の尤度 (−323.43) が rStats.js の同じ模型 (−324.09) より高く A/M の選択が違う。D0812 (R の尤度は長さで数える) か rStats.js の最適化か未確定。
+- **UNRESOLVED-ts-10** (1 回、fcarima 種 1351005): R の全探索が "NaNs produced" を出す (棄却された模型の警告、lambda 0・biasadj)。選ぶ模型は同じ。
+- 依頼文 (`experiments/check1351-p3-chatgpt-request.md`) は項目 8 (UNRESOLVED-ts-3) に「解決済み、送らない」を書いた。9・10 は 1 回なので未記入。
+
+### exempt
+なし (exempt.json・fn-map.json は書いていない)。
+
+### 網羅の数 (timeseries、`--no-write --from-experiments`)
+関数・キー・値の未照合 0 のまま。2 個の組 **4095/59752 → 296/59075**、3 個の組 **1518/11897 → 81/14870**。autoArima は 1/9105・6/6591 (残りは群 6 などの数十)。要因の表の autoArima の群を機械のもの ([D, stationary]・[D, d, stationary] が増えた) に更新。
+
+### 試験の所要時間 (単独)
+fcarima 5 秒・-auto1 19 秒・-auto2 2.5 秒・-auto3 2 秒、fcstl 7 秒・-stlm 4 秒・-forecast 19 秒・-tslm 1 秒、check1351Fixes-p2f 約 1 秒。関係する 14 本をまとめて 71 秒 (全部通る)。
+
+### 回帰
+変えた関数 (autoArima・forecastArima・boxCoxLambda・stlm・forecastStlm・forecast・tslm・stlf・ets・nestedOptions を使う全関数) を使う試験: 入れ子オプションの 198 本 (glmer の 1 件を直して全部)、時系列の 67 本 2298 件 (fuzz135-realdata・tsEdge120・forecastSimple・degenerate134*・resultWarnings134*・ts132*・docExamples など、FUZZ_FROM_EXPERIMENTS=1) と fuzz1351-timeseries-* の全部: 全部通る。tsc で src と自分の試験にエラーなし (forecastArima.ts の既存の型エラー 1 件も直した)。
+
+### TSDoc を変えた所 (日本語 API の訳を P6 で、r-index の作り直しも)
+nestedOptions (内部)、tslm の説明、forecast の説明 (3 値以下は meanf)、StlmResult.fitted・residuals、ForecastArimaOptions.lambda、ForecastArimaResult.drift、boxCoxLambda の説明、AutoArimaOptions (d・D・maxP・maxQ・maxSeasonalP・maxSeasonalQ・nmodels・alpha・lambda)。
+
+### 既存の試験の期待値を変えた所 (根拠)
+- `test/glmer.test.ts` "are checked…": `fit({ start: [1] })` の "unknown option 'start.0'" → glmer 自身の TypeError "start must be an object with theta and fixef" (R の値ではなく nestedOptions の修正による。試験のコメントに記載)。
+- `test/tsEdge120.test.ts` "too short for the method": `tslm([9007], { frequency: 12 })` の /at least 2/ → R のエラー "contrasts can be applied only to factors with 2 or more levels" (根拠 `experiments/fuzz1351-timeseries-fcstl.json` の tslm、trend と season で 1 値・頻度 12)。
+- `test/fuzz1351-timeseries-fcutil.test.ts`: UNRESOLVED-ts-3 の KNOWN を削除 (R と一致するようになった。根拠 `experiments/check1351-p2k-lambda-nonpos1.txt`)。`fuzz1351-timeseries-expsmooth.test.ts` の NEW-ts-29 は理由の文だけ。
+
+### 変更したファイル (正確に)
+- src: `src/internal/checkOptions.ts`、`src/timeseries/autoArima.ts`、`forecastArima.ts` (lambda auto・Guerrero・drift の位置・型)、`forecastDispatch.ts` (forecast の meanf・stlm の residuals と biasadj)、`forecastSimple.ts` (tslm)。
+- 要因・配列: `briefs/check-1.35.1/factors/timeseries.json` (autoArima の error の水準 6 因子・群)、`briefs/check-1.35.1/arrays/fuzz1351-timeseries-{fcarima,fcstl}.json` (水準・種・説明)。
+- 実験: `experiments/fuzz1351-timeseries-{fcarima,fcstl}.{R,json}`、`oracle/_fuzz1351-timeseries-{fcarima,fcstl}.R` (写し)、新規 `experiments/check1351-p2k-{autoarima-probe1,autoarima-probe2,forecast-short1,ets-na1,stlm-lambda1,lambda-auto1,lambda-nonpos1}.{R,txt}`。
+- 試験: `test/fuzz1351-timeseries-fcarima.test.ts`・`-auto1`・`-auto2`・`-auto3.test.ts`・`.shared.ts` (新 4)、`test/fuzz1351-timeseries-fcstl.test.ts`・`-stlm`・`-forecast`・`-tslm.test.ts`・`.shared.ts` (新 4)、`test/check1351Fixes-p2f.test.ts`、`test/fuzz1351-timeseries-arima.test.ts` (迂回を戻す)、`test/fuzz1351-timeseries-expsmooth.test.ts` (理由)、`test/fuzz1351-timeseries-fcutil.test.ts` (KNOWN 削除)、`test/glmer.test.ts`、`test/tsEdge120.test.ts`。
+- 記録: `experiments/check1351-p2f-log.md` (67〜76)、`experiments/check1351-p3-chatgpt-request.md` (項目 8 に解決済み)、この報告。
+- 書いていない: oracle/fuzz1351.R・scripts/・test/helpers・test/fixtures・coverage.json・todo.json・exempt.json・fn-map.json・docs/・p3t のファイル。
+
+### oracle/fuzz1351.R に足すべき実験とパッケージ
+`fuzz1351-timeseries-fcarima` (R 3 分、forecast)、`fuzz1351-timeseries-fcstl` (R 約 10 分、forecast)。標準入力で lib と連結。p2j の arima (stats・forecast、grDevices) と kalman (stats) も未追加のまま。4 つとも fixture がない (統合で作る)。
+
+### 残り
+- **fcstl に種 1351006 を足して流す** (1351005 が 2 種類を出した。R 約 12 分、forecast 部分の試験は 19 秒 → 分割の見直しが要るかも)。
+- UNRESOLVED-ts-9・10 の実験 (1 回目のあと)。
+- 差異 DB の上記の案、日本語 API の訳 (TSDoc)、r-index の作り直し。

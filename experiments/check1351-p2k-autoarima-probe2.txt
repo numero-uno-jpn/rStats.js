@@ -1,0 +1,121 @@
+A S nmodels 0 : error: subscript out of bounds 
+A S nmodels 1 : error: subscript out of bounds 
+A S nmodels 2 : error: subscript out of bounds 
+A S nmodels 3 : error: subscript out of bounds 
+A S nmodels 4 : error: subscript out of bounds 
+A S nmodels 5 : arma 1 0 1 0 4 0 1 coef ar1 sar1 drift ic 43.606832 44.897155 49.940908 
+A S nmodels 6 : arma 1 0 1 0 4 0 1 coef ar1 sar1 drift ic 43.606832 44.897155 49.940908 
+A N nmodels 0 : error: subscript out of bounds 
+A N max.p 0 nmodels 0 : error: subscript out of bounds 
+A N max.q 0 nmodels 0 : error: subscript out of bounds 
+A N max.order 0 nmodels 0 : error: subscript out of bounds 
+A N start.p 0 start.q 0 nmodels 0 : error: subscript out of bounds 
+A N allowmean FALSE nmodels 0 : error: subscript out of bounds 
+A N nmodels 1 : error: subscript out of bounds 
+A N max.p 0 nmodels 1 : error: subscript out of bounds 
+A N max.q 0 nmodels 1 : error: subscript out of bounds 
+A N max.order 0 nmodels 1 : error: subscript out of bounds 
+A N start.p 0 start.q 0 nmodels 1 : error: subscript out of bounds 
+A N allowmean FALSE nmodels 1 : error: subscript out of bounds 
+A N nmodels 2 : error: subscript out of bounds 
+A N max.p 0 nmodels 2 : error: subscript out of bounds 
+A N max.q 0 nmodels 2 : error: subscript out of bounds 
+A N max.order 0 nmodels 2 : error: subscript out of bounds 
+A N start.p 0 start.q 0 nmodels 2 : error: subscript out of bounds 
+A N allowmean FALSE nmodels 2 : error: subscript out of bounds 
+A N nmodels 3 : error: subscript out of bounds 
+A N max.p 0 nmodels 3 : error: subscript out of bounds 
+A N max.q 0 nmodels 3 : error: subscript out of bounds 
+A N max.order 0 nmodels 3 : error: subscript out of bounds 
+A N start.p 0 start.q 0 nmodels 3 : error: subscript out of bounds 
+A N allowmean FALSE nmodels 3 : error: subscript out of bounds 
+A N nmodels 4 : error: subscript out of bounds 
+A N max.p 0 nmodels 4 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N max.q 0 nmodels 4 : arma 2 0 0 0 1 0 0 coef ar1 ar2 intercept ic 77.438382 78.581239 84.193899 
+A N max.order 0 nmodels 4 : error: subscript out of bounds 
+A N start.p 0 start.q 0 nmodels 4 : error: subscript out of bounds 
+A N allowmean FALSE nmodels 4 : arma 2 2 0 0 1 0 0 coef ar1 ar2 ma1 ma2 ic 165.23698 167.00169 173.68138 
+A N nmodels 5 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N max.p 0 nmodels 5 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N max.q 0 nmodels 5 : arma 3 0 0 0 1 0 0 coef ar1 ar2 ar3 intercept ic 54.481701 56.246407 62.926098 
+A N max.order 0 nmodels 5 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N start.p 0 start.q 0 nmodels 5 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N allowmean FALSE nmodels 5 : arma 2 2 0 0 1 0 0 coef ar1 ar2 ma1 ma2 ic 165.23698 167.00169 173.68138 
+A N nmodels 6 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N max.p 0 nmodels 6 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N max.q 0 nmodels 6 : arma 3 0 0 0 1 0 0 coef ar1 ar2 ar3 intercept ic 54.481701 56.246407 62.926098 
+A N max.order 0 nmodels 6 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N start.p 0 start.q 0 nmodels 6 : arma 0 1 0 0 1 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A N allowmean FALSE nmodels 6 : arma 2 2 0 0 1 0 0 coef ar1 ar2 ma1 ma2 ic 165.23698 167.00169 173.68138 
+A N4 nmodels 0 : error: subscript out of bounds 
+A N4 nmodels 1 : error: subscript out of bounds 
+A N4 nmodels 2 : error: subscript out of bounds 
+A N4 nmodels 3 : error: subscript out of bounds 
+A N4 nmodels 4 : error: subscript out of bounds 
+A N4 nmodels 5 : arma 0 0 0 0 1 0 0 coef intercept ic 17.708585 29.708585 16.481174 
+A N4 nmodels 6 : arma 0 0 0 0 1 0 0 coef intercept ic 17.708585 29.708585 16.481174 
+A N5 nmodels 0 : error: subscript out of bounds 
+A N5 nmodels 1 : error: subscript out of bounds 
+A N5 nmodels 2 : error: subscript out of bounds 
+A N5 nmodels 3 : error: subscript out of bounds 
+A N5 nmodels 4 : error: subscript out of bounds 
+A N5 nmodels 5 : arma 0 0 0 0 1 0 0 coef intercept ic 20.528229 26.528229 19.747105 
+A N5 nmodels 6 : arma 0 0 0 0 1 0 0 coef intercept ic 20.528229 26.528229 19.747105 
+A H4 nmodels 0 : error: subscript out of bounds 
+A H4 nmodels 1 : error: subscript out of bounds 
+A H4 nmodels 2 : error: subscript out of bounds 
+A H4 nmodels 3 : error: subscript out of bounds 
+A H4 nmodels 4 : error: subscript out of bounds 
+A H4 nmodels 5 : arma 0 0 0 0 0 0 0 coef intercept ic 17.708585 29.708585 16.481174 
+A H4 nmodels 6 : arma 0 0 0 0 0 0 0 coef intercept ic 17.708585 29.708585 16.481174 
+A H40 nmodels 0 : error: subscript out of bounds 
+A H40 nmodels 1 : error: subscript out of bounds 
+A H40 nmodels 2 : error: subscript out of bounds 
+A H40 nmodels 3 : error: subscript out of bounds 
+A H40 nmodels 4 : error: subscript out of bounds 
+A H40 nmodels 5 : arma 0 1 0 0 0 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+A H40 nmodels 6 : arma 0 1 0 0 0 0 0 coef ma1 intercept ic 134.34309 135.00976 139.40973 
+B n 5 ic aicc xreg 2 : arma 0 0 0 0 1 0 0 coef xreg1 xreg2 ic 42.463405 66.463405 41.291718 
+B n 5 ic aicc xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 22.053083 46.053083 20.881397 
+B n 5 ic aicc no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 20.528229 26.528229 19.747105 
+B n 5 ic aic xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 20.16011 Inf 18.597862 
+B n 5 ic aic xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 22.053083 46.053083 20.881397 
+B n 5 ic aic no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 20.528229 26.528229 19.747105 
+B n 5 ic bic xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 20.16011 Inf 18.597862 
+B n 5 ic bic xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 22.053083 46.053083 20.881397 
+B n 5 ic bic no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 20.528229 26.528229 19.747105 
+B n 6 ic aicc xreg 2 : arma 0 0 0 0 1 0 0 coef xreg1 xreg2 ic 49.081531 61.081531 48.456809 
+B n 6 ic aicc xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 26.546046 38.546046 25.921325 
+B n 6 ic aicc no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 24.684163 28.684163 24.267682 
+B n 6 ic aic xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 28.363224 68.363224 27.530262 
+B n 6 ic aic xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 26.546046 38.546046 25.921325 
+B n 6 ic aic no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 24.684163 28.684163 24.267682 
+B n 6 ic bic xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 28.363224 68.363224 27.530262 
+B n 6 ic bic xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 26.546046 38.546046 25.921325 
+B n 6 ic bic no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 24.684163 28.684163 24.267682 
+B n 7 ic aicc xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 31.936364 51.936364 31.720005 
+B n 7 ic aicc xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 29.980211 37.980211 29.817941 
+B n 7 ic aicc no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 28.072846 31.072846 27.964666 
+B n 7 ic aic xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 31.936364 51.936364 31.720005 
+B n 7 ic aic xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 29.980211 37.980211 29.817941 
+B n 7 ic aic no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 28.072846 31.072846 27.964666 
+B n 7 ic bic xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 31.936364 51.936364 31.720005 
+B n 7 ic bic xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 29.980211 37.980211 29.817941 
+B n 7 ic bic no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 28.072846 31.072846 27.964666 
+B n 8 ic aicc xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 36.171661 49.504995 36.489427 
+B n 8 ic aicc xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 34.187724 40.187724 34.426049 
+B n 8 ic aicc no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 33.646327 36.046327 33.80521 
+B n 8 ic aic xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 36.171661 49.504995 36.489427 
+B n 8 ic aic xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 34.187724 40.187724 34.426049 
+B n 8 ic aic no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 33.646327 36.046327 33.80521 
+B n 8 ic bic xreg 2 : arma 0 0 0 0 1 0 0 coef intercept xreg1 xreg2 ic 36.171661 49.504995 36.489427 
+B n 8 ic bic xreg 1 : arma 0 0 0 0 1 0 0 coef intercept xreg1 ic 34.187724 40.187724 34.426049 
+B n 8 ic bic no xreg : arma 0 0 0 0 1 0 0 coef intercept ic 33.646327 36.046327 33.80521 
+C S d 2 D 0 xreg trend : arma 1 0 1 0 4 2 0 coef ar1 sar1 xreg ic 225.45723 226.66935 232.00757 
+C S d 2 D 0 no xreg : arma 0 0 0 1 4 2 0 coef sma1 ic 163.64253 163.98539 166.91771 
+C S d 0 D 1 xreg trend : arma 0 0 0 0 4 0 1 coef xreg ic 69.269274 69.632911 72.436312 
+C S d 0 D 1 no xreg : arma 0 1 2 1 4 0 1 coef ma1 sar1 sar2 sma1 ic 34.064881 36.064881 41.982476 
+C S d 0 D 2 xreg trend : arma 1 0 1 1 4 0 2 coef ar1 sar1 sma1 xreg ic 99.578192 101.88588 106.90687 
+C S d 0 D 2 no xreg : arma 0 1 2 0 4 0 2 coef ma1 sar1 sar2 ic 59.380571 60.862053 65.243515 
+C S d 1 D 1 xreg trend : arma 2 2 2 0 4 1 1 coef ar1 ar2 ma1 ma2 sar1 sar2 xreg ic 69.202795 74.741257 81.64558 
+C S d 1 D 1 no xreg : arma 0 0 2 0 4 1 1 coef sar1 sar2 ic 44.428607 45.2028 49.094651 

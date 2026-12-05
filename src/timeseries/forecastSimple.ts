@@ -374,27 +374,47 @@ export interface TslmResult {
 
 /**
  * Linear regression on a trend (1..n) and seasonal dummies (forecast's `tslm(y ~ trend + season)`), the first season
- * the baseline.
+ * the baseline. `season` defaults to true for a seasonal series (frequency above 1) and to false otherwise; `season:
+ * true` with a frequency of 1 or below is an error, as R's ("Non-seasonal data cannot be modelled using a seasonal
+ * factor"). The frequency must be positive.
  * Equivalent to `forecast::tslm()` in R.
  *
  * @category Time series
  */
 export function tslm(y: readonly number[], options: { frequency?: number; trend?: boolean; season?: boolean } = {}): TslmResult {
   checkOptions(options, TSLM_KEYS, "tslm"); // generated: option-keys.mjs
-  const m = options.frequency ?? 1; const useT = options.trend ?? true; const useS = (options.season ?? true) && m > 1;
-  const row = (t: number): number[] => [...(useT ? [t + 1] : []), ...(useS ? Array.from({ length: m - 1 }, (_, k) => (t % m === k + 1 ? 1 : 0)) : [])];
-  y = tsInput(y, "tslm", { missing: "allow", minLength: 2 });
+  const m = options.frequency ?? 1;
+  // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-fcstl.json)
+  if (!(m > 0)) throw new RangeError("'frequency' must be positive");
+  // R's error for a season asked of a series that is not seasonal (fuzz1351-timeseries-fcstl); the default leaves it out
+  if (options.season === true && !(m > 1)) throw new RangeError("Non-seasonal data cannot be modelled using a seasonal factor");
+  const useT = options.trend ?? true; const useS = (options.season ?? true) && m > 1;
+  y = tsInput(y, "tslm", { missing: "allow" });
+  const n = y.length;
+  const obs = y.flatMap((v, t) => (Number.isNaN(v) ? [] : [t]));
+  // R's season is a factor of the observed rows: the seasons without an observed value are dropped, the first one
+  // observed is the baseline (experiments/fuzz1351-timeseries-fcstl.json: season3, season4, season5 for five values of
+  // frequency 12 with the second missing), and a single season is R's error
+  const levels = useS ? [...new Set(obs.map((t) => t % m))].sort((a, b) => a - b) : [];
+  if (useS && levels.length < 2) throw new RangeError("contrasts can be applied only to factors with 2 or more levels");
+  const dummies = levels.slice(1);
+  const row = (t: number): number[] => [...(useT ? [t + 1] : []), ...dummies.map((k) => (t % m === k ? 1 : 0))];
   // fitted to (y - r) / c (r a large common value, c a power of two; exact) and mapped back: the sums of squares stay in
-  // range at 1e+-300 and the seasonal coefficients keep their digits at y + 1e15 (log 110)
-  const r0 = shiftReference(y); const c0 = powerOfTwoScale(y.map((v) => v - r0));
-  const n = y.length; const X = y.map((_, t) => row(t)); const fs = unreported(() => lm(X, y.map((v) => (v - r0) / c0), {}));
-  const f = { coefficients: fs.coefficients.map((b, j) => b * c0 + (j === 0 ? r0 : 0)), fittedValues: fs.fittedValues.map((v) => v * c0 + r0),
-    residuals: fs.residuals.map((v) => v * c0) };
-  const names = ["(Intercept)", ...(useT ? ["trend"] : []), ...(useS ? Array.from({ length: m - 1 }, (_, k) => `season${k + 2}`) : [])];
-  const Xf = X.map((r) => [1, ...r]); const k = Xf[0]!.length;
+  // range at 1e+-300 and the seasonal coefficients keep their digits at y + 1e15 (log 110); a constant series is shifted
+  // by its value, so that its residuals are exactly 0 (as R's)
+  const first = y[obs[0]!]!;
+  const r0 = obs.every((t) => y[t] === first) ? first : shiftReference(y); const c0 = powerOfTwoScale(y.map((v) => v - r0));
+  const X = y.map((_, t) => row(t));
+  const fs = unreported(() => lm(X, y.map((v) => (v - r0) / c0), {}));
+  // the values of the observed rows put back in place (NA at the missing ones, as R's fitted and residuals of a ts)
+  const full = (v: readonly number[]): number[] => { const out = new Array<number>(n).fill(NaN); obs.forEach((t, i) => { out[t] = v[i]!; }); return out; };
+  const f = { coefficients: fs.coefficients.map((b, j) => b * c0 + (j === 0 ? r0 : 0)), fittedValues: full(fs.fittedValues.map((v) => v * c0 + r0)),
+    residuals: full(fs.residuals.map((v) => v * c0)) };
+  const names = ["(Intercept)", ...(useT ? ["trend"] : []), ...dummies.map((k) => `season${k + 1}`)];
+  const Xf = obs.map((t) => [1, ...row(t)]); const k = Xf[0]!.length; const nObs = obs.length;
   // (X'X)^{-1} for the prediction variances
   const A = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => Xf.reduce((s, r) => s + r[i]! * r[j]!, 0)));
-  const inv = invert(A); const s2 = fs.residuals.reduce((a, v) => (Number.isNaN(v) ? a : a + v * v), 0) / (n - k);
+  const inv = invert(A); const s2 = fs.residuals.reduce((a, v) => (Number.isNaN(v) ? a : a + v * v), 0) / (nObs - k);
   return reported("tslm", {
     coefficients: f.coefficients, coefficientNames: names, fitted: f.fittedValues, residuals: f.residuals,
     forecast: (h, lev = [80, 95]) => {
@@ -402,9 +422,10 @@ export function tslm(y: readonly number[], options: { frequency?: number; trend?
       const mean = rows.map((r) => r0 + c0 * r.reduce((s, v, j) => s + v * fs.coefficients[j]!, 0));
       const se = rows.map((r) => c0 * Math.sqrt(s2 * (1 + r.reduce((s, v, i) => s + v * r.reduce((s2_, w, j) => s2_ + inv[i]![j]! * w, 0), 0))));
       const level = [...lev];
-      return { mean, ...intervals(mean, se, level, (l) => qt(0.5 + l / 200, n - k) as number), level };
+      return { mean, ...intervals(mean, se, level, (l) => qt(0.5 + l / 200, nObs - k) as number), level };
     },
-    warnings: fs.warnings.slice(),
+    // R's tslm fits by lm and gives no summary: summary.lm's warning of an essentially perfect fit is not R's here
+    warnings: fs.warnings.filter((w) => w !== "essentially perfect fit: summary may be unreliable"),
   });
 }
 

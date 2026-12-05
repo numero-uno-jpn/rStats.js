@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import {
   accuracy, acf, ar, arima, arima0, arimaSim, autoArima, forecastArima, forecastFromArima, kalmanForecast, predictArima, stlf, stlm, structTS, tsdiag, bizdays, croston, ets, forecastEts, holt, holtWinters, hw, predictHoltWinters, ses, thetaf, boxCoxLambda, boxTest, ccf, checkresiduals, cpgram, cvLm, decompose, diffinv, dmTest, easter, fft, fourier,
-  invBoxCox, kpssTest, meanf, monthdays, mstl, mvfft, naInterp, naive, ndiffs, nsdiffs, ocsbTest, pacf, runsTest, rwf, seasonaldummy, snaive,
+  invBoxCox, kpssTest, meanf, monthdays, mstl, mvfft, naInterp, naive, ndiffs, nsdiffs, ocsbTest, pacf, runsTest, rwf, seasonaldummy, snaive, forecast, tslm,
   specAr, specPgram, spectrum, stl, terasvirtaTest, tsCV, tsoutliers,
 } from "../src/entries/timeseries.js";
 import { setWarningHandler } from "../src/index.js";
@@ -422,6 +422,13 @@ describe("ARIMA and state space (p2j: experiments/fuzz1351-timeseries-{arima,kal
     expect(() => arima([20.1, NaN, 20.5], { seasonal: { order: [0, 1, 0], period: 2 } })).toThrow("too few non-missing observations");
     expect(arima([20.1, 20.5], { order: [0, 1, 0] }).nobs).toBe(1);
   });
+  it("arima takes the seasonal order as an array (the generated check of the nested options took it for an object: \"unknown option 'seasonal.0'\")", () => {
+    const a = arima(x, { order: [1, 0, 0], seasonal: [0, 1, 1], frequency: 4 });
+    const o = arima(x, { order: [1, 0, 0], seasonal: { order: [0, 1, 1] }, frequency: 4 });
+    expect(a.arma).toEqual([1, 0, 0, 1, 4, 0, 1]);
+    expect(a.coef).toEqual(o.coef);
+    expect(() => arima(x, { seasonal: { order: [0, 1, 1], perid: 4 } as never })).toThrow("unknown option 'seasonal.perid'");
+  });
   it("arima's arma has the period truncated (R's as.integer; frequency 0.5: 0)", () => {
     expect(arima(x, { order: [0, 0, 1], frequency: 0.5 }).arma[4]).toBe(0);
   });
@@ -482,5 +489,112 @@ describe("forecast's ARIMA and STL (p2j: experiments/fuzz1351-timeseries-{fcarim
     expect(() => stlf(x, { frequency: 1 })).toThrow("y is not a seasonal ts object");
     expect(() => stlm(x, { frequency: 8 })).toThrow("series is not periodic or has less than two periods");
     expect(stlf(x.slice(0, 9), { frequency: 4, h: 2 }).mean.length).toBe(2);
+  });
+});
+
+describe("forecast of a short series and tslm (p2k: experiments/fuzz1351-timeseries-fcstl.json, check1351-p2k-forecast-short1.txt)", () => {
+  it("forecast of at most three values is meanf's, whatever the frequency (R: \"Mean\", NA limits for one observed value)", () => {
+    const f = forecast([20, 21.3, 19.6], { frequency: 12, h: 2 });
+    expect(f.method).toBe("Mean");
+    close(f.mean, [20.3, 20.3]);
+    // R: lower 18.364752, upper 22.235248 (80%)
+    expect(f.lower[0]![0]).toBeCloseTo(18.364752, 6);
+    expect(f.upper[0]![0]).toBeCloseTo(22.235248, 6);
+    const one = forecast([20], { h: 1 });
+    expect([one.method, one.mean[0], Number.isNaN(one.lower[0]![0]!)]).toEqual(["Mean", 20, true]);
+    expect(forecast([20, 21.3, 19.6, 22.1], { h: 1 }).method).toBe("ETS(A,N,N)");
+  });
+  it("tslm: season asked of a series that is not seasonal, or of one season, is R's error; frequency > 0", () => {
+    const y = [20.3, 21.1, 19.8, 20.6, 21.4, 20.2];
+    expect(() => tslm(y, { season: true })).toThrow("Non-seasonal data cannot be modelled using a seasonal factor");
+    expect(() => tslm(y, { frequency: 0 })).toThrow("'frequency' must be positive");
+    expect(tslm(y).coefficientNames).toEqual(["(Intercept)", "trend"]);
+    expect(() => tslm([9007], { frequency: 12 })).toThrow("contrasts can be applied only to factors with 2 or more levels");
+    expect(tslm([9007], { trend: false, season: false }).coefficients).toEqual([9007]);
+  });
+  it("tslm: the seasons without an observed value are dropped, the fitted values keep the missing ones (R's names season3..season5)", () => {
+    const m = tslm([1.9e-5, NaN, 2.1e-5, 2.6e-4, 2.2e-5], { frequency: 12, trend: false });
+    expect(m.coefficientNames).toEqual(["(Intercept)", "season3", "season4", "season5"]);
+    expect(m.fitted.length).toBe(5);
+    expect(Number.isNaN(m.fitted[1]!)).toBe(true);
+    expect(m.residuals.filter((v) => !Number.isNaN(v))).toEqual([0, 0, 0, 0]);
+  });
+  it("tslm: no summary warning (R's tslm gives none for an exact fit); a constant series has residuals exactly 0", () => {
+    const k = new Array<number>(8).fill(2.3219108581542972e295);
+    const m = tslm(k, { frequency: 4, trend: false, season: false });
+    expect(m.warnings).toEqual([]);
+    expect(m.residuals.every((v) => v === 0)).toBe(true);
+  });
+});
+
+describe("auto.arima's options, Box-Cox's lambda and stlm (p2k: experiments/check1351-p2k-*.txt, fuzz1351-timeseries-fcarima.json)", () => {
+  // the series of experiments/check1351-p2k-autoarima-probe1.R (40 values, frequency 4)
+  const z = [21.172, 22.517, 20.106, 18.873, 21.649, 22.778, 19.761, 18.299, 21.026, 23.006, 20.468, 18.652, 20.437, 22.381,
+    19.918, 17.716, 20.884, 22.663, 20.231, 18.988, 21.592, 23.389, 20.879, 19.204, 21.453, 22.512, 19.738, 18.477, 20.703,
+    22.893, 20.615, 18.882, 21.299, 23.172, 20.152, 18.517, 20.926, 22.718, 20.433, 19.011];
+  it("d and D: negative or in (0, 1) an error, a fraction above 1 truncated (R: d 1.5 fits d = 1 and warns); D ignored when not seasonal", () => {
+    expect(() => autoArima(z, { frequency: 4, d: -1 })).toThrow("'d' must not be negative");
+    expect(() => autoArima(z, { frequency: 4, d: 0.5 })).toThrow("bad value for 'lag' or 'differences'");
+    expect(() => autoArima(z, { frequency: 4, D: 0.5 })).toThrow("bad value for 'lag' or 'differences'");
+    expect(() => autoArima(z, { frequency: 4, D: -1 })).toThrow("'D' must not be negative");
+    const f = autoArima(z, { frequency: 4, d: 1.5 });
+    expect(f.arma.slice(5)).toEqual([1, 1]);
+    expect(f.warnings).toContain("Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.");
+    expect(autoArima(z, { frequency: 4, D: 2.5 }).warnings).toEqual(["Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference."]);
+    expect(autoArima(z, { D: 0.5 }).arma).toEqual(autoArima(z).arma);
+  });
+  it("negative maximum orders are 0 (as R's), a negative nmodels R's error, alpha limited with ndiffs' warnings", () => {
+    expect(autoArima(z, { frequency: 4, maxSeasonalP: -1 }).arma).toEqual([0, 1, 0, 0, 4, 0, 1]);
+    expect(autoArima(z, { frequency: 4, maxQ: -1 }).arma).toEqual(autoArima(z, { frequency: 4, maxQ: 0 }).arma);
+    expect(() => autoArima(z, { frequency: 4, nmodels: -1 })).toThrow("invalid 'nrow' value (< 0)");
+    expect(autoArima(z, { frequency: 4, alpha: 0 }).warnings).toEqual(["Specified alpha value is less than the minimum, setting alpha=0.01"]);
+    expect(autoArima(z, { frequency: 4, alpha: 2 }).warnings).toEqual(["Specified alpha value is larger than the maximum, setting alpha=0.1"]);
+  });
+  it("regressors whose differenced series has no complete observation: R's lm error", () => {
+    expect(() => autoArima([20.1, NaN, 20.5, 21.2], { d: 2, xreg: [[0.25, 0.5, 0.75, 1]] })).toThrow("0 (non-NA) cases");
+  });
+  it("lambda \"auto\" of Arima and auto.arima: Guerrero's lambda on [-0.9, 2] (R -0.8999268; BoxCox.lambda's default -0.9999242)", () => {
+  const x = [1.7444610595703127e-05, 2.6007652282714845e-05, 2.0194053649902344e-05, 1.8210411071777343e-05,
+    1.6440391540527344e-05, 2.654552459716797e-05, 2.266216278076172e-05, 0.00068658161163330077,
+    1.7560958862304689e-05, 1.2740135192871094e-05, 1.3548851013183594e-05, 1.632976531982422e-05,
+    1.5443801879882812e-05, 1.4635086059570313e-05, 1.2957572937011719e-05, 2.5466918945312501e-05,
+    2.2603988647460939e-05, 2.0664215087890624e-05, 2.8768539428710938e-05, 2.4993896484374998e-05,
+    2.4925231933593749e-05, 1.9383430480957031e-05, 2.0496368408203126e-05, 2.175617218017578e-05,
+    2.1937370300292969e-05, 1.6549110412597658e-05];
+    expect(boxCoxLambda(x, { frequency: 4 })).toBeCloseTo(-0.9999242, 6);
+    expect(forecastArima(x, { frequency: 4, order: [1, 0, 0], lambda: "auto" }).lambda).toBeCloseTo(-0.8999268, 6);
+    expect(autoArima(x, { frequency: 4, lambda: "auto" }).lambda).toBeCloseTo(-0.8999268, 6);
+  });
+  it("boxCoxLambda of data not strictly positive searches from 0 (R 4.102259e-05 with any lower bound up to 0, R's warning)", () => {
+  const y = [2.09808349609375e-05, -5.7220458984375e-06, -0, 1.9073486328125e-06, 7.62939453125e-06,
+    1.1444091796875e-05, 9.5367431640625e-06, 1.33514404296875e-05, 1.52587890625e-05, 1.52587890625e-05,
+    3.814697265625e-06, 7.62939453125e-06, 9.5367431640625e-06, 9.5367431640625e-06, 7.62939453125e-06,
+    5.7220458984375e-06, 7.62939453125e-06, 9.5367431640625e-06, 9.5367431640625e-06, 1.1444091796875e-05,
+    2.86102294921875e-05, 2.47955322265625e-05, 3.4332275390625e-05, 3.4332275390625e-05, 3.62396240234375e-05,
+    3.4332275390625e-05, 3.0517578125e-05, 2.86102294921875e-05, 2.86102294921875e-05, 1.71661376953125e-05,
+    1.71661376953125e-05, 1.33514404296875e-05, 1.71661376953125e-05, 1.71661376953125e-05, 1.71661376953125e-05,
+    1.9073486328125e-05, 2.288818359375e-05, 3.0517578125e-05, 3.0517578125e-05, 3.0517578125e-05, 3.0517578125e-05,
+    2.47955322265625e-05, 2.47955322265625e-05, 2.6702880859375e-05, 2.47955322265625e-05, 2.47955322265625e-05,
+    2.09808349609375e-05, 1.9073486328125e-05, 1.71661376953125e-05, 2.09808349609375e-05, 2.09808349609375e-05,
+    2.09808349609375e-05, 2.09808349609375e-05, 2.09808349609375e-05, 2.09808349609375e-05, 2.09808349609375e-05,
+    2.288818359375e-05, 0.0012474822998046874, 2.09808349609375e-05];
+    expect(boxCoxLambda(y)).toBeCloseTo(4.102259e-5, 10);
+    expect(boxCoxLambda(y, { lower: 0.5 })).toBeCloseTo(0.5000585, 6);
+    expect(autoArima(y, { lambda: "auto", stationary: true, maxP: 0, maxQ: 0 }).warnings).toContain("Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.");
+  });
+  it("stlm: the residuals are the model's on the Box-Cox scale; biasadj adjusts the fitted values by their variance (R, probe stlm-lambda1)", () => {
+    // R's ets fit of this series stops 2e-6 (relative) apart from rStats.js's, so the scales are checked exactly by
+    // their relations: R's residuals are BoxCox(y) - BoxCox(fitted) (0.0044510697, -0.051349332, 0.033359632: the
+    // Box-Cox scale, not y - fitted) and its biasadj fitted values the plain ones times 1 + var(residuals) (1 - lambda) /
+    // (2 (lambda w + 1)^2) (21.15152423 -> 21.15289922 with var 0.0054999605)
+    const y = z.slice(0, 24);
+    const s = stlm(y, { frequency: 4, lambda: 0.5 });
+    const bc = (v: number): number => (Math.sqrt(v) - 1) / 0.5;
+    close(s.residuals, y.map((v, i) => bc(v) - bc(s.fitted[i]!)), 1e-12);
+    expect(Math.max(...s.residuals.map(Math.abs))).toBeLessThan(0.2);
+    const b = stlm(y, { frequency: 4, lambda: 0.5, biasadj: true });
+    const mu = s.residuals.reduce((a, v) => a + v, 0) / 24;
+    const v = s.residuals.reduce((a, r) => a + (r - mu) ** 2, 0) / 23;
+    close(b.fitted, s.fitted.map((f) => f * (1 + (v * 0.5) / (2 * f))), 1e-12);
   });
 });

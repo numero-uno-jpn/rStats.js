@@ -65,7 +65,8 @@ export function invBoxCox(z: readonly number[], lambda: number, options: { biasa
 }
 
 /**
- * Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. A series of at most two
+ * Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. Guerrero's search of data
+ * that are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two
  * periods (missing values included) gives 1, as R's; `lower` above `upper` is an error (R's Guerrero search returns
  * a value there), as is a frequency of 0 or below.
  * Equivalent to `forecast::BoxCox.lambda()` in R.
@@ -105,11 +106,15 @@ export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero
     if (xa.some((v) => v <= 0)) reportWarnings("boxCoxLambda", ["Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data."]);
     const used = mu.map((v) => !(v <= 0));
     const cv = (lam: number): number => {
-      const r = sd.map((s, i) => s / mu[i]! ** (1 - lam)).filter((_, i) => used[i]); const mean = r.reduce((a, b) => a + b, 0) / r.length;
+      // a group with one observed value (no standard deviation) is left out, as R's (fuzz1351-timeseries-fcarima: -0.5893
+      // for 41 values with one missing, where the criterion was NaN and the search ended at the upper bound); without
+      // any group the criterion stays NaN
+      const r = sd.map((s, i) => s / mu[i]! ** (1 - lam)).filter((v, i) => used[i] && !Number.isNaN(v)); const mean = r.reduce((a, b) => a + b, 0) / r.length;
       const s2 = r.reduce((a, b) => a + (b - mean) ** 2, 0) / (r.length - 1);
       return Math.sqrt(s2) / mean;
     };
-    return optimize(cv, lower, upper).optimum;
+    // for data not strictly positive R searches from 0 up (lower raised to 0: experiments/check1351-p2k-lambda-nonpos1.txt)
+    return optimize(cv, xa.some((v) => v <= 0) ? Math.max(lower, 0) : lower, upper).optimum;
   }
   // the profile log-likelihood of lm on a trend (+ seasonal dummies), maximised on the grid seq(lower, upper, 0.05).
   // The transform x^lambda / lambda (log x at 0): the Box-Cox transform without its constant -1 / lambda, which the
@@ -156,7 +161,7 @@ export interface ForecastArimaOptions {
   includeDrift?: boolean;
   /** Include a constant: a mean without differencing, a drift with one difference; `false` drops both. */
   includeConstant?: boolean;
-  /** A Box-Cox lambda, or "auto" for {@link boxCoxLambda}. */
+  /** A Box-Cox lambda, or "auto" for {@link boxCoxLambda} between -0.9 and 2 (as R's). */
   lambda?: number | "auto";
   /** Adjust the back-transformed forecasts for bias (with `lambda`). Default `false`. */
   biasadj?: boolean;
@@ -186,7 +191,7 @@ export interface ForecastArimaResult extends ArimaResult {
   fitted: number[];
   /** The series on the original scale. */
   series: number[];
-  /** Whether a drift column was added (the last regressor). */
+  /** Whether a drift column was added (the first regressor, before the caller's, as R's). */
   drift: boolean;
 }
 
@@ -213,8 +218,10 @@ function forecastArimaCore(y: readonly number[], options: ForecastArimaOptions, 
   const frequency = options.frequency ?? 1;
   // forecast's Arima drops the seasonal order of a series of frequency 1 or below, without a warning
   // (experiments/fuzz1351-timeseries-fcarima.json: seasonal (0, 1, 1) at frequency 1 fits no sma1 and no difference)
-  const seasonal = frequency > 1 ? options.seasonal ?? [0, 0, 0] : [0, 0, 0];
-  const lambda = options.lambda === "auto" ? boxCoxLambda(y, { frequency }) : options.lambda ?? null;
+  const seasonal: readonly [number, number, number] = frequency > 1 ? options.seasonal ?? [0, 0, 0] : [0, 0, 0];
+  // "auto": Guerrero's lambda on [-0.9, 2], as R's Arima and auto.arima (BoxCox.lambda's default lower bound is -1:
+  // experiments/check1351-p2k-lambda-auto1.txt)
+  const lambda = options.lambda === "auto" ? boxCoxLambda(y, { frequency, lower: -0.9 }) : options.lambda ?? null;
   const z = lambda === null ? y.slice() : boxCox(y, lambda);
   const dd = order[1] + seasonal[1];
   let includeMean = options.includeMean ?? true; let drift = options.includeDrift ?? false;
@@ -224,7 +231,9 @@ function forecastArimaCore(y: readonly number[], options: ForecastArimaOptions, 
   if (dd > 1) drift = false;
   const n = y.length;
   const xreg = [...(options.xreg ?? []).map((c) => c.slice())]; const names = [...(options.xregNames ?? (xreg.length === 1 ? ["xreg"] : xreg.map((_, i) => `xreg${i + 1}`)))];
-  if (drift) { xreg.push(Array.from({ length: n }, (_, i) => i + 1)); names.push("drift"); }
+  // the drift is the first regressor, before the caller's (R's coefficients: drift, then the xreg columns;
+  // experiments/fuzz1351-timeseries-fcarima.json)
+  if (drift) { xreg.unshift(Array.from({ length: n }, (_, i) => i + 1)); names.unshift("drift"); }
   // far from unit scale, the fit of z / c (a power of two) as in arima, and forecast's sigma2 from its residuals, so
   // that the squares stay in range (1.20.0, log 104)
   const c0 = powerOfTwoScale(z); const c = Math.abs(Math.log2(c0)) > 200 ? c0 : 1;
@@ -286,7 +295,7 @@ export function forecastFromArima(fit: ForecastArimaResult, options: { h?: numbe
   if (!(h0 >= 1)) throw new RangeError("forecastFromArima: 'h' must be at least 1");
   const h = Math.floor(h0); const level = [...(options.level ?? [80, 95])];
   const newx = [...(options.xreg ?? []).map((c) => c.slice())];
-  if (fit.drift) newx.push(Array.from({ length: h }, (_, i) => fit.series.length + i + 1));
+  if (fit.drift) newx.unshift(Array.from({ length: h }, (_, i) => fit.series.length + i + 1));
   // a fit far from unit scale: from its standardised fit (forecast's sigma2 may be out of range as a square)
   const sc = scaledArima(fit);
   const p = sc

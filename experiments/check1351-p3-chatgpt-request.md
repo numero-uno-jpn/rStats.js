@@ -129,6 +129,10 @@ rel.tolerance が既定のときは一致します。
 
 (1.35.1 P2、p2i が追加。版は forecast 9.0.2。R の値は `experiments/fuzz1351-timeseries-fcutil.json` の largeN のケース)
 
+**解決済み (p2k、送らない)**: 正でない値を含むデータでは R は探索の下限を 0 に上げていました (下限 -1・-0.9・0 で同じ 4.102259e-05:
+`experiments/check1351-p2k-lambda-nonpos1.txt`)。rStats.js も下限を 0 に上げると largeN のケースは R と一致しました (1e-5 の差は探索区間の
+違いによる最適化の止まり方でした)。
+
 10000 値の系列 (頻度 4、値の 8362 個が負) に `BoxCox.lambda(x, method = "guerrero")` を当てると、R は警告 "Guerrero's method for
 selecting a Box-Cox parameter (lambda) is given for strictly positive data." を出して 1.0584858 を返します。私たちは、季節の長さの群ごとに
 平均と標準偏差を取り、平均が 0 以下の群を除いて「標準偏差 / 平均^(1 − λ)」の変動係数を最小にする λ を探し、1.0584951 になります
