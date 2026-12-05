@@ -1,0 +1,7 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-multivariate-cmdscale.R (1.35.1, the small remnants of session 55: cmdscale of /multivariate on its options k, add and xRet, which only the real data of fuzz135-realdata reached before). The axes act on a data matrix whose Euclidean distances are scaled; form (the distances as R's dist or as a square matrix) is an extra factor of the input.",
+ "seeds": [1351011, 1351012, 1351013],
+ "functions": {
+  "cmdscale": {"export": "cmdscale", "factors": ["k", "add", "xRet", "form", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "r": {"xRet": "x.ret"}, "extra": {"form": ["default", "matrix"]}}
+ }
+}

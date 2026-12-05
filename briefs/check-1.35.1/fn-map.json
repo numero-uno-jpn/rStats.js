@@ -236,10 +236,15 @@
     "summary.clmm": { "export": "clmmSummary", "also": ["clmm"] },
     "vcov.clmm": { "export": "clmmVcov", "also": ["clmm"] },
     "anova.clmm": { "export": "clmmAnova", "also": ["clmm"] },
-    "coxme": { "export": "coxme", "options": { "control.iter.max": "control.iterMax" } },
+    "coxme": { "export": "coxme", "options": { "control.iter.max": "iterMax" } },
     "predict.coxme": { "export": "coxmePredict", "also": ["coxme"] },
     "anova.coxme": { "export": "coxmeAnova", "also": ["coxme"] },
     "vcovAdj": { "export": "kenwardRoger", "also": ["lmer"] },
-    "emmprep": { "export": "emmprep", "also": ["rma", "emmeans", "emmSummary"] }
+    "emmprep": { "export": "emmprep", "also": ["rma", "emmeans", "emmSummary"] },
+    "BTabilities": { "export": "btAbilities", "also": ["btm"], "options": { "player1": "btm/player1", "player2": "btm/player2", "outcome": "btm/outcome", "formula": "btm/formula", "refcat": "btm/refcat", "link": "btm/link", "levels": "btm/levels", "predictors": "btm/predictors", "contestCovariates": "btm/contestCovariates" } },
+    "qvcalc": { "export": "qvcalc", "also": ["btAbilities", "btm"], "options": { "player1": "btm/player1", "player2": "btm/player2", "outcome": "btm/outcome", "formula": "btm/formula", "refcat": "btm/refcat", "link": "btm/link", "levels": "btm/levels", "predictors": "btm/predictors", "contestCovariates": "btm/contestCovariates" } },
+    "worstErrors": { "export": "worstErrors", "also": ["qvcalc", "btAbilities", "btm"], "options": { "player1": "btm/player1", "player2": "btm/player2", "outcome": "btm/outcome", "formula": "btm/formula", "refcat": "btm/refcat", "link": "btm/link", "levels": "btm/levels", "predictors": "btm/predictors", "contestCovariates": "btm/contestCovariates" } },
+    "metareg": { "export": "metareg", "also": ["metagen"], "options": { "methodTau": "metagen/methodTau" } },
+    "baujat": { "export": "baujat", "also": ["metagen"], "options": { "methodTau": "metagen/methodTau" } }
   }
 }
