@@ -1,6 +1,7 @@
 // extractAIC, drop1, add1, step and MASS's stepAIC of lm and glm fits on covering arrays of their options and the input
 // axes (1.35.1 P3v, the tests area's group B, briefs/check-1.35.1.ja.md; experiments/fuzz1351-tests-Bsel.R, the arrays
-// briefs/check-1.35.1/arrays/fuzz1351-tests-Bsel.json). See test/helpers/fuzz.ts.
+// briefs/check-1.35.1/arrays/fuzz1351-tests-Bsel.json; sorted in experiments/check1351-bsel-log.md). See
+// test/helpers/fuzz.ts.
 import { describe, expect, it } from "vitest";
 import { glm } from "../src/models/glm.js";
 import { lm } from "../src/models/lm.js";
@@ -27,37 +28,79 @@ function options(o: Any): Any {
   if (lower !== undefined || upper !== undefined) out.scope = { ...(lower === undefined ? {} : { lower }), ...(upper === undefined ? {} : { upper }) };
   return out;
 }
-const table = (t: AddDropTable): Any => ({
+/**
+ * R records the warnings of the whole call, the start glm fit's first (each once); an lm fit's own warnings are those
+ * of its summary (rStats.js's lm), which R's lm() does not give
+ */
+const withFit = (fit: Any, w: readonly string[]): string[] => [...new Set([...(fit.family === undefined ? [] : fit.warnings), ...w])];
+const table = (fit: Any, t: AddDropTable): Any => ({
   term: t.term, df: t.df, deviance: t.deviance, aic: t.aic,
   ...(t.sumOfSq === undefined ? {} : { sumOfSq: t.sumOfSq }),
   ...(t.statistic === undefined ? {} : { statistic: t.statistic, pValue: t.pValue }),
-  warnings: t.warnings,
+  warnings: withFit(fit, t.warnings),
 });
-const path = (s: StepResult): Any => ({
+const path = (fit: Any, s: StepResult): Any => ({
   ...s.anova,
   // (R's coef() keeps the aliased coefficients as NA)
   coef: s.fit.coefficients,
   coefNames: s.fit.coefNames,
-  warnings: s.warnings ?? [],
+  warnings: withFit(fit, s.warnings ?? []),
 });
 
 const CALLS: Record<string, FuzzCall> = {
-  extractAIC: { call: (i, o) => ({ value: extractAIC(fitOf(i, dataOf(i)), options(o)), warnings: [] }), keepStrings: true },
-  drop1: { call: (i, o) => { const d = dataOf(i); return table(drop1(fitOf(i, d), d, options(o))); }, keepStrings: true },
-  add1: { call: (i, o) => { const d = dataOf(i); return table(add1(fitOf(i, d), d, options(o))); }, keepStrings: true },
-  step: { call: (i, o) => { const d = dataOf(i); return path(step(fitOf(i, d), d, options(o))); }, keepStrings: true },
-  stepAIC: { call: (i, o) => { const d = dataOf(i); return path(stepAIC(fitOf(i, d), d, options(o))); }, keepStrings: true },
+  extractAIC: { call: (i, o) => { const f = fitOf(i, dataOf(i)); return { value: extractAIC(f, options(o)), warnings: withFit(f, []) }; }, keepStrings: true },
+  drop1: { call: (i, o) => { const d = dataOf(i); const f = fitOf(i, d); return table(f, drop1(f, d, options(o))); }, keepStrings: true },
+  add1: { call: (i, o) => { const d = dataOf(i); const f = fitOf(i, d); return table(f, add1(f, d, options(o))); }, keepStrings: true },
+  step: { call: (i, o) => { const d = dataOf(i); const f = fitOf(i, d); return path(f, step(f, d, options(o))); }, keepStrings: true },
+  stepAIC: { call: (i, o) => { const d = dataOf(i); const f = fitOf(i, d); return path(f, stepAIC(f, d, options(o))); }, keepStrings: true },
 };
 
-const KNOWN: KnownFuzz[] = [];
+// ---- the checks of the known differences ----
+const finite = (v: unknown): number[] => nums(v).filter((t) => !Number.isNaN(t));
+const constant = (v: readonly number[]): boolean => v.length > 0 && v.every((t) => t === v[0]);
+/** Whether the squares of a sample's deviations overflow or underflow in doubles (D0275) */
+function squaresOut(v: readonly number[]): boolean {
+  if (v.length < 2) return false;
+  const m = v.reduce((a, b) => a + b, 0) / v.length;
+  if (!Number.isFinite(m)) return true;
+  return v.some((t) => !Number.isFinite((t - m) ** 2) || (t !== m && (t - m) ** 2 < 2 ** -1022));
+}
+/** The variable the axes were applied to: lm's response, glm's covariate x1 */
+const axisVar = (c: FuzzCase): number[] => finite(c.input.model === "lm" ? c.input.data.y : c.input.data.x1);
+const jsOf = (c: FuzzCase): Any => CALLS[c.fn]!.call(c.input, c.opts);
+const safe = (g: (c: FuzzCase) => boolean) => (c: FuzzCase): boolean => {
+  try {
+    return g(c);
+  } catch {
+    return false;
+  }
+};
+const SEPARATION = /fitted probabilities numerically 0 or 1|algorithm did not converge|fitted rates numerically 0/;
+/** lm on an exact fit: rStats.js's start fit has a residual sum of squares at rounding level (or a constant response) */
+const exactLm = (c: FuzzCase): boolean => {
+  if (c.input.model !== "lm") return false;
+  const y = finite(c.input.data.y);
+  const f = fitOf(c.input, dataOf(c.input));
+  return constant(y) || f.rss <= 1e-24 * y.reduce((a, t) => a + t * t, 0);
+};
+/** rStats.js's warnings beyond R's are only its separation warning (D0104), the rest equal */
+const onlySeparationWarning = (c: FuzzCase): boolean => {
+  const w = (jsOf(c).warnings ?? []) as string[];
+  const extra = w.filter((m) => !c.r.warnings.includes(m));
+  return extra.length > 0 && extra.every((m) => /still changing at convergence/.test(m)) && c.r.warnings.every((m) => w.includes(m));
+};
 
-// Recorded, not yet sorted (1.35.1 P3v ran out of its share; briefs/check-1.35.1/p3v-done.ja.md section 6): 89 kinds,
-// among them R's use of scale as the dispersion of glm fits in add1/drop1/step (rStats.js ignores it), scale < 0 (an
-// error here), steps in (0, 1) (R makes no move), "LRT" for lm (R's error), the glm.fit warnings of the start fit, and
-// the known kinds of the other groups (squares out of the doubles, exact fits, separation). The test is skipped until
-// they are sorted.
+const KNOWN: KnownFuzz[] = Object.keys(CALLS).flatMap((fn): KnownFuzz[] => [
+  { fn, when: (c) => nums(c.opts.scale)[0]! < 0, reason: "NEW-Bsel-1 (deliberate): a negative scale is an error in rStats.js; R ignores it for lm (the AIC, not Cp) and for extractAIC of a glm, and divides the changes of deviance of glm tables by it (check: scale < 0)" },
+  { fn, when: (c) => squaresOut(axisVar(c)), reason: "D0275: data around 1e±150 and beyond: R's sums of squares overflow or underflow (an AIC of Inf, coefficients at the limit); rStats.js scales (check: the squares of the varied variable's deviations leave the doubles)" },
+  { fn, when: exactLm, reason: "D0975: an exact lm fit (a constant response, or the residual sum of squares at rounding level): the AIC is the log of rounding residue, -Inf in one and finite in the other (R's step stops with \"AIC is -infinity\") (check: rStats.js's rss at rounding level or y constant)" },
+  { fn, when: (c) => c.input.model !== "lm" && c.r.warnings.some((w) => SEPARATION.test(w)), reason: "D0517: separation or no convergence (R's glm.fit warning): the estimates are where the iterations stopped, so the deviances, AIC and the moves of step differ in the last digits or by a move (check: R's glm.fit warning)" },
+  { fn, when: onlySeparationWarning, reason: "D0104: separated data: rStats.js warns that the linear predictor was still changing at convergence; R converges without that warning (check: rStats.js's extra warning is only that one)" },
+  ...(fn === "drop1" || fn === "add1" ? [{ fn, when: (c: FuzzCase) => c.input.model === "lm" && c.opts.test === "LRT" && c.r.error !== undefined, reason: "NEW-Bsel-2 (deliberate): test \"LRT\" for an lm fit: rStats.js takes it as \"Chisq\" (as for glm); R's drop1 and add1 for lm accept only \"none\", \"Chisq\" and \"F\" (check: an lm fit, LRT, R's error)" }] : []),
+]).map((k) => ({ ...k, when: safe(k.when) }));
+
 describe("fuzz1351-tests-Bsel: model selection on covering arrays", () => {
-  it.skip("matches R except the known differences", () => {
+  it("matches R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     expect(Object.keys(counts).sort()).toEqual(Object.keys(CALLS).sort());
   });

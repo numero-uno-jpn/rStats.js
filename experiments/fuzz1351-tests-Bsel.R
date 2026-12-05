@@ -346,7 +346,8 @@ tab_out <- function(t) {
 path_out <- function(s) {
   a <- s$anova
   list(step = I(as.character(a$Step)), df = num(a$Df), deviance = num(a$Deviance), residDf = num(a[["Resid. Df"]]),
-    residDeviance = num(a[["Resid. Dev"]]), aic = num(a$AIC), coef = num(coef(s)), coefNames = I(names(coef(s))))
+    # (R names the column Cp for lm with scale > 0 once a move is made: experiments/check1351-bsel-probe4.R)
+    residDeviance = num(a[["Resid. Dev"]]), aic = num(if (is.null(a$AIC)) a$Cp else a$AIC), coef = num(coef(s)), coefNames = I(names(coef(s))))
 }
 SCOPE <- "~ x1 + x2 + x3 + f"
 make_sel <- function(fn) function(row) {

@@ -3055,6 +3055,30 @@
         "@optionsCombined": "no"
       },
       "reason": "covariateNames name the columns of covariates, so they come with covariates given (two options; 1.35.1 P3w, experiments/fuzz1351-tests-Crmst.R)"
+    },
+    {
+      "fn": "add1",
+      "levels": {
+        "scale": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "add1 requires scope (R: \"no terms in scope for adding to object\"), so every other option comes with it: two options at least, @optionsCombined is always yes (1.35.1 P3, experiments/fuzz1351-tests-Bsel.R)"
+    },
+    {
+      "fn": "add1",
+      "levels": {
+        "test": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "add1 requires scope (R: \"no terms in scope for adding to object\"), so every other option comes with it: two options at least, @optionsCombined is always yes (1.35.1 P3, experiments/fuzz1351-tests-Bsel.R)"
+    },
+    {
+      "fn": "add1",
+      "levels": {
+        "k": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "add1 requires scope (R: \"no terms in scope for adding to object\"), so every other option comes with it: two options at least, @optionsCombined is always yes (1.35.1 P3, experiments/fuzz1351-tests-Bsel.R)"
     }
   ]
 }
