@@ -1310,7 +1310,10 @@ export function seSpPPVNPV(cutpoint: number, time: readonly number[], delta: rea
  * @category Survival analysis
  */
 export interface TimeROCAucCurveOptions extends TimeROCConfintOptions {
-  /** With competing risks, the definition of the controls: 1 (default) or 2. */
+  /**
+   * With competing risks, the definition of the controls: 1 or 2 (default, as R's `plotAUCcurve` and `plotAUCcurveDiff`;
+   * 1 until 1.35.0).
+   */
   fp?: 1 | 2;
 }
 
@@ -1349,7 +1352,7 @@ export interface TimeROCAucCurveResult {
  */
 export function timeROCAucCurve(fit: TimeROCResult, options: TimeROCAucCurveOptions = {}): TimeROCAucCurveResult {
   checkOptions(options, TIME_ROCAUC_CURVE_KEYS, "timeROCAucCurve"); // generated: option-keys.mjs
-  const which = options.fp ?? 1;
+  const which = options.fp ?? 2;
   if (which !== 1 && which !== 2) throw new RangeError("'fp' must be 1 or 2");
   const level = options.level ?? 0.95;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be in (0, 1)");
@@ -1396,7 +1399,7 @@ export interface TimeROCAucDiffResult {
  */
 export function timeROCAucDiff(x: TimeROCResult, y: TimeROCResult, options: Omit<TimeROCAucCurveOptions, "nSim"> = {}): TimeROCAucDiffResult {
   checkOptions(options, TIME_ROCAUC_DIFF_KEYS, "timeROCAucDiff"); // generated: option-keys.mjs
-  const which = options.fp ?? 1;
+  const which = options.fp ?? 2;
   if (which !== 1 && which !== 2) throw new RangeError("'fp' must be 1 or 2");
   const level = options.level ?? 0.95;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be in (0, 1)");

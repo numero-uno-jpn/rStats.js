@@ -287,6 +287,8 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
   if (prev === undefined) {
     // first call: one interval per subject
     if (new Set(id1.map(key)).size !== n1) throw new RangeError("the first call to tmerge needs one row per subject in data1");
+    // a start without a stop: R's error (1.35.1 P3u, experiments/fuzz1351-tests-Csurv.json)
+    if (options.tstart !== undefined && options.tstop === undefined) throw new RangeError("argument \"tstop\" is missing, with no default");
     const starts = options.tstart === undefined ? new Array<number>(n1).fill(0) : colOf(data1, options.tstart).map(Number);
     let stops: number[];
     if (options.tstop !== undefined) stops = colOf(data1, options.tstop).map(Number);

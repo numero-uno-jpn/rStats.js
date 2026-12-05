@@ -167,3 +167,30 @@ x1 = n1 = 10000000、x2 = 9222、n2 = 100000、conf.level = 0.5 で、R の下�
 知りたいこと:
 - x1 = n1 (または x2 = 0 など境界) のとき、DescTools は区間の端をどう求めるか (境界での特別な扱い、探す範囲、刻み、止め方)。
 - 区間の端で 0/0 になる統計量をどう計算しているか。
+
+## 項目 11: pROC の power.roc.test で、2 本の曲線と method = "bootstrap" (UNRESOLVED/NEW-Croc-1、P3u)
+
+`power.roc.test(r1, r2, method = "bootstrap", boot.n = 50)` (r1・r2 は同じ応答の 2 つの予測変数の `roc`) が、どの例でも power が NaN
+になり、警告 "NaNs produced" (sqrt の中が負) が出ます。直後の乱数は `var(r1, method = "bootstrap", boot.n = 50)` を 1 回だけ実行した
+ときと同じで、ブートストラップを 1 回分しか引いていないように見えます。次を言葉と数式で教えてください。
+(1) この形で、帰無仮説と対立仮説の下の分散 (v0・va) を何から作るか (var と cov をそれぞれ何回、どの順に、どの引数で求めるか)。
+(2) どの量が負になりうるか。部分 AUC (`partial.auc` を曲線に与えたとき) で何が変わるか。読んだ版 (私たちは pROC 1.19.1)。
+
+## 項目 12: pROC の power.roc.test にリストを与え、FPR11・FPR12・FPR21・FPR22 の一部だけを与えたとき (UNRESOLVED-Croc-2、P3u)
+
+ヘルプには「部分 AUC には 4 つすべてを与える」とあります。一部だけ (例: FPR21 だけ、FPR11 と FPR22 だけ) のとき、各曲線の部分領域の
+上限・下限を何とみなすか (与えなかった方を 0 か 1 にするのか、その曲線を全体の AUC にするのか、もう一方の曲線の値を使うのか)。
+13 例で、「欠けた上限 1・下限 0」「4 つそろわなければ両方とも全体」「曲線ごとに 2 つそろえば部分」のどれでも説明できませんでした。
+
+## 項目 13: pROC の cov(roc1, roc2, method = "obuchowski") が部分 AUC で NaN になる条件 (UNRESOLVED-Croc-3、P3u)
+
+同じ応答の 2 曲線に `partial.auc = c(0.8, 1)` (特異度、補正あり・なし) を与えると、var(method = "obuchowski") は値を返すのに
+cov は NaN でした (全体の AUC の cov は値を返す)。部分 AUC の共分散の式と、NaN になる条件を教えてください。
+
+## 項目 14: timeROC の weighting = "aalen" (と "cox") の重み、マーカーの尺度が極端なとき (UNRESOLVED-Ctd-1、P3u)
+
+`timeROC(T, delta, marker, other_markers = as.matrix(other), cause = 1, weighting = "aalen", times = c(3, 5, 7))` で、マーカーが
+1e-300 程度だと、CumulativeIncidence は重みつきの値に近いのに survProb が「時点を超えた人の単純な割合」になり、マーカーを 1e300 倍して
+1 程度に戻すと値が変わりました (Aalen の加法モデルは共変量の尺度に依らないはずです)。次を教えてください。
+(1) Aalen の重み (打ち切りの確率) を、どのモデルをどの共変量 (marker と other_markers) で当てはめ、各人のどの時点で評価して作るか。
+(2) survProb と CumulativeIncidence をその重みからどう作るか。(3) 当てはめが失敗・特異のとき重みを何にするか。読んだ版 (timeROC 0.4.1)。
