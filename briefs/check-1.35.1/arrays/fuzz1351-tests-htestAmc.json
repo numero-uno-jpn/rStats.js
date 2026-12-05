@@ -1,0 +1,321 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestAmc.R (1.35.1 P3n, the tests area group A): the multiple comparisons of PMCMRplus (the Kruskal-Wallis family, Dunnett, Tukey, Games-Howell, Tamhane, Scheffe, Williams and Shirley-Williams; the Friedman family and Page are in fuzz1351-tests-htestAfrd), dunn.test, the Dunnett contrasts of multcomp (glht.Dunnett), the ScheffeTest of DescTools (contrasts given or not) and p.adjust, on the options and the input axes (one-way data: 3 to 5 groups;).",
+  "seeds": [
+    1351041,
+    1351042,
+    1351043,
+    1351044
+  ],
+  "functions": {
+    "dscfAllPairsTest": {
+      "export": "dscfAllPairsTest",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "dunnettTest": {
+      "export": "dunnettTest",
+      "factors": [
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "gamesHowellTest": {
+      "export": "gamesHowellTest",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "kwAllPairsConoverTest": {
+      "export": "kwAllPairsConoverTest",
+      "factors": [
+        "pAdjustMethod",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "pAdjustMethod": "p.adjust.method"
+      }
+    },
+    "kwAllPairsDunnTest": {
+      "export": "kwAllPairsDunnTest",
+      "factors": [
+        "pAdjustMethod",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "pAdjustMethod": "p.adjust.method"
+      }
+    },
+    "kwAllPairsNemenyiTest": {
+      "export": "kwAllPairsNemenyiTest",
+      "factors": [
+        "dist",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "kwManyOneConoverTest": {
+      "export": "kwManyOneConoverTest",
+      "factors": [
+        "alternative",
+        "pAdjustMethod",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "pAdjustMethod": "p.adjust.method"
+      }
+    },
+    "kwManyOneDunnTest": {
+      "export": "kwManyOneDunnTest",
+      "factors": [
+        "pAdjustMethod",
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "pAdjustMethod": "p.adjust.method"
+      }
+    },
+    "manyOneUTest": {
+      "export": "manyOneUTest",
+      "factors": [
+        "pAdjustMethod",
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "pAdjustMethod": "p.adjust.method"
+      }
+    },
+    "scheffeTest": {
+      "export": "scheffeTest",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "shirleyWilliamsTest": {
+      "export": "shirleyWilliamsTest",
+      "factors": [
+        "alternative",
+        "method",
+        "nperm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "tamhaneT2Test": {
+      "export": "tamhaneT2Test",
+      "factors": [
+        "welch",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "tukeyTest": {
+      "export": "tukeyTest",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "williamsTest": {
+      "export": "williamsTest",
+      "factors": [
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "dunn.test": {
+      "export": "dunnTest",
+      "factors": [
+        "method",
+        "altp",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "glht.Dunnett": {
+      "export": "glhtDunnett",
+      "factors": [
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "ScheffeTest": {
+      "export": "scheffePostHoc",
+      "factors": [
+        "contrasts",
+        "confLevel",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "confLevel": "conf.level"
+      },
+      "custom": [
+        "contrasts"
+      ]
+    },
+    "p.adjust": {
+      "export": "pAdjust",
+      "factors": [
+        "method",
+        "n",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleTiny",
+        "@outlier"
+      ]
+    }
+  }
+}

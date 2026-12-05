@@ -163,6 +163,18 @@
       "key": "family.family",
       "value": "quasipoisson",
       "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=quasipoisson) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "grubbsTest",
+      "key": "type",
+      "value": "11",
+      "reason": "rStats.js has Grubbs' type 10 only (type 11 and 20 are a RangeError, documented in GrubbsTestOptions): nothing to compare with R's two-outlier tests; type 10 and the default are compared (1.35.1 P3n, experiments/fuzz1351-tests-htestAnorm.R)"
+    },
+    {
+      "fn": "grubbsTest",
+      "key": "type",
+      "value": "20",
+      "reason": "rStats.js has Grubbs' type 10 only (type 11 and 20 are a RangeError, documented in GrubbsTestOptions): nothing to compare with R's two-outlier tests; type 10 and the default are compared (1.35.1 P3n, experiments/fuzz1351-tests-htestAnorm.R)"
     }
   ],
   "axes": [
@@ -852,6 +864,219 @@
         "@optionsCombined": "*"
       },
       "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "icc",
+      "levels": {
+        "model": "oneway",
+        "type": "agreement",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "icc",
+      "levels": {
+        "model": "oneway",
+        "type": "consistency",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "icc",
+      "levels": {
+        "model": "twoway",
+        "type": "consistency",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "icc",
+      "levels": {
+        "model": "twoway",
+        "type": "agreement",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "jonckheereTest",
+      "levels": {
+        "exact": "true",
+        "variant": "DescTools",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "jonckheereTest",
+      "levels": {
+        "exact": "false",
+        "variant": "DescTools",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "kwManyOneConoverTest",
+      "levels": {
+        "alternative": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "kwManyOneConoverTest",
+      "levels": {
+        "pAdjustMethod": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "kwManyOneDunnTest",
+      "levels": {
+        "pAdjustMethod": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "kwManyOneDunnTest",
+      "levels": {
+        "alternative": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "manyOneUTest",
+      "levels": {
+        "pAdjustMethod": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "manyOneUTest",
+      "levels": {
+        "alternative": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "dunnTest",
+      "levels": {
+        "method": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "dunnTest",
+      "levels": {
+        "altp": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "scheffePostHoc",
+      "levels": {
+        "contrasts": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "scheffePostHoc",
+      "levels": {
+        "confLevel": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "pAdjust",
+      "levels": {
+        "method": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "pAdjust",
+      "levels": {
+        "n": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "greater",
+        "method": "boot",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "greater",
+        "method": "look-up",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "less",
+        "method": "boot",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "less",
+        "method": "look-up",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "two.sided",
+        "method": "boot",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "two.sided",
+        "method": "look-up",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "default",
+        "method": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: with alternative and method at their defaults only nperm can be given, one option (1.35.1 P3n)"
     }
   ]
 }

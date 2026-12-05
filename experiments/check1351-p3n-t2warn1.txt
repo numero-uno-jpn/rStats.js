@@ -1,0 +1,29 @@
+equal sizes 6, sds 1 1 k:
+ k 1 FALSE 
+ k 1.2 FALSE 
+ k 1.4 FALSE 
+ k 1.5 FALSE 
+ k 1.6 FALSE 
+ k 1.8 FALSE 
+ k 2 FALSE 
+ k 2.5 FALSE 
+ k 3 FALSE 
+ k 5 FALSE 
+ k 10 FALSE 
+equal sds, sizes 6 6 m:
+ m 2 TRUE 
+ m 3 TRUE 
+ m 4 TRUE 
+ m 5 FALSE 
+ m 7 FALSE 
+ m 8 FALSE 
+ m 9 TRUE 
+ m 10 TRUE 
+ m 12 TRUE 
+ m 15 TRUE 
+ m 20 TRUE 
+se balance: sizes 6 6 24 with sds 1 1 2 (se equal): FALSE 
+sizes 4 4 with sds 1 k (two groups):
+ k 1.5 FALSE 
+ k 2 FALSE 
+ k 3 FALSE 

@@ -56,8 +56,9 @@ export interface QccOptions {
   /** The chart. Without it an xbar chart, with qcc's warning "chart 'type' not specified, assuming "xbar"". */
   type?: QccType;
   /**
-   * The group sizes: one number for all groups or one per group. Required for `"p"`, `"np"` and `"u"`; for a matrix
-   * the sizes are the numbers of non-missing values of the rows.
+   * The group sizes: one number for all groups or one per group. Required for `"p"`, `"np"` and `"u"`. For a matrix
+   * they default to the numbers of non-missing values of the rows; sizes given there are used in their place in the
+   * center, the standard deviation and the limits (the statistics are those of the rows' values), as qcc does.
    */
   sizes?: number | readonly number[];
   /** The center (target) of the statistic; estimated from the data when not given. */
@@ -71,7 +72,10 @@ export interface QccOptions {
   limits?: readonly [number, number];
   /** Further groups charted with the center, standard deviation and limits of `data` (qcc's `newdata`). */
   newdata?: QccData;
-  /** The sizes of the groups of `newdata` (default: as `sizes` when that is one number). */
+  /**
+   * The sizes of the groups of `newdata` (default: as `sizes` when that is one number; for a matrix the numbers of
+   * non-missing values of its rows).
+   */
   newsizes?: number | readonly number[];
   /** Labels of the groups (and of the groups of `newdata`, `newlabels`). */
   labels?: readonly string[];
@@ -119,7 +123,7 @@ export interface QccResult {
   statistics: number[];
   /** The group sizes. */
   sizes: number[];
-  /** The center: one number, or one per group for an np chart with unequal sizes. */
+  /** The center: one number, or one per group for an np chart with unequal sizes and no center given. */
   center: number | number[];
   /** The process standard deviation (one per group for an np chart with unequal sizes). */
   stdDev: number | number[];
@@ -194,6 +198,15 @@ function sizesOf(given: number | readonly number[] | undefined, count: number, w
   return [...given];
 }
 
+/**
+ * Sizes given with a matrix must be counts (positive integers): qcc reads d2, d3 and c4 at other values as NA or at
+ * their integer part (1.35.1 P3n, NEW-qcc-5)
+ */
+function countsOf(sizes: number[] | undefined, what: string): number[] | undefined {
+  if (sizes !== undefined && sizes.some((n) => !(Number.isInteger(n) && n >= 1))) throw new RangeError(`${what} must be positive integers`);
+  return sizes;
+}
+
 const range = (g: readonly number[]): number => (g.length === 0 ? NaN : Math.max(...g) - Math.min(...g));
 const sdGroup = (g: readonly number[]): number => (g.length > 1 ? sdOf(g) : NaN);
 
@@ -217,9 +230,11 @@ const weighted = (x: readonly number[], w: readonly number[]): number => {
   return Number.isFinite(r) ? m + r : m;
 };
 
-/** The grouped-data estimates of sigma (SAS/QC's definitions, named in qcc's help of sd.xbar) */
-function groupedStdDev(method: QccStdDevMethod, groups: readonly number[][]): number {
-  const n = groups.map((g) => g.length);
+/**
+ * The grouped-data estimates of sigma (SAS/QC's definitions, named in qcc's help of sd.xbar), at the group sizes `n`
+ * (the rows' numbers of values, or the sizes given)
+ */
+function groupedStdDev(method: QccStdDevMethod, groups: readonly number[][], n: readonly number[]): number {
   switch (method) {
     case "UWAVE-R": return meanOf(groups.map((g, i) => range(g) / d2(n[i]!)));
     case "MVLUE-R": {
@@ -289,7 +304,7 @@ function centerAndSd(type: QccType, stats: readonly number[], groups: readonly n
         method = type === "S" ? "UWAVE-SD" : type === "xbar" && sizes.some((n) => n > 25) ? "RMSDF" : "UWAVE-R";
       }
       if (method !== null && sizes.some((n) => n < 2)) throw new RangeError("group sizes must be larger than one");
-      const sd = typeof given === "number" ? given : groupedStdDev(method!, groups);
+      const sd = typeof given === "number" ? given : groupedStdDev(method!, groups, sizes);
       const center = options.center ?? weighted(stats, sizes);
       return { center, sd, method };
     }
@@ -335,6 +350,22 @@ function centerAndSd(type: QccType, stats: readonly number[], groups: readonly n
 }
 
 const at = (v: number | number[], i: number): number => (typeof v === "number" ? v : v[i]!);
+
+/** The limits of an np chart about a center c at the proportion p, one pair per size */
+function npLimitsAt(c: number, p: number, sizes: readonly number[], nsigmas: number, conf: number | null): { lcl: number[]; ucl: number[] } {
+  const lcl: number[] = [], ucl: number[] = [];
+  for (const n of sizes) {
+    if (conf === null) {
+      const w = nsigmas * Math.sqrt(n * p * (1 - p));
+      lcl.push(Math.max(0, c - w));
+      ucl.push(Math.min(n, c + w));
+    } else {
+      lcl.push(qbinom((1 - conf) / 2, n, p));
+      ucl.push(qbinom((1 + conf) / 2, n, p));
+    }
+  }
+  return { lcl, ucl };
+}
 
 /** The limits at the sizes given (one pair per size) */
 function limitsAt(type: QccType, center: number | number[], sd: number | number[], sizes: readonly number[],
@@ -491,7 +522,9 @@ function fitQcc(data: QccData, options: QccOptions): Omit<QccResult, "warnings">
   const groups = groupsOf(data);
   if (groups.length === 0) throw new RangeError("no data");
   let sizes: number[];
-  if (grouped) sizes = groups.map((g) => g.length);
+  // a matrix's sizes given replace the rows' numbers of values, as in qcc (1.35.1 P3n, NEW-qcc-3:
+  // experiments/check1351-p3n-qcc-sizes1.txt)
+  if (grouped) sizes = countsOf(sizesOf(options.sizes, groups.length, "sizes"), "sizes") ?? groups.map((g) => g.length);
   else if (type === "p" || type === "np" || type === "u") {
     const s = sizesOf(options.sizes, groups.length, "sizes");
     if (s === undefined) throw new TypeError(`sample 'sizes' must be given for a ${type} chart`);
@@ -512,7 +545,7 @@ function fitQcc(data: QccData, options: QccOptions): Omit<QccResult, "warnings">
   if (options.newdata !== undefined) {
     if (grouped !== isMatrix(options.newdata)) throw new TypeError("newdata must have the form of data");
     newGroups = groupsOf(options.newdata);
-    if (grouped) newsizes = newGroups.map((g) => g.length);
+    if (grouped) newsizes = countsOf(sizesOf(options.newsizes, newGroups.length, "newsizes"), "newsizes") ?? newGroups.map((g) => g.length);
     else {
       const ns = sizesOf(options.newsizes ?? (typeof options.sizes === "number" ? options.sizes : undefined),
         newGroups.length, "newsizes");
@@ -536,7 +569,15 @@ function fitQcc(data: QccData, options: QccOptions): Omit<QccResult, "warnings">
   const equal = allSizes.every((n) => n === allSizes[0]);
   let limits: { lcl: number[]; ucl: number[] };
   if (options.limits !== undefined) limits = { lcl: [options.limits[0]], ucl: [options.limits[1]] };
-  else if (type === "np" && !equal) {
+  else if (type === "np" && !equal && options.center !== undefined) {
+    // the np chart with unequal sizes and a center given, as qcc reads it (1.35.1 P3n, NEW-qcc-27:
+    // experiments/check1351-p3n-qcc-np1.txt): the center line stays at the value, and the limits of every group
+    // (data and newdata) are those of the binomial with the mean proportion pbar = mean(center / n_i) over all sizes,
+    // center +- k sqrt(n_i pbar (1 - pbar)) or its quantiles
+    const c0 = options.center;
+    const pbar = meanOf(allSizes.map((n) => c0 / n));
+    limits = npLimitsAt(c0, pbar, allSizes, nsigmas, conf);
+  } else if (type === "np" && !equal) {
     // the np chart with unequal sizes: center and sigma per group of data; newdata at the pooled proportion
     const p = (typeof center === "number" ? center / sizes[0]! : center[0]! / sizes[0]!);
     const centers = allSizes.map((n) => n * p);
@@ -568,7 +609,10 @@ function fitQcc(data: QccData, options: QccOptions): Omit<QccResult, "warnings">
  * @category Descriptive statistics
  */
 export interface CusumOptions {
-  /** The group sizes (individual values: 1). */
+  /**
+   * The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as
+   * qcc).
+   */
   sizes?: number | readonly number[];
   /** The target (default: the center of the xbar or xbar.one chart of the data). */
   center?: number;
@@ -629,6 +673,9 @@ function baseChart(data: QccData, o: { sizes?: number | readonly number[]; cente
   const q = fitQcc(data, {
     type, ...(o.center === undefined ? {} : { center: o.center }), ...(o.stdDev === undefined ? {} : { stdDev: o.stdDev }),
     ...(o.newdata === undefined ? {} : { newdata: o.newdata }),
+    // a matrix's sizes given replace the rows' numbers of values, as in qcc (1.35.1 P3n, NEW-qcc-3)
+    ...(type === "xbar" && o.sizes !== undefined ? { sizes: o.sizes } : {}),
+    ...(type === "xbar" && o.newdata !== undefined && o.newsizes !== undefined ? { newsizes: o.newsizes } : {}),
   });
   const sizes = type === "xbar" ? q.sizes : sizesOf(o.sizes, q.statistics.length, "sizes") ?? q.sizes;
   // (newsizes without newdata are not used, as qcc; 1.35.1 P3e)
@@ -678,7 +725,10 @@ export function cusum(data: QccData, options: CusumOptions = {}): CusumResult {
  * @category Descriptive statistics
  */
 export interface EwmaOptions {
-  /** The group sizes (individual values: 1). */
+  /**
+   * The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as
+   * qcc).
+   */
   sizes?: number | readonly number[];
   /** The target and starting value (default: the center of the xbar or xbar.one chart of the data). */
   center?: number;

@@ -21,6 +21,7 @@
   },
   "functions": {
     "predict.rq": { "export": "rqPredict", "also": ["rq"] },
+    "glht.Dunnett": { "export": "glhtDunnett" },
     "predict.rq.interval": { "export": "rqPredictInterval", "also": ["rq"] },
     "anova.rq": { "export": "rqAnova", "also": ["rq"], "options": { "form": null } },
     "anova.clm": { "export": "clmAnova", "also": ["clm"], "options": { "type": null } },

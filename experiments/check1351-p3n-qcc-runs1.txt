@@ -1,0 +1,6 @@
+run.length 7  option now 7 : 12 points runs 7 8 9 10 11 12 | 24 points runs 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 
+run.length 8  option now 8 : 12 points runs 8 9 10 11 12 | 24 points runs 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 
+run.length 12  option now 12 : 12 points runs 12 | 24 points runs 12 13 14 15 16 17 18 19 20 21 22 23 24 
+run.length 13  option now 13 : 12 points runs  | 24 points runs 13 14 15 16 17 18 19 20 21 22 23 24 
+run.length 16  option now 16 : 12 points runs  | 24 points runs 16 17 18 19 20 21 22 23 24 
+run.length 30  option now 30 : 12 points runs  | 24 points runs  

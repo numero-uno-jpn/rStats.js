@@ -66,11 +66,13 @@
       }
     },
     "pAdjust": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleTiny","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "method": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"string","type":"string"}]},
-        "n": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+        "method": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
+        "n": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"[0,1)","range":[0,1],"rep":0.5,"error":true},{"level":"[1,10)","range":[1,10],"rep":5},{"level":">=10","range":[10,null],"rep":20}],"edited":true}
       }
     },
     "binomTest": {
@@ -103,30 +105,33 @@
       }
     },
     "binomCI": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["optionsCombined"],
+      "axesEdited": true,
       "groups": [],
       "factors": {
-        "method": {"levels":[{"level":"default","absent":true},{"level":"agresti-coull","eq":["agresti-coull"]},{"level":"clopper-pearson","eq":["clopper-pearson"]},{"level":"jeffreys","eq":["jeffreys"]},{"level":"midp","eq":["midp"]},{"level":"wald","eq":["wald"]},{"level":"wilson","eq":["wilson"]},{"level":"wilsoncc","eq":["wilsoncc"]},{"level":"string","type":"string"}]},
+        "method": {"levels":[{"level":"default","absent":true},{"level":"agresti-coull","eq":["agresti-coull"]},{"level":"clopper-pearson","eq":["clopper-pearson"]},{"level":"jeffreys","eq":["jeffreys"]},{"level":"midp","eq":["midp"]},{"level":"wald","eq":["wald"]},{"level":"wilson","eq":["wilson"]},{"level":"wilsoncc","eq":["wilsoncc"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
         "confLevel": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]},
-        "sides": {"levels":[{"level":"default","absent":true},{"level":"left","eq":["left"]},{"level":"right","eq":["right"]},{"level":"two.sided","eq":["two.sided"]},{"level":"string","type":"string"}]}
+        "sides": {"levels":[{"level":"default","absent":true},{"level":"left","eq":["left"]},{"level":"right","eq":["right"]},{"level":"two.sided","eq":["two.sided"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "binomDiffCI": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["optionsCombined"],
+      "axesEdited": true,
       "groups": [],
       "factors": {
-        "method": {"levels":[{"level":"default","absent":true},{"level":"ac","eq":["ac"]},{"level":"mee","eq":["mee"]},{"level":"mn","eq":["mn"]},{"level":"score","eq":["score"]},{"level":"wald","eq":["wald"]},{"level":"string","type":"string"}]},
+        "method": {"levels":[{"level":"default","absent":true},{"level":"ac","eq":["ac"]},{"level":"mee","eq":["mee"]},{"level":"mn","eq":["mn"]},{"level":"score","eq":["score"]},{"level":"wald","eq":["wald"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
         "confLevel": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]},
-        "sides": {"levels":[{"level":"default","absent":true},{"level":"left","eq":["left"]},{"level":"right","eq":["right"]},{"level":"two.sided","eq":["two.sided"]},{"level":"string","type":"string"}]}
+        "sides": {"levels":[{"level":"default","absent":true},{"level":"left","eq":["left"]},{"level":"right","eq":["right"]},{"level":"two.sided","eq":["two.sided"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "binomRatioCI": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["optionsCombined"],
+      "axesEdited": true,
       "groups": [],
       "factors": {
-        "method": {"levels":[{"level":"default","absent":true},{"level":"katz.log","eq":["katz.log"]},{"level":"koopman","eq":["koopman"]},{"level":"string","type":"string"}]},
+        "method": {"levels":[{"level":"default","absent":true},{"level":"katz.log","eq":["katz.log"]},{"level":"koopman","eq":["koopman"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
         "confLevel": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]},
-        "sides": {"levels":[{"level":"default","absent":true},{"level":"left","eq":["left"]},{"level":"right","eq":["right"]},{"level":"two.sided","eq":["two.sided"]},{"level":"string","type":"string"}]}
+        "sides": {"levels":[{"level":"default","absent":true},{"level":"left","eq":["left"]},{"level":"right","eq":["right"]},{"level":"two.sided","eq":["two.sided"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "oddsRatio": {
@@ -246,30 +251,38 @@
       }
     },
     "boschlooTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["constant","single","smallN","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not a small table"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row or all counts in one cell: one of the two"}],
       "factors": {
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]},
-        "tsmethod": {"levels":[{"level":"default","absent":true},{"level":"central","eq":["central"]},{"level":"square","eq":["square"]},{"level":"string","type":"string"}]}
+        "tsmethod": {"levels":[{"level":"default","absent":true},{"level":"central","eq":["central"]},{"level":"square","eq":["square"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "gTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["constant","single","smallN","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not a small table"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row or all counts in one cell: one of the two"}],
       "factors": {
-        "correct": {"levels":[{"level":"default","absent":true},{"level":"none","eq":["none"]},{"level":"williams","eq":["williams"]},{"level":"yates","eq":["yates"]},{"level":"string","type":"string"}]},
+        "correct": {"levels":[{"level":"default","absent":true},{"level":"none","eq":["none"]},{"level":"williams","eq":["williams"]},{"level":"yates","eq":["yates"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
         "p": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "rescaleP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
     },
     "stuartMaxwellTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["constant","single","smallN"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not a small table"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row or all counts in one cell: one of the two"}],
       "factors": {}
     },
     "goodmanKruskalGamma": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["constant","single","smallN"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a table of one row is not a small table"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row or all counts in one row: one of the two"}],
       "factors": {
         "confLevel": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]}
       }
@@ -315,8 +328,10 @@
       "factors": {}
     },
     "cochranQTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","constant","single","smallN"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single block is not 2 to 5 blocks"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more blocks"}],
       "factors": {}
     },
     "quadeTest": {
@@ -337,8 +352,10 @@
       }
     },
     "pageTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]}
       }
@@ -792,13 +809,15 @@
       }
     },
     "mauchlyTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "group": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "idata": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "M": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
-        "X": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]}
+        "M": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string","rep":"~index"}],"edited":true},
+        "X": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string","rep":"~1"}],"edited":true}
       }
     },
     "powerTTest": {
@@ -1043,138 +1062,178 @@
       }
     },
     "dscfAllPairsTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "kwAllPairsDunnTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"string","type":"string"}]}
+        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "kwManyOneDunnTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string"}]},
+        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]}
       }
     },
     "dunnettTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]}
       }
     },
     "gamesHowellTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "tukeyTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "manyOneUTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string"}]},
+        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]}
       }
     },
     "dunnTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "method": {"levels":[{"level":"default","absent":true},{"level":"bh","eq":["bh"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"by","eq":["by"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hs","eq":["hs"]},{"level":"none","eq":["none"]},{"level":"sidak","eq":["sidak"]}]},
         "altp": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
     },
     "glhtDunnett": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]}
       }
     },
     "kwAllPairsConoverTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string"}]}
+        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "kwManyOneConoverTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]},
-        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string"}]}
+        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "kwAllPairsNemenyiTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "dist": {"levels":[{"level":"default","absent":true},{"level":"Chisquare","eq":["Chisquare"]},{"level":"Tukey","eq":["Tukey"]},{"level":"string","type":"string"}]}
+        "dist": {"levels":[{"level":"default","absent":true},{"level":"Chisquare","eq":["Chisquare"]},{"level":"Tukey","eq":["Tukey"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "frdAllPairsConoverTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string"}]}
+        "pAdjustMethod": {"levels":[{"level":"default","absent":true},{"level":"BH","eq":["BH"]},{"level":"BY","eq":["BY"]},{"level":"bonferroni","eq":["bonferroni"]},{"level":"fdr","eq":["fdr"]},{"level":"hochberg","eq":["hochberg"]},{"level":"holm","eq":["holm"]},{"level":"hommel","eq":["hommel"]},{"level":"none","eq":["none"]},{"level":"single-step","eq":["single-step"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "frdAllPairsNemenyiTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "frdManyOneNemenyiTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]}
       }
     },
     "williamsTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]}]}
       }
     },
     "shirleyWilliamsTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [["alternative","method"]],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "alternative": {"levels":[{"level":"default","absent":true},{"level":"greater","eq":["greater"]},{"level":"less","eq":["less"]},{"level":"two.sided","eq":["two.sided"]}]},
-        "method": {"levels":[{"level":"default","absent":true},{"level":"boot","eq":["boot"]},{"level":"look-up","eq":["look-up"]},{"level":"string","type":"string"}]},
-        "nperm": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+        "method": {"levels":[{"level":"default","absent":true},{"level":"boot","eq":["boot"]},{"level":"look-up","eq":["look-up"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
+        "nperm": {"levels":[{"level":"default","absent":true},{"level":"<1","range":[null,1],"rep":0,"error":true},{"level":"[1,100)","range":[1,100],"rep":50},{"level":">=100","range":[100,null],"rep":400}],"edited":true}
       }
     },
     "scheffeTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "scheffePostHoc": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "contrasts": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "confLevel": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]}
       }
     },
     "kendallW": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "correct": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
@@ -1308,83 +1367,106 @@
       }
     },
     "propTrendTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["constant","smallN"],
+      "axesEdited": true,
       "groups": [],
       "factors": {
         "score": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
       }
     },
     "jonckheereTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [["exact","variant"]],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"},{"levels":{"variant":"clinfun","exact":"true"},"reason":"exact is DescTools only (clinfun has nperm)"},{"levels":{"variant":"clinfun","exact":"false"},"reason":"exact is DescTools only (clinfun has nperm)"}],
       "factors": {
-        "alternative": {"levels":[{"level":"default","absent":true},{"level":"decreasing","eq":["decreasing"]},{"level":"increasing","eq":["increasing"]},{"level":"two.sided","eq":["two.sided"]},{"level":"string","type":"string"}]},
+        "alternative": {"levels":[{"level":"default","absent":true},{"level":"decreasing","eq":["decreasing"]},{"level":"increasing","eq":["increasing"]},{"level":"two.sided","eq":["two.sided"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
         "exact": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "variant": {"levels":[{"level":"default","absent":true},{"level":"DescTools","eq":["DescTools"]},{"level":"clinfun","eq":["clinfun"]}]},
         "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
       }
     },
     "adTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "cvmTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "lillieTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "sfTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "pearsonTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"},{"levels":{"nClasses":"default","@optionsCombined":"yes"},"reason":"optionsCombined is two options given, and pearsonTest has two"},{"levels":{"adjust":"default","@optionsCombined":"yes"},"reason":"optionsCombined is two options given, and pearsonTest has two"}],
       "factors": {
-        "nClasses": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "nClasses": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":"[1,3)","range":[1,3],"rep":2},{"level":">=3","range":[3,null],"rep":7}],"edited":true},
         "adjust": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
     },
     "kappa2": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","constant","single","smallN"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single subject is not a sample of 2 to 5"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"}],
       "factors": {
-        "weight": {"levels":[{"level":"default","absent":true},{"level":"equal","eq":["equal"]},{"level":"squared","eq":["squared"]},{"level":"unweighted","eq":["unweighted"]},{"level":"string","type":"string"}]}
+        "weight": {"levels":[{"level":"default","absent":true},{"level":"equal","eq":["equal"]},{"level":"squared","eq":["squared"]},{"level":"unweighted","eq":["unweighted"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true}
       }
     },
     "kappamFleiss": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","constant","single","smallN"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single subject is not a sample of 2 to 5"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"}],
       "factors": {
         "exact": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
     },
     "icc": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [["model","type"]],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "model": {"levels":[{"level":"default","absent":true},{"level":"oneway","eq":["oneway"]},{"level":"twoway","eq":["twoway"]},{"level":"string","type":"string"}]},
-        "type": {"levels":[{"level":"default","absent":true},{"level":"agreement","eq":["agreement"]},{"level":"consistency","eq":["consistency"]},{"level":"string","type":"string"}]},
-        "unit": {"levels":[{"level":"default","absent":true},{"level":"average","eq":["average"]},{"level":"single","eq":["single"]},{"level":"string","type":"string"}]},
+        "model": {"levels":[{"level":"default","absent":true},{"level":"oneway","eq":["oneway"]},{"level":"twoway","eq":["twoway"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
+        "type": {"levels":[{"level":"default","absent":true},{"level":"agreement","eq":["agreement"]},{"level":"consistency","eq":["consistency"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
+        "unit": {"levels":[{"level":"default","absent":true},{"level":"average","eq":["average"]},{"level":"single","eq":["single"]},{"level":"string","type":"string","rep":"nonsense","error":true}],"edited":true},
         "r0": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "confLevel": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]}
       }
     },
     "cronbachAlpha": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "partialR": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {}
     },
     "roc": {
@@ -1673,16 +1755,20 @@
       }
     },
     "polychor": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["constant","single","smallN","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a table of one row is not a small table"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row or all counts in one row: one of the two"}],
       "factors": {
         "ML": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "stdErr": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
     },
     "polyserial": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "ML": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "stdErr": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
@@ -2141,28 +2227,34 @@
       }
     },
     "tamhaneT2Test": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
         "welch": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
     },
     "grubbsTest": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"a single value is not a sample of 2 to 5"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need 3 or more values"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"a constant sample has 2 or more values"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"}],
       "factors": {
-        "type": {"levels":[{"level":"default","absent":true},{"level":"10","eq":["10"]},{"level":"11","eq":["11"]},{"level":"20","eq":["20"]}]},
+        "type": {"levels":[{"level":"default","absent":true},{"level":"10","eq":[10]}],"edited":true},
         "opposite": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "twoSided": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
     },
     "pgrubbs": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": [],
+      "axesEdited": true,
       "groups": [],
       "factors": {}
     },
     "qgrubbs": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axes": [],
+      "axesEdited": true,
       "groups": [],
       "factors": {}
     },
@@ -2402,17 +2494,19 @@
       }
     },
     "pairwise": {
-      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axes": ["constant","single","smallN","optionsCombined"],
+      "axesEdited": true,
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one study is not 2 to 5 studies"},{"levels":{"event":"given","mean":"given"},"reason":"binary data have event, continuous data mean and sd"},{"levels":{"event":"default","mean":"default"},"reason":"binary data have event, continuous data mean and sd"},{"levels":{"event":"given","sd":"given"},"reason":"binary data have event, continuous data mean and sd"},{"levels":{"event":"default","sd":"default"},"reason":"binary data have event, continuous data mean and sd"},{"levels":{"mean":"given","sd":"default"},"reason":"continuous data have mean and sd"},{"levels":{"mean":"default","sd":"given"},"reason":"continuous data have mean and sd"},{"levels":{"sm":"OR","mean":"given"},"reason":"OR, RR and RD are for binary data"},{"levels":{"sm":"OR","sd":"given"},"reason":"OR, RR and RD are for binary data"},{"levels":{"sm":"RR","mean":"given"},"reason":"OR, RR and RD are for binary data"},{"levels":{"sm":"RR","sd":"given"},"reason":"OR, RR and RD are for binary data"},{"levels":{"sm":"RD","mean":"given"},"reason":"OR, RR and RD are for binary data"},{"levels":{"sm":"RD","sd":"given"},"reason":"OR, RR and RD are for binary data"},{"levels":{"sm":"MD","event":"given"},"reason":"MD is for continuous data"},{"levels":{"incr":"<0","mean":"given"},"reason":"incr is for binary data"},{"levels":{"incr":"<0","sd":"given"},"reason":"incr is for binary data"},{"levels":{"incr":"<0","event":"default"},"reason":"incr is for binary data"},{"levels":{"incr":"<0","sm":"MD"},"reason":"incr is for binary data"},{"levels":{"incr":"0","mean":"given"},"reason":"incr is for binary data"},{"levels":{"incr":"0","sd":"given"},"reason":"incr is for binary data"},{"levels":{"incr":"0","event":"default"},"reason":"incr is for binary data"},{"levels":{"incr":"0","sm":"MD"},"reason":"incr is for binary data"},{"levels":{"incr":"(0,1)","mean":"given"},"reason":"incr is for binary data"},{"levels":{"incr":"(0,1)","sd":"given"},"reason":"incr is for binary data"},{"levels":{"incr":"(0,1)","event":"default"},"reason":"incr is for binary data"},{"levels":{"incr":"(0,1)","sm":"MD"},"reason":"incr is for binary data"},{"levels":{"incr":">=1","mean":"given"},"reason":"incr is for binary data"},{"levels":{"incr":">=1","sd":"given"},"reason":"incr is for binary data"},{"levels":{"incr":">=1","event":"default"},"reason":"incr is for binary data"},{"levels":{"incr":">=1","sm":"MD"},"reason":"incr is for binary data"},{"levels":{"sm":"MD","mean":"default"},"reason":"MD is for continuous data"},{"levels":{"event":"default","sm":"OR"},"reason":"OR, RR and RD are for binary data"},{"levels":{"event":"default","sm":"RD"},"reason":"OR, RR and RD are for binary data"},{"levels":{"event":"default","sm":"RR"},"reason":"OR, RR and RD are for binary data"},{"levels":{"sd":"default","sm":"MD"},"reason":"MD is for continuous data"},{"levels":{"event":"default","@optionsCombined":"yes"},"reason":"pairwise has two options (sm, incr), and incr is for binary data only: two options given need binary data with sm and incr"},{"levels":{"mean":"given","@optionsCombined":"yes"},"reason":"pairwise has two options (sm, incr), and incr is for binary data only: two options given need binary data with sm and incr"},{"levels":{"sd":"given","@optionsCombined":"yes"},"reason":"pairwise has two options (sm, incr), and incr is for binary data only: two options given need binary data with sm and incr"},{"levels":{"sm":"default","@optionsCombined":"yes"},"reason":"pairwise has two options (sm, incr), and incr is for binary data only: two options given need binary data with sm and incr"},{"levels":{"sm":"MD","@optionsCombined":"yes"},"reason":"pairwise has two options (sm, incr), and incr is for binary data only: two options given need binary data with sm and incr"},{"levels":{"incr":"default","@optionsCombined":"yes"},"reason":"pairwise has two options (sm, incr), and incr is for binary data only: two options given need binary data with sm and incr"}],
       "factors": {
-        "treat": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "studlab": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "n": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "sm": {"levels":[{"level":"default","absent":true},{"level":"MD","eq":["MD"]},{"level":"OR","eq":["OR"]},{"level":"RD","eq":["RD"]},{"level":"RR","eq":["RR"]}]},
+        "incr": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-0.5},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.1},{"level":">=1","range":[1,null],"rep":1}],"edited":true},
+        "treat": {"levels":[{"level":"given","type":"any"}],"edited":true},
+        "studlab": {"levels":[{"level":"given","type":"any"}],"edited":true},
+        "n": {"levels":[{"level":"given","type":"any"}],"edited":true},
         "event": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "mean": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "sd": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "sm": {"levels":[{"level":"default","absent":true},{"level":"MD","eq":["MD"]},{"level":"OR","eq":["OR"]},{"level":"RD","eq":["RD"]},{"level":"RR","eq":["RR"]}]},
-        "incr": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+        "sd": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
       }
     },
     "discomb": {

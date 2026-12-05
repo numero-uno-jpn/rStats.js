@@ -1,0 +1,12 @@
+# 1.35.1 P3n: Shirley-Williams cases of fuzz1351-tests-htestAmc near 1e-300 whose permutation p-values differ from
+# rStats.js (R 1): the same cases run on the data times 2^k near 1 (exact; the test is on ranks), with the case seed.
+# Run: Rscript --vanilla - < experiments/check1351-p3n-swt1.R. Public calls only.
+suppressPackageStartupMessages(library(PMCMRplus))
+one <- function(i, x, g, rseed, ...) {
+  k <- -round(log2(max(abs(x), na.rm = TRUE)))
+  p <- sapply(c(0, k), function(s) { set.seed(rseed); suppressWarnings(suppressMessages(shirleyWilliamsTest(x * 2^s, factor(g), ...)))$p.value })
+  cat(i, "as given:", format(p[seq_len(length(p) / 2)], digits = 17), " scaled:", format(p[-seq_len(length(p) / 2)], digits = 17), "\n")
+}
+one(889, c(3.0000000000000002e-300, 1e-300, 1e-300, 2.0000000000000001e-300, 2.0000000000000001e-300, 5.0000000000000001e-301, 1e-300, 4.0000000000000001e-300, 3.0000000000000002e-300, 1e-300, 1e-300, 4.0000000000000001e-300, 1e-300, 1e-300), c("A", "A", "A", "A", "A", "B", "C", "C", "C", "C", "C", "C", "C", "C"), 487300, alternative = "less", method = "boot", nperm = 400)
+one(919, c(1.0000001600000001e-292, 1.00000002e-292, 1.00000006e-292, 1.00000002e-292, 1.00000002e-292, 1.0000001e-292, 1.0000000000000001e-292, 1.0000000400000001e-292, 1.00000002e-292, 1.0000000400000001e-292, 1.00000002e-292, 1.0000000000000001e-292, 1.0000001e-292, 1.00000006e-292, 1.0000000400000001e-292, 1.00000034e-292, 1.0000040052e-292, 1.00000002e-292, 1.0000000400000001e-292, 1.0000000400000001e-292, 1.00000002e-292, 1.0000000400000001e-292, 1.0000000400000001e-292, 1.0000001200000001e-292, 1.0000000800000001e-292, 1.00000006e-292, 1.0000000400000001e-292, 1.0000000800000001e-292), c("A", "A", "A", "A", "A", "A", "A", "A", "B", "B", "B", "B", "B", "B", "B", "C", "C", "C", "C", "C", "C", "D", "D", "D", "D", "D", "D", "D"), 439580, alternative = "two.sided", method = "boot")
+one(949, c(0, 2.0000000000000001e-300, 4.0000000000000001e-300, 4.0000000000000001e-300, 0, 4.0000000000000001e-300, 2.0000000000000001e-300, 0, 2.0000000000000001e-300, 2.5025999999999999e-298, 0, 2.0000000000000001e-300, 0, 2.0000000000000001e-300, 2.0000000000000001e-300, 2.0000000000000001e-300, 2.0000000000000001e-300, 4.0000000000000001e-300, 2.0000000000000001e-300, 4.0000000000000001e-300), c("A", "A", "A", "A", "A", "B", "B", "B", "B", "B", "B", "B", "B", "C", "C", "C", "C", "C", "C", "C"), 55397, alternative = "greater", method = "boot", nperm = 400)

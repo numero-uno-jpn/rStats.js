@@ -1,0 +1,7 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestAmisc.R (1.35.1 P3n, the tests area's group A): mauchly.test of lm(y ~ 1) or lm(y ~ group) (group, idata, M ~index, X ~1) on the input axes.",
+  "seeds": [1351071, 1351072, 1351073],
+  "functions": {
+    "mauchly.test": { "export": "mauchlyTest", "factors": ["group", "idata", "M", "X", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined"], "custom": ["group", "idata", "M", "X"] }
+  }
+}
